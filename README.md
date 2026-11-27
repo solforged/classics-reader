@@ -606,6 +606,10 @@ scripts/core/        what every build shares: outputs, data types, analysis tabl
   `scripts/core/analyses.ts` deduplicates analyses and tags candidates. `scripts/core/pack.ts`
   (`scripts/pack.ts`) builds `dist/packs/`, and `scripts/deploy-vercel.ts` deploys `dist/app/` and
   `dist/packs/` to Vercel.
+- `scripts/core/proiel.ts` reads treebanks in PROIEL XML (ISWOC's Old English) and turns a run of
+  tokens into a line of written words; `proiel-morph.ts` converts PROIEL tags to UD, with each
+  language's auxiliaries, possessives and quantifiers. `scripts/core/kjv.ts` reads a book of
+  Project Gutenberg's King James Bible.
 - `packs/non/`: Old Norse. The build helpers hold the form index for unannotated words
   (`forms.ts`), dictionary loading (`lexicon.ts`), Wiktionary tables (`paradigms.ts`), tables
   generated from Zoëga's grammar notes and from proper names (`inflect/`, validated against
@@ -618,7 +622,7 @@ scripts/core/        what every build shares: outputs, data types, analysis tabl
   text's words with LASLA's (`align.ts`) and annotate them (`annotate.ts`), and build Wiktionary's
   tables (`wiktionary.ts`, `paradigms.ts`). `paradigm.ts` defines the cells; `tables.ts` draws them.
 - `packs/ang/`: Old English. Lookup folds length marks, case, ð to þ and ƿ to w. The build helpers
-  read ISWOC's PROIEL XML (`iswoc.ts`), convert its tags to UD (`morph.ts`), parse Bosworth–Toller
+  give the PROIEL conversion Old English's lemmas (`morph.ts`), parse Bosworth–Toller
   (`bt.ts`) and Wiktionary (`wiktionary.ts`), and map ISWOC lemmas to headwords (`lemmas.ts`).
 - `packs/grc/`: Ancient Greek. The build helpers read the AGDT (`agdt.ts`, tags to UD), convert
   Beta Code (`beta.ts`), parse the three Perseus lexica (`lexica.ts`) and find headwords
