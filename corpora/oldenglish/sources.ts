@@ -46,3 +46,11 @@ export const SOURCES: Readonly<Record<string, readonly [string, string]>> = {
     "0a2204a8246f4f8adf44ae11ba06a760aa45b62f8f67df4b2747bf4e8dc0802f",
   ],
 };
+
+/** Fallback addresses tried when the primary host is down or has regenerated a Gutenberg cache file. */
+export const MIRRORS: Readonly<Record<string, readonly string[]>> = {
+  "kjv.txt": [
+    "https://gutenberg.pglaf.org/cache/epub/10/pg10.txt",
+    "https://web.archive.org/web/20260711184047id_/https://www.gutenberg.org/cache/epub/10/pg10.txt",
+  ],
+};
