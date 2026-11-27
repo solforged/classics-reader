@@ -338,6 +338,13 @@ uploads `dist/site/` as `site.tar.gz` to the repository's `site` release, and st
 `.github/workflows/pages.yml`, which deploys the archive unchanged. The sources are too large to
 fetch in CI, so the build runs locally. Run it from a clean, committed `main`.
 
+## Commit style
+
+Write short, plain-English imperative subjects, such as `Accept Devanagari in Sanskrit search`.
+Aim for about 50 characters, with no type or scope prefix and no trailing period. Keep each commit
+to one logical change. If the reason isn't obvious, explain it in a body separated by a blank
+line and wrapped at 72 columns.
+
 ## Layout
 
 ```text
