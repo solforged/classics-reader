@@ -10,6 +10,10 @@
 //
 // Frieze's Aeneid vocabulary (Frieze and Dennison 1902), revised by Dickinson College Commentaries: CC BY-SA 4.0. DCC
 // exports it live, so the hash pins the snapshot this build was checked against.
+//
+// Wiktionary's Latin entries (CC BY-SA 4.0), as extracted by kaikki.org, give the inflection tables. kaikki republishes
+// the 1.25 GB dump weekly, so the build reads a small extract kept in the repository (data/wiktionary.jsonl, pinned
+// here); `bun corpora/aeneid/fetch.ts --kaikki` streams the current dump and rewrites it.
 export const LASLA_COMMIT = "d54a3044dabd9367bad38f0b76f8a95269e6da32";
 export const PERSEUS_COMMIT = "8b536bdf3ed1f43494055efe112433b4a58eab67";
 
@@ -32,6 +36,10 @@ const LASLA_BOOKS: readonly string[] = [
 export const laslaFile = (book: number): string => `lasla/VerAen${String(book).padStart(2, "0")}.conllup`;
 
 const PERSEUS = `https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/${PERSEUS_COMMIT}/data/phi0690/phi003`;
+
+export const KAIKKI_URL = "https://kaikki.org/dictionary/Latin/kaikki.org-dictionary-Latin.jsonl";
+/** SHA-256 of data/wiktionary.jsonl. */
+export const WIKTIONARY_SHA = "f69bb2fcbbcf93651e02d73ed0d1a4b86038e85bce4cce9275c9b8d18b457dd1";
 
 /** Cache path → [URL, SHA-256]. */
 export const SOURCES: Readonly<Record<string, readonly [string, string]>> = {
