@@ -8,11 +8,14 @@ import { pack as latin } from "../../packs/lat";
 import { friezeArticles, friezeGloss, parseFrieze, type FriezeEntry } from "../../packs/lat/build/frieze";
 import { laslaWords, readLasla, type LaslaToken, type LaslaWord } from "../../packs/lat/build/lasla";
 import { laslaMorph } from "../../packs/lat/build/morph";
+import { ParadigmBuilder } from "../../packs/lat/build/paradigms";
+import { parseExtract } from "../../packs/lat/build/wiktionary";
+import type { LatinParadigm } from "../../packs/lat/paradigm";
 import { AnalysisTable } from "../../scripts/core/analyses";
 import { Concordance, Outputs, statsLine } from "../../scripts/core/outputs";
 import type { Analysis, Piece, Row, Work } from "../../scripts/core/types";
 import { alignLine, READINGS, type AlignedWord } from "./alignment";
-import { CACHE } from "./fetch";
+import { CACHE, WIKTIONARY } from "./fetch";
 import { parseEnglish, parseLatin } from "./lib/perseus";
 import { site } from "./site";
 import { laslaFile } from "./sources";
@@ -192,12 +195,26 @@ function glossFor(lemma: string, morph: string): string {
   return best ? friezeGloss(best) : "";
 }
 
+// Inflection tables: Wiktionary's, from the extract kept in data/, with the forms LASLA attests in the book.
+const paradigms = new ParadigmBuilder();
+for (const analysis of work.analyses) paradigms.use(analysis);
+for (const pieces of linePieces) {
+  for (const piece of pieces) if (typeof piece !== "string") paradigms.attest(piece[0], piece[1].map((id) => work.analyses[id]!));
+}
+const tables = new Map<string, LatinParadigm[]>();
+for (const paradigm of paradigms.build(parseExtract(await Bun.file(WIKTIONARY).text()))) {
+  const key = latin.fold(paradigm.lemma);
+  tables.set(key, [...tables.get(key) ?? [], paradigm]);
+}
+const tableCount = (source: LatinParadigm["source"]) => [...tables.values()].flat().filter((p) => p.source === source).length;
+
 const outputs = new Outputs(site.id);
 await outputs.reset();
 const concordance = new Concordance(site.sides);
 await outputs.writeWork(work);
 const stats = concordance.addWork(work.slug, work.rows, work.analyses);
 await outputs.writeShards("lex", records);
+await outputs.writeShards("para", tables);
 await concordance.write(outputs, glossFor);
 console.log(statsLine(work.slug, work.rows.length, stats));
 console.log(`lines: ${latinBook.lines.length} in ${rows.length} paragraphs; Williams ${english.reduce((n, c) => n + c.lines.length, 0)} lines`);
@@ -205,3 +222,4 @@ console.log(`printed words: ${counts.same} as LASLA, ${counts.spelling} spelled 
   `(${counts.candidates} with candidates, ${counts.unanalysed} without); LASLA words: ${counts.words}`);
 console.log(`labelled morphologies: ${labelled.size}; lemmas: ${displayLemmas.size}, ${unmarkedLemmas} without a Frieze headword form; ` +
   `with a dictionary entry: ${records.size}; concordance lemmas: ${concordance.size}`);
+console.log(`inflection tables: ${tableCount("wiktionary")} from Wiktionary, ${tableCount("edition")} of attested forms only`);

@@ -131,8 +131,24 @@ per word. The dictionary is Frieze's Aeneid vocabulary as revised by Dickinson C
 BY-SA 4.0), which DCC keyed to LASLA's lemmas; lemmas show its headword form (*canō*, *vir*), and
 where a lemma has several entries (*ut*), each LASLA homograph takes the entry with its Aeneid count and
 the panel opens the entries for the word's class. Search ignores macrons, case, and v/u and j/i
-(`uirum` finds *virum*). There are no inflection tables yet. Credits are in
-`corpora/aeneid/Sources.astro`.
+(`uirum` finds *virum*). Credits are in `corpora/aeneid/Sources.astro`.
+
+The word panel and lemma pages show the word's declension or conjugation from Wiktionary (CC BY-SA
+4.0), highlighting the clicked form and marking the forms LASLA attests. A verb's table holds every
+tense, mood and voice, its infinitives, gerund and supine, and its declined participles and gerundive,
+so *ruptīs* lands on its case. The perfect passive is written out (*ruptus sum*); deponents use the
+active tables, as Wiktionary files them.
+
+An adjective's table adds its comparative and superlative (*superus*: *suprēmus* and *summus*); where
+LASLA and Wiktionary disagree about a word's degree (*prīmus* a superlative), the table follows LASLA.
+A form the text uses that the table lacks is shown in italics beside the table's (*superum* by
+*superōrum*, *olli* by *illī*).
+
+96.5% of the inflected words LASLA annotates get a Wiktionary table. The rest, mostly names
+Wiktionary has no Latin page for (*Hector*, *Eurus*), get a table of their attested forms when they
+have two or more. The build reads an 11 MB extract of kaikki.org's Latin dump kept in
+`corpora/aeneid/data/wiktionary.jsonl` and pinned in `sources.ts`; `bun corpora/aeneid/fetch.ts
+--kaikki` streams the current 1.25 GB dump and rewrites it.
 
 ## The Old English Reader
 
@@ -317,7 +333,7 @@ READER=gita bun run fetch   # DCS chapters, DCS dictionary, Besant pages → .ca
 READER=gita bun run data    # → generated/gita/
 bun run build:gita          # → dist/gita/ (READER=gita astro build)
 
-READER=aeneid bun run fetch # LASLA's 12 Aeneid books, Perseus Latin and English, Frieze → .cache/sources/aeneid
+READER=aeneid bun run fetch # LASLA's 12 Aeneid books, Perseus Latin and English, Frieze → .cache/sources/aeneid; the Wiktionary extract is in the repo
 READER=aeneid bun run data  # → generated/aeneid/
 bun run build:aeneid        # → dist/aeneid/
 
@@ -420,7 +436,7 @@ scripts/core/        what every build shares: outputs, data types, analysis tabl
   e.g. `NOUN Case=Acc|Definite=Ind|Gender=Masc|Number=Sing`.
 - `src/lib/entry.ts` and `src/lib/entry-html.ts`: render dictionary articles (`entry-html.ts` is
   framework-free and shared with `app/`). A section listing `classes` opens only for those classes.
-  `src/lib/paradigm.ts` defines inflection tables (`packs/non/tables.ts` draws them).
+  `src/lib/paradigm.ts` defines inflection tables (each pack's `tables.ts` draws them).
 - `src/lib/pack-codec.ts`: browser-safe binary codecs (varint token streams, postings, compressed
   dictionary/paradigm blocks, row layouts) and the `user.db` schema shared by `scripts/core/pack.ts`
   and `app/`.
@@ -440,8 +456,10 @@ scripts/core/        what every build shares: outputs, data types, analysis tabl
 - `packs/san/`: Sanskrit. The build helpers read DCS CoNLL-U (`conllu.ts`) and the DCS dictionary
   (`dictionary.ts`), convert DCS tags to UD (`morph.ts`) and repair damaged characters (`repair.ts`).
 - `packs/lat/`: Latin. Lookup folds macrons, case, v/u and j/i. The build helpers read LASLA
-  CoNLL-UP (`lasla.ts`), adjust its UD features (`morph.ts`: noun gender dropped, deponents marked)
-  and read Frieze's vocabulary from DCC (`frieze.ts`).
+  CoNLL-UP (`lasla.ts`), adjust its UD features (`morph.ts`: noun gender dropped, deponents marked),
+  read Frieze's vocabulary from DCC (`frieze.ts`), extract Wiktionary's tables from the kaikki.org
+  dump (`wiktionary.ts`) and join them with LASLA's forms (`paradigms.ts`). `paradigm.ts` defines
+  the table cells and `tables.ts` draws them.
 - `packs/ang/`: Old English. Lookup folds length marks, case, ð to þ and ƿ to w. The build helpers
   read ISWOC's PROIEL XML (`iswoc.ts`), convert its tags to UD (`morph.ts`), parse Bosworth–Toller
   (`bt.ts`) and Wiktionary (`wiktionary.ts`), and map ISWOC lemmas to headwords (`lemmas.ts`).
