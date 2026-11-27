@@ -116,7 +116,8 @@ function renderTextUnit(u: Omit<TextUnit, "key">, rowCite: string, labeledStanza
   const label = u.label && !isRedundantStanzaLabel(u.label, rowCite, labeledStanzaCount)
     ? `<span class="slabel">${esc(u.label)}</span>`
     : "";
-  return `<div class="${u.stichic ? "stanza stichic" : "stanza"}">${label}${u.lines.map((l) => `<div class="l">${plainTrText(l)}</div>`).join("")}${notes}</div>`;
+  return `<div class="${u.stichic ? "stanza stichic" : "stanza"}">${label}${u.lines.map((l, i) =>
+    `<div class="l">${i ? "" : speakerCue(u)}${plainTrText(l)}</div>`).join("")}${notes}</div>`;
 }
 
 export function renderRowHtml(

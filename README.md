@@ -8,6 +8,7 @@ CC BY-SA one), one aligned stanza, verse, chapter or paragraph per row.
 - **The Edda Reader**: the Poetic and Prose Eddas in Old Norse.
 - **The Gītā Reader**: the Bhagavadgītā, all 18 chapters, in Sanskrit (IAST or Devanagari).
 - **The Aeneid Reader**: Vergil's Aeneid, book 1, in Latin.
+- **The Horace Reader**: Horace's Odes, all four books, in Latin.
 - **The Old English Reader**: *Apollonius of Tyre* and the West-Saxon Gospel of Mark.
 - **The Homer Reader**: the Iliad and the Odyssey, book 1 of each, in Greek.
 - **The Pindar Reader**: the 45 victory odes, Olympian, Pythian, Nemean and Isthmian, in Greek.
@@ -150,6 +151,23 @@ Wiktionary has no Latin page for (*Hector*, *Eurus*), get a table of their attes
 have two or more. The build reads an 11 MB extract of kaikki.org's Latin dump kept in
 `corpora/aeneid/data/wiktionary.jsonl` and pinned in `sources.ts`; `bun corpora/aeneid/fetch.ts
 --kaikki` streams the current 1.25 GB dump and rewrites it.
+
+## The Horace Reader
+
+The Latin is Shorey and Laing's text (1919) from Perseus, one ode per work and one row per stanza,
+beside John Conington's rhymed English (1882), which keeps the Latin's line count. The fourteen odes
+printed without stanzas, and 1.8 and 3.6, where Conington's count differs, are one row each.
+Conington left out 1.25, 2.5, 3.20 and 4.10, which are shown in Latin only. Citations run book, ode
+and line (`Carm. 1.9.5`).
+
+The annotation is LASLA's (**CC BY-NC-SA 4.0**), aligned an ode at a time, as LASLA divides the
+lines of 3.12 differently. Fifteen words where Shorey and Laing print another reading
+(`corpora/horace/alignment.ts`) get candidate analyses. A word broken across two lines (*u-*|*xorius*)
+opens from either part, and counts once for each.
+
+The dictionary is Frieze's Aeneid vocabulary, matched to LASLA's homographs by their Aeneid counts,
+so the build reads LASLA's Aeneid too. About 13% of the Odes' words are not in the Aeneid and have no
+entry. Inflection tables are Wiktionary's, from a 21 MB extract in `corpora/horace/data/`.
 
 ## The Old English Reader
 
@@ -395,6 +413,8 @@ READER=aeneid bun run fetch # LASLA's 12 Aeneid books, Perseus Latin and English
 READER=aeneid bun run data  # → generated/aeneid/
 bun run build:aeneid        # → dist/aeneid/
 
+READER=horace bun run fetch # LASLA's Odes and Aeneid, Perseus Latin and English, Frieze → .cache/sources/horace; the Wiktionary extract is in the repo
+
 READER=oldenglish bun run fetch  # ISWOC, Bosworth–Toller, Wiktionary, Thorpe, KJV (about 230 MB)
 READER=homer bun run fetch       # AGDT, Perseus Greek and English, Autenrieth, Middle Liddell, LSJ (about 335 MB); the Wiktionary extract is in the repo
 READER=pindar bun run fetch      # Perseus Greek and Svarlien, GLAUx, Middle Liddell, LSJ (about 300 MB); the Wiktionary extract is in the repo
@@ -547,6 +567,8 @@ scripts/core/        what every build shares: outputs, data types, analysis tabl
   for Greenough and Williams (`lib/perseus.ts`), and the word-by-word pairing with LASLA
   (`alignment.ts`). It fails if a line's word count differs from LASLA's, if Greenough's and
   Williams's paragraphs differ, or if a listed reading is no longer in the text.
+- `corpora/horace/`: the Odes build, of the same shape. It fails if an ode's word count differs from
+  LASLA's, if Conington's odes or line counts change, or if a listed reading is no longer in the text.
 - `corpora/oldenglish/`, `corpora/homer/`, `corpora/pindar/`, `corpora/tanakh/`, `corpora/analects/`,
   `corpora/machiavelli/`, `corpora/muqaddimah/`: the same shape as the Aeneid (pinned `sources.ts`,
   `fetch.ts`, parsers in `lib/`, exception tables in `alignment.ts`, plus `names.ts` for Old English

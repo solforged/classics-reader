@@ -51,8 +51,8 @@ const translations = labels("translation");
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-// A dialogue's speaker opens the turn's first paragraph as a run-in cue. It sits outside the words (no .w), so a click on it
-// opens nothing and the go-to box does not read it as a label.
+// A dialogue's speaker opens the turn's first paragraph, or a stanza's first line, as a run-in cue. It sits outside the
+// words (no .w), so a click on it opens nothing and the go-to box does not read it as a label.
 const cue = (u: SourceUnit | TextUnit): string => (u.speaker ? `<span class="speaker">${esc(u.speaker)}</span> ` : "");
 
 // The break between the two hemistichs of a line of Arabic verse (SourceUnit.hemistichs) is " ... " in the pieces. It is
@@ -109,7 +109,8 @@ function textUnit(u: TextUnit): string {
   }
   if (u.kind === "prose") return `<p class="prose">${cue(u)}${u.lines.map(plainText).join(" ")}${notes}</p>`;
   const label = u.label ? `<span class="slabel">${esc(u.label)}</span>` : "";
-  return `<div class="${u.stichic ? "stanza stichic" : "stanza"}">${label}${u.lines.map((l) => `<div class="l">${plainText(l)}</div>`).join("")}${notes}</div>`;
+  return `<div class="${u.stichic ? "stanza stichic" : "stanza"}">${label}${u.lines.map((l, i) =>
+    `<div class="l">${i ? "" : cue(u)}${plainText(l)}</div>`).join("")}${notes}</div>`;
 }
 
 // [lemma, morph, source, lemma page slug, corpus count, segmented word]; src/scripts/reader.ts reads these.

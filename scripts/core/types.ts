@@ -40,7 +40,10 @@ export interface TextUnit {
   lines: string[];
   /** Continuous (stichic) verse, as a verse translation of an epic: alternate lines are not indented. */
   stichic?: true;
-  /** The speaker whose turn this prose unit opens, as for a source unit (SourceUnit.speaker). */
+  /**
+   * The speaker whose turn this unit opens, as for a source unit (SourceUnit.speaker); a stanza prints the cue before
+   * its first line (Conington's Horace and Lydia, Odes 3.9).
+   */
   speaker?: string;
   /** Translator's note keys attached to this unit. */
   notes?: string[];
