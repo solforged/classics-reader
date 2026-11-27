@@ -7,6 +7,9 @@ import type { Article, DictHit } from "../../src/lib/dict";
 import { pack as greek } from "../../packs/grc";
 import { agdtMorph, readAgdt, type AgdtWord } from "../../packs/grc/build/agdt";
 import { HeadwordIndex, type Found } from "../../packs/grc/build/headwords";
+import { ParadigmBuilder } from "../../packs/grc/build/paradigms";
+import { parseExtract } from "../../packs/grc/build/wiktionary";
+import type { GreekParadigm } from "../../packs/grc/paradigm";
 import { abridge, headwordForm, parseAutenrieth, parseLiddell, parseLsj, type LexiconEntry } from "../../packs/grc/build/lexica";
 import { looseKey, unaccent } from "../../packs/grc/spelling";
 import { AnalysisTable } from "../../scripts/core/analyses";
@@ -14,7 +17,7 @@ import { Concordance, Outputs, statsLine } from "../../scripts/core/outputs";
 import type { Analysis, Piece, Row, SourceUnit, TextUnit, Work } from "../../scripts/core/types";
 import { alignLines, segments, wordsOf, type AlignedWord } from "./alignment";
 import { LEMMA_FIXES, NO_ENTRY, TAG_PATCHES, untagged } from "./annotation";
-import { CACHE } from "./fetch";
+import { CACHE, WIKTIONARY } from "./fetch";
 import { parseEnglish, parseGreek, type EnglishCard } from "./lib/perseus";
 import { site } from "./site";
 import { lsjFile, LSJ_PARTS } from "./sources";
@@ -227,6 +230,8 @@ const concordance = new Concordance(site.sides, { markPosition: true });
 const outputs = new Outputs(site.id);
 await outputs.reset();
 const summaries: string[] = [];
+// Inflection tables: Wiktionary's, from the extract kept in data/, with the forms AGDT attests in the books.
+const paradigms = new ParadigmBuilder();
 for (const { source, lines, cards, paragraphs, english } of books) {
   const table = new AnalysisTable();
   const pieces = lines.map((line): Piece[] => {
@@ -246,6 +251,10 @@ for (const { source, lines, cards, paragraphs, english } of books) {
     return { id: `${BOOK}.${start}`, sides: { grc: units, en: translation } };
   });
   const work: Work = { slug: source.slug, rows, analyses: table.list, notes: {} };
+  for (const analysis of work.analyses) paradigms.use(analysis);
+  for (const line of pieces) {
+    for (const piece of line) if (typeof piece !== "string") paradigms.attest(piece[0], piece[1].map((id) => work.analyses[id]!));
+  }
   works.push(work);
   await outputs.writeWork(work);
   const stats = concordance.addWork(work.slug, work.rows, work.analyses);
@@ -257,9 +266,18 @@ function units(rows: readonly Row[]): number {
 }
 if (site.works.map((w) => w.slug).join() !== works.map((w) => w.slug).join()) throw new Error("The site lists other works than the books built");
 
+const tables = new Map<string, GreekParadigm[]>();
+for (const paradigm of paradigms.build(parseExtract(await Bun.file(WIKTIONARY).text()))) {
+  const key = greek.fold(paradigm.lemma);
+  tables.set(key, [...tables.get(key) ?? [], paradigm]);
+}
+const tableCount = (source: GreekParadigm["source"]) => [...tables.values()].flat().filter((p) => p.source === source).length;
+
 await outputs.writeShards("lex", records);
+await outputs.writeShards("para", tables);
 await concordance.write(outputs, (lemma) => glosses.get(lemma) ?? "");
 for (const line of summaries) console.log(line);
+console.log(`inflection tables: ${tableCount("wiktionary")} from Wiktionary, ${tableCount("edition")} of attested forms only`);
 console.log(`tokens: ${counts.tokens} in ${counts.words} printed words (${counts.divided} divided by AGDT: one analysis per part), ${counts.patched} patched`);
 console.log(`labelled morphologies: ${labelled.size}; lemmas: ${lemmas.length}; with a dictionary entry: ${lemmas.length - noEntry.length} ` +
   `(${(100 * coverage).toFixed(2)}% of tokens), ${accentOnly.size} of them found by ignoring an accent; without: ${noEntry.join(" ") || "none"}; ` +
