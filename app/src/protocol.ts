@@ -9,7 +9,7 @@ import type {
   TokenExcerpt,
 } from "../../src/lib/pack-codec";
 import type { Paradigm } from "../../src/lib/paradigm";
-import type { MorphDrillChoice, ParadigmClozeCell, ReviewRating, ReviewUpdate, VocabStatus } from "./study";
+import type { ParadigmClozeCell, ReviewRating, ReviewUpdate, VocabStatus } from "./study";
 
 export interface InstalledPackRecord {
   file: string;
@@ -309,8 +309,13 @@ export interface MorphDrillItem {
   gloss: string;
   upos: string;
   morph: string;
-  choices: MorphDrillChoice[];
+  sameLemmaMorphs: string[];
   vocabStatus: VocabStatus;
+}
+
+export interface MorphDrillSet {
+  items: MorphDrillItem[];
+  morphsByUpos: Record<string, string[]>;
 }
 
 export interface ParadigmDrillItem {
@@ -391,10 +396,9 @@ export interface WorkerMethods {
     workSlug?: string;
     upos?: string[];
     vocabFocus?: "known" | "learning" | "all";
-    choiceCount?: number;
     limit?: number;
     seed?: number;
-  }) => MorphDrillItem[];
+  }) => MorphDrillSet;
   getParadigmDrills: (args: {
     readerId: string;
     packId: string;

@@ -12,8 +12,11 @@ import {
   checkParadigmAnswer,
   formatInterval,
   mulberry32,
+  pickMorphDistractors,
   scheduleReview,
   shuffleInPlace,
+  type MorphChoiceCandidate,
+  type MorphDrillChoice,
   type ReviewRating,
 } from "../study";
 
@@ -221,7 +224,7 @@ async function renderParsingTab(
   let workSlug = "";
   let uposFilter = "";
   let vocabFocus: "all" | "known" | "learning" = "all";
-  let items: MorphDrillItem[] = [];
+  let items: (MorphDrillItem & { choices: MorphDrillChoice[] })[] = [];
   let idx = 0;
   let score = 0;
   let answered = false;
@@ -345,14 +348,26 @@ async function renderParsingTab(
 
   const loadSet = async () => {
     stage.innerHTML = `<p class="muted">Preparing parsing set…</p>`;
-    items = await db.call("getMorphDrills", {
+    const raw = await db.call("getMorphDrills", {
       readerId,
       workSlug: workSlug || undefined,
       upos: uposFilter ? uposFilter.split(",") : undefined,
       vocabFocus,
-      choiceCount: 4,
       limit: 10,
     });
+    const labelOf = (ud: string) => pack.describeMorph(ud).form;
+    items = [];
+    for (const item of raw.items) {
+      if (items.length >= 10) break;
+      const sameSet = new Set(item.sameLemmaMorphs);
+      const pool: MorphChoiceCandidate[] = [
+        ...item.sameLemmaMorphs.map((ud) => ({ ud, sameLemma: true })),
+        ...(raw.morphsByUpos[item.upos] ?? []).filter((ud) => !sameSet.has(ud)).map((ud) => ({ ud, sameLemma: false })),
+      ];
+      const choices = pickMorphDistractors(item.morph, pool, { count: 3, labelOf });
+      if (choices.length < 2) continue;
+      items.push({ ...item, choices });
+    }
     idx = 0;
     score = 0;
     answered = false;
