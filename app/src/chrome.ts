@@ -39,6 +39,11 @@ export function renderTopbar(options: TopbarOptions): string {
     return `${sep}${inner}`;
   }).join("");
 
+  const parentCrumb = options.crumbs.length >= 2 ? options.crumbs[options.crumbs.length - 2] : undefined;
+  const backHtml = parentCrumb?.href
+    ? `<a class="crumb-back" href="${parentCrumb.href}">‹ <span>${esc(parentCrumb.label)}</span></a>`
+    : "";
+
   const outlineBtn = options.reading?.hasOutline
     ? `<button class="bar-btn" type="button" id="tb-outline" aria-pressed="${options.reading.outlineOpen}" title="Toggle outline (o)">Contents</button><span class="bar-sep"></span>`
     : "";
@@ -58,7 +63,7 @@ export function renderTopbar(options: TopbarOptions): string {
   }
 
   const readerNav = options.readerId
-    ? `<span class="bar-group">`
+    ? `<span class="bar-group mobile-hide">`
       + `<a class="bar-link${options.activeNav === "lexicon" ? " is-active" : ""}" href="#/${esc(options.readerId)}/lexicon">Lexicon</a>`
       + `<a class="bar-link${options.activeNav === "search" ? " is-active" : ""}" href="#/${esc(options.readerId)}/search">Search</a>`
       + `<a class="bar-link${options.activeNav === "study" ? " is-active" : ""}" href="#/${esc(options.readerId)}/study">Study</a>`
@@ -72,18 +77,60 @@ export function renderTopbar(options: TopbarOptions): string {
     scriptBtn = `<button class="bar-btn" type="button" id="tb-script" title="Switch script">${esc(nextLabel)}</button>`;
   }
 
+  // Compact mobile/narrow popover for reading layout, marks, reader nav, and theme.
+  const hasMenu = Boolean(options.readerId || options.reading);
+  const menuClass = options.reading ? "compact-reading-only" : "mobile-only";
+  const menuBtn = hasMenu
+    ? `<button class="bar-btn ${menuClass}" type="button" id="tb-menu" aria-expanded="false" aria-haspopup="true" aria-controls="tb-menu-pop">${options.reading ? "Aa" : "Menu"}</button>`
+    : "";
+  const menuPopHtml = hasMenu
+    ? `<div class="tb-menu-pop no-print" id="tb-menu-pop" hidden role="menu">
+        ${options.reading?.hasTranslation
+          ? `<div class="tb-menu-section">
+              <span class="tb-menu-label">Layout</span>
+              <div class="tb-menu-seg" role="group" aria-label="Reading layout">
+                ${(["parallel", "veil", "source"] as const).map((m) => {
+                  const label = m === "parallel" ? "Parallel" : m === "veil" ? "Veil" : "Source";
+                  return `<button type="button" class="tb-seg-btn" data-read-mode="${m}" aria-pressed="${options.reading!.mode === m}">${label}</button>`;
+                }).join("")}
+              </div>
+            </div>`
+          : ""}
+        ${options.reading
+          ? `<button type="button" class="tb-menu-row" id="tb-menu-marks" aria-pressed="${options.reading.marksOn}">
+              <span>Vocabulary marks</span>
+              <span class="tb-menu-state">${options.reading.marksOn ? "On" : "Off"}</span>
+            </button>`
+          : ""}
+        ${options.readerId
+          ? `<div class="tb-menu-nav">
+              <a class="tb-menu-link${options.activeNav === "lexicon" ? " is-active" : ""}" href="#/${esc(options.readerId)}/lexicon">Lexicon</a>
+              <a class="tb-menu-link${options.activeNav === "search" ? " is-active" : ""}" href="#/${esc(options.readerId)}/search">Search</a>
+              <a class="tb-menu-link${options.activeNav === "study" ? " is-active" : ""}" href="#/${esc(options.readerId)}/study">Study</a>
+            </div>`
+          : ""}
+        <button type="button" class="tb-menu-row" id="tb-menu-theme">
+          <span>Appearance</span>
+          <span class="tb-menu-state">◐ Toggle</span>
+        </button>
+      </div>`
+    : "";
+
   return `<header class="topbar no-print">
     <div class="topbar-left">
       ${outlineBtn}
-      <nav class="crumbs" aria-label="Breadcrumb">${crumbsHtml}</nav>
+      ${backHtml}
+      <nav class="crumbs${backHtml ? " has-mobile-back" : ""}" aria-label="Breadcrumb">${crumbsHtml}</nav>
     </div>
     <div class="topbar-right">
       ${readingControls}
       ${readerNav}
       ${scriptBtn}
-      <button class="bar-btn" type="button" id="tb-palette" title="Jump to passage, work, or command (⌘K or /)"><span class="kbd-hint">⌘K</span></button>
-      <button class="bar-btn icon-glyph" type="button" id="tb-theme" aria-label="Toggle dark mode" title="Toggle theme">◐</button>
+      ${menuBtn}
+      <button class="bar-btn" type="button" id="tb-palette" aria-label="Jump or search" title="Jump to passage, work, or command (⌘K or /)"><span class="kbd-hint desktop-only">⌘K</span><span class="mobile-only icon-search" aria-hidden="true">⌕</span></button>
+      <button class="bar-btn icon-glyph${hasMenu ? " mobile-hide" : ""}" type="button" id="tb-theme" aria-label="Toggle dark mode" title="Toggle theme">◐</button>
     </div>
+    ${menuPopHtml}
   </header>`;
 }
 
@@ -95,10 +142,47 @@ export function wireTopbar(options: {
   onMarksToggle?: () => void;
   onOutlineToggle?: () => void;
 }): () => void {
+  const menuBtn = document.getElementById("tb-menu");
+  const menuPop = document.getElementById("tb-menu-pop");
+  const closeMenu = () => {
+    if (!menuPop) return;
+    menuPop.hidden = true;
+    menuBtn?.setAttribute("aria-expanded", "false");
+  };
+
+  menuBtn?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (!menuPop) return;
+    const nextOpen = menuPop.hidden;
+    menuPop.hidden = !nextOpen;
+    menuBtn.setAttribute("aria-expanded", String(nextOpen));
+  });
+  menuPop?.addEventListener("click", (e) => {
+    if ((e.target as HTMLElement).closest("a")) closeMenu();
+  });
+
+  const onDocClick = (e: MouseEvent) => {
+    if (!menuPop || menuPop.hidden) return;
+    const t = e.target as Node;
+    if (!menuPop.contains(t) && !menuBtn?.contains(t)) closeMenu();
+  };
+  document.addEventListener("click", onDocClick);
+
   document.getElementById("tb-theme")?.addEventListener("click", toggleTheme);
-  document.getElementById("tb-palette")?.addEventListener("click", () => openCommandPalette());
-  document.getElementById("tb-outline")?.addEventListener("click", () => options.onOutlineToggle?.());
+  document.getElementById("tb-menu-theme")?.addEventListener("click", () => {
+    toggleTheme();
+    closeMenu();
+  });
+  document.getElementById("tb-palette")?.addEventListener("click", () => {
+    closeMenu();
+    openCommandPalette();
+  });
+  document.getElementById("tb-outline")?.addEventListener("click", () => {
+    closeMenu();
+    options.onOutlineToggle?.();
+  });
   document.getElementById("tb-marks")?.addEventListener("click", () => options.onMarksToggle?.());
+  document.getElementById("tb-menu-marks")?.addEventListener("click", () => options.onMarksToggle?.());
   document.querySelectorAll<HTMLButtonElement>("[data-read-mode]").forEach((btn) => {
     btn.addEventListener("click", () => options.onModeChange?.(btn.dataset.readMode as ReadingMode));
   });
@@ -112,8 +196,13 @@ export function wireTopbar(options: {
   });
 
   const onKey = (e: KeyboardEvent) => {
+    if (e.key === "Escape" && menuPop && !menuPop.hidden) {
+      closeMenu();
+      return;
+    }
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
+      closeMenu();
       openCommandPalette();
       return;
     }
@@ -123,11 +212,15 @@ export function wireTopbar(options: {
     }
     if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey) {
       e.preventDefault();
+      closeMenu();
       openCommandPalette();
     }
   };
   document.addEventListener("keydown", onKey);
-  return () => document.removeEventListener("keydown", onKey);
+  return () => {
+    document.removeEventListener("keydown", onKey);
+    document.removeEventListener("click", onDocClick);
+  };
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -150,7 +243,7 @@ export function openCommandPalette(): void {
     <div class="palette-input-wrap">
       <input class="palette-input" id="cr-palette-input" type="search" autocomplete="off" spellcheck="false"
         placeholder="Jump to citation (e.g. 1.23, Aen. 1.157), work, or search…" />
-      <span class="kbd-hint">Esc</span>
+      <button class="palette-close" type="button" id="cr-palette-close" aria-label="Close"><span class="kbd-hint desktop-only">Esc</span><span class="mobile-only" aria-hidden="true">×</span></button>
     </div>
     <ul class="palette-list" id="cr-palette-list" role="listbox"></ul>
   </div>`;
@@ -335,6 +428,7 @@ export function openCommandPalette(): void {
     const item = (e.target as HTMLElement).closest<HTMLLIElement>("[data-idx]");
     if (item) execute(Number(item.dataset.idx));
   });
+  backdrop.querySelector("#cr-palette-close")?.addEventListener("click", close);
   backdrop.addEventListener("click", (e) => {
     if (e.target === backdrop) close();
   });

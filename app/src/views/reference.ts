@@ -86,7 +86,7 @@ export async function renderLexicon(root: HTMLElement, readerId: string, initial
       <thead>
         <tr>
           <th>Lemma</th>
-          <th>Class</th>
+          <th class="lex-col-class">Class</th>
           <th>Gloss</th>
           <th class="num">Count</th>
           <th class="num">Status</th>
@@ -96,8 +96,8 @@ export async function renderLexicon(root: HTMLElement, readerId: string, initial
         ${page.rows.map((r) => {
           const pos = pack.describeMorph(r.morph).pos;
           return `<tr>
-            <td><a href="#/${encodeURIComponent(readerId)}/lemma/${r.id}" lang="${esc(pack.code)}">${esc(r.lemma)}</a></td>
-            <td class="muted" style="font-style:italic">${esc(pos)}</td>
+            <td><a href="#/${encodeURIComponent(readerId)}/lemma/${r.id}" lang="${esc(pack.code)}">${esc(r.lemma)}</a><span class="lex-pos-sub">${esc(pos)}</span></td>
+            <td class="lex-col-class muted" style="font-style:italic">${esc(pos)}</td>
             <td>${esc(r.gloss)}</td>
             <td class="num">${r.count.toLocaleString("en")}</td>
             <td class="num">

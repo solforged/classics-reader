@@ -160,6 +160,7 @@ export async function renderWorkView(
       </div>
     </main>
 
+    <div class="desk-scrim no-print" id="desk-scrim" aria-hidden="true"></div>
     <div class="sel-bar no-print" id="sel-bar" hidden role="toolbar" aria-label="Mark selected words"></div>
 
     <aside class="scholia no-print" id="scholia" aria-live="polite" aria-label="Word analysis">
@@ -208,6 +209,12 @@ export async function renderWorkView(
     setMarksEnabled(marksOn);
     syncBodyClasses();
     document.getElementById("tb-marks")?.setAttribute("aria-pressed", String(marksOn));
+    const menuMarks = document.getElementById("tb-menu-marks");
+    if (menuMarks) {
+      menuMarks.setAttribute("aria-pressed", String(marksOn));
+      const stateEl = menuMarks.querySelector(".tb-menu-state");
+      if (stateEl) stateEl.textContent = marksOn ? "On" : "Off";
+    }
   };
 
   const openScholia = () => {
@@ -353,6 +360,10 @@ export async function renderWorkView(
     if (prev) void inspectWord(prev, false, false);
   });
   document.getElementById("sc-close")?.addEventListener("click", closeScholia);
+  document.getElementById("desk-scrim")?.addEventListener("click", () => {
+    if (scholiaOpen) closeScholia();
+    if (outlineOpen && window.innerWidth < 1120) setDeskOutline(false);
+  });
 
   // Delegate familiarity & save-card actions inside scholia margin.
   scholiaBody.addEventListener("click", async (e) => {
@@ -551,12 +562,20 @@ export async function renderWorkView(
       ${resetBtn}`;
     selBarEl.hidden = false;
 
-    const placeBelow = minT < 92;
-    const barW = selBarEl.offsetWidth || 260;
-    const cx = Math.min(window.innerWidth - barW / 2 - 12, Math.max(barW / 2 + 12, (minL + maxR) / 2));
-    selBarEl.style.left = `${cx}px`;
-    selBarEl.style.top = placeBelow ? `${maxB + 10}px` : `${minT - 10}px`;
-    selBarEl.classList.toggle("is-below", placeBelow);
+    const dockBottom = window.innerWidth <= 760 || window.matchMedia("(pointer: coarse)").matches;
+    selBarEl.classList.toggle("is-docked", dockBottom);
+    if (dockBottom) {
+      selBarEl.style.left = "";
+      selBarEl.style.top = "";
+      selBarEl.classList.remove("is-below");
+    } else {
+      const placeBelow = minT < 92;
+      const barW = selBarEl.offsetWidth || 260;
+      const cx = Math.min(window.innerWidth - barW / 2 - 12, Math.max(barW / 2 + 12, (minL + maxR) / 2));
+      selBarEl.style.left = `${cx}px`;
+      selBarEl.style.top = placeBelow ? `${maxB + 10}px` : `${minT - 10}px`;
+      selBarEl.classList.toggle("is-below", placeBelow);
+    }
   };
 
   let selRaf = 0;
@@ -567,12 +586,15 @@ export async function renderWorkView(
       updateSelBar();
     });
   };
-  document.addEventListener("selectionchange", scheduleSelUpdate);
-  textEl.addEventListener("mousedown", (e) => {
-    const inSource = Boolean((e.target as HTMLElement).closest(".col.source"));
+  const onPointerStart = (e: Event) => {
+    const inSource = Boolean((e.target as HTMLElement | null)?.closest?.(".col.source"));
     textEl.classList.toggle("is-selecting-source", inSource);
-  });
+  };
+  document.addEventListener("selectionchange", scheduleSelUpdate);
+  textEl.addEventListener("mousedown", onPointerStart);
+  textEl.addEventListener("touchstart", onPointerStart, { passive: true });
   textEl.addEventListener("mouseup", scheduleSelUpdate);
+  textEl.addEventListener("touchend", scheduleSelUpdate, { passive: true });
   selBarEl.addEventListener("mousedown", (e) => e.preventDefault());
   selBarEl.addEventListener("click", async (e) => {
     const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-sel-act]");
