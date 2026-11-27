@@ -1,0 +1,125 @@
+---
+// Sources and licences of the Old Church Slavonic Reader (src/pages/sources.astro).
+import { JOINED, LACUNAE, RENUMBER } from "./alignment";
+import { PROIEL_COMMIT, SOURCES, WIKTIONARY_SHA } from "./sources";
+
+const pins = Object.entries(SOURCES).map(([file, [url, sha]]) => ({ file, url, sha }));
+const lacunae = Object.entries(LACUNAE).flatMap(([book, verses]) => verses.map((verse) => `${book} ${verse}`));
+---
+<h2>Old Church Slavonic</h2>
+<dl>
+  <dt>The PROIEL treebank’s Codex Marianus</dt>
+  <dd>
+    Every word’s form, lemma, part of speech, morphology and punctuation come from PROIEL’s <code>marianus.xml</code>,
+    in PROIEL XML, as <a href="https://syntacticus.org/">Syntacticus</a> publishes it
+    (<a href="https://github.com/syntacticus/syntacticus-treebank-data">syntacticus-treebank-data</a>,
+    commit <code>{PROIEL_COMMIT.slice(0, 12)}</code>). The annotation is by Marek Majer, Hanne Martine Eckhoff and others,
+    and every sentence is marked reviewed. The file is
+    marked <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, so this reader’s Old Church
+    Slavonic text and annotation, and the word data built from them, may be reused only for non-commercial purposes,
+    with attribution and under the same licence. The reader shows each word as the treebank prints it, with its
+    punctuation and the lection marks of the manuscript (⁘, <i>кⷰ҇</i> for the end of a reading). A few words the
+    manuscript writes together (<i>родось</i>, <i>родо</i> + <i>сь</i>) are one written word with two analyses.
+  </dd>
+  <dt>Vatroslav Jagić’s edition (1883)</dt>
+  <dd>
+    The text is Jagić’s <i>Quattuor evangeliorum versionis palaeoslovenicae Codex Marianus glagoliticus</i> (Berlin, 1883),
+    which transcribes the Glagolitic manuscript into Cyrillic letter for letter, as the Corpus Cyrillo-Methodianum
+    Helsingiense (Jouko Lindstedt) digitized it; the edition is in the public domain. The manuscript has lost its first
+    leaves and its last: Matthew begins at 5:24 and John breaks off at 21:17. Inside its chapters it lacks
+    {lacunae.join(", ")}: a lost leaf in John, and verses its scribe left out.
+  </dd>
+  <dt>Morphology</dt>
+  <dd>
+    PROIEL’s tags are converted to Universal Dependencies (<code>scripts/core/proiel-morph.ts</code>; the build stops on
+    any tag or value the conversion does not know). PROIEL tags adjectives and participles as weak or strong; in Old
+    Church Slavonic these are the long (definite) and short forms, and the reader calls them so. Its subjunctive is the
+    conditional (<i>би</i>, <i>бисте</i>), and the resultative participle in <i>-лъ</i> is the one that forms the
+    perfect. <i>бꙑти</i> is the auxiliary. Where PROIEL leaves a value undecided (accusative or genitive), the reader says so.
+  </dd>
+  <dt>Lemmas</dt>
+  <dd>
+    PROIEL’s lemmas are normalized Old Church Slavonic spellings. The reader shows them without the treebank’s homograph
+    numbers, with names capitalized, and with the Cyrillic <i>е</i> where the treebank typed a Latin <i>e</i>. Lookup
+    ignores case and marks and folds the variant letters of the manuscripts and dictionaries
+    (<i>ꙇ</i>, <i>і</i> and <i>и</i>; <i>ѹ</i> and <i>оу</i>; <i>ѥ</i> and <i>е</i>; <i>ѡ</i> and <i>о</i>).
+  </dd>
+</dl>
+
+<h2>The Greek</h2>
+<dl>
+  <dt>PROIEL’s alignment with the Greek New Testament</dt>
+  <dd>
+    PROIEL aligns nine words in ten of the Marianus with the word of its Greek New Testament (Tischendorf’s text,
+    <code>greek-nt.xml</code>, same commit and licence) that they translate. For each lemma the word panel lists the Greek
+    lemmas its words translate, with how often (<i>глаголати</i>: λέγω in 884 of 1,022 places, λαλέω in 118). A Greek lemma
+    is listed when it is the most frequent or renders at least one word in twenty, and at least two; at most six are
+    listed. The Slavonic follows a Byzantine Greek text, so the alignment is close but not exact.
+  </dd>
+  <dt>Jeffrey Dodson, <i>Greek Lexicon of the New Testament</i></dt>
+  <dd>
+    Each Greek lemma is glossed with the short definition of Dodson’s lexicon, which is in the public domain, from the
+    <a href="https://github.com/biblicalhumanities/Dodson-Greek-Lexicon">Biblical Humanities repository</a>’s TEI
+    (CC0), found by its headword or, failing that, by its headword without accents.
+  </dd>
+</dl>
+
+<h2>English</h2>
+<dl>
+  <dt>The King James Version (1611)</dt>
+  <dd>
+    Public domain, taken from <a href="https://www.gutenberg.org/ebooks/10">Project Gutenberg’s ebook #10</a>, one verse
+    to a row. Jagić numbers the verses as the King James Version does except in a few places
+    (<code>corpora/slavonic/alignment.ts</code>): his John 1:39–52 are the King James 1:38–51; the Marianus has the woes
+    of Matthew 23:13 and 23:14 in the other order, and each stands in the row of the King James verse it translates;
+    it has no Luke 17:36, so its 17:36 is the King James 17:37. {JOINED.length} King James verses
+    ({JOINED.join(", ")}) are in the verse Jagić numbers before them, and stand in its row. The build stops if a
+    verse is out of place or if one of these {Object.keys(RENUMBER).length + JOINED.length} exceptions goes unused.
+  </dd>
+</dl>
+
+<h2>Dictionary</h2>
+<dl>
+  <dt>Wiktionary, Old Church Slavonic entries</dt>
+  <dd>
+    The entries of <a href="https://en.wiktionary.org/">English Wiktionary</a> as <a href="https://kaikki.org/">kaikki.org</a>
+    extracts them, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (and GFDL). They
+    cover the lemmas of about five words in six; the Greek covers nearly all the rest. The reader keeps an extract of
+    the entries for the Marianus’s lemmas in <code>corpora/slavonic/data/wiktionary.jsonl</code> (SHA-256
+    <code>{WIKTIONARY_SHA.slice(0, 12)}…</code>); <code>bun corpora/slavonic/fetch.ts --kaikki</code> rewrites it from
+    kaikki.org’s current file.
+  </dd>
+  <dt>The typeface</dt>
+  <dd>
+    The Old Church Slavonic is set in <a href="https://github.com/slavonic/Monomakh">Monomakh</a> (Slavonic Computing
+    Initiative, SIL Open Font License), which has the early Cyrillic letters, the titlo and the letters written above
+    the line.
+  </dd>
+</dl>
+
+<h2>Pinned files</h2>
+<p>
+  The build downloads these files into <code>.cache/sources/slavonic</code> and stops if a file’s SHA-256 is not the
+  one below.
+</p>
+<table class="pins">
+  <thead><tr><th>File</th><th>SHA-256</th></tr></thead>
+  <tbody>
+    {pins.map(({ file, url, sha }) => <tr><td><a href={url}><code>{file}</code></a></td><td><code>{sha}</code></td></tr>)}
+  </tbody>
+</table>
+
+<style>
+  .pins {
+    border-collapse: collapse;
+    font-size: 0.8rem;
+  }
+  .pins th, .pins td {
+    text-align: left;
+    padding: 0.2rem 0.8rem 0.2rem 0;
+    vertical-align: top;
+  }
+  .pins code {
+    overflow-wrap: anywhere;
+  }
+</style>

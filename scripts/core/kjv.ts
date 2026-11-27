@@ -40,3 +40,32 @@ export function parseKjvBook(source: string, title: string, next: string, chapte
   }
   return verses;
 }
+
+/** The books of the New Testament as Gutenberg titles them, by PROIEL's citation codes, in order. */
+export const NEW_TESTAMENT: readonly (readonly [code: string, title: string])[] = [
+  ["MATT", "The Gospel According to Saint Matthew"], ["MARK", "The Gospel According to Saint Mark"],
+  ["LUKE", "The Gospel According to Saint Luke"], ["JOHN", "The Gospel According to Saint John"],
+  ["ACTS", "The Acts of the Apostles"], ["ROM", "The Epistle of Paul the Apostle to the Romans"],
+  ["1COR", "The First Epistle of Paul the Apostle to the Corinthians"],
+  ["2COR", "The Second Epistle of Paul the Apostle to the Corinthians"],
+  ["GAL", "The Epistle of Paul the Apostle to the Galatians"], ["EPH", "The Epistle of Paul the Apostle to the Ephesians"],
+  ["PHIL", "The Epistle of Paul the Apostle to the Philippians"],
+  ["COL", "The Epistle of Paul the Apostle to the Colossians"],
+  ["1THESS", "The First Epistle of Paul the Apostle to the Thessalonians"],
+  ["2THESS", "The Second Epistle of Paul the Apostle to the Thessalonians"],
+  ["1TIM", "The First Epistle of Paul the Apostle to Timothy"], ["2TIM", "The Second Epistle of Paul the Apostle to Timothy"],
+  ["TIT", "The Epistle of Paul the Apostle to Titus"], ["PHILEM", "The Epistle of Paul the Apostle to Philemon"],
+  ["HEB", "The Epistle of Paul the Apostle to the Hebrews"], ["JAS", "The General Epistle of James"],
+  ["1PET", "The First Epistle General of Peter"], ["2PET", "The Second General Epistle of Peter"],
+  ["1JOHN", "The First Epistle General of John"], ["2JOHN", "The Second Epistle General of John"],
+  ["3JOHN", "The Third Epistle General of John"], ["JUDE", "The General Epistle of Jude"],
+  ["REV", "The Revelation of Saint John the Divine"],
+];
+
+/** The verses of a New Testament book other than Revelation, by its PROIEL code ("MARK"). */
+export function parseKjvNt(source: string, code: string): KjvVerse[] {
+  const at = NEW_TESTAMENT.findIndex(([c]) => c === code);
+  const next = NEW_TESTAMENT[at + 1];
+  if (at < 0 || !next) throw new Error(`KJV: no New Testament book ${code} followed by another`);
+  return parseKjvBook(source, NEW_TESTAMENT[at]![1], next[1]);
+}

@@ -22,6 +22,7 @@ is the first. The other readers keep their names until their languages gain more
 - **The Dante Reader**: the Divine Comedy, all 100 cantos, in Dante's Italian.
 - **The Machiavelli Reader**: *Il Principe*, the dedication and all 26 chapters, *Dell'arte della guerra*, the proemio and all seven books, and the *Discorsi sopra la prima deca di Tito Livio*, the dedication and all three books, in Italian.
 - **The Muqaddimah Reader**: Ibn Khaldūn's preface, the Introduction, and Book One's preface and six prefatory discussions, in Arabic.
+- **The Old Church Slavonic Reader**: the four Gospels of the Codex Marianus, in Old Church Slavonic.
 
 For possible additions, see [What to read next](docs/reader-candidates.md): candidate works, first passages to try, and the texts and language support each would need.
 
@@ -467,6 +468,34 @@ ignores vowel marks and tatweel, treats the hamza seats (أ إ آ ٱ) as ا, ى 
 inflection tables. The library shelves the reader under Classical Arabic. Credits are in
 `corpora/muqaddimah/Sources.astro`.
 
+## The Old Church Slavonic Reader
+
+The four Gospels of the Codex Marianus, a Glagolitic manuscript of about 1000, one work per Gospel
+and one row per verse, beside the King James Version. The text is Jagić's Cyrillic transcription
+(1883) as the PROIEL treebank annotates it, every sentence reviewed: **CC BY-NC-SA 4.0**, so the
+reader's Old Church Slavonic data is for non-commercial use only. Citations read `OCS Mt 5.24`.
+
+The manuscript begins at Matthew 5:24 and lacks John before 1:23 and after 21:17. Rows run from the
+first verse of each chapter it has to the last; a verse it lacks inside them shows the English
+alone. Jagić numbers a few verses otherwise than the King James Version: `alignment.ts` places
+them, and the build stops on a verse out of place or an exception it does not use.
+
+The shared PROIEL conversion (`scripts/core/proiel-morph.ts`) converts the tags; the pack calls
+PROIEL's weak and strong adjectives long and short, and its subjunctive the conditional. Lemmas
+are PROIEL's without homograph numbers.
+
+The word panel shows Wiktionary's entry, from an extract kept in `data/wiktionary.jsonl`, which
+covers five words in six. It also shows the Greek the word translates. PROIEL aligns nine words in
+ten with its Greek New Testament; the panel lists the Greek lemmas each lemma renders, with their
+counts and the glosses of Dodson's lexicon of the Greek New Testament (public domain).
+
+A word without a Wiktionary entry takes its lexicon gloss from that Greek.
+
+Search folds case, titlos, breathings and the variant letters, and accepts Latin letters as
+Wiktionary romanizes them (`bogu` finds *богъ*). The text is set in Monomakh (OFL, `src/fonts/`),
+which has the early Cyrillic letters and the letters written above the line. Credits are in
+`corpora/slavonic/Sources.astro`.
+
 ## Building
 
 ```sh
@@ -494,6 +523,7 @@ READER=analects bun run fetch    # Kyoto treebank, Legge, Unihan, Wiktionary
 READER=dante bun run fetch       # UD_Italian-Old, Gutenberg Italian and Longfellow, Toynbee, Wiktionary (streams 650 MB)
 READER=machiavelli bun run fetch # Ricci, Thomson, Liber Liber's Arte and Discorsi, Wiktionary (streams 650 MB); the CoNLL-U, Farneworth and the aligned English of the Discorsi are in the repo
 READER=muqaddimah bun run fetch  # OpenITI text, Lane's Lexicon; the CoNLL-U, English and Wiktionary extract are in the repo
+READER=slavonic bun run fetch    # PROIEL's Marianus and Greek New Testament, KJV, Dodson (about 50 MB); the Wiktionary extract is in the repo
 # then READER=<id> bun run data and bun run build:<id> for each
 
 bun run build:site     # every reader's data and site, and the library → dist/site/
@@ -606,10 +636,10 @@ scripts/core/        what every build shares: outputs, data types, analysis tabl
   `scripts/core/analyses.ts` deduplicates analyses and tags candidates. `scripts/core/pack.ts`
   (`scripts/pack.ts`) builds `dist/packs/`, and `scripts/deploy-vercel.ts` deploys `dist/app/` and
   `dist/packs/` to Vercel.
-- `scripts/core/proiel.ts` reads treebanks in PROIEL XML (ISWOC's Old English) and turns a run of
-  tokens into a line of written words; `proiel-morph.ts` converts PROIEL tags to UD, with each
-  language's auxiliaries, possessives and quantifiers. `scripts/core/kjv.ts` reads a book of
-  Project Gutenberg's King James Bible.
+- `scripts/core/proiel.ts` reads treebanks in PROIEL XML (ISWOC's Old English, PROIEL's Codex
+  Marianus) and turns a run of tokens into a line of written words; `proiel-morph.ts` converts
+  PROIEL tags to UD, with each language's auxiliaries, possessives and quantifiers.
+  `scripts/core/kjv.ts` reads a book of Project Gutenberg's King James Bible.
 - `packs/non/`: Old Norse. The build helpers hold the form index for unannotated words
   (`forms.ts`), dictionary loading (`lexicon.ts`), Wiktionary tables (`paradigms.ts`), tables
   generated from Zoëga's grammar notes and from proper names (`inflect/`, validated against
@@ -636,6 +666,13 @@ scripts/core/        what every build shares: outputs, data types, analysis tabl
   the pack labels UD morphology (`morph.ts`). The build helpers parse Lane's Lexicon from Perseus's
   TEI with its Buckwalter transliteration converted to Arabic (`lane.ts`, `buckwalter.ts`), make
   and read the Wiktionary extract (`wiktionary.ts`) and look a lemma up by lemma and root (`lexicon.ts`).
+- `packs/chu/`: Old Church Slavonic. Lookup folds case, titlos, the letters written above the line
+  and the manuscripts' variant letters (`spelling.ts`); `morph.ts` labels the PROIEL conversion's
+  morphology with the shared labels of `src/lang/proiel.ts`.
+- `scripts/core/proiel-bible.ts` builds a reader of New Testament books from a PROIEL treebank:
+  rows by King James verse, Wiktionary entries (`scripts/core/wiktionary.ts`) and the Greek each
+  lemma translates (`packs/grc/build/equivalents.ts`). `scripts/core/fetch.ts` downloads pinned
+  sources and keeps a reader's Wiktionary extract.
 - `corpora/edda/`: the Edda build (`build.ts`, `catalog.ts`) and its parsers (`lib/`: `eae.ts`,
   `bugge.ts`, `bellows.ts`, `snorra.ts`, Bellows's name index `names.ts`). It fails if an
   alignment misses or repeats a unit. `alignment/<slug>.json` is the curated row-by-row crosswalk

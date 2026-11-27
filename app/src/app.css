@@ -93,6 +93,27 @@ input, select { font: inherit; color: inherit; }
 }
 .col.source:lang(lzh) { font-size: 1.18em; line-height: 1.95; }
 
+/* Old Church Slavonic (packs/chu). EB Garamond lacks most early Cyrillic letters (ꙑ ѧ ѩ ꙇ ѕ), the titlo and the
+   letters written above the line; Monomakh (Slavonic Computing Initiative, OFL: src/fonts/Monomakh-OFL.txt), drawn
+   after early Cyrillic manuscripts, has them all. It is one file, not subsets by script, because a titlo must come from
+   the font of the letter it stands over. It is used for Cyrillic and the combining marks only, so Latin and
+   punctuation keep EB Garamond, and it has no italic, so none is faked. */
+@font-face {
+  font-family: "Monomakh";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("../../src/fonts/Monomakh-Regular.woff2") format("woff2");
+  unicode-range: U+0300-036F, U+0400-052F, U+1C80-1C8A, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F, U+2058;
+}
+/* The serif is redefined, not only the font: components that set var(--serif) on their own text (the outline) take it. */
+[lang="cu"] {
+  --serif: "Monomakh", "EB Garamond Variable", "EB Garamond", Georgia, serif;
+  font-family: var(--serif);
+  font-style: normal;
+}
+.col.source[lang="cu"] { font-size: 1em; line-height: 1.8; }
+
 [lang="hbo"] {
   font-size: 1.15em;
   font-family: "SBL Hebrew", "Ezra SIL", "Noto Serif Hebrew", "Frank Ruehl CLM", "David CLM", "Cardo", "Times New Roman", "Arial Hebrew", var(--serif);
