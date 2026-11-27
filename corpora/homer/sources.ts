@@ -56,6 +56,13 @@ export const LSJ_PARTS = LSJ_FILES.length;
 const AGDT = `https://raw.githubusercontent.com/PerseusDL/treebank_data/${AGDT_COMMIT}/v2.1/Greek/texts`;
 const PERSEUS = `https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/${PERSEUS_COMMIT}/data/tlg0012`;
 
+// Wiktionary's Ancient Greek entries (CC BY-SA 4.0), as extracted by kaikki.org, give the inflection tables. kaikki
+// republishes the 400 MB dump weekly, so the build reads an extract kept in the repository (data/wiktionary.jsonl,
+// pinned here); `bun corpora/homer/fetch.ts --kaikki` streams the current dump and rewrites it.
+export const KAIKKI_URL = "https://kaikki.org/dictionary/Ancient%20Greek/kaikki.org-dictionary-AncientGreek.jsonl";
+/** SHA-256 of data/wiktionary.jsonl. */
+export const WIKTIONARY_SHA = "4dba03ce8237f5c7cd949cdd9e6bc7493cc880ce1456dd81150bd26812fb6f8d";
+
 /** Cache path → [URL, SHA-256]. */
 export const SOURCES: Readonly<Record<string, readonly [string, string]>> = {
   "agdt-iliad.xml": [`${AGDT}/tlg0012.tlg001.perseus-grc1.tb.xml`, "1a7cacbc9460a7acce4a6c7004007619dd8acf1f6e210b3d9f8a3d3e2518c8d9"],
