@@ -555,32 +555,38 @@ function structuralMismatchPenalty(targetRaw: Readonly<Record<string, string[]>>
 export function pickMorphDistractors(
   targetUd: string,
   candidates: readonly MorphChoiceCandidate[],
-  options: { count?: number; rng?: () => number } = {},
+  options: { count?: number; rng?: () => number; labelOf?: (ud: string) => string } = {},
 ): MorphDrillChoice[] {
   const count = Math.max(1, options.count ?? 3);
   const rng = options.rng ?? Math.random;
+  const labelOf = options.labelOf;
   const targetSig = inflectionSignature(targetUd);
   if (!targetSig) return [];
+  const targetLabel = labelOf ? labelOf(targetUd) : "";
+  if (labelOf && !targetLabel) return [];
   const targetRaw = parseMorph(targetUd).feats;
 
-  // Keep the best representative UD string per distinct inflectional signature.
-  const bestBySig = new Map<string, { ud: string; score: number }>();
+  // Keep the best representative UD string per distinct rendered label (or inflectional signature when no pack is supplied).
+  const bestByKey = new Map<string, { ud: string; score: number }>();
   for (const cand of candidates) {
     const sig = inflectionSignature(cand.ud);
     if (!sig || sig.upos !== targetSig.upos || sig.key === targetSig.key) continue;
     const diff = featureDiffCount(targetSig.feats, sig.feats);
     if (diff === 0) continue;
+    const label = labelOf ? labelOf(cand.ud) : "";
+    if (labelOf && (!label || label === targetLabel)) continue;
     const candRaw = parseMorph(cand.ud).feats;
     const score =
       Math.abs(diff - 1.3) * 3
       + (cand.sameLemma ? -3.5 : 0)
       + structuralMismatchPenalty(targetRaw, candRaw, targetSig.upos);
-    const prev = bestBySig.get(sig.key);
-    if (!prev || score < prev.score) bestBySig.set(sig.key, { ud: cand.ud, score });
+    const dedupKey = labelOf ? label : sig.key;
+    const prev = bestByKey.get(dedupKey);
+    if (!prev || score < prev.score) bestByKey.set(dedupKey, { ud: cand.ud, score });
   }
 
-  if (!bestBySig.size) return [];
-  const ranked = [...bestBySig.values()]
+  if (!bestByKey.size) return [];
+  const ranked = [...bestByKey.values()]
     .map((entry) => ({ ud: entry.ud, sortScore: entry.score + rng() * 0.8 }))
     .sort((a, b) => a.sortScore - b.sortScore);
 

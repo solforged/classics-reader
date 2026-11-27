@@ -198,6 +198,50 @@ describe("web shell pure HTML renderers", () => {
     expect(html).toContain("state, polity");
   });
 
+  test("renderWordPanelBody renders multi-paragraph Toynbee names with clickable Commedia citations", () => {
+    const danteSite: PackedSiteMeta = {
+      ...site,
+      id: "dante",
+      sides: [
+        { id: "it", role: "source", label: "Italian" },
+        { id: "en", role: "translation", label: "English", lang: "en" },
+      ],
+    };
+    const html = renderWordPanelBody({
+      readerId: "dante",
+      workSlug: "inferno-5",
+      cite: "5.115",
+      tokIdx: 0,
+      word: "Francesca",
+      site: danteSite,
+      pack: itaPack,
+      analyses: [
+        { id: 1, lemmaId: 7, lemma: "Francesca", homograph: "", morph: "PROPN", src: "e", seg: null, count: 1 },
+      ],
+      dicts: {
+        Francesca: {
+          entries: {
+            toynbee: [{
+              head: "Francesca",
+              sections: [{ senses: [{ gloss: "<p>Daughter of Guido da Polenta, Inf. 5.116; cf. Purg. 12.49–51 and Par. 16.112–14.</p><p>Second paragraph.</p>" }] }],
+              works: ["inferno-5"],
+            }],
+          },
+        },
+      },
+      partDicts: {},
+      paradigms: {},
+      vocab: {},
+      cards: [],
+    });
+    expect(html).toContain('class="dict-article name-entry"');
+    expect(html).not.toContain('<p class="name-gloss">');
+    expect(html).toContain('<a class="cite-ref" href="#/dante/read/inferno-5?cite=5.116">Inf. 5.116</a>');
+    expect(html).toContain('<a class="cite-ref" href="#/dante/read/purgatorio-12?cite=12.49">Purg. 12.49–51</a>');
+    expect(html).toContain('<a class="cite-ref" href="#/dante/read/paradiso-16?cite=16.112">Par. 16.112–14</a>');
+    expect(html).toContain("<p>Second paragraph.</p>");
+  });
+
   test("renderWordPanelBody renders Old Norse paradigm tables with highlighted cell", () => {
     const nonSite: PackedSiteMeta = {
       ...site,
@@ -405,10 +449,25 @@ describe("in-context morphology parsing drills", () => {
           { ud: "NOUN Case=Gen|Definite=Def|Gender=Masc|Number=Sing" },
         ],
       },
+      {
+        name: "Italian verb (labelOf dedups unmarked Voice=Act and skips empty labels)",
+        pack: itaPack,
+        target: "VERB Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act",
+        pool: [
+          { ud: "VERB Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin" }, // same rendered label!
+          { ud: "VERB Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act", sameLemma: true },
+          { ud: "VERB Aspect=Perf|Mood=Ind|Number=Sing|Person=2|Tense=Past|VerbForm=Fin|Voice=Act", sameLemma: true },
+          { ud: "VERB Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass" },
+        ],
+      },
     ];
 
     for (const c of cases) {
-      const choices = pickMorphDistractors(c.target, c.pool, { count: 3, rng: mulberry32(42) });
+      const choices = pickMorphDistractors(c.target, c.pool, {
+        count: 3,
+        rng: mulberry32(42),
+        labelOf: (ud) => c.pack.describeMorph(ud).form,
+      });
       expect(choices.length).toBe(4);
       expect(choices.filter((ch) => ch.correct)).toHaveLength(1);
       const renderedForms = choices.map((ch) => c.pack.describeMorph(ch.morph).form);
@@ -416,6 +475,13 @@ describe("in-context morphology parsing drills", () => {
       for (const f of renderedForms) expect(f.length).toBeGreaterThan(0);
       expect(new Set(renderedForms).size).toBe(choices.length);
     }
+
+    // Empty-form targets (Italian possessive pronoun with no gender/number) are skipped when labelOf is provided.
+    expect(pickMorphDistractors(
+      "PRON Person=2|Poss=Yes|PronType=Prs",
+      [{ ud: "PRON Number=Sing|Person=2|PronType=Prs" }],
+      { labelOf: (ud) => itaPack.describeMorph(ud).form },
+    )).toEqual([]);
 
     // Spot-check Old English, Sanskrit, Italian, and Classical Chinese signature handling.
     expect(angPack.describeMorph("ADJ Case=Dat|Degree=Pos|Gender=Masc|Number=Sing|Strength=Strong").form).toContain("dative");

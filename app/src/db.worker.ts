@@ -32,6 +32,7 @@ import type {
   LexiconPage,
   LexiconRow,
   MorphDrillItem,
+  MorphDrillSet,
   OutlineEntry,
   ParadigmDrillItem,
   ProgressRecord,
@@ -56,7 +57,6 @@ import {
   computeWorkCoverage,
   inflectionSignature,
   mulberry32,
-  pickMorphDistractors,
   rankPassagesIPlusOne,
   scheduleReview,
   shuffleInPlace,
@@ -64,7 +64,6 @@ import {
   VOCAB_KNOWN,
   VOCAB_LEARNING,
   VOCAB_NEW,
-  type MorphChoiceCandidate,
   type VocabStatus,
 } from "./study";
 
@@ -1653,7 +1652,8 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     });
   },
 
-  getMorphDrills({ readerId, workSlug, upos, vocabFocus = "all", choiceCount = 4, limit = 10, seed }): MorphDrillItem[] {
+  getMorphDrills({ readerId, workSlug, upos, vocabFocus = "all", limit = 10, seed }): MorphDrillSet {
+    const empty: MorphDrillSet = { items: [], morphsByUpos: {} };
     const corpusDb = getPackDb(`corpus-${readerId}.db`);
     const meta = readMetaMap(corpusDb);
     const langCode = meta.lang_code!;
@@ -1671,7 +1671,7 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
       if (list) list.push(m.ud);
       else morphsByUpos.set(sig.upos, [m.ud]);
     }
-    if (!morphById.size) return [];
+    if (!morphById.size) return empty;
 
     const userVocab = loadUserVocabMap(langCode);
     const lemmaById = new Map<number, { lemma: string; homograph: string; upos: string; gloss: string; status: VocabStatus }>();
@@ -1699,11 +1699,11 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
       }
       set.add(m.ud);
     }
-    if (!analysisById.size) return [];
+    if (!analysisById.size) return empty;
 
     const worksMap = loadWorksMap(corpusDb);
     const targetWorkId = workSlug ? [...worksMap.entries()].find(([, w]) => w.slug === workSlug)?.[0] : undefined;
-    if (workSlug && targetWorkId === undefined) return [];
+    if (workSlug && targetWorkId === undefined) return empty;
 
     const dbRows = queryRows<{ id: number; work_id: number; ord: number; cite: string; src_text: string; tr_text: string | null; layout_json: string | null; tok_blob: Uint8Array }>(
       corpusDb,
@@ -1712,7 +1712,7 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
         : "SELECT id, work_id, ord, cite, src_text, tr_text, layout_json, tok_blob FROM rows",
       targetWorkId !== undefined ? [targetWorkId] : undefined,
     );
-    if (!dbRows.length) return [];
+    if (!dbRows.length) return empty;
 
     // Sample a shuffled subset of rows so drill generation stays O(limit) even on huge corpora.
     const rowOrder = shuffleInPlace(dbRows.map((_, i) => i), rng);
@@ -1760,20 +1760,17 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
 
     candidates.sort((a, b) => a.tier - b.tier || a.rand - b.rand);
 
-    const distractorCount = Math.min(5, Math.max(1, choiceCount - 1));
+    const maxItems = limit * 2;
     const items: MorphDrillItem[] = [];
+    const usedUpos = new Set<string>();
     for (const c of candidates) {
-      if (items.length >= limit) break;
+      if (items.length >= maxItems) break;
       const morphInfo = morphById.get(c.morphId)!;
+      const uposPool = morphsByUpos.get(morphInfo.upos) ?? [];
+      if (uposPool.length < 2) continue;
       const lemmaInfo = lemmaById.get(c.lemmaId)!;
-      const sameLemmaSet = lemmaMorphs.get(c.lemmaId) ?? new Set<string>();
-      const choicePool: MorphChoiceCandidate[] = [];
-      for (const ud of sameLemmaSet) choicePool.push({ ud, sameLemma: true });
-      for (const ud of morphsByUpos.get(morphInfo.upos) ?? []) {
-        if (!sameLemmaSet.has(ud)) choicePool.push({ ud, sameLemma: false });
-      }
-      const choices = pickMorphDistractors(morphInfo.ud, choicePool, { count: distractorCount, rng });
-      if (choices.length < 2) continue;
+      const sameLemmaMorphs = [...(lemmaMorphs.get(c.lemmaId) ?? [])];
+      usedUpos.add(morphInfo.upos);
 
       const w = worksMap.get(c.row.work_id)!;
       const excerpt = extractTokenExcerpt(c.row.cite, c.row.src_text, c.row.layout_json, c.tok, 80);
@@ -1794,11 +1791,13 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
         gloss: lemmaInfo.gloss,
         upos: morphInfo.upos,
         morph: morphInfo.ud,
-        choices,
+        sameLemmaMorphs,
         vocabStatus: lemmaInfo.status,
       });
     }
-    return items;
+    const poolRecord: Record<string, string[]> = {};
+    for (const u of usedUpos) poolRecord[u] = morphsByUpos.get(u) ?? [];
+    return { items, morphsByUpos: poolRecord };
   },
 
   async getParadigmDrills({
