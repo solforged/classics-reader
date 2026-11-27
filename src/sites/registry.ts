@@ -8,7 +8,7 @@ export const READERS = {
   homer: { pack: "grc" },
   oldenglish: { pack: "ang" },
   analects: { pack: "lzh" },
-  genesis: { pack: "hbo" },
+  tanakh: { pack: "hbo" },
   dante: { pack: "ita" },
   machiavelli: { pack: "ita" },
   muqaddimah: { pack: "ara" },

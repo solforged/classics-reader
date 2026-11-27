@@ -10,7 +10,7 @@ chapter or paragraph per row.
 - **The Aeneid Reader**: Vergil's Aeneid, book 1, in Latin.
 - **The Old English Reader**: *Apollonius of Tyre* and the West-Saxon Gospel of Mark.
 - **The Homer Reader**: the Iliad and the Odyssey, book 1 of each, in Greek.
-- **The Genesis Reader**: Genesis 1–11 in Hebrew.
+- **The Tanakh Reader**: the whole Hebrew Bible, all 39 books, in Hebrew and Aramaic.
 - **The Analects Reader**: the Analects of Confucius, all 20 books, in Classical Chinese.
 - **The Dante Reader**: the Divine Comedy, all 100 cantos, in Dante's Italian.
 - **The Machiavelli Reader**: *Il Principe*, the dedication and all 26 chapters, *Dell'arte della guerra*, the proemio and all seven books, and the *Discorsi sopra la prima deca di Tito Livio*, the dedication and all three books, in Italian.
@@ -165,19 +165,27 @@ entries cut after a whole sense; 45 lemmas are found only by ignoring an accent 
 ignores accents, breathings and case (`μηνιν` finds *μῆνιν*). Credits are in
 `corpora/homer/Sources.astro`.
 
-## The Genesis Reader
+## The Tanakh Reader
 
-Genesis 1–11, one verse per row, in the Westminster Leningrad Codex with the lemma and morphology of
-the Open Scriptures Hebrew Bible (CC BY 4.0), beside the Jewish Publication Society's translation
-(1917). The Hebrew keeps its vowel points and drops the cantillation marks; it reads right to left
-(`LanguagePack.dir`), with the English in the left column. A written word holds one to four
-morphemes (preposition, article, conjunction, stem, pronominal suffix) and opens a card for each.
-Lemmas are Brown–Driver–Briggs headwords through the Open Scriptures Hebrew Lexicon; 85 entries that
-have no definition there (mostly names) show the lexicon's gloss. Where the text is read otherwise than
-written, the reader prints the reading (qere) and its panel names the written form (ketiv). Chapters
-form the outline, and go-to accepts `Gen 3:1`, `3.1` or a bare chapter number.
-Search ignores points and accents and folds final letters (`בראשית` finds *בְּרֵאשִׁית*). Credits
-are in `corpora/genesis/Sources.astro`.
+The 39 books of the Hebrew Bible, one work per book and one verse per row, in the Westminster
+Leningrad Codex with the lemma and morphology of the Open Scriptures Hebrew Bible (CC BY 4.0),
+beside the Jewish Publication Society's translation (1917), in the order of the printed Hebrew
+Bible: Torah, Nevi'im, Ketuvim. The Hebrew keeps its vowel points and drops the cantillation
+marks; it reads right to left, with the English on the left.
+
+A written word holds one to four morphemes (preposition, article, conjunction, stem, suffix) and
+opens a card for each. The Aramaic of Daniel and Ezra has its own stems and the Aramaic entries of
+the lexicon.
+
+Lemmas are Brown–Driver–Briggs headwords through the Open Scriptures Hebrew Lexicon;
+1,894 entries without a definition there (mostly names) show the lexicon's gloss. Where a word is
+read otherwise than written, the reader prints the qere and its card names the ketiv.
+
+eBible's JPS numbers the verses as the King James Version does but marks where each Hebrew verse
+begins; the build cuts the English at those marks (`corpora/tanakh/lib/jps.ts`, corrections in
+`alignment.ts`). Chapters form the outline, and go-to accepts `Gen 3:1`, `1 Sam 3:4`, `Ps 23` or a
+bare chapter number. Search ignores points and accents and folds final letters (`בראשית` finds
+*בְּרֵאשִׁית*). Credits are in `corpora/tanakh/Sources.astro`.
 
 ## The Analects Reader
 
@@ -292,7 +300,7 @@ and not reproduced), reviewed by a second reader against the Arabic and swept fo
 has 71 translator's notes, which mark emendations, uncertain readings and the edition's repetitions.
 It is not a published translation, and Rosenthal's, which is in copyright, was not used. Search
 ignores vowel marks and tatweel, treats the hamza seats (أ إ آ ٱ) as ا, ى as ي and ة as ه
-(`عصبيه` finds `العصبية`). The Arabic reads right to left, as in the Genesis Reader. There are no
+(`عصبيه` finds `العصبية`). The Arabic reads right to left, as in the Tanakh Reader. There are no
 inflection tables. The library shelves the reader under Classical Arabic. Credits are in
 `corpora/muqaddimah/Sources.astro`.
 
@@ -315,7 +323,7 @@ bun run build:aeneid        # → dist/aeneid/
 
 READER=oldenglish bun run fetch  # ISWOC, Bosworth–Toller, Wiktionary, Thorpe, KJV (about 230 MB)
 READER=homer bun run fetch       # AGDT, Perseus Greek and English, Autenrieth, Middle Liddell, LSJ (about 335 MB)
-READER=genesis bun run fetch     # OSHB, Open Scriptures lexicon, JPS 1917
+READER=tanakh bun run fetch      # OSHB (39 books), Open Scriptures lexicon, JPS 1917 (about 35 MB)
 READER=analects bun run fetch    # Kyoto treebank, Legge, Unihan, Wiktionary
 READER=dante bun run fetch       # UD_Italian-Old, Gutenberg Italian and Longfellow, Toynbee, Wiktionary (streams 650 MB)
 READER=machiavelli bun run fetch # Ricci, Thomson, Liber Liber's Arte and Discorsi, Wiktionary (streams 650 MB); the CoNLL-U, Farneworth and the aligned English of the Discorsi are in the repo
@@ -440,8 +448,8 @@ scripts/core/        what every build shares: outputs, data types, analysis tabl
 - `packs/grc/`: Ancient Greek. The build helpers read the AGDT (`agdt.ts`, tags to UD), convert
   Beta Code (`beta.ts`), parse the three Perseus lexica (`lexica.ts`) and find headwords
   (`headwords.ts`).
-- `packs/hbo/`: Biblical Hebrew. The build helpers read OSHB (`oshb.ts`), convert its morphology
-  codes to UD (`morph.ts`) and resolve lemmas to BDB (`lexicon.ts`, `bdb.ts`).
+- `packs/hbo/`: Biblical Hebrew and Aramaic. The build helpers read OSHB (`oshb.ts`), convert its
+  morphology codes to UD (`morph.ts`) and resolve lemmas to BDB (`lexicon.ts`, `bdb.ts`).
 - `packs/lzh/`: Classical Chinese. The build helpers read Kyoto CoNLL-U (`conllu.ts`), label its
   features (`morph.ts`) and build entries from Unihan and Wiktionary (`unihan.ts`,
   `wiktionary.ts`, `dictionary.ts`).
@@ -462,7 +470,7 @@ scripts/core/        what every build shares: outputs, data types, analysis tabl
   for Greenough and Williams (`lib/perseus.ts`), and the word-by-word pairing with LASLA
   (`alignment.ts`). It fails if a line's word count differs from LASLA's, if Greenough's and
   Williams's paragraphs differ, or if a listed reading is no longer in the text.
-- `corpora/oldenglish/`, `corpora/homer/`, `corpora/genesis/`, `corpora/analects/`,
+- `corpora/oldenglish/`, `corpora/homer/`, `corpora/tanakh/`, `corpora/analects/`,
   `corpora/machiavelli/`, `corpora/muqaddimah/`: the same shape as the Aeneid (pinned `sources.ts`,
   `fetch.ts`, parsers in `lib/`, exception tables in `alignment.ts`, plus `names.ts` for Old English
   names and `annotation.ts` for Homer's treebank repairs; Machiavelli's build is `build.ts`, which runs
