@@ -2,8 +2,12 @@
 
 Static parallel-text readers modelled on [The Aristotle Reader](https://aristotle.johnhboyer.com).
 Each reader is one site built from the same pages: the original language sits beside an English
-translation (in the public domain, except the Muqaddimah Reader's new one and the Pindar Reader's
-CC BY-SA one), one aligned stanza, verse, chapter or paragraph per row.
+translation (in the public domain, except the Muqaddimah Reader's new one and Svarlien's CC BY-SA
+Pindar), one aligned stanza, verse, chapter or paragraph per row.
+
+The readers began as one author or work each ("The Homer Reader"). As they grow, a language's texts
+become one reader named for the language, with each author a collection in it: **Ancient Greek**
+is the first. The other readers keep their names until their languages gain more texts.
 
 - **The Edda Reader**: the Poetic and Prose Eddas in Old Norse.
 - **The Gītā Reader**: the Bhagavadgītā, all 18 chapters, in Sanskrit (IAST or Devanagari).
@@ -11,8 +15,7 @@ CC BY-SA one), one aligned stanza, verse, chapter or paragraph per row.
 - **The Horace Reader**: Horace's Odes, all four books, in Latin.
 - **The Cicero Reader**: the four speeches *In Catilinam*, *De Senectute* and *De Amicitia*, in Latin.
 - **The Old English Reader**: *Apollonius of Tyre* and the West-Saxon Gospel of Mark.
-- **The Homer Reader**: the Iliad and the Odyssey, book 1 of each, in Greek.
-- **The Pindar Reader**: the 45 victory odes, Olympian, Pythian, Nemean and Isthmian, in Greek.
+- **Ancient Greek**: Homer's Iliad and Odyssey, book 1 of each, and Pindar's 45 victory odes.
 - **The Tanakh Reader**: the whole Hebrew Bible, all 39 books, in Hebrew and Aramaic.
 - **The Analects Reader**: the Analects of Confucius, all 20 books, in Classical Chinese.
 - **The Dante Reader**: the Divine Comedy, all 100 cantos, in Dante's Italian.
@@ -214,20 +217,21 @@ Participles land on the participle's row, as Wiktionary does not decline them. 9
 inflected words ISWOC annotates get a Wiktionary table; the rest, mostly names, show their attested
 forms.
 
-## The Homer Reader
+## Ancient Greek
 
-Iliad 1 and Odyssey 1 in the Monro–Allen text from Perseus, with lemma and morphology from the
-Ancient Greek Dependency Treebank 2.1 (CC BY-SA 3.0 US), which annotates that text. The treebank's
-line citations are unreliable in Odyssey 1.95–269, so `corpora/homer/alignment.ts` pairs words by
-sequence; `annotation.ts` lists the 23 tokens the treebank leaves untagged or splits wrongly and the
-lemmas it misspells, and the build stops on an entry it does not use. Each row is a Loeb page (a
-Perseus card), with A. T. Murray's prose translation of the same page (1924 and 1919, public domain);
-Murray's five-line marks fall mid-sentence and are not used. Lines are numbered as in the Aeneid
-(`Il. 1.33`). *οὐδέ* and *μηδέ*, which the treebank divides, open two cards. The dictionaries are
-Autenrieth's Homeric dictionary, the Middle Liddell and LSJ (Perseus, CC BY-SA), with LSJ's longest
-entries cut after a whole sense; 45 lemmas are found only by ignoring an accent and say so. Search
-ignores accents, breathings and case (`μηνιν` finds *μῆνιν*). Credits are in
-`corpora/homer/Sources.astro`.
+One reader at `/greek/`, with a collection page for each author (`/greek/homer/`, `/greek/pindar/`).
+The collections keep their own editions, annotation, translations and exception tables under
+`corpora/greek/<collection>/`, and share one dictionary lookup, one set of inflection tables, one
+lexicon and one search. The combined site forwards the old `/homer/` and `/pindar/` addresses to
+the new pages (`MOVED` in `src/sites/registry.ts`). Search ignores accents, breathings and case
+(`μηνιν` finds *μῆνιν*). Credits are in `corpora/greek/Sources.astro` and each collection's
+`Sources.astro`.
+
+The dictionaries are Autenrieth's Homeric dictionary, for Homer's lemmas only, then the Middle
+Liddell and LSJ (Perseus, CC BY-SA), with LSJ's longest entries cut after a whole sense
+(`packs/grc/build/lookup.ts`). A lemma found only by ignoring an accent says so. Names may lack an
+entry, as most of Pindar's do; any other lemma without one must be listed in a collection's
+`NO_ENTRY`.
 
 The word panel and lemma pages show Wiktionary's declension or conjugation, as in the Aeneid Reader.
 Where Wiktionary gives an Epic table beside the Attic one, the two are tabs, opening on the one that
@@ -235,18 +239,28 @@ has the clicked form; other dialects are left out. A verb's table holds every te
 Wiktionary gives, the dual where it has one, and its participles, declined from their own entries.
 
 A form the text uses that a table lacks is shown in italics beside it (*Ὀδυσῆος* by *Ὀδυσσῆος*),
-with accents, the movable nu and elision ignored (*ἐστιν* is *ἐστί*, *δʼ* is *δέ*). 92% of the
-inflected words the treebank annotates get a Wiktionary table, and 82% of their forms are in it.
-The build reads an 18 MB extract of kaikki.org's Ancient Greek dump, kept in
-`corpora/homer/data/wiktionary.jsonl` and pinned in `sources.ts`; `bun corpora/homer/fetch.ts
---kaikki` streams the current 400 MB dump and rewrites it.
+with accents, the movable nu and elision ignored (*ἐστιν* is *ἐστί*, *δʼ* is *δέ*). The build reads
+one extract of kaikki.org's Ancient Greek dump for every collection, kept in
+`corpora/greek/data/wiktionary.jsonl` and pinned in `corpora/greek/sources.ts`;
+`bun corpora/greek/fetch.ts --kaikki` streams the current 400 MB dump and rewrites it.
 
-## The Pindar Reader
+### Homer
+
+Iliad 1 and Odyssey 1 in the Monro–Allen text from Perseus, with lemma and morphology from the
+Ancient Greek Dependency Treebank 2.1 (CC BY-SA 3.0 US), which annotates that text. The treebank's
+line citations are unreliable in Odyssey 1.95–269, so `corpora/greek/homer/alignment.ts` pairs words
+by sequence; `annotation.ts` lists the 23 tokens the treebank leaves untagged or splits wrongly and
+the lemmas it misspells, and the build stops on an entry it does not use. Each row is a Loeb page (a
+Perseus card), with A. T. Murray's prose translation of the same page (1924 and 1919, public domain);
+Murray's five-line marks fall mid-sentence and are not used. Lines are numbered as in the Aeneid
+(`Il. 1.33`). *οὐδέ* and *μηδέ*, which the treebank divides, open two cards.
+
+### Pindar
 
 The Olympian, Pythian, Nemean and Isthmian odes in Sandys's Loeb text (1915) from Perseus, one work
 per ode, cited `O. 1.1`, `P. 4.200`, `N. 3.10`, `I. 2.5`. Each row is a strophe, antistrophe or
-epode. Lines are numbered as in the Homer Reader; Isthmian 4's half-lines 17b and 18b are printed
-with the lines before them.
+epode. Lines are numbered as in Homer; Isthmian 4's half-lines 17b and 18b are printed with the
+lines before them.
 
 The English is Diane Arnson Svarlien's (1990), which Perseus publishes under CC BY-SA 4.0. Her
 passages are keyed to the Greek line they open at and break where the strophes do. Her notes open
@@ -254,19 +268,14 @@ from the `n` markers.
 
 No treebank annotates Pindar by hand, so lemma and morphology come from GLAUx 2.1 (KU Leuven,
 CC BY-SA 4.0), a tagger's annotation of the same Perseus text. `packs/grc/build/glaux.ts` reads it
-and the Homer Reader's tag table converts it. It is not reviewed word by word.
+and Homer's tag table converts it. It is not reviewed word by word.
 
-`corpora/pindar/alignment.ts` pairs words by sequence, reading GLAUx's divided words (*οὐ* + *-δʼ*)
-and crases (*τω-* + *τωὔτʼ*). `annotation.ts` lists the slips in the Perseus text, the words GLAUx
-spells otherwise, and the lemmas no dictionary knows. Those are repaired from the LSJ's citation of
-the line where it has one (Doric *ταύταν* was a lemma of its own, *ἐσλῶν* a verb). The build stops
-on an entry it does not use.
-
-The dictionaries are the Middle Liddell and the LSJ (`packs/grc/build/lookup.ts`, shared with
-Homer). Most of Pindar's names are in neither, and only names may lack an entry. The Wiktionary
-tables work as in the Homer Reader, from a 28 MB extract in `corpora/pindar/data/wiktionary.jsonl`;
-Pindar's Doric forms are mostly shown in italics beside them. Credits are in
-`corpora/pindar/Sources.astro`.
+`corpora/greek/pindar/alignment.ts` pairs words by sequence, reading GLAUx's divided words (*οὐ* +
+*-δʼ*) and crases (*τω-* + *τωὔτʼ*). `annotation.ts` lists the slips in the Perseus text, the words
+GLAUx spells otherwise, and the lemmas no dictionary knows. Those are repaired from the LSJ's
+citation of the line where it has one (Doric *ταύταν* was a lemma of its own, *ἐσλῶν* a verb). The
+build stops on an entry it does not use. Pindar's Doric forms are mostly shown in italics beside
+Wiktionary's tables.
 
 ## The Tanakh Reader
 
@@ -437,8 +446,7 @@ READER=horace bun run fetch # LASLA's Odes and Aeneid, Perseus Latin and English
 READER=cicero bun run fetch # the same for Cicero's six works
 
 READER=oldenglish bun run fetch  # ISWOC, Bosworth–Toller, Wiktionary, Thorpe, KJV (about 230 MB)
-READER=homer bun run fetch       # AGDT, Perseus Greek and English, Autenrieth, Middle Liddell, LSJ (about 335 MB); the Wiktionary extract is in the repo
-READER=pindar bun run fetch      # Perseus Greek and Svarlien, GLAUx, Middle Liddell, LSJ (about 300 MB); the Wiktionary extract is in the repo
+READER=greek bun run fetch       # Autenrieth, Middle Liddell, LSJ, and each collection's texts and annotation (about 340 MB); the Wiktionary extract is in the repo
 READER=tanakh bun run fetch      # OSHB (39 books), Open Scriptures lexicon, JPS 1917 (about 35 MB)
 READER=analects bun run fetch    # Kyoto treebank, Legge, Unihan, Wiktionary
 READER=dante bun run fetch       # UD_Italian-Old, Gutenberg Italian and Longfellow, Toynbee, Wiktionary (streams 650 MB)
@@ -452,7 +460,7 @@ bun run preview:site   # serve dist/site/ (library at /, readers at /<id>/)
 bun run deploy:pages -- --no-data   # build for GitHub Pages and publish it
 
 bun run pack           # SQLite packs (.db, .db.zst, catalog.json) from generated/ → dist/packs/
-bun run pack aeneid homer         # pack specific readers (add --no-fts to omit FTS5)
+bun run pack aeneid greek         # pack specific readers (add --no-fts to omit FTS5)
 bun run app:dev        # offline-first web shell dev server (serves dist/packs/ at /packs/)
 bun run app:build      # build offline-first web shell → dist/app/
 bun run app:preview    # preview dist/app/ with dist/packs/
@@ -499,6 +507,7 @@ library/             the combined site's library page (astro.library.mjs)
 app/                 offline-first PWA web shell (Vite, SQLite WASM worker, OPFS)
 packs/<lang>/        a language: runtime pack (index.ts) and build helpers (build/)
 corpora/<id>/        a reader site: site.ts, Sources.astro, fetch.ts, build.ts, alignment data
+corpora/<id>/<col>/  a collection of a reader of several (corpora/greek/homer/)
 scripts/core/        what every build shares: outputs, data types, analysis table, HTML helpers, SQLite packs
 ```
 
@@ -597,10 +606,11 @@ scripts/core/        what every build shares: outputs, data types, analysis tabl
   number their sections differently.
 - `corpora/horace/`: the Odes build, of the same shape. It fails if an ode's word count differs from
   LASLA's, if Conington's odes or line counts change, or if a listed reading is no longer in the text.
-- `corpora/oldenglish/`, `corpora/homer/`, `corpora/pindar/`, `corpora/tanakh/`, `corpora/analects/`,
+- `corpora/greek/`: a reader of several collections, one directory each (see below).
+- `corpora/oldenglish/`, `corpora/tanakh/`, `corpora/analects/`,
   `corpora/machiavelli/`, `corpora/muqaddimah/`: the same shape as the Aeneid (pinned `sources.ts`,
   `fetch.ts`, parsers in `lib/`, exception tables in `alignment.ts`, plus `names.ts` for Old English
-  names and `annotation.ts` for Homer's treebank repairs and Pindar's GLAUx repairs; Machiavelli's build is `build.ts`, which runs
+  names; Machiavelli's build is `build.ts`, which runs
   `principe.ts`, `arte.ts` and `discorsi.ts`, the last for the *Discorsi*'s four works). Each build
   stops on an unexplained difference between its texts, on a morphology value with no English label,
   and on an exception it does not use. The Muqaddimah's `tools/` hold the annotation pipeline
@@ -610,6 +620,23 @@ scripts/core/        what every build shares: outputs, data types, analysis tabl
   `data/notes.tsv`.
 - `src/pages/`: home, works and collection pages (`[slug]`, rendering `src/components/WorkPage.astro`
   or `CollectionPage.astro`), search, lexicon, sources.
+
+## Readers of several collections
+
+`corpora/greek/` is the first reader of this kind. Its files:
+
+- `site.ts` joins the collections' sites. Each `<collection>/site.ts` is a `Collection`
+  (`src/sites/types.ts`): its info, groups, works and credits. A collection's `notes` (translator's
+  notes) override the site's.
+- `collections.ts` lists each collection's pinned sources, lemmas and build.
+- `build.ts` runs the collections' builds (`<collection>/build.ts`), which give works and lemma
+  counts (`common.ts`). It then looks the lemmas up, draws the tables and writes the outputs once.
+- `fetch.ts` fetches the shared dictionaries (`sources.ts`) and every collection's sources into
+  `.cache/sources/greek/`.
+- `Sources.astro` shows each collection's `Sources.astro`, then the dictionaries.
+
+A collection keeps the shape of a single-work reader: parsers in `lib/`, exception tables in
+`alignment.ts` and `annotation.ts` (Homer's treebank repairs, Pindar's GLAUx repairs).
 
 ## Edda alignment
 

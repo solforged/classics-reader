@@ -1,6 +1,6 @@
 // Where AGDT's annotation of Iliad 1 and Odyssey 1 is incomplete or wrong. The build throws on a token with no lemma or
 // tag that is not listed here, and on an entry that is never used.
-import type { AgdtWord } from "../../packs/grc/build/agdt";
+import type { AgdtWord } from "../../../packs/grc/build/agdt";
 
 /** A repair to one token: the fields it replaces. */
 export interface Patch {

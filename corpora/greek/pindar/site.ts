@@ -1,6 +1,7 @@
-// The Pindar Reader: the 45 victory odes in Greek (Sandys's Loeb text as Perseus gives it, with GLAUx's automatic
-// annotation of the same words) and Diane Arnson Svarlien's English, one strophe, antistrophe or epode per row.
-import type { ReaderSite, WorkInfo } from "../../src/sites/types";
+// Pindar: the 45 victory odes in Greek (Sandys's Loeb text as Perseus gives it, with GLAUx's automatic annotation of
+// the same words) and Diane Arnson Svarlien's English, one strophe, antistrophe or epode per row. A collection of the
+// Ancient Greek reader (corpora/greek/site.ts).
+import type { Collection, WorkInfo } from "../../../src/sites/types";
 
 const GROUPS = ["Olympian Odes", "Pythian Odes", "Nemean Odes", "Isthmian Odes"] as const;
 
@@ -69,39 +70,28 @@ const BOOKS: readonly { name: string; abbr: string; group: (typeof GROUPS)[numbe
   },
 ];
 
-export const site: ReaderSite = {
-  id: "pindar",
-  name: "The Pindar Reader",
-  shortName: "Pindar Reader",
-  homeTitle: "The Pindar Reader: the victory odes in Greek and English",
-  description: "Read Pindar’s 45 victory odes, the Olympian, Pythian, Nemean and Isthmian, in Greek with Diane Arnson Svarlien’s " +
-    "English translation, word-by-word grammar from the GLAUx corpus, Liddell and Scott, and full-text search.",
-  eyebrow: "Πίνδαρος · Ἐπίνικοι",
-  lede: "Pindar’s odes for victors at the Olympian, Pythian, Nemean and Isthmian games, in Greek with a facing English " +
-    "translation, strophe by strophe. Click any Greek word for its lemma, grammar and dictionary entries: the Middle " +
-    "Liddell and the LSJ. The grammar is the GLAUx corpus’s automatic annotation, not a hand-checked treebank.",
-  credits: "Greek text: Sir John Sandys’s Loeb edition (1915), public domain, via the Perseus Digital Library (encoding " +
-    '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Greek annotation: GLAUx 2.1, Alek ' +
-    'Keersmaekers, KU Leuven, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. English: Diane ' +
-    "Arnson Svarlien’s translation (1990), via Perseus, " + '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. ' +
-    "Dictionaries: the Middle Liddell (1889) and Liddell, Scott and Jones’s <i>Greek-English Lexicon</i> (1940), " +
-    'Perseus’s editions, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.',
-  corpus: "Pindar",
-  searchHint: "Accents, breathings and capitals are optional: <i>αριστον</i> finds <i>ἄριστον</i>, " +
-    "<i>ολυμπια</i> finds <i>Ὀλυμπίας</i>.",
-  searchPlaceholder: "e.g. ἄριστον, Ὀλυμπία, water",
-  countNote: "Counts use GLAUx’s automatic annotation. A written word that GLAUx divides (<i>οὐδέ</i> as <i>οὐ</i> + " +
-    "<i>δέ</i>, a crasis as its two words) counts once for each of its words. Glosses come from the Middle Liddell, then the LSJ.",
-  sides: [{ id: "grc", role: "source", label: "Greek" }, { id: "en", role: "translation", label: "English", lang: "en" }],
-  collections: [{ id: "odes", title: "Victory Odes" }],
+export const pindar: Collection = {
+  info: {
+    id: "pindar",
+    title: "Pindar",
+    subtitle: "Πίνδαρος · Ἐπίνικοι · the victory odes",
+    notes: {
+      credit: "Diane Arnson Svarlien’s note to her translation (1990), via the Perseus Digital Library.",
+      introLabel: "About this ode",
+    },
+  },
   groups: GROUPS,
+  credits: "Pindar: Sir John Sandys’s Loeb text (1915), public domain, via the Perseus Digital Library; annotation from " +
+    'GLAUx 2.1, Alek Keersmaekers, KU Leuven, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; ' +
+    "English: Diane Arnson Svarlien’s translation (1990), via Perseus, " +
+    '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.',
   works: BOOKS.flatMap((book) => book.odes.map(([english, summary], i): WorkInfo => ({
     slug: `${book.name.toLowerCase()}-${i + 1}`,
     abbr: `${book.abbr} ${i + 1}`,
     title: `${book.name} ${i + 1}`,
     english,
     summary,
-    collection: "odes",
+    collection: "pindar",
     group: book.group,
     levels: [{ name: "Ode" }, { name: "Line" }],
     sources: {
@@ -109,9 +99,4 @@ export const site: ReaderSite = {
       en: "Diane Arnson Svarlien (1990), Perseus Digital Library (CC BY-SA 4.0)",
     },
   }))),
-  sourceNotes: {},
-  notes: {
-    credit: "Diane Arnson Svarlien’s note to her translation (1990), via the Perseus Digital Library.",
-    introLabel: "About this ode",
-  },
 };

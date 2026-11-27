@@ -56,6 +56,29 @@ export interface CollectionInfo {
   subtitle?: string;
   /** Collection-page introduction (HTML). */
   intro?: string;
+  /** Translator's notes of this collection's English, in place of the site's (ReaderSite.notes). */
+  notes?: NotesInfo;
+}
+
+/** How a translation's notes and work introductions are labelled. */
+export interface NotesInfo {
+  /** Line under a note in the word panel, naming its author. */
+  credit: string;
+  /** Summary of a work's introduction. */
+  introLabel: string;
+}
+
+/**
+ * One collection of a reader made of several (corpora/<reader>/<collection>/site.ts): its works, its home-page groups
+ * and its credits. The reader's site.ts lists them in order and joins their parts.
+ */
+export interface Collection {
+  info: CollectionInfo;
+  /** Home-page groups in order; the collection's works name them. */
+  groups: readonly string[];
+  works: readonly WorkInfo[];
+  /** Home-page footer credits for the collection's texts and annotation (HTML). */
+  credits: string;
 }
 
 export interface ReaderSite {
@@ -97,6 +120,6 @@ export interface ReaderSite {
    * row before it. The reader then opens each prose row that does not carry on with ¶, so the edition's paragraphs show.
    */
   paragraphMarks?: true;
-  /** Translator's notes and introductions, when the translation has them. */
-  notes?: { credit: string; introLabel: string };
+  /** Translator's notes and introductions, when the translation has them; a collection may name its own. */
+  notes?: NotesInfo;
 }

@@ -19,7 +19,7 @@
 //
 // An article can run to 100 KB (the particle bi- has 30 KB in its first sense), which no word panel should fetch: an
 // article is cut to about `limit` characters after a whole sense, and a last sense says how many were left out, as the
-// Homer Reader does with the LSJ; a single sense longer than the limit is cut at its last clause end.
+// Greek reader does with the LSJ; a single sense longer than the limit is cut at its last clause end.
 import { readdir } from "node:fs/promises";
 import { DOMParser, type Element, type Node } from "@xmldom/xmldom";
 import type { Article, ArticleSection, Sense } from "../../../src/lib/dict";

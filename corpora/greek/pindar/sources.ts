@@ -1,4 +1,4 @@
-// Pinned sources for the Pindar Reader. Each file is checked against its SHA-256 after download.
+// Pinned sources of Pindar in the Ancient Greek reader. Each file is checked against its SHA-256 after download.
 //
 // Perseus canonical-greekLit (CC BY-SA 4.0): the Greek of Sir John Sandys's Loeb, The Odes of Pindar (1915; Perseus
 // scanned the 1937 reprint), perseus-grc2, and Diane Arnson Svarlien's English (1990), which she typed in for Perseus
@@ -6,22 +6,11 @@
 //
 // GLAUx v2.1 (Alek Keersmaekers, KU Leuven; Zenodo 10.5281/zenodo.17295426, CC BY-SA 4.0): lemma, part-of-speech tag
 // and syntax for every word of the same Perseus text, assigned automatically (no treebank annotates Pindar by hand).
-//
-// Dictionaries: the Middle Liddell and the LSJ, the files and pins of the Homer Reader (corpora/homer/sources.ts).
-import { LSJ_PARTS, lsjFile, SOURCES as HOMER } from "../homer/sources";
-
 export const PERSEUS_COMMIT = "6d5136fa5a7b50578a054e2217be0cab6badc935";
 export const GLAUX_COMMIT = "be838c1ac152a0a8380ffbb0844504d7d253c1d6"; // tag v2.1
-export { LSJ_PARTS, lsjFile };
 
 const PERSEUS = `https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/${PERSEUS_COMMIT}/data/tlg0033`;
 const GLAUX = `https://raw.githubusercontent.com/alekkeersmaekers/glaux/${GLAUX_COMMIT}/xml`;
-
-// Wiktionary's Ancient Greek entries (CC BY-SA 4.0), as extracted by kaikki.org, give the inflection tables: the build
-// reads an extract kept in data/wiktionary.jsonl, pinned here; `bun corpora/pindar/fetch.ts --kaikki` rewrites it.
-export const KAIKKI_URL = "https://kaikki.org/dictionary/Ancient%20Greek/kaikki.org-dictionary-AncientGreek.jsonl";
-/** SHA-256 of data/wiktionary.jsonl. */
-export const WIKTIONARY_SHA = "5a2bc1249a1970c3335edd40429b9c4b679b5687a0fb5b833912c1b4c2e12068";
 
 /** One book of the odes: its TLG work number, its Perseus English edition, and how the reader names it. */
 export interface Book {
@@ -60,14 +49,11 @@ const SHA: Readonly<Record<string, string>> = {
 };
 
 /** Cache path → [URL, SHA-256]. */
-export const SOURCES: Readonly<Record<string, readonly [string, string]>> = {
-  ...Object.fromEntries(BOOKS.flatMap((book) => {
-    const work = `${PERSEUS}/tlg${book.tlg}/tlg0033.tlg${book.tlg}`;
-    return [
-      [greekFile(book), [`${work}.perseus-grc2.xml`, SHA[greekFile(book)]!]],
-      [englishFile(book), [`${work}.perseus-${book.english}.xml`, SHA[englishFile(book)]!]],
-      [glauxFile(book), [`${GLAUX}/0033-${book.tlg}.xml`, SHA[glauxFile(book)]!]],
-    ];
-  })),
-  ...Object.fromEntries(Object.entries(HOMER).filter(([rel]) => rel === "middle-liddell.xml" || rel.startsWith("lsj/"))),
-};
+export const SOURCES: Readonly<Record<string, readonly [string, string]>> = Object.fromEntries(BOOKS.flatMap((book) => {
+  const work = `${PERSEUS}/tlg${book.tlg}/tlg0033.tlg${book.tlg}`;
+  return [
+    [greekFile(book), [`${work}.perseus-grc2.xml`, SHA[greekFile(book)]!]],
+    [englishFile(book), [`${work}.perseus-${book.english}.xml`, SHA[englishFile(book)]!]],
+    [glauxFile(book), [`${GLAUX}/0033-${book.tlg}.xml`, SHA[glauxFile(book)]!]],
+  ];
+}));

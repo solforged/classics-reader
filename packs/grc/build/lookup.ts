@@ -1,6 +1,6 @@
-// Looks up a Greek reader's lemmas in the dictionaries (Autenrieth's Homeric Dictionary when the reader uses it, the
-// Middle Liddell, the LSJ) and writes each lemma's dictionary record and lexicon gloss. Both Greek readers build
-// with it: the Homer Reader from AGDT's lemmas, the Pindar Reader from GLAUx's.
+// Looks up the Ancient Greek reader's lemmas in the dictionaries (Autenrieth's Homeric Dictionary for Homer's words, the
+// Middle Liddell, the LSJ) and writes each lemma's dictionary record and lexicon gloss: AGDT's lemmas for Homer,
+// GLAUx's for the other collections (corpora/greek/build.ts).
 import type { Article, DictHit } from "../../../src/lib/dict";
 import { abridge } from "../../../scripts/core/abridge";
 import { pack as greek } from "../index";
@@ -17,8 +17,10 @@ export interface LookupOptions {
   lemmaTokens: ReadonlyMap<string, number>;
   /** Reads a cached source file by its path under the reader's cache. */
   read: (rel: string) => Promise<string>;
-  /** Cache paths: Autenrieth (left out when absent), the Middle Liddell, and the LSJ's part n. */
-  files: { autenrieth?: string; liddell: string; lsj: (part: number) => string; lsjParts: number };
+  /** Cache paths: Autenrieth, the Middle Liddell, and the LSJ's part n. */
+  files: { autenrieth: string; liddell: string; lsj: (part: number) => string; lsjParts: number };
+  /** Homer's lemmas: those (and lemmas spelt like them) are looked up in Autenrieth's Homeric Dictionary, the first. */
+  homeric: ReadonlySet<string>;
   /** Lemmas no dictionary lists, with the reason: the lookup throws on any other, and on one that is listed. */
   noEntry: Readonly<Record<string, string>>;
   /** Share of tokens whose lemma must have a dictionary entry. */
@@ -50,10 +52,11 @@ const plain = (html: string): string =>
 /** A gloss that only sends the reader elsewhere ("see μάλα", "= ἕλωρ, Il. 1.4"): what it says and the word it names. */
 const REFERENCE = /^((?:see|=|v\.|Sup\. of|Comp\. of|poet\. form of)\s+([\p{Script=Greek}\u0345]+))/u;
 
-export async function lookUpLemmas({ lemmaTokens, read, files, noEntry: listed, minCoverage, names }: LookupOptions): Promise<Lookups> {
+export async function lookUpLemmas({ lemmaTokens, read, files, homeric, noEntry: listed, minCoverage, names }: LookupOptions): Promise<Lookups> {
   const lemmas = [...lemmaTokens.keys()];
   const wantedKeys = new Set(lemmas.map(looseKey));
   const wanted = (key: string) => wantedKeys.has(unaccent(key));
+  const homericKeys = new Set([...homeric].map(looseKey));
   const lsj: LexiconEntry[] = [];
   let lsjTotal = 0;
   for (let part = 1; part <= files.lsjParts; part++) {
@@ -63,7 +66,7 @@ export async function lookUpLemmas({ lemmaTokens, read, files, noEntry: listed, 
   }
   if (lsjTotal !== LSJ_ENTRIES) throw new Error(`The LSJ has ${lsjTotal} entries, expected ${LSJ_ENTRIES}`);
   const dictionaries = [
-    ...(files.autenrieth ? [{ id: "autenrieth", index: new HeadwordIndex(parseAutenrieth(await read(files.autenrieth), wanted)) }] : []),
+    { id: "autenrieth", index: new HeadwordIndex(parseAutenrieth(await read(files.autenrieth), (key) => homericKeys.has(unaccent(key)))) },
     { id: "middle-liddell", index: new HeadwordIndex(parseLiddell(await read(files.liddell), wanted)) },
     { id: "lsj", index: new HeadwordIndex(lsj) },
   ];
@@ -73,6 +76,7 @@ export async function lookUpLemmas({ lemmaTokens, read, files, noEntry: listed, 
   const noEntry: string[] = [];
   for (const lemma of lemmas) {
     const found = dictionaries.flatMap(({ id, index }) => {
+      if (id === "autenrieth" && !homericKeys.has(looseKey(lemma))) return [];
       const hit = index.find(lemma);
       return hit ? [{ id, found: hit }] : [];
     });

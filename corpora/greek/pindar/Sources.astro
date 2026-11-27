@@ -1,7 +1,6 @@
 ---
-// Sources and licences of the Pindar Reader (src/pages/sources.astro).
-import { LEXICA_COMMIT, REFWK_COMMIT } from "../homer/sources";
-import { LEMMA_FIXES, NO_ENTRY, TAG_PATCHES, TEXT_FIXES, VARIANTS } from "./annotation";
+// Sources and licences of Pindar in the Ancient Greek reader (corpora/greek/Sources.astro).
+import { LEMMA_FIXES, TAG_PATCHES, TEXT_FIXES, VARIANTS } from "./annotation";
 import { GLAUX_COMMIT, PERSEUS_COMMIT } from "./sources";
 
 const split = (key: string) => {
@@ -12,9 +11,7 @@ const textFixes = Object.entries(TEXT_FIXES).flatMap(([where, pairs]) => pairs.m
 const variants = Object.entries(VARIANTS).map(([key, form]) => ({ ...split(key), form }));
 const patches = Object.entries(TAG_PATCHES).map(([key, parts]) => ({ ...split(key), parts }));
 const fixes = Object.entries(LEMMA_FIXES);
-const noEntry = Object.entries(NO_ENTRY);
 ---
-<h2>Greek</h2>
 <dl>
   <dt>Pindar, <i>Olympian</i>, <i>Pythian</i>, <i>Nemean</i> and <i>Isthmian Odes</i>: Sir John Sandys (ed. and trans.), <i>The Odes of Pindar</i> (Loeb Classical Library, London: Heinemann, 1915)</dt>
   <dd>
@@ -49,7 +46,7 @@ const noEntry = Object.entries(NO_ENTRY);
   <dt>Morphology</dt>
   <dd>
     GLAUx uses the Ancient Greek Dependency Treebank’s nine-position tags, which are converted to Universal
-    Dependencies features by the table the Homer Reader uses (<code>packs/grc/build/agdt.ts</code>): the aorist is past
+    Dependencies features by the table used for Homer (<code>packs/grc/build/agdt.ts</code>): the aorist is past
     tense without aspect, the imperfect past imperfective, the perfect past perfective; the one form for middle and
     passive (<i>e</i>) reads “middle or passive”; nouns whose lemma is capitalized are proper nouns. GLAUx’s common
     gender (<i>c</i>, a form of either gender) has no gender feature.
@@ -95,10 +92,6 @@ const noEntry = Object.entries(NO_ENTRY);
       </ul>
     </details>
   </dd>
-</dl>
-
-<h2>English</h2>
-<dl>
   <dt>Diane Arnson Svarlien, <i>Odes</i> of Pindar (Perseus Project, 1990)</dt>
   <dd>
     Svarlien’s translation, which she typed in for Perseus, as Perseus publishes it: <code>tlg0033.tlg001.perseus-eng2</code>, <code>tlg002.perseus-eng3</code>, <code>tlg003.perseus-eng2</code> and <code>tlg004.perseus-eng2</code>, from the same pinned
@@ -112,39 +105,5 @@ const noEntry = Object.entries(NO_ENTRY);
     translates in passages, each marked with the Greek line it opens at, and her passages break where the Greek’s
     strophes do, so each row sets a strophe beside its English. Lines are numbered as in the Greek text, and a
     citation such as <i>P. 4.200</i> finds that line wherever it falls in a row.
-  </dd>
-</dl>
-
-<h2>Dictionaries</h2>
-<dl>
-  <dt>Henry G. Liddell and Robert Scott, <i>An Intermediate Greek-English Lexicon</i> (Oxford, 1889): the Middle Liddell</dt>
-  <dd>
-    Public domain; the digital text is Perseus’s, <a href="https://github.com/PerseusDL/canonical-pdlrefwk">canonical-pdlrefwk</a> at commit <code>{REFWK_COMMIT}</code>, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-  </dd>
-  <dt>Henry G. Liddell, Robert Scott and Henry S. Jones, <i>A Greek-English Lexicon</i>, 9th ed. (Oxford: Clarendon Press, 1940): the LSJ</dt>
-  <dd>
-    The Perseus Digital Library’s <a href="https://github.com/PerseusDL/lexica">lexica</a> repository at
-    commit <code>{LEXICA_COMMIT}</code> (27 files),
-    licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Only the entries for words the
-    odes use are kept, and those longer than about 14,000 characters of senses are cut after a whole sense.
-  </dd>
-  <dt>How a lemma finds its entries</dt>
-  <dd>
-    Each dictionary is searched for the lemma, ignoring the marks that dictionaries add and case, and then ignoring
-    accents. Most of Pindar’s names (his victors, their kin and cities) are in neither dictionary: those words show
-    their grammar but no entry. Every other lemma has an entry except these:
-    <ul>
-      {noEntry.map(([lemma, why]) => <li><i lang="grc">{lemma}</i>, {why}</li>)}
-    </ul>
-    The lexicon’s short gloss is the first translation in the first dictionary that has one.
-  </dd>
-  <dt>Wiktionary</dt>
-  <dd>
-    Ancient Greek entries by Wiktionary contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC
-    BY-SA 4.0</a>, as extracted by Wiktextract (<a href="https://kaikki.org/dictionary/Ancient%20Greek/">kaikki.org</a>),
-    give the declension and conjugation tables, Epic and Attic as tabs. Pindar writes a literary Doric
-    (<i>ἁμέρα</i> for <i>ἡμέρα</i>), so many of his forms are not in either table and are shown in italics beside it.
-    Words Wiktionary has no table for, mostly names, show the forms GLAUx attests. The extract is kept in the
-    repository.
   </dd>
 </dl>

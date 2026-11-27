@@ -7,8 +7,7 @@ export const READERS = {
   aeneid: { pack: "lat" },
   horace: { pack: "lat" },
   cicero: { pack: "lat" },
-  homer: { pack: "grc" },
-  pindar: { pack: "grc" },
+  greek: { pack: "grc" },
   oldenglish: { pack: "ang" },
   analects: { pack: "lzh" },
   tanakh: { pack: "hbo" },
@@ -18,6 +17,15 @@ export const READERS = {
 } as const satisfies Readonly<Record<string, { pack: string }>>;
 
 export type ReaderId = keyof typeof READERS;
+
+/**
+ * Readers that became a collection of another: the combined site (scripts/site.ts) forwards their old addresses, /<id>/
+ * to the collection's page and /<id>/<work>/ to the work's.
+ */
+export const MOVED: Readonly<Record<string, { reader: ReaderId; collection: string }>> = {
+  homer: { reader: "greek", collection: "homer" },
+  pindar: { reader: "greek", collection: "pindar" },
+};
 
 /** The reader READER names (default "edda"); throws on an unknown id. */
 export function readerId(id: string = process.env.READER ?? "edda"): ReaderId {
