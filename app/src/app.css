@@ -1077,6 +1077,9 @@ body.mode-veil .col.translation:hover {
   padding-top: 0.15rem;
 }
 .dict-article { margin: 0.35rem 0 0.65rem; overflow-wrap: anywhere; }
+.name-entry p { margin: 0.35rem 0; line-height: 1.5; }
+.dict .cite-ref { color: var(--accent); text-decoration: none; white-space: nowrap; }
+.dict .cite-ref:hover { text-decoration: underline; }
 .entry-headword { font-size: 1rem; }
 .entry-section { margin-top: 0.35rem; }
 .entry-grammar { color: var(--muted); font-size: 0.86em; line-height: 1.45; }

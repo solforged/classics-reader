@@ -139,8 +139,12 @@ document.getElementById("goto")?.addEventListener("submit", async (e) => {
 });
 
 // A link to a line inside a passage (#1.23) or to a stanza by its label opens there.
-const hashCite = decodeURIComponent(location.hash.slice(1));
-if (hashCite && !rowIds.has(hashCite)) goLocal(hashCite);
+const openHashCite = () => {
+  const hashCite = decodeURIComponent(location.hash.slice(1));
+  if (hashCite && !rowIds.has(hashCite)) goLocal(hashCite);
+};
+openHashCite();
+window.addEventListener("hashchange", openHashCite);
 
 // Citation links copy a stable URL.
 text.addEventListener("click", (e) => {
@@ -452,7 +456,14 @@ async function showWord(el: HTMLElement, fromHistory = false) {
     // A dictionary may record how the lemma is read (Chinese: pinyin and Middle Chinese), shown beside it.
     const reading = hits.get(lemma)?.reading;
     if (reading) block.querySelector(".lemma")!.insertAdjacentHTML("afterend", ` <span class="reading">${esc(reading)}</span>`);
-    const content = dictionaryHtml(hits.get(lemma), { lemma, morph, work: slug, parts, properNoun: source === "n" });
+    const content = dictionaryHtml(hits.get(lemma), {
+      lemma,
+      morph,
+      work: slug,
+      parts,
+      properNoun: source === "n",
+      citeHref: (w, c) => `${BASE}${w}/#${c}`,
+    });
     block.querySelector(".dict-slot")!.outerHTML = `<div class="dict">${content}</div>`;
   });
   applyScript(body);

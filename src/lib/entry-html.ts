@@ -107,7 +107,32 @@ function firstGlossHtml(packCode: string, dict: Dictionary, article: Article): s
   return enrich(packCode, dict, gloss ?? html, repeatedHead(article));
 }
 
-function entriesHtml(pack: LanguagePack, dict: Dictionary, articles: Article[], morph?: string): string {
+const COMMEDIA_CANTICA: Readonly<Record<string, string>> = {
+  Inf: "inferno",
+  Purg: "purgatorio",
+  Par: "paradiso",
+};
+const COMMEDIA_CITE = /\b(Inf|Purg|Par)\.\s*(\d+)\.(\d+)(?:–\d+(?:\.\d+)?)?/gu;
+
+/** Turns normalized Commedia citations ("Inf. 5.116", "Purg. 12.49–51") into links outside HTML tags. */
+function linkCitations(html: string, citeHref: (workSlug: string, cite: string) => string): string {
+  return html.split(/(<[^>]+>)/).map((part) => {
+    if (part.startsWith("<")) return part;
+    return part.replace(COMMEDIA_CITE, (match, abbr: string, canto: string, line: string) => {
+      const cantica = COMMEDIA_CANTICA[abbr];
+      if (!cantica) return match;
+      return `<a class="cite-ref" href="${esc(citeHref(`${cantica}-${canto}`, `${canto}.${line}`))}">${match}</a>`;
+    });
+  }).join("");
+}
+
+function entriesHtml(
+  pack: LanguagePack,
+  dict: Dictionary,
+  articles: Article[],
+  morph?: string,
+  citeHref?: (workSlug: string, cite: string) => string,
+): string {
   switch (dict.style) {
     case "article":
       return articles.map((article) => articleHtml(pack, dict, article, morph)).join("");
@@ -119,8 +144,12 @@ function entriesHtml(pack: LanguagePack, dict: Dictionary, articles: Article[], 
         `<p><i>${s.grammar ?? ""}</i> ${(s.senses ?? []).map((sense) => sense.gloss).join("; ")}</p>`)).join("");
     case "names":
       return articles.map((article) => {
-        const desc = article.sections[0]?.senses?.[0]?.gloss;
-        return `<p class="name-gloss"><b>${esc(article.head)}</b>${desc ? ` — ${desc}` : ""}</p>`;
+        const desc = article.sections[0]?.senses?.[0]?.gloss ?? "";
+        const body = citeHref && desc ? linkCitations(desc, citeHref) : desc;
+        if (desc.startsWith("<p>")) {
+          return `<article class="dict-article name-entry"><b class="entry-headword" data-entry-ui>${esc(article.head)}</b>${body}</article>`;
+        }
+        return `<p class="name-gloss"><b>${esc(article.head)}</b>${body ? ` — ${body}` : ""}</p>`;
       }).join("");
   }
 }
@@ -135,6 +164,8 @@ export interface DictionaryOptions {
   properNoun?: boolean;
   parts?: ReadonlyMap<string, DictHit | undefined>;
   fullTitles?: boolean;
+  /** Turns a normalized passage citation into an href for the current shell (Astro or PWA). */
+  citeHref?: (workSlug: string, cite: string) => string;
 }
 
 /** Renders dictionary source blocks for a given language pack. */
@@ -156,7 +187,7 @@ export function dictionaryHtmlFor(pack: LanguagePack, hit: DictHit | undefined, 
       if (!proper) continue;
       const work = options.work;
       const inWork = work ? all.filter((article) => article.works?.includes(work)) : [];
-      blocks.push(`<${heading}>${title}</${heading}>${entriesHtml(pack, dict, inWork.length ? inWork : all)}`);
+      blocks.push(`<${heading}>${title}</${heading}>${entriesHtml(pack, dict, inWork.length ? inWork : all, undefined, options.citeHref)}`);
       continue;
     }
     const noteText = hit.notes?.[dict.id];

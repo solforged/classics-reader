@@ -284,6 +284,7 @@ export function renderWordPanelBody(input: WordPanelRenderInput): string {
       work: workSlug,
       parts: partsMap,
       properNoun: first.src === "n",
+      citeHref: (w, c) => `#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(w)}?cite=${encodeURIComponent(c)}`,
     });
     const dictBlock = i > 0 && candidates && !enclitic
       ? `<details class="candidate-dictionary"><summary>Dictionary</summary><div class="dict">${dictHtml}</div></details>`
