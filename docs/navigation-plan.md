@@ -23,7 +23,7 @@ flowchart LR
 | Decision | State | Notes |
 |---|---|---|
 | Name of the whole site | Working name | "Classics Reader" (`classics-reader`) on the library page and as the first breadcrumb until a final name is chosen. Keep it in one place (the library layout) so a rename touches one file. |
-| Domain | Settled | `classics-reader.solforged.io`, set as `site` in `astro.config.mjs`. Readers live under `/edda/`, `/gita/`, `/aeneid/`, `/oldenglish/`, `/homer/`, `/genesis/`, `/analects/`. The host is chosen when Phase 4 is first deployed. |
+| Domain | Settled | `classics-reader.solforged.io`, set as `site` in `astro.config.mjs`. Readers live under `/edda/`, `/gita/`, `/aeneid/`, `/oldenglish/`, `/homer/`, `/tanakh/`, `/analects/`. The host is chosen when Phase 4 is first deployed. |
 | Licence wording | Deferred | The Aeneid's LASLA data and the Old English Reader's ISWOC data are CC BY-NC-SA. Each reader's sources page already states its licences; site-wide wording waits until the site is published. |
 
 ## Phase 1: Citations and breadcrumbs
@@ -144,7 +144,7 @@ page. The library page has a go-to box but no search across readers.
    `preview:site` serves `dist/site`.
 
 Acceptance: `bun run build:site && bun run preview:site` serves the library at `/` and the seven readers at
-`/edda/`, `/gita/`, `/aeneid/`, `/oldenglish/`, `/homer/`, `/genesis/`, `/analects/`; `Aen. 1.157` typed in
+`/edda/`, `/gita/`, `/aeneid/`, `/oldenglish/`, `/homer/`, `/tanakh/`, `/analects/`; `Aen. 1.157` typed in
 the Edda reader opens the Aeneid at
 line 157; each reader's own bundle still contains only its own language pack (check `dist/site/<id>/_astro`).
 
