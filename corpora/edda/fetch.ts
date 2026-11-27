@@ -45,20 +45,38 @@ export const SOURCES: Record<string, string> = {
   "lex/wiktionary-non.jsonl": "https://kaikki.org/dictionary/Old%20Norse/kaikki.org-dictionary-OldNorse.jsonl",
 };
 
+const mirrorsOf = (url: string): string[] => {
+  const m = /^https:\/\/www\.gutenberg\.org\/files\/(\d+)\/(.*)$/u.exec(url);
+  if (m) {
+    const [, id, rest] = m;
+    const dirs = id!.length > 1 ? id!.slice(0, -1).split("").join("/") : "0";
+    return [url, `https://gutenberg.pglaf.org/${dirs}/${id}/${rest}`];
+  }
+  return url.startsWith("https://www.gutenberg.org/")
+    ? [url, url.replace("https://www.gutenberg.org/", "https://gutenberg.pglaf.org/")]
+    : [url];
+};
+
 async function get(rel: string, url: string) {
   const dest = join(ROOT, rel);
   if (!force && (await exists(dest))) return console.log(`cached  ${rel}`);
   await mkdir(dirname(dest), { recursive: true });
-  for (let attempt = 1; ; attempt++) {
-    const res = await fetch(url, { headers: { "User-Agent": UA } });
-    if (res.ok) {
-      const buf = new Uint8Array(await res.arrayBuffer());
-      await Bun.write(dest, buf);
-      return console.log(`fetched ${rel} (${buf.length.toLocaleString()} bytes)`);
+  let lastStatus = 0;
+  let lastUrl = url;
+  for (const address of mirrorsOf(url)) {
+    lastUrl = address;
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      const res = await fetch(address, { headers: { "User-Agent": UA } });
+      if (res.ok) {
+        const buf = new Uint8Array(await res.arrayBuffer());
+        await Bun.write(dest, buf);
+        return console.log(`fetched ${rel} (${buf.length.toLocaleString()} bytes)`);
+      }
+      lastStatus = res.status;
+      if (attempt < 3) await Bun.sleep(1500 * attempt);
     }
-    if (attempt >= 3) throw new Error(`${url} → HTTP ${res.status}`);
-    await Bun.sleep(1500 * attempt);
   }
+  throw new Error(`${lastUrl} → HTTP ${lastStatus}`);
 }
 
 if (import.meta.main) {

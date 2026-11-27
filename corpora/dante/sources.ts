@@ -52,9 +52,12 @@ export const FILES: Readonly<Record<string, readonly [url: string, sha: string]>
 
 /**
  * Other addresses of the same files, tried in turn when the first fails: archive.org's download address redirects
- * to one storage server, which may be down while the item's primary server answers.
+ * to one storage server, which may be down while the item's primary server answers, and gutenberg.pglaf.org mirrors
+ * Project Gutenberg during main-site outages.
  */
 export const MIRRORS: Readonly<Record<string, readonly string[]>> = {
+  "gutenberg-italian.txt": ["https://gutenberg.pglaf.org/cache/epub/1012/pg1012.txt"],
+  "longfellow.txt": ["https://gutenberg.pglaf.org/cache/epub/1004/pg1004.txt"],
   "toynbee.txt": ["https://ia800706.us.archive.org/14/items/concisedictionar00toynrich/concisedictionar00toynrich_djvu.txt"],
 };
 

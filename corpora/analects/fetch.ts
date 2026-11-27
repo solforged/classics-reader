@@ -12,13 +12,26 @@ export const CACHE = join(ROOT, ".cache", "sources", "analects");
 const HEADERS = { "User-Agent": "AnalectsReader/1.0 (static parallel-text reader; build-time fetch)" };
 const sha256 = (bytes: Uint8Array): string => new Bun.CryptoHasher("sha256").update(bytes).digest("hex");
 
+const mirrorsOf = (url: string): string[] =>
+  url.startsWith("https://www.gutenberg.org/")
+    ? [url, url.replace("https://www.gutenberg.org/", "https://gutenberg.pglaf.org/")]
+    : [url];
+
 async function download(url: string, sha: string): Promise<Uint8Array> {
-  const response = await fetch(url, { headers: HEADERS });
-  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
-  const bytes = new Uint8Array(await response.arrayBuffer());
-  const actual = sha256(bytes);
-  if (actual !== sha) throw new Error(`${url}: SHA-256 ${actual}, expected ${sha}; the source changed upstream`);
-  return bytes;
+  let lastError: unknown;
+  for (const address of mirrorsOf(url)) {
+    try {
+      const response = await fetch(address, { headers: HEADERS });
+      if (!response.ok) throw new Error(`${address}: HTTP ${response.status}`);
+      const bytes = new Uint8Array(await response.arrayBuffer());
+      const actual = sha256(bytes);
+      if (actual !== sha) throw new Error(`${address}: SHA-256 ${actual}, expected ${sha}; the source changed upstream`);
+      return bytes;
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw lastError;
 }
 
 async function save(rel: string, content: Uint8Array | string): Promise<void> {
