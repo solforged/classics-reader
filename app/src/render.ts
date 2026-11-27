@@ -157,7 +157,7 @@ export function renderRowHtml(
       <a class="cite" href="#" data-cite-copy="${esc(row.cite)}" title="Copy link to passage ${esc(row.cite)}">${esc(row.cite)}</a>
       <div class="row-actions">
         <button class="${bmCls}" type="button" data-bm="${esc(row.cite)}" title="${bookmarked ? "Remove bookmark" : "Bookmark passage"}" aria-pressed="${bookmarked}">${bookmarked ? "★" : "☆"}</button>
-        <button class="mark-known-btn" type="button" data-mark-known="${esc(row.cite)}" title="Mark remaining words in this passage known">✓</button>
+        <button class="mark-known-btn" type="button" data-mark-known="${esc(row.cite)}" title="Mark untouched words in this passage known (k)">✓</button>
       </div>
     </div>
     ${cols.join("")}

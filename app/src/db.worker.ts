@@ -57,6 +57,7 @@ import {
   computeWorkCoverage,
   inflectionSignature,
   mulberry32,
+  planBulkVocabChanges,
   rankPassagesIPlusOne,
   scheduleReview,
   shuffleInPlace,
@@ -64,6 +65,7 @@ import {
   VOCAB_KNOWN,
   VOCAB_LEARNING,
   VOCAB_NEW,
+  type BulkVocabChange,
   type VocabStatus,
 } from "./study";
 
@@ -1293,41 +1295,80 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     return getVocabState(lang, lemma, homograph);
   },
 
-  markRowKnown({ readerId, workSlug, cite }): { updatedLemmaIds: number[] } {
+  bulkSetVocabStatus({ readerId, status = VOCAB_KNOWN, onlyNew = false, lemmaIds, workSlug, cite, restore }): { changes: BulkVocabChange[] } {
     const corpusDb = getPackDb(`corpus-${readerId}.db`);
     const meta = readMetaMap(corpusDb);
     const langCode = meta.lang_code!;
-    const workRow = queryOne<{ id: number }>(corpusDb, "SELECT id FROM works WHERE slug = ?", [workSlug]);
-    if (!workRow) return { updatedLemmaIds: [] };
-    const row = queryOne<{ lemmas_blob: Uint8Array }>(
-      corpusDb,
-      "SELECT lemmas_blob FROM rows WHERE work_id = ? AND cite = ?",
-      [workRow.id, cite],
-    );
-    if (!row) return { updatedLemmaIds: [] };
-    const ids = decodeIdList(asBytes(row.lemmas_blob));
-    if (!ids.length) return { updatedLemmaIds: [] };
 
-    const now = Date.now();
-    const updatedLemmaIds: number[] = [];
-    for (let i = 0; i < ids.length; i += 400) {
-      const slice = ids.slice(i, i + 400);
+    let targets: { lemmaId: number; status: VocabStatus }[] = [];
+    if (restore) {
+      targets = restore;
+    } else if (lemmaIds) {
+      targets = lemmaIds.map((lemmaId) => ({ lemmaId, status }));
+    } else if (workSlug) {
+      const workRow = queryOne<{ id: number }>(corpusDb, "SELECT id FROM works WHERE slug = ?", [workSlug]);
+      if (!workRow) return { changes: [] };
+      if (cite !== undefined) {
+        const row = queryOne<{ lemmas_blob: Uint8Array }>(
+          corpusDb,
+          "SELECT lemmas_blob FROM rows WHERE work_id = ? AND cite = ?",
+          [workRow.id, cite],
+        );
+        if (!row) return { changes: [] };
+        targets = decodeIdList(asBytes(row.lemmas_blob)).map((lemmaId) => ({ lemmaId, status }));
+      } else {
+        const postings = queryRows<{ lemma_id: number }>(
+          corpusDb,
+          "SELECT DISTINCT lemma_id FROM lemma_postings WHERE work_id = ?",
+          [workRow.id],
+        );
+        targets = postings.map((p) => ({ lemmaId: p.lemma_id, status }));
+      }
+    }
+    if (!targets.length) return { changes: [] };
+
+    const uniqueIds = [...new Set(targets.map((t) => t.lemmaId))];
+    const lemmaById = new Map<number, { lemma: string; homograph: string }>();
+    for (let i = 0; i < uniqueIds.length; i += 400) {
+      const slice = uniqueIds.slice(i, i + 400);
       const found = queryRows<{ id: number; lemma: string; homograph: string }>(
         corpusDb,
         `SELECT id, lemma, homograph FROM lemmas WHERE id IN (${slice.map(() => "?").join(",")})`,
         slice,
       );
-      for (const l of found) {
+      for (const l of found) lemmaById.set(l.id, { lemma: l.lemma, homograph: l.homograph });
+    }
+
+    const userVocab = loadUserVocabMap(langCode);
+    const validTargets = targets.filter((t) => lemmaById.has(t.lemmaId));
+    const changes = planBulkVocabChanges(
+      validTargets,
+      (id) => {
+        const l = lemmaById.get(id)!;
+        return userVocab.get(`${l.lemma}\0${l.homograph}`)?.status ?? VOCAB_NEW;
+      },
+      onlyNew && !restore,
+    );
+    if (!changes.length) return { changes: [] };
+
+    const now = Date.now();
+    userDb.exec("BEGIN");
+    try {
+      for (const ch of changes) {
+        const l = lemmaById.get(ch.lemmaId)!;
         execSql(
           userDb,
-          "INSERT INTO vocab (lang, lemma, homograph, status, lookups, updated_at) VALUES (?, ?, ?, 3, 0, ?) "
-          + "ON CONFLICT(lang, lemma, homograph) DO UPDATE SET status = CASE WHEN status < 3 THEN 3 ELSE status END, updated_at = excluded.updated_at",
-          [langCode, l.lemma, l.homograph, now],
+          "INSERT INTO vocab (lang, lemma, homograph, status, lookups, updated_at) VALUES (?, ?, ?, ?, 0, ?) "
+          + "ON CONFLICT(lang, lemma, homograph) DO UPDATE SET status = excluded.status, updated_at = excluded.updated_at",
+          [langCode, l.lemma, l.homograph, ch.status, now],
         );
-        updatedLemmaIds.push(l.id);
       }
+      userDb.exec("COMMIT");
+    } catch (err) {
+      userDb.exec("ROLLBACK");
+      throw err;
     }
-    return { updatedLemmaIds };
+    return { changes };
   },
 
   saveProgress({ corpusId, workSlug, cite, ord }): void {

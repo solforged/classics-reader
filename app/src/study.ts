@@ -20,6 +20,35 @@ export const VOCAB_LABELS: Readonly<Record<VocabStatus, string>> = {
   3: "Known",
 };
 
+export interface BulkVocabChange {
+  lemmaId: number;
+  prevStatus: VocabStatus;
+  status: VocabStatus;
+}
+
+/**
+ * Computes exact vocabulary status transitions for bulk mark/undo operations.
+ * When `onlyNew` is true, only untouched (`VOCAB_NEW`) lemmas change so looked-up
+ * `Learning` or `Familiar` words are preserved.
+ */
+export function planBulkVocabChanges(
+  targets: readonly { lemmaId: number; status: VocabStatus }[],
+  currentStatusOf: (lemmaId: number) => VocabStatus,
+  onlyNew = false,
+): BulkVocabChange[] {
+  const seen = new Set<number>();
+  const changes: BulkVocabChange[] = [];
+  for (const t of targets) {
+    if (seen.has(t.lemmaId)) continue;
+    seen.add(t.lemmaId);
+    const prevStatus = currentStatusOf(t.lemmaId);
+    if (onlyNew && prevStatus !== VOCAB_NEW) continue;
+    if (prevStatus === t.status) continue;
+    changes.push({ lemmaId: t.lemmaId, prevStatus, status: t.status });
+  }
+  return changes;
+}
+
 /** 1 = Again, 2 = Hard, 3 = Good, 4 = Easy. */
 export type ReviewRating = 1 | 2 | 3 | 4;
 

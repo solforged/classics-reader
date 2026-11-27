@@ -22,6 +22,7 @@ import {
   inflectionSignature,
   mulberry32,
   pickMorphDistractors,
+  planBulkVocabChanges,
   rankPassagesIPlusOne,
   scheduleReview,
   VOCAB_FAMILIAR,
@@ -614,5 +615,52 @@ describe("paradigm-cell cloze drills", () => {
       source: "wiktionary",
     };
     expect(buildParadigmDrill(indecl)).toEqual([]);
+  });
+});
+
+describe("bulk vocabulary status planning", () => {
+  test("onlyNew preserves Learning/Familiar words while promoting untouched New words and supports exact Undo", () => {
+    const state = new Map<number, VocabStatus>([
+      [1, VOCAB_NEW],
+      [2, VOCAB_LEARNING],
+      [3, VOCAB_FAMILIAR],
+      [4, VOCAB_KNOWN],
+    ]);
+    const get = (id: number) => state.get(id) ?? VOCAB_NEW;
+
+    // Sweep untouched words to Known: only lemma 1 (New) and lemma 5 (implicit New) change.
+    const swept = planBulkVocabChanges(
+      [1, 2, 3, 4, 5, 1].map((lemmaId) => ({ lemmaId, status: VOCAB_KNOWN })),
+      get,
+      true,
+    );
+    expect(swept).toEqual([
+      { lemmaId: 1, prevStatus: VOCAB_NEW, status: VOCAB_KNOWN },
+      { lemmaId: 5, prevStatus: VOCAB_NEW, status: VOCAB_KNOWN },
+    ]);
+    for (const c of swept) state.set(c.lemmaId, c.status);
+
+    // Explicit overwrite (onlyNew = false) updates Learning & Familiar too, skipping already-Known.
+    const forced = planBulkVocabChanges(
+      [2, 3, 4].map((lemmaId) => ({ lemmaId, status: VOCAB_KNOWN })),
+      get,
+      false,
+    );
+    expect(forced).toEqual([
+      { lemmaId: 2, prevStatus: VOCAB_LEARNING, status: VOCAB_KNOWN },
+      { lemmaId: 3, prevStatus: VOCAB_FAMILIAR, status: VOCAB_KNOWN },
+    ]);
+    for (const c of forced) state.set(c.lemmaId, c.status);
+
+    // Exact Undo restores previous statuses verbatim.
+    const restored = planBulkVocabChanges(
+      forced.map((c) => ({ lemmaId: c.lemmaId, status: c.prevStatus })),
+      get,
+      false,
+    );
+    expect(restored).toEqual([
+      { lemmaId: 2, prevStatus: VOCAB_KNOWN, status: VOCAB_LEARNING },
+      { lemmaId: 3, prevStatus: VOCAB_KNOWN, status: VOCAB_FAMILIAR },
+    ]);
   });
 });

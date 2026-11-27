@@ -9,7 +9,7 @@ import type {
   TokenExcerpt,
 } from "../../src/lib/pack-codec";
 import type { Paradigm } from "../../src/lib/paradigm";
-import type { ParadigmClozeCell, ReviewRating, ReviewUpdate, VocabStatus } from "./study";
+import type { BulkVocabChange, ParadigmClozeCell, ReviewRating, ReviewUpdate, VocabStatus } from "./study";
 
 export interface InstalledPackRecord {
   file: string;
@@ -372,7 +372,15 @@ export interface WorkerMethods {
     limit: number;
   }) => SearchResponse;
   setVocabStatus: (args: { lang: string; lemma: string; homograph: string; status: VocabStatus }) => VocabStateRecord;
-  markRowKnown: (args: { readerId: string; workSlug: string; cite: string }) => { updatedLemmaIds: number[] };
+  bulkSetVocabStatus: (args: {
+    readerId: string;
+    status?: VocabStatus;
+    onlyNew?: boolean;
+    lemmaIds?: number[];
+    workSlug?: string;
+    cite?: string;
+    restore?: { lemmaId: number; status: VocabStatus }[];
+  }) => { changes: BulkVocabChange[] };
   saveProgress: (args: { corpusId: string; workSlug: string; cite: string; ord: number }) => void;
   toggleBookmark: (args: { corpusId: string; workSlug: string; cite: string; label?: string }) => boolean;
   saveCard: (args: {

@@ -96,12 +96,35 @@ export function readerEntryHash(reader: Pick<CatalogReader, "id" | "works">): st
   return `#/${encodeURIComponent(reader.id)}`;
 }
 
-export function toast(msg: string): void {
+export interface ToastOptions {
+  actionLabel?: string;
+  onAction?: () => void;
+  durationMs?: number;
+}
+
+export function toast(msg: string, options?: ToastOptions): void {
+  document.querySelectorAll(".toast").forEach((n) => n.remove());
   const el = document.createElement("div");
   el.className = "toast";
-  el.textContent = msg;
+  const span = document.createElement("span");
+  span.textContent = msg;
+  el.append(span);
+  let timer = 0;
+  if (options?.actionLabel && options.onAction) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "toast-action";
+    btn.textContent = options.actionLabel;
+    btn.addEventListener("click", () => {
+      clearTimeout(timer);
+      el.remove();
+      options.onAction!();
+    });
+    el.append(btn);
+  }
   document.body.append(el);
-  setTimeout(() => el.remove(), 2200);
+  const ms = options?.durationMs ?? (options?.actionLabel ? 5200 : 2200);
+  timer = window.setTimeout(() => el.remove(), ms);
 }
 
 export function toggleTheme(): void {
