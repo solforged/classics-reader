@@ -29,14 +29,3 @@ export const READINGS: Readonly<Record<string, string>> = {
 
 /** The odes whose line count Conington does not keep, each one row beside his whole translation. */
 export const MISCOUNTED: ReadonlySet<string> = new Set(["1.8", "3.6"]);
-
-/**
- * LASLA's CoNLL-U with its one damaged token range repaired: the range nonne (Odes 1.14.3) holds its second word, ne,
- * twice, in place of non and ne. The first copy becomes non, annotated as LASLA annotates non elsewhere in the Odes.
- */
-export function repairLasla(book: number, source: string): string {
-  const damaged = /^2\tne\tne\tPART\tO\tPartType=Int\t_\t_\t_\tCitationHierarchy=Liber_1,Carmen_14,Versus_3\t[^\n]*\n(?=2\tne\t)/mu;
-  if (book !== 1) return source;
-  if (!damaged.test(source)) throw new Error("LASLA's Odes 1.14.3 no longer repeats ne in nonne; remove the repair");
-  return source.replace(damaged, "1\tnon\tnon\tPART\tP\tPolarity=Neg\t_\t_\t_\tCitationHierarchy=Liber_1,Carmen_14,Versus_3\t_\n");
-}

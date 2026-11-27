@@ -1,7 +1,8 @@
 // Reads LASLA CoNLL-UP (CIRCSE/LASLA): CoNLL-U with lemma, UPOS and UD features but no syntax, plus LiLa columns.
 // Range rows join a written token's words (virumque = uirum + que); MISC cites each word's line
 // (CitationHierarchy=Liber_1,Versus_12, or Liber_1,Carmen_9,Versus_5 in a book of poems; a trailing * marks lines
-// outside the edition's numbering, such as the spurious proem before Aeneid 1.1) and LASLAVariant numbers LASLA's homographs (ut 1–4, N for a name).
+// outside the edition's numbering, such as the spurious proem before Aeneid 1.1) or, in prose, its section
+// (Paragraphus_12, or Liber_1,Paragraphus_12,Linea_3 by the line of LASLA's edition, which is not kept) and LASLAVariant numbers LASLA's homographs (ut 1–4, N for a name).
 
 export interface LaslaWord {
   form: string;
@@ -24,7 +25,7 @@ export interface LaslaLine {
   book: number;
   /** The poem, in a book of poems (Horace's Odes). */
   poem?: number;
-  /** Line label as cited: "12", or "2*" for an unnumbered line. */
+  /** Line label as cited: "12", or "2*" for an unnumbered line; in prose, the section. */
   line: string;
   tokens: LaslaToken[];
 }
@@ -38,6 +39,41 @@ function misc(text: string): Record<string, string> {
     out[pair.slice(0, eq)] = pair.slice(eq + 1);
   }
   return out;
+}
+
+/**
+ * LASLA's CoNLL-U with its damaged token ranges repaired. In some files a joined form (nonne, etsi, quonam) holds its
+ * second word twice in place of both words: the range 1-2 nonne is followed by two rows 2 ne. The first copy becomes
+ * the missing word (the form less the second word: non), analysed as the file most often analyses that form on its
+ * own. Returns the text and the forms repaired.
+ */
+export function repairLasla(source: string): { source: string; repaired: string[] } {
+  const damaged = /^(\d+)-(\d+)\t([^\t]+)\t[^\n]*\n(\2\t([^\t]+)\t[^\n]*)\n(?=\2\t\5\t)/gmu;
+  if (!damaged.test(source)) return { source, repaired: [] };
+  // The analyses of each form standing alone: [lemma, UPOS, XPOS, FEATS, LASLA variant] by frequency.
+  const readings = new Map<string, Map<string, number>>();
+  for (const row of source.split(/\r?\n/u)) {
+    const cols = row.split("\t");
+    if (cols.length < 10 || !/^\d+$/u.test(cols[0]!)) continue;
+    const key = [cols[2], cols[3], cols[4], cols[5], misc(cols[9]!).LASLAVariant ?? ""].join("\t");
+    const forms = readings.get(cols[1]!.toLowerCase()) ?? new Map<string, number>();
+    forms.set(key, (forms.get(key) ?? 0) + 1);
+    readings.set(cols[1]!.toLowerCase(), forms);
+  }
+  const repaired: string[] = [];
+  const text = source.replace(damaged, (match, first: string, second: string, joined: string, row: string, word: string) => {
+    const form = joined.slice(0, joined.length - word.length);
+    const reading = [...readings.get(form.toLowerCase())?.entries() ?? []].sort((a, b) => b[1] - a[1])[0]?.[0];
+    if (Number(second) !== Number(first) + 1 || !joined.toLowerCase().endsWith(word.toLowerCase()) || !reading) {
+      throw new Error(`LASLA's range ${first}-${second} ${joined} lacks its first word, which cannot be restored`);
+    }
+    repaired.push(joined);
+    const [lemma, upos, xpos, feats, variant] = reading.split("\t");
+    const citation = misc(row.split("\t")[9]!).CitationHierarchy;
+    const restored = [first, form, lemma, upos, xpos, feats, "_", "_", "_", `CitationHierarchy=${citation}${variant ? `|LASLAVariant=${variant}` : ""}`];
+    return `${match.slice(0, match.length - row.length - 1)}${restored.join("\t")}\n`;
+  });
+  return { source: text, repaired };
 }
 
 /**
@@ -83,12 +119,13 @@ export function readLasla(source: string): LaslaLine[] {
         throw new Error(`Unanalysed LASLA word ${id} in ${sentence}`);
       }
       const fields = misc(extra);
-      const cited = /^Liber_(\d+),(?:Carmen_(\d+),)?Versus_(\d+\*?)$/u.exec(fields.CitationHierarchy ?? "");
+      const cited = /^Liber_(\d+),(?:Carmen_(\d+),)?Versus_(\d+\*?)$/u.exec(fields.CitationHierarchy ?? "") ??
+        /^(?:Liber_(\d+),)?()Paragraphus_(\d+)(?:,Linea_\d+)?$/u.exec(fields.CitationHierarchy ?? "");
       if (!cited) throw new Error(`LASLA word ${id} in ${sentence} has no line citation`);
       const label = cited.slice(1).filter(Boolean).join(".");
       let line = byLabel.get(label);
       if (!line) {
-        line = { book: Number(cited[1]), ...(cited[2] ? { poem: Number(cited[2]) } : {}), line: cited[3]!, tokens: [] };
+        line = { book: Number(cited[1] ?? 1), ...(cited[2] ? { poem: Number(cited[2]) } : {}), line: cited[3]!, tokens: [] };
         byLabel.set(label, line);
         lines.push(line);
       }
