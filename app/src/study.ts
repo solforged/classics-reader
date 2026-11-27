@@ -123,6 +123,15 @@ export function scheduleReview(prev: ReviewState, rating: ReviewRating, nowMs = 
   };
 }
 
+/**
+ * Merges a card's reviewed mastery state into the lemma's vocabulary status without ever demoting
+ * `Familiar` or `Known` lemmas (so drilling an archaic or irregular form of a known word never
+ * drags the lemma back into `Learning`).
+ */
+export function mergeVocabStatusAfterReview(current: VocabStatus, reviewed: VocabStatus): VocabStatus {
+  return (reviewed > current ? reviewed : current) as VocabStatus;
+}
+
 /** Human-readable interval preview for review rating buttons (e.g. "6h", "3d", "1.4mo"). */
 export function formatInterval(days: number): string {
   if (days < 1) return `${Math.max(1, Math.round(days * 24))}h`;
@@ -642,18 +651,69 @@ export interface ParadigmClozeCell {
   distractors: string[];
 }
 
+export type DrillSource = "card" | "lookup" | "sample";
+
 /**
- * Selects target cells to blank/quiz from a `Paradigm` record, preferring corpus-attested cells with
- * distinct forms, and populates each target with same-paradigm distractor forms for multiple-choice mode.
+ * Ranks a morphology parsing candidate by `vocabFocus` and learner history so saved cards and recent
+ * lookups surface ahead of random corpus samples within matching vocabulary scopes.
+ */
+export function morphDrillTier(
+  status: VocabStatus,
+  vocabFocus: "known" | "learning" | "all",
+  source: DrillSource,
+): number {
+  const boost = source === "card" ? -2 : source === "lookup" ? -1 : 0;
+  if (vocabFocus === "known") {
+    return status >= VOCAB_FAMILIAR ? boost : status === VOCAB_LEARNING ? 1 : 2;
+  }
+  if (vocabFocus === "learning") {
+    if (status === VOCAB_LEARNING) return boost;
+    if (status === VOCAB_NEW) return source === "card" ? -1 : source === "lookup" ? 0 : 1;
+    return 2;
+  }
+  if (source !== "sample") return boost;
+  return status === VOCAB_LEARNING || status === VOCAB_FAMILIAR ? 0 : 1;
+}
+
+/**
+ * Ranks a lemma for paradigm-cloze drills so lemmas with saved cards or recent lookups lead their
+ * `vocabFocus` cohort while keeping `"frequent"` purely frequency-driven.
+ */
+export function paradigmDrillTier(
+  status: VocabStatus,
+  lookups: number,
+  vocabFocus: "learning" | "known" | "frequent" | "all",
+  hasSavedCard: boolean,
+  hasRecentLookup: boolean,
+): number {
+  if (vocabFocus === "frequent") return 0;
+  if (vocabFocus === "known") {
+    if (status >= VOCAB_FAMILIAR) return hasSavedCard ? -2 : hasRecentLookup || lookups > 0 ? -1 : 0;
+    return 1;
+  }
+  if (vocabFocus === "learning") {
+    if (status === VOCAB_LEARNING) return hasSavedCard ? -1 : 0;
+    if (status === VOCAB_FAMILIAR) return hasSavedCard ? 0 : 1;
+    return lookups > 0 || hasRecentLookup ? 2 : 3;
+  }
+  if (hasSavedCard) return -1;
+  return status === VOCAB_LEARNING || status === VOCAB_FAMILIAR || lookups > 0 || hasRecentLookup ? 0 : 1;
+}
+
+/**
+ * Selects target cells to blank/quiz from a `Paradigm` record, preferring cells containing
+ * learner-saved/looked-up `priorityForms` and corpus-attested cells with distinct forms, and
+ * populates each target with same-paradigm distractor forms for multiple-choice mode.
  */
 export function buildParadigmDrill(
   paradigm: Paradigm,
-  options: { maxTargets?: number; distractorCount?: number; rng?: () => number } = {},
+  options: { maxTargets?: number; distractorCount?: number; rng?: () => number; priorityForms?: ReadonlySet<string> } = {},
 ): ParadigmClozeCell[] {
   if (paradigm.label?.toLowerCase().includes("indeclinable")) return [];
   const maxTargets = Math.max(1, options.maxTargets ?? 3);
   const distractorCount = Math.max(1, options.distractorCount ?? 3);
   const rng = options.rng ?? Math.random;
+  const priorityForms = options.priorityForms;
 
   const allKeys = [...new Set([...Object.keys(paradigm.cells), ...Object.keys(paradigm.attested)])];
   interface RawCell {
@@ -698,12 +758,17 @@ export function buildParadigmDrill(
   // Need at least 2 distinct surface forms in the paradigm for a meaningful drill.
   if (uniqueForms.size < 2) return [];
 
-  // Rank cells: attested forms strongly preferred, lightly jittered for session variety.
+  // Rank cells: saved/looked-up priority forms first, then attested forms, lightly jittered for variety.
   const ranked = cells
-    .map((c) => ({
-      cell: c,
-      score: (c.attestedCount > 0 ? 10 + Math.log1p(c.attestedCount) : 0) + rng() * 2.5,
-    }))
+    .map((c) => {
+      const hasPriority = Boolean(
+        priorityForms?.size && c.acceptedForms.some((f) => priorityForms.has(f.toLowerCase())),
+      );
+      return {
+        cell: c,
+        score: (hasPriority ? 50 : 0) + (c.attestedCount > 0 ? 10 + Math.log1p(c.attestedCount) : 0) + rng() * 2.5,
+      };
+    })
     .sort((a, b) => b.score - a.score);
 
   const chosen: RawCell[] = [];

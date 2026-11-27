@@ -49,6 +49,10 @@ CREATE TABLE IF NOT EXISTS cards (
   tok_idx INTEGER NOT NULL,
   morph_ud TEXT,
   user_note TEXT,
+  due_at INTEGER,
+  stability REAL,
+  difficulty REAL,
+  reviewed_at INTEGER,
   created_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_cards_lemma ON cards(lang, lemma, homograph);
@@ -82,6 +86,35 @@ CREATE TABLE IF NOT EXISTS lookup_log (
 );
 CREATE INDEX IF NOT EXISTS idx_lookup_log_lang_lemma ON lookup_log(lang, lemma);
 `;
+
+/**
+ * Applies `USER_DB_SCHEMA` and idempotently migrates legacy `user.db` databases whose `cards` table
+ * predates per-card FSRS columns (`due_at`, `stability`, `difficulty`, `reviewed_at`), carrying over
+ * any existing lemma-level review schedule from `vocab`.
+ */
+export function ensureUserDbSchema(adapter: {
+  exec: (sql: string) => void;
+  tableColumns: (table: string) => readonly string[];
+}): void {
+  adapter.exec(USER_DB_SCHEMA);
+  const cardCols = new Set(adapter.tableColumns("cards"));
+  const addedDueAt = !cardCols.has("due_at");
+  if (addedDueAt) adapter.exec("ALTER TABLE cards ADD COLUMN due_at INTEGER");
+  if (!cardCols.has("stability")) adapter.exec("ALTER TABLE cards ADD COLUMN stability REAL");
+  if (!cardCols.has("difficulty")) adapter.exec("ALTER TABLE cards ADD COLUMN difficulty REAL");
+  if (!cardCols.has("reviewed_at")) adapter.exec("ALTER TABLE cards ADD COLUMN reviewed_at INTEGER");
+  if (addedDueAt) {
+    adapter.exec(
+      "UPDATE cards SET "
+      + "due_at = COALESCE((SELECT v.due_at FROM vocab v WHERE v.lang = cards.lang AND v.lemma = cards.lemma AND v.homograph = cards.homograph), cards.created_at), "
+      + "stability = (SELECT v.stability FROM vocab v WHERE v.lang = cards.lang AND v.lemma = cards.lemma AND v.homograph = cards.homograph), "
+      + "difficulty = (SELECT v.difficulty FROM vocab v WHERE v.lang = cards.lang AND v.lemma = cards.lemma AND v.homograph = cards.homograph), "
+      + "reviewed_at = CASE WHEN (SELECT v.stability FROM vocab v WHERE v.lang = cards.lang AND v.lemma = cards.lemma AND v.homograph = cards.homograph) IS NOT NULL "
+      + "THEN (SELECT v.updated_at FROM vocab v WHERE v.lang = cards.lang AND v.lemma = cards.lemma AND v.homograph = cards.homograph) ELSE NULL END "
+      + "WHERE due_at IS NULL",
+    );
+  }
+}
 
 export interface CompressedPackInfo {
   file: string;

@@ -20,7 +20,10 @@ import {
   formatInterval,
   highlightSnippet,
   inflectionSignature,
+  mergeVocabStatusAfterReview,
+  morphDrillTier,
   mulberry32,
+  paradigmDrillTier,
   pickMorphDistractors,
   planBulkVocabChanges,
   rankPassagesIPlusOne,
@@ -73,6 +76,17 @@ describe("spaced repetition scheduler", () => {
     expect(formatInterval(3)).toBe("3d");
     expect(formatInterval(45)).toBe("1.5mo");
     expect(formatInterval(400)).toBe("1.1y");
+  });
+
+  test("mergeVocabStatusAfterReview promotes upward without demoting Familiar or Known lemmas", () => {
+    // Drilling an archaic form of a Known lemma (e.g. veggiendo -> vedere) never demotes it.
+    expect(mergeVocabStatusAfterReview(VOCAB_KNOWN, VOCAB_LEARNING)).toBe(VOCAB_KNOWN);
+    expect(mergeVocabStatusAfterReview(VOCAB_KNOWN, VOCAB_FAMILIAR)).toBe(VOCAB_KNOWN);
+    expect(mergeVocabStatusAfterReview(VOCAB_FAMILIAR, VOCAB_LEARNING)).toBe(VOCAB_FAMILIAR);
+    // Learning/Familiar lemmas still graduate upward as card stability grows.
+    expect(mergeVocabStatusAfterReview(VOCAB_NEW, VOCAB_LEARNING)).toBe(VOCAB_LEARNING);
+    expect(mergeVocabStatusAfterReview(VOCAB_LEARNING, VOCAB_FAMILIAR)).toBe(VOCAB_FAMILIAR);
+    expect(mergeVocabStatusAfterReview(VOCAB_FAMILIAR, VOCAB_KNOWN)).toBe(VOCAB_KNOWN);
   });
 });
 
@@ -196,7 +210,37 @@ describe("web shell pure HTML renderers", () => {
     expect(html).toContain("looked up 2×");
     expect(html).toContain('data-set-status="3"');
     expect(html).toContain("Save passage");
+    expect(html).toContain('aria-pressed="false"');
     expect(html).toContain("state, polity");
+
+    // When a card is already saved at this token alongside another passage of the same lemma,
+    // render toggle metadata (`data-card-id`, `data-other-cards`, `aria-pressed="true"`).
+    const savedHtml = renderWordPanelBody({
+      readerId: "machiavelli",
+      workSlug: "principe",
+      cite: "1.1",
+      tokIdx: 0,
+      word: "stati",
+      site,
+      pack: itaPack,
+      analyses: [
+        { id: 1, lemmaId: 5, lemma: "stato", homograph: "", morph: "NOUN Gender=Masc|Number=Plur", src: "e", seg: null, count: 120 },
+      ],
+      dicts: {},
+      partDicts: {},
+      paradigms: {},
+      vocab: {
+        "stato\0": { lang: "it", lemma: "stato", homograph: "", status: VOCAB_KNOWN, lookups: 1, dueAt: null, stability: null, difficulty: null, updatedAt: 1 },
+      },
+      cards: [
+        { id: 42, lang: "it", lemma: "stato", homograph: "", corpusId: "machiavelli", workSlug: "principe", cite: "1.1", tokIdx: 0, morphUd: null, userNote: null, dueAt: 1, stability: null, difficulty: null, reviewedAt: null, createdAt: 1 },
+        { id: 43, lang: "it", lemma: "stato", homograph: "", corpusId: "machiavelli", workSlug: "principe", cite: "2.3", tokIdx: 4, morphUd: null, userNote: null, dueAt: 1, stability: null, difficulty: null, reviewedAt: null, createdAt: 2 },
+      ],
+    });
+    expect(savedHtml).toContain('data-card-id="42"');
+    expect(savedHtml).toContain('data-other-cards="1"');
+    expect(savedHtml).toContain('aria-pressed="true"');
+    expect(savedHtml).toContain("✓ Saved");
   });
 
   test("renderWordPanelBody renders multi-paragraph Toynbee names with clickable Commedia citations", () => {
@@ -615,6 +659,56 @@ describe("paradigm-cell cloze drills", () => {
       source: "wiktionary",
     };
     expect(buildParadigmDrill(indecl)).toEqual([]);
+  });
+
+  test("prioritizes cells matching learner-saved/looked-up variant spellings and ranks drill tiers by focus", () => {
+    const vedere: Paradigm = {
+      lemma: "vedere",
+      kind: "verb",
+      cells: {
+        "|inf": ["vedere"],
+        "|ger": ["vedendo", "veggendo"],
+        "pres|1s": ["vedo", "veggo"],
+        "pres|3s": ["vede"],
+        "pres|3p": ["vedono", "veggono"],
+      },
+      attested: {
+        "|inf": { vedere: 80 },
+        "|ger": { veggiendo: 1 },
+        "pres|1s": { veggo: 25 },
+        "pres|3s": { vede: 120 },
+        "pres|3p": { veggono: 40 },
+      },
+      source: "wiktionary",
+    };
+
+    // Despite `|ger` having only 1 attestation (and an archaic text-only spelling `veggiendo`),
+    // passing `priorityForms: new Set(["veggiendo"])` puts `|ger` first.
+    const targets = buildParadigmDrill(vedere, {
+      maxTargets: 1,
+      distractorCount: 3,
+      rng: mulberry32(99),
+      priorityForms: new Set(["veggiendo"]),
+    });
+    expect(targets).toHaveLength(1);
+    expect(targets[0]!.cellKey).toBe("|ger");
+    expect(targets[0]!.acceptedForms).toContain("veggiendo");
+
+    // Parsing drill tiers: saved cards > recent lookups > random samples within the selected focus.
+    expect(morphDrillTier(VOCAB_KNOWN, "known", "card")).toBeLessThan(morphDrillTier(VOCAB_KNOWN, "known", "lookup"));
+    expect(morphDrillTier(VOCAB_KNOWN, "known", "lookup")).toBeLessThan(morphDrillTier(VOCAB_KNOWN, "known", "sample"));
+    // Non-known saved cards do not overtake known words when filtering to Known words.
+    expect(morphDrillTier(VOCAB_KNOWN, "known", "sample")).toBeLessThan(morphDrillTier(VOCAB_LEARNING, "known", "card"));
+    // Known saved cards do not overtake learning words when filtering to Learning/new.
+    expect(morphDrillTier(VOCAB_LEARNING, "learning", "sample")).toBeLessThan(morphDrillTier(VOCAB_KNOWN, "learning", "card"));
+
+    // Paradigm drill tiers: Known words with saved cards lead Known focus; Frequent stays flat.
+    expect(paradigmDrillTier(VOCAB_KNOWN, 1, "known", true, false))
+      .toBeLessThan(paradigmDrillTier(VOCAB_KNOWN, 1, "known", false, true));
+    expect(paradigmDrillTier(VOCAB_KNOWN, 1, "known", false, true))
+      .toBeLessThan(paradigmDrillTier(VOCAB_KNOWN, 0, "known", false, false));
+    expect(paradigmDrillTier(VOCAB_KNOWN, 5, "frequent", true, true)).toBe(0);
+    expect(paradigmDrillTier(VOCAB_NEW, 0, "frequent", false, false)).toBe(0);
   });
 });
 

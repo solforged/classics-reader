@@ -612,24 +612,44 @@ async function renderParadigmsTab(
 // Tab 4 & Standalone Global Route: Contextual FSRS Review
 
 async function renderReviewPane(pane: HTMLElement, options: { lang?: string }): Promise<() => void> {
-  const queue: DueReviewItem[] = await db.call("getDueReviews", { lang: options.lang, limit: 30 });
+  let queue: DueReviewItem[] = [];
+  let totalSaved = 0;
+  let practiceAll = false;
   let idx = 0;
   let revealed = false;
+
+  const loadQueue = async (includeAll: boolean) => {
+    const res = await db.call("getDueReviews", { lang: options.lang, limit: 30, includeAll });
+    practiceAll = includeAll;
+    queue = res.items;
+    totalSaved = res.totalSaved;
+    idx = 0;
+    revealed = false;
+    await renderCard();
+  };
 
   const renderCard = async () => {
     if (!queue.length) {
       pane.innerHTML = `<div class="workbook">
         <p class="wb-prompt">Nothing due for review.</p>
-        <p class="muted">While reading any text, click a word and select <em>Save passage</em> in the margin to build contextual review cards.</p>
+        ${totalSaved > 0
+          ? `<p class="muted">${totalSaved} saved ${totalSaved === 1 ? "passage" : "passages"} scheduled for later.</p>
+             <p><button class="rule-btn" type="button" id="rv-practice">Practice saved (${totalSaved})</button></p>`
+          : `<p class="muted">While reading any text, click a word and select <em>Save passage</em> in the margin to build contextual review cards.</p>`}
       </div>`;
+      pane.querySelector("#rv-practice")?.addEventListener("click", () => void loadQueue(true));
       return;
     }
     if (idx >= queue.length) {
       pane.innerHTML = `<div class="workbook">
-        <p class="wb-prompt">Review session complete.</p>
+        <p class="wb-prompt">${practiceAll ? "Practice session complete." : "Review session complete."}</p>
         <p class="muted">Reviewed ${queue.length} passage card${queue.length === 1 ? "" : "s"}.</p>
-        <p><a href="#/">Return to catalogue</a></p>
+        <div class="wb-meta">
+          <a href="#/">Return to catalogue</a>
+          ${totalSaved > 0 ? `<button class="text-action" type="button" id="rv-practice">Practice saved (${totalSaved})</button>` : ""}
+        </div>
       </div>`;
+      pane.querySelector("#rv-practice")?.addEventListener("click", () => void loadQueue(true));
       return;
     }
 
@@ -637,20 +657,30 @@ async function renderReviewPane(pane: HTMLElement, options: { lang?: string }): 
     const pack = await loadLanguagePack(item.packId || item.langCode);
     const morphLabel = item.card.morphUd ? pack.describeMorph(item.card.morphUd) : null;
     const readHref = `#/${encodeURIComponent(item.card.corpusId)}/read/${encodeURIComponent(item.card.workSlug)}?cite=${encodeURIComponent(item.card.cite)}&w=${encodeURIComponent(item.excerpt.match)}`;
+    const lemmaHtml = item.lemmaId !== null
+      ? `<a href="#/${encodeURIComponent(item.card.corpusId)}/lemma/${item.lemmaId}" lang="${esc(item.langCode)}"><strong>${esc(item.card.lemma)}</strong></a>`
+      : `<strong lang="${esc(item.langCode)}">${esc(item.card.lemma)}</strong>`;
 
+    const cardState = {
+      stability: item.card.stability,
+      difficulty: item.card.difficulty,
+      dueAt: item.card.dueAt,
+      updatedAt: item.card.reviewedAt,
+      status: item.vocab.status,
+    };
     const ratings: { r: ReviewRating; label: string; ivl: string }[] = ([
       [1, "Again"],
       [2, "Hard"],
       [3, "Good"],
       [4, "Easy"],
     ] as const).map(([r, label]) => {
-      const next = scheduleReview(item.vocab, r);
+      const next = scheduleReview(cardState, r);
       return { r, label, ivl: formatInterval(next.intervalDays) };
     });
 
     pane.innerHTML = `<div class="workbook">
       <div class="wb-progress">
-        <span>Card ${idx + 1} of ${queue.length} · ${esc(item.langName)}</span>
+        <span>Card ${idx + 1} of ${queue.length}${practiceAll ? " · Practice" : ""} · ${esc(item.langName)}</span>
         <span>${esc(item.workAbbr)} ${esc(item.excerpt.cite)}</span>
       </div>
       <p class="wb-prompt" lang="${esc(item.langCode)}"${item.langDir ? ` dir="${item.langDir}"` : ""}>
@@ -660,7 +690,7 @@ async function renderReviewPane(pane: HTMLElement, options: { lang?: string }): 
         ? `<p><button class="rule-btn primary" type="button" id="rv-reveal">Show answer <span class="kbd-hint" style="margin-left:0.35rem;border-color:currentColor;color:inherit">Space</span></button></p>`
         : `<div style="border-top:1px solid var(--border);padding-top:0.9rem">
             <p style="margin:0 0 0.25rem;font-size:1.22rem">
-              <strong lang="${esc(item.langCode)}">${esc(item.card.lemma)}</strong>
+              ${lemmaHtml}
               ${morphLabel ? ` <span class="muted" style="font-style:italic">${esc(morphLabel.pos)}${morphLabel.form ? ` · ${esc(morphLabel.form)}` : ""}</span>` : ""}
             </p>
             ${item.gloss ? `<p style="margin:0.2rem 0 0.55rem">${esc(item.gloss)}</p>` : ""}
@@ -680,9 +710,10 @@ async function renderReviewPane(pane: HTMLElement, options: { lang?: string }): 
       void renderCard();
     });
     pane.querySelector("#rv-delete")?.addEventListener("click", async () => {
-      await db.call("deleteCard", { cardId: item.card.id });
+      const res = await db.call("deleteCard", { cardId: item.card.id });
       queue.splice(idx, 1);
-      appState.bootInfo.dueReviewCount = Math.max(0, appState.bootInfo.dueReviewCount - 1);
+      totalSaved = Math.max(0, totalSaved - 1);
+      appState.bootInfo.dueReviewCount = res.dueReviewCount;
       revealed = false;
       toast("Card removed");
       void renderCard();
@@ -690,18 +721,14 @@ async function renderReviewPane(pane: HTMLElement, options: { lang?: string }): 
     pane.querySelectorAll<HTMLButtonElement>("[data-rate]").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const rating = Number(btn.dataset.rate) as ReviewRating;
-        await db.call("submitReview", {
-          lang: item.card.lang,
-          lemma: item.card.lemma,
-          homograph: item.card.homograph,
-          rating,
-        });
-        appState.bootInfo.dueReviewCount = Math.max(0, appState.bootInfo.dueReviewCount - 1);
+        const res = await db.call("submitReview", { cardId: item.card.id, rating });
+        appState.bootInfo.dueReviewCount = res.dueReviewCount;
         idx++;
         revealed = false;
         void renderCard();
       });
     });
+    applyDisplayScript(pane, item.card.corpusId, pack);
   };
 
   const onKey = (e: KeyboardEvent) => {
@@ -722,7 +749,7 @@ async function renderReviewPane(pane: HTMLElement, options: { lang?: string }): 
     }
   };
   document.addEventListener("keydown", onKey);
-  await renderCard();
+  await loadQueue(false);
   return () => document.removeEventListener("keydown", onKey);
 }
 
