@@ -354,7 +354,7 @@ uploads `dist/site/` as `site.tar.gz` to the repository's `site` release, and st
 `.github/workflows/pages.yml`, which deploys the archive unchanged. The sources are too large to
 fetch in CI, so the build runs locally. Run it from a clean, committed `main`.
 
-The offline-first web shell is published at <https://classics-reader.solforged.io/>. `bun run pack`
+The offline-first web shell is published at <https://reader.solforged.io/>. `bun run pack`
 converts built readers in `generated/<id>/` into zstd-compressed SQLite corpus packs
 (`corpus-<id>.db.zst`), shared per-language dictionary/paradigm packs (`lang-<pack>.db.zst`), and
 `catalog.json`. The PWA shell (`app/`) downloads packs on demand into browser OPFS via SQLite WASM
