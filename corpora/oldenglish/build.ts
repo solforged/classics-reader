@@ -10,7 +10,9 @@ import { BtDictionary, readBtCsv } from "../../packs/ang/build/bt";
 import { parseIswoc, type IswocDivision, type IswocToken } from "../../packs/ang/build/iswoc";
 import { Lexicon } from "../../packs/ang/build/lexicon";
 import { iswocMorph } from "../../packs/ang/build/morph";
+import { ParadigmBuilder } from "../../packs/ang/build/paradigms";
 import { Wiktionary } from "../../packs/ang/build/wiktionary";
+import type { OldEnglishParadigm } from "../../packs/ang/paradigm";
 import { AnalysisTable } from "../../scripts/core/analyses";
 import { Concordance, Outputs, statsLine } from "../../scripts/core/outputs";
 import type { Analysis, Piece, Row, SourceUnit, TextUnit, Work } from "../../scripts/core/types";
@@ -24,7 +26,8 @@ import { site } from "./site";
 const read = (rel: string) => Bun.file(join(CACHE, rel)).text();
 const esc = (text: string): string => text.replace(/&/gu, "&amp;").replace(/</gu, "&lt;").replace(/>/gu, "&gt;");
 
-const lexicon = new Lexicon(new BtDictionary(readBtCsv(await read("bosworth-toller.csv"))), new Wiktionary(await read("wiktionary.jsonl")));
+const wiktionary = await read("wiktionary.jsonl");
+const lexicon = new Lexicon(new BtDictionary(readBtCsv(await read("bosworth-toller.csv"))), new Wiktionary(wiktionary));
 const apt = parseIswoc(await read("iswoc/apt.xml"));
 const wscp = parseIswoc(await read("iswoc/wscp.xml"));
 const thorpe = parseThorpe(await read("thorpe.json"));
@@ -236,12 +239,31 @@ const glossFor = (lemma: string, morph: string): string => {
   return (upos === "PROPN" ? described.get(ang.fold(lemma)) : undefined) ?? lexicon.gloss(lemma, upos);
 };
 
+// Inflection tables: Wiktionary's, with the forms ISWOC attests in the texts.
+const paradigms = new ParadigmBuilder();
+for (const work of works) {
+  for (const analysis of work.analyses) paradigms.use(analysis);
+  for (const row of work.rows) for (const units of Object.values(row.sides)) for (const unit of units) {
+    if (!("lines" in unit)) continue;
+    for (const line of unit.lines) for (const piece of line) {
+      if (typeof piece !== "string" && Array.isArray(piece)) paradigms.attest(piece[0], piece[1].map((id) => work.analyses[id]!));
+    }
+  }
+}
+const tables = new Map<string, OldEnglishParadigm[]>();
+for (const paradigm of paradigms.build(wiktionary)) {
+  const key = ang.fold(paradigm.lemma);
+  tables.set(key, [...tables.get(key) ?? [], paradigm]);
+}
+const tableCount = (source: OldEnglishParadigm["source"]) => [...tables.values()].flat().filter((p) => p.source === source).length;
+
 const outputs = new Outputs(site.id);
 await outputs.reset();
 const concordance = new Concordance(site.sides);
 for (const work of works) await outputs.writeWork(work);
 for (const work of works) console.log(statsLine(work.slug, work.rows.length, concordance.addWork(work.slug, work.rows, work.analyses)));
 await outputs.writeShards("lex", records);
+await outputs.writeShards("para", tables);
 await concordance.write(outputs, glossFor);
 
 const percent = (n: number, of: number) => `${((100 * n) / of).toFixed(2)}%`;
@@ -250,3 +272,4 @@ console.log(`words that are not names: ${nonNames}; Bosworth–Toller ${coverage
   `written forms of two words: ${coverage.joined}`);
 console.log(`labelled morphologies: ${labelled.size}; lemmas with a dictionary record: ${records.size}; concordance lemmas: ${concordance.size}`);
 console.log(`lemmas found only with or without the prefix ge-: ${lexicon.prefixed.length}`);
+console.log(`inflection tables: ${tableCount("wiktionary")} from Wiktionary, ${tableCount("edition")} of attested forms only`);
