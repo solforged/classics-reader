@@ -15,6 +15,7 @@ export const READERS = {
   machiavelli: { pack: "ita" },
   muqaddimah: { pack: "ara" },
   slavonic: { pack: "chu" },
+  gothic: { pack: "got" },
 } as const satisfies Readonly<Record<string, { pack: string }>>;
 
 export type ReaderId = keyof typeof READERS;

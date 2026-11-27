@@ -6,7 +6,7 @@
 //   order; it lacks Luke 17:36, so its 17:36 is the King James 17:37.
 // - JOINED: a King James verse whose words the Marianus has in the verse before it, which Jagić does not divide.
 // - LACUNAE: King James verses inside a chapter that the treebank lacks: John 18:14–28, which the manuscript has lost,
-//   and three verses its scribe left out.
+//   and two verses its scribe left out.
 export const RENUMBER: Readonly<Record<string, string>> = {
   "MATT 23.13": "23.14", "MATT 23.14": "23.13", "LUKE 17.36": "17.37",
   ...Object.fromEntries(Array.from({ length: 14 }, (_, i) => [`JOHN 1.${39 + i}`, `1.${38 + i}`])),

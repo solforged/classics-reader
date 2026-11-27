@@ -23,6 +23,7 @@ is the first. The other readers keep their names until their languages gain more
 - **The Machiavelli Reader**: *Il Principe*, the dedication and all 26 chapters, *Dell'arte della guerra*, the proemio and all seven books, and the *Discorsi sopra la prima deca di Tito Livio*, the dedication and all three books, in Italian.
 - **The Muqaddimah Reader**: Ibn Khaldūn's preface, the Introduction, and Book One's preface and six prefatory discussions, in Arabic.
 - **The Old Church Slavonic Reader**: the four Gospels of the Codex Marianus, in Old Church Slavonic.
+- **The Gothic Reader**: what survives of Wulfila's Bible, the Gospels and the Epistles of Paul, in Gothic.
 
 For possible additions, see [What to read next](docs/reader-candidates.md): candidate works, first passages to try, and the texts and language support each would need.
 
@@ -476,9 +477,11 @@ and one row per verse, beside the King James Version. The text is Jagić's Cyril
 reader's Old Church Slavonic data is for non-commercial use only. Citations read `OCS Mt 5.24`.
 
 The manuscript begins at Matthew 5:24 and lacks John before 1:23 and after 21:17. Rows run from the
-first verse of each chapter it has to the last; a verse it lacks inside them shows the English
-alone. Jagić numbers a few verses otherwise than the King James Version: `alignment.ts` places
-them, and the build stops on a verse out of place or an exception it does not use.
+first verse of each chapter it has to the last. A verse or two it lacks show the English alone; a
+lost leaf (John 18:14–28) is left out.
+
+Jagić numbers a few verses otherwise than the King James Version: `alignment.ts` places them, and
+the build stops on a verse out of place or an exception it does not use.
 
 The shared PROIEL conversion (`scripts/core/proiel-morph.ts`) converts the tags; the pack calls
 PROIEL's weak and strong adjectives long and short, and its subjunctive the conditional. Lemmas
@@ -495,6 +498,27 @@ Search folds case, titlos, breathings and the variant letters, and accepts Latin
 Wiktionary romanizes them (`bogu` finds *богъ*). The text is set in Monomakh (OFL, `src/fonts/`),
 which has the early Cyrillic letters and the letters written above the line. Credits are in
 `corpora/slavonic/Sources.astro`.
+
+## The Gothic Reader
+
+What survives of Wulfila's Gothic New Testament, one work per book and one row per verse, beside
+the King James Version: the Gospels of the Codex Argenteus and the Epistles of Paul of the
+Ambrosian palimpsests. The text is Streitberg's (1919) as the PROIEL treebank annotates it, every
+sentence reviewed: **CC BY-NC-SA 4.0**, so the reader's Gothic data is for non-commercial use only.
+Citations read `Got. Mk 1.1` and `Got. 1 Cor 13.12`.
+
+The reader is built like the Old Church Slavonic Reader, by `scripts/core/proiel-bible.ts`. Rows
+run from the first verse of each chapter the Gothic has to the last. A gap of three verses or fewer
+shows the English alone; a longer one, a lost leaf, is left out. `corpora/gothic/alignment.ts`
+lists the gaps and the two verses Streitberg numbers otherwise. The manuscripts' incipits and
+explicits stand above a book's first verse and below its last.
+
+Wiktionary covers the lemmas of 98 words in 100, and the word panel adds the Greek each word
+translates, as in the Old Church Slavonic Reader. Lemmas keep PROIEL's hyphen after a prefix
+(*ga-saiƕan*), and an asterisk before a lemma marks a form the texts do not attest. The script
+toggle shows the text in Wulfila's alphabet (`packs/got/script.ts`), set in the Gothic subset of
+Noto Sans Gothic (OFL, `src/fonts/`). Search accepts *th* for þ and *hw* for ƕ. Credits are in
+`corpora/gothic/Sources.astro`.
 
 ## Building
 
@@ -524,6 +548,7 @@ READER=dante bun run fetch       # UD_Italian-Old, Gutenberg Italian and Longfel
 READER=machiavelli bun run fetch # Ricci, Thomson, Liber Liber's Arte and Discorsi, Wiktionary (streams 650 MB); the CoNLL-U, Farneworth and the aligned English of the Discorsi are in the repo
 READER=muqaddimah bun run fetch  # OpenITI text, Lane's Lexicon; the CoNLL-U, English and Wiktionary extract are in the repo
 READER=slavonic bun run fetch    # PROIEL's Marianus and Greek New Testament, KJV, Dodson (about 50 MB); the Wiktionary extract is in the repo
+READER=gothic bun run fetch      # PROIEL's Gothic Bible and Greek New Testament, KJV, Dodson (about 50 MB); the Wiktionary extract is in the repo
 # then READER=<id> bun run data and bun run build:<id> for each
 
 bun run build:site     # every reader's data and site, and the library → dist/site/
@@ -542,7 +567,8 @@ bun run deploy:vercel  # pack built readers, build app, stage dist/vercel/, depl
 `READER` picks the reader for every step and defaults to `edda`; `bun run all` runs the steps for
 the reader `READER` names. `build:site` needs every reader's sources fetched first.
 `bun test` runs the unit tests (citation formatting/parsing, SQLite pack codecs/builder, web shell
-learning/drill helpers, and Machiavelli alignment checks).
+learning/drill helpers, Machiavelli alignment checks, PROIEL written words, and the Old Church
+Slavonic and Gothic spelling keys).
 
 The static site is published at <https://solforged.github.io/classics-reader/>. `deploy:pages` builds it
 under that path (`SITE_BASE=/classics-reader/`; set `SITE` and `SITE_BASE=/` for a custom domain),
@@ -669,6 +695,8 @@ scripts/core/        what every build shares: outputs, data types, analysis tabl
 - `packs/chu/`: Old Church Slavonic. Lookup folds case, titlos, the letters written above the line
   and the manuscripts' variant letters (`spelling.ts`); `morph.ts` labels the PROIEL conversion's
   morphology with the shared labels of `src/lang/proiel.ts`.
+- `packs/got/`: Gothic. Lookup transliterates Gothic letters and folds case, length marks and the
+  diaeresis (`spelling.ts`); `script.ts` converts to Wulfila's alphabet for the script toggle.
 - `scripts/core/proiel-bible.ts` builds a reader of New Testament books from a PROIEL treebank:
   rows by King James verse, Wiktionary entries (`scripts/core/wiktionary.ts`) and the Greek each
   lemma translates (`packs/grc/build/equivalents.ts`). `scripts/core/fetch.ts` downloads pinned

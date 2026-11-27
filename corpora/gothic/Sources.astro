@@ -1,0 +1,119 @@
+---
+// Sources and licences of the Gothic Reader (src/pages/sources.astro).
+import { JOINED, LACUNAE, RENUMBER } from "./alignment";
+import { PROIEL_COMMIT, SOURCES, WIKTIONARY_SHA } from "./sources";
+
+const pins = Object.entries(SOURCES).map(([file, [url, sha]]) => ({ file, url, sha }));
+const gaps = Object.entries(LACUNAE).flatMap(([book, verses]) => verses.map((verse) => `${book} ${verse}`));
+---
+<h2>Gothic</h2>
+<dl>
+  <dt>The PROIEL treebank’s Gothic Bible</dt>
+  <dd>
+    Every word’s form, lemma, part of speech, morphology and punctuation come from PROIEL’s <code>gothic-nt.xml</code>,
+    in PROIEL XML, as <a href="https://syntacticus.org/">Syntacticus</a> publishes it
+    (<a href="https://github.com/syntacticus/syntacticus-treebank-data">syntacticus-treebank-data</a>,
+    commit <code>{PROIEL_COMMIT.slice(0, 12)}</code>). The annotation is by Michael Frotscher, Corinna Scheungraber,
+    Marek Majer and others, and every sentence is marked reviewed. The file is
+    marked <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, so this reader’s Gothic
+    text and annotation, and the word data built from them, may be reused only for non-commercial purposes, with
+    attribution and under the same licence. Clitics the treebank divides from their word with a hyphen
+    (<i>sijai-þ-þan</i>: <i>sijai</i> + <i>-uh</i> + <i>þan</i>) are one written word with an analysis for each part.
+  </dd>
+  <dt>Wilhelm Streitberg, <i>Die gotische Bibel</i> (1919)</dt>
+  <dd>
+    The text is Streitberg’s edition, in the public domain, as the
+    <a href="https://www.wulfila.be/">Wulfila Project</a> (Tom De Herdt, Antwerp) digitized it, with the incipits and
+    explicits of the manuscripts, which stand above a book’s first verse and below its last. It holds what survives of
+    the Gothic New Testament: the Gospels of the Codex Argenteus (with the leaf of Mark found at Speyer in 1970) and
+    the Epistles of Paul of the Codices Ambrosiani and the Codex Carolinus. Rows run from the first verse of each
+    chapter the Gothic has to its last. Inside them the manuscripts lack {gaps.join(", ")}. A gap of three verses or
+    fewer shows the English alone; a longer one, a lost leaf, is left out, and the verse numbers jump.
+  </dd>
+  <dt>Morphology</dt>
+  <dd>
+    PROIEL’s tags are converted to Universal Dependencies (<code>scripts/core/proiel-morph.ts</code>; the build stops on
+    any tag or value the conversion does not know). Adjectives are strong or weak; the past participle, which PROIEL
+    tags perfect, is called past; the mood PROIEL calls optative keeps that name. <i>wisan</i> “be” is the auxiliary.
+  </dd>
+  <dt>Lemmas and Gothic letters</dt>
+  <dd>
+    PROIEL’s lemmas are in Streitberg’s transliteration, with a hyphen after a verb’s prefix (<i>ga-saiƕan</i>). The
+    reader shows them without the treebank’s homograph numbers, and with the asterisk that marks a form the texts do
+    not attest before the word (<i>*magan</i>), where the treebank sometimes writes it after. The script toggle shows
+    the Gothic in Wulfila’s alphabet, a letter for a letter; Gothic has no capitals. The letters are set in the Gothic
+    subset of <a href="https://notofonts.github.io/gothic/">Noto Sans Gothic</a> (SIL Open Font License) where the
+    system has no Gothic face.
+  </dd>
+</dl>
+
+<h2>The Greek</h2>
+<dl>
+  <dt>PROIEL’s alignment with the Greek New Testament</dt>
+  <dd>
+    PROIEL aligns six words in seven of the Gothic with the word of its Greek New Testament (Tischendorf’s text,
+    <code>greek-nt.xml</code>, same commit and licence) that they translate. For each lemma the word panel lists the
+    Greek lemmas its words translate, with how often. A Greek lemma is listed when it is the most frequent or renders at
+    least one word in twenty, and at least two; at most six are listed.
+  </dd>
+  <dt>Jeffrey Dodson, <i>Greek Lexicon of the New Testament</i></dt>
+  <dd>
+    Each Greek lemma is glossed with the short definition of Dodson’s lexicon, which is in the public domain, from the
+    <a href="https://github.com/biblicalhumanities/Dodson-Greek-Lexicon">Biblical Humanities repository</a>’s TEI
+    (CC0), found by its headword or, failing that, by its headword without accents.
+  </dd>
+</dl>
+
+<h2>English</h2>
+<dl>
+  <dt>The King James Version (1611)</dt>
+  <dd>
+    Public domain, taken from <a href="https://www.gutenberg.org/ebooks/10">Project Gutenberg’s ebook #10</a>, one verse
+    to a row. Streitberg numbers the verses as the Greek editions do, and so as the King James Version does but twice
+    (<code>corpora/gothic/alignment.ts</code>): his 2 Corinthians 13:12 holds the King James 13:12 and 13:13, so his
+    13:13 is the King James 13:14; and the Gothic Colossians closes with a verse the Greek lacks (4:19), which the King
+    James Version has at the end of 4:18. The build stops if a verse is out of place or if one of these
+    {Object.keys(RENUMBER).length + JOINED.length} exceptions goes unused. Luke 17:36 is not in the Greek the Gothic
+    translates, and the English stands alone there.
+  </dd>
+</dl>
+
+<h2>Dictionary</h2>
+<dl>
+  <dt>Wiktionary, Gothic entries</dt>
+  <dd>
+    The entries of <a href="https://en.wiktionary.org/">English Wiktionary</a> as <a href="https://kaikki.org/">kaikki.org</a>
+    extracts them, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (and GFDL), with
+    their headwords transliterated from Gothic letters. They cover the lemmas of 98 words in 100; entries that only
+    name another word’s form are left out. The reader keeps an extract of the entries for the treebank’s lemmas in
+    <code>corpora/gothic/data/wiktionary.jsonl</code> (SHA-256 <code>{WIKTIONARY_SHA.slice(0, 12)}…</code>);
+    <code>bun corpora/gothic/fetch.ts --kaikki</code> rewrites it from kaikki.org’s current file.
+  </dd>
+</dl>
+
+<h2>Pinned files</h2>
+<p>
+  The build downloads these files into <code>.cache/sources/gothic</code> and stops if a file’s SHA-256 is not the
+  one below.
+</p>
+<table class="pins">
+  <thead><tr><th>File</th><th>SHA-256</th></tr></thead>
+  <tbody>
+    {pins.map(({ file, url, sha }) => <tr><td><a href={url}><code>{file}</code></a></td><td><code>{sha}</code></td></tr>)}
+  </tbody>
+</table>
+
+<style>
+  .pins {
+    border-collapse: collapse;
+    font-size: 0.8rem;
+  }
+  .pins th, .pins td {
+    text-align: left;
+    padding: 0.2rem 0.8rem 0.2rem 0;
+    vertical-align: top;
+  }
+  .pins code {
+    overflow-wrap: anywhere;
+  }
+</style>
