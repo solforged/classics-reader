@@ -6,6 +6,7 @@ export const READERS = {
   gita: { pack: "san" },
   aeneid: { pack: "lat" },
   homer: { pack: "grc" },
+  pindar: { pack: "grc" },
   oldenglish: { pack: "ang" },
   analects: { pack: "lzh" },
   tanakh: { pack: "hbo" },
