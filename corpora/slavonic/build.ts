@@ -26,7 +26,7 @@ const INTRO = (book: string) => [
     `annotated in the PROIEL treebank, which gives each word its lemma, grammar and the Greek word it translates. ${book}`,
   "The English is the King James Version, which translates a Greek text close to the one the Slavonic follows; the two " +
     "still differ in wording, and now and then in what a verse holds. Rows are the King James verses. Where the " +
-    "manuscript lacks a verse, only the English shows.",
+    "manuscript lacks a verse or two, only the English shows; a lost leaf is left out, and the verse numbers jump.",
 ];
 
 await buildBibleReader({

@@ -4,9 +4,9 @@
 // than the King James Version. Every word's dictionary record holds Wiktionary's entries and the Greek it translates
 // (packs/grc/build/equivalents.ts).
 //
-// Rows: the King James verses of each chapter the treebank has, from the first verse it has to the last. A verse
-// inside that range that the treebank lacks (a gap in the manuscript) shows the English alone; the build stops unless
-// those are the verses `lacunae` lists. A treebank verse is the row of the King James verse it translates: `renumber`
+// Rows: the King James verses of each chapter the treebank has, from the first verse it has to the last. A gap in the
+// manuscript inside that range of up to SHORT_GAP verses shows the English alone; a longer one (a lost leaf) is left
+// out. The build stops unless the gaps are the ones `lacunae` lists. A treebank verse is the row of the King James verse it translates: `renumber`
 // moves one the treebank numbers otherwise (Jagić's John 1:39 is the King James 1:38), and a King James verse in
 // `joined` stands in the row of the verse before it, whose treebank verse translates both.
 import type { Article, DictHit } from "../../src/lib/dict";
@@ -73,6 +73,9 @@ function runs(ids: readonly string[]): string[] {
   flush();
   return out;
 }
+
+/** The longest gap in the manuscript whose verses show the King James English alone; longer ones are left out. */
+const SHORT_GAP = 3;
 
 const verseId = (verse: KjvVerse) => `${verse.chapter}.${verse.verse}`;
 const order = (id: string) => id.split(".").map(Number) as [number, number];
@@ -141,6 +144,7 @@ export async function buildBibleReader(config: BibleReader): Promise<void> {
 
   const works: Work[] = [];
   const missingAll: string[] = [];
+  let left = 0;
   for (const book of config.books) {
     const found = books.get(book.code);
     if (!found) throw new Error(`The treebank has no ${book.code}`);
@@ -189,6 +193,17 @@ export async function buildBibleReader(config: BibleReader): Promise<void> {
     if (!first || !last) throw new Error(`${book.code} has no rows`);
     first.sides[side] = [...head("Incipit"), ...first.sides[side] as SourceUnit[]];
     last.sides[side] = [...last.sides[side] as SourceUnit[], ...head("Explicit")];
+
+    // Leave out the rows of long gaps.
+    const gaps = new Set<string>();
+    for (let i = 0; i < rows.length;) {
+      let end = i;
+      while (end < rows.length && !rows[end]!.sides[side]!.length) end++;
+      if (end - i > SHORT_GAP) for (const row of rows.slice(i, end)) gaps.add(row.id);
+      i = Math.max(end, i + 1);
+    }
+    rows.splice(0, rows.length, ...rows.filter((row) => !gaps.has(row.id)));
+    left += gaps.size;
 
     const expected = config.lacunae[book.code] ?? [];
     if (runs(missing).join() !== expected.join()) {
@@ -253,5 +268,6 @@ export async function buildBibleReader(config: BibleReader): Promise<void> {
   console.log(`tokens aligned with the Greek: ${greek.aligned} of ${greek.tokens} (${percent(greek.aligned, greek.tokens)}); ` +
     `Greek lemmas shown: ${greek.greekLemmas().size}, glossed by Dodson: ${[...greek.greekLemmas()].filter((l) => glosses.gloss(l)).length}`);
   console.log(`labelled morphologies: ${labelled.size}; lemmas with a dictionary record: ${records.size} of ${lemmas.size}; ` +
-    `concordance lemmas: ${concordance.size}; verses the treebank lacks inside its chapters: ${missingAll.length}`);
+    `concordance lemmas: ${concordance.size}; verses the treebank lacks inside its chapters: ${missingAll.length}, ` +
+    `of them left out in gaps of more than ${SHORT_GAP}: ${left}`);
 }

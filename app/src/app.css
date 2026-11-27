@@ -93,6 +93,23 @@ input, select { font: inherit; color: inherit; }
 }
 .col.source:lang(lzh) { font-size: 1.18em; line-height: 1.95; }
 
+/* Gothic in Wulfila's alphabet (packs/got, the script toggle). EB Garamond has no Gothic letters; the Gothic subset of
+   Noto Sans Gothic (OFL: src/fonts/NotoSansGothic-OFL.txt) is bundled, with the diaeresis of ï and the numerals'
+   overline, and the faces systems ship come first. */
+@font-face {
+  font-family: "Noto Sans Gothic Subset";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("../../src/fonts/NotoSansGothic-Gothic.woff2") format("woff2");
+  unicode-range: U+0304-0305, U+0308, U+0331, U+10330-1034A;
+}
+[lang="got-Goth"] {
+  --serif: "Noto Sans Gothic", "Segoe UI Historic", "Noto Sans Gothic Subset", "EB Garamond Variable", "EB Garamond", Georgia, serif;
+  font-family: var(--serif);
+  font-style: normal;
+}
+
 /* Old Church Slavonic (packs/chu). EB Garamond lacks most early Cyrillic letters (ꙑ ѧ ѩ ꙇ ѕ), the titlo and the
    letters written above the line; Monomakh (Slavonic Computing Initiative, OFL: src/fonts/Monomakh-OFL.txt), drawn
    after early Cyrillic manuscripts, has them all. It is one file, not subsets by script, because a titlo must come from
