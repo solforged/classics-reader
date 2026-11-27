@@ -70,7 +70,8 @@ export function readAgdt(xml: string, book: number): AgdtWord[] {
 
 const PERSON: Readonly<Record<string, string>> = { "1": "1", "2": "2", "3": "3" };
 const NUMBER: Readonly<Record<string, string>> = { s: "Sing", p: "Plur", d: "Dual" };
-const GENDER: Readonly<Record<string, string>> = { m: "Masc", f: "Fem", n: "Neut" };
+/** GLAUx's "c" (common) marks a form of either gender, as a personal pronoun's: UD gives it no Gender. */
+const GENDER: Readonly<Record<string, string>> = { m: "Masc", f: "Fem", n: "Neut", c: "" };
 const CASE: Readonly<Record<string, string>> = { n: "Nom", g: "Gen", d: "Dat", a: "Acc", v: "Voc", l: "Loc" };
 const DEGREE: Readonly<Record<string, string>> = { c: "Cmp", s: "Sup" };
 const VOICE: Readonly<Record<string, string[]>> = { a: ["Act"], m: ["Mid"], p: ["Pass"], e: ["Mid", "Pass"] };
@@ -84,7 +85,10 @@ const UPOS: Readonly<Record<string, string>> = {
   n: "NOUN", a: "ADJ", d: "ADV", l: "DET", g: "PART", r: "ADP", p: "PRON", m: "NUM", i: "INTJ", e: "INTJ", x: "X",
 };
 
-/** Pronoun lemmas by type; AGDT files the Homeric demonstrative ὁ and interrogative adverbs among the pronouns. */
+/**
+ * Pronoun lemmas by type; AGDT files the Homeric demonstrative ὁ and interrogative adverbs among the pronouns, and GLAUx
+ * (Pindar) αὐτός and words of quantity (ἅπας, ἕτερος, οὐδείς) as well.
+ */
 const PRONOUN_TYPE: Readonly<Record<string, string>> = {
   "ἐγώ": "Prs", "ἐγώγε": "Prs", "σύ": "Prs", "σοί": "Prs", "ἕ": "Prs", "μιν": "Prs", "νιν": "Prs", "σφεῖς": "Prs",
   "σφωέ": "Prs", "νώ": "Prs", "σφῶϊ": "Prs", "ἡμεῖς": "Prs", "ὑμεῖς": "Prs",
@@ -93,6 +97,8 @@ const PRONOUN_TYPE: Readonly<Record<string, string>> = {
   "ὅς": "Rel", "ὅστις": "Rel", "ὅσος": "Rel", "οἷος": "Rel", "ὅσπερ": "Rel",
   "τίς": "Int", "τίπτε": "Int", "ποῦ": "Int", "ποῖος": "Int", "πόσος": "Int",
   "τις": "Ind", "ἄλλος": "Ind", "ἕκαστος": "Ind", "ἀμφότερος": "Ind", "πᾶς": "Ind",
+  "αὐτός": "Prs", "τοῖος": "Dem", "ὅστε": "Rel", "ὅσγε": "Rel", "ὁπόσος": "Rel", "ὁποῖος": "Rel", "ἅπας": "Ind",
+  "ἕτερος": "Ind", "ἑκάτερος": "Ind", "ἄμφω": "Ind", "οὐδείς": "Ind", "οὔτις": "Ind", "ἀλλήλων": "Rcp",
 };
 /** Subordinating conjunctions; any conjunction AGDT attaches as AuxC is one too. */
 const SUBORDINATORS: Readonly<Record<string, true>> = Object.fromEntries([

@@ -2,14 +2,15 @@
 
 Static parallel-text readers modelled on [The Aristotle Reader](https://aristotle.johnhboyer.com).
 Each reader is one site built from the same pages: the original language sits beside an English
-translation (in the public domain, except the Muqaddimah Reader's new one), one aligned stanza, verse,
-chapter or paragraph per row.
+translation (in the public domain, except the Muqaddimah Reader's new one and the Pindar Reader's
+CC BY-SA one), one aligned stanza, verse, chapter or paragraph per row.
 
 - **The Edda Reader**: the Poetic and Prose Eddas in Old Norse.
 - **The Gītā Reader**: the Bhagavadgītā, all 18 chapters, in Sanskrit (IAST or Devanagari).
 - **The Aeneid Reader**: Vergil's Aeneid, book 1, in Latin.
 - **The Old English Reader**: *Apollonius of Tyre* and the West-Saxon Gospel of Mark.
 - **The Homer Reader**: the Iliad and the Odyssey, book 1 of each, in Greek.
+- **The Pindar Reader**: the 45 victory odes, Olympian, Pythian, Nemean and Isthmian, in Greek.
 - **The Tanakh Reader**: the whole Hebrew Bible, all 39 books, in Hebrew and Aramaic.
 - **The Analects Reader**: the Analects of Confucius, all 20 books, in Classical Chinese.
 - **The Dante Reader**: the Divine Comedy, all 100 cantos, in Dante's Italian.
@@ -202,6 +203,33 @@ The build reads an 18 MB extract of kaikki.org's Ancient Greek dump, kept in
 `corpora/homer/data/wiktionary.jsonl` and pinned in `sources.ts`; `bun corpora/homer/fetch.ts
 --kaikki` streams the current 400 MB dump and rewrites it.
 
+## The Pindar Reader
+
+The Olympian, Pythian, Nemean and Isthmian odes in Sandys's Loeb text (1915) from Perseus, one work
+per ode, cited `O. 1.1`, `P. 4.200`, `N. 3.10`, `I. 2.5`. Each row is a strophe, antistrophe or
+epode. Lines are numbered as in the Homer Reader; Isthmian 4's half-lines 17b and 18b are printed
+with the lines before them.
+
+The English is Diane Arnson Svarlien's (1990), which Perseus publishes under CC BY-SA 4.0. Her
+passages are keyed to the Greek line they open at and break where the strophes do. Her notes open
+from the `n` markers.
+
+No treebank annotates Pindar by hand, so lemma and morphology come from GLAUx 2.1 (KU Leuven,
+CC BY-SA 4.0), a tagger's annotation of the same Perseus text. `packs/grc/build/glaux.ts` reads it
+and the Homer Reader's tag table converts it. It is not reviewed word by word.
+
+`corpora/pindar/alignment.ts` pairs words by sequence, reading GLAUx's divided words (*οὐ* + *-δʼ*)
+and crases (*τω-* + *τωὔτʼ*). `annotation.ts` lists the slips in the Perseus text, the words GLAUx
+spells otherwise, and the lemmas no dictionary knows. Those are repaired from the LSJ's citation of
+the line where it has one (Doric *ταύταν* was a lemma of its own, *ἐσλῶν* a verb). The build stops
+on an entry it does not use.
+
+The dictionaries are the Middle Liddell and the LSJ (`packs/grc/build/lookup.ts`, shared with
+Homer). Most of Pindar's names are in neither, and only names may lack an entry. The Wiktionary
+tables work as in the Homer Reader, from a 28 MB extract in `corpora/pindar/data/wiktionary.jsonl`;
+Pindar's Doric forms are mostly shown in italics beside them. Credits are in
+`corpora/pindar/Sources.astro`.
+
 ## The Tanakh Reader
 
 The 39 books of the Hebrew Bible, one work per book and one verse per row, in the Westminster
@@ -360,6 +388,7 @@ bun run build:aeneid        # → dist/aeneid/
 
 READER=oldenglish bun run fetch  # ISWOC, Bosworth–Toller, Wiktionary, Thorpe, KJV (about 230 MB)
 READER=homer bun run fetch       # AGDT, Perseus Greek and English, Autenrieth, Middle Liddell, LSJ (about 335 MB); the Wiktionary extract is in the repo
+READER=pindar bun run fetch      # Perseus Greek and Svarlien, GLAUx, Middle Liddell, LSJ (about 300 MB); the Wiktionary extract is in the repo
 READER=tanakh bun run fetch      # OSHB (39 books), Open Scriptures lexicon, JPS 1917 (about 35 MB)
 READER=analects bun run fetch    # Kyoto treebank, Legge, Unihan, Wiktionary
 READER=dante bun run fetch       # UD_Italian-Old, Gutenberg Italian and Longfellow, Toynbee, Wiktionary (streams 650 MB)
@@ -509,10 +538,10 @@ scripts/core/        what every build shares: outputs, data types, analysis tabl
   for Greenough and Williams (`lib/perseus.ts`), and the word-by-word pairing with LASLA
   (`alignment.ts`). It fails if a line's word count differs from LASLA's, if Greenough's and
   Williams's paragraphs differ, or if a listed reading is no longer in the text.
-- `corpora/oldenglish/`, `corpora/homer/`, `corpora/tanakh/`, `corpora/analects/`,
+- `corpora/oldenglish/`, `corpora/homer/`, `corpora/pindar/`, `corpora/tanakh/`, `corpora/analects/`,
   `corpora/machiavelli/`, `corpora/muqaddimah/`: the same shape as the Aeneid (pinned `sources.ts`,
   `fetch.ts`, parsers in `lib/`, exception tables in `alignment.ts`, plus `names.ts` for Old English
-  names and `annotation.ts` for Homer's treebank repairs; Machiavelli's build is `build.ts`, which runs
+  names and `annotation.ts` for Homer's treebank repairs and Pindar's GLAUx repairs; Machiavelli's build is `build.ts`, which runs
   `principe.ts`, `arte.ts` and `discorsi.ts`, the last for the *Discorsi*'s four works). Each build
   stops on an unexplained difference between its texts, on a morphology value with no English label,
   and on an exception it does not use. The Muqaddimah's `tools/` hold the annotation pipeline

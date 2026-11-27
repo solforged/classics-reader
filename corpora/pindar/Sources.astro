@@ -1,0 +1,150 @@
+---
+// Sources and licences of the Pindar Reader (src/pages/sources.astro).
+import { LEXICA_COMMIT, REFWK_COMMIT } from "../homer/sources";
+import { LEMMA_FIXES, NO_ENTRY, TAG_PATCHES, TEXT_FIXES, VARIANTS } from "./annotation";
+import { GLAUX_COMMIT, PERSEUS_COMMIT } from "./sources";
+
+const split = (key: string) => {
+  const [book, line, ...word] = key.split(" ");
+  return { where: `${book} ${line}`, word: word.join(" ") };
+};
+const textFixes = Object.entries(TEXT_FIXES).flatMap(([where, pairs]) => pairs.map(([from, to]) => ({ where, from, to })));
+const variants = Object.entries(VARIANTS).map(([key, form]) => ({ ...split(key), form }));
+const patches = Object.entries(TAG_PATCHES).map(([key, parts]) => ({ ...split(key), parts }));
+const fixes = Object.entries(LEMMA_FIXES);
+const noEntry = Object.entries(NO_ENTRY);
+---
+<h2>Greek</h2>
+<dl>
+  <dt>Pindar, <i>Olympian</i>, <i>Pythian</i>, <i>Nemean</i> and <i>Isthmian Odes</i>: Sir John Sandys (ed. and trans.), <i>The Odes of Pindar</i> (Loeb Classical Library, London: Heinemann, 1915)</dt>
+  <dd>
+    Public domain. The text, line numbers and the division into strophe, antistrophe and epode come from the Perseus
+    Digital Library’s <a href="https://github.com/PerseusDL/canonical-greekLit">canonical-greekLit</a> editions <code>tlg0033.tlg001</code>–<code>tlg004.perseus-grc2</code> (scanned from the 1937 reprint), pinned to
+    commit <code>{PERSEUS_COMMIT}</code>. Perseus’s encoding is licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Words the editor supplies, wholly or in
+    part, are shown in grey italics; the one word he deletes (P. 5.69) is shown in brackets and has no annotation. Isthmian 4 numbers
+    two half-lines 17b and 18b, after an older edition; each is printed at the end of the line before it.
+    <details>
+      <summary>Slips in the Perseus text, repaired ({textFixes.length})</summary>
+      <p>
+        Perseus sets off some supplied letters with a space inside the word (<i>μέ γας</i>); those words are joined, as
+        GLAUx joins them. The others are slips of the encoding.
+      </p>
+      <ul>
+        {textFixes.map(({ where, from, to }) => (
+          <li>{where}: <i lang="grc">{from}</i> becomes {to ? <i lang="grc">{to}</i> : "nothing"}</li>
+        ))}
+      </ul>
+    </details>
+  </dd>
+  <dt>GLAUx 2.1: lemmas and morphology</dt>
+  <dd>
+    Every word’s lemma and morphology come from <a href="https://github.com/alekkeersmaekers/glaux">GLAUx</a>, the
+    Greek Language Automated corpus (Alek Keersmaekers, KU Leuven; release 2.1, <a href="https://doi.org/10.5281/zenodo.17295426">10.5281/zenodo.17295426</a>), files <code>0033-001</code>–<code>004</code>,
+    pinned to commit <code>{GLAUX_COMMIT}</code>, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. GLAUx annotates the same Perseus text.
+    No treebank annotates Pindar by hand: GLAUx’s annotation of the odes is made by a tagger trained on the
+    treebanks, which its author reports as about 97% right for morphology and 99% for lemmas over the whole corpus.
+    It has not been reviewed word by word here. Only the lemma, the part-of-speech tag and the relation (which
+    settles whether a conjunction subordinates) are used.
+  </dd>
+  <dt>Morphology</dt>
+  <dd>
+    GLAUx uses the Ancient Greek Dependency Treebank’s nine-position tags, which are converted to Universal
+    Dependencies features by the table the Homer Reader uses (<code>packs/grc/build/agdt.ts</code>): the aorist is past
+    tense without aspect, the imperfect past imperfective, the perfect past perfective; the one form for middle and
+    passive (<i>e</i>) reads “middle or passive”; nouns whose lemma is capitalized are proper nouns. GLAUx’s common
+    gender (<i>c</i>, a form of either gender) has no gender feature.
+  </dd>
+  <dt>Aligning the text with GLAUx</dt>
+  <dd>
+    Each printed word takes the annotation of the GLAUx token or tokens with the same letters, in order: the
+    comparison ignores accents, breathings, elision marks, capitals and the form of sigma. GLAUx divides some printed
+    words: <i>οὐδʼ</i> as <i>οὐ</i> + <i>δʼ</i>, and a crasis as its two words (<i>τωὔτʼ</i>, the article and <i>αὐτός</i>); the word then shows both analyses. Every printed word of the 45 odes matches a token; GLAUx’s
+    “artificial” nodes, words it supplies to complete a construction, are skipped.
+    <details>
+      <summary>Words GLAUx spells otherwise ({variants.length})</summary>
+      <ul>
+        {variants.map(({ where, word, form }) => <li>{where} <i lang="grc">{word}</i>: GLAUx <i lang="grc">{form}</i></li>)}
+      </ul>
+    </details>
+    <details>
+      <summary>Words repaired in GLAUx’s annotation ({patches.length})</summary>
+      <p>
+        The lemmas that no dictionary lists were checked against the text, and the LSJ’s citation of the line where
+        it has one. These words had the wrong part of speech as well (Doric <i>ταύταν</i> taken for a word of its own, <i>ἐσλῶν</i> for a verb), and are repaired by hand. A tag has nine positions (part of speech, person, number,
+        tense, mood, voice, gender, case, degree).
+      </p>
+      <ul>
+        {patches.map(({ where, word, parts }) => (
+          <li>
+            {where} <i lang="grc">{word}</i>:
+            {parts.map((part) => part && (
+              <> {part.lemma ? <>lemma <i lang="grc">{part.lemma}</i></> : null}{part.lemma && part.postag ? ", " : null}{part.postag ? <>tag <code>{part.postag}</code></> : null};</>
+            ))}
+          </li>
+        ))}
+      </ul>
+    </details>
+    <details>
+      <summary>Lemmas corrected ({fixes.length})</summary>
+      <p>
+        These lemmas are not a dictionary’s headword: an Ionic or Doric spelling, a verb made up from a Pindaric form,
+        or a stray mark. Every token of the lemma is changed.
+      </p>
+      <ul>
+        {fixes.map(([from, to]) => <li><i lang="grc">{from}</i> becomes <i lang="grc">{to}</i></li>)}
+      </ul>
+    </details>
+  </dd>
+</dl>
+
+<h2>English</h2>
+<dl>
+  <dt>Diane Arnson Svarlien, <i>Odes</i> of Pindar (Perseus Project, 1990)</dt>
+  <dd>
+    Svarlien’s translation, which she typed in for Perseus, as Perseus publishes it: <code>tlg0033.tlg001.perseus-eng2</code>, <code>tlg002.perseus-eng3</code>, <code>tlg003.perseus-eng2</code> and <code>tlg004.perseus-eng2</code>, from the same pinned
+    commit, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Unlike most of the
+    library’s translations it is not public domain. Her notes open from the <code>n</code> markers beside the English.
+    The Pythians’ file types « for the apostrophe; it is read as ’.
+  </dd>
+  <dt>How the rows are cut</dt>
+  <dd>
+    A row is one strophe, antistrophe or epode of the Greek, named by the line it opens at (<i>O. 1.12</i>). Svarlien
+    translates in passages, each marked with the Greek line it opens at, and her passages break where the Greek’s
+    strophes do, so each row sets a strophe beside its English. Lines are numbered as in the Greek text, and a
+    citation such as <i>P. 4.200</i> finds that line wherever it falls in a row.
+  </dd>
+</dl>
+
+<h2>Dictionaries</h2>
+<dl>
+  <dt>Henry G. Liddell and Robert Scott, <i>An Intermediate Greek-English Lexicon</i> (Oxford, 1889): the Middle Liddell</dt>
+  <dd>
+    Public domain; the digital text is Perseus’s, <a href="https://github.com/PerseusDL/canonical-pdlrefwk">canonical-pdlrefwk</a> at commit <code>{REFWK_COMMIT}</code>, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+  </dd>
+  <dt>Henry G. Liddell, Robert Scott and Henry S. Jones, <i>A Greek-English Lexicon</i>, 9th ed. (Oxford: Clarendon Press, 1940): the LSJ</dt>
+  <dd>
+    The Perseus Digital Library’s <a href="https://github.com/PerseusDL/lexica">lexica</a> repository at
+    commit <code>{LEXICA_COMMIT}</code> (27 files),
+    licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Only the entries for words the
+    odes use are kept, and those longer than about 14,000 characters of senses are cut after a whole sense.
+  </dd>
+  <dt>How a lemma finds its entries</dt>
+  <dd>
+    Each dictionary is searched for the lemma, ignoring the marks that dictionaries add and case, and then ignoring
+    accents. Most of Pindar’s names (his victors, their kin and cities) are in neither dictionary: those words show
+    their grammar but no entry. Every other lemma has an entry except these:
+    <ul>
+      {noEntry.map(([lemma, why]) => <li><i lang="grc">{lemma}</i>, {why}</li>)}
+    </ul>
+    The lexicon’s short gloss is the first translation in the first dictionary that has one.
+  </dd>
+  <dt>Wiktionary</dt>
+  <dd>
+    Ancient Greek entries by Wiktionary contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC
+    BY-SA 4.0</a>, as extracted by Wiktextract (<a href="https://kaikki.org/dictionary/Ancient%20Greek/">kaikki.org</a>),
+    give the declension and conjugation tables, Epic and Attic as tabs. Pindar writes a literary Doric
+    (<i>ἁμέρα</i> for <i>ἡμέρα</i>), so many of his forms are not in either table and are shown in italics beside it.
+    Words Wiktionary has no table for, mostly names, show the forms GLAUx attests. The extract is kept in the
+    repository.
+  </dd>
+</dl>

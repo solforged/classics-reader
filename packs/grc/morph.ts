@@ -19,6 +19,7 @@ const VALUE: Record<string, Record<string, string>> = {
   Aspect: { Imp: "", Perf: "" },
   PronType: {
     Art: "article", Prs: "personal", Rel: "relative", Dem: "demonstrative", Int: "interrogative", Ind: "indefinite",
+    Rcp: "reciprocal",
   },
   Polarity: { Neg: "negative" },
 };
