@@ -3,6 +3,7 @@ import { formatCite, resolveCite } from "../../../src/lib/cite";
 import type { CatalogReader } from "../../../src/lib/pack-codec";
 import { openStorageModal, renderTopbar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
+import { hasManuscript, normalizeCantica, renderCanticaPlate } from "../manuscript";
 import { loadLanguagePack } from "../packs";
 import { esc, formatBytes } from "../render";
 import {
@@ -366,15 +367,20 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
   }).join("");
 
   const multiCol = nonEmptyCollections.length > 1;
-  const contentsMainHtml = nonEmptyCollections.map(({ col, works }) => `<section class="toc-section" id="toc-col-${esc(col.id)}">
+  const isManuscriptReader = hasManuscript(readerId);
+  const contentsMainHtml = nonEmptyCollections.map(({ col, works }) => {
+    const canticaAttr = isManuscriptReader ? ` data-cantica="${esc(normalizeCantica(col.id))}"` : "";
+    return `<section class="toc-section" id="toc-col-${esc(col.id)}"${canticaAttr}>
       <header class="lib-main-head${multiCol ? " toc-col-head" : ""}">
         <h2>${esc(multiCol ? col.title : "Contents")}</h2>
-        <span class="ui-sans muted">${works.length} work${works.length === 1 ? "" : "s"}</span>
+        <span class="ui-sans muted">${works.length} ${isManuscriptReader ? "canto" : "work"}${works.length === 1 ? "" : "s"}</span>
       </header>
+      ${isManuscriptReader ? renderCanticaPlate(col.id, col.intro) : ""}
       <ul class="toc-list${works.length > 4 ? " toc-grid" : ""}">
         ${renderWorkItems(works)}
       </ul>
-    </section>`).join("");
+    </section>`;
+  }).join("");
 
   root.innerHTML = `${renderTopbar({
     crumbs: [{ label: "Classics", href: "#/" }, { label: home.site.shortName }],

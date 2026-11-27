@@ -1,8 +1,10 @@
 // Offline-first Classics Reader v2 entry point & hash router.
 import "./app.css";
+import "./manuscript.css";
 import { db } from "./db.client";
+import { applyManuscriptAttrs, clearManuscriptAttrs } from "./manuscript";
 import { esc } from "./render";
-import { appState, fetchCatalog, isReaderInstalled, syncInstalled } from "./state";
+import { appState, fetchCatalog, getManuscriptEnabled, isReaderInstalled, syncInstalled } from "./state";
 import { renderAutoInstall, renderLibrary, renderReaderContents } from "./views/library";
 import { renderWorkView } from "./views/reader";
 import { renderLemmaDetail, renderLexicon, renderSearch } from "./views/reference";
@@ -23,6 +25,7 @@ async function renderRoute(): Promise<void> {
   activeCleanup?.();
   activeCleanup = null;
   document.body.className = "";
+  clearManuscriptAttrs();
 
   const { path, params } = parseHash();
   const segs = path.split("/").filter(Boolean).map(decodeURIComponent);
@@ -41,6 +44,8 @@ async function renderRoute(): Promise<void> {
       activeCleanup = await renderAutoInstall(root, readerId, location.hash);
       return;
     }
+    const initialCantica = segs[1] === "read" && segs[2] ? segs[2].split("-")[0] : "index";
+    applyManuscriptAttrs(readerId, getManuscriptEnabled(), initialCantica);
     if (segs.length === 1) {
       activeCleanup = await renderReaderContents(root, readerId);
       return;
