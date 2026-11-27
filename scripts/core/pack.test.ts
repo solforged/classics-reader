@@ -190,6 +190,12 @@ describe("row source and translation encoding", () => {
       ],
       [{ kind: "prose", lines: ["Traduction française."] }],
     ]);
+
+    // Intra-line newlines (as in Brodeur's Prose Edda stanzas) collapse to spaces like HTML
+    const wrapped = encodeRowTranslations([[{ key: "c2.s4", kind: "stanza", lines: ["ere one goes out\nShould one scan:"] }]]);
+    expect(decodeRowTranslations(wrapped.trText, wrapped.trLayoutJson, 1)).toEqual([
+      [{ kind: "stanza", lines: ["ere one goes out Should one scan:"] }],
+    ]);
   });
 });
 
