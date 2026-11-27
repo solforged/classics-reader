@@ -449,8 +449,13 @@ uploads `dist/site/` as `site.tar.gz` to the repository's `site` release, and st
 `.github/workflows/pages.yml`, which deploys the archive unchanged. The sources are too large to
 fetch in CI, so the build runs locally. Run it from a clean, committed `main`.
 
-The offline-first web shell is published at <https://reader.solforged.io/>. `bun run pack`
-converts built readers in `generated/<id>/` into zstd-compressed SQLite corpus packs
+The installable web app is published at <https://reader.solforged.io/>. Look for Chrome or Edge’s
+install icon in the address bar or the install option in the browser menu. Chrome may wait until
+you’ve interacted with the page before showing the icon. On iPhone and iPad, use Safari’s
+Share → Add to Home Screen. To test installation locally, run `bun run app:build` then
+`bun run app:preview` and open the localhost URL.
+
+`bun run pack` converts built readers in `generated/<id>/` into zstd-compressed SQLite corpus packs
 (`corpus-<id>.db.zst`), shared per-language dictionary/paradigm packs (`lang-<pack>.db.zst`), and
 `catalog.json`. The PWA shell (`app/`) downloads packs on demand into browser OPFS via SQLite WASM
 (`@sqlite.org/sqlite-wasm` `opfs-sahpool`) alongside a local `user.db` for reading progress,
