@@ -190,6 +190,18 @@ entries cut after a whole sense; 45 lemmas are found only by ignoring an accent 
 ignores accents, breathings and case (`μηνιν` finds *μῆνιν*). Credits are in
 `corpora/homer/Sources.astro`.
 
+The word panel and lemma pages show Wiktionary's declension or conjugation, as in the Aeneid Reader.
+Where Wiktionary gives an Epic table beside the Attic one, the two are tabs, opening on the one that
+has the clicked form; other dialects are left out. A verb's table holds every tense, mood and voice
+Wiktionary gives, the dual where it has one, and its participles, declined from their own entries.
+
+A form the text uses that a table lacks is shown in italics beside it (*Ὀδυσῆος* by *Ὀδυσσῆος*),
+with accents, the movable nu and elision ignored (*ἐστιν* is *ἐστί*, *δʼ* is *δέ*). 92% of the
+inflected words the treebank annotates get a Wiktionary table, and 82% of their forms are in it.
+The build reads an 18 MB extract of kaikki.org's Ancient Greek dump, kept in
+`corpora/homer/data/wiktionary.jsonl` and pinned in `sources.ts`; `bun corpora/homer/fetch.ts
+--kaikki` streams the current 400 MB dump and rewrites it.
+
 ## The Tanakh Reader
 
 The 39 books of the Hebrew Bible, one work per book and one verse per row, in the Westminster
@@ -347,7 +359,7 @@ READER=aeneid bun run data  # → generated/aeneid/
 bun run build:aeneid        # → dist/aeneid/
 
 READER=oldenglish bun run fetch  # ISWOC, Bosworth–Toller, Wiktionary, Thorpe, KJV (about 230 MB)
-READER=homer bun run fetch       # AGDT, Perseus Greek and English, Autenrieth, Middle Liddell, LSJ (about 335 MB)
+READER=homer bun run fetch       # AGDT, Perseus Greek and English, Autenrieth, Middle Liddell, LSJ (about 335 MB); the Wiktionary extract is in the repo
 READER=tanakh bun run fetch      # OSHB (39 books), Open Scriptures lexicon, JPS 1917 (about 35 MB)
 READER=analects bun run fetch    # Kyoto treebank, Legge, Unihan, Wiktionary
 READER=dante bun run fetch       # UD_Italian-Old, Gutenberg Italian and Longfellow, Toynbee, Wiktionary (streams 650 MB)
