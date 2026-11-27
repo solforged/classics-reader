@@ -282,6 +282,12 @@ and Notable Matters in the Works of Dante* (1914), parsed from the Internet Arch
 Search ignores accents and apostrophes (`perche` finds *perché*). The library shelves the reader
 under Medieval Italian. Credits are in `corpora/dante/Sources.astro`.
 
+The word panel and lemma pages show Wiktionary's conjugation or declension, with the clicked form
+highlighted: every simple tense of a verb, archaic and poetic forms included, and the forms of a noun's
+or adjective's head line. Spellings a table lacks show in italics (*avea* beside *aveva*); forms cut
+short before another word (*esser*, *quel*) count as the table's. 98.5% of the inflected words get a
+table (4,647, and 54 of attested forms only).
+
 ## The Machiavelli Reader
 
 Six works in two collections: *Il Principe* and *Dell'arte della guerra* in one, and in the other the
@@ -331,6 +337,9 @@ Dante Reader. Citations read `Prin. 18.2` (chapter, paragraph; the dedication is
 (book, chapter, paragraph; the proemi of Books I and II are chapter 0, `Disc. 1.0`, and the
 dedication is `Disc. 0.1`). The reader shares the
 Medieval Italian shelf. Credits are in `corpora/machiavelli/Sources.astro`.
+
+Inflection tables come from Wiktionary as in the Dante Reader: 99.2% of the inflected words get one
+(3,796 tables, and 70 of attested forms only).
 
 ## The Muqaddimah Reader
 

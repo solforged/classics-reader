@@ -4,6 +4,7 @@
 // Each builder turns its checked-in annotation and its English into rows; this file looks every lemma up in Wiktionary
 // (as the Dante Reader does), measures the coverage, refuses exception-table entries that nothing used, and writes the
 // work files, the dictionary shards, the search index and the lexicon.
+import { readerTables } from "../../packs/ita/build/paradigms";
 import { Wiktionary } from "../../packs/ita/build/wiktionary";
 import { fold } from "../../packs/ita/spelling";
 import { Concordance, Outputs, statsLine } from "../../scripts/core/outputs";
@@ -72,6 +73,9 @@ for (const [slug, tally] of an.tallies) {
   }
 }
 
+// Inflection tables: Wiktionary's, with the forms the annotation attests in the texts.
+const paradigms = readerTables(works, an.wiktionary);
+
 const outputs = new Outputs(site.id);
 await outputs.reset();
 // A row is a whole paragraph, so a concordance entry shows only the 120 characters each side of its word.
@@ -81,6 +85,7 @@ for (const work of works) {
   console.log(statsLine(work.slug, work.rows.length, concordance.addWork(work.slug, work.rows, work.analyses)));
 }
 await outputs.writeShards("lex", records);
+await outputs.writeShards("para", paradigms.tables);
 await concordance.write(outputs, glossFor);
 
 for (const [slug, tally] of an.tallies) {
@@ -94,3 +99,4 @@ console.log(`reached by a Wiktionary redirect: ${redirects.size}, e.g. ${[...red
 console.log(`morphology: gerund ${an.stats.gerund}, past historic ${an.stats.pastHistoric}, imperfect ${an.stats.imperfect}, ` +
   `dropped ${Object.entries(an.stats.dropped).map(([name, n]) => `${name} ${n}`).join(", ") || "none"}; labelled ${an.stats.labelled}`);
 console.log(`rows: ${works.reduce((sum, work) => sum + work.rows.length, 0)}; dictionary records: ${records.size}; concordance lemmas: ${concordance.size}`);
+console.log(`inflection tables: ${paradigms.counts.wiktionary} from Wiktionary, ${paradigms.counts.edition} of attested forms only`);
