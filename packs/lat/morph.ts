@@ -30,6 +30,8 @@ const VALUE: Record<string, Record<string, string>> = {
   AdpType: { Prep: "" },
   ConjType: { Cmpr: "comparative" },
   Variant: { Greek: "Greek inflection" },
+  Abbr: { Yes: "abbreviation" },
+  NumForm: { Roman: "Roman numeral" },
   Deponent: { Yes: "deponent" },
   "Person[psor]": { "1": "1st person", "2": "2nd person", "3": "3rd person" },
   "Number[psor]": { Sing: "singular", Plur: "plural" },
@@ -87,7 +89,7 @@ export function describeMorph(morph: string): MorphLabel {
   const possessor = feats["Person[psor]"] ? `${v("Person[psor]")} ${v("Number[psor]")} possessor`.replace(/\s+/gu, " ") : "";
   const props = [
     v("InflClass"), v("Deponent"), v("NumType"), upos === "PRON" || upos === "DET" ? "" : v("PronType"), v("Polarity"),
-    v("PartType"), v("ConjType"), v("Variant"), possessor,
+    v("PartType"), v("ConjType"), v("Variant"), v("NumForm"), v("Abbr"), possessor,
   ];
   return { pos, form: form.filter(Boolean).join(" "), props: props.filter(Boolean) };
 }

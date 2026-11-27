@@ -1,0 +1,98 @@
+---
+// Sources and licences of the Cicero Reader (src/pages/sources.astro).
+import { LASLA_COMMIT, PERSEUS_COMMIT } from "./sources";
+---
+<h2>Latin</h2>
+<dl>
+  <dt>A. C. Clark (ed.), <i>M. Tulli Ciceronis Orationes</i>, vol. 1 (Oxford, 1908)</dt>
+  <dd>
+    Public domain: the four speeches <i>In Catilinam</i>, from the Perseus Digital Library’s
+    <a href="https://github.com/PerseusDL/canonical-latinLit">canonical-latinLit</a> edition
+    <code>phi0474.phi013.perseus-lat2</code>, pinned to commit <code>{PERSEUS_COMMIT}</code>. Words Clark supplies are
+    printed in angle brackets ⟨ ⟩ and words he deletes in square brackets; his critical notes are left out.
+  </dd>
+  <dt>W. A. Falconer (ed.), <i>Cicero: De Senectute, De Amicitia, De Divinatione</i> (Loeb, 1923)</dt>
+  <dd>
+    Public domain: <i>Cato Maior de Senectute</i> (<code>phi0474.phi051.perseus-lat2</code>) and <i>Laelius de
+    Amicitia</i> (<code>phi0474.phi052.perseus-lat2</code>) from the same commit, with Falconer’s paragraphs, verse
+    quotations and speakers’ names; his critical notes are left out. Perseus’s encoding of all three texts is
+    licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+  </dd>
+  <dt>LASLA, Université de Liège: lemmatized and tagged Cicero</dt>
+  <dd>
+    Every word’s lemma and morphology come from the LASLA corpus as converted to CoNLL-U by CIRCSE
+    (<a href="https://github.com/CIRCSE/LASLA">CIRCSE/LASLA</a>, release v1.0.1,
+    commit <code>{LASLA_COMMIT}</code>; <a href="https://doi.org/10.5281/zenodo.8370759">Zenodo</a>). LASLA’s data is
+    licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, so this reader’s Latin
+    annotation, and the word data built from it, may be reused only for non-commercial purposes, with attribution and
+    under the same licence. In twenty joined forms (<i>nonne</i>, <i>etsi</i>, <i>quonam</i>) the conversion repeats
+    the second word in place of the first; the first is restored (<i>non</i>, <i>et</i>, <i>quo</i>) and annotated
+    as LASLA most often annotates that form on its own in the same work.
+  </dd>
+  <dt>Morphology</dt>
+  <dd>
+    As in the Aeneid Reader, LASLA’s Universal Dependencies features are kept, nouns take their gender from the
+    dictionary, and verbs whose lemma ends in <i>-or</i> are labelled deponent. The reader shows the form of Frieze’s
+    headword for LASLA’s lemma (<i>uirtus</i> as <i>virtūs</i>); a lemma Frieze does not list is shown as LASLA
+    writes it.
+  </dd>
+  <dt>Aligning the text with LASLA’s</dt>
+  <dd>
+    LASLA follows other editions, numbered by the same sections. Each section is aligned whole, keeping as many words
+    in step as it can. Where the editions spell a word differently (<i>optime</i> and <i>optume</i>,
+    <i>assentatio</i> and <i>adsentatio</i>, <i>eis</i> and <i>iis</i>), write it as two (<i>quod si</i> for
+    <i>quodsi</i>) or abbreviate a name otherwise (<i>Tib.</i> for <i>Ti.</i>), the word keeps LASLA’s annotation.
+    A near spelling that LASLA writes elsewhere as another form (<i>sunt</i> for its <i>sint</i>) is another word.
+    Where the text prints another word, the reader offers <i>candidate</i> analyses: those LASLA gives the same
+    written form elsewhere in these works. Words with no candidate, mostly names and misprints in Perseus’s text,
+    show no analysis; LASLA’s words that the text lacks are left out.
+  </dd>
+</dl>
+
+<h2>English</h2>
+<dl>
+  <dt>C. D. Yonge (trans.), <i>The Orations of Marcus Tullius Cicero</i> (London: Bohn, 1856)</dt>
+  <dd>
+    Public domain: the four speeches against Catiline, from Perseus’s <code>phi0474.phi013.perseus-eng2</code> at the
+    same commit, with Yonge’s argument before each speech and his notes.
+  </dd>
+  <dt>W. A. Falconer (trans.), <i>Cicero: De Senectute, De Amicitia, De Divinatione</i> (Loeb, 1923)</dt>
+  <dd>
+    Public domain: <i>On Old Age</i> (<code>phi0474.phi051.perseus-eng1</code>) and <i>On Friendship</i>
+    (<code>phi0474.phi052.perseus-eng2</code>), with Falconer’s notes. The English of <i>On Old Age</i> marks section
+    36 as a second 35, which the build corrects.
+  </dd>
+</dl>
+
+<h2>Dictionary</h2>
+<dl>
+  <dt>Henry S. Frieze, <i>Vergil’s Aeneid</i>, vocabulary revised by Walter Dennison (1902)</dt>
+  <dd>
+    As edited by Dickinson College Commentaries, <a href="https://dcc.dickinson.edu/vergil-aeneid-vocabulary">Vergil
+    Aeneid vocabulary</a>, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+    DCC built the list from LASLA’s lemmas, so each LASLA lemma the Aeneid uses has its entries; a word Vergil does
+    not use has none. Where a lemma has several entries (<i>ut</i>: result, manner, question), each LASLA homograph is
+    matched to the entry with the same number of occurrences in the Aeneid, and the word panel opens the entries for
+    the clicked word’s class. The export is not versioned; the build checks it against the snapshot it was made with.
+  </dd>
+  <dt>Charlton T. Lewis and Charles Short, <i>A Latin Dictionary</i> (Oxford, 1879)</dt>
+  <dd>
+    As encoded by the Perseus Digital Library (<a href="https://github.com/PerseusDL/lexica">PerseusDL/lexica</a>),
+    licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. A lemma is looked up under
+    LASLA’s lemma or, where Lewis and Short has no entry of that name, under the spelling it prefers
+    (<i>adulescens</i>), the active form of a deponent, or the adjective of a substantive or adverb (<i>boni</i>,
+    <i>recte</i> under <i>bonus</i>, <i>rectus</i>). Its entries are open in the word panel when Frieze has none
+    and closed under Frieze’s otherwise. An entry longer than about 14,000 characters is cut after a whole sense; the
+    full text is at Perseus. Where Frieze has no entry, the lexicon’s short gloss is Lewis and Short’s first
+    translation.
+  </dd>
+  <dt>Wiktionary</dt>
+  <dd>
+    Latin entries by Wiktionary contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
+    4.0</a>, as extracted by Wiktextract (<a href="https://kaikki.org/dictionary/Latin/">kaikki.org</a>). The
+    declension and conjugation tables come from its inflection tables, in Wiktionary’s spelling with macrons. Forms
+    the text uses that a table lacks are shown in italics beside it. Words Wiktionary has no table for, mostly names,
+    show the forms LASLA attests. The extract the reader uses is kept in the repository, as kaikki.org republishes
+    its dump weekly.
+  </dd>
+</dl>
