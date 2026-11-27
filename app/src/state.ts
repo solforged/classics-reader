@@ -166,3 +166,11 @@ export function getOutlineOpen(): boolean {
 export function setOutlineOpen(open: boolean): void {
   localStorage.setItem("cr-outline", open ? "1" : "0");
 }
+
+export function getManuscriptEnabled(): boolean {
+  return localStorage.getItem("cr-manuscript") !== "0";
+}
+
+export function setManuscriptEnabled(on: boolean): void {
+  localStorage.setItem("cr-manuscript", on ? "1" : "0");
+}

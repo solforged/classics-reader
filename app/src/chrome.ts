@@ -2,10 +2,12 @@
 import type { LanguagePack } from "../../src/lang/types";
 import { resolveCite, type CiteWork } from "../../src/lib/cite";
 import { db } from "./db.client";
+import { hasManuscript, toggleManuscript } from "./manuscript";
 import { activeDisplayScript, setDisplayScript } from "./packs";
 import { esc, formatBytes } from "./render";
 import {
   appState,
+  getManuscriptEnabled,
   go,
   isReaderInstalled,
   readerEntryHash,
@@ -48,6 +50,9 @@ export function renderTopbar(options: TopbarOptions): string {
     ? `<button class="bar-btn" type="button" id="tb-outline" aria-pressed="${options.reading.outlineOpen}" title="Toggle outline (o)">Contents</button><span class="bar-sep"></span>`
     : "";
 
+  const msSupported = hasManuscript(options.readerId);
+  const msOn = msSupported && getManuscriptEnabled();
+
   let readingControls = "";
   if (options.reading) {
     const modeBtns = options.reading.hasTranslation
@@ -59,7 +64,12 @@ export function renderTopbar(options: TopbarOptions): string {
         + `</span>`
       : "";
     const marksBtn = `<button class="bar-btn wide-only" type="button" id="tb-marks" aria-pressed="${options.reading.marksOn}" title="Subtle underlines on unlearned words (m)">Marks</button>`;
-    readingControls = `${modeBtns}${modeBtns ? '<span class="bar-sep wide-only"></span>' : ""}${marksBtn}<span class="bar-sep wide-only"></span>`;
+    const msBtn = msSupported
+      ? `<button class="bar-btn wide-only" type="button" id="tb-manuscript" aria-pressed="${msOn}" title="Toggle manuscript illumination">Manuscript</button>`
+      : "";
+    readingControls = `${modeBtns}${modeBtns ? '<span class="bar-sep wide-only"></span>' : ""}${marksBtn}${msBtn}<span class="bar-sep wide-only"></span>`;
+  } else if (msSupported) {
+    readingControls = `<button class="bar-btn mobile-hide" type="button" id="tb-manuscript" aria-pressed="${msOn}" title="Toggle manuscript illumination">Manuscript</button><span class="bar-sep mobile-hide"></span>`;
   }
 
   const readerNav = options.readerId
@@ -77,7 +87,7 @@ export function renderTopbar(options: TopbarOptions): string {
     scriptBtn = `<button class="bar-btn" type="button" id="tb-script" title="Switch script">${esc(nextLabel)}</button>`;
   }
 
-  // Compact mobile/narrow popover for reading layout, marks, reader nav, and theme.
+  // Compact mobile/narrow popover for reading layout, marks, manuscript mode, reader nav, and theme.
   const hasMenu = Boolean(options.readerId || options.reading);
   const menuClass = options.reading ? "compact-reading-only" : "mobile-only";
   const menuBtn = hasMenu
@@ -100,6 +110,12 @@ export function renderTopbar(options: TopbarOptions): string {
           ? `<button type="button" class="tb-menu-row" id="tb-menu-marks" aria-pressed="${options.reading.marksOn}">
               <span>Vocabulary marks</span>
               <span class="tb-menu-state">${options.reading.marksOn ? "On" : "Off"}</span>
+            </button>`
+          : ""}
+        ${msSupported
+          ? `<button type="button" class="tb-menu-row" id="tb-menu-manuscript" aria-pressed="${msOn}">
+              <span>Manuscript style</span>
+              <span class="tb-menu-state">${msOn ? "On" : "Off"}</span>
             </button>`
           : ""}
         ${options.readerId
@@ -183,6 +199,12 @@ export function wireTopbar(options: {
   });
   document.getElementById("tb-marks")?.addEventListener("click", () => options.onMarksToggle?.());
   document.getElementById("tb-menu-marks")?.addEventListener("click", () => options.onMarksToggle?.());
+  const onToggleManuscript = () => {
+    const next = toggleManuscript(options.readerId);
+    toast(next ? "Manuscript edition" : "Critical edition");
+  };
+  document.getElementById("tb-manuscript")?.addEventListener("click", onToggleManuscript);
+  document.getElementById("tb-menu-manuscript")?.addEventListener("click", onToggleManuscript);
   document.querySelectorAll<HTMLButtonElement>("[data-read-mode]").forEach((btn) => {
     btn.addEventListener("click", () => options.onModeChange?.(btn.dataset.readMode as ReadingMode));
   });
@@ -365,6 +387,16 @@ export function openCommandPalette(): void {
         : []),
       ...(ctx.onToggleMarks ? [{ title: "Toggle vocabulary marks", hint: "m", run: () => ctx.onToggleMarks?.() }] : []),
       ...(ctx.onToggleOutline ? [{ title: "Toggle outline rail", hint: "o", run: () => ctx.onToggleOutline?.() }] : []),
+      ...(hasManuscript(ctx.readerId)
+        ? [{
+          title: getManuscriptEnabled() ? "Switch to Critical edition" : "Switch to Manuscript edition",
+          hint: "Style",
+          run: () => {
+            const next = toggleManuscript(ctx.readerId);
+            toast(next ? "Manuscript edition" : "Critical edition");
+          },
+        }]
+        : []),
       ...(ctx.readerId
         ? [
           { title: "Open Study room", hint: "Passages · Parsing · Review", run: () => go(`#/${encodeURIComponent(ctx.readerId!)}/study`) },

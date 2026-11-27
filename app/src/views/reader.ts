@@ -2,11 +2,20 @@
 //   Left: collapsible Outline rail   Center: facing text (Parallel / Veil / Source)   Right: Scholia apparatus margin
 import { renderTopbar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
+import {
+  applyManuscriptAttrs,
+  decorateOpeningDropCap,
+  hasManuscript,
+  renderCantoWoodcut,
+  renderExplicitTailpiece,
+  renderManuscriptDivider,
+} from "../manuscript";
 import { applyDisplayScript, loadLanguagePack, readOriginalText } from "../packs";
 import type { AnalysisSummary } from "../protocol";
 import { esc, renderRowHtml, renderWordPanelBody } from "../render";
 import {
   appState,
+  getManuscriptEnabled,
   getMarksEnabled,
   getOutlineOpen,
   getReadingMode,
@@ -33,6 +42,8 @@ export async function renderWorkView(
   const pack = await loadLanguagePack(packId || meta.langCode);
 
   document.title = `${meta.work.title} · ${meta.site.shortName}`;
+  const isManuscriptReader = hasManuscript(readerId);
+  applyManuscriptAttrs(readerId, getManuscriptEnabled(), meta.work.collection);
 
   const activeSideIds = meta.activeSideIds;
   const hasTranslation = activeSideIds.length > 1;
@@ -126,13 +137,17 @@ export async function renderWorkView(
     <main class="desk-main">
       <div class="desk-inner">
         <header class="work-colophon">
-          <p class="work-colophon-kicker">${esc(collection ? `${collection.title} · ` : "")}${esc(meta.work.abbr)}</p>
-          <h1>${esc(meta.work.title)}</h1>
-          ${meta.work.english && meta.work.english !== meta.work.title ? `<p class="english">${esc(meta.work.english)}</p>` : ""}
-          ${meta.work.summary ? `<p class="summary">${esc(meta.work.summary)}</p>` : ""}
-          ${sourcesHtml ? `<details class="work-sources"><summary>Text &amp; translation</summary><dl>${sourcesHtml}</dl></details>` : ""}
-          ${introHtml}
+          <div class="work-colophon-text">
+            <p class="work-colophon-kicker">${esc(collection ? `${collection.title} · ` : "")}${esc(meta.work.abbr)}</p>
+            <h1>${esc(meta.work.title)}</h1>
+            ${meta.work.english && meta.work.english !== meta.work.title ? `<p class="english">${esc(meta.work.english)}</p>` : ""}
+            ${meta.work.summary ? `<p class="summary">${esc(meta.work.summary)}</p>` : ""}
+            ${sourcesHtml ? `<details class="work-sources"><summary>Text &amp; translation</summary><dl>${sourcesHtml}</dl></details>` : ""}
+            ${introHtml}
+          </div>
+          ${isManuscriptReader ? renderCantoWoodcut(meta.work.collection) : ""}
         </header>
+        ${isManuscriptReader ? renderManuscriptDivider(meta.work.collection) : ""}
 
         <div class="chunk-bar" id="load-prev-bar"${loadedStart === 0 ? " hidden" : ""}>
           <button class="text-action" type="button" id="load-prev-btn">Load earlier passages</button>
@@ -147,6 +162,7 @@ export async function renderWorkView(
         <div class="chunk-bar" id="load-next-bar"${loadedEnd >= meta.rowCount ? " hidden" : ""}>
           <button class="text-action" type="button" id="load-next-btn">Load more passages</button>
         </div>
+        ${isManuscriptReader ? renderExplicitTailpiece(meta.work.title) : ""}
 
         <div class="work-complete-bar no-print">
           <button class="rule-btn" type="button" id="mark-work-known">Mark remaining untouched words known</button>
@@ -186,6 +202,7 @@ export async function renderWorkView(
   const loadNextBtn = document.getElementById("load-next-btn") as HTMLButtonElement;
 
   applyDisplayScript(root, readerId, pack);
+  if (isManuscriptReader) decorateOpeningDropCap(textEl);
 
   const setDeskOutline = (open: boolean) => {
     outlineOpen = hasOutline && open;
@@ -435,6 +452,7 @@ export async function renderWorkView(
         ).join("");
         applyDisplayScript(frag, readerId, pack);
         textEl.prepend(...frag.childNodes);
+        if (isManuscriptReader && prevStart === 0) decorateOpeningDropCap(textEl);
         loadedStart = prevStart;
         loadPrevBar.hidden = loadedStart === 0;
         window.scrollBy(0, document.documentElement.scrollHeight - prevHeight);
@@ -464,6 +482,7 @@ export async function renderWorkView(
         renderRowHtml(r, meta.site, pack, activeSideIds, analysesCache, vocabStatuses, bookmarks.has(r.cite), listed),
       ).join("");
       applyDisplayScript(textEl, readerId, pack);
+      if (isManuscriptReader && winStart === 0) decorateOpeningDropCap(textEl);
       loadPrevBar.hidden = loadedStart === 0;
       loadNextBar.hidden = loadedEnd >= meta.rowCount;
     }
