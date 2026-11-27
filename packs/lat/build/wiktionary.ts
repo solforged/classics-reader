@@ -8,6 +8,7 @@
 // An entry keeps its word, part of speech, the tags every sense shares (comparative, participle …) and its table forms
 // (the forms kaikki took from the declension or conjugation template, with their tags), plus the comparison forms of
 // its head line. Placeholders ("-") and table metadata are left out.
+import { formatEntries, parseEntries, scanKaikki, sortEntries } from "../../../scripts/core/kaikki";
 import { fold } from "../spelling";
 
 export interface WiktForm {
@@ -66,48 +67,21 @@ export function namedForms(entry: WiktEntry): string[] {
   return [...named, ...entry.head ?? []].map(({ form }) => form).filter((form) => !form.includes(" "));
 }
 
-/** Each line of the dump, parsed, whose word folds to one of `keys`. */
-async function* scan(path: string, keys: ReadonlySet<string>): AsyncGenerator<RawEntry> {
-  const decoder = new TextDecoder();
-  let rest = "";
-  const lines = async function* () {
-    for await (const chunk of Bun.file(path).stream()) {
-      rest += decoder.decode(chunk, { stream: true });
-      let end: number;
-      while ((end = rest.indexOf("\n")) >= 0) {
-        yield rest.slice(0, end);
-        rest = rest.slice(end + 1);
-      }
-    }
-    if (rest) yield rest;
-  };
-  // kaikki writes the entry's own word just before its language; the cheap test skips most of the 890,000 lines.
-  for await (const line of lines()) {
-    const word = /"word": "((?:[^"\\]|\\.)*)", "lang": "Latin"/u.exec(line)?.[1];
-    if (word !== undefined && keys.has(fold(JSON.parse(`"${word}"`) as string))) yield JSON.parse(line) as RawEntry;
-  }
-}
-
 /** The extract for these lemmas (any spelling fold() accepts), in dump order within each word. */
 export async function extractWiktionary(dumpPath: string, lemmas: Iterable<string>): Promise<WiktEntry[]> {
   const keys = new Set([...lemmas].map(fold));
   const entries: WiktEntry[] = [];
-  for await (const raw of scan(dumpPath, keys)) {
+  for await (const raw of scanKaikki<RawEntry>(dumpPath, "Latin", fold, keys)) {
     const entry = trimEntry(raw);
     if (entry) entries.push(entry);
   }
   const named = new Set(entries.flatMap(namedForms).map(fold).filter((key) => !keys.has(key)));
-  for await (const raw of scan(dumpPath, named)) {
+  for await (const raw of scanKaikki<RawEntry>(dumpPath, "Latin", fold, named)) {
     const entry = trimEntry(raw);
     if (entry && (entry.pos === "verb" || entry.pos === "adj" || entry.pos === "participle")) entries.push(entry);
   }
-  const order = new Map(entries.map((entry, i) => [entry, i]));
-  return entries.sort((a, b) => (a.word < b.word ? -1 : a.word > b.word ? 1 : order.get(a)! - order.get(b)!));
+  return sortEntries(entries);
 }
 
-/** One entry per line. */
-export const formatExtract = (entries: readonly WiktEntry[]): string =>
-  entries.map((entry) => JSON.stringify(entry)).join("\n") + "\n";
-
-export const parseExtract = (text: string): WiktEntry[] =>
-  text.split("\n").filter(Boolean).map((line) => JSON.parse(line) as WiktEntry);
+export const formatExtract = (entries: readonly WiktEntry[]): string => formatEntries(entries);
+export const parseExtract = (text: string): WiktEntry[] => parseEntries<WiktEntry>(text);
