@@ -137,13 +137,26 @@ mark { background: var(--hit); color: inherit; padding: 0 1px; }
   bottom: 1.4rem;
   transform: translateX(-50%);
   z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
   background: var(--fg);
   color: var(--bg);
   font-family: var(--sans);
   font-size: 0.78rem;
-  padding: 0.38rem 0.85rem;
+  padding: 0.42rem 0.9rem;
   border-radius: 2px;
+  white-space: nowrap;
 }
+.toast-action {
+  font-family: var(--sans);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--bg);
+  padding: 0.04rem 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--bg) 65%, transparent);
+}
+.toast-action:hover { border-bottom-color: var(--bg); }
 
 /* ------------------------------------------------------------------ Single whisper-quiet Top Bar */
 .topbar {
@@ -842,6 +855,7 @@ body.mode-source .row {
 
 .col { min-width: 0; }
 .col.translation { color: color-mix(in srgb, var(--fg) 86%, var(--muted)); }
+.text.is-selecting-source .col.translation { user-select: none; }
 
 /* Paragraph marks (¶) */
 .row.para .col > .prose:first-child::before {
@@ -966,14 +980,23 @@ body.mode-veil .col.translation:hover {
 .text[dir="rtl"] .row-actions { align-items: flex-start; }
 .text[dir="rtl"] .lnum { left: auto; right: -2.4rem; text-align: left; }
 
-/* Chunk loaders & end-of-work footer */
+/* Chunk loaders, work-completion sweep & end-of-work footer */
 .chunk-bar {
   display: flex;
   justify-content: center;
   padding: 1.1rem 0;
 }
+.work-complete-bar {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
 .work-foot {
-  margin-top: 2.5rem;
+  margin-top: 1.6rem;
   padding-top: 1.2rem;
   border-top: 1px solid var(--border);
   display: flex;
@@ -984,6 +1007,36 @@ body.mode-veil .col.translation:hover {
 }
 .work-foot a { text-decoration: none; }
 .work-foot a:hover { text-decoration: underline; }
+
+/* Floating multi-word drag-selection toolbar */
+.sel-bar {
+  position: fixed;
+  z-index: 55;
+  transform: translate(-50%, -100%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.36rem 0.7rem;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.16);
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+.sel-bar.is-below { transform: translate(-50%, 0); }
+.sel-count { color: var(--muted); font-variant-numeric: tabular-nums; }
+.sel-sep { width: 1px; height: 0.85rem; background: var(--border); }
+.sel-btn {
+  color: var(--muted);
+  padding: 0.12rem 0.25rem;
+  border-bottom: 1.5px solid transparent;
+  transition: color 110ms, border-color 110ms;
+}
+.sel-btn:hover { color: var(--fg); border-bottom-color: var(--rule); }
+.sel-btn.is-primary { color: var(--accent); font-weight: 500; }
+.sel-btn.is-primary:hover { border-bottom-color: var(--accent); }
 
 /* ------------------------------------------------------------------ Right Scholia / Apparatus Margin */
 .scholia {

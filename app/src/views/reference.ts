@@ -5,8 +5,8 @@ import { renderTopbar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
 import { applyDisplayScript, loadLanguagePack } from "../packs";
 import { esc, renderVocabStatusBar } from "../render";
-import { appState, packIdForReader } from "../state";
-import { buildFtsQuery, highlightSnippet, VOCAB_LABELS, type VocabStatus } from "../study";
+import { appState, packIdForReader, toast } from "../state";
+import { buildFtsQuery, highlightSnippet, VOCAB_KNOWN, VOCAB_LABELS, VOCAB_NEW, type VocabStatus } from "../study";
 
 export async function renderLexicon(root: HTMLElement, readerId: string, initialQuery = ""): Promise<() => void> {
   const packId = packIdForReader(readerId);
@@ -59,16 +59,24 @@ export async function renderLexicon(root: HTMLElement, readerId: string, initial
           <option value="alpha">Alphabetical</option>
         </select>
       </label>
+      <button class="text-action" type="button" id="lex-mark-page" hidden></button>
     </div>
     <div id="lex-body"></div>
   </main>`;
 
   const bodyEl = document.getElementById("lex-body")!;
   const summaryEl = document.getElementById("lex-summary")!;
+  const markPageBtn = document.getElementById("lex-mark-page") as HTMLButtonElement;
+  let pageNewIds: number[] = [];
 
   const load = async () => {
     const page = await db.call("getLexicon", { readerId, packId, query, sort, statusFilter, offset, limit: pageSize });
     summaryEl.textContent = `${page.filtered.toLocaleString("en")} of ${page.total.toLocaleString("en")} lemmas · ${page.totalOccurrences.toLocaleString("en")} occurrences`;
+    pageNewIds = page.rows.filter((r) => r.status === VOCAB_NEW).map((r) => r.id);
+    markPageBtn.hidden = pageNewIds.length === 0;
+    if (pageNewIds.length) {
+      markPageBtn.textContent = `Mark ${pageNewIds.length} new on page known`;
+    }
     if (!page.rows.length) {
       bodyEl.innerHTML = `<p class="muted">No matching lemmas.</p>`;
       return;
@@ -151,6 +159,31 @@ export async function renderLexicon(root: HTMLElement, readerId: string, initial
     sort = (e.target as HTMLSelectElement).value as typeof sort;
     offset = 0;
     void load();
+  });
+
+  markPageBtn.addEventListener("click", async () => {
+    if (!pageNewIds.length) return;
+    const { changes } = await db.call("bulkSetVocabStatus", {
+      readerId,
+      lemmaIds: pageNewIds,
+      status: VOCAB_KNOWN,
+      onlyNew: true,
+    });
+    if (!changes.length) return;
+    await load();
+    toast(`Marked ${changes.length} ${changes.length === 1 ? "lemma" : "lemmas"} known`, {
+      actionLabel: "Undo",
+      onAction: () => {
+        void (async () => {
+          await db.call("bulkSetVocabStatus", {
+            readerId,
+            restore: changes.map((c) => ({ lemmaId: c.lemmaId, status: c.prevStatus })),
+          });
+          await load();
+          toast("Undid vocabulary change");
+        })();
+      },
+    });
   });
 
   await load();

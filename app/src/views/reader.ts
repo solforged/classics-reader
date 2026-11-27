@@ -17,7 +17,7 @@ import {
   toast,
   type ReadingMode,
 } from "../state";
-import { VOCAB_KNOWN, VOCAB_NEW, type VocabStatus } from "../study";
+import { VOCAB_KNOWN, VOCAB_LEARNING, VOCAB_NEW, type VocabStatus } from "../study";
 
 const CHUNK_SIZE = 45;
 
@@ -148,12 +148,19 @@ export async function renderWorkView(
           <button class="text-action" type="button" id="load-next-btn">Load more passages</button>
         </div>
 
+        <div class="work-complete-bar no-print">
+          <button class="rule-btn" type="button" id="mark-work-known">Mark remaining untouched words known</button>
+          <span class="ui-sans muted">Keeps Learning &amp; Familiar words untouched</span>
+        </div>
+
         <nav class="work-foot no-print" aria-label="Adjacent works">
           <span>${prevWork ? `<a href="#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(prevWork.slug)}">← ${esc(prevWork.title)}</a>` : ""}</span>
           <span>${nextWork ? `<a href="#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(nextWork.slug)}">${esc(nextWork.title)} →</a>` : ""}</span>
         </nav>
       </div>
     </main>
+
+    <div class="sel-bar no-print" id="sel-bar" hidden role="toolbar" aria-label="Mark selected words"></div>
 
     <aside class="scholia no-print" id="scholia" aria-live="polite" aria-label="Word analysis">
       <div class="scholia-head">
@@ -167,6 +174,7 @@ export async function renderWorkView(
 
   const deskEl = document.getElementById("reading-desk")!;
   const textEl = document.getElementById("text-container")!;
+  const selBarEl = document.getElementById("sel-bar")!;
   const scholiaEl = document.getElementById("scholia")!;
   const scholiaTitle = document.getElementById("sc-title")!;
   const scholiaBody = document.getElementById("sc-body")!;
@@ -213,7 +221,7 @@ export async function renderWorkView(
     textEl.querySelector(".w.is-active")?.classList.remove("is-active");
   };
 
-  // Refresh data-s attributes on rendered tokens whenever vocab statuses change.
+  // Refresh data-s attributes on rendered tokens & any open scholia pills whenever vocab statuses change.
   const refreshTokenMarks = (changedLemmaIds: readonly number[]) => {
     const idSet = new Set(changedLemmaIds);
     textEl.querySelectorAll<HTMLElement>(".w[data-l]").forEach((el) => {
@@ -225,6 +233,42 @@ export async function renderWorkView(
         if (st < worst) worst = st;
       }
       el.dataset.s = String(worst);
+    });
+    scholiaBody.querySelectorAll<HTMLElement>(".vocab-pills[data-lemma-id]").forEach((group) => {
+      const lid = Number(group.dataset.lemmaId);
+      if (!idSet.has(lid)) return;
+      const st: VocabStatus = vocabStatuses[lid] ?? VOCAB_NEW;
+      group.querySelectorAll<HTMLButtonElement>("[data-set-status]").forEach((b) => {
+        b.setAttribute("aria-pressed", String(Number(b.dataset.setStatus) === st));
+      });
+    });
+  };
+
+  const applyBulkVocab = async (
+    args: Parameters<typeof db.call<"bulkSetVocabStatus">>[1],
+    emptyMsg: string,
+    describeDone: (count: number) => string,
+  ) => {
+    const { changes } = await db.call("bulkSetVocabStatus", args);
+    if (!changes.length) {
+      toast(emptyMsg);
+      return;
+    }
+    for (const c of changes) vocabStatuses[c.lemmaId] = c.status;
+    refreshTokenMarks(changes.map((c) => c.lemmaId));
+    toast(describeDone(changes.length), {
+      actionLabel: "Undo",
+      onAction: () => {
+        void (async () => {
+          const undone = await db.call("bulkSetVocabStatus", {
+            readerId,
+            restore: changes.map((c) => ({ lemmaId: c.lemmaId, status: c.prevStatus })),
+          });
+          for (const c of undone.changes) vocabStatuses[c.lemmaId] = c.status;
+          refreshTokenMarks(undone.changes.map((c) => c.lemmaId));
+          toast("Undid vocabulary change");
+        })();
+      },
     });
   };
 
@@ -430,6 +474,148 @@ export async function renderWorkView(
     }
   };
 
+  // Drag-selection floating bar for marking spans of words (across a phrase, tercet, or multiple passages).
+  let selectedLemmaIds: number[] = [];
+  const hideSelBar = () => {
+    selBarEl.hidden = true;
+    selectedLemmaIds = [];
+    textEl.classList.remove("is-selecting-source");
+  };
+
+  const strictlyIntersects = (range: Range, el: HTMLElement): boolean => {
+    if (!range.intersectsNode(el)) return false;
+    if (el.contains(range.startContainer)) {
+      const maxOff = range.startContainer.nodeType === Node.TEXT_NODE
+        ? (range.startContainer.textContent?.length ?? 0)
+        : range.startContainer.childNodes.length;
+      if (range.startOffset >= maxOff) return false;
+    }
+    if (el.contains(range.endContainer) && range.endOffset === 0) return false;
+    return true;
+  };
+
+  const updateSelBar = () => {
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0) {
+      hideSelBar();
+      return;
+    }
+    const range = sel.getRangeAt(0);
+    if (!range.intersectsNode(textEl)) {
+      hideSelBar();
+      return;
+    }
+    const idSet = new Set<number>();
+    let minL = Infinity;
+    let maxR = -Infinity;
+    let minT = Infinity;
+    let maxB = -Infinity;
+    const rows = textEl.querySelectorAll<HTMLElement>(".row");
+    for (const row of rows) {
+      if (!range.intersectsNode(row)) continue;
+      for (const w of row.querySelectorAll<HTMLElement>(".col.source .w[data-l]")) {
+        if (!strictlyIntersects(range, w)) continue;
+        for (const s of (w.dataset.l ?? "").split(" ")) {
+          const n = Number(s);
+          if (!Number.isNaN(n) && s) idSet.add(n);
+        }
+        const wr = w.getBoundingClientRect();
+        if (wr.width > 0 || wr.height > 0) {
+          if (wr.left < minL) minL = wr.left;
+          if (wr.right > maxR) maxR = wr.right;
+          if (wr.top < minT) minT = wr.top;
+          if (wr.bottom > maxB) maxB = wr.bottom;
+        }
+      }
+    }
+    if (!idSet.size || !Number.isFinite(minL)) {
+      hideSelBar();
+      return;
+    }
+
+    selectedLemmaIds = [...idSet];
+    const total = selectedLemmaIds.length;
+    const newCount = selectedLemmaIds.filter((id) => (vocabStatuses[id] ?? VOCAB_NEW) === VOCAB_NEW).length;
+    const knownBtn = newCount > 0 && newCount < total
+      ? `<button type="button" class="sel-btn is-primary" data-sel-act="new-known">Mark ${newCount} new known</button>
+         <button type="button" class="sel-btn" data-sel-act="all-known">All known</button>`
+      : `<button type="button" class="sel-btn is-primary" data-sel-act="all-known">Mark known</button>`;
+    const resetBtn = newCount < total
+      ? `<button type="button" class="sel-btn" data-sel-act="new">Reset</button>`
+      : "";
+
+    selBarEl.innerHTML = `<span class="sel-count">${total} ${total === 1 ? "word" : "words"}</span>
+      <span class="sel-sep" aria-hidden="true"></span>
+      ${knownBtn}
+      <button type="button" class="sel-btn" data-sel-act="learning">Learning</button>
+      ${resetBtn}`;
+    selBarEl.hidden = false;
+
+    const placeBelow = minT < 92;
+    const barW = selBarEl.offsetWidth || 260;
+    const cx = Math.min(window.innerWidth - barW / 2 - 12, Math.max(barW / 2 + 12, (minL + maxR) / 2));
+    selBarEl.style.left = `${cx}px`;
+    selBarEl.style.top = placeBelow ? `${maxB + 10}px` : `${minT - 10}px`;
+    selBarEl.classList.toggle("is-below", placeBelow);
+  };
+
+  let selRaf = 0;
+  const scheduleSelUpdate = () => {
+    if (selRaf) cancelAnimationFrame(selRaf);
+    selRaf = requestAnimationFrame(() => {
+      selRaf = 0;
+      updateSelBar();
+    });
+  };
+  document.addEventListener("selectionchange", scheduleSelUpdate);
+  textEl.addEventListener("mousedown", (e) => {
+    const inSource = Boolean((e.target as HTMLElement).closest(".col.source"));
+    textEl.classList.toggle("is-selecting-source", inSource);
+  });
+  textEl.addEventListener("mouseup", scheduleSelUpdate);
+  selBarEl.addEventListener("mousedown", (e) => e.preventDefault());
+  selBarEl.addEventListener("click", async (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-sel-act]");
+    if (!btn || !selectedLemmaIds.length) return;
+    const ids = [...selectedLemmaIds];
+    const act = btn.dataset.selAct!;
+    window.getSelection()?.removeAllRanges();
+    hideSelBar();
+    if (act === "new-known") {
+      await applyBulkVocab(
+        { readerId, lemmaIds: ids, status: VOCAB_KNOWN, onlyNew: true },
+        "No untouched words in selection",
+        (n) => `Marked ${n} new ${n === 1 ? "word" : "words"} known`,
+      );
+    } else if (act === "all-known") {
+      await applyBulkVocab(
+        { readerId, lemmaIds: ids, status: VOCAB_KNOWN },
+        "Selected words already known",
+        (n) => `Marked ${n} ${n === 1 ? "word" : "words"} known`,
+      );
+    } else if (act === "learning") {
+      await applyBulkVocab(
+        { readerId, lemmaIds: ids, status: VOCAB_LEARNING },
+        "Selected words already learning",
+        (n) => `Marked ${n} ${n === 1 ? "word" : "words"} learning`,
+      );
+    } else if (act === "new") {
+      await applyBulkVocab(
+        { readerId, lemmaIds: ids, status: VOCAB_NEW },
+        "Selected words already new",
+        (n) => `Reset ${n} ${n === 1 ? "word" : "words"} to new`,
+      );
+    }
+  });
+
+  document.getElementById("mark-work-known")?.addEventListener("click", () => {
+    void applyBulkVocab(
+      { readerId, workSlug: slug, status: VOCAB_KNOWN, onlyNew: true },
+      `No untouched words left in ${meta.work.title}`,
+      (n) => `Marked ${n} untouched ${n === 1 ? "word" : "words"} in ${meta.work.title} known`,
+    );
+  });
+
   // Delegate clicks inside the reading text (words, notes, veil peek, bookmarks, mark-known, copy cite).
   let focusedRowEl: HTMLElement | null = null;
   textEl.addEventListener("click", async (e) => {
@@ -437,6 +623,8 @@ export async function renderWorkView(
 
     const wordEl = target.closest<HTMLElement>(".w");
     if (wordEl) {
+      const sel = window.getSelection();
+      if (sel && !sel.isCollapsed) return;
       const rowEl = wordEl.closest<HTMLElement>(".row")!;
       focusedRowEl = rowEl;
       const aIds = (wordEl.dataset.a ?? "").split(" ").filter(Boolean).map(Number);
@@ -482,10 +670,11 @@ export async function renderWorkView(
     const markBtn = target.closest<HTMLButtonElement>("[data-mark-known]");
     if (markBtn) {
       const cite = markBtn.dataset.markKnown!;
-      const { updatedLemmaIds } = await db.call("markRowKnown", { readerId, workSlug: slug, cite });
-      for (const id of updatedLemmaIds) vocabStatuses[id] = VOCAB_KNOWN;
-      refreshTokenMarks(updatedLemmaIds);
-      toast(`Marked passage ${cite} known`);
+      await applyBulkVocab(
+        { readerId, workSlug: slug, cite, status: VOCAB_KNOWN, onlyNew: true },
+        `No untouched words left in ${cite}`,
+        (n) => `Marked ${n} untouched ${n === 1 ? "word" : "words"} in ${cite} known`,
+      );
       return;
     }
 
@@ -531,6 +720,7 @@ export async function renderWorkView(
   let progressTimer: number | null = null;
   let lastSavedCite = "";
   const onScroll = () => {
+    if (!selBarEl.hidden) scheduleSelUpdate();
     if (progressTimer !== null) return;
     progressTimer = window.setTimeout(() => {
       progressTimer = null;
@@ -576,8 +766,21 @@ export async function renderWorkView(
       return;
     }
     if (e.key === "Escape") {
-      if (scholiaOpen) closeScholia();
+      if (!selBarEl.hidden) {
+        window.getSelection()?.removeAllRanges();
+        hideSelBar();
+      } else if (scholiaOpen) closeScholia();
       else if (window.innerWidth < 1120 && outlineOpen) setDeskOutline(false);
+    } else if (e.key === "k" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      const rowEl = focusedRowEl ?? textEl.querySelector<HTMLElement>(".row");
+      const cite = rowEl?.dataset.cite;
+      if (cite) {
+        void applyBulkVocab(
+          { readerId, workSlug: slug, cite, status: VOCAB_KNOWN, onlyNew: true },
+          `No untouched words left in ${cite}`,
+          (n) => `Marked ${n} untouched ${n === 1 ? "word" : "words"} in ${cite} known`,
+        );
+      }
     } else if (e.key === "o" && !e.metaKey && !e.ctrlKey && !e.altKey) {
       if (hasOutline) setDeskOutline(!outlineOpen);
     } else if (e.key === "m" && !e.metaKey && !e.ctrlKey && !e.altKey) {
@@ -627,6 +830,8 @@ export async function renderWorkView(
     nextObs.disconnect();
     window.removeEventListener("scroll", onScroll);
     document.removeEventListener("keydown", onDeskKey);
+    document.removeEventListener("selectionchange", scheduleSelUpdate);
+    if (selRaf) cancelAnimationFrame(selRaf);
     if (progressTimer !== null) clearTimeout(progressTimer);
   };
 }
