@@ -7,8 +7,8 @@
 // Perseus canonical-latinLit: Shorey and Laing's Latin (1919) and John Conington's English (1882), both public domain;
 // Perseus's encoding is CC BY-SA 4.0.
 //
-// Frieze's Aeneid vocabulary (Frieze and Dennison 1902), revised by Dickinson College Commentaries: CC BY-SA 4.0, the
-// snapshot the Aeneid Reader pins. Wiktionary's Latin entries (CC BY-SA 4.0), as extracted by kaikki.org, give the
+// Frieze's Aeneid vocabulary (Frieze and Dennison 1902), revised by Dickinson College Commentaries, CC BY-SA 4.0, and
+// Lewis and Short's Latin Dictionary (Perseus, CC BY-SA 4.0): the files the Aeneid Reader pins. Wiktionary's Latin entries (CC BY-SA 4.0), as extracted by kaikki.org, give the
 // inflection tables from an extract kept in the repository (data/wiktionary.jsonl, pinned here); `bun
 // corpora/horace/fetch.ts --kaikki` streams the current dump and rewrites it.
 import { LASLA_COMMIT, laslaFile as aeneidFile, PERSEUS_COMMIT, SOURCES as AENEID } from "../aeneid/sources";
@@ -44,4 +44,5 @@ export const SOURCES: Readonly<Record<string, readonly [string, string]>> = {
   "shorey-laing.xml": [`${PERSEUS}/phi0893.phi001.perseus-lat2.xml`, "ddac1805d6120b78db476ac94c4d88b066b1fcd7676cd520e6abd927360655dc"],
   "conington.xml": [`${PERSEUS}/phi0893.phi001.perseus-eng2.xml`, "1d8432d34c37568d2b75118a7cbee53d1b149c78db8d9532ed09049bb31a2e1c"],
   "frieze.xml": AENEID["frieze.xml"]!,
+  "lewis-short.xml": AENEID["lewis-short.xml"]!,
 };

@@ -32,7 +32,7 @@ export interface Dictionary {
   /** Heading on lemma pages. */
   fullTitle: string;
   style: DictionaryStyle;
-  /** Rendered inside a closed <details> whose summary is the title. */
+  /** Rendered inside a closed <details> whose summary is the title, when an earlier dictionary defines the word. */
   collapsed?: boolean;
   /** Shown only when the dictionary with this id has no entries. */
   fallbackFor?: string;

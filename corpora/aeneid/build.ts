@@ -69,7 +69,7 @@ const rows: Row[] = latinBook.cards.map((start, i) => {
 const work: Work = { slug: "aeneid-1", rows, analyses: table.list, notes: {} };
 if (site.works.length !== 1 || site.works[0]!.slug !== work.slug) throw new Error("The site lists other works than Aeneid 1");
 
-const records = annotator.records(work.analyses);
+const records = annotator.records(work.analyses, await read("lewis-short.xml"));
 
 // Inflection tables: Wiktionary's, from the extract kept in data/, with the forms LASLA attests in the book.
 const paradigms = new ParadigmBuilder();
@@ -98,5 +98,5 @@ const { counts } = annotator;
 console.log(`printed words: ${counts.same} as LASLA, ${counts.spelling} spelled differently, ${counts.reading} other readings ` +
   `(${counts.candidates} with candidates, ${counts.unanalysed} without); LASLA words: ${counts.words}`);
 console.log(`labelled morphologies: ${annotator.labelled.size}; lemmas: ${annotator.displayLemmas.size}, ${annotator.unmarkedLemmas} without a Frieze headword form; ` +
-  `with a dictionary entry: ${records.size}; concordance lemmas: ${concordance.size}`);
+  `with a dictionary entry: ${records.size} (Lewis and Short ${annotator.lewisShort.found}, ${annotator.lewisShort.variant} under another headword); concordance lemmas: ${concordance.size}`);
 console.log(`inflection tables: ${tableCount("wiktionary")} from Wiktionary, ${tableCount("edition")} of attested forms only`);

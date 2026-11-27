@@ -225,25 +225,5 @@ export function parseLsj(xml: string, wanted: (key: string) => boolean): { entri
   return { entries, total };
 }
 
-/**
- * An article cut to about `limit` characters of senses, whole senses only (the first always stays); a last sense says
- * how many were left out. The LSJ's longest entries (λόγος, ἐπί) run to 100 KB, which no word panel should fetch.
- */
-export function abridge(article: Article, limit: number, where: string): Article {
-  return {
-    ...article,
-    sections: article.sections.map((section) => {
-      const senses = section.senses ?? [];
-      let used = 0;
-      const kept = senses.findIndex((sense, i) => {
-        used += sense.gloss.length + (sense.examples?.length ?? 0);
-        return i > 0 && used > limit;
-      });
-      if (kept < 0) return section;
-      return { ...section, senses: [...senses.slice(0, kept), { gloss: `… ${senses.length - kept} more senses are not shown here: ${where}.` }] };
-    }),
-  };
-}
-
 /** The headword an article is listed under: its first form, without the hyphens that divide a compound. */
 export const headwordForm = (article: Article): string => (forms(article.head)[0] ?? "").replace(/[-‑·]/gu, "");

@@ -178,10 +178,14 @@ export function dictionaryHtmlFor(pack: LanguagePack, hit: DictHit | undefined, 
   const heading = options.fullTitles ? "h2" : "h4";
   const via = hit.via ? `<p class="dict-via">Listed as <i>${esc(hit.via)}</i>.</p>` : "";
   const capitalized = (article: Article) => /^\p{Lu}/u.test(article.head);
+  let defines = false;
   for (const dict of pack.dictionaries) {
     const all = hit.entries[dict.id];
     if (!all?.length) continue;
     if (dict.fallbackFor && hit.entries[dict.fallbackFor]?.length) continue;
+    // A collapsed dictionary opens when it is the first to define the word (Lewis and Short beside Frieze).
+    const collapsed = dict.collapsed && defines;
+    if (dict.style !== "names") defines = true;
     const title = options.fullTitles ? dict.fullTitle : dict.title;
     if (dict.style === "names") {
       if (!proper) continue;
@@ -198,7 +202,7 @@ export function dictionaryHtmlFor(pack: LanguagePack, hit: DictHit | undefined, 
     for (const [articles, target] of [[own, blocks], [others, common]] as const) {
       if (!articles.length) continue;
       const html = entriesHtml(pack, dict, articles, options.morph);
-      target.push(dict.collapsed
+      target.push(collapsed
         ? `<details class="dict-collapsed"><summary>${title}</summary>${via}${note}${html}</details>`
         : `<${heading}>${title}</${heading}>${via}${note}${html}`);
     }

@@ -11,11 +11,15 @@
 // Frieze's Aeneid vocabulary (Frieze and Dennison 1902), revised by Dickinson College Commentaries: CC BY-SA 4.0. DCC
 // exports it live, so the hash pins the snapshot this build was checked against.
 //
+// Lewis and Short, A Latin Dictionary (1879), as Perseus encodes it (PerseusDL/lexica, CC BY-SA 4.0), the file with
+// its Greek in Unicode (perseus-eng2), at the commit the Greek readers' LSJ is pinned to.
+//
 // Wiktionary's Latin entries (CC BY-SA 4.0), as extracted by kaikki.org, give the inflection tables. kaikki republishes
 // the 1.25 GB dump weekly, so the build reads a small extract kept in the repository (data/wiktionary.jsonl, pinned
 // here); `bun corpora/aeneid/fetch.ts --kaikki` streams the current dump and rewrites it.
 export const LASLA_COMMIT = "d54a3044dabd9367bad38f0b76f8a95269e6da32";
 export const PERSEUS_COMMIT = "8b536bdf3ed1f43494055efe112433b4a58eab67";
+export const LEXICA_COMMIT = "1c34cdf756c63cf37db61bd366d733431dbd7aa0";
 
 const LASLA_BOOKS: readonly string[] = [
   "e2228aa0ef17a8e757b4e1fea28cd7dfb414aa35993151f3d1147377b892ea24",
@@ -50,4 +54,8 @@ export const SOURCES: Readonly<Record<string, readonly [string, string]>> = {
   "greenough.xml": [`${PERSEUS}/phi0690.phi003.perseus-lat2.xml`, "e639e6a0e27427ef28031850c4d73aa2b63b9f2cf8a5cf584b37685c52fb874c"],
   "williams.xml": [`${PERSEUS}/phi0690.phi003.perseus-eng2.xml`, "d90941028d778852a947c492648636de0696c930a8eae8c5305c81a79664d1d3"],
   "frieze.xml": ["https://dcc.dickinson.edu/frieze-export-xml", "3c32219f5c24da02806d8384aedb4fbe10819e2b26a0c5a856d299139d995986"],
+  "lewis-short.xml": [
+    `https://raw.githubusercontent.com/PerseusDL/lexica/${LEXICA_COMMIT}/CTS_XML_TEI/perseus/pdllex/lat/ls/lat.ls.perseus-eng2.xml`,
+    "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+  ],
 };

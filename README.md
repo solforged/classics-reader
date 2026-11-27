@@ -132,7 +132,8 @@ elsewhere in the Aeneid; five of them have none. Words joined by *-que*, *-ne* o
 per word. The dictionary is Frieze's Aeneid vocabulary as revised by Dickinson College Commentaries (CC
 BY-SA 4.0), which DCC keyed to LASLA's lemmas; lemmas show its headword form (*canō*, *vir*), and
 where a lemma has several entries (*ut*), each LASLA homograph takes the entry with its Aeneid count and
-the panel opens the entries for the word's class. Search ignores macrons, case, and v/u and j/i
+the panel opens the entries for the word's class. Lewis and Short (Perseus, CC BY-SA 4.0) follows,
+closed; it is open for a word Frieze lacks. Search ignores macrons, case, and v/u and j/i
 (`uirum` finds *virum*). Credits are in `corpora/aeneid/Sources.astro`.
 
 The word panel and lemma pages show the word's declension or conjugation from Wiktionary (CC BY-SA
@@ -165,9 +166,10 @@ lines of 3.12 differently. Fifteen words where Shorey and Laing print another re
 (`corpora/horace/alignment.ts`) get candidate analyses. A word broken across two lines (*u-*|*xorius*)
 opens from either part, and counts once for each.
 
-The dictionary is Frieze's Aeneid vocabulary, matched to LASLA's homographs by their Aeneid counts,
-so the build reads LASLA's Aeneid too. About 13% of the Odes' words are not in the Aeneid and have no
-entry. Inflection tables are Wiktionary's, from a 21 MB extract in `corpora/horace/data/`.
+The dictionaries are Frieze's Aeneid vocabulary, matched to LASLA's homographs by their Aeneid
+counts (so the build reads LASLA's Aeneid too), and Lewis and Short, which gives the 13% of the
+Odes' words that Vergil does not use their entries: 99% of the words have one. Inflection tables
+are Wiktionary's, from a 21 MB extract in `corpora/horace/data/`.
 
 ## The Old English Reader
 
@@ -409,11 +411,11 @@ READER=gita bun run fetch   # DCS chapters, DCS dictionary, Besant pages → .ca
 READER=gita bun run data    # → generated/gita/
 bun run build:gita          # → dist/gita/ (READER=gita astro build)
 
-READER=aeneid bun run fetch # LASLA's 12 Aeneid books, Perseus Latin and English, Frieze → .cache/sources/aeneid; the Wiktionary extract is in the repo
+READER=aeneid bun run fetch # LASLA's 12 Aeneid books, Perseus Latin and English, Frieze, Lewis and Short → .cache/sources/aeneid; the Wiktionary extract is in the repo
 READER=aeneid bun run data  # → generated/aeneid/
 bun run build:aeneid        # → dist/aeneid/
 
-READER=horace bun run fetch # LASLA's Odes and Aeneid, Perseus Latin and English, Frieze → .cache/sources/horace; the Wiktionary extract is in the repo
+READER=horace bun run fetch # LASLA's Odes and Aeneid, Perseus Latin and English, Frieze, Lewis and Short → .cache/sources/horace; the Wiktionary extract is in the repo
 
 READER=oldenglish bun run fetch  # ISWOC, Bosworth–Toller, Wiktionary, Thorpe, KJV (about 230 MB)
 READER=homer bun run fetch       # AGDT, Perseus Greek and English, Autenrieth, Middle Liddell, LSJ (about 335 MB); the Wiktionary extract is in the repo
@@ -540,10 +542,9 @@ scripts/core/        what every build shares: outputs, data types, analysis tabl
 - `packs/san/`: Sanskrit. The build helpers read DCS CoNLL-U (`conllu.ts`) and the DCS dictionary
   (`dictionary.ts`), convert DCS tags to UD (`morph.ts`) and repair damaged characters (`repair.ts`).
 - `packs/lat/`: Latin. Lookup folds macrons, case, v/u and j/i. The build helpers read LASLA
-  (`lasla.ts`, `morph.ts`) and Frieze (`frieze.ts`), pair a text's words with LASLA's
-  (`align.ts`) and annotate them (`annotate.ts`), and build Wiktionary's tables from the kaikki.org
-  dump (`wiktionary.ts`, `paradigms.ts`). `paradigm.ts` defines the table cells and `tables.ts`
-  draws them.
+  (`lasla.ts`, `morph.ts`), Frieze (`frieze.ts`) and Lewis and Short (`lewis-short.ts`), pair a
+  text's words with LASLA's (`align.ts`) and annotate them (`annotate.ts`), and build Wiktionary's
+  tables (`wiktionary.ts`, `paradigms.ts`). `paradigm.ts` defines the cells; `tables.ts` draws them.
 - `packs/ang/`: Old English. Lookup folds length marks, case, ð to þ and ƿ to w. The build helpers
   read ISWOC's PROIEL XML (`iswoc.ts`), convert its tags to UD (`morph.ts`), parse Bosworth–Toller
   (`bt.ts`) and Wiktionary (`wiktionary.ts`), and map ISWOC lemmas to headwords (`lemmas.ts`).

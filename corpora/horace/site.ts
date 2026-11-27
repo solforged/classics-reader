@@ -128,17 +128,17 @@ export const site: ReaderSite = {
   shortName: "Horace Reader",
   homeTitle: "The Horace Reader: the Odes in Latin and English",
   description: "Read the four books of Horace’s Odes in Latin with John Conington’s English verse translation, " +
-    "word-by-word grammar from the LASLA corpus, Frieze’s Latin vocabulary and full-text search.",
+    "word-by-word grammar from the LASLA corpus, Frieze’s Aeneid vocabulary, Lewis and Short and full-text search.",
   eyebrow: "Q. Horatius Flaccus · Carmina",
   lede: "Horace’s Odes in Latin with a facing English verse translation, stanza by stanza. Click any Latin word for " +
-    "its lemma, grammar and dictionary entry, including the words joined by -que, -ne and -ve. The dictionary is " +
-    "Frieze’s vocabulary to the Aeneid, so words Vergil does not use have none.",
+    "its lemma, grammar and dictionary entry, including the words joined by -que, -ne and -ve. The dictionaries are " +
+    "Frieze’s vocabulary to the Aeneid and, for every word, Lewis and Short.",
   credits: "Latin annotation: LASLA, Université de Liège, as converted by CIRCSE (LASLA v1.0.1), " +
     '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>: this reader’s Latin data may ' +
     "be reused only non-commercially and under the same licence. Latin text: Paul Shorey and Gordon J. Laing (1919), " +
     "public domain, via the Perseus Digital Library. English: John Conington (1882), public domain, via Perseus. " +
-    "Dictionary: Frieze’s Aeneid vocabulary (1902) as revised by Dickinson College Commentaries, " +
-    '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.',
+    "Dictionaries: Frieze’s Aeneid vocabulary (1902) as revised by Dickinson College Commentaries, and Lewis and " +
+    'Short (1879) via Perseus, both <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.',
   corpus: "the Odes",
   searchHint: "Macrons, case and the letters v and j are optional: <i>uino</i> finds <i>vino</i>, " +
     "<i>iuppiter</i> finds <i>Iuppiter</i>.",
@@ -146,7 +146,7 @@ export const site: ReaderSite = {
   countNote: "Counts use LASLA’s annotation. A word with an enclitic (<i>vinumque</i>) counts once for each of " +
     "its words, and a word broken across two lines once for each part. Where Shorey and Laing print a different " +
     "word from LASLA’s edition, the word counts as probable when its candidate analyses agree on one lemma. Glosses " +
-    "come from Frieze’s Aeneid vocabulary (Dickinson College Commentaries, CC BY-SA 4.0).",
+    "come from Frieze’s Aeneid vocabulary (Dickinson College Commentaries, CC BY-SA 4.0), or else from Lewis and Short.",
   sides: [{ id: "la", role: "source", label: "Latin" }, { id: "en", role: "translation", label: "English", lang: "en" }],
   collections: [{ id: "odes", title: "Odes" }],
   groups: GROUPS,
