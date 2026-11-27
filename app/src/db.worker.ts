@@ -5,6 +5,7 @@ import sqlite3InitModule, { type Database, type SAHPoolUtil, type Sqlite3Static 
 import { decompress as zstdDecompress } from "fzstd";
 import type { DictHit } from "../../src/lib/dict";
 import {
+  decodeIdList,
   decodePostings,
   decodeRowSource,
   decodeRowTranslations,
@@ -224,22 +225,21 @@ function getDueReviewCount(): number {
   return Number(row?.n ?? 0);
 }
 
-function getLatestProgress(): ProgressRecord | null {
-  const row = queryOne<{
+function getRecentProgress(limit = 5): ProgressRecord[] {
+  const rows = queryRows<{
     corpus_id: string;
     work_slug: string;
     last_cite: string;
     furthest_ord: number;
     updated_at: number;
-  }>(userDb, "SELECT corpus_id, work_slug, last_cite, furthest_ord, updated_at FROM progress ORDER BY updated_at DESC LIMIT 1");
-  if (!row) return null;
-  return {
+  }>(userDb, "SELECT corpus_id, work_slug, last_cite, furthest_ord, updated_at FROM progress ORDER BY updated_at DESC LIMIT ?", [limit]);
+  return rows.map((row) => ({
     corpusId: row.corpus_id,
     workSlug: row.work_slug,
     lastCite: row.last_cite,
     furthestOrd: row.furthest_ord,
     updatedAt: row.updated_at,
-  };
+  }));
 }
 
 function readMetaMap(db: Database): Record<string, string> {
@@ -585,12 +585,14 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
       }
       userDb.exec(USER_DB_SCHEMA);
     }
+    const recentProgress = getRecentProgress();
     return {
       storageMode,
       sqliteVersion: sqlite3.version.libVersion,
       installed: listInstalledPacks(),
       dueReviewCount: getDueReviewCount(),
-      latestProgress: getLatestProgress(),
+      latestProgress: recentProgress[0] ?? null,
+      recentProgress,
     };
   },
 
@@ -982,8 +984,9 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
       if (recordLookup) {
         execSql(
           userDb,
-          "INSERT INTO vocab (lang, lemma, homograph, status, lookups, updated_at) VALUES (?, ?, ?, 0, 1, ?) "
-          + "ON CONFLICT(lang, lemma, homograph) DO UPDATE SET lookups = lookups + 1, updated_at = excluded.updated_at",
+          "INSERT INTO vocab (lang, lemma, homograph, status, lookups, updated_at) VALUES (?, ?, ?, 1, 1, ?) "
+          + "ON CONFLICT(lang, lemma, homograph) DO UPDATE SET lookups = lookups + 1, "
+          + "status = CASE WHEN status = 0 THEN 1 ELSE status END, updated_at = excluded.updated_at",
           [langCode, lemma, homograph, now],
         );
         execSql(
@@ -1283,6 +1286,43 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
       [lang, lemma, homograph, status, Date.now()],
     );
     return getVocabState(lang, lemma, homograph);
+  },
+
+  markRowKnown({ readerId, workSlug, cite }): { updatedLemmaIds: number[] } {
+    const corpusDb = getPackDb(`corpus-${readerId}.db`);
+    const meta = readMetaMap(corpusDb);
+    const langCode = meta.lang_code!;
+    const workRow = queryOne<{ id: number }>(corpusDb, "SELECT id FROM works WHERE slug = ?", [workSlug]);
+    if (!workRow) return { updatedLemmaIds: [] };
+    const row = queryOne<{ lemmas_blob: Uint8Array }>(
+      corpusDb,
+      "SELECT lemmas_blob FROM rows WHERE work_id = ? AND cite = ?",
+      [workRow.id, cite],
+    );
+    if (!row) return { updatedLemmaIds: [] };
+    const ids = decodeIdList(asBytes(row.lemmas_blob));
+    if (!ids.length) return { updatedLemmaIds: [] };
+
+    const now = Date.now();
+    const updatedLemmaIds: number[] = [];
+    for (let i = 0; i < ids.length; i += 400) {
+      const slice = ids.slice(i, i + 400);
+      const found = queryRows<{ id: number; lemma: string; homograph: string }>(
+        corpusDb,
+        `SELECT id, lemma, homograph FROM lemmas WHERE id IN (${slice.map(() => "?").join(",")})`,
+        slice,
+      );
+      for (const l of found) {
+        execSql(
+          userDb,
+          "INSERT INTO vocab (lang, lemma, homograph, status, lookups, updated_at) VALUES (?, ?, ?, 3, 0, ?) "
+          + "ON CONFLICT(lang, lemma, homograph) DO UPDATE SET status = CASE WHEN status < 3 THEN 3 ELSE status END, updated_at = excluded.updated_at",
+          [langCode, l.lemma, l.homograph, now],
+        );
+        updatedLemmaIds.push(l.id);
+      }
+    }
+    return { updatedLemmaIds };
   },
 
   saveProgress({ corpusId, workSlug, cite, ord }): void {
@@ -1870,12 +1910,14 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
       userDb = openMemoryDbFromBytes(bytes, true);
     }
     userDb.exec(USER_DB_SCHEMA);
+    const recentProgress = getRecentProgress();
     return {
       storageMode,
       sqliteVersion: sqlite3.version.libVersion,
       installed: listInstalledPacks(),
       dueReviewCount: getDueReviewCount(),
-      latestProgress: getLatestProgress(),
+      latestProgress: recentProgress[0] ?? null,
+      recentProgress,
     };
   },
 };

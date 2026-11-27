@@ -194,7 +194,7 @@ describe("web shell pure HTML renderers", () => {
     expect(html).toContain("stato");
     expect(html).toContain("looked up 2×");
     expect(html).toContain('data-set-status="3"');
-    expect(html).toContain("Save sentence to review");
+    expect(html).toContain("Save passage");
     expect(html).toContain("state, polity");
   });
 

@@ -140,7 +140,10 @@ export function renderRowHtml(
   return `<section class="${rowCls}" data-cite="${esc(row.cite)}" data-ord="${row.ord}">
     <div class="row-gutter no-print">
       <a class="cite" href="#" data-cite-copy="${esc(row.cite)}" title="Copy link to passage ${esc(row.cite)}">${esc(row.cite)}</a>
-      <button class="${bmCls}" type="button" data-bm="${esc(row.cite)}" title="${bookmarked ? "Remove bookmark" : "Bookmark passage"}" aria-pressed="${bookmarked}">${bookmarked ? "★" : "☆"}</button>
+      <div class="row-actions">
+        <button class="${bmCls}" type="button" data-bm="${esc(row.cite)}" title="${bookmarked ? "Remove bookmark" : "Bookmark passage"}" aria-pressed="${bookmarked}">${bookmarked ? "★" : "☆"}</button>
+        <button class="mark-known-btn" type="button" data-mark-known="${esc(row.cite)}" title="Mark remaining words in this passage known">✓</button>
+      </div>
     </div>
     ${cols.join("")}
   </section>`;
@@ -291,7 +294,7 @@ export function renderWordPanelBody(input: WordPanelRenderInput): string {
     const cardBtn = `<button type="button" class="card-save-btn${hasCardHere ? " is-saved" : ""}" data-save-card="${i}" `
       + `data-lemma="${esc(first.lemma)}" data-homograph="${esc(first.homograph)}" data-morph="${esc(first.morph)}" `
       + `data-cite="${esc(cite)}" data-tok="${tokIdx}">`
-      + `${hasCardHere ? "✓ Saved to review" : "+ Save sentence to review"}${totalCards > 0 && !hasCardHere ? ` (${totalCards})` : ""}</button>`;
+      + `${hasCardHere ? "✓ Saved" : "Save passage"}${totalCards > 0 && !hasCardHere ? ` (${totalCards})` : ""}</button>`;
 
     const lemmaHref = `#/${esc(readerId)}/lemma/${first.lemmaId}`;
     const readingTag = hit?.reading ? ` <span class="reading">${esc(hit.reading)}</span>` : "";
