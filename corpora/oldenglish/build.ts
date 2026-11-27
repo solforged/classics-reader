@@ -7,18 +7,18 @@ import type { Article, DictHit } from "../../src/lib/dict";
 import { parseMorph } from "../../src/lib/morph";
 import { pack as ang } from "../../packs/ang";
 import { BtDictionary, readBtCsv } from "../../packs/ang/build/bt";
-import { parseIswoc, type IswocDivision, type IswocToken } from "../../packs/ang/build/iswoc";
 import { Lexicon } from "../../packs/ang/build/lexicon";
 import { iswocMorph } from "../../packs/ang/build/morph";
 import { ParadigmBuilder } from "../../packs/ang/build/paradigms";
 import { Wiktionary } from "../../packs/ang/build/wiktionary";
 import type { OldEnglishParadigm } from "../../packs/ang/paradigm";
 import { AnalysisTable } from "../../scripts/core/analyses";
+import { parseKjvBook } from "../../scripts/core/kjv";
 import { Concordance, Outputs, statsLine } from "../../scripts/core/outputs";
+import { parseProiel, proielPieces, type ProielDivision, type ProielToken } from "../../scripts/core/proiel";
 import type { Analysis, Piece, Row, SourceUnit, TextUnit, Work } from "../../scripts/core/types";
 import { MISSING_VERSES, splitThorpe, type Paragraph } from "./alignment";
 import { CACHE } from "./fetch";
-import { parseKjvMark } from "./lib/kjv";
 import { parseThorpe } from "./lib/thorpe";
 import { NAMES } from "./names";
 import { site } from "./site";
@@ -28,10 +28,12 @@ const esc = (text: string): string => text.replace(/&/gu, "&amp;").replace(/</gu
 
 const wiktionary = await read("wiktionary.jsonl");
 const lexicon = new Lexicon(new BtDictionary(readBtCsv(await read("bosworth-toller.csv"))), new Wiktionary(wiktionary));
-const apt = parseIswoc(await read("iswoc/apt.xml"));
-const wscp = parseIswoc(await read("iswoc/wscp.xml"));
+const apt = parseProiel(await read("iswoc/apt.xml"));
+const wscp = parseProiel(await read("iswoc/wscp.xml"));
 const thorpe = parseThorpe(await read("thorpe.json"));
-const kjv = parseKjvMark(await read("kjv.txt"));
+/** The number of verses in each chapter of the King James Mark: 678 verses. */
+const MARK_CHAPTER_VERSES: readonly number[] = [45, 28, 35, 41, 43, 56, 37, 38, 50, 52, 33, 44, 37, 72, 47, 20];
+const kjv = parseKjvBook(await read("kjv.txt"), "The Gospel According to Saint Mark", "The Gospel According to Saint Luke", MARK_CHAPTER_VERSES);
 
 // ---- Analyses and pieces ----------------------------------------------------------------------------------------
 const labelled = new Set<string>();
@@ -41,7 +43,7 @@ const coverage = { bt: 0, wikt: 0, none: 0, names: 0, foreign: 0, joined: 0 };
 const names = new Map<string, { lemma: string; works: Set<string> }>();
 let slug = "";
 
-function analysis(token: IswocToken, segment?: string): Analysis {
+function analysis(token: ProielToken, segment?: string): Analysis {
   const morph = iswocMorph(token);
   const upos = parseMorph(morph).upos;
   if (!labelled.has(morph)) {
@@ -60,36 +62,9 @@ function analysis(token: IswocToken, segment?: string): Analysis {
   return segment === undefined ? [resolved.lemma, morph, "e"] : [resolved.lemma, morph, "e", segment];
 }
 
-/**
- * A line's pieces: each token's form as a word, then what ISWOC prints after it. A token with nothing after it
- * (ne + wæs written næs) is one written word with the next, which carries both analyses and their separate words.
- */
-function pieces(tokens: readonly IswocToken[], analyses: AnalysisTable): Piece[] {
-  const out: Piece[] = [];
-  let i = 0;
-  while (i < tokens.length) {
-    const group = [tokens[i++]!];
-    while (group.at(-1)!.after === null) {
-      const next = tokens[i++];
-      if (!next) throw new Error(`ISWOC token ${group.at(-1)!.id} is written together with nothing`);
-      group.push(next);
-    }
-    if (group.length > 1) coverage.joined++;
-    out.push([
-      group.map((token) => token.form).join(""),
-      group.map((token) => analyses.add(analysis(token, group.length > 1 ? token.form : undefined))),
-    ]);
-    const after = group.at(-1)!.after!;
-    if (after) out.push(after);
-  }
-  // A line ends without the space that separates it from the next.
-  const last = out.at(-1);
-  if (typeof last === "string") {
-    if (last.trimEnd()) out[out.length - 1] = last.trimEnd();
-    else out.pop();
-  }
-  return out;
-}
+/** A line's pieces: each written word (ne + wæs written næs is one, with both analyses), then what ISWOC prints after it. */
+const pieces = (tokens: readonly ProielToken[], analyses: AnalysisTable): Piece[] =>
+  proielPieces(tokens, (token, segment) => analyses.add(analysis(token, segment)), coverage);
 
 // ---- Apollonius of Tyre -----------------------------------------------------------------------------------------
 const CHAPTERS = 22;
@@ -109,13 +84,13 @@ function translation(key: string, paragraphs: readonly Paragraph[], notes: Recor
 function buildApollonius(): Work {
   slug = "apollonius-of-tyre";
   const analyses = new AnalysisTable();
-  const [title, ...chapters] = apt.divisions as [IswocDivision, ...IswocDivision[]];
+  const [title, ...chapters] = apt.divisions as [ProielDivision, ...ProielDivision[]];
   if (chapters.length !== CHAPTERS || title.sentences.length !== 1) {
     throw new Error(`Apollonius has ${apt.divisions.length} divisions; expected a title and ${CHAPTERS} chapters`);
   }
   const english = splitThorpe(thorpe);
   const notes: Record<string, string> = {};
-  const lines = (division: IswocDivision, n: number): Piece[][] => {
+  const lines = (division: ProielDivision, n: number): Piece[][] => {
     if (division.title !== `Chapter ${n}`) throw new Error(`Division ${n} is "${division.title}"`);
     for (const token of division.sentences.flatMap((sentence) => sentence.tokens)) {
       if (token.citation !== String(n)) throw new Error(`ISWOC token ${token.id} cites ${token.citation} in chapter ${n}`);
@@ -145,7 +120,7 @@ function buildMark(): Work {
   const analyses = new AnalysisTable();
 
   // Each verse's tokens, a line for each of ISWOC's sentences that has some (a sentence may run across verses).
-  const verses = new Map<string, IswocToken[][]>();
+  const verses = new Map<string, ProielToken[][]>();
   let last: [number, number] = [0, 0];
   for (const division of wscp.divisions.filter((d) => d.title.startsWith("Mark "))) {
     for (const sentence of division.sentences) {
