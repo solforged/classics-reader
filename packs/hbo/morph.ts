@@ -2,7 +2,8 @@
 // codes to. UD has no features for the Hebrew verb stem or the sequential tenses, so two are this reader's own:
 // HebBinyan (UD's own name; PAAL, NIFAL, PIEL, PUAL, HIFIL, HUFAL and HITPAEL are UD's values, the rarer stems follow
 // the OSHB names) and HebConj (the sequential perfect, weqatal, and sequential imperfect, wayyiqtol). Ketiv carries
-// the written (ketiv) form of a word read as its qere.
+// the written (ketiv) form of a word read as its qere, and Masorah a word that is written but not read (ketiv without
+// qere) or read but not written (qere without ketiv). Aramaic words carry Lang=arc; their stems are HebBinyan values too.
 import { parseMorph } from "../../src/lib/morph";
 import type { MorphLabel } from "../../src/lang/types";
 
@@ -13,13 +14,19 @@ export const BINYAN: Readonly<Record<string, string>> = {
   PAALPASS: "Qal passive", PILPEL: "Pilpel", POLPAL: "Polpal", HITPALPEL: "Hithpalpel", NITPAEL: "Nithpael",
   PEALAL: "Pealal", PILEL: "Pilel", HOTPAAL: "Hothpaal", TIFIL: "Tiphil", HISHTAFEL: "Hishtaphel",
   NITPALEL: "Nithpalel", NITPOEL: "Nithpoel", HITPOEL: "Hithpoel",
+  // Aramaic
+  PEAL: "Peal", PEIL: "Peil", HITPEEL: "Hithpeel", PAEL: "Pael", ITPAAL: "Ithpaal", HITPAAL: "Hithpaal",
+  AFEL: "Aphel", HAFEL: "Haphel", SAFEL: "Saphel", SHAFEL: "Shaphel", ITPEEL: "Ithpeel", ISHTAFAL: "Ishtaphal",
+  HITAFAL: "Hithaphal", ITPOEL: "Ithpoel", HEFAL: "Hephal", TIFEL: "Tiphel", ITPALPAL: "Ithpalpal",
+  ITPOLEL: "Ithpolel", ITTAFAL: "Ittaphal",
 };
 
 const VALUE: Record<string, Record<string, string>> = {
   Gender: { Masc: "masculine", Fem: "feminine" },
   Number: { Sing: "singular", Plur: "plural", Dual: "dual" },
   Person: { "1": "1st person", "2": "2nd person", "3": "3rd person" },
-  Definite: { Cons: "construct", Def: "definite" },
+  // A noun is definite in the Hebrew article's own word class (DET); Def on a noun is the Aramaic determined state.
+  Definite: { Cons: "construct", Def: "determined" },
   Aspect: { Perf: "perfect", Imp: "imperfect" },
   Mood: { Imp: "imperative", Jus: "jussive", Des: "cohortative" },
   VerbForm: { Fin: "", Inf: "infinitive", Part: "participle" },
@@ -36,9 +43,11 @@ const VALUE: Record<string, Record<string, string>> = {
   NameType: { Nat: "gentilic" },
   PartType: {
     Int: "interrogative", Dem: "demonstrative", Exh: "exhortative", Aff: "affirmative", Dir: "directional he",
-    ParH: "paragogic he", ParN: "paragogic nun",
+    ParH: "paragogic he", ParN: "paragogic nun", Det: "determined ending",
   },
   Clitic: { Yes: "suffix" },
+  Lang: { arc: "Aramaic" },
+  Masorah: { NotRead: "written (ketiv) but not read", NotWritten: "read (qere) but not written" },
 };
 
 const POS: Record<string, string> = {
@@ -94,6 +103,8 @@ export function describeMorph(morph: string): MorphLabel {
     if (upos === "NOUN") props.push(v("Gender"));
     form = [upos === "NOUN" ? "" : v("Gender"), v("Number"), state];
   }
+  if (feats.Lang) props.unshift(v("Lang"));
   if (feats.Ketiv) props.push(`ketiv ${feats.Ketiv.join(",")} is written; this qere is read`);
+  if (feats.Masorah) props.push(v("Masorah"));
   return { pos, form: form.filter(Boolean).join(" ").replace(/,$/u, ""), props: props.filter(Boolean) };
 }
