@@ -1,7 +1,7 @@
 // Reads LASLA CoNLL-UP (CIRCSE/LASLA): CoNLL-U with lemma, UPOS and UD features but no syntax, plus LiLa columns.
 // Range rows join a written token's words (virumque = uirum + que); MISC cites each word's line
-// (CitationHierarchy=Liber_1,Versus_12; a trailing * marks lines outside the edition's numbering, such as the
-// spurious proem before Aeneid 1.1) and LASLAVariant numbers LASLA's homographs (ut 1–4, N for a name).
+// (CitationHierarchy=Liber_1,Versus_12, or Liber_1,Carmen_9,Versus_5 in a book of poems; a trailing * marks lines
+// outside the edition's numbering, such as the spurious proem before Aeneid 1.1) and LASLAVariant numbers LASLA's homographs (ut 1–4, N for a name).
 
 export interface LaslaWord {
   form: string;
@@ -22,6 +22,8 @@ export interface LaslaToken {
 
 export interface LaslaLine {
   book: number;
+  /** The poem, in a book of poems (Horace's Odes). */
+  poem?: number;
   /** Line label as cited: "12", or "2*" for an unnumbered line. */
   line: string;
   tokens: LaslaToken[];
@@ -81,12 +83,12 @@ export function readLasla(source: string): LaslaLine[] {
         throw new Error(`Unanalysed LASLA word ${id} in ${sentence}`);
       }
       const fields = misc(extra);
-      const cited = /^Liber_(\d+),Versus_(\d+\*?)$/u.exec(fields.CitationHierarchy ?? "");
+      const cited = /^Liber_(\d+),(?:Carmen_(\d+),)?Versus_(\d+\*?)$/u.exec(fields.CitationHierarchy ?? "");
       if (!cited) throw new Error(`LASLA word ${id} in ${sentence} has no line citation`);
-      const label = `${cited[1]}.${cited[2]}`;
+      const label = cited.slice(1).filter(Boolean).join(".");
       let line = byLabel.get(label);
       if (!line) {
-        line = { book: Number(cited[1]), line: cited[2]!, tokens: [] };
+        line = { book: Number(cited[1]), ...(cited[2] ? { poem: Number(cited[2]) } : {}), line: cited[3]!, tokens: [] };
         byLabel.set(label, line);
         lines.push(line);
       }

@@ -5,6 +5,7 @@ export const READERS = {
   edda: { pack: "non" },
   gita: { pack: "san" },
   aeneid: { pack: "lat" },
+  horace: { pack: "lat" },
   homer: { pack: "grc" },
   pindar: { pack: "grc" },
   oldenglish: { pack: "ang" },

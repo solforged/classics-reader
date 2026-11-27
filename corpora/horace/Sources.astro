@@ -1,0 +1,92 @@
+---
+// Sources and licences of the Horace Reader (src/pages/sources.astro).
+import { MISCOUNTED, READINGS } from "./alignment";
+import { UNTRANSLATED } from "./site";
+import { LASLA_COMMIT, PERSEUS_COMMIT } from "./sources";
+
+const readings = Object.entries(READINGS).map(([key, lasla]) => {
+  const [line, word] = key.split(" ");
+  return { line, word, lasla };
+});
+---
+<h2>Latin</h2>
+<dl>
+  <dt>Paul Shorey and Gordon J. Laing (eds.), <i>Horace, Odes and Epodes</i> (Chicago: Benj. H. Sanborn, 1919)</dt>
+  <dd>
+    Public domain. The text, stanzas and line numbers come from the Perseus Digital
+    Library’s <a href="https://github.com/PerseusDL/canonical-latinLit">canonical-latinLit</a>
+    edition <code>phi0893.phi001.perseus-lat2</code>, pinned to commit <code>{PERSEUS_COMMIT}</code>. Perseus’s encoding
+    is licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; this reader uses only the
+    editors’ words, punctuation, line numbers and stanza divisions. Fourteen odes are printed without stanzas.
+  </dd>
+  <dt>LASLA, Université de Liège: lemmatized and tagged Odes</dt>
+  <dd>
+    Every word’s lemma and morphology come from the LASLA corpus as converted to CoNLL-U by CIRCSE
+    (<a href="https://github.com/CIRCSE/LASLA">CIRCSE/LASLA</a>, release v1.0.1,
+    commit <code>{LASLA_COMMIT}</code>; <a href="https://doi.org/10.5281/zenodo.8370759">Zenodo</a>). LASLA’s data is
+    licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, so this reader’s Latin
+    annotation, and the word data built from it, may be reused only for non-commercial purposes, with attribution and
+    under the same licence. One damaged token is repaired: LASLA gives <i>nonne</i> (1.14.3) the word <i>ne</i>
+    twice, and the first becomes <i>non</i>, annotated as LASLA annotates <i>non</i> elsewhere.
+  </dd>
+  <dt>Morphology</dt>
+  <dd>
+    As in the Aeneid Reader, LASLA’s Universal Dependencies features are kept, nouns take their gender from the
+    dictionary, and verbs whose lemma ends in <i>-or</i> are labelled deponent. The reader shows the form of Frieze’s
+    headword for LASLA’s lemma (<i>uinum</i> as <i>vīnum</i>); a lemma Frieze does not list is shown as LASLA writes
+    it.
+  </dd>
+  <dt>Aligning Shorey and Laing’s text with LASLA’s</dt>
+  <dd>
+    LASLA follows another edition. Each ode is aligned whole, as LASLA divides the lines of 3.12 differently: each
+    printed word takes the annotation of the LASLA word in the same position. Where the editions spell a word
+    differently (<i>penna</i> and <i>pinna</i>, <i>celeres</i> and <i>celeris</i>), or LASLA writes it as two
+    (<i>quod si</i> for <i>quodsi</i>), the word keeps LASLA’s annotation. A word broken across two lines
+    (<i>u-</i> | <i>xorius</i>, 1.2.19) is one word, and both parts open it. Where Shorey and Laing print another
+    word, the reader offers <i>candidate</i> analyses: those LASLA gives the same written form elsewhere in the
+    Odes, or for an unknown form with an enclitic, its stem and the enclitic. Words with no candidate show no
+    analysis.
+    <details>
+      <summary>Shorey and Laing’s other readings</summary>
+      <ul>
+        {readings.map(({ line, word, lasla }) => <li>{line} <i lang="la">{word}</i> (LASLA <i lang="la">{lasla}</i>)</li>)}
+      </ul>
+    </details>
+  </dd>
+</dl>
+
+<h2>English</h2>
+<dl>
+  <dt>John Conington, <i>The Odes and Carmen Saeculare of Horace</i> (London: George Bell, 1882)</dt>
+  <dd>
+    Public domain. The text is Perseus’s <code>phi0893.phi001.perseus-eng2</code> from the same pinned commit.
+    Conington’s rhymed stanzas keep the Latin’s line count, so each row holds a Latin stanza and the same lines of
+    his. In {[...MISCOUNTED].join(" and ")} his line count differs, and each of these odes, like the odes printed
+    without stanzas, is one row. He did not translate {[...UNTRANSLATED].join(", ").replace(/, ([^,]*)$/u, " and $1")}, which are shown
+    in Latin only. In 3.9, a dialogue, each stanza is marked with its speaker.
+  </dd>
+</dl>
+
+<h2>Dictionary</h2>
+<dl>
+  <dt>Henry S. Frieze, <i>Vergil’s Aeneid</i>, vocabulary revised by Walter Dennison (1902)</dt>
+  <dd>
+    As edited by Dickinson College Commentaries, <a href="https://dcc.dickinson.edu/vergil-aeneid-vocabulary">Vergil
+    Aeneid vocabulary</a>, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+    DCC built the list from LASLA’s lemmas, so each LASLA lemma the Aeneid uses has its entries; a word of the Odes
+    that Vergil does not use has none. Where a lemma has several entries (<i>ut</i>: result, manner, question), each
+    LASLA homograph is matched to the entry with the same number of occurrences in the Aeneid, and the word panel
+    opens the entries for the clicked word’s class. The export is not versioned; the build checks it against the
+    snapshot it was made with.
+  </dd>
+  <dt>Wiktionary</dt>
+  <dd>
+    Latin entries by Wiktionary contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
+    4.0</a>, as extracted by Wiktextract (<a href="https://kaikki.org/dictionary/Latin/">kaikki.org</a>). The
+    declension and conjugation tables come from its inflection tables, in Wiktionary’s spelling with macrons; a
+    verb’s participles and an adjective’s comparative and superlative are declined from their own entries. Forms the
+    text uses that a table lacks are shown in italics beside it. Words Wiktionary has no table for, mostly names,
+    show the forms LASLA attests. The extract the reader uses is kept in the repository, as kaikki.org republishes
+    its dump weekly.
+  </dd>
+</dl>
