@@ -1,7 +1,7 @@
 // Reads treebanks in PROIEL XML (schema 2.1), as Syntacticus publishes them: ISWOC's Old English, PROIEL's Gothic
 // Bible and Codex Marianus. A text is divisions of sentences of tokens. A token has its form as printed, lemma, part
 // of speech, ten-character morphology, dependency relation, what is printed before and after it (presentation-before,
-// presentation-after), its citation, and the id of the token it translates in the aligned text (the Greek New
+// presentation-after; a sentence's presentation-after follows its last token), its citation, and the id of the token it translates in the aligned text (the Greek New
 // Testament for the Gothic and Old Church Slavonic Gospels). Tokens without a form are the treebank's empty (elided)
 // elements and are dropped. The parser throws on anything it does not expect.
 import { DOMParser, type Element, type Node } from "@xmldom/xmldom";
@@ -114,6 +114,10 @@ export function parseProiel(xml: string): ProielText {
           ...(alignment ? { alignment } : {}),
         });
       }
+      // What the sentence prints after it (the space before the next) follows its last token.
+      const after = sentence.getAttribute("presentation-after");
+      const last = tokens.at(-1);
+      if (after && last) last.after = (last.after ?? "") + after;
       sentences.push({ id: attribute(sentence, "id"), tokens });
     }
     divisions.push({ title: text(div, "title"), sentences });
