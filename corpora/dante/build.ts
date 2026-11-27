@@ -8,6 +8,7 @@ import { formatMorph, parseMorph } from "../../src/lib/morph";
 import { pack as ita } from "../../packs/ita";
 import { parseCommedia, type TreebankWord } from "../../packs/ita/build/conllu";
 import { parseToynbee, toynbeeGloss, type ToynbeeEntry } from "../../packs/ita/build/toynbee";
+import { readerTables } from "../../packs/ita/build/paradigms";
 import { Wiktionary } from "../../packs/ita/build/wiktionary";
 import { AnalysisTable } from "../../scripts/core/analyses";
 import { Concordance, Outputs, statsLine } from "../../scripts/core/outputs";
@@ -207,6 +208,9 @@ if (coverage < MIN_COVERAGE) {
   throw new Error(`Only ${(100 * coverage).toFixed(2)}% of common words have a Wiktionary entry; most frequent without: ${top}`);
 }
 
+// Inflection tables: Wiktionary's, with the forms the treebank attests in the text.
+const paradigms = readerTables(works, wiktionary);
+
 // ---- Outputs ----------------------------------------------------------------------------------------------------
 const outputs = new Outputs(site.id);
 await outputs.reset();
@@ -217,6 +221,7 @@ for (const work of works) {
   if (work.slug.endsWith("-1")) console.log(statsLine(work.slug, work.rows.length, stats));
 }
 await outputs.writeShards("lex", records);
+await outputs.writeShards("para", paradigms.tables);
 await concordance.write(outputs, glossFor);
 
 const percent = (n: number, of: number) => `${((100 * n) / of).toFixed(2)}%`;
@@ -226,3 +231,4 @@ console.log(`common words with a Wiktionary entry: ${counts.commonWithEntry} of 
   `lemmas without: ${missing.size}, most frequent: ${[...missing].sort((a, b) => b[1] - a[1]).slice(0, 15).map(([l, n]) => `${l} ${n}`).join(", ")}`);
 console.log(`names: ${nameCoverage.typesWith} of ${nameCoverage.types} with a Toynbee entry; Toynbee entries used ${toynbeeUsed.size} of ${toynbee.length}`);
 console.log(`labelled morphologies: ${labelled.size}; dictionary records: ${records.size}; concordance lemmas: ${concordance.size}`);
+console.log(`inflection tables: ${paradigms.counts.wiktionary} from Wiktionary, ${paradigms.counts.edition} of attested forms only`);
