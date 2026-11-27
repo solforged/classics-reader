@@ -134,12 +134,25 @@ export class LatinAnnotator {
     return [...(this.attested.get(latin.fold(form))?.values() ?? [])].sort((a, b) => b.count - a.count).map((r) => r.word);
   }
 
+  /**
+   * Is a printed word that LASLA spells nearly alike another form than LASLA's word (sunt, LASLA sint; spem, LASLA spe)?
+   * It is when LASLA writes the printed form elsewhere in the reader's text, never with that analysis; a form LASLA
+   * never writes (maxime, LASLA maxume) is a spelling.
+   */
+  isOtherWord(surface: string, token: LaslaToken): boolean {
+    const readings = this.attested.get(latin.fold(surface));
+    if (!readings || token.words.length !== 1) return false;
+    const [word] = token.words;
+    return ![...readings.values()].some(({ word: other }) =>
+      other.lemma === word!.lemma && other.variant === word!.variant && other.upos === word!.upos && other.feats === word!.feats);
+  }
+
   /** A printed word's analysis ids in `table`: LASLA's of its token, or candidates for a reading. */
   wordIds(aligned: AlignedWord, table: AnalysisTable): number[] {
     const { surface, token, match } = aligned;
     this.counts[match]++;
-    this.counts.words += token.words.length;
-    if (match !== "reading") {
+    this.counts.words += token?.words.length ?? 0;
+    if (token && match !== "reading") {
       const parts = token.words.length > 1 ? segments(surface, token) : [];
       return token.words.map((word, i) => table.add(this.analysis(word, "e", parts[i])));
     }

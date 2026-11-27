@@ -8,14 +8,14 @@ import { pack as latin } from "../../packs/lat";
 import { alignWords, type PrintedWord } from "../../packs/lat/build/align";
 import { LatinAnnotator } from "../../packs/lat/build/annotate";
 import { parseFrieze } from "../../packs/lat/build/frieze";
-import { laslaWords, readLasla, type LaslaToken, type LaslaWord } from "../../packs/lat/build/lasla";
+import { laslaWords, readLasla, repairLasla, type LaslaToken, type LaslaWord } from "../../packs/lat/build/lasla";
 import { ParadigmBuilder } from "../../packs/lat/build/paradigms";
 import { parseExtract } from "../../packs/lat/build/wiktionary";
 import type { LatinParadigm } from "../../packs/lat/paradigm";
 import { AnalysisTable } from "../../scripts/core/analyses";
 import { Concordance, Outputs, statsLine } from "../../scripts/core/outputs";
 import type { Piece, Row, SourceUnit, TextUnit, Work } from "../../scripts/core/types";
-import { MISCOUNTED, READINGS, repairLasla } from "./alignment";
+import { MISCOUNTED, READINGS } from "./alignment";
 import { CACHE, WIKTIONARY } from "./fetch";
 import { parseOdes, type Poem } from "./lib/perseus";
 import { site, UNTRANSLATED } from "./site";
@@ -26,7 +26,7 @@ const read = (rel: string) => Bun.file(join(CACHE, rel)).text();
 const aeneid: LaslaWord[] = [];
 for (let book = 1; book <= AENEID_BOOKS; book++) aeneid.push(...laslaWords(await read(aeneidFile(book))));
 const odes: string[] = [];
-for (let book = 1; book <= BOOKS; book++) odes.push(repairLasla(book, await read(laslaFile(book))));
+for (let book = 1; book <= BOOKS; book++) odes.push(repairLasla(await read(laslaFile(book))).source);
 const annotator = new LatinAnnotator({ aeneid, corpus: odes.flatMap(laslaWords), frieze: parseFrieze(await read("frieze.xml")) });
 
 // LASLA's tokens per ode, in order.
