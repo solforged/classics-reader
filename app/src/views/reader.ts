@@ -167,6 +167,7 @@ export async function renderWorkView(
 
   const deskEl = document.getElementById("reading-desk")!;
   const textEl = document.getElementById("text-container")!;
+  const scholiaEl = document.getElementById("scholia")!;
   const scholiaTitle = document.getElementById("sc-title")!;
   const scholiaBody = document.getElementById("sc-body")!;
   const scholiaBack = document.getElementById("sc-back") as HTMLButtonElement;
@@ -241,7 +242,11 @@ export async function renderWorkView(
   const updateBackButton = () => {
     const prev = wordHistory.at(-1);
     scholiaBack.hidden = !prev;
-    if (prev) scholiaBack.querySelector("span")!.textContent = prev.word;
+    if (prev) {
+      const span = scholiaBack.querySelector("span")!;
+      span.textContent = prev.word;
+      span.setAttribute("lang", pack.code);
+    }
   };
 
   const inspectWord = async (entry: WordEntry, pushHistory: boolean, recordLookup: boolean) => {
@@ -257,6 +262,7 @@ export async function renderWorkView(
     scholiaTitle.textContent = entry.word;
     scholiaTitle.setAttribute("lang", pack.code);
     scholiaBody.innerHTML = `<p class="wp-empty">Looking up…</p>`;
+    applyDisplayScript(scholiaEl, readerId, pack);
     openScholia();
 
     const result = await db.call("lookupWord", {
@@ -295,7 +301,7 @@ export async function renderWorkView(
       vocab: result.vocab,
       cards: result.cards,
     });
-    applyDisplayScript(scholiaBody, readerId, pack);
+    applyDisplayScript(scholiaEl, readerId, pack);
   };
 
   scholiaBack.addEventListener("click", () => {
