@@ -93,12 +93,13 @@ export function bdbArticle(entry: Element, gloss: string | undefined): Article {
   const headAt = lead.findIndex((node) => isElement(node) && node.tagName === "w");
   if (headAt < 0) throw new Error(`BDB entry ${id} without a headword`);
   let head = collapse(lead[headAt]!.textContent!).trim();
-  // A headword in brackets is a form BDB doubts: "[אֵב]".
+  // A headword in brackets is a form BDB doubts: "[אֵב]"; in parentheses, one it supplies: "(מֵיטָב)".
   const before = lead.slice(0, headAt).map((node) => node.textContent ?? "").join("").trim();
-  if (before && before !== "[") throw new Error(`BDB entry ${id}: text before the headword: ${before}`);
-  if (before) head = `[${head}]`;
+  const close = { "[": "]", "(": ")" }[before];
+  if (before && !close) throw new Error(`BDB entry ${id}: text before the headword: ${before}`);
+  if (close) head = `${before}${head}${close}`;
   const parts: Part[] = lead.slice(headAt + 1).map((node) => ({ kind: isElement(node) ? node.tagName : "text", html: inline(node) }));
-  if (before && parts[0]?.kind === "text") parts[0] = { kind: "text", html: parts[0].html.replace(/^\s*\]/u, "") };
+  if (close && parts[0]?.kind === "text") parts[0] = { kind: "text", html: parts[0].html.replace(close === "]" ? /^\s*\]/u : /^\s*\)/u, "") };
 
   // BDB's occurrence count follows the headword ("אָב 1101 n.m.").
   let count = "";
