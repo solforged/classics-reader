@@ -527,12 +527,14 @@ function encodeOneTranslationSide(units: readonly TextUnit[]): { text: string; l
   const unitTexts: string[] = [];
   const layouts: TextUnitLayout[] = [];
   for (const unit of units) {
-    for (const line of unit.lines) {
-      if (line.includes("\n") || line.includes(UNIT_SEP) || line.includes(SIDE_SEP)) {
+    const cleanLines = unit.lines.map((line) => {
+      if (line.includes(UNIT_SEP) || line.includes(SIDE_SEP)) {
         throw new Error(`translation text contains reserved separator in unit ${unit.key}`);
       }
-    }
-    unitTexts.push(unit.lines.join("\n"));
+      // HTML collapses intra-line newlines to spaces (e.g. Brodeur's Prose Edda stanzas).
+      return line.includes("\n") || line.includes("\r") ? line.replace(/\r?\n/g, " ") : line;
+    });
+    unitTexts.push(cleanLines.join("\n"));
     const flags = unit.stichic ? 1 : undefined;
     layouts.push(trimTuple([
       KIND_TO_CODE[unit.kind],
