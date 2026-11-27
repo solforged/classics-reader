@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Classics Reader</title>
+    <meta name="description" content="Offline-first parallel-text classical language reader with local SQLite dictionaries, concordances, and spaced repetition." />
+    <meta name="theme-color" content="#8a2f1d" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <script>
+      (() => {
+        const stored = localStorage.getItem("theme");
+        const dark = stored === "dark" || (!stored && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.dataset.theme = "dark";
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app">
+      <div class="boot-splash">
+        <p class="eyebrow">Classics Reader</p>
+        <p class="prose-note">Starting local SQLite engine…</p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
