@@ -9,6 +9,7 @@ CC BY-SA one), one aligned stanza, verse, chapter or paragraph per row.
 - **The Gītā Reader**: the Bhagavadgītā, all 18 chapters, in Sanskrit (IAST or Devanagari).
 - **The Aeneid Reader**: Vergil's Aeneid, book 1, in Latin.
 - **The Horace Reader**: Horace's Odes, all four books, in Latin.
+- **The Cicero Reader**: the four speeches *In Catilinam*, *De Senectute* and *De Amicitia*, in Latin.
 - **The Old English Reader**: *Apollonius of Tyre* and the West-Saxon Gospel of Mark.
 - **The Homer Reader**: the Iliad and the Odyssey, book 1 of each, in Greek.
 - **The Pindar Reader**: the 45 victory odes, Olympian, Pythian, Nemean and Isthmian, in Greek.
@@ -170,6 +171,23 @@ The dictionaries are Frieze's Aeneid vocabulary, matched to LASLA's homographs b
 counts (so the build reads LASLA's Aeneid too), and Lewis and Short, which gives the 13% of the
 Odes' words that Vergil does not use their entries: 99% of the words have one. Inflection tables
 are Wiktionary's, from a 21 MB extract in `corpora/horace/data/`.
+
+## The Cicero Reader
+
+The four speeches against Catiline are Clark's Latin (1908) beside Yonge's English (1856), with
+Yonge's argument before each. *De Senectute* and *De Amicitia* are Falconer's Loeb (1923), Latin
+and English. All come from Perseus, one work per speech or dialogue.
+
+Each row is a section, numbered alike in the Latin, the English and LASLA, with the edition's
+paragraphs, verse quotations and speakers. Citations run work and section (`Cat. 1.5`, `Amic. 27`).
+
+LASLA's annotation (**CC BY-NC-SA 4.0**) follows other editions, so each section is aligned whole
+(`alignProse` in `packs/lat/build/align.ts`). Other spellings (*optume*, *adsentatio*) keep LASLA's
+analysis unless LASLA writes the printed form elsewhere as another form. Other words, about 1%, get
+the analyses LASLA gives the same form elsewhere.
+
+The conversion damages twenty joined forms (*nonne*, *etsi*), which `repairLasla` restores. Frieze
+and Lewis and Short between them define 99.6% of the words.
 
 ## The Old English Reader
 
@@ -416,6 +434,7 @@ READER=aeneid bun run data  # → generated/aeneid/
 bun run build:aeneid        # → dist/aeneid/
 
 READER=horace bun run fetch # LASLA's Odes and Aeneid, Perseus Latin and English, Frieze, Lewis and Short → .cache/sources/horace; the Wiktionary extract is in the repo
+READER=cicero bun run fetch # the same for Cicero's six works
 
 READER=oldenglish bun run fetch  # ISWOC, Bosworth–Toller, Wiktionary, Thorpe, KJV (about 230 MB)
 READER=homer bun run fetch       # AGDT, Perseus Greek and English, Autenrieth, Middle Liddell, LSJ (about 335 MB); the Wiktionary extract is in the repo
@@ -573,6 +592,9 @@ scripts/core/        what every build shares: outputs, data types, analysis tabl
   for Greenough and Williams (`lib/perseus.ts`), and the word-by-word pairing with LASLA
   (`alignment.ts`). It fails if a line's word count differs from LASLA's, if Greenough's and
   Williams's paragraphs differ, or if a listed reading is no longer in the text.
+- `corpora/cicero/`: the Cicero build, of the same shape. Its parser (`lib/perseus.ts`) reads
+  sections marked as divisions or as milestones. It fails if the Latin, the English and LASLA
+  number their sections differently.
 - `corpora/horace/`: the Odes build, of the same shape. It fails if an ode's word count differs from
   LASLA's, if Conington's odes or line counts change, or if a listed reading is no longer in the text.
 - `corpora/oldenglish/`, `corpora/homer/`, `corpora/pindar/`, `corpora/tanakh/`, `corpora/analects/`,
