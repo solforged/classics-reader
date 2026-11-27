@@ -10,7 +10,7 @@ export const site: ReaderSite = {
   shortName: "Aeneid Reader",
   homeTitle: "The Aeneid Reader: Vergil’s Aeneid in Latin and English",
   description: "Read Vergil’s Aeneid, book 1, in Latin with Theodore C. Williams’s English translation, " +
-    "word-by-word grammar from the LASLA corpus, Frieze’s Aeneid vocabulary and full-text search.",
+    "word-by-word grammar from the LASLA corpus, Frieze’s Aeneid vocabulary, Lewis and Short and full-text search.",
   eyebrow: "P. Vergilius Maro · Aeneis",
   lede: "Vergil’s Aeneid in Latin with a facing English verse translation, paragraph by paragraph. " +
     "Click any Latin word for its lemma, grammar and dictionary entry, including the words joined by -que, -ne and -ve.",
@@ -18,8 +18,8 @@ export const site: ReaderSite = {
     '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>: this reader’s Latin data may ' +
     "be reused only non-commercially and under the same licence. Latin text: J. B. Greenough (1881), public domain, " +
     "via the Perseus Digital Library. English: Theodore C. Williams (1910), public domain, via Perseus. " +
-    "Dictionary: Frieze’s Aeneid vocabulary (1902) as revised by Dickinson College Commentaries, " +
-    '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.',
+    "Dictionaries: Frieze’s Aeneid vocabulary (1902) as revised by Dickinson College Commentaries, and Lewis and " +
+    'Short (1879) via Perseus, both <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.',
   corpus: "the Aeneid",
   searchHint: "Macrons, case and the letters v and j are optional: <i>uirum</i> finds <i>virum</i>, " +
     "<i>iuno</i> finds <i>Iuno</i>.",
@@ -27,7 +27,7 @@ export const site: ReaderSite = {
   countNote: "Counts use LASLA’s annotation. A word with an enclitic (<i>virumque</i>) counts once for each of " +
     "its words. Where Greenough prints a different word from LASLA’s edition, the word counts as probable when its " +
     "candidate analyses agree on one lemma. Glosses come from Frieze’s Aeneid vocabulary (Dickinson College " +
-    "Commentaries, CC BY-SA 4.0).",
+    "Commentaries, CC BY-SA 4.0), or else from Lewis and Short.",
   sides: [{ id: "la", role: "source", label: "Latin" }, { id: "en", role: "translation", label: "English", lang: "en" }],
   collections: [{ id: "aeneid", title: "Vergil, Aeneid" }],
   groups: GROUPS,

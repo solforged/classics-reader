@@ -1,8 +1,10 @@
-// Annotates a Latin reader's printed words from LASLA and looks up their lemmas in Frieze's Aeneid vocabulary. Each
+// Annotates a Latin reader's printed words from LASLA and looks up their lemmas in Frieze's Aeneid vocabulary and in
+// Lewis and Short. Each
 // word aligned to LASLA's token (align.ts) takes LASLA's analysis of that token; a word LASLA's edition replaces
 // takes the readings LASLA gives the same written form elsewhere in the reader's text. Every Latin reader builds with
 // it.
-import type { DictHit } from "../../../src/lib/dict";
+import type { Article, ArticleSection, DictHit } from "../../../src/lib/dict";
+import { abridge } from "../../../scripts/core/abridge";
 import { parseMorph } from "../../../src/lib/morph";
 import type { AnalysisTable } from "../../../scripts/core/analyses";
 import type { Analysis } from "../../../scripts/core/types";
@@ -10,6 +12,7 @@ import { pack as latin } from "../index";
 import type { AlignedWord } from "./align";
 import { friezeArticles, friezeGloss, type FriezeEntry } from "./frieze";
 import type { LaslaToken, LaslaWord } from "./lasla";
+import { LEWIS_SHORT_ENTRIES, parseLewisShort, type LewisShortEntry } from "./lewis-short";
 import { laslaMorph } from "./morph";
 
 export interface AnnotatorOptions {
@@ -23,6 +26,20 @@ export interface AnnotatorOptions {
   frieze: readonly FriezeEntry[];
 }
 
+/** Longest Lewis and Short article kept, in characters of senses (cum, the conjunction, alone is 200 KB). */
+const LEWIS_SHORT_LIMIT = 14_000;
+
+/**
+ * Other headwords to look a lemma up under when Lewis and Short has none of its own, in order: spellings it prefers
+ * (adolescens as adulescens, intelligo as intellego), a deponent under its active form (reuertor, reverto), and a
+ * word LASLA lemmatizes as a substantive or adverb under its adjective (boni, honestum, recte under bonus, honestus,
+ * rectus; maiores under maior; prudenter under prudens).
+ */
+const VARIANTS: readonly (readonly [RegExp, string])[] = [
+  [/^adol/u, "adul"], [/llig/u, "lleg"], [/or$/u, "o"],
+  [/i$/u, "us"], [/um$/u, "us"], [/e$/u, "us"], [/ae$/u, "a"], [/es$/u, ""], [/nter$/u, "ns"], [/on$/u, "o"],
+];
+
 interface Homograph { lemma: string; variant: string; upos: string; count: number; classes: Set<string> }
 const homographKey = (word: LaslaWord) => `${word.lemma}\t${word.variant}`;
 
@@ -35,6 +52,8 @@ export class LatinAnnotator {
   readonly displayLemmas = new Map<Homograph, string>();
   /** Homographs shown under LASLA's lemma, as no Frieze headword gives it. */
   unmarkedLemmas = 0;
+  /** Lemmas found in Lewis and Short, and of them those found under another headword (VARIANTS). */
+  readonly lewisShort = { found: 0, variant: 0 };
 
   private readonly homographs = new Map<string, Homograph>();
   private readonly attested = new Map<string, Map<string, { word: LaslaWord; count: number }>>();
@@ -43,6 +62,7 @@ export class LatinAnnotator {
   /** Word classes of the LASLA readings each entry describes. */
   private readonly entryClasses = new Map<FriezeEntry, Set<string>>();
   private readonly glossEntries = new Map<string, FriezeEntry[]>();
+  private readonly lewisShortGlosses = new Map<string, LewisShortEntry[]>();
 
   constructor({ aeneid, corpus, frieze }: AnnotatorOptions) {
     // Each Aeneid homograph's count and word classes, to find its Frieze entry.
@@ -138,36 +158,76 @@ export class LatinAnnotator {
 
   /**
    * Dictionary records for every lemma the analyses use, keyed like the shards: the fold of the lemma as shown (canō →
-   * cano, -que → -que), which is LASLA's lemma except for the hyphen of an enclitic.
+   * cano, -que → -que), which is LASLA's lemma except for the hyphen of an enclitic. `lewisShort` is the dictionary's
+   * XML; a lemma is looked up under LASLA's lemma, else under its VARIANTS, and the record says which headword
+   * when Frieze has no entry.
    */
-  records(analyses: readonly Analysis[]): Map<string, DictHit> {
+  records(analyses: readonly Analysis[], lewisShort: string): Map<string, DictHit> {
     const laslaLemma = new Map<string, string>();
     for (const [h, lemma] of this.displayLemmas) laslaLemma.set(latin.fold(lemma), h.lemma);
+    const keys = new Set(analyses.map((a) => latin.fold(a[0])));
+    const candidates = (lemma: string) => [lemma, ...VARIANTS.flatMap(([from, to]) => (from.test(lemma) ? [lemma.replace(from, to)] : []))];
+    const wanted = new Set([...keys].flatMap((key) => candidates(laslaLemma.get(key)!)));
+    const { entries: parsed, total } = parseLewisShort(lewisShort, (key) => wanted.has(key));
+    if (total !== LEWIS_SHORT_ENTRIES) throw new Error(`Lewis and Short has ${total} entries, expected ${LEWIS_SHORT_ENTRIES}`);
+    const byKey = new Map<string, LewisShortEntry[]>();
+    for (const entry of parsed) for (const key of entry.keys) byKey.set(key, [...byKey.get(key) ?? [], entry]);
+
     const records = new Map<string, DictHit>();
-    for (const key of new Set(analyses.map((a) => latin.fold(a[0])))) {
+    for (const key of keys) {
       const lemma = laslaLemma.get(key)!;
-      const entries = this.frieze.get(lemma);
-      if (!entries) continue;
-      this.glossEntries.set(key, entries);
-      // Classes open the fitting section only when every homograph found its entry by count.
-      const exact = [...this.homographs.values()].filter((h) => h.lemma === lemma && h.count > 0)
-        .every((h) => entries.length === 1 || this.entryOf.get(h)?.count === h.count);
-      records.set(key, {
-        entries: {
-          frieze: friezeArticles(entries.map((entry) => ({ entry, classes: exact ? [...this.entryClasses.get(entry) ?? []] : [] }))),
-        },
-      });
+      const entries: DictHit["entries"] = {};
+      const frieze = this.frieze.get(lemma);
+      if (frieze) {
+        this.glossEntries.set(key, frieze);
+        // Classes open the fitting section only when every homograph found its entry by count.
+        const exact = [...this.homographs.values()].filter((h) => h.lemma === lemma && h.count > 0)
+          .every((h) => frieze.length === 1 || this.entryOf.get(h)?.count === h.count);
+        entries.frieze = friezeArticles(frieze.map((entry) => ({ entry, classes: exact ? [...this.entryClasses.get(entry) ?? []] : [] })));
+      }
+      const via = candidates(lemma).find((candidate) => byKey.has(candidate));
+      if (via !== undefined) {
+        const found = byKey.get(via)!;
+        this.lewisShortGlosses.set(key, found);
+        entries["lewis-short"] = lewisShortArticles(found);
+        this.lewisShort.found++;
+        if (via !== lemma) this.lewisShort.variant++;
+      }
+      if (!frieze && via === undefined) continue;
+      const listed = via !== undefined && via !== lemma && !frieze ? entries["lewis-short"]![0]!.head : undefined;
+      records.set(key, { entries, ...(listed ? { via: listed } : {}) });
     }
     return records;
   }
 
-  /** The lexicon gloss of a lemma (after `records`): the entry for the reading's word class, else the most frequent. */
+  /**
+   * The lexicon gloss of a lemma (after `records`): Frieze's entry for the reading's word class, else its most frequent;
+   * without one, Lewis and Short's.
+   */
   glossFor = (lemma: string, morph: string): string => {
     const byCount = [...this.glossEntries.get(latin.fold(lemma)) ?? []].sort((a, b) => b.count - a.count);
     const upos = parseMorph(morph).upos;
     const best = byCount.find((entry) => this.entryClasses.get(entry)?.has(upos)) ?? byCount[0];
-    return best ? friezeGloss(best) : "";
+    if (best) return friezeGloss(best);
+    // Lewis and Short's first translation, from the entry for the reading's word class when one says so.
+    const lewisShort = (this.lewisShortGlosses.get(latin.fold(lemma)) ?? []).filter((entry) => entry.gloss);
+    return (lewisShort.find((entry) => entry.section.classes?.includes(upos)) ?? lewisShort[0])?.gloss ?? "";
   };
+}
+
+/**
+ * Lewis and Short's entries for a lemma as articles, one per headword as printed (vŏlo: to wish, to fly, a volunteer),
+ * one section per entry. Sections list their word classes only when every one of them does, so the panel never
+ * opens one entry and closes another it could not class.
+ */
+function lewisShortArticles(entries: readonly LewisShortEntry[]): Article[] {
+  const byHead = new Map<string, ArticleSection[]>();
+  for (const entry of entries) byHead.set(entry.head, [...byHead.get(entry.head) ?? [], entry.section]);
+  return [...byHead].map(([head, sections]) => {
+    const classed = sections.every((section) => section.classes);
+    const article = { head, sections: sections.map(({ classes, ...section }) => (classed ? { ...section, classes: classes! } : section)) };
+    return abridge(article, LEWIS_SHORT_LIMIT, "the whole entry is in Lewis and Short at Perseus");
+  });
 }
 
 /** A written token's words as printed: the printed letters when the spellings agree (virumque: virum + que). */

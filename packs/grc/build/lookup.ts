@@ -2,10 +2,11 @@
 // Middle Liddell, the LSJ) and writes each lemma's dictionary record and lexicon gloss. Both Greek readers build
 // with it: the Homer Reader from AGDT's lemmas, the Pindar Reader from GLAUx's.
 import type { Article, DictHit } from "../../../src/lib/dict";
+import { abridge } from "../../../scripts/core/abridge";
 import { pack as greek } from "../index";
 import { looseKey, unaccent } from "../spelling";
 import { HeadwordIndex, type Found } from "./headwords";
-import { abridge, headwordForm, parseAutenrieth, parseLiddell, parseLsj, type LexiconEntry } from "./lexica";
+import { headwordForm, parseAutenrieth, parseLiddell, parseLsj, type LexiconEntry } from "./lexica";
 
 const LSJ_ENTRIES = 116_497;
 /** Longest LSJ article kept, in characters of senses (the LSJ's entry for ἐπί alone is 100 KB). */
