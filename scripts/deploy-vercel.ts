@@ -16,6 +16,7 @@
 import { existsSync } from "node:fs";
 import { cp, mkdir, readdir, rm } from "node:fs/promises";
 import { join } from "node:path";
+import type { PackCatalog } from "../src/lib/pack-codec";
 import { ROOT } from "./core/outputs";
 
 const args = new Set(process.argv.slice(2));
@@ -59,14 +60,19 @@ await cp(appDir, stageDir, { recursive: true });
 let packFiles = 0;
 let packBytes = 0;
 if (!externalPacks) {
-  if (!existsSync(join(packsDir, "catalog.json"))) {
+  const catalogPath = join(packsDir, "catalog.json");
+  if (!existsSync(catalogPath)) {
     throw new Error("dist/packs/catalog.json not found; run `bun run pack` first.");
   }
+  const catalog = (await Bun.file(catalogPath).json()) as PackCatalog;
   const stagePacks = join(stageDir, "packs");
   await mkdir(stagePacks, { recursive: true });
-  for (const name of (await readdir(packsDir)).sort()) {
-    // Ship only catalog.json and .db.zst wire packs (skip uncompressed .db files).
-    if (name !== "catalog.json" && !name.endsWith(".db.zst")) continue;
+  const packList = [
+    "catalog.json",
+    ...Object.values(catalog.languages).map((l) => l.zstFile),
+    ...catalog.readers.map((r) => r.zstFile),
+  ].sort();
+  for (const name of packList) {
     const src = join(packsDir, name);
     await cp(src, join(stagePacks, name));
     packFiles++;
