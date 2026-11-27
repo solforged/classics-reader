@@ -1,0 +1,181 @@
+// Annotates a Latin reader's printed words from LASLA and looks up their lemmas in Frieze's Aeneid vocabulary. Each
+// word aligned to LASLA's token (align.ts) takes LASLA's analysis of that token; a word LASLA's edition replaces
+// takes the readings LASLA gives the same written form elsewhere in the reader's text. Every Latin reader builds with
+// it.
+import type { DictHit } from "../../../src/lib/dict";
+import { parseMorph } from "../../../src/lib/morph";
+import type { AnalysisTable } from "../../../scripts/core/analyses";
+import type { Analysis } from "../../../scripts/core/types";
+import { pack as latin } from "../index";
+import type { AlignedWord } from "./align";
+import { friezeArticles, friezeGloss, type FriezeEntry } from "./frieze";
+import type { LaslaToken, LaslaWord } from "./lasla";
+import { laslaMorph } from "./morph";
+
+export interface AnnotatorOptions {
+  /**
+   * LASLA's words of the whole Aeneid. Frieze counts each entry's occurrences in the Aeneid from LASLA, so a lemma's
+   * homographs (ut 1–4) find their entries by these counts.
+   */
+  aeneid: readonly LaslaWord[];
+  /** LASLA's words of the reader's own text: a word LASLA's edition replaces takes their readings of its form. */
+  corpus: readonly LaslaWord[];
+  frieze: readonly FriezeEntry[];
+}
+
+interface Homograph { lemma: string; variant: string; upos: string; count: number; classes: Set<string> }
+const homographKey = (word: LaslaWord) => `${word.lemma}\t${word.variant}`;
+
+export class LatinAnnotator {
+  /** Printed words by how they met LASLA's, with the readings' outcome and LASLA's words in them. */
+  readonly counts = { same: 0, spelling: 0, reading: 0, candidates: 0, unanalysed: 0, words: 0 };
+  /** Morphologies checked to have English labels. */
+  readonly labelled = new Set<string>();
+  /** The lemma shown for each homograph. */
+  readonly displayLemmas = new Map<Homograph, string>();
+  /** Homographs shown under LASLA's lemma, as no Frieze headword gives it. */
+  unmarkedLemmas = 0;
+
+  private readonly homographs = new Map<string, Homograph>();
+  private readonly attested = new Map<string, Map<string, { word: LaslaWord; count: number }>>();
+  private readonly frieze = new Map<string, FriezeEntry[]>();
+  private readonly entryOf = new Map<Homograph, FriezeEntry>();
+  /** Word classes of the LASLA readings each entry describes. */
+  private readonly entryClasses = new Map<FriezeEntry, Set<string>>();
+  private readonly glossEntries = new Map<string, FriezeEntry[]>();
+
+  constructor({ aeneid, corpus, frieze }: AnnotatorOptions) {
+    // Each Aeneid homograph's count and word classes, to find its Frieze entry.
+    for (const word of aeneid) {
+      const h = this.homograph(word);
+      h.count++;
+      h.classes.add(word.upos);
+    }
+    // The readings of every written form of the reader's text, for the words its edition does not have.
+    for (const word of corpus) {
+      const readings = this.attested.get(latin.fold(word.form)) ?? new Map();
+      const reading = `${homographKey(word)}\t${word.upos}\t${word.feats}`;
+      readings.set(reading, { word, count: (readings.get(reading)?.count ?? 0) + 1 });
+      this.attested.set(latin.fold(word.form), readings);
+    }
+    // Frieze's entries per LASLA lemma. A lemma with several entries (ut: result, manner, question) matches each LASLA
+    // homograph to the entry with its Aeneid count; DCC counted the entries from LASLA, so 5,543 of 5,598 lemmas agree
+    // exactly. The rest take the entry with the nearest count.
+    for (const entry of frieze) this.frieze.set(entry.lemma, [...(this.frieze.get(entry.lemma) ?? []), entry]);
+    for (const h of this.homographs.values()) {
+      const entries = this.frieze.get(h.lemma);
+      if (!entries) continue;
+      const exact = entries.filter((entry) => entry.count === h.count);
+      const nearest = [...entries].sort((a, b) => Math.abs(a.count - h.count) - Math.abs(b.count - h.count))[0]!;
+      const entry = entries.length === 1 ? entries[0]! : exact.length === 1 ? exact[0]! : nearest;
+      this.entryOf.set(h, entry);
+      this.entryClasses.set(entry, new Set([...(this.entryClasses.get(entry) ?? []), ...h.classes]));
+    }
+  }
+
+  /** The homograph of a LASLA word; one outside the Aeneid is added with no count and finds no entry by count. */
+  private homograph(word: LaslaWord): Homograph {
+    const key = homographKey(word);
+    let h = this.homographs.get(key);
+    if (!h) this.homographs.set(key, h = { lemma: word.lemma, variant: word.variant, upos: word.upos, count: 0, classes: new Set() });
+    return h;
+  }
+
+  /**
+   * The lemma as shown: the form of the Frieze headword that is LASLA's lemma, with Frieze's macrons and v (cano →
+   * canō, uir → vir, ab in "ā, ab, abs", que → -que). Otherwise LASLA's own lemma, capitalized for names.
+   */
+  private displayLemma(h: Homograph): string {
+    let lemma = this.displayLemmas.get(h);
+    if (lemma) return lemma;
+    const entries = this.entryOf.has(h) ? [this.entryOf.get(h)!] : this.frieze.get(h.lemma) ?? [];
+    const forms = entries.flatMap((entry) => entry.headword.split(/,|\s+(?:or|and)\s+|[()]/u).map((part) => part.trim()));
+    lemma = forms.find((form) => form && latin.fold(form).replace(/^-/u, "") === h.lemma);
+    if (!lemma) {
+      this.unmarkedLemmas++;
+      lemma = h.variant === "N" || h.variant === "A" || h.upos === "PROPN" ? h.lemma[0]!.toUpperCase() + h.lemma.slice(1) : h.lemma;
+    }
+    this.displayLemmas.set(h, lemma);
+    return lemma;
+  }
+
+  private analysis(word: LaslaWord, source: "e" | "a", segment?: string): Analysis {
+    const morph = laslaMorph(word.lemma, word.upos, word.feats);
+    if (!this.labelled.has(morph)) {
+      latin.describeMorph(morph); // Throws on any word class, feature or value without an English label.
+      this.labelled.add(morph);
+    }
+    const lemma = this.displayLemma(this.homograph(word));
+    return segment === undefined ? [lemma, morph, source] : [lemma, morph, source, segment];
+  }
+
+  /** LASLA's readings of a written form elsewhere in the reader's text, most frequent first. */
+  private candidates(form: string): LaslaWord[] {
+    return [...(this.attested.get(latin.fold(form))?.values() ?? [])].sort((a, b) => b.count - a.count).map((r) => r.word);
+  }
+
+  /** A printed word's analysis ids in `table`: LASLA's of its token, or candidates for a reading. */
+  wordIds(aligned: AlignedWord, table: AnalysisTable): number[] {
+    const { surface, token, match } = aligned;
+    this.counts[match]++;
+    this.counts.words += token.words.length;
+    if (match !== "reading") {
+      const parts = token.words.length > 1 ? segments(surface, token) : [];
+      return token.words.map((word, i) => table.add(this.analysis(word, "e", parts[i])));
+    }
+    // A different word: its readings elsewhere, or those of its stem plus the enclitic (arvaque = arva + que).
+    let ids = this.candidates(surface).map((word) => table.add(this.analysis(word, "a")));
+    const enclitic = /^(.+?)(que|ne|ve)$/iu.exec(surface);
+    if (!ids.length && enclitic) {
+      const [stem] = this.candidates(enclitic[1]!);
+      const [clitic] = this.candidates(enclitic[2]!);
+      if (stem && clitic) ids = [table.add(this.analysis(stem, "a", enclitic[1]!)), table.add(this.analysis(clitic, "a", enclitic[2]!))];
+    }
+    if (ids.length) this.counts.candidates++;
+    else this.counts.unanalysed++;
+    return ids;
+  }
+
+  /**
+   * Dictionary records for every lemma the analyses use, keyed like the shards: the fold of the lemma as shown (canō →
+   * cano, -que → -que), which is LASLA's lemma except for the hyphen of an enclitic.
+   */
+  records(analyses: readonly Analysis[]): Map<string, DictHit> {
+    const laslaLemma = new Map<string, string>();
+    for (const [h, lemma] of this.displayLemmas) laslaLemma.set(latin.fold(lemma), h.lemma);
+    const records = new Map<string, DictHit>();
+    for (const key of new Set(analyses.map((a) => latin.fold(a[0])))) {
+      const lemma = laslaLemma.get(key)!;
+      const entries = this.frieze.get(lemma);
+      if (!entries) continue;
+      this.glossEntries.set(key, entries);
+      // Classes open the fitting section only when every homograph found its entry by count.
+      const exact = [...this.homographs.values()].filter((h) => h.lemma === lemma && h.count > 0)
+        .every((h) => entries.length === 1 || this.entryOf.get(h)?.count === h.count);
+      records.set(key, {
+        entries: {
+          frieze: friezeArticles(entries.map((entry) => ({ entry, classes: exact ? [...this.entryClasses.get(entry) ?? []] : [] }))),
+        },
+      });
+    }
+    return records;
+  }
+
+  /** The lexicon gloss of a lemma (after `records`): the entry for the reading's word class, else the most frequent. */
+  glossFor = (lemma: string, morph: string): string => {
+    const byCount = [...this.glossEntries.get(latin.fold(lemma)) ?? []].sort((a, b) => b.count - a.count);
+    const upos = parseMorph(morph).upos;
+    const best = byCount.find((entry) => this.entryClasses.get(entry)?.has(upos)) ?? byCount[0];
+    return best ? friezeGloss(best) : "";
+  };
+}
+
+/** A written token's words as printed: the printed letters when the spellings agree (virumque: virum + que). */
+function segments(surface: string, token: LaslaToken): string[] {
+  const lengths = token.words.map((word) => word.form.length);
+  if (latin.fold(surface) !== latin.fold(token.form) || lengths.reduce((a, b) => a + b, 0) !== surface.length) {
+    return token.words.map((word) => word.form);
+  }
+  let start = 0;
+  return lengths.map((length) => surface.slice(start, start += length));
+}

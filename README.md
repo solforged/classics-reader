@@ -515,10 +515,10 @@ scripts/core/        what every build shares: outputs, data types, analysis tabl
 - `packs/san/`: Sanskrit. The build helpers read DCS CoNLL-U (`conllu.ts`) and the DCS dictionary
   (`dictionary.ts`), convert DCS tags to UD (`morph.ts`) and repair damaged characters (`repair.ts`).
 - `packs/lat/`: Latin. Lookup folds macrons, case, v/u and j/i. The build helpers read LASLA
-  CoNLL-UP (`lasla.ts`), adjust its UD features (`morph.ts`: noun gender dropped, deponents marked),
-  read Frieze's vocabulary from DCC (`frieze.ts`), extract Wiktionary's tables from the kaikki.org
-  dump (`wiktionary.ts`) and join them with LASLA's forms (`paradigms.ts`). `paradigm.ts` defines
-  the table cells and `tables.ts` draws them.
+  (`lasla.ts`, `morph.ts`) and Frieze (`frieze.ts`), pair a text's words with LASLA's
+  (`align.ts`) and annotate them (`annotate.ts`), and build Wiktionary's tables from the kaikki.org
+  dump (`wiktionary.ts`, `paradigms.ts`). `paradigm.ts` defines the table cells and `tables.ts`
+  draws them.
 - `packs/ang/`: Old English. Lookup folds length marks, case, ð to þ and ƿ to w. The build helpers
   read ISWOC's PROIEL XML (`iswoc.ts`), convert its tags to UD (`morph.ts`), parse Bosworth–Toller
   (`bt.ts`) and Wiktionary (`wiktionary.ts`), and map ISWOC lemmas to headwords (`lemmas.ts`).
