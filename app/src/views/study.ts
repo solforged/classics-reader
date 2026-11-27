@@ -474,9 +474,10 @@ async function renderParadigmsTab(
       mulberry32(idx * 31 + item.lemmaId),
     );
 
+    const headerTitle = item.gloss ? `${item.lemma} — ${item.gloss}` : item.lemma;
     stage.innerHTML = `<div class="wb-progress">
-        <span>Form ${idx + 1} of ${flatPrompts.length} · <a href="#/${encodeURIComponent(readerId)}/lemma/${item.lemmaId}" lang="${esc(pack.code)}">${esc(item.lemma)}</a>${item.gloss ? ` (${esc(item.gloss)})` : ""}</span>
-        <span>${score} / ${answered ? idx + 1 : idx} correct</span>
+        <span class="wb-progress-main" title="${esc(headerTitle)}">Form ${idx + 1} of ${flatPrompts.length} · <a href="#/${encodeURIComponent(readerId)}/lemma/${item.lemmaId}" lang="${esc(pack.code)}">${esc(item.lemma)}</a>${item.gloss ? ` <span class="faint">(${esc(item.gloss)})</span>` : ""}</span>
+        <span class="wb-progress-score">${score} / ${answered ? idx + 1 : idx} correct</span>
       </div>
       <div class="para-cloze-preview" id="pd-table-wrap">${tableHtml}</div>
       ${!showChoices

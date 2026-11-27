@@ -300,7 +300,7 @@ export async function renderSearch(root: HTMLElement, readerId: string, initialQ
   <main class="folio">
     <header class="folio-head">
       <h1>Search · ${esc(home.site.shortName)}</h1>
-      ${home.site.searchHint ? `<p class="folio-meta">${esc(home.site.searchHint)}</p>` : ""}
+      ${home.site.searchHint ? `<p class="folio-meta">${home.site.searchHint}</p>` : ""}
     </header>
     <div class="search-line">
       <input type="search" id="sr-q" value="${esc(rawQuery)}" placeholder="${esc(home.site.searchPlaceholder || "Search source or translation…")}" autocomplete="off" spellcheck="false" />

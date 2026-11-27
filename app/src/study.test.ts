@@ -316,6 +316,71 @@ describe("web shell pure HTML renderers", () => {
     const single = renderRowHtml(genRow, hboSite, hboPack, ["hbo"], {}, {}, false, true);
     expect(single).not.toContain('class="col translation"');
   });
+
+  test("renderRowHtml suppresses redundant stanza labels and colliding first-line numbers", () => {
+    const nonSite: PackedSiteMeta = {
+      ...site,
+      id: "edda",
+      sides: [
+        { id: "non", role: "source", label: "Old Norse" },
+        { id: "en", role: "translation", label: "English", lang: "en" },
+      ],
+    };
+
+    // Single stanza matching row.cite (Völuspá 1) omits redundant .slabel on both sides.
+    const dupStanza: DecodedRow = {
+      id: 1,
+      ord: 0,
+      cite: "1",
+      continues: false,
+      sourceUnits: [{ kind: "stanza", label: "1", lines: [[["Hljóðs", [1]]]] }],
+      translationSides: [[{ kind: "stanza", label: "1", lines: ["Hearing I ask"] }]],
+    };
+    const dupHtml = renderRowHtml(dupStanza, nonSite, nonPack, ["non", "en"], {}, {}, false, false);
+    expect(dupHtml).not.toContain('class="slabel"');
+
+    // Trailing verse number matching row.cite (Genesis 1.2 -> label "2") is also suppressed.
+    const verseDup: DecodedRow = { ...dupStanza, cite: "1.2", sourceUnits: [{ kind: "stanza", label: "2", lines: [["x"]] }], translationSides: [[]] };
+    expect(renderRowHtml(verseDup, nonSite, nonPack, ["non"], {}, {}, false, false)).not.toContain('class="slabel"');
+
+    // Distinct translation stanza number (Atlakviða 15 vs Bellows 16) and multi-stanza rows keep .slabel.
+    const shifted: DecodedRow = {
+      id: 2,
+      ord: 1,
+      cite: "15",
+      continues: false,
+      sourceUnits: [
+        { kind: "stanza", label: "15", lines: [["a"]] },
+        { kind: "stanza", label: "16", lines: [["b"]] },
+      ],
+      translationSides: [[{ kind: "stanza", label: "16", lines: ["translated"] }]],
+    };
+    const shiftedHtml = renderRowHtml(shifted, nonSite, nonPack, ["non", "en"], {}, {}, false, false);
+    expect(shiftedHtml).toContain('<span class="slabel">15</span>');
+    expect(shiftedHtml).toContain('<span class="slabel">16</span>');
+
+    // Stichic tercet starting on a multiple of 5 that matches row.cite (Inf. 5.115) omits duplicate .lnum 115,
+    // while mid-tercet multiples of 5 (Inf. 5.109 -> 110) remain visible.
+    const tercet115: DecodedRow = {
+      id: 3,
+      ord: 2,
+      cite: "5.115",
+      continues: false,
+      sourceUnits: [{ kind: "stanza", firstLine: 115, lines: [["a"], ["b"], ["c"]] }],
+      translationSides: [[]],
+    };
+    expect(renderRowHtml(tercet115, site, itaPack, ["it"], {}, {}, false, false)).not.toContain('class="lnum"');
+
+    const tercet109: DecodedRow = {
+      id: 4,
+      ord: 3,
+      cite: "5.109",
+      continues: false,
+      sourceUnits: [{ kind: "stanza", firstLine: 109, lines: [["a"], ["b"], ["c"]] }],
+      translationSides: [[]],
+    };
+    expect(renderRowHtml(tercet109, site, itaPack, ["it"], {}, {}, false, false)).toContain('<span class="lnum" aria-hidden="true">110</span>');
+  });
 });
 
 describe("per-work vocabulary coverage", () => {

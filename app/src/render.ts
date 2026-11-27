@@ -44,9 +44,17 @@ function tokenVocabStatus(
   return worst;
 }
 
+/** Omit a stanza's inline label when the row gutter already shows the exact same number for a single labeled stanza. */
+function isRedundantStanzaLabel(label: string | undefined, rowCite: string, labeledStanzaCount: number): boolean {
+  if (!label || labeledStanzaCount !== 1) return false;
+  return label === rowCite || rowCite.endsWith(`.${label}`);
+}
+
 function renderSourceUnit(
   u: Omit<SourceUnit, "key">,
   listed: boolean,
+  rowCite: string,
+  labeledStanzaCount: number,
   tokCursor: { idx: number },
   analyses: Readonly<Record<number, AnalysisSummary>>,
   vocabStatuses: Readonly<Record<number, VocabStatus>>,
@@ -72,12 +80,15 @@ function renderSourceUnit(
   if (u.kind === "prose") {
     return `<p class="prose">${speakerCue(u)}${u.lines.map(pieces).join(" ")}</p>`;
   }
-  const label = u.label ? `<span class="slabel">${esc(u.label)}</span>` : "";
+  const label = u.label && !isRedundantStanzaLabel(u.label, rowCite, labeledStanzaCount)
+    ? `<span class="slabel">${esc(u.label)}</span>`
+    : "";
   if (u.firstLine !== undefined) {
     const first = u.firstLine;
     return `<div class="stanza stichic">${label}${u.lines.map((l, i) => {
       const n = first + i;
-      return `<div class="l" data-n="${n}">${n % 5 ? "" : `<span class="lnum" aria-hidden="true">${n}</span>`}${pieces(l)}</div>`;
+      const dupGutter = i === 0 && (rowCite === String(n) || rowCite.endsWith(`.${n}`));
+      return `<div class="l" data-n="${n}">${n % 5 || dupGutter ? "" : `<span class="lnum" aria-hidden="true">${n}</span>`}${pieces(l)}</div>`;
     }).join("")}</div>`;
   }
   if (u.hemistichs) {
@@ -90,7 +101,7 @@ function renderSourceUnit(
 const plainTrText = (s: string): string =>
   esc(s).replace(/ \| /g, '<span class="cz" aria-hidden="true"></span>');
 
-function renderTextUnit(u: Omit<TextUnit, "key">): string {
+function renderTextUnit(u: Omit<TextUnit, "key">, rowCite: string, labeledStanzaCount: number): string {
   const notes = (u.notes ?? [])
     .map((k) => `<button class="note-btn" type="button" data-note="${esc(k)}" title="Translator’s note">n</button>`)
     .join("");
@@ -102,7 +113,9 @@ function renderTextUnit(u: Omit<TextUnit, "key">): string {
   if (u.kind === "prose") {
     return `<p class="prose">${speakerCue(u)}${u.lines.map(plainTrText).join(" ")}${notes}</p>`;
   }
-  const label = u.label ? `<span class="slabel">${esc(u.label)}</span>` : "";
+  const label = u.label && !isRedundantStanzaLabel(u.label, rowCite, labeledStanzaCount)
+    ? `<span class="slabel">${esc(u.label)}</span>`
+    : "";
   return `<div class="${u.stichic ? "stanza stichic" : "stanza"}">${label}${u.lines.map((l) => `<div class="l">${plainTrText(l)}</div>`).join("")}${notes}</div>`;
 }
 
@@ -124,14 +137,16 @@ export function renderRowHtml(
   for (const side of site.sides) {
     if (!activeSideIds.includes(side.id)) continue;
     if (side.role === "source") {
-      const inner = row.sourceUnits.map((u) => renderSourceUnit(u, listed, tokCursor, analyses, vocabStatuses)).join("");
+      const srcLabeled = row.sourceUnits.filter((u) => u.kind === "stanza" && u.label).length;
+      const inner = row.sourceUnits.map((u) => renderSourceUnit(u, listed, row.cite, srcLabeled, tokCursor, analyses, vocabStatuses)).join("");
       cols.push(`<div class="col source" data-side="${esc(side.id)}" lang="${esc(pack.code)}">${inner}</div>`);
     } else {
       const trIdx = trSides.findIndex((s) => s.id === side.id);
       const units = row.translationSides[trIdx] ?? [];
+      const trLabeled = units.filter((u) => u.kind === "stanza" && u.label).length;
       const dirAttr = pack.dir ? ' dir="ltr"' : "";
       const langAttr = side.lang ? ` lang="${esc(side.lang)}"` : "";
-      const inner = units.map(renderTextUnit).join("");
+      const inner = units.map((u) => renderTextUnit(u, row.cite, trLabeled)).join("");
       cols.push(`<div class="col translation" data-side="${esc(side.id)}"${langAttr}${dirAttr}>${inner}</div>`);
     }
   }

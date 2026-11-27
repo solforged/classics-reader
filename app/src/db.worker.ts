@@ -548,15 +548,21 @@ function buildOutline(
       outline.push({ cite: r.cite, ord: r.ord, num: parts[listedDepth]!, text });
     }
   } else {
+    // Only outline verse paragraphs (e.g. Aeneid, Homer), not uniform short stanzas (e.g. Dante's 3-line tercets).
+    let maxLines = 0;
+    const candidates: OutlineEntry[] = [];
     for (const r of rows) {
       if (!r.layout_json) continue;
       const layouts = JSON.parse(r.layout_json) as [number, number, string?, number?][];
       const idx = layouts.findIndex((l) => l[3] != null);
       if (idx < 0) continue;
+      const lineCount = layouts[idx]![1];
+      if (lineCount > maxLines) maxLines = lineCount;
       const firstLine = layouts[idx]![3]!;
       const lineText = (r.src_text.split(UNIT_SEP)[idx] ?? "").split("\n")[0] ?? "";
-      outline.push({ cite: r.cite, ord: r.ord, num: String(firstLine), text: opening(lineText) });
+      candidates.push({ cite: r.cite, ord: r.ord, num: String(firstLine), text: opening(lineText) });
     }
+    if (maxLines > 4) outline.push(...candidates);
   }
   return outline;
 }
