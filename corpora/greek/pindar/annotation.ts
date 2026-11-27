@@ -1,6 +1,6 @@
 // Where the Perseus text or GLAUx's annotation of it needs repair. Every entry is keyed by citation ("P. 2.82") and
 // the build throws on one it does not use, and on a token with no lemma or tag that is not listed here.
-import type { AgdtWord } from "../../packs/grc/build/agdt";
+import type { AgdtWord } from "../../../packs/grc/build/agdt";
 
 /**
  * Slips in Perseus's Greek, by line: [as Perseus has it, as printed]. Where Perseus sets off supplied letters or a

@@ -1,6 +1,6 @@
 // Wiktionary's Ancient Greek inflection tables, from kaikki.org's extract of the English Wiktionary (one JSON object
 // per entry and part of speech, 400 MB). The reader's build does not read the dump: it reads an extract kept in the
-// repository (corpora/homer/data/wiktionary.jsonl), which `extractWiktionary` makes by streaming the dump twice: for
+// repository (corpora/greek/data/wiktionary.jsonl), which `extractWiktionary` makes by streaming the dump twice: for
 // the entries spelt like a lemma of the text, then for the participles their verb tables name, whose declensions are
 // entries of their own.
 //

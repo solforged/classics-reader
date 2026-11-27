@@ -21,6 +21,7 @@ const next = WORKS[index + 1];
 const work = loadWork(def.slug);
 const levels = def.levels;
 const collection = collectionById.get(def.collection)!;
+const notes = collection.notes ?? site.notes;
 const siblings = worksIn(def.collection);
 const crumbs: Crumb[] = [
   ...(COLLECTION_PAGES
@@ -199,9 +200,9 @@ const ids = new Set(work.rows.map((r) => r.id));
         {site.sides.map((side) => <><dt>{side.label}</dt><dd>{def.sources[side.id]}</dd></>)}
       </dl>
       {
-        site.notes && work.intro && work.intro.length > 0 && (
+        notes && work.intro && work.intro.length > 0 && (
           <details class="intro">
-            <summary>{site.notes.introLabel}</summary>
+            <summary>{notes.introLabel}</summary>
             {work.intro.map((p) => <p set:html={p} />)}
           </details>
         )
@@ -268,7 +269,7 @@ const ids = new Set(work.rows.map((r) => r.id));
     WORKS.map((w) => ({ slug: w.slug, abbr: w.abbr, levels: w.levels })),
   ).replace(/</g, "\\u003c")} />
   <script type="application/json" id="site" set:html={JSON.stringify({
-    sourceNotes: site.sourceNotes, noteCredit: site.notes?.credit ?? "",
+    sourceNotes: site.sourceNotes, noteCredit: notes?.credit ?? "",
   }).replace(/</g, "\\u003c")} />
 </Base>
 

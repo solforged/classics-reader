@@ -3,8 +3,8 @@
 // capitals and the final sigma are ignored (AGDT's forms are mistyped in places: ἄλγἐ for ἄλγεʼ, ἄῤ for ἄρʼ), with
 // one difference of tokenization: AGDT splits οὐδέ, μηδέ and οὔτε into two tokens (οὐ + δέ) where the text prints
 // one word. A printed word thus takes one, two or three consecutive tokens whose spellings, joined, are its own.
-import type { AgdtWord } from "../../packs/grc/build/agdt";
-import { searchKey } from "../../packs/grc/spelling";
+import type { AgdtWord } from "../../../packs/grc/build/agdt";
+import { searchKey } from "../../../packs/grc/spelling";
 import type { GreekLine } from "./lib/perseus";
 
 export interface AlignedWord {

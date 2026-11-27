@@ -1,20 +1,12 @@
-// Pinned sources for the Homer Reader. Each file is checked against its SHA-256 after download.
-//
-// AGDT: the Ancient Greek Dependency Treebank 2.1 (Perseus Digital Library, Tufts University; Celano's 2015 release of
-// the 2010–2011 annotation), Iliad and Odyssey, CC BY-SA 3.0 US (the repository's README at this commit). Only
-// book 1 of each is used; the files hold the whole poems.
-//
-// Perseus canonical-greekLit: the Greek text (perseus-grc2: for the Iliad Monro and Allen's Oxford text, the edition
-// AGDT annotated; for the Odyssey the Greek of A. T. Murray's Loeb) and A. T. Murray's English prose (perseus-eng3, Loeb
-// 1924 and 1919, public domain); Perseus's encoding is CC BY-SA 4.0.
+// Pinned sources the Ancient Greek reader's collections share: the dictionaries, and the Wiktionary extract that gives
+// the inflection tables. Each file is checked against its SHA-256 after download; each collection pins its own texts
+// and annotation (corpora/greek/<collection>/sources.ts).
 //
 // Dictionaries: Autenrieth's Homeric Dictionary (Harper, 1891; Perseus text 1999.04.0073, which Perseus serves only
 // from its "hopper" and has no GitHub copy of); the Middle Liddell (canonical-pdlrefwk, CC BY-SA 4.0) and the LSJ
 // (PerseusDL/lexica, CC BY-SA 4.0). The hopper gives no stable URL: it answered one request with the file cut off at
 // entry n2018, so the fetch retries until the SHA-256 matches, and the build counts the entries. Perseus may change
 // the file; the hash then fails and the build stops.
-export const AGDT_COMMIT = "bf4334f0af5e13d16b04c1cccd6237e683ac6f5f";
-export const PERSEUS_COMMIT = "a6eb0cc3e6f6e382934a2c8b33577d2fb4371e00";
 export const REFWK_COMMIT = "02768b0c37d6102be4899fc0eb57f9d348195243";
 export const LEXICA_COMMIT = "1c34cdf756c63cf37db61bd366d733431dbd7aa0";
 export const AUTENRIETH_URL = "https://www.perseus.tufts.edu/hopper/dltext?doc=Perseus%3Atext%3A1999.04.0073";
@@ -53,24 +45,16 @@ const LSJ_FILES: readonly string[] = [
 export const lsjFile = (n: number): string => `lsj/${n}.xml`;
 export const LSJ_PARTS = LSJ_FILES.length;
 
-const AGDT = `https://raw.githubusercontent.com/PerseusDL/treebank_data/${AGDT_COMMIT}/v2.1/Greek/texts`;
-const PERSEUS = `https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/${PERSEUS_COMMIT}/data/tlg0012`;
-
 // Wiktionary's Ancient Greek entries (CC BY-SA 4.0), as extracted by kaikki.org, give the inflection tables. kaikki
 // republishes the 400 MB dump weekly, so the build reads an extract kept in the repository (data/wiktionary.jsonl,
-// pinned here); `bun corpora/homer/fetch.ts --kaikki` streams the current dump and rewrites it.
+// pinned here); `bun corpora/greek/fetch.ts --kaikki` streams the current dump and rewrites it for the lemmas of every
+// collection.
 export const KAIKKI_URL = "https://kaikki.org/dictionary/Ancient%20Greek/kaikki.org-dictionary-AncientGreek.jsonl";
 /** SHA-256 of data/wiktionary.jsonl. */
-export const WIKTIONARY_SHA = "4dba03ce8237f5c7cd949cdd9e6bc7493cc880ce1456dd81150bd26812fb6f8d";
+export const WIKTIONARY_SHA = "0b81d0eef9693fb3d5088f689d75e7ac1ef0fa1237004498162241bc6aba4e3a";
 
 /** Cache path → [URL, SHA-256]. */
 export const SOURCES: Readonly<Record<string, readonly [string, string]>> = {
-  "agdt-iliad.xml": [`${AGDT}/tlg0012.tlg001.perseus-grc1.tb.xml`, "1a7cacbc9460a7acce4a6c7004007619dd8acf1f6e210b3d9f8a3d3e2518c8d9"],
-  "agdt-odyssey.xml": [`${AGDT}/tlg0012.tlg002.perseus-grc1.tb.xml`, "e936cc7d0bb3fe61cd0ca83b047e745b495668d12fefe7d4e434d3818febd31d"],
-  "iliad-greek.xml": [`${PERSEUS}/tlg001/tlg0012.tlg001.perseus-grc2.xml`, "ae8b617018c6e5af14cbab9ce6082438c0f103eafd0a4c67bdae4588cca5eaa4"],
-  "odyssey-greek.xml": [`${PERSEUS}/tlg002/tlg0012.tlg002.perseus-grc2.xml`, "7d7ffafb6c51f8c230c0af3d6c0a6e5c7613cc0a016cc5681fb6e34972b86088"],
-  "iliad-murray.xml": [`${PERSEUS}/tlg001/tlg0012.tlg001.perseus-eng3.xml`, "a7f3aa8c2e34efbd631e2c80a8c6705daa214262e07ccc9dd09ed66b59e8f0ee"],
-  "odyssey-murray.xml": [`${PERSEUS}/tlg002/tlg0012.tlg002.perseus-eng3.xml`, "199ed8cda2d5928253639afbed564d6beceee2ed4bd25036a2c1730b4738393b"],
   "autenrieth.xml": [AUTENRIETH_URL, "21489fcb89bd49b8dbc76837cb2b0d2207b804ff7ce5939b87e951b4dc5d29ca"],
   "middle-liddell.xml": [
     `https://raw.githubusercontent.com/PerseusDL/canonical-pdlrefwk/${REFWK_COMMIT}/data/viaf66541464/001/viaf66541464.001.perseus-eng1.xml`,

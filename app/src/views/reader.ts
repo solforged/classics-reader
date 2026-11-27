@@ -111,8 +111,9 @@ export async function renderWorkView(
     return src ? `<dt>${esc(s.label)}</dt><dd>${esc(src)}</dd>` : "";
   }).join("");
 
-  const introHtml = meta.site.notes && meta.work.intro?.length
-    ? `<details class="work-intro"><summary>${esc(meta.site.notes.introLabel)}</summary>${meta.work.intro.map((p) => `<p>${p}</p>`).join("")}</details>`
+  const notes = collection?.notes ?? meta.site.notes;
+  const introHtml = notes && meta.work.intro?.length
+    ? `<details class="work-intro"><summary>${esc(notes.introLabel)}</summary>${meta.work.intro.map((p) => `<p>${p}</p>`).join("")}</details>`
     : "";
 
   const crumbs = meta.works.length > 1

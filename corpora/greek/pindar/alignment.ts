@@ -4,8 +4,8 @@
 // second part) and a crasis as its first word, written with a closing hyphen and no letters of its own, + the whole
 // (τωὔτʼ as τω- + τωὔτʼ). A printed word thus takes one, two or three consecutive tokens whose spellings, joined, are
 // its own.
-import type { GlauxWord } from "../../packs/grc/build/glaux";
-import { searchKey } from "../../packs/grc/spelling";
+import type { GlauxWord } from "../../../packs/grc/build/glaux";
+import { searchKey } from "../../../packs/grc/spelling";
 
 export interface AlignedWord {
   /** The word as printed. */

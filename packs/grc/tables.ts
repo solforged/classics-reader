@@ -13,7 +13,7 @@ const NUMBERS = [["s", "singular"], ["d", "dual"], ["p", "plural"]] as const;
 const PERSONS = [["1sg", "1st sg"], ["2sg", "2nd sg"], ["3sg", "3rd sg"], ["2du", "2nd du"], ["3du", "3rd du"],
   ["1pl", "1st pl"], ["2pl", "2nd pl"], ["3pl", "3rd pl"]] as const;
 const MOODS = [["ind", "indicative"], ["sub", "subjunctive"], ["opt", "optative"], ["imp", "imperative"]] as const;
-// The Greek pack serves the Homer and the Pindar Readers, so the tables name neither.
+// The Greek pack serves every Greek collection, so the tables name no author.
 const TEXT = "these texts";
 const esc = (value: string): string => value.replace(/&/g, "&amp;").replace(/</g, "&lt;")
   .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
