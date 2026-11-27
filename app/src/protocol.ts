@@ -155,6 +155,10 @@ export interface SavedCardRecord {
   tokIdx: number;
   morphUd: string | null;
   userNote: string | null;
+  dueAt: number | null;
+  stability: number | null;
+  difficulty: number | null;
+  reviewedAt: number | null;
   createdAt: number;
 }
 
@@ -263,6 +267,7 @@ export interface StudyPassageHit {
 export interface DueReviewItem {
   card: SavedCardRecord;
   vocab: VocabStateRecord;
+  lemmaId: number | null;
   workTitle: string;
   workAbbr: string;
   excerpt: TokenExcerpt;
@@ -272,6 +277,12 @@ export interface DueReviewItem {
   langName: string;
   langDir?: "rtl";
   packId: string;
+}
+
+export interface ReviewQueueResult {
+  items: DueReviewItem[];
+  totalSaved: number;
+  dueCount: number;
 }
 
 export interface WorkCoverageStats {
@@ -393,10 +404,10 @@ export interface WorkerMethods {
     tokIdx: number;
     morphUd: string | null;
     userNote?: string | null;
-  }) => SavedCardRecord;
-  deleteCard: (args: { cardId: number }) => void;
-  getDueReviews: (args: { lang?: string; limit?: number }) => DueReviewItem[];
-  submitReview: (args: { lang: string; lemma: string; homograph: string; rating: ReviewRating }) => ReviewUpdate;
+  }) => { card: SavedCardRecord; dueReviewCount: number };
+  deleteCard: (args: { cardId: number }) => { dueReviewCount: number };
+  getDueReviews: (args: { lang?: string; limit?: number; includeAll?: boolean }) => ReviewQueueResult;
+  submitReview: (args: { cardId: number; rating: ReviewRating }) => ReviewUpdate & { dueReviewCount: number };
   getStudyPassages: (args: { readerId: string; packId: string; workSlug?: string; limit?: number }) => StudyPassageHit[];
   getWorkCoverage: (args: { readerId: string; workSlug?: string }) => WorkCoverageStats[];
   getMorphDrills: (args: {

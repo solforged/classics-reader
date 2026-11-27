@@ -22,6 +22,7 @@ import {
   encodeRowSource,
   encodeRowTranslations,
   encodeTokenStream,
+  ensureUserDbSchema,
   extractTokenExcerpt,
   pushVarint,
   readVarint,
@@ -565,5 +566,62 @@ describe("buildCorpusPack, buildLangPack, and ATTACH queries", () => {
     await expect(
       buildCorpusPack({ site, pack: ita, works: [work], lexicon: badLexicon, outPath: join(dir, "bad.db") }),
     ).rejects.toThrow(/counted 1 postings, expected 99/);
+  });
+
+  test("ensureUserDbSchema idempotently migrates legacy cards tables and backfills FSRS schedules", () => {
+    const db = new Database(":memory:");
+    // Simulate a legacy user.db created before cards gained per-card due_at / stability / difficulty / reviewed_at.
+    db.exec(`
+      CREATE TABLE vocab (
+        lang TEXT NOT NULL,
+        lemma TEXT NOT NULL,
+        homograph TEXT NOT NULL DEFAULT '',
+        status INTEGER NOT NULL DEFAULT 0,
+        lookups INTEGER NOT NULL DEFAULT 0,
+        due_at INTEGER,
+        stability REAL,
+        difficulty REAL,
+        updated_at INTEGER NOT NULL,
+        PRIMARY KEY (lang, lemma, homograph)
+      ) WITHOUT ROWID;
+      CREATE TABLE cards (
+        id INTEGER PRIMARY KEY,
+        lang TEXT NOT NULL,
+        lemma TEXT NOT NULL,
+        homograph TEXT NOT NULL DEFAULT '',
+        corpus_id TEXT NOT NULL,
+        work_slug TEXT NOT NULL,
+        cite TEXT NOT NULL,
+        tok_idx INTEGER NOT NULL,
+        morph_ud TEXT,
+        user_note TEXT,
+        created_at INTEGER NOT NULL
+      );
+    `);
+    db.run("INSERT INTO vocab VALUES ('it', 'arrecare', '', 1, 2, 20000, 3.0, 5.0, 15000)");
+    db.run("INSERT INTO vocab VALUES ('it', 'vedere', '', 3, 1, NULL, NULL, NULL, 16000)");
+    db.run("INSERT INTO cards VALUES (1, 'it', 'arrecare', '', 'machiavelli', 'discorsi-1', '1.0.1', 3, 'VERB', NULL, 10000)");
+    db.run("INSERT INTO cards VALUES (2, 'it', 'vedere', '', 'machiavelli', 'discorsi-1', '1.0.2', 7, 'VERB VerbForm=Conv', NULL, 12000)");
+
+    const adapter = {
+      exec: (sql: string) => db.exec(sql),
+      tableColumns: (table: string) => db.query<{ name: string }, []>(`PRAGMA table_info(${table})`).all().map((r) => r.name),
+    };
+    ensureUserDbSchema(adapter);
+
+    const rows = db.query<{ id: number; due_at: number | null; stability: number | null; difficulty: number | null; reviewed_at: number | null }, []>(
+      "SELECT id, due_at, stability, difficulty, reviewed_at FROM cards ORDER BY id",
+    ).all();
+    expect(rows).toEqual([
+      { id: 1, due_at: 20000, stability: 3, difficulty: 5, reviewed_at: 15000 },
+      { id: 2, due_at: 12000, stability: null, difficulty: null, reviewed_at: null },
+    ]);
+
+    // Subsequent per-card updates must not be clobbered by re-running ensureUserDbSchema on next boot.
+    db.run("UPDATE cards SET due_at = 99999, stability = 7, difficulty = 3.5, reviewed_at = 50000 WHERE id = 2");
+    ensureUserDbSchema(adapter);
+    const after = db.query<{ due_at: number; stability: number }, []>("SELECT due_at, stability FROM cards WHERE id = 2").get()!;
+    expect(after).toEqual({ due_at: 99999, stability: 7 });
+    db.close();
   });
 });

@@ -306,12 +306,15 @@ export function renderWordPanelBody(input: WordPanelRenderInput): string {
       ? `<details class="candidate-dictionary"><summary>Dictionary</summary><div class="dict">${dictHtml}</div></details>`
       : `<div class="dict">${dictHtml}</div>`;
 
-    const hasCardHere = cards.some((c) => c.lemma === first.lemma && c.homograph === first.homograph && c.corpusId === readerId && c.workSlug === workSlug && c.cite === cite && c.tokIdx === tokIdx);
+    const savedHere = cards.find((c) => c.lemma === first.lemma && c.homograph === first.homograph && c.corpusId === readerId && c.workSlug === workSlug && c.cite === cite && c.tokIdx === tokIdx);
     const totalCards = cards.filter((c) => c.lemma === first.lemma && c.homograph === first.homograph).length;
-    const cardBtn = `<button type="button" class="card-save-btn${hasCardHere ? " is-saved" : ""}" data-save-card="${i}" `
+    const otherCards = savedHere ? Math.max(0, totalCards - 1) : totalCards;
+    const cardBtn = `<button type="button" class="card-save-btn${savedHere ? " is-saved" : ""}" data-save-card="${i}" `
+      + `${savedHere ? `data-card-id="${savedHere.id}" ` : ""}`
+      + `data-other-cards="${otherCards}" data-lemma-id="${first.lemmaId}" `
       + `data-lemma="${esc(first.lemma)}" data-homograph="${esc(first.homograph)}" data-morph="${esc(first.morph)}" `
-      + `data-cite="${esc(cite)}" data-tok="${tokIdx}">`
-      + `${hasCardHere ? "✓ Saved" : "Save passage"}${totalCards > 0 && !hasCardHere ? ` (${totalCards})` : ""}</button>`;
+      + `data-cite="${esc(cite)}" data-tok="${tokIdx}" aria-pressed="${Boolean(savedHere)}">`
+      + `${savedHere ? "✓ Saved" : "Save passage"}${otherCards > 0 && !savedHere ? ` (${otherCards})` : ""}</button>`;
 
     const lemmaHref = `#/${esc(readerId)}/lemma/${first.lemmaId}`;
     const readingTag = hit?.reading ? ` <span class="reading">${esc(hit.reading)}</span>` : "";

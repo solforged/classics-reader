@@ -406,20 +406,39 @@ export async function renderWorkView(
 
     const saveBtn = target.closest<HTMLButtonElement>("[data-save-card]");
     if (saveBtn) {
-      await db.call("saveCard", {
-        lang: pack.code,
-        lemma: saveBtn.dataset.lemma!,
-        homograph: saveBtn.dataset.homograph!,
-        corpusId: readerId,
-        workSlug: slug,
-        cite: saveBtn.dataset.cite!,
-        tokIdx: Number(saveBtn.dataset.tok),
-        morphUd: saveBtn.dataset.morph || null,
-      });
-      saveBtn.classList.add("is-saved");
-      saveBtn.textContent = "✓ Saved";
-      appState.bootInfo.dueReviewCount++;
-      toast("Passage saved to review");
+      const existingId = Number(saveBtn.dataset.cardId);
+      const otherCards = Number(saveBtn.dataset.otherCards ?? 0);
+      if (existingId) {
+        const res = await db.call("deleteCard", { cardId: existingId });
+        delete saveBtn.dataset.cardId;
+        saveBtn.classList.remove("is-saved");
+        saveBtn.setAttribute("aria-pressed", "false");
+        saveBtn.textContent = otherCards > 0 ? `Save passage (${otherCards})` : "Save passage";
+        appState.bootInfo.dueReviewCount = res.dueReviewCount;
+        toast("Removed from review");
+      } else {
+        const res = await db.call("saveCard", {
+          lang: pack.code,
+          lemma: saveBtn.dataset.lemma!,
+          homograph: saveBtn.dataset.homograph!,
+          corpusId: readerId,
+          workSlug: slug,
+          cite: saveBtn.dataset.cite!,
+          tokIdx: Number(saveBtn.dataset.tok),
+          morphUd: saveBtn.dataset.morph || null,
+        });
+        saveBtn.dataset.cardId = String(res.card.id);
+        saveBtn.classList.add("is-saved");
+        saveBtn.setAttribute("aria-pressed", "true");
+        saveBtn.textContent = "✓ Saved";
+        appState.bootInfo.dueReviewCount = res.dueReviewCount;
+        const lemmaId = Number(saveBtn.dataset.lemmaId);
+        if (!Number.isNaN(lemmaId) && (vocabStatuses[lemmaId] ?? VOCAB_NEW) === VOCAB_NEW) {
+          vocabStatuses[lemmaId] = VOCAB_LEARNING;
+          refreshTokenMarks([lemmaId]);
+        }
+        toast("Passage saved to review");
+      }
     }
   });
 
