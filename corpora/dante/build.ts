@@ -30,7 +30,11 @@ const sentences = parseCommedia(await read(DERIVED.treebank));
 const italian = parseItalian(await read("gutenberg-italian.txt"));
 const longfellow = parseLongfellow(await read("longfellow.txt"));
 const wiktionary = new Wiktionary(await read(DERIVED.wiktionary));
-const toynbee = parseToynbee(await read("toynbee.txt"));
+const toynbee = parseToynbee(await read("toynbee.txt"), {
+  inferno: italian.inferno.map((c) => c.lines),
+  purgatorio: italian.purgatorio.map((c) => c.lines),
+  paradiso: italian.paradiso.map((c) => c.lines),
+});
 
 // Longfellow's contents, as site.ts gives them.
 for (const cantica of CANTICHE) {

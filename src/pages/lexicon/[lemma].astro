@@ -42,7 +42,12 @@ const form = (line: string) => line.match(/⟦(.*?)⟧/)?.[1] ?? "";
     </p>
 
     <section class="dict" set:html={dictionaryHtml(dict, {
-      lemma: stat.lemma, morph: stat.morph, parts, fullTitles: true, properNoun: parseMorph(stat.morph).upos === "PROPN",
+      lemma: stat.lemma,
+      morph: stat.morph,
+      parts,
+      fullTitles: true,
+      properNoun: parseMorph(stat.morph).upos === "PROPN",
+      citeHref: (w, c) => `${base}${w}/#${c}`,
     })} />
 
     {
@@ -122,6 +127,14 @@ const form = (line: string) => line.match(/⟦(.*?)⟧/)?.[1] ?? "";
   .lemma-page .dict .dict-article {
     margin: 0.6rem 0 1rem;
     overflow-wrap: anywhere;
+  }
+  .lemma-page .dict .cite-ref {
+    color: var(--accent);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .lemma-page .dict .cite-ref:hover {
+    text-decoration: underline;
   }
   .lemma-page .dict .entry-headword {
     font-size: 1.1rem;

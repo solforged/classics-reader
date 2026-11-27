@@ -107,6 +107,15 @@ export const FIXES: readonly (readonly [string, string])[] = [
   ["• Torso, Tours,", "Torso, Tours,"],
   ["Alpe-^,Alps,", "Alpe 1, Alps,"],
   ["Jacomo da sant* Andrea,", "Jacomo da sant' Andrea,"],
+  ["Aenels, Aeneid of Virgil,", "Aeneis, Aeneid of Virgil,"],
+  ["Benedetto, San^, mountain in", "Benedetto, San 2, mountain in"],
+  ["C6cina, river of Tuscany,", "Cecina, river of Tuscany,"],
+  ["£ma, small stream in Tuscany,", "Ema, small stream in Tuscany,"],
+  ["Fantolini, Ugolino de*, gentle-", "Fantolini, Ugolino de', gentle-"],
+  ["GraJEiiacane> one of the ten de-", "Graffiacane, one of the ten de-"],
+  ["larba, larbas, son of Jupiter", "Iarba, Iarbas, son of Jupiter"],
+  ["lole, daughter of Eurytus, King", "Iole, daughter of Eurytus, King"],
+  ["Regina^'Puxg, vii.", "Regina, Purg. vii."],
 ];
 
 /** Lines that look like a running head and are the text of a table (the angelic hierarchies, under Gerarchia). */
@@ -727,7 +736,7 @@ export function readToynbee(ocr: string, poem: Commedia): { entries: ToynbeeEntr
     // the same headword twice in a row without a number is the name opening a paragraph, not a second entry
     accepted = accepted.filter((c, k) => {
       const prev = accepted[k - 1];
-      if (c.stub || c.mark !== "" || !prev) return true;
+      if (c.stub || !prev || prev.stub || c.mark !== "") return true;
       const a = letters(prev.head);
       const b = letters(c.head);
       return a !== b && !(c.weight === 1 && a.startsWith(b));
@@ -833,10 +842,10 @@ export function readToynbee(ocr: string, poem: Commedia): { entries: ToynbeeEntr
       .map((p) => joinLines(p, inside))
       .filter((t) => t.trim() !== "")
       .map((t) => {
-        let text = joinDigits(t);
+        let text = repairBrackets(joinDigits(t));
         if (raw.stub && (text.match(/\[/gu)?.length ?? 0) > (text.match(/\]/gu)?.length ?? 0)) text += "]";
         text = readVerses(readCitations(text, ctx), ctx);
-        return dropSuperscripts(repairBrackets(text)).replace(/\s+/gu, " ").trim();
+        return dropSuperscripts(text).replace(/\s+/gu, " ").trim();
       });
     const entry: ToynbeeEntry = {
       head: raw.head,
