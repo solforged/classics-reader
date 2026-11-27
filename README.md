@@ -326,17 +326,34 @@ bun run build:site     # every reader's data and site, and the library → dist/
 bun run build:site -- --no-data   # the same without the data builds
 bun run preview:site   # serve dist/site/ (library at /, readers at /<id>/)
 bun run deploy:pages -- --no-data   # build for GitHub Pages and publish it
+
+bun run pack           # SQLite packs (.db, .db.zst, catalog.json) from generated/ → dist/packs/
+bun run pack aeneid homer         # pack specific readers (add --no-fts to omit FTS5)
+bun run app:dev        # offline-first web shell dev server (serves dist/packs/ at /packs/)
+bun run app:build      # build offline-first web shell → dist/app/
+bun run app:preview    # preview dist/app/ with dist/packs/
+bun run deploy:vercel  # pack built readers, build app, stage dist/vercel/, deploy to Vercel
 ```
 
 `READER` picks the reader for every step and defaults to `edda`; `bun run all` runs the steps for
 the reader `READER` names. `build:site` needs every reader's sources fetched first.
-`bun test` runs the unit tests (`src/lib/cite.test.ts`: citation formatting and parsing).
+`bun test` runs the unit tests (citation formatting/parsing, SQLite pack codecs/builder, web shell
+learning/drill helpers, and Machiavelli alignment checks).
 
-The site is published at <https://solforged.github.io/classics-reader/>. `deploy:pages` builds it
+The static site is published at <https://solforged.github.io/classics-reader/>. `deploy:pages` builds it
 under that path (`SITE_BASE=/classics-reader/`; set `SITE` and `SITE_BASE=/` for a custom domain),
 uploads `dist/site/` as `site.tar.gz` to the repository's `site` release, and starts
 `.github/workflows/pages.yml`, which deploys the archive unchanged. The sources are too large to
 fetch in CI, so the build runs locally. Run it from a clean, committed `main`.
+
+The offline-first web shell is published at <https://classics-reader.solforged.io/>. `bun run pack`
+converts built readers in `generated/<id>/` into zstd-compressed SQLite corpus packs
+(`corpus-<id>.db.zst`), shared per-language dictionary/paradigm packs (`lang-<pack>.db.zst`), and
+`catalog.json`. The PWA shell (`app/`) downloads packs on demand into browser OPFS via SQLite WASM
+(`@sqlite.org/sqlite-wasm` `opfs-sahpool`) alongside a local `user.db` for reading progress,
+bookmarks, vocabulary states, and spaced-repetition cards. `deploy:vercel` stages `dist/app/` and
+the `.db.zst` packs into `dist/vercel/` (accepting `--no-pack`, `--no-build`, `--preview`,
+`--stage-only`, or `VITE_PACKS_URL=https://...` to host packs externally).
 
 ## Commit style
 
@@ -350,9 +367,10 @@ line and wrapped at 72 columns.
 ```text
 src/                 shared pages, word panel, search, lexicon, script toggle
 library/             the combined site's library page (astro.library.mjs)
+app/                 offline-first PWA web shell (Vite, SQLite WASM worker, OPFS)
 packs/<lang>/        a language: runtime pack (index.ts) and build helpers (build/)
 corpora/<id>/        a reader site: site.ts, Sources.astro, fetch.ts, build.ts, alignment data
-scripts/core/        what every build shares: outputs, data types, analysis table, HTML helpers
+scripts/core/        what every build shares: outputs, data types, analysis table, HTML helpers, SQLite packs
 ```
 
 - `src/sites/registry.ts` lists the readers and each one's pack. `READER` picks one;
@@ -392,13 +410,20 @@ scripts/core/        what every build shares: outputs, data types, analysis tabl
   a dictionary's title (Arabic: Lane's articles shown are the word's root's).
 - `src/lib/morph.ts`: the analysis format. Word analyses carry Universal Dependencies morphology,
   e.g. `NOUN Case=Acc|Definite=Ind|Gender=Masc|Number=Sing`.
-- `src/lib/entry.ts`: renders dictionary articles for the word panel and the lemma pages. A section
-  that lists `classes` (word classes from the build) opens only for readings of those classes.
-  `src/lib/paradigm.ts` is the inflection table record; packs with tables draw them
-  (`packs/non/tables.ts`).
-- `scripts/core/outputs.ts`: what every reader's build writes under `generated/<reader>/`: works,
-  lexicon and concordance, search index, dictionary and table shards. `scripts/core/analyses.ts`
-  deduplicates a work's analyses and tags candidates from whatever lookup the build supplies.
+- `src/lib/entry.ts` and `src/lib/entry-html.ts`: render dictionary articles (`entry-html.ts` is
+  framework-free and shared with `app/`). A section listing `classes` opens only for those classes.
+  `src/lib/paradigm.ts` defines inflection tables (`packs/non/tables.ts` draws them).
+- `src/lib/pack-codec.ts`: browser-safe binary codecs (varint token streams, postings, compressed
+  dictionary/paradigm blocks, row layouts) and the `user.db` schema shared by `scripts/core/pack.ts`
+  and `app/`.
+- `app/` and `vite.app.config.ts`: the offline-first PWA shell. `app/src/db.worker.ts` runs SQLite
+  WASM on OPFS (`opfs-sahpool`), streams `.db.zst` packs, and exposes RPC queries (`protocol.ts`,
+  `study.ts`) for reading, lookup, lexicon, FTS5 search, i+1 passages, review, coverage, and drills.
+  `app/src/packs.ts` lazy-loads language packs.
+- `scripts/core/outputs.ts`: what every reader's build writes under `generated/<reader>/`.
+  `scripts/core/analyses.ts` deduplicates analyses and tags candidates. `scripts/core/pack.ts`
+  (`scripts/pack.ts`) builds `dist/packs/`, and `scripts/deploy-vercel.ts` deploys `dist/app/` and
+  `dist/packs/` to Vercel.
 - `packs/non/`: Old Norse. The build helpers hold the form index for unannotated words
   (`forms.ts`), dictionary loading (`lexicon.ts`), Wiktionary tables (`paradigms.ts`), tables
   generated from Zoëga's grammar notes and from proper names (`inflect/`, validated against
