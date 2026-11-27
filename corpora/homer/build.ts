@@ -3,19 +3,16 @@
 // word (alignment.ts). Rows are the Loeb pages of Murray's English (Perseus's "cards"), which name the Greek line
 // they open at and begin at sentence starts; within a row the Greek runs in Allen's paragraphs.
 import { join } from "node:path";
-import type { Article, DictHit } from "../../src/lib/dict";
 import { pack as greek } from "../../packs/grc";
 import { agdtMorph, readAgdt, type AgdtWord } from "../../packs/grc/build/agdt";
-import { HeadwordIndex, type Found } from "../../packs/grc/build/headwords";
+import { lookUpLemmas } from "../../packs/grc/build/lookup";
 import { ParadigmBuilder } from "../../packs/grc/build/paradigms";
 import { parseExtract } from "../../packs/grc/build/wiktionary";
 import type { GreekParadigm } from "../../packs/grc/paradigm";
-import { abridge, headwordForm, parseAutenrieth, parseLiddell, parseLsj, type LexiconEntry } from "../../packs/grc/build/lexica";
-import { looseKey, unaccent } from "../../packs/grc/spelling";
 import { AnalysisTable } from "../../scripts/core/analyses";
 import { Concordance, Outputs, statsLine } from "../../scripts/core/outputs";
 import type { Analysis, Piece, Row, SourceUnit, TextUnit, Work } from "../../scripts/core/types";
-import { alignLines, segments, wordsOf, type AlignedWord } from "./alignment";
+import { alignLines, segments, type AlignedWord } from "./alignment";
 import { LEMMA_FIXES, NO_ENTRY, TAG_PATCHES, untagged } from "./annotation";
 import { CACHE, WIKTIONARY } from "./fetch";
 import { parseEnglish, parseGreek, type EnglishCard } from "./lib/perseus";
@@ -23,9 +20,6 @@ import { site } from "./site";
 import { lsjFile, LSJ_PARTS } from "./sources";
 
 const BOOK = 1;
-const LSJ_ENTRIES = 116_497;
-/** Longest LSJ article kept, in characters of senses (the LSJ's entry for ἐπί alone is 100 KB). */
-const LSJ_LIMIT = 14_000;
 /** Share of tokens whose lemma must have a dictionary entry. */
 const MIN_COVERAGE = 0.995;
 
@@ -119,86 +113,10 @@ if (unusedFixes.length) throw new Error(`LEMMA_FIXES not found in the annotation
 // ---------------------------------------------------------------------------------------------------------------
 // 2. Dictionaries: the entries of every lemma the books use.
 
-const lemmas = [...lemmaTokens.keys()];
-const wantedKeys = new Set(lemmas.map(looseKey));
-const wanted = (key: string) => wantedKeys.has(unaccent(key));
-const lsj: LexiconEntry[] = [];
-let lsjTotal = 0;
-for (let part = 1; part <= LSJ_PARTS; part++) {
-  const { entries, total } = parseLsj(await read(lsjFile(part)), wanted);
-  lsj.push(...entries);
-  lsjTotal += total;
-}
-if (lsjTotal !== LSJ_ENTRIES) throw new Error(`The LSJ has ${lsjTotal} entries, expected ${LSJ_ENTRIES}`);
-const dictionaries = [
-  { id: "autenrieth", index: new HeadwordIndex(parseAutenrieth(await read("autenrieth.xml"), wanted)) },
-  { id: "middle-liddell", index: new HeadwordIndex(parseLiddell(await read("middle-liddell.xml"), wanted)) },
-  { id: "lsj", index: new HeadwordIndex(lsj) },
-];
-
-interface Lookup {
-  found: { id: string; found: Found }[];
-  /** The headword the dictionaries list the lemma under, when it differs in accent (τε is listed as τέ). */
-  via?: string;
-}
-const lookups = new Map<string, Lookup>();
-const accentOnly = new Set<string>();
-const noEntry: string[] = [];
-for (const lemma of lemmas) {
-  const found = dictionaries.flatMap(({ id, index }) => {
-    const hit = index.find(lemma);
-    return hit ? [{ id, found: hit }] : [];
-  });
-  const first = found[0];
-  const head = first?.found.how === "accent" ? headwordForm(first.found.entries[0]!.article).normalize("NFC") : undefined;
-  lookups.set(lemma, { found, ...(head && head !== lemma ? { via: head } : {}) });
-  if (found.some(({ found: hit }) => hit.how === "accent")) accentOnly.add(lemma);
-  if (!found.length) noEntry.push(lemma);
-}
-const unexplained = noEntry.filter((lemma) => !(lemma in NO_ENTRY));
-if (unexplained.length) throw new Error(`No dictionary entry for ${unexplained.map((l) => `${l} (${lemmaTokens.get(l)})`).join(", ")}`);
-const stale = Object.keys(NO_ENTRY).filter((lemma) => !noEntry.includes(lemma));
-if (stale.length) throw new Error(`NO_ENTRY lemmas that have an entry (or are not in the text): ${stale.join(", ")}`);
-const unlisted = noEntry.reduce((n, lemma) => n + lemmaTokens.get(lemma)!, 0);
-const coverage = 1 - unlisted / counts.tokens;
-if (coverage < MIN_COVERAGE) throw new Error(`Only ${(100 * coverage).toFixed(2)}% of tokens have a dictionary entry`);
-
-const plain = (html: string): string =>
-  html.replace(/<[^>]+>/gu, "").replace(/&lt;/gu, "<").replace(/&gt;/gu, ">").replace(/&amp;/gu, "&").replace(/\s+/gu, " ").trim();
-/** A gloss that only sends the reader elsewhere ("see μάλα", "= ἕλωρ, Il. 1.4"): what it says and the word it names. */
-const REFERENCE = /^((?:see|=|v\.|Sup\. of|Comp\. of|poet\. form of)\s+([\p{Script=Greek}\u0345]+))/u;
-
-/**
- * The lexicon's gloss for a lemma: the first italic (the translation) in the first article that has one; else the
- * opening of the first sense, which for a name is its description; a bare cross-reference gives its target's gloss.
- */
-function glossOf(lemma: string, hops = 2): string {
-  const senses = (lookups.get(lemma)?.found ?? []).flatMap(({ found }) => found.entries)
-    .flatMap((entry) => entry.article.sections.flatMap((section) => section.senses ?? []));
-  for (const sense of senses) {
-    const italic = /<i>([^<]+)<\/i>/u.exec(sense.gloss)?.[1];
-    if (italic) return plain(italic).replace(/[,;:.\s—]+$/u, "");
-  }
-  const opening = plain(senses[0]?.gloss ?? "");
-  const [, reference, target] = REFERENCE.exec(opening) ?? [];
-  const followed = target && hops > 0 && lookups.has(target) ? glossOf(target, hops - 1) : "";
-  return followed || (reference ?? opening).replace(/[,;:.\s—]+$/u, "");
-}
-
-// Dictionary records keyed like the shards: the fold of the lemma.
-const records = new Map<string, DictHit>();
-const glosses = new Map<string, string>();
-for (const [lemma, { found, via }] of lookups) {
-  if (!found.length) continue;
-  const key = greek.fold(lemma);
-  if (records.has(key)) throw new Error(`The lemmas ${lemma} and another have the same key ${key}`);
-  const entries: Record<string, Article[]> = {};
-  for (const { id, found: hit } of found) {
-    entries[id] = hit.entries.map((entry) => id === "lsj" ? abridge(entry.article, LSJ_LIMIT, "the whole entry is in the LSJ at Perseus") : entry.article);
-  }
-  records.set(key, { entries, ...(via ? { via } : {}) });
-  glosses.set(lemma, glossOf(lemma));
-}
+const { records, glosses, summary: lookupSummary } = await lookUpLemmas({
+  lemmaTokens, read, noEntry: NO_ENTRY, minCoverage: MIN_COVERAGE,
+  files: { autenrieth: "autenrieth.xml", liddell: "middle-liddell.xml", lsj: lsjFile, lsjParts: LSJ_PARTS },
+});
 
 // ---------------------------------------------------------------------------------------------------------------
 // 3. Analyses, pieces and rows.
@@ -279,8 +197,5 @@ await concordance.write(outputs, (lemma) => glosses.get(lemma) ?? "");
 for (const line of summaries) console.log(line);
 console.log(`inflection tables: ${tableCount("wiktionary")} from Wiktionary, ${tableCount("edition")} of attested forms only`);
 console.log(`tokens: ${counts.tokens} in ${counts.words} printed words (${counts.divided} divided by AGDT: one analysis per part), ${counts.patched} patched`);
-console.log(`labelled morphologies: ${labelled.size}; lemmas: ${lemmas.length}; with a dictionary entry: ${lemmas.length - noEntry.length} ` +
-  `(${(100 * coverage).toFixed(2)}% of tokens), ${accentOnly.size} of them found by ignoring an accent; without: ${noEntry.join(" ") || "none"}; ` +
-  `concordance lemmas: ${concordance.size}`);
-const per = Object.fromEntries(dictionaries.map(({ id }) => [id, [...lookups.values()].filter((l) => l.found.some((f) => f.id === id)).length]));
-console.log(`lemmas with an entry in: ${Object.entries(per).map(([id, n]) => `${id} ${n}`).join(", ")}; lexicon glosses: ${[...glosses.values()].filter(Boolean).length} of ${glosses.size}`);
+console.log(`labelled morphologies: ${labelled.size}; concordance lemmas: ${concordance.size}`);
+for (const line of lookupSummary) console.log(line);
