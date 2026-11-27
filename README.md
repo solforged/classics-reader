@@ -163,8 +163,17 @@ UD; a value ISWOC leaves undecided (accusative or dative) is shown as such. Writ
 words (*næs*, *nolde*) open two cards. Lemmas show Bosworth–Toller's headwords with macrons
 (*hālig*); its entries (CC BY 4.0) cover 99.8% of the words that are not names, Wiktionary most of
 the rest, and a hand-written glossary (`corpora/oldenglish/names.ts`) the 98 names. Search ignores
-length marks and case and accepts *th* for þ and ð and *ae* for æ (`thaet` finds *þæt*). There are
-no inflection tables. Credits are in `corpora/oldenglish/Sources.astro`.
+length marks and case and accepts *th* for þ and ð and *ae* for æ (`thaet` finds *þæt*). Credits are
+in `corpora/oldenglish/Sources.astro`.
+
+The word panel and lemma pages show Wiktionary's declension or conjugation, as in the Aeneid Reader,
+from the same pinned kaikki.org file. Spellings the table lacks are shown in italics beside its own
+(*hi* by *hīe*, *synt* by *sind*). A spelling Wiktionary only points from (*eal*) takes its target's
+table (*eall*).
+
+Participles land on the participle's row, as Wiktionary does not decline them. 93.4% of the
+inflected words ISWOC annotates get a Wiktionary table; the rest, mostly names, show their attested
+forms.
 
 ## The Homer Reader
 
