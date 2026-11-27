@@ -49,10 +49,13 @@ export const KAIKKI: readonly [url: string, sha: string] = [
 
 /** What fetch.ts derives, under .cache/sources/machiavelli. */
 export const DERIVED = {
-  /** Wiktionary entries whose headword matches an annotation lemma, and the entries those redirect to. */
-  wiktionary: "wiktionary-it.jsonl",
-  /** The lemma keys wiktionary-it.jsonl was extracted for, one per line: the next fetch keeps it while they cover the annotation. */
-  wiktionaryKeys: "wiktionary-it.keys.txt",
+  /**
+   * Wiktionary entries whose headword matches an annotation lemma, and the entries those redirect to, with their
+   * forms. Renamed when the reduced fields change, so that a fetch does not keep an extract without them.
+   */
+  wiktionary: "wiktionary-it-forms.jsonl",
+  /** The lemma keys wiktionary-it-forms.jsonl was extracted for, one per line: the next fetch keeps it while they cover the annotation. */
+  wiktionaryKeys: "wiktionary-it-forms.keys.txt",
   /** The Arte's Liber Liber text file, decoded to UTF-8. */
   arteText: "liberliber-arte.txt",
 } as const;

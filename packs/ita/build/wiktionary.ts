@@ -1,6 +1,6 @@
-// Wiktionary's Italian entries, as corpora/dante/fetch.ts reduces the kaikki.org dump: one entry per headword and part
-// of speech, with its head line ("sùrgere (first-person singular present sùrgo, …)") and its senses' glosses and
-// tags. Wiktionary records Dante's spellings as archaic or poetic forms of the modern word (surgere, "Alternative
+// Wiktionary's Italian entries, as the readers' fetch steps reduce the kaikki.org dump (reduceEntry): one entry per
+// headword and part of speech, with its head line ("sùrgere (first-person singular present sùrgo, …)"), its senses'
+// glosses and tags, and its forms, which the inflection tables read (build/paradigms.ts). Wiktionary records Dante's spellings as archaic or poetic forms of the modern word (surgere, "Alternative
 // form of sorgere"), and inflected forms as pages of their own (cammino, "first-person singular present indicative of
 // camminare"). A lookup takes the entries spelt like the treebank's lemma, leaves out pages that only name an
 // inflected form, and follows a page that only names another spelling to that spelling's entries.
@@ -16,16 +16,48 @@ export interface WiktSense {
   form_of?: string[];
 }
 
+/** A form of the head line (no source) or of a conjugation or declension table (source "conjugation", "inflection"). */
+export interface WiktForm {
+  form: string;
+  tags?: string[];
+  source?: string;
+}
+
 export interface WiktEntry {
   word: string;
   pos: string;
   /** The head template's expansion. */
   head: string;
   senses: WiktSense[];
+  forms?: WiktForm[];
 }
 
 /** The headwords an entry's senses name as their standard spelling or base word. */
 export const redirects = (entry: WiktEntry): string[] => entry.senses.flatMap((sense) => [...sense.alt_of ?? [], ...sense.form_of ?? []]);
+
+interface RawSense { glosses?: string[]; tags?: string[]; alt_of?: { word: string }[]; form_of?: { word: string }[] }
+export interface RawEntry { word: string; pos: string; head_templates?: { expansion?: string }[]; senses?: RawSense[]; forms?: WiktForm[] }
+
+/** A table's name and template rows, which name no form. */
+const TABLE_META = new Set(["table-tags", "inflection-template"]);
+
+/** The fields this file and build/paradigms.ts read, from an entry of the kaikki.org dump. */
+export function reduceEntry(entry: RawEntry): WiktEntry {
+  const forms = (entry.forms ?? []).filter(({ tags }) => !tags?.some((tag) => TABLE_META.has(tag)))
+    .map(({ form, tags, source }) => ({ form, ...(tags?.length ? { tags } : {}), ...(source ? { source } : {}) }));
+  return {
+    word: entry.word,
+    pos: entry.pos,
+    head: entry.head_templates?.[0]?.expansion ?? "",
+    senses: (entry.senses ?? []).map((sense) => ({
+      ...(sense.glosses?.length ? { glosses: sense.glosses } : {}),
+      ...(sense.tags?.length ? { tags: sense.tags } : {}),
+      ...(sense.alt_of?.length ? { alt_of: sense.alt_of.map((alt) => alt.word) } : {}),
+      ...(sense.form_of?.length ? { form_of: sense.form_of.map((form) => form.word) } : {}),
+    })),
+    ...(forms.length ? { forms } : {}),
+  };
+}
 
 const POS: Record<string, { label: string; classes: string[] }> = {
   noun: { label: "noun", classes: ["NOUN"] },
@@ -117,20 +149,8 @@ export class Wiktionary {
    * headword whose senses all name another spelling also brings that spelling's entries (two steps at most).
    */
   lookup(lemma: string, upos: string): WiktLookup | undefined {
-    const name = upos === "PROPN";
-    let entries = this.spelt(lemma, name, false);
-    if (!entries.length) entries = this.spelt(lemma, name, true);
-    // A verb Wiktionary lists only as pronominal: accorgere under accorgersi, pentire under pentirsi.
-    if (!entries.length && (upos === "VERB" || upos === "AUX") && /[aei]re$/u.test(lemma)) entries = this.spelt(`${lemma.slice(0, -1)}si`, name, false);
-    if (!entries.length) return undefined;
-    const found = [...entries];
-    for (let step = 0; step < 2; step++) {
-      const last = found.slice(-entries.length);
-      const targets = [...new Set(last.filter((entry) => entry.senses.every((sense) => alternative(sense) || !glossOf(sense))).flatMap(redirects))];
-      entries = targets.flatMap((target) => this.spelt(target, name, false)).filter((entry) => !found.includes(entry));
-      if (!entries.length) break;
-      found.push(...entries);
-    }
+    const found = this.entries(lemma, upos);
+    if (!found.length) return undefined;
     const byHead = new Map<string, ArticleSection[]>();
     for (const entry of found) {
       const sections = byHead.get(entry.word) ?? [];
@@ -144,6 +164,23 @@ export class Wiktionary {
     const real = found.find((entry) => entry.senses.some((sense) => !alternative(sense) && !inflection(sense) && glossOf(sense)));
     const gloss = real ? glossOf(real.senses.find((sense) => !alternative(sense) && !inflection(sense) && glossOf(sense))!) : "";
     return { articles, ...(fold(first) !== fold(lemma) ? { via: first } : {}), gloss };
+  }
+
+  /** The entries lookup() takes for a lemma, in its order: the lemma's own, then those its spellings point to. */
+  entries(lemma: string, upos: string): WiktEntry[] {
+    const name = upos === "PROPN";
+    let entries = this.spelt(lemma, name, false);
+    if (!entries.length) entries = this.spelt(lemma, name, true);
+    // A verb Wiktionary lists only as pronominal: accorgere under accorgersi, pentire under pentirsi.
+    if (!entries.length && (upos === "VERB" || upos === "AUX") && /[aei]re$/u.test(lemma)) entries = this.spelt(`${lemma.slice(0, -1)}si`, name, false);
+    const found = [...entries];
+    for (let step = 0; step < 2 && entries.length; step++) {
+      const last = found.slice(-entries.length);
+      const targets = [...new Set(last.filter((entry) => entry.senses.every((sense) => alternative(sense) || !glossOf(sense))).flatMap(redirects))];
+      entries = targets.flatMap((target) => this.spelt(target, name, false)).filter((entry) => !found.includes(entry));
+      found.push(...entries);
+    }
+    return found;
   }
 
   private section(entry: WiktEntry): ArticleSection | undefined {

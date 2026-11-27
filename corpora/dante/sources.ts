@@ -70,6 +70,9 @@ export const KAIKKI: readonly [url: string, sha: string] = [
 export const DERIVED = {
   /** The treebank's three files, sentences in reading order (Inferno, Purgatorio, Paradiso, each by number). */
   treebank: "commedia.conllu",
-  /** Wiktionary entries whose headword matches a treebank lemma, and the entries those redirect to (wiktionary.ts). */
-  wiktionary: "wiktionary-it.jsonl",
+  /**
+   * Wiktionary entries whose headword matches a treebank lemma, and the entries those redirect to (wiktionary.ts),
+   * with their forms. Renamed when the reduced fields change, so that a fetch does not keep an extract without them.
+   */
+  wiktionary: "wiktionary-it-forms.jsonl",
 } as const;

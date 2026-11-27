@@ -7,7 +7,7 @@
 import { exists, mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { looseKey } from "../../packs/ita/spelling";
-import { redirects, type WiktEntry } from "../../packs/ita/build/wiktionary";
+import { type RawEntry, redirects, reduceEntry, type WiktEntry } from "../../packs/ita/build/wiktionary";
 import { ROOT } from "../../scripts/core/outputs";
 import { DISCORSI_CACHE, DISCORSI_SOURCE, DISCORSI_UNITS } from "./discorsi-sources";
 import { ARTE_UNITS, DERIVED, GUTENBERG, KAIKKI, LIBERLIBER, PRINCE_UNITS } from "./sources";
@@ -77,24 +77,6 @@ async function lemmaKeys(): Promise<Set<string>> {
   return keys;
 }
 
-interface RawSense { glosses?: string[]; tags?: string[]; alt_of?: { word: string }[]; form_of?: { word: string }[] }
-interface RawEntry { word: string; pos: string; head_templates?: { expansion?: string }[]; senses?: RawSense[] }
-
-/** The fields packs/ita/build/wiktionary.ts reads: the head line and each sense's glosses, tags and redirect. */
-function reduce(entry: RawEntry): WiktEntry {
-  return {
-    word: entry.word,
-    pos: entry.pos,
-    head: entry.head_templates?.[0]?.expansion ?? "",
-    senses: (entry.senses ?? []).map((sense) => ({
-      ...(sense.glosses?.length ? { glosses: sense.glosses } : {}),
-      ...(sense.tags?.length ? { tags: sense.tags } : {}),
-      ...(sense.alt_of?.length ? { alt_of: sense.alt_of.map((alt) => alt.word) } : {}),
-      ...(sense.form_of?.length ? { form_of: sense.form_of.map((form) => form.word) } : {}),
-    })),
-  };
-}
-
 /**
  * Streams the dump through the hash. Keeps the entries whose headword has one of the `wanted` loose keys, and the
  * entries those name as their standard or base form (two steps), which the build follows. The keys are saved beside
@@ -114,7 +96,7 @@ async function fetchWiktionary(wanted: ReadonlySet<string>): Promise<void> {
     if (!line) return;
     lines++;
     const entry = JSON.parse(line) as RawEntry;
-    const reduced = reduce(entry);
+    const reduced = reduceEntry(entry);
     (all.get(entry.word) ?? all.set(entry.word, []).get(entry.word)!).push(reduced);
     if (wanted.has(looseKey(entry.word))) (kept.get(entry.word) ?? kept.set(entry.word, []).get(entry.word)!).push(reduced);
   };
