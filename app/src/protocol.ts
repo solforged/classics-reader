@@ -26,6 +26,7 @@ export interface BootInfo {
   installed: InstalledPackRecord[];
   dueReviewCount: number;
   latestProgress: ProgressRecord | null;
+  recentProgress: ProgressRecord[];
 }
 
 export interface InstallProgress {
@@ -366,6 +367,7 @@ export interface WorkerMethods {
     limit: number;
   }) => SearchResponse;
   setVocabStatus: (args: { lang: string; lemma: string; homograph: string; status: VocabStatus }) => VocabStateRecord;
+  markRowKnown: (args: { readerId: string; workSlug: string; cite: string }) => { updatedLemmaIds: number[] };
   saveProgress: (args: { corpusId: string; workSlug: string; cite: string; ord: number }) => void;
   toggleBookmark: (args: { corpusId: string; workSlug: string; cite: string; label?: string }) => boolean;
   saveCard: (args: {

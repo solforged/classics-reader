@@ -1,0 +1,457 @@
+// Shared top bar, unified ⌘K command/jump palette, and offline storage modal.
+import type { LanguagePack } from "../../src/lang/types";
+import { resolveCite, type CiteWork } from "../../src/lib/cite";
+import { db } from "./db.client";
+import { activeDisplayScript, setDisplayScript } from "./packs";
+import { esc, formatBytes } from "./render";
+import {
+  appState,
+  go,
+  isReaderInstalled,
+  readerEntryHash,
+  syncInstalled,
+  toast,
+  toggleTheme,
+  type ReadingMode,
+} from "./state";
+
+export interface TopbarOptions {
+  crumbs: { label: string; href?: string }[];
+  readerId?: string;
+  activeNav?: "lexicon" | "search" | "study" | "review";
+  pack?: LanguagePack;
+  /** Reading-view inline controls (only rendered on the reading desk). */
+  reading?: {
+    hasTranslation: boolean;
+    mode: ReadingMode;
+    marksOn: boolean;
+    outlineOpen: boolean;
+    hasOutline: boolean;
+  };
+}
+
+export function renderTopbar(options: TopbarOptions): string {
+  const crumbsHtml = options.crumbs.map((c, i) => {
+    const sep = i > 0 ? '<span class="sep" aria-hidden="true">›</span>' : "";
+    const inner = c.href
+      ? `<a href="${c.href}">${esc(c.label)}</a>`
+      : `<span class="here">${esc(c.label)}</span>`;
+    return `${sep}${inner}`;
+  }).join("");
+
+  const outlineBtn = options.reading?.hasOutline
+    ? `<button class="bar-btn" type="button" id="tb-outline" aria-pressed="${options.reading.outlineOpen}" title="Toggle outline (o)">Contents</button><span class="bar-sep"></span>`
+    : "";
+
+  let readingControls = "";
+  if (options.reading) {
+    const modeBtns = options.reading.hasTranslation
+      ? `<span class="bar-group wide-only" role="group" aria-label="Reading layout">`
+        + (["parallel", "veil", "source"] as const).map((m) => {
+          const label = m === "parallel" ? "Parallel" : m === "veil" ? "Veil" : "Source";
+          return `<button class="bar-btn" type="button" data-read-mode="${m}" aria-pressed="${options.reading!.mode === m}">${label}</button>`;
+        }).join("")
+        + `</span>`
+      : "";
+    const marksBtn = `<button class="bar-btn wide-only" type="button" id="tb-marks" aria-pressed="${options.reading.marksOn}" title="Subtle underlines on unlearned words (m)">Marks</button>`;
+    readingControls = `${modeBtns}${modeBtns ? '<span class="bar-sep wide-only"></span>' : ""}${marksBtn}<span class="bar-sep wide-only"></span>`;
+  }
+
+  const readerNav = options.readerId
+    ? `<span class="bar-group">`
+      + `<a class="bar-link${options.activeNav === "lexicon" ? " is-active" : ""}" href="#/${esc(options.readerId)}/lexicon">Lexicon</a>`
+      + `<a class="bar-link${options.activeNav === "search" ? " is-active" : ""}" href="#/${esc(options.readerId)}/search">Search</a>`
+      + `<a class="bar-link${options.activeNav === "study" ? " is-active" : ""}" href="#/${esc(options.readerId)}/study">Study</a>`
+      + `</span>`
+    : "";
+
+  let scriptBtn = "";
+  if (options.readerId && options.pack?.scripts?.length) {
+    const cur = activeDisplayScript(options.readerId, options.pack);
+    const nextLabel = cur ? (options.pack.scriptLabel ?? options.pack.name) : options.pack.scripts[0]!.label;
+    scriptBtn = `<button class="bar-btn" type="button" id="tb-script" title="Switch script">${esc(nextLabel)}</button>`;
+  }
+
+  return `<header class="topbar no-print">
+    <div class="topbar-left">
+      ${outlineBtn}
+      <nav class="crumbs" aria-label="Breadcrumb">${crumbsHtml}</nav>
+    </div>
+    <div class="topbar-right">
+      ${readingControls}
+      ${readerNav}
+      ${scriptBtn}
+      <button class="bar-btn" type="button" id="tb-palette" title="Jump to passage, work, or command (⌘K or /)"><span class="kbd-hint">⌘K</span></button>
+      <button class="bar-btn icon-glyph" type="button" id="tb-theme" aria-label="Toggle dark mode" title="Toggle theme">◐</button>
+    </div>
+  </header>`;
+}
+
+export function wireTopbar(options: {
+  readerId?: string;
+  pack?: LanguagePack;
+  onScriptChange?: () => void;
+  onModeChange?: (mode: ReadingMode) => void;
+  onMarksToggle?: () => void;
+  onOutlineToggle?: () => void;
+}): () => void {
+  document.getElementById("tb-theme")?.addEventListener("click", toggleTheme);
+  document.getElementById("tb-palette")?.addEventListener("click", () => openCommandPalette());
+  document.getElementById("tb-outline")?.addEventListener("click", () => options.onOutlineToggle?.());
+  document.getElementById("tb-marks")?.addEventListener("click", () => options.onMarksToggle?.());
+  document.querySelectorAll<HTMLButtonElement>("[data-read-mode]").forEach((btn) => {
+    btn.addEventListener("click", () => options.onModeChange?.(btn.dataset.readMode as ReadingMode));
+  });
+  document.getElementById("tb-script")?.addEventListener("click", () => {
+    if (!options.readerId || !options.pack?.scripts?.length) return;
+    const cur = activeDisplayScript(options.readerId, options.pack);
+    setDisplayScript(options.readerId, cur ? "" : options.pack.scripts[0]!.id);
+    const btn = document.getElementById("tb-script");
+    if (btn) btn.textContent = cur ? options.pack.scripts[0]!.label : (options.pack.scriptLabel ?? options.pack.name);
+    options.onScriptChange?.();
+  });
+
+  const onKey = (e: KeyboardEvent) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      openCommandPalette();
+      return;
+    }
+    const target = e.target as HTMLElement | null;
+    if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable)) {
+      return;
+    }
+    if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      e.preventDefault();
+      openCommandPalette();
+    }
+  };
+  document.addEventListener("keydown", onKey);
+  return () => document.removeEventListener("keydown", onKey);
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Unified ⌘K Command & Citation Jump Palette
+
+interface PaletteAction {
+  title: string;
+  hint: string;
+  run: () => void;
+}
+
+export function openCommandPalette(): void {
+  document.getElementById("cr-palette-modal")?.remove();
+  const ctx = appState.paletteContext;
+
+  const backdrop = document.createElement("div");
+  backdrop.id = "cr-palette-modal";
+  backdrop.className = "modal-backdrop";
+  backdrop.innerHTML = `<div class="modal-panel" role="dialog" aria-modal="true" aria-label="Jump or command">
+    <div class="palette-input-wrap">
+      <input class="palette-input" id="cr-palette-input" type="search" autocomplete="off" spellcheck="false"
+        placeholder="Jump to citation (e.g. 1.23, Aen. 1.157), work, or search…" />
+      <span class="kbd-hint">Esc</span>
+    </div>
+    <ul class="palette-list" id="cr-palette-list" role="listbox"></ul>
+  </div>`;
+  document.body.append(backdrop);
+
+  const input = backdrop.querySelector<HTMLInputElement>("#cr-palette-input")!;
+  const listEl = backdrop.querySelector<HTMLUListElement>("#cr-palette-list")!;
+  let selected = 0;
+  let actions: PaletteAction[] = [];
+
+  const close = () => {
+    document.removeEventListener("keydown", onKey);
+    backdrop.remove();
+  };
+
+  const buildActions = (rawQuery: string): PaletteAction[] => {
+    const q = rawQuery.trim();
+    const ql = q.toLowerCase();
+    const out: PaletteAction[] = [];
+
+    // 1. Direct citation match in current work / current reader, then across catalog readers.
+    if (q) {
+      const here = ctx.works?.find((w) => w.slug === ctx.workSlug);
+      if (here && ctx.onJumpWorkCite && /^\d/.test(q)) {
+        const normCite = q.trim().replace(/[\s:,]+/g, ".");
+        out.push({
+          title: `Go to ${here.title} ${normCite}`,
+          hint: "Passage",
+          run: () => ctx.onJumpWorkCite?.(normCite),
+        });
+      }
+
+      if (ctx.readerId && ctx.works?.length) {
+        const citeWorks: CiteWork[] = ctx.works.map((w) => ({ slug: w.slug, abbr: w.abbr, levels: w.levels }));
+        const res = resolveCite(q, citeWorks);
+        if (res) {
+          const targetWork = ctx.works.find((w) => w.slug === res.work.slug);
+          const label = `${targetWork?.title ?? res.work.slug}${res.cite ? ` ${res.cite}` : ""}`;
+          out.push({
+            title: `Go to ${label}`,
+            hint: "Citation",
+            run: () => {
+              if (res.work.slug === ctx.workSlug && res.cite && ctx.onJumpWorkCite) {
+                ctx.onJumpWorkCite(res.cite);
+              } else {
+                const qs = res.cite ? `?cite=${encodeURIComponent(res.cite)}` : "";
+                go(`#/${encodeURIComponent(ctx.readerId!)}/read/${encodeURIComponent(res.work.slug)}${qs}`);
+              }
+            },
+          });
+        }
+      }
+
+      if (appState.catalog) {
+        for (const reader of appState.catalog.readers) {
+          if (reader.id === ctx.readerId) continue;
+          const res = resolveCite(q, reader.works.map((w) => ({ slug: w.slug, abbr: w.abbr, levels: w.levels })));
+          if (res) {
+            const w = reader.works.find((x) => x.slug === res.work.slug);
+            out.push({
+              title: `Go to ${w?.title ?? res.work.slug}${res.cite ? ` ${res.cite}` : ""}`,
+              hint: reader.shortName,
+              run: () => {
+                const qs = res.cite ? `?cite=${encodeURIComponent(res.cite)}` : "";
+                go(`#/${encodeURIComponent(reader.id)}/read/${encodeURIComponent(res.work.slug)}${qs}`);
+              },
+            });
+            break;
+          }
+        }
+      }
+
+      if (ctx.readerId) {
+        out.push({
+          title: `Search “${q}”`,
+          hint: "Full-text search",
+          run: () => go(`#/${encodeURIComponent(ctx.readerId!)}/search?q=${encodeURIComponent(q)}`),
+        });
+        out.push({
+          title: `Filter lexicon for “${q}”`,
+          hint: "Lexicon",
+          run: () => go(`#/${encodeURIComponent(ctx.readerId!)}/lexicon?q=${encodeURIComponent(q)}`),
+        });
+      }
+    }
+
+    // 2. Works in the active reader.
+    if (ctx.readerId && ctx.works?.length) {
+      for (const w of ctx.works) {
+        if (ql && !`${w.title} ${w.english} ${w.abbr}`.toLowerCase().includes(ql)) continue;
+        out.push({
+          title: w.title,
+          hint: w.english || w.abbr,
+          run: () => go(`#/${encodeURIComponent(ctx.readerId!)}/read/${encodeURIComponent(w.slug)}`),
+        });
+      }
+    }
+
+    // 3. Installed & catalog readers.
+    if (appState.catalog) {
+      for (const r of appState.catalog.readers) {
+        if (ql && !`${r.name} ${r.shortName} ${r.language}`.toLowerCase().includes(ql)) continue;
+        out.push({
+          title: r.name,
+          hint: `${r.language}${isReaderInstalled(r.id) ? " · Offline" : ""}`,
+          run: () => go(readerEntryHash(r)),
+        });
+      }
+    }
+
+    // 4. Navigation & mode commands.
+    const cmds: PaletteAction[] = [
+      ...(ctx.onToggleMode
+        ? [
+          { title: "Reading layout: Parallel", hint: "Facing text", run: () => ctx.onToggleMode?.("parallel") },
+          { title: "Reading layout: Veil translation", hint: "Peek on click/hover", run: () => ctx.onToggleMode?.("veil") },
+          { title: "Reading layout: Source only", hint: "Single column", run: () => ctx.onToggleMode?.("source") },
+        ]
+        : []),
+      ...(ctx.onToggleMarks ? [{ title: "Toggle vocabulary marks", hint: "m", run: () => ctx.onToggleMarks?.() }] : []),
+      ...(ctx.onToggleOutline ? [{ title: "Toggle outline rail", hint: "o", run: () => ctx.onToggleOutline?.() }] : []),
+      ...(ctx.readerId
+        ? [
+          { title: "Open Study room", hint: "Passages · Parsing · Review", run: () => go(`#/${encodeURIComponent(ctx.readerId!)}/study`) },
+          { title: "Open Lexicon", hint: "Frequency & vocabulary", run: () => go(`#/${encodeURIComponent(ctx.readerId!)}/lexicon`) },
+        ]
+        : []),
+      { title: "Open Library catalogue", hint: "All texts", run: () => go("#/") },
+      { title: "Open Review queue", hint: "All languages", run: () => go("#/review") },
+      { title: "Offline storage & backup", hint: "OPFS · user.db", run: () => openStorageModal() },
+      { title: "Toggle dark mode", hint: "Theme", run: toggleTheme },
+    ];
+    for (const c of cmds) {
+      if (ql && !`${c.title} ${c.hint}`.toLowerCase().includes(ql)) continue;
+      out.push(c);
+    }
+
+    return out.slice(0, 14);
+  };
+
+  const renderList = () => {
+    actions = buildActions(input.value);
+    if (selected >= actions.length) selected = Math.max(0, actions.length - 1);
+    listEl.innerHTML = actions.length
+      ? actions.map((a, i) => `<li class="palette-item" role="option" data-idx="${i}" aria-selected="${i === selected}">
+          <span class="palette-title">${esc(a.title)}</span>
+          <span class="palette-hint">${esc(a.hint)}</span>
+        </li>`).join("")
+      : `<li class="palette-item"><span class="muted">No matching passages or commands.</span></li>`;
+  };
+
+  const execute = (idx: number) => {
+    const action = actions[idx];
+    if (!action) return;
+    close();
+    action.run();
+  };
+
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      close();
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      selected = actions.length ? (selected + 1) % actions.length : 0;
+      renderList();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      selected = actions.length ? (selected - 1 + actions.length) % actions.length : 0;
+      renderList();
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      execute(selected);
+    }
+  };
+
+  input.addEventListener("input", () => {
+    selected = 0;
+    renderList();
+  });
+  listEl.addEventListener("click", (e) => {
+    const item = (e.target as HTMLElement).closest<HTMLLIElement>("[data-idx]");
+    if (item) execute(Number(item.dataset.idx));
+  });
+  backdrop.addEventListener("click", (e) => {
+    if (e.target === backdrop) close();
+  });
+  document.addEventListener("keydown", onKey);
+  renderList();
+  input.focus();
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Offline Storage & user.db Backup Modal
+
+export function openStorageModal(): void {
+  document.getElementById("cr-storage-modal")?.remove();
+  const backdrop = document.createElement("div");
+  backdrop.id = "cr-storage-modal";
+  backdrop.className = "modal-backdrop";
+
+  const renderInner = () => {
+    const info = appState.bootInfo;
+    const totalBytes = info.installed.reduce((sum, p) => sum + p.bytes, 0);
+    const corpusPacks = info.installed.filter((p) => p.kind === "corpus");
+    const langPacks = info.installed.filter((p) => p.kind === "lang");
+
+    const rowsHtml = corpusPacks.length
+      ? `<table class="ruled-table">
+          <thead><tr><th>Reader</th><th class="num">Size</th><th class="num"></th></tr></thead>
+          <tbody>
+            ${corpusPacks.map((p) => {
+              const cat = appState.catalog?.readers.find((r) => r.id === p.packId);
+              return `<tr>
+                <td>${esc(cat?.name ?? p.packId)}</td>
+                <td class="num">${formatBytes(p.bytes)}</td>
+                <td class="num"><button class="text-action muted-action" type="button" data-rm-reader="${esc(p.packId)}" data-rm-pack="${esc(cat?.pack ?? "")}">Remove</button></td>
+              </tr>`;
+            }).join("")}
+          </tbody>
+        </table>`
+      : `<p class="muted">No texts cached locally yet. Open any text from the catalogue to download it automatically.</p>`;
+
+    backdrop.innerHTML = `<div class="modal-panel" role="dialog" aria-modal="true" aria-label="Offline storage">
+      <div class="modal-head">
+        <h2>Offline storage &amp; backup</h2>
+        <button class="scholia-close" type="button" id="st-close" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="ui-sans muted" style="margin:0 0 1rem">
+          SQLite ${esc(info.sqliteVersion)} · ${info.storageMode === "opfs" ? "OPFS persistent" : "Session memory"}
+          · ${corpusPacks.length} text${corpusPacks.length === 1 ? "" : "s"}, ${langPacks.length} language pack${langPacks.length === 1 ? "" : "s"} (${formatBytes(totalBytes)})
+        </p>
+        ${rowsHtml}
+        <div style="margin-top:1.4rem;padding-top:1rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.75rem">
+          <span class="ui-sans muted">Learner database (progress, bookmarks, vocabulary, cards)</span>
+          <span style="display:inline-flex;gap:0.6rem">
+            <button class="rule-btn" type="button" id="st-export">Export user.db</button>
+            <button class="rule-btn" type="button" id="st-import">Import</button>
+            <input type="file" id="st-import-file" accept=".db,.sqlite,.sqlite3" hidden />
+          </span>
+        </div>
+      </div>
+    </div>`;
+
+    backdrop.querySelector("#st-close")?.addEventListener("click", close);
+    backdrop.querySelectorAll<HTMLButtonElement>("[data-rm-reader]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const installed = await db.call("removeReader", {
+          readerId: btn.dataset.rmReader!,
+          packId: btn.dataset.rmPack ?? "",
+        });
+        syncInstalled(installed);
+        toast("Removed offline pack");
+        renderInner();
+        if (location.hash === "" || location.hash === "#/") void appState.renderRoute();
+      });
+    });
+
+    backdrop.querySelector("#st-export")?.addEventListener("click", async () => {
+      const bytes = await db.call("exportUserDb");
+      const blob = new Blob([new Uint8Array(bytes)], { type: "application/x-sqlite3" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `classics-reader-user-${new Date().toISOString().slice(0, 10)}.db`;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast("Exported user.db");
+    });
+
+    const fileInput = backdrop.querySelector<HTMLInputElement>("#st-import-file");
+    backdrop.querySelector("#st-import")?.addEventListener("click", () => fileInput?.click());
+    fileInput?.addEventListener("change", async () => {
+      const file = fileInput.files?.[0];
+      if (!file) return;
+      try {
+        const bytes = new Uint8Array(await file.arrayBuffer());
+        appState.bootInfo = await db.call("importUserDb", { bytes });
+        syncInstalled(appState.bootInfo.installed);
+        toast("Imported user.db");
+        renderInner();
+        void appState.renderRoute();
+      } catch (err) {
+        toast(`Import failed: ${err instanceof Error ? err.message : String(err)}`);
+      }
+    });
+  };
+
+  const close = () => {
+    document.removeEventListener("keydown", onKey);
+    backdrop.remove();
+  };
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === "Escape") close();
+  };
+
+  backdrop.addEventListener("click", (e) => {
+    if (e.target === backdrop) close();
+  });
+  document.addEventListener("keydown", onKey);
+  renderInner();
+  document.body.append(backdrop);
+}
