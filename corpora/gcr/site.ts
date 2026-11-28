@@ -24,9 +24,9 @@ export const site: ReaderSite = {
     "Jünger, Hans Freyer, and Oswald Spengler—in German beside new English translations, with word-by-word grammar, " +
     "German Wiktionary entries, a philosophical glossary, and full-text search.",
   eyebrow: "Moeller van den Bruck · Jünger · Freyer · Spengler",
-  lede: "Opening chapters and essays from four central figures of the German Conservative Revolution—Arthur Moeller van " +
-    "den Bruck, Ernst Jünger, Hans Freyer, and Oswald Spengler—in their original 1922–1965 German orthography beside " +
-    "new paragraph-aligned English translations. Click any German word for its lemma, grammar, German Wiktionary entry, " +
+  lede: "Complete texts from four central figures of the German Conservative Revolution—Arthur Moeller van den Bruck, " +
+    "Ernst Jünger, Hans Freyer, and Oswald Spengler—in their original 1922–1965 German orthography beside new " +
+    "paragraph-aligned English translations. Click any German word for its lemma, grammar, German Wiktionary entry, " +
     "and conceptual notes.",
   credits: "German texts: OCR transcriptions verified against the original print editions of Moeller van den Bruck " +
     "(<i>Der preußische Stil</i>, 1922; <i>Das dritte Reich</i>, 3rd ed. 1931), Ernst Jünger (<i>Werke</i>, Bd. 7, " +
@@ -73,11 +73,10 @@ export const site: ReaderSite = {
       title: "Hans Freyer",
       subtitle: "Hans Freyer (1887–1969)",
       intro: "Philosopher and sociologist of the Leipzig school who sought to reclaim sociology from formal abstraction " +
-        "as a historically saturated “science of reality” (<i>Wirklichkeitswissenschaft</i>). Included here are the " +
-        "Introduction (<i>Einleitung</i>), the complete Chapter I (§§ 1–9 and the <i>Anmerkung über das Problem der " +
-        "Ideologie</i>), the complete Chapter II (§§ 1–9), and Chapter III (§§ 1–6: Hegel, structural schematism, " +
-        "society, community, dialectic of society, and estates) of <i>Soziologie als Wirklichkeitswissenschaft</i> " +
-        "(1930).",
+        "as a historically saturated “science of reality” (<i>Wirklichkeitswissenschaft</i>). Included here is the " +
+        "complete <i>Soziologie als Wirklichkeitswissenschaft</i> (1930): the Introduction (<i>Einleitung</i>), " +
+        "Chapter I (§§ 1–9 and the <i>Anmerkung über das Problem der Ideologie</i>), Chapter II (§§ 1–9), and " +
+        "Chapter III (§§ 1–9).",
     },
     {
       id: "spengler",
@@ -85,12 +84,14 @@ export const site: ReaderSite = {
       subtitle: "Oswald Spengler (1880–1936)",
       intro: "Philosopher of world-historical morphology whose posthumous <i>Urfragen</i> (edited from his " +
         "<i>Nachlaß</i> by Anton Mirko Koktanek, 1965) gathers aphoristic drafts for his planned metaphysical treatise. " +
-        "Included here in full are Chapters I (<i>Flamme</i>, Fr. 1–111), II (<i>Erwachen — Wachsein / Ich und " +
-        "Welt</i>, Fr. 1–68), III (<i>Wissen und Glauben / Sprechen und Denken</i>, Fr. 1–63), IV (<i>Bewegung und " +
-        "Zeitgefühl / Zeitgefühl und Zeitbewußtsein</i>, Fr. 1–80), V (<i>Individuum und Generation</i>, Fr. 1–103), " +
-        "VI (<i>Seele und Leib</i>, Fr. 1–78), VII (<i>Instinkt, Trieb, Wille</i>, Fr. 1–70), VIII (<i>Pflanze und " +
-        "Tier</i>, Fr. 1–67), and IX (<i>Leib und Organ</i>, Fr. 1–111). Square brackets <code>[…]</code> mark " +
-        "Koktanek’s editorial completions of Spengler’s telegraphic notes.",
+        "Included here are all twelve main-text chapters in full: I (<i>Flamme</i>, Fr. 1–111), II (<i>Erwachen — " +
+        "Wachsein / Ich und Welt</i>, Fr. 1–68), III (<i>Wissen und Glauben / Sprechen und Denken</i>, Fr. 1–63), " +
+        "IV (<i>Bewegung und Zeitgefühl / Zeitgefühl und Zeitbewußtsein</i>, Fr. 1–80), V (<i>Individuum und " +
+        "Generation</i>, Fr. 1–103), VI (<i>Seele und Leib</i>, Fr. 1–78), VII (<i>Instinkt, Trieb, Wille</i>, " +
+        "Fr. 1–70), VIII (<i>Pflanze und Tier</i>, Fr. 1–67), IX (<i>Leib und Organ</i>, Fr. 1–111), X " +
+        "(<i>Sinnenwelt</i>, Fr. 1–74), XI (<i>Seelenleben</i>, Fr. 1–87), and XII (<i>Mensch und Schicksal</i>, " +
+        "Fr. 1–44). Square brackets <code>[…]</code> mark Koktanek’s editorial completions of Spengler’s telegraphic " +
+        "notes.",
     },
   ],
   groups: [MOELLER_GROUP, JUENGER_GROUP, FREYER_GROUP, SPENGLER_GROUP],
@@ -778,6 +779,22 @@ export const site: ReaderSite = {
       },
     },
     {
+      slug: "wirklichkeitswissenschaft-3c",
+      abbr: "SaW 3c",
+      title: "Soziologie als Wirklichkeitswissenschaft — III. Kapitel (§§ 7–9)",
+      english: "Sociology as a Science of Reality — Chapter III (§§ 7–9)",
+      summary: "Concluding Chapter III and the book: class society as bottom-up dynamic transition (§ 7), state and " +
+        "society from Lorenz von Stein and Marx to Saint-Simon and Lassalle (§ 8), and productive chaos, empiricism, " +
+        "and Freyer’s closing thesis—“true willing grounds true knowledge” (§ 9).",
+      collection: "freyer",
+      group: FREYER_GROUP,
+      levels: [{ name: "Section", list: true }, { name: "Paragraph" }],
+      sources: {
+        de: `Hans Freyer, Soziologie als Wirklichkeitswissenschaft. Logische Grundlegung des Systems der Soziologie (Leipzig/Berlin: B. G. Teubner, 1930), pp. 275–307. ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
       slug: "urfragen-flamme",
       abbr: "Urf. 1",
       title: "Urfragen — I. Flamme",
@@ -918,6 +935,54 @@ export const site: ReaderSite = {
       levels: [{ name: "Fragment", list: true, opening: true }],
       sources: {
         de: `Oswald Spengler, Urfragen. Fragmente aus dem Nachlaß, ed. Anton Mirko Koktanek (Munich: C. H. Beck, 1965), pp. 240–277 (Fragments 1–111; brackets […] denote editorial completions). ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
+      slug: "urfragen-sinnenwelt",
+      abbr: "Urf. 10",
+      title: "Urfragen — X. Sinnenwelt",
+      english: "Primordial Questions — X. Sensory World",
+      summary: "Complete Chapter X (Fragments 1–74): number and technics vs. life, smell and disgust, intellect as " +
+        "isolated radio on a sinking ship, cause and purpose, eye and word, the waking-dream of the senses, and " +
+        "feeling as longing and dread (with two editorial notes).",
+      collection: "spengler",
+      group: SPENGLER_GROUP,
+      levels: [{ name: "Fragment", list: true, opening: true }],
+      sources: {
+        de: `Oswald Spengler, Urfragen. Fragmente aus dem Nachlaß, ed. Anton Mirko Koktanek (Munich: C. H. Beck, 1965), pp. 278–304 (Fragments 1–74; brackets […] denote editorial completions). ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
+      slug: "urfragen-seelenleben",
+      abbr: "Urf. 11",
+      title: "Urfragen — XI. Seelenleben",
+      english: "Primordial Questions — XI. Soul-Life",
+      summary: "Complete Chapter XI (Fragments 1–87): dread and longing, hatred and fear, jealousy versus envy, " +
+        "vital versus moral valuations, Goethe’s critique of the senses, play, ethos versus morality, and cruelty, " +
+        "pity, humor, and satire (with two editorial notes).",
+      collection: "spengler",
+      group: SPENGLER_GROUP,
+      levels: [{ name: "Fragment", list: true, opening: true }],
+      sources: {
+        de: `Oswald Spengler, Urfragen. Fragmente aus dem Nachlaß, ed. Anton Mirko Koktanek (Munich: C. H. Beck, 1965), pp. 305–336 (Fragments 1–87; brackets […] denote editorial completions). ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
+      slug: "urfragen-mensch",
+      abbr: "Urf. 12",
+      title: "Urfragen — XII. Mensch und Schicksal",
+      english: "Primordial Questions — XII. Man and Destiny",
+      summary: "Concluding Chapter XII (Fragments 1–44): man as rebel against All-Nature, primordial predator versus " +
+        "Darwinian caricature, nobility and nomadism, blind chance in history, tragedy of the final primordial " +
+        "question, and Culture as man’s brief world-historical task (with one editorial note).",
+      collection: "spengler",
+      group: SPENGLER_GROUP,
+      levels: [{ name: "Fragment", list: true, opening: true }],
+      sources: {
+        de: `Oswald Spengler, Urfragen. Fragmente aus dem Nachlaß, ed. Anton Mirko Koktanek (Munich: C. H. Beck, 1965), pp. 337–350 (Fragments 1–44; brackets […] denote editorial completions). ${MORPH_NOTE}`,
         en: ENGLISH_EDITION,
       },
     },

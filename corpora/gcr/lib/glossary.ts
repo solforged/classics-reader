@@ -7356,6 +7356,738 @@ const ITEMS: readonly GlossaryItem[] = [
     pos: "adjective",
     gloss: "fateful, heavy with destiny",
   },
+  // Wave 11 — Hans Freyer (Soziologie als Wirklichkeitswissenschaft III §§ 7–9: Klassen, Staat, Empirie)
+  {
+    head: "Klassenbildung",
+    pos: "noun",
+    gloss: "class formation, bottom-up crystallization of social classes within modern economic society",
+  },
+  {
+    head: "staatssozialistisch",
+    pos: "adjective",
+    gloss: "state-socialist: pertaining to Lorenz von Stein’s or Lassalle’s vision of the state resolving class society from above",
+  },
+  {
+    head: "Staatssozialist",
+    pos: "noun",
+    gloss: "state socialist, advocate of overcoming class antagonisms through state intervention and social reform",
+  },
+  {
+    head: "Sozialstruktur",
+    pos: "noun",
+    gloss: "social structure, concrete historical architecture of a society",
+  },
+  {
+    head: "Veränderbarkeit",
+    pos: "noun",
+    gloss: "transformability, susceptibility of contemporary social reality to historical change (Siegfried Landshut’s motif)",
+  },
+  {
+    head: "Klassenherrschaft",
+    pos: "noun",
+    gloss: "class domination, rule exercised by an economically dominant class",
+  },
+  {
+    head: "herrschaftslos",
+    pos: "adjective",
+    gloss: "free of domination, devoid of ruler-subject power relations",
+  },
+  {
+    head: "Wirtschaftsgesellschaft",
+    pos: "noun",
+    gloss: "economic society, society organized primarily through capitalist market exchange",
+  },
+  {
+    head: "Klassenstruktur",
+    pos: "noun",
+    gloss: "class structure, dichotomous stratification of capitalist class society",
+  },
+  {
+    head: "nationalökonomisch",
+    pos: "adjective",
+    gloss: "political-economic, pertaining to classical political economy (Nationalökonomie)",
+  },
+  {
+    head: "Gesamtanschauung",
+    pos: "noun",
+    gloss: "total/comprehensive view, holistic synoptic grasp of contemporary social reality",
+  },
+  {
+    head: "Gegenwartsanalyse",
+    pos: "noun",
+    gloss: "analysis of the present, empirical-structural diagnosis of the contemporary crisis",
+  },
+  {
+    head: "hochkapitalistisch",
+    pos: "adjective",
+    gloss: "high-capitalist, belonging to the mature phase of industrial capitalism",
+  },
+  {
+    head: "Machtlage",
+    pos: "noun",
+    gloss: "power situation, concrete configuration of competing social forces",
+  },
+  {
+    head: "Kulturlage",
+    pos: "noun",
+    gloss: "cultural situation, historical constellation of cultural forms and tensions",
+  },
+  {
+    head: "Gesamtprozeß",
+    pos: "noun",
+    gloss: "total process, overarching historical movement of society",
+  },
+  {
+    head: "Leitidee",
+    pos: "noun",
+    gloss: "guiding idea, regulative principle organizing empirical sociological inquiry",
+  },
+  {
+    head: "Einzelzug",
+    pos: "noun",
+    gloss: "individual trait, specific concrete feature of a historical formation",
+  },
+  {
+    head: "Wirkungsfeld",
+    pos: "noun",
+    gloss: "field of action/effect, concrete arena structured around an active political will",
+  },
+  {
+    head: "Gegenrechnung",
+    pos: "noun",
+    gloss: "counter-reckoning, dialectical counterweight balancing formal scientific neutrality",
+  },
+  {
+    head: "Grundunterschied",
+    pos: "noun",
+    gloss: "fundamental difference, structural distinction of principle",
+  },
+  {
+    head: "Sozialordnung",
+    pos: "noun",
+    gloss: "social order, institutionalized framework of a society",
+  },
+  {
+    head: "Gesellschaftsschicht",
+    pos: "noun",
+    gloss: "social stratum, distinct layer within a stratified society",
+  },
+  {
+    head: "Erkenntniswert",
+    pos: "noun",
+    gloss: "cognitive/epistemic value, heuristic fruitfulness for scientific knowledge",
+  },
+  {
+    head: "Kampfziel",
+    pos: "noun",
+    gloss: "goal of struggle, strategic objective of a social movement or class",
+  },
+  {
+    head: "formalistisch",
+    pos: "adjective",
+    gloss: "formalistic, reducing concrete historical realities to timeless abstract schemas",
+  },
+  {
+    head: "Machtverhältnis",
+    pos: "noun",
+    gloss: "power relation, concrete balance of domination and subordination",
+  },
+  {
+    head: "nachrevolutionär",
+    pos: "adjective",
+    gloss: "post-revolutionary, following the revolutionary overthrow of class society",
+  },
+  {
+    head: "Überordnung",
+    pos: "noun",
+    gloss: "superordination, hierarchical precedence over subordinate strata",
+  },
+  {
+    head: "Willenshandlung",
+    pos: "noun",
+    gloss: "act of will, deliberate practical-political action",
+  },
+  {
+    head: "Menschengruppe",
+    pos: "noun",
+    gloss: "human group, concrete collectivity of people",
+  },
+  {
+    head: "Systembildung",
+    pos: "noun",
+    gloss: "system formation, architectural construction of a systematic sociology",
+  },
+  {
+    head: "gesellschaftsbildend",
+    pos: "adjective",
+    gloss: "society-forming, generative of societal structures",
+  },
+  {
+    head: "Massenhandeln",
+    pos: "noun",
+    gloss: "mass action, collective political or economic action of modern classes",
+  },
+  {
+    head: "Lohnfrage",
+    pos: "noun",
+    gloss: "wage question, labor conflict over wages in industrial capitalism",
+  },
+  {
+    head: "Produktionsordnung",
+    pos: "noun",
+    gloss: "order of production, institutional organization of economic production",
+  },
+  {
+    head: "Volksbegriff",
+    pos: "noun",
+    gloss: "concept of the people (Volk), sociological category bridging community and state",
+  },
+  {
+    head: "Tatsachenreihe",
+    pos: "noun",
+    gloss: "series of facts, ongoing empirical sequence of historical events",
+  },
+  {
+    head: "Eigengewicht",
+    pos: "noun",
+    gloss: "intrinsic weight, autonomous resistance of objective reality against subjective wishes",
+  },
+  {
+    head: "Durchformung",
+    pos: "noun",
+    gloss: "thorough shaping, complete structural ordering of a social body",
+  },
+  {
+    head: "Denkstruktur",
+    pos: "noun",
+    gloss: "structure of thought, logical framework governing a mode of inquiry",
+  },
+  {
+    head: "Reziprozität",
+    pos: "noun",
+    gloss: "reciprocity, dialectical mutual conditioning (especially of state and society)",
+  },
+  {
+    head: "Grundkategorie",
+    pos: "noun",
+    gloss: "fundamental category, primary conceptual pillar of a science",
+  },
+  {
+    head: "Parallelität",
+    pos: "noun",
+    gloss: "parallelism, structural correspondence between historical processes",
+  },
+  {
+    head: "Ortsbestimmung",
+    pos: "noun",
+    gloss: "locating, determination of a phenomenon’s systematic place in history",
+  },
+  {
+    head: "Gestaltnatur",
+    pos: "noun",
+    gloss: "figural/gestalt nature, cohesive organic form of a social structure",
+  },
+  {
+    head: "Bauprinzip",
+    pos: "noun",
+    gloss: "structural/architectural principle, governing law of a social edifice",
+  },
+  {
+    head: "Spätform",
+    pos: "noun",
+    gloss: "late form, mature or declining late phase of a historical structure",
+  },
+  {
+    head: "Zersetzungsprodukt",
+    pos: "noun",
+    gloss: "product of decomposition, social form arising from the breakdown of an older order",
+  },
+  {
+    head: "Rechtsordnung",
+    pos: "noun",
+    gloss: "legal order, institutionalized system of law",
+  },
+  {
+    head: "Massenkraft",
+    pos: "noun",
+    gloss: "mass force, mobilized power of broad social strata",
+  },
+  {
+    head: "organizistisch",
+    pos: "adjective",
+    gloss: "organicist, modeling society on biological organisms",
+  },
+  {
+    head: "Hinfälligkeit",
+    pos: "noun",
+    gloss: "frailty, transience and impending collapse of an unstable social order",
+  },
+  {
+    head: "Auseinanderlegung",
+    pos: "noun",
+    gloss: "analytical exposition, laying out of distinct elements",
+  },
+  {
+    head: "Gedankenmotiv",
+    pos: "noun",
+    gloss: "motif of thought, recurring conceptual impulse in a thinker’s work",
+  },
+  {
+    head: "Begriffsgegensatz",
+    pos: "noun",
+    gloss: "conceptual antithesis (such as State vs. Society in German sociology)",
+  },
+  {
+    head: "revisionistisch",
+    pos: "adjective",
+    gloss: "revisionist, reforming orthodox Marxism toward evolutionary gradualism",
+  },
+  {
+    head: "Volksordnung",
+    pos: "noun",
+    gloss: "order of the people, integrated national-communal order overcoming class division",
+  },
+  {
+    head: "planwirtschaftlich",
+    pos: "adjective",
+    gloss: "planned-economy, organized through centralized economic planning",
+  },
+  {
+    head: "historistisch",
+    pos: "adjective",
+    gloss: "historicist, relativizing values to passing historical epochs",
+  },
+  {
+    head: "Verfälschung",
+    pos: "noun",
+    gloss: "falsification, ideological distortion of reality",
+  },
+  {
+    head: "deteriorieren",
+    pos: "verb",
+    gloss: "to deteriorate, to degrade or degenerate structurally",
+  },
+  {
+    head: "Volkskörper",
+    pos: "noun",
+    gloss: "body of the people, the organic collective whole of a nation",
+  },
+  {
+    head: "Sollensforderung",
+    pos: "noun",
+    gloss: "normative demand of the “ought” (contrasted with empirically grounded historical tendency)",
+  },
+  {
+    head: "realsoziologisch",
+    pos: "adjective",
+    gloss: "real-sociological, grounded in concrete historical reality rather than formal abstraction",
+  },
+  {
+    head: "Gedankengebilde",
+    pos: "noun",
+    gloss: "construct of thought, intellectual formation",
+  },
+  {
+    head: "strukturgebend",
+    pos: "adjective",
+    gloss: "structure-giving, conferring coherent form upon empirical facts",
+  },
+  {
+    head: "Willensziel",
+    pos: "noun",
+    gloss: "goal of the will, practical-historical aim guiding action",
+  },
+  {
+    head: "Gesamtwirklichkeit",
+    pos: "noun",
+    gloss: "total reality, the encompassing concrete historical world",
+  },
+  {
+    head: "Selbstbeschränkung",
+    pos: "noun",
+    gloss: "self-limitation, disciplined methodological restraint",
+  },
+  {
+    head: "Tatsachenmaterial",
+    pos: "noun",
+    gloss: "factual material, raw empirical data",
+  },
+  {
+    head: "Teilschicht",
+    pos: "noun",
+    gloss: "partial stratum, sub-layer within a class or society",
+  },
+  {
+    head: "Entwicklungsrichtung",
+    pos: "noun",
+    gloss: "direction of development, historical vector of social change",
+  },
+  {
+    head: "Geltungsraum",
+    pos: "noun",
+    gloss: "sphere/space of validity, domain within which a sociological concept holds true",
+  },
+  {
+    head: "Erkenntnisgegenstand",
+    pos: "noun",
+    gloss: "object of cognition, proper subject matter of a science",
+  },
+  {
+    head: "Stoßkraft",
+    pos: "noun",
+    gloss: "thrust, driving impact, transformative momentum",
+  },
+  {
+    head: "wirklichkeitstranszendent",
+    pos: "adjective",
+    gloss: "reality-transcending (Karl Mannheim’s criterion for ideologies and utopias that go beyond existing reality)",
+  },
+  {
+    head: "gegenwartstranszendent",
+    pos: "adjective",
+    gloss: "present-transcending, reaching beyond the given contemporary order toward the future",
+  },
+  {
+    head: "antiliberal",
+    pos: "adjective",
+    gloss: "anti-liberal, opposing classical liberal economics and individualism",
+  },
+  {
+    head: "Strukturteil",
+    pos: "noun",
+    gloss: "structural component, constituent part of a social formation",
+  },
+  {
+    head: "Frageansatz",
+    pos: "noun",
+    gloss: "framing of a question, theoretical point of entry to a problem",
+  },
+  {
+    head: "abgabeln",
+    pos: "verb",
+    gloss: "to fork off, to diverge from a common stem (Freyer’s image for abstract vs. concrete sociology)",
+  },
+  {
+    head: "Scheidewand",
+    pos: "noun",
+    gloss: "partition wall, rigid barrier separating classes or realms",
+  },
+  {
+    head: "Hilfstruppe",
+    pos: "noun",
+    gloss: "auxiliary troop, supporting force enlisted in a social struggle",
+  },
+  {
+    head: "spätantik",
+    pos: "adjective",
+    gloss: "late antique, belonging to late Graeco-Roman antiquity",
+  },
+  // Wave 11 — Oswald Spengler (Urfragen X–XII: Sinnenwelt, Seelenleben, Mensch und Schicksal)
+  {
+    head: "Sinnenerlebnis",
+    pos: "noun",
+    gloss: "sensory experience, lived bodily encounter prior to intellectual abstraction",
+  },
+  {
+    head: "Sinnenerleben",
+    pos: "noun",
+    gloss: "sensory experiencing, active living through the senses",
+  },
+  {
+    head: "Wissenwollen",
+    pos: "noun",
+    gloss: "will to know, theoretical urge to master the unknown through concepts",
+  },
+  {
+    head: "Geistesleben",
+    pos: "noun",
+    gloss: "intellectual/mental life, thinking as a once-subservient organ that can tyrannize life",
+  },
+  {
+    head: "Außenleben",
+    pos: "noun",
+    gloss: "outer life, sensory waking existence turned outward toward the macrocosm (contrasted with Innenleben)",
+  },
+  {
+    head: "gefühlsmäßig",
+    pos: "adjective",
+    gloss: "emotional, grounded in immediate feeling rather than abstract concept",
+  },
+  {
+    head: "Seelenzustand",
+    pos: "noun",
+    gloss: "state of soul, inner affective condition",
+  },
+  {
+    head: "Seelenzug",
+    pos: "noun",
+    gloss: "trait of the soul, characteristic movement or feature of inner life",
+  },
+  {
+    head: "Urgefühl",
+    pos: "noun",
+    gloss: "primordial feeling (dread and longing as the twin roots of all valuation)",
+  },
+  {
+    head: "unzweckmäßig",
+    pos: "adjective",
+    gloss: "inexpedient, unsuited to practical purpose",
+  },
+  {
+    head: "Dauerwissen",
+    pos: "noun",
+    gloss: "lasting/permanent knowledge: Spengler’s term for reflexive, word-bound human self-consciousness",
+  },
+  {
+    head: "hassenswert",
+    pos: "adjective",
+    gloss: "worthy of hatred (linked by Spengler etymologically to häßlich, ugly)",
+  },
+  {
+    head: "Wertepaar",
+    pos: "noun",
+    gloss: "pair of values, polar opposition of valuations (good/bad, beautiful/ugly, useful/harmful)",
+  },
+  {
+    head: "Wertinstinkt",
+    pos: "noun",
+    gloss: "instinct of valuation, immediate vital grading of life-experiences",
+  },
+  {
+    head: "sinnenhaft",
+    pos: "adjective",
+    gloss: "sensory, grounded in bodily sense perception",
+  },
+  {
+    head: "mitlebend",
+    pos: "adjective",
+    gloss: "co-living, resonating sympathetically with another living being",
+  },
+  {
+    head: "blutlos",
+    pos: "adjective",
+    gloss: "bloodless, purely abstract and alienated from living vitality",
+  },
+  {
+    head: "Ursachendenken",
+    pos: "noun",
+    gloss: "causal thinking, backward-looking analysis in terms of cause and effect (characteristic of Spengler’s c-Culture)",
+  },
+  {
+    head: "rasselos",
+    pos: "adjective",
+    gloss: "raceless, lacking bred distinction and vital form (Spengler’s characterization of the late-megalopolitan mass)",
+  },
+  {
+    head: "Unnatur",
+    pos: "noun",
+    gloss: "unnaturalness, cultivated artificiality standing against raw nature",
+  },
+  {
+    head: "Sinnesempfinden",
+    pos: "noun",
+    gloss: "sensory sensation, immediate bodily perception before reflection",
+  },
+  {
+    head: "Berührungsreiz",
+    pos: "noun",
+    gloss: "contact stimulus, tactile impression on the organism’s boundary",
+  },
+  {
+    head: "Gefühlsleben",
+    pos: "noun",
+    gloss: "emotional life, inner life of feeling",
+  },
+  {
+    head: "Weltwille",
+    pos: "noun",
+    gloss: "world-will, the cosmic order and necessity of nature confronting individual human will",
+  },
+  {
+    head: "Lebensenergie",
+    pos: "noun",
+    gloss: "life-energy, vital drive and courage of the living core",
+  },
+  {
+    head: "Volksseele",
+    pos: "noun",
+    gloss: "folk-soul, collective soul of a people",
+  },
+  {
+    head: "Seelenleid",
+    pos: "noun",
+    gloss: "sorrow of the soul, inward suffering arising from awareness of past and future",
+  },
+  {
+    head: "Lebenstätigkeit",
+    pos: "noun",
+    gloss: "vital activity, living action of an organism",
+  },
+  {
+    head: "Überwältigung",
+    pos: "noun",
+    gloss: "overwhelming, overpowering triumph over an adversary or resistance",
+  },
+  {
+    head: "Triumphgefühl",
+    pos: "noun",
+    gloss: "feeling of triumph, vital elation of victory",
+  },
+  {
+    head: "Zweckhandeln",
+    pos: "noun",
+    gloss: "purposive action, goal-directed practical conduct (contrasted with purposeless play)",
+  },
+  {
+    head: "Weltleiden",
+    pos: "noun",
+    gloss: "world-suffering, profound tragic sorrow transcending named emotions",
+  },
+  {
+    head: "Herdengefühl",
+    pos: "noun",
+    gloss: "herd-feeling, collective gregarious solidarity of non-predatory groups",
+  },
+  {
+    head: "Physiognomiker",
+    pos: "noun",
+    gloss: "physiognomist, intuitive reader of living forms and historical destiny (contrasted with Systematiker)",
+  },
+  {
+    head: "Drucksinn",
+    pos: "noun",
+    gloss: "pressure sense, tactile perception of physical resistance",
+  },
+  {
+    head: "Kampflage",
+    pos: "noun",
+    gloss: "combat situation, concrete tactical posture in struggle",
+  },
+  {
+    head: "Hypertrophie",
+    pos: "noun",
+    gloss: "hypertrophy, excessive overgrowth of a single organ or intellect at the expense of the whole",
+  },
+  {
+    head: "Ausdruckssprache",
+    pos: "noun",
+    gloss: "expressive language, gesture, tone, and bearing expressing inner soul directly",
+  },
+  {
+    head: "Denktätigkeit",
+    pos: "noun",
+    gloss: "thinking activity, active operation of thought",
+  },
+  {
+    head: "Instinktmensch",
+    pos: "noun",
+    gloss: "man of instinct, human type guided by sure vital instinct rather than bookish intellect",
+  },
+  {
+    head: "Philosophieprofessor",
+    pos: "noun",
+    gloss: "professor of philosophy (Spengler’s disdainful foil for academic rationalism detached from life)",
+  },
+  {
+    head: "urtümlich",
+    pos: "adjective",
+    gloss: "primeval, original, rooted in archaic elemental life",
+  },
+  {
+    head: "Blutandrang",
+    pos: "noun",
+    gloss: "rush of blood, surging vascular heat of passion or anger",
+  },
+  {
+    head: "Nichtumkehrbarkeit",
+    pos: "noun",
+    gloss: "irreversibility, the one-way arrow of lived time and destiny",
+  },
+  {
+    head: "Versunkenheit",
+    pos: "noun",
+    gloss: "absorption, deep trance-like immersion in which spatial and causal boundaries dissolve",
+  },
+  {
+    head: "Großstadtmensch",
+    pos: "noun",
+    gloss: "megalopolitan man, rootless late-civilizational city dweller",
+  },
+  {
+    head: "herrenmäßig",
+    pos: "adjective",
+    gloss: "masterly, aristocratic, befitting a sovereign ruling type",
+  },
+  {
+    head: "leidvoll",
+    pos: "adjective",
+    gloss: "sorrowful, deepened by tragic suffering",
+  },
+  {
+    head: "Erkenntnistheoretiker",
+    pos: "noun",
+    gloss: "epistemologist, theorist of knowledge",
+  },
+  {
+    head: "Pulsschlag",
+    pos: "noun",
+    gloss: "pulse-beat, rhythmic throb of living blood and cosmic time",
+  },
+  {
+    head: "Fesselung",
+    pos: "noun",
+    gloss: "shackling, binding of living force through law, concept, or technics",
+  },
+  {
+    head: "Nährboden",
+    pos: "noun",
+    gloss: "breeding ground, nourishing soil sustaining intellect or culture",
+  },
+  {
+    head: "Urwort",
+    pos: "noun",
+    gloss: "primordial word (alluding to Goethe’s Urworte. Orphisch: Daimon, Tyche, Eros, Ananke, Elpis)",
+  },
+  {
+    head: "Urrecht",
+    pos: "noun",
+    gloss: "primordial law/right, archaic honor-code governing conduct toward fellow tribesmen",
+  },
+  {
+    head: "zersehen",
+    pos: "verb",
+    gloss: "to dissect by sight, to fragment a living whole through analytical looking (Spengler coinage parallel to zerdenken)",
+  },
+  {
+    head: "zerhören",
+    pos: "verb",
+    gloss: "to dissect by hearing, to fragment a living whole through analytical listening (Spengler coinage)",
+  },
+  {
+    head: "virtù",
+    pos: "noun",
+    gloss: "virtù (Italian, Machiavelli): active, amoral practical excellence, vigor, and mastery (paired by Spengler with Greek aretē)",
+  },
+  {
+    head: "Kismet",
+    pos: "noun",
+    gloss: "kismet, Islamic/Eastern fatalistic resignation to ordained destiny",
+  },
+  {
+    head: "eran",
+    pos: "noun",
+    gloss: "erān (Greek ἐρᾶν, “to love/desire passionately”): Spengler’s name for creative, outgoing longing-passion (contrasted with analytical krinein)",
+  },
+  {
+    head: "nous",
+    pos: "noun",
+    gloss: "nous (Greek νοῦς, “intellect/mind”): detached analytical reason",
+  },
+  {
+    head: "insonderheit",
+    pos: "adverb",
+    gloss: "in particular, especially (archaic literary adverb)",
+  },
 ];
 
 export function buildGlossary(fold: (s: string) => string): Map<string, { article: Article; gloss: string }> {
