@@ -11,4 +11,16 @@ export const DICTIONARIES: readonly Dictionary[] = [{
   fullTitle: "Lewis and Short, A Latin Dictionary (1879; Perseus Digital Library)",
   style: "article",
   collapsed: true,
+}, {
+  // The Vulgate Reader's dictionaries (corpora/vulgate/).
+  id: "wikt",
+  title: "Wiktionary",
+  fullTitle: "Wiktionary, Latin entries (via kaikki.org)",
+  style: "article",
+  collapsed: true,
+}, {
+  id: "greek",
+  title: "Greek",
+  fullTitle: "The Greek it translates: PROIEL’s alignment of the Vulgate with the Greek New Testament, glossed from Dodson’s lexicon",
+  style: "article",
 }];

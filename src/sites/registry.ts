@@ -56,6 +56,7 @@ export const READERS = {
   tanakh: { pack: "hbo", section: "bible" },
   greeknt: { pack: "grc", section: "bible" },
   gothic: { pack: "got", section: "bible" },
+  vulgate: { pack: "lat", section: "bible" },
   slavonic: { pack: "chu", section: "bible" },
   bogdanov: { pack: "rus", section: "left" },
 } as const satisfies Readonly<Record<string, { pack: string; section: SectionId }>>;

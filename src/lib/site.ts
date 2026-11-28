@@ -124,7 +124,6 @@ export function paradigms(lemma: string): Paradigm[] {
 /** Proper-noun lemmas in this reader's lexicon (Navigation Plan Phase 5: Names). */
 export const PROPER_NOUNS = LEXICON.filter((stat) => parseMorph(stat.morph).upos === "PROPN");
 export const HAS_NAMES = PROPER_NOUNS.length > 0;
-export const HAS_GRAMMAR = Boolean(lang.tables);
 
 export interface GrammarClass {
   id: string;
@@ -221,3 +220,6 @@ export function grammarSections(): GrammarSection[] {
   }
   return sections;
 }
+
+/** Whether the reader has a grammar page: its pack draws tables and some lemma has one (the Vulgate's have none). */
+export const HAS_GRAMMAR = grammarSections().length > 0;

@@ -29,12 +29,13 @@ section, so the Greek New Testament is not a collection of Ancient Greek.
 - **The Muqaddimah Reader**: Ibn Khaldūn's preface, the Introduction, and Book One's preface and six prefatory discussions, in Arabic.
 - **The Old Church Slavonic Reader**: the four Gospels of the Codex Marianus, in Old Church Slavonic.
 - **The Gothic Reader**: what survives of Wulfila's Bible, the Gospels and the Epistles of Paul, in Gothic.
+- **The Vulgate Reader**: the New Testament of the Vulgate, all 27 books, in Latin.
 - **The Nibelungenlied Reader**: the Nibelungenlied, all 39 adventures, in Middle High German.
 - **The Bogdanov Reader**: Alexander Bogdanov’s *Empiriomonism* (Book I, Essay 1: *The Ideal of Cognition*, Introduction and Section I), in Russian.
 
 The library groups readers into thematic sections (`SECTIONS` in `src/sites/registry.ts`): **Classics** (the ancient,
 medieval and early modern readers), **The Bible** (the Hebrew Bible and the Greek New Testament in their own
-languages, then their early translations: Wulfila's Gothic and the Old Church Slavonic Gospels), **Marx & the Radical
+languages, then their early translations: Wulfila's Gothic, Jerome's Vulgate and the Old Church Slavonic Gospels), **Marx & the Radical
 Left** (starting with Bogdanov), **Russian Cosmism**, and **German Conservative Revolution**. Keeping sections as
 library-level metadata leaves reader URLs flat (`/<id>/`) and lets shared language packs serve multiple sections.
 
@@ -628,6 +629,36 @@ toggle shows the text in Wulfila's alphabet (`packs/got/script.ts`), set in the 
 Noto Sans Gothic (OFL, `src/fonts/`). Search accepts *th* for þ and *hw* for ƕ. Credits are in
 `corpora/gothic/Sources.astro`.
 
+## The Vulgate Reader
+
+The New Testament of the Vulgate, one work per book and one row per verse, beside the Douay-Rheims
+(Challoner's revision, American edition of 1899). The Latin is the PROIEL treebank's, every sentence
+reviewed: **CC BY-NC-SA 4.0**, so the reader's Latin data is for non-commercial use only. Citations
+read `Vulg. Mt 5.3` and `Vulg. 1 Cor 13.12`.
+
+The reader is built like the Gothic and Old Church Slavonic Readers, by `scripts/core/proiel-bible.ts`,
+and shares the Latin pack's grammar labels and search. PROIEL numbers the verses as its Greek New
+Testament does and the Douay-Rheims as the Clementine Vulgate does; `corpora/vulgate/alignment.ts`
+places the verses the two number or divide otherwise.
+
+PROIEL leaves about a thousand verses unannotated, nearly all of Hebrews, the Catholic Epistles and
+1 Timothy, and annotates only part of a few dozen more. Those rows print the Clementine Vulgate (1592,
+from eBible.org), with its punctuation, in the treebank's letters. Each book's introduction names its
+Clementine verses.
+
+`corpora/vulgate/tools/tag.ts` tagged them once with UDPipe 2 (`latin-proiel-ud-2.17-251125`, trained
+on PROIEL, **CC BY-NC-SA 4.0** output), dividing words and converting tags as the treebank's are, into
+pinned CoNLL-U in `data/clementine/`. `tools/lemmas.ts` fixes the lemmas UDPipe makes up or spells
+otherwise.
+
+`tools/corrections/` holds a language model's review of every word the tagging flagged and of a random
+sample of 1,000 words. 65 of the sample were wrong, mostly in case or gender, so about one unreviewed
+word in twenty may still be.
+
+Wiktionary covers the lemmas of 98 words in 100 that are not names, and the word panel adds the
+Greek each word translates (PROIEL aligns four words in five), as in the Old Church Slavonic Reader.
+Credits are in `corpora/vulgate/Sources.astro`.
+
 ## The Nibelungenlied Reader
 
 The Nibelungenlied, one work per adventure and one row per stanza, beside George Henry Needler's
@@ -692,6 +723,7 @@ READER=machiavelli bun run fetch # Ricci, Thomson, Liber Liber's Arte and Discor
 READER=muqaddimah bun run fetch  # OpenITI text, Lane's Lexicon; the CoNLL-U, English and Wiktionary extract are in the repo
 READER=slavonic bun run fetch    # PROIEL's Marianus and Greek New Testament, KJV, Dodson (about 50 MB); the Wiktionary extract is in the repo
 READER=gothic bun run fetch      # PROIEL's Gothic Bible and Greek New Testament, KJV, Dodson (about 50 MB); the Wiktionary extract is in the repo
+READER=vulgate bun run fetch     # PROIEL's Vulgate and Greek New Testament, eBible's Douay-Rheims and Clementine Vulgate, Dodson (about 60 MB); the tagged Clementine verses and the Wiktionary extract are in the repo
 READER=nibelungen bun run fetch  # MHDBDB's TEI and lexicon, Needler, Wright (about 50 MB); the tags and the Wiktionary extract are in the repo
 READER=bogdanov bun run fetch    # RoyalLib FB2 of Empiriomonism (456 KB); CoNLL-U, English TSVs and the Wiktionary extract are in the repo
 # then READER=<id> bun run data and bun run build:<id> for each
@@ -851,9 +883,10 @@ scripts/core/        what every build shares: outputs, data types, analysis tabl
   `morph.ts` labels UD_Russian-SynTagRus morphology via `src/lang/ud.ts` (mapping `Loc` to
   prepositional and `Voice=Mid` to reflexive). `build/morph.ts` normalizes SynTagRus CoNLL-U features.
 - `scripts/core/proiel-bible.ts` builds a reader of New Testament books from a PROIEL treebank:
-  rows by King James verse, Wiktionary entries (`scripts/core/wiktionary.ts`) and the Greek each
-  lemma translates (`packs/grc/build/equivalents.ts`). `scripts/core/fetch.ts` downloads pinned
-  sources and keeps a reader's Wiktionary extract.
+  rows by an English Bible's verses, verses the treebank lacks from a tagged supplement, Wiktionary
+  entries (`scripts/core/wiktionary.ts`) and the Greek each lemma translates
+  (`packs/grc/build/equivalents.ts`). `scripts/core/fetch.ts` downloads pinned sources (a zip
+  member by its own hash) and keeps a reader's Wiktionary extract.
 - `corpora/edda/`: the Edda build (`build.ts`, `catalog.ts`) and its parsers (`lib/`: `eae.ts`,
   `bugge.ts`, `bellows.ts`, `snorra.ts`, Bellows's name index `names.ts`). It fails if an
   alignment misses or repeats a unit. `alignment/<slug>.json` is the curated row-by-row crosswalk
@@ -879,6 +912,10 @@ scripts/core/        what every build shares: outputs, data types, analysis tabl
   block of `sources.ts`) and `extract.ts` (the Wiktionary extract). The English is
   `corpora/muqaddimah/data/en/<unit>.tsv`, one line per row, with translator's notes in
   `data/notes.tsv`.
+- `corpora/vulgate/tools/`: `tag.ts` tags the Clementine verses the treebank lacks with UDPipe into
+  `data/clementine/<book>.conllu`, applying `lemmas.ts` (lemmas UDPipe gets wrong everywhere) and
+  `corrections/*.json` (the review's analyses by verse, form and occurrence); it stops on a
+  correction no word uses. Re-pin `CLEMENTINE_SHA` and rerun `fetch.ts --kaikki` after tagging.
 - `src/pages/`: home, works and collection pages (`[slug]`, rendering `src/components/WorkPage.astro`
   or `CollectionPage.astro`), search, lexicon, sources.
 

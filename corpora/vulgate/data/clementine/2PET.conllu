@@ -1,0 +1,1463 @@
+# sent_id = 2PET 1.1
+# text = Simon Petrus, servus et apostolus Iesu Christi, iis qui coaequalem nobiscum sortiti sunt fidem in iustitia Dei nostri, et Salvatoris Iesu Christi.
+1	Simon	Simon	PROPN	_	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	Petrus	Petrus	PROPN	_	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	servus	servus	NOUN	_	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+5	et	et	CCONJ	_	_	_	_	_	_
+6	apostolus	apostolus	NOUN	_	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+7	Iesu	Iesus	PROPN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+8	Christi	Christus	PROPN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	iis	is	PRON	_	Case=Dat|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+11	qui	qui	PRON	_	Case=Nom|Gender=Masc|Number=Plur|PronType=Rel	_	_	_	_
+12	coaequalem	coaequalis	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem,Masc|Number=Sing	_	_	_	_
+13-14	nobiscum	_	_	_	_	_	_	_	_
+13	nobis	nos	PRON	_	Case=Abl|Gender=Masc|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+14	cum	cum	ADP	_	_	_	_	_	_
+15	sortiti	sortior	VERB	_	Aspect=Perf|Case=Nom|Deponent=Yes|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+16	sunt	sum	AUX	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	fidem	fides	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+18	in	in	ADP	_	_	_	_	_	_
+19	iustitia	iustitia	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	_
+20	Dei	deus	NOUN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+21	nostri	noster	DET	_	Case=Gen|Gender=Masc|Number=Sing|Number[psor]=Plur|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	et	et	CCONJ	_	_	_	_	_	_
+24	Salvatoris	salvator	NOUN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+25	Iesu	Iesus	PROPN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+26	Christi	Christus	PROPN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 1.2
+# text = Gratia vobis, et pax adimpleatur in cognitione Dei, et Christi Iesu Domini nostri:
+1	Gratia	gratia	NOUN	_	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	vobis	vos	PRON	_	Case=Dat|Gender=Masc|Number=Plur|Person=2|PronType=Prs	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	et	et	CCONJ	_	_	_	_	_	_
+5	pax	pax	NOUN	_	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+6	adimpleatur	adimpleo	VERB	_	Aspect=Imp|Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+7	in	in	ADP	_	_	_	_	_	_
+8	cognitione	cognitio	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	_
+9	Dei	deus	NOUN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	et	et	CCONJ	_	_	_	_	_	_
+12	Christi	Christus	PROPN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+13	Iesu	Iesus	PROPN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+14	Domini	dominus	NOUN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+15	nostri	noster	DET	_	Case=Gen|Gender=Masc|Number=Sing|Number[psor]=Plur|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	SpaceAfter=No
+16	:	:	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 1.3
+# text = Quomodo omnia nobis divinae virtutis suae, quae ad vitam et pietatem donata sunt, per cognitionem eius, qui vocavit nos propria gloria, et virtute,
+1	Quomodo	quomodo	ADV	_	PronType=Int	_	_	_	_
+2	omnia	omnis	PRON	_	Case=Nom|Gender=Neut|Number=Plur|PronType=Ind	_	_	_	_
+3	nobis	nos	PRON	_	Case=Dat|Gender=Masc|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+4	divinae	divinus	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+5	virtutis	virtus	NOUN	_	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+6	suae	suus	DET	_	Case=Gen|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	quae	qui	PRON	_	Case=Nom|Gender=Neut|Number=Plur|PronType=Rel	_	_	_	_
+9	ad	ad	ADP	_	_	_	_	_	_
+10	vitam	vita	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+11	et	et	CCONJ	_	_	_	_	_	_
+12	pietatem	pietas	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+13	donata	dono	VERB	_	Aspect=Perf|Case=Nom|Gender=Neut|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+14	sunt	sum	AUX	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	per	per	ADP	_	_	_	_	_	_
+17	cognitionem	cognitio	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+18	eius	is	PRON	_	Case=Gen|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	qui	qui	PRON	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Rel	_	_	_	_
+21	vocavit	voco	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+22	nos	nos	PRON	_	Case=Acc|Gender=Masc|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+23	propria	proprius	ADJ	_	Case=Abl|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+24	gloria	gloria	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	et	et	CCONJ	_	_	_	_	_	_
+27	virtute	virtus	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 1.4
+# text = per quem maxima, et pretiosa nobis promissa donavit: ut per haec efficiamini divinae consortes naturae: fugientes eius, quae in mundo est, concupiscentiae corruptionem.
+1	per	per	ADP	_	_	_	_	_	_
+2	quem	qui	PRON	_	Case=Acc|Gender=Masc|Number=Sing|PronType=Rel	_	_	_	_
+3	maxima	magnus	ADJ	_	Case=Nom|Degree=Abs|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	et	et	CCONJ	_	_	_	_	_	_
+6	pretiosa	pretiosus	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+7	nobis	nos	PRON	_	Case=Dat|Gender=Masc|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+8	promissa	promissum	NOUN	_	Case=Acc|Gender=Neut|Number=Plur	_	_	_	_
+9	donavit	dono	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+10	:	:	PUNCT	_	_	_	_	_	_
+11	ut	ut	SCONJ	_	_	_	_	_	_
+12	per	per	ADP	_	_	_	_	_	_
+13	haec	hic	PRON	_	Case=Acc|Gender=Neut|Number=Plur|PronType=Dem	_	_	_	_
+14	efficiamini	efficio	VERB	_	Aspect=Imp|Mood=Sub|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+15	divinae	divinus	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+16	consortes	consors	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+17	naturae	natura	NOUN	_	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+18	:	:	PUNCT	_	_	_	_	_	_
+19	fugientes	fugio	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	_
+20	eius	is	PRON	_	Case=Gen|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	quae	qui	PRON	_	Case=Nom|Gender=Fem|Number=Sing|PronType=Rel	_	_	_	_
+23	in	in	ADP	_	_	_	_	_	_
+24	mundo	mundus	NOUN	_	Case=Abl|Gender=Masc|Number=Sing	_	_	_	_
+25	est	sum	AUX	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	_	_	_	_	_	_
+27	concupiscentiae	concupiscentia	NOUN	_	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+28	corruptionem	corruptio	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+29	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 1.5
+# text = Vos autem curam omnem subinferentes, ministrate in fide vestra virtutem, in virtute autem scientiam,
+1	Vos	vos	PRON	_	Case=Nom|Gender=Masc|Number=Plur|Person=2|PronType=Prs	_	_	_	_
+2	autem	autem	ADV	_	_	_	_	_	_
+3	curam	cura	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+4	omnem	omnis	DET	_	Case=Acc|Gender=Fem,Masc|Number=Sing|PronType=Ind	_	_	_	_
+5	subinferentes	subinfero	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	ministrate	ministro	VERB	_	Aspect=Imp|Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+8	in	in	ADP	_	_	_	_	_	_
+9	fide	fides	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	_
+10	vestra	vester	DET	_	Case=Abl|Gender=Fem|Number=Sing|Number[psor]=Plur|Person[psor]=2|Poss=Yes|PronType=Prs	_	_	_	_
+11	virtutem	virtus	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	in	in	ADP	_	_	_	_	_	_
+14	virtute	virtus	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	_
+15	autem	autem	ADV	_	_	_	_	_	_
+16	scientiam	scientia	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 1.6
+# text = in scientia autem abstinentiam, in abstinentia autem patientiam, in patientia autem pietatem,
+1	in	in	ADP	_	_	_	_	_	_
+2	scientia	scientia	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	_
+3	autem	autem	ADV	_	_	_	_	_	_
+4	abstinentiam	abstinentia	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	in	in	ADP	_	_	_	_	_	_
+7	abstinentia	abstinentia	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	_
+8	autem	autem	ADV	_	_	_	_	_	_
+9	patientiam	patientia	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	in	in	ADP	_	_	_	_	_	_
+12	patientia	patientia	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	_
+13	autem	autem	ADV	_	_	_	_	_	_
+14	pietatem	pietas	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 1.7
+# text = in pietate autem amorem fraternitatis, in amore autem fraternitatis caritatem.
+1	in	in	ADP	_	_	_	_	_	_
+2	pietate	pietas	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	_
+3	autem	autem	ADV	_	_	_	_	_	_
+4	amorem	amor	NOUN	_	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+5	fraternitatis	fraternitas	NOUN	_	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	in	in	ADP	_	_	_	_	_	_
+8	amore	amor	NOUN	_	Case=Abl|Gender=Masc|Number=Sing	_	_	_	_
+9	autem	autem	ADV	_	_	_	_	_	_
+10	fraternitatis	fraternitas	NOUN	_	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+11	caritatem	caritas	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 1.8
+# text = Haec enim si vobiscum adsint, et superent, non vacuos nec sine fructu vos constituent in Domini nostri Iesu Christi cognitione.
+1	Haec	hic	PRON	_	Case=Nom|Gender=Neut|Number=Plur|PronType=Dem	_	_	_	_
+2	enim	enim	ADV	_	_	_	_	_	_
+3	si	si	SCONJ	_	_	_	_	_	_
+4-5	vobiscum	_	_	_	_	_	_	_	_
+4	vobis	vos	PRON	_	Case=Abl|Gender=Masc|Number=Plur|Person=2|PronType=Prs	_	_	_	_
+5	cum	cum	ADP	_	_	_	_	_	_
+6	adsint	adsum	VERB	_	Aspect=Imp|Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	et	et	CCONJ	_	_	_	_	_	_
+9	superent	supero	VERB	_	Aspect=Imp|Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	non	non	ADV	_	Polarity=Neg	_	_	_	_
+12	vacuos	vacuus	ADJ	_	Case=Acc|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+13	nec	neque	ADV	_	_	_	_	_	_
+14	sine	sine	ADP	_	_	_	_	_	_
+15	fructu	fructus	NOUN	_	Case=Abl|Gender=Masc|Number=Sing	_	_	_	_
+16	vos	vos	PRON	_	Case=Acc|Gender=Masc|Number=Plur|Person=2|PronType=Prs	_	_	_	_
+17	constituent	constituo	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+18	in	in	ADP	_	_	_	_	_	_
+19	Domini	dominus	NOUN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+20	nostri	noster	DET	_	Case=Gen|Gender=Masc|Number=Sing|Number[psor]=Plur|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	_
+21	Iesu	Iesus	PROPN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+22	Christi	Christus	PROPN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+23	cognitione	cognitio	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 1.9
+# text = Cui enim non praesto sunt haec, caecus est, et manu tentans, oblivionem accipiens purgationis veterum suorum delictorum.
+1	Cui	qui	PRON	_	Case=Dat|Gender=Masc|Number=Sing|PronType=Rel	_	_	_	_
+2	enim	enim	ADV	_	_	_	_	_	_
+3	non	non	ADV	_	Polarity=Neg	_	_	_	_
+4	praesto	praesto	ADV	_	_	_	_	_	_
+5	sunt	sum	AUX	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	haec	hic	PRON	_	Case=Nom|Gender=Neut|Number=Plur|PronType=Dem	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	caecus	caecus	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+9	est	sum	AUX	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	et	et	CCONJ	_	_	_	_	_	_
+12	manu	manus	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	_
+13	tentans	tempto	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	oblivionem	oblivio	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+16	accipiens	accipio	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+17	purgationis	purgatio	NOUN	_	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+18	veterum	vetus	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+19	suorum	suus	DET	_	Case=Gen|Gender=Masc|Number=Plur|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+20	delictorum	delictum	NOUN	_	Case=Gen|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 1.10
+# text = Quapropter fratres, magis satagite ut per bona opera certam vestram vocationem, et electionem faciatis: haec enim facientes, non peccabitis aliquando.
+1	Quapropter	quapropter	ADV	_	PronType=Rel	_	_	_	_
+2	fratres	frater	NOUN	_	Case=Voc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	magis	magis	ADV	_	Degree=Cmp	_	_	_	_
+5	satagite	satago	VERB	_	Aspect=Imp|Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+6	ut	ut	SCONJ	_	_	_	_	_	_
+7	per	per	ADP	_	_	_	_	_	_
+8	bona	bonus	ADJ	_	Case=Acc|Degree=Pos|Gender=Neut|Number=Plur	_	_	_	_
+9	opera	opus	NOUN	_	Case=Acc|Gender=Neut|Number=Plur	_	_	_	_
+10	certam	certus	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+11	vestram	vester	DET	_	Case=Acc|Gender=Fem|Number=Sing|Number[psor]=Plur|Person[psor]=2|Poss=Yes|PronType=Prs	_	_	_	_
+12	vocationem	vocatio	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	et	et	CCONJ	_	_	_	_	_	_
+15	electionem	electio	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+16	faciatis	facio	VERB	_	Aspect=Imp|Mood=Sub|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+17	:	:	PUNCT	_	_	_	_	_	_
+18	haec	hic	PRON	_	Case=Acc|Gender=Neut|Number=Plur|PronType=Dem	_	_	_	_
+19	enim	enim	ADV	_	_	_	_	_	_
+20	facientes	facio	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	non	non	ADV	_	Polarity=Neg	_	_	_	_
+23	peccabitis	pecco	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=2|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+24	aliquando	aliquando	ADV	_	_	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 1.11
+# text = Sic enim abundanter ministrabitur vobis introitus in aeternum regnum Domini nostri et Salvatoris Iesu Christi.
+1	Sic	sic	ADV	_	_	_	_	_	_
+2	enim	enim	ADV	_	_	_	_	_	_
+3	abundanter	abundanter	ADV	_	_	_	_	_	_
+4	ministrabitur	ministro	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Pass	_	_	_	_
+5	vobis	vos	PRON	_	Case=Dat|Gender=Masc|Number=Plur|Person=2|PronType=Prs	_	_	_	_
+6	introitus	introitus	NOUN	_	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+7	in	in	ADP	_	_	_	_	_	_
+8	aeternum	aeternus	ADJ	_	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+9	regnum	regnum	NOUN	_	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+10	Domini	dominus	NOUN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+11	nostri	noster	DET	_	Case=Gen|Gender=Masc|Number=Sing|Number[psor]=Plur|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	_
+12	et	et	CCONJ	_	_	_	_	_	_
+13	Salvatoris	salvator	NOUN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+14	Iesu	Iesus	PROPN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+15	Christi	Christus	PROPN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 1.12
+# text = Propter quod incipiam vos semper commonere de his: et quidem scientes et confirmatos vos in praesenti veritate.
+1	Propter	propter	ADP	_	_	_	_	_	_
+2	quod	qui	PRON	_	Case=Acc|Gender=Neut|Number=Sing|PronType=Rel	_	_	_	_
+3	incipiam	incipio	VERB	_	Aspect=Imp|Mood=Sub|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+4	vos	vos	PRON	_	Case=Acc|Gender=Masc|Number=Plur|Person=2|PronType=Prs	_	_	_	_
+5	semper	semper	ADV	_	_	_	_	_	_
+6	commonere	commoneo	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	his	hic	PRON	_	Case=Abl|Gender=Masc|Number=Plur|PronType=Dem	_	_	_	SpaceAfter=No
+9	:	:	PUNCT	_	_	_	_	_	_
+10	et	et	CCONJ	_	_	_	_	_	_
+11	quidem	quidem	ADV	_	_	_	_	_	_
+12	scientes	scio	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	_
+13	et	et	CCONJ	_	_	_	_	_	_
+14	confirmatos	confirmo	VERB	_	Aspect=Perf|Case=Acc|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+15	vos	vos	PRON	_	Case=Acc|Gender=Masc|Number=Plur|Person=2|PronType=Prs	_	_	_	_
+16	in	in	ADP	_	_	_	_	_	_
+17	praesenti	praesens	ADJ	_	Case=Abl|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+18	veritate	veritas	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 1.13
+# text = Iustum autem arbitror quamdiu sum in hoc tabernaculo, suscitare vos in commonitione:
+1	Iustum	iustus	ADJ	_	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+2	autem	autem	ADV	_	_	_	_	_	_
+3	arbitror	arbitror	VERB	_	Aspect=Imp|Deponent=Yes|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+4	quamdiu	quamdiu	ADV	_	PronType=Rel	_	_	_	_
+5	sum	sum	AUX	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	in	in	ADP	_	_	_	_	_	_
+7	hoc	hic	DET	_	Case=Abl|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+8	tabernaculo	tabernaculum	NOUN	_	Case=Abl|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	suscitare	suscito	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+11	vos	vos	PRON	_	Case=Acc|Gender=Masc|Number=Plur|Person=2|PronType=Prs	_	_	_	_
+12	in	in	ADP	_	_	_	_	_	_
+13	commonitione	commonitio	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+14	:	:	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 1.14
+# text = certus quod velox est depositio tabernaculi mei secundum quod et Dominus noster Iesus Christus significavit mihi.
+1	certus	certus	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+2	quod	quod	SCONJ	_	_	_	_	_	_
+3	velox	velox	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+4	est	sum	AUX	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	depositio	depositio	NOUN	_	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+6	tabernaculi	tabernaculum	NOUN	_	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+7	mei	meus	DET	_	Case=Gen|Gender=Masc,Neut|Number=Sing|Number[psor]=Sing|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	_
+8	secundum	secundum	ADP	_	_	_	_	_	_
+9	quod	qui	PRON	_	Case=Acc|Gender=Neut|Number=Sing|PronType=Rel	_	_	_	_
+10	et	et	ADV	_	_	_	_	_	_
+11	Dominus	dominus	NOUN	_	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+12	noster	noster	DET	_	Case=Nom|Gender=Masc|Number=Sing|Number[psor]=Plur|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	_
+13	Iesus	Iesus	PROPN	_	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+14	Christus	Christus	PROPN	_	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+15	significavit	significo	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+16	mihi	ego	PRON	_	Case=Dat|Gender=Masc|Number=Sing|Person=1|PronType=Prs	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 1.15
+# text = Dabo autem operam et frequenter habere vos post obitum meum, ut horum memoriam faciatis.
+1	Dabo	do	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=1|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+2	autem	autem	ADV	_	_	_	_	_	_
+3	operam	opera	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+4	et	et	ADV	_	_	_	_	_	_
+5	frequenter	frequenter	ADV	_	_	_	_	_	_
+6	habere	habeo	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+7	vos	vos	PRON	_	Case=Acc|Gender=Masc|Number=Plur|Person=2|PronType=Prs	_	_	_	_
+8	post	post	ADP	_	_	_	_	_	_
+9	obitum	obitus	NOUN	_	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+10	meum	meus	DET	_	Case=Acc|Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	ut	ut	SCONJ	_	_	_	_	_	_
+13	horum	hic	PRON	_	Case=Gen|Gender=Masc|Number=Plur|PronType=Dem	_	_	_	_
+14	memoriam	memoria	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+15	faciatis	facio	VERB	_	Aspect=Imp|Mood=Sub|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 1.16
+# text = Non enim doctas fabulas secuti notam fecimus vobis Domini nostri Iesu Christi virtutem et praesentiam: sed speculatores facti illius magnitudinis.
+1	Non	non	ADV	_	Polarity=Neg	_	_	_	_
+2	enim	enim	ADV	_	_	_	_	_	_
+3	doctas	doceo	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+4	fabulas	fabula	NOUN	_	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+5	secuti	sequor	VERB	_	Aspect=Perf|Case=Nom|Deponent=Yes|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+6	notam	notus	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+7	fecimus	facio	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+8	vobis	vos	PRON	_	Case=Dat|Gender=Masc|Number=Plur|Person=2|PronType=Prs	_	_	_	_
+9	Domini	dominus	NOUN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+10	nostri	noster	DET	_	Case=Gen|Gender=Masc|Number=Sing|Number[psor]=Plur|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	_
+11	Iesu	Iesus	PROPN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+12	Christi	Christus	PROPN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+13	virtutem	virtus	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+14	et	et	CCONJ	_	_	_	_	_	_
+15	praesentiam	praesentia	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+16	:	:	PUNCT	_	_	_	_	_	_
+17	sed	sed	CCONJ	_	_	_	_	_	_
+18	speculatores	speculator	NOUN	_	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+19	facti	facio	VERB	_	Aspect=Perf|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+20	illius	ille	DET	_	Case=Gen|Number=Sing|PronType=Dem	_	_	_	_
+21	magnitudinis	magnitudo	NOUN	_	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 1.17
+# text = Accipiens enim a Deo Patre honorem et gloriam, voce delapsa ad eum huiuscemodi a magnifica gloria: Hic est Filius meus dilectus, in quo mihi complacui, ipsum audite.
+1	Accipiens	accipio	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+2	enim	enim	ADV	_	_	_	_	_	_
+3	a	ab	ADP	_	_	_	_	_	_
+4	Deo	deus	NOUN	_	Case=Abl|Gender=Masc|Number=Sing	_	_	_	_
+5	Patre	pater	NOUN	_	Case=Abl|Gender=Masc|Number=Sing	_	_	_	_
+6	honorem	honor	NOUN	_	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+7	et	et	CCONJ	_	_	_	_	_	_
+8	gloriam	gloria	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	voce	vox	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	_
+11	delapsa	delabor	VERB	_	Aspect=Perf|Case=Abl|Deponent=Yes|Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+12	ad	ad	ADP	_	_	_	_	_	_
+13	eum	is	PRON	_	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+14	huiuscemodi	huiuscemodi	ADJ	_	_	_	_	_	_
+15	a	ab	ADP	_	_	_	_	_	_
+16	magnifica	magnificus	ADJ	_	Case=Abl|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+17	gloria	gloria	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+18	:	:	PUNCT	_	_	_	_	_	_
+19	Hic	hic	PRON	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+20	est	sum	AUX	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+21	Filius	filius	NOUN	_	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+22	meus	meus	DET	_	Case=Nom|Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	_
+23	dilectus	diligo	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	_	_	_	_	_	_
+25	in	in	ADP	_	_	_	_	_	_
+26	quo	qui	PRON	_	Case=Abl|Gender=Masc|Number=Sing|PronType=Rel	_	_	_	_
+27	mihi	ego	PRON	_	Case=Dat|Gender=Masc|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+28	complacui	complaceo	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	_	_	_	_	_	_
+30	ipsum	ipse	PRON	_	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+31	audite	audio	VERB	_	Aspect=Imp|Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+32	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 1.18
+# text = Et hanc vocem nos audivimus de caelo allatam, cum essemus cum ipso in monte sancto.
+1	Et	et	CCONJ	_	_	_	_	_	_
+2	hanc	hic	DET	_	Case=Acc|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+3	vocem	vox	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+4	nos	nos	PRON	_	Case=Nom|Gender=Masc|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+5	audivimus	audio	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	caelo	caelum	NOUN	_	Case=Abl|Gender=Neut|Number=Sing	_	_	_	_
+8	allatam	affero	VERB	_	Aspect=Perf|Case=Acc|Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	cum	cum	SCONJ	_	_	_	_	_	_
+11	essemus	sum	AUX	_	Aspect=Imp|Mood=Sub|Number=Plur|Person=1|Tense=Past|VerbForm=Fin	_	_	_	_
+12	cum	cum	ADP	_	_	_	_	_	_
+13	ipso	ipse	PRON	_	Case=Abl|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+14	in	in	ADP	_	_	_	_	_	_
+15	monte	mons	NOUN	_	Case=Abl|Gender=Masc|Number=Sing	_	_	_	_
+16	sancto	sanctus	ADJ	_	Case=Abl|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 1.19
+# text = Et habemus firmiorem propheticum sermonem: cui benefacitis attendentes quasi lucernae lucenti in caliginoso loco donec dies elucescat, et lucifer oriatur in cordibus vestris:
+1	Et	et	CCONJ	_	_	_	_	_	_
+2	habemus	habeo	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+3	firmiorem	firmus	ADJ	_	Case=Acc|Degree=Cmp|Gender=Fem,Masc|Number=Sing	_	_	_	_
+4	propheticum	propheticus	ADJ	_	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+5	sermonem	sermo	NOUN	_	Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+6	:	:	PUNCT	_	_	_	_	_	_
+7	cui	qui	PRON	_	Case=Dat|Gender=Masc|Number=Sing|PronType=Rel	_	_	_	_
+8	benefacitis	benefacio	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+9	attendentes	attendo	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	_
+10	quasi	quasi	ADV	_	_	_	_	_	_
+11	lucernae	lucerna	NOUN	_	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+12	lucenti	luceo	VERB	_	Aspect=Imp|Case=Dat|Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+13	in	in	ADP	_	_	_	_	_	_
+14	caliginoso	caliginosus	ADJ	_	Case=Abl|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+15	loco	locus	NOUN	_	Case=Abl|Gender=Masc|Number=Sing	_	_	_	_
+16	donec	donec	SCONJ	_	_	_	_	_	_
+17	dies	dies	NOUN	_	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+18	elucescat	elucesco	VERB	_	Aspect=Imp|Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	et	et	CCONJ	_	_	_	_	_	_
+21	lucifer	lucifer	NOUN	_	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+22	oriatur	orior	VERB	_	Aspect=Imp|Deponent=Yes|Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+23	in	in	ADP	_	_	_	_	_	_
+24	cordibus	cor	NOUN	_	Case=Abl|Gender=Neut|Number=Plur	_	_	_	_
+25	vestris	vester	DET	_	Case=Abl|Gender=Neut|Number=Plur|Number[psor]=Plur|Person[psor]=2|Poss=Yes|PronType=Prs	_	_	_	SpaceAfter=No
+26	:	:	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 1.20
+# text = hoc primum intelligentes quod omnis prophetia Scripturae propria interpretatione non fit.
+1	hoc	hic	PRON	_	Case=Acc|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+2	primum	primum	ADV	_	_	_	_	_	_
+3	intelligentes	intellego	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	_
+4	quod	quod	SCONJ	_	_	_	_	_	_
+5	omnis	omnis	DET	_	Case=Nom|Gender=Fem|Number=Sing|PronType=Ind	_	_	_	_
+6	prophetia	prophetia	NOUN	_	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+7	Scripturae	scriptura	NOUN	_	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+8	propria	proprius	ADJ	_	Case=Abl|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+9	interpretatione	interpretatio	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	_
+10	non	non	ADV	_	Polarity=Neg	_	_	_	_
+11	fit	fio	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 1.21
+# text = Non enim voluntate humana allata est aliquando prophetia: sed Spiritu Sancto inspirati, locuti sunt sancti Dei homines.
+1	Non	non	ADV	_	Polarity=Neg	_	_	_	_
+2	enim	enim	ADV	_	_	_	_	_	_
+3	voluntate	voluntas	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	_
+4	humana	humanus	ADJ	_	Case=Abl|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+5	allata	affero	VERB	_	Aspect=Perf|Case=Nom|Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+6	est	sum	AUX	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	aliquando	aliquando	ADV	_	_	_	_	_	_
+8	prophetia	prophetia	NOUN	_	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+9	:	:	PUNCT	_	_	_	_	_	_
+10	sed	sed	CCONJ	_	_	_	_	_	_
+11	Spiritu	spiritus	NOUN	_	Case=Abl|Gender=Masc|Number=Sing	_	_	_	_
+12	Sancto	sanctus	ADJ	_	Case=Abl|Degree=Pos|Gender=Masc,Neut|Number=Sing	_	_	_	_
+13	inspirati	inspiro	VERB	_	Aspect=Perf|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	locuti	loquor	VERB	_	Aspect=Perf|Case=Nom|Deponent=Yes|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+16	sunt	sum	AUX	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	sancti	sanctus	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+18	Dei	deus	NOUN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+19	homines	homo	NOUN	_	Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 2.1
+# text = Fuerunt vero et pseudoprophetae in populo, sicut et in vobis erunt magistri mendaces, qui introducent sectas perditionis: et eum qui emit eos, Dominum negant, superducentes sibi celerem perditionem.
+1	Fuerunt	sum	AUX	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+2	vero	vero	ADV	_	_	_	_	_	_
+3	et	et	ADV	_	_	_	_	_	_
+4	pseudoprophetae	pseudopropheta	NOUN	_	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+5	in	in	ADP	_	_	_	_	_	_
+6	populo	populus	NOUN	_	Case=Abl|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	sicut	sicut	ADV	_	PronType=Rel	_	_	_	_
+9	et	et	ADV	_	_	_	_	_	_
+10	in	in	ADP	_	_	_	_	_	_
+11	vobis	vos	PRON	_	Case=Abl|Gender=Masc|Number=Plur|Person=2|PronType=Prs	_	_	_	_
+12	erunt	sum	AUX	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Fut|VerbForm=Fin	_	_	_	_
+13	magistri	magister	NOUN	_	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+14	mendaces	mendax	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	qui	qui	PRON	_	Case=Nom|Gender=Masc|Number=Plur|PronType=Rel	_	_	_	_
+17	introducent	introduco	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+18	sectas	secta	NOUN	_	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+19	perditionis	perditio	NOUN	_	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+20	:	:	PUNCT	_	_	_	_	_	_
+21	et	et	CCONJ	_	_	_	_	_	_
+22	eum	is	PRON	_	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+23	qui	qui	PRON	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Rel	_	_	_	_
+24	emit	emo	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+25	eos	is	PRON	_	Case=Acc|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	_	_	_	_	_	_
+27	Dominum	dominus	NOUN	_	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+28	negant	nego	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	_	_	_	_	_	_
+30	superducentes	superduco	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	_
+31	sibi	se	PRON	_	Case=Dat|Gender=Masc|Number=Plur|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+32	celerem	celer	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+33	perditionem	perditio	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+34	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 2.2
+# text = Et multi sequentur eorum luxurias, per quos via veritatis blasphemabitur:
+1	Et	et	CCONJ	_	_	_	_	_	_
+2	multi	multus	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+3	sequentur	sequor	VERB	_	Aspect=Imp|Deponent=Yes|Mood=Ind|Number=Plur|Person=3|Tense=Fut|VerbForm=Fin|Voice=Pass	_	_	_	_
+4	eorum	is	PRON	_	Case=Gen|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+5	luxurias	luxuria	NOUN	_	Case=Acc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	per	per	ADP	_	_	_	_	_	_
+8	quos	qui	PRON	_	Case=Acc|Gender=Masc|Number=Plur|PronType=Rel	_	_	_	_
+9	via	via	NOUN	_	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+10	veritatis	veritas	NOUN	_	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+11	blasphemabitur	blasphemo	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Pass	_	_	_	SpaceAfter=No
+12	:	:	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 2.3
+# text = et in avaritia fictis verbis de vobis negotiabuntur: quibus iudicium iam olim non cessat: et perditio eorum non dormitat.
+1	et	et	CCONJ	_	_	_	_	_	_
+2	in	in	ADP	_	_	_	_	_	_
+3	avaritia	avaritia	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	_
+4	fictis	fingo	VERB	_	Aspect=Perf|Case=Abl|Gender=Neut|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+5	verbis	verbum	NOUN	_	Case=Abl|Gender=Neut|Number=Plur	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	vobis	vos	PRON	_	Case=Abl|Gender=Masc|Number=Plur|Person=2|PronType=Prs	_	_	_	_
+8	negotiabuntur	negotior	VERB	_	Aspect=Imp|Deponent=Yes|Mood=Ind|Number=Plur|Person=3|Tense=Fut|VerbForm=Fin|Voice=Pass	_	_	_	SpaceAfter=No
+9	:	:	PUNCT	_	_	_	_	_	_
+10	quibus	qui	PRON	_	Case=Dat|Gender=Masc|Number=Plur|PronType=Rel	_	_	_	_
+11	iudicium	iudicium	NOUN	_	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+12	iam	iam	ADV	_	_	_	_	_	_
+13	olim	olim	ADV	_	_	_	_	_	_
+14	non	non	ADV	_	Polarity=Neg	_	_	_	_
+15	cessat	cesso	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+16	:	:	PUNCT	_	_	_	_	_	_
+17	et	et	CCONJ	_	_	_	_	_	_
+18	perditio	perditio	NOUN	_	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+19	eorum	is	PRON	_	Case=Gen|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+20	non	non	ADV	_	Polarity=Neg	_	_	_	_
+21	dormitat	dormito	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 2.4
+# text = Si enim Deus angelis peccantibus non pepercit, sed rudentibus inferni detractos in tartarum tradidit cruciandos, in iudicium reservari.
+1	Si	si	SCONJ	_	_	_	_	_	_
+2	enim	enim	ADV	_	_	_	_	_	_
+3	Deus	deus	NOUN	_	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	angelis	angelus	NOUN	_	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+5	peccantibus	pecco	VERB	_	Aspect=Imp|Case=Dat|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	_
+6	non	non	ADV	_	Polarity=Neg	_	_	_	_
+7	pepercit	parco	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	sed	sed	CCONJ	_	_	_	_	_	_
+10	rudentibus	rudens	NOUN	_	Case=Abl|Gender=Masc|Number=Plur	_	_	_	_
+11	inferni	infernus	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+12	detractos	detraho	VERB	_	Aspect=Perf|Case=Acc|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+13	in	in	ADP	_	_	_	_	_	_
+14	tartarum	tartarus	NOUN	_	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+15	tradidit	trado	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+16	cruciandos	crucio	VERB	_	Case=Acc|Gender=Masc|Number=Plur|VerbForm=Gdv	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	in	in	ADP	_	_	_	_	_	_
+19	iudicium	iudicium	NOUN	_	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+20	reservari	reservo	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Pass	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 2.5
+# text = Et originali mundo non pepercit, sed octavum Noë iustitiae praeconem custodivit, diluvium mundo impiorum inducens.
+1	Et	et	CCONJ	_	_	_	_	_	_
+2	originali	originalis	ADJ	_	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+3	mundo	mundus	NOUN	_	Case=Abl|Gender=Masc|Number=Sing	_	_	_	_
+4	non	non	ADV	_	Polarity=Neg	_	_	_	_
+5	pepercit	parco	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	sed	sed	CCONJ	_	_	_	_	_	_
+8	octavum	octavus	ADJ	_	Case=Acc|Gender=Masc|Number=Sing|NumType=Ord	_	_	_	_
+9	Noë	Noe	PROPN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+10	iustitiae	iustitia	NOUN	_	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+11	praeconem	praeco	NOUN	_	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+12	custodivit	custodio	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	diluvium	diluvium	NOUN	_	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+15	mundo	mundus	NOUN	_	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+16	impiorum	impius	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+17	inducens	induco	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 2.6
+# text = Et civitates Sodomorum et Gomorrhaeorum in cinerem redigens, eversione damnavit: exemplum eorum, qui impie acturi sunt, ponens:
+1	Et	et	CCONJ	_	_	_	_	_	_
+2	civitates	civitas	NOUN	_	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+3	Sodomorum	Sodoma	PROPN	_	Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+4	et	et	CCONJ	_	_	_	_	_	_
+5	Gomorrhaeorum	Gomorraei	NOUN	_	Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+6	in	in	ADP	_	_	_	_	_	_
+7	cinerem	cinis	NOUN	_	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+8	redigens	redigo	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	eversione	eversio	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	_
+11	damnavit	damno	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+12	:	:	PUNCT	_	_	_	_	_	_
+13	exemplum	exemplum	NOUN	_	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+14	eorum	is	PRON	_	Case=Gen|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	qui	qui	PRON	_	Case=Nom|Gender=Masc|Number=Plur|PronType=Rel	_	_	_	_
+17	impie	impie	ADV	_	_	_	_	_	_
+18	acturi	ago	VERB	_	Aspect=Prosp|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	_
+19	sunt	sum	AUX	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	ponens	pono	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+22	:	:	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 2.7
+# text = et iustum Lot oppressum a nefandorum iniuria, ac luxuriosa conversatione eripuit:
+1	et	et	CCONJ	_	_	_	_	_	_
+2	iustum	iustus	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+3	Lot	Loth	PROPN	_	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	oppressum	opprimo	VERB	_	Aspect=Perf|Case=Acc|Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+5	a	ab	ADP	_	_	_	_	_	_
+6	nefandorum	nefandus	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+7	iniuria	iniuria	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	ac	atque	CCONJ	_	_	_	_	_	_
+10	luxuriosa	luxuriosus	ADJ	_	Case=Abl|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+11	conversatione	conversatio	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	_
+12	eripuit	eripio	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+13	:	:	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 2.8
+# text = aspectu enim, et auditu iustus erat: habitans apud eos, qui de die in diem animam iustam iniquis operibus cruciabant.
+1	aspectu	aspectus	NOUN	_	Case=Abl|Gender=Masc|Number=Sing	_	_	_	_
+2	enim	enim	ADV	_	_	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	et	et	CCONJ	_	_	_	_	_	_
+5	auditu	auditus	NOUN	_	Case=Abl|Gender=Masc|Number=Sing	_	_	_	_
+6	iustus	iustus	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+7	erat	sum	AUX	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+8	:	:	PUNCT	_	_	_	_	_	_
+9	habitans	habito	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+10	apud	apud	ADP	_	_	_	_	_	_
+11	eos	is	PRON	_	Case=Acc|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	qui	qui	PRON	_	Case=Nom|Gender=Masc|Number=Plur|PronType=Rel	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	die	dies	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	_
+16	in	in	ADP	_	_	_	_	_	_
+17	diem	dies	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+18	animam	anima	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+19	iustam	iustus	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+20	iniquis	iniquus	ADJ	_	Case=Abl|Degree=Pos|Number=Plur	_	_	_	_
+21	operibus	opus	NOUN	_	Case=Abl|Gender=Neut|Number=Plur	_	_	_	_
+22	cruciabant	crucio	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 2.9
+# text = Novit Dominus pios de tentatione eripere: iniquos vero in diem iudicii reservare cruciandos.
+1	Novit	nosco	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+2	Dominus	dominus	NOUN	_	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	pios	pius	NOUN	_	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	tentatione	temptatio	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	_
+6	eripere	eripio	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+7	:	:	PUNCT	_	_	_	_	_	_
+8	iniquos	iniquus	ADJ	_	Case=Acc|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+9	vero	vero	ADV	_	_	_	_	_	_
+10	in	in	ADP	_	_	_	_	_	_
+11	diem	dies	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+12	iudicii	iudicium	NOUN	_	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+13	reservare	reservo	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+14	cruciandos	crucio	VERB	_	Case=Acc|Gender=Masc|Number=Plur|VerbForm=Gdv	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 2.10
+# text = Magis autem eos, qui post carnem in concupiscentia immunditiae ambulant, dominationemque contemnunt, audaces, sibi placentes, sectas non metuunt introducere blasphemantes:
+1	Magis	magis	ADV	_	Degree=Cmp	_	_	_	_
+2	autem	autem	ADV	_	_	_	_	_	_
+3	eos	is	PRON	_	Case=Acc|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	qui	qui	PRON	_	Case=Nom|Gender=Masc|Number=Plur|PronType=Rel	_	_	_	_
+6	post	post	ADP	_	_	_	_	_	_
+7	carnem	caro	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+8	in	in	ADP	_	_	_	_	_	_
+9	concupiscentia	concupiscentia	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	_
+10	immunditiae	immunditia	NOUN	_	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+11	ambulant	ambulo	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13-14	dominationemque	_	_	_	_	_	_	_	_
+13	dominationem	dominatio	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+14	que	que	CCONJ	_	_	_	_	_	_
+15	contemnunt	contemno	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	audaces	audax	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	sibi	se	PRON	_	Case=Dat|Gender=Masc|Number=Plur|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+20	placentes	placeo	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	sectas	secta	NOUN	_	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+23	non	non	ADV	_	Polarity=Neg	_	_	_	_
+24	metuunt	metuo	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+25	introducere	introduco	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+26	blasphemantes	blasphemo	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+27	:	:	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 2.11
+# text = ubi angeli fortitudine, et virtute cum sint maiores, non portant adversum se execrabile iudicium.
+1	ubi	ubi	ADV	_	PronType=Rel	_	_	_	_
+2	angeli	angelus	NOUN	_	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+3	fortitudine	fortitudo	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	et	et	CCONJ	_	_	_	_	_	_
+6	virtute	virtus	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	_
+7	cum	cum	SCONJ	_	_	_	_	_	_
+8	sint	sum	AUX	_	Aspect=Imp|Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	maiores	magnus	ADJ	_	Case=Nom|Degree=Cmp|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	non	non	ADV	_	Polarity=Neg	_	_	_	_
+12	portant	porto	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+13	adversum	adversus	ADP	_	_	_	_	_	_
+14	se	se	PRON	_	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+15	execrabile	execrabilis	ADJ	_	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+16	iudicium	iudicium	NOUN	_	Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 2.12
+# text = Hi vero velut irrationabilia pecora, naturaliter in captionem, et in perniciem in his quae ignorant blasphemantes in corruptione sua peribunt,
+1	Hi	hic	PRON	_	Case=Nom|Gender=Masc|Number=Plur|PronType=Dem	_	_	_	_
+2	vero	vero	ADV	_	_	_	_	_	_
+3	velut	velut	ADV	_	_	_	_	_	_
+4	irrationabilia	irrationabilis	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Plur	_	_	_	_
+5	pecora	pecus	NOUN	_	Case=Nom|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	naturaliter	naturaliter	ADV	_	_	_	_	_	_
+8	in	in	ADP	_	_	_	_	_	_
+9	captionem	captio	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	et	et	CCONJ	_	_	_	_	_	_
+12	in	in	ADP	_	_	_	_	_	_
+13	perniciem	pernicies	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+14	in	in	ADP	_	_	_	_	_	_
+15	his	hic	PRON	_	Case=Abl|Gender=Neut|Number=Plur|PronType=Dem	_	_	_	_
+16	quae	qui	PRON	_	Case=Acc|Gender=Neut|Number=Plur|PronType=Rel	_	_	_	_
+17	ignorant	ignoro	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+18	blasphemantes	blasphemo	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	_
+19	in	in	ADP	_	_	_	_	_	_
+20	corruptione	corruptio	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	_
+21	sua	suus	DET	_	Case=Abl|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+22	peribunt	pereo	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 2.13
+# text = percipientes mercedem iniustitiae, voluptatem existimantes diei delicias: coinquinationes, et maculae deliciis affluentes, in conviviis suis luxuriantes vobiscum,
+1	percipientes	percipio	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	_
+2	mercedem	merces	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+3	iniustitiae	iniustitia	NOUN	_	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	voluptatem	voluptas	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+6	existimantes	existimo	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	_
+7	diei	dies	NOUN	_	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+8	delicias	delicia	NOUN	_	Case=Acc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+9	:	:	PUNCT	_	_	_	_	_	_
+10	coinquinationes	coinquinatio	NOUN	_	Case=Nom|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	et	et	CCONJ	_	_	_	_	_	_
+13	maculae	macula	NOUN	_	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+14	deliciis	delicia	NOUN	_	Case=Abl|Gender=Fem|Number=Plur	_	_	_	_
+15	affluentes	affluo	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	in	in	ADP	_	_	_	_	_	_
+18	conviviis	convivium	NOUN	_	Case=Abl|Gender=Neut|Number=Plur	_	_	_	_
+19	suis	suus	DET	_	Case=Abl|Gender=Neut|Number=Plur|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+20	luxuriantes	luxurio	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	_
+21-22	vobiscum	_	_	_	_	_	_	_	SpaceAfter=No
+21	vobis	vos	PRON	_	Case=Abl|Gender=Masc|Number=Plur|Person=2|PronType=Prs	_	_	_	_
+22	cum	cum	ADP	_	_	_	_	_	_
+23	,	,	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 2.14
+# text = oculos habentes plenos adulterii, et incessabilis delicti. Pellicientes animas instabiles, cor exercitatum avaritia habentes, maledictionis filii:
+1	oculos	oculus	NOUN	_	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+2	habentes	habeo	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	_
+3	plenos	plenus	ADJ	_	Case=Acc|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+4	adulterii	adulterium	NOUN	_	Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	et	et	CCONJ	_	_	_	_	_	_
+7	incessabilis	incessabilis	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+8	delicti	delictum	NOUN	_	Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+9	.	.	PUNCT	_	_	_	_	_	_
+10	Pellicientes	pellicio	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	_
+11	animas	anima	NOUN	_	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+12	instabiles	instabilis	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	cor	cor	NOUN	_	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+15	exercitatum	exercito	VERB	_	Aspect=Perf|Case=Acc|Gender=Neut|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+16	avaritia	avaritia	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	_
+17	habentes	habeo	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	maledictionis	maledictio	NOUN	_	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+20	filii	filius	NOUN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+21	:	:	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 2.15
+# text = derelinquentes rectam viam erraverunt, secuti viam Balaam ex Bosor, qui mercedem iniquitatis amavit:
+1	derelinquentes	derelinquo	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	_
+2	rectam	rectus	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+3	viam	via	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+4	erraverunt	erro	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	secuti	sequor	VERB	_	Aspect=Perf|Case=Nom|Deponent=Yes|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+7	viam	via	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+8	Balaam	Balaam	PROPN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+9	ex	ex	ADP	_	_	_	_	_	_
+10	Bosor	Bosor	PROPN	_	Case=Abl|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	qui	qui	PRON	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Rel	_	_	_	_
+13	mercedem	merces	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+14	iniquitatis	iniquitas	NOUN	_	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+15	amavit	amo	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+16	:	:	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 2.16
+# text = correptionem vero habuit suae vesaniae: subiugale mutum animal, hominis voce loquens, prohibuit prophetae insipientiam.
+1	correptionem	correptio	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+2	vero	vero	ADV	_	_	_	_	_	_
+3	habuit	habeo	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+4	suae	suus	DET	_	Case=Gen|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+5	vesaniae	vesania	NOUN	_	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+6	:	:	PUNCT	_	_	_	_	_	_
+7	subiugale	subiugalis	ADJ	_	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+8	mutum	mutus	ADJ	_	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+9	animal	animal	NOUN	_	Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	hominis	homo	NOUN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+12	voce	vox	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	_
+13	loquens	loquor	VERB	_	Aspect=Imp|Case=Nom|Deponent=Yes|Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	prohibuit	prohibeo	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+16	prophetae	propheta	NOUN	_	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+17	insipientiam	insipientia	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 2.17
+# text = Hi sunt fontes sine aqua, et nebulae turbinibus exagitatae, quibus caligo tenebrarum reservatur.
+1	Hi	hic	PRON	_	Case=Nom|Gender=Masc|Number=Plur|PronType=Dem	_	_	_	_
+2	sunt	sum	AUX	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	fontes	fons	NOUN	_	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+4	sine	sine	ADP	_	_	_	_	_	_
+5	aqua	aqua	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	et	et	CCONJ	_	_	_	_	_	_
+8	nebulae	nebula	NOUN	_	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+9	turbinibus	turbo	NOUN	_	Case=Abl|Gender=Masc|Number=Plur	_	_	_	_
+10	exagitatae	exagito	VERB	_	Aspect=Perf|Case=Nom|Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	quibus	qui	PRON	_	Case=Abl|Gender=Fem|Number=Plur|PronType=Rel	_	_	_	_
+13	caligo	caligo	NOUN	_	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+14	tenebrarum	tenebrae	NOUN	_	Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+15	reservatur	reservo	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 2.18
+# text = Superba enim vanitatis loquentes, pelliciunt in desideriis carnis luxuriae eos, qui paululum effugiunt, qui in errore conversantur:
+1	Superba	superbus	ADJ	_	Case=Acc|Degree=Pos|Gender=Neut|Number=Plur	_	_	_	_
+2	enim	enim	ADV	_	_	_	_	_	_
+3	vanitatis	vanitas	NOUN	_	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+4	loquentes	loquor	VERB	_	Aspect=Imp|Case=Nom|Deponent=Yes|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	pelliciunt	pellicio	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+7	in	in	ADP	_	_	_	_	_	_
+8	desideriis	desiderium	NOUN	_	Case=Abl|Gender=Neut|Number=Plur	_	_	_	_
+9	carnis	caro	NOUN	_	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+10	luxuriae	luxuria	NOUN	_	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+11	eos	is	PRON	_	Case=Acc|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	qui	qui	PRON	_	Case=Nom|Gender=Masc|Number=Plur|PronType=Rel	_	_	_	_
+14	paululum	paul(l)ulum	ADV	_	_	_	_	_	_
+15	effugiunt	effugio	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	qui	qui	PRON	_	Case=Nom|Gender=Masc|Number=Plur|PronType=Rel	_	_	_	_
+18	in	in	ADP	_	_	_	_	_	_
+19	errore	error	NOUN	_	Case=Abl|Gender=Masc|Number=Sing	_	_	_	_
+20	conversantur	conversor	VERB	_	Aspect=Imp|Deponent=Yes|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	SpaceAfter=No
+21	:	:	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 2.19
+# text = libertatem illis promittentes, cum ipsi servi sint corruptionem: a quo enim quis superatus est, huius et servus est.
+1	libertatem	libertas	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+2	illis	ille	PRON	_	Case=Dat|Gender=Masc|Number=Plur|PronType=Dem	_	_	_	_
+3	promittentes	promitto	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	cum	cum	SCONJ	_	_	_	_	_	_
+6	ipsi	ipse	PRON	_	Case=Nom|Gender=Masc|Number=Plur|PronType=Dem	_	_	_	_
+7	servi	servus	NOUN	_	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+8	sint	sum	AUX	_	Aspect=Imp|Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	corruptionem	corruptio	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+10	:	:	PUNCT	_	_	_	_	_	_
+11	a	ab	ADP	_	_	_	_	_	_
+12	quo	qui	PRON	_	Case=Abl|Gender=Masc|Number=Sing|PronType=Rel	_	_	_	_
+13	enim	enim	ADV	_	_	_	_	_	_
+14	quis	quis	PRON	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Ind	_	_	_	_
+15	superatus	supero	VERB	_	Aspect=Perf|Case=Nom|Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+16	est	sum	AUX	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	huius	hic	PRON	_	Case=Gen|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+19	et	et	CCONJ	_	_	_	_	_	_
+20	servus	servus	NOUN	_	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+21	est	sum	AUX	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 2.20
+# text = Si enim refugientes coinquinationes mundi in cognitione Domini nostri, et Salvatoris Iesu Christi, his rursus implicati superantur: facta sunt eis posteriora deteriora prioribus.
+1	Si	si	SCONJ	_	_	_	_	_	_
+2	enim	enim	ADV	_	_	_	_	_	_
+3	refugientes	refugio	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	_
+4	coinquinationes	coinquinatio	NOUN	_	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+5	mundi	mundus	NOUN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+6	in	in	ADP	_	_	_	_	_	_
+7	cognitione	cognitio	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	_
+8	Domini	dominus	NOUN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+9	nostri	noster	DET	_	Case=Gen|Gender=Masc|Number=Sing|Number[psor]=Plur|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	et	et	CCONJ	_	_	_	_	_	_
+12	Salvatoris	salvator	NOUN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+13	Iesu	Iesus	PROPN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+14	Christi	Christus	PROPN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	his	hic	PRON	_	Case=Abl|Gender=Masc|Number=Plur|PronType=Dem	_	_	_	_
+17	rursus	rursus	ADV	_	_	_	_	_	_
+18	implicati	implico	VERB	_	Aspect=Perf|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+19	superantur	supero	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	SpaceAfter=No
+20	:	:	PUNCT	_	_	_	_	_	_
+21	facta	facio	VERB	_	Aspect=Perf|Case=Nom|Gender=Neut|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+22	sunt	sum	AUX	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+23	eis	is	PRON	_	Case=Dat|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+24	posteriora	posterus	ADJ	_	Case=Nom|Degree=Cmp|Gender=Neut|Number=Plur	_	_	_	_
+25	deteriora	deterior	ADJ	_	Case=Nom|Degree=Cmp|Gender=Neut|Number=Plur	_	_	_	_
+26	prioribus	prior	ADJ	_	Case=Abl|Degree=Cmp|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 2.21
+# text = Melius enim erat illis non cognoscere viam iustitiae, quam post agnitionem, retrorsum converti ab eo, quod illis traditum est, sancto mandato.
+1	Melius	bonus	ADJ	_	Case=Nom|Degree=Cmp|Gender=Neut|Number=Sing	_	_	_	_
+2	enim	enim	ADV	_	_	_	_	_	_
+3	erat	sum	AUX	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+4	illis	ille	PRON	_	Case=Dat|Gender=Masc|Number=Plur|PronType=Dem	_	_	_	_
+5	non	non	ADV	_	Polarity=Neg	_	_	_	_
+6	cognoscere	cognosco	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+7	viam	via	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+8	iustitiae	iustitia	NOUN	_	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	quam	qui	PRON	_	Case=Acc|Gender=Fem|Number=Sing|PronType=Rel	_	_	_	_
+11	post	post	ADP	_	_	_	_	_	_
+12	agnitionem	agnitio	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	retrorsum	retrorsus	ADV	_	_	_	_	_	_
+15	converti	converto	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Pass	_	_	_	_
+16	ab	ab	ADP	_	_	_	_	_	_
+17	eo	is	PRON	_	Case=Abl|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	quod	qui	PRON	_	Case=Nom|Gender=Neut|Number=Sing|PronType=Rel	_	_	_	_
+20	illis	ille	PRON	_	Case=Dat|Gender=Masc|Number=Plur|PronType=Dem	_	_	_	_
+21	traditum	trado	VERB	_	Aspect=Perf|Case=Nom|Gender=Neut|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+22	est	sum	AUX	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	sancto	sanctus	ADJ	_	Case=Abl|Degree=Pos|Gender=Masc,Neut|Number=Sing	_	_	_	_
+25	mandato	mandatum	NOUN	_	Case=Abl|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 2.22
+# text = Contigit enim eis illud veri proverbii: Canis reversus ad suum vomitum: et, Sus lota in volutabro luti.
+1	Contigit	contingo	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+2	enim	enim	ADV	_	_	_	_	_	_
+3	eis	is	PRON	_	Case=Dat|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+4	illud	ille	PRON	_	Case=Acc|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+5	veri	verus	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+6	proverbii	proverbium	NOUN	_	Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+7	:	:	PUNCT	_	_	_	_	_	_
+8	Canis	canis	NOUN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+9	reversus	revertor	VERB	_	Aspect=Perf|Case=Nom|Deponent=Yes|Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+10	ad	ad	ADP	_	_	_	_	_	_
+11	suum	suus	DET	_	Case=Acc|Gender=Masc|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+12	vomitum	vomitus	NOUN	_	Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+13	:	:	PUNCT	_	_	_	_	_	_
+14	et	et	CCONJ	_	_	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	Sus	sus	NOUN	_	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+17	lota	lavo	VERB	_	Aspect=Perf|Case=Nom|Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+18	in	in	ADP	_	_	_	_	_	_
+19	volutabro	volutabrum	NOUN	_	Case=Abl|Gender=Neut|Number=Sing	_	_	_	_
+20	luti	lutum	NOUN	_	Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 3.1
+# text = Hanc ecce vobis, carissimi, secundam scribo epistolam, in quibus vestram excito in commonitione sinceram mentem:
+1	Hanc	hic	PRON	_	Case=Acc|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+2	ecce	ecce	INTJ	_	_	_	_	_	_
+3	vobis	vos	PRON	_	Case=Dat|Gender=Masc|Number=Plur|Person=2|PronType=Prs	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	carissimi	carus	ADJ	_	Case=Voc|Degree=Abs|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	secundam	secundus	ADJ	_	Case=Acc|Gender=Fem|Number=Sing|NumType=Ord	_	_	_	_
+8	scribo	scribo	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+9	epistolam	epistula	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	in	in	ADP	_	_	_	_	_	_
+12	quibus	qui	PRON	_	Case=Abl|Gender=Fem|Number=Plur|PronType=Rel	_	_	_	_
+13	vestram	vester	DET	_	Case=Acc|Gender=Fem|Number=Sing|Number[psor]=Plur|Person[psor]=2|Poss=Yes|PronType=Prs	_	_	_	_
+14	excito	excito	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+15	in	in	ADP	_	_	_	_	_	_
+16	commonitione	commonitio	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	_
+17	sinceram	sincerus	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+18	mentem	mens	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+19	:	:	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 3.2
+# text = ut memores sitis eorum, quae praedixi, verborum, a sanctis prophetis et apostolorum vestrorum, praeceptorum Domini et Salvatoris.
+1	ut	ut	SCONJ	_	_	_	_	_	_
+2	memores	memor	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+3	sitis	sum	AUX	_	Aspect=Imp|Mood=Sub|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	eorum	is	PRON	_	Case=Gen|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	quae	qui	PRON	_	Case=Acc|Gender=Neut|Number=Plur|PronType=Rel	_	_	_	_
+7	praedixi	praedico	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	verborum	verbum	NOUN	_	Case=Gen|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	a	ab	ADP	_	_	_	_	_	_
+12	sanctis	sanctus	ADJ	_	Case=Abl|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+13	prophetis	propheta	NOUN	_	Case=Abl|Gender=Masc|Number=Plur	_	_	_	_
+14	et	et	CCONJ	_	_	_	_	_	_
+15	apostolorum	apostolus	NOUN	_	Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+16	vestrorum	vester	DET	_	Case=Gen|Gender=Masc,Neut|Number=Plur|Number[psor]=Plur|Person[psor]=2|Poss=Yes|PronType=Prs	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	praeceptorum	praeceptum	NOUN	_	Case=Gen|Gender=Neut|Number=Plur	_	_	_	_
+19	Domini	dominus	NOUN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+20	et	et	CCONJ	_	_	_	_	_	_
+21	Salvatoris	salvator	NOUN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 3.3
+# text = Hoc primum scientes, quod venient in novissimis diebus in deceptione illusores, iuxta proprias concupiscentias ambulantes,
+1	Hoc	hic	PRON	_	Case=Acc|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+2	primum	primum	ADV	_	_	_	_	_	_
+3	scientes	scio	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	quod	quod	SCONJ	_	_	_	_	_	_
+6	venient	venio	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+7	in	in	ADP	_	_	_	_	_	_
+8	novissimis	novissimus	ADJ	_	Case=Abl|Degree=Pos|Number=Plur	_	_	_	_
+9	diebus	dies	NOUN	_	Case=Abl|Gender=Fem,Masc|Number=Plur	_	_	_	_
+10	in	in	ADP	_	_	_	_	_	_
+11	deceptione	deceptio	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	_
+12	illusores	illusor	NOUN	_	Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	iuxta	iuxta	ADP	_	_	_	_	_	_
+15	proprias	proprius	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+16	concupiscentias	concupiscentia	NOUN	_	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+17	ambulantes	ambulo	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 3.4
+# text = dicentes: Ubi est promissio, aut adventus eius? ex quo enim patres dormierunt, omnia sic perseverant ab initio creaturae.
+1	dicentes	dico	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+2	:	:	PUNCT	_	_	_	_	_	_
+3	Ubi	ubi	ADV	_	PronType=Int	_	_	_	_
+4	est	sum	AUX	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	promissio	promissio	NOUN	_	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	aut	aut	CCONJ	_	_	_	_	_	_
+8	adventus	adventus	NOUN	_	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+9	eius	is	PRON	_	Case=Gen|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+10	?	?	PUNCT	_	_	_	_	_	_
+11	ex	ex	ADP	_	_	_	_	_	_
+12	quo	qui	PRON	_	Case=Abl|Gender=Neut|Number=Sing|PronType=Rel	_	_	_	_
+13	enim	enim	ADV	_	_	_	_	_	_
+14	patres	pater	NOUN	_	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+15	dormierunt	dormio	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	omnia	omnis	PRON	_	Case=Nom|Gender=Neut|Number=Plur|PronType=Ind	_	_	_	_
+18	sic	sic	ADV	_	_	_	_	_	_
+19	perseverant	persevero	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+20	ab	ab	ADP	_	_	_	_	_	_
+21	initio	initium	NOUN	_	Case=Abl|Gender=Neut|Number=Sing	_	_	_	_
+22	creaturae	creatura	NOUN	_	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 3.5
+# text = Latet enim eos hoc volentes, quod caeli erant prius, et terra de aqua, et per aquam consistens Dei verbo:
+1	Latet	lateo	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+2	enim	enim	ADV	_	_	_	_	_	_
+3	eos	is	PRON	_	Case=Acc|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+4	hoc	hic	PRON	_	Case=Acc|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+5	volentes	volo	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	quod	quod	SCONJ	_	_	_	_	_	_
+8	caeli	caelum	NOUN	_	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+9	erant	sum	AUX	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+10	prius	prius	ADV	_	Degree=Cmp	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	et	et	CCONJ	_	_	_	_	_	_
+13	terra	terra	NOUN	_	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	aqua	aqua	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	et	et	CCONJ	_	_	_	_	_	_
+18	per	per	ADP	_	_	_	_	_	_
+19	aquam	aqua	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+20	consistens	consisto	VERB	_	Aspect=Imp|Case=Nom|Gender=Fem|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+21	Dei	deus	NOUN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+22	verbo	verbum	NOUN	_	Case=Abl|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+23	:	:	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 3.6
+# text = per quae, ille tunc mundus aqua inundatus, periit.
+1	per	per	ADP	_	_	_	_	_	_
+2	quae	qui	PRON	_	Case=Acc|Gender=Neut|Number=Plur|PronType=Rel	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	ille	ille	PRON	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+5	tunc	tunc	ADV	_	_	_	_	_	_
+6	mundus	mundus	NOUN	_	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+7	aqua	aqua	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	_
+8	inundatus	inundo	VERB	_	Aspect=Perf|Case=Nom|Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	periit	pereo	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 3.7
+# text = Caeli autem, qui nunc sunt, et terra eodem verbo repositi sunt, igni reservati in diem iudicii, et perditionis impiorum hominum.
+1	Caeli	caelum	NOUN	_	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+2	autem	autem	ADV	_	_	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	qui	qui	PRON	_	Case=Nom|Gender=Masc|Number=Plur|PronType=Rel	_	_	_	_
+5	nunc	nunc	ADV	_	_	_	_	_	_
+6	sunt	sum	AUX	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	et	et	CCONJ	_	_	_	_	_	_
+9	terra	terra	NOUN	_	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+10	eodem	idem	DET	_	Case=Abl|Gender=Masc,Neut|Number=Sing|PronType=Dem	_	_	_	_
+11	verbo	verbum	NOUN	_	Case=Abl|Gender=Neut|Number=Sing	_	_	_	_
+12	repositi	repono	VERB	_	Aspect=Perf|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+13	sunt	sum	AUX	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	igni	ignis	NOUN	_	Case=Abl|Gender=Masc|Number=Sing	_	_	_	_
+16	reservati	reservo	VERB	_	Aspect=Perf|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+17	in	in	ADP	_	_	_	_	_	_
+18	diem	dies	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+19	iudicii	iudicium	NOUN	_	Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	et	et	CCONJ	_	_	_	_	_	_
+22	perditionis	perditio	NOUN	_	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+23	impiorum	impius	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+24	hominum	homo	NOUN	_	Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 3.8
+# text = Unum vero hoc non lateat vos, carissimi, quia unus dies apud Dominum sicut mille anni, et mille anni sicut dies unus.
+1	Unum	unus	NUM	_	Case=Nom|Gender=Neut|Number=Sing|NumType=Card	_	_	_	_
+2	vero	vero	ADV	_	_	_	_	_	_
+3	hoc	hic	PRON	_	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+4	non	non	ADV	_	Polarity=Neg	_	_	_	_
+5	lateat	lateo	VERB	_	Aspect=Imp|Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+6	vos	vos	PRON	_	Case=Acc|Gender=Masc|Number=Plur|Person=2|PronType=Prs	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	carissimi	carus	ADJ	_	Case=Voc|Degree=Abs|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	quia	quia	SCONJ	_	_	_	_	_	_
+11	unus	unus	NUM	_	Case=Nom|Gender=Masc|Number=Sing|NumType=Card	_	_	_	_
+12	dies	dies	NOUN	_	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+13	apud	apud	ADP	_	_	_	_	_	_
+14	Dominum	dominus	NOUN	_	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+15	sicut	sicut	ADV	_	_	_	_	_	_
+16	mille	mille	NUM	_	NumType=Card	_	_	_	_
+17	anni	annus	NOUN	_	Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	et	et	CCONJ	_	_	_	_	_	_
+20	mille	mille	NUM	_	NumType=Card	_	_	_	_
+21	anni	annus	NOUN	_	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+22	sicut	sicut	ADV	_	_	_	_	_	_
+23	dies	dies	NOUN	_	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+24	unus	unus	NUM	_	Case=Nom|Gender=Masc|Number=Sing|NumType=Card	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 3.9
+# text = Non tardat Dominus promissionem suam, sicut quidam existimant: sed patienter agit propter vos, nolens aliquos perire, sed omnes ad poenitentiam reverti.
+1	Non	non	ADV	_	Polarity=Neg	_	_	_	_
+2	tardat	tardo	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+3	Dominus	dominus	NOUN	_	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	promissionem	promissio	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+5	suam	suus	DET	_	Case=Acc|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	sicut	sicut	ADV	_	PronType=Rel	_	_	_	_
+8	quidam	quidam	PRON	_	Case=Nom|Gender=Masc|Number=Plur|PronType=Ind	_	_	_	_
+9	existimant	existimo	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+10	:	:	PUNCT	_	_	_	_	_	_
+11	sed	sed	CCONJ	_	_	_	_	_	_
+12	patienter	patienter	ADV	_	_	_	_	_	_
+13	agit	ago	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+14	propter	propter	ADP	_	_	_	_	_	_
+15	vos	vos	PRON	_	Case=Acc|Gender=Masc|Number=Plur|Person=2|PronType=Prs	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	nolens	nolo	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+18	aliquos	aliquis	PRON	_	Case=Acc|Gender=Masc|Number=Plur|PronType=Ind	_	_	_	_
+19	perire	pereo	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	sed	sed	CCONJ	_	_	_	_	_	_
+22	omnes	omnis	PRON	_	Case=Nom|Gender=Masc|Number=Plur|PronType=Ind	_	_	_	_
+23	ad	ad	ADP	_	_	_	_	_	_
+24	poenitentiam	paenitentia	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+25	reverti	revertor	VERB	_	Aspect=Imp|Deponent=Yes|VerbForm=Inf|Voice=Pass	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 3.10
+# text = Adveniet autem dies Domini ut fur: in quo caeli magno impetu transient, elementa vero calore solventur, terra autem et quae in ipsa sunt opera, exurentur.
+1	Adveniet	advenio	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+2	autem	autem	ADV	_	_	_	_	_	_
+3	dies	dies	NOUN	_	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	Domini	dominus	NOUN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+5	ut	ut	SCONJ	_	_	_	_	_	_
+6	fur	fur	NOUN	_	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+7	:	:	PUNCT	_	_	_	_	_	_
+8	in	in	ADP	_	_	_	_	_	_
+9	quo	qui	PRON	_	Case=Abl|Gender=Masc|Number=Sing|PronType=Rel	_	_	_	_
+10	caeli	caelum	NOUN	_	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+11	magno	magnus	ADJ	_	Case=Abl|Degree=Pos|Gender=Masc,Neut|Number=Sing	_	_	_	_
+12	impetu	impetus	NOUN	_	Case=Abl|Gender=Masc|Number=Sing	_	_	_	_
+13	transient	transeo	VERB	_	Aspect=Imp|Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	elementa	elementum	NOUN	_	Case=Nom|Gender=Neut|Number=Plur	_	_	_	_
+16	vero	vero	ADV	_	_	_	_	_	_
+17	calore	calor	NOUN	_	Case=Abl|Gender=Masc|Number=Sing	_	_	_	_
+18	solventur	solvo	VERB	_	Aspect=Imp|Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	terra	terra	NOUN	_	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+21	autem	autem	ADV	_	_	_	_	_	_
+22	et	et	CCONJ	_	_	_	_	_	_
+23	quae	qui	PRON	_	Case=Nom|Gender=Neut|Number=Plur|PronType=Rel	_	_	_	_
+24	in	in	ADP	_	_	_	_	_	_
+25	ipsa	ipse	PRON	_	Case=Abl|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+26	sunt	sum	AUX	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+27	opera	opus	NOUN	_	Case=Nom|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	_	_	_	_	_	_
+29	exurentur	exuro	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Fut|VerbForm=Fin|Voice=Pass	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 3.11
+# text = Cum igitur haec omnia dissolvenda sunt, quales oportet vos esse in sanctis conversationibus, et pietatibus,
+1	Cum	cum	SCONJ	_	_	_	_	_	_
+2	igitur	igitur	ADV	_	_	_	_	_	_
+3	haec	hic	PRON	_	Case=Nom|Gender=Neut|Number=Plur|PronType=Dem	_	_	_	_
+4	omnia	omnis	DET	_	Case=Nom|Gender=Neut|Number=Plur|PronType=Ind	_	_	_	_
+5	dissolvenda	dissolvo	VERB	_	Case=Nom|Gender=Neut|Number=Plur|VerbForm=Gdv	_	_	_	_
+6	sunt	sum	AUX	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	quales	qualis	PRON	_	Case=Acc|Gender=Neut|Number=Plur|PronType=Int	_	_	_	_
+9	oportet	oportet	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+10	vos	vos	PRON	_	Case=Acc|Gender=Masc|Number=Plur|Person=2|PronType=Prs	_	_	_	_
+11	esse	sum	AUX	_	Aspect=Imp|VerbForm=Inf	_	_	_	_
+12	in	in	ADP	_	_	_	_	_	_
+13	sanctis	sanctus	ADJ	_	Case=Abl|Degree=Pos|Number=Plur	_	_	_	_
+14	conversationibus	conversatio	NOUN	_	Case=Abl|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	et	et	CCONJ	_	_	_	_	_	_
+17	pietatibus	pietas	NOUN	_	Case=Abl|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 3.12
+# text = exspectantes, et properantes in adventum diei Domini, per quem caeli ardentes solventur, et elementa ignis ardore tabescent?
+1	exspectantes	exspecto	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	et	et	CCONJ	_	_	_	_	_	_
+4	properantes	propero	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	_
+5	in	in	ADP	_	_	_	_	_	_
+6	adventum	adventus	NOUN	_	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+7	diei	dies	NOUN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+8	Domini	dominus	NOUN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	per	per	ADP	_	_	_	_	_	_
+11	quem	qui	PRON	_	Case=Acc|Gender=Masc|Number=Sing|PronType=Rel	_	_	_	_
+12	caeli	caelum	NOUN	_	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+13	ardentes	ardeo	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	_
+14	solventur	solvo	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Fut|VerbForm=Fin|Voice=Pass	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	et	et	CCONJ	_	_	_	_	_	_
+17	elementa	elementum	NOUN	_	Case=Acc|Gender=Neut|Number=Plur	_	_	_	_
+18	ignis	ignis	NOUN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+19	ardore	ardor	NOUN	_	Case=Abl|Gender=Masc|Number=Sing	_	_	_	_
+20	tabescent	tabesco	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+21	?	?	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 3.13
+# text = Novos vero caelos, et novam terram secundum promissa ipsius exspectamus, in quibus iustitia habitat.
+1	Novos	novus	ADJ	_	Case=Acc|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+2	vero	vero	ADV	_	_	_	_	_	_
+3	caelos	caelum	NOUN	_	Case=Acc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	et	et	CCONJ	_	_	_	_	_	_
+6	novam	novus	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+7	terram	terra	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+8	secundum	secundum	ADP	_	_	_	_	_	_
+9	promissa	promissum	NOUN	_	Case=Acc|Gender=Neut|Number=Plur	_	_	_	_
+10	ipsius	ipse	PRON	_	Case=Gen|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+11	exspectamus	exspecto	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	in	in	ADP	_	_	_	_	_	_
+14	quibus	qui	PRON	_	Case=Abl|Gender=Masc|Number=Plur|PronType=Rel	_	_	_	_
+15	iustitia	iustitia	NOUN	_	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+16	habitat	habito	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 3.14
+# text = Propter quod, carissimi, haec exspectantes, satagite immaculati, et inviolati ei inveniri in pace:
+1	Propter	propter	ADP	_	_	_	_	_	_
+2	quod	qui	PRON	_	Case=Acc|Gender=Neut|Number=Sing|PronType=Rel	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	carissimi	carus	ADJ	_	Case=Nom|Degree=Abs|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	haec	hic	PRON	_	Case=Acc|Gender=Neut|Number=Plur|PronType=Dem	_	_	_	_
+7	exspectantes	exspecto	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	satagite	satago	VERB	_	Aspect=Imp|Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+10	immaculati	immaculatus	VERB	_	Aspect=Perf|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	et	et	CCONJ	_	_	_	_	_	_
+13	inviolati	inviolatus	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+14	ei	is	PRON	_	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+15	inveniri	invenio	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Pass	_	_	_	_
+16	in	in	ADP	_	_	_	_	_	_
+17	pace	pax	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+18	:	:	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 3.15
+# text = et Domini nostri longanimitatem, salutem arbitremini: sicut et carissimus frater noster Paulus secundum datam sibi sapientiam scripsit vobis,
+1	et	et	CCONJ	_	_	_	_	_	_
+2	Domini	dominus	NOUN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+3	nostri	noster	DET	_	Case=Gen|Gender=Masc|Number=Sing|Number[psor]=Plur|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	_
+4	longanimitatem	longanimitas	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	salutem	salus	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+7	arbitremini	arbitror	VERB	_	Aspect=Imp|Deponent=Yes|Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	SpaceAfter=No
+8	:	:	PUNCT	_	_	_	_	_	_
+9	sicut	sicut	ADV	_	PronType=Rel	_	_	_	_
+10	et	et	ADV	_	_	_	_	_	_
+11	carissimus	carus	ADJ	_	Case=Nom|Degree=Abs|Gender=Masc|Number=Sing	_	_	_	_
+12	frater	frater	NOUN	_	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+13	noster	noster	DET	_	Case=Nom|Gender=Masc|Number=Sing|Number[psor]=Plur|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	_
+14	Paulus	Paulus	PROPN	_	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+15	secundum	secundum	ADP	_	_	_	_	_	_
+16	datam	do	VERB	_	Aspect=Perf|Case=Acc|Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+17	sibi	se	PRON	_	Case=Dat|Gender=Masc|Number=Plur|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+18	sapientiam	sapientia	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+19	scripsit	scribo	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+20	vobis	vos	PRON	_	Case=Dat|Gender=Masc|Number=Plur|Person=2|PronType=Prs	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 3.16
+# text = sicut et omnibus epistolis, loquens in eis de his in quibus sunt quaedam difficilia intellectu, quae indocti et instabiles depravant, sicut et ceteras Scripturas, ad suam ipsorum perditionem.
+1	sicut	sicut	ADV	_	_	_	_	_	_
+2	et	et	ADV	_	_	_	_	_	_
+3	omnibus	omnis	DET	_	Case=Dat|Number=Plur|PronType=Ind	_	_	_	_
+4	epistolis	epistula	NOUN	_	Case=Abl|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	loquens	loquor	VERB	_	Aspect=Imp|Case=Nom|Deponent=Yes|Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+7	in	in	ADP	_	_	_	_	_	_
+8	eis	is	PRON	_	Case=Abl|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	his	hic	PRON	_	Case=Abl|Gender=Masc|Number=Plur|PronType=Dem	_	_	_	_
+11	in	in	ADP	_	_	_	_	_	_
+12	quibus	qui	PRON	_	Case=Abl|Gender=Neut|Number=Plur|PronType=Rel	_	_	_	_
+13	sunt	sum	AUX	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	quaedam	quidam	PRON	_	Case=Nom|Gender=Neut|Number=Plur|PronType=Ind	_	_	_	_
+15	difficilia	difficilis	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Plur	_	_	_	_
+16	intellectu	intellectus	NOUN	_	Case=Abl|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	quae	qui	PRON	_	Case=Nom|Gender=Neut|Number=Plur|PronType=Rel	_	_	_	_
+19	indocti	indoctus	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+20	et	et	CCONJ	_	_	_	_	_	_
+21	instabiles	instabilis	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+22	depravant	depravo	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	sicut	sicut	ADV	_	_	_	_	_	_
+25	et	et	ADV	_	_	_	_	_	_
+26	ceteras	ceterus	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+27	Scripturas	scriptura	NOUN	_	Case=Acc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	_	_	_	_	_	_
+29	ad	ad	ADP	_	_	_	_	_	_
+30	suam	suus	DET	_	Case=Acc|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+31	ipsorum	ipse	PRON	_	Case=Gen|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+32	perditionem	perditio	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+33	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 3.17
+# text = Vos igitur fratres, praescientes custodite, ne insipientium errore traducti excidatis a propria firmitate:
+1	Vos	vos	PRON	_	Case=Nom|Gender=Masc|Number=Plur|Person=2|PronType=Prs	_	_	_	_
+2	igitur	igitur	ADV	_	_	_	_	_	_
+3	fratres	frater	NOUN	_	Case=Voc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	praescientes	praescio	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	_
+6	custodite	custodio	VERB	_	Aspect=Imp|Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	ne	ne	SCONJ	_	_	_	_	_	_
+9	insipientium	insipiens	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+10	errore	error	NOUN	_	Case=Abl|Gender=Masc|Number=Sing	_	_	_	_
+11	traducti	traduco	VERB	_	Aspect=Perf|Case=Nom|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+12	excidatis	excido	VERB	_	Aspect=Imp|Mood=Sub|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+13	a	ab	ADP	_	_	_	_	_	_
+14	propria	proprius	ADJ	_	Case=Abl|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+15	firmitate	firmitas	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+16	:	:	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2PET 3.18
+# text = crescite vero in gratia, et in cognitione Domini nostri, et Salvatoris Iesu Christi. Ipsi gloria et nunc, et in diem aeternitatis. Amen.
+1	crescite	cresco	VERB	_	Aspect=Imp|Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+2	vero	vero	ADV	_	_	_	_	_	_
+3	in	in	ADP	_	_	_	_	_	_
+4	gratia	gratia	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	et	et	CCONJ	_	_	_	_	_	_
+7	in	in	ADP	_	_	_	_	_	_
+8	cognitione	cognitio	NOUN	_	Case=Abl|Gender=Fem|Number=Sing	_	_	_	_
+9	Domini	dominus	NOUN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+10	nostri	noster	DET	_	Case=Gen|Gender=Masc|Number=Sing|Number[psor]=Plur|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	et	et	CCONJ	_	_	_	_	_	_
+13	Salvatoris	salvator	NOUN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+14	Iesu	Iesus	PROPN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+15	Christi	Christus	PROPN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	_
+17	Ipsi	ipse	DET	_	Case=Gen|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+18	gloria	gloria	NOUN	_	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+19	et	et	CCONJ	_	_	_	_	_	_
+20	nunc	nunc	ADV	_	_	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	et	et	CCONJ	_	_	_	_	_	_
+23	in	in	ADP	_	_	_	_	_	_
+24	diem	dies	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+25	aeternitatis	aeternitas	NOUN	_	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	_
+27	Amen	amen	INTJ	_	_	_	_	_	SpaceAfter=No
+28	.	.	PUNCT	_	_	_	_	_	_

@@ -1,0 +1,39 @@
+// Downloads the pinned Vulgate sources (sources.ts) into .cache/sources/vulgate and checks the Wiktionary extract kept
+// in data/; with --kaikki, rewrites the extract from kaikki.org's current dump for the lemmas of the treebank and of the
+// Clementine verses (data/clementine/).
+import { readdir } from "node:fs/promises";
+import { join } from "node:path";
+import { pack } from "../../packs/lat";
+import { cacheDir, fetchPinned, keepWiktionary } from "../../scripts/core/fetch";
+import { parseProiel } from "../../scripts/core/proiel";
+import { lemmaSpellings } from "./latin";
+import { readClementine, type ClementineVerse } from "./lib/clementine";
+import { CLEMENTINE_SHA, KAIKKI_URL, SOURCES, WIKTIONARY_SHA } from "./sources";
+
+export const CACHE = cacheDir("vulgate");
+export const WIKTIONARY = join(import.meta.dir, "data", "wiktionary.jsonl");
+export const CLEMENTINE_DATA = join(import.meta.dir, "data", "clementine");
+
+/** The Clementine verses of data/clementine/, checked against CLEMENTINE_SHA. */
+export async function clementineVerses(): Promise<ClementineVerse[]> {
+  const files = (await readdir(CLEMENTINE_DATA)).filter((name) => name.endsWith(".conllu")).sort();
+  const texts = await Promise.all(files.map((name) => Bun.file(join(CLEMENTINE_DATA, name)).text()));
+  const hasher = new Bun.CryptoHasher("sha256");
+  for (const text of texts) hasher.update(text);
+  if (hasher.digest("hex") !== CLEMENTINE_SHA) throw new Error("data/clementine/ does not match CLEMENTINE_SHA in sources.ts");
+  return texts.flatMap(readClementine);
+}
+
+if (import.meta.main) {
+  const force = process.argv.includes("--force");
+  await fetchPinned({ reader: "vulgate", sources: SOURCES }, force);
+  await keepWiktionary({
+    reader: "vulgate", path: WIKTIONARY, sha: WIKTIONARY_SHA, url: KAIKKI_URL, language: "Latin", fold: pack.fold,
+    keys: async () => {
+      const text = parseProiel(await Bun.file(join(CACHE, "proiel/latin-nt.xml")).text());
+      const treebank = text.divisions.flatMap((d) => d.sentences.flatMap((s) => s.tokens.map((token) => token.lemma)));
+      const clementine = (await clementineVerses()).flatMap((v) => v.tokens.flatMap((t) => t.words.map((w) => w.lemma)));
+      return new Set([...treebank, ...clementine].flatMap(lemmaSpellings).map(pack.fold));
+    },
+  }, process.argv.includes("--kaikki"), force);
+}
