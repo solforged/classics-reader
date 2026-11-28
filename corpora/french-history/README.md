@@ -22,7 +22,9 @@ The preface ¶¶1–9 and “Celtes et Ibères” ¶¶1–3 retain their pilot c
 
 ## Review and revise
 
-The English and word help are AI-assisted drafts, not independently human-reviewed copy. When reviewing a passage, compare clauses, negations, quotations, citations and changes of speaker. Keep doubtful readings for collation rather than silently correcting them.
+The English has had a second AI-assisted comparison against the pinned French: 1,004 rows, ten book and chapter rubrics, and 392 blocks in the 318 notes. Corrections included the placement of note calls, quoted speakers and the distinction between *les Gaules* (territory) and *les Gaulois* (people). Neither the translation nor the word help has had independent human review.
+
+When reviewing a passage, compare clauses, negations, quotations, citations and changes of speaker. Keep doubtful readings for collation rather than silently correcting them.
 
 - **Voice:** France is *she*. Keep “July” and explain 1830 in a note. *Sources primitives* are “original sources”; *résurrection* is “resurrection.” Listen for the turn from solemnity to wit at the end of preface ¶9.
 - **Historical distance:** distinguish Michelet’s *Galls* from *Gaulois* (“Gauls”). Keep his *race* and explain his categories outside his prose. Translate ancient authorities as he quotes them in French; retain the Greek or Latin when he gives it.
