@@ -5,6 +5,7 @@ import { openStorageModal, renderTopbar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
 import { hasManuscript, normalizeCantica, renderCanticaPlate } from "../manuscript";
 import { loadLanguagePack } from "../packs";
+import type { InstallProgress } from "../protocol";
 import { esc, formatBytes } from "../render";
 import {
   appState,
@@ -14,6 +15,7 @@ import {
   isReaderInstalled,
   packIdForReader,
   readerEntryHash,
+  readerUpdateBytes,
   toast,
 } from "../state";
 
@@ -28,6 +30,29 @@ const isRtlTitle = (title: string): boolean => /[\u0590-\u06FF]/u.test(title);
 function compactWorkTitle(title: string, english?: string): string {
   return english && isRtlTitle(title) ? english : title;
 }
+
+/** The download bar under a catalogue card, shown, and the progress callback that fills it. */
+function cardProgress(slot: HTMLElement | null): (p: InstallProgress) => void {
+  const fill = slot?.querySelector<HTMLElement>(".cat-dl-fill");
+  const label = slot?.querySelector<HTMLElement>(".cat-dl-label");
+  if (slot) slot.hidden = false;
+  return (p) => {
+    if (!fill || !label) return;
+    const pct = p.total > 0 ? Math.min(100, Math.round((p.loaded / p.total) * 100)) : 0;
+    fill.style.width = `${p.phase === "download" ? Math.round(pct * 0.72) : p.phase === "decompress" ? 80 : p.phase === "verify" ? 88 : p.phase === "import" ? 95 : 100}%`;
+    label.textContent = p.phase === "download"
+      ? `Downloading ${p.file} (${formatBytes(p.loaded)} / ${formatBytes(p.total)})`
+      : p.phase === "decompress" ? `Decompressing ${p.file}…`
+        : p.phase === "verify" ? `Verifying ${p.file}…`
+          : p.phase === "import" ? `Saving to local storage…`
+            : `Opening…`;
+  };
+}
+
+const dlSlot = (readerId: string) => `<div class="cat-dl-slot" data-dl-slot="${esc(readerId)}" hidden>
+    <div class="cat-dl-bar"><span class="cat-dl-fill" style="width:0%"></span></div>
+    <div class="cat-dl-label">Preparing…</div>
+  </div>`;
 
 export async function renderLibrary(root: HTMLElement): Promise<() => void> {
   document.title = "Classics Reader";
@@ -74,9 +99,12 @@ export async function renderLibrary(root: HTMLElement): Promise<() => void> {
 
   const renderReaderItems = (list: readonly CatalogReader[]): string => list.map((r) => {
     const installed = isReaderInstalled(r.id);
-    const rightMeta = installed
-      ? `<span class="cat-state">Offline</span>`
-      : `<span>${formatBytes(wireSizeBytes(r))}</span>`;
+    const update = installed ? readerUpdateBytes(r) : 0;
+    const rightMeta = update
+      ? `<span class="cat-state">Update available</span>`
+      : installed
+        ? `<span class="cat-state">Offline</span>`
+        : `<span>${formatBytes(wireSizeBytes(r))}</span>`;
     const eyebrow = r.eyebrow || r.works.slice(0, 2).map((w) => compactWorkTitle(w.title, w.english)).join(", ");
     const facts = `${r.tokens.toLocaleString("en")} words · ${r.lemmas.toLocaleString("en")} lemmas${r.works.length > 1 ? ` · ${r.works.length} works` : ""}`;
     const inner = `<span class="cat-head">
@@ -87,16 +115,16 @@ export async function renderLibrary(root: HTMLElement): Promise<() => void> {
       <span class="cat-eyebrow" title="${esc(eyebrow)}"><bdi>${esc(eyebrow)}</bdi></span>
       <span class="cat-facts">${esc(facts)}</span>`;
 
+    // An installed reader opens as it is; a newer build in the catalogue adds an update button beside it.
     return installed
       ? `<li class="cat-item">
           <a class="cat-row" href="${readerEntryHash(r)}">${inner}</a>
+          ${update ? `<button class="text-action cat-update" type="button" data-update="${esc(r.id)}">Update · ${formatBytes(update)}</button>
+          ${dlSlot(r.id)}` : ""}
         </li>`
       : `<li class="cat-item" data-cat-item="${esc(r.id)}">
           <button class="cat-row" type="button" data-open-install="${esc(r.id)}">${inner}</button>
-          <div class="cat-dl-slot" data-dl-slot="${esc(r.id)}" hidden>
-            <div class="cat-dl-bar"><span class="cat-dl-fill" style="width:0%"></span></div>
-            <div class="cat-dl-label">Preparing…</div>
-          </div>
+          ${dlSlot(r.id)}
         </li>`;
   }).join("");
 
@@ -217,10 +245,11 @@ export async function renderLibrary(root: HTMLElement): Promise<() => void> {
     toast(`Citation “${q}” not recognized`);
   });
 
-  // Seamless on-click install -> open directly to text
-  root.querySelectorAll<HTMLButtonElement>("[data-open-install]").forEach((btn) => {
+  // Seamless on-click install -> open directly to text; an update downloads the newer packs and stays here.
+  root.querySelectorAll<HTMLButtonElement>("[data-open-install], [data-update]").forEach((btn) => {
     btn.addEventListener("click", async () => {
-      const readerId = btn.dataset.openInstall!;
+      const updating = btn.dataset.update !== undefined;
+      const readerId = btn.dataset.openInstall ?? btn.dataset.update!;
       const reader = findCatalogReader(readerId);
       if (!reader) return;
       if (appState.activeInstallReader) {
@@ -228,24 +257,14 @@ export async function renderLibrary(root: HTMLElement): Promise<() => void> {
         return;
       }
       const slot = root.querySelector<HTMLElement>(`[data-dl-slot="${CSS.escape(readerId)}"]`);
-      const fill = slot?.querySelector<HTMLElement>(".cat-dl-fill");
-      const label = slot?.querySelector<HTMLElement>(".cat-dl-label");
-      if (slot) slot.hidden = false;
       btn.disabled = true;
 
-      const ok = await installReaderPack(reader, (p) => {
-        if (!fill || !label) return;
-        const pct = p.total > 0 ? Math.min(100, Math.round((p.loaded / p.total) * 100)) : 0;
-        fill.style.width = `${p.phase === "download" ? Math.round(pct * 0.72) : p.phase === "decompress" ? 80 : p.phase === "verify" ? 88 : p.phase === "import" ? 95 : 100}%`;
-        label.textContent = p.phase === "download"
-          ? `Downloading ${p.file} (${formatBytes(p.loaded)} / ${formatBytes(p.total)})`
-          : p.phase === "decompress" ? `Decompressing ${p.file}…`
-            : p.phase === "verify" ? `Verifying ${p.file}…`
-              : p.phase === "import" ? `Saving to local storage…`
-                : `Opening…`;
-      });
+      const ok = await installReaderPack(reader, cardProgress(slot));
 
-      if (ok) {
+      if (ok && updating) {
+        toast(`Updated ${reader.shortName}`);
+        void appState.renderRoute();
+      } else if (ok) {
         go(readerEntryHash(reader));
       } else {
         btn.disabled = false;
