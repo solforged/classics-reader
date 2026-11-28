@@ -17,6 +17,6 @@ bun run dev
 
 To build another [reader](src/sites/registry.ts), set `READER` first (e.g. `export READER=greek`). To serve the offline app instead, replace `bun run dev` with `bun run pack` followed by `bun run app:dev`.
 
-For the **French History Reader**, use `READER=french-history`. The [Michelet translation guide](corpora/french-history/README.md) links the pilot passages, identifies the edition and explains how to review or extend the draft.
+For the **French History Reader**, use `READER=french-history`. Michelet’s complete *Histoire de France*, volume I (1876), is available in French beside an AI-assisted English draft, including all 318 notes. Word help is limited to selected words in twelve opening paragraphs. The [Michelet reading and editorial guide](corpora/french-history/README.md) identifies the edition, gives starting citations and describes what still needs review.
 
 Edition credits and licences are on each static reader’s **Sources & licences** page.

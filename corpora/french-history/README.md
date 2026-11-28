@@ -1,40 +1,30 @@
-# Translating Michelet for the French History Reader
+# Reading and revising Michelet, volume I
 
-Try the last two sentences of **Préface de 1869, ¶9**: *Nul homme sage n'y eût songé. Par bonheur, je ne l'étais pas.* “No sensible man would have thought of it. Fortunately I was not sensible.” If the English makes Michelet sound solemn even here, revise it.
+Jules Michelet, *Histoire de France*, nouvelle édition, revue et augmentée, tome premier (Paris: Librairie internationale, A. Lacroix & Cie, 1876). The date and imprint come from the title page transcribed in [Project Gutenberg #47969](https://www.gutenberg.org/files/47969/47969-h/47969-h.htm). The HTML matches the SHA-256 in [sources.ts](sources.ts). We have not collated it against images of this printing.
 
-## Edition and coverage
+The facing English draft covers 15 divisions: the preliminaries and publisher’s lists; the *Préface de 1869* and its contents; Livre I, chapters I–IV, and Livre II, chapters I–II, with all five supplements; and the volume contents and printer’s colophon. The advertised *Histoire de la Révolution française* is a separate work.
 
-Jules Michelet, *Histoire de France*, nouvelle édition, revue et augmentée, tome premier (Paris: Librairie internationale, A. Lacroix & Cie, 1876). [Gutenberg #47969](https://www.gutenberg.org/ebooks/47969) supplies the transcription. [sources.ts](sources.ts) pins the HTML and its mirror. The 1869 preface looks back on decades of writing; it is not an introduction from 1833.
+## Read and cite
 
-| Tome I | Print pages | Reader slug and paragraph range | English |
-|---|---|---|---|
-| [Préface de 1869](https://www.gutenberg.org/files/47969/47969-h/47969-h.htm#pagei) | i–iv | `michelet-t1-preface-1869` ¶¶1–9 | Draft |
-| [Livre I, ch. I, « Celtes et Ibères »](https://www.gutenberg.org/files/47969/47969-h/47969-h.htm#page1) | 1–3 | `michelet-t1-l1-c1` ¶¶1–3; notes 5–6 | Draft |
-
-Both are excerpts. Paragraph numbers are ours; they follow the French, not the English or the page breaks. The French has not been collated against a facsimile. The English and glossary are AI-assisted and await human review.
-
-## Read and revise
-
-At the repository root, after `bun install --frozen-lockfile`:
+From the repository root:
 
 ```sh
+bun install --frozen-lockfile
 export READER=french-history
 bun run fetch
 bun run data
 bun run dev
 ```
 
-Open `/michelet-t1-preface-1869/#9`. Revise the matching numbered record in [data/](data/), then rerun `bun run data`. Keep the slug and paragraph ID even when every word of the English changes.
+Choose **Both** for facing text. Switch divisions with **Outline** in the static reader or **Contents** offline. There are 1,004 numbered rows. Cite by division and local row number, not printed page: `Mich. I Préf. 9` points to `/michelet-t1-preface-1869/#9`.
 
-- **Voice:** France is *she*: the pronoun builds toward “a soul and a person.” Keep questions, repetitions, abrupt verdicts and changes of tense. Split a sentence if necessary, not its paragraph.
-- **Terms:** Keep “July” and explain 1830 in a note. *Sources primitives* means “original sources.” *Résurrection* is “resurrection,” not reconstruction. Preserve the source spelling even when a headword differs (*pléïade* → *pléiade*).
-- **Historical distance:** Keep Michelet’s *race* and distinguish *Galls* from *Gaulois* (“Gauls”). Explain his categories outside his prose. Log a citation here if later usage calls a choice into question.
-- **Attribution:** Translate Strabo as Michelet quotes him in French. Distinguish the quotation, Michelet’s judgment and the reader’s gloss. Translate Michelet’s French notes; retain his Greek, Latin and references. Note significant emphasis lost in plain type, e.g. *presse* in ¶3.
+The preface ¶¶1–9 and “Celtes et Ibères” ¶¶1–3 retain their pilot citations. Only selected words in these twelve paragraphs have glossary entries. Search covers both languages throughout the running text. Use **n** after the English to open a note; all 318 of Michelet’s numbered notes have French and English, including continuations and tables. Reader’s notes are labelled separately.
 
-## Next batch
+## Review and revise
 
-1. **Review the twelve paragraphs.** Check each clause, negation, name, emphasis and note against the French. Read the English aloud on its own. Check doubtful readings against a scan of the **1876** tome; record reviewer, range, witness and open readings here before marking anything reviewed.
-2. **Continue livre I, ch. I, ¶¶4–9** (pp. 3–6): from *Une autre race, celle des Ibères* through *une idée sociale*. This completes the opening contrast. Include calls [7]–[9] and their notes. The preface resumes separately at ¶10, *Dans le brillant matin de Juillet*.
-3. **Append, then build.** Add numbered English records and [note translations](data/michelet-t1-notes.json). Update counts, summaries and page spans in [site.ts](site.ts). Extend `glossedThrough` only after checking [word readings](words.ts) in context. Run `bun run data`, `bun test corpora/french-history`, `bun run build` and `bun run pack french-history`. Check a citation, word and note.
+The English and word help are AI-assisted drafts, not independently human-reviewed copy. When reviewing a passage, compare clauses, negations, quotations, citations and changes of speaker. Keep doubtful readings for collation rather than silently correcting them.
 
-Tome I has four chapters in livre I and two in livre II. Give each new chapter its own slug. Treat *Éclaircissements* (first on p. 33) separately from narrative and footnotes. Verify each later tome by its title page and contents; don’t mix editions. The separately titled *Histoire de la Révolution française* is outside this pilot.
+- **Voice:** France is *she*. Keep “July” and explain 1830 in a note. *Sources primitives* are “original sources”; *résurrection* is “resurrection.” Listen for the turn from solemnity to wit at the end of preface ¶9.
+- **Historical distance:** distinguish Michelet’s *Galls* from *Gaulois* (“Gauls”). Keep his *race* and explain his categories outside his prose. Translate ancient authorities as he quotes them in French; retain the Greek or Latin when he gives it.
+- **Editing:** change the matching [row](data/) or [note block](data/michelet-t1-notes.json), not its slug, ID or number. English rubrics in [site.ts](site.ts) match French in [volume.ts](volume.ts).
+- **Checking:** rerun `bun run data`, `bun test corpora/french-history`, `bun run build` and `bun run pack french-history`. Revisit a citation, a gloss and a continued note in both readers. Record the witness, reviewer, ranges and unresolved readings before marking a range reviewed.
