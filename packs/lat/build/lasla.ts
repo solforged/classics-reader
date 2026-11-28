@@ -44,15 +44,16 @@ function misc(text: string): Record<string, string> {
 /**
  * LASLA's CoNLL-U with its damaged token ranges repaired. In some files a joined form (nonne, etsi, quonam) holds its
  * second word twice in place of both words: the range 1-2 nonne is followed by two rows 2 ne. The first copy becomes
- * the missing word (the form less the second word: non), analysed as the file most often analyses that form on its
- * own. Returns the text and the forms repaired.
+ * the missing word (the form less the second word: non), analysed as `reference` (the file itself, or a work of
+ * several files whose one file never has the form alone: quando of quandoquidem in Aeneid 7) most often analyses
+ * that form on its own. Returns the text and the forms repaired.
  */
-export function repairLasla(source: string): { source: string; repaired: string[] } {
+export function repairLasla(source: string, reference = source): { source: string; repaired: string[] } {
   const damaged = /^(\d+)-(\d+)\t([^\t]+)\t[^\n]*\n(\2\t([^\t]+)\t[^\n]*)\n(?=\2\t\5\t)/gmu;
   if (!damaged.test(source)) return { source, repaired: [] };
   // The analyses of each form standing alone: [lemma, UPOS, XPOS, FEATS, LASLA variant] by frequency.
   const readings = new Map<string, Map<string, number>>();
-  for (const row of source.split(/\r?\n/u)) {
+  for (const row of reference.split(/\r?\n/u)) {
     const cols = row.split("\t");
     if (cols.length < 10 || !/^\d+$/u.test(cols[0]!)) continue;
     const key = [cols[2], cols[3], cols[4], cols[5], misc(cols[9]!).LASLAVariant ?? ""].join("\t");
@@ -91,7 +92,10 @@ export function laslaWords(source: string): LaslaWord[] {
   return words;
 }
 
-/** Lines in text order, each with its written tokens. Throws on a malformed row or a token split across lines. */
+/**
+ * Lines in text order, each with its written tokens. A token stands on the line of its first word: LASLA cites the
+ * que of patrique (Aeneid 11.178) at the next line. Throws on a malformed row.
+ */
 export function readLasla(source: string): LaslaLine[] {
   const lines: LaslaLine[] = [];
   const byLabel = new Map<string, LaslaLine>();
@@ -135,11 +139,10 @@ export function readLasla(source: string): LaslaLine[] {
         line.tokens.push({ form, words: [word] });
         continue;
       }
-      if (range.line && range.line !== line) throw new Error(`LASLA token ${range.token.form} spans two lines (${sentence})`);
-      range.line = line;
+      range.line ??= line;
       range.token.words.push(word);
       if (Number(id) === range.end) {
-        line.tokens.push(range.token);
+        range.line.tokens.push(range.token);
         range = undefined;
       }
     }
