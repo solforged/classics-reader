@@ -1,6 +1,7 @@
 // How the treebank's verses meet the Douay-Rheims's (scripts/core/proiel-bible.ts). PROIEL cites the Vulgate by the
 // verses of the Greek New Testament it is aligned with; the Douay-Rheims numbers the verses as the Clementine Vulgate
-// does, which divides a few otherwise.
+// does, which divides a few otherwise. In the Old Testament, which the treebank lacks, eBible's Clementine and
+// Douay-Rheims number the verses alike in all but ten chapters.
 //
 // - RENUMBER: the Clementine counts Matthew 17:14–15 as one verse, so the Greek 17:16–27 are its 17:15–26; and so with
 //   1 Thessalonians 4:11–12 and 2 Thessalonians 2:10–11. PROIEL cites "dicit Dominus omnipotens", the end of
@@ -14,8 +15,14 @@
 //   (most of the Catholic Epistles) or the Clementine counts it in (Matthew 17:14). Their rows take the Clementine's
 //   verse instead, as the verses the treebank lacks do. A Clementine verse that only adds words the treebank's text
 //   lacks (Acts 9:5 "durum est tibi contra stimulum calcitrare") does not make the treebank's verse partial.
+// - CLEMENTINE_ROWS: where eBible's Clementine runs two verses of the Douay-Rheims into one (Genesis 5:31–32) or the
+//   two divide a passage otherwise (Judith 4:5–17, Ecclesiasticus 29:16–35), the Clementine verse listed stands in the
+//   row of the Douay-Rheims verse it names, after the verse already there; with JOINED, the Douay-Rheims verses that
+//   begin inside a Clementine verse share its row.
 //
 // No verse is missing: every Douay-Rheims verse the treebank lacks takes the Clementine's.
+import { clementineText, type VplVerse } from "./lib/vpl";
+
 export const RENUMBER: Readonly<Record<string, string>> = {
   ...Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`MATT 17.${16 + i}`, `17.${15 + i}`])),
   "MATT 21.26": "21.25",
@@ -41,6 +48,7 @@ export const RENUMBER: Readonly<Record<string, string>> = {
 export const JOINED: readonly string[] = [
   "MATT 21.26", "MARK 6.7", "MARK 8.19", "LUKE 1.33", "LUKE 22.35", "LUKE 22.36", "1COR 3.22", "1COR 10.21", "PHIL 4.22",
   "COL 1.3", "1THESS 1.2", "1THESS 4.4", "2TIM 4.10",
+  "GEN 5.32", "PSA 15.11", "PSA 42.5", "PSA 42.6", "PSA 125.7", "PSA 135.27", "ISA 45.24",
 ];
 
 export const PARTIAL: readonly string[] = [
@@ -50,3 +58,28 @@ export const PARTIAL: readonly string[] = [
   "JAS 3.10", "JAS 4.16", "JAS 5.3", "1PET 2.10", "1PET 3.1", "1PET 5.5", "2PET 2.1", "2PET 3.4", "1JOHN 2.4",
   "1JOHN 2.22", "1JOHN 4.18", "1JOHN 5.16", "2JOHN 1.10", "3JOHN 1.13", "3JOHN 1.15",
 ];
+
+/** Clementine verse ("JDT 4.7") → the Douay-Rheims row it stands in ("4.6"). */
+export const CLEMENTINE_ROWS: Readonly<Record<string, string>> = {
+  "PSA 19.10": "19.9",
+  "PSA 42.5": "42.4",
+  "ISA 45.24": "45.25",
+  "ISA 45.25": "45.26",
+  "ISA 46.12": "46.11",
+  "ISA 46.13": "46.12",
+  "JDT 4.6": "4.5",
+  ...Object.fromEntries(Array.from({ length: 11 }, (_, i) => [`JDT 4.${7 + i}`, `4.${6 + i}`])),
+  "SIR 29.17": "29.16",
+  ...Object.fromEntries(Array.from({ length: 18 }, (_, i) => [`SIR 29.${18 + i}`, `29.${17 + i}`])),
+};
+
+/** A book's Clementine verses as the reader prints them (lib/vpl.ts), by the Douay-Rheims row they stand in. */
+export function clementineRows(code: string, verses: readonly VplVerse[]): Map<string, string> {
+  const rows = new Map<string, string>();
+  for (const { chapter, verse, text } of verses) {
+    const id = CLEMENTINE_ROWS[`${code} ${chapter}.${verse}`] ?? `${chapter}.${verse}`;
+    const printed = clementineText(text);
+    rows.set(id, rows.has(id) ? `${rows.get(id)} ${printed}` : printed);
+  }
+  return rows;
+}

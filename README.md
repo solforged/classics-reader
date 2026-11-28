@@ -30,7 +30,7 @@ section, so neither the Greek New Testament nor the Septuagint is a collection o
 - **The Muqaddimah Reader**: Ibn Khaldūn's preface, the Introduction, and Book One's preface and six prefatory discussions, in Arabic.
 - **The Old Church Slavonic Reader**: the four Gospels of the Codex Marianus, in Old Church Slavonic.
 - **The Gothic Reader**: what survives of Wulfila's Bible, the Gospels and the Epistles of Paul, in Gothic.
-- **The Vulgate Reader**: the New Testament of the Vulgate, all 27 books, in Latin.
+- **The Vulgate Reader**: the Vulgate, all 73 books of the Old and New Testaments, in Latin.
 - **The Nibelungenlied Reader**: the Nibelungenlied, all 39 adventures, in Middle High German.
 - **The Shahnameh Reader**: the story of Rostam and Sohrab from Ferdowsi's *Shahnameh*, in Persian.
 - **The Bogdanov Reader**: Alexander Bogdanov’s *Empiriomonism* (Book I, Essay 1: *The Ideal of Cognition*, Introduction and Section I), in Russian.
@@ -668,32 +668,39 @@ Noto Sans Gothic (OFL, `src/fonts/`). Search accepts *th* for þ and *hw* for ƕ
 
 ## The Vulgate Reader
 
-The New Testament of the Vulgate, one work per book and one row per verse, beside the Douay-Rheims
-(Challoner's revision, American edition of 1899). The Latin is the PROIEL treebank's, every sentence
-reviewed: **CC BY-NC-SA 4.0**, so the reader's Latin data is for non-commercial use only. Citations
-read `Vulg. Mt 5.3` and `Vulg. 1 Cor 13.12`.
+The Vulgate, one work per book and one row per verse, beside the Douay-Rheims (Challoner's revision,
+American edition of 1899), in two collections: the Old Testament (Pentateuch, Historical Books,
+Wisdom Books, Prophets, Machabees) and the New. The New Testament's Latin is the PROIEL treebank's,
+every sentence reviewed: **CC BY-NC-SA 4.0**, so the reader's Latin data is for non-commercial use
+only. Citations read `Vulg. Gen 1.1`, `Vulg. Ps 22.1` and `Vulg. 1 Cor 13.12`; the Psalms keep the
+Vulgate's numbering.
 
 The reader is built like the Gothic and Old Church Slavonic Readers, by `scripts/core/proiel-bible.ts`,
 and shares the Latin pack's grammar labels and search. PROIEL numbers the verses as its Greek New
 Testament does and the Douay-Rheims as the Clementine Vulgate does; `corpora/vulgate/alignment.ts`
-places the verses the two number or divide otherwise.
+places the verses the two number or divide otherwise, and the Clementine verses that eBible's
+Douay-Rheims divides otherwise in ten chapters of the Old Testament.
 
-PROIEL leaves about a thousand verses unannotated, nearly all of Hebrews, the Catholic Epistles and
-1 Timothy, and annotates only part of a few dozen more. Those rows print the Clementine Vulgate (1592,
-from eBible.org), with its punctuation, in the treebank's letters. Each book's introduction names its
-Clementine verses.
+The Old Testament, and the thousand-odd New Testament verses PROIEL leaves unannotated (nearly all of
+Hebrews, the Catholic Epistles and 1 Timothy, and parts of a few dozen more), print the Clementine
+Vulgate (1592, from eBible.org), with its punctuation, in the treebank's letters. Each New Testament
+book's introduction names its Clementine verses.
 
 `corpora/vulgate/tools/tag.ts` tagged them once with UDPipe 2 (`latin-proiel-ud-2.17-251125`, trained
 on PROIEL, **CC BY-NC-SA 4.0** output), dividing words and converting tags as the treebank's are, into
-pinned CoNLL-U in `data/clementine/`. `tools/lemmas.ts` fixes the lemmas UDPipe makes up or spells
+pinned CoNLL-U in `data/clementine/`. It repairs by rule what it can: lemmas neither the treebank nor
+Wiktionary has take Wiktionary's, nouns take their lemma's gender, and the Hebrew letters of Psalm 118
+and Lamentations are foreign words. `tools/lemmas.ts` fixes the lemmas UDPipe makes up or spells
 otherwise.
 
-`tools/corrections/` holds a language model's review of every word the tagging flagged and of a random
-sample of 1,000 words. 65 of the sample were wrong, mostly in case or gender, so about one unreviewed
-word in twenty may still be.
+`tools/corrections/` holds a language model's review of every word the tagging flagged in the New
+Testament and of random samples: 65 of 1,000 New Testament words were wrong, so about one unreviewed
+word in twenty may still be; 223 of 2,000 Old Testament words, mostly in case or gender, so there
+about one in ten.
 
-Wiktionary covers the lemmas of 98 words in 100 that are not names, and the word panel adds the
-Greek each word translates (PROIEL aligns four words in five), as in the Old Church Slavonic Reader.
+Wiktionary covers the lemmas of 98 words in 100 that are not names, and in the New Testament the word
+panel adds the Greek each word translates (PROIEL aligns four words in five), as in the Old Church
+Slavonic Reader.
 Credits are in `corpora/vulgate/Sources.astro`.
 
 ## The Nibelungenlied Reader

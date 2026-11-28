@@ -16,8 +16,9 @@ export const CLEMENTINE_DATA = join(import.meta.dir, "data", "clementine");
 
 /** The Clementine verses of data/clementine/, checked against CLEMENTINE_SHA. */
 export async function clementineVerses(): Promise<ClementineVerse[]> {
-  const files = (await readdir(CLEMENTINE_DATA)).filter((name) => name.endsWith(".conllu")).sort();
-  const texts = await Promise.all(files.map((name) => Bun.file(join(CLEMENTINE_DATA, name)).text()));
+  const files = (await readdir(CLEMENTINE_DATA)).filter((name) => name.endsWith(".conllu.gz")).sort();
+  const texts = await Promise.all(files.map(async (name) =>
+    new TextDecoder().decode(Bun.gunzipSync(await Bun.file(join(CLEMENTINE_DATA, name)).bytes()))));
   const hasher = new Bun.CryptoHasher("sha256");
   for (const text of texts) hasher.update(text);
   if (hasher.digest("hex") !== CLEMENTINE_SHA) throw new Error("data/clementine/ does not match CLEMENTINE_SHA in sources.ts");

@@ -28,9 +28,11 @@ export function parseVpl(source: string): Map<string, VplVerse[]> {
 
 /**
  * A verse of the Clementine as the reader prints it: in the letters of the treebank's text (i for j, ae and oe for the
- * ligatures), without the square brackets eBible's text sets around quotations of the Old Testament or its space
- * before a mark of punctuation.
+ * ligatures), without the square brackets eBible's text sets around quotations of the Old Testament and passages of
+ * poetry, its space before a mark of punctuation, or the heading "Prologus" it sets in the first verse of
+ * Lamentations and of Ecclesiasticus, before their prologues.
  */
 export const clementineText = (text: string): string =>
-  text.replace(/[[\]]/gu, "").replace(/æ/gu, "ae").replace(/Æ/gu, "Ae").replace(/œ/gu, "oe").replace(/Œ/gu, "Oe")
-    .replace(/j/gu, "i").replace(/J/gu, "I").replace(/\s+/gu, " ").replace(/ ([,.:;?!)])/gu, "$1").trim();
+  text.replace(/^Prologus /u, "").replace(/[[\]]/gu, "").replace(/æ/gu, "ae").replace(/Æ/gu, "Ae").replace(/œ/gu, "oe")
+    .replace(/Œ/gu, "Oe").replace(/j/gu, "i").replace(/J/gu, "I").replace(/\s+/gu, " ").replace(/ ([,.:;?!)])/gu, "$1")
+    .trim();
