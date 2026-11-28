@@ -11,6 +11,14 @@ const index = JSON.parse(
 ) as CitationIndex;
 const base = import.meta.env.BASE_URL;
 const languages = [...new Set(index.readers.map((r) => r.language))];
+const sections = (index.sections && index.sections.length
+  ? index.sections
+  : [{ id: "classics", title: "Classics", byLanguage: true as const }]
+).map((s) => ({
+  ...s,
+  readers: index.readers.filter((r) => (r.section ?? "classics") === s.id),
+})).filter((s) => s.readers.length > 0);
+const multiSection = sections.length > 1;
 const worksOf = (reader: string) => index.works.filter((w) => w.reader === reader);
 const extent = (reader: string) => {
   const works = worksOf(reader);
@@ -19,17 +27,18 @@ const extent = (reader: string) => {
 const examples = ["Vsp 45", "Aen. 1.157", "Gen 3:1"];
 ---
 
-<Library title={`${LIBRARY_NAME}: classical texts with word-by-word grammar`}
+<Library title={`${LIBRARY_NAME}: parallel-text readers with word-by-word grammar`}
   description={`Parallel-text readers in ${new Intl.ListFormat("en").format(languages)}, each with English translation, ` +
     "grammar and dictionary entries for every word, a lexicon and full-text search."}>
   <main class="page wide">
     <header class="hero">
-      <p class="eyebrow">{languages.length} languages · {index.works.length} works</p>
+      <p class="eyebrow">
+        {multiSection ? `${sections.length} sections · ` : ""}{languages.length} languages · {index.works.length} works
+      </p>
       <h1>{LIBRARY_NAME}</h1>
       <p class="lede">
-        Classical texts beside English translations: public-domain ones, a new one in one reader and an openly licensed
-        one in another. Click any word in the original for its lemma, grammar and dictionary entries; each reader has its
-        own lexicon and search.
+        Parallel-text readers beside English translations. Click any word in the original for its lemma, grammar and
+        dictionary entries; each reader has its own lexicon and search.
       </p>
     </header>
 
@@ -50,27 +59,68 @@ const examples = ["Vsp 45", "Aen. 1.157", "Gen 3:1"];
       </div>
     </div>
 
-    <section class="shelves">
-      {
-        languages.map((language) => (
-          <section class="shelf">
-            <p class="eyebrow section-label">{language}</p>
-            {index.readers.filter((r) => r.language === language).map((r) => (
-              <div class="card reader">
-                <a class="reader-main" href={`${base}${r.id}/`}>
-                  <h3>{r.name}</h3>
-                  <p class="on">{r.eyebrow}</p>
-                  <p>{extent(r.id)}</p>
-                </a>
-                <p class="reader-foot">
-                  <a href={`${base}${r.id}/you/`}>Your reading</a>
-                </p>
-              </div>
-            ))}
+    {
+      multiSection && (
+        <nav class="section-nav" aria-label="Library sections">
+          {sections.map((s) => (
+            <a href={`#section-${s.id}`}>
+              {s.title} <span>{s.readers.length}</span>
+            </a>
+          ))}
+        </nav>
+      )
+    }
+
+    {
+      sections.map((section) => {
+        const sectionLanguages = [...new Set(section.readers.map((r) => r.language))];
+        return (
+          <section class="library-section" id={`section-${section.id}`}>
+            {multiSection && (
+              <header class="section-head">
+                <h2>{section.title}</h2>
+                {section.subtitle && <p>{section.subtitle}</p>}
+              </header>
+            )}
+            <div class="shelves">
+              {section.byLanguage
+                ? sectionLanguages.map((language) => (
+                  <section class="shelf">
+                    <p class="eyebrow section-label">{language}</p>
+                    {section.readers.filter((r) => r.language === language).map((r) => (
+                      <div class="card reader">
+                        <a class="reader-main" href={`${base}${r.id}/`}>
+                          <h3>{r.name}</h3>
+                          <p class="on">{r.eyebrow}</p>
+                          <p>{extent(r.id)}</p>
+                        </a>
+                        <p class="reader-foot">
+                          <a href={`${base}${r.id}/you/`}>Your reading</a>
+                        </p>
+                      </div>
+                    ))}
+                  </section>
+                ))
+                : section.readers.map((r) => (
+                  <section class="shelf">
+                    <div class="card reader">
+                      <a class="reader-main" href={`${base}${r.id}/`}>
+                        <p class="eyebrow reader-lang">{r.language}</p>
+                        <h3>{r.name}</h3>
+                        <p class="on">{r.eyebrow}</p>
+                        <p>{extent(r.id)}</p>
+                      </a>
+                      <p class="reader-foot">
+                        <a href={`${base}${r.id}/you/`}>Your reading</a>
+                      </p>
+                    </div>
+                  </section>
+                ))}
+            </div>
           </section>
-        ))
-      }
-    </section>
+        );
+      })
+    }
 
     <footer class="site-foot">
       Each reader names its texts, translations and dictionaries, with their licences, on its sources page:
@@ -201,6 +251,56 @@ const examples = ["Vsp 45", "Aen. 1.157", "Gen 3:1"];
   }
   .chev {
     margin-left: auto;
+    color: var(--muted);
+  }
+  .section-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+    margin: -1.4rem auto 2.4rem;
+    font-family: var(--sans);
+    font-size: 0.82rem;
+  }
+  .section-nav a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    padding: 0.32rem 0.72rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--fg);
+    text-decoration: none;
+    background: var(--surface);
+  }
+  .section-nav a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .section-nav a span {
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+  .library-section + .library-section {
+    margin-top: 3rem;
+  }
+  .section-head {
+    border-top: 2px solid var(--border);
+    padding-top: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-weight: 400;
+    font-size: 1.65rem;
+  }
+  .section-head p {
+    margin: 0.25rem 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .reader-lang {
+    margin: 0 0 0.25rem !important;
     color: var(--muted);
   }
   .shelves {

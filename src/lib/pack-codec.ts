@@ -190,9 +190,16 @@ export interface CatalogWork {
   levels: readonly CitationLevel[];
 }
 
+export interface CatalogSection {
+  id: string;
+  title: string;
+  subtitle?: string;
+}
+
 export interface CatalogReader extends CompressedPackInfo {
   id: string;
   pack: string;
+  section?: string;
   name: string;
   shortName: string;
   language: string;
@@ -206,6 +213,7 @@ export interface CatalogReader extends CompressedPackInfo {
 
 export interface PackCatalog {
   schemaVersion: number;
+  sections?: CatalogSection[];
   languages: Record<string, CatalogLanguage>;
   readers: CatalogReader[];
 }

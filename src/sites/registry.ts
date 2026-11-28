@@ -1,23 +1,58 @@
+// Thematic sections on the library page and in the offline PWA catalogue. Keeping sections as library-level metadata
+// leaves reader URLs flat (/<id>/) and lets readers move between sections without breaking links or user state.
+export const SECTIONS = [
+  {
+    id: "classics",
+    title: "Classics",
+    subtitle: "Ancient, medieval, and early modern texts",
+    byLanguage: true,
+  },
+  {
+    id: "left",
+    title: "Marx & the Radical Left",
+    subtitle: "Marxism, empiriomonism, proletarian culture, and revolutionary avant-garde",
+  },
+  {
+    id: "cosmism",
+    title: "Russian Cosmism",
+    subtitle: "Philosophy of the common task, cosmic evolution, and technoscientific futurism",
+  },
+  {
+    id: "conservative-revolution",
+    title: "German Conservative Revolution",
+    subtitle: "Nietzsche-adjacent and Weimar-era conservative radicalism",
+  },
+] as const;
+
+export type SectionId = (typeof SECTIONS)[number]["id"];
+
+export interface SectionInfo {
+  readonly id: SectionId;
+  readonly title: string;
+  readonly subtitle: string;
+  readonly byLanguage?: true;
+}
+
 // Every reader site. A site `id` lives in corpora/<id>/ (site.ts, Sources.astro, build.ts, fetch.ts) and reads its
 // language through packs/<pack>/. READER picks the site for the data build (scripts/run.ts) and for Astro
 // (astro.config.mjs, which aliases @reader/site, @reader/pack and @reader/sources to the chosen files).
 export const READERS = {
-  edda: { pack: "non" },
-  gita: { pack: "san" },
-  aeneid: { pack: "lat" },
-  horace: { pack: "lat" },
-  cicero: { pack: "lat" },
-  greek: { pack: "grc" },
-  oldenglish: { pack: "ang" },
-  analects: { pack: "lzh" },
-  tanakh: { pack: "hbo" },
-  dante: { pack: "ita" },
-  machiavelli: { pack: "ita" },
-  muqaddimah: { pack: "ara" },
-  slavonic: { pack: "chu" },
-  gothic: { pack: "got" },
-  nibelungen: { pack: "gmh" },
-} as const satisfies Readonly<Record<string, { pack: string }>>;
+  edda: { pack: "non", section: "classics" },
+  gita: { pack: "san", section: "classics" },
+  aeneid: { pack: "lat", section: "classics" },
+  horace: { pack: "lat", section: "classics" },
+  cicero: { pack: "lat", section: "classics" },
+  greek: { pack: "grc", section: "classics" },
+  oldenglish: { pack: "ang", section: "classics" },
+  analects: { pack: "lzh", section: "classics" },
+  tanakh: { pack: "hbo", section: "classics" },
+  dante: { pack: "ita", section: "classics" },
+  machiavelli: { pack: "ita", section: "classics" },
+  muqaddimah: { pack: "ara", section: "classics" },
+  slavonic: { pack: "chu", section: "classics" },
+  gothic: { pack: "got", section: "classics" },
+  nibelungen: { pack: "gmh", section: "classics" },
+} as const satisfies Readonly<Record<string, { pack: string; section: SectionId }>>;
 
 export type ReaderId = keyof typeof READERS;
 

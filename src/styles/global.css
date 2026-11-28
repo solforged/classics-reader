@@ -101,6 +101,18 @@ button { font: inherit; color: inherit; }
 @supports (position-area: bottom) {
   .crumb-menu { inset: auto; position-area: bottom span-right; position-try-fallbacks: flip-inline; margin-top: 0.3rem; }
 }
+.topbar .crumb-menu .crumb-group {
+  display: block;
+  padding: 0.45rem 0.9rem 0.15rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.topbar .crumb-menu .crumb-group:not(:first-child) {
+  margin-top: 0.25rem;
+  border-top: 1px solid var(--border);
+}
 .topbar .crumb-menu a { display: block; padding: 0.3rem 0.9rem; color: var(--fg); font-weight: 400; text-decoration: none; white-space: nowrap; }
 .topbar .crumb-menu a:hover { background: var(--accent-soft); }
 .topbar .crumb-menu a[aria-current] { color: var(--accent); font-weight: 600; }
