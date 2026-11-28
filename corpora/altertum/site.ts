@@ -1,6 +1,6 @@
 // The Classical Scholarship Reader: the founding works of nineteenth-century classical scholarship in German beside new
 // English translations. Its first collection is Theodor Mommsen's Römisches Staatsrecht (3rd ed., 1887), from the
-// prefaces through the opening chapter on office and magisterial power.
+// prefaces through the opening chapters of Die Magistratur.
 import type { ReaderSite, WorkInfo } from "../../src/sites/types";
 
 const BY_SA = '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>';
@@ -61,7 +61,8 @@ export const site: ReaderSite = {
       intro: "Historian, jurist, and epigrapher, editor of the <i>Corpus Inscriptionum Latinarum</i> and Nobel laureate " +
         "for his <i>Römische Geschichte</i>. His <i>Römisches Staatsrecht</i> (1871–1888) treats the Roman state not as " +
         "a sequence of periods but as a legal system, deriving every office from the single concept of the magistracy. " +
-        "Included here are the prefaces to the three editions and the opening of Part One, <i>Die Magistratur</i>.",
+        "Included here are the prefaces to the three editions and the opening of Part One, <i>Die Magistratur</i>: " +
+        "office and magisterial power, and magistratus, imperium and potestas.",
     },
   ],
   groups: [STAATSRECHT_GROUP],
@@ -88,6 +89,15 @@ export const site: ReaderSite = {
         "office by office, and the plan of the general part: a single concept of imperium behind king, consul, " +
         "dictator and praetor.",
     }, "pp. 3–7"),
+    section({
+      slug: "staatsrecht-magistratus",
+      abbr: "StR I³",
+      title: "Magistratus. Pro magistratu. Imperium. Potestas.",
+      english: "Magistratus. Pro magistratu. Imperium. Potestas.",
+      summary: "What makes an office a magistratus: popular election and competence in the city; who acts pro " +
+        "magistratu without being a magistrate; and the two words for magisterial power, imperium and potestas, " +
+        "in their wider and narrower senses.",
+    }, "pp. 8–24"),
   ],
   sourceNotes: {},
   notes: {

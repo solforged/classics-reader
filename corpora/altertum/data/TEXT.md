@@ -29,3 +29,8 @@ title page reads *Dritte Auflage*, 1887). The book is in the public domain.
 | VIII | *eine weit grössere Ausdehung* | *Ausdehnung* |
 | X | *geschehen ist,. zu bezeichnen* | *ist, zu* |
 | XII | *das Wesen des Geschwornen darzustellen, Wenn daher* | *darzustellen. Wenn* |
+| 13 | *Oberamt nnd* | *und* |
+| 19 n. 2 | *S. 16 A 1* | *S. 16 A. 1* |
+| 21 n. 3 | Zonaras quotation without its full stop | full stop added |
+| 22 n. 1 | *astionum* (as the scan seems to read) | *actionum*, as in Dig. 19, 5, 2 |
+| 26 n. 1 | *Polybios sagt (6. 12, 2)* | *(6, 12, 2)* |
