@@ -1,0 +1,69 @@
+---
+// Sources and licences of the Bogdanov Reader (src/pages/sources.astro).
+import { CONLLU_SHA, SOURCES, UDPIPE_MODEL, WIKTIONARY_SHA } from "./sources";
+
+const pins = Object.entries(SOURCES).map(([file, [url, sha]]) => ({ file, url, sha }));
+const units = Object.entries(CONLLU_SHA).map(([unit, sha]) => ({ unit, sha }));
+---
+<h2>Russian</h2>
+<dl>
+  <dt>A. A. Bogdanov, <i>Эмпириомонизм. Статьи по философии</i> (1904–1906)</dt>
+  <dd>
+    The Russian text follows V. N. Sadovsky’s Respublika edition (Moscow, 2003), read from the pinned FictionBook (FB2)
+    archive distributed by RoyalLib. The build extracts each section’s paragraphs and Bogdanov’s original footnotes from
+    the XML (stripping the Respublika edition’s back-matter commentary asterisks and restoring one missing space after
+    an ellipsis) and verifies character-for-character agreement against the vendored CoNLL-U.
+  </dd>
+  <dt>Lemmas and grammar</dt>
+  <dd>
+    Lemmas, parts of speech, and Universal Dependencies morphological features are machine-tagged with
+    <a href="https://lindat.mff.cuni.cz/services/udpipe/">UDPipe 2</a> using the
+    <code>{UDPIPE_MODEL}</code> model (trained on UD_Russian-SynTagRus; service output licensed
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>). The CoNLL-U files are vendored
+    under <code>corpora/bogdanov/data/conllu/</code> and pinned by SHA-256.
+  </dd>
+</dl>
+
+<h2>English</h2>
+<dl>
+  <dt>New parallel translation (for this reader)</dt>
+  <dd>
+    A paragraph-aligned English translation drafted directly from Bogdanov’s Russian text for this reader, together with
+    English renderings of Bogdanov’s own footnotes. It is not a published translation. The TSV files are kept under
+    <code>corpora/bogdanov/data/en/</code> and <code>corpora/bogdanov/data/notes.tsv</code>.
+  </dd>
+</dl>
+
+<h2>Dictionaries</h2>
+<dl>
+  <dt>Wiktionary (Russian entries via kaikki.org)</dt>
+  <dd>
+    Russian definitions and stressed headwords from English Wiktionary, as extracted by
+    <a href="https://kaikki.org/">kaikki.org</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+    and GFDL). The build reads a filtered extract kept in <code>corpora/bogdanov/data/wiktionary.jsonl</code>
+    (SHA-256 <code>{WIKTIONARY_SHA.slice(0, 12)}…</code>); <code>bun corpora/bogdanov/fetch.ts --kaikki</code>
+    rebuilds it from the current dump.
+  </dd>
+  <dt>Philosophical glossary</dt>
+  <dd>
+    A short glossary (<code>corpora/bogdanov/lib/glossary.ts</code>) covering Bogdanov and Avenarius’s technical
+    coinages and compounds (such as <i>эмпириомонизм</i>, <i>жизнеразность</i>, <i>иннервационный</i>, and
+    <i>элемент-ощущение</i>).
+  </dd>
+</dl>
+
+<h2>Pinned inputs</h2>
+<dl>
+  {pins.map(({ file, url, sha }) => (
+    <>
+      <dt><code>{file}</code></dt>
+      <dd><a href={url}>{url}</a> · SHA-256 <code>{sha}</code></dd>
+    </>
+  ))}
+  {units.map(({ unit, sha }) => (
+    <>
+      <dt><code>data/conllu/{unit}.conllu</code></dt>
+      <dd>SHA-256 <code>{sha}</code></dd>
+    </>
+  ))}
+</dl>

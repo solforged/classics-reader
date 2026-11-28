@@ -52,6 +52,7 @@ export const READERS = {
   slavonic: { pack: "chu", section: "classics" },
   gothic: { pack: "got", section: "classics" },
   nibelungen: { pack: "gmh", section: "classics" },
+  bogdanov: { pack: "rus", section: "left" },
 } as const satisfies Readonly<Record<string, { pack: string; section: SectionId }>>;
 
 export type ReaderId = keyof typeof READERS;
