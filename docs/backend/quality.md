@@ -4,6 +4,8 @@
 
 ## First assignment: a small, independent scorecard
 
+The [runnable pilot and its results](../../eval/parser/README.md) cover 136 words across the three starter languages. The labels still need expert review.
+
 [Concordance](../../scripts/core/outputs.ts) counts a token with any analysis as parsed. That is a useful coverage measure; it cannot tell whether the lemma is right. A round-trip codec test proves that a mistaken analysis survives packing, not that it is correct.
 
 **Sample.** Start with roughly 100 written tokens per language, drawn from two short held-out passages each for Latin, Sanskrit and Arabic. Sample consecutive text before inspecting predictions; keep a separate challenge set of rare failures so it doesn’t distort the headline. A language reader labels the sample from the named edition, blind to the parser output. Have a second reader adjudicate disagreements or mark acceptable alternatives. Keep the fixture small enough to review by hand.
