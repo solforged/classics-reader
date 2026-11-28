@@ -243,6 +243,16 @@ input[type="search"]:focus { outline: 2px solid var(--accent); outline-offset: 1
 
 mark { background: var(--hit); color: inherit; padding: 0 1px; border-radius: 2px; }
 
+.term-link {
+  color: inherit;
+  text-decoration: underline dotted color-mix(in srgb, var(--faint) 85%, transparent);
+  text-underline-offset: 0.16em;
+}
+.term-link:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
 .prose-note { font-size: 0.92rem; color: var(--muted); }
 
 @media print {

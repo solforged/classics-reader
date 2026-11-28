@@ -1,0 +1,19 @@
+---
+import Base from "../../layouts/Base.astro";
+import TermsContent from "../../components/TermsContent.astro";
+import { library } from "../../lib/library";
+import { site } from "../../lib/site";
+
+// On the combined site, /terms/ lives once at the library root; standalone reader builds emit their own copy.
+export function getStaticPaths() {
+  return library ? [] : [{ params: { index: undefined } }];
+}
+---
+
+<Base
+  title={`Grammar terms · ${site.name}`}
+  description="Short definitions of the grammatical labels used in word panels and lexicon pages."
+  crumbs={[{ label: "Grammar terms" }]}
+>
+  <TermsContent />
+</Base>
