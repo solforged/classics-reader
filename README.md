@@ -463,7 +463,7 @@ dump, though kaikki has deprecated that file. Names have no dictionary. The Engl
 translation made for this reader with AI assistance: drafted unit by unit from the Arabic, checked
 against de Slane's French (1863–68, consulted in the Classiques des sciences sociales transcription
 and not reproduced), reviewed by a second reader against the Arabic and swept for consistency. It
-has 71 translator's notes, which mark emendations, uncertain readings and the edition's repetitions.
+has 85 translator's notes, which mark emendations, uncertain readings and the edition's repetitions.
 It is not a published translation, and Rosenthal's, which is in copyright, was not used. Search
 ignores vowel marks and tatweel, treats the hamza seats (أ إ آ ٱ) as ا, ى as ي and ة as ه
 (`عصبيه` finds `العصبية`). The Arabic reads right to left, as in the Tanakh Reader. There are no
