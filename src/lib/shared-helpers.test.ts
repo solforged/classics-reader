@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { pack as fasPack } from "../../packs/fas";
 import { pack as latPack } from "../../packs/lat";
 import { pack as nonPack } from "../../packs/non";
 import { pack as sanPack } from "../../packs/san";
@@ -100,6 +101,11 @@ describe("shared search-highlight", () => {
       foldFn: latPack.searchKey,
       requireAllTerms: true,
     })).toBeUndefined();
+  });
+
+  test("keeps a matched letter's trailing vowel signs inside the highlight", () => {
+    const hit = renderHighlightedSnippet("سُهرابِ گُرد", ["سهراب"], { foldFn: fasPack.searchKey, requireAllTerms: true });
+    expect(hit).toBe("<mark>سُهرابِ</mark> گُرد");
   });
 });
 
