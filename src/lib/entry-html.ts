@@ -167,6 +167,8 @@ export interface DictionaryOptions {
   fullTitles?: boolean;
   /** Turns a normalized passage citation into an href for the current shell (Astro or PWA). */
   citeHref?: (workSlug: string, cite: string) => string;
+  /** Optional link target for a compound part's own lemma page. */
+  lemmaHref?: (lemma: string) => string | undefined;
 }
 
 /** Renders dictionary source blocks for a given language pack. */
@@ -215,13 +217,17 @@ export function dictionaryHtmlFor(pack: LanguagePack, hit: DictHit | undefined, 
   const defined = pack.dictionaries.some((dict) => dict.style !== "names" && hit.entries[dict.id]?.length);
   const glossary = pack.dictionaries.find((dict) => dict.style === "article");
   if (hit.parts?.length && !defined && glossary) {
-    blocks.push(`<p class="compound">Compound: ${hit.parts.map((part) => `<b>${esc(part)}</b>`).join(" + ")}</p>`);
+    const partHead = (part: string) => {
+      const href = options.lemmaHref?.(part);
+      return href ? `<a href="${esc(href)}"><b>${esc(part)}</b></a>` : `<b>${esc(part)}</b>`;
+    };
+    blocks.push(`<p class="compound">Compound: ${hit.parts.map(partHead).join(" + ")}</p>`);
     for (const part of hit.parts) {
       const article = options.parts?.get(part)?.entries[glossary.id]?.[0];
       const gloss = article
         ? firstGlossHtml(pack.code, glossary, article)
         : `<span class="wp-empty">No ${esc(glossary.title)} entry found.</span>`;
-      blocks.push(`<p class="compound-part"><b>${esc(part)}</b> — ${gloss}</p>`);
+      blocks.push(`<p class="compound-part">${partHead(part)} — ${gloss}</p>`);
     }
   }
   return blocks.join("") || `<p class="wp-empty">No dictionary entry found.</p>`;

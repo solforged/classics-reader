@@ -1,0 +1,201 @@
+---
+import Base from "../../layouts/Base.astro";
+import { lang } from "../../lang";
+import { base, dictionaryEntry, HAS_NAMES, lemmaSlugs, PROPER_NOUNS, site, type LemmaStat } from "../../lib/site";
+
+export function getStaticPaths() {
+  return HAS_NAMES ? [{ params: { index: undefined } }] : [];
+}
+
+const nameDictIds = lang.dictionaries.filter((d) => d.style === "names").map((d) => d.id);
+
+const stripTags = (html: string): string =>
+  html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+
+const trimDesc = (s: string, max = 140): string =>
+  s.length <= max ? s : `${s.slice(0, max).trimEnd()}…`;
+
+function nameDescription(stat: LemmaStat): string {
+  const hit = dictionaryEntry(stat.lemma);
+  if (hit) {
+    for (const id of nameDictIds) {
+      const article = hit.entries[id]?.[0];
+      const raw = article?.sections[0]?.senses?.[0]?.gloss;
+      if (raw) {
+        const clean = stripTags(raw);
+        if (clean) return trimDesc(clean);
+      }
+    }
+  }
+  return stat.gloss;
+}
+
+/** First base letter for grouping (strips leading punctuation/diacritics while keeping distinct letters like Þ, Æ, Œ). */
+function initialOf(lemma: string): string {
+  const clean = lemma.normalize("NFC").replace(/^[^\p{L}\p{N}]+/u, "");
+  const first = [...clean][0];
+  if (!first) return "#";
+  // Strip combining marks from decomposed letter so Á/A, Ó/O, Ē/E group together, while preserving Þ, Ð, Æ, Œ, Ø.
+  const baseChar = first.normalize("NFD").replace(/\p{M}/gu, "").normalize("NFC");
+  return (baseChar[0] ?? first).toUpperCase();
+}
+
+const byInitial = new Map<string, { stat: LemmaStat; slug: string; desc: string }[]>();
+for (const stat of PROPER_NOUNS) {
+  const letter = initialOf(stat.lemma);
+  let list = byInitial.get(letter);
+  if (!list) byInitial.set(letter, list = []);
+  list.push({ stat, slug: lemmaSlugs.get(stat)!, desc: nameDescription(stat) });
+}
+
+const groups = [...byInitial.entries()]
+  .sort(([a], [b]) => a.localeCompare(b, lang.code))
+  .map(([letter, entries]) => ({
+    letter,
+    id: `n-${letter.codePointAt(0)?.toString(16) ?? "0"}`,
+    entries: entries.sort((a, b) => a.stat.lemma.localeCompare(b.stat.lemma, lang.code)),
+  }));
+---
+
+<Base
+  title={`Names · ${site.name}`}
+  description={`Proper nouns in ${site.corpus}: ${PROPER_NOUNS.length.toLocaleString("en")} names with identifications and links to concordances.`}
+  crumbs={[{ label: "Names" }]}
+>
+  <main class="page names-page">
+    <p class="eyebrow">Index of names</p>
+    <h1>Names in {site.corpus}</h1>
+    <p class="prose-note">
+      {PROPER_NOUNS.length.toLocaleString("en")} proper nouns, grouped alphabetically.
+    </p>
+
+    <input type="search" id="name-filter" placeholder="Filter names or identifications…" autocomplete="off" spellcheck="false" />
+
+    {
+      groups.length > 1 && (
+        <nav class="alpha-nav" aria-label="Jump by initial">
+          {groups.map((g) => <a href={`#${g.id}`}>{g.letter}</a>)}
+        </nav>
+      )
+    }
+
+    <p id="name-status" class="prose-note" hidden></p>
+
+    {
+      groups.map((g) => (
+        <section class="name-group" id={g.id}>
+          <h2>{g.letter}</h2>
+          <ul class="name-list">
+            {g.entries.map(({ stat, slug, desc }) => (
+              <li data-k={lang.searchKey(stat.lemma)} data-d={desc.toLowerCase()}>
+                <a class="name-head" href={`${base}lexicon/${encodeURIComponent(slug)}/`} lang={lang.code}>{stat.lemma}</a>
+                {desc && <span class="name-desc"> — {desc}</span>}
+                <span class="name-count">{stat.count.toLocaleString("en")}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </main>
+</Base>
+
+<script>
+  import { lang } from "../../lang";
+
+  const input = document.getElementById("name-filter") as HTMLInputElement | null;
+  const status = document.getElementById("name-status");
+  const groups = [...document.querySelectorAll<HTMLElement>(".name-group")];
+  const items = [...document.querySelectorAll<HTMLLIElement>(".name-list li")];
+
+  if (input && status) {
+    input.addEventListener("input", () => {
+      const q = input.value.trim();
+      const key = lang.searchKey(q);
+      const low = q.toLowerCase();
+      let shown = 0;
+      for (const li of items) {
+        const hit = !q || (key && (li.dataset.k ?? "").includes(key)) || (li.dataset.d ?? "").includes(low);
+        li.hidden = !hit;
+        if (hit) shown++;
+      }
+      for (const g of groups) {
+        g.hidden = !g.querySelector("li:not([hidden])");
+      }
+      status.hidden = !q;
+      status.textContent = q ? `${shown.toLocaleString("en")} matching name${shown === 1 ? "" : "s"}.` : "";
+    });
+  }
+</script>
+
+<style is:global>
+  .names-page h1 {
+    font-weight: 500;
+    margin: 0.3rem 0 0.4rem;
+  }
+  .names-page #name-filter {
+    margin: 0.9rem 0 0.7rem;
+  }
+  .names-page .alpha-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.55rem;
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    margin: 0.4rem 0 1.2rem;
+    padding: 0.45rem 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .names-page .alpha-nav a {
+    text-decoration: none;
+    padding: 0.1rem 0.25rem;
+    border-radius: 4px;
+  }
+  .names-page .alpha-nav a:hover {
+    background: var(--accent-soft);
+  }
+  .names-page .name-group h2 {
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.2rem;
+    margin: 1.8rem 0 0.5rem;
+  }
+  .names-page .name-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .names-page .name-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.45rem;
+    padding: 0.28rem 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+  }
+  .names-page .name-list li[hidden],
+  .names-page .name-group[hidden] {
+    display: none;
+  }
+  .names-page .name-head {
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .names-page .name-desc {
+    color: var(--muted);
+    font-size: 0.92rem;
+    flex: 1 1 16rem;
+  }
+  .names-page .name-count {
+    margin-left: auto;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    color: var(--faint);
+    font-variant-numeric: tabular-nums;
+  }
+</style>
