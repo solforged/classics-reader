@@ -1,52 +1,156 @@
 import type { CheerioAPI } from "cheerio";
 import { AnalysisTable } from "../../scripts/core/analyses";
-import type { Work } from "../../scripts/core/types";
+import type { SourceUnit, TextUnit, Work } from "../../scripts/core/types";
+import { renderNote } from "./note-html";
+import type { extractVolume } from "./volume";
 import { pieces } from "./words";
 
 interface Draft { id: number; en: string; note?: string }
-interface Passage { slug: string; heading: string; count: number; glossedThrough: number }
+type Headings = Readonly<Partial<Record<string, readonly string[]>>>;
 
-const prose = (s: string) => s.replace(/\s+/gu, " ").trim();
+interface Alignment {
+  volume: ReturnType<typeof extractVolume>;
+  siteSlugs: readonly string[];
+  drafts: ReadonlyMap<string, unknown>;
+  frenchHeadings: Headings;
+  englishHeadings: Headings;
+  noteCalls: readonly string[];
+  frenchNotes: ReadonlyMap<string, string[]>;
+  englishNotes: string;
+}
+
+const nonempty = (s: unknown): s is string => typeof s === "string" && !!s.trim();
 const esc = (s: string) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+const numbers = (s: string) => Array.from(s.matchAll(/\[(\d+)\]/gu), m => m[1]!);
+const sameOrder = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((s, i) => s === b[i]);
 
-/** Count from the French heading, not from a translation or page break. Never skip a non-prose block to find more text. */
-export function align($: CheerioAPI, { slug, heading, count, glossedThrough }: Passage, drafts: Draft[], endnotes: Record<string, string>): Work {
-  let node = $(heading);
-  if (node.length !== 1) throw new Error(`${slug}: expected one heading, found ${node.length}`);
-  if (drafts.length !== count) throw new Error(`${slug}: expected ${count} draft paragraphs, found ${drafts.length}`);
-
-  const table = new AnalysisTable();
-  const notes: Record<string, string> = {};
-  const rows = drafts.map((draft, i) => {
-    const id = String(i + 1);
-    node = node.next();
-    if (!node.is("p") || draft.id !== i + 1 || !draft.en?.trim()) throw new Error(`${slug} §${id}: missing or misaligned paragraph`);
-    const p = node.clone();
-    p.find(".pagenum").remove(); // Includes page turns in the middle of a sentence.
-    const fr = prose(p.text());
-    const calls = p.find('a[href^="#footnote"]').map((_, a) => $(a).attr("href")!.slice("#footnote".length)).get();
-    const enCalls = Array.from(draft.en.matchAll(/\[(\d+)\]/gu), m => m[1]);
-    if (calls.join(",") !== enCalls.join(",")) throw new Error(`${slug} §${id}: English note calls differ from French`);
-
-    const keys: string[] = [];
-    for (const n of calls) {
-      const original = $(`#footnote${n}`).closest("p").clone();
-      original.find("b").first().remove(); // backlink number, followed by a colon
-      const body = prose(original.text()).replace(/^:\s*/u, "");
-      if (!body || !endnotes[n]?.trim()) throw new Error(`${slug} §${id}: missing text of Michelet’s note ${n}`);
-      const key = `michelet-${n}`;
-      notes[key] = `<p><b>Michelet’s note ${n} · French</b></p><p lang="fr">${esc(body)}</p><p><b>Draft translation</b></p><p>${esc(endnotes[n]!)}</p>`;
-      keys.push(key);
+/** Read numbered calls, not the printed page-and-note cross-reference that also links to note 139. */
+export function extractNoteCalls($: CheerioAPI): string[] {
+  const markers = new Set($('[id^="footnotetag"], [name^="footnotetag"]').toArray());
+  const calls: string[] = [];
+  for (const link of $('a[href^="#footnote"]:not([href^="#footnotetag"])').toArray()) {
+    const href = $(link).attr("href")!;
+    const label = $(link).text().trim();
+    if (href === "#footnote139" && label === "1") continue;
+    const n = /^#footnote([1-9]\d*)$/u.exec(href)?.[1];
+    const marker = $(link).prev("a");
+    const name = marker.attr("name");
+    if (!n || label !== `[${n}]` || (marker.attr("id") ?? name) !== `footnotetag${n}` ||
+        (name !== undefined && name !== `footnotetag${n}`) || !markers.delete(marker[0]!)) {
+      throw new Error(`Malformed French note call: ${href} (${label})`);
     }
-    if (draft.note) {
-      const key = `reader-${id}`;
-      notes[key] = `<p><b>Reader’s note</b></p><p>${esc(draft.note)}</p>`;
-      keys.push(key);
+    calls.push(n);
+  }
+  if (markers.size) throw new Error("Unpaired French note-call anchor");
+  return calls;
+}
+
+function parseNoteDrafts(json: string): Map<string, string[]> {
+  const data: unknown = JSON.parse(json);
+  if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("Expected an object of English note drafts");
+  // JSON.parse drops repeated keys. Scan complete JSON string tokens (including escapes),
+  // so colons or escaped quotes inside a note cannot be mistaken for another key.
+  const notes = new Map<string, string[]>();
+  for (const [, token, colon] of json.matchAll(/("(?:[^"\\]|\\.)*")(\s*:)?/gu)) {
+    if (!colon) continue;
+    const n: string = JSON.parse(token!);
+    if (notes.has(n)) throw new Error(`Duplicate English note ${n}`);
+    const blocks = (data as Record<string, unknown>)[n];
+    if (!Array.isArray(blocks) || !blocks.length || !blocks.every(nonempty)) {
+      throw new Error(`English note ${n}: expected an array of nonempty blocks`);
     }
-    return { id, sides: {
-      fr: [{ key: `fr-${id}`, kind: "prose" as const, lines: [i < glossedThrough ? pieces(fr, table) : [fr]] }],
-      en: [{ key: `en-${id}`, kind: "prose" as const, lines: [draft.en], notes: keys }],
-    } };
+    notes.set(n, blocks);
+  }
+  return notes;
+}
+
+export function align({ volume, siteSlugs, drafts, frenchHeadings, englishHeadings, noteCalls, frenchNotes, englishNotes }: Alignment): Work[] {
+  const slugs = volume.map(s => s.slug);
+  if (!sameOrder(slugs, siteSlugs)) {
+    throw new Error(`Site sections must match the printed volume in order: expected ${slugs.join(", ")}; got ${siteSlugs.join(", ")}`);
+  }
+  const sections = new Set(slugs);
+  for (const slug of drafts.keys()) {
+    if (!sections.has(slug)) throw new Error(`Orphan draft section: ${slug}`);
+  }
+  for (const slug of Object.keys(englishHeadings)) {
+    if (!sections.has(slug) || !Object.hasOwn(frenchHeadings, slug)) throw new Error(`Orphan English heading section: ${slug}`);
+  }
+  const translated = parseNoteDrafts(englishNotes);
+  for (const n of translated.keys()) {
+    if (!frenchNotes.has(n)) throw new Error(`Orphan English note ${n}`);
+  }
+
+  let nextCall = 0;
+  const attached = new Set<string>();
+  const works = volume.map(({ slug, rows }): Work => {
+    const draftRows = drafts.get(slug);
+    if (!drafts.has(slug)) throw new Error(`${slug}: missing draft section`);
+    if (!Array.isArray(draftRows) || draftRows.length !== rows.length) {
+      throw new Error(`${slug}: expected ${rows.length} draft rows, found ${Array.isArray(draftRows) ? draftRows.length : "no array"}`);
+    }
+    const frHead = frenchHeadings[slug] ?? [];
+    const enHead = englishHeadings[slug] ?? [];
+    if (frHead.length !== enHead.length || !enHead.every(nonempty)) {
+      throw new Error(`${slug}: expected ${frHead.length} translated heading blocks`);
+    }
+    if (enHead.some(h => numbers(h).length)) throw new Error(`${slug}: unexpected English note call in heading`);
+
+    // The tome has only the hand-selected word readings made for the original excerpts.
+    const glossedThrough = slug === "michelet-t1-preface-1869" ? 9 : slug === "michelet-t1-l1-c1" ? 3 : 0;
+    const table = new AnalysisTable();
+    const notes: Record<string, string> = {};
+    return { slug, rows: rows.map(({ id: rowId, fr }, i) => {
+      const id = String(rowId);
+      const where = `${slug} §${i + 1}`;
+      const draft = draftRows[i] as Partial<Draft> | null | undefined;
+      if (rowId !== i + 1 || draft?.id !== rowId || !nonempty(draft.en) ||
+          (draft.note !== undefined && !nonempty(draft.note))) {
+        throw new Error(`${where}: missing or misaligned draft row`);
+      }
+      const calls = numbers(fr);
+      if (!sameOrder(calls, numbers(draft.en))) throw new Error(`${where}: English note calls differ from French`);
+      const keys = calls.map(n => {
+        // extractVolume preserves the bracketed labels, but not the anchors. Check their
+        // sequence against the actual links so bare printed numerals cannot become calls.
+        if (noteCalls[nextCall++] !== n) throw new Error(`${where}: [${n}] does not match the French note-call anchors`);
+        if (attached.has(n)) throw new Error(`${where}: duplicate call to note ${n}`);
+        const original = frenchNotes.get(n);
+        if (!original) throw new Error(`${where}: missing French definition of note ${n}`);
+        const english = translated.get(n);
+        if (!english || english.length !== original.length) {
+          throw new Error(`${where}: expected ${original.length} translated blocks for note ${n}`);
+        }
+        const key = `michelet-${n}`;
+        notes[key] = renderNote(n, original, english);
+        attached.add(n);
+        return key;
+      });
+      if (draft.note) {
+        const key = `reader-${id}`;
+        notes[key] = `<p><b>Reader’s note</b></p><p>${esc(draft.note)}</p>`;
+        keys.push(key);
+      }
+
+      const source: SourceUnit[] = [];
+      const translation: TextUnit[] = [];
+      if (rowId === 1) {
+        frHead.forEach((heading, h) => {
+          source.push({ key: `fr-${id}-head-${h + 1}`, kind: "head", lines: heading.split("\n").map(line => [line]) });
+          translation.push({ key: `en-${id}-head-${h + 1}`, kind: "head", lines: enHead[h]!.split("\n") });
+        });
+      }
+      const frLines = fr.split("\n");
+      const enLines = draft.en.split("\n");
+      const kind = frLines.length > 1 || enLines.length > 1 ? "stanza" : "prose";
+      source.push({ key: `fr-${id}`, kind, lines: frLines.map(line => rowId <= glossedThrough ? pieces(line, table) : [line]) });
+      translation.push({ key: `en-${id}`, kind, lines: enLines, notes: keys });
+      return { id, sides: { fr: source, en: translation } };
+    }), analyses: table.list, notes };
   });
-  return { slug, rows, analyses: table.list, notes };
+  if (nextCall !== noteCalls.length) throw new Error(`Missing printed row for French note call ${noteCalls[nextCall]}`);
+  for (const n of frenchNotes.keys()) {
+    if (!attached.has(n)) throw new Error(`Unreferenced French note ${n}`);
+  }
+  return works;
 }

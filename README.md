@@ -21,7 +21,7 @@ To build another [reader](src/sites/registry.ts), set `READER` first (e.g. `expo
 
 Use `mise tasks --no-global` to list project tasks, including `check` (type-check) and `test`. The existing `bun run` commands still work.
 
-For the **French History Reader**, use `READER=french-history`. The [Michelet translation guide](corpora/french-history/README.md) links the pilot passages, identifies the edition and explains how to review or extend the draft.
+For the **French History Reader**, use `READER=french-history`. Michelet’s complete *Histoire de France*, volume I (1876), is available in French beside an AI-assisted English draft, including all 318 notes. Word help is limited to selected words in twelve opening paragraphs. The [Michelet reading and editorial guide](corpora/french-history/README.md) identifies the edition, gives starting citations and describes what still needs review.
 
 Edition credits and licences are on each static reader’s **Sources & licences** page.
 
