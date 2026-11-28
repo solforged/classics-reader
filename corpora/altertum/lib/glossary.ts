@@ -537,6 +537,126 @@ const ITEMS: readonly GlossaryItem[] = [
     pos: "noun",
     gloss: "insignia of office: the outward marks of a magistrate (fasces, lictors, curule chair, toga praetexta)",
   },
+  {
+    head: "collegialisch",
+    pos: "adjective",
+    gloss: "collegial: of colleagues holding the same office with equal power; collegialische Intercession, the veto of one colleague against another",
+  },
+  {
+    head: "Loos",
+    pos: "noun",
+    gloss: "lot (sors): the drawing of lots by which colleagues divided their spheres of business",
+  },
+  {
+    head: "Loosung",
+    pos: "noun",
+    gloss: "allotment by lot (sortitio): the division of provinces or duties among colleagues by drawing lots",
+  },
+  {
+    head: "Verloosung",
+    pos: "noun",
+    gloss: "allotment by lot (sortitio)",
+  },
+  {
+    head: "loosen",
+    pos: "verb",
+    gloss: "to draw lots (sortiri), as colleagues did for their provinces",
+  },
+  {
+    head: "Geschäftstheilung",
+    pos: "noun",
+    gloss: "division of business: the apportioning of an office’s duties among colleagues, by lot, by agreement (comparatio) or by rotation",
+  },
+  {
+    head: "gerirend",
+    pos: "adjective",
+    gloss: "acting, in charge (gerens): of the colleague who exercises the office at a given time",
+  },
+  {
+    head: "Oberbefehl",
+    pos: "noun",
+    gloss: "supreme command: the command of an army held by a magistrate with imperium",
+  },
+  {
+    head: "Oberfeldherr",
+    pos: "noun",
+    gloss: "commander-in-chief: the magistrate in supreme command when several generals take the field together",
+  },
+  {
+    head: "monarchisch",
+    pos: "adjective",
+    gloss: "monarchic: placing a power in a single hand, as against the collegial principle",
+  },
+  {
+    head: "prätorisch",
+    pos: "adjective",
+    gloss: "praetorian: of the praetor or of praetorian rank",
+  },
+  {
+    head: "proconsularisch",
+    pos: "adjective",
+    gloss: "proconsular: of one acting pro consule",
+  },
+  {
+    head: "hauptstädtisch",
+    pos: "adjective",
+    gloss: "of the capital: belonging to Rome itself, as against Italy and the provinces",
+  },
+  {
+    head: "ausserstädtisch",
+    pos: "adjective",
+    gloss: "outside the city: of the sphere beyond Rome, militiae",
+  },
+  {
+    head: "überseeisch",
+    pos: "adjective",
+    gloss: "overseas: of the provinces beyond the sea (Sicily, Sardinia, Spain)",
+  },
+  {
+    head: "Intercessionsrecht",
+    pos: "noun",
+    gloss: "right of intercession: the power of a magistrate of equal or greater power, or of a tribune, to annul another magistrate’s act",
+  },
+  {
+    head: "Stadtpräfectur",
+    pos: "noun",
+    gloss: "urban prefecture: the office of the deputy left in charge of the city in the absence of king or consuls",
+  },
+  {
+    head: "Rogation",
+    pos: "noun",
+    gloss: "rogation (rogatio): a bill or a nomination put by a magistrate to the vote of the people",
+  },
+  {
+    head: "Lustrum",
+    pos: "noun",
+    gloss: "lustrum: the purificatory sacrifice that closed the census, and the five-year period it marked",
+  },
+  {
+    head: "Pontifex",
+    pos: "noun",
+    gloss: "pontiff: a member of the college of pontifices, the chief Roman priesthood",
+  },
+  {
+    head: "Tribun",
+    pos: "noun",
+    gloss: "tribune: a tribune of the plebs or a military tribune, as the context shows",
+  },
+  {
+    head: "Militärtribun",
+    pos: "noun",
+    gloss: "military tribune: one of the six officers of a legion",
+  },
+  {
+    head: "Interrex",
+    pos: "noun",
+    gloss: "interrex: the magistrate who held power for five days at a time when there was neither king nor consul",
+  },
+  {
+    head: "Wechselfrist",
+    pos: "noun",
+    gloss: "period of alternation: the fixed span (a day, a month) after which colleagues changed over in a rotation",
+  },
   // Latin as Mommsen writes it
   {
     head: "ius",
@@ -577,6 +697,36 @@ const ITEMS: readonly GlossaryItem[] = [
     head: "minor",
     pos: "Latin adjective",
     gloss: "lesser: magistratus minores, the lower magistrates; auspicia minora, the lesser auspices",
+  },
+  {
+    head: "provincia",
+    pos: "Latin noun",
+    gloss: "province: originally the sphere of business assigned to a magistrate, by lot or agreement; later also a fixed overseas territory",
+  },
+  {
+    head: "comparatio",
+    pos: "Latin noun",
+    gloss: "agreement among colleagues dividing their spheres of business between them, without the lot",
+  },
+  {
+    head: "sortitio",
+    pos: "Latin noun",
+    gloss: "allotment by lot of spheres of business among colleagues",
+  },
+  {
+    head: "collega",
+    pos: "Latin noun",
+    gloss: "colleague: one of two or more holders of the same office with equal power",
+  },
+  {
+    head: "ambitus",
+    pos: "Latin noun",
+    gloss: "canvassing for office, especially unlawful canvassing",
+  },
+  {
+    head: "auxilium",
+    pos: "Latin noun",
+    gloss: "help: the protection a tribune of the plebs gave a citizen against a magistrate",
   },
   // Scholars and works named in the prefaces
   {
