@@ -1,4 +1,4 @@
-// The Gītā Reader: all eighteen Bhagavadgītā chapters in Sanskrit (DCS) with Annie Besant's English.
+// Bhagavadgītā: all eighteen Bhagavadgītā chapters in Sanskrit (DCS) with Annie Besant's English.
 import type { ReaderSite } from "../../src/sites/types";
 
 const GROUPS = ["Chapters 1–6", "Chapters 7–12", "Chapters 13–18"] as const;
@@ -44,9 +44,9 @@ const DISCOURSES: readonly (readonly [string, string])[] = [
 
 export const site: ReaderSite = {
   id: "gita",
-  name: "The Gītā Reader",
-  shortName: "Gītā Reader",
-  homeTitle: "The Gītā Reader: the Bhagavadgītā in Sanskrit and English",
+  name: "Bhagavadgītā",
+  shortName: "Gītā",
+  homeTitle: "Bhagavadgītā: the Bhagavadgītā in Sanskrit and English",
   description: "Read all eighteen chapters of the Bhagavadgītā in Sanskrit with Annie Besant’s English translation, " +
     "word-by-word grammar, a DCS dictionary and full-text search.",
   eyebrow: "Bhagavadgītā · Eighteen chapters",

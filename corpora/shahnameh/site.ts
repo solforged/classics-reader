@@ -1,4 +1,4 @@
-// The Shahnameh Reader: the story of Rostam and Sohrab from Ferdowsi's Shāhnāma in Ganjoor's Persian, with the lemma and
+// Shahnameh: the story of Rostam and Sohrab from Ferdowsi's Shāhnāma in Ganjoor's Persian, with the lemma and
 // grammar of every word, beside Arthur George and Edmond Warner's verse translation (1906). A work per Ganjoor section
 // (its Persian title is Ganjoor's, and the build checks it), a row per run of couplets that a run of Warner's paragraphs
 // translates (data/alignment.tsv). The Persian reads right to left (LanguagePack.dir), with the English in the left column.
@@ -88,9 +88,9 @@ const works: WorkInfo[] = SECTIONS.map(([title, english, group, summary], i) => 
 
 export const site: ReaderSite = {
   id: "shahnameh",
-  name: "The Shahnameh Reader",
-  shortName: "Shahnameh Reader",
-  homeTitle: "The Shahnameh Reader: Rostam and Sohrab in Persian and English",
+  name: "Shahnameh",
+  shortName: "Shahnameh",
+  homeTitle: "Shahnameh: Rostam and Sohrab in Persian and English",
   description: "Read the story of Rostam and Sohrab from Ferdowsi’s Shahnameh in Persian beside Warner’s verse " +
     "translation, couplet by couplet, with the lemma and grammar of every word, Steingass’s dictionary, Wiktionary " +
     "and full-text search.",

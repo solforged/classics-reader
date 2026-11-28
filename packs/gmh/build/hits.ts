@@ -3,7 +3,7 @@
 // words joins their tags with "+" (zallen: "APPR+DIA|Fem.Dat.Pl.st"; erz: "PPER|Masc.Nom.Sg.3+PPER|Neut.Akk.Sg.3")
 // or, for a few classes, "-" (dune: "PPER-PTKNEG|Nom.Sg.2").
 //
-// The Nibelungenlied Reader's tags were chosen by a model from a tagger's candidates, or written by it, and its
+// The Nibelungenlied edition's tags were chosen by a model from a tagger's candidates, or written by it, and its
 // notation is loose: the fields of an inflection vary in number and order (PI|Nom.Sg, PI|*.Nom.Sg.st), "(Ind)" is a
 // mood the model was unsure of, and stray marks stand in empty fields. So the inflection is read by its values, not
 // by position, and a value this file does not know stops the build.

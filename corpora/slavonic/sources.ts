@@ -1,12 +1,12 @@
-// Pinned sources for the Old Church Slavonic Reader. Each file is checked against its SHA-256 after download.
+// Pinned sources for the Codex Marianus edition. Each file is checked against its SHA-256 after download.
 //
 // PROIEL's Codex Marianus (Hanne Martine Eckhoff, Marek Majer and others; PROIEL XML, CC BY-NC-SA 4.0 by the file's own
 // <license-url>): Jagić's Cyrillic transcription of the Glagolitic manuscript (1883), from the Corpus Cyrillo-
 // Methodianum Helsingiense, with every sentence's annotation reviewed. PROIEL's Greek New Testament (Tischendorf's
 // text, same licence) is read only for the lemmas of the Greek tokens the Marianus's tokens are aligned with. Both as
-// Syntacticus republishes them, at the commit the Old English Reader's ISWOC files come from.
+// Syntacticus republishes them, at the commit the Old English edition's ISWOC files come from.
 //
-// The King James Version (Project Gutenberg #10) is the Old English Reader's file and pin. Jeffrey Dodson's lexicon of
+// The King James Version (Project Gutenberg #10) is the Old English edition's file and pin. Jeffrey Dodson's lexicon of
 // the Greek New Testament (public domain; CC0 in the Biblical Humanities repository's TEI) glosses the Greek.
 //
 // Wiktionary's Old Church Slavonic entries (CC BY-SA 4.0), as extracted by kaikki.org: the build reads an extract kept

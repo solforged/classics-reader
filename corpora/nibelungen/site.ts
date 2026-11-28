@@ -1,4 +1,4 @@
-// The Nibelungenlied Reader: the Middle High German epic in Bartsch and de Boor's text of manuscript B, lemmatized by
+// Nibelungenlied: the Middle High German epic in Bartsch and de Boor's text of manuscript B, lemmatized by
 // MHDBDB and tagged by machine, beside George Henry Needler's verse translation, a stanza to a row and a work to each
 // of the thirty-nine adventures.
 import type { ReaderSite, WorkInfo } from "../../src/sites/types";
@@ -99,9 +99,9 @@ const works: WorkInfo[] = ADVENTURES.map(([english, summary], i) => ({
 
 export const site: ReaderSite = {
   id: "nibelungen",
-  name: "The Nibelungenlied Reader",
-  shortName: "Nibelungenlied Reader",
-  homeTitle: "The Nibelungenlied Reader: the Nibelungenlied in Middle High German and English",
+  name: "Nibelungenlied",
+  shortName: "Nibelungenlied",
+  homeTitle: "Nibelungenlied: the Nibelungenlied in Middle High German and English",
   description: "Read the Nibelungenlied in Middle High German beside George Henry Needler’s verse translation, stanza " +
     "by stanza, with lemmas from MHDBDB, machine-tagged grammar, Wright’s glossary, Wiktionary entries and full-text " +
     "search.",

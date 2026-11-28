@@ -1,4 +1,4 @@
-// Builds the Spanish Reader into generated/spanish/. Run `READER=spanish bun run fetch` first.
+// Builds the Cantar de mio Cid edition into generated/spanish/. Run `READER=spanish bun run fetch` first.
 // A work per cantar and a row per laisse of Rose and Bacon's translation, which runs three of Menéndez Pidal's laisses
 // into the one before (lib/rose.ts RUN_IN), so those rows hold two of his. The Old Spanish side gives each laisse
 // Menéndez Pidal's heading and its verses, in units of consecutively numbered verses: a verse he adds (16b), joins

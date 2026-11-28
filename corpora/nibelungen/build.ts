@@ -1,4 +1,4 @@
-// Builds the Nibelungenlied Reader into generated/nibelungen/. Run `READER=nibelungen bun run fetch` first.
+// Builds the Nibelungenlied edition into generated/nibelungen/. Run `READER=nibelungen bun run fetch` first.
 // A work per adventure and a row per stanza: MHDBDB's text of manuscript B with its lemmas, the grammar of
 // data/tags.tsv (lib/lemmas.ts gives the words MHDBDB leaves unlemmatized a lemma), and Needler's stanza of the same
 // number. Every word's dictionary record holds Wright's glossary entry and Wiktionary's, found by the lemma, its

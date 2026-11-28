@@ -1,4 +1,4 @@
-// Builds the Gothic Reader into generated/gothic/. Run `READER=gothic bun run fetch` first.
+// Builds the Gothic Bible edition into generated/gothic/. Run `READER=gothic bun run fetch` first.
 // The Gothic Bible's Gospels and Epistles from the PROIEL treebank, a row per King James verse
 // (scripts/core/proiel-bible.ts).
 import { join } from "node:path";

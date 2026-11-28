@@ -1,4 +1,4 @@
-// The Greek New Testament Reader: the 27 books in Tischendorf's eighth edition, with the lemmas and morphology of
+// Greek New Testament: the 27 books in Tischendorf's eighth edition, with the lemmas and morphology of
 // Ulrik Sandborg-Petersen's public-domain digital text, a row for each verse beside the King James Version.
 import type { ReaderSite, WorkInfo } from "../../src/sites/types";
 import { BOOKS, GROUPS } from "./books";
@@ -17,9 +17,9 @@ const works: WorkInfo[] = BOOKS.map((book) => ({
 
 export const site: ReaderSite = {
   id: "greeknt",
-  name: "The Greek New Testament Reader",
-  shortName: "Greek NT Reader",
-  homeTitle: "The Greek New Testament Reader: the New Testament in Koine Greek and English",
+  name: "Greek New Testament",
+  shortName: "Greek NT",
+  homeTitle: "Greek New Testament: the New Testament in Koine Greek and English",
   description: "Read the whole New Testament in the Koine Greek it was written in, in Tischendorf’s edition, beside the " +
     "King James Version, with word-by-word grammar, Dodson’s lexicon of the New Testament, the Middle Liddell and the " +
     "LSJ, inflection tables and full-text search.",

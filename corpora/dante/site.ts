@@ -1,4 +1,4 @@
-// The Dante Reader: the whole Commedia in Italian (Petrocchi's text as UD_Italian-Old gives it, with the treebank's
+// Dante, Commedia: the whole Commedia in Italian (Petrocchi's text as UD_Italian-Old gives it, with the treebank's
 // lemmas and morphology) beside Henry Wadsworth Longfellow's line-for-line translation, one tercet per row. Each
 // canto is a work; the three cantiche are the collections.
 import type { CollectionInfo, ReaderSite, WorkInfo } from "../../src/sites/types";
@@ -164,9 +164,9 @@ const works: WorkInfo[] = COLLECTIONS.flatMap(({ id, abbr, title }) => SUBJECTS[
 
 export const site: ReaderSite = {
   id: "dante",
-  name: "The Dante Reader",
-  shortName: "Dante Reader",
-  homeTitle: "The Dante Reader: the Divine Comedy in Italian and English",
+  name: "Dante, Commedia",
+  shortName: "Dante",
+  homeTitle: "Dante, Commedia: the Divine Comedy in Italian and English",
   description: "Read Dante’s Divine Comedy, all hundred cantos, in the Italian of Petrocchi’s edition with " +
     "Longfellow’s line-for-line English, word-by-word grammar from the UD Old Italian treebank, Wiktionary and " +
     "Toynbee’s dictionary of names in Dante, and full-text search.",

@@ -1,7 +1,7 @@
-// The Muqaddimah Reader: the opening of Ibn Khaldūn's Muqaddima (the author's preface, the Introduction, the preface to
+// Ibn Khaldūn, Muqaddimah: the opening of Ibn Khaldūn's Muqaddima (the author's preface, the Introduction, the preface to
 // Book One and the six prefatory discussions of its first chapter) in Arabic, from the OpenITI text of Khalīl Shaḥāda's
 // edition with CAMeL Tools' lemma, root and morphology, beside a new English translation, one row per Arabic paragraph.
-// The Arabic reads right to left (LanguagePack.dir), with the English in the left column, as in the Genesis Reader.
+// The Arabic reads right to left (LanguagePack.dir), with the English in the left column, as in the Hebrew Bible edition.
 //
 // Rows and outline. A row is a paragraph of the edition, a verse passage or a heading (the work's title and the
 // sub-headings inside it), numbered in order within its work: Muq. Pr. 3 is the third row of the author's preface. A
@@ -35,9 +35,9 @@ const ENGLISH_EDITION = "A new translation made for this reader from the Arabic 
 
 export const site: ReaderSite = {
   id: "muqaddimah",
-  name: "The Muqaddimah Reader",
-  shortName: "Muqaddimah Reader",
-  homeTitle: "The Muqaddimah Reader: Ibn Khaldūn’s Muqaddimah in Arabic and English",
+  name: "Ibn Khaldūn, Muqaddimah",
+  shortName: "Ibn Khaldūn",
+  homeTitle: "Ibn Khaldūn, Muqaddimah: Ibn Khaldūn’s Muqaddimah in Arabic and English",
   description: "Read the opening of Ibn Khaldūn’s Muqaddimah in Arabic with a new English translation, word-by-word " +
     "grammar (vocalized form, lemma, root, morphology), Lane’s Lexicon, Wiktionary and full-text search.",
   eyebrow: "Ibn Khaldūn · al-Muqaddima",

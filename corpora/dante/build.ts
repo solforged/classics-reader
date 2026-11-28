@@ -1,4 +1,4 @@
-// Builds the Dante Reader into generated/dante/. Run `READER=dante bun run fetch` first.
+// Builds the Commedia edition into generated/dante/. Run `READER=dante bun run fetch` first.
 // The Italian is UD_Italian-Old's text and annotation of the whole Commedia, laid out in cantos and lines (lines.ts).
 // Each canto is a work and each tercet a row, beside the same lines of Longfellow's translation, which keeps the
 // Italian's line count in every canto. Lemmas are looked up in Wiktionary; names also in Toynbee's dictionary.

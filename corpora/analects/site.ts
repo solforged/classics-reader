@@ -1,4 +1,4 @@
-// The Analects Reader: the twenty books of the Analects in Classical Chinese (the Kyoto University Treebank's text, with
+// Analects: the twenty books of the Analects in Classical Chinese (the Kyoto University Treebank's text, with
 // its lemmas, parts of speech and glosses) beside James Legge's English, one chapter of Legge's per row.
 import type { ReaderSite } from "../../src/sites/types";
 
@@ -53,9 +53,9 @@ const GROUPS = ["Books 1–10", "Books 11–20"] as const;
 
 export const site: ReaderSite = {
   id: "analects",
-  name: "The Analects Reader",
-  shortName: "Analects Reader",
-  homeTitle: "The Analects Reader: Confucius’s Analects in Classical Chinese and English",
+  name: "Analects",
+  shortName: "Analects",
+  homeTitle: "Analects: Confucius’s Analects in Classical Chinese and English",
   description: "Read all twenty books of the Analects (論語) in Classical Chinese with James Legge’s English, " +
     "word-by-word parts of speech and glosses from the Kyoto University Treebank, Wiktionary and Unihan, and full-text search.",
   eyebrow: "論語 · Lúnyǔ · Twenty books",

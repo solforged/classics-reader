@@ -1,4 +1,4 @@
-// Pinned sources for the Analects Reader. Every download is checked against its SHA-256; fetch.ts keeps only what the
+// Pinned sources for the Analects edition. Every download is checked against its SHA-256; fetch.ts keeps only what the
 // build reads (see CACHE) under .cache/sources/analects.
 //
 // Kyoto University Treebank for Classical Chinese, as released in UD_Classical_Chinese-Kyoto (Universal Dependencies

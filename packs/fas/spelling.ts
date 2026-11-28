@@ -1,4 +1,4 @@
-// Persian spelling keys. The Shahnameh Reader shows Ganjoor's text with vowel signs added, Persian ی and ک (one Arabic
+// Persian spelling keys. The Shahnameh edition shows Ganjoor's text with vowel signs added, Persian ی and ک (one Arabic
 // ي), the zero-width non-joiner inside words (می‌رفت), and the old spellings of the poem's manuscripts (افگند, براید for
 // برآید). Nothing here rewrites displayed text: fold() keys lemmas and the dictionary shards, and searchKey() lets a
 // query typed with or without those marks find the text.

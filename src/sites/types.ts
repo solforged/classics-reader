@@ -91,9 +91,9 @@ export interface Collection {
 export interface ReaderSite {
   /** Directory and storage key, e.g. "edda". */
   id: string;
-  /** Full name, e.g. "The Edda Reader". */
+  /** Full name, e.g. "Dante, Commedia". */
   name: string;
-  /** Top-bar link text, e.g. "Edda Reader". */
+  /** Top-bar link text, e.g. "Dante". */
   shortName: string;
   /** Home-page <title>. */
   homeTitle: string;

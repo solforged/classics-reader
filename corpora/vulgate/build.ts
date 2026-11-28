@@ -1,4 +1,4 @@
-// Builds the Vulgate Reader into generated/vulgate/. Run `READER=vulgate bun run fetch` first.
+// Builds the Vulgate edition into generated/vulgate/. Run `READER=vulgate bun run fetch` first.
 // The New Testament from the PROIEL treebank, a row per verse of the Douay-Rheims; the verses the treebank lacks, and
 // the whole Old Testament, are the Clementine's, as tools/tag.ts tagged them, and the Old Testament's words have the
 // Hebrew's and the Septuagint's words tools/hebrew.ts and tools/septuagint.ts aligned with them

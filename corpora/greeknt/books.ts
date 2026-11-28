@@ -1,6 +1,6 @@
-// The 27 books of the Greek New Testament Reader in the order of the English Bible: each one's slug, PROIEL's and
+// The 27 books of the Greek New Testament in the order of the English Bible: each one's slug, PROIEL's and
 // scripts/core/kjv.ts's code, the file of the Tischendorf edition that holds it, its citation abbreviation (the SBL
-// Handbook of Style's, as the Tanakh Reader's), its English and Greek titles, home-page group and summary.
+// Handbook of Style's, as the Hebrew Bible edition's), its English and Greek titles, home-page group and summary.
 export const GROUPS = ["Gospels and Acts", "Epistles of Paul", "Hebrews and the General Epistles", "Revelation"] as const;
 
 export interface Book {

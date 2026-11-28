@@ -1,4 +1,4 @@
-// Pinned sources for the Muqaddimah Reader (Ibn Khaldūn, al-Muqaddima: the author's preface, the Introduction, the Book
+// Pinned sources for the Muqaddimah edition (Ibn Khaldūn, al-Muqaddima: the author's preface, the Introduction, the Book
 // One preface and the six prefatory discussions, lines 39–3204 of the OpenITI file). Downloads are checked against
 // their SHA-256; fetch.ts keeps what the build reads under .cache/sources/muqaddimah. The morphology is not downloaded:
 // the CoNLL-U is checked into data/ (the tagger is a model, and a build must not depend on it).

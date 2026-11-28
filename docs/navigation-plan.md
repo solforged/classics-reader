@@ -24,7 +24,7 @@ flowchart LR
 |---|---|---|
 | Name of the whole site | Working name | "Classics Reader" (`classics-reader`) on the library page and as the first breadcrumb until a final name is chosen. Keep it in one place (the library layout) so a rename touches one file. |
 | Domain | Settled | `classics-reader.solforged.io`, set as `site` in `astro.config.mjs`. Readers live under `/edda/`, `/gita/`, `/aeneid/`, `/oldenglish/`, `/homer/`, `/tanakh/`, `/analects/`. The host is chosen when Phase 4 is first deployed. |
-| Licence wording | Deferred | The Aeneid's LASLA data and the Old English Reader's ISWOC data are CC BY-NC-SA. Each reader's sources page already states its licences; site-wide wording waits until the site is published. |
+| Licence wording | Deferred | The Aeneid's LASLA data and the ISWOC data for Old English are CC BY-NC-SA. Each reader's sources page already states its licences; site-wide wording waits until the site is published. |
 
 ## Phase 1: Citations and breadcrumbs
 

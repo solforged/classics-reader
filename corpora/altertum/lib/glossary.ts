@@ -1,4 +1,4 @@
-// The Roman-law glossary of the Classical Scholarship Reader: Mommsen's constitutional vocabulary in the sense the
+// The Roman-law glossary for Mommsen’s Staatsrecht: Mommsen's constitutional vocabulary in the sense the
 // Staatsrecht gives it, German terms in his 1887 spelling and the Latin he writes as Latin (keyed by the form UDPipe
 // leaves as its lemma; lib/lemmas.ts maps inflected Latin to these heads). The English column of the reader renders
 // the German terms as data/terms.tsv fixes them.

@@ -1,4 +1,4 @@
-// Builds the Greek New Testament Reader into generated/greeknt/. Run `READER=greeknt bun run fetch` first.
+// Builds the Greek New Testament edition into generated/greeknt/. Run `READER=greeknt bun run fetch` first.
 //
 // The Greek is Tischendorf's eighth edition with the lemmas and Robinson's tags of Sandborg-Petersen's digital text
 // (lib/tischendorf.ts, packs/grc/build/robinson.ts), one work per book and one row per King James verse (alignment.ts).

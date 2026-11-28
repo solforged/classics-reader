@@ -1,4 +1,4 @@
-// Corpus-specific philosophical, political, and historical glossary for the Conservative Revolution Reader: covers
+// Corpus-specific philosophical, political, and historical glossary for the Conservative Revolution edition: covers
 // Weimar-era concepts, authorial coinages, and compounds across Moeller van den Bruck, Jünger, Freyer, and Spengler.
 import type { Article } from "../../../src/lib/dict";
 

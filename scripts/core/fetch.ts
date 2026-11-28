@@ -1,6 +1,6 @@
 // Downloads a reader's pinned sources into .cache/sources/<reader> and checks each file's SHA-256, and keeps the
 // reader's Wiktionary extract (data/wiktionary.jsonl in the reader's directory): checked against its pin, or, with
-// --kaikki, rewritten from kaikki.org's current dump. Used by the Bible readers' and the Bogdanov Reader's fetch.ts.
+// --kaikki, rewritten from kaikki.org's current dump. Used by the Bible readers' and the Bogdanov edition's fetch.ts.
 import { exists, mkdir, rename } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { formatEntries, scanKaikki, sortEntries } from "./kaikki";

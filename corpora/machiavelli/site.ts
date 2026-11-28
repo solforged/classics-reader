@@ -1,4 +1,4 @@
-// The Machiavelli Reader: Il Principe in the Italian of the 1814 Italia edition beside Luigi Ricci's English;
+// Machiavelli: Il Principe in the Italian of the 1814 Italia edition beside Luigi Ricci's English;
 // Dell'arte della guerra in Mario Martelli's text beside Ellis Farneworth's; and the Discorsi sopra la prima deca di
 // Tito Livio in Martelli's text beside Ninian Hill Thomson's; all with the annotation's lemmas and morphology. The
 // chapters of the Prince, the books of the Arte and the chapters of each book of the Discorsi are the listed
@@ -56,9 +56,9 @@ const DISCORSI_BOOKS = [
 
 export const site: ReaderSite = {
   id: "machiavelli",
-  name: "The Machiavelli Reader",
-  shortName: "Machiavelli Reader",
-  homeTitle: "The Machiavelli Reader: Machiavelli’s Prince, Art of War and Discourses on Livy in Italian and English",
+  name: "Machiavelli",
+  shortName: "Machiavelli",
+  homeTitle: "Machiavelli: Machiavelli’s Prince, Art of War and Discourses on Livy in Italian and English",
   description: "Read Machiavelli’s Il Principe, Dell’arte della guerra and Discorsi sopra la prima deca di Tito Livio " +
     "in Italian with English translations, word-by-word grammar tagged by UDPipe 2, Wiktionary, and full-text search.",
   eyebrow: "Il Principe · Dell’arte della guerra · Discorsi",

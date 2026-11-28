@@ -1,4 +1,4 @@
-// Builds the Septuagint Reader into generated/septuagint/. Run `READER=septuagint bun run fetch` first.
+// Builds the Septuagint edition into generated/septuagint/. Run `READER=septuagint bun run fetch` first.
 //
 // The Greek is Rahlfs's Septuagint as Greek Wikisource prints it, with its punctuation and capitals, each word joined
 // to its lemma and grammar in lxx-morph (lib/align.ts; packs/grc/build/lxxmorph.ts), one row for each verse as

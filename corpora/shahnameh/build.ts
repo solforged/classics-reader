@@ -1,4 +1,4 @@
-// Builds the Shahnameh Reader into generated/shahnameh/. Run `READER=shahnameh bun run fetch` first.
+// Builds the Shahnameh edition into generated/shahnameh/. Run `READER=shahnameh bun run fetch` first.
 //
 // The story of Rostam and Sohrab: a work per Ganjoor section (sh1 … sh21) and a row per line of data/alignment.tsv,
 // which pairs a run of couplets with the paragraphs of Warner's English that translate them. A row that names no

@@ -13,7 +13,7 @@ export const pack: LanguagePack = {
   dictionaries: [{
     id: GLOSSARY_ID,
     title: "Reading glossary",
-    fullTitle: "Contextual glossary for the French History Reader",
+    fullTitle: "Contextual glossary for Michelet’s Histoire de France",
     style: "article",
   }],
 };

@@ -1,4 +1,4 @@
-// Builds the Old English Reader into generated/oldenglish/. Run `READER=oldenglish bun run fetch` first.
+// Builds the Old English edition into generated/oldenglish/. Run `READER=oldenglish bun run fetch` first.
 // The Old English is ISWOC's text and annotation: Apollonius of Tyre by chapter (translated by Thorpe, cut at the
 // chapters: alignment.ts) and the Gospel of Mark by verse (the King James Version). Every token's lemma is matched to
 // a Bosworth–Toller entry, or to Wiktionary's for words it lacks (packs/ang/build/lexicon.ts).

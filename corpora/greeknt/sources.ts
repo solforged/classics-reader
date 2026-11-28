@@ -1,9 +1,9 @@
-// Pinned sources for the Greek New Testament Reader. Each file is checked against its SHA-256 after download.
+// Pinned sources for the Greek New Testament edition. Each file is checked against its SHA-256 after download.
 //
 // Tischendorf's eighth edition with morphology, Strong's numbers and lemmas (Ulrik Sandborg-Petersen, version 2.8,
 // 2019; public domain by its README), in MorphGNT's release repository: the word-per-line text in Unicode, a file per
 // book. The King James Version (Project Gutenberg #10) and Jeffrey Dodson's lexicon of the Greek New Testament
-// (public domain; CC0 in the Biblical Humanities repository's TEI) are the Old Church Slavonic Reader's files and pins.
+// (public domain; CC0 in the Biblical Humanities repository's TEI) are the Codex Marianus edition's files and pins.
 //
 // The Middle Liddell and the LSJ are the Ancient Greek reader's pins, fetched into its cache, which both readers read.
 //

@@ -1,4 +1,4 @@
-// Downloads the Greek New Testament Reader's pinned sources (sources.ts) into .cache/sources/greeknt, and the
+// Downloads the Greek New Testament edition's pinned sources (sources.ts) into .cache/sources/greeknt, and the
 // dictionaries it shares with the Ancient Greek reader into that reader's cache, .cache/sources/greek. Checks the
 // Wiktionary extract kept in data/; with --kaikki, rewrites it for the lemmas of the text from kaikki.org's Ancient
 // Greek dump in the Ancient Greek reader's cache, streaming the dump there first if it is missing.
