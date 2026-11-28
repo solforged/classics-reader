@@ -75,8 +75,8 @@
 3	اندرون	اندرون	ADP	_	_	_	_	_	_
 4	تیغ	تیغ	NOUN	_	Number=Sing	_	_	_	_
 5	شد	شدن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
-6	ریز	ریز	ADJ	_	_	_	_	_	_
-7	ریز	ریز	ADJ	_	_	_	_	_	_
+6	ریز	ریزریز	ADJ	_	_	_	_	_	_
+7	ریز	ریزریز	ADJ	_	_	_	_	_	_
 8	...	...	PUNCT	_	_	_	_	_	_
 9	چه	چه	DET	_	PronType=Int	_	_	_	_
 10	زخمی	زخم	NOUN	_	Definite=Ind|Number=Sing	_	_	_	_
@@ -91,7 +91,7 @@
 1	گرفتند	گرفتن	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 2-3	زان	_	_	_	_	_	_	_	_
 2	ز	از	ADP	_	_	_	_	_	_
-3	ان	آن	PRON	_	PronType=Dem	_	_	_	_
+3	ان	آن	PRON	_	Number=Sing|PronType=Dem	_	_	_	_
 4	پس	پس	ADV	_	_	_	_	_	_
 5	عمود	عمود	NOUN	_	Number=Sing	_	_	_	_
 6	گران	گران	ADJ	_	_	_	_	_	_
@@ -112,8 +112,8 @@
 6	خم	خم	ADJ	_	_	_	_	_	_
 7	...	...	PUNCT	_	_	_	_	_	_
 8	دمان	دمان	ADJ	_	_	_	_	_	_
-9	باد	باد	NOUN	_	Number=Sing	_	_	_	_
-10	پایان	پای	NOUN	_	Number=Plur	_	_	_	_
+9	باد	بادپا	NOUN	_	Number=Plur	_	_	_	_
+10	پایان	بادپا	NOUN	_	Number=Plur	_	_	_	_
 11	و	و	CCONJ	_	_	_	_	_	_
 12	گردان	گرد	NOUN	_	Number=Plur	_	_	_	_
 13	دژم	دژم	ADJ	_	_	_	_	_	_
@@ -171,8 +171,8 @@
 12	گشته	گشتن	VERB	_	Tense=Past|VerbForm=Part	_	_	_	_
 13	از	از	ADP	_	_	_	_	_	_
 14	تشنگی	تشنگی	NOUN	_	Number=Sing	_	_	_	_
-15	چاک	چاک	ADJ	_	_	_	_	_	_
-16	چاک	چاک	ADJ	_	_	_	_	_	_
+15	چاک	چاک‌چاک	ADJ	_	_	_	_	_	_
+16	چاک	چاک‌چاک	ADJ	_	_	_	_	_	_
 
 # sent_id = 704
 # section = sh15.11
@@ -385,8 +385,8 @@
 3	و	و	CCONJ	_	_	_	_	_	_
 4	خفتان	خفتان	NOUN	_	Number=Sing	_	_	_	_
 5	و	و	CCONJ	_	_	_	_	_	_
-6	ببر	ببر	NOUN	_	Number=Sing	_	_	_	_
-7	بیان	بیان	NOUN	_	Number=Sing	_	_	_	_
+6	ببر	ببربیان	NOUN	_	Number=Sing	_	_	_	_
+7	بیان	ببربیان	NOUN	_	Number=Sing	_	_	_	_
 8	...	...	PUNCT	_	_	_	_	_	_
 9	ز	از	ADP	_	_	_	_	_	_
 10	کلک	کلک	NOUN	_	Number=Sing	_	_	_	_
@@ -666,7 +666,7 @@
 # section = sh15.38
 # text = بزد خویشتن را به ایران سپاه ... ز گرزش بسی نامور شد تباه
 1	بزد	زدن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
-2	خویشتن	خویشتن	PRON	_	Reflex=Yes	_	_	_	_
+2	خویشتن	خویشتن	PRON	_	PronType=Prs|Reflex=Yes	_	_	_	_
 3	را	را	ADP	_	_	_	_	_	_
 4	به	به	ADP	_	_	_	_	_	_
 5	ایران	ایران	PROPN	_	Number=Sing	_	_	_	_
@@ -720,7 +720,7 @@
 # text = به لشکرگه خویش تازید زود ... که اندیشهٔ دل بدان گونه بود
 1	به	به	ADP	_	_	_	_	_	_
 2	لشکرگه	لشکرگاه	NOUN	_	Number=Sing	_	_	_	_
-3	خویش	خویش	PRON	_	Reflex=Yes	_	_	_	_
+3	خویش	خویش	PRON	_	PronType=Prs|Reflex=Yes	_	_	_	_
 4	تازید	تازیدن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 5	زود	زود	ADV	_	_	_	_	_	_
 6	...	...	PUNCT	_	_	_	_	_	_
@@ -856,14 +856,16 @@
 4	رستم	رستم	PROPN	_	Number=Sing	_	_	_	_
 5	که	که	SCONJ	_	_	_	_	_	_
 6	شد	شدن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
-7	تیره‌روز	تیره‌روز	ADJ	_	_	_	_	_	_
-8	...	...	PUNCT	_	_	_	_	_	_
-9	چه	چه	PRON	_	PronType=Int	_	_	_	_
-10	پیدا	پیدا	ADJ	_	_	_	_	_	_
-11	کند	کردن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
-12	تیغ	تیغ	NOUN	_	Number=Sing	_	_	_	_
-13	گیتی	گیتی	NOUN	_	Number=Sing	_	_	_	_
-14	فروز	فروز	ADJ	_	_	_	_	_	_
+7-8	تیره‌روز	_	_	_	_	_	_	_	_
+7	تیره‌	تیره	ADJ	_	_	_	_	_	_
+8	روز	روز	NOUN	_	Number=Sing	_	_	_	_
+9	...	...	PUNCT	_	_	_	_	_	_
+10	چه	چه	PRON	_	PronType=Int	_	_	_	_
+11	پیدا	پیدا	ADJ	_	_	_	_	_	_
+12	کند	کردن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+13	تیغ	تیغ	NOUN	_	Number=Sing	_	_	_	_
+14	گیتی	گیتی‌فروز	ADJ	_	_	_	_	_	_
+15	فروز	گیتی‌فروز	ADJ	_	_	_	_	_	_
 
 # sent_id = 742
 # section = sh15.49
@@ -920,5 +922,5 @@
 8	تا	تا	SCONJ	_	_	_	_	_	_
 9	چه	چه	PRON	_	PronType=Int	_	_	_	_
 10	خواهد	خواستن	VERB	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
-11	جهان	جهان	NOUN	_	Number=Sing	_	_	_	_
-12	آفرین	آفرین	ADJ	_	_	_	_	_	_
+11	جهان	جهان‌آفرین	NOUN	_	Number=Sing	_	_	_	_
+12	آفرین	جهان‌آفرین	NOUN	_	Number=Sing	_	_	_	_

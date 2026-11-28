@@ -45,7 +45,7 @@
 7	زمانه	زمانه	NOUN	_	Number=Sing	_	_	_	_
 8	ز	از	ADP	_	_	_	_	_	_
 9	مادر	مادر	NOUN	_	Number=Sing	_	_	_	_
-10	چنین	چنین	ADV	_	_	_	_	_	_
+10	چنین	چنین	PRON	_	Number=Sing|PronType=Dem	_	_	_	_
 11	ناورید	آوریدن	VERB	_	Mood=Ind|Number=Sing|Person=3|Polarity=Neg|Tense=Past|VerbForm=Fin	_	_	_	_
 
 # sent_id = 200
@@ -147,7 +147,7 @@
 3	کدام	کدام	PRON	_	PronType=Int	_	_	_	_
 4	ند	بودن	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 5	و	و	CCONJ	_	_	_	_	_	_
-6	جنگ‌آوران	جنگ‌آور	NOUN	_	Number=Plur	_	_	_	_
+6	جنگ‌آوران	جنگ‌آور	ADJ	_	Number=Plur	_	_	_	_
 7	...	...	PUNCT	_	_	_	_	_	_
 8	دلیران	دلیر	ADJ	_	Number=Plur	_	_	_	_
 9	و	و	CCONJ	_	_	_	_	_	_
@@ -252,8 +252,8 @@
 1	به	به	ADP	_	_	_	_	_	_
 2	سهراب	سهراب	PROPN	_	Number=Sing	_	_	_	_
 3	بر	بر	ADP	_	_	_	_	_	_
-4	تیر	تیر	NOUN	_	Number=Sing	_	_	_	_
-5	باران	باران	NOUN	_	Number=Sing	_	_	_	_
+4	تیر	تیرباران	NOUN	_	Number=Sing	_	_	_	_
+5	باران	تیرباران	NOUN	_	Number=Sing	_	_	_	_
 6	گرفت	گرفتن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 7	...	...	PUNCT	_	_	_	_	_	_
 8	چپ	چپ	ADV	_	_	_	_	_	_
@@ -371,8 +371,8 @@
 8	چو	چون	SCONJ	_	_	_	_	_	_
 9	بدخواه	بدخواه	NOUN	_	Number=Sing	_	_	_	_
 10	او	او	PRON	_	Number=Sing|Person=3|PronType=Prs	_	_	_	_
-11	چاره	چاره	NOUN	_	Number=Sing	_	_	_	_
-12	گر	گر	NOUN	_	Number=Sing	_	_	_	_
+11	چاره	چاره‌گر	ADJ	_	_	_	_	_	_
+12	گر	چاره‌گر	ADJ	_	_	_	_	_	_
 13	بد	بودن	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 14	به	به	ADP	_	_	_	_	_	_
 15	جنگ	جنگ	NOUN	_	Number=Sing	_	_	_	_
@@ -446,7 +446,7 @@
 14	آید	آمدن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 15-16	بدوی	_	_	_	_	_	_	_	_
 15	بد	به	ADP	_	_	_	_	_	_
-16	وی	او	PRON	_	Number=Sing|Person=3|PronType=Prs	_	_	_	_
+16	وی	وی	PRON	_	Number=Sing|Person=3|PronType=Prs	_	_	_	_
 
 # sent_id = 222
 # section = sh7.26
@@ -644,14 +644,14 @@
 5	ز	از	ADP	_	_	_	_	_	_
 6	من	من	PRON	_	Number=Sing|Person=1|PronType=Prs	_	_	_	_
 7	رهایی	رهایی	NOUN	_	Number=Sing	_	_	_	_
-8	مجوی	جستن	VERB	_	Mood=Imp|Number=Sing|Person=2|Polarity=Neg|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	مجوی	جستن	VERB	_	Mood=Imp|Number=Sing|Person=2|Polarity=Neg|VerbForm=Fin	_	_	_	_
 9	...	...	PUNCT	_	_	_	_	_	_
 10	چرا	چرا	ADV	_	PronType=Int	_	_	_	_
 11	جنگ	جنگ	NOUN	_	Number=Sing	_	_	_	_
 12	جویی	جستن	VERB	_	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
 13	تو	تو	PRON	_	Number=Sing|Person=2|PronType=Prs	_	_	_	_
 14	ای	ای	PART	_	_	_	_	_	_
-15	ماهروی	ماهروی	ADJ	_	_	_	_	_	_
+15	ماهروی	ماه‌رو	ADJ	_	_	_	_	_	_
 
 # sent_id = 233
 # section = sh7.37
@@ -673,7 +673,7 @@
 12	م	من	PRON	_	Number=Sing|Person=1|PronType=Prs	_	_	_	_
 13	رهایی	رهایی	NOUN	_	Number=Sing	_	_	_	_
 14	نیابی	یافتن	VERB	_	Mood=Ind|Number=Sing|Person=2|Polarity=Neg|Tense=Pres|VerbForm=Fin	_	_	_	_
-15	مشور	شوریدن	VERB	_	Mood=Imp|Number=Sing|Person=2|Polarity=Neg|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	مشور	شوریدن	VERB	_	Mood=Imp|Number=Sing|Person=2|Polarity=Neg|VerbForm=Fin	_	_	_	_
 
 # sent_id = 234
 # section = sh7.38
@@ -685,7 +685,7 @@
 4	گردآفرید	گردآفرید	PROPN	_	Number=Sing	_	_	_	_
 5	...	...	PUNCT	_	_	_	_	_	_
 6	مر	مر	ADP	_	_	_	_	_	_
-7	آن	آن	PRON	_	PronType=Dem	_	_	_	_
+7	آن	آن	PRON	_	Number=Sing|PronType=Dem	_	_	_	_
 8	را	را	ADP	_	_	_	_	_	_
 9	جز	جز	ADP	_	_	_	_	_	_
 10	از	از	ADP	_	_	_	_	_	_
@@ -750,7 +750,7 @@
 11	گردد	گشتن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 12	پر	پر	ADJ	_	_	_	_	_	_
 13	از	از	ADP	_	_	_	_	_	_
-14	گفت‌وگوی	گفتگو	NOUN	_	Number=Sing	_	_	_	_
+14	گفت‌وگوی	گفت‌وگو	NOUN	_	Number=Sing	_	_	_	_
 
 # sent_id = 238
 # section = sh7.42
@@ -917,7 +917,7 @@
 5	اکنون	اکنون	ADV	_	_	_	_	_	_
 6-7	ازین	_	_	_	_	_	_	_	_
 6	از	از	ADP	_	_	_	_	_	_
-7	ین	این	PRON	_	Number=Plur|PronType=Dem	_	_	_	_
+7	ین	این	PRON	_	Number=Sing|PronType=Dem	_	_	_	_
 8	برمگرد	برگشتن	VERB	_	Mood=Imp|Number=Sing|Person=2|Polarity=Neg|VerbForm=Fin	_	_	_	_
 9	...	...	PUNCT	_	_	_	_	_	_
 10	که	که	SCONJ	_	_	_	_	_	_
@@ -1178,7 +1178,7 @@
 12	درد	درد	NOUN	_	Number=Sing	_	_	_	_
 13	غمگین	غمگین	ADJ	_	_	_	_	_	_
 14	مکن	کردن	VERB	_	Mood=Imp|Number=Sing|Person=2|Polarity=Neg|VerbForm=Fin	_	_	_	_
-15	خویشتن	خویشتن	PRON	_	Reflex=Yes	_	_	_	_
+15	خویشتن	خویشتن	PRON	_	PronType=Prs|Reflex=Yes	_	_	_	_
 
 # sent_id = 261
 # section = sh7.65
@@ -1186,7 +1186,7 @@
 1	همانا	همانا	ADV	_	_	_	_	_	_
 2	که	که	SCONJ	_	_	_	_	_	_
 3	تو	تو	PRON	_	Number=Sing|Person=2|PronType=Prs	_	_	_	_
-4	خود	خود	PRON	_	Reflex=Yes	_	_	_	_
+4	خود	خود	PRON	_	PronType=Prs|Reflex=Yes	_	_	_	_
 5	ز	از	ADP	_	_	_	_	_	_
 6	ترکان	ترک	NOUN	_	Number=Plur	_	_	_	_
 7-8	نه‌ای	_	_	_	_	_	_	_	_
@@ -1325,14 +1325,14 @@
 3	ایمن	ایمن	ADJ	_	_	_	_	_	_
 4	به	به	ADP	_	_	_	_	_	_
 5	بازوی	بازو	NOUN	_	Number=Sing	_	_	_	_
-6	خویش	خویش	PRON	_	Reflex=Yes	_	_	_	_
+6	خویش	خویش	PRON	_	PronType=Prs|Reflex=Yes	_	_	_	_
 7	...	...	PUNCT	_	_	_	_	_	_
 8	خورد	خوردن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 9	گاو	گاو	NOUN	_	Number=Sing	_	_	_	_
 10	نادان	نادان	ADJ	_	_	_	_	_	_
 11	ز	از	ADP	_	_	_	_	_	_
 12	پهلوی	پهلو	NOUN	_	Number=Sing	_	_	_	_
-13	خویش	خویش	PRON	_	Reflex=Yes	_	_	_	_
+13	خویش	خویش	PRON	_	PronType=Prs|Reflex=Yes	_	_	_	_
 
 # sent_id = 269
 # section = sh7.73

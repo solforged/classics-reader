@@ -1,10 +1,8 @@
 # Annotating the Persian
 
-`conllu/<section>.conllu` holds the lemma, word class and morphology of every word of one Ganjoor section (`sh1` …
-`sh21`), one sentence per couplet. `tools/tag.py` wrote a draft with Stanza's Persian model; the files are that draft
-corrected by hand, word by word, by these rules. `bun corpora/shahnameh/tools/check.ts [section…]` checks a file
-against the text and these rules, and lists lemmas Steingass lacks. Word classes and features are in
-[FEATURES.md](FEATURES.md).
+`conllu/<section>.conllu` holds the lemma, word class and morphology of every word of a Ganjoor section, one sentence
+per couplet: Stanza's draft (`tools/tag.py`) corrected by these rules in two passes by a language model.
+`tools/check.ts [section…]` checks a file against the text and the rules. Classes and features: [FEATURES.md](FEATURES.md).
 
 ## Layout
 
@@ -59,18 +57,16 @@ The lemma is the word's dictionary form, unvocalized, spelt as Steingass prints 
 the word (`bun corpora/shahnameh/tools/lookup.ts <word>` shows his entries):
 - verbs: the infinitive. `بگذشت` گذشتن, `گوید` گفتن, `براید` برآمدن, `افگند` افگندن (Steingass's spelling, as the text's);
   the copula ـست، است and its persons: بودن; `هست`, `نیست` هستن (`نیست` with Polarity=Neg); `باد` بودن (Mood=Opt);
-- nouns and adjectives: the singular without endings: `دلیران` دلیر, `تندبادی` تندباد;
+- nouns and adjectives: the singular without endings: `دلیران` دلیر, `تندبادی` تندباد; a comparative or superlative
+  its positive, with Degree (`برتر` بر, `بتر` بد), except مهتر "chief" and کهتر "servant" as nouns;
 - pronoun clitics: the full pronoun (ـم من, ـت تو, ـش او, ـمان ما, ـتان شما, ـشان ایشان); `ین` این, `ان` آن;
 - poetic short forms: the full word: ز از, ب به, ک که, گر/ار اگر, چو چون, ور/وگر اگر (with و split off when written
   together: `وگر` و + گر), زو از + او, سوی سو, سپه سپاه, گه گاه,
   گهر گوهر, دگر دیگر, ایچ هیچ, ابا با;
 - names: the name as the text writes it (`کاووس`, `سهراب`, `گردآفرید`); Steingass often has it. A name the text
   writes in two words (`گرد آفرید`) is two PROPN tokens, each with the whole name as lemma (گردآفرید).
-- spelling: the standard spelling of the word, without vowel marks; a zero-width non-joiner where Persian writes one
+- compounds the text writes in two words (`لشکر گه`, `کینه جوی`): the compound as lemma of both, with its class and
+  features, when Steingass has it (لشکرگاه) or its second part is a present stem (کینه‌جو); else a lemma per word.
+- spelling: the standard spelling, without vowel marks, with a zero-width non-joiner where Persian writes one
   (بی‌هنر). Where Steingass spells a word otherwise (خرشید, پلنک, هزبر), keep the standard spelling (خورشید, پلنگ,
-  هژبر): `lib/aliases.ts` names his entry for it, as it does where the scrape mistyped a headword.
-
-## How to review
-
-Understand the couplet first (Warner's English, through `alignment.tsv`, helps, though he paraphrases). Then decide each
-written word's segmentation, and each word's lemma, class and features. The draft often misreads classical forms.
+  هژبر): `lib/aliases.ts` names his entry for it.

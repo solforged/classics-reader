@@ -99,11 +99,11 @@ export const site: ReaderSite = {
     "fathers a son in Samangan, and meets him years later as an enemy in single combat. Ganjoor’s Persian stands " +
     "beside Arthur George and Edmond Warner’s blank verse (1906), a run of couplets to each row. Click any Persian " +
     "word for its lemma and grammar and the entries of Steingass’s dictionary and Wiktionary. The grammar was " +
-    "drafted by a tagger and corrected couplet by couplet by a language model; it has not been checked by a person.",
+    "drafted by a tagger and corrected in two passes by a language model; it has not been checked by a person.",
   credits: "Persian text: <a href=\"https://ganjoor.net/ferdousi/shahname/sohrab\">Ganjoor</a>, from its open data " +
     "(<a href=\"https://github.com/ganjoor/ganjoor-data\">ganjoor-data</a>), which states no licence for its texts. " +
-    "Lemmas and grammar: drafted by Stanza’s Persian model and corrected by a language model by written rules, one " +
-    "pass, not checked by a person. English: Arthur George and Edmond Warner, <i>The Sháhnáma of Firdausí</i>, vol. II " +
+    "Lemmas and grammar: drafted by Stanza’s Persian model and corrected by a language model by written rules, two " +
+    "passes, not checked by a person. English: Arthur George and Edmond Warner, <i>The Sháhnáma of Firdausí</i>, vol. II " +
     "(1906), public domain, transcribed for this reader from the Internet Archive’s scan. Dictionaries: Francis Joseph " +
     "Steingass, <i>A Comprehensive Persian-English Dictionary</i> (1892), public domain, as the Digital Dictionaries " +
     "of South Asia publish it, and Wiktionary’s Persian entries, " +

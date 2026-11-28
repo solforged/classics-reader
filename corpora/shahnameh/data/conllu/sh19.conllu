@@ -16,8 +16,8 @@
 10	ایدر	ایدر	ADV	_	_	_	_	_	_
 11	برو	رفتن	VERB	_	Mood=Imp|Number=Sing|Person=2|VerbForm=Fin	_	_	_	_
 12	زود	زود	ADV	_	_	_	_	_	_
-13	روشن	روشن	ADJ	_	_	_	_	_	_
-14	روان	روان	NOUN	_	Number=Sing	_	_	_	_
+13	روشن	روشن‌روان	ADJ	_	_	_	_	_	_
+14	روان	روشن‌روان	ADJ	_	_	_	_	_	_
 
 # sent_id = 960
 # section = sh19.2
@@ -33,13 +33,11 @@
 8	بگوی	گفتن	VERB	_	Mood=Imp|Number=Sing|Person=2|VerbForm=Fin	_	_	_	_
 9	ش	او	PRON	_	Number=Sing|Person=3|PronType=Prs	_	_	_	_
 10	که	که	SCONJ	_	_	_	_	_	_
-11-12	مارا	_	_	_	_	_	_	_	_
-11	ما	ما	PRON	_	Number=Plur|Person=1|PronType=Prs	_	_	_	_
-12	را	را	ADP	_	_	_	_	_	_
-13	چه	چه	PRON	_	PronType=Int	_	_	_	_
-14	آمد	آمدن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
-15	به	به	ADP	_	_	_	_	_	_
-16	سر	سر	NOUN	_	Number=Sing	_	_	_	_
+11	مارا	ما	PRON	_	Number=Plur|Person=1|PronType=Prs	_	_	_	_
+12	چه	چه	PRON	_	PronType=Int	_	_	_	_
+13	آمد	آمدن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+14	به	به	ADP	_	_	_	_	_	_
+15	سر	سر	NOUN	_	Number=Sing	_	_	_	_
 
 # sent_id = 961
 # section = sh19.3
@@ -62,7 +60,7 @@
 1-2	گرت	_	_	_	_	_	_	_	_
 1	گر	اگر	SCONJ	_	_	_	_	_	_
 2	ت	تو	PRON	_	Number=Sing|Person=2|PronType=Prs	_	_	_	_
-3	هیچ	هیچ	ADV	_	_	_	_	_	_
+3	هیچ	هیچ	ADV	_	Polarity=Neg	_	_	_	_
 4-5	یادست	_	_	_	_	_	_	_	_
 4	یاد	یاد	NOUN	_	Number=Sing	_	_	_	_
 5	ست	بودن	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
@@ -89,7 +87,7 @@
 6	گنج	گنج	NOUN	_	Number=Sing	_	_	_	_
 7-8	تست	_	_	_	_	_	_	_	_
 7	ت	تو	PRON	_	Number=Sing|Person=2|PronType=Prs	_	_	_	_
-8	ست	بودن	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	ست	بودن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 9	...	...	PUNCT	_	_	_	_	_	_
 10	کجا	کجا	SCONJ	_	_	_	_	_	_
 11	خستگان	خسته	ADJ	_	Number=Plur	_	_	_	_
@@ -136,7 +134,7 @@
 12	پیش	پیش	ADP	_	_	_	_	_	_
 13	تخت	تخت	NOUN	_	Number=Sing	_	_	_	_
 14	تو	تو	PRON	_	Number=Sing|Person=2|PronType=Prs	_	_	_	_
-15	کهتر	که	ADJ	_	Degree=Cmp	_	_	_	_
+15	کهتر	کهتر	NOUN	_	Number=Sing	_	_	_	_
 16	شود	شدن	VERB	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 
 # sent_id = 966
@@ -244,7 +242,7 @@
 4	گفت	گفتن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 5	کاووس	کاووس	PROPN	_	Number=Sing	_	_	_	_
 6-7	کیست	_	_	_	_	_	_	_	_
-6	کی	کی	PRON	_	Number=Sing|PronType=Int	_	_	_	_
+6	کی	کی	PRON	_	PronType=Int	_	_	_	_
 7	ست	بودن	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 8	...	...	PUNCT	_	_	_	_	_	_
 9	گر	اگر	SCONJ	_	_	_	_	_	_
@@ -255,14 +253,14 @@
 13	پس	پس	ADV	_	_	_	_	_	_
 14	طوس	طوس	PROPN	_	Number=Sing	_	_	_	_
 15-16	کیست	_	_	_	_	_	_	_	_
-15	کی	کی	PRON	_	Number=Sing|PronType=Int	_	_	_	_
+15	کی	کی	PRON	_	PronType=Int	_	_	_	_
 16	ست	بودن	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 
 # sent_id = 972
 # section = sh19.14
 # text = کجا باشد او پیش تختم به پای ... کجا راند او زیر فر همای
 1	کجا	کجا	ADV	_	PronType=Int	_	_	_	_
-2	باشد	بودن	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+2	باشد	بودن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 3	او	او	PRON	_	Number=Sing|Person=3|PronType=Prs	_	_	_	_
 4	پیش	پیش	ADP	_	_	_	_	_	_
 5-6	تختم	_	_	_	_	_	_	_	_

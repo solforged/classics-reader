@@ -13,7 +13,7 @@
 8	و	و	CCONJ	_	_	_	_	_	_
 9	بنشاند	نشاندن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 10	مردی	مرد	NOUN	_	Definite=Ind|Number=Sing	_	_	_	_
-11	دبیر	دبیر	ADJ	_	_	_	_	_	_
+11	دبیر	دبیر	NOUN	_	Number=Sing	_	_	_	_
 
 # sent_id = 275
 # section = sh8.2
@@ -55,9 +55,9 @@
 6	گران	گران	ADJ	_	_	_	_	_	_
 7	...	...	PUNCT	_	_	_	_	_	_
 8	همه	همه	DET	_	PronType=Tot	_	_	_	_
-9	رزم	رزم	NOUN	_	Number=Sing	_	_	_	_
-10	جویان	جوی	NOUN	_	Number=Plur	_	_	_	_
-11	کندآوران	کنداور	NOUN	_	Number=Plur	_	_	_	_
+9	رزم	رزمجو	NOUN	_	Number=Plur	_	_	_	_
+10	جویان	رزمجو	NOUN	_	Number=Plur	_	_	_	_
+11	کندآوران	کندآور	NOUN	_	Number=Plur	_	_	_	_
 
 # sent_id = 278
 # section = sh8.5
@@ -87,7 +87,7 @@
 4	سرو	سرو	NOUN	_	Number=Sing	_	_	_	_
 5	سهی	سهی	ADJ	_	_	_	_	_	_
 6-7	برترست	_	_	_	_	_	_	_	_
-6	برتر	برتر	ADJ	_	Degree=Cmp	_	_	_	_
+6	برتر	بر	ADJ	_	Degree=Cmp	_	_	_	_
 7	ست	بودن	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 8	...	...	PUNCT	_	_	_	_	_	_
 9	چو	چون	ADP	_	_	_	_	_	_
@@ -182,7 +182,7 @@
 1	بشد	شدن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 2	پیش	پیش	ADP	_	_	_	_	_	_
 3	سهراب	سهراب	PROPN	_	Number=Sing	_	_	_	_
-4	رزم‌آزمای	رزمازما	ADJ	_	_	_	_	_	_
+4	رزم‌آزمای	رزم‌آزما	ADJ	_	_	_	_	_	_
 5	...	...	PUNCT	_	_	_	_	_	_
 6	بر	بر	ADP	_	_	_	_	_	_
 7-8	اسپش	_	_	_	_	_	_	_	_
@@ -205,7 +205,7 @@
 4	زند	زدن	VERB	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 5	مژه	مژه	NOUN	_	Number=Sing	_	_	_	_
 6	را	را	ADP	_	_	_	_	_	_
-7	جنگ‌جوی	جنگ‌جوی	NOUN	_	Number=Sing	_	_	_	_
+7	جنگ‌جوی	جنگجو	NOUN	_	Number=Sing	_	_	_	_
 8	...	...	PUNCT	_	_	_	_	_	_
 9	گراید	گراییدن	VERB	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 10	ز	از	ADP	_	_	_	_	_	_
@@ -227,7 +227,7 @@
 7	برگرفت	برگرفتن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 8	...	...	PUNCT	_	_	_	_	_	_
 9-10	برش	_	_	_	_	_	_	_	_
-9	بر	بر	ADP	_	_	_	_	_	_
+9	بر	بر	NOUN	_	Number=Sing	_	_	_	_
 10	ش	او	PRON	_	Number=Sing|Person=3|PronType=Prs	_	_	_	_
 11	ماند	ماندن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 12-13	زان	_	_	_	_	_	_	_	_
@@ -270,8 +270,8 @@
 4	دیده‌	دیدن	VERB	_	Tense=Past|VerbForm=Part	_	_	_	_
 5	ام	بودن	AUX	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
 6	...	...	PUNCT	_	_	_	_	_	_
-7	عنان	عنان	NOUN	_	Number=Sing	_	_	_	_
-8	پیچ	پیچ	NOUN	_	Number=Sing	_	_	_	_
+7	عنان	عنان‌پیچ	NOUN	_	Number=Sing	_	_	_	_
+8	پیچ	عنان‌پیچ	NOUN	_	Number=Sing	_	_	_	_
 9-11	زین‌گونه	_	_	_	_	_	_	_	_
 9	ز	از	ADP	_	_	_	_	_	_
 10	ین‌	این	DET	_	PronType=Dem	_	_	_	_
@@ -283,7 +283,7 @@
 # sent_id = 289
 # section = sh8.16
 # text = مبادا که او در میان دو صف ... یکی مرد جنگ‌آور آرد بکف
-1	مبادا	بودن	VERB	_	Mood=Opt|Number=Sing|Person=3|Polarity=Neg|Tense=Pres|VerbForm=Fin	_	_	_	_
+1	مبادا	بودن	VERB	_	Mood=Opt|Number=Sing|Person=3|Polarity=Neg|VerbForm=Fin	_	_	_	_
 2	که	که	SCONJ	_	_	_	_	_	_
 3	او	او	PRON	_	Number=Sing|Person=3|PronType=Prs	_	_	_	_
 4	در	در	ADP	_	_	_	_	_	_
@@ -323,7 +323,7 @@
 # sent_id = 291
 # section = sh8.18
 # text = عنان‌دار چون او ندیدست کس ... تو گفتی که سام سوارست و بس
-1	عنان‌دار	عناندار	NOUN	_	Number=Sing	_	_	_	_
+1	عنان‌دار	عنان‌دار	NOUN	_	Number=Sing	_	_	_	_
 2	چون	چون	ADP	_	_	_	_	_	_
 3	او	او	PRON	_	Number=Sing|Person=3|PronType=Prs	_	_	_	_
 4-5	ندیدست	_	_	_	_	_	_	_	_
@@ -350,14 +350,14 @@
 3	بر	بر	ADP	_	_	_	_	_	_
 4	آسمان	آسمان	NOUN	_	Number=Sing	_	_	_	_
 5	رفته	رفتن	VERB	_	Tense=Past|VerbForm=Part	_	_	_	_
-6	گیر	گرفتن	VERB	_	Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	گیر	گرفتن	VERB	_	Mood=Imp|Number=Sing|Person=2|VerbForm=Fin	_	_	_	_
 7	...	...	PUNCT	_	_	_	_	_	_
 8	سر	سر	NOUN	_	Number=Sing	_	_	_	_
 9	بخت	بخت	NOUN	_	Number=Sing	_	_	_	_
 10	گردان	گرد	NOUN	_	Number=Plur	_	_	_	_
 11	همه	همه	ADV	_	_	_	_	_	_
 12	خفته	خفتن	VERB	_	Tense=Past|VerbForm=Part	_	_	_	_
-13	گیر	گرفتن	VERB	_	Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
+13	گیر	گرفتن	VERB	_	Mood=Imp|Number=Sing|Person=2|VerbForm=Fin	_	_	_	_
 
 # sent_id = 293
 # section = sh8.20
@@ -365,8 +365,8 @@
 1	اگر	اگر	SCONJ	_	_	_	_	_	_
 2	خود	خود	ADV	_	_	_	_	_	_
 3	شکیبیم	شکیبیدن	VERB	_	Mood=Sub|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
-4	یک	یک	NUM	_	NumType=Card	_	_	_	_
-5	چند	چند	NOUN	_	Number=Sing	_	_	_	_
+4	یک	یک‌چند	ADV	_	_	_	_	_	_
+5	چند	یک‌چند	ADV	_	_	_	_	_	_
 6	نیز	نیز	ADV	_	_	_	_	_	_
 7	...	...	PUNCT	_	_	_	_	_	_
 8	نکوشیم	کوشیدن	VERB	_	Mood=Ind|Number=Plur|Person=1|Polarity=Neg|Tense=Pres|VerbForm=Fin	_	_	_	_
@@ -398,9 +398,9 @@
 3	باره	باره	NOUN	_	Number=Sing	_	_	_	_
 4	گیرد	گرفتن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 5	که	که	SCONJ	_	_	_	_	_	_
-6	خود	خود	PRON	_	Number=Sing|Reflex=Yes	_	_	_	_
+6	خود	خود	ADV	_	_	_	_	_	_
 7	زور	زور	NOUN	_	Number=Sing	_	_	_	_
-8	هست	هستن	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	هست	هستن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 9	...	...	PUNCT	_	_	_	_	_	_
 10	نگیرد	گرفتن	VERB	_	Mood=Ind|Number=Sing|Person=3|Polarity=Neg|Tense=Pres|VerbForm=Fin	_	_	_	_
 11	کسی	کس	PRON	_	Number=Sing|PronType=Ind	_	_	_	_
@@ -455,14 +455,14 @@
 1	بگفت	گفتن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 2	ش	او	PRON	_	Number=Sing|Person=3|PronType=Prs	_	_	_	_
 3	چنان	چنان	ADV	_	_	_	_	_	_
-4	رو	رفتن	VERB	_	Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	رو	رفتن	VERB	_	Mood=Imp|Number=Sing|Person=2|VerbForm=Fin	_	_	_	_
 5	که	که	SCONJ	_	_	_	_	_	_
 6	فردا	فردا	ADV	_	_	_	_	_	_
 7	پگاه	پگاه	ADV	_	_	_	_	_	_
 8	...	...	PUNCT	_	_	_	_	_	_
 9	نبیند	دیدن	VERB	_	Mood=Sub|Number=Sing|Person=3|Polarity=Neg|Tense=Pres|VerbForm=Fin	_	_	_	_
 10	ترا	تو	PRON	_	Number=Sing|Person=2|PronType=Prs	_	_	_	_
-11	هیچکس	هیچکس	PRON	_	Number=Sing|Polarity=Neg|PronType=Neg	_	_	_	_
+11	هیچکس	هیچکس	PRON	_	Number=Sing|PronType=Neg	_	_	_	_
 12-13	زان	_	_	_	_	_	_	_	_
 12	ز	از	ADP	_	_	_	_	_	_
 13	ان	آن	DET	_	PronType=Dem	_	_	_	_
@@ -499,7 +499,7 @@
 8	بر	بر	ADP	_	_	_	_	_	_
 9	ان	آن	DET	_	PronType=Dem	_	_	_	_
 10	راه	راه	NOUN	_	Number=Sing	_	_	_	_
-11	بی‌راه	بیراه	ADJ	_	_	_	_	_	_
+11	بی‌راه	بی‌راه	ADJ	_	_	_	_	_	_
 12	شد	شدن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 13	ناپدید	ناپدید	ADJ	_	_	_	_	_	_
 
@@ -518,7 +518,7 @@
 10	دژ	دژ	NOUN	_	Number=Sing	_	_	_	_
 11-12	بدوی	_	_	_	_	_	_	_	_
 11	بد	به	ADP	_	_	_	_	_	_
-12	وی	وی	PRON	_	Number=Sing|Person=3|PronType=Prs	_	_	_	_
+12	وی	او	PRON	_	Number=Sing|Person=3|PronType=Prs	_	_	_	_
 
 # sent_id = 302
 # section = sh8.29
@@ -597,7 +597,7 @@
 8	به	به	ADP	_	_	_	_	_	_
 9	جان	جان	NOUN	_	Number=Sing	_	_	_	_
 10	هرکسی	هرکسی	PRON	_	Number=Sing|PronType=Tot	_	_	_	_
-11	چاره‌جو	چارهجو	ADJ	_	_	_	_	_	_
+11	چاره‌جو	چاره‌جو	ADJ	_	_	_	_	_	_
 12	آمدند	آمدن	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 
 # sent_id = 307
@@ -749,14 +749,14 @@
 14	این	این	DET	_	PronType=Dem	_	_	_	_
 15	مرد	مرد	NOUN	_	Number=Sing	_	_	_	_
 16-17	کیست	_	_	_	_	_	_	_	_
-16	کی	کی	PRON	_	Number=Sing|PronType=Int	_	_	_	_
+16	کی	کی	PRON	_	PronType=Int	_	_	_	_
 17	ست	بودن	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 
 # sent_id = 315
 # section = sh8.42
 # text = بر آن برنهادند یکسر که گیو ... به زابل شود نزد سالار نیو
 1	بر	بر	ADP	_	_	_	_	_	_
-2	آن	آن	PRON	_	PronType=Dem	_	_	_	_
+2	آن	آن	PRON	_	Number=Sing|PronType=Dem	_	_	_	_
 3	برنهادند	برنهادن	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 4	یکسر	یکسر	ADV	_	_	_	_	_	_
 5	که	که	SCONJ	_	_	_	_	_	_
@@ -776,7 +776,7 @@
 2	رستم	رستم	PROPN	_	Number=Sing	_	_	_	_
 3	رساند	رساندن	VERB	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 4	از	از	ADP	_	_	_	_	_	_
-5	این	این	PRON	_	PronType=Dem	_	_	_	_
+5	این	این	DET	_	PronType=Dem	_	_	_	_
 6	آگهی	آگهی	NOUN	_	Number=Sing	_	_	_	_
 7	...	...	PUNCT	_	_	_	_	_	_
 8	که	که	SCONJ	_	_	_	_	_	_

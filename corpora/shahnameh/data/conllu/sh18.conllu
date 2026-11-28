@@ -133,8 +133,8 @@
 7	...	...	PUNCT	_	_	_	_	_	_
 8	بر	بر	NOUN	_	Number=Sing	_	_	_	_
 9	شیر	شیر	NOUN	_	Number=Sing	_	_	_	_
-10	بیدار	بیدار	ADJ	_	_	_	_	_	_
-11	دل	دل	NOUN	_	Number=Sing	_	_	_	_
+10	بیدار	بیداردل	ADJ	_	_	_	_	_	_
+11	دل	بیداردل	ADJ	_	_	_	_	_	_
 12	بردرید	بردریدن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 
 # sent_id = 890
@@ -143,7 +143,7 @@
 1	بپیچید	پیچیدن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 2-4	زانپس	_	_	_	_	_	_	_	_
 2	ز	از	ADP	_	_	_	_	_	_
-3	ان	آن	PRON	_	PronType=Dem	_	_	_	_
+3	ان	آن	PRON	_	Number=Sing|PronType=Dem	_	_	_	_
 4	پس	پس	ADV	_	_	_	_	_	_
 5	یکی	یکی	DET	_	PronType=Ind	_	_	_	_
 6	آه	آه	NOUN	_	Number=Sing	_	_	_	_
@@ -166,7 +166,7 @@
 3	گفت	گفتن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 4-5	کاین	_	_	_	_	_	_	_	_
 4	ک	که	SCONJ	_	_	_	_	_	_
-5	این	این	PRON	_	PronType=Dem	_	_	_	_
+5	این	این	PRON	_	Number=Sing|PronType=Dem	_	_	_	_
 6	بر	بر	ADP	_	_	_	_	_	_
 7	من	من	PRON	_	Number=Sing|Person=1|PronType=Prs	_	_	_	_
 8	از	از	ADP	_	_	_	_	_	_
@@ -188,7 +188,7 @@
 1	تو	تو	PRON	_	Number=Sing|Person=2|PronType=Prs	_	_	_	_
 2-3	زین	_	_	_	_	_	_	_	_
 2	ز	از	ADP	_	_	_	_	_	_
-3	ین	این	PRON	_	PronType=Dem	_	_	_	_
+3	ین	این	PRON	_	Number=Sing|PronType=Dem	_	_	_	_
 4-5	بیگناهی	_	_	_	_	_	_	_	_
 4	بیگناه	بی‌گناه	ADJ	_	_	_	_	_	_
 5	ی	بودن	AUX	_	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
@@ -213,12 +213,12 @@
 3	ب	به	ADP	_	_	_	_	_	_
 4	کوی	کوی	NOUN	_	Number=Sing	_	_	_	_
 5	ند	بودن	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
-6	همسال	همسال	NOUN	_	Number=Sing	_	_	_	_
+6	همسال	همسال	NOUN	_	Number=Plur	_	_	_	_
 7	من	من	PRON	_	Number=Sing|Person=1|PronType=Prs	_	_	_	_
 8	...	...	PUNCT	_	_	_	_	_	_
 9	به	به	ADP	_	_	_	_	_	_
 10	خاک	خاک	NOUN	_	Number=Sing	_	_	_	_
-11	اندر	اندر	ADV	_	_	_	_	_	_
+11	اندر	اندر	ADP	_	_	_	_	_	_
 12	آمد	آمدن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 13	چنین	چنین	DET	_	PronType=Dem	_	_	_	_
 14	یال	یال	NOUN	_	Number=Sing	_	_	_	_
@@ -344,8 +344,8 @@
 1-2	ازین	_	_	_	_	_	_	_	_
 1	از	از	ADP	_	_	_	_	_	_
 2	ین	این	DET	_	PronType=Dem	_	_	_	_
-3	نامداران	نامدار	ADJ	_	Number=Plur	_	_	_	_
-4	گردنکشان	گردنکش	ADJ	_	Number=Plur	_	_	_	_
+3	نامداران	نامدار	NOUN	_	Number=Plur	_	_	_	_
+4	گردنکشان	گردنکش	NOUN	_	Number=Plur	_	_	_	_
 5	...	...	PUNCT	_	_	_	_	_	_
 6	کسی	کس	PRON	_	Number=Sing|PronType=Ind	_	_	_	_
 7	هم	هم	ADV	_	_	_	_	_	_
@@ -370,7 +370,7 @@
 10	خواست	خواستن	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 11	کردن	کردن	VERB	_	VerbForm=Inf	_	_	_	_
 12	همی	همی	PART	_	_	_	_	_	_
-13	خواستار	خواستار	ADJ	_	_	_	_	_	_
+13	خواستار	خواستار	NOUN	_	Number=Sing	_	_	_	_
 
 # sent_id = 902
 # section = sh18.21
@@ -434,7 +434,7 @@
 12	نام	نام	NOUN	_	Number=Sing	_	_	_	_
 13	ش	او	PRON	_	Number=Sing|Person=3|PronType=Prs	_	_	_	_
 14	ز	از	ADP	_	_	_	_	_	_
-15	گردنکشان	گردنکش	ADJ	_	Number=Plur	_	_	_	_
+15	گردنکشان	گردنکش	NOUN	_	Number=Plur	_	_	_	_
 
 # sent_id = 905
 # section = sh18.24
@@ -526,7 +526,7 @@
 2	گفت	گفتن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 3-4	کاین	_	_	_	_	_	_	_	_
 3	ک	که	SCONJ	_	_	_	_	_	_
-4	این	این	DET	_	PronType=Dem	_	_	_	_
+4	این	این	PRON	_	Number=Sing|PronType=Dem	_	_	_	_
 5	از	از	ADP	_	_	_	_	_	_
 6	پدر	پدر	NOUN	_	Number=Sing	_	_	_	_
 7	یادگار	یادگار	NOUN	_	Number=Sing	_	_	_	_
@@ -642,7 +642,7 @@
 9	همه	همه	DET	_	PronType=Tot	_	_	_	_
 10	جامه	جامه	NOUN	_	Number=Sing	_	_	_	_
 11	بر	بر	ADP	_	_	_	_	_	_
-12	خویشتن	خویشتن	PRON	_	Reflex=Yes	_	_	_	_
+12	خویشتن	خویشتن	PRON	_	PronType=Prs|Reflex=Yes	_	_	_	_
 13	بردرید	بردریدن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 
 # sent_id = 916
@@ -716,7 +716,7 @@
 1-2	ازین	_	_	_	_	_	_	_	_
 1	از	از	ADP	_	_	_	_	_	_
 2	ین	این	DET	_	PronType=Dem	_	_	_	_
-3	خویشتن	خویشتن	PRON	_	Reflex=Yes	_	_	_	_
+3	خویشتن	خویشتن	PRON	_	PronType=Prs|Reflex=Yes	_	_	_	_
 4	کشتن	کشتن	VERB	_	VerbForm=Inf	_	_	_	_
 5	اکنون	اکنون	ADV	_	_	_	_	_	_
 6	چه	چه	DET	_	PronType=Int	_	_	_	_
@@ -753,7 +753,7 @@
 1	ز	از	ADP	_	_	_	_	_	_
 2	لشکر	لشکر	NOUN	_	Number=Sing	_	_	_	_
 3	بیامد	آمدن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
-4	هشیوار	هشیوار	ADJ	_	_	_	_	_	_
+4	هشیوار	هشیوار	ADJ	_	Number=Plur	_	_	_	_
 5	بیست	بیست	NUM	_	NumType=Card	_	_	_	_
 6	...	...	PUNCT	_	_	_	_	_	_
 7	که	که	SCONJ	_	_	_	_	_	_
@@ -876,7 +876,7 @@
 # text = ازان پس بدو گفت کاووس شاه ... کز ایدر هیونی سوی رزمگاه
 1-2	ازان	_	_	_	_	_	_	_	_
 1	از	از	ADP	_	_	_	_	_	_
-2	ان	آن	PRON	_	PronType=Dem	_	_	_	_
+2	ان	آن	PRON	_	Number=Sing|PronType=Dem	_	_	_	_
 3	پس	پس	ADV	_	_	_	_	_	_
 4-5	بدو	_	_	_	_	_	_	_	_
 4	بد	به	ADP	_	_	_	_	_	_
@@ -1165,7 +1165,7 @@
 15	از	از	ADP	_	_	_	_	_	_
 16	بهر	بهر	NOUN	_	Number=Sing	_	_	_	_
 17-18	کیست	_	_	_	_	_	_	_	_
-17	کی	کی	PRON	_	Number=Sing|PronType=Int	_	_	_	_
+17	کی	کی	PRON	_	PronType=Int	_	_	_	_
 18	ست	بودن	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 
 # sent_id = 944
@@ -1175,12 +1175,12 @@
 2	آن	آن	DET	_	PronType=Dem	_	_	_	_
 3	شگفتی	شگفتی	NOUN	_	Number=Sing	_	_	_	_
 4	که	که	SCONJ	_	_	_	_	_	_
-5	خود	خود	PRON	_	Reflex=Yes	_	_	_	_
+5	خود	خود	PRON	_	PronType=Prs|Reflex=Yes	_	_	_	_
 6	کرده	کردن	VERB	_	Tense=Past|VerbForm=Part	_	_	_	_
 7	بود	بودن	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 8	...	...	PUNCT	_	_	_	_	_	_
 9	گرامی‌تر	گرامی	ADJ	_	Degree=Cmp	_	_	_	_
-10	خود	خود	PRON	_	Reflex=Yes	_	_	_	_
+10	خود	خود	PRON	_	PronType=Prs|Reflex=Yes	_	_	_	_
 11	بیازرده	آزردن	VERB	_	Tense=Past|VerbForm=Part	_	_	_	_
 12	بود	بودن	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 
@@ -1257,13 +1257,13 @@
 # sent_id = 949
 # section = sh18.68
 # text = بزرگان برفتند با او بهم ... چو طوس و چو گودرز و چون گستهم
-1	بزرگان	بزرگ	ADJ	_	Number=Plur	_	_	_	_
+1	بزرگان	بزرگ	NOUN	_	Number=Plur	_	_	_	_
 2	برفتند	رفتن	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 3	با	با	ADP	_	_	_	_	_	_
 4	او	او	PRON	_	Number=Sing|Person=3|PronType=Prs	_	_	_	_
 5-6	بهم	_	_	_	_	_	_	_	_
 5	ب	به	ADP	_	_	_	_	_	_
-6	هم	هم	ADV	_	_	_	_	_	_
+6	هم	هم	PRON	_	Number=Plur	_	_	_	_
 7	...	...	PUNCT	_	_	_	_	_	_
 8	چو	چون	ADP	_	_	_	_	_	_
 9	طوس	طوس	PROPN	_	Number=Sing	_	_	_	_
@@ -1325,13 +1325,13 @@
 10	تن	تن	NOUN	_	Number=Sing	_	_	_	_
 11	ببرد	بریدن	VERB	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 12	سر	سر	NOUN	_	Number=Sing	_	_	_	_
-13	خویش	خویش	PRON	_	Reflex=Yes	_	_	_	_
+13	خویش	خویش	PRON	_	PronType=Prs|Reflex=Yes	_	_	_	_
 14	پست	پست	ADJ	_	_	_	_	_	_
 
 # sent_id = 953
 # section = sh18.72
 # text = بزرگان بدو اندر آویختند ... ز مژگان همی خون فرو ریختند
-1	بزرگان	بزرگ	ADJ	_	Number=Plur	_	_	_	_
+1	بزرگان	بزرگ	NOUN	_	Number=Plur	_	_	_	_
 2-3	بدو	_	_	_	_	_	_	_	_
 2	بد	به	ADP	_	_	_	_	_	_
 3	و	او	PRON	_	Number=Sing|Person=3|PronType=Prs	_	_	_	_
@@ -1372,7 +1372,7 @@
 # text = تو بر خویشتن گر کنی صدگزند ... چه آسانی آید بدان ارجمند
 1	تو	تو	PRON	_	Number=Sing|Person=2|PronType=Prs	_	_	_	_
 2	بر	بر	ADP	_	_	_	_	_	_
-3	خویشتن	خویشتن	PRON	_	Reflex=Yes	_	_	_	_
+3	خویشتن	خویشتن	PRON	_	PronType=Prs|Reflex=Yes	_	_	_	_
 4	گر	اگر	SCONJ	_	_	_	_	_	_
 5	کنی	کردن	VERB	_	Mood=Sub|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
 6-7	صدگزند	_	_	_	_	_	_	_	_
@@ -1428,7 +1428,7 @@
 15	که	که	SCONJ	_	_	_	_	_	_
 16	جاوید	جاوید	ADJ	_	_	_	_	_	_
 17-18	کیست	_	_	_	_	_	_	_	_
-17	کی	کی	PRON	_	Number=Sing|PronType=Int	_	_	_	_
+17	کی	کی	PRON	_	PronType=Int	_	_	_	_
 18	ست	بودن	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 
 # sent_id = 958

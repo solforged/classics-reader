@@ -38,12 +38,12 @@
 5	پهلوان	پهلوان	NOUN	_	Number=Sing	_	_	_	_
 6	...	...	PUNCT	_	_	_	_	_	_
 7	که	که	SCONJ	_	_	_	_	_	_
-8	بیدار	بیدار	ADJ	_	_	_	_	_	_
-9	دل	دل	NOUN	_	Number=Sing	_	_	_	_
+8	بیدار	بیداردل	ADJ	_	_	_	_	_	_
+9	دل	بیداردل	ADJ	_	_	_	_	_	_
 10	باش	بودن	AUX	_	Mood=Imp|Number=Sing|Person=2|VerbForm=Fin	_	_	_	_
 11	و	و	CCONJ	_	_	_	_	_	_
-12	روشن	روشن	ADJ	_	_	_	_	_	_
-13	روان	روان	NOUN	_	Number=Sing	_	_	_	_
+12	روشن	روشن‌روان	ADJ	_	_	_	_	_	_
+13	روان	روشن‌روان	ADJ	_	_	_	_	_	_
 
 # sent_id = 322
 # section = sh9.4
@@ -161,7 +161,7 @@
 8	ک	که	SCONJ	_	_	_	_	_	_
 9	ز	از	ADP	_	_	_	_	_	_
 10	اندیشهٔ	اندیشه	NOUN	_	Number=Sing	_	_	_	_
-11	آن	آن	PRON	_	PronType=Dem	_	_	_	_
+11	آن	آن	PRON	_	Number=Sing|PronType=Dem	_	_	_	_
 12-13	دلم	_	_	_	_	_	_	_	_
 12	دل	دل	NOUN	_	Number=Sing	_	_	_	_
 13	م	من	PRON	_	Number=Sing|Person=1|PronType=Prs	_	_	_	_
@@ -178,7 +178,7 @@
 4	پیش	پیش	NOUN	_	Number=Sing	_	_	_	_
 5	م	من	PRON	_	Number=Sing|Person=1|PronType=Prs	_	_	_	_
 6	به	به	ADP	_	_	_	_	_	_
-7	هم	هم	PRON	_	_	_	_	_	_
+7	هم	هم	PRON	_	Number=Plur	_	_	_	_
 8	...	...	PUNCT	_	_	_	_	_	_
 9	چو	چون	SCONJ	_	_	_	_	_	_
 10	خواندیم	خواندن	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin	_	_	_	_
@@ -245,7 +245,7 @@
 # sent_id = 333
 # section = sh9.15
 # text = مگر با سواران بسیارهوش ... ز زابل برانی برآری خروش
-1	مگر	مگر	ADV	_	_	_	_	_	_
+1	مگر	مگر	SCONJ	_	_	_	_	_	_
 2	با	با	ADP	_	_	_	_	_	_
 3	سواران	سوار	NOUN	_	Number=Plur	_	_	_	_
 4	بسیارهوش	بسیارهوش	ADJ	_	_	_	_	_	_
@@ -274,8 +274,8 @@
 12	از	از	ADP	_	_	_	_	_	_
 13	تو	تو	PRON	_	Number=Sing|Person=2|PronType=Prs	_	_	_	_
 14	ورا	او	PRON	_	Number=Sing|Person=3|PronType=Prs	_	_	_	_
-15	هم	هم	ADV	_	_	_	_	_	_
-16	نبرد	نبرد	NOUN	_	Number=Sing	_	_	_	_
+15	هم	هم‌نبرد	NOUN	_	Number=Sing	_	_	_	_
+16	نبرد	هم‌نبرد	NOUN	_	Number=Sing	_	_	_	_
 
 # sent_id = 335
 # section = sh9.17
@@ -334,7 +334,7 @@
 1-3	وگرنه	_	_	_	_	_	_	_	_
 1	و	و	CCONJ	_	_	_	_	_	_
 2	گر	اگر	SCONJ	_	_	_	_	_	_
-3	نه	نه	ADV	_	Polarity=Neg	_	_	_	_
+3	نه	نه	PART	_	Polarity=Neg	_	_	_	_
 4-5	فرازست	_	_	_	_	_	_	_	_
 4	فراز	فراز	ADV	_	_	_	_	_	_
 5	ست	بودن	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
@@ -411,18 +411,16 @@
 6	گردان	گرد	NOUN	_	Number=Plur	_	_	_	_
 7-8	بهم	_	_	_	_	_	_	_	_
 7	ب	به	ADP	_	_	_	_	_	_
-8	هم	هم	ADV	_	_	_	_	_	_
+8	هم	هم	PRON	_	Number=Plur	_	_	_	_
 9	...	...	PUNCT	_	_	_	_	_	_
 10	هر	هر	DET	_	PronType=Tot	_	_	_	_
-11-12	آنکس	_	_	_	_	_	_	_	_
-11	آن	آن	DET	_	PronType=Dem	_	_	_	_
-12	کس	کس	NOUN	_	Number=Sing	_	_	_	_
-13	که	که	SCONJ	_	_	_	_	_	_
-14	بودند	بودن	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
-15	از	از	ADP	_	_	_	_	_	_
-16	بیش	بیش	ADJ	_	_	_	_	_	_
-17	و	و	CCONJ	_	_	_	_	_	_
-18	کم	کم	ADJ	_	_	_	_	_	_
+11	آنکس	آنکس	PRON	_	Number=Sing|PronType=Dem	_	_	_	_
+12	که	که	SCONJ	_	_	_	_	_	_
+13	بودند	بودن	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+14	از	از	ADP	_	_	_	_	_	_
+15	بیش	بیش	ADJ	_	_	_	_	_	_
+16	و	و	CCONJ	_	_	_	_	_	_
+17	کم	کم	ADJ	_	_	_	_	_	_
 
 # sent_id = 343
 # section = sh9.25
@@ -461,20 +459,18 @@
 # section = sh9.27
 # text = بگفت آنچ بشنید و نامه بداد ... ز سهراب چندی سخن کرد یاد
 1	بگفت	گفتن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
-2-3	آنچ	_	_	_	_	_	_	_	_
-2	آن	آن	PRON	_	PronType=Dem	_	_	_	_
-3	چ	چه	SCONJ	_	_	_	_	_	_
-4	بشنید	شنیدن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
-5	و	و	CCONJ	_	_	_	_	_	_
-6	نامه	نامه	NOUN	_	Number=Sing	_	_	_	_
-7	بداد	دادن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
-8	...	...	PUNCT	_	_	_	_	_	_
-9	ز	از	ADP	_	_	_	_	_	_
-10	سهراب	سهراب	PROPN	_	Number=Sing	_	_	_	_
-11	چندی	چندی	DET	_	PronType=Ind	_	_	_	_
-12	سخن	سخن	NOUN	_	Number=Sing	_	_	_	_
-13	کرد	کردن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
-14	یاد	یاد	NOUN	_	Number=Sing	_	_	_	_
+2	آنچ	آنچه	PRON	_	PronType=Rel	_	_	_	_
+3	بشنید	شنیدن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+4	و	و	CCONJ	_	_	_	_	_	_
+5	نامه	نامه	NOUN	_	Number=Sing	_	_	_	_
+6	بداد	دادن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+7	...	...	PUNCT	_	_	_	_	_	_
+8	ز	از	ADP	_	_	_	_	_	_
+9	سهراب	سهراب	PROPN	_	Number=Sing	_	_	_	_
+10	چندی	چندی	DET	_	PronType=Ind	_	_	_	_
+11	سخن	سخن	NOUN	_	Number=Sing	_	_	_	_
+12	کرد	کردن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+13	یاد	یاد	NOUN	_	Number=Sing	_	_	_	_
 
 # sent_id = 346
 # section = sh9.28
@@ -501,7 +497,7 @@
 1	که	که	SCONJ	_	_	_	_	_	_
 2	مانندهٔ	ماننده	ADJ	_	_	_	_	_	_
 3	سام	سام	PROPN	_	Number=Sing	_	_	_	_
-4	گرد	گرد	ADJ	_	_	_	_	_	_
+4	گرد	گرد	NOUN	_	Number=Sing	_	_	_	_
 5	از	از	ADP	_	_	_	_	_	_
 6	مهان	مه	ADJ	_	Number=Plur	_	_	_	_
 7	...	...	PUNCT	_	_	_	_	_	_
@@ -516,7 +512,7 @@
 # text = از آزادگان این نباشد شگفت ... ز ترکان چنین یاد نتوان گرفت
 1	از	از	ADP	_	_	_	_	_	_
 2	آزادگان	آزاده	NOUN	_	Number=Plur	_	_	_	_
-3	این	این	PRON	_	PronType=Dem	_	_	_	_
+3	این	این	PRON	_	Number=Sing|PronType=Dem	_	_	_	_
 4	نباشد	بودن	AUX	_	Mood=Ind|Number=Sing|Person=3|Polarity=Neg|Tense=Pres|VerbForm=Fin	_	_	_	_
 5	شگفت	شگفت	ADJ	_	_	_	_	_	_
 6	...	...	PUNCT	_	_	_	_	_	_
@@ -578,7 +574,7 @@
 10	او	او	PRON	_	Number=Sing|Person=3|PronType=Prs	_	_	_	_
 11	به	به	ADP	_	_	_	_	_	_
 12	دست	دست	NOUN	_	Number=Sing	_	_	_	_
-13	کسی	کس	NOUN	_	Definite=Ind|Number=Sing	_	_	_	_
+13	کسی	کس	PRON	_	Number=Sing|PronType=Ind	_	_	_	_
 
 # sent_id = 352
 # section = sh9.34
@@ -593,7 +589,7 @@
 8	بسی	بسی	ADV	_	_	_	_	_	_
 9	برنیاید	برآمدن	VERB	_	Mood=Ind|Number=Sing|Person=3|Polarity=Neg|Tense=Pres|VerbForm=Fin	_	_	_	_
 10	که	که	SCONJ	_	_	_	_	_	_
-11	گردد	گشتن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	گردد	گشتن	VERB	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 12	بلند	بلند	ADJ	_	_	_	_	_	_
 
 # sent_id = 353
@@ -633,7 +629,7 @@
 # text = ازان پس گراییم نزدیک شاه ... به گردان ایران نماییم راه
 1-2	ازان	_	_	_	_	_	_	_	_
 1	از	از	ADP	_	_	_	_	_	_
-2	ان	آن	PRON	_	PronType=Dem	_	_	_	_
+2	ان	آن	PRON	_	Number=Sing|PronType=Dem	_	_	_	_
 3	پس	پس	ADV	_	_	_	_	_	_
 4	گراییم	گراییدن	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
 5	نزدیک	نزدیک	ADP	_	_	_	_	_	_
@@ -670,7 +666,7 @@
 2	دریا	دریا	NOUN	_	Number=Sing	_	_	_	_
 3	به	به	ADP	_	_	_	_	_	_
 4	موج	موج	NOUN	_	Number=Sing	_	_	_	_
-5	اندرآید	درآمدن	VERB	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	اندرآید	اندرآمدن	VERB	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 6	ز	از	ADP	_	_	_	_	_	_
 7	جای	جای	NOUN	_	Number=Sing	_	_	_	_
 8	...	...	PUNCT	_	_	_	_	_	_
@@ -724,7 +720,7 @@
 3	دست	دست	NOUN	_	Number=Sing	_	_	_	_
 4	بردند	بردن	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 5	و	و	CCONJ	_	_	_	_	_	_
-6	مستان	مست	NOUN	_	Number=Plur	_	_	_	_
+6	مستان	مست	ADJ	_	Number=Plur	_	_	_	_
 7	شدند	شدن	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 8	...	...	PUNCT	_	_	_	_	_	_
 9	ز	از	ADP	_	_	_	_	_	_
@@ -739,7 +735,7 @@
 # text = دگر روز شبگیر هم پرخمار ... بیامد تهمتن برآراست کار
 1	دگر	دیگر	ADJ	_	_	_	_	_	_
 2	روز	روز	NOUN	_	Number=Sing	_	_	_	_
-3	شبگیر	شبگیر	NOUN	_	Number=Sing	_	_	_	_
+3	شبگیر	شبگیر	ADV	_	_	_	_	_	_
 4	هم	هم	ADV	_	_	_	_	_	_
 5	پرخمار	پرخمار	ADJ	_	_	_	_	_	_
 6	...	...	PUNCT	_	_	_	_	_	_
@@ -891,7 +887,7 @@
 6	مندیش	اندیشیدن	VERB	_	Mood=Imp|Number=Sing|Person=2|Polarity=Neg|VerbForm=Fin	_	_	_	_
 7-8	ازین	_	_	_	_	_	_	_	_
 7	از	از	ADP	_	_	_	_	_	_
-8	ین	این	PRON	_	PronType=Dem	_	_	_	_
+8	ین	این	PRON	_	Number=Sing|PronType=Dem	_	_	_	_
 9	...	...	PUNCT	_	_	_	_	_	_
 10	که	که	SCONJ	_	_	_	_	_	_
 11	با	با	ADP	_	_	_	_	_	_

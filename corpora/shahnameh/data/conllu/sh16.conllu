@@ -55,9 +55,9 @@
 11	روان	روان	NOUN	_	Number=Sing	_	_	_	_
 12	ست	بودن	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 13	و	و	CCONJ	_	_	_	_	_	_
-14	رویین	رویین	ADJ	_	_	_	_	_	_
+14	رویین	رویین‌تن	ADJ	_	_	_	_	_	_
 15-16	تنست	_	_	_	_	_	_	_	_
-15	تن	تن	NOUN	_	Number=Sing	_	_	_	_
+15	تن	رویین‌تن	ADJ	_	_	_	_	_	_
 16	ست	بودن	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 
 # sent_id = 748
@@ -215,7 +215,7 @@
 9	...	...	PUNCT	_	_	_	_	_	_
 10	نکرد	کردن	VERB	_	Mood=Ind|Number=Sing|Person=3|Polarity=Neg|Tense=Past|VerbForm=Fin	_	_	_	_
 11	از	از	ADP	_	_	_	_	_	_
-12	دلیران	دلیر	NOUN	_	Number=Plur	_	_	_	_
+12	دلیران	دلیر	ADJ	_	Number=Plur	_	_	_	_
 13	کسی	کس	PRON	_	Number=Sing|PronType=Ind	_	_	_	_
 14	را	را	ADP	_	_	_	_	_	_
 15	تباه	تباه	ADJ	_	_	_	_	_	_
@@ -286,8 +286,8 @@
 1	که	که	SCONJ	_	_	_	_	_	_
 2	امروز	امروز	ADV	_	_	_	_	_	_
 3	سهراب	سهراب	PROPN	_	Number=Sing	_	_	_	_
-4	رزم	رزم	NOUN	_	Number=Sing	_	_	_	_
-5	آزمای	آزما	ADJ	_	_	_	_	_	_
+4	رزم	رزم‌آزما	ADJ	_	_	_	_	_	_
+5	آزمای	رزم‌آزما	ADJ	_	_	_	_	_	_
 6	...	...	PUNCT	_	_	_	_	_	_
 7	چگونه	چگونه	ADV	_	PronType=Int	_	_	_	_
 8	به	به	ADP	_	_	_	_	_	_
@@ -303,7 +303,7 @@
 2	گفت	گفتن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 3	با	با	ADP	_	_	_	_	_	_
 4	رستم	رستم	PROPN	_	Number=Sing	_	_	_	_
-5	گرد	گرد	ADJ	_	_	_	_	_	_
+5	گرد	گرد	NOUN	_	Number=Sing	_	_	_	_
 6	گیو	گیو	PROPN	_	Number=Sing	_	_	_	_
 7	...	...	PUNCT	_	_	_	_	_	_
 8-10	کزین	_	_	_	_	_	_	_	_
@@ -330,15 +330,15 @@
 10	بر	بر	ADP	_	_	_	_	_	_
 11	طوس	طوس	PROPN	_	Number=Sing	_	_	_	_
 12	شد	شدن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
-13	کینه	کینه	NOUN	_	Number=Sing	_	_	_	_
-14	خواه	خواه	ADJ	_	_	_	_	_	_
+13	کینه	کینه‌خواه	ADJ	_	_	_	_	_	_
+14	خواه	کینه‌خواه	ADJ	_	_	_	_	_	_
 
 # sent_id = 762
 # section = sh16.18
 # text = که او بود بر زین و نیزه بدست ... چو گرگین فرود آمد او برنشست
 1	که	که	SCONJ	_	_	_	_	_	_
 2	او	او	PRON	_	Number=Sing|Person=3|PronType=Prs	_	_	_	_
-3	بود	بودن	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+3	بود	بودن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 4	بر	بر	ADP	_	_	_	_	_	_
 5	زین	زین	NOUN	_	Number=Sing	_	_	_	_
 6	و	و	CCONJ	_	_	_	_	_	_
@@ -402,10 +402,10 @@
 6	...	...	PUNCT	_	_	_	_	_	_
 7	شدند	شدن	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 8	از	از	ADP	_	_	_	_	_	_
-9	دلیران	دلیر	NOUN	_	Number=Plur	_	_	_	_
-10	بسی	بسی	DET	_	PronType=Ind	_	_	_	_
-11	جنگ	جنگ	NOUN	_	Number=Sing	_	_	_	_
-12	جوی	جوی	ADJ	_	_	_	_	_	_
+9	دلیران	دلیر	ADJ	_	Number=Plur	_	_	_	_
+10	بسی	بسی	PRON	_	Number=Plur|PronType=Ind	_	_	_	_
+11	جنگ	جنگجو	ADJ	_	_	_	_	_	_
+12	جوی	جنگجو	ADJ	_	_	_	_	_	_
 
 # sent_id = 766
 # section = sh16.22
@@ -483,7 +483,7 @@
 6	بدید	دیدن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 7	...	...	PUNCT	_	_	_	_	_	_
 8	بر	بر	ADP	_	_	_	_	_	_
-9	خویش	خویش	PRON	_	Reflex=Yes	_	_	_	_
+9	خویش	خویش	PRON	_	PronType=Prs|Reflex=Yes	_	_	_	_
 10	نزدیک	نزدیک	ADV	_	_	_	_	_	_
 11-12	جایش	_	_	_	_	_	_	_	_
 11	جای	جای	NOUN	_	Number=Sing	_	_	_	_
@@ -517,7 +517,7 @@
 3	در	در	ADP	_	_	_	_	_	_
 4	جهان	جهان	NOUN	_	Number=Sing	_	_	_	_
 5	کودک	کودک	NOUN	_	Number=Sing	_	_	_	_
-6	نارسید	رسیدن	VERB	_	Polarity=Neg|Tense=Past|VerbForm=Part	_	_	_	_
+6	نارسید	نارسیده	ADJ	_	_	_	_	_	_
 7	...	...	PUNCT	_	_	_	_	_	_
 8-9	بدین	_	_	_	_	_	_	_	_
 8	بد	به	ADP	_	_	_	_	_	_
@@ -680,7 +680,7 @@
 3	که	که	SCONJ	_	_	_	_	_	_
 4	پیروز	پیروز	ADJ	_	_	_	_	_	_
 5-6	کیست	_	_	_	_	_	_	_	_
-5	کی	کی	PRON	_	Number=Sing|PronType=Int	_	_	_	_
+5	کی	کی	PRON	_	PronType=Int	_	_	_	_
 6	ست	بودن	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 7	...	...	PUNCT	_	_	_	_	_	_
 8	ببینیم	دیدن	VERB	_	Mood=Sub|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
@@ -726,7 +726,7 @@
 7	...	...	PUNCT	_	_	_	_	_	_
 8	دل	دل	NOUN	_	Number=Sing	_	_	_	_
 9-10	بدسگالت	_	_	_	_	_	_	_	_
-9	بدسگال	بدسگال	ADJ	_	_	_	_	_	_
+9	بدسگال	بدسگال	NOUN	_	Number=Sing	_	_	_	_
 10	ت	تو	PRON	_	Number=Sing|Person=2|PronType=Prs	_	_	_	_
 11	کند	کردن	VERB	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 12	چاک	چاک	ADJ	_	_	_	_	_	_
@@ -801,8 +801,8 @@
 10	برآید	برآمدن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 11	همه	همه	DET	_	PronType=Tot	_	_	_	_
 12	کامهٔ	کامه	NOUN	_	Number=Sing	_	_	_	_
-13	نیک	نیک‌خواه	ADJ	_	_	_	_	_	_
-14	خواه	نیک‌خواه	ADJ	_	_	_	_	_	_
+13	نیک	نیک‌خواه	NOUN	_	Number=Sing	_	_	_	_
+14	خواه	نیک‌خواه	NOUN	_	Number=Sing	_	_	_	_
 
 # sent_id = 788
 # section = sh16.44
@@ -810,7 +810,7 @@
 1	به	به	ADP	_	_	_	_	_	_
 2	لشکر	لشکرگاه	NOUN	_	Number=Sing	_	_	_	_
 3	گه	لشکرگاه	NOUN	_	Number=Sing	_	_	_	_
-4	خویش	خویش	PRON	_	Reflex=Yes	_	_	_	_
+4	خویش	خویش	PRON	_	PronType=Prs|Reflex=Yes	_	_	_	_
 5	بنهاد	نهادن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 6	روی	روی	NOUN	_	Number=Sing	_	_	_	_
 7	...	...	PUNCT	_	_	_	_	_	_
@@ -820,8 +820,8 @@
 11-12	سرش	_	_	_	_	_	_	_	_
 11	سر	سر	NOUN	_	Number=Sing	_	_	_	_
 12	ش	او	PRON	_	Number=Sing|Person=3|PronType=Prs	_	_	_	_
-13	کینه	کینه‌جوی	ADJ	_	_	_	_	_	_
-14	جوی	کینه‌جوی	ADJ	_	_	_	_	_	_
+13	کینه	کینه‌جو	ADJ	_	_	_	_	_	_
+14	جوی	کینه‌جو	ADJ	_	_	_	_	_	_
 
 # sent_id = 789
 # section = sh16.45
@@ -866,8 +866,8 @@
 5	سخن	سخن	NOUN	_	Number=Sing	_	_	_	_
 6	...	...	PUNCT	_	_	_	_	_	_
 7	که	که	SCONJ	_	_	_	_	_	_
-8	بیدار	بیدار	ADJ	_	_	_	_	_	_
-9	دل	دل	NOUN	_	Number=Sing	_	_	_	_
+8	بیدار	بیداردل	ADJ	_	_	_	_	_	_
+9	دل	بیداردل	ADJ	_	_	_	_	_	_
 10	باش	بودن	AUX	_	Mood=Imp|Number=Sing|Person=2|VerbForm=Fin	_	_	_	_
 11	و	و	CCONJ	_	_	_	_	_	_
 12	تندی	تندی	NOUN	_	Number=Sing	_	_	_	_
@@ -1036,7 +1036,7 @@
 2	اندر	اندر	ADP	_	_	_	_	_	_
 3	جهان	جهان	NOUN	_	Number=Sing	_	_	_	_
 4	جاودانه	جاودانه	ADV	_	_	_	_	_	_
-5	نماند	ماندن	VERB	_	Mood=Ind|Number=Sing|Person=3|Polarity=Neg|Tense=Past|VerbForm=Fin	_	_	_	_
+5	نماند	ماندن	VERB	_	Mood=Ind|Number=Sing|Person=3|Polarity=Neg|Tense=Pres|VerbForm=Fin	_	_	_	_
 6	...	...	PUNCT	_	_	_	_	_	_
 7	ز	از	ADP	_	_	_	_	_	_
 8	گردون	گردون	NOUN	_	Number=Sing	_	_	_	_
@@ -1161,7 +1161,7 @@
 # sent_id = 808
 # section = sh16.64
 # text = همه مرگ راییم پیر و جوان ... به گیتی نماند کسی جاودان
-1	همه	همه	PRON	_	PronType=Tot	_	_	_	_
+1	همه	همه	PRON	_	Number=Plur|PronType=Tot	_	_	_	_
 2	مرگ	مرگ	NOUN	_	Number=Sing	_	_	_	_
 3-4	راییم	_	_	_	_	_	_	_	_
 3	رای	را	ADP	_	_	_	_	_	_

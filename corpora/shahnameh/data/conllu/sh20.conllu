@@ -133,7 +133,7 @@
 # sent_id = 983
 # section = sh20.8
 # text = کرا آمد این پیش کامد مرا ... بکشتم جوانی به پیران سرا
-1	کرا	که	PRON	_	Number=Sing|PronType=Int	_	_	_	_
+1	کرا	که	PRON	_	PronType=Int	_	_	_	_
 2	آمد	آمدن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 3	این	این	PRON	_	Number=Sing|PronType=Dem	_	_	_	_
 4	پیش	پیش	ADV	_	_	_	_	_	_
@@ -146,7 +146,7 @@
 10	جوانی	جوان	NOUN	_	Definite=Ind|Number=Sing	_	_	_	_
 11	به	به	ADP	_	_	_	_	_	_
 12	پیران	پیر	NOUN	_	Number=Plur	_	_	_	_
-13	سرا	سر	NOUN	_	Number=Sing	_	_	_	_
+13	سرا	سرا	NOUN	_	Number=Sing	_	_	_	_
 
 # sent_id = 984
 # section = sh20.9
@@ -261,7 +261,7 @@
 2	گویند	گفتن	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 3	گردان	گرد	NOUN	_	Number=Plur	_	_	_	_
 4	و	و	CCONJ	_	_	_	_	_	_
-5	گردنکشان	گردنکش	ADJ	_	Number=Plur	_	_	_	_
+5	گردنکشان	گردنکش	NOUN	_	Number=Plur	_	_	_	_
 6	...	...	PUNCT	_	_	_	_	_	_
 7	چو	چون	SCONJ	_	_	_	_	_	_
 8-9	زین	_	_	_	_	_	_	_	_
@@ -285,8 +285,8 @@
 6	مادر	مادر	NOUN	_	Number=Sing	_	_	_	_
 7	ش	او	PRON	_	Number=Sing|Person=3|PronType=Prs	_	_	_	_
 8	...	...	PUNCT	_	_	_	_	_	_
-9	چه	چه	DET	_	PronType=Int	_	_	_	_
-10	گونه	گونه	NOUN	_	Number=Sing	_	_	_	_
+9	چه	چگونه	ADV	_	PronType=Int	_	_	_	_
+10	گونه	چگونه	ADV	_	PronType=Int	_	_	_	_
 11	فرستم	فرستادن	VERB	_	Mood=Sub|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
 12	کسی	کس	PRON	_	Number=Sing|PronType=Ind	_	_	_	_
 13	را	را	ADP	_	_	_	_	_	_
@@ -446,8 +446,8 @@
 # section = sh20.25
 # text = به پرده سرای آتش اندر زدند ... همه لشکرش خاک بر سر زدند
 1	به	به	ADP	_	_	_	_	_	_
-2	پرده	پرده	NOUN	_	Number=Sing	_	_	_	_
-3	سرای	سرای	NOUN	_	Number=Sing	_	_	_	_
+2	پرده	پرده‌سرا	NOUN	_	Number=Sing	_	_	_	_
+3	سرای	پرده‌سرا	NOUN	_	Number=Sing	_	_	_	_
 4	آتش	آتش	NOUN	_	Number=Sing	_	_	_	_
 5	اندر	اندر	ADV	_	_	_	_	_	_
 6	زدند	زدن	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
@@ -468,8 +468,8 @@
 2	خیمه	خیمه	NOUN	_	Number=Sing	_	_	_	_
 3	و	و	CCONJ	_	_	_	_	_	_
 4	دیبهٔ	دیبه	NOUN	_	Number=Sing	_	_	_	_
-5	هفت	هفت	NUM	_	NumType=Card	_	_	_	_
-6	رنگ	رنگ	NOUN	_	Number=Sing	_	_	_	_
+5	هفت	هفت‌رنگ	ADJ	_	_	_	_	_	_
+6	رنگ	هفت‌رنگ	ADJ	_	_	_	_	_	_
 7	...	...	PUNCT	_	_	_	_	_	_
 8	همه	همه	DET	_	PronType=Tot	_	_	_	_
 9	تخت	تخت	NOUN	_	Number=Sing	_	_	_	_
@@ -523,8 +523,8 @@
 3	غم	غم	NOUN	_	Number=Sing	_	_	_	_
 4	و	و	CCONJ	_	_	_	_	_	_
 5	حسرت	حسرت	NOUN	_	Number=Sing	_	_	_	_
-6	جان	جان	NOUN	_	Number=Sing	_	_	_	_
-7	گسل	گسل	ADJ	_	_	_	_	_	_
+6	جان	جان‌گسل	ADJ	_	_	_	_	_	_
+7	گسل	جان‌گسل	ADJ	_	_	_	_	_	_
 8	...	...	PUNCT	_	_	_	_	_	_
 9	ز	از	ADP	_	_	_	_	_	_
 10	مادر	مادر	NOUN	_	Number=Sing	_	_	_	_
@@ -572,7 +572,7 @@
 # section = sh20.32
 # text = زبان بزرگان پر از پند بود ... تهمتن به درد از جگربند بود
 1	زبان	زبان	NOUN	_	Number=Sing	_	_	_	_
-2	بزرگان	بزرگ	ADJ	_	Number=Plur	_	_	_	_
+2	بزرگان	بزرگ	NOUN	_	Number=Plur	_	_	_	_
 3	پر	پر	ADJ	_	_	_	_	_	_
 4	از	از	ADP	_	_	_	_	_	_
 5	پند	پند	NOUN	_	Number=Sing	_	_	_	_
@@ -798,7 +798,7 @@
 2	آسمان	آسمان	NOUN	_	Number=Sing	_	_	_	_
 3	بر	بر	ADP	_	_	_	_	_	_
 4	زمین	زمین	NOUN	_	Number=Sing	_	_	_	_
-5	بر	بر	ADV	_	_	_	_	_	_
+5	بر	بر	ADP	_	_	_	_	_	_
 6	زنی	زدن	VERB	_	Mood=Sub|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
 7	...	...	PUNCT	_	_	_	_	_	_
 8-9	وگر	_	_	_	_	_	_	_	_
@@ -899,7 +899,7 @@
 4	رستم	رستم	PROPN	_	Number=Sing	_	_	_	_
 5	که	که	SCONJ	_	_	_	_	_	_
 6	او	او	PRON	_	Number=Sing|Person=3|PronType=Prs	_	_	_	_
-7	خود	خود	ADV	_	_	_	_	_	_
+7	خود	خود	PRON	_	PronType=Prs|Reflex=Yes	_	_	_	_
 8	گذشت	گذشتن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 9	...	...	PUNCT	_	_	_	_	_	_
 10-11	نشستست	_	_	_	_	_	_	_	_

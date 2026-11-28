@@ -86,8 +86,8 @@
 # section = sh5.5
 # text = چو سه ساله شد زخم چوگان گرفت ... به پنجم دل تیر و پیکان گرفت
 1	چو	چون	SCONJ	_	_	_	_	_	_
-2	سه	سه	NUM	_	NumType=Card	_	_	_	_
-3	ساله	ساله	ADJ	_	_	_	_	_	_
+2	سه	سه‌ساله	ADJ	_	_	_	_	_	_
+3	ساله	سه‌ساله	ADJ	_	_	_	_	_	_
 4	شد	شدن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 5	زخم	زخم	NOUN	_	Number=Sing	_	_	_	_
 6	چوگان	چوگان	NOUN	_	Number=Sing	_	_	_	_
@@ -141,7 +141,7 @@
 12-13	بامن	_	_	_	_	_	_	_	_
 12	با	با	ADP	_	_	_	_	_	_
 13	من	من	PRON	_	Number=Sing|Person=1|PronType=Prs	_	_	_	_
-14	بگوی	گفتن	VERB	_	Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	بگوی	گفتن	VERB	_	Mood=Imp|Number=Sing|Person=2|VerbForm=Fin	_	_	_	_
 
 # sent_id = 119
 # section = sh5.8
@@ -171,7 +171,7 @@
 1	ز	از	ADP	_	_	_	_	_	_
 2	تخم	تخم	NOUN	_	Number=Sing	_	_	_	_
 3-4	کیم	_	_	_	_	_	_	_	_
-3	کی	کی	PRON	_	Number=Sing|PronType=Int	_	_	_	_
+3	کی	که	PRON	_	PronType=Int	_	_	_	_
 4	م	بودن	AUX	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
 5-6	وز	_	_	_	_	_	_	_	_
 5	و	و	CCONJ	_	_	_	_	_	_
@@ -179,7 +179,7 @@
 7	کدامین	کدامین	DET	_	PronType=Int	_	_	_	_
 8	گهر	گوهر	NOUN	_	Number=Sing	_	_	_	_
 9	...	...	PUNCT	_	_	_	_	_	_
-10	چه	چه	PRON	_	Number=Sing|PronType=Int	_	_	_	_
+10	چه	چه	PRON	_	PronType=Int	_	_	_	_
 11	گویم	گفتن	VERB	_	Mood=Sub|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
 12	چو	چون	SCONJ	_	_	_	_	_	_
 13	پرسد	پرسیدن	VERB	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
@@ -213,17 +213,17 @@
 3	گفت	گفتن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 4	مادر	مادر	NOUN	_	Number=Sing	_	_	_	_
 5	که	که	SCONJ	_	_	_	_	_	_
-6	بشنو	شنیدن	VERB	_	Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	بشنو	شنیدن	VERB	_	Mood=Imp|Number=Sing|Person=2|VerbForm=Fin	_	_	_	_
 7	سخن	سخن	NOUN	_	Number=Sing	_	_	_	_
 8	...	...	PUNCT	_	_	_	_	_	_
 9-10	بدین	_	_	_	_	_	_	_	_
 9	بد	به	ADP	_	_	_	_	_	_
 10	ین	این	PRON	_	Number=Sing|PronType=Dem	_	_	_	_
 11	شادمان	شادمان	ADJ	_	_	_	_	_	_
-12	باش	بودن	AUX	_	Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	باش	بودن	AUX	_	Mood=Imp|Number=Sing|Person=2|VerbForm=Fin	_	_	_	_
 13	و	و	CCONJ	_	_	_	_	_	_
 14	تندی	تندی	NOUN	_	Number=Sing	_	_	_	_
-15	مکن	کردن	VERB	_	Mood=Imp|Number=Sing|Person=2|Polarity=Neg|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	مکن	کردن	VERB	_	Mood=Imp|Number=Sing|Person=2|Polarity=Neg|VerbForm=Fin	_	_	_	_
 
 # sent_id = 123
 # section = sh5.12
@@ -310,8 +310,8 @@
 2	نامه	نامه	NOUN	_	Number=Sing	_	_	_	_
 3	از	از	ADP	_	_	_	_	_	_
 4	رستم	رستم	PROPN	_	Number=Sing	_	_	_	_
-5	جنگ	جنگ	NOUN	_	Number=Sing	_	_	_	_
-6	جوی	جوی	ADJ	_	_	_	_	_	_
+5	جنگ	جنگجو	ADJ	_	_	_	_	_	_
+6	جوی	جنگجو	ADJ	_	_	_	_	_	_
 7	...	...	PUNCT	_	_	_	_	_	_
 8	بیاورد	آوردن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 9	و	و	CCONJ	_	_	_	_	_	_
@@ -462,8 +462,8 @@
 7	فراز	فراز	ADV	_	_	_	_	_	_
 8	آورم	آوردن	VERB	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
 9	لشکری	لشکر	NOUN	_	Definite=Ind|Number=Sing	_	_	_	_
-10	بی	بی	ADP	_	_	_	_	_	_
-11	کران	کران	NOUN	_	Number=Sing	_	_	_	_
+10	بی	بی‌کران	ADJ	_	_	_	_	_	_
+11	کران	بی‌کران	ADJ	_	_	_	_	_	_
 
 # sent_id = 136
 # section = sh5.25
@@ -509,7 +509,7 @@
 3	به	به	ADP	_	_	_	_	_	_
 4	توران	توران	PROPN	_	Number=Sing	_	_	_	_
 5	شوم	شدن	VERB	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
-6	جنگ‌جوی	جنگ‌جوی	ADJ	_	_	_	_	_	_
+6	جنگ‌جوی	جنگجو	ADJ	_	_	_	_	_	_
 7	...	...	PUNCT	_	_	_	_	_	_
 8	ابا	با	ADP	_	_	_	_	_	_
 9	شاه	شاه	NOUN	_	Number=Sing	_	_	_	_
@@ -585,5 +585,5 @@
 12	باگهر	باگهر	ADJ	_	_	_	_	_	_
 13	بود	بودن	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 14	هم	هم	ADV	_	_	_	_	_	_
-15	تیغ	تیغ	NOUN	_	Number=Sing	_	_	_	_
-16	زن	زن	ADJ	_	_	_	_	_	_
+15	تیغ	تیغ‌زن	NOUN	_	Number=Sing	_	_	_	_
+16	زن	تیغ‌زن	NOUN	_	Number=Sing	_	_	_	_
