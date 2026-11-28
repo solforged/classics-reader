@@ -6,15 +6,24 @@ Read the Eddas, Homer, the Bhagavadgītā, and more in the original language alo
 
 ## Run locally
 
-With [Bun](https://bun.sh/), start the Edda Reader:
+With [mise](https://mise.jdx.dev/), start the Edda Reader:
 
 ```sh
-bun install
-bun run fetch
-bun run data
-bun run dev
+mise trust
+mise install
+mise run setup
+mise run fetch
+mise run data
+mise run dev
 ```
 
-To build another [reader](src/sites/registry.ts), set `READER` first (e.g. `export READER=greek`). To serve the offline app instead, replace `bun run dev` with `bun run pack` followed by `bun run app:dev`.
+To build another [reader](src/sites/registry.ts), set `READER` first (e.g. `export READER=greek`). To serve the offline app instead, run `mise run pack` followed by `mise run app:dev`.
+
+Use `mise tasks --no-global` to list project tasks, including `check` (type-check) and `test`. The existing `bun run` commands still work.
 
 Edition credits and licences are on each static reader’s **Sources & licences** page.
+
+## Deploy
+
+- **GitHub Pages (static library):** `mise run deploy:pages` builds the combined site, uploads it, and starts the Pages workflow. Sign in with the GitHub CLI (`gh auth login`) and run `READER=<id> mise run fetch` for each reader first. If all generated data is already current, use `mise run deploy:pages --no-data` to reuse it.
+- **Cloudflare (offline app):** `mise run deploy:cloudflare` publishes packs to R2 and deploys the app to production. The live catalog is built from locally generated data, so generate data for every reader you want to keep in the catalog before deploying. Set the [Cloudflare and R2 credentials](scripts/deploy-cloudflare.ts). Use `mise run deploy:cloudflare --stage-only` to build into `dist/cloudflare/` without uploading anything, or `--preview` to deploy a Pages preview without touching R2.

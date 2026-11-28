@@ -1,0 +1,51 @@
+[tools]
+bun = "1.4"
+node = "26"
+
+[tasks.setup]
+description = "Install project dependencies from bun.lock"
+run = "bun install --frozen-lockfile"
+
+[tasks.fetch]
+description = "Fetch sources for READER (default: edda)"
+run = "bun run fetch"
+
+[tasks.data]
+description = "Generate data for READER (default: edda)"
+run = "bun run data"
+
+[tasks.dev]
+description = "Serve the static reader locally"
+run = "bun run dev"
+
+[tasks.build]
+description = "Build the static reader from generated data"
+run = "bun run build"
+
+[tasks.test]
+description = "Run the test suite"
+run = "bun run test"
+
+[tasks.check]
+description = "Type-check the project"
+run = "bun run typecheck"
+
+[tasks."build:site"]
+description = "Build the combined static library into dist/site/"
+run = "bun run build:site"
+
+[tasks.pack]
+description = "Build offline packs from generated reader data"
+run = "bun run pack"
+
+[tasks."app:dev"]
+description = "Serve the offline app locally"
+run = "bun run app:dev"
+
+[tasks."deploy:pages"]
+description = "Build and publish the static library to GitHub Pages"
+run = "bun run deploy:pages"
+
+[tasks."deploy:cloudflare"]
+description = "Publish packs to R2 and deploy the app to Cloudflare Pages"
+run = "bun run deploy:cloudflare"
