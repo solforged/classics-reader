@@ -5,6 +5,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit -p .",
     "test": "bun test",
+    "audit:translations": "bun scripts/audit-translations.ts",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
