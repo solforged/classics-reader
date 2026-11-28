@@ -8,6 +8,11 @@ export const SECTIONS = [
     byLanguage: true,
   },
   {
+    id: "scholarship",
+    title: "Classical Scholarship",
+    subtitle: "Nineteenth-century scholarship on the ancient world, in German and English",
+  },
+  {
     id: "bible",
     title: "The Bible",
     subtitle: "The Hebrew Bible and the New Testament in their original languages and their early translations",
@@ -54,6 +59,7 @@ export const READERS = {
   nibelungen: { pack: "gmh", section: "classics" },
   shahnameh: { pack: "fas", section: "classics" },
   spanish: { pack: "osp", section: "classics" },
+  altertum: { pack: "deu", section: "scholarship" },
   // The Bible: the originals, then the translations in the order they were made.
   tanakh: { pack: "hbo", section: "bible" },
   greeknt: { pack: "grc", section: "bible" },
