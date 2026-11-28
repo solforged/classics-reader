@@ -339,6 +339,12 @@ export const GRAMMAR_TERMS: readonly GrammarTerm[] = [
     definition: "A tense placing an action prior to the moment of speaking (used directly in Old Norse, Old English, and Sanskrit, or combined with aspect in Greek, Latin, and Italian).",
   },
   {
+    id: "preterite",
+    term: "preterite",
+    category: "Tense & aspect",
+    definition: "In Old Spanish, the simple past of a completed action (fabló “he spoke”), as against the imperfect of an ongoing or repeated one (fablava “he was speaking”).",
+  },
+  {
     id: "imperfect",
     term: "imperfect",
     category: "Tense & aspect",
@@ -366,7 +372,7 @@ export const GRAMMAR_TERMS: readonly GrammarTerm[] = [
     id: "pluperfect",
     term: "pluperfect",
     category: "Tense & aspect",
-    definition: "A tense locating an action prior to another point in the past (“had done”).",
+    definition: "A tense locating an action prior to another point in the past (“had done”); in Old Spanish also the simple form in -ra (pararan “they had arranged”).",
   },
   {
     id: "future",
@@ -455,7 +461,7 @@ export const GRAMMAR_TERMS: readonly GrammarTerm[] = [
     id: "conditional",
     term: "conditional",
     category: "Mood & voice",
-    definition: "A mood expressing what would happen under a condition (Italian condizionale and Sanskrit conditional).",
+    definition: "A mood expressing what would happen under a condition (Italian condizionale, Old Spanish podrié “he would be able”, and Sanskrit conditional).",
   },
   {
     id: "jussive",
@@ -566,7 +572,7 @@ export const GRAMMAR_TERMS: readonly GrammarTerm[] = [
     id: "gerund",
     term: "gerund",
     category: "Verb forms & inflection classes",
-    definition: "A verbal noun (in Latin, oblique cases of the action like regendī “of ruling”; in Italian, an adverbial verb form like andando “going”).",
+    definition: "A verbal noun (in Latin, oblique cases of the action like regendī “of ruling”; in Italian and Old Spanish, an adverbial verb form like andando “going”).",
   },
   {
     id: "gerundive",

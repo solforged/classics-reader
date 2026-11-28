@@ -16,6 +16,7 @@ import { fold as foldIta, searchKey as searchKeyIta } from "../../packs/ita/spel
 import { fold as foldLat, searchKey as searchKeyLat } from "../../packs/lat/spelling";
 import { fold as foldLzh, searchKey as searchKeyLzh } from "../../packs/lzh/spelling";
 import { fold as foldNon, searchKey as searchKeyNon } from "../../packs/non/spelling";
+import { fold as foldOsp, searchKey as searchKeyOsp } from "../../packs/osp/spelling";
 import { fold as foldRus, searchKey as searchKeyRus } from "../../packs/rus/spelling";
 import { fold as foldSan, searchContext as searchContextSan, searchKey as searchKeySan } from "../../packs/san/spelling";
 import type { DictHit } from "../../src/lib/dict";
@@ -158,6 +159,7 @@ const SPELLING_BY_LANG: Readonly<Record<string, HydrationSpelling>> = {
   "lzh-Hant": { fold: foldLzh, searchKey: searchKeyLzh },
   lzh: { fold: foldLzh, searchKey: searchKeyLzh },
   non: { fold: foldNon, searchKey: searchKeyNon },
+  osp: { fold: foldOsp, searchKey: searchKeyOsp },
   ru: { fold: foldRus, searchKey: searchKeyRus },
   rus: { fold: foldRus, searchKey: searchKeyRus },
   "sa-Latn": { fold: foldSan, searchKey: searchKeySan, searchContext: searchContextSan },
