@@ -1,6 +1,6 @@
 // The Bogdanov Reader: Alexander Bogdanov's philosophical and organizational works in Russian beside new parallel
 // English translations: Empiriomonism (Books I–III, 1904–1906), beginning with Book I, Essay 1, and Tektology (the
-// third edition, 1925–1929), beginning with Chapter I.
+// third edition, 1925–1929), beginning with Chapters I–II.
 //
 // Structure. One collection per major work. Each Empiriomonism essay is one work, cited Book.Essay.Paragraph
 // ("Emp. 1.1.12" = Book I, Essay 1, Paragraph 12), with sections headed by their Roman numerals. Each Tektology chapter
@@ -35,7 +35,7 @@ export const site: ReaderSite = {
   eyebrow: "А. А. Богданов · Эмпириомонизм · Тектология",
   lede: "Alexander Bogdanov’s <i>Empiriomonism: Essays in Philosophy</i> (1904–1906), starting with the opening " +
     "sections of Book I, Essay 1 (<i>The Ideal of Cognition</i>), and his <i>Tektology: Universal Organizational " +
-    "Science</i>, starting with Chapter I, paragraph by paragraph beside new English translations. Click any Russian " +
+    "Science</i>, starting with Chapters I–II, paragraph by paragraph beside new English translations. Click any Russian " +
     "word for its stressed headword, lemma, grammar, Wiktionary entry, and Bogdanov’s terms.",
   credits: "Russian texts: A. A. Bogdanov, <i>Эмпириомонизм. Статьи по философии</i> (Books I–III, 1904–1906), " +
     "V. N. Sadovsky’s Respublika edition (Moscow, 2003), and <i>Тектология. Всеобщая организационная наука</i>, the " +
@@ -104,6 +104,21 @@ export const site: ReaderSite = {
         "and parallel evolution show. Bogdanov traces the organizational point of view from the basic metaphor of " +
         "primitive speech, through religious tradition, the generalizing sciences and folk tektology, to the " +
         "divergence of methods under specialization and the class that can overcome it.",
+      collection: "tektology",
+      group: TEKT_BOOK_ONE,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: { ru: TEKT_RUSSIAN, en: TEKT_ENGLISH },
+    },
+    {
+      slug: "tektology-2",
+      abbr: "Tekt. 2",
+      title: "Глава II. Основные понятия и методы",
+      english: "Chapter II. Basic Concepts and Methods",
+      summary: "An organized whole is practically greater than the sum of its parts, a disorganized one smaller, a " +
+        "neutral one equal: not because anything is created from nothing, but because activities combine more or " +
+        "less perfectly than the resistances they meet. Mathematics is the tektology of neutral complexes. Bogdanov " +
+        "sets out the relativity of organizedness, tektology's symbolic and experimental methods, and its relation to " +
+        "the special sciences, which it unifies and checks, and to philosophy, which it is to make superfluous.",
       collection: "tektology",
       group: TEKT_BOOK_ONE,
       levels: [{ name: "Paragraph", list: true, opening: true }],

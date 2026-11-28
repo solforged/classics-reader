@@ -21,6 +21,8 @@ export interface TektologyWork {
 
 export const TEKTOLOGY_WORKS: readonly TektologyWork[] = [
   { slug: "tektology-1", chapter: 1, file: "tektologiya-1.fb2.zip", prefix: "Глава 1." },
+  // The FB2 titles this chapter "Глава 2" only; its name, Основные понятия и методы, is in site.ts.
+  { slug: "tektology-2", chapter: 2, file: "tektologiya-1.fb2.zip", prefix: "Глава 2" },
 ];
 
 /** A tagging unit: one part (FB2 innermost section) of a chapter, "t1-3" = Chapter 1, part 3. */
@@ -78,6 +80,52 @@ const FIXES: Readonly<Record<string, readonly (readonly [number, string, string]
     [149, "вооб-ще", "вообще"],
     [150, "всеоргани-зационной", "всеорганизационной"],
   ],
+  // 7, 9, 11 and 13: fractions and a formula the OCR misread, restored from Dudley (2¼–2½, 2½, 180/100, 180/110, 1½a).
+  "tektology-2": [
+    // The OCR dropped «не»; Dudley: «"inexpedient" and "less expedient" forms».
+    [3, "«целесообразные» или", "«нецелесообразные» или"],
+    [7, "практических_результа-тов", "практических результатов"],
+    [7, "2/4—2/2", "2¼–2½"],
+    [7, "дезорганизованностъ", "дезорганизованность"],
+    [9, "в 2/2 раза", "в 2½ раза"],
+    [9, "превышющие", "превышающие"],
+    [11, "больше 1 ОП каждого из двух слагаемых в 1,8 раза, в другом — 180,", "больше каждого из двух слагаемых в 180/100, т. е. в 1,8 раза, в другом — в 180/110,"],
+    [13, "а-\\-а дает практическую сумму, например, I'/za.", "а + а дает практическую сумму, например, 1½а."],
+    [18, "организационнное", "организационное"],
+    [18, "стала объектов", "стала объектом"],
+    [21, "«сопротивления»,", "«сопротивления»"],
+    [21, "противопоставленная,", "противопоставленная"],
+    [22, "в природе;", "в природе:"],
+    [22, "к: активностям", "к активностям"],
+    [23, "организационнной", "организационной"],
+    [43, "прикладывание,", "прикладывание"],
+    [46, "дезорганизация, величин", "дезорганизация величин"],
+    [50, "высоко-или", "высоко- или"],
+    // The OCR read «существа» as noise; Dudley has «living beings».
+    [52, "\"чицесяда", "существа"],
+    // The algebra letters, which the OCR read as Cyrillic.
+    [58, "10, х, а, в и", "10, x, a, b и"],
+    [64, "тектоло-гии, надо. отвлечься", "тектологии, надо отвлечься"],
+    [67, "количественные учет", "количественный учет"],
+    [68, "законы явлении,", "законы явлений,"],
+    [69, "оперировани, и с", "оперировании с"],
+    [70, "могучемусилии", "могучем усилии"],
+    // «необычного» lacks its preposition; Dudley: «beyond the ordinary level».
+    [80, "выходящая необычного уровня организацио. нная", "выходящая из обычного уровня организационная"],
+    [81, "uho должно", "Оно должно"],
+    [92, "точка зрения, проводилась", "точка зрения проводилась"],
+    [97, "архи-тектурно", "архитектурно"],
+  ],
+};
+
+/**
+ * Bogdanov's footnotes that the FB2 sets as body paragraphs: [paragraph, paragraph whose note mark it is], in the FB2's
+ * numbering. Each leaves the text as note `<slug>-par<n>`, linked at the end of its paragraph, and the paragraphs after it
+ * move up one, so FIXES and the English TSVs count without it. Dudley (1996) prints them as footnotes.
+ */
+const MOVED_NOTES: Readonly<Record<string, readonly (readonly [number, number])[]>> = {
+  // «В общих чертах такое доказательство…» documents the proof promised at the end of 91.
+  "tektology-2": [[94, 91]],
 };
 
 /** Footnotes of the 1989 editors among Bogdanov's in the `n_` series; `c_` notes are all editorial commentary. */
@@ -102,6 +150,19 @@ async function bookXml(file: TektologyWork["file"]): Promise<string> {
 /** The work's chapter from its pinned FB2, with FIXES applied. */
 export async function loadChapter(work: TektologyWork): Promise<Fb2Chapter> {
   const chapter = parseFb2Chapter(await bookXml(work.file), work.prefix);
+  const notes = new Map(chapter.notes);
+  // Later moves first, so that each paragraph number still refers to the FB2's numbering.
+  for (const [n, target] of [...(MOVED_NOTES[work.slug] ?? [])].sort((a, b) => b[0] - a[0])) {
+    const all = chapter.parts.flat().filter((b) => b.kind === "par");
+    const moved = all.find((b) => b.n === n);
+    const host = all.find((b) => b.n === target);
+    if (!moved || !host || moved.noteIds.length) throw new Error(`${work.slug}: cannot move paragraph ${n} to a note of ${target}`);
+    const id = `${work.slug}-par${n}`;
+    notes.set(id, moved.text);
+    host.noteIds.push(id);
+    for (const part of chapter.parts) if (part.includes(moved)) part.splice(part.indexOf(moved), 1);
+    for (const b of all) if (b.n > n) b.n--;
+  }
   const pars = new Map<number, Extract<Fb2Block, { kind: "par" }>>();
   for (const part of chapter.parts) for (const b of part) if (b.kind === "par") pars.set(b.n, b);
   for (const [n, wrong, right] of FIXES[work.slug] ?? []) {
@@ -110,5 +171,5 @@ export async function loadChapter(work: TektologyWork): Promise<Fb2Chapter> {
     if (par.text.split(wrong).length !== 2) throw new Error(`${work.slug} ${n}: "${wrong}" does not occur exactly once`);
     par.text = par.text.replace(wrong, right);
   }
-  return chapter;
+  return { ...chapter, notes };
 }
