@@ -4,8 +4,10 @@ import { lang } from "../../lang";
 import { parseMorph } from "../../lib/morph";
 import { formatCite } from "../../lib/cite";
 import { dictionaryHtml } from "../../lib/entry";
+import { library } from "../../lib/library";
+import { linkGrammarTerms } from "../../lib/terms";
 import {
-  base, dictionaryEntry, LEXICON, lemmaSlugs, paradigms, site, type LemmaStat, workBySlug, WORKS,
+  base, dictionaryEntry, lemmaPage, LEXICON, lemmaSlugs, paradigms, site, type LemmaStat, workBySlug, WORKS,
 } from "../../lib/site";
 import "../../styles/paradigm.css";
 
@@ -21,9 +23,17 @@ const tableSet = lang.tables;
 const tableKind = tableSet?.kind(stat.morph, stat.lemma);
 const tables = tableSet
   ? paradigms(stat.lemma).filter((table) => stat.classes ? table.kind === tableKind : table.lemma === stat.lemma || table.kind === tableKind) : [];
-const pos = lang.describeMorph(stat.morph).pos;
+const morphLabel = lang.describeMorph(stat.morph);
+const pos = morphLabel.pos;
+const termsBase = library ? `${library.root}terms/` : `${base}terms/`;
+const posHtml = linkGrammarTerms(pos, termsBase);
 const order = new Map(WORKS.map((w, i) => [w.slug, i]));
 const byWork = Object.entries(stat.works).sort((a, b) => order.get(a[0])! - order.get(b[0])!);
+const canFilterWorks = byWork.length > 1;
+const partHref = (part: string) => {
+  const page = lemmaPage(part, "");
+  return page ? `${base}lexicon/${encodeURIComponent(page.slug)}/` : undefined;
+};
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const mark = (line: string) => esc(line).replace(/⟦(.*?)⟧/, "<mark>$1</mark>");
 const form = (line: string) => line.match(/⟦(.*?)⟧/)?.[1] ?? "";
@@ -38,7 +48,7 @@ const form = (line: string) => line.match(/⟦(.*?)⟧/)?.[1] ?? "";
     <p class="eyebrow">Lemma</p>
     <h1 lang={lang.code}>{stat.lemma}</h1>
     <p class="meta">
-      <i>{pos}</i>{stat.gloss && <> · {stat.gloss}</>} · {stat.count.toLocaleString("en")} occurrence{stat.count === 1 ? "" : "s"}
+      <i set:html={posHtml} />{stat.gloss && <> · {stat.gloss}</>} · {stat.count.toLocaleString("en")} occurrence{stat.count === 1 ? "" : "s"}
     </p>
 
     <section class="dict" set:html={dictionaryHtml(dict, {
@@ -48,6 +58,7 @@ const form = (line: string) => line.match(/⟦(.*?)⟧/)?.[1] ?? "";
       fullTitles: true,
       properNoun: parseMorph(stat.morph).upos === "PROPN",
       citeHref: (w, c) => `${base}${w}/#${c}`,
+      lemmaHref: partHref,
     })} />
 
     {
@@ -63,11 +74,20 @@ const form = (line: string) => line.match(/⟦(.*?)⟧/)?.[1] ?? "";
       <h2>Frequency by work</h2>
       <ul class="freq">
         {
-          byWork.map(([slug, n]) => (
-            <li>
-              <a href={`${base}${slug}/`}>{workBySlug.get(slug)?.title}</a> <span>{n}</span>
-            </li>
-          ))
+          byWork.map(([slug, n]) => {
+            const title = workBySlug.get(slug)?.title ?? slug;
+            return (
+              <li>
+                <a href={`${base}${slug}/`}>{title}</a>{" "}
+                {canFilterWorks ? (
+                  <button type="button" class="work-filter" data-filter={slug} data-title={title} aria-pressed="false"
+                    title={`Filter concordance to ${title}`}>{n}</button>
+                ) : (
+                  <span>{n}</span>
+                )}
+              </li>
+            );
+          })
         }
       </ul>
     </section>
@@ -75,10 +95,16 @@ const form = (line: string) => line.match(/⟦(.*?)⟧/)?.[1] ?? "";
     <section>
       <h2>Concordance</h2>
       {stat.occ.length < stat.count && <p class="prose-note">Showing the first {stat.occ.length} of {stat.count}.</p>}
+      {canFilterWorks && (
+        <p class="prose-note filter-bar" id="conc-filter-bar" hidden>
+          <span id="conc-filter-label"></span>{" "}
+          <button type="button" class="link-btn" id="conc-filter-reset">Show all</button>
+        </p>
+      )}
       <ol class="conc">
         {
           stat.occ.map(([slug, row, line, probable]) => (
-            <li class={probable ? "probable" : ""}>
+            <li class={probable ? "probable" : undefined} data-w={canFilterWorks ? slug : undefined}>
               <a class="ref" href={`${base}${slug}/?w=${encodeURIComponent(form(line))}#${row}`}>
                 {formatCite(workBySlug.get(slug)!, row)}
               </a>
@@ -91,6 +117,8 @@ const form = (line: string) => line.match(/⟦(.*?)⟧/)?.[1] ?? "";
     </section>
   </main>
 </Base>
+
+{canFilterWorks && <script>import "../../scripts/lemma";</script>}
 
 <!-- Global rules under .lemma-page rather than scoped ones: scoping stamps an attribute on every element, and a
      lexicon page is mostly concordance lines, so the attributes were about an eighth of the lexicon's bytes. -->
@@ -228,6 +256,39 @@ const form = (line: string) => line.match(/⟦(.*?)⟧/)?.[1] ?? "";
   }
   .lemma-page .freq a {
     text-decoration: none;
+  }
+  .lemma-page .freq .work-filter {
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0 0.38rem;
+    cursor: pointer;
+  }
+  .lemma-page .freq .work-filter:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .lemma-page .freq .work-filter[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--surface);
+  }
+  .lemma-page .filter-bar[hidden],
+  .lemma-page .conc li[hidden] {
+    display: none;
+  }
+  .lemma-page .link-btn {
+    border: 0;
+    background: none;
+    padding: 0;
+    color: var(--accent);
+    text-decoration: underline;
+    cursor: pointer;
+    font: inherit;
   }
   .lemma-page .conc {
     list-style: none;

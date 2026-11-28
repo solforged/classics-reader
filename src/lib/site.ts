@@ -7,7 +7,7 @@ import { site } from "../sites";
 import type { WorkInfo } from "../sites/types";
 import type { DictHit } from "./dict";
 import { parseMorph } from "./morph";
-import type { Paradigm } from "./paradigm";
+import { selectParadigm, type Paradigm } from "./paradigm";
 
 export { site, type LemmaStat, type WorkInfo };
 export const WORKS = site.works;
@@ -119,4 +119,105 @@ export function paradigms(lemma: string): Paradigm[] {
   const records = Object.hasOwn(data, key) ? data[key]! : [];
   const exact = records.filter((record) => record.lemma === lemma);
   return exact.length ? exact : records;
+}
+
+/** Proper-noun lemmas in this reader's lexicon (Navigation Plan Phase 5: Names). */
+export const PROPER_NOUNS = LEXICON.filter((stat) => parseMorph(stat.morph).upos === "PROPN");
+export const HAS_NAMES = PROPER_NOUNS.length > 0;
+export const HAS_GRAMMAR = Boolean(lang.tables);
+
+export interface GrammarClass {
+  id: string;
+  label: string;
+  model: { lemma: string; slug: string; paradigm: Paradigm };
+  lemmas: { lemma: string; slug: string; count: number }[];
+}
+
+export interface GrammarSection {
+  kind: string;
+  heading: string;
+  classes: GrammarClass[];
+}
+
+const slugifyClass = (s: string): string =>
+  s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "class";
+
+/**
+ * Groups corpus lemmas with inflection tables by `(Paradigm.kind, inflection class)` and selects one complete
+ * model table per class (preferring rich non-proper-noun paradigms with high corpus frequency).
+ */
+export function grammarSections(): GrammarSection[] {
+  const tableSet = lang.tables;
+  if (!tableSet) return [];
+
+  interface Bucket {
+    kind: string;
+    label: string;
+    model?: { lemma: string; slug: string; paradigm: Paradigm; score: number };
+    lemmas: { lemma: string; slug: string; count: number }[];
+  }
+  const byKind = new Map<string, Map<string, Bucket>>();
+
+  for (const stat of LEXICON) {
+    const kind = tableSet.kind(stat.morph, stat.lemma);
+    if (!kind) continue;
+    const paradigm = selectParadigm(paradigms(stat.lemma), stat.lemma, kind);
+    if (!paradigm) continue;
+
+    const parsed = parseMorph(stat.morph);
+    let label = paradigm.label?.trim() ?? "";
+    if (!label && parsed.feats.InflClass?.length === 1) {
+      const inflProps = lang.describeMorph(`${parsed.upos} InflClass=${parsed.feats.InflClass[0]}`).props;
+      label = inflProps[0] ?? "";
+    }
+
+    let kindMap = byKind.get(paradigm.kind);
+    if (!kindMap) byKind.set(paradigm.kind, kindMap = new Map());
+    let bucket = kindMap.get(label);
+    if (!bucket) {
+      bucket = { kind: paradigm.kind, label, lemmas: [] };
+      kindMap.set(label, bucket);
+    }
+    const slug = lemmaSlugs.get(stat)!;
+    bucket.lemmas.push({ lemma: stat.lemma, slug, count: stat.count });
+
+    const filledCells = Object.values(paradigm.cells).filter((forms) => forms.length > 0).length;
+    if (filledCells > 0) {
+      const isProper = parsed.upos === "PROPN";
+      // Prefer complete tables over sparse ones, common words over proper nouns, and frequent lemmas as models.
+      const score = filledCells * 1000 + (isProper ? 0 : 500) + Math.min(stat.count, 400);
+      if (!bucket.model || score > bucket.model.score) {
+        bucket.model = { lemma: stat.lemma, slug, paradigm, score };
+      }
+    }
+  }
+
+  const sections: GrammarSection[] = [];
+  const usedIds = new Set<string>();
+  for (const [kind, kindMap] of byKind) {
+    const classes: GrammarClass[] = [];
+    const buckets = [...kindMap.values()]
+      .filter((b): b is Bucket & { model: NonNullable<Bucket["model"]> } => Boolean(b.model))
+      .sort((a, b) => {
+        // Put labelled classes ahead of the unlabelled remainder, then order by number of corpus lemmas.
+        if (Boolean(a.label) !== Boolean(b.label)) return a.label ? -1 : 1;
+        return b.lemmas.length - a.lemmas.length || a.label.localeCompare(b.label);
+      });
+    for (const b of buckets) {
+      const baseId = slugifyClass(`${kind}-${b.label || "other"}`);
+      let id = baseId;
+      for (let i = 2; usedIds.has(id); i++) id = `${baseId}-${i}`;
+      usedIds.add(id);
+      classes.push({
+        id,
+        label: b.label,
+        model: { lemma: b.model.lemma, slug: b.model.slug, paradigm: b.model.paradigm },
+        lemmas: b.lemmas,
+      });
+    }
+    if (classes.length) {
+      sections.push({ kind, heading: tableSet.heading(kind), classes });
+    }
+  }
+  return sections;
 }
