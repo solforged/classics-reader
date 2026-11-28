@@ -554,6 +554,425 @@ const ITEMS: readonly GlossaryItem[] = [
     pos: "noun",
     gloss: "correlate, corresponding counterpart",
   },
+  // Wave 2 — Moeller van den Bruck (Vineta & Revolutionär)
+  {
+    head: "Wendentum",
+    pos: "noun",
+    gloss: "Wendishness / Wendish peoplehood: the historical West Slavic population of the Elbe-Oder-Baltic lowlands before and during the medieval German Ostsiedlung",
+  },
+  {
+    head: "Wendenreich",
+    pos: "noun",
+    gloss: "Wendish realm: the early medieval West Slavic polities between the Elbe, Oder, and Baltic coast",
+  },
+  {
+    head: "Fennentum",
+    pos: "noun",
+    gloss: "Fennic / Finnic pre-Slavic stratum (Moeller’s historical-ethnographic term for the early Finno-Ugric / Baltic-coast substratum)",
+  },
+  {
+    head: "fennisch",
+    pos: "adjective",
+    gloss: "Fennic, Finnic (in Moeller, referring to the pre-Germanic / pre-Slavic northern coastal substratum)",
+  },
+  {
+    head: "turanisch",
+    pos: "adjective",
+    gloss: "Turanian: early-20th-century ethnographic term for Ural-Altaic / Eurasian steppe peoples",
+  },
+  {
+    head: "Slaventum",
+    pos: "noun",
+    gloss: "Slavdom, the Slavic world and peoples (1922 spelling for Slawentum)",
+  },
+  {
+    head: "Slavenchronik",
+    pos: "noun",
+    gloss: "Chronicle of the Slavs (Chronica Slavorum): 12th-century Latin chronicle by Helmold of Bosau (continued by Arnold of Lübeck) documenting the Christianization and settlement of the Elbe-Baltic lands",
+  },
+  {
+    head: "Askanier",
+    pos: "noun",
+    gloss: "Ascanians: German noble dynasty (notably Albert the Bear) who founded and expanded the Margraviate of Brandenburg in the 12th–14th centuries",
+  },
+  {
+    head: "Obotriten",
+    pos: "noun",
+    gloss: "Obotrites (Abodrites): medieval West Slavic tribal confederation in Mecklenburg and eastern Holstein",
+  },
+  {
+    head: "Kietze",
+    pos: "noun",
+    gloss: "Kietz: medieval East Elbian service or fishing settlement (often originally Wendish) adjoining a German castle or town",
+  },
+  {
+    head: "Kolonisation",
+    pos: "noun",
+    gloss: "colonization, settlement (in Moeller, especially the medieval German eastward settlement across the Elbe and Oder)",
+  },
+  {
+    head: "Blutmischung",
+    pos: "noun",
+    gloss: "admixture of blood, ethnic/ancestral mingling",
+  },
+  {
+    head: "Revolutionärtum",
+    pos: "noun",
+    gloss: "revolutionism / revolutionary spirit (in Moeller, genuine historical rupture contrasted with mere party revolt)",
+  },
+  {
+    head: "Revolutionsrepublikaner",
+    pos: "noun",
+    gloss: "revolutionary republican: Moeller’s polemical term for the German republicans of November 1918",
+  },
+  {
+    head: "wilhelminisch",
+    pos: "adjective",
+    gloss: "Wilhelmine: pertaining to the reign of Kaiser Wilhelm II (1888–1918), its imperial culture, and its political style",
+  },
+  {
+    head: "Entente",
+    pos: "noun",
+    gloss: "the Entente: the World War I Allied coalition (Britain, France, Russia, and later associated powers)",
+  },
+  {
+    head: "Politisierung",
+    pos: "noun",
+    gloss: "politicization: drawing a people, culture, or institution into active political consciousness and struggle",
+  },
+  {
+    head: "Menschenalter",
+    pos: "noun",
+    gloss: "a human lifetime, a generation (roughly thirty years)",
+  },
+  {
+    head: "Selbsthilfe",
+    pos: "noun",
+    gloss: "self-help, taking one’s fate into one’s own hands without awaiting external rescue",
+  },
+  {
+    head: "Anwartschaft",
+    pos: "noun",
+    gloss: "expectancy, reversionary claim, historical entitlement",
+  },
+  {
+    head: "Entschlusskraft",
+    pos: "noun",
+    gloss: "decisiveness, power of resolution (1922 spelling: Entschlußkraft)",
+  },
+  {
+    head: "Vertrauensseligkeit",
+    pos: "noun",
+    gloss: "guileless credulity, blind over-trustfulness",
+  },
+  {
+    head: "Geistesverfassung",
+    pos: "noun",
+    gloss: "mental constitution, cast of mind, spiritual disposition",
+  },
+  {
+    head: "Geschichtsauffassung",
+    pos: "noun",
+    gloss: "conception or philosophy of history",
+  },
+  {
+    head: "weltpolitisch",
+    pos: "adjective",
+    gloss: "world-political, pertaining to global great-power politics",
+  },
+  {
+    head: "katastrophisch",
+    pos: "adjective",
+    gloss: "catastrophic, tending toward sudden crisis or rupture",
+  },
+  {
+    head: "Nichtgenie",
+    pos: "noun",
+    gloss: "non-genius: one who lacks creative political or historical genius",
+  },
+  // Wave 2 — Ernst Jünger (Das abenteuerliche Herz, 2nd ed.)
+  {
+    head: "Tastwert",
+    pos: "noun",
+    gloss: "tactile value: Berensonian/art-critical term adopted by Jünger for the palpable, textural presence of a visual or culinary object",
+  },
+  {
+    head: "Topographie",
+    pos: "noun",
+    gloss: "topography: exact description of terrain and spatial relief (in Jünger, the cool cartographic layer of the stereoscopic gaze)",
+  },
+  // Wave 2 — Hans Freyer (Soziologie als Wirklichkeitswissenschaft, Ch. I §§ 1–2)
+  {
+    head: "Logoswissenschaft",
+    pos: "noun",
+    gloss: "science of logos: in Freyer, a cultural/human science that treats spiritual creations as timeless, self-contained structures of meaning rather than living historical reality",
+  },
+  {
+    head: "Logos",
+    pos: "noun",
+    gloss: "logos: objective rational order, meaning-structure, or articulated sense (contrasted in Freyer with Psyche / living process)",
+  },
+  {
+    head: "Sinnzusammenhang",
+    pos: "noun",
+    gloss: "nexus of meaning, coherent meaning-context (central Dilthey/Freyer category for structured cultural forms)",
+  },
+  {
+    head: "Sinngehalt",
+    pos: "noun",
+    gloss: "meaning-content, objective significance embodied in a cultural form or act",
+  },
+  {
+    head: "Sinngebiet",
+    pos: "noun",
+    gloss: "domain of meaning, distinct sphere of objective culture (e.g., art, law, religion, language)",
+  },
+  {
+    head: "Sinnbezirk",
+    pos: "noun",
+    gloss: "province or precinct of meaning within objective spirit",
+  },
+  {
+    head: "Sinnbereich",
+    pos: "noun",
+    gloss: "realm or sphere of meaning",
+  },
+  {
+    head: "Sinngebilde",
+    pos: "noun",
+    gloss: "meaning-formation, structured cultural construct carrying objective sense",
+  },
+  {
+    head: "sinnhaltig",
+    pos: "adjective",
+    gloss: "meaning-laden, imbued with objective meaning",
+  },
+  {
+    head: "Zweiseitigkeit",
+    pos: "noun",
+    gloss: "two-sidedness: Freyer’s phenomenological starting point—spiritual reality is simultaneously objective meaning-structure (Logos) and living temporal enactment (Leben/Psyche)",
+  },
+  {
+    head: "Ethos",
+    pos: "noun",
+    gloss: "ethos: the underlying moral-epistemic attitude or posture demanded by a science or way of life",
+  },
+  {
+    head: "Betrachtungsweise",
+    pos: "noun",
+    gloss: "mode of consideration, analytical perspective or point of view",
+  },
+  {
+    head: "Erkenntnisaufgabe",
+    pos: "noun",
+    gloss: "cognitive task, defining epistemological mission of a discipline",
+  },
+  {
+    head: "Erkenntnisziel",
+    pos: "noun",
+    gloss: "epistemic goal, aim of knowledge",
+  },
+  {
+    head: "Einzelwissenschaft",
+    pos: "noun",
+    gloss: "special science, individual empirical discipline (contrasted with philosophy)",
+  },
+  {
+    head: "einzelwissenschaftlich",
+    pos: "adjective",
+    gloss: "pertaining to a special or individual empirical science",
+  },
+  {
+    head: "Kulturphilosophie",
+    pos: "noun",
+    gloss: "philosophy of culture",
+  },
+  {
+    head: "kulturphilosophisch",
+    pos: "adjective",
+    gloss: "pertaining to the philosophy of culture",
+  },
+  {
+    head: "Strukturgesetz",
+    pos: "noun",
+    gloss: "structural law, immanent law governing the organization of a social or cultural whole",
+  },
+  {
+    head: "Strukturlehre",
+    pos: "noun",
+    gloss: "theory of structure (especially Dilthey’s structural doctrine of spiritual-historical reality)",
+  },
+  {
+    head: "geistesgeschichtlich",
+    pos: "adjective",
+    gloss: "pertaining to intellectual history / history of ideas (Geistesgeschichte)",
+  },
+  {
+    head: "Wissenschaftssystematik",
+    pos: "noun",
+    gloss: "systematics of the sciences, logical classification and architecture of scholarly disciplines",
+  },
+  {
+    head: "Wissenschaftsbegriff",
+    pos: "noun",
+    gloss: "concept of science, foundational definition of a scholarly discipline",
+  },
+  {
+    head: "Kultursystem",
+    pos: "noun",
+    gloss: "cultural system: Dilthey’s term for an enduring, purposive domain of culture such as law, religion, art, or economy",
+  },
+  {
+    head: "Bedeutungsgehalt",
+    pos: "noun",
+    gloss: "content of significance, semantic/cultural meaning-content",
+  },
+  {
+    head: "Bedeutungszusammenhang",
+    pos: "noun",
+    gloss: "nexus of significance, meaningful interconnection of cultural expressions",
+  },
+  {
+    head: "Wirkungszusammenhang",
+    pos: "noun",
+    gloss: "nexus of effects / dynamic system of interaction (Dilthey’s term for living historical wholes that generate values and purposes)",
+  },
+  {
+    head: "Gestaltenreich",
+    pos: "noun",
+    gloss: "realm of forms/figures (Freyer’s characterization of Dilthey’s and Hegel’s timeless world of completed cultural forms)",
+  },
+  {
+    head: "Formenwelt",
+    pos: "noun",
+    gloss: "world of forms, structured realm of cultural shapes",
+  },
+  {
+    head: "formgeworden",
+    pos: "adjective",
+    gloss: "having taken form, crystallized into objective shape",
+  },
+  {
+    head: "Psychologismus",
+    pos: "noun",
+    gloss: "psychologism: the reduction of logical, normative, or cultural structures to subjective psychological processes",
+  },
+  {
+    head: "Verwebung",
+    pos: "noun",
+    gloss: "interweaving, interwoven texture",
+  },
+  {
+    head: "intentional",
+    pos: "adjective",
+    gloss: "intentional: directed toward an objective meaning or object (phenomenological sense, following Brentano and Husserl)",
+  },
+  {
+    head: "Gliederungsprinzip",
+    pos: "noun",
+    gloss: "principle of division or articulation",
+  },
+  {
+    head: "Denksystem",
+    pos: "noun",
+    gloss: "system of thought, philosophical or theoretical system",
+  },
+  {
+    head: "Geistesphilosophie",
+    pos: "noun",
+    gloss: "philosophy of spirit (especially Hegelian philosophy of objective and absolute spirit)",
+  },
+  {
+    head: "Systemform",
+    pos: "noun",
+    gloss: "systematic form, architectural structure of a science",
+  },
+  {
+    head: "Perfektum",
+    pos: "noun",
+    gloss: "perfect tense: in Freyer, grammatical metaphor for Dilthey’s and Hegel’s historical world as already completed, achieved form rather than open present decision",
+  },
+  {
+    head: "objektivieren",
+    pos: "verb",
+    gloss: "to objectify, to externalize subjective life into enduring objective cultural forms",
+  },
+  {
+    head: "nachkantisch",
+    pos: "adjective",
+    gloss: "post-Kantian (especially German Idealism: Fichte, Schelling, Hegel)",
+  },
+  {
+    head: "Gesetzlichkeit",
+    pos: "noun",
+    gloss: "lawfulness, immanent regularity or governing law",
+  },
+  {
+    head: "begrifflich",
+    pos: "adjective",
+    gloss: "conceptual, belonging to concepts rather than immediate intuition",
+  },
+  // Wave 2 — Oswald Spengler (Urfragen I. Flamme, Fr. 29–111)
+  {
+    head: "Makrokosmos",
+    pos: "noun",
+    gloss: "macrocosm: in Spengler, the surrounding cosmic world-all in polar tension with the free-moving animal microcosm",
+  },
+  {
+    head: "Seelenleben",
+    pos: "noun",
+    gloss: "life of the soul, inner psychic life arising from the tension between microcosm and macrocosm",
+  },
+  {
+    head: "Wachsein",
+    pos: "noun",
+    gloss: "waking-being / waking consciousness: Spengler’s core category (from Der Untergang des Abendlandes and Urfragen) for the outward-directed, light-guided awareness of free-moving animals and humans, contrasted with vegetative Dasein",
+  },
+  {
+    head: "Eigenbewegung",
+    pos: "noun",
+    gloss: "self-motion, autonomous locomotion (distinguishing the animal microcosm from rooted plant life)",
+  },
+  {
+    head: "freibeweglich",
+    pos: "adjective",
+    gloss: "free-moving, freely mobile (Spengler’s defining trait of animal life detached from the earth)",
+  },
+  {
+    head: "Eros",
+    pos: "noun",
+    gloss: "Eros: cosmic life-drive and longing (cited by Spengler in dialogue with Ludwig Klages’s Kosmogonischer Eros)",
+  },
+  {
+    head: "Lichtwelt",
+    pos: "noun",
+    gloss: "world of light: the visual cosmos opened to waking consciousness by sun and eye",
+  },
+  {
+    head: "Sichvollenden",
+    pos: "noun",
+    gloss: "self-fulfillment, reaching organic completion (nominalized verb in Spengler’s morphology of life)",
+  },
+  {
+    head: "Sichwandeln",
+    pos: "noun",
+    gloss: "self-transformation, perpetual becoming and flux",
+  },
+  {
+    head: "Glutball",
+    pos: "noun",
+    gloss: "ball of incandescent fire, molten globe (Spengler’s image of the primordial earth)",
+  },
+  {
+    head: "Sonnenwärme",
+    pos: "noun",
+    gloss: "solar warmth, heat of the sun",
+  },
+  {
+    head: "Systematiker",
+    pos: "noun",
+    gloss: "systematizer: in Spengler, a conceptual thinker who freezes living becoming into static abstract categories",
+  },
 ];
 
 export function buildGlossary(fold: (s: string) => string): Map<string, { article: Article; gloss: string }> {

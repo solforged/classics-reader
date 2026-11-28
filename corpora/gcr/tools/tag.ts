@@ -5,17 +5,12 @@ import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { parseConlluUnit } from "../lib/conllu";
 import { parseSourceTsv } from "../lib/source";
+import { UDPIPE_MODEL, WORK_SLUGS } from "../sources";
 
-const MODEL = "german-gsd-ud-2.17-251125";
+const MODEL = UDPIPE_MODEL;
 const API = "https://lindat.mff.cuni.cz/services/udpipe/api/process";
 
-const ALL_WORKS = [
-  "preussischer-stil-1",
-  "drittes-reich-vorwort",
-  "sizilischer-brief",
-  "wirklichkeitswissenschaft-einl",
-  "urfragen-flamme",
-] as const;
+const ALL_WORKS = WORK_SLUGS;
 
 // UD_German-GSD handles ASCII double quotes cleanly but can glue typographic German quotes („ “ » « ‹ ›) onto adjacent
 // tokens, corrupting lemmatization. Swap them out for ASCII " during tagging and restore the exact characters in order.
