@@ -44,6 +44,10 @@ const POS: Record<string, [upos: string, feats?: Record<string, string>]> = {
   conj: ["CCONJ", { ConjType: "Unsp" }],
   intj: ["INTJ"],
   particle: ["PART"],
+  // These are dictionary headword types, not grammatical classes; keep the candidate without inferring one.
+  contraction: ["X"],
+  prefix: ["X"],
+  character: ["X"],
 };
 
 const TAG: Record<string, [name: string, value: string]> = {
@@ -83,7 +87,8 @@ const TAG: Record<string, [name: string, value: string]> = {
 const SKIP_TAGS = new Set(["table-tags", "inflection-template", "romanization", "class", "canonical"]);
 
 function morphFrom(pos: string, tags: string[] = []): string {
-  const [upos = "", lexical = {}] = POS[pos] ?? [];
+  if (!Object.hasOwn(POS, pos)) throw new Error(`Unmapped Old Norse Wiktionary part of speech: ${pos}`);
+  const [upos, lexical = {}] = POS[pos]!;
   const feats: Record<string, string[]> = {};
   for (const [name, value] of Object.entries(lexical)) feats[name] = [value];
   for (const t of tags) {

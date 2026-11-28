@@ -79,6 +79,10 @@ own spelling (*að* for the prose's *at*), those readings come before Wiktionary
 and Wiktionary-only readings are ordered by how often the edition uses the word.
 Name readings get case and number when the written form matches the name's table.
 
+A Wiktionary candidate such as the contraction *skaltu* can supply a headword but no grammatical
+class. The reader labels it “unclassified word” rather than guessing a class. The Edda build checks
+every distinct morphology it publishes and stops on an unrecognised word class, feature or value.
+
 Dictionary lookup bridges the edition's spellings to the dictionaries' headwords
 (*loft*/*lopt*, *ǿði*/*œði*) and splits unlisted compounds into listed parts
 (`corpora/edda/build.ts`). The panel renders Zoëga's entries as numbered senses and

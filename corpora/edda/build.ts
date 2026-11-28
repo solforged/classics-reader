@@ -6,6 +6,7 @@ import { WORKS, type WorkDef } from "./catalog";
 import { Concordance, Outputs, ROOT, statsLine } from "../../scripts/core/outputs";
 import { suffixEntry, zoegaFits, zoegaGrammarPattern } from "../../packs/non/dictionaries";
 import { fold } from "../../packs/non/spelling";
+import { describeMorph } from "../../packs/non/morph";
 import type { ArticleSection, DictEntry as PrintedEntry, DictHit } from "../../src/lib/dict";
 import { parseMorph } from "../../src/lib/morph";
 import type { NorseParadigm as Paradigm } from "../../packs/non/paradigm";
@@ -392,7 +393,8 @@ function dictionaryGloss(hit: RawHit, morph: string, seen = new Set<string>()): 
   const unitalicized = /^[a-z]+(?:[ ,/-]+[a-z]+)*[?!]?$/.test(plain)
     && sense.slice(plain.length, italic?.index).includes("(");
   const positions = WIKTIONARY_POS[upos] ?? [];
-  const fallback = hit.w?.find((gloss) => positions.includes(gloss.pos) || !upos)?.glosses[0];
+  // Without a known word class there is no POS filter (e.g. skaltu's Wiktionary contraction gloss).
+  const fallback = hit.w?.find((gloss) => positions.includes(gloss.pos) || !upos || morph === "X")?.glosses[0];
   return (introductory ?? unmarked ?? (unitalicized ? plain : italic?.[1]) ?? fallback ?? "").replace(/[;,.:\s]+$/, "");
 }
 
@@ -561,6 +563,7 @@ for (const paradigm of paradigms.build(wiktionary, (lemma) => dictionaryHit(lemm
 await outputs.writeShards("para", tables);
 
 // Name candidates need the completed tables; infer each written form before deduplicating its reading.
+const labelled = new Set<string>();
 for (const work of works) {
   const readings = new AnalysisTable();
   for (const row of work.rows) for (const unit of sourceUnits(row, "non")) for (const line of unit.lines) for (const piece of line) {
@@ -577,6 +580,12 @@ for (const work of works) {
     });
   }
   work.analyses = readings.list;
+  for (const [lemma, morph] of work.analyses) {
+    if (labelled.has(morph)) continue;
+    if (!morph) throw new Error(`${work.slug}: missing Old Norse word class for ${lemma}`);
+    describeMorph(morph); // Validate the final readings, including cases inferred from a name's table.
+    labelled.add(morph);
+  }
   await outputs.writeWork(work);
   stats.push(statsLine(work.slug, work.rows.length, concordance.addWork(work.slug, work.rows, work.analyses)));
 }
@@ -593,6 +602,7 @@ await concordance.write(
 );
 
 console.log(stats.join("\n"));
+console.log(`labelled morphologies: ${labelled.size}`);
 console.log(`lemmas in corpus: ${usedLemmas.size}, with a dictionary entry: ${withGloss.size}; concordance lemmas: ${concordance.size}`);
 console.log(`separate homographs: ${splitClasses.size} lemmas (${[...splitClasses.keys()].sort().join(", ")})`);
 console.timeEnd("total");
