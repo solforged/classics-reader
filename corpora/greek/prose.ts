@@ -12,7 +12,7 @@ import { formatCite } from "../../src/lib/cite";
 import type { WorkInfo } from "../../src/sites/types";
 import { analysis, cached, countLemma, type CollectionBuild } from "./common";
 import { align, crasis, segments, type AlignedWord } from "./lib/glaux";
-import { parseEnglish, parseGreek, type Block, type Section } from "./lib/prose";
+import { NOTE_MARK, parseEnglish, parseGreek, type Block, type Section } from "./lib/prose";
 import { cut, fixText, textOf, type Part, type Span, type Word } from "./lib/text";
 
 /** A repair to one token: the fields it replaces. */
@@ -30,6 +30,7 @@ export interface ProseAnnotation {
   /**
    * Tokens to repair, by "section word": one patch per token of the printed word (null: the token is fine). A word that
    * GLAUx breaks in pieces (νο + μίζων, at a page break) takes a single patch, and its pieces are read as one token.
+   * No patches: the word is what a lacuna left of one (Schenkl's ἐ̣ … π̣ῃς), and takes no annotation.
    */
   TAG_PATCHES: Readonly<Record<string, readonly (Patch | null)[]>>;
   /** Lemmas no dictionary knows, by GLAUx's lemma: the lemma the dictionaries know. Applied to every token. */
@@ -58,7 +59,8 @@ export interface ProseWork {
   /**
    * The book of the Greek and English files that holds the work (<div subtype="book">, by its n): Herodotus's "1",
    * Plutarch's "Agis". None when the files hold this work alone. A work cited by book, chapter and section (three
-   * citation levels) opens its row ids with the book, and takes GLAUx's tokens of that book alone.
+   * citation levels) opens its row ids with the book, and takes GLAUx's tokens of that book alone; so does a book of a
+   * single chapter cited by section alone (Arrian's preface to Epictetus), whose row ids are its sections.
    */
   book?: string;
 }
@@ -120,10 +122,12 @@ export async function buildProse(collection: ProseCollection): Promise<Collectio
   const works: Work[] = [];
 
   for (const { info, files, book } of collection.works) {
-    const byBook = info.levels.length === 3;
-    if (byBook && book === undefined) throw new Error(`${info.slug}: cited by book, but names none`);
-    /** A section's row id: book (when cited by book), chapter and section. */
-    const rowId = (chapter: string, section: string): string => (byBook ? `${book}.${chapter}.${section}` : `${chapter}.${section}`);
+    const levels = info.levels.length;
+    const byBook = levels !== 2;
+    if (byBook && book === undefined) throw new Error(`${info.slug}: cited by ${levels === 3 ? "book" : "section"}, but names no book`);
+    /** A section's row id: book (when cited by book), chapter and section; or the section alone. */
+    const rowId = (chapter: string, section: string): string =>
+      (levels === 3 ? `${book}.${chapter}.${section}` : levels === 2 ? `${chapter}.${section}` : section);
     const citeOf = (id: string): string => formatCite(info, id);
     const greek = parseGreek(await read(files.greek), book, `${info.abbr} (Greek)`);
     const english = pairEnglish(parseEnglish(await read(files.english), book, `${info.abbr} (English)`), greek,
@@ -184,6 +188,10 @@ export async function buildProse(collection: ProseCollection): Promise<Collectio
       if (!given.length) return [];
       const key = `${words[w]!.at} ${surface}`;
       const patches = TAG_PATCHES[key];
+      if (patches?.length === 0) {
+        used.patches.add(key);
+        return [];
+      }
       // GLAUx marks its own divisions of a word: the later tokens open with a hyphen (οὐ + -δʼ), or the first closes with one (a crasis).
       const divided = given.slice(1).every((token) => token.form.startsWith("-")) || given.some(crasis);
       const broken = given.length > 1 && !divided;
@@ -234,6 +242,8 @@ export async function buildProse(collection: ProseCollection): Promise<Collectio
         if (block.kind === "verse") counts.verse++;
         return b === 0 && section.speaker ? { ...unit, speaker: section.speaker } : unit;
       });
+      // A chapter's title, which GLAUx does not annotate, heads its first row.
+      if (section.heading) source.unshift({ key: `g-${cite}-h`, kind: "head", lines: [[section.heading]] });
       const other = english[s]!;
       const keys = other.notes.map((note, k) => {
         const key = `${collection.noteKey}-${cite}-${k + 1}`;
@@ -243,14 +253,15 @@ export async function buildProse(collection: ProseCollection): Promise<Collectio
       counts.notes += keys.length;
       const translation = other.blocks.map((block, b): TextUnit => {
         const unit: TextUnit = block.kind === "prose"
-          ? { key: `${collection.noteKey}-${cite}-${b}`, kind: "prose", lines: [block.text] }
-          : { key: `${collection.noteKey}-${cite}-${b}`, kind: "stanza", lines: block.lines };
+          ? { key: `${collection.noteKey}-${cite}-${b}`, kind: "prose", lines: [unmark(block.text)] }
+          : { key: `${collection.noteKey}-${cite}-${b}`, kind: "stanza", lines: block.lines.map(unmark) };
         return {
           ...unit,
           ...(b === 0 && section.speaker && other.speaker ? { speaker: other.speaker } : {}),
           ...(b === other.blocks.length - 1 && keys.length ? { notes: keys } : {}),
         };
       });
+      if (other.heading) translation.unshift({ key: `${collection.noteKey}-${cite}-h`, kind: "head", lines: [other.heading] });
       const continues = info.paragraphMarks && !section.paragraph;
       return { id: rowId(section.chapter, section.section), sides: { grc: source, en: translation }, ...(continues ? { continues: true } : {}) };
     });
@@ -334,13 +345,39 @@ function pairEnglish(english: readonly Section<string>[], greek: readonly Sectio
   return paired;
 }
 
-/** Cuts the English of the section before at the words `opening`: what follows them is the English of section `g`. */
+/**
+ * Cuts the English of the section before at the words `opening`: what follows them is the English of section `g`. In
+ * verse, the words open a line (Long's Epictetus quotes verse whose lines are sections of the Greek).
+ * Throws when nothing of the section before would remain.
+ */
 function splitEnglish(before: Section<string> | undefined, g: Section<Span[]>, opening: string, at: string): Section<string> {
-  const b = before?.blocks.findIndex((block) => block.kind === "prose" && block.text.includes(opening)) ?? -1;
+  const b = before?.blocks.findIndex((block) => (block.kind === "prose"
+    ? block.text.includes(opening)
+    : block.lines.some((line) => line.startsWith(opening)))) ?? -1;
   const block = before?.blocks[b];
-  if (!before || block?.kind !== "prose") throw new Error(`${at}: "${opening}" is not in the English of the section before`);
-  const i = block.text.indexOf(opening);
-  const rest: Block<string>[] = [{ kind: "prose", text: block.text.slice(i) }, ...before.blocks.slice(b + 1)];
-  before.blocks.splice(b, Infinity, ...(i > 0 ? [{ kind: "prose" as const, text: block.text.slice(0, i).trimEnd() }] : []));
-  return { chapter: g.chapter, section: g.section, paragraph: false, blocks: rest, notes: [] };
+  if (!before || !block) throw new Error(`${at}: "${opening}" is not in the English of the section before`);
+  let head: Block<string>[];
+  let first: Block<string>;
+  if (block.kind === "prose") {
+    const i = block.text.indexOf(opening);
+    head = i > 0 ? [{ kind: "prose", text: block.text.slice(0, i).trimEnd() }] : [];
+    first = { kind: "prose", text: block.text.slice(i) };
+  } else {
+    const l = block.lines.findIndex((line) => line.startsWith(opening));
+    head = l > 0 ? [{ kind: "verse", lines: block.lines.slice(0, l) }] : [];
+    first = { kind: "verse", lines: block.lines.slice(l) };
+  }
+  const rest: Block<string>[] = [first, ...before.blocks.slice(b + 1)];
+  before.blocks.splice(b, Infinity, ...head);
+  if (!before.blocks.length) throw new Error(`${at}: "${opening}" opens the English of the section before`);
+  // The notes marked in the English moved go with it.
+  const marks = rest.flatMap((r) => (r.kind === "prose" ? [r.text] : r.lines)).join("").split(NOTE_MARK).length - 1;
+  return { chapter: g.chapter, section: g.section, paragraph: false, blocks: rest, notes: before.notes.splice(before.notes.length - marks, marks) };
+}
+
+/** The English without the marks of its notes (lib/prose.ts NOTE_MARK), spaced as it would be without them. */
+function unmark(text: string): string {
+  if (!text.includes(NOTE_MARK)) return text;
+  return text.replace(new RegExp(`([“‘])?\\s*${NOTE_MARK}\\s*([”’,.;:!?])?`, "gu"), (_, open?: string, close?: string) =>
+    (open || close ? `${open ?? ""}${close ?? ""}` : " ")).replace(/\s+/gu, " ").trim();
 }

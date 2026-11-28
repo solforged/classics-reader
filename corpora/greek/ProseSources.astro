@@ -11,8 +11,10 @@ interface Props {
   glauxCommit: string;
   /** How much of the work GLAUx's annotators checked by hand, e.g. "nearly half its sentences"; none when they checked none. */
   manual?: string;
+  /** The English is divided only by chapters and cut at every section (Long's Epictetus): the cuts are not listed. */
+  undividedEnglish?: boolean;
 }
-const { annotation, glauxFiles, glauxCommit, manual } = Astro.props;
+const { annotation, glauxFiles, glauxCommit, manual, undividedEnglish } = Astro.props;
 /** An annotation key, "Hdt. 1.12.3 word" or "Plut. Comp. Thes. Rom. 1.1 word": its citation and its word. */
 const split = (key: string) => {
   const [, where = key, word = ""] = key.match(/^(.*? \d+(?:\.\d+)+)(?: (.*))?$/u) ?? [];
@@ -145,7 +147,7 @@ const CC_BY_SA = "https://creativecommons.org/licenses/by-sa/4.0/";
         {numbers.map(([at, n], i) => <>{i ? ", " : " "}{at} is its {n}</>)}.
       </>
     )}
-    {englishSplits.length > 0 && (
+    {englishSplits.length > 0 && !undividedEnglish && (
       <>
         {" "}Where the English runs a section on into the one before, the row takes the English from the words that open
         it:

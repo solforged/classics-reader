@@ -1,8 +1,9 @@
 // Parses Perseus canonical-greekLit EpiDoc TEI for prose divided into chapters and sections, in books or not: the Greek
-// (perseus-grc2: Godley's Herodotus, Jones's Thucydides, Marchant's Xenophon, Perrin's Plutarch) and an English
-// translation of the same divisions (Godley's Herodotus, Crawley's Thucydides, Brownson's Xenophon, Perrin's
-// Plutarch). A section holds paragraphs (<p>), or a speech (<sp> with its <speaker>, <said>), and verse quoted in it
-// (oracles, inscriptions: <quote> of <l> lines) becomes a block of its own.
+// (perseus-grc2: Godley's Herodotus, Jones's Thucydides, Marchant's Xenophon, Perrin's Plutarch, Schenkl's Epictetus)
+// and an English translation of the same divisions (Godley's Herodotus, Crawley's Thucydides, Brownson's Xenophon,
+// Perrin's Plutarch) or of the chapters alone (Long's Epictetus). A section holds paragraphs (<p>), or a speech (<sp>
+// with its <speaker>, <said>), and verse quoted in it (oracles, inscriptions: <quote> of <l> lines) becomes a block of
+// its own. A chapter's title (<head>, Epictetus's) goes with its first section.
 import { DOMParser, type Element, type Node } from "@xmldom/xmldom";
 import type { Span, SpanKind } from "./text";
 
@@ -19,9 +20,14 @@ export interface Section<T> {
   /** The speaker of a speech (<sp>, <said who>), e.g. "ΑΘ.", "Athenian envoys". */
   speaker?: string;
   blocks: Block<T>[];
-  /** Translator's notes (HTML), in the English only. */
+  /** Translator's notes (HTML), in the English only, each marked in the text by NOTE_MARK where it stood. */
   notes: string[];
+  /** The title of the chapter this section opens, as the edition prints it. */
+  heading?: string;
 }
+
+/** Where a note of the English stood in its text; prose.ts moves notes with their text, then removes the marks. */
+export const NOTE_MARK = "\uE004";
 
 const children = (node: Node): Node[] => Array.from(node.childNodes as unknown as ArrayLike<Node>);
 const isElement = (node: Node): node is Element => node.nodeType === 1;
@@ -75,9 +81,15 @@ class Blocks<T> {
   }
 }
 
+/** An element's text without its notes (Long's on a chapter's title). */
+function withoutNotes(el: Node): string {
+  if (el.nodeType === 3) return el.nodeValue ?? "";
+  return isElement(el) && el.localName === "note" ? "" : children(el).map(withoutNotes).join("");
+}
+
 /**
  * Every section of a work (a book, or an edition without books), in order, read by `read`, which fills a section's
- * blocks from one of its elements.
+ * blocks from one of its elements. A chapter the edition divides no further (a translation's) is one section, "1".
  */
 function sections<T>(work: Element, what: string,
   read: (el: Element, out: Section<T>, where: string) => void): Section<T>[] {
@@ -85,8 +97,19 @@ function sections<T>(work: Element, what: string,
   for (const chapter of divs(work, "chapter")) {
     const c = (chapter.getAttribute("n") ?? "").toLowerCase();
     if (!/^\d+[a-z]?$/u.test(c)) throw new Error(`${what}: chapter "${c}"`);
-    for (const child of children(chapter).filter(isElement)) {
-      if (child.localName === "milestone") continue; // Crawley's paragraph marks between chapters
+    const heads = children(chapter).filter(isElement).filter((child) => child.localName === "head");
+    const heading = heads.length ? collapse(heads.map(withoutNotes).join(" ")) : undefined;
+    const first = out.length;
+    if (!divs(chapter, "section").length && !divs(chapter, "chapter").length) {
+      const whole = chapter.cloneNode(true) as Element;
+      for (const head of children(whole).filter(isElement).filter((child) => child.localName === "head")) whole.removeChild(head);
+      const section: Section<T> = { chapter: c, section: "1", paragraph: false, blocks: [], notes: [] };
+      read(whole, section, `${what} ${c}`);
+      out.push(section);
+    }
+    for (const child of out.length > first ? [] : children(chapter).filter(isElement)) {
+      // Crawley's paragraph marks between chapters, and the chapter's title, read above.
+      if (child.localName === "milestone" || child.localName === "head") continue;
       // A division inside a chapter is a section, whatever its subtype: Perseus calls four of a comparison's chapters.
       if (child.localName !== "div" || !["section", "chapter"].includes(subtype(child))) {
         throw new Error(`${what} ${c}: unexpected ${child.localName}`);
@@ -95,6 +118,7 @@ function sections<T>(work: Element, what: string,
       read(child, section, `${what} ${c}.${section.section}`);
       out.push(section);
     }
+    if (heading && out[first]) out[first]!.heading = heading;
   }
   if (!out.length) throw new Error(`${what}: no sections`);
   return out;
@@ -147,11 +171,18 @@ export function parseGreek(xml: string, book: string | undefined, what: string):
             children(node).forEach((c) => walk(c, kind));
           });
         case "quote":
-        case "cit":
+        case "cit": {
           quoted++;
-          children(node).forEach((c) => walk(c, kind));
+          // Verse quoted with its lines begun by <lb/> (Schenkl's Epictetus): each line runs to the next.
+          const parts = children(node);
+          const breaks = parts.flatMap((c, i) => (isElement(c) && c.localName === "lb" ? [i] : []));
+          if (breaks.length) {
+            parts.slice(0, breaks[0]).forEach((c) => walk(c, kind));
+            breaks.forEach((at, b) => blocks.line(() => parts.slice(at + 1, breaks[b + 1]).forEach((c) => walk(c, kind))));
+          } else parts.forEach((c) => walk(c, kind));
           quoted--;
           return;
+        }
         case "q":
         case "choice":
         case "corr":
@@ -175,6 +206,7 @@ export function parseGreek(xml: string, book: string | undefined, what: string):
           if (opening && node.getAttribute("unit") === "para") section.paragraph = true;
           return;
         case "pb":
+        case "label": // the numbers of sections printed as one, "(25, 26)" (Schenkl's Epictetus 2.13.25)
           return;
         default:
           throw new Error(`${where}: unexpected element ${node.localName}`);
@@ -313,7 +345,11 @@ export function parseEnglish(xml: string, book: string | undefined, what: string
         case "foreign":
           return node.getAttribute("xml:lang") === "grc" ? `<span lang="grc">${inner()}</span>` : `<i>${inner()}</i>`;
         case "reg":
+        case "pb":
+        case "sic":
           return "";
+        case "p": // a note of several paragraphs (Long's)
+          return `<p>${inner()}</p>`;
         case "q": {
           const { open, close, continued } = marks(node);
           return `${continued ? "" : open}${inner()}${close}`;
@@ -326,6 +362,10 @@ export function parseEnglish(xml: string, book: string | undefined, what: string
         case "bibl":
         case "quote":
         case "l":
+        case "lg":
+        case "cit":
+        case "choice":
+        case "corr":
         case "gloss":
         case "hi":
           return inner();
@@ -366,13 +406,17 @@ export function parseEnglish(xml: string, book: string | undefined, what: string
           return;
         case "note":
           section.notes.push(marked(collapse(children(node).map(html).join(""))));
-          return blocks.add(" ", true);
+          return blocks.add(` ${NOTE_MARK} `, true);
         case "l":
           return blocks.line(() => {
             if (label) blocks.add(`${label}: `, false);
             label = undefined;
             children(node).forEach(walk);
           });
+        case "lg":
+          return children(node).forEach(walk);
+        case "label": // a speaker's name at the head of a quoted line (Long's Epictetus)
+          return blocks.add(`${collapse(node.textContent ?? "")} `, false);
         case "reg":
         case "bibl":
         case "pb":
