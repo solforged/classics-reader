@@ -18,6 +18,11 @@ export const SECTIONS = [
     subtitle: "The Hebrew Bible and the New Testament in their original languages and their early translations",
   },
   {
+    id: "history",
+    title: "History",
+    subtitle: "Historical writing in its original languages",
+  },
+  {
     id: "left",
     title: "Marx & the Radical Left",
     subtitle: "Marxism, empiriomonism, proletarian culture, and revolutionary avant-garde",
@@ -67,6 +72,7 @@ export const READERS = {
   gothic: { pack: "got", section: "bible" },
   vulgate: { pack: "lat", section: "bible" },
   slavonic: { pack: "chu", section: "bible" },
+  "french-history": { pack: "fra", section: "history" },
   bogdanov: { pack: "rus", section: "left" },
   mikhailovsky: { pack: "rus", section: "left" },
   gcr: { pack: "deu", section: "conservative-revolution" },

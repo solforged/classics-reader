@@ -21,6 +21,8 @@ To build another [reader](src/sites/registry.ts), set `READER` first (e.g. `expo
 
 Use `mise tasks --no-global` to list project tasks, including `check` (type-check) and `test`. The existing `bun run` commands still work.
 
+For the **French History Reader**, use `READER=french-history`. The [Michelet translation guide](corpora/french-history/README.md) links the pilot passages, identifies the edition and explains how to review or extend the draft.
+
 Edition credits and licences are on each static reader’s **Sources & licences** page.
 
 ## Deploy
