@@ -144,6 +144,12 @@ export const GRAMMAR_TERMS: readonly GrammarTerm[] = [
     definition: "An uninflected function word signalling clause structure, emphasis, mood, negation, questions, or discourse nuance.",
   },
   {
+    id: "separable-verb-particle",
+    term: "separable verb particle",
+    category: "Word classes",
+    definition: "A particle belonging to a verb but standing apart from it in the clause, as Middle High German ûf in er stuont ûf “he stood up”.",
+  },
+  {
     id: "interjection",
     term: "interjection",
     category: "Word classes",
@@ -335,6 +341,12 @@ export const GRAMMAR_TERMS: readonly GrammarTerm[] = [
     term: "perfect",
     category: "Tense & aspect",
     definition: "In Greek, a completed action with a continuing resulting state; in Latin, either simple past (“did”) or present perfect (“has done”); in Hebrew and Arabic, the suffix conjugation (qatal / māḍī) for completed action.",
+  },
+  {
+    id: "resultative",
+    term: "resultative",
+    category: "Tense & aspect",
+    definition: "In Old Church Slavonic, the participle in -лъ (рєклъ “having said”), which forms the perfect, pluperfect and conditional with бꙑти “be”.",
   },
   {
     id: "pluperfect",
@@ -588,14 +600,33 @@ export const GRAMMAR_TERMS: readonly GrammarTerm[] = [
     term: "strong",
     category: "Verb forms & inflection classes",
     aliases: ["strong verb"],
-    definition: "In Germanic languages (Old Norse and Old English): for verbs, forming the past tense by stem vowel change (ablaut); for adjectives, the indefinite declension used without a definite determiner.",
+    definition: "In Germanic languages (Old Norse, Old English, Gothic and Middle High German): for verbs, forming the past tense by stem vowel change (ablaut); for adjectives, the indefinite declension used without a definite determiner.",
   },
   {
     id: "weak",
     term: "weak",
     category: "Verb forms & inflection classes",
     aliases: ["weak verb"],
-    definition: "In Germanic languages (Old Norse and Old English): for verbs, forming the past tense with a dental suffix (-ð-/-d-/-t-); for adjectives, the definite declension used with an article, demonstrative, or possessive.",
+    definition: "In Germanic languages (Old Norse, Old English, Gothic and Middle High German): for verbs, forming the past tense with a dental suffix (-ð-/-d-/-t-); for adjectives, the definite declension used with an article, demonstrative, or possessive.",
+  },
+  {
+    id: "short-form",
+    term: "short",
+    category: "Verb forms & inflection classes",
+    definition: "In Old Church Slavonic, the short (nominal) form of an adjective or participle (добръ “good”), declined like a noun and indefinite in meaning.",
+  },
+  {
+    id: "long-form",
+    term: "long",
+    category: "Verb forms & inflection classes",
+    definition: "In Old Church Slavonic, the long (compound) form of an adjective or participle (добрꙑи “the good”): the short form with the pronoun и joined to it, definite in meaning.",
+  },
+  {
+    id: "modal-verb",
+    term: "modal verb",
+    category: "Verb forms & inflection classes",
+    aliases: ["modal"],
+    definition: "A verb taking an infinitive to express ability, permission, obligation or wish, such as Middle High German mügen “can”, suln “shall”, müezen “must” and wellen “will”.",
   },
   {
     id: "reduplicating-verb",
