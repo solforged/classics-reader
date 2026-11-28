@@ -72,6 +72,8 @@ export interface ProseCollection {
   translator: string;
   /** Key prefix of the translator's notes, e.g. "go". */
   noteKey: string;
+  /** Reads the English file of a work's book; by default Perseus's TEI (lib/prose.ts parseEnglish). */
+  parseEnglish?: (text: string, book: string | undefined, what: string) => Section<string>[];
   /** The works, in the order the collection's site lists them. */
   works: readonly ProseWork[];
   annotation: ProseAnnotation;
@@ -130,7 +132,7 @@ export async function buildProse(collection: ProseCollection): Promise<Collectio
       (levels === 3 ? `${book}.${chapter}.${section}` : levels === 2 ? `${chapter}.${section}` : section);
     const citeOf = (id: string): string => formatCite(info, id);
     const greek = parseGreek(await read(files.greek), book, `${info.abbr} (Greek)`);
-    const english = pairEnglish(parseEnglish(await read(files.english), book, `${info.abbr} (English)`), greek,
+    const english = pairEnglish((collection.parseEnglish ?? parseEnglish)(await read(files.english), book, `${info.abbr} (English)`), greek,
       (s) => citeOf(rowId(s.chapter, s.section)), annotation, used);
     const tokens = (await tokensOf(files.glaux)).filter((token) => {
       if (byBook && !token.line.startsWith(`${book}.`)) return false;

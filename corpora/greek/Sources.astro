@@ -11,6 +11,8 @@ import Hesiod from "./hesiod/Sources.astro";
 import { NO_ENTRY as HESIOD_NO_ENTRY } from "./hesiod/annotation";
 import Homer from "./homer/Sources.astro";
 import { NO_ENTRY as HOMER_NO_ENTRY } from "./homer/annotation";
+import Marcus from "./marcus/Sources.astro";
+import { ANNOTATION as MARCUS } from "./marcus/annotation";
 import Pindar from "./pindar/Sources.astro";
 import { NO_ENTRY as PINDAR_NO_ENTRY } from "./pindar/annotation";
 import Plutarch from "./plutarch/Sources.astro";
@@ -23,7 +25,8 @@ import { AUTENRIETH_URL, LEXICA_COMMIT, REFWK_COMMIT } from "./sources";
 
 const noEntry = Object.entries({
   ...HOMER_NO_ENTRY, ...HESIOD_NO_ENTRY, ...PINDAR_NO_ENTRY, ...HERODOTUS.NO_ENTRY, ...THUCYDIDES.NO_ENTRY,
-  ...XENOPHON.NO_ENTRY, ...PLUTARCH.NO_ENTRY, ...EPICTETUS.NO_ENTRY, ...ANNA.NO_ENTRY,
+  ...XENOPHON.NO_ENTRY, ...PLUTARCH.NO_ENTRY, ...EPICTETUS.NO_ENTRY, ...MARCUS.NO_ENTRY,
+  ...ANNA.NO_ENTRY,
 });
 ---
 <h2>Homer</h2>
@@ -49,6 +52,9 @@ const noEntry = Object.entries({
 
 <h2>Epictetus</h2>
 <Epictetus />
+
+<h2>Marcus Aurelius</h2>
+<Marcus />
 
 <h2>Anna Komnene</h2>
 <Anna />
