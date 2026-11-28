@@ -43,18 +43,13 @@ const searched = new Intl.ListFormat("en", { type: "conjunction" }).format(site.
 
 <script>
   import { lang } from "../lang";
+  import { applySegments, flatSearchKey, renderHighlightedSnippet } from "../lib/search-highlight";
   import { activeScript, applyScript } from "../scripts/script";
 
   /** [slug, row id, text per side] (scripts/core/outputs.ts). A source text may carry segments [start, end, words]:
    *  the separate words of a written form joined by sandhi, compounding or an enclitic. */
   type SearchText = string | [string, [number, number, string][]];
   type Row = [slug: string, id: string, texts: SearchText[]];
-  /** A search key; key character i came from text characters start[i]..end[i]. */
-  interface Keyed {
-    key: string;
-    start: number[];
-    end: number[];
-  }
   /** One side of a row: its text, optional segments, and flat folded search keys (character maps build lazily on hits). */
   interface IndexedSide {
     text: string;
@@ -82,57 +77,7 @@ const searched = new Intl.ListFormat("en", { type: "conjunction" }).format(site.
   let side = "all";
   let coll = "all";
 
-  /** Fast flat search key (zero parallel offset arrays) for scanning all rows on load. */
-  function flatKey(text: string): string {
-    const folded = text.replace(/\S+/gu, (tok) => lang.searchKey(tok)).replace(/\s/gu, " ");
-    return lang.searchContext ? lang.searchContext(folded) : folded;
-  }
-
-  function applySegments(s: string, segments: readonly [number, number, string][]): string {
-    let out = "";
-    let pos = 0;
-    for (const [a, b, words] of segments) {
-      out += s.slice(pos, a) + words;
-      pos = b;
-    }
-    return out + s.slice(pos);
-  }
-
-  /** Keys characters [char, text start, text end] one at a time, then applies the pack's context rules. */
-  function keyed(chars: Iterable<readonly [string, number, number]>): Keyed {
-    let key = "";
-    const start: number[] = [];
-    const end: number[] = [];
-    for (const [c, a, b] of chars) {
-      const k = /\s/.test(c) ? " " : lang.searchKey(c);
-      for (let j = 0; j < k.length; j++) {
-        start.push(a);
-        end.push(b);
-      }
-      key += k;
-    }
-    return { key: lang.searchContext ? lang.searchContext(key) : key, start, end };
-  }
-
-  function* textChars(s: string, from = 0, to = s.length): Generator<[string, number, number]> {
-    let i = from;
-    for (const ch of s.slice(from, to)) {
-      const next = i + ch.length;
-      yield [ch, i, next];
-      i = next;
-    }
-  }
-
-  /** The text with each segment's written form replaced by its words; every word character maps to the form. */
-  function* segmentedChars(s: string, segments: readonly [number, number, string][]): Generator<[string, number, number]> {
-    let pos = 0;
-    for (const [a, b, words] of segments) {
-      yield* textChars(s, pos, a);
-      for (const c of words) yield [c, a, b];
-      pos = b;
-    }
-    yield* textChars(s, pos);
-  }
+  const flatKey = (text: string): string => flatSearchKey(text, lang.searchKey, lang.searchContext);
 
   let index: Promise<Indexed[]> | undefined;
   const load = () =>
@@ -168,43 +113,17 @@ const searched = new Intl.ListFormat("en", { type: "conjunction" }).format(site.
    *  marks to whole words, so text shown in another script (src/scripts/script.ts) is converted word by word. */
   function snippet(entry: IndexedSide, ts: string[], whole = false): string | undefined {
     if (!sideMatches(entry, ts)) return undefined;
-    const { text, segments } = entry;
-    const keys = [keyed(textChars(text)), ...(segments ? [keyed(segmentedChars(text, segments))] : [])];
-    const spans: [number, number][] = [];
-    for (const t of ts) {
-      let found = false;
-      for (const k of keys) {
-        let from = 0;
-        for (let at = k.key.indexOf(t, from); at >= 0; at = k.key.indexOf(t, from)) {
-          let [a, b] = [k.start[at]!, k.end[at + t.length - 1]!];
-          if (whole) {
-            while (a > 0 && !/\s/.test(text[a - 1]!)) a--;
-            while (b < text.length && !/\s/.test(text[b]!)) b++;
-          }
-          spans.push([a, b]);
-          found = true;
-          from = at + t.length;
-        }
-      }
-      if (!found) return undefined;
-    }
-    // The longest span first among those starting together, so a word match does not cut a segment's mark short.
-    spans.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
-    const first = spans[0]![0];
     // A row that opens with a unit without lines (a chapter heading's number) starts with the separator " / ".
-    const lead = text.startsWith(" / ") ? 3 : 0;
-    const start = Math.max(lead, text.lastIndexOf(" ", Math.max(0, first - 90)));
-    let end = Math.min(text.length, first + 260);
-    if (whole) while (end < text.length && !/\s/.test(text[end]!)) end++;
-    let out = start > lead ? "… " : "";
-    let pos = start;
-    for (const [a, b] of spans) {
-      if (a < pos || a >= end) continue;
-      out += esc(text.slice(pos, a)) + `<mark>${esc(text.slice(a, b))}</mark>`;
-      pos = b;
-    }
-    out += esc(text.slice(pos, end)) + (end < text.length ? " …" : "");
-    return out;
+    return renderHighlightedSnippet(entry.text, ts, {
+      foldFn: lang.searchKey,
+      contextFn: lang.searchContext,
+      segments: entry.segments,
+      wholeWords: whole,
+      requireAllTerms: true,
+      leadContext: 90,
+      tailContext: 260,
+      leadOffset: entry.text.startsWith(" / ") ? 3 : 0,
+    });
   }
 
   let timer: ReturnType<typeof setTimeout> | undefined;

@@ -4,6 +4,7 @@ import type { LanguagePack } from "../../src/lang/types";
 import { parseMorph } from "../../src/lib/morph";
 import { decodeIdList, SIDE_SEP, UNIT_SEP } from "../../src/lib/pack-codec";
 import type { Paradigm } from "../../src/lib/paradigm";
+import { foldTranslation, renderHighlightedSnippet } from "../../src/lib/search-highlight";
 
 /** Learner familiarity state stored in `user.db` `vocab.status`. */
 export const VOCAB_NEW = 0;
@@ -242,10 +243,6 @@ const CJK_RUN = /\p{Script=Han}/gu;
 const EDGE_PUNCT = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu;
 const PLAIN_TOKEN = /^[\p{L}\p{N}]+$/u;
 
-/** Plain accent-insensitive lowercase folding for unfolded translation text (`rows_fts.tr`). */
-const foldTranslation = (text: string): string =>
-  text.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
-
 export interface ParsedSearchQuery {
   /** Folded source-side terms for highlighting `srcText` (folded via `searchKey`). */
   terms: string[];
@@ -314,32 +311,6 @@ export function buildFtsQuery(
   return { terms, trTerms, ftsQuery: clauses.join(" ") };
 }
 
-const escHtml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-
-interface KeyedText {
-  key: string;
-  start: number[];
-  end: number[];
-}
-
-function keyCharacters(text: string, foldFn: (ch: string) => string, contextFn?: (k: string) => string): KeyedText {
-  let key = "";
-  const start: number[] = [];
-  const end: number[] = [];
-  let i = 0;
-  for (const ch of text) {
-    const next = i + ch.length;
-    const k = /\s/.test(ch) ? " " : foldFn(ch);
-    for (let j = 0; j < k.length; j++) {
-      start.push(i);
-      end.push(next);
-    }
-    key += k;
-    i = next;
-  }
-  return { key: contextFn ? contextFn(key) : key, start, end };
-}
-
 /**
  * Produces an HTML snippet with `<mark>` around matched terms, trimmed to ~240 chars around the first hit.
  * Falls back to a plain leading excerpt if FTS matched a segmented/unsandhied form not literally present in `text`.
@@ -349,42 +320,16 @@ export function highlightSnippet(
   terms: readonly string[],
   pack?: Pick<LanguagePack, "searchKey" | "searchContext">,
   maxChars = 240,
+  wholeWords = false,
 ): string {
   const clean = text.replaceAll(SIDE_SEP, " ").replaceAll(UNIT_SEP, " ").replace(/\n+/g, " ").replace(/\s+/g, " ").trim();
   if (!clean) return "";
-  const foldFn = pack ? pack.searchKey : foldTranslation;
-  const keyed = keyCharacters(clean, foldFn, pack?.searchContext);
-  const spans: [number, number][] = [];
-
-  for (const term of terms) {
-    if (!term) continue;
-    let from = 0;
-    for (let at = keyed.key.indexOf(term, from); at >= 0; at = keyed.key.indexOf(term, from)) {
-      const a = keyed.start[at];
-      const b = keyed.end[at + term.length - 1];
-      if (a !== undefined && b !== undefined) spans.push([a, b]);
-      from = at + term.length;
-    }
-  }
-
-  if (!spans.length) {
-    return clean.length > maxChars ? `${escHtml(clean.slice(0, maxChars).trimEnd())} …` : escHtml(clean);
-  }
-  spans.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
-  const first = spans[0]![0];
-  const rawStart = Math.max(0, first - 70);
-  const start = rawStart > 0 ? Math.max(0, clean.lastIndexOf(" ", rawStart) + 1) : 0;
-  const end = Math.min(clean.length, start + maxChars);
-
-  let out = start > 0 ? "… " : "";
-  let pos = start;
-  for (const [a, b] of spans) {
-    if (a < pos || a >= end) continue;
-    out += escHtml(clean.slice(pos, a)) + `<mark>${escHtml(clean.slice(a, Math.min(b, end)))}</mark>`;
-    pos = Math.min(b, end);
-  }
-  out += escHtml(clean.slice(pos, end)) + (end < clean.length ? " …" : "");
-  return out;
+  return renderHighlightedSnippet(clean, terms, {
+    foldFn: pack ? pack.searchKey : foldTranslation,
+    contextFn: pack?.searchContext,
+    maxChars,
+    wholeWords,
+  }) ?? "";
 }
 
 // ---------------------------------------------------------------------------------------------------------------

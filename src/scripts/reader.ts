@@ -3,7 +3,7 @@ import { lang, shardOf } from "../lang";
 import { formatCite, resolveCite, type CitationIndex, type CiteWork } from "../lib/cite";
 import type { DictHit } from "../lib/dict";
 import { dictionaryHtml } from "../lib/entry";
-import { expandMorph, formatMorph, parseMorph } from "../lib/morph";
+import { renderReadingsHtml } from "../lib/morph";
 import { selectParadigm, type Paradigm } from "../lib/paradigm";
 import { applyScript, sourceText } from "./script";
 
@@ -306,48 +306,8 @@ function paradigms(lemma: string): Promise<Paradigm[]> {
   return p.then((data) => Object.hasOwn(data, key) ? data[key]! : []);
 }
 
-function readingsHtml(readings: ClientAnalysis[]): string {
-  const seen = new Set<string>();
-  // An ambiguous reading ("Case=Acc,Nom") lists as one reading per value, so it merges with readings it overlaps.
-  const unique = readings.flatMap((reading) => expandMorph(reading[1])).map((morph) => {
-    const parsed = parseMorph(morph);
-    return {
-      morph: lang.describeMorph(morph),
-      upos: parsed.upos,
-      features: new Map(Object.entries(parsed.feats).map(([name, values]) => [name, values.join(",")])),
-    };
-  }).filter(({ morph }) => {
-    const key = `${morph.pos}:${morph.form}`;
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
-  const groups: (typeof unique)[] = [];
-  for (const reading of unique) {
-    const group = groups.find((group) => {
-      if (group[0]!.morph.pos !== reading.morph.pos) return false;
-      const features = [...group.map((item) => item.features), reading.features];
-      const keys = new Set(features.flatMap((f) => [...f.keys()]));
-      return [...keys].filter((key) => new Set(features.map((f) => f.get(key))).size > 1).length === 1;
-    });
-    if (group) group.push(reading);
-    else groups.push([reading]);
-  }
-  const severalClasses = new Set(unique.map((reading) => reading.morph.pos)).size > 1;
-  const forms = groups.map((group) => {
-    const keys = new Set(group.flatMap((reading) => [...reading.features.keys()]));
-    const feats = Object.fromEntries([...keys].map((key) => [
-      key, [...new Set(group.flatMap((reading) => reading.features.get(key)?.split(",") ?? []))],
-    ]));
-    const form = lang.describeMorph(formatMorph({ upos: group[0]!.upos, feats })).form;
-    return `${severalClasses ? `${group[0]!.morph.pos}: ` : ""}${form}`;
-  }).filter(Boolean);
-  const first = forms[0] ? `<p class="form">${esc(forms[0])}</p>` : "";
-  if (forms.length < 2) return first;
-  const others = groups.slice(1).reduce((count, group) => count + group.length, 0);
-  return `${first}<details class="other-readings"><summary>other readings (${others})</summary>` +
-    `${forms.slice(1).map((form) => `<p class="form">${esc(form)}</p>`).join("")}</details>`;
-}
+const readingsHtml = (readings: ClientAnalysis[]): string =>
+  renderReadingsHtml(readings.map((reading) => reading[1]), (morph) => lang.describeMorph(morph));
 
 /** Shows a word's analyses; `fromHistory` is set when the back button returns to it, so it is not remembered again. */
 async function showWord(el: HTMLElement, fromHistory = false) {

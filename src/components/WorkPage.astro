@@ -5,6 +5,7 @@ import Base, { type Crumb } from "../layouts/Base.astro";
 import WordPanel from "./WordPanel.astro";
 import { lang } from "../lang";
 import { formatCite } from "../lib/cite";
+import { buildWorkOutline } from "../lib/outline";
 import {
   base, COLLECTION_PAGES, COLLECTIONS, collectionById, lemmaPage, loadWork, site, WORKS, worksIn,
 } from "../lib/site";
@@ -123,39 +124,28 @@ const analyses = work.analyses.map(([lemma, morph, s, word]) => {
 // The outline: a listed level's divisions (a prose work's chapters, with their headings), or the paragraphs of
 // numbered verse (an epic's, by first line and opening words). Stanzaic poems have none; go-to reaches a stanza.
 const plain = (line: Piece[]) => line.map((p) => (typeof p === "string" ? p : p[0])).join("");
-const opening = (line: string) => line.split(/\s+/).slice(0, 3).join(" ").replace(/[\s,.;:!?"“”‘’—–،؛؟-]+$/u, "");
-// A division without a heading (the listed level's opening) is listed by its first words, or its first twelve characters, marks
-// left out, in a script without word spaces (Chinese).
-const openingOf = (line: string) => (/\s/u.test(line.trim())
-  ? opening(line)
-  : [...line.replace(/[\p{P}\s]/gu, "")].slice(0, 12).join(""));
 const sourceSide = sides.find((side) => side.role === "source")?.id;
-const citation = new RegExp(`^${levels.map(() => "\\d+[a-z]?").join("\\.")}$`);
-const outline: { id: string; num: string; text: string }[] = [];
-if (listed) {
-  const seen = new Set<string>();
-  for (const r of work.rows) {
-    const parts = r.id.split(".");
-    const division = parts.slice(0, listedDepth + 1).join(".");
-    if (!citation.test(r.id) || seen.has(division)) continue;
-    seen.add(division);
-    const head = sourceSide ? sourceUnits(r, sourceSide).find((u) => u.kind === "head") : undefined;
-    let text = head ? head.lines.map(plain).join(" ") : "";
-    if (!text && sourceSide && levels[listedDepth]?.opening) {
-      const first = sourceUnits(r, sourceSide).find((u) => u.kind !== "head" && u.lines.length);
-      if (first) text = openingOf(plain(first.lines[0]!));
-    }
-    // The tagged rubric keeps its printed numeral in the reading view. Navigation already shows it as .onum.
-    const leadingNumber = /^(\d+[a-z]?)[.)]?\s+/u.exec(text);
-    if (leadingNumber?.[1] === parts[listedDepth]) text = text.slice(leadingNumber[0].length);
-    outline.push({ id: r.id, num: parts[listedDepth]!, text });
-  }
-} else if (sourceSide) {
-  for (const r of work.rows) {
-    const unit = sourceUnits(r, sourceSide).find((u) => u.firstLine !== undefined);
-    if (unit) outline.push({ id: r.id, num: String(unit.firstLine), text: opening(plain(unit.lines[0] ?? [])) });
-  }
-}
+const outline = buildWorkOutline(
+  levels,
+  work.rows.map((r, ord) => {
+    const units = sourceSide ? sourceUnits(r, sourceSide) : [];
+    const head = units.find((u) => u.kind === "head");
+    const firstBody = units.find((u) => u.kind !== "head" && u.lines.length);
+    const verse = units.find((u) => u.firstLine !== undefined);
+    return {
+      id: r.id,
+      ord,
+      headText: head ? head.lines.map(plain).join(" ") : undefined,
+      firstBodyLine: verse
+        ? plain(verse.lines[0] ?? [])
+        : firstBody
+          ? plain(firstBody.lines[0]!)
+          : undefined,
+      firstLine: verse?.firstLine,
+      lineCount: verse?.lines.length,
+    };
+  }),
+);
 const ids = new Set(work.rows.map((r) => r.id));
 ---
 
