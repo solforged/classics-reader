@@ -60,10 +60,11 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 // words (no .w), so a click on it opens nothing and the go-to box does not read it as a label.
 const cue = (u: SourceUnit | TextUnit): string => (u.speaker ? `<span class="speaker">${esc(u.speaker)}</span> ` : "");
 
-// The break between the two hemistichs of a line of Arabic verse (SourceUnit.hemistichs) is " ... " in the pieces. It is
-// drawn as a gap: a space with wide word spacing, so a wrapped line does not start with a blank and a copy keeps a space.
+// The break between the two hemistichs of a line of Arabic or Persian verse (SourceUnit.hemistichs) is " ... " in the
+// pieces. It is drawn as a gap: a space with wide word spacing, so a wrapped line does not start with a blank and a copy
+// keeps a space. Each hemistich is a .hemi box, so a line too long for the column wraps between them, not inside one.
 const HEMISTICH_BREAK = /\s*\.\.\.\s*/g;
-const HEMISTICH_GAP = '<span class="hem"> </span>';
+const HEMISTICH_GAP = '</span><span class="hem"> </span><span class="hemi">';
 
 function pieceHtml(line: Piece[], text: (s: string) => string): string {
   return line
@@ -83,19 +84,17 @@ function sourceUnit(u: SourceUnit): string {
   }
   if (u.kind === "prose") return `<p class="prose">${cue(u)}${u.lines.map(pieces).join(" ")}</p>`;
   const label = u.label ? `<span class="slabel">${esc(u.label)}</span>` : "";
+  // Verse of two hemistichs (Arabic, Persian): lines are not alternately indented, and the halves of a line stand apart.
+  const line = (l: Piece[]): string => u.hemistichs ? `<span class="hemi">${pieceHtml(l, (s) => esc(s).replace(HEMISTICH_BREAK, HEMISTICH_GAP))}</span>` : pieces(l);
   // Numbered stichic verse (an epic): every line carries its number for the go-to box, and every fifth shows it.
   const first = u.firstLine;
   if (first !== undefined) {
     return `<div class="stanza stichic">${label}${u.lines.map((l, i) => {
       const n = first + i;
-      return `<div class="l" data-n="${n}">${n % 5 ? "" : `<span class="lnum" aria-hidden="true">${n}</span>`}${pieces(l)}</div>`;
+      return `<div class="l" data-n="${n}">${n % 5 ? "" : `<span class="lnum" aria-hidden="true">${n}</span>`}${line(l)}</div>`;
     }).join("")}</div>`;
   }
-  // Verse of two hemistichs (Arabic): lines are not alternately indented, and the halves of a line stand apart.
-  if (u.hemistichs) {
-    return `<div class="stanza stichic">${label}${u.lines.map((l) => `<div class="l">${
-      pieceHtml(l, (s) => esc(s).replace(HEMISTICH_BREAK, HEMISTICH_GAP))}</div>`).join("")}</div>`;
-  }
+  if (u.hemistichs) return `<div class="stanza stichic">${label}${u.lines.map((l) => `<div class="l">${line(l)}</div>`).join("")}</div>`;
   return `<div class="stanza">${label}${u.lines.map((l) => `<div class="l">${pieces(l)}</div>`).join("")}</div>`;
 }
 
@@ -661,9 +660,12 @@ const ids = new Set(work.rows.map((r) => r.id));
     display: inline-block;
     width: 1.6em;
   }
-  /* The gap between the two hemistichs of a line of Arabic verse (SourceUnit.hemistichs). */
+  /* The gap between the two hemistichs of a line of Arabic or Persian verse (SourceUnit.hemistichs), and the halves. */
   .hem {
     word-spacing: 2.2em;
+  }
+  .hemi {
+    display: inline-block;
   }
   .w {
     cursor: pointer;
