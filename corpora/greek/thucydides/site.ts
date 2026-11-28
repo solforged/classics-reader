@@ -43,6 +43,7 @@ export const thucydides: Collection = {
     collection: "thucydides",
     group: "The Peloponnesian War",
     levels: [{ name: "Book" }, { name: "Chapter", list: true, opening: true }, { name: "Section" }],
+    paragraphMarks: true,
     sources: {
       grc: "H. S. Jones, Oxford Classical Texts (1910, reprinted 1942); annotation: GLAUx 2.1, partly by hand (CC BY-SA 4.0)",
       en: "Richard Crawley (1874)",

@@ -178,7 +178,6 @@ export interface PackedSiteMeta {
   collections: readonly CollectionInfo[];
   groups: readonly string[];
   sourceNotes: Readonly<Record<string, string>>;
-  paragraphMarks?: true;
   notes?: ReaderSite["notes"];
 }
 

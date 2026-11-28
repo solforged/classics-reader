@@ -3,7 +3,7 @@
 // Nine works (the author's preface, the Introduction, the Book One preface and the six prefatory discussions), one row
 // per row of lib/openiti.ts: a paragraph of the edition (a long one cut at sentence ends into rows of at most about 250
 // words), a verse passage (a stanza, one line per verse line) or a heading. A row cut from the paragraph before it is
-// marked `continues`, which the page shows by opening only the other rows with ¶ (site.paragraphMarks). The Arabic is
+// marked `continues`, which the page shows by opening only the other rows with ¶ (WorkInfo.paragraphMarks). The Arabic is
 // derived from the pinned OpenITI download (lib/openiti.ts) and must equal, character for character, the text the
 // CoNLL-U tags (paragraph by paragraph, verse line by verse line); the CoNLL-U, units.json and the Wiktionary extract
 // are vendored and pinned by hash, so a reviewed replacement is a copy into data/ and an update of the pins.

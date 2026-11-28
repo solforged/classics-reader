@@ -571,7 +571,6 @@ export async function buildCorpusPack(input: CorpusPackInput): Promise<CorpusPac
       collections: site.collections,
       groups: site.groups,
       sourceNotes: site.sourceNotes,
-      ...(site.paragraphMarks ? { paragraphMarks: true } : {}),
       ...(site.notes ? { notes: site.notes } : {}),
     };
 

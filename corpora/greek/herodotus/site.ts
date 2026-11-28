@@ -46,6 +46,7 @@ export const herodotus: Collection = {
     collection: "herodotus",
     group: "Histories",
     levels: [{ name: "Book" }, { name: "Chapter", list: true, opening: true }, { name: "Section" }],
+    paragraphMarks: true,
     sources: {
       grc: "A. D. Godley, Loeb Classical Library (1920–1925); annotation: GLAUx 2.1, partly by hand (CC BY-SA 4.0)",
       en: "A. D. Godley, Loeb Classical Library (1920–1925)",

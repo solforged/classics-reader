@@ -72,7 +72,7 @@ export interface Row {
   sides: Record<string, SideUnits>;
   /**
    * A row cut from a longer paragraph of the edition, which carries on the paragraph of the row before it
-   * (ReaderSite.paragraphMarks). Absent on a row that begins a paragraph.
+   * (WorkInfo.paragraphMarks). Absent on a row that begins a paragraph.
    */
   continues?: true;
 }

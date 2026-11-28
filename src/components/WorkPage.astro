@@ -235,7 +235,7 @@ const ids = new Set(work.rows.map((r) => r.id));
       data-abbr={def.abbr} data-title={def.title} dir={lang.dir}>
       {
         work.rows.map((r) => (
-          <section class={site.paragraphMarks && !r.continues ? "row para" : "row"} id={r.id}>
+          <section class={def.paragraphMarks && !r.continues ? "row para" : "row"} id={r.id}>
             <a class="cite no-print" href={`#${r.id}`} title="Link to this passage">
               {r.id}
             </a>
@@ -596,7 +596,7 @@ const ids = new Set(work.rows.map((r) => r.id));
     text-align: justify;
     hyphens: auto;
   }
-  /* ReaderSite.paragraphMarks: a prose row that begins a paragraph of the edition opens with ¶ in each column; a row cut
+  /* WorkInfo.paragraphMarks: a prose row that begins a paragraph of the edition opens with ¶ in each column; a row cut
      from the paragraph before it (Row.continues) carries on without one. */
   .row.para .prose::before {
     content: "¶\00a0";

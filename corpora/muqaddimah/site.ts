@@ -177,9 +177,9 @@ export const site: ReaderSite = {
     // Row numbers within the work, listed in the outline: a heading by its text, a paragraph by its opening words.
     levels: [{ name: "Paragraph", list: true, opening: true }],
     sources: { ar: ARABIC_EDITION, en: ENGLISH_EDITION },
+    paragraphMarks: true as const,
   })),
   sourceNotes: {},
-  paragraphMarks: true,
   notes: {
     credit: "Written for this reader’s new English translation, which is not a published one.",
     introLabel: "About this work",
