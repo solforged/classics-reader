@@ -13,6 +13,11 @@ describe("Russian morphology describer", () => {
       form: "masculine genitive plural",
       props: ["animate"],
     });
+    expect(describeMorph("PROPN Animacy=Anim|Case=Dat|Gender=Masc|NameType=Prs|Number=Sing")).toEqual({
+      pos: "proper noun",
+      form: "masculine dative singular",
+      props: ["animate", "personal name"],
+    });
   });
 
   test("labels past finite verbs with gender, reflexive verbs, participles, short forms, and converbs", () => {
