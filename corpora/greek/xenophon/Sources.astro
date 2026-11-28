@@ -1,0 +1,32 @@
+---
+// Sources and licences of Xenophon's Anabasis in the Ancient Greek reader (corpora/greek/Sources.astro).
+import ProseSources from "../ProseSources.astro";
+import { ANNOTATION } from "./annotation";
+import { GLAUX_COMMIT, PERSEUS_COMMIT } from "./sources";
+---
+<ProseSources annotation={ANNOTATION} glauxFiles={["0032-006"]} glauxCommit={GLAUX_COMMIT}>
+  <Fragment slot="edition">
+    <dt>Xenophon, <i>Anabasis</i>: E. C. Marchant (ed.), <i>Xenophontis Opera Omnia</i>, vol. 3 (Oxford Classical Texts, Oxford: Clarendon Press, 1904)</dt>
+    <dd>
+      Public domain. The text and its division into books, chapters and sections come from the Perseus Digital
+      Library’s <a href="https://github.com/PerseusDL/canonical-greekLit">canonical-greekLit</a> edition{" "}
+      <code>tlg0032.tlg006.perseus-grc2</code>, pinned to commit <code>{PERSEUS_COMMIT}</code>; Perseus’s encoding is
+      licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Words Marchant marks as
+      corrupt are set between cruxes (†ἀξιοῦσθαι†). He deletes the summaries that open books 2 to 5 and 7, so they
+      are in brackets.
+    </dd>
+  </Fragment>
+  <Fragment slot="translation">
+    <dt>Carleton L. Brownson’s translation, <i>Xenophon</i>, vols. 2–3 (Loeb Classical Library, London: Heinemann, 1921–1922)</dt>
+    <dd>
+      Public domain; Perseus’s <code>tlg0032.tlg006.perseus-eng2</code> from the same pinned commit, licensed{" "}
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Perseus divides his English into the
+      Greek’s chapters and sections, and marks his quotations up rather than printing their marks; they are set as he
+      printed them. His notes open from the <code>n</code> markers beside the English.
+    </dd>
+  </Fragment>
+  <Fragment slot="rows">
+    A row is one section of the Greek (book.chapter.section) beside the same section of the English; a citation such
+    as <i>Xen. Anab. 4.7.24</i> finds it. A row that does not open a paragraph of the Greek runs on from the one before.
+  </Fragment>
+</ProseSources>

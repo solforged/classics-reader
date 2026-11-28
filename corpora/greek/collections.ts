@@ -11,6 +11,8 @@ import * as plutarch from "./plutarch/build";
 import { SOURCES as PLUTARCH } from "./plutarch/sources";
 import * as thucydides from "./thucydides/build";
 import { SOURCES as THUCYDIDES } from "./thucydides/sources";
+import * as xenophon from "./xenophon/build";
+import { SOURCES as XENOPHON } from "./xenophon/sources";
 
 export interface CollectionSource {
   /** The collection's id, and its directory under corpora/greek/ and the cache. */
@@ -27,5 +29,6 @@ export const COLLECTIONS: readonly CollectionSource[] = [
   { id: "pindar", sources: PINDAR, lemmas: pindar.lemmas, build: pindar.build },
   { id: "herodotus", sources: HERODOTUS, lemmas: herodotus.lemmas, build: herodotus.build },
   { id: "thucydides", sources: THUCYDIDES, lemmas: thucydides.lemmas, build: thucydides.build },
+  { id: "xenophon", sources: XENOPHON, lemmas: xenophon.lemmas, build: xenophon.build },
   { id: "plutarch", sources: PLUTARCH, lemmas: plutarch.lemmas, build: plutarch.build },
 ];

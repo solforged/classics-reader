@@ -1,9 +1,9 @@
-// Builds a prose collection for the Ancient Greek reader: Herodotus's or Thucydides' books, one work each, or
-// Plutarch's lives. Perseus's Greek is the text, cut into sections; each printed word takes GLAUx's annotation of the
-// same word (lib/glaux.ts). Each row is a section of the Greek (cited book.chapter.section in a history,
-// chapter.section in a life) beside the same section of the English. In a work with paragraph marks, a row that does
-// not open a paragraph of the Greek carries on the one before (Row.continues); verse quoted in a section (an oracle) is
-// a stanza of its own.
+// Builds a prose collection for the Ancient Greek reader: the books of Herodotus, Thucydides or Xenophon's Anabasis,
+// one work each, or Plutarch's lives. Perseus's Greek is the text, cut into sections; each printed word takes GLAUx's
+// annotation of the same word (lib/glaux.ts). Each row is a section of the Greek (cited book.chapter.section in a
+// history, chapter.section in a life) beside the same section of the English. In a work with paragraph marks, a row
+// that does not open a paragraph of the Greek carries on the one before (Row.continues); verse quoted in a section (an
+// oracle) is a stanza of its own.
 import type { AgdtWord } from "../../packs/grc/build/agdt";
 import { readGlaux, type GlauxWord } from "../../packs/grc/build/glaux";
 import { AnalysisTable } from "../../scripts/core/analyses";
