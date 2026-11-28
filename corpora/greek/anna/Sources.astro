@@ -15,7 +15,7 @@ const patches = Object.entries(ANNOTATION.TAG_PATCHES).map(([key, patch]) => {
 const lemmaFixes = Object.entries(ANNOTATION.LEMMA_FIXES);
 ---
 <dl>
-  <dt>Anna Komnene, <i>Alexiad</i>: August Reifferscheid (ed.), <i>Annae Comnenae Porphyrogenitae Alexias</i>, vol. 1 (Leipzig: Teubner, 1884)</dt>
+  <dt>Anna Komnene, <i>Alexiad</i>: August Reifferscheid (ed.), <i>Annae Comnenae Porphyrogenitae Alexias</i>, 2 vols. (Leipzig: Teubner, 1884)</dt>
   <dd>
     Public domain. The text comes from the Open Greek and Latin Project’s <a href="https://github.com/OpenGreekAndLatin/First1KGreek">First1KGreek</a>{" "}
     edition <code>tlg2703.tlg001.1st1K-grc2</code>, pinned to commit <code>{FIRST1K_COMMIT}</code>, licensed{" "}
@@ -29,11 +29,14 @@ const lemmaFixes = Object.entries(ANNOTATION.LEMMA_FIXES);
         <p>
           The OCR drops words and line ends, repeats others, sets a word from the apparatus inside a word broken at the
           end of a page, capitalizes words after a full stop that the edition prints in lower case, and misreads letters
-          (<i>ν</i> for <i>υ</i>, <i>β</i> for <i>σ</i>), accents, breathings and brackets. Every page of the prologue
-          and Books 1–4 was compared, word by word, with the scan of the University of Toronto’s copy
-          (<a href="https://archive.org/details/alexiasemper00comnuoft">Internet Archive</a>), and each difference found
+          (<i>ν</i> for <i>υ</i>, <i>β</i> for <i>σ</i>), accents, breathings and brackets. In Book 5, chapter 7, it
+          sets page 176 of the second volume (from Book 13) in place of the first volume’s, which is restored whole.
+          Every page of the prologue and Books 1–7 was compared, word by word, with the scan of the University of
+          Toronto’s copy of the first volume (<a href="https://archive.org/details/alexiasemper00comnuoft">Internet
+          Archive</a>), and Book 8 with Oxford University’s copy of the second
+          (<a href="https://archive.org/details/alexiasexrecens01comngoog">Internet Archive</a>); each difference found
           is repaired here. The build also stops on a word that cannot be as printed: one with Latin letters, a capital
-          inside it or no vowel, or an initial vowel without its breathing.
+          inside it, no vowel, a mark before its first letter, or an initial vowel without its breathing.
         </p>
         <ul>
           {textFixes.map(({ where, from, to }) => (
@@ -60,7 +63,7 @@ const lemmaFixes = Object.entries(ANNOTATION.LEMMA_FIXES);
     whose lemma no dictionary lists, every name, every capitalized word given a common lemma, and every word whose lemma
     differs from Morpheus’s for a verb or for a rarer pair. The rest is the tagger’s: in a random sample of 300 words
     from the prologue and Books 1–4, 298 had the right lemma, 285 the right part of speech and 267 every position of
-    the tag right.
+    the tag right; in one of 300 from Books 5–8, 297, 278 and 266.
     {patches.length > 0 && (
       <details>
         <summary>Words whose analysis is repaired ({patches.length})</summary>

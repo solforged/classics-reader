@@ -1,4 +1,4 @@
-// Anna Komnene: the Alexiad, her history of her father Alexios I's reign, so far its prologue and first four books, in
+// Anna Komnene: the Alexiad, her history of her father Alexios I's reign, so far its prologue and first eight books, in
 // Greek (Reifferscheid's Teubner text as First1KGreek gives it, tagged by UDPipe) and Dawes's English, one chapter per row. A
 // collection of the Ancient Greek reader (corpora/greek/site.ts).
 import type { Collection, WorkInfo } from "../../../src/sites/types";
@@ -73,6 +73,46 @@ export const anna: Collection = {
       summary: "Robert besieges Dyrrachium, held by George Palaiologos; the Venetian fleet defeats his ships. Alexios " +
         "marches to relieve the city and gives battle in October 1081: the Varangians break, the Normans rout the " +
         "army, and Alexios escapes alone through the enemy.",
+      levels: [{ name: "Book" }, { name: "Chapter", list: true, opening: true }],
+    }),
+    work({
+      slug: "alexiad-5",
+      abbr: "Alex. 5",
+      title: "Alexiad 5",
+      english: "Bohemond and Italos",
+      summary: "Dyrrachium falls to Robert. Alexios pays for a new army with the churches’ treasure and sets Henry IV " +
+        "of Germany against Robert, who goes home and leaves the war to Bohemond; Bohemond beats Alexios twice before " +
+        "Alexios outwits him at Larissa (1083). Back in the city, the philosopher John Italos is tried for heresy.",
+      levels: [{ name: "Book" }, { name: "Chapter", list: true, opening: true }],
+    }),
+    work({
+      slug: "alexiad-6",
+      abbr: "Alex. 6",
+      title: "Alexiad 6",
+      english: "Robert’s death and the Turks",
+      summary: "Kastoria is retaken and the Paulicians of Philippopolis are broken. Robert crosses again and dies on " +
+        "Kephalonia (1085); Anna tells of her own birth. In Asia the emir Suleiman’s death leaves Nicaea to Abul-Kasim, " +
+        "and Alexios deals with the sultan and his satraps, until the Scythians come down from the Danube.",
+      levels: [{ name: "Book" }, { name: "Chapter", list: true, opening: true }],
+    }),
+    work({
+      slug: "alexiad-7",
+      abbr: "Alex. 7",
+      title: "Alexiad 7",
+      english: "The Scythian war",
+      summary: "The Scythians, the Patzinaks, cross the Danube; Alexios attacks them at Dristra and is routed (1087). " +
+        "The Cumans join the war, Tzachas of Smyrna builds a fleet against the empire, and Alexios spends winter and " +
+        "spring fighting the Scythians across Thrace.",
+      levels: [{ name: "Book" }, { name: "Chapter", list: true, opening: true }],
+    }),
+    work({
+      slug: "alexiad-8",
+      abbr: "Alex. 8",
+      title: "Alexiad 8",
+      english: "Levounion",
+      summary: "Alexios surprises the Scythians at Choirobakchoi, wins the Cumans to his side and destroys the " +
+        "Scythian nation at Levounion (April 1091). Then plots: Ariebes and Hubertopoulos conspire, his nephew John is " +
+        "accused of rebellion, and Theodore Gabras tries to take back his son.",
       levels: [{ name: "Book" }, { name: "Chapter", list: true, opening: true }],
     }),
   ],
