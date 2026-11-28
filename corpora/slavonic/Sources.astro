@@ -26,9 +26,9 @@ const lacunae = Object.entries(LACUNAE).flatMap(([book, verses]) => verses.map((
     The text is Jagić’s <i>Quattuor evangeliorum versionis palaeoslovenicae Codex Marianus glagoliticus</i> (Berlin, 1883),
     which transcribes the Glagolitic manuscript into Cyrillic letter for letter, as the Corpus Cyrillo-Methodianum
     Helsingiense (Jouko Lindstedt) digitized it; the edition is in the public domain. The manuscript has lost its first
-    leaves and its last: Matthew begins at 5:24 and John breaks off at 21:17. Inside its chapters it lacks
-    {lacunae.join(", ")}: verses its scribe left out, which show the English alone, and a lost leaf in John,
-    which is left out (a gap of more than three verses is).
+    leaves and its last: Matthew begins at 5:24 and John breaks off at 21:17. Inside its chapters it
+    lacks {lacunae.join(", ")}: verses its scribe left out, which show the English alone, and a lost leaf in John, which
+    is left out (a gap of more than three verses is).
   </dd>
   <dt>Morphology</dt>
   <dd>
@@ -51,16 +51,16 @@ const lacunae = Object.entries(LACUNAE).flatMap(([book, verses]) => verses.map((
 <dl>
   <dt>PROIEL’s alignment with the Greek New Testament</dt>
   <dd>
-    PROIEL aligns nine words in ten of the Marianus with the word of its Greek New Testament (Tischendorf’s text,
-    <code>greek-nt.xml</code>, same commit and licence) that they translate. For each lemma the word panel lists the Greek
-    lemmas its words translate, with how often (<i>глаголати</i>: λέγω in 884 of 1,022 places, λαλέω in 118). A Greek lemma
-    is listed when it is the most frequent or renders at least one word in twenty, and at least two; at most six are
-    listed. The Slavonic follows a Byzantine Greek text, so the alignment is close but not exact.
+    PROIEL aligns nine words in ten of the Marianus with the word of its Greek New Testament (Tischendorf’s
+    text, <code>greek-nt.xml</code>, same commit and licence) that they translate. For each lemma the word panel lists
+    the Greek lemmas its words translate, with how often (<i>глаголати</i>: λέγω in 884 of 1,022 places, λαλέω in 118).
+    A Greek lemma is listed when it is the most frequent or renders at least one word in twenty, and at least two; at
+    most six are listed. The Slavonic follows a Byzantine Greek text, so the alignment is close but not exact.
   </dd>
   <dt>Jeffrey Dodson, <i>Greek Lexicon of the New Testament</i></dt>
   <dd>
-    Each Greek lemma is glossed with the short definition of Dodson’s lexicon, which is in the public domain, from the
-    <a href="https://github.com/biblicalhumanities/Dodson-Greek-Lexicon">Biblical Humanities repository</a>’s TEI
+    Each Greek lemma is glossed with the short definition of Dodson’s lexicon, which is in the public domain, from
+    the <a href="https://github.com/biblicalhumanities/Dodson-Greek-Lexicon">Biblical Humanities repository</a>’s TEI
     (CC0), found by its headword or, failing that, by its headword without accents.
   </dd>
 </dl>
@@ -83,12 +83,13 @@ const lacunae = Object.entries(LACUNAE).flatMap(([book, verses]) => verses.map((
 <dl>
   <dt>Wiktionary, Old Church Slavonic entries</dt>
   <dd>
-    The entries of <a href="https://en.wiktionary.org/">English Wiktionary</a> as <a href="https://kaikki.org/">kaikki.org</a>
-    extracts them, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (and GFDL). They
-    cover the lemmas of about five words in six; the Greek covers nearly all the rest. The reader keeps an extract of
-    the entries for the Marianus’s lemmas in <code>corpora/slavonic/data/wiktionary.jsonl</code> (SHA-256
-    <code>{WIKTIONARY_SHA.slice(0, 12)}…</code>); <code>bun corpora/slavonic/fetch.ts --kaikki</code> rewrites it from
-    kaikki.org’s current file.
+    The entries of <a href="https://en.wiktionary.org/">English
+    Wiktionary</a> as <a href="https://kaikki.org/">kaikki.org</a> extracts them,
+    licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (and GFDL). They cover the
+    lemmas of about five words in six; the Greek covers nearly all the rest. The reader keeps an extract of the entries
+    for the Marianus’s lemmas
+    in <code>corpora/slavonic/data/wiktionary.jsonl</code> (SHA-256 <code>{WIKTIONARY_SHA.slice(0, 12)}…</code>); <code>bun
+    corpora/slavonic/fetch.ts --kaikki</code> rewrites it from kaikki.org’s current file.
   </dd>
   <dt>The typeface</dt>
   <dd>

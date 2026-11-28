@@ -83,8 +83,8 @@ const pages = Object.keys(THORPE_REVISIONS).map(Number);
   <dt>Cutting Thorpe’s English to ISWOC’s chapters</dt>
   <dd>
     Thorpe does not divide his text into chapters. The chapter of each row is the stretch of his English from the clause
-    that translates the chapter’s first Old English words to the one that translates the next chapter’s. The
-    {CHAPTER_STARTS.length} opening phrases were found by hand (<code>corpora/oldenglish/alignment.ts</code>); the
+    that translates the chapter’s first Old English words to the one that translates the next chapter’s.
+    The {CHAPTER_STARTS.length} opening phrases were found by hand (<code>corpora/oldenglish/alignment.ts</code>); the
     build stops unless each occurs once and in order. Three chapters begin in the middle of an English sentence (the
     previous row then ends with a comma). Where the Old English breaks off, Thorpe goes on with a translation of the
     Latin, and he notes that the Old English resumes later; the reader stops where ISWOC’s text stops, with his note.
@@ -112,11 +112,12 @@ const pages = Object.keys(THORPE_REVISIONS).map(Number);
   </dd>
   <dt>Wiktionary, Old English entries</dt>
   <dd>
-    For words Bosworth–Toller lacks, and for the declension and conjugation tables, the entries of
-    <a href="https://en.wiktionary.org/">English Wiktionary</a> as <a href="https://kaikki.org/">kaikki.org</a> extracts them,
-    licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (and GFDL). kaikki.org regenerates its
-    file from Wiktionary’s dumps, so upstream will drift: the build checks the file against the extract this reader was
-    made with.
+    For words Bosworth–Toller lacks, and for the declension and conjugation tables, the entries
+    of <a href="https://en.wiktionary.org/">English
+    Wiktionary</a> as <a href="https://kaikki.org/">kaikki.org</a> extracts them,
+    licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (and GFDL). kaikki.org
+    regenerates its file from Wiktionary’s dumps, so upstream will drift: the build checks the file against the extract
+    this reader was made with.
   </dd>
   <dt>Names</dt>
   <dd>

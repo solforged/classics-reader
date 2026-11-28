@@ -39,10 +39,13 @@ const reviewNote = reviewed
     No hand-annotated treebank of this text exists. Every word was tagged by <a href="https://github.com/CAMeL-Lab/camel_tools">CAMeL Tools</a> (MIT licence), its {ANNOTATOR.model} disambiguator over the <code>{ANNOTATOR.db}</code> analyzer database, and the output was converted to Universal Dependencies by the scripts in <code>corpora/muqaddimah/tools/</code>.
     The database is licensed GPL-2: the reader keeps its lemma, root, part of speech and features, and not its English glosses.
     The model is trained on Modern Standard Arabic, not on fourteenth-century prose.
-    Words the tagger cannot analyse (closed-class words, names) are given their lemma and class by hand in a patch table of the conversion script. {reviewNote}
-    A written word with clitics (a conjunction, a preposition, a pronoun suffix) is one clickable word with a card for each of its parts, each showing its own vocalized form; the vocalized form shown for a plain word is the tagger’s guess at the word’s vowels in this context.
-    The word panel shows the lemma’s root beside it. Where the tagger leaves a radical open, the root is resolved against Lane’s list of roots and the lemma’s letters, and shows <span lang="ar" dir="rtl">؟</span> in the place the resolution fails; words with no root (particles, pronouns, names) show none.
-    Dependency relations are not in the annotation.
+    Words the tagger cannot analyse (closed-class words, names) are given their lemma and class by hand in a patch table
+    of the conversion script. {reviewNote} A written word with clitics (a conjunction, a preposition, a pronoun suffix)
+    is one clickable word with a card for each of its parts, each showing its own vocalized form; the vocalized form
+    shown for a plain word is the tagger’s guess at the word’s vowels in this context. The word panel shows the lemma’s
+    root beside it. Where the tagger leaves a radical open, the root is resolved against Lane’s list of roots and the
+    lemma’s letters, and shows <span lang="ar" dir="rtl">؟</span> in the place the resolution fails; words with no root
+    (particles, pronouns, names) show none. Dependency relations are not in the annotation.
   </dd>
   <dt>How the grammar is named</dt>
   <dd>
