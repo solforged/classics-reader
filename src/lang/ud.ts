@@ -1,7 +1,8 @@
 // English labels for Universal Dependencies morphology, for the language packs whose builds convert their sources to
-// it: Gothic and Old Church Slavonic from PROIEL's tags (scripts/core/proiel-morph.ts). A pack passes the labels that
-// differ for its language: Old Church Slavonic's long and short adjectives are the tags' weak and strong, its
-// subjunctive is the conditional. A feature with several values (Case=Acc,Dat) is one the source leaves undecided.
+// it: Gothic and Old Church Slavonic from PROIEL's tags (scripts/core/proiel-morph.ts), Middle High German from HiTS
+// tags (packs/gmh/build/hits.ts). A pack passes the labels that differ for its language: Old Church Slavonic's long
+// and short adjectives are the tags' weak and strong, its subjunctive is the conditional. A feature with several
+// values (Case=Acc,Dat) is one the source leaves undecided.
 import { parseMorph } from "../lib/morph";
 import type { MorphLabel } from "./types";
 
@@ -27,12 +28,15 @@ const VALUE: Labels = {
   NumType: { Card: "cardinal", Ord: "ordinal" },
   PronType: {
     Prs: "personal", Dem: "demonstrative", Int: "interrogative", Ind: "indefinite", Tot: "universal", Neg: "negative",
-    Rel: "relative", Rcp: "reciprocal",
+    Rel: "relative", Rcp: "reciprocal", Art: "article",
   },
+  // Shown in an article's word class: "definite article".
+  Definite: { Def: "definite", Ind: "indefinite" },
   Poss: { Yes: "possessive" },
   Reflex: { Yes: "reflexive" },
   Polarity: { Neg: "negative" },
-  PartType: { Inf: "infinitive marker" },
+  PartType: { Inf: "infinitive marker", Vbp: "separable verb particle" },
+  VerbType: { Mod: "modal" },
   Foreign: { Yes: "foreign word" },
   "Person[psor]": { "1": "1st person", "2": "2nd person", "3": "3rd person" },
   "Number[psor]": { Sing: "singular", Plur: "plural", Dual: "dual" },
@@ -71,11 +75,16 @@ export function udDescriber(language: string, own: Labels = {}): (morph: string)
     else form = [v("Degree"), v("Strength"), v("Gender"), v("Case"), v("Number")];
     if (!verb && feats.Person && !feats["Person[psor]"]) form.unshift(v("Person"));
 
+    // An article is a determiner (der, ein) or a preposition joined with one (zem = ze dem).
+    const article = feats.PronType?.includes("Art");
     const kind = feats.Poss ? [v("Reflex"), "possessive"] : feats.Reflex ? ["reflexive"] : [v("PronType")];
-    const pos = upos === "PRON" || upos === "DET" ? [...kind, POS[upos]!].filter(Boolean).join(" ") : POS[upos]!;
+    const pos = article && upos === "DET" ? [v("Definite"), "article"].filter(Boolean).join(" ")
+      : article && upos === "ADP" ? "preposition with article"
+      : upos === "PRON" || upos === "DET" ? [...kind, POS[upos]!].filter(Boolean).join(" ") : POS[upos]!;
     const possessor = feats["Person[psor]"] ? `${v("Person[psor]")} ${v("Number[psor]")} possessor`.replace(/\s+/gu, " ") : "";
     const props = [
-      upos === "PRON" || upos === "DET" ? "" : v("PronType"), v("NumType"), v("Polarity"), v("PartType"), possessor,
+      upos === "PRON" || upos === "DET" || article ? "" : v("PronType"), v("NumType"), v("Polarity"), v("PartType"),
+      v("VerbType"), possessor,
     ];
     return { pos, form: form.filter(Boolean).join(" "), props: props.filter(Boolean) };
   };

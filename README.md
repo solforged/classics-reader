@@ -567,8 +567,9 @@ bun run deploy:vercel  # pack built readers, build app, stage dist/vercel/, depl
 `READER` picks the reader for every step and defaults to `edda`; `bun run all` runs the steps for
 the reader `READER` names. `build:site` needs every reader's sources fetched first.
 `bun test` runs the unit tests (citation formatting/parsing, SQLite pack codecs/builder, web shell
-learning/drill helpers, Machiavelli alignment checks, PROIEL written words, and the Old Church
-Slavonic and Gothic spelling keys).
+learning/drill helpers, Machiavelli alignment checks, PROIEL written words, the Old Church
+Slavonic, Gothic and Middle High German spelling keys, and the Middle High German tag conversion
+and glossary parser).
 
 The static site is published at <https://solforged.github.io/classics-reader/>. `deploy:pages` builds it
 under that path (`SITE_BASE=/classics-reader/`; set `SITE` and `SITE_BASE=/` for a custom domain),
@@ -697,6 +698,9 @@ scripts/core/        what every build shares: outputs, data types, analysis tabl
   morphology with the shared labels of `src/lang/ud.ts`.
 - `packs/got/`: Gothic. Lookup transliterates Gothic letters and folds case, length marks and the
   diaeresis (`spelling.ts`); `script.ts` converts to Wulfila's alphabet for the script toggle.
+- `packs/gmh/`: Middle High German. Lookup folds case, length marks, umlauts, æ, œ and ȥ
+  (`spelling.ts`); `morph.ts` labels the morphology with the shared labels of `src/lang/ud.ts`.
+  The build helpers convert HiTS tags (`hits.ts`) and parse Wright's glossary (`wright.ts`).
 - `scripts/core/proiel-bible.ts` builds a reader of New Testament books from a PROIEL treebank:
   rows by King James verse, Wiktionary entries (`scripts/core/wiktionary.ts`) and the Greek each
   lemma translates (`packs/grc/build/equivalents.ts`). `scripts/core/fetch.ts` downloads pinned
