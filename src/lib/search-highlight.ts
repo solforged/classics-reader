@@ -82,6 +82,9 @@ function keyCharStream(
   const end: number[] = [];
   for (const [c, a, b] of chars) {
     const k = /\s/.test(c) ? " " : foldFn(c);
+    // A combining mark the key drops (a vowel sign, niqqud) belongs to the letter before it: a match ending on that
+    // letter takes the mark too, so the highlight never splits a letter from its signs.
+    if (!k && /\p{M}/u.test(c) && end.length && end[end.length - 1] === a) end[end.length - 1] = b;
     for (let j = 0; j < k.length; j++) {
       start.push(a);
       end.push(b);
