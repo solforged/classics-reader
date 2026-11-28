@@ -1,19 +1,29 @@
 ---
 // Sources and licences of the Ancient Greek reader (src/pages/sources.astro): each collection's texts, annotation and
 // translation, then the dictionaries and tables they share.
+import Herodotus from "./herodotus/Sources.astro";
+import { ANNOTATION as HERODOTUS } from "./herodotus/annotation";
 import Homer from "./homer/Sources.astro";
+import { NO_ENTRY as HOMER_NO_ENTRY } from "./homer/annotation";
 import Pindar from "./pindar/Sources.astro";
 import { NO_ENTRY as PINDAR_NO_ENTRY } from "./pindar/annotation";
-import { NO_ENTRY as HOMER_NO_ENTRY } from "./homer/annotation";
+import Thucydides from "./thucydides/Sources.astro";
+import { ANNOTATION as THUCYDIDES } from "./thucydides/annotation";
 import { AUTENRIETH_URL, LEXICA_COMMIT, REFWK_COMMIT } from "./sources";
 
-const noEntry = Object.entries({ ...HOMER_NO_ENTRY, ...PINDAR_NO_ENTRY });
+const noEntry = Object.entries({ ...HOMER_NO_ENTRY, ...PINDAR_NO_ENTRY, ...HERODOTUS.NO_ENTRY, ...THUCYDIDES.NO_ENTRY });
 ---
 <h2>Homer</h2>
 <Homer />
 
 <h2>Pindar</h2>
 <Pindar />
+
+<h2>Herodotus</h2>
+<Herodotus />
+
+<h2>Thucydides</h2>
+<Thucydides />
 
 <h2>Dictionaries</h2>
 <dl>
@@ -44,9 +54,10 @@ const noEntry = Object.entries({ ...HOMER_NO_ENTRY, ...PINDAR_NO_ENTRY });
   <dd>
     Each dictionary is searched for the annotation’s lemma, ignoring the marks that dictionaries add (length marks,
     hyphens in compounds, diaeresis) and case. A lemma that a dictionary spells with another accent is found by
-    ignoring accents (<i>τε</i>, which the dictionaries accent <i>τέ</i>); the word panel then says under which
-    headword it is listed. Autenrieth is searched for Homer’s lemmas only. Many names (Pindar’s victors, their kin
-    and cities) are in no dictionary: those words show their grammar but no entry. Every other lemma has an entry
+    ignoring accents (<i>τε</i>, which the dictionaries accent <i>τέ</i>), and failing that the iota subscript
+    (GLAUx’s <i>ἀποθνῄσκω</i>, the dictionaries’ <i>ἀποθνήσκω</i>); the word panel then says under which headword it
+    is listed. Autenrieth is searched for Homer’s lemmas only. Many names (Pindar’s victors, their kin
+    and cities, the lesser people and places of the histories) are in no dictionary: those words show their grammar but no entry. Every other lemma has an entry
     except these:
     <ul>
       {noEntry.map(([lemma, why]) => <li><i lang="grc">{lemma}</i>, {why}</li>)}
@@ -60,8 +71,8 @@ const noEntry = Object.entries({ ...HOMER_NO_ENTRY, ...PINDAR_NO_ENTRY });
     BY-SA 4.0</a>, as extracted by Wiktextract (<a href="https://kaikki.org/dictionary/Ancient%20Greek/">kaikki.org</a>).
     The declension and conjugation tables come from its Epic and Attic inflection tables, shown as tabs; a verb’s
     participles are declined from their own entries. Forms the texts use that a table lacks are shown in italics
-    beside it: many of them Pindar’s literary Doric (<i>ἁμέρα</i> for <i>ἡμέρα</i>). Words Wiktionary has no table for,
-    mostly names, show the forms the annotation attests. The extract the reader uses is kept in the repository, as
-    kaikki.org republishes its dump weekly.
+    beside it: many of them Pindar’s literary Doric (<i>ἁμέρα</i> for <i>ἡμέρα</i>) or Herodotus’s Ionic. Words Wiktionary has no table for,
+    mostly names, show the forms the annotation attests. The extract the reader uses is kept in the repository
+    (gzipped), as kaikki.org republishes its dump weekly.
   </dd>
 </dl>

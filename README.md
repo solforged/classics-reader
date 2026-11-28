@@ -15,7 +15,8 @@ is the first. The other readers keep their names until their languages gain more
 - **The Horace Reader**: Horace's Odes, all four books, in Latin.
 - **The Cicero Reader**: the four speeches *In Catilinam*, *De Senectute* and *De Amicitia*, in Latin.
 - **The Old English Reader**: *Apollonius of Tyre* and the West-Saxon Gospel of Mark.
-- **Ancient Greek**: Homer's Iliad and Odyssey, book 1 of each, and Pindar's 45 victory odes.
+- **Ancient Greek**: Homer's Iliad and Odyssey, book 1 of each, Pindar's 45 victory odes, and the
+  whole of Herodotus's Histories and Thucydides' Peloponnesian War.
 - **The Tanakh Reader**: the whole Hebrew Bible, all 39 books, in Hebrew and Aramaic.
 - **The Analects Reader**: the Analects of Confucius, all 20 books, in Classical Chinese.
 - **The Dante Reader**: the Divine Comedy, all 100 cantos, in Dante's Italian.
@@ -219,7 +220,8 @@ forms.
 
 ## Ancient Greek
 
-One reader at `/greek/`, with a collection page for each author (`/greek/homer/`, `/greek/pindar/`).
+One reader at `/greek/`, with a collection page for each author (`/greek/homer/`, `/greek/pindar/`,
+`/greek/herodotus/`, `/greek/thucydides/`).
 The collections keep their own editions, annotation, translations and exception tables under
 `corpora/greek/<collection>/`, and share one dictionary lookup, one set of inflection tables, one
 lexicon and one search. The combined site forwards the old `/homer/` and `/pindar/` addresses to
@@ -229,8 +231,8 @@ the new pages (`MOVED` in `src/sites/registry.ts`). Search ignores accents, brea
 
 The dictionaries are Autenrieth's Homeric dictionary, for Homer's lemmas only, then the Middle
 Liddell and LSJ (Perseus, CC BY-SA), with LSJ's longest entries cut after a whole sense
-(`packs/grc/build/lookup.ts`). A lemma found only by ignoring an accent says so. Names may lack an
-entry, as most of Pindar's do; any other lemma without one must be listed in a collection's
+(`packs/grc/build/lookup.ts`). A lemma found only by ignoring an accent (or, failing that, the iota
+subscript: GLAUx's *ἀποθνῄσκω*) says so. Names may lack an entry, as most of Pindar's do; any other lemma without one must be listed in a collection's
 `NO_ENTRY`.
 
 The word panel and lemma pages show Wiktionary's declension or conjugation, as in the Aeneid Reader.
@@ -241,7 +243,8 @@ Wiktionary gives, the dual where it has one, and its participles, declined from 
 A form the text uses that a table lacks is shown in italics beside it (*Ὀδυσῆος* by *Ὀδυσσῆος*),
 with accents, the movable nu and elision ignored (*ἐστιν* is *ἐστί*, *δʼ* is *δέ*). The build reads
 one extract of kaikki.org's Ancient Greek dump for every collection, kept gzipped in
-`corpora/greek/data/wiktionary.jsonl.gz` and its text pinned in `corpora/greek/sources.ts`;
+`corpora/greek/data/wiktionary.jsonl.gz` (65 MB of JSON, 4 MB gzipped) and its text pinned in
+`corpora/greek/sources.ts`;
 `bun corpora/greek/fetch.ts --kaikki` streams the current 400 MB dump and rewrites it.
 
 ### Homer
@@ -270,12 +273,35 @@ No treebank annotates Pindar by hand, so lemma and morphology come from GLAUx 2.
 CC BY-SA 4.0), a tagger's annotation of the same Perseus text. `packs/grc/build/glaux.ts` reads it
 and Homer's tag table converts it. It is not reviewed word by word.
 
-`corpora/greek/pindar/alignment.ts` pairs words by sequence, reading GLAUx's divided words (*οὐ* +
+`corpora/greek/lib/glaux.ts` pairs words by sequence, reading GLAUx's divided words (*οὐ* +
 *-δʼ*) and crases (*τω-* + *τωὔτʼ*). `annotation.ts` lists the slips in the Perseus text, the words
 GLAUx spells otherwise, and the lemmas no dictionary knows. Those are repaired from the LSJ's
 citation of the line where it has one (Doric *ταύταν* was a lemma of its own, *ἐσλῶν* a verb). The
 build stops on an entry it does not use. Pindar's Doric forms are mostly shown in italics beside
 Wiktionary's tables.
+
+### Herodotus and Thucydides
+
+The Histories in Godley's Loeb text (1920–1925) and the Peloponnesian War in Jones's Oxford text
+(1910), both from Perseus, one work per book (`Hdt. 1`, `Thuc. 2`) and one section per row, cited
+`Hdt. 1.47.3`. The English beside them is Godley's own (with his 528 notes) and Crawley's (1874),
+which Perseus divides into the Greek's sections.
+
+Verse quoted in a section, such as an oracle, is set as a stanza; a speech keeps its speaker. Each
+row records whether it opens a paragraph of the
+Greek (`Row.continues`), though the Greek reader does not yet mark paragraphs.
+
+Both take lemma and morphology from GLAUx 2.1, which annotates the same Perseus texts: nearly half
+of Herodotus's sentences and a fifth of Thucydides' were checked by its annotators, the rest are
+its tagger's. One build serves both (`corpora/greek/prose.ts`, with the parser in
+`lib/prose.ts`); each history's `annotation.ts` holds its exceptions, and the build stops on one
+it does not use.
+
+GLAUx annotates an older state of the Perseus files, so the Greek has a few slips
+since (`TEXT_FIXES`, checked against the English) and GLAUx a few of its own (`VARIANTS`, with
+`TAG_PATCHES` where it then analysed another word). Its lemmas in Ionic or rare spellings are mapped
+to the dictionaries' headwords (`LEMMA_FIXES`); names whose lemma GLAUx spelt as an English
+transliteration in Greek letters (*τηεριμενες*) take their printed form.
 
 ## The Tanakh Reader
 
@@ -636,7 +662,10 @@ scripts/core/        what every build shares: outputs, data types, analysis tabl
 - `Sources.astro` shows each collection's `Sources.astro`, then the dictionaries.
 
 A collection keeps the shape of a single-work reader: parsers in `lib/`, exception tables in
-`alignment.ts` and `annotation.ts` (Homer's treebank repairs, Pindar's GLAUx repairs).
+`alignment.ts` and `annotation.ts` (Homer's treebank repairs, Pindar's GLAUx repairs). What several
+collections share sits beside them: `lib/text.ts` (a printed text's words, with the editor's
+additions and deletions), `lib/glaux.ts` (words to GLAUx tokens), and the prose histories' build
+(`prose.ts`, `lib/prose.ts`) and sources (`ProseSources.astro`).
 
 ## Edda alignment
 

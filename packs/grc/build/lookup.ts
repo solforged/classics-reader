@@ -5,7 +5,7 @@ import type { Article, DictHit } from "../../../src/lib/dict";
 import { abridge } from "../../../scripts/core/abridge";
 import { pack as greek } from "../index";
 import { looseKey, unaccent } from "../spelling";
-import { HeadwordIndex, type Found } from "./headwords";
+import { bareKey, HeadwordIndex, type Found } from "./headwords";
 import { headwordForm, parseAutenrieth, parseLiddell, parseLsj, type LexiconEntry } from "./lexica";
 
 const LSJ_ENTRIES = 116_497;
@@ -54,8 +54,8 @@ const REFERENCE = /^((?:see|=|v\.|Sup\. of|Comp\. of|poet\. form of)\s+([\p{Scri
 
 export async function lookUpLemmas({ lemmaTokens, read, files, homeric, noEntry: listed, minCoverage, names }: LookupOptions): Promise<Lookups> {
   const lemmas = [...lemmaTokens.keys()];
-  const wantedKeys = new Set(lemmas.map(looseKey));
-  const wanted = (key: string) => wantedKeys.has(unaccent(key));
+  const wantedKeys = new Set(lemmas.map((lemma) => bareKey(looseKey(lemma))));
+  const wanted = (key: string) => wantedKeys.has(bareKey(key));
   const homericKeys = new Set([...homeric].map(looseKey));
   const lsj: LexiconEntry[] = [];
   let lsjTotal = 0;

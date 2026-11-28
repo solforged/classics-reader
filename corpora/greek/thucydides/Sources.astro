@@ -1,0 +1,26 @@
+---
+// Sources and licences of Thucydides in the Ancient Greek reader (corpora/greek/Sources.astro).
+import ProseSources from "../ProseSources.astro";
+import { ANNOTATION } from "./annotation";
+import { GLAUX_COMMIT, PERSEUS_COMMIT } from "./sources";
+---
+<ProseSources annotation={ANNOTATION} glauxFile="0003-001" glauxCommit={GLAUX_COMMIT} manual="about one sentence in five">
+  <Fragment slot="edition">
+    <dt>Thucydides, <i>History of the Peloponnesian War</i>: Henry Stuart Jones (ed.), <i>Thucydidis Historiae</i> (Oxford Classical Texts, Oxford: Clarendon Press, 1910; reprinted 1942)</dt>
+    <dd>
+      Public domain. The text and its division into books, chapters and sections come from the Perseus Digital
+      Library’s <a href="https://github.com/PerseusDL/canonical-greekLit">canonical-greekLit</a> edition
+      <code>tlg0003.tlg001.perseus-grc2</code>, pinned to commit <code>{PERSEUS_COMMIT}</code>; Perseus’s encoding is
+      licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The text keeps the older
+      Attic <i>ξύν</i> and <i>-σσ-</i>, and the treaties quoted in Book 5 their Doric.
+    </dd>
+  </Fragment>
+  <Fragment slot="translation">
+    <dt>Richard Crawley, <i>The History of the Peloponnesian War</i> (London: Longmans, 1874)</dt>
+    <dd>
+      Public domain; Perseus’s <code>tlg0003.tlg001.perseus-eng6</code>, from the Everyman printing (London: Dent,
+      1914), from the same pinned commit, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
+      4.0</a>. Perseus divides his English into the Greek’s chapters and sections.
+    </dd>
+  </Fragment>
+</ProseSources>
