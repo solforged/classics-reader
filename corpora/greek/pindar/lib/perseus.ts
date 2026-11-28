@@ -4,13 +4,7 @@
 // English runs in passages (<l n>) named by the Greek line they open at; each lies inside one strophe of the Greek, and
 // her milestones match the Greek's.
 import { DOMParser, type Element, type Node } from "@xmldom/xmldom";
-
-/** A run of a line's text: as printed, supplied by the editor (<add>), or deleted by him (<del>). */
-export type SpanKind = "text" | "supplied" | "deleted";
-export interface Span {
-  text: string;
-  kind: SpanKind;
-}
+import type { Span, SpanKind } from "../../lib/text";
 
 export interface GreekLine {
   n: number;

@@ -6,9 +6,10 @@ import { readGlaux, type GlauxWord } from "../../../packs/grc/build/glaux";
 import { AnalysisTable } from "../../../scripts/core/analyses";
 import type { Piece, Row, SourceUnit, TextUnit, Work } from "../../../scripts/core/types";
 import { analysis, cached, countLemma, type CollectionBuild } from "../common";
-import { align, crasis, segments, type AlignedWord } from "./alignment";
+import { align, crasis, segments, type AlignedWord } from "../lib/glaux";
 import { LEMMA_FIXES, NO_ENTRY, TAG_PATCHES, TEXT_FIXES, untagged, VARIANTS } from "./annotation";
-import { parseEnglish, parseGreek, type EnglishPassage, type GreekLine, type Ode, type SpanKind } from "./lib/perseus";
+import { cut, fixText, textOf, type Part, type Text, type Word } from "../lib/text";
+import { parseEnglish, parseGreek, type EnglishPassage, type GreekLine, type Ode } from "./lib/perseus";
 import { pindar } from "./site";
 import { BOOKS, englishFile, glauxFile, greekFile, type Book } from "./sources";
 
@@ -26,77 +27,22 @@ export async function lemmas(): Promise<Set<string>> {
 // 1. The text: each ode's lines, repaired (annotation.ts TEXT_FIXES), cut into printed words, checked against the
 // English's strophes.
 
-/** A printed line: its text, and the kind (printed, supplied, deleted) of each of its characters. */
-interface Text {
-  chars: string[];
-  kinds: SpanKind[];
-}
-
 const usedTextFixes = new Set<string>();
 function lineText(line: GreekLine, cite: string): Text {
-  const chars: string[] = [];
-  const kinds: SpanKind[] = [];
-  for (const span of line.spans) for (const c of span.text) { chars.push(c); kinds.push(span.kind); }
+  const text = textOf(line.spans);
   for (const [from, to] of TEXT_FIXES[cite] ?? []) {
-    const text = chars.join("");
-    const at = text.indexOf(from);
-    if (at < 0 || text.indexOf(from, at + 1) >= 0) throw new Error(`${cite}: "${from}" is not in the line once: ${text}`);
-    const a = [...from];
-    const b = [...to];
-    const start = [...text.slice(0, at)].length;
-    let prefix = 0;
-    while (prefix < a.length && prefix < b.length && a[prefix] === b[prefix]) prefix++;
-    let suffix = 0;
-    while (suffix < a.length - prefix && suffix < b.length - prefix && a.at(-1 - suffix) === b.at(-1 - suffix)) suffix++;
-    const kind = kinds[start + prefix] ?? kinds[start + prefix - 1] ?? "text";
-    const inserted = b.slice(prefix, b.length - suffix);
-    chars.splice(start + prefix, a.length - prefix - suffix, ...inserted);
-    kinds.splice(start + prefix, a.length - prefix - suffix, ...inserted.map(() => kind));
+    fixText(text, from, to, cite);
     usedTextFixes.add(cite);
   }
-  return { chars, kinds };
+  return text;
 }
 
-interface Word {
-  surface: string;
-  /** "P. 2.82": the line's citation. */
-  at: string;
-  /** The editor supplied the word, or part of it. */
-  supplied: boolean;
-}
-/** A line's pieces before analysis: plain text, or a printed word by its index in the book's words. */
-type Part = string | number;
 interface Line {
   n: number;
   parts: Part[];
 }
-
-const WORD = /[\p{L}\p{M}]+/gu;
-
-/** Cuts a line into text and words, adding its words to `words`. A word the editor deleted is printed in brackets. */
-function cut({ chars, kinds }: Text, at: string, words: Word[]): Part[] {
-  const text = chars.join("");
-  const parts: Part[] = [];
-  let last = 0;
-  // The regex counts UTF-16 units, the kinds code points.
-  const index = (u: number) => [...text.slice(0, u)].length;
-  for (const match of text.matchAll(WORD)) {
-    if (match.index > last) parts.push(text.slice(last, match.index));
-    const from = index(match.index);
-    const own = kinds.slice(from, from + [...match[0]].length);
-    if (own.every((k) => k === "deleted")) parts.push(`[${match[0]}]`);
-    else if (own.some((k) => k === "deleted")) throw new Error(`${at}: ${match[0]} is partly deleted`);
-    else {
-      parts.push(words.length);
-      words.push({ surface: match[0], at, supplied: own.some((k) => k === "supplied") });
-    }
-    last = match.index + match[0].length;
-  }
-  if (last < text.length) parts.push(text.slice(last));
-  const odd = text.replace(/[\p{L}\p{M} ,.;·:!?—]/gu, "");
-  if (odd) throw new Error(`${at}: unexpected characters ${JSON.stringify(odd)} in ${text}`);
-  return parts;
-}
+/** What a line may print besides its words. */
+const PUNCTUATION = /[ ,.;·:!?—]/gu;
 
 /** The Greek and the English agree strophe by strophe, and each English passage lies in its strophe's lines. */
 function checkStrophes(book: Book, ode: Ode<GreekLine>, english: Ode<EnglishPassage> | undefined): void {
@@ -138,17 +84,19 @@ export async function build(): Promise<CollectionBuild> {
         ...strophe,
         items: strophe.items.map((line): Line => {
           const at = `${book.abbr} ${ode.n}.${line.n}`;
-          return { n: line.n, parts: cut(lineText(line, at), at, words) };
+          return { n: line.n, parts: cut(lineText(line, at), at, words, PUNCTUATION) };
         }),
       }));
       return { greek: { n: ode.n, strophes }, english: englishOdes[i]! };
     });
     const tokens = readGlaux(await read(glauxFile(book)));
-    const aligned = align(words, tokens, (at, surface, token) => {
-      const key = `${at} ${surface}`;
-      if (VARIANTS[key] !== token.form) return false;
-      usedVariants.add(key);
-      return true;
+    const aligned = align(words, tokens, {
+      variant: (at, surface, token) => {
+        const key = `${at} ${surface}`;
+        if (VARIANTS[key] !== token.form) return false;
+        usedVariants.add(key);
+        return true;
+      },
     });
     books.push({ book, odes, words, aligned });
   }
@@ -167,6 +115,7 @@ export async function build(): Promise<CollectionBuild> {
   const repaired = new Map<Book, AgdtWord[][]>();
   for (const { book, words, aligned } of books) {
     repaired.set(book, aligned.map(({ surface, tokens }, i) => {
+      if (!tokens.length) return [];
       const key = `${words[i]!.at} ${surface}`;
       const patches = TAG_PATCHES[key];
       if (patches) {
@@ -206,6 +155,7 @@ export async function build(): Promise<CollectionBuild> {
         if (typeof part === "string") return part;
         const word = words[part]!;
         const tokens = tokensOf[part]!;
+        if (!tokens.length) return word.surface; // deleted by the editor, and not annotated
         const parts = tokens.length > 1 ? segments(word.surface, aligned[part]!.tokens) : [undefined];
         const ids = tokens.map((token, i) => table.add(analysis(token, parts[i])));
         return word.supplied ? [word.surface, ids, 1] : [word.surface, ids];
