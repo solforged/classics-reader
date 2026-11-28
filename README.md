@@ -31,6 +31,7 @@ section, so the Greek New Testament is not a collection of Ancient Greek.
 - **The Gothic Reader**: what survives of Wulfila's Bible, the Gospels and the Epistles of Paul, in Gothic.
 - **The Vulgate Reader**: the New Testament of the Vulgate, all 27 books, in Latin.
 - **The Nibelungenlied Reader**: the Nibelungenlied, all 39 adventures, in Middle High German.
+- **The Shahnameh Reader**: the story of Rostam and Sohrab from Ferdowsi's *Shahnameh*, in Persian.
 - **The Bogdanov Reader**: Alexander Bogdanov’s *Empiriomonism* (Book I, Essay 1: *The Ideal of Cognition*, Introduction and Section I), in Russian.
 
 The library groups readers into thematic sections (`SECTIONS` in `src/sites/registry.ts`): **Classics** (the ancient,
@@ -679,6 +680,35 @@ the words that are not names, found by spelling, a short list of aliases or a lo
 ignores case, circumflexes and umlauts, and takes *ae* and *oe* for æ and œ. Credits are in
 `corpora/nibelungen/Sources.astro`.
 
+## The Shahnameh Reader
+
+The story of Rostam and Sohrab from Ferdowsi's *Shahnameh*, one work per section of Ganjoor's text
+(21 sections, 1,057 couplets), beside Arthur George and Edmond Warner's verse translation (1906),
+transcribed for the reader from the Internet Archive's scan (`data/warner/sohrab.txt`, format in
+`data/warner/FORMAT.md`). Ganjoor states no licence for its text.
+
+A row pairs a run of couplets with the Warner paragraphs that translate them (`data/alignment.tsv`,
+203 rows); 23 rows hold English alone, where the Warners' edition has couplets Ganjoor's lacks.
+Citations read `Soh. 5.12`, Ganjoor's section and couplet; a row of English alone is cited after the
+couplet before it (`Soh. 5.30a`). The couplets are numbered, with their hemistichs apart. Warner's
+section headings open the English, his footnotes are notes, and his Argument and Note introduce the
+first section.
+
+The lemmas and grammar in `data/conllu/` were drafted by Stanza's Persian model (`tools/tag.py`) and
+corrected couplet by couplet by a language model following `data/ANNOTATION.md` and
+`data/FEATURES.md`: one pass, not checked by a person, and the word panel says so. A written word
+that joins words (`بخاک` = `به` + `خاک`) opens one card per word. `tools/check.ts` checks the files
+against Ganjoor and the feature inventory, and `tools/pins.ts` pins them.
+
+The dictionaries are Steingass's *Comprehensive Persian-English Dictionary* (1892), scraped from the
+Digital Dictionaries of South Asia, and Wiktionary, from a vendored extract
+(`data/wiktionary.jsonl`). Where the scrape spells a headword otherwise, `lib/aliases.ts` names the
+entry. Between them they cover the lemmas of 99.4% of the words that are not names.
+
+Search ignores vowel marks, hamza and madda, the tatweel and the zero-width non-joiner, and reads
+Arabic ي and ك as Persian ی and ک. The Persian reads right to left. The library shelves the reader
+under Classical Persian. Credits are in `corpora/shahnameh/Sources.astro`.
+
 ## The Bogdanov Reader
 
 Alexander Bogdanov’s *Empiriomonism: Essays in Philosophy* (*Эмпириомонизм. Статьи по философии*, 1904–1906), beginning
@@ -725,6 +755,7 @@ READER=slavonic bun run fetch    # PROIEL's Marianus and Greek New Testament, KJ
 READER=gothic bun run fetch      # PROIEL's Gothic Bible and Greek New Testament, KJV, Dodson (about 50 MB); the Wiktionary extract is in the repo
 READER=vulgate bun run fetch     # PROIEL's Vulgate and Greek New Testament, eBible's Douay-Rheims and Clementine Vulgate, Dodson (about 60 MB); the tagged Clementine verses and the Wiktionary extract are in the repo
 READER=nibelungen bun run fetch  # MHDBDB's TEI and lexicon, Needler, Wright (about 50 MB); the tags and the Wiktionary extract are in the repo
+READER=shahnameh bun run fetch   # Ganjoor's JSON, Steingass in SQLite (about 26 MB); the CoNLL-U, Warner, the alignment and the Wiktionary extract are in the repo
 READER=bogdanov bun run fetch    # RoyalLib FB2 of Empiriomonism (456 KB); CoNLL-U, English TSVs and the Wiktionary extract are in the repo
 # then READER=<id> bun run data and bun run build:<id> for each
 
@@ -916,6 +947,9 @@ scripts/core/        what every build shares: outputs, data types, analysis tabl
   `data/clementine/<book>.conllu`, applying `lemmas.ts` (lemmas UDPipe gets wrong everywhere) and
   `corrections/*.json` (the review's analyses by verse, form and occurrence); it stops on a
   correction no word uses. Re-pin `CLEMENTINE_SHA` and rerun `fetch.ts --kaikki` after tagging.
+- `corpora/shahnameh/tools/`: `tag.py` (Stanza's draft), `check.ts` (the CoNLL-U against Ganjoor and
+  the feature inventory, and the lemmas Steingass lacks), `lookup.ts` (Steingass by word), `dump.ts`
+  (both sides, for alignment) and `pins.ts` (rewrites the pin block of `sources.ts`).
 - `src/pages/`: home, works and collection pages (`[slug]`, rendering `src/components/WorkPage.astro`
   or `CollectionPage.astro`), search, lexicon, sources.
 
