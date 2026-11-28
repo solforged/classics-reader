@@ -16,7 +16,14 @@
 
 ## Do less work before showing a page
 
-**Search:** `searchCorpus` materializes every matching text, then filters by collection and slices to the requested limit. On the sampled Tanakh, `tr:the` matches **18,758** rows; the UI asks for 100. Push collection and limit into SQL; count separately if exact totals are required. Compare identical ordered citations, side filters and total, plus worker allocation and first-page latency.
+**Search:** The worker now filters by collection and limits the page in SQLite. If the page is full it counts matches using the same predicate, without selecting their text. On the local Tanakh pack, searching the translation for `the` returned the same first 100 rows, in order, and the same totals as the unbounded queries:
+
+| Search path | Total matches | Source + translation bytes selected before → after |
+|---|---:|---:|
+| Full-text index | 18,758 | 6,947,719 → 34,585 |
+| Substring fallback | 21,101 | 7,623,081 → 34,038 |
+
+These are UTF-8 text bytes returned by SQLite, not device timings or network bytes. The fallback intentionally retains substring rather than full-word matching.
 
 **Open work:** `getWorkMeta` reads all source/translation text and source layouts to build the outline, and scans corpus lemmas for user status before the first 45 rows. For Psalms that means **2,527 rows**, 580,643 text/layout bytes and 9,209 corpus lemmas.
 
