@@ -53,25 +53,27 @@ export const site: ReaderSite = {
       title: "Moeller van den Bruck",
       subtitle: "Arthur Moeller van den Bruck (1876–1925)",
       intro: "Cultural historian and political essayist whose writings forged the vocabulary of the Weimar-era " +
-        "<i>Jungkonservative</i>. Included here are Chapter I (<i>Genesis</i>) of <i>Der preußische Stil</i> (1922), " +
-        "contrasting Prussian state-forming principle with German romantic myth, and the 1922 programmatic preface " +
-        "(<i>Lieber Gleichen</i>) to <i>Das dritte Reich</i> (3rd ed., 1931).",
+        "<i>Jungkonservative</i>. Included here are Chapters I (<i>Genesis</i>) and II (<i>Vineta</i>) of <i>Der " +
+        "preußische Stil</i> (1922) alongside the 1922 preface (<i>Lieber Gleichen</i>) and Chapter I " +
+        "(<i>Revolutionär</i>) of <i>Das dritte Reich</i> (3rd ed., 1931).",
     },
     {
       id: "juenger",
       title: "Ernst Jünger",
       subtitle: "Ernst Jünger (1895–1998)",
-      intro: "Soldier, entomologist, and essayist of “magical realism” and technological modernity. Included here in " +
-        "full is his 1930 manifesto-essay <i>Sizilischer Brief an den Mann im Mond</i> (<i>Werke</i>, Bd. 7), which " +
-        "formulates the “stereoscopic gaze” uniting scientific topography with mythic depth.",
+      intro: "Soldier, entomologist, and essayist of “magical realism” and technological modernity. Included here are " +
+        "the complete 1930 manifesto-essay <i>Sizilischer Brief an den Mann im Mond</i> and the opening eighteen " +
+        "pieces of <i>Das abenteuerliche Herz</i> (2nd ed., 1938: <i>Figuren und Capriccios</i>, from <i>Die " +
+        "Tigerlilie</i> through <i>Der stereoskopische Genuß</i>).",
     },
     {
       id: "freyer",
       title: "Hans Freyer",
       subtitle: "Hans Freyer (1887–1969)",
       intro: "Philosopher and sociologist of the Leipzig school who sought to reclaim sociology from formal abstraction " +
-        "as a historically saturated “science of reality” (<i>Wirklichkeitswissenschaft</i>). Included here in full is " +
-        "the Introduction (<i>Einleitung</i>) to <i>Soziologie als Wirklichkeitswissenschaft</i> (1930).",
+        "as a historically saturated “science of reality” (<i>Wirklichkeitswissenschaft</i>). Included here are the " +
+        "Introduction (<i>Einleitung</i>) and Chapter I, §§ 1–2 (<i>Der phänomenologische Ausgangspunkt</i> and " +
+        "<i>Logoswissenschaften</i>) of <i>Soziologie als Wirklichkeitswissenschaft</i> (1930).",
     },
     {
       id: "spengler",
@@ -79,8 +81,8 @@ export const site: ReaderSite = {
       subtitle: "Oswald Spengler (1880–1936)",
       intro: "Philosopher of world-historical morphology whose posthumous <i>Urfragen</i> (edited from his " +
         "<i>Nachlaß</i> by Anton Mirko Koktanek, 1965) gathers aphoristic drafts for his planned metaphysical treatise. " +
-        "Included here are the opening three thematic sequences of Chapter I (<i>Flamme</i>, Fragments 1–28). Square " +
-        "brackets <code>[…]</code> mark Koktanek’s editorial completions of Spengler’s telegraphic notes.",
+        "Included here in full is Chapter I (<i>Flamme</i>, Fragments 1–111). Square brackets <code>[…]</code> mark " +
+        "Koktanek’s editorial completions of Spengler’s telegraphic notes.",
     },
   ],
   groups: [MOELLER_GROUP, JUENGER_GROUP, FREYER_GROUP, SPENGLER_GROUP],
@@ -101,6 +103,22 @@ export const site: ReaderSite = {
       },
     },
     {
+      slug: "preussischer-stil-2",
+      abbr: "PrSt 2",
+      title: "Der preußische Stil — II. Vineta",
+      english: "The Prussian Style — II. Vineta",
+      summary: "Prehistory and colonization of the North German plain: Fenni, Germanic tribes, Wends, the sunken " +
+        "trading city of Vineta, the Ostsiedlung under the Ottonians and Askanians, and the forging of the East " +
+        "Elbian type.",
+      collection: "moeller",
+      group: MOELLER_GROUP,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: {
+        de: `Arthur Moeller van den Bruck, Der preußische Stil (2nd ed., Munich: R. Piper, 1922), pp. 18–31. ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
       slug: "drittes-reich-vorwort",
       abbr: "DR Vorw.",
       title: "Das dritte Reich — Vorwort",
@@ -112,6 +130,22 @@ export const site: ReaderSite = {
       levels: [{ name: "Paragraph", list: true, opening: true }],
       sources: {
         de: `Arthur Moeller van den Bruck, Das dritte Reich (3rd ed., Hamburg: Hanseatische Verlagsanstalt, 1931), pp. VII–XI. ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
+      slug: "drittes-reich-1",
+      abbr: "DR 1",
+      title: "Das dritte Reich — I. Revolutionär",
+      english: "The Third Reich — I. Revolutionary",
+      summary: "“We want to win the revolution!” Across six sections Moeller contrasts Bismarck’s Reich with the " +
+        "collapse of 1918, attacks the literary “intellectuals” and Versailles fulfillment policy, and calls for " +
+        "turning revolution into national renewal.",
+      collection: "moeller",
+      group: MOELLER_GROUP,
+      levels: [{ name: "Section", list: true }, { name: "Paragraph" }],
+      sources: {
+        de: `Arthur Moeller van den Bruck, Das dritte Reich (3rd ed., Hamburg: Hanseatische Verlagsanstalt, 1931), pp. 1–28. ${MORPH_NOTE}`,
         en: ENGLISH_EDITION,
       },
     },
@@ -132,6 +166,22 @@ export const site: ReaderSite = {
       },
     },
     {
+      slug: "abenteuerliches-herz-1",
+      abbr: "AbH 1",
+      title: "Das abenteuerliche Herz (2. Fassung) — Figuren und Capriccios (I)",
+      english: "The Adventurous Heart (2nd ed.) — Figures and Capriccios (I)",
+      summary: "Opening eighteen pieces (1938): from the tiger lily, flying fish, gravel pit, and crystallography " +
+        "through dreams of terror, Tristram Shandy, lonely watchmen, and the black knight to the manifesto piece on " +
+        "stereoscopic pleasure.",
+      collection: "juenger",
+      group: JUENGER_GROUP,
+      levels: [{ name: "Piece", list: true }, { name: "Paragraph" }],
+      sources: {
+        de: `Ernst Jünger, Werke, Bd. 7: Essays III — Das abenteuerliche Herz, Zweite Fassung (Stuttgart: Ernst Klett, 1961), pp. 179–200 (first published 1938). ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
       slug: "wirklichkeitswissenschaft-einl",
       abbr: "SaW Einl.",
       title: "Soziologie als Wirklichkeitswissenschaft — Einleitung",
@@ -148,18 +198,34 @@ export const site: ReaderSite = {
       },
     },
     {
+      slug: "wirklichkeitswissenschaft-1",
+      abbr: "SaW 1",
+      title: "Soziologie als Wirklichkeitswissenschaft — I. Kapitel (§§ 1–2)",
+      english: "Sociology as a Science of Reality — Chapter I (§§ 1–2)",
+      summary: "The phenomenological starting point (the two-sidedness of spiritual reality as objective meaning and " +
+        "living process, engaging Simmel and Litt) and Logoswissenschaften (Dilthey’s human sciences and Hegel’s " +
+        "historical world as a timeless realm of completed forms).",
+      collection: "freyer",
+      group: FREYER_GROUP,
+      levels: [{ name: "Section", list: true }, { name: "Paragraph" }],
+      sources: {
+        de: `Hans Freyer, Soziologie als Wirklichkeitswissenschaft. Logische Grundlegung des Systems der Soziologie (Leipzig/Berlin: B. G. Teubner, 1930), pp. 13–30. ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
       slug: "urfragen-flamme",
       abbr: "Urf. 1",
-      title: "Urfragen — I. Flamme (1–28)",
-      english: "Primordial Questions — I. Flame (1–28)",
-      summary: "Opening posthumous fragments from Chapter I (Life and Cosmos, Fire and Ice, Flame and Life): organic " +
-        "life as a planetary primordial phenomenon, the cosmic polarity of fire and ice, and flame as pure becoming " +
-        "and struggle rather than static substance.",
+      title: "Urfragen — I. Flamme",
+      english: "Primordial Questions — I. Flame",
+      summary: "Complete Chapter I (Fragments 1–111) across all ten thematic sequences: Life and Cosmos, Fire and " +
+        "Ice, Flame and Life, Sun and World of Light, Eye and Sun, Movement and Tendency, Boundary and " +
+        "Transformation, Form and Formation, Microcosm and Macrocosm, and Soul and Flame.",
       collection: "spengler",
       group: SPENGLER_GROUP,
       levels: [{ name: "Fragment", list: true, opening: true }],
       sources: {
-        de: `Oswald Spengler, Urfragen. Fragmente aus dem Nachlaß, ed. Anton Mirko Koktanek (Munich: C. H. Beck, 1965), pp. 1–11 (Fragments 1–28; brackets […] denote editorial completions). ${MORPH_NOTE}`,
+        de: `Oswald Spengler, Urfragen. Fragmente aus dem Nachlaß, ed. Anton Mirko Koktanek (Munich: C. H. Beck, 1965), pp. 1–34 (Fragments 1–111; brackets […] denote editorial completions). ${MORPH_NOTE}`,
         en: ENGLISH_EDITION,
       },
     },
