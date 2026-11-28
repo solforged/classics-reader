@@ -4,6 +4,7 @@
 // Each reader's sources must be fetched first (READER=<id> bun run fetch). A host that serves the site under a path
 // sets it in SITE_BASE (SITE_BASE=/classics-reader/), and its origin in SITE; the files stay at dist/site/.
 import { mkdir, rm } from "node:fs/promises";
+import { availableParallelism } from "node:os";
 import { join } from "node:path";
 import { MOVED, READERS } from "../src/sites/registry";
 import type { ReaderSite } from "../src/sites/types";
@@ -24,11 +25,18 @@ await run([process.execPath, join(ROOT, "scripts", "library.ts")]);
 await rm(join(ROOT, "dist", "site"), { recursive: true, force: true });
 // The library first: its build owns dist/site/, and each reader then writes only its own directory in it.
 await run([...astro, "--config", "astro.library.mjs"]);
-for (const reader of Object.keys(READERS)) {
-  if (data) await run([process.execPath, join(ROOT, "scripts", "run.ts"), "build"], { READER: reader });
-  await run(astro, { READER: reader, BASE: `${prefix}${reader}/` });
-  console.log(`built /${reader}/`);
+const readers = Object.keys(READERS);
+const concurrency = Math.max(1, Math.min(Number(process.env.SITE_CONCURRENCY) || 4, availableParallelism()));
+let nextReader = 0;
+async function worker(): Promise<void> {
+  while (nextReader < readers.length) {
+    const reader = readers[nextReader++]!;
+    if (data) await run([process.execPath, join(ROOT, "scripts", "run.ts"), "build"], { READER: reader });
+    await run(astro, { READER: reader, BASE: `${prefix}${reader}/` });
+    console.log(`built /${reader}/`);
+  }
 }
+await Promise.all(Array.from({ length: Math.min(concurrency, readers.length) }, () => worker()));
 
 /** A page that sends the browser on to `to`, keeping the fragment (a row's #1.23). */
 const forward = (to: string): string => `<!doctype html><meta charset="utf-8"><title>Moved</title>` +

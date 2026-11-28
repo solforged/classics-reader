@@ -787,7 +787,7 @@ const sha256Hex = (data: Uint8Array): string => {
 /** Writes `<dbPath>.zst` (level 19) alongside `<dbPath>` and returns exact byte sizes and SHA-256 digests. */
 export async function compressPackFile(dbPath: string, level = 19): Promise<CompressedPackInfo> {
   const raw = new Uint8Array(await Bun.file(dbPath).arrayBuffer());
-  const compressed = Bun.zstdCompressSync(raw, { level });
+  const compressed = new Uint8Array(await Bun.zstdCompress(raw, { level }));
   const zstPath = `${dbPath}.zst`;
   await Bun.write(zstPath, compressed);
   return {
