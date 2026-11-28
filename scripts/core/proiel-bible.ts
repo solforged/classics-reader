@@ -6,7 +6,7 @@
 // Testament, with the Hebrew and the Septuagint) the words of each that its words are aligned with.
 //
 // Rows: the English verses of each chapter the treebank has, from the first verse it has to the last. A verse the
-// treebank lacks takes the supplement's, when the reader has one (the Vulgate Reader's Clementine verses), and a book
+// treebank lacks takes the supplement's, when the reader has one (the Vulgate edition's Clementine verses), and a book
 // the treebank lacks altogether (the Vulgate's Old Testament) is the supplement's alone. Otherwise a
 // gap in the manuscript inside that range of up to SHORT_GAP verses shows the English alone, and a longer one (a lost
 // leaf) is left out; the build stops unless the gaps are the ones `lacunae` lists. A treebank verse is the row of the

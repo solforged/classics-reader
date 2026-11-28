@@ -12,7 +12,7 @@ export const DICTIONARIES: readonly Dictionary[] = [{
   style: "article",
   collapsed: true,
 }, {
-  // The Vulgate Reader's dictionaries (corpora/vulgate/).
+  // The Vulgate edition's dictionaries (corpora/vulgate/).
   id: "wikt",
   title: "Wiktionary",
   fullTitle: "Wiktionary, Latin entries (via kaikki.org)",

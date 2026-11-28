@@ -1,8 +1,8 @@
 // Aligns the Clementine Old Testament (data/clementine/) with the Hebrew Bible word by word (align.ts), for the word
 // panel: the Hebrew word of the parallel verse that each Latin word translates, with its gloss. Writes
 // data/hebrew.json.gz, which sources.ts pins (HEBREW_SHA) and build.ts reads. Run `READER=tanakh bun run fetch` first:
-// the Hebrew is the Westminster Leningrad Codex as the Open Scriptures Hebrew Bible analyses it, read as the Tanakh
-// Reader reads it (corpora/tanakh/hebrew.ts), and the glosses are the Tanakh Reader's, from Brown–Driver–Briggs or else
+// the Hebrew is the Westminster Leningrad Codex as the Open Scriptures Hebrew Bible analyses it, read as in the Hebrew Bible
+// edition (corpora/tanakh/hebrew.ts), which also supplies the glosses from Brown–Driver–Briggs or else
 // the Open Scriptures lexicon.
 // Usage: bun corpora/vulgate/tools/hebrew.ts
 //

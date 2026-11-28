@@ -1,4 +1,4 @@
-// Pinned sources for the Mikhailovsky Reader. Each file is checked against its SHA-256 on fetch and build.
+// Pinned sources for the Mikhailovsky edition. Each file is checked against its SHA-256 on fetch and build.
 //
 // Russian text: N. K. Mikhailovsky, «Герои и толпа» (1882, originally published in Отечественные записки, Nos. 1, 2, 5),
 // pinned to Russian Wikisource revision 5769211 (derived from az.lib.ru, public domain).

@@ -1,8 +1,8 @@
-// Builds the Machiavelli Reader into generated/machiavelli/. Run `READER=machiavelli bun run fetch` first.
+// Builds the Machiavelli edition into generated/machiavelli/. Run `READER=machiavelli bun run fetch` first.
 //
 // The Prince, the Art of War and the three books of the Discorsi share one dictionary and one concordance.
 // Each builder turns its checked-in annotation and its English into rows; this file looks every lemma up in Wiktionary
-// (as the Dante Reader does), measures the coverage, refuses exception-table entries that nothing used, and writes the
+// (as the Commedia edition does), measures the coverage, refuses exception-table entries that nothing used, and writes the
 // work files, the dictionary shards, the search index and the lexicon.
 import { readerTables } from "../../packs/ita/build/paradigms";
 import { Wiktionary } from "../../packs/ita/build/wiktionary";

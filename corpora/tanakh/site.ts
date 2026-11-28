@@ -1,4 +1,4 @@
-// The Tanakh Reader: the Hebrew Bible in Hebrew and Aramaic (the Westminster Leningrad Codex with the Open Scriptures
+// Hebrew Bible: the Hebrew Bible in Hebrew and Aramaic (the Westminster Leningrad Codex with the Open Scriptures
 // Hebrew Bible's annotation) and the Jewish Publication Society's 1917 English, one verse per row. Each book is a work;
 // the Torah, the Prophets and the Writings are the collections. A work's `english` line gives the book's Hebrew name.
 import type { ReaderSite, WorkInfo } from "../../src/sites/types";
@@ -23,9 +23,9 @@ const works: WorkInfo[] = BOOKS.map((book) => ({
 
 export const site: ReaderSite = {
   id: "tanakh",
-  name: "The Tanakh Reader",
-  shortName: "Tanakh Reader",
-  homeTitle: "The Tanakh Reader: the Hebrew Bible in Hebrew and English",
+  name: "Hebrew Bible",
+  shortName: "Hebrew Bible",
+  homeTitle: "Hebrew Bible: the Tanakh in Hebrew and English",
   description: "Read the whole Hebrew Bible, Torah, Prophets and Writings, in Hebrew with the Jewish Publication " +
     "Society’s 1917 English, word-by-word grammar from the Open Scriptures Hebrew Bible, Brown–Driver–Briggs and " +
     "full-text search.",

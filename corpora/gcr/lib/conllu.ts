@@ -1,4 +1,4 @@
-// Reads a vendored German CoNLL-U work (from UDPipe 2 german-gsd) for the Conservative Revolution Reader.
+// Reads a vendored German CoNLL-U work (from UDPipe 2 german-gsd) for the Conservative Revolution edition.
 // Strict: every sentence's tokens must rebuild `# text` character for character, and every paragraph must appear in
 // ascending order. German preposition-article contractions (im = in + dem, zum = zu + dem, etc.) expand via MWT ranges.
 import { normalizeGermanMorph } from "../../../packs/deu/build/morph";

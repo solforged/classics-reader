@@ -1,4 +1,4 @@
-// The Classical Scholarship Reader: the founding works of nineteenth-century classical scholarship in German beside new
+// Mommsen, Staatsrecht: the founding works of nineteenth-century classical scholarship in German beside new
 // English translations. Its first collection is Theodor Mommsen's Römisches Staatsrecht (3rd ed., 1887), from the
 // prefaces through the opening chapters of Die Magistratur.
 import type { ReaderSite, WorkInfo } from "../../src/sites/types";
@@ -24,9 +24,9 @@ const section = (work: Pick<WorkInfo, "slug" | "abbr" | "title" | "english" | "s
 
 export const site: ReaderSite = {
   id: "altertum",
-  name: "The Classical Scholarship Reader",
-  shortName: "Scholarship Reader",
-  homeTitle: "The Classical Scholarship Reader: Mommsen’s Römisches Staatsrecht in German and English",
+  name: "Mommsen, Staatsrecht",
+  shortName: "Mommsen",
+  homeTitle: "Mommsen, Staatsrecht: Mommsen’s Römisches Staatsrecht in German and English",
   description: "Read Theodor Mommsen’s Römisches Staatsrecht in German beside a new English translation, with his " +
     "footnotes in both languages, word-by-word grammar, German Wiktionary entries, a Roman-law glossary, and " +
     "full-text search.",

@@ -1,8 +1,8 @@
 // Aligns the Clementine Old Testament (data/clementine/) with the Septuagint word by word (align.ts), for the word
 // panel: the Greek word of the parallel verse that each Latin word stands for, with its gloss. Writes
 // data/septuagint.json.gz, which sources.ts pins (SEPTUAGINT_SHA) and build.ts reads. Run `READER=septuagint bun run
-// fetch` first: the Greek is lxx-morph's analysis of Rahlfs's Septuagint with the Septuagint Reader's corrections
-// (corpora/septuagint/), and the glosses are the Septuagint Reader's, from the Middle Liddell and the LSJ.
+// fetch` first: the Greek is lxx-morph's analysis of Rahlfs's Septuagint with the Septuagint edition's corrections
+// (corpora/septuagint/), and the glosses are the Septuagint edition's, from the Middle Liddell and the LSJ.
 // Usage: bun corpora/vulgate/tools/septuagint.ts
 //
 // Jerome translated most of the Old Testament from the Hebrew, so the Latin does not translate the Greek: the two
@@ -25,7 +25,7 @@ import { align, latinVerses, writeAlignment, type ParallelVerse } from "./align"
 /**
  * The Greek of each book of the Old Testament: lxx-morph's files (corpora/septuagint/books.ts), each with the Greek
  * chapters taken (all by default) and what to add to their numbers for the Latin's. Joshua and Judges are Codex
- * Vaticanus's text, as in the Septuagint Reader; Tobit the longer text of Codex Sinaiticus, nearer the Vulgate's;
+ * Vaticanus's text, as in the Septuagint edition; Tobit the longer text of Codex Sinaiticus, nearer the Vulgate's;
  * Daniel, Susanna and Bel Theodotion's, which the Vulgate's additions translate. Esdras and Nehemias are 2 Esdras,
  * and Baruch 6 is the Letter of Jeremiah.
  */

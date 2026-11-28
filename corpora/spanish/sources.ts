@@ -1,4 +1,4 @@
-// Pinned sources for the Spanish Reader. Each file is checked against its SHA-256 after download.
+// Pinned sources for the Cantar de mio Cid edition. Each file is checked against its SHA-256 after download.
 //
 // The Old Spanish text is Ramón Menéndez Pidal's Poema de mio Cid (Madrid, La Lectura, 1913; public domain),
 // transcribed for this reader from the Internet Archive's scan (SCAN) by tools/ and kept in data/pidal.txt, pinned by

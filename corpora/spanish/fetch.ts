@@ -1,4 +1,4 @@
-// Downloads the pinned sources of the Spanish Reader (sources.ts) into .cache/sources/spanish and checks the text, the
+// Downloads the pinned sources of the Cantar de mio Cid edition (sources.ts) into .cache/sources/spanish and checks the text, the
 // tags and the Wiktionary extracts kept in data/; with --kaikki, rewrites the extracts from kaikki.org's current
 // dumps: the Old Spanish entries whose word is one of the tags' Old Spanish lemmas, and the
 // Spanish entries of their modern lemmas.

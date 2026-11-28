@@ -1,9 +1,9 @@
-// Pinned sources for the Vulgate Reader. Each file is checked against its SHA-256 after download.
+// Pinned sources for the Vulgate edition. Each file is checked against its SHA-256 after download.
 //
 // PROIEL's Vulgate New Testament (Dag Haug and others; PROIEL XML, CC BY-NC-SA 4.0 by the file's own <license-url>):
 // the Bible Foundation and On-Line Book Initiative's electronic Vulgate as Perseus published it, without punctuation,
 // with every sentence's annotation reviewed. PROIEL's Greek New Testament is read for the lemmas of the Greek tokens
-// the Latin tokens are aligned with. Both as Syntacticus republishes them, at the Old Church Slavonic Reader's commit;
+// the Latin tokens are aligned with. Both as Syntacticus republishes them, at the Codex Marianus edition's commit;
 // Dodson's lexicon is that reader's file and pin.
 //
 // eBible.org's Douay-Rheims (the American edition of 1899 of Challoner's revision, public domain) and Clementine
@@ -18,11 +18,11 @@
 // pinned here.
 //
 // The Old Testament's alignment with the Septuagint (tools/septuagint.ts), made once from lxx-morph's analysis of
-// Rahlfs's Septuagint (Seth Kushniryk, CC BY 4.0) as the Septuagint Reader corrects it, with the glosses of its Greek
+// Rahlfs's Septuagint (Seth Kushniryk, CC BY 4.0) as the Septuagint edition corrects it, with the glosses of its Greek
 // lemmas from the Middle Liddell (CC BY-SA 4.0) and the LSJ: kept gzipped in data/septuagint.json.gz, pinned here.
 //
 // The Old Testament's alignment with the Hebrew (tools/hebrew.ts), made once from the Westminster Leningrad Codex
-// (public domain) with the Open Scriptures Hebrew Bible's lemmas (CC BY 4.0), as the Tanakh Reader reads them, and the
+// (public domain) with the Open Scriptures Hebrew Bible's lemmas (CC BY 4.0), as the Hebrew Bible edition reads them, and the
 // glosses of its lemmas from Brown–Driver–Briggs or else the lexical index (public domain; the Open Scriptures Hebrew
 // Lexicon's encoding, CC BY 4.0): kept gzipped in data/hebrew.json.gz, pinned here.
 import { PROIEL_COMMIT, SOURCES as SLAVONIC } from "../slavonic/sources";

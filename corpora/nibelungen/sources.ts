@@ -1,4 +1,4 @@
-// Pinned sources for the Nibelungenlied Reader. Each file is checked against its SHA-256 after download.
+// Pinned sources for the Nibelungenlied edition. Each file is checked against its SHA-256 after download.
 //
 // MHDBDB (Mittelhochdeutsche Begriffsdatenbank, Salzburg; CC BY-NC-SA 4.0): manuscript B of the Nibelungenlied in
 // Bartsch and de Boor's text, every word lemmatized, as TEI, and the lexicon its lemmas point to; from the

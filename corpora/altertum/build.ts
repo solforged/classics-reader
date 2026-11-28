@@ -1,4 +1,4 @@
-// Builds the Classical Scholarship Reader into generated/altertum/. Run `READER=altertum bun run fetch` first.
+// Builds the Mommsen edition into generated/altertum/. Run `READER=altertum bun run fetch` first.
 //
 // Reads the German source TSVs (data/de/<work>.tsv: one record per row, cut at the 1887 page breaks), checks each
 // record character for character against its UDPipe 2 CoNLL-U (data/conllu/), pairs it with the English of the same

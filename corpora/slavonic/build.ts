@@ -1,4 +1,4 @@
-// Builds the Old Church Slavonic Reader into generated/slavonic/. Run `READER=slavonic bun run fetch` first.
+// Builds the Codex Marianus edition into generated/slavonic/. Run `READER=slavonic bun run fetch` first.
 // The Codex Marianus's four Gospels from the PROIEL treebank, a row per King James verse (scripts/core/proiel-bible.ts).
 import { join } from "node:path";
 import { pack } from "../../packs/chu";

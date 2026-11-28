@@ -1,4 +1,4 @@
-// The books of the Septuagint Reader in the order of Rahlfs's edition: each one's slug, its file in lxx-morph
+// The books of the Septuagint in the order of Rahlfs's edition: each one's slug, its file in lxx-morph
 // (db/seeds/lxx_morph/<file>.json, which also names it in alignment.ts and annotation.ts), its page on Greek Wikisource,
 // its book in eBible's Brenton ("" for the books Brenton does not translate), its citation abbreviation after "LXX"
 // (the SBL Handbook of Style's, with Rahlfs's sigla for the books he prints twice), its English and Greek titles,

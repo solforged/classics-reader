@@ -672,7 +672,7 @@ export function bogdanovHedges(ru: string, en: string): string[] {
   });
 }
 
-/** Audit the Bogdanov Reader's English against the vendored Russian CoNLL-U. */
+/** Audit the Bogdanov edition's English against the vendored Russian CoNLL-U. */
 export function auditBogdanov(): CheckResult {
   const errors: string[] = [];
   const words = (s: string): number => s.split(/\s+/u).filter(Boolean).length;

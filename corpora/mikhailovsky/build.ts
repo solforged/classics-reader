@@ -1,4 +1,4 @@
-// Builds the Mikhailovsky Reader into generated/mikhailovsky/. Run `READER=mikhailovsky bun run fetch` first.
+// Builds the Mikhailovsky edition into generated/mikhailovsky/. Run `READER=mikhailovsky bun run fetch` first.
 //
 // Reads N. K. Mikhailovsky's «Герои и толпа» (1882, Sections I–X) from the pinned Russian Wikisource wikitext,
 // verifies each section's paragraphs character for character against the vendored UDPipe 2 CoNLL-U under data/conllu/,

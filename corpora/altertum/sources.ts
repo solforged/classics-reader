@@ -1,4 +1,4 @@
-// Sources of the Classical Scholarship Reader.
+// Sources for Mommsen’s Staatsrecht.
 //
 // German text: Theodor Mommsen, Römisches Staatsrecht, Bd. 1 (3rd ed., Leipzig: S. Hirzel, 1887), transcribed from the
 // Google scan of the University of Michigan copy on the Internet Archive (SCAN below) and checked against its page

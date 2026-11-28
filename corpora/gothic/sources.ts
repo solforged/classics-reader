@@ -1,10 +1,10 @@
-// Pinned sources for the Gothic Reader. Each file is checked against its SHA-256 after download.
+// Pinned sources for the Gothic Bible edition. Each file is checked against its SHA-256 after download.
 //
 // PROIEL's Gothic Bible (Michael Frotscher, Corinna Scheungraber, Marek Majer and others; PROIEL XML, CC BY-NC-SA 4.0
 // by the file's own <license-url>): Streitberg's text (Die gotische Bibel, 1919) as the Wulfila Project (Tom De Herdt,
 // Antwerp) digitized it, with every sentence's annotation reviewed. PROIEL's Greek New Testament is read for the lemmas
-// of the Greek tokens the Gothic tokens are aligned with. Both as Syntacticus republishes them, at the Old Church
-// Slavonic Reader's commit; the King James Version and Dodson's lexicon are that reader's files and pins.
+// of the Greek tokens the Gothic tokens are aligned with. Both use the Syntacticus commit pinned for Codex Marianus,
+// which also supplies the King James Version and Dodson's lexicon.
 //
 // Wiktionary's Gothic entries (CC BY-SA 4.0), as extracted by kaikki.org: the build reads an extract kept in
 // data/wiktionary.jsonl, pinned here; `bun corpora/gothic/fetch.ts --kaikki` rewrites it from the current dump.

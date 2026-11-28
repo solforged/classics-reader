@@ -1,4 +1,4 @@
-// Builds the Bogdanov Reader into generated/bogdanov/. Run `READER=bogdanov bun run fetch` first.
+// Builds the Bogdanov edition into generated/bogdanov/. Run `READER=bogdanov bun run fetch` first.
 //
 // Reads A. A. Bogdanov's Empiriomonism (Books I–III, Respublika 2003) and Tektology (Ekonomika 1989) from the pinned
 // FB2 archives, verifies each section's paragraphs character for character against the vendored UDPipe 2 CoNLL-U

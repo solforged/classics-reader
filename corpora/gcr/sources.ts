@@ -1,4 +1,4 @@
-// Pinned sources for the Conservative Revolution Reader. Each file is checked against its SHA-256 on fetch and build.
+// Pinned sources for the Conservative Revolution edition. Each file is checked against its SHA-256 on fetch and build.
 //
 // German texts: curated opening slices from OCR transcriptions verified against the original print editions
 // (Moeller van den Bruck 1922/1931, Jünger 1961 [1930], Freyer 1930, Spengler 1965), vendored as paragraph TSVs under

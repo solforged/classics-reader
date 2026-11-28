@@ -1,5 +1,5 @@
 // Reads eBible's verse-per-line files: "MAT 1:1 Liber generationis Jesu Christi …", a verse to a line under eBible's
-// book codes (books.ts). The Vulgate Reader reads two: the Douay-Rheims (engDRA) and the Clementine Vulgate (latVUC).
+// book codes (books.ts). The Vulgate edition reads two: the Douay-Rheims (engDRA) and the Clementine Vulgate (latVUC).
 
 export interface VplVerse {
   chapter: number;

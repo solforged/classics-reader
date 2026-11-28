@@ -2,7 +2,7 @@
 // and Codex Marianus with the token of its Greek New Testament (Tischendorf's text) that it translates. A reader's
 // build counts, for each lemma of its text, the Greek lemmas its tokens translate, and shows them as a dictionary
 // (λέγω in 884 of 1,022 places), each glossed from Dodson's lexicon of the Greek New Testament: for languages whose
-// dictionaries are thin, the Greek says what a word means where it is used. The Vulgate Reader counts the same way the
+// dictionaries are thin, the Greek says what a word means where it is used. The Vulgate edition counts the same way the
 // Hebrew's and the Septuagint's lemmas aligned with its Old Testament (corpora/vulgate/tools/align.ts).
 import type { Article } from "../../../src/lib/dict";
 
@@ -28,7 +28,7 @@ const loose = (word: string): string => word.normalize("NFD").replace(/\p{M}/gu,
  * Jeffrey Dodson's Greek lexicon of the New Testament (public domain; TEI of the Biblical Humanities repository). Its
  * short English gloss of each headword: by headword, and by the headword without accents for a lemma spelled
  * otherwise; a headword with two entries (two Strong's numbers) joins their glosses. And each entry by its Strong's
- * number, for a text that numbers its words (the Greek New Testament Reader's).
+ * number, for a text that numbers its words (the Greek New Testament).
  */
 export class DodsonLexicon {
   private readonly exact = new Map<string, string[]>();

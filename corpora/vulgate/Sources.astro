@@ -1,5 +1,5 @@
 ---
-// Sources and licences of the Vulgate Reader (src/pages/sources.astro).
+// Sources and licences of the Vulgate edition (src/pages/sources.astro).
 import { CLEMENTINE_ROWS, JOINED, PARTIAL, RENUMBER } from "./alignment";
 import { CLEMENTINE_SHA, HEBREW_SHA, MODEL, PROIEL_COMMIT, SEPTUAGINT_SHA, SOURCES, WIKTIONARY_SHA } from "./sources";
 
@@ -68,7 +68,7 @@ const pins = Object.entries(SOURCES).map(([file, [url, sha, member]]) => ({ file
   <dt>Morphology</dt>
   <dd>
     PROIEL’s tags are converted to Universal Dependencies (<code>scripts/core/proiel-morph.ts</code>; the build stops on
-    any tag or value the conversion does not know) in the features the Latin Reader takes from LASLA
+    any tag or value the conversion does not know) in the features the Latin reader takes from LASLA
     (<code>corpora/vulgate/latin.ts</code>): a tense is a tense and an aspect (the perfect is past and perfective, the
     imperfect past and imperfective, the future participle prospective), a verb whose lemma ends in <i>-or</i> is
     deponent, and the superlative is absolute. <i>sum</i> is the auxiliary.
@@ -93,7 +93,7 @@ const pins = Object.entries(SOURCES).map(([file, [url, sha, member]]) => ({ file
     the Hebrew is the text the Greek translates. The Hebrew is the Westminster Leningrad Codex (public domain) with the
     lemmas of the Open Scriptures Hebrew Bible
     (<a href="https://github.com/openscriptures/morphhb">morphhb</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>),
-    as the Tanakh Reader reads them.
+    as presented in the Hebrew Bible edition.
   </dd>
   <dd>
     <code>tools/hebrew.ts</code> aligned them once, as <code>tools/septuagint.ts</code> aligned the Septuagint (below),
@@ -111,7 +111,7 @@ const pins = Object.entries(SOURCES).map(([file, [url, sha, member]]) => ({ file
   </dd>
   <dt>Brown–Driver–Briggs</dt>
   <dd>
-    The Hebrew lemmas are shown and glossed as the Tanakh Reader shows and glosses them: the headword of their entry in
+    The Hebrew lemmas follow the Hebrew Bible edition: the headword of their entry in
     the Open Scriptures lexicon, numbered where entries share it (<span lang="hbo" dir="rtl">מֶלֶךְ¹</span>), with the
     first definition of its entry in Brown–Driver–Briggs (1906, public domain) or else the lexicon’s own gloss,
     as the <a href="https://github.com/openscriptures/HebrewLexicon">Open Scriptures Hebrew Lexicon</a> encodes them
@@ -142,8 +142,8 @@ const pins = Object.entries(SOURCES).map(([file, [url, sha, member]]) => ({ file
     Old Latin, which was translated from the Greek. For each lemma of the Old Testament the word panel lists the
     Septuagint’s lemmas that stand in the same place, counted and chosen as in the New Testament. The Greek is Rahlfs’s
     Septuagint (1935) as <a href="https://github.com/OpenScriptorium/lxx-morph">lxx-morph</a> (Seth
-    Kushniryk, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) analyses it, with the Septuagint
-    Reader’s corrections: Joshua and Judges in the text of Codex Vaticanus, Tobit in the longer text of Codex
+    Kushniryk, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) analyses it, with the
+    Septuagint edition’s corrections: Joshua and Judges in the text of Codex Vaticanus, Tobit in the longer text of Codex
     Sinaiticus, Daniel, Susanna and Bel in Theodotion’s version, 2 Esdras for Esdras and Nehemias, and the Letter of
     Jeremiah for Baruch 6.
   </dd>
@@ -163,7 +163,7 @@ const pins = Object.entries(SOURCES).map(([file, [url, sha, member]]) => ({ file
   </dd>
   <dt>The Middle Liddell and the LSJ</dt>
   <dd>
-    The Septuagint’s lemmas are glossed as the Septuagint Reader glosses them, with the first translation in their
+    The Septuagint’s lemmas are glossed as in the Septuagint edition, with the first translation in their
     entry in the Middle Liddell or else the LSJ (Perseus Digital
     Library, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Names and the Hebrew words
     the Septuagint transliterates have no gloss.

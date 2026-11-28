@@ -1,4 +1,4 @@
-// The Gothic Reader: what survives of Wulfila's Bible, the Gospels from the Codex Argenteus and the Epistles of Paul
+// Gothic Bible: what survives of Wulfila's Bible, the Gospels from the Codex Argenteus and the Epistles of Paul
 // from the Ambrosian palimpsests, in Streitberg's text with the PROIEL treebank's reviewed annotation, a row for each
 // verse beside the King James Version.
 import type { ReaderSite, WorkInfo } from "../../src/sites/types";
@@ -15,9 +15,9 @@ const book = (slug: string, abbr: string, name: string, title: string, summary: 
 
 export const site: ReaderSite = {
   id: "gothic",
-  name: "The Gothic Reader",
-  shortName: "Gothic Reader",
-  homeTitle: "The Gothic Reader: Wulfila’s Bible in Gothic",
+  name: "Gothic Bible",
+  shortName: "Gothic Bible",
+  homeTitle: "Gothic Bible: Wulfila’s Bible in Gothic and English",
   description: "Read what survives of Wulfila’s Gothic Bible, the Gospels and the Epistles of Paul, beside the King James " +
     "Version, with word-by-word grammar from the PROIEL treebank, the Greek each word translates, Wiktionary entries, " +
     "Gothic letters and full-text search.",

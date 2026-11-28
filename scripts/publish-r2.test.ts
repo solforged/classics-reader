@@ -55,8 +55,8 @@ const SAMPLE_CATALOG: PackCatalog = {
     },
     {
       id: "edda",
-      name: "Edda",
-      shortName: "Edda",
+      name: "Eddas",
+      shortName: "Eddas",
       eyebrow: "",
       pack: "non",
       language: "Old Norse",

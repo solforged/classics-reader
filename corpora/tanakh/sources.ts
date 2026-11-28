@@ -1,4 +1,4 @@
-// Pinned sources for the Tanakh Reader. Each file is checked against its SHA-256 after download.
+// Pinned sources for the Hebrew Bible edition. Each file is checked against its SHA-256 after download.
 //
 // Open Scriptures Hebrew Bible (OSHB, morphhb): the Westminster Leningrad Codex text (public domain) with the OSHB
 // Parsing Project's lemma and morphology for every word (CC BY 4.0), pinned to the commit below.

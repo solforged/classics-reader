@@ -1,4 +1,4 @@
-// Pinned sources for the Dante Reader. Every download is checked against its SHA-256; fetch.ts keeps what the build
+// Pinned sources for the Commedia edition. Every download is checked against its SHA-256; fetch.ts keeps what the build
 // reads under .cache/sources/dante.
 //
 // UD_Italian-Old (Universal Dependencies v2.18, commit below), CC BY-SA 4.0: the whole Commedia in Petrocchi's text

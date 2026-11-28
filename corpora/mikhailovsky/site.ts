@@ -1,4 +1,4 @@
-// The Mikhailovsky Reader: N. K. Mikhailovsky's «Герои и толпа» (Heroes and the Crowd, 1882), all ten sections (I–X),
+// Mikhailovsky: N. K. Mikhailovsky's «Герои и толпа» (Heroes and the Crowd, 1882), all ten sections (I–X),
 // in Russian beside a new paragraph-aligned English translation.
 //
 // Structure. One collection for the 1882 treatise ("heroes-and-the-crowd", leaving room for the 1884–1893 follow-up
@@ -115,9 +115,9 @@ const SECTION_SPECS: readonly Pick<WorkInfo, "slug" | "abbr" | "title" | "englis
 
 export const site: ReaderSite = {
   id: "mikhailovsky",
-  name: "The Mikhailovsky Reader",
-  shortName: "Mikhailovsky Reader",
-  homeTitle: "The Mikhailovsky Reader: Nikolay Mikhailovsky’s Heroes and the Crowd in Russian and English",
+  name: "Mikhailovsky",
+  shortName: "Mikhailovsky",
+  homeTitle: "Mikhailovsky: Nikolay Mikhailovsky’s Heroes and the Crowd in Russian and English",
   description: "Read Nikolay Mikhailovsky’s complete Heroes and the Crowd (Герои и толпа, 1882, Sections I–X) in " +
     "Russian beside a new English translation, with word-by-word grammar, Russian Wiktionary entries, a " +
     "socio-psychological glossary, and full-text search.",

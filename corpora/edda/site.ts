@@ -1,4 +1,4 @@
-// The Edda Reader: the Poetic and Prose Eddas in Old Norse with Bellows's and Brodeur's English.
+// Eddas: the Poetic and Prose Eddas in Old Norse with Bellows's and Brodeur's English.
 import { GROUPS, WORKS, type WorkDef } from "./catalog";
 import type { ReaderSite } from "../../src/sites/types";
 
@@ -20,9 +20,9 @@ function sources(def: WorkDef): { non: string; en: string } {
 
 export const site: ReaderSite = {
   id: "edda",
-  name: "The Edda Reader",
-  shortName: "Edda Reader",
-  homeTitle: "The Edda Reader: the Poetic and Prose Eddas in Old Norse and English",
+  name: "Eddas",
+  shortName: "Eddas",
+  homeTitle: "Eddas: the Poetic and Prose Eddas in Old Norse and English",
   description: "The Poetic and Prose Eddas in Old Norse with facing English translations, click-to-parse words, " +
     "a Zoëga glossary, stanza citation and full-text search.",
   eyebrow: "Eddukvæði · Snorra Edda",

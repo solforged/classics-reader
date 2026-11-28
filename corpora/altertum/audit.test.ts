@@ -1,4 +1,4 @@
-// Audits the English of the Classical Scholarship Reader against the German it translates: every row and footnote has
+// Audits the English of Mommsen’s Staatsrecht against the German it translates: every row and footnote has
 // English of a plausible length (a dropped clause shows as a short row), and wherever a term of data/terms.tsv occurs in
 // the German of a row, one of its fixed renderings occurs in the English of that row.
 import { describe, expect, test } from "bun:test";

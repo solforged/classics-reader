@@ -1,4 +1,4 @@
-// The Hebrew Bible as the Tanakh Reader reads it, for its build and for the Vulgate's alignment with the Hebrew
+// The Hebrew Bible text, for its build and for the Vulgate's alignment with the Hebrew
 // (corpora/vulgate/tools/hebrew.ts): OSHB's books with the fixes alignment.ts lists, each written word divided into
 // its morphemes and their lexicon keys (packs/hbo/build/morph.ts), and each key's lemma as shown, with its gloss.
 import type { Element } from "@xmldom/xmldom";
@@ -33,7 +33,7 @@ export interface HebrewBible {
   gloss: (key: string) => string;
 }
 
-/** Reads OSHB and the lexicon from the Tanakh Reader's cache; `read` takes a path in it. */
+/** Reads OSHB and the lexicon from the Hebrew Bible edition's cache; `read` takes a path in it. */
 export async function readHebrewBible(read: (rel: string) => Promise<string>): Promise<HebrewBible> {
   const lexicalIndex = parseLexicalIndex(await read("lexicon/LexicalIndex.xml"));
   const augIndex = parseAugIndex(await read("lexicon/AugIndex.xml"));

@@ -1,4 +1,4 @@
-// Pinned sources for the Old English Reader. Each file is checked against its SHA-256 after download.
+// Pinned sources for the Old English edition. Each file is checked against its SHA-256 after download.
 //
 // ISWOC (the Oslo treebank of Old English: Bech and Eide 2014), PROIEL XML, CC BY-NC-SA 4.0 (each file's own
 // <license-url>). Apollonius of Tyre (apt) is Goolden's 1958 text, the Gospel of Mark (wscp) Skeat's edition of

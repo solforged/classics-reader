@@ -1,4 +1,4 @@
-// The Vulgate Reader: the Latin Bible, a row for each verse of the Douay-Rheims. The New Testament is the PROIEL
+// Vulgate: the Latin Bible, a row for each verse of the Douay-Rheims. The New Testament is the PROIEL
 // treebank's reviewed annotation and, where it lacks a verse, the Clementine Vulgate tagged by UDPipe; the Old
 // Testament is the Clementine tagged by UDPipe.
 import type { ReaderSite, WorkInfo } from "../../src/sites/types";
@@ -19,9 +19,9 @@ const CC_BY_NC_SA = '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/
 
 export const site: ReaderSite = {
   id: "vulgate",
-  name: "The Vulgate Reader",
-  shortName: "Vulgate Reader",
-  homeTitle: "The Vulgate Reader: the Bible in Latin",
+  name: "Vulgate",
+  shortName: "Vulgate",
+  homeTitle: "Vulgate: the Bible in Latin and English",
   description: "Read the Vulgate, the Latin Bible of the Western Church, beside the Douay-Rheims, with word-by-word " +
     "grammar, the Greek each word of the New Testament translates, the Hebrew and the Septuagint beside each word of " +
     "the Old, Wiktionary entries and full-text search.",

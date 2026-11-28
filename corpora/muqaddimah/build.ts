@@ -1,4 +1,4 @@
-// Builds the Muqaddimah Reader into generated/muqaddimah/. Run `READER=muqaddimah bun run fetch` first.
+// Builds the Muqaddimah edition into generated/muqaddimah/. Run `READER=muqaddimah bun run fetch` first.
 //
 // Nine works (the author's preface, the Introduction, the Book One preface and the six prefatory discussions), one row
 // per row of lib/openiti.ts: a paragraph of the edition (a long one cut at sentence ends into rows of at most about 250
@@ -8,8 +8,8 @@
 // CoNLL-U tags (paragraph by paragraph, verse line by verse line); the CoNLL-U, units.json and the Wiktionary extract
 // are vendored and pinned by hash, so a reviewed replacement is a copy into data/ and an update of the pins.
 //
-// The words. A written word is one piece with one analysis per syntactic word of its clitic cluster, as the Genesis
-// Reader gives a Hebrew word one analysis per morpheme; every analysis shows the word's own vocalized form (the edition
+// The words. A written word is one piece with one analysis per syntactic word of its clitic cluster, as the Hebrew Bible
+// edition gives a Hebrew word one analysis per morpheme; every analysis shows the word's own vocalized form (the edition
 // has no vowels) as its segmented form. A lemma's root shows beside it in the word panel (DictHit.reading). Every
 // lemma is looked up in Lane's Lexicon (by root) and Wiktionary (packs/ara/build/lexicon.ts); the build fails if too few
 // words have an entry, and if an exception table of the Arabic pack went unused.

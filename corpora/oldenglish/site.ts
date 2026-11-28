@@ -1,4 +1,4 @@
-// The Old English Reader: two prose texts in the West Saxon of about 1000, with ISWOC's gold annotation and
+// Old English: two prose texts in the West Saxon of about 1000, with ISWOC's gold annotation and
 // Bosworth–Toller's dictionary: the story of Apollonius of Tyre (rows are the treebank's 22 chapters, with Benjamin
 // Thorpe's translation cut to fit) and the West-Saxon Gospel of Mark (a row for each verse, with the King James English).
 import type { ReaderSite } from "../../src/sites/types";
@@ -7,9 +7,9 @@ const GROUPS = ["Romance", "Gospel"] as const;
 
 export const site: ReaderSite = {
   id: "oldenglish",
-  name: "The Old English Reader",
-  shortName: "Old English Reader",
-  homeTitle: "The Old English Reader: Apollonius of Tyre and the Gospel of Mark in Old English",
+  name: "Old English",
+  shortName: "Old English",
+  homeTitle: "Old English: Apollonius of Tyre and the Gospel of Mark in Old English and English",
   description: "Read Apollonius of Tyre and the West-Saxon Gospel of Mark in Old English with English translations, " +
     "word-by-word grammar from the ISWOC treebank, Bosworth–Toller dictionary entries and full-text search.",
   eyebrow: "Ænglisc · Old English prose",

@@ -1,4 +1,4 @@
-// Pinned sources for the Bogdanov Reader. Each file is checked against its SHA-256 on fetch and build.
+// Pinned sources for the Bogdanov edition. Each file is checked against its SHA-256 on fetch and build.
 //
 // Russian text: A. A. Bogdanov, Эмпириомонизм. Статьи по философии (Books I–III, 1904–1906), V. N. Sadovsky's
 // Respublika edition (Moscow, 2003), distributed as structured FictionBook XML (FB2) by RoyalLib.

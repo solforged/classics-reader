@@ -181,7 +181,7 @@ describe("FTS5 query builder & snippet highlighter", () => {
 describe("web shell pure HTML renderers", () => {
   const site: PackedSiteMeta = {
     id: "machiavelli",
-    name: "The Machiavelli Reader",
+    name: "Machiavelli",
     shortName: "Machiavelli",
     eyebrow: "Test",
     lede: "",

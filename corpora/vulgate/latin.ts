@@ -1,4 +1,4 @@
-// How the Vulgate Reader reads PROIEL's Latin: the tag conversion's rules (scripts/core/proiel-morph.ts), restated in
+// How the Vulgate edition reads PROIEL's Latin: the tag conversion's rules (scripts/core/proiel-morph.ts), restated in
 // the features the Latin pack labels, which are LASLA's (packs/lat/morph.ts), and the lemma the reader shows.
 import { fold } from "../../packs/lat/spelling";
 import type { ProielRules } from "../../scripts/core/proiel-morph";

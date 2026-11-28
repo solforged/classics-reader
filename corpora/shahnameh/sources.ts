@@ -1,4 +1,4 @@
-// Pinned sources for the Shahnameh Reader (Ferdowsi's Shāhnāma: the story of Rostam and Sohrab). Downloads are checked
+// Pinned sources for the Shahnameh edition (Ferdowsi's Shāhnāma: the story of Rostam and Sohrab). Downloads are checked
 // against their SHA-256; fetch.ts keeps what the build reads under .cache/sources/shahnameh. The morphology, the English
 // and the alignment are not downloaded: they are checked into data/.
 //

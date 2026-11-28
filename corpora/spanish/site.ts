@@ -1,4 +1,4 @@
-// The Spanish Reader: the Cantar de mio Cid in Ramón Menéndez Pidal's critical text (1913), tagged by a language model,
+// Cantar de mio Cid: the Cantar de mio Cid in Ramón Menéndez Pidal's critical text (1913), tagged by a language model,
 // beside R. Selden Rose and Leonard Bacon's verse translation (1919), a laisse to a row and a work to each of the three
 // cantares.
 import type { ReaderSite, WorkInfo } from "../../src/sites/types";
@@ -36,9 +36,9 @@ const works: WorkInfo[] = CANTARES.map(([title, english, summary], i) => ({
 
 export const site: ReaderSite = {
   id: "spanish",
-  name: "The Spanish Reader",
-  shortName: "Spanish Reader",
-  homeTitle: "The Spanish Reader: the Cantar de mio Cid in Old Spanish and English",
+  name: "Cantar de mio Cid",
+  shortName: "Cid",
+  homeTitle: "Cantar de mio Cid: the Cantar de mio Cid in Old Spanish and English",
   description: "Read the Cantar de mio Cid in Old Spanish beside Rose and Bacon’s verse translation, laisse by " +
     "laisse, with machine-tagged lemmas and grammar, Wiktionary entries for the old and the modern word, and " +
     "full-text search.",

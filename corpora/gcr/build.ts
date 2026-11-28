@@ -1,4 +1,4 @@
-// Builds the Conservative Revolution Reader into generated/gcr/. Run `READER=gcr bun run fetch` first.
+// Builds the Conservative Revolution edition into generated/gcr/. Run `READER=gcr bun run fetch` first.
 //
 // Reads the five pinned German opening texts (corpora/gcr/data/de/*.tsv), verifies each paragraph character for
 // character against the vendored UDPipe 2 CoNLL-U under data/conllu/, pairs them with the parallel English TSVs under

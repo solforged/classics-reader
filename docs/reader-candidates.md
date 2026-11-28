@@ -16,7 +16,7 @@ Each linked plan names a first passage, source and translation leads, what the c
 
 The baseline is the [reader list](../README.md) and [registry](../src/sites/registry.ts) at `71a9501` (13 readers, nine packs). Completing Homer or Vergil is a separate choice. Herodotus and Thucydides have work underway separately; Gothic and Old Church Slavonic readers also exist on a topic branch. None is counted as a new start here. Boethius's *Consolation of Philosophy*, once a candidate here, is now a collection of the Latin reader.
 
-The *Shahnameh*, also once a candidate, is now the Shahnameh Reader: Rostam and Sohrab, on a Persian pack.
+The *Shahnameh*, also once a candidate, now has an edition with Rostam and Sohrab, on a Persian pack.
 
 ## What counts as a working backbone?
 

@@ -102,8 +102,8 @@ const divisions: readonly (Pick<WorkInfo, "slug" | "abbr" | "title" | "english" 
 ];
 
 export const site: ReaderSite = {
-  id: ID, name: "The French History Reader", shortName: "French History",
-  homeTitle: "The French History Reader · Jules Michelet in French and English",
+  id: ID, name: "Michelet, Histoire de France", shortName: "Michelet",
+  homeTitle: "Michelet, Histoire de France: volume I in French and English",
   eyebrow: "Jules Michelet · Histoire de France, tome I",
   description: "Read all of volume I of Michelet’s Histoire de France (1876) beside a new, aligned English draft, including the supplements, contents and 318 notes.",
   lede: "Read the complete first volume in French beside an English draft. Follow the divisions below in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
@@ -118,5 +118,5 @@ export const site: ReaderSite = {
     ...division, collection, levels: [{ name: level, list: true, opening: true }],
     sources: { fr: `${edition}, ${pages}.`, en: english },
   })),
-  notes: { credit: "French History Reader · Draft apparatus", introLabel: "About this division" }, sourceNotes: {},
+  notes: { credit: "Michelet, Histoire de France · Draft apparatus", introLabel: "About this division" }, sourceNotes: {},
 };

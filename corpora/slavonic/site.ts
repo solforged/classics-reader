@@ -1,4 +1,4 @@
-// The Old Church Slavonic Reader: the four Gospels of the Codex Marianus, a Glagolitic manuscript of about 1000, in
+// Codex Marianus: the four Gospels of the Codex Marianus, a Glagolitic manuscript of about 1000, in
 // Jagić's Cyrillic transcription, with the PROIEL treebank's reviewed annotation, a row for each verse beside the
 // King James Version.
 import type { ReaderSite } from "../../src/sites/types";
@@ -10,9 +10,9 @@ const KJV = "King James Version (1611), verse by verse";
 
 export const site: ReaderSite = {
   id: "slavonic",
-  name: "The Old Church Slavonic Reader",
-  shortName: "Old Church Slavonic Reader",
-  homeTitle: "The Old Church Slavonic Reader: the Gospels of the Codex Marianus",
+  name: "Codex Marianus",
+  shortName: "Codex Marianus",
+  homeTitle: "Codex Marianus: the Gospels in Old Church Slavonic and English",
   description: "Read the four Gospels of the Codex Marianus in Old Church Slavonic beside the King James Version, with " +
     "word-by-word grammar from the PROIEL treebank, the Greek each word translates, Wiktionary entries and full-text search.",
   eyebrow: "Codex Marianus · Old Church Slavonic",

@@ -3,7 +3,7 @@
 // Douay-Rheims and Clementine files), the Vulgate's title in the treebank's spelling (Mattheus, Iohannes, Iosue), and
 // the reader's abbreviation, English name and home-page group. The Old Testament's names and abbreviations are the
 // Douay-Rheims's, which follow the Vulgate's (3 Kings is 1 Kings, 1 Paralipomenon 1 Chronicles); its slugs are the
-// usual English ones, as in the Tanakh Reader.
+// usual English ones, as in the Hebrew Bible edition.
 
 export interface VulgateBook {
   slug: string;

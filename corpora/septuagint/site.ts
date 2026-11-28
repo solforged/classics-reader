@@ -1,4 +1,4 @@
-// The Septuagint Reader: the Greek Old Testament in Rahlfs's edition, with the lemmas and morphology of lxx-morph, a
+// Septuagint: the Greek Old Testament in Rahlfs's edition, with the lemmas and morphology of lxx-morph, a
 // row for each verse beside Brenton's English translation.
 import type { ReaderSite, WorkInfo } from "../../src/sites/types";
 import { BOOKS, GROUPS } from "./books";
@@ -18,9 +18,9 @@ const works: WorkInfo[] = BOOKS.map((book) => ({
 
 export const site: ReaderSite = {
   id: "septuagint",
-  name: "The Septuagint Reader",
-  shortName: "Septuagint Reader",
-  homeTitle: "The Septuagint Reader: the Greek Old Testament and English",
+  name: "Septuagint",
+  shortName: "Septuagint",
+  homeTitle: "Septuagint: the Old Testament in Greek and English",
   description: "Read the Septuagint, the Greek Old Testament, in Rahlfs’s edition, beside Brenton’s English translation, " +
     "with word-by-word grammar, the Middle Liddell and the LSJ, inflection tables and full-text search.",
   eyebrow: "Ἡ Παλαιὰ Διαθήκη κατὰ τοὺς Ἑβδομήκοντα · Koine Greek",

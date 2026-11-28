@@ -1,4 +1,4 @@
-// The Bogdanov Reader: Alexander Bogdanov's philosophical and organizational works in Russian beside new parallel
+// Bogdanov: Alexander Bogdanov's philosophical and organizational works in Russian beside new parallel
 // English translations: Empiriomonism (Books I–III, 1904–1906), beginning with Book I, Essay 1, and Tektology (the
 // third edition, 1925–1929), beginning with Chapters I–II.
 //
@@ -26,9 +26,9 @@ const TEKT_ENGLISH = "A new paragraph-aligned English translation, AI-assisted a
 
 export const site: ReaderSite = {
   id: "bogdanov",
-  name: "The Bogdanov Reader",
-  shortName: "Bogdanov Reader",
-  homeTitle: "The Bogdanov Reader: Alexander Bogdanov’s Empiriomonism and Tektology in Russian and English",
+  name: "Bogdanov",
+  shortName: "Bogdanov",
+  homeTitle: "Bogdanov: Alexander Bogdanov’s Empiriomonism and Tektology in Russian and English",
   description: "Read Alexander Bogdanov’s Empiriomonism (Эмпириомонизм, 1904–1906) and Tektology (Тектология, " +
     "1913–1922) in Russian beside new English translations, with word-by-word grammar, Russian Wiktionary entries, a " +
     "glossary of Bogdanov’s terms, and full-text search.",
