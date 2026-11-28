@@ -26,6 +26,9 @@ export const WORK_SLUGS = [
   "preussischer-stil-9",
   "preussischer-stil-10",
   "preussischer-stil-11",
+  "preussischer-stil-12",
+  "preussischer-stil-13",
+  "preussischer-stil-14",
   "drittes-reich-vorwort",
   "drittes-reich-1",
   "drittes-reich-2",
@@ -44,6 +47,7 @@ export const WORK_SLUGS = [
   "abenteuerliches-herz-1f-1",
   "abenteuerliches-herz-1f-2",
   "abenteuerliches-herz-1f-3",
+  "abenteuerliches-herz-1f-4",
   "wirklichkeitswissenschaft-einl",
   "wirklichkeitswissenschaft-1",
   "wirklichkeitswissenschaft-1b",
@@ -53,6 +57,7 @@ export const WORK_SLUGS = [
   "wirklichkeitswissenschaft-2b",
   "wirklichkeitswissenschaft-2c",
   "wirklichkeitswissenschaft-3a",
+  "wirklichkeitswissenschaft-3b",
   "urfragen-flamme",
   "urfragen-erwachen",
   "urfragen-wissen",
@@ -61,12 +66,13 @@ export const WORK_SLUGS = [
   "urfragen-seele",
   "urfragen-instinkt",
   "urfragen-pflanze",
+  "urfragen-leib",
 ] as const;
 
 export type WorkSlug = (typeof WORK_SLUGS)[number];
 
 /** SHA-256 of data/wiktionary.jsonl (updated after `bun corpora/gcr/fetch.ts --kaikki`). */
-export const WIKTIONARY_SHA = "e0ba3cd3a0392601f5370280636e83cb596bbaca072e99afacb6e71fff2f3a62";
+export const WIKTIONARY_SHA = "3d91b9b1be8d04d723467158f9dd92f51226455c40a756171ba7dade2f22ef96";
 
 /** Vendored German source TSVs → SHA-256. */
 export const SOURCE_SHA: Readonly<Record<WorkSlug, string>> = {
@@ -81,6 +87,9 @@ export const SOURCE_SHA: Readonly<Record<WorkSlug, string>> = {
   "preussischer-stil-9": "caf57d5ddd253b82d637288eb3e6dbc4975adb599e42d34842bd603b3215fd27",
   "preussischer-stil-10": "ebdfb11ea87d60d038c362237c1692dde1285d350be3ee992acd060e41c86d91",
   "preussischer-stil-11": "df59ebfcc0b98d0ac84dcb54bf0a5051b0827082761df2e617d27a41a13156e2",
+  "preussischer-stil-12": "6204ff2e70857f246c38ae80c5cca4adec418306a6abce8559ab90e2429e4ad0",
+  "preussischer-stil-13": "301e9d97d2d3a678ee3d2151a870f2e812d2b26f07aebd94f8968ad0a3b9f7c3",
+  "preussischer-stil-14": "a9b2473ec8fae7c92a10bcdcf14f076c8052aa038d0ad69e8acc94453c92e39b",
   "drittes-reich-vorwort": "d9ed829f0ebb4784f1af5cc6f0cc5baef92f0779188958c2b1d20fef0358ec5b",
   "drittes-reich-1": "8f7c4613cde042ac0dd9220ce2c260e1158ab6cff9bb1a6fc5c152babb09d42d",
   "drittes-reich-2": "e9204444cb4636b7877eec0cd3c09d83b830d7f99edd4cbb818b235a1d520847",
@@ -98,7 +107,8 @@ export const SOURCE_SHA: Readonly<Record<WorkSlug, string>> = {
   "abenteuerliches-herz-5": "449544d248b27abc1fab5db65e38bc9e525eae8102e7f9862d631434e3da5986",
   "abenteuerliches-herz-1f-1": "6d666d78c645c632e40532801ef641996bd3b8bba916378b397f9702b181c723",
   "abenteuerliches-herz-1f-2": "6a16be707c04a6b0dd86f856a386652447e0dbe1b8037772825aae24d3e7e14c",
-  "abenteuerliches-herz-1f-3": "220808002189cb8a9af419d0f544c017288a5cee5fd5d8fed4a1b4e750887f07",
+  "abenteuerliches-herz-1f-3": "717ad88445d18f77c6fb44b2020b1a98f851cfe8b4976346d56f2681d1d45973",
+  "abenteuerliches-herz-1f-4": "943e893775055fe117770156fdad8faf42377154733a4027203f275b2a951260",
   "wirklichkeitswissenschaft-einl": "cd0ad5d13fc0ad707df7dde13a5e6687926f39274d6a0604d683086661943859",
   "wirklichkeitswissenschaft-1": "e7c6d150c2f32e9b990ac74671e31c414f6f403288f4cda8e4e602c08dd33725",
   "wirklichkeitswissenschaft-1b": "3e48121b58a86484eb6cd87bb4bf02a59b07d9aa02fc5c9d2d34e1d7926b149c",
@@ -108,6 +118,7 @@ export const SOURCE_SHA: Readonly<Record<WorkSlug, string>> = {
   "wirklichkeitswissenschaft-2b": "b8b5d2178663927a7a40318f15cc21e8876a86e3cf3947cc9801c9609cad72bb",
   "wirklichkeitswissenschaft-2c": "025d06e932d4e5c435ab3875de7cbccf4a4b3283e0f75f58d7114c4fa251b3a4",
   "wirklichkeitswissenschaft-3a": "a390af5c3c8e00bfcedddaa9f0cfc3a0d8def9e53c1e86a35ab4a50f31d2d591",
+  "wirklichkeitswissenschaft-3b": "82dc5fa3662ea8d5c971f722de25e08d8948dcf3be80ac362a2cf53699d44a66",
   "urfragen-flamme": "0a9c3b402ac5e5f191d6745dcdb25729fac9a0278589a139ef93d2fef3eb7991",
   "urfragen-erwachen": "44a63274d6dbc0380a23809bd0523b6be3bf7860e7add91ca2c91e643e0f35f9",
   "urfragen-wissen": "bf1efd9eda5091a9a79d9933ceb1ec5bb835a92523a53e8432b3f3cb0911e97f",
@@ -116,6 +127,7 @@ export const SOURCE_SHA: Readonly<Record<WorkSlug, string>> = {
   "urfragen-seele": "6cc299e5a7d50750aae7fec3352dc7dfe0560dd92359cd2073a356fdc95c7416",
   "urfragen-instinkt": "99198be2f54b395e39bfd64e2d6c038c4411a48e9d37c3a061e4c587074475c9",
   "urfragen-pflanze": "b646cf82cfb1f47b06f9cd5559793c4a7dbbbddf6187e1abf2715fca28252191",
+  "urfragen-leib": "3d9e2aa8a184116bac87d8af8780d622eb0ffa72746a4f73946653d882741a63",
 };
 
 /** Vendored CoNLL-U files → SHA-256. */
@@ -131,6 +143,9 @@ export const CONLLU_SHA: Readonly<Record<WorkSlug, string>> = {
   "preussischer-stil-9": "f1460babe6475e705e5a482631a09d3dac5f84b65e07fb601cf25a684837d298",
   "preussischer-stil-10": "4416ef2ceaa09492b79107db76e29f0444f07559fe22b3fe6c7ae8379f76a2ef",
   "preussischer-stil-11": "946cdae1ea7896565ac486218eab8384cf95f69d127cd9e30e1ccfe832e44dcc",
+  "preussischer-stil-12": "ab9d05f182fe3ec19836cc29725a6f3415c22e39d31b9f01cef3bf0dbc861cd1",
+  "preussischer-stil-13": "3c270993fb5d04bd381ebf045737d6452d4dcceec3124d23d5212b056c7359f4",
+  "preussischer-stil-14": "190ec9e6eceb4e50486850602ed1e6829d812071146188e662ea0a8899b2eb82",
   "drittes-reich-vorwort": "94b0de71c46b6f56aecddbc1e251041c2bd28411b6984be0c68b3ad1823f76e0",
   "drittes-reich-1": "01ff8b69a94409aa526c2cee11416a3109566036ba9d4394f3c3b516fd37a022",
   "drittes-reich-2": "157b08cd6284b6dacf2c751b7c3510c0d962ab2c4cccd3dd86db368184b8830c",
@@ -148,7 +163,8 @@ export const CONLLU_SHA: Readonly<Record<WorkSlug, string>> = {
   "abenteuerliches-herz-5": "bb1a3decc3696e86e8607486d5693e622e4e3b4b3bbd5ec8f727a2b6f44d005e",
   "abenteuerliches-herz-1f-1": "a65148e31fad214c3a56d10fb98ff19103f00daaee559b56a447c2e7163c123e",
   "abenteuerliches-herz-1f-2": "a9da301a1b24057fce678cc32206fdb0b4bcbd0a089286b225a219bd954c2df0",
-  "abenteuerliches-herz-1f-3": "f311d57362d8789468f8ca1607927152aead00b85140bc1591851ddb6cdfb9b9",
+  "abenteuerliches-herz-1f-3": "b184b3b01c9fa924844371f1abca17a769088c978399f8e1aa93cc468c787f0e",
+  "abenteuerliches-herz-1f-4": "c61c8b79a691a281e1a23cdda6143e42861f8c914cf1914a7026391e3a04b911",
   "wirklichkeitswissenschaft-einl": "466c924a01bb2a4528cd492806c28e91b50aae25be208cb3f293fc1c6a7966dd",
   "wirklichkeitswissenschaft-1": "5874d943bf260c64cad7aef9edc61aa98ab87ab5b7538f20bee74b37e5588b52",
   "wirklichkeitswissenschaft-1b": "47669827e5765fbdc4112c8e7b8e2969735cbdc4eec419d96743096098828250",
@@ -158,6 +174,7 @@ export const CONLLU_SHA: Readonly<Record<WorkSlug, string>> = {
   "wirklichkeitswissenschaft-2b": "d5ba8382a0acffd4b8f6fa35cca1b3d4500595770487df48ba75d8956047f002",
   "wirklichkeitswissenschaft-2c": "2772b7b14a8afaf4b1c93a34f62d79d674679a61a02cfd9a9862eb8073e6081c",
   "wirklichkeitswissenschaft-3a": "81c9aee40e6fe72909caf6c84c675b997d8c644b7174b3863562480615485a8a",
+  "wirklichkeitswissenschaft-3b": "464669368b0dd813603ea5bcc6ec32a571512748b2280e5af1afedc52cdcfdb0",
   "urfragen-flamme": "e96316aef4015f126f508490218143a62eef43c7fb3346c6e10256cfe88108b2",
   "urfragen-erwachen": "1a57539773c295256c67977553a136b01ea6facbecda6cffca159796f795eac4",
   "urfragen-wissen": "03e98a7cbb82fd73cd8fdf339e85a0cdb5bff5fbd170fdf41933e10ef6fd77c7",
@@ -166,4 +183,5 @@ export const CONLLU_SHA: Readonly<Record<WorkSlug, string>> = {
   "urfragen-seele": "5cf258948a5bbd2e8aa4bec99e73c91196911111433b0ddc10f9ac388b4503f2",
   "urfragen-instinkt": "313450e9c1dc8f53340386faeb964229a0d83f07a755b8d531bc143ab2e0db50",
   "urfragen-pflanze": "4d08a7d726281a8e994649a0662d7f8655753d2aa872bfad20d532b08be92de4",
+  "urfragen-leib": "398b7efde3c15f14720c8608c51deea14eb0b05379ef5385b77bd7ca664d7888",
 };

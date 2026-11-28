@@ -1,0 +1,2946 @@
+# generator = UDPipe 2, https://lindat.mff.cuni.cz/services/udpipe
+# udpipe_model = german-gsd-ud-2.17-251125
+# udpipe_model_licence = CC BY-NC-SA
+# unit = preussischer-stil-14
+# par = 1
+# sent_id = preussischer-stil-14-p1-s1
+# text = Preußen mußte sein, damit Deutschland werden konnte.
+1	Preußen	Preussen	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+2	mußte	müssen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+3	sein	sein	VERB	VAINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	$,	_	_	_	_	_
+5	damit	damit	SCONJ	KOUS	_	_	_	_	_
+6	Deutschland	Deutschland	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+7	werden	werden	VERB	VAINF	VerbForm=Inf	_	_	_	_
+8	konnte	können	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+9	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = preussischer-stil-14
+# par = 1
+# sent_id = preussischer-stil-14-p1-s2
+# text = Es war seine Kraft, daß es sich zunächst ganz als Selbstzweck empfand, der nur durch zähe Arbeit am Staate verwirklicht werden konnte.
+1	Es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+3	seine	sein	DET	PPOSAT	Case=Nom|Gender=Fem|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+4	Kraft	Kraft	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	daß	daß	SCONJ	KOUS	_	_	_	_	_
+7	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+8	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+9	zunächst	zunächst	ADV	ADV	_	_	_	_	_
+10	ganz	ganz	ADJ	ADV	Degree=Pos	_	_	_	_
+11	als	als	ADP	KOKOM	_	_	_	_	_
+12	Selbstzweck	Selbstzweck	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+13	empfand	empfinden	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	$,	_	_	_	_	_
+15	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+16	nur	nur	ADV	ADV	_	_	_	_	_
+17	durch	durch	ADP	APPR	_	_	_	_	_
+18	zähe	zäh	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+19	Arbeit	Arbeit	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+20-21	am	_	_	_	_	_	_	_	_
+20	an	an	ADP	APPR	_	_	_	_	_
+21	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+22	Staate	Staat	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+23	verwirklicht	verwirklichen	VERB	VVPP	VerbForm=Part	_	_	_	_
+24	werden	werden	AUX	VAINF	VerbForm=Inf|Voice=Pass	_	_	_	_
+25	konnte	können	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 2
+# sent_id = preussischer-stil-14-p2-s1
+# text = Aber es war seine Größe, daß seine Sendung zugleich einen überpersönlichen Zweck einschloß, der nur durch Opfer erfüllt werden konnte, die eine Vaterlandsliebe darbrachte, welche nun nicht mehr preußisch war, sondern deutsch wurde.
+1	Aber	aber	CCONJ	KON	_	_	_	_	_
+2	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+4	seine	sein	DET	PPOSAT	Case=Nom|Gender=Fem|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+5	Größe	Grösse	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	$,	_	_	_	_	_
+7	daß	daß	SCONJ	KOUS	_	_	_	_	_
+8	seine	sein	DET	PPOSAT	Case=Nom|Gender=Fem|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+9	Sendung	Sendung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+10	zugleich	zugleich	ADV	ADV	_	_	_	_	_
+11	einen	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+12	überpersönlichen	überpersönlich	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+13	Zweck	Zweck	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+14	einschloß	einschließen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	$,	_	_	_	_	_
+16	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+17	nur	nur	ADV	ADV	_	_	_	_	_
+18	durch	durch	ADP	APPR	_	_	_	_	_
+19	Opfer	Opfer	NOUN	NN	Case=Acc|Gender=Neut|Number=Plur	_	_	_	_
+20	erfüllt	erfüllen	VERB	VVPP	VerbForm=Part	_	_	_	_
+21	werden	werden	AUX	VAINF	VerbForm=Inf|Voice=Pass	_	_	_	_
+22	konnte	können	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	$,	_	_	_	_	_
+24	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+25	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+26	Vaterlandsliebe	Vaterlandsliebe	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+27	darbrachte	darbringen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	$,	_	_	_	_	_
+29	welche	welcher	DET	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Int,Rel	_	_	_	_
+30	nun	nun	ADV	ADV	_	_	_	_	_
+31	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+32	mehr	mehr	ADV	ADV	_	_	_	_	_
+33	preußisch	preußisch	ADJ	ADJD	Degree=Pos	_	_	_	_
+34	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+35	,	,	PUNCT	$,	_	_	_	_	_
+36	sondern	sondern	CCONJ	KON	_	_	_	_	_
+37	deutsch	deutsch	ADJ	ADJD	Degree=Pos	_	_	_	_
+38	wurde	werden	VERB	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+39	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 3
+# sent_id = preussischer-stil-14-p3-s1
+# text = Schon von den Befreiungskriegen an, in denen zum ersten Male der Geist einer Opferung zur Weihe des Preußischen wurde, erhob sich in dem Grade, wie deutsche Zwecke durch preußische Mittel erreicht wurden, immer wieder vor Preußen die Frage, ob nunmehr der Augenblick gekommen sei, in dem es hinter Deutschland zurücktreten durfte?
+1	Schon	schon	ADV	ADV	_	_	_	_	_
+2	von	von	ADP	APPR	_	_	_	_	_
+3	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+4	Befreiungskriegen	Befreiungskrieg	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+5	an	an	ADP	PTKVZ	_	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	$,	_	_	_	_	_
+7	in	in	ADP	APPR	_	_	_	_	_
+8	denen	der	PRON	PRELS	Case=Dat|Number=Plur|PronType=Dem,Rel	_	_	_	_
+9-10	zum	_	_	_	_	_	_	_	_
+9	zu	zu	ADP	APPR	_	_	_	_	_
+10	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+11	ersten	erst	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing|NumType=Ord	_	_	_	_
+12	Male	Mal	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+13	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+14	Geist	Geist	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+15	einer	ein	DET	ART	Case=Gen|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+16	Opferung	Opferung	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+17-18	zur	_	_	_	_	_	_	_	_
+17	zu	zu	ADP	APPR	_	_	_	_	_
+18	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+19	Weihe	Weihe	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+20	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+21	Preußischen	preußisch	PROPN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+22	wurde	werden	VERB	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	$,	_	_	_	_	_
+24	erhob	erheben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+25	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+26	in	in	ADP	APPR	_	_	_	_	_
+27	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+28	Grade	Grade	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	$,	_	_	_	_	_
+30	wie	wie	ADV	KOUS	PronType=Int	_	_	_	_
+31	deutsche	deutsch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+32	Zwecke	Zweck	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+33	durch	durch	ADP	APPR	_	_	_	_	_
+34	preußische	preußisch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Plur	_	_	_	_
+35	Mittel	Mittel	NOUN	NN	Case=Acc|Gender=Neut|Number=Plur	_	_	_	_
+36	erreicht	erreichen	VERB	VVPP	VerbForm=Part	_	_	_	_
+37	wurden	werden	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	_	_	_	SpaceAfter=No
+38	,	,	PUNCT	$,	_	_	_	_	_
+39	immer	immer	ADV	ADV	_	_	_	_	_
+40	wieder	wieder	ADV	ADV	_	_	_	_	_
+41	vor	vor	ADP	APPR	_	_	_	_	_
+42	Preußen	Preussen	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+43	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+44	Frage	Frage	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+45	,	,	PUNCT	$,	_	_	_	_	_
+46	ob	ob	SCONJ	KOUS	_	_	_	_	_
+47	nunmehr	nunmehr	ADV	ADV	_	_	_	_	_
+48	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+49	Augenblick	Augenblick	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+50	gekommen	kommen	VERB	VVPP	VerbForm=Part	_	_	_	_
+51	sei	sein	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+52	,	,	PUNCT	$,	_	_	_	_	_
+53	in	in	ADP	APPR	_	_	_	_	_
+54	dem	der	PRON	PRELS	Case=Dat|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+55	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+56	hinter	hinter	ADP	APPR	_	_	_	_	_
+57	Deutschland	Deutschland	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+58	zurücktreten	zurücktreten	VERB	VVINF	VerbForm=Inf	_	_	_	_
+59	durfte	dürfen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+60	?	?	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 4
+# sent_id = preussischer-stil-14-p4-s1
+# text = Preußen hatte zu schwere Erfahrungen mit deutschem Reichselend gemacht, um diese Frage nicht zunächst zu verneinen:
+1	Preußen	Preussen	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+2	hatte	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+3	zu	zu	ADV	PTKA	_	_	_	_	_
+4	schwere	schwer	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+5	Erfahrungen	Erfahrung	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+6	mit	mit	ADP	APPR	_	_	_	_	_
+7	deutschem	deutsch	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+8	Reichselend	Reichselend	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+9	gemacht	machen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	$,	_	_	_	_	_
+11	um	um	ADP	KOUI	_	_	_	_	_
+12	diese	dieser	DET	PDAT	Case=Acc|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+13	Frage	Frage	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+14	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+15	zunächst	zunächst	ADV	ADV	_	_	_	_	_
+16	zu	zu	PART	PTKZU	_	_	_	_	_
+17	verneinen	verneinen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+18	:	:	PUNCT	$.	_	_	_	_	_
+
+# unit = preussischer-stil-14
+# par = 4
+# sent_id = preussischer-stil-14-p4-s2
+# text = Preußen war selbst deutsch genug, um nicht ein gesundes Mißtrauen gegen deutsche Entwicklungen zu haben, die sich im Ungewissen verloren: Preußen war Kolonialmacht, die alles, was sie besaß, nicht ererbt, sondern erarbeitet hatte, und deren Menschen mit dem Stolze von Pionieren auf eine Überlieferung, die von ihnen selber geschaffen worden war, an dem politischen und militärischen Werk ihrer Hände festhielten.
+1	Preußen	Preussen	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+2	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+3	selbst	selbst	ADV	ADV	_	_	_	_	_
+4	deutsch	deutsch	ADJ	ADJD	Degree=Pos	_	_	_	_
+5	genug	genug	ADV	ADV	PronType=Ind	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	$,	_	_	_	_	_
+7	um	um	ADP	KOUI	_	_	_	_	_
+8	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+9	ein	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+10	gesundes	gesund	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+11	Mißtrauen	Misstrauen	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+12	gegen	gegen	ADP	APPR	_	_	_	_	_
+13	deutsche	deutsch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+14	Entwicklungen	Entwicklung	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+15	zu	zu	PART	PTKZU	_	_	_	_	_
+16	haben	haben	VERB	VAINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	$,	_	_	_	_	_
+18	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+19	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+20-21	im	_	_	_	_	_	_	_	_
+20	in	in	ADP	APPR	_	_	_	_	_
+21	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+22	Ungewissen	Ungewissen	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+23	verloren	verlieren	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+24	:	:	PUNCT	$.	_	_	_	_	_
+25	Preußen	Preussen	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+26	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+27	Kolonialmacht	Kolonialmacht	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	$,	_	_	_	_	_
+29	die	der	PRON	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+30	alles	alle	DET	PIS	Case=Nom|Gender=Neut|Number=Sing|PronType=Tot	_	_	_	SpaceAfter=No
+31	,	,	PUNCT	$,	_	_	_	_	_
+32	was	was	PRON	PWS	Case=Acc|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+33	sie	sie	PRON	PPER	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+34	besaß	besitzen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+35	,	,	PUNCT	$,	_	_	_	_	_
+36	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+37	ererbt	ererben	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+38	,	,	PUNCT	$,	_	_	_	_	_
+39	sondern	sondern	CCONJ	KON	_	_	_	_	_
+40	erarbeitet	erarbeiten	VERB	VVPP	VerbForm=Part	_	_	_	_
+41	hatte	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+42	,	,	PUNCT	$,	_	_	_	_	_
+43	und	und	CCONJ	KON	_	_	_	_	_
+44	deren	der	PRON	PRELAT	Case=Gen|Number=Plur|PronType=Dem,Rel	_	_	_	_
+45	Menschen	Mensch	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+46	mit	mit	ADP	APPR	_	_	_	_	_
+47	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+48	Stolze	Stolze	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+49	von	von	ADP	APPR	_	_	_	_	_
+50	Pionieren	Pionier	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+51	auf	auf	ADP	APPR	_	_	_	_	_
+52	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+53	Überlieferung	Überlieferung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+54	,	,	PUNCT	$,	_	_	_	_	_
+55	die	der	PRON	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+56	von	von	ADP	APPR	_	_	_	_	_
+57	ihnen	sie	PRON	PPER	Case=Dat|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+58	selber	selber	DET	ADV	PronType=Emp	_	_	_	_
+59	geschaffen	schaffen	VERB	VVPP	VerbForm=Part	_	_	_	_
+60	worden	werden	AUX	VAPP	VerbForm=Part|Voice=Pass	_	_	_	_
+61	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+62	,	,	PUNCT	$,	_	_	_	_	_
+63	an	an	ADP	APPR	_	_	_	_	_
+64	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+65	politischen	politisch	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+66	und	und	CCONJ	KON	_	_	_	_	_
+67	militärischen	militärisch	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+68	Werk	Werk	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+69	ihrer	ihr	DET	PPOSAT	Case=Gen|Gender=Fem|Number=Plur|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+70	Hände	Hand	NOUN	NN	Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+71	festhielten	festhielen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+72	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 5
+# sent_id = preussischer-stil-14-p5-s1
+# text = So kam es, daß zwischen 1815 und 1866 zum konservativen Gedanken der altpreußischen Kreise wurde, es müsse unter allen Umständen der preußische Einheitsstaat erhalten und jeder zweifelhaften Reichseinheit vorgezogen werden.
+1	So	so	ADV	ADV	_	_	_	_	_
+2	kam	kommen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+3	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	$,	_	_	_	_	_
+5	daß	daß	SCONJ	KOUS	_	_	_	_	_
+6	zwischen	zwischen	ADP	APPR	_	_	_	_	_
+7	1815	1815	NUM	CARD	NumType=Card	_	_	_	_
+8	und	und	CCONJ	KON	_	_	_	_	_
+9	1866	1866	NUM	CARD	NumType=Card	_	_	_	_
+10-11	zum	_	_	_	_	_	_	_	_
+10	zu	zu	ADP	APPR	_	_	_	_	_
+11	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+12	konservativen	konservativ	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+13	Gedanken	Gedanke	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+14	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+15	altpreußischen	altpreußischen	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+16	Kreise	Kreis	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+17	wurde	werden	VERB	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	$,	_	_	_	_	_
+19	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+20	müsse	müssen	AUX	VMFIN	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+21	unter	unter	ADP	APPR	_	_	_	_	_
+22	allen	alle	DET	PIAT	Case=Dat|Gender=Masc|Number=Plur|PronType=Tot	_	_	_	_
+23	Umständen	Umstand	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+24	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+25	preußische	preußisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+26	Einheitsstaat	Einheitsstaat	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+27	erhalten	erhalten	VERB	VVPP	VerbForm=Part	_	_	_	_
+28	und	und	CCONJ	KON	_	_	_	_	_
+29	jeder	jeder	DET	PIAT	Case=Dat|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+30	zweifelhaften	zweifelhaft	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+31	Reichseinheit	Reichseinheit	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+32	vorgezogen	vorziehen	VERB	VVPP	VerbForm=Part	_	_	_	_
+33	werden	werden	AUX	VAINF	VerbForm=Inf|Voice=Pass	_	_	_	SpaceAfter=No
+34	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 6
+# sent_id = preussischer-stil-14-p6-s1
+# text = Was Preußen erwarb, das mußte es sich auch weiterhin selber verdanken: dies war die Überlegung, die den Entschluß von 1849 bestimmte, als der preußischen Königskrone die deutsche Kaiserkrone angeboten und als sie von ihr zurückgewiesen wurde: dies lebte als Bewußtsein noch in Wilhelm I.
+1	Was	was	PRON	PWS	Case=Acc|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+2	Preußen	Preussen	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+3	erwarb	erwerben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	$,	_	_	_	_	_
+5	das	der	PRON	PDS	Case=Acc|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+6	mußte	müssen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+7	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+8	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+9	auch	auch	ADV	ADV	_	_	_	_	_
+10	weiterhin	weiterhin	ADV	ADV	_	_	_	_	_
+11	selber	selber	DET	ADV	PronType=Emp	_	_	_	_
+12	verdanken	verdanken	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+13	:	:	PUNCT	$.	_	_	_	_	_
+14	dies	dieser	DET	PDS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+15	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+16	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+17	Überlegung	Überlegung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	$,	_	_	_	_	_
+19	die	der	PRON	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+20	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+21	Entschluß	Entschluss	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+22	von	von	ADP	APPR	_	_	_	_	_
+23	1849	1849	NUM	CARD	NumType=Card	_	_	_	_
+24	bestimmte	bestimmen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	$,	_	_	_	_	_
+26	als	als	SCONJ	KOUS	_	_	_	_	_
+27	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+28	preußischen	preußisch	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+29	Königskrone	Königskrone	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+30	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+31	deutsche	deutsch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+32	Kaiserkrone	Kaiserkrone	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+33	angeboten	anbieten	VERB	VVPP	VerbForm=Part	_	_	_	_
+34	und	und	CCONJ	KON	_	_	_	_	_
+35	als	als	SCONJ	KOUS	_	_	_	_	_
+36	sie	sie	PRON	PPER	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+37	von	von	ADP	APPR	_	_	_	_	_
+38	ihr	sie	PRON	PPER	Case=Dat|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+39	zurückgewiesen	zurückweisen	VERB	VVPP	VerbForm=Part	_	_	_	_
+40	wurde	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	_	_	_	SpaceAfter=No
+41	:	:	PUNCT	$.	_	_	_	_	_
+42	dies	dieser	DET	PDS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+43	lebte	leben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+44	als	als	ADP	KOKOM	_	_	_	_	_
+45	Bewußtsein	Bewusstsein	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+46	noch	noch	ADV	ADV	_	_	_	_	_
+47	in	in	ADP	APPR	_	_	_	_	_
+48	Wilhelm	Wilhelm	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+49	I.	I.	PROPN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 7
+# sent_id = preussischer-stil-14-p7-s1
+# text = Der Gedanke der Selbstentäußerung aber, des preußischen Verzichtes um des deutschen Zieles willen, bekam in diesen Zusammenhängen die ablehnende Formulierung, daß ein Preußen, das seine Macht opfere, damit nicht Opfer für Deutschland bringe, sondern Deutschland selbst opfere: was Preußen verlor, das verlor Deutschland — so sagten die Preußen.
+1	Der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	Gedanke	Gedanke	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+4	Selbstentäußerung	Selbstentäusserung	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+5	aber	aber	ADV	ADV	_	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	$,	_	_	_	_	_
+7	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+8	preußischen	preußisch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+9	Verzichtes	Verzicht	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+10	um	um	ADP	APPR	_	_	_	_	_
+11	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+12	deutschen	deutsch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+13	Zieles	Ziel	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+14	willen	willen	ADP	ADV	_	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	$,	_	_	_	_	_
+16	bekam	bekommen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+17	in	in	ADP	APPR	_	_	_	_	_
+18	diesen	dieser	DET	PDAT	Case=Dat|Gender=Masc|Number=Plur|PronType=Dem	_	_	_	_
+19	Zusammenhängen	Zusammenhängen	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+20	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+21	ablehnende	ablehnend	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+22	Formulierung	Formulierung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	$,	_	_	_	_	_
+24	daß	daß	SCONJ	KOUS	_	_	_	_	_
+25	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+26	Preußen	Preussen	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	$,	_	_	_	_	_
+28	das	der	PRON	PRELS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+29	seine	sein	DET	PPOSAT	Case=Acc|Gender=Fem|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+30	Macht	Macht	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+31	opfere	opferen	VERB	VVFIN	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	$,	_	_	_	_	_
+33	damit	damit	ADV	PAV	PronType=Dem	_	_	_	_
+34	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+35	Opfer	Opfer	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+36	für	für	ADP	APPR	_	_	_	_	_
+37	Deutschland	Deutschland	PROPN	NE	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+38	bringe	bringen	VERB	VVFIN	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+39	,	,	PUNCT	$,	_	_	_	_	_
+40	sondern	sondern	CCONJ	KON	_	_	_	_	_
+41	Deutschland	Deutschland	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+42	selbst	selbst	ADV	ADV	_	_	_	_	_
+43	opfere	opferen	VERB	VVFIN	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+44	:	:	PUNCT	$.	_	_	_	_	_
+45	was	was	PRON	PWS	Case=Acc|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+46	Preußen	Preussen	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+47	verlor	verlieren	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+48	,	,	PUNCT	$,	_	_	_	_	_
+49	das	der	PRON	PDS	Case=Acc|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+50	verlor	verlieren	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+51	Deutschland	Deutschland	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+52	—	—	PUNCT	$(	_	_	_	_	_
+53	so	so	ADV	ADV	_	_	_	_	_
+54	sagten	sagen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+55	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+56	Preußen	Preusse	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+57	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 8
+# sent_id = preussischer-stil-14-p8-s1
+# text = Auch Bismarck teilte diese Überzeugung — gleichwohl verband sich in ihm die Bestimmung des Staates, den er vertrat, mit der Bestimmung des Reiches, das von ihm gegründet werden sollte.
+1	Auch	auch	ADV	ADV	_	_	_	_	_
+2	Bismarck	Bismarck	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	teilte	teilen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+4	diese	dieser	DET	PDAT	Case=Acc|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+5	Überzeugung	Überzeugung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+6	—	—	PUNCT	$(	_	_	_	_	_
+7	gleichwohl	gleichwohl	ADV	ADV	_	_	_	_	_
+8	verband	verbinden	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+9	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+10	in	in	ADP	APPR	_	_	_	_	_
+11	ihm	er	PRON	PPER	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+12	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	Bestimmung	Bestimmung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+14	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+15	Staates	Staat	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	$,	_	_	_	_	_
+17	den	der	PRON	PRELS	Case=Acc|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+18	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+19	vertrat	vertreten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	$,	_	_	_	_	_
+21	mit	mit	ADP	APPR	_	_	_	_	_
+22	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+23	Bestimmung	Bestimmung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+24	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+25	Reiches	Reich	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	$,	_	_	_	_	_
+27	das	der	PRON	PRELS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+28	von	von	ADP	APPR	_	_	_	_	_
+29	ihm	er	PRON	PPER	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+30	gegründet	gründen	VERB	VVPP	VerbForm=Part	_	_	_	_
+31	werden	werden	AUX	VAINF	VerbForm=Inf|Voice=Pass	_	_	_	_
+32	sollte	sollen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+33	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 9
+# sent_id = preussischer-stil-14-p9-s1
+# text = Bismarck leitete das Preußische in das Deutsche hinüber: und so glaubte der Dämon, glaubte der Schicksalsgeist, der in ihm wirkte, der Wille der Vorsehung, der in ihm zum Willen des Staatsmannes geworden war, daß der heroische Augenblick endlich gekommen sei, in dem von Preußen aus Deutschland gezwungen werden konnte, Deutschland zu sein.
+1	Bismarck	Bismarck	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	leitete	leiten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+3	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+4	Preußische	Preussische	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+5	in	in	ADP	APPR	_	_	_	_	_
+6	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+7	Deutsche	Deutsche	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+8	hinüber	hinüber	ADV	PTKVZ	_	_	_	_	SpaceAfter=No
+9	:	:	PUNCT	$.	_	_	_	_	_
+10	und	und	CCONJ	KON	_	_	_	_	_
+11	so	so	ADV	ADV	_	_	_	_	_
+12	glaubte	glauben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+13	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+14	Dämon	Dämon	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	$,	_	_	_	_	_
+16	glaubte	glauben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+17	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+18	Schicksalsgeist	Schicksalsgeist	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	$,	_	_	_	_	_
+20	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+21	in	in	ADP	APPR	_	_	_	_	_
+22	ihm	er	PRON	PPER	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+23	wirkte	wirken	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	$,	_	_	_	_	_
+25	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+26	Wille	Wille	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+27	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+28	Vorsehung	Vorsehung	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	$,	_	_	_	_	_
+30	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+31	in	in	ADP	APPR	_	_	_	_	_
+32	ihm	er	PRON	PPER	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+33-34	zum	_	_	_	_	_	_	_	_
+33	zu	zu	ADP	APPR	_	_	_	_	_
+34	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+35	Willen	Wille	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+36	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+37	Staatsmannes	Staatsmann	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+38	geworden	werden	VERB	VAPP	VerbForm=Part	_	_	_	_
+39	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+40	,	,	PUNCT	$,	_	_	_	_	_
+41	daß	daß	SCONJ	KOUS	_	_	_	_	_
+42	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+43	heroische	heroisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+44	Augenblick	Augenblick	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+45	endlich	endlich	ADV	ADV	_	_	_	_	_
+46	gekommen	kommen	VERB	VVPP	VerbForm=Part	_	_	_	_
+47	sei	sein	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+48	,	,	PUNCT	$,	_	_	_	_	_
+49	in	in	ADP	APPR	_	_	_	_	_
+50	dem	der	PRON	PRELS	Case=Dat|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+51	von	von	ADP	APPR	_	_	_	_	_
+52	Preußen	Preussen	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+53	aus	aus	ADP	APPR	_	_	_	_	_
+54	Deutschland	Deutschland	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+55	gezwungen	zwingen	VERB	VVPP	VerbForm=Part	_	_	_	_
+56	werden	werden	AUX	VAINF	VerbForm=Inf|Voice=Pass	_	_	_	_
+57	konnte	können	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+58	,	,	PUNCT	$,	_	_	_	_	_
+59	Deutschland	Deutschland	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+60	zu	zu	PART	PTKZU	_	_	_	_	_
+61	sein	sein	VERB	VAINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+62	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 10
+# sent_id = preussischer-stil-14-p10-s1
+# text = Heute liegt das Werk dieses Willens zerschmettert: und die Hoffnungen, die sich über die Trümmer hinweg auf ein künftiges Deutschland erheben, knüpfen bei anderen und früheren Möglichkeiten an, als die preußisch-bismärckischen waren — bei den großdeutschen von 1849, in denen Bismarck später nur eine „Ahnung“ gesehen wissen wollte.
+1	Heute	heute	ADV	ADV	_	_	_	_	_
+2	liegt	liegen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+4	Werk	Werk	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+5	dieses	dieser	DET	PDAT	Case=Gen|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+6	Willens	Willen	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+7	zerschmettert	zerschmettern	ADJ	VVPP	Degree=Pos|VerbForm=Part	_	_	_	SpaceAfter=No
+8	:	:	PUNCT	$.	_	_	_	_	_
+9	und	und	CCONJ	KON	_	_	_	_	_
+10	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	Hoffnungen	Hoffnung	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	$,	_	_	_	_	_
+13	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+14	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+15	über	über	ADP	APPR	_	_	_	_	_
+16	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+17	Trümmer	Trümmer	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+18	hinweg	hinweg	ADV	ADV	_	_	_	_	_
+19	auf	auf	ADP	APPR	_	_	_	_	_
+20	ein	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+21	künftiges	künftig	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+22	Deutschland	Deutschland	PROPN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+23	erheben	erheben	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	$,	_	_	_	_	_
+25	knüpfen	knüpfen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+26	bei	bei	ADP	APPR	_	_	_	_	_
+27	anderen	anderer	DET	ADJA	Case=Dat|Gender=Fem|Number=Plur|PronType=Ind	_	_	_	_
+28	und	und	CCONJ	KON	_	_	_	_	_
+29	früheren	früh	ADJ	ADJA	Case=Dat|Degree=Cmp|Gender=Fem|Number=Plur	_	_	_	_
+30	Möglichkeiten	Möglichkeit	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+31	an	an	ADP	PTKVZ	_	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	$,	_	_	_	_	_
+33	als	als	ADP	KOKOM	_	_	_	_	_
+34	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+35	preußisch	preußisch	ADJ	ADJA	Degree=Pos	_	_	_	SpaceAfter=No
+36	-	-	PUNCT	$(	_	_	_	_	SpaceAfter=No
+37	bismärckischen	bismärckischen	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+38	waren	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+39	—	—	PUNCT	$(	_	_	_	_	_
+40	bei	bei	ADP	APPR	_	_	_	_	_
+41	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+42	großdeutschen	großdeutsch	NOUN	NN	Case=Dat|Number=Plur	_	_	_	_
+43	von	von	ADP	APPR	_	_	_	_	_
+44	1849	1849	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+45	,	,	PUNCT	$,	_	_	_	_	_
+46	in	in	ADP	APPR	_	_	_	_	_
+47	denen	der	PRON	PRELS	Case=Dat|Number=Plur|PronType=Dem,Rel	_	_	_	_
+48	Bismarck	Bismarck	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+49	später	spät	ADJ	ADJD	Degree=Cmp	_	_	_	_
+50	nur	nur	ADV	ADV	_	_	_	_	_
+51	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+52	„	„	PUNCT	$(	_	_	_	_	SpaceAfter=No
+53	Ahnung	Ahnung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+54	“	“	PUNCT	$(	_	_	_	_	_
+55	gesehen	sehen	VERB	VVPP	VerbForm=Part	_	_	_	_
+56	wissen	wissen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+57	wollte	wollen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+58	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 11
+# sent_id = preussischer-stil-14-p11-s1
+# text = Bismarck war Leidenschaft zur politischen Wirklichkeit: auch über Bismarck wird man sehr bald wieder sehr anders urteilen, als man heute urteilen zu können glaubt — und man wird es gerade dann tun, wenn die großdeutschen Möglichkeiten von 1919 sich dereinst erfüllen.
+1	Bismarck	Bismarck	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+3	Leidenschaft	Leidenschaft	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+4-5	zur	_	_	_	_	_	_	_	_
+4	zu	zu	ADP	APPR	_	_	_	_	_
+5	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+6	politischen	politisch	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+7	Wirklichkeit	Wirklichkeit	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+8	:	:	PUNCT	$.	_	_	_	_	_
+9	auch	auch	ADV	ADV	_	_	_	_	_
+10	über	über	ADP	APPR	_	_	_	_	_
+11	Bismarck	Bismarck	PROPN	NE	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+12	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+13	man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+14	sehr	sehr	ADV	ADV	_	_	_	_	_
+15	bald	bald	ADV	ADV	_	_	_	_	_
+16	wieder	wieder	ADV	ADV	_	_	_	_	_
+17	sehr	sehr	ADV	ADV	_	_	_	_	_
+18	anders	anders	ADV	ADV	_	_	_	_	_
+19	urteilen	urteilen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	$,	_	_	_	_	_
+21	als	als	SCONJ	KOUS	_	_	_	_	_
+22	man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+23	heute	heute	ADV	ADV	_	_	_	_	_
+24	urteilen	urteilen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+25	zu	zu	PART	PTKZU	_	_	_	_	_
+26	können	können	AUX	VMINF	VerbForm=Inf	_	_	_	_
+27	glaubt	glauben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+28	—	—	PUNCT	$(	_	_	_	_	_
+29	und	und	CCONJ	KON	_	_	_	_	_
+30	man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+31	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+32	es	es	PRON	PPER	Case=Acc|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+33	gerade	gerade	ADV	ADV	_	_	_	_	_
+34	dann	dann	ADV	ADV	_	_	_	_	_
+35	tun	tun	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+36	,	,	PUNCT	$,	_	_	_	_	_
+37	wenn	wenn	SCONJ	KOUS	_	_	_	_	_
+38	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+39	großdeutschen	großdeutsch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+40	Möglichkeiten	Möglichkeit	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+41	von	von	ADP	APPR	_	_	_	_	_
+42	1919	1919	NUM	CARD	NumType=Card	_	_	_	_
+43	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+44	dereinst	dereinst	ADV	ADV	_	_	_	_	_
+45	erfüllen	erfüllen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+46	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 12
+# sent_id = preussischer-stil-14-p12-s1
+# text = Man wird dann erkennen, daß Bismarck auch nach 1919 noch der Reichsgründer bleibt: und daß das Jahr 1870 die deutsche Einheit ganz anders, dauernd, auch 1919 überdauernd, unterschichtet hat, als dies im Jahre 1849 möglich gewesen wäre.
+1	Man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+2	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	dann	dann	ADV	ADV	_	_	_	_	_
+4	erkennen	erkennen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	daß	daß	SCONJ	KOUS	_	_	_	_	_
+7	Bismarck	Bismarck	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+8	auch	auch	ADV	ADV	_	_	_	_	_
+9	nach	nach	ADP	APPR	_	_	_	_	_
+10	1919	1919	NUM	CARD	NumType=Card	_	_	_	_
+11	noch	noch	ADV	ADV	_	_	_	_	_
+12	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	Reichsgründer	Reichsgründer	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+14	bleibt	bleiben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+15	:	:	PUNCT	$.	_	_	_	_	_
+16	und	und	CCONJ	KON	_	_	_	_	_
+17	daß	daß	SCONJ	KOUS	_	_	_	_	_
+18	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+19	Jahr	Jahr	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+20	1870	1870	NUM	CARD	NumType=Card	_	_	_	_
+21	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+22	deutsche	deutsch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+23	Einheit	Einheit	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+24	ganz	ganz	ADJ	ADV	_	_	_	_	_
+25	anders	anders	ADV	ADV	_	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	$,	_	_	_	_	_
+27	dauernd	dauernd	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	$,	_	_	_	_	_
+29	auch	auch	ADV	ADV	_	_	_	_	_
+30	1919	1919	NUM	CARD	NumType=Card	_	_	_	_
+31	überdauernd	überdauernd	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	$,	_	_	_	_	_
+33	unterschichtet	unterschichten	VERB	VVPP	VerbForm=Part	_	_	_	_
+34	hat	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+35	,	,	PUNCT	$,	_	_	_	_	_
+36	als	als	SCONJ	KOUS	_	_	_	_	_
+37	dies	dieser	DET	PDS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+38-39	im	_	_	_	_	_	_	_	_
+38	in	in	ADP	APPR	_	_	_	_	_
+39	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+40	Jahre	Jahr	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+41	1849	1849	NUM	CARD	NumType=Card	_	_	_	_
+42	möglich	möglich	ADJ	ADJD	Degree=Pos	_	_	_	_
+43	gewesen	sein	AUX	VAPP	VerbForm=Part	_	_	_	_
+44	wäre	sein	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+45	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 13
+# sent_id = preussischer-stil-14-p13-s1
+# text = Nur die Formen der Reichsgründung sind zerschlagen: aber der Inhalt ist unverlierbar, wenn die Nation so stark den Willen zu sich selbst hat, wie Bismarck den Willen zum Reiche hatte.
+1	Nur	nur	ADV	ADV	_	_	_	_	_
+2	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	Formen	Form	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+4	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	Reichsgründung	Reichsgründung	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+6	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	zerschlagen	zerschlagen	ADJ	VVPP	Degree=Pos|VerbForm=Part	_	_	_	SpaceAfter=No
+8	:	:	PUNCT	$.	_	_	_	_	_
+9	aber	aber	CCONJ	KON	_	_	_	_	_
+10	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+11	Inhalt	Inhalt	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+12	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+13	unverlierbar	unverlierbar	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	$,	_	_	_	_	_
+15	wenn	wenn	SCONJ	KOUS	_	_	_	_	_
+16	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+17	Nation	Nation	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+18	so	so	ADV	ADV	_	_	_	_	_
+19	stark	stark	ADJ	ADJD	Degree=Pos	_	_	_	_
+20	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+21	Willen	Wille	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+22	zu	zu	ADP	APPR	_	_	_	_	_
+23	sich	sich	PRON	PRF	Case=Dat|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+24	selbst	selbst	ADV	ADV	_	_	_	_	_
+25	hat	haben	VERB	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	$,	_	_	_	_	_
+27	wie	wie	SCONJ	KOUS	_	_	_	_	_
+28	Bismarck	Bismarck	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+29	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+30	Willen	Wille	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+31-32	zum	_	_	_	_	_	_	_	_
+31	zu	zu	ADP	APPR	_	_	_	_	_
+32	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+33	Reiche	Reich	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+34	hatte	haben	VERB	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+35	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 14
+# sent_id = preussischer-stil-14-p14-s1
+# text = Die Zerschlagung der Formen hat möglich gemacht, künftig einen weiteren, einen größeren, einen gesamtdeutschen Inhalt in neuer Form zusammenzufassen, als ihn die teildeutsche Form enthielt, die auch Bismarck bestehen lassen mußte, wenn er Habsburg neben Hohenzollern bestehen ließ!
+1	Die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	Zerschlagung	Zerschlagung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+3	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+4	Formen	Form	NOUN	NN	Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+5	hat	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	möglich	möglich	ADJ	ADJD	Degree=Pos	_	_	_	_
+7	gemacht	machen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	$,	_	_	_	_	_
+9	künftig	künftig	ADJ	ADJD	Degree=Pos	_	_	_	_
+10	einen	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+11	weiteren	weit	ADJ	ADJA	Case=Acc|Degree=Cmp|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	$,	_	_	_	_	_
+13	einen	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+14	größeren	groß	ADJ	ADJA	Case=Acc|Degree=Cmp|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	$,	_	_	_	_	_
+16	einen	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+17	gesamtdeutschen	gesamtdeutsch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+18	Inhalt	Inhalt	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+19	in	in	ADP	APPR	_	_	_	_	_
+20	neuer	neu	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+21	Form	Form	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+22	zusammenzufassen	zusammenfassen	VERB	VVIZU	VerbForm=Inf	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	$,	_	_	_	_	_
+24	als	als	SCONJ	KOUS	_	_	_	_	_
+25	ihn	er	PRON	PPER	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+26	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+27	teildeutsche	teildeutsch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+28	Form	Form	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+29	enthielt	enthalten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	$,	_	_	_	_	_
+31	die	der	PRON	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+32	auch	auch	ADV	ADV	_	_	_	_	_
+33	Bismarck	Bismarck	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+34	bestehen	bestehen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+35	lassen	lassen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+36	mußte	müssen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+37	,	,	PUNCT	$,	_	_	_	_	_
+38	wenn	wenn	SCONJ	KOUS	_	_	_	_	_
+39	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+40	Habsburg	Habsburg	PROPN	NE	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+41	neben	neben	ADP	APPR	_	_	_	_	_
+42	Hohenzollern	Hohenzollern	PROPN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+43	bestehen	bestehen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+44	ließ	lassen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+45	!	!	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 15
+# sent_id = preussischer-stil-14-p15-s1
+# text = Die Dynastien sind gesunken — aber die Stämme können über das Werk Bismarcks hinweg, das sich als ein Übergang zu einer zukunftsgeschichtlichen Erfüllung des gesamtdeutschen Schicksals herausstellt, einen Weg zueinander finden, der ihnen ohne 1914 wie 1919 niemals offengestanden hätte.
+1	Die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	Dynastien	Dynastien	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+3	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	gesunken	sinken	VERB	VVPP	VerbForm=Part	_	_	_	_
+5	—	—	PUNCT	$(	_	_	_	_	_
+6	aber	aber	CCONJ	KON	_	_	_	_	_
+7	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+8	Stämme	Stamm	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+9	können	können	AUX	VMFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	über	über	ADP	APPR	_	_	_	_	_
+11	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+12	Werk	Werk	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+13	Bismarcks	Bismarcks	PROPN	NE	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+14	hinweg	hinweg	ADV	PTKVZ	_	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	$,	_	_	_	_	_
+16	das	der	PRON	PRELS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+17	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+18	als	als	ADP	KOKOM	_	_	_	_	_
+19	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+20	Übergang	Übergang	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+21	zu	zu	ADP	APPR	_	_	_	_	_
+22	einer	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+23	zukunftsgeschichtlichen	zukunftsgeschichtlich	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+24	Erfüllung	Erfüllung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+25	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+26	gesamtdeutschen	gesamtdeutsch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+27	Schicksals	Schicksal	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+28	herausstellt	herausstellen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	$,	_	_	_	_	_
+30	einen	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+31	Weg	Weg	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+32	zueinander	zueinander	ADV	ADV	_	_	_	_	_
+33	finden	finden	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+34	,	,	PUNCT	$,	_	_	_	_	_
+35	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+36	ihnen	sie	PRON	PPER	Case=Dat|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+37	ohne	ohne	ADP	APPR	_	_	_	_	_
+38	1914	1914	NUM	CARD	NumType=Card	_	_	_	_
+39	wie	wie	CCONJ	KON	_	_	_	_	_
+40	1919	1919	NUM	CARD	NumType=Card	_	_	_	_
+41	niemals	niemals	ADV	ADV	_	_	_	_	_
+42	offengestanden	offengestehen	VERB	VVPP	VerbForm=Part	_	_	_	_
+43	hätte	haben	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+44	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 16
+# sent_id = preussischer-stil-14-p16-s1
+# text = Es fragt sich nur, ob damit auch das preußische Schicksal erfüllt ist: ob zu den Formen, die zerschlagen wurden und die zerschlagen bleiben müssen, auch die besondere Form des preußischen Staates gehört?
+1	Es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	fragt	fragen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+4	nur	nur	ADV	ADV	_	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	ob	ob	SCONJ	KOUS	_	_	_	_	_
+7	damit	damit	ADV	PAV	PronType=Dem	_	_	_	_
+8	auch	auch	ADV	ADV	_	_	_	_	_
+9	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+10	preußische	preußisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+11	Schicksal	Schicksal	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+12	erfüllt	erfüllen	VERB	VVPP	VerbForm=Part	_	_	_	_
+13	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+14	:	:	PUNCT	$.	_	_	_	_	_
+15	ob	ob	SCONJ	KOUS	_	_	_	_	_
+16	zu	zu	ADP	APPR	_	_	_	_	_
+17	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+18	Formen	Form	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	$,	_	_	_	_	_
+20	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+21	zerschlagen	zerschlagen	VERB	VVPP	VerbForm=Part	_	_	_	_
+22	wurden	werden	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	_	_	_	_
+23	und	und	CCONJ	KON	_	_	_	_	_
+24	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+25	zerschlagen	zerschlagen	ADJ	VVINF	VerbForm=Inf	_	_	_	_
+26	bleiben	bleiben	VERB	VVINF	VerbForm=Inf	_	_	_	_
+27	müssen	müssen	AUX	VMFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	$,	_	_	_	_	_
+29	auch	auch	ADV	ADV	_	_	_	_	_
+30	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+31	besondere	besonder	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+32	Form	Form	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+33	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+34	preußischen	preußisch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+35	Staates	Staat	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+36	gehört	gehören	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+37	?	?	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 17
+# sent_id = preussischer-stil-14-p17-s1
+# text = Das bismärckische Preußen ist schon 1888 zugrunde gegangen: Damals verlor Preußen seine geistige Form: Damals verlor Preußen seinen preußischen Stil.
+1	Das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+2	bismärckische	bismärckisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+3	Preußen	Preussen	PROPN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+4	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	schon	schon	ADV	ADV	_	_	_	_	_
+6	1888	1888	NUM	CARD	NumType=Card	_	_	_	_
+7	zugrunde	zugrunde	ADV	ADV	_	_	_	_	_
+8	gegangen	gehen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+9	:	:	PUNCT	$.	_	_	_	_	_
+10	Damals	damals	ADV	ADV	_	_	_	_	_
+11	verlor	verlieren	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+12	Preußen	Preussen	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+13	seine	sein	DET	PPOSAT	Case=Acc|Gender=Fem|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+14	geistige	geistig	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+15	Form	Form	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+16	:	:	PUNCT	$.	_	_	_	_	_
+17	Damals	damals	ADV	ADV	_	_	_	_	_
+18	verlor	verlieren	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+19	Preußen	Preussen	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+20	seinen	sein	DET	PPOSAT	Case=Acc|Gender=Masc|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+21	preußischen	preußisch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+22	Stil	Stil	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 18
+# sent_id = preussischer-stil-14-p18-s1
+# text = Der stoische Staat vertrug nicht die romantische Repräsentanz eines deutschen Kaisertums, das genau so emporkömmlingshaft sich gab, wie das preußische Königtum bis dahin vornehm gewesen war: der Preuße selbst, den vordem eine Kraft der Selbstbescheidung ausgezeichnet hatte, nahm die aufdringlichen Manieren des Menschen der Gründerjahre an — aus dem Kolonisator wurde der Parvenü.
+1	Der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	stoische	stoisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+3	Staat	Staat	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	vertrug	vertragen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+5	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+6	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	romantische	romantisch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+8	Repräsentanz	Repräsentanz	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+9	eines	ein	DET	ART	Case=Gen|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+10	deutschen	deutsch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+11	Kaisertums	Kaisertum	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	$,	_	_	_	_	_
+13	das	der	PRON	PRELS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+14	genau	genau	ADV	ADV	_	_	_	_	_
+15	so	so	ADV	ADV	_	_	_	_	_
+16	emporkömmlingshaft	emporkömmlingshaft	ADJ	ADJD	Degree=Pos	_	_	_	_
+17	sich	sich	PRON	PRF	Case=Dat|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+18	gab	geben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	$,	_	_	_	_	_
+20	wie	wie	SCONJ	KOUS	_	_	_	_	_
+21	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+22	preußische	preußisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+23	Königtum	Königtum	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+24	bis	bis	ADP	APPR	_	_	_	_	_
+25	dahin	dahin	ADV	PAV	_	_	_	_	_
+26	vornehm	vornehm	ADJ	ADJD	Degree=Pos	_	_	_	_
+27	gewesen	sein	AUX	VAPP	VerbForm=Part	_	_	_	_
+28	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+29	:	:	PUNCT	$.	_	_	_	_	_
+30	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+31	Preuße	Preusse	PROPN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+32	selbst	selbst	ADV	ADV	_	_	_	_	SpaceAfter=No
+33	,	,	PUNCT	$,	_	_	_	_	_
+34	den	der	PRON	PRELS	Case=Acc|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+35	vordem	vordem	ADV	ADV	_	_	_	_	_
+36	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+37	Kraft	Kraft	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+38	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+39	Selbstbescheidung	Selbstbescheidung	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+40	ausgezeichnet	auszeichnen	VERB	VVPP	VerbForm=Part	_	_	_	_
+41	hatte	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+42	,	,	PUNCT	$,	_	_	_	_	_
+43	nahm	nehmen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+44	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+45	aufdringlichen	aufdringlich	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+46	Manieren	Manieren	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+47	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+48	Menschen	Mensch	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+49	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+50	Gründerjahre	Gründerjahr	NOUN	NN	Case=Gen|Gender=Neut|Number=Plur	_	_	_	_
+51	an	an	ADP	PTKVZ	_	_	_	_	_
+52	—	—	PUNCT	$(	_	_	_	_	_
+53	aus	aus	ADP	APPR	_	_	_	_	_
+54	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+55	Kolonisator	Kolonisator	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+56	wurde	werden	VERB	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	_	_	_	_
+57	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+58	Parvenü	Parvenü	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+59	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 19
+# sent_id = preussischer-stil-14-p19-s1
+# text = In der deutschen Abneigung gegen das preußische Wesen, die nach 1871 tiefer als in einer bloßen Eifersucht wurzelte, lag immer das Gefühl, daß Preußen nicht mehr Preußen war, sondern irgendein verdorbenes Deutschtum, das namentlich in Süd- und Westdeutschland, wo man sich freier von Gründerjahren erhielt, als befremdlich empfunden werden mußte.
+1	In	in	ADP	APPR	_	_	_	_	_
+2	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+3	deutschen	deutsch	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+4	Abneigung	Abneigung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+5	gegen	gegen	ADP	APPR	_	_	_	_	_
+6	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+7	preußische	preußisch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+8	Wesen	Wesen	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	$,	_	_	_	_	_
+10	die	der	PRON	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+11	nach	nach	ADP	APPR	_	_	_	_	_
+12	1871	1871	NUM	CARD	NumType=Card	_	_	_	_
+13	tiefer	tief	ADJ	ADJD	Degree=Cmp	_	_	_	_
+14	als	als	ADP	KOKOM	_	_	_	_	_
+15	in	in	ADP	APPR	_	_	_	_	_
+16	einer	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+17	bloßen	bloß	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+18	Eifersucht	Eifersucht	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+19	wurzelte	wurzeln	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	$,	_	_	_	_	_
+21	lag	liegen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+22	immer	immer	ADV	ADV	_	_	_	_	_
+23	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+24	Gefühl	Gefühl	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	$,	_	_	_	_	_
+26	daß	daß	SCONJ	KOUS	_	_	_	_	_
+27	Preußen	Preussen	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+28	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+29	mehr	mehr	ADV	ADV	_	_	_	_	_
+30	Preußen	Preussen	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+31	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	$,	_	_	_	_	_
+33	sondern	sondern	CCONJ	KON	_	_	_	_	_
+34	irgendein	irgendein	DET	PIAT	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+35	verdorbenes	verdorben	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+36	Deutschtum	Deutschtum	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+37	,	,	PUNCT	$,	_	_	_	_	_
+38	das	der	PRON	PRELS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+39	namentlich	namentlich	ADJ	ADJD	Degree=Pos	_	_	_	_
+40	in	in	ADP	APPR	_	_	_	_	_
+41	Süd	Süd	NOUN	TRUNC	_	_	_	_	SpaceAfter=No
+42	-	-	PUNCT	$(	_	_	_	_	_
+43	und	und	CCONJ	KON	_	_	_	_	_
+44	Westdeutschland	Westdeutschland	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+45	,	,	PUNCT	$,	_	_	_	_	_
+46	wo	wo	ADV	PWAV	PronType=Int	_	_	_	_
+47	man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+48	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+49	freier	frei	ADJ	ADV	Degree=Pos	_	_	_	_
+50	von	von	ADP	APPR	_	_	_	_	_
+51	Gründerjahren	Gründerjahren	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+52	erhielt	erhalten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+53	,	,	PUNCT	$,	_	_	_	_	_
+54	als	als	ADP	KOKOM	_	_	_	_	_
+55	befremdlich	befremdlich	ADJ	ADJD	Degree=Pos	_	_	_	_
+56	empfunden	empfinden	VERB	VVPP	VerbForm=Part	_	_	_	_
+57	werden	werden	AUX	VAINF	VerbForm=Inf|Voice=Pass	_	_	_	_
+58	mußte	müssen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+59	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 20
+# sent_id = preussischer-stil-14-p20-s1
+# text = Nur aus politischen Gründen wurde das Verhältnis umgekehrt formuliert: als ob Preußentum für Deutschland eine Gefahr sei — während in der Wirklichkeit die Dinge so lagen, daß die preußische Artung durch den deutschen Beruf verdorben war, und immer mehr verdorben wurde.
+1	Nur	nur	ADV	ADV	_	_	_	_	_
+2	aus	aus	ADP	APPR	_	_	_	_	_
+3	politischen	politisch	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+4	Gründen	Grund	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+5	wurde	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	_	_	_	_
+6	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+7	Verhältnis	Verhältnis	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+8	umgekehrt	umgekehrt	ADJ	ADJD	Degree=Pos	_	_	_	_
+9	formuliert	formulieren	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+10	:	:	PUNCT	$.	_	_	_	_	_
+11	als	als	SCONJ	KOUS	_	_	_	_	_
+12	ob	ob	SCONJ	KOUS	_	_	_	_	_
+13	Preußentum	Preussentum	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+14	für	für	ADP	APPR	_	_	_	_	_
+15	Deutschland	Deutschland	PROPN	NE	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+16	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+17	Gefahr	Gefahr	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+18	sei	sein	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+19	—	—	PUNCT	$(	_	_	_	_	_
+20	während	während	SCONJ	KOUS	_	_	_	_	_
+21	in	in	ADP	APPR	_	_	_	_	_
+22	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+23	Wirklichkeit	Wirklichkeit	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+24	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+25	Dinge	Ding	NOUN	NN	Case=Nom|Gender=Neut|Number=Plur	_	_	_	_
+26	so	so	ADV	ADV	_	_	_	_	_
+27	lagen	liegen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	$,	_	_	_	_	_
+29	daß	daß	SCONJ	KOUS	_	_	_	_	_
+30	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+31	preußische	preußisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+32	Artung	Artung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+33	durch	durch	ADP	APPR	_	_	_	_	_
+34	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+35	deutschen	deutsch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+36	Beruf	Beruf	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+37	verdorben	verdorben	ADJ	VVPP	Degree=Pos|VerbForm=Part	_	_	_	_
+38	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+39	,	,	PUNCT	$,	_	_	_	_	_
+40	und	und	CCONJ	KON	_	_	_	_	_
+41	immer	immer	ADV	ADV	_	_	_	_	_
+42	mehr	mehr	ADV	ADV	_	_	_	_	_
+43	verdorben	verderben	VERB	VVPP	VerbForm=Part	_	_	_	_
+44	wurde	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	_	_	_	SpaceAfter=No
+45	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 21
+# sent_id = preussischer-stil-14-p21-s1
+# text = In Preußen kam der Liberalismus einer Großmacht auf, von der die Realpolitik, die Bismarck hinterlassen hatte, als Aufforderung zum Geschäft mißbraucht wurde: und das Verhängnisvolle geschah, daß vor diesem Liberalismus sich allmählich diejenigen preußischen Kreise zurückzogen, die dem Volke auch jetzt wieder das Beispiel hätten geben müssen, wie eine bedeutende Überlieferung von Geschlecht zu Geschlecht ihre Weitergabe erfährt.
+1	In	in	ADP	APPR	_	_	_	_	_
+2	Preußen	Preussen	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+3	kam	kommen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+4	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	Liberalismus	Liberalismus	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+6	einer	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+7	Großmacht	Grossmacht	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+8	auf	auf	ADP	PTKVZ	_	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	$,	_	_	_	_	_
+10	von	von	ADP	APPR	_	_	_	_	_
+11	der	der	PRON	PRELS	Case=Dat|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+12	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	Realpolitik	Realpolitik	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	$,	_	_	_	_	_
+15	die	der	PRON	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+16	Bismarck	Bismarck	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+17	hinterlassen	hinterlassen	VERB	VVPP	VerbForm=Part	_	_	_	_
+18	hatte	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	$,	_	_	_	_	_
+20	als	als	ADP	KOKOM	_	_	_	_	_
+21	Aufforderung	Aufforderung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+22-23	zum	_	_	_	_	_	_	_	_
+22	zu	zu	ADP	APPR	_	_	_	_	_
+23	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+24	Geschäft	Geschäft	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+25	mißbraucht	mißbrauchen	VERB	VVPP	VerbForm=Part	_	_	_	_
+26	wurde	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	_	_	_	SpaceAfter=No
+27	:	:	PUNCT	$.	_	_	_	_	_
+28	und	und	CCONJ	KON	_	_	_	_	_
+29	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+30	Verhängnisvolle	Verhängnisvolle	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+31	geschah	geschehen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	$,	_	_	_	_	_
+33	daß	daß	SCONJ	KOUS	_	_	_	_	_
+34	vor	vor	ADP	APPR	_	_	_	_	_
+35	diesem	dieser	DET	PDAT	Case=Dat|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+36	Liberalismus	Liberalismus	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+37	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+38	allmählich	allmählich	ADJ	ADJD	Degree=Pos	_	_	_	_
+39	diejenigen	derjenige	DET	PDAT	Case=Nom|Gender=Masc|Number=Plur|PronType=Dem	_	_	_	_
+40	preußischen	preußisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+41	Kreise	Kreis	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+42	zurückzogen	zurückziehen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+43	,	,	PUNCT	$,	_	_	_	_	_
+44	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+45	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+46	Volke	Volk	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+47	auch	auch	ADV	ADV	_	_	_	_	_
+48	jetzt	jetzt	ADV	ADV	_	_	_	_	_
+49	wieder	wieder	ADV	ADV	_	_	_	_	_
+50	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+51	Beispiel	Beispiel	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+52	hätten	haben	AUX	VAFIN	Mood=Sub|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+53	geben	geben	VERB	VVINF	VerbForm=Inf	_	_	_	_
+54	müssen	müssen	AUX	VMINF	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+55	,	,	PUNCT	$,	_	_	_	_	_
+56	wie	wie	SCONJ	KOUS	_	_	_	_	_
+57	eine	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+58	bedeutende	bedeutend	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+59	Überlieferung	Überlieferung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+60	von	von	ADP	APPR	_	_	_	_	_
+61	Geschlecht	Geschlecht	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+62	zu	zu	ADP	APPR	_	_	_	_	_
+63	Geschlecht	Geschlecht	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+64	ihre	ihr	DET	PPOSAT	Case=Acc|Gender=Fem|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+65	Weitergabe	Weitergabe	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+66	erfährt	erfahren	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+67	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 22
+# sent_id = preussischer-stil-14-p22-s1
+# text = Der Konservativismus zog sich vor dem Leben ins Land zurück und suchte im Staate höchstens seine ihm vorbehaltene Stellung zu behaupten, die schon kraftvoll hätte sein können, wenn sie nur nicht so unschöpferisch geworden wäre: aber der Konservativismus vergaß, daß er es gewesen war, der früher einmal preußische Werte nicht nur erhalten, sondern selber hervorgebracht hatte — und seine geistige Verwahrlosung ging in der Folge so weit, daß preußische Menschen sehr verwundert waren, wenn man ihnen von bestimmten Werten und eigentümlichen Formen sprach, die es früher einmal zum Ruhme des Preußentums als preußischer Stil gegeben haben sollte.
+1	Der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	Konservativismus	Konservativismus	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	zog	ziehen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+4	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+5	vor	vor	ADP	APPR	_	_	_	_	_
+6	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+7	Leben	Leben	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+8-9	ins	_	_	_	_	_	_	_	_
+8	in	in	ADP	APPR	_	_	_	_	_
+9	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+10	Land	Land	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+11	zurück	zurück	ADV	PTKVZ	_	_	_	_	_
+12	und	und	CCONJ	KON	_	_	_	_	_
+13	suchte	suchen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+14-15	im	_	_	_	_	_	_	_	_
+14	in	in	ADP	APPR	_	_	_	_	_
+15	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+16	Staate	Staat	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+17	höchstens	höchstens	ADV	ADV	_	_	_	_	_
+18	seine	sein	DET	PPOSAT	Case=Acc|Gender=Fem|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+19	ihm	er	PRON	PPER	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+20	vorbehaltene	vorbehalten	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+21	Stellung	Stellung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+22	zu	zu	PART	PTKZU	_	_	_	_	_
+23	behaupten	behaupten	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	$,	_	_	_	_	_
+25	die	der	PRON	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+26	schon	schon	ADV	ADV	_	_	_	_	_
+27	kraftvoll	kraftvoll	ADJ	ADJD	Degree=Pos	_	_	_	_
+28	hätte	haben	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+29	sein	sein	AUX	VAINF	VerbForm=Inf	_	_	_	_
+30	können	können	AUX	VMINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+31	,	,	PUNCT	$,	_	_	_	_	_
+32	wenn	wenn	SCONJ	KOUS	_	_	_	_	_
+33	sie	sie	PRON	PPER	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+34	nur	nur	ADV	ADV	_	_	_	_	_
+35	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+36	so	so	ADV	ADV	_	_	_	_	_
+37	unschöpferisch	unschöpferisch	ADJ	ADJD	Degree=Pos	_	_	_	_
+38	geworden	werden	VERB	VAPP	VerbForm=Part	_	_	_	_
+39	wäre	sein	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+40	:	:	PUNCT	$.	_	_	_	_	_
+41	aber	aber	CCONJ	KON	_	_	_	_	_
+42	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+43	Konservativismus	Konservativismus	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+44	vergaß	vergeßen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+45	,	,	PUNCT	$,	_	_	_	_	_
+46	daß	daß	SCONJ	KOUS	_	_	_	_	_
+47	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+48	es	es	PRON	PPER	Case=Acc|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+49	gewesen	sein	AUX	VAPP	VerbForm=Part	_	_	_	_
+50	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+51	,	,	PUNCT	$,	_	_	_	_	_
+52	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+53	früher	früher	ADJ	ADV	Degree=Cmp	_	_	_	_
+54	einmal	einmal	ADV	ADV	_	_	_	_	_
+55	preußische	preußisch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+56	Werte	Wert	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+57	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+58	nur	nur	ADV	ADV	_	_	_	_	_
+59	erhalten	erhalten	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+60	,	,	PUNCT	$,	_	_	_	_	_
+61	sondern	sondern	CCONJ	KON	_	_	_	_	_
+62	selber	selber	DET	ADV	_	_	_	_	_
+63	hervorgebracht	hervorbringen	VERB	VVPP	VerbForm=Part	_	_	_	_
+64	hatte	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+65	—	—	PUNCT	$(	_	_	_	_	_
+66	und	und	CCONJ	KON	_	_	_	_	_
+67	seine	sein	DET	PPOSAT	Case=Nom|Gender=Fem|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+68	geistige	geistig	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+69	Verwahrlosung	Verwahrlosung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+70	ging	gehen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+71	in	in	ADP	APPR	_	_	_	_	_
+72	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+73	Folge	Folge	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+74	so	so	ADV	ADV	_	_	_	_	_
+75	weit	weit	ADJ	PTKVZ	Degree=Pos	_	_	_	SpaceAfter=No
+76	,	,	PUNCT	$,	_	_	_	_	_
+77	daß	daß	SCONJ	KOUS	_	_	_	_	_
+78	preußische	preußisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+79	Menschen	Mensch	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+80	sehr	sehr	ADV	ADV	_	_	_	_	_
+81	verwundert	verwundern	ADJ	VVPP	Degree=Pos	_	_	_	_
+82	waren	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+83	,	,	PUNCT	$,	_	_	_	_	_
+84	wenn	wenn	SCONJ	KOUS	_	_	_	_	_
+85	man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+86	ihnen	sie	PRON	PPER	Case=Dat|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+87	von	von	ADP	APPR	_	_	_	_	_
+88	bestimmten	bestimmt	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+89	Werten	Wert	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+90	und	und	CCONJ	KON	_	_	_	_	_
+91	eigentümlichen	eigentümlich	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+92	Formen	Form	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+93	sprach	sprechen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+94	,	,	PUNCT	$,	_	_	_	_	_
+95	die	der	PRON	PRELS	Case=Acc|Number=Plur|PronType=Dem,Rel	_	_	_	_
+96	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+97	früher	früher	ADJ	ADV	Degree=Cmp	_	_	_	_
+98	einmal	einmal	ADV	ADV	_	_	_	_	_
+99-100	zum	_	_	_	_	_	_	_	_
+99	zu	zu	ADP	APPR	_	_	_	_	_
+100	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+101	Ruhme	Ruhme	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+102	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+103	Preußentums	Preussentum	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+104	als	als	ADP	KOKOM	_	_	_	_	_
+105	preußischer	preußisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+106	Stil	Stil	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+107	gegeben	geben	VERB	VVPP	VerbForm=Part	_	_	_	_
+108	haben	haben	AUX	VAINF	VerbForm=Inf	_	_	_	_
+109	sollte	sollen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+110	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 23
+# sent_id = preussischer-stil-14-p23-s1
+# text = Der konservative Mensch dieser Zeit begnügte sich mit den Schablonen der alten Ideale, nach denen er auch jetzt noch erzogen wurde und von denen er wohl glaubte, daß durch sie, die sich in der Vergangenheit so herrlich bewährt hatten, die Gegenwart in alle Zukunft gesichert sei: den modernen Problemen aber entzog er sich gänzlich, tat es bewußt und grundsätzlich, von einem vorgefaßten Standpunkte aus, der absprach, ohne zu wissen, um was es sich handelte — entzog sich ihnen bis zu der Unmöglichkeit, sich mit ihm auch nur zu verständigen.
+1	Der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	konservative	konservativ	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+3	Mensch	Mensch	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	dieser	dieser	DET	PDAT	Case=Gen|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+5	Zeit	Zeit	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+6	begnügte	begnügen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+7	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+8	mit	mit	ADP	APPR	_	_	_	_	_
+9	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	Schablonen	Schablone	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+11	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+12	alten	alt	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Plur	_	_	_	_
+13	Ideale	Ideal	NOUN	NN	Case=Gen|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	$,	_	_	_	_	_
+15	nach	nach	ADP	APPR	_	_	_	_	_
+16	denen	der	PRON	PRELS	Case=Dat|Number=Plur|PronType=Dem,Rel	_	_	_	_
+17	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+18	auch	auch	ADV	ADV	_	_	_	_	_
+19	jetzt	jetzt	ADV	ADV	_	_	_	_	_
+20	noch	noch	ADV	ADV	_	_	_	_	_
+21	erzogen	erziehen	VERB	VVPP	VerbForm=Part	_	_	_	_
+22	wurde	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	_	_	_	_
+23	und	und	CCONJ	KON	_	_	_	_	_
+24	von	von	ADP	APPR	_	_	_	_	_
+25	denen	der	PRON	PRELS	Case=Dat|Number=Plur|PronType=Dem,Rel	_	_	_	_
+26	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+27	wohl	wohl	ADV	ADV	_	_	_	_	_
+28	glaubte	glauben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	$,	_	_	_	_	_
+30	daß	daß	SCONJ	KOUS	_	_	_	_	_
+31	durch	durch	ADP	APPR	_	_	_	_	_
+32	sie	sie	PRON	PPER	Case=Acc|Number=Plur|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+33	,	,	PUNCT	$,	_	_	_	_	_
+34	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+35	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+36	in	in	ADP	APPR	_	_	_	_	_
+37	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+38	Vergangenheit	Vergangenheit	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+39	so	so	ADV	ADV	_	_	_	_	_
+40	herrlich	herrlich	ADJ	ADJD	Degree=Pos	_	_	_	_
+41	bewährt	bewähren	VERB	VVPP	VerbForm=Part	_	_	_	_
+42	hatten	haben	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+43	,	,	PUNCT	$,	_	_	_	_	_
+44	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+45	Gegenwart	Gegenwart	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+46	in	in	ADP	APPR	_	_	_	_	_
+47	alle	alle	DET	PIAT	Case=Acc|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+48	Zukunft	Zukunft	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+49	gesichert	sichern	VERB	VVPP	VerbForm=Part	_	_	_	_
+50	sei	sein	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+51	:	:	PUNCT	$.	_	_	_	_	_
+52	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+53	modernen	modern	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Neut|Number=Plur	_	_	_	_
+54	Problemen	Problem	NOUN	NN	Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+55	aber	aber	ADV	ADV	_	_	_	_	_
+56	entzog	entziehen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+57	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+58	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+59	gänzlich	gänzlich	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+60	,	,	PUNCT	$,	_	_	_	_	_
+61	tat	tun	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+62	es	es	PRON	PPER	Case=Acc|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+63	bewußt	bewußt	ADJ	ADJD	Degree=Pos	_	_	_	_
+64	und	und	CCONJ	KON	_	_	_	_	_
+65	grundsätzlich	grundsätzlich	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+66	,	,	PUNCT	$,	_	_	_	_	_
+67	von	von	ADP	APPR	_	_	_	_	_
+68	einem	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+69	vorgefaßten	vorgefaßt	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+70	Standpunkte	Standpunkt	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+71	aus	aus	ADP	PTKVZ	_	_	_	_	SpaceAfter=No
+72	,	,	PUNCT	$,	_	_	_	_	_
+73	der	der	PRON	PDS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+74	absprach	absprechen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+75	,	,	PUNCT	$,	_	_	_	_	_
+76	ohne	ohne	ADP	KOUI	_	_	_	_	_
+77	zu	zu	PART	PTKZU	_	_	_	_	_
+78	wissen	wissen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+79	,	,	PUNCT	$,	_	_	_	_	_
+80	um	um	ADP	APPR	_	_	_	_	_
+81	was	was	PRON	PWS	Case=Acc|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+82	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+83	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+84	handelte	handeln	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+85	—	—	PUNCT	$(	_	_	_	_	_
+86	entzog	entziehen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+87	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+88	ihnen	sie	PRON	PPER	Case=Dat|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+89	bis	bis	ADP	APPR	_	_	_	_	_
+90	zu	zu	ADP	APPR	_	_	_	_	_
+91	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+92	Unmöglichkeit	Unmöglichkeit	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+93	,	,	PUNCT	$,	_	_	_	_	_
+94	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+95	mit	mit	ADP	APPR	_	_	_	_	_
+96	ihm	er	PRON	PPER	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+97	auch	auch	ADV	ADV	_	_	_	_	_
+98	nur	nur	ADV	ADV	_	_	_	_	_
+99	zu	zu	PART	PTKZU	_	_	_	_	_
+100	verständigen	verständigen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+101	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 24
+# sent_id = preussischer-stil-14-p24-s1
+# text = Diese Blößen machte sich dann wieder der Liberalismus zunutze: er verhöhnte die alten Ideale, die keine geistigen Verteidiger mehr hatten;
+1	Diese	dieser	DET	PDAT	Case=Nom|Gender=Fem|Number=Plur|PronType=Dem	_	_	_	_
+2	Blößen	Blösse	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+3	machte	machen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+4	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+5	dann	dann	ADV	ADV	_	_	_	_	_
+6	wieder	wieder	ADV	ADV	_	_	_	_	_
+7	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	Liberalismus	Liberalismus	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+9	zunutze	zunutze	ADV	PTKVZ	_	_	_	_	SpaceAfter=No
+10	:	:	PUNCT	$.	_	_	_	_	_
+11	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+12	verhöhnte	verhöhnen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+13	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+14	alten	alt	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Plur	_	_	_	_
+15	Ideale	Ideal	NOUN	NN	Case=Acc|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	$,	_	_	_	_	_
+17	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+18	keine	kein	DET	PIAT	Case=Acc|Gender=Masc|Number=Plur|PronType=Neg	_	_	_	_
+19	geistigen	geistig	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+20	Verteidiger	Verteidiger	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+21	mehr	mehr	ADV	ADV	_	_	_	_	_
+22	hatten	haben	VERB	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+23	;	;	PUNCT	$.	_	_	_	_	_
+
+# unit = preussischer-stil-14
+# par = 24
+# sent_id = preussischer-stil-14-p24-s2
+# text = er war so unvorsichtig, den Konservativismus auch dort anzugreifen, wo er vor wie nach seine patronale Eingesessenheit und seine militärische Überlieferung besaß, und die Berechtigung zu beiden; und er machte die Vertreter des Preußentums zu einem Gespötte der Welt, ohne sich darum zu kümmern, daß dadurch Preußen-Deutschland selber zum Gespötte wurde.
+1	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+3	so	so	ADV	ADV	_	_	_	_	_
+4	unvorsichtig	unvorsichtig	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	Konservativismus	Konservativismus	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+8	auch	auch	ADV	ADV	_	_	_	_	_
+9	dort	dort	ADV	ADV	_	_	_	_	_
+10	anzugreifen	angreifen	VERB	VVIZU	VerbForm=Inf	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	wo	wo	ADV	PWAV	PronType=Int	_	_	_	_
+13	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+14	vor	vor	ADP	ADV	ExtPos=ADV	_	_	_	_
+15	wie	wie	SCONJ	KON	_	_	_	_	_
+16	nach	nach	ADP	ADV	_	_	_	_	_
+17	seine	sein	DET	PPOSAT	Case=Acc|Gender=Fem|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+18	patronale	patronal	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+19	Eingesessenheit	Eingesessenheit	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+20	und	und	CCONJ	KON	_	_	_	_	_
+21	seine	sein	DET	PPOSAT	Case=Acc|Gender=Fem|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+22	militärische	militärisch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+23	Überlieferung	Überlieferung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+24	besaß	besitzen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	$,	_	_	_	_	_
+26	und	und	CCONJ	KON	_	_	_	_	_
+27	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+28	Berechtigung	Berechtigung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+29	zu	zu	ADP	APPR	_	_	_	_	_
+30	beiden	beide	DET	PIS	Case=Dat|Number=Plur|NumType=Card|PronType=Tot	_	_	_	SpaceAfter=No
+31	;	;	PUNCT	$.	_	_	_	_	_
+32	und	und	CCONJ	KON	_	_	_	_	_
+33	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+34	machte	machen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+35	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+36	Vertreter	Vertreter	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+37	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+38	Preußentums	Preussentum	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+39	zu	zu	ADP	APPR	_	_	_	_	_
+40	einem	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+41	Gespötte	Gespötte	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+42	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+43	Welt	Welt	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+44	,	,	PUNCT	$,	_	_	_	_	_
+45	ohne	ohne	ADP	KOUI	_	_	_	_	_
+46	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+47	darum	darum	ADV	PAV	PronType=Dem	_	_	_	_
+48	zu	zu	PART	PTKZU	_	_	_	_	_
+49	kümmern	kümmern	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+50	,	,	PUNCT	$,	_	_	_	_	_
+51	daß	daß	SCONJ	KOUS	_	_	_	_	_
+52	dadurch	dadurch	ADV	PAV	PronType=Dem	_	_	_	_
+53	Preußen	Preussen	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+54	-	-	PUNCT	$(	_	_	_	_	SpaceAfter=No
+55	Deutschland	Deutschland	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+56	selber	selber	DET	ADV	_	_	_	_	_
+57-58	zum	_	_	_	_	_	_	_	_
+57	zu	zu	ADP	APPR	_	_	_	_	_
+58	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+59	Gespötte	Gespötte	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+60	wurde	werden	VERB	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+61	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 25
+# sent_id = preussischer-stil-14-p25-s1
+# text = Der Liberalismus war Kosmopolitismus ohne Verantwortung: er wiederum dachte mit der leichtfertigen und oberflächlichen Geistesverfassung, die ihn kennzeichnet, daß Deutschland in alle Zukunft gesichert sei, wenn man es nach dem Muster seiner Nachbarn parlamentarisch einrichtete, wenn man ein Frankreich-England aus ihm machte und Preußen möglichst verschwinden ließ — Fortschritt wurde zum Wahn.
+1	Der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	Liberalismus	Liberalismus	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+4	Kosmopolitismus	Kosmopolitismus	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+5	ohne	ohne	ADP	APPR	_	_	_	_	_
+6	Verantwortung	Verantwortung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+7	:	:	PUNCT	$.	_	_	_	_	_
+8	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+9	wiederum	wiederum	ADV	ADV	_	_	_	_	_
+10	dachte	denken	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+11	mit	mit	ADP	APPR	_	_	_	_	_
+12	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	leichtfertigen	leichtfertig	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+14	und	und	CCONJ	KON	_	_	_	_	_
+15	oberflächlichen	oberflächlich	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+16	Geistesverfassung	Geistesverfassung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	$,	_	_	_	_	_
+18	die	der	PRON	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+19	ihn	er	PRON	PPER	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+20	kennzeichnet	kennzeichnen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	$,	_	_	_	_	_
+22	daß	daß	SCONJ	KOUS	_	_	_	_	_
+23	Deutschland	Deutschland	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+24	in	in	ADP	APPR	_	_	_	_	_
+25	alle	alle	DET	PIAT	Case=Acc|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+26	Zukunft	Zukunft	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+27	gesichert	sichern	VERB	VVPP	VerbForm=Part	_	_	_	_
+28	sei	sein	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	$,	_	_	_	_	_
+30	wenn	wenn	SCONJ	KOUS	_	_	_	_	_
+31	man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+32	es	es	PRON	PPER	Case=Acc|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+33	nach	nach	ADP	APPR	_	_	_	_	_
+34	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+35	Muster	Muster	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+36	seiner	sein	DET	PPOSAT	Case=Gen|Gender=Masc|Gender[psor]=Masc,Neut|Number=Plur|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+37	Nachbarn	Nachbar	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+38	parlamentarisch	parlamentarisch	ADJ	ADJD	Degree=Pos	_	_	_	_
+39	einrichtete	einrichten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+40	,	,	PUNCT	$,	_	_	_	_	_
+41	wenn	wenn	SCONJ	KOUS	_	_	_	_	_
+42	man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+43	ein	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+44	Frankreich	Frankreich	PROPN	NE	Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+45	-	-	PUNCT	$(	_	_	_	_	SpaceAfter=No
+46	England	England	PROPN	NE	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+47	aus	aus	ADP	APPR	_	_	_	_	_
+48	ihm	er	PRON	PPER	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+49	machte	machen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+50	und	und	CCONJ	KON	_	_	_	_	_
+51	Preußen	Preussen	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+52	möglichst	möglichst	ADV	ADV	_	_	_	_	_
+53	verschwinden	verschwinden	VERB	VVINF	VerbForm=Inf	_	_	_	_
+54	ließ	lassen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+55	—	—	PUNCT	$(	_	_	_	_	_
+56	Fortschritt	Fortschritt	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+57	wurde	werden	VERB	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	_	_	_	_
+58-59	zum	_	_	_	_	_	_	_	_
+58	zu	zu	ADP	APPR	_	_	_	_	_
+59	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+60	Wahn	Wahn	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+61	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 26
+# sent_id = preussischer-stil-14-p26-s1
+# text = Um des Fortschrittes willen warf der Liberalismus, der nicht selber Schöpfer, sondern nur Vermittler von Werten des leiblichen wie des geistigen Weltmarktes war, sich gierig auf alles, was neu war, mochte es auch noch so halbwahr, so durchschnittlich, so vergänglich in sich sein: er drängte sich vor — und er setzte sich durch.
+1	Um	um	ADP	APPR	_	_	_	_	_
+2	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+3	Fortschrittes	Fortschritt	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+4	willen	willen	ADP	APPO	_	_	_	_	_
+5	warf	werfen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+6	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	Liberalismus	Liberalismus	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	$,	_	_	_	_	_
+9	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+10	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+11	selber	selber	DET	ADV	PronType=Emp	_	_	_	_
+12	Schöpfer	Schöpfer	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	$,	_	_	_	_	_
+14	sondern	sondern	CCONJ	KON	_	_	_	_	_
+15	nur	nur	ADV	ADV	_	_	_	_	_
+16	Vermittler	Vermittler	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+17	von	von	ADP	APPR	_	_	_	_	_
+18	Werten	Wert	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+19	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+20	leiblichen	leiblich	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+21	wie	wie	CCONJ	KON	_	_	_	_	_
+22	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+23	geistigen	geistig	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+24	Weltmarktes	Weltmarkt	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+25	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	$,	_	_	_	_	_
+27	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+28	gierig	gierig	ADJ	ADJD	Degree=Pos	_	_	_	_
+29	auf	auf	ADP	APPR	_	_	_	_	_
+30	alles	alle	DET	PIS	Case=Acc|Gender=Neut|Number=Sing|PronType=Tot	_	_	_	SpaceAfter=No
+31	,	,	PUNCT	$,	_	_	_	_	_
+32	was	was	PRON	PWS	Case=Nom|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+33	neu	neu	ADJ	ADJD	Degree=Pos	_	_	_	_
+34	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+35	,	,	PUNCT	$,	_	_	_	_	_
+36	mochte	mochen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+37	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+38	auch	auch	ADV	ADV	_	_	_	_	_
+39	noch	noch	ADV	ADV	_	_	_	_	_
+40	so	so	ADV	ADV	_	_	_	_	_
+41	halbwahr	halbwahr	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+42	,	,	PUNCT	$,	_	_	_	_	_
+43	so	so	ADV	ADV	_	_	_	_	_
+44	durchschnittlich	durchschnittlich	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+45	,	,	PUNCT	$,	_	_	_	_	_
+46	so	so	ADV	ADV	_	_	_	_	_
+47	vergänglich	vergänglich	ADJ	ADJD	Degree=Pos	_	_	_	_
+48	in	in	ADP	APPR	_	_	_	_	_
+49	sich	sich	PRON	PRF	Case=Dat|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+50	sein	sein	AUX	VAINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+51	:	:	PUNCT	$.	_	_	_	_	_
+52	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+53	drängte	drängen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+54	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+55	vor	vor	ADP	APPR	_	_	_	_	_
+56	—	—	PROPN	NE	_	_	_	_	_
+57	und	und	CCONJ	KON	_	_	_	_	_
+58	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+59	setzte	setzen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+60	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+61	durch	durch	ADP	PTKVZ	_	_	_	_	SpaceAfter=No
+62	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 27
+# sent_id = preussischer-stil-14-p27-s1
+# text = Erst als Wirklichkeit wurde, was bis dahin nur Drohung war, als in diesem Kriege der ungeheuersten Probleme, den eine Politik, die sich wohl noch immer für Realpolitik hielt, ohne lebendige Ideen zu führen unternahm, da merkte die Nation, daß sie gegen geistige Mächte kämpfen mußte, um die sich der Konservativismus nicht mehr gekümmert und die der Liberalismus leicht genommen hatte.
+1	Erst	erst	ADV	ADV	_	_	_	_	_
+2	als	als	ADP	KOKOM	_	_	_	_	_
+3	Wirklichkeit	Wirklichkeit	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+4	wurde	werden	VERB	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	was	was	PRON	PWS	Case=Nom|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+7	bis	bis	ADP	APPR	_	_	_	_	_
+8	dahin	dahin	ADV	PAV	_	_	_	_	_
+9	nur	nur	ADV	ADV	_	_	_	_	_
+10	Drohung	Drohung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+11	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	$,	_	_	_	_	_
+13	als	als	ADP	KOUS	_	_	_	_	_
+14	in	in	ADP	APPR	_	_	_	_	_
+15	diesem	dieser	DET	PDAT	Case=Dat|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+16	Kriege	Krieg	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+17	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+18	ungeheuersten	ungeheuer	ADJ	ADJA	Case=Gen|Degree=Sup|Gender=Neut|Number=Plur	_	_	_	_
+19	Probleme	Problem	NOUN	NN	Case=Gen|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	$,	_	_	_	_	_
+21	den	der	PRON	PRELS	Case=Acc|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+22	eine	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+23	Politik	Politik	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	$,	_	_	_	_	_
+25	die	der	PRON	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+26	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+27	wohl	wohl	ADV	ADV	_	_	_	_	_
+28	noch	noch	ADV	ADV	_	_	_	_	_
+29	immer	immer	ADV	ADV	_	_	_	_	_
+30	für	für	ADP	APPR	_	_	_	_	_
+31	Realpolitik	Realpolitik	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+32	hielt	halten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+33	,	,	PUNCT	$,	_	_	_	_	_
+34	ohne	ohne	ADP	APPR	_	_	_	_	_
+35	lebendige	lebendig	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+36	Ideen	Idee	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+37	zu	zu	PART	PTKZU	_	_	_	_	_
+38	führen	führen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+39	unternahm	unternehmen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+40	,	,	PUNCT	$,	_	_	_	_	_
+41	da	da	ADV	ADV	_	_	_	_	_
+42	merkte	merken	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+43	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+44	Nation	Nation	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+45	,	,	PUNCT	$,	_	_	_	_	_
+46	daß	daß	SCONJ	KOUS	_	_	_	_	_
+47	sie	sie	PRON	PPER	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+48	gegen	gegen	ADP	APPR	_	_	_	_	_
+49	geistige	geistig	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+50	Mächte	Macht	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+51	kämpfen	kämpfen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+52	mußte	müssen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+53	,	,	PUNCT	$,	_	_	_	_	_
+54	um	um	ADP	APPR	_	_	_	_	_
+55	die	der	PRON	PRELS	Case=Acc|Number=Plur|PronType=Dem,Rel	_	_	_	_
+56	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+57	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+58	Konservativismus	Konservativismus	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+59	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+60	mehr	mehr	ADV	ADV	_	_	_	_	_
+61	gekümmert	kümmern	VERB	VVPP	VerbForm=Part	_	_	_	_
+62	und	und	CCONJ	KON	_	_	_	_	_
+63	die	der	PRON	PRELS	Case=Acc|Number=Plur|PronType=Dem,Rel	_	_	_	_
+64	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+65	Liberalismus	Liberalismus	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+66	leicht	leicht	ADJ	ADJD	Degree=Pos	_	_	_	_
+67	genommen	nehmen	VERB	VVPP	VerbForm=Part	_	_	_	_
+68	hatte	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+69	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 28
+# sent_id = preussischer-stil-14-p28-s1
+# text = Darüber hat dann Preußen diesen Krieg verloren, den es, wenn es den Anspruch rechtfertigen wollte, der ihm 1872 von Deutschland überkam und den es in Deutschland bis 1914 aufrecht erhielt, für Deutschland hätte gewinnen müssen.
+1	Darüber	darüber	ADV	PAV	PronType=Dem	_	_	_	_
+2	hat	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	dann	dann	ADV	ADV	_	_	_	_	_
+4	Preußen	Preussen	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+5	diesen	dieser	DET	PDAT	Case=Acc|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+6	Krieg	Krieg	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+7	verloren	verlieren	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	$,	_	_	_	_	_
+9	den	der	PRON	PRELS	Case=Acc|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+10	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	wenn	wenn	SCONJ	KOUS	_	_	_	_	_
+13	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+14	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+15	Anspruch	Anspruch	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+16	rechtfertigen	rechtfertigen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+17	wollte	wollen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	$,	_	_	_	_	_
+19	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+20	ihm	er	PRON	PPER	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+21	1872	1872	NUM	CARD	NumType=Card	_	_	_	_
+22	von	von	ADP	APPR	_	_	_	_	_
+23	Deutschland	Deutschland	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+24	überkam	überkommen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+25	und	und	CCONJ	KON	_	_	_	_	_
+26	den	der	PRON	PRELS	Case=Acc|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+27	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+28	in	in	ADP	APPR	_	_	_	_	_
+29	Deutschland	Deutschland	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+30	bis	bis	ADP	APPR	_	_	_	_	_
+31	1914	1914	NUM	CARD	NumType=Card	_	_	_	_
+32	aufrecht	aufrecht	ADJ	ADJD	Degree=Pos	_	_	_	_
+33	erhielt	erhalten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+34	,	,	PUNCT	$,	_	_	_	_	_
+35	für	für	ADP	APPR	_	_	_	_	_
+36	Deutschland	Deutschland	PROPN	NE	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+37	hätte	haben	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+38	gewinnen	gewinnen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+39	müssen	müssen	AUX	VMINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+40	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 29
+# sent_id = preussischer-stil-14-p29-s1
+# text = Gleichwohl bleibt auch jetzt noch Preußen der Staat, Preußen das Land, Preußen das Volkstum.
+1	Gleichwohl	gleichwohl	ADV	ADV	_	_	_	_	_
+2	bleibt	bleiben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	auch	auch	ADV	ADV	_	_	_	_	_
+4	jetzt	jetzt	ADV	ADV	_	_	_	_	_
+5	noch	noch	ADV	ADV	_	_	_	_	_
+6	Preußen	Preussen	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+7	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	Staat	Staat	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	$,	_	_	_	_	_
+10	Preußen	Preussen	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+11	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+12	Land	Land	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	$,	_	_	_	_	_
+14	Preußen	Preussen	NOUN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+15	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+16	Volkstum	Volkstum	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 30
+# sent_id = preussischer-stil-14-p30-s1
+# text = Es ist aus Deutschland nicht wegzudenken und was unverlierbar an Preußen ist, die besonderen Tugenden und Fähigkeiten, die mit seinem Namen verbunden sind, der Ernst, die Umsicht, die Willigkeit seiner Menschen, samt jener größten der Aufopferungsfähigkeit — dies alles gehört freilich längst den übrigen deutschen Stämmen mit an und ist als ein gemeinsames und nunmehr verbindendes Gut auf sie übergegangen, das im Weltkriege von Süd und West genau so bestätigt wurde, wie von Nord und Ost.
+1	Es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	aus	aus	ADP	APPR	_	_	_	_	_
+4	Deutschland	Deutschland	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+5	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+6	wegzudenken	wegzudenken	VERB	VVINF	VerbForm=Inf	_	_	_	_
+7	und	und	CCONJ	KON	_	_	_	_	_
+8	was	was	PRON	PWS	Case=Nom|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+9	unverlierbar	unverlierbar	ADJ	ADJD	Degree=Pos	_	_	_	_
+10	an	an	ADP	APPR	_	_	_	_	_
+11	Preußen	Preussen	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+12	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	$,	_	_	_	_	_
+14	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+15	besonderen	besonder	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+16	Tugenden	Tugend	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+17	und	und	CCONJ	KON	_	_	_	_	_
+18	Fähigkeiten	Fähigkeit	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	$,	_	_	_	_	_
+20	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+21	mit	mit	ADP	APPR	_	_	_	_	_
+22	seinem	sein	DET	PPOSAT	Case=Dat|Gender=Masc|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+23	Namen	Name	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+24	verbunden	verbinden	VERB	VVPP	VerbForm=Part	_	_	_	_
+25	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	$,	_	_	_	_	_
+27	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+28	Ernst	Ernst	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	$,	_	_	_	_	_
+30	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+31	Umsicht	Umsicht	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	$,	_	_	_	_	_
+33	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+34	Willigkeit	Willigkeit	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+35	seiner	sein	DET	PPOSAT	Case=Gen|Gender=Masc|Gender[psor]=Masc,Neut|Number=Plur|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+36	Menschen	Mensch	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+37	,	,	PUNCT	$,	_	_	_	_	_
+38	samt	samt	ADP	APPR	_	_	_	_	_
+39	jener	jener	DET	PDAT	Case=Dat|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+40	größten	groß	ADJ	ADJA	Case=Dat|Degree=Sup|Gender=Fem|Number=Sing	_	_	_	_
+41	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+42	Aufopferungsfähigkeit	Aufopferungsfähigkeit	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+43	—	—	PUNCT	$(	_	_	_	_	_
+44	dies	dieser	DET	PDS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+45	alles	alle	DET	PIS	Case=Nom|Gender=Neut|Number=Sing|PronType=Tot	_	_	_	_
+46	gehört	gehören	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+47	freilich	freilich	ADV	ADV	_	_	_	_	_
+48	längst	längst	ADV	ADV	_	_	_	_	_
+49	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+50	übrigen	übrig	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+51	deutschen	deutsch	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+52	Stämmen	Stamm	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+53	mit	mit	ADP	PTKVZ	_	_	_	_	_
+54	an	an	ADP	PTKVZ	_	_	_	_	_
+55	und	und	CCONJ	KON	_	_	_	_	_
+56	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+57	als	als	ADP	KOKOM	_	_	_	_	_
+58	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+59	gemeinsames	gemeinsam	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+60	und	und	CCONJ	KON	_	_	_	_	_
+61	nunmehr	nunmehr	ADV	ADV	_	_	_	_	_
+62	verbindendes	verbindend	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+63	Gut	Gut	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+64	auf	auf	ADP	APPR	_	_	_	_	_
+65	sie	sie	PRON	PPER	Case=Acc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+66	übergegangen	übergehen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+67	,	,	PUNCT	$,	_	_	_	_	_
+68	das	der	PRON	PRELS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+69-70	im	_	_	_	_	_	_	_	_
+69	in	in	ADP	APPR	_	_	_	_	_
+70	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+71	Weltkriege	Weltkrieg	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+72	von	von	ADP	APPR	_	_	_	_	_
+73	Süd	Süd	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+74	und	und	CCONJ	KON	_	_	_	_	_
+75	West	West	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+76	genau	genau	ADJ	ADV	Degree=Pos	_	_	_	_
+77	so	so	ADV	ADV	_	_	_	_	_
+78	bestätigt	bestätigen	VERB	VVPP	VerbForm=Part	_	_	_	_
+79	wurde	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	_	_	_	SpaceAfter=No
+80	,	,	PUNCT	$,	_	_	_	_	_
+81	wie	wie	ADP	KOKOM	_	_	_	_	_
+82	von	von	ADP	APPR	_	_	_	_	_
+83	Nord	Nord	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+84	und	und	CCONJ	KON	_	_	_	_	_
+85	Ost	Ost	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+86	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 31
+# sent_id = preussischer-stil-14-p31-s1
+# text = Aber noch immer gibt es Dinge, Kräfte, Werte, die in Preußen deshalb besonders entwickelt sind, weil sie aus Preußen stammen.
+1	Aber	aber	CCONJ	KON	_	_	_	_	_
+2	noch	noch	ADV	ADV	_	_	_	_	_
+3	immer	immer	ADV	ADV	_	_	_	_	_
+4	gibt	geben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+6	Dinge	Ding	NOUN	NN	Case=Acc|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	$,	_	_	_	_	_
+8	Kräfte	Kraft	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	$,	_	_	_	_	_
+10	Werte	Wert	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+13	in	in	ADP	APPR	_	_	_	_	_
+14	Preußen	Preussen	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+15	deshalb	deshalb	ADV	PAV	_	_	_	_	_
+16	besonders	besonders	ADV	ADV	_	_	_	_	_
+17	entwickelt	entwickeln	VERB	VVPP	VerbForm=Part	_	_	_	_
+18	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	$,	_	_	_	_	_
+20	weil	weil	SCONJ	KOUS	_	_	_	_	_
+21	sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+22	aus	aus	ADP	APPR	_	_	_	_	_
+23	Preußen	Preussen	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+24	stammen	stammen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 32
+# sent_id = preussischer-stil-14-p32-s1
+# text = Noch immer gibt es einen Geist in seinen Menschen, der so eigentümlich männlich ist.
+1	Noch	noch	ADV	ADV	_	_	_	_	_
+2	immer	immer	ADV	ADV	_	_	_	_	_
+3	gibt	geben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+5	einen	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+6	Geist	Geist	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+7	in	in	ADP	APPR	_	_	_	_	_
+8	seinen	sein	DET	PPOSAT	Case=Dat|Gender=Masc|Gender[psor]=Masc,Neut|Number=Plur|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+9	Menschen	Mensch	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	$,	_	_	_	_	_
+11	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+12	so	so	ADV	ADV	_	_	_	_	_
+13	eigentümlich	eigentümlich	ADJ	ADJD	Degree=Pos	_	_	_	_
+14	männlich	männlich	ADJ	ADJD	Degree=Pos	_	_	_	_
+15	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 33
+# sent_id = preussischer-stil-14-p33-s1
+# text = Vor dem Kriege erkannten wir in den Erfolgen unserer wirtschaftlichen Ausbreitung eine preußische Auswirkung, in der sich immer noch der praktische Griff und die energetische Durchsetzigkeit erhielten, auch wenn sie am Rheine oder an der Nordsee zu verspüren waren.
+1	Vor	vor	ADP	APPR	_	_	_	_	_
+2	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+3	Kriege	Krieg	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+4	erkannten	erkennen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin	_	_	_	_
+5	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+6	in	in	ADP	APPR	_	_	_	_	_
+7	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+8	Erfolgen	Erfolg	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+9	unserer	unser	DET	PPOSAT	Case=Gen|Gender=Fem|Number=Sing|Number[psor]=Plur|Person=1|Poss=Yes|PronType=Prs	_	_	_	_
+10	wirtschaftlichen	wirtschaftlich	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+11	Ausbreitung	Ausbreitung	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+12	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+13	preußische	preußisch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+14	Auswirkung	Auswirkung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	$,	_	_	_	_	_
+16	in	in	ADP	APPR	_	_	_	_	_
+17	der	der	PRON	PRELS	Case=Dat|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+18	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+19	immer	immer	ADV	ADV	_	_	_	_	_
+20	noch	noch	ADV	ADV	_	_	_	_	_
+21	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+22	praktische	praktisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+23	Griff	Griff	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+24	und	und	CCONJ	KON	_	_	_	_	_
+25	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+26	energetische	energetisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+27	Durchsetzigkeit	Durchsetzigkeit	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+28	erhielten	erhalten	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	$,	_	_	_	_	_
+30	auch	auch	ADV	ADV	_	_	_	_	_
+31	wenn	wenn	SCONJ	KOUS	_	_	_	_	_
+32	sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+33-34	am	_	_	_	_	_	_	_	_
+33	an	an	ADP	APPR	_	_	_	_	_
+34	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+35	Rheine	Rhein	PROPN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+36	oder	oder	CCONJ	KON	_	_	_	_	_
+37	an	an	ADP	APPR	_	_	_	_	_
+38	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+39	Nordsee	Nordsee	PROPN	NE	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+40	zu	zu	PART	PTKZU	_	_	_	_	_
+41	verspüren	verspüren	VERB	VVINF	VerbForm=Inf	_	_	_	_
+42	waren	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+43	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 34
+# sent_id = preussischer-stil-14-p34-s1
+# text = Im Kriege selbst, den wir mit unzureichenden Mitteln führen mußten, ging die unvergleichliche Widerstandskraft der Nation auf eine Organisation der Kräfte zurück, die preußisches Erbe war.
+1-2	Im	_	_	_	_	_	_	_	_
+1	In	in	ADP	APPR	_	_	_	_	_
+2	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+3	Kriege	Krieg	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+4	selbst	selbst	ADV	ADV	_	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	den	der	PRON	PRELS	Case=Acc|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+7	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+8	mit	mit	ADP	APPR	_	_	_	_	_
+9	unzureichenden	unzureichend	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Neut|Number=Plur	_	_	_	_
+10	Mitteln	Mittel	NOUN	NN	Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+11	führen	führen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+12	mußten	müssen	AUX	VMFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	$,	_	_	_	_	_
+14	ging	gehen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+15	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+16	unvergleichliche	unvergleichlich	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+17	Widerstandskraft	Widerstandskraft	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+18	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+19	Nation	Nation	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+20	auf	auf	ADP	APPR	_	_	_	_	_
+21	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+22	Organisation	Organisation	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+23	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+24	Kräfte	Kraft	NOUN	NN	Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+25	zurück	zurück	ADV	PTKVZ	_	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	$,	_	_	_	_	_
+27	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+28	preußisches	preußisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+29	Erbe	Erbe	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+30	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+31	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 35
+# sent_id = preussischer-stil-14-p35-s1
+# text = Ja, die einzige Überlieferung, die sich wirklich rein in Preußen erhalten und von hier aus Deutschland mitgeteilt hatte, die militärische, machte aus diesen vier Jahren eine kriegsgeschichtliche Leistung, die größer als jede Leistung war, die je ein Volk auf sich nahm, die vor wie nach erfüllt von kühnen und neuen strategischen Ideen gewesen ist, den einzigen strategischen des Weltkrieges, und die nur deshalb ihre Umsetzung in politischen Erfolg nicht finden konnte, weil im Volke die Vorarbeitung durch politische Ideen fehlte.
+1	Ja	ja	ADV	ADV	_	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	$,	_	_	_	_	_
+3	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+4	einzige	einzig	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+5	Überlieferung	Überlieferung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	$,	_	_	_	_	_
+7	die	der	PRON	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+8	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+9	wirklich	wirklich	ADV	ADV	_	_	_	_	_
+10	rein	rein	ADJ	ADV	Degree=Pos	_	_	_	_
+11	in	in	ADP	APPR	_	_	_	_	_
+12	Preußen	Preussen	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+13	erhalten	erhalten	VERB	VVPP	VerbForm=Part	_	_	_	_
+14	und	und	CCONJ	KON	_	_	_	_	_
+15	von	von	ADP	APPR	_	_	_	_	_
+16	hier	hier	ADV	ADV	_	_	_	_	_
+17	aus	aus	ADP	APPR	_	_	_	_	_
+18	Deutschland	Deutschland	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+19	mitgeteilt	mitteilen	VERB	VVPP	VerbForm=Part	_	_	_	_
+20	hatte	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	$,	_	_	_	_	_
+22	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+23	militärische	militärisch	NOUN	ADJA	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	$,	_	_	_	_	_
+25	machte	machen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+26	aus	aus	ADP	APPR	_	_	_	_	_
+27	diesen	dieser	DET	PDAT	Case=Dat|Gender=Neut|Number=Plur|PronType=Dem	_	_	_	_
+28	vier	vier	NUM	CARD	NumType=Card	_	_	_	_
+29	Jahren	Jahr	NOUN	NN	Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+30	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+31	kriegsgeschichtliche	kriegsgeschichtlich	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+32	Leistung	Leistung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+33	,	,	PUNCT	$,	_	_	_	_	_
+34	die	der	PRON	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+35	größer	groß	ADJ	ADJD	Degree=Cmp	_	_	_	_
+36	als	als	ADP	KOKOM	_	_	_	_	_
+37	jede	jeder	DET	PIAT	Case=Nom|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+38	Leistung	Leistung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+39	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+40	,	,	PUNCT	$,	_	_	_	_	_
+41	die	der	PRON	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+42	je	je	ADV	ADV	_	_	_	_	_
+43	ein	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+44	Volk	Volk	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+45	auf	auf	ADP	APPR	_	_	_	_	_
+46	sich	sich	PRON	PRF	Case=Dat|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+47	nahm	nehmen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+48	,	,	PUNCT	$,	_	_	_	_	_
+49	die	der	PRON	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+50	vor	vor	ADP	ADV	ExtPos=ADV	_	_	_	_
+51	wie	wie	SCONJ	KON	_	_	_	_	_
+52	nach	nach	ADP	ADV	_	_	_	_	_
+53	erfüllt	erfüllen	VERB	VVPP	VerbForm=Part	_	_	_	_
+54	von	von	ADP	APPR	_	_	_	_	_
+55	kühnen	kühn	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+56	und	und	CCONJ	KON	_	_	_	_	_
+57	neuen	neu	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+58	strategischen	strategisch	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+59	Ideen	Idee	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+60	gewesen	sein	AUX	VAPP	VerbForm=Part	_	_	_	_
+61	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+62	,	,	PUNCT	$,	_	_	_	_	_
+63	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+64	einzigen	einzig	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+65	strategischen	Strategische	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+66	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+67	Weltkrieges	Weltkrieg	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+68	,	,	PUNCT	$,	_	_	_	_	_
+69	und	und	CCONJ	KON	_	_	_	_	_
+70	die	der	PRON	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+71	nur	nur	ADV	ADV	_	_	_	_	_
+72	deshalb	deshalb	ADV	PAV	_	_	_	_	_
+73	ihre	ihr	DET	PPOSAT	Case=Acc|Gender=Fem|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+74	Umsetzung	Umsetzung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+75	in	in	ADP	APPR	_	_	_	_	_
+76	politischen	politisch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+77	Erfolg	Erfolg	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+78	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+79	finden	finden	VERB	VVINF	VerbForm=Inf	_	_	_	_
+80	konnte	können	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+81	,	,	PUNCT	$,	_	_	_	_	_
+82	weil	weil	SCONJ	KOUS	_	_	_	_	_
+83-84	im	_	_	_	_	_	_	_	_
+83	in	in	ADP	APPR	_	_	_	_	_
+84	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+85	Volke	Volk	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+86	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+87	Vorarbeitung	Vorarbeitung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+88	durch	durch	ADP	APPR	_	_	_	_	_
+89	politische	politisch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+90	Ideen	Idee	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+91	fehlte	fehlen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+92	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 36
+# sent_id = preussischer-stil-14-p36-s1
+# text = Im Kriege erkannten wir, daß wir alle irgendwie preußische Menschen sind.
+1-2	Im	_	_	_	_	_	_	_	_
+1	In	in	ADP	APPR	_	_	_	_	_
+2	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+3	Kriege	Krieg	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+4	erkannten	erkennen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin	_	_	_	_
+5	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	$,	_	_	_	_	_
+7	daß	daß	SCONJ	KOUS	_	_	_	_	_
+8	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+9	alle	alle	DET	PIS	Case=Nom|Number=Plur|PronType=Tot	_	_	_	_
+10	irgendwie	irgendwie	ADV	ADV	_	_	_	_	_
+11	preußische	preußisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+12	Menschen	Mensch	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+13	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 37
+# sent_id = preussischer-stil-14-p37-s1
+# text = Der Ausgang des Krieges hat dem Widerspruch gegen Preußen den äußeren sichtbaren greifbaren Gegensatz genommen.
+1	Der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	Ausgang	Ausgang	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+4	Krieges	Krieg	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+5	hat	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	Widerspruch	Widerspruch	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+8	gegen	gegen	ADP	APPR	_	_	_	_	_
+9	Preußen	Preussen	PROPN	NE	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+10	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+11	äußeren	äußer	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+12	sichtbaren	sichtbar	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+13	greifbaren	greifbar	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+14	Gegensatz	Gegensatz	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+15	genommen	nehmen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 38
+# sent_id = preussischer-stil-14-p38-s1
+# text = Und in einer Zeit, in der das deutsche Gesamtvolk seine politische Erziehung nachholt, die Erziehung vom Volke zur Nation, kann die innere Durchdringung der Stämme nunmehr weiter wirken, als dies bis dahin möglich gewesen wäre.
+1	Und	und	CCONJ	KON	_	_	_	_	_
+2	in	in	ADP	APPR	_	_	_	_	_
+3	einer	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+4	Zeit	Zeit	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	in	in	ADP	APPR	_	_	_	_	_
+7	der	der	PRON	PRELS	Case=Dat|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+8	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+9	deutsche	deutsch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+10	Gesamtvolk	Gesamtvolk	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+11	seine	sein	DET	PPOSAT	Case=Acc|Gender=Fem|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+12	politische	politisch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+13	Erziehung	Erziehung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+14	nachholt	nachholen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	$,	_	_	_	_	_
+16	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+17	Erziehung	Erziehung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+18-19	vom	_	_	_	_	_	_	_	_
+18	von	von	ADP	APPR	_	_	_	_	_
+19	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+20	Volke	Volk	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+21-22	zur	_	_	_	_	_	_	_	_
+21	zu	zu	ADP	APPR	_	_	_	_	_
+22	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+23	Nation	Nation	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	$,	_	_	_	_	_
+25	kann	können	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+26	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+27	innere	inner	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+28	Durchdringung	Durchdringung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+29	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+30	Stämme	Stamm	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+31	nunmehr	nunmehr	ADV	ADV	_	_	_	_	_
+32	weiter	weiter	ADV	ADV	_	_	_	_	_
+33	wirken	wirken	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+34	,	,	PUNCT	$,	_	_	_	_	_
+35	als	als	SCONJ	KOUS	_	_	_	_	_
+36	dies	dieser	DET	PDS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+37	bis	bis	ADP	APPR	_	_	_	_	_
+38	dahin	dahin	ADV	PAV	_	_	_	_	_
+39	möglich	möglich	ADJ	ADJD	Degree=Pos	_	_	_	_
+40	gewesen	sein	AUX	VAPP	VerbForm=Part	_	_	_	_
+41	wäre	sein	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+42	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 39
+# sent_id = preussischer-stil-14-p39-s1
+# text = Das künftige Deutschland wird natürlicher gegliedert sein, als das bismärckische war.
+1	Das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+2	künftige	künftig	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+3	Deutschland	Deutschland	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+4	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+5	natürlicher	natürlich	ADJ	ADJD	Degree=Cmp	_	_	_	_
+6	gegliedert	gliedern	VERB	VVPP	VerbForm=Part	_	_	_	_
+7	sein	sein	AUX	VAINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	$,	_	_	_	_	_
+9	als	als	CCONJ	KOKOM	_	_	_	_	_
+10	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+11	bismärckische	bismärckisch	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+12	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 40
+# sent_id = preussischer-stil-14-p40-s1
+# text = Es wird nach Landschaften und Wirtschaftsgebieten gegliedert sein, die sich nach innen so fest durchbilden wollen, wie sie sich nach außen einander eng anschließen müssen.
+1	Es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+3	nach	nach	ADP	APPR	_	_	_	_	_
+4	Landschaften	Landschaft	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+5	und	und	CCONJ	KON	_	_	_	_	_
+6	Wirtschaftsgebieten	Wirtschaftsgebiet	NOUN	NN	Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+7	gegliedert	gliedern	VERB	VVPP	VerbForm=Part	_	_	_	_
+8	sein	sein	AUX	VAINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	$,	_	_	_	_	_
+10	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+11	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+12	nach	nach	ADP	APPR	_	_	_	_	_
+13	innen	innen	ADV	ADV	_	_	_	_	_
+14	so	so	ADV	ADV	_	_	_	_	_
+15	fest	fest	ADJ	ADJD	Degree=Pos	_	_	_	_
+16	durchbilden	durchbilden	VERB	VVINF	VerbForm=Inf	_	_	_	_
+17	wollen	wollen	AUX	VMFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	$,	_	_	_	_	_
+19	wie	wie	SCONJ	KOUS	_	_	_	_	_
+20	sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+21	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+22	nach	nach	ADP	APPR	_	_	_	_	_
+23	außen	außen	ADV	ADV	_	_	_	_	_
+24	einander	einander	ADV	ADV	_	_	_	_	_
+25	eng	eng	ADJ	ADJD	Degree=Pos	_	_	_	_
+26	anschließen	anschließen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+27	müssen	müssen	AUX	VMFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+28	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 41
+# sent_id = preussischer-stil-14-p41-s1
+# text = Sie werden ihr Eigenleben behalten: und wir werden ein Allgemeinleben bekommen — beides wird sich steigern, das eine durch das andere.
+1	Sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	werden	werden	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	ihr	ihr	DET	PPOSAT	Case=Acc|Gender=Neut|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+4	Eigenleben	Eigenleben	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+5	behalten	behalten	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+6	:	:	PUNCT	$.	_	_	_	_	_
+7	und	und	CCONJ	KON	_	_	_	_	_
+8	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+9	werden	werden	AUX	VAFIN	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	ein	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+11	Allgemeinleben	Allgemeinleben	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+12	bekommen	bekommen	VERB	VVPP	VerbForm=Part	_	_	_	_
+13	—	—	PUNCT	$(	_	_	_	_	_
+14	beides	beide	DET	PIS	Case=Nom|Number=Plur|NumType=Card|PronType=Tot	_	_	_	_
+15	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+16	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+17	steigern	steigern	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	$,	_	_	_	_	_
+19	das	der	PRON	ART	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+20	eine	ein	DET	PIS	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+21	durch	durch	ADP	APPR	_	_	_	_	_
+22	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+23	andere	anderer	DET	PIS	Case=Acc|Gender=Neut|Number=Sing|PronType=Ind	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 42
+# sent_id = preussischer-stil-14-p42-s1
+# text = Je mehr aber jede einzelne Sorge in die gemeinsame aufgeht, wird man auch über Preußen anders denken: man wird es mehr deutsch als preußisch empfinden lernen und sich erinnern, daß schon Bismarck das Preußische in das Deutsche hinüberleitete — ja, über Bismarcks Einigungswerk von 1870 hinaus wird man durch die Schicksalsverbundenheit von 1919 zu einer Erkenntnis kommen, die bis dahin nicht möglich war: zur Entdeckung der Preußen als eines eigentümlichen deutschen Stammes.
+1	Je	je	ADV	KOUS	_	_	_	_	_
+2	mehr	mehr	DET	PIAT	Degree=Cmp|PronType=Ind	_	_	_	_
+3	aber	aber	ADV	ADV	_	_	_	_	_
+4	jede	jeder	DET	PIAT	Case=Nom|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+5	einzelne	einzeln	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+6	Sorge	Sorge	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+7	in	in	ADP	APPR	_	_	_	_	_
+8	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	gemeinsame	gemeinsam	NOUN	ADJA	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+10	aufgeht	aufgehen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+13	man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+14	auch	auch	ADV	ADV	_	_	_	_	_
+15	über	über	ADP	APPR	_	_	_	_	_
+16	Preußen	Preussen	PROPN	NE	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+17	anders	anders	ADV	ADV	_	_	_	_	_
+18	denken	denken	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+19	:	:	PUNCT	$.	_	_	_	_	_
+20	man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+21	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+22	es	es	PRON	PPER	Case=Acc|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+23	mehr	mehr	ADV	ADV	Degree=Cmp|PronType=Ind	_	_	_	_
+24	deutsch	deutsch	ADJ	ADJD	Degree=Pos	_	_	_	_
+25	als	als	ADP	KOKOM	_	_	_	_	_
+26	preußisch	preußisch	ADJ	ADJD	Degree=Pos	_	_	_	_
+27	empfinden	empfinden	VERB	VVINF	VerbForm=Inf	_	_	_	_
+28	lernen	lernen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+29	und	und	CCONJ	KON	_	_	_	_	_
+30	sich	sich	PRON	PRF	Case=Dat|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+31	erinnern	erinnern	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	$,	_	_	_	_	_
+33	daß	daß	SCONJ	KOUS	_	_	_	_	_
+34	schon	schon	ADV	ADV	_	_	_	_	_
+35	Bismarck	Bismarck	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+36	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+37	Preußische	preußisch	PROPN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+38	in	in	ADP	APPR	_	_	_	_	_
+39	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+40	Deutsche	Deutsche	PROPN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+41	hinüberleitete	hinüberleiten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+42	—	—	PUNCT	$(	_	_	_	_	_
+43	ja	ja	ADV	ADV	_	_	_	_	SpaceAfter=No
+44	,	,	PUNCT	$,	_	_	_	_	_
+45	über	über	ADP	APPR	_	_	_	_	_
+46	Bismarcks	Bismarcks	PROPN	NE	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+47	Einigungswerk	Einigungswerk	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+48	von	von	ADP	APPR	_	_	_	_	_
+49	1870	1870	NUM	CARD	NumType=Card	_	_	_	_
+50	hinaus	hinaus	ADV	ADV	_	_	_	_	_
+51	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+52	man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+53	durch	durch	ADP	APPR	_	_	_	_	_
+54	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+55	Schicksalsverbundenheit	Schicksalsverbundenheit	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+56	von	von	ADP	APPR	_	_	_	_	_
+57	1919	1919	NUM	CARD	NumType=Card	_	_	_	_
+58	zu	zu	ADP	APPR	_	_	_	_	_
+59	einer	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+60	Erkenntnis	Erkenntnis	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+61	kommen	kommen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+62	,	,	PUNCT	$,	_	_	_	_	_
+63	die	der	PRON	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+64	bis	bis	ADP	APPR	_	_	_	_	_
+65	dahin	dahin	ADV	PAV	_	_	_	_	_
+66	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+67	möglich	möglich	ADJ	ADJD	Degree=Pos	_	_	_	_
+68	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+69	:	:	PUNCT	$.	_	_	_	_	_
+70-71	zur	_	_	_	_	_	_	_	_
+70	zu	zu	ADP	APPR	_	_	_	_	_
+71	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+72	Entdeckung	Entdeckung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+73	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+74	Preußen	Preusse	PROPN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+75	als	als	ADP	KOKOM	_	_	_	_	_
+76	eines	ein	DET	ART	Case=Gen|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+77	eigentümlichen	eigentümlich	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+78	deutschen	deutsch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+79	Stammes	Stamm	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+80	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 43
+# sent_id = preussischer-stil-14-p43-s1
+# text = Und vielleicht werden wir in diesen deutschen Zusammenhängen doch noch zu dem planvollen Städtebau kommen, der immer die letzte Sehnsucht der großen preußischen Baumeister war: zu der Weltstadt, die unsere Hauptstadt ist — und die wir dann als Deutsche bejahen können.
+1	Und	und	CCONJ	KON	_	_	_	_	_
+2	vielleicht	vielleicht	ADV	ADV	_	_	_	_	_
+3	werden	werden	AUX	VAFIN	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+5	in	in	ADP	APPR	_	_	_	_	_
+6	diesen	dieser	DET	PDAT	Case=Dat|Gender=Masc|Number=Plur|PronType=Dem	_	_	_	_
+7	deutschen	deutsch	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+8	Zusammenhängen	Zusammenhängen	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+9	doch	doch	ADV	ADV	_	_	_	_	_
+10	noch	noch	ADV	ADV	_	_	_	_	_
+11	zu	zu	ADP	APPR	_	_	_	_	_
+12	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	planvollen	planvoll	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+14	Städtebau	Städtebau	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+15	kommen	kommen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	$,	_	_	_	_	_
+17	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+18	immer	immer	ADV	ADV	_	_	_	_	_
+19	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+20	letzte	letzt	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+21	Sehnsucht	Sehnsucht	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+22	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+23	großen	groß	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+24	preußischen	preußisch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+25	Baumeister	Baumeister	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+26	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+27	:	:	PUNCT	$.	_	_	_	_	_
+28	zu	zu	ADP	APPR	_	_	_	_	_
+29	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+30	Weltstadt	Weltstadt	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+31	,	,	PUNCT	$,	_	_	_	_	_
+32	die	der	PRON	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+33	unsere	unser	DET	PPOSAT	Case=Acc|Gender=Fem|Number=Sing|Number[psor]=Plur|Person=1|Poss=Yes|PronType=Prs	_	_	_	_
+34	Hauptstadt	Hauptstadt	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+35	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+36	—	—	PUNCT	XY	_	_	_	_	_
+37	und	und	CCONJ	KON	_	_	_	_	_
+38	die	der	PRON	PRELS	Case=Acc|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+39	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+40	dann	dann	ADV	ADV	_	_	_	_	_
+41	als	als	ADP	KOKOM	_	_	_	_	_
+42	Deutsche	Deutsche	NOUN	NN	Case=Nom|Number=Plur	_	_	_	_
+43	bejahen	bejahen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+44	können	können	AUX	VMFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+45	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 44
+# sent_id = preussischer-stil-14-p44-s1
+# text = So ist es nun einmal: wie Berlin in der Mitte von Preußen, von Deutschland, von Europa liegt, so liegt auch Deutschland in der Mitte von Europa.
+1	So	so	ADV	ADV	_	_	_	_	_
+2	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+4	nun	nun	ADV	ADV	_	_	_	_	_
+5	einmal	einmal	ADV	ADV	_	_	_	_	SpaceAfter=No
+6	:	:	PUNCT	$.	_	_	_	_	_
+7	wie	wie	SCONJ	KOUS	_	_	_	_	_
+8	Berlin	Berlin	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+9	in	in	ADP	APPR	_	_	_	_	_
+10	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	Mitte	Mitte	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+12	von	von	ADP	APPR	_	_	_	_	_
+13	Preußen	Preussen	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	$,	_	_	_	_	_
+15	von	von	ADP	APPR	_	_	_	_	_
+16	Deutschland	Deutschland	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	$,	_	_	_	_	_
+18	von	von	ADP	APPR	_	_	_	_	_
+19	Europa	Europa	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+20	liegt	liegen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	$,	_	_	_	_	_
+22	so	so	ADV	ADV	_	_	_	_	_
+23	liegt	liegen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+24	auch	auch	ADV	ADV	_	_	_	_	_
+25	Deutschland	Deutschland	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+26	in	in	ADP	APPR	_	_	_	_	_
+27	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+28	Mitte	Mitte	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+29	von	von	ADP	APPR	_	_	_	_	_
+30	Europa	Europa	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+31	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 45
+# sent_id = preussischer-stil-14-p45-s1
+# text = Die Baukunst aber ist ein Gleichnis des Staatenlebens: wie wir den Weg von der Hütte zum Dorfe, vom Dorfe zur Stadt, und von der Stadt zur Großstadt gingen, so müssen wir auch den zur Weltstadt gehen, der genau dem Wege von Preußen nach Deutschland und seiner Stellung in Europa entspricht.
+1	Die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	Baukunst	Baukunst	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+3	aber	aber	ADV	ADV	_	_	_	_	_
+4	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+6	Gleichnis	Gleichnis	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+7	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+8	Staatenlebens	Staatenleben	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+9	:	:	PUNCT	$.	_	_	_	_	_
+10	wie	wie	SCONJ	KOUS	_	_	_	_	_
+11	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+12	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	Weg	Weg	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+14	von	von	ADP	APPR	_	_	_	_	_
+15	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+16	Hütte	Hütte	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+17-18	zum	_	_	_	_	_	_	_	_
+17	zu	zu	ADP	APPR	_	_	_	_	_
+18	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+19	Dorfe	Dorfe	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	$,	_	_	_	_	_
+21-22	vom	_	_	_	_	_	_	_	_
+21	von	von	ADP	APPR	_	_	_	_	_
+22	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+23	Dorfe	Dorfe	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+24-25	zur	_	_	_	_	_	_	_	_
+24	zu	zu	ADP	APPR	_	_	_	_	_
+25	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+26	Stadt	Stadt	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	$,	_	_	_	_	_
+28	und	und	CCONJ	KON	_	_	_	_	_
+29	von	von	ADP	APPR	_	_	_	_	_
+30	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+31	Stadt	Stadt	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+32-33	zur	_	_	_	_	_	_	_	_
+32	zu	zu	ADP	APPR	_	_	_	_	_
+33	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+34	Großstadt	Grossstadt	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+35	gingen	gehen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+36	,	,	PUNCT	$,	_	_	_	_	_
+37	so	so	ADV	ADV	_	_	_	_	_
+38	müssen	müssen	AUX	VMFIN	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+39	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+40	auch	auch	ADV	ADV	_	_	_	_	_
+41	den	der	PRON	PDS	Case=Acc|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+42-43	zur	_	_	_	_	_	_	_	_
+42	zu	zu	ADP	APPR	_	_	_	_	_
+43	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+44	Weltstadt	Weltstadt	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+45	gehen	gehen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+46	,	,	PUNCT	$,	_	_	_	_	_
+47	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+48	genau	genau	ADV	ADV	_	_	_	_	_
+49	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+50	Wege	Weg	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+51	von	von	ADP	APPR	_	_	_	_	_
+52	Preußen	Preussen	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+53	nach	nach	ADP	APPR	_	_	_	_	_
+54	Deutschland	Deutschland	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+55	und	und	CCONJ	KON	_	_	_	_	_
+56	seiner	sein	DET	PPOSAT	Case=Dat|Gender=Fem|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+57	Stellung	Stellung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+58	in	in	ADP	APPR	_	_	_	_	_
+59	Europa	Europa	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+60	entspricht	entsprechen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+61	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 46
+# sent_id = preussischer-stil-14-p46-s1
+# text = In diesem Deutschen Reiche wird dann das preußische Problem auch seine politische Lösung finden.
+1	In	in	ADP	APPR	_	_	_	_	_
+2	diesem	dieser	DET	PDAT	Case=Dat|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+3	Deutschen	deutsch	PROPN	ADJA	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+4	Reiche	Reiche	PROPN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+5	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	dann	dann	ADV	ADV	_	_	_	_	_
+7	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+8	preußische	preußisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+9	Problem	Problem	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+10	auch	auch	ADV	ADV	_	_	_	_	_
+11	seine	sein	DET	PPOSAT	Case=Acc|Gender=Fem|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+12	politische	politisch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+13	Lösung	Lösung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+14	finden	finden	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 47
+# sent_id = preussischer-stil-14-p47-s1
+# text = Preußen muß sein.
+1	Preußen	preußen	NOUN	VVINF	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+2	muß	müssen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	sein	sein	VERB	VAINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+4	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 48
+# sent_id = preussischer-stil-14-p48-s1
+# text = Seine Grenzen werden natürlicher gezogen werden.
+1	Seine	sein	DET	PPOSAT	Case=Nom|Gender=Fem|Gender[psor]=Masc,Neut|Number=Plur|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+2	Grenzen	Grenze	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+3	werden	werden	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+4	natürlicher	natürlich	ADJ	ADJD	Degree=Cmp	_	_	_	_
+5	gezogen	ziehen	VERB	VVPP	VerbForm=Part	_	_	_	_
+6	werden	werden	AUX	VAINF	VerbForm=Inf|Voice=Pass	_	_	_	SpaceAfter=No
+7	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = preussischer-stil-14
+# par = 48
+# sent_id = preussischer-stil-14-p48-s2
+# text = Sie werden deutscher und zugleich preußischer gezogen sein.
+1	Sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	werden	werden	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+3	deutscher	deutsch	ADJ	ADJD	Degree=Cmp	_	_	_	_
+4	und	und	CCONJ	KON	_	_	_	_	_
+5	zugleich	zugleich	ADV	ADV	_	_	_	_	_
+6	preußischer	preußisch	ADJ	ADJD	Degree=Cmp	_	_	_	_
+7	gezogen	ziehen	VERB	VVPP	VerbForm=Part	_	_	_	_
+8	sein	sein	AUX	VAINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+9	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = preussischer-stil-14
+# par = 48
+# sent_id = preussischer-stil-14-p48-s3
+# text = Um Deutschlands willen wird jeder deutsche Stamm ein Opfer zu bringen haben.
+1	Um	um	ADP	APPR	_	_	_	_	_
+2	Deutschlands	Deutschland	PROPN	NE	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+3	willen	willen	NOUN	ADV	_	_	_	_	_
+4	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	jeder	jeder	DET	PIAT	Case=Nom|Gender=Masc|Number=Sing|PronType=Tot	_	_	_	_
+6	deutsche	deutsch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+7	Stamm	Stamm	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+8	ein	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+9	Opfer	Opfer	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+10	zu	zu	PART	PTKZU	_	_	_	_	_
+11	bringen	bringen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+12	haben	haben	VERB	VAINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 49
+# sent_id = preussischer-stil-14-p49-s1
+# text = Und auch Preußen wird vielleicht manches preußische Opfer bringen müssen, wenn die Zeit gekommen ist, in der ein Opfer nicht schwächt, sondern stärkt.
+1	Und	und	CCONJ	KON	_	_	_	_	_
+2	auch	auch	ADV	ADV	_	_	_	_	_
+3	Preußen	Preussen	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+4	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	vielleicht	vielleicht	ADV	ADV	_	_	_	_	_
+6	manches	mancher	DET	PIAT	Case=Acc|Gender=Neut|Number=Sing|PronType=Tot	_	_	_	_
+7	preußische	preußisch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+8	Opfer	Opfer	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+9	bringen	bringen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+10	müssen	müssen	AUX	VMINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	wenn	wenn	SCONJ	KOUS	_	_	_	_	_
+13	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	Zeit	Zeit	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+15	gekommen	kommen	VERB	VVPP	VerbForm=Part	_	_	_	_
+16	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	$,	_	_	_	_	_
+18	in	in	ADP	APPR	_	_	_	_	_
+19	der	der	PRON	PRELS	Case=Dat|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+20	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+21	Opfer	Opfer	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+22	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+23	schwächt	schwächen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	$,	_	_	_	_	_
+25	sondern	sondern	CCONJ	KON	_	_	_	_	_
+26	stärkt	stärken	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 50
+# sent_id = preussischer-stil-14-p50-s1
+# text = Aber Preußen muß sein.
+1	Aber	aber	CCONJ	KON	_	_	_	_	_
+2	Preußen	Preussen	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+3	muß	müssen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	sein	sein	VERB	VAINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 51
+# sent_id = preussischer-stil-14-p51-s1
+# text = Das Schicksal hat gegen Preußen entschieden.
+1	Das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+2	Schicksal	Schicksal	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+3	hat	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	gegen	gegen	ADP	APPR	_	_	_	_	_
+5	Preußen	Preussen	PROPN	NE	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+6	entschieden	entscheiden	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+7	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = preussischer-stil-14
+# par = 51
+# sent_id = preussischer-stil-14-p51-s2
+# text = Jetzt wird es seine Entwicklung bis dahin rückgängig machen müssen, wo zuletzt das Schicksal mit ihm war.
+1	Jetzt	jetzt	ADV	ADV	_	_	_	_	_
+2	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+4	seine	sein	DET	PPOSAT	Case=Acc|Gender=Fem|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+5	Entwicklung	Entwicklung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+6	bis	bis	ADP	APPR	_	_	_	_	_
+7	dahin	dahin	ADV	PAV	_	_	_	_	_
+8	rückgängig	rückgängig	ADJ	ADJD	Degree=Pos	_	_	_	_
+9	machen	machen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+10	müssen	müssen	AUX	VMINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	wo	wo	ADV	PWAV	PronType=Int	_	_	_	_
+13	zuletzt	zuletzt	ADV	ADV	_	_	_	_	_
+14	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+15	Schicksal	Schicksal	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+16	mit	mit	ADP	APPR	_	_	_	_	_
+17	ihm	er	PRON	PPER	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+18	war	sein	VERB	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 52
+# sent_id = preussischer-stil-14-p52-s1
+# text = Aber Preußen muß sein.
+1	Aber	aber	CCONJ	KON	_	_	_	_	_
+2	Preußen	Preussen	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+3	muß	müssen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	sein	sein	VERB	VAINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 53
+# sent_id = preussischer-stil-14-p53-s1
+# text = Es hat schon oft in der preußischen Geschichte große Pausen gegeben.
+1	Es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	hat	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	schon	schon	ADV	ADV	_	_	_	_	_
+4	oft	oft	ADV	ADV	_	_	_	_	_
+5	in	in	ADP	APPR	_	_	_	_	_
+6	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	preußischen	preußisch	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+8	Geschichte	Geschichte	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+9	große	groß	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+10	Pausen	Pause	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+11	gegeben	geben	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = preussischer-stil-14
+# par = 53
+# sent_id = preussischer-stil-14-p53-s2
+# text = Schon einmal ist, von Hubertusburg bis Jena, auf eine große Anstrengung eine große Erschöpfung gefolgt.
+1	Schon	schon	ADV	ADV	_	_	_	_	_
+2	einmal	einmal	ADV	ADV	_	_	_	_	_
+3	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	$,	_	_	_	_	_
+5	von	von	ADP	APPR	_	_	_	_	_
+6	Hubertusburg	Hubertusburg	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+7	bis	bis	ADP	APPR	_	_	_	_	_
+8	Jena	Jena	PROPN	NE	Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	$,	_	_	_	_	_
+10	auf	auf	ADP	APPR	_	_	_	_	_
+11	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+12	große	groß	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+13	Anstrengung	Anstrengung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+14	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+15	große	groß	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+16	Erschöpfung	Erschöpfung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+17	gefolgt	folgen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+18	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = preussischer-stil-14
+# par = 53
+# sent_id = preussischer-stil-14-p53-s3
+# text = Und ein andermal ging, von Olmütz bis Sedan, neben einer großen Erschlaffung eine große Vorbereitung her.
+1	Und	und	CCONJ	KON	_	_	_	_	_
+2	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+3	andermal	andermal	ADV	ADV	_	_	_	_	_
+4	ging	gehen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	von	von	ADP	APPR	_	_	_	_	_
+7	Olmütz	Olmütz	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+8	bis	bis	ADP	APPR	_	_	_	_	_
+9	Sedan	Sedan	PROPN	NE	Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	$,	_	_	_	_	_
+11	neben	neben	ADP	APPR	_	_	_	_	_
+12	einer	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+13	großen	groß	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+14	Erschlaffung	Erschlaffung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+15	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+16	große	groß	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+17	Vorbereitung	Vorbereitung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+18	her	her	ADV	PTKVZ	_	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 54
+# sent_id = preussischer-stil-14-p54-s1
+# text = Aber Preußen muß sein.
+1	Aber	aber	CCONJ	KON	_	_	_	_	_
+2	Preußen	Preussen	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+3	muß	müssen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	sein	sein	VERB	VAINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 55
+# sent_id = preussischer-stil-14-p55-s1
+# text = Preußen wird auch den Zusammenbruch des Weltkrieges verwinden, wie Deutschland ihn verwinden wird.
+1	Preußen	Preussen	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+2	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	auch	auch	ADV	ADV	_	_	_	_	_
+4	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	Zusammenbruch	Zusammenbruch	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+6	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	Weltkrieges	Weltkrieg	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+8	verwinden	verwinden	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	$,	_	_	_	_	_
+10	wie	wie	ADV	KOUS	_	_	_	_	_
+11	Deutschland	Deutschland	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+12	ihn	er	PRON	PPER	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+13	verwinden	verwinden	VERB	VVINF	VerbForm=Inf	_	_	_	_
+14	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 56
+# sent_id = preussischer-stil-14-p56-s1
+# text = Aber Preußen muß sein, das alte Preußen in einer modernen Form.
+1	Aber	aber	CCONJ	KON	_	_	_	_	_
+2	Preußen	Preussen	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+3	muß	müssen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	sein	sein	VERB	VAINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+7	alte	alt	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+8	Preußen	Preussen	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+9	in	in	ADP	APPR	_	_	_	_	_
+10	einer	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+11	modernen	modern	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+12	Form	Form	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 57
+# sent_id = preussischer-stil-14-p57-s1
+# text = Auf Preußen kann Deutschland nicht verzichten, weil es auf Preußentum nicht verzichten kann.
+1	Auf	auf	ADP	APPR	_	_	_	_	_
+2	Preußen	Preussen	PROPN	NE	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+3	kann	können	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	Deutschland	Deutschland	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+5	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+6	verzichten	verzichten	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	$,	_	_	_	_	_
+8	weil	weil	SCONJ	KOUS	_	_	_	_	_
+9	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+10	auf	auf	ADP	APPR	_	_	_	_	_
+11	Preußentum	Preussentum	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+12	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+13	verzichten	verzichten	VERB	VVINF	VerbForm=Inf	_	_	_	_
+14	kann	können	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 58
+# sent_id = preussischer-stil-14-p58-s1
+# text = Preußentum: das ist der Wille zum Staate, und die Erkenntnis des geschichtlichen Lebens als eines politischen Lebens, in dem wir als politische Menschen handeln müssen.
+1	Preußentum	Preussentum	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+2	:	:	PUNCT	$.	_	_	_	_	_
+3	das	der	PRON	PDS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+4	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	Wille	Wille	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+7-8	zum	_	_	_	_	_	_	_	_
+7	zu	zu	ADP	APPR	_	_	_	_	_
+8	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	Staate	Staat	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	$,	_	_	_	_	_
+11	und	und	CCONJ	KON	_	_	_	_	_
+12	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	Erkenntnis	Erkenntnis	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+14	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+15	geschichtlichen	geschichtlich	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+16	Lebens	Leben	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+17	als	als	ADP	KOKOM	_	_	_	_	_
+18	eines	ein	DET	ART	Case=Gen|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+19	politischen	politisch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+20	Lebens	Leben	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	$,	_	_	_	_	_
+22	in	in	ADP	APPR	_	_	_	_	_
+23	dem	der	PRON	PRELS	Case=Dat|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+24	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+25	als	als	ADP	KOKOM	_	_	_	_	_
+26	politische	politisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+27	Menschen	Mensch	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+28	handeln	handeln	VERB	VVINF	VerbForm=Inf	_	_	_	_
+29	müssen	müssen	AUX	VMFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 59
+# sent_id = preussischer-stil-14-p59-s1
+# text = Preußen muß sein.
+1	Preußen	preußen	NOUN	VVINF	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+2	muß	müssen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	sein	sein	VERB	VAINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+4	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 60
+# sent_id = preussischer-stil-14-p60-s1
+# text = Die Kraft des Preußentums war noch immer die Kraft der Zusammenfassung.
+1	Die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	Kraft	Kraft	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+3	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+4	Preußentums	Preussentum	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+5	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+6	noch	noch	ADV	ADV	_	_	_	_	_
+7	immer	immer	ADV	ADV	_	_	_	_	_
+8	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	Kraft	Kraft	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+10	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	Zusammenfassung	Zusammenfassung	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 61
+# sent_id = preussischer-stil-14-p61-s1
+# text = Jeder Teil von Deutschland, der sich heute zusammenfaßt, kommt dem Ganzen zugute.
+1	Jeder	jeder	DET	PIAT	Case=Nom|Gender=Masc|Number=Sing|PronType=Tot	_	_	_	_
+2	Teil	Teil	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	von	von	ADP	APPR	_	_	_	_	_
+4	Deutschland	Deutschland	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+7	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+8	heute	heute	ADV	ADV	_	_	_	_	_
+9	zusammenfaßt	zusammenfaßen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	$,	_	_	_	_	_
+11	kommt	kommen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+13	Ganzen	Ganze	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+14	zugute	zugute	ADV	PTKVZ	_	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 62
+# sent_id = preussischer-stil-14-p62-s1
+# text = Ob die Teile ins Ganze wirken und sie zu Mittelpunkten werden, von denen Kräfte zum Ganzen ausgehen, davon hängt heute alles ab.
+1	Ob	ob	SCONJ	KOUS	_	_	_	_	_
+2	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	Teile	Teil	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+4-5	ins	_	_	_	_	_	_	_	_
+4	in	in	ADP	APPR	_	_	_	_	_
+5	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+6	Ganze	Ganze	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+7	wirken	wirken	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	und	und	CCONJ	KON	_	_	_	_	_
+9	sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+10	zu	zu	ADP	APPR	_	_	_	_	_
+11	Mittelpunkten	Mittelpunkt	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+12	werden	werden	VERB	VAFIN	VerbForm=Inf	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	$,	_	_	_	_	_
+14	von	von	ADP	APPR	_	_	_	_	_
+15	denen	der	PRON	PRELS	Case=Dat|Number=Plur|PronType=Dem,Rel	_	_	_	_
+16	Kräfte	Kraft	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+17-18	zum	_	_	_	_	_	_	_	_
+17	zu	zu	ADP	APPR	_	_	_	_	_
+18	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+19	Ganzen	Ganze	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+20	ausgehen	ausgehen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	$,	_	_	_	_	_
+22	davon	davon	ADV	PAV	PronType=Dem	_	_	_	_
+23	hängt	hängen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+24	heute	heute	ADV	ADV	_	_	_	_	_
+25	alles	alle	DET	PIS	Case=Nom|Gender=Neut|Number=Sing|PronType=Tot	_	_	_	_
+26	ab	ab	ADP	PTKVZ	_	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 63
+# sent_id = preussischer-stil-14-p63-s1
+# text = Von dem Entschluß zu Deutschland hängt heute Deutschland ab.
+1	Von	von	ADP	APPR	_	_	_	_	_
+2	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+3	Entschluß	Entschluss	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+4	zu	zu	ADP	APPR	_	_	_	_	_
+5	Deutschland	Deutschland	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+6	hängt	hängen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	heute	heute	ADV	ADV	_	_	_	_	_
+8	Deutschland	Deutschland	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+9	ab	ab	ADP	PTKVZ	_	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 64
+# sent_id = preussischer-stil-14-p64-s1
+# text = Wer diesen Entschluß heute in Deutschland faßt, der ist als Deutscher ein Preuße.
+1	Wer	wer	PRON	PWS	Case=Nom|Number=Sing|PronType=Int,Rel	_	_	_	_
+2	diesen	dieser	DET	PDAT	Case=Acc|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+3	Entschluß	Entschluss	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+4	heute	heute	ADV	ADV	_	_	_	_	_
+5	in	in	ADP	APPR	_	_	_	_	_
+6	Deutschland	Deutschland	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+7	faßt	fassen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	$,	_	_	_	_	_
+9	der	der	PRON	PDS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+10	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	als	als	ADP	KOKOM	_	_	_	_	_
+12	Deutscher	Deutsche	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+13	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+14	Preuße	Preusse	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = preussischer-stil-14
+# par = 65
+# sent_id = preussischer-stil-14-p65-s1
+# text = Und wo dieser Entschluß heute in Preußen gefaßt wird, dort ist Deutschland.
+1	Und	und	CCONJ	KON	_	_	_	_	_
+2	wo	wo	ADV	PWAV	PronType=Int	_	_	_	_
+3	dieser	dieser	DET	PDAT	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+4	Entschluß	Entschluss	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+5	heute	heute	ADV	ADV	_	_	_	_	_
+6	in	in	ADP	APPR	_	_	_	_	_
+7	Preußen	Preussen	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+8	gefaßt	fassen	VERB	VVPP	VerbForm=Part	_	_	_	_
+9	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	$,	_	_	_	_	_
+11	dort	dort	ADV	ADV	_	_	_	_	_
+12	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+13	Deutschland	Deutschland	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
