@@ -1,23 +1,24 @@
-// Builds a reader of New Testament books from a PROIEL treebank (the Gothic Bible, the Codex Marianus), one work per
-// book and one row per verse, beside the King James Version. The Gothic and Old Church Slavonic Readers' builds give it
-// their texts, their language's tag rules and lemmas, and the places where the treebank numbers its verses otherwise
-// than the King James Version. Every word's dictionary record holds Wiktionary's entries and the Greek it translates
-// (packs/grc/build/equivalents.ts).
+// Builds a reader of New Testament books from a PROIEL treebank (the Gothic Bible, the Codex Marianus, the Vulgate), one
+// work per book and one row per verse of an English translation (the King James Version, the Douay-Rheims). Each
+// reader's build gives it its texts, its language's tag rules and lemmas, and the places where the treebank numbers its
+// verses otherwise than the English. Every word's dictionary record holds Wiktionary's entries and the Greek it
+// translates (packs/grc/build/equivalents.ts).
 //
-// Rows: the King James verses of each chapter the treebank has, from the first verse it has to the last. A gap in the
-// manuscript inside that range of up to SHORT_GAP verses shows the English alone; a longer one (a lost leaf) is left
-// out. The build stops unless the gaps are the ones `lacunae` lists. A treebank verse is the row of the King James verse it translates: `renumber`
-// moves one the treebank numbers otherwise (Jagić's John 1:39 is the King James 1:38), and a King James verse in
-// `joined` stands in the row of the verse before it, whose treebank verse translates both.
+// Rows: the English verses of each chapter the treebank has, from the first verse it has to the last. A verse the
+// treebank lacks takes the supplement's, when the reader has one (the Vulgate Reader's Clementine verses). Otherwise a
+// gap in the manuscript inside that range of up to SHORT_GAP verses shows the English alone, and a longer one (a lost
+// leaf) is left out; the build stops unless the gaps are the ones `lacunae` lists. A treebank verse is the row of the
+// English verse it translates: `renumber` moves one the treebank numbers otherwise (Jagić's John 1:39 is the King James
+// 1:38), an English verse in `joined` stands in the row of the verse before it, whose treebank verse translates both,
+// and a treebank verse in `partial`, which holds only part of its row's verse, gives way to the supplement's.
 import type { Article, DictHit } from "../../src/lib/dict";
 import type { LanguagePack } from "../../src/lang/types";
 import { parseMorph } from "../../src/lib/morph";
 import type { ReaderSite } from "../../src/sites/types";
 import { DodsonLexicon, GreekEquivalents, greekNtLemmas } from "../../packs/grc/build/equivalents";
 import { AnalysisTable } from "./analyses";
-import { parseKjvNt, type KjvVerse } from "./kjv";
 import { Concordance, Outputs, statsLine } from "./outputs";
-import { parseProiel, proielPieces, type ProielToken } from "./proiel";
+import { parseProiel, proielPieces, type ProielText, type ProielToken } from "./proiel";
 import { proielMorph, type ProielRules } from "./proiel-morph";
 import type { Analysis, Piece, Row, SourceUnit, TextUnit, Work } from "./types";
 import type { Wiktionary } from "./wiktionary";
@@ -30,6 +31,27 @@ export interface BibleBook {
   intro: string[];
 }
 
+/** A verse of the English translation. */
+export interface EnglishVerse {
+  chapter: number;
+  verse: number;
+  text: string;
+}
+
+/** A word of a supplement verse: its form within the written token, its lemma as the treebank writes it, its morphology. */
+export interface SupplementWord {
+  form: string;
+  lemma: string;
+  morph: string;
+}
+
+/** A written token of a supplement verse: its words, none for punctuation. */
+export interface SupplementToken {
+  form: string;
+  spaceAfter: boolean;
+  words: readonly SupplementWord[];
+}
+
 export interface BibleReader {
   site: ReaderSite;
   pack: LanguagePack;
@@ -38,18 +60,29 @@ export interface BibleReader {
   side: string;
   /** Reads a cached source file. */
   read: (rel: string) => Promise<string>;
-  /** Cache paths of the treebank, PROIEL's Greek New Testament, the King James Bible and Dodson's Greek lexicon. */
-  files: { treebank: string; greek: string; kjv: string; dodson: string };
+  /** Cache paths of the treebank, PROIEL's Greek New Testament and Dodson's Greek lexicon. */
+  files: { treebank: string; greek: string; dodson: string };
+  /** The English: a book's verses by its code, and the prefix of the keys of their units ("kjv"). */
+  english: { key: string; verses: (code: string) => readonly EnglishVerse[] };
   rules: ProielRules;
   /** The lemma as the reader shows it, from the treebank's. */
   lemma: (lemma: string, upos: string) => string;
   wiktionary: Wiktionary;
-  /** Treebank citation → King James row id ("JOHN 1.39" → "1.38"). */
+  /** Treebank citation → English row id ("JOHN 1.39" → "1.38"). */
   renumber: Readonly<Record<string, string>>;
-  /** King James verses ("MATT 7.4") shown in the row of the verse before, whose treebank verse translates both. */
+  /** English verses ("MATT 7.4") shown in the row of the verse before, whose treebank verse translates both. */
   joined: readonly string[];
   /** Per book code, the verses the treebank lacks inside the rows: "18.14", or a run of a chapter, "6.31–52". */
   lacunae: Readonly<Record<string, readonly string[]>>;
+  /** Treebank verses ("MATT 17.14") that hold only part of their row's verse; the row takes the supplement's. */
+  partial?: readonly string[];
+  /** Verses the treebank lacks, from another annotated source. */
+  supplement?: {
+    /** A book's verses by row id ("1.4"), each its written tokens. */
+    verses: (code: string) => ReadonlyMap<string, readonly SupplementToken[]>;
+    /** A paragraph for the introduction of a book some of whose verses it supplies, given them as runs ("1.4–9"). */
+    note: (verses: readonly string[]) => string;
+  };
   /** Share of the tokens that are not names or foreign words whose lemma must have a Wiktionary entry or Greek. */
   minCoverage: number;
 }
@@ -74,47 +107,27 @@ function runs(ids: readonly string[]): string[] {
   return out;
 }
 
-/** The longest gap in the manuscript whose verses show the King James English alone; longer ones are left out. */
+/** The longest gap in the manuscript whose verses show the English alone; longer ones are left out. */
 const SHORT_GAP = 3;
 
-const verseId = (verse: KjvVerse) => `${verse.chapter}.${verse.verse}`;
+const verseId = (verse: EnglishVerse) => `${verse.chapter}.${verse.verse}`;
 const order = (id: string) => id.split(".").map(Number) as [number, number];
 
-export async function buildBibleReader(config: BibleReader): Promise<void> {
-  const { site, pack, side, rules } = config;
-  const text = parseProiel(await config.read(config.files.treebank));
-  if (text.repairs.length) throw new Error(`Tokens with a space in their form: ${text.repairs.join(", ")}`);
-  const kjvSource = await config.read(config.files.kjv);
-  const greek = new GreekEquivalents(greekNtLemmas(await config.read(config.files.greek)));
+/** A book's treebank tokens: by the row they stand in, in runs of a treebank sentence, and its incipit and explicit. */
+export interface TreebankBook {
+  rows: Map<string, ProielToken[][]>;
+  heads: Record<string, ProielToken[][]>;
+}
 
-  const labelled = new Set<string>();
-  const counts = { joined: 0, names: 0, foreign: 0 };
-  /** Lemma key → [lemma shown, is a name, tokens]. */
-  const lemmas = new Map<string, { lemma: string; name: boolean; tokens: number }>();
-  const usedRenumber = new Set<string>();
-  const usedJoined = new Set<string>();
-
-  function analysis(token: ProielToken, segment?: string): Analysis {
-    const morph = proielMorph(token, rules);
-    if (!labelled.has(morph)) {
-      pack.describeMorph(morph); // Throws on any word class, feature or value without an English label.
-      labelled.add(morph);
-    }
-    const upos = parseMorph(morph).upos;
-    const lemma = config.lemma(token.lemma, upos);
-    const key = pack.fold(lemma);
-    if (upos === "PROPN") counts.names++;
-    if (upos === "X") counts.foreign++;
-    const entry = lemmas.get(key) ?? { lemma, name: upos === "PROPN", tokens: 0 };
-    entry.tokens++;
-    lemmas.set(key, entry);
-    greek.add(key, token.alignment);
-    return segment === undefined ? [lemma, morph, "e"] : [lemma, morph, "e", segment];
-  }
-
-  // Every token by book and row, in runs of a treebank sentence, or as the book's incipit or explicit. A verse is one
-  // line: the treebank's sentences are an editor's division, and what it prints between them (". ") shows them.
-  const books = new Map<string, { rows: Map<string, ProielToken[][]>; heads: Record<string, ProielToken[][]> }>();
+/**
+ * Every token by book and row (its verse, or the verse `renumber` moves it to), or as the book's incipit or explicit,
+ * leaving out the verses in `partial`; with the citations the treebank has. A verse is one line: the treebank's
+ * sentences are an editor's division, and what it prints between them (". ") shows them.
+ */
+export function treebankBooks(text: ProielText, renumber: Readonly<Record<string, string>>, partial: readonly string[] = []):
+  { books: Map<string, TreebankBook>; citations: Set<string> } {
+  const books = new Map<string, TreebankBook>();
+  const citations = new Set<string>();
   for (const division of text.divisions) {
     for (const sentence of division.sentences) {
       for (let start = 0; start < sentence.tokens.length;) {
@@ -123,6 +136,7 @@ export async function buildBibleReader(config: BibleReader): Promise<void> {
         while (sentence.tokens[end]?.citation === cite) end++;
         const chunk = sentence.tokens.slice(start, end);
         start = end;
+        citations.add(cite);
         const [, code, rest] = /^(\w+) (.+)$/u.exec(cite) ?? [];
         if (!code || !rest) throw new Error(`Unexpected citation ${cite}`);
         const book = books.get(code) ?? { rows: new Map<string, ProielToken[][]>(), heads: {} as Record<string, ProielToken[][]> };
@@ -133,57 +147,144 @@ export async function buildBibleReader(config: BibleReader): Promise<void> {
           continue;
         }
         if (!/^\d+\.\d+$/u.test(rest)) throw new Error(`Unexpected citation ${cite}`);
-        if (Object.hasOwn(config.renumber, cite)) usedRenumber.add(cite);
-        const id = config.renumber[cite] ?? rest;
+        if (partial.includes(cite)) continue;
+        const id = renumber[cite] ?? rest;
         book.rows.set(id, [...book.rows.get(id) ?? [], chunk]);
       }
     }
   }
+  return { books, citations };
+}
+
+export async function buildBibleReader(config: BibleReader): Promise<void> {
+  const { site, pack, side, rules } = config;
+  const text = parseProiel(await config.read(config.files.treebank));
+  if (text.repairs.length) throw new Error(`Tokens with a space in their form: ${text.repairs.join(", ")}`);
+  const greek = new GreekEquivalents(greekNtLemmas(await config.read(config.files.greek)));
+
+  const labelled = new Set<string>();
+  const counts = { joined: 0, names: 0, foreign: 0 };
+  /** Lemma key → [lemma shown, is a name, tokens]. */
+  const lemmas = new Map<string, { lemma: string; name: boolean; tokens: number }>();
+  const usedJoined = new Set<string>();
+
+  /** A word's analysis, counted for the lemma's dictionary record. */
+  function analysis(lemma: string, morph: string, segment?: string): Analysis {
+    const upos = parseMorph(morph).upos;
+    const key = pack.fold(lemma);
+    if (upos === "PROPN") counts.names++;
+    if (upos === "X") counts.foreign++;
+    const entry = lemmas.get(key) ?? { lemma, name: upos === "PROPN", tokens: 0 };
+    entry.tokens++;
+    lemmas.set(key, entry);
+    return segment === undefined ? [lemma, morph, "e"] : [lemma, morph, "e", segment];
+  }
+  const label = (morph: string) => {
+    if (!labelled.has(morph)) {
+      pack.describeMorph(morph); // Throws on any word class, feature or value without an English label.
+      labelled.add(morph);
+    }
+  };
+  function tokenAnalysis(token: ProielToken, segment?: string): Analysis {
+    const morph = proielMorph(token, rules);
+    label(morph);
+    const lemma = config.lemma(token.lemma, parseMorph(morph).upos);
+    greek.add(pack.fold(lemma), token.alignment);
+    return analysis(lemma, morph, segment);
+  }
+
+  const partial = config.partial ?? [];
+  const { books, citations } = treebankBooks(text, config.renumber, partial);
   const strayBooks = [...books.keys()].filter((code) => !config.books.some((book) => book.code === code));
   if (strayBooks.length) throw new Error(`The treebank has books the reader does not list: ${strayBooks.join(", ")}`);
+  const unused = [
+    ...Object.keys(config.renumber).filter((cite) => !citations.has(cite)),
+    ...partial.filter((cite) => !citations.has(cite)),
+  ];
+  if (unused.length) throw new Error(`Renumbered or partial verses the treebank does not have: ${unused.join(", ")}`);
+  /** Rows the verses in `partial` would stand in, which the supplement must fill. */
+  const partialRows = new Set(partial.map((cite) => {
+    const [code] = cite.split(" ");
+    return `${code} ${config.renumber[cite] ?? cite.slice(code!.length + 1)}`;
+  }));
 
   const works: Work[] = [];
   const missingAll: string[] = [];
   let left = 0;
+  let suppliedAll = 0;
   for (const book of config.books) {
     const found = books.get(book.code);
     if (!found) throw new Error(`The treebank has no ${book.code}`);
+    const extra = config.supplement?.verses(book.code) ?? new Map<string, readonly SupplementToken[]>();
     const analyses = new AnalysisTable();
     const pieces = (tokens: readonly ProielToken[]): Piece[] =>
-      proielPieces(tokens, (token, segment) => analyses.add(analysis(token, segment)), counts);
-    const kjv = parseKjvNt(kjvSource, book.code);
-    const english = new Map(kjv.map((verse) => [verseId(verse), verse]));
-    const strays = [...found.rows.keys()].filter((id) => !english.has(id));
-    if (strays.length) throw new Error(`${book.code} verses without a King James verse: ${strays.join(", ")}`);
+      proielPieces(tokens, (token, segment) => analyses.add(tokenAnalysis(token, segment)), counts);
+    /** A supplement verse's pieces: each word with its analyses, punctuation and spaces as text between them. */
+    const supplied = (tokens: readonly SupplementToken[]): Piece[] => {
+      const out: Piece[] = [];
+      const between = (s: string) => {
+        const last = out.at(-1);
+        if (typeof last === "string") out[out.length - 1] = last + s;
+        else out.push(s);
+      };
+      tokens.forEach((token, i) => {
+        if (!token.words.length) between(token.form);
+        else {
+          if (token.words.length > 1) counts.joined++;
+          out.push([token.form, token.words.map((word) => {
+            label(word.morph);
+            const lemma = config.lemma(word.lemma, parseMorph(word.morph).upos);
+            return analyses.add(analysis(lemma, word.morph, token.words.length > 1 ? word.form : undefined));
+          })]);
+        }
+        if (token.spaceAfter && i < tokens.length - 1) between(" ");
+      });
+      return out;
+    };
+    const english = config.english.verses(book.code);
+    const verseIds = new Set(english.map(verseId));
+    const strays = [...found.rows.keys(), ...extra.keys()].filter((id) => !verseIds.has(id));
+    if (strays.length) throw new Error(`${book.code} verses without an English verse: ${strays.join(", ")}`);
 
-    // The range of each chapter the treebank has.
+    // The range of each chapter the treebank or the supplement has.
     const range = new Map<number, [number, number]>();
-    for (const id of found.rows.keys()) {
+    for (const id of [...found.rows.keys(), ...extra.keys()]) {
       const [c, v] = order(id);
       const [lo, hi] = range.get(c) ?? [v, v];
       range.set(c, [Math.min(lo, v), Math.max(hi, v)]);
     }
     const rows: Row[] = [];
     const missing: string[] = [];
-    for (const verse of kjv) {
+    const fromSupplement: string[] = [];
+    for (const verse of english) {
       const id = verseId(verse);
-      const unit: TextUnit = { key: `kjv-${verse.chapter}-${verse.verse}`, kind: "prose", lines: [verse.text] };
+      const unit: TextUnit = { key: `${config.english.key}-${verse.chapter}-${verse.verse}`, kind: "prose", lines: [verse.text] };
       if (config.joined.includes(`${book.code} ${id}`)) {
         usedJoined.add(`${book.code} ${id}`);
         const before = rows.at(-1);
-        if (!before || found.rows.has(id)) throw new Error(`${book.code} ${id} is joined to the verse before but stands alone`);
+        if (!before || found.rows.has(id) || extra.has(id)) throw new Error(`${book.code} ${id} is joined to the verse before but stands alone`);
         (before.sides.en as TextUnit[]).push(unit);
         continue;
       }
       const [lo, hi] = range.get(verse.chapter) ?? [Infinity, -Infinity];
       if (verse.verse < lo || verse.verse > hi) continue;
       const lines = found.rows.get(id);
-      if (!lines) missing.push(id);
-      const source: SourceUnit[] = lines
-        ? [{ key: `${book.code.toLowerCase()}-${verse.chapter}-${verse.verse}`, kind: "prose", lines: [pieces(lines.flat())] }]
-        : [];
+      const supplement = extra.get(id);
+      if (lines && supplement) throw new Error(`${book.code} ${id} is in the treebank and in the supplement`);
+      if (partialRows.has(`${book.code} ${id}`) && !supplement) throw new Error(`${book.code} ${id} has a partial treebank verse but no supplement`);
+      const key = `${book.code.toLowerCase()}-${verse.chapter}-${verse.verse}`;
+      let source: SourceUnit[] = [];
+      if (lines) source = [{ key, kind: "prose", lines: [pieces(lines.flat())] }];
+      else if (supplement) {
+        source = [{ key, kind: "prose", lines: [supplied(supplement)] }];
+        fromSupplement.push(id);
+      } else missing.push(id);
       rows.push({ id, sides: { [side]: source, en: [unit] } });
     }
+    if (fromSupplement.length !== extra.size) {
+      throw new Error(`${book.code}: the supplement has ${extra.size} verses, ${fromSupplement.length} are rows of their own`);
+    }
+    suppliedAll += fromSupplement.length;
     // The incipit heads the first row, the explicit closes the last.
     const head = (which: string): SourceUnit[] => (found.heads[which] ?? []).map((lines, i) => ({
       key: `${book.code.toLowerCase()}-${which.toLowerCase()}-${i + 1}`, kind: "head", lines: [pieces(lines)],
@@ -210,16 +311,14 @@ export async function buildBibleReader(config: BibleReader): Promise<void> {
       throw new Error(`${book.code} lacks ${runs(missing).join(", ") || "no verse"}; lacunae lists ${expected.join(", ") || "none"}`);
     }
     missingAll.push(...missing.map((id) => `${book.code} ${id}`));
-    works.push({ slug: book.slug, rows, analyses: analyses.list, notes: {}, intro: book.intro });
+    const intro = fromSupplement.length && config.supplement ? [...book.intro, config.supplement.note(runs(fromSupplement))] : book.intro;
+    works.push({ slug: book.slug, rows, analyses: analyses.list, notes: {}, intro });
   }
   if (works.map((work) => work.slug).join() !== site.works.map((work) => work.slug).join()) {
     throw new Error("The site lists other works than the books");
   }
-  const unused = [
-    ...Object.keys(config.renumber).filter((cite) => !usedRenumber.has(cite)),
-    ...config.joined.filter((cite) => !usedJoined.has(cite)),
-  ];
-  if (unused.length) throw new Error(`Renumbered or joined verses that no verse used: ${unused.join(", ")}`);
+  const unusedJoined = config.joined.filter((cite) => !usedJoined.has(cite));
+  if (unusedJoined.length) throw new Error(`Joined verses that no verse used: ${unusedJoined.join(", ")}`);
 
   // Dictionary records: Wiktionary's entries and the Greek each lemma translates.
   const glosses = new DodsonLexicon(await config.read(config.files.dodson));
@@ -269,5 +368,6 @@ export async function buildBibleReader(config: BibleReader): Promise<void> {
     `Greek lemmas shown: ${greek.greekLemmas().size}, glossed by Dodson: ${[...greek.greekLemmas()].filter((l) => glosses.gloss(l)).length}`);
   console.log(`labelled morphologies: ${labelled.size}; lemmas with a dictionary record: ${records.size} of ${lemmas.size}; ` +
     `concordance lemmas: ${concordance.size}; verses the treebank lacks inside its chapters: ${missingAll.length}, ` +
-    `of them left out in gaps of more than ${SHORT_GAP}: ${left}`);
+    `of them left out in gaps of more than ${SHORT_GAP}: ${left}` +
+    `${config.supplement ? `; verses from the supplement: ${suppliedAll}` : ""}`);
 }

@@ -3,6 +3,7 @@
 import { join } from "node:path";
 import { pack } from "../../packs/chu";
 import { fold } from "../../packs/chu/spelling";
+import { parseKjvNt } from "../../scripts/core/kjv";
 import { buildBibleReader } from "../../scripts/core/proiel-bible";
 import type { ProielRules } from "../../scripts/core/proiel-morph";
 import { Wiktionary } from "../../scripts/core/wiktionary";
@@ -29,6 +30,8 @@ const INTRO = (book: string) => [
     "manuscript lacks a verse or two, only the English shows; a lost leaf is left out, and the verse numbers jump.",
 ];
 
+const kjv = await Bun.file(join(CACHE, "kjv.txt")).text();
+
 await buildBibleReader({
   site, pack, side: "cu",
   books: [
@@ -38,7 +41,8 @@ await buildBibleReader({
     { slug: "john", code: "JOHN", intro: INTRO("John begins at 1:23 and breaks off at 21:17, where the manuscript ends.") },
   ],
   read: (rel) => Bun.file(join(CACHE, rel)).text(),
-  files: { treebank: "proiel/marianus.xml", greek: "proiel/greek-nt.xml", kjv: "kjv.txt", dodson: "dodson.xml" },
+  files: { treebank: "proiel/marianus.xml", greek: "proiel/greek-nt.xml", dodson: "dodson.xml" },
+  english: { key: "kjv", verses: (code) => parseKjvNt(kjv, code) },
   rules: RULES,
   lemma: lemmaOf,
   wiktionary: new Wiktionary(await Bun.file(WIKTIONARY).text(), { fold, lemmasOnly: true }),
