@@ -55,10 +55,11 @@ const searched = new Intl.ListFormat("en", { type: "conjunction" }).format(site.
     start: number[];
     end: number[];
   }
-  /** One side of a row: its text and keys (the text, plus the text with segmented forms in their separate words). */
+  /** One side of a row: its text, optional segments, and flat folded search keys (character maps build lazily on hits). */
   interface IndexedSide {
     text: string;
-    keys: Keyed[];
+    segments?: [number, number, string][];
+    flatKeys: string[];
   }
   interface Indexed {
     row: Row;
@@ -81,6 +82,22 @@ const searched = new Intl.ListFormat("en", { type: "conjunction" }).format(site.
   let side = "all";
   let coll = "all";
 
+  /** Fast flat search key (zero parallel offset arrays) for scanning all rows on load. */
+  function flatKey(text: string): string {
+    const folded = text.replace(/\S+/gu, (tok) => lang.searchKey(tok)).replace(/\s/gu, " ");
+    return lang.searchContext ? lang.searchContext(folded) : folded;
+  }
+
+  function applySegments(s: string, segments: readonly [number, number, string][]): string {
+    let out = "";
+    let pos = 0;
+    for (const [a, b, words] of segments) {
+      out += s.slice(pos, a) + words;
+      pos = b;
+    }
+    return out + s.slice(pos);
+  }
+
   /** Keys characters [char, text start, text end] one at a time, then applies the pack's context rules. */
   function keyed(chars: Iterable<readonly [string, number, number]>): Keyed {
     let key = "";
@@ -98,7 +115,12 @@ const searched = new Intl.ListFormat("en", { type: "conjunction" }).format(site.
   }
 
   function* textChars(s: string, from = 0, to = s.length): Generator<[string, number, number]> {
-    for (let i = from; i < to; i++) yield [s[i]!, i, i + 1];
+    let i = from;
+    for (const ch of s.slice(from, to)) {
+      const next = i + ch.length;
+      yield [ch, i, next];
+      i = next;
+    }
   }
 
   /** The text with each segment's written form replaced by its words; every word character maps to the form. */
@@ -120,7 +142,11 @@ const searched = new Intl.ListFormat("en", { type: "conjunction" }).format(site.
         row,
         sides: row[2].map((entry): IndexedSide => {
           const [text, segments] = typeof entry === "string" ? [entry, undefined] : entry;
-          return { text, keys: [keyed(textChars(text)), ...(segments ? [keyed(segmentedChars(text, segments))] : [])] };
+          return {
+            text,
+            segments,
+            flatKeys: [flatKey(text), ...(segments ? [flatKey(applySegments(text, segments))] : [])],
+          };
         }),
       }))));
 
@@ -135,9 +161,15 @@ const searched = new Intl.ListFormat("en", { type: "conjunction" }).format(site.
 
   const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-  /** Snippet with the matches marked; every term must occur in one of the keys. `whole` widens marks to whole
-   *  words, so text shown in another script (src/scripts/script.ts) is converted word by word, not mid-word. */
-  function snippet(text: string, keys: readonly Keyed[], ts: string[], whole = false): string | undefined {
+  const sideMatches = (entry: IndexedSide, ts: readonly string[]): boolean =>
+    ts.every((t) => entry.flatKeys.some((k) => k.includes(t)));
+
+  /** Snippet with the matches marked; builds character offset maps lazily only for matched rows. `whole` widens
+   *  marks to whole words, so text shown in another script (src/scripts/script.ts) is converted word by word. */
+  function snippet(entry: IndexedSide, ts: string[], whole = false): string | undefined {
+    if (!sideMatches(entry, ts)) return undefined;
+    const { text, segments } = entry;
+    const keys = [keyed(textChars(text)), ...(segments ? [keyed(segmentedChars(text, segments))] : [])];
     const spans: [number, number][] = [];
     for (const t of ts) {
       let found = false;
@@ -195,16 +227,21 @@ const searched = new Intl.ListFormat("en", { type: "conjunction" }).format(site.
     for (const r of rows) {
       const m = meta[r.row[0]];
       if (!m || (coll !== "all" && m.c !== coll)) continue;
+      const matchedSides = sides.some((s, i) => (side === "all" || side === s.id) && r.sides[i] && sideMatches(r.sides[i]!, ts));
+      if (!matchedSides) continue;
+      total++;
+      if (hits.length >= 300) continue;
       // Source text shown in another script is marked word by word (see snippet).
       const shown = sides.flatMap((s, i) => {
         if (side !== "all" && side !== s.id) return [];
         const entry = r.sides[i];
-        const html = entry && snippet(entry.text, entry.keys, ts, s.role === "source" && Boolean(activeScript()));
+        const html = entry && snippet(entry, ts, s.role === "source" && Boolean(activeScript()));
         return html ? [`<p class="${s.role}" lang="${s.lang}">${html}</p>`] : [];
       });
-      if (!shown.length) continue;
-      total++;
-      if (hits.length >= 300) continue;
+      if (!shown.length) {
+        total--;
+        continue;
+      }
       const href = `${BASE}${r.row[0]}/#${encodeURIComponent(r.row[1])}`;
       hits.push(`<li><a class="ref" href="${href}">${esc(m.title)} <span>${esc(r.row[1])}</span></a>
         ${shown.join("")}</li>`);
