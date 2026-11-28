@@ -58,6 +58,7 @@ export const WORK_SLUGS = [
   "wirklichkeitswissenschaft-2c",
   "wirklichkeitswissenschaft-3a",
   "wirklichkeitswissenschaft-3b",
+  "wirklichkeitswissenschaft-3c",
   "urfragen-flamme",
   "urfragen-erwachen",
   "urfragen-wissen",
@@ -67,12 +68,15 @@ export const WORK_SLUGS = [
   "urfragen-instinkt",
   "urfragen-pflanze",
   "urfragen-leib",
+  "urfragen-sinnenwelt",
+  "urfragen-seelenleben",
+  "urfragen-mensch",
 ] as const;
 
 export type WorkSlug = (typeof WORK_SLUGS)[number];
 
 /** SHA-256 of data/wiktionary.jsonl (updated after `bun corpora/gcr/fetch.ts --kaikki`). */
-export const WIKTIONARY_SHA = "3d91b9b1be8d04d723467158f9dd92f51226455c40a756171ba7dade2f22ef96";
+export const WIKTIONARY_SHA = "943874b1f1c2500fdd494d2471562f903bc981eeb42b1e15722a65e23617cdd7";
 
 /** Vendored German source TSVs → SHA-256. */
 export const SOURCE_SHA: Readonly<Record<WorkSlug, string>> = {
@@ -119,6 +123,7 @@ export const SOURCE_SHA: Readonly<Record<WorkSlug, string>> = {
   "wirklichkeitswissenschaft-2c": "025d06e932d4e5c435ab3875de7cbccf4a4b3283e0f75f58d7114c4fa251b3a4",
   "wirklichkeitswissenschaft-3a": "a390af5c3c8e00bfcedddaa9f0cfc3a0d8def9e53c1e86a35ab4a50f31d2d591",
   "wirklichkeitswissenschaft-3b": "82dc5fa3662ea8d5c971f722de25e08d8948dcf3be80ac362a2cf53699d44a66",
+  "wirklichkeitswissenschaft-3c": "5e341b44c63b8bdd804557211804236d53dbc0d227cb787001c953f887ee8a02",
   "urfragen-flamme": "0a9c3b402ac5e5f191d6745dcdb25729fac9a0278589a139ef93d2fef3eb7991",
   "urfragen-erwachen": "44a63274d6dbc0380a23809bd0523b6be3bf7860e7add91ca2c91e643e0f35f9",
   "urfragen-wissen": "bf1efd9eda5091a9a79d9933ceb1ec5bb835a92523a53e8432b3f3cb0911e97f",
@@ -128,6 +133,9 @@ export const SOURCE_SHA: Readonly<Record<WorkSlug, string>> = {
   "urfragen-instinkt": "99198be2f54b395e39bfd64e2d6c038c4411a48e9d37c3a061e4c587074475c9",
   "urfragen-pflanze": "b646cf82cfb1f47b06f9cd5559793c4a7dbbbddf6187e1abf2715fca28252191",
   "urfragen-leib": "3d9e2aa8a184116bac87d8af8780d622eb0ffa72746a4f73946653d882741a63",
+  "urfragen-sinnenwelt": "0ca9392526dba5320309fad7d0792aa665ed43ab3f812366f526d406cbc338b8",
+  "urfragen-seelenleben": "4b6258d5e7b4650b96f313484f9b925770642653f2c9949aea9429381c3f9fd3",
+  "urfragen-mensch": "7109a4c893e7c928944824d0b6fd1ccbdb5a707f135acc22f2b3743502e99735",
 };
 
 /** Vendored CoNLL-U files → SHA-256. */
@@ -175,6 +183,7 @@ export const CONLLU_SHA: Readonly<Record<WorkSlug, string>> = {
   "wirklichkeitswissenschaft-2c": "2772b7b14a8afaf4b1c93a34f62d79d674679a61a02cfd9a9862eb8073e6081c",
   "wirklichkeitswissenschaft-3a": "81c9aee40e6fe72909caf6c84c675b997d8c644b7174b3863562480615485a8a",
   "wirklichkeitswissenschaft-3b": "464669368b0dd813603ea5bcc6ec32a571512748b2280e5af1afedc52cdcfdb0",
+  "wirklichkeitswissenschaft-3c": "0d58f91cfe411a06a527d28e3e054a7c68cb7d707d078d3b1af6cd3b7dd1696a",
   "urfragen-flamme": "e96316aef4015f126f508490218143a62eef43c7fb3346c6e10256cfe88108b2",
   "urfragen-erwachen": "1a57539773c295256c67977553a136b01ea6facbecda6cffca159796f795eac4",
   "urfragen-wissen": "03e98a7cbb82fd73cd8fdf339e85a0cdb5bff5fbd170fdf41933e10ef6fd77c7",
@@ -184,4 +193,7 @@ export const CONLLU_SHA: Readonly<Record<WorkSlug, string>> = {
   "urfragen-instinkt": "313450e9c1dc8f53340386faeb964229a0d83f07a755b8d531bc143ab2e0db50",
   "urfragen-pflanze": "4d08a7d726281a8e994649a0662d7f8655753d2aa872bfad20d532b08be92de4",
   "urfragen-leib": "398b7efde3c15f14720c8608c51deea14eb0b05379ef5385b77bd7ca664d7888",
+  "urfragen-sinnenwelt": "35cd5b94fedcbf35cc19bf79661147bb714d7e62bc55da7d43003f4ac2c05511",
+  "urfragen-seelenleben": "641b581a7b7dcf907d5947abab239192586ee04293b47c261822a29292a20fec",
+  "urfragen-mensch": "799cc193c5310209db1942c7d61024378405ec8c44362c1f6c35a34e27ae1c13",
 };
