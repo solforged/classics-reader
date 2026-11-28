@@ -228,8 +228,9 @@ button { font: inherit; color: inherit; }
    faces the systems ship; none is downloaded. Arabic is set larger than Latin, and the text taller still for the signs
    above and below the line. Latin typography does not apply to it: no italic, small caps, case change, hyphenation, and
    above all no letter-spacing, which would break the joins between letters. Matched by attribute like Hebrew, and
-   marked elements do not nest, so the sizes do not compound. */
-[lang="ar"] {
+   marked elements do not nest, so the sizes do not compound. Persian (packs/fas) is set the same: these faces have its
+   letters (پ چ ژ گ, Persian ی and ک) and the zero-width non-joiner. */
+[lang="ar"], [lang="fa"] {
   font-size: 1.2em;
   font-family: "Amiri", "Noto Naskh Arabic", "Scheherazade New", "Geeza Pro", "Al Bayan", "Damascus", "Sakkal Majalla",
     "Traditional Arabic", "Simplified Arabic", var(--serif);
@@ -239,7 +240,7 @@ button { font: inherit; color: inherit; }
   text-transform: none;
   hyphens: manual;
 }
-.col.source[lang="ar"] { font-size: 1.4em; line-height: 2.1; }
+.col.source[lang="ar"], .col.source[lang="fa"] { font-size: 1.4em; line-height: 2.1; }
 /* A span of Lane's Arabic whose transliteration has a typing error in the source and could not be converted. */
 .lane-raw { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85em; color: var(--muted); }
 

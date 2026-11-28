@@ -142,7 +142,7 @@ input, select { font: inherit; color: inherit; }
 }
 .col.source[lang="hbo"] { font-size: 1.32em; line-height: 2.1; }
 
-[lang="ar"] {
+[lang="ar"], [lang="fa"] {
   font-size: 1.2em;
   font-family: "Amiri", "Noto Naskh Arabic", "Scheherazade New", "Geeza Pro", "Al Bayan", "Damascus", "Sakkal Majalla", "Traditional Arabic", "Simplified Arabic", var(--serif);
   font-style: normal;
@@ -151,7 +151,7 @@ input, select { font: inherit; color: inherit; }
   text-transform: none;
   hyphens: manual;
 }
-.col.source[lang="ar"] { font-size: 1.4em; line-height: 2.1; }
+.col.source[lang="ar"], .col.source[lang="fa"] { font-size: 1.4em; line-height: 2.1; }
 .lane-raw { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.84em; color: var(--muted); }
 
 mark { background: var(--hit); color: inherit; padding: 0 1px; }
