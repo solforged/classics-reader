@@ -88,7 +88,8 @@ export const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const shards = new Map<string, Record<string, DictHit>>();
 /** Dictionary entries for a lemma, read from the shards the word panel fetches. */
 export function dictionaryEntry(lemma: string): DictHit | undefined {
-  const shard = shardOf(lemma);
+  const key = lang.fold(lemma);
+  const shard = shardOf(key, "lex");
   let data = shards.get(shard);
   if (!data) {
     try {
@@ -98,13 +99,14 @@ export function dictionaryEntry(lemma: string): DictHit | undefined {
     }
     shards.set(shard, data);
   }
-  return data[lang.fold(lemma)];
+  return Object.hasOwn(data, key) ? data[key] : undefined;
 }
 
 const paradigmShards = new Map<string, Record<string, Paradigm[]>>();
 /** Inflection tables from the same shards fetched by the word panel. */
 export function paradigms(lemma: string): Paradigm[] {
-  const shard = shardOf(lemma);
+  const key = lang.fold(lemma);
+  const shard = shardOf(key, "para");
   let data = paradigmShards.get(shard);
   if (!data) {
     try {
@@ -114,7 +116,7 @@ export function paradigms(lemma: string): Paradigm[] {
     }
     paradigmShards.set(shard, data);
   }
-  const records = data[lang.fold(lemma)] ?? [];
+  const records = Object.hasOwn(data, key) ? data[key]! : [];
   const exact = records.filter((record) => record.lemma === lemma);
   return exact.length ? exact : records;
 }

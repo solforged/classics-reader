@@ -7,9 +7,9 @@
 // static/ (favicon) is copied into public/.
 import { cp, mkdir, rm } from "node:fs/promises";
 import { join } from "node:path";
-import { shardFile } from "../../src/lib/shard";
 import { parseMorph } from "../../src/lib/morph";
 import type { SideSpec } from "../../src/sites/types";
+import { writeStaticShards } from "./static-shards";
 import {
   sourceUnits, textUnits, type Analysis, type LemmaStat, type Row, type SearchRow, type SearchText, type Segment,
   type Work,
@@ -48,17 +48,19 @@ function searchRow(slug: string, row: Row, sides: readonly SideSpec[], analyses:
 }
 
 export class Outputs {
+  private readonly root: string;
   readonly data: string;
   readonly public: string;
 
   constructor(readonly id: string) {
-    this.data = join(ROOT, "generated", id, "data");
-    this.public = join(ROOT, "generated", id, "public");
+    this.root = join(ROOT, "generated", id);
+    this.data = join(this.root, "data");
+    this.public = join(this.root, "public");
   }
 
   /** Empties the outputs and copies the static assets. */
   async reset(): Promise<void> {
-    await rm(join(ROOT, "generated", this.id), { recursive: true, force: true });
+    await rm(this.root, { recursive: true, force: true });
     for (const dir of [join(this.data, "works"), join(this.public, "lex"), join(this.public, "para")]) {
       await mkdir(dir, { recursive: true });
     }
@@ -71,14 +73,7 @@ export class Outputs {
 
   /** Records keyed by the pack's fold(lemma), split into shard files. */
   async writeShards(dir: "lex" | "para", records: ReadonlyMap<string, unknown>): Promise<void> {
-    const shards = new Map<string, Record<string, unknown>>();
-    for (const [key, record] of records) {
-      const shard = shardFile(key);
-      const rec = shards.get(shard) ?? {};
-      rec[key] = record;
-      shards.set(shard, rec);
-    }
-    for (const [shard, rec] of shards) await Bun.write(join(this.public, dir, `${shard}.json`), JSON.stringify(rec));
+    await writeStaticShards(this.root, dir, records);
   }
 }
 

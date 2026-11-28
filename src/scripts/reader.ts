@@ -284,24 +284,26 @@ document.addEventListener("keydown", (e) => {
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const shards = new Map<string, Promise<Record<string, DictHit>>>();
 function dictionary(lemma: string): Promise<DictHit | undefined> {
-  const shard = shardOf(lemma);
+  const key = lang.fold(lemma);
+  const shard = shardOf(key, "lex");
   let p = shards.get(shard);
   if (!p) {
     p = fetch(`${BASE}lex/${shard}.json`).then((r) => (r.ok ? r.json() : {}));
     shards.set(shard, p);
   }
-  return p.then((s) => s[lang.fold(lemma)]);
+  return p.then((data) => Object.hasOwn(data, key) ? data[key] : undefined);
 }
 
 const paradigmShards = new Map<string, Promise<Record<string, Paradigm[]>>>();
 function paradigms(lemma: string): Promise<Paradigm[]> {
-  const shard = shardOf(lemma);
+  const key = lang.fold(lemma);
+  const shard = shardOf(key, "para");
   let p = paradigmShards.get(shard);
   if (!p) {
     p = fetch(`${BASE}para/${shard}.json`).then((r) => (r.ok ? r.json() : {}));
     paradigmShards.set(shard, p);
   }
-  return p.then((data) => data[lang.fold(lemma)] ?? []);
+  return p.then((data) => Object.hasOwn(data, key) ? data[key]! : []);
 }
 
 function readingsHtml(readings: ClientAnalysis[]): string {

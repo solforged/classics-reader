@@ -2,15 +2,11 @@
 
 [Backend candidate map](../backend-candidates.md)
 
-## Static reader: a click can fetch the whole initial letter
+## Static reader: split oversized dictionary files
 
-[showWord](../../src/scripts/reader.ts) already has the morphology on the page. It concurrently fetches dictionary and paradigm JSON for **every** candidate lemma, then dictionary entries for compound parts. Shards are keyed by first folded character and cached by promise for that page. The first table opens by default; fetching it only after another click would be a UX regression.
+[showWord](../../src/scripts/reader.ts) already has the morphology on the page. It concurrently fetches dictionary and paradigm JSON for **every** candidate lemma, then dictionary entries for compound parts. Dictionary and table files are fetched once per page and reused on later clicks. The first table opens by default; fetching it only after another click would be a UX regression.
 
-For example, Edda’s *sól* occurs in both `public/lex/73.json` and `public/para/73.json`. On a cold page those two files alone cost **419,514 bytes** using gzip level 6 (324,961 + 94,553). That is a compression proxy, not an HTTP measurement. The opposite extreme: the Analects has 1,329 dictionary shards with median gzip size **444 bytes**. Splitting every language’s shards more finely works against Chinese.
-
-**Experiment:** replay the first click, a repeat, a compound and 20 distinct word clicks from one passage each in Edda, Homer and the Analects. Log requests, transferred bytes, cache hits and time to first definition/table, cold and warm. Try splitting **only large** shards using a second key; separately try loading collapsed alternative cards on expansion.
-
-Include index/manifest bytes. Keep a change only if the whole session improves, not just one cold click. Check a transient fetch failure: the current promise maps can retain failed or empty responses.
+[Replaying 20 clicks in three readers](static-clicks.md) showed that splitting only oversized files reduces cold lookup bytes by 41% in Edda and 27% in Homer without dividing the small Chinese files. The tradeoff is four or five extra requests. Check longer sessions before splitting further; a separate reliability check is whether a transient fetch failure leaves a failed or empty promise in the page cache.
 
 ## Installed PWA: a click should cost zero grammar requests
 
