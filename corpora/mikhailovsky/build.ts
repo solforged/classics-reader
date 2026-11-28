@@ -1,8 +1,9 @@
 // Builds the Mikhailovsky Reader into generated/mikhailovsky/. Run `READER=mikhailovsky bun run fetch` first.
 //
-// Reads N. K. Mikhailovsky's «Герои и толпа» (1882) from the pinned Russian Wikisource wikitext, verifies each
-// section's paragraphs character for character against the vendored UDPipe 2 CoNLL-U under data/conllu/, pairs them
-// with the parallel English TSVs under data/en/ and translator's historical notes in data/notes.tsv, and looks up
+// Reads N. K. Mikhailovsky's «Герои и толпа» (1882, Sections I–X) from the pinned Russian Wikisource wikitext,
+// verifies each section's paragraphs character for character against the vendored UDPipe 2 CoNLL-U under data/conllu/,
+// cuts long paragraphs (>140 Russian words) at sentence ends into balanced reader rows (marked `continues` so WorkPage
+// opens only original paragraph starts with ¶), pairs them with data/en/<unit>.tsv and data/notes.tsv, and looks up
 // every lemma in Wiktionary's Russian extract (data/wiktionary.jsonl) and the corpus glossary (lib/glossary.ts).
 import { join } from "node:path";
 import { pack } from "../../packs/rus";
@@ -13,6 +14,7 @@ import { Wiktionary } from "../../scripts/core/wiktionary";
 import type { Article, DictHit } from "../../src/lib/dict";
 import { parseMorph } from "../../src/lib/morph";
 import { CACHE, DATA, WIKTIONARY } from "./fetch";
+import { chunkSection } from "./lib/chunks";
 import { parseConlluUnit, type Sentence } from "./lib/conllu";
 import { buildGlossary } from "./lib/glossary";
 import { parseWikiEssay } from "./lib/wiki";
@@ -60,7 +62,7 @@ const wikt = new Wiktionary(wiktText, { fold: pack.fold, lemmasOnly: true });
 const wiktFallback = new Wiktionary(wiktText, { fold: pack.fold });
 const glossary = buildGlossary(pack.fold);
 
-/** Repairs UDPipe SynTagRus lemmatization quirks (fleeting vowels, emphatic -то clitics, superlatives). */
+/** Repairs UDPipe SynTagRus lemmatization quirks (fleeting vowels, emphatic -то clitics, superlatives, variants). */
 const LEMMA_ALIASES: Readonly<Record<string, string>> = {
   ротной: "ротный",
   молебн: "молебен",
@@ -74,25 +76,21 @@ const LEMMA_ALIASES: Readonly<Record<string, string>> = {
   "настолько-": "настолько",
   благороднейший: "благородный",
   подлейший: "подлый",
+  приспособленнейший: "приспособленный",
   военно: "военный",
+  патриция: "патриций",
+  геликонид: "геликонида",
+  стигмата: "стигмат",
+  омерятить: "омерячить",
 };
 
 const noteTranslations = parseTsvMap(await Bun.file(join(DATA, "notes.tsv")).text(), "data/notes.tsv");
 
-interface UnitPlan {
-  unit: string;
-  sectionKey: string;
-  headingEn?: string;
-}
-
-const WORK_PLANS: readonly { slug: string; units: readonly UnitPlan[] }[] = [
-  {
-    slug: "geroi-i-tolpa",
-    units: [
-      { unit: "s1", sectionKey: "1", headingEn: "I" },
-    ],
-  },
-];
+const WORK_PLANS: readonly { slug: string; unit: string; sectionKey: string }[] = Array.from({ length: 10 }, (_, i) => ({
+  slug: `geroi-i-tolpa-${i + 1}`,
+  unit: `s${i + 1}`,
+  sectionKey: String(i + 1),
+}));
 
 const lemmas = new Map<string, { lemma: string; name: boolean; foreign: boolean; tokens: number }>();
 const labelled = new Set<string>();
@@ -142,59 +140,60 @@ function buildPieces(sentences: readonly Sentence[], table: AnalysisTable): Piec
 
 const works: Work[] = [];
 for (const plan of WORK_PLANS) {
+  const section = essay.sections.find((s) => s.key === plan.sectionKey);
+  if (!section) throw new Error(`${plan.slug}: missing Wikisource section "${plan.sectionKey}"`);
+  const conlluText = new TextDecoder().decode(
+    await readPinnedBytes(join(DATA, "conllu", `${plan.unit}.conllu`), CONLLU_SHA[plan.unit]!, `data/conllu/${plan.unit}.conllu`),
+  );
+  const conlluPars = parseConlluUnit(conlluText, plan.unit);
+  if (conlluPars.length !== section.paragraphs.length) {
+    throw new Error(`${plan.unit}: CoNLL-U has ${conlluPars.length} paragraphs, source has ${section.paragraphs.length}`);
+  }
+  for (let i = 0; i < section.paragraphs.length; i++) {
+    const srcPar = section.paragraphs[i]!;
+    const cPar = conlluPars[i]!;
+    if (srcPar.n !== cPar.par) throw new Error(`${plan.unit}: paragraph mismatch source ${srcPar.n} vs CoNLL-U ${cPar.par}`);
+    if (srcPar.text !== cPar.text) {
+      throw new Error(`${plan.unit} par ${srcPar.n}: CoNLL-U text differs from source`);
+    }
+  }
+
+  const chunked = chunkSection(conlluPars);
+  const enMap = parseTsvMap(await Bun.file(join(DATA, "en", `${plan.unit}.tsv`)).text(), `data/en/${plan.unit}.tsv`);
+  if (enMap.size !== chunked.length) {
+    throw new Error(`${plan.unit}: English TSV has ${enMap.size} rows, chunked Russian has ${chunked.length}`);
+  }
+
   const table = new AnalysisTable();
   const rows: Row[] = [];
   const workNotes: Record<string, string> = {};
 
-  for (const u of plan.units) {
-    const section = essay.sections.find((s) => s.key === u.sectionKey);
-    if (!section) throw new Error(`${plan.slug}: missing Wikisource section "${u.sectionKey}"`);
-    const conlluText = new TextDecoder().decode(
-      await readPinnedBytes(join(DATA, "conllu", `${u.unit}.conllu`), CONLLU_SHA[u.unit]!, `data/conllu/${u.unit}.conllu`),
-    );
-    const conlluPars = parseConlluUnit(conlluText, u.unit);
-    if (conlluPars.length !== section.paragraphs.length) {
-      throw new Error(`${u.unit}: CoNLL-U has ${conlluPars.length} paragraphs, source has ${section.paragraphs.length}`);
+  for (const ch of chunked) {
+    const enText = enMap.get(ch.id);
+    if (!enText) throw new Error(`${plan.unit}: missing English translation for row ${ch.id}`);
+
+    const noteKeys: string[] = [];
+    const lookupKey = `${plan.unit}:${ch.id}`;
+    const enNote = noteTranslations.get(lookupKey);
+    if (enNote) {
+      const nid = `n_${plan.unit}_${ch.id}`;
+      usedNotes.add(lookupKey);
+      workNotes[nid] = `<p>${esc(enNote)}</p>`;
+      noteKeys.push(nid);
     }
-    const enMap = parseTsvMap(await Bun.file(join(DATA, "en", `${u.unit}.tsv`)).text(), `data/en/${u.unit}.tsv`);
-    if (enMap.size !== section.paragraphs.length) {
-      throw new Error(`${u.unit}: English TSV has ${enMap.size} paragraphs, source has ${section.paragraphs.length}`);
-    }
 
-    const hid = `s-${u.sectionKey}`;
-    const ruHead: SourceUnit = { key: `ru-${hid}`, kind: "head", lines: [[section.heading]] };
-    const enHead: TextUnit = { key: `en-${hid}`, kind: "head", lines: [u.headingEn ?? section.heading] };
-    rows.push({ id: hid, sides: { ru: [ruHead], en: [enHead] } });
-
-    for (let i = 0; i < section.paragraphs.length; i++) {
-      const srcPar = section.paragraphs[i]!;
-      const cPar = conlluPars[i]!;
-      if (srcPar.n !== cPar.par) throw new Error(`${u.unit}: paragraph mismatch source ${srcPar.n} vs CoNLL-U ${cPar.par}`);
-      if (srcPar.text !== cPar.text) {
-        throw new Error(`${u.unit} par ${srcPar.n}: CoNLL-U text differs from source`);
-      }
-      const id = String(srcPar.n);
-      const enText = enMap.get(id);
-      if (!enText) throw new Error(`${u.unit}: missing English translation for paragraph ${id}`);
-
-      const noteKeys: string[] = [];
-      const enNote = noteTranslations.get(id);
-      if (enNote) {
-        const nid = `n_${id}`;
-        usedNotes.add(id);
-        workNotes[nid] = `<p>${esc(enNote)}</p>`;
-        noteKeys.push(nid);
-      }
-
-      const ru: SourceUnit = { key: `ru-${id}`, kind: "prose", lines: [buildPieces(cPar.sentences, table)] };
-      const en: TextUnit = {
-        key: `en-${id}`,
-        kind: "prose",
-        lines: [enText],
-        ...(noteKeys.length ? { notes: noteKeys } : {}),
-      };
-      rows.push({ id, sides: { ru: [ru], en: [en] } });
-    }
+    const ru: SourceUnit = { key: `ru-${ch.id}`, kind: "prose", lines: [buildPieces(ch.sentences, table)] };
+    const en: TextUnit = {
+      key: `en-${ch.id}`,
+      kind: "prose",
+      lines: [enText],
+      ...(noteKeys.length ? { notes: noteKeys } : {}),
+    };
+    rows.push({
+      id: ch.id,
+      ...(ch.continues ? { continues: true as const } : {}),
+      sides: { ru: [ru], en: [en] },
+    });
   }
 
   works.push({ slug: plan.slug, rows, analyses: table.list, notes: workNotes });

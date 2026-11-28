@@ -14,7 +14,9 @@ const units = Object.entries(CONLLU_SHA).map(([unit, sha]) => ({ unit, sha }));
     (<code>corpora/mikhailovsky/lib/wiki.ts</code>) normalizes Wikisource whitespace, strips wikitext markup, and
     repairs KOI8-R→Latin-1 mojibake in foreign words (e.g. <i>NТtre-Dame</i> → <i>Notre-Dame</i>) and one stray capital
     in Section I (<i>Исследователь Должен</i> → <i>Исследователь должен</i>), verifying character-for-character
-    agreement against the vendored CoNLL-U.
+    agreement against the vendored CoNLL-U. Paragraphs longer than 140 Russian words are cut at sentence boundaries
+    into balanced rows (<code>corpora/mikhailovsky/lib/chunks.ts</code>); original paragraph openings are marked with
+    <code>¶</code>.
   </dd>
   <dt>Lemmas and grammar</dt>
   <dd>

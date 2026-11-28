@@ -229,6 +229,231 @@ const ITEMS: readonly GlossaryItem[] = [
     pos: "adjective",
     gloss: "emigration, relating to emigration movements",
   },
+  {
+    head: "мими́чность",
+    pos: "noun",
+    gloss: "mimicry, mimetic responsiveness: Mikhailovsky’s term linking biological mimicry (Bates, Darwin) with involuntary human imitation in crowds",
+  },
+  {
+    head: "подража́тельный",
+    pos: "adjective",
+    gloss: "imitative, driven by mimicry or involuntary reproduction of another’s action",
+  },
+  {
+    head: "подража́тельность",
+    pos: "noun",
+    gloss: "imitativeness: the human propensity for unconscious, contagious imitation",
+  },
+  {
+    head: "зарази́тельность",
+    pos: "noun",
+    gloss: "contagiousness, infectiousness (especially the psychic contagion of emotions, gestures, and panics in a crowd)",
+  },
+  {
+    head: "гипно́тик",
+    pos: "noun",
+    gloss: "hypnotic subject, person placed in a hypnotic state",
+  },
+  {
+    head: "магнетизёр",
+    pos: "noun",
+    gloss: "magnetizer, mesmerist (19th-century practitioner of animal magnetism / hypnosis)",
+  },
+  {
+    head: "симпати́ческий",
+    pos: "adjective",
+    gloss: "sympathetic: pertaining either to the sympathetic nervous system or to emotional/imitative sympathy",
+  },
+  {
+    head: "рефлекто́рный",
+    pos: "adjective",
+    gloss: "reflex, involuntary (neurophysiological response bypassing conscious deliberation)",
+  },
+  {
+    head: "ко́рковый",
+    pos: "adjective",
+    gloss: "cortical, relating to the cerebral cortex (in 19th-century neurophysiology of hypnosis)",
+  },
+  {
+    head: "сосудодви́гательный",
+    pos: "adjective",
+    gloss: "vasomotor, controlling the dilation and constriction of blood vessels",
+  },
+  {
+    head: "геликони́да",
+    pos: "noun",
+    gloss: "Heliconius butterfly: unpalatable Amazonian butterflies mimicked by Leptalis species in Henry Walter Bates’s classic study of mimicry",
+  },
+  {
+    head: "лепта́лис",
+    pos: "noun",
+    gloss: "Leptalis butterfly (now Dismorphia): edible Amazonian butterflies that evolved close protective mimicry of Heliconius species",
+  },
+  {
+    head: "омеря́ченье",
+    pos: "noun",
+    gloss: "meryachenie (also меря́ченье): a Siberian startle-imitation syndrome (arctic hysteria) in which sufferers involuntarily echo speech and actions",
+  },
+  {
+    head: "омеря́чить",
+    pos: "verb",
+    gloss: "to afflict with meryachenie (involuntary echo-mimicry)",
+  },
+  {
+    head: "клику́ша",
+    pos: "noun",
+    gloss: "klikusha: a Russian folk term for a woman seized by hysterical shrieking and convulsive fits attributed to possession",
+  },
+  {
+    head: "беснова́тость",
+    pos: "noun",
+    gloss: "demoniacal possession, frenzied convulsive mania",
+  },
+  {
+    head: "конвульсионе́р",
+    pos: "noun",
+    gloss: "convulsionary: one of the 18th-century French Jansenist enthusiasts (Convulsionnaires de Saint-Médard) famous for contagious ecstatic spasms",
+  },
+  {
+    head: "стигма́т",
+    pos: "noun",
+    gloss: "stigma (pl. стигма́ты, stigmata): bodily marks resembling the wounds of Christ appearing on ecstatic mystics (e.g. Louise Lateau)",
+  },
+  {
+    head: "стигматиза́ция",
+    pos: "noun",
+    gloss: "stigmatization: the psycho-physiological appearance of bleeding stigmata in religious ecstatics",
+  },
+  {
+    head: "стигматизи́ровать",
+    pos: "verb",
+    gloss: "to bear or produce stigmata",
+  },
+  {
+    head: "экста́тик",
+    pos: "noun",
+    gloss: "ecstatic: a mystic or visionary prone to trance states and religious rapture",
+  },
+  {
+    head: "плясу́н",
+    pos: "noun",
+    gloss: "dancer (in Mikhailovsky, especially participants in the medieval St. John’s and St. Vitus’s dancing manias)",
+  },
+  {
+    head: "цехово́й",
+    pos: "adjective",
+    gloss: "guild, pertaining to medieval craft guilds and their rigid occupational division of labor",
+  },
+  {
+    head: "сюзере́н",
+    pos: "noun",
+    gloss: "suzerain, feudal overlord",
+  },
+  {
+    head: "жак",
+    pos: "noun",
+    gloss: "Jacques (pl. жа́ки): peasant insurgents of the French Jacquerie uprising of 1358",
+  },
+  {
+    head: "односторо́нность",
+    pos: "noun",
+    gloss: "one-sidedness: the narrowing of human personality produced by extreme social division of labor",
+  },
+  {
+    head: "пода́тливость",
+    pos: "noun",
+    gloss: "pliability, suggestibility, susceptibility to outside influence",
+  },
+  {
+    head: "самоотверже́ние",
+    pos: "noun",
+    gloss: "self-sacrifice, self-abnegation",
+  },
+  {
+    head: "честолю́бец",
+    pos: "noun",
+    gloss: "ambitious man, seeker after fame or honors",
+  },
+  {
+    head: "баласси́ровать",
+    pos: "verb",
+    gloss: "to balassize: to subdue a restive horse by steady staring and forehead-stroking (named after Hungarian cavalry officer Konstantin Balassa’s 1828 method, Balassiren), extended by Mikhailovsky to hypnotic persuasion",
+  },
+  {
+    head: "олгинджа́",
+    pos: "noun",
+    gloss: "olgindzha: local Eastern Siberian name for meryachenie (chorea imitatoria), an involuntary startle-imitation syndrome reported by N. I. Kashin in 1868",
+  },
+  {
+    head: "соотве́тственный",
+    pos: "adjective",
+    gloss: "corresponding, commensurate, proportionate",
+  },
+  {
+    head: "вышеприведённый",
+    pos: "adjective",
+    gloss: "aforementioned, cited above",
+  },
+  {
+    head: "проч",
+    pos: "abbreviation",
+    gloss: "etc., and so forth (abbreviation of про́чее)",
+  },
+  {
+    head: "яку́тка",
+    pos: "noun",
+    gloss: "Yakut woman (Sakha woman of northeastern Siberia)",
+  },
+  {
+    head: "миле́тский",
+    pos: "adjective",
+    gloss: "Milesian, of Miletus (in reference to the ancient epidemic of suicide among the maidens of Miletus reported by Plutarch)",
+  },
+  {
+    head: "кальвини́ст",
+    pos: "noun",
+    gloss: "Calvinist (in Mikhailovsky, especially the Cévennes Camisard prophets after the Revocation of the Edict of Nantes)",
+  },
+  {
+    head: "омраче́ние",
+    pos: "noun",
+    gloss: "clouding, darkening (of reason or consciousness)",
+  },
+  {
+    head: "припу́хлость",
+    pos: "noun",
+    gloss: "swelling, puffiness",
+  },
+  {
+    head: "погла́живание",
+    pos: "noun",
+    gloss: "stroking, hypnotic passes (the gentle hand-passes used by 19th-century magnetizers)",
+  },
+  {
+    head: "благорасполо́женный",
+    pos: "adjective",
+    gloss: "well-disposed, favorably inclined",
+  },
+  {
+    head: "общепоня́тный",
+    pos: "adjective",
+    gloss: "generally intelligible, accessible to all",
+  },
+  {
+    head: "обши́рность",
+    pos: "noun",
+    gloss: "vastness, breadth, wide scope",
+  },
+  {
+    head: "отры́вочный",
+    pos: "adjective",
+    gloss: "fragmentary, disconnected, piecemeal",
+  },
+  {
+    head: "проли́тие",
+    pos: "noun",
+    gloss: "shedding (especially of blood, пролитие крови)",
+  },
 ];
 
 export function buildGlossary(fold: (s: string) => string): Map<string, { article: Article; gloss: string }> {
