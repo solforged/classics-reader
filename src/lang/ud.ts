@@ -38,6 +38,7 @@ const VALUE: Labels = {
   Definite: { Def: "definite", Ind: "indefinite" },
   Poss: { Yes: "possessive" },
   Reflex: { Yes: "reflexive" },
+  Polite: { Form: "formal", Infm: "informal" },
   Polarity: { Neg: "negative" },
   PartType: { Inf: "infinitive marker", Vbp: "separable verb particle" },
   VerbType: { Mod: "modal" },
@@ -93,7 +94,7 @@ export function udDescriber(language: string, own: Labels = {}): (morph: string)
     const props = [
       v("Aspect"), v("Animacy"),
       upos === "PRON" || upos === "DET" || article ? "" : v("PronType"),
-      v("NumType"), v("NumForm"), v("NameType"), v("Polarity"), v("PartType"), v("VerbType"), v("InflClass"), v("Abbr"),
+      v("Polite"), v("NumType"), v("NumForm"), v("NameType"), v("Polarity"), v("PartType"), v("VerbType"), v("InflClass"), v("Abbr"),
       upos === "X" ? "" : v("Foreign"),
       possessor,
     ];

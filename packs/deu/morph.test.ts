@@ -24,6 +24,11 @@ describe("German morphology describer", () => {
       form: "comparative feminine nominative singular",
       props: [],
     });
+    expect(describeMorph("PRON Case=Nom|Number=Plur|Person=3|Polite=Form|PronType=Prs")).toEqual({
+      pos: "personal pronoun",
+      form: "3rd person nominative plural",
+      props: ["formal"],
+    });
   });
 
   test("labels finite verbs, subjunctive, modals, participles, and separable particles", () => {

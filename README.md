@@ -34,7 +34,7 @@ section, so neither the Greek New Testament nor the Septuagint is a collection o
 - **The Nibelungenlied Reader**: the Nibelungenlied, all 39 adventures, in Middle High German.
 - **The Shahnameh Reader**: the story of Rostam and Sohrab from Ferdowsi's *Shahnameh*, in Persian.
 - **The Bogdanov Reader**: Alexander Bogdanov’s *Empiriomonism* (Book I, Essay 1: *The Ideal of Cognition*, Introduction and Section I), in Russian.
-- **The Conservative Revolution Reader**: chapters and essays from Arthur Moeller van den Bruck (*Der preußische Stil* I–II; *Das dritte Reich* Preface and Ch. I), Ernst Jünger (*Sizilischer Brief an den Mann im Mond*; *Das abenteuerliche Herz*, 2nd ed., pieces 1–18), Hans Freyer (*Soziologie als Wirklichkeitswissenschaft* Introduction and Ch. I §§ 1–2), and Oswald Spengler (*Urfragen* I. *Flamme*, complete), in German.
+- **The Conservative Revolution Reader**: chapters and essays from Moeller van den Bruck (*Der preußische Stil* I–III; *Das dritte Reich* Preface and I–II), Ernst Jünger (*Sizilischer Brief*; *Das abenteuerliche Herz* 2nd ed., pieces 1–33), Hans Freyer (*Soziologie als Wirklichkeitswissenschaft* Introduction and I §§ 1–5), and Oswald Spengler (*Urfragen* I–II), in German.
 
 The library groups readers into thematic sections (`SECTIONS` in `src/sites/registry.ts`): **Classics** (the ancient,
 medieval and early modern readers), **The Bible** (the Hebrew Bible and the Greek New Testament in their own
@@ -839,13 +839,14 @@ Opening texts from four figures of the German Conservative Revolution under one 
 per author (`/gcr/moeller/`, `/gcr/juenger/`, `/gcr/freyer/`, `/gcr/spengler/`), beside new paragraph-aligned English
 translations drafted for this reader.
 
-The reader currently holds nine works across those four collections: Moeller van den Bruck’s *Der preußische Stil*
-(1922, Ch. I *Genesis* `PrSt 1`, Ch. II *Vineta* `PrSt 2`) and *Das dritte Reich* (1931, Preface `DR Vorw.`, Ch. I
-*Revolutionär* `DR 1`), and Ernst Jünger’s *Sizilischer Brief* (1930, `SizBr`) and *Das abenteuerliche Herz* (2nd ed.,
-1938, opening 18 pieces, `AbH 1`).
+The reader currently holds fourteen works across those four collections: Moeller van den Bruck’s *Der preußische Stil*
+(1922, Ch. I–III `PrSt 1`–`3`) and *Das dritte Reich* (1931, Preface `DR Vorw.`, Ch. I *Revolutionär* `DR 1`, Ch. II
+*Sozialistisch* `DR 2`), and Ernst Jünger’s *Sizilischer Brief* (1930, `SizBr`) and *Das abenteuerliche Herz* (2nd ed.,
+1938, pieces 1–33, `AbH 1`–`2`).
 
-It also includes Hans Freyer’s *Soziologie als Wirklichkeitswissenschaft* (1930, *Einleitung* `SaW Einl.`, Ch. I §§ 1–2
-`SaW 1`) and Oswald Spengler’s *Urfragen* (1965, complete Ch. I *Flamme*, Fragments 1–111, `Urf. 1`).
+It also includes Hans Freyer’s *Soziologie als Wirklichkeitswissenschaft* (1930, *Einleitung* `SaW Einl.`, Ch. I §§ 1–5
+`SaW 1`, `SaW 1b`) and Oswald Spengler’s *Urfragen* (1965, complete Ch. I *Flamme* `Urf. 1` and Ch. II
+*Erwachen — Wachsein / Ich und Welt* `Urf. 2`).
 
 The German texts come from verified OCR transcriptions preserving 1922–1965 orthography (`daß`, `muß`, `Bewußtsein`)
 and Koktanek’s editorial `[…]` brackets in *Urfragen*, vendored as pinned TSVs under `corpora/gcr/data/de/`.
@@ -855,7 +856,7 @@ cues for separable verb particles, infinitive *zu*, and modal verbs, and verifie
 TSVs. Preposition-article contractions (*im* = *in* + *dem*) open one card per word.
 
 Wiktionary’s German entries (`corpora/gcr/data/wiktionary.jsonl`, folding `ß` to `ss` for lookup) and a corpus glossary
-(`corpora/gcr/lib/glossary.ts`) cover 97.4% of common words. Search ignores umlauts, case, and `ß`/`ss` (`preussisch`
+(`corpora/gcr/lib/glossary.ts`) cover 97.5% of common words. Search ignores umlauts, case, and `ß`/`ss` (`preussisch`
 finds *preußisch*, `uber` finds *über*). Credits are in `corpora/gcr/Sources.astro`.
 
 ## Building

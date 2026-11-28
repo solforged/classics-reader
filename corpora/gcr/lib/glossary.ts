@@ -973,6 +973,726 @@ const ITEMS: readonly GlossaryItem[] = [
     pos: "noun",
     gloss: "systematizer: in Spengler, a conceptual thinker who freezes living becoming into static abstract categories",
   },
+  // Wave 3 — Moeller van den Bruck (Der preußische Stil III & Das dritte Reich II)
+  {
+    head: "Märkertum",
+    pos: "noun",
+    gloss: "Brandenburg character / ethos of the Mark: the sober, colonizing East-Elbian temper that Moeller treats as the medieval precursor of Prussianism",
+  },
+  {
+    head: "Brandenburgertum",
+    pos: "noun",
+    gloss: "Brandenburg character: the austere, pioneering spirit of the Mark Brandenburg prior to the rise of the Prussian monarchy",
+  },
+  {
+    head: "Backsteinbau",
+    pos: "noun",
+    gloss: "brick architecture (specifically North German Brick Gothic, Backsteingotik, from Bruges and Lübeck through Brandenburg to Marienburg and Reval)",
+  },
+  {
+    head: "Formstein",
+    pos: "noun",
+    gloss: "molded brick, shaped terracotta architectural brick used for portals, friezes, and tracery in North German Gothic",
+  },
+  {
+    head: "Haustein",
+    pos: "noun",
+    gloss: "hewn stone, dressed ashlar masonry (contrasted with brick and erratic fieldstone boulders in medieval Brandenburg)",
+  },
+  {
+    head: "Kolonialstil",
+    pos: "noun",
+    gloss: "colonial style: in Moeller, the austere, disciplined architectural idiom forged in the German East Elbian settlement lands",
+  },
+  {
+    head: "kolonisatorisch",
+    pos: "adjective",
+    gloss: "colonizing, pertaining to the medieval German eastward settlement (Ostsiedlung)",
+  },
+  {
+    head: "Ordensland",
+    pos: "noun",
+    gloss: "Teutonic Order’s lands (Ordensstaat): the medieval monastic state of the Teutonic Knights in Prussia and Livonia",
+  },
+  {
+    head: "blutlich",
+    pos: "adjective",
+    gloss: "by blood, pertaining to lineage or descent (common Weimar-era cultural-historical adjective)",
+  },
+  {
+    head: "Entschwärmung",
+    pos: "noun",
+    gloss: "rapturous dispersal, Romantic outward flight (Moeller’s coinage for the Ghibelline imperial longing toward Italy, contrasted with Guelph realism)",
+  },
+  {
+    head: "Tatmenschentum",
+    pos: "noun",
+    gloss: "breed of men of action, active practical ethos",
+  },
+  {
+    head: "Paladinenstil",
+    pos: "noun",
+    gloss: "paladin style: Moeller’s term for the austere, fortified Ottonian marcher architecture of early Brandenburg",
+  },
+  {
+    head: "Wieckhaus",
+    pos: "noun",
+    gloss: "defensive wall-house (Wieckhaus): small half-timbered tower-houses built directly into the medieval ring wall of Neubrandenburg",
+  },
+  {
+    head: "Glastklinker",
+    pos: "noun",
+    gloss: "glazed / lustrous clinker brick (from archaic Glast, “luster, glaze”), alternating with red brick on St. Catherine’s Church in Brandenburg",
+  },
+  {
+    head: "kameralistisch",
+    pos: "adjective",
+    gloss: "cameralist: pertaining to Cameralism, the early modern German science of state administration, fiscal discipline, and public economy",
+  },
+  {
+    head: "Soldatenkönig",
+    pos: "noun",
+    gloss: "the Soldier King: sobriquet of King Frederick William I of Prussia (r. 1713–1740), architect of the Prussian army and bureaucracy",
+  },
+  {
+    head: "Kammergericht",
+    pos: "noun",
+    gloss: "Chamber Court: the supreme court of Brandenburg-Prussia in Berlin, symbol of Prussian judicial independence",
+  },
+  {
+    head: "Schwanenorden",
+    pos: "noun",
+    gloss: "Order of the Swan: chivalric-religious brotherhood founded by Elector Frederick II of Brandenburg in 1440",
+  },
+  {
+    head: "Remter",
+    pos: "noun",
+    gloss: "refectory, great vaulted dining and assembly hall of a monastery or Teutonic Order castle (especially at Marienburg)",
+  },
+  {
+    head: "Geschichtsanschauung",
+    pos: "noun",
+    gloss: "conception or view of history (especially Marx’s materialistische Geschichtsanschauung, the materialist conception of history)",
+  },
+  {
+    head: "Bevölkerungsproblem",
+    pos: "noun",
+    gloss: "population problem: in Moeller’s Das dritte Reich II, the demographic crisis of an overcrowded, land-constrained industrial nation",
+  },
+  {
+    head: "Bevölkerungsgesetz",
+    pos: "noun",
+    gloss: "law of population (Malthus’s demographic principle and Marx’s reinterpretation via the “industrial reserve army”)",
+  },
+  {
+    head: "Übervölkerungsproblem",
+    pos: "noun",
+    gloss: "problem of overpopulation (central to Moeller’s argument against Marxism and Versailles)",
+  },
+  {
+    head: "übervölkernd",
+    pos: "adjective",
+    gloss: "overpopulating, rapidly outgrowing its territorial carrying capacity",
+  },
+  {
+    head: "übervölkert",
+    pos: "adjective",
+    gloss: "overpopulated, overcrowded",
+  },
+  {
+    head: "Neumalthusianismus",
+    pos: "noun",
+    gloss: "Neo-Malthusianism: advocacy of deliberate birth control to limit population growth (attacked by Moeller in Das dritte Reich II)",
+  },
+  {
+    head: "Entwirtschaftung",
+    pos: "noun",
+    gloss: "de-economization: freeing social and political life from the primacy of economic calculation (contrasted by Moeller with Verwirtschaftung)",
+  },
+  {
+    head: "Verwirtschaftung",
+    pos: "noun",
+    gloss: "economization: the subordination of all political, moral, and spiritual life to economic categories",
+  },
+  {
+    head: "Wirtschaftsordnung",
+    pos: "noun",
+    gloss: "economic order, structural organization of an economy",
+  },
+  {
+    head: "Wirtschaftmensch",
+    pos: "noun",
+    gloss: "economic man (homo oeconomicus): a human type reduced to material production and commercial calculation",
+  },
+  {
+    head: "Ernährungsbasis",
+    pos: "noun",
+    gloss: "food-supply base, agricultural subsistence base of a nation",
+  },
+  {
+    head: "Völkerbesitz",
+    pos: "noun",
+    gloss: "territorial and material patrimony of peoples (contrasted by Moeller with private property, Privatbesitz)",
+  },
+  {
+    head: "Völkergegensatz",
+    pos: "noun",
+    gloss: "antagonism between peoples/nations (which Moeller argues overrides international class solidarity)",
+  },
+  {
+    head: "Arbeiterschaft",
+    pos: "noun",
+    gloss: "the working class, workforce as a collective body",
+  },
+  {
+    head: "Antimilitarismus",
+    pos: "noun",
+    gloss: "antimilitarism, political opposition to standing armies and military ethos",
+  },
+  {
+    head: "katilinarisch",
+    pos: "adjective",
+    gloss: "Catilinarian: reckless, rootless, conspiratorially destructive (after the Roman conspirator Catiline, popularized in German politics by Bismarck’s phrase “Catilinarian existences”)",
+  },
+  {
+    head: "Aufklärer",
+    pos: "noun",
+    gloss: "Enlightenment thinker, rationalist philosophe",
+  },
+  {
+    head: "rationalistisch",
+    pos: "adjective",
+    gloss: "rationalistic, relying solely on abstract reason and logical construction",
+  },
+  {
+    head: "dualistisch",
+    pos: "adjective",
+    gloss: "dualistic, structured by an irreducible polarity of two opposing principles",
+  },
+  {
+    head: "Materialist",
+    pos: "noun",
+    gloss: "materialist: adherent of philosophical or historical materialism",
+  },
+  {
+    head: "Stofflichkeit",
+    pos: "noun",
+    gloss: "materiality, crass material substance or matter",
+  },
+  {
+    head: "Folgerichtigkeit",
+    pos: "noun",
+    gloss: "logical consistency, inner necessity and rigor of development",
+  },
+  {
+    head: "Bedingtheit",
+    pos: "noun",
+    gloss: "conditionedness, historical or material dependence on circumstances",
+  },
+  {
+    head: "Geschichtlichkeit",
+    pos: "noun",
+    gloss: "historicity, concrete rootedness in historical time",
+  },
+  {
+    head: "Staatskunst",
+    pos: "noun",
+    gloss: "statecraft, the art of governing and shaping a state",
+  },
+  {
+    head: "korporativ",
+    pos: "adjective",
+    gloss: "corporatist, organized through vocational estates or guilds rather than parliamentary parties",
+  },
+  {
+    head: "Diesseitigkeit",
+    pos: "noun",
+    gloss: "this-worldliness, confinement to purely earthly, immanent existence",
+  },
+  {
+    head: "Exploitation",
+    pos: "noun",
+    gloss: "exploitation (19th-century Marxian loanword for Ausbeutung)",
+  },
+  {
+    head: "Klassengegensatz",
+    pos: "noun",
+    gloss: "class antagonism, structural opposition between social classes",
+  },
+  {
+    head: "Zerdenker",
+    pos: "noun",
+    gloss: "one who thinks something to pieces, destructive hyper-analyst (Moeller’s epithet for Marx)",
+  },
+  {
+    head: "Fesseler",
+    pos: "noun",
+    gloss: "shackler, binder, one who puts a nation in chains",
+  },
+  {
+    head: "subaltern",
+    pos: "adjective",
+    gloss: "subaltern, subordinate, petty-mindedly bureaucratic",
+  },
+  {
+    head: "tagfällig",
+    pos: "adjective",
+    gloss: "ephemeral, belonging merely to the passing day",
+  },
+  {
+    head: "Wägbarkeit",
+    pos: "noun",
+    gloss: "ponderability, calculable/measurable factor (contrast Bismarck’s Imponderabilien)",
+  },
+  {
+    head: "Rechenexempel",
+    pos: "noun",
+    gloss: "arithmetic exercise, bloodless calculation",
+  },
+  {
+    head: "gleichviel",
+    pos: "conjunction",
+    gloss: "no matter whether, regardless, all the same",
+  },
+  // Wave 3 — Ernst Jünger (Das abenteuerliche Herz, 2. Fassung, Pieces 19–33)
+  {
+    head: "Oberförster",
+    pos: "noun",
+    gloss: "Chief Ranger / Head Forester: recurring sinister archetype in Jünger’s dream-piece (1938) and novel Auf den Marmorklippen (1939), embodying chthonic terror and tyrannical forest power",
+  },
+  {
+    head: "Beschwerdebuch",
+    pos: "noun",
+    gloss: "complaint book, ledger of grievances",
+  },
+  {
+    head: "Zweiteilung",
+    pos: "noun",
+    gloss: "bipartition, division into two halves",
+  },
+  {
+    head: "Vielteilung",
+    pos: "noun",
+    gloss: "multiple division, subdivision into many parts",
+  },
+  {
+    head: "Sperrknoten",
+    pos: "noun",
+    gloss: "stopper knot, locking knot in a snare or cord",
+  },
+  {
+    head: "Einflüsterung",
+    pos: "noun",
+    gloss: "insinuation, whispered prompting or temptation",
+  },
+  {
+    head: "phosphorisch",
+    pos: "adjective",
+    gloss: "phosphorescent, glowing with ghostly pale luminescence",
+  },
+  {
+    head: "allzubald",
+    pos: "adverb",
+    gloss: "all too soon, prematurely",
+  },
+  {
+    head: "metalogisch",
+    pos: "adjective",
+    gloss: "metalogical: transcending ordinary formal logic (Jünger’s term for Nigromontanus’s hidden figures of order)",
+  },
+  {
+    head: "Guckkasten",
+    pos: "noun",
+    gloss: "peep-show box, optical viewing box showing miniature illuminated scenes",
+  },
+  {
+    head: "Stanhopea",
+    pos: "noun",
+    gloss: "Stanhopea: genus of fragrant, pendulous tropical orchids admired by Jünger in the Dahlem greenhouses and in Naples",
+  },
+  {
+    head: "Vanda",
+    pos: "noun",
+    gloss: "Vanda: genus of tropical Asian orchids with vivid blue or spotted blooms",
+  },
+  {
+    head: "Dohne",
+    pos: "noun",
+    gloss: "springe, horsehair bird-snare hung in woods",
+  },
+  {
+    head: "fängisch",
+    pos: "adjective",
+    gloss: "cocked, set to catch (hunting term for a live trap or snare)",
+  },
+  {
+    head: "blatten",
+    pos: "verb",
+    gloss: "to call a roebuck by whistling on a beech leaf or reed (hunting term, Blattjagd)",
+  },
+  {
+    head: "Urzeugung",
+    pos: "noun",
+    gloss: "spontaneous generation, primordial self-origination of life",
+  },
+  // Wave 3 — Hans Freyer (Soziologie als Wirklichkeitswissenschaft I, §§ 3–5)
+  {
+    head: "logoswissenschaftlich",
+    pos: "adjective",
+    gloss: "pertaining to a science of logos (Logoswissenschaft): treating cultural or social phenomena as timeless structures of objective meaning rather than historical reality",
+  },
+  {
+    head: "Vergesellschaftung",
+    pos: "noun",
+    gloss: "sociation (Georg Simmel’s core category): the recurring forms of reciprocal interaction through which individuals constitute society",
+  },
+  {
+    head: "Begriffsbildung",
+    pos: "noun",
+    gloss: "concept formation, the logical construction of scientific concepts",
+  },
+  {
+    head: "Formbegriff",
+    pos: "noun",
+    gloss: "concept of form (specifically Simmel’s sociological abstraction separating timeless “forms” of sociation from historical “contents”)",
+  },
+  {
+    head: "Formanalyse",
+    pos: "noun",
+    gloss: "formal analysis, morphological dissection of social forms",
+  },
+  {
+    head: "Formwandel",
+    pos: "noun",
+    gloss: "transformation of form, morphological change over time",
+  },
+  {
+    head: "Erkenntnisideal",
+    pos: "noun",
+    gloss: "ideal of knowledge, epistemological standard governing a science",
+  },
+  {
+    head: "Abstraktionsweise",
+    pos: "noun",
+    gloss: "mode of abstraction, methodological procedure of isolating formal features",
+  },
+  {
+    head: "Bildungsgesetz",
+    pos: "noun",
+    gloss: "law of formation, immanent structural principle generating a social or cultural form",
+  },
+  {
+    head: "Bündigkeit",
+    pos: "noun",
+    gloss: "cogency, concise logical rigor and conclusiveness",
+  },
+  {
+    head: "Ideenbildung",
+    pos: "noun",
+    gloss: "formation of ideas, generation of intellectual or ideological systems",
+  },
+  {
+    head: "Verbandsleben",
+    pos: "noun",
+    gloss: "associational / corporate life (Dilthey’s sphere of social associations and institutions)",
+  },
+  {
+    head: "Wirklichkeitscharakter",
+    pos: "noun",
+    gloss: "character of reality: in Freyer, the irreducibly temporal, existential actuality of social structures",
+  },
+  {
+    head: "Zweckzusammenhang",
+    pos: "noun",
+    gloss: "purposive nexus (Dilthey): a cultural or institutional system organized around a shared objective purpose",
+  },
+  {
+    head: "Gesellschaftswissenschaft",
+    pos: "noun",
+    gloss: "science of society, social science (19th-century German term used by Stein, Mohl, and Dilthey)",
+  },
+  {
+    head: "Systemwissenschaft",
+    pos: "noun",
+    gloss: "systematic science (as opposed to narrative history)",
+  },
+  {
+    head: "Kunstwissenschaft",
+    pos: "noun",
+    gloss: "science of art, systematic art history and aesthetics",
+  },
+  {
+    head: "Wissenschaftslehre",
+    pos: "noun",
+    gloss: "theory of science, methodology and epistemology of the sciences (used by Fichte, Dilthey, and Max Weber)",
+  },
+  {
+    head: "Wechselwirkungsform",
+    pos: "noun",
+    gloss: "form of reciprocal interaction (Simmel’s sociological unit of analysis)",
+  },
+  {
+    head: "Lebensvorgang",
+    pos: "noun",
+    gloss: "life-process, living historical event or activity",
+  },
+  {
+    head: "Geschehensseite",
+    pos: "noun",
+    gloss: "processual / event-side of spiritual reality (contrasted with its objective meaning-side)",
+  },
+  {
+    head: "Gesamtkultur",
+    pos: "noun",
+    gloss: "total culture, the comprehensive cultural whole of an epoch",
+  },
+  {
+    head: "Naturrecht",
+    pos: "noun",
+    gloss: "natural law, rationalist doctrine of universal pre-political rights and social contract",
+  },
+  {
+    head: "naturrechtlich",
+    pos: "adjective",
+    gloss: "pertaining to natural-law theory",
+  },
+  {
+    head: "allererst",
+    pos: "adverb",
+    gloss: "first and foremost, only then, in the very first place",
+  },
+  {
+    head: "aufweisbar",
+    pos: "adjective",
+    gloss: "demonstrable, empirically or phenomenologically exhibitable",
+  },
+  {
+    head: "ressortmäßig",
+    pos: "adjective",
+    gloss: "departmental, divided merely by administrative or disciplinary jurisdiction",
+  },
+  {
+    head: "typologisch",
+    pos: "adjective",
+    gloss: "typological, classifying by ideal or recurring structural types",
+  },
+  {
+    head: "dienstbar",
+    pos: "adjective",
+    gloss: "subservient, pressed into service as an auxiliary tool",
+  },
+  {
+    head: "rekurrieren",
+    pos: "verb",
+    gloss: "to have recourse to, to refer back to",
+  },
+  {
+    head: "entwirklichen",
+    pos: "verb",
+    gloss: "to derealize, to strip a historical structure of its concrete existential reality",
+  },
+  {
+    head: "entzeitlichen",
+    pos: "verb",
+    gloss: "to detemporalize, to lift a historical phenomenon out of irreversible concrete time",
+  },
+  {
+    head: "d.h.",
+    pos: "adverb",
+    gloss: "das heißt — that is, i.e.",
+  },
+  // Wave 3 — Oswald Spengler (Urfragen II. Erwachen — Wachsein / Ich und Welt)
+  {
+    head: "Physiognomik",
+    pos: "noun",
+    gloss: "physiognomics: in Spengler, intuitive, holistic understanding of living forms as expressions of destiny, opposed to analytical Systematik",
+  },
+  {
+    head: "Urtatsache",
+    pos: "noun",
+    gloss: "primordial fact: an irreducible, pre-conceptual datum of living existence (such as Sum, world, or microcosm–macrocosm polarity)",
+  },
+  {
+    head: "Grundtatsache",
+    pos: "noun",
+    gloss: "fundamental fact, foundational datum",
+  },
+  {
+    head: "Sinnenwelt",
+    pos: "noun",
+    gloss: "sensory world, the shared outer world disclosed through the senses",
+  },
+  {
+    head: "Sinnenleben",
+    pos: "noun",
+    gloss: "sensory life, living activity of the senses (preferred by Spengler over the static noun Sinne)",
+  },
+  {
+    head: "Leibesleben",
+    pos: "noun",
+    gloss: "bodily life, the body conceived as living process rather than static object",
+  },
+  {
+    head: "Kleinwelt",
+    pos: "noun",
+    gloss: "little world: Spengler’s German rendering of Mikrokosmos, set in polar tension against the surrounding Umwelt / Makrokosmos",
+  },
+  {
+    head: "Einzelwesen",
+    pos: "noun",
+    gloss: "individual creature, singular living organism",
+  },
+  {
+    head: "Bewusstseinsstufe",
+    pos: "noun",
+    gloss: "level or stage of consciousness (Spengler distinguishes primary waking-being from secondary reflective noticing, Bemerken)",
+  },
+  {
+    head: "Sichbesinnen",
+    pos: "noun",
+    gloss: "coming to oneself, reflective recollection upon awakening",
+  },
+  {
+    head: "Wortdenken",
+    pos: "noun",
+    gloss: "word-bound thinking, conceptual thought mediated by human language",
+  },
+  {
+    head: "Wortsprechen",
+    pos: "noun",
+    gloss: "verbal speech, articulate word-language",
+  },
+  {
+    head: "Sternenwelt",
+    pos: "noun",
+    gloss: "stellar universe: in Spengler, the mathematical construct of modern astronomy, contrasted with the lived starry sky (Sternenhimmel)",
+  },
+  {
+    head: "zeithaft",
+    pos: "adjective",
+    gloss: "temporal, belonging to irreversible lived time and becoming (as opposed to spatial extension)",
+  },
+  {
+    head: "Naturforscher",
+    pos: "noun",
+    gloss: "natural scientist, investigator of nature",
+  },
+  {
+    head: "Wirkungswelt",
+    pos: "noun",
+    gloss: "effectual world (after Jakob von Uexküll’s Wirkwelt): the sphere of action paired with an organism’s perceptual world (Merkwelt)",
+  },
+  {
+    head: "Ignorabismus",
+    pos: "noun",
+    gloss: "Ignorabismus (Spengler’s printed form of Emil du Bois-Reymond’s 1872 dictum Ignorabimus, “we shall not know”): assertion of absolute limits to conceptual knowledge",
+  },
+  {
+    head: "zerdenken",
+    pos: "verb",
+    gloss: "to think to pieces, to dissolve living unity through hyper-analytical reflection",
+  },
+  {
+    head: "Großstädter",
+    pos: "noun",
+    gloss: "megalopolitan, inhabitant of the late-civilizational world-city (Spengler’s type of detached intellectual consciousness)",
+  },
+  {
+    head: "Konstruktionsbezeichnung",
+    pos: "noun",
+    gloss: "structural specification / schematic notation (Spengler’s printed reading in Fr. 13, contrasted with a living cathedral)",
+  },
+  // Additional high-frequency cross-corpus terms (Wave 3)
+  {
+    head: "Bewegungsfreiheit",
+    pos: "noun",
+    gloss: "freedom of movement, geopolitical and demographic room for maneuver",
+  },
+  {
+    head: "Lebensverhältnis",
+    pos: "noun",
+    gloss: "condition or relation of life (Marx’s materielle Lebensverhältnisse, material conditions of life)",
+  },
+  {
+    head: "Klages",
+    pos: "proper noun",
+    gloss: "Ludwig Klages (1872–1956), German Lebensphilosophie thinker (Der Geist als Widersacher der Seele; Vom kosmogonischen Eros), engaged by Spengler in Urfragen",
+  },
+  {
+    head: "rückschauend",
+    pos: "adjective",
+    gloss: "retrospective, backward-looking",
+  },
+  {
+    head: "planvoll",
+    pos: "adjective",
+    gloss: "methodical, deliberately planned",
+  },
+  {
+    head: "Hochentwicklung",
+    pos: "noun",
+    gloss: "high development, advanced stage of cultural or artistic maturity",
+  },
+  {
+    head: "kenntlich",
+    pos: "adjective",
+    gloss: "recognizable, distinctly marked",
+  },
+  {
+    head: "stimmungsmäßig",
+    pos: "adjective",
+    gloss: "mood-driven, pertaining to atmosphere or affective disposition",
+  },
+  {
+    head: "weltwirtschaftlich",
+    pos: "adjective",
+    gloss: "pertaining to the world economy, global-economic",
+  },
+  {
+    head: "wahrmachen",
+    pos: "verb",
+    gloss: "to make true, to fulfill or realize in deed",
+  },
+  {
+    head: "nahebringen",
+    pos: "verb",
+    gloss: "to bring close, to convey vividly to understanding",
+  },
+  {
+    head: "Durchdringung",
+    pos: "noun",
+    gloss: "interpenetration, thorough permeation",
+  },
+  {
+    head: "Capri",
+    pos: "proper noun",
+    gloss: "Capri (Italian island in the Bay of Naples; also the dry white wine of Capri served with squid in Jünger’s Frutti di mare)",
+  },
+  {
+    head: "unverhüllt",
+    pos: "adjective",
+    gloss: "unveiled, undisguised, nakedly revealed",
+  },
+  {
+    head: "Entwicklungstendenz",
+    pos: "noun",
+    gloss: "developmental tendency, historical trajectory",
+  },
+  {
+    head: "Einzelwille",
+    pos: "noun",
+    gloss: "individual will (Dilthey’s term for personal wills bound together into collective associations, Willensverbände)",
+  },
+  {
+    head: "Triglav",
+    pos: "proper noun",
+    gloss: "Triglav: three-headed Slavic deity worshipped by the Wends at Brandenburg (Brennabor) and Stettin before Christianization",
+  },
+  {
+    head: "winklig",
+    pos: "adjective",
+    gloss: "angular, winding, full of nooks and crannies",
+  },
 ];
 
 export function buildGlossary(fold: (s: string) => string): Map<string, { article: Article; gloss: string }> {
