@@ -24,8 +24,8 @@ Break out reviewed, machine-tagged, candidate-only and unknown. Use source prove
 
 ## Second assignment: make dictionary merging lossless
 
-[mergeDictRecords](../../scripts/core/pack.ts) deduplicates within a dictionary by headword and number of sections. A two-record probe with the same head and one section each but different glosses returned only the first gloss; reversing reader order reversed the survivor. That is an observed collision in a fixture, **not** a claim of lost Italian text: none of 2,286 shared signatures compared between the sampled Dante and Machiavelli shards differed.
+[mergeDictRecords](../../scripts/core/pack.ts) now compares the whole article. Previously two different glosses with the same headword and section count could collapse into whichever was packed first. The [pack tests](../../scripts/core/pack.test.ts) check both reader orders, exact duplicates and corpus-only dictionaries. Distinct articles remain in first-seen order.
 
-Add that case beside the [pack tests](../../scripts/core/pack.test.ts). Deduplicate identical article content only; preserve distinct senses, attribution, corpus-only names and meaningful homograph order. Check that corpus-restricted data doesn’t become a dependency for unrelated readers of the language.
+Packing Aeneid, Horace and Cicero in forward and reverse order retained the same 9,443 distinct source articles in each Latin DB. None of those inputs had conflicting glosses under the old signature; this fixes a demonstrated failure in the test fixture, not a measured loss of Latin text.
 
 Also compare paradigm cells and attested counts per reader: the current merge sums attestations. Decide explicitly whether a highlight means “seen in this reader” or “seen in this language” before moving more data into a shared DB.

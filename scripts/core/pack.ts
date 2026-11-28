@@ -10,6 +10,7 @@
 import { Database } from "bun:sqlite";
 import { mkdir, rename, rm } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
+import { isDeepStrictEqual } from "node:util";
 import { deflateRawSync, inflateRawSync } from "node:zlib";
 import type { LanguagePack } from "../../src/lang/types";
 import type { DictHit } from "../../src/lib/dict";
@@ -193,7 +194,7 @@ export function splitDictRecords(
   return { langRecords, corpusRecords };
 }
 
-/** Merges dictionary records from another reader of the same language, deduplicating articles per dictionary by headword. */
+/** Keep distinct articles under the same headword, including reader-specific senses and examples. */
 export function mergeDictRecords(target: Map<string, DictHit>, incoming: ReadonlyMap<string, DictHit>): void {
   for (const [key, hit] of incoming) {
     const existing = target.get(key);
@@ -213,13 +214,8 @@ export function mergeDictRecords(target: Map<string, DictHit>, incoming: Readonl
         existing.entries[dictId] = [...articles];
         continue;
       }
-      const seen = new Set(current.map((a) => `${a.head}\0${a.sections.length}`));
       for (const article of articles) {
-        const sig = `${article.head}\0${article.sections.length}`;
-        if (!seen.has(sig)) {
-          current.push(article);
-          seen.add(sig);
-        }
+        if (!current.some((a) => a.head === article.head && isDeepStrictEqual(a, article))) current.push(article);
       }
     }
     if (!existing.via && hit.via) existing.via = hit.via;
