@@ -739,8 +739,9 @@ them.
 
 The dictionaries are Steingass's *Comprehensive Persian-English Dictionary* (1892), scraped from the
 Digital Dictionaries of South Asia, and Wiktionary, from a vendored extract
-(`data/wiktionary.jsonl`). Where the scrape spells a headword otherwise, `lib/aliases.ts` names the
-entry. Between them they cover the lemmas of 99.4% of the words that are not names.
+(`data/wiktionary.jsonl`). Where the scrape spells a headword otherwise, or gives a word only inside
+another entry or under its simple verb, `lib/aliases.ts` names the entry. Between them they cover
+the lemmas of 99.8% of the words that are not names.
 
 Search ignores vowel marks, hamza and madda, the tatweel and the zero-width non-joiner, and reads
 Arabic ي and ك as Persian ی and ک. The Persian reads right to left. The library shelves the reader
