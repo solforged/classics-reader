@@ -13,8 +13,9 @@
 // Wiktionary's Latin entries (CC BY-SA 4.0), as extracted by kaikki.org: the build reads an extract kept in
 // data/wiktionary.jsonl, pinned here; `bun corpora/vulgate/fetch.ts --kaikki` rewrites it from the current dump.
 //
-// The Clementine verses the treebank lacks are tagged once by UDPipe (tools/tag.ts, model below), whose output the
-// service marks CC BY-NC-SA, and kept in data/clementine/, pinned here.
+// The Clementine verses the treebank lacks, the whole Old Testament among them, are tagged once by UDPipe
+// (tools/tag.ts, model below), whose output the service marks CC BY-NC-SA, and kept gzipped in data/clementine/,
+// pinned here.
 import { PROIEL_COMMIT, SOURCES as SLAVONIC } from "../slavonic/sources";
 
 export { PROIEL_COMMIT };
@@ -26,9 +27,9 @@ export const MODEL = "latin-proiel-ud-2.17-251125";
 
 export const KAIKKI_URL = "https://kaikki.org/dictionary/Latin/kaikki.org-dictionary-Latin.jsonl";
 /** SHA-256 of data/wiktionary.jsonl. */
-export const WIKTIONARY_SHA = "176ec8d0a6bf493d20eaa40dba2058388dd9a30a4f30e2a0548e773a2afe5917";
-/** SHA-256 of the files of data/clementine/ joined in the order of their names. */
-export const CLEMENTINE_SHA = "6228beae5dbe27b508413e8aa67de8a6fd101b9e207d32cf57dc30b84db0dfd1";
+export const WIKTIONARY_SHA = "6cd1ba8cd2e2d0acc6edf5f55a2debacf02095dc2a2abfdf6324d85f1b1e2a05";
+/** SHA-256 of the CoNLL-U of data/clementine/, unzipped and joined in the order of the files' names. */
+export const CLEMENTINE_SHA = "2132afecfe6884f45fb4fc97c6c8d289b14e3c9417ac092c3036958eda924f1b";
 
 /** Cache path → [URL, SHA-256] or [zip URL, SHA-256 of the member, member]. */
 export const SOURCES: Readonly<Record<string, readonly [url: string, sha: string, member?: string]>> = {

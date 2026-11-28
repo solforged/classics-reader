@@ -1,6 +1,6 @@
 ---
 // Sources and licences of the Vulgate Reader (src/pages/sources.astro).
-import { JOINED, PARTIAL, RENUMBER } from "./alignment";
+import { CLEMENTINE_ROWS, JOINED, PARTIAL, RENUMBER } from "./alignment";
 import { CLEMENTINE_SHA, MODEL, PROIEL_COMMIT, SOURCES, WIKTIONARY_SHA } from "./sources";
 
 const pins = Object.entries(SOURCES).map(([file, [url, sha, member]]) => ({ file, url, sha, member }));
@@ -9,8 +9,8 @@ const pins = Object.entries(SOURCES).map(([file, [url, sha, member]]) => ({ file
 <dl>
   <dt>The PROIEL treebank’s Vulgate</dt>
   <dd>
-    Every word’s form, lemma, part of speech and morphology come from PROIEL’s <code>latin-nt.xml</code>, in PROIEL
-    XML, as <a href="https://syntacticus.org/">Syntacticus</a> publishes it
+    In the New Testament, every word’s form, lemma, part of speech and morphology come from PROIEL’s
+    <code>latin-nt.xml</code>, in PROIEL XML, as <a href="https://syntacticus.org/">Syntacticus</a> publishes it
     (<a href="https://github.com/syntacticus/syntacticus-treebank-data">syntacticus-treebank-data</a>,
     commit <code>{PROIEL_COMMIT.slice(0, 12)}</code>). The annotation is by Øyvind Strand, Sean Scully, Mari Johanne
     Hertzenberg, Knut Olav Sandvik, Dag Haug and others, edited by Dag Haug, and every sentence is marked reviewed. The
@@ -24,13 +24,14 @@ const pins = Object.entries(SOURCES).map(([file, [url, sha, member]]) => ({ file
   </dd>
   <dt>The Clementine Vulgate (1592)</dt>
   <dd>
-    PROIEL leaves part of the New Testament unannotated: nearly all of Hebrews, the Catholic Epistles and 1 Timothy,
-    much of 2 Timothy and Colossians, and a few verses elsewhere. Those verses, and {PARTIAL.length} treebank verses
-    that hold only part of theirs, are the Clementine Vulgate’s, the Catholic
+    PROIEL lacks the Old Testament and leaves part of the New unannotated: nearly all of Hebrews, the Catholic Epistles
+    and 1 Timothy, much of 2 Timothy and Colossians, and a few verses elsewhere. Those books and verses, and
+    {PARTIAL.length} treebank verses that hold only part of theirs, are the Clementine Vulgate’s, the Catholic
     Church’s official text from 1592 to 1979 and the one the Douay-Rheims translates, as
     <a href="https://ebible.org/find/details.php?id=latVUC">eBible.org</a> publishes it (public domain). They keep its
     punctuation and capitals, in the treebank’s letters: <i>i</i> for <i>j</i>, <i>ae</i> and <i>oe</i> for the
-    ligatures. A note above each book names its Clementine verses.
+    ligatures; the heading <i>Prologus</i> eBible sets before the prologues of Lamentations and Ecclesiasticus is left
+    out. A note above each book of the New Testament names its Clementine verses.
   </dd>
   <dt>UDPipe</dt>
   <dd>
@@ -44,7 +45,24 @@ const pins = Object.entries(SOURCES).map(([file, [url, sha, member]]) => ({ file
     lacks or gives the form otherwise, an analysis the conversion refused) and a random sample of 1,000 of the 16,018
     words, and corrected what was wrong (<code>tools/corrections/</code>). In the sample 65 words were wrong, 53 of them
     in grammar alone, mostly a case or gender the sentence settles; 54 of the 65 had not been flagged, so about one word
-    in twenty outside the review may still be wrong. The tagged verses are kept in
+    in twenty outside the review may still be wrong.
+  </dd>
+  <dt>UDPipe in the Old Testament</dt>
+  <dd>
+    The Old Testament’s 490,000 words were tagged the same way, with more repaired by rule. A lemma neither the treebank
+    nor Wiktionary has takes the one Wiktionary makes it an alternative form of or the word’s form a form of
+    (<i>praelium</i>, <i>proelium</i>; <i>contrivit</i>, <i>contero</i>), or else the form itself, where Wiktionary has
+    it as a lemma or, for a name, where the Douay-Rheims spells it so. <i>-que</i> and <i>-ve</i> are divided where
+    Wiktionary has the host as a word and not the whole. A noun takes its lemma’s gender where the treebank and
+    Wiktionary give one and do not disagree. <i>Quam ob rem</i>, which UDPipe takes for three adverbs, is a relative
+    pronoun, a preposition and a noun. The letters that head the stanzas of Psalm 118 and the verses of
+    Lamentations 1–4 (<i>Aleph</i>, <i>Beth</i>) are foreign words. A language model then reviewed the 783 most frequent
+    of the lemmas still in neither and put right 603 of them for every word UDPipe gives them
+    (<code>tools/lemmas.ts</code>), and a random
+    sample of 2,000 words: 223 were wrong, 171 in grammar alone, mostly a case or gender the sentence settles, and 52 in
+    the lemma; the tagging had flagged 39 of them. The review corrected them and the 495 analyses the conversion refused
+    (<code>tools/corrections/old-testament.json</code>), and the nouns’ genders put 10 more of the 223 right, so about
+    one word in ten of the Old Testament outside the sample may still be wrong. The tagged verses are kept in
     <code>corpora/vulgate/data/clementine/</code> (SHA-256 <code>{CLEMENTINE_SHA.slice(0, 12)}…</code>).
   </dd>
   <dt>Morphology</dt>
@@ -72,7 +90,8 @@ const pins = Object.entries(SOURCES).map(([file, [url, sha, member]]) => ({ file
     PROIEL aligns about four words in five of the Vulgate with the word of its Greek New Testament (Tischendorf’s text,
     <code>greek-nt.xml</code>, same commit and licence) that they translate. For each lemma the word panel lists the
     Greek lemmas its words translate, with how often. A Greek lemma is listed when it is the most frequent or renders at
-    least one word in twenty, and at least two; at most six are listed. The Clementine verses have no alignment.
+    least one word in twenty, and at least two; at most six are listed. The Old Testament and the Clementine verses of
+    the New have no alignment.
   </dd>
   <dt>Jeffrey Dodson, <i>Greek Lexicon of the New Testament</i></dt>
   <dd>
@@ -86,15 +105,20 @@ const pins = Object.entries(SOURCES).map(([file, [url, sha, member]]) => ({ file
 <dl>
   <dt>The Douay-Rheims</dt>
   <dd>
-    The New Testament the English College at Rheims translated from the Vulgate (1582), in Bishop Richard Challoner’s
-    revision (1749–52), as the American edition of 1899 prints it; public domain, from
-    <a href="https://ebible.org/find/details.php?id=engDRA">eBible.org</a>, one verse to a row. PROIEL cites the
-    Vulgate by the verses of its Greek New Testament; the Douay-Rheims numbers them as the Clementine does, which divides
-    a few otherwise (<code>corpora/vulgate/alignment.ts</code>). The Clementine counts Matthew 17:14–15 as one verse,
-    and so 1 Thessalonians 4:11–12 and 2 Thessalonians 2:10–11, and the verses after them are renumbered. Where the two
-    divide a verse several words apart, the Douay-Rheims verse that begins inside the treebank’s shares its row
-    ({JOINED.length} rows). The build stops if a verse is out of place or if one of these
-    {Object.keys(RENUMBER).length + JOINED.length + PARTIAL.length} exceptions goes unused.
+    The Old Testament the English College published at Douai (1609–10) and the New Testament it translated from the
+    Vulgate at Rheims (1582), in Bishop Richard Challoner’s revision (1749–52), as the American edition of 1899 prints
+    them; public domain, from <a href="https://ebible.org/find/details.php?id=engDRA">eBible.org</a>, one verse to a row.
+    PROIEL cites the Vulgate by the verses of its Greek New Testament; the Douay-Rheims numbers them as the Clementine
+    does, which divides a few otherwise (<code>corpora/vulgate/alignment.ts</code>). The Clementine counts Matthew
+    17:14–15 as one verse, and so 1 Thessalonians 4:11–12 and 2 Thessalonians 2:10–11, and the verses after them are
+    renumbered. Where the two divide a verse several words apart, the Douay-Rheims verse that begins inside the
+    treebank’s shares its row. In the Old Testament eBible’s Clementine and Douay-Rheims number the verses alike but in
+    ten chapters, where one runs two verses into one or they divide a passage otherwise (Genesis 5; Psalms 15, 19, 42,
+    125 and 135; Judith 4; Ecclesiasticus 29; Isaias 45–46): there {Object.keys(CLEMENTINE_ROWS).length} Clementine
+    verses stand in the row of another number, and the Douay-Rheims verses that begin inside a Clementine verse share
+    its row ({JOINED.length} rows in both Testaments). The build stops if a verse is out of place or if one of these
+    {Object.keys(RENUMBER).length + JOINED.length + PARTIAL.length + Object.keys(CLEMENTINE_ROWS).length} exceptions goes
+    unused.
   </dd>
 </dl>
 
@@ -104,8 +128,8 @@ const pins = Object.entries(SOURCES).map(([file, [url, sha, member]]) => ({ file
   <dd>
     The entries of <a href="https://en.wiktionary.org/">English Wiktionary</a> as <a href="https://kaikki.org/">kaikki.org</a>
     extracts them, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (and GFDL). They
-    cover the lemmas of 98 words in 100 that are not names, and the Greek nearly all the rest. Entries that only name
-    another word’s form are left out. The reader keeps an extract
+    cover the lemmas of 98 words in 100 that are not names; in the New Testament the Greek covers nearly all the rest.
+    Entries that only name another word’s form are left out. The reader keeps an extract
     of the entries for its lemmas in <code>corpora/vulgate/data/wiktionary.jsonl</code> (SHA-256
     <code>{WIKTIONARY_SHA.slice(0, 12)}…</code>); <code>bun corpora/vulgate/fetch.ts --kaikki</code> rewrites it from
     kaikki.org’s current file.

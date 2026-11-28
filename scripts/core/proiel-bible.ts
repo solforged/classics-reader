@@ -5,7 +5,8 @@
 // translates (packs/grc/build/equivalents.ts).
 //
 // Rows: the English verses of each chapter the treebank has, from the first verse it has to the last. A verse the
-// treebank lacks takes the supplement's, when the reader has one (the Vulgate Reader's Clementine verses). Otherwise a
+// treebank lacks takes the supplement's, when the reader has one (the Vulgate Reader's Clementine verses), and a book
+// the treebank lacks altogether (the Vulgate's Old Testament) is the supplement's alone. Otherwise a
 // gap in the manuscript inside that range of up to SHORT_GAP verses shows the English alone, and a longer one (a lost
 // leaf) is left out; the build stops unless the gaps are the ones `lacunae` lists. A treebank verse is the row of the
 // English verse it translates: `renumber` moves one the treebank numbers otherwise (Jagić's John 1:39 is the King James
@@ -70,7 +71,7 @@ export interface BibleReader {
   wiktionary: Wiktionary;
   /** Treebank citation → English row id ("JOHN 1.39" → "1.38"). */
   renumber: Readonly<Record<string, string>>;
-  /** English verses ("MATT 7.4") shown in the row of the verse before, whose treebank verse translates both. */
+  /** English verses ("MATT 7.4") shown in the row of the verse before, whose treebank or supplement verse has both. */
   joined: readonly string[];
   /** Per book code, the verses the treebank lacks inside the rows: "18.14", or a run of a chapter, "6.31–52". */
   lacunae: Readonly<Record<string, readonly string[]>>;
@@ -213,9 +214,10 @@ export async function buildBibleReader(config: BibleReader): Promise<void> {
   let left = 0;
   let suppliedAll = 0;
   for (const book of config.books) {
-    const found = books.get(book.code);
-    if (!found) throw new Error(`The treebank has no ${book.code}`);
     const extra = config.supplement?.verses(book.code) ?? new Map<string, readonly SupplementToken[]>();
+    const inTreebank = books.get(book.code);
+    if (!inTreebank && !extra.size) throw new Error(`The treebank has no ${book.code}`);
+    const found: TreebankBook = inTreebank ?? { rows: new Map(), heads: {} };
     const analyses = new AnalysisTable();
     const pieces = (tokens: readonly ProielToken[]): Piece[] =>
       proielPieces(tokens, (token, segment) => analyses.add(tokenAnalysis(token, segment)), counts);
@@ -311,7 +313,10 @@ export async function buildBibleReader(config: BibleReader): Promise<void> {
       throw new Error(`${book.code} lacks ${runs(missing).join(", ") || "no verse"}; lacunae lists ${expected.join(", ") || "none"}`);
     }
     missingAll.push(...missing.map((id) => `${book.code} ${id}`));
-    const intro = fromSupplement.length && config.supplement ? [...book.intro, config.supplement.note(runs(fromSupplement))] : book.intro;
+    // A book the treebank has names its supplement's verses; the introduction of one it lacks says where its text is from.
+    const intro = inTreebank && fromSupplement.length && config.supplement
+      ? [...book.intro, config.supplement.note(runs(fromSupplement))]
+      : book.intro;
     works.push({ slug: book.slug, rows, analyses: analyses.list, notes: {}, intro });
   }
   if (works.map((work) => work.slug).join() !== site.works.map((work) => work.slug).join()) {
