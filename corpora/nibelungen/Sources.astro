@@ -1,0 +1,111 @@
+---
+// Sources and licences of the Nibelungenlied Reader (src/pages/sources.astro).
+import { ALIASES, LEMMAS } from "./lib/lemmas";
+import { MHDBDB_COMMIT, SOURCES, TAGS_SHA, WIKTIONARY_SHA } from "./sources";
+
+const pins = Object.entries(SOURCES).map(([file, [url, sha]]) => ({ file, url, sha }));
+---
+<h2>Middle High German</h2>
+<dl>
+  <dt>MHDBDB, the Nibelungenlied of manuscript B</dt>
+  <dd>
+    The text and its lemmas come from the <a href="https://mhdbdb.plus.ac.at/">Mittelhochdeutsche Begriffsdatenbank</a>
+    (MHDBDB, Paris Lodron Universität Salzburg), as TEI in its
+    <a href="https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only">mhdbdb-tei-only</a> repository (commit
+    <code>{MHDBDB_COMMIT.slice(0, 12)}</code>): <code>NLB.tei.xml</code>, Karl Bartsch and Helmut de Boor’s edition
+    (Wiesbaden 1967), which follows manuscript B with readings of C, and the lexicon <code>lexicon.xml</code> its words
+    point to. Both are licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, so
+    this reader’s Middle High German text and word data may be reused only for non-commercial purposes, with
+    attribution and under the same licence. MHDBDB writes the text in lower case; the reader capitalizes the first
+    word of each stanza and sentence and the names, whose lemmas are capitalized, and prints MHDBDB’s marks of direct
+    speech as quotation marks.
+  </dd>
+  <dt>Lemmas</dt>
+  <dd>
+    MHDBDB lemmatizes all but 3,784 of the poem’s 81,536 words, in its spelling (<i>hôchgezît</i>, <i>heiʒʒen</i>), and
+    lemmatizes a possessive under its personal pronoun: <i>sîn</i> under <i>er</i>, <i>mîn</i> under <i>ich</i>. The
+    words it leaves without a lemma, mostly the pronouns <i>si</i>, <i>ir</i> and <i>in</i>, take one by rule
+    (<code>corpora/nibelungen/lib/lemmas.ts</code>): a personal pronoun by the person, number and gender of its tag; a
+    possessive <i>ir</i> under <i>sie</i>; otherwise the lemma MHDBDB most often gives the same form with the same word
+    class, or one of {Object.keys(LEMMAS).length} lemmas listed by hand; a few words (<i>ob</i>, <i>war</i>,
+    <i>hort</i>) are their own lemma.
+  </dd>
+  <dt>Grammar</dt>
+  <dd>
+    MHDBDB gives words their lemma and broad word classes but not their inflection, so every word’s part of speech and
+    inflection is tagged by machine, and the word panel marks it so. An averaged-perceptron tagger, trained on the
+    <a href="https://www.linguistics.rub.de/rem/">Referenzkorpus Mittelhochdeutsch</a> (ReM, CC BY-SA 4.0) in its HiTS
+    tagset, proposed tags; a language model (OpenAI’s GPT-6.2 Astra) read each stanza and chose among them or wrote its
+    own, in two independent passes. Scored on a sample against ReM’s hand-checked tags of manuscript C, which the
+    tagger was not trained on, the method gets about nine words in ten right in full, part of speech and every feature
+    of the inflection. The two passes agree on 97.6% of the words; where they differ, the word has both readings. The
+    tags are kept in
+    <code>corpora/nibelungen/data/tags.tsv</code> (SHA-256 <code>{TAGS_SHA.slice(0, 12)}…</code>), a line per stanza.
+    The build converts them to Universal Dependencies (<code>packs/gmh/build/hits.ts</code>), reading each tag’s
+    inflection by its values, since the model’s notation varies, and stops on a value it does not know.
+  </dd>
+</dl>
+
+<h2>English</h2>
+<dl>
+  <dt>George Henry Needler, <i>The Nibelungenlied</i> (1904)</dt>
+  <dd>
+    A verse translation in the stanza and the caesura of the original, public domain, from
+    <a href="https://www.gutenberg.org/ebooks/7321">Project Gutenberg’s ebook #7321</a>. Needler numbers the stanzas as
+    Bartsch does, so each row holds the German stanza and the English stanza of the same number; the transcription
+    prints 1738 as a second 1733, which the build corrects. The gap within each line is Needler’s caesura. His two
+    footnotes on the poem are shown as notes; his introduction is not included.
+  </dd>
+</dl>
+
+<h2>Dictionaries</h2>
+<dl>
+  <dt>Joseph Wright, <i>A Middle High German Primer</i> (2nd ed., 1917)</dt>
+  <dd>
+    The glossary of the Primer, public domain, from
+    <a href="https://www.gutenberg.org/ebooks/22636">Project Gutenberg’s ebook #22636</a>
+    (<code>packs/gmh/build/wright.ts</code>), without the numbers of the grammar paragraphs it cites. Wright marks long
+    vowels with a macron where the text has a circumflex, and writes <i>ȥ</i> for <i>z</i>; lookup ignores both. A
+    lemma finds its entry by its spelling, by one of {Object.keys(ALIASES).length} spellings listed by hand
+    (<i>soln</i> is Wright’s <i>suln</i>), or by a looser key that ignores doubled consonants, <i>v</i> for
+    <i>f</i>, <i>k</i> for <i>c</i> and an unstressed <i>-ic</i> or <i>-ec</i>. Wright’s glossary covers the lemmas of
+    93.5% of the words that are not names; it was written for a reader of selections, and lacks some of the epic’s
+    words (<i>recke</i>, <i>marcgrâve</i>, <i>videlære</i>).
+  </dd>
+  <dt>Wiktionary, Middle High German entries</dt>
+  <dd>
+    The entries of <a href="https://en.wiktionary.org/">English Wiktionary</a> as <a href="https://kaikki.org/">kaikki.org</a>
+    extracts them, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (and GFDL),
+    found as Wright’s are. With them the dictionaries cover 94.5% of the words that are not names. The reader keeps an
+    extract of the entries that may be the poem’s lemmas in <code>corpora/nibelungen/data/wiktionary.jsonl</code>
+    (SHA-256 <code>{WIKTIONARY_SHA.slice(0, 12)}…</code>); <code>bun corpora/nibelungen/fetch.ts --kaikki</code>
+    rewrites it from kaikki.org’s current file.
+  </dd>
+</dl>
+
+<h2>Pinned files</h2>
+<p>
+  The build downloads these files into <code>.cache/sources/nibelungen</code> and stops if a file’s SHA-256 is not
+  the one below.
+</p>
+<table class="pins">
+  <thead><tr><th>File</th><th>SHA-256</th></tr></thead>
+  <tbody>
+    {pins.map(({ file, url, sha }) => <tr><td><a href={url}><code>{file}</code></a></td><td><code>{sha}</code></td></tr>)}
+  </tbody>
+</table>
+
+<style>
+  .pins {
+    border-collapse: collapse;
+    font-size: 0.8rem;
+  }
+  .pins th, .pins td {
+    text-align: left;
+    padding: 0.2rem 0.8rem 0.2rem 0;
+    vertical-align: top;
+  }
+  .pins code {
+    overflow-wrap: anywhere;
+  }
+</style>
