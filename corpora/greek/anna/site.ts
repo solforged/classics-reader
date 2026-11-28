@@ -1,4 +1,4 @@
-// Anna Komnene: the Alexiad, her history of her father Alexios I's reign, so far its prologue and first eight books, in
+// Anna Komnene: the Alexiad, her history of her father Alexios I's reign, so far its prologue and first twelve books, in
 // Greek (Reifferscheid's Teubner text as First1KGreek gives it, tagged by UDPipe) and Dawes's English, one chapter per row. A
 // collection of the Ancient Greek reader (corpora/greek/site.ts).
 import type { Collection, WorkInfo } from "../../../src/sites/types";
@@ -113,6 +113,46 @@ export const anna: Collection = {
       summary: "Alexios surprises the Scythians at Choirobakchoi, wins the Cumans to his side and destroys the " +
         "Scythian nation at Levounion (April 1091). Then plots: Ariebes and Hubertopoulos conspire, his nephew John is " +
         "accused of rebellion, and Theodore Gabras tries to take back his son.",
+      levels: [{ name: "Book" }, { name: "Chapter", list: true, opening: true }],
+    }),
+    work({
+      slug: "alexiad-9",
+      abbr: "Alex. 9",
+      title: "Alexiad 9",
+      english: "Diogenes’ plot",
+      summary: "John Doukas recovers Crete and Cyprus, Tzachas is killed by his son-in-law the sultan, and Alexios " +
+        "marches against Bolkan of Dalmatia. Nikephoros Diogenes, son of the emperor Romanos IV, plots to murder Alexios; " +
+        "Anna tells his story from the beginning, his discovery, trial and blinding (1094).",
+      levels: [{ name: "Book" }, { name: "Chapter", list: true, opening: true }],
+    }),
+    work({
+      slug: "alexiad-10",
+      abbr: "Alex. 10",
+      title: "Alexiad 10",
+      english: "The Franks come",
+      summary: "The heretic Nilos is condemned. A pretender calling himself Leo, son of Romanos Diogenes, brings the " +
+        "Cumans across the passes, and Alexios defeats them (1095). Then the First Crusade: Peter the Hermit’s host is " +
+        "cut down near Nicaea, and Hugh, Bohemond, Godfrey and the other counts reach the city and swear fealty (1096–97).",
+      levels: [{ name: "Book" }, { name: "Chapter", list: true, opening: true }],
+    }),
+    work({
+      slug: "alexiad-11",
+      abbr: "Alex. 11",
+      title: "Alexiad 11",
+      english: "Antioch and Jerusalem",
+      summary: "The crusaders take Nicaea with Alexios’s help (1097), besiege Antioch, which Bohemond keeps for " +
+        "himself, and take Jerusalem. Alexios fights the Turks in Asia and the Pisan and Genoese fleets at sea, until " +
+        "Bohemond, hard pressed, escapes to Italy in a coffin, feigning death.",
+      levels: [{ name: "Book" }, { name: "Chapter", list: true, opening: true }],
+    }),
+    work({
+      slug: "alexiad-12",
+      abbr: "Alex. 12",
+      title: "Alexiad 12",
+      english: "Bohemond’s crossing",
+      summary: "Bohemond raises an army in the West while Alexios gathers his forces at Thessalonike. The Anemas " +
+        "brothers plot against the emperor and Gregory Taronites rebels at Trebizond. Isaac Kontostephanos fails to " +
+        "guard the strait, and Bohemond lands in Illyria and besieges Dyrrachium (1107).",
       levels: [{ name: "Book" }, { name: "Chapter", list: true, opening: true }],
     }),
   ],

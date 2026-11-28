@@ -25,6 +25,10 @@ export const BOOKS = [
   { book: "6", page: "The Alexiad/Book VI", oldid: 13918444, sha: "9ee74054973dd8dfd0f9de88b381810457826da755812eb3af82a991615295a5" },
   { book: "7", page: "The Alexiad/Book VII", oldid: 13918445, sha: "a3c8e072f40f8f8c38ca205887bb9c42befae30b45edb957a1c265e0767b8099" },
   { book: "8", page: "The Alexiad/Book VIII", oldid: 13918446, sha: "e21adcfd86d74443844ce37fa8b5d2408c150b1198c2b7bd6beb14944d4c8c3f" },
+  { book: "9", page: "The Alexiad/Book IX", oldid: 13918448, sha: "89b4ed7e26d70ecb43e6afc7139290b7641b9ee760e74ae356a459af636deaf6" },
+  { book: "10", page: "The Alexiad/Book X", oldid: 13918449, sha: "6a07c737a81a35247555d05c919c56e3d368d7c71cd38ffddb76ac04036de514" },
+  { book: "11", page: "The Alexiad/Book XI", oldid: 13918450, sha: "2adc300aa95651f6a1228cacbca8102fe76be1a08d14045c3cfc3acc6f98d520" },
+  { book: "12", page: "The Alexiad/Book XII", oldid: 13918451, sha: "2a89488140e93d6b33529160d8f5846e007c4bd037bcf99af15bb183b2fe37fc" },
 ] as const;
 export type BookId = (typeof BOOKS)[number]["book"];
 
@@ -63,4 +67,8 @@ export const CONLLU_SHA: Readonly<Record<string, string>> = {
   "alexiad-6": "a2bbf1754e5a34eaf911afe464db4d5f6b8973af6373016d765cd5fc44e392af",
   "alexiad-7": "715de47b84f8a3e89b7e78a86a897b73bafef1a7b3e4b1ef5fb912819cae8407",
   "alexiad-8": "5148e1a33da936e66867a108ce82fc30a1639f996777a02a88e66863ba20e18f",
+  "alexiad-9": "c667b5c4d6a7f71fd4040270a1472b8772f16e80c919395b8497c68714b7d9a8",
+  "alexiad-10": "eb740bc0825cb2b2ea8aff0540c37700aaf39d70a13179f8afc6110c00f31d29",
+  "alexiad-11": "9b8522300053bd0d53f2f7c0a0cb804999b2b28a6f6126c6709d170062f990de",
+  "alexiad-12": "59c518c65f3a92de6c9aad89f8722ae056f8cc0684295577020429262de66477",
 };

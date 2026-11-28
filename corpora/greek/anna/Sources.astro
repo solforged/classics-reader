@@ -33,7 +33,7 @@ const lemmaFixes = Object.entries(ANNOTATION.LEMMA_FIXES);
           sets page 176 of the second volume (from Book 13) in place of the first volume’s, which is restored whole.
           Every page of the prologue and Books 1–7 was compared, word by word, with the scan of the University of
           Toronto’s copy of the first volume (<a href="https://archive.org/details/alexiasemper00comnuoft">Internet
-          Archive</a>), and Book 8 with Oxford University’s copy of the second
+          Archive</a>), and Books 8–12 with Oxford University’s copy of the second
           (<a href="https://archive.org/details/alexiasexrecens01comngoog">Internet Archive</a>); each difference found
           is repaired here. The build also stops on a word that cannot be as printed: one with Latin letters, a capital
           inside it, no vowel, a mark before its first letter, or an initial vowel without its breathing.
@@ -63,7 +63,8 @@ const lemmaFixes = Object.entries(ANNOTATION.LEMMA_FIXES);
     whose lemma no dictionary lists, every name, every capitalized word given a common lemma, and every word whose lemma
     differs from Morpheus’s for a verb or for a rarer pair. The rest is the tagger’s: in a random sample of 300 words
     from the prologue and Books 1–4, 298 had the right lemma, 285 the right part of speech and 267 every position of
-    the tag right; in one of 300 from Books 5–8, 297, 278 and 266.
+    the tag right; in one of 300 from Books 5–8, 297, 278 and 266; and in one of 300 from Books 9–12, 299, 281 and
+    269.
     {patches.length > 0 && (
       <details>
         <summary>Words whose analysis is repaired ({patches.length})</summary>
