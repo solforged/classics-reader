@@ -9,6 +9,9 @@ The readers began as one author or work each ("The Homer Reader"). As they grow,
 become one reader named for the language, with each author a collection in it, as in **Ancient Greek**
 and **Latin**. The other readers keep their names until their languages gain more texts.
 
+The Bible's texts are the exception: each keeps a reader of its own in the library's Bible
+section, so the Greek New Testament is not a collection of Ancient Greek.
+
 - **The Edda Reader**: the Poetic and Prose Eddas in Old Norse.
 - **The Gītā Reader**: the Bhagavadgītā, all 18 chapters, in Sanskrit (IAST or Devanagari).
 - **Latin**: Vergil’s Aeneid, book 1, Horace’s Odes, all four books, Cicero’s four speeches
@@ -19,6 +22,7 @@ and **Latin**. The other readers keep their names until their languages gain mor
   whole of Herodotus's Histories, Thucydides' Peloponnesian War, Xenophon's Hellenica and Anabasis,
   and Plutarch's Parallel Lives.
 - **The Tanakh Reader**: the whole Hebrew Bible, all 39 books, in Hebrew and Aramaic.
+- **The Greek New Testament Reader**: the whole New Testament, all 27 books, in Koine Greek.
 - **The Analects Reader**: the Analects of Confucius, all 20 books, in Classical Chinese.
 - **The Dante Reader**: the Divine Comedy, all 100 cantos, in Dante's Italian.
 - **The Machiavelli Reader**: *Il Principe*, the dedication and all 26 chapters, *Dell'arte della guerra*, the proemio and all seven books, and the *Discorsi sopra la prima deca di Tito Livio*, the dedication and all three books, in Italian.
@@ -28,10 +32,11 @@ and **Latin**. The other readers keep their names until their languages gain mor
 - **The Nibelungenlied Reader**: the Nibelungenlied, all 39 adventures, in Middle High German.
 - **The Bogdanov Reader**: Alexander Bogdanov’s *Empiriomonism* (Book I, Essay 1: *The Ideal of Cognition*, Introduction and Section I), in Russian.
 
-The library groups readers into thematic sections (`SECTIONS` in `src/sites/registry.ts`): **Classics** (all ancient,
-medieval and early modern readers), **Marx & the Radical Left** (starting with Bogdanov), **Russian Cosmism**, and
-**German Conservative Revolution**. Keeping sections as library-level metadata leaves reader URLs flat (`/<id>/`) and
-lets shared language packs serve multiple sections.
+The library groups readers into thematic sections (`SECTIONS` in `src/sites/registry.ts`): **Classics** (the ancient,
+medieval and early modern readers), **The Bible** (the Hebrew Bible and the Greek New Testament in their own
+languages, then their early translations: Wulfila's Gothic and the Old Church Slavonic Gospels), **Marx & the Radical
+Left** (starting with Bogdanov), **Russian Cosmism**, and **German Conservative Revolution**. Keeping sections as
+library-level metadata leaves reader URLs flat (`/<id>/`) and lets shared language packs serve multiple sections.
 
 For possible additions, see [What to read next](docs/reader-candidates.md): candidate works, first passages to try, and the texts and language support each would need.
 
@@ -423,6 +428,29 @@ begins; the build cuts the English at those marks (`corpora/tanakh/lib/jps.ts`, 
 bare chapter number. Search ignores points and accents and folds final letters (`בראשית` finds
 *בְּרֵאשִׁית*). Credits are in `corpora/tanakh/Sources.astro`.
 
+## The Greek New Testament Reader
+
+The 27 books of the New Testament, one work per book and one row per verse, in Tischendorf's
+eighth critical edition (1869–72) beside the King James Version. Text, lemmas and morphology are
+Ulrik Sandborg-Petersen's digital edition (MorphGNT's `tischendorf-data`, version 2.8), public
+domain: Friberg's lemmas and Robinson's tags, which `packs/grc/build/robinson.ts` converts to
+Universal Dependencies in the Ancient Greek reader's conventions. Citations use the SBL
+abbreviations, as in the Tanakh Reader: `John 1:1`, `1 Cor 13:12`, `Rev 22:21`.
+
+Rows are the King James verses, so a citation names the same verse here as in the Gothic and Old
+Church Slavonic Readers. Where the King James Version translates a verse Tischendorf leaves out
+(Matthew 17:21, John 5:4, Acts 8:37 and 17 others), the English stands alone; `alignment.ts`
+lists them and the four places Tischendorf numbers otherwise, and the build stops on any other.
+
+The edition gives John 7:53–8:11 twice, first unaccented in the wording of Codex Bezae; the reader
+keeps Tischendorf's own text. His paragraphs open with ¶.
+
+The word panel shows the entries of Dodson's lexicon of the New Testament that the edition's
+Strong's numbers name, then the Middle Liddell and the LSJ, read from the Ancient Greek reader's
+cache. Inflection tables come from a Wiktionary extract kept in `data/wiktionary.jsonl.gz`
+(`bun corpora/greeknt/fetch.ts --kaikki` rewrites it). Credits are in
+`corpora/greeknt/Sources.astro`.
+
 ## The Analects Reader
 
 All 20 books of the Analects, one work per book and one row per chapter of James Legge's
@@ -657,6 +685,7 @@ bun run build:latin        # → dist/latin/
 READER=oldenglish bun run fetch  # ISWOC, Bosworth–Toller, Wiktionary, Thorpe, KJV (about 230 MB)
 READER=greek bun run fetch       # Autenrieth, Middle Liddell, LSJ, and each collection's texts and annotation (about 575 MB); the Wiktionary extract is in the repo
 READER=tanakh bun run fetch      # OSHB (39 books), Open Scriptures lexicon, JPS 1917 (about 35 MB)
+READER=greeknt bun run fetch     # Tischendorf (27 books), KJV, Dodson (about 17 MB); the Middle Liddell and LSJ into the greek cache; the Wiktionary extract is in the repo
 READER=analects bun run fetch    # Kyoto treebank, Legge, Unihan, Wiktionary
 READER=dante bun run fetch       # UD_Italian-Old, Gutenberg Italian and Longfellow, Toynbee, Wiktionary (streams 650 MB)
 READER=machiavelli bun run fetch # Ricci, Thomson, Liber Liber's Arte and Discorsi, Wiktionary (streams 650 MB); the CoNLL-U, Farneworth and the aligned English of the Discorsi are in the repo
@@ -684,8 +713,8 @@ bun run deploy:vercel  # pack built readers, build app, stage dist/vercel/, depl
 the reader `READER` names. `build:site` needs every reader's sources fetched first.
 `bun test` runs the unit tests (citation formatting/parsing, SQLite pack codecs/builder, web shell
 learning/drill helpers, Machiavelli alignment checks, PROIEL written words, the Old Church
-Slavonic, Gothic and Middle High German spelling keys, and the Middle High German tag conversion
-and glossary parser).
+Slavonic, Gothic and Middle High German spelling keys, the Middle High German tag conversion
+and glossary parser, and the Greek New Testament's tag conversion).
 
 The static site is published at <https://solforged.github.io/classics-reader/>. `deploy:pages` builds it
 under that path (`SITE_BASE=/classics-reader/`; set `SITE` and `SITE_BASE=/` for a custom domain),
