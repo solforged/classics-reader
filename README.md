@@ -25,6 +25,12 @@ is the first. The other readers keep their names until their languages gain more
 - **The Old Church Slavonic Reader**: the four Gospels of the Codex Marianus, in Old Church Slavonic.
 - **The Gothic Reader**: what survives of Wulfila's Bible, the Gospels and the Epistles of Paul, in Gothic.
 - **The Nibelungenlied Reader**: the Nibelungenlied, all 39 adventures, in Middle High German.
+- **The Bogdanov Reader**: Alexander Bogdanov’s *Empiriomonism* (Book I, Essay 1: *The Ideal of Cognition*, Introduction and Section I), in Russian.
+
+The library groups readers into thematic sections (`SECTIONS` in `src/sites/registry.ts`): **Classics** (all ancient,
+medieval and early modern readers), **Marx & the Radical Left** (starting with Bogdanov), **Russian Cosmism**, and
+**German Conservative Revolution**. Keeping sections as library-level metadata leaves reader URLs flat (`/<id>/`) and
+lets shared language packs serve multiple sections.
 
 For possible additions, see [What to read next](docs/reader-candidates.md): candidate works, first passages to try, and the texts and language support each would need.
 
@@ -541,6 +547,23 @@ the words that are not names, found by spelling, a short list of aliases or a lo
 ignores case, circumflexes and umlauts, and takes *ae* and *oe* for æ and œ. Credits are in
 `corpora/nibelungen/Sources.astro`.
 
+## The Bogdanov Reader
+
+Alexander Bogdanov’s *Empiriomonism: Essays in Philosophy* (*Эмпириомонизм. Статьи по философии*, 1904–1906), beginning
+with Book I, Essay 1 (*Идеал познания* — *The Ideal of Cognition*, Introduction and Section I: 32 paragraphs and
+Bogdanov’s 8 original footnotes), beside a new paragraph-aligned English translation drafted for this reader. Citations
+read `Emp. 1.1.12` (Book, Essay, Paragraph).
+
+The Russian text is V. N. Sadovsky’s Respublika edition (Moscow, 2003), read from the pinned RoyalLib FB2 archive
+(`corpora/bogdanov/lib/fb2.ts`). Lemmas and Universal Dependencies morphology are machine-tagged with UDPipe 2
+(`russian-syntagrus-ud-2.17-251125`, **CC BY-NC-SA 4.0**), vendored per section under `corpora/bogdanov/data/conllu/`
+and verified character for character against the FB2 paragraphs.
+
+Wiktionary’s Russian entries (`corpora/bogdanov/data/wiktionary.jsonl`, preserving stress marks on displayed headwords)
+and a short philosophical glossary (`corpora/bogdanov/lib/glossary.ts`) cover 99.6% of common words. Search ignores
+stress marks, case, and `ё`/`е` differences, and accepts Latin transliteration (`poznanie` finds *познание*, `zhizn`
+finds *жизнь*). Credits are in `corpora/bogdanov/Sources.astro`.
+
 ## Building
 
 ```sh
@@ -571,6 +594,7 @@ READER=muqaddimah bun run fetch  # OpenITI text, Lane's Lexicon; the CoNLL-U, En
 READER=slavonic bun run fetch    # PROIEL's Marianus and Greek New Testament, KJV, Dodson (about 50 MB); the Wiktionary extract is in the repo
 READER=gothic bun run fetch      # PROIEL's Gothic Bible and Greek New Testament, KJV, Dodson (about 50 MB); the Wiktionary extract is in the repo
 READER=nibelungen bun run fetch  # MHDBDB's TEI and lexicon, Needler, Wright (about 50 MB); the tags and the Wiktionary extract are in the repo
+READER=bogdanov bun run fetch    # RoyalLib FB2 of Empiriomonism (456 KB); CoNLL-U, English TSVs and the Wiktionary extract are in the repo
 # then READER=<id> bun run data and bun run build:<id> for each
 
 bun run build:site     # every reader's data and site, and the library → dist/site/
@@ -723,6 +747,10 @@ scripts/core/        what every build shares: outputs, data types, analysis tabl
 - `packs/gmh/`: Middle High German. Lookup folds case, length marks, umlauts, æ, œ and ȥ
   (`spelling.ts`); `morph.ts` labels the morphology with the shared labels of `src/lang/ud.ts`.
   The build helpers convert HiTS tags (`hits.ts`) and parse Wright's glossary (`wright.ts`).
+- `packs/rus/`: Modern Russian. Lookup preserves NFC so `й` stays distinct from `и`, strips stress
+  marks and folds `ё` to `е` (`spelling.ts`), and search accepts Cyrillic or Latin transliteration.
+  `morph.ts` labels UD_Russian-SynTagRus morphology via `src/lang/ud.ts` (mapping `Loc` to
+  prepositional and `Voice=Mid` to reflexive). `build/morph.ts` normalizes SynTagRus CoNLL-U features.
 - `scripts/core/proiel-bible.ts` builds a reader of New Testament books from a PROIEL treebank:
   rows by King James verse, Wiktionary entries (`scripts/core/wiktionary.ts`) and the Greek each
   lemma translates (`packs/grc/build/equivalents.ts`). `scripts/core/fetch.ts` downloads pinned
