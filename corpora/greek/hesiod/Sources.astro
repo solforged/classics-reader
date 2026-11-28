@@ -1,0 +1,29 @@
+---
+import { GLAUX_COMMIT, PERSEUS_COMMIT, POEMS } from "./sources";
+
+const perseus = `https://github.com/PerseusDL/canonical-greekLit/tree/${PERSEUS_COMMIT}/data/tlg0020`;
+const glaux = `https://github.com/alekkeersmaekers/glaux/blob/${GLAUX_COMMIT}`;
+---
+<dl>
+  <dt>Hesiod, <i>Works and Days</i> and <i>Theogony</i>: Hugh G. Evelyn-White (ed. and trans.), <i>Hesiod, the Homeric Hymns and Homerica</i> (Loeb Classical Library, 1914)</dt>
+  <dd>
+    The Greek, English, and translator’s notes are Evelyn-White’s. The Perseus Digital Library publishes the encodings
+    of <a href={`${perseus}/tlg002`}><i>Works and Days</i></a> and <a href={`${perseus}/tlg001`}><i>Theogony</i></a>
+    under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The facing rows follow the edition’s
+    cards, with lettered verses given their own links. Verse order and numbering follow the Greek, including the gap
+    at <i>Works and Days</i> 310. At 169a–d the Greek encoding ends and restarts deletion markup inside words; the reader
+    brackets each of the four verses as a whole. Evelyn-White sometimes translates verses marked as deleted.
+  </dd>
+  <dt>Perseus Ancient Greek Dependency Treebank, distributed in GLAUx 2.1</dt>
+  <dd>
+    Lemma and grammar are from the <a href="https://github.com/PerseusDL/treebank_data">Perseus treebank</a>
+    (<a href="https://creativecommons.org/licenses/by-sa/3.0/us/">CC BY-SA 3.0 US</a>), in GLAUx 2.1
+    (Alek Keersmaekers, KU Leuven; <a href="https://doi.org/10.5281/zenodo.17295426">release</a>,
+    <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).
+    See the <a href={`${glaux}/metadata.txt#L9-L10`}>annotator credits</a> and XML for
+    <a href={`${glaux}/xml/0020-${POEMS[0].tlg}.xml`}><i>Works and Days</i></a> and
+    <a href={`${glaux}/xml/0020-${POEMS[1].tlg}.xml`}><i>Theogony</i></a>. All lexical tokens come from the manual
+    annotation, with local repairs for differences from the printed text. GLAUx’s one automatically marked sentence
+    consists only of two deleted verses (<i>Theogony</i> 576–577) and supplies no clickable words.
+  </dd>
+</dl>

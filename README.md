@@ -18,9 +18,10 @@ section, so neither the Greek New Testament nor the Septuagint is a collection o
   *In Catilinam* and dialogues *De Senectute* and *De Amicitia*, and Boethius’s *Consolation of
   Philosophy*, all five books.
 - **The Old English Reader**: *Apollonius of Tyre* and the West-Saxon Gospel of Mark.
-- **Ancient Greek**: Homer's Iliad and Odyssey, book 1 of each, Pindar's 45 victory odes, the
-  whole of Herodotus's Histories, Thucydides' Peloponnesian War, Xenophon's Hellenica and Anabasis,
-  Plutarch's Parallel Lives, and the prologue and first eight books of Anna Komnene's Alexiad.
+- **Ancient Greek**: Homer's Iliad and Odyssey, book 1 of each, Hesiod's Works and Days and Theogony
+  in full, Pindar's 45 victory odes, the whole of Herodotus's Histories, Thucydides' Peloponnesian
+  War, Xenophon's Hellenica and Anabasis, Plutarch's Parallel Lives, and the prologue and first
+  eight books of Anna Komnene's Alexiad.
 - **The Tanakh Reader**: the whole Hebrew Bible, all 39 books, in Hebrew and Aramaic.
 - **The Greek New Testament Reader**: the whole New Testament, all 27 books, in Koine Greek.
 - **The Septuagint Reader**: the Greek Old Testament, all 59 books of Rahlfs's edition, in Koine Greek.
@@ -309,8 +310,9 @@ forms.
 
 ## Ancient Greek
 
-One reader at `/greek/`, with a collection page for each author (`/greek/homer/`, `/greek/pindar/`,
-`/greek/herodotus/`, `/greek/thucydides/`, `/greek/xenophon/`, `/greek/plutarch/`, `/greek/anna/`).
+One reader at `/greek/`, with a collection page for each author (`/greek/homer/`, `/greek/hesiod/`,
+`/greek/pindar/`, `/greek/herodotus/`, `/greek/thucydides/`, `/greek/xenophon/`, `/greek/plutarch/`,
+`/greek/anna/`).
 The collections keep their own editions, annotation, translations and exception tables under
 `corpora/greek/<collection>/`, and share one dictionary lookup, one set of inflection tables, one
 lexicon and one search. The combined site forwards the old `/homer/` and `/pindar/` addresses to
@@ -346,6 +348,18 @@ the lemmas it misspells, and the build stops on an entry it does not use. Each r
 Perseus card), with A. T. Murray's prose translation of the same page (1924 and 1919, public domain);
 Murray's five-line marks fall mid-sentence and are not used. Lines are numbered as in the Aeneid
 (`Il. 1.33`). *οὐδέ* and *μηδέ*, which the treebank divides, open two cards.
+
+### Hesiod
+
+The complete *Works and Days* and *Theogony* in Hugh G. Evelyn-White's Loeb Greek and facing English
+(1914, Perseus's CC BY-SA 4.0 encodings), with his notes. The lemma and grammar come from the manual
+Perseus treebank as distributed in GLAUx 2.1. `corpora/greek/hesiod/annotation.ts` records the few
+different readings and dictionary headwords.
+
+The facing rows follow Perseus's cards, with exact
+citations for lettered verses (e.g. `Op. 169a`, `Theog. 929e`). The Greek retains Evelyn-White's
+verse order, including transpositions and the gap at *Works and Days* 310, and brackets editorial
+deletions even where the English translates them.
 
 ### Pindar
 

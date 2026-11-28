@@ -5,6 +5,8 @@ import Anna from "./anna/Sources.astro";
 import { ANNOTATION as ANNA } from "./anna/annotation";
 import Herodotus from "./herodotus/Sources.astro";
 import { ANNOTATION as HERODOTUS } from "./herodotus/annotation";
+import Hesiod from "./hesiod/Sources.astro";
+import { NO_ENTRY as HESIOD_NO_ENTRY } from "./hesiod/annotation";
 import Homer from "./homer/Sources.astro";
 import { NO_ENTRY as HOMER_NO_ENTRY } from "./homer/annotation";
 import Pindar from "./pindar/Sources.astro";
@@ -18,12 +20,15 @@ import { ANNOTATION as XENOPHON } from "./xenophon/annotation";
 import { AUTENRIETH_URL, LEXICA_COMMIT, REFWK_COMMIT } from "./sources";
 
 const noEntry = Object.entries({
-  ...HOMER_NO_ENTRY, ...PINDAR_NO_ENTRY, ...HERODOTUS.NO_ENTRY, ...THUCYDIDES.NO_ENTRY, ...XENOPHON.NO_ENTRY,
-  ...PLUTARCH.NO_ENTRY, ...ANNA.NO_ENTRY,
+  ...HOMER_NO_ENTRY, ...HESIOD_NO_ENTRY, ...PINDAR_NO_ENTRY, ...HERODOTUS.NO_ENTRY, ...THUCYDIDES.NO_ENTRY,
+  ...XENOPHON.NO_ENTRY, ...PLUTARCH.NO_ENTRY, ...ANNA.NO_ENTRY,
 });
 ---
 <h2>Homer</h2>
 <Homer />
+
+<h2>Hesiod</h2>
+<Hesiod />
 
 <h2>Pindar</h2>
 <Pindar />
