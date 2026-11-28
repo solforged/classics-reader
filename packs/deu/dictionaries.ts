@@ -8,6 +8,6 @@ export const DICTIONARIES: readonly Dictionary[] = [{
 }, {
   id: "glossary",
   title: "Glossary",
-  fullTitle: "Corpus philosophical and historical glossary",
+  fullTitle: "Corpus glossary of the reader’s concepts and terms",
   style: "article",
 }];

@@ -82,7 +82,10 @@
     "preview:mikhailovsky": "READER=mikhailovsky astro preview",
     "dev:gcr": "READER=gcr astro dev",
     "build:gcr": "READER=gcr astro build",
-    "preview:gcr": "READER=gcr astro preview"
+    "preview:gcr": "READER=gcr astro preview",
+    "dev:altertum": "READER=altertum astro dev",
+    "build:altertum": "READER=altertum astro build",
+    "preview:altertum": "READER=altertum astro preview"
   },
   "devDependencies": {
     "@types/bun": "^1.4.4",

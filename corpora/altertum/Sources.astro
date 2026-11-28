@@ -1,0 +1,55 @@
+---
+// Sources and licences of the Classical Scholarship Reader (src/pages/sources.astro).
+import { SCAN, UDPIPE_MODEL, WIKTIONARY_SHA } from "./sources";
+---
+<h2>German text</h2>
+<dl>
+  <dt>Theodor Mommsen, <i>Römisches Staatsrecht</i>, Bd. 1 (3rd ed., Leipzig: S. Hirzel, 1887)</dt>
+  <dd>
+    The prefaces to the first (1871), second (1876), and third (1887) editions (pp. VII–XVI), transcribed from the
+    <a href={SCAN.url}>University of Michigan copy scanned by Google</a> (Internet Archive) by comparing two OCRs (the
+    Archive’s and Apple Vision’s) and deciding every disagreement against the page image. The 1887 spelling
+    (<i>Theil</i>, <i>giebt</i>, <i>Competenz</i>, <i>muss</i>) is kept; the few misprints corrected are listed in
+    <code>corpora/altertum/data/TEXT.md</code>. Rows are cut at the 1887 page breaks, so a row’s number cites
+    the page; Mommsen’s marginal summaries and the second edition’s page numbers in the margin are left out.
+  </dd>
+  <dt>Lemmas and grammar</dt>
+  <dd>
+    Lemmas, parts of speech, preposition-article contractions, and Universal Dependencies features are machine-tagged
+    with <a href="https://lindat.mff.cuni.cz/services/udpipe/">UDPipe 2</a> using the <code>{UDPIPE_MODEL}</code> model
+    (trained on UD_German-GSD; service output licensed
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>), with lemmas repaired where the
+    model misreads the 1887 spelling (<code>corpora/altertum/lib/lemmas.ts</code>). Latin in the German is tagged as
+    foreign words. The CoNLL-U files are kept under <code>corpora/altertum/data/conllu/</code> and checked character
+    for character against the German.
+  </dd>
+</dl>
+
+<h2>English</h2>
+<dl>
+  <dt>New translation (for this reader)</dt>
+  <dd>
+    An English translation drafted directly from the German for this reader, with Mommsen’s footnotes in German and
+    English. It renders his technical terms consistently (<code>corpora/altertum/data/terms.tsv</code>: <i>Amtsgewalt</i>
+    is always “magisterial power”, <i>Gemeinde</i> “community”) and keeps the Latin he uses as Latin. It is not a
+    published translation.
+  </dd>
+</dl>
+
+<h2>Dictionaries</h2>
+<dl>
+  <dt>Wiktionary (German entries via kaikki.org)</dt>
+  <dd>
+    German definitions from English Wiktionary, as extracted by <a href="https://kaikki.org/">kaikki.org</a>
+    (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> and GFDL). Lookup folds <i>ß</i> to
+    <i>ss</i>, so Mommsen’s <i>muss</i> and <i>dass</i> match modern headwords. The build reads a filtered extract kept
+    in <code>corpora/altertum/data/wiktionary.jsonl</code> (SHA-256 <code>{WIKTIONARY_SHA.slice(0, 12)}…</code>);
+    <code>bun corpora/altertum/fetch.ts --kaikki</code> rebuilds it from the current dump.
+  </dd>
+  <dt>Roman-law glossary</dt>
+  <dd>
+    A glossary (<code>corpora/altertum/lib/glossary.ts</code>) of Mommsen’s constitutional vocabulary in the sense the
+    <i>Staatsrecht</i> gives it (<i>Magistratur</i>, <i>Amtsgewalt</i>, <i>Collegialität</i>, <i>Intercession</i>),
+    the Latin terms he uses, and the scholars he names.
+  </dd>
+</dl>

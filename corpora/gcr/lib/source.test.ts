@@ -19,6 +19,14 @@ describe("GCR source TSV parser", () => {
     ]);
   });
 
+  test("marks C records as carrying on the paragraph before", () => {
+    const parsed = parseSourceTsv("P\t3.1\tErster Theil.\nC\t4.1\tFortsetzung.\t4-1", "test.tsv");
+    expect(parsed.paragraphs.map((p) => [p.rowId, p.continues, p.noteIds])).toEqual([
+      ["3.1", undefined, []],
+      ["4.1", true, ["4-1"]],
+    ]);
+  });
+
   test("rejects duplicate keys in translation TSV maps", () => {
     expect(() => parseTsvMap("1\tFirst\n1\tSecond\n", "en.tsv")).toThrow(/duplicate key "1"/);
   });

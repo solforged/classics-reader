@@ -1,0 +1,31 @@
+# How the German text was made
+
+Theodor Mommsen, *Römisches Staatsrecht*, Bd. 1, 3rd edition (Leipzig: S. Hirzel, 1887), from the University of
+Michigan copy that Google scanned: Internet Archive item
+[`handbuchderrmis06wissgoog`](https://archive.org/details/handbuchderrmis06wissgoog) (its metadata says 1871; the
+title page reads *Dritte Auflage*, 1887). The book is in the public domain.
+
+1. Page images: `https://archive.org/download/handbuchderrmis06wissgoog/page/n<leaf>.jpg` (3310 × 5120). Printed page
+   *p* of the text is leaf *p* + 33; the prefaces (pp. VII–XVI) are leaves 12–21.
+2. Two OCRs of each page: the Archive's own (`_hocr_searchtext.txt.gz`, cut into pages by `_hocr_pageindex.json.gz`)
+   and Apple Vision's (`tools/ocr.swift`, German). They fail differently: the Archive's misreads letters (*Beekersehen*,
+   *nnd*, *Yon*), Apple's drops whole lines and misreads umlauts (*Handbtichern*).
+3. A word-level diff of the two, hyphenation joined, and each disagreement decided against the page image. Paragraph
+   breaks, footnotes and their numbers were read off the image.
+4. The text keeps the 1887 spelling and punctuation, joining only words hyphenated at line ends. Hyphens that belong to
+   the text (*Stück- und Flickwerk*) are kept. Mommsen's single quotes are ‘ ’.
+
+## What is left out
+
+- The running heads and page numbers (a row's id gives the page), the marginal summaries (they repeat the table of
+  contents), and the page numbers of the second edition printed in the margin.
+- The footnote markers in the German: each footnote is attached to the row on its page, and the English marks its
+  place.
+
+## Misprints corrected
+
+| Page | Print | Text |
+| --- | --- | --- |
+| VIII | *eine weit grössere Ausdehung* | *Ausdehnung* |
+| X | *geschehen ist,. zu bezeichnen* | *ist, zu* |
+| XII | *das Wesen des Geschwornen darzustellen, Wenn daher* | *darzustellen. Wenn* |

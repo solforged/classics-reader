@@ -3,6 +3,8 @@
 // Source TSV format (one record per line, tab-separated):
 //   H\t<id>\t<de_heading>\t<en_heading>
 //   P\t<row_id>\t<de_text>[\t<comma_separated_note_ids>]
+//   C\t<row_id>\t<de_text>[\t<comma_separated_note_ids>]   (a paragraph carried on from the record before, e.g.
+//                                                         across a page break; see Row.continues)
 //
 // Each `P` record receives a 1-based sequential paragraph index `par` (1..N) that matches both the CoNLL-U `# par = N`
 // annotations and the 1-based keys in `data/en/<slug>.tsv`. Consecutive `P` records sharing the same `rowId` (e.g. a
@@ -25,6 +27,8 @@ export interface ParagraphRecord {
   rowId: string;
   text: string;
   noteIds: string[];
+  /** A `C` record: carries on the paragraph of the record before it. */
+  continues?: true;
 }
 
 export type SourceRecord = HeadingRecord | ParagraphRecord;
@@ -47,13 +51,13 @@ export function parseSourceTsv(text: string, label: string): ParsedSource {
         throw new Error(`${label}:${idx + 1}: malformed heading line`);
       }
       records.push({ kind: "head", id: cols[1], de: cols[2], en: cols[3] });
-    } else if (tag === "P") {
+    } else if (tag === "P" || tag === "C") {
       if ((cols.length !== 3 && cols.length !== 4) || !cols[1] || !cols[2]) {
         throw new Error(`${label}:${idx + 1}: malformed paragraph line`);
       }
       par++;
       const noteIds = cols[3] ? cols[3].split(",").map((s) => s.trim()).filter(Boolean) : [];
-      const rec: ParagraphRecord = { kind: "par", par, rowId: cols[1], text: cols[2], noteIds };
+      const rec: ParagraphRecord = { kind: "par", par, rowId: cols[1], text: cols[2], noteIds, ...(tag === "C" ? { continues: true as const } : {}) };
       records.push(rec);
       paragraphs.push(rec);
     } else {
