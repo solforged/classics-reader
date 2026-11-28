@@ -7,6 +7,7 @@ import { dictionaryHtmlFor } from "../../src/lib/entry-html";
 import { expandMorph, formatMorph, parseMorph } from "../../src/lib/morph";
 import type { PackedSiteMeta } from "../../src/lib/pack-codec";
 import { selectParadigm, type Paradigm } from "../../src/lib/paradigm";
+import type { WorkInfo } from "../../src/sites/types";
 import type { AnalysisSummary, DecodedRow, SavedCardRecord, VocabStateRecord } from "./protocol";
 import { VOCAB_FAMILIAR, VOCAB_KNOWN, VOCAB_LABELS, VOCAB_LEARNING, VOCAB_NEW, type VocabStatus } from "./study";
 
@@ -128,9 +129,10 @@ export function renderRowHtml(
   analyses: Readonly<Record<number, AnalysisSummary>>,
   vocabStatuses: Readonly<Record<number, VocabStatus>>,
   bookmarked: boolean,
-  listed: boolean,
+  work: Pick<WorkInfo, "levels" | "paragraphMarks">,
 ): string {
-  const rowCls = site.paragraphMarks && !row.continues ? "row para" : "row";
+  const listed = work.levels.some((l) => l.list);
+  const rowCls = work.paragraphMarks && !row.continues ? "row para" : "row";
   const tokCursor = { idx: 0 };
   const trSides = site.sides.filter((s) => s.role === "translation");
   const cols: string[] = [];

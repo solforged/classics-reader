@@ -47,7 +47,6 @@ export async function renderWorkView(
 
   const activeSideIds = meta.activeSideIds;
   const hasTranslation = activeSideIds.length > 1;
-  const listed = meta.work.levels.some((l) => l.list);
   const collection = meta.site.collections.find((c) => c.id === meta.work.collection);
   const siblings = meta.works.filter((w) => w.collection === meta.work.collection);
   const workIndex = meta.works.findIndex((w) => w.slug === slug);
@@ -156,7 +155,7 @@ export async function renderWorkView(
 
         <div class="text${hasTranslation ? "" : " single"}" id="text-container" style="--cols:${activeSideIds.length}"${meta.langDir ? ` dir="${meta.langDir}"` : ""}>
           ${initialChunk.rows.map((r) =>
-            renderRowHtml(r, meta.site, pack, activeSideIds, analysesCache, vocabStatuses, bookmarks.has(r.cite), listed),
+            renderRowHtml(r, meta.site, pack, activeSideIds, analysesCache, vocabStatuses, bookmarks.has(r.cite), meta.work),
           ).join("")}
         </div>
 
@@ -454,7 +453,7 @@ export async function renderWorkView(
         Object.assign(analysesCache, chunk.analyses);
         const frag = document.createElement("div");
         frag.innerHTML = chunk.rows.map((r) =>
-          renderRowHtml(r, meta.site, pack, activeSideIds, analysesCache, vocabStatuses, bookmarks.has(r.cite), listed),
+          renderRowHtml(r, meta.site, pack, activeSideIds, analysesCache, vocabStatuses, bookmarks.has(r.cite), meta.work),
         ).join("");
         applyDisplayScript(frag, readerId, pack);
         textEl.append(...frag.childNodes);
@@ -468,7 +467,7 @@ export async function renderWorkView(
         Object.assign(analysesCache, chunk.analyses);
         const frag = document.createElement("div");
         frag.innerHTML = chunk.rows.map((r) =>
-          renderRowHtml(r, meta.site, pack, activeSideIds, analysesCache, vocabStatuses, bookmarks.has(r.cite), listed),
+          renderRowHtml(r, meta.site, pack, activeSideIds, analysesCache, vocabStatuses, bookmarks.has(r.cite), meta.work),
         ).join("");
         applyDisplayScript(frag, readerId, pack);
         textEl.prepend(...frag.childNodes);
@@ -499,7 +498,7 @@ export async function renderWorkView(
       loadedStart = winStart;
       loadedEnd = winStart + chunk.rows.length;
       textEl.innerHTML = chunk.rows.map((r) =>
-        renderRowHtml(r, meta.site, pack, activeSideIds, analysesCache, vocabStatuses, bookmarks.has(r.cite), listed),
+        renderRowHtml(r, meta.site, pack, activeSideIds, analysesCache, vocabStatuses, bookmarks.has(r.cite), meta.work),
       ).join("");
       applyDisplayScript(textEl, readerId, pack);
       if (isManuscriptReader && winStart === 0) decorateOpeningDropCap(textEl);

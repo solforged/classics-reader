@@ -153,8 +153,11 @@ describe("web shell pure HTML renderers", () => {
     collections: [{ id: "all", title: "All" }],
     groups: ["All"],
     sourceNotes: {},
-    paragraphMarks: true,
   };
+  /** A work's rows as renderRowHtml needs them: listed in the outline or not, with paragraph marks or not. */
+  const PROSE = { levels: [{ name: "Chapter" }], paragraphMarks: true } as const;
+  const UNLISTED = { levels: [{ name: "Line" }] };
+  const LISTED = { levels: [{ name: "Chapter", list: true }] };
 
   test("renderRowHtml emits vocab status attributes, token indices, and bookmark button", () => {
     const row: DecodedRow = {
@@ -169,8 +172,9 @@ describe("web shell pure HTML renderers", () => {
       1: { id: 1, lemmaId: 10, lemma: "tutto", homograph: "", morph: "DET Gender=Masc|Number=Plur", src: "e", seg: null, count: 50 },
       2: { id: 2, lemmaId: 1, lemma: "il", homograph: "", morph: "DET Gender=Masc|Number=Plur", src: "e", seg: null, count: 900 },
     };
-    const html = renderRowHtml(row, site, itaPack, ["it", "en"], analyses, { 1: VOCAB_KNOWN, 10: VOCAB_LEARNING }, true, false);
+    const html = renderRowHtml(row, site, itaPack, ["it", "en"], analyses, { 1: VOCAB_KNOWN, 10: VOCAB_LEARNING }, true, PROSE);
     expect(html).toContain('class="row para"');
+    expect(renderRowHtml(row, site, itaPack, ["it"], analyses, {}, false, UNLISTED)).toContain('<section class="row" ');
     expect(html).toContain('data-t="0"');
     expect(html).toContain('data-s="1"');
     expect(html).toContain('data-s="3"');
@@ -352,13 +356,13 @@ describe("web shell pure HTML renderers", () => {
       ],
       translationSides: [[{ kind: "prose", lines: ["In the beginning"] }]],
     };
-    const html = renderRowHtml(genRow, hboSite, hboPack, ["hbo", "en"], {}, {}, false, true);
+    const html = renderRowHtml(genRow, hboSite, hboPack, ["hbo", "en"], {}, {}, false, LISTED);
     expect(html).toContain('<span class="chap">1</span>');
     expect(html).toContain('lang="hbo"');
     expect(html).toContain('dir="ltr"');
 
     // Untranslated work (like Háttatal) with activeSideIds = ["hbo"] omits translation column cleanly.
-    const single = renderRowHtml(genRow, hboSite, hboPack, ["hbo"], {}, {}, false, true);
+    const single = renderRowHtml(genRow, hboSite, hboPack, ["hbo"], {}, {}, false, LISTED);
     expect(single).not.toContain('class="col translation"');
   });
 
@@ -381,12 +385,12 @@ describe("web shell pure HTML renderers", () => {
       sourceUnits: [{ kind: "stanza", label: "1", lines: [[["Hljóðs", [1]]]] }],
       translationSides: [[{ kind: "stanza", label: "1", lines: ["Hearing I ask"] }]],
     };
-    const dupHtml = renderRowHtml(dupStanza, nonSite, nonPack, ["non", "en"], {}, {}, false, false);
+    const dupHtml = renderRowHtml(dupStanza, nonSite, nonPack, ["non", "en"], {}, {}, false, UNLISTED);
     expect(dupHtml).not.toContain('class="slabel"');
 
     // Trailing verse number matching row.cite (Genesis 1.2 -> label "2") is also suppressed.
     const verseDup: DecodedRow = { ...dupStanza, cite: "1.2", sourceUnits: [{ kind: "stanza", label: "2", lines: [["x"]] }], translationSides: [[]] };
-    expect(renderRowHtml(verseDup, nonSite, nonPack, ["non"], {}, {}, false, false)).not.toContain('class="slabel"');
+    expect(renderRowHtml(verseDup, nonSite, nonPack, ["non"], {}, {}, false, UNLISTED)).not.toContain('class="slabel"');
 
     // Distinct translation stanza number (Atlakviða 15 vs Bellows 16) and multi-stanza rows keep .slabel.
     const shifted: DecodedRow = {
@@ -400,7 +404,7 @@ describe("web shell pure HTML renderers", () => {
       ],
       translationSides: [[{ kind: "stanza", label: "16", lines: ["translated"] }]],
     };
-    const shiftedHtml = renderRowHtml(shifted, nonSite, nonPack, ["non", "en"], {}, {}, false, false);
+    const shiftedHtml = renderRowHtml(shifted, nonSite, nonPack, ["non", "en"], {}, {}, false, UNLISTED);
     expect(shiftedHtml).toContain('<span class="slabel">15</span>');
     expect(shiftedHtml).toContain('<span class="slabel">16</span>');
 
@@ -414,7 +418,7 @@ describe("web shell pure HTML renderers", () => {
       sourceUnits: [{ kind: "stanza", firstLine: 115, lines: [["a"], ["b"], ["c"]] }],
       translationSides: [[]],
     };
-    expect(renderRowHtml(tercet115, site, itaPack, ["it"], {}, {}, false, false)).not.toContain('class="lnum"');
+    expect(renderRowHtml(tercet115, site, itaPack, ["it"], {}, {}, false, UNLISTED)).not.toContain('class="lnum"');
 
     const tercet109: DecodedRow = {
       id: 4,
@@ -424,7 +428,7 @@ describe("web shell pure HTML renderers", () => {
       sourceUnits: [{ kind: "stanza", firstLine: 109, lines: [["a"], ["b"], ["c"]] }],
       translationSides: [[]],
     };
-    expect(renderRowHtml(tercet109, site, itaPack, ["it"], {}, {}, false, false)).toContain('<span class="lnum" aria-hidden="true">110</span>');
+    expect(renderRowHtml(tercet109, site, itaPack, ["it"], {}, {}, false, UNLISTED)).toContain('<span class="lnum" aria-hidden="true">110</span>');
   });
 });
 

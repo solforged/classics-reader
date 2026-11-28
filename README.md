@@ -287,9 +287,9 @@ The Histories in Godley's Loeb text (1920–1925) and the Peloponnesian War in J
 `Hdt. 1.47.3`. The English beside them is Godley's own (with his 528 notes) and Crawley's (1874),
 which Perseus divides into the Greek's sections.
 
-Verse quoted in a section, such as an oracle, is set as a stanza; a speech keeps its speaker. Each
-row records whether it opens a paragraph of the
-Greek (`Row.continues`), though the Greek reader does not yet mark paragraphs.
+Verse quoted in a section, such as an oracle, is set as a stanza; a speech keeps its speaker. A
+section that opens a paragraph of the Greek opens with ¶; the others carry on the paragraph before
+them (`Row.continues`).
 
 Both take lemma and morphology from GLAUx 2.1, which annotates the same Perseus texts: nearly half
 of Herodotus's sentences and a fifth of Thucydides' were checked by its annotators, the rest are
@@ -560,7 +560,7 @@ scripts/core/        what every build shares: outputs, data types, analysis tabl
   a line inside its row. A translation unit marked `stichic` is continuous verse too, without the
   alternate indent; a source unit marked `hemistichs` is Arabic verse (two hemistichs to a line,
   divided by ` ... ` in its pieces), drawn without the alternate indent and with that break as a gap.
-  A site with `paragraphMarks` has rows cut from longer paragraphs of its edition: a row with
+  A work with `paragraphMarks` has rows cut from longer paragraphs of its edition: a row with
   `continues` carries on the paragraph of the row before it, and the other prose rows open with ¶.
   Works belong to one of the site's `collections` by id; with more than one, each
   collection gets a page at `/<id>/`, and `src/lib/site.ts` fails the build if an id is also a
