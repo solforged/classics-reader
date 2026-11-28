@@ -1,6 +1,6 @@
 # Backend work worth taking on
 
-**My first three assignments: build a parser scorecard, measure one static reading session, and bound the offline search query.** They can proceed independently of adding books. They test three different promises: the word card is right, opening it is cheap, and adding more text doesn’t make a common search return megabytes to JavaScript.
+**Status:** The parser has a [136-word pilot awaiting human review](../eval/parser/review.md). [Static click traces](backend/static-clicks.md) guided a shard split. Offline search now returns a bounded page of text, and shared dictionary packs keep distinct articles under the same headword. The table records the original assignments; work-open latency and pack-update costs are still unmeasured.
 
 | Priority | Assignment | First deliverable / decision |
 |---|---|---|

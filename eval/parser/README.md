@@ -30,4 +30,4 @@ These are agreement counts from freshly generated works, not accuracy estimates.
 
 To add a line, copy its reader, work slug, row citation, side and zero-based unit/line indices. List displayed written words in order; set `prefix: true` only to stop partway through a long line. Within each word, `parts` lists grammatical words in order; `lemmas` within one part lists acceptable alternatives, not compound members. Specify only POS and features the reviewer can defend. Comparison uses Unicode NFC, not search folding.
 
-Next: have language readers review labels and conventions independently, then freeze a second sample before tuning. This pilot does not check translation alignment, dictionary senses, or packed SQLite rows.
+Use the [blind review worksheets and return instructions](review.md) for independent adjudication, then freeze a second sample before tuning. This pilot does not check translation alignment, dictionary senses, or packed SQLite rows.
