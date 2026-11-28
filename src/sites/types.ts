@@ -71,7 +71,7 @@ export interface CollectionInfo {
 export interface NotesInfo {
   /** Line under a note in the word panel, naming its author. */
   credit: string;
-  /** Summary of a work's introduction. */
+  /** Summary of a work's introduction; a reader without notes labels it "Introduction". */
   introLabel: string;
 }
 

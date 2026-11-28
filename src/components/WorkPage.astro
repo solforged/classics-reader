@@ -193,9 +193,9 @@ const ids = new Set(work.rows.map((r) => r.id));
         {site.sides.map((side) => <><dt>{side.label}</dt><dd>{def.sources[side.id]}</dd></>)}
       </dl>
       {
-        notes && work.intro && work.intro.length > 0 && (
+        work.intro && work.intro.length > 0 && (
           <details class="intro">
-            <summary>{notes.introLabel}</summary>
+            <summary>{notes?.introLabel ?? "Introduction"}</summary>
             {work.intro.map((p) => <p set:html={p} />)}
           </details>
         )

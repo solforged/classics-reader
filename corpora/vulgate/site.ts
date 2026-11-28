@@ -48,6 +48,4 @@ export const site: ReaderSite = {
     collection: "new-testament", group: book.group, levels: LEVELS, sources: SOURCES,
   })),
   sourceNotes: {},
-  // The books have introductions (where the Latin comes from, and which verses are the Clementine's) but no notes.
-  notes: { credit: "", introLabel: "About this book and its Latin" },
 };

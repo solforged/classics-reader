@@ -112,8 +112,8 @@ export async function renderWorkView(
   }).join("");
 
   const notes = collection?.notes ?? meta.site.notes;
-  const introHtml = notes && meta.work.intro?.length
-    ? `<details class="work-intro"><summary>${esc(notes.introLabel)}</summary>${meta.work.intro.map((p) => `<p>${p}</p>`).join("")}</details>`
+  const introHtml = meta.work.intro?.length
+    ? `<details class="work-intro"><summary>${esc(notes?.introLabel ?? "Introduction")}</summary>${meta.work.intro.map((p) => `<p>${p}</p>`).join("")}</details>`
     : "";
 
   const crumbs = meta.works.length > 1
