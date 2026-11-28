@@ -33,9 +33,10 @@ import { parseBrodeur, parseSnorra } from "./lib/snorra";
 import { sourceUnits, type TextUnit, type SourceUnit, type Row, type Work } from "../../scripts/core/types";
 import type { RawWork } from "./raw";
 import { site } from "./site";
+import { checkedSource } from "./sources";
 
 const SRC = join(ROOT, ".cache", "sources");
-const read = (rel: string) => Bun.file(join(SRC, rel)).text();
+const read = async (rel: string) => new TextDecoder().decode(checkedSource(rel, await Bun.file(join(SRC, rel)).bytes()));
 
 console.time("total");
 const index = new FormIndex();

@@ -1,4 +1,4 @@
-// Pinned sources for the Edda Reader. Each file is checked against its SHA-256 after download (or with --check).
+// Pinned sources for the Edda Reader. Both fetch and build check these SHA-256s.
 //
 // Poetic Edda (Old Norse): Eddukvæði electronic edition (EAE, 2024), CC BY-SA 4.0, plus Sophus Bugge's 1867
 // transcriptions (etext.old.no) for poems outside Codex Regius.
@@ -8,14 +8,12 @@
 // exports), and Wiktionary's Old Norse entries via kaikki.org (CC BY-SA 4.0). Live exports and rolling dumps are
 // pinned to the snapshot this build was verified against.
 
-const wsRender = (host: string, title: string) =>
-  `https://${host}/w/index.php?title=${encodeURIComponent(title)}&action=render`;
-const wsRaw = (host: string, title: string) =>
-  `https://${host}/w/index.php?title=${encodeURIComponent(title)}&action=raw`;
+const ws = (host: string, title: string, revision: number, action: "render" | "raw") =>
+  `https://${host}/w/index.php?title=${encodeURIComponent(title)}&oldid=${revision}&action=${action}`;
 
 const BRODEUR = "The Prose Edda (1916 translation by Arthur Gilchrist Brodeur)";
 
-/** Cache path under .cache/sources/ → [URL, SHA-256]. */
+/** Cache path under .cache/sources/ → [URL, SHA-256]. Brodeur hashes exclude HTML comments (see checkedSource). */
 export const SOURCES: Readonly<Record<string, readonly [url: string, sha256: string]>> = {
   // Poetic Edda, Old Norse: Eddukvæði electronic edition (EAE, 2024), CC BY-SA 4.0
   "eae/codex-regius.xml": [
@@ -62,41 +60,41 @@ export const SOURCES: Readonly<Record<string, readonly [url: string, sha256: str
   ],
   // Prose Edda, Old Norse: Icelandic Wikisource (Guðni Jónsson text via Heimskringla.no)
   "snorra/prologus.wiki": [
-    wsRaw("is.wikisource.org", "Snorra Edda/Prologus"),
+    ws("is.wikisource.org", "Snorra Edda/Prologus", 26127, "raw"),
     "ea9688a1c26bd517a5249a7c3f3d48eb1ac32209f5a9fae8b86fb2446562c808",
   ],
   "snorra/gylfaginning.wiki": [
-    wsRaw("is.wikisource.org", "Snorra Edda/Gylfaginning"),
+    ws("is.wikisource.org", "Snorra Edda/Gylfaginning", 26124, "raw"),
     "d100e8ebfa8f135b4237e20d5e60cda4d9590755460fffb365be0436488b1cf1",
   ],
   "snorra/skaldskaparmal.wiki": [
-    wsRaw("is.wikisource.org", "Snorra Edda/Skáldskaparmál"),
+    ws("is.wikisource.org", "Snorra Edda/Skáldskaparmál", 26129, "raw"),
     "cfe15e5b6371455504ee897fc510060ed64679472c8ebc1bdc3b6ddbf6497945",
   ],
   "snorra/hattatal.wiki": [
-    wsRaw("is.wikisource.org", "Snorra Edda/Háttatal"),
+    ws("is.wikisource.org", "Snorra Edda/Háttatal", 26125, "raw"),
     "fd78cab831533beb68238a2652f5a13321b5b1a0fe9da031de6eb8483c9bc5cb",
   ],
   // Prose Edda, English: Arthur Gilchrist Brodeur 1916 (English Wikisource)
   "brodeur/prologue.html": [
-    wsRender("en.wikisource.org", `${BRODEUR}/Prologue`),
-    "13faecdb9cccc24d5349f32dc05132850f2bdb85cf302a5c7de47b31659dc66a",
+    ws("en.wikisource.org", `${BRODEUR}/Prologue`, 13241035, "render"),
+    "e88673b1fe19ce7984101800ae3c7f60e6328399781a1508821e902570bc254b",
   ],
   "brodeur/gylfaginning.html": [
-    wsRender("en.wikisource.org", `${BRODEUR}/Gylfaginning`),
-    "308ecb35fa27dcae5b114c9aff5a986e9d5c536feecfb3a2c88e286b07ec8fd4",
+    ws("en.wikisource.org", `${BRODEUR}/Gylfaginning`, 13242260, "render"),
+    "382427f0be811118be438a64b37804cc5d45392d3d135ae183f990d36384ef93",
   ],
   "brodeur/skaldskaparmal.html": [
-    wsRender("en.wikisource.org", `${BRODEUR}/Skáldskaparmál`),
-    "4be218470738a04e8fa96b260604360edee3992402665f5554df42e15318b8e7",
+    ws("en.wikisource.org", `${BRODEUR}/Skáldskaparmál`, 13284439, "render"),
+    "175113df8ecb13337992343f19e896837343a846e9401f76a66b6eb343660163",
   ],
   // Dictionaries
   "lex/zoega.json": [
-    "https://raw.githubusercontent.com/stscoundrel/old-icelandic-zoega/master/json/zoega.json",
+    "https://raw.githubusercontent.com/stscoundrel/old-icelandic-zoega/73da269410f0ee6f3d98c2eb1cb253ad073b2880/json/zoega.json",
     "286cfcec43b8124d65b1c8992a6f1f92ebeb8b1d1a863d85816c00615aba60b3",
   ],
   "lex/cleasby-vigfusson.json": [
-    "https://raw.githubusercontent.com/stscoundrel/cleasby-vigfusson-dictionary/master/json/cleasby-vigfusson-no-markup.json",
+    "https://raw.githubusercontent.com/stscoundrel/cleasby-vigfusson-dictionary/fbe9217fb61f9b46f2f95f422d5320519e2d2024/json/cleasby-vigfusson-no-markup.json",
     "d0225cd6c11dd0ce559e90771c4cc49eddb44359e61eb251638a07f6e4788bd8",
   ],
   "lex/wiktionary-non.jsonl": [
@@ -104,3 +102,15 @@ export const SOURCES: Readonly<Record<string, readonly [url: string, sha256: str
     "3d661ea0667ef3954a2df3d0726196f41b9f9d1458b9d3fe4dbaafb29bb3246b",
   ],
 };
+
+/** MediaWiki emits fresh cache timestamps and timing reports in HTML comments even for the very same revision.
+ * Hash the comment-free Brodeur HTML and hand exactly those bytes to the build; all other inputs are byte-exact. */
+export function checkedSource(rel: string, bytes: Uint8Array): Uint8Array {
+  const body = rel.startsWith("brodeur/") ? new TextEncoder().encode(
+    new TextDecoder("utf-8", { fatal: true }).decode(bytes).replace(/<!--[\s\S]*?-->/g, ""),
+  ) : bytes;
+  const expected = SOURCES[rel]?.[1];
+  const actual = new Bun.CryptoHasher("sha256").update(body).digest("hex");
+  if (actual !== expected) throw new Error(`${rel}: SHA-256 ${actual}, expected ${expected ?? "(no pin)"}`);
+  return body;
+}

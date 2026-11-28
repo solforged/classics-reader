@@ -66,6 +66,11 @@ For possible additions, see [What to read next](docs/reader-candidates.md): cand
 | English | Bellows (1923) | Brodeur (1916). Brodeur did not translate Háttatal, so it is shown in Old Norse only |
 
 See `corpora/edda/Sources.astro` (served at `/sources/`) for full credits and licences.
+[The Edda source manifest](corpora/edda/sources.ts) pins revisions and checksums. Run
+`READER=edda bun run fetch --check` to check the cache without downloading. Fetch and build both
+reject drift. Brodeur’s checksums exclude HTML comments: Wikisource puts fresh timing reports in
+them even on old revisions. To update a source, compare the old and new text and generated works
+before committing a new revision and checksum.
 
 Codex Regius words use the edition's own annotation. Other texts get *candidate*
 analyses: spellings the edition annotates elsewhere (most frequent first), then
