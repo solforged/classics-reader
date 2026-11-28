@@ -4,7 +4,7 @@ import type { Piece, SourceUnit, TextUnit } from "../../scripts/core/types";
 import type { LanguagePack } from "../../src/lang/types";
 import type { DictHit } from "../../src/lib/dict";
 import { dictionaryHtmlFor } from "../../src/lib/entry-html";
-import { expandMorph, formatMorph, parseMorph } from "../../src/lib/morph";
+import { renderReadingsHtml as renderSharedReadingsHtml } from "../../src/lib/morph";
 import type { PackedSiteMeta } from "../../src/lib/pack-codec";
 import { selectParadigm, type Paradigm } from "../../src/lib/paradigm";
 import type { WorkInfo } from "../../src/sites/types";
@@ -171,48 +171,7 @@ export function renderRowHtml(
 // Word panel rendering (morphology, vocab status bar, review card capture, paradigms, dictionaries)
 
 export function renderReadingsHtml(readings: readonly AnalysisSummary[], pack: LanguagePack): string {
-  const seen = new Set<string>();
-  const unique = readings.flatMap((r) => expandMorph(r.morph)).map((morph) => {
-    const parsed = parseMorph(morph);
-    return {
-      morph: pack.describeMorph(morph),
-      upos: parsed.upos,
-      features: new Map(Object.entries(parsed.feats).map(([name, values]) => [name, values.join(",")])),
-    };
-  }).filter(({ morph }) => {
-    const key = `${morph.pos}:${morph.form}`;
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
-
-  const groups: (typeof unique)[] = [];
-  for (const reading of unique) {
-    const group = groups.find((g) => {
-      if (g[0]!.morph.pos !== reading.morph.pos) return false;
-      const features = [...g.map((item) => item.features), reading.features];
-      const keys = new Set(features.flatMap((f) => [...f.keys()]));
-      return [...keys].filter((key) => new Set(features.map((f) => f.get(key))).size > 1).length === 1;
-    });
-    if (group) group.push(reading);
-    else groups.push([reading]);
-  }
-
-  const severalClasses = new Set(unique.map((r) => r.morph.pos)).size > 1;
-  const forms = groups.map((group) => {
-    const keys = new Set(group.flatMap((r) => [...r.features.keys()]));
-    const feats = Object.fromEntries([...keys].map((key) => [
-      key, [...new Set(group.flatMap((r) => r.features.get(key)?.split(",") ?? []))],
-    ]));
-    const form = pack.describeMorph(formatMorph({ upos: group[0]!.upos, feats })).form;
-    return `${severalClasses ? `${group[0]!.morph.pos}: ` : ""}${form}`;
-  }).filter(Boolean);
-
-  const first = forms[0] ? `<p class="form">${esc(forms[0])}</p>` : "";
-  if (forms.length < 2) return first;
-  const others = groups.slice(1).reduce((count, g) => count + g.length, 0);
-  return `${first}<details class="other-readings"><summary>other readings (${others})</summary>`
-    + `${forms.slice(1).map((form) => `<p class="form">${esc(form)}</p>`).join("")}</details>`;
+  return renderSharedReadingsHtml(readings.map((r) => r.morph), (morph) => pack.describeMorph(morph));
 }
 
 export function renderVocabStatusBar(

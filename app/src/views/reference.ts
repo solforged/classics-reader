@@ -3,7 +3,7 @@ import { formatCite } from "../../../src/lib/cite";
 import { dictionaryHtmlFor } from "../../../src/lib/entry-html";
 import { renderTopbar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
-import { applyDisplayScript, loadLanguagePack } from "../packs";
+import { activeDisplayScript, applyDisplayScript, loadLanguagePack } from "../packs";
 import { esc, renderVocabStatusBar } from "../render";
 import { appState, packIdForReader, toast } from "../state";
 import { buildFtsQuery, highlightSnippet, VOCAB_KNOWN, VOCAB_LABELS, VOCAB_NEW, type VocabStatus } from "../study";
@@ -408,10 +408,11 @@ export async function renderSearch(root: HTMLElement, readerId: string, initialQ
       resultsEl.innerHTML = `<p class="muted">No passages match “${esc(q)}”.</p>`;
       return;
     }
+    const wholeWords = Boolean(activeDisplayScript(readerId, pack));
     resultsEl.innerHTML = `<ul class="passage-list">
       ${res.hits.map((h) => {
         const href = `#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(h.workSlug)}?cite=${encodeURIComponent(h.cite)}`;
-        const srcHtml = highlightSnippet(h.srcText, parsed.terms, pack);
+        const srcHtml = highlightSnippet(h.srcText, parsed.terms, pack, 240, wholeWords);
         const trHtml = h.trText ? highlightSnippet(h.trText, parsed.trTerms) : "";
         return `<li class="passage-item">
           <div class="passage-top">

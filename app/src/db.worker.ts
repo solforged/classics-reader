@@ -12,6 +12,7 @@ import { fold as foldLat } from "../../packs/lat/spelling";
 import { fold as foldLzh } from "../../packs/lzh/spelling";
 import { fold as foldNon } from "../../packs/non/spelling";
 import type { DictHit } from "../../src/lib/dict";
+import { buildWorkOutline } from "../../src/lib/outline";
 import {
   decodeIdList,
   decodePostings,
@@ -28,6 +29,7 @@ import {
 } from "../../src/lib/pack-codec";
 import type { Paradigm } from "../../src/lib/paradigm";
 import { MOVED } from "../../src/sites/registry";
+import { searchSql } from "./search-sql";
 import type {
   AnalysisSummary,
   BookmarkRecord,
@@ -625,55 +627,28 @@ function buildOutline(
   work: PackedWorkMeta,
   rows: readonly { ord: number; cite: string; src_text: string; layout_json: string | null }[],
 ): OutlineEntry[] {
-  const levels = work.levels;
-  const listedDepth = levels.findIndex((l) => l.list);
-  const listed = listedDepth >= 0;
-  const opening = (line: string) => line.split(/\s+/).slice(0, 3).join(" ").replace(/[\s,.;:!?"“”‘’—–،؛؟-]+$/u, "");
-  const openingOf = (line: string) =>
-    (/\s/u.test(line.trim()) ? opening(line) : [...line.replace(/[\p{P}\s]/gu, "")].slice(0, 12).join(""));
-  const citation = new RegExp(`^${levels.map(() => "\\d+[a-z]?").join("\\.")}$`);
-  const outline: OutlineEntry[] = [];
-
-  if (listed) {
-    const seen = new Set<string>();
-    for (const r of rows) {
-      const parts = r.cite.split(".");
-      const division = parts.slice(0, listedDepth + 1).join(".");
-      if (!citation.test(r.cite) || seen.has(division)) continue;
-      seen.add(division);
+  return buildWorkOutline(
+    work.levels,
+    rows.map((r) => {
       const unitTexts = r.src_text.split(UNIT_SEP);
       const layouts = r.layout_json ? (JSON.parse(r.layout_json) as [number, number, string?, number?][]) : [[0, 1]];
       const headIdx = layouts.findIndex((l) => l[0] === 2);
-      let text = headIdx >= 0 ? (unitTexts[headIdx] ?? "").replace(/\n+/g, " ").trim() : "";
-      if (!text && levels[listedDepth]?.opening) {
-        const bodyIdx = layouts.findIndex((l) => l[0] !== 2 && l[1] > 0);
-        if (bodyIdx >= 0) {
-          const firstLine = (unitTexts[bodyIdx] ?? "").split("\n")[0] ?? "";
-          text = openingOf(firstLine);
-        }
-      }
-      const leadingNum = /^(\d+[a-z]?)[.)]?\s+/u.exec(text);
-      if (leadingNum && leadingNum[1] === parts[listedDepth]) text = text.slice(leadingNum[0].length);
-      outline.push({ cite: r.cite, ord: r.ord, num: parts[listedDepth]!, text });
-    }
-  } else {
-    // Only outline verse paragraphs (e.g. Aeneid, Homer), not uniform short stanzas (e.g. Dante's 3-line tercets).
-    let maxLines = 0;
-    const candidates: OutlineEntry[] = [];
-    for (const r of rows) {
-      if (!r.layout_json) continue;
-      const layouts = JSON.parse(r.layout_json) as [number, number, string?, number?][];
-      const idx = layouts.findIndex((l) => l[3] != null);
-      if (idx < 0) continue;
-      const lineCount = layouts[idx]![1];
-      if (lineCount > maxLines) maxLines = lineCount;
-      const firstLine = layouts[idx]![3]!;
-      const lineText = (r.src_text.split(UNIT_SEP)[idx] ?? "").split("\n")[0] ?? "";
-      candidates.push({ cite: r.cite, ord: r.ord, num: String(firstLine), text: opening(lineText) });
-    }
-    if (maxLines > 4) outline.push(...candidates);
-  }
-  return outline;
+      const bodyIdx = layouts.findIndex((l) => l[0] !== 2 && l[1] > 0);
+      const verseIdx = layouts.findIndex((l) => l[3] != null);
+      return {
+        id: r.cite,
+        ord: r.ord,
+        headText: headIdx >= 0 ? (unitTexts[headIdx] ?? "").replace(/\n+/g, " ").trim() : undefined,
+        firstBodyLine: verseIdx >= 0
+          ? (unitTexts[verseIdx] ?? "").split("\n")[0] ?? ""
+          : bodyIdx >= 0
+            ? (unitTexts[bodyIdx] ?? "").split("\n")[0] ?? ""
+            : undefined,
+        firstLine: verseIdx >= 0 ? layouts[verseIdx]![3]! : undefined,
+        lineCount: verseIdx >= 0 ? layouts[verseIdx]![1] : undefined,
+      };
+    }),
+  ).map((e) => ({ cite: e.id, ord: e.ord, num: e.num, text: e.text }));
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -1358,61 +1333,22 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     };
   },
 
-  searchCorpus({ readerId, ftsQuery, rawTerms, trTerms, sideFilter, collection, limit }): SearchResponse {
-    const corpusDb = getPackDb(`corpus-${readerId}.db`);
-    const meta = readMetaMap(corpusDb);
-    const hasFts = meta.fts_included === "1";
-
+  searchCorpus(args): SearchResponse {
+    const corpusDb = getPackDb(`corpus-${args.readerId}.db`);
+    const hasFts = readMetaMap(corpusDb).fts_included === "1";
     const workMap = loadWorksMap(corpusDb);
-    const allowedWorkIds = collection === "all"
-      ? null
-      : new Set([...workMap.entries()].filter(([, w]) => w.meta.collection === collection).map(([id]) => id));
+    const workIds = args.collection === "all" ? null :
+      [...workMap].filter(([, w]) => w.meta.collection === args.collection).map(([id]) => id);
+    const sql = searchSql(args, hasFts, workIds);
+    if (!sql) return { total: 0, hits: [], usedFts: hasFts };
 
-    const plainTerms = trTerms?.length ? trTerms : rawTerms;
-    if (!ftsQuery && !rawTerms.length && !plainTerms.length) return { total: 0, hits: [], usedFts: hasFts };
-
-    let matched: { work_id: number; cite: string; src_text: string; tr_text: string | null }[];
-    let usedFts: boolean;
-    if (hasFts && ftsQuery) {
-      usedFts = true;
-      matched = queryRows(
-        corpusDb,
-        "SELECT r.work_id, r.cite, r.src_text, r.tr_text "
-        + "FROM rows_fts JOIN rows r ON r.id = rows_fts.rowid "
-        + "WHERE rows_fts MATCH ? ORDER BY r.id",
-        [ftsQuery],
-      );
-    } else {
-      usedFts = false;
-      const where: string[] = [];
-      const bind: unknown[] = [];
-      const count = sideFilter === "tr" ? plainTerms.length : Math.max(rawTerms.length, plainTerms.length);
-      for (let i = 0; i < count; i++) {
-        const srcPat = `%${(rawTerms[i] ?? plainTerms[i]!).replace(/[\\_%]/g, "\\$&")}%`;
-        const trPat = `%${(plainTerms[i] ?? rawTerms[i]!).replace(/[\\_%]/g, "\\$&")}%`;
-        if (sideFilter === "src") {
-          where.push("lower(src_text) LIKE ? ESCAPE '\\'");
-          bind.push(srcPat);
-        } else if (sideFilter === "tr") {
-          where.push("lower(coalesce(tr_text, '')) LIKE ? ESCAPE '\\'");
-          bind.push(trPat);
-        } else {
-          where.push("(lower(src_text) LIKE ? ESCAPE '\\' OR lower(coalesce(tr_text, '')) LIKE ? ESCAPE '\\')");
-          bind.push(srcPat, trPat);
-        }
-      }
-      matched = queryRows(
-        corpusDb,
-        `SELECT work_id, cite, src_text, tr_text FROM rows WHERE ${where.join(" AND ")} ORDER BY id`,
-        bind,
-      );
-    }
-
-    const filtered = allowedWorkIds ? matched.filter((r) => allowedWorkIds.has(r.work_id)) : matched;
+    const matched = queryRows<{ work_id: number; cite: string; src_text: string; tr_text: string | null }>(
+      corpusDb, sql.page, sql.pageBind,
+    );
     return {
-      total: filtered.length,
-      usedFts,
-      hits: filtered.slice(0, limit).map((r) => {
+      total: matched.length < sql.pageSize ? matched.length : Number(queryOne(corpusDb, sql.count, sql.bind)!.n),
+      usedFts: sql.usedFts,
+      hits: matched.map((r) => {
         const w = workMap.get(r.work_id)!;
         return {
           workSlug: w.slug,
