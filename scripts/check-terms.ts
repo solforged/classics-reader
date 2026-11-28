@@ -192,6 +192,7 @@ const SYNTHETIC_SAMPLES: Readonly<Record<string, readonly string[]>> = {
     "DET Case=Nom|Definite=Ind|Gender=Masc|Number=Sing|PronType=Art",
     "DET Case=Acc|Gender=Masc|Number=Sing|Poss=Yes|PronType=Prs",
     "PRON Case=Acc|Person=3|PronType=Prs|Reflex=Yes",
+    "PRON Case=Nom|Person=2|Polite=Form|PronType=Prs",
     "PRON Case=Nom|Gender=Fem|Number=Sing|PronType=Rel",
     "PRON Case=Nom|PronType=Ind",
     "VERB Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin",

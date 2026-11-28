@@ -53,18 +53,18 @@ export const site: ReaderSite = {
       title: "Moeller van den Bruck",
       subtitle: "Arthur Moeller van den Bruck (1876–1925)",
       intro: "Cultural historian and political essayist whose writings forged the vocabulary of the Weimar-era " +
-        "<i>Jungkonservative</i>. Included here are Chapters I (<i>Genesis</i>) and II (<i>Vineta</i>) of <i>Der " +
-        "preußische Stil</i> (1922) alongside the 1922 preface (<i>Lieber Gleichen</i>) and Chapter I " +
-        "(<i>Revolutionär</i>) of <i>Das dritte Reich</i> (3rd ed., 1931).",
+        "<i>Jungkonservative</i>. Included here are Chapters I (<i>Genesis</i>), II (<i>Vineta</i>), and III " +
+        "(<i>Brandenburg</i>) of <i>Der preußische Stil</i> (1922) alongside the 1922 preface (<i>Lieber Gleichen</i>) " +
+        "and Chapters I (<i>Revolutionär</i>) and II (<i>Sozialistisch</i>) of <i>Das dritte Reich</i> (3rd ed., 1931).",
     },
     {
       id: "juenger",
       title: "Ernst Jünger",
       subtitle: "Ernst Jünger (1895–1998)",
       intro: "Soldier, entomologist, and essayist of “magical realism” and technological modernity. Included here are " +
-        "the complete 1930 manifesto-essay <i>Sizilischer Brief an den Mann im Mond</i> and the opening eighteen " +
-        "pieces of <i>Das abenteuerliche Herz</i> (2nd ed., 1938: <i>Figuren und Capriccios</i>, from <i>Die " +
-        "Tigerlilie</i> through <i>Der stereoskopische Genuß</i>).",
+        "the complete 1930 manifesto-essay <i>Sizilischer Brief an den Mann im Mond</i> and the opening thirty-three " +
+        "pieces of <i>Das abenteuerliche Herz</i> (2nd ed., 1938: <i>Figuren und Capriccios</i>, Parts I–II, from " +
+        "<i>Die Tigerlilie</i> through <i>Liebe und Wiederkunft</i>).",
     },
     {
       id: "freyer",
@@ -72,8 +72,9 @@ export const site: ReaderSite = {
       subtitle: "Hans Freyer (1887–1969)",
       intro: "Philosopher and sociologist of the Leipzig school who sought to reclaim sociology from formal abstraction " +
         "as a historically saturated “science of reality” (<i>Wirklichkeitswissenschaft</i>). Included here are the " +
-        "Introduction (<i>Einleitung</i>) and Chapter I, §§ 1–2 (<i>Der phänomenologische Ausgangspunkt</i> and " +
-        "<i>Logoswissenschaften</i>) of <i>Soziologie als Wirklichkeitswissenschaft</i> (1930).",
+        "Introduction (<i>Einleitung</i>) and Chapter I, §§ 1–5 (<i>Der phänomenologische Ausgangspunkt</i>, " +
+        "<i>Logoswissenschaften</i>, <i>Soziologie als Methode</i>, Dilthey, and Simmel) of <i>Soziologie als " +
+        "Wirklichkeitswissenschaft</i> (1930).",
     },
     {
       id: "spengler",
@@ -81,8 +82,9 @@ export const site: ReaderSite = {
       subtitle: "Oswald Spengler (1880–1936)",
       intro: "Philosopher of world-historical morphology whose posthumous <i>Urfragen</i> (edited from his " +
         "<i>Nachlaß</i> by Anton Mirko Koktanek, 1965) gathers aphoristic drafts for his planned metaphysical treatise. " +
-        "Included here in full is Chapter I (<i>Flamme</i>, Fragments 1–111). Square brackets <code>[…]</code> mark " +
-        "Koktanek’s editorial completions of Spengler’s telegraphic notes.",
+        "Included here in full are Chapter I (<i>Flamme</i>, Fragments 1–111) and Chapter II (<i>Erwachen — Wachsein / " +
+        "Ich und Welt</i>, Fragments 1–68). Square brackets <code>[…]</code> mark Koktanek’s editorial completions of " +
+        "Spengler’s telegraphic notes.",
     },
   ],
   groups: [MOELLER_GROUP, JUENGER_GROUP, FREYER_GROUP, SPENGLER_GROUP],
@@ -119,6 +121,22 @@ export const site: ReaderSite = {
       },
     },
     {
+      slug: "preussischer-stil-3",
+      abbr: "PrSt 3",
+      title: "Der preußische Stil — III. Brandenburg",
+      english: "The Prussian Style — III. Brandenburg",
+      summary: "How Prussianism grew out of Brandenburg: the Guelph ethos and the Hansa, Askanians and early " +
+        "Hohenzollerns, Jerichow, Chorin, Lehnin, Neubrandenburg, Tangermünde, and the austere Brick Gothic of the " +
+        "Mark.",
+      collection: "moeller",
+      group: MOELLER_GROUP,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: {
+        de: `Arthur Moeller van den Bruck, Der preußische Stil (2nd ed., Munich: R. Piper, 1922), pp. 32–47. ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
       slug: "drittes-reich-vorwort",
       abbr: "DR Vorw.",
       title: "Das dritte Reich — Vorwort",
@@ -146,6 +164,22 @@ export const site: ReaderSite = {
       levels: [{ name: "Section", list: true }, { name: "Paragraph" }],
       sources: {
         de: `Arthur Moeller van den Bruck, Das dritte Reich (3rd ed., Hamburg: Hanseatische Verlagsanstalt, 1931), pp. 1–28. ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
+      slug: "drittes-reich-2",
+      abbr: "DR 2",
+      title: "Das dritte Reich — II. Sozialistisch",
+      english: "The Third Reich — II. Socialist",
+      summary: "“Every people has its own socialism.” Across seven sections Moeller dismantles Marx’s historical " +
+        "materialism and Weimar Social Democracy, frames Germany’s post-Versailles crisis as a demographic question " +
+        "between nations rather than classes, and calls for a German socialism.",
+      collection: "moeller",
+      group: MOELLER_GROUP,
+      levels: [{ name: "Section", list: true }, { name: "Paragraph" }],
+      sources: {
+        de: `Arthur Moeller van den Bruck, Das dritte Reich (3rd ed., Hamburg: Hanseatische Verlagsanstalt, 1931), pp. 29–78. ${MORPH_NOTE}`,
         en: ENGLISH_EDITION,
       },
     },
@@ -182,6 +216,22 @@ export const site: ReaderSite = {
       },
     },
     {
+      slug: "abenteuerliches-herz-2",
+      abbr: "AbH 2",
+      title: "Das abenteuerliche Herz (2. Fassung) — Figuren und Capriccios (II)",
+      english: "The Adventurous Heart (2nd ed.) — Figures and Capriccios (II)",
+      summary: "Pieces 19–33 (1938): Nigromontanus and the Loop, shops and peep-shows, the sinister dream of the " +
+        "Chief Ranger (seed of On the Marble Cliffs), blind children in the Dahlem greenhouses, marine zoology in " +
+        "Naples, the song of the machines, cruel books, and Love and Return.",
+      collection: "juenger",
+      group: JUENGER_GROUP,
+      levels: [{ name: "Piece", list: true }, { name: "Paragraph" }],
+      sources: {
+        de: `Ernst Jünger, Werke, Bd. 7: Essays III — Das abenteuerliche Herz, Zweite Fassung (Stuttgart: Ernst Klett, 1961), pp. 200–235 (first published 1938). ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
       slug: "wirklichkeitswissenschaft-einl",
       abbr: "SaW Einl.",
       title: "Soziologie als Wirklichkeitswissenschaft — Einleitung",
@@ -214,6 +264,22 @@ export const site: ReaderSite = {
       },
     },
     {
+      slug: "wirklichkeitswissenschaft-1b",
+      abbr: "SaW 1b",
+      title: "Soziologie als Wirklichkeitswissenschaft — I. Kapitel (§§ 3–5)",
+      english: "Sociology as a Science of Reality — Chapter I (§§ 3–5)",
+      summary: "Sociology as auxiliary method (§ 3, engaging Weber, Marx, and Spengler), Dilthey’s “sciences of the " +
+        "external organization of humanity” (§ 4), and Georg Simmel’s formal sociology (§ 5)—showing how separating " +
+        "timeless “forms” of sociation from historical content strips social reality of its temporal arrow.",
+      collection: "freyer",
+      group: FREYER_GROUP,
+      levels: [{ name: "Section", list: true }, { name: "Paragraph" }],
+      sources: {
+        de: `Hans Freyer, Soziologie als Wirklichkeitswissenschaft. Logische Grundlegung des Systems der Soziologie (Leipzig/Berlin: B. G. Teubner, 1930), pp. 30–57. ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
       slug: "urfragen-flamme",
       abbr: "Urf. 1",
       title: "Urfragen — I. Flamme",
@@ -229,10 +295,26 @@ export const site: ReaderSite = {
         en: ENGLISH_EDITION,
       },
     },
+    {
+      slug: "urfragen-erwachen",
+      abbr: "Urf. 2",
+      title: "Urfragen — II. Erwachen — Wachsein / Ich und Welt",
+      english: "Primordial Questions — II. Awakening — Waking-Being / I and World",
+      summary: "Complete Chapter II (Fragments 1–68) across eleven thematic sequences: Awakening, Levels of " +
+        "Waking-Being, Sense and World, Dream, Primordial Facts, Levels of Consciousness, Duality of the World, and " +
+        "the World as Image, Identity, Reality, and Representation (with Koktanek’s six editorial notes).",
+      collection: "spengler",
+      group: SPENGLER_GROUP,
+      levels: [{ name: "Fragment", list: true, opening: true }],
+      sources: {
+        de: `Oswald Spengler, Urfragen. Fragmente aus dem Nachlaß, ed. Anton Mirko Koktanek (Munich: C. H. Beck, 1965), pp. 35–60 (Fragments 1–68; brackets […] denote editorial completions). ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
   ],
   sourceNotes: {},
   notes: {
-    credit: "Author’s original footnote (rendered in English for this reader’s translation).",
+    credit: "Original author’s or editor’s footnote (rendered in English for this reader’s translation).",
     introLabel: "About this text",
   },
 };

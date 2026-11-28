@@ -942,6 +942,13 @@ export const GRAMMAR_TERMS: readonly GrammarTerm[] = [
     aliases: ["written as a word", "written in digits"],
     definition: "A shortened written form (such as a Roman praenomen) or notation distinguishing spelled-out numerals from digits.",
   },
+  {
+    id: "formal",
+    term: "formal / informal",
+    category: "Degree, state & text notes",
+    aliases: ["formal", "informal"],
+    definition: "Politeness register of a pronoun or verb (for example, German formal Sie vs. familiar du).",
+  },
 ];
 
 const esc = (s: string) =>
