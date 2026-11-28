@@ -12,7 +12,7 @@ import type { GreekParadigm } from "../../packs/grc/paradigm";
 import { Concordance, Outputs, statsLine } from "../../scripts/core/outputs";
 import { sourceUnits, type Work } from "../../scripts/core/types";
 import { COLLECTIONS } from "./collections";
-import { cached, labelled, WIKTIONARY } from "./common";
+import { cached, labelled, readWiktionary } from "./common";
 import { site } from "./site";
 import { LSJ_PARTS, lsjFile } from "./sources";
 
@@ -61,7 +61,7 @@ for (const work of works) {
 }
 
 const tables = new Map<string, GreekParadigm[]>();
-for (const paradigm of paradigms.build(parseExtract(await Bun.file(WIKTIONARY).text()))) {
+for (const paradigm of paradigms.build(parseExtract(await readWiktionary()))) {
   const key = greek.fold(paradigm.lemma);
   tables.set(key, [...tables.get(key) ?? [], paradigm]);
 }

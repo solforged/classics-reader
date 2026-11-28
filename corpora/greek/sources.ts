@@ -46,11 +46,11 @@ export const lsjFile = (n: number): string => `lsj/${n}.xml`;
 export const LSJ_PARTS = LSJ_FILES.length;
 
 // Wiktionary's Ancient Greek entries (CC BY-SA 4.0), as extracted by kaikki.org, give the inflection tables. kaikki
-// republishes the 400 MB dump weekly, so the build reads an extract kept in the repository (data/wiktionary.jsonl,
-// pinned here); `bun corpora/greek/fetch.ts --kaikki` streams the current dump and rewrites it for the lemmas of every
-// collection.
+// republishes the 400 MB dump weekly, so the build reads an extract kept in the repository, gzipped
+// (data/wiktionary.jsonl.gz, its text pinned here); `bun corpora/greek/fetch.ts --kaikki` streams the current dump and
+// rewrites it for the lemmas of every collection.
 export const KAIKKI_URL = "https://kaikki.org/dictionary/Ancient%20Greek/kaikki.org-dictionary-AncientGreek.jsonl";
-/** SHA-256 of data/wiktionary.jsonl. */
+/** SHA-256 of the text of data/wiktionary.jsonl.gz. */
 export const WIKTIONARY_SHA = "0b81d0eef9693fb3d5088f689d75e7ac1ef0fa1237004498162241bc6aba4e3a";
 
 /** Cache path → [URL, SHA-256]. */

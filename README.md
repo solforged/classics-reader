@@ -240,8 +240,8 @@ Wiktionary gives, the dual where it has one, and its participles, declined from 
 
 A form the text uses that a table lacks is shown in italics beside it (*Ὀδυσῆος* by *Ὀδυσσῆος*),
 with accents, the movable nu and elision ignored (*ἐστιν* is *ἐστί*, *δʼ* is *δέ*). The build reads
-one extract of kaikki.org's Ancient Greek dump for every collection, kept in
-`corpora/greek/data/wiktionary.jsonl` and pinned in `corpora/greek/sources.ts`;
+one extract of kaikki.org's Ancient Greek dump for every collection, kept gzipped in
+`corpora/greek/data/wiktionary.jsonl.gz` and its text pinned in `corpora/greek/sources.ts`;
 `bun corpora/greek/fetch.ts --kaikki` streams the current 400 MB dump and rewrites it.
 
 ### Homer
