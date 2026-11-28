@@ -15,7 +15,7 @@ import { join } from "node:path";
 import type { LanguagePack } from "../src/lang/types";
 import type { DictHit } from "../src/lib/dict";
 import type { Paradigm } from "../src/lib/paradigm";
-import { READERS, type ReaderId } from "../src/sites/registry";
+import { READERS, SECTIONS, type ReaderId } from "../src/sites/registry";
 import type { ReaderSite } from "../src/sites/types";
 import { ROOT } from "./core/outputs";
 import {
@@ -143,6 +143,7 @@ for (const id of targets) {
       return {
         id,
         pack: packId,
+        section: READERS[id].section,
         name: site.name,
         shortName: site.shortName,
         language: pack.name,
@@ -194,9 +195,14 @@ for (const [packId, bundle] of langBundles) {
 
 const catalogReaders = await Promise.all(corpusJobs);
 const catalogLanguages: Record<string, CatalogLanguage> = Object.fromEntries(await Promise.all(langJobs));
+const activeSectionIds = new Set(catalogReaders.map((r) => r.section));
+const catalogSections = SECTIONS
+  .filter((s) => activeSectionIds.has(s.id))
+  .map(({ id, title, subtitle }) => ({ id, title, subtitle }));
 
 const catalogPath = await writePackCatalog(outDir, {
   schemaVersion: PACK_SCHEMA_VERSION,
+  sections: catalogSections,
   languages: catalogLanguages,
   readers: catalogReaders,
 });

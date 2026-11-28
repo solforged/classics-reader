@@ -55,6 +55,14 @@ export interface LibraryWork extends CiteWork {
   title: string;
 }
 
+/** A thematic library section in the citation index. */
+export interface LibrarySection {
+  id: string;
+  title: string;
+  subtitle?: string;
+  byLanguage?: true;
+}
+
 /** A reader in the citation index. */
 export interface LibraryReader {
   id: string;
@@ -63,10 +71,13 @@ export interface LibraryReader {
   /** English name of the reader's language, e.g. "Old Norse". */
   language: string;
   eyebrow: string;
+  /** Thematic section id (src/sites/registry.ts). */
+  section?: string;
 }
 
 /** The combined site's citation index (scripts/library.ts), published as citations.json at the library root. */
 export interface CitationIndex {
+  sections?: LibrarySection[];
   readers: LibraryReader[];
   works: LibraryWork[];
 }

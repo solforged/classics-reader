@@ -6,20 +6,27 @@ import { cp, mkdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import type { LanguagePack } from "../src/lang/types";
 import { citeKey, type CitationIndex } from "../src/lib/cite";
-import { READERS, type ReaderId } from "../src/sites/registry";
+import { READERS, SECTIONS, type ReaderId } from "../src/sites/registry";
 import type { ReaderSite } from "../src/sites/types";
 import { assertGrammarTermsCoverage } from "./check-terms";
 import { ROOT } from "./core/outputs";
 
-const index: CitationIndex = { readers: [], works: [] };
+const index: CitationIndex = { sections: [], readers: [], works: [] };
 for (const id of Object.keys(READERS) as ReaderId[]) {
   // The registry names the readers, so their modules are chosen at run time.
   const { site } = (await import(join(ROOT, "corpora", id, "site.ts"))) as { site: ReaderSite };
   const { pack } = (await import(join(ROOT, "packs", READERS[id].pack, "index.ts"))) as { pack: LanguagePack };
   if (site.id !== id) throw new Error(`corpora/${id}/site.ts names itself "${site.id}"`);
-  index.readers.push({ id, name: site.name, shortName: site.shortName, language: pack.name, eyebrow: site.eyebrow });
+  index.readers.push({
+    id, name: site.name, shortName: site.shortName, language: pack.name, eyebrow: site.eyebrow,
+    section: READERS[id].section,
+  });
   for (const w of site.works) index.works.push({ reader: id, slug: w.slug, abbr: w.abbr, title: w.title, levels: w.levels });
 }
+const activeSections = new Set(index.readers.map((r) => r.section));
+index.sections = SECTIONS
+  .filter((s) => activeSections.has(s.id))
+  .map((s) => ({ id: s.id, title: s.title, subtitle: s.subtitle, ...("byLanguage" in s ? { byLanguage: true as const } : {}) }));
 
 // Two readers with the same abbreviation would make a citation's work depend on where it is typed. Abbreviations
 // that only begin alike ("Od" and "Od. 1") are told apart by resolveCite.

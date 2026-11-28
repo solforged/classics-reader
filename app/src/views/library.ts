@@ -62,37 +62,55 @@ export async function renderLibrary(root: HTMLElement): Promise<() => void> {
       </ul>`
     : `<p class="muted" style="margin:0;font-size:0.9rem;line-height:1.45">Select any text from the catalogue to open it immediately for offline reading.</p>`;
 
-  // Flat 1-edition-per-cell grid: uniform 4-line cadence across every edition.
+  // Section-grouped editorial catalogue (falls back to flat grid when only one section is populated).
+  const catalogSections = (catalog?.sections && catalog.sections.length
+    ? catalog.sections
+    : [{ id: "classics", title: "Classics" }]
+  ).map((s) => ({
+    ...s,
+    readers: readers.filter((r) => (r.section ?? "classics") === s.id),
+  })).filter((s) => s.readers.length > 0);
+  const multiSection = catalogSections.length > 1;
+
+  const renderReaderItems = (list: readonly CatalogReader[]): string => list.map((r) => {
+    const installed = isReaderInstalled(r.id);
+    const rightMeta = installed
+      ? `<span class="cat-state">Offline</span>`
+      : `<span>${formatBytes(wireSizeBytes(r))}</span>`;
+    const eyebrow = r.eyebrow || r.works.slice(0, 2).map((w) => compactWorkTitle(w.title, w.english)).join(", ");
+    const facts = `${r.tokens.toLocaleString("en")} words · ${r.lemmas.toLocaleString("en")} lemmas${r.works.length > 1 ? ` · ${r.works.length} works` : ""}`;
+    const inner = `<span class="cat-head">
+        <span class="cat-lang">${esc(r.language)}</span>
+        <span class="cat-right">${rightMeta}</span>
+      </span>
+      <span class="cat-title">${esc(r.name)}</span>
+      <span class="cat-eyebrow" title="${esc(eyebrow)}"><bdi>${esc(eyebrow)}</bdi></span>
+      <span class="cat-facts">${esc(facts)}</span>`;
+
+    return installed
+      ? `<li class="cat-item">
+          <a class="cat-row" href="${readerEntryHash(r)}">${inner}</a>
+        </li>`
+      : `<li class="cat-item" data-cat-item="${esc(r.id)}">
+          <button class="cat-row" type="button" data-open-install="${esc(r.id)}">${inner}</button>
+          <div class="cat-dl-slot" data-dl-slot="${esc(r.id)}" hidden>
+            <div class="cat-dl-bar"><span class="cat-dl-fill" style="width:0%"></span></div>
+            <div class="cat-dl-label">Preparing…</div>
+          </div>
+        </li>`;
+  }).join("");
+
   let catalogueBody = "";
   if (readers.length) {
-    const items = readers.map((r) => {
-      const installed = isReaderInstalled(r.id);
-      const rightMeta = installed
-        ? `<span class="cat-state">Offline</span>`
-        : `<span>${formatBytes(wireSizeBytes(r))}</span>`;
-      const eyebrow = r.eyebrow || r.works.slice(0, 2).map((w) => compactWorkTitle(w.title, w.english)).join(", ");
-      const facts = `${r.tokens.toLocaleString("en")} words · ${r.lemmas.toLocaleString("en")} lemmas${r.works.length > 1 ? ` · ${r.works.length} works` : ""}`;
-      const inner = `<span class="cat-head">
-          <span class="cat-lang">${esc(r.language)}</span>
-          <span class="cat-right">${rightMeta}</span>
-        </span>
-        <span class="cat-title">${esc(r.name)}</span>
-        <span class="cat-eyebrow" title="${esc(eyebrow)}"><bdi>${esc(eyebrow)}</bdi></span>
-        <span class="cat-facts">${esc(facts)}</span>`;
-
-      return installed
-        ? `<li class="cat-item">
-            <a class="cat-row" href="${readerEntryHash(r)}">${inner}</a>
-          </li>`
-        : `<li class="cat-item" data-cat-item="${esc(r.id)}">
-            <button class="cat-row" type="button" data-open-install="${esc(r.id)}">${inner}</button>
-            <div class="cat-dl-slot" data-dl-slot="${esc(r.id)}" hidden>
-              <div class="cat-dl-bar"><span class="cat-dl-fill" style="width:0%"></span></div>
-              <div class="cat-dl-label">Preparing…</div>
-            </div>
-          </li>`;
-    }).join("");
-    catalogueBody = `<ul class="cat-grid">${items}</ul>`;
+    catalogueBody = multiSection
+      ? catalogSections.map((s) => `<section class="cat-section" data-section="${esc(s.id)}">
+          <header class="cat-section-head">
+            <h2>${esc(s.title)}</h2>
+            ${s.subtitle ? `<p class="cat-section-sub">${esc(s.subtitle)}</p>` : ""}
+          </header>
+          <ul class="cat-grid">${renderReaderItems(s.readers)}</ul>
+        </section>`).join("")
+      : `<ul class="cat-grid">${renderReaderItems(readers)}</ul>`;
   } else {
     const installedCorpora = info.installed.filter((p) => p.kind === "corpus");
     catalogueBody = installedCorpora.length
@@ -110,6 +128,13 @@ export async function renderLibrary(root: HTMLElement): Promise<() => void> {
         </ul>`
       : `<p class="muted">Catalogue unavailable while offline and no texts are cached yet.</p>`;
   }
+
+  const sectionTabsHtml = multiSection
+    ? `<nav class="cat-section-tabs" aria-label="Filter by section">
+        <button class="cat-tab" type="button" data-section-filter="all" aria-pressed="true">All <span>${readers.length}</span></button>
+        ${catalogSections.map((s) => `<button class="cat-tab" type="button" data-section-filter="${esc(s.id)}" aria-pressed="false">${esc(s.title)} <span>${s.readers.length}</span></button>`).join("")}
+      </nav>`
+    : "";
 
   root.innerHTML = `${renderTopbar({
     crumbs: [{ label: "Classics Reader" }],
@@ -153,12 +178,26 @@ export async function renderLibrary(root: HTMLElement): Promise<() => void> {
         <h1>Texts</h1>
         <span class="ui-sans muted">${readers.length ? `${readers.length} edition${readers.length === 1 ? "" : "s"}` : ""}</span>
       </header>
+      ${sectionTabsHtml}
       ${catalogueBody}
     </main>
   </div>`;
 
   const unwireBar = wireTopbar({});
   document.getElementById("cat-storage")?.addEventListener("click", () => openStorageModal());
+
+  // Section filter tabs
+  root.querySelectorAll<HTMLButtonElement>("[data-section-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.sectionFilter!;
+      root.querySelectorAll<HTMLButtonElement>("[data-section-filter]").forEach((b) =>
+        b.setAttribute("aria-pressed", String(b === btn)),
+      );
+      root.querySelectorAll<HTMLElement>(".cat-section").forEach((sec) => {
+        sec.hidden = target !== "all" && sec.dataset.section !== target;
+      });
+    });
+  });
 
   // Inline citation jump across all catalog readers (flattened so longest abbreviation wins across readers).
   document.getElementById("lib-goto")?.addEventListener("submit", (e) => {

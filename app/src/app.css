@@ -596,6 +596,43 @@ mark { background: var(--hit); color: inherit; padding: 0 1px; }
 }
 .toc-col-head h2 { font-size: 1.35rem; }
 
+.cat-section-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: -0.7rem 0 1.6rem;
+}
+.cat-tab {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  padding: 0.3rem 0.72rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft, var(--muted));
+  cursor: pointer;
+}
+.cat-tab:hover { border-color: var(--accent); color: var(--accent); }
+.cat-tab[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+.cat-tab span { opacity: 0.7; margin-left: 0.25rem; }
+.cat-section + .cat-section { margin-top: 2.2rem; }
+.cat-section[hidden] { display: none; }
+.cat-section-head { margin-bottom: 1rem; }
+.cat-section-head h2 {
+  margin: 0;
+  font-weight: 400;
+  font-size: 1.25rem;
+}
+.cat-section-sub {
+  margin: 0.18rem 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
 .cat-grid {
   list-style: none;
   margin: 0;

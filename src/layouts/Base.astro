@@ -9,7 +9,7 @@ import { library, LIBRARY_NAME } from "../lib/library";
 export interface Crumb {
   href?: string;
   label: string;
-  siblings?: { href: string; label: string; current?: boolean }[];
+  siblings?: { href: string; label: string; current?: boolean; group?: string }[];
 }
 
 interface Props {
@@ -41,12 +41,25 @@ const hideUnconverted = `html[data-script]:not([data-script=""]) [lang="${lang.c
 const direction = lang.dir
   ? `[lang="${lang.code}"] { direction: ${lang.dir}; unicode-bidi: isolate; } h1[lang="${lang.code}"] { text-align: left; }`
   : "";
-// On the combined site the library comes first and the reader's own crumb lists the other readers.
+// On the combined site the library comes first and the reader's own crumb lists the other readers (grouped by section
+// when more than one section is present).
+const readerSiblings = (() => {
+  if (!library) return undefined;
+  const sections = library.index.sections ?? [];
+  if (sections.length <= 1) {
+    return library.index.readers.map((r) => ({ href: `${library.root}${r.id}/`, label: r.shortName, current: r.id === site.id }));
+  }
+  return sections.flatMap((section) =>
+    library.index.readers
+      .filter((r) => (r.section ?? "classics") === section.id)
+      .map((r) => ({ href: `${library.root}${r.id}/`, label: r.shortName, current: r.id === site.id, group: section.title })),
+  );
+})();
 const trail: Crumb[] = library
   ? [{
     href: base,
     label: site.shortName,
-    siblings: library.index.readers.map((r) => ({ href: `${library.root}${r.id}/`, label: r.shortName, current: r.id === site.id })),
+    siblings: readerSiblings,
   }, ...crumbs]
   : crumbs;
 ---
@@ -101,8 +114,13 @@ const trail: Crumb[] = library
                         style={`anchor-name: --crumb-${i}`} aria-label={`Other choices for ${c.label}`}>▾</button>
                       <nav class="crumb-menu" id={`crumb-menu-${i}`} popover style={`position-anchor: --crumb-${i}`}
                         aria-label={`Other choices for ${c.label}`}>
-                        {c.siblings.map((s) => (
-                          <a href={s.href} aria-current={s.current ? "page" : undefined}>{s.label}</a>
+                        {c.siblings.map((s, j) => (
+                          <>
+                            {s.group && s.group !== c.siblings![j - 1]?.group && (
+                              <span class="crumb-group">{s.group}</span>
+                            )}
+                            <a href={s.href} aria-current={s.current ? "page" : undefined}>{s.label}</a>
+                          </>
                         ))}
                       </nav>
                     </>
