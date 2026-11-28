@@ -68,9 +68,24 @@ export async function renderLexicon(root: HTMLElement, readerId: string, initial
   const summaryEl = document.getElementById("lex-summary")!;
   const markPageBtn = document.getElementById("lex-mark-page") as HTMLButtonElement;
   let pageNewIds: number[] = [];
+  let lexSeq = 0;
+  let unmounted = false;
 
   const load = async () => {
-    const page = await db.call("getLexicon", { readerId, packId, query, sort, statusFilter, offset, limit: pageSize });
+    const seq = ++lexSeq;
+    const trimmed = query.trim();
+    const page = await db.call("getLexicon", {
+      readerId,
+      packId,
+      query,
+      queryKey: trimmed ? pack.searchKey(trimmed) : "",
+      queryFold: trimmed ? pack.fold(trimmed) : "",
+      sort,
+      statusFilter,
+      offset,
+      limit: pageSize,
+    });
+    if (unmounted || seq !== lexSeq) return;
     summaryEl.textContent = `${page.filtered.toLocaleString("en")} of ${page.total.toLocaleString("en")} lemmas · ${page.totalOccurrences.toLocaleString("en")} occurrences`;
     pageNewIds = page.rows.filter((r) => r.status === VOCAB_NEW).map((r) => r.id);
     markPageBtn.hidden = pageNewIds.length === 0;
@@ -189,6 +204,7 @@ export async function renderLexicon(root: HTMLElement, readerId: string, initial
   await load();
   const unwire = wireTopbar({ readerId, pack, onScriptChange: () => applyDisplayScript(bodyEl, readerId, pack) });
   return () => {
+    unmounted = true;
     unwire();
     if (debounce !== null) clearTimeout(debounce);
   };
@@ -362,8 +378,11 @@ export async function renderSearch(root: HTMLElement, readerId: string, initialQ
   const inputEl = document.getElementById("sr-q") as HTMLInputElement;
   const countEl = document.getElementById("sr-count")!;
   const resultsEl = document.getElementById("sr-results")!;
+  let searchSeq = 0;
+  let unmounted = false;
 
   const runSearch = async () => {
+    const seq = ++searchSeq;
     const q = rawQuery.trim();
     if (!q) {
       countEl.textContent = "";
@@ -376,10 +395,12 @@ export async function renderSearch(root: HTMLElement, readerId: string, initialQ
       readerId,
       ftsQuery: parsed.ftsQuery,
       rawTerms: parsed.terms,
+      trTerms: parsed.trTerms,
       sideFilter,
       collection,
       limit: 100,
     });
+    if (unmounted || seq !== searchSeq) return;
     const ms = Math.max(0.1, performance.now() - t0).toFixed(1);
     countEl.textContent = `${res.total.toLocaleString("en")} passage${res.total === 1 ? "" : "s"} (${ms} ms)`;
 
@@ -391,7 +412,7 @@ export async function renderSearch(root: HTMLElement, readerId: string, initialQ
       ${res.hits.map((h) => {
         const href = `#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(h.workSlug)}?cite=${encodeURIComponent(h.cite)}`;
         const srcHtml = highlightSnippet(h.srcText, parsed.terms, pack);
-        const trHtml = h.trText ? highlightSnippet(h.trText, parsed.terms) : "";
+        const trHtml = h.trText ? highlightSnippet(h.trText, parsed.trTerms) : "";
         return `<li class="passage-item">
           <div class="passage-top">
             <a class="passage-cite" href="${href}">${esc(h.workTitle)} · ${esc(h.cite)}</a>
@@ -424,6 +445,7 @@ export async function renderSearch(root: HTMLElement, readerId: string, initialQ
 
   const unwire = wireTopbar({ readerId, pack, onScriptChange: () => applyDisplayScript(resultsEl, readerId, pack) });
   return () => {
+    unmounted = true;
     unwire();
     if (debounce !== null) clearTimeout(debounce);
   };

@@ -160,19 +160,20 @@ export async function renderLibrary(root: HTMLElement): Promise<() => void> {
   const unwireBar = wireTopbar({});
   document.getElementById("cat-storage")?.addEventListener("click", () => openStorageModal());
 
-  // Inline citation jump across all catalog readers
+  // Inline citation jump across all catalog readers (flattened so longest abbreviation wins across readers).
   document.getElementById("lib-goto")?.addEventListener("submit", (e) => {
     e.preventDefault();
     const input = document.getElementById("lib-goto-input") as HTMLInputElement | null;
     const q = input?.value.trim() ?? "";
     if (!q || !catalog) return;
-    for (const reader of catalog.readers) {
-      const res = resolveCite(q, reader.works.map((w) => ({ slug: w.slug, abbr: w.abbr, levels: w.levels })));
-      if (res) {
-        const qs = res.cite ? `?cite=${encodeURIComponent(res.cite)}` : "";
-        go(`#/${encodeURIComponent(reader.id)}/read/${encodeURIComponent(res.work.slug)}${qs}`);
-        return;
-      }
+    const allWorks = catalog.readers.flatMap((reader) =>
+      reader.works.map((w) => ({ readerId: reader.id, slug: w.slug, abbr: w.abbr, levels: w.levels })),
+    );
+    const res = resolveCite(q, allWorks);
+    if (res) {
+      const qs = res.cite ? `?cite=${encodeURIComponent(res.cite)}` : "";
+      go(`#/${encodeURIComponent(res.work.readerId)}/read/${encodeURIComponent(res.work.slug)}${qs}`);
+      return;
     }
     toast(`Citation “${q}” not recognized`);
   });
@@ -260,13 +261,13 @@ export async function renderAutoInstall(root: HTMLElement, readerId: string, tar
 /** Table of contents for a reader, matching the Library 2-zone editorial desk. */
 export async function renderReaderContents(root: HTMLElement, readerId: string): Promise<() => void> {
   const packId = packIdForReader(readerId);
-  const [home, coverage] = await Promise.all([
-    db.call("getReaderHome", { readerId, packId }),
-    db.call("getWorkCoverage", { readerId }),
-  ]);
-  const pack = await loadLanguagePack(packId || home.langCode);
-  const covBySlug = new Map(coverage.map((c) => [c.workSlug, c]));
+  const home = await db.call("getReaderHome", { readerId, packId });
   const hasVocabProgress = home.vocab.known + home.vocab.familiar + home.vocab.learning > 0;
+  const [pack, coverage] = await Promise.all([
+    loadLanguagePack(packId || home.langCode),
+    hasVocabProgress ? db.call("getWorkCoverage", { readerId, includePassages: false }) : Promise.resolve([]),
+  ]);
+  const covBySlug = new Map(coverage.map((c) => [c.workSlug, c]));
 
   document.title = `${home.site.name} · Classics Reader`;
   const paletteWorks = home.works.map((w) => ({

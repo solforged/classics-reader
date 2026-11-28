@@ -1,5 +1,6 @@
 // Three-zone critical-edition Reading Desk:
 //   Left: collapsible Outline rail   Center: facing text (Parallel / Veil / Source)   Right: Scholia apparatus margin
+import { formatCite } from "../../../src/lib/cite";
 import { renderTopbar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
 import {
@@ -234,12 +235,16 @@ export async function renderWorkView(
     }
   };
 
+  let lookupSeq = 0;
+  let unmounted = false;
+
   const openScholia = () => {
     scholiaOpen = true;
     deskEl.classList.add("has-scholia");
   };
 
   const closeScholia = () => {
+    lookupSeq++;
     scholiaOpen = false;
     deskEl.classList.remove("has-scholia");
     textEl.querySelector(".w.is-active")?.classList.remove("is-active");
@@ -318,6 +323,7 @@ export async function renderWorkView(
   };
 
   const inspectWord = async (entry: WordEntry, pushHistory: boolean, recordLookup: boolean) => {
+    const seq = ++lookupSeq;
     if (pushHistory && currentWord && (currentWord.word !== entry.word || currentWord.cite !== entry.cite || currentWord.tokIdx !== entry.tokIdx)) {
       wordHistory.push(currentWord);
     }
@@ -342,6 +348,7 @@ export async function renderWorkView(
       analysisIds: entry.analysisIds,
       recordLookup,
     });
+    if (unmounted || seq !== lookupSeq || !scholiaOpen) return;
 
     // Reflect quiet New → Learning auto-promotion immediately in local vocabStatuses.
     const changedIds: number[] = [];
@@ -509,11 +516,17 @@ export async function renderWorkView(
     const rowEl = textEl.querySelector<HTMLElement>(`.row[data-cite="${CSS.escape(found.cite)}"]`);
     if (rowEl) {
       textEl.querySelector(".row.is-focus")?.classList.remove("is-focus");
-      rowEl.classList.add("is-focus");
-      rowEl.scrollIntoView({ behavior: instant ? "auto" : "smooth", block: "center" });
+      textEl.querySelector(".l.is-focus")?.classList.remove("is-focus");
+      const lineEl = found.line !== undefined
+        ? rowEl.querySelector<HTMLElement>(`.l[data-n="${CSS.escape(String(found.line))}"]`)
+        : null;
+      (lineEl ?? rowEl).classList.add("is-focus");
+      (lineEl ?? rowEl).scrollIntoView({ behavior: instant ? "auto" : "smooth", block: "center" });
       if (highlightWord) {
         const key = pack.searchKey(highlightWord);
-        const wordEl = [...rowEl.querySelectorAll<HTMLElement>(".w")].find((w) => pack.searchKey(readOriginalText(w)) === key);
+        const searchIn = lineEl ?? rowEl;
+        const wordEl = [...searchIn.querySelectorAll<HTMLElement>(".w")].find((w) => pack.searchKey(readOriginalText(w)) === key)
+          ?? (lineEl ? [...rowEl.querySelectorAll<HTMLElement>(".w")].find((w) => pack.searchKey(readOriginalText(w)) === key) : undefined);
         if (wordEl) {
           wordEl.classList.add("is-active");
           const aIds = (wordEl.dataset.a ?? "").split(" ").filter(Boolean).map(Number);
@@ -704,8 +717,10 @@ export async function renderWorkView(
 
     const noteBtn = target.closest<HTMLButtonElement>(".note-btn");
     if (noteBtn) {
+      const seq = ++lookupSeq;
       const key = noteBtn.dataset.note!;
       const html = await db.call("getNote", { readerId, workSlug: slug, key });
+      if (unmounted || seq !== lookupSeq) return;
       scholiaTitle.textContent = "Translator’s note";
       scholiaTitle.removeAttribute("lang");
       scholiaBack.hidden = true;
@@ -744,7 +759,7 @@ export async function renderWorkView(
       const cite = citeLink.dataset.citeCopy!;
       const url = `${location.origin}${location.pathname}#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(slug)}?cite=${encodeURIComponent(cite)}`;
       navigator.clipboard?.writeText(url).catch(() => {});
-      toast(`Copied link to ${meta.work.abbr} ${cite}`);
+      toast(`Copied link to ${formatCite(meta.work, cite)}`);
       return;
     }
 
@@ -886,6 +901,8 @@ export async function renderWorkView(
   }
 
   return () => {
+    unmounted = true;
+    lookupSeq++;
     unwireTopbar();
     nextObs.disconnect();
     window.removeEventListener("scroll", onScroll);

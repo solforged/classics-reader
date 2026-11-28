@@ -1,5 +1,6 @@
 // Shared application state, preferences, catalog/pack management, and navigation helpers.
 import type { CatalogReader, PackCatalog } from "../../src/lib/pack-codec";
+import { READERS, type ReaderId } from "../../src/sites/registry";
 import { db } from "./db.client";
 import type { BootInfo, InstallProgress, InstalledPackRecord } from "./protocol";
 
@@ -42,7 +43,8 @@ export function findCatalogReader(readerId: string): CatalogReader | undefined {
 export function packIdForReader(readerId: string): string {
   const fromCatalog = findCatalogReader(readerId)?.pack;
   if (fromCatalog) return fromCatalog;
-  return appState.bootInfo.installed.find((p) => p.kind === "lang")?.packId ?? "";
+  if (Object.hasOwn(READERS, readerId)) return READERS[readerId as ReaderId].pack;
+  return "";
 }
 
 export async function fetchCatalog(): Promise<PackCatalog | null> {

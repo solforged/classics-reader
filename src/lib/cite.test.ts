@@ -1,5 +1,7 @@
 import { describe, expect, test } from "bun:test";
-import { formatCite, resolveCite as resolveWork, type CiteWork } from "./cite";
+import { READERS, type ReaderId } from "../sites/registry";
+import type { ReaderSite } from "../sites/types";
+import { citeKey, formatCite, resolveCite as resolveWork, type CiteWork } from "./cite";
 
 const stanza = [{ name: "Stanza" }];
 const works: CiteWork[] = [
@@ -92,5 +94,26 @@ describe("an abbreviation that names several divisions", () => {
     expect(resolveCite("Muq. 1.2", muq)).toEqual({ slug: "discussion-2", cite: "" });
     expect(resolveCite("Muq. 1.1.14.2", muq)).toBeUndefined();
     expect(resolveCite("Muq. 1.3.1", muq)).toBeUndefined();
+  });
+});
+
+describe("cross-reader catalog citations", () => {
+  test("resolves overlapping abbreviations across all registered readers by longest match", async () => {
+    const allWorks: (CiteWork & { reader: ReaderId })[] = [];
+    const seen = new Map<string, string>();
+    for (const id of Object.keys(READERS) as ReaderId[]) {
+      const { site } = (await import(`../../corpora/${id}/site.ts`)) as { site: ReaderSite };
+      for (const w of site.works) {
+        const key = citeKey(w.abbr);
+        const other = seen.get(key);
+        expect(other === undefined || other === id).toBe(true);
+        seen.set(key, id);
+        allWorks.push({ reader: id, slug: w.slug, abbr: w.abbr, levels: w.levels });
+      }
+    }
+    expect(resolveWork("Od 1", allWorks)).toMatchObject({ work: { reader: "greek", slug: "odyssey-1" }, cite: "" });
+    expect(resolveWork("Od 1.33", allWorks)).toMatchObject({ work: { reader: "greek", slug: "odyssey-1" }, cite: "1.33" });
+    expect(resolveWork("Od 5", allWorks)).toMatchObject({ work: { reader: "edda", slug: "oddrunargratr" }, cite: "5" });
+    expect(resolveWork("Aen. 1.157", allWorks)).toMatchObject({ work: { reader: "aeneid", slug: "aeneid-1" }, cite: "1.157" });
   });
 });

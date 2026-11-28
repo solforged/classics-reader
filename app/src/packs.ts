@@ -37,7 +37,12 @@ export function loadLanguagePack(packIdOrCode: string): Promise<LanguagePack> {
   }
   let p = loaded.get(id);
   if (!p) {
-    p = PACK_LOADERS[id]!().then((m) => m.pack);
+    p = PACK_LOADERS[id]!()
+      .then((m) => m.pack)
+      .catch((err) => {
+        loaded.delete(id);
+        throw err;
+      });
     loaded.set(id, p);
   }
   return p;
