@@ -1,8 +1,11 @@
 // A printed Greek text before analysis, as the GLAUx collections' builds read it: its characters, each printed,
 // supplied or deleted by the editor; the repairs of the collection's annotation.ts (TEXT_FIXES); and its words.
 
-/** A run of text: as printed, supplied by the editor (<add>), or deleted by him (<del>). */
-export type SpanKind = "text" | "supplied" | "deleted";
+/**
+ * A run of text: as printed, supplied by the editor (<add>), deleted by him (<del>), or a label he prints that is not
+ * the author's text (a speaker's name in a quoted dialogue).
+ */
+export type SpanKind = "text" | "supplied" | "deleted" | "label";
 export interface Span {
   text: string;
   kind: SpanKind;
@@ -57,8 +60,8 @@ export type Part = string | number;
 const WORD = /[\p{L}\p{M}]+/gu;
 
 /**
- * Cuts a text into plain text and words, adding its words to `words`. Each run of words the editor deleted is printed
- * in brackets. Throws on a character `allowed` does not match outside the words.
+ * Cuts a text into plain text and words, adding its words to `words`; labels stay plain text. Each run of words the
+ * editor deleted is printed in brackets. Throws on a character `allowed` does not match outside the words.
  */
 export function cut({ chars, kinds }: Text, at: string, words: Word[], allowed: RegExp): Part[] {
   // The characters with a bracket around each deleted run, the closing one before any spaces the run ends with.
@@ -82,6 +85,10 @@ export function cut({ chars, kinds }: Text, at: string, words: Word[], allowed: 
     const own = out.slice(match.index, match.index + match[0].length).map(({ kind }) => kind);
     plain += text.slice(last, match.index);
     last = match.index + match[0].length;
+    if (own.every((k) => k === "label")) {
+      plain += match[0];
+      continue;
+    }
     const deleted = own.every((k) => k === "deleted");
     if (!deleted && own.some((k) => k === "deleted")) throw new Error(`${at}: ${match[0]} is partly deleted`);
     if (plain) parts.push(plain);

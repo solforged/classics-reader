@@ -1,7 +1,8 @@
-// Parses Perseus canonical-greekLit EpiDoc TEI for a prose history divided into books, chapters and sections: the
-// Greek (perseus-grc2: Godley's Herodotus, Jones's Thucydides) and an English translation of the same
-// divisions (Godley's Herodotus, Crawley's Thucydides). A section holds paragraphs (<p>), or a speech (<sp> with its
-// <speaker>, <said>), and verse quoted in it (oracles, inscriptions: <quote> of <l> lines) becomes a block of its own.
+// Parses Perseus canonical-greekLit EpiDoc TEI for prose divided into chapters and sections, in books or not: the Greek
+// (perseus-grc2: Godley's Herodotus, Jones's Thucydides, Perrin's Plutarch) and an English translation of the same
+// divisions (Godley's Herodotus, Crawley's Thucydides, Perrin's Plutarch). A section holds paragraphs (<p>), or a
+// speech (<sp> with its <speaker>, <said>), and verse quoted in it (oracles, inscriptions: <quote> of <l> lines) becomes
+// a block of its own.
 import { DOMParser, type Element, type Node } from "@xmldom/xmldom";
 import type { Span, SpanKind } from "./text";
 
@@ -30,14 +31,18 @@ const subtype = (el: Element): string => (el.getAttribute("subtype") ?? "").toLo
 const divs = (el: Element, kind: string): Element[] =>
   children(el).filter(isElement).filter((c) => c.localName === "div" && subtype(c) === kind);
 
-/** The book divisions of the file, by number. */
-function books(xml: string): Map<number, Element> {
+/**
+ * The division of the file that holds a work: the book whose n is `book` ("1", "Agis"), or with no book the whole
+ * edition or translation.
+ */
+function workDiv(xml: string, book: string | undefined, what: string): Element {
   const doc = new DOMParser().parseFromString(xml, "text/xml");
-  const out = new Map<number, Element>();
-  for (const div of Array.from(doc.getElementsByTagName("div") as unknown as ArrayLike<Element>)) {
-    if (subtype(div) === "book") out.set(Number(div.getAttribute("n")), div);
-  }
-  return out;
+  const all = Array.from(doc.getElementsByTagName("div") as unknown as ArrayLike<Element>);
+  const div = book === undefined
+    ? all.find((d) => /^(edition|translation)$/u.test(d.getAttribute("type") ?? ""))
+    : all.find((d) => subtype(d) === "book" && d.getAttribute("n") === book);
+  if (!div) throw new Error(`${what}: no ${book === undefined ? "edition" : `book ${book}`}`);
+  return div;
 }
 
 /** Collects a section's text into blocks: verse lines (<l>) break the prose around them into blocks of their own. */
@@ -70,36 +75,43 @@ class Blocks<T> {
   }
 }
 
-/** Every section of a book, in order, read by `read`, which fills a section's blocks from one of its elements. */
-function sections<T>(book: Element, what: string,
+/**
+ * Every section of a work (a book, or an edition without books), in order, read by `read`, which fills a section's
+ * blocks from one of its elements.
+ */
+function sections<T>(work: Element, what: string,
   read: (el: Element, out: Section<T>, where: string) => void): Section<T>[] {
   const out: Section<T>[] = [];
-  for (const chapter of divs(book, "chapter")) {
+  for (const chapter of divs(work, "chapter")) {
     const c = (chapter.getAttribute("n") ?? "").toLowerCase();
     if (!/^\d+[a-z]?$/u.test(c)) throw new Error(`${what}: chapter "${c}"`);
     for (const child of children(chapter).filter(isElement)) {
       if (child.localName === "milestone") continue; // Crawley's paragraph marks between chapters
-      if (child.localName !== "div" || subtype(child) !== "section") throw new Error(`${what} ${c}: unexpected ${child.localName}`);
+      // A division inside a chapter is a section, whatever its subtype: Perseus calls four of a comparison's chapters.
+      if (child.localName !== "div" || !["section", "chapter"].includes(subtype(child))) {
+        throw new Error(`${what} ${c}: unexpected ${child.localName}`);
+      }
       const section: Section<T> = { chapter: c, section: child.getAttribute("n") ?? "", paragraph: false, blocks: [], notes: [] };
       read(child, section, `${what} ${c}.${section.section}`);
       out.push(section);
     }
   }
+  if (!out.length) throw new Error(`${what}: no sections`);
   return out;
 }
 
 /**
- * The Greek of book `n`, section by section, in spans. Editorial notes (<note>, footnote numbers) and references
- * (<bibl>) are left out; a lacuna (<gap>) is an ellipsis; a <choice> reads its correction. A section opens a paragraph
- * when its first <p> is indented.
+ * The Greek of a work (`book`, or the whole edition), section by section, in spans. Editorial notes (<note>, footnote
+ * numbers) and references (<bibl>) are left out; a lacuna (<gap>) is an ellipsis; a <choice> reads its correction. A
+ * section opens a paragraph when its first <p> is indented.
  */
-export function parseGreek(xml: string, n: number, what: string): Section<Span[]>[] {
-  const book = books(xml).get(n);
-  if (!book) throw new Error(`${what}: no book ${n}`);
-  return sections<Span[]>(book, `${what} ${n}`, (div, section, where) => {
+export function parseGreek(xml: string, book: string | undefined, what: string): Section<Span[]>[] {
+  return sections<Span[]>(workDiv(xml, book, what), what, (div, section, where) => {
     const blocks = new Blocks<Span>();
     let first = true;
     let supplied = false; // inside the editor's angle brackets
+    let quoted = 0; // inside a quotation
+    let label: string | undefined; // a speaker in a quoted dialogue, printed before his next line
     const walk = (node: Node, kind: SpanKind): void => {
       if (node.nodeType === 3) {
         const text = greekText(node.nodeValue ?? "");
@@ -122,25 +134,38 @@ export function parseGreek(xml: string, n: number, what: string): Section<Span[]
         case "sp":
           return children(node).forEach((c) => walk(c, kind));
         case "speaker":
-          section.speaker = collapse(node.textContent ?? "");
+          if (quoted) label = collapse(node.textContent ?? "");
+          else section.speaker = collapse(node.textContent ?? "");
           return;
         case "l":
-          return blocks.line(() => children(node).forEach((c) => walk(c, kind)));
-        case "q":
+          return blocks.line(() => {
+            if (label) blocks.add({ text: `${label} `, kind: "label" }, false);
+            label = undefined;
+            children(node).forEach((c) => walk(c, kind));
+          });
         case "quote":
         case "cit":
+          quoted++;
+          children(node).forEach((c) => walk(c, kind));
+          quoted--;
+          return;
+        case "q":
         case "choice":
         case "corr":
           return children(node).forEach((c) => walk(c, kind));
+        case "add":
+          return children(node).forEach((c) => walk(c, kind === "text" ? "supplied" : kind));
         case "del":
           return children(node).forEach((c) => walk(c, "deleted"));
         case "gap":
           return blocks.add({ text: " … ", kind }, false);
         case "note": // a footnote number, set between two words without a space
         case "bibl":
+        case "title": // a reference the text cites, as a <bibl>
           return blocks.add({ text: " ", kind }, true);
         case "sic":
         case "milestone":
+        case "pb":
           return;
         default:
           throw new Error(`${where}: unexpected element ${node.localName}`);
@@ -185,22 +210,23 @@ function tidySpans(spans: readonly Span[]): Span[] {
 }
 
 /**
- * The English of book `n`, section by section. Names are read as their text, without the gazetteer's regularized form
- * (<reg>); references (<bibl>) outside a note are left out; each <note> is cut out to the section's notes, as HTML. A
- * section opens a paragraph when a paragraph milestone or an indented <p> opens it.
+ * The English of a work (`book`, or the whole translation), section by section. Names are read as their text, without
+ * the gazetteer's regularized form (<reg>); references (<bibl>) outside a note are left out; each <note> is cut out to
+ * the section's notes, as HTML. A section opens a paragraph when a paragraph milestone or an indented <p> opens it.
  */
-export function parseEnglish(xml: string, n: number, what: string): Section<string>[] {
-  const book = books(xml).get(n);
-  if (!book) throw new Error(`${what}: no book ${n}`);
-  return sections<string>(book, `${what} ${n}`, (div, section, where) => {
+export function parseEnglish(xml: string, book: string | undefined, what: string): Section<string>[] {
+  return sections<string>(workDiv(xml, book, what), what, (div, section, where) => {
     const blocks = new Blocks<string>();
     let opening = true; // nothing of the section's text read yet
+    let quoted = 0; // inside a quotation
+    let label: string | undefined; // a speaker in a quoted dialogue, printed before his next line
     const html = (node: Node): string => {
       if (node.nodeType === 3) return esc(node.nodeValue ?? "");
       if (!isElement(node)) return "";
       const inner = () => children(node).map(html).join("");
       switch (node.localName) {
         case "title":
+        case "emph":
           return `<i>${inner()}</i>`;
         case "foreign":
           return node.getAttribute("xml:lang") === "grc" ? `<span lang="grc">${inner()}</span>` : `<i>${inner()}</i>`;
@@ -214,6 +240,8 @@ export function parseEnglish(xml: string, n: number, what: string): Section<stri
         case "quote":
         case "l":
         case "q":
+        case "gloss":
+        case "hi":
           return inner();
         default:
           throw new Error(`${where}: unexpected element ${node.localName} in a note`);
@@ -237,13 +265,33 @@ export function parseEnglish(xml: string, n: number, what: string): Section<stri
         case "said":
           if (node.getAttribute("who") && !section.speaker) section.speaker = node.getAttribute("who")!;
           return children(node).forEach(walk);
+        case "sp":
+          return children(node).forEach(walk);
+        case "speaker":
+          if (quoted) label = collapse(node.textContent ?? "");
+          else section.speaker = collapse(node.textContent ?? "");
+          return;
         case "note":
           section.notes.push(collapse(children(node).map(html).join("")));
           return blocks.add(" ", true);
         case "l":
-          return blocks.line(() => children(node).forEach(walk));
+          return blocks.line(() => {
+            if (label) blocks.add(`${label}: `, false);
+            label = undefined;
+            children(node).forEach(walk);
+          });
         case "reg":
         case "bibl":
+        case "pb":
+        case "sic":
+          return;
+        case "gap":
+          return blocks.add(" … ", false);
+        case "quote":
+        case "cit":
+          quoted++;
+          children(node).forEach(walk);
+          quoted--;
           return;
         case "name":
         case "placeName":
@@ -251,9 +299,12 @@ export function parseEnglish(xml: string, n: number, what: string): Section<stri
         case "date":
         case "title":
         case "foreign":
-        case "quote":
-        case "cit":
         case "q":
+        case "gloss":
+        case "emph":
+        case "hi":
+        case "choice":
+        case "corr":
           return children(node).forEach(walk);
         default:
           throw new Error(`${where}: unexpected element ${node.localName}`);
