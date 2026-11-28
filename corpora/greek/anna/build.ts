@@ -107,7 +107,9 @@ export async function readGreek({ info, book }: AnnaWork): Promise<GreekChapter[
 /** Why a printed word cannot be as Reifferscheid prints it, if it cannot. */
 function misread(word: string): string | undefined {
   if (/^\p{Script=Greek}+ʹ$/u.test(word)) return undefined; // a numeral, ϛφπθʹ
+  if (/^[αεηιουω]$/u.test(word)) return undefined; // a letter named, τοῦ υ φωνήεντος
   if (!/^[\p{Script=Greek}\p{M}ʼ]+$/u.test(word)) return "not Greek letters";
+  if (/^\p{M}/u.test(word)) return "a mark before the first letter";
   const decomposed = word.normalize("NFD");
   const letters = decomposed.replace(/[\p{M}ʼ]/gu, "");
   if (/.\p{Lu}/u.test(letters)) return "a capital inside";

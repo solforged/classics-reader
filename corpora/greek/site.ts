@@ -26,7 +26,7 @@ export const site: ReaderSite = {
   lede: "Greek poetry, history and biography with a facing English translation: the first books of Homer’s Iliad and " +
     "Odyssey, Pindar’s odes for victors at the Olympian, Pythian, Nemean and Isthmian games, the whole of Herodotus’s " +
     "Histories and Thucydides’ Peloponnesian War, Xenophon’s Hellenica and Anabasis, all of Plutarch’s Parallel " +
-    "Lives, and the prologue and first four books of Anna Komnene’s Alexiad. Click any Greek word for its lemma, " +
+    "Lives, and the prologue and first eight books of Anna Komnene’s Alexiad. Click any Greek word for its lemma, " +
     "grammar and dictionary entries: Autenrieth’s Homeric Dictionary for Homer’s words, the Middle Liddell and the " +
     "LSJ. Homer’s grammar is a hand-made treebank’s; the Alexiad’s is a tagger’s, checked by hand only where " +
     "doubtful; the others’ is the GLAUx corpus’s, partly checked by hand.",

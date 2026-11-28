@@ -20,7 +20,7 @@ section, so neither the Greek New Testament nor the Septuagint is a collection o
 - **The Old English Reader**: *Apollonius of Tyre* and the West-Saxon Gospel of Mark.
 - **Ancient Greek**: Homer's Iliad and Odyssey, book 1 of each, Pindar's 45 victory odes, the
   whole of Herodotus's Histories, Thucydides' Peloponnesian War, Xenophon's Hellenica and Anabasis,
-  Plutarch's Parallel Lives, and the prologue and first four books of Anna Komnene's Alexiad.
+  Plutarch's Parallel Lives, and the prologue and first eight books of Anna Komnene's Alexiad.
 - **The Tanakh Reader**: the whole Hebrew Bible, all 39 books, in Hebrew and Aramaic.
 - **The Greek New Testament Reader**: the whole New Testament, all 27 books, in Koine Greek.
 - **The Septuagint Reader**: the Greek Old Testament, all 59 books of Rahlfs's edition, in Koine Greek.
@@ -429,7 +429,7 @@ which no dictionary of Greek lists (`LATIN`).
 
 ### Anna Komnene
 
-The prologue and first four books of the Alexiad (`Alex. Prol.`, `Alex. 1`–`Alex. 4`), in
+The prologue and first eight books of the Alexiad (`Alex. Prol.`, `Alex. 1`–`Alex. 8`), in
 Reifferscheid's Teubner text (1884) as First1KGreek transcribes it (`tlg2703.tlg001.1st1K-grc2`, CC
 BY-SA 4.0), beside Dawes's translation (1928) from English Wikisource, each page pinned to a
 revision.
@@ -440,8 +440,11 @@ numbers Wikisource keeps in brackets. `lib/first1k.ts` reads the TEI, leaving ou
 joining words broken at a line's end.
 
 First1K's text is OCR, corrected but not proofread: it drops and repeats words, sets apparatus words
-inside words broken at a page's end and misreads accents. Every page was compared with the Toronto
-scan on the Internet Archive, and `annotation.ts` repairs each difference (`TEXT_FIXES`, about 850);
+inside words broken at a page's end and misreads accents. In `Alex. 5.7` it sets page 176 of
+volume 2 (Book 13) in place of volume 1's, which `annotation.ts` restores whole.
+
+Every page was compared with a scan on the Internet Archive (Toronto's copy of volume 1, Oxford's of
+volume 2 for Book 8), and `annotation.ts` repairs each difference (`TEXT_FIXES`, about 1,600);
 `build.ts` also stops on a word that cannot be as printed.
 
 No annotation of the Alexiad exists, so `tools/tag.ts` makes one: UDPipe 2's Ancient Greek model
