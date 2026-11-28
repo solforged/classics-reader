@@ -11,10 +11,13 @@ import Plutarch from "./plutarch/Sources.astro";
 import { ANNOTATION as PLUTARCH } from "./plutarch/annotation";
 import Thucydides from "./thucydides/Sources.astro";
 import { ANNOTATION as THUCYDIDES } from "./thucydides/annotation";
+import Xenophon from "./xenophon/Sources.astro";
+import { ANNOTATION as XENOPHON } from "./xenophon/annotation";
 import { AUTENRIETH_URL, LEXICA_COMMIT, REFWK_COMMIT } from "./sources";
 
 const noEntry = Object.entries({
-  ...HOMER_NO_ENTRY, ...PINDAR_NO_ENTRY, ...HERODOTUS.NO_ENTRY, ...THUCYDIDES.NO_ENTRY, ...PLUTARCH.NO_ENTRY,
+  ...HOMER_NO_ENTRY, ...PINDAR_NO_ENTRY, ...HERODOTUS.NO_ENTRY, ...THUCYDIDES.NO_ENTRY, ...XENOPHON.NO_ENTRY,
+  ...PLUTARCH.NO_ENTRY,
 });
 ---
 <h2>Homer</h2>
@@ -28,6 +31,9 @@ const noEntry = Object.entries({
 
 <h2>Thucydides</h2>
 <Thucydides />
+
+<h2>Xenophon</h2>
+<Xenophon />
 
 <h2>Plutarch</h2>
 <Plutarch />

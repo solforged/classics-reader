@@ -9,8 +9,8 @@ interface Props {
   /** GLAUx's file ("0016-001"), or the first and last of its files. */
   glauxFiles: readonly [string] | readonly [first: string, last: string];
   glauxCommit: string;
-  /** How much of the work GLAUx's annotators checked by hand, e.g. "nearly half its sentences". */
-  manual: string;
+  /** How much of the work GLAUx's annotators checked by hand, e.g. "nearly half its sentences"; none when they checked none. */
+  manual?: string;
 }
 const { annotation, glauxFiles, glauxCommit, manual } = Astro.props;
 /** An annotation key, "Hdt. 1.12.3 word" or "Plut. Comp. Thes. Rom. 1.1 word": its citation and its word. */
@@ -60,10 +60,14 @@ const CC_BY_SA = "https://creativecommons.org/licenses/by-sa/4.0/";
       ? <>file <code>{glauxFiles[0]}</code></>
       : <>files <code>{glauxFiles[0]}</code> to <code>{glauxFiles[1]}</code></>},
     pinned to commit <code>{glauxCommit}</code>, licensed <a href={CC_BY_SA}>CC BY-SA 4.0</a>. GLAUx annotates the
-    same Perseus text. Its annotators checked {manual} by hand; the rest is its tagger’s, which its author reports as
-    about 97% right for morphology and 99% for lemmas. Only the lemma, the part-of-speech tag and the relation are
-    used, and the tags are read as for Homer and Pindar. Where GLAUx spells a name’s lemma in Greek letters as if it
-    were English (<i>τηεριμενες</i> for <i>Θηριμένης</i>), the name takes its printed form as lemma.
+    same Perseus text.{" "}
+    {manual
+      ? <>Its annotators checked {manual} by hand; the rest is its tagger’s,</>
+      : <>None of it was checked by hand: all of it is its tagger’s,</>}
+    {" "}which its author reports as about 97% right for morphology and 99% for lemmas. Only the lemma, the part-of-speech
+    tag and the relation are used, and the tags are read as for Homer and Pindar. Where GLAUx spells a name’s lemma in
+    Greek letters as if it were English (<i>τηεριμενες</i> for <i>Θηριμένης</i>), the name takes its printed form as
+    lemma.
   </dd>
   <dt>Aligning the text with GLAUx</dt>
   <dd>

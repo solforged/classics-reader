@@ -1,8 +1,8 @@
 // Parses Perseus canonical-greekLit EpiDoc TEI for prose divided into chapters and sections, in books or not: the Greek
-// (perseus-grc2: Godley's Herodotus, Jones's Thucydides, Perrin's Plutarch) and an English translation of the same
-// divisions (Godley's Herodotus, Crawley's Thucydides, Perrin's Plutarch). A section holds paragraphs (<p>), or a
-// speech (<sp> with its <speaker>, <said>), and verse quoted in it (oracles, inscriptions: <quote> of <l> lines) becomes
-// a block of its own.
+// (perseus-grc2: Godley's Herodotus, Jones's Thucydides, Marchant's Xenophon, Perrin's Plutarch) and an English
+// translation of the same divisions (Godley's Herodotus, Crawley's Thucydides, Brownson's Xenophon, Perrin's
+// Plutarch). A section holds paragraphs (<p>), or a speech (<sp> with its <speaker>, <said>), and verse quoted in it
+// (oracles, inscriptions: <quote> of <l> lines) becomes a block of its own.
 import { DOMParser, type Element, type Node } from "@xmldom/xmldom";
 import type { Span, SpanKind } from "./text";
 
@@ -102,19 +102,22 @@ function sections<T>(work: Element, what: string,
 
 /**
  * The Greek of a work (`book`, or the whole edition), section by section, in spans. Editorial notes (<note>, footnote
- * numbers) and references (<bibl>) are left out; a lacuna (<gap>) is an ellipsis; a <choice> reads its correction. A
- * section opens a paragraph when its first <p> is indented.
+ * numbers) and references (<bibl>) are left out; a lacuna (<gap>) is an ellipsis; a <choice> reads its correction, and
+ * words the editor marks as corrupt (<sic> standing alone) are set between cruxes. A section opens a paragraph when its
+ * first <p> is indented or a paragraph milestone opens it.
  */
 export function parseGreek(xml: string, book: string | undefined, what: string): Section<Span[]>[] {
   return sections<Span[]>(workDiv(xml, book, what), what, (div, section, where) => {
     const blocks = new Blocks<Span>();
     let first = true;
+    let opening = true; // nothing of the section's text read yet
     let supplied = false; // inside the editor's angle brackets
     let quoted = 0; // inside a quotation
     let label: string | undefined; // a speaker in a quoted dialogue, printed before his next line
     const walk = (node: Node, kind: SpanKind): void => {
       if (node.nodeType === 3) {
         const text = greekText(node.nodeValue ?? "");
+        if (/\S/u.test(text)) opening = false;
         // Angle brackets set off the editor's supplements: they stay in the text, and what they hold is supplied.
         for (const part of text.split(/([〈〉])/u)) {
           if (!part) continue;
@@ -127,7 +130,7 @@ export function parseGreek(xml: string, book: string | undefined, what: string):
       if (!isElement(node)) return;
       switch (node.localName) {
         case "p":
-          if (first) section.paragraph = /indent/u.test(node.getAttribute("rend") ?? "");
+          if (first && /indent/u.test(node.getAttribute("rend") ?? "")) section.paragraph = true;
           first = false;
           blocks.paragraph();
           return children(node).forEach((c) => walk(c, kind));
@@ -163,8 +166,14 @@ export function parseGreek(xml: string, book: string | undefined, what: string):
         case "bibl":
         case "title": // a reference the text cites, as a <bibl>
           return blocks.add({ text: " ", kind }, true);
-        case "sic":
+        case "sic": // a <choice>'s or <corr>'s reading, left for its correction; alone, words the editor marks as corrupt
+          if (["choice", "corr"].includes((node.parentNode as Element | null)?.localName ?? "")) return;
+          blocks.add({ text: "†", kind }, false);
+          children(node).forEach((c) => walk(c, kind));
+          return blocks.add({ text: "†", kind }, false);
         case "milestone":
+          if (opening && node.getAttribute("unit") === "para") section.paragraph = true;
+          return;
         case "pb":
           return;
         default:
@@ -213,13 +222,82 @@ function tidySpans(spans: readonly Span[]): Span[] {
   return out;
 }
 
+/** The element's ancestors, nearest first. */
+function ancestors(el: Element): Element[] {
+  const out: Element[] = [];
+  for (let node = el.parentNode as Node | null; node && isElement(node); node = node.parentNode as Node | null) out.push(node);
+  return out;
+}
+
+/** An inline quotation: a <q>, or a <said> within a paragraph (a <said> holding paragraphs is a speech, Crawley's). */
+const isQuotation = (el: Element): boolean =>
+  el.localName === "q" || (el.localName === "said" && ancestors(el).some((a) => a.localName === "p"));
+
+/** The element's attributes, as one string to compare. */
+const attributes = (el: Element): string =>
+  Array.from(el.attributes as unknown as ArrayLike<{ name: string; value: string }>).map((a) => `${a.name}=${a.value}`).sort().join(" ");
+
+/** A quotation that is all of another of the same markup: the same quotation, marked up twice (Brownson's 5.1.13). */
+function doubled(el: Element): boolean {
+  const parent = el.parentNode as Node | null;
+  if (!parent || !isElement(parent) || !isQuotation(parent) || parent.localName !== el.localName) return false;
+  return attributes(parent) === attributes(el) && children(parent).every((c) => c === el || (c.nodeType === 3 && !/\S/u.test(c.nodeValue ?? "")));
+}
+
+/** Private-use stand-ins for quotation marks, until the spaces inside them are dropped (marked()). */
+const MARKS = { open: "\uE000", close: "\uE001", openInner: "\uE002", closeInner: "\uE003" } as const;
+
+/** Text with its stand-ins made quotation marks, without the spaces inside them. */
+const marked = (text: string): string =>
+  text.replace(/\uE000\s*/gu, "“").replace(/\s*\uE001/gu, "”").replace(/\uE002\s*/gu, "‘").replace(/\s*\uE003/gu, "’");
+
+/** A quotation's marks: `close` is empty where the quotation runs on into the next section. */
+interface Marks {
+  open: string;
+  close: string;
+  /** The quotation runs on from the section before (rend="merge"), and is opened again only at a new paragraph. */
+  continued: boolean;
+}
+
+/**
+ * The quotation marks of each quotation of a work, which the English marks up (<q>, <said>) instead of printing them:
+ * double, or single within another quotation. A quotation that runs on into the next section, where the same element
+ * reopens it with rend="merge", takes no closing mark. Quotations in a note are matched with quotations in a note.
+ */
+function quotationMarks(work: Element): (el: Element) => Marks {
+  const inNote = (el: Element) => ancestors(el).some((a) => a.localName === "note");
+  const merges = (el: Element) => /merge/u.test(el.getAttribute("rend") ?? "");
+  const quotes = Array.from(work.getElementsByTagName("*") as unknown as ArrayLike<Element>).filter(isQuotation);
+  const runsOn = new Set<Element>();
+  quotes.forEach((quote, i) => {
+    for (let j = i + 1; j < quotes.length; j++) {
+      const next = quotes[j]!;
+      if (next.localName !== quote.localName || inNote(next) !== inNote(quote) || ancestors(next).includes(quote)) continue;
+      if (merges(next)) runsOn.add(quote);
+      break;
+    }
+  });
+  return (el) => {
+    if (doubled(el)) return { open: "", close: "", continued: false };
+    const inner = ancestors(el).filter((a) => isQuotation(a) && !doubled(a)).length % 2 === 1;
+    return {
+      open: inner ? MARKS.openInner : MARKS.open,
+      close: runsOn.has(el) ? "" : inner ? MARKS.closeInner : MARKS.close,
+      continued: merges(el),
+    };
+  };
+}
+
 /**
  * The English of a work (`book`, or the whole translation), section by section. Names are read as their text, without
  * the gazetteer's regularized form (<reg>); references (<bibl>) outside a note are left out; each <note> is cut out to
- * the section's notes, as HTML. A section opens a paragraph when a paragraph milestone or an indented <p> opens it.
+ * the section's notes, as HTML; quotations take their marks (quotationMarks). A section opens a paragraph when a
+ * paragraph milestone or an indented <p> opens it.
  */
 export function parseEnglish(xml: string, book: string | undefined, what: string): Section<string>[] {
-  return sections<string>(workDiv(xml, book, what), what, (div, section, where) => {
+  const work = workDiv(xml, book, what);
+  const marks = quotationMarks(work);
+  return sections<string>(work, what, (div, section, where) => {
     const blocks = new Blocks<string>();
     let opening = true; // nothing of the section's text read yet
     let quoted = 0; // inside a quotation
@@ -236,14 +314,18 @@ export function parseEnglish(xml: string, book: string | undefined, what: string
           return node.getAttribute("xml:lang") === "grc" ? `<span lang="grc">${inner()}</span>` : `<i>${inner()}</i>`;
         case "reg":
           return "";
+        case "q": {
+          const { open, close, continued } = marks(node);
+          return `${continued ? "" : open}${inner()}${close}`;
+        }
         case "name":
         case "placeName":
         case "persName":
+        case "surname":
         case "date":
         case "bibl":
         case "quote":
         case "l":
-        case "q":
         case "gloss":
         case "hi":
           return inner();
@@ -267,8 +349,15 @@ export function parseEnglish(xml: string, book: string | undefined, what: string
           if (opening && node.getAttribute("unit") === "para") section.paragraph = true;
           return;
         case "said":
+        case "q": {
           if (node.getAttribute("who") && !section.speaker) section.speaker = node.getAttribute("who")!;
-          return children(node).forEach(walk);
+          if (!isQuotation(node)) return children(node).forEach(walk);
+          const { open, close, continued } = marks(node);
+          // As printed, a quotation run on from the section before opens again where a paragraph opens.
+          if (open && (!continued || (opening && section.paragraph))) blocks.add(open, false);
+          children(node).forEach(walk);
+          return close ? blocks.add(close, false) : undefined;
+        }
         case "sp":
           return children(node).forEach(walk);
         case "speaker":
@@ -276,7 +365,7 @@ export function parseEnglish(xml: string, book: string | undefined, what: string
           else section.speaker = collapse(node.textContent ?? "");
           return;
         case "note":
-          section.notes.push(collapse(children(node).map(html).join("")));
+          section.notes.push(marked(collapse(children(node).map(html).join(""))));
           return blocks.add(" ", true);
         case "l":
           return blocks.line(() => {
@@ -300,10 +389,10 @@ export function parseEnglish(xml: string, book: string | undefined, what: string
         case "name":
         case "placeName":
         case "persName":
+        case "surname":
         case "date":
         case "title":
         case "foreign":
-        case "q":
         case "gloss":
         case "emph":
         case "hi":
@@ -315,7 +404,7 @@ export function parseEnglish(xml: string, book: string | undefined, what: string
       }
     };
     children(div).forEach(walk);
-    const tidy = (parts: readonly string[]) => collapse(parts.join("")).replace(/\s+([,.;:!?])/gu, "$1");
+    const tidy = (parts: readonly string[]) => marked(collapse(parts.join(""))).replace(/\s+([,.;:!?])/gu, "$1");
     section.blocks = blocks.blocks.flatMap((block): Block<string>[] => {
       if (block.kind === "verse") return [{ kind: "verse", lines: block.lines.map(tidy).filter(Boolean) }];
       const text = tidy(block.text);
