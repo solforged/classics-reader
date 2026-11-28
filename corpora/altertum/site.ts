@@ -62,7 +62,7 @@ export const site: ReaderSite = {
         "for his <i>Römische Geschichte</i>. His <i>Römisches Staatsrecht</i> (1871–1888) treats the Roman state not as " +
         "a sequence of periods but as a legal system, deriving every office from the single concept of the magistracy. " +
         "Included here are the prefaces to the three editions and the opening of Part One, <i>Die Magistratur</i>: " +
-        "office and magisterial power, and magistratus, imperium and potestas.",
+        "office and magisterial power, magistratus and imperium, and equal and unequal power.",
     },
   ],
   groups: [STAATSRECHT_GROUP],
@@ -98,6 +98,15 @@ export const site: ReaderSite = {
         "magistratu without being a magistrate; and the two words for magisterial power, imperium and potestas, " +
         "in their wider and narrower senses.",
     }, "pp. 8–24"),
+    section({
+      slug: "staatsrecht-gewalt",
+      abbr: "StR I³",
+      title: "Gleiche und ungleiche Beamtengewalt",
+      english: "Equal and Unequal Magisterial Power",
+      summary: "How the single royal power split into many magistrates, and the three relations between them that " +
+        "Roman law recognizes: greater power (maior potestas), equal power (par potestas), and power neither " +
+        "greater nor equal.",
+    }, "pp. 24–27"),
   ],
   sourceNotes: {},
   notes: {
