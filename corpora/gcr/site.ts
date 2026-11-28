@@ -53,19 +53,19 @@ export const site: ReaderSite = {
       title: "Moeller van den Bruck",
       subtitle: "Arthur Moeller van den Bruck (1876–1925)",
       intro: "Cultural historian and political essayist whose writings forged the vocabulary of the Weimar-era " +
-        "<i>Jungkonservative</i>. Included here are Chapters I (<i>Genesis</i>), II (<i>Vineta</i>), III " +
-        "(<i>Brandenburg</i>), and IV (<i>Königsberg</i>) of <i>Der preußische Stil</i> (1922) alongside the 1922 " +
-        "preface (<i>Lieber Gleichen</i>) and Chapters I (<i>Revolutionär</i>), II (<i>Sozialistisch</i>), and III " +
-        "(<i>Liberal</i>) of <i>Das dritte Reich</i> (3rd ed., 1931).",
+        "<i>Jungkonservative</i>. Included here are Chapters I–VI (<i>Genesis</i>, <i>Vineta</i>, <i>Brandenburg</i>, " +
+        "<i>Königsberg</i>, <i>Schlüter</i>, and <i>Zopf</i>) of <i>Der preußische Stil</i> (1922) alongside the 1922 " +
+        "preface (<i>Lieber Gleichen</i>) and Chapters I–V (<i>Revolutionär</i>, <i>Sozialistisch</i>, <i>Liberal</i>, " +
+        "<i>Demokratisch</i>, and <i>Proletarisch</i>) of <i>Das dritte Reich</i> (3rd ed., 1931).",
     },
     {
       id: "juenger",
       title: "Ernst Jünger",
       subtitle: "Ernst Jünger (1895–1998)",
       intro: "Soldier, entomologist, and essayist of “magical realism” and technological modernity. Included here are " +
-        "the complete 1930 manifesto-essay <i>Sizilischer Brief an den Mann im Mond</i> and the opening forty-seven " +
-        "pieces of <i>Das abenteuerliche Herz</i> (2nd ed., 1938: <i>Figuren und Capriccios</i>, Parts I–III, from " +
-        "<i>Die Tigerlilie</i> through <i>Der verlorene Posten</i>).",
+        "the complete 1930 manifesto-essay <i>Sizilischer Brief an den Mann im Mond</i> and the complete " +
+        "<i>Das abenteuerliche Herz</i> (2nd ed., 1938: <i>Figuren und Capriccios</i>, Parts I–V, all sixty-three " +
+        "pieces from <i>Die Tigerlilie</i> through <i>Der Fischhändler</i>).",
     },
     {
       id: "freyer",
@@ -73,9 +73,9 @@ export const site: ReaderSite = {
       subtitle: "Hans Freyer (1887–1969)",
       intro: "Philosopher and sociologist of the Leipzig school who sought to reclaim sociology from formal abstraction " +
         "as a historically saturated “science of reality” (<i>Wirklichkeitswissenschaft</i>). Included here are the " +
-        "Introduction (<i>Einleitung</i>) and Chapter I, §§ 1–7 (<i>Der phänomenologische Ausgangspunkt</i>, " +
-        "<i>Logoswissenschaften</i>, <i>Soziologie als Methode</i>, Dilthey, Simmel, Leopold von Wiese, and Othmar " +
-        "Spann) of <i>Soziologie als Wirklichkeitswissenschaft</i> (1930).",
+        "Introduction (<i>Einleitung</i>), the complete Chapter I (§§ 1–9 and the <i>Anmerkung über das Problem der " +
+        "Ideologie</i>), and Chapter II, §§ 1–3 (philosophy of history, Franz Oppenheimer, and Alfred Weber) of " +
+        "<i>Soziologie als Wirklichkeitswissenschaft</i> (1930).",
     },
     {
       id: "spengler",
@@ -83,10 +83,10 @@ export const site: ReaderSite = {
       subtitle: "Oswald Spengler (1880–1936)",
       intro: "Philosopher of world-historical morphology whose posthumous <i>Urfragen</i> (edited from his " +
         "<i>Nachlaß</i> by Anton Mirko Koktanek, 1965) gathers aphoristic drafts for his planned metaphysical treatise. " +
-        "Included here in full are Chapter I (<i>Flamme</i>, Fragments 1–111), Chapter II (<i>Erwachen — Wachsein / " +
-        "Ich und Welt</i>, Fragments 1–68), and Chapter III (<i>Wissen und Glauben / Sprechen und Denken</i>, " +
-        "Fragments 1–63). Square brackets <code>[…]</code> mark Koktanek’s editorial completions of Spengler’s " +
-        "telegraphic notes.",
+        "Included here in full are Chapters I (<i>Flamme</i>, Fr. 1–111), II (<i>Erwachen — Wachsein / Ich und " +
+        "Welt</i>, Fr. 1–68), III (<i>Wissen und Glauben / Sprechen und Denken</i>, Fr. 1–63), IV (<i>Bewegung und " +
+        "Zeitgefühl / Zeitgefühl und Zeitbewußtsein</i>, Fr. 1–80), and V (<i>Individuum und Generation</i>, Fr. " +
+        "1–103). Square brackets <code>[…]</code> mark Koktanek’s editorial completions of Spengler’s telegraphic notes.",
     },
   ],
   groups: [MOELLER_GROUP, JUENGER_GROUP, FREYER_GROUP, SPENGLER_GROUP],
@@ -155,6 +155,38 @@ export const site: ReaderSite = {
       },
     },
     {
+      slug: "preussischer-stil-5",
+      abbr: "PrSt 5",
+      title: "Der preußische Stil — V. Schlüter",
+      english: "The Prussian Style — V. Schlüter",
+      summary: "Andreas Schlüter and Baroque Berlin under Frederick I: from Johann Arnold Nering’s austere civic " +
+        "classicism to Schlüter’s equestrian Great Elector, the Royal Palace, the Zeughaus Dying Warriors, his " +
+        "downfall over the Mint Tower, and Eosander von Göthe’s decorative aftermath.",
+      collection: "moeller",
+      group: MOELLER_GROUP,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: {
+        de: `Arthur Moeller van den Bruck, Der preußische Stil (2nd ed., Munich: R. Piper, 1922), pp. 59–80. ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
+      slug: "preussischer-stil-6",
+      abbr: "PrSt 6",
+      title: "Der preußische Stil — VI. Zopf",
+      english: "The Prussian Style — VI. Pigtail Style",
+      summary: "Frederick William I, the Soldier King, and the triumph of Prussian objectivity (Zopfstil): forging " +
+        "the army, civil service, and practical Protestant ethos, stripping Baroque excess down to stark urban rows " +
+        "and garrison churches, and laying out Berlin’s great squares.",
+      collection: "moeller",
+      group: MOELLER_GROUP,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: {
+        de: `Arthur Moeller van den Bruck, Der preußische Stil (2nd ed., Munich: R. Piper, 1922), pp. 81–97. ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
       slug: "drittes-reich-vorwort",
       abbr: "DR Vorw.",
       title: "Das dritte Reich — Vorwort",
@@ -214,6 +246,38 @@ export const site: ReaderSite = {
       levels: [{ name: "Section", list: true }, { name: "Paragraph" }],
       sources: {
         de: `Arthur Moeller van den Bruck, Das dritte Reich (3rd ed., Hamburg: Hanseatische Verlagsanstalt, 1931), pp. 79–129. ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
+      slug: "drittes-reich-4",
+      abbr: "DR 4",
+      title: "Das dritte Reich — IV. Demokratisch",
+      english: "The Third Reich — IV. Democratic",
+      summary: "“Democracy is a people’s participation in its destiny.” Across seven sections Moeller separates " +
+        "popular self-determination from Weimar parliamentarism, traces German corporative and estates traditions, " +
+        "and argues for a national, led democracy beyond party rule.",
+      collection: "moeller",
+      group: MOELLER_GROUP,
+      levels: [{ name: "Section", list: true }, { name: "Paragraph" }],
+      sources: {
+        de: `Arthur Moeller van den Bruck, Das dritte Reich (3rd ed., Hamburg: Hanseatische Verlagsanstalt, 1931), pp. 130–154. ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
+      slug: "drittes-reich-5",
+      abbr: "DR 5",
+      title: "Das dritte Reich — V. Proletarisch",
+      english: "The Third Reich — V. Proletarian",
+      summary: "“A proletarian is whoever wills to be a proletarian.” Across seven sections Moeller examines the " +
+        "problem of the masses, Weimar’s Majority Socialists, Independents, and Communists, Marx’s surplus-value " +
+        "doctrine, and the call to integrate the working class as an organic part of the nation.",
+      collection: "moeller",
+      group: MOELLER_GROUP,
+      levels: [{ name: "Section", list: true }, { name: "Paragraph" }],
+      sources: {
+        de: `Arthur Moeller van den Bruck, Das dritte Reich (3rd ed., Hamburg: Hanseatische Verlagsanstalt, 1931), pp. 155–213. ${MORPH_NOTE}`,
         en: ENGLISH_EDITION,
       },
     },
@@ -282,6 +346,38 @@ export const site: ReaderSite = {
       },
     },
     {
+      slug: "abenteuerliches-herz-4",
+      abbr: "AbH 4",
+      title: "Das abenteuerliche Herz (2. Fassung) — Figuren und Capriccios (IV)",
+      english: "The Adventurous Heart (2nd ed.) — Figures and Capriccios (IV)",
+      summary: "Pieces 48–55 (1938): Nigromontanus’s puzzle pictures, the green woodpecker, courage vs. hubris, " +
+        "museums and tomb-cults, the customs station of dying, the dead redstart and mirror-estrangement, Balearic " +
+        "scarabs, and the gothic dialogue tale of The Hippopotamus.",
+      collection: "juenger",
+      group: JUENGER_GROUP,
+      levels: [{ name: "Piece", list: true }, { name: "Paragraph" }],
+      sources: {
+        de: `Ernst Jünger, Werke, Bd. 7: Essays III — Das abenteuerliche Herz, Zweite Fassung (Stuttgart: Ernst Klett, 1961), pp. 271–310 (first published 1938). ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
+      slug: "abenteuerliches-herz-5",
+      abbr: "AbH 5",
+      title: "Das abenteuerliche Herz (2. Fassung) — Figuren und Capriccios (V)",
+      english: "The Adventurous Heart (2nd ed.) — Figures and Capriccios (V)",
+      summary: "Concluding pieces 56–63 (1938): The Apricot (with three postscripts), Abundance, In the Shops (2), " +
+        "The Color Blue, The Black Saithe in Bergen, Historia in nuce: The Wheel of Fortune, The Echo of Images in " +
+        "Rio, and The Fishmonger of Ponta Delgada.",
+      collection: "juenger",
+      group: JUENGER_GROUP,
+      levels: [{ name: "Piece", list: true }, { name: "Paragraph" }],
+      sources: {
+        de: `Ernst Jünger, Werke, Bd. 7: Essays III — Das abenteuerliche Herz, Zweite Fassung (Stuttgart: Ernst Klett, 1961), pp. 310–337 (first published 1938). ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
       slug: "wirklichkeitswissenschaft-einl",
       abbr: "SaW Einl.",
       title: "Soziologie als Wirklichkeitswissenschaft — Einleitung",
@@ -346,6 +442,38 @@ export const site: ReaderSite = {
       },
     },
     {
+      slug: "wirklichkeitswissenschaft-1d",
+      abbr: "SaW 1d",
+      title: "Soziologie als Wirklichkeitswissenschaft — I. Kapitel (§§ 8–9 & Anmerkung)",
+      english: "Sociology as a Science of Reality — Chapter I (§§ 8–9 & Note on Ideology)",
+      summary: "Completing Chapter I: social reality as human, irreversibly temporal, and existential (§ 8), " +
+        "historical materialism from Hegel through Lorenz von Stein to Marx’s real dialectic (§ 9), and the " +
+        "concluding note on ideology and the sociology of knowledge.",
+      collection: "freyer",
+      group: FREYER_GROUP,
+      levels: [{ name: "Section", list: true }, { name: "Paragraph" }],
+      sources: {
+        de: `Hans Freyer, Soziologie als Wirklichkeitswissenschaft. Logische Grundlegung des Systems der Soziologie (Leipzig/Berlin: B. G. Teubner, 1930), pp. 79–113. ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
+      slug: "wirklichkeitswissenschaft-2a",
+      abbr: "SaW 2a",
+      title: "Soziologie als Wirklichkeitswissenschaft — II. Kapitel (§§ 1–3)",
+      english: "Sociology as a Science of Reality — Chapter II (§§ 1–3)",
+      summary: "Opening Chapter II (Sociology’s twofold relation to history): sociology as heir to the philosophy " +
+        "of history (§ 1), Franz Oppenheimer’s causal mechanics of the social process (§ 2), and Alfred Weber’s " +
+        "three-sphere sociology of culture (§ 3).",
+      collection: "freyer",
+      group: FREYER_GROUP,
+      levels: [{ name: "Section", list: true }, { name: "Paragraph" }],
+      sources: {
+        de: `Hans Freyer, Soziologie als Wirklichkeitswissenschaft. Logische Grundlegung des Systems der Soziologie (Leipzig/Berlin: B. G. Teubner, 1930), pp. 114–145. ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
       slug: "urfragen-flamme",
       abbr: "Urf. 1",
       title: "Urfragen — I. Flamme",
@@ -390,6 +518,38 @@ export const site: ReaderSite = {
       levels: [{ name: "Fragment", list: true, opening: true }],
       sources: {
         de: `Oswald Spengler, Urfragen. Fragmente aus dem Nachlaß, ed. Anton Mirko Koktanek (Munich: C. H. Beck, 1965), pp. 61–88 (Fragments 1–63; brackets […] denote editorial completions). ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
+      slug: "urfragen-bewegung",
+      abbr: "Urf. 4",
+      title: "Urfragen — IV. Bewegung und Zeitgefühl / Zeitgefühl und Zeitbewußtsein",
+      english: "Primordial Questions — IV. Movement and Sense of Time / Sense of Time and Consciousness of Time",
+      summary: "Complete Chapter IV (Fragments 1–80) across eight thematic sequences: visual image and world-image, " +
+        "space and time experience, the insoluble problem of movement, instinct vs. consciousness, lived time vs. " +
+        "clock time, past and future, and cosmic tempo and duration (with Koktanek’s two editorial notes).",
+      collection: "spengler",
+      group: SPENGLER_GROUP,
+      levels: [{ name: "Fragment", list: true, opening: true }],
+      sources: {
+        de: `Oswald Spengler, Urfragen. Fragmente aus dem Nachlaß, ed. Anton Mirko Koktanek (Munich: C. H. Beck, 1965), pp. 89–119 (Fragments 1–80; brackets […] denote editorial completions). ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
+      slug: "urfragen-individuum",
+      abbr: "Urf. 5",
+      title: "Urfragen — V. Individuum und Generation",
+      english: "Primordial Questions — V. Individual and Generation",
+      summary: "Complete Chapter V (Fragments 1–103): species and chain of generations as primordial unities, " +
+        "mass-soul and culture-soul, individuation, I-soul vs. We-soul, polarity of the sexes, eros and character, " +
+        "consciousness of death, and heredity vs. landscape (with Koktanek’s five editorial notes).",
+      collection: "spengler",
+      group: SPENGLER_GROUP,
+      levels: [{ name: "Fragment", list: true, opening: true }],
+      sources: {
+        de: `Oswald Spengler, Urfragen. Fragmente aus dem Nachlaß, ed. Anton Mirko Koktanek (Munich: C. H. Beck, 1965), pp. 120–155 (Fragments 1–103; brackets […] denote editorial completions). ${MORPH_NOTE}`,
         en: ENGLISH_EDITION,
       },
     },

@@ -2748,6 +2748,1666 @@ const ITEMS: readonly GlossaryItem[] = [
     pos: "numeral",
     gloss: "Roman numeral eight (8)",
   },
+  // Waves 5–6 — Moeller van den Bruck (Schlüter, Zopf, Demokratisch, Proletarisch)
+  {
+    head: "Schlüter",
+    pos: "noun",
+    gloss: "Andreas Schlüter (c. 1660–1714): Prussian Baroque sculptor and architect of the Berlin Royal Palace, equestrian Great Elector, and Zeughaus Masks of Dying Warriors; central figure of Der preußische Stil Ch. V",
+  },
+  {
+    head: "Palladianismus",
+    pos: "noun",
+    gloss: "Palladianism: Renaissance/classicist architectural style derived from Andrea Palladio (1508–1580), stressing measured proportion and civic restraint over Baroque excess",
+  },
+  {
+    head: "palladian",
+    pos: "adjective",
+    gloss: "Palladian: in the restrained classical architectural manner of Andrea Palladio",
+  },
+  {
+    head: "Vitruvianismus",
+    pos: "noun",
+    gloss: "Vitruvianism: academic adherence to the classical architectural canons of the Roman theorist Vitruvius",
+  },
+  {
+    head: "Einform",
+    pos: "noun",
+    gloss: "unitary form / uniform type: Moeller’s term for the austere, standardized architectural and military form imposed by Frederick William I (contrasted with Baroque variety)",
+  },
+  {
+    head: "Zopfstil",
+    pos: "noun",
+    gloss: "Pigtail style (literally “queue style”, after the Prussian military hair-queue introduced by Frederick William I): the plain, sober, disciplined transitional style between Baroque and Neoclassicism celebrated by Moeller in Ch. VI",
+  },
+  {
+    head: "Raummächtigkeit",
+    pos: "noun",
+    gloss: "spatial power / grandeur of massed space (Moeller’s characterization of Schlüter’s monumental Baroque architecture)",
+  },
+  {
+    head: "Formgebung",
+    pos: "noun",
+    gloss: "form-giving, shaping, artistic or political design",
+  },
+  {
+    head: "Hofgesellschaft",
+    pos: "noun",
+    gloss: "court society: the aristocratic courtly milieu of absolutist Europe",
+  },
+  {
+    head: "Beamtentum",
+    pos: "noun",
+    gloss: "civil service / officialdom: the disciplined Prussian administrative corps created under Frederick William I",
+  },
+  {
+    head: "Soldatentum",
+    pos: "noun",
+    gloss: "soldierdom, military ethos and vocation",
+  },
+  {
+    head: "stabilieren",
+    pos: "verb",
+    gloss: "to establish firmly, stabilize (18th-century German/French verb famously used by Frederick William I: “die Souveränität stabilieren wie einen rocher de bronze”)",
+  },
+  {
+    head: "antikisch",
+    pos: "adjective",
+    gloss: "antique-like, imitating classical Greco-Roman forms",
+  },
+  {
+    head: "Weltrevolution",
+    pos: "noun",
+    gloss: "world revolution: the Marxist-Bolshevik goal of international proletarian revolution, analyzed and rejected by Moeller in Das dritte Reich Ch. V",
+  },
+  {
+    head: "Revolutionsdemokratie",
+    pos: "noun",
+    gloss: "revolutionary democracy: Moeller’s label for the Weimar Republic founded out of the November 1918 collapse",
+  },
+  {
+    head: "Volksstaat",
+    pos: "noun",
+    gloss: "people’s state: a polity grounded in the nation as an organic whole rather than partisan or dynastic faction",
+  },
+  {
+    head: "Ständestaat",
+    pos: "noun",
+    gloss: "corporate / estates state: a polity structured by vocational estates and self-governing corporations rather than parliamentary parties",
+  },
+  {
+    head: "Körperschaftsgedanke",
+    pos: "noun",
+    gloss: "corporative idea: the political principle of organizing society through vocational bodies, guilds, and local self-government",
+  },
+  {
+    head: "körperschaftlich",
+    pos: "adjective",
+    gloss: "corporative, organized by corporate bodies or estates",
+  },
+  {
+    head: "Parlamentsstaat",
+    pos: "noun",
+    gloss: "parliamentary state (Moeller’s pejorative term for a state subordinated to parliamentary party bargaining)",
+  },
+  {
+    head: "Parteiherrschaft",
+    pos: "noun",
+    gloss: "party rule, domination of the state by competing political parties",
+  },
+  {
+    head: "Selbstverwaltung",
+    pos: "noun",
+    gloss: "self-government, local and municipal self-administration (Stein’s 1808 Prussian reform tradition)",
+  },
+  {
+    head: "Leistungsgemeinschaft",
+    pos: "noun",
+    gloss: "community of achievement / productive community uniting employers and workers in shared national output",
+  },
+  {
+    head: "Betriebsfamilie",
+    pos: "noun",
+    gloss: "enterprise-family: Moeller’s vision of the industrial workplace as an organic cooperative community rather than a site of class warfare",
+  },
+  {
+    head: "Erbweisheit",
+    pos: "noun",
+    gloss: "inherited wisdom, accumulated traditional statecraft passed down across generations",
+  },
+  {
+    head: "Schwatzbude",
+    pos: "noun",
+    gloss: "talking-shop, chatter-booth (pejorative anti-parliamentary epithet for the Reichstag)",
+  },
+  {
+    head: "Mehrheitssozialist",
+    pos: "noun",
+    gloss: "Majority Socialist (MSPD): the moderate main wing of German Social Democracy that supported the 1914 war credits and led the 1918–1919 Weimar coalition, contrasted with the Independent Socialists (USPD)",
+  },
+  {
+    head: "Betriebswert",
+    pos: "noun",
+    gloss: "operational / enterprise value: Moeller’s counter-concept to Marx’s surplus value, crediting management, organization, and collective enterprise alongside manual labor",
+  },
+  {
+    head: "Führerdaimonion",
+    pos: "noun",
+    gloss: "leader’s daimonion: the innate, fateful inner calling of a true political leader (combining Führer with Socrates’ daimonion)",
+  },
+  {
+    head: "Führerschaft",
+    pos: "noun",
+    gloss: "leadership, body or principle of political leaders",
+  },
+  {
+    head: "Wirklichkeitsreich",
+    pos: "noun",
+    gloss: "realm of reality: a political empire grounded in concrete historical necessity rather than utopian doctrine",
+  },
+  {
+    head: "dazuhälterisch",
+    pos: "adjective",
+    gloss: "holding-fast, thriftily conserving, preserving one’s substance (Moeller’s coinage for the conservative temperament)",
+  },
+  {
+    head: "bevölkerungspolitisch",
+    pos: "adjective",
+    gloss: "pertaining to population policy or demographic politics (central to Moeller’s thesis on Germany’s “overpopulation” crisis)",
+  },
+  {
+    head: "monarchisch",
+    pos: "adjective",
+    gloss: "monarchical, pertaining to monarchy",
+  },
+  {
+    head: "klassenkämpferisch",
+    pos: "adjective",
+    gloss: "class-warfare, militantly oriented toward class struggle",
+  },
+  {
+    head: "nichtproletarisch",
+    pos: "adjective",
+    gloss: "non-proletarian",
+  },
+  {
+    head: "proletarisiert",
+    pos: "adjective",
+    gloss: "proletarianized, reduced to propertyless wage-dependent status",
+  },
+  {
+    head: "Klassenstaat",
+    pos: "noun",
+    gloss: "class state: a state organized around or captured by the dominance of one social class",
+  },
+  {
+    head: "Verelendungstheorie",
+    pos: "noun",
+    gloss: "immiseration theory: the Marxist doctrine that capitalism inevitably drives the working class into ever deeper poverty",
+  },
+  {
+    head: "Konstitutionalismus",
+    pos: "noun",
+    gloss: "constitutionalism: government limited by a written constitution and representative chambers",
+  },
+  {
+    head: "konstitutionell",
+    pos: "adjective",
+    gloss: "constitutional",
+  },
+  {
+    head: "Internationalist",
+    pos: "noun",
+    gloss: "internationalist: advocate of transnational class or humanitarian solidarity over the nation-state",
+  },
+  {
+    head: "Arbeiterregierung",
+    pos: "noun",
+    gloss: "workers’ government, labor administration",
+  },
+  {
+    head: "Weltdemokratie",
+    pos: "noun",
+    gloss: "world democracy: the Wilsonian/Allied ideological project of universalizing Western parliamentary democracy",
+  },
+  {
+    head: "Weltlage",
+    pos: "noun",
+    gloss: "world situation, global geopolitical conjuncture",
+  },
+  {
+    head: "Mittelmäßigkeit",
+    pos: "noun",
+    gloss: "mediocrity, average level without distinction",
+  },
+  {
+    head: "Wirtschaftsform",
+    pos: "noun",
+    gloss: "economic form, mode of economic organization",
+  },
+  {
+    head: "Teilhaftigkeit",
+    pos: "noun",
+    gloss: "participation, having a share or stake in something",
+  },
+  {
+    head: "überlieferungsmäßig",
+    pos: "adjective",
+    gloss: "traditional, rooted in historical transmission and custom",
+  },
+  {
+    head: "Machtmittel",
+    pos: "noun",
+    gloss: "instrument or means of power",
+  },
+  {
+    head: "Machtaufrichtung",
+    pos: "noun",
+    gloss: "erection or establishment of political power",
+  },
+  {
+    head: "Werbekraft",
+    pos: "noun",
+    gloss: "recruiting power, persuasive appeal, attractiveness of a movement or idea",
+  },
+  {
+    head: "Vertreterschaft",
+    pos: "noun",
+    gloss: "body of representatives, representative delegation",
+  },
+  {
+    head: "Ebenbürtigkeit",
+    pos: "noun",
+    gloss: "equal rank, peerage, equality of standing",
+  },
+  {
+    head: "Rationalist",
+    pos: "noun",
+    gloss: "rationalist: adherent of abstract reason divorced from tradition or organic life",
+  },
+  {
+    head: "syndikalistisch",
+    pos: "adjective",
+    gloss: "syndicalist: pertaining to revolutionary trade-union direct action and producer self-management",
+  },
+  {
+    head: "Produktionsverhältnis",
+    pos: "noun",
+    gloss: "relation of production (Marxist term for the social and property relations structuring economic production)",
+  },
+  {
+    head: "Schicksalsverbundenheit",
+    pos: "noun",
+    gloss: "community of destiny, shared binding fate",
+  },
+  {
+    head: "Umschichtung",
+    pos: "noun",
+    gloss: "social restratification, shifting of class strata",
+  },
+  {
+    head: "Daseinsrecht",
+    pos: "noun",
+    gloss: "right to exist, legitimacy of existence",
+  },
+  {
+    head: "Befreiungskrieg",
+    pos: "noun",
+    gloss: "War of Liberation (especially the 1813–1815 German uprising against Napoleon)",
+  },
+  {
+    head: "Aussauger",
+    pos: "noun",
+    gloss: "exploiter, bloodsucker, one who drains another dry",
+  },
+  {
+    head: "Arbeitsgelegenheit",
+    pos: "noun",
+    gloss: "opportunity for work, employment availability",
+  },
+  {
+    head: "Einebnung",
+    pos: "noun",
+    gloss: "leveling, flattening out of social or cultural distinctions",
+  },
+  {
+    head: "Wertgefühl",
+    pos: "noun",
+    gloss: "sense of value, moral-aesthetic valuation",
+  },
+  {
+    head: "Bevölkerungsverhältnis",
+    pos: "noun",
+    gloss: "demographic ratio, population condition",
+  },
+  {
+    head: "Bevölkerungszunahme",
+    pos: "noun",
+    gloss: "population growth, demographic increase",
+  },
+  {
+    head: "Handarbeiter",
+    pos: "noun",
+    gloss: "manual laborer, blue-collar worker",
+  },
+  {
+    head: "Bedenkenlosigkeit",
+    pos: "noun",
+    gloss: "unscrupulousness, recklessness, freedom from hesitation",
+  },
+  {
+    head: "Bedrängung",
+    pos: "noun",
+    gloss: "harassment, pressure, distress, straitening",
+  },
+  {
+    head: "Bravheit",
+    pos: "noun",
+    gloss: "stolid honesty, dutiful respectability (often mildly ironic: worthy plainness)",
+  },
+  {
+    head: "Unbegreiflichkeit",
+    pos: "noun",
+    gloss: "incomprehensibility, unfathomable mystery",
+  },
+  {
+    head: "Ratlosigkeit",
+    pos: "noun",
+    gloss: "helplessness, perplexity, being at a loss",
+  },
+  {
+    head: "Massivität",
+    pos: "noun",
+    gloss: "massiveness, heavy monumental solidity",
+  },
+  {
+    head: "Menschenkraft",
+    pos: "noun",
+    gloss: "human strength, manpower, human vital energy",
+  },
+  {
+    head: "unschöpferisch",
+    pos: "adjective",
+    gloss: "uncreative, barren, merely imitative",
+  },
+  {
+    head: "lebensgeschichtlich",
+    pos: "adjective",
+    gloss: "biographical, pertaining to a lived historical course",
+  },
+  {
+    head: "spartakistisch",
+    pos: "adjective",
+    gloss: "Spartacist: pertaining to the revolutionary Marxist Spartakusbund (Rosa Luxemburg, Karl Liebknecht) of 1918–1919",
+  },
+  {
+    head: "manchesterlich",
+    pos: "adjective",
+    gloss: "Manchester-liberal: pertaining to laissez-faire free-market capitalism",
+  },
+  {
+    head: "staatspolitisch",
+    pos: "adjective",
+    gloss: "pertaining to statecraft and the politics of the state",
+  },
+  {
+    head: "parteimäßig",
+    pos: "adjective",
+    gloss: "partisan, organized along political-party lines",
+  },
+  {
+    head: "geistespolitisch",
+    pos: "adjective",
+    gloss: "ideological-cultural, pertaining to the politics of spirit and intellect",
+  },
+  {
+    head: "residenzlich",
+    pos: "adjective",
+    gloss: "characteristic of a princely residence city (Residenzstadt)",
+  },
+  {
+    head: "allzumenschlich",
+    pos: "adjective",
+    gloss: "all-too-human (Nietzschean echo: Menschliches, Allzumenschliches)",
+  },
+  {
+    head: "cäsarisch",
+    pos: "adjective",
+    gloss: "Caesarean, imperial, commanding in the Roman manner",
+  },
+  {
+    head: "klötzern",
+    pos: "adjective",
+    gloss: "wooden, blockish, clumsy and crude (rare adjective from Klotz “block”, parallel to hölzern)",
+  },
+  // Waves 5–6 — Ernst Jünger (Das abenteuerliche Herz, 2. Fassung, Parts IV–V)
+  {
+    head: "Symbolkreis",
+    pos: "noun",
+    gloss: "circle of symbols: in Jünger’s late Capriccios, a closed constellation of emblematic figures and correspondences governed by an underlying mythic law",
+  },
+  {
+    head: "Zeichenkreis",
+    pos: "noun",
+    gloss: "circle of signs: a finite web of emblems and omens decipherable by symbolic intuition",
+  },
+  {
+    head: "Vexierbild",
+    pos: "noun",
+    gloss: "puzzle picture, hidden-figure drawing: Jünger’s metaphor (attributed to Nigromontanus) for a visible scene in which a second, occult order suddenly snaps into view",
+  },
+  {
+    head: "Lebensblindheit",
+    pos: "noun",
+    gloss: "life-blindness: Jünger’s term for the existential numbness that fails to register the presence of living creatures or danger until death breaks the spell",
+  },
+  {
+    head: "Kothurn",
+    pos: "noun",
+    gloss: "cothurnus / buskin: thick-soled boot worn by ancient tragic actors, used figuratively for elevated tragic grandeur",
+  },
+  {
+    head: "Tapetum",
+    pos: "noun",
+    gloss: "tapetum (Latin, specifically tapetum nigrum / lucidum): dark pigmented or light-reflecting membrane at the back of the eye",
+  },
+  {
+    head: "Torvet",
+    pos: "noun",
+    gloss: "Torget / Torvet (Norwegian, “the market square”): the famous harbourside fish market in Bergen, Norway, setting of Jünger’s Der schwarze Sey",
+  },
+  {
+    head: "Fama",
+    pos: "noun",
+    gloss: "Fama (Latin): rumor, public renown, personified goddess of fame and report",
+  },
+  {
+    head: "Assignatenwirtschaft",
+    pos: "noun",
+    gloss: "assignat economy: inflationary paper-money regime (after the French Revolutionary assignats), Jünger’s metaphor for debased modern currency and spiritual value",
+  },
+  {
+    head: "Capriccio",
+    pos: "noun",
+    gloss: "capriccio: brief, whimsical yet incisive imaginative sketch or fantasy piece (subtitle of Das abenteuerliche Herz, 2nd ed.)",
+  },
+  {
+    head: "horoskopisch",
+    pos: "adjective",
+    gloss: "horoscopic, reading fate and hidden correspondences from constellations of signs",
+  },
+  {
+    head: "Traumbild",
+    pos: "noun",
+    gloss: "dream-image, visionary apparition",
+  },
+  {
+    head: "Gradeinteilung",
+    pos: "noun",
+    gloss: "graduation, division into degrees or calibrated scale marks",
+  },
+  {
+    head: "Nachtschlaf",
+    pos: "noun",
+    gloss: "night’s sleep, nocturnal slumber",
+  },
+  {
+    head: "Menschenauge",
+    pos: "noun",
+    gloss: "human eye",
+  },
+  {
+    head: "Kampfplatz",
+    pos: "noun",
+    gloss: "battleground, arena of combat",
+  },
+  {
+    head: "Grundmotiv",
+    pos: "noun",
+    gloss: "basic motif, underlying theme",
+  },
+  {
+    head: "Gesamteindruck",
+    pos: "noun",
+    gloss: "overall impression, total visual or atmospheric effect",
+  },
+  {
+    head: "Puppenspiel",
+    pos: "noun",
+    gloss: "puppet play, marionette theater",
+  },
+  {
+    head: "Gegenspiel",
+    pos: "noun",
+    gloss: "counterplay, opposing movement or foil",
+  },
+  {
+    head: "Perpetuum",
+    pos: "noun",
+    gloss: "perpetuum (in Perpetuum mobile): perpetual motion machine or endless self-sustaining cycle",
+  },
+  {
+    head: "Daimon",
+    pos: "noun",
+    gloss: "daimon (Greek δαίμων): guiding tutelary spirit, indwelling genius or destiny",
+  },
+  {
+    head: "Dombau",
+    pos: "noun",
+    gloss: "cathedral building, monumental church architecture",
+  },
+  {
+    head: "Frauenkirche",
+    pos: "noun",
+    gloss: "Church of Our Lady (notably George Bähr’s Baroque Frauenkirche in Dresden)",
+  },
+  {
+    head: "unvermerkt",
+    pos: "adjective",
+    gloss: "unnoticed, imperceptibly, without attracting attention",
+  },
+  {
+    head: "landsknechthaft",
+    pos: "adjective",
+    gloss: "swashbuckling, in the manner of Renaissance mercenary soldiers (Landsknechte)",
+  },
+  {
+    head: "gequadert",
+    pos: "adjective",
+    gloss: "dressed in ashlar blocks, checkered or squared in stonework",
+  },
+  {
+    head: "gekörnt",
+    pos: "adjective",
+    gloss: "grained, granular, finely textured",
+  },
+  {
+    head: "schattenlos",
+    pos: "adjective",
+    gloss: "shadowless, casting no shadow",
+  },
+  {
+    head: "schonungslos",
+    pos: "adjective",
+    gloss: "merciless, unsparing, ruthless",
+  },
+  {
+    head: "ruhmlos",
+    pos: "adjective",
+    gloss: "inglorious, without fame or renown",
+  },
+  {
+    head: "durchglühen",
+    pos: "verb",
+    gloss: "to glow through, imbue with incandescent heat or passion",
+  },
+  {
+    head: "durchgeistigen",
+    pos: "verb",
+    gloss: "to spiritualize, permeate with intellect and spirit",
+  },
+  {
+    head: "bewachsen",
+    pos: "adjective",
+    gloss: "overgrown, covered with vegetation",
+  },
+  {
+    head: "ausgebrannt",
+    pos: "adjective",
+    gloss: "burned out, gutted, exhausted of flame",
+  },
+  {
+    head: "anheim",
+    pos: "particle",
+    gloss: "separable verbal prefix/particle in anheimfallen (“to fall prey to”) and anheimgeben/anheimstellen (“to leave to someone’s discretion”)",
+  },
+  // Waves 5–6 — Hans Freyer (Soziologie als Wirklichkeitswissenschaft I §§ 8–9 & Anm., II §§ 1–3)
+  {
+    head: "Rechtsphilosophie",
+    pos: "noun",
+    gloss: "Philosophy of Right: specifically G. W. F. Hegel’s Grundlinien der Philosophie des Rechts (1821), Freyer’s touchstone for the emergence of modern civil society",
+  },
+  {
+    head: "Comte",
+    pos: "noun",
+    gloss: "Auguste Comte (1798–1857): French founder of positivism and sociology, author of the law of three stages and social statics/dynamics",
+  },
+  {
+    head: "Kultursoziologie",
+    pos: "noun",
+    gloss: "sociology of culture: Alfred Weber’s historical-sociological program distinguishing social process, civilization process, and cultural movement (analyzed in Ch. II § 3)",
+  },
+  {
+    head: "Geschichtssoziologie",
+    pos: "noun",
+    gloss: "historical sociology: Alfred Weber’s alternative name for his Kultursoziologie, analyzing historical wholes (Geschichtskörper) rather than abstract laws",
+  },
+  {
+    head: "Wissenssoziologie",
+    pos: "noun",
+    gloss: "sociology of knowledge (Max Scheler, Karl Mannheim): inquiry into the existential/social rootedness (Seinsgebundenheit) of ideas and thought-styles",
+  },
+  {
+    head: "Ideologienlehre",
+    pos: "noun",
+    gloss: "theory of ideology: Marxist and post-Marxist analysis of ideas as expressions or masks of social class location (Freyer’s Anmerkung to Ch. I)",
+  },
+  {
+    head: "Realsoziologie",
+    pos: "noun",
+    gloss: "sociology of real factors (Max Scheler’s term): study of material drives (blood, power, economy) conditioning the realization of ideal culture",
+  },
+  {
+    head: "Realdialektik",
+    pos: "noun",
+    gloss: "real dialectic: Marx and Stein’s historical dialectic driven by concrete social forces and class tensions rather than pure concepts (contrasted with Idealdialektik)",
+  },
+  {
+    head: "realdialektisch",
+    pos: "adjective",
+    gloss: "real-dialectical, operating through concrete historical contradictions rather than logical concepts alone",
+  },
+  {
+    head: "Idealdialektik",
+    pos: "noun",
+    gloss: "ideal dialectic: purely conceptual or spiritual dialectic (as in Hegel’s system of Idea), contrasted by Freyer with Realdialektik",
+  },
+  {
+    head: "Ethoswissenschaft",
+    pos: "noun",
+    gloss: "science of ethos: a discipline grounded in practical existential commitment and historical responsibility rather than detached contemplation",
+  },
+  {
+    head: "Seinslage",
+    pos: "noun",
+    gloss: "existential / social location: an actor’s or thinker’s concrete position within a historical social structure (key term in Mannheim and Freyer’s ideology discussion)",
+  },
+  {
+    head: "Seinsgebundenheit",
+    pos: "noun",
+    gloss: "existential determination / rootedness in being: Karl Mannheim’s central category for how all social thought is bound to a concrete historical standpoint",
+  },
+  {
+    head: "Unbündigkeit",
+    pos: "noun",
+    gloss: "non-bindingness, lack of authoritative validity (Freyer’s term for thought reduced to mere ideology without existential commitment)",
+  },
+  {
+    head: "Gesellschaftsprozess",
+    pos: "noun",
+    gloss: "social process (Gesellschaftsprozeß): in Alfred Weber, the vital, instinctual-volitional structuring of concrete societies; in Franz Oppenheimer, the causal dynamics of group action",
+  },
+  {
+    head: "Zivilisationsprozess",
+    pos: "noun",
+    gloss: "civilization process (Zivilisationsprozeß): in Alfred Weber’s three-sphere model, the cumulative, universally transferable progress of science, technology, and rational organization",
+  },
+  {
+    head: "Kulturprozess",
+    pos: "noun",
+    gloss: "cultural process (Kulturprozeß): in Alfred Weber, the unique, non-cumulative, soul-expressive creations of art, religion, and philosophy within each historical body",
+  },
+  {
+    head: "Zivilisationsbewegung",
+    pos: "noun",
+    gloss: "movement of civilization: Alfred Weber’s term for the unilinear advance of technical-scientific rationality across history",
+  },
+  {
+    head: "zivilisatorisch",
+    pos: "adjective",
+    gloss: "civilizational, pertaining to technical-rational civilization (as opposed to creative culture)",
+  },
+  {
+    head: "Geschichtskörper",
+    pos: "noun",
+    gloss: "historical body: Alfred Weber’s term for a distinct, bounded historical civilization-whole (e.g. ancient Egypt, Babylonia, Greece, the West)",
+  },
+  {
+    head: "Gesellschaftskörper",
+    pos: "noun",
+    gloss: "social body, society conceived as a living structural whole",
+  },
+  {
+    head: "Gesellschaftsklasse",
+    pos: "noun",
+    gloss: "social class",
+  },
+  {
+    head: "Gesellschaftsentwicklung",
+    pos: "noun",
+    gloss: "social development, historical evolution of society",
+  },
+  {
+    head: "Consensus",
+    pos: "noun",
+    gloss: "consensus (Latin; Comte’s consensus universel and Oppenheimer’s social cohesion): mutual agreement and functional harmony binding social parts into a whole",
+  },
+  {
+    head: "Dissensus",
+    pos: "noun",
+    gloss: "dissensus (Latin): structural discord, conflict, or breakdown of social consensus",
+  },
+  {
+    head: "Imperfektum",
+    pos: "noun",
+    gloss: "imperfect tense (contrasted by Freyer with Perfektum): emblem of ongoing, unfinished historical becoming in which sociology stands",
+  },
+  {
+    head: "Umsprung",
+    pos: "noun",
+    gloss: "sudden qualitative leap / dialectical reversal (Umschlag / Umsprung from one historical stage or category into another)",
+  },
+  {
+    head: "umspringen",
+    pos: "verb",
+    gloss: "to flip over, leap suddenly into its opposite (dialectical reversal)",
+  },
+  {
+    head: "weitertreibend",
+    pos: "adjective",
+    gloss: "driving onward, propelling historical development forward",
+  },
+  {
+    head: "Gegenbewegung",
+    pos: "noun",
+    gloss: "counter-movement, opposing historical or aesthetic current",
+  },
+  {
+    head: "Gegenkraft",
+    pos: "noun",
+    gloss: "counter-force, opposing power",
+  },
+  {
+    head: "Gleichgewichtslage",
+    pos: "noun",
+    gloss: "state of equilibrium, point of balance in a social or physical system",
+  },
+  {
+    head: "Zeitfolge",
+    pos: "noun",
+    gloss: "temporal sequence, irreversible chronological succession",
+  },
+  {
+    head: "Geschichtsdenken",
+    pos: "noun",
+    gloss: "historical thinking, consciousness of historical becoming",
+  },
+  {
+    head: "Gebundenheit",
+    pos: "noun",
+    gloss: "boundedness, tie, existential or structural commitment",
+  },
+  {
+    head: "kategorial",
+    pos: "adjective",
+    gloss: "categorial, pertaining to fundamental logical or ontological categories",
+  },
+  {
+    head: "unwegdenkbar",
+    pos: "adjective",
+    gloss: "impossible to think away, conceptually indispensable",
+  },
+  {
+    head: "Freiheitsstufe",
+    pos: "noun",
+    gloss: "stage of freedom (in Hegel’s philosophy of history, successive epochs of realized freedom)",
+  },
+  {
+    head: "Menschennatur",
+    pos: "noun",
+    gloss: "human nature",
+  },
+  {
+    head: "Strukturbegriff",
+    pos: "noun",
+    gloss: "structural concept: a sociological concept capturing a concrete historical structure rather than an ahistorical universal",
+  },
+  {
+    head: "Lebenseinheit",
+    pos: "noun",
+    gloss: "living unity, organic unit of life or society",
+  },
+  {
+    head: "Statik",
+    pos: "noun",
+    gloss: "statics: study of equilibrium and stable structures (in Comte and Oppenheimer, social statics contrasted with social dynamics)",
+  },
+  {
+    head: "Rückwirkung",
+    pos: "noun",
+    gloss: "retroactive effect, reciprocal feedback impact",
+  },
+  {
+    head: "Entwicklungsgesetz",
+    pos: "noun",
+    gloss: "law of development, evolutionary law governing historical stages",
+  },
+  {
+    head: "Entwicklungsmechanik",
+    pos: "noun",
+    gloss: "developmental mechanics (borrowed from Wilhelm Roux’s embryology for causal-mechanical theories of social evolution)",
+  },
+  {
+    head: "Entwicklungsprodukt",
+    pos: "noun",
+    gloss: "product of development, evolved historical result",
+  },
+  {
+    head: "Erkenntnisform",
+    pos: "noun",
+    gloss: "form of cognition, mode of knowing",
+  },
+  {
+    head: "Erkenntnisobjekt",
+    pos: "noun",
+    gloss: "object of knowledge, epistemic object",
+  },
+  {
+    head: "Gruppenhandeln",
+    pos: "noun",
+    gloss: "group action, collective social conduct (Franz Oppenheimer’s basic unit of sociological analysis)",
+  },
+  {
+    head: "Gruppeninteresse",
+    pos: "noun",
+    gloss: "group interest, shared material or political aim of a social group",
+  },
+  {
+    head: "Historisierung",
+    pos: "noun",
+    gloss: "historicization: reframing supposedly timeless forms or ideas as products of historical time",
+  },
+  {
+    head: "Umdenkung",
+    pos: "noun",
+    gloss: "rethinking, conceptual transformation or reinterpretation",
+  },
+  {
+    head: "Ideenlage",
+    pos: "noun",
+    gloss: "constellation of ideas, intellectual situation of an epoch",
+  },
+  {
+    head: "Kulturschöpfung",
+    pos: "noun",
+    gloss: "cultural creation, spiritual work of a culture",
+  },
+  {
+    head: "Lebenswirklichkeit",
+    pos: "noun",
+    gloss: "living reality, concrete reality of lived human existence",
+  },
+  {
+    head: "Logoslehre",
+    pos: "noun",
+    gloss: "doctrine of Logos, theory treating cultural creations purely as timeless meaning-structures",
+  },
+  {
+    head: "Prägnanz",
+    pos: "noun",
+    gloss: "concision, pregnant clarity, sharp expressive precision",
+  },
+  {
+    head: "Naturalismus",
+    pos: "noun",
+    gloss: "naturalism: philosophical reduction of historical/spiritual phenomena to natural-scientific causes, or lifelike realism in art",
+  },
+  {
+    head: "Ausmünzung",
+    pos: "noun",
+    gloss: "minting, coining into currency (figuratively: working out or exploiting an idea in detail)",
+  },
+  {
+    head: "Enzyklopädist",
+    pos: "noun",
+    gloss: "Encyclopédiste: French Enlightenment philosopher associated with Diderot and d’Alembert’s Encyclopédie",
+  },
+  {
+    head: "Gedankenmasse",
+    pos: "noun",
+    gloss: "body or mass of thought, accumulated stock of ideas",
+  },
+  {
+    head: "Gesamtanlage",
+    pos: "noun",
+    gloss: "overall layout, general architectural or systematic plan",
+  },
+  {
+    head: "Eigengesetzlichkeit",
+    pos: "noun",
+    gloss: "autonomy, governance by immanent laws of its own sphere",
+  },
+  {
+    head: "Begriffswelt",
+    pos: "noun",
+    gloss: "conceptual world, universe of concepts",
+  },
+  {
+    head: "Bewusstseinsphilosophie",
+    pos: "noun",
+    gloss: "philosophy of consciousness (Bewußtseinsphilosophie): modern epistemological tradition taking the knowing subject as primary",
+  },
+  {
+    head: "Antithesis",
+    pos: "noun",
+    gloss: "antithesis (dialectical negation opposing a thesis)",
+  },
+  {
+    head: "Anschauungsweise",
+    pos: "noun",
+    gloss: "way of viewing, mode of intuition or outlook",
+  },
+  {
+    head: "Abstraktionsrichtung",
+    pos: "noun",
+    gloss: "direction of abstraction, line along which a science abstracts concepts from concrete reality",
+  },
+  {
+    head: "Akademieabhandlung",
+    pos: "noun",
+    gloss: "Academy treatise / memoir (published in the proceedings of a royal academy of sciences)",
+  },
+  {
+    head: "Aufhellung",
+    pos: "noun",
+    gloss: "elucidation, clarification, illumination of an obscure phenomenon",
+  },
+  {
+    head: "Denkmittel",
+    pos: "noun",
+    gloss: "instrument of thought, conceptual tool",
+  },
+  {
+    head: "Denkrichtung",
+    pos: "noun",
+    gloss: "school or direction of thought",
+  },
+  {
+    head: "Durchbildung",
+    pos: "noun",
+    gloss: "thorough formation, complete artistic or conceptual working-out",
+  },
+  {
+    head: "Durchforschung",
+    pos: "noun",
+    gloss: "thorough investigation, systematic exploration",
+  },
+  {
+    head: "Einengung",
+    pos: "noun",
+    gloss: "narrowing, constriction, restriction of scope",
+  },
+  {
+    head: "zeitgebunden",
+    pos: "adjective",
+    gloss: "time-bound, tied to a specific historical epoch",
+  },
+  {
+    head: "naturhaft",
+    pos: "adjective",
+    gloss: "natural, elemental, rooted in raw nature",
+  },
+  {
+    head: "naturgesetzlich",
+    pos: "adjective",
+    gloss: "governed by laws of nature, nomothetic",
+  },
+  {
+    head: "willensmäßig",
+    pos: "adjective",
+    gloss: "volitional, pertaining to the will",
+  },
+  {
+    head: "wesenhaft",
+    pos: "adjective",
+    gloss: "essential, grounded in inner essence (Wesen)",
+  },
+  {
+    head: "beschreibbar",
+    pos: "adjective",
+    gloss: "describable, amenable to empirical description",
+  },
+  {
+    head: "auflösbar",
+    pos: "adjective",
+    gloss: "resolvable, reducible into constituent elements",
+  },
+  {
+    head: "erklärbar",
+    pos: "adjective",
+    gloss: "explicable, open to causal explanation",
+  },
+  {
+    head: "unerklärbar",
+    pos: "adjective",
+    gloss: "inexplicable, resisting causal explanation",
+  },
+  {
+    head: "konstruierbar",
+    pos: "adjective",
+    gloss: "constructible, capable of systematic rational construction",
+  },
+  {
+    head: "freischwebend",
+    pos: "adjective",
+    gloss: "free-floating (Alfred Weber & Karl Mannheim’s famous freischwebende Intelligenz: socially unattached intelligentsia)",
+  },
+  {
+    head: "historisierend",
+    pos: "adjective",
+    gloss: "historicizing, viewing phenomena through historical relativity",
+  },
+  {
+    head: "kausalwissenschaftlich",
+    pos: "adjective",
+    gloss: "causal-scientific, explaining phenomena strictly via natural cause-and-effect laws",
+  },
+  {
+    head: "sinndeutend",
+    pos: "adjective",
+    gloss: "meaning-interpreting, hermeneutic",
+  },
+  {
+    head: "systembildend",
+    pos: "adjective",
+    gloss: "system-forming, architectonic",
+  },
+  {
+    head: "seinsmäßig",
+    pos: "adjective",
+    gloss: "ontological / existential, pertaining to concrete social being (Sein)",
+  },
+  {
+    head: "hegelisch",
+    pos: "adjective",
+    gloss: "Hegelian, belonging to the philosophy of G. W. F. Hegel",
+  },
+  {
+    head: "geschichtsbildend",
+    pos: "adjective",
+    gloss: "history-forming, actively shaping historical reality",
+  },
+  {
+    head: "terminologisch",
+    pos: "adjective",
+    gloss: "terminological, pertaining to technical vocabulary",
+  },
+  {
+    head: "auseinanderlegen",
+    pos: "verb",
+    gloss: "to lay apart, analyze systematically into component parts",
+  },
+  {
+    head: "umstülpen",
+    pos: "verb",
+    gloss: "to turn inside out / upside down (echoing Marx’s famous claim to invert Hegel’s dialectic)",
+  },
+  {
+    head: "ineinssetzen",
+    pos: "verb",
+    gloss: "to identify, equate, fuse into one",
+  },
+  {
+    head: "historisieren",
+    pos: "verb",
+    gloss: "to historicize, place within irreversible historical time",
+  },
+  {
+    head: "logisieren",
+    pos: "verb",
+    gloss: "to logicize, reduce living reality to timeless logical relations",
+  },
+  {
+    head: "rezipieren",
+    pos: "verb",
+    gloss: "to receive, adopt intellectually (from an earlier thinker or tradition)",
+  },
+  {
+    head: "nachkonstruieren",
+    pos: "verb",
+    gloss: "to reconstruct conceptually after the fact",
+  },
+  // Waves 5–6 — Oswald Spengler (Urfragen IV. Bewegung und Zeitgefühl & V. Individuum und Generation)
+  {
+    head: "Ortsveränderung",
+    pos: "noun",
+    gloss: "change of place, spatial locomotion: Spengler’s name for the spatialized, dead abstraction by which physics tries—and fails—to grasp living movement",
+  },
+  {
+    head: "tierhaft",
+    pos: "adjective",
+    gloss: "animal-like, pertaining to mobile animal existence (contrasted by Spengler with pflanzenhaft “plant-like”)",
+  },
+  {
+    head: "pflanzenhaft",
+    pos: "adjective",
+    gloss: "plant-like, rooted, cosmic-vegetative: Spengler’s category for grounded, cyclical, unselfconscious life",
+  },
+  {
+    head: "körperhaft",
+    pos: "adjective",
+    gloss: "bodily, corporeal, having solid spatial mass",
+  },
+  {
+    head: "sonnenhaft",
+    pos: "adjective",
+    gloss: "sun-like (echoing Goethe’s “Wär’ nicht das Auge sonnenhaft”): sharing the solar nature of light",
+  },
+  {
+    head: "erdverbunden",
+    pos: "adjective",
+    gloss: "earthbound, rooted in the earth and landscape",
+  },
+  {
+    head: "Sehbild",
+    pos: "noun",
+    gloss: "visual image: the immediate optical picture given to the eye, distinct from the conceptual world-picture",
+  },
+  {
+    head: "Sehraum",
+    pos: "noun",
+    gloss: "visual space: the luminous depth-space opened by sight, contrasted by Spengler with Tastraum (tactile space) and Denkraum (thought-space)",
+  },
+  {
+    head: "Tastraum",
+    pos: "noun",
+    gloss: "tactile space: immediate bodily resistance-space experienced by touch and hand",
+  },
+  {
+    head: "Denkraum",
+    pos: "noun",
+    gloss: "thought-space: abstract mathematical/conceptual space constructed by human reason",
+  },
+  {
+    head: "Uhrenzeit",
+    pos: "noun",
+    gloss: "clock time: mechanically measured, spatialized time, contrasted by Spengler with lived sense of time (Zeitgefühl)",
+  },
+  {
+    head: "Bewegungsproblem",
+    pos: "noun",
+    gloss: "problem of movement: the central aporia of Urfragen Ch. IV—how directed living motion defies Eleatic and mechanical spatial concepts",
+  },
+  {
+    head: "Bewegtwerden",
+    pos: "noun",
+    gloss: "being-moved: passive motion imparted from outside, contrasted with active self-motion (Sichbewegen)",
+  },
+  {
+    head: "Bewegungsform",
+    pos: "noun",
+    gloss: "form of movement, characteristic kinetic pattern of a living species or culture",
+  },
+  {
+    head: "Erbmasse",
+    pos: "noun",
+    gloss: "hereditary substance, genetic endowment transmitted along the chain of generations",
+  },
+  {
+    head: "Idioplasma",
+    pos: "noun",
+    gloss: "idioplasm: Carl Nägeli’s 19th-century biological term for the hereditary protoplasmic substance carrying species traits",
+  },
+  {
+    head: "Generationskette",
+    pos: "noun",
+    gloss: "chain of generations: in Spengler’s Urfragen Ch. V, the true primary living stream of which individual organisms are transient nodes",
+  },
+  {
+    head: "Generationsfolge",
+    pos: "noun",
+    gloss: "succession of generations, generational sequence",
+  },
+  {
+    head: "Geschlechterkette",
+    pos: "noun",
+    gloss: "chain of lineages / generations",
+  },
+  {
+    head: "Daseinsstrom",
+    pos: "noun",
+    gloss: "stream of existence: the continuous, trans-individual river of organic life",
+  },
+  {
+    head: "Wirseele",
+    pos: "noun",
+    gloss: "We-soul: Spengler’s term for collective, group-bound soulfulness (herd, family, people, culture), contrasted with the solitary Ichseele",
+  },
+  {
+    head: "Ichseele",
+    pos: "noun",
+    gloss: "I-soul: individualized personal soulfulness emerging out of the collective Wirseele",
+  },
+  {
+    head: "Mengenseele",
+    pos: "noun",
+    gloss: "mass-soul / swarm-soul: the unified collective psyche of an animal herd, insect swarm, or human crowd",
+  },
+  {
+    head: "Kulturseele",
+    pos: "noun",
+    gloss: "culture-soul: the overarching living spiritual organism animating each of Spengler’s high cultures",
+  },
+  {
+    head: "Gerousia",
+    pos: "noun",
+    gloss: "Gerousia (Greek γερουσία): Spartan council of elders, cited by Spengler as an emblem of generational authority",
+  },
+  {
+    head: "Lichtwiderstand",
+    pos: "noun",
+    gloss: "light-resistance: Spengler’s term for the tactile opacity of bodies that reflect light and make visual perception possible",
+  },
+  {
+    head: "Wachseinsverbindung",
+    pos: "noun",
+    gloss: "waking-being bond: conscious communicative link between separate waking-beings (as opposed to unconscious cosmic kinship)",
+  },
+  {
+    head: "Numen",
+    pos: "noun",
+    gloss: "numen (Latin): uncanny indwelling divine power felt directly in places, phenomena, or fate",
+  },
+  {
+    head: "Stadtmensch",
+    pos: "noun",
+    gloss: "city-dweller, metropolitan human type uprooted from rural landscape",
+  },
+  {
+    head: "Religiosität",
+    pos: "noun",
+    gloss: "religiosity, deep religious sensibility",
+  },
+  {
+    head: "Lebenszug",
+    pos: "noun",
+    gloss: "vital trait, characteristic sweep or current of life",
+  },
+  {
+    head: "Eigenleben",
+    pos: "noun",
+    gloss: "independent life, autonomous inner existence",
+  },
+  {
+    head: "Gesamtwesen",
+    pos: "noun",
+    gloss: "total being, whole organism or collective entity",
+  },
+  {
+    head: "Begriffene",
+    pos: "noun",
+    gloss: "that which is grasped or comprehended conceptually",
+  },
+  {
+    head: "Darübernachdenken",
+    pos: "noun",
+    gloss: "reflecting upon something, discursive pondering after the fact",
+  },
+  {
+    head: "Albernheit",
+    pos: "noun",
+    gloss: "silliness, foolishness, triviality",
+  },
+  {
+    head: "dagewesen",
+    pos: "adjective",
+    gloss: "having existed before, past and previously experienced",
+  },
+  {
+    head: "unindividuell",
+    pos: "adjective",
+    gloss: "non-individual, impersonal, collective",
+  },
+  {
+    head: "rassenmäßig",
+    pos: "adjective",
+    gloss: "pertaining to breed, stock, or lineage (Rasse in Spengler’s cosmic-vital sense)",
+  },
+  {
+    head: "lebensfremd",
+    pos: "adjective",
+    gloss: "alien to life, divorced from living reality",
+  },
+  {
+    head: "b-d",
+    pos: "abbreviation",
+    gloss: "stages b through d (Spengler’s typological notation in Urfragen for evolutionary stages of waking-being)",
+  },
+  // High-frequency cross-corpus common words & scholarly abbreviations (Waves 5–6)
+  {
+    head: "d.",
+    pos: "abbreviation",
+    gloss: "German abbreviation for der / die / das / des (“the”) or das heißt (d. h., “that is”)",
+  },
+  {
+    head: "ff",
+    pos: "abbreviation",
+    gloss: "and following pages/sections (ff. = folgende)",
+  },
+  {
+    head: "T.",
+    pos: "abbreviation",
+    gloss: "abbreviation for Teil (“part”; e.g. z. T. = zum Teil “in part”)",
+  },
+  {
+    head: "Innerste",
+    pos: "noun",
+    gloss: "innermost core, deepest interior or heart",
+  },
+  {
+    head: "erfaßbar",
+    pos: "adjective",
+    gloss: "graspable, comprehensible, perceptible (post-1996: erfassbar)",
+  },
+  {
+    head: "vordem",
+    pos: "adverb",
+    gloss: "formerly, previously, before that time (literary/archaic)",
+  },
+  {
+    head: "langehin",
+    pos: "adverb",
+    gloss: "for a long while, over a long stretch of time",
+  },
+  {
+    head: "leibhaft",
+    pos: "adjective",
+    gloss: "embodied, incarnate, in the flesh",
+  },
+  {
+    head: "ebendarum",
+    pos: "adverb",
+    gloss: "for that very reason, precisely therefore",
+  },
+  {
+    head: "ebensosehr",
+    pos: "adverb",
+    gloss: "just as much, equally",
+  },
+  {
+    head: "ebensoviel",
+    pos: "determiner",
+    gloss: "just as much / just as many",
+  },
+  {
+    head: "ebensowohl",
+    pos: "adverb",
+    gloss: "just as well, equally well",
+  },
+  {
+    head: "Zusammenwirken",
+    pos: "noun",
+    gloss: "cooperation, interplay, concerted working together",
+  },
+  {
+    head: "hinabsinken",
+    pos: "verb",
+    gloss: "to sink down, subside into a lower state",
+  },
+  {
+    head: "entringen",
+    pos: "verb",
+    gloss: "to wrest from, wring out of (literary)",
+  },
+  {
+    head: "hineintragen",
+    pos: "verb",
+    gloss: "to carry into, introduce or project into",
+  },
+  {
+    head: "ausspielen",
+    pos: "verb",
+    gloss: "to play out, play off against one another",
+  },
+  {
+    head: "einmünden",
+    pos: "verb",
+    gloss: "to flow into, merge or issue into",
+  },
+  {
+    head: "hinausheben",
+    pos: "verb",
+    gloss: "to lift out above, elevate beyond",
+  },
+  {
+    head: "hinausweisen",
+    pos: "verb",
+    gloss: "to point beyond, gesture past present limits",
+  },
+  {
+    head: "hindrängen",
+    pos: "verb",
+    gloss: "to press toward, drive insistently toward",
+  },
+  {
+    head: "hineinlegen",
+    pos: "verb",
+    gloss: "to place into, read or project meaning into",
+  },
+  {
+    head: "hinwegnehmen",
+    pos: "verb",
+    gloss: "to take away, remove from sight or existence",
+  },
+  {
+    head: "überschütten",
+    pos: "verb",
+    gloss: "to shower, overwhelm, heap upon",
+  },
+  {
+    head: "vorspiegeln",
+    pos: "verb",
+    gloss: "to dangle an illusion before, feign, simulate falsely",
+  },
+  {
+    head: "ausersehen",
+    pos: "verb",
+    gloss: "to single out, destine, choose in advance",
+  },
+  {
+    head: "auspreisen",
+    pos: "verb",
+    gloss: "to extol, praise aloud, tout",
+  },
+  {
+    head: "ausstreuen",
+    pos: "verb",
+    gloss: "to scatter, strew abroad, disseminate",
+  },
+  {
+    head: "durchbilden",
+    pos: "verb",
+    gloss: "to form thoroughly, develop to formal completion",
+  },
+  {
+    head: "durchgebildet",
+    pos: "adjective",
+    gloss: "thoroughly formed, maturely worked out",
+  },
+  {
+    head: "durchfluten",
+    pos: "verb",
+    gloss: "to flood through, stream through",
+  },
+  {
+    head: "durchgleiten",
+    pos: "verb",
+    gloss: "to glide through",
+  },
+  {
+    head: "einzeichnen",
+    pos: "verb",
+    gloss: "to draw in, inscribe or plot upon",
+  },
+  {
+    head: "heranschleppen",
+    pos: "verb",
+    gloss: "to drag up, haul along",
+  },
+  {
+    head: "herausarbeiten",
+    pos: "verb",
+    gloss: "to work out clearly, carve or bring into relief",
+  },
+  {
+    head: "hervortreiben",
+    pos: "verb",
+    gloss: "to push forth, put out shoots, bring forth",
+  },
+  {
+    head: "hinausführen",
+    pos: "verb",
+    gloss: "to lead out beyond",
+  },
+  {
+    head: "hinausgreifen",
+    pos: "verb",
+    gloss: "to reach out beyond",
+  },
+  {
+    head: "hinübergehen",
+    pos: "verb",
+    gloss: "to cross over, pass into",
+  },
+  {
+    head: "instrumentieren",
+    pos: "verb",
+    gloss: "to orchestrate, score for instruments (also figuratively)",
+  },
+  {
+    head: "mitschaffen",
+    pos: "verb",
+    gloss: "to co-create, help build or shape",
+  },
+  {
+    head: "niederkämpfen",
+    pos: "verb",
+    gloss: "to fight down, overpower, subdue",
+  },
+  {
+    head: "verwurzeln",
+    pos: "verb",
+    gloss: "to root deeply, take firm root",
+  },
+  {
+    head: "vorleben",
+    pos: "verb",
+    gloss: "to exemplify in one’s own life, live as a model before others",
+  },
+  {
+    head: "vorübergleiten",
+    pos: "verb",
+    gloss: "to glide past",
+  },
+  {
+    head: "widerklingen",
+    pos: "verb",
+    gloss: "to resound, echo back",
+  },
+  {
+    head: "zurückschauen",
+    pos: "verb",
+    gloss: "to look back",
+  },
+  {
+    head: "zurückwerfen",
+    pos: "verb",
+    gloss: "to throw back, hurl back, reflect",
+  },
+  {
+    head: "zusammenballen",
+    pos: "verb",
+    gloss: "to clench together, mass densely, concentrate",
+  },
+  {
+    head: "dahintreiben",
+    pos: "verb",
+    gloss: "to drift along",
+  },
+  {
+    head: "Aneinanderreihen",
+    pos: "noun",
+    gloss: "stringing together, lining up in series",
+  },
+  {
+    head: "erringbar",
+    pos: "adjective",
+    gloss: "attainable by struggle, achievable",
+  },
+  {
+    head: "unbegriffen",
+    pos: "adjective",
+    gloss: "uncomprehended, not yet grasped by thought",
+  },
+  {
+    head: "unbereit",
+    pos: "adjective",
+    gloss: "unready, unprepared",
+  },
+  {
+    head: "unbezogen",
+    pos: "adjective",
+    gloss: "unrelated, detached from relation",
+  },
+  {
+    head: "unverdorben",
+    pos: "adjective",
+    gloss: "unspoiled, uncorrupted",
+  },
+  {
+    head: "querköpfig",
+    pos: "adjective",
+    gloss: "pigheaded, contrarian, cross-grained",
+  },
+  {
+    head: "mittätig",
+    pos: "adjective",
+    gloss: "actively participating, co-active",
+  },
+  {
+    head: "handarbeitend",
+    pos: "adjective",
+    gloss: "working with one’s hands, manual-laboring",
+  },
+  {
+    head: "absichtsvoll",
+    pos: "adjective",
+    gloss: "purposeful, deliberate, full of intention",
+  },
+  {
+    head: "Betrogene",
+    pos: "noun",
+    gloss: "the deceived, one who has been betrayed or cheated",
+  },
+  {
+    head: "Bahnbrecher",
+    pos: "noun",
+    gloss: "trailblazer, pioneer, pathbreaker",
+  },
+  {
+    head: "Ausschließlichkeit",
+    pos: "noun",
+    gloss: "exclusivity, uncompromising singleness",
+  },
+  {
+    head: "Grundgedanke",
+    pos: "noun",
+    gloss: "fundamental idea, guiding principle, core thought",
+  },
+  {
+    head: "zusammenfinden",
+    pos: "verb",
+    gloss: "to come together, find one another, converge",
+  },
+  {
+    head: "unlebendig",
+    pos: "adjective",
+    gloss: "lifeless, inanimate, devoid of living vitality",
+  },
+  {
+    head: "hinüberwechseln",
+    pos: "verb",
+    gloss: "to cross over, pass across to the other side",
+  },
 ];
 
 export function buildGlossary(fold: (s: string) => string): Map<string, { article: Article; gloss: string }> {
