@@ -8,12 +8,10 @@
 // Perseus's encoding is CC BY-SA 4.0.
 //
 // Frieze's Aeneid vocabulary (Frieze and Dennison 1902), revised by Dickinson College Commentaries, CC BY-SA 4.0, and
-// Lewis and Short's Latin Dictionary (Perseus, CC BY-SA 4.0): the files the Aeneid Reader pins. Wiktionary's Latin entries (CC BY-SA 4.0), as extracted by kaikki.org, give the
-// inflection tables from an extract kept in the repository (data/wiktionary.jsonl, pinned here); `bun
-// corpora/horace/fetch.ts --kaikki` streams the current dump and rewrites it.
+// Lewis and Short's Latin Dictionary (Perseus, CC BY-SA 4.0): the files the Aeneid Reader pins. Wiktionary's Latin
+// inflection tables (CC BY-SA 4.0, extracted by kaikki.org) are shared in packs/lat/data/.
 import { LASLA_COMMIT, laslaFile as aeneidFile, PERSEUS_COMMIT, SOURCES as AENEID } from "../aeneid/sources";
 
-export { KAIKKI_URL } from "../aeneid/sources";
 export { aeneidFile, LASLA_COMMIT, PERSEUS_COMMIT };
 
 /** The four books of the Odes. */
@@ -30,9 +28,6 @@ const LASLA_ODES: readonly string[] = [
 /** LASLA's file for a book of the Odes, under the cache. */
 export const laslaFile = (book: number): string => `lasla/HorCarm${book}.conllup`;
 const PERSEUS = `https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/${PERSEUS_COMMIT}/data/phi0893/phi001`;
-
-/** SHA-256 of data/wiktionary.jsonl. */
-export const WIKTIONARY_SHA = "cceaa5597943aa72b4337952c8585a4d8a2ba4601601c0e6880caf0ca9b9442c";
 
 /** Cache path → [URL, SHA-256]. */
 export const SOURCES: Readonly<Record<string, readonly [string, string]>> = {
