@@ -1,0 +1,274 @@
+import { afterAll, describe, expect, test } from "bun:test";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import type { PackCatalog } from "../src/lib/pack-codec";
+import { collectCatalogPackFiles, publishPacksToR2, r2ConfigFromEnv, signS3Put } from "./publish-r2";
+
+const tempDirs: string[] = [];
+async function makeTmp(): Promise<string> {
+  const dir = await mkdtemp(join(tmpdir(), "classics-r2-test-"));
+  tempDirs.push(dir);
+  return dir;
+}
+
+afterAll(async () => {
+  await Promise.all(tempDirs.map((dir) => rm(dir, { recursive: true, force: true })));
+});
+
+const SAMPLE_CATALOG: PackCatalog = {
+  schemaVersion: 2,
+  languages: {
+    non: {
+      id: "non",
+      file: "lang-non.db",
+      zstFile: "lang-non.aaaaaaaaaaaa.pack.zst",
+      bytes: 1000,
+      zstBytes: 400,
+      sha256: "a".repeat(64),
+      zstSha256: "a".repeat(64),
+      code: "non",
+      name: "Old Norse",
+      dictEntries: 10,
+      paradigmKeys: 0,
+    },
+  },
+  readers: [
+    {
+      id: "beowulf",
+      name: "Beowulf",
+      shortName: "Beowulf",
+      eyebrow: "",
+      pack: "ang",
+      language: "Old English",
+      file: "corpus-beowulf.db",
+      zstFile: "corpus-beowulf.bbbbbbbbbbbb.pack.zst",
+      bytes: 500,
+      zstBytes: 200,
+      sha256: "b".repeat(64),
+      zstSha256: "b".repeat(64),
+      ftsIncluded: true,
+      works: [],
+      rows: 10,
+      tokens: 100,
+      lemmas: 50,
+    },
+    {
+      id: "edda",
+      name: "Edda",
+      shortName: "Edda",
+      eyebrow: "",
+      pack: "non",
+      language: "Old Norse",
+      file: "corpus-edda.db",
+      zstFile: "",
+      bytes: 800,
+      zstBytes: 300,
+      sha256: "e".repeat(64),
+      zstSha256: "e".repeat(64),
+      ftsIncluded: true,
+      works: [],
+      rows: 20,
+      tokens: 200,
+      lemmas: 80,
+      collections: [
+        {
+          id: "poetic",
+          title: "Poetic Edda",
+          file: "corpus-edda-poetic.db",
+          zstFile: "corpus-edda-poetic.111111111111.pack.zst",
+          bytes: 400,
+          zstBytes: 150,
+          sha256: "1".repeat(64),
+          zstSha256: "1".repeat(64),
+          works: [],
+          rows: 10,
+          tokens: 100,
+          lemmas: 40,
+        },
+        {
+          id: "prose",
+          title: "Prose Edda",
+          file: "corpus-edda-prose.db",
+          zstFile: "corpus-edda-prose.222222222222.pack.zst",
+          bytes: 400,
+          zstBytes: 150,
+          sha256: "2".repeat(64),
+          zstSha256: "2".repeat(64),
+          works: [],
+          rows: 10,
+          tokens: 100,
+          lemmas: 40,
+        },
+      ],
+    },
+  ],
+};
+
+describe("publish-r2 helpers and sync", () => {
+  test("collectCatalogPackFiles gathers languages, monolithic readers, and per-collection packs", () => {
+    expect(collectCatalogPackFiles(SAMPLE_CATALOG)).toEqual([
+      "corpus-beowulf.bbbbbbbbbbbb.pack.zst",
+      "corpus-edda-poetic.111111111111.pack.zst",
+      "corpus-edda-prose.222222222222.pack.zst",
+      "lang-non.aaaaaaaaaaaa.pack.zst",
+    ]);
+  });
+
+  test("signS3Put builds deterministic SigV4 PUT headers with explicit Cache-Control", () => {
+    const signed = signS3Put({
+      endpoint: "https://acct.r2.cloudflarestorage.com/",
+      bucket: "packs-bucket",
+      key: "v2/corpus-edda-poetic.111111111111.pack.zst",
+      body: new Uint8Array([1, 2, 3, 4]),
+      contentType: "application/zstd",
+      cacheControl: "public, max-age=31536000, immutable",
+      accessKeyId: "AKIA_TEST",
+      secretAccessKey: "SECRET_TEST",
+      now: new Date("2026-11-28T12:00:00.000Z"),
+    });
+    expect(signed.url).toBe("https://acct.r2.cloudflarestorage.com/packs-bucket/v2/corpus-edda-poetic.111111111111.pack.zst");
+    expect(signed.headers["Cache-Control"]).toBe("public, max-age=31536000, immutable");
+    expect(signed.headers["Content-Type"]).toBe("application/zstd");
+    expect(signed.headers["x-amz-date"]).toBe("20261128T120000Z");
+    expect(signed.headers.Authorization).toStartWith(
+      "AWS4-HMAC-SHA256 Credential=AKIA_TEST/20261128/auto/s3/aws4_request, SignedHeaders=cache-control;content-type;host;x-amz-content-sha256;x-amz-date, Signature=",
+    );
+  });
+
+  test("r2ConfigFromEnv resolves account-derived endpoints and validates required credentials", () => {
+    expect(r2ConfigFromEnv({})).toBeNull();
+    expect(
+      r2ConfigFromEnv({
+        R2_BUCKET: "classics",
+        R2_ACCOUNT_ID: "abc123",
+        R2_ACCESS_KEY_ID: "key",
+        R2_SECRET_ACCESS_KEY: "secret",
+      }),
+    ).toEqual({
+      bucket: "classics",
+      endpoint: "https://abc123.r2.cloudflarestorage.com",
+      accessKeyId: "key",
+      secretAccessKey: "secret",
+      prefix: "",
+    });
+    expect(() => r2ConfigFromEnv({ R2_BUCKET: "classics" })).toThrow(/required/);
+  });
+
+  test("publishPacksToR2 skips unchanged packs, uploads catalog.json last with headers, and prunes stale packs", async () => {
+    const dir = await makeTmp();
+    const catalog: PackCatalog = {
+      ...SAMPLE_CATALOG,
+      readers: [SAMPLE_CATALOG.readers[1]!],
+    };
+    const langBytes = new Uint8Array([10, 20, 30, 40]);
+    const poeticBytes = new Uint8Array([1, 2, 3, 4, 5, 6]);
+    const proseBytes = new Uint8Array([7, 8, 9, 10, 11]);
+    await writeFile(join(dir, "lang-non.aaaaaaaaaaaa.pack.zst"), langBytes);
+    await writeFile(join(dir, "corpus-edda-poetic.111111111111.pack.zst"), poeticBytes);
+    await writeFile(join(dir, "corpus-edda-prose.222222222222.pack.zst"), proseBytes);
+    await writeFile(join(dir, "catalog.json"), JSON.stringify(catalog, null, 2));
+
+    // Mock S3/R2 bucket with one existing unchanged pack, one obsolete pack, and one unrelated non-pack file.
+    const objects = new Map<string, { body: Uint8Array; cacheControl?: string; contentType?: string }>([
+      ["packs/lang-non.aaaaaaaaaaaa.pack.zst", { body: langBytes }],
+      ["packs/corpus-edda-old.000000000000.pack.zst", { body: new Uint8Array([99]) }],
+      ["packs/README.txt", { body: new TextEncoder().encode("keep me") }],
+    ]);
+    const putOrder: string[] = [];
+    const deletedKeys: string[] = [];
+
+    const xmlEscape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const server = Bun.serve({
+      port: 0,
+      async fetch(req) {
+        const url = new URL(req.url);
+        // Path-style S3 URLs: /<bucket> (LIST) or /<bucket>/<key...> (PUT/DELETE)
+        const parts = url.pathname.replace(/^\/+/, "").split("/");
+        const bucket = parts[0]!;
+        const key = decodeURIComponent(parts.slice(1).join("/"));
+
+        if (req.method === "GET" && (!key || url.searchParams.has("list-type"))) {
+          const prefix = url.searchParams.get("prefix") ?? "";
+          const items = [...objects.entries()]
+            .filter(([k]) => k.startsWith(prefix))
+            .map(([k, v]) => `<Contents><Key>${xmlEscape(k)}</Key><Size>${v.body.byteLength}</Size></Contents>`)
+            .join("");
+          return new Response(
+            `<?xml version="1.0" encoding="UTF-8"?><ListBucketResult><Name>${xmlEscape(bucket)}</Name><IsTruncated>false</IsTruncated>${items}</ListBucketResult>`,
+            { headers: { "Content-Type": "application/xml" } },
+          );
+        }
+        if (req.method === "PUT") {
+          const body = new Uint8Array(await req.arrayBuffer());
+          objects.set(key, {
+            body,
+            cacheControl: req.headers.get("cache-control") ?? undefined,
+            contentType: req.headers.get("content-type") ?? undefined,
+          });
+          putOrder.push(key);
+          return new Response(null, { status: 200 });
+        }
+        if (req.method === "DELETE") {
+          objects.delete(key);
+          deletedKeys.push(key);
+          return new Response(null, { status: 204 });
+        }
+        return new Response("Unsupported", { status: 405 });
+      },
+    });
+
+    try {
+      const endpoint = `http://127.0.0.1:${server.port}`;
+
+      // Dry-run performs zero writes or deletes.
+      const dry = await publishPacksToR2({
+        packsDir: dir,
+        bucket: "test-bucket",
+        endpoint,
+        accessKeyId: "AKIA_TEST",
+        secretAccessKey: "SECRET_TEST",
+        prefix: "packs",
+        dryRun: true,
+        prune: true,
+        log: () => {},
+      });
+      expect(dry.skipped).toEqual(["lang-non.aaaaaaaaaaaa.pack.zst"]);
+      expect(dry.pruned).toEqual(["corpus-edda-old.000000000000.pack.zst"]);
+      expect(putOrder).toEqual([]);
+      expect(deletedKeys).toEqual([]);
+
+      // Live sync uploads missing packs first, catalog.json LAST, and prunes only obsolete pack artifacts.
+      const res = await publishPacksToR2({
+        packsDir: dir,
+        bucket: "test-bucket",
+        endpoint,
+        accessKeyId: "AKIA_TEST",
+        secretAccessKey: "SECRET_TEST",
+        prefix: "packs",
+        prune: true,
+        log: () => {},
+      });
+
+      expect(res.skipped).toEqual(["lang-non.aaaaaaaaaaaa.pack.zst"]);
+      expect(res.pruned).toEqual(["corpus-edda-old.000000000000.pack.zst"]);
+      expect(putOrder.at(-1)).toBe("packs/catalog.json");
+      expect(new Set(putOrder.slice(0, -1))).toEqual(new Set([
+        "packs/corpus-edda-poetic.111111111111.pack.zst",
+        "packs/corpus-edda-prose.222222222222.pack.zst",
+      ]));
+      expect(objects.get("packs/corpus-edda-poetic.111111111111.pack.zst")!.cacheControl)
+        .toBe("public, max-age=31536000, immutable");
+      expect(objects.get("packs/corpus-edda-poetic.111111111111.pack.zst")!.contentType)
+        .toBe("application/zstd");
+      expect(objects.get("packs/catalog.json")!.cacheControl)
+        .toBe("public, max-age=0, must-revalidate");
+      expect(objects.get("packs/catalog.json")!.contentType)
+        .toBe("application/json; charset=utf-8");
+      expect(deletedKeys).toEqual(["packs/corpus-edda-old.000000000000.pack.zst"]);
+      expect(objects.has("packs/README.txt")).toBe(true);
+    } finally {
+      server.stop(true);
+    }
+  });
+});

@@ -902,12 +902,13 @@ bun run build:site -- --no-data   # the same without the data builds
 bun run preview:site   # serve dist/site/ (library at /, readers at /<id>/)
 bun run deploy:pages -- --no-data   # build for GitHub Pages and publish it
 
-bun run pack           # SQLite packs (.db, .db.zst, catalog.json) from generated/ → dist/packs/
-bun run pack latin greek         # pack specific readers (add --no-fts to omit FTS5)
-bun run app:dev        # offline-first web shell dev server (serves dist/packs/ at /packs/)
-bun run app:build      # build offline-first web shell → dist/app/
-bun run app:preview    # preview dist/app/ with dist/packs/
-bun run deploy:vercel  # pack built readers, publish them to Pages, build app, deploy it to Vercel
+bun run pack               # Wire v2 packs (.pack.zst, catalog.json) from generated/ → dist/packs/
+bun run pack latin greek   # pack specific readers (add --no-fts to omit FTS5)
+bun run publish:r2         # incrementally sync dist/packs/ to Cloudflare R2 (packs.solforged.io)
+bun run app:dev            # offline-first web shell dev server (serves dist/packs/ at /packs/)
+bun run app:build          # build offline-first web shell → dist/app/
+bun run app:preview        # preview dist/app/ with dist/packs/
+bun run deploy:cloudflare  # pack, sync packs to R2, build shell, deploy to Cloudflare Pages
 ```
 
 `READER` picks the reader for every step and defaults to `edda`; `bun run all` runs the steps for
@@ -929,22 +930,19 @@ you’ve interacted with the page before showing the icon. On iPhone and iPad, u
 Share → Add to Home Screen. To test installation locally, run `bun run app:build` then
 `bun run app:preview` and open the localhost URL.
 
-`bun run pack` converts built readers in `generated/<id>/` into zstd-compressed SQLite corpus packs
-(`corpus-<id>.db.zst`), shared per-language dictionary/paradigm packs (`lang-<pack>.db.zst`), and
-`catalog.json`. The PWA shell (`app/`) downloads packs on demand into browser OPFS via SQLite WASM
-(`@sqlite.org/sqlite-wasm` `opfs-sahpool`) alongside a local `user.db` for reading progress,
-bookmarks, vocabulary states, and spaced-repetition cards.
+`bun run pack` converts built readers in `generated/<id>/` into content-addressed zstd Wire v2
+columnar packs (`corpus-<id>.<hash>.pack.zst`, or per-collection `corpus-<id>-<col>.<hash>.pack.zst`
+for multi-collection readers), corpus-independent per-language dictionary/paradigm packs
+(`lang-<pack>.<hash>.pack.zst`), and `catalog.json`. The PWA shell (`app/`) downloads packs on demand
+and hydrates them into browser OPFS via SQLite WASM (`@sqlite.org/sqlite-wasm` `opfs-sahpool`)
+alongside a local `user.db` for reading progress, bookmarks, vocabulary states, and spaced-repetition
+cards.
 
-`deploy:vercel` publishes the `.db.zst` packs and `catalog.json` to
-<https://solforged.github.io/classics-reader-packs/>, then builds the shell to read them from there
-and deploys it alone to Vercel. Vercel's Hobby plan takes 100 MB of static files per deployment,
-and the packs are more.
-
-Like `deploy:pages`, it uploads the packs as `packs.tar` to the `packs` release of
-`solforged/classics-reader-packs` and starts that repository's `pages.yml`, which deploys the
-archive unchanged. The app deploys only once Pages serves the new packs. It accepts `--no-pack`,
-`--no-build`, `--preview` (which leaves the live packs as they are) and `--stage-only`;
-`PACKS_REPO` and `PACKS_URL` move the packs elsewhere.
+`deploy:cloudflare` packs built readers, syncs changed `.pack.zst` files incrementally to Cloudflare
+R2 (<https://packs.solforged.io/>) with immutable caching (uploading `catalog.json` last), builds the
+shell pointed at `PACKS_URL`, and deploys `dist/cloudflare/` to Cloudflare Pages
+(<https://reader.solforged.io/>). It accepts `--no-pack`, `--no-build`, `--prune-r2`, `--preview`
+(which leaves live R2 packs untouched), and `--stage-only`.
 
 ## Commit style
 
@@ -1007,17 +1005,18 @@ scripts/core/        what every build shares: outputs, data types, analysis tabl
 - `src/lib/entry.ts` and `src/lib/entry-html.ts`: render dictionary articles (`entry-html.ts` is
   framework-free and shared with `app/`). A section listing `classes` opens only for those classes.
   `src/lib/paradigm.ts` defines inflection tables (each pack's `tables.ts` draws them).
-- `src/lib/pack-codec.ts`: browser-safe binary codecs (varint token streams, postings, compressed
-  dictionary/paradigm blocks, row layouts) and the `user.db` schema shared by `scripts/core/pack.ts`
+- `src/lib/pack-codec.ts` and `src/lib/pack-wire.ts`: browser-safe binary codecs (varint token
+  streams, postings, compressed dictionary/paradigm blocks, row layouts), Wire v2 columnar container
+  + local SQLite hydrator/collection ingester, and the `user.db` schema shared by `scripts/core/pack.ts`
   and `app/`.
 - `app/` and `vite.app.config.ts`: the offline-first PWA shell. `app/src/db.worker.ts` runs SQLite
-  WASM on OPFS (`opfs-sahpool`), streams `.db.zst` packs, and exposes RPC queries (`protocol.ts`,
-  `study.ts`) for reading, lookup, lexicon, FTS5 search, i+1 passages, review, coverage, and drills.
-  `app/src/packs.ts` lazy-loads language packs.
+  WASM on OPFS (`opfs-sahpool`), downloads and hydrates `.pack.zst` packs incrementally by collection,
+  and exposes RPC queries (`protocol.ts`, `study.ts`) for reading, lookup, lexicon, FTS5 search, i+1
+  passages, review, coverage, and drills. `app/src/packs.ts` lazy-loads language packs.
 - `scripts/core/outputs.ts`: what every reader's build writes under `generated/<reader>/`.
   `scripts/core/analyses.ts` deduplicates analyses and tags candidates. `scripts/core/pack.ts`
-  (`scripts/pack.ts`) builds `dist/packs/`, and `scripts/deploy-vercel.ts` publishes them to their
-  Pages site and deploys `dist/app/` to Vercel.
+  (`scripts/pack.ts`) builds `dist/packs/`, `scripts/publish-r2.ts` syncs them to Cloudflare R2, and
+  `scripts/deploy-cloudflare.ts` deploys both R2 packs and `dist/app/` to Cloudflare Pages.
 - `scripts/core/proiel.ts` reads treebanks in PROIEL XML (ISWOC's Old English, PROIEL's Codex
   Marianus) and turns a run of tokens into a line of written words; `proiel-morph.ts` converts
   PROIEL tags to UD, with each language's auxiliaries, possessives and quantifiers.
