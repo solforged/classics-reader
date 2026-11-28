@@ -8,6 +8,8 @@
 // annotations and the 1-based keys in `data/en/<slug>.tsv`. Consecutive `P` records sharing the same `rowId` (e.g. a
 // multi-paragraph Spengler fragment) belong to a single reader Row.
 
+import type { Piece } from "../../../scripts/core/types";
+
 export interface HeadingRecord {
   kind: "head";
   id: string;
@@ -73,4 +75,39 @@ export function parseTsvMap(text: string, label: string): Map<string, string> {
     map.set(key, val);
   }
   return map;
+}
+
+type ParagraphGlosses = Map<number, { surface: string; english: string }>;
+
+/** Reads work, paragraph number, clickable word number (both 1-based), exact surface, and English. */
+export function parseContextGlosses(text: string, label: string): Map<string, ParagraphGlosses> {
+  const paragraphs = new Map<string, ParagraphGlosses>();
+  for (const [idx, raw] of text.split(/\r?\n/u).entries()) {
+    if (!raw.trim() || raw.startsWith("#")) continue;
+    const cols = raw.split("\t");
+    const [slug, paragraph, token, surface, english] = cols;
+    const ord = Number(token);
+    if (cols.length !== 5 || !/^[a-z0-9-]+$/u.test(slug!) || !/^[1-9]\d*$/u.test(paragraph!)
+      || !/^[1-9]\d*$/u.test(token!) || !Number.isSafeInteger(ord) || !surface!.trim() || !english!.trim()) {
+      throw new Error(`${label}:${idx + 1}: malformed context gloss`);
+    }
+    const key = `${slug}:${paragraph}`;
+    const glosses: ParagraphGlosses = paragraphs.get(key) ?? new Map();
+    if (glosses.has(ord)) throw new Error(`${label}:${idx + 1}: duplicate context gloss for ${key}:${ord}`);
+    glosses.set(ord, { surface: surface!, english: english!.trim() });
+    paragraphs.set(key, glosses);
+  }
+  return paragraphs;
+}
+
+export function applyContextGlosses(pieces: Piece[], glosses: ParagraphGlosses, paragraph: string): void {
+  const words = pieces.filter((piece) => typeof piece !== "string");
+  for (const [ord, { surface, english }] of glosses) {
+    const word = words[ord - 1];
+    if (word?.[0] !== surface) {
+      throw new Error(`${paragraph}:${ord}: context gloss expects ${JSON.stringify(surface)}, found ${JSON.stringify(word?.[0]) ?? "no word"}`);
+    }
+    word[2] ??= 0;
+    word[3] = english;
+  }
 }

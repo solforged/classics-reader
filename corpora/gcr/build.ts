@@ -16,7 +16,7 @@ import { DATA, WIKTIONARY } from "./fetch";
 import { parseConlluUnit, type Sentence } from "./lib/conllu";
 import { buildGlossary } from "./lib/glossary";
 import { normalizeLemma } from "./lib/lemmas";
-import { parseSourceTsv, parseTsvMap, type ParagraphRecord } from "./lib/source";
+import { applyContextGlosses, parseContextGlosses, parseSourceTsv, parseTsvMap, type ParagraphRecord } from "./lib/source";
 import { site } from "./site";
 import { CONLLU_SHA, SOURCE_SHA, WIKTIONARY_SHA, WORK_SLUGS } from "./sources";
 
@@ -39,6 +39,7 @@ const wikt = new Wiktionary(wiktText, { fold: pack.fold, lemmasOnly: true });
 const wiktFallback = new Wiktionary(wiktText, { fold: pack.fold });
 const glossary = buildGlossary(pack.fold);
 const noteTranslations = parseTsvMap(await Bun.file(join(DATA, "notes.tsv")).text(), "data/notes.tsv");
+const contextGlosses = parseContextGlosses(await Bun.file(join(DATA, "context-glosses.tsv")).text(), "data/context-glosses.tsv");
 
 const lemmas = new Map<string, { lemma: string; name: boolean; foreign: boolean; tokens: number }>();
 const labelled = new Set<string>();
@@ -129,8 +130,15 @@ for (const slug of WORK_SLUGS) {
         noteKeys.push(nid);
       }
 
+      const pieces = buildPieces(cPar.sentences, table);
+      const glossKey = `${slug}:${rec.par}`;
+      const glosses = contextGlosses.get(glossKey);
+      if (glosses) {
+        applyContextGlosses(pieces, glosses, glossKey);
+        contextGlosses.delete(glossKey);
+      }
       const suffix = group.length > 1 ? `-${j + 1}` : "";
-      deUnits.push({ key: `de-${rowId}${suffix}`, kind: "prose", lines: [buildPieces(cPar.sentences, table)] });
+      deUnits.push({ key: `de-${rowId}${suffix}`, kind: "prose", lines: [pieces] });
       enUnits.push({
         key: `en-${rowId}${suffix}`,
         kind: "prose",
@@ -170,6 +178,7 @@ for (const slug of WORK_SLUGS) {
 
 const unusedNotes = [...noteTranslations.keys()].filter((k) => !usedNotes.has(k));
 if (unusedNotes.length) throw new Error(`Unused notes in data/notes.tsv: ${unusedNotes.join(", ")}`);
+if (contextGlosses.size) throw new Error(`Unknown context-gloss paragraphs: ${[...contextGlosses.keys()].join(", ")}`);
 
 // Dictionary records: German Wiktionary + corpus philosophical/historical glossary.
 const records = new Map<string, DictHit>();

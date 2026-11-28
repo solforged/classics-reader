@@ -209,7 +209,7 @@ describe("web shell pure HTML renderers", () => {
       ord: 0,
       cite: "1.1",
       continues: false,
-      sourceUnits: [{ kind: "prose", lines: [[["Tutti", [1]], " ", ["li", [2]], " stati."]] }],
+      sourceUnits: [{ kind: "prose", lines: [[["Tutti", [1], 0, 'all "together"'], " ", ["li", [2]], " stati."]] }],
       translationSides: [[{ kind: "prose", lines: ["All states."] }]],
     };
     const analyses: Record<number, AnalysisSummary> = {
@@ -220,6 +220,8 @@ describe("web shell pure HTML renderers", () => {
     expect(html).toContain('class="row para"');
     expect(renderRowHtml(row, site, itaPack, ["it"], analyses, {}, false, UNLISTED)).toContain('<section class="row" ');
     expect(html).toContain('data-t="0"');
+    expect(html).toContain('data-context-gloss="all &quot;together&quot;">Tutti');
+    expect(html.match(/data-context-gloss=/g)).toHaveLength(1);
     expect(html).toContain('data-s="1"');
     expect(html).toContain('data-s="3"');
     expect(html).toContain('class="bm-btn is-saved"');
@@ -233,6 +235,7 @@ describe("web shell pure HTML renderers", () => {
       cite: "1.1",
       tokIdx: 0,
       word: "stati",
+      contextGloss: "political <entities>",
       site,
       pack: itaPack,
       analyses: [
@@ -260,6 +263,7 @@ describe("web shell pure HTML renderers", () => {
     expect(html).toContain("Save passage");
     expect(html).toContain('aria-pressed="false"');
     expect(html).toContain("state, polity");
+    expect(html.startsWith('<p lang="en"><strong>In context:</strong> political &lt;entities&gt;</p>')).toBe(true);
 
     // When a card is already saved at this token alongside another passage of the same lemma,
     // render toggle metadata (`data-card-id`, `data-other-cards`, `aria-pressed="true"`).

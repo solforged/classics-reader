@@ -367,6 +367,7 @@ export async function renderWorkView(
       cite: entry.cite,
       tokIdx: entry.tokIdx,
       word: entry.word,
+      contextGloss: entry.el?.dataset.contextGloss,
       site: meta.site,
       pack,
       analyses: result.analyses,

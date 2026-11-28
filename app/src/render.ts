@@ -70,7 +70,8 @@ function renderSourceUnit(
       const sAttr = st !== undefined ? ` data-s="${st}"` : "";
       const lemmaIds = [...new Set(p[1].map((id) => analyses[id]?.lemmaId).filter((id): id is number => id !== undefined))];
       const lAttr = lemmaIds.length ? ` data-l="${lemmaIds.join(" ")}"` : "";
-      return `<span class="${cls}" data-a="${p[1].join(" ")}" data-t="${tIdx}"${lAttr}${sAttr}>${esc(p[0])}</span>`;
+      const gloss = p[3] ? ` data-context-gloss="${esc(p[3])}"` : "";
+      return `<span class="${cls}" data-a="${p[1].join(" ")}" data-t="${tIdx}"${lAttr}${sAttr}${gloss}>${esc(p[0])}</span>`;
     }).join("");
 
   const pieces = (line: Piece[]) => renderPieces(line, esc);
@@ -195,6 +196,7 @@ export interface WordPanelRenderInput {
   cite: string;
   tokIdx: number;
   word: string;
+  contextGloss?: string;
   site: PackedSiteMeta;
   pack: LanguagePack;
   analyses: readonly AnalysisSummary[];
@@ -206,10 +208,11 @@ export interface WordPanelRenderInput {
 }
 
 export function renderWordPanelBody(input: WordPanelRenderInput): string {
-  const { readerId, workSlug, cite, tokIdx, word, site, pack, analyses, dicts, partDicts, paradigms, vocab, cards } = input;
+  const { readerId, workSlug, cite, tokIdx, word, contextGloss, site, pack, analyses, dicts, partDicts, paradigms, vocab, cards } = input;
+  const glossHtml = contextGloss ? `<p lang="en"><strong>In context:</strong> ${esc(contextGloss)}</p>` : "";
   if (!analyses.length) {
     const q = encodeURIComponent(word);
-    return `<p class="wp-empty">No analysis is available for this form.</p>`
+    return glossHtml + `<p class="wp-empty">No analysis is available for this form.</p>`
       + `<p><a href="#/${esc(readerId)}/lexicon?q=${q}">Search the lexicon</a> · <a href="#/${esc(readerId)}/search?q=${q}">Find other passages</a></p>`;
   }
 
@@ -307,5 +310,5 @@ export function renderWordPanelBody(input: WordPanelRenderInput): string {
       ? `<p class="props">Possible analyses (the edition does not annotate this word):</p>`
       : "";
 
-  return note + blocks.join("");
+  return glossHtml + note + blocks.join("");
 }

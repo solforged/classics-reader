@@ -587,9 +587,10 @@ export function decodeIdList(blob: Uint8Array): number[] {
  * Compact unit descriptor stored in `rows.layout_json` only when a row departs from the default
  * (a single plain prose unit with lines split on "\n").
  *
- * Tuple shape: [kindCode, lineCount, label?, firstLine?, speaker?, flags?]
+ * Tuple shape: [kindCode, lineCount, label?, firstLine?, speaker?, flags?, glosses?]
  *   kindCode: 0=prose, 1=stanza, 2=head
  *   flags: bit 0 = hemistichs (source)
+ *   glosses: sparse [0-based unit-local token index, English gloss] pairs
  */
 export type SourceUnitLayout = [
   kind: number,
@@ -598,6 +599,7 @@ export type SourceUnitLayout = [
   firstLine?: number,
   speaker?: string,
   flags?: number,
+  glosses?: [number, string][],
 ];
 
 /**
@@ -645,6 +647,8 @@ export function encodeRowSource(
   for (let u = 0; u < units.length; u++) {
     if (u > 0) offset += 1; // UNIT_SEP
     const unit = units[u]!;
+    const unitStart = tokens.length;
+    let glosses: SourceUnitLayout[6];
     const lineTexts: string[] = [];
     for (let l = 0; l < unit.lines.length; l++) {
       if (l > 0) offset += 1; // "\n"
@@ -662,6 +666,7 @@ export function encodeRowSource(
           if (surface.includes("\n") || surface.includes(UNIT_SEP)) {
             throw new Error(`source token contains reserved separator in unit ${unit.key}`);
           }
+          if (piece[3] !== undefined) (glosses ??= []).push([tokens.length - unitStart, piece[3]]);
           tokens.push({
             start: offset,
             length: surface.length,
@@ -683,6 +688,7 @@ export function encodeRowSource(
       unit.firstLine,
       unit.speaker,
       flags,
+      glosses,
     ] as SourceUnitLayout));
   }
 
@@ -719,7 +725,9 @@ export function decodeRowSource(
 
   for (let u = 0; u < layouts.length; u++) {
     if (u > 0) offset += 1; // UNIT_SEP
-    const [kindCode, lineCount, label, firstLine, speaker, flags] = layouts[u]!;
+    const [kindCode, lineCount, label, firstLine, speaker, flags, glosses] = layouts[u]!;
+    const unitStart = tokCursor;
+    const glossByToken = glosses && new Map(glosses);
     const unitStr = unitStrings[u] ?? "";
     const rawLines = lineCount === 0 ? [] : unitStr.split("\n");
     const lines: Piece[][] = [];
@@ -731,10 +739,14 @@ export function decodeRowSource(
       const pieces: Piece[] = [];
       let cur = lineStart;
       while (tokCursor < tokens.length && tokens[tokCursor]!.start < lineEnd) {
+        const gloss = glossByToken?.get(tokCursor - unitStart);
         const tok = tokens[tokCursor++]!;
         if (tok.start > cur) pieces.push(text.slice(cur, tok.start));
         const surface = text.slice(tok.start, tok.start + tok.length);
-        pieces.push(tok.flags ? [surface, tok.analyses, tok.flags] : [surface, tok.analyses]);
+        const piece: Piece = [surface, tok.analyses];
+        if (tok.flags || gloss !== undefined) piece[2] = tok.flags;
+        if (gloss !== undefined) piece[3] = gloss;
+        pieces.push(piece);
         cur = tok.start + tok.length;
       }
       if (cur < lineEnd) pieces.push(text.slice(cur, lineEnd));
