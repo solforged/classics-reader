@@ -72,7 +72,7 @@
 12	ش	او	PRON	_	Number=Sing|Person=3|PronType=Prs	_	_	_	_
 13	از	از	ADP	_	_	_	_	_	_
 14	هر	هر	DET	_	PronType=Tot	_	_	_	_
-15	کسی	کس	NOUN	_	Definite=Ind|Number=Sing	_	_	_	_
+15	کسی	کس	PRON	_	Number=Sing|PronType=Ind	_	_	_	_
 
 # sent_id = 147
 # section = sh6.5
@@ -91,7 +91,7 @@
 11	از	از	ADP	_	_	_	_	_	_
 12	گوهر	گوهر	NOUN	_	Number=Sing	_	_	_	_
 13	آمد	آمدن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
-14	پدید	پدید	ADJ	_	_	_	_	_	_
+14	پدید	پدید	ADV	_	_	_	_	_	_
 
 # sent_id = 148
 # section = sh6.6
@@ -121,7 +121,7 @@
 5	دلاور	دلاور	ADJ	_	_	_	_	_	_
 6	سران	سر	NOUN	_	Number=Plur	_	_	_	_
 7	...	...	PUNCT	_	_	_	_	_	_
-8	کسی	کس	PRON	_	PronType=Ind	_	_	_	_
+8	کسی	کس	PRON	_	Number=Sing|PronType=Ind	_	_	_	_
 9-10	کاو	_	_	_	_	_	_	_	_
 9	ک	که	SCONJ	_	_	_	_	_	_
 10	او	او	PRON	_	Number=Sing|Person=3|PronType=Prs	_	_	_	_
@@ -182,7 +182,7 @@
 10	تهمتن	تهمتن	PROPN	_	Number=Sing	_	_	_	_
 11	بود	بودن	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 12	بی‌گمان	بی‌گمان	ADV	_	_	_	_	_	_
-13	چاره‌جوی	چاره‌جوی	ADJ	_	_	_	_	_	_
+13	چاره‌جوی	چاره‌جو	ADJ	_	_	_	_	_	_
 
 # sent_id = 153
 # section = sh6.11
@@ -226,13 +226,13 @@
 # text = ازان پس بسازید سهراب را ... ببندید یک شب برو خواب را
 1-2	ازان	_	_	_	_	_	_	_	_
 1	از	از	ADP	_	_	_	_	_	_
-2	ان	آن	PRON	_	PronType=Dem	_	_	_	_
+2	ان	آن	PRON	_	Number=Sing|PronType=Dem	_	_	_	_
 3	پس	پس	ADV	_	_	_	_	_	_
-4	بسازید	ساختن	VERB	_	Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	بسازید	ساختن	VERB	_	Mood=Imp|Number=Plur|Person=2|VerbForm=Fin	_	_	_	_
 5	سهراب	سهراب	PROPN	_	Number=Sing	_	_	_	_
 6	را	را	ADP	_	_	_	_	_	_
 7	...	...	PUNCT	_	_	_	_	_	_
-8	ببندید	بستن	VERB	_	Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	ببندید	بستن	VERB	_	Mood=Imp|Number=Plur|Person=2|VerbForm=Fin	_	_	_	_
 9	یک	یک	NUM	_	NumType=Card	_	_	_	_
 10	شب	شب	NOUN	_	Number=Sing	_	_	_	_
 11-12	برو	_	_	_	_	_	_	_	_
@@ -332,7 +332,7 @@
 2	ین	این	DET	_	PronType=Dem	_	_	_	_
 3	مرز	مرز	NOUN	_	Number=Sing	_	_	_	_
 4	تا	تا	ADP	_	_	_	_	_	_
-5	آن	آن	PRON	_	PronType=Dem	_	_	_	_
+5	آن	آن	PRON	_	Number=Sing|PronType=Dem	_	_	_	_
 6	بسی	بسی	DET	_	PronType=Ind	_	_	_	_
 7	راه	راه	NOUN	_	Number=Sing	_	_	_	_
 8	نیست	هستن	VERB	_	Mood=Ind|Number=Sing|Person=3|Polarity=Neg|Tense=Pres|VerbForm=Fin	_	_	_	_
@@ -359,9 +359,9 @@
 7	تو	تو	PRON	_	Number=Sing|Person=2|PronType=Prs	_	_	_	_
 8	بر	بر	ADP	_	_	_	_	_	_
 9	تخت	تخت	NOUN	_	Number=Sing	_	_	_	_
-10	بنشین	نشستن	VERB	_	Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	بنشین	نشستن	VERB	_	Mood=Imp|Number=Sing|Person=2|VerbForm=Fin	_	_	_	_
 11	و	و	CCONJ	_	_	_	_	_	_
-12	برنه	برنهادن	VERB	_	Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	برنه	برنهادن	VERB	_	Mood=Imp|Number=Sing|Person=2|VerbForm=Fin	_	_	_	_
 13	کلاه	کلاه	NOUN	_	Number=Sing	_	_	_	_
 
 # sent_id = 163
@@ -392,8 +392,8 @@
 6	...	...	PUNCT	_	_	_	_	_	_
 7	که	که	SCONJ	_	_	_	_	_	_
 8	باشند	بودن	AUX	_	Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
-9	یک	یک	NUM	_	NumType=Card	_	_	_	_
-10	چند	چند	NOUN	_	Number=Sing	_	_	_	_
+9	یک	یک‌چند	ADV	_	_	_	_	_	_
+10	چند	یک‌چند	ADV	_	_	_	_	_	_
 11	مهمان	مهمان	NOUN	_	Number=Sing	_	_	_	_
 12	تو	تو	PRON	_	Number=Sing|Person=2|PronType=Prs	_	_	_	_
 
@@ -508,7 +508,7 @@
 # sent_id = 171
 # section = sh6.29
 # text = جهانجوی چون نامهٔ شاه خواند ... ازان جایگه تیز لشکر براند
-1	جهانجوی	جهانجوی	NOUN	_	Number=Sing	_	_	_	_
+1	جهانجوی	جهانجو	NOUN	_	Number=Sing	_	_	_	_
 2	چون	چون	SCONJ	_	_	_	_	_	_
 3	نامهٔ	نامه	NOUN	_	Number=Sing	_	_	_	_
 4	شاه	شاه	NOUN	_	Number=Sing	_	_	_	_
@@ -525,7 +525,7 @@
 # sent_id = 172
 # section = sh6.30
 # text = کسی را نبد پای با او بجنگ ... اگر شیر پیش آمدی گر پلنگ
-1	کسی	کس	PRON	_	PronType=Ind	_	_	_	_
+1	کسی	کس	PRON	_	Number=Sing|PronType=Ind	_	_	_	_
 2	را	را	ADP	_	_	_	_	_	_
 3	نبد	بودن	VERB	_	Mood=Ind|Number=Sing|Person=3|Polarity=Neg|Tense=Past|VerbForm=Fin	_	_	_	_
 4	پای	پای	NOUN	_	Number=Sing	_	_	_	_
@@ -567,8 +567,8 @@
 # text = نگهبان دژ رزم دیده هجیر ... که با زور و دل بود و با دار و گیر
 1	نگهبان	نگهبان	NOUN	_	Number=Sing	_	_	_	_
 2	دژ	دژ	NOUN	_	Number=Sing	_	_	_	_
-3	رزم	رزم	NOUN	_	Number=Sing	_	_	_	_
-4	دیده	دیدن	VERB	_	Tense=Past|VerbForm=Part	_	_	_	_
+3	رزم	رزم‌دیده	ADJ	_	_	_	_	_	_
+4	دیده	رزم‌دیده	ADJ	_	_	_	_	_	_
 5	هجیر	هجیر	PROPN	_	Number=Sing	_	_	_	_
 6	...	...	PUNCT	_	_	_	_	_	_
 7	که	که	SCONJ	_	_	_	_	_	_
@@ -579,9 +579,9 @@
 12	بود	بودن	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 13	و	و	CCONJ	_	_	_	_	_	_
 14	با	با	ADP	_	_	_	_	_	_
-15	دار	دار	NOUN	_	Number=Sing	_	_	_	_
+15	دار	داروگیر	NOUN	_	Number=Sing	_	_	_	_
 16	و	و	CCONJ	_	_	_	_	_	_
-17	گیر	گیر	NOUN	_	Number=Sing	_	_	_	_
+17	گیر	داروگیر	NOUN	_	Number=Sing	_	_	_	_
 
 # sent_id = 175
 # section = sh6.33
@@ -700,8 +700,8 @@
 9	به	به	ADP	_	_	_	_	_	_
 10	جنگ	جنگ	NOUN	_	Number=Sing	_	_	_	_
 11	آمدی	آمدن	VERB	_	Mood=Ind|Number=Sing|Person=2|Tense=Past|VerbForm=Fin	_	_	_	_
-12	خیره	خیره	ADV	_	_	_	_	_	_
-13	خیر	خیر	ADV	_	_	_	_	_	_
+12	خیره	خیره‌خیر	ADV	_	_	_	_	_	_
+13	خیر	خیره‌خیر	ADV	_	_	_	_	_	_
 
 # sent_id = 182
 # section = sh6.40
@@ -740,7 +740,7 @@
 7	بس	بس	INTJ	_	_	_	_	_	_
 8	...	...	PUNCT	_	_	_	_	_	_
 9	به	به	ADP	_	_	_	_	_	_
-10	ترکی	ترکی	NOUN	_	Number=Sing	_	_	_	_
+10	ترکی	ترک	NOUN	_	Definite=Ind|Number=Sing	_	_	_	_
 11	نباید	بایستن	VERB	_	Mood=Ind|Number=Sing|Person=3|Polarity=Neg|Tense=Pres|VerbForm=Fin	_	_	_	_
 12	مرا	من	PRON	_	Number=Sing|Person=1|PronType=Prs	_	_	_	_
 13	یار	یار	NOUN	_	Number=Sing	_	_	_	_
@@ -784,7 +784,7 @@
 11	زیر	زیر	ADP	_	_	_	_	_	_
 12	گل	گل	NOUN	_	Number=Sing	_	_	_	_
 13	در	در	ADP	_	_	_	_	_	_
-14	نهان	نهان	NOUN	_	Number=Sing	_	_	_	_
+14	نهان	نهان	ADJ	_	_	_	_	_	_
 
 # sent_id = 186
 # section = sh6.44
@@ -794,7 +794,7 @@
 3-4	کاین	_	_	_	_	_	_	_	_
 3	ک	که	SCONJ	_	_	_	_	_	_
 4	این	این	DET	_	PronType=Dem	_	_	_	_
-5	گفت‌وگوی	گفتگو	NOUN	_	Number=Sing	_	_	_	_
+5	گفت‌وگوی	گفت‌وگو	NOUN	_	Number=Sing	_	_	_	_
 6	...	...	PUNCT	_	_	_	_	_	_
 7	به	به	ADP	_	_	_	_	_	_
 8	گوش	گوش	NOUN	_	Number=Sing	_	_	_	_
@@ -889,7 +889,7 @@
 5	نشست	نشستن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 6	از	از	ADP	_	_	_	_	_	_
 7-8	برش	_	_	_	_	_	_	_	_
-7	بر	بر	ADP	_	_	_	_	_	_
+7	بر	بر	NOUN	_	Number=Sing	_	_	_	_
 8	ش	او	PRON	_	Number=Sing|Person=3|PronType=Prs	_	_	_	_
 9	...	...	PUNCT	_	_	_	_	_	_
 10	همی	همی	PART	_	_	_	_	_	_

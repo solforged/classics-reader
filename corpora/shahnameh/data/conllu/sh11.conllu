@@ -44,8 +44,8 @@
 6	...	...	PUNCT	_	_	_	_	_	_
 7	شمرده	شمردن	VERB	_	Tense=Past|VerbForm=Part	_	_	_	_
 8	به	به	ADP	_	_	_	_	_	_
-9	لشکر	لشکر	NOUN	_	Number=Sing	_	_	_	_
-10	گه	گاه	NOUN	_	Number=Sing	_	_	_	_
+9	لشکر	لشکرگاه	NOUN	_	Number=Sing	_	_	_	_
+10	گه	لشکرگاه	NOUN	_	Number=Sing	_	_	_	_
 11	آمد	آمدن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 12	سوار	سوار	NOUN	_	Number=Sing	_	_	_	_
 
@@ -141,8 +141,8 @@
 # section = sh11.9
 # text = ز بس گونه‌گونه سنان و درفش ... سپرهای زرین و زرینه کفش
 1	ز	از	ADP	_	_	_	_	_	_
-2	بس	بس	DET	_	PronType=Tot	_	_	_	_
-3	گونه‌گونه	گونه گونه	ADJ	_	_	_	_	_	_
+2	بس	بس	DET	_	PronType=Ind	_	_	_	_
+3	گونه‌گونه	گونه‌گونه	ADJ	_	_	_	_	_	_
 4	سنان	سنان	NOUN	_	Number=Sing	_	_	_	_
 5	و	و	CCONJ	_	_	_	_	_	_
 6	درفش	درفش	NOUN	_	Number=Sing	_	_	_	_
@@ -268,7 +268,7 @@
 1	چو	چون	SCONJ	_	_	_	_	_	_
 2	هومان	هومان	PROPN	_	Number=Sing	_	_	_	_
 3	ز	از	ADP	_	_	_	_	_	_
-4	دور	دور	ADJ	_	_	_	_	_	_
+4	دور	دور	NOUN	_	Number=Sing	_	_	_	_
 5	آن	آن	DET	_	PronType=Dem	_	_	_	_
 6	سپه	سپاه	NOUN	_	Number=Sing	_	_	_	_
 7	را	را	ADP	_	_	_	_	_	_
@@ -311,7 +311,7 @@
 5	لشکر	لشکر	NOUN	_	Number=Sing	_	_	_	_
 6	بیکران	بی‌کران	ADJ	_	_	_	_	_	_
 7	...	...	PUNCT	_	_	_	_	_	_
-8	یکی	یکی	DET	_	PronType=Dem	_	_	_	_
+8	یکی	یکی	DET	_	PronType=Ind	_	_	_	_
 9	مرد	مرد	NOUN	_	Number=Sing	_	_	_	_
 10	جنگی	جنگی	ADJ	_	_	_	_	_	_
 11	و	و	CCONJ	_	_	_	_	_	_
@@ -394,7 +394,7 @@
 2	جام	جام	NOUN	_	Number=Sing	_	_	_	_
 3	می‌خواست	خواستن	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 4	از	از	ADP	_	_	_	_	_	_
-5	می‌گسار	می گسار	NOUN	_	Number=Sing	_	_	_	_
+5	می‌گسار	می‌گسار	NOUN	_	Number=Sing	_	_	_	_
 6	...	...	PUNCT	_	_	_	_	_	_
 7	نکرد	کردن	VERB	_	Mood=Ind|Number=Sing|Person=3|Polarity=Neg|Tense=Past|VerbForm=Fin	_	_	_	_
 8	ایچ	هیچ	ADV	_	Polarity=Neg	_	_	_	_
@@ -424,7 +424,7 @@
 # section = sh11.25
 # text = ز بس خیمه و مرد و پرده‌سرای ... نماند ایچ بر دشت و بر کوه جای
 1	ز	از	ADP	_	_	_	_	_	_
-2	بس	بس	DET	_	PronType=Tot	_	_	_	_
+2	بس	بس	DET	_	PronType=Ind	_	_	_	_
 3	خیمه	خیمه	NOUN	_	Number=Sing	_	_	_	_
 4	و	و	CCONJ	_	_	_	_	_	_
 5	مرد	مرد	NOUN	_	Number=Sing	_	_	_	_
@@ -432,7 +432,7 @@
 7	پرده‌سرای	پرده‌سرا	NOUN	_	Number=Sing	_	_	_	_
 8	...	...	PUNCT	_	_	_	_	_	_
 9	نماند	ماندن	VERB	_	Mood=Ind|Number=Sing|Person=3|Polarity=Neg|Tense=Past|VerbForm=Fin	_	_	_	_
-10	ایچ	هیچ	ADV	_	Polarity=Neg	_	_	_	_
+10	ایچ	هیچ	DET	_	Polarity=Neg|PronType=Neg	_	_	_	_
 11	بر	بر	ADP	_	_	_	_	_	_
 12	دشت	دشت	NOUN	_	Number=Sing	_	_	_	_
 13	و	و	CCONJ	_	_	_	_	_	_

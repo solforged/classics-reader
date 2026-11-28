@@ -59,17 +59,17 @@
 3	این	این	DET	_	PronType=Dem	_	_	_	_
 4	نوجهاندار	نوجهاندار	NOUN	_	Number=Sing	_	_	_	_
 5-6	کیست	_	_	_	_	_	_	_	_
-5	کی	کی	PRON	_	Number=Sing|PronType=Int	_	_	_	_
+5	کی	کی	PRON	_	PronType=Int	_	_	_	_
 6	ست	بودن	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 7	...	...	PUNCT	_	_	_	_	_	_
 8	بزرگان	بزرگ	ADJ	_	Number=Plur	_	_	_	_
 9-10	کدامند	_	_	_	_	_	_	_	_
-9	کدام	کدام	PRON	_	Number=Plur|PronType=Int	_	_	_	_
+9	کدام	کدام	PRON	_	PronType=Int	_	_	_	_
 10	ند	بودن	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 11	و	و	CCONJ	_	_	_	_	_	_
 12	سالار	سالار	NOUN	_	Number=Sing	_	_	_	_
 13-14	کیست	_	_	_	_	_	_	_	_
-13	کی	کی	PRON	_	Number=Sing|PronType=Int	_	_	_	_
+13	کی	کی	PRON	_	PronType=Int	_	_	_	_
 14	ست	بودن	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 
 # sent_id = 482
@@ -580,7 +580,7 @@
 8-9	سمندم	_	_	_	_	_	_	_	_
 8	سمند	سمند	NOUN	_	Number=Sing	_	_	_	_
 9	م	من	PRON	_	Number=Sing|Person=1|PronType=Prs	_	_	_	_
-10	بساید	سودن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	بساید	سودن	VERB	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 11	زمین	زمین	NOUN	_	Number=Sing	_	_	_	_
 
 # sent_id = 510
@@ -606,7 +606,7 @@
 3	از	از	ADP	_	_	_	_	_	_
 4	برِ	بر	ADP	_	_	_	_	_	_
 5	گاه	گاه	NOUN	_	Number=Sing	_	_	_	_
-6	خویش	خویش	PRON	_	Reflex=Yes	_	_	_	_
+6	خویش	خویش	PRON	_	PronType=Prs|Reflex=Yes	_	_	_	_
 7	...	...	PUNCT	_	_	_	_	_	_
 8	گرانمایگان	گرانمایه	ADJ	_	Number=Plur	_	_	_	_
 9	را	را	ADP	_	_	_	_	_	_
@@ -715,7 +715,7 @@
 2	و	و	CCONJ	_	_	_	_	_	_
 3-4	زان	_	_	_	_	_	_	_	_
 3	ز	از	ADP	_	_	_	_	_	_
-4	ان	آن	PRON	_	PronType=Dem	_	_	_	_
+4	ان	آن	PRON	_	Number=Sing|PronType=Dem	_	_	_	_
 5	پس	پس	ADV	_	_	_	_	_	_
 6	فغان	فغان	NOUN	_	Number=Sing	_	_	_	_
 7	برکشید	برکشیدن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
@@ -768,7 +768,7 @@
 2	ش	او	PRON	_	Number=Sing|Person=3|PronType=Prs	_	_	_	_
 3	به	به	ADP	_	_	_	_	_	_
 4	گیو	گیو	PROPN	_	Number=Sing	_	_	_	_
-5	آن	آن	PRON	_	PronType=Dem	_	_	_	_
+5	آن	آن	PRON	_	Number=Sing|PronType=Dem	_	_	_	_
 6	کجا	کجا	SCONJ	_	_	_	_	_	_
 7	کرده	کردن	VERB	_	Tense=Past|VerbForm=Part	_	_	_	_
 8	بود	بودن	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
@@ -877,7 +877,7 @@
 9-11	کزان	_	_	_	_	_	_	_	_
 9	ک	که	SCONJ	_	_	_	_	_	_
 10	ز	از	ADP	_	_	_	_	_	_
-11	ان	آن	PRON	_	PronType=Dem	_	_	_	_
+11	ان	آن	PRON	_	Number=Sing|PronType=Dem	_	_	_	_
 12	پس	پس	ADV	_	_	_	_	_	_
 13	نیامد	آمدن	VERB	_	Mood=Ind|Number=Sing|Person=3|Polarity=Neg|Tense=Past|VerbForm=Fin	_	_	_	_
 14	به	به	ADP	_	_	_	_	_	_

@@ -3,17 +3,17 @@
 # sent_id = 372
 # section = sh10.1
 # text = گرازان به درگاه شاه آمدند ... گشاده دل و نیک خواه آمدند
-1	گرازان	گرازان	ADJ	_	_	_	_	_	_
+1	گرازان	گرازیدن	VERB	_	Tense=Pres|VerbForm=Part	_	_	_	_
 2	به	به	ADP	_	_	_	_	_	_
 3	درگاه	درگاه	NOUN	_	Number=Sing	_	_	_	_
 4	شاه	شاه	NOUN	_	Number=Sing	_	_	_	_
 5	آمدند	آمدن	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 6	...	...	PUNCT	_	_	_	_	_	_
-7	گشاده	گشاده	ADJ	_	_	_	_	_	_
-8	دل	دل	NOUN	_	Number=Sing	_	_	_	_
+7	گشاده	گشاده‌دل	ADJ	_	_	_	_	_	_
+8	دل	گشاده‌دل	ADJ	_	_	_	_	_	_
 9	و	و	CCONJ	_	_	_	_	_	_
-10	نیک	نیک	ADJ	_	_	_	_	_	_
-11	خواه	خواه	ADJ	_	_	_	_	_	_
+10	نیک	نیک‌خواه	ADJ	_	_	_	_	_	_
+11	خواه	نیک‌خواه	ADJ	_	_	_	_	_	_
 12	آمدند	آمدن	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 
 # sent_id = 373
@@ -150,7 +150,7 @@
 # sent_id = 380
 # section = sh10.9
 # text = خود از جای برخاست کاووس کی ... برافروخت برسان آتش ز نی
-1	خود	خود	PRON	_	Reflex=Yes	_	_	_	_
+1	خود	خود	PRON	_	PronType=Prs|Reflex=Yes	_	_	_	_
 2	از	از	ADP	_	_	_	_	_	_
 3	جای	جای	NOUN	_	Number=Sing	_	_	_	_
 4	برخاست	برخاستن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
@@ -179,8 +179,8 @@
 8	بد	به	ADP	_	_	_	_	_	_
 9	و	او	PRON	_	Number=Sing|Person=3|PronType=Prs	_	_	_	_
 10	مانده	ماندن	VERB	_	Tense=Past|VerbForm=Part	_	_	_	_
-11	پرخاش	پرخاش	NOUN	_	Number=Sing	_	_	_	_
-12	جویان	جو	ADJ	_	Number=Plur	_	_	_	_
+11	پرخاش	پرخاشجو	ADJ	_	Number=Plur	_	_	_	_
+12	جویان	پرخاشجو	ADJ	_	Number=Plur	_	_	_	_
 13	شگفت	شگفت	NOUN	_	Number=Sing	_	_	_	_
 
 # sent_id = 382
@@ -322,7 +322,7 @@
 4	شاه	شاه	NOUN	_	Number=Sing	_	_	_	_
 5	کاووس	کاووس	PROPN	_	Number=Sing	_	_	_	_
 6-7	کیست	_	_	_	_	_	_	_	_
-6	کی	کی	PRON	_	Number=Sing|PronType=Int	_	_	_	_
+6	کی	کی	PRON	_	PronType=Int	_	_	_	_
 7	ست	بودن	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 8	...	...	PUNCT	_	_	_	_	_	_
 9	چرا	چرا	ADV	_	PronType=Int	_	_	_	_
@@ -332,7 +332,7 @@
 13	من	من	PRON	_	Number=Sing|Person=1|PronType=Prs	_	_	_	_
 14	طوس	طوس	PROPN	_	Number=Sing	_	_	_	_
 15-16	کیست	_	_	_	_	_	_	_	_
-15	کی	کی	PRON	_	Number=Sing|PronType=Int	_	_	_	_
+15	کی	کی	PRON	_	PronType=Int	_	_	_	_
 16	ست	بودن	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 
 # sent_id = 390
@@ -367,11 +367,11 @@
 6	کنم	کردن	VERB	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
 7	...	...	PUNCT	_	_	_	_	_	_
 8	به	به	ADP	_	_	_	_	_	_
-9	آورد	آورد	NOUN	_	Number=Sing	_	_	_	_
-10	گه	گاه	NOUN	_	Number=Sing	_	_	_	_
+9	آورد	آوردگاه	NOUN	_	Number=Sing	_	_	_	_
+10	گه	آوردگاه	NOUN	_	Number=Sing	_	_	_	_
 11	بر	بر	ADP	_	_	_	_	_	_
-12	سر	سر	NOUN	_	Number=Sing	_	_	_	_
-13	افشان	افشان	ADJ	_	_	_	_	_	_
+12	سر	سرافشان	ADJ	_	_	_	_	_	_
+13	افشان	سرافشان	ADJ	_	_	_	_	_	_
 14	کنم	کردن	VERB	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
 
 # sent_id = 392
@@ -438,7 +438,7 @@
 # text = شما هر کسی چارهٔ جان کنید ... خرد را بدین کار پیچان کنید
 1	شما	شما	PRON	_	Number=Plur|Person=2|PronType=Prs	_	_	_	_
 2	هر	هر	DET	_	PronType=Tot	_	_	_	_
-3	کسی	کس	NOUN	_	Definite=Ind|Number=Sing	_	_	_	_
+3	کسی	کس	PRON	_	Number=Sing|PronType=Ind	_	_	_	_
 4	چارهٔ	چاره	NOUN	_	Number=Sing	_	_	_	_
 5	جان	جان	NOUN	_	Number=Sing	_	_	_	_
 6	کنید	کردن	VERB	_	Mood=Imp|Number=Plur|Person=2|VerbForm=Fin	_	_	_	_
@@ -460,7 +460,7 @@
 3	نبینید	دیدن	VERB	_	Mood=Ind|Number=Plur|Person=2|Polarity=Neg|Tense=Pres|VerbForm=Fin	_	_	_	_
 4-5	ازین	_	_	_	_	_	_	_	_
 4	از	از	ADP	_	_	_	_	_	_
-5	ین	این	PRON	_	PronType=Dem	_	_	_	_
+5	ین	این	PRON	_	Number=Sing|PronType=Dem	_	_	_	_
 6	پس	پس	ADV	_	_	_	_	_	_
 7	مرا	من	PRON	_	Number=Sing|Person=1|PronType=Prs	_	_	_	_
 8	...	...	PUNCT	_	_	_	_	_	_
@@ -652,7 +652,7 @@
 # sent_id = 407
 # section = sh10.36
 # text = که داری که با او به دشت نبرد ... شود برفشاند برو تیره گرد
-1	که	که	PRON	_	Number=Sing|PronType=Int	_	_	_	_
+1	که	که	PRON	_	PronType=Int	_	_	_	_
 2	داری	داشتن	VERB	_	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
 3	که	که	SCONJ	_	_	_	_	_	_
 4	با	با	ADP	_	_	_	_	_	_
@@ -712,7 +712,7 @@
 # sent_id = 410
 # section = sh10.39
 # text = کسی را که جنگی چو رستم بود ... بیازارد او را خرد کم بود
-1	کسی	کس	NOUN	_	Definite=Ind|Number=Sing	_	_	_	_
+1	کسی	کس	PRON	_	Number=Sing|PronType=Ind	_	_	_	_
 2	را	را	ADP	_	_	_	_	_	_
 3	که	که	SCONJ	_	_	_	_	_	_
 4	جنگی	جنگی	NOUN	_	Number=Sing	_	_	_	_
@@ -752,7 +752,7 @@
 2	بشد	شدن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 3-4	زان	_	_	_	_	_	_	_	_
 3	ز	از	ADP	_	_	_	_	_	_
-4	ان	آن	PRON	_	PronType=Dem	_	_	_	_
+4	ان	آن	PRON	_	Number=Sing|PronType=Dem	_	_	_	_
 5	کجا	کجا	SCONJ	_	_	_	_	_	_
 6	گفته	گفتن	VERB	_	Tense=Past|VerbForm=Part	_	_	_	_
 7	بود	بودن	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
@@ -791,7 +791,7 @@
 1	خردمند	خردمند	ADJ	_	_	_	_	_	_
 2	باید	بایستن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 3	دل	دل	NOUN	_	Number=Sing	_	_	_	_
-4	پادشا	پادشا	NOUN	_	Number=Sing	_	_	_	_
+4	پادشا	پادشاه	NOUN	_	Number=Sing	_	_	_	_
 5	...	...	PUNCT	_	_	_	_	_	_
 6	که	که	SCONJ	_	_	_	_	_	_
 7	تیزی	تیزی	NOUN	_	Number=Sing	_	_	_	_
@@ -1155,7 +1155,7 @@
 11	و	و	CCONJ	_	_	_	_	_	_
 12	ترا	تو	PRON	_	Number=Sing|Person=2|PronType=Prs	_	_	_	_
 13	نیست	هستن	VERB	_	Mood=Ind|Number=Sing|Person=3|Polarity=Neg|Tense=Pres|VerbForm=Fin	_	_	_	_
-14	جای	جا	NOUN	_	Number=Sing	_	_	_	_
+14	جای	جای	NOUN	_	Number=Sing	_	_	_	_
 15	درنگ	درنگ	NOUN	_	Number=Sing	_	_	_	_
 
 # sent_id = 435
@@ -1264,7 +1264,7 @@
 12	باشد	بودن	VERB	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 13	ز	از	ADP	_	_	_	_	_	_
 14	تن	تن	NOUN	_	Number=Sing	_	_	_	_
-15	بگسلم	گسستن	VERB	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	بگسلم	گسستن	VERB	_	Mood=Sub|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
 
 # sent_id = 441
 # section = sh10.70
@@ -1395,7 +1395,7 @@
 9	...	...	PUNCT	_	_	_	_	_	_
 10	همه	همه	PRON	_	Number=Plur|PronType=Tot	_	_	_	_
 11-12	کهترانیم	_	_	_	_	_	_	_	_
-11	کهتران	کهتر	ADJ	_	Degree=Cmp|Number=Plur	_	_	_	_
+11	کهتران	کهتر	NOUN	_	Number=Plur	_	_	_	_
 12	یم	بودن	AUX	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
 13	و	و	CCONJ	_	_	_	_	_	_
 14	فرمان	فرمان	NOUN	_	Number=Sing	_	_	_	_

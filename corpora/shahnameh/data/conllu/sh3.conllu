@@ -50,7 +50,7 @@
 5	و	و	CCONJ	_	_	_	_	_	_
 6	شاه	شاه	NOUN	_	Number=Sing	_	_	_	_
 7	...	...	PUNCT	_	_	_	_	_	_
-8	کسی	کس	PRON	_	Number=Plur|PronType=Ind	_	_	_	_
+8	کسی	کس	PRON	_	Number=Sing|PronType=Ind	_	_	_	_
 9-10	کاو	_	_	_	_	_	_	_	_
 9	ک	که	SCONJ	_	_	_	_	_	_
 10	او	او	PRON	_	Number=Sing|Person=3|PronType=Prs	_	_	_	_
@@ -119,7 +119,7 @@
 10	ارجمندان	ارجمند	ADJ	_	Number=Plur	_	_	_	_
 11	و	و	CCONJ	_	_	_	_	_	_
 12	جان	جان	NOUN	_	Number=Sing	_	_	_	_
-13	آن	آن	PRON	_	PronType=Dem	_	_	_	_
+13	آن	آن	PRON	_	Number=Sing|PronType=Dem	_	_	_	_
 14-15	تست	_	_	_	_	_	_	_	_
 14	ت	تو	PRON	_	Number=Sing|Person=2|PronType=Prs	_	_	_	_
 15	ست	بودن	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
@@ -137,7 +137,7 @@
 8	ز	از	ADP	_	_	_	_	_	_
 9	بدها	بد	ADJ	_	Number=Plur	_	_	_	_
 10-11	گمانیش	_	_	_	_	_	_	_	_
-10	گمانی	گمان	NOUN	_	Number=Sing	_	_	_	_
+10	گمانی	گمان	NOUN	_	Definite=Ind|Number=Sing	_	_	_	_
 11	ش	او	PRON	_	Number=Sing|Person=3|PronType=Prs	_	_	_	_
 12	کوتاه	کوتاه	ADJ	_	_	_	_	_	_
 13	دید	دیدن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
@@ -232,7 +232,7 @@
 7	مرد	مرد	NOUN	_	Number=Sing	_	_	_	_
 8	...	...	PUNCT	_	_	_	_	_	_
 9	نیارد	یارستن	VERB	_	Mood=Ind|Number=Sing|Person=3|Polarity=Neg|Tense=Pres|VerbForm=Fin	_	_	_	_
-10	کسی	کس	PRON	_	Number=Plur|PronType=Ind	_	_	_	_
+10	کسی	کس	PRON	_	Number=Sing|PronType=Ind	_	_	_	_
 11	با	با	ADP	_	_	_	_	_	_
 12	تو	تو	PRON	_	Number=Sing|Person=2|PronType=Prs	_	_	_	_
 13	این	این	DET	_	PronType=Dem	_	_	_	_
@@ -374,8 +374,8 @@
 3	آورد	آوردن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 4	ساز	ساز	NOUN	_	Number=Sing	_	_	_	_
 5	...	...	PUNCT	_	_	_	_	_	_
-6	سیه	سیه	ADJ	_	_	_	_	_	_
-7	چشم	چشم	NOUN	_	Number=Sing	_	_	_	_
+6	سیه	سیاه‌چشم	ADJ	_	_	_	_	_	_
+7	چشم	سیاه‌چشم	ADJ	_	_	_	_	_	_
 8	و	و	CCONJ	_	_	_	_	_	_
 9	گلرخ	گلرخ	ADJ	_	_	_	_	_	_
 10	بتان	بت	NOUN	_	Number=Plur	_	_	_	_
@@ -388,7 +388,7 @@
 2	با	با	ADP	_	_	_	_	_	_
 3	رودسازان	رودساز	NOUN	_	Number=Plur	_	_	_	_
 4	به	به	ADP	_	_	_	_	_	_
-5	هم	هم	PRON	_	_	_	_	_	_
+5	هم	هم	PRON	_	Number=Plur	_	_	_	_
 6	...	...	PUNCT	_	_	_	_	_	_
 7-8	بدان	_	_	_	_	_	_	_	_
 7	بد	به	ADP	_	_	_	_	_	_

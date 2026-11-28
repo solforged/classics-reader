@@ -45,3 +45,9 @@ features are written sorted by name, `Name=Value|Name=Value`, as UD requires.
 - که introducing a relative clause is SCONJ, as introducing a content clause.
 - A finite verb always has Mood (Ind unless Sub, Imp or Opt applies), Number, Person, Tense (the imperative and the
   optative have none) and VerbForm=Fin.
+- A personal pronoun has Number, Person and PronType=Prs; the reflexives خود، خویش، خویشتن have PronType=Prs|Reflex=Yes
+  alone.
+- Demonstrative, indefinite, total and negative pronouns (آن، این، همین، کس، یکی، همه، هر، هیچکس) have Number (Plur
+  when plural in form or sense: همه "all of them", آنان) and PronType.
+- Interrogative and relative pronouns (که، چه، کی، کدام، هرچه، آنچه) have PronType alone; یکدگر and هم "each other"
+  have Number=Plur alone. A determiner has PronType alone (Polarity=Neg too for هیچ).

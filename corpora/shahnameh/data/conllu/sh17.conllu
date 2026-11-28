@@ -9,7 +9,7 @@
 4	برآورد	برآوردن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 5	پر	پر	NOUN	_	Number=Sing	_	_	_	_
 6	...	...	PUNCT	_	_	_	_	_	_
-7	سیه	سیه	ADJ	_	_	_	_	_	_
+7	سیه	سیاه	ADJ	_	_	_	_	_	_
 8	زاغ	زاغ	NOUN	_	Number=Sing	_	_	_	_
 9	پران	پران	ADJ	_	_	_	_	_	_
 10	فرو	فرو	ADV	_	_	_	_	_	_
@@ -36,9 +36,9 @@
 1	کمندی	کمند	NOUN	_	Definite=Ind|Number=Sing	_	_	_	_
 2	به	به	ADP	_	_	_	_	_	_
 3	فتراک	فتراک	NOUN	_	Number=Sing	_	_	_	_
-4	بر	بر	ADP	_	_	_	_	_	_
+4	بر	بر	ADV	_	_	_	_	_	_
 5	بست	بستن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
-6	شست	شست	NUM	_	NumType=Card	_	_	_	_
+6	شست	شست	NOUN	_	Number=Sing	_	_	_	_
 7	...	...	PUNCT	_	_	_	_	_	_
 8	یکی	یکی	DET	_	PronType=Ind	_	_	_	_
 9	تیغ	تیغ	NOUN	_	Number=Sing	_	_	_	_
@@ -171,7 +171,7 @@
 5	...	...	PUNCT	_	_	_	_	_	_
 6-7	بدان	_	_	_	_	_	_	_	_
 6	بد	به	ADP	_	_	_	_	_	_
-7	ان	آن	PRON	_	PronType=Dem	_	_	_	_
+7	ان	آن	PRON	_	Number=Sing|PronType=Dem	_	_	_	_
 8	نیز	نیز	ADV	_	_	_	_	_	_
 9	لختی	لختی	ADV	_	_	_	_	_	_
 10	بتابم	تابیدن	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
@@ -215,8 +215,8 @@
 10	اندر	اندر	ADV	_	_	_	_	_	_
 11	آرم	آوردن	VERB	_	Mood=Sub|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
 12-13	بروی	_	_	_	_	_	_	_	_
-12	ب	به	ADP	_	_	_	_	_	_
-13	روی	روی	NOUN	_	Number=Sing	_	_	_	_
+12	بر	بر	ADP	_	_	_	_	_	_
+13	وی	وی	PRON	_	Number=Sing|Person=3|PronType=Prs	_	_	_	_
 
 # sent_id = 822
 # section = sh17.13
@@ -347,7 +347,7 @@
 11	با	با	ADP	_	_	_	_	_	_
 12	او	او	PRON	_	Number=Sing|Person=3|PronType=Prs	_	_	_	_
 13	به	به	ADP	_	_	_	_	_	_
-14	هم	هم	PRON	_	_	_	_	_	_
+14	هم	هم	PRON	_	Number=Plur	_	_	_	_
 15	بود	بودن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 16	شب	شب	NOUN	_	Number=Sing	_	_	_	_
 
@@ -399,7 +399,7 @@
 3	دو	دو	NUM	_	NumType=Card	_	_	_	_
 4	پیاده	پیاده	ADJ	_	_	_	_	_	_
 5	به	به	ADP	_	_	_	_	_	_
-6	هم	هم	PRON	_	_	_	_	_	_
+6	هم	هم	PRON	_	Number=Plur	_	_	_	_
 7	...	...	PUNCT	_	_	_	_	_	_
 8	به	به	ADP	_	_	_	_	_	_
 9	می	می	NOUN	_	Number=Sing	_	_	_	_
@@ -477,7 +477,7 @@
 9	پیش	پیش	ADP	_	_	_	_	_	_
 10	من	من	PRON	_	Number=Sing|Person=1|PronType=Prs	_	_	_	_
 11	گوهر	گوهر	NOUN	_	Number=Sing	_	_	_	_
-12	خویش	خویش	PRON	_	Reflex=Yes	_	_	_	_
+12	خویش	خویش	PRON	_	PronType=Prs|Reflex=Yes	_	_	_	_
 13	یاد	یاد	NOUN	_	Number=Sing	_	_	_	_
 
 # sent_id = 836
@@ -592,7 +592,7 @@
 7	مرد	مرد	NOUN	_	Number=Sing	_	_	_	_
 8	پیر	پیر	ADJ	_	_	_	_	_	_
 9	...	...	PUNCT	_	_	_	_	_	_
-10	نباشد	بودن	AUX	_	Mood=Ind|Number=Sing|Person=3|Polarity=Neg|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	نباشد	بودن	VERB	_	Mood=Ind|Number=Sing|Person=3|Polarity=Neg|Tense=Pres|VerbForm=Fin	_	_	_	_
 11	سخن	سخن	NOUN	_	Number=Sing	_	_	_	_
 12-13	زین	_	_	_	_	_	_	_	_
 12	ز	از	ADP	_	_	_	_	_	_
@@ -686,7 +686,7 @@
 7	برفتند	رفتن	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 8	هر	هر	DET	_	PronType=Tot	_	_	_	_
 9	دو	دو	NUM	_	NumType=Card	_	_	_	_
-10	روان	روان	NOUN	_	Number=Sing	_	_	_	_
+10	روان	روان	ADV	_	_	_	_	_	_
 11	پر	پر	ADJ	_	_	_	_	_	_
 12	ز	از	ADP	_	_	_	_	_	_
 13	گرد	گرد	NOUN	_	Number=Sing	_	_	_	_
@@ -990,8 +990,8 @@
 11	بپرسید	پرسیدن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 12	ش	او	PRON	_	Number=Sing|Person=3|PronType=Prs	_	_	_	_
 13	از	از	ADP	_	_	_	_	_	_
-14	هم	هم	ADV	_	_	_	_	_	_
-15	نبرد	نبرد	NOUN	_	Number=Sing	_	_	_	_
+14	هم	هم‌نبرد	NOUN	_	Number=Sing	_	_	_	_
+15	نبرد	هم‌نبرد	NOUN	_	Number=Sing	_	_	_	_
 
 # sent_id = 863
 # section = sh17.54
@@ -999,7 +999,7 @@
 1	به	به	ADP	_	_	_	_	_	_
 2	هومان	هومان	PROPN	_	Number=Sing	_	_	_	_
 3	بگفت	گفتن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
-4	آن	آن	PRON	_	PronType=Dem	_	_	_	_
+4	آن	آن	PRON	_	Number=Sing|PronType=Dem	_	_	_	_
 5	کجا	کجا	SCONJ	_	_	_	_	_	_
 6	رفته	رفتن	VERB	_	Tense=Past|VerbForm=Part	_	_	_	_
 7	بود	بودن	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
@@ -1021,7 +1021,7 @@
 2	و	او	PRON	_	Number=Sing|Person=3|PronType=Prs	_	_	_	_
 3	گفت	گفتن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 4	هومان	هومان	PROPN	_	Number=Sing	_	_	_	_
-5	گرد	گرد	ADJ	_	_	_	_	_	_
+5	گرد	گرد	NOUN	_	Number=Sing	_	_	_	_
 6	ای	ای	PART	_	_	_	_	_	_
 7	جوان	جوان	NOUN	_	Number=Sing	_	_	_	_
 8	...	...	PUNCT	_	_	_	_	_	_
@@ -1045,7 +1045,7 @@
 8	تو	تو	PRON	_	Number=Sing|Person=2|PronType=Prs	_	_	_	_
 9	...	...	PUNCT	_	_	_	_	_	_
 10	میان	میان	NOUN	_	Number=Sing	_	_	_	_
-11	یلی	یلی	NOUN	_	Number=Sing	_	_	_	_
+11	یلی	یل	NOUN	_	Definite=Ind|Number=Sing	_	_	_	_
 12	چنگ	چنگ	NOUN	_	Number=Sing	_	_	_	_
 13	و	و	CCONJ	_	_	_	_	_	_
 14	گوپال	گوپال	NOUN	_	Number=Sing	_	_	_	_
@@ -1118,7 +1118,7 @@
 # text = به لشکرگه خویش بنهاد روی ... به خشم و دل از غم پر از کار اوی
 1	به	به	ADP	_	_	_	_	_	_
 2	لشکرگه	لشکرگاه	NOUN	_	Number=Sing	_	_	_	_
-3	خویش	خویش	PRON	_	Reflex=Yes	_	_	_	_
+3	خویش	خویش	PRON	_	PronType=Prs|Reflex=Yes	_	_	_	_
 4	بنهاد	نهادن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 5	روی	روی	NOUN	_	Number=Sing	_	_	_	_
 6	...	...	PUNCT	_	_	_	_	_	_

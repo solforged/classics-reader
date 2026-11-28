@@ -12,7 +12,7 @@
 7-8	بخاک	_	_	_	_	_	_	_	_
 7	ب	به	ADP	_	_	_	_	_	_
 8	خاک	خاک	NOUN	_	Number=Sing	_	_	_	_
-9	افگند	افگندن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	افگند	افگندن	VERB	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 10	نارسیده	رسیدن	VERB	_	Polarity=Neg|Tense=Past|VerbForm=Part	_	_	_	_
 11	ترنج	ترنج	NOUN	_	Number=Sing	_	_	_	_
 
@@ -81,7 +81,7 @@
 # sent_id = 5
 # section = sh1.5
 # text = همه تا در آز رفته فراز ... به کس بر نشد این در راز باز
-1	همه	همه	PRON	_	PronType=Tot	_	_	_	_
+1	همه	همه	PRON	_	Number=Plur|PronType=Tot	_	_	_	_
 2	تا	تا	ADP	_	_	_	_	_	_
 3	در	در	NOUN	_	Number=Sing	_	_	_	_
 4	آز	آز	NOUN	_	Number=Sing	_	_	_	_
@@ -89,7 +89,7 @@
 6	فراز	فراز	ADV	_	_	_	_	_	_
 7	...	...	PUNCT	_	_	_	_	_	_
 8	به	به	ADP	_	_	_	_	_	_
-9	کس	کس	PRON	_	PronType=Ind	_	_	_	_
+9	کس	کس	PRON	_	Number=Sing|PronType=Ind	_	_	_	_
 10	بر	بر	ADP	_	_	_	_	_	_
 11	نشد	شدن	VERB	_	Mood=Ind|Number=Sing|Person=3|Polarity=Neg|Tense=Past|VerbForm=Fin	_	_	_	_
 12	این	این	DET	_	PronType=Dem	_	_	_	_
@@ -157,7 +157,7 @@
 # section = sh1.9
 # text = چنان دان که دادست و بیداد نیست ... چو داد آمدش جای فریاد نیست
 1	چنان	چنان	ADV	_	_	_	_	_	_
-2	دان	دانستن	VERB	_	Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
+2	دان	دانستن	VERB	_	Mood=Imp|Number=Sing|Person=2|VerbForm=Fin	_	_	_	_
 3	که	که	SCONJ	_	_	_	_	_	_
 4-5	دادست	_	_	_	_	_	_	_	_
 4	داد	داد	NOUN	_	Number=Sing	_	_	_	_
@@ -185,8 +185,8 @@
 5	نزدیک	نزدیک	ADP	_	_	_	_	_	_
 6	مرگ	مرگ	NOUN	_	Number=Sing	_	_	_	_
 7	...	...	PUNCT	_	_	_	_	_	_
-8	یکی	یکی	PRON	_	PronType=Int	_	_	_	_
-9	دان	دانستن	VERB	_	Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	یکی	یکی	ADJ	_	_	_	_	_	_
+9	دان	دانستن	VERB	_	Mood=Imp|Number=Sing|Person=2|VerbForm=Fin	_	_	_	_
 10	چو	چون	SCONJ	_	_	_	_	_	_
 11	اندر	اندر	ADP	_	_	_	_	_	_
 12	بدن	بدن	NOUN	_	Number=Sing	_	_	_	_
@@ -202,8 +202,8 @@
 4	ایمان	ایمان	NOUN	_	Number=Sing	_	_	_	_
 5	گر	اگر	SCONJ	_	_	_	_	_	_
 6-7	آگنده‌ای	_	_	_	_	_	_	_	_
-6	آگنده	آگندن	VERB	_	Tense=Past|VerbForm=Part	_	_	_	_
-7	‌ای	بودن	AUX	_	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	آگنده‌	آگندن	VERB	_	Tense=Past|VerbForm=Part	_	_	_	_
+7	ای	بودن	AUX	_	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
 8	...	...	PUNCT	_	_	_	_	_	_
 9	ترا	تو	PRON	_	Number=Sing|Person=2|PronType=Prs	_	_	_	_
 10	خامشی	خامشی	NOUN	_	Number=Sing	_	_	_	_
@@ -211,8 +211,8 @@
 12	که	که	SCONJ	_	_	_	_	_	_
 13	تو	تو	PRON	_	Number=Sing|Person=2|PronType=Prs	_	_	_	_
 14-15	بنده‌ای	_	_	_	_	_	_	_	_
-14	بنده	بنده	NOUN	_	Number=Sing	_	_	_	_
-15	‌ای	بودن	AUX	_	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	بنده‌	بنده	NOUN	_	Number=Sing	_	_	_	_
+15	ای	بودن	AUX	_	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
 
 # sent_id = 12
 # section = sh1.12
@@ -232,7 +232,7 @@
 11	ت	تو	PRON	_	Number=Sing|Person=2|PronType=Prs	_	_	_	_
 12	با	با	ADP	_	_	_	_	_	_
 13	دیو	دیو	NOUN	_	Number=Sing	_	_	_	_
-14	انباز	انباز	ADJ	_	_	_	_	_	_
+14	انباز	انباز	NOUN	_	Number=Sing	_	_	_	_
 15	نیست	هستن	AUX	_	Mood=Ind|Number=Sing|Person=3|Polarity=Neg|Tense=Pres|VerbForm=Fin	_	_	_	_
 
 # sent_id = 13
@@ -242,15 +242,15 @@
 2	گیتی	گیتی	NOUN	_	Number=Sing	_	_	_	_
 3-4	دران	_	_	_	_	_	_	_	_
 3	در	در	ADP	_	_	_	_	_	_
-4	ان	آن	PRON	_	PronType=Dem	_	_	_	_
-5	کوش	کوشیدن	VERB	_	Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	ان	آن	PRON	_	Number=Sing|PronType=Dem	_	_	_	_
+5	کوش	کوشیدن	VERB	_	Mood=Imp|Number=Sing|Person=2|VerbForm=Fin	_	_	_	_
 6	چون	چون	SCONJ	_	_	_	_	_	_
 7	بگذری	گذشتن	VERB	_	Mood=Sub|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
 8	...	...	PUNCT	_	_	_	_	_	_
 9	سرانجام	سرانجام	ADV	_	_	_	_	_	_
 10	نیکی	نیکی	NOUN	_	Number=Sing	_	_	_	_
 11	بر	بر	ADP	_	_	_	_	_	_
-12	خود	خود	PRON	_	Reflex=Yes	_	_	_	_
+12	خود	خود	PRON	_	PronType=Prs|Reflex=Yes	_	_	_	_
 13	بری	بردن	VERB	_	Mood=Sub|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
 
 # sent_id = 14

@@ -696,9 +696,10 @@ first section.
 
 The lemmas and grammar in `data/conllu/` were drafted by Stanza's Persian model (`tools/tag.py`) and
 corrected couplet by couplet by a language model following `data/ANNOTATION.md` and
-`data/FEATURES.md`: one pass, not checked by a person, and the word panel says so. A written word
-that joins words (`بخاک` = `به` + `خاک`) opens one card per word. `tools/check.ts` checks the files
-against Ganjoor and the feature inventory, and `tools/pins.ts` pins them.
+`data/FEATURES.md`, then reviewed again in a second pass; no person has checked them, and the word
+panel says so. A written word that joins words (`بخاک` = `به` + `خاک`) opens one card per word.
+`tools/check.ts` checks the files against Ganjoor and the feature inventory, and `tools/pins.ts` pins
+them.
 
 The dictionaries are Steingass's *Comprehensive Persian-English Dictionary* (1892), scraped from the
 Digital Dictionaries of South Asia, and Wiktionary, from a vendored extract
