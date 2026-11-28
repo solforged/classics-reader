@@ -273,6 +273,17 @@ describe("dictionary and paradigm splitting & merging", () => {
     expect(merged.get("amore")!.entries.wikt).toHaveLength(1);
   });
 
+  test("keeps both senses of a shared headword in either reader order", () => {
+    const hit = (gloss: string) => new Map<string, DictHit>([["ordo", { entries: {
+      latin: [{ head: "ordo", sections: [{ senses: [{ gloss }] }] }],
+    } }]]);
+    for (const senses of [["rank", "order"], ["order", "rank"]]) {
+      const merged = new Map<string, DictHit>();
+      for (const gloss of [...senses, ...senses]) mergeDictRecords(merged, hit(gloss));
+      expect(merged.get("ordo")!.entries.latin!.map(a => a.sections[0]!.senses![0]!.gloss)).toEqual(senses);
+    }
+  });
+
   test("merges paradigms losslessly across sources, extra cells, and variant forms in either order", () => {
     const wiktDante: Paradigm = {
       lemma: "patire",
