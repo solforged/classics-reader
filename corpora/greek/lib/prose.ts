@@ -182,11 +182,15 @@ export function parseGreek(xml: string, book: string | undefined, what: string):
 
 /**
  * The Greek's marks made one: the elision mark is ʼ (U+02BC, a letter, so the word keeps it), where the files have a
- * koronis (also for a lost first vowel, ᾽θέλοιεν) or a right quotation mark after a letter. Herodotus's file has a stray ʽ (U+02BD) where Godley opens a
- * parenthesis; it is left out.
+ * koronis (also for a lost first vowel, ᾽θέλοιεν) or a right quotation mark after a letter. Herodotus's file has a stray
+ * ʽ (U+02BD) where Godley opens a parenthesis; it is left out. Plutarch's files keep two traces of their conversion:
+ * breathings and elision marks after a space or punctuation, belonging to no word ("καὶ ʼ Ἀντίγονος", "Φαώνιος)̓"),
+ * and a question mark where a page break fell inside a word ("μ?ὲν"); both are left out.
  */
 const greekText = (text: string): string =>
-  text.replace(/\u1fbd|(?<=\p{L}\p{M}*)\u2019/gu, "\u02bc").replace(/\u02bd/gu, "");
+  text.replace(/\u1fbd|(?<=\p{L}\p{M}*)\u2019/gu, "\u02bc").replace(/\u02bd/gu, "")
+    .replace(/(?<=[\s\p{P}])[\u02bc\u1fdd\p{M}]+(?!\p{L})/gu, "")
+    .replace(/\?+(?=\p{L})/gu, "");
 
 /** Spaces collapsed and trimmed, none before punctuation; runs of one kind joined. */
 function tidySpans(spans: readonly Span[]): Span[] {

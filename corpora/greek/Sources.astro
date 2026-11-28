@@ -7,11 +7,15 @@ import Homer from "./homer/Sources.astro";
 import { NO_ENTRY as HOMER_NO_ENTRY } from "./homer/annotation";
 import Pindar from "./pindar/Sources.astro";
 import { NO_ENTRY as PINDAR_NO_ENTRY } from "./pindar/annotation";
+import Plutarch from "./plutarch/Sources.astro";
+import { ANNOTATION as PLUTARCH } from "./plutarch/annotation";
 import Thucydides from "./thucydides/Sources.astro";
 import { ANNOTATION as THUCYDIDES } from "./thucydides/annotation";
 import { AUTENRIETH_URL, LEXICA_COMMIT, REFWK_COMMIT } from "./sources";
 
-const noEntry = Object.entries({ ...HOMER_NO_ENTRY, ...PINDAR_NO_ENTRY, ...HERODOTUS.NO_ENTRY, ...THUCYDIDES.NO_ENTRY });
+const noEntry = Object.entries({
+  ...HOMER_NO_ENTRY, ...PINDAR_NO_ENTRY, ...HERODOTUS.NO_ENTRY, ...THUCYDIDES.NO_ENTRY, ...PLUTARCH.NO_ENTRY,
+});
 ---
 <h2>Homer</h2>
 <Homer />
@@ -24,6 +28,9 @@ const noEntry = Object.entries({ ...HOMER_NO_ENTRY, ...PINDAR_NO_ENTRY, ...HEROD
 
 <h2>Thucydides</h2>
 <Thucydides />
+
+<h2>Plutarch</h2>
+<Plutarch />
 
 <h2>Dictionaries</h2>
 <dl>

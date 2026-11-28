@@ -171,4 +171,7 @@ export const ANNOTATION: ProseAnnotation = {
     "Hdt. 6.11.3": "4", "Hdt. 6.49.2": "3", "Hdt. 6.58.3": "6", "Hdt. 7.19.2": "3", "Hdt. 7.37.3": "4", "Hdt. 7.41.2": "3",
     "Hdt. 7.67.2": "3", "Hdt. 7.83.2": "3",
   },
+  ENGLISH_SPLITS: {},
+  ENGLISH_JOINS: {},
+  SKIPPED: {},
 };

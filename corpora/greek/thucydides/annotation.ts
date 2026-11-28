@@ -85,9 +85,9 @@ export const ANNOTATION: ProseAnnotation = {
     "ὑπερφαίνω": "ὑπερεφάνησαν, “appeared over (the hill)”: a compound neither dictionary lists",
   },
   MISSING: {},
-  EXTRA: {
-    "Thuc. 4.118.14 G?": "a stray mark in GLAUx's copy of the text",
-    "Thuc. 8.56.4 G?": "a stray mark in GLAUx's copy of the text",
-  },
+  EXTRA: {},
   SECTION_NUMBERS: {},
+  ENGLISH_SPLITS: {},
+  ENGLISH_JOINS: {},
+  SKIPPED: {},
 };

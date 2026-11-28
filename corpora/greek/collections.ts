@@ -7,6 +7,8 @@ import * as homer from "./homer/build";
 import { SOURCES as HOMER } from "./homer/sources";
 import * as pindar from "./pindar/build";
 import { SOURCES as PINDAR } from "./pindar/sources";
+import * as plutarch from "./plutarch/build";
+import { SOURCES as PLUTARCH } from "./plutarch/sources";
 import * as thucydides from "./thucydides/build";
 import { SOURCES as THUCYDIDES } from "./thucydides/sources";
 
@@ -25,4 +27,5 @@ export const COLLECTIONS: readonly CollectionSource[] = [
   { id: "pindar", sources: PINDAR, lemmas: pindar.lemmas, build: pindar.build },
   { id: "herodotus", sources: HERODOTUS, lemmas: herodotus.lemmas, build: herodotus.build },
   { id: "thucydides", sources: THUCYDIDES, lemmas: thucydides.lemmas, build: thucydides.build },
+  { id: "plutarch", sources: PLUTARCH, lemmas: plutarch.lemmas, build: plutarch.build },
 ];

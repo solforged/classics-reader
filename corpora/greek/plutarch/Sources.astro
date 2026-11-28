@@ -1,0 +1,33 @@
+---
+// Sources and licences of Plutarch's Lives in the Ancient Greek reader (corpora/greek/Sources.astro).
+import ProseSources from "../ProseSources.astro";
+import { ANNOTATION } from "./annotation";
+import { GLAUX_COMMIT, PERSEUS_COMMIT } from "./sources";
+---
+<ProseSources annotation={ANNOTATION} glauxFiles={["0007-001", "0007-066"]} glauxCommit={GLAUX_COMMIT} manual="about one sentence in twenty">
+  <Fragment slot="edition">
+    <dt>Plutarch, <i>Parallel Lives</i>: Bernadotte Perrin (ed. and trans.), <i>Plutarch’s Lives</i> (Loeb Classical Library, 11 vols., London: Heinemann, 1914–1926)</dt>
+    <dd>
+      Public domain. The text and its division into chapters and sections come from the Perseus Digital
+      Library’s <a href="https://github.com/PerseusDL/canonical-greekLit">canonical-greekLit</a> editions{" "}
+      <code>tlg0007.tlg001</code> to <code>tlg0007.tlg066</code> (<code>perseus-grc2</code>; <code>perseus-grc1</code>{" "}
+      for Agis and Cleomenes and for the Gracchi, which share a file, a book for each life), pinned to commit{" "}
+      <code>{PERSEUS_COMMIT}</code>; Perseus’s encoding is licensed{" "}
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. All fifty lives are here, and the
+      eighteen comparisons that close the pairs, each its own work.
+    </dd>
+  </Fragment>
+  <Fragment slot="translation">
+    <dt>Bernadotte Perrin’s translation, in the same Loeb volumes</dt>
+    <dd>
+      Public domain; Perseus’s <code>perseus-eng2</code> (<code>perseus-eng3</code> for Theseus,{" "}
+      <code>perseus-eng1</code> for the shared files) from the same pinned commit, licensed{" "}
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Perrin’s notes open from the{" "}
+      <code>n</code> markers beside the English.
+    </dd>
+  </Fragment>
+  <Fragment slot="rows">
+    A row is one section of the Greek (chapter.section) beside the same section of the English; a citation such
+    as <i>Plut. Alex. 1.1</i> finds it.
+  </Fragment>
+</ProseSources>

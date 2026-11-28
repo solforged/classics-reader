@@ -2,8 +2,9 @@
 // text, so the two agree word for word once accents, breathings, elision marks, capitals and the final sigma are
 // ignored, after the repairs of each collection's annotation.ts. GLAUx divides some printed words: οὐδʼ as οὐ + -δʼ (the hyphen opens the
 // second part) and a crasis as its first word, written with a closing hyphen and no letters of its own, + the whole
-// (τωὔτʼ as τω- + τωὔτʼ). A printed word thus takes one, two or three consecutive tokens whose spellings, joined, are
-// its own.
+// (τωὔτʼ as τω- + τωὔτʼ), and annotates as words of their own the pieces of a word that Perseus prints in pieces (καθ ο ρ
+// ῶς αν, which annotation.ts joins as καθορῶσαν). A printed word thus takes up to five consecutive tokens whose
+// spellings, joined, are its own.
 import type { GlauxWord } from "../../../packs/grc/build/glaux";
 import { searchKey } from "../../../packs/grc/spelling";
 
@@ -21,7 +22,7 @@ const spelling = (token: GlauxWord): string => (token.form.endsWith("-") ? "" : 
 /** The first word of a crasis. */
 export const crasis = (token: GlauxWord): boolean => token.form.endsWith("-");
 
-const MAX_TOKENS = 3;
+const MAX_TOKENS = 5;
 
 /** What the build knows of the differences between the printed words and GLAUx's tokens (annotation.ts). */
 export interface Differences {

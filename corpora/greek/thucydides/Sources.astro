@@ -4,12 +4,12 @@ import ProseSources from "../ProseSources.astro";
 import { ANNOTATION } from "./annotation";
 import { GLAUX_COMMIT, PERSEUS_COMMIT } from "./sources";
 ---
-<ProseSources annotation={ANNOTATION} glauxFile="0003-001" glauxCommit={GLAUX_COMMIT} manual="about one sentence in five">
+<ProseSources annotation={ANNOTATION} glauxFiles={["0003-001"]} glauxCommit={GLAUX_COMMIT} manual="about one sentence in five">
   <Fragment slot="edition">
     <dt>Thucydides, <i>History of the Peloponnesian War</i>: Henry Stuart Jones (ed.), <i>Thucydidis Historiae</i> (Oxford Classical Texts, Oxford: Clarendon Press, 1910; reprinted 1942)</dt>
     <dd>
       Public domain. The text and its division into books, chapters and sections come from the Perseus Digital
-      Library’s <a href="https://github.com/PerseusDL/canonical-greekLit">canonical-greekLit</a> edition
+      Library’s <a href="https://github.com/PerseusDL/canonical-greekLit">canonical-greekLit</a> edition{" "}
       <code>tlg0003.tlg001.perseus-grc2</code>, pinned to commit <code>{PERSEUS_COMMIT}</code>; Perseus’s encoding is
       licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The text keeps the older
       Attic <i>ξύν</i> and <i>-σσ-</i>, and the treaties quoted in Book 5 their Doric.
@@ -22,5 +22,9 @@ import { GLAUX_COMMIT, PERSEUS_COMMIT } from "./sources";
       1914), from the same pinned commit, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
       4.0</a>. Perseus divides his English into the Greek’s chapters and sections.
     </dd>
+  </Fragment>
+  <Fragment slot="rows">
+    A row is one section of the Greek (book.chapter.section) beside the same section of the English; a citation such
+    as <i>1.22.4</i> finds it. A row that does not open a paragraph of the Greek runs on from the one before.
   </Fragment>
 </ProseSources>
