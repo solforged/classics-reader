@@ -33,6 +33,7 @@ import {
   readVarint,
   rowSearchSource,
   rowSearchSourceFromSpans,
+  UNIT_SEP,
   type PackedWorkMeta,
   type TokenSpan,
 } from "../../src/lib/pack-codec";
@@ -145,6 +146,17 @@ describe("row source and translation encoding", () => {
     expect(decodeRowSource(enc.text, enc.tokBlob, enc.layoutJson)).toEqual([
       { kind: "prose", lines: units[0]!.lines },
     ]);
+  });
+
+  test("keeps contextual glosses on their own token across lines and units", () => {
+    const units: SourceUnit[] = [
+      { key: "p1", kind: "prose", lines: [[["hat", [0]]], [["hat", [0], 1, "owes"]]] },
+      { key: "p2", kind: "prose", lines: [[["hat", [0], 0, "holds"], " ", ["hat", [0]]]] },
+    ];
+    const enc = encodeRowSource(units, (id) => id);
+    expect(enc.text).toBe(`hat\nhat${UNIT_SEP}hat hat`);
+    expect(decodeTokenStream(enc.tokBlob).map((t) => t.flags)).toEqual([0, 1, 0, 0]);
+    expect(decodeRowSource(enc.text, enc.tokBlob, enc.layoutJson).map((u) => u.lines)).toEqual(units.map((u) => u.lines));
   });
 
   test("losslessly encodes Genesis empty-line heading + stanza, epic firstLine, speaker, hemistichs, and empty sides", () => {
@@ -1100,7 +1112,7 @@ describe("buildCorpusPack, buildLangPack, and ATTACH queries", () => {
       rows: [{
         id: "1",
         sides: {
-          it: [{ key: "u1", kind: "prose", lines: [[["amore", [0]], " ", ["stelle", [1]]]] }],
+          it: [{ key: "u1", kind: "prose", lines: [[["amore", [0]], " ", ["stelle", [1], 0, "stars"]]] }],
           en: [{ key: "e1", kind: "prose", lines: ["love moves the stars"], notes: ["n1"] }],
         },
       }],
@@ -1160,6 +1172,12 @@ describe("buildCorpusPack, buildLangPack, and ATTACH queries", () => {
     expect(db.query("SELECT rowid FROM rows_fts WHERE rows_fts MATCH 'tr:\"love\"'").all()).toHaveLength(2);
     expect(db.query("SELECT rowid FROM rows_fts WHERE rows_fts MATCH 'src:\"stelle\"'").all()).toHaveLength(1);
     expect(db.query<{ n: number }, []>("SELECT COUNT(*) AS n FROM notes").get()!.n).toBe(2);
+    const packedRow = db.query<{ src_text: string; tok_blob: Uint8Array; layout_json: string | null }, []>(
+      "SELECT src_text, tok_blob, layout_json FROM rows JOIN works ON works.id = rows.work_id WHERE works.slug = 'w2'",
+    ).get()!;
+    const decoded = decodeRowSource(packedRow.src_text, packedRow.tok_blob, packedRow.layout_json)[0]!.lines[0]!;
+    expect(decoded[0]?.[3]).toBeUndefined();
+    expect(decoded[2]?.[3]).toBe("stars");
 
     const readMergedCorpusPara = (foldKey: string): Paradigm[] | null => {
       const keysRow = db.query<{ v: string }, []>("SELECT v FROM meta WHERE k = 'para_cell_keys'").get();

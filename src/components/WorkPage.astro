@@ -71,7 +71,8 @@ function pieceHtml(line: Piece[], text: (s: string) => string): string {
     .map((p) => {
       if (typeof p === "string") return text(p);
       const cls = p[2] ? "w sup" : "w";
-      return `<span class="${cls}" data-a="${p[1].join(" ")}">${esc(p[0])}</span>`;
+      const gloss = p[3] ? ` data-context-gloss="${esc(p[3])}"` : "";
+      return `<span class="${cls}" data-a="${p[1].join(" ")}"${gloss}>${esc(p[0])}</span>`;
     })
     .join("");
 }

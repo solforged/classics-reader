@@ -2,8 +2,8 @@
 
 /** A displayed source-language piece: plain text (spaces, punctuation) or a clickable word. */
 export type Piece = string | WordPiece;
-/** [surface text, analysis ids (into Work.analyses), flags]. Flags: 1 = editorially supplied text. */
-export type WordPiece = [string, number[]] | [string, number[], number];
+/** Analysis ids index Work.analyses. Flags: 1 = editorially supplied text. The gloss is for this occurrence only. */
+export type WordPiece = [surface: string, analyses: number[], flags?: number, contextGloss?: string];
 
 export type UnitKind = "stanza" | "prose" | "head";
 

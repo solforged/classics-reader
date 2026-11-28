@@ -374,9 +374,11 @@ async function showWord(el: HTMLElement, fromHistory = false) {
   applyScript(title);
   panel.hidden = false;
   document.body.classList.add("panel-open");
+  const gloss = el.dataset.contextGloss;
+  const glossHtml = gloss ? `<p lang="en"><strong>In context:</strong> ${esc(gloss)}</p>` : "";
   if (!ids.length) {
     const form = encodeURIComponent(word);
-    body.innerHTML = `<p class="wp-empty">No analysis is available for this form.</p><p><a href="${BASE}lexicon/?q=${form}">Search the lexicon</a> · <a href="${BASE}search/?q=${form}">Find other passages</a></p>`;
+    body.innerHTML = glossHtml + `<p class="wp-empty">No analysis is available for this form.</p><p><a href="${BASE}lexicon/?q=${form}">Search the lexicon</a> · <a href="${BASE}search/?q=${form}">Find other passages</a></p>`;
     return;
   }
   const items = ids.map((id) => analyses[id]!).filter(Boolean);
@@ -430,7 +432,7 @@ async function showWord(el: HTMLElement, fromHistory = false) {
     : candidates
       ? `<p class="props">Possible analyses (the edition does not annotate this word):</p>`
       : "";
-  body.innerHTML = note + blocks.join("");
+  body.innerHTML = glossHtml + note + blocks.join("");
   applyScript(body);
   const [hits, tableRecords] = await Promise.all([
     Promise.all([...lemmasShown].map(async (lemma) => [lemma, await dictionary(lemma)] as const)).then(
