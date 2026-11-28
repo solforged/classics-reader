@@ -14,12 +14,6 @@
 
 **Build:** pair [Skeat’s text](https://www.gutenberg.org/ebooks/22120) with [Tatlock and MacKaye’s modernization](https://www.gutenberg.org/ebooks/79952) by passage, not rhyming line. Cite fragment, tale and source line independently of tale order. Don’t reuse Old English morphology: index spelling variants under Middle English lemmas and review final *-e* and inflections. Start with Skeat’s glossary or annotate this excerpt; permission to read a modern interlinear edition isn’t permission to redistribute it.
 
-## Ferdowsi, *Shahnameh* · classical Persian
-
-**First read:** Kayumars, the first king. Finish a short reign before tackling Rostam and Sohrab.
-
-**Build:** compare [Ganjoor’s Persian](https://ganjoor.net/ferdousi/shahname/qmars) with the [Warners’ “Gaiúmart”](https://archive.org/details/shahnama01firduoft). Establish the Persian edition and redistribution terms or transcribe a cleared printing. Cite episode and *bayt* (couplet); keep both hemistichs together when English expands them. Reuse RTL layout, not Arabic roots: handle Persian yeh/kaf, half-spaces and enclitics. Test name aliases and a Persian gloss list on this reign.
-
 ## Murasaki Shikibu, *The Tale of Genji* · classical Japanese
 
 **First read:** the opening of *Kiritsubo*, where the emperor’s favor turns his court against a woman. Include an embedded waka: verse is part of the conversation.
