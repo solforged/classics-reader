@@ -6257,6 +6257,1105 @@ const ITEMS: readonly GlossaryItem[] = [
     pos: "noun",
     gloss: "moneran, primitive unicellular organism (Haeckel’s Monera, sitting on the borderline between plant and animal)",
   },
+  // Wave 10 — Moeller van den Bruck (Der preußische Stil XII–XIV: Idylle, Deutschland, Das preußische Schicksal)
+  {
+    head: "Schinkelschule",
+    pos: "noun",
+    gloss: "the Schinkel school: the generation of Berlin architects trained under Karl Friedrich Schinkel (Stüler, Strack, Persius, Hesse)",
+  },
+  {
+    head: "Entpreußung",
+    pos: "noun",
+    gloss: "de-Prussianization: in Moeller, the Wilhelmine and Gründerzeit abandonment of austere Prussian style and discipline",
+  },
+  {
+    head: "Preußenkunst",
+    pos: "noun",
+    gloss: "Prussian art, specifically the austere neoclassical and idyll-landscape art of Gilly and Schinkel",
+  },
+  {
+    head: "Gründerjahr",
+    pos: "noun",
+    gloss: "Founders’ Year (usually plural Gründerjahre): the speculative boom years following German unification in 1871",
+  },
+  {
+    head: "Motivkunst",
+    pos: "noun",
+    gloss: "motif-art, historicist eclecticism assembling borrowed architectural motifs without an inner structural law",
+  },
+  {
+    head: "Bauaufgabe",
+    pos: "noun",
+    gloss: "building task, architectural commission",
+  },
+  {
+    head: "Baublock",
+    pos: "noun",
+    gloss: "city block, unified monumental urban building mass",
+  },
+  {
+    head: "Hallenkirche",
+    pos: "noun",
+    gloss: "hall church: church whose nave and side aisles are of equal height, characteristic of North German Brick Gothic",
+  },
+  {
+    head: "Bauakademie",
+    pos: "noun",
+    gloss: "Building Academy (Schinkel’s landmark red-brick Bauakademie in Berlin, 1832–1836)",
+  },
+  {
+    head: "Staatsgesinnung",
+    pos: "noun",
+    gloss: "civic/state-minded ethos, devotion to the state as ethical duty",
+  },
+  {
+    head: "Miethaus",
+    pos: "noun",
+    gloss: "apartment house, urban tenement building",
+  },
+  {
+    head: "Bildhauerschule",
+    pos: "noun",
+    gloss: "school of sculpture (specifically the Berlin neoclassical school around Schadow and Christian Rauch)",
+  },
+  {
+    head: "Frühklassizismus",
+    pos: "noun",
+    gloss: "early Neoclassicism (late 18th-century transition from Rococo to severe classical form)",
+  },
+  {
+    head: "Reichsgründung",
+    pos: "noun",
+    gloss: "founding of the German Empire (Bismarck’s creation of the Second Reich in 1871)",
+  },
+  {
+    head: "Kirchenbau",
+    pos: "noun",
+    gloss: "church architecture, church building",
+  },
+  {
+    head: "Fachwerkbau",
+    pos: "noun",
+    gloss: "half-timbered construction",
+  },
+  {
+    head: "Kolonisator",
+    pos: "noun",
+    gloss: "colonizer, settler-builder (in Moeller, the original austere East Elbian Prussian type contrasted with the Gründerzeit parvenu)",
+  },
+  {
+    head: "unpreußisch",
+    pos: "adjective",
+    gloss: "un-Prussian, alien to Prussian restraint and objectivity",
+  },
+  {
+    head: "bismärckisch",
+    pos: "adjective",
+    gloss: "Bismarckian, pertaining to Otto von Bismarck’s statecraft and 1871 Reich",
+  },
+  {
+    head: "Hallenbau",
+    pos: "noun",
+    gloss: "hall building, monumental industrial or civic hall architecture (e.g., Peter Behrens’s factory halls)",
+  },
+  {
+    head: "Raumkunst",
+    pos: "noun",
+    gloss: "spatial art, architectural mastery of interior and urban space",
+  },
+  {
+    head: "Klitterung",
+    pos: "noun",
+    gloss: "patchwork, cobbled-together mixture of disparate stylistic elements",
+  },
+  {
+    head: "Rahmung",
+    pos: "noun",
+    gloss: "framing, architectural surround of windows, doors, or portals",
+  },
+  {
+    head: "Artung",
+    pos: "noun",
+    gloss: "innate kind, distinctive ethnic or stylistic character",
+  },
+  {
+    head: "branstig",
+    pos: "adjective",
+    gloss: "scorched, burnt-smelling or dingy burnt-brown (rare regional adjective used by Moeller for Gründerzeit brickwork)",
+  },
+  {
+    head: "Lustick",
+    pos: "noun",
+    gloss: "merrymaker, little wag or buffoon (Prussian-German adaptation of French loustic)",
+  },
+  {
+    head: "Ostraum",
+    pos: "noun",
+    gloss: "eastern region, East Elbian German lands (often archaic dative Ostraume)",
+  },
+  {
+    head: "ornamental",
+    pos: "adjective",
+    gloss: "ornamental, decorative rather than structurally tectonic",
+  },
+  {
+    head: "Genialität",
+    pos: "noun",
+    gloss: "genius, creative brilliance",
+  },
+  {
+    head: "Formlosigkeit",
+    pos: "noun",
+    gloss: "formlessness, absence of binding aesthetic or political form",
+  },
+  {
+    head: "nachgeboren",
+    pos: "adjective",
+    gloss: "later-born, epigonal",
+  },
+  {
+    head: "Gespött",
+    pos: "noun",
+    gloss: "mockery, laughingstock, object of derision (also archaic Gespötte)",
+  },
+  {
+    head: "korinthisch",
+    pos: "adjective",
+    gloss: "Corinthian (architectural order of ornate acanthus-leaf capitals)",
+  },
+  {
+    head: "Pergola",
+    pos: "noun",
+    gloss: "pergola, shaded garden arbor supported by columns",
+  },
+  {
+    head: "Madonna",
+    pos: "noun",
+    gloss: "Madonna, image of the Virgin Mary",
+  },
+  // Wave 10 — Ernst Jünger (Das abenteuerliche Herz, 1. Fassung, Part IV: Entries 22–25)
+  {
+    head: "Maskenschnitzer",
+    pos: "noun",
+    gloss: "mask-carver (central dream-like figure in Jünger’s Entry 23 who claims every man possesses his own devil)",
+  },
+  {
+    head: "Maskenzug",
+    pos: "noun",
+    gloss: "procession of masks, masquerade",
+  },
+  {
+    head: "Septembriseur",
+    pos: "noun",
+    gloss: "Septembriseur: participant in the French Revolution’s September Massacres of 1792 (Jünger’s image for Marquis de Sade’s prose)",
+  },
+  {
+    head: "Bestialismus",
+    pos: "noun",
+    gloss: "bestialism, coldly cultivated animalistic cruelty",
+  },
+  {
+    head: "Despotie",
+    pos: "noun",
+    gloss: "despotism, absolute arbitrary dominion",
+  },
+  {
+    head: "Stimmungslage",
+    pos: "noun",
+    gloss: "mood-state, prevailing affective climate",
+  },
+  {
+    head: "Schuldverhältnis",
+    pos: "noun",
+    gloss: "relation of guilt or culpability (discussed by Jünger in connection with Viktor von Weizsäcker’s medical anthropology)",
+  },
+  {
+    head: "nervosanguinisch",
+    pos: "adjective",
+    gloss: "nervo-sanguine, blending high-strung nervous sensibility with hot-blooded vitality",
+  },
+  {
+    head: "Limbus",
+    pos: "noun",
+    gloss: "Limbo, threshold realm (Jünger’s image for the secret brotherhood sustained by solitary sacrifice)",
+  },
+  {
+    head: "Kultstätte",
+    pos: "noun",
+    gloss: "cult site, sacred precinct",
+  },
+  {
+    head: "Foliant",
+    pos: "noun",
+    gloss: "folio volume, heavy oversized book",
+  },
+  {
+    head: "Treffsicherheit",
+    pos: "noun",
+    gloss: "unerring accuracy, marksmanship of aim or judgment",
+  },
+  {
+    head: "Sturmangriff",
+    pos: "noun",
+    gloss: "assault, storm attack",
+  },
+  {
+    head: "Luftkampf",
+    pos: "noun",
+    gloss: "aerial combat, dogfight",
+  },
+  {
+    head: "Straßenbahnpassagier",
+    pos: "noun",
+    gloss: "streetcar passenger (Jünger’s emblem of the unheroic modern bourgeois commuter)",
+  },
+  {
+    head: "Caféhausspießer",
+    pos: "noun",
+    gloss: "coffeehouse philistine (Jünger’s counterpart to Flaubert’s Bouvard and Pécuchet)",
+  },
+  {
+    head: "Grundmaß",
+    pos: "noun",
+    gloss: "fundamental measure, basic proportion or standard",
+  },
+  {
+    head: "Höchstmaß",
+    pos: "noun",
+    gloss: "maximum degree, highest possible measure",
+  },
+  {
+    head: "nachtwandlerisch",
+    pos: "adjective",
+    gloss: "somnambulistic, sleepwalking with uncanny certainty",
+  },
+  {
+    head: "zyklopisch",
+    pos: "adjective",
+    gloss: "Cyclopean, massive and primeval",
+  },
+  {
+    head: "Unbilden",
+    pos: "noun",
+    gloss: "hardships, harsh rigors (of weather, war, or fate)",
+  },
+  {
+    head: "Heraufkunft",
+    pos: "noun",
+    gloss: "advent, rising arrival of a historical epoch or force (Nietzschean term)",
+  },
+  {
+    head: "Eindringlichkeit",
+    pos: "noun",
+    gloss: "insistence, urgent penetrating intensity",
+  },
+  {
+    head: "Peripherie",
+    pos: "noun",
+    gloss: "periphery, outer circumference of a circle or order",
+  },
+  {
+    head: "Spannholz",
+    pos: "noun",
+    gloss: "gambrel, wooden spreader bar used by butchers to hang a carcass by the hind legs",
+  },
+  {
+    head: "Stichdegen",
+    pos: "noun",
+    gloss: "smallsword, thrusting rapier of the 18th-century cavalier",
+  },
+  {
+    head: "Fleischhunger",
+    pos: "noun",
+    gloss: "carnivorous hunger, ravenous craving for flesh",
+  },
+  {
+    head: "drangeben",
+    pos: "verb",
+    gloss: "to give up, to sacrifice or surrender something for a higher end",
+  },
+  {
+    head: "herunterreißen",
+    pos: "verb",
+    gloss: "to tear down, to rip off",
+  },
+  {
+    head: "rückhaltslos",
+    pos: "adjective",
+    gloss: "unreserved, without holding anything back",
+  },
+  // Wave 10 — Hans Freyer (Soziologie als Wirklichkeitswissenschaft III §§ 4–6: Gemeinschaft, Dialektik, Stände)
+  {
+    head: "Schicksalsraum",
+    pos: "noun",
+    gloss: "space of destiny: in Freyer, the bounded, concrete physical space that binds a Gemeinschaft into an inescapable shared fate",
+  },
+  {
+    head: "Schicksalswelt",
+    pos: "noun",
+    gloss: "world of destiny: the closed, shared horizon of meanings, language, and fate inhabited by a community",
+  },
+  {
+    head: "Gesellschaftsbau",
+    pos: "noun",
+    gloss: "social edifice, stratified architectural structure of a society",
+  },
+  {
+    head: "Ehrbegriff",
+    pos: "noun",
+    gloss: "concept or code of honor (constitutive marker of a Stand / estate in Freyer and Max Weber)",
+  },
+  {
+    head: "Herrschaftssituation",
+    pos: "noun",
+    gloss: "situation of domination, the concrete historical tension between rulers and ruled that generates society",
+  },
+  {
+    head: "Gemeinschaftsform",
+    pos: "noun",
+    gloss: "form of community, concrete communal structure (family, neighborhood, kin-group)",
+  },
+  {
+    head: "Gemeinschaftsbegriff",
+    pos: "noun",
+    gloss: "concept of community (rescued by Freyer from Weimar ideological vagueness as a strict structural category)",
+  },
+  {
+    head: "Gemeinschaftsbildung",
+    pos: "noun",
+    gloss: "community formation, concrete crystallization of a communal bond",
+  },
+  {
+    head: "Gemeinschaftswelt",
+    pos: "noun",
+    gloss: "communal world, shared spiritual and practical universe of a Gemeinschaft",
+  },
+  {
+    head: "Gemeinschaftskörper",
+    pos: "noun",
+    gloss: "communal body, the organically articulated collective whole of a community",
+  },
+  {
+    head: "Gemeinschaftsleben",
+    pos: "noun",
+    gloss: "communal life",
+  },
+  {
+    head: "Gemeinschaftsgrundlage",
+    pos: "noun",
+    gloss: "communal foundation, underlying community stratum supporting a larger polity",
+  },
+  {
+    head: "Weltbesitz",
+    pos: "noun",
+    gloss: "shared possession of a world (in Freyer, the common stock of language, myth, and custom owned in full by every member of a community)",
+  },
+  {
+    head: "Hausgemeinschaft",
+    pos: "noun",
+    gloss: "household community (Max Weber’s primary communal unit)",
+  },
+  {
+    head: "Nachbarschaftsgemeinschaft",
+    pos: "noun",
+    gloss: "neighborhood community (Weber’s localized mutual-aid community)",
+  },
+  {
+    head: "Abstammungsgemeinschaft",
+    pos: "noun",
+    gloss: "community of descent, kinship or blood-lineage group",
+  },
+  {
+    head: "Sprachgemeinschaft",
+    pos: "noun",
+    gloss: "speech community, linguistic community (Freyer’s archetype of an indivisible communal world)",
+  },
+  {
+    head: "Gesellschaftsteil",
+    pos: "noun",
+    gloss: "part or segment of society, distinct social stratum or subgroup",
+  },
+  {
+    head: "Gesellschaftsform",
+    pos: "noun",
+    gloss: "form of society, historical type of societal organization",
+  },
+  {
+    head: "Ständegesellschaft",
+    pos: "noun",
+    gloss: "estate-based society, stratified society ordered into hereditary or status-bound estates (Stände)",
+  },
+  {
+    head: "Ständekampf",
+    pos: "noun",
+    gloss: "struggle of the estates, conflict between rival estates within an estate society",
+  },
+  {
+    head: "Einschichtung",
+    pos: "noun",
+    gloss: "layering-in, structural incorporation of an earlier social principle (such as community) as a stratum inside a larger society",
+  },
+  {
+    head: "einschichten",
+    pos: "verb",
+    gloss: "to layer in, to embed one social structural principle within another",
+  },
+  {
+    head: "gemeinschaftbildend",
+    pos: "adjective",
+    gloss: "community-forming, generating communal bonds",
+  },
+  {
+    head: "gesellschaftbildend",
+    pos: "adjective",
+    gloss: "society-forming, generating stratified societal structures",
+  },
+  {
+    head: "herrschaftlich",
+    pos: "adjective",
+    gloss: "dominative, structured by rule and subordination (Herrschaft)",
+  },
+  {
+    head: "Herrschaftsgründung",
+    pos: "noun",
+    gloss: "founding of domination, historical establishment of rule by one group over another",
+  },
+  {
+    head: "Herrschaftsverhältnis",
+    pos: "noun",
+    gloss: "relation of domination, ruler-subject power relationship",
+  },
+  {
+    head: "Herrschaftsgebilde",
+    pos: "noun",
+    gloss: "formation of domination, social body held together by political rule",
+  },
+  {
+    head: "Herrschaftsstab",
+    pos: "noun",
+    gloss: "ruling/administrative staff (Max Weber’s term for the retainers and officials exercising appropriated powers of command)",
+  },
+  {
+    head: "Herrschaftssystem",
+    pos: "noun",
+    gloss: "system of domination, institutionalized structure of rule",
+  },
+  {
+    head: "Herrenstand",
+    pos: "noun",
+    gloss: "ruling estate, aristocratic stratum exercising domination",
+  },
+  {
+    head: "Erwerbschance",
+    pos: "noun",
+    gloss: "economic earning opportunity (Max Weber’s criterion for class situation)",
+  },
+  {
+    head: "Monopolisierung",
+    pos: "noun",
+    gloss: "monopolization, exclusive closure of offices, goods, or cultural privileges by an estate",
+  },
+  {
+    head: "Appropriation",
+    pos: "noun",
+    gloss: "appropriation (Max Weber’s technical term for the closure of economic opportunities or powers of command to specific persons or staffs)",
+  },
+  {
+    head: "Objektivation",
+    pos: "noun",
+    gloss: "objectivation, crystallization of living spirit into autonomous objective cultural works (art, science, law)",
+  },
+  {
+    head: "Individuationsform",
+    pos: "noun",
+    gloss: "form of individuation, characteristic way an individual stands out within a social structure (e.g., authority in Gemeinschaft)",
+  },
+  {
+    head: "Binnenphänomen",
+    pos: "noun",
+    gloss: "internal phenomenon, enclave operating inside an overarching alien social order",
+  },
+  {
+    head: "Sonderwelt",
+    pos: "noun",
+    gloss: "separate/special world, closed cultural or status sphere of a particular estate or circle",
+  },
+  {
+    head: "Sondergebilde",
+    pos: "noun",
+    gloss: "special/separate formation, self-contained subgroup set apart from its surrounding society",
+  },
+  {
+    head: "Sonderbesitz",
+    pos: "noun",
+    gloss: "exclusive possession, monopolized spiritual or material privilege of a ruling stratum",
+  },
+  {
+    head: "Besitzstück",
+    pos: "noun",
+    gloss: "piece of property, specific asset or holding",
+  },
+  {
+    head: "Klassenlage",
+    pos: "noun",
+    gloss: "class situation (Max Weber’s term for shared economic position in goods and labor markets)",
+  },
+  {
+    head: "Aufstiegsprozess",
+    pos: "noun",
+    gloss: "process of social ascent, upward mobility into a higher estate",
+  },
+  {
+    head: "Gesamtaufbau",
+    pos: "noun",
+    gloss: "total architecture, overarching structural composition of a social body",
+  },
+  {
+    head: "Gesamtgebilde",
+    pos: "noun",
+    gloss: "total formation, encompassing social whole",
+  },
+  {
+    head: "Gesamtstruktur",
+    pos: "noun",
+    gloss: "total structure, overall configuration of a society",
+  },
+  {
+    head: "Gesamtordnung",
+    pos: "noun",
+    gloss: "total order, comprehensive social arrangement",
+  },
+  {
+    head: "Teilgebilde",
+    pos: "noun",
+    gloss: "partial formation, subordinate unit within a larger social structure",
+  },
+  {
+    head: "Teilphänomen",
+    pos: "noun",
+    gloss: "partial phenomenon, subordinate or secondary social manifestation",
+  },
+  {
+    head: "Unterform",
+    pos: "noun",
+    gloss: "subform, subordinate variant of a basic sociological structure",
+  },
+  {
+    head: "außergeschichtlich",
+    pos: "adjective",
+    gloss: "extra-historical, standing outside irreversible historical change (Freyer’s characterization of pure Gemeinschaft)",
+  },
+  {
+    head: "undialektisch",
+    pos: "adjective",
+    gloss: "undialectical, lacking inner historical tension or transformative motion",
+  },
+  {
+    head: "Versittlichung",
+    pos: "noun",
+    gloss: "ethicalization, elevation of private self-interest into shared ethical life (Hegel’s corporation)",
+  },
+  {
+    head: "prätendieren",
+    pos: "verb",
+    gloss: "to lay claim to, to assert status or entitlement to",
+  },
+  {
+    head: "Disqualifizierung",
+    pos: "noun",
+    gloss: "disqualification, status-based exclusion of manual or commercial work from an estate’s honor code",
+  },
+  {
+    head: "Schicksalsbedingung",
+    pos: "noun",
+    gloss: "condition of destiny, shared existential constraint binding a community",
+  },
+  {
+    head: "Bedingungszusammenhang",
+    pos: "noun",
+    gloss: "nexus of conditions, interlocking set of circumstances",
+  },
+  {
+    head: "Lebenszusammenhang",
+    pos: "noun",
+    gloss: "nexus of life, concrete lived interconnection",
+  },
+  {
+    head: "Gültigkeitsanspruch",
+    pos: "noun",
+    gloss: "claim to validity, normative authority asserted by objective cultural works",
+  },
+  {
+    head: "Menschentypus",
+    pos: "noun",
+    gloss: "human type, distinctive character forged and bred by an estate’s discipline",
+  },
+  {
+    head: "Entwicklungsgang",
+    pos: "noun",
+    gloss: "course of development, historical trajectory",
+  },
+  {
+    head: "Selbstdeutung",
+    pos: "noun",
+    gloss: "self-interpretation, a society’s ideological account of its own order",
+  },
+  {
+    head: "Systemcharakter",
+    pos: "noun",
+    gloss: "systematic character, coherent interlocking unity",
+  },
+  {
+    head: "Erscheinungswelt",
+    pos: "noun",
+    gloss: "phenomenal world, realm of manifest appearances",
+  },
+  {
+    head: "Vorstellungswelt",
+    pos: "noun",
+    gloss: "imaginative/conceptual world, shared stock of representations",
+  },
+  {
+    head: "Grundlinie",
+    pos: "noun",
+    gloss: "fundamental outline, basic structural line",
+  },
+  {
+    head: "Ansatzpunkt",
+    pos: "noun",
+    gloss: "point of departure, theoretical or empirical starting point",
+  },
+  {
+    head: "Inhaltsfülle",
+    pos: "noun",
+    gloss: "richness of content, concrete substantive fullness",
+  },
+  {
+    head: "Kriegertum",
+    pos: "noun",
+    gloss: "warrior estate, martial aristocracy",
+  },
+  {
+    head: "Spartiat",
+    pos: "noun",
+    gloss: "Spartiate, full aristocratic warrior-citizen of ancient Sparta",
+  },
+  {
+    head: "Geschlossenheit",
+    pos: "noun",
+    gloss: "closure, self-contained cohesion and exclusivity of an estate",
+  },
+  {
+    head: "Exklusivität",
+    pos: "noun",
+    gloss: "exclusivity, strict social closure against outsiders",
+  },
+  {
+    head: "Repräsentanz",
+    pos: "noun",
+    gloss: "representation, embodiment of a collective estate in each individual member",
+  },
+  {
+    head: "Destruktion",
+    pos: "noun",
+    gloss: "destruction, ideological dismantling of a ruling estate’s spiritual authority",
+  },
+  {
+    head: "Hegelianer",
+    pos: "noun",
+    gloss: "Hegelian, follower of G. W. F. Hegel’s philosophy",
+  },
+  {
+    head: "Individualist",
+    pos: "noun",
+    gloss: "individualist, person detached from collective communal or historical bonds",
+  },
+  {
+    head: "Gradmesser",
+    pos: "noun",
+    gloss: "gauge, barometer, reliable measure",
+  },
+  {
+    head: "Kulturwesen",
+    pos: "noun",
+    gloss: "cultural being, human being as bearer and creator of culture",
+  },
+  {
+    head: "Kulturstufe",
+    pos: "noun",
+    gloss: "stage of culture, historical phase of cultural development",
+  },
+  {
+    head: "sektenhaft",
+    pos: "adjective",
+    gloss: "sect-like, sharing the closed communal character of religious sects (Troeltsch)",
+  },
+  {
+    head: "vielspältig",
+    pos: "adjective",
+    gloss: "many-cleft, internally divided into numerous strata or fissures",
+  },
+  {
+    head: "kulturhaft",
+    pos: "adjective",
+    gloss: "cultural, shaped by cultural and historical formation",
+  },
+  {
+    head: "verschiedenwertig",
+    pos: "adjective",
+    gloss: "of unequal rank or value",
+  },
+  {
+    head: "entwicklungsmäßig",
+    pos: "adjective",
+    gloss: "developmental, pertaining to stages of historical evolution",
+  },
+  {
+    head: "zweckhaft",
+    pos: "adjective",
+    gloss: "purposive, organized instrumentally around an external goal",
+  },
+  {
+    head: "voraussetzungslos",
+    pos: "adjective",
+    gloss: "presuppositionless, stripped of prior historical assumptions",
+  },
+  {
+    head: "überpersönlich",
+    pos: "adjective",
+    gloss: "suprapersonal, transcending individual persons",
+  },
+  {
+    head: "traditional",
+    pos: "adjective",
+    gloss: "traditional (Max Weber’s type of authority grounded in hallowed custom)",
+  },
+  {
+    head: "naturgegeben",
+    pos: "adjective",
+    gloss: "given by nature, innate or naturally ordained",
+  },
+  // Wave 10 — Oswald Spengler (Urfragen IX. Leib und Organ)
+  {
+    head: "Periodizität",
+    pos: "noun",
+    gloss: "periodicity: in Spengler, the cosmic rhythm and pulse of lived time and destiny, opposed to spatial polarity and causality",
+  },
+  {
+    head: "Vitalität",
+    pos: "noun",
+    gloss: "vitality, raw living force",
+  },
+  {
+    head: "Merkwelt",
+    pos: "noun",
+    gloss: "perceptual world (Jakob von Uexküll’s term): the sensory world of signs and impressions paired with an organism’s Wirkungswelt",
+  },
+  {
+    head: "Fernsinn",
+    pos: "noun",
+    gloss: "distance sense (sight, hearing, smell — contrasted with contact/near senses like touch)",
+  },
+  {
+    head: "Urorgan",
+    pos: "noun",
+    gloss: "primordial organ: the undivided living boundary (skin, light- and heat-sensitive surface) prior to specialized sense organs",
+  },
+  {
+    head: "Kleinnatur",
+    pos: "noun",
+    gloss: "Little-Nature: Spengler’s German rendering of Mikrokosmos, set against Allnatur (Macrocosm)",
+  },
+  {
+    head: "Außennatur",
+    pos: "noun",
+    gloss: "outer nature, the surrounding macrocosm corresponding to inner organic life",
+  },
+  {
+    head: "Anderssein",
+    pos: "noun",
+    gloss: "other-being, the alien outside across the microcosm’s boundary",
+  },
+  {
+    head: "Bewegungsrichtung",
+    pos: "noun",
+    gloss: "direction of movement (which establishes front–back and left–right symmetry in mobile animals)",
+  },
+  {
+    head: "Wortbegriff",
+    pos: "noun",
+    gloss: "verbal concept, abstract conceptual noun abstracted from lived sensory experience",
+  },
+  {
+    head: "Ursinn",
+    pos: "noun",
+    gloss: "primordial sense: touch / bodily sensation (Getast) as the undifferentiated root of all specialized senses",
+  },
+  {
+    head: "Sehwelt",
+    pos: "noun",
+    gloss: "visual world, world constituted by the sense of sight",
+  },
+  {
+    head: "Hörwelt",
+    pos: "noun",
+    gloss: "auditory world, world constituted by hearing",
+  },
+  {
+    head: "Hörraum",
+    pos: "noun",
+    gloss: "auditory space, spatial orientation constituted by sound",
+  },
+  {
+    head: "Sehding",
+    pos: "noun",
+    gloss: "visual thing, object constituted within the visual world (contrasted with Hörding)",
+  },
+  {
+    head: "Hörding",
+    pos: "noun",
+    gloss: "auditory thing, object constituted within an animal’s hearing world",
+  },
+  {
+    head: "Ausdrucksbewegung",
+    pos: "noun",
+    gloss: "expressive movement, bodily gesture or vocal utterance radiating inner soul outward",
+  },
+  {
+    head: "Ausdrucksorgan",
+    pos: "noun",
+    gloss: "organ of expression (face, larynx, hand — contrasted with Eindrucksorgan, organ of impression)",
+  },
+  {
+    head: "Tastorgan",
+    pos: "noun",
+    gloss: "tactile organ, organ of touch (antennae, whiskers, fingertips, human hand)",
+  },
+  {
+    head: "Spezialorgan",
+    pos: "noun",
+    gloss: "specialized organ, differentiated sense organ or limb",
+  },
+  {
+    head: "Grenzorgan",
+    pos: "noun",
+    gloss: "boundary organ: the nervous system and senses mediating the “against” between microcosm and macrocosm",
+  },
+  {
+    head: "Kampftypus",
+    pos: "noun",
+    gloss: "combat type: Spengler’s thesis that every organism’s bodily structure embodies a distinctive strategy of struggle",
+  },
+  {
+    head: "Getast",
+    pos: "noun",
+    gloss: "tactile sense, whole-body touch (Spengler’s Herderian term for the primal sense)",
+  },
+  {
+    head: "Körpersinn",
+    pos: "noun",
+    gloss: "bodily sense, diffuse corporeal sensitivity of the whole organism",
+  },
+  {
+    head: "Allsinn",
+    pos: "noun",
+    gloss: "all-sense, undifferentiated primary sensory receptivity of the living body",
+  },
+  {
+    head: "Hautstelle",
+    pos: "noun",
+    gloss: "spot of skin, localized patch of surface epithelium",
+  },
+  {
+    head: "Raumtiefe",
+    pos: "noun",
+    gloss: "depth of space, the third dimension experienced through movement and directed vision",
+  },
+  {
+    head: "Überlistung",
+    pos: "noun",
+    gloss: "outwitting, cunning mastery (in Spengler, critical science as an outwitting of its object)",
+  },
+  {
+    head: "Urerfahrung",
+    pos: "noun",
+    gloss: "primordial experience, foundational pre-conceptual datum of animal mobility and touch",
+  },
+  {
+    head: "Ausgedehntheit",
+    pos: "noun",
+    gloss: "extendedness, spatial extension",
+  },
+  {
+    head: "Empfindungsleben",
+    pos: "noun",
+    gloss: "sensory life, living stream of sensation",
+  },
+  {
+    head: "Zeitvorstellung",
+    pos: "noun",
+    gloss: "representation of time, spatialized chronological time contrasted with lived Takt",
+  },
+  {
+    head: "Verräumlichung",
+    pos: "noun",
+    gloss: "spatialization, translation of lived temporal direction into a spatial third dimension",
+  },
+  {
+    head: "Gleichgewichtsorgan",
+    pos: "noun",
+    gloss: "organ of equilibrium, vestibular apparatus binding the organism to gravity and the earth",
+  },
+  {
+    head: "Wellenschlag",
+    pos: "noun",
+    gloss: "beat of waves, rhythmic pulsing succession of generations in the stream of life",
+  },
+  {
+    head: "Allseele",
+    pos: "noun",
+    gloss: "world-soul, cosmic All-Soul with which the individual soul longs to reunite",
+  },
+  {
+    head: "Alleben",
+    pos: "noun",
+    gloss: "All-Life, undivided cosmic life encompassing plant and animal existence",
+  },
+  {
+    head: "Tierform",
+    pos: "noun",
+    gloss: "animal form, inward-directed mobile bodily organization",
+  },
+  {
+    head: "Wassertier",
+    pos: "noun",
+    gloss: "aquatic animal",
+  },
+  {
+    head: "Bewegungsmuskel",
+    pos: "noun",
+    gloss: "locomotor muscle, motor muscle serving voluntary movement",
+  },
+  {
+    head: "Nahrungssuche",
+    pos: "noun",
+    gloss: "search for nourishment, foraging",
+  },
+  {
+    head: "Sichverhalten",
+    pos: "noun",
+    gloss: "comportment, active bearing and conduct toward the surrounding world",
+  },
+  {
+    head: "Sosein",
+    pos: "noun",
+    gloss: "being-thus, qualitative specificity of an existing thing",
+  },
+  {
+    head: "Schöpferkraft",
+    pos: "noun",
+    gloss: "creative power, organic formative energy",
+  },
+  {
+    head: "Willensakt",
+    pos: "noun",
+    gloss: "act of will",
+  },
+  {
+    head: "Brutpflege",
+    pos: "noun",
+    gloss: "brood care, parental tending of young",
+  },
+  {
+    head: "Kopfhaltung",
+    pos: "noun",
+    gloss: "carriage of the head, upright posture expressing pride and vital dominance",
+  },
+  {
+    head: "Sonderung",
+    pos: "noun",
+    gloss: "differentiation, separation into specialized organs or faculties",
+  },
+  {
+    head: "Naturmensch",
+    pos: "noun",
+    gloss: "natural man, pre-urban or pre-civilizational human being",
+  },
+  {
+    head: "instinktsicher",
+    pos: "adjective",
+    gloss: "instinctually sure, guided with unerring instinct",
+  },
+  {
+    head: "gestalthaft",
+    pos: "adjective",
+    gloss: "figural, possessing living plastic form (Gestalt)",
+  },
+  {
+    head: "vordenklich",
+    pos: "adjective",
+    gloss: "forethinking, deliberating ahead toward a goal (paired with nachdenklich)",
+  },
+  {
+    head: "spätmenschlich",
+    pos: "adjective",
+    gloss: "late-human, characteristic of late-civilizational intellectualized humanity",
+  },
+  {
+    head: "heraklitisch",
+    pos: "adjective",
+    gloss: "Heraclitean, pertaining to Heraclitus’s philosophy of cosmic flux (panta rhei)",
+  },
+  {
+    head: "Mimikry",
+    pos: "noun",
+    gloss: "mimicry, protective biological resemblance to surroundings or other organisms",
+  },
+  {
+    head: "Zilie",
+    pos: "noun",
+    gloss: "cilium (Spengler’s Cilie), microscopic hair-like locomotor and tactile organelle of lower organisms",
+  },
+  {
+    head: "Seelenruhe",
+    pos: "noun",
+    gloss: "serenity of soul, calm equanimity",
+  },
+  {
+    head: "heimatlich",
+    pos: "adjective",
+    gloss: "native, homelike, belonging to one’s homeland",
+  },
+  {
+    head: "vollauf",
+    pos: "adverb",
+    gloss: "fully, amply, to the full extent",
+  },
+  {
+    head: "naturgemäß",
+    pos: "adjective",
+    gloss: "natural, in the nature of things, naturally",
+  },
+  {
+    head: "mitleidlos",
+    pos: "adjective",
+    gloss: "pitiless, merciless",
+  },
+  {
+    head: "unselig",
+    pos: "adjective",
+    gloss: "unblest, hapless, ill-fated",
+  },
+  {
+    head: "schmucklos",
+    pos: "adjective",
+    gloss: "unadorned, plain and austere",
+  },
+  {
+    head: "schicksalsvoll",
+    pos: "adjective",
+    gloss: "fateful, heavy with destiny",
+  },
 ];
 
 export function buildGlossary(fold: (s: string) => string): Map<string, { article: Article; gloss: string }> {
