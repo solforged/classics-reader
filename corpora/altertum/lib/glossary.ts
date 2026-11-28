@@ -327,6 +327,216 @@ const ITEMS: readonly GlossaryItem[] = [
     pos: "noun",
     gloss: "priesthood: a Roman priestly office (pontifex, augur, flamen); in Mommsen’s scheme the counterpart of the magistracy in the sacral sphere",
   },
+  {
+    head: "Volkswahl",
+    pos: "noun",
+    gloss: "popular election: appointment by the vote of the citizen body in its comitia; for Mommsen the defining mark of the magistratus",
+  },
+  {
+    head: "Volksschluss",
+    pos: "noun",
+    gloss: "resolution of the people: a law or election voted by the comitia",
+  },
+  {
+    head: "Amtkreis",
+    pos: "noun",
+    gloss: "sphere of office: the field in which a magistrate exercises his power, by subject or by place (domi or militiae)",
+  },
+  {
+    head: "Amtsgebiet",
+    pos: "noun",
+    gloss: "sphere of office: the area, above all the territory (city or field), in which a magistrate’s power applies",
+  },
+  {
+    head: "Oberamt",
+    pos: "noun",
+    gloss: "chief office: the magistracy with imperium (kingship, consulship, dictatorship, praetorship)",
+  },
+  {
+    head: "oberamtlich",
+    pos: "adjective",
+    gloss: "of the chief office: belonging to the magistrates with imperium",
+  },
+  {
+    head: "Unterbeamte",
+    pos: "noun",
+    gloss: "lower magistrate: an official without imperium, originally the chief magistrate’s assistant (quaestor, aedile and the like)",
+  },
+  {
+    head: "Promagistrat",
+    pos: "noun",
+    gloss: "promagistrate: one who acts in place of a magistrate (pro consule, pro praetore, pro quaestore) without holding the office itself",
+  },
+  {
+    head: "promagistratisch",
+    pos: "adjective",
+    gloss: "promagisterial: belonging to a promagistrate",
+  },
+  {
+    head: "Prorogation",
+    pos: "noun",
+    gloss: "prorogation (prorogatio): the extension of a magistrate’s command beyond his year, by which he continues as promagistrate",
+  },
+  {
+    head: "prorogiren",
+    pos: "verb",
+    gloss: "to prorogue: to extend a command beyond the term of office",
+  },
+  {
+    head: "mandiren",
+    pos: "verb",
+    gloss: "to delegate (mandare): to entrust the exercise of one’s power to another, as the chief magistrate to his deputy",
+  },
+  {
+    head: "Annuität",
+    pos: "noun",
+    gloss: "annual tenure: the rule that a republican magistracy lasts one year",
+  },
+  {
+    head: "Fristerstreckung",
+    pos: "noun",
+    gloss: "extension of the term of office",
+  },
+  {
+    head: "Specialgesetz",
+    pos: "noun",
+    gloss: "special law: a statute creating an office or conferring a power for a single case",
+  },
+  {
+    head: "Befehlsrecht",
+    pos: "noun",
+    gloss: "right to command: the positive side of magisterial power, as against the right to forbid",
+  },
+  {
+    head: "Verbietungsrecht",
+    pos: "noun",
+    gloss: "right of prohibition: the power to forbid another magistrate’s act, the basis of intercession",
+  },
+  {
+    head: "Imperienträger",
+    pos: "noun",
+    gloss: "holder of imperium: a magistrate or promagistrate with the power of command",
+  },
+  {
+    head: "Auszugsauspicien",
+    pos: "noun, plural",
+    gloss: "auspices of departure: the auspices taken on the Capitol before a magistrate leaves the city as general",
+  },
+  {
+    head: "feldherrlich",
+    pos: "adjective",
+    gloss: "of the general: belonging to the magistrate in command of an army",
+  },
+  {
+    head: "nichtstädtisch",
+    pos: "adjective",
+    gloss: "non-urban: outside the city’s sphere (militiae), as against the urban (domi)",
+  },
+  {
+    head: "consularisch",
+    pos: "adjective",
+    gloss: "consular: of the consul or of consular rank; consularische Gewalt, the power of a consul",
+  },
+  {
+    head: "proprätorisch",
+    pos: "adjective",
+    gloss: "propraetorian: of one acting pro praetore",
+  },
+  {
+    head: "curulisch",
+    pos: "adjective",
+    gloss: "curule: of the higher magistracies entitled to the curule chair (sella curulis)",
+  },
+  {
+    head: "patricisch",
+    pos: "adjective",
+    gloss: "patrician: of the patriciate; patricische Magistrate, the magistrates of the whole community as against those of the plebs",
+  },
+  {
+    head: "Quästur",
+    pos: "noun",
+    gloss: "quaestorship: the lowest magistracy of the community, charged with the treasury and assisting the consuls",
+  },
+  {
+    head: "Quästor",
+    pos: "noun",
+    gloss: "quaestor: the magistrate who assists the consul and keeps the treasury (quaestor urbanus) or a provincial governor’s accounts",
+  },
+  {
+    head: "Aedilität",
+    pos: "noun",
+    gloss: "aedileship: the office of the aediles (plebeian and curule), charged with the city’s streets, markets and games",
+  },
+  {
+    head: "Volkstribun",
+    pos: "noun",
+    gloss: "tribune of the plebs (tribunus plebis): the officer of the plebs whose intercession could stop any magistrate’s act",
+  },
+  {
+    head: "Kriegstribunat",
+    pos: "noun",
+    gloss: "military tribunate; Kriegstribunat consularischer Gewalt, the consular tribunate that replaced the consulship in some years",
+  },
+  {
+    head: "Consulartribun",
+    pos: "noun",
+    gloss: "consular tribune: a military tribune with consular power (tribunus militum consulari potestate)",
+  },
+  {
+    head: "Proconsul",
+    pos: "noun",
+    gloss: "proconsul: one who acts pro consule, usually a consul whose command has been prorogued",
+  },
+  {
+    head: "Zwischenkönig",
+    pos: "noun",
+    gloss: "interrex: the magistrate who held power for five days at a time when there was neither king nor consul",
+  },
+  {
+    head: "Reiterführer",
+    pos: "noun",
+    gloss: "master of the horse (magister equitum): the dictator’s subordinate",
+  },
+  {
+    head: "Stadtpräfect",
+    pos: "noun",
+    gloss: "urban prefect (praefectus urbi): the deputy of the absent king or consul in the city",
+  },
+  {
+    head: "Oberpontifex",
+    pos: "noun",
+    gloss: "chief pontiff (pontifex maximus)",
+  },
+  {
+    head: "Comitien",
+    pos: "noun, plural",
+    gloss: "comitia: the assemblies of the Roman people, by curiae, centuries or tribes",
+  },
+  {
+    head: "Decemvirat",
+    pos: "noun",
+    gloss: "decemvirate: the board of ten men (decemviri legibus scribundis) that drafted the Twelve Tables",
+  },
+  {
+    head: "Senatsschluss",
+    pos: "noun",
+    gloss: "resolution of the senate (senatus consultum)",
+  },
+  {
+    head: "Civiljurisdiction",
+    pos: "noun",
+    gloss: "civil jurisdiction: the magistrate’s administration of justice in private suits",
+  },
+  {
+    head: "Fasces",
+    pos: "noun, plural",
+    gloss: "fasces: the bundles of rods (with axes outside the city) carried by the lictors before magistrates with imperium",
+  },
+  {
+    head: "Amtszeichen",
+    pos: "noun",
+    gloss: "insignia of office: the outward marks of a magistrate (fasces, lictors, curule chair, toga praetexta)",
+  },
   // Latin as Mommsen writes it
   {
     head: "ius",
@@ -357,6 +567,16 @@ const ITEMS: readonly GlossaryItem[] = [
     head: "maior",
     pos: "Latin adjective",
     gloss: "greater: maior potestas, the greater power (of the consul over the praetor, say) that can forbid a lesser magistrate’s act",
+  },
+  {
+    head: "honor",
+    pos: "Latin noun",
+    gloss: "honour; public office as a distinction conferred by the community, used interchangeably with magistratus",
+  },
+  {
+    head: "minor",
+    pos: "Latin adjective",
+    gloss: "lesser: magistratus minores, the lower magistrates; auspicia minora, the lesser auspices",
   },
   // Scholars and works named in the prefaces
   {

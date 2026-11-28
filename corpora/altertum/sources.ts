@@ -22,9 +22,10 @@ export const SCAN = {
 export const WORK_SLUGS = [
   "staatsrecht-vorwort",
   "staatsrecht-amt",
+  "staatsrecht-magistratus",
 ] as const;
 
 export type WorkSlug = (typeof WORK_SLUGS)[number];
 
 /** SHA-256 of data/wiktionary.jsonl (updated after `bun corpora/altertum/fetch.ts --kaikki`). */
-export const WIKTIONARY_SHA = "72e901bd6cca9b478ba016fb098ad3af91d19be7298073aeb098198e35d5279c";
+export const WIKTIONARY_SHA = "5dff361c314941e0bf98c5b8a72f5cbb04bd313260f47e7c47e938825c0b8954";
