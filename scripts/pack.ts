@@ -10,6 +10,7 @@
 //   bun run pack --out dir              write packs to a custom directory (default: dist/packs)
 import { existsSync } from "node:fs";
 import { mkdir, readdir, rm } from "node:fs/promises";
+import { availableParallelism } from "node:os";
 import { join } from "node:path";
 import type { LanguagePack } from "../src/lang/types";
 import type { DictHit } from "../src/lib/dict";
@@ -45,6 +46,27 @@ async function readShardDir<T>(dir: string): Promise<Map<string, T>> {
 
 const fmtMB = (bytes: number) => `${(bytes / 1e6).toFixed(2).padStart(6)} MB`;
 
+function createLimiter(concurrency: number) {
+  let active = 0;
+  const queue: (() => void)[] = [];
+  return async <T>(fn: () => Promise<T>): Promise<T> => {
+    while (active >= concurrency) await new Promise<void>((resolve) => queue.push(resolve));
+    active++;
+    try {
+      return await fn();
+    } finally {
+      active--;
+      queue.shift()?.();
+    }
+  };
+}
+
+const compressConcurrency = Math.max(
+  1,
+  Math.min(Number(process.env.PACK_CONCURRENCY) || availableParallelism(), 6),
+);
+const limitCompress = createLimiter(compressConcurrency);
+
 // Parse CLI flags
 const args = process.argv.slice(2);
 const includeFts = !args.includes("--no-fts");
@@ -76,7 +98,7 @@ const langBundles = new Map<string, {
   dict: Map<string, DictHit>;
   paradigms: Map<string, Paradigm[]>;
 }>();
-const catalogReaders: CatalogReader[] = [];
+const corpusJobs: Promise<CatalogReader>[] = [];
 
 for (const id of targets) {
   const packId = READERS[id].pack;
@@ -111,28 +133,32 @@ for (const id of targets) {
     outPath: dbPath,
     includeFts,
   });
-  const wire = await compressPackFile(dbPath);
-  catalogReaders.push({
-    id,
-    pack: packId,
-    name: site.name,
-    shortName: site.shortName,
-    language: pack.name,
-    eyebrow: site.eyebrow,
-    ftsIncluded: includeFts,
-    rows: stats.rows,
-    tokens: stats.tokens,
-    lemmas: stats.lemmas,
-    works: site.works.map(({ slug, abbr, title, english, levels }) => ({ slug, abbr, title, english, levels })),
-    ...wire,
-  });
-  console.log(
-    `corpus-${id.padEnd(13)} ${fmtMB(wire.bytes)} db  ${fmtMB(wire.zstBytes)} zst  `
-    + `(${stats.works} works, ${stats.rows} rows, ${stats.tokens.toLocaleString()} tokens, ${stats.lemmas.toLocaleString()} lemmas)`,
+  corpusJobs.push(
+    limitCompress(async () => {
+      const wire = await compressPackFile(dbPath);
+      console.log(
+        `corpus-${id.padEnd(13)} ${fmtMB(wire.bytes)} db  ${fmtMB(wire.zstBytes)} zst  `
+        + `(${stats.works} works, ${stats.rows} rows, ${stats.tokens.toLocaleString()} tokens, ${stats.lemmas.toLocaleString()} lemmas)`,
+      );
+      return {
+        id,
+        pack: packId,
+        name: site.name,
+        shortName: site.shortName,
+        language: pack.name,
+        eyebrow: site.eyebrow,
+        ftsIncluded: includeFts,
+        rows: stats.rows,
+        tokens: stats.tokens,
+        lemmas: stats.lemmas,
+        works: site.works.map(({ slug, abbr, title, english, levels }) => ({ slug, abbr, title, english, levels })),
+        ...wire,
+      };
+    }),
   );
 }
 
-const catalogLanguages: Record<string, CatalogLanguage> = {};
+const langJobs: Promise<[string, CatalogLanguage]>[] = [];
 for (const [packId, bundle] of langBundles) {
   const dbPath = join(outDir, `lang-${packId}.db`);
   const stats = await buildLangPack({
@@ -142,22 +168,32 @@ for (const [packId, bundle] of langBundles) {
     paradigms: bundle.paradigms,
     outPath: dbPath,
   });
-  const wire = await compressPackFile(dbPath);
-  catalogLanguages[packId] = {
-    id: packId,
-    code: bundle.pack.code,
-    name: bundle.pack.name,
-    ...(bundle.pack.dir ? { dir: bundle.pack.dir } : {}),
-    dictEntries: stats.dictEntries,
-    paradigmKeys: stats.paradigmKeys,
-    ...wire,
-  };
-  console.log(
-    `lang-${packId.padEnd(15)} ${fmtMB(wire.bytes)} db  ${fmtMB(wire.zstBytes)} zst  `
-    + `(${stats.dictEntries.toLocaleString()} dict keys in ${stats.dictBlocks} blocks`
-    + `${stats.paradigmKeys ? `, ${stats.paradigmKeys.toLocaleString()} paradigm keys` : ""})`,
+  langJobs.push(
+    limitCompress(async () => {
+      const wire = await compressPackFile(dbPath);
+      console.log(
+        `lang-${packId.padEnd(15)} ${fmtMB(wire.bytes)} db  ${fmtMB(wire.zstBytes)} zst  `
+        + `(${stats.dictEntries.toLocaleString()} dict keys in ${stats.dictBlocks} blocks`
+        + `${stats.paradigmKeys ? `, ${stats.paradigmKeys.toLocaleString()} paradigm keys` : ""})`,
+      );
+      return [
+        packId,
+        {
+          id: packId,
+          code: bundle.pack.code,
+          name: bundle.pack.name,
+          ...(bundle.pack.dir ? { dir: bundle.pack.dir } : {}),
+          dictEntries: stats.dictEntries,
+          paradigmKeys: stats.paradigmKeys,
+          ...wire,
+        },
+      ] as [string, CatalogLanguage];
+    }),
   );
 }
+
+const catalogReaders = await Promise.all(corpusJobs);
+const catalogLanguages: Record<string, CatalogLanguage> = Object.fromEntries(await Promise.all(langJobs));
 
 const catalogPath = await writePackCatalog(outDir, {
   schemaVersion: PACK_SCHEMA_VERSION,

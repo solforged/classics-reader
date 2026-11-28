@@ -94,11 +94,16 @@ const vercelConfig = {
       headers: [
         { key: "Content-Type", value: "application/octet-stream" },
         { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        { key: "Access-Control-Allow-Origin", value: "*" },
+        { key: "Access-Control-Expose-Headers", value: "Content-Length" },
       ],
     },
     {
       source: "/packs/catalog.json",
-      headers: [{ key: "Cache-Control", value: "public, max-age=0, must-revalidate" }],
+      headers: [
+        { key: "Cache-Control", value: "public, max-age=0, must-revalidate" },
+        { key: "Access-Control-Allow-Origin", value: "*" },
+      ],
     },
     {
       source: "/sw.js",
