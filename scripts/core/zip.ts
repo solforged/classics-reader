@@ -1,5 +1,5 @@
-// One member of a ZIP archive, read from its central directory. Enough for the single text file the Liber Liber download
-// carries beside its images: stored or deflated entries, no encryption, no ZIP64. Anything else throws.
+// One member of a ZIP archive, read from its central directory: the text file of Liber Liber's download, eBible's
+// books. Stored or deflated entries, no encryption, no ZIP64. Anything else throws.
 import { inflateRawSync } from "node:zlib";
 
 const EOCD = 0x06054b50;

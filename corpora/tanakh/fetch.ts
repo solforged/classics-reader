@@ -1,38 +1,11 @@
 // Downloads the pinned Tanakh sources (sources.ts) into .cache/sources/tanakh and checks each file's SHA-256.
 import { exists, mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { inflateRawSync } from "node:zlib";
 import { ROOT } from "../../scripts/core/outputs";
+import { zipMember } from "../../scripts/core/zip";
 import { SOURCES, type Source } from "./sources";
 
 export const CACHE = join(ROOT, ".cache", "sources", "tanakh");
-
-/** One member of a zip archive, read through its central directory. */
-function zipMember(zip: Uint8Array, name: string): Uint8Array {
-  const view = new DataView(zip.buffer, zip.byteOffset, zip.byteLength);
-  let end = zip.length - 22;
-  while (end >= 0 && view.getUint32(end, true) !== 0x06054b50) end--;
-  if (end < 0) throw new Error("Not a zip archive");
-  const entries = view.getUint16(end + 10, true);
-  let at = view.getUint32(end + 16, true);
-  for (let i = 0; i < entries; i++) {
-    if (view.getUint32(at, true) !== 0x02014b50) throw new Error("Damaged zip directory");
-    const method = view.getUint16(at + 10, true);
-    const size = view.getUint32(at + 20, true);
-    const [nameLength, extraLength, commentLength] = [28, 30, 32].map((offset) => view.getUint16(at + offset, true));
-    const local = view.getUint32(at + 42, true);
-    const entryName = new TextDecoder().decode(zip.subarray(at + 46, at + 46 + nameLength!));
-    if (entryName === name) {
-      const data = local + 30 + view.getUint16(local + 26, true) + view.getUint16(local + 28, true);
-      const packed = zip.subarray(data, data + size);
-      if (method === 0) return packed;
-      if (method === 8) return inflateRawSync(packed);
-      throw new Error(`Zip member ${name}: compression method ${method}`);
-    }
-    at += 46 + nameLength! + extraLength! + commentLength!;
-  }
-  throw new Error(`${name} is not in the zip archive`);
-}
 
 /** Downloads, by URL: the books' members share one archive, fetched once. */
 const downloads = new Map<string, Promise<Uint8Array>>();

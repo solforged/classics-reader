@@ -28,10 +28,10 @@ import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { DOMParser, type Document, type Element, type Node } from "@xmldom/xmldom";
 import { ROOT } from "../../../scripts/core/outputs";
+import { zipMember } from "../../../scripts/core/zip";
 import { DISCORSI_CACHE, DISCORSI_SECTIONS, DISCORSI_SHA, DISCORSI_SOURCE, DISCORSI_UNITS, type DiscorsiFix, type DiscorsiKind } from "../discorsi-sources";
 import { DATA } from "./align";
 import { readPinned, sha256 } from "./pins";
-import { zipMember } from "./zip";
 
 /** The vendored files, <kind>/<name>.<extension>. */
 export const DISCORSI_DATA = join(DATA, "discorsi");
