@@ -62,10 +62,12 @@ export const NEW_TESTAMENT: readonly (readonly [code: string, title: string])[] 
   ["REV", "The Revelation of Saint John the Divine"],
 ];
 
-/** The verses of a New Testament book other than Revelation, by its PROIEL code ("MARK"). */
+/** The line after Revelation, the last book, in Gutenberg's file. */
+const END = "*** END OF THE PROJECT GUTENBERG EBOOK THE KING JAMES VERSION OF THE BIBLE ***";
+
+/** The verses of a New Testament book, by its PROIEL code ("MARK"). */
 export function parseKjvNt(source: string, code: string): KjvVerse[] {
   const at = NEW_TESTAMENT.findIndex(([c]) => c === code);
-  const next = NEW_TESTAMENT[at + 1];
-  if (at < 0 || !next) throw new Error(`KJV: no New Testament book ${code} followed by another`);
-  return parseKjvBook(source, NEW_TESTAMENT[at]![1], next[1]);
+  if (at < 0) throw new Error(`KJV: no New Testament book ${code}`);
+  return parseKjvBook(source, NEW_TESTAMENT[at]![1], NEW_TESTAMENT[at + 1]?.[1] ?? END);
 }
