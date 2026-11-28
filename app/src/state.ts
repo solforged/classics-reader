@@ -40,6 +40,21 @@ export function findCatalogReader(readerId: string): CatalogReader | undefined {
   return appState.catalog?.readers.find((r) => r.id === readerId);
 }
 
+/**
+ * What updating an installed reader would download: its corpus pack and its language pack, each when the catalogue
+ * lists a different build from the one installed. 0 when the reader is not installed or is current.
+ */
+export function readerUpdateBytes(reader: CatalogReader): number {
+  const installed = new Map(appState.bootInfo.installed.map((p) => [p.file, p.sha256]));
+  const stale = (pack: { file: string; sha256: string } | undefined) => {
+    const sha = pack && installed.get(pack.file);
+    return Boolean(pack?.sha256 && sha && sha !== pack.sha256);
+  };
+  if (!installed.has(reader.file)) return 0;
+  const language = appState.catalog?.languages[reader.pack];
+  return (stale(reader) ? reader.zstBytes : 0) + (stale(language) ? language!.zstBytes : 0);
+}
+
 export function packIdForReader(readerId: string): string {
   const fromCatalog = findCatalogReader(readerId)?.pack;
   if (fromCatalog) return fromCatalog;
