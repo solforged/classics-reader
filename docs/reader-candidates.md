@@ -11,10 +11,10 @@ Each linked plan names a first passage, source and translation leads, what the c
 | Where to invest | Candidates | First decision |
 |---|---|---|
 | [Import a passage that already has word-level annotation](candidates/annotated-passages.md) | *Antigone*, *Metamorphoses*, *Zhuangzi*, *Rāmāyaṇa* | For the smallest Latin change, choose Ovid’s Arachne in Book VI: it’s in the LASLA release we already use. For a different voice on the Chinese shelf, try the giant fish becoming a bird in *Zhuangzi*. |
-| [Reuse a language, invest in editing](candidates/editorial-pilots.md) | *Beowulf*, *Hrafnkels saga*, *Apology*, *Consolation of Philosophy*, *Decameron*, *Thousand and One Nights* | A short saga or a Boccaccio tale can stand alone. For the *Nights*, settle which Arabic text the English translates before tagging anything. |
+| [Reuse a language, invest in editing](candidates/editorial-pilots.md) | *Beowulf*, *Hrafnkels saga*, *Apology*, *Decameron*, *Thousand and One Nights* | A short saga or a Boccaccio tale can stand alone. For the *Nights*, settle which Arabic text the English translates before tagging anything. |
 | [Open a new language shelf](candidates/new-language-packs.md) | *Chanson de Roland*, *Canterbury Tales*, *Shahnameh*, *Tale of Genji*, *Táin Bó Cúailnge*, *Epic of Gilgamesh* | Try *Roland* first. For *Genji*, the *Táin* and *Gilgamesh*, establish a redistributable source **and** translation before writing a pack. |
 
-The baseline is the [reader list](../README.md) and [registry](../src/sites/registry.ts) at `71a9501` (13 readers, nine packs). Completing Homer or Vergil is a separate choice. Herodotus and Thucydides have work underway separately; Gothic and Old Church Slavonic readers also exist on a topic branch. None is counted as a new start here.
+The baseline is the [reader list](../README.md) and [registry](../src/sites/registry.ts) at `71a9501` (13 readers, nine packs). Completing Homer or Vergil is a separate choice. Herodotus and Thucydides have work underway separately; Gothic and Old Church Slavonic readers also exist on a topic branch. None is counted as a new start here. Boethius's *Consolation of Philosophy*, once a candidate here, is now a collection of the Latin reader.
 
 ## What counts as a working backbone?
 

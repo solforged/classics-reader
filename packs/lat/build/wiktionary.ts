@@ -101,7 +101,7 @@ export const formatExtract = (entries: readonly WiktEntry[]): string =>
 
 export const WIKTIONARY = join(import.meta.dir, "..", "data", "wiktionary.jsonl.gz");
 /** Pin the JSONL bytes, independently of gzip headers and compressor version. */
-export const WIKTIONARY_SHA = "1bd6ba278c7b7575f71852966bba4c95e07bc84994cdf3fa441f98c9997c52ca";
+export const WIKTIONARY_SHA = "82f4b8ccc6f616e4a4cf373abf9fb9e063252c92ecdfad438c53716278177bdf";
 
 export async function checkedExtract(): Promise<Uint8Array> {
   const bytes = Bun.gunzipSync(await Bun.file(WIKTIONARY).bytes());

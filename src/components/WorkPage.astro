@@ -40,6 +40,9 @@ const crumbs: Crumb[] = [
 // The first listed level numbers its heads and lists divisions in the outline. A per-book work may list chapters.
 const listedDepth = levels.findIndex((level) => level.list);
 const listed = listedDepth >= 0;
+// The go-to box's sample row id; a level's example replaces the generic number where ids are not plain numbers.
+const sample = levels.map((level) => level.example ?? (level.list ? "12" : "1")).join(".");
+const citeSample = levels.some((level) => level.example) ? sample : "1";
 // Columns: the site's sides that have text in this work.
 const sides = site.sides.filter((side) => work.rows.some((r) => r.sides[side.id]?.length));
 const views = sides.length > 1
@@ -205,8 +208,8 @@ const ids = new Set(work.rows.map((r) => r.id));
         <form id="goto" class="goto">
           <label for="goto-input">{levels.map((level) => level.name).join(".")}</label>
           <input id="goto-input" name="row" autocomplete="off" spellcheck="false"
-            title={`A ${levels.at(-1)!.name.toLowerCase()} in this work, or a citation such as ${formatCite(def, "1")}`}
-            placeholder={levels.map((level) => (level.list ? "12" : "1")).join(".")} />
+            title={`A ${levels.at(-1)!.name.toLowerCase()} in this work, or a citation such as ${formatCite(def, citeSample)}`}
+            placeholder={sample} />
         </form>
         {
           views.length > 0 && (

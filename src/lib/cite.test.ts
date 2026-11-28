@@ -114,6 +114,6 @@ describe("cross-reader catalog citations", () => {
     expect(resolveWork("Od 1", allWorks)).toMatchObject({ work: { reader: "greek", slug: "odyssey-1" }, cite: "" });
     expect(resolveWork("Od 1.33", allWorks)).toMatchObject({ work: { reader: "greek", slug: "odyssey-1" }, cite: "1.33" });
     expect(resolveWork("Od 5", allWorks)).toMatchObject({ work: { reader: "edda", slug: "oddrunargratr" }, cite: "5" });
-    expect(resolveWork("Aen. 1.157", allWorks)).toMatchObject({ work: { reader: "aeneid", slug: "aeneid-1" }, cite: "1.157" });
+    expect(resolveWork("Aen. 1.157", allWorks)).toMatchObject({ work: { reader: "latin", slug: "aeneid-1" }, cite: "1.157" });
   });
 });

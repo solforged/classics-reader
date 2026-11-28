@@ -1,0 +1,44 @@
+---
+// Sources and licences for Boethius.
+import { MODEL, SOURCES } from "./sources";
+
+const [gutenbergUrl] = Object.values(SOURCES)[0]!;
+---
+<h3>Latin and English</h3>
+<dl>
+  <dt>H. F. Stewart and E. K. Rand (eds.), <i>Boethius: The Theological Tractates; The Consolation of Philosophy</i> (Loeb Classical Library, London: Heinemann, 1918)</dt>
+  <dd>
+    Public domain. Rand’s Latin and, facing it, the English of “I. T.” (1609) as Stewart revised it, from Project
+    Gutenberg’s transcription (<a href="https://www.gutenberg.org/ebooks/13316">#13316</a>, the file
+    <a href={gutenbergUrl}>13316-0.txt</a>, pinned by its hash). The transcription gives the Greek in Latin letters;
+    the reader prints the Greek of the Loeb. Rand’s critical notes and the asterisks he sets by two readings are left
+    out; Stewart’s notes on the English open from the <code>n</code> markers.
+  </dd>
+  <dt>Citations and rows</dt>
+  <dd>
+    One work per book. Sections are cited as the meters and proses are numbered: <code>Cons. 1.m1</code> is the first
+    meter of Book I, <code>Cons. 1.p1</code> its first prose. A meter is one row, with its lines numbered
+    (<code>Cons. 1.m1.17</code>). A prose is divided into passages that end where Rand’s Latin and I. T.’s English
+    reach the same point, numbered within the prose (<code>Cons. 4.p6.3</code>); ¶ marks a passage that begins a
+    paragraph of Rand’s. Where I. T. renders in one sentence the end of a paragraph and a Greek quotation set apart
+    (I.p5, III.p6, IV.p6, V.p3), the passage holds both paragraphs. The passages were grouped by hand.
+  </dd>
+</dl>
+
+<h3>Annotation</h3>
+<dl>
+  <dt>UDPipe 2, model <code>{MODEL}</code>, checked by hand</dt>
+  <dd>
+    No hand-annotated Boethius exists, so the lemma and morphology were made by <a href="https://lindat.mff.cuni.cz/services/udpipe/">UDPipe 2</a>
+    with its model trained on the CIRCSE conversion of LASLA’s annotation, the conventions of the other Latin texts
+    here: lowercase lemmas with <i>u</i> and <i>i</i> for consonantal <i>v</i> and <i>j</i>, LASLA’s homograph numbers,
+    enclitics (<i>-que</i>, <i>-ne</i>, <i>-ue</i>, <i>mecum</i>) as words of their own. The text was tagged without
+    its punctuation, as LASLA’s texts have none; features LASLA does not use were removed. Every word was then checked
+    by hand against its context and corrected (lemma, word class, features, homograph), twice: a sampled reading after
+    the first check corrected 8.5% of its words, and one after the second found 0.5% wrongly analysed, which were
+    corrected. The service marks its output
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA</a>, so the Boethius annotation may be
+    reused only non-commercially, with attribution and under the same licence. It is kept in the repository
+    (<code>corpora/latin/boethius/data/conllu/</code>), one file per section, the files pinned together by one hash.
+  </dd>
+</dl>

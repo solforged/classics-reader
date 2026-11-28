@@ -88,7 +88,7 @@ function jumpToLine(el: HTMLElement, cite: string) {
 function goLocal(want: string): boolean {
   if (rowIds.has(want) && jump(want)) return true;
   const parts = want.split(".");
-  if (parts.length < work.levels.length && work.levels[parts.length - 1]?.list && parts.every((part) => /^\d+$/.test(part))) {
+  if (parts.length < work.levels.length && work.levels[parts.length - 1]?.list && parts.every((part) => /^[a-z]?\d+$/.test(part))) {
     const first = [...rowIds].find((id) => id.startsWith(`${want}.`));
     if (first && jump(first)) return true;
   }
