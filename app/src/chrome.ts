@@ -132,6 +132,17 @@ export function renderTopbar(options: TopbarOptions): string {
       </div>`
     : "";
 
+  const storageBanner = appState.bootInfo?.storageMode === "memory"
+    ? `<div class="storage-banner no-print" role="status">
+        <span>${appState.bootInfo.storageReason === "locked"
+          ? "Another tab is holding offline storage — this tab is in temporary memory mode and changes will not be saved."
+          : "Offline storage (OPFS) is unavailable in this window — changes will not be saved after closing."}</span>
+        ${appState.bootInfo.storageReason === "locked"
+          ? `<button class="text-action" type="button" id="tb-retry-storage">Retry storage</button>`
+          : ""}
+      </div>`
+    : "";
+
   return `<header class="topbar no-print">
     <div class="topbar-left">
       ${outlineBtn}
@@ -147,7 +158,7 @@ export function renderTopbar(options: TopbarOptions): string {
       <button class="bar-btn icon-glyph${hasMenu ? " mobile-hide" : ""}" type="button" id="tb-theme" aria-label="Toggle dark mode" title="Toggle theme">◐</button>
     </div>
     ${menuPopHtml}
-  </header>`;
+  </header>${storageBanner}`;
 }
 
 export function wireTopbar(options: {
@@ -185,6 +196,7 @@ export function wireTopbar(options: {
   document.addEventListener("click", onDocClick);
 
   document.getElementById("tb-theme")?.addEventListener("click", toggleTheme);
+  document.getElementById("tb-retry-storage")?.addEventListener("click", () => location.reload());
   document.getElementById("tb-menu-theme")?.addEventListener("click", () => {
     toggleTheme();
     closeMenu();
@@ -320,21 +332,28 @@ export function openCommandPalette(): void {
       }
 
       if (appState.catalog) {
-        for (const reader of appState.catalog.readers) {
-          if (reader.id === ctx.readerId) continue;
-          const res = resolveCite(q, reader.works.map((w) => ({ slug: w.slug, abbr: w.abbr, levels: w.levels })));
-          if (res) {
-            const w = reader.works.find((x) => x.slug === res.work.slug);
-            out.push({
-              title: `Go to ${w?.title ?? res.work.slug}${res.cite ? ` ${res.cite}` : ""}`,
-              hint: reader.shortName,
-              run: () => {
-                const qs = res.cite ? `?cite=${encodeURIComponent(res.cite)}` : "";
-                go(`#/${encodeURIComponent(reader.id)}/read/${encodeURIComponent(res.work.slug)}${qs}`);
-              },
-            });
-            break;
-          }
+        const otherWorks = appState.catalog.readers
+          .filter((reader) => reader.id !== ctx.readerId)
+          .flatMap((reader) =>
+            reader.works.map((w) => ({
+              readerId: reader.id,
+              readerShortName: reader.shortName,
+              title: w.title,
+              slug: w.slug,
+              abbr: w.abbr,
+              levels: w.levels,
+            })),
+          );
+        const res = resolveCite(q, otherWorks);
+        if (res) {
+          out.push({
+            title: `Go to ${res.work.title}${res.cite ? ` ${res.cite}` : ""}`,
+            hint: res.work.readerShortName,
+            run: () => {
+              const qs = res.cite ? `?cite=${encodeURIComponent(res.cite)}` : "";
+              go(`#/${encodeURIComponent(res.work.readerId)}/read/${encodeURIComponent(res.work.slug)}${qs}`);
+            },
+          });
         }
       }
 

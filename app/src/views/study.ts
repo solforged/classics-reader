@@ -75,7 +75,11 @@ export async function renderStudyRoom(root: HTMLElement, readerId: string, initi
     onScriptChange: () => applyDisplayScript(pane, readerId, pack),
   });
 
+  let tabSeq = 0;
+  let unmounted = false;
+
   const switchTab = async (tab: StudyTab) => {
+    const seq = ++tabSeq;
     tabCleanup?.();
     tabCleanup = null;
     activeTab = tab;
@@ -85,15 +89,21 @@ export async function renderStudyRoom(root: HTMLElement, readerId: string, initi
     const newHash = `#/${encodeURIComponent(readerId)}/study?tab=${tab}`;
     if (location.hash !== newHash) history.replaceState(null, "", newHash);
 
+    let nextCleanup: (() => void) | null = null;
     if (tab === "passages") {
       await renderPassagesTab(pane, readerId, packId, home, pack);
     } else if (tab === "parsing") {
-      tabCleanup = await renderParsingTab(pane, readerId, home, pack);
+      nextCleanup = await renderParsingTab(pane, readerId, home, pack);
     } else if (tab === "paradigms") {
-      tabCleanup = await renderParadigmsTab(pane, readerId, packId, pack);
+      nextCleanup = await renderParadigmsTab(pane, readerId, packId, pack);
     } else {
-      tabCleanup = await renderReviewPane(pane, { lang: home.langCode });
+      nextCleanup = await renderReviewPane(pane, { lang: home.langCode });
     }
+    if (unmounted || seq !== tabSeq) {
+      nextCleanup?.();
+      return;
+    }
+    tabCleanup = nextCleanup;
     applyDisplayScript(pane, readerId, pack);
   };
 
@@ -105,6 +115,8 @@ export async function renderStudyRoom(root: HTMLElement, readerId: string, initi
   await switchTab(activeTab);
 
   return () => {
+    unmounted = true;
+    tabSeq++;
     tabCleanup?.();
     unwireBar();
   };
@@ -678,10 +690,15 @@ async function renderReviewPane(pane: HTMLElement, options: { lang?: string }): 
       return { r, label, ivl: formatInterval(next.intervalDays) };
     });
 
+    const citeLabel = formatCite(
+      { slug: item.card.workSlug, abbr: item.workAbbr, levels: item.workLevels },
+      item.excerpt.cite,
+    );
+
     pane.innerHTML = `<div class="workbook">
       <div class="wb-progress">
         <span>Card ${idx + 1} of ${queue.length}${practiceAll ? " · Practice" : ""} · ${esc(item.langName)}</span>
-        <span>${esc(item.workAbbr)} ${esc(item.excerpt.cite)}</span>
+        <span>${esc(citeLabel)}</span>
       </div>
       <p class="wb-prompt" lang="${esc(item.langCode)}"${item.langDir ? ` dir="${item.langDir}"` : ""}>
         ${esc(item.excerpt.before)}<span class="wb-target">${esc(item.excerpt.match)}</span>${esc(item.excerpt.after)}

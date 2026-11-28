@@ -159,6 +159,20 @@ mark { background: var(--hit); color: inherit; padding: 0 1px; }
 }
 .toast-action:hover { border-bottom-color: var(--bg); }
 
+.storage-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.45rem 1.25rem;
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  border-bottom: 1px solid var(--border);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  color: var(--ink);
+}
+
 /* ------------------------------------------------------------------ Single whisper-quiet Top Bar */
 .topbar {
   position: sticky;

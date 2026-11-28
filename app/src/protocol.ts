@@ -22,6 +22,7 @@ export interface InstalledPackRecord {
 
 export interface BootInfo {
   storageMode: "opfs" | "memory";
+  storageReason?: "locked" | "unsupported";
   sqliteVersion: string;
   installed: InstalledPackRecord[];
   dueReviewCount: number;
@@ -270,6 +271,7 @@ export interface DueReviewItem {
   lemmaId: number | null;
   workTitle: string;
   workAbbr: string;
+  workLevels: PackedWorkMeta["levels"];
   excerpt: TokenExcerpt;
   translation: string | null;
   gloss: string;
@@ -347,7 +349,7 @@ export interface WorkerMethods {
   getReaderHome: (args: { readerId: string; packId: string }) => ReaderHomeData;
   getWorkMeta: (args: { readerId: string; packId: string; slug: string }) => WorkMetaData;
   getWorkRows: (args: { readerId: string; slug: string; startOrd: number; limit: number }) => WorkRowsChunk;
-  findRowOrd: (args: { readerId: string; slug: string; cite: string }) => { ord: number; cite: string } | null;
+  findRowOrd: (args: { readerId: string; slug: string; cite: string }) => { ord: number; cite: string; line?: number } | null;
   lookupWord: (args: {
     readerId: string;
     packId: string;
@@ -362,6 +364,8 @@ export interface WorkerMethods {
     readerId: string;
     packId: string;
     query: string;
+    queryKey?: string;
+    queryFold?: string;
     sort: "freq" | "alpha";
     statusFilter: "all" | "new" | "learning" | "familiar" | "known";
     offset: number;
@@ -378,6 +382,7 @@ export interface WorkerMethods {
     readerId: string;
     ftsQuery: string;
     rawTerms: string[];
+    trTerms?: string[];
     sideFilter: "all" | "src" | "tr";
     collection: string;
     limit: number;
@@ -409,7 +414,7 @@ export interface WorkerMethods {
   getDueReviews: (args: { lang?: string; limit?: number; includeAll?: boolean }) => ReviewQueueResult;
   submitReview: (args: { cardId: number; rating: ReviewRating }) => ReviewUpdate & { dueReviewCount: number };
   getStudyPassages: (args: { readerId: string; packId: string; workSlug?: string; limit?: number }) => StudyPassageHit[];
-  getWorkCoverage: (args: { readerId: string; workSlug?: string }) => WorkCoverageStats[];
+  getWorkCoverage: (args: { readerId: string; workSlug?: string; includePassages?: boolean }) => WorkCoverageStats[];
   getMorphDrills: (args: {
     readerId: string;
     workSlug?: string;
