@@ -47,7 +47,8 @@ Do not split:
 - verb prefixes and endings: `بگذشت`, `نیامد`, `میرفت`, `همی‌گفت` are one word each;
 - the plural (ان، ها) and the indefinite ی (`تندبادی`): features, not words;
 - ezafe, which the text does not write (`گفتهٔ` is one word);
-- `مرا`، `ترا`، `ورا` (من/تو/او + را): one word, the pronoun, lemma من، تو، او, with the object sense;
+- `مرا`، `ترا`، `ورا`، `مارا`، `کرا` (pronoun + را): one word, the pronoun, in the object sense;
+- the negative copula `نه‌ای`: one word, as `نیم`, lemma هستن;
 - compounds written as one word (`پیلتن`، `جهانجوی`، `گلرخ`) and compound verbs written as one (`براید` is
   برآمدن); when a preverb is written apart (`بر نشد`, `فرود آمد`), each written word is a token.
 

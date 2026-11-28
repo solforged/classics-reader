@@ -38,7 +38,7 @@
 3	فتراک	فتراک	NOUN	_	Number=Sing	_	_	_	_
 4	بر	بر	ADV	_	_	_	_	_	_
 5	بست	بستن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
-6	شست	شست	NOUN	_	Number=Sing	_	_	_	_
+6	شست	شست	NUM	_	NumType=Card	_	_	_	_
 7	...	...	PUNCT	_	_	_	_	_	_
 8	یکی	یکی	DET	_	PronType=Ind	_	_	_	_
 9	تیغ	تیغ	NOUN	_	Number=Sing	_	_	_	_
@@ -216,7 +216,7 @@
 11	آرم	آوردن	VERB	_	Mood=Sub|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
 12-13	بروی	_	_	_	_	_	_	_	_
 12	بر	بر	ADP	_	_	_	_	_	_
-13	وی	وی	PRON	_	Number=Sing|Person=3|PronType=Prs	_	_	_	_
+13	وی	او	PRON	_	Number=Sing|Person=3|PronType=Prs	_	_	_	_
 
 # sent_id = 822
 # section = sh17.13
@@ -1175,7 +1175,7 @@
 # sent_id = 872
 # section = sh17.63
 # text = خرامان بشد سوی آب روان ... چنان چون شده باز یابد روان
-1	خرامان	خرامان	ADV	_	_	_	_	_	_
+1	خرامان	خرامان	ADJ	_	_	_	_	_	_
 2	بشد	شدن	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
 3	سوی	سو	ADP	_	_	_	_	_	_
 4	آب	آب	NOUN	_	Number=Sing	_	_	_	_
@@ -1286,7 +1286,7 @@
 # sent_id = 878
 # section = sh17.69
 # text = گرازان و بر گور نعره‌زنان ... سمندش جهان و جهان راکنان
-1	گرازان	گرازیدن	VERB	_	Tense=Pres|VerbForm=Part	_	_	_	_
+1	گرازان	گرازان	ADJ	_	_	_	_	_	_
 2	و	و	CCONJ	_	_	_	_	_	_
 3	بر	بر	ADP	_	_	_	_	_	_
 4	گور	گور	NOUN	_	Number=Sing	_	_	_	_
