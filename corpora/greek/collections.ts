@@ -3,6 +3,8 @@
 import * as anna from "./anna/build";
 import { SOURCES as ANNA } from "./anna/sources";
 import type { CollectionBuild } from "./common";
+import * as epictetus from "./epictetus/build";
+import { SOURCES as EPICTETUS } from "./epictetus/sources";
 import * as herodotus from "./herodotus/build";
 import { SOURCES as HERODOTUS } from "./herodotus/sources";
 import * as hesiod from "./hesiod/build";
@@ -36,5 +38,6 @@ export const COLLECTIONS: readonly CollectionSource[] = [
   { id: "thucydides", sources: THUCYDIDES, lemmas: thucydides.lemmas, build: thucydides.build },
   { id: "xenophon", sources: XENOPHON, lemmas: xenophon.lemmas, build: xenophon.build },
   { id: "plutarch", sources: PLUTARCH, lemmas: plutarch.lemmas, build: plutarch.build },
+  { id: "epictetus", sources: EPICTETUS, lemmas: epictetus.lemmas, build: epictetus.build },
   { id: "anna", sources: ANNA, lemmas: anna.lemmas, build: anna.build },
 ];

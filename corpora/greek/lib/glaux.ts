@@ -36,10 +36,11 @@ export interface Differences {
 
 /**
  * Pairs every printed word with its tokens. `tokens` are GLAUx's tokens of the book in order, punctuation included.
- * A run of words the editor deleted takes the tokens that spell it, if GLAUx annotates the run, and none otherwise. Throws at the
- * first word that no run of tokens spells, and when tokens remain.
+ * A run of words the editor deleted takes the tokens that spell it, if GLAUx annotates the run, and none otherwise; so
+ * does a word he supplied, which GLAUx may leave out (Schenkl's 〈μὲν〉 in Epictetus) when the next word follows on.
+ * Throws at the first other word that no run of tokens spells, and when tokens remain.
  */
-export function align(words: readonly { surface: string; at: string; deleted?: boolean }[], tokens: readonly GlauxWord[],
+export function align(words: readonly { surface: string; at: string; deleted?: boolean; supplied?: boolean }[], tokens: readonly GlauxWord[],
   { variant, missing, extra }: Differences): AlignedWord[] {
   const real = tokens.filter((token) => /\p{L}/u.test(token.form) && !extra?.(token));
   /** The run of tokens from `from` that spells the word, as [tokens, next], or undefined. */
@@ -77,6 +78,11 @@ export function align(words: readonly { surface: string; at: string; deleted?: b
       continue;
     }
     const found = spell(word, next);
+    const next1 = words[w + 1];
+    if (!found && word.supplied && (!next1 || spell(next1, next))) {
+      aligned.push({ surface: word.surface, tokens: [] });
+      continue;
+    }
     if (!found) {
       const around = real.slice(next, next + MAX_TOKENS).map((token) => `${token.form} (${token.line})`).join(" ");
       throw new Error(`${word.at}: "${word.surface}" is not spelled by GLAUx's tokens: ${around}`);

@@ -26,7 +26,8 @@ export const textOf = (spans: readonly Span[]): Text => {
 
 /**
  * Replaces `from` (which must occur once) with `to` in the text. The characters both share at either end keep their
- * kinds; the new ones take the kind of the first character replaced.
+ * kinds; the new ones take the kind of the first character replaced, but a new space is the author's text (it parts
+ * a word from the letters an editor deletes from the next, Schenkl's σὺ [μ]βούλευσαι).
  */
 export function fixText({ chars, kinds }: Text, from: string, to: string, cite: string): void {
   const text = chars.join("");
@@ -42,7 +43,7 @@ export function fixText({ chars, kinds }: Text, from: string, to: string, cite: 
   const kind = kinds[start + prefix] ?? kinds[start + prefix - 1] ?? "text";
   const inserted = b.slice(prefix, b.length - suffix);
   chars.splice(start + prefix, a.length - prefix - suffix, ...inserted);
-  kinds.splice(start + prefix, a.length - prefix - suffix, ...inserted.map(() => kind));
+  kinds.splice(start + prefix, a.length - prefix - suffix, ...inserted.map((c) => (/\s/u.test(c) ? "text" : kind)));
 }
 
 export interface Word {
@@ -61,9 +62,11 @@ const WORD = /[\p{L}\p{M}]+/gu;
 
 /**
  * Cuts a text into plain text and words, adding its words to `words`; labels stay plain text. Each run of words the
- * editor deleted is printed in brackets. Throws on a character `allowed` does not match outside the words.
+ * editor deleted is printed in brackets; letters he deleted within a word (Schenkl's προ[σ]τίθεσαι) are left out, so
+ * the word is printed as he corrects it. Throws on a character `allowed` does not match outside the words.
  */
-export function cut({ chars, kinds }: Text, at: string, words: Word[], allowed: RegExp): Part[] {
+export function cut(text0: Text, at: string, words: Word[], allowed: RegExp): Part[] {
+  const { chars, kinds } = withoutDeletedLetters(text0);
   // The characters with a bracket around each deleted run, the closing one before any spaces the run ends with.
   const out: { c: string; kind: SpanKind }[] = [];
   chars.forEach((c, i) => {
@@ -101,4 +104,20 @@ export function cut({ chars, kinds }: Text, at: string, words: Word[], allowed: 
   const odd = text.replace(WORD, "").replace(/[[\]]/gu, "").replace(allowed, "");
   if (odd) throw new Error(`${at}: unexpected characters ${JSON.stringify(odd)} in ${text}`);
   return parts;
+}
+
+const LETTER = /[\p{L}\p{M}]/u;
+
+/** The text without each deleted run between two letters, the letters an editor deletes within a word. */
+function withoutDeletedLetters({ chars, kinds }: Text): Text {
+  const keep = chars.map(() => true);
+  for (let i = 0; i < chars.length; i++) {
+    if (kinds[i] !== "deleted" || kinds[i - 1] === "deleted") continue;
+    let j = i;
+    while (kinds[j + 1] === "deleted") j++;
+    const inWord = LETTER.test(chars[i - 1] ?? "") && LETTER.test(chars[j + 1] ?? "");
+    if (inWord && chars.slice(i, j + 1).every((c) => LETTER.test(c))) for (let k = i; k <= j; k++) keep[k] = false;
+    i = j;
+  }
+  return { chars: chars.filter((_, k) => keep[k]), kinds: kinds.filter((_, k) => keep[k]) };
 }

@@ -3,6 +3,8 @@
 // translation, then the dictionaries and tables they share.
 import Anna from "./anna/Sources.astro";
 import { ANNOTATION as ANNA } from "./anna/annotation";
+import Epictetus from "./epictetus/Sources.astro";
+import { ANNOTATION as EPICTETUS } from "./epictetus/annotation";
 import Herodotus from "./herodotus/Sources.astro";
 import { ANNOTATION as HERODOTUS } from "./herodotus/annotation";
 import Hesiod from "./hesiod/Sources.astro";
@@ -21,7 +23,7 @@ import { AUTENRIETH_URL, LEXICA_COMMIT, REFWK_COMMIT } from "./sources";
 
 const noEntry = Object.entries({
   ...HOMER_NO_ENTRY, ...HESIOD_NO_ENTRY, ...PINDAR_NO_ENTRY, ...HERODOTUS.NO_ENTRY, ...THUCYDIDES.NO_ENTRY,
-  ...XENOPHON.NO_ENTRY, ...PLUTARCH.NO_ENTRY, ...ANNA.NO_ENTRY,
+  ...XENOPHON.NO_ENTRY, ...PLUTARCH.NO_ENTRY, ...EPICTETUS.NO_ENTRY, ...ANNA.NO_ENTRY,
 });
 ---
 <h2>Homer</h2>
@@ -44,6 +46,9 @@ const noEntry = Object.entries({
 
 <h2>Plutarch</h2>
 <Plutarch />
+
+<h2>Epictetus</h2>
+<Epictetus />
 
 <h2>Anna Komnene</h2>
 <Anna />
