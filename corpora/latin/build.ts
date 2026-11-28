@@ -20,7 +20,7 @@ const corpus = [...aeneid];
 const lemmas = new Set<string>();
 for (const { id, words } of COLLECTIONS) {
   const annotated = await words();
-  // Vergil gives the lemmas of book 1 for Wiktionary; the candidate corpus already has that book.
+  // Vergil gives the Aeneid's lemmas for Wiktionary; the candidate corpus already has the whole poem.
   if (id !== "vergil") corpus.push(...annotated);
   for (const { lemma } of annotated) lemmas.add(lemma);
 }

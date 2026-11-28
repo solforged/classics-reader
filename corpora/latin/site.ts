@@ -18,7 +18,7 @@ export const site: ReaderSite = {
     "Philosophy with facing English translations, word-by-word grammar, Frieze’s vocabulary, Lewis and Short, and " +
     "full-text search.",
   eyebrow: "Vergilius · Horatius · Cicero · Boethius",
-  lede: "Read the first book of Vergil’s Aeneid, the four books of Horace’s Odes, Cicero’s speeches against " +
+  lede: "Read the twelve books of Vergil’s Aeneid, the four books of Horace’s Odes, Cicero’s speeches against " +
     "Catiline and his dialogues <i>On Old Age</i> and <i>On Friendship</i>, and the five books of Boethius’s " +
     "<i>Consolation of Philosophy</i>. Click any Latin word for its lemma, grammar and dictionary entries, including " +
     "the words joined by -que, -ne and -ve.",
