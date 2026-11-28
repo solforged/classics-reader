@@ -62,7 +62,7 @@ export const site: ReaderSite = {
         "for his <i>Römische Geschichte</i>. His <i>Römisches Staatsrecht</i> (1871–1888) treats the Roman state not as " +
         "a sequence of periods but as a legal system, deriving every office from the single concept of the magistracy. " +
         "Included here are the prefaces to the three editions and the opening of Part One, <i>Die Magistratur</i>: " +
-        "office and magisterial power, magistratus and imperium, and equal and unequal power.",
+        "office and magisterial power, magistratus and imperium, equal and unequal power, and collegiality.",
     },
   ],
   groups: [STAATSRECHT_GROUP],
@@ -107,6 +107,15 @@ export const site: ReaderSite = {
         "Roman law recognizes: greater power (maior potestas), equal power (par potestas), and power neither " +
         "greater nor equal.",
     }, "pp. 24–27"),
+    section({
+      slug: "staatsrecht-collegialitaet",
+      abbr: "StR I³",
+      title: "Die Collegialität",
+      english: "Collegiality",
+      summary: "The Republic’s answer to the single king: two or more holders of the same full power, each able to act " +
+        "alone and to stop the other. How colleagues shared the work by rotation, lot and agreement, and how the " +
+        "principle shaped every office from the consulship down.",
+    }, "pp. 27–61"),
   ],
   sourceNotes: {},
   notes: {

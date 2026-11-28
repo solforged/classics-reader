@@ -24,9 +24,10 @@ export const WORK_SLUGS = [
   "staatsrecht-amt",
   "staatsrecht-magistratus",
   "staatsrecht-gewalt",
+  "staatsrecht-collegialitaet",
 ] as const;
 
 export type WorkSlug = (typeof WORK_SLUGS)[number];
 
 /** SHA-256 of data/wiktionary.jsonl (updated after `bun corpora/altertum/fetch.ts --kaikki`). */
-export const WIKTIONARY_SHA = "5dff361c314941e0bf98c5b8a72f5cbb04bd313260f47e7c47e938825c0b8954";
+export const WIKTIONARY_SHA = "c0da50831afe2427b2347e182001310342c0df2d55b0228ebc94100564c033f4";

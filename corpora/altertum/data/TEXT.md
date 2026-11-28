@@ -34,3 +34,13 @@ title page reads *Dritte Auflage*, 1887). The book is in the public domain.
 | 21 n. 3 | Zonaras quotation without its full stop | full stop added |
 | 22 n. 1 | *astionum* (as the scan seems to read) | *actionum*, as in Dig. 19, 5, 2 |
 | 26 n. 1 | *Polybios sagt (6. 12, 2)* | *(6, 12, 2)* |
+| 35 | *resultßrende* (a damaged letter) | *resultirende* |
+| 38 n. 4 | *funfzigtägige* | *fünfzigtägige* |
+| 46 | *nicht gegeben hat. vielmehr* | *hat, vielmehr* |
+| 55 n. 2 | *Liv. 22, 28* (of the Macedonian war of 557) | *32, 28* |
+| 56 | *Zwar griff auch iu diese* | *in* |
+| 56 n. 3 | *(Liv. 32, 28,.9)* | *(Liv. 32, 28, 9)* |
+| 57 nn. 2, 4 | *Liv,* | *Liv.* |
+| 57 n. 7 (on p. 58) | *iu den von Gellius* | *in* |
+| 59 | *Domilicirung* | *Domicilirung* |
+| 60 | *Titel zn geben* | *zu* |
