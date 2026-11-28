@@ -53,18 +53,19 @@ export const site: ReaderSite = {
       title: "Moeller van den Bruck",
       subtitle: "Arthur Moeller van den Bruck (1876–1925)",
       intro: "Cultural historian and political essayist whose writings forged the vocabulary of the Weimar-era " +
-        "<i>Jungkonservative</i>. Included here are Chapters I (<i>Genesis</i>), II (<i>Vineta</i>), and III " +
-        "(<i>Brandenburg</i>) of <i>Der preußische Stil</i> (1922) alongside the 1922 preface (<i>Lieber Gleichen</i>) " +
-        "and Chapters I (<i>Revolutionär</i>) and II (<i>Sozialistisch</i>) of <i>Das dritte Reich</i> (3rd ed., 1931).",
+        "<i>Jungkonservative</i>. Included here are Chapters I (<i>Genesis</i>), II (<i>Vineta</i>), III " +
+        "(<i>Brandenburg</i>), and IV (<i>Königsberg</i>) of <i>Der preußische Stil</i> (1922) alongside the 1922 " +
+        "preface (<i>Lieber Gleichen</i>) and Chapters I (<i>Revolutionär</i>), II (<i>Sozialistisch</i>), and III " +
+        "(<i>Liberal</i>) of <i>Das dritte Reich</i> (3rd ed., 1931).",
     },
     {
       id: "juenger",
       title: "Ernst Jünger",
       subtitle: "Ernst Jünger (1895–1998)",
       intro: "Soldier, entomologist, and essayist of “magical realism” and technological modernity. Included here are " +
-        "the complete 1930 manifesto-essay <i>Sizilischer Brief an den Mann im Mond</i> and the opening thirty-three " +
-        "pieces of <i>Das abenteuerliche Herz</i> (2nd ed., 1938: <i>Figuren und Capriccios</i>, Parts I–II, from " +
-        "<i>Die Tigerlilie</i> through <i>Liebe und Wiederkunft</i>).",
+        "the complete 1930 manifesto-essay <i>Sizilischer Brief an den Mann im Mond</i> and the opening forty-seven " +
+        "pieces of <i>Das abenteuerliche Herz</i> (2nd ed., 1938: <i>Figuren und Capriccios</i>, Parts I–III, from " +
+        "<i>Die Tigerlilie</i> through <i>Der verlorene Posten</i>).",
     },
     {
       id: "freyer",
@@ -72,9 +73,9 @@ export const site: ReaderSite = {
       subtitle: "Hans Freyer (1887–1969)",
       intro: "Philosopher and sociologist of the Leipzig school who sought to reclaim sociology from formal abstraction " +
         "as a historically saturated “science of reality” (<i>Wirklichkeitswissenschaft</i>). Included here are the " +
-        "Introduction (<i>Einleitung</i>) and Chapter I, §§ 1–5 (<i>Der phänomenologische Ausgangspunkt</i>, " +
-        "<i>Logoswissenschaften</i>, <i>Soziologie als Methode</i>, Dilthey, and Simmel) of <i>Soziologie als " +
-        "Wirklichkeitswissenschaft</i> (1930).",
+        "Introduction (<i>Einleitung</i>) and Chapter I, §§ 1–7 (<i>Der phänomenologische Ausgangspunkt</i>, " +
+        "<i>Logoswissenschaften</i>, <i>Soziologie als Methode</i>, Dilthey, Simmel, Leopold von Wiese, and Othmar " +
+        "Spann) of <i>Soziologie als Wirklichkeitswissenschaft</i> (1930).",
     },
     {
       id: "spengler",
@@ -82,9 +83,10 @@ export const site: ReaderSite = {
       subtitle: "Oswald Spengler (1880–1936)",
       intro: "Philosopher of world-historical morphology whose posthumous <i>Urfragen</i> (edited from his " +
         "<i>Nachlaß</i> by Anton Mirko Koktanek, 1965) gathers aphoristic drafts for his planned metaphysical treatise. " +
-        "Included here in full are Chapter I (<i>Flamme</i>, Fragments 1–111) and Chapter II (<i>Erwachen — Wachsein / " +
-        "Ich und Welt</i>, Fragments 1–68). Square brackets <code>[…]</code> mark Koktanek’s editorial completions of " +
-        "Spengler’s telegraphic notes.",
+        "Included here in full are Chapter I (<i>Flamme</i>, Fragments 1–111), Chapter II (<i>Erwachen — Wachsein / " +
+        "Ich und Welt</i>, Fragments 1–68), and Chapter III (<i>Wissen und Glauben / Sprechen und Denken</i>, " +
+        "Fragments 1–63). Square brackets <code>[…]</code> mark Koktanek’s editorial completions of Spengler’s " +
+        "telegraphic notes.",
     },
   ],
   groups: [MOELLER_GROUP, JUENGER_GROUP, FREYER_GROUP, SPENGLER_GROUP],
@@ -137,6 +139,22 @@ export const site: ReaderSite = {
       },
     },
     {
+      slug: "preussischer-stil-4",
+      abbr: "PrSt 4",
+      title: "Der preußische Stil — IV. Königsberg",
+      english: "The Prussian Style — IV. Königsberg",
+      summary: "From the Great Elector’s German baroque and Potsdam ruby glass to Frederick I’s 1701 coronation at " +
+        "Königsberg: how Prussianism separated out as a distinct form within Germandom and culminated in Hamann, " +
+        "Kant, and Schlüter’s statues.",
+      collection: "moeller",
+      group: MOELLER_GROUP,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: {
+        de: `Arthur Moeller van den Bruck, Der preußische Stil (2nd ed., Munich: R. Piper, 1922), pp. 48–58. ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
       slug: "drittes-reich-vorwort",
       abbr: "DR Vorw.",
       title: "Das dritte Reich — Vorwort",
@@ -180,6 +198,22 @@ export const site: ReaderSite = {
       levels: [{ name: "Section", list: true }, { name: "Paragraph" }],
       sources: {
         de: `Arthur Moeller van den Bruck, Das dritte Reich (3rd ed., Hamburg: Hanseatische Verlagsanstalt, 1931), pp. 29–78. ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
+      slug: "drittes-reich-3",
+      abbr: "DR 3",
+      title: "Das dritte Reich — III. Liberal",
+      english: "The Third Reich — III. Liberal",
+      summary: "“Peoples perish of liberalism.” Across eleven sections Moeller indicts Wilsonian ideology, " +
+        "Freemasonry, Sophist relativism, Enlightenment utilitarianism, and the Western liberalisms of England, " +
+        "France, and Weimar Germany, concluding that German youth recognizes its enemy in the liberal man.",
+      collection: "moeller",
+      group: MOELLER_GROUP,
+      levels: [{ name: "Section", list: true }, { name: "Paragraph" }],
+      sources: {
+        de: `Arthur Moeller van den Bruck, Das dritte Reich (3rd ed., Hamburg: Hanseatische Verlagsanstalt, 1931), pp. 79–129. ${MORPH_NOTE}`,
         en: ENGLISH_EDITION,
       },
     },
@@ -232,6 +266,22 @@ export const site: ReaderSite = {
       },
     },
     {
+      slug: "abenteuerliches-herz-3",
+      abbr: "AbH 3",
+      title: "Das abenteuerliche Herz (2. Fassung) — Figuren und Capriccios (III)",
+      english: "The Adventurous Heart (2nd ed.) — Figures and Capriccios (III)",
+      summary: "Pieces 34–47 (1938): the color red, Goslar’s Abzucht canal, Fortuna’s weed, Dostoevsky’s Raskolnikov, " +
+        "nightmare utility rooms, the phosphor fly, the zinnia, intuitive skepticism, scrupulants and trumpeters, " +
+        "Helgoland guillemots, Désinvolture (“the innocence of power”), and The Forlorn Hope.",
+      collection: "juenger",
+      group: JUENGER_GROUP,
+      levels: [{ name: "Piece", list: true }, { name: "Paragraph" }],
+      sources: {
+        de: `Ernst Jünger, Werke, Bd. 7: Essays III — Das abenteuerliche Herz, Zweite Fassung (Stuttgart: Ernst Klett, 1961), pp. 235–270 (first published 1938). ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
       slug: "wirklichkeitswissenschaft-einl",
       abbr: "SaW Einl.",
       title: "Soziologie als Wirklichkeitswissenschaft — Einleitung",
@@ -280,6 +330,22 @@ export const site: ReaderSite = {
       },
     },
     {
+      slug: "wirklichkeitswissenschaft-1c",
+      abbr: "SaW 1c",
+      title: "Soziologie als Wirklichkeitswissenschaft — I. Kapitel (§§ 6–7)",
+      english: "Sociology as a Science of Reality — Chapter I (§§ 6–7)",
+      summary: "Leopold von Wiese’s formal sociology as a “science of relations” (§ 6) and Othmar Spann’s " +
+        "universalism (§ 7)—completing Freyer’s critique of Logos-scientific sociology by exposing both " +
+        "ahistorical formalism and static metaphysical emanationism.",
+      collection: "freyer",
+      group: FREYER_GROUP,
+      levels: [{ name: "Section", list: true }, { name: "Paragraph" }],
+      sources: {
+        de: `Hans Freyer, Soziologie als Wirklichkeitswissenschaft. Logische Grundlegung des Systems der Soziologie (Leipzig/Berlin: B. G. Teubner, 1930), pp. 57–79. ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
       slug: "urfragen-flamme",
       abbr: "Urf. 1",
       title: "Urfragen — I. Flamme",
@@ -308,6 +374,22 @@ export const site: ReaderSite = {
       levels: [{ name: "Fragment", list: true, opening: true }],
       sources: {
         de: `Oswald Spengler, Urfragen. Fragmente aus dem Nachlaß, ed. Anton Mirko Koktanek (Munich: C. H. Beck, 1965), pp. 35–60 (Fragments 1–68; brackets […] denote editorial completions). ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
+      slug: "urfragen-wissen",
+      abbr: "Urf. 3",
+      title: "Urfragen — III. Wissen und Glauben / Sprechen und Denken",
+      english: "Primordial Questions — III. Knowing and Believing / Speaking and Thinking",
+      summary: "Complete Chapter III (Fragments 1–63) across fifteen thematic sequences: methods of thinking, " +
+        "knowing vs. experiencing, physiognomics vs. systematics, questioning, faith and explaining, the dialogic " +
+        "origin of language, vocabulary, naming, grammar as law, definition, and Umwelt vs. thought-world.",
+      collection: "spengler",
+      group: SPENGLER_GROUP,
+      levels: [{ name: "Fragment", list: true, opening: true }],
+      sources: {
+        de: `Oswald Spengler, Urfragen. Fragmente aus dem Nachlaß, ed. Anton Mirko Koktanek (Munich: C. H. Beck, 1965), pp. 61–88 (Fragments 1–63; brackets […] denote editorial completions). ${MORPH_NOTE}`,
         en: ENGLISH_EDITION,
       },
     },
