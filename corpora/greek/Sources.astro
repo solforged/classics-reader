@@ -1,6 +1,8 @@
 ---
 // Sources and licences of the Ancient Greek reader (src/pages/sources.astro): each collection's texts, annotation and
 // translation, then the dictionaries and tables they share.
+import Anna from "./anna/Sources.astro";
+import { ANNOTATION as ANNA } from "./anna/annotation";
 import Herodotus from "./herodotus/Sources.astro";
 import { ANNOTATION as HERODOTUS } from "./herodotus/annotation";
 import Homer from "./homer/Sources.astro";
@@ -17,7 +19,7 @@ import { AUTENRIETH_URL, LEXICA_COMMIT, REFWK_COMMIT } from "./sources";
 
 const noEntry = Object.entries({
   ...HOMER_NO_ENTRY, ...PINDAR_NO_ENTRY, ...HERODOTUS.NO_ENTRY, ...THUCYDIDES.NO_ENTRY, ...XENOPHON.NO_ENTRY,
-  ...PLUTARCH.NO_ENTRY,
+  ...PLUTARCH.NO_ENTRY, ...ANNA.NO_ENTRY,
 });
 ---
 <h2>Homer</h2>
@@ -37,6 +39,9 @@ const noEntry = Object.entries({
 
 <h2>Plutarch</h2>
 <Plutarch />
+
+<h2>Anna Komnene</h2>
+<Anna />
 
 <h2>Dictionaries</h2>
 <dl>
@@ -73,7 +78,7 @@ const noEntry = Object.entries({
     (GLAUx’s <i>ἀποθνῄσκω</i>, the dictionaries’ <i>ἀποθνήσκω</i>); the word panel then says under which headword it
     is listed. Autenrieth is searched for Homer’s lemmas only. Many names (Pindar’s victors, their kin
     and cities, the lesser people and places of the histories) are in no dictionary: those words show their grammar but no entry. Every other lemma has an entry
-    except these:
+    except these (the Alexiad’s mostly words of its own time, later than either dictionary):
     <ul>
       {noEntry.map(([lemma, why]) => <li><i lang="grc">{lemma}</i>, {why}</li>)}
     </ul>

@@ -20,7 +20,7 @@ section, so neither the Greek New Testament nor the Septuagint is a collection o
 - **The Old English Reader**: *Apollonius of Tyre* and the West-Saxon Gospel of Mark.
 - **Ancient Greek**: Homer's Iliad and Odyssey, book 1 of each, Pindar's 45 victory odes, the
   whole of Herodotus's Histories, Thucydides' Peloponnesian War, Xenophon's Hellenica and Anabasis,
-  and Plutarch's Parallel Lives.
+  Plutarch's Parallel Lives, and the prologue and Book 1 of Anna Komnene's Alexiad.
 - **The Tanakh Reader**: the whole Hebrew Bible, all 39 books, in Hebrew and Aramaic.
 - **The Greek New Testament Reader**: the whole New Testament, all 27 books, in Koine Greek.
 - **The Septuagint Reader**: the Greek Old Testament, all 59 books of Rahlfs's edition, in Koine Greek.
@@ -310,7 +310,7 @@ forms.
 ## Ancient Greek
 
 One reader at `/greek/`, with a collection page for each author (`/greek/homer/`, `/greek/pindar/`,
-`/greek/herodotus/`, `/greek/thucydides/`, `/greek/xenophon/`, `/greek/plutarch/`).
+`/greek/herodotus/`, `/greek/thucydides/`, `/greek/xenophon/`, `/greek/plutarch/`, `/greek/anna/`).
 The collections keep their own editions, annotation, translations and exception tables under
 `corpora/greek/<collection>/`, and share one dictionary lookup, one set of inflection tables, one
 lexicon and one search. The combined site forwards the old `/homer/` and `/pindar/` addresses to
@@ -426,6 +426,29 @@ of their own, so `lib/glaux.ts` lets a printed word take up to five tokens. `ann
 the whole word's analysis (`ANALYSES`), the repair of a slip GLAUx read as another word
 (`MISREAD`), the words to divide (`RUN_TOGETHER`), and the Latin words Plutarch transliterates,
 which no dictionary of Greek lists (`LATIN`).
+
+### Anna Komnene
+
+The prologue and Book 1 of the Alexiad (`Alex. Prol.`, `Alex. 1`), in Reifferscheid's Teubner text
+(1884) as First1KGreek transcribes it (`tlg2703.tlg001.1st1K-grc2`, CC BY-SA 4.0), beside Dawes's
+translation (1928) from English Wikisource, each page pinned to a revision. The free texts divide the
+Alexiad no further than the chapter, so a row is a chapter, cited `Alex. 1.3`; Dawes numbers the
+Preface's chapters in her text (`lib/dawes.ts`). `lib/first1k.ts` reads the TEI, leaving out the
+apparatus and joining words broken at a line's end.
+
+First1K's text is OCR, corrected but not proofread: it drops and repeats words, sets apparatus words
+inside words broken at a page's end and misreads accents. Every page of the two books was compared
+with the Toronto scan on the Internet Archive, and `annotation.ts` repairs each difference
+(`TEXT_FIXES`, about 300); `build.ts` also stops on a word that cannot be as printed.
+
+No annotation of the Alexiad exists, so `tools/tag.ts` makes one: UDPipe 2's Ancient Greek model
+(LINDAT's service, output CC BY-NC-SA 4.0) tags the build's own words, and where its lemma is no
+dictionary's headword the lemma of CLTK's table of Morpheus analyses takes its place. The output is
+kept in `corpora/greek/anna/data/` and pinned by SHA-256 (`CONLLU_SHA`); the build stops if the text
+no longer matches it. Rerun the tagger after changing the text: `bun corpora/greek/anna/tools/tag.ts`.
+
+`annotation.ts` repairs the analyses found wrong (`TAG_PATCHES`, `LEMMA_FIXES`) and lists the
+Byzantine words no dictionary has (`NO_ENTRY`); the rest is the tagger's, not checked word by word.
 
 ## The Tanakh Reader
 
