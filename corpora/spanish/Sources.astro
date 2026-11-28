@@ -1,0 +1,94 @@
+---
+// Sources and licences of the Spanish Reader (src/pages/sources.astro).
+import { PIDAL_SHA, SCAN, SOURCES, TAGS_SHA, WIKTIONARY_ES_SHA, WIKTIONARY_SHA } from "./sources";
+
+const pins = Object.entries(SOURCES).map(([file, [url, sha]]) => ({ file, url, sha }));
+const REPO = "corpora/spanish";
+---
+<h2>Old Spanish</h2>
+<dl>
+  <dt>Ramón Menéndez Pidal, <i>Poema de mio Cid</i> (1913)</dt>
+  <dd>
+    The text is Menéndez Pidal’s critical edition of the Cantar, as printed in his <i>Poema de mio Cid</i>
+    (Clásicos Castellanos 24, Madrid: La Lectura, 1913), public domain: the manuscript of Per Abbat as he corrects and
+    completes it, in his numbering of the verses and the laisses, with his heading for each laisse. Where a leaf of the
+    manuscript is lost he supplies verses and prose from the chronicles that retold the poem, the <i>Crónica de veinte
+    reyes</i> above all; the reader prints his additions, set in italics in the edition, as he does, and its word
+    panel marks them. His circumflex marks a contraction with <i>aver</i> (<i>lâ</i>, ‘la ha’) and his apostrophe an
+    elided sound (<i>no’ lo</i>, ‘nos lo’).
+  </dd>
+  <dt>Transcription</dt>
+  <dd>
+    The text was transcribed for this reader from the <a href={SCAN}>Internet Archive’s scan</a> of the University of
+    Toronto’s copy. Two transcriptions of every page, one by Apple’s Vision OCR and one by a vision language model,
+    were compared word by word with each other and with the Internet Archive’s own OCR; every disagreement that could
+    not be settled by rule was decided against the page image, and the verse numbers were checked against the 457
+    footnotes that cite a verse by number. The method and the scripts are described
+    in <code>{REPO}/data/TEXT.md</code>; the text is kept in <code>{REPO}/data/pidal.txt</code>
+    (SHA-256 <code>{PIDAL_SHA.slice(0, 12)}…</code>). It has not been proofread line by line against the edition.
+  </dd>
+  <dt>Lemmas and grammar</dt>
+  <dd>
+    A language model (OpenAI’s GPT-6.2 Astra) read the poem a few verses at a time and gave every word its Old Spanish lemma
+    in the poem’s spelling (<i>fablar</i>, <i>cavallo</i>), the modern Spanish lemma it corresponds to
+    (<i>hablar</i>, <i>caballo</i>), its part of speech and its inflection, in the Universal Dependencies scheme of the
+    Spanish treebanks. A word that joins two (<i>dél</i>, <i>nol</i>, <i>dixol</i>) has an analysis for each. The tags
+    are not checked by hand, and the word panel marks them so. They are kept
+    in <code>{REPO}/data/tags.tsv</code> (SHA-256 <code>{TAGS_SHA.slice(0, 12)}…</code>), described
+    in <code>{REPO}/data/ANNOTATION.md</code> with the instructions the model followed.
+  </dd>
+</dl>
+
+<h2>English</h2>
+<dl>
+  <dt>R. Selden Rose and Leonard Bacon, <i>The Lay of the Cid</i> (1919)</dt>
+  <dd>
+    A translation in rhymed long lines, laisse by laisse, public domain,
+    from <a href="https://www.gutenberg.org/ebooks/6088">Project Gutenberg’s ebook #6088</a>. The translators number
+    the laisses as Menéndez Pidal does, so each row holds a laisse of the Old Spanish and its English. The
+    transcription runs three laisses into the one before (27 into 26, 72 into 71, 115 into 114), so those rows hold
+    two of Menéndez Pidal’s, and misprints four numbers, which the build corrects. Their prose for the two lacunae and
+    its two notes are included; their introduction is not.
+  </dd>
+</dl>
+
+<h2>Dictionaries</h2>
+<dl>
+  <dt>Wiktionary, Old Spanish and Spanish entries</dt>
+  <dd>
+    The entries of <a href="https://en.wiktionary.org/">English Wiktionary</a> as <a href="https://kaikki.org/">kaikki.org</a>
+    extracts them, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (and GFDL):
+    the Old Spanish entry of a word’s lemma, and, folded below it, the Spanish entry of its modern lemma, which covers
+    most of the words Wiktionary’s few Old Spanish entries lack. The reader keeps extracts of the entries it needs
+    in <code>{REPO}/data/wiktionary.jsonl</code> (SHA-256 <code>{WIKTIONARY_SHA.slice(0, 12)}…</code>)
+    and <code>{REPO}/data/wiktionary-es.jsonl</code> (SHA-256 <code>{WIKTIONARY_ES_SHA.slice(0, 12)}…</code>); <code>bun
+    {REPO}/fetch.ts --kaikki</code> rewrites them from kaikki.org’s current files.
+  </dd>
+</dl>
+
+<h2>Pinned files</h2>
+<p>
+  The build downloads these files into <code>.cache/sources/spanish</code> and stops if a file’s SHA-256 is not the one
+  below.
+</p>
+<table class="pins">
+  <thead><tr><th>File</th><th>SHA-256</th></tr></thead>
+  <tbody>
+    {pins.map(({ file, url, sha }) => <tr><td><a href={url}><code>{file}</code></a></td><td><code>{sha}</code></td></tr>)}
+  </tbody>
+</table>
+
+<style>
+  .pins {
+    border-collapse: collapse;
+    font-size: 0.8rem;
+  }
+  .pins th, .pins td {
+    text-align: left;
+    padding: 0.2rem 0.8rem 0.2rem 0;
+    vertical-align: top;
+  }
+  .pins code {
+    overflow-wrap: anywhere;
+  }
+</style>
