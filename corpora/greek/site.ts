@@ -26,10 +26,10 @@ export const site: ReaderSite = {
   lede: "Greek poetry, history and biography with a facing English translation: the first books of Homer’s Iliad and " +
     "Odyssey, Pindar’s odes for victors at the Olympian, Pythian, Nemean and Isthmian games, the whole of Herodotus’s " +
     "Histories and Thucydides’ Peloponnesian War, Xenophon’s Hellenica and Anabasis, all of Plutarch’s Parallel " +
-    "Lives, and the prologue and first book of Anna Komnene’s Alexiad. Click any Greek word for its lemma, grammar and " +
-    "dictionary entries: Autenrieth’s Homeric Dictionary for Homer’s words, the Middle Liddell and the LSJ. Homer’s " +
-    "grammar is a hand-made treebank’s; the Alexiad’s is a tagger’s, checked by hand only where doubtful; the others’ " +
-    "is the GLAUx corpus’s, partly checked by hand.",
+    "Lives, and the prologue and first four books of Anna Komnene’s Alexiad. Click any Greek word for its lemma, " +
+    "grammar and dictionary entries: Autenrieth’s Homeric Dictionary for Homer’s words, the Middle Liddell and the " +
+    "LSJ. Homer’s grammar is a hand-made treebank’s; the Alexiad’s is a tagger’s, checked by hand only where " +
+    "doubtful; the others’ is the GLAUx corpus’s, partly checked by hand.",
   credits: `${COLLECTIONS.map((c) => c.credits).join(" ")} Perseus’s encodings are ${CC_BY_SA}. Dictionaries: ` +
     "Autenrieth’s <i>Homeric Dictionary</i> (1891), as Perseus publishes it; the Middle Liddell (1889) and Liddell, " +
     `Scott and Jones’s <i>Greek-English Lexicon</i> (1940), Perseus’s editions, ${CC_BY_SA}.`,

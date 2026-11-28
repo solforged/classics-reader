@@ -18,6 +18,9 @@ const CLTK_COMMIT = "ecd31964c7db7914b4b24f5fe91af8d945ea3457";
 export const BOOKS = [
   { book: "praef", page: "The Alexiad/Preface", oldid: 13918436, sha: "52479b74b9e15ec969f485c425ddff2250a978416e0e080f4ab6466913b344da" },
   { book: "1", page: "The Alexiad/Book I", oldid: 15481465, sha: "22898475b68bd91ce94fb541859bd3221528fac69c97bcfa81e1a29a74abc637" },
+  { book: "2", page: "The Alexiad/Book II", oldid: 13918439, sha: "a2a446551a2d85f0360301161fadd0754f348dcf4f9fd3067f76170e5e6f6cd6" },
+  { book: "3", page: "The Alexiad/Book III", oldid: 13918440, sha: "3e73bddcd3cda5aec23cee93b0e763327a935d2a9df54c3b295a411815f1b2a9" },
+  { book: "4", page: "The Alexiad/Book IV", oldid: 13918441, sha: "e0dee9144b655bebe3831b62c8f028941057ed6a087507b17dccdbc8187ee896" },
 ] as const;
 export type BookId = (typeof BOOKS)[number]["book"];
 
@@ -49,4 +52,7 @@ export const MORPHEUS_TABLE = {
 export const CONLLU_SHA: Readonly<Record<string, string>> = {
   "alexiad-prologue": "542b6b34a890470b8794e76a5849f9a25fd97c7f8e08b2a0186ea33b6b299259",
   "alexiad-1": "71fa381044e5267c828436f3459dfd0d612fe41b9dd8fb35a7ea6e6c415e196a",
+  "alexiad-2": "abc9235fa87e791a0506169f29b10b5f276d726ddccadf455d4576a9d0de053e",
+  "alexiad-3": "160ef0dce0cc28d13946c24be3a0386766e281e895b0a0da5bd439e416009666",
+  "alexiad-4": "af7fb82d9939a0d1e63c3f8baada257c51173cf5f9f6e7a411849ea7c340b382",
 };

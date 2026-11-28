@@ -1,5 +1,5 @@
-// Anna Komnene: the Alexiad, her history of her father Alexios I's reign, so far its prologue and first book, in Greek
-// (Reifferscheid's Teubner text as First1KGreek gives it, tagged by UDPipe) and Dawes's English, one chapter per row. A
+// Anna Komnene: the Alexiad, her history of her father Alexios I's reign, so far its prologue and first four books, in
+// Greek (Reifferscheid's Teubner text as First1KGreek gives it, tagged by UDPipe) and Dawes's English, one chapter per row. A
 // collection of the Ancient Greek reader (corpora/greek/site.ts).
 import type { Collection, WorkInfo } from "../../../src/sites/types";
 
@@ -41,6 +41,38 @@ export const anna: Collection = {
         "Turk Tutach, and defeats and captures the rebels Nikephoros Bryennios and Basilakios. In Italy Robert Guiscard " +
         "rises from brigand to duke, takes up the cause of the deposed Michael VII through an impostor, and prepares to " +
         "cross to Illyria; Pope Gregory VII quarrels with Henry IV.",
+      levels: [{ name: "Book" }, { name: "Chapter", list: true, opening: true }],
+    }),
+    work({
+      slug: "alexiad-2",
+      abbr: "Alex. 2",
+      title: "Alexiad 2",
+      english: "The Komnenoi take the throne",
+      summary: "Threatened by Nikephoros III’s ministers Borilos and Germanos, Alexios and his brother Isaac flee " +
+        "Constantinople and join the army. The Doukai and George Palaiologos come over to them, Alexios is acclaimed " +
+        "emperor and Melissenos bought off; the rebels enter the city by the Charisian gate, the troops sack it, and " +
+        "Botaneiates abdicates to become a monk (1081).",
+      levels: [{ name: "Book" }, { name: "Chapter", list: true, opening: true }],
+    }),
+    work({
+      slug: "alexiad-3",
+      abbr: "Alex. 3",
+      title: "Alexiad 3",
+      english: "The new emperor",
+      summary: "Alexios’s first months: the empress Maria and Eirene Doukaina’s coronation, the penance for the sack " +
+        "of the city, new titles for Isaac and Melissenos, and the government left to his mother Anna Dalassene by " +
+        "chrysobull. Anna describes her parents; Alexios faces the Turks in Asia and Robert’s armament, and Robert’s " +
+        "fleet is wrecked crossing to Illyria.",
+      levels: [{ name: "Book" }, { name: "Chapter", list: true, opening: true }],
+    }),
+    work({
+      slug: "alexiad-4",
+      abbr: "Alex. 4",
+      title: "Alexiad 4",
+      english: "Dyrrachium",
+      summary: "Robert besieges Dyrrachium, held by George Palaiologos; the Venetian fleet defeats his ships. Alexios " +
+        "marches to relieve the city and gives battle in October 1081: the Varangians break, the Normans rout the " +
+        "army, and Alexios escapes alone through the enemy.",
       levels: [{ name: "Book" }, { name: "Chapter", list: true, opening: true }],
     }),
   ],
