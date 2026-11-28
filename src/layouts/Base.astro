@@ -1,6 +1,7 @@
 ---
 import { lang } from "../lang";
 import { site } from "../sites";
+import { HAS_GRAMMAR, HAS_NAMES } from "../lib/site";
 import "../styles/global.css";
 import { library, LIBRARY_NAME } from "../lib/library";
 
@@ -115,7 +116,10 @@ const trail: Crumb[] = library
       <nav>
         <a class="wide-only" href={`${base}#works`}>All works</a>
         <a href={`${base}lexicon/`}>Lexicon</a>
+        {HAS_NAMES && <a class="wide-only" href={`${base}names/`}>Names</a>}
+        {HAS_GRAMMAR && <a class="wide-only" href={`${base}grammar/`}>Grammar</a>}
         <a href={`${base}search/`}>Search</a>
+        <a class="wide-only" href={`${base}you/`}>Reading</a>
         <a class="wide-only" href={`${base}sources/`}>Sources</a>
         {
           scripts.length > 0 && (

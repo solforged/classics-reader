@@ -21,7 +21,7 @@ const groups = GROUPS.map((name) => ({ name, works: works.filter((w) => w.group 
       </h2>
       <div class="grid">
         {group.works.map((w) => (
-          <a class="card work" href={`${base}${w.slug}/`}>
+          <a class="card work" href={`${base}${w.slug}/`} data-work-slug={w.slug}>
             <h3>{w.title}</h3>
             <span class="on">{w.english}</span>
             <p>{w.summary}</p>
@@ -31,6 +31,22 @@ const groups = GROUPS.map((name) => ({ name, works: works.filter((w) => w.group 
     </section>
   ))
 }
+
+<script>
+  import { loadProgress, progressState } from "../lib/you-store";
+
+  const reader: string = import.meta.env.PUBLIC_READER ?? "";
+  const progress = loadProgress(reader);
+  for (const card of document.querySelectorAll<HTMLAnchorElement>(".card.work[data-work-slug]")) {
+    const slug = card.dataset.workSlug!;
+    const state = progressState(progress[slug]);
+    if (!state || card.querySelector(".work-status")) continue;
+    const badge = document.createElement("span");
+    badge.className = `work-status ${state.status}`;
+    badge.textContent = state.status === "read" ? "Read" : `In progress · ${state.pct}%`;
+    card.querySelector("h3")?.after(badge);
+  }
+</script>
 
 <style>
   .group h2 {
@@ -48,5 +64,22 @@ const groups = GROUPS.map((name) => ({ name, works: works.filter((w) => w.group 
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
     gap: 0.7rem;
+  }
+  .card.work :global(.work-status) {
+    display: inline-block;
+    margin: 0.15rem 0 0.2rem;
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.05rem 0.35rem;
+    color: var(--muted);
+  }
+  .card.work :global(.work-status.read) {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
   }
 </style>

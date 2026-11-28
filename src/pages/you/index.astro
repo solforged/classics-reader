@@ -1,0 +1,264 @@
+---
+import Base from "../../layouts/Base.astro";
+import { lang } from "../../lang";
+import { base, site, WORKS } from "../../lib/site";
+
+const worksMeta = WORKS.map((w) => ({ slug: w.slug, title: w.title, abbr: w.abbr, levels: w.levels }));
+---
+
+<Base
+  title={`Your reading · ${site.name}`}
+  description={`Bookmarks, works in progress, and your saved word list in ${site.name} (stored locally in this browser).`}
+  crumbs={[{ label: "Your reading" }]}
+>
+  <main class="page you-page" data-lang-code={lang.code} data-reader-id={site.id}>
+    <p class="eyebrow">Your reading</p>
+    <h1>{site.shortName} · Your reading</h1>
+    <p class="prose-note">
+      Stored only in this browser. Clearing site data removes your bookmarks, reading progress, and word list.
+    </p>
+
+    <section class="you-section" aria-labelledby="you-bm-heading">
+      <h2 id="you-bm-heading">Bookmarks</h2>
+      <div id="you-bookmarks"></div>
+    </section>
+
+    <section class="you-section" aria-labelledby="you-prog-heading">
+      <h2 id="you-prog-heading">Works in progress</h2>
+      <div id="you-progress"></div>
+    </section>
+
+    <section class="you-section" aria-labelledby="you-words-heading">
+      <div class="section-head">
+        <h2 id="you-words-heading">Word list</h2>
+        <button class="btn" type="button" id="you-csv" hidden>Download CSV</button>
+      </div>
+      <div id="you-words"></div>
+    </section>
+  </main>
+  <script type="application/json" id="you-works" set:html={JSON.stringify(worksMeta).replace(/</g, "\\u003c")} />
+</Base>
+
+<script>
+  import { formatCite, type CiteWork } from "../../lib/cite";
+  import {
+    loadBookmarks,
+    loadProgress,
+    loadSavedWords,
+    progressState,
+    toggleBookmark,
+    toggleSavedWord,
+    wordsToCsv,
+  } from "../../lib/you-store";
+  import { applyScript } from "../../scripts/script";
+
+  interface WorkMeta extends CiteWork {
+    title: string;
+  }
+
+  const main = document.querySelector<HTMLElement>(".you-page")!;
+  const BASE = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+  const READER = main.dataset.readerId!;
+  const LANG_CODE = main.dataset.langCode!;
+  const works = JSON.parse(document.getElementById("you-works")!.textContent!) as WorkMeta[];
+  const workBySlug = new Map(works.map((w) => [w.slug, w]));
+
+  const bmEl = document.getElementById("you-bookmarks")!;
+  const progEl = document.getElementById("you-progress")!;
+  const wordsEl = document.getElementById("you-words")!;
+  const csvBtn = document.getElementById("you-csv") as HTMLButtonElement;
+
+  const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const fmtDate = (ts: number) => (ts ? new Date(ts).toLocaleDateString("en", { month: "short", day: "numeric", year: "numeric" }) : "");
+
+  function renderBookmarks() {
+    const items = loadBookmarks(READER);
+    if (!items.length) {
+      bmEl.innerHTML = `<p class="empty-note">No bookmarks yet. Use ☆ beside any passage or in the reader toolbar.</p>`;
+      return;
+    }
+    bmEl.innerHTML = `<ul class="you-list">${items.map((b) => {
+      const work = workBySlug.get(b.slug);
+      const cite = work ? formatCite(work, b.row) : `${b.slug} ${b.row}`;
+      const href = `${BASE}${encodeURIComponent(b.slug)}/#${encodeURIComponent(b.row)}`;
+      return `<li>
+        <a class="item-link" href="${href}">${esc(cite)}</a>
+        ${work ? `<span class="item-sub">${esc(work.title)}</span>` : ""}
+        <span class="item-date">${esc(fmtDate(b.at))}</span>
+        <button type="button" class="remove-btn" data-rm-bm-slug="${esc(b.slug)}" data-rm-bm-row="${esc(b.row)}" aria-label="Remove bookmark">×</button>
+      </li>`;
+    }).join("")}</ul>`;
+  }
+
+  function renderProgress() {
+    const progress = loadProgress(READER);
+    const entries = Object.entries(progress)
+      .filter(([slug]) => workBySlug.has(slug))
+      .sort((a, b) => (b[1].at ?? 0) - (a[1].at ?? 0));
+    if (!entries.length) {
+      progEl.innerHTML = `<p class="empty-note">No reading progress recorded yet. Open a work to start tracking.</p>`;
+      return;
+    }
+    progEl.innerHTML = `<ul class="you-list">${entries.map(([slug, entry]) => {
+      const work = workBySlug.get(slug)!;
+      const state = progressState(entry)!;
+      const href = `${BASE}${encodeURIComponent(slug)}/${entry.row ? `#${encodeURIComponent(entry.row)}` : ""}`;
+      const badge = state.status === "read"
+        ? `<span class="status-badge read">Read</span>`
+        : `<span class="status-badge in-progress">In progress · ${state.pct}%</span>`;
+      const where = entry.row ? ` · ${formatCite(work, entry.row)}` : "";
+      return `<li>
+        <a class="item-link" href="${href}">${esc(work.title)}</a>
+        ${badge}
+        <span class="item-sub">${esc(where)}</span>
+        <span class="item-date">${esc(fmtDate(entry.at))}</span>
+      </li>`;
+    }).join("")}</ul>`;
+  }
+
+  function renderWords() {
+    const words = loadSavedWords(READER);
+    csvBtn.hidden = words.length === 0;
+    if (!words.length) {
+      wordsEl.innerHTML = `<p class="empty-note">No saved words yet. Click any word while reading and choose “Add to word list”.</p>`;
+      return;
+    }
+    wordsEl.innerHTML = `<ul class="you-list">${words.map((w) => {
+      const head = w.slug
+        ? `<a class="item-link" href="${BASE}lexicon/${encodeURIComponent(w.slug)}/" lang="${esc(LANG_CODE)}">${esc(w.lemma)}</a>`
+        : `<span class="item-link" lang="${esc(LANG_CODE)}">${esc(w.lemma)}</span>`;
+      return `<li>
+        ${head}
+        ${w.pos ? `<span class="item-sub"><i>${esc(w.pos)}</i></span>` : ""}
+        <span class="item-date">${esc(fmtDate(w.at))}</span>
+        <button type="button" class="remove-btn" data-rm-word="${esc(w.lemma)}" data-rm-slug="${esc(w.slug)}" aria-label="Remove word">×</button>
+      </li>`;
+    }).join("")}</ul>`;
+    applyScript(wordsEl);
+  }
+
+  bmEl.addEventListener("click", (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-rm-bm-slug]");
+    if (!btn) return;
+    toggleBookmark(READER, btn.dataset.rmBmSlug!, btn.dataset.rmBmRow!);
+    renderBookmarks();
+  });
+
+  wordsEl.addEventListener("click", (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-rm-word]");
+    if (!btn) return;
+    toggleSavedWord(READER, btn.dataset.rmWord!, btn.dataset.rmSlug ?? "");
+    renderWords();
+  });
+
+  csvBtn.addEventListener("click", () => {
+    const words = loadSavedWords(READER);
+    if (!words.length) return;
+    const blob = new Blob([wordsToCsv(words)], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${READER}-words.csv`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  renderBookmarks();
+  renderProgress();
+  renderWords();
+</script>
+
+<style is:global>
+  .you-page h1 {
+    font-weight: 500;
+    margin: 0.3rem 0 0.4rem;
+  }
+  .you-page .you-section {
+    margin-top: 2rem;
+  }
+  .you-page .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.3rem;
+    margin-bottom: 0.6rem;
+  }
+  .you-page .section-head h2 {
+    margin: 0;
+    border: 0;
+    padding: 0;
+  }
+  .you-page h2 {
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.3rem;
+    margin: 0 0 0.6rem;
+  }
+  .you-page .empty-note {
+    color: var(--muted);
+    font-style: italic;
+    font-size: 0.95rem;
+  }
+  .you-page .you-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .you-page .you-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.65rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+  }
+  .you-page .item-link {
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .you-page .item-sub {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .you-page .item-date {
+    margin-left: auto;
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    color: var(--faint);
+    font-variant-numeric: tabular-nums;
+  }
+  .you-page .remove-btn {
+    border: 0;
+    background: none;
+    color: var(--faint);
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0 0.25rem;
+  }
+  .you-page .remove-btn:hover {
+    color: var(--accent);
+  }
+  .you-page .status-badge {
+    font-family: var(--sans);
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.05rem 0.38rem;
+  }
+  .you-page .status-badge.read {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .you-page .status-badge.in-progress {
+    color: var(--muted);
+  }
+</style>

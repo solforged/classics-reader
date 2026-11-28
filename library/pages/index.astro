@@ -44,6 +44,10 @@ const examples = ["Vsp 45", "Aen. 1.157", "Gen 3:1"];
         <span class="eyebrow-muted" id="resume-where"></span>
         <span class="chev">›</span>
       </a>
+      <div class="card you-links" id="library-you" hidden>
+        <span class="card-title">Your reading</span>
+        <span class="you-reader-links" id="library-you-links"></span>
+      </div>
     </div>
 
     <section class="shelves">
@@ -52,11 +56,16 @@ const examples = ["Vsp 45", "Aen. 1.157", "Gen 3:1"];
           <section class="shelf">
             <p class="eyebrow section-label">{language}</p>
             {index.readers.filter((r) => r.language === language).map((r) => (
-              <a class="card reader" href={`${base}${r.id}/`}>
-                <h3>{r.name}</h3>
-                <p class="on">{r.eyebrow}</p>
-                <p>{extent(r.id)}</p>
-              </a>
+              <div class="card reader">
+                <a class="reader-main" href={`${base}${r.id}/`}>
+                  <h3>{r.name}</h3>
+                  <p class="on">{r.eyebrow}</p>
+                  <p>{extent(r.id)}</p>
+                </a>
+                <p class="reader-foot">
+                  <a href={`${base}${r.id}/you/`}>Your reading</a>
+                </p>
+              </div>
             ))}
           </section>
         ))
@@ -75,6 +84,7 @@ const examples = ["Vsp 45", "Aen. 1.157", "Gen 3:1"];
 
 <script>
   import { formatCite, resolveCite, type CitationIndex } from "../../src/lib/cite";
+  import { loadBookmarks, loadProgress, loadSavedWords } from "../../src/lib/you-store";
 
   const BASE = import.meta.env.BASE_URL;
   const index = JSON.parse(document.getElementById("citations")!.textContent!) as CitationIndex;
@@ -114,6 +124,29 @@ const examples = ["Vsp 45", "Aen. 1.157", "Gen 3:1"];
     card.href = `${BASE}${reader.id}/${work.slug}/${row ? `#${row}` : ""}`;
     card.querySelector("#resume-where")!.textContent = `${reader.shortName} · ${where}`;
     card.hidden = false;
+  }
+
+  // Surface a shortcut to each reader's "Your reading" page whenever bookmarks, progress, or saved words exist.
+  const activeYou = index.readers
+    .map((r) => ({
+      reader: r,
+      bookmarks: loadBookmarks(r.id).length,
+      words: loadSavedWords(r.id).length,
+      works: Object.keys(loadProgress(r.id)).length,
+    }))
+    .filter((x) => x.bookmarks + x.words + x.works > 0);
+  const youCard = document.getElementById("library-you");
+  const youLinks = document.getElementById("library-you-links");
+  if (youCard && youLinks && activeYou.length) {
+    youLinks.innerHTML = activeYou.map(({ reader, bookmarks, words, works }) => {
+      const parts = [
+        works ? `${works} work${works === 1 ? "" : "s"}` : "",
+        bookmarks ? `${bookmarks} bookmark${bookmarks === 1 ? "" : "s"}` : "",
+        words ? `${words} word${words === 1 ? "" : "s"}` : "",
+      ].filter(Boolean).join(", ");
+      return `<a href="${BASE}${encodeURIComponent(reader.id)}/you/">${reader.shortName} <span>(${parts})</span></a>`;
+    }).join(" · ");
+    youCard.hidden = false;
   }
 </script>
 
@@ -180,8 +213,46 @@ const examples = ["Vsp 45", "Aen. 1.157", "Gen 3:1"];
     padding-top: 1rem;
     color: var(--muted);
   }
+  .reader-main {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
   .reader h3 {
     color: var(--accent);
+  }
+  .reader:hover {
+    border-color: var(--accent);
+  }
+  .reader-foot {
+    margin: 0.55rem 0 0 !important;
+    padding-top: 0.4rem;
+    border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+    font-family: var(--sans);
+    font-size: 0.74rem !important;
+  }
+  .reader-foot a {
+    text-decoration: none;
+    color: var(--muted);
+  }
+  .reader-foot a:hover {
+    color: var(--accent);
+  }
+  .you-links {
+    flex-wrap: wrap;
+  }
+  .you-reader-links {
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .you-reader-links :global(a) {
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .you-reader-links :global(span) {
+    font-weight: 400;
+    color: var(--muted);
   }
   .site-foot {
     margin-top: 4rem;
