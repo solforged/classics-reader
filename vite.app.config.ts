@@ -1,11 +1,54 @@
 // Vite configuration for the offline-first Classics Reader web shell (app/).
 // Serves dist/packs/ at /packs/ during `vite dev` and `vite preview` so local packs built with `bun run pack`
 // can be installed directly into browser OPFS without duplicating binary files.
-import { createReadStream, existsSync, statSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { createReadStream, existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { extname, join, resolve } from "node:path";
 import { defineConfig, type Plugin } from "vite";
 
 const PACKS_DIR = resolve(import.meta.dirname, "dist", "packs");
+const APP_OUT_DIR = resolve(import.meta.dirname, "dist", "app");
+
+function walkRelativeFiles(root: string, rel = ""): string[] {
+  const out: string[] = [];
+  for (const entry of readdirSync(join(root, rel), { withFileTypes: true })) {
+    const next = rel ? `${rel}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) out.push(...walkRelativeFiles(root, next));
+    else out.push(next);
+  }
+  return out;
+}
+
+/** Stamps a build-unique CACHE_NAME and precache asset list into dist/app/sw.js so offline relaunch
+ *  always has sqlite3.wasm and every lazy language pack chunk cached, and old caches evict cleanly. */
+function stampServiceWorker(): Plugin {
+  return {
+    name: "stamp-service-worker",
+    closeBundle() {
+      const swPath = join(APP_OUT_DIR, "sw.js");
+      if (!existsSync(swPath)) return;
+      const files = walkRelativeFiles(APP_OUT_DIR)
+        .filter((f) =>
+          f !== "sw.js"
+          && !f.endsWith(".map")
+          && !f.endsWith(".woff")
+          && !f.endsWith(".webp")
+          && !/cyrillic|vietnamese/i.test(f))
+        .sort();
+      const precache = ["./", ...files.map((f) => `./${f}`)];
+      const hash = createHash("sha256");
+      for (const f of files) {
+        hash.update(f);
+        hash.update(readFileSync(join(APP_OUT_DIR, f)));
+      }
+      const version = hash.digest("hex").slice(0, 10);
+      const src = readFileSync(swPath, "utf8")
+        .replace('const CACHE_NAME = "classics-reader-shell-dev";', `const CACHE_NAME = "classics-reader-shell-${version}";`)
+        .replace("const PRECACHE_URLS = [];", `const PRECACHE_URLS = ${JSON.stringify(precache)};`);
+      writeFileSync(swPath, src);
+    },
+  };
+}
 
 function serveLocalPacks(): Plugin {
   const middleware = (req: { url?: string }, res: { statusCode: number; setHeader: (k: string, v: string | number) => void; end: (s?: string) => void }, next: () => void) => {
@@ -45,7 +88,7 @@ export default defineConfig({
   root: resolve(import.meta.dirname, "app"),
   publicDir: resolve(import.meta.dirname, "app", "public"),
   base: process.env.APP_BASE ?? "./",
-  plugins: [serveLocalPacks()],
+  plugins: [serveLocalPacks(), stampServiceWorker()],
   optimizeDeps: {
     exclude: ["@sqlite.org/sqlite-wasm"],
   },
