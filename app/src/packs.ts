@@ -18,6 +18,7 @@ const PACK_LOADERS: Readonly<Record<string, PackLoader>> = {
   gmh: () => import("../../packs/gmh/index"),
   rus: () => import("../../packs/rus/index"),
   fas: () => import("../../packs/fas/index"),
+  deu: () => import("../../packs/deu/index"),
 };
 
 /** Maps BCP-47 language codes stored in corpus/user DBs back to pack ids. */
@@ -36,6 +37,7 @@ const CODE_TO_PACK: Readonly<Record<string, string>> = {
   gmh: "gmh",
   ru: "rus",
   fa: "fas",
+  de: "deu",
 };
 
 const loaded = new Map<string, Promise<LanguagePack>>();
