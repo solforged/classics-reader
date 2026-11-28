@@ -107,7 +107,7 @@ const form = (line: string) => line.match(/⟦(.*?)⟧/)?.[1] ?? "";
             <li class={probable ? "probable" : undefined} data-w={canFilterWorks ? slug : undefined}>
               <a class="ref" href={`${base}${slug}/?w=${encodeURIComponent(form(line))}#${row}`}>
                 {formatCite(workBySlug.get(slug)!, row)}
-              </a>
+              </a>{" "}
               <span lang={lang.code} set:html={mark(line)} />
               {probable ? <span class="tag" title="Not annotated by the edition; all possible analyses agree on this lexicon entry">probable</span> : null}
             </li>
