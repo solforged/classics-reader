@@ -390,7 +390,8 @@ export const GRAMMAR_TERMS: readonly GrammarTerm[] = [
     id: "imperfective",
     term: "imperfective",
     category: "Tense & aspect",
-    definition: "Grammatical aspect viewing an action from inside as ongoing, habitual, or uncompleted.",
+    aliases: ["continuous"],
+    definition: "Grammatical aspect viewing an action from inside as ongoing, habitual, or uncompleted (in Persian, the continuous forms with می or همی).",
   },
   {
     id: "perfective",
@@ -818,7 +819,7 @@ export const GRAMMAR_TERMS: readonly GrammarTerm[] = [
     id: "quantifying",
     term: "quantifying / universal",
     category: "Determiners, pronouns & particles",
-    aliases: ["quantifying", "universal", "quantifier"],
+    aliases: ["quantifying", "universal", "quantifier", "total"],
     definition: "Expressing totality or quantity (“all”, “every”, “whole”, “each”).",
   },
   {
