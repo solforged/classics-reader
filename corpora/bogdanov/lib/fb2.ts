@@ -1,5 +1,5 @@
-// Extracts essays, numbered paragraphs, and author footnotes from the pinned FictionBook (FB2) ZIP of
-// Alexander Bogdanov's Empiriomonism (Books I–III, Respublika 2003 critical edition).
+// Extracts essays and chapters, numbered paragraphs, and footnote references from the pinned FictionBook (FB2) ZIPs of
+// Alexander Bogdanov's Empiriomonism (Books I–III, Respublika 2003 critical edition) and Tektology (Ekonomika 1989).
 import { inflateRawSync } from "node:zlib";
 import { DOMParser, type Element, type Node } from "@xmldom/xmldom";
 
@@ -96,6 +96,11 @@ function localName(el: Element): string {
   return el.localName ?? el.nodeName.replace(/^.*:/u, "");
 }
 
+/**
+ * A paragraph's text without its note links, and the ids those links point to. Every internal link is a note reference:
+ * FB2 footnotes (`type="note"`) and the Ekonomika 1989 edition's commentary links (`#c_4`, printed as a superscript
+ * "{4}"). The build decides which notes to keep.
+ */
 function collectParagraph(el: Element): { text: string; noteIds: string[] } {
   const parts: string[] = [];
   const noteIds: string[] = [];
@@ -105,10 +110,11 @@ function collectParagraph(el: Element): { text: string; noteIds: string[] } {
         parts.push(ch.nodeValue ?? "");
       } else if (ch.nodeType === 1) {
         const child = ch as Element;
-        if (localName(child) === "a" && child.getAttribute("type") === "note") {
-          const href = child.getAttribute("l:href") ?? child.getAttribute("xlink:href") ?? child.getAttribute("href") ?? "";
-          const id = href.replace(/^#/u, "");
-          if (id) noteIds.push(id);
+        const href = localName(child) === "a"
+          ? child.getAttribute("l:href") ?? child.getAttribute("xlink:href") ?? child.getAttribute("href") ?? ""
+          : "";
+        if (href.startsWith("#")) {
+          noteIds.push(href.slice(1));
         } else {
           walk(child);
         }
@@ -120,7 +126,8 @@ function collectParagraph(el: Element): { text: string; noteIds: string[] } {
 }
 
 function plainText(el: Element): string {
-  return cleanParagraphText(el.textContent ?? "");
+  // Note texts carry the 1989 edition's commentary markers ("{23}") inline.
+  return cleanParagraphText((el.textContent ?? "").replace(/\{\d+\}/gu, ""));
 }
 
 /** Decodes the FB2 XML from the pinned ZIP bytes (handles windows-1251 or UTF-8 declaration). */
@@ -131,14 +138,18 @@ export function decodeFb2Zip(zip: Uint8Array): string {
   return new TextDecoder(enc).decode(raw);
 }
 
-/** Extracts a named essay (e.g. "Идеал познания") and the document's footnote map from FB2 XML. */
-export function parseFb2Essay(xml: string, essayTitle: string): Fb2Essay {
+interface Fb2Document {
+  main: Element;
+  notes: Map<string, string>;
+}
+
+function readDocument(xml: string): Fb2Document {
   const doc = new DOMParser().parseFromString(xml, "text/xml");
   const root = doc.documentElement;
   if (!root) throw new Error("FB2 has no root element");
   const bodies = childElements(root).filter((el) => localName(el) === "body");
-  const mainBody = bodies.find((b) => !b.getAttribute("name"));
-  if (!mainBody) throw new Error("FB2 has no main <body>");
+  const main = bodies.find((b) => !b.getAttribute("name"));
+  if (!main) throw new Error("FB2 has no main <body>");
 
   const notes = new Map<string, string>();
   for (const body of bodies) {
@@ -155,20 +166,27 @@ export function parseFb2Essay(xml: string, essayTitle: string): Fb2Essay {
       notes.set(id, text);
     }
   }
+  return { main, notes };
+}
 
-  // Recursively find the <section> whose <title> matches `essayTitle`.
-  const findSection = (el: Element): Element | undefined => {
-    for (const child of childElements(el)) {
-      if (localName(child) !== "section") continue;
-      const titleEl = childElements(child).find((c) => localName(c) === "title");
-      if (titleEl && plainText(titleEl) === essayTitle) return child;
-      const nested = findSection(child);
-      if (nested) return nested;
-    }
-    return undefined;
-  };
+const titleOf = (section: Element): Element | undefined => childElements(section).find((c) => localName(c) === "title");
 
-  const essayEl = findSection(mainBody);
+/** The first <section>, in document order, whose title satisfies `match`. */
+function findSection(el: Element, match: (title: string) => boolean): Element | undefined {
+  for (const child of childElements(el)) {
+    if (localName(child) !== "section") continue;
+    const titleEl = titleOf(child);
+    if (titleEl && match(plainText(titleEl))) return child;
+    const nested = findSection(child, match);
+    if (nested) return nested;
+  }
+  return undefined;
+}
+
+/** Extracts a named essay (e.g. "Идеал познания") and the document's footnote map from FB2 XML. */
+export function parseFb2Essay(xml: string, essayTitle: string): Fb2Essay {
+  const { main, notes } = readDocument(xml);
+  const essayEl = findSection(main, (title) => title === essayTitle);
   if (!essayEl) throw new Error(`FB2 has no essay titled "${essayTitle}"`);
 
   let subtitle: string | undefined;
@@ -200,4 +218,77 @@ export function parseFb2Essay(xml: string, essayTitle: string): Fb2Essay {
   }
   if (current.paragraphs.length) sections.push(current);
   return { title: essayTitle, subtitle, sections, notes };
+}
+
+/** A heading or a numbered paragraph of a chapter, in reading order. */
+export type Fb2Block =
+  | { kind: "head"; text: string }
+  | { kind: "par"; n: number; text: string; noteIds: string[] };
+
+export interface Fb2Chapter {
+  /** The chapter title's lines ("Глава 1. Введение", "Историческая необходимость …"). */
+  title: string[];
+  /**
+   * The chapter cut at its innermost sections (a Tektology §), each a list of blocks. A section's title, and the
+   * titles of the sections it opens, are its first heads; subtitles inside it are heads too. Paragraphs are numbered
+   * through the whole chapter.
+   */
+  parts: Fb2Block[][];
+  notes: ReadonlyMap<string, string>;
+}
+
+/**
+ * Extracts the chapter whose title starts with `prefix` ("Глава 1."). Elements the reader cannot show yet (poems,
+ * tables, images, epigraphs) throw, so a chapter that has them is handled deliberately.
+ */
+export function parseFb2Chapter(xml: string, prefix: string): Fb2Chapter {
+  const { main, notes } = readDocument(xml);
+  const chapter = findSection(main, (title) => title.startsWith(prefix));
+  if (!chapter) throw new Error(`FB2 has no chapter titled "${prefix}…"`);
+  const titleEl = titleOf(chapter)!;
+  const title = childElements(titleEl).filter((el) => localName(el) === "p").map(plainText).filter(Boolean);
+
+  const parts: Fb2Block[][] = [];
+  let pending: Fb2Block[] = [];
+  let n = 0;
+  // A <title> holds one or more <p>; a <subtitle> is one line.
+  const heading = (el: Element): Fb2Block => {
+    const lines = localName(el) === "title" ? childElements(el).filter((p) => localName(p) === "p") : [el];
+    const read = lines.map(collectParagraph);
+    const text = read.map((r) => r.text).filter(Boolean).join(" ");
+    if (read.some((r) => r.noteIds.length)) throw new Error(`${prefix} heading "${text}" has note links`);
+    return { kind: "head", text };
+  };
+  const walk = (section: Element, top: boolean) => {
+    const children = childElements(section);
+    const own = children.filter((el) => localName(el) !== "section" && localName(el) !== "title");
+    const nested = children.filter((el) => localName(el) === "section");
+    if (own.length && nested.length) throw new Error(`${prefix}: a section mixes text and subsections`);
+    if (!top) {
+      const t = titleOf(section);
+      if (t) pending.push(heading(t));
+    }
+    for (const sub of nested) walk(sub, false);
+    if (!own.length) return;
+    const blocks = pending;
+    pending = [];
+    for (const el of own) {
+      const tag = localName(el);
+      if (tag === "empty-line") continue;
+      if (tag === "subtitle") {
+        const head = heading(el);
+        if (head.text.startsWith("§")) throw new Error(`${prefix}: § subtitle "${head.text}" needs a part of its own`);
+        blocks.push(head);
+      } else if (tag === "p") {
+        const { text, noteIds } = collectParagraph(el);
+        if (text) blocks.push({ kind: "par", n: ++n, text, noteIds });
+      } else {
+        throw new Error(`${prefix}: unsupported <${tag}> in the text`);
+      }
+    }
+    parts.push(blocks);
+  };
+  walk(chapter, true);
+  if (pending.length) throw new Error(`${prefix}: headings without text: ${pending.map((b) => b.kind === "head" && b.text).join(", ")}`);
+  return { title, parts, notes };
 }

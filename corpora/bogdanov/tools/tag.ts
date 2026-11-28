@@ -1,11 +1,13 @@
-// Tags a section of Empiriomonism with UDPipe 2 (russian-syntagrus-ud-2.17-251125) and writes pinned CoNLL-U
-// into corpora/bogdanov/data/conllu/<unit>.conllu.
-// Usage: bun corpora/bogdanov/tools/tag.ts 1-1-intro 1-1-s1
+// Tags a section of Empiriomonism or a part of a Tektology chapter with UDPipe 2 (russian-syntagrus-ud-2.17-251125) and
+// writes CoNLL-U into corpora/bogdanov/data/conllu/<unit>.conllu or data/tektology/conllu/<unit>.conllu; pin the
+// printed SHA-256 in sources.ts.
+// Usage: bun corpora/bogdanov/tools/tag.ts 1-1-intro 1-1-s1 t1-1
 import { mkdir } from "node:fs/promises";
-import { join } from "node:path";
+import { join, relative } from "node:path";
 import { cacheDir } from "../../../scripts/core/fetch";
 import { parseConlluUnit } from "../lib/conllu";
 import { decodeFb2Zip, parseFb2Essay } from "../lib/fb2";
+import { loadChapter, TEKTOLOGY_DATA, TEKTOLOGY_WORKS, unitId } from "../tektology";
 
 const MODEL = "russian-syntagrus-ud-2.17-251125";
 const API = "https://lindat.mff.cuni.cz/services/udpipe/api/process";
@@ -70,25 +72,38 @@ function stripSpacesAfter(misc: string): string {
 
 const requested = process.argv.slice(2);
 if (!requested.length) {
-  console.error(`Usage: bun corpora/bogdanov/tools/tag.ts <unit...> (${Object.keys(UNIT_SPEC).join(", ")})`);
+  console.error(`Usage: bun corpora/bogdanov/tools/tag.ts <unit...> (${Object.keys(UNIT_SPEC).join(", ")}, t<chapter>-<part>)`);
   process.exit(1);
 }
 
-const zipPath = join(cacheDir("bogdanov"), "empiriomonizm.fb2.zip");
-const xml = decodeFb2Zip(await Bun.file(zipPath).bytes());
-const outDir = join(import.meta.dir, "..", "data", "conllu");
-await mkdir(outDir, { recursive: true });
+let empiriomonism: string | undefined;
+
+/** The unit's numbered paragraphs and the directory its CoNLL-U belongs in. */
+async function resolveUnit(unit: string): Promise<{ paragraphs: { n: number; text: string }[]; outDir: string }> {
+  const spec = UNIT_SPEC[unit];
+  if (spec) {
+    empiriomonism ??= decodeFb2Zip(await Bun.file(join(cacheDir("bogdanov"), "empiriomonizm.fb2.zip")).bytes());
+    const essay = parseFb2Essay(empiriomonism, spec.essay);
+    const section = essay.sections.find((s) => s.key === spec.sectionKey);
+    if (!section) throw new Error(`Essay "${spec.essay}" has no section "${spec.sectionKey}"`);
+    return { paragraphs: section.paragraphs, outDir: join(import.meta.dir, "..", "data", "conllu") };
+  }
+  for (const work of TEKTOLOGY_WORKS) {
+    const chapter = await loadChapter(work);
+    const part = chapter.parts.findIndex((_, i) => unitId(work, i) === unit);
+    if (part < 0) continue;
+    const paragraphs = chapter.parts[part]!.flatMap((b) => (b.kind === "par" ? [b] : []));
+    return { paragraphs, outDir: join(TEKTOLOGY_DATA, "conllu") };
+  }
+  throw new Error(`Unknown unit "${unit}"`);
+}
 
 for (const unit of requested) {
-  const spec = UNIT_SPEC[unit];
-  if (!spec) throw new Error(`Unknown unit "${unit}"`);
-  const essay = parseFb2Essay(xml, spec.essay);
-  const section = essay.sections.find((s) => s.key === spec.sectionKey);
-  if (!section) throw new Error(`Essay "${spec.essay}" has no section "${spec.sectionKey}"`);
-
+  const { paragraphs, outDir } = await resolveUnit(unit);
+  await mkdir(outDir, { recursive: true });
   const blocks: string[] = [];
   let headerMeta: string[] = [];
-  for (const par of section.paragraphs) {
+  for (const par of paragraphs) {
     const raw = await tagParagraph(par.text);
     const rawBlocks = raw.trim().split(/\n\n+/u).filter(Boolean);
     let sentInPar = 0;
@@ -125,18 +140,18 @@ for (const unit of requested) {
   const output = blocks.join("\n\n") + "\n";
   // Verify exact round-trip against the FB2 paragraphs before writing.
   const parsed = parseConlluUnit(output, unit);
-  if (parsed.length !== section.paragraphs.length) {
-    throw new Error(`${unit}: parsed ${parsed.length} paragraphs, FB2 has ${section.paragraphs.length}`);
+  if (parsed.length !== paragraphs.length) {
+    throw new Error(`${unit}: parsed ${parsed.length} paragraphs, FB2 has ${paragraphs.length}`);
   }
   for (let i = 0; i < parsed.length; i++) {
     const got = parsed[i]!.text;
-    const want = section.paragraphs[i]!.text;
+    const want = paragraphs[i]!.text;
     if (got !== want) {
-      throw new Error(`${unit} par ${section.paragraphs[i]!.n}: CoNLL-U text differs from FB2\n  got:  ${got}\n  want: ${want}`);
+      throw new Error(`${unit} par ${paragraphs[i]!.n}: CoNLL-U text differs from FB2\n  got:  ${got}\n  want: ${want}`);
     }
   }
   const outPath = join(outDir, `${unit}.conllu`);
   await Bun.write(outPath, output);
   const sha = new Bun.CryptoHasher("sha256").update(output).digest("hex");
-  console.log(`wrote data/conllu/${unit}.conllu (${parsed.length} pars, ${blocks.length} sentences) SHA-256 ${sha}`);
+  console.log(`wrote ${relative(join(import.meta.dir, ".."), outPath)} (${parsed.length} pars, ${blocks.length} sentences) SHA-256 ${sha}`);
 }

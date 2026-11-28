@@ -1,59 +1,85 @@
-// The Bogdanov Reader: Alexander Bogdanov's Empiriomonism (Books I–III, 1904–1906), beginning with Book I, Essay 1
-// ("Идеал познания", Introduction and Section I), in Russian beside a new parallel English translation.
+// The Bogdanov Reader: Alexander Bogdanov's philosophical and organizational works in Russian beside new parallel
+// English translations: Empiriomonism (Books I–III, 1904–1906), beginning with Book I, Essay 1, and Tektology (the
+// third edition, 1925–1929), beginning with Chapter I.
 //
-// Structure. One collection per major work ("empiriomonism" first, leaving room for Red Star or Proletkult essays
-// later). Each essay is one work, cited Book.Essay.Paragraph ("Emp. 1.1.12" = Book I, Essay 1, Paragraph 12).
-// Sections inside an essay are headed by their original Roman numerals ("I", "II", …) as heading rows.
+// Structure. One collection per major work. Each Empiriomonism essay is one work, cited Book.Essay.Paragraph
+// ("Emp. 1.1.12" = Book I, Essay 1, Paragraph 12), with sections headed by their Roman numerals. Each Tektology chapter
+// is one work, cited Chapter.Paragraph ("Tekt. 1.42"), with its § and subsection headings as heading rows.
 import type { ReaderSite } from "../../src/sites/types";
 
 const BY_SA = '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>';
 const BY_NC_SA = '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>';
 
 const BOOK_ONE = "Book I (1904)";
+const TEKT_BOOK_ONE = "Book 1";
 
 const RUSSIAN_EDITION = "A. A. Bogdanov, Эмпириомонизм. Статьи по философии (1904–1906), text of V. N. Sadovsky’s " +
   "Respublika edition (Moscow, 2003). Morphology: UDPipe 2 (russian-syntagrus-ud-2.17-251125), machine-tagged.";
 const ENGLISH_EDITION = "A new paragraph-aligned English translation drafted for this reader directly from the Russian " +
   "text, with Bogdanov’s original footnotes rendered in English. It is not a published translation.";
+const TEKT_RUSSIAN = "A. A. Bogdanov, Тектология. Всеобщая организационная наука, the third edition as reprinted by " +
+  "Ekonomika (Moscow, 1989), Book 1, with a few transcription errors corrected. Morphology: UDPipe 2 " +
+  "(russian-syntagrus-ud-2.17-251125), machine-tagged.";
+const TEKT_ENGLISH = "A new paragraph-aligned English translation, AI-assisted and drafted for this reader directly from " +
+  "the Russian, with Bogdanov’s own footnotes; Bogdanov’s terms follow the renderings of the Dudley and Gorelik " +
+  "translations (see Sources). It is not a published translation.";
 
 export const site: ReaderSite = {
   id: "bogdanov",
   name: "The Bogdanov Reader",
   shortName: "Bogdanov Reader",
-  homeTitle: "The Bogdanov Reader: Alexander Bogdanov’s Empiriomonism in Russian and English",
-  description: "Read Alexander Bogdanov’s Empiriomonism (Эмпириомонизм, 1904–1906) in Russian beside a new English " +
-    "translation, with word-by-word grammar, Russian Wiktionary entries, a philosophical glossary, and full-text search.",
-  eyebrow: "А. А. Богданов · Эмпириомонизм",
+  homeTitle: "The Bogdanov Reader: Alexander Bogdanov’s Empiriomonism and Tektology in Russian and English",
+  description: "Read Alexander Bogdanov’s Empiriomonism (Эмпириомонизм, 1904–1906) and Tektology (Тектология, " +
+    "1913–1922) in Russian beside new English translations, with word-by-word grammar, Russian Wiktionary entries, a " +
+    "glossary of Bogdanov’s terms, and full-text search.",
+  eyebrow: "А. А. Богданов · Эмпириомонизм · Тектология",
   lede: "Alexander Bogdanov’s <i>Empiriomonism: Essays in Philosophy</i> (1904–1906), starting with the opening " +
-    "sections of Book I, Essay 1 (<i>The Ideal of Cognition</i>: Introduction and Section I), paragraph by paragraph " +
-    "beside a new English translation. Click any Russian word for its stressed headword, lemma, grammar, Wiktionary " +
-    "entry, and philosophical notes.",
-  credits: "Russian text: A. A. Bogdanov, <i>Эмпириомонизм. Статьи по философии</i> (Books I–III, 1904–1906), " +
-    "V. N. Sadovsky’s Respublika edition (Moscow, 2003), via RoyalLib FB2. Lemmas and morphology: " +
+    "sections of Book I, Essay 1 (<i>The Ideal of Cognition</i>), and his <i>Tektology: Universal Organizational " +
+    "Science</i>, starting with Chapter I, paragraph by paragraph beside new English translations. Click any Russian " +
+    "word for its stressed headword, lemma, grammar, Wiktionary entry, and Bogdanov’s terms.",
+  credits: "Russian texts: A. A. Bogdanov, <i>Эмпириомонизм. Статьи по философии</i> (Books I–III, 1904–1906), " +
+    "V. N. Sadovsky’s Respublika edition (Moscow, 2003), and <i>Тектология. Всеобщая организационная наука</i>, the " +
+    "third edition as reprinted by Ekonomika (Moscow, 1989), both via RoyalLib FB2. Lemmas and morphology: " +
     `<a href="https://lindat.mff.cuni.cz/services/udpipe/">UDPipe 2</a> (<code>russian-syntagrus-ud-2.17-251125</code>, ${BY_NC_SA}). ` +
     `Dictionary: Wiktionary’s Russian entries via <a href="https://kaikki.org/">kaikki.org</a> (${BY_SA} and GFDL), ` +
-    "supplemented by a short glossary of Bogdanov’s philosophical terms. English: a new translation drafted for this " +
-    "reader from the Russian; not a published translation.",
-  corpus: "Bogdanov’s Empiriomonism",
+    "supplemented by a glossary of Bogdanov’s philosophical and tektological terms. English: new translations drafted " +
+    "for this reader from the Russian, Tektology’s AI-assisted; not published translations.",
+  corpus: "Bogdanov’s works",
   searchHint: "Stress marks, capitals, and <i>ё</i>/<i>е</i> are optional, and Latin transliteration works too: " +
-    "<i>poznanie</i> finds <i>познание</i>, <i>zhizn</i> finds <i>жизнь</i>, <i>empiriomonizm</i> finds <i>эмпириомонизм</i>.",
-  searchPlaceholder: "e.g. познание, опыт, empiriomonizm, experience",
+    "<i>poznanie</i> finds <i>познание</i>, <i>zhizn</i> finds <i>жизнь</i>, <i>tektologiya</i> finds <i>тектология</i>.",
+  searchPlaceholder: "e.g. познание, опыт, тектология, organizational",
   countNote: "Counts use UDPipe 2’s Russian SynTagRus lemmas. Glosses come from Wiktionary’s Russian entries and the " +
-    "philosophical glossary.",
+    "glossary of Bogdanov’s terms.",
   sides: [
     { id: "ru", role: "source", label: "Russian" },
     { id: "en", role: "translation", label: "English", lang: "en" },
   ],
-  collections: [{
-    id: "empiriomonism",
-    title: "Empiriomonism",
-    subtitle: "Эмпириомонизм · Статьи по философии (1904–1906)",
-    intro: "Bogdanov’s three-book philosophical synthesis attempting to unify Ernst Mach and Richard Avenarius’s " +
-      "empiriocriticism with Marx’s historical materialism into a single monistic theory of socially organized " +
-      "experience—the treatise that sparked Lenin’s <i>Materialism and Empirio-criticism</i> and laid the groundwork " +
-      "for Bogdanov’s later <i>Tektology</i>.",
-  }],
-  groups: [BOOK_ONE],
+  collections: [
+    {
+      id: "empiriomonism",
+      title: "Empiriomonism",
+      subtitle: "Эмпириомонизм · Статьи по философии (1904–1906)",
+      intro: "Bogdanov’s three-book philosophical synthesis attempting to unify Ernst Mach and Richard Avenarius’s " +
+        "empiriocriticism with Marx’s historical materialism into a single monistic theory of socially organized " +
+        "experience—the treatise that sparked Lenin’s <i>Materialism and Empirio-criticism</i> and laid the groundwork " +
+        "for Bogdanov’s later <i>Tektology</i>.",
+    },
+    {
+      id: "tektology",
+      title: "Tektology",
+      subtitle: "Тектология · Всеобщая организационная наука (1913–1922; 3rd ed. 1925–1929)",
+      intro: "Bogdanov’s “universal organizational science”: the claim that the same few organizational forms and " +
+        "methods—conjugation, ingression, disingression, selection, dynamic equilibrium—run through nature, labor, " +
+        "and thought alike, worked out decades before general systems theory and cybernetics. The translation follows " +
+        "the third edition, chapter by chapter, and keeps Bogdanov’s terms in the renderings of the English systems " +
+        "literature.",
+      notes: {
+        credit: "Bogdanov’s footnote (rendered in English for this reader’s translation).",
+        introLabel: "About this chapter",
+      },
+    },
+  ],
+  groups: [BOOK_ONE, TEKT_BOOK_ONE],
   works: [
     {
       slug: "ideal-poznaniya",
@@ -67,6 +93,21 @@ export const site: ReaderSite = {
       group: BOOK_ONE,
       levels: [{ name: "Paragraph", list: true, opening: true }],
       sources: { ru: RUSSIAN_EDITION, en: ENGLISH_EDITION },
+    },
+    {
+      slug: "tektology-1",
+      abbr: "Tekt. 1",
+      title: "Глава I. Введение",
+      english: "Chapter I. Introduction: The Historical Necessity and Scientific Possibility of Tektology",
+      summary: "All human activity is organizing or disorganizing, and nature too is a field of organizational " +
+        "experience; the organizational methods of nature and of people are one, as imitation, independent invention " +
+        "and parallel evolution show. Bogdanov traces the organizational point of view from the basic metaphor of " +
+        "primitive speech, through religious tradition, the generalizing sciences and folk tektology, to the " +
+        "divergence of methods under specialization and the class that can overcome it.",
+      collection: "tektology",
+      group: TEKT_BOOK_ONE,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: { ru: TEKT_RUSSIAN, en: TEKT_ENGLISH },
     },
   ],
   sourceNotes: {},
