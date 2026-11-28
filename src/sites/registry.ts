@@ -53,6 +53,7 @@ export const READERS = {
   muqaddimah: { pack: "ara", section: "classics" },
   nibelungen: { pack: "gmh", section: "classics" },
   shahnameh: { pack: "fas", section: "classics" },
+  spanish: { pack: "osp", section: "classics" },
   // The Bible: the originals, then the translations in the order they were made.
   tanakh: { pack: "hbo", section: "bible" },
   greeknt: { pack: "grc", section: "bible" },

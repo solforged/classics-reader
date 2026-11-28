@@ -66,6 +66,8 @@ export interface WiktionaryExtract {
   /** kaikki.org's dump of the language, and the language's name in it ("Gothic"). */
   url: string;
   language: string;
+  /** The dump's name in the reader's cache, for a reader that keeps extracts of two languages (default kaikki.jsonl). */
+  dump?: string;
   fold: (word: string) => string;
   /** The keys (fold) of the words to keep: the text's lemmas. */
   keys: () => Promise<ReadonlySet<string>>;
@@ -94,14 +96,14 @@ export async function keepWiktionary(extract: WiktionaryExtract, rewrite: boolea
     console.log(`checked ${name}`);
     return;
   }
-  const dump = join(cacheDir(extract.reader), "kaikki.jsonl");
+  const dump = join(cacheDir(extract.reader), extract.dump ?? "kaikki.jsonl");
   if (force || !await exists(dump)) {
     const response = await fetch(extract.url, { headers: { "User-Agent": userAgent(extract.reader) } });
     if (!response.ok || !response.body) throw new Error(`${extract.url}: HTTP ${response.status}`);
     await mkdir(dirname(dump), { recursive: true });
     await Bun.write(`${dump}.part`, response);
     await rename(`${dump}.part`, dump);
-    console.log(`fetched ${extract.reader}/kaikki.jsonl (${Bun.file(dump).size.toLocaleString()} bytes)`);
+    console.log(`fetched ${extract.reader}/${extract.dump ?? "kaikki.jsonl"} (${Bun.file(dump).size.toLocaleString()} bytes)`);
   }
   const entries: RawEntry[] = [];
   for await (const raw of scanKaikki<RawEntry>(dump, extract.language, extract.fold, await extract.keys())) {
