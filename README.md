@@ -10,7 +10,7 @@ become one reader named for the language, with each author a collection in it, a
 and **Latin**. The other readers keep their names until their languages gain more texts.
 
 The Bible's texts are the exception: each keeps a reader of its own in the library's Bible
-section, so the Greek New Testament is not a collection of Ancient Greek.
+section, so neither the Greek New Testament nor the Septuagint is a collection of Ancient Greek.
 
 - **The Edda Reader**: the Poetic and Prose Eddas in Old Norse.
 - **The Gītā Reader**: the Bhagavadgītā, all 18 chapters, in Sanskrit (IAST or Devanagari).
@@ -23,6 +23,7 @@ section, so the Greek New Testament is not a collection of Ancient Greek.
   and Plutarch's Parallel Lives.
 - **The Tanakh Reader**: the whole Hebrew Bible, all 39 books, in Hebrew and Aramaic.
 - **The Greek New Testament Reader**: the whole New Testament, all 27 books, in Koine Greek.
+- **The Septuagint Reader**: the Greek Old Testament, all 59 books of Rahlfs's edition, in Koine Greek.
 - **The Analects Reader**: the Analects of Confucius, all 20 books, in Classical Chinese.
 - **The Dante Reader**: the Divine Comedy, all 100 cantos, in Dante's Italian.
 - **The Machiavelli Reader**: *Il Principe*, the dedication and all 26 chapters, *Dell'arte della guerra*, the proemio and all seven books, and the *Discorsi sopra la prima deca di Tito Livio*, the dedication and all three books, in Italian.
@@ -36,7 +37,7 @@ section, so the Greek New Testament is not a collection of Ancient Greek.
 
 The library groups readers into thematic sections (`SECTIONS` in `src/sites/registry.ts`): **Classics** (the ancient,
 medieval and early modern readers), **The Bible** (the Hebrew Bible and the Greek New Testament in their own
-languages, then their early translations: Wulfila's Gothic, Jerome's Vulgate and the Old Church Slavonic Gospels), **Marx & the Radical
+languages, then their early translations: the Septuagint, Wulfila's Gothic, Jerome's Vulgate and the Old Church Slavonic Gospels), **Marx & the Radical
 Left** (starting with Bogdanov), **Russian Cosmism**, and **German Conservative Revolution**. Keeping sections as
 library-level metadata leaves reader URLs flat (`/<id>/`) and lets shared language packs serve multiple sections.
 
@@ -453,6 +454,41 @@ cache. Inflection tables come from a Wiktionary extract kept in `data/wiktionary
 (`bun corpora/greeknt/fetch.ts --kaikki` rewrites it). Credits are in
 `corpora/greeknt/Sources.astro`.
 
+## The Septuagint Reader
+
+The Greek Old Testament in Alfred Rahlfs's *Septuaginta* (1935), all 59 books, one work per book
+and one row per verse, beside Sir Lancelot Brenton's English translation (1844). Rahlfs's second
+texts are works of their own: Codex Alexandrinus's Joshua 15 and 18–19 and Judges, Codex
+Sinaiticus's Tobit, and Theodotion's Susanna, Daniel and Bel beside the Old Greek.
+
+Citations read `LXX Gen 1:1`, `LXX Ps 22:1`. Rows keep Rahlfs's numbers, so the Psalms are
+numbered as the Greek numbers them.
+
+The words are Greek Wikisource's transcription of Rahlfs, with its punctuation and capitals, at a
+pinned revision of each page. Their lemmas and morphology come from Seth Kushniryk's lxx-morph
+(CC BY 4.0), which `packs/grc/build/lxxmorph.ts` converts to Universal Dependencies. lxx-morph
+transcribes the same text without punctuation, and `lib/align.ts` joins the two word by word.
+
+The build stops on any difference that `alignment.ts` does not list, and on a listed one it does
+not meet. It lists the titles of the Odes and of the Psalms of Solomon, which lxx-morph leaves out,
+and repairs Wikisource's misprints. `annotation.ts` repairs the few analyses lxx-morph gets wrong.
+
+Brenton translated the Sixtine edition (1587). For the books outside the Hebrew Bible his edition
+mostly prints the King James Version's Apocrypha. Brenton does not translate the Odes, the Psalms
+of Solomon, the second texts or the Old Greek Daniel.
+
+A verse of Brenton goes with Rahlfs's verse of its number, except in the chapters `alignment.ts`
+lists (all of Proverbs, Sirach and 1 Esdras). There `lib/brenton.ts` joins them by their words,
+scored with the English words each Greek lemma keeps company with in the verses whose numbers
+agree. A verse of Brenton that Rahlfs lacks has a row of its own.
+
+The word panel shows the Middle Liddell and the LSJ, read from the Ancient Greek reader's cache,
+under a related headword where lxx-morph's lemma is not one (the active of a deponent, the
+adjective of an adverb). Names and the Hebrew words the Septuagint transliterates need no entry.
+Inflection tables come from a Wiktionary extract kept in `data/wiktionary.jsonl.gz`
+(`bun corpora/septuagint/fetch.ts --kaikki` rewrites it). Credits are in
+`corpora/septuagint/Sources.astro`.
+
 ## The Analects Reader
 
 All 20 books of the Analects, one work per book and one row per chapter of James Legge's
@@ -748,6 +784,7 @@ READER=oldenglish bun run fetch  # ISWOC, Bosworth–Toller, Wiktionary, Thorpe,
 READER=greek bun run fetch       # Autenrieth, Middle Liddell, LSJ, and each collection's texts and annotation (about 575 MB); the Wiktionary extract is in the repo
 READER=tanakh bun run fetch      # OSHB (39 books), Open Scriptures lexicon, JPS 1917 (about 35 MB)
 READER=greeknt bun run fetch     # Tischendorf (27 books), KJV, Dodson (about 17 MB); the Middle Liddell and LSJ into the greek cache; the Wiktionary extract is in the repo
+READER=septuagint bun run fetch  # lxx-morph (59 books), Rahlfs's pages on Wikisource, Brenton (about 220 MB); the Middle Liddell and LSJ into the greek cache; the Wiktionary extract is in the repo
 READER=analects bun run fetch    # Kyoto treebank, Legge, Unihan, Wiktionary
 READER=dante bun run fetch       # UD_Italian-Old, Gutenberg Italian and Longfellow, Toynbee, Wiktionary (streams 650 MB)
 READER=machiavelli bun run fetch # Ricci, Thomson, Liber Liber's Arte and Discorsi, Wiktionary (streams 650 MB); the CoNLL-U, Farneworth and the aligned English of the Discorsi are in the repo
@@ -778,7 +815,7 @@ the reader `READER` names. `build:site` needs every reader's sources fetched fir
 `bun test` runs the unit tests (citation formatting/parsing, SQLite pack codecs/builder, web shell
 learning/drill helpers, Machiavelli alignment checks, PROIEL written words, the Old Church
 Slavonic, Gothic and Middle High German spelling keys, the Middle High German tag conversion
-and glossary parser, and the Greek New Testament's tag conversion).
+and glossary parser, and the Greek New Testament's and the Septuagint's tag conversions).
 
 The static site is published at <https://solforged.github.io/classics-reader/>. `deploy:pages` builds it
 under that path (`SITE_BASE=/classics-reader/`; set `SITE` and `SITE_BASE=/` for a custom domain),

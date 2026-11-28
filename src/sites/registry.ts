@@ -56,6 +56,7 @@ export const READERS = {
   // The Bible: the originals, then the translations in the order they were made.
   tanakh: { pack: "hbo", section: "bible" },
   greeknt: { pack: "grc", section: "bible" },
+  septuagint: { pack: "grc", section: "bible" },
   gothic: { pack: "got", section: "bible" },
   vulgate: { pack: "lat", section: "bible" },
   slavonic: { pack: "chu", section: "bible" },

@@ -1,0 +1,95 @@
+---
+// Sources and licences of the Septuagint Reader (src/pages/sources.astro).
+import { LEXICA_COMMIT, REFWK_COMMIT } from "../greek/sources";
+import { DIFFERENCES, ENGLISH_ZONES, REPAIRS } from "./alignment";
+import { FIXES, LEMMAS, NO_ENTRY } from "./annotation";
+import { BOOKS } from "./books";
+import { BRENTON_URL, LXX_MORPH_COMMIT } from "./sources";
+
+const title = (file: string) => BOOKS.find((book) => book.file === file)!.title;
+const list = (items: readonly string[]) => new Intl.ListFormat("en").format(items);
+const repairs = Object.values(REPAIRS).flat();
+const differences = Object.values(DIFFERENCES).flatMap((verses) => Object.values(verses).flat()).length;
+const zones = Object.entries(ENGLISH_ZONES).map(([file, chapters]) =>
+  chapters === "whole" ? `${title(file)} throughout` : `${title(file)} ${chapters.join(", ")}`);
+const untranslated = BOOKS.filter((book) => !book.brenton).map((book) => book.title);
+const repairedLemmas = Object.entries(LEMMAS);
+const noEntry = Object.keys(NO_ENTRY);
+---
+<h2>Greek</h2>
+<dl>
+  <dt>Alfred Rahlfs, <i>Septuaginta, id est Vetus Testamentum graece iuxta LXX interpretes</i> (Stuttgart, 1935)</dt>
+  <dd>
+    The text, without Rahlfs’s apparatus, as <a href="https://el.wikisource.org/wiki/Η_Παλαιά_Διαθήκη_(Rahlfs)">Greek
+    Wikisource</a> transcribes it, with its punctuation and capitals: each book’s page, and each psalm’s, at a pinned
+    revision (<code>corpora/septuagint/sources.ts</code>), licensed
+    <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Rahlfs prints two texts of Joshua 15
+    and 18–19, of Judges and of Tobit, and the Old Greek beside Theodotion’s version of Susanna, Daniel and Bel; each
+    is a work here. The reader corrects {repairs.length} errors of the transcription, misprints and words broken across
+    a line: {repairs.map(([wrong, right], i) => <>{i ? ", " : ""}<i lang="grc">{right}</i> for <i lang="grc">{wrong}</i></>)}.
+    Rows are Rahlfs’s verses, numbered as lxx-morph numbers them; the Odes, whose chapters Wikisource orders otherwise,
+    are read in Rahlfs’s order.
+  </dd>
+  <dt>Lemmas and morphology: lxx-morph</dt>
+  <dd>
+    Seth Kushniryk’s analysis of Rahlfs’s text, <a href="https://github.com/OpenScriptorium/lxx-morph">lxx-morph</a>
+    at commit <code>{LXX_MORPH_COMMIT.slice(0, 12)}</code>, licensed
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: a lemma, part of speech and parsing for
+    every word, converted to Universal Dependencies (<code>packs/grc/build/lxxmorph.ts</code>; the build stops on any
+    value it does not know). lxx-morph transcribes the text without punctuation, and the reader joins its words to
+    Wikisource’s by their letters (<code>corpora/septuagint/lib/align.ts</code>), the two halves of a word the page
+    breaks in two into one. The build stops on any other difference unless
+    <code>corpora/septuagint/alignment.ts</code> lists it; it lists {differences}, most of them titles lxx-morph
+    leaves out (of the Odes and the Psalms of Solomon), which the reader prints without analysis. lxx-morph’s
+    numbers of the stanzas of Psalm 118 are not printed. The reader repairs {Object.keys(FIXES).length} analyses
+    (<code>corpora/septuagint/annotation.ts</code>) and writes
+    {repairedLemmas.map(([from, to], i) => <>{i ? ", " : ""}<i lang="grc">{to}</i> for <i lang="grc">{from}</i></>)}.
+  </dd>
+</dl>
+
+<h2>English</h2>
+<dl>
+  <dt>Sir Lancelot C. L. Brenton, <i>The Septuagint Version of the Old Testament</i> (London, 1844)</dt>
+  <dd>
+    Public domain, from <a href="https://ebible.org/details.php?id=eng-Brenton">eBible.org</a>’s verse-per-line
+    text (<a href={BRENTON_URL}>{BRENTON_URL.split("/").at(-1)}</a>, the text file pinned by its SHA-256). Brenton
+    translated the Sixtine edition (Rome, 1587), whose text differs from Rahlfs’s now and then; for the books outside
+    the Hebrew Bible the edition used here mostly has the King James Version’s Apocrypha. Square brackets mark the
+    words the translators supplied, which the printed editions set in italics. A verse of Brenton goes with Rahlfs’s
+    verse of its number, except where his order or numbers part from Rahlfs’s: {list(zones)}. There the verses are
+    joined in order by their words (<code>corpora/septuagint/lib/brenton.ts</code>), scored by the English words each
+    Greek lemma keeps company with in the verses whose numbers agree; a verse of Brenton that Rahlfs lacks has a row
+    of its own. Brenton does not translate {list(untranslated)}, so their Greek stands alone.
+  </dd>
+</dl>
+
+<h2>Dictionaries</h2>
+<dl>
+  <dt>Henry G. Liddell and Robert Scott, <i>An Intermediate Greek-English Lexicon</i> (Oxford, 1889): the Middle Liddell</dt>
+  <dd>
+    Public domain; the digital text is Perseus’s, <a href="https://github.com/PerseusDL/canonical-pdlrefwk">canonical-pdlrefwk</a> at
+    commit <code>{REFWK_COMMIT}</code>, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+  </dd>
+  <dt>Henry G. Liddell, Robert Scott and Henry S. Jones, <i>A Greek-English Lexicon</i>, 9th ed. (Oxford: Clarendon Press, 1940): the LSJ</dt>
+  <dd>
+    The Perseus Digital Library’s <a href="https://github.com/PerseusDL/lexica">lexica</a> repository at
+    commit <code>{LEXICA_COMMIT}</code>, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
+    4.0</a>. Only the entries for words the text uses are kept, and those longer than about 14,000 characters of senses
+    are cut after a whole sense. The dictionaries are searched for the lemma as in the Ancient Greek reader, ignoring
+    accents where they must be; where they lack lxx-morph’s lemma, under a related headword (the active of a deponent,
+    <i lang="grc">πορεύω</i> for <i lang="grc">πορεύομαι</i>; the adjective of an adverb or a substantive,
+    <i lang="grc">ὀρθός</i> for <i lang="grc">ὀρθῶς</i>; the Attic spelling, <i lang="grc">ἐπιγιγνώσκω</i> for
+    <i lang="grc">ἐπιγινώσκω</i>), and the word panel says under which headword the word is listed. Names, and the Hebrew
+    words the Septuagint transliterates, which Rahlfs prints without accents, may have no entry; {noEntry.length} other
+    lemmas have none:
+    {noEntry.map((lemma, i) => <>{i ? ", " : ""}<i lang="grc">{lemma}</i></>)}.
+  </dd>
+  <dt>Wiktionary</dt>
+  <dd>
+    Ancient Greek entries by Wiktionary contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC
+    BY-SA 4.0</a>, as extracted by Wiktextract (<a href="https://kaikki.org/dictionary/Ancient%20Greek/">kaikki.org</a>),
+    give the declension and conjugation tables, as in the Ancient Greek reader. Forms the text uses that a table lacks
+    are shown in italics beside it, many of them the Koine’s own; words Wiktionary has no table for show the forms the
+    text attests. The extract is kept in the repository (gzipped), as kaikki.org republishes its dump weekly.
+  </dd>
+</dl>
