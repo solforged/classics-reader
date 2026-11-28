@@ -4,7 +4,7 @@ import ProseSources from "../ProseSources.astro";
 import { ANNOTATION } from "./annotation";
 import { GLAUX_COMMIT, PERSEUS_COMMIT } from "./sources";
 ---
-<ProseSources annotation={ANNOTATION} glauxFiles={["0007-001", "0007-066"]} glauxCommit={GLAUX_COMMIT} manual="about one sentence in twenty">
+<ProseSources annotation={ANNOTATION} glauxFiles={{ first: "0007-001", last: "0007-066" }} glauxCommit={GLAUX_COMMIT} manual="about one sentence in twenty">
   <Fragment slot="edition">
     <dt>Plutarch, <i>Parallel Lives</i>: Bernadotte Perrin (ed. and trans.), <i>Plutarch’s Lives</i> (Loeb Classical Library, 11 vols., London: Heinemann, 1914–1926)</dt>
     <dd>

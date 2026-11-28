@@ -16,8 +16,8 @@ and **Latin**. The other readers keep their names until their languages gain mor
   Philosophy*, all five books.
 - **The Old English Reader**: *Apollonius of Tyre* and the West-Saxon Gospel of Mark.
 - **Ancient Greek**: Homer's Iliad and Odyssey, book 1 of each, Pindar's 45 victory odes, the
-  whole of Herodotus's Histories, Thucydides' Peloponnesian War and Xenophon's Anabasis, and
-  Plutarch's Parallel Lives.
+  whole of Herodotus's Histories, Thucydides' Peloponnesian War, Xenophon's Hellenica and Anabasis,
+  and Plutarch's Parallel Lives.
 - **The Tanakh Reader**: the whole Hebrew Bible, all 39 books, in Hebrew and Aramaic.
 - **The Analects Reader**: the Analects of Confucius, all 20 books, in Classical Chinese.
 - **The Dante Reader**: the Divine Comedy, all 100 cantos, in Dante's Italian.
@@ -368,11 +368,15 @@ transliteration in Greek letters (*τηεριμενες*) take their printed for
 
 ### Xenophon
 
-The Anabasis in Marchant's Oxford text (1904) from Perseus, one work per book (`Xen. Anab. 4`),
-cited and cut as the histories are (`Xen. Anab. 4.7.24`), beside Brownson's Loeb translation
-(1921–1922) with his notes. The build is the histories'. GLAUx 2.1 annotates the same text, all of
-it by its tagger; its lemmas that are not a dictionary's headword are mapped in `annotation.ts`.
-Words Marchant marks as corrupt (`<sic>` standing alone) are set between cruxes.
+The Hellenica and the Anabasis in Marchant's Oxford text (1900, 1904) from Perseus, one work per
+book (`Xen. Hell. 2`, `Xen. Anab. 4`), cited and cut as the histories are (`Xen. Anab. 4.7.24`),
+beside Brownson's Loeb translation (1918–1922) with his notes, which in the Hellenica include his
+marginal years.
+
+The build is the histories'. GLAUx 2.1 annotates the same texts, about one sentence in ten of the
+Hellenica by hand and the rest by its tagger; its lemmas that are not a dictionary's headword are
+mapped in `annotation.ts`. Words Marchant marks as corrupt (`<sic>` standing alone) are set between
+cruxes.
 
 Perseus marks Brownson's quotations up (`<said>`, `<q>`) rather than printing their marks, as it
 does Perrin's in Plutarch. `lib/prose.ts` sets the marks, single within double, and leaves the
@@ -651,7 +655,7 @@ READER=latin bun run data   # → generated/latin/
 bun run build:latin        # → dist/latin/
 
 READER=oldenglish bun run fetch  # ISWOC, Bosworth–Toller, Wiktionary, Thorpe, KJV (about 230 MB)
-READER=greek bun run fetch       # Autenrieth, Middle Liddell, LSJ, and each collection's texts and annotation (about 560 MB); the Wiktionary extract is in the repo
+READER=greek bun run fetch       # Autenrieth, Middle Liddell, LSJ, and each collection's texts and annotation (about 575 MB); the Wiktionary extract is in the repo
 READER=tanakh bun run fetch      # OSHB (39 books), Open Scriptures lexicon, JPS 1917 (about 35 MB)
 READER=analects bun run fetch    # Kyoto treebank, Legge, Unihan, Wiktionary
 READER=dante bun run fetch       # UD_Italian-Old, Gutenberg Italian and Longfellow, Toynbee, Wiktionary (streams 650 MB)

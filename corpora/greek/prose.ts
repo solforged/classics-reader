@@ -1,4 +1,4 @@
-// Builds a prose collection for the Ancient Greek reader: the books of Herodotus, Thucydides or Xenophon's Anabasis,
+// Builds a prose collection for the Ancient Greek reader: the books of Herodotus, Thucydides or Xenophon,
 // one work each, or Plutarch's lives. Perseus's Greek is the text, cut into sections; each printed word takes GLAUx's
 // annotation of the same word (lib/glaux.ts). Each row is a section of the Greek (cited book.chapter.section in a
 // history, chapter.section in a life) beside the same section of the English. In a work with paragraph marks, a row
