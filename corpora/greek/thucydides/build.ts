@@ -1,12 +1,13 @@
-// Builds Thucydides's books for the Ancient Greek reader (corpora/greek/build.ts) as a prose history (corpora/greek/prose.ts).
-import { buildHistory, historyLemmas, type History } from "../prose";
+// Builds Thucydides's books for the Ancient Greek reader (corpora/greek/build.ts) as prose (corpora/greek/prose.ts).
+import { buildProse, proseLemmas, type ProseCollection } from "../prose";
 import { ANNOTATION } from "./annotation";
 import { thucydides } from "./site";
 import { FILES } from "./sources";
 
-const HISTORY: History = {
-  id: "thucydides", abbr: "Thuc.", translator: "Crawley", noteKey: "cr", files: FILES, works: thucydides.works, annotation: ANNOTATION,
+const HISTORY: ProseCollection = {
+  id: "thucydides", translator: "Crawley", noteKey: "cr", annotation: ANNOTATION,
+  works: thucydides.works.map((info, i) => ({ info, files: FILES, book: String(i + 1) })),
 };
 
-export const lemmas = (): Promise<Set<string>> => historyLemmas(HISTORY);
-export const build = () => buildHistory(HISTORY);
+export const lemmas = (): Promise<Set<string>> => proseLemmas(HISTORY);
+export const build = () => buildProse(HISTORY);

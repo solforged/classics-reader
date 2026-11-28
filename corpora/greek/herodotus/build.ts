@@ -1,12 +1,13 @@
-// Builds Herodotus's books for the Ancient Greek reader (corpora/greek/build.ts) as a prose history (corpora/greek/prose.ts).
-import { buildHistory, historyLemmas, type History } from "../prose";
+// Builds Herodotus's books for the Ancient Greek reader (corpora/greek/build.ts) as prose (corpora/greek/prose.ts).
+import { buildProse, proseLemmas, type ProseCollection } from "../prose";
 import { ANNOTATION } from "./annotation";
 import { herodotus } from "./site";
 import { FILES } from "./sources";
 
-const HISTORY: History = {
-  id: "herodotus", abbr: "Hdt.", translator: "Godley", noteKey: "go", files: FILES, works: herodotus.works, annotation: ANNOTATION,
+const HISTORY: ProseCollection = {
+  id: "herodotus", translator: "Godley", noteKey: "go", annotation: ANNOTATION,
+  works: herodotus.works.map((info, i) => ({ info, files: FILES, book: String(i + 1) })),
 };
 
-export const lemmas = (): Promise<Set<string>> => historyLemmas(HISTORY);
-export const build = () => buildHistory(HISTORY);
+export const lemmas = (): Promise<Set<string>> => proseLemmas(HISTORY);
+export const build = () => buildProse(HISTORY);

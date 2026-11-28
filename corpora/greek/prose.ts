@@ -1,12 +1,14 @@
-// Builds a prose history for the Ancient Greek reader: Herodotus or Thucydides, one work per book. Perseus's Greek is
-// the text, cut into sections; each printed word takes GLAUx's annotation of the same word (lib/glaux.ts). Each row is
-// a section of the Greek (cited book.chapter.section) beside the same section of the English. A row that does not open
-// a paragraph of the Greek carries on the one before (Row.continues), and verse quoted in a section (an oracle) is a
-// stanza of its own.
+// Builds a prose collection for the Ancient Greek reader: Herodotus's or Thucydides' books, one work each, or
+// Plutarch's lives. Perseus's Greek is the text, cut into sections; each printed word takes GLAUx's annotation of the
+// same word (lib/glaux.ts). Each row is a section of the Greek (cited book.chapter.section in a history,
+// chapter.section in a life) beside the same section of the English. In a work with paragraph marks, a row that does
+// not open a paragraph of the Greek carries on the one before (Row.continues); verse quoted in a section (an oracle) is
+// a stanza of its own.
 import type { AgdtWord } from "../../packs/grc/build/agdt";
 import { readGlaux, type GlauxWord } from "../../packs/grc/build/glaux";
 import { AnalysisTable } from "../../scripts/core/analyses";
 import type { Piece, Row, SourceUnit, TextUnit, Work } from "../../scripts/core/types";
+import { formatCite } from "../../src/lib/cite";
 import type { WorkInfo } from "../../src/sites/types";
 import { analysis, cached, countLemma, type CollectionBuild } from "./common";
 import { align, crasis, segments, type AlignedWord } from "./lib/glaux";
@@ -21,7 +23,7 @@ export interface Patch {
 
 /** Where the Perseus texts or GLAUx's annotation of them need repair; every entry must be used. */
 export interface ProseAnnotation {
-  /** Slips in the Greek, by section ("Hdt. 1.12.3"): [as Perseus has it, as printed]. */
+  /** Slips in the Greek, by section ("Hdt. 1.12.3", "Plut. Thes. 1.1"): [as Perseus has it, as printed]. */
   TEXT_FIXES: Readonly<Record<string, readonly (readonly [string, string])[]>>;
   /** Printed words that GLAUx spells otherwise, by "section word": GLAUx's form, whose token annotates the word. */
   VARIANTS: Readonly<Record<string, string>>;
@@ -39,45 +41,65 @@ export interface ProseAnnotation {
   SECTION_NUMBERS: Readonly<Record<string, string>>;
 }
 
-export interface History {
+/** A work of a prose collection: what the site lists, and where its text lies. */
+export interface ProseWork {
+  info: WorkInfo;
+  /** Cache files: the Greek, the English, GLAUx. Several works may share them. */
+  files: { greek: string; english: string; glaux: string };
+  /**
+   * The book of the Greek and English files that holds the work (<div subtype="book">, by its n): Herodotus's "1",
+   * Plutarch's "Agis". None when the files hold this work alone. A work cited by book, chapter and section (three
+   * citation levels) opens its row ids with the book, and takes GLAUx's tokens of that book alone.
+   */
+  book?: string;
+}
+
+export interface ProseCollection {
   /** The collection's id, its cache directory. */
   id: string;
-  /** Citation abbreviation without the book, e.g. "Hdt.". */
-  abbr: string;
   /** The translator, for the build's log. */
   translator: string;
   /** Key prefix of the translator's notes, e.g. "go". */
   noteKey: string;
-  /** Cache files: the Greek, the English, GLAUx. */
-  files: { greek: string; english: string; glaux: string };
-  /** The works the collection's site lists, one per book in order. */
-  works: readonly WorkInfo[];
+  /** The works, in the order the collection's site lists them. */
+  works: readonly ProseWork[];
   annotation: ProseAnnotation;
 }
 
 /** What a section may print besides its words: punctuation, quotation marks, an ellipsis, the editor's brackets and cruxes. */
 const PUNCTUATION = /[ ,.;·:!?—–'’‘“”«»()…〈〉†-]/gu;
 
-const read = (history: History) => cached(history.id);
-const bookOf = (token: GlauxWord): number => Number(token.line.split(".")[0]);
+/** Reads each of a collection's cached files once. */
+function reader(collection: ProseCollection): (file: string) => Promise<string> {
+  const files = new Map<string, Promise<string>>();
+  return (file) => {
+    if (!files.has(file)) files.set(file, cached(collection.id)(file));
+    return files.get(file)!;
+  };
+}
 
 /** GLAUx's lemmas, with the repairs of annotation.ts; the Wiktionary extract's lemmas. */
-export async function historyLemmas(history: History): Promise<Set<string>> {
-  const { LEMMA_FIXES, TAG_PATCHES } = history.annotation;
+export async function proseLemmas(collection: ProseCollection): Promise<Set<string>> {
+  const { LEMMA_FIXES, TAG_PATCHES } = collection.annotation;
   const out = new Set<string>([...Object.values(LEMMA_FIXES),
     ...Object.values(TAG_PATCHES).flat().flatMap((patch) => (patch?.lemma ? [patch.lemma] : []))]);
-  for (const { lemma } of readGlaux(await read(history)(history.files.glaux))) if (lemma) out.add(LEMMA_FIXES[lemma] ?? lemma);
+  for (const file of new Set(collection.works.map((work) => work.files.glaux))) {
+    for (const { lemma } of readGlaux(await cached(collection.id)(file))) if (lemma) out.add(LEMMA_FIXES[lemma] ?? lemma);
+  }
   return out;
 }
 
 /** A section's Greek: its blocks, each prose text or verse lines in parts. */
 type Cut = Block<Part[]>;
 
-export async function buildHistory(history: History): Promise<CollectionBuild> {
-  const { abbr, annotation: { TEXT_FIXES, VARIANTS, TAG_PATCHES, LEMMA_FIXES, NO_ENTRY, MISSING, EXTRA, SECTION_NUMBERS } } = history;
-  const greekXml = await read(history)(history.files.greek);
-  const englishXml = await read(history)(history.files.english);
-  const tokensByBook = Map.groupBy(readGlaux(await read(history)(history.files.glaux)), bookOf);
+export async function buildProse(collection: ProseCollection): Promise<CollectionBuild> {
+  const { annotation: { TEXT_FIXES, VARIANTS, TAG_PATCHES, LEMMA_FIXES, NO_ENTRY, MISSING, EXTRA, SECTION_NUMBERS } } = collection;
+  const read = reader(collection);
+  const glaux = new Map<string, GlauxWord[]>();
+  const tokensOf = async (file: string): Promise<GlauxWord[]> => {
+    if (!glaux.has(file)) glaux.set(file, readGlaux(await read(file)));
+    return glaux.get(file)!;
+  };
   const used = {
     text: new Set<string>(), variants: new Set<string>(), patches: new Set<string>(), fixes: new Set<string>(),
     missing: new Set<string>(), extra: new Set<string>(), sections: new Set<string>(),
@@ -86,15 +108,21 @@ export async function buildHistory(history: History): Promise<CollectionBuild> {
   const lemmaTokens = new Map<string, number>();
   const works: Work[] = [];
 
-  for (const [i, info] of history.works.entries()) {
-    const book = i + 1;
-    const greek = parseGreek(greekXml, book, `${abbr} (Greek)`);
-    const english = pairEnglish(parseEnglish(englishXml, book, `${abbr} (English)`), greek, `${abbr} ${book}`, SECTION_NUMBERS, used.sections);
+  for (const { info, files, book } of collection.works) {
+    const byBook = info.levels.length === 3;
+    if (byBook && book === undefined) throw new Error(`${info.slug}: cited by book, but names none`);
+    /** A section's row id: book (when cited by book), chapter and section. */
+    const rowId = (chapter: string, section: string): string => (byBook ? `${book}.${chapter}.${section}` : `${chapter}.${section}`);
+    const citeOf = (id: string): string => formatCite(info, id);
+    const greek = parseGreek(await read(files.greek), book, `${info.abbr} (Greek)`);
+    const english = pairEnglish(parseEnglish(await read(files.english), book, `${info.abbr} (English)`), greek,
+      (g) => citeOf(rowId(g.chapter, g.section)), SECTION_NUMBERS, used.sections);
+    const tokens = (await tokensOf(files.glaux)).filter((token) => !byBook || token.line.startsWith(`${book}.`));
 
     // 1. The text, repaired and cut into words; the words joined to GLAUx's tokens.
     const words: Word[] = [];
     const cuts = greek.map((section): Cut[] => {
-      const at = `${abbr} ${book}.${section.chapter}.${section.section}`;
+      const at = citeOf(rowId(section.chapter, section.section));
       const fixes = [...TEXT_FIXES[at] ?? []];
       const piece = (spans: Span[]): Part[] => {
         const text = textOf(spans);
@@ -112,7 +140,7 @@ export async function buildHistory(history: History): Promise<CollectionBuild> {
       if (fixes.length) throw new Error(`${at}: TEXT_FIXES not found: ${fixes.map(([from]) => from).join(", ")}`);
       return out;
     });
-    const aligned = align(words, tokensByBook.get(book) ?? [], {
+    const aligned = align(words, tokens, {
       variant: (at, surface, token) => {
         const key = `${at} ${surface}`;
         if (VARIANTS[key] !== token.form) return false;
@@ -127,7 +155,7 @@ export async function buildHistory(history: History): Promise<CollectionBuild> {
         return { at: "given", form: surface, lemma: given.lemma, postag: given.postag, relation: "", line: at };
       },
       extra: (token) => { // the first token of the section with that form
-        const key = `${abbr} ${token.line} ${token.form}`;
+        const key = `${citeOf(token.line)} ${token.form}`;
         if (!(key in EXTRA) || used.extra.has(key)) return false;
         used.extra.add(key);
         return true;
@@ -186,29 +214,30 @@ export async function buildHistory(history: History): Promise<CollectionBuild> {
       });
       const other = english[s]!;
       const keys = other.notes.map((note, k) => {
-        const key = `${history.noteKey}-${cite}-${k + 1}`;
+        const key = `${collection.noteKey}-${cite}-${k + 1}`;
         notes[key] = note;
         return key;
       });
       counts.notes += keys.length;
       const translation = other.blocks.map((block, b): TextUnit => {
         const unit: TextUnit = block.kind === "prose"
-          ? { key: `${history.noteKey}-${cite}-${b}`, kind: "prose", lines: [block.text] }
-          : { key: `${history.noteKey}-${cite}-${b}`, kind: "stanza", lines: block.lines };
+          ? { key: `${collection.noteKey}-${cite}-${b}`, kind: "prose", lines: [block.text] }
+          : { key: `${collection.noteKey}-${cite}-${b}`, kind: "stanza", lines: block.lines };
         return {
           ...unit,
           ...(b === 0 && section.speaker && other.speaker ? { speaker: other.speaker } : {}),
           ...(b === other.blocks.length - 1 && keys.length ? { notes: keys } : {}),
         };
       });
-      return { id: `${book}.${cite}`, sides: { grc: source, en: translation }, ...(section.paragraph ? {} : { continues: true }) };
+      const continues = info.paragraphMarks && !section.paragraph;
+      return { id: rowId(section.chapter, section.section), sides: { grc: source, en: translation }, ...(continues ? { continues: true } : {}) };
     });
     works.push({ slug: info.slug, rows, analyses: table.list, notes });
   }
 
   const unused = (what: string, keys: readonly string[], seen: ReadonlySet<string>) => {
     const missing = keys.filter((key) => !seen.has(key));
-    if (missing.length) throw new Error(`${history.id}: ${what} not used: ${missing.join(", ")}`);
+    if (missing.length) throw new Error(`${collection.id}: ${what} not used: ${missing.join(", ")}`);
   };
   unused("TEXT_FIXES", Object.keys(TEXT_FIXES), used.text);
   unused("VARIANTS", Object.keys(VARIANTS), used.variants);
@@ -219,10 +248,10 @@ export async function buildHistory(history: History): Promise<CollectionBuild> {
   unused("SECTION_NUMBERS", Object.keys(SECTION_NUMBERS), used.sections);
   return {
     works, lemmaTokens, noEntry: NO_ENTRY,
-    summary: [`  ${works.length} books, ${works.reduce((n, w) => n + w.rows.length, 0)} sections, ${counts.verse} passages of verse; ` +
+    summary: [`  ${works.length} works, ${works.reduce((n, w) => n + w.rows.length, 0)} sections, ${counts.verse} passages of verse; ` +
       `tokens: ${counts.tokens} in ${counts.words} printed words (${counts.divided} divided by GLAUx, ${counts.crasis} of them crases), ` +
       `${counts.patched} patched, ${counts.garbled} names lemmatized by their printed form, ${counts.deleted} deleted by the editor; ` +
-      `${history.translator}'s notes: ${counts.notes}`],
+      `${collection.translator}'s notes: ${counts.notes}`],
   };
 }
 
@@ -240,16 +269,19 @@ const untagged = (token: AgdtWord): boolean => !token.lemma || token.postag[0] =
  * The English sections in the Greek's order: the same chapters and sections, numbered alike but for those listed in
  * SECTION_NUMBERS (and Herodotus's preface, which the English numbers "pr" and the Greek "0").
  */
-function pairEnglish(english: Section<string>[], greek: readonly Section<Span[]>[], what: string,
+function pairEnglish(english: Section<string>[], greek: readonly Section<Span[]>[], citeOf: (greek: Section<Span[]>) => string,
   numbers: Readonly<Record<string, string>>, used: Set<string>): Section<string>[] {
-  if (english.length !== greek.length) throw new Error(`${what}: ${greek.length} Greek sections, ${english.length} English`);
-  return greek.map((g, s) => {
-    const e = english[s]!;
-    const at = `${what}.${g.chapter}.${g.section}`;
+  const paired = greek.map((g, s) => {
+    const e = english[s];
+    const at = citeOf(g);
     const want = numbers[at] ?? (g.section === "0" ? "pr" : g.section);
     if (at in numbers) used.add(at);
+    if (!e) throw new Error(`${at}: the English ends after ${english.length} sections`);
     if (e.chapter !== g.chapter || e.section !== want) throw new Error(`${at}: the English has ${e.chapter}.${e.section} here`);
     if (!e.blocks.length) throw new Error(`${at}: no English`);
     return e;
   });
+  const extra = english[greek.length];
+  if (extra) throw new Error(`${citeOf(greek.at(-1)!)}: the English goes on to ${extra.chapter}.${extra.section}`);
+  return paired;
 }
