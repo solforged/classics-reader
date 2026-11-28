@@ -75,6 +75,7 @@ const SYNTHETIC_SAMPLES: Readonly<Record<string, readonly string[]>> = {
     "VERB VerbForm=Ger",
     "PART Polarity=Neg",
     "X",
+    "X Foreign=Yes",
   ],
   san: [
     "NOUN Case=Ins|Gender=Masc|Number=Dual",
