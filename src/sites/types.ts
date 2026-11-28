@@ -10,6 +10,8 @@ export interface CitationLevel {
   list?: boolean;
   /** A listed level's outline entry shows the division's opening words when it has no heading text (chapters without titles). */
   opening?: boolean;
+  /** A sample value for the go-to box where values are not plain numbers, e.g. "m1" for a meter of Boethius. */
+  example?: string;
 }
 
 /** One column of the reader: a source text in the site's language or a translation. */

@@ -6,14 +6,14 @@ translation (in the public domain, except the Muqaddimah Reader's new one and Sv
 Pindar), one aligned stanza, verse, chapter or paragraph per row.
 
 The readers began as one author or work each ("The Homer Reader"). As they grow, a language's texts
-become one reader named for the language, with each author a collection in it: **Ancient Greek**
-is the first. The other readers keep their names until their languages gain more texts.
+become one reader named for the language, with each author a collection in it, as in **Ancient Greek**
+and **Latin**. The other readers keep their names until their languages gain more texts.
 
 - **The Edda Reader**: the Poetic and Prose Eddas in Old Norse.
 - **The Gītā Reader**: the Bhagavadgītā, all 18 chapters, in Sanskrit (IAST or Devanagari).
-- **The Aeneid Reader**: Vergil's Aeneid, book 1, in Latin.
-- **The Horace Reader**: Horace's Odes, all four books, in Latin.
-- **The Cicero Reader**: the four speeches *In Catilinam*, *De Senectute* and *De Amicitia*, in Latin.
+- **Latin**: Vergil’s Aeneid, book 1, Horace’s Odes, all four books, Cicero’s four speeches
+  *In Catilinam* and dialogues *De Senectute* and *De Amicitia*, and Boethius’s *Consolation of
+  Philosophy*, all five books.
 - **The Old English Reader**: *Apollonius of Tyre* and the West-Saxon Gospel of Mark.
 - **Ancient Greek**: Homer's Iliad and Odyssey, book 1 of each, Pindar's 45 victory odes, and the
   whole of Herodotus's Histories and Thucydides' Peloponnesian War.
@@ -143,23 +143,36 @@ The top-bar toggle shows the Sanskrit in Devanagari on every page (`packs/san/sc
 `src/scripts/script.ts`); text is still stored, searched and linked in IAST. Credits are in
 `corpora/gita/Sources.astro`.
 
-## The Aeneid Reader
+## Latin
+
+One reader at `/latin/`, with a page for each collection (`/latin/vergil/`, `/latin/horace/`,
+`/latin/cicero/` and `/latin/boethius/`). The collections share the dictionaries, inflection tables,
+lexicon and search. The combined site forwards the old `/aeneid/`, `/horace/` and `/cicero/`
+addresses to their collections and works.
+
+The annotation of Vergil, Horace and Cicero comes from the LASLA corpus (Université de Liège, via
+CIRCSE), **CC BY-NC-SA 4.0**: LASLA's data and the word data built from it are for non-commercial use
+only, with attribution and under the same licence. Boethius's is machine-tagged in LASLA's
+conventions and checked by hand (below), under the same licence.
+
+When LASLA's edition prints another word, candidates come from the readings LASLA gives that form
+elsewhere in the Latin texts.
+
+### Vergil
 
 The Latin is Greenough's text (1881) from Perseus, one row per paragraph of his, beside Theodore C.
 Williams's blank-verse English (1910), whose paragraphs Perseus numbers by the same Latin lines. Every
 fifth line is numbered; the go-to box and links accept a line inside a paragraph (`/aeneid-1/#1.23`), and
-the concordance cites lines. Lemma and morphology come from the LASLA corpus (Université de Liège, via
-CIRCSE), **CC BY-NC-SA 4.0**: the Aeneid Reader's Latin data is for non-commercial use only. LASLA
-follows another edition, so `corpora/aeneid/alignment.ts` pairs each printed word with LASLA's word on
+the concordance cites lines. LASLA follows another edition, so `corpora/latin/vergil/alignment.ts` pairs each printed word with LASLA's word on
 the same line: other spellings (*ruunt*, LASLA *ruont*) keep LASLA's annotation, and the fourteen words
 where Greenough prints another reading (`READINGS`) get candidate analyses LASLA gives the same form
-elsewhere in the Aeneid; five of them have none. Words joined by *-que*, *-ne* or *-ve* open one card
+elsewhere in the Latin texts. Words joined by *-que*, *-ne* or *-ve* open one card
 per word. The dictionary is Frieze's Aeneid vocabulary as revised by Dickinson College Commentaries (CC
 BY-SA 4.0), which DCC keyed to LASLA's lemmas; lemmas show its headword form (*canō*, *vir*), and
 where a lemma has several entries (*ut*), each LASLA homograph takes the entry with its Aeneid count and
 the panel opens the entries for the word's class. Lewis and Short (Perseus, CC BY-SA 4.0) follows,
 closed; it is open for a word Frieze lacks. Search ignores macrons, case, and v/u and j/i
-(`uirum` finds *virum*). Credits are in `corpora/aeneid/Sources.astro`.
+(`uirum` finds *virum*). Credits are in `corpora/latin/Sources.astro`.
 
 The word panel and lemma pages show the word's declension or conjugation from Wiktionary (CC BY-SA
 4.0), highlighting the clicked form and marking the forms LASLA attests. A verb's table holds every
@@ -172,18 +185,16 @@ LASLA and Wiktionary disagree about a word's degree (*prīmus* a superlative), t
 A form the text uses that the table lacks is shown in italics beside the table's (*superum* by
 *superōrum*, *olli* by *illī*).
 
-96.5% of the inflected words LASLA annotates get a Wiktionary table. The rest, mostly names
-Wiktionary has no Latin page for (*Hector*, *Eurus*), get a table of their attested forms when they
-have two or more.
+Words Wiktionary has no Latin page for, mostly names (*Hector*, *Eurus*), get a table of their
+attested forms when they have two or more.
 
-Vergil, Horace and Cicero share `packs/lat/data/wiktionary.jsonl.gz` (2.09 MB). Each reader uses its own
-LASLA lemmas and the participles and comparison forms their entries name. Normal builds check the
-SHA-256 of the uncompressed JSONL in `packs/lat/build/wiktionary.ts`; they need no Wiktionary download.
-To regenerate the shared extract, run `bun corpora/aeneid/fetch.ts --kaikki`. It caches the Latin dump
-under `.cache/sources/latin/` and fetches any missing LASLA inputs for the three readers. Review the
-changed tables before updating the pin.
+The shared extract `packs/lat/data/wiktionary.jsonl.gz` holds lemmas from all collections and the
+participles and comparison forms their entries name. Fetch checks the SHA-256 of the uncompressed
+JSONL in `packs/lat/build/wiktionary.ts`; it needs no Wiktionary download. To regenerate the extract,
+run `READER=latin bun run fetch --kaikki`. It caches the dump under `.cache/sources/latin/`. Review
+the changed tables before updating the pin.
 
-## The Horace Reader
+### Horace
 
 The Latin is Shorey and Laing's text (1919) from Perseus, one ode per work and one row per stanza,
 beside John Conington's rhymed English (1882), which keeps the Latin's line count. The fourteen odes
@@ -193,15 +204,10 @@ and line (`Carm. 1.9.5`).
 
 The annotation is LASLA's (**CC BY-NC-SA 4.0**), aligned an ode at a time, as LASLA divides the
 lines of 3.12 differently. Fifteen words where Shorey and Laing print another reading
-(`corpora/horace/alignment.ts`) get candidate analyses. A word broken across two lines (*u-*|*xorius*)
+(`corpora/latin/horace/alignment.ts`) get candidate analyses. A word broken across two lines (*u-*|*xorius*)
 opens from either part, and counts once for each.
 
-The dictionaries are Frieze's Aeneid vocabulary, matched to LASLA's homographs by their Aeneid
-counts (so the build reads LASLA's Aeneid too), and Lewis and Short, which gives the 13% of the
-Odes' words that Vergil does not use their entries: 99% of the words have one. Inflection tables
-come from the shared Latin Wiktionary extract.
-
-## The Cicero Reader
+### Cicero
 
 The four speeches against Catiline are Clark's Latin (1908) beside Yonge's English (1856), with
 Yonge's argument before each. *De Senectute* and *De Amicitia* are Falconer's Loeb (1923), Latin
@@ -215,8 +221,39 @@ LASLA's annotation (**CC BY-NC-SA 4.0**) follows other editions, so each section
 analysis unless LASLA writes the printed form elsewhere as another form. Other words, about 1%, get
 the analyses LASLA gives the same form elsewhere.
 
-The conversion damages twenty joined forms (*nonne*, *etsi*), which `repairLasla` restores. Frieze
-and Lewis and Short between them define 99.6% of the words.
+The conversion damages twenty joined forms (*nonne*, *etsi*), which `repairLasla` restores.
+
+### Boethius
+
+The *Consolation of Philosophy*, one work per book, is Rand's Latin beside the English of "I. T."
+(1609) as Stewart revised it, facing each other in the Loeb of 1918, from Project Gutenberg's
+transcription (#13316, pinned by hash). Its 78 sections keep their numbering: a meter is one row,
+its lines numbered (`Cons. 1.m1.5`); a prose is divided into passages, grouped by hand
+(`corpora/latin/boethius/data/rows/`), that end where the Latin and the English reach the same point
+(`Cons. 4.p6.3`), 270 rows in all.
+
+¶ marks a passage that opens one of Rand's paragraphs; where I. T. runs the end of a paragraph into
+a Greek quotation set apart (I.p5, III.p6, IV.p6, V.p3), the passage holds both. The transcription
+gives the Greek in Latin letters, which `GREEK` in `edition.ts` replaces with the Loeb's Greek; Greek
+words get no analysis.
+
+`LATIN_FIXES` mends two misreadings of the Loeb (*potent* for *poterit*, IV.p6; *leuata* for
+*leuato*, V.m5), checked against the scan. Rand's apparatus is left out; Stewart's 77 notes open
+from the English.
+
+No hand-annotated Boethius exists, so the morphology is machine-tagged: UDPipe 2 with the model
+trained on LASLA's annotation (`latin-circse-ud-2.17-251125`; the service marks its output CC
+BY-NC-SA), normalized to LASLA's features and spellings of lemmas, then checked by hand word by word
+(lemma, part of speech, features, LASLA's homograph number) and made consistent across the sections.
+
+An independent reading of 2,360 sampled words after that corrected 200 (8.5%), mostly features LASLA
+sets by convention (about 2% changed the analysis), so all 25,062 words were read a second time (467
+corrections). A last independent reading of 2,101 other sampled words found 10 errors of analysis
+(0.5%) and 10 of convention, which were corrected.
+
+The CoNLL-U is vendored in `corpora/latin/boethius/data/conllu/`, one file per section, pinned
+together by `ANNOTATION_SHA`. Lemmas are looked up in Lewis and Short and Wiktionary as for the other
+Latin texts. Credits are in `corpora/latin/boethius/Sources.astro`.
 
 ## The Old English Reader
 
@@ -234,7 +271,7 @@ the rest, and a hand-written glossary (`corpora/oldenglish/names.ts`) the 98 nam
 length marks and case and accepts *th* for þ and ð and *ae* for æ (`thaet` finds *þæt*). Credits are
 in `corpora/oldenglish/Sources.astro`.
 
-The word panel and lemma pages show Wiktionary's declension or conjugation, as in the Aeneid Reader,
+The word panel and lemma pages show Wiktionary's declension or conjugation, as in Latin,
 from the same pinned kaikki.org file. Spellings the table lacks are shown in italics beside its own
 (*hi* by *hīe*, *synt* by *sind*). A spelling Wiktionary only points from (*eal*) takes its target's
 table (*eall*).
@@ -260,7 +297,7 @@ Liddell and LSJ (Perseus, CC BY-SA), with LSJ's longest entries cut after a whol
 subscript: GLAUx's *ἀποθνῄσκω*) says so. Names may lack an entry, as most of Pindar's do; any other lemma without one must be listed in a collection's
 `NO_ENTRY`.
 
-The word panel and lemma pages show Wiktionary's declension or conjugation, as in the Aeneid Reader.
+The word panel and lemma pages show Wiktionary's declension or conjugation, as in Latin.
 Where Wiktionary gives an Epic table beside the Attic one, the two are tabs, opening on the one that
 has the clicked form; other dialects are left out. A verb's table holds every tense, mood and voice
 Wiktionary gives, the dual where it has one, and its participles, declined from their own entries.
@@ -577,12 +614,9 @@ READER=gita bun run fetch   # DCS chapters, DCS dictionary, Besant pages → .ca
 READER=gita bun run data    # → generated/gita/
 bun run build:gita          # → dist/gita/ (READER=gita astro build)
 
-READER=aeneid bun run fetch # LASLA's 12 Aeneid books, Perseus Latin and English, Frieze, Lewis and Short → .cache/sources/aeneid; the Wiktionary extract is in the repo
-READER=aeneid bun run data  # → generated/aeneid/
-bun run build:aeneid        # → dist/aeneid/
-
-READER=horace bun run fetch # LASLA's Odes and Aeneid, Perseus Latin and English, Frieze, Lewis and Short → .cache/sources/horace; the Wiktionary extract is in the repo
-READER=cicero bun run fetch # the same for Cicero's six works
+READER=latin bun run fetch  # LASLA, Perseus texts, Frieze, Lewis and Short → .cache/sources/latin
+READER=latin bun run data   # → generated/latin/
+bun run build:latin        # → dist/latin/
 
 READER=oldenglish bun run fetch  # ISWOC, Bosworth–Toller, Wiktionary, Thorpe, KJV (about 230 MB)
 READER=greek bun run fetch       # Autenrieth, Middle Liddell, LSJ, and each collection's texts and annotation (about 340 MB); the Wiktionary extract is in the repo
@@ -603,7 +637,7 @@ bun run preview:site   # serve dist/site/ (library at /, readers at /<id>/)
 bun run deploy:pages -- --no-data   # build for GitHub Pages and publish it
 
 bun run pack           # SQLite packs (.db, .db.zst, catalog.json) from generated/ → dist/packs/
-bun run pack aeneid greek         # pack specific readers (add --no-fts to omit FTS5)
+bun run pack latin greek         # pack specific readers (add --no-fts to omit FTS5)
 bun run app:dev        # offline-first web shell dev server (serves dist/packs/ at /packs/)
 bun run app:build      # build offline-first web shell → dist/app/
 bun run app:preview    # preview dist/app/ with dist/packs/
@@ -764,26 +798,21 @@ scripts/core/        what every build shares: outputs, data types, analysis tabl
   Besant's extra verse 13.1 (`english-alignment.ts`) and his Devanagari against DCS
   (`surface-alignment.ts`). It fails if a verse is missing or repeated on either side, or on a
   morphology value with no English label.
-- `corpora/aeneid/`: the Aeneid build: pinned and hash-checked sources (`sources.ts`), Perseus TEI
-  for Greenough and Williams (`lib/perseus.ts`), and the word-by-word pairing with LASLA
-  (`alignment.ts`). It fails if a line's word count differs from LASLA's, if Greenough's and
-  Williams's paragraphs differ, or if a listed reading is no longer in the text.
-- `corpora/cicero/`: the Cicero build, of the same shape. Its parser (`lib/perseus.ts`) reads
-  sections marked as divisions or as milestones. It fails if the Latin, the English and LASLA
-  number their sections differently.
-- `corpora/horace/`: the Odes build, of the same shape. It fails if an ode's word count differs from
-  LASLA's, if Conington's odes or line counts change, or if a listed reading is no longer in the text.
+- `corpora/latin/`: one reader with `vergil/`, `horace/`, `cicero/` and `boethius/` collections, each
+  pinning its sources in `sources.ts`. The first three parse Perseus TEI and align printed words to
+  LASLA by line, ode and section; Boethius reads Gutenberg's text and its vendored CoNLL-U. The
+  shared build matches Frieze's entries and combines the collections for lexicon, tables and search.
 - `corpora/greek/`: a reader of several collections, one directory each (see below).
 - `corpora/oldenglish/`, `corpora/tanakh/`, `corpora/analects/`,
-  `corpora/machiavelli/`, `corpora/muqaddimah/`: the same shape as the Aeneid (pinned `sources.ts`,
-  `fetch.ts`, parsers in `lib/`, exception tables in `alignment.ts`, plus `names.ts` for Old English
-  names; Machiavelli's build is `build.ts`, which runs
-  `principe.ts`, `arte.ts` and `discorsi.ts`, the last for the *Discorsi*'s four works). Each build
-  stops on an unexplained difference between its texts, on a morphology value with no English label,
-  and on an exception it does not use. The Muqaddimah's `tools/` hold the annotation pipeline
-  (`annotate.py`, `camel_run.py` and the patch tables), `check.ts` (the CoNLL-U against the OpenITI
-  paragraphs), `pins.ts` (rewrites the pin block of `sources.ts`) and `extract.ts` (the Wiktionary
-  extract); its English is `data/en/<unit>.tsv`, one line per row, with translator's notes in
+  `corpora/machiavelli/`, `corpora/muqaddimah/`: reader-level builds (pinned `sources.ts`,
+  `fetch.ts`, parsers in `lib/`, exception tables in `alignment.ts`, Old English `names.ts`;
+  Machiavelli's `build.ts` runs `principe.ts`, `arte.ts` and `discorsi.ts`). Each build stops on an
+  unexplained difference between its texts, on a morphology value with no English label, and on an
+  exception it does not use.
+- `corpora/muqaddimah/tools/`: the annotation pipeline (`annotate.py`, `camel_run.py` and the patch
+  tables), `check.ts` (the CoNLL-U against the OpenITI paragraphs), `pins.ts` (rewrites the pin
+  block of `sources.ts`) and `extract.ts` (the Wiktionary extract). The English is
+  `corpora/muqaddimah/data/en/<unit>.tsv`, one line per row, with translator's notes in
   `data/notes.tsv`.
 - `src/pages/`: home, works and collection pages (`[slug]`, rendering `src/components/WorkPage.astro`
   or `CollectionPage.astro`), search, lexicon, sources.

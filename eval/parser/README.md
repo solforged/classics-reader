@@ -16,7 +16,7 @@ Use `--generated PATH` for a different output directory. The scorer exits nonzer
 
 | Printed source and annotation | Written words with all first-choice lemmas correct, in order | First-choice lemma, by grammatical word | POS | Requested features |
 |---|---:|---:|---:|---:|
-| [Greenough / LASLA](../../corpora/aeneid/sources.ts), *Aeneid* 1.1–4 and 1.8–11 | 52/53 | 56/57 | 48/52 | 118/143 |
+| [Greenough / LASLA](../../corpora/latin/vergil/sources.ts), *Aeneid* 1.1–4 and 1.8–11 | 52/53 | 56/57 | 48/52 | 118/143 |
 | [Besant / DCS](../../corpora/gita/sources.ts), *Gītā* 1.1–2 and 2.22–23 | 43/46 | 57/60 | 40/47 | 119/129 |
 | [OpenITI Shaḥāda/Zakkār / project CoNLL-U](../../corpora/muqaddimah/sources.ts), *Muqaddima*, preface §3 and start of §5 | 27/37 | 39/49 | 34/42 | 56/89 |
 

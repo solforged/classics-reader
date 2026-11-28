@@ -6,7 +6,7 @@ From the repository root, make the three tab-separated worksheets with `jq`:
 
 ```sh
 mkdir -p .cache/parser-review
-for reader in aeneid gita muqaddimah; do
+for reader in latin gita muqaddimah; do
   jq -r --arg r "$reader" '
     (["work", "cite", "unit", "line", "word", "surface", "context", "parts", "evidence or uncertainty"] | @tsv),
     (.[] | select(.reader == $r) | . as $p | (.words | map(.surface) | join(" ")) as $context |

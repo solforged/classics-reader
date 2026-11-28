@@ -20,12 +20,6 @@
 
 **Build:** [Burnet’s Greek and Fowler’s English](https://github.com/PerseusDL/canonical-greekLit/tree/master/data/tlg0059/tlg002) have Stephanus markers. Keep both page-letter addresses reachable without pretending the English sentence ends there. Test go-to, copied link and concordance. Use LSJ; check GLAUx for this edition or annotate the passage and review its particles. This settles the citation question for more dialogues.
 
-## Boethius, *The Consolation of Philosophy* · late Latin
-
-**First read:** Book I, meter 1 and prose 1: Lady Philosophy interrupts a prisoner’s lament.
-
-**Build:** the [1918 bilingual volume](https://www.gutenberg.org/ebooks/13316) includes I.T.’s English revised by H. F. Stewart. Give `I.m.1` and `I.p.1` distinct destinations. Use existing stanza and prose units; keep the song whole and align the prose by paragraph. Review late philosophical senses against Lewis and Short. Budget for checked annotation rather than assuming LASLA covers it.
-
 ## Boccaccio, *Decameron* · medieval Italian
 
 **First read:** VI.4, Chichibio and the crane. A cook talks his way out of serving a one-legged bird.

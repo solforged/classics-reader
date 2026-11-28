@@ -39,9 +39,7 @@ export interface SectionInfo {
 export const READERS = {
   edda: { pack: "non", section: "classics" },
   gita: { pack: "san", section: "classics" },
-  aeneid: { pack: "lat", section: "classics" },
-  horace: { pack: "lat", section: "classics" },
-  cicero: { pack: "lat", section: "classics" },
+  latin: { pack: "lat", section: "classics" },
   greek: { pack: "grc", section: "classics" },
   oldenglish: { pack: "ang", section: "classics" },
   analects: { pack: "lzh", section: "classics" },
@@ -62,6 +60,9 @@ export type ReaderId = keyof typeof READERS;
  * to the collection's page and /<id>/<work>/ to the work's.
  */
 export const MOVED: Readonly<Record<string, { reader: ReaderId; collection: string }>> = {
+  aeneid: { reader: "latin", collection: "vergil" },
+  horace: { reader: "latin", collection: "horace" },
+  cicero: { reader: "latin", collection: "cicero" },
   homer: { reader: "greek", collection: "homer" },
   pindar: { reader: "greek", collection: "pindar" },
 };
