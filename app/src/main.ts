@@ -1,19 +1,31 @@
 // Offline-first Classics Reader v2 entry point & hash router.
 import "./app.css";
-import "./manuscript.css";
 import { MOVED } from "../../src/sites/registry";
 import { db } from "./db.client";
-import { applyManuscriptAttrs, clearManuscriptAttrs } from "./manuscript";
+import { applyManuscriptAttrs, clearManuscriptAttrs, hasManuscript } from "./manuscript";
 import { esc } from "./render";
-import { appState, fetchCatalog, getManuscriptEnabled, isReaderInstalled, syncInstalled } from "./state";
+import {
+  appState,
+  fetchCatalog,
+  findCatalogReader,
+  getManuscriptEnabled,
+  isReaderInstalled,
+  isWorkInstalled,
+  syncInstalled,
+  toast,
+} from "./state";
 import { renderAutoInstall, renderLibrary, renderReaderContents } from "./views/library";
-import { renderWorkView } from "./views/reader";
-import { renderLemmaDetail, renderLexicon, renderSearch } from "./views/reference";
-import { renderGlobalReview, renderStudyRoom } from "./views/study";
 
 const root = document.getElementById("app")!;
 let activeCleanup: (() => void) | null = null;
 let routeSeq = 0;
+let manuscriptCssPromise: Promise<unknown> | null = null;
+
+function ensureManuscriptCss(readerId: string): Promise<unknown> | null {
+  if (!hasManuscript(readerId)) return null;
+  if (!manuscriptCssPromise) manuscriptCssPromise = import("./manuscript.css");
+  return manuscriptCssPromise;
+}
 
 function parseHash(): { path: string; params: URLSearchParams } {
   const raw = location.hash.replace(/^#/, "") || "/";
@@ -43,6 +55,8 @@ async function renderRoute(): Promise<void> {
       return;
     }
     if (segs[0] === "review") {
+      const { renderGlobalReview } = await import("./views/study");
+      if (seq !== routeSeq) return;
       finish(await renderGlobalReview(root));
       return;
     }
@@ -53,33 +67,79 @@ async function renderRoute(): Promise<void> {
       const nextHash = `#/${[readerId, ...segs.slice(1)].map(encodeURIComponent).join("/")}${qs ? `?${qs}` : ""}`;
       history.replaceState(null, "", nextHash);
     }
-    if (!isReaderInstalled(readerId)) {
-      finish(await renderAutoInstall(root, readerId, location.hash));
-      return;
-    }
-    const initialCantica = segs[1] === "read" && segs[2] ? segs[2].split("-")[0] : "index";
-    applyManuscriptAttrs(readerId, getManuscriptEnabled(), initialCantica);
+
+    const catReader = findCatalogReader(readerId);
+    const isSplit = Boolean(catReader?.collections?.length);
+
+    // Reader contents (#/<reader>) opens directly for collection-split readers even before downloading any part.
     if (segs.length === 1) {
+      if (!isReaderInstalled(readerId) && !isSplit) {
+        finish(await renderAutoInstall(root, readerId, location.hash));
+        return;
+      }
+      await ensureManuscriptCss(readerId);
+      if (seq !== routeSeq) return;
+      applyManuscriptAttrs(readerId, getManuscriptEnabled(), "index");
       finish(await renderReaderContents(root, readerId));
       return;
     }
+
+    // Work reading view (#/<reader>/read/<slug>) auto-installs only the owning collection when split.
     if (segs[1] === "read" && segs[2]) {
-      finish(await renderWorkView(root, readerId, segs[2], params.get("cite") ?? undefined, params.get("w") ?? undefined));
+      const workSlug = segs[2];
+      if (!isWorkInstalled(readerId, workSlug)) {
+        finish(await renderAutoInstall(root, readerId, location.hash, workSlug));
+        return;
+      }
+      const [, { renderWorkView }] = await Promise.all([
+        ensureManuscriptCss(readerId),
+        import("./views/reader"),
+      ]);
+      if (seq !== routeSeq) return;
+      applyManuscriptAttrs(readerId, getManuscriptEnabled(), workSlug.split("-")[0]);
+      finish(await renderWorkView(root, readerId, workSlug, params.get("cite") ?? undefined, params.get("w") ?? undefined));
       return;
     }
+
+    // Reference & Study views require at least one installed pack/collection.
+    if (!isReaderInstalled(readerId)) {
+      if (isSplit) {
+        toast("Download a collection first to use lexicon, search, or study.");
+        await ensureManuscriptCss(readerId);
+        if (seq !== routeSeq) return;
+        applyManuscriptAttrs(readerId, getManuscriptEnabled(), "index");
+        finish(await renderReaderContents(root, readerId));
+        return;
+      }
+      finish(await renderAutoInstall(root, readerId, location.hash));
+      return;
+    }
+
+    await ensureManuscriptCss(readerId);
+    if (seq !== routeSeq) return;
+    applyManuscriptAttrs(readerId, getManuscriptEnabled(), "index");
+
     if (segs[1] === "lexicon") {
+      const { renderLexicon } = await import("./views/reference");
+      if (seq !== routeSeq) return;
       finish(await renderLexicon(root, readerId, params.get("q") ?? ""));
       return;
     }
     if (segs[1] === "lemma" && segs[2]) {
+      const { renderLemmaDetail } = await import("./views/reference");
+      if (seq !== routeSeq) return;
       finish(await renderLemmaDetail(root, readerId, Number(segs[2])));
       return;
     }
     if (segs[1] === "search") {
+      const { renderSearch } = await import("./views/reference");
+      if (seq !== routeSeq) return;
       finish(await renderSearch(root, readerId, params.get("q") ?? ""));
       return;
     }
     if (segs[1] === "study") {
+      const { renderStudyRoom } = await import("./views/study");
+      if (seq !== routeSeq) return;
       finish(await renderStudyRoom(root, readerId, params.get("tab") ?? undefined));
       return;
     }

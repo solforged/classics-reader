@@ -9,8 +9,10 @@ import {
   appState,
   getManuscriptEnabled,
   go,
+  isCollectionInstalled,
   isReaderInstalled,
   readerEntryHash,
+  removeCollectionPack,
   syncInstalled,
   toast,
   toggleTheme,
@@ -387,10 +389,17 @@ export function openCommandPalette(): void {
     if (appState.catalog) {
       for (const r of appState.catalog.readers) {
         if (ql && !`${r.name} ${r.shortName} ${r.language}`.toLowerCase().includes(ql)) continue;
+        const cols = r.collections;
+        const offlineNote = cols?.length
+          ? (() => {
+            const n = cols.filter((c) => isCollectionInstalled(r.id, c.id)).length;
+            return n === cols.length ? " · Offline" : n > 0 ? ` · ${n}/${cols.length} offline` : "";
+          })()
+          : (isReaderInstalled(r.id) ? " · Offline" : "");
         out.push({
           title: r.name,
-          hint: `${r.language}${isReaderInstalled(r.id) ? " · Offline" : ""}`,
-          run: () => go(readerEntryHash(r)),
+          hint: `${r.language}${offlineNote}`,
+          run: () => go(cols?.length ? `#/${encodeURIComponent(r.id)}` : readerEntryHash(r)),
         });
       }
     }
@@ -509,11 +518,22 @@ export function openStorageModal(): void {
           <tbody>
             ${corpusPacks.map((p) => {
               const cat = appState.catalog?.readers.find((r) => r.id === p.packId);
+              const colIds = p.collections ? Object.keys(p.collections) : [];
+              const colRows = colIds.length > 1
+                ? colIds.map((cid) => {
+                  const colInfo = cat?.collections?.find((c) => c.id === cid);
+                  return `<tr class="storage-sub-row">
+                    <td>${esc(colInfo?.title ?? cid)}</td>
+                    <td class="num muted">collection</td>
+                    <td class="num"><button class="text-action muted-action" type="button" data-rm-col-reader="${esc(p.packId)}" data-rm-col="${esc(cid)}" data-rm-pack="${esc(cat?.pack ?? "")}">Remove</button></td>
+                  </tr>`;
+                }).join("")
+                : "";
               return `<tr>
                 <td>${esc(cat?.name ?? p.packId)}</td>
                 <td class="num">${formatBytes(p.bytes)}</td>
-                <td class="num"><button class="text-action muted-action" type="button" data-rm-reader="${esc(p.packId)}" data-rm-pack="${esc(cat?.pack ?? "")}">Remove</button></td>
-              </tr>`;
+                <td class="num"><button class="text-action muted-action" type="button" data-rm-reader="${esc(p.packId)}" data-rm-pack="${esc(cat?.pack ?? "")}">${colIds.length > 1 ? "Remove all" : "Remove"}</button></td>
+              </tr>${colRows}`;
             }).join("")}
           </tbody>
         </table>`
@@ -551,7 +571,19 @@ export function openStorageModal(): void {
         syncInstalled(installed);
         toast("Removed offline pack");
         renderInner();
-        if (location.hash === "" || location.hash === "#/") void appState.renderRoute();
+        if (location.hash === "" || location.hash === "#/" || location.hash.startsWith(`#/${encodeURIComponent(btn.dataset.rmReader!)}`)) {
+          void appState.renderRoute();
+        }
+      });
+    });
+
+    backdrop.querySelectorAll<HTMLButtonElement>("[data-rm-col]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const ok = await removeCollectionPack(btn.dataset.rmColReader!, btn.dataset.rmCol!, btn.dataset.rmPack ?? "");
+        if (!ok) return;
+        toast("Removed collection");
+        renderInner();
+        void appState.renderRoute();
       });
     });
 
