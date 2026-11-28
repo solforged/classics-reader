@@ -8,6 +8,11 @@ export const SECTIONS = [
     byLanguage: true,
   },
   {
+    id: "bible",
+    title: "The Bible",
+    subtitle: "The Hebrew Bible and the New Testament in their original languages and their early translations",
+  },
+  {
     id: "left",
     title: "Marx & the Radical Left",
     subtitle: "Marxism, empiriomonism, proletarian culture, and revolutionary avant-garde",
@@ -43,13 +48,15 @@ export const READERS = {
   greek: { pack: "grc", section: "classics" },
   oldenglish: { pack: "ang", section: "classics" },
   analects: { pack: "lzh", section: "classics" },
-  tanakh: { pack: "hbo", section: "classics" },
   dante: { pack: "ita", section: "classics" },
   machiavelli: { pack: "ita", section: "classics" },
   muqaddimah: { pack: "ara", section: "classics" },
-  slavonic: { pack: "chu", section: "classics" },
-  gothic: { pack: "got", section: "classics" },
   nibelungen: { pack: "gmh", section: "classics" },
+  // The Bible: the originals, then the translations in the order they were made.
+  tanakh: { pack: "hbo", section: "bible" },
+  greeknt: { pack: "grc", section: "bible" },
+  gothic: { pack: "got", section: "bible" },
+  slavonic: { pack: "chu", section: "bible" },
   bogdanov: { pack: "rus", section: "left" },
 } as const satisfies Readonly<Record<string, { pack: string; section: SectionId }>>;
 
