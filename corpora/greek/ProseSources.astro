@@ -6,8 +6,8 @@ import type { ProseAnnotation } from "./prose";
 
 interface Props {
   annotation: ProseAnnotation;
-  /** GLAUx's file ("0016-001"), or the first and last of its files. */
-  glauxFiles: readonly [string] | readonly [first: string, last: string];
+  /** GLAUx's file ("0016-001"), each of its files ("0032-001", "0032-006"), or the first and last of a run of them. */
+  glauxFiles: readonly string[] | { first: string; last: string };
   glauxCommit: string;
   /** How much of the work GLAUx's annotators checked by hand, e.g. "nearly half its sentences"; none when they checked none. */
   manual?: string;
@@ -56,9 +56,9 @@ const CC_BY_SA = "https://creativecommons.org/licenses/by-sa/4.0/";
     Every word’s lemma and morphology come from <a href="https://github.com/alekkeersmaekers/glaux">GLAUx</a>, the
     Greek Language Automated corpus (Alek Keersmaekers, KU Leuven; release 2.1,{" "}
     <a href="https://doi.org/10.5281/zenodo.17295426">10.5281/zenodo.17295426</a>),{" "}
-    {glauxFiles.length === 1
-      ? <>file <code>{glauxFiles[0]}</code></>
-      : <>files <code>{glauxFiles[0]}</code> to <code>{glauxFiles[1]}</code></>},
+    {"first" in glauxFiles
+      ? <>files <code>{glauxFiles.first}</code> to <code>{glauxFiles.last}</code></>
+      : <>{glauxFiles.length === 1 ? "file" : "files"}{glauxFiles.map((file, i) => <>{i ? " and " : " "}<code>{file}</code></>)}</>},
     pinned to commit <code>{glauxCommit}</code>, licensed <a href={CC_BY_SA}>CC BY-SA 4.0</a>. GLAUx annotates the
     same Perseus text.{" "}
     {manual
