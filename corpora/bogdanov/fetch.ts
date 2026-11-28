@@ -5,22 +5,28 @@ import { join } from "node:path";
 import { pack } from "../../packs/rus";
 import { cacheDir, fetchPinned, keepWiktionary } from "../../scripts/core/fetch";
 import { parseConlluUnit } from "./lib/conllu";
-import { CONLLU_SHA, KAIKKI_URL, MIRRORS, SOURCES, WIKTIONARY_SHA } from "./sources";
+import { CONLLU_SHA, KAIKKI_URL, MIRRORS, SOURCES, TEKTOLOGY_CONLLU_SHA, WIKTIONARY_SHA } from "./sources";
+import { TEKTOLOGY_DATA } from "./tektology";
 
 export const CACHE = cacheDir("bogdanov");
 export const DATA = join(import.meta.dir, "data");
 export const WIKTIONARY = join(DATA, "wiktionary.jsonl");
+
+/** Every vendored CoNLL-U unit: [unit, path, pinned SHA-256]. */
+export const CONLLU_UNITS: readonly (readonly [string, string, string])[] = [
+  ...Object.entries(CONLLU_SHA).map(([unit, sha]) => [unit, join(DATA, "conllu", `${unit}.conllu`), sha] as const),
+  ...Object.entries(TEKTOLOGY_CONLLU_SHA).map(([unit, sha]) => [unit, join(TEKTOLOGY_DATA, "conllu", `${unit}.conllu`), sha] as const),
+];
 
 const sha256 = (bytes: Uint8Array): string => new Bun.CryptoHasher("sha256").update(bytes).digest("hex");
 
 if (import.meta.main) {
   const force = process.argv.includes("--force");
   await fetchPinned({ reader: "bogdanov", sources: SOURCES, mirrors: MIRRORS }, force);
-  for (const [unit, expected] of Object.entries(CONLLU_SHA)) {
-    const path = join(DATA, "conllu", `${unit}.conllu`);
+  for (const [unit, path, expected] of CONLLU_UNITS) {
     const actual = sha256(await Bun.file(path).bytes());
-    if (actual !== expected) throw new Error(`corpora/bogdanov/data/conllu/${unit}.conllu: SHA-256 ${actual}, expected ${expected}`);
-    console.log(`checked corpora/bogdanov/data/conllu/${unit}.conllu`);
+    if (actual !== expected) throw new Error(`${unit}.conllu: SHA-256 ${actual}, expected ${expected}`);
+    console.log(`checked ${unit}.conllu`);
   }
   await keepWiktionary({
     reader: "bogdanov",
@@ -31,8 +37,8 @@ if (import.meta.main) {
     fold: pack.fold,
     keys: async () => {
       const keys = new Set<string>();
-      for (const unit of Object.keys(CONLLU_SHA)) {
-        const text = await Bun.file(join(DATA, "conllu", `${unit}.conllu`)).text();
+      for (const [unit, path] of CONLLU_UNITS) {
+        const text = await Bun.file(path).text();
         for (const par of parseConlluUnit(text, unit)) {
           for (const sent of par.sentences) {
             for (const surf of sent.surfaces) {

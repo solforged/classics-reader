@@ -1,7 +1,9 @@
 // Corpus-specific philosophical and technical glossary for Bogdanov's Empiriomonism: covers Bogdanov/Avenarius
 // coinages and technical compounds that Wiktionary omits or only glosses generically (e.g. эмпириомонизм,
-// иннервационный, жизнеразность, подстановка, психофизический).
+// иннервационный, жизнеразность, подстановка, психофизический). Tektology's coinages come from the term base
+// (lib/termbase.ts), so that the word panel gives the same renderings as the translation.
 import type { Article } from "../../../src/lib/dict";
+import { TERMS } from "./termbase";
 
 interface GlossaryItem {
   head: string;
@@ -139,7 +141,9 @@ const ITEMS: readonly GlossaryItem[] = [
 
 export function buildGlossary(fold: (s: string) => string): Map<string, { article: Article; gloss: string }> {
   const map = new Map<string, { article: Article; gloss: string }>();
-  for (const item of ITEMS) {
+  const terms = TERMS.flatMap((t) => (t.glossary ? [t.glossary] : []));
+  for (const item of [...ITEMS, ...terms]) {
+    if (map.has(fold(item.head))) throw new Error(`glossary: "${item.head}" is defined twice`);
     map.set(fold(item.head), {
       article: {
         head: item.head,

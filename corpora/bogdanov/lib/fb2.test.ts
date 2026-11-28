@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { cleanParagraphText, parseFb2Essay } from "./fb2";
+import { cleanParagraphText, parseFb2Chapter, parseFb2Essay } from "./fb2";
 
 describe("Bogdanov FB2 parser", () => {
   test("cleans editorial asterisks and missing ellipsis spacing", () => {
@@ -35,5 +35,48 @@ describe("Bogdanov FB2 parser", () => {
       { n: 2, text: "Эмпириокритицизм — форма позитивизма.", noteIds: ["n_1"] },
     ]);
     expect(essay.notes.get("n_1")).toBe("Термин принадлежит Авенариусу.");
+  });
+
+  const tektology = (inner: string) => `<?xml version="1.0" encoding="utf-8"?>
+<FictionBook xmlns="http://www.gribuser.ru/xml/fictionbook/2.0" xmlns:l="http://www.w3.org/1999/xlink">
+  <body>
+    <section><title><p>Том 1</p></title>
+      <section><title><p>Глава 3. Основные</p><p>механизмы</p></title>${inner}</section>
+    </section>
+  </body>
+  <body name="notes">
+    <section id="n_5"><title><p>5</p></title><p>Примечание автора<a l:href="#c_2"><sup>{2}</sup></a>.</p></section>
+  </body>
+</FictionBook>`;
+
+  test("cuts a chapter at its innermost sections, numbering paragraphs through the chapter", () => {
+    const chapter = parseFb2Chapter(tektology(`
+      <section><title><p>А. Механизм формирующий</p></title>
+        <section><title><p>§ 1. Конъюгация</p></title>
+          <p>Первый.<a l:href="#n_5" type="note">[5]</a></p>
+          <subtitle>1.</subtitle><empty-line/>
+          <p>Второй<a l:href="#c_1"><sup>{1}</sup></a>.</p>
+        </section>
+        <section><title><p>§ 2. Цепная связь</p></title><p>Третий.</p></section>
+      </section>`), "Глава 3.");
+    expect(chapter.title).toEqual(["Глава 3. Основные", "механизмы"]);
+    expect(chapter.parts).toEqual([
+      [
+        { kind: "head", text: "А. Механизм формирующий" },
+        { kind: "head", text: "§ 1. Конъюгация" },
+        { kind: "par", n: 1, text: "Первый.", noteIds: ["n_5"] },
+        { kind: "head", text: "1." },
+        { kind: "par", n: 2, text: "Второй.", noteIds: ["c_1"] },
+      ],
+      [{ kind: "head", text: "§ 2. Цепная связь" }, { kind: "par", n: 3, text: "Третий.", noteIds: [] }],
+    ]);
+    expect(chapter.notes.get("n_5")).toBe("Примечание автора.");
+  });
+
+  test("refuses what the reader cannot show yet and § subtitles inside a part", () => {
+    expect(() => parseFb2Chapter(tektology("<p>Текст.</p><poem><stanza><v>Стих</v></stanza></poem>"), "Глава 3."))
+      .toThrow("unsupported <poem>");
+    expect(() => parseFb2Chapter(tektology("<subtitle>§ 2. Далее</subtitle><p>Текст.</p>"), "Глава 3."))
+      .toThrow("needs a part of its own");
   });
 });

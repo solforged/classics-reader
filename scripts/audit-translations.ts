@@ -9,6 +9,9 @@
 //   4. Muqaddimah (AI-assisted English + translator's notes): row completeness, en/ar word-ratio bounds,
 //      LLM hedging/bowdlerization marker scan, and verification that every "The edition prints <Arabic>"
 //      note quotation actually occurs verbatim in that row's CoNLL-U Arabic text.
+//   5. Bogdanov (AI-assisted English of Empiriomonism and Tektology): row completeness against the CoNLL-U, en/ru
+//      word-ratio bounds, Cyrillic left in the English, the hedging scan, and Tektology's locked term base
+//      (corpora/bogdanov/lib/termbase.ts).
 //
 // Usage:
 //   bun run audit:translations                    # run all local + cached upstream checks
@@ -20,6 +23,10 @@ import { join } from "node:path";
 import { ARTE_BOOKS, ARTE_WIKISOURCE, PRINCE_UNITS } from "../corpora/machiavelli/sources";
 import { DISCORSI_SECTIONS } from "../corpora/machiavelli/discorsi-sources";
 import { loadUnits, readEnglish, readNotes } from "../corpora/muqaddimah/lib/units";
+import { parseConlluUnit } from "../corpora/bogdanov/lib/conllu";
+import { missingTerms } from "../corpora/bogdanov/lib/termbase";
+import { CONLLU_SHA as BOGDANOV_CONLLU, TEKTOLOGY_CONLLU_SHA } from "../corpora/bogdanov/sources";
+import { TEKTOLOGY_WORKS } from "../corpora/bogdanov/tektology";
 import { ROOT } from "./core/outputs";
 
 export interface CheckResult {
@@ -653,12 +660,85 @@ async function auditMuqaddimah(): Promise<CheckResult> {
   };
 }
 
+const BOGDANOV_DATA = join(ROOT, "corpora", "bogdanov", "data");
+
+/** The hedge markers in `en` that the Russian `ru` does not license (так называемый is a literal “so-called”). */
+export function bogdanovHedges(ru: string, en: string): string[] {
+  return HEDGE_MARKERS.flatMap((re) => {
+    const m = re.exec(en);
+    if (!m) return [];
+    if (/so-called/iu.test(m[0]) && /так называем/iu.test(ru)) return [];
+    return [m[0]];
+  });
+}
+
+/** Audit the Bogdanov Reader's English against the vendored Russian CoNLL-U. */
+export function auditBogdanov(): CheckResult {
+  const errors: string[] = [];
+  const words = (s: string): number => s.split(/\s+/u).filter(Boolean).length;
+  let rows = 0;
+  let ruWords = 0;
+  let enWords = 0;
+  let termChecks = 0;
+  const units = [
+    ...Object.keys(BOGDANOV_CONLLU).map((unit) => ({ unit, dir: BOGDANOV_DATA, slug: undefined })),
+    ...Object.keys(TEKTOLOGY_CONLLU_SHA).map((unit) => ({
+      unit,
+      dir: join(BOGDANOV_DATA, "tektology"),
+      slug: TEKTOLOGY_WORKS.find((w) => unit.startsWith(`t${w.chapter}-`))?.slug,
+    })),
+  ];
+  for (const { unit, dir, slug } of units) {
+    const ruPars = new Map(parseConlluUnit(readFileSync(join(dir, "conllu", `${unit}.conllu`), "utf-8"), unit).map((p) => [String(p.par), p.text]));
+    const en = new Map<string, string>();
+    for (const line of readFileSync(join(dir, "en", `${unit}.tsv`), "utf-8").split("\n")) {
+      if (!line.trim()) continue;
+      const tab = line.indexOf("\t");
+      en.set(line.slice(0, tab), line.slice(tab + 1));
+    }
+    for (const key of en.keys()) {
+      if (!ruPars.has(key) && !/^h\d+$/u.test(key)) errors.push(`Bogdanov ${unit}: English row ${key} has no Russian paragraph`);
+    }
+    for (const [key, ru] of ruPars) {
+      const text = en.get(key);
+      const where = `Bogdanov ${slug ?? unit} ${key}`;
+      if (!text) {
+        errors.push(`${where}: no English`);
+        continue;
+      }
+      rows++;
+      const rw = words(ru);
+      const ew = words(text);
+      ruWords += rw;
+      enWords += ew;
+      if (rw >= 25 && (ew / rw < 0.9 || ew / rw > 1.9)) {
+        errors.push(`${where}: word-ratio outlier en/ru=${(ew / rw).toFixed(2)} (ru=${rw}, en=${ew})`);
+      }
+      if (/\p{Script=Cyrillic}/u.test(text)) errors.push(`${where}: Cyrillic left in the English`);
+      for (const m of bogdanovHedges(ru, text)) errors.push(`${where}: suspicious hedge/modernism marker "${m}"`);
+      if (slug) {
+        termChecks++;
+        for (const t of missingTerms(ru, text, `${slug}:${key}`)) {
+          errors.push(`${where}: "${t.ru.source}" should be rendered “${t.rendering}”`);
+        }
+      }
+    }
+  }
+  return {
+    name: "Bogdanov (AI-assisted English, Tektology term base)",
+    status: errors.length ? "fail" : "pass",
+    detail: `${rows} rows (ru=${ruWords.toLocaleString("en")}w, en=${enWords.toLocaleString("en")}w, en/ru=${(enWords / ruWords).toFixed(2)}), ${termChecks} Tektology rows checked against the term base`,
+    errors,
+  };
+}
+
 export async function runAudit(opts: { fetchWikisource?: boolean; strictCache?: boolean } = {}): Promise<CheckResult[]> {
   return [
     auditPrince(Boolean(opts.strictCache)),
     auditDiscorsi(Boolean(opts.strictCache)),
     await auditArte(Boolean(opts.fetchWikisource), Boolean(opts.strictCache)),
     await auditMuqaddimah(),
+    auditBogdanov(),
   ];
 }
 

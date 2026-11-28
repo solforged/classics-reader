@@ -1,9 +1,10 @@
 // Builds the Bogdanov Reader into generated/bogdanov/. Run `READER=bogdanov bun run fetch` first.
 //
-// Reads A. A. Bogdanov's Empiriomonism (Books I–III, Respublika 2003) from the pinned FB2 archive, verifies each
-// section's paragraphs character for character against the vendored UDPipe 2 CoNLL-U under data/conllu/, pairs them
-// with the parallel English TSVs under data/en/ and Bogdanov's original footnotes in data/notes.tsv, and looks up
-// every lemma in Wiktionary's Russian extract (data/wiktionary.jsonl) and the philosophical glossary (lib/glossary.ts).
+// Reads A. A. Bogdanov's Empiriomonism (Books I–III, Respublika 2003) and Tektology (Ekonomika 1989) from the pinned
+// FB2 archives, verifies each section's paragraphs character for character against the vendored UDPipe 2 CoNLL-U
+// (data/conllu/, data/tektology/conllu/), pairs them with the parallel English TSVs (data/en/, data/tektology/en/) and
+// Bogdanov's own footnotes (data/notes.tsv, data/tektology/notes.tsv), and looks up every lemma in Wiktionary's
+// Russian extract (data/wiktionary.jsonl) and the philosophical glossary (lib/glossary.ts).
 import { join } from "node:path";
 import { pack } from "../../packs/rus";
 import { AnalysisTable } from "../../scripts/core/analyses";
@@ -17,7 +18,8 @@ import { parseConlluUnit, type Sentence } from "./lib/conllu";
 import { decodeFb2Zip, parseFb2Essay } from "./lib/fb2";
 import { buildGlossary } from "./lib/glossary";
 import { site } from "./site";
-import { CONLLU_SHA, SOURCES, WIKTIONARY_SHA } from "./sources";
+import { CONLLU_SHA, SOURCES, TEKTOLOGY_CONLLU_SHA, WIKTIONARY_SHA } from "./sources";
+import { isEditorialNote, loadChapter, TEKTOLOGY_DATA, TEKTOLOGY_WORKS, unitId } from "./tektology";
 
 /** Minimum share of common Russian tokens (excluding names and foreign words) that must have a dictionary entry. */
 const MIN_COVERAGE = 0.94;
@@ -197,6 +199,83 @@ for (const plan of WORK_PLANS) {
 
 const unusedNotes = [...noteTranslations.keys()].filter((k) => !usedNotes.has(k));
 if (unusedNotes.length) throw new Error(`Unused notes in data/notes.tsv: ${unusedNotes.join(", ")}`);
+
+// Tektology: one work per chapter, cut into parts (the FB2's innermost sections) for tagging. A part's English TSV keys
+// its headings h1, h2, … in order and its paragraphs by their number in the chapter. Only Bogdanov's footnotes are
+// kept: every note a paragraph links to is either translated in data/tektology/notes.tsv or editorial (tektology.ts).
+const tektNotes = parseTsvMap(await Bun.file(join(TEKTOLOGY_DATA, "notes.tsv")).text(), "data/tektology/notes.tsv");
+const usedTektNotes = new Set<string>();
+for (const plan of TEKTOLOGY_WORKS) {
+  const chapter = await loadChapter(plan);
+  const table = new AnalysisTable();
+  const rows: Row[] = [];
+  const workNotes: Record<string, string> = {};
+  for (let p = 0; p < chapter.parts.length; p++) {
+    const unit = unitId(plan, p);
+    const blocks = chapter.parts[p]!;
+    const sha = TEKTOLOGY_CONLLU_SHA[unit];
+    if (!sha) throw new Error(`${unit}: no pinned CoNLL-U (tag it with tools/tag.ts)`);
+    const conlluText = new TextDecoder().decode(
+      await readPinnedBytes(join(TEKTOLOGY_DATA, "conllu", `${unit}.conllu`), sha, `data/tektology/conllu/${unit}.conllu`),
+    );
+    const conlluPars = new Map(parseConlluUnit(conlluText, unit).map((par) => [par.par, par]));
+    const enLabel = `data/tektology/en/${unit}.tsv`;
+    const enMap = parseTsvMap(await Bun.file(join(TEKTOLOGY_DATA, "en", `${unit}.tsv`)).text(), enLabel);
+    const expected = new Set<string>();
+    let heads = 0;
+    for (const block of blocks) {
+      if (block.kind === "head") {
+        const key = `h${++heads}`;
+        expected.add(key);
+        const en = enMap.get(key);
+        if (!en) throw new Error(`${enLabel}: missing heading ${key} ("${block.text}")`);
+        const id = `h${p + 1}-${heads}`;
+        rows.push({
+          id,
+          sides: {
+            ru: [{ key: `ru-${id}`, kind: "head", lines: [[block.text]] } satisfies SourceUnit],
+            en: [{ key: `en-${id}`, kind: "head", lines: [en] } satisfies TextUnit],
+          },
+        });
+        continue;
+      }
+      const id = String(block.n);
+      expected.add(id);
+      const cPar = conlluPars.get(block.n);
+      if (!cPar) throw new Error(`${unit}: CoNLL-U lacks paragraph ${block.n}`);
+      if (cPar.text !== block.text) throw new Error(`${unit} par ${block.n}: CoNLL-U text differs from FB2`);
+      const en = enMap.get(id);
+      if (!en) throw new Error(`${enLabel}: missing paragraph ${id}`);
+      const noteKeys: string[] = [];
+      for (const nid of block.noteIds) {
+        const enNote = tektNotes.get(nid);
+        if (enNote) {
+          if (!chapter.notes.has(nid)) throw new Error(`${unit} par ${block.n}: FB2 has no note ${nid}`);
+          usedTektNotes.add(nid);
+          workNotes[nid] = `<p>${esc(enNote)}</p>`;
+          noteKeys.push(nid);
+        } else if (!isEditorialNote(nid)) {
+          throw new Error(`${unit} par ${block.n}: note ${nid} is neither translated nor listed as editorial`);
+        }
+      }
+      rows.push({
+        id,
+        sides: {
+          ru: [{ key: `ru-${id}`, kind: "prose", lines: [buildPieces(cPar.sentences, table)] } satisfies SourceUnit],
+          en: [{ key: `en-${id}`, kind: "prose", lines: [en], ...(noteKeys.length ? { notes: noteKeys } : {}) } satisfies TextUnit],
+        },
+      });
+    }
+    if (conlluPars.size !== expected.size - heads) {
+      throw new Error(`${unit}: CoNLL-U has ${conlluPars.size} paragraphs, the FB2 part ${expected.size - heads}`);
+    }
+    const extra = [...enMap.keys()].filter((k) => !expected.has(k));
+    if (extra.length) throw new Error(`${enLabel}: keys not in the chapter part: ${extra.join(", ")}`);
+  }
+  works.push({ slug: plan.slug, rows, analyses: table.list, notes: workNotes });
+}
+const unusedTekt = [...tektNotes.keys()].filter((k) => !usedTektNotes.has(k));
+if (unusedTekt.length) throw new Error(`Unused notes in data/tektology/notes.tsv: ${unusedTekt.join(", ")}`);
 
 // Dictionary records: Wiktionary (with stressed headwords) + philosophical glossary.
 const records = new Map<string, DictHit>();
