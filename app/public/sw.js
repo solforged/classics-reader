@@ -1,10 +1,18 @@
 // Lightweight offline-first Service Worker for the Classics Reader shell.
 // Caches shell assets (HTML/JS/CSS/WASM/fonts) and falls back to cached catalog.json when offline.
 // Binary SQLite packs (.db / .db.zst) bypass HTTP caching because they are stored persistently in OPFS.
-const CACHE_NAME = "classics-reader-shell-v1";
+// Production builds stamp a content-hashed CACHE_NAME and PRECACHE_URLS (vite.app.config.ts).
+const CACHE_NAME = "classics-reader-shell-dev";
+const PRECACHE_URLS = [];
+
+const offlineResponse = () => new Response("Offline", { status: 503, statusText: "Service Unavailable" });
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(self.skipWaiting());
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => (PRECACHE_URLS.length ? cache.addAll(PRECACHE_URLS) : undefined))
+      .then(() => self.skipWaiting()),
+  );
 });
 
 self.addEventListener("activate", (event) => {
@@ -33,7 +41,7 @@ self.addEventListener("fetch", (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(req).then((hit) => hit ?? caches.match("./"))),
+        .catch(() => caches.match(req).then((hit) => hit ?? (req.mode === "navigate" ? caches.match("./") : undefined)).then((hit) => hit ?? offlineResponse())),
     );
     return;
   }
@@ -47,7 +55,7 @@ self.addEventListener("fetch", (event) => {
           caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
         }
         return res;
-      }).catch(() => cached);
+      }).catch(() => cached ?? offlineResponse());
       return cached ?? fresh;
     }),
   );
