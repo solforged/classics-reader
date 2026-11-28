@@ -138,6 +138,20 @@ export function parseGreek(xml: string, book: string | undefined, what: string):
     let supplied = false; // inside the editor's angle brackets
     let quoted = 0; // inside a quotation
     let label: string | undefined; // a speaker in a quoted dialogue, printed before his next line
+    /**
+     * Reads an element's children; verse in it, its lines broken by <lb/>, becomes lines: Schenkl's Epictetus begins
+     * each line with one, after the prose that leads into the quotation; Leopold's Marcus breaks the lines with them,
+     * and what comes before the first is the first line.
+     */
+    const lines = (el: Node, kind: SpanKind): void => {
+      const parts = children(el);
+      const breaks = parts.flatMap((c, i) => (isElement(c) && c.localName === "lb" ? [i] : []));
+      if (!breaks.length) return parts.forEach((c) => walk(c, kind));
+      const before = parts.slice(0, breaks[0]);
+      if (before.some((c) => /\S/u.test(c.textContent ?? ""))) blocks.line(() => before.forEach((c) => walk(c, kind)));
+      else before.forEach((c) => walk(c, kind));
+      breaks.forEach((at, b) => blocks.line(() => parts.slice(at + 1, breaks[b + 1]).forEach((c) => walk(c, kind))));
+    };
     const walk = (node: Node, kind: SpanKind): void => {
       if (node.nodeType === 3) {
         const text = greekText(node.nodeValue ?? "");
@@ -157,7 +171,7 @@ export function parseGreek(xml: string, book: string | undefined, what: string):
           if (first && /indent/u.test(node.getAttribute("rend") ?? "")) section.paragraph = true;
           first = false;
           blocks.paragraph();
-          return children(node).forEach((c) => walk(c, kind));
+          return lines(node, kind);
         case "sp":
           return children(node).forEach((c) => walk(c, kind));
         case "speaker":
@@ -173,13 +187,7 @@ export function parseGreek(xml: string, book: string | undefined, what: string):
         case "quote":
         case "cit": {
           quoted++;
-          // Verse quoted with its lines begun by <lb/> (Schenkl's Epictetus): each line runs to the next.
-          const parts = children(node);
-          const breaks = parts.flatMap((c, i) => (isElement(c) && c.localName === "lb" ? [i] : []));
-          if (breaks.length) {
-            parts.slice(0, breaks[0]).forEach((c) => walk(c, kind));
-            breaks.forEach((at, b) => blocks.line(() => parts.slice(at + 1, breaks[b + 1]).forEach((c) => walk(c, kind))));
-          } else parts.forEach((c) => walk(c, kind));
+          lines(node, kind);
           quoted--;
           return;
         }
