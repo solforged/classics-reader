@@ -6,8 +6,11 @@ import { join } from "node:path";
 import { deflateRawSync } from "node:zlib";
 import { pack as ara } from "../../packs/ara";
 import { pack as ita } from "../../packs/ita";
+import { pack as lat } from "../../packs/lat";
 import { pack as lzh } from "../../packs/lzh";
 import { pack as non } from "../../packs/non";
+import { pack as san } from "../../packs/san";
+import { buildFtsQuery } from "../../app/src/study";
 import type { DictHit } from "../../src/lib/dict";
 import {
   buildCompressedBlocks,
@@ -24,8 +27,10 @@ import {
   encodeTokenStream,
   ensureUserDbSchema,
   extractTokenExcerpt,
+  migrateMovedCorpora,
   pushVarint,
   readVarint,
+  rowSearchSource,
   type TokenSpan,
 } from "../../src/lib/pack-codec";
 import type { Paradigm } from "../../src/lib/paradigm";
@@ -268,17 +273,65 @@ describe("dictionary and paradigm splitting & merging", () => {
     expect(merged.get("amore")!.entries.wikt).toHaveLength(1);
   });
 
-  test("merges paradigms and sums attested counts across readers", () => {
-    const p1 = new Map<string, Paradigm[]>([
-      ["dagr", [{ lemma: "dagr", kind: "noun", cells: { "|nsi": ["dagr"] }, attested: { "|nsi": { dagr: 3 } }, source: "wiktionary" }]],
-    ]);
-    const p2 = new Map<string, Paradigm[]>([
-      ["dagr", [{ lemma: "dagr", kind: "noun", cells: { "|nsi": ["dagr"] }, attested: { "|nsi": { dagr: 5 } }, source: "wiktionary" }]],
-    ]);
-    const merged = new Map<string, Paradigm[]>();
-    mergeParadigmRecords(merged, p1);
-    mergeParadigmRecords(merged, p2);
-    expect(merged.get("dagr")![0]!.attested["|nsi"]!.dagr).toBe(8);
+  test("merges paradigms losslessly across sources, extra cells, and variant forms in either order", () => {
+    const wiktDante: Paradigm = {
+      lemma: "patire",
+      kind: "verb",
+      label: "3rd conjugation",
+      cells: { "|inf": ["patire"], "|p": ["moto"] },
+      attested: { "|inf": { patire: 3 } },
+      source: "wiktionary",
+    };
+    const wiktMach: Paradigm = {
+      lemma: "patire",
+      kind: "verb",
+      cells: { "|inf": ["patire"], "|ppres": ["patente"], "|p": ["moti"] },
+      attested: { "|inf": { patire: 5 }, "|ppres": { patente: 1 } },
+      source: "wiktionary",
+    };
+    const edOnly: Paradigm = {
+      lemma: "caesar",
+      kind: "noun",
+      cells: {},
+      attested: { "Nom.Sing": { Caesar: 2 } },
+      source: "edition",
+    };
+    const wiktFull: Paradigm = {
+      lemma: "caesar",
+      kind: "noun",
+      label: "3rd declension",
+      cells: { "Nom.Sing": ["Caesar"], "Gen.Sing": ["Caesaris"] },
+      attested: { "Gen.Sing": { Caesaris: 4 } },
+      source: "wiktionary",
+    };
+
+    for (const [first, second] of [
+      [
+        new Map<string, Paradigm[]>([["patire", [wiktDante]], ["caesar", [edOnly]]]),
+        new Map<string, Paradigm[]>([["patire", [wiktMach]], ["caesar", [wiktFull]]]),
+      ],
+      [
+        new Map<string, Paradigm[]>([["patire", [wiktMach]], ["caesar", [wiktFull]]]),
+        new Map<string, Paradigm[]>([["patire", [wiktDante]], ["caesar", [edOnly]]]),
+      ],
+    ] as const) {
+      const merged = new Map<string, Paradigm[]>();
+      mergeParadigmRecords(merged, first);
+      mergeParadigmRecords(merged, second);
+
+      const patire = merged.get("patire")![0]!;
+      expect(patire.attested["|inf"]!.patire).toBe(8);
+      expect(patire.cells["|ppres"]).toEqual(["patente"]);
+      expect(new Set(patire.cells["|p"])).toEqual(new Set(["moto", "moti"]));
+      expect(patire.label).toBe("3rd conjugation");
+
+      const caesar = merged.get("caesar")![0]!;
+      expect(caesar.source).toBe("wiktionary");
+      expect(caesar.label).toBe("3rd declension");
+      expect(caesar.cells["Gen.Sing"]).toEqual(["Caesaris"]);
+      expect(caesar.attested["Nom.Sing"]!.Caesar).toBe(2);
+      expect(caesar.attested["Gen.Sing"]!.Caesaris).toBe(4);
+    }
   });
 });
 
@@ -467,6 +520,12 @@ describe("buildCorpusPack, buildLangPack, and ATTACH queries", () => {
     const firstRowBlob = userDb.query<{ lemmas_blob: Uint8Array }, []>("SELECT lemmas_blob FROM corpus.rows WHERE id = 1").get()!.lemmas_blob;
     const rowLids = decodeIdList(firstRowBlob);
     expect(rowLids).toContain(vitRow.id);
+
+    // 7. On a multi-row corpus, SQLite uses idx_rows_work_cite for (work_id, cite) lookups.
+    const rowPlan = userDb.query<{ detail: string }, []>(
+      "EXPLAIN QUERY PLAN SELECT ord, cite FROM corpus.rows WHERE work_id = 1 AND cite = '42'",
+    ).all();
+    expect(rowPlan.some((r) => r.detail.includes("idx_rows_work_cite"))).toBe(true);
     userDb.close();
   });
 
@@ -622,6 +681,137 @@ describe("buildCorpusPack, buildLangPack, and ATTACH queries", () => {
     ensureUserDbSchema(adapter);
     const after = db.query<{ due_at: number; stability: number }, []>("SELECT due_at, stability FROM cards WHERE id = 2").get()!;
     expect(after).toEqual({ due_at: 99999, stability: 7 });
+    db.close();
+  });
+
+  test("indexes Latin FTS translation & source queries, search_key, and lookup indexes", async () => {
+    const dir = await makeTmp();
+    const latSite: ReaderSite = {
+      id: "mini-lat", name: "Mini Lat", shortName: "Lat", homeTitle: "Lat", description: "",
+      eyebrow: "", lede: "", credits: "", corpus: "", searchHint: "", searchPlaceholder: "", countNote: "",
+      sides: [{ id: "la", role: "source", label: "Latin" }, { id: "en", role: "translation", label: "English", lang: "en" }],
+      collections: [{ id: "c", title: "C" }], groups: ["G"],
+      works: [{ slug: "a1", abbr: "Aen. 1", title: "Aeneid 1", english: "Aeneid 1", summary: "", collection: "c", group: "G", levels: [{ name: "Book" }, { name: "Line" }], sources: { la: "", en: "" } }],
+      sourceNotes: {},
+    };
+    const latWork: Work = {
+      slug: "a1",
+      rows: [{
+        id: "1.1",
+        sides: {
+          la: [{ key: "s1", kind: "stanza", firstLine: 1, lines: [[["Arma", [0]], " ", ["virumque", [1, 2]], " ", ["veniō", [3]]]] }],
+          en: [{ key: "e1", kind: "prose", lines: ["Arms and the man, Juno's love."] }],
+        },
+      }],
+      analyses: [
+        ["arma", "NOUN", "e"],
+        ["vir", "NOUN", "e", "virum"],
+        ["-que", "CCONJ", "e", "que"],
+        ["veniō", "VERB", "e"],
+      ],
+      notes: {},
+    };
+    const latLex: LemmaStat[] = latWork.analyses.map((a) => ({
+      lemma: a[0], morph: a[1], count: 1, works: { a1: 1 }, occ: [], gloss: "",
+    }));
+    const dbPath = join(dir, "corpus-mini-lat.db");
+    await buildCorpusPack({ site: latSite, pack: lat, works: [latWork], lexicon: latLex, outPath: dbPath });
+
+    const db = new Database(dbPath, { readonly: true });
+    // Searching English "love" and "Juno's" succeeds in both tr-only and all-columns modes despite Latin v->u/j->i folding!
+    const qLoveTr = buildFtsQuery("love", lat.searchKey, lat.searchContext, "tr");
+    const qLoveAll = buildFtsQuery("love", lat.searchKey, lat.searchContext);
+    const qJunoAll = buildFtsQuery("Juno's", lat.searchKey, lat.searchContext);
+    const qVirumAll = buildFtsQuery("virum", lat.searchKey, lat.searchContext);
+    expect(db.query("SELECT rowid FROM rows_fts WHERE rows_fts MATCH ?").all(qLoveTr.ftsQuery)).toHaveLength(1);
+    expect(db.query("SELECT rowid FROM rows_fts WHERE rows_fts MATCH ?").all(qLoveAll.ftsQuery)).toHaveLength(1);
+    expect(db.query("SELECT rowid FROM rows_fts WHERE rows_fts MATCH ?").all(qJunoAll.ftsQuery)).toHaveLength(1);
+    expect(db.query("SELECT rowid FROM rows_fts WHERE rows_fts MATCH ?").all(qVirumAll.ftsQuery)).toHaveLength(1);
+
+    // lemmas.search_key lets plain "venio" find "veniō" even though fold is "uenio".
+    const venio = db.query<{ lemma: string; search_key: string }, []>(
+      "SELECT lemma, search_key FROM lemmas WHERE lemma = 'veniō'",
+    ).get()!;
+    expect(venio.search_key).toBe("uenio");
+    expect(venio.search_key.includes(lat.searchKey("venio"))).toBe(true);
+
+    // Hot lookup indexes exist on rows(work_id, cite) and lemmas(lemma, homograph) and are chosen by SQLite.
+    const indexNames = db.query<{ name: string }, []>(
+      "SELECT name FROM sqlite_master WHERE type = 'index' AND name IN ('idx_rows_work_cite', 'idx_lemmas_lemma') ORDER BY name",
+    ).all().map((r) => r.name);
+    expect(indexNames).toEqual(["idx_lemmas_lemma", "idx_rows_work_cite"]);
+    db.close();
+  });
+
+  test("rowSearchSource supports cross-boundary segmented phrases without false-positive joins or vocalized bloat", () => {
+    const sanRow: Row = {
+      id: "1",
+      sides: {
+        san: [{
+          key: "u1",
+          kind: "stanza",
+          lines: [[
+            ["śraddhayā", [0]], " ",
+            ["parayopetāste", [1, 2, 3]], " ",
+            ["yuktā", [4]], " ",
+            ["manome", [5, 6]],
+          ]],
+        }],
+      },
+    };
+    const sanAnalyses: Work["analyses"] = [
+      ["śraddhā", "NOUN", "e"],
+      ["para", "ADJ", "e", "parayā"],
+      ["upe", "VERB", "e", "upetāḥ"],
+      ["tad", "PRON", "e", "te"],
+      ["yuj", "VERB", "e"],
+      ["manas", "NOUN", "e", "manaḥ"],
+      ["mad", "PRON", "e", "me"],
+    ];
+    const fts = rowSearchSource(sanRow, ["san"], sanAnalyses, san.searchKey, san.searchContext);
+    // Cross-boundary phrase into a sandhi cluster matches in-place.
+    expect(fts).toContain("sraddhaya paraya upetah te yukta manah me");
+    // Distant segmented clusters do NOT get concatenated adjacently ("te manah" must not appear).
+    expect(fts).not.toContain("te manah");
+
+    // Arabic non-clitic vocalized segments whose folded key equals surface do not trigger redundant duplication.
+    const araRow: Row = {
+      id: "2",
+      sides: { ar: [{ key: "u2", kind: "prose", lines: [[["الحمد", [0]], " ", ["لله", [1]]]] }] },
+    };
+    const araAnalyses: Work["analyses"] = [
+      ["حَمْد", "NOUN", "e", "الحَمْدُ"],
+      ["اللّٰه", "PROPN", "e", "لِلَّهِ"],
+    ];
+    const araFts = rowSearchSource(araRow, ["ar"], araAnalyses, ara.searchKey, ara.searchContext);
+    expect(araFts.split(" ")).toEqual(["الحمد", "لله"]);
+  });
+
+  test("migrateMovedCorpora re-keys cards, bookmarks, progress, and lookup_log idempotently", () => {
+    const db = new Database(":memory:");
+    const adapter = {
+      exec: (sql: string, bind?: unknown[]) => (bind ? db.query(sql).run(...(bind as never[])) : db.exec(sql)),
+      tableColumns: (table: string) => db.query<{ name: string }, []>(`PRAGMA table_info(${table})`).all().map((r) => r.name),
+    };
+    ensureUserDbSchema(adapter);
+    db.run("INSERT INTO cards (lang, lemma, homograph, corpus_id, work_slug, cite, tok_idx, created_at) VALUES ('grc', 'μῆνις', '', 'homer', 'iliad-1', '1.1', 0, 100)");
+    db.run("INSERT INTO lookup_log VALUES (100, 'grc', 'μῆνις', 'homer', 'iliad-1', '1.1', 0)");
+    db.run("INSERT INTO bookmarks VALUES ('homer', 'iliad-1', '1.1', 'opening', 100)");
+    db.run("INSERT INTO bookmarks VALUES ('greek', 'iliad-1', '1.1', 'dup', 200)");
+    db.run("INSERT INTO progress VALUES ('homer', 'iliad-1', '1.50', 12, 500)");
+    db.run("INSERT INTO progress VALUES ('greek', 'iliad-1', '1.10', 4, 300)");
+
+    const moved = { homer: { reader: "greek" }, pindar: { reader: "greek" } };
+    migrateMovedCorpora(adapter, moved);
+    migrateMovedCorpora(adapter, moved); // idempotent
+
+    expect(db.query<{ corpus_id: string }, []>("SELECT corpus_id FROM cards").all()).toEqual([{ corpus_id: "greek" }]);
+    expect(db.query<{ corpus_id: string }, []>("SELECT corpus_id FROM lookup_log").all()).toEqual([{ corpus_id: "greek" }]);
+    expect(db.query<{ corpus_id: string; cite: string }, []>("SELECT corpus_id, cite FROM bookmarks").all())
+      .toEqual([{ corpus_id: "greek", cite: "1.1" }]);
+    expect(db.query<{ corpus_id: string; last_cite: string; furthest_ord: number; updated_at: number }, []>(
+      "SELECT corpus_id, last_cite, furthest_ord, updated_at FROM progress",
+    ).all()).toEqual([{ corpus_id: "greek", last_cite: "1.50", furthest_ord: 12, updated_at: 500 }]);
     db.close();
   });
 });

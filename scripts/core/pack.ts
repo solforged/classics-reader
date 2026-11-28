@@ -69,6 +69,7 @@ CREATE TABLE lemmas (
   id INTEGER PRIMARY KEY,
   lemma TEXT NOT NULL,
   fold TEXT NOT NULL,
+  search_key TEXT NOT NULL DEFAULT '',
   homograph TEXT NOT NULL DEFAULT '',
   classes TEXT NOT NULL DEFAULT '',
   upos TEXT NOT NULL,
@@ -228,7 +229,11 @@ export function mergeDictRecords(target: Map<string, DictHit>, incoming: Readonl
   }
 }
 
-/** Merges paradigm records from another reader of the same language, combining attested form counts. */
+/**
+ * Merges paradigm records from another reader of the same language: prefers non-edition sources
+ * (e.g. Wiktionary) over attested-only edition tables, unions distinct cell forms across readers
+ * so extra/variant cells survive regardless of merge order, and sums attested form counts.
+ */
 export function mergeParadigmRecords(target: Map<string, Paradigm[]>, incoming: ReadonlyMap<string, Paradigm[]>): void {
   for (const [key, list] of incoming) {
     const existing = target.get(key);
@@ -241,6 +246,25 @@ export function mergeParadigmRecords(target: Map<string, Paradigm[]>, incoming: 
       if (!match) {
         existing.push(structuredClone(para));
         continue;
+      }
+      const promoteIncoming = match.source === "edition" && para.source !== "edition";
+      if (promoteIncoming) {
+        const prevCells = match.cells;
+        match.cells = structuredClone(para.cells);
+        match.source = para.source;
+        if (para.label) match.label = para.label;
+        if (para.note) match.note = para.note;
+        for (const [cell, forms] of Object.entries(prevCells)) {
+          const dst = (match.cells[cell] ??= []);
+          for (const form of forms) if (!dst.includes(form)) dst.push(form);
+        }
+      } else {
+        for (const [cell, forms] of Object.entries(para.cells)) {
+          const dst = (match.cells[cell] ??= []);
+          for (const form of forms) if (!dst.includes(form)) dst.push(form);
+        }
+        if (!match.label && para.label) match.label = para.label;
+        if (!match.note && para.note) match.note = para.note;
       }
       for (const [cell, forms] of Object.entries(para.attested)) {
         const dst = (match.attested[cell] ??= {});
@@ -285,6 +309,7 @@ interface LemmaEntry {
   id: number;
   lemma: string;
   fold: string;
+  searchKey: string;
   homograph: string;
   classes: string[];
   upos: string;
@@ -337,6 +362,7 @@ export async function buildCorpusPack(input: CorpusPackInput): Promise<CorpusPac
     registerLemma({
       lemma: stat.lemma,
       fold: pack.fold(stat.lemma),
+      searchKey: pack.searchKey(stat.lemma),
       homograph: stat.homograph ?? "",
       classes: stat.classes ? [...stat.classes] : [],
       upos,
@@ -358,6 +384,7 @@ export async function buildCorpusPack(input: CorpusPackInput): Promise<CorpusPac
     return registerLemma({
       lemma,
       fold: pack.fold(lemma),
+      searchKey: pack.searchKey(lemma),
       homograph: "",
       classes: [],
       upos,
@@ -425,7 +452,14 @@ export async function buildCorpusPack(input: CorpusPackInput): Promise<CorpusPac
       }
     }
   }
-  const sortedAnalyses = [...analysisByKey.values()].sort((a, b) => b.freq - a.freq || a.lemmaId - b.lemmaId);
+  const sortedAnalyses = [...analysisByKey.values()].sort(
+    (a, b) =>
+      b.freq - a.freq
+      || a.lemmaId - b.lemmaId
+      || a.morphId - b.morphId
+      || (a.src < b.src ? -1 : a.src > b.src ? 1 : 0)
+      || ((a.seg ?? "") < (b.seg ?? "") ? -1 : (a.seg ?? "") > (b.seg ?? "") ? 1 : 0),
+  );
   sortedAnalyses.forEach((a, i) => { a.id = i + 1; });
 
   // 4. Pass 2: encode rows, postings, and per-row unique lemma sets.
@@ -578,7 +612,7 @@ export async function buildCorpusPack(input: CorpusPackInput): Promise<CorpusPac
     const insertWork = db.prepare("INSERT INTO works (id, slug, meta_json) VALUES (?, ?, ?)");
     const insertMorph = db.prepare("INSERT INTO morphs (id, ud) VALUES (?, ?)");
     const insertLemma = db.prepare(
-      "INSERT INTO lemmas (id, lemma, fold, homograph, classes, upos, morph_id, gloss, count) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      "INSERT INTO lemmas (id, lemma, fold, search_key, homograph, classes, upos, morph_id, gloss, count) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
     );
     const insertAnalysis = db.prepare("INSERT INTO analyses (id, lemma_id, morph_id, src, seg) VALUES (?, ?, ?, ?, ?)");
     const insertRow = db.prepare(
@@ -611,7 +645,7 @@ export async function buildCorpusPack(input: CorpusPackInput): Promise<CorpusPac
 
       for (const [ud, id] of morphIds) insertMorph.run(id, ud);
       for (const l of lemmas) {
-        insertLemma.run(l.id, l.lemma, l.fold, l.homograph, l.classes.join(","), l.upos, l.morphId, l.gloss, l.count);
+        insertLemma.run(l.id, l.lemma, l.fold, l.searchKey, l.homograph, l.classes.join(","), l.upos, l.morphId, l.gloss, l.count);
       }
       for (const a of sortedAnalyses) insertAnalysis.run(a.id, a.lemmaId, a.morphId, a.src, a.seg);
       for (const r of packedRows) {
@@ -630,7 +664,9 @@ export async function buildCorpusPack(input: CorpusPackInput): Promise<CorpusPac
     })();
 
     db.run("CREATE INDEX idx_rows_work ON rows(work_id, ord)");
+    db.run("CREATE INDEX idx_rows_work_cite ON rows(work_id, cite)");
     db.run("CREATE INDEX idx_lemmas_fold ON lemmas(fold)");
+    db.run("CREATE INDEX idx_lemmas_lemma ON lemmas(lemma, homograph)");
 
     if (includeFts) {
       db.run("CREATE VIRTUAL TABLE rows_fts USING fts5(src, tr, content='', tokenize='unicode61')");

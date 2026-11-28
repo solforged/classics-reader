@@ -9,7 +9,7 @@
 //   bun run pack --no-fts               omit FTS5 from corpus packs (clients build FTS5 locally on install)
 //   bun run pack --out dir              write packs to a custom directory (default: dist/packs)
 import { existsSync } from "node:fs";
-import { mkdir, readdir } from "node:fs/promises";
+import { mkdir, readdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import type { LanguagePack } from "../src/lang/types";
 import type { DictHit } from "../src/lib/dict";
@@ -164,6 +164,20 @@ const catalogPath = await writePackCatalog(outDir, {
   languages: catalogLanguages,
   readers: catalogReaders,
 });
+// When packing the full set, remove stale corpus/lang packs from merged or removed readers (e.g. homer -> greek).
+if (!requested.length) {
+  const expected = new Set<string>([
+    "catalog.json",
+    ...catalogReaders.flatMap((r) => [r.file, r.zstFile]),
+    ...Object.values(catalogLanguages).flatMap((l) => [l.file, l.zstFile]),
+  ]);
+  for (const name of await readdir(outDir)) {
+    if ((name.endsWith(".db") || name.endsWith(".db.zst")) && !expected.has(name)) {
+      await rm(join(outDir, name), { force: true });
+      console.log(`pruned stale ${name}`);
+    }
+  }
+}
 const totalRaw = catalogReaders.reduce((n, r) => n + r.bytes, 0)
   + Object.values(catalogLanguages).reduce((n, l) => n + l.bytes, 0);
 const totalZst = catalogReaders.reduce((n, r) => n + r.zstBytes, 0)
