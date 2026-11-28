@@ -529,6 +529,8 @@ line and wrapped at 72 columns.
 
 ## Layout
 
+For measured opportunities to improve parser accuracy, pack size and lookup costs, see the [backend candidate map](docs/backend-candidates.md).
+
 ```text
 src/                 shared pages, word panel, search, lexicon, script toggle
 library/             the combined site's library page (astro.library.mjs)
