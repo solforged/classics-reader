@@ -10,12 +10,9 @@
 // Perseus's encoding is CC BY-SA 4.0.
 //
 // Frieze's Aeneid vocabulary and Lewis and Short's Latin Dictionary: the files the Aeneid Reader pins. Wiktionary's
-// Latin entries (CC BY-SA 4.0), as extracted by kaikki.org, give the inflection tables from an extract kept in the
-// repository (data/wiktionary.jsonl, pinned here); `bun corpora/cicero/fetch.ts --kaikki` streams the current dump and
-// rewrites it.
+// Latin entries (CC BY-SA 4.0, extracted by kaikki.org) give the inflection tables shared in packs/lat/data/.
 import { LASLA_COMMIT, laslaFile as aeneidFile, PERSEUS_COMMIT, SOURCES as AENEID } from "../aeneid/sources";
 
-export { KAIKKI_URL } from "../aeneid/sources";
 export { aeneidFile, LASLA_COMMIT, PERSEUS_COMMIT };
 
 export const AENEID_BOOKS = 12;
@@ -63,9 +60,6 @@ const PERSEUS_SHA: Readonly<Record<string, string>> = {
 export const laslaFile = (work: CiceroWork): string => `lasla/${work.lasla}.conllup`;
 /** A Perseus file of a work ("lat2", "eng1"), under the cache. */
 export const perseusFile = (work: CiceroWork, edition: string): string => `perseus/phi0474.${work.perseus}.perseus-${edition}.xml`;
-
-/** SHA-256 of data/wiktionary.jsonl. */
-export const WIKTIONARY_SHA = "b6ce659b6ffe10f94f5d0346f4d90abd71c4a33703ba7b6c1d513666c6626b5f";
 
 /** Cache path → [URL, SHA-256]. */
 export const SOURCES: Readonly<Record<string, readonly [string, string]>> = {

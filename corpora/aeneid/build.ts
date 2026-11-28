@@ -8,13 +8,13 @@ import { LatinAnnotator } from "../../packs/lat/build/annotate";
 import { parseFrieze } from "../../packs/lat/build/frieze";
 import { laslaWords, readLasla, type LaslaWord } from "../../packs/lat/build/lasla";
 import { ParadigmBuilder } from "../../packs/lat/build/paradigms";
-import { parseExtract } from "../../packs/lat/build/wiktionary";
+import { readWiktionary } from "../../packs/lat/build/wiktionary";
 import type { LatinParadigm } from "../../packs/lat/paradigm";
 import { AnalysisTable } from "../../scripts/core/analyses";
 import { Concordance, Outputs, statsLine } from "../../scripts/core/outputs";
 import type { Piece, Row, Work } from "../../scripts/core/types";
 import { alignLine, READINGS } from "./alignment";
-import { CACHE, WIKTIONARY } from "./fetch";
+import { CACHE } from "./fetch";
 import { parseEnglish, parseLatin } from "./lib/perseus";
 import { site } from "./site";
 import { laslaFile } from "./sources";
@@ -35,7 +35,8 @@ if (english.map((card) => card.start).join() !== latinBook.cards.join()) {
   throw new Error(`Williams's paragraphs (${english.map((c) => c.start).join()}) differ from Greenough's (${latinBook.cards.join()})`);
 }
 // LASLA prefixes book 1 with the four spurious lines "Ille ego qui quondam…" (cited 1*–4*), which Greenough omits.
-const laslaLines = readLasla(await read(laslaFile(BOOK)));
+const bookSource = await read(laslaFile(BOOK));
+const laslaLines = readLasla(bookSource);
 const spurious = laslaLines.filter((line) => line.line.endsWith("*")).map((line) => line.line);
 if (spurious.join() !== "1*,2*,3*,4*") throw new Error(`Unexpected unnumbered LASLA lines: ${spurious.join()}`);
 const numbered = laslaLines.filter((line) => !line.line.endsWith("*"));
@@ -71,14 +72,14 @@ if (site.works.length !== 1 || site.works[0]!.slug !== work.slug) throw new Erro
 
 const records = annotator.records(work.analyses, await read("lewis-short.xml"));
 
-// Inflection tables: Wiktionary's, from the extract kept in data/, with the forms LASLA attests in the book.
+// Match the shared Wiktionary tables to the forms LASLA attests in this reader.
 const paradigms = new ParadigmBuilder();
 for (const analysis of work.analyses) paradigms.use(analysis);
 for (const pieces of linePieces) {
   for (const piece of pieces) if (typeof piece !== "string") paradigms.attest(piece[0], piece[1].map((id) => work.analyses[id]!));
 }
 const tables = new Map<string, LatinParadigm[]>();
-for (const paradigm of paradigms.build(parseExtract(await Bun.file(WIKTIONARY).text()))) {
+for (const paradigm of paradigms.build(await readWiktionary(laslaWords(bookSource).map((word) => word.lemma)))) {
   const key = latin.fold(paradigm.lemma);
   tables.set(key, [...tables.get(key) ?? [], paradigm]);
 }

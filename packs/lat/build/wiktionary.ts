@@ -1,6 +1,6 @@
 // Wiktionary's Latin inflection tables, from kaikki.org's extract of the English Wiktionary (one JSON object per entry
 // per part of speech, 1.25 GB). The reader's build does not read the dump: it reads a small extract kept in the
-// repository (corpora/aeneid/data/wiktionary.jsonl), which `extractWiktionary` makes by streaming the dump twice. The
+// repository (packs/lat/data/wiktionary.jsonl.gz), which `extractWiktionary` makes by streaming the dump twice. The
 // first pass keeps the entries spelt like a lemma of the text; the second the entries for the participles, gerundives
 // and comparison forms those entries name (rumpō → rumpēns, ruptus, ruptūrus, rumpendus; bonus → melior, optimus),
 // whose declensions are pages of their own.
@@ -8,7 +8,8 @@
 // An entry keeps its word, part of speech, the tags every sense shares (comparative, participle …) and its table forms
 // (the forms kaikki took from the declension or conjugation template, with their tags), plus the comparison forms of
 // its head line. Placeholders ("-") and table metadata are left out.
-import { formatEntries, parseEntries, scanKaikki, sortEntries } from "../../../scripts/core/kaikki";
+import { join } from "node:path";
+import { parseEntries, scanKaikki, sortEntries } from "../../../scripts/core/kaikki";
 import { fold } from "../spelling";
 
 export interface WiktForm {
@@ -67,6 +68,17 @@ export function namedForms(entry: WiktEntry): string[] {
   return [...named, ...entry.head ?? []].map(({ form }) => form).filter((form) => !form.includes(" "));
 }
 
+const isNamedEntry = (entry: WiktEntry) => ["verb", "adj", "participle"].includes(entry.pos);
+const namedKeys = (entries: WiktEntry[], direct: Set<string>) =>
+  new Set(entries.flatMap(namedForms).map(fold).filter((key) => !direct.has(key)));
+
+/** Select the same two sets as the dump scan, in extract order, without admitting another reader's homographs. */
+export function entriesFor(entries: WiktEntry[], lemmas: Iterable<string>): WiktEntry[] {
+  const keys = new Set([...lemmas].map(fold));
+  const named = namedKeys(entries.filter((entry) => keys.has(fold(entry.word))), keys);
+  return entries.filter((entry) => keys.has(fold(entry.word)) || (isNamedEntry(entry) && named.has(fold(entry.word))));
+}
+
 /** The extract for these lemmas (any spelling fold() accepts), in dump order within each word. */
 export async function extractWiktionary(dumpPath: string, lemmas: Iterable<string>): Promise<WiktEntry[]> {
   const keys = new Set([...lemmas].map(fold));
@@ -75,13 +87,29 @@ export async function extractWiktionary(dumpPath: string, lemmas: Iterable<strin
     const entry = trimEntry(raw);
     if (entry) entries.push(entry);
   }
-  const named = new Set(entries.flatMap(namedForms).map(fold).filter((key) => !keys.has(key)));
+  const named = namedKeys(entries, keys);
   for await (const raw of scanKaikki<RawEntry>(dumpPath, "Latin", fold, named)) {
     const entry = trimEntry(raw);
-    if (entry && (entry.pos === "verb" || entry.pos === "adj" || entry.pos === "participle")) entries.push(entry);
+    if (entry && isNamedEntry(entry)) entries.push(entry);
   }
   return sortEntries(entries);
 }
 
-export const formatExtract = (entries: readonly WiktEntry[]): string => formatEntries(entries);
-export const parseExtract = (text: string): WiktEntry[] => parseEntries<WiktEntry>(text);
+/** Collapse only byte-identical records. Equal headwords can carry different inflection tables. */
+export const formatExtract = (entries: readonly WiktEntry[]): string =>
+  [...new Set(entries.map((entry) => JSON.stringify(entry)))].join("\n") + "\n";
+
+export const WIKTIONARY = join(import.meta.dir, "..", "data", "wiktionary.jsonl.gz");
+/** Pin the JSONL bytes, independently of gzip headers and compressor version. */
+export const WIKTIONARY_SHA = "1bd6ba278c7b7575f71852966bba4c95e07bc84994cdf3fa441f98c9997c52ca";
+
+export async function checkedExtract(): Promise<Uint8Array> {
+  const bytes = Bun.gunzipSync(await Bun.file(WIKTIONARY).bytes());
+  const actual = new Bun.CryptoHasher("sha256").update(bytes).digest("hex");
+  if (actual !== WIKTIONARY_SHA) throw new Error(`${WIKTIONARY}: SHA-256 ${actual}, expected ${WIKTIONARY_SHA}`);
+  return bytes;
+}
+
+export async function readWiktionary(lemmas: Iterable<string>): Promise<WiktEntry[]> {
+  return entriesFor(parseEntries<WiktEntry>(new TextDecoder().decode(await checkedExtract())), lemmas);
+}

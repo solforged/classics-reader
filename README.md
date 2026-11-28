@@ -156,9 +156,14 @@ A form the text uses that the table lacks is shown in italics beside the table's
 
 96.5% of the inflected words LASLA annotates get a Wiktionary table. The rest, mostly names
 Wiktionary has no Latin page for (*Hector*, *Eurus*), get a table of their attested forms when they
-have two or more. The build reads an 11 MB extract of kaikki.org's Latin dump kept in
-`corpora/aeneid/data/wiktionary.jsonl` and pinned in `sources.ts`; `bun corpora/aeneid/fetch.ts
---kaikki` streams the current 1.25 GB dump and rewrites it.
+have two or more.
+
+Vergil, Horace and Cicero share `packs/lat/data/wiktionary.jsonl.gz` (2.09 MB). Each reader uses its own
+LASLA lemmas and the participles and comparison forms their entries name. Normal builds check the
+SHA-256 of the uncompressed JSONL in `packs/lat/build/wiktionary.ts`; they need no Wiktionary download.
+To regenerate the shared extract, run `bun corpora/aeneid/fetch.ts --kaikki`. It caches the Latin dump
+under `.cache/sources/latin/` and fetches any missing LASLA inputs for the three readers. Review the
+changed tables before updating the pin.
 
 ## The Horace Reader
 
@@ -176,7 +181,7 @@ opens from either part, and counts once for each.
 The dictionaries are Frieze's Aeneid vocabulary, matched to LASLA's homographs by their Aeneid
 counts (so the build reads LASLA's Aeneid too), and Lewis and Short, which gives the 13% of the
 Odes' words that Vergil does not use their entries: 99% of the words have one. Inflection tables
-are Wiktionary's, from a 21 MB extract in `corpora/horace/data/`.
+come from the shared Latin Wiktionary extract.
 
 ## The Cicero Reader
 

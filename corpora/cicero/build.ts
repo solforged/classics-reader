@@ -9,13 +9,13 @@ import { LatinAnnotator } from "../../packs/lat/build/annotate";
 import { parseFrieze } from "../../packs/lat/build/frieze";
 import { laslaWords, readLasla, repairLasla, type LaslaToken, type LaslaWord } from "../../packs/lat/build/lasla";
 import { ParadigmBuilder } from "../../packs/lat/build/paradigms";
-import { parseExtract } from "../../packs/lat/build/wiktionary";
+import { readWiktionary } from "../../packs/lat/build/wiktionary";
 import type { LatinParadigm } from "../../packs/lat/paradigm";
 import { AnalysisTable } from "../../scripts/core/analyses";
 import { Concordance, Outputs, statsLine } from "../../scripts/core/outputs";
 import type { Piece, Row, SourceUnit, TextUnit, Work } from "../../scripts/core/types";
 import { repairEnglish } from "./alignment";
-import { CACHE, WIKTIONARY } from "./fetch";
+import { CACHE } from "./fetch";
 import { parseSections } from "./lib/perseus";
 import { site } from "./site";
 import { AENEID_BOOKS, aeneidFile, laslaFile, perseusFile, WORKS } from "./sources";
@@ -36,7 +36,8 @@ for (const work of WORKS) {
   lasla.set(work.slug, fixed.source);
   repaired.push(...fixed.repaired);
 }
-const annotator = new LatinAnnotator({ aeneid, corpus: [...lasla.values()].flatMap(laslaWords), frieze: parseFrieze(await read("frieze.xml")) });
+const corpus = [...lasla.values()].flatMap(laslaWords);
+const annotator = new LatinAnnotator({ aeneid, corpus, frieze: parseFrieze(await read("frieze.xml")) });
 
 const outputs = new Outputs(site.id);
 await outputs.reset();
@@ -109,11 +110,10 @@ for (const info of WORKS) {
   summaries.push(statsLine(work.slug, rows.length, concordance.addWork(work.slug, rows, analyses)));
 }
 
-// Dictionary records and inflection tables for every lemma the works use: Wiktionary's tables, from the extract kept in
-// data/, with the forms LASLA attests in the works.
+// Match the shared Wiktionary tables to the forms LASLA attests in this reader.
 const records = annotator.records(works.flatMap((work) => work.analyses), await read("lewis-short.xml"));
 const tables = new Map<string, LatinParadigm[]>();
-for (const paradigm of paradigms.build(parseExtract(await Bun.file(WIKTIONARY).text()))) {
+for (const paradigm of paradigms.build(await readWiktionary(corpus.map((word) => word.lemma)))) {
   const key = latin.fold(paradigm.lemma);
   tables.set(key, [...tables.get(key) ?? [], paradigm]);
 }

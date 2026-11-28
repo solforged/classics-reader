@@ -10,13 +10,13 @@ import { LatinAnnotator } from "../../packs/lat/build/annotate";
 import { parseFrieze } from "../../packs/lat/build/frieze";
 import { laslaWords, readLasla, repairLasla, type LaslaToken, type LaslaWord } from "../../packs/lat/build/lasla";
 import { ParadigmBuilder } from "../../packs/lat/build/paradigms";
-import { parseExtract } from "../../packs/lat/build/wiktionary";
+import { readWiktionary } from "../../packs/lat/build/wiktionary";
 import type { LatinParadigm } from "../../packs/lat/paradigm";
 import { AnalysisTable } from "../../scripts/core/analyses";
 import { Concordance, Outputs, statsLine } from "../../scripts/core/outputs";
 import type { Piece, Row, SourceUnit, TextUnit, Work } from "../../scripts/core/types";
 import { MISCOUNTED, READINGS } from "./alignment";
-import { CACHE, WIKTIONARY } from "./fetch";
+import { CACHE } from "./fetch";
 import { parseOdes, type Poem } from "./lib/perseus";
 import { site, UNTRANSLATED } from "./site";
 import { AENEID_BOOKS, aeneidFile, BOOKS, laslaFile } from "./sources";
@@ -27,7 +27,8 @@ const aeneid: LaslaWord[] = [];
 for (let book = 1; book <= AENEID_BOOKS; book++) aeneid.push(...laslaWords(await read(aeneidFile(book))));
 const odes: string[] = [];
 for (let book = 1; book <= BOOKS; book++) odes.push(repairLasla(await read(laslaFile(book))).source);
-const annotator = new LatinAnnotator({ aeneid, corpus: odes.flatMap(laslaWords), frieze: parseFrieze(await read("frieze.xml")) });
+const corpus = odes.flatMap(laslaWords);
+const annotator = new LatinAnnotator({ aeneid, corpus, frieze: parseFrieze(await read("frieze.xml")) });
 
 // LASLA's tokens per ode, in order.
 const laslaTokens = new Map<string, LaslaToken[]>();
@@ -139,11 +140,10 @@ for (const poem of latinOdes) {
 const unused = Object.keys(READINGS).filter((k) => !used.has(k));
 if (unused.length) throw new Error(`READINGS not found in the text: ${unused.join(", ")}`);
 
-// Dictionary records and inflection tables for every lemma the odes use: Wiktionary's tables, from the extract kept in
-// data/, with the forms LASLA attests in the odes.
+// Match the shared Wiktionary tables to the forms LASLA attests in this reader.
 const records = annotator.records(works.flatMap((work) => work.analyses), await read("lewis-short.xml"));
 const tables = new Map<string, LatinParadigm[]>();
-for (const paradigm of paradigms.build(parseExtract(await Bun.file(WIKTIONARY).text()))) {
+for (const paradigm of paradigms.build(await readWiktionary(corpus.map((word) => word.lemma)))) {
   const key = latin.fold(paradigm.lemma);
   tables.set(key, [...tables.get(key) ?? [], paradigm]);
 }
