@@ -1,21 +1,22 @@
 ---
-// Sources and licences of a prose history in the Ancient Greek reader (corpora/greek/prose.ts): what the Greek, GLAUx's
-// annotation and the build's repairs share. The collection's Sources.astro describes its edition (slot "edition") and
-// translation (slot "translation").
+// Sources and licences of a prose collection in the Ancient Greek reader (corpora/greek/prose.ts): what the Greek,
+// GLAUx's annotation and the build's repairs share. The collection's Sources.astro describes its edition (slot
+// "edition"), its translation (slot "translation") and what its rows are (slot "rows").
 import type { ProseAnnotation } from "./prose";
 
 interface Props {
   annotation: ProseAnnotation;
-  /** GLAUx's file, e.g. "0016-001". */
-  glauxFile: string;
+  /** GLAUx's file ("0016-001"), or the first and last of its files. */
+  glauxFiles: readonly [string] | readonly [first: string, last: string];
   glauxCommit: string;
   /** How much of the work GLAUx's annotators checked by hand, e.g. "nearly half its sentences". */
   manual: string;
 }
-const { annotation, glauxFile, glauxCommit, manual } = Astro.props;
+const { annotation, glauxFiles, glauxCommit, manual } = Astro.props;
+/** An annotation key, "Hdt. 1.12.3 word" or "Plut. Comp. Thes. Rom. 1.1 word": its citation and its word. */
 const split = (key: string) => {
-  const [book, section, ...word] = key.split(" ");
-  return { where: `${book} ${section}`, word: word.join(" ") };
+  const [, where = key, word = ""] = key.match(/^(.*? \d+(?:\.\d+)+)(?: (.*))?$/u) ?? [];
+  return { where, word };
 };
 const textFixes = Object.entries(annotation.TEXT_FIXES).flatMap(([where, pairs]) => pairs.map(([from, to]) => ({ where, from, to })));
 const variants = Object.entries(annotation.VARIANTS).map(([key, form]) => ({ ...split(key), form }));
@@ -24,6 +25,9 @@ const missing = Object.entries(annotation.MISSING).map(([key, given]) => ({ ...s
 const extra = Object.entries(annotation.EXTRA).map(([key, why]) => ({ ...split(key), why }));
 const fixes = Object.entries(annotation.LEMMA_FIXES);
 const numbers = Object.entries(annotation.SECTION_NUMBERS);
+const englishSplits = Object.entries(annotation.ENGLISH_SPLITS);
+const englishJoins = Object.entries(annotation.ENGLISH_JOINS);
+const skipped = Object.entries(annotation.SKIPPED);
 const CC_BY_SA = "https://creativecommons.org/licenses/by-sa/4.0/";
 ---
 <dl>
@@ -35,8 +39,9 @@ const CC_BY_SA = "https://creativecommons.org/licenses/by-sa/4.0/";
       <details>
         <summary>Slips in the Perseus text, repaired ({textFixes.length})</summary>
         <p>
-          GLAUx annotates an older state of the same Perseus file. Where the two differ the text was checked against
-          the translation: these are slips Perseus has made since.
+          GLAUx annotates an older state of the same Perseus file, so where the two differ one of them has a slip.
+          Many slips fall where a page break fell: a word printed in pieces or run into the next, stray letters, a
+          letter misread. Each repair was checked against the translation.
         </p>
         <ul>
           {textFixes.map(({ where, from, to }) => (
@@ -49,8 +54,11 @@ const CC_BY_SA = "https://creativecommons.org/licenses/by-sa/4.0/";
   <dt>GLAUx 2.1: lemmas and morphology</dt>
   <dd>
     Every word’s lemma and morphology come from <a href="https://github.com/alekkeersmaekers/glaux">GLAUx</a>, the
-    Greek Language Automated corpus (Alek Keersmaekers, KU Leuven; release 2.1,
-    <a href="https://doi.org/10.5281/zenodo.17295426">10.5281/zenodo.17295426</a>), file <code>{glauxFile}</code>,
+    Greek Language Automated corpus (Alek Keersmaekers, KU Leuven; release 2.1,{" "}
+    <a href="https://doi.org/10.5281/zenodo.17295426">10.5281/zenodo.17295426</a>),{" "}
+    {glauxFiles.length === 1
+      ? <>file <code>{glauxFiles[0]}</code></>
+      : <>files <code>{glauxFiles[0]}</code> to <code>{glauxFiles[1]}</code></>},
     pinned to commit <code>{glauxCommit}</code>, licensed <a href={CC_BY_SA}>CC BY-SA 4.0</a>. GLAUx annotates the
     same Perseus text. Its annotators checked {manual} by hand; the rest is its tagger’s, which its author reports as
     about 97% right for morphology and 99% for lemmas. Only the lemma, the part-of-speech tag and the relation are
@@ -61,8 +69,15 @@ const CC_BY_SA = "https://creativecommons.org/licenses/by-sa/4.0/";
   <dd>
     Each printed word takes the annotation of the GLAUx token or tokens with the same letters, in order, ignoring
     accents, breathings, elision marks, capitals and the form of sigma. GLAUx divides some printed words (a crasis as
-    its two words); the word then shows both analyses. GLAUx’s “artificial” nodes, words it supplies to complete a
-    construction, are skipped.
+    its two words); the word then shows both analyses. Where GLAUx annotates the pieces of a word broken at a page
+    break as words of their own, the whole word takes the analysis given below. GLAUx’s “artificial” nodes, words it
+    supplies to complete a construction, are skipped.
+    {skipped.length > 0 && (
+      <>
+        {" "}So are GLAUx’s sections that the Greek prints elsewhere:
+        {skipped.map(([at, why], i) => <>{i ? "; " : " "}{at}, {why}</>)}.
+      </>
+    )}
     {variants.length > 0 && (
       <details>
         <summary>Words GLAUx spells otherwise ({variants.length})</summary>
@@ -86,8 +101,9 @@ const CC_BY_SA = "https://creativecommons.org/licenses/by-sa/4.0/";
       <details>
         <summary>Words repaired in GLAUx’s annotation ({patches.length})</summary>
         <p>
-          Mostly words GLAUx read in another spelling, so that its analysis is of another word. A tag has nine
-          positions (part of speech, person, number, tense, mood, voice, gender, case, degree).
+          Mostly words GLAUx read in another spelling, so that its analysis is of another word, and words it annotates
+          in pieces. A tag has nine positions (part of speech, person, number, tense, mood, voice, gender, case,
+          degree).
         </p>
         <ul>
           {patches.map(({ where, word, parts }) => (
@@ -105,9 +121,9 @@ const CC_BY_SA = "https://creativecommons.org/licenses/by-sa/4.0/";
       <details>
         <summary>Lemmas corrected ({fixes.length})</summary>
         <p>
-          These lemmas are not a dictionary’s headword: an Ionic or Attic spelling the dictionaries list otherwise, a
-          form or a substantive for its word, or a verb guessed from an unusual form. Every token of the lemma is
-          changed.
+          These lemmas are not a dictionary’s headword: a spelling the dictionaries list otherwise, a form or a
+          substantive for its word, or a word GLAUx guessed from an unusual or misprinted form. Every token of the
+          lemma is changed.
         </p>
         <ul>
           {fixes.map(([from, to]) => <li><i lang="grc">{from}</i> becomes <i lang="grc">{to}</i></li>)}
@@ -118,12 +134,24 @@ const CC_BY_SA = "https://creativecommons.org/licenses/by-sa/4.0/";
   <slot name="translation" />
   <dt>How the rows are cut</dt>
   <dd>
-    A row is one section of the Greek (book.chapter.section) beside the same section of the English; a citation such
-    as <i>1.22.4</i> finds it. A row that does not open a paragraph of the Greek runs on from the one before.
+    <slot name="rows" />
     {numbers.length > 0 && (
       <>
-        The English numbers a few sections otherwise:
+        {" "}The English numbers a few sections otherwise:
         {numbers.map(([at, n], i) => <>{i ? ", " : " "}{at} is its {n}</>)}.
+      </>
+    )}
+    {englishSplits.length > 0 && (
+      <>
+        {" "}Where the English runs a section on into the one before, the row takes the English from the words that open
+        it:
+        {englishSplits.map(([at, opening], i) => <>{i ? ", " : " "}{at} from “{opening}”</>)}.
+      </>
+    )}
+    {englishJoins.length > 0 && (
+      <>
+        {" "}Where the English divides a section of the Greek in two, the row takes both:
+        {englishJoins.map(([at, why], i) => <>{i ? "; " : " "}{at}, {why}</>)}.
       </>
     )}
   </dd>

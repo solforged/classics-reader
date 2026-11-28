@@ -15,8 +15,8 @@ and **Latin**. The other readers keep their names until their languages gain mor
   *In Catilinam* and dialogues *De Senectute* and *De Amicitia*, and Boethius’s *Consolation of
   Philosophy*, all five books.
 - **The Old English Reader**: *Apollonius of Tyre* and the West-Saxon Gospel of Mark.
-- **Ancient Greek**: Homer's Iliad and Odyssey, book 1 of each, Pindar's 45 victory odes, and the
-  whole of Herodotus's Histories and Thucydides' Peloponnesian War.
+- **Ancient Greek**: Homer's Iliad and Odyssey, book 1 of each, Pindar's 45 victory odes, the
+  whole of Herodotus's Histories and Thucydides' Peloponnesian War, and Plutarch's Parallel Lives.
 - **The Tanakh Reader**: the whole Hebrew Bible, all 39 books, in Hebrew and Aramaic.
 - **The Analects Reader**: the Analects of Confucius, all 20 books, in Classical Chinese.
 - **The Dante Reader**: the Divine Comedy, all 100 cantos, in Dante's Italian.
@@ -283,7 +283,7 @@ forms.
 ## Ancient Greek
 
 One reader at `/greek/`, with a collection page for each author (`/greek/homer/`, `/greek/pindar/`,
-`/greek/herodotus/`, `/greek/thucydides/`).
+`/greek/herodotus/`, `/greek/thucydides/`, `/greek/plutarch/`).
 The collections keep their own editions, annotation, translations and exception tables under
 `corpora/greek/<collection>/`, and share one dictionary lookup, one set of inflection tables, one
 lexicon and one search. The combined site forwards the old `/homer/` and `/pindar/` addresses to
@@ -305,7 +305,7 @@ Wiktionary gives, the dual where it has one, and its participles, declined from 
 A form the text uses that a table lacks is shown in italics beside it (*Ὀδυσῆος* by *Ὀδυσσῆος*),
 with accents, the movable nu and elision ignored (*ἐστιν* is *ἐστί*, *δʼ* is *δέ*). The build reads
 one extract of kaikki.org's Ancient Greek dump for every collection, kept gzipped in
-`corpora/greek/data/wiktionary.jsonl.gz` (65 MB of JSON, 4 MB gzipped) and its text pinned in
+`corpora/greek/data/wiktionary.jsonl.gz` (75 MB of JSON, 4.7 MB gzipped) and its text pinned in
 `corpora/greek/sources.ts`;
 `bun corpora/greek/fetch.ts --kaikki` streams the current 400 MB dump and rewrites it.
 
@@ -364,6 +364,24 @@ since (`TEXT_FIXES`, checked against the English) and GLAUx a few of its own (`V
 `TAG_PATCHES` where it then analysed another word). Its lemmas in Ionic or rare spellings are mapped
 to the dictionaries' headwords (`LEMMA_FIXES`); names whose lemma GLAUx spelt as an English
 transliteration in Greek letters (*τηεριμενες*) take their printed form.
+
+### Plutarch
+
+The Parallel Lives in Perrin's Loeb text (1914–1926) from Perseus, beside Perrin's own English
+(with his notes): all fifty lives and the eighteen comparisons that survive, one work each, grouped
+by pair on the collection page, with the four unpaired lives at the end. Each row is a section,
+cited `Plut. Alex. 1.1` or `Plut. Comp. Thes. Rom. 1.1`. Agis and Cleomenes share a Perseus file,
+as do the Gracchi; each life is a work of its own.
+
+The build is the histories' (`corpora/greek/prose.ts`); lemma and morphology come from GLAUx 2.1,
+about one sentence in twenty checked by its annotators.
+
+Perseus's Plutarch has many slips where a page break fell inside a word: the word printed in
+pieces or run into the next, stray letters, a letter misread. GLAUx annotates the pieces as words
+of their own, so `lib/glaux.ts` lets a printed word take up to five tokens. `annotation.ts` gives
+the whole word's analysis (`ANALYSES`), the repair of a slip GLAUx read as another word
+(`MISREAD`), the words to divide (`RUN_TOGETHER`), and the Latin words Plutarch transliterates,
+which no dictionary of Greek lists (`LATIN`).
 
 ## The Tanakh Reader
 
@@ -619,7 +637,7 @@ READER=latin bun run data   # → generated/latin/
 bun run build:latin        # → dist/latin/
 
 READER=oldenglish bun run fetch  # ISWOC, Bosworth–Toller, Wiktionary, Thorpe, KJV (about 230 MB)
-READER=greek bun run fetch       # Autenrieth, Middle Liddell, LSJ, and each collection's texts and annotation (about 340 MB); the Wiktionary extract is in the repo
+READER=greek bun run fetch       # Autenrieth, Middle Liddell, LSJ, and each collection's texts and annotation (about 530 MB); the Wiktionary extract is in the repo
 READER=tanakh bun run fetch      # OSHB (39 books), Open Scriptures lexicon, JPS 1917 (about 35 MB)
 READER=analects bun run fetch    # Kyoto treebank, Legge, Unihan, Wiktionary
 READER=dante bun run fetch       # UD_Italian-Old, Gutenberg Italian and Longfellow, Toynbee, Wiktionary (streams 650 MB)
@@ -834,7 +852,7 @@ scripts/core/        what every build shares: outputs, data types, analysis tabl
 A collection keeps the shape of a single-work reader: parsers in `lib/`, exception tables in
 `alignment.ts` and `annotation.ts` (Homer's treebank repairs, Pindar's GLAUx repairs). What several
 collections share sits beside them: `lib/text.ts` (a printed text's words, with the editor's
-additions and deletions), `lib/glaux.ts` (words to GLAUx tokens), and the prose histories' build
+additions and deletions), `lib/glaux.ts` (words to GLAUx tokens), and the prose collections' build
 (`prose.ts`, `lib/prose.ts`) and sources (`ProseSources.astro`).
 
 ## Edda alignment

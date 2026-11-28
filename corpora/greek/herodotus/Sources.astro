@@ -4,12 +4,12 @@ import ProseSources from "../ProseSources.astro";
 import { ANNOTATION } from "./annotation";
 import { GLAUX_COMMIT, PERSEUS_COMMIT } from "./sources";
 ---
-<ProseSources annotation={ANNOTATION} glauxFile="0016-001" glauxCommit={GLAUX_COMMIT} manual="nearly half its sentences">
+<ProseSources annotation={ANNOTATION} glauxFiles={["0016-001"]} glauxCommit={GLAUX_COMMIT} manual="nearly half its sentences">
   <Fragment slot="edition">
     <dt>Herodotus, <i>Histories</i>: A. D. Godley (ed. and trans.), <i>Herodotus</i> (Loeb Classical Library, London: Heinemann, 1920–1925)</dt>
     <dd>
       Public domain. The text and its division into books, chapters and sections come from the Perseus Digital
-      Library’s <a href="https://github.com/PerseusDL/canonical-greekLit">canonical-greekLit</a> edition
+      Library’s <a href="https://github.com/PerseusDL/canonical-greekLit">canonical-greekLit</a> edition{" "}
       <code>tlg0016.tlg001.perseus-grc2</code>, pinned to commit <code>{PERSEUS_COMMIT}</code>; Perseus’s encoding is
       licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Godley keeps Herodotus’s
       Ionic.
@@ -22,5 +22,9 @@ import { GLAUX_COMMIT, PERSEUS_COMMIT } from "./sources";
       same pinned commit, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Godley’s
       notes open from the <code>n</code> markers beside the English.
     </dd>
+  </Fragment>
+  <Fragment slot="rows">
+    A row is one section of the Greek (book.chapter.section) beside the same section of the English; a citation such
+    as <i>1.22.4</i> finds it. A row that does not open a paragraph of the Greek runs on from the one before.
   </Fragment>
 </ProseSources>

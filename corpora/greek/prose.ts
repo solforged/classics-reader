@@ -27,7 +27,10 @@ export interface ProseAnnotation {
   TEXT_FIXES: Readonly<Record<string, readonly (readonly [string, string])[]>>;
   /** Printed words that GLAUx spells otherwise, by "section word": GLAUx's form, whose token annotates the word. */
   VARIANTS: Readonly<Record<string, string>>;
-  /** Tokens to repair, by "section word": one patch per token of the printed word (null: the token is fine). */
+  /**
+   * Tokens to repair, by "section word": one patch per token of the printed word (null: the token is fine). A word that
+   * GLAUx breaks in pieces (νο + μίζων, at a page break) takes a single patch, and its pieces are read as one token.
+   */
   TAG_PATCHES: Readonly<Record<string, readonly (Patch | null)[]>>;
   /** Lemmas no dictionary knows, by GLAUx's lemma: the lemma the dictionaries know. Applied to every token. */
   LEMMA_FIXES: Readonly<Record<string, string>>;
@@ -39,6 +42,12 @@ export interface ProseAnnotation {
   EXTRA: Readonly<Record<string, string>>;
   /** Sections the English numbers otherwise, by the Greek's citation ("Hdt. 6.11.3"): the English's number. */
   SECTION_NUMBERS: Readonly<Record<string, string>>;
+  /** Greek sections whose English runs on in the section before, by the Greek's citation: the words that open it there. */
+  ENGLISH_SPLITS: Readonly<Record<string, string>>;
+  /** English sections that the Greek prints as part of the one before, by the English's citation: why. */
+  ENGLISH_JOINS: Readonly<Record<string, string>>;
+  /** GLAUx's sections that the Greek does not print here, by citation of the section or its chapter: why. */
+  SKIPPED: Readonly<Record<string, string>>;
 }
 
 /** A work of a prose collection: what the site lists, and where its text lies. */
@@ -93,7 +102,8 @@ export async function proseLemmas(collection: ProseCollection): Promise<Set<stri
 type Cut = Block<Part[]>;
 
 export async function buildProse(collection: ProseCollection): Promise<CollectionBuild> {
-  const { annotation: { TEXT_FIXES, VARIANTS, TAG_PATCHES, LEMMA_FIXES, NO_ENTRY, MISSING, EXTRA, SECTION_NUMBERS } } = collection;
+  const { annotation } = collection;
+  const { TEXT_FIXES, VARIANTS, TAG_PATCHES, LEMMA_FIXES, NO_ENTRY, MISSING, EXTRA, SECTION_NUMBERS, ENGLISH_SPLITS, ENGLISH_JOINS, SKIPPED } = annotation;
   const read = reader(collection);
   const glaux = new Map<string, GlauxWord[]>();
   const tokensOf = async (file: string): Promise<GlauxWord[]> => {
@@ -102,9 +112,10 @@ export async function buildProse(collection: ProseCollection): Promise<Collectio
   };
   const used = {
     text: new Set<string>(), variants: new Set<string>(), patches: new Set<string>(), fixes: new Set<string>(),
-    missing: new Set<string>(), extra: new Set<string>(), sections: new Set<string>(),
+    missing: new Set<string>(), extra: new Set<string>(), sections: new Set<string>(), splits: new Set<string>(),
+    joins: new Set<string>(), skipped: new Set<string>(),
   };
-  const counts = { tokens: 0, words: 0, divided: 0, crasis: 0, patched: 0, garbled: 0, notes: 0, verse: 0, deleted: 0 };
+  const counts = { tokens: 0, words: 0, divided: 0, crasis: 0, broken: 0, patched: 0, garbled: 0, notes: 0, verse: 0, deleted: 0 };
   const lemmaTokens = new Map<string, number>();
   const works: Work[] = [];
 
@@ -116,8 +127,13 @@ export async function buildProse(collection: ProseCollection): Promise<Collectio
     const citeOf = (id: string): string => formatCite(info, id);
     const greek = parseGreek(await read(files.greek), book, `${info.abbr} (Greek)`);
     const english = pairEnglish(parseEnglish(await read(files.english), book, `${info.abbr} (English)`), greek,
-      (g) => citeOf(rowId(g.chapter, g.section)), SECTION_NUMBERS, used.sections);
-    const tokens = (await tokensOf(files.glaux)).filter((token) => !byBook || token.line.startsWith(`${book}.`));
+      (s) => citeOf(rowId(s.chapter, s.section)), annotation, used);
+    const tokens = (await tokensOf(files.glaux)).filter((token) => {
+      if (byBook && !token.line.startsWith(`${book}.`)) return false;
+      const skip = [citeOf(token.line), citeOf(token.line.slice(0, token.line.lastIndexOf(".")))].find((at) => at in SKIPPED);
+      if (skip) used.skipped.add(skip);
+      return !skip;
+    });
 
     // 1. The text, repaired and cut into words; the words joined to GLAUx's tokens.
     const words: Word[] = [];
@@ -163,16 +179,22 @@ export async function buildProse(collection: ProseCollection): Promise<Collectio
     });
 
     // 2. The tokens of each word, repaired where GLAUx is incomplete or wrong.
-    const repaired = aligned.map(({ surface, tokens }, w): AgdtWord[] => {
+    const repaired = aligned.map(({ surface, tokens: given }, w): AgdtWord[] => {
       if (words[w]!.deleted) counts.deleted++;
-      if (!tokens.length) return [];
+      if (!given.length) return [];
       const key = `${words[w]!.at} ${surface}`;
       const patches = TAG_PATCHES[key];
+      // GLAUx marks its own divisions of a word: the later tokens open with a hyphen (οὐ + -δʼ), or the first closes with one (a crasis).
+      const divided = given.slice(1).every((token) => token.form.startsWith("-")) || given.some(crasis);
+      const broken = given.length > 1 && !divided;
+      if (broken && patches?.length !== 1) throw new Error(`${key}: GLAUx breaks the word (${given.map((t) => t.form).join(" ")}) and no patch joins it`);
+      const tokens = broken ? [{ ...given[0]!, form: surface }] : given;
       if (patches) {
         if (patches.length !== tokens.length) throw new Error(`${key}: ${patches.length} patches for ${tokens.length} tokens`);
         used.patches.add(key);
       }
       counts.words++;
+      if (broken) counts.broken++;
       if (tokens.length > 1) counts.divided++;
       if (tokens.some(crasis)) counts.crasis++;
       return tokens.map((token, k): AgdtWord => {
@@ -246,10 +268,14 @@ export async function buildProse(collection: ProseCollection): Promise<Collectio
   unused("MISSING", Object.keys(MISSING), used.missing);
   unused("EXTRA", Object.keys(EXTRA), used.extra);
   unused("SECTION_NUMBERS", Object.keys(SECTION_NUMBERS), used.sections);
+  unused("ENGLISH_SPLITS", Object.keys(ENGLISH_SPLITS), used.splits);
+  unused("ENGLISH_JOINS", Object.keys(ENGLISH_JOINS), used.joins);
+  unused("SKIPPED", Object.keys(SKIPPED), used.skipped);
   return {
     works, lemmaTokens, noEntry: NO_ENTRY,
     summary: [`  ${works.length} works, ${works.reduce((n, w) => n + w.rows.length, 0)} sections, ${counts.verse} passages of verse; ` +
-      `tokens: ${counts.tokens} in ${counts.words} printed words (${counts.divided} divided by GLAUx, ${counts.crasis} of them crases), ` +
+      `tokens: ${counts.tokens} in ${counts.words} printed words (${counts.divided} divided by GLAUx, ${counts.crasis} of them crases; ` +
+      `${counts.broken} broken by GLAUx and joined), ` +
       `${counts.patched} patched, ${counts.garbled} names lemmatized by their printed form, ${counts.deleted} deleted by the editor; ` +
       `${collection.translator}'s notes: ${counts.notes}`],
   };
@@ -267,21 +293,54 @@ const untagged = (token: AgdtWord): boolean => !token.lemma || token.postag[0] =
 
 /**
  * The English sections in the Greek's order: the same chapters and sections, numbered alike but for those listed in
- * SECTION_NUMBERS (and Herodotus's preface, which the English numbers "pr" and the Greek "0").
+ * SECTION_NUMBERS (and Herodotus's preface, which the English numbers "pr" and the Greek "0"). An English section the
+ * Greek prints as part of the one before is joined to it (ENGLISH_JOINS); a Greek section whose English runs on in the
+ * section before takes the English from the words that open it (ENGLISH_SPLITS).
  */
-function pairEnglish(english: Section<string>[], greek: readonly Section<Span[]>[], citeOf: (greek: Section<Span[]>) => string,
-  numbers: Readonly<Record<string, string>>, used: Set<string>): Section<string>[] {
-  const paired = greek.map((g, s) => {
-    const e = english[s];
+function pairEnglish(english: readonly Section<string>[], greek: readonly Section<Span[]>[],
+  citeOf: (section: { chapter: string; section: string }) => string,
+  { SECTION_NUMBERS: numbers, ENGLISH_SPLITS: splits, ENGLISH_JOINS: joins }: ProseAnnotation,
+  used: { sections: Set<string>; splits: Set<string>; joins: Set<string> }): Section<string>[] {
+  const sections: Section<string>[] = [];
+  for (const e of english) {
+    const at = citeOf(e);
+    if (!(at in joins)) {
+      sections.push(e);
+      continue;
+    }
+    used.joins.add(at);
+    sections.at(-1)!.blocks.push(...e.blocks);
+    sections.at(-1)!.notes.push(...e.notes);
+  }
+  const paired: Section<string>[] = [];
+  let next = 0;
+  for (const g of greek) {
     const at = citeOf(g);
+    if (at in splits) {
+      used.splits.add(at);
+      paired.push(splitEnglish(paired.at(-1), g, splits[at]!, at));
+      continue;
+    }
+    const e = sections[next++];
     const want = numbers[at] ?? (g.section === "0" ? "pr" : g.section);
-    if (at in numbers) used.add(at);
-    if (!e) throw new Error(`${at}: the English ends after ${english.length} sections`);
+    if (at in numbers) used.sections.add(at);
+    if (!e) throw new Error(`${at}: the English ends after ${sections.length} sections`);
     if (e.chapter !== g.chapter || e.section !== want) throw new Error(`${at}: the English has ${e.chapter}.${e.section} here`);
     if (!e.blocks.length) throw new Error(`${at}: no English`);
-    return e;
-  });
-  const extra = english[greek.length];
+    paired.push(e);
+  }
+  const extra = sections[next];
   if (extra) throw new Error(`${citeOf(greek.at(-1)!)}: the English goes on to ${extra.chapter}.${extra.section}`);
   return paired;
+}
+
+/** Cuts the English of the section before at the words `opening`: what follows them is the English of section `g`. */
+function splitEnglish(before: Section<string> | undefined, g: Section<Span[]>, opening: string, at: string): Section<string> {
+  const b = before?.blocks.findIndex((block) => block.kind === "prose" && block.text.includes(opening)) ?? -1;
+  const block = before?.blocks[b];
+  if (!before || block?.kind !== "prose") throw new Error(`${at}: "${opening}" is not in the English of the section before`);
+  const i = block.text.indexOf(opening);
+  const rest: Block<string>[] = [{ kind: "prose", text: block.text.slice(i) }, ...before.blocks.slice(b + 1)];
+  before.blocks.splice(b, Infinity, ...(i > 0 ? [{ kind: "prose" as const, text: block.text.slice(0, i).trimEnd() }] : []));
+  return { chapter: g.chapter, section: g.section, paragraph: false, blocks: rest, notes: [] };
 }
