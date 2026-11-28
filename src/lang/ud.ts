@@ -11,24 +11,28 @@ type Labels = Record<string, Record<string, string>>;
 const VALUE: Labels = {
   Case: {
     Nom: "nominative", Gen: "genitive", Dat: "dative", Acc: "accusative", Ins: "instrumental", Abl: "ablative",
-    Voc: "vocative", Loc: "locative",
+    Voc: "vocative", Loc: "locative", Par: "partitive",
   },
   Gender: { Masc: "masculine", Fem: "feminine", Neut: "neuter" },
   Number: { Sing: "singular", Plur: "plural", Dual: "dual" },
   Person: { "1": "1st person", "2": "2nd person", "3": "3rd person" },
+  Animacy: { Anim: "animate", Inan: "inanimate" },
+  Aspect: { Imp: "imperfective", Perf: "perfective" },
   Degree: { Pos: "", Cmp: "comparative", Sup: "superlative" },
   Strength: { Strong: "strong", Weak: "weak" },
-  Mood: { Ind: "indicative", Sub: "subjunctive", Imp: "imperative", Opt: "optative" },
-  VerbForm: { Fin: "", Inf: "infinitive", Part: "participle", Sup: "supine" },
+  Variant: { Short: "short" },
+  Mood: { Ind: "indicative", Sub: "subjunctive", Imp: "imperative", Opt: "optative", Cnd: "conditional" },
+  VerbForm: { Fin: "", Inf: "infinitive", Part: "participle", Sup: "supine", Conv: "adverbial participle" },
   Tense: {
     Pres: "present", Past: "past", Imp: "imperfect", Aor: "aorist", Perf: "perfect", Res: "resultative", Fut: "future",
   },
   // Every finite verb is active unless marked otherwise; saying so would only add a word.
   Voice: { Act: "", Mid: "middle", Pass: "passive" },
-  NumType: { Card: "cardinal", Ord: "ordinal" },
+  NumType: { Card: "cardinal", Ord: "ordinal", Sets: "collective" },
+  NumForm: { Digit: "written in digits", Roman: "Roman numeral", Word: "" },
   PronType: {
     Prs: "personal", Dem: "demonstrative", Int: "interrogative", Ind: "indefinite", Tot: "universal", Neg: "negative",
-    Rel: "relative", Rcp: "reciprocal", Art: "article",
+    Rel: "relative", Rcp: "reciprocal", Art: "article", Emp: "intensive",
   },
   // Shown in an article's word class: "definite article".
   Definite: { Def: "definite", Ind: "indefinite" },
@@ -37,7 +41,10 @@ const VALUE: Labels = {
   Polarity: { Neg: "negative" },
   PartType: { Inf: "infinitive marker", Vbp: "separable verb particle" },
   VerbType: { Mod: "modal" },
+  InflClass: { Ind: "indeclinable" },
+  Abbr: { Yes: "abbreviation" },
   Foreign: { Yes: "foreign word" },
+  NameType: { Giv: "given name", Sur: "surname", Geo: "place name", Pat: "patronymic", Oth: "" },
   "Person[psor]": { "1": "1st person", "2": "2nd person", "3": "3rd person" },
   "Number[psor]": { Sing: "singular", Plur: "plural", Dual: "dual" },
 };
@@ -45,7 +52,7 @@ const VALUE: Labels = {
 const POS: Record<string, string> = {
   NOUN: "noun", PROPN: "proper noun", ADJ: "adjective", ADV: "adverb", PRON: "pronoun", DET: "determiner",
   NUM: "numeral", VERB: "verb", AUX: "auxiliary verb", ADP: "preposition", CCONJ: "coordinating conjunction",
-  SCONJ: "subordinating conjunction", PART: "particle", INTJ: "interjection", X: "foreign word",
+  SCONJ: "subordinating conjunction", PART: "particle", INTJ: "interjection", SYM: "symbol", X: "foreign word",
 };
 
 /** describeMorph for a language, with its own labels for some values (`{ Strength: { Weak: "long" } }`). */
@@ -67,12 +74,13 @@ export function udDescriber(language: string, own: Labels = {}): (morph: string)
     const verb = upos === "VERB" || upos === "AUX";
     const verbForm = feats.VerbForm?.[0];
     let form: string[];
-    if (verb && verbForm === "Fin") form = [v("Person"), v("Number"), v("Tense"), v("Mood"), v("Voice")];
+    if (verb && verbForm === "Fin") form = [v("Person"), v("Gender"), v("Number"), v("Tense"), v("Mood"), v("Voice")];
     else if (verb && verbForm === "Part") {
-      form = [`${[v("Tense"), v("Voice"), "participle"].filter(Boolean).join(" ")}${feats.Case || feats.Gender || feats.Number ? "," : ""}`,
-        v("Strength"), v("Gender"), v("Case"), v("Number")];
-    } else if (verb) form = [feats.Tense?.join() === "Pres" ? "" : v("Tense"), v("Voice"), v("VerbForm")];
-    else form = [v("Degree"), v("Strength"), v("Gender"), v("Case"), v("Number")];
+      form = [`${[v("Tense"), v("Voice"), "participle"].filter(Boolean).join(" ")}${feats.Case || feats.Gender || feats.Number || feats.Variant ? "," : ""}`,
+        v("Variant"), v("Strength"), v("Gender"), v("Case"), v("Number")];
+    } else if (verb && verbForm === "Conv") form = [v("Tense"), v("Voice"), v("VerbForm")];
+    else if (verb) form = [feats.Tense?.join() === "Pres" ? "" : v("Tense"), v("Voice"), v("VerbForm")];
+    else form = [v("Degree"), v("Variant"), v("Strength"), v("Gender"), v("Case"), v("Number")];
     if (!verb && feats.Person && !feats["Person[psor]"]) form.unshift(v("Person"));
 
     // An article is a determiner (der, ein) or a preposition joined with one (zem = ze dem).
@@ -83,8 +91,11 @@ export function udDescriber(language: string, own: Labels = {}): (morph: string)
       : upos === "PRON" || upos === "DET" ? [...kind, POS[upos]!].filter(Boolean).join(" ") : POS[upos]!;
     const possessor = feats["Person[psor]"] ? `${v("Person[psor]")} ${v("Number[psor]")} possessor`.replace(/\s+/gu, " ") : "";
     const props = [
-      upos === "PRON" || upos === "DET" || article ? "" : v("PronType"), v("NumType"), v("Polarity"), v("PartType"),
-      v("VerbType"), possessor,
+      v("Aspect"), v("Animacy"),
+      upos === "PRON" || upos === "DET" || article ? "" : v("PronType"),
+      v("NumType"), v("NumForm"), v("NameType"), v("Polarity"), v("PartType"), v("VerbType"), v("InflClass"), v("Abbr"),
+      upos === "X" ? "" : v("Foreign"),
+      possessor,
     ];
     return { pos, form: form.filter(Boolean).join(" "), props: props.filter(Boolean) };
   };

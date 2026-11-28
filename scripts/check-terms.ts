@@ -163,6 +163,25 @@ const SYNTHETIC_SAMPLES: Readonly<Record<string, readonly string[]>> = {
     "PART Xpos=助詞-接続-体言化",
     "SCONJ Xpos=助詞-接続-属格",
   ],
+  rus: [
+    "NOUN Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing",
+    "NOUN Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur",
+    "NOUN Animacy=Inan|Case=Par|Gender=Masc|Number=Sing",
+    "PROPN Animacy=Anim|Case=Nom|Gender=Masc|NameType=Sur|Number=Sing",
+    "ADJ Degree=Cmp",
+    "ADJ Gender=Neut|Number=Sing|Variant=Short",
+    "PRON Case=Nom|PronType=Emp|Gender=Masc|Number=Sing",
+    "PRON Case=Nom|PronType=Int,Rel",
+    "NUM NumType=Sets|Case=Nom",
+    "NUM NumForm=Roman|NumType=Ord",
+    "VERB Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act",
+    "VERB Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid",
+    "VERB Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Act",
+    "VERB Aspect=Perf|Gender=Fem|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass",
+    "AUX Mood=Cnd",
+    "X Foreign=Yes",
+    "SYM",
+  ],
 };
 
 export interface TermCoverageReport {

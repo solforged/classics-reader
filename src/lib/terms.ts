@@ -47,7 +47,7 @@ export const GRAMMAR_TERMS: readonly GrammarTerm[] = [
     id: "proper-noun",
     term: "proper noun",
     category: "Word classes",
-    aliases: ["personal name", "given name", "surname", "state name", "place name"],
+    aliases: ["personal name", "given name", "surname", "patronymic", "state name", "place name"],
     definition: "The specific name of a person, deity, people, or place (such as Aeneas, Óðinn, or Jerusalem).",
   },
   {
@@ -113,8 +113,8 @@ export const GRAMMAR_TERMS: readonly GrammarTerm[] = [
     id: "numeral",
     term: "numeral",
     category: "Word classes",
-    aliases: ["number", "cardinal", "cardinal number", "cardinal numeral", "ordinal", "ordinal number", "ordinal numeral", "distributive", "multiplicative", "fractional", "Roman numeral"],
-    definition: "A word expressing count or order: cardinal (“three”), ordinal (“third”), distributive (“three each”), multiplicative (“threefold”), or fractional.",
+    aliases: ["number", "cardinal", "cardinal number", "cardinal numeral", "ordinal", "ordinal number", "ordinal numeral", "collective", "distributive", "multiplicative", "fractional", "Roman numeral"],
+    definition: "A word expressing count or order: cardinal (“three”), ordinal (“third”), collective (“pair, trio”), distributive (“three each”), multiplicative (“threefold”), or fractional.",
   },
   {
     id: "preposition",
@@ -243,15 +243,22 @@ export const GRAMMAR_TERMS: readonly GrammarTerm[] = [
   },
   {
     id: "locative",
-    term: "locative",
+    term: "locative / prepositional",
     category: "Cases",
-    definition: "The case indicating place where or time when (“in”, “at”, “on”); full in Sanskrit, vestigial in Latin and Greek.",
+    aliases: ["locative", "prepositional"],
+    definition: "The case indicating place where or time when (“in”, “at”, “on”)—full in Sanskrit, vestigial in Latin and Greek, and in Russian used exclusively after prepositions (the prepositional case).",
+  },
+  {
+    id: "partitive",
+    term: "partitive",
+    category: "Cases",
+    definition: "A specialized genitive form expressing an unspecified quantity or part of a substance (such as Russian чаю “some tea”).",
   },
   {
     id: "instrumental",
     term: "instrumental",
     category: "Cases",
-    definition: "The case expressing the means, instrument, or companion with which an action is performed (Sanskrit and Old English).",
+    definition: "The case expressing the means, instrument, or companion with which an action is performed (Sanskrit, Old English, Old Church Slavonic, and Russian).",
   },
   {
     id: "compound-member",
@@ -296,6 +303,13 @@ export const GRAMMAR_TERMS: readonly GrammarTerm[] = [
     term: "neuter",
     category: "Number, gender & person",
     definition: "The third grammatical noun gender in Indo-European languages such as Latin, Greek, Sanskrit, Old Norse, and Old English.",
+  },
+  {
+    id: "animate",
+    term: "animate / inanimate",
+    category: "Number, gender & person",
+    aliases: ["animate", "inanimate"],
+    definition: "In Russian and other Slavic languages, the grammatical distinction between living beings (animate) and non-living things or concepts (inanimate), which governs whether accusative forms match the genitive or the nominative.",
   },
   {
     id: "person",
@@ -541,6 +555,13 @@ export const GRAMMAR_TERMS: readonly GrammarTerm[] = [
     definition: "A verbal adjective combining verbal tense/voice with nominal gender, number, and case.",
   },
   {
+    id: "adverbial-participle",
+    term: "adverbial participle",
+    category: "Verb forms & inflection classes",
+    aliases: ["converb", "present adverbial participle", "past adverbial participle"],
+    definition: "An indeclinable verbal adverb (Russian деепричастие) expressing an accompanying or prior action by the clause’s subject (“beginning”, “having posited”).",
+  },
+  {
     id: "gerund",
     term: "gerund",
     category: "Verb forms & inflection classes",
@@ -613,7 +634,7 @@ export const GRAMMAR_TERMS: readonly GrammarTerm[] = [
     id: "short-form",
     term: "short",
     category: "Verb forms & inflection classes",
-    definition: "In Old Church Slavonic, the short (nominal) form of an adjective or participle (добръ “good”), declined like a noun and indefinite in meaning.",
+    definition: "In Slavic languages (Old Church Slavonic and Russian), the short (predicative/nominal) form of an adjective or passive participle (Russian ясен “is clear”, сделан “is made”), inflecting for gender and number rather than case.",
   },
   {
     id: "long-form",
