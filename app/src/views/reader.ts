@@ -20,6 +20,7 @@ import {
   getMarksEnabled,
   getOutlineOpen,
   getReadingMode,
+  libraryCrumbs,
   packIdForReader,
   setMarksEnabled,
   setOutlineOpen,
@@ -118,14 +119,11 @@ export async function renderWorkView(
 
   const crumbs = meta.works.length > 1
     ? [
-      { label: "Classics", href: "#/" },
+      ...libraryCrumbs(readerId),
       { label: meta.site.shortName, href: `#/${encodeURIComponent(readerId)}` },
       { label: meta.work.title },
     ]
-    : [
-      { label: "Classics", href: "#/" },
-      { label: meta.work.title },
-    ];
+    : [...libraryCrumbs(readerId), { label: meta.work.title }];
 
   root.innerHTML = `${renderTopbar({
     crumbs,

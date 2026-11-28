@@ -7,7 +7,7 @@ import { db } from "../db.client";
 import { applyDisplayScript, loadLanguagePack } from "../packs";
 import type { DueReviewItem, MorphDrillItem, ParadigmDrillItem, ReaderHomeData } from "../protocol";
 import { esc } from "../render";
-import { appState, packIdForReader, toast } from "../state";
+import { appState, libraryCrumbs, packIdForReader, toast } from "../state";
 import {
   checkParadigmAnswer,
   formatInterval,
@@ -49,7 +49,7 @@ export async function renderStudyRoom(root: HTMLElement, readerId: string, initi
 
   root.innerHTML = `${renderTopbar({
     crumbs: [
-      { label: "Classics", href: "#/" },
+      ...libraryCrumbs(readerId),
       { label: home.site.shortName, href: home.works.length > 1 ? `#/${encodeURIComponent(readerId)}` : `#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(home.works[0]!.slug)}` },
       { label: "Study" },
     ],
@@ -774,7 +774,7 @@ export async function renderGlobalReview(root: HTMLElement): Promise<() => void>
   document.title = "Review · Classics Reader";
   appState.paletteContext = {};
   root.innerHTML = `${renderTopbar({
-    crumbs: [{ label: "Classics", href: "#/" }, { label: "Review" }],
+    crumbs: [...libraryCrumbs(), { label: "Review" }],
     activeNav: "review",
   })}
   <main class="folio">
