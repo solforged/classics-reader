@@ -221,7 +221,11 @@ export function dictionaryHtmlFor(pack: LanguagePack, hit: DictHit | undefined, 
       const href = options.lemmaHref?.(part);
       return href ? `<a href="${esc(href)}"><b>${esc(part)}</b></a>` : `<b>${esc(part)}</b>`;
     };
-    blocks.push(`<p class="compound">Compound: ${hit.parts.map(partHead).join(" + ")}</p>`);
+    // A right-to-left pack's line runs from the right edge; the English label is isolated so its colon stays with it.
+    const line = pack.dir
+      ? `<p class="compound" dir="${pack.dir}"><bdi dir="ltr">Compound:</bdi> `
+      : `<p class="compound">Compound: `;
+    blocks.push(`${line}${hit.parts.map(partHead).join(" + ")}</p>`);
     for (const part of hit.parts) {
       const articles = options.parts?.get(part)?.entries[glossary.id] ?? [];
       // A running text (Steingass) holds several senses, and its first homograph is often not the compound's: the
