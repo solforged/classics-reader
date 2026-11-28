@@ -61,6 +61,7 @@ export const READERS = {
   vulgate: { pack: "lat", section: "bible" },
   slavonic: { pack: "chu", section: "bible" },
   bogdanov: { pack: "rus", section: "left" },
+  gcr: { pack: "deu", section: "conservative-revolution" },
 } as const satisfies Readonly<Record<string, { pack: string; section: SectionId }>>;
 
 export type ReaderId = keyof typeof READERS;

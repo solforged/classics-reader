@@ -71,7 +71,10 @@
     "preview:shahnameh": "READER=shahnameh astro preview",
     "dev:bogdanov": "READER=bogdanov astro dev",
     "build:bogdanov": "READER=bogdanov astro build",
-    "preview:bogdanov": "READER=bogdanov astro preview"
+    "preview:bogdanov": "READER=bogdanov astro preview",
+    "dev:gcr": "READER=gcr astro dev",
+    "build:gcr": "READER=gcr astro build",
+    "preview:gcr": "READER=gcr astro preview"
   },
   "devDependencies": {
     "@types/bun": "^1.4.4",
