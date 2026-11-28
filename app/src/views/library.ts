@@ -18,10 +18,12 @@ import {
   isCollectionInstalled,
   isReaderInstalled,
   isWorkInstalled,
+  libraryCrumbs,
   packIdForReader,
   readerEntryHash,
   readerUpdateBytes,
   removeCollectionPack,
+  sectionHash,
   toast,
 } from "../state";
 
@@ -74,7 +76,7 @@ const dlSlot = (readerId: string) => `<div class="cat-dl-slot" data-dl-slot="${e
     <div class="cat-dl-label">Preparing…</div>
   </div>`;
 
-export async function renderLibrary(root: HTMLElement): Promise<() => void> {
+export async function renderLibrary(root: HTMLElement, initialSection: string | null): Promise<() => void> {
   document.title = "Classics Reader";
   appState.paletteContext = {};
 
@@ -190,10 +192,11 @@ export async function renderLibrary(root: HTMLElement): Promise<() => void> {
       : `<p class="muted">Catalogue unavailable while offline and no texts are cached yet.</p>`;
   }
 
+  const shownSection = initialSection && catalogSections.some((s) => s.id === initialSection) ? initialSection : "all";
   const sectionTabsHtml = multiSection
     ? `<nav class="cat-section-tabs" aria-label="Filter by section">
-        <button class="cat-tab" type="button" data-section-filter="all" aria-pressed="true">All <span>${readers.length}</span></button>
-        ${catalogSections.map((s) => `<button class="cat-tab" type="button" data-section-filter="${esc(s.id)}" aria-pressed="false">${esc(s.title)} <span>${s.readers.length}</span></button>`).join("")}
+        <button class="cat-tab" type="button" data-section-filter="all" aria-pressed="${shownSection === "all"}">All <span>${readers.length}</span></button>
+        ${catalogSections.map((s) => `<button class="cat-tab" type="button" data-section-filter="${esc(s.id)}" aria-pressed="${shownSection === s.id}">${esc(s.title)} <span>${s.readers.length}</span></button>`).join("")}
       </nav>`
     : "";
 
@@ -247,16 +250,21 @@ export async function renderLibrary(root: HTMLElement): Promise<() => void> {
   const unwireBar = wireTopbar({});
   document.getElementById("cat-storage")?.addEventListener("click", () => openStorageModal());
 
-  // Section filter tabs
+  // Section filter tabs; the hash keeps the filter, so a section crumb and the back button land on it.
+  const showSection = (target: string) => {
+    root.querySelectorAll<HTMLButtonElement>("[data-section-filter]").forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.sectionFilter === target)),
+    );
+    root.querySelectorAll<HTMLElement>(".cat-section").forEach((sec) => {
+      sec.hidden = target !== "all" && sec.dataset.section !== target;
+    });
+  };
+  showSection(shownSection);
   root.querySelectorAll<HTMLButtonElement>("[data-section-filter]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const target = btn.dataset.sectionFilter!;
-      root.querySelectorAll<HTMLButtonElement>("[data-section-filter]").forEach((b) =>
-        b.setAttribute("aria-pressed", String(b === btn)),
-      );
-      root.querySelectorAll<HTMLElement>(".cat-section").forEach((sec) => {
-        sec.hidden = target !== "all" && sec.dataset.section !== target;
-      });
+      showSection(target);
+      history.replaceState(null, "", target === "all" ? "#/" : sectionHash(target));
     });
   });
 
@@ -318,7 +326,7 @@ export async function renderAutoInstall(
 ): Promise<() => void> {
   const reader = findCatalogReader(readerId);
   if (!reader) {
-    root.innerHTML = `${renderTopbar({ crumbs: [{ label: "Classics", href: "#/" }, { label: readerId }] })}
+    root.innerHTML = `${renderTopbar({ crumbs: [...libraryCrumbs(readerId), { label: readerId }] })}
       <main class="folio">
         <div class="folio-head"><h1>Text unavailable</h1></div>
         <p class="muted">“${esc(readerId)}” is not installed locally and could not be found in the catalogue.</p>
@@ -331,7 +339,7 @@ export async function renderAutoInstall(
   const heading = targetCol ? `${reader.shortName} · ${targetCol.title}` : reader.name;
   const downloadBytes = targetCol ? collectionWireSizeBytes(reader, targetCol) : wireSizeBytes(reader);
 
-  root.innerHTML = `${renderTopbar({ crumbs: [{ label: "Classics", href: "#/" }, { label: reader.shortName }] })}
+  root.innerHTML = `${renderTopbar({ crumbs: [...libraryCrumbs(reader.id), { label: reader.shortName }] })}
     <main class="folio">
       <div class="folio-head">
         <h1>${esc(heading)}</h1>
@@ -370,7 +378,7 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
   const installed = isReaderInstalled(readerId);
   const home: ReaderHomeData | null = installed ? await db.call("getReaderHome", { readerId, packId }) : null;
   if (!home && !catalogReader) {
-    root.innerHTML = `${renderTopbar({ crumbs: [{ label: "Classics", href: "#/" }, { label: readerId }] })}
+    root.innerHTML = `${renderTopbar({ crumbs: [...libraryCrumbs(readerId), { label: readerId }] })}
       <main class="folio">
         <div class="folio-head"><h1>Text unavailable</h1></div>
         <p class="muted">“${esc(readerId)}” is not installed locally and could not be found in the catalogue.</p>
@@ -620,7 +628,7 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
   const totalLemmasCount = home?.vocab.totalLemmas ?? catalogReader?.lemmas ?? 0;
 
   root.innerHTML = `${renderTopbar({
-    crumbs: [{ label: "Classics", href: "#/" }, { label: readerShortName }],
+    crumbs: [...libraryCrumbs(readerId), { label: readerShortName }],
     readerId: home ? readerId : undefined,
     pack,
   })}

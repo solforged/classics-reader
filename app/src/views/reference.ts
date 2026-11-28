@@ -5,7 +5,7 @@ import { renderTopbar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
 import { activeDisplayScript, applyDisplayScript, loadLanguagePack } from "../packs";
 import { esc, renderVocabStatusBar } from "../render";
-import { appState, packIdForReader, toast } from "../state";
+import { appState, libraryCrumbs, packIdForReader, toast } from "../state";
 import { buildFtsQuery, highlightSnippet, VOCAB_KNOWN, VOCAB_LABELS, VOCAB_NEW, type VocabStatus } from "../study";
 
 export async function renderLexicon(root: HTMLElement, readerId: string, initialQuery = ""): Promise<() => void> {
@@ -27,7 +27,7 @@ export async function renderLexicon(root: HTMLElement, readerId: string, initial
 
   root.innerHTML = `${renderTopbar({
     crumbs: [
-      { label: "Classics", href: "#/" },
+      ...libraryCrumbs(readerId),
       { label: home.site.shortName, href: home.works.length > 1 ? `#/${encodeURIComponent(readerId)}` : `#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(home.works[0]!.slug)}` },
       { label: "Lexicon" },
     ],
@@ -244,7 +244,7 @@ export async function renderLemmaDetail(root: HTMLElement, readerId: string, lem
 
   root.innerHTML = `${renderTopbar({
     crumbs: [
-      { label: "Classics", href: "#/" },
+      ...libraryCrumbs(readerId),
       { label: data.site.shortName, href: `#/${encodeURIComponent(readerId)}` },
       { label: "Lexicon", href: `#/${encodeURIComponent(readerId)}/lexicon` },
       { label: data.lemma.lemma },
@@ -338,7 +338,7 @@ export async function renderSearch(root: HTMLElement, readerId: string, initialQ
 
   root.innerHTML = `${renderTopbar({
     crumbs: [
-      { label: "Classics", href: "#/" },
+      ...libraryCrumbs(readerId),
       { label: home.site.shortName, href: home.works.length > 1 ? `#/${encodeURIComponent(readerId)}` : `#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(home.works[0]!.slug)}` },
       { label: "Search" },
     ],

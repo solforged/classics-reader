@@ -16,11 +16,12 @@ import {
   syncInstalled,
   toast,
   toggleTheme,
+  type Crumb,
   type ReadingMode,
 } from "./state";
 
 export interface TopbarOptions {
-  crumbs: { label: string; href?: string }[];
+  crumbs: Crumb[];
   readerId?: string;
   activeNav?: "lexicon" | "search" | "study" | "review";
   pack?: LanguagePack;
@@ -571,7 +572,7 @@ export function openStorageModal(): void {
         syncInstalled(installed);
         toast("Removed offline pack");
         renderInner();
-        if (location.hash === "" || location.hash === "#/" || location.hash.startsWith(`#/${encodeURIComponent(btn.dataset.rmReader!)}`)) {
+        if (location.hash === "" || location.hash === "#/" || location.hash.startsWith("#/?") || location.hash.startsWith(`#/${encodeURIComponent(btn.dataset.rmReader!)}`)) {
           void appState.renderRoute();
         }
       });

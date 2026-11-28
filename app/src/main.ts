@@ -51,7 +51,7 @@ async function renderRoute(): Promise<void> {
 
   try {
     if (!segs.length) {
-      finish(await renderLibrary(root));
+      finish(await renderLibrary(root, params.get("section")));
       return;
     }
     if (segs[0] === "review") {
@@ -143,7 +143,7 @@ async function renderRoute(): Promise<void> {
       finish(await renderStudyRoom(root, readerId, params.get("tab") ?? undefined));
       return;
     }
-    finish(await renderLibrary(root));
+    finish(await renderLibrary(root, null));
   } catch (err) {
     if (seq !== routeSeq) return;
     root.innerHTML = `<main class="folio">
