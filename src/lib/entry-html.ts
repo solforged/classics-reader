@@ -86,9 +86,10 @@ function articleHtml(pack: LanguagePack, dict: Dictionary, article: Article, mor
       const textLabel = section.text?.split("<i>")[0]?.replace(/<[^>]+>/g, "").slice(0, 120) ?? "";
       // Sections with build-time classes (Frieze) have plain glosses, not italic ones: show the start of the first.
       const plainLabel = byClass && !firstGloss ? (section.senses?.[0]?.gloss ?? "").replace(/<[^>]+>/g, "") : "";
+      const plainSummary = plainLabel.length > 80 ? `${plainLabel.slice(0, 80).trimEnd()}…` : plainLabel;
       const summary = label + (section.grammar ? "" : esc(textLabel)) +
         (firstGloss ? ` <span class="homograph-gloss">${enrich(pack.code, dict, firstGloss, headword)}</span>` : "") +
-        (plainLabel ? ` <span class="homograph-gloss">${plainLabel.length > 80 ? `${plainLabel.slice(0, 80).trimEnd()}…` : plainLabel}</span>` : "");
+        (plainSummary ? ` <span class="homograph-gloss">${esc(plainSummary)}</span>` : "");
       return `<details class="entry-section other-homograph">` +
         `<summary data-entry-ui>${summary}</summary>${source}</details>`;
     }
