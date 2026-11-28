@@ -35,6 +35,8 @@ export function parseDawes(wikitext: string, what: string): EnglishChapter[] {
     .replace(/\[\[(?:Category|[a-z]{2,3}):[^\]]*\]\]/gu, "")
     .replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/gu, "$1")
     .replace(/'''?/gu, "")
+    // Dawes's page numbers, which the Sourcebook keeps in brackets: "from [108] both sides".
+    .replace(/ \[\d+\](?= )/gu, "")
     .replace(/&\w+;/gu, (entity) => {
       const plain = ENTITIES[entity];
       if (plain === undefined) throw new Error(`${what}: unexpected entity ${entity}`);

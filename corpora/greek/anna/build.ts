@@ -28,8 +28,9 @@ export const WORKS: readonly AnnaWork[] = anna.works.map((info, i) => ({ info, b
 /** A work's annotation, as tools/tag.ts writes it. */
 export const conlluFile = (slug: string): string => join(import.meta.dir, "data", `${slug}.conllu`);
 
-/** What a chapter may print besides its words: punctuation, quotation marks, the editor's cruxes. */
-const PUNCTUATION = /[ ,.;·:!?—–'’‘“”«»()…†-]/gu;
+/** What a chapter may print besides its words: punctuation, quotation marks, the editor's cruxes, and the sign before
+ * a numeral's thousands (͵ϛφπθʹ, 6589). */
+const PUNCTUATION = /[ ,.;·:!?—–'’‘“”«»()…†͵-]/gu;
 
 /** The repairs of annotation.ts the build used, which must be all of them. */
 const used = { text: new Set<string>(), patches: new Set<string>(), fixes: new Set<string>(), english: new Set<string>() };
@@ -105,6 +106,7 @@ export async function readGreek({ info, book }: AnnaWork): Promise<GreekChapter[
 
 /** Why a printed word cannot be as Reifferscheid prints it, if it cannot. */
 function misread(word: string): string | undefined {
+  if (/^\p{Script=Greek}+ʹ$/u.test(word)) return undefined; // a numeral, ϛφπθʹ
   if (!/^[\p{Script=Greek}\p{M}ʼ]+$/u.test(word)) return "not Greek letters";
   const decomposed = word.normalize("NFD");
   const letters = decomposed.replace(/[\p{M}ʼ]/gu, "");
