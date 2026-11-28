@@ -15,9 +15,9 @@ const unlisted = Object.keys(NO_TOYNBEE).length;
   <dt>Dante Alighieri, <i>La Commedia secondo l’antica vulgata</i>, ed. Giorgio Petrocchi (Milan: Mondadori, 1966–67; 2nd ed. Florence: Le Lettere, 1994)</dt>
   <dd>
     Petrocchi’s critical text, the standard edition of the Commedia, as the DanteSearch corpus of the University of
-    Pisa gives it and UD_Italian-Old carries it. Its spelling is Petrocchi’s (<i>ogne</i>, <i>sanza</i>,
-    <i>vegna</i>); its punctuation follows the treebank, which drops the diaeresis Petrocchi prints for metre
-    (<i>süave</i> appears as <i>suave</i>).
+    Pisa gives it and UD_Italian-Old carries it. Its spelling is Petrocchi’s (<i>ogne</i>, <i>sanza</i>, <i>vegna</i>);
+    its punctuation follows the treebank, which drops the diaeresis Petrocchi prints for metre (<i>süave</i> appears
+    as <i>suave</i>).
   </dd>
   <dt>UD_Italian-Old: lemmas and morphology</dt>
   <dd>
@@ -29,9 +29,10 @@ const unlisted = Object.keys(NO_TOYNBEE).length;
     grammatical analysis of DanteSearch (Mirko Tavoni and others, University of Pisa) to Universal Dependencies,
     with corrections, and adds dependency relations, which the reader does not show. Lemmas are modern Italian
     citation forms: <i>loco</i> is filed under <i>luogo</i>, <i>fé</i> under <i>fare</i> or <i>fede</i>. A
-    written word that joins two words (<i>del</i> = <i>di</i> + <i>il</i>, <i>dimmi</i> = <i>di’</i> + <i>mi</i>,
-    <i>meco</i> = <i>me</i> + <i>con</i>) shows the analysis of each. The treebank’s README calls it still under
-    revision; the reader is pinned to one release.
+    written word that joins two words
+    (<i>del</i> = <i>di</i> + <i>il</i>, <i>dimmi</i> = <i>di’</i> + <i>mi</i>, <i>meco</i> = <i>me</i> + <i>con</i>)
+    shows the analysis of each. The treebank’s README calls it still under revision; the reader is pinned to one
+    release.
     <details>
       <summary>Lemmas corrected ({fixes.length})</summary>
       <p>The treebank writes a few final accents as apostrophes and misspells one lemma. Every token is changed.</p>
@@ -83,19 +84,20 @@ const unlisted = Object.keys(NO_TOYNBEE).length;
 <dl>
   <dt>Wiktionary, Italian entries</dt>
   <dd>
-    English Wiktionary’s Italian entries, extracted by <a href="https://github.com/tatuylonen/wiktextract">Wiktextract</a>
-    and published by <a href="https://kaikki.org/dictionary/Italian/">kaikki.org</a>,
+    English Wiktionary’s Italian entries, extracted
+    by <a href="https://github.com/tatuylonen/wiktextract">Wiktextract</a> and published
+    by <a href="https://kaikki.org/dictionary/Italian/">kaikki.org</a>,
     licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> and the GNU Free Documentation
     License; © Wiktionary contributors. kaikki.org replaces the file weekly, so the reader uses the Internet Archive’s
-    capture of 21 June 2025 (<code>{KAIKKI[0]}</code>, SHA-256 <code>{KAIKKI[1]}</code>). A lemma finds the entries spelt
-    as it is, else those spelt with other accents; a verb Wiktionary lists only as pronominal is found under
+    capture of 21 June 2025 (<code>{KAIKKI[0]}</code>, SHA-256 <code>{KAIKKI[1]}</code>). A lemma finds the entries
+    spelt as it is, else those spelt with other accents; a verb Wiktionary lists only as pronominal is found under
     its <i>-rsi</i> form (<i>accorgere</i>, <i>accorgersi</i>). Wiktionary records many of Dante’s words as archaic or
-    poetic spellings of a modern word (<i>surgere</i>, an alternative form of <i>sorgere</i>); the panel then shows
-    that entry and the modern word’s. Sense labels (<i>archaic</i>, <i>poetic</i>, <i>figuratively</i>) are
-    Wiktionary’s. About one word in a hundred has a lemma Wiktionary lacks, mostly Latinisms and rare old forms.
-    The declension and conjugation tables are Wiktionary’s too, without its stress marks (<i>davano</i> for
-    <i>dàvano</i>); the reader declines the past participle and the superlative in <i>-issimo</i> by rule. Forms
-    the text uses that a table lacks are shown in italics beside it.
+    poetic spellings of a modern word (<i>surgere</i>, an alternative form of <i>sorgere</i>); the panel then shows that
+    entry and the modern word’s. Sense labels (<i>archaic</i>, <i>poetic</i>, <i>figuratively</i>) are Wiktionary’s.
+    About one word in a hundred has a lemma Wiktionary lacks, mostly Latinisms and rare old forms. The declension and
+    conjugation tables are Wiktionary’s too, without its stress marks (<i>davano</i> for <i>dàvano</i>); the reader
+    declines the past participle and the superlative in <i>-issimo</i> by rule. Forms the text uses that a table lacks
+    are shown in italics beside it.
   </dd>
   <dt>Paget Toynbee, <i>A Concise Dictionary of Proper Names and Notable Matters in the Works of Dante</i> (Oxford: Clarendon Press, 1914)</dt>
   <dd>

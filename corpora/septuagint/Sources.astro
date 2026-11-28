@@ -22,28 +22,29 @@ const noEntry = Object.keys(NO_ENTRY);
   <dd>
     The text, without Rahlfs’s apparatus, as <a href="https://el.wikisource.org/wiki/Η_Παλαιά_Διαθήκη_(Rahlfs)">Greek
     Wikisource</a> transcribes it, with its punctuation and capitals: each book’s page, and each psalm’s, at a pinned
-    revision (<code>corpora/septuagint/sources.ts</code>), licensed
-    <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Rahlfs prints two texts of Joshua 15
-    and 18–19, of Judges and of Tobit, and the Old Greek beside Theodotion’s version of Susanna, Daniel and Bel; each
-    is a work here. The reader corrects {repairs.length} errors of the transcription, misprints and words broken across
-    a line: {repairs.map(([wrong, right], i) => <>{i ? ", " : ""}<i lang="grc">{right}</i> for <i lang="grc">{wrong}</i></>)}.
+    revision (<code>corpora/septuagint/sources.ts</code>),
+    licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Rahlfs prints two texts of
+    Joshua 15 and 18–19, of Judges and of Tobit, and the Old Greek beside Theodotion’s version of Susanna, Daniel and
+    Bel; each is a work here. The reader corrects {repairs.length} errors of the transcription, misprints and words
+    broken across a
+    line: {repairs.map(([wrong, right], i) => <>{i ? ", " : ""}<i lang="grc">{right}</i> for <i lang="grc">{wrong}</i></>)}.
     Rows are Rahlfs’s verses, numbered as lxx-morph numbers them; the Odes, whose chapters Wikisource orders otherwise,
     are read in Rahlfs’s order.
   </dd>
   <dt>Lemmas and morphology: lxx-morph</dt>
   <dd>
-    Seth Kushniryk’s analysis of Rahlfs’s text, <a href="https://github.com/OpenScriptorium/lxx-morph">lxx-morph</a>
-    at commit <code>{LXX_MORPH_COMMIT.slice(0, 12)}</code>, licensed
-    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: a lemma, part of speech and parsing for
-    every word, converted to Universal Dependencies (<code>packs/grc/build/lxxmorph.ts</code>; the build stops on any
-    value it does not know). lxx-morph transcribes the text without punctuation, and the reader joins its words to
+    Seth Kushniryk’s analysis of Rahlfs’s text, <a href="https://github.com/OpenScriptorium/lxx-morph">lxx-morph</a> at
+    commit <code>{LXX_MORPH_COMMIT.slice(0, 12)}</code>,
+    licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: a lemma, part of speech and parsing
+    for every word, converted to Universal Dependencies (<code>packs/grc/build/lxxmorph.ts</code>; the build stops on
+    any value it does not know). lxx-morph transcribes the text without punctuation, and the reader joins its words to
     Wikisource’s by their letters (<code>corpora/septuagint/lib/align.ts</code>), the two halves of a word the page
-    breaks in two into one. The build stops on any other difference unless
-    <code>corpora/septuagint/alignment.ts</code> lists it; it lists {differences}, most of them titles lxx-morph
-    leaves out (of the Odes and the Psalms of Solomon), which the reader prints without analysis. lxx-morph’s
-    numbers of the stanzas of Psalm 118 are not printed. The reader repairs {Object.keys(FIXES).length} analyses
-    (<code>corpora/septuagint/annotation.ts</code>) and writes
-    {repairedLemmas.map(([from, to], i) => <>{i ? ", " : ""}<i lang="grc">{to}</i> for <i lang="grc">{from}</i></>)}.
+    breaks in two into one. The build stops on any other difference
+    unless <code>corpora/septuagint/alignment.ts</code> lists it; it lists {differences}, most of them titles lxx-morph
+    leaves out (of the Odes and the Psalms of Solomon), which the reader prints without analysis. lxx-morph’s numbers of
+    the stanzas of Psalm 118 are not printed. The reader repairs {Object.keys(FIXES).length} analyses
+    (<code>corpora/septuagint/annotation.ts</code>) and
+    writes {repairedLemmas.map(([from, to], i) => <>{i ? ", " : ""}<i lang="grc">{to}</i> for <i lang="grc">{from}</i></>)}.
   </dd>
 </dl>
 
@@ -76,13 +77,13 @@ const noEntry = Object.keys(NO_ENTRY);
     commit <code>{LEXICA_COMMIT}</code>, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
     4.0</a>. Only the entries for words the text uses are kept, and those longer than about 14,000 characters of senses
     are cut after a whole sense. The dictionaries are searched for the lemma as in the Ancient Greek reader, ignoring
-    accents where they must be; where they lack lxx-morph’s lemma, under a related headword (the active of a deponent,
-    <i lang="grc">πορεύω</i> for <i lang="grc">πορεύομαι</i>; the adjective of an adverb or a substantive,
-    <i lang="grc">ὀρθός</i> for <i lang="grc">ὀρθῶς</i>; the Attic spelling, <i lang="grc">ἐπιγιγνώσκω</i> for
-    <i lang="grc">ἐπιγινώσκω</i>), and the word panel says under which headword the word is listed. Names, and the Hebrew
-    words the Septuagint transliterates, which Rahlfs prints without accents, may have no entry; {noEntry.length} other
-    lemmas have none:
-    {noEntry.map((lemma, i) => <>{i ? ", " : ""}<i lang="grc">{lemma}</i></>)}.
+    accents where they must be; where they lack lxx-morph’s lemma, under a related headword (the active of a
+    deponent, <i lang="grc">πορεύω</i> for <i lang="grc">πορεύομαι</i>; the adjective of an adverb or a
+    substantive, <i lang="grc">ὀρθός</i> for <i lang="grc">ὀρθῶς</i>; the Attic
+    spelling, <i lang="grc">ἐπιγιγνώσκω</i> for <i lang="grc">ἐπιγινώσκω</i>), and the word panel says under which
+    headword the word is listed. Names, and the Hebrew words the Septuagint transliterates, which Rahlfs prints without
+    accents, may have no entry; {noEntry.length} other lemmas have
+    none: {noEntry.map((lemma, i) => <>{i ? ", " : ""}<i lang="grc">{lemma}</i></>)}.
   </dd>
   <dt>Wiktionary</dt>
   <dd>

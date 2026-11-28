@@ -16,11 +16,11 @@ const units = Object.entries(CONLLU_SHA).map(([unit, sha]) => ({ unit, sha }));
   </dd>
   <dt>Lemmas and grammar</dt>
   <dd>
-    Lemmas, parts of speech, and Universal Dependencies morphological features are machine-tagged with
-    <a href="https://lindat.mff.cuni.cz/services/udpipe/">UDPipe 2</a> using the
-    <code>{UDPIPE_MODEL}</code> model (trained on UD_Russian-SynTagRus; service output licensed
-    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>). The CoNLL-U files are vendored
-    under <code>corpora/bogdanov/data/conllu/</code> and pinned by SHA-256.
+    Lemmas, parts of speech, and Universal Dependencies morphological features are machine-tagged
+    with <a href="https://lindat.mff.cuni.cz/services/udpipe/">UDPipe 2</a> using the <code>{UDPIPE_MODEL}</code> model
+    (trained on UD_Russian-SynTagRus; service output
+    licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>). The CoNLL-U files are
+    vendored under <code>corpora/bogdanov/data/conllu/</code> and pinned by SHA-256.
   </dd>
 </dl>
 
@@ -29,8 +29,8 @@ const units = Object.entries(CONLLU_SHA).map(([unit, sha]) => ({ unit, sha }));
   <dt>New parallel translation (for this reader)</dt>
   <dd>
     A paragraph-aligned English translation drafted directly from Bogdanov’s Russian text for this reader, together with
-    English renderings of Bogdanov’s own footnotes. It is not a published translation. The TSV files are kept under
-    <code>corpora/bogdanov/data/en/</code> and <code>corpora/bogdanov/data/notes.tsv</code>.
+    English renderings of Bogdanov’s own footnotes. It is not a published translation. The TSV files are kept
+    under <code>corpora/bogdanov/data/en/</code> and <code>corpora/bogdanov/data/notes.tsv</code>.
   </dd>
 </dl>
 
@@ -38,17 +38,17 @@ const units = Object.entries(CONLLU_SHA).map(([unit, sha]) => ({ unit, sha }));
 <dl>
   <dt>Wiktionary (Russian entries via kaikki.org)</dt>
   <dd>
-    Russian definitions and stressed headwords from English Wiktionary, as extracted by
-    <a href="https://kaikki.org/">kaikki.org</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
-    and GFDL). The build reads a filtered extract kept in <code>corpora/bogdanov/data/wiktionary.jsonl</code>
-    (SHA-256 <code>{WIKTIONARY_SHA.slice(0, 12)}…</code>); <code>bun corpora/bogdanov/fetch.ts --kaikki</code>
-    rebuilds it from the current dump.
+    Russian definitions and stressed headwords from English Wiktionary, as extracted
+    by <a href="https://kaikki.org/">kaikki.org</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
+    4.0</a> and GFDL). The build reads a filtered extract kept
+    in <code>corpora/bogdanov/data/wiktionary.jsonl</code> (SHA-256 <code>{WIKTIONARY_SHA.slice(0, 12)}…</code>); <code>bun
+    corpora/bogdanov/fetch.ts --kaikki</code> rebuilds it from the current dump.
   </dd>
   <dt>Philosophical glossary</dt>
   <dd>
     A short glossary (<code>corpora/bogdanov/lib/glossary.ts</code>) covering Bogdanov and Avenarius’s technical
-    coinages and compounds (such as <i>эмпириомонизм</i>, <i>жизнеразность</i>, <i>иннервационный</i>, and
-    <i>элемент-ощущение</i>).
+    coinages and compounds (such as <i>эмпириомонизм</i>, <i>жизнеразность</i>, <i>иннервационный</i>,
+    and <i>элемент-ощущение</i>).
   </dd>
 </dl>
 

@@ -9,43 +9,43 @@ const pins = Object.entries(SOURCES).map(([file, [url, sha, member]]) => ({ file
 <dl>
   <dt>The PROIEL treebank’s Vulgate</dt>
   <dd>
-    In the New Testament, every word’s form, lemma, part of speech and morphology come from PROIEL’s
-    <code>latin-nt.xml</code>, in PROIEL XML, as <a href="https://syntacticus.org/">Syntacticus</a> publishes it
-    (<a href="https://github.com/syntacticus/syntacticus-treebank-data">syntacticus-treebank-data</a>,
+    In the New Testament, every word’s form, lemma, part of speech and morphology come from
+    PROIEL’s <code>latin-nt.xml</code>, in PROIEL XML, as <a href="https://syntacticus.org/">Syntacticus</a> publishes
+    it (<a href="https://github.com/syntacticus/syntacticus-treebank-data">syntacticus-treebank-data</a>,
     commit <code>{PROIEL_COMMIT.slice(0, 12)}</code>). The annotation is by Øyvind Strand, Sean Scully, Mari Johanne
     Hertzenberg, Knut Olav Sandvik, Dag Haug and others, edited by Dag Haug, and every sentence is marked reviewed. The
-    file is marked <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, so
-    this reader’s Latin text and annotation, and the word data built from them, may be reused only for non-commercial
-    purposes, with attribution and under the same licence. Its text is the electronic Vulgate of the Bible Foundation and
-    On-Line Book Initiative as the Perseus Digital Library published it, without punctuation and with capitals only for
-    names and for God; the reader prints it so. The treebank divides <i>-que</i>, <i>-ne</i> and <i>-ve</i> from their
-    word and writes some words as two (<i>nobiscum</i>, <i>nobis</i> + <i>cum</i>; <i>semet</i>, <i>se</i> +
-    <i>met</i>): each is one written word with an analysis for each part.
+    file is marked <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, so this reader’s
+    Latin text and annotation, and the word data built from them, may be reused only for non-commercial purposes, with
+    attribution and under the same licence. Its text is the electronic Vulgate of the Bible Foundation and On-Line Book
+    Initiative as the Perseus Digital Library published it, without punctuation and with capitals only for names and for
+    God; the reader prints it so. The treebank divides <i>-que</i>, <i>-ne</i> and <i>-ve</i> from their word and writes
+    some words as two (<i>nobiscum</i>, <i>nobis</i> + <i>cum</i>; <i>semet</i>, <i>se</i> + <i>met</i>): each is one
+    written word with an analysis for each part.
   </dd>
   <dt>The Clementine Vulgate (1592)</dt>
   <dd>
     PROIEL lacks the Old Testament and leaves part of the New unannotated: nearly all of Hebrews, the Catholic Epistles
-    and 1 Timothy, much of 2 Timothy and Colossians, and a few verses elsewhere. Those books and verses, and
-    {PARTIAL.length} treebank verses that hold only part of theirs, are the Clementine Vulgate’s, the Catholic
-    Church’s official text from 1592 to 1979 and the one the Douay-Rheims translates, as
-    <a href="https://ebible.org/find/details.php?id=latVUC">eBible.org</a> publishes it (public domain). They keep its
-    punctuation and capitals, in the treebank’s letters: <i>i</i> for <i>j</i>, <i>ae</i> and <i>oe</i> for the
+    and 1 Timothy, much of 2 Timothy and Colossians, and a few verses elsewhere. Those books and verses,
+    and {PARTIAL.length} treebank verses that hold only part of theirs, are the Clementine Vulgate’s, the Catholic
+    Church’s official text from 1592 to 1979 and the one the Douay-Rheims translates,
+    as <a href="https://ebible.org/find/details.php?id=latVUC">eBible.org</a> publishes it (public domain). They keep
+    its punctuation and capitals, in the treebank’s letters: <i>i</i> for <i>j</i>, <i>ae</i> and <i>oe</i> for the
     ligatures; the heading <i>Prologus</i> eBible sets before the prologues of Lamentations and Ecclesiasticus is left
     out. A note above each book of the New Testament names its Clementine verses.
   </dd>
   <dt>UDPipe</dt>
   <dd>
-    The Clementine verses were tagged once by <a href="https://lindat.mff.cuni.cz/services/udpipe/">UDPipe 2</a>
-    (Milan Straka, ÚFAL, Charles University) with the model <code>{MODEL}</code>, which is trained on PROIEL’s Latin;
-    the service licenses its output <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.
-    <code>corpora/vulgate/tools/tag.ts</code> divides each written word as the treebank does, reads UDPipe’s analyses
-    back into PROIEL’s tags and converts them as it converts the treebank’s, so both have the same grammar. A lemma
-    UDPipe makes up or spells otherwise than the treebank is corrected (<code>tools/lemmas.ts</code>). A language model
-    then reviewed, in the context of the verse and the Douay-Rheims, every word the tagger flagged (a lemma the treebank
-    lacks or gives the form otherwise, an analysis the conversion refused) and a random sample of 1,000 of the 16,018
-    words, and corrected what was wrong (<code>tools/corrections/</code>). In the sample 65 words were wrong, 53 of them
-    in grammar alone, mostly a case or gender the sentence settles; 54 of the 65 had not been flagged, so about one word
-    in twenty outside the review may still be wrong.
+    The Clementine verses were tagged once by <a href="https://lindat.mff.cuni.cz/services/udpipe/">UDPipe 2</a> (Milan
+    Straka, ÚFAL, Charles University) with the model <code>{MODEL}</code>, which is trained on PROIEL’s Latin; the
+    service licenses its output <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA
+    4.0</a>. <code>corpora/vulgate/tools/tag.ts</code> divides each written word as the treebank does, reads UDPipe’s
+    analyses back into PROIEL’s tags and converts them as it converts the treebank’s, so both have the same grammar. A
+    lemma UDPipe makes up or spells otherwise than the treebank is corrected (<code>tools/lemmas.ts</code>). A language
+    model then reviewed, in the context of the verse and the Douay-Rheims, every word the tagger flagged (a lemma the
+    treebank lacks or gives the form otherwise, an analysis the conversion refused) and a random sample of 1,000 of the
+    16,018 words, and corrected what was wrong (<code>tools/corrections/</code>). In the sample 65 words were wrong, 53
+    of them in grammar alone, mostly a case or gender the sentence settles; 54 of the 65 had not been flagged, so about
+    one word in twenty outside the review may still be wrong.
   </dd>
   <dt>UDPipe in the Old Testament</dt>
   <dd>
@@ -62,8 +62,8 @@ const pins = Object.entries(SOURCES).map(([file, [url, sha, member]]) => ({ file
     sample of 2,000 words: 223 were wrong, 171 in grammar alone, mostly a case or gender the sentence settles, and 52 in
     the lemma; the tagging had flagged 39 of them. The review corrected them and the 495 analyses the conversion refused
     (<code>tools/corrections/old-testament.json</code>), and the nouns’ genders put 10 more of the 223 right, so about
-    one word in ten of the Old Testament outside the sample may still be wrong. The tagged verses are kept in
-    <code>corpora/vulgate/data/clementine/</code> (SHA-256 <code>{CLEMENTINE_SHA.slice(0, 12)}…</code>).
+    one word in ten of the Old Testament outside the sample may still be wrong. The tagged verses are kept
+    in <code>corpora/vulgate/data/clementine/</code> (SHA-256 <code>{CLEMENTINE_SHA.slice(0, 12)}…</code>).
   </dd>
   <dt>Morphology</dt>
   <dd>
@@ -75,11 +75,11 @@ const pins = Object.entries(SOURCES).map(([file, [url, sha, member]]) => ({ file
   </dd>
   <dt>Lemmas</dt>
   <dd>
-    PROIEL’s lemmas are classical spellings (<i>temptatio</i>, <i>oboedio</i> where the Clementine writes
-    <i>tentatio</i>, <i>obedio</i>), and names are the Vulgate’s (<i>Hierosolyma</i> for <i>Hierusalem</i>). The reader
-    shows them without the treebank’s homograph numbers. Where the treebank brackets letters a lemma may have or lack
-    (<i>ex(s)ultatio</i>), it shows the spelling with them, or the one without when only that has a Wiktionary entry.
-    Lookup ignores case and macrons and folds <i>v</i> into <i>u</i> and <i>j</i> into <i>i</i>.
+    PROIEL’s lemmas are classical spellings (<i>temptatio</i>, <i>oboedio</i> where the Clementine
+    writes <i>tentatio</i>, <i>obedio</i>), and names are the Vulgate’s (<i>Hierosolyma</i> for <i>Hierusalem</i>). The
+    reader shows them without the treebank’s homograph numbers. Where the treebank brackets letters a lemma may have or
+    lack (<i>ex(s)ultatio</i>), it shows the spelling with them, or the one without when only that has a Wiktionary
+    entry. Lookup ignores case and macrons and folds <i>v</i> into <i>u</i> and <i>j</i> into <i>i</i>.
   </dd>
 </dl>
 
@@ -123,16 +123,16 @@ const pins = Object.entries(SOURCES).map(([file, [url, sha, member]]) => ({ file
 <dl>
   <dt>PROIEL’s alignment with the Greek New Testament</dt>
   <dd>
-    PROIEL aligns about four words in five of the Vulgate with the word of its Greek New Testament (Tischendorf’s text,
-    <code>greek-nt.xml</code>, same commit and licence) that they translate. For each lemma the word panel lists the
-    Greek lemmas its words translate, with how often. A Greek lemma is listed when it is the most frequent or renders at
-    least one word in twenty, and at least two; at most six are listed. The Clementine verses of the New Testament have
-    no alignment.
+    PROIEL aligns about four words in five of the Vulgate with the word of its Greek New Testament (Tischendorf’s
+    text, <code>greek-nt.xml</code>, same commit and licence) that they translate. For each lemma the word panel lists
+    the Greek lemmas its words translate, with how often. A Greek lemma is listed when it is the most frequent or
+    renders at least one word in twenty, and at least two; at most six are listed. The Clementine verses of the New
+    Testament have no alignment.
   </dd>
   <dt>Jeffrey Dodson, <i>Greek Lexicon of the New Testament</i></dt>
   <dd>
-    Each Greek lemma is glossed with the short definition of Dodson’s lexicon, which is in the public domain, from the
-    <a href="https://github.com/biblicalhumanities/Dodson-Greek-Lexicon">Biblical Humanities repository</a>’s TEI
+    Each Greek lemma is glossed with the short definition of Dodson’s lexicon, which is in the public domain, from
+    the <a href="https://github.com/biblicalhumanities/Dodson-Greek-Lexicon">Biblical Humanities repository</a>’s TEI
     (CC0), found by its headword or, failing that, by its headword without accents.
   </dd>
   <dt>The Septuagint beside the Old Testament</dt>
@@ -185,9 +185,9 @@ const pins = Object.entries(SOURCES).map(([file, [url, sha, member]]) => ({ file
     ten chapters, where one runs two verses into one or they divide a passage otherwise (Genesis 5; Psalms 15, 19, 42,
     125 and 135; Judith 4; Ecclesiasticus 29; Isaias 45–46): there {Object.keys(CLEMENTINE_ROWS).length} Clementine
     verses stand in the row of another number, and the Douay-Rheims verses that begin inside a Clementine verse share
-    its row ({JOINED.length} rows in both Testaments). The build stops if a verse is out of place or if one of these
-    {Object.keys(RENUMBER).length + JOINED.length + PARTIAL.length + Object.keys(CLEMENTINE_ROWS).length} exceptions goes
-    unused.
+    its row ({JOINED.length} rows in both Testaments). The build stops if a verse is out of place or if one of
+    these {Object.keys(RENUMBER).length + JOINED.length + PARTIAL.length + Object.keys(CLEMENTINE_ROWS).length} exceptions
+    goes unused.
   </dd>
 </dl>
 
@@ -195,13 +195,13 @@ const pins = Object.entries(SOURCES).map(([file, [url, sha, member]]) => ({ file
 <dl>
   <dt>Wiktionary, Latin entries</dt>
   <dd>
-    The entries of <a href="https://en.wiktionary.org/">English Wiktionary</a> as <a href="https://kaikki.org/">kaikki.org</a>
-    extracts them, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (and GFDL). They
-    cover the lemmas of 98 words in 100 that are not names; in the New Testament the Greek covers nearly all the rest.
-    Entries that only name another word’s form are left out. The reader keeps an extract
-    of the entries for its lemmas in <code>corpora/vulgate/data/wiktionary.jsonl</code> (SHA-256
-    <code>{WIKTIONARY_SHA.slice(0, 12)}…</code>); <code>bun corpora/vulgate/fetch.ts --kaikki</code> rewrites it from
-    kaikki.org’s current file.
+    The entries of <a href="https://en.wiktionary.org/">English
+    Wiktionary</a> as <a href="https://kaikki.org/">kaikki.org</a> extracts them,
+    licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (and GFDL). They cover the
+    lemmas of 98 words in 100 that are not names; in the New Testament the Greek covers nearly all the rest. Entries
+    that only name another word’s form are left out. The reader keeps an extract of the entries for its lemmas
+    in <code>corpora/vulgate/data/wiktionary.jsonl</code> (SHA-256 <code>{WIKTIONARY_SHA.slice(0, 12)}…</code>); <code>bun
+    corpora/vulgate/fetch.ts --kaikki</code> rewrites it from kaikki.org’s current file.
   </dd>
 </dl>
 
