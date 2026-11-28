@@ -3,7 +3,7 @@
 import { exists, mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { ROOT as REPO } from "../../scripts/core/outputs";
-import { SOURCES } from "./sources";
+import { checkedSource, SOURCES } from "./sources";
 
 export { SOURCES };
 
@@ -11,8 +11,6 @@ const ROOT = join(REPO, ".cache", "sources");
 const force = process.argv.includes("--force");
 const check = process.argv.includes("--check");
 const UA = "EddaReader/1.0 (static parallel-text reader; build-time fetch)";
-
-const sha256 = (bytes: Uint8Array): string => new Bun.CryptoHasher("sha256").update(bytes).digest("hex");
 
 const mirrorsOf = (url: string): string[] => {
   const m = /^https:\/\/www\.gutenberg\.org\/files\/(\d+)\/(.*)$/u.exec(url);
@@ -26,18 +24,13 @@ const mirrorsOf = (url: string): string[] => {
     : [url];
 };
 
-async function get(rel: string, url: string, sha: string) {
+async function get(rel: string, url: string) {
   const dest = join(ROOT, rel);
   if (!force && (await exists(dest))) {
-    if (check) {
-      const actual = sha256(await Bun.file(dest).bytes());
-      if (actual !== sha) {
-        throw new Error(`${rel}: SHA-256 ${actual}, expected ${sha}; cached file differs from pinned source`);
-      }
-      return console.log(`checked ${rel}`);
-    }
-    return console.log(`cached  ${rel}`);
+    checkedSource(rel, await Bun.file(dest).bytes());
+    return console.log(`checked ${rel}`);
   }
+  if (check && !force) throw new Error(`${rel}: missing cached source`);
   await mkdir(dirname(dest), { recursive: true });
   let lastError: unknown;
   for (const address of mirrorsOf(url)) {
@@ -46,10 +39,7 @@ async function get(rel: string, url: string, sha: string) {
         const res = await fetch(address, { headers: { "User-Agent": UA } });
         if (!res.ok) throw new Error(`${address} → HTTP ${res.status}`);
         const buf = new Uint8Array(await res.arrayBuffer());
-        const actual = sha256(buf);
-        if (actual !== sha) {
-          throw new Error(`${address}: SHA-256 ${actual}, expected ${sha}; the source changed upstream`);
-        }
+        checkedSource(rel, buf);
         await Bun.write(dest, buf);
         return console.log(`fetched ${rel} (${buf.length.toLocaleString()} bytes)`);
       } catch (err) {
@@ -62,5 +52,5 @@ async function get(rel: string, url: string, sha: string) {
 }
 
 if (import.meta.main) {
-  for (const [rel, [url, sha]] of Object.entries(SOURCES)) await get(rel, url, sha);
+  for (const [rel, [url]] of Object.entries(SOURCES)) await get(rel, url);
 }
