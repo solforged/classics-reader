@@ -24,6 +24,11 @@ export const DICTIONARIES: readonly Dictionary[] = [{
   fullTitle: "The Greek it translates: PROIEL’s alignment of the Vulgate with the Greek New Testament, glossed from Dodson’s lexicon",
   style: "article",
 }, {
+  id: "hebrew",
+  title: "Hebrew",
+  fullTitle: "The Hebrew word in the same place, which Jerome translated but in the Psalms: an automatic alignment of the Old Testament with the Westminster Leningrad Codex, glossed from Brown–Driver–Briggs",
+  style: "article",
+}, {
   id: "lxx",
   title: "Septuagint",
   fullTitle: "The Septuagint’s word in the same place: an automatic alignment of the Old Testament with Rahlfs’s Septuagint, glossed from the Middle Liddell or the LSJ",

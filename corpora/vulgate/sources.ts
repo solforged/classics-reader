@@ -20,6 +20,11 @@
 // The Old Testament's alignment with the Septuagint (tools/septuagint.ts), made once from lxx-morph's analysis of
 // Rahlfs's Septuagint (Seth Kushniryk, CC BY 4.0) as the Septuagint Reader corrects it, with the glosses of its Greek
 // lemmas from the Middle Liddell (CC BY-SA 4.0) and the LSJ: kept gzipped in data/septuagint.json.gz, pinned here.
+//
+// The Old Testament's alignment with the Hebrew (tools/hebrew.ts), made once from the Westminster Leningrad Codex
+// (public domain) with the Open Scriptures Hebrew Bible's lemmas (CC BY 4.0), as the Tanakh Reader reads them, and the
+// glosses of its lemmas from Brown–Driver–Briggs or else the lexical index (public domain; the Open Scriptures Hebrew
+// Lexicon's encoding, CC BY 4.0): kept gzipped in data/hebrew.json.gz, pinned here.
 import { PROIEL_COMMIT, SOURCES as SLAVONIC } from "../slavonic/sources";
 
 export { PROIEL_COMMIT };
@@ -35,7 +40,9 @@ export const WIKTIONARY_SHA = "6cd1ba8cd2e2d0acc6edf5f55a2debacf02095dc2a2abfdf6
 /** SHA-256 of the CoNLL-U of data/clementine/, unzipped and joined in the order of the files' names. */
 export const CLEMENTINE_SHA = "2132afecfe6884f45fb4fc97c6c8d289b14e3c9417ac092c3036958eda924f1b";
 /** SHA-256 of data/septuagint.json.gz, unzipped. */
-export const SEPTUAGINT_SHA = "9a9f77ab0b15e136bb26b25ff44a54e8b0a111fbbf78bc18653c9a1533dd44e2";
+export const SEPTUAGINT_SHA = "f75c0d9189d352d184d45d3eb5335db2421a326b562f99912f10a1bbb5b5e078";
+/** SHA-256 of data/hebrew.json.gz, unzipped. */
+export const HEBREW_SHA = "26275176c12163ef0a3edd0eff434c4a4500b625a6b0f9004aa62327d9961dba";
 
 /** Cache path → [URL, SHA-256] or [zip URL, SHA-256 of the member, member]. */
 export const SOURCES: Readonly<Record<string, readonly [url: string, sha: string, member?: string]>> = {

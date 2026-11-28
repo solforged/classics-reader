@@ -702,16 +702,21 @@ Wiktionary covers the lemmas of 98 words in 100 that are not names, and in the N
 panel adds the Greek each word translates (PROIEL aligns four words in five), as in the Old Church
 Slavonic Reader.
 
-In the Old Testament the panel adds instead the Septuagint's word in the same place: Jerome translated
-most of it from the Hebrew, so the Greek is a parallel translation, not his source.
+In the Old Testament the panel adds instead the Hebrew word and the Septuagint's in the same place.
+Jerome translated the Hebrew Bible's books from the Hebrew, but for the Psalms, which he revised from
+the Greek; the Septuagint is a parallel translation.
 
-`tools/septuagint.ts` aligned the Clementine once with Rahlfs's Septuagint as lxx-morph analyses it
-(CC BY 4.0, read from the Septuagint Reader's cache), into `data/septuagint.json.gz`. It pairs verses
-by their words where the Greek numbers or orders them otherwise, and links three Latin words in five
-with IBM Model 1 trained both ways. A language model found 961 of a random 1,000 links right.
+`tools/hebrew.ts` and `tools/septuagint.ts` aligned the Clementine once, through `tools/align.ts`,
+with the Westminster Leningrad Codex as the Tanakh Reader reads it (`corpora/tanakh/hebrew.ts`) and
+with Rahlfs's Septuagint as lxx-morph analyses it. They read the other readers' caches and write
+`data/hebrew.json.gz` and `data/septuagint.json.gz`.
 
-The Greek lemmas carry the Septuagint Reader's glosses (Middle Liddell, LSJ). Credits are in
-`corpora/vulgate/Sources.astro`.
+Verses are paired by their words where the two number or order them otherwise, and words linked with
+IBM Model 1 trained both ways: two Latin words in three have a Hebrew word, three in five a Greek
+one. A language model found 967 of a random 1,000 links right in each.
+
+The Hebrew lemmas carry the Tanakh Reader's glosses (Brown–Driver–Briggs), the Greek the Septuagint
+Reader's (Middle Liddell, LSJ). Credits are in `corpora/vulgate/Sources.astro`.
 
 ## The Nibelungenlied Reader
 
