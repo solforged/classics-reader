@@ -34,7 +34,7 @@ section, so neither the Greek New Testament nor the Septuagint is a collection o
 - **The Nibelungenlied Reader**: the Nibelungenlied, all 39 adventures, in Middle High German.
 - **The Shahnameh Reader**: the story of Rostam and Sohrab from Ferdowsi's *Shahnameh*, in Persian.
 - **The Bogdanov Reader**: Alexander Bogdanov’s *Empiriomonism* (Book I, Essay 1: *The Ideal of Cognition*, Introduction and Section I), in Russian.
-- **The Conservative Revolution Reader**: chapters and essays from Moeller van den Bruck (*Der preußische Stil* I–III; *Das dritte Reich* Preface and I–II), Ernst Jünger (*Sizilischer Brief*; *Das abenteuerliche Herz* 2nd ed., pieces 1–33), Hans Freyer (*Soziologie als Wirklichkeitswissenschaft* Introduction and I §§ 1–5), and Oswald Spengler (*Urfragen* I–II), in German.
+- **The Conservative Revolution Reader**: chapters and essays from Moeller van den Bruck (*Der preußische Stil* I–IV; *Das dritte Reich* Preface and I–III), Ernst Jünger (*Sizilischer Brief*; *Das abenteuerliche Herz* 2nd ed., pieces 1–47), Hans Freyer (*Soziologie als Wirklichkeitswissenschaft* Introduction and I §§ 1–7), and Oswald Spengler (*Urfragen* I–III), in German.
 
 The library groups readers into thematic sections (`SECTIONS` in `src/sites/registry.ts`): **Classics** (the ancient,
 medieval and early modern readers), **The Bible** (the Hebrew Bible and the Greek New Testament in their own

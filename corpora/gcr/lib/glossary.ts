@@ -1693,6 +1693,1061 @@ const ITEMS: readonly GlossaryItem[] = [
     pos: "adjective",
     gloss: "angular, winding, full of nooks and crannies",
   },
+  // Wave 4 — Moeller van den Bruck (Königsberg & Liberal)
+  {
+    head: "Preußenkönig",
+    pos: "noun",
+    gloss: "King in/of Prussia (especially Frederick I, crowned at Königsberg in 1701, and his successors)",
+  },
+  {
+    head: "Deutschheit",
+    pos: "noun",
+    gloss: "Germanness, the inner German character and ethos",
+  },
+  {
+    head: "Deutschorden",
+    pos: "noun",
+    gloss: "the Teutonic Order (Deutscher Orden), the crusading military-monastic order that founded the Prussian Ordensstaat",
+  },
+  {
+    head: "Königlichkeit",
+    pos: "noun",
+    gloss: "kingship, royal dignity (in Moeller, Prussia’s 1701 elevation to royal status at Königsberg)",
+  },
+  {
+    head: "Sonderbewusstsein",
+    pos: "noun",
+    gloss: "distinctive/separate consciousness (in Moeller, Prussianism crystallizing as a distinct consciousness within Germandom)",
+  },
+  {
+    head: "Sonderbildung",
+    pos: "noun",
+    gloss: "distinctive formation, special historical development",
+  },
+  {
+    head: "Gnadentum",
+    pos: "noun",
+    gloss: "kingship by divine grace, sense of dynastic election",
+  },
+  {
+    head: "Habsburger",
+    pos: "noun",
+    gloss: "Habsburg: member of the imperial Austrian ruling house (contrasted by Moeller with Brandenburg-Prussia)",
+  },
+  {
+    head: "Anschauungswelt",
+    pos: "noun",
+    gloss: "world of outlook / worldview-sphere, cohesive imaginative and political horizon",
+  },
+  {
+    head: "Freimaurertum",
+    pos: "noun",
+    gloss: "Freemasonry (attacked by Moeller in Das dritte Reich III as an anonymous Enlightenment network aligned with Western liberalism)",
+  },
+  {
+    head: "freimaurerisch",
+    pos: "adjective",
+    gloss: "Masonic, pertaining to Freemasonry",
+  },
+  {
+    head: "Hochloge",
+    pos: "noun",
+    gloss: "Grand Lodge / high lodge in Freemasonry",
+  },
+  {
+    head: "Sophist",
+    pos: "noun",
+    gloss: "Sophist: Greek teacher of rhetoric and relativism (Protagoras, Gorgias), cast by Moeller as the ancient prototype of the liberal man",
+  },
+  {
+    head: "aufklärerisch",
+    pos: "adjective",
+    gloss: "Enlightenment-minded, rationalist-enlightening (often pejorative in Moeller)",
+  },
+  {
+    head: "unliberal",
+    pos: "adjective",
+    gloss: "illiberal, anti-liberal, standing outside liberal categories",
+  },
+  {
+    head: "Menschenrechtler",
+    pos: "noun",
+    gloss: "partisan or doctrinaire advocate of the universal “Rights of Man” (1789)",
+  },
+  {
+    head: "Menschheitsgedanke",
+    pos: "noun",
+    gloss: "idea of universal “humanity” (critiqued by Moeller when deployed as an ideological weapon by Western powers)",
+  },
+  {
+    head: "Freiheitsbegriff",
+    pos: "noun",
+    gloss: "concept of freedom (contrasting liberal “freedom from bonds” with conservative creative freedom within bonds)",
+  },
+  {
+    head: "Machtstellung",
+    pos: "noun",
+    gloss: "position of power, geopolitical or institutional power base",
+  },
+  {
+    head: "Lebensführung",
+    pos: "noun",
+    gloss: "conduct of life, disciplined personal and ethical bearing",
+  },
+  {
+    head: "Jesuitismus",
+    pos: "noun",
+    gloss: "Jesuitism, casuistical moral reasoning (paired by Moeller with liberal double-dealing)",
+  },
+  {
+    head: "Revolutionsgewinn",
+    pos: "noun",
+    gloss: "gain or positive fruit won from revolution",
+  },
+  {
+    head: "Schutzform",
+    pos: "noun",
+    gloss: "protective form, institutional shell shielding partisan or private self-interest",
+  },
+  {
+    head: "Selbstüberwindung",
+    pos: "noun",
+    gloss: "self-overcoming, mastery over one’s own ego or weakness",
+  },
+  {
+    head: "Unfolgerichtigkeit",
+    pos: "noun",
+    gloss: "inconsistency, lack of logical or political consequence",
+  },
+  {
+    head: "unfolgerichtig",
+    pos: "adjective",
+    gloss: "inconsistent, inconsequent",
+  },
+  {
+    head: "volklich",
+    pos: "adjective",
+    gloss: "pertaining to the people (Volk), folk-grounded, national-communal",
+  },
+  {
+    head: "Volklichkeit",
+    pos: "noun",
+    gloss: "peoplehood, rootedness in the concrete life of a Volk",
+  },
+  {
+    head: "westlerisch",
+    pos: "adjective",
+    gloss: "Westernizing, oriented toward Anglo-French liberal civilization",
+  },
+  {
+    head: "Westlertum",
+    pos: "noun",
+    gloss: "Westernism: uncritical imitation of Western European liberal-parliamentary political forms",
+  },
+  {
+    head: "Demokratentum",
+    pos: "noun",
+    gloss: "parliamentary democratism, the party ethos of Weimar democrats",
+  },
+  {
+    head: "Einkreisungspolitik",
+    pos: "noun",
+    gloss: "policy of encirclement: pre-1914 Entente diplomatic encirclement of the German Empire",
+  },
+  {
+    head: "Grundsatzreiterei",
+    pos: "noun",
+    gloss: "doctrinaire stickling for abstract principles without political instinct",
+  },
+  {
+    head: "Parteikonservativismus",
+    pos: "noun",
+    gloss: "party conservatism: stagnant parliamentary-dynastic conservatism contrasted with living conservative thought",
+  },
+  {
+    head: "Parteiführer",
+    pos: "noun",
+    gloss: "party leader, parliamentary faction boss",
+  },
+  {
+    head: "Parteileben",
+    pos: "noun",
+    gloss: "party life, parliamentary party politics",
+  },
+  {
+    head: "Schiedsrichtertum",
+    pos: "noun",
+    gloss: "self-appointed arbitership (specifically Woodrow Wilson’s role at Versailles)",
+  },
+  {
+    head: "Klüngelwesen",
+    pos: "noun",
+    gloss: "cliquishness, politics run by self-serving coteries and networks",
+  },
+  {
+    head: "Wigh",
+    pos: "noun",
+    gloss: "Whig (Moeller’s 1931 spelling): the historic English liberal-parliamentary party",
+  },
+  {
+    head: "Tory",
+    pos: "noun",
+    gloss: "Tory: the historic English conservative party (e.g., Edmund Burke)",
+  },
+  {
+    head: "Nationalphilosophie",
+    pos: "noun",
+    gloss: "national philosophy (in Moeller, utilitarianism as England’s de facto national philosophy)",
+  },
+  {
+    head: "Machiavellismus",
+    pos: "noun",
+    gloss: "Machiavellianism, cynical power-political calculation",
+  },
+  {
+    head: "Kompromisspolitik",
+    pos: "noun",
+    gloss: "politics of compromise",
+  },
+  {
+    head: "Weltbloßstellung",
+    pos: "noun",
+    gloss: "worldwide exposure or unmasking before global opinion",
+  },
+  {
+    head: "Weltgerechtigkeit",
+    pos: "noun",
+    gloss: "world justice (specifically Wilson’s proclaimed ideal of global justice)",
+  },
+  {
+    head: "weltanschauungsmäßig",
+    pos: "adjective",
+    gloss: "ideological, pertaining to worldview (Weltanschauung)",
+  },
+  {
+    head: "Standpunktlosigkeit",
+    pos: "noun",
+    gloss: "lack of any fixed standpoint, unprincipled opportunism",
+  },
+  {
+    head: "Umtrieb",
+    pos: "noun",
+    gloss: "intrigue, machination, subversive plotting (usually plural: Umtriebe)",
+  },
+  {
+    head: "Vorspiegelung",
+    pos: "noun",
+    gloss: "pretense, deceptive illusion, sham",
+  },
+  {
+    head: "Vortäuschung",
+    pos: "noun",
+    gloss: "simulation, feigning, deceptive pretense",
+  },
+  {
+    head: "Unduldsamkeit",
+    pos: "noun",
+    gloss: "intolerance",
+  },
+  {
+    head: "Rückständigkeit",
+    pos: "noun",
+    gloss: "backwardness",
+  },
+  {
+    head: "Verweichlichung",
+    pos: "noun",
+    gloss: "softening, enervation, loss of rigor",
+  },
+  {
+    head: "Rechtlichkeit",
+    pos: "noun",
+    gloss: "uprightness, probity, sense of fairness",
+  },
+  {
+    head: "Wohlhabenheit",
+    pos: "noun",
+    gloss: "prosperity, comfortable affluence",
+  },
+  {
+    head: "Selbstgefühl",
+    pos: "noun",
+    gloss: "self-assurance, sense of self-worth, pride",
+  },
+  {
+    head: "Scheingefecht",
+    pos: "noun",
+    gloss: "mock battle, sham fight",
+  },
+  {
+    head: "Interessengegensatz",
+    pos: "noun",
+    gloss: "conflict of interests",
+  },
+  {
+    head: "Staatsauffassung",
+    pos: "noun",
+    gloss: "conception of the state",
+  },
+  {
+    head: "Friedensbedingung",
+    pos: "noun",
+    gloss: "peace term, condition of peace",
+  },
+  {
+    head: "Machtbereich",
+    pos: "noun",
+    gloss: "sphere of power, domain of rule",
+  },
+  {
+    head: "Irreführung",
+    pos: "noun",
+    gloss: "misleading, deliberate deception",
+  },
+  {
+    head: "Eigenliebe",
+    pos: "noun",
+    gloss: "self-love (amour-propre / Benthamite self-interest)",
+  },
+  {
+    head: "nationalpolitisch",
+    pos: "adjective",
+    gloss: "pertaining to national politics",
+  },
+  {
+    head: "Fortschrittsglaube",
+    pos: "noun",
+    gloss: "faith in progress, Enlightenment belief in linear historical betterment",
+  },
+  {
+    head: "Klassenkampfgedanke",
+    pos: "noun",
+    gloss: "idea of class struggle",
+  },
+  {
+    head: "Sechzigmillionenvolk",
+    pos: "noun",
+    gloss: "a people of sixty million (Germany’s post-1918 population)",
+  },
+  {
+    head: "Generationswechsel",
+    pos: "noun",
+    gloss: "generational turnover, passing of the torch to a new generation",
+  },
+  // Wave 4 — Ernst Jünger (Das abenteuerliche Herz III, Pieces 34–47)
+  {
+    head: "Désinvolture",
+    pos: "noun",
+    gloss: "Désinvolture (French, from Spanish desenvoltura): in Jünger’s celebrated Piece 46, godlike ease and unselfconscious poise—“the innocence of power”",
+  },
+  {
+    head: "Abzucht",
+    pos: "noun",
+    gloss: "Abzucht: the canalized stream (< Low German Agetocht < Latin aquaeductus) flowing through Goslar past the Wasserburg",
+  },
+  {
+    head: "Posaunist",
+    pos: "noun",
+    gloss: "trumpeter / trombonist: Jünger’s type of loud, optimistic booster paired against the anxious Skrupulant (Piece 44)",
+  },
+  {
+    head: "Skrupulant",
+    pos: "noun",
+    gloss: "scrupulant: Jünger’s type of microscopic, hyper-anxious brooder obsessed with hidden impurities or sins (Piece 44)",
+  },
+  {
+    head: "kristallisch",
+    pos: "adjective",
+    gloss: "crystalline: geometric, faceted, diamond-hard clarity of form (Jünger’s recurring optical-mineralogical ideal)",
+  },
+  {
+    head: "Gegenfarbe",
+    pos: "noun",
+    gloss: "complementary/counter-color (Goethean color theory: the balancing retinal afterimage evoked by staring at a color)",
+  },
+  {
+    head: "Zinnia",
+    pos: "noun",
+    gloss: "zinnia: Mexican aster-family flower whose glowing mineral petals anchor Jünger’s Piece 41",
+  },
+  {
+    head: "Urrasse",
+    pos: "noun",
+    gloss: "primal race, archaic human stratum surfacing in extreme moments",
+  },
+  {
+    head: "sammetrot",
+    pos: "adjective",
+    gloss: "velvet-red (archaic Sammet = velvet)",
+  },
+  {
+    head: "Firneis",
+    pos: "noun",
+    gloss: "glacial névé / old alpine firn-ice",
+  },
+  {
+    head: "Ronde",
+    pos: "noun",
+    gloss: "military round of inspection, sentry patrol",
+  },
+  {
+    head: "Schauopfer",
+    pos: "noun",
+    gloss: "ceremonial/spectacular sacrifice offered in full view",
+  },
+  {
+    head: "Rummelplatz",
+    pos: "noun",
+    gloss: "fairground, carnival midway",
+  },
+  {
+    head: "Lebensmacht",
+    pos: "noun",
+    gloss: "vital power, elemental force of life",
+  },
+  {
+    head: "unbewegt",
+    pos: "adjective",
+    gloss: "unmoved, motionless, imperturbable",
+  },
+  {
+    head: "vergittert",
+    pos: "adjective",
+    gloss: "barred, latticed, fitted with iron grilles",
+  },
+  {
+    head: "Unverletzbarkeit",
+    pos: "noun",
+    gloss: "invulnerability, inviolability (of the detached spirit amid chaos)",
+  },
+  {
+    head: "sinnreich",
+    pos: "adjective",
+    gloss: "ingenious, richly meaningful",
+  },
+  {
+    head: "wohlgefällig",
+    pos: "adjective",
+    gloss: "complacent, pleased with oneself, well-pleasing",
+  },
+  {
+    head: "wütig",
+    pos: "adjective",
+    gloss: "furious, raging",
+  },
+  {
+    head: "Mäzenas",
+    pos: "proper noun",
+    gloss: "Gaius Maecenas (c. 70–8 BC), Roman statesman and archetype of munificent aristocratic patronage",
+  },
+  {
+    head: "Adept",
+    pos: "noun",
+    gloss: "adept, initiate in an esoteric art or secret discipline",
+  },
+  {
+    head: "Beängstigung",
+    pos: "noun",
+    gloss: "anguish, oppressive dread",
+  },
+  // Wave 4 — Hans Freyer (Soziologie als Wirklichkeitswissenschaft, Ch. I §§ 6–7)
+  {
+    head: "Simmel",
+    pos: "proper noun",
+    gloss: "Georg Simmel (1858–1918), founder of German formal sociology (Soziologie, 1908), analyzed by Freyer in Ch. I §§ 5–6",
+  },
+  {
+    head: "Gesellschaftsbegriff",
+    pos: "noun",
+    gloss: "concept of society (formal vs. substantive vs. historical-actual in Freyer’s critique)",
+  },
+  {
+    head: "Gesellschaftslehre",
+    pos: "noun",
+    gloss: "theory of society (also Othmar Spann’s major treatise, Gesellschaftslehre)",
+  },
+  {
+    head: "Gesellschaftsphilosophie",
+    pos: "noun",
+    gloss: "social philosophy (specifically Othmar Spann’s Gesellschaftsphilosophie, 1928)",
+  },
+  {
+    head: "Ausgliederung",
+    pos: "noun",
+    gloss: "organic articulation / differentiation: Othmar Spann’s master concept for how a spiritual totality unfolds into subordinate members and estates",
+  },
+  {
+    head: "ausgliedern",
+    pos: "verb",
+    gloss: "to articulate organically, to differentiate out from a spiritual whole (Spann’s technical verb)",
+  },
+  {
+    head: "ausgegliedert",
+    pos: "adjective",
+    gloss: "organically articulated, differentiated out from a totality",
+  },
+  {
+    head: "Ausgliederungsordnung",
+    pos: "noun",
+    gloss: "order of organic articulation: Spann’s hierarchical structure through which spirit unfolds into society",
+  },
+  {
+    head: "Umgliederung",
+    pos: "noun",
+    gloss: "re-articulation: in Spann, empirical-historical reshaping of an underlying timeless order of articulation",
+  },
+  {
+    head: "Fehlausgliederung",
+    pos: "noun",
+    gloss: "mal-articulation, defective or degenerate social unfolding (Spann’s category for historical decline)",
+  },
+  {
+    head: "Emanatismus",
+    pos: "noun",
+    gloss: "emanationism: metaphysical system deriving concrete reality by timeless outflow from an absolute center (Freyer’s diagnosis of Spann)",
+  },
+  {
+    head: "Deduktion",
+    pos: "noun",
+    gloss: "deduction, systematic derivation from first principles",
+  },
+  {
+    head: "Beziehungswissenschaft",
+    pos: "noun",
+    gloss: "science of relations (relational sociology): Leopold von Wiese’s formal-sociological system reducing social life to distances of approach and withdrawal",
+  },
+  {
+    head: "Beziehungslehre",
+    pos: "noun",
+    gloss: "theory of relations: Leopold von Wiese’s Allgemeine Soziologie / Beziehungslehre",
+  },
+  {
+    head: "Beziehungsform",
+    pos: "noun",
+    gloss: "form of social relation (in Simmel and von Wiese)",
+  },
+  {
+    head: "Mischbeziehung",
+    pos: "noun",
+    gloss: "mixed relation combining tendencies of binding and loosening (von Wiese)",
+  },
+  {
+    head: "Gezweiung",
+    pos: "noun",
+    gloss: "dyadic union / spiritual pairing: Othmar Spann’s coinage for the primordial reciprocal relation in which human spirit exists",
+  },
+  {
+    head: "Gliedhaftigkeit",
+    pos: "noun",
+    gloss: "memberhood, being-a-member: Spann’s category for the individual’s embeddedness inside a spiritual totality",
+  },
+  {
+    head: "Universalismus",
+    pos: "noun",
+    gloss: "universalism: Othmar Spann’s holistic anti-individualist social philosophy grounding society in metaphysical totality",
+  },
+  {
+    head: "universalistisch",
+    pos: "adjective",
+    gloss: "universalist, pertaining to Othmar Spann’s holistic social philosophy",
+  },
+  {
+    head: "spannsch",
+    pos: "adjective",
+    gloss: "Spannian, pertaining to the sociologist and philosopher Othmar Spann (1878–1950)",
+  },
+  {
+    head: "Teilgruppe",
+    pos: "noun",
+    gloss: "subgroup, partial social group within a larger society",
+  },
+  {
+    head: "Sozialform",
+    pos: "noun",
+    gloss: "social form, structural type of human association",
+  },
+  {
+    head: "Sozialgebilde",
+    pos: "noun",
+    gloss: "social formation, enduring structured social entity",
+  },
+  {
+    head: "wirklichkeitswissenschaftlich",
+    pos: "adjective",
+    gloss: "pertaining to a science of reality (Wirklichkeitswissenschaft)",
+  },
+  {
+    head: "verstehbar",
+    pos: "adjective",
+    gloss: "understandable, intelligible through hermeneutic Verstehen",
+  },
+  {
+    head: "Aufeinanderfolge",
+    pos: "noun",
+    gloss: "temporal succession, historical sequence",
+  },
+  {
+    head: "Existenzbedingung",
+    pos: "noun",
+    gloss: "condition of existence",
+  },
+  {
+    head: "Realbedingung",
+    pos: "noun",
+    gloss: "real/material condition (contrasted with purely ideal logical derivation)",
+  },
+  {
+    head: "Vorrangverhältnis",
+    pos: "noun",
+    gloss: "relation of logical or metaphysical priority (Vorrang in Spann)",
+  },
+  {
+    head: "Elementarkonstruktion",
+    pos: "noun",
+    gloss: "construction from elementary units",
+  },
+  {
+    head: "Begriffssystem",
+    pos: "noun",
+    gloss: "conceptual system",
+  },
+  {
+    head: "Begriffsnetz",
+    pos: "noun",
+    gloss: "conceptual grid or network",
+  },
+  {
+    head: "Gestaltbegriff",
+    pos: "noun",
+    gloss: "concept of form/Gestalt",
+  },
+  {
+    head: "Gestaltwandel",
+    pos: "noun",
+    gloss: "transformation of form, metamorphosis",
+  },
+  {
+    head: "Ineinssetzung",
+    pos: "noun",
+    gloss: "identification, equating into one (e.g., Spann’s equating of Logos and social reality)",
+  },
+  {
+    head: "Geistursprüngliche",
+    pos: "noun",
+    gloss: "that which is primordial in spirit (Spann’s absolute spiritual center)",
+  },
+  {
+    head: "behaviouristisch",
+    pos: "adjective",
+    gloss: "behaviorist (1930 British-influenced German spelling)",
+  },
+  {
+    head: "systematisierbar",
+    pos: "adjective",
+    gloss: "systematizable, amenable to systematic classification",
+  },
+  {
+    head: "präformieren",
+    pos: "verb",
+    gloss: "to preform, to predetermine in advance within an ideal blueprint",
+  },
+  {
+    head: "rubrizieren",
+    pos: "verb",
+    gloss: "to pigeonhole, to classify under fixed rubrics",
+  },
+  {
+    head: "Wirklichkeitsteil",
+    pos: "noun",
+    gloss: "part of historical reality (contrasted by Freyer with a timeless Sinngebilde)",
+  },
+  {
+    head: "Zeitgebundenheit",
+    pos: "noun",
+    gloss: "time-boundedness, historical situatedness",
+  },
+  {
+    head: "überindividuell",
+    pos: "adjective",
+    gloss: "supraindividual, transcending the isolated individual",
+  },
+  {
+    head: "überzeitlich",
+    pos: "adjective",
+    gloss: "supratemporal, timeless",
+  },
+  {
+    head: "ungeschichtlich",
+    pos: "adjective",
+    gloss: "ahistorical, devoid of genuine historical temporality",
+  },
+  {
+    head: "gebildehaft",
+    pos: "adjective",
+    gloss: "formation-like, possessing the character of a structured social Gebilde",
+  },
+  {
+    head: "Stammestum",
+    pos: "noun",
+    gloss: "tribal heritage / regional ethnic stock (Stamm, between Heimatkreis and Volkstum)",
+  },
+  {
+    head: "Lebenskreis",
+    pos: "noun",
+    gloss: "circle of life, concentric social sphere (from individual and homeland up to culture-circle)",
+  },
+  {
+    head: "Organon",
+    pos: "noun",
+    gloss: "organon: foundational logical instrument of a science (after Aristotle)",
+  },
+  {
+    head: "Linnésche",
+    pos: "adjective",
+    gloss: "Linnaean: taxonomic classification on the model of Carl Linnaeus (Freyer’s characterization of von Wiese’s table of relations)",
+  },
+  {
+    head: "Allgemeingültigkeit",
+    pos: "noun",
+    gloss: "universal validity",
+  },
+  {
+    head: "Vorbildhaftigkeit",
+    pos: "noun",
+    gloss: "exemplariness, character of serving as a normative model",
+  },
+  {
+    head: "psychologistisch",
+    pos: "adjective",
+    gloss: "psychologistic",
+  },
+  {
+    head: "isolierbar",
+    pos: "adjective",
+    gloss: "isolable, separable by analytical abstraction",
+  },
+  {
+    head: "nachverstehen",
+    pos: "verb",
+    gloss: "to re-understand, to grasp hermeneutically after the fact",
+  },
+  {
+    head: "Aufweis",
+    pos: "noun",
+    gloss: "exhibition, phenomenological demonstration",
+  },
+  {
+    head: "ausfalten",
+    pos: "verb",
+    gloss: "to unfold, to explicate out of a central principle",
+  },
+  {
+    head: "Anknüpfung",
+    pos: "noun",
+    gloss: "linking up, historical or doctrinal connection",
+  },
+  {
+    head: "Stufung",
+    pos: "noun",
+    gloss: "gradation, hierarchical layering",
+  },
+  // Wave 4 — Oswald Spengler (Urfragen III: Wissen und Glauben / Sprechen und Denken)
+  {
+    head: "Urfrage",
+    pos: "noun",
+    gloss: "primordial question: an ultimate, unanswerable question of destiny, life, and soul that reveals the character of the questioner (title concept of Spengler’s Urfragen)",
+  },
+  {
+    head: "Erkennende",
+    pos: "noun",
+    gloss: "the knower, the cognizing subject",
+  },
+  {
+    head: "Erkennenwollen",
+    pos: "noun",
+    gloss: "will to know / urge to cognize (contrasted by Spengler with living Erleben and Schauen)",
+  },
+  {
+    head: "Verstehenwollen",
+    pos: "noun",
+    gloss: "will to understand, restless analytical curiosity",
+  },
+  {
+    head: "Tunwollen",
+    pos: "noun",
+    gloss: "will to act / practical drive to do",
+  },
+  {
+    head: "raumhaft",
+    pos: "adjective",
+    gloss: "spatial, space-bound (in Spengler, belonging to causal systematics and finished things, opposite of zeithaft)",
+  },
+  {
+    head: "Besitzergreifen",
+    pos: "noun",
+    gloss: "taking possession, spiritual appropriation of the world through cognition and form",
+  },
+  {
+    head: "Denkzwang",
+    pos: "noun",
+    gloss: "compulsion of thought: the inescapable morphological mold imposed by a culture on its thinkers",
+  },
+  {
+    head: "Aussagesatz",
+    pos: "noun",
+    gloss: "declarative sentence / proposition (critiqued by Spengler as derivative from practical command, question, and answer)",
+  },
+  {
+    head: "Atomistik",
+    pos: "noun",
+    gloss: "atomism (ancient Democritean or modern mechanistic-individualist reduction of wholes to atoms)",
+  },
+  {
+    head: "Gesetzeswissenschaft",
+    pos: "noun",
+    gloss: "nomothetic science of universal laws (contrasted by Spengler with history and physiognomics)",
+  },
+  {
+    head: "Kinderfrage",
+    pos: "noun",
+    gloss: "child’s “why?” question: earliest awakening of causal intellect",
+  },
+  {
+    head: "Einzelseele",
+    pos: "noun",
+    gloss: "individual soul",
+  },
+  {
+    head: "Lebensstrom",
+    pos: "noun",
+    gloss: "stream of life, unbroken generational vitality",
+  },
+  {
+    head: "Lebensflamme",
+    pos: "noun",
+    gloss: "flame of life",
+  },
+  {
+    head: "Lebensbewegung",
+    pos: "noun",
+    gloss: "movement of life, vital motion",
+  },
+  {
+    head: "Lebensgesetz",
+    pos: "noun",
+    gloss: "law of life",
+  },
+  {
+    head: "Lebensauffassung",
+    pos: "noun",
+    gloss: "conception of life",
+  },
+  {
+    head: "Lebensgeschichte",
+    pos: "noun",
+    gloss: "life history, biography",
+  },
+  {
+    head: "Lebensmöglichkeit",
+    pos: "noun",
+    gloss: "possibility of life, existential viability",
+  },
+  {
+    head: "Lebensnotwendigkeit",
+    pos: "noun",
+    gloss: "vital necessity",
+  },
+  {
+    head: "Lebendigsein",
+    pos: "noun",
+    gloss: "being alive, livingness",
+  },
+  {
+    head: "Überzeugtsein",
+    pos: "noun",
+    gloss: "being convinced, inner certainty of conviction",
+  },
+  {
+    head: "Fürsichsein",
+    pos: "noun",
+    gloss: "being-for-itself (Hegelian/Spenglerian self-contained existence)",
+  },
+  {
+    head: "Menschenverachtung",
+    pos: "noun",
+    gloss: "contempt for humanity (distinguished by Spengler from ideological Menschenhaß, misanthropy)",
+  },
+  {
+    head: "Menschengeschichte",
+    pos: "noun",
+    gloss: "human history",
+  },
+  {
+    head: "Tatmensch",
+    pos: "noun",
+    gloss: "person of action / doer (contrasted with the ideologue and closet scholar)",
+  },
+  {
+    head: "Stubengelehrter",
+    pos: "noun",
+    gloss: "closet scholar, desk-bound academic (Spengler’s recurring foil to practical men of action)",
+  },
+  {
+    head: "dialogisch",
+    pos: "adjective",
+    gloss: "dialogic, arising from reciprocal speech between speaker and respondent",
+  },
+  {
+    head: "monologisch",
+    pos: "adjective",
+    gloss: "monologic, solitary self-address",
+  },
+  {
+    head: "wortgebunden",
+    pos: "adjective",
+    gloss: "word-bound, tethered to verbal concepts",
+  },
+  {
+    head: "verstandesmäßig",
+    pos: "adjective",
+    gloss: "intellectual, governed by analytical understanding (Verstand)",
+  },
+  {
+    head: "Anamnesis",
+    pos: "noun",
+    gloss: "anamnesis (Greek ἀνάμνησις): Platonic recollection, reinterpreted by Spengler as breaking through to innate truths of one’s own essence",
+  },
+  {
+    head: "krinein",
+    pos: "verb",
+    gloss: "krinein (Greek κρίνειν, “to separate, cut, divide”): cited by Spengler as the root of critical, dissecting thought",
+  },
+  {
+    head: "Lichttheorie",
+    pos: "noun",
+    gloss: "theory of light (in physics)",
+  },
+  {
+    head: "Denkfolge",
+    pos: "noun",
+    gloss: "train or sequence of thought",
+  },
+  {
+    head: "Denkschritt",
+    pos: "noun",
+    gloss: "step of thought, conceptual transition",
+  },
+  {
+    head: "Welttendenz",
+    pos: "noun",
+    gloss: "world-tendency, global historical drift",
+  },
+  {
+    head: "Weltvorgang",
+    pos: "noun",
+    gloss: "cosmic or world-historical process",
+  },
+  {
+    head: "Räumlichkeit",
+    pos: "noun",
+    gloss: "spatiality",
+  },
+  {
+    head: "Sinneneindruck",
+    pos: "noun",
+    gloss: "sense impression",
+  },
+  {
+    head: "erlebnishaft",
+    pos: "adjective",
+    gloss: "experiential, rooted in lived experience (Erlebnis)",
+  },
+  {
+    head: "Wandelbarkeit",
+    pos: "noun",
+    gloss: "mutability, capacity for transformation",
+  },
+  {
+    head: "Empfundene",
+    pos: "noun",
+    gloss: "what is sensed or felt",
+  },
+  {
+    head: "Verstandene",
+    pos: "noun",
+    gloss: "the understood (object or person grasped by understanding)",
+  },
+  {
+    head: "Sichbewegen",
+    pos: "noun",
+    gloss: "self-motion, moving oneself",
+  },
+  // Additional high-frequency cross-corpus common terms (Wave 4)
+  {
+    head: "Lebendigkeit",
+    pos: "noun",
+    gloss: "vitality, aliveness, living immediacy",
+  },
+  {
+    head: "obenan",
+    pos: "adverb",
+    gloss: "at the very top, foremost",
+  },
+  {
+    head: "unfertig",
+    pos: "adjective",
+    gloss: "unfinished, incomplete, still in the making",
+  },
+  {
+    head: "unterbauen",
+    pos: "verb",
+    gloss: "to underpin, to provide a foundation beneath",
+  },
+  {
+    head: "unverlierbar",
+    pos: "adjective",
+    gloss: "inalienable, impossible to lose",
+  },
+  {
+    head: "vorzeichnen",
+    pos: "verb",
+    gloss: "to trace out in advance, to prefigure or chart",
+  },
+  {
+    head: "weitertreiben",
+    pos: "verb",
+    gloss: "to drive further, to push onward",
+  },
+  {
+    head: "widerspruchsvoll",
+    pos: "adjective",
+    gloss: "full of contradictions, self-contradictory",
+  },
+  {
+    head: "irgendwelch",
+    pos: "determiner",
+    gloss: "some kind of, any sort of (inflected: irgendwelche, irgendwelchen)",
+  },
+  {
+    head: "de",
+    pos: "preposition",
+    gloss: "of, from, about (French/Latin preposition in phrases such as faute de mieux, Paul de Lagarde, Rio de Janeiro, De omnibus dubitandum)",
+  },
+  {
+    head: "III",
+    pos: "numeral",
+    gloss: "Roman numeral three (3)",
+  },
+  {
+    head: "VII",
+    pos: "numeral",
+    gloss: "Roman numeral seven (7)",
+  },
+  {
+    head: "VIII",
+    pos: "numeral",
+    gloss: "Roman numeral eight (8)",
+  },
 ];
 
 export function buildGlossary(fold: (s: string) => string): Map<string, { article: Article; gloss: string }> {
