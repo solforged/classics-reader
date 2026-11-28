@@ -7,7 +7,7 @@ const bookII = "Livre II · Les Allemands";
 const contents = "Table des matières · Contents";
 const collection = "michelet-histoire-de-france";
 const edition = "Jules Michelet, Histoire de France, nouvelle édition, revue et augmentée (Paris: Librairie internationale, A. Lacroix & Cie, 1876), tome I";
-const english = "AI-assisted English draft made from the facing French for this reader; awaiting independent bilingual review.";
+const english = "AI-assisted English draft made from the facing French for this reader; awaiting independent human review.";
 
 // Match the blocks and line breaks of volumeHeadings. Other rubrics are already part of the numbered text.
 export const englishHeadings: Record<string, readonly string[]> = {
@@ -107,7 +107,7 @@ export const site: ReaderSite = {
   eyebrow: "Jules Michelet · Histoire de France, tome I",
   description: "Read all of volume I of Michelet’s Histoire de France (1876) beside a new, aligned English draft, including the supplements, contents and 318 notes.",
   lede: "Read the complete first volume in French beside an English draft. Follow the divisions below in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
-  credits: "French: Jules Michelet, <i>Histoire de France</i>, tome I, A. Lacroix &amp; Cie, 1876, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent bilingual review.",
+  credits: "French: Jules Michelet, <i>Histoire de France</i>, tome I, A. Lacroix &amp; Cie, 1876, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
   corpus: "Michelet’s first volume", searchHint: "Search the volume in French or English. Accents are optional: try <i>eclair</i> for <i>éclair</i>.",
   searchPlaceholder: "e.g. Juillet, résurrection, Strabon",
   countNote: "The lexicon counts only selected French readings in the first nine paragraphs of the 1869 preface and the first three of Celts and Iberians. It is not a frequency list of the whole volume.",
