@@ -18,10 +18,10 @@ const aeneid: LaslaWord[] = [];
 for (let book = 1; book <= AENEID_BOOKS; book++) aeneid.push(...laslaWords(await read(aeneidFile(book))));
 const corpus = [...aeneid];
 const lemmas = new Set<string>();
-for (const { id, words } of COLLECTIONS) {
+for (const { id, words, shareCandidates } of COLLECTIONS) {
   const annotated = await words();
   // Vergil gives the Aeneid's lemmas for Wiktionary; the candidate corpus already has the whole poem.
-  if (id !== "vergil") corpus.push(...annotated);
+  if (id !== "vergil" && shareCandidates !== false) corpus.push(...annotated);
   for (const { lemma } of annotated) lemmas.add(lemma);
 }
 const annotator = new LatinAnnotator({ aeneid, corpus, frieze: parseFrieze(await read("frieze.xml")) });
@@ -91,8 +91,8 @@ await concordance.write(outputs, annotator.glossFor);
 for (const line of summaries) console.log(line);
 const { counts } = annotator;
 console.log(`words with a dictionary entry: ${(100 * glossed / printed).toFixed(1)}% of ${printed}`);
-console.log(`printed words: ${counts.same} as LASLA, ${counts.spelling} spelled differently, ${counts.reading} other readings ` +
-  `(${counts.candidates} with candidates, ${counts.unanalysed} without); LASLA words: ${counts.words}`);
+console.log(`printed words: ${counts.same} as annotated, ${counts.spelling} spelled differently, ${counts.reading} other readings ` +
+  `(${counts.candidates} with candidates, ${counts.unanalysed} without); annotation tokens: ${counts.words}`);
 console.log(`labelled morphologies: ${annotator.labelled.size}; lemmas: ${annotator.displayLemmas.size}, ${annotator.unmarkedLemmas} ` +
   `without a Frieze headword form; with a dictionary entry: ${records.size} (Lewis and Short ${annotator.lewisShort.found}, ` +
   `${annotator.lewisShort.variant} under another headword); concordance lemmas: ${concordance.size}`);

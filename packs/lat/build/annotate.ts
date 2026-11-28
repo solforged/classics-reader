@@ -132,8 +132,8 @@ export class LatinAnnotator {
     return [...(this.attested.get(latin.fold(form))?.values() ?? [])].sort((a, b) => b.count - a.count).map((r) => r.word);
   }
 
-  /** A printed word's analysis ids in `table`: LASLA's of its token, or candidates for a reading. */
-  wordIds(aligned: AlignedWord, table: AnalysisTable): number[] {
+  /** A token's annotation, or candidate readings, preferring the collection's local form index if supplied. */
+  wordIds(aligned: AlignedWord, table: AnalysisTable, local?: (form: string) => readonly LaslaWord[]): number[] {
     const { surface, token, match } = aligned;
     this.counts[match]++;
     this.counts.words += token?.words.length ?? 0;
@@ -142,11 +142,16 @@ export class LatinAnnotator {
       return token.words.map((word, i) => table.add(this.analysis(word, "e", parts[i])));
     }
     // A different word: its readings elsewhere, or those of its stem plus the enclitic (arvaque = arva + que).
-    let ids = this.candidates(surface).map((word) => table.add(this.analysis(word, "a")));
+    const candidates = (form: string) => {
+      const own = local?.(form);
+      return own?.length ? own : this.candidates(form);
+    };
+    let ids = candidates(surface).map((word) => table.add(this.analysis(word, "a")));
+    if (local) ids = [...new Set(ids)];
     const enclitic = /^(.+?)(que|ne|ve)$/iu.exec(surface);
     if (!ids.length && enclitic) {
-      const [stem] = this.candidates(enclitic[1]!);
-      const [clitic] = this.candidates(enclitic[2]!);
+      const [stem] = candidates(enclitic[1]!);
+      const [clitic] = candidates(enclitic[2]!);
       if (stem && clitic) ids = [table.add(this.analysis(stem, "a", enclitic[1]!)), table.add(this.analysis(clitic, "a", enclitic[2]!))];
     }
     if (ids.length) this.counts.candidates++;
