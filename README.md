@@ -694,7 +694,7 @@ scripts/core/        what every build shares: outputs, data types, analysis tabl
   and read the Wiktionary extract (`wiktionary.ts`) and look a lemma up by lemma and root (`lexicon.ts`).
 - `packs/chu/`: Old Church Slavonic. Lookup folds case, titlos, the letters written above the line
   and the manuscripts' variant letters (`spelling.ts`); `morph.ts` labels the PROIEL conversion's
-  morphology with the shared labels of `src/lang/proiel.ts`.
+  morphology with the shared labels of `src/lang/ud.ts`.
 - `packs/got/`: Gothic. Lookup transliterates Gothic letters and folds case, length marks and the
   diaeresis (`spelling.ts`); `script.ts` converts to Wulfila's alphabet for the script toggle.
 - `scripts/core/proiel-bible.ts` builds a reader of New Testament books from a PROIEL treebank:
