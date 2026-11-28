@@ -1,7 +1,8 @@
 // Looks up a Greek reader's lemmas in the dictionaries (Autenrieth's Homeric Dictionary for Homer's words, the Middle
 // Liddell, the LSJ) and writes each lemma's dictionary record and lexicon gloss: AGDT's lemmas for Homer and GLAUx's
-// for the other collections of the Ancient Greek reader (corpora/greek/build.ts), and the Tischendorf edition's for the
-// Greek New Testament Reader (corpora/greeknt/build.ts), which brings Dodson's entries of its own.
+// for the other collections of the Ancient Greek reader (corpora/greek/build.ts), the Tischendorf edition's for the
+// Greek New Testament Reader (corpora/greeknt/build.ts), which brings Dodson's entries of its own, and lxx-morph's for
+// the Septuagint Reader (corpora/septuagint/build.ts), some of which the dictionaries list under another headword.
 import type { Article, DictHit } from "../../../src/lib/dict";
 import { abridge } from "../../../scripts/core/abridge";
 import { pack as greek } from "../index";
@@ -27,15 +28,21 @@ export interface LookupOptions {
   /** Share of tokens whose lemma must have a dictionary entry. */
   minCoverage: number;
   /**
-   * Names (capitalized lemmas) may have no entry, unlisted in `noEntry`: they are counted, and left out of the coverage.
-   * For a reader of many names the dictionaries do not list (Pindar's victors and their kin).
+   * Names may have no entry, unlisted in `noEntry`: they are counted, and left out of the coverage. `true` takes the
+   * capitalized lemmas for names, for a reader of many names the dictionaries do not list (Pindar's victors and their
+   * kin); a function says which lemmas are names (the Septuagint's Hebrew words, which Rahlfs leaves unaccented).
    */
-  names?: true;
+  names?: true | ((lemma: string) => boolean);
   /**
    * Entries the reader brings for its lemmas, by lemma: articles by dictionary id, shown before the others, and the
    * lexicon's gloss. A lemma with them has an entry.
    */
   own?: ReadonlyMap<string, { entries: Readonly<Record<string, Article[]>>; gloss: string }>;
+  /**
+   * Headwords to try, in order, for a lemma that no dictionary lists as it stands (the active πορεύω for the deponent
+   * πορεύομαι): the lemma has the entries of the first one found, and the word panel says it is listed under it.
+   */
+  related?: (lemma: string) => readonly string[];
 }
 
 export interface Lookups {
@@ -49,7 +56,7 @@ export interface Lookups {
 
 interface Lookup {
   found: { id: string; found: Found }[];
-  /** The headword the dictionaries list the lemma under, when it differs in accent (τε is listed as τέ). */
+  /** The headword the dictionaries list the lemma under, when it differs in accent (τε is listed as τέ) or is related. */
   via?: string;
 }
 
@@ -58,9 +65,11 @@ const plain = (html: string): string =>
 /** A gloss that only sends the reader elsewhere ("see μάλα", "= ἕλωρ, Il. 1.4"): what it says and the word it names. */
 const REFERENCE = /^((?:see|=|v\.|Sup\. of|Comp\. of|poet\. form of)\s+([\p{Script=Greek}\u0345]+))/u;
 
-export async function lookUpLemmas({ lemmaTokens, read, files, homeric, noEntry: listed, minCoverage, names, own }: LookupOptions): Promise<Lookups> {
+export async function lookUpLemmas({
+  lemmaTokens, read, files, homeric, noEntry: listed, minCoverage, names, own, related,
+}: LookupOptions): Promise<Lookups> {
   const lemmas = [...lemmaTokens.keys()];
-  const wantedKeys = new Set(lemmas.map((lemma) => bareKey(looseKey(lemma))));
+  const wantedKeys = new Set(lemmas.flatMap((lemma) => [lemma, ...related?.(lemma) ?? []]).map((word) => bareKey(looseKey(word))));
   const wanted = (key: string) => wantedKeys.has(bareKey(key));
   const homericKeys = new Set([...homeric].map(looseKey));
   const lsj: LexiconEntry[] = [];
@@ -83,18 +92,27 @@ export async function lookUpLemmas({ lemmaTokens, read, files, homeric, noEntry:
   const accentOnly = new Set<string>();
   const noEntry: string[] = [];
   for (const lemma of lemmas) {
-    const found = dictionaries.flatMap(({ id, index }) => {
+    const search = (word: string) => dictionaries.flatMap(({ id, index }) => {
       if (id === "autenrieth" && !homericKeys.has(looseKey(lemma))) return [];
-      const hit = index.find(lemma);
+      const hit = index.find(word);
       return hit ? [{ id, found: hit }] : [];
     });
+    let found = search(lemma);
+    let elsewhere = false;
+    for (const headword of found.length ? [] : related?.(lemma) ?? []) {
+      found = search(headword);
+      elsewhere = found.length > 0;
+      if (elsewhere) break;
+    }
     const first = found[0];
-    const head = first?.found.how === "accent" ? headwordForm(first.found.entries[0]!.article).normalize("NFC") : undefined;
+    const head = first && (elsewhere || first.found.how === "accent")
+      ? headwordForm(first.found.entries[0]!.article).normalize("NFC")
+      : undefined;
     lookups.set(lemma, { found, ...(head && head !== lemma ? { via: head } : {}) });
     if (found.some(({ found: hit }) => hit.how === "accent")) accentOnly.add(lemma);
     if (!found.length && !own?.has(lemma)) noEntry.push(lemma);
   }
-  const isName = (lemma: string) => names === true && /^\p{Lu}/u.test(lemma);
+  const isName = (lemma: string) => typeof names === "function" ? names(lemma) : names === true && /^\p{Lu}/u.test(lemma);
   const unexplained = noEntry.filter((lemma) => !(lemma in listed) && !isName(lemma));
   if (unexplained.length) throw new Error(`No dictionary entry for ${unexplained.map((l) => `${l} (${lemmaTokens.get(l)})`).join(", ")}`);
   const stale = Object.keys(listed).filter((lemma) => !noEntry.includes(lemma));
