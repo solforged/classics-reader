@@ -62,7 +62,8 @@ export const site: ReaderSite = {
         "for his <i>Römische Geschichte</i>. His <i>Römisches Staatsrecht</i> (1871–1888) treats the Roman state not as " +
         "a sequence of periods but as a legal system, deriving every office from the single concept of the magistracy. " +
         "Included here are the prefaces to the three editions and the opening of Part One, <i>Die Magistratur</i>: " +
-        "office and magisterial power, magistratus and imperium, equal and unequal power, and collegiality.",
+        "office and magisterial power, magistratus and imperium, equal and unequal power, collegiality, and the " +
+        "urban and military spheres of office.",
     },
   ],
   groups: [STAATSRECHT_GROUP],
@@ -116,6 +117,15 @@ export const site: ReaderSite = {
         "alone and to stop the other. How colleagues shared the work by rotation, lot and agreement, and how the " +
         "principle shaped every office from the consulship down.",
     }, "pp. 27–61"),
+    section({
+      slug: "staatsrecht-domi-militiae",
+      abbr: "StR I³",
+      title: "Die städtische und die militärische Amtsgewalt",
+      english: "Urban and Military Magisterial Power",
+      summary: "Domi and militiae as places, not kinds of business: the commander’s solemn crossing of the pomerium, " +
+        "the first milestone as the limit of the city’s sphere, where provocatio and intercession hold, and the " +
+        "magistracies that act only in the city or only outside it.",
+    }, "pp. 61–75"),
   ],
   sourceNotes: {},
   notes: {

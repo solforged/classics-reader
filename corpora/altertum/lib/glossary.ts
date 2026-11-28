@@ -657,6 +657,86 @@ const ITEMS: readonly GlossaryItem[] = [
     pos: "noun",
     gloss: "period of alternation: the fixed span (a day, a month) after which colleagues changed over in a rotation",
   },
+  {
+    head: "Amtführung",
+    pos: "noun",
+    gloss: "exercise of office: the conduct of a magistracy; Amtführung domi and militiae, its two territorial spheres",
+  },
+  {
+    head: "Amtsbereich",
+    pos: "noun",
+    gloss: "sphere of office: the field, by subject or by place, in which a magistrate’s power applies",
+  },
+  {
+    head: "Pomerium",
+    pos: "noun",
+    gloss: "pomerium: the sacral boundary of the city of Rome, within which the auspicium urbanum is taken and the commander may not exercise his military imperium",
+  },
+  {
+    head: "Bannmeile",
+    pos: "noun",
+    gloss: "the one-mile zone: the belt up to the first milestone outside the walls that still counts as the city’s sphere (domi)",
+  },
+  {
+    head: "Meilenstein",
+    pos: "noun",
+    gloss: "milestone; der erste Meilenstein, the first milestone from the gates, the limit of the urban sphere of office",
+  },
+  {
+    head: "Mauerring",
+    pos: "noun",
+    gloss: "the ring of the city wall (the Servian wall)",
+  },
+  {
+    head: "Friedensgebiet",
+    pos: "noun",
+    gloss: "sphere of peace: the urban sphere of office (domi), where provocatio and intercession hold",
+  },
+  {
+    head: "Kriegsgebiet",
+    pos: "noun",
+    gloss: "sphere of war: the sphere of office outside the city (militiae), where the commander’s power is unrestricted",
+  },
+  {
+    head: "Kriegsregiment",
+    pos: "noun",
+    gloss: "military authority: the magistrate’s rule in the sphere militiae",
+  },
+  {
+    head: "Kriegskleid",
+    pos: "noun",
+    gloss: "military dress: the paludamentum, put on by the commander and his lictors on leaving the city",
+  },
+  {
+    head: "Ruthenbündel",
+    pos: "noun",
+    gloss: "bundle of rods: the fasces, into which the axes are put only outside the city",
+  },
+  {
+    head: "Provocation",
+    pos: "noun",
+    gloss: "provocatio: the citizen’s appeal to the people against a magistrate’s capital sentence, valid only in the urban sphere",
+  },
+  {
+    head: "Stadtprätor",
+    pos: "noun",
+    gloss: "urban praetor (praetor urbanus): the praetor in charge of civil jurisdiction in Rome, who may not leave the city for more than ten days",
+  },
+  {
+    head: "Centuriatcomitien",
+    pos: "noun, plural",
+    gloss: "centuriate assembly (comitia centuriata): the people assembled by centuries, in military order, outside the pomerium",
+  },
+  {
+    head: "Dilectus",
+    pos: "noun",
+    gloss: "levy (dilectus): the enrolment of citizens for military service",
+  },
+  {
+    head: "Beamtenrecht",
+    pos: "noun",
+    gloss: "law of the magistracy: the part of constitutional law that concerns the magistrates",
+  },
   // Latin as Mommsen writes it
   {
     head: "ius",
@@ -727,6 +807,36 @@ const ITEMS: readonly GlossaryItem[] = [
     head: "auxilium",
     pos: "Latin noun",
     gloss: "help: the protection a tribune of the plebs gave a citizen against a magistrate",
+  },
+  {
+    head: "domi",
+    pos: "Latin adverb",
+    gloss: "at home: the urban sphere of office, within the city and up to the first milestone, where the magistrate’s power is limited by provocatio and intercession",
+  },
+  {
+    head: "militiae",
+    pos: "Latin adverb",
+    gloss: "in the field: the sphere of office outside the city, where the commander’s imperium is unrestricted",
+  },
+  {
+    head: "urbs",
+    pos: "Latin noun",
+    gloss: "the city: in constitutional law the area within the pomerium; urbs Roma propiusve urbem Romam passus mille, the city and the mile around it",
+  },
+  {
+    head: "paludamentum",
+    pos: "Latin noun",
+    gloss: "the commander’s military cloak, put on when he leaves the city",
+  },
+  {
+    head: "exercitus",
+    pos: "Latin noun",
+    gloss: "army: originally the citizen levy under its commander",
+  },
+  {
+    head: "provocatio",
+    pos: "Latin noun",
+    gloss: "appeal to the people against a magistrate’s sentence",
   },
   // Scholars and works named in the prefaces
   {
