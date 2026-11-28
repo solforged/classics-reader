@@ -24,6 +24,7 @@ is the first. The other readers keep their names until their languages gain more
 - **The Muqaddimah Reader**: Ibn Khaldūn's preface, the Introduction, and Book One's preface and six prefatory discussions, in Arabic.
 - **The Old Church Slavonic Reader**: the four Gospels of the Codex Marianus, in Old Church Slavonic.
 - **The Gothic Reader**: what survives of Wulfila's Bible, the Gospels and the Epistles of Paul, in Gothic.
+- **The Nibelungenlied Reader**: the Nibelungenlied, all 39 adventures, in Middle High German.
 
 For possible additions, see [What to read next](docs/reader-candidates.md): candidate works, first passages to try, and the texts and language support each would need.
 
@@ -520,6 +521,26 @@ toggle shows the text in Wulfila's alphabet (`packs/got/script.ts`), set in the 
 Noto Sans Gothic (OFL, `src/fonts/`). Search accepts *th* for þ and *hw* for ƕ. Credits are in
 `corpora/gothic/Sources.astro`.
 
+## The Nibelungenlied Reader
+
+The Nibelungenlied, one work per adventure and one row per stanza, beside George Henry Needler's
+verse translation (1904), which numbers its stanzas as Bartsch does. The text is Bartsch and de
+Boor's manuscript B as MHDBDB lemmatizes it: **CC BY-NC-SA 4.0**, so the reader's Middle High German
+data is for non-commercial use only. Citations read `Nib. 14.817`, adventure and stanza; the go-to
+box does not take the stanza alone (`Nib 817`).
+
+MHDBDB gives lemmas but no inflection, so the grammar is tagged by machine. A tagger trained on
+the Referenzkorpus Mittelhochdeutsch proposed HiTS tags, and a language model chose among them in
+two passes, right in full on about nine words in ten. `corpora/nibelungen/data/tags.tsv` keeps the
+tags, both where the passes differ, and `packs/gmh/build/hits.ts` converts them to Universal
+Dependencies. The pronouns MHDBDB leaves without a lemma take one by rule
+(`corpora/nibelungen/lib/lemmas.ts`).
+
+Wright's glossary (*A Middle High German Primer*, 1917) and Wiktionary cover the lemmas of 94.5% of
+the words that are not names, found by spelling, a short list of aliases or a looser key. Search
+ignores case, circumflexes and umlauts, and takes *ae* and *oe* for æ and œ. Credits are in
+`corpora/nibelungen/Sources.astro`.
+
 ## Building
 
 ```sh
@@ -549,6 +570,7 @@ READER=machiavelli bun run fetch # Ricci, Thomson, Liber Liber's Arte and Discor
 READER=muqaddimah bun run fetch  # OpenITI text, Lane's Lexicon; the CoNLL-U, English and Wiktionary extract are in the repo
 READER=slavonic bun run fetch    # PROIEL's Marianus and Greek New Testament, KJV, Dodson (about 50 MB); the Wiktionary extract is in the repo
 READER=gothic bun run fetch      # PROIEL's Gothic Bible and Greek New Testament, KJV, Dodson (about 50 MB); the Wiktionary extract is in the repo
+READER=nibelungen bun run fetch  # MHDBDB's TEI and lexicon, Needler, Wright (about 50 MB); the tags and the Wiktionary extract are in the repo
 # then READER=<id> bun run data and bun run build:<id> for each
 
 bun run build:site     # every reader's data and site, and the library → dist/site/
