@@ -223,9 +223,16 @@ export function dictionaryHtmlFor(pack: LanguagePack, hit: DictHit | undefined, 
     };
     blocks.push(`<p class="compound">Compound: ${hit.parts.map(partHead).join(" + ")}</p>`);
     for (const part of hit.parts) {
-      const article = options.parts?.get(part)?.entries[glossary.id]?.[0];
-      const gloss = article
-        ? firstGlossHtml(pack.code, glossary, article)
+      const articles = options.parts?.get(part)?.entries[glossary.id] ?? [];
+      // A running text (Steingass) holds several senses, and its first homograph is often not the compound's: the
+      // part's entries are shown whole, folded, where a sense-structured entry (Zoëga) gives its first gloss.
+      if (articles[0] && !articles[0].sections[0]?.senses) {
+        blocks.push(`<details class="compound-part"><summary>${partHead(part)}</summary>` +
+          `${entriesHtml(pack, glossary, articles)}</details>`);
+        continue;
+      }
+      const gloss = articles[0]
+        ? firstGlossHtml(pack.code, glossary, articles[0])
         : `<span class="wp-empty">No ${esc(glossary.title)} entry found.</span>`;
       blocks.push(`<p class="compound-part">${partHead(part)} — ${gloss}</p>`);
     }

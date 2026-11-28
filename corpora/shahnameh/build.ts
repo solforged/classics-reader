@@ -11,8 +11,8 @@
 // The Persian is Ganjoor's text, pinned, and every couplet's CoNLL-U (data/conllu, pinned by CONLLU_SHA) must rebuild
 // it exactly. A written word that joins words (بخاک = ب + خاک) is one clickable piece with one analysis per word, each
 // with its own form. Every lemma is looked up in Steingass (by spelling, or by lib/aliases.ts where the scrape spells
-// the headword otherwise) and in Wiktionary (names only for names); the build fails if too few words that are not
-// names have an entry.
+// the headword otherwise) and in Wiktionary (names only for names); a compound neither has is shown by its two parts,
+// when Steingass has both (پراندیشه = پر + اندیشه). The build fails if too few words that are not names have an entry.
 import { join } from "node:path";
 import { pack } from "../../packs/fas";
 import { Steingass } from "../../packs/fas/build/steingass";
@@ -202,11 +202,39 @@ function steingassArticles(lemma: string): Article[] {
   return STEINGASS_ALIASES[lemma]!.map((id) => ({ ...steingass.entry(id).article, head: lemma }));
 }
 
+/** Does Steingass have the word, by spelling or alias? */
+const inSteingass = (word: string) => Object.hasOwn(STEINGASS_ALIASES, word) || steingass.lookup(word).length > 0;
+
+/**
+ * A compound no dictionary has, as two words Steingass has: split at its zero-width non-joiner when that gives two,
+ * else where most parts are lemmas of the story, then where the shorter part is longest (پر + شتاب, not پرش + تاب;
+ * شمشیر + گیر, not شم + شیرگیر), each part of two letters at least.
+ */
+function compoundParts(lemma: string): [string, string] | undefined {
+  const halves = lemma.split("\u200c");
+  if (halves.length === 2 && halves.every(inSteingass)) return [halves[0]!, halves[1]!];
+  const plain = halves.join("");
+  let best: [string, string] | undefined;
+  let bestScore = 0;
+  for (let at = 2; at <= plain.length - 2; at++) {
+    const parts: [string, string] = [plain.slice(0, at), plain.slice(at)];
+    const score = parts.filter((part) => lemmas.has(part)).length * 100 + Math.min(at, plain.length - at);
+    if (score > bestScore && parts.every(inSteingass)) [best, bestScore] = [parts, score];
+  }
+  return best;
+}
+
+/** The parts of the compounds shown by their parts, by lemma. */
+const compounds = new Map<string, [string, string]>();
+
 /**
  * The lexicon's gloss: Wiktionary's first, from an entry spelt as the lemma when one is (آز "greed" and از "from" share
- * a key), else the start of Steingass's first article.
+ * a key), else the start of Steingass's first article. A compound shown by its parts is glossed by naming them
+ * (پر + اندیشه): Steingass's first definition of a part is often another homograph's (کوه "A window").
  */
 function gloss(lemma: string, name: boolean): string {
+  const parts = compounds.get(lemma);
+  if (parts) return parts.join(" + ");
   const entries = (name ? wiktNames : wiktCommon).entries(fold(lemma));
   const wikt = (entries.find((entry) => entry.head === lemma) ?? entries[0])?.glosses[0];
   return wikt ?? plainText(steingassArticles(lemma)[0]?.sections[0]?.text ?? "").split(/[;—]/u)[0]!.trim();
@@ -214,7 +242,7 @@ function gloss(lemma: string, name: boolean): string {
 
 // One record per key (the fold of a lemma), with the entries of every lemma that has it.
 const records = new Map<string, DictHit>();
-const coverage = { steingass: 0, wikt: 0, none: 0, names: 0 };
+const coverage = { steingass: 0, wikt: 0, parts: 0, none: 0, names: 0 };
 const without = new Map<string, number>();
 for (const [lemma, { classes, tokens }] of lemmas) {
   const key = fold(lemma);
@@ -235,13 +263,26 @@ for (const [lemma, { classes, tokens }] of lemmas) {
   if (stArticles.length) coverage.steingass += tokens;
   else if (wikt.length) coverage.wikt += tokens;
   else {
-    coverage.none += tokens;
-    without.set(lemma, tokens);
+    const parts = compoundParts(lemma);
+    if (!parts) {
+      coverage.none += tokens;
+      without.set(lemma, tokens);
+      continue;
+    }
+    compounds.set(lemma, parts);
+    records.set(key, { ...hit, parts });
+    // Each part needs a record of its own, which the word panel reads for the part's first definition.
+    for (const part of parts) {
+      const partHit: DictHit = records.get(fold(part)) ?? { entries: {} };
+      if (partHit.entries.steingass?.length) continue;
+      records.set(fold(part), { ...partHit, entries: { ...partHit.entries, steingass: steingassArticles(part) } });
+    }
+    coverage.parts += tokens;
   }
 }
 const unusedAliases = Object.keys(STEINGASS_ALIASES).filter((lemma) => !usedAliases.has(lemma));
 if (unusedAliases.length) throw new Error(`STEINGASS_ALIASES that no lemma uses: ${unusedAliases.join(", ")}`);
-const counted = coverage.steingass + coverage.wikt + coverage.none;
+const counted = coverage.steingass + coverage.wikt + coverage.parts + coverage.none;
 const missing = [...without].sort((a, b) => b[1] - a[1]).map(([lemma, n]) => `${lemma} (${n})`);
 if (coverage.none > (1 - MIN_COVERAGE) * counted) {
   throw new Error(`${coverage.none} of ${counted} words that are not names have no dictionary entry: ${missing.slice(0, 60).join(", ")}`);
@@ -263,5 +304,6 @@ const allRows = works.flatMap((work) => work.rows);
 console.log(`rows ${allRows.length} (${allRows.filter((row) => !row.sides.fa!.length).length} of English alone); couplets ${couplets.length}; ` +
   `written words ${written} (${multiword} joining several words); labelled morphologies ${labelled.size}`);
 console.log(`words that are not names: ${counted}; Steingass ${coverage.steingass} (${percent(coverage.steingass, counted)}), ` +
-  `Wiktionary only ${coverage.wikt}, neither ${coverage.none} (${percent(coverage.none, counted)}): ${missing.slice(0, 40).join(", ")}`);
+  `Wiktionary only ${coverage.wikt}, by their parts only ${coverage.parts}, ` +
+  `neither ${coverage.none} (${percent(coverage.none, counted)}): ${missing.slice(0, 40).join(", ")}`);
 console.log(`names: ${coverage.names} words; lemmas ${lemmas.size}, with a dictionary record ${records.size}; concordance lemmas ${concordance.size}`);
