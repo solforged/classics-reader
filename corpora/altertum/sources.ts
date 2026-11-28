@@ -23,6 +23,7 @@ export const WORK_SLUGS = [
   "staatsrecht-vorwort",
   "staatsrecht-amt",
   "staatsrecht-magistratus",
+  "staatsrecht-gewalt",
 ] as const;
 
 export type WorkSlug = (typeof WORK_SLUGS)[number];

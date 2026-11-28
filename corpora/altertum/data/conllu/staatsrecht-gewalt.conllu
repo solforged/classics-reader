@@ -1,0 +1,763 @@
+# generator = UDPipe 2, https://lindat.mff.cuni.cz/services/udpipe
+# udpipe_model = german-gsd-ud-2.17-251125
+# udpipe_model_licence = CC BY-NC-SA
+# unit = staatsrecht-gewalt
+# par = 1
+# sent_id = staatsrecht-gewalt-p1-s1
+# text = Die ursprüngliche römische Verfassung geht aus von einer so intensiven Concentrirung der Beamtengewalt, dass die Collision überhaupt ausgeschlossen ist; denn die neben dem einen König von Haus aus stehenden Gehülfen können als Beamte im späteren Sinn insofern nicht betrachtet werden, als sie ihre Competenz von dem Oberbeamten selbst herleiten und also nur dessen Werkzeuge sind.
+1	Die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	ursprüngliche	ursprünglich	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+3	römische	römisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+4	Verfassung	Verfassung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+5	geht	gehen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	aus	aus	ADP	PTKVZ	_	_	_	_	_
+7	von	von	ADP	APPR	_	_	_	_	_
+8	einer	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+9	so	so	ADV	ADV	_	_	_	_	_
+10	intensiven	intensiv	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+11	Concentrirung	Concentrirung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+12	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	Beamtengewalt	Beamtengewalt	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	$,	_	_	_	_	_
+15	dass	dass	SCONJ	KOUS	_	_	_	_	_
+16	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+17	Collision	Collision	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+18	überhaupt	überhaupt	ADV	ADV	_	_	_	_	_
+19	ausgeschlossen	ausschließen	ADJ	VVPP	Degree=Pos|VerbForm=Part	_	_	_	_
+20	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+21	;	;	PUNCT	$.	_	_	_	_	_
+22	denn	denn	SCONJ	KON	_	_	_	_	_
+23	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+24	neben	neben	ADP	APPR	_	_	_	_	_
+25	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+26	einen	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+27	König	König	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+28	von	von	ADP	APPR	_	_	_	_	_
+29	Haus	Haus	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+30	aus	aus	ADP	APZR	_	_	_	_	_
+31	stehenden	stehend	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+32	Gehülfen	Gehülfe	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+33	können	können	AUX	VMFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+34	als	als	ADP	KOKOM	_	_	_	_	_
+35	Beamte	Beamter	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+36-37	im	_	_	_	_	_	_	_	_
+36	in	in	ADP	APPR	_	_	_	_	_
+37	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+38	späteren	spät	ADJ	ADJA	Case=Dat|Degree=Cmp|Gender=Masc|Number=Sing	_	_	_	_
+39	Sinn	Sinn	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+40	insofern	insofern	ADV	ADV	_	_	_	_	_
+41	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+42	betrachtet	betrachten	VERB	VVPP	VerbForm=Part	_	_	_	_
+43	werden	werden	AUX	VAINF	VerbForm=Inf|Voice=Pass	_	_	_	SpaceAfter=No
+44	,	,	PUNCT	$,	_	_	_	_	_
+45	als	als	SCONJ	KOUS	_	_	_	_	_
+46	sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+47	ihre	ihr	DET	PPOSAT	Case=Acc|Gender=Fem|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+48	Competenz	Competenz	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+49	von	von	ADP	APPR	_	_	_	_	_
+50	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+51	Oberbeamten	Oberbeamte	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+52	selbst	selbst	ADV	ADV	_	_	_	_	_
+53	herleiten	herleiten	VERB	VVINF	VerbForm=Inf	_	_	_	_
+54	und	und	CCONJ	KON	_	_	_	_	_
+55	also	also	ADV	ADV	_	_	_	_	_
+56	nur	nur	ADV	ADV	_	_	_	_	_
+57	dessen	der	PRON	PDAT	Case=Gen|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+58	Werkzeuge	Werkzeug	NOUN	NN	Case=Nom|Gender=Neut|Number=Plur	_	_	_	_
+59	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+60	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = staatsrecht-gewalt
+# par = 1
+# sent_id = staatsrecht-gewalt-p1-s2
+# text = Völlig ist diese Grundanschauung des römischen Staatsrechts, dass die Unterbeamten den Oberbeamten zu gehorchen bestimmt und also eigentlich unselbständig sind, niemals verschwunden; allein wie die ganze innere Verfassungsgeschichte Roms sich zusammenfasst in der Abschwächung des Imperium, so ist ein wesentliches Moment dieser Entwickelung die den Oberbeamten gegenüber gesteigerte Selbständigkeit der Unterbeamten.
+1	Völlig	völlig	ADJ	ADJD	Degree=Pos	_	_	_	_
+2	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	diese	dieser	DET	PDAT	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+4	Grundanschauung	Grundanschauung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+5	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+6	römischen	römisch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+7	Staatsrechts	Staatsrecht	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	$,	_	_	_	_	_
+9	dass	dass	SCONJ	KOUS	_	_	_	_	_
+10	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	Unterbeamten	Unterbeamte	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+12	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+13	Oberbeamten	Oberbeamte	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+14	zu	zu	PART	PTKZU	_	_	_	_	_
+15	gehorchen	gehorchen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+16	bestimmt	bestimmen	VERB	VVPP	VerbForm=Part	_	_	_	_
+17	und	und	CCONJ	KON	_	_	_	_	_
+18	also	also	ADV	ADV	_	_	_	_	_
+19	eigentlich	eigentlich	ADJ	ADV	Degree=Pos	_	_	_	_
+20	unselbständig	unselbständig	ADJ	ADJD	Degree=Pos	_	_	_	_
+21	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	$,	_	_	_	_	_
+23	niemals	niemals	ADV	ADV	_	_	_	_	_
+24	verschwunden	verschwinden	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+25	;	;	PUNCT	$.	_	_	_	_	_
+26	allein	allein	ADV	ADV	_	_	_	_	_
+27	wie	wie	SCONJ	KOUS	_	_	_	_	_
+28	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+29	ganze	ganz	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+30	innere	inner	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+31	Verfassungsgeschichte	Verfassungsgeschichte	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+32	Roms	Rom	PROPN	NE	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+33	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+34	zusammenfasst	zusammenfassen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+35	in	in	ADP	APPR	_	_	_	_	_
+36	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+37	Abschwächung	Abschwächung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+38	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+39	Imperium	Imperium	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+40	,	,	PUNCT	$,	_	_	_	_	_
+41	so	so	ADV	ADV	_	_	_	_	_
+42	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+43	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+44	wesentliches	wesentlich	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+45	Moment	Moment	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+46	dieser	dieser	DET	PDAT	Case=Gen|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+47	Entwickelung	Entwickelung	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+48	die	der	DET	ART	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+49	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+50	Oberbeamten	Oberbeamte	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+51	gegenüber	gegenüber	ADP	APPR	_	_	_	_	_
+52	gesteigerte	gesteigert	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+53	Selbständigkeit	Selbständigkeit	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+54	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+55	Unterbeamten	Unterbeamte	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+56	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = staatsrecht-gewalt
+# par = 1
+# sent_id = staatsrecht-gewalt-p1-s3
+# text = Theils dieser Umstand, theils die Einführung der sogleich zu erörternden Collegialität, theils endlich die Aufnahme der Magistrate der Plebs unter die der Gemeinde haben in dem entwickelten republikanischen Staatsrecht zur Aufstellung bestimmter Regeln über die Collision der verschiedenen magistratischen Gewalten geführt.
+1	Theils	Theils	NOUN	ADV	_	_	_	_	_
+2	dieser	dieser	DET	PDAT	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+3	Umstand	Umstand	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	$,	_	_	_	_	_
+5	theils	theils	ADV	ADV	_	_	_	_	_
+6	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	Einführung	Einführung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+8	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	sogleich	sogleich	ADJ	ADV	Degree=Pos	_	_	_	_
+10	zu	zu	PART	PTKZU	_	_	_	_	_
+11	erörternden	erörternd	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+12	Collegialität	Collegialität	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	$,	_	_	_	_	_
+14	theils	theils	ADV	ADV	_	_	_	_	_
+15	endlich	endlich	ADV	ADV	_	_	_	_	_
+16	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+17	Aufnahme	Aufnahme	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+18	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+19	Magistrate	Magistrate	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+20	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+21	Plebs	Plebs	PROPN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+22	unter	unter	ADP	APPR	_	_	_	_	_
+23	die	der	PRON	PDS	Case=Acc|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+24	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+25	Gemeinde	Gemeinde	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+26	haben	haben	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+27	in	in	ADP	APPR	_	_	_	_	_
+28	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+29	entwickelten	entwickelt	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+30	republikanischen	republikanisch	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+31	Staatsrecht	Staatsrecht	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+32-33	zur	_	_	_	_	_	_	_	_
+32	zu	zu	ADP	APPR	_	_	_	_	_
+33	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+34	Aufstellung	Aufstellung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+35	bestimmter	bestimmt	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+36	Regeln	Regel	NOUN	NN	Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+37	über	über	ADP	APPR	_	_	_	_	_
+38	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+39	Collision	Collision	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+40	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+41	verschiedenen	verschieden	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+42	magistratischen	magistratisch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+43	Gewalten	Gewalt	NOUN	NN	Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+44	geführt	führen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+45	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = staatsrecht-gewalt
+# par = 2
+# sent_id = staatsrecht-gewalt-p2-s1
+# text = Das römische Staatsrecht theilt in dieser Hinsicht die Beamten überhaupt in die drei Kategorien höherer, gleicher und ungleicher Gewalt.
+1	Das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+2	römische	römisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+3	Staatsrecht	Staatsrecht	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+4	theilt	theilen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	in	in	ADP	APPR	_	_	_	_	_
+6	dieser	dieser	DET	PDAT	Case=Dat|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+7	Hinsicht	Hinsicht	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+8	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	Beamten	Beamter	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+10	überhaupt	überhaupt	ADV	ADV	_	_	_	_	_
+11	in	in	ADP	APPR	_	_	_	_	_
+12	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+13	drei	drei	NUM	CARD	NumType=Card	_	_	_	_
+14	Kategorien	Kategorie	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+15	höherer	hoch	ADJ	ADJA	Case=Gen|Degree=Cmp|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	$,	_	_	_	_	_
+17	gleicher	gleich	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+18	und	und	CCONJ	KON	_	_	_	_	_
+19	ungleicher	ungleich	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+20	Gewalt	Gewalt	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = staatsrecht-gewalt
+# par = 3
+# sent_id = staatsrecht-gewalt-p3-s1
+# text = 1.
+1	1	1	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+2	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = staatsrecht-gewalt
+# par = 3
+# sent_id = staatsrecht-gewalt-p3-s2
+# text = Beamte höherer Gewalt (maior potestas) sind zunächst alle Beamte mit Imperium gegenüber den Beamten ohne Imperium, also insbesondere der Consul und der Prätor gegenüber dem Aedilis, dem Quästor, dem Capitalherrn.
+1	Beamte	Beamter	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+2	höherer	hoch	ADJ	ADJA	Case=Gen|Degree=Cmp|Gender=Fem|Number=Sing	_	_	_	_
+3	Gewalt	Gewalt	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+4	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+5	maior	Maior	PROPN	FM	Foreign=Yes	_	_	_	_
+6	potestas	potestas	NOUN	FM	Foreign=Yes	_	_	_	SpaceAfter=No
+7	)	)	PUNCT	$(	_	_	_	_	_
+8	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	zunächst	zunächst	ADV	ADV	_	_	_	_	_
+10	alle	alle	DET	PIAT	Case=Nom|Gender=Masc|Number=Plur|PronType=Tot	_	_	_	_
+11	Beamte	Beamter	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+12	mit	mit	ADP	APPR	_	_	_	_	_
+13	Imperium	Imperium	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+14	gegenüber	gegenüber	ADP	APPR	_	_	_	_	_
+15	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+16	Beamten	Beamter	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+17	ohne	ohne	ADP	APPR	_	_	_	_	_
+18	Imperium	Imperium	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	$,	_	_	_	_	_
+20	also	also	ADV	ADV	_	_	_	_	_
+21	insbesondere	insbesondere	ADV	ADV	_	_	_	_	_
+22	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+23	Consul	Consul	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+24	und	und	CCONJ	KON	_	_	_	_	_
+25	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+26	Prätor	Prätor	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+27	gegenüber	gegenüber	ADP	APPR	_	_	_	_	_
+28	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+29	Aedilis	Aedilis	PROPN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	$,	_	_	_	_	_
+31	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+32	Quästor	Quästor	PROPN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+33	,	,	PUNCT	$,	_	_	_	_	_
+34	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+35	Capitalherrn	Capitalherrn	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+36	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = staatsrecht-gewalt
+# par = 3
+# sent_id = staatsrecht-gewalt-p3-s3
+# text = Dagegen ist es sehr zweifelhaft, ob dies auch von dem Censor gilt;
+1	Dagegen	dagegen	ADV	PAV	PronType=Dem	_	_	_	_
+2	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+4	sehr	sehr	ADV	ADV	_	_	_	_	_
+5	zweifelhaft	zweifelhaft	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	$,	_	_	_	_	_
+7	ob	ob	SCONJ	KOUS	_	_	_	_	_
+8	dies	dieser	DET	PDS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+9	auch	auch	ADV	ADV	_	_	_	_	_
+10	von	von	ADP	APPR	_	_	_	_	_
+11	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+12	Censor	Censor	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+13	gilt	gelten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+14	;	;	PUNCT	$.	_	_	_	_	_
+
+# unit = staatsrecht-gewalt
+# par = 3
+# sent_id = staatsrecht-gewalt-p3-s4
+# text = dieser scheint vielmehr, obwohl des Imperium entbehrend, doch den Trägern des Imperium gegenüber nicht als minor potestas angesehen worden zu sein.
+1	dieser	dieser	DET	PDS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+2	scheint	scheinen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	vielmehr	vielmehr	ADV	ADV	_	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	$,	_	_	_	_	_
+5	obwohl	obwohl	SCONJ	KOUS	_	_	_	_	_
+6	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+7	Imperium	Imperium	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+8	entbehrend	entbehrend	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	$,	_	_	_	_	_
+10	doch	doch	CCONJ	KON	_	_	_	_	_
+11	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	Trägern	Träger	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+13	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+14	Imperium	Imperium	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+15	gegenüber	gegenüber	ADP	APPR	_	_	_	_	_
+16	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+17	als	als	ADP	KOKOM	_	_	_	_	_
+18	minor	minor	PROPN	NN	Foreign=Yes	_	_	_	_
+19	potestas	potestas	PROPN	FM	Foreign=Yes	_	_	_	_
+20	angesehen	ansehen	VERB	VVPP	VerbForm=Part	_	_	_	_
+21	worden	werden	AUX	VAPP	VerbForm=Part|Voice=Pass	_	_	_	_
+22	zu	zu	PART	PTKZU	_	_	_	_	_
+23	sein	sein	AUX	VAINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = staatsrecht-gewalt
+# par = 3
+# sent_id = staatsrecht-gewalt-p3-s5
+# text = — Unter den Trägern des Imperium gilt der Dictator gegenüber allen andern, der Consul gegenüber dem Prätor als maior potestas, ebenso der wirkliche Magistrat gegenüber dem Promagistrat.
+1	—	—	PUNCT	$(	_	_	_	_	_
+2	Unter	unter	ADP	APPR	_	_	_	_	_
+3	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+4	Trägern	Träger	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+5	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+6	Imperium	Imperium	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+7	gilt	gelten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	Dictator	Dictator	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+10	gegenüber	gegenüber	ADP	APPR	_	_	_	_	_
+11	allen	alle	DET	PIAT	Case=Dat|Gender=Fem|Number=Plur|PronType=Tot	_	_	_	_
+12	andern	andern	DET	PIS	Case=Dat|Number=Plur|PronType=Ind	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	$,	_	_	_	_	_
+14	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+15	Consul	Consul	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+16	gegenüber	gegenüber	ADP	APPR	_	_	_	_	_
+17	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+18	Prätor	Prätor	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+19	als	als	ADP	KOKOM	_	_	_	_	_
+20	maior	maior	PROPN	FM	Foreign=Yes	_	_	_	_
+21	potestas	potestas	PROPN	FM	Foreign=Yes	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	$,	_	_	_	_	_
+23	ebenso	ebenso	ADV	ADV	_	_	_	_	_
+24	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+25	wirkliche	wirklich	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+26	Magistrat	Magistrat	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+27	gegenüber	gegenüber	ADP	APPR	_	_	_	_	_
+28	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+29	Promagistrat	Promagistrat	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = staatsrecht-gewalt
+# par = 3
+# sent_id = staatsrecht-gewalt-p3-s6
+# text = — Bis gegen das Ende der Republik tritt die Collision zwischen den verschiedenen Imperienträgern bei gleichem Amtkreis durchaus in der Form auf, dass der Dictator dem Consul, der Consul dem Prätor oder dem Proconsul gegenüber seine höhere Amtsgewalt zur Geltung bringt.
+1	—	—	PUNCT	$(	_	_	_	_	_
+2	Bis	bis	ADP	APPR	_	_	_	_	_
+3	gegen	gegen	ADP	APPR	_	_	_	_	_
+4	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+5	Ende	Ende	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+6	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	Republik	Republik	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+8	tritt	treten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+10	Collision	Collision	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+11	zwischen	zwischen	ADP	APPR	_	_	_	_	_
+12	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+13	verschiedenen	verschieden	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+14	Imperienträgern	Imperienträger	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+15	bei	bei	ADP	APPR	_	_	_	_	_
+16	gleichem	gleich	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+17	Amtkreis	Amtkreis	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+18	durchaus	durchaus	ADV	ADV	_	_	_	_	_
+19	in	in	ADP	APPR	_	_	_	_	_
+20	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+21	Form	Form	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+22	auf	auf	ADP	PTKVZ	_	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	$,	_	_	_	_	_
+24	dass	dass	SCONJ	KOUS	_	_	_	_	_
+25	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+26	Dictator	Dictator	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+27	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+28	Consul	Consul	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	$,	_	_	_	_	_
+30	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+31	Consul	Consul	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+32	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+33	Prätor	Prätor	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+34	oder	oder	CCONJ	KON	_	_	_	_	_
+35	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+36	Proconsul	Proconsul	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+37	gegenüber	gegenüber	ADP	APPR	_	_	_	_	_
+38	seine	sein	DET	PPOSAT	Case=Acc|Gender=Fem|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+39	höhere	hoch	ADJ	ADJA	Case=Acc|Degree=Cmp|Gender=Fem|Number=Sing	_	_	_	_
+40	Amtsgewalt	Amtsgewalt	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+41-42	zur	_	_	_	_	_	_	_	_
+41	zu	zu	ADP	APPR	_	_	_	_	_
+42	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+43	Geltung	Geltung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+44	bringt	bringen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+45	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = staatsrecht-gewalt
+# par = 3
+# sent_id = staatsrecht-gewalt-p3-s7
+# text = Davon, dass von mehreren dem magistratischen Schema zufolge gleichstehenden und gleichmässig competenten Inhabern des Imperium dem einen dasselbe ausdrücklich als maius imperium beigelegt wird, also die anderen diesem zu gehorchen haben, begegnen die ersten Anfänge am Ausgang der republikanischen Zeit; späterhin ist die Anwendung dieses maius imperium auf die Proconsulargewalt einer der Hebel des Principats geworden.
+1	Davon	davon	ADV	PAV	PronType=Dem	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	$,	_	_	_	_	_
+3	dass	dass	SCONJ	KOUS	_	_	_	_	_
+4	von	von	ADP	APPR	_	_	_	_	_
+5	mehreren	mehr	DET	PIAT	Case=Dat|Degree=Cmp|Gender=Fem|Number=Plur|PronType=Ind	_	_	_	_
+6	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+7	magistratischen	magistratisch	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+8	Schema	Schema	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+9	zufolge	zufolge	ADP	APPR	_	_	_	_	_
+10	gleichstehenden	gleichstehend	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+11	und	und	CCONJ	KON	_	_	_	_	_
+12	gleichmässig	gleichmäßig	ADJ	ADJD	Degree=Pos	_	_	_	_
+13	competenten	competent	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+14	Inhabern	Inhaber	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+15	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+16	Imperium	Imperium	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+17	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+18	einen	ein	DET	PIS	Case=Dat|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+19	dasselbe	darselb	DET	PDS	Case=Dat|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+20	ausdrücklich	ausdrücklich	ADJ	ADJD	Degree=Pos	_	_	_	_
+21	als	als	ADP	KOKOM	_	_	_	_	_
+22	maius	Maius	PROPN	NE	Case=Nom|Number=Sing	_	_	_	_
+23	imperium	imperium	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+24	beigelegt	beilegen	VERB	VVPP	VerbForm=Part	_	_	_	_
+25	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	$,	_	_	_	_	_
+27	also	also	ADV	ADV	_	_	_	_	_
+28	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+29	anderen	anderer	DET	PIS	Case=Nom|Number=Plur|PronType=Ind	_	_	_	_
+30	diesem	dieser	DET	PDS	Case=Dat|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+31	zu	zu	PART	PTKZU	_	_	_	_	_
+32	gehorchen	gehorchen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+33	haben	haben	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+34	,	,	PUNCT	$,	_	_	_	_	_
+35	begegnen	begegnen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+36	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+37	ersten	erst	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Plur|NumType=Ord	_	_	_	_
+38	Anfänge	Anfang	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+39-40	am	_	_	_	_	_	_	_	_
+39	an	an	ADP	APPR	_	_	_	_	_
+40	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+41	Ausgang	Ausgang	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+42	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+43	republikanischen	republikanisch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+44	Zeit	Zeit	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+45	;	;	PUNCT	$.	_	_	_	_	_
+46	späterhin	späterhin	ADV	ADV	_	_	_	_	_
+47	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+48	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+49	Anwendung	Anwendung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+50	dieses	dieser	DET	PDAT	Case=Gen|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+51	maius	Maius	PROPN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+52	imperium	imperium	PROPN	NN	_	_	_	_	_
+53	auf	auf	ADP	APPR	_	_	_	_	_
+54	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+55	Proconsulargewalt	Proconsulargewalt	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+56	einer	ein	DET	PIS	Case=Nom|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+57	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+58	Hebel	Hebel	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+59	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+60	Principats	Principats	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+61	geworden	werden	VERB	VAPP	VerbForm=Part	_	_	_	SpaceAfter=No
+62	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = staatsrecht-gewalt
+# par = 3
+# sent_id = staatsrecht-gewalt-p3-s8
+# text = Auch die quasi-magistratische Gewalt des Oberpontifex und die Gewalt der obersten Beamten der Plebs hat den Werth der maior potestas, und zwar wenigstens die letztere gegenüber allen Beamten mit Imperium mit Ausnahme des Dictator, und um so mehr gegen alle des Imperium ermangelnden Beamten.
+1	Auch	auch	ADV	ADV	_	_	_	_	_
+2	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+3	quasi	quasi	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+4	-	-	PUNCT	$(	_	_	_	_	SpaceAfter=No
+5	magistratische	magistratisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+6	Gewalt	Gewalt	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+7	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	Oberpontifex	Oberpontifex	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+9	und	und	CCONJ	KON	_	_	_	_	_
+10	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	Gewalt	Gewalt	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+12	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+13	obersten	ober	ADJ	ADJA	Case=Gen|Degree=Sup|Gender=Masc|Number=Plur	_	_	_	_
+14	Beamten	Beamter	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+15	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+16	Plebs	Plebs	PROPN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+17	hat	haben	VERB	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+18	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+19	Werth	Werth	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+20	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+21	maior	maior	PROPN	FM	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+22	potestas	potestas	PROPN	FM	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	$,	_	_	_	_	_
+24	und	und	CCONJ	KON	_	_	_	_	_
+25	zwar	zwar	ADV	ADV	_	_	_	_	_
+26	wenigstens	wenigstens	ADV	ADV	_	_	_	_	_
+27	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+28	letztere	letzt	ADJ	ADJA	Case=Nom|Degree=Cmp|Gender=Fem|Number=Sing	_	_	_	_
+29	gegenüber	gegenüber	ADP	APPR	_	_	_	_	_
+30	allen	alle	DET	PIAT	Case=Dat|Gender=Masc|Number=Plur|PronType=Tot	_	_	_	_
+31	Beamten	Beamter	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+32	mit	mit	ADP	APPR	_	_	_	_	_
+33	Imperium	Imperium	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+34	mit	mit	ADP	APPR	_	_	_	_	_
+35	Ausnahme	Ausnahme	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+36	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+37	Dictator	Dictator	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+38	,	,	PUNCT	$,	_	_	_	_	_
+39	und	und	CCONJ	KON	_	_	_	_	_
+40	um	um	ADP	APPR	_	_	_	_	_
+41	so	so	ADV	ADV	_	_	_	_	_
+42	mehr	mehr	DET	ADV	PronType=Ind	_	_	_	_
+43	gegen	gegen	ADP	APPR	_	_	_	_	_
+44	alle	alle	DET	PIS	Case=Acc|Number=Plur|PronType=Tot	_	_	_	_
+45	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+46	Imperium	Imperium	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+47	ermangelnden	ermangelnd	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+48	Beamten	Beamter	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+49	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = staatsrecht-gewalt
+# par = 4
+# sent_id = staatsrecht-gewalt-p4-s1
+# text = 2.
+1	2	2	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+2	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = staatsrecht-gewalt
+# par = 4
+# sent_id = staatsrecht-gewalt-p4-s2
+# text = Beamte gleicher Gewalt (par potestas) sind sämmtliche Collegen gegen einander, so weit sie nicht durch die eben erwähnten besonderen Vorschriften über die Abstufung des Imperium zu ungleichen Collegen geworden sind: also Consuln, Prätoren, Censoren, Aedilen, Quästoren, Volkstribune, Kriegstribune jede unter einander.
+1	Beamte	Beamter	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+2	gleicher	gleich	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+3	Gewalt	Gewalt	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+4	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+5	par	par	PROPN	FM	Foreign=Yes	_	_	_	_
+6	potestas	potestas	PROPN	FM	Foreign=Yes	_	_	_	SpaceAfter=No
+7	)	)	PUNCT	$(	_	_	_	_	_
+8	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	sämmtliche	sämmtlich	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+10	Collegen	College	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+11	gegen	gegen	ADP	APPR	_	_	_	_	_
+12	einander	einander	PRON	ADV	_	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	$,	_	_	_	_	_
+14	so	so	ADV	KOUS	_	_	_	_	_
+15	weit	weit	SCONJ	KOUS	_	_	_	_	_
+16	sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+17	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+18	durch	durch	ADP	APPR	_	_	_	_	_
+19	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+20	eben	eben	ADV	ADV	_	_	_	_	_
+21	erwähnten	erwähnt	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+22	besonderen	besonder	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+23	Vorschriften	Vorschrift	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+24	über	über	ADP	APPR	_	_	_	_	_
+25	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+26	Abstufung	Abstufung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+27	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+28	Imperium	Imperium	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+29	zu	zu	ADP	APPR	_	_	_	_	_
+30	ungleichen	ungleich	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+31	Collegen	College	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+32	geworden	werden	VERB	VAPP	VerbForm=Part	_	_	_	_
+33	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+34	:	:	PUNCT	$.	_	_	_	_	_
+35	also	also	ADV	ADV	_	_	_	_	_
+36	Consuln	Consuln	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+37	,	,	PUNCT	$,	_	_	_	_	_
+38	Prätoren	Prätor	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+39	,	,	PUNCT	$,	_	_	_	_	_
+40	Censoren	Censor	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+41	,	,	PUNCT	$,	_	_	_	_	_
+42	Aedilen	Aedil	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+43	,	,	PUNCT	$,	_	_	_	_	_
+44	Quästoren	Quästore	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+45	,	,	PUNCT	$,	_	_	_	_	_
+46	Volkstribune	Volkstribune	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+47	,	,	PUNCT	$,	_	_	_	_	_
+48	Kriegstribune	Kriegstribune	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+49	jede	jeder	DET	PIS	Case=Nom|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+50	unter	unter	ADP	APPR	_	_	_	_	_
+51	einander	einander	PRON	ADV	_	_	_	_	SpaceAfter=No
+52	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = staatsrecht-gewalt
+# par = 4
+# sent_id = staatsrecht-gewalt-p4-s3
+# text = Die nähere Entwickelung des Begriffs so wie die Beantwortung der Frage, inwiefern im Collisionsfall das eine dieser gleichen Imperien vorgeht, also der Sache nach als imperium maius erscheint, ist im folgenden Abschnitt gegeben.
+1	Die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	nähere	nah	ADJ	ADJA	Case=Nom|Degree=Cmp|Gender=Fem|Number=Sing	_	_	_	_
+3	Entwickelung	Entwickelung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+4	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	Begriffs	Begriff	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+6	so	so	ADV	ADV	_	_	_	_	_
+7	wie	wie	CCONJ	KOKOM	_	_	_	_	_
+8	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	Beantwortung	Beantwortung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+10	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	Frage	Frage	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	$,	_	_	_	_	_
+13	inwiefern	inwiefern	SCONJ	KOUS	_	_	_	_	_
+14-15	im	_	_	_	_	_	_	_	_
+14	in	in	ADP	APPR	_	_	_	_	_
+15	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+16	Collisionsfall	Collisionsfall	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+17	das	der	PRON	ART	Case=Acc|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+18	eine	ein	DET	PIS	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+19	dieser	dieser	DET	PDAT	Case=Gen|Gender=Fem|Number=Plur|PronType=Dem	_	_	_	_
+20	gleichen	gleich	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+21	Imperien	Imperie	NOUN	NN	Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+22	vorgeht	vorgehen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	$,	_	_	_	_	_
+24	also	also	ADV	ADV	_	_	_	_	_
+25	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+26	Sache	Sache	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+27	nach	nach	ADP	APPO	_	_	_	_	_
+28	als	als	ADP	KOKOM	_	_	_	_	_
+29	imperium	imperium	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+30	maius	maius	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+31	erscheint	erscheinen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	$,	_	_	_	_	_
+33	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+34-35	im	_	_	_	_	_	_	_	_
+34	in	in	ADP	APPR	_	_	_	_	_
+35	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+36	folgenden	folgend	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+37	Abschnitt	Abschnitt	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+38	gegeben	geben	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+39	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = staatsrecht-gewalt
+# par = 5
+# sent_id = staatsrecht-gewalt-p5-s1
+# text = 3.
+1	3	3	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+2	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = staatsrecht-gewalt
+# par = 5
+# sent_id = staatsrecht-gewalt-p5-s2
+# text = Endlich die übrigen Beamten werden aufgefasst als Träger weder höherer noch gleicher Gewalt: in diesem Verhältniss befinden sich die Censoren gegenüber den Magistraten mit Imperium, sodann alle Beamten ohne Imperium unter einander, so weit sie nicht Collegen sind, also der Censor gegenüber dem Aedil, der Aedil gegenüber dem Quästor und so weiter.
+1	Endlich	endlich	ADV	ADV	_	_	_	_	_
+2	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	übrigen	übrig	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+4	Beamten	Beamter	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+5	werden	werden	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+6	aufgefasst	auffassen	VERB	VVPP	VerbForm=Part	_	_	_	_
+7	als	als	ADP	KOKOM	_	_	_	_	_
+8	Träger	Träger	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+9	weder	weder	CCONJ	KON	_	_	_	_	_
+10	höherer	hoch	ADJ	ADJA	Case=Gen|Degree=Cmp|Gender=Fem|Number=Sing	_	_	_	_
+11	noch	noch	CCONJ	KON	_	_	_	_	_
+12	gleicher	gleich	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+13	Gewalt	Gewalt	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+14	:	:	PUNCT	$.	_	_	_	_	_
+15	in	in	ADP	APPR	_	_	_	_	_
+16	diesem	dieser	DET	PDAT	Case=Dat|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+17	Verhältniss	Verhältniss	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+18	befinden	befinden	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+19	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+20	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+21	Censoren	Censor	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+22	gegenüber	gegenüber	ADP	APPR	_	_	_	_	_
+23	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+24	Magistraten	Magistrat	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+25	mit	mit	ADP	APPR	_	_	_	_	_
+26	Imperium	Imperium	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	$,	_	_	_	_	_
+28	sodann	sodann	CCONJ	KON	_	_	_	_	_
+29	alle	alle	DET	PIAT	Case=Nom|Gender=Masc|Number=Plur|PronType=Tot	_	_	_	_
+30	Beamten	Beamter	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+31	ohne	ohne	ADP	APPR	_	_	_	_	_
+32	Imperium	Imperium	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+33	unter	unter	ADP	APPR	_	_	_	_	_
+34	einander	einander	PRON	ADV	_	_	_	_	SpaceAfter=No
+35	,	,	PUNCT	$,	_	_	_	_	_
+36	so	so	ADV	ADV	_	_	_	_	_
+37	weit	weit	ADJ	ADJD	Degree=Pos	_	_	_	_
+38	sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+39	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+40	Collegen	College	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+41	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+42	,	,	PUNCT	$,	_	_	_	_	_
+43	also	also	ADV	ADV	_	_	_	_	_
+44	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+45	Censor	Censor	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+46	gegenüber	gegenüber	ADP	APPR	_	_	_	_	_
+47	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+48	Aedil	Aedil	PROPN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+49	,	,	PUNCT	$,	_	_	_	_	_
+50	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+51	Aedil	Aedil	PROPN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+52	gegenüber	gegenüber	ADP	APPR	_	_	_	_	_
+53	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+54	Quästor	Quästor	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+55	und	und	CCONJ	KON	_	_	_	_	_
+56	so	so	ADV	ADV	_	_	_	_	_
+57	weiter	weiter	ADV	ADV	_	_	_	_	SpaceAfter=No
+58	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = staatsrecht-gewalt
+# par = 6
+# sent_id = staatsrecht-gewalt-p6-s1
+# text = Die Consequenzen dieser wichtigen Sätze können hier desswegen nicht gezogen werden, weil das ganze römische Staatsrecht auf dieser Organisation der Magistratur sich aufbaut.
+1	Die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	Consequenzen	Consequenz	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+3	dieser	dieser	DET	PDAT	Case=Gen|Gender=Masc|Number=Plur|PronType=Dem	_	_	_	_
+4	wichtigen	wichtig	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+5	Sätze	Satz	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+6	können	können	AUX	VMFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	hier	hier	ADV	ADV	_	_	_	_	_
+8	desswegen	desswegen	ADV	PAV	_	_	_	_	_
+9	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+10	gezogen	ziehen	VERB	VVPP	VerbForm=Part	_	_	_	_
+11	werden	werden	AUX	VAINF	VerbForm=Inf|Voice=Pass	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	$,	_	_	_	_	_
+13	weil	weil	SCONJ	KOUS	_	_	_	_	_
+14	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+15	ganze	ganz	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+16	römische	römisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+17	Staatsrecht	Staatsrecht	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+18	auf	auf	ADP	APPR	_	_	_	_	_
+19	dieser	dieser	DET	PDAT	Case=Dat|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+20	Organisation	Organisation	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+21	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+22	Magistratur	Magistratur	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+23	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+24	aufbaut	aufbauen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = staatsrecht-gewalt
+# par = 6
+# sent_id = staatsrecht-gewalt-p6-s2
+# text = In jedem Abschnitt, vor allen Dingen wo das Recht der Magistrate die Handlung eines andern Magistrats zu hemmen zur Erörterung kommt, werden wir auf den Begriff von der par maiorve potestas zurückkommen müssen.
+1	In	in	ADP	APPR	_	_	_	_	_
+2	jedem	jeder	DET	PIAT	Case=Dat|Gender=Masc|Number=Sing|PronType=Tot	_	_	_	_
+3	Abschnitt	Abschnitt	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	$,	_	_	_	_	_
+5	vor	vor	ADP	APPR	_	_	_	_	_
+6	allen	alle	DET	PIAT	Case=Dat|Gender=Fem|Number=Plur|PronType=Tot	_	_	_	_
+7	Dingen	Ding	NOUN	NN	Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+8	wo	wo	ADV	PWAV	PronType=Int	_	_	_	_
+9	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+10	Recht	Recht	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+11	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	Magistrate	Magistrate	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+13	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	Handlung	Handlung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+15	eines	ein	DET	ART	Case=Gen|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+16	andern	anderr	DET	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+17	Magistrats	Magistrat	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+18	zu	zu	PART	PTKZU	_	_	_	_	_
+19	hemmen	hemmen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+20-21	zur	_	_	_	_	_	_	_	_
+20	zu	zu	ADP	APPR	_	_	_	_	_
+21	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+22	Erörterung	Erörterung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+23	kommt	kommen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	$,	_	_	_	_	_
+25	werden	werden	AUX	VAFIN	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+26	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+27	auf	auf	ADP	APPR	_	_	_	_	_
+28	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+29	Begriff	Begriff	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+30	von	von	ADP	APPR	_	_	_	_	_
+31	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+32	par	par	PROPN	FM	Foreign=Yes	_	_	_	_
+33	maiorve	maiorve	PROPN	FM	Foreign=Yes	_	_	_	_
+34	potestas	potestas	PROPN	FM	Foreign=Yes	_	_	_	_
+35	zurückkommen	zurückkommen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+36	müssen	müssen	AUX	VMINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+37	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
