@@ -3,14 +3,21 @@
 // falls back gracefully to in-memory SQLite when OPFS is unavailable (e.g. private browsing).
 import sqlite3InitModule, { type Database, type SAHPoolUtil, type Sqlite3Static } from "@sqlite.org/sqlite-wasm";
 import { decompress as zstdDecompress } from "fzstd";
-import { fold as foldAng } from "../../packs/ang/spelling";
-import { fold as foldAra } from "../../packs/ara/spelling";
-import { fold as foldGrc } from "../../packs/grc/spelling";
-import { fold as foldHbo } from "../../packs/hbo/spelling";
-import { fold as foldIta } from "../../packs/ita/spelling";
-import { fold as foldLat } from "../../packs/lat/spelling";
-import { fold as foldLzh } from "../../packs/lzh/spelling";
-import { fold as foldNon } from "../../packs/non/spelling";
+import { fold as foldAng, searchKey as searchKeyAng } from "../../packs/ang/spelling";
+import { fold as foldAra, searchKey as searchKeyAra } from "../../packs/ara/spelling";
+import { fold as foldChu, searchKey as searchKeyChu } from "../../packs/chu/spelling";
+import { fold as foldDeu, searchKey as searchKeyDeu } from "../../packs/deu/spelling";
+import { fold as foldFas, searchKey as searchKeyFas } from "../../packs/fas/spelling";
+import { fold as foldGmh, searchKey as searchKeyGmh } from "../../packs/gmh/spelling";
+import { fold as foldGot, searchKey as searchKeyGot } from "../../packs/got/spelling";
+import { fold as foldGrc, searchKey as searchKeyGrc } from "../../packs/grc/spelling";
+import { fold as foldHbo, searchKey as searchKeyHbo } from "../../packs/hbo/spelling";
+import { fold as foldIta, searchKey as searchKeyIta } from "../../packs/ita/spelling";
+import { fold as foldLat, searchKey as searchKeyLat } from "../../packs/lat/spelling";
+import { fold as foldLzh, searchKey as searchKeyLzh } from "../../packs/lzh/spelling";
+import { fold as foldNon, searchKey as searchKeyNon } from "../../packs/non/spelling";
+import { fold as foldRus, searchKey as searchKeyRus } from "../../packs/rus/spelling";
+import { fold as foldSan, searchContext as searchContextSan, searchKey as searchKeySan } from "../../packs/san/spelling";
 import type { DictHit } from "../../src/lib/dict";
 import { buildWorkOutline } from "../../src/lib/outline";
 import {
@@ -21,12 +28,26 @@ import {
   decodeTokenStream,
   ensureUserDbSchema,
   extractTokenExcerpt,
+  findBlockKey,
   SIDE_SEP,
   UNIT_SEP,
+  type CatalogCollection,
   type CompressedPackInfo,
   type PackedSiteMeta,
   type PackedWorkMeta,
 } from "../../src/lib/pack-codec";
+import {
+  decodeCompactParadigmList,
+  hydrateCorpusPack,
+  hydrateLangPack,
+  ingestCorpusCollection,
+  isWirePack,
+  mergeParadigmLists,
+  removeCorpusCollection,
+  type CompactParadigm,
+  type HydrationSpelling,
+  type PackSqlQueryTarget,
+} from "../../src/lib/pack-wire";
 import type { Paradigm } from "../../src/lib/paradigm";
 import { MOVED } from "../../src/sites/registry";
 import { searchSql } from "./search-sql";
@@ -91,39 +112,84 @@ let storageMode: "opfs" | "memory" = "memory";
 let storageReason: "locked" | "unsupported" | undefined;
 let userDb!: Database;
 
-/** Open read-only pack handles keyed by filename (e.g. "corpus-machiavelli.db", "lang-ita.db"). */
+/** Open pack handles keyed by filename (e.g. "corpus-machiavelli.db", "lang-ita.db"). */
 const openPacks = new Map<string, Database>();
 /** In-memory pack bytes (used only when OPFS is unavailable). */
 const memoryPackBytes = new Map<string, Uint8Array>();
 /** Cached OPFS file names (`/${file}`), invalidated whenever a file is imported or unlinked. */
 let cachedOpfsFiles: Set<string> | null = null;
-/** Cached check for whether a corpus DB includes `lemmas.search_key` (v1 packs built before it omit it). */
-const corpusHasSearchKey = new Map<string, boolean>();
+/** Cached `meta` key-value map per open pack handle. */
+const packMetaCache = new Map<string, Record<string, string>>();
+/** Cached compact-paradigm cell key table per open pack (`null` for legacy v1 non-compact packs). */
+const paraCellKeysCache = new Map<string, string[] | null>();
+/** Cached sorted `first_fold[]` block boundaries per `${file}:${table}` so warm LRU hits execute 0 SQL. */
+const blockBoundariesCache = new Map<string, string[]>();
 
-const FOLD_BY_LANG: Readonly<Record<string, (text: string) => string>> = {
-  ang: foldAng,
-  ar: foldAra,
-  grc: foldGrc,
-  hbo: foldHbo,
-  it: foldIta,
-  la: foldLat,
-  "lzh-Hant": foldLzh,
-  non: foldNon,
-  "sa-Latn": (text) => text.normalize("NFC").toLowerCase(),
+interface CorpusHandleCache {
+  meta: Record<string, string>;
+  site: PackedSiteMeta;
+  worksList: { id: number; slug: string; meta: PackedWorkMeta }[];
+  worksById: Map<number, { slug: string; meta: PackedWorkMeta }>;
+  worksBySlug: Map<string, { id: number; meta: PackedWorkMeta }>;
+  hasSearchKey: boolean;
+  lexiconTotals: { total: number; totalOccurrences: number } | null;
+}
+/** Cached parsed site/works/schema metadata per open corpus DB handle. */
+const corpusHandleCache = new Map<string, CorpusHandleCache>();
+
+const SPELLING_BY_LANG: Readonly<Record<string, HydrationSpelling>> = {
+  ang: { fold: foldAng, searchKey: searchKeyAng },
+  ar: { fold: foldAra, searchKey: searchKeyAra },
+  ara: { fold: foldAra, searchKey: searchKeyAra },
+  cu: { fold: foldChu, searchKey: searchKeyChu },
+  chu: { fold: foldChu, searchKey: searchKeyChu },
+  de: { fold: foldDeu, searchKey: searchKeyDeu },
+  deu: { fold: foldDeu, searchKey: searchKeyDeu },
+  fa: { fold: foldFas, searchKey: searchKeyFas },
+  fas: { fold: foldFas, searchKey: searchKeyFas },
+  gmh: { fold: foldGmh, searchKey: searchKeyGmh },
+  got: { fold: foldGot, searchKey: searchKeyGot },
+  grc: { fold: foldGrc, searchKey: searchKeyGrc },
+  hbo: { fold: foldHbo, searchKey: searchKeyHbo },
+  it: { fold: foldIta, searchKey: searchKeyIta },
+  ita: { fold: foldIta, searchKey: searchKeyIta },
+  la: { fold: foldLat, searchKey: searchKeyLat },
+  lat: { fold: foldLat, searchKey: searchKeyLat },
+  "lzh-Hant": { fold: foldLzh, searchKey: searchKeyLzh },
+  lzh: { fold: foldLzh, searchKey: searchKeyLzh },
+  non: { fold: foldNon, searchKey: searchKeyNon },
+  ru: { fold: foldRus, searchKey: searchKeyRus },
+  rus: { fold: foldRus, searchKey: searchKeyRus },
+  "sa-Latn": { fold: foldSan, searchKey: searchKeySan, searchContext: searchContextSan },
+  san: { fold: foldSan, searchKey: searchKeySan, searchContext: searchContextSan },
 };
 
-function foldForLang(langCode: string, text: string): string {
-  const fn = FOLD_BY_LANG[langCode];
-  return fn ? fn(text) : text.normalize("NFC").toLowerCase();
+const DEFAULT_SPELLING: HydrationSpelling = {
+  fold: (text) => text.normalize("NFC").toLowerCase(),
+  searchKey: (text) => text.normalize("NFD").replace(/\p{M}/gu, "").normalize("NFC").toLowerCase(),
+};
+
+function spellingForLang(langCode: string): HydrationSpelling {
+  return SPELLING_BY_LANG[langCode] ?? DEFAULT_SPELLING;
 }
 
-// Small LRU cache for inflated 16 KB dictionary / paradigm blocks (~1 MB max).
+function foldForLang(langCode: string, text: string): string {
+  return spellingForLang(langCode).fold(text);
+}
+
+// Small LRU cache for inflated dictionary / paradigm blocks.
 const BLOCK_CACHE_LIMIT = 64;
 const blockCache = new Map<string, Record<string, unknown>>();
 const textDecoder = new TextDecoder();
 
 function emitProgress(progress: InstallProgress): void {
   self.postMessage({ event: "progress", progress } satisfies RpcResponse);
+}
+
+async function deflateRaw(raw: Uint8Array): Promise<Uint8Array> {
+  const copy = new Uint8Array(raw);
+  const stream = new Blob([copy]).stream().pipeThrough(new CompressionStream("deflate-raw"));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
 }
 
 async function inflateRaw(compressed: Uint8Array): Promise<Uint8Array> {
@@ -134,8 +200,10 @@ async function inflateRaw(compressed: Uint8Array): Promise<Uint8Array> {
 
 async function sha256Hex(data: Uint8Array): Promise<string | null> {
   if (!globalThis.crypto?.subtle) return null;
-  const copy = new Uint8Array(data);
-  const digest = await crypto.subtle.digest("SHA-256", copy);
+  const buf = data.buffer instanceof ArrayBuffer && data.byteOffset === 0 && data.byteLength === data.buffer.byteLength
+    ? data.buffer
+    : new Uint8Array(data).buffer;
+  const digest = await crypto.subtle.digest("SHA-256", buf);
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
@@ -183,16 +251,18 @@ function getOpfsFiles(): Set<string> {
 
 function hasPackFile(file: string): boolean {
   if (poolUtil) return getOpfsFiles().has(`/${file}`);
-  return memoryPackBytes.has(file);
+  return openPacks.has(file) || memoryPackBytes.has(file);
 }
 
-function hasSearchKeyColumn(file: string, db: Database): boolean {
-  const cached = corpusHasSearchKey.get(file);
-  if (cached !== undefined) return cached;
-  const cols = queryRows<{ name: string }>(db, "PRAGMA table_info(lemmas)").map((r) => r.name);
-  const has = cols.includes("search_key");
-  corpusHasSearchKey.set(file, has);
-  return has;
+function invalidatePackCache(file: string): void {
+  packMetaCache.delete(file);
+  corpusHandleCache.delete(file);
+  paraCellKeysCache.delete(file);
+  blockBoundariesCache.delete(`${file}:dict_blocks`);
+  blockBoundariesCache.delete(`${file}:para_blocks`);
+  for (const key of blockCache.keys()) {
+    if (key.startsWith(`${file}:`)) blockCache.delete(key);
+  }
 }
 
 function getPackDb(file: string): Database {
@@ -212,13 +282,117 @@ function closePackDb(file: string): void {
     db.close();
     openPacks.delete(file);
   }
-  corpusHasSearchKey.delete(file);
-  for (const key of blockCache.keys()) {
-    if (key.startsWith(`${file}:`)) blockCache.delete(key);
-  }
+  invalidatePackCache(file);
 }
 
-async function storePackBytes(file: string, bytes: Uint8Array): Promise<void> {
+function wasmSqlTarget(db: Database): PackSqlQueryTarget {
+  return {
+    exec: (sql) => {
+      db.exec(sql);
+    },
+    prepare: (sql) => {
+      const stmt = db.prepare(sql);
+      return {
+        run: (...params) => {
+          stmt.bind(params as never).stepReset();
+        },
+        finalize: () => {
+          stmt.finalize();
+        },
+      };
+    },
+    queryAll: <T extends Record<string, unknown>>(sql: string, bind?: unknown[]): T[] => queryRows<T>(db, sql, bind),
+  };
+}
+
+function getPackMeta(file: string, db = getPackDb(file)): Record<string, string> {
+  let cached = packMetaCache.get(file);
+  if (!cached) {
+    cached = readMetaMap(db);
+    packMetaCache.set(file, cached);
+  }
+  return cached;
+}
+
+function getCorpusCache(file: string): CorpusHandleCache {
+  let cached = corpusHandleCache.get(file);
+  if (cached) return cached;
+  const db = getPackDb(file);
+  const meta = getPackMeta(file, db);
+  const site = JSON.parse(meta.site_json!) as PackedSiteMeta;
+  const worksList = queryRows<{ id: number; slug: string; meta_json: string }>(
+    db,
+    "SELECT id, slug, meta_json FROM works ORDER BY id",
+  ).map((w) => ({ id: w.id, slug: w.slug, meta: JSON.parse(w.meta_json) as PackedWorkMeta }));
+  const worksById = new Map<number, { slug: string; meta: PackedWorkMeta }>();
+  const worksBySlug = new Map<string, { id: number; meta: PackedWorkMeta }>();
+  for (const w of worksList) {
+    worksById.set(w.id, { slug: w.slug, meta: w.meta });
+    worksBySlug.set(w.slug, { id: w.id, meta: w.meta });
+  }
+  const hasSearchKey = queryRows<{ name: string }>(db, "PRAGMA table_info(lemmas)").some((r) => r.name === "search_key");
+  cached = { meta, site, worksList, worksById, worksBySlug, hasSearchKey, lexiconTotals: null };
+  corpusHandleCache.set(file, cached);
+  return cached;
+}
+
+function getCorpusLexiconTotals(file: string): { total: number; totalOccurrences: number } {
+  const ctx = getCorpusCache(file);
+  if (!ctx.lexiconTotals) {
+    const row = queryOne<{ total: number; occ: number }>(
+      getPackDb(file),
+      "SELECT COUNT(*) AS total, COALESCE(SUM(count), 0) AS occ FROM lemmas WHERE count > 0",
+    );
+    ctx.lexiconTotals = { total: Number(row?.total ?? 0), totalOccurrences: Number(row?.occ ?? 0) };
+  }
+  return ctx.lexiconTotals;
+}
+
+function dbByteSize(db: Database): number {
+  const pages = Number(queryOne<{ page_count: number }>(db, "PRAGMA page_count")?.page_count ?? 0);
+  const pageSize = Number(queryOne<{ page_size: number }>(db, "PRAGMA page_size")?.page_size ?? 4096);
+  return pages * pageSize;
+}
+
+async function ensureWritableCorpusDb(file: string): Promise<Database> {
+  const existing = openPacks.get(file);
+  if (existing) {
+    // In memory mode, openMemoryDbFromBytes(readonly) cannot be mutated: reopen resizeable if needed.
+    if (!poolUtil && memoryPackBytes.has(file)) {
+      const bytes = memoryPackBytes.get(file)!;
+      existing.close();
+      openPacks.delete(file);
+      const rw = openMemoryDbFromBytes(bytes, true);
+      memoryPackBytes.delete(file);
+      openPacks.set(file, rw);
+      return rw;
+    }
+    return existing;
+  }
+  if (poolUtil) {
+    if (!getOpfsFiles().has(`/${file}`)) {
+      const needed = Number(poolUtil.getFileCount()) + 6;
+      if (Number(poolUtil.getCapacity()) < needed) {
+        await poolUtil.reserveMinimumCapacity(needed);
+      }
+    }
+    const db = new poolUtil.OpfsSAHPoolDb(`/${file}`);
+    cachedOpfsFiles = null;
+    openPacks.set(file, db);
+    return db;
+  }
+  if (memoryPackBytes.has(file)) {
+    const rw = openMemoryDbFromBytes(memoryPackBytes.get(file)!, true);
+    memoryPackBytes.delete(file);
+    openPacks.set(file, rw);
+    return rw;
+  }
+  const db = new sqlite3.oo1.DB(":memory:", "ct");
+  openPacks.set(file, db);
+  return db;
+}
+
+async function storePackBytes(file: string, bytes: Uint8Array): Promise<number> {
   closePackDb(file);
   if (poolUtil) {
     const needed = Number(poolUtil.getFileCount()) + 6;
@@ -229,6 +403,53 @@ async function storePackBytes(file: string, bytes: Uint8Array): Promise<void> {
     cachedOpfsFiles = null;
   } else {
     memoryPackBytes.set(file, bytes);
+  }
+  return bytes.byteLength;
+}
+
+/** Hydrates a `CRPK` Wire v2 pack directly into a local OPFS (or in-memory) SQLite DB and returns its byte size. */
+async function hydrateWirePackToStorage(
+  file: string,
+  kind: "corpus" | "lang",
+  wireBytes: Uint8Array,
+  langCode?: string,
+): Promise<number> {
+  closePackDb(file);
+  let db: Database;
+  if (poolUtil) {
+    const needed = Number(poolUtil.getFileCount()) + 6;
+    if (Number(poolUtil.getCapacity()) < needed) {
+      await poolUtil.reserveMinimumCapacity(needed);
+    }
+    if (getOpfsFiles().has(`/${file}`)) {
+      poolUtil.unlink(`/${file}`);
+      cachedOpfsFiles = null;
+    }
+    db = new poolUtil.OpfsSAHPoolDb(`/${file}`);
+    cachedOpfsFiles = null;
+  } else {
+    memoryPackBytes.delete(file);
+    db = new sqlite3.oo1.DB(":memory:", "ct");
+  }
+
+  try {
+    if (kind === "corpus") {
+      await hydrateCorpusPack(wasmSqlTarget(db), wireBytes, spellingForLang(langCode ?? ""), deflateRaw, {
+        includeFts: true,
+      });
+    } else {
+      await hydrateLangPack(wasmSqlTarget(db), wireBytes, deflateRaw);
+    }
+    const bytes = dbByteSize(db);
+    openPacks.set(file, db);
+    return bytes;
+  } catch (err) {
+    db.close();
+    if (poolUtil && getOpfsFiles().has(`/${file}`)) {
+      poolUtil.unlink(`/${file}`);
+      cachedOpfsFiles = null;
+    }
+    throw err;
   }
 }
 
@@ -257,6 +478,15 @@ function listInstalledPacks(): InstalledPackRecord[] {
   const valid: InstalledPackRecord[] = [];
   for (const row of rows) {
     if (hasPackFile(row.file)) {
+      let collections: Record<string, string> | undefined;
+      if (row.kind === "corpus") {
+        try {
+          const rawCols = getPackMeta(row.file).installed_collections;
+          if (rawCols) collections = JSON.parse(rawCols) as Record<string, string>;
+        } catch {
+          // Ignore malformed/legacy metadata.
+        }
+      }
       valid.push({
         file: row.file,
         kind: row.kind,
@@ -264,6 +494,7 @@ function listInstalledPacks(): InstalledPackRecord[] {
         sha256: row.sha256,
         bytes: row.bytes,
         installedAt: row.installed_at,
+        ...(collections ? { collections } : {}),
       });
     } else {
       execSql(userDb, "DELETE FROM installed_packs WHERE file = ?", [row.file]);
@@ -293,14 +524,24 @@ function pruneLookupLog(db: Database): void {
   );
 }
 
+function isCardWorkInstalled(corpusId: string, workSlug: string): boolean {
+  const corpusFile = `corpus-${corpusId}.db`;
+  if (!hasPackFile(corpusFile)) return false;
+  try {
+    return getCorpusCache(corpusFile).worksBySlug.has(workSlug);
+  } catch {
+    return false;
+  }
+}
+
 function getDueReviewCount(): number {
   const now = Date.now();
-  const rows = queryRows<{ corpus_id: string }>(
+  const rows = queryRows<{ corpus_id: string; work_slug: string }>(
     userDb,
-    "SELECT corpus_id FROM cards WHERE due_at IS NULL OR due_at <= ?",
+    "SELECT corpus_id, work_slug FROM cards WHERE due_at IS NULL OR due_at <= ?",
     [now],
   );
-  return rows.filter((r) => hasPackFile(`corpus-${r.corpus_id}.db`)).length;
+  return rows.filter((r) => isCardWorkInstalled(r.corpus_id, r.work_slug)).length;
 }
 
 function getRecentProgress(limit = 5): ProgressRecord[] {
@@ -328,19 +569,42 @@ function readMetaMap(db: Database): Record<string, string> {
   return out;
 }
 
+function getParaCellKeys(file: string, db: Database): string[] | null {
+  const cached = paraCellKeysCache.get(file);
+  if (cached !== undefined) return cached;
+  const raw = getPackMeta(file, db).para_cell_keys;
+  const keys = raw ? (JSON.parse(raw) as string[]) : null;
+  paraCellKeysCache.set(file, keys);
+  return keys;
+}
+
+function getBlockBoundaries(file: string, db: Database, table: "dict_blocks" | "para_blocks"): string[] {
+  const bKey = `${file}:${table}`;
+  let cached = blockBoundariesCache.get(bKey);
+  if (cached !== undefined) return cached;
+  const exists = queryOne<{ name: string }>(db, "SELECT name FROM sqlite_master WHERE type = 'table' AND name = ?", [table]);
+  if (!exists) {
+    cached = [];
+  } else {
+    cached = queryRows<{ first_fold: string }>(db, `SELECT first_fold FROM ${table} ORDER BY first_fold`).map((r) => r.first_fold);
+  }
+  blockBoundariesCache.set(bKey, cached);
+  return cached;
+}
+
 async function lookupBlockRecord<T>(file: string, table: "dict_blocks" | "para_blocks", foldKey: string): Promise<T | null> {
   if (!hasPackFile(file)) return null;
   const db = getPackDb(file);
-  const hit = queryOne<{ first_fold: string; body: Uint8Array }>(
-    db,
-    `SELECT first_fold, body FROM ${table} WHERE first_fold <= ? ORDER BY first_fold DESC LIMIT 1`,
-    [foldKey],
-  );
-  if (!hit) return null;
+  const boundaries = getBlockBoundaries(file, db, table);
+  if (!boundaries.length) return null;
+  const firstFold = findBlockKey(boundaries, foldKey);
+  if (firstFold === null) return null;
 
-  const cacheKey = `${file}:${table}:${hit.first_fold}`;
+  const cacheKey = `${file}:${table}:${firstFold}`;
   let block = blockCache.get(cacheKey);
   if (!block) {
+    const hit = queryOne<{ body: Uint8Array }>(db, `SELECT body FROM ${table} WHERE first_fold = ?`, [firstFold]);
+    if (!hit) return null;
     const raw = await inflateRaw(asBytes(hit.body));
     block = JSON.parse(textDecoder.decode(raw)) as Record<string, unknown>;
     if (blockCache.size >= BLOCK_CACHE_LIMIT) {
@@ -349,11 +613,25 @@ async function lookupBlockRecord<T>(file: string, table: "dict_blocks" | "para_b
     }
     blockCache.set(cacheKey, block);
   } else {
-    // Refresh LRU recency.
+    // Refresh LRU recency — zero SQL queries or WASM blob copies on warm hits.
     blockCache.delete(cacheKey);
     blockCache.set(cacheKey, block);
   }
-  return (block[foldKey] as T | undefined) ?? null;
+  const value = block[foldKey];
+  if (value === undefined) return null;
+  if (table === "para_blocks") {
+    const cellKeys = getParaCellKeys(file, db);
+    if (cellKeys) return decodeCompactParadigmList(value as CompactParadigm[], cellKeys) as unknown as T;
+  }
+  return value as T;
+}
+
+async function lookupMergedParadigms(corpusFile: string, langFile: string, foldKey: string): Promise<Paradigm[]> {
+  const [langParas, corpusParas] = await Promise.all([
+    lookupBlockRecord<Paradigm[]>(langFile, "para_blocks", foldKey),
+    lookupBlockRecord<Paradigm[]>(corpusFile, "para_blocks", foldKey),
+  ]);
+  return mergeParadigmLists(langParas ?? [], corpusParas ?? []);
 }
 
 function mergeTwoHits(langHit: DictHit | null, corpusHit: DictHit | null): DictHit | null {
@@ -371,14 +649,14 @@ function mergeTwoHits(langHit: DictHit | null, corpusHit: DictHit | null): DictH
 function resolveLangFile(packId: string, langCode: string): string {
   if (packId) {
     const candidate = `lang-${packId}.db`;
-    if (hasPackFile(candidate) && readMetaMap(getPackDb(candidate)).code === langCode) {
+    if (hasPackFile(candidate) && getPackMeta(candidate).code === langCode) {
       return candidate;
     }
   }
   const langs = queryRows<{ file: string }>(userDb, "SELECT file FROM installed_packs WHERE kind = 'lang'");
   for (const { file } of langs) {
     if (!hasPackFile(file)) continue;
-    if (readMetaMap(getPackDb(file)).code === langCode) return file;
+    if (getPackMeta(file).code === langCode) return file;
   }
   return `lang-${packId || langCode}.db`;
 }
@@ -421,13 +699,6 @@ function loadUserVocabMap(langCode: string): Map<string, VocabStateRecord> {
     });
   }
   return map;
-}
-
-function loadWorksMap(corpusDb: Database): Map<number, { slug: string; meta: PackedWorkMeta }> {
-  return new Map(
-    queryRows<{ id: number; slug: string; meta_json: string }>(corpusDb, "SELECT id, slug, meta_json FROM works ORDER BY id")
-      .map((w) => [w.id, { slug: w.slug, meta: JSON.parse(w.meta_json) as PackedWorkMeta }]),
-  );
 }
 
 function firstTranslationText(trText: string | null): string | null {
@@ -569,11 +840,67 @@ function fetchWithProgress(url: string, file: string, expectedTotal: number): Pr
   });
 }
 
+async function downloadPackBytes(
+  info: CompressedPackInfo,
+  packsBaseUrl: string,
+  progressLabel: string,
+): Promise<Uint8Array> {
+  const base = packsBaseUrl.replace(/\/?$/, "/");
+  const zstHash = info.zstSha256?.slice(0, 12) ?? "";
+  // Skip redundant `?v=` query parameter when the wire filename is already content-addressed.
+  const zstQuery = zstHash && !info.zstFile.includes(zstHash) ? `?v=${zstHash}` : "";
+  const rawQuery = info.sha256 ? `?v=${info.sha256.slice(0, 12)}` : "";
+  let rawBytes: Uint8Array;
+  let zstBytes: Uint8Array | null = null;
+  try {
+    zstBytes = await fetchWithProgress(`${base}${info.zstFile}${zstQuery}`, progressLabel, info.zstBytes);
+  } catch (err) {
+    // Only fall back to uncompressed .db when the host specifically lacks .zst (404/405/501);
+    // surface network errors and 5xx directly instead of masking them with a second 404.
+    if (info.file && err instanceof PackHttpError && (err.status === 404 || err.status === 405 || err.status === 501)) {
+      rawBytes = await fetchWithProgress(`${base}${info.file}${rawQuery}`, progressLabel, info.bytes);
+    } else {
+      throw err;
+    }
+  }
+  if (zstBytes) {
+    let verifiedWire = false;
+    if (info.zstSha256) {
+      emitProgress({ file: progressLabel, phase: "verify", loaded: zstBytes.byteLength, total: zstBytes.byteLength });
+      const zstDigest = await sha256Hex(zstBytes);
+      if (zstDigest && zstDigest !== info.zstSha256) {
+        throw new Error(`Integrity check failed for ${info.zstFile} (expected ${info.zstSha256.slice(0, 12)}, got ${zstDigest.slice(0, 12)})`);
+      }
+      verifiedWire = Boolean(zstDigest);
+    }
+    emitProgress({ file: progressLabel, phase: "decompress", loaded: info.zstBytes, total: info.zstBytes });
+    rawBytes = zstdDecompress(zstBytes);
+    zstBytes = null;
+    if (!verifiedWire && info.sha256) {
+      emitProgress({ file: progressLabel, phase: "verify", loaded: rawBytes.byteLength, total: rawBytes.byteLength });
+      const digest = await sha256Hex(rawBytes);
+      if (digest && digest !== info.sha256) {
+        throw new Error(`Integrity check failed for ${progressLabel} (expected ${info.sha256.slice(0, 12)}, got ${digest.slice(0, 12)})`);
+      }
+    }
+  } else if (info.sha256) {
+    emitProgress({ file: progressLabel, phase: "verify", loaded: rawBytes!.byteLength, total: rawBytes!.byteLength });
+    const digest = await sha256Hex(rawBytes!);
+    if (!digest) {
+      console.warn(`[classics-reader] crypto.subtle unavailable; skipping SHA-256 verification for ${progressLabel}`);
+    } else if (digest !== info.sha256) {
+      throw new Error(`Integrity check failed for ${progressLabel} (expected ${info.sha256.slice(0, 12)}, got ${digest.slice(0, 12)})`);
+    }
+  }
+  return rawBytes!;
+}
+
 async function downloadAndInstallOne(
   kind: "corpus" | "lang",
   packId: string,
   info: CompressedPackInfo,
   packsBaseUrl: string,
+  langCode?: string,
 ): Promise<void> {
   const existing = queryOne<{ sha256: string }>(userDb, "SELECT sha256 FROM installed_packs WHERE file = ?", [info.file]);
   if (existing?.sha256 === info.sha256 && hasPackFile(info.file)) {
@@ -581,46 +908,108 @@ async function downloadAndInstallOne(
     return;
   }
 
-  const base = packsBaseUrl.replace(/\/?$/, "/");
-  const zstQuery = info.zstSha256 ? `?v=${info.zstSha256.slice(0, 12)}` : "";
-  const rawQuery = info.sha256 ? `?v=${info.sha256.slice(0, 12)}` : "";
-  let rawBytes: Uint8Array;
-  let zstBytes: Uint8Array | null = null;
-  try {
-    zstBytes = await fetchWithProgress(`${base}${info.zstFile}${zstQuery}`, info.file, info.zstBytes);
-  } catch (err) {
-    // Only fall back to uncompressed .db when the host specifically lacks .db.zst (404/405/501);
-    // surface network errors and 5xx directly instead of masking them with a second 404.
-    if (err instanceof PackHttpError && (err.status === 404 || err.status === 405 || err.status === 501)) {
-      rawBytes = await fetchWithProgress(`${base}${info.file}${rawQuery}`, info.file, info.bytes);
-    } else {
-      throw err;
-    }
-  }
-  if (zstBytes) {
-    emitProgress({ file: info.file, phase: "decompress", loaded: info.zstBytes, total: info.zstBytes });
-    rawBytes = zstdDecompress(zstBytes);
-  }
-
-  emitProgress({ file: info.file, phase: "verify", loaded: rawBytes!.byteLength, total: rawBytes!.byteLength });
-  const digest = await sha256Hex(rawBytes!);
-  if (!digest && info.sha256) {
-    console.warn(`[classics-reader] crypto.subtle unavailable; skipping SHA-256 verification for ${info.file}`);
-  } else if (digest && info.sha256 && digest !== info.sha256) {
-    throw new Error(`Integrity check failed for ${info.file} (expected ${info.sha256.slice(0, 12)}, got ${digest.slice(0, 12)})`);
-  }
-
-  emitProgress({ file: info.file, phase: "import", loaded: rawBytes!.byteLength, total: rawBytes!.byteLength });
-  await runExclusive(async () => {
-    await storePackBytes(info.file, rawBytes!);
+  const rawBytes = await downloadPackBytes(info, packsBaseUrl, info.file);
+  emitProgress({ file: info.file, phase: "import", loaded: rawBytes.byteLength, total: rawBytes.byteLength });
+  const installedBytes = await runExclusive(async () => {
+    const dbBytes = isWirePack(rawBytes)
+      ? await hydrateWirePackToStorage(info.file, kind, rawBytes, langCode)
+      : await storePackBytes(info.file, rawBytes);
     execSql(
       userDb,
       "INSERT INTO installed_packs (file, kind, pack_id, sha256, bytes, installed_at) VALUES (?, ?, ?, ?, ?, ?) "
       + "ON CONFLICT(file) DO UPDATE SET sha256 = excluded.sha256, bytes = excluded.bytes, installed_at = excluded.installed_at",
-      [info.file, kind, packId, info.sha256, rawBytes!.byteLength, Date.now()],
+      [info.file, kind, packId, info.sha256, dbBytes, Date.now()],
     );
+    return dbBytes;
   });
-  emitProgress({ file: info.file, phase: "done", loaded: rawBytes!.byteLength, total: rawBytes!.byteLength });
+  emitProgress({ file: info.file, phase: "done", loaded: installedBytes, total: installedBytes });
+}
+
+async function downloadAndIngestCollection(
+  readerId: string,
+  collection: CatalogCollection,
+  packsBaseUrl: string,
+  langCode: string,
+): Promise<void> {
+  const corpusFile = `corpus-${readerId}.db`;
+  const progressLabel = collection.title || `${readerId}/${collection.id}`;
+  if (hasPackFile(corpusFile)) {
+    try {
+      const rawCols = getPackMeta(corpusFile).installed_collections;
+      const installedCols = rawCols ? (JSON.parse(rawCols) as Record<string, string>) : null;
+      if (installedCols && installedCols[collection.id] === collection.sha256) {
+        emitProgress({ file: progressLabel, phase: "done", loaded: collection.bytes, total: collection.bytes });
+        return;
+      }
+    } catch {
+      // Proceed with ingest if metadata cannot be read.
+    }
+  }
+
+  const rawBytes = await downloadPackBytes(collection, packsBaseUrl, progressLabel);
+  emitProgress({ file: progressLabel, phase: "import", loaded: rawBytes.byteLength, total: rawBytes.byteLength });
+  const installedBytes = await runExclusive(async () => {
+    const db = await ensureWritableCorpusDb(corpusFile);
+    invalidatePackCache(corpusFile);
+    try {
+      const { installedCollections } = await ingestCorpusCollection(
+        wasmSqlTarget(db),
+        rawBytes,
+        collection.sha256,
+        spellingForLang(langCode),
+        deflateRaw,
+        inflateRaw,
+        { includeFts: true },
+      );
+      invalidatePackCache(corpusFile);
+      const dbBytes = dbByteSize(db);
+      const aggSha = Object.entries(installedCollections).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+        .map(([k, v]) => `${k}:${v}`).join(",");
+      execSql(
+        userDb,
+        "INSERT INTO installed_packs (file, kind, pack_id, sha256, bytes, installed_at) VALUES (?, 'corpus', ?, ?, ?, ?) "
+        + "ON CONFLICT(file) DO UPDATE SET sha256 = excluded.sha256, bytes = excluded.bytes, installed_at = excluded.installed_at",
+        [corpusFile, readerId, aggSha, dbBytes, Date.now()],
+      );
+      return dbBytes;
+    } catch (err) {
+      // If initial creation failed before tables existed, remove the empty OPFS file cleanly.
+      const hasMeta = queryOne<{ name: string }>(db, "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'meta'");
+      if (!hasMeta) removePackFile(corpusFile);
+      throw err;
+    }
+  });
+  emitProgress({ file: progressLabel, phase: "done", loaded: installedBytes, total: installedBytes });
+}
+
+function cleanupMovedStandalonePacks(readerId: string): void {
+  for (const [oldId, target] of Object.entries(MOVED)) {
+    if (target.reader !== readerId) continue;
+    const oldFile = `corpus-${oldId}.db`;
+    if (hasPackFile(oldFile)) {
+      removePackFile(oldFile);
+      execSql(userDb, "DELETE FROM installed_packs WHERE file = ?", [oldFile]);
+    }
+  }
+}
+
+function cleanupUnusedLangPack(packId: string): void {
+  const langFile = `lang-${packId}.db`;
+  if (!hasPackFile(langFile)) return;
+  const langCode = getPackMeta(langFile).code;
+  const remaining = listInstalledPacks();
+  const langStillUsed = remaining.some((p) => {
+    if (p.kind !== "corpus") return false;
+    try {
+      return getPackMeta(p.file).lang_code === langCode;
+    } catch {
+      return false;
+    }
+  });
+  if (!langStillUsed) {
+    removePackFile(langFile);
+    execSql(userDb, "DELETE FROM installed_packs WHERE file = ?", [langFile]);
+  }
 }
 
 function buildOutline(
@@ -694,19 +1083,37 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     };
   },
 
-  async installReader({ reader, language, packsBaseUrl }): Promise<InstalledPackRecord[]> {
-    await downloadAndInstallOne("lang", language.id, language, packsBaseUrl);
-    await downloadAndInstallOne("corpus", reader.id, reader, packsBaseUrl);
-    // Clean up obsolete standalone packs superseded by this multi-collection reader (e.g. homer -> greek).
-    return runExclusive(() => {
-      for (const [oldId, target] of Object.entries(MOVED)) {
-        if (target.reader !== reader.id) continue;
-        const oldFile = `corpus-${oldId}.db`;
-        if (hasPackFile(oldFile)) {
-          removePackFile(oldFile);
-          execSql(userDb, "DELETE FROM installed_packs WHERE file = ?", [oldFile]);
+  async installReader({ reader, language, packsBaseUrl, onlyInstalled }): Promise<InstalledPackRecord[]> {
+    await downloadAndInstallOne("lang", language.id, language, packsBaseUrl, language.code);
+    if (reader.collections?.length) {
+      let installedCols: Record<string, string> | null = null;
+      const corpusFile = `corpus-${reader.id}.db`;
+      if (onlyInstalled && hasPackFile(corpusFile)) {
+        try {
+          const rawCols = getPackMeta(corpusFile).installed_collections;
+          installedCols = rawCols ? (JSON.parse(rawCols) as Record<string, string>) : null;
+        } catch {
+          installedCols = null;
         }
       }
+      for (const col of reader.collections) {
+        if (onlyInstalled && installedCols && !Object.hasOwn(installedCols, col.id)) continue;
+        await downloadAndIngestCollection(reader.id, col, packsBaseUrl, language.code);
+      }
+    } else {
+      await downloadAndInstallOne("corpus", reader.id, reader, packsBaseUrl, language.code);
+    }
+    return runExclusive(() => {
+      cleanupMovedStandalonePacks(reader.id);
+      return listInstalledPacks();
+    });
+  },
+
+  async installCollection({ readerId, collection, language, packsBaseUrl }): Promise<InstalledPackRecord[]> {
+    await downloadAndInstallOne("lang", language.id, language, packsBaseUrl, language.code);
+    await downloadAndIngestCollection(readerId, collection, packsBaseUrl, language.code);
+    return runExclusive(() => {
+      cleanupMovedStandalonePacks(readerId);
       return listInstalledPacks();
     });
   },
@@ -715,37 +1122,49 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     const corpusFile = `corpus-${readerId}.db`;
     removePackFile(corpusFile);
     execSql(userDb, "DELETE FROM installed_packs WHERE file = ?", [corpusFile]);
+    cleanupUnusedLangPack(packId);
+    return listInstalledPacks();
+  },
 
-    // Clean up language pack too if no other installed corpus still needs it.
-    const langFile = `lang-${packId}.db`;
-    if (hasPackFile(langFile)) {
-      const langCode = readMetaMap(getPackDb(langFile)).code;
-      const remaining = listInstalledPacks();
-      const langStillUsed = remaining.some((p) => {
-        if (p.kind !== "corpus") return false;
-        try {
-          return readMetaMap(getPackDb(p.file)).lang_code === langCode;
-        } catch {
-          return false;
-        }
-      });
-      if (!langStillUsed) {
-        removePackFile(langFile);
-        execSql(userDb, "DELETE FROM installed_packs WHERE file = ?", [langFile]);
-      }
+  async removeCollection({ readerId, collectionId, packId }): Promise<InstalledPackRecord[]> {
+    const corpusFile = `corpus-${readerId}.db`;
+    if (!hasPackFile(corpusFile)) return listInstalledPacks();
+    const db = await ensureWritableCorpusDb(corpusFile);
+    const langCode = getPackMeta(corpusFile, db).lang_code ?? "";
+    const { remainingWorks, installedCollections } = await removeCorpusCollection(
+      wasmSqlTarget(db),
+      collectionId,
+      spellingForLang(langCode),
+      deflateRaw,
+      inflateRaw,
+    );
+    invalidatePackCache(corpusFile);
+    if (remainingWorks === 0) {
+      removePackFile(corpusFile);
+      execSql(userDb, "DELETE FROM installed_packs WHERE file = ?", [corpusFile]);
+      cleanupUnusedLangPack(packId);
+    } else {
+      const dbBytes = dbByteSize(db);
+      const aggSha = Object.entries(installedCollections).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+        .map(([k, v]) => `${k}:${v}`).join(",");
+      execSql(
+        userDb,
+        "UPDATE installed_packs SET sha256 = ?, bytes = ?, installed_at = ? WHERE file = ?",
+        [aggSha, dbBytes, Date.now(), corpusFile],
+      );
     }
     return listInstalledPacks();
   },
 
   getReaderHome({ readerId, packId }): ReaderHomeData {
-    const corpusDb = getPackDb(`corpus-${readerId}.db`);
-    const meta = readMetaMap(corpusDb);
-    const site = JSON.parse(meta.site_json!) as PackedSiteMeta;
+    const corpusFile = `corpus-${readerId}.db`;
+    const corpusDb = getPackDb(corpusFile);
+    const ctx = getCorpusCache(corpusFile);
+    const { meta, site, worksList } = ctx;
     const langCode = meta.lang_code!;
-    const workRows = queryRows<{ id: number; slug: string; meta_json: string; row_count: number }>(
-      corpusDb,
-      "SELECT w.id, w.slug, w.meta_json, COUNT(r.id) AS row_count "
-      + "FROM works w LEFT JOIN rows r ON r.work_id = w.id GROUP BY w.id ORDER BY w.id",
+    const rowCounts = new Map(
+      queryRows<{ work_id: number; n: number }>(corpusDb, "SELECT work_id, COUNT(*) AS n FROM rows GROUP BY work_id")
+        .map((r) => [r.work_id, Number(r.n)]),
     );
     const progressRows = queryRows<{
       work_slug: string;
@@ -755,13 +1174,13 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     }>(userDb, "SELECT work_slug, last_cite, furthest_ord, updated_at FROM progress WHERE corpus_id = ?", [readerId]);
     const progressBySlug = new Map(progressRows.map((p) => [p.work_slug, p]));
 
-    const works: WorkSummary[] = workRows.map((w) => {
+    const works: WorkSummary[] = worksList.map((w) => {
       const p = progressBySlug.get(w.slug);
       return {
         id: w.id,
         slug: w.slug,
-        meta: JSON.parse(w.meta_json) as PackedWorkMeta,
-        rowCount: w.row_count,
+        meta: w.meta,
+        rowCount: rowCounts.get(w.id) ?? 0,
         progress: p
           ? { corpusId: readerId, workSlug: w.slug, lastCite: p.last_cite, furthestOrd: p.furthest_ord, updatedAt: p.updated_at }
           : null,
@@ -769,13 +1188,20 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     });
 
     const userVocab = loadUserVocabMap(langCode);
-    const corpusLemmas = queryRows<{ lemma: string; homograph: string }>(corpusDb, "SELECT lemma, homograph FROM lemmas WHERE count > 0");
-    const vocab: VocabSummary = { totalLemmas: corpusLemmas.length, known: 0, familiar: 0, learning: 0 };
-    for (const l of corpusLemmas) {
-      const st = userVocab.get(`${l.lemma}\0${l.homograph}`)?.status ?? VOCAB_NEW;
-      if (st === VOCAB_KNOWN) vocab.known++;
-      else if (st === VOCAB_FAMILIAR) vocab.familiar++;
-      else if (st === VOCAB_LEARNING) vocab.learning++;
+    const vocab: VocabSummary = {
+      totalLemmas: getCorpusLexiconTotals(corpusFile).total,
+      known: 0,
+      familiar: 0,
+      learning: 0,
+    };
+    if (userVocab.size > 0) {
+      const corpusLemmas = queryRows<{ lemma: string; homograph: string }>(corpusDb, "SELECT lemma, homograph FROM lemmas WHERE count > 0");
+      for (const l of corpusLemmas) {
+        const st = userVocab.get(`${l.lemma}\0${l.homograph}`)?.status ?? VOCAB_NEW;
+        if (st === VOCAB_KNOWN) vocab.known++;
+        else if (st === VOCAB_FAMILIAR) vocab.familiar++;
+        else if (st === VOCAB_LEARNING) vocab.learning++;
+      }
     }
 
     const bookmarks = queryRows<{ work_slug: string; cite: string; label: string | null; created_at: number }>(
@@ -805,37 +1231,46 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
   },
 
   getWorkMeta({ readerId, packId, slug }): WorkMetaData {
-    const corpusDb = getPackDb(`corpus-${readerId}.db`);
-    const meta = readMetaMap(corpusDb);
-    const site = JSON.parse(meta.site_json!) as PackedSiteMeta;
+    const corpusFile = `corpus-${readerId}.db`;
+    const corpusDb = getPackDb(corpusFile);
+    const { meta, site, worksList, worksBySlug } = getCorpusCache(corpusFile);
     const langCode = meta.lang_code!;
 
-    const allWorks = queryRows<{ id: number; slug: string; meta_json: string }>(corpusDb, "SELECT id, slug, meta_json FROM works ORDER BY id");
-    const target = allWorks.find((w) => w.slug === slug);
+    const target = worksBySlug.get(slug);
     if (!target) throw new Error(`Work "${slug}" not found in reader "${readerId}"`);
-    const work = JSON.parse(target.meta_json) as PackedWorkMeta;
+    const work = target.meta;
 
-    const rowMeta = queryRows<{ ord: number; cite: string; src_text: string; tr_text: string | null; layout_json: string | null }>(
-      corpusDb,
-      "SELECT ord, cite, src_text, tr_text, layout_json FROM rows WHERE work_id = ? ORDER BY ord",
-      [target.id],
-    );
+    let rowCount: number;
+    let activeSideIds: string[];
+    let outline: OutlineEntry[];
+    if (work.outline && work.activeSideIds) {
+      rowCount = Number(queryOne<{ n: number }>(corpusDb, "SELECT COUNT(*) AS n FROM rows WHERE work_id = ?", [target.id])?.n ?? 0);
+      activeSideIds = [...work.activeSideIds];
+      outline = [...work.outline];
+    } else {
+      const rowMeta = queryRows<{ ord: number; cite: string; src_text: string; tr_text: string | null; layout_json: string | null }>(
+        corpusDb,
+        "SELECT ord, cite, src_text, tr_text, layout_json FROM rows WHERE work_id = ? ORDER BY ord",
+        [target.id],
+      );
+      rowCount = rowMeta.length;
 
-    const sourceSide = site.sides.find((s) => s.role === "source")!;
-    const translationSides = site.sides.filter((s) => s.role === "translation");
-    const activeSideIds: string[] = [];
-    if (rowMeta.some((r) => r.src_text.length > 0)) activeSideIds.push(sourceSide.id);
-    if (translationSides.length === 1) {
-      if (rowMeta.some((r) => r.tr_text !== null && r.tr_text.length > 0)) activeSideIds.push(translationSides[0]!.id);
-    } else if (translationSides.length > 1) {
-      translationSides.forEach((side, idx) => {
-        if (rowMeta.some((r) => r.tr_text !== null && (r.tr_text.split(SIDE_SEP)[idx]?.length ?? 0) > 0)) {
-          activeSideIds.push(side.id);
-        }
-      });
+      const sourceSide = site.sides.find((s) => s.role === "source")!;
+      const translationSides = site.sides.filter((s) => s.role === "translation");
+      activeSideIds = [];
+      if (rowMeta.some((r) => r.src_text.length > 0)) activeSideIds.push(sourceSide.id);
+      if (translationSides.length === 1) {
+        if (rowMeta.some((r) => r.tr_text !== null && r.tr_text.length > 0)) activeSideIds.push(translationSides[0]!.id);
+      } else if (translationSides.length > 1) {
+        translationSides.forEach((side, idx) => {
+          if (rowMeta.some((r) => r.tr_text !== null && (r.tr_text.split(SIDE_SEP)[idx]?.length ?? 0) > 0)) {
+            activeSideIds.push(side.id);
+          }
+        });
+      }
+
+      outline = buildOutline(work, rowMeta);
     }
-
-    const outline = buildOutline(work, rowMeta);
     const p = queryOne<{ last_cite: string; furthest_ord: number; updated_at: number }>(
       userDb,
       "SELECT last_cite, furthest_ord, updated_at FROM progress WHERE corpus_id = ? AND work_slug = ?",
@@ -849,9 +1284,11 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
 
     const userVocab = loadUserVocabMap(langCode);
     const vocabStatuses: Record<number, VocabStatus> = {};
-    for (const l of queryRows<{ id: number; lemma: string; homograph: string }>(corpusDb, "SELECT id, lemma, homograph FROM lemmas")) {
-      const st = userVocab.get(`${l.lemma}\0${l.homograph}`)?.status;
-      if (st) vocabStatuses[l.id] = st;
+    if (userVocab.size > 0) {
+      for (const l of queryRows<{ id: number; lemma: string; homograph: string }>(corpusDb, "SELECT id, lemma, homograph FROM lemmas")) {
+        const st = userVocab.get(`${l.lemma}\0${l.homograph}`)?.status;
+        if (st) vocabStatuses[l.id] = st;
+      }
     }
 
     return {
@@ -863,11 +1300,16 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
       site,
       workId: target.id,
       work,
-      works: allWorks.map((w) => {
-        const m = JSON.parse(w.meta_json) as PackedWorkMeta;
-        return { id: w.id, slug: w.slug, abbr: m.abbr, title: m.title, english: m.english, collection: m.collection, levels: m.levels };
-      }),
-      rowCount: rowMeta.length,
+      works: worksList.map((w) => ({
+        id: w.id,
+        slug: w.slug,
+        abbr: w.meta.abbr,
+        title: w.meta.title,
+        english: w.meta.english,
+        collection: w.meta.collection,
+        levels: w.meta.levels,
+      })),
+      rowCount,
       activeSideIds,
       outline,
       progress: p
@@ -879,11 +1321,11 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
   },
 
   getWorkRows({ readerId, slug, startOrd, limit }): WorkRowsChunk {
-    const corpusDb = getPackDb(`corpus-${readerId}.db`);
-    const meta = readMetaMap(corpusDb);
-    const site = JSON.parse(meta.site_json!) as PackedSiteMeta;
+    const corpusFile = `corpus-${readerId}.db`;
+    const corpusDb = getPackDb(corpusFile);
+    const { site, worksBySlug } = getCorpusCache(corpusFile);
     const translationSideCount = site.sides.filter((s) => s.role === "translation").length;
-    const workRow = queryOne<{ id: number }>(corpusDb, "SELECT id FROM works WHERE slug = ?", [slug]);
+    const workRow = worksBySlug.get(slug);
     if (!workRow) throw new Error(`Work "${slug}" not found`);
 
     const dbRows = queryRows<{
@@ -969,8 +1411,9 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
   },
 
   findRowOrd({ readerId, slug, cite }): { ord: number; cite: string; line?: number } | null {
-    const corpusDb = getPackDb(`corpus-${readerId}.db`);
-    const workRow = queryOne<{ id: number }>(corpusDb, "SELECT id FROM works WHERE slug = ?", [slug]);
+    const corpusFile = `corpus-${readerId}.db`;
+    const corpusDb = getPackDb(corpusFile);
+    const workRow = getCorpusCache(corpusFile).worksBySlug.get(slug);
     if (!workRow) return null;
 
     // 1. Exact row citation.
@@ -1020,7 +1463,7 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
   async lookupWord({ readerId, packId, workSlug, cite, tokIdx, analysisIds, recordLookup }): Promise<WordLookupResult> {
     const corpusFile = `corpus-${readerId}.db`;
     const corpusDb = getPackDb(corpusFile);
-    const meta = readMetaMap(corpusDb);
+    const meta = getPackMeta(corpusFile, corpusDb);
     const langCode = meta.lang_code!;
     const langFile = resolveLangFile(packId, langCode);
 
@@ -1064,10 +1507,10 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
       [...lemmaFold.entries()].map(async ([lemma, fold]) => {
         const [hit, paras] = await Promise.all([
           lookupMergedDict(corpusFile, langFile, fold),
-          lookupBlockRecord<Paradigm[]>(langFile, "para_blocks", fold),
+          lookupMergedParadigms(corpusFile, langFile, fold),
         ]);
         dicts[lemma] = hit;
-        paradigms[lemma] = paras ?? [];
+        paradigms[lemma] = paras;
       }),
     );
 
@@ -1135,10 +1578,80 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
   getLexicon({ readerId, query, queryKey, queryFold, sort, statusFilter, offset, limit }): LexiconPage {
     const corpusFile = `corpus-${readerId}.db`;
     const corpusDb = getPackDb(corpusFile);
-    const meta = readMetaMap(corpusDb);
+    const { meta, hasSearchKey } = getCorpusCache(corpusFile);
     const langCode = meta.lang_code!;
     const userVocab = loadUserVocabMap(langCode);
-    const hasSearchKey = hasSearchKeyColumn(corpusFile, corpusDb);
+    const totals = getCorpusLexiconTotals(corpusFile);
+
+    // Fast short-circuit when filtering for non-new status with an empty user vocab table.
+    if (userVocab.size === 0 && (statusFilter === "learning" || statusFilter === "familiar" || statusFilter === "known")) {
+      return { total: totals.total, filtered: 0, totalOccurrences: totals.totalOccurrences, rows: [] };
+    }
+
+    const q = query.trim().toLowerCase();
+    const qKey = queryKey?.trim() ?? "";
+    const qFold = queryFold?.trim() ?? (q ? foldForLang(langCode, q) : "");
+    const escapeLike = (s: string) => `%${s.replace(/[\\_%]/g, "\\$&")}%`;
+
+    // SQL-backed fast path for frequency-sorted unfiltered or ASCII/folded queries (reads only `limit` rows, not 25k).
+    const statusFast = statusFilter === "all" || (userVocab.size === 0 && statusFilter === "new");
+    const asciiQuery = /^[\x00-\x7f]*$/.test(q);
+    if (sort === "freq" && statusFast && (!q || asciiQuery)) {
+      let whereSql = "l.count > 0";
+      const bind: unknown[] = [];
+      if (q) {
+        const conds = ["LOWER(l.lemma) LIKE ? ESCAPE '\\'", "l.fold LIKE ? ESCAPE '\\'", "LOWER(l.gloss) LIKE ? ESCAPE '\\'"];
+        bind.push(escapeLike(q), escapeLike(q), escapeLike(q));
+        if (qFold && qFold !== q) {
+          conds.push("l.fold LIKE ? ESCAPE '\\'");
+          bind.push(escapeLike(qFold));
+        }
+        if (qKey && hasSearchKey) {
+          conds.push("l.search_key LIKE ? ESCAPE '\\'");
+          bind.push(escapeLike(qKey));
+        }
+        whereSql += ` AND (${conds.join(" OR ")})`;
+      }
+      const filteredCount = q
+        ? Number(queryOne<{ n: number }>(corpusDb, `SELECT COUNT(*) AS n FROM lemmas l WHERE ${whereSql}`, bind)?.n ?? 0)
+        : totals.total;
+      const pageRows = queryRows<{
+        id: number;
+        lemma: string;
+        homograph: string;
+        upos: string;
+        morph: string;
+        gloss: string;
+        count: number;
+      }>(
+        corpusDb,
+        `SELECT l.id, l.lemma, l.homograph, l.upos, m.ud AS morph, l.gloss, l.count
+         FROM lemmas l JOIN morphs m ON m.id = l.morph_id
+         WHERE ${whereSql}
+         ORDER BY l.count DESC, l.id
+         LIMIT ? OFFSET ?`,
+        [...bind, limit, offset],
+      );
+      return {
+        total: totals.total,
+        filtered: filteredCount,
+        totalOccurrences: totals.totalOccurrences,
+        rows: pageRows.map((r): LexiconRow => {
+          const uv = userVocab.get(`${r.lemma}\0${r.homograph}`);
+          return {
+            id: r.id,
+            lemma: r.lemma,
+            homograph: r.homograph,
+            upos: r.upos,
+            morph: r.morph,
+            gloss: r.gloss,
+            count: r.count,
+            status: uv?.status ?? VOCAB_NEW,
+            lookups: uv?.lookups ?? 0,
+          };
+        }),
+      };
+    }
 
     const all = queryRows<{
       id: number;
@@ -1154,18 +1667,13 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
       corpusDb,
       hasSearchKey
         ? "SELECT l.id, l.lemma, l.fold, l.search_key, l.homograph, l.upos, m.ud AS morph, l.gloss, l.count "
-          + "FROM lemmas l JOIN morphs m ON m.id = l.morph_id WHERE l.count > 0 ORDER BY l.id"
+          + "FROM lemmas l JOIN morphs m ON m.id = l.morph_id WHERE l.count > 0 ORDER BY l.count DESC, l.id"
         : "SELECT l.id, l.lemma, l.fold, l.homograph, l.upos, m.ud AS morph, l.gloss, l.count "
-          + "FROM lemmas l JOIN morphs m ON m.id = l.morph_id WHERE l.count > 0 ORDER BY l.id",
+          + "FROM lemmas l JOIN morphs m ON m.id = l.morph_id WHERE l.count > 0 ORDER BY l.count DESC, l.id",
     );
 
-    let totalOccurrences = 0;
-    const q = query.trim().toLowerCase();
-    const qKey = queryKey?.trim() ?? "";
-    const qFold = queryFold?.trim() ?? (q ? foldForLang(langCode, q) : "");
     const filtered: LexiconRow[] = [];
     for (const r of all) {
-      totalOccurrences += r.count;
       const uv = userVocab.get(`${r.lemma}\0${r.homograph}`);
       const status: VocabStatus = uv?.status ?? VOCAB_NEW;
       if (statusFilter === "new" && status !== VOCAB_NEW) continue;
@@ -1200,9 +1708,9 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     }
 
     return {
-      total: all.length,
+      total: totals.total,
       filtered: filtered.length,
-      totalOccurrences,
+      totalOccurrences: totals.totalOccurrences,
       rows: filtered.slice(offset, offset + limit),
     };
   },
@@ -1210,8 +1718,7 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
   async getLemmaDetail({ readerId, packId, lemmaId, concOffset, concLimit }): Promise<LemmaDetailData> {
     const corpusFile = `corpus-${readerId}.db`;
     const corpusDb = getPackDb(corpusFile);
-    const meta = readMetaMap(corpusDb);
-    const site = JSON.parse(meta.site_json!) as PackedSiteMeta;
+    const { meta, site, worksById: worksMap } = getCorpusCache(corpusFile);
     const langCode = meta.lang_code!;
     const langFile = resolveLangFile(packId, langCode);
 
@@ -1235,10 +1742,9 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
 
     const [dict, paras] = await Promise.all([
       lookupMergedDict(corpusFile, langFile, l.fold),
-      lookupBlockRecord<Paradigm[]>(langFile, "para_blocks", l.fold),
+      lookupMergedParadigms(corpusFile, langFile, l.fold),
     ]);
     const partDicts = await lookupPartDicts(corpusDb, corpusFile, langFile, langCode, dict?.parts ?? []);
-    const worksMap = loadWorksMap(corpusDb);
 
     const postingRows = queryRows<{ work_id: number; count: number; postings: Uint8Array }>(
       corpusDb,
@@ -1334,9 +1840,10 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
   },
 
   searchCorpus(args): SearchResponse {
-    const corpusDb = getPackDb(`corpus-${args.readerId}.db`);
-    const hasFts = readMetaMap(corpusDb).fts_included === "1";
-    const workMap = loadWorksMap(corpusDb);
+    const corpusFile = `corpus-${args.readerId}.db`;
+    const corpusDb = getPackDb(corpusFile);
+    const { meta, worksById: workMap } = getCorpusCache(corpusFile);
+    const hasFts = meta.fts_included === "1";
     const workIds = args.collection === "all" ? null :
       [...workMap].filter(([, w]) => w.meta.collection === args.collection).map(([id]) => id);
     const sql = searchSql(args, hasFts, workIds);
@@ -1374,8 +1881,9 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
   },
 
   bulkSetVocabStatus({ readerId, status = VOCAB_KNOWN, onlyNew = false, lemmaIds, workSlug, cite, restore }): { changes: BulkVocabChange[] } {
-    const corpusDb = getPackDb(`corpus-${readerId}.db`);
-    const meta = readMetaMap(corpusDb);
+    const corpusFile = `corpus-${readerId}.db`;
+    const corpusDb = getPackDb(corpusFile);
+    const { meta, worksBySlug } = getCorpusCache(corpusFile);
     const langCode = meta.lang_code!;
 
     let targets: { lemmaId: number; status: VocabStatus }[] = [];
@@ -1384,7 +1892,7 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     } else if (lemmaIds) {
       targets = lemmaIds.map((lemmaId) => ({ lemmaId, status }));
     } else if (workSlug) {
-      const workRow = queryOne<{ id: number }>(corpusDb, "SELECT id FROM works WHERE slug = ?", [workSlug]);
+      const workRow = worksBySlug.get(workSlug);
       if (!workRow) return { changes: [] };
       if (cite !== undefined) {
         const row = queryOne<{ lemmas_blob: Uint8Array }>(
@@ -1561,11 +2069,11 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
 
   getDueReviews({ lang, limit = 25, includeAll = false }): ReviewQueueResult {
     const now = Date.now();
-    const scopeRows = queryRows<{ corpus_id: string; due_at: number | null }>(
+    const scopeRows = queryRows<{ corpus_id: string; work_slug: string; due_at: number | null }>(
       userDb,
-      lang ? "SELECT corpus_id, due_at FROM cards WHERE lang = ?" : "SELECT corpus_id, due_at FROM cards",
+      lang ? "SELECT corpus_id, work_slug, due_at FROM cards WHERE lang = ?" : "SELECT corpus_id, work_slug, due_at FROM cards",
       lang ? [lang] : undefined,
-    ).filter((r) => hasPackFile(`corpus-${r.corpus_id}.db`));
+    ).filter((r) => isCardWorkInstalled(r.corpus_id, r.work_slug));
     const totalSaved = scopeRows.length;
     const dueCount = scopeRows.filter((r) => r.due_at === null || r.due_at <= now).length;
 
@@ -1628,9 +2136,7 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
       const corpusFile = `corpus-${corpusId}.db`;
       if (!hasPackFile(corpusFile)) return null;
       const corpusDb = getPackDb(corpusFile);
-      const meta = readMetaMap(corpusDb);
-      const worksBySlug = new Map<string, { id: number; meta: PackedWorkMeta }>();
-      for (const [id, w] of loadWorksMap(corpusDb)) worksBySlug.set(w.slug, { id, meta: w.meta });
+      const { meta, worksBySlug } = getCorpusCache(corpusFile);
       const langFile = resolveLangFile("", meta.lang_code!);
       const resolvedPackId = /^lang-(.+)\.db$/.exec(langFile)?.[1] ?? meta.lang_code!;
       const ctx = { db: corpusDb, meta, worksBySlug, resolvedPackId };
@@ -1753,8 +2259,9 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
   },
 
   getStudyPassages({ readerId, workSlug, limit = 25 }): StudyPassageHit[] {
-    const corpusDb = getPackDb(`corpus-${readerId}.db`);
-    const meta = readMetaMap(corpusDb);
+    const corpusFile = `corpus-${readerId}.db`;
+    const corpusDb = getPackDb(corpusFile);
+    const { meta, worksById: worksMap, worksBySlug } = getCorpusCache(corpusFile);
     const langCode = meta.lang_code!;
     const userVocab = loadUserVocabMap(langCode);
 
@@ -1769,8 +2276,7 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
       if (status >= VOCAB_FAMILIAR) knownLemmaIds.add(l.id);
     }
 
-    const worksMap = loadWorksMap(corpusDb);
-    const targetWork = workSlug ? [...worksMap.entries()].find(([, w]) => w.slug === workSlug)?.[0] : undefined;
+    const targetWork = workSlug ? worksBySlug.get(workSlug)?.id : undefined;
     // Rank using compact lemmas_blob only; fetch src_text / tr_text solely for the winning rows.
     const rawRows = queryRows<{ id: number; work_id: number; ord: number; cite: string; lemmas_blob: Uint8Array }>(
       corpusDb,
@@ -1826,12 +2332,12 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
   },
 
   getWorkCoverage({ readerId, workSlug, includePassages = true }): WorkCoverageStats[] {
-    const corpusDb = getPackDb(`corpus-${readerId}.db`);
-    const meta = readMetaMap(corpusDb);
+    const corpusFile = `corpus-${readerId}.db`;
+    const corpusDb = getPackDb(corpusFile);
+    const { meta, worksById: worksMap, worksBySlug } = getCorpusCache(corpusFile);
     const userVocab = loadUserVocabMap(meta.lang_code!);
-    const worksMap = loadWorksMap(corpusDb);
     const targetIds = workSlug
-      ? [...worksMap.entries()].filter(([, w]) => w.slug === workSlug).map(([id]) => id)
+      ? (worksBySlug.has(workSlug) ? [worksBySlug.get(workSlug)!.id] : [])
       : [...worksMap.keys()];
     if (!targetIds.length) return [];
 
@@ -1869,8 +2375,9 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
 
   getMorphDrills({ readerId, workSlug, upos, vocabFocus = "all", limit = 10, seed }): MorphDrillSet {
     const empty: MorphDrillSet = { items: [], morphsByUpos: {} };
-    const corpusDb = getPackDb(`corpus-${readerId}.db`);
-    const meta = readMetaMap(corpusDb);
+    const corpusFile = `corpus-${readerId}.db`;
+    const corpusDb = getPackDb(corpusFile);
+    const { meta, worksById: worksMap, worksBySlug } = getCorpusCache(corpusFile);
     const langCode = meta.lang_code!;
     const rng = mulberry32(seed ?? Date.now());
     const allowedUpos = upos?.length ? new Set(upos) : null;
@@ -1916,8 +2423,7 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     }
     if (!analysisById.size) return empty;
 
-    const worksMap = loadWorksMap(corpusDb);
-    const targetWorkId = workSlug ? [...worksMap.entries()].find(([, w]) => w.slug === workSlug)?.[0] : undefined;
+    const targetWorkId = workSlug ? worksBySlug.get(workSlug)?.id : undefined;
     if (workSlug && targetWorkId === undefined) return empty;
 
     type DrillRow = { id: number; work_id: number; ord: number; cite: string; src_text: string; tr_text: string | null; layout_json: string | null; tok_blob: Uint8Array };
@@ -2096,14 +2602,14 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     limit = 10,
     seed,
   }): Promise<ParadigmDrillItem[]> {
-    const corpusDb = getPackDb(`corpus-${readerId}.db`);
-    const meta = readMetaMap(corpusDb);
+    const corpusFile = `corpus-${readerId}.db`;
+    const corpusDb = getPackDb(corpusFile);
+    const { meta, worksBySlug } = getCorpusCache(corpusFile);
     const langCode = meta.lang_code!;
     const langFile = resolveLangFile(packId, langCode);
-    if (!hasPackFile(langFile)) return [];
-    const langDb = getPackDb(langFile);
-    const paraBlockCount = Number(queryOne<{ n: number }>(langDb, "SELECT COUNT(*) AS n FROM para_blocks")?.n ?? 0);
-    if (paraBlockCount === 0) return [];
+    const hasLangPara = hasPackFile(langFile) && getBlockBoundaries(langFile, getPackDb(langFile), "para_blocks").length > 0;
+    const hasCorpusPara = getBlockBoundaries(corpusFile, corpusDb, "para_blocks").length > 0;
+    if (!hasLangPara && !hasCorpusPara) return [];
 
     const rng = mulberry32(seed ?? Date.now());
     const userVocab = loadUserVocabMap(langCode);
@@ -2124,11 +2630,10 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     const priorityFormsByLemma = new Map<string, Set<string>>();
 
     if (savedCards.length || recentLookups.length) {
-      const slugToWorkId = new Map([...loadWorksMap(corpusDb).entries()].map(([id, w]) => [w.slug, id]));
       const citesByWork = new Map<number, Set<string>>();
       const refs: { lemma: string; workId: number; cite: string; tokIdx: number }[] = [];
       for (const item of [...savedCards, ...recentLookups]) {
-        const workId = slugToWorkId.get(item.work_slug);
+        const workId = worksBySlug.get(item.work_slug)?.id;
         if (workId === undefined) continue;
         refs.push({ lemma: item.lemma, workId, cite: item.cite, tokIdx: item.tok_idx });
         let cites = citesByWork.get(workId);
@@ -2208,8 +2713,8 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     const maxScan = lemmaId !== undefined ? 1 : Math.min(prioritized.length, Math.max(limit * 20, 120));
     for (let i = 0; i < maxScan && items.length < limit; i++) {
       const l = prioritized[i]!;
-      const paras = await lookupBlockRecord<Paradigm[]>(langFile, "para_blocks", l.fold);
-      if (!paras?.length) continue;
+      const paras = await lookupMergedParadigms(corpusFile, langFile, l.fold);
+      if (!paras.length) continue;
       const filtered = kind ? paras.filter((p) => p.kind === kind) : paras;
       if (!filtered.length) continue;
 
@@ -2324,9 +2829,9 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
   },
 };
 
-// Serialize storage-mutating critical sections (boot, removeReader, importUserDb, pack swap) against
-// active queries without blocking reads during long network downloads inside installReader.
-const EXCLUSIVE_METHODS = new Set<WorkerMethodName>(["boot", "removeReader", "importUserDb"]);
+// Serialize storage-mutating critical sections (boot, removeReader, removeCollection, importUserDb, pack swap)
+// against active queries without blocking reads during long network downloads inside installReader/installCollection.
+const EXCLUSIVE_METHODS = new Set<WorkerMethodName>(["boot", "removeReader", "removeCollection", "importUserDb"]);
 let exclusiveTail: Promise<void> = Promise.resolve();
 let activeShared = 0;
 let sharedDrainedResolve: (() => void) | null = null;
@@ -2348,7 +2853,7 @@ async function runExclusive<T>(work: () => Promise<T> | T): Promise<T> {
 
 async function runWithGate<T>(method: WorkerMethodName, work: () => Promise<T> | T): Promise<T> {
   if (EXCLUSIVE_METHODS.has(method)) return runExclusive(work);
-  if (method === "installReader") return work();
+  if (method === "installReader" || method === "installCollection") return work();
   await exclusiveTail;
   activeShared++;
   try {

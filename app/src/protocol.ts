@@ -2,6 +2,7 @@
 import type { SourceUnit, TextUnit } from "../../scripts/core/types";
 import type { DictHit } from "../../src/lib/dict";
 import type {
+  CatalogCollection,
   CatalogLanguage,
   CatalogReader,
   PackedSiteMeta,
@@ -18,6 +19,8 @@ export interface InstalledPackRecord {
   sha256: string;
   bytes: number;
   installedAt: number;
+  /** Installed collection SHA-256 map (`collectionId -> sha256`) for collection-split corpus packs. */
+  collections?: Record<string, string>;
 }
 
 export interface BootInfo {
@@ -344,8 +347,21 @@ export interface ParadigmDrillItem {
 
 export interface WorkerMethods {
   boot: () => BootInfo;
-  installReader: (args: { reader: CatalogReader; language: CatalogLanguage; packsBaseUrl: string }) => InstalledPackRecord[];
+  installReader: (args: {
+    reader: CatalogReader;
+    language: CatalogLanguage;
+    packsBaseUrl: string;
+    /** When true on a collection-split reader, updates only already-installed collections (plus language pack). */
+    onlyInstalled?: boolean;
+  }) => InstalledPackRecord[];
+  installCollection: (args: {
+    readerId: string;
+    collection: CatalogCollection;
+    language: CatalogLanguage;
+    packsBaseUrl: string;
+  }) => InstalledPackRecord[];
   removeReader: (args: { readerId: string; packId: string }) => InstalledPackRecord[];
+  removeCollection: (args: { readerId: string; collectionId: string; packId: string }) => InstalledPackRecord[];
   getReaderHome: (args: { readerId: string; packId: string }) => ReaderHomeData;
   getWorkMeta: (args: { readerId: string; packId: string; slug: string }) => WorkMetaData;
   getWorkRows: (args: { readerId: string; slug: string; startOrd: number; limit: number }) => WorkRowsChunk;

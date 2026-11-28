@@ -3,7 +3,7 @@ import { afterAll, describe, expect, test } from "bun:test";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { deflateRawSync } from "node:zlib";
+import { deflateRawSync, inflateRawSync } from "node:zlib";
 import { pack as ara } from "../../packs/ara";
 import { pack as ita } from "../../packs/ita";
 import { pack as lat } from "../../packs/lat";
@@ -27,25 +27,48 @@ import {
   encodeTokenStream,
   ensureUserDbSchema,
   extractTokenExcerpt,
+  findBlockKey,
   migrateMovedCorpora,
   pushVarint,
   readVarint,
   rowSearchSource,
+  rowSearchSourceFromSpans,
+  type PackedWorkMeta,
   type TokenSpan,
 } from "../../src/lib/pack-codec";
+import {
+  decodeCompactParadigmList,
+  decodeWireContainer,
+  encodeCompactParadigms,
+  encodeWireContainer,
+  hydrateCorpusPack,
+  hydrateLangPack,
+  ingestCorpusCollection,
+  isWirePack,
+  mergeParadigmLists,
+  removeCorpusCollection,
+  WIRE_KIND_CORPUS,
+  type CompactParadigm,
+} from "../../src/lib/pack-wire";
 import type { Paradigm } from "../../src/lib/paradigm";
 import type { ReaderSite } from "../../src/sites/types";
 import { Concordance, Outputs } from "./outputs";
 import {
   buildCorpusPack,
+  buildCorpusWirePack,
   buildLangPack,
+  buildLangWirePack,
+  bunSqlTarget,
   compressPackFile,
   corpusDictionaryIds,
   inflateBlock,
   mergeDictRecords,
   mergeParadigmRecords,
+  sliceCollectionData,
   splitDictRecords,
+  splitParadigmRecords,
   USER_DB_SCHEMA,
+  writeWirePackFile,
 } from "./pack";
 import type { LemmaStat, Row, SourceUnit, TextUnit, Work } from "./types";
 
@@ -823,6 +846,367 @@ describe("buildCorpusPack, buildLangPack, and ATTACH queries", () => {
     expect(db.query<{ corpus_id: string; last_cite: string; furthest_ord: number; updated_at: number }, []>(
       "SELECT corpus_id, last_cite, furthest_ord, updated_at FROM progress",
     ).all()).toEqual([{ corpus_id: "greek", last_cite: "1.50", furthest_ord: 12, updated_at: 500 }]);
+    db.close();
+  });
+
+  test("CRPK wire container, compact paradigms, and span-based FTS match originals losslessly", async () => {
+    // 1. Named-section container round-trip
+    const s1 = new TextEncoder().encode("hello");
+    const s2 = new Uint8Array([0, 1, 2, 255]);
+    const container = encodeWireContainer(WIRE_KIND_CORPUS, [{ name: "a", body: s1 }, { name: "b", body: s2 }]);
+    expect(isWirePack(container)).toBe(true);
+    expect(isWirePack(new Uint8Array([0x53, 0x51, 0x4c, 0x69, 0x74, 0x65]))).toBe(false); // "SQLite"
+    const decoded = decodeWireContainer(container);
+    expect(decoded.kind).toBe(WIRE_KIND_CORPUS);
+    expect(decoded.sections.get("a")).toEqual(s1);
+    expect(decoded.sections.get("b")).toEqual(s2);
+
+    // 2. Compact paradigm codec round-trips single/multi/empty forms, labels, notes, and custom sources
+    const paraMap = new Map<string, Paradigm[]>([
+      ["abnuo", [{
+        lemma: "abnuō",
+        kind: "verb",
+        label: "3rd conjugation",
+        cells: {
+          "act|pres_ind_1sg": ["abnuō"],
+          "act|pres_ind_2sg": ["abnuis"],
+          "act|perf_ind_3pl": ["abnuērunt", "abnuēre"],
+          "empty_cell": [],
+          "short": ["a"],
+        },
+        attested: { "act|pres_ind_1sg": { abnuo: 2 } },
+        source: "wiktionary",
+      }]],
+      ["vit", [{
+        lemma: "vit",
+        kind: "noun",
+        cells: { "Nom.Sing": ["vit"] },
+        attested: { "Nom.Sing": { vit: 4 } },
+        source: "edition",
+        note: "generated from Zoëga",
+      }, {
+        lemma: "vit",
+        kind: "pron",
+        cells: { "Nom.Dual": ["vit", "mit"] },
+        attested: {},
+        source: "custom",
+      }]],
+    ]);
+    const compact = encodeCompactParadigms(paraMap.entries());
+    expect(compact.entries.map(([k]) => k)).toEqual(["abnuo", "vit"]);
+    for (const [fold, list] of compact.entries) {
+      expect(decodeCompactParadigmList(list, compact.cellKeys)).toEqual(paraMap.get(fold)!);
+    }
+
+    // 3. rowSearchSourceFromSpans matches rowSearchSource character-for-character on sandhi & clitics
+    const sanRow: Row = {
+      id: "1",
+      sides: {
+        san: [{
+          key: "u1",
+          kind: "stanza",
+          lines: [[
+            ["śraddhayā", [0]], " ",
+            ["parayopetāste", [1, 2, 3]], " ",
+            ["yuktā", [4]], " ",
+            ["manome", [5, 6]],
+          ]],
+        }],
+      },
+    };
+    const sanAnalyses: Work["analyses"] = [
+      ["śraddhā", "NOUN", "e"],
+      ["para", "ADJ", "e", "parayā"],
+      ["upe", "VERB", "e", "upetāḥ"],
+      ["tad", "PRON", "e", "te"],
+      ["yuj", "VERB", "e"],
+      ["manas", "NOUN", "e", "manaḥ"],
+      ["mad", "PRON", "e", "me"],
+    ];
+    const enc = encodeRowSource(sanRow.sides.san as SourceUnit[], (id) => id + 1);
+    const aSrc = ["", ...sanAnalyses.map((a) => a[2])];
+    const aSeg = [null, ...sanAnalyses.map((a) => a[3] ?? null)];
+    expect(rowSearchSourceFromSpans(enc.text, enc.tokens, aSrc, aSeg, san.searchKey, san.searchContext))
+      .toBe(rowSearchSource(sanRow, ["san"], sanAnalyses, san.searchKey, san.searchContext));
+
+    // 4. End-to-end Wire v2 encode -> zstd -> hydrateCorpusPack / hydrateLangPack round-trip
+    const dir = await makeTmp();
+    const site: ReaderSite = {
+      id: "wire-lat", name: "Wire Lat", shortName: "WLat", homeTitle: "WLat", description: "",
+      eyebrow: "", lede: "", credits: "", corpus: "", searchHint: "", searchPlaceholder: "", countNote: "",
+      sides: [{ id: "la", role: "source", label: "Latin" }, { id: "en", role: "translation", label: "English", lang: "en" }],
+      collections: [{ id: "c", title: "C" }], groups: ["G"],
+      works: [{
+        slug: "b1", abbr: "B1", title: "Book 1", english: "Book 1", summary: "",
+        collection: "c", group: "G", levels: [{ name: "Chapter", list: true, opening: true }, { name: "Sec" }],
+        sources: { la: "", en: "" },
+      }],
+      sourceNotes: {},
+    };
+    const work: Work = {
+      slug: "b1",
+      rows: [{
+        id: "1.1",
+        sides: {
+          la: [{ key: "u1", kind: "prose", lines: [[["Arma", [0]], " ", ["virumque", [1, 2]]]] }],
+          en: [{ key: "e1", kind: "prose", lines: ["Arms and the man."] }],
+        },
+      }],
+      analyses: [
+        ["arma", "NOUN Case=Acc|Number=Plur", "e"],
+        ["vir", "NOUN Case=Acc|Number=Sing", "e", "virum"],
+        ["-que", "CCONJ", "e", "que"],
+      ],
+      notes: {},
+    };
+    const lex: LemmaStat[] = work.analyses.map((a) => ({
+      lemma: a[0], morph: a[1], count: 1, works: { b1: 1 }, occ: [], gloss: a[0],
+    }));
+
+    const { wireBytes: corpusWire } = buildCorpusWirePack({ site, pack: lat, packId: "lat", works: [work], lexicon: lex });
+    const corpusWireInfo = await writeWirePackFile(corpusWire, "corpus-wire-lat.db", dir);
+    expect(corpusWireInfo.zstFile).toMatch(/^corpus-wire-lat\.[0-9a-f]{12}\.pack\.zst$/);
+    const stableWireInfo = await writeWirePackFile(corpusWire, "corpus-wire-lat.db", dir, { contentAddressed: false });
+    expect(stableWireInfo.zstFile).toBe("corpus-wire-lat.pack.zst");
+
+    const corpusDb = new Database(":memory:");
+    await hydrateCorpusPack(
+      bunSqlTarget(corpusDb),
+      corpusWire,
+      { fold: lat.fold, searchKey: lat.searchKey },
+      (raw) => deflateRawSync(raw, { level: 6 }),
+    );
+    const workMeta = JSON.parse(
+      corpusDb.query<{ meta_json: string }, []>("SELECT meta_json FROM works WHERE id = 1").get()!.meta_json,
+    ) as PackedWorkMeta;
+    expect(workMeta.activeSideIds).toEqual(["la", "en"]);
+    expect(workMeta.outline).toEqual([{ cite: "1.1", ord: 0, num: "1", text: "Arma virumque" }]);
+    // Latin searchKey folds v -> u, so segmented "virum" is indexed as "uirum"
+    expect(corpusDb.query("SELECT rowid FROM rows_fts WHERE rows_fts MATCH 'src:\"uirum\"'").all()).toHaveLength(1);
+    expect(corpusDb.query("SELECT rowid FROM rows_fts WHERE rows_fts MATCH 'tr:\"arms\"'").all()).toHaveLength(1);
+    corpusDb.close();
+
+    const { wireBytes: langWire } = buildLangWirePack({
+      packId: "lat",
+      pack: lat,
+      dictRecords: new Map([["abnuo", { entries: { frieze: [{ head: "abnuō", sections: [{ senses: [{ gloss: "refuse" }] }] }] } }]]),
+      paradigms: paraMap,
+    });
+    const langDb = new Database(":memory:");
+    await hydrateLangPack(bunSqlTarget(langDb), langWire, (raw) => deflateRawSync(raw, { level: 6 }));
+    const keys = JSON.parse(
+      langDb.query<{ v: string }, []>("SELECT v FROM meta WHERE k = 'para_cell_keys'").get()!.v,
+    ) as string[];
+    const pBlock = langDb.query<{ body: Uint8Array }, []>("SELECT body FROM para_blocks LIMIT 1").get()!;
+    const pMap = inflateBlock<CompactParadigm[]>(pBlock.body);
+    expect(decodeCompactParadigmList(pMap["abnuo"]!, keys)).toEqual(paraMap.get("abnuo")!);
+    langDb.close();
+  });
+
+  test("findBlockKey matches SQLite BINARY block lookup across BMP and supplementary planes", () => {
+    const keys = ["\u{20000}", "\uff01", "α", "π", "ἀ", "علم", "þórr", "a"];
+    const records: [string, { v: string }][] = keys.map((k) => [k, { v: k }]);
+    const blocks = buildCompressedBlocks(records, (raw) => deflateRawSync(raw, { level: 9 }), 20);
+    const firstFolds = blocks.map((b) => b.firstFold);
+
+    expect(findBlockKey([], "a")).toBeNull();
+    expect(findBlockKey(firstFolds, "0")).toBeNull(); // before smallest key "a"
+    for (const k of keys) {
+      const hit = findBlockKey(firstFolds, k);
+      expect(hit).not.toBeNull();
+      const block = blocks.find((b) => b.firstFold === hit)!;
+      expect(inflateBlock<{ v: string }>(block.body)[k]).toEqual({ v: k });
+    }
+    expect(findBlockKey(firstFolds, "\u{20001}")).toBe(firstFolds.at(-1)!);
+  });
+
+  test("splitParadigmRecords decouples lang-* bytes from attestations and mergeParadigmLists restores losslessly", () => {
+    const makeParas = (countA: number, countB: number) => new Map<string, Paradigm[]>([
+      ["amo", [{
+        lemma: "amō",
+        kind: "verb",
+        label: "1st conjugation",
+        cells: { "act|pres_ind_1sg": ["amō"], "act|pres_ind_2sg": ["amās"] },
+        attested: { "act|pres_ind_1sg": { amo: countA } },
+        source: "wiktionary",
+      }]],
+      ["caesar", [{
+        lemma: "Caesar",
+        kind: "noun",
+        label: "proper noun",
+        cells: {},
+        attested: { "Nom.Sing": { Caesar: countB }, "Gen.Sing": { Caesaris: 1 } },
+        source: "edition",
+        note: "edition attested only",
+      }]],
+    ]);
+
+    const s1 = splitParadigmRecords(makeParas(3, 2));
+    const s2 = splitParadigmRecords(makeParas(99, 50));
+
+    // Canonical lang-* wire bytes must be bit-identical even when corpus attestation counts change.
+    const langWire1 = buildLangWirePack({ packId: "lat", pack: lat, dictRecords: new Map(), paradigms: s1.langRecords }).wireBytes;
+    const langWire2 = buildLangWirePack({ packId: "lat", pack: lat, dictRecords: new Map(), paradigms: s2.langRecords }).wireBytes;
+    expect(langWire1).toEqual(langWire2);
+    expect(s1.langRecords.has("caesar")).toBe(false);
+    expect(s1.corpusRecords.get("amo")![0]!.source).toBe("attested");
+    expect(s1.corpusRecords.get("caesar")![0]!.source).toBe("edition");
+
+    // Merging lang + corpus restores exact original Paradigm[] lists for both canonical and >=2-cell edition-only entries,
+    // while suppressing single-cell edition fragments until >=2 cells are attested.
+    expect(mergeParadigmLists(s1.langRecords.get("amo") ?? [], s1.corpusRecords.get("amo") ?? []))
+      .toEqual(makeParas(3, 2).get("amo")!);
+    expect(mergeParadigmLists(s1.langRecords.get("caesar") ?? [], s1.corpusRecords.get("caesar") ?? []))
+      .toEqual(makeParas(3, 2).get("caesar")!);
+    expect(mergeParadigmLists([], [{
+      lemma: "hapax", kind: "noun", cells: {}, attested: { "Nom.Sing": { hapax: 1 } }, source: "edition",
+    }])).toEqual([]);
+  });
+
+  test("ingestCorpusCollection & removeCorpusCollection install, merge, replace, and prune collections atomically", async () => {
+    const site: ReaderSite = {
+      id: "split-ita", name: "Split Italian", shortName: "Split IT", homeTitle: "Split IT", description: "",
+      eyebrow: "", lede: "", credits: "", corpus: "", searchHint: "", searchPlaceholder: "", countNote: "",
+      sides: [{ id: "it", role: "source", label: "Italian" }, { id: "en", role: "translation", label: "English", lang: "en" }],
+      collections: [
+        { id: "c1", title: "Part One" },
+        { id: "c2", title: "Part Two" },
+      ],
+      groups: ["G"],
+      works: [
+        { slug: "w1", abbr: "W1", title: "Work 1", english: "Work 1", summary: "", collection: "c1", group: "G", levels: [{ name: "Sec" }], sources: { it: "", en: "" } },
+        { slug: "w2", abbr: "W2", title: "Work 2", english: "Work 2", summary: "", collection: "c2", group: "G", levels: [{ name: "Sec" }], sources: { it: "", en: "" } },
+      ],
+      sourceNotes: {},
+    };
+    const w1: Work = {
+      slug: "w1",
+      rows: [{
+        id: "1",
+        sides: {
+          it: [{ key: "u1", kind: "prose", lines: [[["amore", [0]], " ", ["selva", [1]], " ", ["stella", [2]]]] }],
+          en: [{ key: "e1", kind: "prose", lines: ["love in the dark wood under a star"], notes: ["n1"] }],
+        },
+      }],
+      analyses: [
+        ["amore", "NOUN Gender=Masc|Number=Sing", "e"],
+        ["selva", "NOUN Gender=Fem|Number=Sing", "e"],
+        ["stella", "NOUN Gender=Fem|Number=Sing", "e"],
+      ],
+      notes: { n1: "<p>Note 1</p>" },
+    };
+    const w2: Work = {
+      slug: "w2",
+      rows: [{
+        id: "1",
+        sides: {
+          it: [{ key: "u1", kind: "prose", lines: [[["amore", [0]], " ", ["stelle", [1]]]] }],
+          en: [{ key: "e1", kind: "prose", lines: ["love moves the stars"], notes: ["n1"] }],
+        },
+      }],
+      analyses: [
+        ["amore", "NOUN Gender=Masc|Number=Sing", "e"],
+        ["stella", "NOUN Gender=Fem|Number=Plur", "e"],
+      ],
+      notes: { n1: "<p>Note 2</p>" },
+    };
+
+    const fullLex: LemmaStat[] = [
+      { lemma: "amore", morph: "NOUN Gender=Masc|Number=Sing", count: 2, works: { w1: 1, w2: 1 }, occ: [], gloss: "love" },
+      { lemma: "selva", morph: "NOUN Gender=Fem|Number=Sing", count: 1, works: { w1: 1 }, occ: [], gloss: "forest" },
+      { lemma: "stella", morph: "NOUN Gender=Fem|Number=Plur", count: 2, works: { w1: 1, w2: 1 }, occ: [], gloss: "star" },
+    ];
+    const fullCorpusDict = new Map<string, DictHit>([
+      ["selva", { entries: { toynbee: [{ head: "Selva", works: ["w1"], sections: [{ senses: [{ gloss: "Dark wood" }] }] }] } }],
+      ["stella", { entries: { toynbee: [{ head: "Stella", works: ["w2"], sections: [{ senses: [{ gloss: "Stars" }] }] }] } }],
+    ]);
+    const fullReaderPara = new Map<string, Paradigm[]>([
+      ["amore", [{
+        lemma: "amore", kind: "noun", cells: { "|s": ["amore"], "|p": ["amori"] },
+        attested: { "|s": { amore: 2 } }, source: "wiktionary",
+      }]],
+      ["stella", [{
+        lemma: "stella", kind: "noun", cells: {},
+        attested: { "|s": { stella: 1 }, "|p": { stelle: 1 } }, source: "edition",
+      }]],
+    ]);
+
+    const slice1 = sliceCollectionData(site, ita, [w1], fullLex, fullCorpusDict, fullReaderPara);
+    const slice2 = sliceCollectionData(site, ita, [w2], fullLex, fullCorpusDict, fullReaderPara);
+    const wire1 = buildCorpusWirePack({
+      site, pack: ita, packId: "ita", collectionId: "c1", works: [w1],
+      lexicon: slice1.lexicon, corpusDict: slice1.corpusDict, corpusPara: slice1.corpusPara,
+    }).wireBytes;
+    const wire2 = buildCorpusWirePack({
+      site, pack: ita, packId: "ita", collectionId: "c2", works: [w2],
+      lexicon: slice2.lexicon, corpusDict: slice2.corpusDict, corpusPara: slice2.corpusPara,
+    }).wireBytes;
+
+    const db = new Database(":memory:");
+    const target = bunSqlTarget(db);
+    const spelling = { fold: ita.fold, searchKey: ita.searchKey };
+    const compress = (raw: Uint8Array) => deflateRawSync(raw, { level: 6 });
+    const decompress = (raw: Uint8Array) => inflateRawSync(raw);
+
+    // 1. Ingest c1 into fresh DB
+    const r1 = await ingestCorpusCollection(target, wire1, "sha-c1-v1", spelling, compress, decompress);
+    expect(r1.installedCollections).toEqual({ c1: "sha-c1-v1" });
+    expect(db.query<{ count: number }, []>("SELECT count FROM lemmas WHERE lemma = 'amore'").get()!.count).toBe(1);
+
+    // 2. Ingest c2 into same DB -> shared lemma counts sum, FTS spans both, dict & para merge cleanly
+    const r2 = await ingestCorpusCollection(target, wire2, "sha-c2-v1", spelling, compress, decompress);
+    expect(r2.installedCollections).toEqual({ c1: "sha-c1-v1", c2: "sha-c2-v1" });
+    expect(db.query<{ count: number }, []>("SELECT count FROM lemmas WHERE lemma = 'amore'").get()!.count).toBe(2);
+    expect(db.query("SELECT rowid FROM rows_fts WHERE rows_fts MATCH 'tr:\"love\"'").all()).toHaveLength(2);
+    expect(db.query("SELECT rowid FROM rows_fts WHERE rows_fts MATCH 'src:\"stelle\"'").all()).toHaveLength(1);
+    expect(db.query<{ n: number }, []>("SELECT COUNT(*) AS n FROM notes").get()!.n).toBe(2);
+
+    const readMergedCorpusPara = (foldKey: string): Paradigm[] | null => {
+      const keysRow = db.query<{ v: string }, []>("SELECT v FROM meta WHERE k = 'para_cell_keys'").get();
+      const blk = db.query<{ body: Uint8Array }, [string]>(
+        "SELECT body FROM para_blocks WHERE first_fold <= ? ORDER BY first_fold DESC LIMIT 1",
+      ).get(foldKey);
+      if (!keysRow || !blk) return null;
+      const map = inflateBlock<CompactParadigm[]>(blk.body);
+      return map[foldKey] ? decodeCompactParadigmList(map[foldKey]!, JSON.parse(keysRow.v) as string[]) : null;
+    };
+    const { langRecords } = splitParadigmRecords(fullReaderPara);
+    expect(mergeParadigmLists(langRecords.get("amore") ?? [], readMergedCorpusPara("amore") ?? []))
+      .toEqual(fullReaderPara.get("amore")!);
+    expect(mergeParadigmLists(langRecords.get("stella") ?? [], readMergedCorpusPara("stella") ?? []))
+      .toEqual(fullReaderPara.get("stella")!);
+
+    // 3. Replace c1 with updated text ("bright meadow") -> old FTS term vanishes, new matches, integrity passes
+    const w1v2: Work = {
+      ...w1,
+      rows: [{
+        id: "1",
+        sides: {
+          it: [{ key: "u1", kind: "prose", lines: [[["amore", [0]], " ", ["selva", [1]], " ", ["stella", [2]]]] }],
+          en: [{ key: "e1", kind: "prose", lines: ["love in the bright meadow under a star"], notes: ["n1"] }],
+        },
+      }],
+    };
+    const wire1v2 = buildCorpusWirePack({
+      site, pack: ita, packId: "ita", collectionId: "c1", works: [w1v2],
+      lexicon: slice1.lexicon, corpusDict: slice1.corpusDict, corpusPara: slice1.corpusPara,
+    }).wireBytes;
+    const r1v2 = await ingestCorpusCollection(target, wire1v2, "sha-c1-v2", spelling, compress, decompress);
+    expect(r1v2.installedCollections).toEqual({ c1: "sha-c1-v2", c2: "sha-c2-v1" });
+    expect(db.query("SELECT rowid FROM rows_fts WHERE rows_fts MATCH 'tr:\"wood\"'").all()).toHaveLength(0);
+    expect(db.query("SELECT rowid FROM rows_fts WHERE rows_fts MATCH 'tr:\"meadow\"'").all()).toHaveLength(1);
+    expect(db.query<{ count: number }, []>("SELECT count FROM lemmas WHERE lemma = 'amore'").get()!.count).toBe(2);
+    expect(() => db.exec("INSERT INTO rows_fts(rows_fts) VALUES('integrity-check')")).not.toThrow();
+
+    // 4. Remove c2 -> only c1 remains, c2 FTS/postings/dict/para are gone, stella drops below 2 attested cells, FTS integrity still passes
+    const rem = await removeCorpusCollection(target, "c2", spelling, compress, decompress);
+    expect(rem.remainingWorks).toBe(1);
+    expect(rem.installedCollections).toEqual({ c1: "sha-c1-v2" });
+    expect(db.query<{ count: number }, []>("SELECT count FROM lemmas WHERE lemma = 'amore'").get()!.count).toBe(1);
+    expect(db.query("SELECT rowid FROM rows_fts WHERE rows_fts MATCH 'src:\"stelle\"'").all()).toHaveLength(0);
+    expect(mergeParadigmLists(langRecords.get("stella") ?? [], readMergedCorpusPara("stella") ?? [])).toEqual([]);
+    expect(mergeParadigmLists(langRecords.get("amore") ?? [], readMergedCorpusPara("amore") ?? [])![0]!.attested["|s"]!.amore).toBe(1);
+    expect(() => db.exec("INSERT INTO rows_fts(rows_fts) VALUES('integrity-check')")).not.toThrow();
     db.close();
   });
 });

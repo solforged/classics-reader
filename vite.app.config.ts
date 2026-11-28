@@ -19,6 +19,14 @@ function walkRelativeFiles(root: string, rel = ""): string[] {
   return out;
 }
 
+/** Excluded from eager SW install precache (still served & cached on first use via SW cache-first `/assets/`).
+ *  Drops unused sqlite-wasm worker stubs and rare/corpus-specific font subsets from first-visit install. */
+const SKIP_PRECACHE_RE = new RegExp([
+  "(?:^|/)sqlite3-(?:worker1|opfs-async-proxy)-",
+  "(?:^|/)(?:im-fell-english|uncial-antiqua|Monomakh-Regular|NotoSansGothic)-",
+  "(?:^|/)eb-garamond-(?:latin-ext|greek|greek-ext|cyrillic|cyrillic-ext|vietnamese)-",
+].join("|"), "i");
+
 /** Stamps a build-unique CACHE_NAME and precache asset list into dist/app/sw.js so offline relaunch
  *  always has sqlite3.wasm and every lazy language pack chunk cached, and old caches evict cleanly. */
 function stampServiceWorker(): Plugin {
@@ -33,7 +41,7 @@ function stampServiceWorker(): Plugin {
           && !f.endsWith(".map")
           && !f.endsWith(".woff")
           && !f.endsWith(".webp")
-          && !/cyrillic|vietnamese/i.test(f))
+          && !SKIP_PRECACHE_RE.test(f))
         .sort();
       const precache = ["./", ...files.map((f) => `./${f}`)];
       const hash = createHash("sha256");
@@ -70,7 +78,14 @@ function serveLocalPacks(): Plugin {
     const ext = extname(filePath);
     res.setHeader("Content-Type", ext === ".json" ? "application/json; charset=utf-8" : "application/octet-stream");
     res.setHeader("Content-Length", stat.size);
-    res.setHeader("Cache-Control", ext === ".json" ? "no-cache" : "public, max-age=3600");
+    res.setHeader(
+      "Cache-Control",
+      ext === ".json"
+        ? "no-cache"
+        : rel.endsWith(".pack.zst")
+          ? "public, max-age=31536000, immutable"
+          : "public, max-age=3600",
+    );
     res.setHeader("Access-Control-Allow-Origin", "*");
     res.setHeader("Access-Control-Expose-Headers", "Content-Length");
     createReadStream(filePath).pipe(res as unknown as NodeJS.WritableStream);

@@ -1,5 +1,5 @@
 // Shared application state, preferences, catalog/pack management, and navigation helpers.
-import type { CatalogReader, PackCatalog } from "../../src/lib/pack-codec";
+import type { CatalogCollection, CatalogReader, PackCatalog } from "../../src/lib/pack-codec";
 import { READERS, type ReaderId } from "../../src/sites/registry";
 import { db } from "./db.client";
 import type { BootInfo, InstallProgress, InstalledPackRecord } from "./protocol";
@@ -32,27 +32,78 @@ export function syncInstalled(records: InstalledPackRecord[]): void {
   appState.installedSet = new Set(records.map((r) => r.file));
 }
 
+export function getInstalledPack(file: string): InstalledPackRecord | undefined {
+  return appState.bootInfo?.installed.find((p) => p.file === file);
+}
+
 export function isReaderInstalled(readerId: string): boolean {
   return appState.installedSet.has(`corpus-${readerId}.db`);
+}
+
+export function isCollectionInstalled(readerId: string, collectionId: string): boolean {
+  const rec = getInstalledPack(`corpus-${readerId}.db`);
+  if (!rec) return false;
+  // Legacy monolithic corpus DBs have no `collections` map and include all collections.
+  if (!rec.collections) return true;
+  return Object.hasOwn(rec.collections, collectionId);
 }
 
 export function findCatalogReader(readerId: string): CatalogReader | undefined {
   return appState.catalog?.readers.find((r) => r.id === readerId);
 }
 
+export function findCollectionForWork(reader: CatalogReader | undefined, workSlug: string): CatalogCollection | undefined {
+  return reader?.collections?.find((c) => c.works.some((w) => w.slug === workSlug));
+}
+
+export function isWorkInstalled(readerId: string, workSlug: string): boolean {
+  if (!isReaderInstalled(readerId)) return false;
+  const reader = findCatalogReader(readerId);
+  if (!reader?.collections?.length) return true;
+  const col = findCollectionForWork(reader, workSlug);
+  return col ? isCollectionInstalled(readerId, col.id) : true;
+}
+
 /**
- * What updating an installed reader would download: its corpus pack and its language pack, each when the catalogue
- * lists a different build from the one installed. 0 when the reader is not installed or is current.
+ * Bytes to download to update one installed collection (plus its language pack if stale).
+ * Returns 0 when the collection is not installed or is current.
+ */
+export function collectionUpdateBytes(reader: CatalogReader, col: CatalogCollection): number {
+  const rec = getInstalledPack(reader.file);
+  if (!rec) return 0;
+  const cols = rec.collections;
+  if (cols && !Object.hasOwn(cols, col.id)) return 0;
+  const installedSha = cols ? cols[col.id] : "";
+  const colStale = Boolean(col.sha256 && installedSha !== col.sha256);
+  const language = appState.catalog?.languages[reader.pack];
+  const langRec = language ? getInstalledPack(language.file) : undefined;
+  const langStale = Boolean(language?.sha256 && langRec?.sha256 && langRec.sha256 !== language.sha256);
+  return (colStale ? col.zstBytes : 0) + (langStale ? language!.zstBytes : 0);
+}
+
+/**
+ * What updating an installed reader would download: its corpus pack (or stale installed collections)
+ * and its language pack when the catalogue lists a different build from the one installed.
  */
 export function readerUpdateBytes(reader: CatalogReader): number {
-  const installed = new Map(appState.bootInfo.installed.map((p) => [p.file, p.sha256]));
-  const stale = (pack: { file: string; sha256: string } | undefined) => {
-    const sha = pack && installed.get(pack.file);
-    return Boolean(pack?.sha256 && sha && sha !== pack.sha256);
-  };
-  if (!installed.has(reader.file)) return 0;
+  const rec = getInstalledPack(reader.file);
+  if (!rec) return 0;
   const language = appState.catalog?.languages[reader.pack];
-  return (stale(reader) ? reader.zstBytes : 0) + (stale(language) ? language!.zstBytes : 0);
+  const langRec = language ? getInstalledPack(language.file) : undefined;
+  const langStale = Boolean(language?.sha256 && langRec?.sha256 && langRec.sha256 !== language.sha256);
+
+  if (reader.collections?.length) {
+    let bytes = 0;
+    for (const col of reader.collections) {
+      if (rec.collections && !Object.hasOwn(rec.collections, col.id)) continue;
+      const installedSha = rec.collections ? rec.collections[col.id] : "";
+      if (col.sha256 && installedSha !== col.sha256) bytes += col.zstBytes;
+    }
+    return bytes + (langStale ? language!.zstBytes : 0);
+  }
+
+  const corpusStale = Boolean(reader.sha256 && rec.sha256 && rec.sha256 !== reader.sha256);
+  return (corpusStale ? reader.zstBytes : 0) + (langStale ? language!.zstBytes : 0);
 }
 
 export function packIdForReader(readerId: string): string {
@@ -82,6 +133,7 @@ export async function fetchCatalog(): Promise<PackCatalog | null> {
 export async function installReaderPack(
   reader: CatalogReader,
   onProgress?: (p: InstallProgress) => void,
+  options?: { onlyInstalled?: boolean },
 ): Promise<boolean> {
   if (!appState.catalog || appState.activeInstallReader) return false;
   const language = appState.catalog.languages[reader.pack];
@@ -89,7 +141,12 @@ export async function installReaderPack(
   appState.activeInstallReader = reader.id;
   const unsub = onProgress ? db.onProgress(onProgress) : null;
   try {
-    const installed = await db.call("installReader", { reader, language, packsBaseUrl: PACKS_BASE });
+    const installed = await db.call("installReader", {
+      reader,
+      language,
+      packsBaseUrl: PACKS_BASE,
+      ...(options?.onlyInstalled ? { onlyInstalled: true } : {}),
+    });
     syncInstalled(installed);
     return true;
   } catch (err) {
@@ -98,6 +155,45 @@ export async function installReaderPack(
   } finally {
     unsub?.();
     appState.activeInstallReader = null;
+  }
+}
+
+export async function installCollectionPack(
+  reader: CatalogReader,
+  collection: CatalogCollection,
+  onProgress?: (p: InstallProgress) => void,
+): Promise<boolean> {
+  if (!appState.catalog || appState.activeInstallReader) return false;
+  const language = appState.catalog.languages[reader.pack];
+  if (!language) return false;
+  appState.activeInstallReader = `${reader.id}:${collection.id}`;
+  const unsub = onProgress ? db.onProgress(onProgress) : null;
+  try {
+    const installed = await db.call("installCollection", {
+      readerId: reader.id,
+      collection,
+      language,
+      packsBaseUrl: PACKS_BASE,
+    });
+    syncInstalled(installed);
+    return true;
+  } catch (err) {
+    toast(`Download failed: ${err instanceof Error ? err.message : String(err)}`);
+    return false;
+  } finally {
+    unsub?.();
+    appState.activeInstallReader = null;
+  }
+}
+
+export async function removeCollectionPack(readerId: string, collectionId: string, packId: string): Promise<boolean> {
+  try {
+    const installed = await db.call("removeCollection", { readerId, collectionId, packId });
+    syncInstalled(installed);
+    return true;
+  } catch (err) {
+    toast(`Remove failed: ${err instanceof Error ? err.message : String(err)}`);
+    return false;
   }
 }
 

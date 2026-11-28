@@ -839,6 +839,28 @@ mark { background: var(--hit); color: inherit; padding: 0 1px; }
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+.toc-col-actions {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-family: var(--sans);
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+.toc-bulk-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+.toc-row.is-uninstalled .toc-title { color: var(--muted); }
+.toc-row.is-uninstalled:hover .toc-title { color: var(--accent); }
+.storage-sub-row td:first-child {
+  padding-left: 1.35rem;
+  font-size: 0.92em;
+  color: var(--muted);
+}
 
 /* ------------------------------------------------------------------ Reading Desk (3-zone critical edition) */
 .desk {
