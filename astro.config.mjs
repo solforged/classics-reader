@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "astro/config";
 import { READERS, readerId } from "./src/sites/registry.ts";
@@ -13,6 +14,12 @@ const base = process.env.BASE;
 if (base !== undefined && !base.endsWith(`/${reader}/`)) throw new Error(`BASE must end with /${reader}/, got "${base}"`);
 const library = base === undefined ? "" : base.slice(0, -reader.length - 1);
 
+// Private build data, inlined in the reader bundle so a cold lookup never fetches an index first.
+const shardRoutes = (kind) => {
+  const path = file(`./generated/${reader}/data/${kind}-routes.json`);
+  return existsSync(path) ? readFileSync(path, "utf8") : "undefined";
+};
+
 export default defineConfig({
   site: process.env.SITE ?? "https://classics-reader.solforged.io",
   base,
@@ -26,6 +33,8 @@ export default defineConfig({
     define: {
       "import.meta.env.PUBLIC_READER": JSON.stringify(reader),
       "import.meta.env.PUBLIC_LIBRARY": JSON.stringify(library),
+      "import.meta.env.LEX_SHARD_ROUTES": shardRoutes("lex"),
+      "import.meta.env.PARA_SHARD_ROUTES": shardRoutes("para"),
     },
     resolve: {
       alias: {

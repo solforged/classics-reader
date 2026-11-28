@@ -2,10 +2,12 @@
 // (src/sites/registry.ts). Shared code (src/lib, src/pages, src/scripts) reaches language-specific behaviour only
 // through `lang`, and each site's bundles contain only its own pack.
 import { pack } from "@reader/pack";
-import { shardFile } from "../lib/shard";
+import { shardFile, type ShardKind, type ShardRoutes } from "../lib/shard";
 import type { LanguagePack } from "./types";
 
 export const lang: LanguagePack = pack;
 
-/** Shard file name for a lemma; dictionary and table shards share it. */
-export const shardOf = (lemma: string) => shardFile(lang.fold(lemma));
+/** Shard file name for an already folded lemma in the active static reader. */
+export const shardOf = (key: string, kind: ShardKind) => shardFile(key, (kind === "lex"
+  ? import.meta.env.LEX_SHARD_ROUTES
+  : import.meta.env.PARA_SHARD_ROUTES) as ShardRoutes | undefined);
