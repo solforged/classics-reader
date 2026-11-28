@@ -9,7 +9,13 @@ interface Props {
 }
 
 const { works, start = 0 } = Astro.props;
-const roman = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+const NUMERALS: readonly (readonly [number, string])[] = [[50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]];
+/** n in Roman numerals (n < 90). */
+const roman = (n: number): string => {
+  let out = "";
+  for (const [value, numeral] of NUMERALS) for (; n >= value; n -= value) out += numeral;
+  return out;
+};
 const groups = GROUPS.map((name) => ({ name, works: works.filter((w) => w.group === name) })).filter((g) => g.works.length);
 ---
 
@@ -17,7 +23,7 @@ const groups = GROUPS.map((name) => ({ name, works: works.filter((w) => w.group 
   groups.map((group, gi) => (
     <section class="group">
       <h2>
-        <span class="num">{roman[start + gi]}.</span> {group.name}
+        <span class="num">{roman(start + gi + 1)}.</span> {group.name}
       </h2>
       <div class="grid">
         {group.works.map((w) => (
