@@ -2,7 +2,8 @@
 // and Codex Marianus with the token of its Greek New Testament (Tischendorf's text) that it translates. A reader's
 // build counts, for each lemma of its text, the Greek lemmas its tokens translate, and shows them as a dictionary
 // (λέγω in 884 of 1,022 places), each glossed from Dodson's lexicon of the Greek New Testament: for languages whose
-// dictionaries are thin, the Greek says what a word means where it is used.
+// dictionaries are thin, the Greek says what a word means where it is used. The Vulgate Reader counts the same way the
+// Septuagint's lemmas aligned with its Old Testament (corpora/vulgate/tools/septuagint.ts).
 import type { Article } from "../../../src/lib/dict";
 
 /** The lemma of each token of PROIEL's Greek New Testament (greek-nt.xml), by token id, without homograph numbers. */
@@ -77,12 +78,9 @@ export class GreekEquivalents {
   aligned = 0;
   tokens = 0;
 
-  constructor(private readonly greek: ReadonlyMap<string, string>) {}
-
-  /** Counts a token of the lemma keyed `key` with its alignment id; false when it renders no Greek token. */
-  add(key: string, alignment: string | undefined): boolean {
+  /** Counts a token of the lemma keyed `key` with the Greek lemma it renders; false when it renders none. */
+  add(key: string, lemma: string | undefined): boolean {
     this.tokens++;
-    const lemma = alignment === undefined ? undefined : this.greek.get(alignment);
     if (lemma === undefined) return false;
     this.aligned++;
     const counts = this.counts.get(key) ?? new Map<string, number>();
@@ -109,21 +107,21 @@ export class GreekEquivalents {
   }
 
   /** An article per Greek lemma shown, with its count and gloss. */
-  articles(key: string, glosses: DodsonLexicon): Article[] | undefined {
+  articles(key: string, glossOf: (lemma: string) => string | undefined): Article[] | undefined {
     const { lemmas, total } = this.shown(key);
     if (!lemmas.length) return undefined;
     return lemmas.map(([lemma, n]) => {
-      const gloss = glosses.gloss(lemma);
+      const gloss = glossOf(lemma);
       const where = n === total ? (n === 1 ? "in its one aligned place" : `in all ${n} aligned places`) : `in ${n} of ${total} aligned places`;
       return { head: lemma, sections: [{ grammar: where, ...(gloss ? { senses: [{ gloss: esc(gloss) }] } : {}) }] };
     });
   }
 
   /** The lexicon's gloss: the main Greek lemma and its English, "λέγω, to say". */
-  gloss(key: string, glosses: DodsonLexicon): string {
+  gloss(key: string, glossOf: (lemma: string) => string | undefined): string {
     const lemma = this.shown(key).lemmas[0]?.[0];
     if (!lemma) return "";
-    const gloss = glosses.gloss(lemma);
+    const gloss = glossOf(lemma);
     return gloss ? `${lemma}, ${gloss}` : lemma;
   }
 }

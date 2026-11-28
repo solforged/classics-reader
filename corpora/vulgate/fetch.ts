@@ -8,11 +8,12 @@ import { cacheDir, fetchPinned, keepWiktionary } from "../../scripts/core/fetch"
 import { parseProiel } from "../../scripts/core/proiel";
 import { lemmaSpellings } from "./latin";
 import { readClementine, type ClementineVerse } from "./lib/clementine";
-import { CLEMENTINE_SHA, KAIKKI_URL, SOURCES, WIKTIONARY_SHA } from "./sources";
+import { CLEMENTINE_SHA, KAIKKI_URL, SEPTUAGINT_SHA, SOURCES, WIKTIONARY_SHA } from "./sources";
 
 export const CACHE = cacheDir("vulgate");
 export const WIKTIONARY = join(import.meta.dir, "data", "wiktionary.jsonl");
 export const CLEMENTINE_DATA = join(import.meta.dir, "data", "clementine");
+export const SEPTUAGINT = join(import.meta.dir, "data", "septuagint.json.gz");
 
 /** The Clementine verses of data/clementine/, checked against CLEMENTINE_SHA. */
 export async function clementineVerses(): Promise<ClementineVerse[]> {
@@ -23,6 +24,27 @@ export async function clementineVerses(): Promise<ClementineVerse[]> {
   for (const text of texts) hasher.update(text);
   if (hasher.digest("hex") !== CLEMENTINE_SHA) throw new Error("data/clementine/ does not match CLEMENTINE_SHA in sources.ts");
   return texts.flatMap(readClementine);
+}
+
+/** The Old Testament beside the Septuagint (tools/septuagint.ts). */
+export interface SeptuagintAlignment {
+  /**
+   * The Latin verses paired with a verse of the Septuagint, by sent_id ("GEN 1.1"): lxx-morph's file and verse
+   * ("genesis 1:1"), and for each word of the Latin verse in order the lemma of the Greek word aligned with it, or "".
+   */
+  verses: Record<string, [string, string[]]>;
+  /** The gloss of each Greek lemma the alignment gives, where the Middle Liddell or the LSJ has one. */
+  glosses: Record<string, string>;
+}
+
+/** data/septuagint.json.gz, checked against SEPTUAGINT_SHA. */
+export async function septuagintAlignment(): Promise<SeptuagintAlignment> {
+  const text = new TextDecoder().decode(Bun.gunzipSync(await Bun.file(SEPTUAGINT).bytes()));
+  if (new Bun.CryptoHasher("sha256").update(text).digest("hex") !== SEPTUAGINT_SHA) {
+    throw new Error("data/septuagint.json.gz does not match SEPTUAGINT_SHA in sources.ts");
+  }
+  // Written by tools/septuagint.ts and pinned by its hash.
+  return JSON.parse(text) as SeptuagintAlignment;
 }
 
 if (import.meta.main) {

@@ -1,7 +1,7 @@
 ---
 // Sources and licences of the Vulgate Reader (src/pages/sources.astro).
 import { CLEMENTINE_ROWS, JOINED, PARTIAL, RENUMBER } from "./alignment";
-import { CLEMENTINE_SHA, MODEL, PROIEL_COMMIT, SOURCES, WIKTIONARY_SHA } from "./sources";
+import { CLEMENTINE_SHA, MODEL, PROIEL_COMMIT, SEPTUAGINT_SHA, SOURCES, WIKTIONARY_SHA } from "./sources";
 
 const pins = Object.entries(SOURCES).map(([file, [url, sha, member]]) => ({ file, url, sha, member }));
 ---
@@ -90,14 +90,48 @@ const pins = Object.entries(SOURCES).map(([file, [url, sha, member]]) => ({ file
     PROIEL aligns about four words in five of the Vulgate with the word of its Greek New Testament (Tischendorf’s text,
     <code>greek-nt.xml</code>, same commit and licence) that they translate. For each lemma the word panel lists the
     Greek lemmas its words translate, with how often. A Greek lemma is listed when it is the most frequent or renders at
-    least one word in twenty, and at least two; at most six are listed. The Old Testament and the Clementine verses of
-    the New have no alignment.
+    least one word in twenty, and at least two; at most six are listed. The Clementine verses of the New Testament have
+    no alignment.
   </dd>
   <dt>Jeffrey Dodson, <i>Greek Lexicon of the New Testament</i></dt>
   <dd>
     Each Greek lemma is glossed with the short definition of Dodson’s lexicon, which is in the public domain, from the
     <a href="https://github.com/biblicalhumanities/Dodson-Greek-Lexicon">Biblical Humanities repository</a>’s TEI
     (CC0), found by its headword or, failing that, by its headword without accents.
+  </dd>
+  <dt>The Septuagint beside the Old Testament</dt>
+  <dd>
+    Jerome translated most of the Old Testament from the Hebrew, so its Latin does not translate the Septuagint: the two
+    translate one text, but for the Psalms, which Jerome revised from the Greek, and the books the Vulgate keeps in the
+    Old Latin, which was translated from the Greek. For each lemma of the Old Testament the word panel lists the
+    Septuagint’s lemmas that stand in the same place, counted and chosen as in the New Testament. The Greek is Rahlfs’s
+    Septuagint (1935) as <a href="https://github.com/OpenScriptorium/lxx-morph">lxx-morph</a> (Seth Kushniryk,
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) analyses it, with the Septuagint Reader’s
+    corrections: Joshua and Judges in the text of Codex Vaticanus, Tobit in the longer text of Codex Sinaiticus,
+    Daniel, Susanna and Bel in Theodotion’s version, 2 Esdras for Esdras and Nehemias, and the Letter of Jeremiah for
+    Baruch 6.
+  </dd>
+  <dd>
+    <code>tools/septuagint.ts</code> aligned them once, and no one has checked its links word by word. The two number
+    most verses alike, but the Greek orders, divides or numbers whole passages otherwise (Jeremiah, 3 Kingdoms, Sirach,
+    the end of Exodus). So the verses of one number are paired first; then, from what those pairs show of which Latin
+    lemmas go with which Greek ones, each Latin verse is paired with the Greek verse of its book that best shares its
+    words, the verse after the last one’s if it does about as well. 26,499 of the 27,853 verses have a Greek verse,
+    4,147 of them under another number; most of the rest are in Tobit, Judith, Esther and Job, whose Latin and Greek
+    tell the story otherwise. Then IBM Model 1, trained both ways on the pairs, links a Latin word to the Greek word it
+    makes likeliest, nearer the same place in the verse, when that Greek word’s likeliest Latin word is it in turn; the
+    Greek article takes no part. 296,092 of the 490,111 Latin words, three in five, have a Greek word. A language model
+    checked a random sample of 1,000 links: 961 were right, 38 joined the Latin word to another word of the Greek verse,
+    and one stood in a Greek verse that is not the Latin’s, so about one link in twenty-five may be wrong. The links are
+    kept in
+    <code>corpora/vulgate/data/septuagint.json.gz</code> (SHA-256 <code>{SEPTUAGINT_SHA.slice(0, 12)}…</code>).
+  </dd>
+  <dt>The Middle Liddell and the LSJ</dt>
+  <dd>
+    The Septuagint’s lemmas are glossed as the Septuagint Reader glosses them, with the first translation in their
+    entry in the Middle Liddell or else the LSJ (Perseus Digital Library,
+    <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Names and the Hebrew words the
+    Septuagint transliterates have no gloss.
   </dd>
 </dl>
 
