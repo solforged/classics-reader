@@ -85,17 +85,64 @@ CREATE TABLE IF NOT EXISTS lookup_log (
   tok_idx INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_lookup_log_lang_lemma ON lookup_log(lang, lemma);
+CREATE INDEX IF NOT EXISTS idx_lookup_log_corpus_ts ON lookup_log(corpus_id, ts DESC);
 `;
 
-/**
- * Applies `USER_DB_SCHEMA` and idempotently migrates legacy `user.db` databases whose `cards` table
- * predates per-card FSRS columns (`due_at`, `stability`, `difficulty`, `reviewed_at`), carrying over
- * any existing lemma-level review schedule from `vocab`.
- */
-export function ensureUserDbSchema(adapter: {
-  exec: (sql: string) => void;
+export interface UserDbSqlAdapter {
+  exec: (sql: string, bind?: unknown[]) => void;
   tableColumns: (table: string) => readonly string[];
-}): void {
+}
+
+/**
+ * Re-keys user progress, bookmarks, saved cards, and lookup logs when a standalone reader merges
+ * into a multi-collection reader (e.g. `homer`/`pindar` -> `greek`). Idempotent and safe when both
+ * old and new `corpus_id` rows already exist.
+ */
+export function migrateMovedCorpora(
+  adapter: Pick<UserDbSqlAdapter, "exec">,
+  moved: Readonly<Record<string, { reader: string }>>,
+): void {
+  const entries = Object.entries(moved);
+  if (!entries.length) return;
+  adapter.exec("BEGIN");
+  try {
+    for (const [oldId, { reader: newId }] of entries) {
+      if (!oldId || !newId || oldId === newId) continue;
+      adapter.exec("UPDATE cards SET corpus_id = ? WHERE corpus_id = ?", [newId, oldId]);
+      adapter.exec("UPDATE lookup_log SET corpus_id = ? WHERE corpus_id = ?", [newId, oldId]);
+      adapter.exec(
+        "INSERT INTO progress (corpus_id, work_slug, last_cite, furthest_ord, updated_at) "
+        + "SELECT ?, work_slug, last_cite, furthest_ord, updated_at FROM progress WHERE corpus_id = ? "
+        + "ON CONFLICT(corpus_id, work_slug) DO UPDATE SET "
+        + "furthest_ord = MAX(progress.furthest_ord, excluded.furthest_ord), "
+        + "last_cite = CASE WHEN excluded.updated_at > progress.updated_at THEN excluded.last_cite ELSE progress.last_cite END, "
+        + "updated_at = MAX(progress.updated_at, excluded.updated_at)",
+        [newId, oldId],
+      );
+      adapter.exec("DELETE FROM progress WHERE corpus_id = ?", [oldId]);
+      adapter.exec(
+        "INSERT OR IGNORE INTO bookmarks (corpus_id, work_slug, cite, label, created_at) "
+        + "SELECT ?, work_slug, cite, label, created_at FROM bookmarks WHERE corpus_id = ?",
+        [newId, oldId],
+      );
+      adapter.exec("DELETE FROM bookmarks WHERE corpus_id = ?", [oldId]);
+    }
+    adapter.exec("COMMIT");
+  } catch (err) {
+    adapter.exec("ROLLBACK");
+    throw err;
+  }
+}
+
+/**
+ * Applies `USER_DB_SCHEMA`, idempotently migrates legacy `user.db` databases whose `cards` table
+ * predates per-card FSRS columns (`due_at`, `stability`, `difficulty`, `reviewed_at`), and
+ * optionally migrates `corpus_id` references for moved readers.
+ */
+export function ensureUserDbSchema(
+  adapter: UserDbSqlAdapter,
+  moved?: Readonly<Record<string, { reader: string }>>,
+): void {
   adapter.exec(USER_DB_SCHEMA);
   const cardCols = new Set(adapter.tableColumns("cards"));
   const addedDueAt = !cardCols.has("due_at");
@@ -114,6 +161,7 @@ export function ensureUserDbSchema(adapter: {
       + "WHERE due_at IS NULL",
     );
   }
+  if (moved) migrateMovedCorpora(adapter, moved);
 }
 
 export interface CompressedPackInfo {
@@ -797,32 +845,43 @@ export function rowSearchSource(
   const applyKey = (s: string) => {
     const k = searchKey(s);
     const out = searchContext ? searchContext(k) : k;
-    return out.replace(CJK_RUN, " $& ");
+    return out.replace(CJK_RUN, " $& ").replace(/\s+/gu, " ").trim();
   };
   const parts: string[] = [];
-  const segWords: string[] = [];
   for (const sideId of sourceSideIds) {
     const units = (row.sides[sideId] ?? []) as SourceUnit[];
     for (const unit of units) {
       for (const line of unit.lines) {
-        let lineText = "";
+        let surfaceLine = "";
+        let segLine = "";
+        let hasUsefulSeg = false;
         for (const piece of line) {
           if (typeof piece === "string") {
-            lineText += piece;
+            surfaceLine += piece;
+            segLine += piece;
             continue;
           }
-          lineText += piece[0];
+          surfaceLine += piece[0];
           const words = piece[1]
             .map((id) => analyses[id]!)
             .filter((a) => a[2] === "e" && a[3])
             .map((a) => a[3]!)
             .join(" ");
-          if (words && words !== piece[0]) segWords.push(words);
+          if (words && words !== piece[0] && applyKey(words) !== applyKey(piece[0])) {
+            segLine += words;
+            hasUsefulSeg = true;
+          } else {
+            segLine += piece[0];
+          }
         }
-        if (lineText) parts.push(applyKey(lineText));
+        const surfKey = surfaceLine ? applyKey(surfaceLine) : "";
+        if (surfKey) parts.push(surfKey);
+        if (hasUsefulSeg) {
+          const segKey = applyKey(segLine);
+          if (segKey && segKey !== surfKey) parts.push(segKey);
+        }
       }
     }
   }
-  if (segWords.length) parts.push(applyKey(segWords.join(" ")));
   return parts.join(" ").replace(/\s+/gu, " ").trim();
 }

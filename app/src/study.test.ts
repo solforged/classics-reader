@@ -57,10 +57,11 @@ describe("spaced repetition scheduler", () => {
     let now = 1_700_000_000_000;
     let state: ReviewState = { ...fresh };
     for (let i = 0; i < 5; i++) {
-      const next = scheduleReview(state, 3, now);
+      const reviewedAt = now;
+      const next = scheduleReview(state, 3, reviewedAt);
       expect(next.stability).toBeGreaterThan(state.stability ?? 0);
       now = next.dueAt;
-      state = { stability: next.stability, difficulty: next.difficulty, dueAt: next.dueAt, updatedAt: now, status: next.status };
+      state = { stability: next.stability, difficulty: next.difficulty, dueAt: next.dueAt, updatedAt: reviewedAt, status: next.status };
     }
     expect(state.status).toBe(VOCAB_KNOWN);
     expect(state.stability!).toBeGreaterThanOrEqual(21);
@@ -69,6 +70,26 @@ describe("spaced repetition scheduler", () => {
     expect(lapsed.status).toBe(VOCAB_LEARNING);
     expect(lapsed.stability).toBeLessThan(state.stability!);
     expect(lapsed.difficulty).toBeGreaterThan(state.difficulty!);
+  });
+
+  test("early same-day cramming (Practice saved) does not inflate stability or promote to Known", () => {
+    const t0 = 1_700_000_000_000;
+    const first = scheduleReview(fresh, 3, t0);
+    let state: ReviewState = {
+      stability: first.stability,
+      difficulty: first.difficulty,
+      dueAt: first.dueAt,
+      updatedAt: t0,
+      status: first.status,
+    };
+    // Press Good 5 times one minute apart right after reviewing.
+    for (let i = 1; i <= 5; i++) {
+      const now = t0 + i * 60_000;
+      const next = scheduleReview(state, 3, now);
+      state = { stability: next.stability, difficulty: next.difficulty, dueAt: next.dueAt, updatedAt: now, status: next.status };
+    }
+    expect(state.stability!).toBeLessThan(first.stability + 0.1);
+    expect(state.status).toBe(VOCAB_LEARNING);
   });
 
   test("formatInterval formats hours, days, months, and years", () => {
@@ -125,6 +146,29 @@ describe("FTS5 query builder & snippet highlighter", () => {
 
     const q3 = buildFtsQuery("عُمران", araPack.searchKey, araPack.searchContext);
     expect(q3.ftsQuery).toBe('"عمران"*');
+  });
+
+  test("preserves unfolded English translation terms in Latin, Italian, and Old Norse queries", () => {
+    // Latin folds v->u and j->i on src, but English translations stay unfolded.
+    const latTr = buildFtsQuery("love Juno", latPack.searchKey, latPack.searchContext, "tr");
+    expect(latTr.ftsQuery).toBe('tr:"love" tr:"juno"*');
+    expect(latTr.trTerms).toEqual(["love", "juno"]);
+
+    const latBoth = buildFtsQuery("love", latPack.searchKey, latPack.searchContext);
+    expect(latBoth.ftsQuery).toBe('(src:"loue"* OR tr:"love"*)');
+    expect(latBoth.terms).toEqual(["loue"]);
+    expect(latBoth.trTerms).toEqual(["love"]);
+
+    // Apostrophes and hyphens remain intact for unicode61 phrase matching on tr without trailing *.
+    const itaTr = buildFtsQuery("God's grace", itaPack.searchKey, itaPack.searchContext, "tr");
+    expect(itaTr.ftsQuery).toBe('tr:"god\'s" tr:"grace"*');
+    const nonTr = buildFtsQuery("well-known", nonPack.searchKey, nonPack.searchContext, "tr");
+    expect(nonTr.ftsQuery).toBe('tr:"well-known"');
+
+    // Translation snippet highlighting uses trTerms (matching "love", not "loue") and handles accents.
+    const trHtml = highlightSnippet("Fierce Juno's love for naïve Carthage.", latTr.trTerms);
+    expect(trHtml).toContain("<mark>Juno</mark>");
+    expect(trHtml).toContain("<mark>love</mark>");
   });
 
   test("highlights folded source matches with <mark>", () => {

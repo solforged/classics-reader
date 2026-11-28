@@ -96,12 +96,17 @@ export function scheduleReview(prev: ReviewState, rating: ReviewRating, nowMs = 
       difficulty = clamp(prevD + 1.1, 1, 10);
       stability = clamp(prevS * 0.35, 0.25, 30);
     } else {
-      difficulty = clamp(prevD + (3 - rating) * 0.55, 1, 10);
+      // Scale stability growth by elapsed fraction of the current interval so early cramming
+      // ("Practice saved") cannot multiply stability or promote cards to Known in seconds.
+      const elapsedFactor = Math.min(1, elapsedDays / Math.max(0.25, prevS));
+      difficulty = clamp(prevD + (3 - rating) * 0.55 * elapsedFactor, 1, 10);
       const difficultyFactor = 11 - difficulty;
       const recallBoost = Math.exp(0.9 * (1 - retrievability)) - 1;
       const ratingScale = rating === 2 ? 0.72 : rating === 3 ? 1.0 : 1.35;
-      const growth = 1 + Math.max(0.2, 0.22 * difficultyFactor * (0.6 + recallBoost)) * ratingScale;
-      const minNext = rating === 2 ? Math.max(prevS * 1.1, 0.5) : prevS + 0.5;
+      const fullGrowth = 1 + Math.max(0.2, 0.22 * difficultyFactor * (0.6 + recallBoost)) * ratingScale;
+      const growth = 1 + (fullGrowth - 1) * elapsedFactor;
+      const fullMinNext = rating === 2 ? Math.max(prevS * 1.1, 0.5) : prevS + 0.5;
+      const minNext = prevS + Math.max(0, fullMinNext - prevS) * elapsedFactor;
       stability = clamp(Math.max(minNext, prevS * growth), 0.25, 3650);
     }
   }
@@ -234,17 +239,26 @@ export function rankPassagesIPlusOne(
 // FTS5 query parsing & snippet highlighting
 
 const CJK_RUN = /\p{Script=Han}/gu;
+const EDGE_PUNCT = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu;
+const PLAIN_TOKEN = /^[\p{L}\p{N}]+$/u;
+
+/** Plain accent-insensitive lowercase folding for unfolded translation text (`rows_fts.tr`). */
+const foldTranslation = (text: string): string =>
+  text.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
 
 export interface ParsedSearchQuery {
-  /** Raw normalized terms for highlighting (folded via `searchKey`). */
+  /** Folded source-side terms for highlighting `srcText` (folded via `searchKey`). */
   terms: string[];
+  /** Plain translation-side terms for highlighting `trText` (without source-specific folds like Latin v→u). */
+  trTerms: string[];
   /** Safe FTS5 MATCH expression (column-filtered when `column` is set), or "" if query has no searchable tokens. */
   ftsQuery: string;
 }
 
 /**
- * Converts a user's search string into a safe SQLite FTS5 MATCH expression matching the pack's `rowSearchSource`
- * folding (including CJK Han character splitting). Never throws FTS5 syntax errors on punctuation or keywords.
+ * Converts a user's search string into a safe SQLite FTS5 MATCH expression matching `rows_fts.src`
+ * (pack-folded + Han-spaced) and `rows_fts.tr` (unfolded English/translation text).
+ * Never throws FTS5 syntax errors on punctuation or keywords.
  */
 export function buildFtsQuery(
   rawQuery: string,
@@ -256,7 +270,14 @@ export function buildFtsQuery(
     const k = searchKey(s);
     return searchContext ? searchContext(k) : k;
   };
+  const makeToken = (text: string, isPhrase: boolean, isLast: boolean): string => {
+    const escaped = text.replaceAll('"', '""');
+    const prefix = !isPhrase && isLast && PLAIN_TOKEN.test(text) && text.length >= 2 ? "*" : "";
+    return `"${escaped}"${prefix}`;
+  };
+
   const terms: string[] = [];
+  const trTerms: string[] = [];
   const clauses: string[] = [];
   const matches = [...rawQuery.matchAll(/"([^"]+)"|“([^”]+)”|(\S+)/g)];
 
@@ -265,22 +286,32 @@ export function buildFtsQuery(
     const isPhrase = m[1] !== undefined || m[2] !== undefined;
     const raw = (m[1] ?? m[2] ?? m[3] ?? "").trim();
     if (!raw) continue;
-
-    const folded = applyKey(raw).replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
-    if (!folded) continue;
-    terms.push(folded);
-
-    // For FTS5, mirror `rowSearchSource` by spacing Han characters and escaping double quotes.
-    const ftsText = folded.replace(CJK_RUN, " $& ").replace(/\s+/gu, " ").trim();
-    if (!ftsText) continue;
-    const escaped = ftsText.replaceAll('"', '""');
     const isLast = i === matches.length - 1;
-    const prefix = !isPhrase && isLast && !/\s/.test(ftsText) && ftsText.length >= 2 ? "*" : "";
-    const token = `"${escaped}"${prefix}`;
-    clauses.push(column ? `${column}:${token}` : token);
+
+    const srcFolded = applyKey(raw).replace(EDGE_PUNCT, "");
+    const trFolded = foldTranslation(raw).replace(EDGE_PUNCT, "");
+    if (srcFolded) terms.push(srcFolded);
+    if (trFolded) trTerms.push(trFolded);
+
+    const srcFts = srcFolded.replace(CJK_RUN, " $& ").replace(/\s+/gu, " ").trim();
+    const trFts = trFolded.replace(CJK_RUN, " $& ").replace(/\s+/gu, " ").trim();
+
+    if (column === "src") {
+      if (srcFts) clauses.push(`src:${makeToken(srcFts, isPhrase, isLast)}`);
+    } else if (column === "tr") {
+      if (trFts) clauses.push(`tr:${makeToken(trFts, isPhrase, isLast)}`);
+    } else if (srcFts && trFts) {
+      const srcTok = makeToken(srcFts, isPhrase, isLast);
+      const trTok = makeToken(trFts, isPhrase, isLast);
+      clauses.push(srcTok === trTok ? srcTok : `(src:${srcTok} OR tr:${trTok})`);
+    } else if (srcFts) {
+      clauses.push(`src:${makeToken(srcFts, isPhrase, isLast)}`);
+    } else if (trFts) {
+      clauses.push(`tr:${makeToken(trFts, isPhrase, isLast)}`);
+    }
   }
 
-  return { terms, ftsQuery: clauses.join(" ") };
+  return { terms, trTerms, ftsQuery: clauses.join(" ") };
 }
 
 const escHtml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -295,14 +326,16 @@ function keyCharacters(text: string, foldFn: (ch: string) => string, contextFn?:
   let key = "";
   const start: number[] = [];
   const end: number[] = [];
-  for (let i = 0; i < text.length; i++) {
-    const ch = text[i]!;
+  let i = 0;
+  for (const ch of text) {
+    const next = i + ch.length;
     const k = /\s/.test(ch) ? " " : foldFn(ch);
     for (let j = 0; j < k.length; j++) {
       start.push(i);
-      end.push(i + 1);
+      end.push(next);
     }
     key += k;
+    i = next;
   }
   return { key: contextFn ? contextFn(key) : key, start, end };
 }
@@ -319,7 +352,7 @@ export function highlightSnippet(
 ): string {
   const clean = text.replaceAll(SIDE_SEP, " ").replaceAll(UNIT_SEP, " ").replace(/\n+/g, " ").replace(/\s+/g, " ").trim();
   if (!clean) return "";
-  const foldFn = pack ? pack.searchKey : (ch: string) => ch.toLowerCase();
+  const foldFn = pack ? pack.searchKey : foldTranslation;
   const keyed = keyCharacters(clean, foldFn, pack?.searchContext);
   const spans: [number, number][] = [];
 
