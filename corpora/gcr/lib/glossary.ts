@@ -4408,6 +4408,1391 @@ const ITEMS: readonly GlossaryItem[] = [
     pos: "verb",
     gloss: "to cross over, pass across to the other side",
   },
+  // Waves 7–8 — Moeller van den Bruck (Potsdam, Stil, Gilly, Reaktionär, Konservativ)
+  {
+    head: "Klassizität",
+    pos: "noun",
+    gloss: "classicism, classical clarity and timeless formal rigor (Moeller’s ideal of authentic northern classicism as opposed to academic imitation)",
+  },
+  {
+    head: "Palladio",
+    pos: "noun",
+    gloss: "Andrea Palladio (1508–1580), Venetian Renaissance architect whose classical temple fronts and harmonic proportions profoundly shaped Prussian architecture from Knobelsdorff to Gilly",
+  },
+  {
+    head: "Gontard",
+    pos: "noun",
+    gloss: "Carl von Gontard (1731–1791), Prussian court architect under Frederick the Great who designed Potsdam’s Communs, town houses, and Berlin’s Gendarmenmarkt domes",
+  },
+  {
+    head: "Zierat",
+    pos: "noun",
+    gloss: "ornament, decorative embellishment (contrasted by Moeller and Gentz with structural architectural necessity)",
+  },
+  {
+    head: "idealisch",
+    pos: "adjective",
+    gloss: "ideal, elevated toward classical or spiritual perfection (archaic/Goethean form of ideal, favored by Moeller)",
+  },
+  {
+    head: "Glume",
+    pos: "noun",
+    gloss: "Johann Georg Glume (1679–1765) and his son Friedrich Christian Glume (1714–1752), Prussian sculptors of the Frederician era in Berlin and Potsdam",
+  },
+  {
+    head: "Schauseite",
+    pos: "noun",
+    gloss: "show-front, display façade of a building (contrasted with its structural interior or utilitarian sides)",
+  },
+  {
+    head: "fritzisch",
+    pos: "adjective",
+    gloss: "Frederician, devoted to or characteristic of Frederick the Great (“der Alte Fritz”)",
+  },
+  {
+    head: "Palladianer",
+    pos: "noun",
+    gloss: "Palladian, architect or theorist following the classical proportions of Andrea Palladio",
+  },
+  {
+    head: "Monumentalität",
+    pos: "noun",
+    gloss: "monumentality, architectural grandeur and enduring mass",
+  },
+  {
+    head: "Zeitgeschmack",
+    pos: "noun",
+    gloss: "taste of the age, prevailing aesthetic fashion of a historical period",
+  },
+  {
+    head: "Ornamentik",
+    pos: "noun",
+    gloss: "ornamentation, system of decorative motifs in architecture and applied art",
+  },
+  {
+    head: "Nahl",
+    pos: "noun",
+    gloss: "Johann August Nahl the Elder (1710–1781), sculptor and master of Frederician Rococo interior decoration at Sanssouci, Charlottenburg, and the Potsdam City Palace",
+  },
+  {
+    head: "Landstadt",
+    pos: "noun",
+    gloss: "country town, provincial agrarian town of the Mark Brandenburg",
+  },
+  {
+    head: "Vitruvianer",
+    pos: "noun",
+    gloss: "Vitruvian, architect adhering strictly to the classical canons of Vitruvius",
+  },
+  {
+    head: "Baugedanke",
+    pos: "noun",
+    gloss: "architectural idea, guiding structural conception of a building",
+  },
+  {
+    head: "Ortsgeist",
+    pos: "noun",
+    gloss: "spirit of place (genius loci), local historical and atmospheric character",
+  },
+  {
+    head: "Grenadier",
+    pos: "noun",
+    gloss: "grenadier, elite Prussian infantryman (especially the tall “Lange Kerls” of Frederick William I’s Potsdam regiment)",
+  },
+  {
+    head: "Bauzweck",
+    pos: "noun",
+    gloss: "building purpose, practical function governing architectural form",
+  },
+  {
+    head: "potsdamisch",
+    pos: "adjective",
+    gloss: "Potsdamian, characteristic of Potsdam’s austere Frederician soldier-city style",
+  },
+  {
+    head: "Soldatenstadt",
+    pos: "noun",
+    gloss: "soldier-city, Moeller’s epithet for Potsdam as forged under Frederick William I and Frederick the Great",
+  },
+  {
+    head: "Watteau",
+    pos: "noun",
+    gloss: "Antoine Watteau (1684–1721), French Rococo painter whose fêtes galantes Frederick the Great collected passionately at Sanssouci",
+  },
+  {
+    head: "Vedute",
+    pos: "noun",
+    gloss: "veduta, detailed architectural or urban landscape painting or engraving",
+  },
+  {
+    head: "Pilaster",
+    pos: "noun",
+    gloss: "pilaster, flat rectangular ornamental column projecting slightly from a wall",
+  },
+  {
+    head: "zopfig",
+    pos: "adjective",
+    gloss: "pigtail-styled, stiffly austere or pedantic (pertaining to Prussian Zopfstil)",
+  },
+  {
+    head: "Dachfirst",
+    pos: "noun",
+    gloss: "roof ridge, topmost horizontal line of a pitched roof",
+  },
+  {
+    head: "Großheit",
+    pos: "noun",
+    gloss: "grandeur, sublime simplicity and monumental breadth (Winckelmannian aesthetic term)",
+  },
+  {
+    head: "Zeitstil",
+    pos: "noun",
+    gloss: "period style, formal idiom characteristic of a specific historical epoch",
+  },
+  {
+    head: "Kronprinzenzeit",
+    pos: "noun",
+    gloss: "crown-prince years, specifically Frederick the Great’s formative years at Rheinsberg (1736–1740)",
+  },
+  {
+    head: "Marly",
+    pos: "noun",
+    gloss: "Château de Marly (Louis XIV’s pavilion retreat) and Frederick William I’s austere “Marly” kitchen-garden at Potsdam",
+  },
+  {
+    head: "Gillykreis",
+    pos: "noun",
+    gloss: "Gilly circle, the generation of Berlin classicist architects around Friedrich Gilly (including Gentz and Schinkel)",
+  },
+  {
+    head: "Gillymotiv",
+    pos: "noun",
+    gloss: "Gilly motif, signature cubical or arched architectural motif pioneered by Friedrich Gilly",
+  },
+  {
+    head: "Siegestor",
+    pos: "noun",
+    gloss: "triumphal gate, victory arch (such as Gilly’s projected monument to Frederick the Great)",
+  },
+  {
+    head: "friederizianisch",
+    pos: "adjective",
+    gloss: "Frederician, pertaining to the reign, art, and culture of Frederick II of Prussia (1740–1786)",
+  },
+  {
+    head: "Soldatenstil",
+    pos: "noun",
+    gloss: "soldier-style, Moeller’s term for Potsdam’s stripped, disciplined urban architecture",
+  },
+  {
+    head: "Putzbau",
+    pos: "noun",
+    gloss: "plastered masonry building (stuccoed brick architecture typical of Brandenburg-Prussia)",
+  },
+  {
+    head: "Propretät",
+    pos: "noun",
+    gloss: "neatness, trim cleanliness and orderly finish (18th-century Prussian civic ideal, from French propreté)",
+  },
+  {
+    head: "Tafelrunde",
+    pos: "noun",
+    gloss: "Round Table, especially Frederick the Great’s philosophical dinner circle at Sanssouci",
+  },
+  {
+    head: "rokokohaft",
+    pos: "adjective",
+    gloss: "rococo-like, playful and curved in the manner of 18th-century Rococo",
+  },
+  {
+    head: "Regence",
+    pos: "noun",
+    gloss: "Régence style, French transitional decorative style between Baroque and Rococo (1715–1723)",
+  },
+  {
+    head: "Palladeske",
+    pos: "noun",
+    gloss: "Palladian manner or form, classical architectural idiom derived from Palladio",
+  },
+  {
+    head: "Palladiomotiv",
+    pos: "noun",
+    gloss: "Palladian motif (Serlian arch: a central semicircular arch flanked by two lintelled side openings)",
+  },
+  {
+    head: "Schinkelstil",
+    pos: "noun",
+    gloss: "Schinkel style, Karl Friedrich Schinkel’s austere Berlin neoclassicism",
+  },
+  {
+    head: "Marmorpalais",
+    pos: "noun",
+    gloss: "Marble Palace, early neoclassical royal palace on the Heiliger See in Potsdam (built 1787–1792 under Gontard and Langhans)",
+  },
+  {
+    head: "akropolisch",
+    pos: "adjective",
+    gloss: "acropolis-like, evoking the elevated temple architecture of the Athenian Acropolis",
+  },
+  {
+    head: "Stabwerk",
+    pos: "noun",
+    gloss: "tracery, slender decorative stone or wood barwork and moldings",
+  },
+  {
+    head: "spartiatisch",
+    pos: "adjective",
+    gloss: "Spartan, sternly disciplined and austere in the manner of ancient Sparta",
+  },
+  {
+    head: "Zopfhaus",
+    pos: "noun",
+    gloss: "Zopfstil house, plain and orderly 18th-century Prussian burgher house",
+  },
+  {
+    head: "Baugesetz",
+    pos: "noun",
+    gloss: "law of building, governing structural and proportional principle of architecture",
+  },
+  {
+    head: "Heerwesen",
+    pos: "noun",
+    gloss: "military system, army organization and institutions",
+  },
+  {
+    head: "Selbstzucht",
+    pos: "noun",
+    gloss: "self-discipline, austere mastery over oneself",
+  },
+  {
+    head: "Führergedanke",
+    pos: "noun",
+    gloss: "leadership idea, principle of personal political leadership (contrasted by Moeller with parliamentary party rule)",
+  },
+  {
+    head: "Staatsgedanke",
+    pos: "noun",
+    gloss: "state idea, overarching political conception of the state and its historical mission",
+  },
+  {
+    head: "Sowjetstaat",
+    pos: "noun",
+    gloss: "Soviet state, Bolshevist Russia after 1917",
+  },
+  {
+    head: "Fortschrittsgedanke",
+    pos: "noun",
+    gloss: "idea of progress, Enlightenment-liberal faith in linear historical improvement",
+  },
+  {
+    head: "Wiederanknüpfung",
+    pos: "noun",
+    gloss: "reconnection, re-linking a broken historical continuity to enduring national traditions",
+  },
+  {
+    head: "Konservativität",
+    pos: "noun",
+    gloss: "conservativeness, cautious inclination to preserve existing conditions (distinguished by Moeller from creative Konservativismus)",
+  },
+  {
+    head: "Reaktionärtum",
+    pos: "noun",
+    gloss: "reactionary mindset, sterile clinging to vanished political forms (contrasted by Moeller with true conservatism)",
+  },
+  {
+    head: "Rückgängigmachung",
+    pos: "noun",
+    gloss: "undoing, attempted reversal of accomplished historical events",
+  },
+  {
+    head: "Freiheitskrieg",
+    pos: "noun",
+    gloss: "War of Liberation (specifically the German Befreiungskriege of 1813–1815 against Napoleon)",
+  },
+  {
+    head: "Abwehrkampf",
+    pos: "noun",
+    gloss: "defensive struggle (especially German post-1918 defense against Versailles and the Ruhr occupation)",
+  },
+  {
+    head: "raumpolitisch",
+    pos: "adjective",
+    gloss: "geopolitical, spatial-political, concerning territorial space and continental power",
+  },
+  {
+    head: "Staatsbegriff",
+    pos: "noun",
+    gloss: "concept of the state",
+  },
+  {
+    head: "Staatslehre",
+    pos: "noun",
+    gloss: "theory or doctrine of the state (political-constitutional jurisprudence)",
+  },
+  {
+    head: "Tragekraft",
+    pos: "noun",
+    gloss: "load-bearing capacity, sustaining strength (variant of Tragkraft)",
+  },
+  {
+    head: "Revolutionsdemokrat",
+    pos: "noun",
+    gloss: "revolutionary democrat (Moeller’s label for the Weimar founders of 1918–1919)",
+  },
+  {
+    head: "Rätegedanke",
+    pos: "noun",
+    gloss: "council idea, workers’ and soldiers’ councils (Räte) model of political representation",
+  },
+  {
+    head: "Massenzeitalter",
+    pos: "noun",
+    gloss: "age of the masses, modern epoch of mass politics and industrial urbanization",
+  },
+  {
+    head: "Ententekapitalismus",
+    pos: "noun",
+    gloss: "Entente capitalism, Western Allied financial and industrial power imposing Versailles reparations",
+  },
+  {
+    head: "schwarzrotgelb",
+    pos: "adjective",
+    gloss: "black-red-gold (rendered polemically by Moeller as “black-red-yellow”), colors of the Weimar Republic",
+  },
+  {
+    head: "führerlos",
+    pos: "adjective",
+    gloss: "leaderless, lacking decisive political direction",
+  },
+  {
+    head: "Volksteil",
+    pos: "noun",
+    gloss: "segment or portion of the people or nation",
+  },
+  {
+    head: "Kampfstellung",
+    pos: "noun",
+    gloss: "battle position, militant stance",
+  },
+  {
+    head: "Proletarisierung",
+    pos: "noun",
+    gloss: "proletarianization, reduction of broader social strata to propertyless wage labor",
+  },
+  {
+    head: "weltrevolutionär",
+    pos: "adjective",
+    gloss: "world-revolutionary, aiming at global social upheaval",
+  },
+  {
+    head: "Unbedingtheit",
+    pos: "noun",
+    gloss: "unconditionality, absolute uncompromising resolve",
+  },
+  {
+    head: "Heiligung",
+    pos: "noun",
+    gloss: "sanctification, hallowing",
+  },
+  {
+    head: "Überhebung",
+    pos: "noun",
+    gloss: "hubris, arrogant presumption",
+  },
+  {
+    head: "Unernst",
+    pos: "noun",
+    gloss: "lack of seriousness, frivolity",
+  },
+  {
+    head: "Rückgefühl",
+    pos: "noun",
+    gloss: "backward-looking sentiment, nostalgia for a vanished past",
+  },
+  {
+    head: "Folgeerscheinung",
+    pos: "noun",
+    gloss: "secondary phenomenon, consequence (contrasted by Moeller with Ursprungserscheinung)",
+  },
+  {
+    head: "Vorbestimmung",
+    pos: "noun",
+    gloss: "predetermination, historical destiny",
+  },
+  {
+    head: "Grundsätzlichkeit",
+    pos: "noun",
+    gloss: "principledness, insistence on fundamental principles",
+  },
+  {
+    head: "Primitivität",
+    pos: "noun",
+    gloss: "primitiveness, elemental simplicity and unspoiled formal directness",
+  },
+  // Waves 7–8 — Ernst Jünger (Das abenteuerliche Herz, 1. Fassung, I–II)
+  {
+    head: "Stereoskopie",
+    pos: "noun",
+    gloss: "stereoscopy, Jünger’s aesthetic method of dual vision combining exact empirical precision with magical depth",
+  },
+  {
+    head: "Gastrosophie",
+    pos: "noun",
+    gloss: "gastrosophy, philosophical connoisseurship of food, wine, and sensual refinement (after Eugen Baron von Vaerst)",
+  },
+  {
+    head: "Nachtseite",
+    pos: "noun",
+    gloss: "night-side, the nocturnal, dreamlike, unconscious realm of existence (echoing Romantic Nachtseite der Naturwissenschaft, contrasted with Tagseite)",
+  },
+  {
+    head: "Tagseite",
+    pos: "noun",
+    gloss: "day-side, the waking, rational, visible aspect of life (contrasted with Nachtseite)",
+  },
+  {
+    head: "Merkzeichen",
+    pos: "noun",
+    gloss: "distinctive mark, telltale sign, cipher revealing hidden significance",
+  },
+  {
+    head: "orphisch",
+    pos: "adjective",
+    gloss: "Orphic, pertaining to Orpheus or to dark, initiatory, mythic poetry and insight",
+  },
+  {
+    head: "Innigkeit",
+    pos: "noun",
+    gloss: "inwardness, deep heartfelt intimacy and spiritual fervor",
+  },
+  {
+    head: "Sindbad",
+    pos: "noun",
+    gloss: "Sinbad the Sailor, legendary voyager of the Arabian Nights invoked by Jünger as archetype of adventure",
+  },
+  {
+    head: "Nachtstunde",
+    pos: "noun",
+    gloss: "night hour, nocturnal vigil",
+  },
+  {
+    head: "Kaminfeuer",
+    pos: "noun",
+    gloss: "hearth fire, open fireplace blaze",
+  },
+  {
+    head: "strohgedeckt",
+    pos: "adjective",
+    gloss: "thatch-roofed, covered with straw thatch",
+  },
+  {
+    head: "Entäußerung",
+    pos: "noun",
+    gloss: "externalization, self-divestment, pouring outward of inward spirit",
+  },
+  {
+    head: "Vergeistigung",
+    pos: "noun",
+    gloss: "spiritualization, sublimation of material or sensory life into spirit",
+  },
+  {
+    head: "Unerträglichkeit",
+    pos: "noun",
+    gloss: "unbearability, intolerable extremity",
+  },
+  // Waves 7–8 — Hans Freyer (Soziologie als Wirklichkeitswissenschaft, Ch. II §§ 4–9)
+  {
+    head: "Idealtypus",
+    pos: "noun",
+    gloss: "ideal type: Max Weber’s heuristic conceptual construct formed by one-sidedly accentuating rational or historical traits to compare against concrete social reality",
+  },
+  {
+    head: "idealtypisch",
+    pos: "adjective",
+    gloss: "ideal-typical, constructed as or pertaining to a Weberian Idealtypus",
+  },
+  {
+    head: "Rationalisierung",
+    pos: "noun",
+    gloss: "rationalization: in Max Weber and Freyer, the modern historical process of disenchantment and systematic calculation across economy, administration, and conduct",
+  },
+  {
+    head: "Wertfreiheit",
+    pos: "noun",
+    gloss: "value-freedom: Max Weber’s methodological postulate separating empirical social science from normative value-judgments (critiqued by Freyer in Ch. II § 9)",
+  },
+  {
+    head: "wertmäßig",
+    pos: "adjective",
+    gloss: "value-related, in terms of values or evaluative criteria",
+  },
+  {
+    head: "Wesenwille",
+    pos: "noun",
+    gloss: "essential will / natural will: Ferdinand Tönnies’s foundational concept for the organic, affective will grounding Gemeinschaft (contrasted with Kürwille)",
+  },
+  {
+    head: "Troeltsch",
+    pos: "noun",
+    gloss: "Ernst Troeltsch (1865–1923), German Protestant theologian, philosopher of history, and sociologist of religion closely linked with Max Weber",
+  },
+  {
+    head: "Windelband",
+    pos: "noun",
+    gloss: "Wilhelm Windelband (1848–1915), Neo-Kantian founder of the Baden school who distinguished nomothetic natural sciences from idiographic historical sciences",
+  },
+  {
+    head: "geschichtswissenschaftlich",
+    pos: "adjective",
+    gloss: "pertaining to historical science or historiography",
+  },
+  {
+    head: "kulturwissenschaftlich",
+    pos: "adjective",
+    gloss: "pertaining to the cultural sciences (Kulturwissenschaften)",
+  },
+  {
+    head: "Bildungsprinzip",
+    pos: "noun",
+    gloss: "formative principle, structural principle governing concept formation or historical development",
+  },
+  {
+    head: "Gesetzesbegriff",
+    pos: "noun",
+    gloss: "law-concept, generalizing nomothetic concept formulating universal regularities (contrasted with Individualbegriff)",
+  },
+  {
+    head: "Individualbegriff",
+    pos: "noun",
+    gloss: "individual concept, idiographic historical concept capturing a unique configuration (Windelband-Rickert methodology)",
+  },
+  {
+    head: "Geschichtsbild",
+    pos: "noun",
+    gloss: "picture or conception of history",
+  },
+  {
+    head: "formallogisch",
+    pos: "adjective",
+    gloss: "formal-logical, adhering purely to abstract formal logic apart from historical content",
+  },
+  {
+    head: "Totalität",
+    pos: "noun",
+    gloss: "totality, concrete historical whole (key dialectical category in Hegel, Marx, and Freyer)",
+  },
+  {
+    head: "Typologie",
+    pos: "noun",
+    gloss: "typology, systematic classification of social or historical types",
+  },
+  {
+    head: "Gemeinschaftserlebnis",
+    pos: "noun",
+    gloss: "experience of community, lived inner sense of communal belonging (Alfred Vierkandt)",
+  },
+  {
+    head: "Kulturleben",
+    pos: "noun",
+    gloss: "cultural life, the concrete totality of cultural creation",
+  },
+  {
+    head: "Gesamtform",
+    pos: "noun",
+    gloss: "overall form, encompassing structural configuration",
+  },
+  {
+    head: "Willensform",
+    pos: "noun",
+    gloss: "form of will, structured mode of human willing (Tönnies’s Wesenwille and Kürwille)",
+  },
+  {
+    head: "Universalwissenschaft",
+    pos: "noun",
+    gloss: "universal science, overarching science claiming to unify all domains of social or historical knowledge",
+  },
+  {
+    head: "Wissenschaftsgeschichte",
+    pos: "noun",
+    gloss: "history of science or scholarship",
+  },
+  {
+    head: "Handlungsform",
+    pos: "noun",
+    gloss: "form of action, structured pattern of social conduct",
+  },
+  {
+    head: "Existenzweise",
+    pos: "noun",
+    gloss: "mode of existence, concrete way of being in historical reality",
+  },
+  {
+    head: "gegenstandsgerecht",
+    pos: "adjective",
+    gloss: "true to the subject matter, methodologically adequate to its object",
+  },
+  {
+    head: "wesensmäßig",
+    pos: "adjective",
+    gloss: "essential, pertaining to inner essence or nature",
+  },
+  {
+    head: "zeitentrückt",
+    pos: "adjective",
+    gloss: "removed from time, timeless, abstracted from historical flux",
+  },
+  {
+    head: "Gegenwartswissenschaft",
+    pos: "noun",
+    gloss: "science of the present, Freyer’s characterization of sociology as anchored in contemporary historical reality",
+  },
+  {
+    head: "Gesellschaftsgestaltung",
+    pos: "noun",
+    gloss: "shaping or formation of society",
+  },
+  {
+    head: "Kulturwirklichkeit",
+    pos: "noun",
+    gloss: "cultural reality, historically concrete world of culture",
+  },
+  {
+    head: "Geschichtsbetrachtung",
+    pos: "noun",
+    gloss: "historical contemplation, way of viewing history",
+  },
+  {
+    head: "Generalisation",
+    pos: "noun",
+    gloss: "generalization, abstraction from individual cases to universal concepts",
+  },
+  {
+    head: "Kulturwertung",
+    pos: "noun",
+    gloss: "cultural valuation, evaluative reference to prevailing cultural values (Rickert and Max Weber)",
+  },
+  {
+    head: "Grundintention",
+    pos: "noun",
+    gloss: "fundamental intention, guiding cognitive aim of a thinker or discipline",
+  },
+  {
+    head: "Ordnungsprinzip",
+    pos: "noun",
+    gloss: "ordering principle, organizing criterion of a conceptual system",
+  },
+  {
+    head: "Religionssoziologie",
+    pos: "noun",
+    gloss: "sociology of religion (notably Max Weber’s comparative studies of world religions and economic ethics)",
+  },
+  {
+    head: "Begriffspaar",
+    pos: "noun",
+    gloss: "conceptual pair, antithetical dyad (such as Tönnies’s Gemeinschaft and Gesellschaft)",
+  },
+  {
+    head: "Übereinstimmungswille",
+    pos: "noun",
+    gloss: "will to concord or agreement, shared communal consensus-will",
+  },
+  {
+    head: "Herrschaftsgefüge",
+    pos: "noun",
+    gloss: "structure of domination or rule, concrete institutional fabric of authority",
+  },
+  {
+    head: "Klassenbegriff",
+    pos: "noun",
+    gloss: "concept of class (both logical class-concept and sociological social class)",
+  },
+  {
+    head: "Lebensbezug",
+    pos: "noun",
+    gloss: "relation to life, existential embeddedness of thought in lived reality",
+  },
+  {
+    head: "Richtigkeitstypus",
+    pos: "noun",
+    gloss: "type of objective correctness or rationality (Max Weber’s benchmark of rationally optimal action)",
+  },
+  {
+    head: "zweckrational",
+    pos: "adjective",
+    gloss: "instrumentally rational, oriented by deliberate calculation of means and ends (Max Weber)",
+  },
+  {
+    head: "Zurechnung",
+    pos: "noun",
+    gloss: "causal imputation or attribution (Max Weber’s method for assessing historical causation)",
+  },
+  {
+    head: "Wertsetzung",
+    pos: "noun",
+    gloss: "positing of values, normative act of establishing values",
+  },
+  {
+    head: "Wertentscheidung",
+    pos: "noun",
+    gloss: "value decision, existential commitment beyond purely empirical proof",
+  },
+  {
+    head: "Tatsachenurteil",
+    pos: "noun",
+    gloss: "judgment of fact, empirical assertion (contrasted with Werturteil)",
+  },
+  {
+    head: "Gesellschaftsphänomen",
+    pos: "noun",
+    gloss: "social phenomenon",
+  },
+  {
+    head: "Strukturprinzip",
+    pos: "noun",
+    gloss: "structural principle",
+  },
+  {
+    head: "Kulturwert",
+    pos: "noun",
+    gloss: "cultural value (Rickert and Weber’s criterion of historical relevance)",
+  },
+  {
+    head: "Herrschaftsform",
+    pos: "noun",
+    gloss: "form of domination or political rule",
+  },
+  {
+    head: "sozialpsychologisch",
+    pos: "adjective",
+    gloss: "social-psychological",
+  },
+  {
+    head: "sozialpsychisch",
+    pos: "adjective",
+    gloss: "socio-psychic, pertaining to collective psychic bonds",
+  },
+  {
+    head: "Gemeinschaftsverhältnis",
+    pos: "noun",
+    gloss: "communal relationship, bond of Gemeinschaft",
+  },
+  {
+    head: "Willensgehalt",
+    pos: "noun",
+    gloss: "volitional content, substance of will embedded in a social formation",
+  },
+  {
+    head: "Willensrichtung",
+    pos: "noun",
+    gloss: "direction of will, guiding volitional orientation",
+  },
+  {
+    head: "tatsachenmäßig",
+    pos: "adjective",
+    gloss: "factual, grounded in empirical facts",
+  },
+  {
+    head: "Generalisierbarkeit",
+    pos: "noun",
+    gloss: "generalizability, capacity to be abstracted into universal laws",
+  },
+  {
+    head: "Begriffsinhalt",
+    pos: "noun",
+    gloss: "conceptual content, intension of a concept",
+  },
+  {
+    head: "Lebensordnung",
+    pos: "noun",
+    gloss: "order of life, overarching institutional and ethical pattern of living",
+  },
+  {
+    head: "Gesellschaftsleben",
+    pos: "noun",
+    gloss: "social life",
+  },
+  {
+    head: "Allgemeinbegriff",
+    pos: "noun",
+    gloss: "general concept, universal class-concept",
+  },
+  {
+    head: "Grundanschauung",
+    pos: "noun",
+    gloss: "fundamental view, basic worldview or intuition",
+  },
+  {
+    head: "sozialwissenschaftlich",
+    pos: "adjective",
+    gloss: "social-scientific",
+  },
+  {
+    head: "empiristisch",
+    pos: "adjective",
+    gloss: "empiricist, relying solely on sense-experience and induction",
+  },
+  {
+    head: "Doppelseitigkeit",
+    pos: "noun",
+    gloss: "two-sidedness, dual aspect",
+  },
+  {
+    head: "Existenzgrund",
+    pos: "noun",
+    gloss: "ground of existence",
+  },
+  {
+    head: "Begriffsgebäude",
+    pos: "noun",
+    gloss: "conceptual edifice, theoretical system",
+  },
+  {
+    head: "menschenbindend",
+    pos: "adjective",
+    gloss: "binding people together, socially cohesive",
+  },
+  {
+    head: "menschentrennend",
+    pos: "adjective",
+    gloss: "separating people, socially dividing",
+  },
+  {
+    head: "generalisierend",
+    pos: "adjective",
+    gloss: "generalizing, seeking universal laws",
+  },
+  {
+    head: "individualisierend",
+    pos: "adjective",
+    gloss: "individualizing, focusing on singular historical phenomena",
+  },
+  // Waves 7–8 — Oswald Spengler (Urfragen VI. Seele und Leib, VII. Instinkt, Trieb, Wille)
+  {
+    head: "Gerichtetsein",
+    pos: "noun",
+    gloss: "directedness: Spengler’s key temporal category for irreversible organic orientation toward time and destiny",
+  },
+  {
+    head: "Entzweiung",
+    pos: "noun",
+    gloss: "sundering, primal split (especially the tragic separation of microcosm from macrocosm, and spirit from blood)",
+  },
+  {
+    head: "seelenhaft",
+    pos: "adjective",
+    gloss: "soullike, imbued with soul-quality and living inwardness",
+  },
+  {
+    head: "Nestbau",
+    pos: "noun",
+    gloss: "nest-building (Spengler’s stock example of species-instinct operating through the individual animal)",
+  },
+  {
+    head: "sensorisch",
+    pos: "adjective",
+    gloss: "sensory, pertaining to sense-reception and the animal “shell”",
+  },
+  {
+    head: "Machttrieb",
+    pos: "noun",
+    gloss: "power-drive, vital impulse to assert oneself and prevail",
+  },
+  {
+    head: "mikrokosmisch",
+    pos: "adjective",
+    gloss: "microcosmic, pertaining to the freely mobile individual organism set over against the macrocosm",
+  },
+  {
+    head: "sprachgebunden",
+    pos: "adjective",
+    gloss: "language-bound, tied to articulate words and conceptual thought (stage c–d humanity)",
+  },
+  {
+    head: "Massenseele",
+    pos: "noun",
+    gloss: "mass-soul / crowd-soul, collective psychic contagion overriding individual traits",
+  },
+  {
+    head: "Durchgeistigung",
+    pos: "noun",
+    gloss: "spiritualization, permeation of vital drives and feelings by articulate intellect or spirit",
+  },
+  {
+    head: "pathisch",
+    pos: "adjective",
+    gloss: "pathic, passively undergoing or suffering impressions (Ludwig Klages’s term, contested by Spengler)",
+  },
+  {
+    head: "Wahlfreiheit",
+    pos: "noun",
+    gloss: "freedom of choice, the animal microcosm’s capacity to choose responses rather than react mechanically",
+  },
+  {
+    head: "Sichfühlen",
+    pos: "noun",
+    gloss: "feeling oneself, Spengler’s definition of primordial soul-awareness",
+  },
+  {
+    head: "gattungsmäßig",
+    pos: "adjective",
+    gloss: "pertaining to the genus or species, generic rather than individual",
+  },
+  {
+    head: "Experimentator",
+    pos: "noun",
+    gloss: "experimenter, laboratory scientist (contrasted disparagingly by Spengler with the true observer of wild life)",
+  },
+  {
+    head: "Zweckdenken",
+    pos: "noun",
+    gloss: "purposive thinking, language-bound calculation of means and ends (contrasted with instinctive Triebziel)",
+  },
+  {
+    head: "Vorwirken",
+    pos: "noun",
+    gloss: "fore-effect, anticipatory working of future destiny within present streaming life (paired with Nachwirken)",
+  },
+  {
+    head: "Erberfahrung",
+    pos: "noun",
+    gloss: "inherited experience, species-wide experiential sureness embedded in instinct",
+  },
+  {
+    head: "Gattungsinstinkt",
+    pos: "noun",
+    gloss: "genus-instinct, species-level instinctive pattern of understanding and action",
+  },
+  {
+    head: "Instinktleben",
+    pos: "noun",
+    gloss: "instinct-life, the life of organic instincts",
+  },
+  {
+    head: "Artinstinkt",
+    pos: "noun",
+    gloss: "species-instinct",
+  },
+  {
+    head: "zweckbewußt",
+    pos: "adjective",
+    gloss: "purpose-conscious, acting from a deliberately conceived aim",
+  },
+  {
+    head: "Willenstrieb",
+    pos: "noun",
+    gloss: "will-drive, directed vital urge prior to intellectual calculation",
+  },
+  {
+    head: "Triebgefühl",
+    pos: "noun",
+    gloss: "drive-feeling, inner felt pressure of an active instinct",
+  },
+  {
+    head: "Sichdurchsetzen",
+    pos: "noun",
+    gloss: "self-assertion, prevailing in the struggle of life",
+  },
+  {
+    head: "Lebensdrang",
+    pos: "noun",
+    gloss: "life-urge, elemental vital impulsion",
+  },
+  {
+    head: "Getriebensein",
+    pos: "noun",
+    gloss: "being driven, state of passive compulsion by drives (Klages)",
+  },
+  {
+    head: "Ahnenreihe",
+    pos: "noun",
+    gloss: "ancestral series, phylogenetic lineage (Haeckel’s biogenetic law, critiqued via Uexküll and Baer)",
+  },
+  {
+    head: "Instinkturteil",
+    pos: "noun",
+    gloss: "instinct-judgment, immediate wordless judgment of the active human being (contrasted with Begriffsurteil)",
+  },
+  {
+    head: "Vorahnen",
+    pos: "noun",
+    gloss: "foreboding, presentiment of what has not yet occurred (also pl. forebears)",
+  },
+  {
+    head: "Weltrhythmus",
+    pos: "noun",
+    gloss: "world-rhythm, cosmic periodicity governing organic life",
+  },
+  {
+    head: "raumfremd",
+    pos: "adjective",
+    gloss: "alien to space, non-spatial (Spengler’s attribute of pure soul and lived time)",
+  },
+  {
+    head: "Pflanzenleben",
+    pos: "noun",
+    gloss: "plant life, vegetative existence bound mechanically to its environment",
+  },
+  {
+    head: "Tierseele",
+    pos: "noun",
+    gloss: "animal soul",
+  },
+  {
+    head: "Seelenart",
+    pos: "noun",
+    gloss: "soul-kind, distinctive historical or biological type of soul",
+  },
+  {
+    head: "Ortssinn",
+    pos: "noun",
+    gloss: "sense of place, spatial homing instinct",
+  },
+  {
+    head: "Gesamtseele",
+    pos: "noun",
+    gloss: "collective soul, shared soul across generations of a people or Culture",
+  },
+  {
+    head: "Lebenstendenz",
+    pos: "noun",
+    gloss: "life-tendency, directed vital striving of a species or organism",
+  },
+  {
+    head: "Zeitbewußtsein",
+    pos: "noun",
+    gloss: "consciousness of time, reflective awareness of past and future",
+  },
+  {
+    head: "Leidenmüssen",
+    pos: "noun",
+    gloss: "having to suffer, inescapable passive exposure to stronger powers",
+  },
+  {
+    head: "instinktlos",
+    pos: "adjective",
+    gloss: "instinctless, stripped of instinctive sureness",
+  },
+  {
+    head: "dünnblütig",
+    pos: "adjective",
+    gloss: "thin-blooded, bloodlessly intellectual, lacking vital force",
+  },
+  {
+    head: "zielvoll",
+    pos: "adjective",
+    gloss: "goal-directed, purposeful in organic orientation",
+  },
+  {
+    head: "wahlfrei",
+    pos: "adjective",
+    gloss: "having freedom of choice, capable of voluntary decision",
+  },
+  {
+    head: "zeitfremd",
+    pos: "adjective",
+    gloss: "alien to time, timeless, purely spatial or mechanical",
+  },
+  {
+    head: "kurzlebend",
+    pos: "adjective",
+    gloss: "short-lived, ephemeral",
+  },
+  {
+    head: "Niewieder",
+    pos: "noun",
+    gloss: "the Nevermore, poignant awareness of irreversibly lost past",
+  },
+  {
+    head: "Individuation",
+    pos: "noun",
+    gloss: "individuation, emergence of distinct individual microcosms from the species-stream",
+  },
+  {
+    head: "Frühkultur",
+    pos: "noun",
+    gloss: "early Culture, formative springtime phase of a high Culture",
+  },
+  {
+    head: "Allrhythmus",
+    pos: "noun",
+    gloss: "cosmic rhythm, beat of the All",
+  },
+  {
+    head: "beziehungsgebend",
+    pos: "adjective",
+    gloss: "relation-giving, establishing living relatedness",
+  },
+  {
+    head: "Körperkraft",
+    pos: "noun",
+    gloss: "bodily strength, physical force",
+  },
+  {
+    head: "Bewegungsorgan",
+    pos: "noun",
+    gloss: "organ of movement, motor organ belonging to the animal core",
+  },
+  {
+    head: "Tierleib",
+    pos: "noun",
+    gloss: "animal body",
+  },
+  {
+    head: "Weltsehnsucht",
+    pos: "noun",
+    gloss: "world-longing, primal yearning of the soul toward cosmic unity",
+  },
+  {
+    head: "Pflanzenseele",
+    pos: "noun",
+    gloss: "plant-soul",
+  },
+  {
+    head: "Seelenbild",
+    pos: "noun",
+    gloss: "image of the soul",
+  },
+  {
+    head: "Gesamtleben",
+    pos: "noun",
+    gloss: "collective life, totality of living existence",
+  },
+  // High-frequency general literary & philosophical vocabulary across Waves 1–8
+  {
+    head: "Wesenheit",
+    pos: "noun",
+    gloss: "essence, essential being, entity",
+  },
+  {
+    head: "ungeistig",
+    pos: "adjective",
+    gloss: "unspiritual, devoid of spirit or intellect",
+  },
+  {
+    head: "mitschleppen",
+    pos: "verb",
+    gloss: "to drag along, carry along as dead weight",
+  },
+  {
+    head: "vollgültig",
+    pos: "adjective",
+    gloss: "fully valid, full-fledged, of full worth",
+  },
+  {
+    head: "zurückfinden",
+    pos: "verb",
+    gloss: "to find one’s way back",
+  },
+  {
+    head: "hineinwachsen",
+    pos: "verb",
+    gloss: "to grow into",
+  },
+  {
+    head: "Grundzug",
+    pos: "noun",
+    gloss: "basic trait, fundamental feature",
+  },
+  {
+    head: "hinzielen",
+    pos: "verb",
+    gloss: "to aim at, point toward",
+  },
+  {
+    head: "nachrücken",
+    pos: "verb",
+    gloss: "to move up behind, follow on in succession",
+  },
+  {
+    head: "ahmen",
+    pos: "verb",
+    gloss: "to imitate, emulate (archaic/literary simplex of nachahmen)",
+  },
+  {
+    head: "Vorform",
+    pos: "noun",
+    gloss: "precursor form, preliminary stage of a later form",
+  },
+  {
+    head: "Lieblichkeit",
+    pos: "noun",
+    gloss: "loveliness, charm, sweetness",
+  },
+  {
+    head: "Insignien",
+    pos: "noun",
+    gloss: "insignia, emblems of sovereign office and rank",
+  },
+  {
+    head: "vielgewandt",
+    pos: "adjective",
+    gloss: "versatile, resourceful, many-turned (echoing Homeric polytropos)",
+  },
+  {
+    head: "unverständig",
+    pos: "adjective",
+    gloss: "uncomprehending, lacking discernment",
+  },
+  {
+    head: "Ästhetiker",
+    pos: "noun",
+    gloss: "aesthetician, theorist of art and beauty",
+  },
+  {
+    head: "unansehnlich",
+    pos: "adjective",
+    gloss: "unimposing, plain, inconspicuous",
+  },
+  {
+    head: "nachschaffen",
+    pos: "verb",
+    gloss: "to re-create, reproduce creatively after a model",
+  },
+  {
+    head: "volkswirtschaftlich",
+    pos: "adjective",
+    gloss: "pertaining to national or political economy",
+  },
+  {
+    head: "naherücken",
+    pos: "verb",
+    gloss: "to draw close, move near",
+  },
+  {
+    head: "Urform",
+    pos: "noun",
+    gloss: "primordial form, archetype",
+  },
+  {
+    head: "zweckvoll",
+    pos: "adjective",
+    gloss: "purposeful, well-adapted to an end",
+  },
+  {
+    head: "verquicken",
+    pos: "verb",
+    gloss: "to amalgamate, intertwine, blend together",
+  },
+  {
+    head: "ureigen",
+    pos: "adjective",
+    gloss: "most deeply one’s own, intrinsically native",
+  },
+  {
+    head: "gegensätzlich",
+    pos: "adjective",
+    gloss: "antithetical, opposed, contrasting",
+  },
+  {
+    head: "zuteil",
+    pos: "adverb",
+    gloss: "allotted, bestowed (in zuteil werden: to fall to one’s lot)",
+  },
+  {
+    head: "schicksalsmäßig",
+    pos: "adjective",
+    gloss: "fateful, ordained by destiny",
+  },
+  {
+    head: "hinübergreifen",
+    pos: "verb",
+    gloss: "to reach across, extend over into another domain",
+  },
+  {
+    head: "Erreichbarkeit",
+    pos: "noun",
+    gloss: "attainability, reachability",
+  },
+  {
+    head: "Lieblingsvorstellung",
+    pos: "noun",
+    gloss: "favorite notion, pet idea",
+  },
+  {
+    head: "hinstreben",
+    pos: "verb",
+    gloss: "to strive toward, tend toward",
+  },
+  {
+    head: "Weltalter",
+    pos: "noun",
+    gloss: "world-age, great historical epoch",
+  },
+  {
+    head: "leichthin",
+    pos: "adverb",
+    gloss: "lightly, casually, effortlessly",
+  },
+  {
+    head: "vorbeisehen",
+    pos: "verb",
+    gloss: "to look past, overlook",
+  },
+  {
+    head: "Unvollkommenheit",
+    pos: "noun",
+    gloss: "imperfection, incompleteness",
+  },
+  {
+    head: "Lebenserscheinung",
+    pos: "noun",
+    gloss: "phenomenon of life",
+  },
+  {
+    head: "Kulturform",
+    pos: "noun",
+    gloss: "cultural form",
+  },
+  {
+    head: "Urtrieb",
+    pos: "noun",
+    gloss: "primal drive, primordial instinct",
+  },
+  {
+    head: "Fischerdorf",
+    pos: "noun",
+    gloss: "fishing village",
+  },
+  {
+    head: "Blickpunkt",
+    pos: "noun",
+    gloss: "viewpoint, focal point of perspective",
+  },
+  {
+    head: "hinuntertreiben",
+    pos: "verb",
+    gloss: "to drive down, force downward",
+  },
+  {
+    head: "Betrachtende",
+    pos: "noun",
+    gloss: "the beholder, observer, contemplator",
+  },
+  {
+    head: "vollwertig",
+    pos: "adjective",
+    gloss: "full-valued, fully worthy, first-rate",
+  },
+  {
+    head: "unausgeglichen",
+    pos: "adjective",
+    gloss: "unbalanced, unresolved, uneven",
+  },
+  {
+    head: "unschwer",
+    pos: "adjective",
+    gloss: "without difficulty, easily",
+  },
+  {
+    head: "heranbrausend",
+    pos: "adjective",
+    gloss: "roaring onward, surging forward",
+  },
+  {
+    head: "Surrogat",
+    pos: "noun",
+    gloss: "surrogate, artificial substitute",
+  },
 ];
 
 export function buildGlossary(fold: (s: string) => string): Map<string, { article: Article; gloss: string }> {

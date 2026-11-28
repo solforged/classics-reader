@@ -53,19 +53,20 @@ export const site: ReaderSite = {
       title: "Moeller van den Bruck",
       subtitle: "Arthur Moeller van den Bruck (1876–1925)",
       intro: "Cultural historian and political essayist whose writings forged the vocabulary of the Weimar-era " +
-        "<i>Jungkonservative</i>. Included here are Chapters I–VI (<i>Genesis</i>, <i>Vineta</i>, <i>Brandenburg</i>, " +
-        "<i>Königsberg</i>, <i>Schlüter</i>, and <i>Zopf</i>) of <i>Der preußische Stil</i> (1922) alongside the 1922 " +
-        "preface (<i>Lieber Gleichen</i>) and Chapters I–V (<i>Revolutionär</i>, <i>Sozialistisch</i>, <i>Liberal</i>, " +
-        "<i>Demokratisch</i>, and <i>Proletarisch</i>) of <i>Das dritte Reich</i> (3rd ed., 1931).",
+        "<i>Jungkonservative</i>. Included here are Chapters I–IX (<i>Genesis</i> through <i>Potsdam</i>, completing " +
+        "Part I, plus <i>Stil</i> and <i>Gilly</i> opening Part II) of <i>Der preußische Stil</i> (1922) alongside " +
+        "the 1922 preface (<i>Lieber Gleichen</i>) and Chapters I–VII (<i>Revolutionär</i> through <i>Konservativ</i>) " +
+        "of <i>Das dritte Reich</i> (3rd ed., 1931).",
     },
     {
       id: "juenger",
       title: "Ernst Jünger",
       subtitle: "Ernst Jünger (1895–1998)",
       intro: "Soldier, entomologist, and essayist of “magical realism” and technological modernity. Included here are " +
-        "the complete 1930 manifesto-essay <i>Sizilischer Brief an den Mann im Mond</i> and the complete " +
-        "<i>Das abenteuerliche Herz</i> (2nd ed., 1938: <i>Figuren und Capriccios</i>, Parts I–V, all sixty-three " +
-        "pieces from <i>Die Tigerlilie</i> through <i>Der Fischhändler</i>).",
+        "the complete 1930 manifesto-essay <i>Sizilischer Brief an den Mann im Mond</i>, the complete 1938 second " +
+        "edition of <i>Das abenteuerliche Herz</i> (<i>Figuren und Capriccios</i>, Parts I–V, all sixty-three pieces), " +
+        "and Parts I–II (epigraph and Entries 1–16) of the darker 1929 first edition (<i>Aufzeichnungen bei Tag und " +
+        "Nacht</i>).",
     },
     {
       id: "freyer",
@@ -74,8 +75,8 @@ export const site: ReaderSite = {
       intro: "Philosopher and sociologist of the Leipzig school who sought to reclaim sociology from formal abstraction " +
         "as a historically saturated “science of reality” (<i>Wirklichkeitswissenschaft</i>). Included here are the " +
         "Introduction (<i>Einleitung</i>), the complete Chapter I (§§ 1–9 and the <i>Anmerkung über das Problem der " +
-        "Ideologie</i>), and Chapter II, §§ 1–3 (philosophy of history, Franz Oppenheimer, and Alfred Weber) of " +
-        "<i>Soziologie als Wirklichkeitswissenschaft</i> (1930).",
+        "Ideologie</i>), and the complete Chapter II (§§ 1–9: philosophy of history, Oppenheimer, Alfred and Max Weber, " +
+        "Tönnies, Vierkandt, history, and value-freedom) of <i>Soziologie als Wirklichkeitswissenschaft</i> (1930).",
     },
     {
       id: "spengler",
@@ -85,8 +86,9 @@ export const site: ReaderSite = {
         "<i>Nachlaß</i> by Anton Mirko Koktanek, 1965) gathers aphoristic drafts for his planned metaphysical treatise. " +
         "Included here in full are Chapters I (<i>Flamme</i>, Fr. 1–111), II (<i>Erwachen — Wachsein / Ich und " +
         "Welt</i>, Fr. 1–68), III (<i>Wissen und Glauben / Sprechen und Denken</i>, Fr. 1–63), IV (<i>Bewegung und " +
-        "Zeitgefühl / Zeitgefühl und Zeitbewußtsein</i>, Fr. 1–80), and V (<i>Individuum und Generation</i>, Fr. " +
-        "1–103). Square brackets <code>[…]</code> mark Koktanek’s editorial completions of Spengler’s telegraphic notes.",
+        "Zeitgefühl / Zeitgefühl und Zeitbewußtsein</i>, Fr. 1–80), V (<i>Individuum und Generation</i>, Fr. 1–103), " +
+        "VI (<i>Seele und Leib</i>, Fr. 1–78), and VII (<i>Instinkt, Trieb, Wille</i>, Fr. 1–70). Square brackets " +
+        "<code>[…]</code> mark Koktanek’s editorial completions of Spengler’s telegraphic notes.",
     },
   ],
   groups: [MOELLER_GROUP, JUENGER_GROUP, FREYER_GROUP, SPENGLER_GROUP],
@@ -187,6 +189,53 @@ export const site: ReaderSite = {
       },
     },
     {
+      slug: "preussischer-stil-7",
+      abbr: "PrSt 7",
+      title: "Der preußische Stil — VII. Potsdam",
+      english: "The Prussian Style — VII. Potsdam",
+      summary: "Completing Part I: Frederick the Great’s Potsdam and the Prussian transformation of Rococo—from " +
+        "Knobelsdorff’s Sanssouci, colonnades, and Berlin Opera to Nahl and Glume’s sculpture, the soldier-city’s " +
+        "parade grounds, and the transition from Rococo toward Neoclassicism.",
+      collection: "moeller",
+      group: MOELLER_GROUP,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: {
+        de: `Arthur Moeller van den Bruck, Der preußische Stil (2nd ed., Munich: R. Piper, 1922), pp. 98–136. ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
+      slug: "preussischer-stil-8",
+      abbr: "PrSt 8",
+      title: "Der preußische Stil — VIII. Stil",
+      english: "The Prussian Style — VIII. Style",
+      summary: "Opening Part II: a terse philosophical manifesto defining style as spiritual art, conscious " +
+        "necessity, and the Prussian leap from Baroque and Rococo directly to an authentic northern classicism.",
+      collection: "moeller",
+      group: MOELLER_GROUP,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: {
+        de: `Arthur Moeller van den Bruck, Der preußische Stil (2nd ed., Munich: R. Piper, 1922), pp. 139–142. ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
+      slug: "preussischer-stil-9",
+      abbr: "PrSt 9",
+      title: "Der preußische Stil — IX. Gilly",
+      english: "The Prussian Style — IX. Gilly",
+      summary: "Friedrich Gilly, the short-lived visionary flame of Prussian architecture: his austere Doric " +
+        "monument for Frederick the Great, his mastery of pure cubical planes and light, and his decisive legacy " +
+        "for Schinkel and Berlin classicism.",
+      collection: "moeller",
+      group: MOELLER_GROUP,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: {
+        de: `Arthur Moeller van den Bruck, Der preußische Stil (2nd ed., Munich: R. Piper, 1922), pp. 143–164. ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
       slug: "drittes-reich-vorwort",
       abbr: "DR Vorw.",
       title: "Das dritte Reich — Vorwort",
@@ -278,6 +327,38 @@ export const site: ReaderSite = {
       levels: [{ name: "Section", list: true }, { name: "Paragraph" }],
       sources: {
         de: `Arthur Moeller van den Bruck, Das dritte Reich (3rd ed., Hamburg: Hanseatische Verlagsanstalt, 1931), pp. 155–213. ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
+      slug: "drittes-reich-6",
+      abbr: "DR 6",
+      title: "Das dritte Reich — VI. Reaktionär",
+      english: "The Third Reich — VI. Reactionary",
+      summary: "“Politics can be undone, history cannot.” Across six sections Moeller draws his famous sharp line " +
+        "between the reactionary who clings to vanished Wilhelmine forms and the conservative who accepts historical " +
+        "rupture to create enduring new forms.",
+      collection: "moeller",
+      group: MOELLER_GROUP,
+      levels: [{ name: "Section", list: true }, { name: "Paragraph" }],
+      sources: {
+        de: `Arthur Moeller van den Bruck, Das dritte Reich (3rd ed., Hamburg: Hanseatische Verlagsanstalt, 1931), pp. 214–242. ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
+      slug: "drittes-reich-7",
+      abbr: "DR 7",
+      title: "Das dritte Reich — VII. Konservativ",
+      english: "The Third Reich — VII. Conservative",
+      summary: "“Conservatism has eternity on its side.” Across eleven sections Moeller defines conservatism as " +
+        "creating things worth preserving, critiques pre-1914 party conservatism and the Versailles settlement, and " +
+        "frames the conservative counter-movement as the guardian of national continuity.",
+      collection: "moeller",
+      group: MOELLER_GROUP,
+      levels: [{ name: "Section", list: true }, { name: "Paragraph" }],
+      sources: {
+        de: `Arthur Moeller van den Bruck, Das dritte Reich (3rd ed., Hamburg: Hanseatische Verlagsanstalt, 1931), pp. 243–299. ${MORPH_NOTE}`,
         en: ENGLISH_EDITION,
       },
     },
@@ -378,6 +459,38 @@ export const site: ReaderSite = {
       },
     },
     {
+      slug: "abenteuerliches-herz-1f-1",
+      abbr: "AbH1f 1",
+      title: "Das abenteuerliche Herz (1. Fassung) — Aufzeichnungen bei Tag und Nacht (I)",
+      english: "The Adventurous Heart (1st ed.) — Notes by Day and Night (I)",
+      summary: "Opening of the 1929 first edition (Hamann epigraph and Entries 1–7, Berlin and Leipzig): detached " +
+        "self-observation, strange hobbies, night visions, childhood reading, dream-terror, the old town ramparts, " +
+        "and the longing for Africa and the wonderful.",
+      collection: "juenger",
+      group: JUENGER_GROUP,
+      levels: [{ name: "Entry", list: true }, { name: "Paragraph" }],
+      sources: {
+        de: `Ernst Jünger, Werke, Bd. 7: Essays III — Das abenteuerliche Herz, Erste Fassung (Stuttgart: Ernst Klett, 1961), pp. 25–60 (first published 1929). ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
+      slug: "abenteuerliches-herz-1f-2",
+      abbr: "AbH1f 2",
+      title: "Das abenteuerliche Herz (1. Fassung) — Aufzeichnungen bei Tag und Nacht (II)",
+      english: "The Adventurous Heart (1st ed.) — Notes by Day and Night (II)",
+      summary: "Entries 8–16 (1929, Berlin, Leipzig, and Leisnig): snake and cave dreams, night-side creation, " +
+        "magical versus intellectual understanding, civilization and doubt, the terrifying dream of the nails, " +
+        "synaesthesia and Baudelaire, and the island dream of the wondrous flower.",
+      collection: "juenger",
+      group: JUENGER_GROUP,
+      levels: [{ name: "Entry", list: true }, { name: "Paragraph" }],
+      sources: {
+        de: `Ernst Jünger, Werke, Bd. 7: Essays III — Das abenteuerliche Herz, Erste Fassung (Stuttgart: Ernst Klett, 1961), pp. 61–92 (first published 1929). ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
       slug: "wirklichkeitswissenschaft-einl",
       abbr: "SaW Einl.",
       title: "Soziologie als Wirklichkeitswissenschaft — Einleitung",
@@ -474,6 +587,38 @@ export const site: ReaderSite = {
       },
     },
     {
+      slug: "wirklichkeitswissenschaft-2b",
+      abbr: "SaW 2b",
+      title: "Soziologie als Wirklichkeitswissenschaft — II. Kapitel (§§ 4–6)",
+      english: "Sociology as a Science of Reality — Chapter II (§§ 4–6)",
+      summary: "Max Weber’s ideal type and rationalization thesis (§ 4), Heinrich von Treitschke’s polemic and " +
+        "sociology itself as a historical product of crisis (§ 5), and a renewed analysis of social formations as " +
+        "living, voluntary, and interpretive realities (§ 6).",
+      collection: "freyer",
+      group: FREYER_GROUP,
+      levels: [{ name: "Section", list: true }, { name: "Paragraph" }],
+      sources: {
+        de: `Hans Freyer, Soziologie als Wirklichkeitswissenschaft. Logische Grundlegung des Systems der Soziologie (Leipzig/Berlin: B. G. Teubner, 1930), pp. 145–179. ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
+      slug: "wirklichkeitswissenschaft-2c",
+      abbr: "SaW 2c",
+      title: "Soziologie als Wirklichkeitswissenschaft — II. Kapitel (§§ 7–9)",
+      english: "Sociology as a Science of Reality — Chapter II (§§ 7–9)",
+      summary: "Completing Chapter II: demarcating sociological structural concepts from psychology via Ferdinand " +
+        "Tönnies and Alfred Vierkandt (§ 7), demarcating sociology from history and Rickert’s methodology (§ 8), " +
+        "and ethical sciences, reality, and the limits of Weberian value-freedom (§ 9).",
+      collection: "freyer",
+      group: FREYER_GROUP,
+      levels: [{ name: "Section", list: true }, { name: "Paragraph" }],
+      sources: {
+        de: `Hans Freyer, Soziologie als Wirklichkeitswissenschaft. Logische Grundlegung des Systems der Soziologie (Leipzig/Berlin: B. G. Teubner, 1930), pp. 179–212. ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
       slug: "urfragen-flamme",
       abbr: "Urf. 1",
       title: "Urfragen — I. Flamme",
@@ -550,6 +695,38 @@ export const site: ReaderSite = {
       levels: [{ name: "Fragment", list: true, opening: true }],
       sources: {
         de: `Oswald Spengler, Urfragen. Fragmente aus dem Nachlaß, ed. Anton Mirko Koktanek (Munich: C. H. Beck, 1965), pp. 120–155 (Fragments 1–103; brackets […] denote editorial completions). ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
+      slug: "urfragen-seele",
+      abbr: "Urf. 6",
+      title: "Urfragen — VI. Seele und Leib",
+      english: "Primordial Questions — VI. Soul and Body",
+      summary: "Complete Chapter VI (Fragments 1–78): body as sensory resistance versus soul as spaceless living " +
+        "form, aura and second sight, shell and core, world-dread and longing, sleep versus waking-being, and " +
+        "instinct versus value-judgment (with Koktanek’s two editorial notes).",
+      collection: "spengler",
+      group: SPENGLER_GROUP,
+      levels: [{ name: "Fragment", list: true, opening: true }],
+      sources: {
+        de: `Oswald Spengler, Urfragen. Fragmente aus dem Nachlaß, ed. Anton Mirko Koktanek (Munich: C. H. Beck, 1965), pp. 156–183 (Fragments 1–78; brackets […] denote editorial completions). ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
+      slug: "urfragen-instinkt",
+      abbr: "Urf. 7",
+      title: "Urfragen — VII. Instinkt, Trieb, Wille",
+      english: "Primordial Questions — VII. Instinct, Drive, Will",
+      summary: "Complete Chapter VII (Fragments 1–70): instinct as We-soul and vital memory, physiognomic versus " +
+        "systematic memory, animal freedom of choice, critique of Ludwig Klages on will and spirit, Uexküll’s " +
+        "living genius, and historical versus systematic psychology (with eight footnotes).",
+      collection: "spengler",
+      group: SPENGLER_GROUP,
+      levels: [{ name: "Fragment", list: true, opening: true }],
+      sources: {
+        de: `Oswald Spengler, Urfragen. Fragmente aus dem Nachlaß, ed. Anton Mirko Koktanek (Munich: C. H. Beck, 1965), pp. 184–214 (Fragments 1–70; brackets […] denote editorial completions). ${MORPH_NOTE}`,
         en: ENGLISH_EDITION,
       },
     },

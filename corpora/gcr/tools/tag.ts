@@ -84,7 +84,7 @@ for (const unit of targets) {
   for (const par of parsedSrc.paragraphs) {
     const raw = await tagParagraph(par.text);
     const rawBlocks = raw.trim().split(/\n\n+/u).filter(Boolean);
-    let sentInPar = 0;
+    const parsedSents: { textLine: string; tokenLines: string[] }[] = [];
     for (const b of rawBlocks) {
       const lines = b.split("\n");
       const meta: string[] = [];
@@ -103,6 +103,30 @@ for (const unit of targets) {
       }
       if (!tokenLines.length) continue;
       if (meta.length && !headerMeta.length) headerMeta = meta;
+      // UDPipe occasionally splits a sentence without whitespace (e.g. "(usw.)." -> "...usw.)" + ".").
+      // When the previous sentence's last token carries SpaceAfter=No, merge this sentence into it.
+      const prev = parsedSents.at(-1);
+      const prevLast = prev?.tokenLines.at(-1)?.split("\t");
+      if (prev && prevLast && prevLast[9]!.includes("SpaceAfter=No")) {
+        const offset = Number(prevLast[0]!);
+        const shiftId = (id: string) =>
+          id.includes("-")
+            ? id.split("-").map((n) => String(Number(n) + offset)).join("-")
+            : String(Number(id) + offset);
+        const shifted = tokenLines.map((tl) => {
+          const c = tl.split("\t");
+          c[0] = shiftId(c[0]!);
+          if (c[6] && /^\d+$/u.test(c[6]) && c[6] !== "0") c[6] = String(Number(c[6]) + offset);
+          return c.join("\t");
+        });
+        prev.textLine += textLine;
+        prev.tokenLines.push(...shifted);
+      } else {
+        parsedSents.push({ textLine, tokenLines });
+      }
+    }
+    let sentInPar = 0;
+    for (const { textLine, tokenLines } of parsedSents) {
       sentInPar++;
       const prefix = blocks.length === 0 ? [...headerMeta] : [];
       blocks.push([
