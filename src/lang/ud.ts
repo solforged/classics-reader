@@ -1,7 +1,7 @@
-// English labels for the morphology that scripts/core/proiel-morph.ts derives from PROIEL tags, for the language packs
-// of PROIEL's treebanks (Gothic, Old Church Slavonic). A pack passes the labels that differ for its language: Old
-// Church Slavonic's long and short adjectives are the tags' weak and strong, its subjunctive is the conditional.
-// A feature with several values (Case=Acc,Dat) is one the treebank leaves undecided between them.
+// English labels for Universal Dependencies morphology, for the language packs whose builds convert their sources to
+// it: Gothic and Old Church Slavonic from PROIEL's tags (scripts/core/proiel-morph.ts). A pack passes the labels that
+// differ for its language: Old Church Slavonic's long and short adjectives are the tags' weak and strong, its
+// subjunctive is the conditional. A feature with several values (Case=Acc,Dat) is one the source leaves undecided.
 import { parseMorph } from "../lib/morph";
 import type { MorphLabel } from "./types";
 
@@ -45,7 +45,7 @@ const POS: Record<string, string> = {
 };
 
 /** describeMorph for a language, with its own labels for some values (`{ Strength: { Weak: "long" } }`). */
-export function proielDescriber(language: string, own: Labels = {}): (morph: string) => MorphLabel {
+export function udDescriber(language: string, own: Labels = {}): (morph: string) => MorphLabel {
   const labels: Labels = Object.fromEntries(Object.entries(VALUE).map(([name, values]) => [name, { ...values, ...own[name] }]));
   return (morph) => {
     const { upos, feats } = parseMorph(morph);
