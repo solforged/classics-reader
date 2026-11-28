@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { pack } from "../../packs/got";
 import { fold } from "../../packs/got/spelling";
 import { gothicToLatin } from "../../packs/got/script";
+import { parseKjvNt } from "../../scripts/core/kjv";
 import { buildBibleReader, type BibleBook } from "../../scripts/core/proiel-bible";
 import type { ProielRules } from "../../scripts/core/proiel-morph";
 import { Wiktionary } from "../../scripts/core/wiktionary";
@@ -53,10 +54,13 @@ const books: BibleBook[] = [
 /** Wiktionary's headwords and head lines in Streitberg's letters, without the romanization that then repeats them. */
 const display = (text: string): string => gothicToLatin(text).replace(/^(\S+) • \(\1\)/u, "$1");
 
+const kjv = await Bun.file(join(CACHE, "kjv.txt")).text();
+
 await buildBibleReader({
   site, pack, side: "got", books,
   read: (rel) => Bun.file(join(CACHE, rel)).text(),
-  files: { treebank: "proiel/gothic-nt.xml", greek: "proiel/greek-nt.xml", kjv: "kjv.txt", dodson: "dodson.xml" },
+  files: { treebank: "proiel/gothic-nt.xml", greek: "proiel/greek-nt.xml", dodson: "dodson.xml" },
+  english: { key: "kjv", verses: (code) => parseKjvNt(kjv, code) },
   rules: RULES,
   lemma: (lemma) => lemmaOf(lemma),
   wiktionary: new Wiktionary(await Bun.file(WIKTIONARY).text(), { fold, display, lemmasOnly: true }),

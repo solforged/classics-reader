@@ -1,8 +1,9 @@
 // PROIEL morphology → Universal Dependencies (src/lib/morph.ts), for the treebanks in PROIEL XML (scripts/core/proiel.ts).
 // A PROIEL tag is a part of speech ("Nb") and ten morphology characters: person, number, tense, mood, voice, gender,
 // case, degree, strength, inflection. What differs between languages (which verbs are auxiliaries, the possessives'
-// possessors, the quantifiers) comes from the language's ProielRules. The conversion throws on any tag or value it
-// has no rule for, so a new text cannot slip through unlabelled.
+// possessors, the quantifiers) comes from the language's ProielRules, and a language whose pack writes some features
+// otherwise restates them in its `finish`. The conversion throws on any tag or value it has no rule for, so a new text
+// cannot slip through unlabelled.
 //
 // Underspecified values:
 //  - A combined value becomes a multi-valued feature: case e (accusative or dative) is Case=Acc,Dat, c is Dat,Gen,
@@ -12,8 +13,9 @@
 //    PROIEL's "-" for a feature the word class lacks) leave the feature out.
 //
 // Features beyond UD's set, which the language packs label: Strength (strong or weak adjective declension; the long and
-// short adjectives of Old Church Slavonic), Tense=Aor (aorist) and Tense=Res (the resultative participle of Old Church
-// Slavonic), Person[psor] and Number[psor] (the possessor of a possessive), PartType=Inf (the infinitive marker).
+// short adjectives of Old Church Slavonic), Tense=Aor (aorist), Tense=Res (the resultative participle of Old Church
+// Slavonic) and Tense=FutPerf (the future perfect of Latin), Person[psor] and Number[psor] (the possessor of a
+// possessive), PartType=Inf (the infinitive marker).
 import { formatMorph } from "../../src/lib/morph";
 
 export interface ProielForm {
@@ -48,6 +50,8 @@ export interface ProielRules {
   quantifiers?: Readonly<Record<string, Quantifier>>;
   /** Voice letters the treebank uses; ISWOC's Old English marks none. */
   voices: string;
+  /** Restates the converted features (`feats`, changed in place) as the language's pack writes them. */
+  finish?: (upos: string, feats: Record<string, string[]>, form: ProielForm) => void;
 }
 
 const CASE: Record<string, string[]> = {
@@ -62,14 +66,19 @@ const PERSON: Record<string, string[]> = { "1": ["1"], "2": ["2"], "3": ["3"], x
 const DEGREE: Record<string, string[]> = { p: ["Pos"], c: ["Cmp"], s: ["Sup"], x: [], z: [], "-": [] };
 const STRENGTH: Record<string, string[]> = { s: ["Strong"], w: ["Weak"], t: [], "-": [] };
 const TENSE: Record<string, string[]> = {
-  p: ["Pres"], i: ["Imp"], a: ["Aor"], u: ["Past"], r: ["Perf"], s: ["Res"], f: ["Fut"], "-": [],
+  p: ["Pres"], i: ["Imp"], a: ["Aor"], u: ["Past"], r: ["Perf"], s: ["Res"], f: ["Fut"], l: ["Pqp"], t: ["FutPerf"],
+  "-": [],
 };
 const MOOD: Record<string, string[]> = {
   i: ["Ind"], s: ["Sub"], m: ["Imp"], o: ["Opt"], e: ["Ind", "Sub"], f: ["Ind", "Imp"], h: ["Sub", "Imp"], x: [], t: [],
 };
-/** PROIEL mood → VerbForm: the infinitive, participle and supine are named by their mood letter, every other mood is finite. */
+/**
+ * PROIEL mood → VerbForm: the infinitive, participle, gerund, gerundive and supine are named by their mood letter, every
+ * other mood is finite.
+ */
 const MOOD_FORM: Record<string, string> = {
   i: "Fin", s: "Fin", m: "Fin", o: "Fin", e: "Fin", f: "Fin", h: "Fin", x: "Fin", t: "Fin", n: "Inf", p: "Part", u: "Sup",
+  d: "Ger", g: "Gdv",
 };
 const VOICE: Record<string, string[]> = { a: ["Act"], m: ["Mid"], p: ["Pass"], e: ["Mid", "Pass"], x: [], "-": [] };
 /** Every word has its inflection, which says nothing the part of speech does not. */
@@ -82,7 +91,8 @@ function lookup<T>(table: Record<string, T>, value: string, field: string, pos: 
 }
 
 /** The UD morphology string ("NOUN Case=Nom|Gender=Masc|Number=Sing") of one PROIEL token. */
-export function proielMorph({ pos, morphology, lemma, relation }: ProielForm, rules: ProielRules): string {
+export function proielMorph(form: ProielForm, rules: ProielRules): string {
+  const { pos, morphology, lemma, relation } = form;
   if (morphology.length !== 10) throw new Error(`PROIEL morphology "${morphology}" is not ten characters`);
   const [person, number, tense, mood, voice, gender, kase, degree, strength, inflection] = [...morphology] as [
     string, string, string, string, string, string, string, string, string, string,
@@ -108,14 +118,14 @@ export function proielMorph({ pos, morphology, lemma, relation }: ProielForm, ru
   switch (pos) {
     case "V-": {
       upos = rules.aux(lemma, relation) ? "AUX" : "VERB";
-      const form = lookup(MOOD_FORM, mood, "mood", pos);
-      set("VerbForm", [form]);
+      const verbForm = lookup(MOOD_FORM, mood, "mood", pos);
+      set("VerbForm", [verbForm]);
       set("Tense", lookup(TENSE, tense, "tense", pos));
-      if (form === "Fin") {
+      if (verbForm === "Fin") {
         set("Mood", lookup(MOOD, mood, "mood", pos));
         set("Person", lookup(PERSON, person, "person", pos));
         set("Number", lookup(NUMBER, number, "number", pos));
-      } else if (form === "Part") {
+      } else if (verbForm === "Part" || verbForm === "Ger" || verbForm === "Gdv") {
         agreement();
         set("Strength", lookup(STRENGTH, strength, "strength", pos));
       }
@@ -205,5 +215,6 @@ export function proielMorph({ pos, morphology, lemma, relation }: ProielForm, ru
     default:
       throw new Error(`Unknown PROIEL part of speech "${pos}"`);
   }
+  rules.finish?.(upos, feats, form);
   return formatMorph({ upos, feats });
 }
