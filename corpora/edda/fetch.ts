@@ -1,49 +1,18 @@
-// Downloads every upstream Edda source into .cache/sources/ (skips files already present).
-// Run: READER=edda bun run fetch [--force]
-import { mkdir, exists } from "node:fs/promises";
+// Downloads every pinned Edda source (sources.ts) into .cache/sources/ and checks each file's SHA-256.
+// Run: READER=edda bun run fetch [--force] [--check]
+import { exists, mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { ROOT as REPO } from "../../scripts/core/outputs";
+import { SOURCES } from "./sources";
+
+export { SOURCES };
 
 const ROOT = join(REPO, ".cache", "sources");
 const force = process.argv.includes("--force");
+const check = process.argv.includes("--check");
 const UA = "EddaReader/1.0 (static parallel-text reader; build-time fetch)";
 
-const wsRender = (host: string, title: string) =>
-  `https://${host}/w/index.php?title=${encodeURIComponent(title)}&action=render`;
-const wsRaw = (host: string, title: string) =>
-  `https://${host}/w/index.php?title=${encodeURIComponent(title)}&action=raw`;
-
-const BRODEUR = "The Prose Edda (1916 translation by Arthur Gilchrist Brodeur)";
-
-export const SOURCES: Record<string, string> = {
-  // Poetic Edda, Old Norse: Eddukvæði electronic edition (EAE, 2024), CC BY-SA 4.0
-  "eae/codex-regius.xml": "https://menotag.ku.dk/q?o=menotageditionxmldownload&id=7&type=orig",
-  "eae/menota-entities.txt": "https://www.menota.org/menota-entities.txt",
-  // Poetic Edda, Old Norse, poems outside Codex Regius: Sophus Bugge 1867 (transcription by Tor Gjerde)
-  "bugge/vegtams.html": "https://etext.old.no/Bugge/vegtams.html",
-  "bugge/rigstula.html": "https://etext.old.no/Bugge/rigstula.html",
-  "bugge/hyndlu.html": "https://etext.old.no/Bugge/hyndlu.html",
-  "bugge/svipdag1.html": "https://etext.old.no/Bugge/svipdag/svipdag1.html",
-  "bugge/svipdag2.html": "https://etext.old.no/Bugge/svipdag/svipdag2.html",
-  "bugge/grotta.html": "https://etext.old.no/Bugge/grotta.html",
-  "bugge/sigrdrif.html": "https://etext.old.no/Bugge/sigrdrif.html",
-  // Poetic Edda, English: Henry Adams Bellows 1923 (Project Gutenberg #73533)
-  "bellows/bellows.html": "https://www.gutenberg.org/files/73533/73533-h/73533-h.htm",
-  // Prose Edda, Old Norse: Icelandic Wikisource (Guðni Jónsson text via Heimskringla.no)
-  "snorra/prologus.wiki": wsRaw("is.wikisource.org", "Snorra Edda/Prologus"),
-  "snorra/gylfaginning.wiki": wsRaw("is.wikisource.org", "Snorra Edda/Gylfaginning"),
-  "snorra/skaldskaparmal.wiki": wsRaw("is.wikisource.org", "Snorra Edda/Skáldskaparmál"),
-  "snorra/hattatal.wiki": wsRaw("is.wikisource.org", "Snorra Edda/Háttatal"),
-  // Prose Edda, English: Arthur Gilchrist Brodeur 1916 (English Wikisource)
-  "brodeur/prologue.html": wsRender("en.wikisource.org", `${BRODEUR}/Prologue`),
-  "brodeur/gylfaginning.html": wsRender("en.wikisource.org", `${BRODEUR}/Gylfaginning`),
-  "brodeur/skaldskaparmal.html": wsRender("en.wikisource.org", `${BRODEUR}/Skáldskaparmál`),
-  // Dictionaries
-  "lex/zoega.json": "https://raw.githubusercontent.com/stscoundrel/old-icelandic-zoega/master/json/zoega.json",
-  "lex/cleasby-vigfusson.json":
-    "https://raw.githubusercontent.com/stscoundrel/cleasby-vigfusson-dictionary/master/json/cleasby-vigfusson-no-markup.json",
-  "lex/wiktionary-non.jsonl": "https://kaikki.org/dictionary/Old%20Norse/kaikki.org-dictionary-OldNorse.jsonl",
-};
+const sha256 = (bytes: Uint8Array): string => new Bun.CryptoHasher("sha256").update(bytes).digest("hex");
 
 const mirrorsOf = (url: string): string[] => {
   const m = /^https:\/\/www\.gutenberg\.org\/files\/(\d+)\/(.*)$/u.exec(url);
@@ -57,28 +26,41 @@ const mirrorsOf = (url: string): string[] => {
     : [url];
 };
 
-async function get(rel: string, url: string) {
+async function get(rel: string, url: string, sha: string) {
   const dest = join(ROOT, rel);
-  if (!force && (await exists(dest))) return console.log(`cached  ${rel}`);
+  if (!force && (await exists(dest))) {
+    if (check) {
+      const actual = sha256(await Bun.file(dest).bytes());
+      if (actual !== sha) {
+        throw new Error(`${rel}: SHA-256 ${actual}, expected ${sha}; cached file differs from pinned source`);
+      }
+      return console.log(`checked ${rel}`);
+    }
+    return console.log(`cached  ${rel}`);
+  }
   await mkdir(dirname(dest), { recursive: true });
-  let lastStatus = 0;
-  let lastUrl = url;
+  let lastError: unknown;
   for (const address of mirrorsOf(url)) {
-    lastUrl = address;
     for (let attempt = 1; attempt <= 3; attempt++) {
-      const res = await fetch(address, { headers: { "User-Agent": UA } });
-      if (res.ok) {
+      try {
+        const res = await fetch(address, { headers: { "User-Agent": UA } });
+        if (!res.ok) throw new Error(`${address} → HTTP ${res.status}`);
         const buf = new Uint8Array(await res.arrayBuffer());
+        const actual = sha256(buf);
+        if (actual !== sha) {
+          throw new Error(`${address}: SHA-256 ${actual}, expected ${sha}; the source changed upstream`);
+        }
         await Bun.write(dest, buf);
         return console.log(`fetched ${rel} (${buf.length.toLocaleString()} bytes)`);
+      } catch (err) {
+        lastError = err;
+        if (attempt < 3) await Bun.sleep(1500 * attempt);
       }
-      lastStatus = res.status;
-      if (attempt < 3) await Bun.sleep(1500 * attempt);
     }
   }
-  throw new Error(`${lastUrl} → HTTP ${lastStatus}`);
+  throw lastError;
 }
 
 if (import.meta.main) {
-  for (const [rel, url] of Object.entries(SOURCES)) await get(rel, url);
+  for (const [rel, [url, sha]] of Object.entries(SOURCES)) await get(rel, url, sha);
 }

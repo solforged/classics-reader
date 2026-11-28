@@ -240,7 +240,12 @@ export class Concordance {
         first = false;
       }
     }
-    lexicon.sort((a, b) => b.count - a.count);
+    lexicon.sort(
+      (a, b) =>
+        b.count - a.count
+        || (a.lemma < b.lemma ? -1 : a.lemma > b.lemma ? 1 : 0)
+        || ((a.homograph ?? "") < (b.homograph ?? "") ? -1 : (a.homograph ?? "") > (b.homograph ?? "") ? 1 : 0),
+    );
     await Bun.write(join(outputs.data, "lexicon.json"), JSON.stringify(lexicon));
   }
 }
