@@ -2,6 +2,7 @@
 // grösseren) and inflected forms it leaves as lemmas, so every token reaches its dictionary headword.
 
 export const LEMMA_ALIASES: Readonly<Record<string, string>> = {
+  Amtsführung: "Amtführung",
   Amtsgebiets: "Amtsgebiet",
   Auspicie: "Auspicium",
   Auxilium: "auxilium",
@@ -29,6 +30,7 @@ export const LEMMA_ALIASES: Readonly<Record<string, string>> = {
   gröoß: "groß",
   horchen: "gehorchen",
   indess: "indes",
+  jenseit: "jenseits",
   Kriegstribune: "Kriegstribun",
   Kurze: "kurz",
   kürz: "kurz",
@@ -44,6 +46,7 @@ export const LEMMA_ALIASES: Readonly<Record<string, string>> = {
   Oberfeldherrn: "Oberfeldherr",
   patricischen: "patricisch",
   Principats: "Principat",
+  Promagistrate: "Promagistrat",
   promagistratischen: "promagistratisch",
   prorogirt: "prorogiren",
   provinciae: "provincia",

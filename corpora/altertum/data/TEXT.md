@@ -44,3 +44,8 @@ title page reads *Dritte Auflage*, 1887). The book is in the public domain.
 | 57 n. 7 (on p. 58) | *iu den von Gellius* | *in* |
 | 59 | *Domilicirung* | *Domicilirung* |
 | 60 | *Titel zn geben* | *zu* |
+| 61 | *zn entwickeln* | *zu* |
+| 62 | *Kriegsgeschäfte, welcher innerhalb* | *welche* |
+| 63 n. 2 | *templum verstauden*; *das juliche Municipalgesetz* | *verstanden*; *julische* |
+| 64 | *auspiciumurbanum* | *auspicium urbanum* |
+| 67 n. 4 | *propiusve it oppidum* | *id* |
