@@ -41,7 +41,8 @@ features are written sorted by name, `Name=Value|Name=Value`, as UD requires.
   `ستی`), the participle VERB with VerbForm=Part|Tense=Past, the ending AUX with lemma بودن.
 - همی written apart is PART (lemma همی), and its verb gets Aspect=Imp; the old ending ـی of repeated action
   (`خواندندی`) gets no feature.
-- The short infinitive after خواستن، یارستن، بایستن، توانستن is VERB with VerbForm=Inf.
+- The short infinitive after خواستن، یارستن، بایستن، توانستن، دانستن is VERB with VerbForm=Inf. A past form after
+  فرمود تا keeps Mood=Ind: Sub is for present forms.
 - که introducing a relative clause is SCONJ, as introducing a content clause.
 - A finite verb always has Mood (Ind unless Sub, Imp or Opt applies), Number, Person, Tense (the imperative and the
   optative have none) and VerbForm=Fin.
@@ -51,3 +52,7 @@ features are written sorted by name, `Name=Value|Name=Value`, as UD requires.
   when plural in form or sense: همه "all of them", آنان) and PronType.
 - Interrogative and relative pronouns (که، چه، کی، کدام، هرچه، آنچه) have PronType alone; یکدگر and هم "each other"
   have Number=Plur alone. A determiner has PronType alone (Polarity=Neg too for هیچ).
+- وی joined to a preposition (`بدوی`، `زوی`، `کزویست`) is the old form اوی, lemma او; وی standing alone is وی.
+- An adjective used as a noun in the plural stays ADJ (`دلیران`، `بزرگان` "the nobles"); پیلتن and تهمتن standing for Rostam's
+  name are PROPN, as epithets (`گو پیلتن`) ADJ. The forms in ـان of manner (`گریان`، `دوان`، `خرامان`) are ADJ under
+  their own lemma. نه "not" is ADV, also in وگرنه.
