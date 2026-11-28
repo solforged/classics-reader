@@ -24,7 +24,9 @@ export const EXTRA_LEMMAS: readonly string[] = [
   "настолько",
   "благородный",
   "подлый",
+  "приспособленный",
   "военный",
+  "патриций",
 ];
 
 const sha256 = (bytes: Uint8Array): string => new Bun.CryptoHasher("sha256").update(bytes).digest("hex");

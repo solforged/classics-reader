@@ -1,0 +1,1843 @@
+# generator = UDPipe 2, https://lindat.mff.cuni.cz/services/udpipe
+# udpipe_model = russian-syntagrus-ud-2.17-251125
+# udpipe_model_licence = CC BY-NC-SA
+# unit = s10
+# par = 169
+# sent_id = s10-p169-s1
+# text = Однако «низшие классы» не раз восставали в средние века, как грозная буря, когда предел упругости человеческой души бывал, наконец, превзойден, когда гнет и насилие поднимались свыше всякой меры терпения.
+1	Однако	однако	ADV	_	Degree=Pos	_	_	_	_
+2	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+3	низшие	низший	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+4	классы	класс	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+5	»	»	PUNCT	_	_	_	_	_	_
+6	не	не	PART	_	Polarity=Neg	_	_	_	_
+7	раз	раз	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+8	восставали	восставать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+9	в	в	ADP	_	_	_	_	_	_
+10	средние	средний	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+11	века	век	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	как	как	SCONJ	_	_	_	_	_	_
+14	грозная	грозный	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+15	буря	буря	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	когда	когда	SCONJ	_	_	_	_	_	_
+18	предел	предел	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+19	упругости	упругость	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+20	человеческой	человеческий	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+21	души	душа	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+22	бывал	бывать	VERB	_	Aspect=Imp|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	наконец	наконец	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	превзойден	превзойти	VERB	_	Aspect=Perf|Gender=Masc|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	_	_	_	_	_	_
+28	когда	когда	SCONJ	_	_	_	_	_	_
+29	гнет	гнет	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+30	и	и	CCONJ	_	_	_	_	_	_
+31	насилие	насилие	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+32	поднимались	подниматься	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Mid	_	_	_	_
+33	свыше	свыше	ADP	_	_	_	_	_	_
+34	всякой	всякий	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+35	меры	мера	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+36	терпения	терпение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+37	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 169
+# sent_id = s10-p169-s2
+# text = И с течением времени вся вавилонская башня средневековой иерархии была подкопана и, наконец, рухнула со страшным громом.
+1	И	и	CCONJ	_	_	_	_	_	_
+2	с	с	ADP	_	_	_	_	_	_
+3	течением	течение	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	_	_	_	_
+4	времени	время	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+5	вся	весь	DET	_	Case=Nom|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+6	вавилонская	вавилонский	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+7	башня	башня	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+8	средневековой	средневековый	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+9	иерархии	иерархия	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+10	была	быть	AUX	_	Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+11	подкопана	подкопать	VERB	_	Aspect=Perf|Gender=Fem|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	_
+12	и	и	CCONJ	_	_	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	наконец	наконец	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	рухнула	рушиться	VERB	_	Aspect=Perf|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Mid	_	_	_	_
+17	со	с	ADP	_	_	_	_	_	_
+18	страшным	страшный	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+19	громом	гром	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 169
+# sent_id = s10-p169-s3
+# text = Но на это потребовались целые века.
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	на	на	ADP	_	_	_	_	_	_
+3	это	это	PRON	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+4	потребовались	потребоваться	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Mid	_	_	_	_
+5	целые	целый	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+6	века	век	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+7	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 169
+# sent_id = s10-p169-s4
+# text = Что же касается форм и результатов борьбы, то и они носили на себе неизгладимую печать средневековья в его наиболее типических чертах — повиновения и подражания.
+1	Что	что	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+2	же	же	PART	_	_	_	_	_	_
+3	касается	касаться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+4	форм	форма	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+5	и	и	CCONJ	_	_	_	_	_	_
+6	результатов	результат	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+7	борьбы	борьба	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	то	то	SCONJ	_	_	_	_	_	_
+10	и	и	PART	_	_	_	_	_	_
+11	они	они	PRON	_	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+12	носили	носить	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+13	на	на	ADP	_	_	_	_	_	_
+14	себе	себя	PRON	_	Case=Loc|PronType=Prs|Reflex=Yes	_	_	_	_
+15	неизгладимую	неизгладимый	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+16	печать	печать	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+17	средневековья	средневековье	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+18	в	в	ADP	_	_	_	_	_	_
+19	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+20	наиболее	наиболее	ADV	_	Degree=Sup|PronType=Tot	_	_	_	_
+21	типических	типический	ADJ	_	Case=Loc|Degree=Pos|Number=Plur	_	_	_	_
+22	чертах	черта	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Plur	_	_	_	_
+23	—	—	PUNCT	_	_	_	_	_	_
+24	повиновения	повиновение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+25	и	и	CCONJ	_	_	_	_	_	_
+26	подражания	подражание	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 169
+# sent_id = s10-p169-s5
+# text = Мы можем, кажется, теперь с уверенностью сказать, что так и должно было быть ввиду однообразия скудости и постоянства впечатлений средневекового человека.
+1	Мы	мы	PRON	_	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	можем	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	кажется	казаться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	теперь	теперь	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+7	с	с	ADP	_	_	_	_	_	_
+8	уверенностью	уверенность	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+9	сказать	сказать	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	что	что	SCONJ	_	_	_	_	_	_
+12	так	так	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+13	и	и	PART	_	_	_	_	_	_
+14	должно	должен	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	_
+15	было	быть	AUX	_	Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+16	быть	быть	AUX	_	VerbForm=Inf|Voice=Act	_	_	_	_
+17	ввиду	ввиду	ADP	_	_	_	_	_	_
+18	однообразия	однообразие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+19	скудости	скудость	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+20	и	и	CCONJ	_	_	_	_	_	_
+21	постоянства	постоянство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+22	впечатлений	впечатление	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	_
+23	средневекового	средневековый	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+24	человека	человек	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = s10
+# par = 170
+# sent_id = s10-p170-s1
+# text = Вглядываясь в вышеприведенную историю развития и разложения цеховой системы, мы видим постоянную, вековую борьбу сначала гильдий с феодалами, потом мастеров с городским патрициатом, наконец, рабочих с мастерами.
+1	Вглядываясь	вглядываться	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Mid	_	_	_	_
+2	в	в	ADP	_	_	_	_	_	_
+3	вышеприведенную	вышеприведенный	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+4	историю	история	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+5	развития	развитие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+6	и	и	CCONJ	_	_	_	_	_	_
+7	разложения	разложение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+8	цеховой	цеховой	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+9	системы	система	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	мы	мы	PRON	_	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+12	видим	видеть	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+13	постоянную	постоянный	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	вековую	вековой	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+16	борьбу	борьба	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+17	сначала	сначала	ADV	_	Degree=Pos	_	_	_	_
+18	гильдий	гильдия	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+19	с	с	ADP	_	_	_	_	_	_
+20	феодалами	феодал	NOUN	_	Animacy=Anim|Case=Ins|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	потом	потом	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+23	мастеров	мастер	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+24	с	с	ADP	_	_	_	_	_	_
+25	городским	городской	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+26	патрициатом	патрициат	NOUN	_	Animacy=Anim|Case=Ins|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	_	_	_	_	_	_
+28	наконец	наконец	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	_	_	_	_	_	_
+30	рабочих	рабочий	NOUN	_	Animacy=Anim|Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+31	с	с	ADP	_	_	_	_	_	_
+32	мастерами	мастер	NOUN	_	Animacy=Anim|Case=Ins|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+33	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 170
+# sent_id = s10-p170-s2
+# text = Торговые и промышленные люди, ремесленники, рабочие последовательно выступают на арену борьбы, но, выступая, каждая из этих групп повторяет приемы предыдущей и приходит к тем же результатам.
+1	Торговые	торговый	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+2	и	и	CCONJ	_	_	_	_	_	_
+3	промышленные	промышленный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+4	люди	человек	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	ремесленники	ремесленник	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	рабочие	рабочий	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+9	последовательно	последовательно	ADV	_	Degree=Pos	_	_	_	_
+10	выступают	выступать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+11	на	на	ADP	_	_	_	_	_	_
+12	арену	арена	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+13	борьбы	борьба	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	но	но	CCONJ	_	_	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	выступая	выступать	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Act	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	каждая	каждый	DET	_	Case=Nom|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+20	из	из	ADP	_	_	_	_	_	_
+21	этих	этот	DET	_	Case=Gen|Number=Plur|PronType=Dem	_	_	_	_
+22	групп	группа	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+23	повторяет	повторять	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+24	приемы	прием	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+25	предыдущей	предыдущий	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+26	и	и	CCONJ	_	_	_	_	_	_
+27	приходит	приходить	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+28	к	к	ADP	_	_	_	_	_	_
+29	тем	тот	DET	_	Case=Dat|Number=Plur|PronType=Dem	_	_	_	_
+30	же	же	PART	_	_	_	_	_	_
+31	результатам	результат	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+32	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 170
+# sent_id = s10-p170-s3
+# text = И мало того, что каждое вновь обнаруживающееся общественное наслоение копирует своих предшественников, — оно, кроме того, регламентирует подражание, делает его обязательным и в самой организации своей, и в производстве, и во всем складе жизни.
+1	И	и	CCONJ	_	_	_	_	_	_
+2	мало	мало	ADV	_	Degree=Pos|PronType=Tot	_	_	_	_
+3	того	то	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	что	что	SCONJ	_	_	_	_	_	_
+6	каждое	каждый	DET	_	Case=Nom|Gender=Neut|Number=Sing|PronType=Tot	_	_	_	_
+7	вновь	вновь	ADV	_	Degree=Pos	_	_	_	_
+8	обнаруживающееся	обнаруживаться	VERB	_	Aspect=Imp|Case=Nom|Gender=Neut|Number=Sing|Tense=Pres|VerbForm=Part|Voice=Mid	_	_	_	_
+9	общественное	общественный	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+10	наслоение	наслоение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+11	копирует	копировать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+12	своих	свой	DET	_	Animacy=Anim|Case=Acc|Number=Plur|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+13	предшественников	предшественник	NOUN	_	Animacy=Anim|Case=Acc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	—	—	PUNCT	_	_	_	_	_	_
+16	оно	оно	PRON	_	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	кроме	кроме	ADP	_	_	_	_	_	_
+19	того	то	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	регламентирует	регламентировать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+22	подражание	подражание	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	делает	делать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+25	его	оно	PRON	_	Case=Acc|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+26	обязательным	обязательный	ADJ	_	Case=Ins|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+27	и	и	CCONJ	_	_	_	_	_	_
+28	в	в	ADP	_	_	_	_	_	_
+29	самой	сам	DET	_	Case=Loc|Gender=Fem|Number=Sing|PronType=Emp	_	_	_	_
+30	организации	организация	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+31	своей	свой	DET	_	Case=Loc|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	_	_	_	_	_	_
+33	и	и	CCONJ	_	_	_	_	_	_
+34	в	в	ADP	_	_	_	_	_	_
+35	производстве	производство	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+36	,	,	PUNCT	_	_	_	_	_	_
+37	и	и	CCONJ	_	_	_	_	_	_
+38	во	в	ADP	_	_	_	_	_	_
+39	всем	весь	DET	_	Case=Loc|Gender=Masc|Number=Sing|PronType=Tot	_	_	_	_
+40	складе	склад	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+41	жизни	жизнь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+42	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 170
+# sent_id = s10-p170-s4
+# text = Ни ремесленник, ни рабочий не должен проявлять какую-нибудь оригинальность, какое-нибудь творчество в своей деятельности: они должны следовать раз установленным образцам в качественном и количественном отношении.
+1	Ни	ни	CCONJ	_	_	_	_	_	_
+2	ремесленник	ремесленник	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	ни	ни	CCONJ	_	_	_	_	_	_
+5	рабочий	рабочий	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+6	не	не	PART	_	Polarity=Neg	_	_	_	_
+7	должен	должен	ADJ	_	Degree=Pos|Gender=Masc|Number=Sing|Variant=Short	_	_	_	_
+8	проявлять	проявлять	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+9	какую-нибудь	какой-нибудь	DET	_	Case=Acc|Gender=Fem|Number=Sing|PronType=Ind	_	_	_	_
+10	оригинальность	оригинальность	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	какое-нибудь	какой-нибудь	DET	_	Case=Acc|Gender=Neut|Number=Sing|PronType=Ind	_	_	_	_
+13	творчество	творчество	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+14	в	в	ADP	_	_	_	_	_	_
+15	своей	свой	DET	_	Case=Loc|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+16	деятельности	деятельность	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+17	:	:	PUNCT	_	_	_	_	_	_
+18	они	они	PRON	_	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+19	должны	должен	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	_
+20	следовать	следовать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+21	раз	раз	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+22	установленным	установить	VERB	_	Aspect=Perf|Case=Dat|Number=Plur|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+23	образцам	образец	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+24	в	в	ADP	_	_	_	_	_	_
+25	качественном	качественный	ADJ	_	Case=Loc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+26	и	и	CCONJ	_	_	_	_	_	_
+27	количественном	количественный	ADJ	_	Case=Loc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+28	отношении	отношение	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+29	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 170
+# sent_id = s10-p170-s5
+# text = Без конца повторяя друг друга, они повторяют себя и в детях своих, что достигается все более и более прочным установлением принципа наследственности занятий, прав и обязанностей.
+1	Без	без	ADP	_	_	_	_	_	_
+2	конца	конец	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+3	повторяя	повторять	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Act	_	_	_	_
+4	друг	друг	PRON	_	Case=Nom|ExtPos=PRON|PronType=Rcp	_	_	_	_
+5	друга	друг	PRON	_	Case=Acc|PronType=Rcp	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	они	они	PRON	_	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+8	повторяют	повторять	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+9	себя	себя	PRON	_	Case=Acc|PronType=Prs|Reflex=Yes	_	_	_	_
+10	и	и	PART	_	_	_	_	_	_
+11	в	в	ADP	_	_	_	_	_	_
+12	детях	ребенок	NOUN	_	Animacy=Anim|Case=Loc|Gender=Masc|Number=Plur	_	_	_	_
+13	своих	свой	DET	_	Case=Loc|Number=Plur|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	что	что	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+16	достигается	достигать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+17	все	все	PART	_	_	_	_	_	_
+18	более	более	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+19	и	и	CCONJ	_	_	_	_	_	_
+20	более	более	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+21	прочным	прочный	ADJ	_	Case=Ins|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+22	установлением	установление	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	_	_	_	_
+23	принципа	принцип	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+24	наследственности	наследственность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+25	занятий	занятие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	_	_	_	_	_	_
+27	прав	право	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	_
+28	и	и	CCONJ	_	_	_	_	_	_
+29	обязанностей	обязанность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 170
+# sent_id = s10-p170-s6
+# text = Члены добровольных союзов, они, слепо повинуясь выраженным или невыраженным повелениям этих союзов, враждуют не только с действительными врагами, а и со своим же братом, мастеровым или рабочим, если только он занимается другим мастерством.
+1	Члены	член	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+2	добровольных	добровольный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+3	союзов	союз	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	они	они	PRON	_	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	слепо	слепо	ADV	_	Degree=Pos	_	_	_	_
+8	повинуясь	повиноваться	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Mid	_	_	_	_
+9	выраженным	выразить	ADJ	_	Case=Dat|Degree=Pos|Number=Plur	_	_	_	_
+10	или	или	CCONJ	_	_	_	_	_	_
+11	невыраженным	невыраженный	ADJ	_	Case=Dat|Degree=Pos|Number=Plur	_	_	_	_
+12	повелениям	повеление	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+13	этих	этот	DET	_	Case=Gen|Number=Plur|PronType=Dem	_	_	_	_
+14	союзов	союз	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	враждуют	враждовать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+17	не	не	PART	_	Polarity=Neg	_	_	_	_
+18	только	только	PART	_	_	_	_	_	_
+19	с	с	ADP	_	_	_	_	_	_
+20	действительными	действительный	ADJ	_	Case=Ins|Degree=Pos|Number=Plur	_	_	_	_
+21	врагами	враг	NOUN	_	Animacy=Anim|Case=Ins|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	а	а	CCONJ	_	ExtPos=CCONJ	_	_	_	_
+24	и	и	PART	_	_	_	_	_	_
+25	со	с	ADP	_	_	_	_	_	_
+26	своим	свой	DET	_	Case=Ins|Gender=Masc|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+27	же	же	PART	_	_	_	_	_	_
+28	братом	брат	NOUN	_	Animacy=Anim|Case=Ins|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	_	_	_	_	_	_
+30	мастеровым	мастеровой	NOUN	_	Animacy=Anim|Case=Ins|Gender=Masc|Number=Sing	_	_	_	_
+31	или	или	CCONJ	_	_	_	_	_	_
+32	рабочим	рабочий	NOUN	_	Animacy=Anim|Case=Ins|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+33	,	,	PUNCT	_	_	_	_	_	_
+34	если	если	SCONJ	_	_	_	_	_	_
+35	только	только	PART	_	_	_	_	_	_
+36	он	он	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+37	занимается	заниматься	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+38	другим	другой	DET	_	Case=Ins|Gender=Neut|Number=Sing|PronType=Tot	_	_	_	_
+39	мастерством	мастерство	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+40	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 170
+# sent_id = s10-p170-s7
+# text = Строгая регламентация размеров и способов производства, равно как и обязательная наследственность занятий, сами собой вытекали из раздробленности, обособленности и замкнутости всех общественных функций и групп.
+1	Строгая	строгий	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+2	регламентация	регламентация	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+3	размеров	размер	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+4	и	и	CCONJ	_	_	_	_	_	_
+5	способов	способ	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+6	производства	производство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	равно	равно	ADV	_	Degree=Pos	_	_	_	_
+9	как	как	SCONJ	_	_	_	_	_	_
+10	и	и	PART	_	_	_	_	_	_
+11	обязательная	обязательный	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+12	наследственность	наследственность	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+13	занятий	занятие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	сами	сам	DET	_	Case=Nom|ExtPos=ADV|Number=Plur|PronType=Emp	_	_	_	_
+16	собой	себя	PRON	_	Case=Ins|PronType=Prs|Reflex=Yes	_	_	_	_
+17	вытекали	вытекать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+18	из	из	ADP	_	_	_	_	_	_
+19	раздробленности	раздробленность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	обособленности	обособленность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+22	и	и	CCONJ	_	_	_	_	_	_
+23	замкнутости	замкнутость	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+24	всех	весь	DET	_	Case=Gen|Number=Plur|PronType=Tot	_	_	_	_
+25	общественных	общественный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+26	функций	функция	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+27	и	и	CCONJ	_	_	_	_	_	_
+28	групп	группа	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+29	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 170
+# sent_id = s10-p170-s8
+# text = Если гнетущее однообразие жизни на Крайнем Севере вызывает распространение нервных болезней эпидемическим, подражательным путем; если, как решительно утверждает Вайц, в замкнутых племенах и обществах с однообразной жизнью даже сходство черт лица достигается путем непроизвольного подражания (Anthropologie der Naturvölker, I, 77-78), то можно думать, что средневековая регламентация отнюдь не была чем-то тяжелым или нестерпимо принудительным.
+1	Если	если	SCONJ	_	_	_	_	_	_
+2	гнетущее	гнетущий	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+3	однообразие	однообразие	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+4	жизни	жизнь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+5	на	на	ADP	_	_	_	_	_	_
+6	Крайнем	крайний	ADJ	_	Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+7	Севере	Север	PROPN	_	Animacy=Inan|Case=Loc|Gender=Masc|NameType=Geo|Number=Sing	_	_	_	_
+8	вызывает	вызывать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+9	распространение	распространение	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+10	нервных	нервный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+11	болезней	болезнь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+12	эпидемическим	эпидемический	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	подражательным	подражательный	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+15	путем	путь	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+16	;	;	PUNCT	_	_	_	_	_	_
+17	если	если	SCONJ	_	_	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	как	как	SCONJ	_	_	_	_	_	_
+20	решительно	решительно	ADV	_	Degree=Pos	_	_	_	_
+21	утверждает	утверждать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+22	Вайц	Вайц	PROPN	_	Animacy=Anim|Case=Nom|Gender=Masc|NameType=Sur|Number=Sing	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	в	в	ADP	_	_	_	_	_	_
+25	замкнутых	замкнутый	ADJ	_	Case=Loc|Degree=Pos|Number=Plur	_	_	_	_
+26	племенах	племя	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Plur	_	_	_	_
+27	и	и	CCONJ	_	_	_	_	_	_
+28	обществах	общество	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Plur	_	_	_	_
+29	с	с	ADP	_	_	_	_	_	_
+30	однообразной	однообразный	ADJ	_	Case=Ins|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+31	жизнью	жизнь	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+32	даже	даже	PART	_	_	_	_	_	_
+33	сходство	сходство	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+34	черт	черта	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+35	лица	лицо	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+36	достигается	достигать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+37	путем	путем	ADP	_	_	_	_	_	_
+38	непроизвольного	непроизвольный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+39	подражания	подражание	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+40	(	(	PUNCT	_	_	_	_	_	SpaceAfter=No
+41	Anthropologie	Anthropologie	X	_	Foreign=Yes	_	_	_	_
+42	der	der	X	_	Foreign=Yes	_	_	_	_
+43	Naturvölker	Naturvölker	X	_	Foreign=Yes	_	_	_	SpaceAfter=No
+44	,	,	PUNCT	_	_	_	_	_	_
+45	I	I	ADJ	_	NumForm=Roman|NumType=Ord	_	_	_	SpaceAfter=No
+46	,	,	PUNCT	_	_	_	_	_	_
+47	77	77	NUM	_	NumForm=Digit|NumType=Card	_	_	_	SpaceAfter=No
+48	-	-	PUNCT	_	_	_	_	_	SpaceAfter=No
+49	78	78	NUM	_	NumForm=Digit|NumType=Card	_	_	_	SpaceAfter=No
+50	)	)	PUNCT	_	_	_	_	_	SpaceAfter=No
+51	,	,	PUNCT	_	_	_	_	_	_
+52	то	то	SCONJ	_	_	_	_	_	_
+53	можно	можно	VERB	_	_	_	_	_	_
+54	думать	думать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+55	,	,	PUNCT	_	_	_	_	_	_
+56	что	что	SCONJ	_	_	_	_	_	_
+57	средневековая	средневековый	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+58	регламентация	регламентация	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+59	отнюдь	отнюдь	ADV	_	Degree=Pos	_	_	_	_
+60	не	не	PART	_	Polarity=Neg	_	_	_	_
+61	была	быть	AUX	_	Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+62	чем-то	что-то	PRON	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing|PronType=Ind	_	_	_	_
+63	тяжелым	тяжелый	ADJ	_	Case=Ins|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+64	или	или	CCONJ	_	_	_	_	_	_
+65	нестерпимо	нестерпимо	ADV	_	Degree=Pos	_	_	_	_
+66	принудительным	принудительный	ADJ	_	Case=Ins|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+67	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 170
+# sent_id = s10-p170-s9
+# text = Она только, так сказать, кодифицировала веления самой жизни, ибо и без нее дела шли бы, за малыми исключениями, так же, как и при ней: один подражал бы другому, другой — третьему.
+1	Она	она	PRON	_	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	только	только	PART	_	_	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	так	так	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+5	сказать	сказать	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	кодифицировала	кодифицировать	VERB	_	Aspect=Imp|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+8	веления	веление	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Plur	_	_	_	_
+9	самой	сам	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Emp	_	_	_	_
+10	жизни	жизнь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	ибо	ибо	SCONJ	_	_	_	_	_	_
+13	и	и	PART	_	_	_	_	_	_
+14	без	без	ADP	_	_	_	_	_	_
+15	нее	она	PRON	_	Case=Gen|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+16	дела	дело	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	_	_	_	_
+17	шли	идти	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+18	бы	бы	AUX	_	Mood=Cnd	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	за	за	ADP	_	_	_	_	_	_
+21	малыми	малый	ADJ	_	Case=Ins|Degree=Pos|Number=Plur	_	_	_	_
+22	исключениями	исключение	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	так	так	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+25	же	же	PART	_	_	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	_	_	_	_	_	_
+27	как	как	SCONJ	_	_	_	_	_	_
+28	и	и	PART	_	_	_	_	_	_
+29	при	при	ADP	_	_	_	_	_	_
+30	ней	она	PRON	_	Case=Loc|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+31	:	:	PUNCT	_	_	_	_	_	_
+32	один	один	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Ind	_	_	_	_
+33	подражал	подражать	VERB	_	Aspect=Imp|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+34	бы	бы	AUX	_	Mood=Cnd	_	_	_	_
+35	другому	другой	DET	_	Case=Dat|Gender=Masc|Number=Sing|PronType=Tot	_	_	_	SpaceAfter=No
+36	,	,	PUNCT	_	_	_	_	_	_
+37	другой	другой	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Tot	_	_	_	_
+38	—	—	PUNCT	_	_	_	_	_	_
+39	третьему	третий	ADJ	_	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+40	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = s10
+# par = 171
+# sent_id = s10-p171-s1
+# text = Но вот поднимается настоящее народное восстание, грозящее, кажется, перевернуть вверх дном все общество.
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	вот	вот	PART	_	_	_	_	_	_
+3	поднимается	подниматься	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+4	настоящее	настоящий	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+5	народное	народный	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+6	восстание	восстание	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	грозящее	грозить	VERB	_	Aspect=Imp|Case=Nom|Gender=Neut|Number=Sing|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	кажется	казаться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	перевернуть	перевернуть	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+13	вверх	вверх	ADV	_	Degree=Pos	_	_	_	_
+14	дном	дно	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	_	_	_	_
+15	все	весь	DET	_	Case=Acc|Gender=Neut|Number=Sing|PronType=Tot	_	_	_	_
+16	общество	общество	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 171
+# sent_id = s10-p171-s2
+# text = Вот, например, восстают во Франции XIV века десятки тысяч крестьян.
+1	Вот	вот	PART	_	_	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	например	например	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	восстают	восставать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+6	во	в	ADP	_	_	_	_	_	_
+7	Франции	Франция	PROPN	_	Animacy=Inan|Case=Loc|Gender=Fem|NameType=Geo|Number=Sing	_	_	_	_
+8	XIV	XIV	ADJ	_	NumForm=Roman|NumType=Ord	_	_	_	_
+9	века	век	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+10	десятки	десяток	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+11	тысяч	тысяча	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+12	крестьян	крестьянин	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 171
+# sent_id = s10-p171-s3
+# text = Измученные, голодные, избитые, мужья, отцы и братья опозоренных жен, дочерей, сестер, они додумались, наконец, что они такие же люди, как и бароны: nous sommes comme ils sont, tels membres avons, comme ils ont, et aussi grand corps avons, et autant souffrir pouvons".
+1	Измученные	измучить	VERB	_	Aspect=Perf|Case=Nom|Number=Plur|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	голодные	голодный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	избитые	избить	VERB	_	Aspect=Perf|Case=Nom|Number=Plur|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	мужья	муж	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	отцы	отец	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+10	и	и	CCONJ	_	_	_	_	_	_
+11	братья	брат	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+12	опозоренных	опозорить	VERB	_	Aspect=Perf|Case=Gen|Number=Plur|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+13	жен	жена	NOUN	_	Animacy=Anim|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	дочерей	дочь	NOUN	_	Animacy=Anim|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	сестер	сестра	NOUN	_	Animacy=Anim|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	они	они	PRON	_	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+20	додумались	додуматься	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Mid	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	наконец	наконец	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	что	что	SCONJ	_	_	_	_	_	_
+25	они	они	PRON	_	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+26	такие	такой	DET	_	Case=Nom|Number=Plur|PronType=Dem	_	_	_	_
+27	же	же	PART	_	_	_	_	_	_
+28	люди	человек	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	_	_	_	_	_	_
+30	как	как	SCONJ	_	_	_	_	_	_
+31	и	и	PART	_	_	_	_	_	_
+32	бароны	барон	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+33	:	:	PUNCT	_	_	_	_	_	_
+34	nous	nous	X	_	Foreign=Yes	_	_	_	_
+35	sommes	sommes	X	_	Foreign=Yes	_	_	_	_
+36	comme	comme	X	_	Foreign=Yes	_	_	_	_
+37	ils	ils	X	_	Foreign=Yes	_	_	_	_
+38	sont	sont	X	_	Foreign=Yes	_	_	_	SpaceAfter=No
+39	,	,	PUNCT	_	_	_	_	_	_
+40	tels	tels	X	_	Foreign=Yes	_	_	_	_
+41	membres	membres	X	_	Foreign=Yes	_	_	_	_
+42	avons	avons	X	_	Foreign=Yes	_	_	_	SpaceAfter=No
+43	,	,	PUNCT	_	_	_	_	_	_
+44	comme	comme	X	_	Foreign=Yes	_	_	_	_
+45	ils	ils	X	_	Foreign=Yes	_	_	_	_
+46	ont	ont	X	_	Foreign=Yes	_	_	_	SpaceAfter=No
+47	,	,	PUNCT	_	_	_	_	_	_
+48	et	et	X	_	Foreign=Yes	_	_	_	_
+49	aussi	aussi	X	_	Foreign=Yes	_	_	_	_
+50	grand	grand	X	_	Foreign=Yes	_	_	_	_
+51	corps	corps	X	_	Foreign=Yes	_	_	_	_
+52	avons	avons	X	_	Foreign=Yes	_	_	_	SpaceAfter=No
+53	,	,	PUNCT	_	_	_	_	_	_
+54	et	et	X	_	Foreign=Yes	_	_	_	_
+55	autant	autant	X	_	Foreign=Yes	_	_	_	_
+56	souffrir	souffrir	X	_	Foreign=Yes	_	_	_	_
+57	pouvons	pouvons	X	_	Foreign=Yes	_	_	_	SpaceAfter=No
+58	"	"	PUNCT	_	_	_	_	_	SpaceAfter=No
+59	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 171
+# sent_id = s10-p171-s4
+# text = Эти «жаки» грабили и разоряли замки феодалов, избивали их самих, их семьи.
+1	Эти	этот	DET	_	Case=Nom|Number=Plur|PronType=Dem	_	_	_	_
+2	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+3	жаки	жак	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+4	»	»	PUNCT	_	_	_	_	_	_
+5	грабили	грабить	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+6	и	и	CCONJ	_	_	_	_	_	_
+7	разоряли	разорять	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+8	замки	замок	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+9	феодалов	феодал	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	избивали	избивать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+12	их	они	PRON	_	Case=Acc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+13	самих	сам	DET	_	Animacy=Anim|Case=Acc|Number=Plur|PronType=Emp	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	их	их	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+16	семьи	семья	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 171
+# sent_id = s10-p171-s5
+# text = Разгром был страшный.
+1	Разгром	разгром	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	был	быть	AUX	_	Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+3	страшный	страшный	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+4	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 171
+# sent_id = s10-p171-s6
+# text = Но, как рассказывает летописец (Фруассар), «когда их спрашивали, зачем они так поступают, они отвечали, что не знают, а делают так, как другие (ils répondoient quils ne savoient mais quils faisoyent ainsi quils veoyent les autres faire), и думают, что надо таким образом истребить всех дворян на свете».
+1	Но	но	CCONJ	_	_	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	как	как	SCONJ	_	_	_	_	_	_
+4	рассказывает	рассказывать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+5	летописец	летописец	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+6	(	(	PUNCT	_	_	_	_	_	SpaceAfter=No
+7	Фруассар	Фруассар	PROPN	_	Animacy=Anim|Case=Nom|Gender=Masc|NameType=Sur|Number=Sing	_	_	_	SpaceAfter=No
+8	)	)	PUNCT	_	_	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+11	когда	когда	SCONJ	_	_	_	_	_	_
+12	их	они	PRON	_	Case=Acc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+13	спрашивали	спрашивать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	зачем	зачем	ADV	_	Degree=Pos|PronType=Rel	_	_	_	_
+16	они	они	PRON	_	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+17	так	так	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+18	поступают	поступать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	они	они	PRON	_	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+21	отвечали	отвечать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	что	что	SCONJ	_	_	_	_	_	_
+24	не	не	PART	_	Polarity=Neg	_	_	_	_
+25	знают	знать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	_	_	_	_	_	_
+27	а	а	CCONJ	_	_	_	_	_	_
+28	делают	делать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+29	так	так	ADV	_	Degree=Pos|PronType=Dem	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	_	_	_	_	_	_
+31	как	как	SCONJ	_	_	_	_	_	_
+32	другие	другой	DET	_	Case=Nom|Number=Plur|PronType=Tot	_	_	_	_
+33	(	(	PUNCT	_	_	_	_	_	SpaceAfter=No
+34	ils	ils	X	_	Foreign=Yes	_	_	_	_
+35	répondoient	répondoient	X	_	Foreign=Yes	_	_	_	_
+36	quils	quils	X	_	Foreign=Yes	_	_	_	_
+37	ne	ne	X	_	Foreign=Yes	_	_	_	_
+38	savoient	savoient	X	_	Foreign=Yes	_	_	_	_
+39	mais	mais	X	_	Foreign=Yes	_	_	_	_
+40	quils	quils	X	_	Foreign=Yes	_	_	_	_
+41	faisoyent	faisoyent	X	_	Foreign=Yes	_	_	_	_
+42	ainsi	ainsi	X	_	Foreign=Yes	_	_	_	_
+43	quils	quils	X	_	Foreign=Yes	_	_	_	_
+44	veoyent	veoyent	X	_	Foreign=Yes	_	_	_	_
+45	les	les	X	_	Foreign=Yes	_	_	_	_
+46	autres	autres	X	_	Foreign=Yes	_	_	_	_
+47	faire	faire	X	_	Foreign=Yes	_	_	_	SpaceAfter=No
+48	)	)	PUNCT	_	_	_	_	_	SpaceAfter=No
+49	,	,	PUNCT	_	_	_	_	_	_
+50	и	и	CCONJ	_	_	_	_	_	_
+51	думают	думать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+52	,	,	PUNCT	_	_	_	_	_	_
+53	что	что	SCONJ	_	_	_	_	_	_
+54	надо	надо	VERB	_	_	_	_	_	_
+55	таким	такой	DET	_	Case=Ins|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+56	образом	образ	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	_
+57	истребить	истребить	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+58	всех	весь	DET	_	Animacy=Anim|Case=Acc|Number=Plur|PronType=Tot	_	_	_	_
+59	дворян	дворянин	NOUN	_	Animacy=Anim|Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+60	на	на	ADP	_	_	_	_	_	_
+61	свете	свет	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+62	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+63	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 171
+# sent_id = s10-p171-s7
+# text = Грозная жакерия была потушена в несколько недель кровью жаков.
+1	Грозная	грозный	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+2	жакерия	жакерия	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+3	была	быть	AUX	_	Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+4	потушена	потушить	VERB	_	Aspect=Perf|Gender=Fem|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	_
+5	в	в	ADP	_	_	_	_	_	_
+6	несколько	несколько	NUM	_	Animacy=Inan|Case=Acc|NumForm=Word|NumType=Card	_	_	_	_
+7	недель	неделя	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+8	кровью	кровь	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+9	жаков	жак	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 171
+# sent_id = s10-p171-s8
+# text = И затем еще горсть крестьян, под предводительством нескольких уцелевших жаков, просила позволения у начальства сразиться на свой собственный страх с вторгнувшимися во Францию англичанами, перед которыми пасовали победители жаков — пышные дворяне…
+1	И	и	CCONJ	_	_	_	_	_	_
+2	затем	затем	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+3	еще	еще	ADV	_	Degree=Pos	_	_	_	_
+4	горсть	горсть	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+5	крестьян	крестьянин	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	под	под	ADP	_	_	_	_	_	_
+8	предводительством	предводительство	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	_	_	_	_
+9	нескольких	несколько	NUM	_	Case=Gen|NumForm=Word|NumType=Card	_	_	_	_
+10	уцелевших	уцелеть	VERB	_	Aspect=Perf|Case=Gen|Number=Plur|Tense=Past|VerbForm=Part|Voice=Act	_	_	_	_
+11	жаков	жак	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	просила	просить	VERB	_	Aspect=Imp|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+14	позволения	позволение	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Plur	_	_	_	_
+15	у	у	ADP	_	_	_	_	_	_
+16	начальства	начальство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+17	сразиться	сразиться	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Mid	_	_	_	_
+18	на	на	ADP	_	_	_	_	_	_
+19	свой	свой	DET	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+20	собственный	собственный	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+21	страх	страх	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+22	с	с	ADP	_	_	_	_	_	_
+23	вторгнувшимися	вторгнуться	VERB	_	Aspect=Perf|Case=Ins|Number=Plur|Reflex=Yes|Tense=Past|VerbForm=Part|Voice=Act	_	_	_	_
+24	во	в	ADP	_	_	_	_	_	_
+25	Францию	Франция	PROPN	_	Animacy=Inan|Case=Acc|Gender=Fem|NameType=Geo|Number=Sing	_	_	_	_
+26	англичанами	англичанин	NOUN	_	Animacy=Anim|Case=Ins|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	_	_	_	_	_	_
+28	перед	перед	ADP	_	_	_	_	_	_
+29	которыми	который	DET	_	Case=Ins|Number=Plur|PronType=Rel	_	_	_	_
+30	пасовали	пасовать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+31	победители	победитель	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+32	жаков	жак	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+33	—	—	PUNCT	_	_	_	_	_	_
+34	пышные	пышный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+35	дворяне	дворянин	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+36	…	…	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 171
+# sent_id = s10-p171-s9
+# text = Впоследствии, однако, подобные восстания стали обходиться победителям много дороже.
+1	Впоследствии	впоследствии	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	однако	однако	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	подобные	подобный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+6	восстания	восстание	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	_	_	_	_
+7	стали	стать	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+8	обходиться	обходиться	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Mid	_	_	_	_
+9	победителям	победитель	NOUN	_	Animacy=Anim|Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+10	много	много	ADV	_	Degree=Pos|PronType=Tot	_	_	_	_
+11	дороже	дорого	ADV	_	Degree=Cmp	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 171
+# sent_id = s10-p171-s10
+# text = Но это было уже в исходе средних веков, когда весь феодально-католический строй был расшатан.
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	это	это	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+3	было	быть	AUX	_	Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+4	уже	уже	ADV	_	Degree=Pos	_	_	_	_
+5	в	в	ADP	_	_	_	_	_	_
+6	исходе	исход	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+7	средних	средний	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+8	веков	век	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	когда	когда	ADV	_	Degree=Pos|PronType=Rel	_	_	_	_
+11	весь	весь	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Tot	_	_	_	_
+12	феодально	феодальный	ADJ	_	Degree=Pos	_	_	_	SpaceAfter=No
+13	-	-	PUNCT	_	_	_	_	_	SpaceAfter=No
+14	католический	католический	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+15	строй	строй	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+16	был	быть	AUX	_	Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+17	расшатан	расшатать	VERB	_	Aspect=Perf|Gender=Masc|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 171
+# sent_id = s10-p171-s11
+# text = Но собственно для средневековых массовых движений чрезвычайно характерно то отсутствие выдержки, плана, цели, направления и то преобладание повиновения и подражания, которые так ясно выразились в жакерии XIV столетия.
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	собственно	собственно	ADV	_	Degree=Pos	_	_	_	_
+3	для	для	ADP	_	_	_	_	_	_
+4	средневековых	средневековый	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+5	массовых	массовый	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+6	движений	движение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	_
+7	чрезвычайно	чрезвычайно	ADV	_	Degree=Pos	_	_	_	_
+8	характерно	характерный	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	_
+9	то	то	SCONJ	_	_	_	_	_	_
+10	отсутствие	отсутствие	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+11	выдержки	выдержка	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	плана	план	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	цели	цель	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	направления	направление	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+18	и	и	CCONJ	_	_	_	_	_	_
+19	то	то	PRON	_	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+20	преобладание	преобладание	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+21	повиновения	повиновение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+22	и	и	CCONJ	_	_	_	_	_	_
+23	подражания	подражание	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	_	_	_	_	_	_
+25	которые	который	DET	_	Case=Nom|Number=Plur|PronType=Rel	_	_	_	_
+26	так	так	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+27	ясно	ясно	ADV	_	Degree=Pos	_	_	_	_
+28	выразились	выразиться	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Mid	_	_	_	_
+29	в	в	ADP	_	_	_	_	_	_
+30	жакерии	жакерия	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+31	XIV	XIV	ADJ	_	NumForm=Roman|NumType=Ord	_	_	_	_
+32	столетия	столетие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+33	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 171
+# sent_id = s10-p171-s12
+# text = Средневековая масса представляла, можно сказать, идеальную толпу.
+1	Средневековая	средневековый	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+2	масса	масса	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+3	представляла	представлять	VERB	_	Aspect=Imp|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	можно	можно	VERB	_	_	_	_	_	_
+6	сказать	сказать	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	идеальную	идеальный	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+9	толпу	толпа	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 171
+# sent_id = s10-p171-s13
+# text = Лишенная всякой оригинальности и всякой устойчивости, до последней возможной степени подавленная однообразием впечатлений и скудостью личной жизни, она находилась как бы в хроническом состоянии ожидания героя.
+1	Лишенная	лишить	VERB	_	Aspect=Perf|Case=Nom|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+2	всякой	всякий	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+3	оригинальности	оригинальность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+4	и	и	CCONJ	_	_	_	_	_	_
+5	всякой	всякий	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+6	устойчивости	устойчивость	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	до	до	ADP	_	_	_	_	_	_
+9	последней	последний	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+10	возможной	возможный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+11	степени	степень	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+12	подавленная	подавить	VERB	_	Aspect=Perf|Case=Nom|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+13	однообразием	однообразие	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	_	_	_	_
+14	впечатлений	впечатление	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	_
+15	и	и	CCONJ	_	_	_	_	_	_
+16	скудостью	скудость	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+17	личной	личный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+18	жизни	жизнь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	она	она	PRON	_	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+21	находилась	находиться	VERB	_	Aspect=Imp|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Mid	_	_	_	_
+22	как	как	ADV	_	Degree=Pos|ExtPos=ADV|PronType=Rel	_	_	_	_
+23	бы	бы	PART	_	_	_	_	_	_
+24	в	в	ADP	_	_	_	_	_	_
+25	хроническом	хронический	ADJ	_	Case=Loc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+26	состоянии	состояние	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+27	ожидания	ожидание	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+28	героя	герой	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+29	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 171
+# sent_id = s10-p171-s14
+# text = Чуть только мелькнет какой-нибудь особенный, выдающийся образ на постоянно сером, томительно ровном фоне ее жизни — и это уже герой, и толпа идет за ним, готовая, однако, свернуть с половины дороги, чтобы идти за новым, бросившимся в глаза образом.
+1	Чуть	чуть	SCONJ	_	_	_	_	_	_
+2	только	только	PART	_	_	_	_	_	_
+3	мелькнет	мелькнуть	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+4	какой-нибудь	какой-нибудь	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Ind	_	_	_	_
+5	особенный	особенный	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	выдающийся	выдающийся	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+8	образ	образ	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+9	на	на	ADP	_	_	_	_	_	_
+10	постоянно	постоянно	ADV	_	Degree=Pos	_	_	_	_
+11	сером	серый	ADJ	_	Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	томительно	томительно	ADV	_	Degree=Pos	_	_	_	_
+14	ровном	ровный	ADJ	_	Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+15	фоне	фон	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+16	ее	ее	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+17	жизни	жизнь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+18	—	—	PUNCT	_	_	_	_	_	_
+19	и	и	CCONJ	_	_	_	_	_	_
+20	это	это	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+21	уже	уже	ADV	_	Degree=Pos	_	_	_	_
+22	герой	герой	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	и	и	CCONJ	_	_	_	_	_	_
+25	толпа	толпа	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+26	идет	идти	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+27	за	за	ADP	_	_	_	_	_	_
+28	ним	он	PRON	_	Case=Ins|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	_	_	_	_	_	_
+30	готовая	готовый	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+31	,	,	PUNCT	_	_	_	_	_	_
+32	однако	однако	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+33	,	,	PUNCT	_	_	_	_	_	_
+34	свернуть	свернуть	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+35	с	с	ADP	_	_	_	_	_	_
+36	половины	половина	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+37	дороги	дорога	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+38	,	,	PUNCT	_	_	_	_	_	_
+39	чтобы	чтобы	SCONJ	_	Mood=Cnd	_	_	_	_
+40	идти	идти	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+41	за	за	ADP	_	_	_	_	_	_
+42	новым	новый	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+43	,	,	PUNCT	_	_	_	_	_	_
+44	бросившимся	броситься	VERB	_	Aspect=Perf|Case=Ins|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part|Voice=Act	_	_	_	_
+45	в	в	ADP	_	_	_	_	_	_
+46	глаза	глаз	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+47	образом	образ	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+48	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 171
+# sent_id = s10-p171-s15
+# text = Но именно вследствие этой необыкновенной податливости толпы средневековые герои весьма мало интересны, говоря вообще.
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	именно	именно	PART	_	_	_	_	_	_
+3	вследствие	вследствие	ADP	_	_	_	_	_	_
+4	этой	этот	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+5	необыкновенной	необыкновенный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+6	податливости	податливость	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+7	толпы	толпа	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+8	средневековые	средневековый	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+9	герои	герой	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+10	весьма	весьма	ADV	_	Degree=Pos	_	_	_	_
+11	мало	мало	ADV	_	Degree=Pos|PronType=Tot	_	_	_	_
+12	интересны	интересный	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	говоря	говорить	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Act	_	_	_	_
+15	вообще	вообще	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 171
+# sent_id = s10-p171-s16
+# text = Чтобы сделаться в ту пору героем, не нужно было обладать какими-нибудь специфическими чертами вожака.
+1	Чтобы	чтобы	SCONJ	_	Mood=Cnd	_	_	_	_
+2	сделаться	сделаться	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Mid	_	_	_	_
+3	в	в	ADP	_	_	_	_	_	_
+4	ту	тот	DET	_	Case=Acc|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+5	пору	пора	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+6	героем	герой	NOUN	_	Animacy=Anim|Case=Ins|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	не	не	PART	_	Polarity=Neg	_	_	_	_
+9	нужно	нужный	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	_
+10	было	быть	AUX	_	Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+11	обладать	обладать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+12	какими-нибудь	какой-нибудь	DET	_	Case=Ins|Number=Plur|PronType=Ind	_	_	_	_
+13	специфическими	специфический	ADJ	_	Case=Ins|Degree=Pos|Number=Plur	_	_	_	_
+14	чертами	черта	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Plur	_	_	_	_
+15	вожака	вожак	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 171
+# sent_id = s10-p171-s17
+# text = Не нужно было, например, быть носителем той или другой идеи, которая концентрировала бы бродящие в толпе инстинкты или позывы; не нужно было обладать планом действия, надменной дерзостью повелителя или мягкостью искусного ловца умов и сердец.
+1	Не	не	PART	_	Polarity=Neg	_	_	_	_
+2	нужно	нужный	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	_
+3	было	быть	AUX	_	Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	например	например	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	быть	быть	AUX	_	VerbForm=Inf|Voice=Act	_	_	_	_
+8	носителем	носитель	NOUN	_	Animacy=Anim|Case=Ins|Gender=Masc|Number=Sing	_	_	_	_
+9	той	тот	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+10	или	или	CCONJ	_	_	_	_	_	_
+11	другой	другой	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+12	идеи	идея	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	которая	который	DET	_	Case=Nom|Gender=Fem|Number=Sing|PronType=Rel	_	_	_	_
+15	концентрировала	концентрировать	VERB	_	Aspect=Imp|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+16	бы	бы	AUX	_	Mood=Cnd	_	_	_	_
+17	бродящие	бродить	VERB	_	Animacy=Inan|Aspect=Imp|Case=Acc|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+18	в	в	ADP	_	_	_	_	_	_
+19	толпе	толпа	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+20	инстинкты	инстинкт	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+21	или	или	CCONJ	_	_	_	_	_	_
+22	позывы	позыв	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+23	;	;	PUNCT	_	_	_	_	_	_
+24	не	не	PART	_	Polarity=Neg	_	_	_	_
+25	нужно	нужный	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	_
+26	было	быть	AUX	_	Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+27	обладать	обладать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+28	планом	план	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	_
+29	действия	действие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	_	_	_	_	_	_
+31	надменной	надменный	ADJ	_	Case=Ins|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+32	дерзостью	дерзость	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+33	повелителя	повелитель	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+34	или	или	CCONJ	_	_	_	_	_	_
+35	мягкостью	мягкость	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+36	искусного	искусный	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+37	ловца	ловец	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+38	умов	ум	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+39	и	и	CCONJ	_	_	_	_	_	_
+40	сердец	сердце	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+41	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 171
+# sent_id = s10-p171-s18
+# text = Стал человек ни с того ни с сего плясать на улице — и он герой; пошел освобождать гроб Господень — герой; стал хлестать себя публично плетью по обнаженному телу — герой; пошел бить жидов — герой и т. д., и т. д.
+1	Стал	стать	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+2	человек	человек	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	ни	ни	PART	_	Polarity=Neg	_	_	_	_
+4	с	с	ADP	_	_	_	_	_	_
+5	того	то	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+6	ни	ни	PART	_	Polarity=Neg	_	_	_	_
+7	с	с	ADP	_	_	_	_	_	_
+8	сего	сей	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+9	плясать	плясать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+10	на	на	ADP	_	_	_	_	_	_
+11	улице	улица	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+12	—	—	PUNCT	_	_	_	_	_	_
+13	и	и	CCONJ	_	_	_	_	_	_
+14	он	он	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+15	герой	герой	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+16	;	;	PUNCT	_	_	_	_	_	_
+17	пошел	пойти	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+18	освобождать	освобождать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+19	гроб	гроб	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+20	Господень	господень	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+21	—	—	PUNCT	_	_	_	_	_	_
+22	герой	герой	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+23	;	;	PUNCT	_	_	_	_	_	_
+24	стал	стать	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+25	хлестать	хлестать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+26	себя	себя	PRON	_	Case=Acc|PronType=Prs|Reflex=Yes	_	_	_	_
+27	публично	публично	ADV	_	Degree=Pos	_	_	_	_
+28	плетью	плеть	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+29	по	по	ADP	_	_	_	_	_	_
+30	обнаженному	обнаженный	VERB	_	Aspect=Perf|Case=Dat|Gender=Neut|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+31	телу	тело	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+32	—	—	PUNCT	_	_	_	_	_	_
+33	герой	герой	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+34	;	;	PUNCT	_	_	_	_	_	_
+35	пошел	пойти	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+36	бить	бить	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+37	жидов	жид	NOUN	_	Animacy=Anim|Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+38	—	—	PUNCT	_	_	_	_	_	_
+39	герой	герой	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+40	и	и	CCONJ	_	_	_	_	_	_
+41	т.	так	ADV	_	Degree=Pos|ExtPos=NOUN|PronType=Dem	_	_	_	_
+42	д.	далее	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+43	,	,	PUNCT	_	_	_	_	_	_
+44	и	и	CCONJ	_	_	_	_	_	_
+45	т.	так	ADV	_	Degree=Pos|ExtPos=NOUN|PronType=Dem	_	_	_	_
+46	д	далее	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+47	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 171
+# sent_id = s10-p171-s19
+# text = Словом, отношения между толпой и героями были самые элементарные, а потому мало поучительные.
+1	Словом	слово	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	отношения	отношение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	_	_	_	_
+4	между	между	ADP	_	_	_	_	_	_
+5	толпой	толпа	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+6	и	и	CCONJ	_	_	_	_	_	_
+7	героями	герой	NOUN	_	Animacy=Anim|Case=Ins|Gender=Masc|Number=Plur	_	_	_	_
+8	были	быть	AUX	_	Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+9	самые	самый	DET	_	Case=Nom|Number=Plur|PronType=Emp	_	_	_	_
+10	элементарные	элементарный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	а	а	CCONJ	_	_	_	_	_	_
+13	потому	потому	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+14	мало	мало	ADV	_	Degree=Pos|PronType=Tot	_	_	_	_
+15	поучительные	поучительный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 171
+# sent_id = s10-p171-s20
+# text = Поучительно здесь именно только то, что героем мог оказаться первый встречный.
+1	Поучительно	поучительный	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	_
+2	здесь	здесь	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+3	именно	именно	PART	_	_	_	_	_	_
+4	только	только	PART	_	_	_	_	_	_
+5	то	то	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	что	что	SCONJ	_	_	_	_	_	_
+8	героем	герой	NOUN	_	Animacy=Anim|Case=Ins|Gender=Masc|Number=Sing	_	_	_	_
+9	мог	мочь	VERB	_	Aspect=Imp|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+10	оказаться	оказаться	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Mid	_	_	_	_
+11	первый	первый	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+12	встречный	встречный	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 171
+# sent_id = s10-p171-s21
+# text = А из этого следует, что хотя секрет держания масс в повиновении очень прост, но представляет собой нечто очень скользкое и обоюдоострое.
+1	А	а	CCONJ	_	_	_	_	_	_
+2	из	из	ADP	_	_	_	_	_	_
+3	этого	это	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+4	следует	следовать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	что	что	SCONJ	_	_	_	_	_	_
+7	хотя	хотя	SCONJ	_	_	_	_	_	_
+8	секрет	секрет	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+9	держания	держание	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+10	масс	масса	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+11	в	в	ADP	_	_	_	_	_	_
+12	повиновении	повиновение	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+13	очень	очень	ADV	_	Degree=Pos	_	_	_	_
+14	прост	простой	ADJ	_	Degree=Pos|Gender=Masc|Number=Sing|Variant=Short	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	но	но	CCONJ	_	_	_	_	_	_
+17	представляет	представлять	VERB	_	Aspect=Imp|ExtPos=VERB|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+18	собой	себя	PRON	_	Case=Ins|PronType=Prs|Reflex=Yes	_	_	_	_
+19	нечто	нечто	PRON	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing|PronType=Ind	_	_	_	_
+20	очень	очень	ADV	_	Degree=Pos	_	_	_	_
+21	скользкое	скользкий	ADJ	_	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+22	и	и	CCONJ	_	_	_	_	_	_
+23	обоюдоострое	обоюдоострый	ADJ	_	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 171
+# sent_id = s10-p171-s22
+# text = Мы уже видели это на примере солдат, которые, будучи, так сказать, гипнотизированы самой своей жизнью, дают образчики безусловного повиновения, но при известных условиях вся сила этого автоматизма направляется совсем не туда, куда было бы желательно ее направить власть имеющим.
+1	Мы	мы	PRON	_	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	уже	уже	ADV	_	Degree=Pos	_	_	_	_
+3	видели	видеть	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+4	это	это	PRON	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+5	на	на	ADP	_	_	_	_	_	_
+6	примере	пример	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+7	солдат	солдат	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	которые	который	DET	_	Case=Nom|Number=Plur|PronType=Rel	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	будучи	быть	AUX	_	Tense=Pres|VerbForm=Conv|Voice=Act	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	так	так	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+14	сказать	сказать	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	гипнотизированы	гипнотизировать	VERB	_	Aspect=Perf|Number=Plur|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	_
+17	самой	сам	DET	_	Case=Ins|Gender=Fem|Number=Sing|PronType=Emp	_	_	_	_
+18	своей	свой	DET	_	Case=Ins|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+19	жизнью	жизнь	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	дают	давать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+22	образчики	образчик	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+23	безусловного	безусловный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+24	повиновения	повиновение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	но	но	CCONJ	_	_	_	_	_	_
+27	при	при	ADP	_	_	_	_	_	_
+28	известных	известный	ADJ	_	Case=Loc|Degree=Pos|Number=Plur	_	_	_	_
+29	условиях	условие	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Plur	_	_	_	_
+30	вся	весь	DET	_	Case=Nom|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+31	сила	сила	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+32	этого	этот	DET	_	Case=Gen|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+33	автоматизма	автоматизм	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+34	направляется	направляться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+35	совсем	совсем	ADV	_	Degree=Pos	_	_	_	_
+36	не	не	PART	_	Polarity=Neg	_	_	_	_
+37	туда	туда	ADV	_	Degree=Pos|PronType=Dem	_	_	_	SpaceAfter=No
+38	,	,	PUNCT	_	_	_	_	_	_
+39	куда	куда	ADV	_	Degree=Pos|PronType=Rel	_	_	_	_
+40	было	быть	AUX	_	Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+41	бы	бы	AUX	_	Mood=Cnd	_	_	_	_
+42	желательно	желательный	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	_
+43	ее	она	PRON	_	Case=Acc|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+44	направить	направить	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+45	власть	власть	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+46	имеющим	иметь	VERB	_	Aspect=Imp|Case=Dat|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+47	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 171
+# sent_id = s10-p171-s23
+# text = Кто хочет властвовать над людьми, заставить их подражать или повиноваться, тот должен поступать, как поступает магнетизер, делающий гипнотический опыт.
+1	Кто	кто	PRON	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing|PronType=Int,Rel	_	_	_	_
+2	хочет	хотеть	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+3	властвовать	властвовать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+4	над	над	ADP	_	_	_	_	_	_
+5	людьми	человек	NOUN	_	Animacy=Anim|Case=Ins|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	заставить	заставить	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+8	их	они	PRON	_	Case=Acc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+9	подражать	подражать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+10	или	или	CCONJ	_	_	_	_	_	_
+11	повиноваться	повиноваться	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Mid	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	тот	тот	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+14	должен	должен	ADJ	_	Degree=Pos|Gender=Masc|Number=Sing|Variant=Short	_	_	_	_
+15	поступать	поступать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	как	как	SCONJ	_	_	_	_	_	_
+18	поступает	поступать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+19	магнетизер	магнетизер	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	делающий	делать	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Sing|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+22	гипнотический	гипнотический	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+23	опыт	опыт	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 171
+# sent_id = s10-p171-s24
+# text = Он должен произвести моментально столь сильное впечатление на людей, чтобы оно ими овладело всецело и, следовательно, на время задавило все остальные ощущения и впечатления, чем и достигается односторонняя концентрация сознания; или же он должен поставить этих людей в условия постоянных однообразных впечатлений.
+1	Он	он	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	должен	должен	ADJ	_	Degree=Pos|Gender=Masc|Number=Sing|Variant=Short	_	_	_	_
+3	произвести	произвести	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+4	моментально	моментально	ADV	_	Degree=Pos	_	_	_	_
+5	столь	столь	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+6	сильное	сильный	ADJ	_	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+7	впечатление	впечатление	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+8	на	на	ADP	_	_	_	_	_	_
+9	людей	человек	NOUN	_	Animacy=Anim|Case=Acc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	чтобы	чтобы	SCONJ	_	Mood=Cnd	_	_	_	_
+12	оно	оно	PRON	_	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+13	ими	они	PRON	_	Case=Ins|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+14	овладело	овладеть	VERB	_	Aspect=Perf|Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+15	всецело	всецело	ADV	_	Degree=Pos	_	_	_	_
+16	и	и	CCONJ	_	_	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	следовательно	следовательно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	на	на	ADP	_	_	_	_	_	_
+21	время	время	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+22	задавило	задавить	VERB	_	Aspect=Perf|Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+23	все	весь	DET	_	Case=Acc|Number=Plur|PronType=Tot	_	_	_	_
+24	остальные	остальной	DET	_	Animacy=Inan|Case=Acc|Number=Plur|PronType=Tot	_	_	_	_
+25	ощущения	ощущение	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Plur	_	_	_	_
+26	и	и	CCONJ	_	_	_	_	_	_
+27	впечатления	впечатление	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	_	_	_	_	_	_
+29	чем	что	PRON	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+30	и	и	PART	_	_	_	_	_	_
+31	достигается	достигать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+32	односторонняя	односторонний	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+33	концентрация	концентрация	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+34	сознания	сознание	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+35	;	;	PUNCT	_	_	_	_	_	_
+36	или	или	CCONJ	_	ExtPos=CCONJ	_	_	_	_
+37	же	же	PART	_	_	_	_	_	_
+38	он	он	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+39	должен	должен	ADJ	_	Degree=Pos|Gender=Masc|Number=Sing|Variant=Short	_	_	_	_
+40	поставить	поставить	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+41	этих	этот	DET	_	Animacy=Anim|Case=Acc|Number=Plur|PronType=Dem	_	_	_	_
+42	людей	человек	NOUN	_	Animacy=Anim|Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+43	в	в	ADP	_	_	_	_	_	_
+44	условия	условие	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Plur	_	_	_	_
+45	постоянных	постоянный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+46	однообразных	однообразный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+47	впечатлений	впечатление	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+48	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 171
+# sent_id = s10-p171-s25
+# text = И в том и в другом случае он может делать чуть не чудеса, заставляя плясать под свою дудку массу народа и вовсе не прибегая для этого к помощи грубой физической силы.
+1	И	и	CCONJ	_	_	_	_	_	_
+2	в	в	ADP	_	_	_	_	_	_
+3	том	тот	DET	_	Case=Loc|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+4	и	и	CCONJ	_	_	_	_	_	_
+5	в	в	ADP	_	_	_	_	_	_
+6	другом	другой	DET	_	Case=Loc|Gender=Masc|Number=Sing|PronType=Tot	_	_	_	_
+7	случае	случай	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+8	он	он	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+9	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+10	делать	делать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+11	чуть	чуть	ADV	_	Degree=Pos	_	_	_	_
+12	не	не	PART	_	Polarity=Neg	_	_	_	_
+13	чудеса	чудо	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	заставляя	заставлять	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Act	_	_	_	_
+16	плясать	плясать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+17	под	под	ADP	_	_	_	_	_	_
+18	свою	свой	DET	_	Case=Acc|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+19	дудку	дудка	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+20	массу	масса	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+21	народа	народ	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+22	и	и	CCONJ	_	_	_	_	_	_
+23	вовсе	вовсе	ADV	_	Degree=Pos	_	_	_	_
+24	не	не	PART	_	Polarity=Neg	_	_	_	_
+25	прибегая	прибегать	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Act	_	_	_	_
+26	для	для	ADP	_	_	_	_	_	_
+27	этого	это	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+28	к	к	ADP	_	_	_	_	_	_
+29	помощи	помощь	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+30	грубой	грубый	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+31	физической	физический	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+32	силы	сила	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+33	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 171
+# sent_id = s10-p171-s26
+# text = Но бывают обстоятельства, когда этот эффект достигается в известной степени личными усилиями героя, и бывают другие обстоятельства, когда нет никакой надобности в таких личных усилиях и соответственных им умственных, нравственных или физических качествах.
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	бывают	бывать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+3	обстоятельства	обстоятельство	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	когда	когда	SCONJ	_	_	_	_	_	_
+6	этот	этот	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+7	эффект	эффект	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+8	достигается	достигать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+9	в	в	ADP	_	_	_	_	_	_
+10	известной	известный	ADJ	_	Case=Loc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+11	степени	степень	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+12	личными	личный	ADJ	_	Case=Ins|Degree=Pos|Number=Plur	_	_	_	_
+13	усилиями	усилие	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Plur	_	_	_	_
+14	героя	герой	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	и	и	CCONJ	_	_	_	_	_	_
+17	бывают	бывать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+18	другие	другой	DET	_	Case=Nom|Number=Plur|PronType=Tot	_	_	_	_
+19	обстоятельства	обстоятельство	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	когда	когда	SCONJ	_	_	_	_	_	_
+22	нет	нет	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+23	никакой	никакой	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+24	надобности	надобность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+25	в	в	ADP	_	_	_	_	_	_
+26	таких	такой	DET	_	Case=Loc|Number=Plur|PronType=Dem	_	_	_	_
+27	личных	личный	ADJ	_	Case=Loc|Degree=Pos|Number=Plur	_	_	_	_
+28	усилиях	усилие	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Plur	_	_	_	_
+29	и	и	CCONJ	_	_	_	_	_	_
+30	соответственных	соответственный	ADJ	_	Case=Loc|Degree=Pos|Number=Plur	_	_	_	_
+31	им	они	PRON	_	Case=Dat|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+32	умственных	умственный	ADJ	_	Case=Loc|Degree=Pos|Number=Plur	_	_	_	SpaceAfter=No
+33	,	,	PUNCT	_	_	_	_	_	_
+34	нравственных	нравственный	ADJ	_	Case=Loc|Degree=Pos|Number=Plur	_	_	_	_
+35	или	или	CCONJ	_	_	_	_	_	_
+36	физических	физический	ADJ	_	Case=Loc|Degree=Pos|Number=Plur	_	_	_	_
+37	качествах	качество	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+38	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 171
+# sent_id = s10-p171-s27
+# text = Тогда героем может быть всякий, что мы и видим в средние века.
+1	Тогда	тогда	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+2	героем	герой	NOUN	_	Animacy=Anim|Case=Ins|Gender=Masc|Number=Sing	_	_	_	_
+3	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+4	быть	быть	AUX	_	VerbForm=Inf|Voice=Act	_	_	_	_
+5	всякий	всякий	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Tot	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	что	что	PRON	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+8	мы	мы	PRON	_	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+9	и	и	PART	_	_	_	_	_	_
+10	видим	видеть	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+11	в	в	ADP	_	_	_	_	_	_
+12	средние	средний	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+13	века	век	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = s10
+# par = 172
+# sent_id = s10-p172-s1
+# text = Возвращаясь к истории средневековых вольных ремесленных союзов, рекомендую читателю посмотреть на нее как на фактическую иллюстрацию к оценке теорий Адама Смита и Герберта Спенсера, сделанной нами в одной из предыдущих глав.
+1	Возвращаясь	возвращаться	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Mid	_	_	_	_
+2	к	к	ADP	_	_	_	_	_	_
+3	истории	история	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+4	средневековых	средневековый	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+5	вольных	вольный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+6	ремесленных	ремесленный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+7	союзов	союз	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	рекомендую	рекомендовать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+10	читателю	читатель	NOUN	_	Animacy=Anim|Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+11	посмотреть	посмотреть	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+12	на	на	ADP	_	_	_	_	_	_
+13	нее	она	PRON	_	Case=Acc|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+14	как	как	SCONJ	_	_	_	_	_	_
+15	на	на	ADP	_	_	_	_	_	_
+16	фактическую	фактический	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+17	иллюстрацию	иллюстрация	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+18	к	к	ADP	_	_	_	_	_	_
+19	оценке	оценка	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+20	теорий	теория	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+21	Адама	Адам	PROPN	_	Animacy=Anim|Case=Gen|Gender=Masc|NameType=Giv|Number=Sing	_	_	_	_
+22	Смита	Смит	PROPN	_	Animacy=Anim|Case=Gen|Gender=Masc|NameType=Sur|Number=Sing	_	_	_	_
+23	и	и	CCONJ	_	_	_	_	_	_
+24	Герберта	Герберт	PROPN	_	Animacy=Anim|Case=Gen|Gender=Masc|NameType=Giv|Number=Sing	_	_	_	_
+25	Спенсера	Спенсер	PROPN	_	Animacy=Anim|Case=Gen|Gender=Masc|NameType=Sur|Number=Sing	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	_	_	_	_	_	_
+27	сделанной	сделать	VERB	_	Aspect=Perf|Case=Gen|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+28	нами	мы	PRON	_	Case=Ins|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+29	в	в	ADP	_	_	_	_	_	_
+30	одной	один	NUM	_	Case=Loc|Gender=Fem|Number=Sing|NumForm=Word|NumType=Card	_	_	_	_
+31	из	из	ADP	_	_	_	_	_	_
+32	предыдущих	предыдущий	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+33	глав	глава	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+34	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 172
+# sent_id = s10-p172-s2
+# text = Мы видели, что эти мыслители отождествляют или, по крайней мере, смешивают симпатию, сочувствие с автоматическим подражанием.
+1	Мы	мы	PRON	_	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	видели	видеть	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	что	что	SCONJ	_	_	_	_	_	_
+5	эти	этот	DET	_	Case=Nom|Number=Plur|PronType=Dem	_	_	_	_
+6	мыслители	мыслитель	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+7	отождествляют	отождествлять	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+8	или	или	CCONJ	_	_	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	по	по	ADP	_	ExtPos=ADV	_	_	_	_
+11	крайней	крайний	ADJ	_	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+12	мере	мера	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	смешивают	смешивать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+15	симпатию	симпатия	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	сочувствие	сочувствие	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+18	с	с	ADP	_	_	_	_	_	_
+19	автоматическим	автоматический	ADJ	_	Case=Ins|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+20	подражанием	подражание	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 172
+# sent_id = s10-p172-s3
+# text = Мы видели также, что мнениям их решительно противоречат факты подражания поступкам подлым или жестоким, хотя нельзя не признать, что между симпатией и подражанием есть нечто общее.
+1	Мы	мы	PRON	_	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	видели	видеть	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+3	также	также	ADV	_	Degree=Pos|PronType=Dem	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	что	что	SCONJ	_	_	_	_	_	_
+6	мнениям	мнение	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+7	их	их	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+8	решительно	решительно	ADV	_	Degree=Pos	_	_	_	_
+9	противоречат	противоречить	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+10	факты	факт	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+11	подражания	подражание	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+12	поступкам	поступок	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+13	подлым	подлый	ADJ	_	Case=Dat|Degree=Pos|Number=Plur	_	_	_	_
+14	или	или	CCONJ	_	_	_	_	_	_
+15	жестоким	жестокий	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	хотя	хотя	SCONJ	_	_	_	_	_	_
+18	нельзя	нельзя	VERB	_	Polarity=Neg	_	_	_	_
+19	не	не	PART	_	Polarity=Neg	_	_	_	_
+20	признать	признать	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	что	что	SCONJ	_	_	_	_	_	_
+23	между	между	ADP	_	_	_	_	_	_
+24	симпатией	симпатия	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+25	и	и	CCONJ	_	_	_	_	_	_
+26	подражанием	подражание	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	_	_	_	_
+27	есть	быть	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+28	нечто	нечто	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Ind	_	_	_	_
+29	общее	общий	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 172
+# sent_id = s10-p172-s4
+# text = Это общее можно, пожалуй, выразить словами г-на Кандинского или цитируемого им Льюиса: «Стремление приходит в унисон с окружающими людьми».
+1	Это	этот	PRON	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+2	общее	общий	ADJ	_	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+3	можно	можно	VERB	_	_	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	пожалуй	пожалуй	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	выразить	выразить	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+8	словами	слово	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Plur	_	_	_	_
+9	г-на	господин	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+10	Кандинского	Кандинский	PROPN	_	Animacy=Anim|Case=Gen|Gender=Masc|NameType=Sur|Number=Sing	_	_	_	_
+11	или	или	CCONJ	_	_	_	_	_	_
+12	цитируемого	цитировать	VERB	_	Aspect=Imp|Case=Gen|Gender=Masc|Number=Sing|Tense=Pres|VerbForm=Part|Voice=Pass	_	_	_	_
+13	им	он	PRON	_	Case=Ins|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+14	Льюиса	Льюис	PROPN	_	Animacy=Anim|Case=Gen|Gender=Masc|NameType=Sur|Number=Sing	_	_	_	SpaceAfter=No
+15	:	:	PUNCT	_	_	_	_	_	_
+16	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+17	Стремление	стремление	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+18	приходит	приходить	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+19	в	в	ADP	_	_	_	_	_	_
+20	унисон	унисон	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+21	с	с	ADP	_	_	_	_	_	_
+22	окружающими	окружать	VERB	_	Aspect=Imp|Case=Ins|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+23	людьми	человек	NOUN	_	Animacy=Anim|Case=Ins|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+24	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 172
+# sent_id = s10-p172-s5
+# text = Но прийти на помощь человеку, которого бьют, и принять участие в его побиении — это две вещи разные.
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	прийти	прийти	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+3	на	на	ADP	_	_	_	_	_	_
+4	помощь	помощь	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+5	человеку	человек	NOUN	_	Animacy=Anim|Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	которого	который	DET	_	Animacy=Anim|Case=Acc|Gender=Masc|Number=Sing|PronType=Rel	_	_	_	_
+8	бьют	бить	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	и	и	CCONJ	_	_	_	_	_	_
+11	принять	принять	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+12	участие	участие	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+13	в	в	ADP	_	_	_	_	_	_
+14	его	он	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+15	побиении	побиение	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+16	—	—	PUNCT	_	_	_	_	_	_
+17	это	это	PART	_	_	_	_	_	_
+18	две	два	NUM	_	Case=Nom|Gender=Fem|NumForm=Word|NumType=Card	_	_	_	_
+19	вещи	вещь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+20	разные	разный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 172
+# sent_id = s10-p172-s6
+# text = В первом случае человек приходит в унисон с жертвой, во втором — с палачами.
+1	В	в	ADP	_	_	_	_	_	_
+2	первом	первый	ADJ	_	Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+3	случае	случай	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+4	человек	человек	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+5	приходит	приходить	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+6	в	в	ADP	_	_	_	_	_	_
+7	унисон	унисон	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+8	с	с	ADP	_	_	_	_	_	_
+9	жертвой	жертва	NOUN	_	Animacy=Anim|Case=Ins|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	во	в	ADP	_	_	_	_	_	_
+12	втором	второй	ADJ	_	Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+13	—	—	PUNCT	_	_	_	_	_	_
+14	с	с	ADP	_	_	_	_	_	_
+15	палачами	палач	NOUN	_	Animacy=Anim|Case=Ins|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 172
+# sent_id = s10-p172-s7
+# text = История развития цеховой системы дает намек на полное объяснение дела.
+1	История	история	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	развития	развитие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+3	цеховой	цеховой	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+4	системы	система	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+5	дает	давать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+6	намек	намек	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+7	на	на	ADP	_	_	_	_	_	_
+8	полное	полный	ADJ	_	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+9	объяснение	объяснение	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+10	дела	дело	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = s10
+# par = 173
+# sent_id = s10-p173-s1
+# text = Вначале гильдии, как и цехи, относятся чрезвычайно гуманно к людям, даже стоящим вне этих союзов.
+1	Вначале	вначале	ADV	_	Degree=Pos	_	_	_	_
+2	гильдии	гильдия	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	как	как	SCONJ	_	_	_	_	_	_
+5	и	и	PART	_	_	_	_	_	_
+6	цехи	цех	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	относятся	относиться	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+9	чрезвычайно	чрезвычайно	ADV	_	Degree=Pos	_	_	_	_
+10	гуманно	гуманно	ADV	_	Degree=Pos	_	_	_	_
+11	к	к	ADP	_	_	_	_	_	_
+12	людям	человек	NOUN	_	Animacy=Anim|Case=Dat|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	даже	даже	PART	_	_	_	_	_	_
+15	стоящим	стоять	VERB	_	Aspect=Imp|Case=Dat|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+16	вне	вне	ADP	_	_	_	_	_	_
+17	этих	этот	DET	_	Case=Gen|Number=Plur|PronType=Dem	_	_	_	_
+18	союзов	союз	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 173
+# sent_id = s10-p173-s2
+# text = Их члены способны сочувствовать слабым, нуждающимся и «приходить с ними в унисон», переживая их жизнь.
+1	Их	они	PRON	_	Case=Gen|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	члены	член	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+3	способны	способный	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	_
+4	сочувствовать	сочувствовать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+5	слабым	слабый	ADJ	_	Case=Dat|Degree=Pos|Number=Plur	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	нуждающимся	нуждаться	VERB	_	Aspect=Imp|Case=Dat|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Mid	_	_	_	_
+8	и	и	CCONJ	_	_	_	_	_	_
+9	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+10	приходить	приходить	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+11	с	с	ADP	_	_	_	_	_	_
+12	ними	они	PRON	_	Case=Ins|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+13	в	в	ADP	_	_	_	_	_	_
+14	унисон	унисон	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+15	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	переживая	переживать	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Act	_	_	_	_
+18	их	их	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+19	жизнь	жизнь	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 173
+# sent_id = s10-p173-s3
+# text = Но по мере того как разделение труда проводит все более и более глубокие демаркационные черты в обществе, стремление к унисону, оставаясь налицо, существенно изменяет свой характер и направление: вместо сочувствия получается подражание.
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	по	по	ADP	_	ExtPos=SCONJ	_	_	_	_
+3	мере	мера	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+4	того	то	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+5	как	как	SCONJ	_	_	_	_	_	_
+6	разделение	разделение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+7	труда	труд	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+8	проводит	проводить	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+9	все	все	PART	_	_	_	_	_	_
+10	более	более	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+11	и	и	CCONJ	_	_	_	_	_	_
+12	более	более	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+13	глубокие	глубокий	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+14	демаркационные	демаркационный	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+15	черты	черта	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+16	в	в	ADP	_	_	_	_	_	_
+17	обществе	общество	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	стремление	стремление	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+20	к	к	ADP	_	_	_	_	_	_
+21	унисону	унисон	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	оставаясь	оставаться	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Mid	_	_	_	_
+24	налицо	налицо	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	существенно	существенно	ADV	_	Degree=Pos	_	_	_	_
+27	изменяет	изменять	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+28	свой	свой	DET	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+29	характер	характер	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+30	и	и	CCONJ	_	_	_	_	_	_
+31	направление	направление	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+32	:	:	PUNCT	_	_	_	_	_	_
+33	вместо	вместо	ADP	_	_	_	_	_	_
+34	сочувствия	сочувствие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+35	получается	получаться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+36	подражание	подражание	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+37	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 173
+# sent_id = s10-p173-s4
+# text = Сочувствие убывает, а подражание прибывает до такой степени, что становятся возможны кровавые драки и глубокая взаимная ненависть между представителями различных отраслей разделенного общественного труда; становятся возможными такая замкнутость и отчужденность, что ремесленник для купца, рабочий для мастера, кузнец для сапожника и т. д. — есть как бы совсем другой породы существо, относительно которого позволительна всякая жестокость и неправда.
+1	Сочувствие	сочувствие	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+2	убывает	убывать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	а	а	CCONJ	_	_	_	_	_	_
+5	подражание	подражание	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+6	прибывает	прибывать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+7	до	до	ADP	_	_	_	_	_	_
+8	такой	такой	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+9	степени	степень	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	что	что	SCONJ	_	_	_	_	_	_
+12	становятся	становиться	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+13	возможны	возможный	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	_
+14	кровавые	кровавый	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+15	драки	драка	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+16	и	и	CCONJ	_	_	_	_	_	_
+17	глубокая	глубокий	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+18	взаимная	взаимный	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+19	ненависть	ненависть	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+20	между	между	ADP	_	_	_	_	_	_
+21	представителями	представитель	NOUN	_	Animacy=Anim|Case=Ins|Gender=Masc|Number=Plur	_	_	_	_
+22	различных	различный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+23	отраслей	отрасль	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+24	разделенного	разделить	VERB	_	Aspect=Perf|Case=Gen|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+25	общественного	общественный	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+26	труда	труд	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+27	;	;	PUNCT	_	_	_	_	_	_
+28	становятся	становиться	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+29	возможными	возможный	ADJ	_	Case=Ins|Degree=Pos|Number=Plur	_	_	_	_
+30	такая	такой	DET	_	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+31	замкнутость	замкнутость	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+32	и	и	CCONJ	_	_	_	_	_	_
+33	отчужденность	отчужденность	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+34	,	,	PUNCT	_	_	_	_	_	_
+35	что	что	SCONJ	_	_	_	_	_	_
+36	ремесленник	ремесленник	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+37	для	для	ADP	_	_	_	_	_	_
+38	купца	купец	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+39	,	,	PUNCT	_	_	_	_	_	_
+40	рабочий	рабочий	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+41	для	для	ADP	_	_	_	_	_	_
+42	мастера	мастер	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+43	,	,	PUNCT	_	_	_	_	_	_
+44	кузнец	кузнец	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+45	для	для	ADP	_	_	_	_	_	_
+46	сапожника	сапожник	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+47	и	и	CCONJ	_	_	_	_	_	_
+48	т.	так	ADV	_	Degree=Pos|ExtPos=NOUN|PronType=Dem	_	_	_	_
+49	д.	далее	ADV	_	Degree=Pos	_	_	_	_
+50	—	—	PUNCT	_	_	_	_	_	_
+51	есть	быть	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+52	как	как	ADV	_	Degree=Pos|ExtPos=ADV|PronType=Rel	_	_	_	_
+53	бы	бы	PART	_	_	_	_	_	_
+54	совсем	совсем	ADV	_	Degree=Pos	_	_	_	_
+55	другой	другой	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+56	породы	порода	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+57	существо	существо	NOUN	_	Animacy=Anim|Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+58	,	,	PUNCT	_	_	_	_	_	_
+59	относительно	относительно	ADP	_	_	_	_	_	_
+60	которого	который	DET	_	Case=Gen|Gender=Neut|Number=Sing|PronType=Rel	_	_	_	_
+61	позволительна	позволительный	ADJ	_	Degree=Pos|Gender=Fem|Number=Sing|Variant=Short	_	_	_	_
+62	всякая	всякий	DET	_	Case=Nom|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+63	жестокость	жестокость	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+64	и	и	CCONJ	_	_	_	_	_	_
+65	неправда	неправда	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+66	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 173
+# sent_id = s10-p173-s5
+# text = Таким образом, хотя симпатия и подражание имеют в основании своем нечто общее, но совершенно разнятся по своему направлению.
+1	Таким	такой	DET	_	Case=Ins|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+2	образом	образ	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	хотя	хотя	SCONJ	_	_	_	_	_	_
+5	симпатия	симпатия	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+6	и	и	CCONJ	_	_	_	_	_	_
+7	подражание	подражание	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+8	имеют	иметь	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+9	в	в	ADP	_	_	_	_	_	_
+10	основании	основание	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+11	своем	свой	DET	_	Case=Loc|Gender=Neut|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+12	нечто	нечто	PRON	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing|PronType=Ind	_	_	_	_
+13	общее	общий	ADJ	_	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	но	но	CCONJ	_	_	_	_	_	_
+16	совершенно	совершенно	ADV	_	Degree=Pos	_	_	_	_
+17	разнятся	разниться	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+18	по	по	ADP	_	_	_	_	_	_
+19	своему	свой	DET	_	Case=Dat|Gender=Neut|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+20	направлению	направление	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 173
+# sent_id = s10-p173-s6
+# text = При этом подражание, будучи результатом однообразия впечатлений, наилучше питается общественным строем с резко разделенным трудом.
+1	При	при	ADP	_	_	_	_	_	_
+2	этом	это	PRON	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+3	подражание	подражание	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	будучи	быть	AUX	_	Tense=Pres|VerbForm=Conv|Voice=Act	_	_	_	_
+6	результатом	результат	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	_
+7	однообразия	однообразие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+8	впечатлений	впечатление	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	наилучше	наилучше	ADV	_	Degree=Cmp	_	_	_	_
+11	питается	питать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+12	общественным	общественный	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+13	строем	строй	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	_
+14	с	с	ADP	_	_	_	_	_	_
+15	резко	резко	ADV	_	Degree=Pos	_	_	_	_
+16	разделенным	разделить	VERB	_	Aspect=Perf|Case=Ins|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+17	трудом	труд	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = s10
+# par = 173
+# sent_id = s10-p173-s7
+# text = В средние века этот эффект был особенно силен благодаря полному отсутствию в обществе элементов, так или иначе уравновешивающих невыгоды разделения труда.
+1	В	в	ADP	_	_	_	_	_	_
+2	средние	средний	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+3	века	век	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+4	этот	этот	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+5	эффект	эффект	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+6	был	быть	AUX	_	Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+7	особенно	особенно	ADV	_	Degree=Pos	_	_	_	_
+8	силен	сильный	ADJ	_	Degree=Pos|Gender=Masc|Number=Sing|Variant=Short	_	_	_	_
+9	благодаря	благодаря	ADP	_	_	_	_	_	_
+10	полному	полный	ADJ	_	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+11	отсутствию	отсутствие	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+12	в	в	ADP	_	_	_	_	_	_
+13	обществе	общество	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+14	элементов	элемент	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	так	так	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+17	или	или	CCONJ	_	_	_	_	_	_
+18	иначе	иначе	ADV	_	Degree=Pos|PronType=Tot	_	_	_	_
+19	уравновешивающих	уравновешивать	VERB	_	Aspect=Imp|Case=Gen|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+20	невыгоды	невыгода	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+21	разделения	разделение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+22	труда	труд	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No

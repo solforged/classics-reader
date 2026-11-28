@@ -18,6 +18,16 @@ describe("Russian morphology describer", () => {
       form: "masculine dative singular",
       props: ["animate", "personal name"],
     });
+    expect(describeMorph("PROPN Animacy=Inan|Case=Nom|Gender=Masc|NameType=Com|Number=Sing")).toEqual({
+      pos: "proper noun",
+      form: "masculine nominative singular",
+      props: ["inanimate"],
+    });
+    expect(describeMorph("ADJ Case=Gen|Degree=Pos|Gender=Masc|NumForm=Combi|NumType=Ord|Number=Sing")).toEqual({
+      pos: "adjective",
+      form: "masculine genitive singular",
+      props: ["ordinal", "written in digits"],
+    });
   });
 
   test("labels past finite verbs with gender, reflexive verbs, participles, short forms, and converbs", () => {

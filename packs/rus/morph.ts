@@ -5,5 +5,6 @@ import { udDescriber } from "../../src/lang/ud";
 export const describeMorph = udDescriber("Russian", {
   Case: { Loc: "prepositional" },
   Voice: { Mid: "reflexive" },
-  NameType: { Prs: "personal name" },
+  NameType: { Prs: "personal name", Com: "" },
+  NumForm: { Combi: "written in digits" },
 });

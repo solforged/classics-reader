@@ -25,9 +25,9 @@ const UNIT_TO_SECTION: Readonly<Record<string, string>> = {
 
 async function tagParagraph(text: string): Promise<string> {
   // UD_Russian-SynTagRus was trained with ASCII quotes; guillemets (« ») stick to adjacent words and distort lemmas.
-  // Replace «/» with ASCII " for tagging, then restore them in exact order in both `# text` and token columns.
+  // Capture every «, », and existing ASCII " in order, pass ASCII " to UDPipe, then restore exact originals.
   const quotes: string[] = [];
-  const normalized = text.replace(/[«»]/gu, (q) => {
+  const normalized = text.replace(/[«»"]/gu, (q) => {
     quotes.push(q);
     return '"';
   });
