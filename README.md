@@ -14,7 +14,7 @@ section, so neither the Greek New Testament nor the Septuagint is a collection o
 
 - **The Edda Reader**: the Poetic and Prose Eddas in Old Norse.
 - **The Gītā Reader**: the Bhagavadgītā, all 18 chapters, in Sanskrit (IAST or Devanagari).
-- **Latin**: Vergil’s Aeneid, book 1, Horace’s Odes, all four books, Cicero’s four speeches
+- **Latin**: Vergil’s Aeneid, all twelve books, Horace’s Odes, all four books, Cicero’s four speeches
   *In Catilinam* and dialogues *De Senectute* and *De Amicitia*, and Boethius’s *Consolation of
   Philosophy*, all five books.
 - **The Old English Reader**: *Apollonius of Tyre* and the West-Saxon Gospel of Mark.
@@ -170,19 +170,36 @@ elsewhere in the Latin texts.
 
 ### Vergil
 
-The Latin is Greenough's text (1881) from Perseus, one row per paragraph of his, beside Theodore C.
-Williams's blank-verse English (1910), whose paragraphs Perseus numbers by the same Latin lines. Every
-fifth line is numbered; the go-to box and links accept a line inside a paragraph (`/aeneid-1/#1.23`), and
-the concordance cites lines. LASLA follows another edition, so `corpora/latin/vergil/alignment.ts` pairs each printed word with LASLA's word on
-the same line: other spellings (*ruunt*, LASLA *ruont*) keep LASLA's annotation, and the fourteen words
-where Greenough prints another reading (`READINGS`) get candidate analyses LASLA gives the same form
-elsewhere in the Latin texts. Words joined by *-que*, *-ne* or *-ve* open one card
-per word. The dictionary is Frieze's Aeneid vocabulary as revised by Dickinson College Commentaries (CC
-BY-SA 4.0), which DCC keyed to LASLA's lemmas; lemmas show its headword form (*canō*, *vir*), and
-where a lemma has several entries (*ut*), each LASLA homograph takes the entry with its Aeneid count and
-the panel opens the entries for the word's class. Lewis and Short (Perseus, CC BY-SA 4.0) follows,
-closed; it is open for a word Frieze lacks. Search ignores macrons, case, and v/u and j/i
-(`uirum` finds *virum*). Credits are in `corpora/latin/Sources.astro`.
+The Latin is Greenough's text (1881) from Perseus, one work per book and one row per paragraph of his,
+beside Theodore C. Williams's blank-verse English (1910), whose paragraphs Perseus numbers by the same
+Latin lines. Every fifth line is numbered; the go-to box and links accept a line inside a paragraph
+(`/aeneid-1/#1.23`), and the concordance cites lines. Search ignores macrons, case, and v/u and j/i
+(`uirum` finds *virum*).
+
+A paragraph of Williams's own inside one of Greenough's is a stanza of its own. A paragraph that
+begins inside a line (2.13, 10.62) divides the line between two rows, and both parts keep its number.
+Greenough prints 10.717–718 before 714–716, and so does the reader.
+
+`corpora/latin/vergil/lib/perseus.ts` corrects Perseus's slips: four paragraph numbers (7.706, 11.399,
+12.672, 12.728) and nineteen mistyped words (`MISTYPED`: *Pota* for *vota*, 5.514). Credits are in
+`corpora/latin/Sources.astro`.
+
+LASLA follows another edition, so `corpora/latin/vergil/alignment.ts` pairs each printed word with
+LASLA's word on the same line. Other spellings (*ruunt*, LASLA *ruont*) and words one edition joins
+and the other splits (*cupido est*, LASLA *cupidost*) keep LASLA's annotation. The 225 words where
+Greenough prints another word or another form (`READINGS`: *adoret*, LASLA *adorat*) get candidate
+analyses LASLA gives the same form elsewhere in the Latin texts.
+
+So do the words of the eleven lines LASLA's edition leaves out (`OMITTED`) and the words only
+Greenough prints (`UNEVEN`, which also lists the words only LASLA's edition has, left out). Four pairs
+of lines LASLA divides differently (`SHIFTED`) are aligned together; a line whose words still do not
+pair stops the build. Words joined by *-que*, *-ne* or *-ve* open one card per word.
+
+The dictionary is Frieze's Aeneid vocabulary as revised by Dickinson College Commentaries (CC BY-SA
+4.0), which DCC keyed to LASLA's lemmas; lemmas show its headword form (*canō*, *vir*), and where a
+lemma has several entries (*ut*), each LASLA homograph takes the entry with its Aeneid count and the
+panel opens the entries for the word's class. Lewis and Short (Perseus, CC BY-SA 4.0) follows, closed;
+it is open for a word Frieze lacks.
 
 The word panel and lemma pages show the word's declension or conjugation from Wiktionary (CC BY-SA
 4.0), highlighting the clicked form and marking the forms LASLA attests. A verb's table holds every
