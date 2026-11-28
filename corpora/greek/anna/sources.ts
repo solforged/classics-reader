@@ -1,0 +1,52 @@
+// Pinned sources of Anna Komnene's Alexiad in the Ancient Greek reader. Each file is checked against its SHA-256 after
+// download, and the annotation kept in data/ when the build reads it.
+//
+// First1KGreek (Open Greek and Latin, CC BY-SA 4.0): the Greek of August Reifferscheid's Teubner text, Annae Comnenae
+// Porphyrogenitae Alexias (Leipzig, 1884; public domain), 1st1K-grc2, a corrected OCR transcription.
+//
+// English Wikisource (CC BY-SA 4.0): Elizabeth A. S. Dawes's translation, The Alexiad of the Princess Anna Comnena
+// (London: Kegan Paul, 1928; public domain), one page per book, each pinned to a revision.
+//
+// No annotation of the Alexiad exists: tools/tag.ts makes one into data/. UDPipe 2's Ancient Greek model, trained on the
+// Perseus treebank (CC BY-NC-SA 4.0), tags the printed words; where its lemma is no dictionary's headword, the form's
+// lemma in CLTK's table of Morpheus analyses (MIT) takes its place, if a dictionary has that one.
+export const FIRST1K_COMMIT = "ed91552c52530c8f5a3ddf2dd767e899372a804c";
+export const UDPIPE_MODEL = "ancient_greek-perseus-ud-2.17-251125";
+const CLTK_COMMIT = "ecd31964c7db7914b4b24f5fe91af8d945ea3457";
+
+/** The books the reader has: the First1K file's book (<div subtype="book" n>), Dawes's Wikisource page and its revision. */
+export const BOOKS = [
+  { book: "praef", page: "The Alexiad/Preface", oldid: 13918436, sha: "52479b74b9e15ec969f485c425ddff2250a978416e0e080f4ab6466913b344da" },
+  { book: "1", page: "The Alexiad/Book I", oldid: 15481465, sha: "22898475b68bd91ce94fb541859bd3221528fac69c97bcfa81e1a29a74abc637" },
+] as const;
+export type BookId = (typeof BOOKS)[number]["book"];
+
+export const GREEK_FILE = "greek.xml";
+/** Dawes's English of a book, under the cache. */
+export const englishFile = (book: BookId): string => `dawes/${book}.txt`;
+
+const WIKISOURCE = "https://en.wikisource.org/w/index.php";
+export const wikisourceUrl = (page: string, oldid: number): string =>
+  `${WIKISOURCE}?title=${encodeURIComponent(page.replaceAll(" ", "_"))}&oldid=${oldid}&action=raw`;
+
+/** Cache path → [URL, SHA-256]. */
+export const SOURCES: Readonly<Record<string, readonly [string, string]>> = {
+  [GREEK_FILE]: [
+    `https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/${FIRST1K_COMMIT}/data/tlg2703/tlg001/tlg2703.tlg001.1st1K-grc2.xml`,
+    "c96eccfae89c7714e5ddaa9c844764909fee9f7f59bc3e2740f65f32b5cc5533",
+  ],
+  ...Object.fromEntries(BOOKS.map(({ book, page, oldid, sha }) => [englishFile(book), [wikisourceUrl(page, oldid), sha]])),
+};
+
+/** CLTK's form → lemma table, drawn from Morpheus's analyses: tools/tag.ts alone reads it, so the fetch leaves it out. */
+export const MORPHEUS_TABLE = {
+  file: "cltk-lemmata.py",
+  url: `https://raw.githubusercontent.com/cltk/grc_models_cltk/${CLTK_COMMIT}/lemmata/greek_lemmata_cltk.py`,
+  sha: "c360263c61464741a710614a83d4931ec36372bf02772878974b793e022c99cd",
+} as const;
+
+/** SHA-256 of each work's annotation, data/<slug>.conllu, as tools/tag.ts wrote it. */
+export const CONLLU_SHA: Readonly<Record<string, string>> = {
+  "alexiad-prologue": "542b6b34a890470b8794e76a5849f9a25fd97c7f8e08b2a0186ea33b6b299259",
+  "alexiad-1": "71fa381044e5267c828436f3459dfd0d612fe41b9dd8fb35a7ea6e6c415e196a",
+};

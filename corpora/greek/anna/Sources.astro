@@ -1,0 +1,113 @@
+---
+// Sources and licences of Anna Komnene's Alexiad in the Ancient Greek reader (corpora/greek/Sources.astro).
+import { ANNOTATION } from "./annotation";
+import { BOOKS, CONLLU_SHA, FIRST1K_COMMIT, UDPIPE_MODEL, wikisourceUrl } from "./sources";
+
+const CC_BY_SA = "https://creativecommons.org/licenses/by-sa/4.0/";
+const pairs = (table: typeof ANNOTATION.TEXT_FIXES) =>
+  Object.entries(table).flatMap(([where, fixes]) => fixes.map(([from, to]) => ({ where, from, to })));
+const textFixes = pairs(ANNOTATION.TEXT_FIXES);
+const englishFixes = pairs(ANNOTATION.ENGLISH_FIXES);
+const patches = Object.entries(ANNOTATION.TAG_PATCHES).map(([key, patch]) => {
+  const [, where = key, word = ""] = key.match(/^(.*? [\d.]+) (.*)$/u) ?? [];
+  return { where, word, patch };
+});
+const lemmaFixes = Object.entries(ANNOTATION.LEMMA_FIXES);
+---
+<dl>
+  <dt>Anna Komnene, <i>Alexiad</i>: August Reifferscheid (ed.), <i>Annae Comnenae Porphyrogenitae Alexias</i>, vol. 1 (Leipzig: Teubner, 1884)</dt>
+  <dd>
+    Public domain. The text comes from the Open Greek and Latin Project’s <a href="https://github.com/OpenGreekAndLatin/First1KGreek">First1KGreek</a>{" "}
+    edition <code>tlg2703.tlg001.1st1K-grc2</code>, pinned to commit <code>{FIRST1K_COMMIT}</code>, licensed{" "}
+    <a href={CC_BY_SA}>CC BY-SA 4.0</a>. It is a corrected OCR transcription: the editor’s apparatus and the margin’s
+    page numbers are left out, words broken at a line’s end are joined, and Reifferscheid’s asterisks for a lacuna are
+    shown as an ellipsis. Words he deletes are shown in brackets, and † marks a corruption he could not heal. There are
+    no sections: a citation reaches the chapter, as Reifferscheid numbers them.
+    {textFixes.length > 0 && (
+      <details>
+        <summary>Slips in the transcription, repaired ({textFixes.length})</summary>
+        <p>
+          The OCR drops words and line ends, repeats others, sets a word from the apparatus inside a word broken at the
+          end of a page, capitalizes words after a full stop that the edition prints in lower case, and misreads letters
+          (<i>ν</i> for <i>υ</i>, <i>β</i> for <i>σ</i>), accents, breathings and brackets. Every page of the prologue
+          and Book 1 was compared, word by word, with the scan of the University of Toronto’s copy
+          (<a href="https://archive.org/details/alexiasemper00comnuoft">Internet Archive</a>), and each difference found
+          is repaired here. The build also stops on a word that cannot be as printed: one with Latin letters, a capital
+          inside it or no vowel, or an initial vowel without its breathing.
+        </p>
+        <ul>
+          {textFixes.map(({ where, from, to }) => (
+            <li>{where}: <i lang="grc">{from}</i> becomes {to ? <i lang="grc">{to}</i> : "nothing"}</li>
+          ))}
+        </ul>
+      </details>
+    )}
+  </dd>
+  <dt>Lemmas and morphology: UDPipe 2 and Morpheus</dt>
+  <dd>
+    No annotation of the Alexiad has been published, so the reader’s is a tagger’s, checked by hand only where it is
+    doubtful.{" "}
+    <a href="https://lindat.mff.cuni.cz/services/udpipe/">UDPipe 2</a> tags the printed words with its{" "}
+    <code>{UDPIPE_MODEL}</code> model, trained on the Ancient Greek Dependency Treebank’s classical texts (service output
+    licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>); its tags are read as
+    Homer’s are. Where its lemma is no headword of the Middle Liddell or the LSJ, the form’s lemma in the Classical
+    Language Toolkit’s table of <a href="https://github.com/perseids-tools/morpheus">Morpheus</a> analyses
+    (<a href="https://github.com/cltk/grc_models_cltk">grc_models_cltk</a>, MIT) takes its place, if a dictionary has
+    it. A capitalized word is read as a name unless it opens a sentence and is capitalized nowhere else. The tagger’s
+    output is kept in the repository (<code>corpora/greek/anna/data/</code>), each file pinned by its SHA-256
+    {Object.entries(CONLLU_SHA).map(([slug, sha], i) => <>{i ? ", " : " ("}<code>{slug}</code> <code>{sha.slice(0, 12)}…</code></>)}),
+    and the build checks it word for word against the text. Checked by hand, and repaired below where wrong: every word
+    whose lemma no dictionary lists, every name, every capitalized word given a common lemma, and every word whose lemma
+    differs from Morpheus’s for a verb or for a rarer pair. The rest is the tagger’s: in a random sample of 200 words,
+    195 had the right lemma, 184 the right part of speech and 178 every position of the tag right.
+    {patches.length > 0 && (
+      <details>
+        <summary>Words whose analysis is repaired ({patches.length})</summary>
+        <p>A tag has nine positions (part of speech, person, number, tense, mood, voice, gender, case, degree).</p>
+        <ul>
+          {patches.map(({ where, word, patch }) => (
+            <li>
+              {where} <i lang="grc">{word}</i>:{" "}
+              {patch.lemma ? <>lemma <i lang="grc">{patch.lemma}</i></> : null}{patch.lemma && patch.postag ? ", " : null}
+              {patch.postag ? <>tag <code>{patch.postag}</code></> : null}
+            </li>
+          ))}
+        </ul>
+      </details>
+    )}
+    {lemmaFixes.length > 0 && (
+      <details>
+        <summary>Lemmas corrected ({lemmaFixes.length})</summary>
+        <p>
+          Lemmas the tagger made up from a form it did not know, names it lemmatized as common words or under a form
+          other than the nominative, and spellings the dictionaries list otherwise. Every token of the lemma is changed.
+        </p>
+        <ul>
+          {lemmaFixes.map(([from, to]) => <li><i lang="grc">{from}</i> becomes <i lang="grc">{to}</i></li>)}
+        </ul>
+      </details>
+    )}
+  </dd>
+  <dt>Elizabeth A. S. Dawes, <i>The Alexiad of the Princess Anna Comnena</i> (London: Kegan Paul, Trench, Trubner, 1928)</dt>
+  <dd>
+    Public domain. The text is English Wikisource’s{" "}
+    {BOOKS.map(({ page, oldid }, i) => <>{i ? ", " : ""}<a href={wikisourceUrl(page, oldid)}>{page.replace("The Alexiad/", "")}</a> (revision {oldid})</>)},
+    licensed <a href={CC_BY_SA}>CC BY-SA 4.0</a>, which Wikisource took from the Internet Medieval Sourcebook. Its
+    notes are left out: they are the Sourcebook’s bracketed glosses and references, not Dawes’s. Dawes divides her
+    English into the Greek’s chapters, numbering those of the Preface in the text.
+    {englishFixes.length > 0 && (
+      <details>
+        <summary>Slips in the Wikisource text, repaired ({englishFixes.length})</summary>
+        <ul>
+          {englishFixes.map(({ where, from, to }) => <li>{where}: “{from}” becomes “{to}”</li>)}
+        </ul>
+      </details>
+    )}
+  </dd>
+  <dt>How the rows are cut</dt>
+  <dd>
+    A row is one chapter of the Greek beside Dawes’s English of it; a citation such as <i>Alex. 1.3</i> (Book 1,
+    chapter 3) or <i>Alex. Prol. 2</i> finds it. The free texts have no finer divisions than the chapter, so a row is
+    long: some seven hundred words of Greek on average.
+  </dd>
+</dl>
