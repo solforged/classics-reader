@@ -1,0 +1,2336 @@
+# generator = UDPipe 2, https://lindat.mff.cuni.cz/services/udpipe
+# udpipe_model = german-gsd-ud-2.17-251125
+# udpipe_model_licence = CC BY-NC-SA
+# unit = drittes-reich-vorwort
+# par = 1
+# sent_id = drittes-reich-vorwort-p1-s1
+# text = Lieber Gleichen, als der Weltkrieg mit Zusammenbruch endete, da gingen wir bei unserer Arbeit, die wir am anderen Tage aufnahmen, von der Überzeugung aus, daß alles Elend deutscher Politik von den Parteien kommt.
+1	Lieber	lieb	ADJ	ADV	Degree=Pos	_	_	_	_
+2	Gleichen	Gleiche	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	$,	_	_	_	_	_
+4	als	als	SCONJ	KOUS	_	_	_	_	_
+5	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	Weltkrieg	Weltkrieg	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+7	mit	mit	ADP	APPR	_	_	_	_	_
+8	Zusammenbruch	Zusammenbruch	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+9	endete	enden	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	$,	_	_	_	_	_
+11	da	da	ADV	ADV	_	_	_	_	_
+12	gingen	gehen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin	_	_	_	_
+13	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+14	bei	bei	ADP	APPR	_	_	_	_	_
+15	unserer	unser	DET	PPOSAT	Case=Dat|Gender=Fem|Number=Sing|Number[psor]=Plur|Person=1|Poss=Yes|PronType=Prs	_	_	_	_
+16	Arbeit	Arbeit	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	$,	_	_	_	_	_
+18	die	der	PRON	PRELS	Case=Acc|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+19	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+20-21	am	_	_	_	_	_	_	_	_
+20	an	an	ADP	APPR	_	_	_	_	_
+21	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+22	anderen	anderer	DET	ADJA	Case=Dat|Gender=Masc|Number=Sing|PronType=Ind	_	_	_	_
+23	Tage	Tag	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+24	aufnahmen	aufnehmen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	$,	_	_	_	_	_
+26	von	von	ADP	APPR	_	_	_	_	_
+27	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+28	Überzeugung	Überzeugung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+29	aus	aus	ADP	PTKVZ	_	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	$,	_	_	_	_	_
+31	daß	daß	SCONJ	KOUS	_	_	_	_	_
+32	alles	alle	DET	PIAT	Case=Nom|Gender=Neut|Number=Sing|PronType=Tot	_	_	_	_
+33	Elend	Elend	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+34	deutscher	deutsch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+35	Politik	Politik	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+36	von	von	ADP	APPR	_	_	_	_	_
+37	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+38	Parteien	Partei	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+39	kommt	kommen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+40	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 1
+# sent_id = drittes-reich-vorwort-p1-s2
+# text = Und als wir dieser Arbeit im Juni 1919, am Tage nach Versailles, die bestimmte politische Richtung gaben, da fanden wir auf unserem Wege überall Deutsche, die sich „parteilos“ nannten, die von „parteifrei“ sprachen, die sich auf einen „überparteilichen“ Standort zu stellen suchten.
+1	Und	und	CCONJ	KON	_	_	_	_	_
+2	als	als	SCONJ	KOUS	_	_	_	_	_
+3	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+4	dieser	dieser	DET	PDAT	Case=Dat|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+5	Arbeit	Arbeit	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+6-7	im	_	_	_	_	_	_	_	_
+6	in	in	ADP	APPR	_	_	_	_	_
+7	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	Juni	Juni	PROPN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+9	1919	1919	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	$,	_	_	_	_	_
+11-12	am	_	_	_	_	_	_	_	_
+11	an	an	ADP	APPR	_	_	_	_	_
+12	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	Tage	Tag	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+14	nach	nach	ADP	APPR	_	_	_	_	_
+15	Versailles	Versailles	PROPN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	$,	_	_	_	_	_
+17	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+18	bestimmte	bestimmt	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+19	politische	politisch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+20	Richtung	Richtung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+21	gaben	geben	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	$,	_	_	_	_	_
+23	da	da	ADV	ADV	_	_	_	_	_
+24	fanden	finden	VERB	VVFIN	Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin	_	_	_	_
+25	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+26	auf	auf	ADP	APPR	_	_	_	_	_
+27	unserem	unser	DET	PPOSAT	Case=Dat|Gender=Masc|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+28	Wege	Weg	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+29	überall	überall	ADV	ADV	_	_	_	_	_
+30	Deutsche	Deutsche	NOUN	NN	Case=Nom|Number=Plur	_	_	_	SpaceAfter=No
+31	,	,	PUNCT	$,	_	_	_	_	_
+32	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+33	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+34	„	„	PUNCT	$(	_	_	_	_	SpaceAfter=No
+35	parteilos	parteilos	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+36	“	“	PUNCT	$(	_	_	_	_	_
+37	nannten	nennen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+38	,	,	PUNCT	$,	_	_	_	_	_
+39	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+40	von	von	ADP	APPR	_	_	_	_	_
+41	„	„	PUNCT	$(	_	_	_	_	SpaceAfter=No
+42	parteifrei	parteifrei	NOUN	ADJD	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+43	“	“	PUNCT	$(	_	_	_	_	_
+44	sprachen	sprechen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+45	,	,	PUNCT	$,	_	_	_	_	_
+46	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+47	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+48	auf	auf	ADP	APPR	_	_	_	_	_
+49	einen	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+50	„	„	PUNCT	$(	_	_	_	_	SpaceAfter=No
+51	überparteilichen	überparteilich	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+52	“	“	PUNCT	$(	_	_	_	_	_
+53	Standort	Standort	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+54	zu	zu	PART	PTKZU	_	_	_	_	_
+55	stellen	stellen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+56	suchten	suchen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+57	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 1
+# sent_id = drittes-reich-vorwort-p1-s3
+# text = Aber der Gedanke der Parteiüberwindung erfaßte immer nur den Einzelnen.
+1	Aber	aber	CCONJ	KON	_	_	_	_	_
+2	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+3	Gedanke	Gedanke	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	Parteiüberwindung	Parteiüberwindung	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+6	erfaßte	erfaßen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+7	immer	immer	ADV	ADV	_	_	_	_	_
+8	nur	nur	ADV	ADV	_	_	_	_	_
+9	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	Einzelnen	Einzelne	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 1
+# sent_id = drittes-reich-vorwort-p1-s4
+# text = Die Parteien sind geblieben.
+1	Die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	Parteien	Partei	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+3	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	geblieben	bleiben	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 1
+# sent_id = drittes-reich-vorwort-p1-s5
+# text = Und die Parlamente blieben der Sprechort unseres politischen Lebens; statt ihr Tatort zu werden.
+1	Und	und	CCONJ	KON	_	_	_	_	_
+2	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	Parlamente	Parlament	NOUN	NN	Case=Nom|Gender=Neut|Number=Plur	_	_	_	_
+4	blieben	bleiben	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+5	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	Sprechort	Sprechort	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+7	unseres	unser	DET	PPOSAT	Case=Gen|Gender=Neut|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+8	politischen	politisch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+9	Lebens	Leben	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+10	;	;	PUNCT	$.	_	_	_	_	_
+11	statt	statt	ADP	APPR	_	_	_	_	_
+12	ihr	ihr	DET	PPOSAT	Case=Acc|Gender=Neut|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+13	Tatort	Tatort	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+14	zu	zu	PART	PTKZU	_	_	_	_	_
+15	werden	werden	VERB	VAINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 1
+# sent_id = drittes-reich-vorwort-p1-s6
+# text = Wer zu Tätigkeit in politischer Öffentlichkeit gelangen wollte, der mußte sich einer Partei anschließen.
+1	Wer	wer	PRON	PWS	Case=Nom|Number=Sing|PronType=Int,Rel	_	_	_	_
+2	zu	zu	ADP	APPR	_	_	_	_	_
+3	Tätigkeit	Tätigkeit	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+4	in	in	ADP	APPR	_	_	_	_	_
+5	politischer	politisch	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+6	Öffentlichkeit	Öffentlichkeit	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+7	gelangen	gelangen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+8	wollte	wollen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	$,	_	_	_	_	_
+10	der	der	PRON	PDS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+11	mußte	müssen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+12	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+13	einer	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+14	Partei	Partei	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+15	anschließen	anschließen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 1
+# sent_id = drittes-reich-vorwort-p1-s7
+# text = Und er mußte in die Parlamente gehen, auch wenn er dem Systeme feind war.
+1	Und	und	CCONJ	KON	_	_	_	_	_
+2	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	mußte	müssen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+4	in	in	ADP	APPR	_	_	_	_	_
+5	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	Parlamente	Parlament	NOUN	NN	Case=Acc|Gender=Neut|Number=Plur	_	_	_	_
+7	gehen	gehen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	$,	_	_	_	_	_
+9	auch	auch	ADV	ADV	_	_	_	_	_
+10	wenn	wenn	SCONJ	KOUS	_	_	_	_	_
+11	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+12	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+13	Systeme	System	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+14	feind	feind	ADJ	ADJD	Degree=Pos	_	_	_	_
+15	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 1
+# sent_id = drittes-reich-vorwort-p1-s8
+# text = Im Volke gibt es zwar ein sehr verbreitetes Gefühl, das nicht die geringste Achtung vor den Parlamenten aufbringt, aber als Masse finden sich die Menschen immer wieder in den Parteien zusammen.
+1-2	Im	_	_	_	_	_	_	_	_
+1	In	in	ADP	APPR	_	_	_	_	_
+2	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+3	Volke	Volk	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+4	gibt	geben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+6	zwar	zwar	ADV	ADV	_	_	_	_	_
+7	ein	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+8	sehr	sehr	ADV	ADV	_	_	_	_	_
+9	verbreitetes	verbreitet	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+10	Gefühl	Gefühl	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	das	der	PRON	PRELS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+13	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+14	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+15	geringste	gering	ADJ	ADJA	Case=Acc|Degree=Sup|Gender=Fem|Number=Sing	_	_	_	_
+16	Achtung	Achtung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+17	vor	vor	ADP	APPR	_	_	_	_	_
+18	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+19	Parlamenten	Parlament	NOUN	NN	Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+20	aufbringt	aufbringen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	$,	_	_	_	_	_
+22	aber	aber	CCONJ	KON	_	_	_	_	_
+23	als	als	ADP	KOKOM	_	_	_	_	_
+24	Masse	Masse	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+25	finden	finden	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+26	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+27	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+28	Menschen	Mensch	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+29	immer	immer	ADV	ADV	_	_	_	_	_
+30	wieder	wieder	ADV	ADV	_	_	_	_	_
+31	in	in	ADP	APPR	_	_	_	_	_
+32	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+33	Parteien	Partei	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+34	zusammen	zusammen	ADV	PTKVZ	_	_	_	_	SpaceAfter=No
+35	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 1
+# sent_id = drittes-reich-vorwort-p1-s9
+# text = Und wenn wir das Schauspiel ansehen, das diese Parteien namentlich im Deutschen Reichstage geben, dann wäre durchaus zu denken, daß wir, wofern wir untergehen sollen, in Parteien untergehen werden, daß die Parteien bereits der Ausdruck dieses Unterganges sind und der Deutsche Reichstag der Schicksalsort sein wird, an dem er sich vollzieht.
+1	Und	und	CCONJ	KON	_	_	_	_	_
+2	wenn	wenn	SCONJ	KOUS	_	_	_	_	_
+3	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+4	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+5	Schauspiel	Schauspiel	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+6	ansehen	ansehen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	$,	_	_	_	_	_
+8	das	der	PRON	PRELS	Case=Acc|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+9	diese	dieser	DET	PDAT	Case=Nom|Gender=Fem|Number=Plur|PronType=Dem	_	_	_	_
+10	Parteien	Partei	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+11	namentlich	namentlich	ADJ	ADJD	Degree=Pos	_	_	_	_
+12-13	im	_	_	_	_	_	_	_	_
+12	in	in	ADP	APPR	_	_	_	_	_
+13	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+14	Deutschen	deutsch	PROPN	ADJA	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+15	Reichstage	Reichstage	PROPN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+16	geben	geben	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	$,	_	_	_	_	_
+18	dann	dann	ADV	ADV	_	_	_	_	_
+19	wäre	sein	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+20	durchaus	durchaus	ADV	ADV	_	_	_	_	_
+21	zu	zu	PART	PTKZU	_	_	_	_	_
+22	denken	denken	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	$,	_	_	_	_	_
+24	daß	daß	SCONJ	KOUS	_	_	_	_	_
+25	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	$,	_	_	_	_	_
+27	wofern	wofern	ADV	PWAV	PronType=Int	_	_	_	_
+28	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+29	untergehen	untergehen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+30	sollen	sollen	AUX	VMFIN	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+31	,	,	PUNCT	$,	_	_	_	_	_
+32	in	in	ADP	APPR	_	_	_	_	_
+33	Parteien	Partei	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+34	untergehen	untergehen	VERB	VVPP	VerbForm=Part	_	_	_	_
+35	werden	werden	AUX	VAFIN	VerbForm=Inf|Voice=Pass	_	_	_	SpaceAfter=No
+36	,	,	PUNCT	$,	_	_	_	_	_
+37	daß	daß	SCONJ	KOUS	_	_	_	_	_
+38	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+39	Parteien	Partei	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+40	bereits	bereits	ADV	ADV	_	_	_	_	_
+41	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+42	Ausdruck	Ausdruck	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+43	dieses	dieser	DET	PDAT	Case=Gen|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+44	Unterganges	Untergang	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+45	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+46	und	und	CCONJ	KON	_	_	_	_	_
+47	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+48	Deutsche	deutsch	PROPN	ADJA	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+49	Reichstag	Reichstag	PROPN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+50	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+51	Schicksalsort	Schicksalsort	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+52	sein	sein	AUX	VAINF	VerbForm=Inf	_	_	_	_
+53	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+54	,	,	PUNCT	$,	_	_	_	_	_
+55	an	an	ADP	APPR	_	_	_	_	_
+56	dem	der	PRON	PRELS	Case=Dat|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+57	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+58	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+59	vollzieht	vollziehen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+60	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = drittes-reich-vorwort
+# par = 2
+# sent_id = drittes-reich-vorwort-p2-s1
+# text = Was kann geschehen?
+1	Was	was	PRON	PWS	Case=Nom|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+2	kann	können	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	geschehen	geschehen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+4	?	?	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 2
+# sent_id = drittes-reich-vorwort-p2-s2
+# text = Es bleibt nur übrig, die Parteien von der Seite der Weltanschauung her zu zertrümmern.
+1	Es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	bleibt	bleiben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	nur	nur	ADV	ADV	_	_	_	_	_
+4	übrig	übrig	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	Parteien	Partei	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+8	von	von	ADP	APPR	_	_	_	_	_
+9	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+10	Seite	Seite	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+11	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+12	Weltanschauung	Weltanschauung	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+13	her	her	ADV	ADV	_	_	_	_	_
+14	zu	zu	PART	PTKZU	_	_	_	_	_
+15	zertrümmern	zertrümmern	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = drittes-reich-vorwort
+# par = 3
+# sent_id = drittes-reich-vorwort-p3-s1
+# text = Was ist so eine politische Partei!
+1	Was	was	PRON	PWS	Case=Nom|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+2	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	so	so	ADV	ADV	_	_	_	_	_
+4	eine	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+5	politische	politisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+6	Partei	Partei	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+7	!	!	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 3
+# sent_id = drittes-reich-vorwort-p3-s2
+# text = Sie ist alles, indem sie nichts ist.
+1	Sie	sie	PRON	PPER	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	alles	alle	DET	PIS	Case=Nom|Gender=Neut|Number=Sing|PronType=Tot	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	$,	_	_	_	_	_
+5	indem	indem	SCONJ	KOUS	_	_	_	_	_
+6	sie	sie	PRON	PPER	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+7	nichts	nichts	PRON	PIS	Gender=Neut|Number=Sing|PronType=Neg	_	_	_	_
+8	ist	sein	VERB	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+9	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 3
+# sent_id = drittes-reich-vorwort-p3-s3
+# text = Sie ist liberal und sozial und selbstverständlich auch national.
+1	Sie	sie	PRON	PPER	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	liberal	liberal	ADJ	ADJD	Degree=Pos	_	_	_	_
+4	und	und	CCONJ	KON	_	_	_	_	_
+5	sozial	sozial	ADJ	ADJD	Degree=Pos	_	_	_	_
+6	und	und	CCONJ	KON	_	_	_	_	_
+7	selbstverständlich	selbstverständlich	ADJ	ADJD	Degree=Pos	_	_	_	_
+8	auch	auch	ADV	ADV	_	_	_	_	_
+9	national	national	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 3
+# sent_id = drittes-reich-vorwort-p3-s4
+# text = Keine Partei wird darauf verzichten, diejenigen Tugenden zu besitzen, die ihre Nachbarpartei für sich in Anspruch nimmt.
+1	Keine	kein	DET	PIAT	Case=Nom|Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+2	Partei	Partei	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+3	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	darauf	darauf	ADV	PAV	PronType=Dem	_	_	_	_
+5	verzichten	verzichten	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	$,	_	_	_	_	_
+7	diejenigen	derjenige	DET	PDAT	Case=Acc|Gender=Fem|Number=Plur|PronType=Dem	_	_	_	_
+8	Tugenden	Tugend	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+9	zu	zu	PART	PTKZU	_	_	_	_	_
+10	besitzen	besitzen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+13	ihre	ihr	DET	PPOSAT	Case=Acc|Gender=Fem|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+14	Nachbarpartei	Nachbarpartei	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+15	für	für	ADP	APPR	_	_	_	_	_
+16	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+17	in	in	ADP	APPR	_	_	_	_	_
+18	Anspruch	Anspruch	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+19	nimmt	nehmen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 3
+# sent_id = drittes-reich-vorwort-p3-s5
+# text = In den Parteiprogrammen sind alle Versprechungen nachzulesen, die man einem Volke nur machen kann.
+1	In	in	ADP	APPR	_	_	_	_	_
+2	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	Parteiprogrammen	Parteiprogramm	NOUN	NN	Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+4	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	alle	alle	DET	PIAT	Case=Nom|Gender=Fem|Number=Plur|PronType=Tot	_	_	_	_
+6	Versprechungen	Versprechung	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+7	nachzulesen	nachlesen	VERB	VVIZU	VerbForm=Inf	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	$,	_	_	_	_	_
+9	die	der	PRON	PRELS	Case=Acc|Number=Plur|PronType=Dem,Rel	_	_	_	_
+10	man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+11	einem	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+12	Volke	Volk	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+13	nur	nur	ADV	ADV	_	_	_	_	_
+14	machen	machen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+15	kann	können	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 3
+# sent_id = drittes-reich-vorwort-p3-s6
+# text = Aber keine Partei kann ihre Versprechungen halten, mit denen die eine die andere zu überbieten sucht.
+1	Aber	aber	CCONJ	KON	_	_	_	_	_
+2	keine	kein	DET	PIAT	Case=Nom|Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+3	Partei	Partei	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+4	kann	können	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	ihre	ihr	DET	PPOSAT	Case=Acc|Gender=Fem|Number=Plur|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+6	Versprechungen	Versprechung	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+7	halten	halten	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	$,	_	_	_	_	_
+9	mit	mit	ADP	APPR	_	_	_	_	_
+10	denen	der	PRON	PRELS	Case=Dat|Number=Plur|PronType=Dem,Rel	_	_	_	_
+11	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+12	eine	ein	DET	PIS	Case=Nom|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+13	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	andere	anderer	DET	PIS	Case=Nom|Number=Plur|PronType=Ind	_	_	_	_
+15	zu	zu	PART	PTKZU	_	_	_	_	_
+16	überbieten	überbieten	VERB	VVINF	VerbForm=Inf	_	_	_	_
+17	sucht	suchen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+18	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 3
+# sent_id = drittes-reich-vorwort-p3-s7
+# text = Und mit den Parteiprogrammen braucht man sich nicht erst zu beschäftigen, wenn man von den Parteien spricht.
+1	Und	und	CCONJ	KON	_	_	_	_	_
+2	mit	mit	ADP	APPR	_	_	_	_	_
+3	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+4	Parteiprogrammen	Parteiprogramm	NOUN	NN	Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+5	braucht	brauchen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+7	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+8	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+9	erst	erst	ADV	ADV	_	_	_	_	_
+10	zu	zu	PART	PTKZU	_	_	_	_	_
+11	beschäftigen	beschäftigen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	$,	_	_	_	_	_
+13	wenn	wenn	SCONJ	KOUS	_	_	_	_	_
+14	man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+15	von	von	ADP	APPR	_	_	_	_	_
+16	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+17	Parteien	Partei	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+18	spricht	sprechen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 3
+# sent_id = drittes-reich-vorwort-p3-s8
+# text = Sie alle haben sich immer weiter von der Idee entfernt, die ihnen ursprünglich zu Grunde lag.
+1	Sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	alle	alle	DET	PIS	Case=Nom|Number=Plur|PronType=Tot	_	_	_	_
+3	haben	haben	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+5	immer	immer	ADV	ADV	_	_	_	_	_
+6	weiter	weiter	ADV	ADV	_	_	_	_	_
+7	von	von	ADP	APPR	_	_	_	_	_
+8	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	Idee	Idee	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+10	entfernt	entfernen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	die	der	PRON	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+13	ihnen	sie	PRON	PPER	Case=Dat|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+14	ursprünglich	ursprünglich	ADJ	ADJD	Degree=Pos	_	_	_	_
+15	zu	zu	ADP	APPR	_	_	_	_	_
+16	Grunde	Grund	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+17	lag	liegen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+18	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 3
+# sent_id = drittes-reich-vorwort-p3-s9
+# text = Sie hörten längst auf, Kampfparteien zu sein.
+1	Sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	hörten	hören	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+3	längst	längst	ADV	ADV	_	_	_	_	_
+4	auf	auf	ADP	PTKVZ	_	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	Kampfparteien	Kampfpartei	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+7	zu	zu	PART	PTKZU	_	_	_	_	_
+8	sein	sein	AUX	VAINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+9	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 3
+# sent_id = drittes-reich-vorwort-p3-s10
+# text = Sie führen nur noch Scheingefechte um des Vorteils der Fraktion willen.
+1	Sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	führen	führen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	nur	nur	ADV	ADV	_	_	_	_	_
+4	noch	noch	ADV	ADV	_	_	_	_	_
+5	Scheingefechte	Scheingefecht	NOUN	NN	Case=Acc|Gender=Neut|Number=Plur	_	_	_	_
+6	um	um	ADP	APPR	_	_	_	_	_
+7	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	Vorteils	Vorteil	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+9	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+10	Fraktion	Fraktion	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+11	willen	willen	ADV	PTKVZ	_	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 3
+# sent_id = drittes-reich-vorwort-p3-s11
+# text = Das parlamentarische System, in dem sie sich einrichteten, hat ein stillschweigendes Übereinkommen mit sich gebracht, das überall die Innenpolitik voranstellt, und hier wieder die Parteipolitik.
+1	Das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+2	parlamentarische	parlamentarisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+3	System	System	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	$,	_	_	_	_	_
+5	in	in	ADP	APPR	_	_	_	_	_
+6	dem	der	PRON	PRELS	Case=Dat|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+7	sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+8	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+9	einrichteten	einrichten	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	$,	_	_	_	_	_
+11	hat	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	ein	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+13	stillschweigendes	stillschweigend	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+14	Übereinkommen	Übereinkommen	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+15	mit	mit	ADP	APPR	_	_	_	_	_
+16	sich	sich	PRON	PRF	Case=Dat|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+17	gebracht	bringen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	$,	_	_	_	_	_
+19	das	der	PRON	PRELS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+20	überall	überall	ADV	ADV	_	_	_	_	_
+21	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+22	Innenpolitik	Innenpolitik	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+23	voranstellt	voranstellen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	$,	_	_	_	_	_
+25	und	und	CCONJ	KON	_	_	_	_	_
+26	hier	hier	ADV	ADV	_	_	_	_	_
+27	wieder	wieder	ADV	ADV	_	_	_	_	_
+28	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+29	Parteipolitik	Parteipolitik	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 3
+# sent_id = drittes-reich-vorwort-p3-s12
+# text = In diesem Systeme kann keine Partei für sich alleine die Macht erringen, aber es gibt ihnen die Möglichkeit, sich untereinander über eine innenpolitische Machtverteilung zu verständigen, an der dann eine jede ihren parlamentarischen Anteil nimmt.
+1	In	in	ADP	APPR	_	_	_	_	_
+2	diesem	dieser	DET	PDAT	Case=Dat|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+3	Systeme	System	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+4	kann	können	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	keine	kein	DET	PIAT	Case=Nom|Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+6	Partei	Partei	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+7	für	für	ADP	APPR	_	_	_	_	_
+8	sich	sich	PRON	PRF	Case=Dat|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+9	alleine	alleine	ADV	ADV	_	_	_	_	_
+10	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	Macht	Macht	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+12	erringen	erringen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	$,	_	_	_	_	_
+14	aber	aber	CCONJ	KON	_	_	_	_	_
+15	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+16	gibt	geben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	ihnen	sie	PRON	PPER	Case=Dat|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+18	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+19	Möglichkeit	Möglichkeit	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	$,	_	_	_	_	_
+21	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+22	untereinander	untereinander	ADV	ADV	_	_	_	_	_
+23	über	über	ADP	APPR	_	_	_	_	_
+24	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+25	innenpolitische	innenpolitisch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+26	Machtverteilung	Machtverteilung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+27	zu	zu	PART	PTKZU	_	_	_	_	_
+28	verständigen	verständigen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	$,	_	_	_	_	_
+30	an	an	ADP	APPR	_	_	_	_	_
+31	der	der	PRON	PRELS	Case=Dat|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+32	dann	dann	ADV	ADV	_	_	_	_	_
+33	eine	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+34	jede	jeder	DET	PIS	Case=Nom|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+35	ihren	ihr	DET	PPOSAT	Case=Acc|Gender=Masc|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+36	parlamentarischen	parlamentarisch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+37	Anteil	Anteil	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+38	nimmt	nehmen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+39	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 3
+# sent_id = drittes-reich-vorwort-p3-s13
+# text = In der Richtung auf Mitte und Vermittelung und eine Koalitionspolitik, die Kompromißpolitik ist, begegnen sich alle Parteien.
+1	In	in	ADP	APPR	_	_	_	_	_
+2	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+3	Richtung	Richtung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+4	auf	auf	ADP	APPR	_	_	_	_	_
+5	Mitte	Mitte	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+6	und	und	CCONJ	KON	_	_	_	_	_
+7	Vermittelung	Vermittelung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+8	und	und	CCONJ	KON	_	_	_	_	_
+9	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+10	Koalitionspolitik	Koalitionspolitik	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	die	der	PRON	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+13	Kompromißpolitik	Kompromisspolitik	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+14	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	$,	_	_	_	_	_
+16	begegnen	begegnen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+18	alle	alle	DET	PIAT	Case=Nom|Gender=Fem|Number=Plur|PronType=Tot	_	_	_	_
+19	Parteien	Partei	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 3
+# sent_id = drittes-reich-vorwort-p3-s14
+# text = Diejenigen der Linken hoffen, einmal die Linke selber zur Mitte machen zu können.
+1	Diejenigen	derjenige	DET	PDS	Case=Nom|Number=Plur|PronType=Dem	_	_	_	_
+2	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	Linken	Linke	NOUN	NN	Case=Gen|Number=Plur	_	_	_	_
+4	hoffen	hoffen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	einmal	einmal	ADV	ADV	_	_	_	_	_
+7	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	Linke	Linke	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+9	selber	selber	DET	ADV	PronType=Emp	_	_	_	_
+10-11	zur	_	_	_	_	_	_	_	_
+10	zu	zu	ADP	APPR	_	_	_	_	_
+11	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+12	Mitte	Mitte	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+13	machen	machen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+14	zu	zu	PART	PTKZU	_	_	_	_	_
+15	können	können	AUX	VMINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 3
+# sent_id = drittes-reich-vorwort-p3-s15
+# text = Und auch die Parteien der Rechten, die den Parlamentarismus bekämpfen, stützen sich auf sein verderbtes und verderbendes System.
+1	Und	und	CCONJ	KON	_	_	_	_	_
+2	auch	auch	ADV	ADV	_	_	_	_	_
+3	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+4	Parteien	Partei	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+5	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	Rechten	Recht	NOUN	NN	Case=Gen|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	$,	_	_	_	_	_
+8	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+9	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	Parlamentarismus	Parlamentarismus	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+11	bekämpfen	bekämpfen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	$,	_	_	_	_	_
+13	stützen	stützen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+15	auf	auf	ADP	APPR	_	_	_	_	_
+16	sein	sein	DET	PPOSAT	Case=Acc|Gender=Neut|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+17	verderbtes	verderbt	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+18	und	und	CCONJ	KON	_	_	_	_	_
+19	verderbendes	verderbend	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+20	System	System	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 3
+# sent_id = drittes-reich-vorwort-p3-s16
+# text = Sie alle glauben, ihn benutzen zu müssen, und merken nicht, wie sie von ihm abgenutzt werden.
+1	Sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	alle	alle	DET	PIS	Case=Nom|Number=Plur|PronType=Tot	_	_	_	_
+3	glauben	glauben	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	$,	_	_	_	_	_
+5	ihn	er	PRON	PPER	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+6	benutzen	benutzen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+7	zu	zu	PART	PTKZU	_	_	_	_	_
+8	müssen	müssen	AUX	VMINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	$,	_	_	_	_	_
+10	und	und	CCONJ	KON	_	_	_	_	_
+11	merken	merken	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	$,	_	_	_	_	_
+14	wie	wie	ADV	KOUS	_	_	_	_	_
+15	sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+16	von	von	ADP	APPR	_	_	_	_	_
+17	ihm	er	PRON	PPER	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+18	abgenutzt	abnutzen	VERB	VVPP	VerbForm=Part	_	_	_	_
+19	werden	werden	AUX	VAFIN	VerbForm=Inf|Voice=Pass	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 3
+# sent_id = drittes-reich-vorwort-p3-s17
+# text = Sie haben sich in ihn eingelebt.
+1	Sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	haben	haben	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+4	in	in	ADP	APPR	_	_	_	_	_
+5	ihn	er	PRON	PPER	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+6	eingelebt	einleben	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+7	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 3
+# sent_id = drittes-reich-vorwort-p3-s18
+# text = Sie fühlen sich wohl in seinen Wandelgängen.
+1	Sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	fühlen	fühlen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+4	wohl	wohl	ADV	ADV	_	_	_	_	_
+5	in	in	ADP	APPR	_	_	_	_	_
+6	seinen	sein	DET	PPOSAT	Case=Dat|Gender=Masc|Gender[psor]=Masc,Neut|Number=Plur|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+7	Wandelgängen	Wandelgang	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+8	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 3
+# sent_id = drittes-reich-vorwort-p3-s19
+# text = Und hier wird zu keiner Stunde verspürt, was im Volke vor sich geht.
+1	Und	und	CCONJ	KON	_	_	_	_	_
+2	hier	hier	ADV	ADV	_	_	_	_	_
+3	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+4	zu	zu	ADP	APPR	_	_	_	_	_
+5	keiner	kein	DET	PIAT	Case=Dat|Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+6	Stunde	Stunde	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+7	verspürt	verspüren	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	$,	_	_	_	_	_
+9	was	was	PRON	PRELS	Case=Nom|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+10-11	im	_	_	_	_	_	_	_	_
+10	in	in	ADP	APPR	_	_	_	_	_
+11	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+12	Volke	Volk	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+13	vor	vor	ADP	APPR	_	_	_	_	_
+14	sich	sich	PRON	PRF	Case=Dat|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+15	geht	gehen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = drittes-reich-vorwort
+# par = 4
+# sent_id = drittes-reich-vorwort-p4-s1
+# text = Dieses Buch enthält eine Kritik der Parteien.
+1	Dieses	dieser	DET	PDAT	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+2	Buch	Buch	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+3	enthält	enthalten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+5	Kritik	Kritik	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+6	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	Parteien	Partei	NOUN	NN	Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+8	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 4
+# sent_id = drittes-reich-vorwort-p4-s2
+# text = Und es wendet sich an die Deutschen in allen Parteien.
+1	Und	und	CCONJ	KON	_	_	_	_	_
+2	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	wendet	wenden	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+5	an	an	ADP	APPR	_	_	_	_	_
+6	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	Deutschen	Deutsche	NOUN	NN	Case=Acc|Number=Plur	_	_	_	_
+8	in	in	ADP	APPR	_	_	_	_	_
+9	allen	alle	DET	PIAT	Case=Dat|Gender=Fem|Number=Plur|PronType=Tot	_	_	_	_
+10	Parteien	Partei	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 4
+# sent_id = drittes-reich-vorwort-p4-s3
+# text = Es setzt sich mit ihren Ideologien auseinander, und mit den Menschen als Parteitypen.
+1	Es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	setzt	setzen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+4	mit	mit	ADP	APPR	_	_	_	_	_
+5	ihren	ihr	DET	PPOSAT	Case=Dat|Gender=Fem|Number=Plur|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+6	Ideologien	Ideologie	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+7	auseinander	auseinander	ADV	PTKVZ	_	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	$,	_	_	_	_	_
+9	und	und	CCONJ	KON	_	_	_	_	_
+10	mit	mit	ADP	APPR	_	_	_	_	_
+11	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	Menschen	Mensch	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+13	als	als	ADP	KOKOM	_	_	_	_	_
+14	Parteitypen	Parteityp	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = drittes-reich-vorwort
+# par = 5
+# sent_id = drittes-reich-vorwort-p5-s1
+# text = Der Versuch, der in diesem Buche gemacht wurde, war nur von einem Standpunkte aus möglich, der keiner Partei verschrieben ist, vielmehr die ganze Spanne der Probleme einbezieht, die durch die Politik unserer Zeit gehen, von der äußersten Linken bis zur äußersten Rechten: nur von einem dritten Standpunkte aus, der jeden anderen einschließt, den Parteideutsche haben können — von dem Standpunkte einer dritten Partei aus, die es bereits gibt.
+1	Der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	Versuch	Versuch	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	$,	_	_	_	_	_
+4	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+5	in	in	ADP	APPR	_	_	_	_	_
+6	diesem	dieser	DET	PDAT	Case=Dat|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+7	Buche	Buche	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+8	gemacht	machen	VERB	VVPP	VerbForm=Part	_	_	_	_
+9	wurde	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	$,	_	_	_	_	_
+11	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+12	nur	nur	ADV	ADV	_	_	_	_	_
+13	von	von	ADP	APPR	_	_	_	_	_
+14	einem	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+15	Standpunkte	Standpunkt	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+16	aus	aus	ADP	APZR	_	_	_	_	_
+17	möglich	möglich	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	$,	_	_	_	_	_
+19	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+20	keiner	kein	DET	PIAT	Case=Dat|Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+21	Partei	Partei	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+22	verschrieben	verschreiben	VERB	VVPP	VerbForm=Part	_	_	_	_
+23	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	$,	_	_	_	_	_
+25	vielmehr	vielmehr	ADV	ADV	_	_	_	_	_
+26	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+27	ganze	ganz	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+28	Spanne	Spann	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+29	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+30	Probleme	Problem	NOUN	NN	Case=Gen|Gender=Neut|Number=Plur	_	_	_	_
+31	einbezieht	einbeziehen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	$,	_	_	_	_	_
+33	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+34	durch	durch	ADP	APPR	_	_	_	_	_
+35	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+36	Politik	Politik	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+37	unserer	unser	DET	PPOSAT	Case=Gen|Gender=Fem|Number=Sing|Number[psor]=Plur|Person=1|Poss=Yes|PronType=Prs	_	_	_	_
+38	Zeit	Zeit	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+39	gehen	gehen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+40	,	,	PUNCT	$,	_	_	_	_	_
+41	von	von	ADP	APPR	_	_	_	_	_
+42	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+43	äußersten	äußer	ADJ	ADJA	Case=Dat|Degree=Sup|Gender=Fem|Number=Sing	_	_	_	_
+44	Linken	Linke	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+45	bis	bis	ADP	APPR	_	_	_	_	_
+46-47	zur	_	_	_	_	_	_	_	_
+46	zu	zu	ADP	APPR	_	_	_	_	_
+47	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+48	äußersten	äußer	ADJ	ADJA	Case=Dat|Degree=Sup|Gender=Fem|Number=Sing	_	_	_	_
+49	Rechten	Recht	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+50	:	:	PUNCT	$.	_	_	_	_	_
+51	nur	nur	ADV	ADV	_	_	_	_	_
+52	von	von	ADP	APPR	_	_	_	_	_
+53	einem	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+54	dritten	dritt	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing|NumType=Ord	_	_	_	_
+55	Standpunkte	Standpunkt	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+56	aus	aus	ADP	PTKVZ	_	_	_	_	SpaceAfter=No
+57	,	,	PUNCT	$,	_	_	_	_	_
+58	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+59	jeden	jeder	DET	PIAT	Case=Acc|Gender=Masc|Number=Sing|PronType=Tot	_	_	_	_
+60	anderen	anderer	DET	PIS	Case=Dat|Number=Plur|PronType=Ind	_	_	_	_
+61	einschließt	einschließen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+62	,	,	PUNCT	$,	_	_	_	_	_
+63	den	der	PRON	PRELS	Case=Acc|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+64	Parteideutsche	Parteideutsche	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+65	haben	haben	VERB	VAINF	VerbForm=Inf	_	_	_	_
+66	können	können	AUX	VMFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+67	—	—	PUNCT	$(	_	_	_	_	_
+68	von	von	ADP	APPR	_	_	_	_	_
+69	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+70	Standpunkte	Standpunkt	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+71	einer	ein	DET	ART	Case=Gen|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+72	dritten	dritt	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing|NumType=Ord	_	_	_	_
+73	Partei	Partei	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+74	aus	aus	ADP	PTKVZ	_	_	_	_	SpaceAfter=No
+75	,	,	PUNCT	$,	_	_	_	_	_
+76	die	der	PRON	PRELS	Case=Acc|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+77	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+78	bereits	bereits	ADV	ADV	_	_	_	_	_
+79	gibt	geben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+80	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 5
+# sent_id = drittes-reich-vorwort-p5-s2
+# text = Nur ein solcher Versuch konnte sich, indem er die Parteien angriff, über sie hinaus an die Nation wenden.
+1	Nur	nur	ADV	ADV	_	_	_	_	_
+2	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+3	solcher	solcher	DET	PIAT	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+4	Versuch	Versuch	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+5	konnte	können	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+6	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	$,	_	_	_	_	_
+8	indem	indem	SCONJ	KOUS	_	_	_	_	_
+9	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+10	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	Parteien	Partei	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+12	angriff	angreifen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	$,	_	_	_	_	_
+14	über	über	ADP	APPR	_	_	_	_	_
+15	sie	sie	PRON	PPER	Case=Acc|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+16	hinaus	hinaus	ADV	ADV	_	_	_	_	_
+17	an	an	ADP	APPR	_	_	_	_	_
+18	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+19	Nation	Nation	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+20	wenden	wenden	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 5
+# sent_id = drittes-reich-vorwort-p5-s3
+# text = Nur ein solcher Versuch konnte die deutsche Zerrüttung und Zwieschaft aufzeigen, die aus langen Verhängnissen von den Parteien her, und durch sie, in unser politisches Leben getragen worden sind.
+1	Nur	nur	ADV	ADV	_	_	_	_	_
+2	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+3	solcher	solcher	DET	PIAT	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+4	Versuch	Versuch	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+5	konnte	können	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+6	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	deutsche	deutsch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+8	Zerrüttung	Zerrüttung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+9	und	und	CCONJ	KON	_	_	_	_	_
+10	Zwieschaft	Zwieschaft	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+11	aufzeigen	aufzeigen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	$,	_	_	_	_	_
+13	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+14	aus	aus	ADP	APPR	_	_	_	_	_
+15	langen	lang	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Neut|Number=Plur	_	_	_	_
+16	Verhängnissen	Verhängnis	NOUN	NN	Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+17	von	von	ADP	APPR	_	_	_	_	_
+18	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+19	Parteien	Partei	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+20	her	her	ADV	ADV	_	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	$,	_	_	_	_	_
+22	und	und	CCONJ	KON	_	_	_	_	_
+23	durch	durch	ADP	APPR	_	_	_	_	_
+24	sie	sie	PRON	PPER	Case=Acc|Number=Plur|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	$,	_	_	_	_	_
+26	in	in	ADP	APPR	_	_	_	_	_
+27	unser	unser	DET	PPOSAT	Case=Nom|Gender=Neut|Number=Sing|Number[psor]=Plur|Person=1|Poss=Yes|PronType=Prs	_	_	_	_
+28	politisches	politisch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+29	Leben	Leben	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+30	getragen	tragen	VERB	VVPP	VerbForm=Part	_	_	_	_
+31	worden	werden	AUX	VAPP	VerbForm=Part|Voice=Pass	_	_	_	_
+32	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+33	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 5
+# sent_id = drittes-reich-vorwort-p5-s4
+# text = Nur ein solcher Versuch konnte wieder die geistige Ebene politischer Anschauung feststellen, die von der Parteipolitik verlassen worden ist und die gleichwohl um der Nation willen gehalten, konservativ behauptet, revolutionär erstürmt werden muß.
+1	Nur	nur	ADV	ADV	_	_	_	_	_
+2	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+3	solcher	solcher	DET	PIAT	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+4	Versuch	Versuch	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+5	konnte	können	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+6	wieder	wieder	ADV	ADV	_	_	_	_	_
+7	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	geistige	geistig	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+9	Ebene	Ebene	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+10	politischer	politisch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+11	Anschauung	Anschauung	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+12	feststellen	feststellen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	$,	_	_	_	_	_
+14	die	der	PRON	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+15	von	von	ADP	APPR	_	_	_	_	_
+16	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+17	Parteipolitik	Parteipolitik	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+18	verlassen	verlassen	VERB	VVPP	VerbForm=Part	_	_	_	_
+19	worden	werden	AUX	VAPP	VerbForm=Part|Voice=Pass	_	_	_	_
+20	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+21	und	und	CCONJ	KON	_	_	_	_	_
+22	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+23	gleichwohl	gleichwohl	ADV	ADV	_	_	_	_	_
+24	um	um	ADP	APPR	_	_	_	_	_
+25	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+26	Nation	Nation	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+27	willen	willen	ADV	ADV	_	_	_	_	_
+28	gehalten	halten	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	$,	_	_	_	_	_
+30	konservativ	konservativ	ADJ	ADJD	Degree=Pos	_	_	_	_
+31	behauptet	behaupten	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	$,	_	_	_	_	_
+33	revolutionär	revolutionär	ADJ	ADJD	Degree=Pos	_	_	_	_
+34	erstürmt	erstürmen	VERB	VVPP	VerbForm=Part	_	_	_	_
+35	werden	werden	AUX	VAINF	VerbForm=Inf|Voice=Pass	_	_	_	_
+36	muß	müssen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+37	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = drittes-reich-vorwort
+# par = 6
+# sent_id = drittes-reich-vorwort-p6-s1
+# text = Wir setzen an die Stelle der Parteibevormundung den Gedanken des dritten Reiches.
+1	Wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	setzen	setzen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	an	an	ADP	APPR	_	_	_	_	_
+4	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	Stelle	Stelle	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+6	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	Parteibevormundung	Parteibevormundung	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+8	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	Gedanken	Gedanke	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+10	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+11	dritten	dritt	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing|NumType=Ord	_	_	_	_
+12	Reiches	Reich	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 6
+# sent_id = drittes-reich-vorwort-p6-s2
+# text = Er ist ein alter und großer deutscher Gedanke.
+1	Er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+4	alter	alt	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+5	und	und	CCONJ	KON	_	_	_	_	_
+6	großer	groß	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+7	deutscher	deutsch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+8	Gedanke	Gedanke	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+9	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 6
+# sent_id = drittes-reich-vorwort-p6-s3
+# text = Er kam auf mit dem Verfalle unseres ersten Reiches.
+1	Er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	kam	kommen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+3	auf	auf	ADP	PTKVZ	_	_	_	_	_
+4	mit	mit	ADP	APPR	_	_	_	_	_
+5	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	Verfalle	Verfall	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+7	unseres	unser	DET	PPOSAT	Case=Gen|Gender=Neut|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+8	ersten	erst	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing|NumType=Ord	_	_	_	_
+9	Reiches	Reich	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 6
+# sent_id = drittes-reich-vorwort-p6-s4
+# text = Er wurde früh mit der Erwartung eines tausendjährigen Reiches verquickt.
+1	Er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	wurde	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	_	_	_	_
+3	früh	früh	ADJ	ADJD	Degree=Pos	_	_	_	_
+4	mit	mit	ADP	APPR	_	_	_	_	_
+5	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+6	Erwartung	Erwartung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+7	eines	ein	DET	ART	Case=Gen|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+8	tausendjährigen	tausendjährig	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+9	Reiches	Reich	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+10	verquickt	verquicken	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 6
+# sent_id = drittes-reich-vorwort-p6-s5
+# text = Aber immer lebt in ihm noch ein politischer Gedanke, der sich wohl auf die Zukunft, doch nicht so sehr auf das Ende der Zeiten, als auf den Anbruch eines deutschen Zeitalters bezog, in dem das deutsche Volk erst seine Bestimmung auf der Erde erfüllen werde.
+1	Aber	aber	CCONJ	KON	_	_	_	_	_
+2	immer	immer	ADV	ADV	_	_	_	_	_
+3	lebt	leben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	in	in	ADP	APPR	_	_	_	_	_
+5	ihm	er	PRON	PPER	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+6	noch	noch	ADV	ADV	_	_	_	_	_
+7	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+8	politischer	politisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+9	Gedanke	Gedanke	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	$,	_	_	_	_	_
+11	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+12	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+13	wohl	wohl	ADV	ADV	_	_	_	_	_
+14	auf	auf	ADP	APPR	_	_	_	_	_
+15	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+16	Zukunft	Zukunft	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	$,	_	_	_	_	_
+18	doch	doch	CCONJ	KON	_	_	_	_	_
+19	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+20	so	so	ADV	ADV	_	_	_	_	_
+21	sehr	sehr	ADV	ADV	_	_	_	_	_
+22	auf	auf	ADP	APPR	_	_	_	_	_
+23	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+24	Ende	Ende	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+25	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+26	Zeiten	Zeit	NOUN	NN	Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	$,	_	_	_	_	_
+28	als	als	CCONJ	KOKOM	_	_	_	_	_
+29	auf	auf	ADP	APPR	_	_	_	_	_
+30	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+31	Anbruch	Anbruch	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+32	eines	ein	DET	ART	Case=Gen|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+33	deutschen	deutsch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+34	Zeitalters	Zeitalter	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+35	bezog	beziehen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+36	,	,	PUNCT	$,	_	_	_	_	_
+37	in	in	ADP	APPR	_	_	_	_	_
+38	dem	der	PRON	PRELS	Case=Dat|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+39	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+40	deutsche	deutsch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+41	Volk	Volk	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+42	erst	erst	ADV	ADV	_	_	_	_	_
+43	seine	sein	DET	PPOSAT	Case=Acc|Gender=Fem|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+44	Bestimmung	Bestimmung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+45	auf	auf	ADP	APPR	_	_	_	_	_
+46	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+47	Erde	Erde	NOUN	NE	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+48	erfüllen	erfüllen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+49	werde	werden	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+50	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = drittes-reich-vorwort
+# par = 7
+# sent_id = drittes-reich-vorwort-p7-s1
+# text = Wir haben in den Jahren, die auf den Zusammenbruch unseres zweiten Reiches folgten, unsere Erfahrung mit Deutschen gemacht.
+1	Wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	haben	haben	AUX	VAFIN	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	in	in	ADP	APPR	_	_	_	_	_
+4	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	Jahren	Jahr	NOUN	NN	Case=Dat|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	$,	_	_	_	_	_
+7	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+8	auf	auf	ADP	APPR	_	_	_	_	_
+9	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	Zusammenbruch	Zusammenbruch	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+11	unseres	unser	DET	PPOSAT	Case=Gen|Gender=Neut|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+12	zweiten	zweit	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing|NumType=Ord	_	_	_	_
+13	Reiches	Reich	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+14	folgten	folgen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	$,	_	_	_	_	_
+16	unsere	unser	DET	PPOSAT	Case=Acc|Gender=Fem|Number=Sing|Number[psor]=Plur|Person=1|Poss=Yes|PronType=Prs	_	_	_	_
+17	Erfahrung	Erfahrung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+18	mit	mit	ADP	APPR	_	_	_	_	_
+19	Deutschen	Deutsche	NOUN	NN	Case=Dat|Number=Plur	_	_	_	_
+20	gemacht	machen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 7
+# sent_id = drittes-reich-vorwort-p7-s2
+# text = Wir haben in diesen Jahren zum anderen Male erlebt, daß die Nation ihren Feind in sich selbst hat, in ihrer Vertrauensseligkeit, in ihrer Unbekümmertheit, in ihrer Gutgläubigkeit und, wenn wir diese seelischen Eigentümlichkeiten auf eine weltanschauliche Formel bringen wollen, in einem angeborenen, einem überaus verhängnisvollen und, wie es scheint, durch nichts zu erschütternden Optimismus.
+1	Wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	haben	haben	AUX	VAFIN	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	in	in	ADP	APPR	_	_	_	_	_
+4	diesen	dieser	DET	PDAT	Case=Dat|Gender=Neut|Number=Plur|PronType=Dem	_	_	_	_
+5	Jahren	Jahr	NOUN	NN	Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+6-7	zum	_	_	_	_	_	_	_	_
+6	zu	zu	ADP	APPR	_	_	_	_	_
+7	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+8	anderen	anderer	DET	ADJA	Case=Dat|Gender=Neut|Number=Sing|PronType=Ind	_	_	_	_
+9	Male	Mal	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+10	erlebt	erleben	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	daß	daß	SCONJ	KOUS	_	_	_	_	_
+13	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	Nation	Nation	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+15	ihren	ihr	DET	PPOSAT	Case=Acc|Gender=Masc|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+16	Feind	Feind	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+17	in	in	ADP	APPR	_	_	_	_	_
+18	sich	sich	PRON	PRF	Case=Dat|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+19	selbst	selbst	ADV	ADV	_	_	_	_	_
+20	hat	haben	VERB	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	$,	_	_	_	_	_
+22	in	in	ADP	APPR	_	_	_	_	_
+23	ihrer	ihr	DET	PPOSAT	Case=Dat|Gender=Fem|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+24	Vertrauensseligkeit	Vertrauensseligkeit	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	$,	_	_	_	_	_
+26	in	in	ADP	APPR	_	_	_	_	_
+27	ihrer	ihr	DET	PPOSAT	Case=Dat|Gender=Fem|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+28	Unbekümmertheit	Unbekümmertheit	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	$,	_	_	_	_	_
+30	in	in	ADP	APPR	_	_	_	_	_
+31	ihrer	ihr	DET	PPOSAT	Case=Dat|Gender=Fem|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+32	Gutgläubigkeit	Gutgläubigkeit	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+33	und	und	CCONJ	KON	_	_	_	_	SpaceAfter=No
+34	,	,	PUNCT	$,	_	_	_	_	_
+35	wenn	wenn	SCONJ	KOUS	_	_	_	_	_
+36	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+37	diese	dieser	DET	PDAT	Case=Acc|Gender=Fem|Number=Plur|PronType=Dem	_	_	_	_
+38	seelischen	seelisch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+39	Eigentümlichkeiten	Eigentümlichkeit	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+40	auf	auf	ADP	APPR	_	_	_	_	_
+41	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+42	weltanschauliche	weltanschaulich	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+43	Formel	Formel	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+44	bringen	bringen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+45	wollen	wollen	AUX	VMFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+46	,	,	PUNCT	$,	_	_	_	_	_
+47	in	in	ADP	APPR	_	_	_	_	_
+48	einem	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+49	angeborenen	angeboren	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+50	,	,	PUNCT	$,	_	_	_	_	_
+51	einem	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+52	überaus	überaus	ADV	ADV	_	_	_	_	_
+53	verhängnisvollen	verhängnisvoll	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+54	und	und	CCONJ	KON	_	_	_	_	SpaceAfter=No
+55	,	,	PUNCT	$,	_	_	_	_	_
+56	wie	wie	SCONJ	KOUS	_	_	_	_	_
+57	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+58	scheint	scheinen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+59	,	,	PUNCT	$,	_	_	_	_	_
+60	durch	durch	ADP	APPR	_	_	_	_	_
+61	nichts	nichts	PRON	PIS	Gender=Neut|Number=Sing|PronType=Neg	_	_	_	_
+62	zu	zu	PART	PTKA	_	_	_	_	_
+63	erschütternden	erschütternd	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+64	Optimismus	Optimismus	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+65	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 7
+# sent_id = drittes-reich-vorwort-p7-s3
+# text = Kaum war das deutsche Volk niedergeschlagen, wie noch nie ein geschichtliches Volk niedergeschlagen worden ist, als in seinen Menschen eine Stimmung aufkam: wir werden schon wieder hochkommen!
+1	Kaum	kaum	ADV	ADV	_	_	_	_	_
+2	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+3	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+4	deutsche	deutsch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+5	Volk	Volk	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+6	niedergeschlagen	niederschlagen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	$,	_	_	_	_	_
+8	wie	wie	ADV	KOUS	_	_	_	_	_
+9	noch	noch	ADV	ADV	_	_	_	_	_
+10	nie	nie	ADV	ADV	_	_	_	_	_
+11	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+12	geschichtliches	geschichtlich	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+13	Volk	Volk	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+14	niedergeschlagen	niederschlagen	VERB	VVPP	VerbForm=Part	_	_	_	_
+15	worden	werden	AUX	VAPP	VerbForm=Part|Voice=Pass	_	_	_	_
+16	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	$,	_	_	_	_	_
+18	als	als	SCONJ	KOUS	_	_	_	_	_
+19	in	in	ADP	APPR	_	_	_	_	_
+20	seinen	sein	DET	PPOSAT	Case=Dat|Gender=Masc|Gender[psor]=Masc,Neut|Number=Plur|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+21	Menschen	Mensch	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+22	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+23	Stimmung	Stimmung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+24	aufkam	aufkommen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+25	:	:	PUNCT	$.	_	_	_	_	_
+26	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+27	werden	werden	AUX	VAFIN	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+28	schon	schon	ADV	ADV	_	_	_	_	_
+29	wieder	wieder	ADV	ADV	_	_	_	_	_
+30	hochkommen	hochkommen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+31	!	!	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 7
+# sent_id = drittes-reich-vorwort-p7-s4
+# text = Wir hörten die deutschen Toren versichern: um Deutschland ist uns nicht bange!
+1	Wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	hörten	hören	AUX	VMFIN	Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin	_	_	_	_
+3	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+4	deutschen	deutsch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Plur	_	_	_	_
+5	Toren	Tor	NOUN	NN	Case=Acc|Gender=Neut|Number=Plur	_	_	_	_
+6	versichern	versichern	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+7	:	:	PUNCT	$.	_	_	_	_	_
+8	um	um	ADP	APPR	_	_	_	_	_
+9	Deutschland	Deutschland	PROPN	NE	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+10	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	uns	wir	PRON	PPER	Case=Dat|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+12	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+13	bange	bangen	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+14	!	!	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 7
+# sent_id = drittes-reich-vorwort-p7-s5
+# text = Und wir sahen den deutschen Träumer dazu nicken: mir kann nichts geschehen.
+1	Und	und	CCONJ	KON	_	_	_	_	_
+2	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+3	sahen	sehen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin	_	_	_	_
+4	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	deutschen	deutsch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+6	Träumer	Träumer	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+7	dazu	dazu	ADV	PAV	PronType=Dem	_	_	_	_
+8	nicken	nicken	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+9	:	:	PUNCT	$.	_	_	_	_	_
+10	mir	ich	PRON	PPER	Case=Dat|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+11	kann	können	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	nichts	nichts	PRON	PIS	Gender=Neut|Number=Sing|PronType=Neg	_	_	_	_
+13	geschehen	geschehen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = drittes-reich-vorwort
+# par = 8
+# sent_id = drittes-reich-vorwort-p8-s1
+# text = Wenn wir zu diesem Volke von einem dritten Reiche sprechen, dann müssen wir uns eine klare und kalte Rechenschaft darüber geben, daß auch nicht die geringste Gewißheit darüber besteht, die mit ihm verbunden wäre.
+1	Wenn	wenn	SCONJ	KOUS	_	_	_	_	_
+2	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+3	zu	zu	ADP	APPR	_	_	_	_	_
+4	diesem	dieser	DET	PDAT	Case=Dat|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+5	Volke	Volk	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+6	von	von	ADP	APPR	_	_	_	_	_
+7	einem	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+8	dritten	dritt	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing|NumType=Ord	_	_	_	_
+9	Reiche	Reich	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+10	sprechen	sprechen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	dann	dann	ADV	ADV	_	_	_	_	_
+13	müssen	müssen	AUX	VMFIN	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+15	uns	wir	PRON	PRF	Case=Acc|Number=Plur|Person=1|PronType=Prs|Reflex=Yes	_	_	_	_
+16	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+17	klare	klar	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+18	und	und	CCONJ	KON	_	_	_	_	_
+19	kalte	kalt	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+20	Rechenschaft	Rechenschaft	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+21	darüber	darüber	ADV	PAV	PronType=Dem	_	_	_	_
+22	geben	geben	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	$,	_	_	_	_	_
+24	daß	daß	SCONJ	KOUS	_	_	_	_	_
+25	auch	auch	ADV	ADV	_	_	_	_	_
+26	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+27	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+28	geringste	gering	ADJ	ADJA	Case=Nom|Degree=Sup|Gender=Fem|Number=Sing	_	_	_	_
+29	Gewißheit	Gewissheit	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+30	darüber	darüber	ADV	PAV	PronType=Dem	_	_	_	_
+31	besteht	bestehen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	$,	_	_	_	_	_
+33	die	der	PRON	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+34	mit	mit	ADP	APPR	_	_	_	_	_
+35	ihm	er	PRON	PPER	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+36	verbunden	verbinden	VERB	VVPP	VerbForm=Part	_	_	_	_
+37	wäre	sein	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+38	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 8
+# sent_id = drittes-reich-vorwort-p8-s2
+# text = Der Gedanke des dritten Reiches ist ein Weltanschauungsgedanke, der über die Wirklichkeit hinaushebt.
+1	Der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	Gedanke	Gedanke	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+4	dritten	dritt	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing|NumType=Ord	_	_	_	_
+5	Reiches	Reich	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+6	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+8	Weltanschauungsgedanke	Weltanschauungsgedanke	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	$,	_	_	_	_	_
+10	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+11	über	über	ADP	APPR	_	_	_	_	_
+12	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	Wirklichkeit	Wirklichkeit	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+14	hinaushebt	hinausheben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 8
+# sent_id = drittes-reich-vorwort-p8-s3
+# text = Nicht zufällig sind die Vorstellungen, die schon bei dem Begriffe sich einstellen, bei dem Namen des dritten Reiches, und ebenso bei einem Buche, das von ihm den Titel empfängt, von vornherein ideologisch bloßgestellt, sind seltsam wolkig, sind gefühlvoll und entschwebend und ganz und gar jenseitig.
+1	Nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+2	zufällig	zufällig	ADJ	ADJD	Degree=Pos	_	_	_	_
+3	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	Vorstellungen	Vorstellung	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	$,	_	_	_	_	_
+7	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+8	schon	schon	ADV	ADV	_	_	_	_	_
+9	bei	bei	ADP	APPR	_	_	_	_	_
+10	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+11	Begriffe	Begriff	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+12	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+13	einstellen	einstellen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	$,	_	_	_	_	_
+15	bei	bei	ADP	APPR	_	_	_	_	_
+16	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+17	Namen	Name	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+18	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+19	dritten	dritt	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing|NumType=Ord	_	_	_	_
+20	Reiches	Reich	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	$,	_	_	_	_	_
+22	und	und	CCONJ	KON	_	_	_	_	_
+23	ebenso	ebenso	ADV	ADV	_	_	_	_	_
+24	bei	bei	ADP	APPR	_	_	_	_	_
+25	einem	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+26	Buche	Buche	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	$,	_	_	_	_	_
+28	das	der	PRON	PRELS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+29	von	von	ADP	APPR	_	_	_	_	_
+30	ihm	er	PRON	PPER	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+31	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+32	Titel	Titel	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+33	empfängt	empfangen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+34	,	,	PUNCT	$,	_	_	_	_	_
+35	von	von	ADP	APPR	_	_	_	_	_
+36	vornherein	vornherein	ADV	ADV	_	_	_	_	_
+37	ideologisch	ideologisch	ADJ	ADJD	Degree=Pos	_	_	_	_
+38	bloßgestellt	bloestellen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+39	,	,	PUNCT	$,	_	_	_	_	_
+40	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+41	seltsam	seltsam	ADJ	ADJD	Degree=Pos	_	_	_	_
+42	wolkig	wolkig	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+43	,	,	PUNCT	$,	_	_	_	_	_
+44	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+45	gefühlvoll	gefühlvoll	ADJ	ADJD	Degree=Pos	_	_	_	_
+46	und	und	CCONJ	KON	_	_	_	_	_
+47	entschwebend	entschwebend	ADJ	ADJD	Degree=Pos	_	_	_	_
+48	und	und	CCONJ	KON	_	_	_	_	_
+49	ganz	ganz	ADJ	ADV	Degree=Pos	_	_	_	_
+50	und	und	CCONJ	KON	_	_	_	_	_
+51	gar	gar	ADV	ADV	_	_	_	_	_
+52	jenseitig	jenseitig	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+53	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 8
+# sent_id = drittes-reich-vorwort-p8-s4
+# text = Das deutsche Volk ist nur zu geneigt, sich Selbsttäuschungen hinzugeben.
+1	Das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+2	deutsche	deutsch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+3	Volk	Volk	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+4	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	nur	nur	ADV	ADV	_	_	_	_	_
+6	zu	zu	ADV	PTKA	_	_	_	_	_
+7	geneigt	neigen	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	$,	_	_	_	_	_
+9	sich	sich	PRON	PRF	Case=Dat|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+10	Selbsttäuschungen	Selbsttäuschungen	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+11	hinzugeben	hingeben	VERB	VVIZU	VerbForm=Inf	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 8
+# sent_id = drittes-reich-vorwort-p8-s5
+# text = Der Gedanke des dritten Reiches könnte die größte aller Selbsttäuschungen werden, die es sich je gemacht hat.
+1	Der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	Gedanke	Gedanke	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+4	dritten	dritt	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing|NumType=Ord	_	_	_	_
+5	Reiches	Reich	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+6	könnte	können	AUX	VMFIN	Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+7	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	größte	groß	NOUN	ADJA	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+9	aller	alle	DET	PIAT	Case=Gen|Gender=Fem|Number=Plur|PronType=Tot	_	_	_	_
+10	Selbsttäuschungen	Selbsttäuschung	NOUN	NN	Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+11	werden	werden	VERB	VAINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	$,	_	_	_	_	_
+13	die	der	PRON	PRELS	Case=Acc|Number=Plur|PronType=Dem,Rel	_	_	_	_
+14	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+15	sich	sich	PRON	PRF	Case=Dat|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+16	je	je	ADV	ADV	_	_	_	_	_
+17	gemacht	machen	VERB	VVPP	VerbForm=Part	_	_	_	_
+18	hat	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 8
+# sent_id = drittes-reich-vorwort-p8-s6
+# text = Sehr deutsch würde sein, wenn es sich auf ihn verließe, und wenn es sich bei ihm beruhigte.
+1	Sehr	sehr	ADV	ADV	_	_	_	_	_
+2	deutsch	deutsch	ADJ	ADJD	Degree=Pos	_	_	_	_
+3	würde	werden	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+4	sein	sein	AUX	VAINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	wenn	wenn	SCONJ	KOUS	_	_	_	_	_
+7	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+8	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+9	auf	auf	ADP	APPR	_	_	_	_	_
+10	ihn	er	PRON	PPER	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+11	verließe	verließen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	$,	_	_	_	_	_
+13	und	und	CCONJ	KON	_	_	_	_	_
+14	wenn	wenn	SCONJ	KOUS	_	_	_	_	_
+15	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+16	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+17	bei	bei	ADP	APPR	_	_	_	_	_
+18	ihm	er	PRON	PPER	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+19	beruhigte	beruhigen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 8
+# sent_id = drittes-reich-vorwort-p8-s7
+# text = Es könnte an ihm zu Grunde gehen.
+1	Es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	könnte	können	AUX	VMFIN	Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+3	an	an	ADP	APPR	_	_	_	_	_
+4	ihm	er	PRON	PPER	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+5	zu	zu	ADP	APPR	_	_	_	_	_
+6	Grunde	Grund	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+7	gehen	gehen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+8	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 8
+# sent_id = drittes-reich-vorwort-p8-s8
+# text = Dies muß hier gesagt sein.
+1	Dies	dieser	DET	PDS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+2	muß	müssen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	hier	hier	ADV	ADV	_	_	_	_	_
+4	gesagt	sagen	VERB	VVPP	VerbForm=Part	_	_	_	_
+5	sein	sein	AUX	VAINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+6	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 8
+# sent_id = drittes-reich-vorwort-p8-s9
+# text = Der Gedanke des dritten Reiches, von dem wir, als unserem höchsten und letzten Weltanschauungsgedanken, nicht lassen können, kann fruchtbar nur als ein Wirklichkeitsgedanke werden: wenn es gelingt, ihn dem Illusionistischen zu entrücken und ganz in das Politische einzubeziehen — so realistisch, wie die Bedingungen unseres staatlichen und nationalen Lebens sind, unter denen wir als europäisches Volk leben sollen, und so skeptisch und pessimistisch, wie es uns im Angesichte dieser Gegenwart zukommt.
+1	Der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	Gedanke	Gedanke	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+4	dritten	dritt	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing|NumType=Ord	_	_	_	_
+5	Reiches	Reich	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	$,	_	_	_	_	_
+7	von	von	ADP	APPR	_	_	_	_	_
+8	dem	der	PRON	PRELS	Case=Dat|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+9	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	$,	_	_	_	_	_
+11	als	als	ADP	KOKOM	_	_	_	_	_
+12	unserem	unser	DET	PPOSAT	Case=Dat|Gender=Masc|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+13	höchsten	hoch	ADJ	ADJA	Case=Dat|Degree=Sup|Gender=Masc|Number=Sing	_	_	_	_
+14	und	und	CCONJ	KON	_	_	_	_	_
+15	letzten	letzt	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+16	Weltanschauungsgedanken	Weltanschauungsgedanken	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	$,	_	_	_	_	_
+18	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+19	lassen	lassen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+20	können	können	AUX	VMFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	$,	_	_	_	_	_
+22	kann	können	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+23	fruchtbar	fruchtbar	ADJ	ADJD	Degree=Pos	_	_	_	_
+24	nur	nur	ADV	ADV	_	_	_	_	_
+25	als	als	ADP	KOKOM	_	_	_	_	_
+26	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+27	Wirklichkeitsgedanke	Wirklichkeitsgedanke	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+28	werden	werden	VERB	VAINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+29	:	:	PUNCT	$.	_	_	_	_	_
+30	wenn	wenn	SCONJ	KOUS	_	_	_	_	_
+31	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+32	gelingt	gelingen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+33	,	,	PUNCT	$,	_	_	_	_	_
+34	ihn	er	PRON	PPER	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+35	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+36	Illusionistischen	Illusionistischen	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+37	zu	zu	PART	PTKZU	_	_	_	_	_
+38	entrücken	entrücken	VERB	VVINF	VerbForm=Inf	_	_	_	_
+39	und	und	CCONJ	KON	_	_	_	_	_
+40	ganz	ganz	ADJ	ADV	Degree=Pos	_	_	_	_
+41	in	in	ADP	APPR	_	_	_	_	_
+42	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+43	Politische	Politische	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+44	einzubeziehen	einbeziehen	VERB	VVIZU	VerbForm=Inf	_	_	_	_
+45	—	—	PUNCT	$(	_	_	_	_	_
+46	so	so	ADV	ADV	_	_	_	_	_
+47	realistisch	realistisch	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+48	,	,	PUNCT	$,	_	_	_	_	_
+49	wie	wie	SCONJ	KOUS	_	_	_	_	_
+50	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+51	Bedingungen	Bedingung	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+52	unseres	unser	DET	PPOSAT	Case=Gen|Gender=Neut|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+53	staatlichen	staatlich	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+54	und	und	CCONJ	KON	_	_	_	_	_
+55	nationalen	national	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+56	Lebens	Leben	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+57	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+58	,	,	PUNCT	$,	_	_	_	_	_
+59	unter	unter	ADP	APPR	_	_	_	_	_
+60	denen	der	PRON	PRELS	Case=Dat|Number=Plur|PronType=Dem,Rel	_	_	_	_
+61	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+62	als	als	ADP	KOKOM	_	_	_	_	_
+63	europäisches	europäisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+64	Volk	Volk	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+65	leben	leben	VERB	VVINF	VerbForm=Inf	_	_	_	_
+66	sollen	sollen	AUX	VMFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+67	,	,	PUNCT	$,	_	_	_	_	_
+68	und	und	CCONJ	KON	_	_	_	_	_
+69	so	so	ADV	ADV	_	_	_	_	_
+70	skeptisch	skeptisch	ADJ	ADJD	Degree=Pos	_	_	_	_
+71	und	und	CCONJ	KON	_	_	_	_	_
+72	pessimistisch	pessimistisch	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+73	,	,	PUNCT	$,	_	_	_	_	_
+74	wie	wie	ADV	KOUS	_	_	_	_	_
+75	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+76	uns	wir	PRON	PPER	Case=Dat|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+77-78	im	_	_	_	_	_	_	_	_
+77	in	in	ADP	APPR	_	_	_	_	_
+78	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+79	Angesichte	Angesichte	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+80	dieser	dieser	DET	PDAT	Case=Gen|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+81	Gegenwart	Gegenwart	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+82	zukommt	zukommen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+83	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = drittes-reich-vorwort
+# par = 9
+# sent_id = drittes-reich-vorwort-p9-s1
+# text = Es gibt Deutsche, die von dem neuen Reiche versichern, das in Trümmern aus den Vorgängen des neunten November entstand, es sei bereits das dritte Reich, demokratisch und republikanisch und damit logisch-vollendet.
+1	Es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	gibt	geben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	Deutsche	Deutsche	NOUN	NN	Case=Acc|Number=Plur	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	$,	_	_	_	_	_
+5	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+6	von	von	ADP	APPR	_	_	_	_	_
+7	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+8	neuen	neu	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+9	Reiche	Reich	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+10	versichern	versichern	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	das	der	PRON	PRELS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+13	in	in	ADP	APPR	_	_	_	_	_
+14	Trümmern	Trümmer	NOUN	NN	Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+15	aus	aus	ADP	APPR	_	_	_	_	_
+16	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+17	Vorgängen	Vorgang	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+18	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+19	neunten	neunt	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing|NumType=Ord	_	_	_	_
+20	November	November	PROPN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+21	entstand	entstehen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	$,	_	_	_	_	_
+23	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+24	sei	sein	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+25	bereits	bereits	ADV	ADV	_	_	_	_	_
+26	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+27	dritte	dritt	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing|NumType=Ord	_	_	_	_
+28	Reich	Reich	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	$,	_	_	_	_	_
+30	demokratisch	demokratisch	ADJ	ADJD	Degree=Pos	_	_	_	_
+31	und	und	CCONJ	KON	_	_	_	_	_
+32	republikanisch	republikanisch	ADJ	ADJD	Degree=Pos	_	_	_	_
+33	und	und	CCONJ	KON	_	_	_	_	_
+34	damit	damit	ADV	PAV	PronType=Dem	_	_	_	_
+35	logisch	logisch	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+36	-	-	PUNCT	$(	_	_	_	_	SpaceAfter=No
+37	vollendet	vollenden	ADJ	VVPP	Degree=Pos|VerbForm=Part	_	_	_	SpaceAfter=No
+38	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 9
+# sent_id = drittes-reich-vorwort-p9-s2
+# text = Es sind unsere Opportunisten und Eudämonisten.
+1	Es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	unsere	unser	DET	PPOSAT	Case=Nom|Gender=Fem|Number=Sing|Number[psor]=Plur|Person=1|Poss=Yes|PronType=Prs	_	_	_	_
+4	Opportunisten	Opportunisten	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+5	und	und	CCONJ	KON	_	_	_	_	_
+6	Eudämonisten	Eudämonist	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+7	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 9
+# sent_id = drittes-reich-vorwort-p9-s3
+# text = Es gibt andere Deutsche, die ihre Enttäuschung nicht leugnen, aber auch jetzt noch der Vernunft der Geschichte vertrauen.
+1	Es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	gibt	geben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	andere	anderer	DET	ADJA	Case=Acc|Gender=Neut|Number=Plur|PronType=Ind	_	_	_	_
+4	Deutsche	Deutsche	NOUN	NN	Case=Acc|Number=Plur	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+7	ihre	ihr	DET	PPOSAT	Case=Acc|Gender=Fem|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+8	Enttäuschung	Enttäuschung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+9	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+10	leugnen	leugnen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	aber	aber	CCONJ	KON	_	_	_	_	_
+13	auch	auch	ADV	ADV	_	_	_	_	_
+14	jetzt	jetzt	ADV	ADV	_	_	_	_	_
+15	noch	noch	ADV	ADV	_	_	_	_	_
+16	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+17	Vernunft	Vernunft	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+18	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+19	Geschichte	Geschichte	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+20	vertrauen	vertrauen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 9
+# sent_id = drittes-reich-vorwort-p9-s4
+# text = Es sind Rationalisten und Pazifisten.
+1	Es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	Rationalisten	Rationalist	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+4	und	und	CCONJ	KON	_	_	_	_	_
+5	Pazifisten	Pazifist	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+6	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 9
+# sent_id = drittes-reich-vorwort-p9-s5
+# text = Sie alle ziehen die Schlußfolgerungen ihrer, je nachdem, parteipolitischen oder utopistischen Wünsche, aber nicht diejenigen der Wirklichkeit, die uns umgibt, und möchten nicht wahrhaben, daß wir eine gebundene und mißhandelte Nation sind, die vielleicht dicht, ganz nahe und unmittelbar vor ihrer Auflösung steht.
+1	Sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	alle	alle	DET	PIS	Case=Nom|Number=Plur|PronType=Tot	_	_	_	_
+3	ziehen	ziehen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	Schlußfolgerungen	Schlussfolgerung	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+6	ihrer	ihr	DET	PPOSAT	Case=Gen|Gender=Fem|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	$,	_	_	_	_	_
+8	je	je	ADV	ADV	_	_	_	_	_
+9	nachdem	nachdem	SCONJ	ADV	_	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	$,	_	_	_	_	_
+11	parteipolitischen	parteipolitisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+12	oder	oder	CCONJ	KON	_	_	_	_	_
+13	utopistischen	utopistisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+14	Wünsche	Wunsch	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	$,	_	_	_	_	_
+16	aber	aber	CCONJ	KON	_	_	_	_	_
+17	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+18	diejenigen	derjenige	DET	PDS	Case=Acc|Number=Plur|PronType=Dem	_	_	_	_
+19	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+20	Wirklichkeit	Wirklichkeit	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	$,	_	_	_	_	_
+22	die	der	PRON	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+23	uns	wir	PRON	PPER	Case=Acc|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+24	umgibt	umgeben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	$,	_	_	_	_	_
+26	und	und	CCONJ	KON	_	_	_	_	_
+27	möchten	mögen	AUX	VMFIN	Mood=Sub|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+28	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+29	wahrhaben	wahrhaben	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	$,	_	_	_	_	_
+31	daß	daß	SCONJ	KOUS	_	_	_	_	_
+32	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+33	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+34	gebundene	gebunden	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+35	und	und	CCONJ	KON	_	_	_	_	_
+36	mißhandelte	mißhandelt	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+37	Nation	Nation	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+38	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+39	,	,	PUNCT	$,	_	_	_	_	_
+40	die	der	PRON	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+41	vielleicht	vielleicht	ADV	ADV	_	_	_	_	_
+42	dicht	dicht	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+43	,	,	PUNCT	$,	_	_	_	_	_
+44	ganz	ganz	ADJ	ADV	_	_	_	_	_
+45	nahe	nahe	ADJ	ADJD	Degree=Pos	_	_	_	_
+46	und	und	CCONJ	KON	_	_	_	_	_
+47	unmittelbar	unmittelbar	ADJ	ADJD	Case=Dat|Degree=Pos	_	_	_	_
+48	vor	vor	ADP	APPR	_	_	_	_	_
+49	ihrer	ihr	DET	PPOSAT	Case=Dat|Gender=Fem|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+50	Auflösung	Auflösung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+51	steht	stehen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+52	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 9
+# sent_id = drittes-reich-vorwort-p9-s6
+# text = Aber unsere Wirklichkeit heißt: Triumph aller Völker der Welt über die deutsche Nation.
+1	Aber	aber	CCONJ	KON	_	_	_	_	_
+2	unsere	unser	DET	PPOSAT	Case=Nom|Gender=Fem|Number=Sing|Number[psor]=Plur|Person=1|Poss=Yes|PronType=Prs	_	_	_	_
+3	Wirklichkeit	Wirklichkeit	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+4	heißt	heißen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+5	:	:	PUNCT	$.	_	_	_	_	_
+6	Triumph	Triumph	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+7	aller	alle	DET	PIAT	Case=Gen|Gender=Masc|Number=Plur|PronType=Tot	_	_	_	_
+8	Völker	Volk	NOUN	NN	Case=Gen|Gender=Neut|Number=Plur	_	_	_	_
+9	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+10	Welt	Welt	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+11	über	über	ADP	APPR	_	_	_	_	_
+12	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	deutsche	deutsch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+14	Nation	Nation	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 9
+# sent_id = drittes-reich-vorwort-p9-s7
+# text = Unsere Wirklichkeit heißt: Überbietung des Parlamentarismus in unserem Lande nach dem Vorbilde des Westens.
+1	Unsere	unser	DET	PPOSAT	Case=Nom|Gender=Fem|Number=Sing|Number[psor]=Plur|Person=1|Poss=Yes|PronType=Prs	_	_	_	_
+2	Wirklichkeit	Wirklichkeit	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+3	heißt	heißen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+4	:	:	PUNCT	$.	_	_	_	_	_
+5	Überbietung	Überbietung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+6	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	Parlamentarismus	Parlamentarismus	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+8	in	in	ADP	APPR	_	_	_	_	_
+9	unserem	unser	DET	PPOSAT	Case=Dat|Gender=Neut|Number=Sing|Number[psor]=Plur|Person=1|Poss=Yes|PronType=Prs	_	_	_	_
+10	Lande	Land	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+11	nach	nach	ADP	APPR	_	_	_	_	_
+12	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+13	Vorbilde	Vorbilde	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+14	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+15	Westens	Westen	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 9
+# sent_id = drittes-reich-vorwort-p9-s8
+# text = Unsere Wirklichkeit heißt: Herrschaft der Parteien.
+1	Unsere	unser	DET	PPOSAT	Case=Nom|Gender=Fem|Number=Sing|Number[psor]=Plur|Person=1|Poss=Yes|PronType=Prs	_	_	_	_
+2	Wirklichkeit	Wirklichkeit	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+3	heißt	heißen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+4	:	:	PUNCT	$.	_	_	_	_	_
+5	Herrschaft	Herrschaft	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+6	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	Parteien	Partei	NOUN	NN	Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+8	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 9
+# sent_id = drittes-reich-vorwort-p9-s9
+# text = Das dritte Reich, wenn es je sein wird, schwebt nicht in Wohlgefallen hernieder.
+1	Das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+2	dritte	dritt	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing|NumType=Ord	_	_	_	_
+3	Reich	Reich	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	$,	_	_	_	_	_
+5	wenn	wenn	SCONJ	KOUS	_	_	_	_	_
+6	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+7	je	je	ADV	ADV	_	_	_	_	_
+8	sein	sein	VERB	VAINF	VerbForm=Inf	_	_	_	_
+9	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	$,	_	_	_	_	_
+11	schwebt	schweben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+13	in	in	ADP	APPR	_	_	_	_	_
+14	Wohlgefallen	Wohlgefallen	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+15	hernieder	hernieder	ADV	PTKVZ	_	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 9
+# sent_id = drittes-reich-vorwort-p9-s10
+# text = Das dritte Reich, das den Unfrieden endet, wird nicht in einem Frieden erstehen, der sich weltanschaulich verwirklicht.
+1	Das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+2	dritte	dritt	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing|NumType=Ord	_	_	_	_
+3	Reich	Reich	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	$,	_	_	_	_	_
+5	das	der	PRON	PRELS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+6	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	Unfrieden	Unfrieden	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+8	endet	enden	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	$,	_	_	_	_	_
+10	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+11	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+12	in	in	ADP	APPR	_	_	_	_	_
+13	einem	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+14	Frieden	Frieden	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+15	erstehen	erstehen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	$,	_	_	_	_	_
+17	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+18	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+19	weltanschaulich	weltanschaulich	ADJ	ADJD	Degree=Pos	_	_	_	_
+20	verwirklicht	verwirklichen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 9
+# sent_id = drittes-reich-vorwort-p9-s11
+# text = Das dritte Reich wird ein Reich der Zusammenfassung sein, die in den europäischen Erschütterungen uns politisch gelingen muß.
+1	Das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+2	dritte	dritt	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing|NumType=Ord	_	_	_	_
+3	Reich	Reich	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+4	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+6	Reich	Reich	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+7	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	Zusammenfassung	Zusammenfassung	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+9	sein	sein	AUX	VAINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	$,	_	_	_	_	_
+11	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+12	in	in	ADP	APPR	_	_	_	_	_
+13	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+14	europäischen	europäisch	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+15	Erschütterungen	Erschütterung	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+16	uns	wir	PRON	PPER	Case=Dat|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+17	politisch	politisch	ADJ	ADJD	Degree=Pos	_	_	_	_
+18	gelingen	gelingen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+19	muß	müssen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = drittes-reich-vorwort
+# par = 10
+# sent_id = drittes-reich-vorwort-p10-s1
+# text = Das ist ein Ausblick auf Zukunft, den die Deutschen des neunten November nicht in ihre parteipolitische Rechnung eingestellt haben.
+1	Das	der	PRON	PDS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+2	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+4	Ausblick	Ausblick	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+5	auf	auf	ADP	APPR	_	_	_	_	_
+6	Zukunft	Zukunft	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	$,	_	_	_	_	_
+8	den	der	PRON	PRELS	Case=Acc|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+9	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	Deutschen	Deutsche	NOUN	NN	Case=Nom|Number=Plur	_	_	_	_
+11	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+12	neunten	neunt	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing|NumType=Ord	_	_	_	_
+13	November	November	PROPN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+14	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+15	in	in	ADP	APPR	_	_	_	_	_
+16	ihre	ihr	DET	PPOSAT	Case=Acc|Gender=Fem|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+17	parteipolitische	parteipolitisch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+18	Rechnung	Rechnung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+19	eingestellt	einstellen	VERB	VVPP	VerbForm=Part	_	_	_	_
+20	haben	haben	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 10
+# sent_id = drittes-reich-vorwort-p10-s2
+# text = Erst die Vorgänge, die zum Ruhreinbruch führten, und die, welche sich daranschlossen, bewirkten eine Wandlung, nicht in den Parteien, aber in den Menschen.
+1	Erst	erst	ADV	ADV	_	_	_	_	_
+2	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	Vorgänge	Vorgang	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	$,	_	_	_	_	_
+5	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+6-7	zum	_	_	_	_	_	_	_	_
+6	zu	zu	ADP	APPR	_	_	_	_	_
+7	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	Ruhreinbruch	Ruhreinbruch	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+9	führten	führen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	$,	_	_	_	_	_
+11	und	und	CCONJ	KON	_	_	_	_	_
+12	die	der	PRON	PDS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	$,	_	_	_	_	_
+14	welche	welcher	DET	PRELS	Case=Nom|Number=Plur|PronType=Int,Rel	_	_	_	_
+15	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+16	daranschlossen	daranschließen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	$,	_	_	_	_	_
+18	bewirkten	bewirken	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+19	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+20	Wandlung	Wandlung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	$,	_	_	_	_	_
+22	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+23	in	in	ADP	APPR	_	_	_	_	_
+24	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+25	Parteien	Partei	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	$,	_	_	_	_	_
+27	aber	aber	CCONJ	KON	_	_	_	_	_
+28	in	in	ADP	APPR	_	_	_	_	_
+29	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+30	Menschen	Mensch	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+31	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 10
+# sent_id = drittes-reich-vorwort-p10-s3
+# text = Erst jetzt wurde die Nation stutzig.
+1	Erst	erst	ADV	ADV	_	_	_	_	_
+2	jetzt	jetzt	ADV	ADV	_	_	_	_	_
+3	wurde	werden	VERB	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	_	_	_	_
+4	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	Nation	Nation	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+6	stutzig	stutzig	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+7	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 10
+# sent_id = drittes-reich-vorwort-p10-s4
+# text = Es gab Deutsche, die an dem Gleichmute irre wurden, mit dem sie bis dahin alle Schläge hingenommen hatten.
+1	Es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	gab	geben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+3	Deutsche	Deutsche	NOUN	NN	Case=Acc|Number=Plur	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	$,	_	_	_	_	_
+5	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+6	an	an	ADP	APPR	_	_	_	_	_
+7	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+8	Gleichmute	Gleichmut	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+9	irre	irr	VERB	ADJD	_	_	_	_	_
+10	wurden	werden	VERB	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	mit	mit	ADP	APPR	_	_	_	_	_
+13	dem	der	PRON	PRELS	Case=Dat|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+14	sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+15	bis	bis	ADP	APPR	_	_	_	_	_
+16	dahin	dahin	ADV	PAV	_	_	_	_	_
+17	alle	alle	DET	PIAT	Case=Acc|Gender=Masc|Number=Plur|PronType=Tot	_	_	_	_
+18	Schläge	Schlag	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+19	hingenommen	hinnehmen	VERB	VVPP	VerbForm=Part	_	_	_	_
+20	hatten	haben	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 10
+# sent_id = drittes-reich-vorwort-p10-s5
+# text = Und es gab wieder Deutsche, die sich zur Wehr setzten.
+1	Und	und	CCONJ	KON	_	_	_	_	_
+2	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	gab	geben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+4	wieder	wieder	ADV	ADV	_	_	_	_	_
+5	Deutsche	Deutsche	NOUN	NN	Case=Acc|Number=Plur	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	$,	_	_	_	_	_
+7	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+8	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+9-10	zur	_	_	_	_	_	_	_	_
+9	zu	zu	ADP	APPR	_	_	_	_	_
+10	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	Wehr	Wehr	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+12	setzten	setzen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 10
+# sent_id = drittes-reich-vorwort-p10-s6
+# text = Deshalb hätte der Ruhrkampf eine Wende werden können.
+1	Deshalb	deshalb	ADV	PAV	_	_	_	_	_
+2	hätte	haben	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+3	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+4	Ruhrkampf	Ruhrkampf	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+5	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+6	Wende	Wende	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+7	werden	werden	VERB	VAINF	VerbForm=Inf	_	_	_	_
+8	können	können	AUX	VMINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+9	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 10
+# sent_id = drittes-reich-vorwort-p10-s7
+# text = Er eröffnete noch einmal eine Aussicht auf Befreiung der betrogenen Nation.
+1	Er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	eröffnete	eröffnen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+3	noch	noch	ADV	ADV	_	_	_	_	_
+4	einmal	einmal	ADV	ADV	_	_	_	_	_
+5	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+6	Aussicht	Aussicht	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+7	auf	auf	ADP	APPR	_	_	_	_	_
+8	Befreiung	Befreiung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+9	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+10	betrogenen	betrogen	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+11	Nation	Nation	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 10
+# sent_id = drittes-reich-vorwort-p10-s8
+# text = Er schien eine Erfüllungspolitik enden zu wollen, die mit dem Anscheine von Außenpolitik ganz Parteipolitik gewesen war.
+1	Er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	schien	scheinen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+3	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+4	Erfüllungspolitik	Erfüllungspolitik	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+5	enden	enden	VERB	VVINF	VerbForm=Inf	_	_	_	_
+6	zu	zu	PART	PTKZU	_	_	_	_	_
+7	wollen	wollen	AUX	VMINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	$,	_	_	_	_	_
+9	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+10	mit	mit	ADP	APPR	_	_	_	_	_
+11	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+12	Anscheine	Anscheine	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+13	von	von	ADP	APPR	_	_	_	_	_
+14	Außenpolitik	Aussenpolitik	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+15	ganz	ganz	ADV	ADV	_	_	_	_	_
+16	Parteipolitik	Parteipolitik	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+17	gewesen	sein	AUX	VAPP	VerbForm=Part	_	_	_	_
+18	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 10
+# sent_id = drittes-reich-vorwort-p10-s9
+# text = Er überantwortete uns wieder der eigenen Entschlußkraft.
+1	Er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	überantwortete	überantworten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+3	uns	wir	PRON	PPER	Case=Dat|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+4	wieder	wieder	ADV	ADV	_	_	_	_	_
+5	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+6	eigenen	eigen	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+7	Entschlußkraft	Entschlusskraft	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+8	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 10
+# sent_id = drittes-reich-vorwort-p10-s10
+# text = Und er gab uns den Willen zurück.
+1	Und	und	CCONJ	KON	_	_	_	_	_
+2	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	gab	geben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+4	uns	wir	PRON	PPER	Case=Dat|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+5	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	Willen	Wille	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+7	zurück	zurück	ADV	PTKVZ	_	_	_	_	SpaceAfter=No
+8	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 10
+# sent_id = drittes-reich-vorwort-p10-s11
+# text = Die alten Parteien freilich waren am wenigsten der Erregungen teilhaftig, die seit diesem Tage durch die aufgerüttelte Nation gingen.
+1	Die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	alten	alt	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+3	Parteien	Partei	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+4	freilich	freilich	ADV	ADV	_	_	_	_	_
+5	waren	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+6-7	am	_	_	_	_	_	_	_	_
+6	an	an	ADP	APPR	_	_	_	_	_
+7	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+8	wenigsten	wenig	DET	ADJA	Case=Dat|Degree=Sup|Gender=Neut|Number=Sing	_	_	_	_
+9	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	Erregungen	Erregung	NOUN	NN	Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+11	teilhaftig	teilhaftig	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	$,	_	_	_	_	_
+13	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+14	seit	seit	ADP	APPR	_	_	_	_	_
+15	diesem	dieser	DET	PDAT	Case=Dat|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+16	Tage	Tag	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+17	durch	durch	ADP	APPR	_	_	_	_	_
+18	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+19	aufgerüttelte	aufgerüttelt	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+20	Nation	Nation	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+21	gingen	gehen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 10
+# sent_id = drittes-reich-vorwort-p10-s12
+# text = Immer ruht auf ihnen der Verdacht, daß sie abermals versagen könnten, wie sie stets versagt haben.
+1	Immer	immer	ADV	ADV	_	_	_	_	_
+2	ruht	ruhen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	auf	auf	ADP	APPR	_	_	_	_	_
+4	ihnen	sie	PRON	PPER	Case=Dat|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+5	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	Verdacht	Verdacht	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	$,	_	_	_	_	_
+8	daß	daß	SCONJ	KOUS	_	_	_	_	_
+9	sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+10	abermals	abermals	ADV	ADV	_	_	_	_	_
+11	versagen	versagen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+12	könnten	können	AUX	VMFIN	Mood=Sub|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	$,	_	_	_	_	_
+14	wie	wie	ADV	KOUS	_	_	_	_	_
+15	sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+16	stets	stets	ADV	ADV	_	_	_	_	_
+17	versagt	versagen	VERB	VVPP	VerbForm=Part	_	_	_	_
+18	haben	haben	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 10
+# sent_id = drittes-reich-vorwort-p10-s13
+# text = Der Parlamentarismus ist zu einer Einrichtung des öffentlichen Lebens geworden, die als ihre besondere Aufgabe empfangen zu haben scheint, im Namen des Volkes alle politischen Forderungen und nationalen Leidenschaften nach Möglichkeit abzuschwächen.
+1	Der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	Parlamentarismus	Parlamentarismus	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	zu	zu	ADP	APPR	_	_	_	_	_
+5	einer	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+6	Einrichtung	Einrichtung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+7	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+8	öffentlichen	öffentlich	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+9	Lebens	Leben	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+10	geworden	werden	VERB	VAPP	VerbForm=Part	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	die	der	PRON	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+13	als	als	ADP	KOKOM	_	_	_	_	_
+14	ihre	ihr	DET	PPOSAT	Case=Acc|Gender=Fem|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+15	besondere	besonder	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+16	Aufgabe	Aufgabe	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+17	empfangen	empfangen	VERB	VVPP	VerbForm=Part	_	_	_	_
+18	zu	zu	PART	PTKZU	_	_	_	_	_
+19	haben	haben	AUX	VAINF	VerbForm=Inf	_	_	_	_
+20	scheint	scheinen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	$,	_	_	_	_	_
+22-23	im	_	_	_	_	_	_	_	_
+22	in	in	ADP	APPR	_	_	_	_	_
+23	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+24	Namen	Name	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+25	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+26	Volkes	Volk	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+27	alle	alle	DET	PIAT	Case=Acc|Gender=Fem|Number=Plur|PronType=Tot	_	_	_	_
+28	politischen	politisch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+29	Forderungen	Forderung	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+30	und	und	CCONJ	KON	_	_	_	_	_
+31	nationalen	national	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+32	Leidenschaften	Leidenschaft	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+33	nach	nach	ADP	APPR	_	_	_	_	_
+34	Möglichkeit	Möglichkeit	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+35	abzuschwächen	abschwächen	VERB	VVIZU	VerbForm=Inf	_	_	_	SpaceAfter=No
+36	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 10
+# sent_id = drittes-reich-vorwort-p10-s14
+# text = Und ihm trauen wir zu, daß er eine nächste Gelegenheit ergreifen und seine schlechtesten Hände zu einer Verständigung bieten könnte, die uns immer wieder um unsere Möglichkeiten betrügt.
+1	Und	und	CCONJ	KON	_	_	_	_	_
+2	ihm	er	PRON	PPER	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	trauen	trauen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+5	zu	zu	ADP	PTKVZ	_	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	$,	_	_	_	_	_
+7	daß	daß	SCONJ	KOUS	_	_	_	_	_
+8	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+9	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+10	nächste	nah	ADJ	ADJA	Case=Acc|Degree=Sup|Gender=Fem|Number=Sing	_	_	_	_
+11	Gelegenheit	Gelegenheit	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+12	ergreifen	ergreifen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+13	und	und	CCONJ	KON	_	_	_	_	_
+14	seine	sein	DET	PPOSAT	Case=Acc|Gender=Fem|Gender[psor]=Masc,Neut|Number=Plur|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+15	schlechtesten	schlecht	ADJ	ADJA	Case=Acc|Degree=Sup|Gender=Fem|Number=Plur	_	_	_	_
+16	Hände	Hand	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+17	zu	zu	ADP	APPR	_	_	_	_	_
+18	einer	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+19	Verständigung	Verständigung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+20	bieten	bieten	VERB	VVINF	VerbForm=Inf	_	_	_	_
+21	könnte	können	AUX	VMFIN	Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	$,	_	_	_	_	_
+23	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+24	uns	wir	PRON	PPER	Case=Dat|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+25	immer	immer	ADV	ADV	_	_	_	_	_
+26	wieder	wieder	ADV	ADV	_	_	_	_	_
+27	um	um	ADP	APPR	_	_	_	_	_
+28	unsere	unser	DET	PPOSAT	Case=Acc|Gender=Fem|Number=Sing|Number[psor]=Plur|Person=1|Poss=Yes|PronType=Prs	_	_	_	_
+29	Möglichkeiten	Möglichkeit	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+30	betrügt	betrügen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+31	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = drittes-reich-vorwort
+# par = 11
+# sent_id = drittes-reich-vorwort-p11-s1
+# text = Als die Revolution den Krieg überstürzte, als sie alle Hoffnungen begrub, und jeden Ausblick zu verschütten schien, da fragten wir uns nach dem Sinn der Begebenheiten.
+1	Als	als	SCONJ	KOUS	_	_	_	_	_
+2	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+3	Revolution	Revolution	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+4	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	Krieg	Krieg	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+6	überstürzte	überstürzen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	$,	_	_	_	_	_
+8	als	als	SCONJ	KOUS	_	_	_	_	_
+9	sie	sie	PRON	PPER	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+10	alle	alle	DET	PIAT	Case=Acc|Gender=Fem|Number=Plur|PronType=Tot	_	_	_	_
+11	Hoffnungen	Hoffnung	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+12	begrub	begreben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	$,	_	_	_	_	_
+14	und	und	CCONJ	KON	_	_	_	_	_
+15	jeden	jeder	DET	PIAT	Case=Acc|Gender=Masc|Number=Sing|PronType=Tot	_	_	_	_
+16	Ausblick	Ausblick	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+17	zu	zu	PART	PTKZU	_	_	_	_	_
+18	verschütten	verschütten	VERB	VVINF	VerbForm=Inf	_	_	_	_
+19	schien	scheinen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	$,	_	_	_	_	_
+21	da	da	ADV	ADV	_	_	_	_	_
+22	fragten	fragen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin	_	_	_	_
+23	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+24	uns	wir	PRON	PRF	Case=Acc|Number=Plur|Person=1|PronType=Prs|Reflex=Yes	_	_	_	_
+25	nach	nach	ADP	APPR	_	_	_	_	_
+26	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+27	Sinn	Sinn	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+28	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+29	Begebenheiten	Begebenheit	NOUN	NN	Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 11
+# sent_id = drittes-reich-vorwort-p11-s2
+# text = Und wir fanden ihn, mitten im Unsinn, in dem Gedanken an die Politisierung deutscher Nation, auf die es nunmehr, und nachträglich, ankommen werde.
+1	Und	und	CCONJ	KON	_	_	_	_	_
+2	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+3	fanden	finden	VERB	VVFIN	Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin	_	_	_	_
+4	ihn	er	PRON	PPER	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	mitten	mitten	ADV	ADV	_	_	_	_	_
+7-8	im	_	_	_	_	_	_	_	_
+7	in	in	ADP	APPR	_	_	_	_	_
+8	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	Unsinn	Unsinn	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	$,	_	_	_	_	_
+11	in	in	ADP	APPR	_	_	_	_	_
+12	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	Gedanken	Gedanke	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+14	an	an	ADP	APPR	_	_	_	_	_
+15	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+16	Politisierung	Politisierung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+17	deutscher	deutsch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+18	Nation	Nation	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	$,	_	_	_	_	_
+20	auf	auf	ADP	APPR	_	_	_	_	_
+21	die	der	PRON	PRELS	Case=Acc|Number=Plur|PronType=Dem,Rel	_	_	_	_
+22	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+23	nunmehr	nunmehr	ADV	ADV	_	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	$,	_	_	_	_	_
+25	und	und	CCONJ	KON	_	_	_	_	_
+26	nachträglich	nachträglich	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	$,	_	_	_	_	_
+28	ankommen	ankommen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+29	werde	werden	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = drittes-reich-vorwort
+# par = 12
+# sent_id = drittes-reich-vorwort-p12-s1
+# text = Wir sagten uns damals, daß dieser Krieg unser Erziehungskrieg gewesen sei.
+1	Wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	sagten	sagen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin	_	_	_	_
+3	uns	wir	PRON	PRF	Case=Acc|Number=Plur|Person=1|PronType=Prs|Reflex=Yes	_	_	_	_
+4	damals	damals	ADV	ADV	_	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	daß	daß	SCONJ	KOUS	_	_	_	_	_
+7	dieser	dieser	DET	PDAT	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+8	Krieg	Krieg	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+9	unser	unser	DET	PPOSAT	Case=Nom|Gender=Masc|Number=Sing|Number[psor]=Plur|Person=1|Poss=Yes|PronType=Prs	_	_	_	_
+10	Erziehungskrieg	Erziehungskrieg	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+11	gewesen	sein	AUX	VAPP	VerbForm=Part	_	_	_	_
+12	sei	sein	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 12
+# sent_id = drittes-reich-vorwort-p12-s2
+# text = Wir fragen uns heute im Zweifel: war er es wirklich?
+1	Wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	fragen	fragen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	uns	wir	PRON	PRF	Case=Acc|Number=Plur|Person=1|PronType=Prs|Reflex=Yes	_	_	_	_
+4	heute	heute	ADV	ADV	_	_	_	_	_
+5-6	im	_	_	_	_	_	_	_	_
+5	in	in	ADP	APPR	_	_	_	_	_
+6	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	Zweifel	Zweifel	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+8	:	:	PUNCT	$.	_	_	_	_	_
+9	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+10	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+11	es	es	PRON	PPER	Case=Acc|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+12	wirklich	wirklich	ADV	ADV	_	_	_	_	SpaceAfter=No
+13	?	?	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = drittes-reich-vorwort
+# par = 13
+# sent_id = drittes-reich-vorwort-p13-s1
+# text = Wir hoffen mit Erbitterung: er wird es gewesen sein!
+1	Wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	hoffen	hoffen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	mit	mit	ADP	APPR	_	_	_	_	_
+4	Erbitterung	Erbitterung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+5	:	:	PUNCT	$.	_	_	_	_	_
+6	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+7	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+9	gewesen	sein	VERB	VAPP	VerbForm=Part	_	_	_	_
+10	sein	sein	AUX	VAINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+11	!	!	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = drittes-reich-vorwort
+# par = 14
+# sent_id = drittes-reich-vorwort-p14-s1
+# text = In dieser Zuversicht Moeller van den Bruck.
+1	In	in	ADP	APPR	_	_	_	_	_
+2	dieser	dieser	DET	PDAT	Case=Dat|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+3	Zuversicht	Zuversicht	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+4	Moeller	Moeller	PROPN	NE	Foreign=Yes	_	_	_	_
+5	van	van	PROPN	APPR	Foreign=Yes	_	_	_	_
+6	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	Bruck	Bruck	PROPN	NE	Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+8	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = drittes-reich-vorwort
+# par = 14
+# sent_id = drittes-reich-vorwort-p14-s2
+# text = Berlin, im Dezember 1922.
+1	Berlin	Berlin	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	$,	_	_	_	_	_
+3-4	im	_	_	_	_	_	_	_	_
+3	in	in	ADP	APPR	_	_	_	_	_
+4	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	Dezember	Dezember	PROPN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+6	1922	1922	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+7	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No

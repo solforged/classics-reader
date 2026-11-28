@@ -1,0 +1,90 @@
+---
+// Sources and licences of the Conservative Revolution Reader (src/pages/sources.astro).
+import { CONLLU_SHA, SOURCE_SHA, UDPIPE_MODEL, WIKTIONARY_SHA, WORK_SLUGS } from "./sources";
+
+const works = WORK_SLUGS.map((slug) => ({
+  slug,
+  deSha: SOURCE_SHA[slug],
+  conlluSha: CONLLU_SHA[slug],
+}));
+---
+<h2>German texts</h2>
+<dl>
+  <dt>Arthur Moeller van den Bruck, <i>Der preußische Stil</i> (1922) &amp; <i>Das dritte Reich</i> (1931)</dt>
+  <dd>
+    Chapter I (<i>Genesis</i>, pp. 9–17) from the 2nd edition of <i>Der preußische Stil</i> (Munich: R. Piper, 1922) and
+    the author’s preface (<i>Vorwort: Lieber Gleichen</i>, Berlin, December 1922, pp. VII–XI) from the 3rd edition of
+    <i>Das dritte Reich</i> (Hamburg: Hanseatische Verlagsanstalt, 1931). Transcribed from Fraktur scans and checked
+    against the original page images, preserving 1922/1931 German orthography (<i>daß</i>, <i>muß</i>, <i>Bewußtsein</i>).
+  </dd>
+  <dt>Ernst Jünger, <i>Sizilischer Brief an den Mann im Mond</i> (1930)</dt>
+  <dd>
+    Complete eight-section essay (pp. 9–23) from Ernst Jünger, <i>Werke</i>, Bd. 7: <i>Essays III — Das abenteuerliche
+    Herz</i> (Stuttgart: Ernst Klett, 1961; first published 1930 in <i>Mondstein. Magische Geschichten</i>), transcribed
+    from the print scan and verified against the page images, including Jünger’s Heraclitus footnote in § 4.
+  </dd>
+  <dt>Hans Freyer, <i>Soziologie als Wirklichkeitswissenschaft</i> (1930)</dt>
+  <dd>
+    Complete Introduction (<i>Einleitung</i>, pp. 1–12) from <i>Soziologie als Wirklichkeitswissenschaft. Logische
+    Grundlegung des Systems der Soziologie</i> (Leipzig/Berlin: B. G. Teubner, 1930), transcribed from the print scan
+    and verified against the page images.
+  </dd>
+  <dt>Oswald Spengler, <i>Urfragen</i> (1965)</dt>
+  <dd>
+    Chapter I (<i>Flamme</i>), Fragments 1–28 (<i>Leben und Kosmos</i>, <i>Feuer und Eis</i>, <i>Flamme und Leben</i>,
+    pp. 1–11) from <i>Urfragen. Fragmente aus dem Nachlaß</i>, ed. Anton Mirko Koktanek with Manfred Schröter (Munich:
+    C. H. Beck, 1965). Square brackets <code>[…]</code> reproduce Koktanek’s editorial completions of Spengler’s
+    telegraphic manuscript notes.
+  </dd>
+  <dt>Lemmas and grammar</dt>
+  <dd>
+    Lemmas, parts of speech, preposition-article contractions (<i>im</i>, <i>zum</i>, <i>am</i>, etc.), and Universal
+    Dependencies morphological features are machine-tagged with
+    <a href="https://lindat.mff.cuni.cz/services/udpipe/">UDPipe 2</a> using the
+    <code>{UDPIPE_MODEL}</code> model (trained on UD_German-GSD; service output licensed
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>), enriched with STTS XPOS cues for
+    separable verb particles, infinitive <i>zu</i>, and modal verbs. CoNLL-U files are vendored under
+    <code>corpora/gcr/data/conllu/</code>, verified character for character against the German TSVs, and pinned by SHA-256.
+  </dd>
+</dl>
+
+<h2>English</h2>
+<dl>
+  <dt>New parallel translations (for this reader)</dt>
+  <dd>
+    Paragraph-aligned English translations drafted directly from the German texts for this reader, together with an
+    English rendering of Jünger’s Heraclitus footnote. They are not published translations. The TSV files are kept under
+    <code>corpora/gcr/data/en/</code> and <code>corpora/gcr/data/notes.tsv</code>.
+  </dd>
+</dl>
+
+<h2>Dictionaries</h2>
+<dl>
+  <dt>Wiktionary (German entries via kaikki.org)</dt>
+  <dd>
+    German definitions from English Wiktionary, as extracted by
+    <a href="https://kaikki.org/">kaikki.org</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+    and GFDL). Lookup folds <i>ß</i> to <i>ss</i> so pre-1996 spellings (<i>daß</i>, <i>muß</i>, <i>Schloß</i>) match
+    modern headwords without changing the printed text. The build reads a filtered extract kept in
+    <code>corpora/gcr/data/wiktionary.jsonl</code> (SHA-256 <code>{WIKTIONARY_SHA.slice(0, 12)}…</code>);
+    <code>bun corpora/gcr/fetch.ts --kaikki</code> rebuilds it from the current dump.
+  </dd>
+  <dt>Corpus glossary</dt>
+  <dd>
+    A glossary (<code>corpora/gcr/lib/glossary.ts</code>) covering Conservative Revolution conceptual vocabulary,
+    philosophical compounds, and historical references (such as <i>Preußentum</i>, <i>Wirklichkeitswissenschaft</i>,
+    <i>Erfüllungspolitik</i>, <i>Krümpersystem</i>, <i>Urphänomen</i>, and <i>Weltweben</i>).
+  </dd>
+</dl>
+
+<h2>Pinned inputs</h2>
+<dl>
+  {works.map(({ slug, deSha, conlluSha }) => (
+    <>
+      <dt><code>data/de/{slug}.tsv</code></dt>
+      <dd>SHA-256 <code>{deSha}</code></dd>
+      <dt><code>data/conllu/{slug}.conllu</code></dt>
+      <dd>SHA-256 <code>{conlluSha}</code></dd>
+    </>
+  ))}
+</dl>

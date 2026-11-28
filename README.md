@@ -34,6 +34,7 @@ section, so neither the Greek New Testament nor the Septuagint is a collection o
 - **The Nibelungenlied Reader**: the Nibelungenlied, all 39 adventures, in Middle High German.
 - **The Shahnameh Reader**: the story of Rostam and Sohrab from Ferdowsi's *Shahnameh*, in Persian.
 - **The Bogdanov Reader**: Alexander Bogdanov’s *Empiriomonism* (Book I, Essay 1: *The Ideal of Cognition*, Introduction and Section I), in Russian.
+- **The Conservative Revolution Reader**: opening chapters and essays from Arthur Moeller van den Bruck (*Der preußische Stil* I; *Das dritte Reich* Preface), Ernst Jünger (*Sizilischer Brief an den Mann im Mond*), Hans Freyer (*Soziologie als Wirklichkeitswissenschaft* Introduction), and Oswald Spengler (*Urfragen* I. *Flamme*, Fragments 1–28), in German.
 
 The library groups readers into thematic sections (`SECTIONS` in `src/sites/registry.ts`): **Classics** (the ancient,
 medieval and early modern readers), **The Bible** (the Hebrew Bible and the Greek New Testament in their own
@@ -792,6 +793,28 @@ and a short philosophical glossary (`corpora/bogdanov/lib/glossary.ts`) cover 99
 stress marks, case, and `ё`/`е` differences, and accepts Latin transliteration (`poznanie` finds *познание*, `zhizn`
 finds *жизнь*). Credits are in `corpora/bogdanov/Sources.astro`.
 
+## The Conservative Revolution Reader
+
+Opening texts from four figures of the German Conservative Revolution under one reader (`/gcr/`), with one collection
+per author (`/gcr/moeller/`, `/gcr/juenger/`, `/gcr/freyer/`, `/gcr/spengler/`), beside new paragraph-aligned English
+translations drafted for this reader.
+
+The five opening works are Moeller van den Bruck’s *Der preußische Stil* (1922, Ch. I *Genesis*, `PrSt 1`) and
+*Das dritte Reich* (1931, 1922 Preface, `DR Vorw.`), Ernst Jünger’s *Sizilischer Brief an den Mann im Mond* (1930,
+§§ 1–8 with his Heraclitus footnote, `SizBr`), Hans Freyer’s *Soziologie als Wirklichkeitswissenschaft* (1930,
+*Einleitung*, `SaW Einl.`), and Oswald Spengler’s *Urfragen* (1965, Ch. I *Flamme*, Fragments 1–28, `Urf. 1`).
+
+The German texts come from verified OCR transcriptions preserving 1922–1965 orthography (`daß`, `muß`, `Bewußtsein`)
+and Koktanek’s editorial `[…]` brackets in *Urfragen*, vendored as pinned TSVs under `corpora/gcr/data/de/`.
+
+Lemmas and morphology come from UDPipe 2 (`german-gsd-ud-2.17-251125`, **CC BY-NC-SA 4.0**), enriched with STTS XPOS
+cues for separable verb particles, infinitive *zu*, and modal verbs, and verified character for character against the
+TSVs. Preposition-article contractions (*im* = *in* + *dem*) open one card per word.
+
+Wiktionary’s German entries (`corpora/gcr/data/wiktionary.jsonl`, folding `ß` to `ss` for lookup) and a corpus glossary
+(`corpora/gcr/lib/glossary.ts`) cover 97.9% of common words. Search ignores umlauts, case, and `ß`/`ss` (`preussisch`
+finds *preußisch*, `uber` finds *über*). Credits are in `corpora/gcr/Sources.astro`.
+
 ## Building
 
 ```sh
@@ -824,6 +847,7 @@ READER=vulgate bun run fetch     # PROIEL's Vulgate and Greek New Testament, eBi
 READER=nibelungen bun run fetch  # MHDBDB's TEI and lexicon, Needler, Wright (about 50 MB); the tags and the Wiktionary extract are in the repo
 READER=shahnameh bun run fetch   # Ganjoor's JSON, Steingass in SQLite (about 26 MB); the CoNLL-U, Warner, the alignment and the Wiktionary extract are in the repo
 READER=bogdanov bun run fetch    # RoyalLib FB2 of Empiriomonism (456 KB); CoNLL-U, English TSVs and the Wiktionary extract are in the repo
+READER=gcr bun run fetch         # verifies vendored German TSVs, CoNLL-U and the Wiktionary extract in the repo
 # then READER=<id> bun run data and bun run build:<id> for each
 
 bun run build:site     # every reader's data and site, and the library → dist/site/
