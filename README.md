@@ -816,7 +816,7 @@ bun run pack latin greek         # pack specific readers (add --no-fts to omit F
 bun run app:dev        # offline-first web shell dev server (serves dist/packs/ at /packs/)
 bun run app:build      # build offline-first web shell → dist/app/
 bun run app:preview    # preview dist/app/ with dist/packs/
-bun run deploy:vercel  # pack built readers, build app, stage dist/vercel/, deploy to Vercel
+bun run deploy:vercel  # pack built readers, publish them to Pages, build app, deploy it to Vercel
 ```
 
 `READER` picks the reader for every step and defaults to `edda`; `bun run all` runs the steps for
@@ -842,9 +842,18 @@ Share → Add to Home Screen. To test installation locally, run `bun run app:bui
 (`corpus-<id>.db.zst`), shared per-language dictionary/paradigm packs (`lang-<pack>.db.zst`), and
 `catalog.json`. The PWA shell (`app/`) downloads packs on demand into browser OPFS via SQLite WASM
 (`@sqlite.org/sqlite-wasm` `opfs-sahpool`) alongside a local `user.db` for reading progress,
-bookmarks, vocabulary states, and spaced-repetition cards. `deploy:vercel` stages `dist/app/` and
-the `.db.zst` packs into `dist/vercel/` (accepting `--no-pack`, `--no-build`, `--preview`,
-`--stage-only`, or `VITE_PACKS_URL=https://...` to host packs externally).
+bookmarks, vocabulary states, and spaced-repetition cards.
+
+`deploy:vercel` publishes the `.db.zst` packs and `catalog.json` to
+<https://solforged.github.io/classics-reader-packs/>, then builds the shell to read them from there
+and deploys it alone to Vercel. Vercel's Hobby plan takes 100 MB of static files per deployment,
+and the packs are more.
+
+Like `deploy:pages`, it uploads the packs as `packs.tar` to the `packs` release of
+`solforged/classics-reader-packs` and starts that repository's `pages.yml`, which deploys the
+archive unchanged. The app deploys only once Pages serves the new packs. It accepts `--no-pack`,
+`--no-build`, `--preview` (which leaves the live packs as they are) and `--stage-only`;
+`PACKS_REPO` and `PACKS_URL` move the packs elsewhere.
 
 ## Commit style
 
@@ -916,8 +925,8 @@ scripts/core/        what every build shares: outputs, data types, analysis tabl
   `app/src/packs.ts` lazy-loads language packs.
 - `scripts/core/outputs.ts`: what every reader's build writes under `generated/<reader>/`.
   `scripts/core/analyses.ts` deduplicates analyses and tags candidates. `scripts/core/pack.ts`
-  (`scripts/pack.ts`) builds `dist/packs/`, and `scripts/deploy-vercel.ts` deploys `dist/app/` and
-  `dist/packs/` to Vercel.
+  (`scripts/pack.ts`) builds `dist/packs/`, and `scripts/deploy-vercel.ts` publishes them to their
+  Pages site and deploys `dist/app/` to Vercel.
 - `scripts/core/proiel.ts` reads treebanks in PROIEL XML (ISWOC's Old English, PROIEL's Codex
   Marianus) and turns a run of tokens into a line of written words; `proiel-morph.ts` converts
   PROIEL tags to UD, with each language's auxiliaries, possessives and quantifiers.
