@@ -272,6 +272,92 @@ const ITEMS: readonly GlossaryItem[] = [
     pos: "noun",
     gloss: "obligation (obligatio): in Roman private law the general concept of a legal bond, of which sale and hire are kinds",
   },
+  {
+    head: "Oberbeamte",
+    pos: "noun",
+    gloss: "chief magistrate: a magistrate with imperium at the head of the state (king, consul, dictator, praetor); in the plebs its tribunes",
+  },
+  {
+    head: "Obermagistratur",
+    pos: "noun",
+    gloss: "chief magistracy: the highest office with imperium (kingship, consulship, dictatorship), as against the lower magistracies",
+  },
+  {
+    head: "Beamtengewalt",
+    pos: "noun",
+    gloss: "magisterial power: the power of an official as such; Mommsen’s synonym for Amtsgewalt",
+  },
+  {
+    head: "Specialcompetenz",
+    pos: "noun",
+    gloss: "special competence: a sphere of business assigned by law to a lower magistrate (aedile, quaestor), as against the general power of the chief magistrates",
+  },
+  {
+    head: "Coercition",
+    pos: "noun",
+    gloss: "coercitio: the magistrate’s power to compel obedience by arrest, fine, flogging or death, without a trial",
+  },
+  {
+    head: "Gemeinderath",
+    pos: "noun",
+    gloss: "council of the community: the senate considered as the council of the Roman community",
+  },
+  {
+    head: "Gemeindeversammlung",
+    pos: "noun",
+    gloss: "assembly of the community: the Roman people assembled in its comitia",
+  },
+  {
+    head: "Plebs",
+    pos: "noun",
+    gloss: "the plebs: the Roman citizens who were not patricians, organized under their own tribunes and aediles",
+  },
+  {
+    head: "Prätur",
+    pos: "noun",
+    gloss: "praetorship: the magistracy of the praetors, below the consulship and with lesser imperium",
+  },
+  {
+    head: "Königthum",
+    pos: "noun",
+    gloss: "kingship: the regal constitution of earliest Rome, for Mommsen the original form of the undivided magistracy",
+  },
+  {
+    head: "Priesterthum",
+    pos: "noun",
+    gloss: "priesthood: a Roman priestly office (pontifex, augur, flamen); in Mommsen’s scheme the counterpart of the magistracy in the sacral sphere",
+  },
+  // Latin as Mommsen writes it
+  {
+    head: "ius",
+    pos: "Latin noun",
+    gloss: "law, right: ius publicum ‘public law’, the law concerning (or issuing from) the community, as against ius privatum; ius agendi cum populo, the right to transact with the people",
+  },
+  {
+    head: "publicus",
+    pos: "Latin adjective",
+    gloss: "public, of the people (populus) as a state: ius publicum, res publica, lex publica",
+  },
+  {
+    head: "magistratus",
+    pos: "Latin noun",
+    gloss: "magistracy, office; the magistrate: the officer elected by the people, the abstract noun to magister, ‘the one who has become greater’",
+  },
+  {
+    head: "potestas",
+    pos: "Latin noun",
+    gloss: "power: in Mommsen the magisterial power of every magistrate as such, of which imperium is the higher form; par maiorve potestas, ‘equal or greater power’, which alone can block a magistrate",
+  },
+  {
+    head: "par",
+    pos: "Latin adjective",
+    gloss: "equal: par potestas, the equal power of colleagues",
+  },
+  {
+    head: "maior",
+    pos: "Latin adjective",
+    gloss: "greater: maior potestas, the greater power (of the consul over the praetor, say) that can forbid a lesser magistrate’s act",
+  },
   // Scholars and works named in the prefaces
   {
     head: "Becker",

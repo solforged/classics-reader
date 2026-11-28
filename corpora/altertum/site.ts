@@ -1,7 +1,7 @@
 // The Classical Scholarship Reader: the founding works of nineteenth-century classical scholarship in German beside new
 // English translations. Its first collection is Theodor Mommsen's Römisches Staatsrecht (3rd ed., 1887), from the
 // prefaces through the opening chapter on office and magisterial power.
-import type { ReaderSite } from "../../src/sites/types";
+import type { ReaderSite, WorkInfo } from "../../src/sites/types";
 
 const BY_SA = '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>';
 const BY_NC_SA = '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>';
@@ -11,6 +11,16 @@ const EDITION = "Theodor Mommsen, Römisches Staatsrecht, Bd. 1 (3rd ed., Leipzi
 const MORPH_NOTE = "Morphology: UDPipe 2 (german-gsd-ud-2.17-251125), machine-tagged.";
 const ENGLISH_EDITION = "A new English translation drafted for this reader directly from the German, with Mommsen’s " +
   "footnotes in German and English. It is not a published translation.";
+
+/** A section of the Staatsrecht: rows are cut at the 1887 page breaks and cited page.part (StR I³ 4.1). */
+const section = (work: Pick<WorkInfo, "slug" | "abbr" | "title" | "english" | "summary">, pages: string): WorkInfo => ({
+  ...work,
+  collection: "mommsen",
+  group: STAATSRECHT_GROUP,
+  levels: [{ name: "Page" }, { name: "Part" }],
+  paragraphMarks: true,
+  sources: { de: `${EDITION}, ${pages}. ${MORPH_NOTE}`, en: ENGLISH_EDITION },
+});
 
 export const site: ReaderSite = {
   id: "altertum",
@@ -51,7 +61,7 @@ export const site: ReaderSite = {
       intro: "Historian, jurist, and epigrapher, editor of the <i>Corpus Inscriptionum Latinarum</i> and Nobel laureate " +
         "for his <i>Römische Geschichte</i>. His <i>Römisches Staatsrecht</i> (1871–1888) treats the Roman state not as " +
         "a sequence of periods but as a legal system, deriving every office from the single concept of the magistracy. " +
-        "Included here are the prefaces to the three editions.",
+        "Included here are the prefaces to the three editions and the opening of Part One, <i>Die Magistratur</i>.",
     },
   ],
   groups: [STAATSRECHT_GROUP],
@@ -69,6 +79,15 @@ export const site: ReaderSite = {
       levels: [{ name: "Paragraph" }],
       sources: { de: `${EDITION}, pp. VII–XVI. ${MORPH_NOTE}`, en: ENGLISH_EDITION },
     },
+    section({
+      slug: "staatsrecht-amt",
+      abbr: "StR I³",
+      title: "Amt und Amtsgewalt",
+      english: "Office and Magisterial Power",
+      summary: "Why an account of Roman law must begin with the magistrates, how the Roman jurists treated public law " +
+        "office by office, and the plan of the general part: a single concept of imperium behind king, consul, " +
+        "dictator and praetor.",
+    }, "pp. 3–7"),
   ],
   sourceNotes: {},
   notes: {

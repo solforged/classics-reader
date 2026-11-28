@@ -14,6 +14,8 @@ export const LEMMA_ALIASES: Readonly<Record<string, string>> = {
   dasselb: "dasselbe",
   Grundgedanken: "Grundgedanke",
   indess: "indes",
+  maiorve: "maior",
+  publicum: "publicus",
   Rechtssystems: "Rechtssystem",
   Staatsalterthümern: "Staatsalterthümer",
   tribunicischen: "tribunicisch",
