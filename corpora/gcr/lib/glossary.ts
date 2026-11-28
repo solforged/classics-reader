@@ -5793,6 +5793,470 @@ const ITEMS: readonly GlossaryItem[] = [
     pos: "noun",
     gloss: "surrogate, artificial substitute",
   },
+  // Wave 9 — Moeller van den Bruck (Monumentalität, Berlin, Das dritte Reich VIII)
+  {
+    head: "Schinkel",
+    pos: "noun",
+    gloss: "Karl Friedrich Schinkel (1781–1841), chief Prussian neoclassical architect and painter whose Neue Wache, Schauspielhaus, and Altes Museum gave Berlin its classical face",
+  },
+  {
+    head: "Schadow",
+    pos: "noun",
+    gloss: "Johann Gottfried Schadow (1764–1850), Prussian neoclassical sculptor (Quadriga on the Brandenburg Gate, Princesses Luise and Friederike, busts of Kant and Gilly)",
+  },
+  {
+    head: "Kleist",
+    pos: "noun",
+    gloss: "Heinrich von Kleist (1777–1811), Prussian dramatist and novella writer (Penthesilea, Prinz Friedrich von Homburg, Michael Kohlhaas), Moeller’s supreme literary voice of Prussia",
+  },
+  {
+    head: "Klassizist",
+    pos: "noun",
+    gloss: "classicist, architect or artist working in the neoclassical idiom",
+  },
+  {
+    head: "Eklektiker",
+    pos: "noun",
+    gloss: "eclectic, artist or thinker borrowing surface motifs across historical styles without organic necessity",
+  },
+  {
+    head: "Gillystil",
+    pos: "noun",
+    gloss: "Gilly style, the austere early Berlin classicism inaugurated by Friedrich Gilly",
+  },
+  {
+    head: "Schauspielhaus",
+    pos: "noun",
+    gloss: "playhouse, specifically Schinkel’s neoclassical Royal Playhouse on Berlin’s Gendarmenmarkt (1818–1821)",
+  },
+  {
+    head: "Nutzbau",
+    pos: "noun",
+    gloss: "utilitarian building, functional civic or industrial architecture stripped of decorative pretext",
+  },
+  {
+    head: "Architekturstil",
+    pos: "noun",
+    gloss: "architectural style",
+  },
+  {
+    head: "Idealität",
+    pos: "noun",
+    gloss: "ideality, spiritual elevation toward timeless form",
+  },
+  {
+    head: "Stämmigkeit",
+    pos: "noun",
+    gloss: "sturdiness, stocky rooted strength",
+  },
+  {
+    head: "Schönheitssinn",
+    pos: "noun",
+    gloss: "sense of beauty, aesthetic discernment",
+  },
+  {
+    head: "pompejanisch",
+    pos: "adjective",
+    gloss: "Pompeian, pertaining to the ancient wall-painting and decorative styles uncovered at Pompeii",
+  },
+  {
+    head: "arkadisch",
+    pos: "adjective",
+    gloss: "Arcadian, evocatively pastoral or classical-idyllic",
+  },
+  {
+    head: "Urpoesie",
+    pos: "noun",
+    gloss: "primordial poetry, archaic mythic song arising before learned literary convention (Hamann, Herder, Kleist)",
+  },
+  {
+    head: "Wurzelung",
+    pos: "noun",
+    gloss: "rootedness, historical grounding in native soil and tradition",
+  },
+  {
+    head: "bismarcksch",
+    pos: "adjective",
+    gloss: "Bismarckian, pertaining to Otto von Bismarck’s Second Reich (1871–1918) and statecraft",
+  },
+  {
+    head: "Wertungsgemeinschaft",
+    pos: "noun",
+    gloss: "community of valuation: Moeller’s definition of a nation united by shared historical and spiritual values",
+  },
+  {
+    head: "Wertungsbewußtsein",
+    pos: "noun",
+    gloss: "consciousness of valuation, a people’s awareness of its distinctive spiritual values and historical rank",
+  },
+  {
+    head: "Selbstauffassung",
+    pos: "noun",
+    gloss: "self-conception, a nation’s or epoch’s understanding of its own essence",
+  },
+  {
+    head: "föderalistisch",
+    pos: "adjective",
+    gloss: "federalist, affirming regional and tribal autonomy within a wider Reich",
+  },
+  {
+    head: "Reichsrecht",
+    pos: "noun",
+    gloss: "imperial law, constitutional law of the Reich",
+  },
+  {
+    head: "Partikularismus",
+    pos: "noun",
+    gloss: "particularism, German regional and dynastic separatism resisting national unity",
+  },
+  {
+    head: "Nationwerdung",
+    pos: "noun",
+    gloss: "becoming a nation, the historical forging of a people into a self-conscious political nation",
+  },
+  {
+    head: "Friedensgedanke",
+    pos: "noun",
+    gloss: "idea of peace (in Moeller, contrasted between abstract pacifism and an order won through strength)",
+  },
+  {
+    head: "Lakaiengeist",
+    pos: "noun",
+    gloss: "lackey spirit, servile political obsequiousness",
+  },
+  {
+    head: "Großmachtstellung",
+    pos: "noun",
+    gloss: "great-power status, position as a sovereign European great power",
+  },
+  {
+    head: "erhaltenswert",
+    pos: "adjective",
+    gloss: "worth preserving (central to Moeller’s definition of conservatism as creating things worth preserving)",
+  },
+  {
+    head: "Welfe",
+    pos: "noun",
+    gloss: "Guelph (Welf), member of the medieval German anti-imperial party paired with the Hohenstaufen Ghibellines",
+  },
+  {
+    head: "Metope",
+    pos: "noun",
+    gloss: "metope, rectangular architectural panel between triglyphs in a Doric frieze",
+  },
+  {
+    head: "Oikos",
+    pos: "noun",
+    gloss: "oikos, ancient Greek household and self-contained family economy",
+  },
+  // Wave 9 — Ernst Jünger (Das abenteuerliche Herz, 1. Fassung, Part III)
+  {
+    head: "Stendhal",
+    pos: "noun",
+    gloss: "Stendhal (Marie-Henri Beyle, 1783–1842), French novelist of psychological lucidity and energy admired by Jünger (La Chartreuse de Parme)",
+  },
+  {
+    head: "Loligo",
+    pos: "noun",
+    gloss: "Loligo (specifically Loligo media), small Mediterranean squid studied by Jünger at the Naples Zoological Station for its shifting chromatophores",
+  },
+  {
+    head: "Zeitungsschreiber",
+    pos: "noun",
+    gloss: "newspaper scribbler, hack journalist",
+  },
+  {
+    head: "Lebensuhr",
+    pos: "noun",
+    gloss: "clock of life, organic measure of vital duration (echoing the deathwatch beetle’s ticking in dead wood)",
+  },
+  {
+    head: "Wachstumspunkt",
+    pos: "noun",
+    gloss: "point of growth, vital germinating center",
+  },
+  {
+    head: "Rangunterschied",
+    pos: "noun",
+    gloss: "difference of rank, qualitative hierarchy",
+  },
+  {
+    head: "Strandlinie",
+    pos: "noun",
+    gloss: "shoreline, tideline where sea life washes up",
+  },
+  {
+    head: "Schmerzlosigkeit",
+    pos: "noun",
+    gloss: "painlessness, insensibility to pain",
+  },
+  {
+    head: "Unbarmherzigkeit",
+    pos: "noun",
+    gloss: "mercilessness, pitiless severity",
+  },
+  {
+    head: "Schulterwehr",
+    pos: "noun",
+    gloss: "traverse / epaulement, protective earthen shoulder-wall shielding a trench against enfilading fire",
+  },
+  {
+    head: "Gefühlswert",
+    pos: "noun",
+    gloss: "emotional value, affective resonance of an experience",
+  },
+  {
+    head: "Fischzug",
+    pos: "noun",
+    gloss: "catch of fish, haul drawn from the depths (used figuratively for poetic or spiritual discovery)",
+  },
+  {
+    head: "Bildfläche",
+    pos: "noun",
+    gloss: "picture plane, field of vision, scene of appearance",
+  },
+  {
+    head: "Eihaut",
+    pos: "noun",
+    gloss: "egg membrane, thin enclosing skin stretched by an emerging life-form",
+  },
+  {
+    head: "Flutung",
+    pos: "noun",
+    gloss: "flooding, surging high tide of elemental vitality",
+  },
+  {
+    head: "Uradel",
+    pos: "noun",
+    gloss: "ancient nobility, immemorial aristocracy",
+  },
+  {
+    head: "Mazarin",
+    pos: "noun",
+    gloss: "Cardinal Jules Mazarin (1602–1661), French chief minister cited in Condé’s cold battlefield quip after Freiburg",
+  },
+  // Wave 9 — Hans Freyer (Soziologie als Wirklichkeitswissenschaft, Ch. III §§ 1–3)
+  {
+    head: "Strukturgehalt",
+    pos: "noun",
+    gloss: "structural content, underlying social structure abstracted from raw chronological events",
+  },
+  {
+    head: "Wortbedeutung",
+    pos: "noun",
+    gloss: "word meaning, pre-scientific semantic range of a term in natural language",
+  },
+  {
+    head: "Logismus",
+    pos: "noun",
+    gloss: "logism, over-logical systematization reducing real historical dialectic to pure conceptual logic (Freyer’s critique of Hegel)",
+  },
+  {
+    head: "Begriffsgefüge",
+    pos: "noun",
+    gloss: "conceptual structure, interlocking fabric of a discipline’s core concepts",
+  },
+  {
+    head: "Sozialmotiv",
+    pos: "noun",
+    gloss: "social motif, recurrent formative principle operating within social structures",
+  },
+  {
+    head: "Grundform",
+    pos: "noun",
+    gloss: "basic form, fundamental structural type of social life",
+  },
+  {
+    head: "Entwicklungsstufe",
+    pos: "noun",
+    gloss: "stage of development, successive historical epoch in a real-dialectical sequence",
+  },
+  {
+    head: "Gesellschaftszustand",
+    pos: "noun",
+    gloss: "state or condition of society, concrete historical configuration of a society",
+  },
+  {
+    head: "Verwirklichungsfall",
+    pos: "noun",
+    gloss: "case of realization, concrete historical instance embodying a structural type",
+  },
+  {
+    head: "vorlagern",
+    pos: "verb",
+    gloss: "to lie ahead of or precede temporally/structurally (e.g., Gemeinschaft preceding Gesellschaft)",
+  },
+  {
+    head: "Gesamtzustand",
+    pos: "noun",
+    gloss: "total condition, overall social state of an epoch",
+  },
+  {
+    head: "Stufenwert",
+    pos: "noun",
+    gloss: "stage-value: Freyer’s category for a social principle’s place as a successive historical epoch (paired with Schichtenwert)",
+  },
+  {
+    head: "Schichtenwert",
+    pos: "noun",
+    gloss: "layer-value: Freyer’s category for a social principle’s enduring presence as a structural stratum within every historical present (paired with Stufenwert)",
+  },
+  {
+    head: "Sozialkörper",
+    pos: "noun",
+    gloss: "social body, concrete collective social organism or historical society",
+  },
+  {
+    head: "Vergemeinschaftung",
+    pos: "noun",
+    gloss: "communalization, process of forming an organic community (Gemeinschaft)",
+  },
+  {
+    head: "Bildungsmotiv",
+    pos: "noun",
+    gloss: "formative motif, structural principle shaping a social body",
+  },
+  {
+    head: "Gesellschaftsgebilde",
+    pos: "noun",
+    gloss: "societal formation, concrete social structure",
+  },
+  {
+    head: "Strukturgerüst",
+    pos: "noun",
+    gloss: "structural framework, skeletal architecture of a social epoch or process",
+  },
+  {
+    head: "Hauptkategorie",
+    pos: "noun",
+    gloss: "principal category, main structural concept of the sociological system",
+  },
+  {
+    head: "Gesamtsituation",
+    pos: "noun",
+    gloss: "total situation, concrete overarching historical conjuncture",
+  },
+  {
+    head: "klassenmäßig",
+    pos: "adjective",
+    gloss: "class-based, structured along social class divisions",
+  },
+  {
+    head: "Gestaltungsmotiv",
+    pos: "noun",
+    gloss: "shaping motif, formative structural principle of social life",
+  },
+  {
+    head: "vorwissenschaftlich",
+    pos: "adjective",
+    gloss: "pre-scientific, belonging to everyday usage prior to systematic conceptualization",
+  },
+  {
+    head: "Herrschaftsspannung",
+    pos: "noun",
+    gloss: "tension of domination: Freyer’s defining essence of Gesellschaft as a dialectical unity held together by rule between heterogeneous subgroups",
+  },
+  {
+    head: "Herrschaftsbeziehung",
+    pos: "noun",
+    gloss: "relation of domination or rule binding unequal subgroups into a societal whole",
+  },
+  {
+    head: "Zweckverband",
+    pos: "noun",
+    gloss: "purposive association, functional body organized for a specific collective purpose",
+  },
+  {
+    head: "Auseinanderhervorgehen",
+    pos: "noun",
+    gloss: "emerging out of one another, dialectical generation of one historical stage from its predecessor",
+  },
+  {
+    head: "realiter",
+    pos: "adverb",
+    gloss: "in reality, actually and historically (Latin, contrasted with purely logical or conceptual sequence)",
+  },
+  // Wave 9 — Oswald Spengler (Urfragen VIII. Pflanze und Tier)
+  {
+    head: "Pflanzendecke",
+    pos: "noun",
+    gloss: "plant cover, the continuous vegetative mantle clothing the earth’s crust",
+  },
+  {
+    head: "Erbseele",
+    pos: "noun",
+    gloss: "hereditary soul, inborn soul-character transmitted across the stream of generations",
+  },
+  {
+    head: "Lebensgestaltung",
+    pos: "noun",
+    gloss: "shaping or formation of life, organic self-forming tendency across plant and animal realms",
+  },
+  {
+    head: "Erdperiode",
+    pos: "noun",
+    gloss: "geological period, epoch of earth history punctuated by planetary catastrophes",
+  },
+  {
+    head: "Landtier",
+    pos: "noun",
+    gloss: "land animal, terrestrial animal freed from aquatic immersion",
+  },
+  {
+    head: "erdgebunden",
+    pos: "adjective",
+    gloss: "earth-bound, rooted to the soil (Spengler’s defining trait of plant existence)",
+  },
+  {
+    head: "Tierleben",
+    pos: "noun",
+    gloss: "animal life, freely mobile microcosmic existence",
+  },
+  {
+    head: "Kreislauforgan",
+    pos: "noun",
+    gloss: "organ of circulation (nutrition, blood, reproduction), belonging to the vegetative core",
+  },
+  {
+    head: "Tierheer",
+    pos: "noun",
+    gloss: "animal host, teeming swarms of freely mobile life roaming above the plant mantle",
+  },
+  {
+    head: "unorganisch",
+    pos: "adjective",
+    gloss: "inorganic, non-living (older variant of anorganisch)",
+  },
+  {
+    head: "Bewegungsgliederung",
+    pos: "noun",
+    gloss: "articulation of movement, structural limb-organization enabling locomotion",
+  },
+  {
+    head: "Verstoßung",
+    pos: "noun",
+    gloss: "expulsion, banishment (Spengler’s image for the microcosm’s separation from cosmic unity in the All)",
+  },
+  {
+    head: "Gestaltungstrieb",
+    pos: "noun",
+    gloss: "formative drive, inner organic impulse generating living form and outward expression",
+  },
+  {
+    head: "Gegenwelt",
+    pos: "noun",
+    gloss: "counter-world, the outer macrocosm and landscape confronting the individual soul",
+  },
+  {
+    head: "Unform",
+    pos: "noun",
+    gloss: "formlessness, non-form (inorganic rock or unshaped mass contrasted with living Form)",
+  },
+  {
+    head: "Monere",
+    pos: "noun",
+    gloss: "moneran, primitive unicellular organism (Haeckel’s Monera, sitting on the borderline between plant and animal)",
+  },
 ];
 
 export function buildGlossary(fold: (s: string) => string): Map<string, { article: Article; gloss: string }> {

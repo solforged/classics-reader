@@ -53,10 +53,10 @@ export const site: ReaderSite = {
       title: "Moeller van den Bruck",
       subtitle: "Arthur Moeller van den Bruck (1876–1925)",
       intro: "Cultural historian and political essayist whose writings forged the vocabulary of the Weimar-era " +
-        "<i>Jungkonservative</i>. Included here are Chapters I–IX (<i>Genesis</i> through <i>Potsdam</i>, completing " +
-        "Part I, plus <i>Stil</i> and <i>Gilly</i> opening Part II) of <i>Der preußische Stil</i> (1922) alongside " +
-        "the 1922 preface (<i>Lieber Gleichen</i>) and Chapters I–VII (<i>Revolutionär</i> through <i>Konservativ</i>) " +
-        "of <i>Das dritte Reich</i> (3rd ed., 1931).",
+        "<i>Jungkonservative</i>. Included here are Chapters I–XI (<i>Genesis</i> through <i>Berlin</i>, completing " +
+        "Part I and advancing through Part II) of <i>Der preußische Stil</i> (1922) alongside the complete <i>Das " +
+        "dritte Reich</i> (3rd ed., 1931: the 1922 preface <i>Lieber Gleichen</i> and Chapters I–VIII, " +
+        "<i>Revolutionär</i> through <i>Das dritte Reich</i>).",
     },
     {
       id: "juenger",
@@ -65,7 +65,7 @@ export const site: ReaderSite = {
       intro: "Soldier, entomologist, and essayist of “magical realism” and technological modernity. Included here are " +
         "the complete 1930 manifesto-essay <i>Sizilischer Brief an den Mann im Mond</i>, the complete 1938 second " +
         "edition of <i>Das abenteuerliche Herz</i> (<i>Figuren und Capriccios</i>, Parts I–V, all sixty-three pieces), " +
-        "and Parts I–II (epigraph and Entries 1–16) of the darker 1929 first edition (<i>Aufzeichnungen bei Tag und " +
+        "and Parts I–III (epigraph and Entries 1–21) of the darker 1929 first edition (<i>Aufzeichnungen bei Tag und " +
         "Nacht</i>).",
     },
     {
@@ -75,8 +75,8 @@ export const site: ReaderSite = {
       intro: "Philosopher and sociologist of the Leipzig school who sought to reclaim sociology from formal abstraction " +
         "as a historically saturated “science of reality” (<i>Wirklichkeitswissenschaft</i>). Included here are the " +
         "Introduction (<i>Einleitung</i>), the complete Chapter I (§§ 1–9 and the <i>Anmerkung über das Problem der " +
-        "Ideologie</i>), and the complete Chapter II (§§ 1–9: philosophy of history, Oppenheimer, Alfred and Max Weber, " +
-        "Tönnies, Vierkandt, history, and value-freedom) of <i>Soziologie als Wirklichkeitswissenschaft</i> (1930).",
+        "Ideologie</i>), the complete Chapter II (§§ 1–9), and Chapter III (§§ 1–3: Hegel, structural schematism, and " +
+        "society) of <i>Soziologie als Wirklichkeitswissenschaft</i> (1930).",
     },
     {
       id: "spengler",
@@ -87,8 +87,9 @@ export const site: ReaderSite = {
         "Included here in full are Chapters I (<i>Flamme</i>, Fr. 1–111), II (<i>Erwachen — Wachsein / Ich und " +
         "Welt</i>, Fr. 1–68), III (<i>Wissen und Glauben / Sprechen und Denken</i>, Fr. 1–63), IV (<i>Bewegung und " +
         "Zeitgefühl / Zeitgefühl und Zeitbewußtsein</i>, Fr. 1–80), V (<i>Individuum und Generation</i>, Fr. 1–103), " +
-        "VI (<i>Seele und Leib</i>, Fr. 1–78), and VII (<i>Instinkt, Trieb, Wille</i>, Fr. 1–70). Square brackets " +
-        "<code>[…]</code> mark Koktanek’s editorial completions of Spengler’s telegraphic notes.",
+        "VI (<i>Seele und Leib</i>, Fr. 1–78), VII (<i>Instinkt, Trieb, Wille</i>, Fr. 1–70), and VIII (<i>Pflanze und " +
+        "Tier</i>, Fr. 1–67). Square brackets <code>[…]</code> mark Koktanek’s editorial completions of Spengler’s " +
+        "telegraphic notes.",
     },
   ],
   groups: [MOELLER_GROUP, JUENGER_GROUP, FREYER_GROUP, SPENGLER_GROUP],
@@ -236,6 +237,37 @@ export const site: ReaderSite = {
       },
     },
     {
+      slug: "preussischer-stil-10",
+      abbr: "PrSt 10",
+      title: "Der preußische Stil — X. Monumentalität",
+      english: "The Prussian Style — X. Monumentality",
+      summary: "Monumentality as masculine, hieratic, state-forming art versus Romantic looseness: how Prussia " +
+        "replaced mythic excess with the austere monumentality of the real.",
+      collection: "moeller",
+      group: MOELLER_GROUP,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: {
+        de: `Arthur Moeller van den Bruck, Der preußische Stil (2nd ed., Munich: R. Piper, 1922), pp. 165–167. ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
+      slug: "preussischer-stil-11",
+      abbr: "PrSt 11",
+      title: "Der preußische Stil — XI. Berlin",
+      english: "The Prussian Style — XI. Berlin",
+      summary: "Karl Friedrich Schinkel, Gottfried Schadow, Christian Rauch, and Heinrich von Kleist: how Berlin " +
+        "achieved Prussian classicism from Langhans’s Brandenburg Gate and Schinkel’s Neue Wache and Altes Museum " +
+        "to Kleist’s Penthesilea.",
+      collection: "moeller",
+      group: MOELLER_GROUP,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: {
+        de: `Arthur Moeller van den Bruck, Der preußische Stil (2nd ed., Munich: R. Piper, 1922), pp. 168–193. ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
       slug: "drittes-reich-vorwort",
       abbr: "DR Vorw.",
       title: "Das dritte Reich — Vorwort",
@@ -359,6 +391,22 @@ export const site: ReaderSite = {
       levels: [{ name: "Section", list: true }, { name: "Paragraph" }],
       sources: {
         de: `Arthur Moeller van den Bruck, Das dritte Reich (3rd ed., Hamburg: Hanseatische Verlagsanstalt, 1931), pp. 243–299. ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
+      slug: "drittes-reich-8",
+      abbr: "DR 8",
+      title: "Das dritte Reich — VIII. Das dritte Reich",
+      english: "The Third Reich — VIII. The Third Reich",
+      summary: "Concluding chapter: “We must have the strength to live in opposites.” Across six sections Moeller " +
+        "invokes the medieval Reich, critiques Bismarckian nationalism and Western civilization, and frames the " +
+        "final vision of a third Reich.",
+      collection: "moeller",
+      group: MOELLER_GROUP,
+      levels: [{ name: "Section", list: true }, { name: "Paragraph" }],
+      sources: {
+        de: `Arthur Moeller van den Bruck, Das dritte Reich (3rd ed., Hamburg: Hanseatische Verlagsanstalt, 1931), pp. 300–322. ${MORPH_NOTE}`,
         en: ENGLISH_EDITION,
       },
     },
@@ -491,6 +539,22 @@ export const site: ReaderSite = {
       },
     },
     {
+      slug: "abenteuerliches-herz-1f-3",
+      abbr: "AbH1f 3",
+      title: "Das abenteuerliche Herz (1. Fassung) — Aufzeichnungen bei Tag und Nacht (III)",
+      english: "The Adventurous Heart (1st ed.) — Notes by Day and Night (III)",
+      summary: "Entries 17–21 (1929, Naples, Zinnowitz, Paris, and Berlin): Loligo media at the Naples Aquarium, " +
+        "stereoscopic Darwinism, butterflies and cruelty on the Baltic dunes, wartime France and the abyss of " +
+        "dreams, the Cucujus beetle, and Germany’s reckoning with Europe.",
+      collection: "juenger",
+      group: JUENGER_GROUP,
+      levels: [{ name: "Entry", list: true }, { name: "Paragraph" }],
+      sources: {
+        de: `Ernst Jünger, Werke, Bd. 7: Essays III — Das abenteuerliche Herz, Erste Fassung (Stuttgart: Ernst Klett, 1961), pp. 93–133 (first published 1929). ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
       slug: "wirklichkeitswissenschaft-einl",
       abbr: "SaW Einl.",
       title: "Soziologie als Wirklichkeitswissenschaft — Einleitung",
@@ -619,6 +683,22 @@ export const site: ReaderSite = {
       },
     },
     {
+      slug: "wirklichkeitswissenschaft-3a",
+      abbr: "SaW 3a",
+      title: "Soziologie als Wirklichkeitswissenschaft — III. Kapitel (§§ 1–3)",
+      english: "Sociology as a Science of Reality — Chapter III (§§ 1–3)",
+      summary: "Opening Chapter III (Foundations of the System): Hegel’s Philosophy of Right and the dual " +
+        "stage-value and layer-value of social forms (§ 1), the schematism of sociological structural concepts " +
+        "(§ 2), and society as a dialectical formation grounded in domination (§ 3).",
+      collection: "freyer",
+      group: FREYER_GROUP,
+      levels: [{ name: "Section", list: true }, { name: "Paragraph" }],
+      sources: {
+        de: `Hans Freyer, Soziologie als Wirklichkeitswissenschaft. Logische Grundlegung des Systems der Soziologie (Leipzig/Berlin: B. G. Teubner, 1930), pp. 213–240. ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
       slug: "urfragen-flamme",
       abbr: "Urf. 1",
       title: "Urfragen — I. Flamme",
@@ -727,6 +807,22 @@ export const site: ReaderSite = {
       levels: [{ name: "Fragment", list: true, opening: true }],
       sources: {
         de: `Oswald Spengler, Urfragen. Fragmente aus dem Nachlaß, ed. Anton Mirko Koktanek (Munich: C. H. Beck, 1965), pp. 184–214 (Fragments 1–70; brackets […] denote editorial completions). ${MORPH_NOTE}`,
+        en: ENGLISH_EDITION,
+      },
+    },
+    {
+      slug: "urfragen-pflanze",
+      abbr: "Urf. 8",
+      title: "Urfragen — VIII. Pflanze und Tier",
+      english: "Primordial Questions — VIII. Plant and Animal",
+      summary: "Complete Chapter VIII (Fragments 1–67): plant earth-boundedness versus animal freedom in space, " +
+        "paleontological leaps, vertical sap versus circulating blood, predators and herd life, landscape and race, " +
+        "and form as boundary (with four footnotes).",
+      collection: "spengler",
+      group: SPENGLER_GROUP,
+      levels: [{ name: "Fragment", list: true, opening: true }],
+      sources: {
+        de: `Oswald Spengler, Urfragen. Fragmente aus dem Nachlaß, ed. Anton Mirko Koktanek (Munich: C. H. Beck, 1965), pp. 215–239 (Fragments 1–67; brackets […] denote editorial completions). ${MORPH_NOTE}`,
         en: ENGLISH_EDITION,
       },
     },
