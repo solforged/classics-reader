@@ -1,0 +1,12 @@
+---
+import Library from "../../layouts/Library.astro";
+import TermsContent from "../../../src/components/TermsContent.astro";
+import { LIBRARY_NAME } from "../../../src/lib/library";
+---
+
+<Library
+  title={`Grammar terms · ${LIBRARY_NAME}`}
+  description="Short definitions of the grammatical labels used in word panels and lexicon pages across Classics Reader."
+>
+  <TermsContent />
+</Library>

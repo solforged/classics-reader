@@ -1,0 +1,144 @@
+---
+import { GRAMMAR_TERMS, TERM_CATEGORIES } from "../lib/terms";
+
+const grouped = TERM_CATEGORIES.map((category) => ({
+  category,
+  id: `cat-${category.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`,
+  terms: GRAMMAR_TERMS.filter((t) => t.category === category),
+})).filter((g) => g.terms.length > 0);
+---
+
+<main class="page terms-page">
+  <p class="eyebrow">Glossary</p>
+  <h1>Grammar terms</h1>
+  <p class="prose-note">
+    Short definitions of the grammatical labels used in word panels and lexicon pages across the readers.
+  </p>
+
+  <input type="search" id="terms-filter" placeholder="Filter terms or definitions…" autocomplete="off" spellcheck="false" />
+
+  <nav class="terms-nav" aria-label="Categories">
+    {grouped.map((g) => <a href={`#${g.id}`}>{g.category}</a>)}
+  </nav>
+
+  <p id="terms-status" class="prose-note" hidden></p>
+
+  {
+    grouped.map((g) => (
+      <section class="term-group" id={g.id}>
+        <h2>{g.category}</h2>
+        <dl class="term-list">
+          {g.terms.map((t) => (
+            <div class="term-entry" id={t.id} data-search={`${t.term} ${(t.aliases ?? []).join(" ")} ${t.definition}`.toLowerCase()}>
+              <dt>
+                <a class="term-anchor" href={`#${t.id}`}>{t.term}</a>
+                {t.aliases && t.aliases.length > 0 && (
+                  <span class="term-aliases"> ({t.aliases.slice(0, 6).join(", ")}{t.aliases.length > 6 ? ", …" : ""})</span>
+                )}
+              </dt>
+              <dd>{t.definition}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))
+  }
+</main>
+
+<script>
+  const input = document.getElementById("terms-filter") as HTMLInputElement | null;
+  const status = document.getElementById("terms-status");
+  const groups = [...document.querySelectorAll<HTMLElement>(".term-group")];
+  const entries = [...document.querySelectorAll<HTMLElement>(".term-entry")];
+
+  if (input && status) {
+    input.addEventListener("input", () => {
+      const q = input.value.trim().toLowerCase();
+      let shown = 0;
+      for (const el of entries) {
+        const hit = !q || (el.dataset.search ?? "").includes(q);
+        el.hidden = !hit;
+        if (hit) shown++;
+      }
+      for (const g of groups) {
+        g.hidden = !g.querySelector(".term-entry:not([hidden])");
+      }
+      status.hidden = !q;
+      status.textContent = q ? `${shown} matching term${shown === 1 ? "" : "s"}.` : "";
+    });
+  }
+</script>
+
+<style is:global>
+  .terms-page h1 {
+    font-weight: 500;
+    margin: 0.3rem 0 0.4rem;
+  }
+  .terms-page #terms-filter {
+    margin: 0.9rem 0 0.7rem;
+  }
+  .terms-page .terms-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.9rem;
+    padding: 0.5rem 0;
+    margin: 0.4rem 0 1.4rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    font-family: var(--sans);
+    font-size: 0.8rem;
+  }
+  .terms-page .terms-nav a {
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .terms-page .term-group h2 {
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.25rem;
+    margin: 2rem 0 0.7rem;
+  }
+  .terms-page .term-list {
+    margin: 0;
+  }
+  .terms-page .term-entry {
+    padding: 0.55rem 0.65rem;
+    margin: 0 -0.65rem;
+    border-radius: 6px;
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+    scroll-margin-top: 4.5rem;
+  }
+  .terms-page .term-entry:target {
+    background: color-mix(in srgb, var(--hit) 50%, transparent);
+  }
+  .terms-page .term-entry[hidden],
+  .terms-page .term-group[hidden] {
+    display: none;
+  }
+  .terms-page dt {
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+  .terms-page .term-anchor {
+    color: var(--fg);
+    text-decoration: none;
+  }
+  .terms-page .term-anchor:hover {
+    color: var(--accent);
+  }
+  .terms-page .term-aliases {
+    font-weight: 400;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .terms-page dd {
+    margin: 0.18rem 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+</style>

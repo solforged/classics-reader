@@ -8,6 +8,7 @@ import type { LanguagePack } from "../src/lang/types";
 import { citeKey, type CitationIndex } from "../src/lib/cite";
 import { READERS, type ReaderId } from "../src/sites/registry";
 import type { ReaderSite } from "../src/sites/types";
+import { assertGrammarTermsCoverage } from "./check-terms";
 import { ROOT } from "./core/outputs";
 
 const index: CitationIndex = { readers: [], works: [] };
@@ -35,4 +36,8 @@ await rm(join(ROOT, "generated", "library"), { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 await cp(join(ROOT, "static"), out, { recursive: true });
 await Bun.write(join(out, "citations.json"), JSON.stringify(index));
-console.log(`citations.json: ${index.readers.length} readers, ${index.works.length} works`);
+const termsReport = await assertGrammarTermsCoverage();
+console.log(
+  `citations.json: ${index.readers.length} readers, ${index.works.length} works`
+  + ` · grammar terms: ${termsReport.morphsChecked.toLocaleString()} morphologies verified`,
+);
