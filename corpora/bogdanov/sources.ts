@@ -24,6 +24,16 @@ export const SOURCES: Readonly<Record<string, readonly [string, string]>> = {
   ],
 };
 
+/**
+ * Wayback Machine copies of the RoyalLib downloads, byte for byte the pinned files: RoyalLib answers scripted downloads
+ * with a browser check page once a client has made a few requests.
+ */
+export const MIRRORS: Readonly<Record<string, readonly string[]>> = {
+  "empiriomonizm.fb2.zip": [
+    "https://web.archive.org/web/20150604032608id_/http://royallib.com/get/fb2/bogdanov_aleksandr/empiriomonizm.zip",
+  ],
+};
+
 /** Vendored CoNLL-U section files → SHA-256. */
 export const CONLLU_SHA: Readonly<Record<string, string>> = {
   "1-1-intro": "50c237f956b54dbc35bfeca194d77e8b1a527bfcdc37a4beb23a7eea19a5d942",

@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { pack } from "../../packs/rus";
 import { cacheDir, fetchPinned, keepWiktionary } from "../../scripts/core/fetch";
 import { parseConlluUnit } from "./lib/conllu";
-import { CONLLU_SHA, KAIKKI_URL, SOURCES, WIKTIONARY_SHA } from "./sources";
+import { CONLLU_SHA, KAIKKI_URL, MIRRORS, SOURCES, WIKTIONARY_SHA } from "./sources";
 
 export const CACHE = cacheDir("bogdanov");
 export const DATA = join(import.meta.dir, "data");
@@ -15,7 +15,7 @@ const sha256 = (bytes: Uint8Array): string => new Bun.CryptoHasher("sha256").upd
 
 if (import.meta.main) {
   const force = process.argv.includes("--force");
-  await fetchPinned({ reader: "bogdanov", sources: SOURCES }, force);
+  await fetchPinned({ reader: "bogdanov", sources: SOURCES, mirrors: MIRRORS }, force);
   for (const [unit, expected] of Object.entries(CONLLU_SHA)) {
     const path = join(DATA, "conllu", `${unit}.conllu`);
     const actual = sha256(await Bun.file(path).bytes());
