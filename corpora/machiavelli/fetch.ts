@@ -9,12 +9,12 @@ import { join } from "node:path";
 import { looseKey } from "../../packs/ita/spelling";
 import { type RawEntry, redirects, reduceEntry, type WiktEntry } from "../../packs/ita/build/wiktionary";
 import { ROOT } from "../../scripts/core/outputs";
+import { zipMember } from "../../scripts/core/zip";
 import { DISCORSI_CACHE, DISCORSI_SOURCE, DISCORSI_UNITS } from "./discorsi-sources";
 import { ARTE_UNITS, DERIVED, GUTENBERG, KAIKKI, LIBERLIBER, PRINCE_UNITS } from "./sources";
 import { ARTE_DATA, DATA } from "./lib/align";
 import { checkDiscorsiData, DISCORSI_DATA } from "./lib/discorsi-text";
 import { sha256 } from "./lib/pins";
-import { zipMember } from "./lib/zip";
 
 export const CACHE = join(ROOT, ".cache", "sources", "machiavelli");
 
