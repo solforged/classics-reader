@@ -27,7 +27,7 @@ export const site: ReaderSite = {
   lede: "Greek poetry, history and biography with facing English: the first books of Homer’s Iliad and Odyssey, " +
     "Hesiod’s Works and Days and Theogony, Pindar’s victory odes, the whole of Herodotus’s Histories and Thucydides’ " +
     "Peloponnesian War, Xenophon’s Hellenica and Anabasis, all of Plutarch’s Parallel Lives, and the prologue and first " +
-    "eight books of Anna Komnene’s Alexiad. Click any Greek word for its lemma, grammar and dictionary entries: " +
+    "twelve books of Anna Komnene’s Alexiad. Click any Greek word for its lemma, grammar and dictionary entries: " +
     "Autenrieth’s Homeric Dictionary for Homer’s words, the Middle Liddell and the LSJ. Homer and Hesiod use " +
     "hand-annotated Perseus treebank data; the Alexiad’s annotation is a tagger’s, not checked word by word.",
   credits: `${COLLECTIONS.map((c) => c.credits).join(" ")} Perseus’s encodings are ${CC_BY_SA}. Dictionaries: ` +

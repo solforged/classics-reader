@@ -51,7 +51,7 @@ export const LSJ_PARTS = LSJ_FILES.length;
 // rewrites it for the lemmas of every collection.
 export const KAIKKI_URL = "https://kaikki.org/dictionary/Ancient%20Greek/kaikki.org-dictionary-AncientGreek.jsonl";
 /** SHA-256 of the text of data/wiktionary.jsonl.gz. */
-export const WIKTIONARY_SHA = "62ae4ad2c80fdda20d8de3854e8bfa3f03a76208ecb1d54ee207de0a516b9350";
+export const WIKTIONARY_SHA = "ae031676107747e9b87d11894e740656fe084ec9c7640fba954e66a7815bd240";
 
 /** Cache path → [URL, SHA-256]. */
 export const SOURCES: Readonly<Record<string, readonly [string, string]>> = {
