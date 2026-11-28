@@ -2,7 +2,8 @@
 
 `conllu/<section>.conllu` holds the lemma, word class and morphology of every word of a Ganjoor section, one sentence
 per couplet: Stanza's draft (`tools/tag.py`) corrected by these rules in two passes by a language model.
-`tools/check.ts [section…]` checks a file against the text and the rules. Classes and features: [FEATURES.md](FEATURES.md).
+`tools/check.ts [section…]` checks a file against the text, the rules and the metre. Classes and features:
+[FEATURES.md](FEATURES.md); vowels: [VOWELS.md](VOWELS.md).
 
 ## Layout
 
@@ -12,6 +13,7 @@ per couplet: Stanza's draft (`tools/tag.py`) corrected by these rules in two pas
 # sent_id = 112                     the couplet's number in the story
 # section = sh5.1                   Ganjoor's section and couplet
 # text = چو نه ماه بگذشت بر دخت شاه ... یکی پورش آمد چو تابنده ماه
+# vocalized = چو نُهْ ماه بِگذَشت بَر دُختِ شاه ... یِکی پورَش آمَد چو تابَندَه ماه
 1	چو	چون	SCONJ	_	_	_	_	_	_
 …
 8	...	...	PUNCT	_	_	_	_	_	_

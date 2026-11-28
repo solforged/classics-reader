@@ -744,6 +744,11 @@ panel says so. A written word that joins words (`بخاک` = `به` + `خاک`) 
 `tools/check.ts` checks the files against Ganjoor and the feature inventory, and `tools/pins.ts` pins
 them.
 
+The Persian shows its short vowels and ezafes, written in with Arabic vowel signs by a language model
+(`# vocalized` in `data/conllu/`, rules in `data/VOWELS.md`). The build reads each hemistich by those
+rules and stops unless it scans as *motaqāreb* (`lib/meter.ts`) and unless dropping the signs gives
+Ganjoor's text back. The metre checks syllable length, not vowel quality.
+
 The dictionaries are Steingass's *Comprehensive Persian-English Dictionary* (1892), scraped from the
 Digital Dictionaries of South Asia, and Wiktionary, from a vendored extract
 (`data/wiktionary.jsonl`). Where the scrape spells a headword otherwise, or gives a word only inside

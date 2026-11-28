@@ -9,10 +9,12 @@
 // work notes; his Argument and Note are the first work's introduction.
 //
 // The Persian is Ganjoor's text, pinned, and every couplet's CoNLL-U (data/conllu, pinned by CONLLU_SHA) must rebuild
-// it exactly. A written word that joins words (بخاک = ب + خاک) is one clickable piece with one analysis per word, each
-// with its own form. Every lemma is looked up in Steingass (by spelling, or by lib/aliases.ts where the scrape spells
-// the headword otherwise) and in Wiktionary (names only for names); a compound neither has is shown by its two parts,
-// when Steingass has both (پراندیشه = پر + اندیشه). The build fails if too few words that are not names have an entry.
+// it exactly. The reader shows each couplet's # vocalized, the text with its vowels written in, which must scan as the
+// poem's metre (lib/meter.ts). A written word that joins words (بخاک = ب + خاک) is one clickable piece with one
+// analysis per word, each with its own form. Every lemma is looked up in Steingass (by spelling, or by lib/aliases.ts
+// where the scrape spells the headword otherwise) and in Wiktionary (names only for names); a compound neither has is
+// shown by its two parts, when Steingass has both (پراندیشه = پر + اندیشه). The build fails if too few words that are
+// not names have an entry.
 import { join } from "node:path";
 import { pack } from "../../packs/fas";
 import { Steingass } from "../../packs/fas/build/steingass";
@@ -27,6 +29,7 @@ import { CACHE, DATA, WIKTIONARY } from "./fetch";
 import { STEINGASS_ALIASES } from "./lib/aliases";
 import { parseSection, type CoupletAnnotation } from "./lib/conllu";
 import { coupletText, readCouplets, readTitles } from "./lib/ganjoor";
+import { scanCouplet } from "./lib/meter";
 import { readPinned } from "./lib/pins";
 import { parseWarner, type WarnerParagraph } from "./lib/warner";
 import { site } from "./site";
@@ -61,6 +64,11 @@ for (const couplet of couplets) {
   if (annotation?.where !== `${couplet.section}.${couplet.k}` || annotation.text !== coupletText(couplet)) {
     throw new Error(`Couplet ${couplet.n} (${couplet.section}.${couplet.k}): the CoNLL-U has ${annotation?.where} ${JSON.stringify(annotation?.text)}`);
   }
+  if (annotation.vocalized === undefined) throw new Error(`Couplet ${couplet.n} (${annotation.where}) has no # vocalized`);
+  // # metre names a reading the rules of lib/meter.ts cannot scan, and goes once they can.
+  const unmetrical = scanCouplet(annotation.vocalized);
+  if (annotation.metre === undefined && unmetrical.length) throw new Error(`Couplet ${couplet.n} (${annotation.where}): ${unmetrical.join("; ")}`);
+  if (annotation.metre !== undefined && !unmetrical.length) throw new Error(`Couplet ${couplet.n} (${annotation.where}) scans: drop its # metre`);
 }
 
 // ---------------------------------------------------------------- the alignment
@@ -106,10 +114,10 @@ function pieces(annotation: CoupletAnnotation, table: AnalysisTable): Piece[] {
   };
   annotation.surfaces.forEach((surface, i) => {
     if (i && annotation.surfaces[i - 1]!.spaceAfter) text(" ");
-    if (!surface.words.length) return text(surface.form);
+    if (!surface.words.length) return text(surface.vocalized!);
     written++;
     if (surface.words.length > 1) multiword++;
-    out.push([surface.form, surface.words.map((word) => {
+    out.push([surface.vocalized!, surface.words.map((word) => {
       const morph = formatMorph(parseMorph(word.feats ? `${word.upos} ${word.feats}` : word.upos));
       if (!labelled.has(morph)) {
         pack.describeMorph(morph); // Throws on any word class, feature or value without an English label.
@@ -123,11 +131,11 @@ function pieces(annotation: CoupletAnnotation, table: AnalysisTable): Piece[] {
       const plain = word.lemma.replace(/\u200c/gu, "");
       if ((spellings.get(plain) ?? word.lemma) !== word.lemma) throw new Error(`Couplet ${annotation.n}: the lemma ${word.lemma} is spelt ${spellings.get(plain)} elsewhere`);
       spellings.set(plain, word.lemma);
-      return table.add(surface.words.length > 1 ? [word.lemma, morph, "e", word.form] : [word.lemma, morph, "e"]);
+      return table.add(surface.words.length > 1 ? [word.lemma, morph, "e", word.vocalized!] : [word.lemma, morph, "e"]);
     })]);
   });
-  const plain = out.map((piece) => (typeof piece === "string" ? piece : piece[0])).join("");
-  if (plain !== annotation.text) throw new Error(`Couplet ${annotation.n}: the pieces rebuild ${JSON.stringify(plain)}`);
+  const shown = out.map((piece) => (typeof piece === "string" ? piece : piece[0])).join("");
+  if (shown !== annotation.vocalized) throw new Error(`Couplet ${annotation.n}: the pieces rebuild ${JSON.stringify(shown)}`);
   return out;
 }
 

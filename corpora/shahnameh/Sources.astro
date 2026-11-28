@@ -13,11 +13,24 @@ import { GANJOOR, KAIKKI_URL, STEINGASS, WARNER, WIKTIONARY_SHA } from "./source
     every file pinned by SHA-256): 21 sections, 1,057 couplets. Ganjoor names a wiki transcription as its source and
     sets the Moscow edition (Bertels et al., 1960–71) beside it for comparison. It states no licence for its texts and
     says they are not necessarily free of copyright; the poem itself is a thousand years old.
-    The reader shows the text as Ganjoor prints it, its spellings and its few vowel marks included (<span lang="fa"
-    dir="rtl">افگند</span>, <span lang="fa" dir="rtl">براید</span> for <span lang="fa" dir="rtl">برآید</span>). A work
-    is one of Ganjoor’s sections, under Ganjoor’s title; the English titles and summaries are this reader’s.
-    A couplet is cited by its section and its place in it, as ganjoor.net numbers it: <i>Soh. 5.12</i> is the twelfth
-    couplet of section 5. Every fifth couplet shows its number, and the two hemistichs of a couplet stand apart.
+    The reader keeps Ganjoor’s letters, its spellings and its few vowel marks (<span lang="fa"
+    dir="rtl">افگند</span>, <span lang="fa" dir="rtl">براید</span> for <span lang="fa" dir="rtl">برآید</span>), and
+    writes in the vowels (below). A work is one of Ganjoor’s sections, under Ganjoor’s title; the English titles and
+    summaries are this reader’s. A couplet is cited by its section and its place in it, as ganjoor.net numbers
+    it: <i>Soh. 5.12</i> is the twelfth couplet of section 5. Every fifth couplet shows its number, and the two
+    hemistichs of a couplet stand apart.
+  </dd>
+  <dt>Vowels</dt>
+  <dd>
+    Ganjoor’s text, like most Persian, leaves the short vowels and the ezafe unwritten. A language model wrote them in,
+    with the signs of Arabic script (<span lang="fa" dir="rtl">چو نُهْ ماه بِگذَشت بَر دُختِ شاه</span>), reading
+    each couplet as the metre requires and as the critical editions vocalize the poem: the classical vowels, the
+    ezafe as a kasra (or a hamza on a silent <span lang="fa" dir="rtl">ه</span>), a sukun only where a letter would
+    otherwise be read as a vowel. The build reads every hemistich by those rules and stops unless it scans
+    as <i>motaqāreb</i> (u – – | u – – | u – – | u –), and unless taking the signs away gives Ganjoor’s text back.
+    The metre checks the length and number of the syllables, not the quality of their vowels, and no person has
+    checked them: expect some errors. Search ignores the signs. The scansion is in <code>lib/meter.ts</code>, the
+    rules in <code>data/VOWELS.md</code>, both under <code>corpora/shahnameh</code>.
   </dd>
   <dt>Lemmas and grammar</dt>
   <dd>

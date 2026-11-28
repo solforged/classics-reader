@@ -12,7 +12,7 @@ import type { ReaderSite, WorkInfo } from "../../src/sites/types";
 const GROUPS = ["Rostam in Samangan", "Sohrab’s March on Iran", "Father and Son"] as const;
 const LEVELS = [{ name: "Section" }, { name: "Couplet" }] as const;
 const SOURCES = {
-  fa: "Ganjoor’s text; lemmas and grammar drafted by Stanza and corrected by a language model",
+  fa: "Ganjoor’s text, vocalized; lemmas and grammar drafted by Stanza and corrected by a language model",
   en: "Arthur George and Edmond Warner (1906)",
 };
 
@@ -96,13 +96,15 @@ export const site: ReaderSite = {
     "and full-text search.",
   eyebrow: "Ferdowsi · Shāhnāma",
   lede: "The tragedy of Rostam and Sohrab from Ferdowsi’s <i>Shahnameh</i> (completed 1010): the champion of Iran " +
-    "fathers a son in Samangan, and meets him years later as an enemy in single combat. Ganjoor’s Persian stands " +
-    "beside Arthur George and Edmond Warner’s blank verse (1906), a run of couplets to each row. Click any Persian " +
-    "word for its lemma and grammar and the entries of Steingass’s dictionary and Wiktionary. The grammar was " +
-    "drafted by a tagger and corrected in two passes by a language model; it has not been checked by a person.",
+    "fathers a son in Samangan, and meets him years later as an enemy in single combat. Ganjoor’s Persian, with its " +
+    "short vowels and ezafes written in, stands beside Arthur George and Edmond Warner’s blank verse (1906), a run of " +
+    "couplets to each row. Click any Persian word for its lemma and grammar and the entries of Steingass’s dictionary " +
+    "and Wiktionary. The vowels and the grammar are a language model’s, checked by machine (the vowels against the " +
+    "metre) but not by a person.",
   credits: "Persian text: <a href=\"https://ganjoor.net/ferdousi/shahname/sohrab\">Ganjoor</a>, from its open data " +
     "(<a href=\"https://github.com/ganjoor/ganjoor-data\">ganjoor-data</a>), which states no licence for its texts. " +
-    "Lemmas and grammar: drafted by Stanza’s Persian model and corrected by a language model by written rules, two " +
+    "Vowel signs: added by a language model and scanned against the metre, not checked by a person. Lemmas and " +
+    "grammar: drafted by Stanza’s Persian model and corrected by a language model by written rules, two " +
     "passes, not checked by a person. English: Arthur George and Edmond Warner, <i>The Sháhnáma of Firdausí</i>, vol. II " +
     "(1906), public domain, transcribed for this reader from the Internet Archive’s scan. Dictionaries: Francis Joseph " +
     "Steingass, <i>A Comprehensive Persian-English Dictionary</i> (1892), public domain, as the Digital Dictionaries " +

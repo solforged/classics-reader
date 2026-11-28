@@ -1,11 +1,15 @@
 // Reads one Ganjoor section's CoNLL-U (data/conllu/<section>.conllu, layout in data/ANNOTATION.md): one sentence per
-// couplet, "# sent_id = <story number>", "# section = <section>.<couplet>", "# text = <hemistich> ... <hemistich>", then
-// its tokens. A written word is a surface: a plain token, or a multiword token's range line with its words, whose forms
-// joined are the written word. Punctuation, the hemistich break "..." included, is a token of its own. Strict: a line
-// the format does not explain throws, and each sentence's surfaces must rebuild its # text.
+// couplet, "# sent_id = <story number>", "# section = <section>.<couplet>", "# text = <hemistich> ... <hemistich>",
+// "# vocalized = <the text with its vowels>", then its tokens. A written word is a surface: a plain token, or a multiword
+// token's range line with its words, whose forms joined are the written word. Punctuation, the hemistich break "..."
+// included, is a token of its own. Strict: a line the format does not explain throws, each sentence's surfaces must
+// rebuild its # text, and its # vocalized must be that text with signs added (lib/vocalized.ts).
+import { clusters, cut, vocalizationError } from "./vocalized";
 
 export interface Token {
   form: string;
+  /** The form with its vowels, from # vocalized; undefined when the couplet has none yet. */
+  vocalized?: string;
   lemma: string;
   upos: string;
   /** UD features as given, "" for none. */
@@ -15,6 +19,8 @@ export interface Token {
 export interface Surface {
   /** The written word, or a punctuation mark. */
   form: string;
+  /** The written word with its vowels, as Token.vocalized. */
+  vocalized?: string;
   /** Words. Empty when the surface is punctuation. */
   words: Token[];
   /** False when the annotation marks SpaceAfter=No. */
@@ -27,6 +33,10 @@ export interface CoupletAnnotation {
   /** "<section>.<couplet>", Ganjoor's numbering. */
   where: string;
   text: string;
+  /** # vocalized, when the couplet has it. */
+  vocalized?: string;
+  /** # metre: why a vocalized couplet that does not scan by lib/meter.ts's rules is right, when it is. */
+  metre?: string;
   surfaces: Surface[];
 }
 
@@ -100,7 +110,7 @@ export function parseSection(source: string, section: string): CoupletAnnotation
     const rows: string[][] = [];
     for (const line of lines) {
       if (line.startsWith("#")) {
-        const found = /^# (sent_id|section|text) = (.+)$/u.exec(line);
+        const found = /^# (sent_id|section|text|vocalized|metre) = (.+)$/u.exec(line);
         if (!found || comments.has(found[1]!)) throw new Error(`${section}: unexpected comment ${line}`);
         comments.set(found[1]!, found[2]!);
         continue;
@@ -115,7 +125,29 @@ export function parseSection(source: string, section: string): CoupletAnnotation
     const surfaces = parseSurfaces(rows, `${section} ${id}`);
     const rebuilt = surfaceText(surfaces);
     if (rebuilt !== text) throw new Error(`${section} ${id}: tokens rebuild ${JSON.stringify(rebuilt)}, not ${JSON.stringify(text)}`);
-    couplets.push({ n: Number(id), where, text, surfaces });
+    const vocalized = comments.get("vocalized");
+    if (vocalized !== undefined) vocalize(surfaces, vocalized, text, `${section} ${id}`);
+    const metre = comments.get("metre");
+    if (metre !== undefined && vocalized === undefined) throw new Error(`${section} ${id}: # metre without # vocalized`);
+    couplets.push({ n: Number(id), where, text, ...(vocalized === undefined ? {} : { vocalized }), ...(metre === undefined ? {} : { metre }), surfaces });
   }
   return couplets;
+}
+
+/** Sets the vocalized form of every surface and word from the couplet's # vocalized. */
+function vocalize(surfaces: readonly Surface[], vocalized: string, text: string, where: string): void {
+  const error = vocalizationError(vocalized, text);
+  if (error) throw new Error(`${where}: # vocalized is not the text with signs added: ${error}`);
+  // The stretches of the text in order: a space between surfaces, a surface's words (or the surface, if it has one or none).
+  const stretches: { form: string; set: (vocalized: string) => void }[] = [];
+  surfaces.forEach((surface, i) => {
+    if (i && surfaces[i - 1]!.spaceAfter) stretches.push({ form: " ", set: () => {} });
+    if (surface.words.length > 1) {
+      for (const token of surface.words) stretches.push({ form: token.form, set: (v) => (token.vocalized = v) });
+      stretches.push({ form: "", set: () => (surface.vocalized = surface.words.map((token) => token.vocalized).join("")) });
+    } else {
+      stretches.push({ form: surface.form, set: (v) => (surface.vocalized = surface.words[0] ? (surface.words[0].vocalized = v) : v) });
+    }
+  });
+  cut(vocalized, stretches.map((stretch) => clusters(stretch.form).length)).forEach((part, i) => stretches[i]!.set(part));
 }

@@ -1,7 +1,7 @@
-// Persian spelling keys. The reader shows Ganjoor's text as it is: unvocalized but for a few marks, Persian ی and ک
-// (one Arabic ي), the zero-width non-joiner inside words (می‌رفت), and the old spellings of the poem's manuscripts
-// (افگند, براید for برآید). Nothing here rewrites displayed text: fold() keys lemmas and the dictionary shards, and
-// searchKey() lets a query typed with or without those marks find the text.
+// Persian spelling keys. The Shahnameh Reader shows Ganjoor's text with vowel signs added, Persian ی and ک (one Arabic
+// ي), the zero-width non-joiner inside words (می‌رفت), and the old spellings of the poem's manuscripts (افگند, براید for
+// برآید). Nothing here rewrites displayed text: fold() keys lemmas and the dictionary shards, and searchKey() lets a
+// query typed with or without those marks find the text.
 
 const MARKS = /[\u064B-\u065F\u0670]/gu;
 const TATWEEL = /\u0640/gu;
