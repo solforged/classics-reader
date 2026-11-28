@@ -24,18 +24,20 @@ const unxml = (text: string): string =>
 const loose = (word: string): string => word.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/ς/gu, "σ");
 
 /**
- * The short English gloss of each headword of Jeffrey Dodson's Greek lexicon of the New Testament (public domain; TEI
- * of the Biblical Humanities repository): by headword, and by the headword without accents for a lemma spelled
- * otherwise. A headword with two entries (two Strong's numbers) joins their glosses.
+ * Jeffrey Dodson's Greek lexicon of the New Testament (public domain; TEI of the Biblical Humanities repository). Its
+ * short English gloss of each headword: by headword, and by the headword without accents for a lemma spelled
+ * otherwise; a headword with two entries (two Strong's numbers) joins their glosses. And each entry by its Strong's
+ * number, for a text that numbers its words (the Greek New Testament Reader's).
  */
 export class DodsonLexicon {
   private readonly exact = new Map<string, string[]>();
   private readonly loose = new Map<string, string[]>();
+  private readonly numbered = new Map<number, { article: Article; gloss: string }[]>();
   readonly size: number;
 
   constructor(xml: string) {
     let size = 0;
-    for (const [, head, body] of xml.matchAll(/<entry n="([^"|]+?) \| \d+">([^]*?)<\/entry>/gu)) {
+    for (const [, head, number, body] of xml.matchAll(/<entry n="([^"|]+?) \| (\d+)">([^]*?)<\/entry>/gu)) {
       const brief = /<def role="brief">([^]*?)<\/def>/u.exec(body!)?.[1];
       if (!brief) throw new Error(`Dodson: ${head} has no brief gloss`);
       size++;
@@ -45,9 +47,18 @@ export class DodsonLexicon {
         if (!glosses.includes(unxml(brief))) glosses.push(unxml(brief));
         map.set(key, glosses);
       }
+      const orth = /<orth>([^]*?)<\/orth>/u.exec(body!)?.[1] ?? word;
+      const full = /<def role="full">([^]*?)<\/def>/u.exec(body!)?.[1] ?? brief;
+      const article: Article = { head: unxml(orth).normalize("NFC"), sections: [{ senses: [{ gloss: esc(unxml(full)) }] }] };
+      this.numbered.set(Number(number), [...this.numbered.get(Number(number)) ?? [], { article, gloss: unxml(brief) }]);
     }
     if (size !== 5410) throw new Error(`Dodson's lexicon has ${size} entries, expected 5,410`);
     this.size = size;
+  }
+
+  /** The entries numbered `strong` (Strong's number): the headword as printed with the full definition, and the gloss. */
+  entries(strong: number): readonly { article: Article; gloss: string }[] {
+    return this.numbered.get(strong) ?? [];
   }
 
   /** The gloss of a lemma, or undefined when no headword is spelled like it, with or without accents. */
