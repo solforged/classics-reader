@@ -23,14 +23,14 @@ export const site: ReaderSite = {
   shortName: "Vulgate Reader",
   homeTitle: "The Vulgate Reader: the Bible in Latin",
   description: "Read the Vulgate, the Latin Bible of the Western Church, beside the Douay-Rheims, with word-by-word " +
-    "grammar, the Greek each word of the New Testament translates, the Septuagint’s word beside each word of the Old, " +
-    "Wiktionary entries and full-text search.",
+    "grammar, the Greek each word of the New Testament translates, the Hebrew and the Septuagint beside each word of " +
+    "the Old, Wiktionary entries and full-text search.",
   eyebrow: "Biblia Sacra Vulgata",
   lede: "The Bible as the Latin West read it from the early Middle Ages: Jerome’s translation of the Hebrew Scriptures " +
     "and his revision of the Gospels, with the older Latin of the books he left as he found them, each verse beside " +
     "the Douay-Rheims, the English translation made from the Vulgate itself. Click any word for its lemma and grammar, " +
-    "its Wiktionary entry and the Greek: in the New Testament the word it translates, in the Old the Septuagint’s word " +
-    "in the same place.",
+    "its Wiktionary entry, and in the New Testament the Greek word it translates, in the Old the Hebrew word and the " +
+    "Septuagint’s in the same place.",
   credits: "Latin text and annotation of the New Testament: the PROIEL treebank’s Vulgate (Dag Haug and others), after " +
     "the electronic text of the Bible Foundation and On-Line Book Initiative as Perseus published it, " +
     `${CC_BY_NC_SA}. The Old Testament and the verses the treebank lacks: the Clementine Vulgate (public domain) via ` +
@@ -39,7 +39,9 @@ export const site: ReaderSite = {
     "alignment with its Greek New Testament (same licence), glossed from Jeffrey Dodson’s lexicon (public domain). The " +
     "Septuagint beside the Old Testament: Rahlfs’s text as lxx-morph (Seth Kushniryk, " +
     '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) analyses it, aligned automatically, glossed ' +
-    "from the Middle Liddell and the LSJ (Perseus, CC BY-SA 4.0). English: the Douay-Rheims, American edition of 1899 " +
+    "from the Middle Liddell and the LSJ (Perseus, CC BY-SA 4.0). The Hebrew: the Westminster Leningrad Codex (public " +
+    "domain) with the Open Scriptures Hebrew Bible’s lemmas (CC BY 4.0), aligned automatically, glossed from " +
+    "Brown–Driver–Briggs (public domain). English: the Douay-Rheims, American edition of 1899 " +
     "(public domain), via eBible.org. Dictionary: Wiktionary’s " +
     'Latin entries, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.',
   corpus: "the Vulgate",
@@ -49,7 +51,7 @@ export const site: ReaderSite = {
   countNote: "Counts use the PROIEL treebank’s lemmas, without its homograph numbers, and in the Old Testament and the " +
     "verses the treebank lacks UDPipe’s. A word with an enclitic (<i>dixitque</i>) counts once for each of its words. " +
     "Glosses come from Wiktionary (CC BY-SA 4.0) or, for words it lacks, the Greek word the lemma most often " +
-    "translates, glossed from Dodson’s lexicon, or else the Septuagint’s word it most often stands beside.",
+    "translates, glossed from Dodson’s lexicon, or else the Hebrew word, or the Septuagint’s, it most often stands beside.",
   sides: [{ id: "la", role: "source", label: "Latin" }, { id: "en", role: "translation", label: "English", lang: "en" }],
   collections: COLLECTIONS,
   groups: GROUPS,

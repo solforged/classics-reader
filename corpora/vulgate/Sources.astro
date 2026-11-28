@@ -1,7 +1,7 @@
 ---
 // Sources and licences of the Vulgate Reader (src/pages/sources.astro).
 import { CLEMENTINE_ROWS, JOINED, PARTIAL, RENUMBER } from "./alignment";
-import { CLEMENTINE_SHA, MODEL, PROIEL_COMMIT, SEPTUAGINT_SHA, SOURCES, WIKTIONARY_SHA } from "./sources";
+import { CLEMENTINE_SHA, HEBREW_SHA, MODEL, PROIEL_COMMIT, SEPTUAGINT_SHA, SOURCES, WIKTIONARY_SHA } from "./sources";
 
 const pins = Object.entries(SOURCES).map(([file, [url, sha, member]]) => ({ file, url, sha, member }));
 ---
@@ -83,6 +83,42 @@ const pins = Object.entries(SOURCES).map(([file, [url, sha, member]]) => ({ file
   </dd>
 </dl>
 
+<h2>The Hebrew</h2>
+<dl>
+  <dt>The Hebrew beside the Old Testament</dt>
+  <dd>
+    Jerome translated the books of the Hebrew Bible from the Hebrew, so for each lemma of those books the word panel
+    lists the Hebrew lemmas its words translate, counted and chosen as the Greek of the New Testament. The Psalms are
+    the exception: the Vulgate keeps the Gallican Psalter, his revision of the Old Latin against the Greek, so there
+    the Hebrew is the text the Greek translates. The Hebrew is the Westminster Leningrad Codex (public domain) with the
+    lemmas of the Open Scriptures Hebrew Bible
+    (<a href="https://github.com/openscriptures/morphhb">morphhb</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>),
+    as the Tanakh Reader reads them.
+  </dd>
+  <dd>
+    <code>tools/hebrew.ts</code> aligned them once, as <code>tools/septuagint.ts</code> aligned the Septuagint (below),
+    and no one has checked its links word by word. The Vulgate numbers the Psalms as the Greek does, from the 10th
+    mostly one behind the Hebrew, and divides a few chapters otherwise (3 Kings 4–5, Joel, Malachias); the passages
+    only the Greek has (Esther 10:4–16:24, Daniel 3:24–90 and 13–14) have no Hebrew. 23,017 of the other 23,198 verses
+    of these books have a Hebrew verse, 3,430 of them under another number. A Hebrew word takes part as its morphemes,
+    so that <i>et</i> can be linked with the prefix <span lang="hbo" dir="rtl">וְ</span> and <i>eius</i> with a suffix,
+    which is listed as its pronoun (<span lang="hbo" dir="rtl">הוּא</span>); the article and the object marker <span
+    lang="hbo" dir="rtl">אֵת</span>, which Latin lacks, take no part. 271,654 of the 414,658 Latin words, two in
+    three, have a Hebrew word, fewer in the Aramaic of Daniel and Ezra, whose words are rarer. A language model checked a
+    random sample of 1,000 links: 967 were right and 33 joined the Latin word to another word of the Hebrew verse, so
+    about one link in thirty may be wrong.
+    The links are kept in <code>corpora/vulgate/data/hebrew.json.gz</code> (SHA-256 <code>{HEBREW_SHA.slice(0, 12)}…</code>).
+  </dd>
+  <dt>Brown–Driver–Briggs</dt>
+  <dd>
+    The Hebrew lemmas are shown and glossed as the Tanakh Reader shows and glosses them: the headword of their entry in
+    the Open Scriptures lexicon, numbered where entries share it (<span lang="hbo" dir="rtl">מֶלֶךְ¹</span>), with the
+    first definition of its entry in Brown–Driver–Briggs (1906, public domain) or else the lexicon’s own gloss,
+    as the <a href="https://github.com/openscriptures/HebrewLexicon">Open Scriptures Hebrew Lexicon</a> encodes them
+    (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).
+  </dd>
+</dl>
+
 <h2>The Greek</h2>
 <dl>
   <dt>PROIEL’s alignment with the Greek New Testament</dt>
@@ -105,33 +141,32 @@ const pins = Object.entries(SOURCES).map(([file, [url, sha, member]]) => ({ file
     translate one text, but for the Psalms, which Jerome revised from the Greek, and the books the Vulgate keeps in the
     Old Latin, which was translated from the Greek. For each lemma of the Old Testament the word panel lists the
     Septuagint’s lemmas that stand in the same place, counted and chosen as in the New Testament. The Greek is Rahlfs’s
-    Septuagint (1935) as <a href="https://github.com/OpenScriptorium/lxx-morph">lxx-morph</a> (Seth Kushniryk,
-    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) analyses it, with the Septuagint Reader’s
-    corrections: Joshua and Judges in the text of Codex Vaticanus, Tobit in the longer text of Codex Sinaiticus,
-    Daniel, Susanna and Bel in Theodotion’s version, 2 Esdras for Esdras and Nehemias, and the Letter of Jeremiah for
-    Baruch 6.
+    Septuagint (1935) as <a href="https://github.com/OpenScriptorium/lxx-morph">lxx-morph</a> (Seth
+    Kushniryk, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) analyses it, with the Septuagint
+    Reader’s corrections: Joshua and Judges in the text of Codex Vaticanus, Tobit in the longer text of Codex
+    Sinaiticus, Daniel, Susanna and Bel in Theodotion’s version, 2 Esdras for Esdras and Nehemias, and the Letter of
+    Jeremiah for Baruch 6.
   </dd>
   <dd>
     <code>tools/septuagint.ts</code> aligned them once, and no one has checked its links word by word. The two number
     most verses alike, but the Greek orders, divides or numbers whole passages otherwise (Jeremiah, 3 Kingdoms, Sirach,
     the end of Exodus). So the verses of one number are paired first; then, from what those pairs show of which Latin
     lemmas go with which Greek ones, each Latin verse is paired with the Greek verse of its book that best shares its
-    words, the verse after the last one’s if it does about as well. 26,499 of the 27,853 verses have a Greek verse,
-    4,147 of them under another number; most of the rest are in Tobit, Judith, Esther and Job, whose Latin and Greek
-    tell the story otherwise. Then IBM Model 1, trained both ways on the pairs, links a Latin word to the Greek word it
+    words, the verse after the last one’s if it does about as well. 26,990 of the 27,853 verses have a Greek verse,
+    4,297 of them under another number; nearly half of the rest are in Job, Sirach, Tobit and Judith, whose Latin and
+    Greek differ most. Then IBM Model 1, trained both ways on the pairs, links a Latin word to the Greek word it
     makes likeliest, nearer the same place in the verse, when that Greek word’s likeliest Latin word is it in turn; the
-    Greek article takes no part. 296,092 of the 490,111 Latin words, three in five, have a Greek word. A language model
-    checked a random sample of 1,000 links: 961 were right, 38 joined the Latin word to another word of the Greek verse,
-    and one stood in a Greek verse that is not the Latin’s, so about one link in twenty-five may be wrong. The links are
-    kept in
-    <code>corpora/vulgate/data/septuagint.json.gz</code> (SHA-256 <code>{SEPTUAGINT_SHA.slice(0, 12)}…</code>).
+    Greek article takes no part. 298,800 of the 490,111 Latin words, three in five, have a Greek word. A language model
+    checked a random sample of 1,000 links: 967 were right, 29 joined the Latin word to another word of the Greek verse,
+    and four stood in a Greek verse that is not the Latin’s, so about one link in thirty may be wrong. The links are
+    kept in <code>corpora/vulgate/data/septuagint.json.gz</code> (SHA-256 <code>{SEPTUAGINT_SHA.slice(0, 12)}…</code>).
   </dd>
   <dt>The Middle Liddell and the LSJ</dt>
   <dd>
     The Septuagint’s lemmas are glossed as the Septuagint Reader glosses them, with the first translation in their
-    entry in the Middle Liddell or else the LSJ (Perseus Digital Library,
-    <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Names and the Hebrew words the
-    Septuagint transliterates have no gloss.
+    entry in the Middle Liddell or else the LSJ (Perseus Digital
+    Library, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Names and the Hebrew words
+    the Septuagint transliterates have no gloss.
   </dd>
 </dl>
 

@@ -1,7 +1,8 @@
 // Builds the Vulgate Reader into generated/vulgate/. Run `READER=vulgate bun run fetch` first.
 // The New Testament from the PROIEL treebank, a row per verse of the Douay-Rheims; the verses the treebank lacks, and
 // the whole Old Testament, are the Clementine's, as tools/tag.ts tagged them, and the Old Testament's words have the
-// Septuagint's words tools/septuagint.ts aligned with them (scripts/core/proiel-bible.ts).
+// Hebrew's and the Septuagint's words tools/hebrew.ts and tools/septuagint.ts aligned with them
+// (scripts/core/proiel-bible.ts).
 import { join } from "node:path";
 import { pack } from "../../packs/lat";
 import { fold } from "../../packs/lat/spelling";
@@ -9,11 +10,11 @@ import { buildBibleReader, type SupplementToken } from "../../scripts/core/proie
 import { Wiktionary } from "../../scripts/core/wiktionary";
 import { CLEMENTINE_ROWS, clementineRows, JOINED, PARTIAL, RENUMBER } from "./alignment";
 import { BOOKS, collectionOf, type NEW_TESTAMENT, type VulgateBook } from "./books";
-import { CACHE, clementineVerses, septuagintAlignment, WIKTIONARY } from "./fetch";
+import { CACHE, clementineVerses, HEBREW, parallelAlignment, SEPTUAGINT, WIKTIONARY } from "./fetch";
 import { lemmaOf, RULES } from "./latin";
 import { parseVpl } from "./lib/vpl";
 import { site } from "./site";
-import { CLEMENTINE, DOUAY } from "./sources";
+import { CLEMENTINE, DOUAY, HEBREW_SHA, SEPTUAGINT_SHA } from "./sources";
 
 const read = (rel: string) => Bun.file(join(CACHE, rel)).text();
 
@@ -38,7 +39,7 @@ const ENGLISH = "The English is the Douay-Rheims, the New Testament the English 
   "where it divides a verse otherwise than the treebank, two verses share a row.";
 
 /** Where the Latin of a book of the Old Testament comes from, by slug; the rest Jerome translated from the Hebrew. */
-const HEBREW = "Jerome translated this book from the Hebrew in Bethlehem, between about 390 and 405, and his translation " +
+const FROM_HEBREW = "Jerome translated this book from the Hebrew in Bethlehem, between about 390 and 405, and his translation " +
   "is the Vulgate’s.";
 const OLD_LATIN = "the Vulgate keeps the Old Latin, translated from the Greek before his time";
 const ORIGIN: Readonly<Record<string, string>> = {
@@ -55,7 +56,7 @@ const ORIGIN: Readonly<Record<string, string>> = {
   "wisdom": `Jerome did not translate Wisdom, which was written in Greek: ${OLD_LATIN}.`,
   "sirach": `Jerome did not translate Ecclesiasticus: ${OLD_LATIN}. Its first verse begins with the prologue of the ` +
     "Greek translator, the author’s grandson, which eBible’s Douay-Rheims leaves out.",
-  "lamentations": `${HEBREW} Its first verse begins with the sentence the Greek sets before the laments (Et factum ` +
+  "lamentations": `${FROM_HEBREW} Its first verse begins with the sentence the Greek sets before the laments (Et factum ` +
     "est, postquam in captivitatem redactus est Israel), which eBible’s Douay-Rheims leaves out; the Hebrew letters " +
     "that head the verses of the first four laments are the alphabet their verses follow.",
   "baruch": `Jerome did not translate Baruch, which the Hebrew Bible lacks: ${OLD_LATIN}, with the letter of ` +
@@ -77,7 +78,7 @@ const ENGLISH_OLD = "The English is the Douay-Rheims, the Old Testament the Engl
   "verses; where it and the Clementine divide a passage otherwise, two verses share a row.";
 
 const intro = (book: VulgateBook): string[] => {
-  if (collectionOf(book.group) === "old-testament") return [ORIGIN[book.slug] ?? HEBREW, CLEMENTINE_NOTE, ENGLISH_OLD];
+  if (collectionOf(book.group) === "old-testament") return [ORIGIN[book.slug] ?? FROM_HEBREW, CLEMENTINE_NOTE, ENGLISH_OLD];
   return [`${INTRO[book.group as keyof typeof INTRO]} ${TREEBANK}`, ENGLISH];
 };
 
@@ -91,31 +92,39 @@ const strays = Object.keys(CLEMENTINE_ROWS).filter((verse) => {
 if (strays.length) throw new Error(`CLEMENTINE_ROWS lists verses the Clementine lacks: ${strays.join(", ")}`);
 /** The tagged Clementine verses by book code and row, each checked against the Clementine's text. */
 const rowTexts = new Map(BOOKS.map((book) => [book.code, clementineRows(book.code, clementine.get(book.ebible) ?? [])]));
-const septuagint = await septuagintAlignment();
-const unpaired = new Set(Object.keys(septuagint.verses));
+/** The texts aligned with the Old Testament, by dictionary id, in the order their glosses stand in for a lemma's. */
+const parallels = [
+  { id: "hebrew", alignment: await parallelAlignment(HEBREW, HEBREW_SHA) },
+  { id: "lxx", alignment: await parallelAlignment(SEPTUAGINT, SEPTUAGINT_SHA) },
+];
+const unpaired = new Set(parallels.flatMap(({ id, alignment }) => Object.keys(alignment.verses).map((key) => `${id} ${key}`)));
 const supplement = new Map<string, Map<string, readonly SupplementToken[]>>();
 for (const verse of await clementineVerses()) {
   if (rowTexts.get(verse.book)?.get(verse.id) !== verse.text) throw new Error(`${verse.book} ${verse.id} is not the Clementine's verse`);
   const key = `${verse.book} ${verse.id}`;
-  const [, greek] = septuagint.verses[key] ?? [];
-  let tokens = verse.tokens;
-  if (greek) {
-    unpaired.delete(key);
-    let k = 0;
-    tokens = tokens.map((token) => ({
-      ...token,
-      words: token.words.map((word) => {
-        const lemma = greek[k++];
-        return lemma ? { ...word, parallel: lemma } : word;
-      }),
-    }));
-    if (k !== greek.length) throw new Error(`${key} has ${k} words, data/septuagint.json.gz ${greek.length}`);
+  const words = verse.tokens.flatMap((token) => token.words).map(() => ({} as Record<string, string>));
+  for (const { id, alignment } of parallels) {
+    const [, lemmas] = alignment.verses[key] ?? [];
+    if (!lemmas) continue;
+    unpaired.delete(`${id} ${key}`);
+    if (lemmas.length !== words.length) throw new Error(`${key} has ${words.length} words, the ${id} alignment ${lemmas.length}`);
+    lemmas.forEach((lemma, k) => {
+      if (lemma) words[k]![id] = lemma;
+    });
   }
+  let k = 0;
+  const tokens = verse.tokens.map((token) => ({
+    ...token,
+    words: token.words.map((word) => {
+      const aligned = words[k++]!;
+      return Object.keys(aligned).length ? { ...word, parallels: aligned } : word;
+    }),
+  }));
   const verses = supplement.get(verse.book) ?? new Map<string, readonly SupplementToken[]>();
   verses.set(verse.id, tokens);
   supplement.set(verse.book, verses);
 }
-if (unpaired.size) throw new Error(`data/septuagint.json.gz pairs verses the Clementine lacks: ${[...unpaired].join(", ")}`);
+if (unpaired.size) throw new Error(`Alignments pair verses the Clementine lacks: ${[...unpaired].join(", ")}`);
 
 const wiktionary = new Wiktionary(await Bun.file(WIKTIONARY).text(), { fold, lemmasOnly: true });
 
@@ -148,7 +157,7 @@ await buildBibleReader({
       "UDPipe’s, a tagger trained on PROIEL’s Latin, reviewed by a language model in every word the tagging flagged " +
       "and in a random sample of 1,000 of its words. 65 of the sample were wrong, most in a case or gender the sentence " +
       "settles; the review corrected what it found, and about one word in twenty of the rest may still be wrong.",
-    parallel: { id: "lxx", glosses: new Map(Object.entries(septuagint.glosses)) },
+    parallels: parallels.map(({ id, alignment }) => ({ id, glosses: new Map(Object.entries(alignment.glosses)) })),
   },
   minCoverage: 0.99,
 });
