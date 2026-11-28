@@ -701,7 +701,17 @@ about one in ten.
 Wiktionary covers the lemmas of 98 words in 100 that are not names, and in the New Testament the word
 panel adds the Greek each word translates (PROIEL aligns four words in five), as in the Old Church
 Slavonic Reader.
-Credits are in `corpora/vulgate/Sources.astro`.
+
+In the Old Testament the panel adds instead the Septuagint's word in the same place: Jerome translated
+most of it from the Hebrew, so the Greek is a parallel translation, not his source.
+
+`tools/septuagint.ts` aligned the Clementine once with Rahlfs's Septuagint as lxx-morph analyses it
+(CC BY 4.0, read from the Septuagint Reader's cache), into `data/septuagint.json.gz`. It pairs verses
+by their words where the Greek numbers or orders them otherwise, and links three Latin words in five
+with IBM Model 1 trained both ways. A language model found 961 of a random 1,000 links right.
+
+The Greek lemmas carry the Septuagint Reader's glosses (Middle Liddell, LSJ). Credits are in
+`corpora/vulgate/Sources.astro`.
 
 ## The Nibelungenlied Reader
 

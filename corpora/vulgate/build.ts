@@ -1,6 +1,7 @@
 // Builds the Vulgate Reader into generated/vulgate/. Run `READER=vulgate bun run fetch` first.
 // The New Testament from the PROIEL treebank, a row per verse of the Douay-Rheims; the verses the treebank lacks, and
-// the whole Old Testament, are the Clementine's, as tools/tag.ts tagged them (scripts/core/proiel-bible.ts).
+// the whole Old Testament, are the Clementine's, as tools/tag.ts tagged them, and the Old Testament's words have the
+// Septuagint's words tools/septuagint.ts aligned with them (scripts/core/proiel-bible.ts).
 import { join } from "node:path";
 import { pack } from "../../packs/lat";
 import { fold } from "../../packs/lat/spelling";
@@ -8,7 +9,7 @@ import { buildBibleReader, type SupplementToken } from "../../scripts/core/proie
 import { Wiktionary } from "../../scripts/core/wiktionary";
 import { CLEMENTINE_ROWS, clementineRows, JOINED, PARTIAL, RENUMBER } from "./alignment";
 import { BOOKS, collectionOf, type NEW_TESTAMENT, type VulgateBook } from "./books";
-import { CACHE, clementineVerses, WIKTIONARY } from "./fetch";
+import { CACHE, clementineVerses, septuagintAlignment, WIKTIONARY } from "./fetch";
 import { lemmaOf, RULES } from "./latin";
 import { parseVpl } from "./lib/vpl";
 import { site } from "./site";
@@ -90,13 +91,31 @@ const strays = Object.keys(CLEMENTINE_ROWS).filter((verse) => {
 if (strays.length) throw new Error(`CLEMENTINE_ROWS lists verses the Clementine lacks: ${strays.join(", ")}`);
 /** The tagged Clementine verses by book code and row, each checked against the Clementine's text. */
 const rowTexts = new Map(BOOKS.map((book) => [book.code, clementineRows(book.code, clementine.get(book.ebible) ?? [])]));
+const septuagint = await septuagintAlignment();
+const unpaired = new Set(Object.keys(septuagint.verses));
 const supplement = new Map<string, Map<string, readonly SupplementToken[]>>();
 for (const verse of await clementineVerses()) {
   if (rowTexts.get(verse.book)?.get(verse.id) !== verse.text) throw new Error(`${verse.book} ${verse.id} is not the Clementine's verse`);
+  const key = `${verse.book} ${verse.id}`;
+  const [, greek] = septuagint.verses[key] ?? [];
+  let tokens = verse.tokens;
+  if (greek) {
+    unpaired.delete(key);
+    let k = 0;
+    tokens = tokens.map((token) => ({
+      ...token,
+      words: token.words.map((word) => {
+        const lemma = greek[k++];
+        return lemma ? { ...word, parallel: lemma } : word;
+      }),
+    }));
+    if (k !== greek.length) throw new Error(`${key} has ${k} words, data/septuagint.json.gz ${greek.length}`);
+  }
   const verses = supplement.get(verse.book) ?? new Map<string, readonly SupplementToken[]>();
-  verses.set(verse.id, verse.tokens);
+  verses.set(verse.id, tokens);
   supplement.set(verse.book, verses);
 }
+if (unpaired.size) throw new Error(`data/septuagint.json.gz pairs verses the Clementine lacks: ${[...unpaired].join(", ")}`);
 
 const wiktionary = new Wiktionary(await Bun.file(WIKTIONARY).text(), { fold, lemmasOnly: true });
 
@@ -129,6 +148,7 @@ await buildBibleReader({
       "UDPipe’s, a tagger trained on PROIEL’s Latin, reviewed by a language model in every word the tagging flagged " +
       "and in a random sample of 1,000 of its words. 65 of the sample were wrong, most in a case or gender the sentence " +
       "settles; the review corrected what it found, and about one word in twenty of the rest may still be wrong.",
+    parallel: { id: "lxx", glosses: new Map(Object.entries(septuagint.glosses)) },
   },
   minCoverage: 0.99,
 });

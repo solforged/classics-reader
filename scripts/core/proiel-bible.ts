@@ -2,7 +2,8 @@
 // work per book and one row per verse of an English translation (the King James Version, the Douay-Rheims). Each
 // reader's build gives it its texts, its language's tag rules and lemmas, and the places where the treebank numbers its
 // verses otherwise than the English. Every word's dictionary record holds Wiktionary's entries and the Greek it
-// translates (packs/grc/build/equivalents.ts).
+// translates (packs/grc/build/equivalents.ts), and those of a supplement aligned with a Greek text the Greek its
+// words are aligned with (the Vulgate's Old Testament, the Septuagint).
 //
 // Rows: the English verses of each chapter the treebank has, from the first verse it has to the last. A verse the
 // treebank lacks takes the supplement's, when the reader has one (the Vulgate Reader's Clementine verses), and a book
@@ -39,11 +40,15 @@ export interface EnglishVerse {
   text: string;
 }
 
-/** A word of a supplement verse: its form within the written token, its lemma as the treebank writes it, its morphology. */
+/**
+ * A word of a supplement verse: its form within the written token, its lemma as the treebank writes it, its morphology,
+ * and the lemma of the word of the supplement's parallel Greek text aligned with it, if any.
+ */
 export interface SupplementWord {
   form: string;
   lemma: string;
   morph: string;
+  parallel?: string;
 }
 
 /** A written token of a supplement verse: its words, none for punctuation. */
@@ -83,6 +88,11 @@ export interface BibleReader {
     verses: (code: string) => ReadonlyMap<string, readonly SupplementToken[]>;
     /** A paragraph for the introduction of a book some of whose verses it supplies, given them as runs ("1.4–9"). */
     note: (verses: readonly string[]) => string;
+    /**
+     * The Greek text its words are aligned with (SupplementWord.parallel): the id of the dictionary that lists, for
+     * each lemma, the Greek lemmas its words are aligned with, and the gloss of each Greek lemma.
+     */
+    parallel?: { id: string; glosses: ReadonlyMap<string, string> };
   };
   /** Share of the tokens that are not names or foreign words whose lemma must have a Wiktionary entry or Greek. */
   minCoverage: number;
@@ -161,7 +171,10 @@ export async function buildBibleReader(config: BibleReader): Promise<void> {
   const { site, pack, side, rules } = config;
   const text = parseProiel(await config.read(config.files.treebank));
   if (text.repairs.length) throw new Error(`Tokens with a space in their form: ${text.repairs.join(", ")}`);
-  const greek = new GreekEquivalents(greekNtLemmas(await config.read(config.files.greek)));
+  const greekLemmas = greekNtLemmas(await config.read(config.files.greek));
+  const greek = new GreekEquivalents();
+  /** The Greek lemmas the supplement's words are aligned with. */
+  const parallel = new GreekEquivalents();
 
   const labelled = new Set<string>();
   const counts = { joined: 0, names: 0, foreign: 0 };
@@ -190,7 +203,7 @@ export async function buildBibleReader(config: BibleReader): Promise<void> {
     const morph = proielMorph(token, rules);
     label(morph);
     const lemma = config.lemma(token.lemma, parseMorph(morph).upos);
-    greek.add(pack.fold(lemma), token.alignment);
+    greek.add(pack.fold(lemma), token.alignment === undefined ? undefined : greekLemmas.get(token.alignment));
     return analysis(lemma, morph, segment);
   }
 
@@ -236,6 +249,7 @@ export async function buildBibleReader(config: BibleReader): Promise<void> {
           out.push([token.form, token.words.map((word) => {
             label(word.morph);
             const lemma = config.lemma(word.lemma, parseMorph(word.morph).upos);
+            if (config.supplement?.parallel) parallel.add(pack.fold(lemma), word.parallel);
             return analyses.add(analysis(lemma, word.morph, token.words.length > 1 ? word.form : undefined));
           })]);
         }
@@ -325,23 +339,28 @@ export async function buildBibleReader(config: BibleReader): Promise<void> {
   const unusedJoined = config.joined.filter((cite) => !usedJoined.has(cite));
   if (unusedJoined.length) throw new Error(`Joined verses that no verse used: ${unusedJoined.join(", ")}`);
 
-  // Dictionary records: Wiktionary's entries and the Greek each lemma translates.
-  const glosses = new DodsonLexicon(await config.read(config.files.dodson));
+  // Dictionary records: Wiktionary's entries, the Greek each lemma translates and the parallel Greek.
+  const dodson = new DodsonLexicon(await config.read(config.files.dodson));
+  const dodsonGloss = (lemma: string) => dodson.gloss(lemma);
+  const parallelText = config.supplement?.parallel;
+  const parallelGloss = (lemma: string) => parallelText?.glosses.get(lemma);
   const records = new Map<string, DictHit>();
   const coverage = { wikt: 0, greek: 0, none: 0, wiktLemmas: 0 };
   const without: string[] = [];
   for (const [key, { lemma, name, tokens }] of lemmas) {
     const entries: Record<string, Article[]> = {};
     const wikt = config.wiktionary.article(key, name);
-    const equivalents = greek.articles(key, glosses);
+    const equivalents = greek.articles(key, dodsonGloss);
+    const parallels = parallelText && parallel.articles(key, parallelGloss);
     if (wikt) entries.wikt = wikt;
     if (equivalents) entries.greek = equivalents;
+    if (parallels) entries[parallelText.id] = parallels;
     if (Object.keys(entries).length) records.set(key, { entries });
     if (name) continue;
     if (wikt) {
       coverage.wikt += tokens;
       coverage.wiktLemmas++;
-    } else if (equivalents) coverage.greek += tokens;
+    } else if (equivalents || parallels) coverage.greek += tokens;
     else {
       coverage.none += tokens;
       without.push(`${lemma} (${tokens})`);
@@ -353,7 +372,8 @@ export async function buildBibleReader(config: BibleReader): Promise<void> {
   }
   const glossFor = (lemma: string, morph: string): string => {
     const key = pack.fold(lemma);
-    return config.wiktionary.gloss(key, parseMorph(morph).upos === "PROPN") || greek.gloss(key, glosses);
+    return config.wiktionary.gloss(key, parseMorph(morph).upos === "PROPN") || greek.gloss(key, dodsonGloss) ||
+      parallel.gloss(key, parallelGloss);
   };
 
   const outputs = new Outputs(site.id);
@@ -370,7 +390,13 @@ export async function buildBibleReader(config: BibleReader): Promise<void> {
     `${without.length ? ` (${without.slice(0, 12).join(", ")}${without.length > 12 ? " …" : ""})` : ""}; ` +
     `names ${counts.names}, foreign words ${counts.foreign}; written forms of several words: ${counts.joined}`);
   console.log(`tokens aligned with the Greek: ${greek.aligned} of ${greek.tokens} (${percent(greek.aligned, greek.tokens)}); ` +
-    `Greek lemmas shown: ${greek.greekLemmas().size}, glossed by Dodson: ${[...greek.greekLemmas()].filter((l) => glosses.gloss(l)).length}`);
+    `Greek lemmas shown: ${greek.greekLemmas().size}, glossed by Dodson: ${[...greek.greekLemmas()].filter((l) => dodson.gloss(l)).length}`);
+  if (parallelText) {
+    const shown = [...parallel.greekLemmas()];
+    console.log(`words of the supplement aligned with its parallel Greek: ${parallel.aligned} of ${parallel.tokens} ` +
+      `(${percent(parallel.aligned, parallel.tokens)}); Greek lemmas shown: ${shown.length}, glossed: ` +
+      `${shown.filter((l) => parallelGloss(l)).length}`);
+  }
   console.log(`labelled morphologies: ${labelled.size}; lemmas with a dictionary record: ${records.size} of ${lemmas.size}; ` +
     `concordance lemmas: ${concordance.size}; verses the treebank lacks inside its chapters: ${missingAll.length}, ` +
     `of them left out in gaps of more than ${SHORT_GAP}: ${left}` +

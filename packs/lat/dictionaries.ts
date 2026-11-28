@@ -20,7 +20,12 @@ export const DICTIONARIES: readonly Dictionary[] = [{
   collapsed: true,
 }, {
   id: "greek",
-  title: "Greek",
+  title: "Greek New Testament",
   fullTitle: "The Greek it translates: PROIEL’s alignment of the Vulgate with the Greek New Testament, glossed from Dodson’s lexicon",
+  style: "article",
+}, {
+  id: "lxx",
+  title: "Septuagint",
+  fullTitle: "The Septuagint’s word in the same place: an automatic alignment of the Old Testament with Rahlfs’s Septuagint, glossed from the Middle Liddell or the LSJ",
   style: "article",
 }];
