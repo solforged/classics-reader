@@ -5,6 +5,10 @@ import type { DictHit } from "../lib/dict";
 import { dictionaryHtml } from "../lib/entry";
 import { renderReadingsHtml } from "../lib/morph";
 import { selectParadigm, type Paradigm } from "../lib/paradigm";
+import { linkGrammarTerms } from "../lib/terms";
+import {
+  isWordSaved, loadBookmarks, recordProgress, toggleBookmark, toggleSavedWord,
+} from "../lib/you-store";
 import { applyScript, sourceText } from "./script";
 
 /** [lemma, morph, source, lemma page slug, corpus count, segmented word] (see src/pages/[slug]/index.astro). */
@@ -19,9 +23,10 @@ const notes = json<Record<string, string>>("notes");
 const rowIds = new Set(json<string[]>("row-ids"));
 const works = json<CiteWork[]>("works");
 const site = json<{ sourceNotes: Record<string, string>; noteCredit: string }>("site");
-const READER = import.meta.env.PUBLIC_READER;
+const READER: string = import.meta.env.PUBLIC_READER ?? "";
 // The library root on the combined site ("/"), where citations.json lists every reader's works; "" when standalone.
 const LIBRARY: string = import.meta.env.PUBLIC_LIBRARY ?? "";
+const TERMS_BASE = LIBRARY ? `${LIBRARY}terms/` : `${BASE}terms/`;
 const text = document.querySelector<HTMLElement>(".text")!;
 const slug = text.dataset.slug!;
 const work = works.find((w) => w.slug === slug)!;
@@ -203,7 +208,44 @@ function showPosition(rowId: string) {
   }
 }
 const firstRow = text.querySelector<HTMLElement>(".row");
+let currentRowId = firstRow?.id ?? "";
 if (firstRow) showPosition(firstRow.id);
+
+// ------------------------------------------------------------ bookmarks & progress (Phase 6)
+const bookmarkBtn = document.getElementById("bookmark-current") as HTMLButtonElement | null;
+const bookmarkedRows = new Set(loadBookmarks(READER).filter((b) => b.slug === slug).map((b) => b.row));
+
+function syncBookmarkUi() {
+  if (bookmarkBtn) {
+    const saved = Boolean(currentRowId && bookmarkedRows.has(currentRowId));
+    bookmarkBtn.setAttribute("aria-pressed", String(saved));
+    bookmarkBtn.textContent = saved ? "★ Bookmarked" : "☆ Bookmark";
+  }
+  for (const btn of text.querySelectorAll<HTMLButtonElement>(".bm-row[data-bm]")) {
+    const saved = bookmarkedRows.has(btn.dataset.bm!);
+    btn.setAttribute("aria-pressed", String(saved));
+    btn.textContent = saved ? "★" : "☆";
+    btn.title = saved ? "Remove bookmark" : "Bookmark this passage";
+  }
+}
+syncBookmarkUi();
+
+function flipBookmark(rowId: string) {
+  if (!rowId) return;
+  const saved = toggleBookmark(READER, slug, rowId);
+  if (saved) bookmarkedRows.add(rowId);
+  else bookmarkedRows.delete(rowId);
+  syncBookmarkUi();
+  toast(saved ? `Bookmarked ${formatCite(work, rowId)}` : `Removed bookmark for ${formatCite(work, rowId)}`);
+}
+
+bookmarkBtn?.addEventListener("click", () => flipBookmark(currentRowId));
+text.addEventListener("click", (e) => {
+  const bm = (e.target as HTMLElement).closest<HTMLButtonElement>(".bm-row[data-bm]");
+  if (!bm) return;
+  e.preventDefault();
+  flipBookmark(bm.dataset.bm!);
+});
 
 // Following a link in the outline sheet closes the sheet.
 outline?.addEventListener("click", (e) => {
@@ -221,6 +263,10 @@ function showProgress() {
   const share = atEnd ? 1 : Math.min(1, Math.max(0, (scrollY + innerHeight * 0.3 - top) / text.offsetHeight));
   fill.style.width = `${(share * 100).toFixed(1)}%`;
   track.setAttribute("aria-valuenow", String(Math.round(share * 100)));
+  if (atEnd && rowOrder.size > 0) {
+    const lastId = [...rowOrder.keys()].at(-1);
+    recordProgress(READER, slug, rowOrder.size - 1, rowOrder.size, lastId);
+  }
 }
 addEventListener("scroll", () => {
   progressFrame ||= requestAnimationFrame(showProgress);
@@ -233,8 +279,12 @@ const seen = new IntersectionObserver(
     const top = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
     if (!top) return;
     const row = (top.target as HTMLElement).id;
+    currentRowId = row;
     localStorage.setItem(`${READER}-last`, JSON.stringify({ slug, row, at: Date.now() }));
+    const idx = rowOrder.get(row);
+    if (idx !== undefined) recordProgress(READER, slug, idx, rowOrder.size, row);
     showPosition(row);
+    syncBookmarkUi();
   },
   { rootMargin: "-20% 0px -70% 0px" },
 );
@@ -306,8 +356,9 @@ function paradigms(lemma: string): Promise<Paradigm[]> {
   return p.then((data) => Object.hasOwn(data, key) ? data[key]! : []);
 }
 
+const linkTerms = (s: string): string => linkGrammarTerms(s, TERMS_BASE);
 const readingsHtml = (readings: ClientAnalysis[]): string =>
-  renderReadingsHtml(readings.map((reading) => reading[1]), (morph) => lang.describeMorph(morph));
+  renderReadingsHtml(readings.map((reading) => reading[1]), (morph) => lang.describeMorph(morph), linkTerms);
 
 /** Shows a word's analyses; `fromHistory` is set when the back button returns to it, so it is not remembered again. */
 async function showWord(el: HTMLElement, fromHistory = false) {
@@ -361,12 +412,15 @@ async function showWord(el: HTMLElement, fromHistory = false) {
     const dictionaryBlock = i > 0 && candidates && !enclitic
       ? `<details class="candidate-dictionary"><summary>Dictionary</summary>${slot}</details>`
       : slot;
+    const savedWord = isWordSaved(READER, lemma, lemmaSlug);
+    const saveWordBtn = `<button type="button" class="word-save-btn" data-save-lemma="${esc(lemma)}" data-save-slug="${esc(lemmaSlug)}" data-save-pos="${esc(pos)}" aria-pressed="${savedWord}">${savedWord ? "★ In word list" : "☆ Add to word list"}</button>`;
     const seg = words.length ? `<div class="seg" lang="${lang.code}">${esc(words.join(" / "))}</div>` : "";
     return `<div class="an" data-i="${i}">
-      ${seg}<div><span class="lemma" lang="${lang.code}">${lemmaHtml}</span> <span class="pos">${esc(pos)}</span>${site.sourceNotes[source] ?? ""}</div>
+      ${seg}<div><span class="lemma" lang="${lang.code}">${lemmaHtml}</span> <span class="pos">${linkTerms(pos)}</span>${site.sourceNotes[source] ?? ""}</div>
       ${readingsHtml(readings)}
-      ${props.length ? `<div class="props">${esc(props.join(" · "))}</div>` : ""}
+      ${props.length ? `<div class="props">${props.map(linkTerms).join(" · ")}</div>` : ""}
       ${occurs}
+      <div class="wp-actions">${saveWordBtn}</div>
       <div class="paradigm-slot"></div>
       ${dictionaryBlock}
     </div>`;
@@ -411,7 +465,7 @@ async function showWord(el: HTMLElement, fromHistory = false) {
         lang.describeMorph(reading[1], { tableLabel: paradigm.label }).props))];
       const area = block.querySelector<HTMLElement>(".props");
       if (area) {
-        area.textContent = props.join(" · ");
+        area.innerHTML = props.map(linkTerms).join(" · ");
         area.hidden = !props.length;
       }
     }
@@ -442,6 +496,18 @@ function showNote(key: string) {
   panel.hidden = false;
   document.body.classList.add("panel-open");
 }
+
+body.addEventListener("click", (e) => {
+  const btn = (e.target as HTMLElement).closest<HTMLButtonElement>(".word-save-btn");
+  if (!btn) return;
+  const lemma = btn.dataset.saveLemma!;
+  const lemmaSlug = btn.dataset.saveSlug ?? "";
+  const pos = btn.dataset.savePos ?? "";
+  const saved = toggleSavedWord(READER, lemma, lemmaSlug, pos);
+  btn.setAttribute("aria-pressed", String(saved));
+  btn.textContent = saved ? "★ In word list" : "☆ Add to word list";
+  toast(saved ? `Added ${lemma} to word list` : `Removed ${lemma} from word list`);
+});
 
 text.addEventListener("click", (e) => {
   const target = e.target as HTMLElement;

@@ -150,6 +150,8 @@ line 157; each reader's own bundle still contains only its own language pack (ch
 
 ## Phase 5: Names, grammar and lemma pages
 
+Status: done (2026-11-27). Derived directly from `lexicon.json` and `public/para/` shards at Astro build time without an extra `grammar.json` build step; Latin readers also group by `InflClass` and Edda compound parts link to their component lemma pages.
+
 1. **Names.** `src/pages/names/index.astro`: the reader's proper-noun lemmas (`PROPN` in
    `lexicon.json`: 823 in the Edda, 154 in the Aeneid, none in the Gītā, whose source tags names as
    nouns) grouped by initial, with gloss and count, linking to lemma pages. Edda entries take
@@ -167,6 +169,8 @@ neuter a-stem model with *hljóð* among its lemmas; the Aeneid shows Names and 
 
 ## Phase 6: Your reading
 
+Status: done (2026-11-27). Shared storage helpers live in `src/lib/you-store.ts` with unit tests.
+
 1. **Storage.** `localStorage` only, per reader: `<id>-bookmarks` (citations with time),
    `<id>-progress` (furthest row index per work), `<id>-words` (lemma and page slug).
 2. **Controls.** A bookmark button in the reader toolbar and on each row's citation link; "Add to word list" in the word
@@ -179,6 +183,8 @@ Acceptance: a bookmark and a saved word survive a reload and appear on the page;
 empties it without errors.
 
 ## Phase 7: Grammar terms
+
+Status: done (2026-11-27). Definitions and term linking live in `src/lib/terms.ts`, verified across all 9 packs and built corpora by `scripts/check-terms.ts` (invoked from `scripts/library.ts` and `src/lib/terms.test.ts`).
 
 1. **Glossary.** `library/pages/terms/index.astro`: short definitions of the morphology labels the packs'
    `describeMorph` produce (deponent, mediopassive, aorist, dual, optative, …), written for this

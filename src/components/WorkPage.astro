@@ -217,6 +217,7 @@ const ids = new Set(work.rows.map((r) => r.id));
             </div>
           )
         }
+        <button class="btn bookmark-btn" type="button" id="bookmark-current" aria-pressed="false" title="Bookmark current passage">☆ Bookmark</button>
         <button class="btn print" type="button" onclick="window.print()">Print</button>
       </div>
     </div>
@@ -226,9 +227,12 @@ const ids = new Set(work.rows.map((r) => r.id));
       {
         work.rows.map((r) => (
           <section class={def.paragraphMarks && !r.continues ? "row para" : "row"} id={r.id}>
-            <a class="cite no-print" href={`#${r.id}`} title="Link to this passage">
-              {r.id}
-            </a>
+            <span class="row-margin no-print">
+              <a class="cite" href={`#${r.id}`} title="Link to this passage">
+                {r.id}
+              </a>
+              <button class="bm-row" type="button" data-bm={r.id} aria-pressed="false" title="Bookmark this passage">☆</button>
+            </span>
             {sides.map((side) => side.role === "source"
               ? <div class="col source" data-side={side.id} lang={lang.code}
                   set:html={sourceUnits(r, side.id).map(sourceUnit).join("")} />
@@ -353,8 +357,16 @@ const ids = new Set(work.rows.map((r) => r.id));
   .goto input {
     width: 6.5rem;
   }
-  .toolbar .print {
+  .toolbar .bookmark-btn {
     margin-left: auto;
+    padding: 0.3rem 0.7rem;
+  }
+  .toolbar .bookmark-btn[aria-pressed="true"] {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .toolbar .print {
     padding: 0.3rem 0.7rem;
   }
   .outline-btn {
@@ -479,11 +491,18 @@ const ids = new Set(work.rows.map((r) => r.id));
     background: color-mix(in srgb, var(--hit) 45%, transparent);
     border-radius: 6px;
   }
-  .cite {
+  .row-margin {
     position: absolute;
     left: -2.6rem;
     top: 0.85rem;
     width: 2.2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.1rem;
+  }
+  .cite {
+    width: 100%;
     text-align: right;
     font-family: var(--sans);
     font-size: 0.65rem;
@@ -491,11 +510,26 @@ const ids = new Set(work.rows.map((r) => r.id));
     text-decoration: none;
     opacity: 0;
   }
+  .bm-row {
+    border: 0;
+    background: none;
+    padding: 0;
+    line-height: 1.1;
+    font-size: 0.78rem;
+    color: var(--faint);
+    cursor: pointer;
+    opacity: 0;
+  }
   .row:hover .cite,
-  .row:target .cite {
+  .row:target .cite,
+  .row:hover .bm-row,
+  .row:target .bm-row,
+  .bm-row[aria-pressed="true"] {
     opacity: 1;
   }
-  .cite:hover {
+  .cite:hover,
+  .bm-row:hover,
+  .bm-row[aria-pressed="true"] {
     color: var(--accent);
   }
   .col {
@@ -740,7 +774,7 @@ const ids = new Set(work.rows.map((r) => r.id));
     .toolbar {
       top: 2.7rem;
     }
-    .cite {
+    .row-margin {
       display: none;
     }
     .text[dir="rtl"] {
@@ -749,7 +783,7 @@ const ids = new Set(work.rows.map((r) => r.id));
   }
   @media print {
     .toolbar,
-    .cite {
+    .row-margin {
       display: none;
     }
     .text {
