@@ -8,7 +8,7 @@ import { exists, mkdir, rename } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { extractWiktionary, formatExtract } from "../../packs/grc/build/wiktionary";
 import { COLLECTIONS } from "./collections";
-import { CACHE, WIKTIONARY } from "./common";
+import { CACHE, readWiktionary, WIKTIONARY } from "./common";
 import { KAIKKI_URL, SOURCES, WIKTIONARY_SHA } from "./sources";
 
 const USER_AGENT = "ClassicsReader/1.0 (static parallel-text reader; build-time fetch)";
@@ -61,12 +61,14 @@ if (process.argv.includes("--kaikki")) {
   const wanted = new Set<string>();
   for (const { lemmas } of COLLECTIONS) for (const lemma of await lemmas()) wanted.add(lemma);
   const text = formatExtract(await extractWiktionary(await getDump(force), wanted));
-  await Bun.write(WIKTIONARY, text);
+  const gzip = Bun.gzipSync(new TextEncoder().encode(text), { level: 9 });
+  await Bun.write(WIKTIONARY, gzip);
   const sha = sha256(text);
-  console.log(`wrote corpora/greek/data/wiktionary.jsonl (${Buffer.byteLength(text).toLocaleString()} bytes), SHA-256 ${sha}`);
+  console.log(`wrote corpora/greek/data/wiktionary.jsonl.gz (${Buffer.byteLength(text).toLocaleString()} bytes, ` +
+    `${gzip.length.toLocaleString()} gzipped), SHA-256 of the text ${sha}`);
   if (sha !== WIKTIONARY_SHA) console.log("the extract changed: set WIKTIONARY_SHA in corpora/greek/sources.ts");
 } else {
-  const actual = sha256(await Bun.file(WIKTIONARY).bytes());
-  if (actual !== WIKTIONARY_SHA) throw new Error(`corpora/greek/data/wiktionary.jsonl: SHA-256 ${actual}, expected ${WIKTIONARY_SHA}`);
-  console.log("checked greek/data/wiktionary.jsonl");
+  const actual = sha256(await readWiktionary());
+  if (actual !== WIKTIONARY_SHA) throw new Error(`corpora/greek/data/wiktionary.jsonl.gz: SHA-256 ${actual}, expected ${WIKTIONARY_SHA}`);
+  console.log("checked greek/data/wiktionary.jsonl.gz");
 }

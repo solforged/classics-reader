@@ -10,8 +10,13 @@ import type { Analysis, Work } from "../../scripts/core/types";
 /** The reader's cache: the dictionaries and the Wiktionary dump, and each collection's sources under its id. */
 export const CACHE = join(ROOT, ".cache", "sources", "greek");
 
-/** The Wiktionary extract kept in the repository (sources.ts WIKTIONARY_SHA; fetch.ts --kaikki rewrites it). */
-export const WIKTIONARY = join(import.meta.dir, "data", "wiktionary.jsonl");
+/**
+ * The Wiktionary extract kept in the repository (fetch.ts --kaikki rewrites it), gzipped: the tables of every
+ * collection's lemmas run to 65 MB of JSON lines. sources.ts WIKTIONARY_SHA pins the text, not the gzip.
+ */
+export const WIKTIONARY = join(import.meta.dir, "data", "wiktionary.jsonl.gz");
+export const readWiktionary = async (): Promise<string> =>
+  new TextDecoder().decode(Bun.gunzipSync(await Bun.file(WIKTIONARY).bytes()));
 
 /** Reads a cached source of a collection (or, with no collection, of the reader) by its path under the cache. */
 export const cached = (collection?: string) => (rel: string): Promise<string> =>
