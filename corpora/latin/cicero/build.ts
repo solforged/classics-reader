@@ -43,9 +43,10 @@ export async function build(annotator: LatinAnnotator): Promise<CollectionBuild>
     const what = info.slug;
     const fixed = sources[i]!;
     repaired.push(...fixed.repaired);
-    const latinText = parseSections(await read(perseusFile(info, info.latin)), { speech: info.speech, notes: false, what: `${what} Latin` });
+    const division = info.speech ? { subtype: "speech", n: info.speech } : undefined;
+    const latinText = parseSections(await read(perseusFile(info, info.latin)), { division, notes: false, what: `${what} Latin` });
     const english = parseSections(repairEnglish(info.slug, await read(perseusFile(info, info.english))),
-      { speech: info.speech, notes: true, what: `${what} English` });
+      { division, notes: true, what: `${what} English` });
     // LASLA's tokens per section. The Catilinarians' file has one book per speech; the dialogues' none.
     const tokens = new Map<string, LaslaToken[]>();
     for (const line of readLasla(fixed.source)) {

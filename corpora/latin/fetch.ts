@@ -17,7 +17,12 @@ async function get(rel: string, url: string, sha: string, force: boolean): Promi
     if (actual !== sha) throw new Error(`${dest}: SHA-256 ${actual}, expected ${sha}; fetch with --force to replace it`);
     return;
   }
-  const response = await fetch(url, { headers });
+  let response = await fetch(url, { headers });
+  // Wikisource's API limits the rate of requests and says how long to wait.
+  for (let attempt = 1; response.status === 429 && attempt < 8; attempt++) {
+    await Bun.sleep(1000 * Number(response.headers.get("retry-after") ?? 10));
+    response = await fetch(url, { headers });
+  }
   if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
   const bytes = new Uint8Array(await response.arrayBuffer());
   const actual = sha256(bytes);

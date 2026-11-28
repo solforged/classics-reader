@@ -1,8 +1,9 @@
-// Parses Perseus canonical-latinLit EpiDoc TEI of Cicero: the Latin of Falconer (De Senectute, De Amicitia) and Clark
-// (In Catilinam), and the English of Falconer and Yonge. Every text is numbered by the same sections, which Perseus
-// marks either as divisions (<div subtype="section">) or, in Falconer's De Senectute, as milestones inside his
-// paragraphs. A section's text becomes paragraphs: prose, or the lines of a verse quotation; a dialogue's paragraph
-// may open a speaker's turn (<label>FANNIUS.</label>, or "CATO." at the start of Falconer's English paragraph).
+// Parses Perseus canonical-latinLit EpiDoc TEI of Latin prose numbered by sections: Cicero's Latin of Falconer (De
+// Senectute, De Amicitia) and Clark (In Catilinam) and the English of Falconer and Yonge, and Gummere's Latin of
+// Seneca's letters. Perseus marks the sections either as divisions (<div subtype="section">) or, in Falconer's De
+// Senectute, as milestones inside his paragraphs. A section's text becomes paragraphs: prose, or the lines of a verse
+// quotation; a dialogue's paragraph may open a speaker's turn (<label>FANNIUS.</label>, or "CATO." at the start of
+// Falconer's English paragraph).
 import { DOMParser, type Element, type Node } from "@xmldom/xmldom";
 
 export interface Paragraph {
@@ -18,6 +19,8 @@ export interface Paragraph {
 export interface Section {
   n: string;
   paragraphs: Paragraph[];
+  /** The section opens with an indented <p>, a paragraph of the edition (Gummere's Seneca marks them). */
+  indented?: true;
 }
 
 export interface CiceroText {
@@ -27,8 +30,8 @@ export interface CiceroText {
 }
 
 export interface ParseOptions {
-  /** The speech to read, in a file of several (In Catilinam). */
-  speech?: string;
+  /** The division to read, in a file of several: a speech of In Catilinam, a letter of Seneca's. */
+  division?: { subtype: string; n: string };
   /** Keep notes (a translation's) rather than drop them (an edition's apparatus). */
   notes: boolean;
   /** For messages. */
@@ -41,9 +44,12 @@ const squash = (text: string): string => text.replace(/\s+/gu, " ").trim();
 
 /** Elements whose text runs on as it stands. */
 const INLINE = new Set(["reg", "q", "emph", "hi", "foreign", "name", "persName", "placeName", "surname", "title", "gloss",
-  "num", "date", "said", "cit", "quote", "abbr", "choice", "sic", "corr"]);
-/** Elements dropped with their content: page breaks, references, the expansion beside an abbreviation, headings. */
-const DROPPED = new Set(["pb", "bibl", "expan", "head", "app", "rdg"]);
+  "num", "date", "said", "cit", "quote", "abbr", "choice", "corr"]);
+/**
+ * Elements dropped with their content: page breaks, references, the expansion beside an abbreviation, the misprint
+ * beside its correction, headings.
+ */
+const DROPPED = new Set(["pb", "bibl", "expan", "sic", "head", "app", "rdg"]);
 
 /** "FANNIUS." → "Fannius". */
 const speakerName = (label: string): string => {
@@ -52,16 +58,17 @@ const speakerName = (label: string): string => {
 };
 
 /** The sections of a text, in order; throws on markup it does not expect. */
-export function parseSections(xml: string, { speech, notes: keepNotes, what }: ParseOptions): CiceroText {
+export function parseSections(xml: string, { division, notes: keepNotes, what }: ParseOptions): CiceroText {
   const doc = new DOMParser().parseFromString(xml, "text/xml");
   const editions = Array.from(doc.getElementsByTagName("div") as unknown as ArrayLike<Element>)
     .filter((div) => div.getAttribute("type") === "edition" || div.getAttribute("type") === "translation");
   if (editions.length !== 1) throw new Error(`${what}: expected one Perseus edition or translation, found ${editions.length}`);
   let root = editions[0]!;
-  if (speech !== undefined) {
-    const speeches = elements(root).filter((div) => div.getAttribute("subtype") === "speech" && div.getAttribute("n") === speech);
-    if (speeches.length !== 1) throw new Error(`${what}: no speech ${speech}`);
-    root = speeches[0]!;
+  if (division) {
+    const divs = Array.from(root.getElementsByTagName("div") as unknown as ArrayLike<Element>)
+      .filter((div) => div.getAttribute("subtype") === division.subtype && div.getAttribute("n") === division.n);
+    if (divs.length !== 1) throw new Error(`${what}: no ${division.subtype} ${division.n}`);
+    root = divs[0]!;
   }
 
   const sections: Section[] = [];
@@ -137,6 +144,7 @@ export function parseSections(xml: string, { speech, notes: keepNotes, what }: P
     }
     if (name === "p") {
       close();
+      if (section && !section.paragraphs.length && /indent/u.test(el.getAttribute("rend") ?? "")) section.indented = true;
       children(el).forEach(visit);
       close();
       return;
@@ -145,6 +153,8 @@ export function parseSections(xml: string, { speech, notes: keepNotes, what }: P
       current().speaker = speakerName(el.textContent ?? "");
       return;
     }
+    // A passage the editor leaves out (Gummere's Seneca, quoting Vergil) is an ellipsis.
+    if (name === "gap") return write(" … ");
     if (name === "note") {
       if (keepNotes && !inIntro) current().notes.push(squash(el.textContent ?? ""));
       // A note can stand in the space after a punctuation mark ("toga virilis,<note>…</note>had").
@@ -171,6 +181,7 @@ export function parseSections(xml: string, { speech, notes: keepNotes, what }: P
           if (keepNotes) verse.notes.push(squash(child.textContent ?? ""));
           return "";
         }
+        if (child.localName === "gap") return " … ";
         if (!INLINE.has(child.localName ?? "") && child.localName !== "l") throw new Error(`${what}: <${child.localName}> in verse`);
         return children(child).map(lineText).join("");
       };
