@@ -1,18 +1,23 @@
 // Finds a dictionary's entries for a lemma. The treebank's lemmas and Perseus's headwords agree letter for letter in
 // most cases (spelling.ts headwordKey); where a dictionary has no entry spelled just so, one that differs only in
-// the accent answers (the treebank writes the enclitic τε, the dictionaries τέ).
+// the accent answers (the treebank writes the enclitic τε, the dictionaries τέ), and failing that one that differs in
+// the iota subscript too (GLAUx writes ἀποθνῄσκω, the dictionaries ἀποθνήσκω).
 import { headwordKey, looseKey, unaccent } from "../spelling";
+
+/** A loose key without the iota subscript: the last try. */
+export const bareKey = (key: string): string => unaccent(key).normalize("NFD").replace(/\u0345/gu, "").normalize("NFC");
 import type { LexiconEntry } from "./lexica";
 
 export interface Found {
   entries: LexiconEntry[];
-  /** "accent": found only by ignoring accents. */
+  /** "accent": found only by ignoring accents (and, failing that, the iota subscript). */
   how: "exact" | "accent";
 }
 
 export class HeadwordIndex {
   private readonly exact = new Map<string, LexiconEntry[]>();
   private readonly loose = new Map<string, LexiconEntry[]>();
+  private readonly bare = new Map<string, LexiconEntry[]>();
 
   constructor(entries: readonly LexiconEntry[]) {
     for (const entry of entries) {
@@ -20,6 +25,8 @@ export class HeadwordIndex {
         this.exact.set(key, [...(this.exact.get(key) ?? []), entry]);
         const loose = unaccent(key);
         this.loose.set(loose, [...(this.loose.get(loose) ?? []), entry]);
+        const bare = bareKey(key);
+        this.bare.set(bare, [...(this.bare.get(bare) ?? []), entry]);
       }
     }
   }
@@ -29,7 +36,7 @@ export class HeadwordIndex {
     const order = (entries: readonly LexiconEntry[]) => [...new Set(entries)];
     const exact = this.exact.get(headwordKey(lemma));
     if (exact) return { entries: order(exact), how: "exact" };
-    const loose = this.loose.get(looseKey(lemma));
+    const loose = this.loose.get(looseKey(lemma)) ?? this.bare.get(bareKey(looseKey(lemma)));
     return loose ? { entries: order(loose), how: "accent" } : undefined;
   }
 }

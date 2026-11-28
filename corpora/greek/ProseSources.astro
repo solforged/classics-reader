@@ -1,0 +1,130 @@
+---
+// Sources and licences of a prose history in the Ancient Greek reader (corpora/greek/prose.ts): what the Greek, GLAUx's
+// annotation and the build's repairs share. The collection's Sources.astro describes its edition (slot "edition") and
+// translation (slot "translation").
+import type { ProseAnnotation } from "./prose";
+
+interface Props {
+  annotation: ProseAnnotation;
+  /** GLAUx's file, e.g. "0016-001". */
+  glauxFile: string;
+  glauxCommit: string;
+  /** How much of the work GLAUx's annotators checked by hand, e.g. "nearly half its sentences". */
+  manual: string;
+}
+const { annotation, glauxFile, glauxCommit, manual } = Astro.props;
+const split = (key: string) => {
+  const [book, section, ...word] = key.split(" ");
+  return { where: `${book} ${section}`, word: word.join(" ") };
+};
+const textFixes = Object.entries(annotation.TEXT_FIXES).flatMap(([where, pairs]) => pairs.map(([from, to]) => ({ where, from, to })));
+const variants = Object.entries(annotation.VARIANTS).map(([key, form]) => ({ ...split(key), form }));
+const patches = Object.entries(annotation.TAG_PATCHES).map(([key, parts]) => ({ ...split(key), parts }));
+const missing = Object.entries(annotation.MISSING).map(([key, given]) => ({ ...split(key), given }));
+const extra = Object.entries(annotation.EXTRA).map(([key, why]) => ({ ...split(key), why }));
+const fixes = Object.entries(annotation.LEMMA_FIXES);
+const numbers = Object.entries(annotation.SECTION_NUMBERS);
+const CC_BY_SA = "https://creativecommons.org/licenses/by-sa/4.0/";
+---
+<dl>
+  <slot name="edition" />
+  <dd>
+    Words the editor supplies, wholly or in part, are shown in grey italics; words he deletes are shown in brackets.
+    Verse quoted in a section (an oracle, an inscription) is set as verse.
+    {textFixes.length > 0 && (
+      <details>
+        <summary>Slips in the Perseus text, repaired ({textFixes.length})</summary>
+        <p>
+          GLAUx annotates an older state of the same Perseus file. Where the two differ the text was checked against
+          the translation: these are slips Perseus has made since.
+        </p>
+        <ul>
+          {textFixes.map(({ where, from, to }) => (
+            <li>{where}: <i lang="grc">{from}</i> becomes {to ? <i lang="grc">{to}</i> : "nothing"}</li>
+          ))}
+        </ul>
+      </details>
+    )}
+  </dd>
+  <dt>GLAUx 2.1: lemmas and morphology</dt>
+  <dd>
+    Every word’s lemma and morphology come from <a href="https://github.com/alekkeersmaekers/glaux">GLAUx</a>, the
+    Greek Language Automated corpus (Alek Keersmaekers, KU Leuven; release 2.1,
+    <a href="https://doi.org/10.5281/zenodo.17295426">10.5281/zenodo.17295426</a>), file <code>{glauxFile}</code>,
+    pinned to commit <code>{glauxCommit}</code>, licensed <a href={CC_BY_SA}>CC BY-SA 4.0</a>. GLAUx annotates the
+    same Perseus text. Its annotators checked {manual} by hand; the rest is its tagger’s, which its author reports as
+    about 97% right for morphology and 99% for lemmas. Only the lemma, the part-of-speech tag and the relation are
+    used, and the tags are read as for Homer and Pindar. Where GLAUx spells a name’s lemma in Greek letters as if it
+    were English (<i>τηεριμενες</i> for <i>Θηριμένης</i>), the name takes its printed form as lemma.
+  </dd>
+  <dt>Aligning the text with GLAUx</dt>
+  <dd>
+    Each printed word takes the annotation of the GLAUx token or tokens with the same letters, in order, ignoring
+    accents, breathings, elision marks, capitals and the form of sigma. GLAUx divides some printed words (a crasis as
+    its two words); the word then shows both analyses. GLAUx’s “artificial” nodes, words it supplies to complete a
+    construction, are skipped.
+    {variants.length > 0 && (
+      <details>
+        <summary>Words GLAUx spells otherwise ({variants.length})</summary>
+        <ul>
+          {variants.map(({ where, word, form }) => <li>{where} <i lang="grc">{word}</i>: GLAUx <i lang="grc">{form}</i></li>)}
+        </ul>
+      </details>
+    )}
+    {(missing.length > 0 || extra.length > 0) && (
+      <details>
+        <summary>Words GLAUx leaves out or adds ({missing.length + extra.length})</summary>
+        <ul>
+          {missing.map(({ where, word, given }) => (
+            <li>{where} <i lang="grc">{word}</i>: not in GLAUx; lemma <i lang="grc">{given.lemma}</i>, tag <code>{given.postag}</code></li>
+          ))}
+          {extra.map(({ where, word, why }) => <li>{where} GLAUx <i lang="grc">{word}</i>: skipped, {why}</li>)}
+        </ul>
+      </details>
+    )}
+    {patches.length > 0 && (
+      <details>
+        <summary>Words repaired in GLAUx’s annotation ({patches.length})</summary>
+        <p>
+          Mostly words GLAUx read in another spelling, so that its analysis is of another word. A tag has nine
+          positions (part of speech, person, number, tense, mood, voice, gender, case, degree).
+        </p>
+        <ul>
+          {patches.map(({ where, word, parts }) => (
+            <li>
+              {where} <i lang="grc">{word}</i>:
+              {parts.map((part) => part && (
+                <> {part.lemma ? <>lemma <i lang="grc">{part.lemma}</i></> : null}{part.lemma && part.postag ? ", " : null}{part.postag ? <>tag <code>{part.postag}</code></> : null};</>
+              ))}
+            </li>
+          ))}
+        </ul>
+      </details>
+    )}
+    {fixes.length > 0 && (
+      <details>
+        <summary>Lemmas corrected ({fixes.length})</summary>
+        <p>
+          These lemmas are not a dictionary’s headword: an Ionic or Attic spelling the dictionaries list otherwise, a
+          form or a substantive for its word, or a verb guessed from an unusual form. Every token of the lemma is
+          changed.
+        </p>
+        <ul>
+          {fixes.map(([from, to]) => <li><i lang="grc">{from}</i> becomes <i lang="grc">{to}</i></li>)}
+        </ul>
+      </details>
+    )}
+  </dd>
+  <slot name="translation" />
+  <dt>How the rows are cut</dt>
+  <dd>
+    A row is one section of the Greek (book.chapter.section) beside the same section of the English; a citation such
+    as <i>1.22.4</i> finds it. A row that does not open a paragraph of the Greek runs on from the one before.
+    {numbers.length > 0 && (
+      <>
+        The English numbers a few sections otherwise:
+        {numbers.map(([at, n], i) => <>{i ? ", " : " "}{at} is its {n}</>)}.
+      </>
+    )}
+  </dd>
+</dl>

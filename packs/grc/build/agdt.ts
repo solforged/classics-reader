@@ -87,7 +87,7 @@ const UPOS: Readonly<Record<string, string>> = {
 
 /**
  * Pronoun lemmas by type; AGDT files the Homeric demonstrative ὁ and interrogative adverbs among the pronouns, and GLAUx
- * (Pindar) αὐτός and words of quantity (ἅπας, ἕτερος, οὐδείς) as well.
+ * (Pindar, Herodotus, Thucydides) αὐτός, the reflexives and words of quantity (ἅπας, ἕτερος, οὐδείς) as well.
  */
 const PRONOUN_TYPE: Readonly<Record<string, string>> = {
   "ἐγώ": "Prs", "ἐγώγε": "Prs", "σύ": "Prs", "σοί": "Prs", "ἕ": "Prs", "μιν": "Prs", "νιν": "Prs", "σφεῖς": "Prs",
@@ -99,6 +99,9 @@ const PRONOUN_TYPE: Readonly<Record<string, string>> = {
   "τις": "Ind", "ἄλλος": "Ind", "ἕκαστος": "Ind", "ἀμφότερος": "Ind", "πᾶς": "Ind",
   "αὐτός": "Prs", "τοῖος": "Dem", "ὅστε": "Rel", "ὅσγε": "Rel", "ὁπόσος": "Rel", "ὁποῖος": "Rel", "ἅπας": "Ind",
   "ἕτερος": "Ind", "ἑκάτερος": "Ind", "ἄμφω": "Ind", "οὐδείς": "Ind", "οὔτις": "Ind", "ἀλλήλων": "Rcp",
+  // GLAUx (Herodotus, Thucydides)
+  "ἑαυτοῦ": "Prs", "σεαυτοῦ": "Prs", "ἐμαυτοῦ": "Prs", "τοσοῦτος": "Dem", "μηδείς": "Ind", "ὁπότερος": "Rel",
+  "οὐδαμός": "Ind", "οὐδέτερος": "Ind", "μηδέτερος": "Ind", "ὁστισοῦν": "Ind",
 };
 /** Subordinating conjunctions; any conjunction AGDT attaches as AuxC is one too. */
 const SUBORDINATORS: Readonly<Record<string, true>> = Object.fromEntries([
@@ -138,7 +141,7 @@ export function agdtMorph(word: Pick<AgdtWord, "lemma" | "postag" | "relation" |
     set("Tense", t);
     set("Aspect", aspect);
     set("Voice", pick(VOICE, voice, "voice"));
-  } else if (pos === "c") {
+  } else if (pos === "c" || pos === "b") { // GLAUx tags τε "b" in its hand-annotated sentences
     upos = lemma in SUBORDINATORS || word.relation.startsWith("AuxC") ? "SCONJ" : "CCONJ";
   } else if (pos === "n") {
     upos = /^\p{Lu}/u.test(lemma) ? "PROPN" : "NOUN";

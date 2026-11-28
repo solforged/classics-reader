@@ -178,10 +178,12 @@ export function parseLiddell(xml: string, wanted: (key: string) => boolean): Lex
     const note = elements(root).filter((el) => el.localName === "note").map((el) => render(el, how)).join(" ");
     const etymology = tidy(elements(root).filter((el) => el.localName === "etym").map((el) => render(el, how)).join(" "));
     let senses = senseList(root, how, what);
-    // A cross-reference entry (ἀγαπώντως "= ἀγαπητῶς") has no senses: its etymology is the whole entry.
-    if (!senses.length) senses = etymology ? [{ gloss: etymology }] : [];
+    // A cross-reference entry (ἀγαπώντως "= ἀγαπητῶς") has no senses: its etymology is the whole entry, or else its
+    // note (ἐποράω "ionic for ἐφοράω").
+    const crossNote = !senses.length && !etymology && note;
+    if (!senses.length) senses = etymology ? [{ gloss: etymology }] : note ? [{ gloss: tidy(note) }] : [];
     if (!senses.length) throw new Error(`${what}: no senses`);
-    const grammar = tidy(`${note} ${senses[0]!.gloss === etymology || !etymology ? "" : `[${etymology}]`}`);
+    const grammar = crossNote ? "" : tidy(`${note} ${senses[0]!.gloss === etymology || !etymology ? "" : `[${etymology}]`}`);
     out.push({ keys, article: { head: orths[0] ?? "", sections: [{ ...(grammar ? { grammar } : {}), senses }] } });
   }
   if (total !== 36494) throw new Error(`The Middle Liddell has ${total} entries, expected 36,494`);

@@ -1,11 +1,12 @@
 // Reads GLAUx (Keersmaekers, KU Leuven), the automatically annotated corpus of Ancient Greek, in its XML: AGDT's
-// tagset and layout, one <word .../> per token in <sentence>s, each word citing its line ("2.76": poem 2, line 76).
+// tagset and layout, one <word .../> per token in <sentence>s, each word citing its line ("2.76": poem 2, line 76) or,
+// in prose, its section (div_section "1.12.3": book 1, chapter 12, section 3).
 // The forms are in NFD; a word the editor supplied keeps its brackets in form_original ("<μέ>γας"), and one he deleted
 // has an empty form. Ellipsis nodes (artificial="elliptic") stand for words the text does not print.
 import type { AgdtWord } from "./agdt";
 
 export interface GlauxWord extends AgdtWord {
-  /** The line the word stands in, "poem.line". */
+  /** The line the word stands in, "poem.line", or its section, "book.chapter.section". */
   line: string;
 }
 
@@ -41,10 +42,11 @@ export function readGlaux(xml: string): GlauxWord[] {
       const a = attributes(wordAttributes);
       if (a.artificial) continue;
       if (a.form === "" && a.form_original?.startsWith("{")) continue; // deleted by the editor: "{καὶ}"
-      if (!a.form || a.postag === undefined || !a.line) throw new Error(`GLAUx word without form, postag or line: ${token}`);
+      const line = a.line ?? a.div_section;
+      if (!a.form || a.postag === undefined || !line) throw new Error(`GLAUx word without form, postag or line: ${token}`);
       words.push({
         at: `${sentence}.${a.id}`, form: a.form.normalize("NFC"), lemma: (a.lemma ?? "").normalize("NFC"),
-        postag: a.postag, relation: a.relation ?? "", line: a.line,
+        postag: a.postag, relation: a.relation ?? "", line,
       });
     } else {
       sentence = undefined;
