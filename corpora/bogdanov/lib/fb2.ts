@@ -143,6 +143,8 @@ export function decodeFb2Zip(zip: Uint8Array): string {
 interface Fb2Document {
   main: Element;
   notes: Map<string, string>;
+  /** The book's <binary> images by id, as data: URIs. */
+  images: Map<string, string>;
 }
 
 function readDocument(xml: string): Fb2Document {
@@ -168,7 +170,13 @@ function readDocument(xml: string): Fb2Document {
       notes.set(id, text);
     }
   }
-  return { main, notes };
+  const images = new Map<string, string>();
+  for (const bin of childElements(root).filter((el) => localName(el) === "binary")) {
+    const id = bin.getAttribute("id");
+    const type = bin.getAttribute("content-type");
+    if (id && type) images.set(id, `data:${type};base64,${(bin.textContent ?? "").replace(/\s+/gu, "")}`);
+  }
+  return { main, notes, images };
 }
 
 const titleOf = (section: Element): Element | undefined => childElements(section).find((c) => localName(c) === "title");
@@ -222,10 +230,11 @@ export function parseFb2Essay(xml: string, essayTitle: string): Fb2Essay {
   return { title: essayTitle, subtitle, sections, notes };
 }
 
-/** A heading or a numbered paragraph of a chapter, in reading order. */
+/** A heading, a numbered paragraph or an illustration (a data: URI) of a chapter, in reading order. */
 export type Fb2Block =
   | { kind: "head"; text: string }
-  | { kind: "par"; n: number; text: string; noteIds: string[] };
+  | { kind: "par"; n: number; text: string; noteIds: string[] }
+  | { kind: "figure"; src: string };
 
 export interface Fb2Chapter {
   /** The chapter title's lines ("Глава 1. Введение", "Историческая необходимость …"). */
@@ -241,12 +250,13 @@ export interface Fb2Chapter {
 
 /**
  * Extracts the chapter whose title starts with `prefix` ("Глава 1."). A § subtitle (Book 2 marks its §§ so, Book 1 with
- * sections) starts a new part. A poem becomes one paragraph, its verses joined by " / ". Elements the reader cannot
- * show yet (tables, images, epigraphs) throw, so a chapter that has them is handled deliberately. A note on the title
- * itself (an appendix's "a report read in 1921") is linked from the first paragraph, ahead of that paragraph's own notes.
+ * sections) starts a new part. A poem becomes one paragraph, its verses joined by " / ". An image, alone or alone in a
+ * paragraph, becomes a figure. Elements the reader cannot show yet (tables, epigraphs) throw, so a chapter that has
+ * them is handled deliberately. A note on the title itself (an appendix's "a report read in 1921") is linked from the
+ * first paragraph, ahead of that paragraph's own notes.
  */
 export function parseFb2Chapter(xml: string, prefix: string): Fb2Chapter {
-  const { main, notes } = readDocument(xml);
+  const { main, notes, images } = readDocument(xml);
   const chapter = findSection(main, (title) => title.startsWith(prefix));
   if (!chapter) throw new Error(`FB2 has no chapter titled "${prefix}…"`);
   const titleLines = childElements(titleOf(chapter)!).filter((el) => localName(el) === "p").map(collectParagraph);
@@ -256,12 +266,18 @@ export function parseFb2Chapter(xml: string, prefix: string): Fb2Chapter {
   let pending: Fb2Block[] = [];
   let n = 0;
   // A <title> holds one or more <p>; a <subtitle> is one line.
-  const heading = (el: Element): Fb2Block => {
+  const heading = (el: Element): Extract<Fb2Block, { kind: "head" }> => {
     const lines = localName(el) === "title" ? childElements(el).filter((p) => localName(p) === "p") : [el];
     const read = lines.map(collectParagraph);
     const text = read.map((r) => r.text).filter(Boolean).join(" ");
     if (read.some((r) => r.noteIds.length)) throw new Error(`${prefix} heading "${text}" has note links`);
     return { kind: "head", text };
+  };
+  const figure = (image: Element): Fb2Block => {
+    const href = image.getAttribute("l:href") ?? image.getAttribute("xlink:href") ?? "";
+    const src = images.get(href.replace(/^#/u, ""));
+    if (!src) throw new Error(`${prefix}: image ${href} has no <binary>`);
+    return { kind: "figure", src };
   };
   const walk = (section: Element, top: boolean) => {
     const children = childElements(section);
@@ -286,9 +302,13 @@ export function parseFb2Chapter(xml: string, prefix: string): Fb2Chapter {
           blocks = [];
         }
         blocks.push(head);
+      } else if (tag === "image") {
+        blocks.push(figure(el));
       } else if (tag === "p") {
+        const inner = childElements(el);
         const { text, noteIds } = collectParagraph(el);
-        if (text) blocks.push({ kind: "par", n: ++n, text, noteIds });
+        if (!text && inner.length === 1 && localName(inner[0]!) === "image") blocks.push(figure(inner[0]!));
+        else if (text) blocks.push({ kind: "par", n: ++n, text, noteIds });
       } else if (tag === "poem") {
         const verses = el.getElementsByTagName("v");
         const lines = Array.from({ length: verses.length }, (_, k) => collectParagraph(verses.item(k)!));

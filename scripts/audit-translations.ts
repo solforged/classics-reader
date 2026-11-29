@@ -697,7 +697,8 @@ export function auditBogdanov(): CheckResult {
       en.set(line.slice(0, tab), line.slice(tab + 1));
     }
     for (const key of en.keys()) {
-      if (!ruPars.has(key) && !/^h\d+$/u.test(key)) errors.push(`Bogdanov ${unit}: English row ${key} has no Russian paragraph`);
+      // Headings h1, h2, … and figures f1, f2, … (alt texts) have no Russian paragraph to pair with.
+      if (!ruPars.has(key) && !/^[hf]\d+$/u.test(key)) errors.push(`Bogdanov ${unit}: English row ${key} has no Russian paragraph`);
     }
     for (const [key, ru] of ruPars) {
       const text = en.get(key);

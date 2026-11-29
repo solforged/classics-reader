@@ -31,6 +31,7 @@ export const TEKTOLOGY_WORKS: readonly TektologyWork[] = [
   { slug: "tektology-appendix-3", key: "a3", file: "tektologiya-1.fb2.zip", prefix: "3. Учение об аналогиях" },
   { slug: "tektology-appendix-4", key: "a4", file: "tektologiya-1.fb2.zip", prefix: "4. О критиках «Тектологии»" },
   { slug: "tektology-5", key: "5", file: "tektologiya-2.fb2.zip", prefix: "Глава V." },
+  { slug: "tektology-6", key: "6", file: "tektologiya-2.fb2.zip", prefix: "Глава VI." },
 ];
 
 /** A tagging unit: one part (FB2 innermost section) of a work, "t1-3" = Chapter 1, part 3, "ta1-1" = Appendix 1. */
@@ -410,16 +411,72 @@ const FIXES: Readonly<Record<string, readonly (readonly [number | string, string
     ["n41", "итоги первым опытом", "итоги первым опытам"],
     ["n42", "жизнеспособности .", "жизнеспособности."],
   ],
+  "tektology-6": [
+    [7, "в 4'/г миллиарда", "в 4½ миллиарда"],
+    [8, "представляет эгрес-сию несравненно", "представляет эгрессию несравненно"],
+    [8, "мозгом, с", "мозгом с"],
+    [14, "происхождение эгрессий.", "происхождение эгрессии."],
+    [15, "такой эгрессий не", "такой эгрессии не"],
+    [18, "примере ато соответствует", "примере это соответствует"],
+    [20, "перевешивает дезасси-миляцию,", "перевешивает дезассимиляцию,"],
+    [21, "прочие. К, L, М…", "прочие, K, L, M…"],
+    [22, "около 2 1/2 километров", "около 2½ километров"],
+    [27, "-лапласов-ской теории", "-лапласовской теории"],
+    [31, "больше»чем", "больше, чем"],
+    [32, "роста орга-низма,", "роста организма,"],
+    [37, "таков случаи социальной", "таков случай социальной"],
+    [38, "тем тире возможность", "тем шире возможность"],
+    [38, "производственных активнестей.", "производственных активностей."],
+    [42, "враге-действие", "враге — действие"],
+    [48, "эгрессии,", "эгрессии."],
+    [54, "jeunesse sa-vait,", "jeunesse savait,"],
+    // 54, 55, 76, 98 and n59 are misreadings traumlibrary shares.
+    [54, "siveillesse", "si vieillesse"],
+    [54, "могла»! —так", "могла»! — так"],
+    [55, "хотя бы даже война", "хотя бы даже войны"],
+    [58, "разных эгрес-сивных", "разных эгрессивных"],
+    [67, "немало дву-центренных и", "немало двуцентренных и"],
+    [70, "то тектологиче-ским парадоксом", "то тектологическим парадоксом"],
+    [70, "к. их", "к их"],
+    [70, "растет-как", "растет — как"],
+    [70, ". Тектоло-гически это", ". Тектологически это"],
+    [76, "механизмов, на которых одни", "механизмов, из которых одни"],
+    [83, "«обо-лочечной»", "«оболочечной»"],
+    [83, "от внешних воздействии", "от внешних воздействий"],
+    [98, "рефлексы-только", "рефлексы — только"],
+    // The excitation spreads from the working centers.
+    [98, "распространяется с ним", "распространяется с них"],
+    [99, "«Ки»", "«Ku»"],
+    [101, "сочетания актив-ностей,", "сочетания активностей,"],
+    [104, "координаты- пространства", "координаты — пространства"],
+    [104, "планет. Солнца", "планет, Солнца"],
+    [110, "гориллы-толстые", "гориллы — толстые"],
+    [113, "идеологий-дегрессивная", "идеологий — дегрессивная"],
+    [120, "древности-как", "древности — как"],
+    [121, "схема родолжает играть", "схема продолжает играть"],
+    [137, "вторая-дегрессивный", "вторая — дегрессивный"],
+    [143, "это дегрессив-ное объединение", "это дегрессивное объединение"],
+    [150, "А-только", "А — только"],
+    [153, "планета-только", "планета — только"],
+    [153, "же де-грессивную «", "же дегрессивную «"],
+    ["n47", "объем. пространства", "объем пространства"],
+    ["n47", "в 2>(2Х2,", "в 2×2×2,"],
+    ["n49", "насекомых-только", "насекомых — только"],
+    // The title of Bogdanov's «Наука об общественном сознании» (1914).
+    ["n59", "общественном знании", "общественном сознании"],
+  ],
 };
 
 /**
- * Errors in the FB2's markup, repaired in its XML before parsing: [wrong, right], where `wrong` must occur exactly once in
- * the file. Book 2's OCR breaks a paragraph wherever a page ends a line, which traumlibrary has whole; it sets Chapter
- * V's subheadings as paragraphs (a)–c) in italic, the numbered illustrations 1–8 of c) as bold run-in heads); and it
- * once reads a semicolon as a note mark, linking note n22, whose text is «Missed footnotetext?».
+ * Errors in the FB2's markup, repaired in its XML before parsing: [wrong, right, count], where `wrong` must occur exactly
+ * `count` times (default once) in the file. Book 2's OCR breaks a paragraph wherever a page ends a line, which
+ * traumlibrary has whole; it sets Chapter V's subheadings as paragraphs (a)–c) in italic, the numbered illustrations 1–8
+ * of c) as bold run-in heads); it once reads a semicolon as a note mark, linking note n22, whose text is «Missed
+ * footnotetext?»; and it prints Bogdanov's «эгрессия» as «агрессия» throughout, where traumlibrary never does.
  */
-const SOURCE_FIXES: Readonly<Partial<Record<TektologyWork["file"], readonly (readonly [string, string])[]>>> = {
+const SOURCE_FIXES: Readonly<Partial<Record<TektologyWork["file"], readonly (readonly [string, string, number?])[]>>> = {
   "tektologiya-2.fb2.zip": [
+    ["агресс", "эгресс", 53],
     // Chapter V, paragraphs broken at a page end.
     ["однородных комплексов;</p><p>конечно", "однородных комплексов; конечно"],
     ["уничтожить эту неоднородность.</p><p>Между", "уничтожить эту неоднородность. Между"],
@@ -449,6 +506,9 @@ const SOURCE_FIXES: Readonly<Partial<Record<TektologyWork["file"], readonly (rea
     ["<p><strong>8. Современные идеалы.</strong> ", "<subtitle>8. Современные идеалы.</subtitle><p>"],
     // Chapter V, the semicolon read as a note mark.
     ['раздражения</emphasis><a l:href="#n22" type="note">[22]</a><emphasis>,</emphasis>', "раздражения</emphasis>;"],
+    // Chapter VI, paragraphs broken at a page end.
+    ["естественной причины;</p><p>дело тут", "естественной причины; дело тут"],
+    ["успело прибавиться:</p><p>старая норма", "успело прибавиться: старая норма"],
   ],
 };
 
@@ -475,6 +535,8 @@ const ADDED_NOTES: Readonly<Record<string, readonly (readonly [number, string])[
   "tektology-appendix-1": [[35, "Королев Л. К. К вопросу об очередных задачах партии // Дискуссионный листок. № 1. С. 15."]],
   // On «относительно 10 обнаружилось повышение жизнеспособности»: the eleventh participant of the transfusions.
   "tektology-5": [[289, "Относительно одного юноши результаты остались невыясненными по случайным причинам."]],
+  // On «в партии, вполне демократической…» in 134, whose mark the FB2 links to editorial commentary (n58) instead.
+  "tektology-6": [[134, "Российская социал-демократия 1904—06 годов."]],
 };
 
 /**
@@ -489,6 +551,8 @@ export const EDITORIAL_NOTES: ReadonlySet<string> = new Set([
   "n_122",
   // Chapter V: the commentary, and n20 (on Hannibal, «Согласно современным данным…»), a footnote of the editors'.
   ...["n4", "n8", "n18", "n19", "n20", "n23", "n27", "n28", "n29", "n31", "n34", "n38", "n43", "n44", "n45"],
+  // Chapter VI: the commentary, among it n58, which the FB2 links from Bogdanov's own note mark in 134 (see ADDED_NOTES).
+  ...["n46", "n48", "n50", "n52", "n55", "n56", "n57", "n58"],
 ]);
 
 export const isEditorialNote = (id: string): boolean => id.startsWith("c_") || EDITORIAL_NOTES.has(id);
@@ -499,6 +563,7 @@ const EDITORIAL_TAILS: Readonly<Record<string, string>> = {
   n39: "Автор прав, но он не детализирует",
   n41: "См. подробнее: Богданов А. А.",
   n42: "Замечание, что «старая» кровь",
+  n51: "Увеличение массы мозга в норме",
 };
 
 const xmlCache = new Map<string, string>();
@@ -510,9 +575,9 @@ async function bookXml(file: TektologyWork["file"]): Promise<string> {
     const sha = new Bun.CryptoHasher("sha256").update(bytes).digest("hex");
     if (sha !== SOURCES[file]![1]) throw new Error(`${file}: SHA-256 ${sha}, expected ${SOURCES[file]![1]}`);
     xml = decodeFb2Zip(bytes);
-    for (const [wrong, right] of SOURCE_FIXES[file] ?? []) {
-      if (xml.split(wrong).length !== 2) throw new Error(`${file}: "${wrong}" does not occur exactly once`);
-      xml = xml.replace(wrong, right);
+    for (const [wrong, right, count = 1] of SOURCE_FIXES[file] ?? []) {
+      if (xml.split(wrong).length !== count + 1) throw new Error(`${file}: "${wrong}" does not occur ${count} time(s)`);
+      xml = xml.replaceAll(wrong, right);
     }
     xmlCache.set(file, xml);
   }
