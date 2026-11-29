@@ -2,7 +2,7 @@
 import "./app.css";
 import { MOVED } from "../../src/sites/registry";
 import { db } from "./db.client";
-import { applyManuscriptAttrs, clearManuscriptAttrs, hasManuscript } from "./manuscript";
+import { applyManuscriptAttrs, clearManuscriptAttrs, ensureManuscriptCss } from "./manuscript";
 import { esc } from "./render";
 import {
   appState,
@@ -19,13 +19,6 @@ import { renderAutoInstall, renderLibrary, renderReaderContents } from "./views/
 const root = document.getElementById("app")!;
 let activeCleanup: (() => void) | null = null;
 let routeSeq = 0;
-let manuscriptCssPromise: Promise<unknown> | null = null;
-
-function ensureManuscriptCss(readerId: string): Promise<unknown> | null {
-  if (!hasManuscript(readerId)) return null;
-  if (!manuscriptCssPromise) manuscriptCssPromise = import("./manuscript.css");
-  return manuscriptCssPromise;
-}
 
 function parseHash(): { path: string; params: URLSearchParams } {
   const raw = location.hash.replace(/^#/, "") || "/";
@@ -96,7 +89,7 @@ async function renderRoute(): Promise<void> {
         import("./views/reader"),
       ]);
       if (seq !== routeSeq) return;
-      applyManuscriptAttrs(readerId, getManuscriptEnabled(), workSlug.split("-")[0]);
+      applyManuscriptAttrs(readerId, getManuscriptEnabled(), workSlug.split("-")[0], workSlug);
       finish(await renderWorkView(root, readerId, workSlug, params.get("cite") ?? undefined, params.get("w") ?? undefined));
       return;
     }

@@ -46,6 +46,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
+:root:not([data-manuscript]) .ms-only { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 
 body {
@@ -77,9 +78,24 @@ input, select { font: inherit; color: inherit; }
 /* ------------------------------------------------------------------ Language script typography */
 :lang(la) { font-feature-settings: "locl" 0; }
 
-:lang(sa-Deva) {
-  font-family: "Noto Serif Devanagari", "Devanagari Sangam MN", "Kohinoor Devanagari", "Mangal", var(--serif);
+/* Devanagari for Sanskrit (packs/san). Tiro Devanagari Sanskrit (designed for the Murty Classical Library of India)
+   covers classical conjuncts, Devanagari Extended, and Vedic accents; unicode-range keeps it lazy-loaded on demand. */
+@font-face {
+  font-family: "Tiro Devanagari Sanskrit";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("@fontsource/tiro-devanagari-sanskrit/files/tiro-devanagari-sanskrit-devanagari-400-normal.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B09;
 }
+:lang(sa-Deva) {
+  font-family: "Tiro Devanagari Sanskrit", "Noto Serif Devanagari", "Devanagari Sangam MN", "Kohinoor Devanagari", "Mangal", var(--serif);
+  font-style: normal;
+  font-variant: normal;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.col.source:lang(sa-Deva) { font-size: 1.12em; line-height: 1.92; }
 
 :lang(lzh) {
   font-family: "Noto Serif TC", "Source Han Serif TC", "Noto Serif CJK TC", "Songti TC", "STSongti-TC-Regular", "PMingLiU", "MingLiU", "AR PL UMing TW", var(--serif);
@@ -1114,6 +1130,11 @@ body.mode-source .row {
   padding-inline-start: 0;
   text-indent: 0;
 }
+/* Sanskrit half-verses (marked by daṇḍas । / ॥) align flush with each other rather than staggering alternate lines. */
+.col.source:lang(sa-Deva) .stanza:not(.stichic) .l:nth-child(even of .l),
+.col.source:lang(sa-Latn) .stanza:not(.stichic) .l:nth-child(even of .l) {
+  padding-inline-start: 1.2em;
+}
 .lnum {
   position: absolute;
   left: -2.4rem;
@@ -1337,7 +1358,48 @@ body.mode-veil .row.is-peeked .col.translation {
   border-bottom: 1px solid var(--border);
 }
 .an:last-child { border-bottom: 0; margin-bottom: 0; }
+.scholia-head h2 .title-translit {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.82em;
+  color: var(--muted);
+  margin-left: 0.25rem;
+}
+.sandhi-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+  margin: 0 0 0.65rem;
+  padding: 0.45rem 0.65rem;
+  background: color-mix(in srgb, var(--surface-2) 60%, var(--bg));
+  border-left: 2px solid var(--accent-line);
+}
+.sandhi-parts {
+  font-size: 1.04rem;
+  line-height: 1.55;
+  color: var(--fg);
+}
+.sandhi-plus {
+  color: var(--faint);
+  font-family: var(--serif);
+  font-size: 0.85em;
+}
+.sandhi-translit {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.an .translit {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
 .an .seg { font-style: italic; color: var(--muted); font-size: 0.9rem; margin-bottom: 0.1rem; }
+.an .seg [lang="sa-Deva"] { font-style: normal; color: var(--fg); font-size: 0.98rem; }
 .an .lemma { font-size: 1.25rem; font-weight: 600; }
 .an .lemma a { color: inherit; text-decoration: none; }
 .an .lemma a:hover { color: var(--accent); }

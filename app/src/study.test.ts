@@ -377,11 +377,51 @@ describe("web shell pure HTML renderers", () => {
     expect(html).toContain("is-current");
   });
 
-  test("Sanskrit display script conversion and searchContext work in browser-safe pack", () => {
+  test("Sanskrit display script conversion, Devanagari default, and searchContext work in browser-safe pack", () => {
+    expect(sanPack.defaultScript).toBe("deva");
     expect(sanPack.scripts?.[0]?.convert("dharmakṣetre kurukṣetre")).toBe("धर्मक्षेत्रे कुरुक्षेत्रे");
+    expect(sanPack.scripts?.[0]?.convert("agnim īḻe purohitaṃ")).toBe("अग्निम् ईळे पुरोहितं");
     const q = buildFtsQuery("saṃjaya", sanPack.searchKey, sanPack.searchContext, "src");
     const q2 = buildFtsQuery("sañjaya", sanPack.searchKey, sanPack.searchContext, "src");
     expect(q.ftsQuery).toBe(q2.ftsQuery);
+  });
+
+  test("renderWordPanelBody renders Sanskrit sandhi strip, IAST transliteration, and lang-tagged dictionary headwords", () => {
+    const sanSite: PackedSiteMeta = {
+      ...site,
+      id: "rigveda",
+      sides: [
+        { id: "sa", role: "source", label: "Sanskrit" },
+        { id: "en", role: "translation", label: "English", lang: "en" },
+      ],
+    };
+    const html = renderWordPanelBody({
+      readerId: "rigveda",
+      workSlug: "mandala-1",
+      cite: "1.1",
+      tokIdx: 6,
+      word: "ratnadhātamam",
+      site: sanSite,
+      pack: sanPack,
+      analyses: [
+        { id: 1, lemmaId: 10, lemma: "ratna", homograph: "", morph: "NOUN Case=Cpd|Gender=Neut", src: "e", seg: "ratna", count: 42 },
+        { id: 2, lemmaId: 11, lemma: "dhātama", homograph: "", morph: "ADJ Case=Acc|Gender=Masc|Number=Sing", src: "e", seg: "dhātamam", count: 5 },
+      ],
+      dicts: {
+        ratna: { entries: { dcs: [{ head: "ratna", sections: [{ grammar: "n.", senses: [{ gloss: "treasure, jewel" }] }] }] } },
+        dhātama: { entries: { dcs: [{ head: "dhātama", sections: [{ grammar: "adj.", senses: [{ gloss: "bestowing most richly" }] }] }] } },
+      },
+      partDicts: {},
+      paradigms: {},
+      vocab: {},
+      cards: [],
+      showTranslit: true,
+    });
+    expect(html).toContain('class="sandhi-strip"');
+    expect(html).toContain('<span lang="sa-Latn">ratna</span><span class="sandhi-plus" aria-hidden="true"> + </span><span lang="sa-Latn">dhātamam</span>');
+    expect(html).toContain('<span class="sandhi-translit">ratna + dhātamam</span>');
+    expect(html).toContain('<span class="reading translit">ratna</span>');
+    expect(html).toContain('<b class="entry-headword" lang="sa-Latn" data-entry-ui>ratna</b>');
   });
 
   test("renderRowHtml handles Genesis empty-line chapter headings and single-side untranslated works", () => {

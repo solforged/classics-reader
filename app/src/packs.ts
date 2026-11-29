@@ -65,19 +65,24 @@ export function loadLanguagePack(packIdOrCode: string): Promise<LanguagePack> {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Display script switching, per reader at runtime
+// Display script switching, per language pack (with per-reader override fallback) at runtime
 
+const BASE_SCRIPT = "__base__";
 const originals = new WeakMap<Text, string>();
 
 export function activeDisplayScript(readerId: string, pack: LanguagePack): DisplayScript | undefined {
   if (!pack.scripts?.length) return undefined;
-  const saved = localStorage.getItem(`${readerId}-script`);
-  return pack.scripts.find((s) => s.id === saved);
+  const saved = localStorage.getItem(`${readerId}-script`) ?? localStorage.getItem(`script-${pack.code}`);
+  if (saved === BASE_SCRIPT) return undefined;
+  if (saved) return pack.scripts.find((s) => s.id === saved);
+  if (pack.defaultScript) return pack.scripts.find((s) => s.id === pack.defaultScript);
+  return undefined;
 }
 
-export function setDisplayScript(readerId: string, scriptId: string): void {
-  if (scriptId) localStorage.setItem(`${readerId}-script`, scriptId);
-  else localStorage.removeItem(`${readerId}-script`);
+export function setDisplayScript(readerId: string, scriptId: string, pack?: LanguagePack): void {
+  const value = scriptId || BASE_SCRIPT;
+  localStorage.setItem(`${readerId}-script`, value);
+  if (pack) localStorage.setItem(`script-${pack.code}`, value);
 }
 
 function collectTextNodes(el: Element): Text[] {

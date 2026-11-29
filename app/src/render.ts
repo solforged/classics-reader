@@ -205,10 +205,12 @@ export interface WordPanelRenderInput {
   paradigms: Readonly<Record<string, Paradigm[]>>;
   vocab: Readonly<Record<string, VocabStateRecord>>;
   cards: readonly SavedCardRecord[];
+  /** Show the stored spelling (e.g. IAST) quietly beside display-script text (e.g. Devanagari). */
+  showTranslit?: boolean;
 }
 
 export function renderWordPanelBody(input: WordPanelRenderInput): string {
-  const { readerId, workSlug, cite, tokIdx, word, contextGloss, site, pack, analyses, dicts, partDicts, paradigms, vocab, cards } = input;
+  const { readerId, workSlug, cite, tokIdx, word, contextGloss, site, pack, analyses, dicts, partDicts, paradigms, vocab, cards, showTranslit } = input;
   const glossHtml = contextGloss ? `<p lang="en"><strong>In context:</strong> ${esc(contextGloss)}</p>` : "";
   if (!analyses.length) {
     const q = encodeURIComponent(word);
@@ -281,8 +283,12 @@ export function renderWordPanelBody(input: WordPanelRenderInput): string {
       + `${savedHere ? "✓ Saved" : "Save passage"}${otherCards > 0 && !savedHere ? ` (${otherCards})` : ""}</button>`;
 
     const lemmaHref = `#/${esc(readerId)}/lemma/${first.lemmaId}`;
-    const readingTag = hit?.reading ? ` <span class="reading">${esc(hit.reading)}</span>` : "";
-    const seg = words.length ? `<div class="seg" lang="${esc(pack.code)}">${esc(words.join(" / "))}</div>` : "";
+    const readingTag = hit?.reading
+      ? ` <span class="reading">${esc(hit.reading)}</span>`
+      : (showTranslit ? ` <span class="reading translit">${esc(first.lemma)}</span>` : "");
+    const seg = words.length
+      ? `<div class="seg"><span lang="${esc(pack.code)}">${esc(words.join(" / "))}</span>${showTranslit ? ` <span class="translit">${esc(words.join(" / "))}</span>` : ""}</div>`
+      : "";
     const occurs = first.count
       ? `<div class="meta">${first.count.toLocaleString("en")} occurrence${first.count === 1 ? "" : "s"} · `
         + `<a href="${lemmaHref}">concordance</a>`
@@ -304,8 +310,18 @@ export function renderWordPanelBody(input: WordPanelRenderInput): string {
     </div>`;
   });
 
+  const segParts = enclitic && !candidates
+    ? analyses.map((a) => a.seg || a.lemma).filter(Boolean)
+    : [];
+  const sandhiStrip = segParts.length > 1
+    ? `<div class="sandhi-strip" aria-label="Word breakdown">
+        <span class="sandhi-parts">${segParts.map((p) => `<span lang="${esc(pack.code)}">${esc(p)}</span>`).join('<span class="sandhi-plus" aria-hidden="true"> + </span>')}</span>
+        ${showTranslit ? `<span class="sandhi-translit">${esc(segParts.join(" + "))}</span>` : ""}
+      </div>`
+    : "";
+
   const note = enclitic
-    ? `<p class="props">This written form combines ${combined} grammatical words.</p>`
+    ? `${sandhiStrip}<p class="props">This written form combines ${combined} grammatical words.</p>`
     : candidates
       ? `<p class="props">Possible analyses (the edition does not annotate this word):</p>`
       : "";

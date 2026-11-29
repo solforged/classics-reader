@@ -109,4 +109,6 @@ export interface LanguagePack {
   scriptLabel?: string;
   /** Other scripts the reader can display; absent when text is shown only as stored. */
   scripts?: readonly DisplayScript[];
+  /** DisplayScript `id` to activate by default when the reader has no saved script preference. */
+  defaultScript?: string;
 }

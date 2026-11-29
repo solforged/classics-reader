@@ -23,7 +23,7 @@ function walkRelativeFiles(root: string, rel = ""): string[] {
  *  Drops unused sqlite-wasm worker stubs and rare/corpus-specific font subsets from first-visit install. */
 const SKIP_PRECACHE_RE = new RegExp([
   "(?:^|/)sqlite3-(?:worker1|opfs-async-proxy)-",
-  "(?:^|/)(?:im-fell-english|uncial-antiqua|Monomakh-Regular|NotoSansGothic)-",
+  "(?:^|/)(?:im-fell-english|uncial-antiqua|tiro-devanagari-sanskrit|Monomakh-Regular|NotoSansGothic)-",
   "(?:^|/)eb-garamond-(?:latin-ext|greek|greek-ext|cyrillic|cyrillic-ext|vietnamese)-",
 ].join("|"), "i");
 

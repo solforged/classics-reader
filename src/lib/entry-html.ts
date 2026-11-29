@@ -95,8 +95,8 @@ function articleHtml(pack: LanguagePack, dict: Dictionary, article: Article, mor
     }
     return `<section class="entry-section">${source}</section>`;
   }).join("");
-  // A right-to-left language's headword carries its code, which sets its direction and font (app/src/app.css).
-  const attrs = pack.dir ? ` lang="${pack.code}"` : "";
+  // A right-to-left or script-switching language's headword carries its code for direction, font, and script conversion.
+  const attrs = pack.dir || pack.scripts?.length ? ` lang="${pack.code}"` : "";
   return `<article class="dict-article"><b class="entry-headword"${attrs} data-entry-ui>${esc(article.head)}</b>${blocks}</article>`;
 }
 
