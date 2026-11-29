@@ -676,7 +676,7 @@ async function renderReviewPane(pane: HTMLElement, options: { lang?: string }): 
         ${totalSaved > 0
           ? `<p class="muted">${totalSaved} saved ${totalSaved === 1 ? "passage" : "passages"} scheduled for later.</p>
              <p><button class="rule-btn" type="button" id="rv-practice">Practice saved (${totalSaved})</button></p>`
-          : `<p class="muted">While reading any text, click a word and select <em>Save passage</em> in the margin to build contextual review cards.</p>`}
+          : `<p class="muted">While reading any text, click a word and select <em>Save word</em> or <em>Save form</em> in the margin to build contextual review cards.</p>`}
       </div>`;
       pane.querySelector("#rv-practice")?.addEventListener("click", () => void loadQueue(true));
       return;
@@ -724,22 +724,31 @@ async function renderReviewPane(pane: HTMLElement, options: { lang?: string }): 
       item.excerpt.cite,
     );
 
+    const isForm = item.card.kind === "form";
+    const parseHtml = morphLabel
+      ? `${esc(morphLabel.form || morphLabel.pos)}${morphLabel.form ? ` <span class="muted" style="font-style:italic">${esc(morphLabel.pos)}</span>` : ""}`
+      : "";
     pane.innerHTML = `<div class="workbook">
       <div class="wb-progress">
-        <span>Card ${idx + 1} of ${queue.length}${practiceAll ? " · Practice" : ""} · ${esc(item.langName)}</span>
+        <span>Card ${idx + 1} of ${queue.length}${practiceAll ? " · Practice" : ""} · ${isForm ? "Form" : "Word"} · ${esc(item.langName)}</span>
         <span>${esc(citeLabel)}</span>
       </div>
       <p class="wb-prompt" lang="${esc(item.langCode)}"${item.langDir ? ` dir="${item.langDir}"` : ""}>
         ${esc(item.excerpt.before)}<span class="wb-target">${esc(item.excerpt.match)}</span>${esc(item.excerpt.after)}
       </p>
+      <p class="wb-ask">${isForm
+        ? `Parse this form of ${lemmaHtml}${item.gloss ? ` <span class="muted">(${esc(item.gloss)})</span>` : ""}`
+        : "What does the highlighted word mean here?"}</p>
       ${!revealed
         ? `<p><button class="rule-btn primary" type="button" id="rv-reveal">Show answer <span class="kbd-hint" style="margin-left:0.35rem;border-color:currentColor;color:inherit">Space</span></button></p>`
         : `<div style="border-top:1px solid var(--border);padding-top:0.9rem">
             <p style="margin:0 0 0.25rem;font-size:1.22rem">
-              ${lemmaHtml}
-              ${morphLabel ? ` <span class="muted" style="font-style:italic">${esc(morphLabel.pos)}${morphLabel.form ? ` · ${esc(morphLabel.form)}` : ""}</span>` : ""}
+              ${isForm
+                ? parseHtml
+                : `${lemmaHtml}${morphLabel ? ` <span class="muted" style="font-style:italic">${esc(morphLabel.pos)}${morphLabel.form ? ` · ${esc(morphLabel.form)}` : ""}</span>` : ""}`}
             </p>
-            ${item.gloss ? `<p style="margin:0.2rem 0 0.55rem">${esc(item.gloss)}</p>` : ""}
+            ${item.gloss && !isForm ? `<p style="margin:0.2rem 0 0.55rem">${esc(item.gloss)}</p>` : ""}
+            ${item.card.userNote ? `<p class="wb-note">${esc(item.card.userNote)}</p>` : ""}
             ${item.translation ? `<p class="wb-tr-peek">${esc(item.translation)}</p>` : ""}
             <div class="wb-meta">
               <a href="${readHref}">Open passage</a>

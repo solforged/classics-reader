@@ -151,6 +151,9 @@ export interface VocabStateRecord {
   updatedAt: number | null;
 }
 
+/** A word card asks what the word means here; a form card asks how to parse this form of it. */
+export type CardKind = "word" | "form";
+
 export interface SavedCardRecord {
   id: number;
   lang: string;
@@ -160,6 +163,7 @@ export interface SavedCardRecord {
   workSlug: string;
   cite: string;
   tokIdx: number;
+  kind: CardKind;
   morphUd: string | null;
   userNote: string | null;
   dueAt: number | null;
@@ -430,6 +434,7 @@ export interface WorkerMethods {
     workSlug: string;
     cite: string;
     tokIdx: number;
+    kind: CardKind;
     morphUd: string | null;
     userNote?: string | null;
   }) => { card: SavedCardRecord; dueReviewCount: number };
