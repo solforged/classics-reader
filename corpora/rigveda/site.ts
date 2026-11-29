@@ -97,6 +97,7 @@ export const MANDALAS: readonly MandalaSpec[] = [
 ];
 
 const CC_BY = '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>';
+const CC_BY_SA = '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>';
 const CC_BY_NC_SA = '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>';
 
 const collections: CollectionInfo[] = MANDALAS.map((m) => ({
@@ -128,7 +129,9 @@ export const site: ReaderSite = {
   eyebrow: "Ṛgvedasaṃhitā · Ten Maṇḍalas · 1,028 Hymns",
   lede: "The complete Ṛgvedasaṃhitā across all ten Maṇḍalas (1,028 hymns, 10,552 stanzas) in Sanskrit alongside Ralph T. H. Griffith’s English translation. " +
     "Click any Sanskrit word for its sandhi breakdown, lemma, Vedic grammar, and dictionary entry, or jump directly by citation (e.g. RV 1.1.1, RV 10.129.1).",
-  credits: `Sanskrit morphology, lemmas and dictionary: Oliver Hellwig, Digital Corpus of Sanskrit (2010–2024), ${CC_BY}. ` +
+  credits: `Sanskrit morphology, lemmas and primary dictionary: Oliver Hellwig, Digital Corpus of Sanskrit (2010–2024), ${CC_BY}. ` +
+    `Additional dictionaries: Arthur Anthony Macdonell, <i>A Practical Sanskrit Dictionary</i> (1893), and A. A. Macdonell &amp; A. B. Keith, ` +
+    `<i>Vedic Index of Names and Subjects</i> (1912), public domain texts via Cologne Digital Sanskrit Dictionaries (${CC_BY_SA}). ` +
     `Canonical Śākala Saṃhitā stanza layout (Theodor Aufrecht, 1877), hymn addressees (${CC_BY}), and English translation ` +
     `(Ralph T. H. Griffith, <i>The Hymns of the Rigveda</i>, 2nd ed., 1896, public domain): VedaWeb (Cologne Center for eHumanities), ` +
     `text and translation encodings ${CC_BY_NC_SA}.`,

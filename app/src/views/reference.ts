@@ -228,7 +228,7 @@ export async function renderLemmaDetail(root: HTMLElement, readerId: string, lem
     parts: partsMap,
     properNoun: data.lemma.upos === "PROPN",
     fullTitles: true,
-    citeHref: (w, c) => `#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(w)}?cite=${encodeURIComponent(c)}`,
+    citeHref: (w, c, r = readerId) => `#/${encodeURIComponent(r)}/read/${encodeURIComponent(w)}?cite=${encodeURIComponent(c)}`,
   });
 
   const paradigmsHtml = pack.tables && data.paradigms.length

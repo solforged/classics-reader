@@ -49,8 +49,10 @@ export const site: ReaderSite = {
   eyebrow: "Bhagavadgītā · Eighteen chapters",
   lede: "The Bhagavadgītā in Sanskrit with a facing English translation, across all eighteen chapters. " +
     "Click any Sanskrit word for its lemma, grammar and dictionary entry, including the words joined by sandhi or in compounds.",
-  credits: "Sanskrit annotation, chapters 3–18 text and dictionary: Oliver Hellwig, Digital Corpus of Sanskrit (2010–2024), " +
+  credits: "Sanskrit annotation, chapters 3–18 text and primary dictionary: Oliver Hellwig, Digital Corpus of Sanskrit (2010–2024), " +
     '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. ' +
+    "Additional dictionary: Arthur Anthony Macdonell, <i>A Practical Sanskrit Dictionary</i> (1893), public domain via Cologne Digital Sanskrit Dictionaries, " +
+    '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. ' +
     "DCS morphology has been adapted for this reader, and three lemmas with damaged encoding are repaired. " +
     "English and chapters 1–2 Sanskrit: Annie Besant, The Bhagavad-Gita, fourth edition (1922), public domain, via Wikisource. " +
     "The English wording is retained; translator’s footnotes are omitted.",

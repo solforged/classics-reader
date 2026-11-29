@@ -36,6 +36,8 @@ export interface Dictionary {
   collapsed?: boolean;
   /** Shown only when the dictionary with this id has no entries. */
   fallbackFor?: string;
+  /** For `style: "names"`, render even when the corpus tags proper names as common nouns/adjectives (e.g. DCS Sanskrit). */
+  anyPos?: boolean;
   /** Abbreviation → expansion, marked up with <abbr> in grammar notes, glosses and examples. */
   abbreviations?: Readonly<Record<string, string>>;
   /** Abbreviations expanded only in grammar notes (where "m." means masculine, not something else). */
