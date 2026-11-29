@@ -32,7 +32,6 @@ import { Annotator, type Occurrence } from "./lib/annotate";
 import { parseUnit } from "./lib/conllu";
 import { countWords, parseOpenITI, type OitiRow } from "./lib/openiti";
 import { readPinned } from "./lib/pins";
-import { dropRedundantSegments } from "./lib/search";
 import { DATA, loadUnits, noteHtml, readEnglish, readNotes, type UnitInfo } from "./lib/units";
 import { site } from "./site";
 import { CONLLU_SHA, DERIVED, OPENITI, WIKTIONARY_SHA } from "./sources";
@@ -222,15 +221,12 @@ for (const work of works) {
 }
 await outputs.writeShards("lex", records);
 await concordance.write(outputs, glossFor);
-const segments = await dropRedundantSegments(join(outputs.public, "search.json"));
-
 for (const [slug, tally] of an.tallies) {
   const missing = topMissing(tally.missing, 15).map(([lemma, n]) => `${lemma} ${n}`).join(", ");
   console.log(`${slug}: written words ${tally.written} (${tally.multiword} with clitics), syntactic words ${tally.words}, names ${tally.names}, foreign ${tally.foreign}`);
   console.log(`${slug}: common words with an entry: ${tally.commonWithEntry} of ${tally.common} (${tally.common ? ((100 * tally.commonWithEntry) / tally.common).toFixed(2) : "–"}%); ` +
     `lemmas ${tally.covered.size} of ${tally.lemmas.size}; lemmas without an entry: ${tally.missing.size}, most frequent: ${missing}`);
 }
-console.log(`search segments kept (clitic clusters): ${segments.kept}, dropped (vocalization only): ${segments.dropped}`);
 const allRows = works.flatMap((work) => work.rows);
 console.log(`rows: ${allRows.length} (${allRows.filter((row) => row.continues).length} carrying on the paragraph before); ` +
   `translator's notes: ${[...rowNotes.values()].reduce((sum, list) => sum + list.length, 0)}; lemmas ${byLemma.size} (${withRoot} with a root); ` +

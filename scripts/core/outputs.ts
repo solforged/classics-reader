@@ -1,51 +1,15 @@
-// Shared by every reader's build: writes what the pages and the word panel read, under generated/<id>/.
+// Shared by every reader's build: writes what scripts/pack.ts packs for the app, under generated/<id>/.
 //   data/works/<slug>.json   aligned rows, analyses, notes, intro per work
-//   data/lexicon.json        lemma frequencies and concordance (build-time only)
-//   public/lex/<shard>.json  dictionary records (src/lib/dict.ts), fetched by the word panel
+//   data/lexicon.json        lemma frequencies and concordance
+//   public/lex/<shard>.json  dictionary records (src/lib/dict.ts)
 //   public/para/<shard>.json inflection tables (src/lib/paradigm.ts)
-//   public/search.json       full-text search index
-// static/ (favicon) is copied into public/.
-import { cp, mkdir, rm } from "node:fs/promises";
+import { mkdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { parseMorph } from "../../src/lib/morph";
 import type { SideSpec } from "../../src/sites/types";
-import { writeStaticShards } from "./static-shards";
-import {
-  sourceUnits, textUnits, type Analysis, type LemmaStat, type Row, type SearchRow, type SearchText, type Segment,
-  type Work,
-} from "./types";
+import { sourceUnits, type Analysis, type LemmaStat, type Row, type Work } from "./types";
 
 export const ROOT = join(import.meta.dir, "..", "..");
-
-/**
- * A source side's search text: units and lines joined with " / ". Written forms whose edition analyses give the
- * words differently (sandhi, compounds: parayopetāste = parayā upetāḥ te) add a segment [start, end, words] over the
- * text, so a query in the separate words finds the written form.
- */
-function sourceSearchText(row: Row, side: string, analyses: readonly Analysis[]): SearchText {
-  let text = "";
-  const segments: Segment[] = [];
-  sourceUnits(row, side).forEach((unit, u) => unit.lines.forEach((line, l) => {
-    if (u || l) text += " / ";
-    for (const piece of line) {
-      if (typeof piece === "string") {
-        text += piece;
-        continue;
-      }
-      const words = piece[1].map((id) => analyses[id]!).filter((a) => a[2] === "e" && a[3]).map((a) => a[3]!).join(" ");
-      const start = text.length;
-      text += piece[0];
-      if (words && words !== piece[0]) segments.push([start, text.length, words]);
-    }
-  }));
-  return segments.length ? [text, segments] : text;
-}
-
-function searchRow(slug: string, row: Row, sides: readonly SideSpec[], analyses: readonly Analysis[]): SearchRow {
-  return [slug, row.id, sides.map((side) => side.role === "source"
-    ? sourceSearchText(row, side.id, analyses)
-    : textUnits(row, side.id).map((u) => u.lines.join(" / ")).join(" / "))];
-}
 
 export class Outputs {
   private readonly root: string;
@@ -58,22 +22,28 @@ export class Outputs {
     this.public = join(this.root, "public");
   }
 
-  /** Empties the outputs and copies the static assets. */
+  /** Empties the outputs. */
   async reset(): Promise<void> {
     await rm(this.root, { recursive: true, force: true });
     for (const dir of [join(this.data, "works"), join(this.public, "lex"), join(this.public, "para")]) {
       await mkdir(dir, { recursive: true });
     }
-    await cp(join(ROOT, "static"), this.public, { recursive: true });
   }
 
   async writeWork(work: Work): Promise<void> {
     await Bun.write(join(this.data, "works", `${work.slug}.json`), JSON.stringify(work));
   }
 
-  /** Records keyed by the pack's fold(lemma), split into shard files. */
+  /** Records keyed by the pack's fold(lemma), one shard file per first code point. */
   async writeShards(dir: "lex" | "para", records: ReadonlyMap<string, unknown>): Promise<void> {
-    await writeStaticShards(this.root, dir, records);
+    const shards = new Map<string, Record<string, unknown>>();
+    for (const [key, value] of records) {
+      const name = key.codePointAt(0)?.toString(16) ?? "0";
+      let shard = shards.get(name);
+      if (!shard) shards.set(name, shard = Object.create(null) as Record<string, unknown>);
+      shard[key] = value;
+    }
+    for (const [name, shard] of shards) await Bun.write(join(this.public, dir, `${name}.json`), JSON.stringify(shard));
   }
 }
 
@@ -129,14 +99,13 @@ function excerpt(line: string, start: number, end: number, context: number): str
   return `${left}⟦${line.slice(start, end)}⟧${right}`;
 }
 
-/** Full-text search rows and the lexicon's frequencies and concordance lines. Source sides supply the words. */
+/** The lexicon's frequencies and concordance lines. Source sides supply the words. */
 export class Concordance {
-  private readonly search: SearchRow[] = [];
   private readonly lemmas = new Map<string, Map<string, LemmaBucket>>();
   private occurrence = 0;
   private readonly sources: readonly string[];
 
-  constructor(private readonly sides: readonly SideSpec[], private readonly options: ConcordanceOptions = {}) {
+  constructor(sides: readonly SideSpec[], private readonly options: ConcordanceOptions = {}) {
     this.sources = sides.filter((side) => side.role === "source").map((side) => side.id);
   }
 
@@ -144,7 +113,6 @@ export class Concordance {
   addWork(slug: string, rows: readonly Row[], analyses: readonly Analysis[]): WorkCounts {
     const counts: WorkCounts = { words: 0, parsed: 0, annotated: 0 };
     for (const row of rows) {
-      this.search.push(searchRow(slug, row, this.sides, analyses));
       for (const u of this.sources.flatMap((side) => sourceUnits(row, side))) {
         for (const [l, line] of u.lines.entries()) {
           // Numbered verse cites its line (1.742), which the reader finds inside the row; other units cite the row.
@@ -203,13 +171,12 @@ export class Concordance {
     return this.lemmas.size;
   }
 
-  /** Writes search.json and lexicon.json. `glossFor` gives a lemma's full gloss; the lexicon keeps 70 characters. */
+  /** Writes lexicon.json. `glossFor` gives a lemma's full gloss; the lexicon keeps 70 characters. */
   async write(
     outputs: Outputs,
     glossFor: (lemma: string, morph: string) => string,
     classFor: (lemma: string, morph: string) => string | undefined = () => "",
   ): Promise<void> {
-    await Bun.write(join(outputs.public, "search.json"), JSON.stringify(this.search));
     const lexicon: LemmaStat[] = [];
     for (const [lemma, buckets] of this.lemmas) {
       const groups = new Map<string, LemmaBucket & { classes: Set<string> }>();

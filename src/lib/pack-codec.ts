@@ -1017,10 +1017,7 @@ export function decodeCompressedBlock<T>(
 /** True when text uses CJK characters without spaces (e.g. Classical Chinese), where FTS5 unicode61 needs char breaks. */
 const CJK_RUN = /\p{Script=Han}/gu;
 
-/**
- * Produces the folded search string for a row's source text plus any segmented/unsandhied forms
- * (matching `scripts/core/outputs.ts` `sourceSearchText`).
- */
+/** Produces the folded search string for a row's source text plus any segmented/unsandhied forms. */
 export function rowSearchSource(
   row: Row,
   sourceSideIds: readonly string[],
