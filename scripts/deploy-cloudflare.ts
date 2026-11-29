@@ -9,6 +9,7 @@
 //   bun run deploy:cloudflare --prune-r2   prune obsolete pack files from R2 after uploading catalog.json
 //   bun run deploy:cloudflare --preview    deploy a preview branch to Pages without packing or modifying live R2 packs
 //   bun run deploy:cloudflare --stage-only stage dist/cloudflare/ without publishing to R2 or calling wrangler
+//   bun run deploy:cloudflare --allow-catalog-removals   allow intentional removal of live readers or works
 //
 // Environment:
 //   CLOUDFLARE_API_TOKEN  Cloudflare API token with Account -> Cloudflare Pages: Edit
@@ -33,6 +34,7 @@ const skipBuild = args.has("--no-build");
 const preview = args.has("--preview");
 const stageOnly = args.has("--stage-only");
 const pruneR2 = args.has("--prune-r2");
+const allowCatalogRemovals = args.has("--allow-catalog-removals");
 
 const project = process.env.CF_PAGES_PROJECT ?? "classics-reader";
 const packsUrl = process.env.PACKS_URL ?? "https://packs.solforged.io/";
@@ -66,7 +68,7 @@ if (!preview && !stageOnly) {
   if (!r2) {
     throw new Error("R2 credentials are required (R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_ACCOUNT_ID).");
   }
-  await publishPacksToR2({ packsDir: join(ROOT, "dist", "packs"), ...r2, prune: pruneR2 });
+  await publishPacksToR2({ packsDir: join(ROOT, "dist", "packs"), ...r2, prune: pruneR2, allowCatalogRemovals });
   console.log(`published packs to Cloudflare R2 (${packsUrl})`);
 }
 

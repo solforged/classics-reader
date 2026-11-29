@@ -37,3 +37,8 @@ run = "bun run pack"
 [tasks."deploy:cloudflare"]
 description = "Publish packs to R2 and deploy the app to Cloudflare Pages"
 run = "bun run deploy:cloudflare"
+
+[tasks.deploy]
+description = "Deploy to production with credentials from 1Password"
+tools.fnox = "1.50.0"
+run = "fnox -c ./fnox.local.toml exec -P production --no-defaults --if-missing error --redact -- bun run deploy:cloudflare"
