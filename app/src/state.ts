@@ -42,6 +42,14 @@ export function isReaderInstalled(readerId: string): boolean {
   return appState.installedSet.has(`corpus-${readerId}.db`);
 }
 
+/**
+ * What a downloaded text is to the reader: "Offline" when OPFS keeps it across visits, only "Downloaded" when
+ * this window holds it in memory until it closes.
+ */
+export function savedLabel(): "Offline" | "Downloaded" {
+  return appState.bootInfo?.storageMode === "memory" ? "Downloaded" : "Offline";
+}
+
 export function isCollectionInstalled(readerId: string, collectionId: string): boolean {
   const rec = getInstalledPack(`corpus-${readerId}.db`);
   if (!rec) return false;

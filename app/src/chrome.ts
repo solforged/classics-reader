@@ -1,6 +1,6 @@
 // Shared top bar, unified ⌘K command/jump palette, and offline storage modal.
 import type { LanguagePack } from "../../src/lang/types";
-import { resolveCite, type CiteWork } from "../../src/lib/cite";
+import { formatCite, resolveCite, type CiteWork } from "../../src/lib/cite";
 import { db } from "./db.client";
 import { hasManuscript, manuscriptModeLabel, manuscriptModeToast, toggleManuscript } from "./manuscript";
 import { activeDisplayScript, setDisplayScript } from "./packs";
@@ -13,6 +13,7 @@ import {
   isReaderInstalled,
   readerEntryHash,
   removeCollectionPack,
+  savedLabel,
   syncInstalled,
   toast,
   toggleTheme,
@@ -39,8 +40,8 @@ export function renderTopbar(options: TopbarOptions): string {
   const crumbsHtml = options.crumbs.map((c, i) => {
     const sep = i > 0 ? '<span class="sep" aria-hidden="true">›</span>' : "";
     const inner = c.href
-      ? `<a href="${c.href}">${esc(c.label)}</a>`
-      : `<span class="here">${esc(c.label)}</span>`;
+      ? `<a href="${c.href}" dir="auto" title="${esc(c.label)}">${esc(c.label)}</a>`
+      : `<span class="here" dir="auto" title="${esc(c.label)}">${esc(c.label)}</span>`;
     return `${sep}${inner}`;
   }).join("");
 
@@ -353,10 +354,10 @@ export function openCommandPalette(): void {
         const res = resolveCite(q, citeWorks);
         if (res) {
           const targetWork = ctx.works.find((w) => w.slug === res.work.slug);
-          const label = `${targetWork?.title ?? res.work.slug}${res.cite ? ` ${res.cite}` : ""}`;
+          const title = targetWork?.title ?? res.work.slug;
           out.push({
-            title: `Go to ${label}`,
-            hint: "Citation",
+            title: `Go to ${res.cite ? formatCite(res.work, res.cite) : title}`,
+            hint: res.cite ? title : "Citation",
             run: () => {
               if (res.work.slug === ctx.workSlug && res.cite && ctx.onJumpWorkCite) {
                 ctx.onJumpWorkCite(res.cite);
@@ -385,8 +386,8 @@ export function openCommandPalette(): void {
         const res = resolveCite(q, otherWorks);
         if (res) {
           out.push({
-            title: `Go to ${res.work.title}${res.cite ? ` ${res.cite}` : ""}`,
-            hint: res.work.readerShortName,
+            title: `Go to ${res.cite ? formatCite(res.work, res.cite) : res.work.title}`,
+            hint: res.cite ? `${res.work.readerShortName} · ${res.work.title}` : res.work.readerShortName,
             run: () => {
               const qs = res.cite ? `?cite=${encodeURIComponent(res.cite)}` : "";
               go(`#/${encodeURIComponent(res.work.readerId)}/read/${encodeURIComponent(res.work.slug)}${qs}`);
@@ -429,9 +430,9 @@ export function openCommandPalette(): void {
         const offlineNote = cols?.length
           ? (() => {
             const n = cols.filter((c) => isCollectionInstalled(r.id, c.id)).length;
-            return n === cols.length ? " · Offline" : n > 0 ? ` · ${n}/${cols.length} offline` : "";
+            return n === cols.length ? ` · ${savedLabel()}` : n > 0 ? ` · ${n}/${cols.length} ${savedLabel().toLowerCase()}` : "";
           })()
-          : (isReaderInstalled(r.id) ? " · Offline" : "");
+          : (isReaderInstalled(r.id) ? ` · ${savedLabel()}` : "");
         out.push({
           title: r.name,
           hint: `${r.language}${offlineNote}`,
@@ -553,7 +554,7 @@ export function openStorageModal(): void {
 
     const rowsHtml = corpusPacks.length
       ? `<table class="ruled-table">
-          <thead><tr><th>Reader</th><th class="num">Size</th><th class="num"></th></tr></thead>
+          <thead><tr><th>Reader</th><th class="num" title="Unpacked size; downloads are compressed and smaller">On device</th><th class="num"></th></tr></thead>
           <tbody>
             ${corpusPacks.map((p) => {
               const cat = appState.catalog?.readers.find((r) => r.id === p.packId);

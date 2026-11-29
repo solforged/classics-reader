@@ -78,7 +78,8 @@ function renderSourceUnit(
 
   if (u.kind === "figure") return figureHtml(u);
   if (u.kind === "head") {
-    const label = u.label && listed ? `<span class="chap">${esc(u.label)}</span> ` : "";
+    // The gutter already shows a heading number equal to the row's citation.
+    const label = u.label && listed && u.label !== rowCite ? `<span class="chap">${esc(u.label)}</span> ` : "";
     return `<h3 class="rubric">${label}${u.lines.map(pieces).join(" ")}</h3>`;
   }
   if (u.kind === "prose") {
@@ -115,7 +116,7 @@ function renderTextUnit(u: Omit<TextUnit, "key">, rowCite: string, labeledStanza
     .join("");
   if (u.kind === "figure") return figureHtml(u);
   if (u.kind === "head") {
-    const label = u.label ? `<span class="chap">${esc(u.label)}</span>` : "";
+    const label = u.label && u.label !== rowCite ? `<span class="chap">${esc(u.label)}</span>` : "";
     const text = u.lines.map(plainTrText).join(" ");
     return `<h3 class="rubric">${label}${label && text ? " " : ""}${text}${notes}</h3>`;
   }
@@ -141,7 +142,8 @@ export function renderRowHtml(
   work: Pick<WorkInfo, "levels" | "paragraphMarks">,
 ): string {
   const listed = work.levels.some((l) => l.list);
-  const rowCls = work.paragraphMarks && !row.continues ? "row para" : "row";
+  // A row with nothing on the source side (a translator's heading) is empty in Source mode, which hides it.
+  const rowCls = `${work.paragraphMarks && !row.continues ? "row para" : "row"}${row.sourceUnits.length ? "" : " no-source"}`;
   const tokCursor = { idx: 0 };
   const trSides = site.sides.filter((s) => s.role === "translation");
   const cols: string[] = [];
