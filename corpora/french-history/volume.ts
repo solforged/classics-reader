@@ -1,40 +1,76 @@
 import type { CheerioAPI } from "cheerio";
 import type { AnyNode, Element } from "domhandler";
 import { hasClass } from "../../scripts/core/html";
+import { TOMES, type Tome } from "./sources";
 
-// Direct body children, in print order. The IDs identify page anchors, not links to those pages.
-const sections = [
-  ["michelet-t1-front", null],
-  ["michelet-t1-preface-1869", "h2:has(#pagei)"],
-  ["michelet-t1-preface-contents", "p:has(#pagexlv)"],
-  ["michelet-t1-l1-c1", "p:has(#page1)"],
-  ["michelet-t1-l1-c1-supplement", "h4:has(#eclair1_1)"],
-  ["michelet-t1-l1-c2", "h3:has(#page43)"],
-  ["michelet-t1-l1-c2-supplement", "h4:has(#eclair1_2)"],
-  ["michelet-t1-l1-c3", "h3:has(#page77)"],
-  ["michelet-t1-l1-c3-supplement", "h4:has(#eclair1_3)"],
-  ["michelet-t1-l1-c4", "h3:has(#page136)"],
-  ["michelet-t1-l1-c4-supplement", "h4:has(#eclair1_4)"],
-  ["michelet-t1-l2-c1", "h2:has(#page179)"],
-  ["michelet-t1-l2-c1-supplement", "h4:has(#eclair2_1)"],
-  ["michelet-t1-l2-c2", "h3:has(#page303)"],
-  ["michelet-t1-contents", "h2:has(#page367)"],
-] as const;
+interface Layout {
+  /** Direct body children that open each division, in print order; the first division opens the book. */
+  sections: readonly (readonly [slug: string, selector: string | null])[];
+  /**
+   * Verbatim plain-text headings bound to site metadata, not numbered rows. Each array item
+   * is one printed block; LF marks a printed line break. Other rubrics are numbered rows.
+   */
+  headings: Readonly<Partial<Record<string, readonly string[]>>>;
+  /** Printed endnotes, numbered 1 to notes. */
+  notes: number;
+}
 
-/**
- * Verbatim plain-text headings bound to site metadata, not numbered rows. When the full
- * volume replaces the pilot, render these once, in order, before the corresponding rows;
- * the pilot's short titles alone do not reproduce the book and chapter rubrics.
- * Each array item is one printed block; LF marks a printed line break.
- */
-export const volumeHeadings: Partial<Record<(typeof sections)[number][0], readonly string[]>> = {
-  "michelet-t1-preface-1869": ["PRÉFACE DE 1869"],
-  "michelet-t1-l1-c1": ["HISTOIRE DE FRANCE", "LIVRE PREMIER\nCELTES.—IBÈRES.—ROMAINS", "CHAPITRE PREMIER\nCELTES ET IBÈRES"],
-  "michelet-t1-l1-c2": ["CHAPITRE II\nÉTAT DE LA GAULE DANS LE SIÈCLE QUI PRÉCÈDE LA CONQUÊTE—DRUIDISME—CONQUÊTE DE CÉSAR"],
-  "michelet-t1-l1-c3": ["CHAPITRE III\nLA GAULE SOUS L'EMPIRE.—DÉCADENCE DE L'EMPIRE.—GAULE CHRÉTIENNE."],
-  "michelet-t1-l1-c4": ["CHAPITRE IV\nRÉCAPITULATION—SYSTÈMES DIVERS—INFLUENCE DES RACES INDIGÈNES, DES RACES ÉTRANGÈRES—SOURCES CELTIQUES ET LATINES DE LA LANGUE FRANÇAISE—DESTINÉE DE LA RACE CELTIQUE"],
-  "michelet-t1-l2-c1": ["LIVRE II\nLES ALLEMANDS", "CHAPITRE PREMIER\nMONDE GERMANIQUE—INVASION—MÉROVINGIENS"],
-  "michelet-t1-l2-c2": ["CHAPITRE II\nCARLOVINGIENS—VIIIe, IXe ET Xe SIÈCLES"],
+// Selector IDs identify page anchors, not links to those pages.
+export const layouts: Readonly<Record<Tome, Layout>> = {
+  1: {
+    sections: [
+      ["michelet-t1-front", null],
+      ["michelet-t1-preface-1869", "h2:has(#pagei)"],
+      ["michelet-t1-preface-contents", "p:has(#pagexlv)"],
+      ["michelet-t1-l1-c1", "p:has(#page1)"],
+      ["michelet-t1-l1-c1-supplement", "h4:has(#eclair1_1)"],
+      ["michelet-t1-l1-c2", "h3:has(#page43)"],
+      ["michelet-t1-l1-c2-supplement", "h4:has(#eclair1_2)"],
+      ["michelet-t1-l1-c3", "h3:has(#page77)"],
+      ["michelet-t1-l1-c3-supplement", "h4:has(#eclair1_3)"],
+      ["michelet-t1-l1-c4", "h3:has(#page136)"],
+      ["michelet-t1-l1-c4-supplement", "h4:has(#eclair1_4)"],
+      ["michelet-t1-l2-c1", "h2:has(#page179)"],
+      ["michelet-t1-l2-c1-supplement", "h4:has(#eclair2_1)"],
+      ["michelet-t1-l2-c2", "h3:has(#page303)"],
+      ["michelet-t1-contents", "h2:has(#page367)"],
+    ],
+    headings: {
+      "michelet-t1-preface-1869": ["PRÉFACE DE 1869"],
+      "michelet-t1-l1-c1": ["HISTOIRE DE FRANCE", "LIVRE PREMIER\nCELTES.—IBÈRES.—ROMAINS", "CHAPITRE PREMIER\nCELTES ET IBÈRES"],
+      "michelet-t1-l1-c2": ["CHAPITRE II\nÉTAT DE LA GAULE DANS LE SIÈCLE QUI PRÉCÈDE LA CONQUÊTE—DRUIDISME—CONQUÊTE DE CÉSAR"],
+      "michelet-t1-l1-c3": ["CHAPITRE III\nLA GAULE SOUS L'EMPIRE.—DÉCADENCE DE L'EMPIRE.—GAULE CHRÉTIENNE."],
+      "michelet-t1-l1-c4": ["CHAPITRE IV\nRÉCAPITULATION—SYSTÈMES DIVERS—INFLUENCE DES RACES INDIGÈNES, DES RACES ÉTRANGÈRES—SOURCES CELTIQUES ET LATINES DE LA LANGUE FRANÇAISE—DESTINÉE DE LA RACE CELTIQUE"],
+      "michelet-t1-l2-c1": ["LIVRE II\nLES ALLEMANDS", "CHAPITRE PREMIER\nMONDE GERMANIQUE—INVASION—MÉROVINGIENS"],
+      "michelet-t1-l2-c2": ["CHAPITRE II\nCARLOVINGIENS—VIIIe, IXe ET Xe SIÈCLES"],
+    },
+    notes: 318,
+  },
+  // Tome II opens mid-book: its first chapter continues Livre II, chapter II, of tome I.
+  2: {
+    sections: [
+      ["michelet-t2-front", null],
+      ["michelet-t2-l2-c3", "h1:has(#page1)"],
+      ["michelet-t2-l3", "h2:has(#page79)"],
+      ["michelet-t2-l3-supplement", "h3:has(#page194)"],
+      ["michelet-t2-l4-c1", "h2:has(#page199)"],
+      ["michelet-t2-l4-c2", "h3:has(#page226)"],
+      ["michelet-t2-l4-c3", "h3:has(#page272)"],
+      ["michelet-t2-l4-c4", "h3:has(#page310)"],
+      ["michelet-t2-l4-c5", "h3:has(#page353)"],
+      ["michelet-t2-contents", "h2:has(#page429)"],
+    ],
+    headings: {
+      "michelet-t2-l2-c3": ["HISTOIRE DE FRANCE", "CHAPITRE III\nSuite du chapitre II\nDISSOLUTION DE L'EMPIRE CARLOVINGIEN"],
+      "michelet-t2-l3": ["LIVRE III\nTABLEAU DE LA FRANCE"],
+      "michelet-t2-l4-c1": ["LIVRE IV", "CHAPITRE PREMIER\nL'AN 1000. LE ROI DE FRANGE ET LE PAPE FRANÇAIS. ROBERT ET GERBERT.—FRANCE FÉODALE\n1000-1031"],
+      "michelet-t2-l4-c2": ["CHAPITRE II\nXIe SIÈCLE.—GRÉGOIRE VII.—ALLIANCE DES NORMANDS ET DE L'ÉGLISE.—CONQUÊTES DES DEUX-SICILES ET DE L'ANGLETERRE.\n1026-1095"],
+      "michelet-t2-l4-c3": ["CHAPITRE III\nLA CROISADE\n1095-1099"],
+      "michelet-t2-l4-c4": ["CHAPITRE IV\nSUITES DE LA CROISADE—LES COMMUNES\n—ABAILARD\n—PREMIÈRE MOITIÉ DU XIIe SIÈCLE\n1100-1135"],
+      "michelet-t2-l4-c5": ["CHAPITRE V\nLE ROI DE FRANCE ET LE ROI D'ANGLETERRE. LOUIS LE JEUNE, HENRI II (PLANTAGENET).—SECONDE CROISADE; HUMILIATION DE LOUIS.—THOMAS BECKET, HUMILIATION D'HENRI (SECONDE MOITIÉ DU XIIe SIÈCLE).\n1135-1180"],
+    },
+    notes: 515,
+  },
 };
 
 const blank = (node: AnyNode) => node.type === "comment" || (node.type === "text" && !node.data.trim());
@@ -80,24 +116,28 @@ function listRows(list: Element, slug: string, append: (text: string) => void): 
   }
 }
 
-/** Extract the printed text of PG 47969, excluding its endnote apparatus. Does not mutate the DOM. */
-export function extractVolume($: CheerioAPI): Array<{ slug: string; rows: Array<{ id: number; fr: string }> }> {
+/** Extract the printed text of one tome, excluding its endnote apparatus. Does not mutate the DOM. */
+export function extractVolume($: CheerioAPI, tome: Tome): Array<{ slug: string; rows: Array<{ id: number; fr: string }> }> {
+  const { sections, headings: volumeHeadings } = layouts[tome];
+  const pg = `PG ${TOMES[tome].ebook}`;
   const matchingTag = (node: AnyNode | undefined, selector: string): Element | undefined =>
     node?.type === "tag" && $(node).is(selector) ? node : undefined;
   const body = $("body");
-  if (body.length !== 1) throw new Error("PG 47969: expected one body");
-  const nodes = body.contents().toArray().filter(node => !blank(node));
+  if (body.length !== 1) throw new Error(`${pg}: expected one body`);
+  // Drop empty navigation anchors between blocks (tome II): they carry no printed text.
+  const nodes = body.contents().toArray().filter(node => !blank(node) &&
+    !(node.type === "tag" && node.name === "a" && !!node.attribs.id && node.children.every(blank)));
   const start = matchingTag(nodes.shift(), "div");
   const end = matchingTag(nodes.pop(), "div");
-  if (!start || prose($(start).text()) !== "*** START OF THE PROJECT GUTENBERG EBOOK 47969 ***" ||
-      !end || prose($(end).text()) !== "*** END OF THE PROJECT GUTENBERG EBOOK 47969 ***") {
-    throw new Error("PG 47969: unexpected Gutenberg wrapper");
+  if (!start || prose($(start).text()) !== `*** START OF THE PROJECT GUTENBERG EBOOK ${TOMES[tome].ebook} ***` ||
+      !end || prose($(end).text()) !== `*** END OF THE PROJECT GUTENBERG EBOOK ${TOMES[tome].ebook} ***`) {
+    throw new Error(`${pg}: unexpected Gutenberg wrapper`);
   }
   // Do not hide unrecognized trailing material by truncating everything after a Notes heading.
   const notes = matchingTag(nodes.pop(), "div.footnote");
   const notesHeading = matchingTag(nodes.pop(), "h2");
   if (!notes || !notesHeading || prose($(notesHeading).text()) !== "Notes") {
-    throw new Error("PG 47969: expected the terminal Notes block");
+    throw new Error(`${pg}: expected the terminal Notes block`);
   }
 
   let cursor = 0;
@@ -113,7 +153,7 @@ export function extractVolume($: CheerioAPI): Array<{ slug: string; rows: Array<
       const headings = volumeHeadings[slug];
       if (headings) {
         for (const expected of headings) {
-          const node = matchingTag(nodes[cursor++], "p, h2, h3");
+          const node = matchingTag(nodes[cursor++], "p, h1, h2, h3");
           if (!node || lines(inlineChildren(node, slug)) !== expected) {
             throw new Error(`${slug}: expected metadata heading ${JSON.stringify(expected)}`);
           }
@@ -131,6 +171,14 @@ export function extractVolume($: CheerioAPI): Array<{ slug: string; rows: Array<
       if (node.type !== "tag") return unexpected(slug, node);
       if (["p", "h1", "h5"].includes(node.name)) append(inlineChildren(node, slug));
       else if (node.name === "ul") listRows(node, slug, append);
+      else if (node.name === "div" && hasClass(node, "index")) {
+        for (const block of node.children) {
+          if (blank(block)) continue;
+          if (matchingTag(block, "ul")) listRows(block as Element, slug, append);
+          else if (matchingTag(block, "p")) append(inlineChildren(block as Element, slug));
+          else return unexpected(slug, block);
+        }
+      }
       else if (node.name === "hr") continue;
       else if (node.name === "div" && hasClass(node, "center_poem")) {
         for (const stanza of node.children) {

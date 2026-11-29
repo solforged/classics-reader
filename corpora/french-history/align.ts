@@ -2,6 +2,7 @@ import type { CheerioAPI } from "cheerio";
 import { AnalysisTable } from "../../scripts/core/analyses";
 import type { SourceUnit, TextUnit, Work } from "../../scripts/core/types";
 import { renderNote } from "./note-html";
+import type { Tome } from "./sources";
 import type { extractVolume } from "./volume";
 import { pieces } from "./words";
 
@@ -9,7 +10,9 @@ interface Draft { id: number; en: string; note?: string }
 type Headings = Readonly<Partial<Record<string, readonly string[]>>>;
 
 interface Alignment {
+  tome: Tome;
   volume: ReturnType<typeof extractVolume>;
+  /** The site's divisions of this tome: every drafted section, in print order. */
   siteSlugs: readonly string[];
   drafts: ReadonlyMap<string, unknown>;
   frenchHeadings: Headings;
@@ -64,17 +67,22 @@ function parseNoteDrafts(json: string): Map<string, string[]> {
   return notes;
 }
 
-export function align({ volume, siteSlugs, drafts, frenchHeadings, englishHeadings, noteCalls, frenchNotes, englishNotes }: Alignment): Work[] {
+/**
+ * Pair a tome's drafted sections with the French. A section without a draft is not published, but its
+ * note calls are still checked; English notes must belong to published sections.
+ */
+export function align({ tome, volume, siteSlugs, drafts, frenchHeadings, englishHeadings, noteCalls, frenchNotes, englishNotes }: Alignment): Work[] {
   const slugs = volume.map(s => s.slug);
-  if (!sameOrder(slugs, siteSlugs)) {
-    throw new Error(`Site sections must match the printed volume in order: expected ${slugs.join(", ")}; got ${siteSlugs.join(", ")}`);
-  }
   const sections = new Set(slugs);
   for (const slug of drafts.keys()) {
     if (!sections.has(slug)) throw new Error(`Orphan draft section: ${slug}`);
   }
+  const drafted = slugs.filter(slug => drafts.has(slug));
+  if (!sameOrder(drafted, siteSlugs)) {
+    throw new Error(`Site sections must match the drafted sections in print order: expected ${drafted.join(", ")}; got ${siteSlugs.join(", ")}`);
+  }
   for (const slug of Object.keys(englishHeadings)) {
-    if (!sections.has(slug) || !Object.hasOwn(frenchHeadings, slug)) throw new Error(`Orphan English heading section: ${slug}`);
+    if (!drafts.has(slug) || !Object.hasOwn(frenchHeadings, slug)) throw new Error(`Orphan English heading section: ${slug}`);
   }
   const translated = parseNoteDrafts(englishNotes);
   for (const n of translated.keys()) {
@@ -82,10 +90,22 @@ export function align({ volume, siteSlugs, drafts, frenchHeadings, englishHeadin
   }
 
   let nextCall = 0;
-  const attached = new Set<string>();
-  const works = volume.map(({ slug, rows }): Work => {
+  const called = new Set<string>();
+  const rendered = new Set<string>();
+  // extractVolume preserves the bracketed labels, but not the anchors. Check their
+  // sequence against the actual links so bare printed numerals cannot become calls.
+  const call = (n: string, where: string) => {
+    if (noteCalls[nextCall++] !== n) throw new Error(`${where}: [${n}] does not match the French note-call anchors`);
+    if (called.has(n)) throw new Error(`${where}: duplicate call to note ${n}`);
+    called.add(n);
+  };
+  const works: Work[] = [];
+  for (const { slug, rows } of volume) {
     const draftRows = drafts.get(slug);
-    if (!drafts.has(slug)) throw new Error(`${slug}: missing draft section`);
+    if (!drafts.has(slug)) {
+      for (const { fr } of rows) for (const n of numbers(fr)) call(n, slug);
+      continue;
+    }
     if (!Array.isArray(draftRows) || draftRows.length !== rows.length) {
       throw new Error(`${slug}: expected ${rows.length} draft rows, found ${Array.isArray(draftRows) ? draftRows.length : "no array"}`);
     }
@@ -100,7 +120,7 @@ export function align({ volume, siteSlugs, drafts, frenchHeadings, englishHeadin
     const glossedThrough = slug === "michelet-t1-preface-1869" ? 9 : slug === "michelet-t1-l1-c1" ? 3 : 0;
     const table = new AnalysisTable();
     const notes: Record<string, string> = {};
-    return { slug, rows: rows.map(({ id: rowId, fr }, i) => {
+    works.push({ slug, rows: rows.map(({ id: rowId, fr }, i) => {
       const id = String(rowId);
       const where = `${slug} §${i + 1}`;
       const draft = draftRows[i] as Partial<Draft> | null | undefined;
@@ -111,10 +131,7 @@ export function align({ volume, siteSlugs, drafts, frenchHeadings, englishHeadin
       const calls = numbers(fr);
       if (!sameOrder(calls, numbers(draft.en))) throw new Error(`${where}: English note calls differ from French`);
       const keys = calls.map(n => {
-        // extractVolume preserves the bracketed labels, but not the anchors. Check their
-        // sequence against the actual links so bare printed numerals cannot become calls.
-        if (noteCalls[nextCall++] !== n) throw new Error(`${where}: [${n}] does not match the French note-call anchors`);
-        if (attached.has(n)) throw new Error(`${where}: duplicate call to note ${n}`);
+        call(n, where);
         const original = frenchNotes.get(n);
         if (!original) throw new Error(`${where}: missing French definition of note ${n}`);
         const english = translated.get(n);
@@ -122,8 +139,8 @@ export function align({ volume, siteSlugs, drafts, frenchHeadings, englishHeadin
           throw new Error(`${where}: expected ${original.length} translated blocks for note ${n}`);
         }
         const key = `michelet-${n}`;
-        notes[key] = renderNote(n, original, english);
-        attached.add(n);
+        notes[key] = renderNote(tome, n, original, english);
+        rendered.add(n);
         return key;
       });
       if (draft.note) {
@@ -146,11 +163,14 @@ export function align({ volume, siteSlugs, drafts, frenchHeadings, englishHeadin
       source.push({ key: `fr-${id}`, kind, lines: frLines.map(line => rowId <= glossedThrough ? pieces(line, table) : [line]) });
       translation.push({ key: `en-${id}`, kind, lines: enLines, notes: keys });
       return { id, sides: { fr: source, en: translation } };
-    }), analyses: table.list, notes };
-  });
+    }), analyses: table.list, notes });
+  }
   if (nextCall !== noteCalls.length) throw new Error(`Missing printed row for French note call ${noteCalls[nextCall]}`);
   for (const n of frenchNotes.keys()) {
-    if (!attached.has(n)) throw new Error(`Unreferenced French note ${n}`);
+    if (!called.has(n)) throw new Error(`Unreferenced French note ${n}`);
+  }
+  for (const n of translated.keys()) {
+    if (!rendered.has(n)) throw new Error(`English note ${n} belongs to an unpublished section`);
   }
   return works;
 }
