@@ -193,7 +193,8 @@ export function dictionaryHtmlFor(pack: LanguagePack, hit: DictHit | undefined, 
   if (!hit) return `<p class="wp-empty">No dictionary entry found.</p>`;
   const blocks: string[] = [];
   const common: string[] = [];
-  const proper = options.properNoun || (options.morph !== undefined && parseMorph(options.morph).upos === "PROPN");
+  const upos = options.morph === undefined ? undefined : parseMorph(options.morph).upos;
+  const proper = options.properNoun || upos === "PROPN";
   const heading = options.fullTitles ? "h2" : "h4";
   const via = hit.via ? `<p class="dict-via">Listed as <i>${esc(hit.via)}</i>.</p>` : "";
   const capitalized = (article: Article) => /^\p{Lu}/u.test(article.head);
@@ -201,7 +202,10 @@ export function dictionaryHtmlFor(pack: LanguagePack, hit: DictHit | undefined, 
   for (const dict of pack.dictionaries) {
     const all = hit.entries[dict.id];
     if (!all?.length) continue;
-    if (dict.fallbackFor && hit.entries[dict.fallbackFor]?.length) continue;
+    const primary = dict.fallbackFor ? hit.entries[dict.fallbackFor] : undefined;
+    // An entry for a common homograph, or only for a different word class, cannot replace the fallback.
+    if (primary?.some((a) => (!proper || capitalized(a))
+      && (!upos || a.sections.some((s) => !s.classes || s.classes.includes(upos))))) continue;
     // A collapsed dictionary opens when it is the first to define the word (Lewis and Short beside Frieze).
     const collapsed = dict.collapsed && defines;
     if (dict.style !== "names") defines = true;
@@ -209,8 +213,16 @@ export function dictionaryHtmlFor(pack: LanguagePack, hit: DictHit | undefined, 
     if (dict.style === "names") {
       if (!proper && !dict.anyPos) continue;
       const work = options.work;
-      const inWork = work ? all.filter((article) => article.works?.includes(work)) : [];
-      const html = entriesHtml(pack, dict, inWork.length ? inWork : all, undefined, options.citeHref);
+      // Contextual glossary entries share folded keys (e.g. Eofor the warrior and eofor “boar”).
+      // A class-tagged identification is only an entry for its own reading, not a general name fallback.
+      const applicable = dict.anyPos ? all.filter((article) => {
+        const classes = article.sections[0]?.classes;
+        return !classes || ((!options.lemma || article.head === options.lemma)
+          && (!upos || classes.includes(upos)) && (!work || article.works?.includes(work)));
+      }) : all;
+      if (!applicable.length) continue;
+      const inWork = work ? applicable.filter((article) => article.works?.includes(work)) : [];
+      const html = entriesHtml(pack, dict, inWork.length ? inWork : applicable, undefined, options.citeHref);
       blocks.push(collapsed
         ? `<details class="dict-collapsed"><summary>${title}</summary>${html}</details>`
         : `<${heading}>${title}</${heading}>${html}`);
@@ -220,7 +232,7 @@ export function dictionaryHtmlFor(pack: LanguagePack, hit: DictHit | undefined, 
     const note = noteText ? `<p class="dict-via">${esc(noteText)}</p>` : "";
     // For a proper noun, entries for the common word that shares its spelling go into a closed section.
     const own = proper ? all.filter(capitalized) : all;
-    const others = proper ? all.filter((article) => !capitalized(article)) : [];
+    const others = proper && !primary?.length ? all.filter((article) => !capitalized(article)) : [];
     for (const [articles, target] of [[own, blocks], [others, common]] as const) {
       if (!articles.length) continue;
       const html = entriesHtml(pack, dict, articles, options.morph);

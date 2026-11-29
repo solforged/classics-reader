@@ -6,6 +6,7 @@ import { pack as sanPack } from "../../packs/san";
 import { dictionaryHtmlFor } from "./entry-html";
 import { renderReadingsHtml } from "./morph";
 import { buildWorkOutline } from "./outline";
+import { isParadigmSpellingCompatible, selectParadigm, type Paradigm } from "./paradigm";
 import { foldTranslation, renderHighlightedSnippet } from "./search-highlight";
 
 describe("shared renderReadingsHtml", () => {
@@ -91,6 +92,21 @@ describe("shared search-highlight", () => {
   test("keeps a matched letter's trailing vowel signs inside the highlight", () => {
     const hit = renderHighlightedSnippet("سُهرابِ گُرد", ["سهراب"], { foldFn: fasPack.searchKey });
     expect(hit).toBe("<mark>سُهرابِ</mark> گُرد");
+  });
+});
+
+describe("paradigm spelling", () => {
+  test("keeps names and common nouns separate in a folded bucket", () => {
+    const common: Paradigm = { lemma: "scyld", kind: "noun", cells: {}, attested: {}, source: "wiktionary" };
+    const name = { ...common, lemma: "Scyld" };
+    const variant = { ...name, lemma: "Scȳld" };
+
+    expect(selectParadigm([common], name.lemma, "noun")).toBeUndefined();
+    expect(selectParadigm([name], common.lemma, "noun")).toBeUndefined();
+    expect(selectParadigm([common, variant], name.lemma, "noun")).toBe(variant);
+    expect(selectParadigm([common, variant, name], name.lemma, "noun")).toBe(name);
+    expect([common, variant, name].filter((record) => isParadigmSpellingCompatible(record, name.lemma)))
+      .toEqual([variant, name]);
   });
 });
 

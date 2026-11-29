@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+import { pack as oldEnglish } from "../../packs/ang";
 import { pack } from "../../packs/lat";
 import { pack as persian } from "../../packs/fas";
 import { dictionaryHtmlFor } from "./entry-html";
@@ -22,4 +23,32 @@ test("a compound's parts in a running-text dictionary show all their entries, no
   const parts = [...html.matchAll(/<details class="compound-part"><summary>(.*?)<\/summary>(.*?)<\/details>/g)];
   expect(parts.map((m) => m[1])).toEqual(["<b>تیره</b>", "<b>کوه</b>"]);
   expect(parts[1]![2]).toContain("A mountain, hill");
+});
+
+test("Wiktionary fills a missing Old English name without repeating the primary common-word entry", () => {
+  const entries = {
+    bt: [{ head: "scyld", sections: [{ classes: ["NOUN", "PROPN"], senses: [{ gloss: "a shield." }] }] }],
+    wikt: [
+      { head: "scyld", sections: [{ label: "<i>noun</i> ", senses: [{ gloss: "alternative form of sċield" }] }] },
+      { head: "Scyld", sections: [{ label: "<i>proper noun</i> ", senses: [{ gloss: "legendary ancestor of the Scyldings" }] }] },
+    ],
+  };
+  const morph = "PROPN Case=Nom|Number=Sing";
+  const html = dictionaryHtmlFor(oldEnglish, { entries }, { morph });
+  const [visible, common] = html.split('<details class="common-dictionary">', 2);
+  expect(visible).toContain("<h4>Wiktionary</h4>");
+  expect(visible).toContain("legendary ancestor of the Scyldings");
+  expect(visible).not.toContain("a shield.");
+  expect(common).toContain("<h4>Bosworth–Toller</h4>");
+  expect(common).toContain("a shield.");
+  expect(html).not.toContain("alternative form of sċield");
+
+  const commonReading = dictionaryHtmlFor(oldEnglish, { entries }, { morph: "NOUN" });
+  expect(commonReading).toContain("a shield.");
+  expect(commonReading).not.toContain("Wiktionary");
+
+  const bt = [...entries.bt, { head: "Scyld", sections: [{ classes: ["PROPN"], senses: [{ gloss: "Danish king" }] }] }];
+  const coveredName = dictionaryHtmlFor(oldEnglish, { entries: { ...entries, bt } }, { morph });
+  expect(coveredName).toContain("Danish king");
+  expect(coveredName).not.toContain("Wiktionary");
 });
