@@ -91,13 +91,6 @@ export interface Work {
   intro?: string[];
 }
 
-/** A written form's separate words: [start, end, words] over its side's text (scripts/core/outputs.ts). */
-export type Segment = [number, number, string];
-/** One side's search text, with segments when written forms differ from their words. */
-export type SearchText = string | [string, Segment[]];
-/** [slug, row id, text per side in ReaderSite.sides order] */
-export type SearchRow = [string, string, SearchText[]];
-
 /** A lexicon entry (data/lexicon.json). */
 export interface LemmaStat {
   lemma: string;
