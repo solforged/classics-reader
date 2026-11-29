@@ -52,6 +52,7 @@ export interface SectionInfo {
 // packs/<pack>/. READER picks the reader for the data build (scripts/run.ts); scripts/pack.ts packs every built one.
 export const READERS = {
   edda: { pack: "non", section: "classics" },
+  rigveda: { pack: "san", section: "classics" },
   gita: { pack: "san", section: "classics" },
   latin: { pack: "lat", section: "classics" },
   greek: { pack: "grc", section: "classics" },
