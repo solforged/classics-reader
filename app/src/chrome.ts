@@ -33,6 +33,8 @@ export interface TopbarOptions {
     marksOn: boolean;
     outlineOpen: boolean;
     hasOutline: boolean;
+    /** Grammar the Highlight lens offers, grouped by dimension; empty for readers without inflection. */
+    lens: readonly { label: string; options: readonly { key: string; label: string }[] }[];
   };
 }
 
@@ -59,6 +61,7 @@ export function renderTopbar(options: TopbarOptions): string {
   const msLabel = manuscriptModeLabel(options.readerId);
 
   let readingControls = "";
+  let readingLensMenu = "";
   if (options.reading) {
     const modeBtns = options.reading.hasTranslation
       ? `<span class="bar-group wide-only" role="group" aria-label="Reading layout">`
@@ -72,7 +75,14 @@ export function renderTopbar(options: TopbarOptions): string {
     const msBtn = msSupported
       ? `<button class="bar-btn wide-only" type="button" id="tb-manuscript" aria-pressed="${msOn}" title="Toggle ${esc(msLabel.toLowerCase())} style">${esc(msLabel)}</button>`
       : "";
-    readingControls = `${modeBtns}${modeBtns ? '<span class="bar-sep wide-only"></span>' : ""}${marksBtn}${msBtn}<span class="bar-sep wide-only"></span>`;
+    const lensSelect = (id: string, cls: string) => options.reading!.lens.length
+      ? `<select class="${cls}" id="${id}" aria-label="Highlight a grammatical form" title="Highlight every occurrence of a form on the page">`
+        + `<option value="">Highlight…</option>`
+        + options.reading!.lens.map((g) => `<optgroup label="${esc(g.label)}">${g.options.map((o) => `<option value="${esc(o.key)}">${esc(o.label)}</option>`).join("")}</optgroup>`).join("")
+        + `</select>`
+      : "";
+    readingLensMenu = lensSelect("tb-menu-lens", "tb-menu-select");
+    readingControls = `${modeBtns}${modeBtns ? '<span class="bar-sep wide-only"></span>' : ""}${marksBtn}${lensSelect("tb-lens", "bar-select wide-only")}${msBtn}<span class="bar-sep wide-only"></span>`;
   } else if (msSupported) {
     readingControls = `<button class="bar-btn mobile-hide" type="button" id="tb-manuscript" aria-pressed="${msOn}" title="Toggle ${esc(msLabel.toLowerCase())} style">${esc(msLabel)}</button><span class="bar-sep mobile-hide"></span>`;
   }
@@ -121,6 +131,9 @@ export function renderTopbar(options: TopbarOptions): string {
               <span>Vocabulary marks</span>
               <span class="tb-menu-state">${options.reading.marksOn ? "On" : "Off"}</span>
             </button>`
+          : ""}
+        ${readingLensMenu
+          ? `<label class="tb-menu-row"><span>Highlight</span>${readingLensMenu}</label>`
           : ""}
         ${msSupported
           ? `<button type="button" class="tb-menu-row" id="tb-menu-manuscript" aria-pressed="${msOn}">
@@ -185,6 +198,8 @@ export function wireTopbar(options: {
   onModeChange?: (mode: ReadingMode) => void;
   onMarksToggle?: () => void;
   onOutlineToggle?: () => void;
+  /** A Highlight lens choice: a grammar feature key, or "" for none. */
+  onLensChange?: (key: string) => void;
 }): () => void {
   const menuBtn = document.getElementById("tb-menu");
   const menuPop = document.getElementById("tb-menu-pop");
@@ -228,6 +243,15 @@ export function wireTopbar(options: {
   });
   document.getElementById("tb-marks")?.addEventListener("click", () => options.onMarksToggle?.());
   document.getElementById("tb-menu-marks")?.addEventListener("click", () => options.onMarksToggle?.());
+  const lensSelects = ["tb-lens", "tb-menu-lens"]
+    .map((id) => document.getElementById(id) as HTMLSelectElement | null)
+    .filter((el): el is HTMLSelectElement => el !== null);
+  for (const select of lensSelects) {
+    select.addEventListener("change", () => {
+      for (const other of lensSelects) other.value = select.value;
+      options.onLensChange?.(select.value);
+    });
+  }
   const onToggleManuscript = () => {
     const next = toggleManuscript(options.readerId);
     toast(next ? manuscriptModeToast(options.readerId) : "Critical edition");
