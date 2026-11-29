@@ -415,6 +415,25 @@ mark { background: var(--hit); color: inherit; padding: 0 1px; }
 .tb-menu-row:hover { background: var(--surface); }
 .tb-menu-state { font-size: 0.74rem; color: var(--muted); }
 .tb-menu-row[aria-pressed="true"] .tb-menu-state { color: var(--accent); font-weight: 500; }
+.tb-menu-select,
+.bar-select {
+  max-width: 7.5rem;
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 0;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid transparent;
+  padding: 0.15rem 0;
+  cursor: pointer;
+}
+.bar-select:hover { color: var(--fg); }
+.bar-select:has(option:checked:not([value=""])) { color: var(--accent); border-bottom-color: var(--accent); }
+.bar-select option,
+.tb-menu-select option { color: var(--fg); background: var(--surface); }
 .tb-menu-nav {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1279,6 +1298,8 @@ body.marks-on .w[data-s="1"] {
 /* Grammar being learned (the optative, the dative) in any word: a low highlighter band, beside the word marks */
 body.marks-on .w[data-g] { box-shadow: inset 0 -0.38em var(--mark-grammar); }
 body.marks-on .w[data-g].is-active { box-shadow: inset 0 -1.5px var(--accent), inset 0 -0.38em var(--mark-grammar); }
+/* Highlight lens: one form picked out on the page, with or without Marks */
+.w[data-lens] { background: var(--hit); border-radius: 2px; }
 
 /* Reading modes: Parallel (default), Veil (progressive translation peek), Source */
 body.mode-source .col.translation { display: none; }

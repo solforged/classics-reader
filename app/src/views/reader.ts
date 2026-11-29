@@ -15,7 +15,7 @@ import {
 } from "../manuscript";
 import { activeDisplayScript, applyDisplayScript, loadLanguagePack, readOriginalText } from "../packs";
 import type { AnalysisSummary, CardKind } from "../protocol";
-import { cardButtonLabel, esc, grammarChipTitle, renderRowHtml, renderWordPanelBody } from "../render";
+import { cardButtonLabel, esc, grammarChipTitle, grammarInventoryGroups, renderRowHtml, renderWordPanelBody } from "../render";
 import {
   appState,
   getManuscriptEnabled,
@@ -32,6 +32,7 @@ import {
 } from "../state";
 import {
   createGrammarMatcher,
+  grammarFeatureLabel,
   learningGrammarKeys,
   nextVocabStatus,
   VOCAB_KNOWN,
@@ -50,7 +51,10 @@ export async function renderWorkView(
   targetWord?: string,
 ): Promise<() => void> {
   const packId = packIdForReader(readerId);
-  const meta = await db.call("getWorkMeta", { readerId, packId, slug });
+  const [meta, inventory] = await Promise.all([
+    db.call("getWorkMeta", { readerId, packId, slug }),
+    db.call("getGrammarInventory", { readerId }),
+  ]);
   const pack = await loadLanguagePack(packId || meta.langCode);
 
   document.title = `${meta.work.title} · ${meta.site.shortName}`;
@@ -97,15 +101,21 @@ export async function renderWorkView(
   const bookmarks = new Set(meta.bookmarkedCites);
   const grammarStatuses: Record<string, VocabStatus> = { ...meta.grammar };
   let grammarMatch = createGrammarMatcher(learningGrammarKeys(grammarStatuses));
+  /** The Highlight lens: one grammar feature marked strongly on the page, independent of Marks. */
+  let lensMatch: ((ud: string) => boolean) | null = null;
 
-  /** Flags tokens with a reading in grammar being learned (`data-g`), whatever the word's own status. */
+  /**
+   * Flags tokens with a reading in grammar being learned (`data-g`), whatever the word's own status, and tokens
+   * the Highlight lens picks out (`data-lens`).
+   */
   const markGrammar = (scope: ParentNode) => {
     scope.querySelectorAll<HTMLElement>(".w[data-a]").forEach((el) => {
-      const hit = (el.dataset.a ?? "").split(" ").some((id) => {
+      const morphs = (el.dataset.a ?? "").split(" ").flatMap((id) => {
         const an = id ? analysesCache[Number(id)] : undefined;
-        return Boolean(an && grammarMatch(an.morph));
+        return an ? [an.morph] : [];
       });
-      el.toggleAttribute("data-g", hit);
+      el.toggleAttribute("data-g", morphs.some(grammarMatch));
+      el.toggleAttribute("data-lens", Boolean(lensMatch && morphs.some(lensMatch)));
     });
   };
 
@@ -155,7 +165,7 @@ export async function renderWorkView(
     crumbs,
     readerId,
     pack,
-    reading: { hasTranslation, mode: readingMode, marksOn, outlineOpen, hasOutline },
+    reading: { hasTranslation, mode: readingMode, marksOn, outlineOpen, hasOutline, lens: grammarInventoryGroups(inventory, pack) },
   })}
   <div class="desk${outlineOpen ? " has-outline" : ""}" id="reading-desk">
     ${outlineHtml}
@@ -942,6 +952,15 @@ export async function renderWorkView(
     onModeChange: setDeskMode,
     onMarksToggle: toggleMarks,
     onOutlineToggle: () => setDeskOutline(!outlineOpen),
+    onLensChange: (key) => {
+      lensMatch = key ? createGrammarMatcher([key]) : null;
+      markGrammar(textEl);
+      if (key) {
+        const n = textEl.querySelectorAll(".w[data-lens]").length;
+        const label = grammarFeatureLabel(key, (m) => pack.describeMorph(m));
+        toast(n ? `${n} ${label} ${n === 1 ? "form" : "forms"} in the loaded passages` : `No ${label} forms in the loaded passages`);
+      }
+    },
     onScriptChange: () => {
       applyDisplayScript(root, readerId, pack);
       if (currentWord) {
