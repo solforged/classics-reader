@@ -1102,6 +1102,9 @@ body.mode-source .row {
 }
 .prose { margin: 0 0 0.7rem; }
 .prose:last-child { margin-bottom: 0; }
+/* Line drawings scanned black on white keep their white ground in the dark theme. */
+.fig { margin: 0 0 0.7rem; }
+.fig img { display: block; max-width: 100%; height: auto; max-height: 12rem; background: #fff; padding: 0.4rem; border-radius: 4px; }
 .speaker {
   font-variant-caps: small-caps;
   letter-spacing: 0.05em;

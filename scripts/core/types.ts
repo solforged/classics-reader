@@ -5,7 +5,14 @@ export type Piece = string | WordPiece;
 /** Analysis ids index Work.analyses. Flags: 1 = editorially supplied text. The gloss is for this occurrence only. */
 export type WordPiece = [surface: string, analyses: number[], flags?: number, contextGloss?: string];
 
-export type UnitKind = "stanza" | "prose" | "head";
+export type UnitKind = "stanza" | "prose" | "head" | "figure";
+
+/** The image a unit of kind "figure" shows in place of lines (which it has none of), and its text alternative. */
+export interface Figure {
+  /** A data: URI, so that packs carry the image with the text. */
+  src: string;
+  alt: string;
+}
 
 /** A unit of a source side: lines of pieces, whose words open the word panel. */
 export interface SourceUnit {
@@ -31,6 +38,7 @@ export interface SourceUnit {
    */
   speaker?: string;
   lines: Piece[][];
+  figure?: Figure;
 }
 
 /** A unit of a translation side. */
@@ -49,6 +57,7 @@ export interface TextUnit {
   speaker?: string;
   /** Translator's note keys attached to this unit. */
   notes?: string[];
+  figure?: Figure;
 }
 
 /** A row's units on one side; the side's role (src/sites/types.ts SideSpec) says which kind. */

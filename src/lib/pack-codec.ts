@@ -374,8 +374,8 @@ export const UNIT_SEP = "\x1e";
 /** ASCII group separator between multiple translation sides in Row.tr_text. */
 export const SIDE_SEP = "\x1d";
 
-const KIND_TO_CODE: Readonly<Record<UnitKind, number>> = { prose: 0, stanza: 1, head: 2 };
-const CODE_TO_KIND: readonly UnitKind[] = ["prose", "stanza", "head"];
+const KIND_TO_CODE: Readonly<Record<UnitKind, number>> = { prose: 0, stanza: 1, head: 2, figure: 3 };
+const CODE_TO_KIND: readonly UnitKind[] = ["prose", "stanza", "head", "figure"];
 
 // ---------------------------------------------------------------------------------------------------------------
 // UTF-8 / Unicode code-point order (matches SQLite BINARY collation across the entire Unicode range)
@@ -587,10 +587,11 @@ export function decodeIdList(blob: Uint8Array): number[] {
  * Compact unit descriptor stored in `rows.layout_json` only when a row departs from the default
  * (a single plain prose unit with lines split on "\n").
  *
- * Tuple shape: [kindCode, lineCount, label?, firstLine?, speaker?, flags?, glosses?]
- *   kindCode: 0=prose, 1=stanza, 2=head
+ * Tuple shape: [kindCode, lineCount, label?, firstLine?, speaker?, flags?, glosses?, figure?]
+ *   kindCode: 0=prose, 1=stanza, 2=head, 3=figure
  *   flags: bit 0 = hemistichs (source)
  *   glosses: sparse [0-based unit-local token index, English gloss] pairs
+ *   figure: [src, alt] of a figure unit
  */
 export type SourceUnitLayout = [
   kind: number,
@@ -600,14 +601,16 @@ export type SourceUnitLayout = [
   speaker?: string,
   flags?: number,
   glosses?: [number, string][],
+  figure?: [src: string, alt: string],
 ];
 
 /**
  * Compact translation unit descriptor stored in `rows.tr_layout_json` only when non-default.
  *
- * Tuple shape: [kindCode, lineCount, label?, speaker?, flags?, notes?]
- *   kindCode: 0=prose, 1=stanza, 2=head
+ * Tuple shape: [kindCode, lineCount, label?, speaker?, flags?, notes?, figure?]
+ *   kindCode: 0=prose, 1=stanza, 2=head, 3=figure
  *   flags: bit 0 = stichic
+ *   figure: [src, alt] of a figure unit
  */
 export type TextUnitLayout = [
   kind: number,
@@ -616,6 +619,7 @@ export type TextUnitLayout = [
   speaker?: string,
   flags?: number,
   notes?: string[],
+  figure?: [src: string, alt: string],
 ];
 
 function trimTuple<T extends unknown[]>(tuple: T): T {
@@ -689,6 +693,7 @@ export function encodeRowSource(
       unit.speaker,
       flags,
       glosses,
+      unit.figure && [unit.figure.src, unit.figure.alt],
     ] as SourceUnitLayout));
   }
 
@@ -725,7 +730,7 @@ export function decodeRowSource(
 
   for (let u = 0; u < layouts.length; u++) {
     if (u > 0) offset += 1; // UNIT_SEP
-    const [kindCode, lineCount, label, firstLine, speaker, flags, glosses] = layouts[u]!;
+    const [kindCode, lineCount, label, firstLine, speaker, flags, glosses, figure] = layouts[u]!;
     const unitStart = tokCursor;
     const glossByToken = glosses && new Map(glosses);
     const unitStr = unitStrings[u] ?? "";
@@ -758,6 +763,7 @@ export function decodeRowSource(
     if (firstLine != null) unit.firstLine = firstLine;
     if (speaker != null) unit.speaker = speaker;
     if (flags && (flags & 1)) unit.hemistichs = true;
+    if (figure) unit.figure = { src: figure[0], alt: figure[1] };
     units.push(unit);
   }
   return units;
@@ -790,6 +796,7 @@ function encodeOneTranslationSide(units: readonly TextUnit[]): { text: string; l
       unit.speaker,
       flags,
       unit.notes?.length ? unit.notes : undefined,
+      unit.figure && [unit.figure.src, unit.figure.alt],
     ] as TextUnitLayout));
   }
   const isDefault = units.length === 1
@@ -820,7 +827,7 @@ function decodeOneTranslationSide(text: string, layouts: TextUnitLayout[] | null
   const list: TextUnitLayout[] = layouts ?? [[0, text.split("\n").length]];
   if (!list.length) return [];
   const unitStrings = text.split(UNIT_SEP);
-  return list.map(([kindCode, lineCount, label, speaker, flags, notes], u) => {
+  return list.map(([kindCode, lineCount, label, speaker, flags, notes, figure], u) => {
     const raw = unitStrings[u] ?? "";
     const unit: Omit<TextUnit, "key"> = {
       kind: CODE_TO_KIND[kindCode]!,
@@ -830,6 +837,7 @@ function decodeOneTranslationSide(text: string, layouts: TextUnitLayout[] | null
     if (speaker != null) unit.speaker = speaker;
     if (flags && (flags & 1)) unit.stichic = true;
     if (notes?.length) unit.notes = notes;
+    if (figure) unit.figure = { src: figure[0], alt: figure[1] };
     return unit;
   });
 }
