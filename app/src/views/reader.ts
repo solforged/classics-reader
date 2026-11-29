@@ -360,17 +360,6 @@ export async function renderWorkView(
     });
     if (unmounted || seq !== lookupSeq || !scholiaOpen) return;
 
-    // Reflect quiet New → Learning auto-promotion immediately in local vocabStatuses.
-    const changedIds: number[] = [];
-    for (const an of result.analyses) {
-      const vState = result.vocab[`${an.lemma}\0${an.homograph}`];
-      if (vState && vocabStatuses[an.lemmaId] !== vState.status) {
-        vocabStatuses[an.lemmaId] = vState.status;
-        changedIds.push(an.lemmaId);
-      }
-    }
-    if (changedIds.length) refreshTokenMarks(changedIds);
-
     scholiaBody.innerHTML = renderWordPanelBody({
       readerId,
       workSlug: slug,
