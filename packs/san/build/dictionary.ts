@@ -15,8 +15,12 @@ export interface DcsDictionary {
   byWord: Map<string, DictionaryRow[]>;
 }
 
-/** Five tab-separated columns, with occasional unquoted newlines inside a field. Numeric ids start records. */
+/**
+ * Five tab-separated columns, with occasional unquoted newlines inside a field. Numeric ids start records. The export
+ * writes every ü of its German glosses as U+FFFC ("verk\uFFFCnden"), and no other umlaut or ß at all.
+ */
 export function parseDictionary(source: string): DcsDictionary {
+  source = source.replaceAll("\uFFFC", "ü");
   const lines = source.split(/\r?\n(?=\d+\t)/u);
   if (lines.shift() !== "id\tword\tgrammar\tpreverbs\tmeanings") throw new Error("Unexpected DCS dictionary header");
   const byId = new Map<string, DictionaryRow>();
