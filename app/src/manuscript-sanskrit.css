@@ -1,0 +1,495 @@
+/* Sanskrit Manuscript Mode — Indic tāḍapatra (palm-leaf) & classical pothī bookcraft presentation.
+   Active only when :root[data-manuscript="sanskrit"] is set; toggling off restores Critical Edition cleanly. */
+
+/* ------------------------------------------------------------------ Paper & Pigment Palettes */
+:root[data-manuscript="sanskrit"] {
+  --ms-display: var(--serif);
+  --ms-rubric: #a33222;
+  --ms-illum: #a33222;
+  --ms-illum-2: #9d6d1d;
+
+  /* Default / Agni & Kurukṣetra: handmade cotton paper, lampblack ink, sindūra vermilion, haridrā gold */
+  --bg: #f6efe0;
+  --surface: #eee4cf;
+  --surface-2: #e4d6ba;
+  --fg: #1f1914;
+  --muted: #5e5042;
+  --faint: #8c7b67;
+  --border: #d9cbb0;
+  --rule: #bfa984;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(163 50 34 / 0.09);
+  --accent-line: rgb(163 50 34 / 0.44);
+  --mark-learning: #9d6d1d;
+  --hit: #eed99c;
+  --ok: #2e6243;
+  --err: #a33222;
+}
+
+/* Indra & Viśvarūpa: nīla indigo-lapis pigment */
+:root[data-manuscript="sanskrit"][data-realm="indra"],
+:root[data-manuscript="sanskrit"] [data-realm="indra"],
+:root[data-manuscript="sanskrit"][data-realm="vishvarupa"],
+:root[data-manuscript="sanskrit"] [data-realm="vishvarupa"] {
+  --ms-rubric: #a03223;
+  --ms-illum: #23476e;
+  --ms-illum-2: #9e7322;
+  --bg: #f5f1e6;
+  --surface: #ebe5d5;
+  --surface-2: #e0d9c4;
+  --border: #d7d0bc;
+  --rule: #b8af96;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(35 71 110 / 0.09);
+  --accent-line: rgb(35 71 110 / 0.42);
+}
+
+/* Soma Pavamāna: harita emerald-slate pigment */
+:root[data-manuscript="sanskrit"][data-realm="soma"],
+:root[data-manuscript="sanskrit"] [data-realm="soma"] {
+  --ms-rubric: #a03223;
+  --ms-illum: #2e5d4a;
+  --ms-illum-2: #9f7524;
+  --bg: #f4f0e2;
+  --surface: #eae4d1;
+  --surface-2: #dfd7bf;
+  --border: #d5ceba;
+  --rule: #b6ae93;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(46 93 74 / 0.095);
+  --accent-line: rgb(46 93 74 / 0.42);
+}
+
+/* Uṣas Cosmic Dawn & Aśvattha: kuṅkuma saffron-ochre pigment */
+:root[data-manuscript="sanskrit"][data-realm="dawn"],
+:root[data-manuscript="sanskrit"] [data-realm="dawn"],
+:root[data-manuscript="sanskrit"][data-realm="ashvattha"],
+:root[data-manuscript="sanskrit"] [data-realm="ashvattha"] {
+  --ms-rubric: #a33222;
+  --ms-illum: #9a4a1c;
+  --ms-illum-2: #a5771e;
+  --bg: #f7f0e3;
+  --surface: #efe5d2;
+  --surface-2: #e5d7be;
+  --border: #dccdb4;
+  --rule: #c2ac89;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(154 74 28 / 0.095);
+  --accent-line: rgb(154 74 28 / 0.44);
+}
+
+/* Temple-Lamp Dark Mode */
+:root[data-theme="dark"][data-manuscript="sanskrit"] {
+  --ms-rubric: #dc6c5b;
+  --ms-illum: #dc6c5b;
+  --ms-illum-2: #d8a755;
+
+  --bg: #171310;
+  --surface: #1f1a15;
+  --surface-2: #28211b;
+  --fg: #ece2d1;
+  --muted: #aa9c89;
+  --faint: #786a58;
+  --border: #322921;
+  --rule: #483b2e;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(220 108 91 / 0.14);
+  --accent-line: rgb(220 108 91 / 0.48);
+  --mark-learning: #d8a755;
+  --hit: #56461f;
+  --ok: #6db086;
+  --err: #e07a6d;
+}
+
+:root[data-theme="dark"][data-manuscript="sanskrit"][data-realm="indra"],
+:root[data-theme="dark"][data-manuscript="sanskrit"] [data-realm="indra"],
+:root[data-theme="dark"][data-manuscript="sanskrit"][data-realm="vishvarupa"],
+:root[data-theme="dark"][data-manuscript="sanskrit"] [data-realm="vishvarupa"] {
+  --ms-rubric: #dc6f5f;
+  --ms-illum: #84ace0;
+  --ms-illum-2: #dec06e;
+  --bg: #13161c;
+  --surface: #1a1e26;
+  --surface-2: #222833;
+  --border: #2b3341;
+  --rule: #3f4b60;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(132 172 224 / 0.14);
+  --accent-line: rgb(132 172 224 / 0.46);
+}
+
+:root[data-theme="dark"][data-manuscript="sanskrit"][data-realm="soma"],
+:root[data-theme="dark"][data-manuscript="sanskrit"] [data-realm="soma"] {
+  --ms-rubric: #da6e5e;
+  --ms-illum: #72b59b;
+  --ms-illum-2: #d8ac5e;
+  --bg: #141815;
+  --surface: #1b211d;
+  --surface-2: #232b25;
+  --border: #2c362f;
+  --rule: #404e44;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(114 181 155 / 0.14);
+  --accent-line: rgb(114 181 155 / 0.46);
+}
+
+:root[data-theme="dark"][data-manuscript="sanskrit"][data-realm="dawn"],
+:root[data-theme="dark"][data-manuscript="sanskrit"] [data-realm="dawn"],
+:root[data-theme="dark"][data-manuscript="sanskrit"][data-realm="ashvattha"],
+:root[data-theme="dark"][data-manuscript="sanskrit"] [data-realm="ashvattha"] {
+  --ms-rubric: #dc6d5c;
+  --ms-illum: #e0915a;
+  --ms-illum-2: #dfb662;
+  --bg: #181410;
+  --surface: #211b15;
+  --surface-2: #2b231b;
+  --border: #362b21;
+  --rule: #4d3d2f;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(224 145 90 / 0.14);
+  --accent-line: rgb(224 145 90 / 0.46);
+}
+
+/* Subtle organic handmade-paper grain (0 image bytes) */
+:root[data-manuscript="sanskrit"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root[data-theme="dark"][data-manuscript="sanskrit"] body::before {
+  opacity: 0.028;
+}
+
+:root[data-manuscript="sanskrit"] body {
+  background-image: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--bg) 62%, transparent), color-mix(in srgb, var(--surface) 44%, transparent) 120%);
+  background-attachment: fixed;
+}
+
+/* ------------------------------------------------------------------ Top Bar */
+:root[data-manuscript="sanskrit"] .topbar {
+  border-bottom: 1px solid var(--rule);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--ms-illum-2) 20%, transparent);
+}
+
+/* ------------------------------------------------------------------ Palm-Leaf & Woodblock Plates */
+:root[data-manuscript="sanskrit"] .ms-woodcut-frame {
+  margin: 0;
+  padding: 5px;
+  background: color-mix(in srgb, var(--bg) 68%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--ms-illum) 46%, var(--rule));
+  box-shadow:
+    inset 0 0 0 2px var(--bg),
+    inset 0 0 0 3px color-mix(in srgb, var(--ms-illum-2) 48%, var(--rule));
+}
+:root[data-manuscript="sanskrit"] .ms-woodcut {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+  filter: sepia(0.28) contrast(1.08);
+  opacity: 0.92;
+}
+:root[data-theme="dark"][data-manuscript="sanskrit"] .ms-woodcut-frame {
+  background: color-mix(in srgb, var(--surface) 75%, var(--bg));
+  border-color: color-mix(in srgb, var(--ms-illum-2) 48%, var(--rule));
+}
+:root[data-theme="dark"][data-manuscript="sanskrit"] .ms-woodcut {
+  mix-blend-mode: screen;
+  filter: invert(0.88) sepia(0.32) saturate(0.75) contrast(1.06);
+  opacity: 0.84;
+}
+
+/* ------------------------------------------------------------------ Reading Desk Colophon & Pothī Frame */
+:root[data-manuscript="sanskrit"] .work-colophon {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(20.5rem, 42%);
+  align-items: center;
+  gap: 0.9rem 2rem;
+  padding-bottom: 1.15rem;
+  margin-bottom: 0.35rem;
+  border-bottom: 0;
+}
+:root[data-manuscript="sanskrit"] .work-colophon-text {
+  min-width: 0;
+}
+:root[data-manuscript="sanskrit"] .work-colophon-kicker {
+  font-family: var(--ms-display);
+  font-variant-caps: small-caps;
+  letter-spacing: 0.08em;
+  font-size: 0.9rem;
+  color: var(--ms-rubric);
+}
+:root[data-manuscript="sanskrit"] .work-colophon h1 {
+  font-family: var(--ms-display);
+  font-weight: 500;
+  font-size: clamp(2rem, 3.6vw, 2.6rem);
+  line-height: 1.15;
+}
+:root[data-manuscript="sanskrit"] .work-colophon .english {
+  font-family: var(--ms-display);
+  font-style: italic;
+  font-size: 1.12rem;
+  color: color-mix(in srgb, var(--fg) 76%, var(--muted));
+  margin-top: 0.28rem;
+}
+:root[data-manuscript="sanskrit"] .work-colophon .summary {
+  font-size: 0.93rem;
+  color: var(--muted);
+  margin-top: 0.5rem;
+}
+
+/* Lotus / Cakra SVG Divider & Puṣpikā Tailpiece */
+:root[data-manuscript="sanskrit"] .ms-divider {
+  display: flex;
+  justify-content: center;
+  color: var(--ms-illum);
+  margin: 0.1rem 0 1.25rem;
+}
+:root[data-manuscript="sanskrit"] .ms-divider svg {
+  width: min(17.5rem, 74%);
+  height: auto;
+}
+:root[data-manuscript="sanskrit"] .ms-tailpiece {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--ms-rubric);
+  margin: 1.9rem 0 0.65rem;
+}
+:root[data-manuscript="sanskrit"] .ms-explicit-label {
+  font-family: var(--ms-display);
+  font-style: italic;
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--ms-rubric) 84%, var(--muted));
+}
+
+/* ------------------------------------------------------------------ Outline Rail & Verse Typography */
+:root[data-manuscript="sanskrit"] .outline-rail {
+  border-right: 3px double var(--border);
+  background: color-mix(in srgb, var(--surface) 44%, var(--bg));
+}
+:root[data-manuscript="sanskrit"] .outline-label {
+  font-family: var(--ms-display);
+  font-variant-caps: small-caps;
+  color: var(--ms-rubric);
+  font-size: 0.92rem;
+  letter-spacing: 0.06em;
+}
+:root[data-manuscript="sanskrit"] .outline-works a[aria-current="page"],
+:root[data-manuscript="sanskrit"] .outline-entries a.is-here {
+  color: var(--ms-rubric);
+}
+
+:root[data-manuscript="sanskrit"] .col.source:lang(sa-Deva) {
+  font-size: 1.15em;
+  line-height: 1.96;
+}
+:root[data-manuscript="sanskrit"] .row {
+  gap: 0 1.65rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--rule) 34%, transparent);
+}
+:root[data-manuscript="sanskrit"] .row:last-child {
+  border-bottom: 0;
+}
+
+@media (min-width: 761px) {
+  :root[data-manuscript="sanskrit"] .text:not(.single) .col.translation {
+    padding-left: 1.5rem;
+    border-left: 1px solid color-mix(in srgb, var(--rule) 54%, transparent);
+  }
+}
+
+/* Hymn / Speaker rubrics & gutter citations */
+:root[data-manuscript="sanskrit"] .col .rubric {
+  color: var(--ms-rubric);
+  font-weight: 500;
+}
+:root[data-manuscript="sanskrit"] .col .rubric .chap {
+  color: var(--ms-illum-2);
+}
+:root[data-manuscript="sanskrit"] .row-gutter .cite {
+  font-family: var(--ms-display);
+  font-style: italic;
+  font-size: 0.8rem;
+  color: color-mix(in srgb, var(--ms-rubric) 66%, var(--faint));
+}
+:root[data-manuscript="sanskrit"] .row-gutter .cite:hover {
+  color: var(--ms-rubric);
+}
+:root[data-manuscript="sanskrit"] .bm-btn.is-saved {
+  color: var(--ms-rubric);
+}
+
+/* Active word ink underline */
+:root[data-manuscript="sanskrit"] .w.is-active {
+  background: color-mix(in srgb, var(--ms-illum) 11%, transparent);
+  box-shadow: inset 0 -1.5px color-mix(in srgb, var(--ms-rubric) 78%, transparent);
+}
+
+/* Veil mode warm tint */
+:root[data-manuscript="sanskrit"] body.mode-veil .col.translation {
+  opacity: 0.14;
+  filter: blur(2.6px) sepia(0.4);
+}
+:root[data-manuscript="sanskrit"] body.mode-veil .row.is-peeked .col.translation {
+  opacity: 1;
+  filter: none;
+}
+@media (hover: hover) {
+  :root[data-manuscript="sanskrit"] body.mode-veil .col.translation:hover {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+/* ------------------------------------------------------------------ Scholia Apparatus Margin */
+:root[data-manuscript="sanskrit"] .scholia {
+  border-left: 3px double var(--rule);
+  background: var(--surface);
+}
+:root[data-manuscript="sanskrit"] .scholia-head {
+  border-bottom: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--surface-2) 48%, var(--surface));
+}
+:root[data-manuscript="sanskrit"] .scholia-head h2 {
+  font-weight: 500;
+  font-size: 1.38rem;
+}
+:root[data-manuscript="sanskrit"] .sandhi-strip {
+  background: color-mix(in srgb, var(--bg) 62%, var(--surface-2));
+  border-left: 2.5px solid var(--ms-rubric);
+}
+:root[data-manuscript="sanskrit"] .dict h4,
+:root[data-manuscript="sanskrit"] .dict h2 {
+  color: var(--ms-rubric);
+  letter-spacing: 0.06em;
+}
+:root[data-manuscript="sanskrit"] .dict h4::before,
+:root[data-manuscript="sanskrit"] .dict h2::before {
+  content: "❖ ";
+  font-size: 0.8em;
+  color: var(--ms-illum-2);
+  opacity: 0.85;
+}
+:root[data-manuscript="sanskrit"] .name-entry {
+  border-left: 2px solid color-mix(in srgb, var(--ms-illum-2) 72%, var(--rule));
+  padding-left: 0.72rem;
+  margin-top: 0.35rem;
+}
+
+@keyframes ms-san-reveal {
+  from {
+    opacity: 0.25;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+:root[data-manuscript="sanskrit"] .scholia-body .an,
+:root[data-manuscript="sanskrit"] .scholia-body .sandhi-strip,
+:root[data-manuscript="sanskrit"] .scholia-body .wp-note {
+  animation: ms-san-reveal 180ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-manuscript="sanskrit"] .scholia-body .an,
+  :root[data-manuscript="sanskrit"] .scholia-body .sandhi-strip,
+  :root[data-manuscript="sanskrit"] .scholia-body .wp-note {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------------ Reader Contents Plates (#/rigveda, #/gita) */
+:root[data-manuscript="sanskrit"] .lib-shell.is-reader .lib-aside {
+  border-right: 3px double var(--border);
+}
+:root[data-manuscript="sanskrit"] .reader-aside-title {
+  font-family: var(--ms-display);
+  font-size: 1.95rem;
+  line-height: 1.12;
+}
+:root[data-manuscript="sanskrit"] .reader-aside-eyebrow,
+:root[data-manuscript="sanskrit"] .lib-kicker {
+  color: var(--ms-rubric);
+}
+:root[data-manuscript="sanskrit"] .toc-col-head {
+  border-bottom: 1.5px solid var(--ms-illum);
+}
+:root[data-manuscript="sanskrit"] .toc-col-head h2 {
+  font-family: var(--ms-display);
+  font-size: 1.36rem;
+  color: var(--ms-illum);
+}
+:root[data-manuscript="sanskrit"] .ms-cantica-plate {
+  display: grid;
+  grid-template-columns: min(21rem, 48%) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem 1.5rem;
+  padding: 1rem 0 1.15rem;
+  border-bottom: 1px solid var(--border);
+}
+:root[data-manuscript="sanskrit"] .ms-cantica-rubric {
+  margin: 0 0 0.35rem;
+  font-family: var(--ms-display);
+  font-variant-caps: small-caps;
+  letter-spacing: 0.08em;
+  font-size: 0.9rem;
+  color: var(--ms-rubric);
+}
+:root[data-manuscript="sanskrit"] .ms-cantica-rubric::before {
+  content: "❖ ";
+  color: var(--ms-illum-2);
+  font-size: 0.85em;
+}
+:root[data-manuscript="sanskrit"] .ms-cantica-intro {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.52;
+  color: var(--muted);
+}
+:root[data-manuscript="sanskrit"] .work-foot {
+  border-top: 1px solid var(--rule);
+}
+
+/* ------------------------------------------------------------------ Responsive */
+@media (max-width: 1119px) {
+  :root[data-manuscript="sanskrit"] .outline-rail {
+    border-right: 1px solid var(--rule);
+    background: var(--bg);
+  }
+  :root[data-manuscript="sanskrit"] .scholia {
+    border-left: 0;
+    border-top: 3px double var(--rule);
+  }
+}
+@media (max-width: 900px) {
+  :root[data-manuscript="sanskrit"] .lib-shell.is-reader .lib-aside {
+    border-right: 0;
+    border-bottom: 3px double var(--border);
+  }
+}
+@media (max-width: 760px) {
+  :root[data-manuscript="sanskrit"] .work-colophon {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+  :root[data-manuscript="sanskrit"] .work-colophon .ms-woodcut-frame,
+  :root[data-manuscript="sanskrit"] .ms-cantica-woodcut {
+    max-width: 22rem;
+  }
+  :root[data-manuscript="sanskrit"] .ms-cantica-plate {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+  :root[data-manuscript="sanskrit"] .col.translation {
+    padding-top: 0.38rem;
+    border-top: 1px dotted color-mix(in srgb, var(--rule) 50%, transparent);
+  }
+}

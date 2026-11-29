@@ -98,10 +98,10 @@ for (const source of CHAPTERS) {
       on.set(verse, aligned.map((unit, index): SourceUnit => {
         const lines = unit.lines.map((tokens) => {
           const pieces = piecesFor(tokens, `${chapter}.${verse}`, table);
-          if (unit.kind === "head") pieces.push(" |");
+          if (unit.kind === "head") pieces.push("\u00A0|");
           else {
             lineNumber++;
-            pieces.push(lineNumber < stanzaLines ? " |" : " ||");
+            pieces.push(lineNumber < stanzaLines ? "\u00A0|" : "\u00A0||");
           }
           return pieces;
         });
@@ -115,7 +115,7 @@ for (const source of CHAPTERS) {
       key: `dcs-${head.id}`, kind: "head", lines: [piecesFor(head.tokens, head.id, table)],
     }));
     const lines = sourceVerse.lines.map((line, index) => [
-      ...piecesFor(line.tokens, line.id, table), index === sourceVerse.lines.length - 1 ? " ||" : " |",
+      ...piecesFor(line.tokens, line.id, table), index === sourceVerse.lines.length - 1 ? "\u00A0||" : "\u00A0|",
     ]);
     if (!lines.length) throw new Error(`DCS verse ${chapter}.${verse} has no Sanskrit lines`);
     units.push({

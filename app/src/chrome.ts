@@ -84,10 +84,14 @@ export function renderTopbar(options: TopbarOptions): string {
     : "";
 
   let scriptBtn = "";
+  let scriptCurLabel = "";
+  let scriptNextLabel = "";
   if (options.readerId && options.pack?.scripts?.length) {
     const cur = activeDisplayScript(options.readerId, options.pack);
-    const nextLabel = cur ? (options.pack.scriptLabel ?? options.pack.name) : options.pack.scripts[0]!.label;
-    scriptBtn = `<button class="bar-btn" type="button" id="tb-script" title="Switch script">${esc(nextLabel)}</button>`;
+    const baseLabel = options.pack.scriptLabel ?? options.pack.name;
+    scriptCurLabel = cur ? cur.label : baseLabel;
+    scriptNextLabel = cur ? baseLabel : options.pack.scripts[0]!.label;
+    scriptBtn = `<button class="bar-btn" type="button" id="tb-script" title="Switch script to ${esc(scriptNextLabel)}">${esc(scriptNextLabel)}</button>`;
   }
 
   // Compact mobile/narrow popover for reading layout, marks, manuscript mode, reader nav, and theme.
@@ -119,6 +123,12 @@ export function renderTopbar(options: TopbarOptions): string {
           ? `<button type="button" class="tb-menu-row" id="tb-menu-manuscript" aria-pressed="${msOn}">
               <span>Manuscript style</span>
               <span class="tb-menu-state">${msOn ? "On" : "Off"}</span>
+            </button>`
+          : ""}
+        ${scriptBtn
+          ? `<button type="button" class="tb-menu-row" id="tb-menu-script">
+              <span>Script</span>
+              <span class="tb-menu-state">${esc(scriptCurLabel)}</span>
             </button>`
           : ""}
         ${options.readerId
@@ -223,13 +233,37 @@ export function wireTopbar(options: {
   document.querySelectorAll<HTMLButtonElement>("[data-read-mode]").forEach((btn) => {
     btn.addEventListener("click", () => options.onModeChange?.(btn.dataset.readMode as ReadingMode));
   });
-  document.getElementById("tb-script")?.addEventListener("click", () => {
+  const onToggleScript = () => {
     if (!options.readerId || !options.pack?.scripts?.length) return;
     const cur = activeDisplayScript(options.readerId, options.pack);
-    setDisplayScript(options.readerId, cur ? "" : options.pack.scripts[0]!.id);
+    const nextScript = cur ? "" : options.pack.scripts[0]!.id;
+    setDisplayScript(options.readerId, nextScript, options.pack);
+    const baseLabel = options.pack.scriptLabel ?? options.pack.name;
+    const curLabel = nextScript ? options.pack.scripts[0]!.label : baseLabel;
+    const nextLabel = nextScript ? baseLabel : options.pack.scripts[0]!.label;
     const btn = document.getElementById("tb-script");
-    if (btn) btn.textContent = cur ? options.pack.scripts[0]!.label : (options.pack.scriptLabel ?? options.pack.name);
+    if (btn) {
+      btn.textContent = nextLabel;
+      btn.title = `Switch script to ${nextLabel}`;
+    }
+    const menuState = document.querySelector("#tb-menu-script .tb-menu-state");
+    if (menuState) menuState.textContent = curLabel;
+    appState.paletteContext.scriptNextLabel = nextLabel;
     options.onScriptChange?.();
+  };
+  if (options.readerId && options.pack?.scripts?.length) {
+    const cur = activeDisplayScript(options.readerId, options.pack);
+    const baseLabel = options.pack.scriptLabel ?? options.pack.name;
+    appState.paletteContext.scriptNextLabel = cur ? baseLabel : options.pack.scripts[0]!.label;
+    appState.paletteContext.onToggleScript = onToggleScript;
+  } else {
+    delete appState.paletteContext.scriptNextLabel;
+    delete appState.paletteContext.onToggleScript;
+  }
+  document.getElementById("tb-script")?.addEventListener("click", onToggleScript);
+  document.getElementById("tb-menu-script")?.addEventListener("click", () => {
+    onToggleScript();
+    closeMenu();
   });
 
   const onKey = (e: KeyboardEvent) => {
@@ -416,6 +450,9 @@ export function openCommandPalette(): void {
         : []),
       ...(ctx.onToggleMarks ? [{ title: "Toggle vocabulary marks", hint: "m", run: () => ctx.onToggleMarks?.() }] : []),
       ...(ctx.onToggleOutline ? [{ title: "Toggle outline rail", hint: "o", run: () => ctx.onToggleOutline?.() }] : []),
+      ...(ctx.onToggleScript && ctx.scriptNextLabel
+        ? [{ title: `Switch script to ${ctx.scriptNextLabel}`, hint: "Script", run: () => ctx.onToggleScript?.() }]
+        : []),
       ...(hasManuscript(ctx.readerId)
         ? [{
           title: getManuscriptEnabled() ? "Switch to Critical edition" : "Switch to Manuscript edition",

@@ -16,6 +16,8 @@ export interface PaletteContext {
   onToggleMode?: (mode: ReadingMode) => void;
   onToggleMarks?: () => void;
   onToggleOutline?: () => void;
+  onToggleScript?: () => void;
+  scriptNextLabel?: string;
 }
 
 export const appState = {

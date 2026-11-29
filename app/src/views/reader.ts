@@ -5,13 +5,13 @@ import { renderTopbar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
 import {
   applyManuscriptAttrs,
-  decorateOpeningDropCap,
+  decorateManuscriptText,
   hasManuscript,
-  renderCantoWoodcut,
+  renderColophonPlate,
   renderExplicitTailpiece,
   renderManuscriptDivider,
 } from "../manuscript";
-import { applyDisplayScript, loadLanguagePack, readOriginalText } from "../packs";
+import { activeDisplayScript, applyDisplayScript, loadLanguagePack, readOriginalText } from "../packs";
 import type { AnalysisSummary } from "../protocol";
 import { esc, renderRowHtml, renderWordPanelBody } from "../render";
 import {
@@ -45,7 +45,7 @@ export async function renderWorkView(
 
   document.title = `${meta.work.title} · ${meta.site.shortName}`;
   const isManuscriptReader = hasManuscript(readerId);
-  applyManuscriptAttrs(readerId, getManuscriptEnabled(), meta.work.collection);
+  applyManuscriptAttrs(readerId, getManuscriptEnabled(), meta.work.collection, slug);
 
   const activeSideIds = meta.activeSideIds;
   const hasTranslation = activeSideIds.length > 1;
@@ -117,7 +117,7 @@ export async function renderWorkView(
     ? `<details class="work-intro"><summary>${esc(notes?.introLabel ?? "Introduction")}</summary>${meta.work.intro.map((p) => `<p>${p}</p>`).join("")}</details>`
     : "";
 
-  const crumbs = meta.works.length > 1
+  const crumbs = meta.works.length > 1 || meta.site.collections.length > 1
     ? [
       ...libraryCrumbs(readerId),
       { label: meta.site.shortName, href: `#/${encodeURIComponent(readerId)}` },
@@ -144,9 +144,9 @@ export async function renderWorkView(
             ${sourcesHtml ? `<details class="work-sources"><summary>Text &amp; translation</summary><dl>${sourcesHtml}</dl></details>` : ""}
             ${introHtml}
           </div>
-          ${isManuscriptReader ? renderCantoWoodcut(meta.work.collection) : ""}
+          ${isManuscriptReader ? renderColophonPlate(readerId, meta.work.collection, slug) : ""}
         </header>
-        ${isManuscriptReader ? renderManuscriptDivider(meta.work.collection) : ""}
+        ${isManuscriptReader ? renderManuscriptDivider(readerId, meta.work.collection, slug) : ""}
 
         <div class="chunk-bar" id="load-prev-bar"${loadedStart === 0 ? " hidden" : ""}>
           <button class="text-action" type="button" id="load-prev-btn">Load earlier passages</button>
@@ -161,7 +161,7 @@ export async function renderWorkView(
         <div class="chunk-bar" id="load-next-bar"${loadedEnd >= meta.rowCount ? " hidden" : ""}>
           <button class="text-action" type="button" id="load-next-btn">Load more passages</button>
         </div>
-        ${isManuscriptReader ? renderExplicitTailpiece(meta.work.title) : ""}
+        ${isManuscriptReader ? renderExplicitTailpiece(readerId, meta.work.title) : ""}
 
         <div class="work-complete-bar no-print">
           <button class="rule-btn" type="button" id="mark-work-known">Mark remaining untouched words known</button>
@@ -201,7 +201,7 @@ export async function renderWorkView(
   const loadNextBtn = document.getElementById("load-next-btn") as HTMLButtonElement;
 
   applyDisplayScript(root, readerId, pack);
-  if (isManuscriptReader) decorateOpeningDropCap(textEl);
+  if (isManuscriptReader) decorateManuscriptText(readerId, textEl);
 
   const setDeskOutline = (open: boolean) => {
     outlineOpen = hasOutline && open;
@@ -331,8 +331,14 @@ export async function renderWorkView(
     textEl.querySelector(".w.is-active")?.classList.remove("is-active");
     entry.el?.classList.add("is-active");
 
-    scholiaTitle.textContent = entry.word;
-    scholiaTitle.setAttribute("lang", pack.code);
+    const showTranslit = Boolean(activeDisplayScript(readerId, pack));
+    if (showTranslit) {
+      scholiaTitle.removeAttribute("lang");
+      scholiaTitle.innerHTML = `<span lang="${esc(pack.code)}">${esc(entry.word)}</span> <span class="title-translit">${esc(entry.word)}</span>`;
+    } else {
+      scholiaTitle.textContent = entry.word;
+      scholiaTitle.setAttribute("lang", pack.code);
+    }
     scholiaBody.innerHTML = `<p class="wp-empty">Looking up…</p>`;
     applyDisplayScript(scholiaEl, readerId, pack);
     openScholia();
@@ -374,6 +380,7 @@ export async function renderWorkView(
       paradigms: result.paradigms,
       vocab: result.vocab,
       cards: result.cards,
+      showTranslit,
     });
     applyDisplayScript(scholiaEl, readerId, pack);
   };
@@ -477,7 +484,7 @@ export async function renderWorkView(
         ).join("");
         applyDisplayScript(frag, readerId, pack);
         textEl.prepend(...frag.childNodes);
-        if (isManuscriptReader && prevStart === 0) decorateOpeningDropCap(textEl);
+        if (isManuscriptReader && prevStart === 0) decorateManuscriptText(readerId, textEl);
         loadedStart = prevStart;
         loadPrevBar.hidden = loadedStart === 0;
         window.scrollBy(0, document.documentElement.scrollHeight - prevHeight);
@@ -507,7 +514,7 @@ export async function renderWorkView(
         renderRowHtml(r, meta.site, pack, activeSideIds, analysesCache, vocabStatuses, bookmarks.has(r.cite), meta.work),
       ).join("");
       applyDisplayScript(textEl, readerId, pack);
-      if (isManuscriptReader && winStart === 0) decorateOpeningDropCap(textEl);
+      if (isManuscriptReader && winStart === 0) decorateManuscriptText(readerId, textEl);
       loadPrevBar.hidden = loadedStart === 0;
       loadNextBar.hidden = loadedEnd >= meta.rowCount;
     }

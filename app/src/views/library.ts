@@ -3,8 +3,8 @@ import { formatCite, resolveCite } from "../../../src/lib/cite";
 import type { CatalogCollection, CatalogReader } from "../../../src/lib/pack-codec";
 import { openStorageModal, renderTopbar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
-import { hasManuscript, normalizeCantica, renderCanticaPlate } from "../manuscript";
-import { loadLanguagePack } from "../packs";
+import { hasManuscript, manuscriptSectionAttr, manuscriptUnitLabel, renderCollectionPlate } from "../manuscript";
+import { applyDisplayScript, loadLanguagePack } from "../packs";
 import type { InstallProgress, ReaderHomeData, WorkCoverageStats } from "../protocol";
 import { esc, formatBytes } from "../render";
 import {
@@ -591,9 +591,10 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
 
   const multiCol = sections.length > 1;
   const isManuscriptReader = hasManuscript(readerId);
+  const unitLabel = manuscriptUnitLabel(readerId);
   const contentsMainHtml = sections.map((sec) => {
-    const canticaAttr = isManuscriptReader ? ` data-cantica="${esc(normalizeCantica(sec.id))}"` : "";
-    const workCountLabel = `${sec.works.length} ${isManuscriptReader ? "canto" : "work"}${sec.works.length === 1 ? "" : "s"}`;
+    const sectionAttr = manuscriptSectionAttr(readerId, sec.id);
+    const workCountLabel = `${sec.works.length} ${unitLabel}${sec.works.length === 1 ? "" : "s"}`;
     let colControlsHtml = `<span class="ui-sans muted">${workCountLabel}</span>`;
     if (isSplit && sec.catalogCol && catalogReader) {
       const colUpdate = sec.installed ? collectionUpdateBytes(catalogReader, sec.catalogCol) : 0;
@@ -611,13 +612,13 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
       }
       colControlsHtml = `<span class="toc-col-actions">${parts.join(" · ")}</span>`;
     }
-    return `<section class="toc-section" id="toc-col-${esc(sec.id)}"${canticaAttr}>
+    return `<section class="toc-section" id="toc-col-${esc(sec.id)}"${sectionAttr}>
       <header class="lib-main-head${multiCol ? " toc-col-head" : ""}">
         <h2>${esc(multiCol ? sec.title : "Contents")}</h2>
         ${colControlsHtml}
       </header>
       ${isSplit ? dlSlot(sec.id) : ""}
-      ${isManuscriptReader ? renderCanticaPlate(sec.id, sec.intro) : ""}
+      ${isManuscriptReader ? renderCollectionPlate(readerId, sec.id, sec.intro) : ""}
       <ul class="toc-list${sec.works.length > 4 ? " toc-grid" : ""}">
         ${renderWorkItems(sec)}
       </ul>
@@ -801,5 +802,10 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
     });
   }
 
-  return wireTopbar({ readerId: home ? readerId : undefined, pack });
+  applyDisplayScript(root, readerId, pack);
+  return wireTopbar({
+    readerId: home ? readerId : undefined,
+    pack,
+    onScriptChange: () => applyDisplayScript(root, readerId, pack),
+  });
 }
