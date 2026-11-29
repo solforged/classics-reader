@@ -20,6 +20,9 @@ import { renderAutoInstall, renderLibrary, renderReaderContents } from "./views/
 const root = document.getElementById("app")!;
 let activeCleanup: (() => void) | null = null;
 let routeSeq = 0;
+/** The path last rendered: a new path starts at the top, while re-rendering the same one keeps the reader's place. */
+let renderedPath = "";
+history.scrollRestoration = "manual";
 
 function parseHash(): { path: string; params: URLSearchParams } {
   const raw = location.hash.replace(/^#/, "") || "/";
@@ -37,6 +40,10 @@ async function renderRoute(): Promise<void> {
   clearManuscriptAttrs();
 
   const { path, params } = parseHash();
+  if (path !== renderedPath) {
+    renderedPath = path;
+    window.scrollTo(0, 0);
+  }
   const segs = path.split("/").filter(Boolean).map(decodeURIComponent);
   const finish = (cleanup: (() => void) | null) => {
     if (seq !== routeSeq) cleanup?.();
