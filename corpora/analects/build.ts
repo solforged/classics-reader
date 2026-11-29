@@ -106,7 +106,10 @@ legge.forEach((leggeBook, index) => {
         // A stanza, not prose: the reader joins the lines of a prose unit with spaces, and only a stanza shows its label
         // (the chapter number) in the margin. Each line is one sentence ending in 。.
         lzh: [{ key: `kyoto-${kyoto.book}.${chapter.number}`, kind: "stanza", label: String(chapter.number), lines: chapterLines(chapter, table) }],
-        en: [{ key: `legge-${kyoto.book}.${chapter.number}`, kind: "prose", lines: [leggeBook.english[chapter.number - 1]!] }],
+        // A paragraph to each of Legge's numbered verses, as he prints them.
+        en: leggeBook.english[chapter.number - 1]!.map((paragraph, i) => ({
+          key: `legge-${kyoto.book}.${chapter.number}${i ? `.${i + 1}` : ""}`, kind: "prose", lines: [paragraph],
+        })),
       },
     });
   }
