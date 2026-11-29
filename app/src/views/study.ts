@@ -26,7 +26,12 @@ import { partialCoverageHtml, wirePartialCoverage } from "./library";
 
 type StudyTab = "passages" | "parsing" | "paradigms" | "review";
 
-export async function renderStudyRoom(root: HTMLElement, readerId: string, initialTab?: string): Promise<() => void> {
+export async function renderStudyRoom(
+  root: HTMLElement,
+  readerId: string,
+  initialTab?: string,
+  initialGrammar: readonly string[] = [],
+): Promise<() => void> {
   const packId = packIdForReader(readerId);
   const home = await db.call("getReaderHome", { readerId, packId });
   const pack = await loadLanguagePack(packId || home.langCode);
@@ -99,7 +104,7 @@ export async function renderStudyRoom(root: HTMLElement, readerId: string, initi
     if (tab === "passages") {
       await renderPassagesTab(pane, readerId, packId, home, pack);
     } else if (tab === "parsing") {
-      nextCleanup = await renderParsingTab(pane, readerId, home, pack);
+      nextCleanup = await renderParsingTab(pane, readerId, home, pack, initialGrammar);
     } else if (tab === "paradigms") {
       nextCleanup = await renderParadigmsTab(pane, readerId, packId, pack);
     } else {
@@ -238,16 +243,19 @@ async function renderParsingTab(
   readerId: string,
   home: ReaderHomeData,
   pack: LanguagePack,
+  /** Features from a form search (`?g=`), drilled together. */
+  searchedGrammar: readonly string[],
 ): Promise<() => void> {
   let workSlug = "";
   let uposFilter = "";
   let vocabFocus: "all" | "known" | "learning" = "all";
-  /** "" any form, "@learning" every feature being learned, else one grammar feature key. */
-  let grammarFilter = "";
+  /** "" any form, "@learning" every feature being learned, "@search" the searched features together, else one key. */
+  let grammarFilter = searchedGrammar.length ? "@search" : "";
   const grammarStatuses = await db.call("getGrammarStatuses", { lang: home.langCode });
   const learningKeys = learningGrammarKeys(grammarStatuses);
   const trackedKeys = Object.keys(grammarStatuses)
     .sort((a, b) => Number(grammarStatuses[b] === VOCAB_LEARNING) - Number(grammarStatuses[a] === VOCAB_LEARNING));
+  const featureLabel = (key: string) => grammarFeatureLabel(key, (m) => pack.describeMorph(m)) || key;
   let items: (MorphDrillItem & { choices: MorphDrillChoice[] })[] = [];
   let idx = 0;
   let score = 0;
@@ -274,12 +282,13 @@ async function renderParsingTab(
           <option value="learning">Learning / new</option>
         </select>
       </label>
-      ${trackedKeys.length
+      ${trackedKeys.length || searchedGrammar.length
         ? `<label>Grammar
           <select id="md-grammar">
             <option value="">Any form</option>
+            ${searchedGrammar.length ? `<option value="@search" selected>${esc(searchedGrammar.map(featureLabel).join(" + "))}</option>` : ""}
             ${learningKeys.length > 1 ? `<option value="@learning">Everything I am learning (${learningKeys.length})</option>` : ""}
-            ${trackedKeys.map((k) => `<option value="${esc(k)}">${esc(grammarFeatureLabel(k, (m) => pack.describeMorph(m)) || k)}${grammarStatuses[k] === VOCAB_LEARNING ? "" : " (known)"}</option>`).join("")}
+            ${trackedKeys.map((k) => `<option value="${esc(k)}">${esc(featureLabel(k))}${grammarStatuses[k] === VOCAB_LEARNING ? "" : " (known)"}</option>`).join("")}
           </select>
         </label>`
         : ""}
@@ -388,7 +397,10 @@ async function renderParsingTab(
       workSlug: workSlug || undefined,
       upos: uposFilter ? uposFilter.split(",") : undefined,
       vocabFocus,
-      grammar: grammarFilter === "@learning" ? learningKeys : grammarFilter ? [grammarFilter] : undefined,
+      grammar: grammarFilter === "@search" ? [...searchedGrammar]
+        : grammarFilter === "@learning" ? learningKeys
+          : grammarFilter ? [grammarFilter] : undefined,
+      grammarAll: grammarFilter === "@search",
       limit: 10,
     });
     const labelOf = (ud: string) => pack.describeMorph(ud).form;

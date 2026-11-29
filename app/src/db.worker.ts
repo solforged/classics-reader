@@ -21,6 +21,7 @@ import { fold as foldOsp, searchKey as searchKeyOsp } from "../../packs/osp/spel
 import { fold as foldRus, searchKey as searchKeyRus } from "../../packs/rus/spelling";
 import { fold as foldSan, searchContext as searchContextSan, searchKey as searchKeySan } from "../../packs/san/spelling";
 import type { DictHit } from "../../src/lib/dict";
+import { parseMorph } from "../../src/lib/morph";
 import { buildWorkOutline } from "../../src/lib/outline";
 import {
   decodeIdList,
@@ -60,6 +61,7 @@ import type {
   ConcordanceHit,
   DecodedRow,
   DueReviewItem,
+  FormSearchResponse,
   InstalledPackRecord,
   InstallProgress,
   LemmaDetailData,
@@ -139,6 +141,10 @@ interface CorpusHandleCache {
   worksBySlug: Map<string, { id: number; meta: PackedWorkMeta }>;
   hasSearchKey: boolean;
   lexiconTotals: { total: number; totalOccurrences: number } | null;
+  /** Unambiguous grammar feature keys the reader's analyses carry (`getGrammarInventory`). */
+  grammarInventory: string[] | null;
+  /** Every occurrence the last form search matched, so paging through it does not scan again. */
+  formSearch: { key: string; matches: { rowId: number; tokIdx: number; analysisId: number }[] } | null;
 }
 /** Cached parsed site/works/schema metadata per open corpus DB handle. */
 const corpusHandleCache = new Map<string, CorpusHandleCache>();
@@ -340,7 +346,7 @@ function getCorpusCache(file: string): CorpusHandleCache {
     worksBySlug.set(w.slug, { id: w.id, meta: w.meta });
   }
   const hasSearchKey = queryRows<{ name: string }>(db, "PRAGMA table_info(lemmas)").some((r) => r.name === "search_key");
-  cached = { meta, site, worksList, worksById, worksBySlug, hasSearchKey, lexiconTotals: null };
+  cached = { meta, site, worksList, worksById, worksBySlug, hasSearchKey, lexiconTotals: null, grammarInventory: null, formSearch: null };
   corpusHandleCache.set(file, cached);
   return cached;
 }
@@ -2079,6 +2085,142 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     execSql(userDb, "UPDATE cards SET user_note = ? WHERE id = ?", [note.trim() || null, cardId]);
   },
 
+  getGrammarInventory({ readerId }): string[] {
+    const corpusFile = `corpus-${readerId}.db`;
+    const ctx = getCorpusCache(corpusFile);
+    if (!ctx.grammarInventory) {
+      const keys = new Set<string>();
+      for (const m of queryRows<{ ud: string }>(getPackDb(corpusFile), "SELECT ud FROM morphs")) {
+        for (const key of grammarFeaturesOf(m.ud)) if (!key.includes(",")) keys.add(key);
+      }
+      ctx.grammarInventory = [...keys];
+    }
+    return ctx.grammarInventory;
+  },
+
+  searchForms({ readerId, feats, workSlug, upos, wordStatus = "any", offset, limit }): FormSearchResponse {
+    const corpusFile = `corpus-${readerId}.db`;
+    const corpusDb = getPackDb(corpusFile);
+    const ctx = getCorpusCache(corpusFile);
+    const workId = workSlug ? ctx.worksBySlug.get(workSlug)?.id : undefined;
+    if (!feats.length || (workSlug && workId === undefined)) return { total: 0, hits: [] };
+    const inList = (n: number) => Array.from({ length: n }, () => "?").join(",");
+
+    const key = JSON.stringify([feats, workId ?? null, upos ?? null, wordStatus]);
+    let matches = ctx.formSearch?.key === key ? ctx.formSearch.matches : null;
+    if (!matches) {
+      // 1. Analyses whose morphology carries every feature, of the wanted word class and word status.
+      const hasFeats = createGrammarMatcher(feats, true);
+      const allowedUpos = upos?.length ? new Set(upos) : null;
+      const morphIds = queryRows<{ id: number; ud: string }>(corpusDb, "SELECT id, ud FROM morphs")
+        .filter((m) => hasFeats(m.ud) && (!allowedUpos || allowedUpos.has(parseMorph(m.ud).upos)))
+        .map((m) => m.id);
+      const lemmaOfAnalysis = new Map<number, number>();
+      for (let i = 0; i < morphIds.length; i += 400) {
+        const slice = morphIds.slice(i, i + 400);
+        for (const a of queryRows<{ id: number; lemma_id: number }>(
+          corpusDb,
+          `SELECT id, lemma_id FROM analyses WHERE morph_id IN (${inList(slice.length)})`,
+          slice,
+        )) lemmaOfAnalysis.set(a.id, a.lemma_id);
+      }
+      let lemmaIds = [...new Set(lemmaOfAnalysis.values())];
+      if (wordStatus !== "any") {
+        const want = wordStatus === "known" ? VOCAB_KNOWN : wordStatus === "learning" ? VOCAB_LEARNING : VOCAB_NEW;
+        const userVocab = loadUserVocabMap(ctx.meta.lang_code!);
+        const keep = new Set<number>();
+        for (let i = 0; i < lemmaIds.length; i += 400) {
+          const slice = lemmaIds.slice(i, i + 400);
+          for (const l of queryRows<{ id: number; lemma: string; homograph: string }>(
+            corpusDb,
+            `SELECT id, lemma, homograph FROM lemmas WHERE id IN (${inList(slice.length)})`,
+            slice,
+          )) {
+            if ((userVocab.get(`${l.lemma}\0${l.homograph}`)?.status ?? VOCAB_NEW) === want) keep.add(l.id);
+          }
+        }
+        lemmaIds = lemmaIds.filter((id) => keep.has(id));
+        for (const [aid, lid] of lemmaOfAnalysis) if (!keep.has(lid)) lemmaOfAnalysis.delete(aid);
+      }
+
+      // 2. Their lemmas' occurrences, in text order.
+      const positions: { rowId: number; tokIdx: number }[] = [];
+      for (let i = 0; i < lemmaIds.length; i += 400) {
+        const slice = lemmaIds.slice(i, i + 400);
+        for (const pr of queryRows<{ postings: Uint8Array }>(
+          corpusDb,
+          `SELECT postings FROM lemma_postings WHERE lemma_id IN (${inList(slice.length)})${workId !== undefined ? " AND work_id = ?" : ""}`,
+          workId !== undefined ? [...slice, workId] : slice,
+        )) {
+          for (const p of decodePostings(asBytes(pr.postings))) positions.push({ rowId: p.rowId, tokIdx: p.tokIdx });
+        }
+      }
+      positions.sort((a, b) => a.rowId - b.rowId || a.tokIdx - b.tokIdx);
+
+      // 3. Keep the occurrences whose own reading is one of those analyses (the lemma has other forms too).
+      matches = [];
+      for (let i = 0; i < positions.length;) {
+        const rowIds: number[] = [];
+        let j = i;
+        while (j < positions.length && (rowIds.length < 400 || positions[j]!.rowId === rowIds.at(-1))) {
+          if (positions[j]!.rowId !== rowIds.at(-1)) rowIds.push(positions[j]!.rowId);
+          j++;
+        }
+        const toksByRow = new Map(queryRows<{ id: number; tok_blob: Uint8Array }>(
+          corpusDb,
+          `SELECT id, tok_blob FROM rows WHERE id IN (${inList(rowIds.length)})`,
+          rowIds,
+        ).map((r) => [r.id, decodeTokenStream(asBytes(r.tok_blob))]));
+        let last = "";
+        for (; i < j; i++) {
+          const p = positions[i]!;
+          const here = `${p.rowId}:${p.tokIdx}`;
+          if (here === last) continue;
+          last = here;
+          const analysisId = toksByRow.get(p.rowId)?.[p.tokIdx]?.analyses.find((a) => lemmaOfAnalysis.has(a));
+          if (analysisId !== undefined) matches.push({ ...p, analysisId });
+        }
+      }
+      ctx.formSearch = { key, matches };
+    }
+
+    const page = matches.slice(offset, offset + limit);
+    if (!page.length) return { total: matches.length, hits: [] };
+    const rowIds = [...new Set(page.map((m) => m.rowId))];
+    const rows = new Map(queryRows<{ id: number; work_id: number; cite: string; src_text: string; layout_json: string | null; tok_blob: Uint8Array }>(
+      corpusDb,
+      `SELECT id, work_id, cite, src_text, layout_json, tok_blob FROM rows WHERE id IN (${inList(rowIds.length)})`,
+      rowIds,
+    ).map((r) => [r.id, r]));
+    const analysisIds = [...new Set(page.map((m) => m.analysisId))];
+    const analyses = new Map(queryRows<{ id: number; lemma_id: number; lemma: string; gloss: string; ud: string }>(
+      corpusDb,
+      `SELECT a.id, a.lemma_id, l.lemma, l.gloss, m.ud FROM analyses a JOIN lemmas l ON l.id = a.lemma_id JOIN morphs m ON m.id = a.morph_id
+       WHERE a.id IN (${inList(analysisIds.length)})`,
+      analysisIds,
+    ).map((a) => [a.id, a]));
+    const hits = page.flatMap((m) => {
+      const row = rows.get(m.rowId);
+      const an = analyses.get(m.analysisId);
+      const work = row && ctx.worksById.get(row.work_id);
+      const tok = row && decodeTokenStream(asBytes(row.tok_blob))[m.tokIdx];
+      if (!row || !an || !work || !tok) return [];
+      return [{
+        workSlug: work.slug,
+        workTitle: work.meta.title,
+        workAbbr: work.meta.abbr,
+        workLevels: work.meta.levels,
+        rowCite: row.cite,
+        excerpt: extractTokenExcerpt(row.cite, row.src_text, row.layout_json, tok, 70),
+        lemmaId: an.lemma_id,
+        lemma: an.lemma,
+        gloss: an.gloss,
+        morph: an.ud,
+      }];
+    });
+    return { total: matches.length, hits };
+  },
+
   getMyWords({ readerId }): MyWordsData {
     const corpusFile = `corpus-${readerId}.db`;
     const corpusDb = getPackDb(corpusFile);
@@ -2457,7 +2599,7 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     });
   },
 
-  getMorphDrills({ readerId, workSlug, upos, vocabFocus = "all", grammar, limit = 10, seed }): MorphDrillSet {
+  getMorphDrills({ readerId, workSlug, upos, vocabFocus = "all", grammar, grammarAll = false, limit = 10, seed }): MorphDrillSet {
     const empty: MorphDrillSet = { items: [], morphsByUpos: {} };
     const corpusFile = `corpus-${readerId}.db`;
     const corpusDb = getPackDb(corpusFile);
@@ -2465,7 +2607,7 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     const langCode = meta.lang_code!;
     const rng = mulberry32(seed ?? Date.now());
     const allowedUpos = upos?.length ? new Set(upos) : null;
-    const grammarMatch = grammar?.length ? createGrammarMatcher(grammar) : null;
+    const grammarMatch = grammar?.length ? createGrammarMatcher(grammar, grammarAll) : null;
     /** Morphs a prompt may test when a grammar filter is set; every morph still serves as a distractor. */
     const targetMorphIds = grammarMatch ? new Set<number>() : null;
 

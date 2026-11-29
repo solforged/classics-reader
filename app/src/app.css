@@ -1839,6 +1839,17 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
   border-radius: 4px;
 }
 .mw-note:focus { outline: none; border-color: var(--accent-line); }
+.mw-gfeat { white-space: nowrap; margin-right: 0.6rem; }
+
+/* Forms search */
+.fm-actions { margin: 0 0 1.2rem; }
+.fm-drill { margin-left: 0.6rem; }
+.fm-parse {
+  grid-column: 2;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
 
 .choice-list {
   list-style: none;

@@ -10,6 +10,7 @@ import { selectParadigm, type Paradigm } from "../../src/lib/paradigm";
 import type { WorkInfo } from "../../src/sites/types";
 import type { AnalysisSummary, CardKind, DecodedRow, SavedCardRecord, VocabStateRecord } from "./protocol";
 import {
+  grammarDimension,
   grammarFeatureLabel,
   grammarFeaturesOf,
   VOCAB_KNOWN,
@@ -227,6 +228,45 @@ export function grammarChipTitle(label: string, status: VocabStatus): string {
   if (status === VOCAB_LEARNING) return `Learning the ${label}: marked in every word. Click once you know it.`;
   if (status === VOCAB_KNOWN) return `You know the ${label}. Click to stop tracking it.`;
   return `Learn the ${label}: mark it in every word, not only this one`;
+}
+
+const DIMENSION_LABELS: Readonly<Record<string, string>> = {
+  Tense: "Tense",
+  Aspect: "Aspect",
+  Mood: "Mood",
+  Voice: "Voice",
+  VerbForm: "Verb form",
+  Person: "Person",
+  Case: "Case",
+  Gender: "Gender",
+  Number: "Number",
+  Degree: "Degree",
+  Strength: "Declension",
+  HebBinyan: "Stem",
+  HebConj: "Conjugation",
+};
+
+/** Grammar feature keys grouped by dimension (Tense, Mood, Case…) in reading order, labelled in the pack's terms. */
+export function grammarInventoryGroups(
+  keys: readonly string[],
+  pack: LanguagePack,
+): { dimension: string; label: string; options: { key: string; label: string }[] }[] {
+  const groups = new Map<string, { key: string; label: string }[]>();
+  for (const key of keys) {
+    const label = grammarFeatureLabel(key, (m) => pack.describeMorph(m));
+    if (!label) continue;
+    const dimension = grammarDimension(key);
+    const list = groups.get(dimension);
+    if (list) list.push({ key, label });
+    else groups.set(dimension, [{ key, label }]);
+  }
+  return Object.keys(DIMENSION_LABELS)
+    .filter((dimension) => groups.has(dimension))
+    .map((dimension) => ({
+      dimension,
+      label: DIMENSION_LABELS[dimension]!,
+      options: groups.get(dimension)!.sort((a, b) => a.label.localeCompare(b.label)),
+    }));
 }
 
 /** One toggle per grammar feature the readings carry ("aorist", "optative", "middle"), cycling untracked → learning → known. */

@@ -356,6 +356,7 @@ export async function renderSearch(root: HTMLElement, readerId: string, initialQ
     <header class="folio-head">
       <h1>Search · ${esc(home.site.shortName)}</h1>
       ${home.site.searchHint ? `<p class="folio-meta">${home.site.searchHint}</p>` : ""}
+      <p class="folio-meta"><a href="#/${encodeURIComponent(readerId)}/forms">Search by grammatical form</a>: every optative, every aorist passive participle</p>
     </header>
     ${partialCoverageHtml(readerId)}
     <div class="search-line">
