@@ -78,8 +78,10 @@ function articleHtml(pack: LanguagePack, dict: Dictionary, article: Article, mor
   // collapse every section that does not list the reading's class.
   const fitting = fits.filter(Boolean).length;
   const collapse = (i: number) => fitting > 0 && !fits[i] && (byClass || fitting === 1);
+  // A Wiktionary head line opens with the headword printed just above it ("даръ • (darŭ) m"): show what follows.
+  const repeated = new RegExp(`^${escapeRegExp(esc(article.head))}(?: •)?\\s+`);
   const blocks = article.sections.map((section, i) => {
-    const label = `${section.label ?? ""}${enrich(pack.code, dict, section.grammar ?? "", headword, true)}`;
+    const label = `${section.label ?? ""}${enrich(pack.code, dict, (section.grammar ?? "").replace(repeated, ""), headword, true)}`;
     const source = `${label ? `<div class="entry-grammar">${label}</div>` : ""}${sectionContent(pack.code, dict, section, headword)}`;
     if (collapse(i)) {
       const firstGloss = /<i>[^]*?<\/i>/.exec(section.senses?.[0]?.gloss ?? section.text ?? "")?.[0] ?? "";

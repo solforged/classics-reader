@@ -14,6 +14,13 @@ test("collapsed plain homograph summaries strip formatting, truncate, then escap
     .toBe(`a &amp; b &quot;quoted&quot; ${"x".repeat(80 - plain.indexOf("x"))}…`);
 });
 
+test("a Wiktionary head line drops the headword printed above it", () => {
+  const html = dictionaryHtmlFor(pack, { entries: { wikt: [{ head: "arma", sections: [
+    { label: "<i>noun</i> ", grammar: "arma • (árma) n pl", senses: [{ gloss: "arms" }] },
+  ] }] } });
+  expect(html).toContain('<div class="entry-grammar"><i>noun</i> (árma) n pl</div>');
+});
+
 test("a compound's parts in a running-text dictionary show all their entries, not a first gloss of the wrong sense", () => {
   const part = (...texts: string[]) => ({ entries: { steingass: texts.map((text) => ({ head: "کوه", sections: [{ text }] })) } });
   const html = dictionaryHtmlFor(persian, { entries: {}, parts: ["تیره", "کوه"] }, { parts: new Map([
