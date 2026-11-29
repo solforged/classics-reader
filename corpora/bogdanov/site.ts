@@ -262,6 +262,23 @@ export const site: ReaderSite = {
       levels: [{ name: "Paragraph", list: true, opening: true }],
       sources: { ru: TEKT_RUSSIAN, en: TEKT_ENGLISH },
     },
+    {
+      slug: "tektology-8",
+      abbr: "Tekt. 8",
+      title: "Глава VIII. Кризисы форм",
+      english: "Chapter VIII. The Crises of Forms",
+      summary: "To ordinary thinking a crisis breaks the continuity of a form; tektology resolves it into two " +
+        "continuities in a changing relation. Crises C begin when a boundary between complexes is broken and " +
+        "conjugation follows; crises D when a new boundary arises and connections are ruptured; every crisis has both " +
+        "phases. Each tends toward a limiting equilibrium, which makes its outcome foreseeable. Bogdanov follows " +
+        "dying-away and avalanche-like crises through chemistry, explosions, production and thought, regeneration and " +
+        "destruction, and offers a theory of ball lightning. What counts as a crisis depends on the limits of the " +
+        "investigation.",
+      collection: "tektology",
+      group: TEKT_BOOK_TWO,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: { ru: TEKT_RUSSIAN, en: TEKT_ENGLISH },
+    },
   ],
   sourceNotes: {},
   notes: {
