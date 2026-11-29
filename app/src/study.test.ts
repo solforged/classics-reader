@@ -134,6 +134,16 @@ describe("i+1 passage ranking", () => {
     expect(ranked.map((r) => r.rowId)).toEqual([2, 4, 1, 3]);
     expect(ranked[0]!.unknownIds).toEqual([20]);
   });
+
+  test("recommends a recurring formula once, at its first occurrence", () => {
+    const formula = encodeIdList([1, 2, 3, 4, 5, 6]);
+    const rows = [
+      { rowId: 1, workId: 1, ord: 0, cite: "1", lemmasBlob: formula },
+      { rowId: 2, workId: 1, ord: 1, cite: "2", lemmasBlob: encodeIdList([1, 2, 3, 7, 8]) },
+      { rowId: 3, workId: 2, ord: 0, cite: "1", lemmasBlob: formula },
+    ];
+    expect(rankPassagesIPlusOne(rows, new Set()).map((r) => r.rowId)).toEqual([1, 2]);
+  });
 });
 
 describe("FTS5 query builder & snippet highlighter", () => {
@@ -532,6 +542,14 @@ describe("web shell pure HTML renderers", () => {
       translationSides: [[]],
     };
     expect(renderRowHtml(tercet109, site, itaPack, ["it"], {}, {}, false, UNLISTED)).toContain('<span class="lnum" aria-hidden="true">110</span>');
+
+    // A chapter heading numbered like its row (Gylfaginning 1) leaves the number to the gutter.
+    const chapter: DecodedRow = { ...dupStanza, sourceUnits: [{ kind: "head", label: "1", lines: [[["Frá", [1]]]] }], translationSides: [[{ kind: "head", label: "1", lines: ["Of Gylfi"] }]] };
+    expect(renderRowHtml(chapter, nonSite, nonPack, ["non", "en"], {}, {}, false, LISTED)).not.toContain('class="chap"');
+
+    // A translator's heading with nothing on the source side is marked so Source mode can hide it.
+    const titleOnly: DecodedRow = { ...dupStanza, cite: "t", sourceUnits: [], translationSides: [[{ kind: "head", lines: ["GYLFAGINNING"] }]] };
+    expect(renderRowHtml(titleOnly, nonSite, nonPack, ["non", "en"], {}, {}, false, UNLISTED)).toContain('class="row no-source"');
   });
 });
 

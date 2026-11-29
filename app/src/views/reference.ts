@@ -5,8 +5,9 @@ import { renderTopbar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
 import { activeDisplayScript, applyDisplayScript, loadLanguagePack } from "../packs";
 import { esc, renderVocabStatusBar } from "../render";
-import { appState, libraryCrumbs, packIdForReader, toast } from "../state";
+import { appState, isCollectionInstalled, libraryCrumbs, packIdForReader, toast } from "../state";
 import { buildFtsQuery, highlightSnippet, VOCAB_KNOWN, VOCAB_LABELS, VOCAB_NEW, type VocabStatus } from "../study";
+import { partialCoverageHtml, wirePartialCoverage } from "./library";
 
 export async function renderLexicon(root: HTMLElement, readerId: string, initialQuery = ""): Promise<() => void> {
   const packId = packIdForReader(readerId);
@@ -40,6 +41,7 @@ export async function renderLexicon(root: HTMLElement, readerId: string, initial
       <h1>Lexicon · ${esc(home.site.shortName)}</h1>
       <p class="folio-meta" id="lex-summary">${home.vocab.totalLemmas.toLocaleString("en")} lemmas</p>
     </header>
+    ${partialCoverageHtml(readerId)}
     <div class="search-line">
       <input type="search" id="lex-q" value="${esc(query)}" placeholder="Filter by lemma or gloss…" autocomplete="off" spellcheck="false" />
     </div>
@@ -162,6 +164,8 @@ export async function renderLexicon(root: HTMLElement, readerId: string, initial
   document.getElementById("lex-q")?.addEventListener("input", (e) => {
     query = (e.target as HTMLInputElement).value;
     offset = 0;
+    const q = query.trim();
+    history.replaceState(null, "", `#/${encodeURIComponent(readerId)}/lexicon${q ? `?q=${encodeURIComponent(q)}` : ""}`);
     if (debounce !== null) clearTimeout(debounce);
     debounce = window.setTimeout(() => void load(), 120);
   });
@@ -202,6 +206,7 @@ export async function renderLexicon(root: HTMLElement, readerId: string, initial
   });
 
   await load();
+  wirePartialCoverage(root, readerId);
   const unwire = wireTopbar({ readerId, pack, onScriptChange: () => applyDisplayScript(bodyEl, readerId, pack) });
   return () => {
     unmounted = true;
@@ -263,6 +268,7 @@ export async function renderLemmaDetail(root: HTMLElement, readerId: string, lem
         ${renderVocabStatusBar(data.langCode, data.lemma.lemma, data.lemma.homograph, data.lemma.id, data.vocab.status)}
       </div>
     </header>
+    ${partialCoverageHtml(readerId)}
 
     <section class="dict">${dictHtml}</section>
     ${paradigmsHtml}
@@ -318,6 +324,7 @@ export async function renderLemmaDetail(root: HTMLElement, readerId: string, lem
     });
   });
 
+  wirePartialCoverage(root, readerId);
   return wireTopbar({ readerId, pack, onScriptChange: () => applyDisplayScript(root, readerId, pack) });
 }
 
@@ -351,6 +358,7 @@ export async function renderSearch(root: HTMLElement, readerId: string, initialQ
       <h1>Search · ${esc(home.site.shortName)}</h1>
       ${home.site.searchHint ? `<p class="folio-meta">${home.site.searchHint}</p>` : ""}
     </header>
+    ${partialCoverageHtml(readerId)}
     <div class="search-line">
       <input type="search" id="sr-q" value="${esc(rawQuery)}" placeholder="${esc(home.site.searchPlaceholder || "Search source or translation…")}" autocomplete="off" spellcheck="false" />
     </div>
@@ -366,7 +374,9 @@ export async function renderSearch(root: HTMLElement, readerId: string, initialQ
         ? `<label>Collection
             <select id="sr-col">
               <option value="all">All</option>
-              ${home.site.collections.map((c) => `<option value="${esc(c.id)}">${esc(c.title)}</option>`).join("")}
+              ${home.site.collections.map((c) => isCollectionInstalled(readerId, c.id)
+                ? `<option value="${esc(c.id)}">${esc(c.title)}</option>`
+                : `<option value="${esc(c.id)}" disabled>${esc(c.title)} (not downloaded)</option>`).join("")}
             </select>
           </label>`
         : ""}
@@ -378,12 +388,18 @@ export async function renderSearch(root: HTMLElement, readerId: string, initialQ
   const inputEl = document.getElementById("sr-q") as HTMLInputElement;
   const countEl = document.getElementById("sr-count")!;
   const resultsEl = document.getElementById("sr-results")!;
+  const pageSize = 100;
+  let shown = 0;
   let searchSeq = 0;
   let unmounted = false;
 
-  const runSearch = async () => {
+  const runSearch = async (more = false) => {
     const seq = ++searchSeq;
     const q = rawQuery.trim();
+    if (!more) {
+      const hash = `#/${encodeURIComponent(readerId)}/search${q ? `?q=${encodeURIComponent(q)}` : ""}`;
+      if (location.hash !== hash) history.replaceState(null, "", hash);
+    }
     if (!q) {
       countEl.textContent = "";
       resultsEl.innerHTML = "";
@@ -398,32 +414,47 @@ export async function renderSearch(root: HTMLElement, readerId: string, initialQ
       trTerms: parsed.trTerms,
       sideFilter,
       collection,
-      limit: 100,
+      limit: pageSize,
+      offset: more ? shown : 0,
     });
     if (unmounted || seq !== searchSeq) return;
     const ms = Math.max(0.1, performance.now() - t0).toFixed(1);
     countEl.textContent = `${res.total.toLocaleString("en")} passage${res.total === 1 ? "" : "s"} (${ms} ms)`;
 
-    if (!res.hits.length) {
+    if (!more && !res.hits.length) {
+      shown = 0;
       resultsEl.innerHTML = `<p class="muted">No passages match “${esc(q)}”.</p>`;
       return;
     }
     const wholeWords = Boolean(activeDisplayScript(readerId, pack));
-    resultsEl.innerHTML = `<ul class="passage-list">
-      ${res.hits.map((h) => {
-        const href = `#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(h.workSlug)}?cite=${encodeURIComponent(h.cite)}`;
-        const srcHtml = highlightSnippet(h.srcText, parsed.terms, pack, 240, wholeWords);
-        const trHtml = h.trText ? highlightSnippet(h.trText, parsed.trTerms) : "";
-        return `<li class="passage-item">
-          <div class="passage-top">
-            <a class="passage-cite" href="${href}">${esc(h.workTitle)} · ${esc(h.cite)}</a>
-          </div>
-          <p class="passage-src" lang="${esc(pack.code)}"${pack.dir ? ` dir="${pack.dir}"` : ""}>${srcHtml}</p>
-          ${trHtml ? `<p class="passage-tr">${trHtml}</p>` : ""}
-        </li>`;
-      }).join("")}
-    </ul>`;
-    applyDisplayScript(resultsEl, readerId, pack);
+    const itemsHtml = res.hits.map((h) => {
+      const href = `#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(h.workSlug)}?cite=${encodeURIComponent(h.cite)}`;
+      const srcHtml = highlightSnippet(h.srcText, parsed.terms, pack, 240, wholeWords);
+      const trHtml = h.trText ? highlightSnippet(h.trText, parsed.trTerms) : "";
+      return `<li class="passage-item">
+        <div class="passage-top">
+          <a class="passage-cite" href="${href}">${esc(h.workTitle)} · ${esc(h.cite)}</a>
+        </div>
+        <p class="passage-src" lang="${esc(pack.code)}"${pack.dir ? ` dir="${pack.dir}"` : ""}>${srcHtml}</p>
+        ${trHtml ? `<p class="passage-tr">${trHtml}</p>` : ""}
+      </li>`;
+    }).join("");
+    if (!more) {
+      shown = 0;
+      resultsEl.innerHTML = `<ul class="passage-list" id="sr-list"></ul><div class="work-foot" id="sr-foot"></div>`;
+    }
+    const listEl = document.getElementById("sr-list")!;
+    const tmp = document.createElement("ul");
+    tmp.innerHTML = itemsHtml;
+    applyDisplayScript(tmp, readerId, pack);
+    listEl.append(...tmp.children);
+    shown += res.hits.length;
+    document.getElementById("sr-foot")!.innerHTML = shown < res.total
+      ? `<span></span>
+        <span class="ui-sans muted">1–${shown.toLocaleString("en")} of ${res.total.toLocaleString("en")}</span>
+        <span><button class="text-action" type="button" id="sr-more">More →</button></span>`
+      : "";
+    document.getElementById("sr-more")?.addEventListener("click", () => void runSearch(true));
   };
 
   let debounce: number | null = null;
@@ -443,6 +474,7 @@ export async function renderSearch(root: HTMLElement, readerId: string, initialQ
 
   if (rawQuery) await runSearch();
   else inputEl.focus();
+  wirePartialCoverage(root, readerId);
 
   const unwire = wireTopbar({ readerId, pack, onScriptChange: () => applyDisplayScript(resultsEl, readerId, pack) });
   return () => {

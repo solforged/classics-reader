@@ -5,7 +5,7 @@ import { openStorageModal, renderTopbar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
 import { hasManuscript, manuscriptSectionAttr, manuscriptUnitLabel, renderCollectionPlate, wireManuscriptInteractions } from "../manuscript";
 import { applyDisplayScript, loadLanguagePack } from "../packs";
-import type { InstallProgress, ReaderHomeData, WorkCoverageStats } from "../protocol";
+import type { InstallProgress, ProgressRecord, ReaderHomeData, WorkCoverageStats } from "../protocol";
 import { esc, formatBytes } from "../render";
 import {
   appState,
@@ -24,6 +24,7 @@ import {
   readerUpdateBytes,
   removeCollectionPack,
   sectionHash,
+  savedLabel,
   toast,
 } from "../state";
 
@@ -53,6 +54,10 @@ function compactWorkTitle(title: string, english?: string): string {
   return english && isRtlTitle(title) ? english : title;
 }
 
+/** Where Continue reading resumes: "Start" while the reader has not got past the first row (a title row's "t"). */
+const resumeLabel = (p: Pick<ProgressRecord, "lastCite" | "furthestOrd">): string =>
+  p.furthestOrd > 0 ? p.lastCite : "Start";
+
 /** The download bar under a catalogue card, shown, and the progress callback that fills it. */
 function cardProgress(slot: HTMLElement | null): (p: InstallProgress) => void {
   const fill = slot?.querySelector<HTMLElement>(".cat-dl-fill");
@@ -75,6 +80,45 @@ const dlSlot = (readerId: string) => `<div class="cat-dl-slot" data-dl-slot="${e
     <div class="cat-dl-bar"><span class="cat-dl-fill" style="width:0%"></span></div>
     <div class="cat-dl-label">Preparing…</div>
   </div>`;
+
+/**
+ * The note under a lexicon, search or study heading when a collection-split reader has collections not yet
+ * downloaded: those views read only the downloaded ones. Empty when every collection is installed.
+ */
+export function partialCoverageHtml(readerId: string): string {
+  const reader = findCatalogReader(readerId);
+  const cols = reader?.collections ?? [];
+  const missing = cols.filter((c) => !isCollectionInstalled(readerId, c.id));
+  if (!reader || !missing.length) return "";
+  const names = missing.map((c) => c.title);
+  const listed = names.length <= 3 ? names.join(", ") : `${names.slice(0, 2).join(", ")} and ${names.length - 2} more`;
+  return `<div class="partial-note" role="note">
+    <p>Includes ${cols.length - missing.length} of ${cols.length} collections, the ones downloaded. Not yet downloaded: ${esc(listed)}.</p>
+    <button class="text-action" type="button" id="partial-install">Download the rest · ${formatBytes(remainingCollectionsWireBytes(reader))}</button>
+    ${dlSlot("__partial__")}
+  </div>`;
+}
+
+/** Wires the download button of {@link partialCoverageHtml}; the view re-renders with every collection once it finishes. */
+export function wirePartialCoverage(root: HTMLElement, readerId: string): void {
+  const btn = root.querySelector<HTMLButtonElement>("#partial-install");
+  const reader = findCatalogReader(readerId);
+  if (!btn || !reader) return;
+  btn.addEventListener("click", async () => {
+    if (appState.activeInstallReader) {
+      toast("Another text is currently downloading…");
+      return;
+    }
+    btn.disabled = true;
+    const slot = root.querySelector<HTMLElement>('[data-dl-slot="__partial__"]');
+    if (await installReaderPack(reader, cardProgress(slot))) {
+      void appState.renderRoute();
+    } else {
+      btn.disabled = false;
+      if (slot) slot.hidden = true;
+    }
+  });
+}
 
 export async function renderLibrary(root: HTMLElement, initialSection: string | null): Promise<() => void> {
   document.title = "Classics Reader";
@@ -103,11 +147,11 @@ export async function renderLibrary(root: HTMLElement, initialSection: string | 
               <span class="ribbon-title">${esc(title)}</span>
               ${cat ? `<span class="ribbon-sub">${esc(cat.language)}</span>` : ""}
             </span>
-            <span class="ribbon-cite">${esc(p.lastCite)} →</span>
+            <span class="ribbon-cite">${esc(resumeLabel(p))} →</span>
           </a></li>`;
         }).join("")}
       </ul>`
-    : `<p class="muted" style="margin:0;font-size:0.9rem;line-height:1.45">Select any text from the catalogue to open it immediately for offline reading.</p>`;
+    : `<p class="muted" style="margin:0;font-size:0.9rem;line-height:1.45">Select any text from the catalogue to open it immediately${info.storageMode === "memory" ? "" : " for offline reading"}.</p>`;
 
   // Section-grouped editorial catalogue (falls back to flat grid when only one section is populated).
   const catalogSections = (catalog?.sections && catalog.sections.length
@@ -131,11 +175,11 @@ export async function renderLibrary(root: HTMLElement, initialSection: string | 
     if (update) {
       rightMeta = `<span class="cat-state">Update available</span>`;
     } else if (isSplit) {
-      if (installedColCount === cols!.length) rightMeta = `<span class="cat-state">Offline</span>`;
-      else if (installedColCount > 0) rightMeta = `<span class="cat-state">${installedColCount} of ${cols!.length} offline</span>`;
+      if (installedColCount === cols!.length) rightMeta = `<span class="cat-state">${savedLabel()}</span>`;
+      else if (installedColCount > 0) rightMeta = `<span class="cat-state">${installedColCount} of ${cols!.length} ${savedLabel().toLowerCase()}</span>`;
       else rightMeta = `<span>${cols!.length} collections</span>`;
     } else {
-      rightMeta = installed ? `<span class="cat-state">Offline</span>` : `<span>${formatBytes(wireSizeBytes(r))}</span>`;
+      rightMeta = installed ? `<span class="cat-state">${savedLabel()}</span>` : `<span title="Download size">${formatBytes(wireSizeBytes(r))} download</span>`;
     }
 
     const eyebrow = r.eyebrow || r.works.slice(0, 2).map((w) => compactWorkTitle(w.title, w.english)).join(", ");
@@ -226,7 +270,7 @@ export async function renderLibrary(root: HTMLElement, initialSection: string | 
             <a href="#/review">${info.dueReviewCount > 0 ? `${info.dueReviewCount} due` : "Open"}</a>
           </div>
           <div class="lib-stats-row">
-            <span>Cached offline</span>
+            <span>${savedLabel()}</span>
             <span>${cachedCount}${readers.length ? ` of ${readers.length}` : ""} · ${formatBytes(totalBytes)}</span>
           </div>
           <div class="lib-stats-row">
@@ -425,6 +469,7 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
     english: string;
     levels: readonly { name: string; list?: boolean; opening?: boolean }[];
     rowCount?: number;
+    hasWordHelp?: boolean;
     progress: ReaderHomeData["works"][number]["progress"];
   }
   interface DisplayCollection {
@@ -456,6 +501,7 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
             english: w.english,
             levels: w.levels,
             rowCount: hw?.rowCount,
+            hasWordHelp: hw?.hasWordHelp,
             progress: hw?.progress ?? null,
           };
         }),
@@ -477,6 +523,7 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
             english: w.meta.english,
             levels: w.meta.levels,
             rowCount: w.rowCount,
+            hasWordHelp: w.hasWordHelp,
             progress: w.progress,
           })),
       }))
@@ -490,12 +537,14 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
     .sort((a, b) => b.progress!.updatedAt - a.progress!.updatedAt)
     .slice(0, 3);
 
-  const firstInstalledWork = installedSections[0]?.works[0];
+  // Begin past front matter: at the first work with words to click.
+  const installedWorks = installedSections.flatMap((s) => s.works);
+  const firstInstalledWork = installedWorks.find((w) => w.hasWordHelp) ?? installedWorks[0];
   const readingItems = recentWorks.length
     ? recentWorks.map((w) => ({
       title: compactWorkTitle(w.meta.title, w.meta.english),
       href: `#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(w.slug)}?cite=${encodeURIComponent(w.progress!.lastCite)}`,
-      right: `${w.progress!.lastCite} →`,
+      right: `${resumeLabel(w.progress!)} →`,
     }))
     : (firstInstalledWork
       ? [{
@@ -528,7 +577,7 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
           ${sections.map((sec) => `<li>
             <button type="button" class="toc-nav-btn" data-scroll-col="${esc(sec.id)}">
               <span>${esc(sec.title)}</span>
-              <span class="ui-sans muted num">${sec.installed && isSplit ? "Offline · " : ""}${sec.works.length}</span>
+              <span class="ui-sans muted num">${sec.installed && isSplit ? `${savedLabel()} · ` : ""}${sec.works.length}</span>
             </button>
           </li>`).join("")}
         </ul>
@@ -571,7 +620,7 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
   const renderWorkItems = (sec: DisplayCollection) => sec.works.map((w) => {
     const cov = covBySlug.get(w.slug);
     const metaBits: string[] = [];
-    if (w.progress) metaBits.push(`at ${w.progress.lastCite}`);
+    if (w.progress && w.progress.furthestOrd > 0) metaBits.push(`at ${w.progress.lastCite}`);
     if (hasVocabProgress && cov && cov.totalTokens > 0) metaBits.push(`${Math.round(cov.tokenCoverage * 100)}% known`);
     if (!metaBits.length && w.rowCount) metaBits.push(`${w.rowCount} passages`);
     const href = w.progress
@@ -604,7 +653,7 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
         if (colUpdate > 0) {
           parts.push(`<button class="text-action" type="button" data-col-install="${esc(sec.id)}">Update · ${formatBytes(colUpdate)}</button>`);
         } else {
-          parts.push(`<span class="ui-sans cat-state">Offline</span>`);
+          parts.push(`<span class="ui-sans cat-state">${savedLabel()}</span>`);
         }
         parts.push(`<button class="text-action muted-action" type="button" data-col-remove="${esc(sec.id)}">Remove</button>`);
       } else {
@@ -636,7 +685,7 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
   <div class="lib-shell is-reader">
     <aside class="lib-aside">
       <header class="lib-aside-block">
-        <p class="lib-kicker">${esc(readerLangName)}</p>
+        ${readerLangName !== readerName ? `<p class="lib-kicker">${esc(readerLangName)}</p>` : ""}
         <h1 class="reader-aside-title">${esc(readerName)}</h1>
         ${readerEyebrow ? `<p class="reader-aside-eyebrow">${esc(readerEyebrow)}</p>` : ""}
         ${readerLede ? `<p class="reader-aside-lede">${esc(readerLede)}</p>` : ""}
@@ -661,7 +710,7 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
         <div class="lib-stats">
           ${isSplit
             ? `<div class="lib-stats-row">
-                <span>Offline</span>
+                <span>${savedLabel()}</span>
                 <span class="num">${installedSections.length} of ${sections.length} collections</span>
               </div>`
             : ""}

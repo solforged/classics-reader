@@ -1167,9 +1167,11 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     const ctx = getCorpusCache(corpusFile);
     const { meta, site, worksList } = ctx;
     const langCode = meta.lang_code!;
-    const rowCounts = new Map(
-      queryRows<{ work_id: number; n: number }>(corpusDb, "SELECT work_id, COUNT(*) AS n FROM rows GROUP BY work_id")
-        .map((r) => [r.work_id, Number(r.n)]),
+    const rowStats = new Map(
+      queryRows<{ work_id: number; n: number; annotated: number }>(
+        corpusDb,
+        "SELECT work_id, COUNT(*) AS n, SUM(length(lemmas_blob) > 0) AS annotated FROM rows GROUP BY work_id",
+      ).map((r) => [r.work_id, { n: Number(r.n), annotated: Number(r.annotated) }]),
     );
     const progressRows = queryRows<{
       work_slug: string;
@@ -1185,7 +1187,8 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
         id: w.id,
         slug: w.slug,
         meta: w.meta,
-        rowCount: rowCounts.get(w.id) ?? 0,
+        rowCount: rowStats.get(w.id)?.n ?? 0,
+        hasWordHelp: (rowStats.get(w.id)?.annotated ?? 0) > 0,
         progress: p
           ? { corpusId: readerId, workSlug: w.slug, lastCite: p.last_cite, furthestOrd: p.furthest_ord, updatedAt: p.updated_at }
           : null,
@@ -1858,7 +1861,7 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
       corpusDb, sql.page, sql.pageBind,
     );
     return {
-      total: matched.length < sql.pageSize ? matched.length : Number(queryOne(corpusDb, sql.count, sql.bind)!.n),
+      total: matched.length < sql.pageSize ? sql.pageOffset + matched.length : Number(queryOne(corpusDb, sql.count, sql.bind)!.n),
       usedFts: sql.usedFts,
       hits: matched.map((r) => {
         const w = workMap.get(r.work_id)!;

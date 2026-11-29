@@ -187,10 +187,12 @@ export function rankPassagesIPlusOne(
   const limit = options.limit ?? 30;
   const coldStart = knownLemmaIds.size === 0;
   const scored: ScoredPassage[] = [];
+  const lemmaKeys = new Map<number, string>();
 
   for (const row of rows) {
     const ids = decodeIdList(row.lemmasBlob);
     if (ids.length < minLemmas) continue;
+    lemmaKeys.set(row.rowId, ids.join(","));
     const unknownIds: number[] = [];
     let idSum = 0;
     for (const id of ids) {
@@ -233,7 +235,17 @@ export function rankPassagesIPlusOne(
   }
 
   scored.sort((a, b) => a.score - b.score || a.rowId - b.rowId);
-  return scored.slice(0, limit);
+  // Formulaic verses ("And the LORD spoke unto Moses, saying") recur with the same words: recommend them once.
+  const seen = new Set<string>();
+  const picked: ScoredPassage[] = [];
+  for (const p of scored) {
+    if (picked.length >= limit) break;
+    const key = lemmaKeys.get(p.rowId)!;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    picked.push(p);
+  }
+  return picked;
 }
 
 // ---------------------------------------------------------------------------------------------------------------

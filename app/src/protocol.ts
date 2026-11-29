@@ -68,6 +68,8 @@ export interface WorkSummary {
   slug: string;
   meta: PackedWorkMeta;
   rowCount: number;
+  /** Some row has words to click: front matter and untranslated tables have none. */
+  hasWordHelp: boolean;
   progress: ProgressRecord | null;
 }
 
@@ -402,6 +404,8 @@ export interface WorkerMethods {
     sideFilter: "all" | "src" | "tr";
     collection: string;
     limit: number;
+    /** Rows to skip before the page: the hits already shown. */
+    offset?: number;
   }) => SearchResponse;
   setVocabStatus: (args: { lang: string; lemma: string; homograph: string; status: VocabStatus }) => VocabStateRecord;
   bulkSetVocabStatus: (args: {

@@ -96,14 +96,14 @@ export async function renderWorkView(
              <ol class="outline-entries">
                ${meta.outline.map((entry) => `<li><a href="#" data-jump-cite="${esc(entry.cite)}" data-jump-ord="${entry.ord}">
                  <span class="onum">${esc(entry.num)}</span>
-                 <span class="otext" lang="${esc(pack.code)}">${esc(entry.text)}</span>
+                 <span class="otext" lang="${esc(pack.code)}" dir="auto">${esc(entry.text)}</span>
                </a></li>`).join("")}
              </ol>`
           : ""}
         ${siblings.length > 1
           ? `<p class="outline-label">${esc(collection?.title ?? meta.site.shortName)}</p>
              <ol class="outline-works">
-               ${siblings.map((w) => `<li><a href="#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(w.slug)}"${w.slug === slug ? ' aria-current="page"' : ""}>${esc(w.title)}</a></li>`).join("")}
+               ${siblings.map((w) => `<li><a href="#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(w.slug)}" dir="auto"${w.slug === slug ? ' aria-current="page"' : ""}>${esc(w.title)}</a></li>`).join("")}
              </ol>`
           : ""}
       </aside>`
@@ -813,10 +813,12 @@ export async function renderWorkView(
     progressTimer = window.setTimeout(() => {
       progressTimer = null;
       const rows = textEl.querySelectorAll<HTMLElement>(".row");
+      // The row under the reading line, two fifths down: the one a jump centres, and the one a resume should centre.
+      const readingLine = Math.max(140, window.innerHeight * 0.4);
       let current: HTMLElement | null = null;
       for (const r of rows) {
         const top = r.getBoundingClientRect().top;
-        if (top <= 140) current = r;
+        if (top <= readingLine) current = r;
         else break;
       }
       if (!current) current = rows[0] ?? null;

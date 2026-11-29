@@ -19,6 +19,7 @@ import {
   type MorphDrillChoice,
   type ReviewRating,
 } from "../study";
+import { partialCoverageHtml, wirePartialCoverage } from "./library";
 
 type StudyTab = "passages" | "parsing" | "paradigms" | "review";
 
@@ -62,6 +63,7 @@ export async function renderStudyRoom(root: HTMLElement, readerId: string, initi
       <h1>Study · ${esc(home.site.shortName)}</h1>
       <p class="folio-meta">${esc(home.langName)} · ${home.vocab.known + home.vocab.familiar} of ${home.vocab.totalLemmas.toLocaleString("en")} lemmas known or familiar${home.vocab.learning ? ` · ${home.vocab.learning} learning` : ""}</p>
     </header>
+    ${partialCoverageHtml(readerId)}
     <div class="tab-strip" role="tablist" id="study-tabs">
       ${validTabs.map((t) => `<button class="tab-btn" type="button" role="tab" data-tab="${t}" aria-selected="${t === activeTab}">${tabLabel[t]}</button>`).join("")}
     </div>
@@ -74,6 +76,7 @@ export async function renderStudyRoom(root: HTMLElement, readerId: string, initi
     pack,
     onScriptChange: () => applyDisplayScript(pane, readerId, pack),
   });
+  wirePartialCoverage(root, readerId);
 
   let tabSeq = 0;
   let unmounted = false;
@@ -293,7 +296,7 @@ async function renderParsingTab(
 
     stage.innerHTML = `<div class="wb-progress">
         <span>Prompt ${idx + 1} of ${items.length} · ${esc(targetDesc.pos)}</span>
-        <span>${score} / ${answered ? idx + 1 : idx} correct</span>
+        <span class="wb-progress-score">${score} / ${answered ? idx + 1 : idx} correct</span>
       </div>
       <p class="wb-prompt" lang="${esc(pack.code)}"${pack.dir ? ` dir="${pack.dir}"` : ""}>
         ${esc(item.excerpt.before)}<span class="wb-target">${esc(item.excerpt.match)}</span>${esc(item.excerpt.after)}
@@ -324,6 +327,8 @@ async function renderParsingTab(
       if (!choice) return;
       answered = true;
       if (choice.correct) score++;
+      stage.querySelector(".wb-progress-score")!.textContent = `${score} / ${idx + 1} correct`;
+      const right = item.choices.find((c) => c.correct);
 
       stage.querySelectorAll<HTMLButtonElement>("#md-choices .choice-btn").forEach((btn, i) => {
         btn.disabled = true;
@@ -334,7 +339,7 @@ async function renderParsingTab(
       const fb = stage.querySelector<HTMLElement>("#md-fb")!;
       fb.innerHTML = `<div class="wb-feedback">
         <div class="wb-feedback-text">
-          <span class="${choice.correct ? "wb-feedback-ok" : "wb-feedback-err"}">${choice.correct ? "Correct" : "Not quite"}</span>
+          <span class="${choice.correct ? "wb-feedback-ok" : "wb-feedback-err"}">${choice.correct ? "Correct" : `Not quite: ${esc(right ? formatMorphChoice(right.morph) : "")}`}</span>
           <a href="#/${encodeURIComponent(readerId)}/lemma/${item.lemmaId}" lang="${esc(pack.code)}">${esc(item.lemma)}</a>
           ${item.gloss ? ` — <span class="muted">${esc(item.gloss)}</span>` : ""}
           · <a href="${readHref}">Open passage</a>
@@ -522,6 +527,7 @@ async function renderParadigmsTab(
       if (answered) return;
       answered = true;
       if (ok) score++;
+      stage.querySelector(".wb-progress-score")!.textContent = `${score} / ${idx + 1} correct`;
       for (const b of blankedCells) {
         b.el.classList.remove("is-cloze-blank");
         b.el.innerHTML = b.original;
