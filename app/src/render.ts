@@ -333,11 +333,15 @@ const DIMENSION_LABELS: Readonly<Record<string, string>> = {
   HebConj: "Conjugation",
 };
 
+/** One grammar dimension (Tense, Case…) and the features of it a reader's texts carry. */
+export interface GrammarGroup {
+  dimension: string;
+  label: string;
+  options: { key: string; label: string }[];
+}
+
 /** Grammar feature keys grouped by dimension (Tense, Mood, Case…) in reading order, labelled in the pack's terms. */
-export function grammarInventoryGroups(
-  keys: readonly string[],
-  pack: LanguagePack,
-): { dimension: string; label: string; options: { key: string; label: string }[] }[] {
+export function grammarInventoryGroups(keys: readonly string[], pack: LanguagePack): GrammarGroup[] {
   const groups = new Map<string, { key: string; label: string }[]>();
   for (const key of keys) {
     const label = grammarFeatureLabel(key, (m) => pack.describeMorph(m));
@@ -354,6 +358,15 @@ export function grammarInventoryGroups(
       label: DIMENSION_LABELS[dimension]!,
       options: groups.get(dimension)!.sort((a, b) => a.label.localeCompare(b.label)),
     }));
+}
+
+/** Two grammar features this reader's texts carry, for the "Search by grammatical form" hint ("every subjunctive, every dative"). */
+export function formSearchExamples(groups: readonly GrammarGroup[]): string[] {
+  const rank = (g: GrammarGroup) => {
+    const i = ["Mood", "Case", "Tense", "HebBinyan", "VerbForm", "Voice"].indexOf(g.dimension);
+    return i < 0 ? 99 : i;
+  };
+  return [...groups].sort((a, b) => rank(a) - rank(b)).slice(0, 2).map((g) => g.options[0]!.label);
 }
 
 /** One toggle per grammar feature the readings carry ("aorist", "optative", "middle"), cycling untracked → learning → known. */
