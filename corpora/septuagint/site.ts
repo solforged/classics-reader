@@ -20,9 +20,6 @@ export const site: ReaderSite = {
   id: "septuagint",
   name: "Septuagint",
   shortName: "Septuagint",
-  homeTitle: "Septuagint: the Old Testament in Greek and English",
-  description: "Read the Septuagint, the Greek Old Testament, in Rahlfs’s edition, beside Brenton’s English translation, " +
-    "with word-by-word grammar, the Middle Liddell and the LSJ, inflection tables and full-text search.",
   eyebrow: "Ἡ Παλαιὰ Διαθήκη κατὰ τοὺς Ἑβδομήκοντα · Koine Greek",
   lede: "The Old Testament in the Greek of the Septuagint, the translation the New Testament quotes, in Alfred " +
     "Rahlfs’s edition (1935): 59 books, among them the books outside the Hebrew Bible and Rahlfs’s second texts of " +

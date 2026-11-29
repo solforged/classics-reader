@@ -58,9 +58,6 @@ export const site: ReaderSite = {
   id: "machiavelli",
   name: "Machiavelli",
   shortName: "Machiavelli",
-  homeTitle: "Machiavelli: Machiavelli’s Prince, Art of War and Discourses on Livy in Italian and English",
-  description: "Read Machiavelli’s Il Principe, Dell’arte della guerra and Discorsi sopra la prima deca di Tito Livio " +
-    "in Italian with English translations, word-by-word grammar tagged by UDPipe 2, Wiktionary, and full-text search.",
   eyebrow: "Il Principe · Dell’arte della guerra · Discorsi",
   lede: "Machiavelli’s <i>Il Principe</i>, <i>Dell’arte della guerra</i> and <i>Discorsi sopra la prima deca di Tito " +
     "Livio</i>, paragraph by paragraph, with Luigi Ricci’s English (1909) beside the Prince, Ellis Farneworth’s (1762) " +

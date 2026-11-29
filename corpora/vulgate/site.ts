@@ -21,10 +21,6 @@ export const site: ReaderSite = {
   id: "vulgate",
   name: "Vulgate",
   shortName: "Vulgate",
-  homeTitle: "Vulgate: the Bible in Latin and English",
-  description: "Read the Vulgate, the Latin Bible of the Western Church, beside the Douay-Rheims, with word-by-word " +
-    "grammar, the Greek each word of the New Testament translates, the Hebrew and the Septuagint beside each word of " +
-    "the Old, Wiktionary entries and full-text search.",
   eyebrow: "Biblia Sacra Vulgata",
   lede: "The Bible as the Latin West read it from the early Middle Ages: Jerome’s translation of the Hebrew Scriptures " +
     "and his revision of the Gospels, with the older Latin of the books he left as he found them, each verse beside " +

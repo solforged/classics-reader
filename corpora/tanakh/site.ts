@@ -25,10 +25,6 @@ export const site: ReaderSite = {
   id: "tanakh",
   name: "Hebrew Bible",
   shortName: "Hebrew Bible",
-  homeTitle: "Hebrew Bible: the Tanakh in Hebrew and English",
-  description: "Read the whole Hebrew Bible, Torah, Prophets and Writings, in Hebrew with the Jewish Publication " +
-    "Society’s 1917 English, word-by-word grammar from the Open Scriptures Hebrew Bible, Brown–Driver–Briggs and " +
-    "full-text search.",
   eyebrow: "Torah · Nevi’im · Ketuvim",
   lede: "The 39 books of the Hebrew Bible in Hebrew, and in Aramaic where Daniel and Ezra turn to it, with a facing " +
     "English translation, verse by verse. Click any word for its parts (prefixes, stem and suffixes), each with its " +

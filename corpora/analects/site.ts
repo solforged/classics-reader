@@ -55,9 +55,6 @@ export const site: ReaderSite = {
   id: "analects",
   name: "Analects",
   shortName: "Analects",
-  homeTitle: "Analects: Confucius’s Analects in Classical Chinese and English",
-  description: "Read all twenty books of the Analects (論語) in Classical Chinese with James Legge’s English, " +
-    "word-by-word parts of speech and glosses from the Kyoto University Treebank, Wiktionary and Unihan, and full-text search.",
   eyebrow: "論語 · Lúnyǔ · Twenty books",
   lede: "The Analects in Classical Chinese with James Legge’s English, chapter by chapter, across all twenty books. " +
     "Click any word for its lemma, part of speech, pinyin and dictionary entries.",

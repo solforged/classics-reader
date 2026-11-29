@@ -1,5 +1,5 @@
-// Pure HTML renderers for the offline-first web shell, reusing src/lib/entry-html.ts, src/lib/morph.ts,
-// and src/lib/paradigm.ts so typography, morphology, dictionaries and tables match the static reader identically.
+// Pure HTML renderers for the offline-first web shell, built on src/lib/entry-html.ts, src/lib/morph.ts and
+// src/lib/paradigm.ts.
 import type { Piece, SourceUnit, TextUnit } from "../../scripts/core/types";
 import type { LanguagePack } from "../../src/lang/types";
 import type { DictHit } from "../../src/lib/dict";
@@ -21,7 +21,7 @@ export function formatBytes(bytes: number): string {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Reading view row rendering (matches src/components/WorkPage.astro markup and CSS classes)
+// Reading view row rendering
 
 const HEMISTICH_BREAK = /\s*\.\.\.\s*/g;
 // Each hemistich is a .hemi box, so a couplet too long for the column wraps between its halves, not inside one.

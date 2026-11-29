@@ -19,10 +19,6 @@ export const site: ReaderSite = {
   id: "gcr",
   name: "Conservative Revolution",
   shortName: "Conservative Revolution",
-  homeTitle: "Conservative Revolution: Moeller van den Bruck, Jünger, Freyer, and Spengler in German and English",
-  description: "Read foundational texts of the German Conservative Revolution—Arthur Moeller van den Bruck, Ernst " +
-    "Jünger, Hans Freyer, and Oswald Spengler—in German beside new English translations, with word-by-word grammar, " +
-    "German Wiktionary entries, a philosophical glossary, and full-text search.",
   eyebrow: "Moeller van den Bruck · Jünger · Freyer · Spengler",
   lede: "Complete texts from four central figures of the German Conservative Revolution—Arthur Moeller van den Bruck, " +
     "Ernst Jünger, Hans Freyer, and Oswald Spengler—in their original 1922–1965 German orthography beside new " +

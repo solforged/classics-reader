@@ -101,10 +101,6 @@ export const site: ReaderSite = {
   id: "nibelungen",
   name: "Nibelungenlied",
   shortName: "Nibelungenlied",
-  homeTitle: "Nibelungenlied: the Nibelungenlied in Middle High German and English",
-  description: "Read the Nibelungenlied in Middle High German beside George Henry Needler’s verse translation, stanza " +
-    "by stanza, with lemmas from MHDBDB, machine-tagged grammar, Wright’s glossary, Wiktionary entries and full-text " +
-    "search.",
   eyebrow: "Der Nibelunge nôt · Middle High German",
   lede: "The great heroic epic of medieval Germany, written down about 1200: Siegfried’s wooing of Kriemhild and his " +
     "murder, and her revenge at the court of Etzel, king of the Huns. Each stanza stands beside Needler’s English " +

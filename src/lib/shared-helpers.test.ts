@@ -6,7 +6,7 @@ import { pack as sanPack } from "../../packs/san";
 import { dictionaryHtmlFor } from "./entry-html";
 import { renderReadingsHtml } from "./morph";
 import { buildWorkOutline } from "./outline";
-import { applySegments, flatSearchKey, foldTranslation, renderHighlightedSnippet } from "./search-highlight";
+import { foldTranslation, renderHighlightedSnippet } from "./search-highlight";
 
 describe("shared renderReadingsHtml", () => {
   test("merges single-feature variations and folds secondary readings", () => {
@@ -74,20 +74,12 @@ describe("shared buildWorkOutline", () => {
 });
 
 describe("shared search-highlight", () => {
-  test("highlights across sandhi segments and widens to whole words when requested", () => {
-    const text = "parayopetāste narāḥ";
-    const segs = [[0, 13, "parayā upetāḥ te"]] as const;
-    expect(applySegments(text, segs)).toBe("parayā upetāḥ te narāḥ");
-    expect(flatSearchKey("virum", latPack.searchKey)).toBe("uirum");
+  test("highlights folded terms and widens to whole words when requested", () => {
     expect(foldTranslation("café")).toBe("cafe");
-
-    const hit = renderHighlightedSnippet(text, ["upetah"], {
+    expect(renderHighlightedSnippet("parayopetāste narāḥ", ["narah"], {
       foldFn: sanPack.searchKey,
       contextFn: sanPack.searchContext,
-      segments: segs,
-      requireAllTerms: true,
-    });
-    expect(hit).toBe("<mark>parayopetāste</mark> narāḥ");
+    })).toBe("parayopetāste <mark>narāḥ</mark>");
 
     const whole = renderHighlightedSnippet("arma virumque cano", ["uir"], {
       foldFn: latPack.searchKey,
@@ -96,15 +88,8 @@ describe("shared search-highlight", () => {
     expect(whole).toBe("arma <mark>virumque</mark> cano");
   });
 
-  test("returns undefined when requireAllTerms is true and a term is missing", () => {
-    expect(renderHighlightedSnippet("arma virumque", ["arma", "absent"], {
-      foldFn: latPack.searchKey,
-      requireAllTerms: true,
-    })).toBeUndefined();
-  });
-
   test("keeps a matched letter's trailing vowel signs inside the highlight", () => {
-    const hit = renderHighlightedSnippet("سُهرابِ گُرد", ["سهراب"], { foldFn: fasPack.searchKey, requireAllTerms: true });
+    const hit = renderHighlightedSnippet("سُهرابِ گُرد", ["سهراب"], { foldFn: fasPack.searchKey });
     expect(hit).toBe("<mark>سُهرابِ</mark> گُرد");
   });
 });

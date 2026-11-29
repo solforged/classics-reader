@@ -15,9 +15,6 @@ export const site: ReaderSite = {
   id: "latin",
   name: "Latin",
   shortName: "Latin",
-  homeTitle: "Latin: Vergil, Horace, Cicero, Seneca, Boethius and Aquinas",
-  description: "Read Vergil, Horace, Cicero, Seneca, Boethius and Aquinas with facing English translations, " +
-    "word-by-word grammar, Lewis and Short, and full-text search.",
   eyebrow: "Vergilius · Horatius · Cicero · Seneca · Boethius · Thomas de Aquino",
   lede: "Read the twelve books of Vergil’s Aeneid, the four books of Horace’s Odes, Cicero’s speeches against " +
     "Catiline and his dialogues <i>On Old Age</i> and <i>On Friendship</i>, Seneca’s 124 letters to Lucilius, " +

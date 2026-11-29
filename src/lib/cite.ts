@@ -47,37 +47,3 @@ export function resolveCite<W extends CiteWork>(input: string, works: readonly W
   }
   return best && { work: best.work, cite: best.cite };
 }
-
-/** A work in the library's citation index: the works of every reader on the combined site. */
-export interface LibraryWork extends CiteWork {
-  /** Reader id, the reader's directory under the library root. */
-  reader: string;
-  title: string;
-}
-
-/** A thematic library section in the citation index. */
-export interface LibrarySection {
-  id: string;
-  title: string;
-  subtitle?: string;
-  byLanguage?: true;
-}
-
-/** A reader in the citation index. */
-export interface LibraryReader {
-  id: string;
-  name: string;
-  shortName: string;
-  /** English name of the reader's language, e.g. "Old Norse". */
-  language: string;
-  eyebrow: string;
-  /** Thematic section id (src/sites/registry.ts). */
-  section?: string;
-}
-
-/** The combined site's citation index (scripts/library.ts), published as citations.json at the library root. */
-export interface CitationIndex {
-  sections?: LibrarySection[];
-  readers: LibraryReader[];
-  works: LibraryWork[];
-}

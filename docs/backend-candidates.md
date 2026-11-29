@@ -1,11 +1,10 @@
 # Backend work worth taking on
 
-**Status:** The parser has a [136-word pilot awaiting human review](../eval/parser/review.md). [Static click traces](backend/static-clicks.md) guided a shard split. Offline search now returns a bounded page of text, and shared dictionary packs keep distinct articles under the same headword. The table records the original assignments; work-open latency and pack-update costs are still unmeasured.
+**Status:** The parser has a [136-word pilot awaiting human review](../eval/parser/review.md). Offline search now returns a bounded page of text, and shared dictionary packs keep distinct articles under the same headword. The table records the original assignments; work-open latency and pack-update costs are still unmeasured.
 
 | Priority | Assignment | First deliverable / decision |
 |---|---|---|
 | 1 | [Score parser and alignment accuracy](backend/quality.md) | A held-out, citation-addressed sample for Latin, Sanskrit and Arabic. Publish error counts and examples, not just the percentage of clickable words. Use the same runner for the next language. |
-| 1 | [Cut cold grammar traffic on the static site](backend/lookups.md) | Replay 20 clicks. Test smaller oversized shards and deferred *secondary* readings; retain the fast path for the first visible table. No grammar service. |
 | 1 | [Bound search and work-open queries in the PWA](backend/lookups.md) | Return 100 result texts, not 18,758 only to discard most of them. Measure first page latency on a phone and preserve exact counts and source citations. |
 | 2 | [Make shared dictionaries safe to deduplicate](backend/quality.md) | Make two readers with different senses under the same headword survive packing in either order. Compare shared and reader-specific data before changing the format. |
 | 2 | [Make a pack byte budget](backend/storage.md) | Separate installed DB, compressed download and inflated lookup block. Prototype exact article reuse in Arabic before attempting a general grammar codec. |

@@ -65,7 +65,7 @@ export function loadLanguagePack(packIdOrCode: string): Promise<LanguagePack> {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Display script switching (generalized from src/scripts/script.ts to support switching readers at runtime)
+// Display script switching, per reader at runtime
 
 const originals = new WeakMap<Text, string>();
 

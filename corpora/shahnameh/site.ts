@@ -90,10 +90,6 @@ export const site: ReaderSite = {
   id: "shahnameh",
   name: "Shahnameh",
   shortName: "Shahnameh",
-  homeTitle: "Shahnameh: Rostam and Sohrab in Persian and English",
-  description: "Read the story of Rostam and Sohrab from Ferdowsi’s Shahnameh in Persian beside Warner’s verse " +
-    "translation, couplet by couplet, with the lemma and grammar of every word, Steingass’s dictionary, Wiktionary " +
-    "and full-text search.",
   eyebrow: "Ferdowsi · Shāhnāma",
   lede: "The tragedy of Rostam and Sohrab from Ferdowsi’s <i>Shahnameh</i> (completed 1010): the champion of Iran " +
     "fathers a son in Samangan, and meets him years later as an enemy in single combat. Ganjoor’s Persian, with its " +

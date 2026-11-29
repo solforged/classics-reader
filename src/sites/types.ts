@@ -1,6 +1,6 @@
-// A reader site: one corpus in one language, built from the shared pages. The build for site `id` writes its data to
-// generated/<id>/ (see scripts/core/outputs.ts); `READER=<id> astro build` builds it into dist/<id>/. The site and
-// its language pack are listed in src/sites/registry.ts.
+// A reader site: one corpus in one language. The data build writes generated/<id>/ (scripts/core/outputs.ts);
+// `bun run pack` packages it for the offline app (scripts/pack.ts). The site and its language pack are listed
+// in src/sites/registry.ts.
 
 /** One level of a work's citations, outermost first: a row id joins one value per level with ".". */
 export interface CitationLevel {
@@ -95,10 +95,6 @@ export interface ReaderSite {
   name: string;
   /** Top-bar link text, e.g. "Dante". */
   shortName: string;
-  /** Home-page <title>. */
-  homeTitle: string;
-  /** Default meta description. */
-  description: string;
   /** Home-page line above the name, e.g. "Eddukvæði · Snorra Edda". */
   eyebrow: string;
   /** Home-page introduction (HTML). */
@@ -120,7 +116,7 @@ export interface ReaderSite {
   /** Home-page groups in order; each group's works belong to one collection. */
   groups: readonly string[];
   works: readonly WorkInfo[];
-  /** Badge (HTML) after the lemma of an analysis from each non-edition source (src/scripts/reader.ts). */
+  /** Badge (HTML) after the lemma of an analysis from each non-edition source (app/src/render.ts). */
   sourceNotes: Readonly<Record<string, string>>;
   /** Translator's notes and introductions, when the translation has them; a collection may name its own. */
   notes?: NotesInfo;

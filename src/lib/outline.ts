@@ -1,5 +1,5 @@
-// Shared work-outline builder for both the static site (src/components/WorkPage.astro)
-// and the offline-first PWA worker (app/src/db.worker.ts). Zero DOM or SQLite dependencies.
+// Work-outline builder for the offline app's worker (app/src/db.worker.ts) and the pack build. Zero DOM or SQLite
+// dependencies.
 import type { CitationLevel } from "../sites/types";
 
 export interface OutlineRowInput {

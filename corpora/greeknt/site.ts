@@ -19,10 +19,6 @@ export const site: ReaderSite = {
   id: "greeknt",
   name: "Greek New Testament",
   shortName: "Greek NT",
-  homeTitle: "Greek New Testament: the New Testament in Koine Greek and English",
-  description: "Read the whole New Testament in the Koine Greek it was written in, in Tischendorf’s edition, beside the " +
-    "King James Version, with word-by-word grammar, Dodson’s lexicon of the New Testament, the Middle Liddell and the " +
-    "LSJ, inflection tables and full-text search.",
   eyebrow: "Ἡ Καινὴ Διαθήκη · Koine Greek",
   lede: "The 27 books of the New Testament in Koine Greek, in Constantin von Tischendorf’s eighth critical edition " +
     "(1869–72), verse by verse beside the King James Version. Click any Greek word for its lemma and grammar, Dodson’s " +
