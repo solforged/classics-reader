@@ -5,13 +5,13 @@ Jules Michelet, *Histoire de France*, nouvelle édition, revue et augmentée (Pa
 | Tome | Project Gutenberg | Printed divisions | Notes | Translated |
 |---|---|---|---|---|
 | I | [#47969](https://www.gutenberg.org/files/47969/47969-h/47969-h.htm) | 15 divisions, 1,004 rows | 318 | complete |
-| II | [#43321](https://www.gutenberg.org/files/43321/43321-h/43321-h.htm) | 10 divisions, 796 rows | 515 | title page; Livre II, chapitre III (106 rows, notes 1–86) |
+| II | [#43321](https://www.gutenberg.org/files/43321/43321-h/43321-h.htm) | 10 divisions, 796 rows | 515 | complete |
 
 The HTML files match the SHA-256 hashes in [sources.ts](sources.ts). We have not collated them against images of the printings.
 
 Tome I covers the preliminaries and publisher’s lists; the *Préface de 1869* and its contents; Livre I, chapters I–IV, and Livre II, chapters I–II, with all five supplements; and the volume contents and printer’s colophon. The advertised *Histoire de la Révolution française* is a separate work.
 
-Tome II opens with Livre II, chapitre III, “Suite du chapitre II”, which continues tome I. It then has Livre III, *Tableau de la France*, and its supplement on the Colliberts and Cagots; Livre IV, chapters I–V (1000–1180); and the volume contents. The build extracts and checks the whole of tome II, but the reader shows only its translated divisions.
+Tome II opens with Livre II, chapitre III, “Suite du chapitre II”, which continues tome I. It then has Livre III, *Tableau de la France*, and its supplement on the Colliberts and Cagots; Livre IV, chapters I–V (1000–1180); and the volume contents.
 
 ## Read and cite
 
@@ -26,7 +26,7 @@ bun run pack french-history
 bun run dev
 ```
 
-Each tome is a collection. Read the English beside the French in the **Parallel** layout, and switch divisions with **Contents**. Cite by division and local row number, not printed page: `Mich. I Préf. 9` opens `#/french-history/read/michelet-t1-preface-1869?cite=9`, and `Mich. II.2.3 1` opens `#/french-history/read/michelet-t2-l2-c3?cite=1`.
+Each tome is a collection. Read the English beside the French in the **Parallel** layout, and switch divisions with **Contents**. Cite by division and local row number, not printed page: `Mich. I Préf. 9` opens `#/french-history/read/michelet-t1-preface-1869?cite=9`, `Mich. II.2.3 1` opens `#/french-history/read/michelet-t2-l2-c3?cite=1`, and `Mich. II.3 1` opens `#/french-history/read/michelet-t2-l3?cite=1`.
 
 Tome I’s preface ¶¶1–9 and “Celtes et Ibères” ¶¶1–3 retain their pilot citations. Only selected words in these twelve paragraphs have glossary entries. Search covers both languages throughout the translated text. Use **n** after the English to open a note. Michelet’s numbered notes have French and English, including continuations and tables. Reader’s notes are labelled separately.
 
@@ -34,7 +34,9 @@ To translate more of tome II or add a later tome, follow [Continuing the Michele
 
 ## Review and revise
 
-The English for tome I has had a second AI-assisted comparison against the pinned French: 1,004 rows, ten book and chapter rubrics, and 392 blocks in the 318 notes. Corrections included the placement of note calls, quoted speakers and the distinction between *les Gaules* (territory) and *les Gaulois* (people). The tome II chapter has had one AI-assisted proofreading pass. Neither the translation nor the word help has had independent human review.
+The English for tome I has had a second AI-assisted comparison against the pinned French: 1,004 rows, ten book and chapter rubrics, and 392 blocks in the 318 notes. Corrections included the placement of note calls, quoted speakers and the distinction between *les Gaules* (territory) and *les Gaulois* (people). Neither the translation nor the word help has had independent human review.
+
+Each tome II division has had one AI-assisted check against the pinned French; [the review record](REVIEW.md) lists the corrections and doubtful readings for each.
 
 When reviewing a passage, compare clauses, negations, quotations, citations and changes of speaker. Keep doubtful readings for collation rather than silently correcting them.
 
