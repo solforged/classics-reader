@@ -1,0 +1,234 @@
+/* Ancient Greek Manuscript Mode — Attic papyrus & limestone, Aegean history cobalt,
+   Stoa marble-slate, and Imperial Byzantine porphyra & gold for Anna Komnene's Alexiad.
+   Structural layout lives in manuscript-base.css. */
+
+/* ------------------------------------------------------------------ Attic Limestone & Archaic Terracotta */
+:root[data-manuscript="greek"] {
+  --ms-display: var(--serif);
+  --ms-rubric: #9c3b22;
+  --ms-illum: #9c3b22;
+  --ms-illum-2: #9e7528;
+  --ms-grain-opacity: 0.032;
+  --ms-plate-sepia: 0.22;
+  --ms-plate-contrast: 1.07;
+
+  /* Default / Archaic & Lyric (Homer, Hesiod, Pindar): Attic terracotta & bronze */
+  --bg: #f6f1e6;
+  --surface: #eee7d7;
+  --surface-2: #e3d9c3;
+  --fg: #1d1a16;
+  --muted: #5c5347;
+  --faint: #897d6d;
+  --border: #d8ceba;
+  --rule: #bfb196;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(156 59 34 / 0.09);
+  --accent-line: rgb(156 59 34 / 0.44);
+  --mark-learning: #9e7528;
+  --hit: #edd999;
+  --ok: #2e6243;
+  --err: #9c3b22;
+}
+
+/* Classical History & Biography (Herodotus, Thucydides, Xenophon, Plutarch): Aegean cobalt & olive-bronze */
+:root[data-manuscript="greek"][data-realm="history"],
+:root[data-manuscript="greek"] [data-realm="history"] {
+  --ms-rubric: #983a24;
+  --ms-illum: #214a63;
+  --ms-illum-2: #8c7333;
+  --bg: #f3f2eb;
+  --surface: #e9e7dc;
+  --surface-2: #dedbcb;
+  --border: #d1cebd;
+  --rule: #b4af98;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(33 74 99 / 0.09);
+  --accent-line: rgb(33 74 99 / 0.42);
+}
+
+/* Stoic Philosophy (Epictetus, Marcus Aurelius): Pentelic marble & Stoa slate-verdigris */
+:root[data-manuscript="greek"][data-realm="stoa"],
+:root[data-manuscript="greek"] [data-realm="stoa"] {
+  --ms-rubric: #8d3c28;
+  --ms-illum: #35504d;
+  --ms-illum-2: #8e6f33;
+  --bg: #f3f1ec;
+  --surface: #e9e6de;
+  --surface-2: #ddd9cd;
+  --border: #d1cdc0;
+  --rule: #b3ae9e;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(53 80 77 / 0.095);
+  --accent-line: rgb(53 80 77 / 0.42);
+}
+
+/* Byzantine Constantinople (Anna Komnene, Alexiad): Imperial Tyrian porphyra & burnished gold */
+:root[data-manuscript="greek"][data-realm="byzantine"],
+:root[data-manuscript="greek"] [data-realm="byzantine"] {
+  --ms-rubric: #6b2449;
+  --ms-illum: #6b2449;
+  --ms-illum-2: #a97c1e;
+  --bg: #f6f0e8;
+  --surface: #eee4d9;
+  --surface-2: #e3d5c5;
+  --border: #d8c8b9;
+  --rule: #bfa897;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(107 36 73 / 0.095);
+  --accent-line: rgb(107 36 73 / 0.44);
+}
+
+/* ------------------------------------------------------------------ Dark Modes */
+:root[data-theme="dark"][data-manuscript="greek"] {
+  --ms-rubric: #e07b5d;
+  --ms-illum: #e07b5d;
+  --ms-illum-2: #d9b366;
+  --ms-plate-dark-sepia: 0.3;
+
+  --bg: #151412;
+  --surface: #1d1b18;
+  --surface-2: #26231e;
+  --fg: #ece5d8;
+  --muted: #a89f90;
+  --faint: #766f63;
+  --border: #332e27;
+  --rule: #4b4338;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(224 123 93 / 0.14);
+  --accent-line: rgb(224 123 93 / 0.48);
+  --mark-learning: #d9b366;
+  --hit: #564720;
+  --ok: #6db086;
+  --err: #e07b5d;
+}
+
+:root[data-theme="dark"][data-manuscript="greek"][data-realm="history"],
+:root[data-theme="dark"][data-manuscript="greek"] [data-realm="history"] {
+  --ms-rubric: #dc7b60;
+  --ms-illum: #79afd2;
+  --ms-illum-2: #d1b66c;
+  --bg: #12161a;
+  --surface: #181f25;
+  --surface-2: #202932;
+  --border: #2a3642;
+  --rule: #3e4f60;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(121 175 210 / 0.14);
+  --accent-line: rgb(121 175 210 / 0.46);
+}
+
+:root[data-theme="dark"][data-manuscript="greek"][data-realm="stoa"],
+:root[data-theme="dark"][data-manuscript="greek"] [data-realm="stoa"] {
+  --ms-rubric: #d67a62;
+  --ms-illum: #7eb5ae;
+  --ms-illum-2: #d0aa62;
+  --bg: #131717;
+  --surface: #1a2020;
+  --surface-2: #222a2a;
+  --border: #2c3737;
+  --rule: #415050;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(126 181 174 / 0.14);
+  --accent-line: rgb(126 181 174 / 0.46);
+}
+
+:root[data-theme="dark"][data-manuscript="greek"][data-realm="byzantine"],
+:root[data-theme="dark"][data-manuscript="greek"] [data-realm="byzantine"] {
+  --ms-rubric: #d67ca8;
+  --ms-illum: #d67ca8;
+  --ms-illum-2: #e0bc66;
+  --bg: #171216;
+  --surface: #20191f;
+  --surface-2: #2a2129;
+  --border: #3a2d38;
+  --rule: #544151;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(214 124 168 / 0.14);
+  --accent-line: rgb(214 124 168 / 0.48);
+}
+
+/* ------------------------------------------------------------------ Greek Classical & Byzantine Craft */
+:root[data-manuscript="greek"] .work-colophon h1 {
+  letter-spacing: 0.01em;
+}
+:root[data-manuscript="greek"] .col.source[lang="grc"] {
+  line-height: 1.66;
+}
+/* Polytonic Greek uppercase breathings/accents break in EB Garamond's small-caps feature: keep crisp normal case */
+:root[data-manuscript="greek"] .ms-cantica-rubric {
+  font-variant-caps: normal;
+  letter-spacing: 0.025em;
+  font-size: 0.98rem;
+  font-weight: 500;
+}
+:root[data-manuscript="greek"] .ms-cantica-rubric::before,
+:root[data-manuscript="greek"] .dict h4::before,
+:root[data-manuscript="greek"] .dict h2::before {
+  content: "◈ ";
+  color: var(--ms-illum-2);
+  font-size: 0.82em;
+}
+:root[data-manuscript="greek"][data-realm="byzantine"] .ms-cantica-rubric::before,
+:root[data-manuscript="greek"] [data-realm="byzantine"] .ms-cantica-rubric::before {
+  content: "✠ ";
+  color: var(--ms-illum-2);
+  font-size: 0.9em;
+}
+:root[data-manuscript="greek"] .outline-works a[aria-current="page"]::before {
+  content: "◈ ";
+  font-size: 0.72em;
+  color: var(--ms-illum-2);
+}
+
+/* Inscribed Classical Opening Initial (row ord=0) */
+:root[data-manuscript="greek"] .row[data-ord="0"] .col.source::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+:root[data-manuscript="greek"] .ms-init-punct {
+  float: left;
+  font-family: var(--ms-display);
+  font-size: 1.05rem;
+  color: var(--ms-rubric);
+  margin: 0.16rem 0.16rem 0 -0.45rem;
+}
+:root[data-manuscript="greek"] .ms-init {
+  float: left;
+  position: relative;
+  margin: 0.14rem 0.52rem 0.1rem 0;
+  line-height: 1;
+}
+:root[data-manuscript="greek"] .ms-init-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 1px;
+  background: color-mix(in srgb, var(--ms-illum) 8%, var(--bg));
+  border: 1.5px solid var(--ms-illum);
+  box-shadow:
+    inset 0 0 0 2.5px var(--bg),
+    inset 0 0 0 3.5px color-mix(in srgb, var(--ms-illum-2) 62%, var(--rule));
+}
+:root[data-manuscript="greek"][data-realm="byzantine"] .ms-init-box {
+  background: color-mix(in srgb, var(--ms-illum) 14%, var(--bg));
+  border-color: var(--ms-illum-2);
+  box-shadow:
+    inset 0 0 0 2px var(--bg),
+    inset 0 0 0 3.5px var(--ms-illum);
+}
+:root[data-manuscript="greek"] .ms-init-letter {
+  font-family: var(--ms-display);
+  font-weight: 500;
+  font-size: 1.92rem;
+  line-height: 1;
+  color: var(--ms-illum);
+  transform: translateY(-0.02em);
+}
+
+@media (max-width: 600px) {
+  :root[data-manuscript="greek"] .ms-init-box { width: 2.45rem; height: 2.45rem; }
+  :root[data-manuscript="greek"] .ms-init-letter { font-size: 1.68rem; }
+}
