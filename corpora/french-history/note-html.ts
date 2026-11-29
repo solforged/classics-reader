@@ -1,3 +1,5 @@
+import type { Tome } from "./sources";
+
 const escape = (text: string) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 const lines = (text: string) => escape(text).replaceAll("\n", "<br>");
@@ -70,10 +72,11 @@ function tableHtml(n: string, { caption, rows }: Table, lang: "fr" | "en"): stri
     + `<tbody>${body}</tbody></table></div>`;
 }
 
-/** Render a paired endnote from the complete Michelet tome, not the prose-only pilot. */
-export function renderNote(n: string, fr: string[], en: string[]): string {
-  const context = `Endnote ${n}`;
-  const hasTable = n === "111" || n === "113";
+/** Render a paired endnote from a complete Michelet tome, not the prose-only pilot. */
+export function renderNote(tome: Tome, n: string, fr: string[], en: string[]): string {
+  const context = `Tome ${tome}, endnote ${n}`;
+  // Only tome I's notes 111 and 113 carry tables; tableHtml's header cells are theirs.
+  const hasTable = tome === 1 && (n === "111" || n === "113");
   if (!fr.length || fr.length !== en.length) throw new Error(`${context}: mismatched or empty block count`);
   if (hasTable && fr.length < 2) throw new Error(`${context}: missing table block`);
   const original: string[] = [];

@@ -17,7 +17,7 @@ const table113 = { rows: [
 ] };
 
 function withTable(n: string, fr: unknown, en: unknown) {
-  return renderNote(n, [": On peut citer:", JSON.stringify(fr)], ["Here are examples:", JSON.stringify(en)]);
+  return renderNote(1, n, [": On peut citer:", JSON.stringify(fr)], ["Here are examples:", JSON.stringify(en)]);
 }
 
 test("pairs the five paragraphs of note 4 without requiring a leading English colon", () => {
@@ -25,22 +25,22 @@ test("pairs the five paragraphs of note 4 without requiring a leading English co
     "Aux royalistes, tout un monde de curieux faits anecdotiques.", "Aux financiers, le système de Law.", "Pour la Révolution, que dire?"];
   const en = ["I do not wish to anticipate here.", "For the Protestants, the crucial fact of St. Bartholomew's Day.",
     "For the royalists, a whole world of curious anecdotes.", "For the financiers, Law's system.", "As for the Revolution, what can I say?"];
-  const $ = load(renderNote("4", fr, en));
+  const $ = load(renderNote(1, "4", fr, en));
   const paragraphs = (lang: string) => $(`section[lang=${lang}] > p`).slice(1).map((_, p) => $(p).text()).get();
   expect(paragraphs("fr")).toEqual([fr[0]!.slice(2), ...fr.slice(1)]);
   expect(paragraphs("en")).toEqual(en);
-  expect(() => renderNote("4", fr, en.slice(0, -1))).toThrow("Endnote 4: mismatched");
-  expect(() => renderNote("4", fr, [...en.slice(0, -1), " "])).toThrow("Endnote 4: missing text");
+  expect(() => renderNote(1, "4", fr, en.slice(0, -1))).toThrow("Tome 1, endnote 4: mismatched");
+  expect(() => renderNote(1, "4", fr, [...en.slice(0, -1), " "])).toThrow("Tome 1, endnote 4: missing text");
 });
 
 test("omits the label-only paragraph and preserves stanza, blank-line and inscription breaks", () => {
-  const html = renderNote("151", [":", "Moi, je vueil l'œil et brun le teint,\nBien que l'œil verd toute la France adore.", "Une strophe\n\nUn autre vers.", "Ronsard."],
+  const html = renderNote(1, "151", [":", "Moi, je vueil l'œil et brun le teint,\nBien que l'œil verd toute la France adore.", "Une strophe\n\nUn autre vers.", "Ronsard."],
     [":", "I want the eyes and the complexion dark,\nThough all France adores green eyes.", "A stanza\n\nAnother line.", "Ronsard."]);
   expect(html).not.toContain("<p>:</p>");
   expect(html).toContain("<p>Une strophe<br><br>Un autre vers.</p><p>Ronsard.</p>");
   expect(html).toContain("<p>I want the eyes and the complexion dark,<br>Though all France adores green eyes.</p>");
-  expect(() => renderNote("151", [":", "Vers."], ["Intro.", "Verse."])).toThrow("label-only block");
-  expect(renderNote("65", [": Inscription:", "D. M.\nPVERI SEPTENTRI\nONIS ANNOR XII QUI"],
+  expect(() => renderNote(1, "151", [":", "Vers."], ["Intro.", "Verse."])).toThrow("label-only block");
+  expect(renderNote(1, "65", [": Inscription:", "D. M.\nPVERI SEPTENTRI\nONIS ANNOR XII QUI"],
     ["Inscription:", "D. M.\nPVERI SEPTENTRI\nONIS ANNOR XII QUI"])).toContain("<p>D. M.<br>PVERI SEPTENTRI<br>ONIS ANNOR XII QUI</p>");
 });
 
@@ -49,7 +49,7 @@ test("does not rewrite the existing English of notes 5 and 6", () => {
     ["5", "Even long after Alexander’s death, Cassander, now king of Macedonia, was one day walking at Delphi, looking at the statues."],
     ["6", "Ὅσον ἄχρηστον ποιῆσαι τό λοιπὸν, Strabo, bk. IV, apud Scr. R. Fr. I, 30.—Notice how greatly the ancients were struck by the Gauls’ instinct for rhetoric and their noisy character."],
   ] as const) {
-    const $ = load(renderNote(n, [": Texte français."], [en]));
+    const $ = load(renderNote(1, n, [": Texte français."], [en]));
     expect($("section[lang=en] > p").last().text()).toBe(en);
   }
 });
@@ -86,7 +86,7 @@ test("renders note 113’s column and row labels and keeps literal punctuation i
 test("escapes text in headings, prose, captions and cells while preserving rowspans", () => {
   const payload = `<img src=x onerror="alert('x')">&`;
   const escaped = "&lt;img src=x onerror=&quot;alert(&#39;x&#39;)&quot;&gt;&amp;";
-  const prose = renderNote(payload, [`: ${payload}`], [payload]);
+  const prose = renderNote(1, payload, [`: ${payload}`], [payload]);
   expect(prose).toContain(`Michelet’s note ${escaped} · French`);
   expect(prose).toContain(`<p>${escaped}</p>`);
   expect(prose).not.toContain("<img");
@@ -98,8 +98,8 @@ test("escapes text in headings, prose, captions and cells while preserving rowsp
 });
 
 test("rejects missing, malformed, foreign, or misaligned table blocks", () => {
-  expect(() => renderNote("111", [": Texte."], ["Text."])).toThrow("missing table block");
-  expect(() => renderNote("113", [": Voici:", JSON.stringify(table113)], ["Here:", "{"])).toThrow("English table: invalid table JSON");
+  expect(() => renderNote(1, "111", [": Texte."], ["Text."])).toThrow("missing table block");
+  expect(() => renderNote(1, "113", [": Voici:", JSON.stringify(table113)], ["Here:", "{"])).toThrow("English table: invalid table JSON");
   for (const [en, error] of [
     [{ ...table113, style: "color:red" }, "invalid table structure"],
     [{ rows: [] }, "invalid table structure"],
@@ -118,4 +118,8 @@ test("rejects missing, malformed, foreign, or misaligned table blocks", () => {
   ] as const) {
     expect(() => withTable("113", table113, en)).toThrow(error);
   }
+});
+
+test("treats tome II's notes 111 and 113 as prose: only tome I's carry tables", () => {
+  expect(renderNote(2, "111", [": Texte."], ["Text."])).toContain("<p>Text.</p>");
 });

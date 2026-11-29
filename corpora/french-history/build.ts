@@ -4,35 +4,48 @@ import { load } from "cheerio";
 import { pack } from "../../packs/fra";
 import { cacheDir } from "../../scripts/core/fetch";
 import { Concordance, Outputs } from "../../scripts/core/outputs";
+import type { Work } from "../../scripts/core/types";
 import { align, extractNoteCalls } from "./align";
 import { extractEndnotes } from "./endnotes";
 import { englishHeadings, site } from "./site";
-import { FILE, SHA } from "./sources";
-import { extractVolume, volumeHeadings } from "./volume";
+import { htmlFile, TOMES, tomeNumbers } from "./sources";
+import { extractVolume, layouts } from "./volume";
 import { dict, glosses } from "./words";
 
-const bytes = await Bun.file(join(cacheDir(site.id), FILE)).bytes();
-const sha = new Bun.CryptoHasher("sha256").update(bytes).digest("hex");
-if (sha !== SHA) throw new Error(`${FILE}: SHA-256 ${sha}, expected ${SHA}; check the edition before rebuilding`);
-const $ = load(new TextDecoder().decode(bytes));
-const volume = extractVolume($);
-const frenchNotes = extractEndnotes($);
-const noteCount = 318;
-if (frenchNotes.size !== noteCount) throw new Error(`${FILE}: expected ${noteCount} French endnotes, found ${frenchNotes.size}`);
-for (let n = 1; n <= noteCount; n++) {
-  if (!frenchNotes.has(String(n))) throw new Error(`${FILE}: missing French endnote ${n}`);
-}
-
 const data = join(import.meta.dir, "data");
-const noteFile = "michelet-t1-notes.json";
-const files = (await readdir(data)).filter(file => file.endsWith(".json") && file !== noteFile);
-const drafts = new Map<string, unknown>(await Promise.all(files.map(async file =>
-  [file.slice(0, -5), await Bun.file(join(data, file)).json()] as const)));
-const works = align({
-  volume, siteSlugs: site.works.map(w => w.slug), drafts,
-  frenchHeadings: volumeHeadings, englishHeadings,
-  noteCalls: extractNoteCalls($), frenchNotes, englishNotes: await Bun.file(join(data, noteFile)).text(),
-});
+const dataFiles = (await readdir(data)).filter(file => file.endsWith(".json"));
+const works: Work[] = [];
+for (const tome of tomeNumbers) {
+  const file = htmlFile(tome);
+  const bytes = await Bun.file(join(cacheDir(site.id), file)).bytes();
+  const sha = new Bun.CryptoHasher("sha256").update(bytes).digest("hex");
+  if (sha !== TOMES[tome].sha) throw new Error(`${file}: SHA-256 ${sha}, expected ${TOMES[tome].sha}; check the edition before rebuilding`);
+  const $ = load(new TextDecoder().decode(bytes));
+  const volume = extractVolume($, tome);
+  const frenchNotes = extractEndnotes($);
+  const noteCount = layouts[tome].notes;
+  if (frenchNotes.size !== noteCount) throw new Error(`${file}: expected ${noteCount} French endnotes, found ${frenchNotes.size}`);
+  for (let n = 1; n <= noteCount; n++) {
+    if (!frenchNotes.has(String(n))) throw new Error(`${file}: missing French endnote ${n}`);
+  }
+
+  // Each tome's slugs, draft files and note file share the prefix michelet-tN-.
+  const prefix = `michelet-t${tome}-`;
+  const noteFile = `${prefix}notes.json`;
+  const drafts = new Map<string, unknown>(await Promise.all(dataFiles
+    .filter(f => f.startsWith(prefix) && f !== noteFile)
+    .map(async f => [f.slice(0, -5), await Bun.file(join(data, f)).json()] as const)));
+  works.push(...align({
+    tome, volume, drafts,
+    siteSlugs: site.works.filter(w => w.slug.startsWith(prefix)).map(w => w.slug),
+    frenchHeadings: layouts[tome].headings,
+    englishHeadings: Object.fromEntries(Object.entries(englishHeadings).filter(([slug]) => slug.startsWith(prefix))),
+    noteCalls: extractNoteCalls($), frenchNotes,
+    englishNotes: dataFiles.includes(noteFile) ? await Bun.file(join(data, noteFile)).text() : "{}",
+  }));
+}
+if (works.length !== site.works.length) throw new Error(`Site lists ${site.works.length} divisions; built ${works.length}`);
+
 const out = new Outputs(site.id);
 await out.reset();
 const concordance = new Concordance(site.sides, { context: 70 });

@@ -32,7 +32,7 @@ const call = (n: number) => `<a id="footnotetag${n}" name="footnotetag${n}"></a>
 const callsHtml = `<p>Galls${call(5)} et ${call(6)}.</p>
   <p>Galls (voy. p. 165, note <a href="#footnote139">1</a>).</p><p>À Westminster${call(139)}.</p>`;
 const run = (overrides: Partial<Parameters<typeof align>[0]> = {}) => align({
-  volume, siteSlugs, drafts, frenchHeadings, englishHeadings, noteCalls: extractNoteCalls(load(callsHtml)),
+  tome: 1, volume, siteSlugs, drafts, frenchHeadings, englishHeadings, noteCalls: extractNoteCalls(load(callsHtml)),
   frenchNotes, englishNotes: JSON.stringify(englishNotes), ...overrides,
 });
 const withChapterDrafts = (rows: unknown) => new Map(drafts).set(chapter, rows);
@@ -88,11 +88,11 @@ test("numbered anchor pairs, not all links to footnotes, define the calls", () =
   expect(() => run({ noteCalls: ["5", "6", "139", "99"] })).toThrow("Missing printed row for French note call 99");
 });
 
-test("rejects incomplete, extra, misordered or misnumbered drafts and headings", () => {
-  expect(() => run({ siteSlugs: [chapter, preface, supplement] })).toThrow("match the printed volume in order");
+test("rejects extra, misordered or misnumbered drafts and headings", () => {
+  expect(() => run({ siteSlugs: [chapter, preface, supplement] })).toThrow("match the drafted sections in print order");
   const missingDraft = new Map(drafts);
   missingDraft.delete(supplement);
-  expect(() => run({ drafts: missingDraft })).toThrow("missing draft section");
+  expect(() => run({ drafts: missingDraft })).toThrow("match the drafted sections in print order");
   expect(() => run({ drafts: new Map(drafts).set("extra", []) })).toThrow("Orphan draft section");
   expect(() => run({ drafts: withChapterDrafts(chapterDrafts.slice(0, -1)) })).toThrow("expected 5 draft rows");
   expect(() => run({ drafts: withChapterDrafts(chapterDrafts.toReversed()) })).toThrow("§1: missing or misaligned");
@@ -121,4 +121,18 @@ test("rejects unmatched, duplicate and orphan calls and note translations across
   expect(() => run({ frenchNotes: missingDefinition, englishNotes: JSON.stringify({ "5": englishNotes["5"], "6": englishNotes["6"] }) }))
     .toThrow("missing French definition of note 139");
   expect(() => run({ englishNotes: String.raw`{"5":["first"],"\u0035":["duplicate"]}` })).toThrow("Duplicate English note 5");
+});
+
+test("publishes only drafted sections, still checking the calls of the rest", () => {
+  const partial = new Map(drafts);
+  partial.delete(chapter);
+  const { "5": _, "6": __, ...rest } = englishNotes;
+  const published = { drafts: partial, siteSlugs: [preface, supplement], englishHeadings: { [preface]: ["PREFACE OF 1869"] } };
+  const works = run({ ...published, englishNotes: JSON.stringify(rest) });
+  expect(works.map(w => w.slug)).toEqual([preface, supplement]);
+  expect(Object.keys(works[1]!.notes)).toEqual(["michelet-139"]);
+  expect(() => run(published)).toThrow("English note 5 belongs to an unpublished section");
+  expect(() => run({ ...published, englishHeadings })).toThrow(`Orphan English heading section: ${chapter}`);
+  expect(() => run({ ...published, englishNotes: JSON.stringify(rest), noteCalls: ["6", "5", "139"] }))
+    .toThrow(`${chapter}: [5] does not match the French note-call anchors`);
 });

@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { load } from "cheerio";
-import { extractVolume, volumeHeadings } from "./volume";
+import { extractVolume, layouts } from "./volume";
 
 const page = (n: number | string) => `<span class="pagenum"><a id="page${n}"></a>(p. ${n})</span>`;
 const opening = Array.from({ length: 8 }, (_, i) => `<p>Préface, alinéa ${i + 2}.</p>`).join("\n");
@@ -67,7 +67,7 @@ Nous ne reviendrons,
 <div class="footnote"><p><a id="footnote5"></a>5: Un texte exclu.</p><table><tr><td>Une note.</td></tr></table></div>
 <div>*** END OF THE PROJECT GUTENBERG EBOOK 47969 ***</div>`;
 
-const extract = (html = fixture) => extractVolume(load(html));
+const extract = (html = fixture) => extractVolume(load(html), 1);
 const french = (slug: string) => extract().find(section => section.slug === `michelet-t1-${slug}`)!.rows.map(row => row.fr);
 
 test("separates the fifteen print divisions in order and keeps the pilot paragraph IDs", () => {
@@ -87,10 +87,10 @@ test("separates the fifteen print divisions in order and keeps the pilot paragra
     { id: 1, fr: "Strabon décrit les Gaulois." }, { id: 2, fr: "Galls[5]." },
     { id: 3, fr: "Leurs banquets se terminaient mal." }, { id: 4, fr: "Une autre race." },
   ]);
-  expect(volumeHeadings["michelet-t1-l1-c1"]).toEqual([
+  expect(layouts[1].headings["michelet-t1-l1-c1"]).toEqual([
     "HISTOIRE DE FRANCE", "LIVRE PREMIER\nCELTES.—IBÈRES.—ROMAINS", "CHAPITRE PREMIER\nCELTES ET IBÈRES",
   ]);
-  expect(volumeHeadings["michelet-t1-l2-c1"]?.[0]).toBe("LIVRE II\nLES ALLEMANDS");
+  expect(layouts[1].headings["michelet-t1-l2-c1"]?.[0]).toBe("LIVRE II\nLES ALLEMANDS");
 });
 
 test("keeps title-page words, lineated verse, and supplement subheadings and prose", () => {
@@ -122,4 +122,54 @@ test("rejects unaccounted-for text, markup, and section boundaries instead of dr
   expect(() => extract(fixture.replace('id="eclair1_1"', 'id="other"'))).toThrow("unexpected <h4>");
   expect(() => extract(fixture.replace("alt=\"Décoration\" /></div>", "alt=\"Décoration\" />Une légende.</div>"))).toThrow("unexpected ornament content");
   expect(() => extract(fixture.replace("<div>*** END", "<p>Un épilogue.</p><div>*** END"))).toThrow("expected the terminal Notes block");
+});
+
+const laterChapters = [226, 272, 310, 353].map((n, i) =>
+  `<h3>${page(n)} ${layouts[2].headings[`michelet-t2-l4-c${i + 2}`]![0]!.replaceAll("\n", "<br>")}</h3><p>Page ${n}.</p>`);
+const tomeII = `
+<div>*** START OF THE PROJECT GUTENBERG EBOOK 43321 ***</div>
+<p class="p4 center">HISTOIRE DE FRANCE</p>
+<p class="p2 center">TOME DEUXIÈME</p>
+<h1>${page(1)} HISTOIRE DE FRANCE</h1>
+<h3>CHAPITRE III<br><span class="smaller">Suite du chapitre II<br>DISSOLUTION DE L'EMPIRE CARLOVINGIEN</span></h3>
+<p>C'est sous Louis le Débonnaire.</p>
+<h2>${page(79)} LIVRE III<br><span class="smaller">TABLEAU DE LA FRANCE</span></h2>
+<p>L'histoire de France commence avec la langue française.</p>
+<a id="eclaircissements" name="eclaircissements"></a>
+<h3>${page(194)} ÉCLAIRCISSEMENTS<br><span class="smaller">SUR LES COLLIBERTS</span></h3>
+<p class="poem10">Un vers,<br>un autre.</p>
+<h2>${page(199)} LIVRE IV</h2>
+<a id="l4c1" name="l4c1"></a>
+<h3>CHAPITRE PREMIER<br><span class="smaller">L'AN 1000. LE ROI DE FRANGE ET LE PAPE FRANÇAIS. ROBERT ET
+GERBERT.&mdash;FRANCE FÉODALE<br>1000-1031</span></h3>
+<p>Cette vaste révélation.</p>
+${laterChapters.join("\n")}
+<h2>${page(429)} TABLE DES MATIÈRES</h2>
+<div class="index">
+<ul class="none"><li>&nbsp;<span class="ralign">Pages</span></li></ul>
+<p class="center">CHAPITRE III</p>
+<ul class="none"><li><span class="smcap index-4">Dissolution de l'empire Carlovingien</span>
+<span class="ralign"><a href="#page1">1</a></span></li></ul>
+</div>
+<p class="p2 center smaller">Paris.&mdash;Imprimerie Moderne.</p>
+<h2>Notes</h2>
+<div class="footnote"><p><a id="footnote1"></a>1: Une note.</p></div>
+<div>*** END OF THE PROJECT GUTENBERG EBOOK 43321 ***</div>`;
+
+test("splits tome II at its own rubrics, skipping navigation anchors and keeping the index", () => {
+  const volume = extractVolume(load(tomeII), 2);
+  expect(volume.map(section => [section.slug, section.rows.map(row => row.fr)])).toEqual([
+    ["michelet-t2-front", ["HISTOIRE DE FRANCE", "TOME DEUXIÈME"]],
+    ["michelet-t2-l2-c3", ["C'est sous Louis le Débonnaire."]],
+    ["michelet-t2-l3", ["L'histoire de France commence avec la langue française."]],
+    ["michelet-t2-l3-supplement", ["ÉCLAIRCISSEMENTS\nSUR LES COLLIBERTS", "Un vers,\nun autre."]],
+    ["michelet-t2-l4-c1", ["Cette vaste révélation."]],
+    ...[226, 272, 310, 353].map((n, i) => [`michelet-t2-l4-c${i + 2}`, [`Page ${n}.`]]),
+    ["michelet-t2-contents", [
+      "TABLE DES MATIÈRES", "Pages", "CHAPITRE III", "Dissolution de l'empire Carlovingien 1", "Paris.—Imprimerie Moderne.",
+    ]],
+  ]);
+  expect(() => extractVolume(load(tomeII.replace('<a id="l4c1" name="l4c1"></a>', '<a id="l4c1">Texte</a>')), 2))
+    .toThrow("expected metadata heading");
+  expect(() => extractVolume(load(tomeII), 1)).toThrow("PG 47969: unexpected Gutenberg wrapper");
 });
