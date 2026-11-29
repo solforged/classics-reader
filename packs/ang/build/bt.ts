@@ -276,6 +276,22 @@ interface BtEntry {
   pos: string[];
 }
 
+/** The digitised hé prints its forms one gender late ("m: heó; f: hit; n."): heó is the feminine, hit the neuter. */
+const GENDERS_SHIFTED = /^m: (\S+); f: (\S+); n\.$/u;
+
+/**
+ * An entry's grammar note as HTML. A Supplement correction to another page ("[In p. 513, col. 1. l. 60 Enachis …
+ * should be read for Enac his …]") sits in some entries' grammar slot but says nothing about the word: dropped.
+ */
+function grammarNote(grammar: Node | undefined): string {
+  if (!grammar) return "";
+  const text = plain(grammar);
+  if (/^\[In p\. \d/u.test(text)) return "";
+  const shifted = GENDERS_SHIFTED.exec(text);
+  if (shifted) return `f. ${esc(shifted[1]!)}; n. ${esc(shifted[2]!)}`;
+  return inline(childrenOf(grammar), 200);
+}
+
 export interface BtArticle {
   articles: Article[];
   /** The headword the entries are printed under, when it is not the lemma looked up (a cross-reference's target). */
@@ -360,7 +376,7 @@ export class BtDictionary {
     const traits = gramGrp ? childrenOf(gramGrp).filter((child) => nameOf(child) === "gen" || nameOf(child) === "subc").map(plain) : [];
     const pos = entry.pos.filter((p) => p !== "unknown");
     const label = [...pos, ...traits].join(", ");
-    const note = grammar ? inline(childrenOf(grammar), 200) : "";
+    const note = grammarNote(grammar);
     const section: ArticleSection = {
       ...(entry.supplement ? { label: "<i>Supplement</i> " } : label ? { label: `<i>${esc(label)}</i> ` } : {}),
       ...(note ? { grammar: note } : {}),
