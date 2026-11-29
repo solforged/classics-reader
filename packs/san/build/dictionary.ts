@@ -16,11 +16,17 @@ export interface DcsDictionary {
 }
 
 /**
- * Five tab-separated columns, with occasional unquoted newlines inside a field. Numeric ids start records. The export
- * writes every ü of its German glosses as U+FFFC ("verk\uFFFCnden"), and no other umlaut or ß at all.
+ * Some DCS meanings are left in German ("allvolkstümlich", "in allen Landen bekannt"): umlauts and ß (which no English
+ * gloss has, and which the export also garbles into halfwidth forms, "gr\uFFF6\uFFDFte"), German function words, or
+ * German word endings mark them. Word edges are Unicode-aware: "Pādas" holds no "das".
  */
+const GERMAN = /[äöüß\uFFDF-\uFFFC]|(?<!\p{L})(?:und|oder|der|das|dem|des|ein|eine|einer|eines|einem|einen|nicht|mit|von|zum|zur|sich|auf|für|bei|aus|wie|als|sehr|werden|alle|allen|aller|etwas|jemand|jemandem|jemanden)(?!\p{L})|\p{L}(?:keit|heit|lich|lichen|ungen)(?!\p{L})/u;
+
+/** A meaning in English: not left in German. */
+const englishMeaning = (sense: string): boolean => !GERMAN.test(sense);
+
+/** Five tab-separated columns, with occasional unquoted newlines inside a field. Numeric ids start records. */
 export function parseDictionary(source: string): DcsDictionary {
-  source = source.replaceAll("\uFFFC", "ü");
   const lines = source.split(/\r?\n(?=\d+\t)/u);
   if (lines.shift() !== "id\tword\tgrammar\tpreverbs\tmeanings") throw new Error("Unexpected DCS dictionary header");
   const byId = new Map<string, DictionaryRow>();
@@ -29,9 +35,10 @@ export function parseDictionary(source: string): DcsDictionary {
     if (!line) continue;
     const cols = line.split("\t");
     if (cols.length !== 5) throw new Error(`Expected five DCS dictionary columns: ${line}`);
-    const [id, word, grammar, preverbs, meanings] = cols as [string, string, string, string, string];
+    const [id, word, grammar, preverbs, meanings_] = cols as [string, string, string, string, string];
     if (byId.has(id)) throw new Error(`Duplicate DCS dictionary id ${id}`);
-    const row = { id, word: repairSpelling(word), grammar, preverbs, meanings: meanings.split(";").map((sense) => sense.trim()).filter(Boolean) };
+    const meanings = meanings_.split(";").map((sense) => sense.trim()).filter((sense) => sense && englishMeaning(sense));
+    const row = { id, word: repairSpelling(word), grammar, preverbs, meanings };
     byId.set(id, row);
     const key = fold(row.word);
     const group = byWord.get(key) ?? [];
