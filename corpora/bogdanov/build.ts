@@ -67,6 +67,10 @@ const LEMMA_ALIASES: Readonly<Record<string, string>> = {
   "пут": "путы",
   "мх": "мох",
 };
+/** UDPipe feature errors by lemma: [wrong, right] in the feature string. Мах is Ernst Mach, tagged a zoonym. */
+const MORPH_FIXES: Readonly<Record<string, readonly [string, string]>> = {
+  "Мах": ["NameType=Zoo", "NameType=Prs"],
+};
 const noteTranslations = parseTsvMap(await Bun.file(join(DATA, "notes.tsv")).text(), "data/notes.tsv");
 
 interface UnitPlan {
@@ -102,12 +106,14 @@ function buildPieces(sentences: readonly Sentence[], table: AnalysisTable): Piec
       } else {
         const ids = surf.words.map((w) => {
           const lemma = LEMMA_ALIASES[w.lemma] ?? w.lemma;
-          if (!labelled.has(w.morph)) {
-            pack.describeMorph(w.morph); // Fails fast on any unlabelled UD feature or value.
-            labelled.add(w.morph);
+          const fix = MORPH_FIXES[w.lemma];
+          const morph = fix ? w.morph.replace(fix[0], fix[1]) : w.morph;
+          if (!labelled.has(morph)) {
+            pack.describeMorph(morph); // Fails fast on any unlabelled UD feature or value.
+            labelled.add(morph);
           }
           const key = pack.fold(lemma);
-          const { upos, feats } = parseMorph(w.morph);
+          const { upos, feats } = parseMorph(morph);
           const isName = upos === "PROPN";
           const isForeign = upos === "X" || feats.Foreign?.includes("Yes") || !/[а-яё]/iu.test(lemma);
           const cur = lemmas.get(key);
@@ -118,7 +124,7 @@ function buildPieces(sentences: readonly Sentence[], table: AnalysisTable): Piec
           } else {
             lemmas.set(key, { lemma, name: isName, foreign: isForeign, tokens: 1 });
           }
-          return table.add([lemma, w.morph, "e"]);
+          return table.add([lemma, morph, "e"]);
         });
         pieces.push([surf.form, ids]);
       }

@@ -1,6 +1,6 @@
 // Bogdanov: Alexander Bogdanov's philosophical and organizational works in Russian beside new parallel
 // English translations: Empiriomonism (Books I–III, 1904–1906), beginning with Book I, Essay 1, and Tektology (the
-// third edition, 1925–1929), beginning with Chapters I–IV.
+// third edition, 1925–1929), beginning with Book 1 (Chapters I–IV and its four appendices).
 //
 // Structure. One collection per major work. Each Empiriomonism essay is one work, cited Book.Essay.Paragraph
 // ("Emp. 1.1.12" = Book I, Essay 1, Paragraph 12), with sections headed by their Roman numerals. Each Tektology chapter
@@ -31,7 +31,7 @@ export const site: ReaderSite = {
   eyebrow: "А. А. Богданов · Эмпириомонизм · Тектология",
   lede: "Alexander Bogdanov’s <i>Empiriomonism: Essays in Philosophy</i> (1904–1906), starting with the opening " +
     "sections of Book I, Essay 1 (<i>The Ideal of Cognition</i>), and his <i>Tektology: Universal Organizational " +
-    "Science</i>, starting with Chapters I–IV, paragraph by paragraph beside new English translations. Click any Russian " +
+    "Science</i>, starting with all of Book 1, paragraph by paragraph beside new English translations. Click any Russian " +
     "word for its stressed headword, lemma, grammar, Wiktionary entry, and Bogdanov’s terms.",
   credits: "Russian texts: A. A. Bogdanov, <i>Эмпириомонизм. Статьи по философии</i> (Books I–III, 1904–1906), " +
     "V. N. Sadovsky’s Respublika edition (Moscow, 2003), and <i>Тектология. Всеобщая организационная наука</i>, the " +
@@ -148,6 +148,62 @@ export const site: ReaderSite = {
         "upbringing and politics. A compact structure has few points of contact with its environment and a rosary " +
         "structure many, to its advantage under positive selection and its harm under negative. Systems of equilibrium " +
         "answer every disturbance with a counteraction, as Le Chatelier’s principle states.",
+      collection: "tektology",
+      group: TEKT_BOOK_ONE,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: { ru: TEKT_RUSSIAN, en: TEKT_ENGLISH },
+    },
+    {
+      slug: "tektology-appendix-1",
+      abbr: "Tekt. App. 1",
+      title: "Приложение 1. Труд и потребности работника",
+      english: "Appendix 1. Labor and the Worker’s Needs",
+      summary: "A public lecture of 1921. Labor spends the worker’s energy and the satisfaction of needs restores it, " +
+        "so work and needs are vitally correlative. Bogdanov follows the connection from physiology into society, " +
+        "measuring needs against the energy and skill the work demands, and concludes that the two form the " +
+        "organizational balance of the worker’s life, to be solved in theory and practice as a scientific task.",
+      collection: "tektology",
+      group: TEKT_BOOK_ONE,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: { ru: TEKT_RUSSIAN, en: TEKT_ENGLISH },
+    },
+    {
+      slug: "tektology-appendix-2",
+      abbr: "Tekt. App. 2",
+      title: "Приложение 2. Организационные принципы единого хозяйственного плана",
+      english: "Appendix 2. The Organizational Principles of a Unified Economic Plan",
+      summary: "A report to the first congress on the scientific organization of labor, January 1921. The anarchy of " +
+        "production that Marx exposed has ended in the greatest collapse in history. Bogdanov sets out the plan as a " +
+        "chain of interdependent branches, calculated from the needs of the population and limited after a catastrophe " +
+        "by its weakest links: a task soluble tektologically, and only tektologically.",
+      collection: "tektology",
+      group: TEKT_BOOK_ONE,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: { ru: TEKT_RUSSIAN, en: TEKT_ENGLISH },
+    },
+    {
+      slug: "tektology-appendix-3",
+      abbr: "Tekt. App. 3",
+      title: "Приложение 3. Учение об аналогиях",
+      english: "Appendix 3. The Doctrine of Analogies",
+      summary: "A review of Mihailo Petrović’s <i>Mécanismes communs aux phénomènes disparates</i> (1921). Thinking " +
+        "that treats organization as universal is the thinking of the class that organizes things, people and ideas. " +
+        "Petrović’s analogies between disparate phenomena are first steps from particular analogies toward general " +
+        "laws of the structure of the world, a line his bourgeois scientific training kept him from following through.",
+      collection: "tektology",
+      group: TEKT_BOOK_ONE,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: { ru: TEKT_RUSSIAN, en: TEKT_ENGLISH },
+    },
+    {
+      slug: "tektology-appendix-4",
+      abbr: "Tekt. App. 4",
+      title: "Приложение 4. О критиках «Тектологии»",
+      english: "Appendix 4. On the Critics of Tektology",
+      summary: "Bogdanov answers the little polemic <i>Tektology</i> drew in its first eleven years, from V. I. Nevskii, " +
+        "P. M. Kerzhentsev and others, quoting them at length: the charges of metaphysics and needless terminology, " +
+        "and the reading of the law of the minimum as a call to level everything down. If the work is done poorly, " +
+        "criticism must show how to do it better.",
       collection: "tektology",
       group: TEKT_BOOK_ONE,
       levels: [{ name: "Paragraph", list: true, opening: true }],

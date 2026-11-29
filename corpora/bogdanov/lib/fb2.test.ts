@@ -37,11 +37,11 @@ describe("Bogdanov FB2 parser", () => {
     expect(essay.notes.get("n_1")).toBe("Термин принадлежит Авенариусу.");
   });
 
-  const tektology = (inner: string) => `<?xml version="1.0" encoding="utf-8"?>
+  const tektology = (inner: string, title = "<p>Глава 3. Основные</p><p>механизмы</p>") => `<?xml version="1.0" encoding="utf-8"?>
 <FictionBook xmlns="http://www.gribuser.ru/xml/fictionbook/2.0" xmlns:l="http://www.w3.org/1999/xlink">
   <body>
     <section><title><p>Том 1</p></title>
-      <section><title><p>Глава 3. Основные</p><p>механизмы</p></title>${inner}</section>
+      <section><title>${title}</title>${inner}</section>
     </section>
   </body>
   <body name="notes">
@@ -71,6 +71,18 @@ describe("Bogdanov FB2 parser", () => {
       [{ kind: "head", text: "§ 2. Цепная связь" }, { kind: "par", n: 3, text: "Третий.", noteIds: [] }],
     ]);
     expect(chapter.notes.get("n_5")).toBe("Примечание автора.");
+  });
+
+  test("links a note on the title from the first paragraph, ahead of its own notes", () => {
+    const chapter = parseFb2Chapter(
+      tektology(`<p>Первый.<a l:href="#n_6">[6]</a></p><p>Второй.</p>`, `<p>1. Труд<a l:href="#n_5" type="note">[5]</a></p>`),
+      "1. Труд",
+    );
+    expect(chapter.title).toEqual(["1. Труд"]);
+    expect(chapter.parts).toEqual([[
+      { kind: "par", n: 1, text: "Первый.", noteIds: ["n_5", "n_6"] },
+      { kind: "par", n: 2, text: "Второй.", noteIds: [] },
+    ]]);
   });
 
   test("refuses what the reader cannot show yet and § subtitles inside a part", () => {

@@ -239,14 +239,15 @@ export interface Fb2Chapter {
 
 /**
  * Extracts the chapter whose title starts with `prefix` ("Глава 1."). Elements the reader cannot show yet (poems,
- * tables, images, epigraphs) throw, so a chapter that has them is handled deliberately.
+ * tables, images, epigraphs) throw, so a chapter that has them is handled deliberately. A note on the title itself
+ * (an appendix's "a report read in 1921") is linked from the first paragraph, ahead of that paragraph's own notes.
  */
 export function parseFb2Chapter(xml: string, prefix: string): Fb2Chapter {
   const { main, notes } = readDocument(xml);
   const chapter = findSection(main, (title) => title.startsWith(prefix));
   if (!chapter) throw new Error(`FB2 has no chapter titled "${prefix}…"`);
-  const titleEl = titleOf(chapter)!;
-  const title = childElements(titleEl).filter((el) => localName(el) === "p").map(plainText).filter(Boolean);
+  const titleLines = childElements(titleOf(chapter)!).filter((el) => localName(el) === "p").map(collectParagraph);
+  const title = titleLines.map((line) => line.text).filter(Boolean);
 
   const parts: Fb2Block[][] = [];
   let pending: Fb2Block[] = [];
@@ -290,5 +291,7 @@ export function parseFb2Chapter(xml: string, prefix: string): Fb2Chapter {
   };
   walk(chapter, true);
   if (pending.length) throw new Error(`${prefix}: headings without text: ${pending.map((b) => b.kind === "head" && b.text).join(", ")}`);
+  const first = parts.flat().find((b) => b.kind === "par");
+  if (first) first.noteIds.unshift(...titleLines.flatMap((line) => line.noteIds));
   return { title, parts, notes };
 }

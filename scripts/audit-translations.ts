@@ -685,7 +685,7 @@ export function auditBogdanov(): CheckResult {
     ...Object.keys(TEKTOLOGY_CONLLU_SHA).map((unit) => ({
       unit,
       dir: join(BOGDANOV_DATA, "tektology"),
-      slug: TEKTOLOGY_WORKS.find((w) => unit.startsWith(`t${w.chapter}-`))?.slug,
+      slug: TEKTOLOGY_WORKS.find((w) => unit.startsWith(`t${w.key}-`))?.slug,
     })),
   ];
   for (const { unit, dir, slug } of units) {
