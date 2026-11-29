@@ -1,10 +1,14 @@
 // Builds all ten Maṇḍalas of the Rigveda (1,028 hymns, 10,552 stanzas) into generated/rigveda/.
 // Run `READER=rigveda bun run fetch` first.
 import { join } from "node:path";
-import type { DictHit } from "../../src/lib/dict";
+import type { Article, DictHit } from "../../src/lib/dict";
 import { pack as sanskrit } from "../../packs/san";
 import { dictionaryArticle, parseDictionary, type DictionaryRow } from "../../packs/san/build/dictionary";
+import { macdonellArticle, parseMacdonell } from "../../packs/san/build/macdonell";
 import { dcsMorph } from "../../packs/san/build/morph";
+import { sanskritNameArticles } from "../../packs/san/build/names";
+import { SAN_CACHE } from "../../packs/san/build/sources";
+import { parseVei, veiArticles } from "../../packs/san/build/vei";
 import { AnalysisTable } from "../../scripts/core/analyses";
 import { Concordance, Outputs, statsLine } from "../../scripts/core/outputs";
 import { sourceUnits, type Piece, type Row, type SourceUnit, type TextUnit, type Work } from "../../scripts/core/types";
@@ -20,6 +24,8 @@ import { CACHE, DCS_HYMNS } from "./fetch";
 import { MANDALAS, site as rigveda } from "./site";
 
 const dictionary = parseDictionary(await Bun.file(join(CACHE, "dictionary.csv")).text());
+const macdonell = parseMacdonell(await Bun.file(join(SAN_CACHE, "md.txt")).text());
+const vei = parseVei(await Bun.file(join(SAN_CACHE, "vei.txt")).text());
 const aufrechtByHymn = parseAufrecht(await Bun.file(join(CACHE, "vedaweb/aufrecht.csv")).text());
 const griffithByStanza = parseGriffith(await Bun.file(join(CACHE, "vedaweb/griffith.csv")).text());
 const addresseesByHymn = parseAddressees(await Bun.file(join(CACHE, "vedaweb/addressees.json")).text());
@@ -167,14 +173,39 @@ for (const work of works) {
 
 const records = new Map<string, DictHit>();
 const glosses = new Map<string, string>();
+let macdonellHits = 0;
+let veiHits = 0;
+let nameHits = 0;
 for (const [key, matches] of lemmaRows) {
-  const articles = [...matches.values()].flatMap((row) => {
+  const entries: Record<string, Article[]> = {};
+  const dcsArticles = [...matches.values()].flatMap((row) => {
     const article = dictionaryArticle(row);
     if (!article) return [];
     if (!glosses.has(key)) glosses.set(key, row.meanings.join("; "));
     return [article];
   });
-  if (articles.length) records.set(key, { entries: { dcs: articles } });
+  if (dcsArticles.length) entries.dcs = dcsArticles;
+
+  const md = macdonell.get(key);
+  const mdArt = md ? macdonellArticle(md) : undefined;
+  if (mdArt) {
+    entries.macdonell = [mdArt];
+    macdonellHits++;
+  }
+
+  const nameArts = sanskritNameArticles(key);
+  if (nameArts?.length) {
+    entries.names = nameArts;
+    nameHits++;
+  }
+
+  const veiList = vei.get(key);
+  if (veiList?.length) {
+    entries.vei = veiArticles(veiList);
+    veiHits++;
+  }
+
+  if (Object.keys(entries).length) records.set(key, { entries });
 }
 
 const outputs = new Outputs("rigveda");
@@ -193,4 +224,4 @@ console.log(mandalaSummary.join("\n"));
 console.log(stats.join("\n"));
 console.log(`DCS: ${grammaticalWords.toLocaleString()} grammatical words, ${multiwordTokens.toLocaleString()} multiword tokens; labelled morphologies: ${labelledMorphs.size}`);
 console.log(`alignment: ${alignedTokens.toLocaleString()} exact edition tokens, ${candidateTokens.toLocaleString()} candidate-filled, ${unanalysedTokens.toLocaleString()} unanalysed (${rejectedTokens} strict-rejected)`);
-console.log(`lemmas in corpus: ${lemmaRows.size.toLocaleString()}, with a dictionary entry: ${records.size.toLocaleString()}; concordance lemmas: ${concordance.size.toLocaleString()}`);
+console.log(`lemmas in corpus: ${lemmaRows.size.toLocaleString()}, with a dictionary entry: ${records.size.toLocaleString()} (Macdonell: ${macdonellHits.toLocaleString()}, VEI: ${veiHits.toLocaleString()}, names: ${nameHits}); concordance lemmas: ${concordance.size.toLocaleString()}`);

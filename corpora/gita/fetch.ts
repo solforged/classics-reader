@@ -3,6 +3,7 @@
 // The discourse is a transclusion, so its Page: sources also need revision pins.
 import { exists, mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
+import { fetchSanDictionaries } from "../../packs/san/build/sources";
 import { ROOT } from "../../scripts/core/outputs";
 import { SOURCES } from "./sources";
 
@@ -25,5 +26,6 @@ async function get(rel: string, url: string, force: boolean): Promise<void> {
 
 if (import.meta.main) {
   const force = process.argv.includes("--force");
+  await fetchSanDictionaries(force);
   for (const [rel, url] of Object.entries(SOURCES)) await get(rel, url, force);
 }

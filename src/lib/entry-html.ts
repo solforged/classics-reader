@@ -114,16 +114,25 @@ const COMMEDIA_CANTICA: Readonly<Record<string, string>> = {
   Par: "paradiso",
 };
 const COMMEDIA_CITE = /\b(Inf|Purg|Par)\.\s*(\d+)\.(\d+)(?:–\d+(?:\.\d+)?)?/gu;
+const RIGVEDA_CITE = /\bRV\s*(\d+)\.(\d+)(?:\.(\d+))?(?:–\d+(?:\.\d+)?)?/gu;
+const GITA_CITE = /\bBhG\s*(\d+)\.(\d+)(?:–\d+)?/gu;
 
-/** Turns normalized Commedia citations ("Inf. 5.116", "Purg. 12.49–51") into links outside HTML tags. */
-function linkCitations(html: string, citeHref: (workSlug: string, cite: string) => string): string {
+/** Turns normalized Commedia, Rigveda, and Bhagavadgītā citations into links outside HTML tags. */
+function linkCitations(html: string, citeHref: (workSlug: string, cite: string, targetReader?: string) => string): string {
   return html.split(/(<[^>]+>)/).map((part) => {
     if (part.startsWith("<")) return part;
-    return part.replace(COMMEDIA_CITE, (match, abbr: string, canto: string, line: string) => {
-      const cantica = COMMEDIA_CANTICA[abbr];
-      if (!cantica) return match;
-      return `<a class="cite-ref" href="${esc(citeHref(`${cantica}-${canto}`, `${canto}.${line}`))}">${match}</a>`;
-    });
+    return part
+      .replace(COMMEDIA_CITE, (match, abbr: string, canto: string, line: string) => {
+        const cantica = COMMEDIA_CANTICA[abbr];
+        if (!cantica) return match;
+        return `<a class="cite-ref" href="${esc(citeHref(`${cantica}-${canto}`, `${canto}.${line}`))}">${match}</a>`;
+      })
+      .replace(RIGVEDA_CITE, (match, mandala: string, hymn: string, stanza?: string) => {
+        const cite = `${hymn}.${stanza ?? "1"}`;
+        return `<a class="cite-ref" href="${esc(citeHref(`mandala-${mandala}`, cite, "rigveda"))}">${match}</a>`;
+      })
+      .replace(GITA_CITE, (match, chapter: string, verse: string) =>
+        `<a class="cite-ref" href="${esc(citeHref(`bhagavad-gita-${chapter}`, verse, "gita"))}">${match}</a>`);
   }).join("");
 }
 
@@ -132,7 +141,7 @@ function entriesHtml(
   dict: Dictionary,
   articles: Article[],
   morph?: string,
-  citeHref?: (workSlug: string, cite: string) => string,
+  citeHref?: (workSlug: string, cite: string, targetReader?: string) => string,
 ): string {
   switch (dict.style) {
     case "article":
@@ -165,8 +174,8 @@ export interface DictionaryOptions {
   properNoun?: boolean;
   parts?: ReadonlyMap<string, DictHit | undefined>;
   fullTitles?: boolean;
-  /** Turns a normalized passage citation into an href in the app. */
-  citeHref?: (workSlug: string, cite: string) => string;
+  /** Turns a normalized passage citation into an href in the app (optional targetReader for cross-corpus links). */
+  citeHref?: (workSlug: string, cite: string, targetReader?: string) => string;
   /** Optional link target for a compound part's own lemma page. */
   lemmaHref?: (lemma: string) => string | undefined;
 }
@@ -191,10 +200,13 @@ export function dictionaryHtmlFor(pack: LanguagePack, hit: DictHit | undefined, 
     if (dict.style !== "names") defines = true;
     const title = options.fullTitles ? dict.fullTitle : dict.title;
     if (dict.style === "names") {
-      if (!proper) continue;
+      if (!proper && !dict.anyPos) continue;
       const work = options.work;
       const inWork = work ? all.filter((article) => article.works?.includes(work)) : [];
-      blocks.push(`<${heading}>${title}</${heading}>${entriesHtml(pack, dict, inWork.length ? inWork : all, undefined, options.citeHref)}`);
+      const html = entriesHtml(pack, dict, inWork.length ? inWork : all, undefined, options.citeHref);
+      blocks.push(collapsed
+        ? `<details class="dict-collapsed"><summary>${title}</summary>${html}</details>`
+        : `<${heading}>${title}</${heading}>${html}`);
       continue;
     }
     const noteText = hit.notes?.[dict.id];

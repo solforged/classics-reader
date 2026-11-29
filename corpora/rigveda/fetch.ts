@@ -2,6 +2,7 @@
 // Usage: READER=rigveda bun run fetch [--force]
 import { exists, mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
+import { fetchSanDictionaries } from "../../packs/san/build/sources";
 import { ROOT } from "../../scripts/core/outputs";
 import { CORE_SOURCES, DCS_HYMNS, SOURCES } from "./sources";
 
@@ -35,6 +36,7 @@ async function fetchOne(rel: string, url: string, force: boolean): Promise<"cach
 
 if (import.meta.main) {
   const force = process.argv.includes("--force");
+  await fetchSanDictionaries(force);
   for (const [rel, url] of Object.entries(CORE_SOURCES)) {
     const status = await fetchOne(rel, url, force);
     console.log(`${status.padEnd(7)} rigveda/${rel}`);

@@ -1,7 +1,7 @@
 // Builds all eighteen pinned DCS and Besant chapters into generated/gita/. Run `READER=gita bun run fetch` first.
 // Chapters 1–2 use Besant's sandhied Sanskrit; the remaining chapters retain DCS surface tokens and lines.
 import { join } from "node:path";
-import type { DictHit } from "../../src/lib/dict";
+import type { Article, DictHit } from "../../src/lib/dict";
 import { pack as sanskrit } from "../../packs/san";
 import { site as gita } from "./site";
 import { AnalysisTable } from "../../scripts/core/analyses";
@@ -13,11 +13,15 @@ import { CACHE, CHAPTERS, SOURCES } from "./fetch";
 import { parseBesant } from "./lib/besant";
 import type { DcsToken } from "../../packs/san/build/conllu";
 import { dictionaryArticle, parseDictionary, type DictionaryRow } from "../../packs/san/build/dictionary";
+import { macdonellArticle, parseMacdonell } from "../../packs/san/build/macdonell";
 import { dcsMorph } from "../../packs/san/build/morph";
+import { sanskritNameArticles } from "../../packs/san/build/names";
+import { SAN_CACHE } from "../../packs/san/build/sources";
 import { parseBesantSanskrit } from "./lib/besant-sanskrit";
 import { alignBesantSanskrit } from "./surface-alignment";
 
 const dictionary = parseDictionary(await Bun.file(join(CACHE, "dictionary.csv")).text());
+const macdonell = parseMacdonell(await Bun.file(join(SAN_CACHE, "md.txt")).text());
 const lemmaRows = new Map<string, Map<string, DictionaryRow>>();
 const labelledMorphs = new Set<string>();
 let grammaticalWords = 0;
@@ -174,13 +178,23 @@ for (const work of works) {
 const records = new Map<string, DictHit>();
 const glosses = new Map<string, string>();
 for (const [key, matches] of lemmaRows) {
-  const articles = [...matches.values()].flatMap((row) => {
+  const entries: Record<string, Article[]> = {};
+  const dcsArticles = [...matches.values()].flatMap((row) => {
     const article = dictionaryArticle(row);
     if (!article) return [];
     if (!glosses.has(key)) glosses.set(key, row.meanings.join("; "));
     return [article];
   });
-  if (articles.length) records.set(key, { entries: { dcs: articles } });
+  if (dcsArticles.length) entries.dcs = dcsArticles;
+
+  const md = macdonell.get(key);
+  const mdArt = md ? macdonellArticle(md) : undefined;
+  if (mdArt) entries.macdonell = [mdArt];
+
+  const nameArts = sanskritNameArticles(key);
+  if (nameArts?.length) entries.names = nameArts;
+
+  if (Object.keys(entries).length) records.set(key, { entries });
 }
 
 const outputs = new Outputs("gita");
