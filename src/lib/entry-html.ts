@@ -116,8 +116,9 @@ const COMMEDIA_CANTICA: Readonly<Record<string, string>> = {
 const COMMEDIA_CITE = /\b(Inf|Purg|Par)\.\s*(\d+)\.(\d+)(?:–\d+(?:\.\d+)?)?/gu;
 const RIGVEDA_CITE = /\bRV\s*(\d+)\.(\d+)(?:\.(\d+))?(?:–\d+(?:\.\d+)?)?/gu;
 const GITA_CITE = /\bBhG\s*(\d+)\.(\d+)(?:–\d+)?/gu;
+const UPANISHAD_CITE = /\b(Kena|Kaṭha|Muṇḍ|ChU)\s*(\d+)\.(\d+)(?:\.(\d+))?(?:–\d+(?:\.\d+)?)?/gu;
 
-/** Turns normalized Commedia, Rigveda, and Bhagavadgītā citations into links outside HTML tags. */
+/** Turns normalized Commedia, Rigveda, Upaniṣad, and Bhagavadgītā citations into links outside HTML tags. */
 function linkCitations(html: string, citeHref: (workSlug: string, cite: string, targetReader?: string) => string): string {
   return html.split(/(<[^>]+>)/).map((part) => {
     if (part.startsWith("<")) return part;
@@ -132,7 +133,13 @@ function linkCitations(html: string, citeHref: (workSlug: string, cite: string, 
         return `<a class="cite-ref" href="${esc(citeHref(`mandala-${mandala}`, cite, "rigveda"))}">${match}</a>`;
       })
       .replace(GITA_CITE, (match, chapter: string, verse: string) =>
-        `<a class="cite-ref" href="${esc(citeHref(`bhagavad-gita-${chapter}`, verse, "gita"))}">${match}</a>`);
+        `<a class="cite-ref" href="${esc(citeHref(`bhagavad-gita-${chapter}`, verse, "gita"))}">${match}</a>`)
+      .replace(UPANISHAD_CITE, (match, abbr: string, a: string, b: string, c?: string) => {
+        if (abbr === "Kena") return `<a class="cite-ref" href="${esc(citeHref("kena", `${a}.${b}`, "upanishads"))}">${match}</a>`;
+        if (abbr === "Kaṭha") return `<a class="cite-ref" href="${esc(citeHref("katha", `${a}.${b}.${c ?? "1"}`, "upanishads"))}">${match}</a>`;
+        if (abbr === "Muṇḍ") return `<a class="cite-ref" href="${esc(citeHref("mundaka", `${a}.${b}.${c ?? "1"}`, "upanishads"))}">${match}</a>`;
+        return `<a class="cite-ref" href="${esc(citeHref(`chandogya-${a}`, `${b}.${c ?? "1"}`, "upanishads"))}">${match}</a>`;
+      });
   }).join("");
 }
 

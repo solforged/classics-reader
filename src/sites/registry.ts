@@ -53,6 +53,7 @@ export interface SectionInfo {
 export const READERS = {
   edda: { pack: "non", section: "classics" },
   rigveda: { pack: "san", section: "classics" },
+  upanishads: { pack: "san", section: "classics" },
   gita: { pack: "san", section: "classics" },
   latin: { pack: "lat", section: "classics" },
   greek: { pack: "grc", section: "classics" },

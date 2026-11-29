@@ -118,5 +118,9 @@ describe("cross-reader catalog citations", () => {
     expect(resolveWork("RV 1.1.1", allWorks)).toMatchObject({ work: { reader: "rigveda", slug: "mandala-1" }, cite: "1.1" });
     expect(resolveWork("RV 10.129.1", allWorks)).toMatchObject({ work: { reader: "rigveda", slug: "mandala-10" }, cite: "129.1" });
     expect(resolveWork("rv 3:62:10", allWorks)).toMatchObject({ work: { reader: "rigveda", slug: "mandala-3" }, cite: "62.10" });
+    expect(resolveWork("Kena 1.1", allWorks)).toMatchObject({ work: { reader: "upanishads", slug: "kena" }, cite: "1.1" });
+    expect(resolveWork("Kaṭha 1.3.3", allWorks)).toMatchObject({ work: { reader: "upanishads", slug: "katha" }, cite: "1.3.3" });
+    expect(resolveWork("Muṇḍ 3.1.1", allWorks)).toMatchObject({ work: { reader: "upanishads", slug: "mundaka" }, cite: "3.1.1" });
+    expect(resolveWork("ChU 6.8.7", allWorks)).toMatchObject({ work: { reader: "upanishads", slug: "chandogya-6" }, cite: "8.7" });
   });
 });

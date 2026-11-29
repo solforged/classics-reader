@@ -10,6 +10,9 @@ import rvAgni from "./assets/manuscript/rv-agni.webp?url";
 import rvDawn from "./assets/manuscript/rv-dawn.webp?url";
 import rvIndra from "./assets/manuscript/rv-indra.webp?url";
 import rvSoma from "./assets/manuscript/rv-soma.webp?url";
+import upChandogya from "./assets/manuscript/up-chandogya.webp?url";
+import upKatha from "./assets/manuscript/up-katha.webp?url";
+import upMundaka from "./assets/manuscript/up-mundaka.webp?url";
 import { esc } from "./render";
 import { getManuscriptEnabled, setManuscriptEnabled } from "./state";
 
@@ -192,6 +195,33 @@ const GITA_PLATES: Readonly<Record<"kurukshetra" | "vishvarupa" | "ashvattha", P
   },
 };
 
+const UPANISHAD_PLATES: Readonly<Record<"katha" | "mundaka" | "chandogya", PlateSpec>> = {
+  katha: {
+    src: upKatha,
+    alt: "Monochrome Indian woodblock engraving of a tiered Vedic brick fire altar with three calm flames on a pillared terrace beside a spoked chariot wheel under Himalayan ridges and a crescent moon",
+    rubric: "Verse Upaniṣads · Kena, Kaṭha & Muṇḍaka",
+    blurb: "Three concise verse Upaniṣads—from Kena’s inquiry into what impels the mind, to Naciketas before Yama in the Kaṭha, and the two birds on one tree in the Muṇḍaka.",
+  },
+  mundaka: {
+    src: upMundaka,
+    alt: "Monochrome Indian woodblock engraving of two birds perched on a sacred pīpal tree—one tasting fruit, one watching in stillness—above a bow, arrow, and lotus pond",
+    rubric: "Upaniṣad · Higher & Lower Knowledge",
+  },
+  chandogya: {
+    src: upChandogya,
+    alt: "Monochrome Indian woodblock engraving of an ancient banyan tree with aerial roots on a riverbank, a split fig on a lotus leaf revealing tiny seeds, and winding rivers flowing into ocean waves",
+    rubric: "Sāmaveda · Chāndogya Upaniṣad (Prapāṭhakas I–VIII)",
+    blurb: "Complete across all eight Prapāṭhakas: Oṃ and the Udgītha, Śāṇḍilya’s Vidyā, Satyakāma Jābāla, Uddālaka Āruṇi’s ‘Tat tvam asi’, and Indra with Prajāpati.",
+  },
+};
+
+function upanishadRealm(col?: string, slug?: string): "agni" | "dawn" | "soma" | "index" {
+  if (col === "chandogya" || slug?.startsWith("chandogya-")) return "soma";
+  if (slug === "kena" || slug === "mundaka") return "dawn";
+  if (col === "verse-upanishads" || slug === "katha") return "agni";
+  return "index";
+}
+
 function rigvedaRealm(id?: string): "agni" | "indra" | "soma" | "dawn" | "index" {
   const m = /^mandala-(\d+)$/.exec(id ?? "");
   if (!m) return "index";
@@ -309,6 +339,26 @@ const EDITIONS: Readonly<Record<string, EditionVisuals>> = {
       return key === "index" ? undefined : GITA_PLATES[key];
     },
     plateForCollection: (col) => (col === "bhagavadgita" ? { ...GITA_PLATES.kurukshetra, rubric: "Mahābhārata · Bhīṣmaparvan" } : undefined),
+    renderDivider: renderSanskritDivider,
+    renderTailpiece: renderSanskritTailpiece,
+  },
+  upanishads: {
+    theme: "sanskrit",
+    sectionAttr: "realm",
+    unitLabel: "text",
+    loadCss: loadSanskritCss,
+    resolveSection: (col, slug) => upanishadRealm(col, slug),
+    plateForWork: (col, slug) => {
+      if (col === "chandogya" || slug?.startsWith("chandogya-")) return UPANISHAD_PLATES.chandogya;
+      if (slug === "kena" || slug === "mundaka") return UPANISHAD_PLATES.mundaka;
+      if (slug === "katha") return UPANISHAD_PLATES.katha;
+      return undefined;
+    },
+    plateForCollection: (col) => {
+      if (col === "verse-upanishads") return UPANISHAD_PLATES.katha;
+      if (col === "chandogya") return UPANISHAD_PLATES.chandogya;
+      return undefined;
+    },
     renderDivider: renderSanskritDivider,
     renderTailpiece: renderSanskritTailpiece,
   },

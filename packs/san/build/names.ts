@@ -300,11 +300,64 @@ const ENTRIES: Readonly<Record<string, NameSpec>> = {
   },
   brahman: {
     head: "Brahman",
-    body: "In the Rigveda, sacred poetic formulation and its spiritual power; in the Upaniṣads and Bhagavadgītā, the supreme unchanging absolute reality.",
+    body: "In the Rigveda, sacred poetic formulation and its spiritual power; in the Upaniṣads (Kena 1.4, Kaṭha 1.2.16, ChU 3.14) and Bhagavadgītā, the supreme unchanging absolute reality.",
   },
   brahmā: {
     head: "Brahmā",
-    body: "Creator deity (<i>Pitāmaha</i>, ‘Grandsire’) seated on the cosmic lotus, presiding over the cycles of cosmic manifestation.",
+    body: "Creator deity (<i>Pitāmaha</i>, ‘Grandsire’) seated on the cosmic lotus, presiding over cosmic manifestation and first teacher of the <i>brahmavidyā</i> in Muṇḍ 1.1.1.",
+  },
+  // Upaniṣadic teachers, seekers, and figures
+  naciketas: {
+    head: "Naciketas",
+    body: "Young son of Vājaśravasa whose faith led him to the house of Death (Yama); waiting three nights unserved, he won three boons and asked for the mystery of what abides beyond death (Kaṭha 1.1.1–29).",
+  },
+  vājaśravasa: {
+    head: "Vājaśravasa",
+    body: "Father of Naciketas (also called Āruṇi Auddālaki Gautama) whose vow to give away all his possessions at the Viśvajit sacrifice set the Kaṭha Upaniṣad in motion (Kaṭha 1.1.1).",
+  },
+  śaunaka: {
+    head: "Śaunaka",
+    body: "Great householder (<i>mahāśāla</i>) who approaches the sage Aṅgiras in the Muṇḍaka Upaniṣad asking what, once known, makes all else known (Muṇḍ 1.1.3).",
+  },
+  uddālaka: {
+    head: "Uddālaka Āruṇi",
+    body: "Foremost philosopher-sage of the early Upaniṣads; instructs his proud son Śvetaketu through nine parables culminating in <i>tat tvam asi</i>, ‘That art thou’ (ChU 6.1–16).",
+  },
+  āruṇi: {
+    head: "Āruṇi",
+    body: "Patronymic of the Upaniṣadic sage Uddālaka, son of Aruṇa and father of Śvetaketu (ChU 6.1.1).",
+  },
+  śvetaketu: {
+    head: "Śvetaketu",
+    body: "Son of Uddālaka Āruṇi who returned proud after twelve years of Vedic study yet unable to answer how knowing one lump of clay makes all clay known (ChU 6.1.1, ChU 6.8.7).",
+  },
+  satyakāma: {
+    head: "Satyakāma Jābāla",
+    body: "Son of Jabālā whose blunt candor about his unknown lineage convinced the teacher Hāridrumata Gautama of his true brahminhood; later instructed by bull, fire, swan, and diver-bird (ChU 4.4–9).",
+  },
+  jābāla: {
+    head: "Jābāla",
+    body: "Matronymic of Satyakāma, son of Jabālā, celebrated in ChU 4.4 for speaking the unvarnished truth.",
+  },
+  śāṇḍilya: {
+    head: "Śāṇḍilya",
+    body: "Vedic sage famed for the <i>Śāṇḍilyavidyā</i>—the concise meditation identifying the Self smaller than a mustard seed within the heart with the cosmos greater than earth and heaven (ChU 3.14).",
+  },
+  sanatkumāra: {
+    head: "Sanatkumāra",
+    body: "Perpetually youthful sage (identified with Skanda at the close of ChU 7.26) who guides Nārada beyond textual learning to <i>Bhūman</i>, the Infinite (ChU 7.1–26).",
+  },
+  nārada: {
+    head: "Nārada",
+    body: "Celestial sage and master of all Vedas and arts who confesses to Sanatkumāra that he is merely a knower of texts (<i>mantravid</i>), not yet a knower of the Self (ChU 7.1.1–3).",
+  },
+  virocana: {
+    head: "Virocana",
+    body: "King of the Asuras who studies alongside Indra under Prajāpati for thirty-two years, mistakes the bodily reflection for the Self, and departs satisfied (ChU 8.7–8).",
+  },
+  umā: {
+    head: "Umā Haimavatī",
+    body: "Resplendent daughter of Himavat who appears in the sky to Indra and reveals that the mysterious Yakṣa neither Agni could burn nor Vāyu could blow was Brahman itself (Kena 3.12–4.1).",
   },
 };
 
@@ -312,9 +365,10 @@ const BY_FOLD = new Map<string, NameSpec>();
 for (const [k, v] of Object.entries(ENTRIES)) {
   BY_FOLD.set(fold(k), v);
 }
-// Common alternate spellings in DCS lemmas (e.g. sañjaya / saṃjaya, dyau / div, vāc / vāk, maruta).
+// Common alternate spellings in DCS lemmas (e.g. sañjaya / saṃjaya, dyau / div, naciketa / naciketas).
 BY_FOLD.set(fold("sañjaya"), ENTRIES.saṃjaya!);
 BY_FOLD.set(fold("div"), ENTRIES.dyaus!);
+BY_FOLD.set(fold("naciketa"), ENTRIES.naciketas!);
 
 /** Returns the curated Vedic/Epic name callout article for a folded lemma key, if any. */
 export function sanskritNameArticles(foldedLemma: string): Article[] | undefined {
