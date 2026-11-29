@@ -151,7 +151,8 @@ export const TERMS: readonly Term[] = [
     glossary: { head: "бирегуля́тор", pos: "noun", gloss: "biregulator: a pair of complexes each of which regulates the other (Bogdanov’s anticipation of feedback)" },
   },
   {
-    ru: /(?<!\p{L})закон\p{L}* наименьш/iu, en: /law of the minimum/i, term: "закон наименьших", rendering: "law of the minimum", source: "Gorelik",
+    // Not «закон наименьшего действия», the physicists' law of least action (Tekt. 7).
+    ru: /(?<!\p{L})закон\p{L}* наименьш(?!\p{L}* действ)/iu, en: /law of the minimum/i, term: "закон наименьших", rendering: "law of the minimum", source: "Gorelik",
     note: "Gorelik’s rendering, the name of Liebig’s law it generalizes; Dudley has the literal “law of the leasts”.",
   },
   {
