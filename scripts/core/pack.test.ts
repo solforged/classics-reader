@@ -159,6 +159,18 @@ describe("row source and translation encoding", () => {
     expect(decodeRowSource(enc.text, enc.tokBlob, enc.layoutJson).map((u) => u.lines)).toEqual(units.map((u) => u.lines));
   });
 
+  test("round-trips figure units on source and translation sides, keeping the image out of the row text", () => {
+    const figure = { src: "data:image/png;base64,iVBORw==", alt: "Diagram: two black circles joined by a line." };
+    const enc = encodeRowSource([{ key: "f1", kind: "figure", lines: [], figure: { ...figure, alt: "" } }], (id) => id);
+    expect(enc.text).toBe("");
+    expect(decodeRowSource(enc.text, enc.tokBlob, enc.layoutJson)).toEqual([
+      { kind: "figure", lines: [], figure: { ...figure, alt: "" } },
+    ]);
+    const tr = encodeRowTranslations([[{ key: "f1", kind: "figure", lines: [], figure }]]);
+    expect(tr.trText).toBe("");
+    expect(decodeRowTranslations(tr.trText, tr.trLayoutJson, 1)).toEqual([[{ kind: "figure", lines: [], figure }]]);
+  });
+
   test("losslessly encodes Genesis empty-line heading + stanza, epic firstLine, speaker, hemistichs, and empty sides", () => {
     // Genesis-style row: empty head with label + stanza with label
     const genesisUnits: SourceUnit[] = [

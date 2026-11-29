@@ -76,6 +76,7 @@ function renderSourceUnit(
 
   const pieces = (line: Piece[]) => renderPieces(line, esc);
 
+  if (u.kind === "figure") return figureHtml(u);
   if (u.kind === "head") {
     const label = u.label && listed ? `<span class="chap">${esc(u.label)}</span> ` : "";
     return `<h3 class="rubric">${label}${u.lines.map(pieces).join(" ")}</h3>`;
@@ -101,6 +102,10 @@ function renderSourceUnit(
   return `<div class="stanza">${label}${speaker}${u.lines.map((l) => `<div class="l">${pieces(l)}</div>`).join("")}</div>`;
 }
 
+/** A figure unit's image (Tektology's diagrams). The source side's copy is decorative when it has no alt text. */
+const figureHtml = (u: { figure?: { src: string; alt: string } }): string =>
+  u.figure ? `<figure class="fig"><img src="${esc(u.figure.src)}" alt="${esc(u.figure.alt)}"></figure>` : "";
+
 const plainTrText = (s: string): string =>
   esc(s).replace(/ \| /g, '<span class="cz" aria-hidden="true"></span>');
 
@@ -108,6 +113,7 @@ function renderTextUnit(u: Omit<TextUnit, "key">, rowCite: string, labeledStanza
   const notes = (u.notes ?? [])
     .map((k) => `<button class="note-btn" type="button" data-note="${esc(k)}" title="Translator’s note">n</button>`)
     .join("");
+  if (u.kind === "figure") return figureHtml(u);
   if (u.kind === "head") {
     const label = u.label ? `<span class="chap">${esc(u.label)}</span>` : "";
     const text = u.lines.map(plainTrText).join(" ");
