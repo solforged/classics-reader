@@ -938,3 +938,10 @@ export function nextVocabStatus(current: VocabStatus): VocabStatus {
 export function learningGrammarKeys(statuses: Readonly<Record<string, VocabStatus>>): string[] {
   return Object.keys(statuses).filter((key) => statuses[key] === VOCAB_LEARNING);
 }
+
+/** RFC 4180 CSV: CRLF rows, fields quoted when they hold a comma, quote or line break, as spreadsheets and Anki expect. */
+export function toCsv(rows: readonly (readonly string[])[]): string {
+  return rows
+    .map((row) => row.map((field) => (/[",\r\n]/.test(field) ? `"${field.replace(/"/g, '""')}"` : field)).join(","))
+    .join("\r\n") + "\r\n";
+}
