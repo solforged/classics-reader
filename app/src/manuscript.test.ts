@@ -5,16 +5,18 @@ import type { HistoricalFigureSpec } from "./manuscript/types";
 import { escInlineHtml } from "./render";
 
 describe("manuscript edition registry metadata", () => {
-  test("recognizes all seven styled editions with distinct labels and units", () => {
-    for (const id of ["dante", "machiavelli", "edda", "muqaddimah", "rigveda", "gita", "upanishads"]) {
+  test("recognizes all nine styled editions with distinct labels and units", () => {
+    for (const id of ["dante", "machiavelli", "edda", "muqaddimah", "greek", "latin", "rigveda", "gita", "upanishads"]) {
       expect(hasManuscript(id)).toBe(true);
     }
-    expect(hasManuscript("latin")).toBe(false);
+    expect(hasManuscript("vulgate")).toBe(false);
     expect(hasManuscript(undefined)).toBe(false);
 
     expect(manuscriptModeLabel("dante")).toBe("Manuscript");
     expect(manuscriptModeLabel("edda")).toBe("Manuscript");
     expect(manuscriptModeLabel("muqaddimah")).toBe("Manuscript");
+    expect(manuscriptModeLabel("greek")).toBe("Manuscript");
+    expect(manuscriptModeLabel("latin")).toBe("Manuscript");
     expect(manuscriptModeLabel("machiavelli")).toBe("Period Press");
     expect(manuscriptModeToast("machiavelli")).toBe("Period press edition");
 
@@ -22,7 +24,9 @@ describe("manuscript edition registry metadata", () => {
     expect(manuscriptUnitLabel("machiavelli")).toBe("work");
     expect(manuscriptUnitLabel("edda")).toBe("text");
     expect(manuscriptUnitLabel("muqaddimah")).toBe("section");
+    expect(manuscriptUnitLabel("greek")).toBe("work");
     expect(manuscriptUnitLabel("latin")).toBe("work");
+    expect(manuscriptUnitLabel("vulgate")).toBe("work");
   });
 });
 
@@ -167,6 +171,68 @@ describe("edition section, plate, and historical figure resolvers", () => {
     expect(figs[0]?.cite).toBe("19");
     expect(figs[0]?.kind).toBe("color");
     expect(figs[0]?.rotatable?.initialLabel).toContain("North-Up");
+  });
+
+  test("Ancient Greek resolves 4 historical realms, 11 author/epic plates, and 3 historical figures", async () => {
+    const { greekEdition } = await import("./manuscript/greek");
+    expect(greekEdition.resolveSection("homer", "iliad-1")).toBe("archaic");
+    expect(greekEdition.resolveSection("thucydides", "thucydides-1")).toBe("history");
+    expect(greekEdition.resolveSection("marcus", "meditations-1")).toBe("stoa");
+    expect(greekEdition.resolveSection("anna", "alexiad-prologue")).toBe("byzantine");
+
+    const plates = new Set(
+      [
+        ["homer", "iliad-1"],
+        ["homer", "odyssey-1"],
+        ["hesiod", "theogony"],
+        ["pindar", "olympian-1"],
+        ["herodotus", "herodotus-1"],
+        ["thucydides", "thucydides-1"],
+        ["xenophon", "anabasis-1"],
+        ["plutarch", "plutarch-theseus"],
+        ["epictetus", "enchiridion"],
+        ["marcus", "meditations-1"],
+        ["anna", "alexiad-1"],
+      ].map(([col, slug]) => greekEdition.plateForWork(col, slug)?.rubric),
+    );
+    expect(plates.size).toBe(11);
+
+    const homerGroups = greekEdition.groupsForCollection?.("homer") ?? [];
+    expect(homerGroups.map((g) => g.id)).toEqual(["iliad", "odyssey"]);
+
+    expect(greekEdition.figuresForWork?.("iliad-1")[0]?.id).toBe("grc-townley-iliad");
+    expect(greekEdition.figuresForWork?.("thucydides-1")[0]?.id).toBe("grc-thucydides-mosaic");
+    expect(greekEdition.figuresForWork?.("alexiad-prologue")[0]?.id).toBe("grc-alexios-komnenos");
+  });
+
+  test("Latin resolves 4 historical realms, 8 plates, Vergil/Aquinas groups, and 4 historical figures", async () => {
+    const { latinEdition } = await import("./manuscript/latin");
+    expect(latinEdition.resolveSection("vergil", "aeneid-1")).toBe("augustan");
+    expect(latinEdition.resolveSection("cicero", "in-catilinam-1")).toBe("republic");
+    expect(latinEdition.resolveSection("boethius", "consolation-2")).toBe("ravenna");
+    expect(latinEdition.resolveSection("aquinas", "summa-theologiae-i")).toBe("scholastic");
+
+    const plates = new Set(
+      [
+        ["vergil", "aeneid-1"],
+        ["vergil", "aeneid-7"],
+        ["horace", "odes-1-1"],
+        ["cicero", "in-catilinam-1"],
+        ["seneca", "epistula-1"],
+        ["boethius", "consolation-2"],
+        ["aquinas", "summa-theologiae-i"],
+        ["aquinas", "summa-contra-gentiles-1"],
+      ].map(([col, slug]) => latinEdition.plateForWork(col, slug)?.rubric),
+    );
+    expect(plates.size).toBe(8);
+
+    expect(latinEdition.groupsForCollection?.("vergil")?.map((g) => g.id)).toEqual(["voyage", "latium"]);
+    expect(latinEdition.groupsForCollection?.("aquinas")?.map((g) => g.id)).toEqual(["summa-theologiae", "scg-opuscula"]);
+
+    expect(latinEdition.figuresForWork?.("aeneid-1")[0]?.cite).toBe("1.418");
+    expect(latinEdition.figuresForWork?.("aeneid-4")[0]?.cite).toBe("4.659");
+    expect(latinEdition.figuresForWork?.("consolation-2")[0]?.cite).toBe("2.p2.3");
+    expect(latinEdition.figuresForWork?.("summa-theologiae-i")[0]?.inColophon).toBe(true);
   });
 
   test("escInlineHtml preserves inline italics while escaping unsafe tags", () => {

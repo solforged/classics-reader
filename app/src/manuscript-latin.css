@@ -1,0 +1,262 @@
+/* Latin Manuscript & Classical Edition Mode — Roman travertine, Cinzel lapidary capitals,
+   Pompeian cinnabar (Vergil, Horace), senatorial porphyry (Cicero, Seneca), Ravenna mosaic
+   lapis & gold (Boethius), and Paris Dominican scholastic rubrication (Thomas Aquinas).
+   Structural layout lives in manuscript-base.css. */
+
+/* Lazy Roman epigraphic capitals (already bundled for Machiavelli; 0 extra SW precache bytes) */
+@font-face {
+  font-family: "Cinzel";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("@fontsource/cinzel/files/cinzel-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Cinzel";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("@fontsource/cinzel/files/cinzel-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* ------------------------------------------------------------------ Roman Travertine & Augustan Pigments */
+:root[data-manuscript="latin"] {
+  --ms-display: "Cinzel", var(--serif);
+  --ms-rubric: #8c2820;
+  --ms-illum: #8c2820;
+  --ms-illum-2: #9c7424;
+  --ms-grain-opacity: 0.03;
+  --ms-plate-sepia: 0.22;
+  --ms-plate-contrast: 1.08;
+
+  /* Default / Augustan Poetry (Vergil, Horace): Pompeian cinnabar & laurel gold */
+  --bg: #f6f0e4;
+  --surface: #eee6d6;
+  --surface-2: #e3d8c2;
+  --fg: #1b1916;
+  --muted: #5a5247;
+  --faint: #867b6c;
+  --border: #d7cdba;
+  --rule: #beb095;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(140 40 32 / 0.09);
+  --accent-line: rgb(140 40 32 / 0.44);
+  --mark-learning: #9c7424;
+  --hit: #edd89a;
+  --ok: #2e6243;
+  --err: #8c2820;
+}
+
+/* Republic & Roman Stoa (Cicero, Seneca): Senatorial crimson-bronze & Forum slate */
+:root[data-manuscript="latin"][data-realm="republic"],
+:root[data-manuscript="latin"] [data-realm="republic"] {
+  --ms-rubric: #7d2c28;
+  --ms-illum: #6e2d2c;
+  --ms-illum-2: #445a68;
+  --bg: #f4f1ea;
+  --surface: #eae6dc;
+  --surface-2: #dfdacc;
+  --border: #d2cdbf;
+  --rule: #b5ae9c;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(110 45 44 / 0.09);
+  --accent-line: rgb(110 45 44 / 0.42);
+}
+
+/* Late Antiquity (Boethius, Consolation of Philosophy): Ravenna mosaic lapis & gold */
+:root[data-manuscript="latin"][data-realm="ravenna"],
+:root[data-manuscript="latin"] [data-realm="ravenna"] {
+  --ms-rubric: #23496e;
+  --ms-illum: #23496e;
+  --ms-illum-2: #a87c22;
+  --bg: #f3f1eb;
+  --surface: #e9e6dc;
+  --surface-2: #ded9cb;
+  --border: #d0ccbc;
+  --rule: #b2ad99;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(35 73 110 / 0.095);
+  --accent-line: rgb(35 73 110 / 0.44);
+}
+
+/* Paris Scholastic Codex (Thomas Aquinas): Dominican rubric vermilion & cobalt blue */
+:root[data-manuscript="latin"][data-realm="scholastic"],
+:root[data-manuscript="latin"] [data-realm="scholastic"] {
+  --ms-display: var(--serif);
+  --ms-rubric: #83251f;
+  --ms-illum: #7b2620;
+  --ms-illum-2: #24486b;
+  --bg: #f5efe2;
+  --surface: #ece4d2;
+  --surface-2: #e1d6be;
+  --border: #d5c9b0;
+  --rule: #b9aa8b;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(123 38 32 / 0.09);
+  --accent-line: rgb(123 38 32 / 0.42);
+}
+
+/* ------------------------------------------------------------------ Dark Modes */
+:root[data-theme="dark"][data-manuscript="latin"] {
+  --ms-rubric: #de7464;
+  --ms-illum: #de7464;
+  --ms-illum-2: #d9b35d;
+  --ms-plate-dark-sepia: 0.3;
+
+  --bg: #171312;
+  --surface: #201b19;
+  --surface-2: #2a2320;
+  --fg: #ede6da;
+  --muted: #a99f91;
+  --faint: #776f63;
+  --border: #362e2a;
+  --rule: #4e423c;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(222 116 100 / 0.14);
+  --accent-line: rgb(222 116 100 / 0.48);
+  --mark-learning: #d9b35d;
+  --hit: #564620;
+  --ok: #6db086;
+  --err: #de7464;
+}
+
+:root[data-theme="dark"][data-manuscript="latin"][data-realm="republic"],
+:root[data-theme="dark"][data-manuscript="latin"] [data-realm="republic"] {
+  --ms-rubric: #d67a6f;
+  --ms-illum: #d67a6f;
+  --ms-illum-2: #8aa8be;
+  --bg: #151517;
+  --surface: #1d1e21;
+  --surface-2: #26282c;
+  --border: #32353b;
+  --rule: #494e57;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(214 122 111 / 0.14);
+  --accent-line: rgb(214 122 111 / 0.46);
+}
+
+:root[data-theme="dark"][data-manuscript="latin"][data-realm="ravenna"],
+:root[data-theme="dark"][data-manuscript="latin"] [data-realm="ravenna"] {
+  --ms-rubric: #e0bc63;
+  --ms-illum: #7faee0;
+  --ms-illum-2: #e0bc63;
+  --bg: #11151d;
+  --surface: #171d28;
+  --surface-2: #202836;
+  --border: #2a3548;
+  --rule: #3f4f6b;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(127 174 224 / 0.14);
+  --accent-line: rgb(127 174 224 / 0.48);
+}
+
+:root[data-theme="dark"][data-manuscript="latin"][data-realm="scholastic"],
+:root[data-theme="dark"][data-manuscript="latin"] [data-realm="scholastic"] {
+  --ms-rubric: #d97364;
+  --ms-illum: #d97364;
+  --ms-illum-2: #80abd8;
+  --bg: #161411;
+  --surface: #1e1b17;
+  --surface-2: #28231d;
+  --border: #362f26;
+  --rule: #4f4437;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(217 115 100 / 0.14);
+  --accent-line: rgb(217 115 100 / 0.46);
+}
+
+/* ------------------------------------------------------------------ Roman Lapidary & Scholastic Craft */
+:root[data-manuscript="latin"] .work-colophon h1 {
+  letter-spacing: 0.03em;
+}
+:root[data-manuscript="latin"][data-realm="scholastic"] .work-colophon h1 {
+  letter-spacing: 0.005em;
+}
+:root[data-manuscript="latin"] .ms-cantica-rubric::before,
+:root[data-manuscript="latin"] .dict h4::before,
+:root[data-manuscript="latin"] .dict h2::before {
+  content: "❦ ";
+  color: var(--ms-illum-2);
+  font-size: 0.86em;
+}
+:root[data-manuscript="latin"][data-realm="scholastic"] .ms-cantica-rubric::before,
+:root[data-manuscript="latin"] [data-realm="scholastic"] .ms-cantica-rubric::before {
+  content: "¶ ";
+  color: var(--ms-illum-2);
+  font-size: 0.92em;
+}
+:root[data-manuscript="latin"] .outline-works a[aria-current="page"]::before {
+  content: "❦ ";
+  font-size: 0.74em;
+  color: var(--ms-illum-2);
+}
+
+/* Scholastic alternating red & blue paragraph pilcrows (mirroring Basel A I 14 Summa folio) */
+:root[data-manuscript="latin"][data-realm="scholastic"] .row.para:nth-child(odd) .col.source > .prose:first-child::before {
+  color: var(--ms-rubric);
+}
+:root[data-manuscript="latin"][data-realm="scholastic"] .row.para:nth-child(even) .col.source > .prose:first-child::before {
+  color: var(--ms-illum-2);
+}
+
+/* Roman Lapidary & Scholastic Opening Initial (row ord=0) */
+:root[data-manuscript="latin"] .row[data-ord="0"] .col.source::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+:root[data-manuscript="latin"] .ms-init-punct {
+  float: left;
+  font-family: var(--ms-display);
+  font-size: 1.05rem;
+  color: var(--ms-rubric);
+  margin: 0.16rem 0.16rem 0 -0.45rem;
+}
+:root[data-manuscript="latin"] .ms-init {
+  float: left;
+  position: relative;
+  margin: 0.14rem 0.54rem 0.1rem 0;
+  line-height: 1;
+}
+:root[data-manuscript="latin"] .ms-init-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.85rem;
+  height: 2.85rem;
+  border-radius: 1px;
+  background: color-mix(in srgb, var(--ms-illum) 8%, var(--bg));
+  border: 1.5px solid var(--ms-illum);
+  box-shadow:
+    inset 0 0 0 2.5px var(--bg),
+    inset 0 0 0 3.5px color-mix(in srgb, var(--ms-illum-2) 60%, var(--rule));
+}
+:root[data-manuscript="latin"][data-realm="ravenna"] .ms-init-box {
+  background: color-mix(in srgb, var(--ms-illum) 13%, var(--bg));
+  border-color: var(--ms-illum-2);
+  box-shadow:
+    inset 0 0 0 2px var(--bg),
+    inset 0 0 0 3.5px var(--ms-illum);
+}
+:root[data-manuscript="latin"][data-realm="scholastic"] .ms-init-box {
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ms-illum) 10%, var(--bg));
+  border-color: var(--ms-illum-2);
+  box-shadow:
+    inset 0 0 0 2px var(--bg),
+    inset 0 0 0 3.5px var(--ms-rubric);
+}
+:root[data-manuscript="latin"] .ms-init-letter {
+  font-family: var(--ms-display);
+  font-weight: 600;
+  font-size: 1.82rem;
+  line-height: 1;
+  color: var(--ms-rubric);
+}
+
+@media (max-width: 600px) {
+  :root[data-manuscript="latin"] .ms-init-box { width: 2.45rem; height: 2.45rem; }
+  :root[data-manuscript="latin"] .ms-init-letter { font-size: 1.58rem; }
+}
