@@ -24,6 +24,7 @@ export const TEKTOLOGY_WORKS: readonly TektologyWork[] = [
   // The FB2 titles this chapter "Глава 2" only; its name, Основные понятия и методы, is in site.ts.
   { slug: "tektology-2", chapter: 2, file: "tektologiya-1.fb2.zip", prefix: "Глава 2" },
   { slug: "tektology-3", chapter: 3, file: "tektologiya-1.fb2.zip", prefix: "Глава 3." },
+  { slug: "tektology-4", chapter: 4, file: "tektologiya-1.fb2.zip", prefix: "Глава IV." },
 ];
 
 /** A tagging unit: one part (FB2 innermost section) of a chapter, "t1-3" = Chapter 1, part 3. */
@@ -186,6 +187,65 @@ const FIXES: Readonly<Record<string, readonly (readonly [number, string, string]
     [242, "оторваны, для", "оторваны для"],
     [242, "тек-тологических", "тектологических"],
   ],
+  // Collated with the traumlibrary text, which has every reading below except the formula in 177, where both garble
+  // the subscripts: the letters are the chapter's Cyrillic А and В. Its «характеристик у нашей общей формулы» (128)
+  // stays out: the FB2 and gtmarket.ru's text agree on «и».
+  "tektology-4": [
+    [8, "некоторых эманации", "некоторых эманаций"],
+    [15, "упрощение принимают; неизменно", "упрощение принимают неизменно"],
+    [23, "обществавозрастает", "общества возрастает"],
+    [24, "юслабление", "ослабление"],
+    [24, "|более", "более"],
+    [32, "устой-чивостей", "устойчивостей"],
+    [33, "всяким:,", "всяким:"],
+    // The block's ropes: 1500/1000 and 600/500 of what each must bear.
+    [34, "будет 500, т. е. 1 /2;", "будет 1500/1000, т. е. 1½;"],
+    [34, "сопротивление 1 /5;", "сопротивление 1⅕;"],
+    [40, "внешним образом, в", "внешним образом в"],
+    // The FB2 runs the end of note n_120 (on 44), from «не могут поэтому» to «зрительному представлению.», into the
+    // middle of this sentence; data/tektology/notes.tsv translates the note whole, as traumlibrary prints it.
+    [
+      47,
+      "иногда не могут поэтому существовать в представлении, потому что оно есть след восприятий; не могут тем самым " +
+      "существовать и в понятии, т. е. «мыслиться», потому что материалом понятий служат представления. На деле, " +
+      "конечно, математики «мыслят» не то, что говорят в своих словесно-противоречивых определениях, а совсем иное — " +
+      "площади и линии, доступные зрению и зрительному представлению. Требуется особое",
+      "иногда требуется особое",
+    ],
+    [53, "несвязности, того» что", "несвязности, того, что"],
+    [57, "Если это» положим", "Если это, положим"],
+    [57, "ооречено", "обречено"],
+    [57, "материта,", "материала,"],
+    [62, "для целого побуждения", "для целого побуждениям"],
+    [72, "активностей-сопротив-лений", "активностей-сопротивлений"],
+    [74, "стихийно природой", "стихийно — природой"],
+    [75, "определенными воздействиями попадает", "определенными воздействиями, попадает"],
+    [80, "тек-тологически", "тектологически"],
+    [87, "Это выбор", "Этот выбор"],
+    [91, "между семейной", "междусемейной"],
+    [93, "тектологи-ческих", "тектологических"],
+    [113, "дикарь их глухих", "дикарь из глухих"],
+    [117, "текто-логии", "тектологии"],
+    [119, "чет-ковидного", "четковидного"],
+    [120, "актив-ностей-сопротивлений", "активностей-сопротивлений"],
+    [121, "четоч-ных", "четочных"],
+    [125, "четковид-ный", "четковидный"],
+    [126, "«неточная»", "«четочная»"],
+    [127, "холода'.", "холода."],
+    [128, "слит-на", "слитна"],
+    [131, "«неточность»", "«четочность»"],
+    [134, "все — волны", "все волны"],
+    [142, "(1013)", "(10¹³)"],
+    [150, "актив-ностей", "активностей"],
+    [151, "конъюга-циях", "конъюгациях"],
+    [164, "Ле-Ша-телье", "Ле-Шателье"],
+    [165, "'возможна", "возможна"],
+    [166, "«обыватель»-во", "«обыватель» во"],
+    [177, "воздействие Bi,", "воздействие В₁,"],
+    [177, "не B+Bi, а", "не В + В₁, а"],
+    [177, "величину Вч, т. е. B+Bi—Bs.", "величину В₂, т. е. В + В₁ — В₂."],
+    [177, "прибавилось Bi—Bi,", "прибавилось В₁ — В₂,"],
+  ],
 };
 
 /**
@@ -200,10 +260,21 @@ const MOVED_NOTES: Readonly<Record<string, readonly (readonly [number, number])[
   "tektology-3": [[239, 238]],
 };
 
+/**
+ * Bogdanov's footnotes that the FB2 lacks altogether, from traumlibrary: [paragraph, Russian text]. Each becomes note
+ * `<slug>-note<n>`, linked at the end of its paragraph.
+ */
+const ADDED_NOTES: Readonly<Record<string, readonly (readonly [number, string])[]>> = {
+  // On «испытывают вновь выстроенный мост … заставляют сделать одно из самых трудных вычислений».
+  "tektology-4": [[60, "Несовершенство языка: никто не скажет, что мост подвергается экзамену."]],
+};
+
 /** Footnotes of the 1989 editors among Bogdanov's in the `n_` series; `c_` notes are all editorial commentary. */
 export const EDITORIAL_NOTES: ReadonlySet<string> = new Set([
   // On «эманации» in Tekt. 3, signed «— Ред.».
   "n_114",
+  // The reference for «описание прибора взято у К. А. Тимирязева» in Tekt. 4.51, to an edition of 1937.
+  "n_122",
 ]);
 
 export const isEditorialNote = (id: string): boolean => id.startsWith("c_") || EDITORIAL_NOTES.has(id);
@@ -222,7 +293,7 @@ async function bookXml(file: TektologyWork["file"]): Promise<string> {
   return xml;
 }
 
-/** The work's chapter from its pinned FB2, with FIXES applied. */
+/** The work's chapter from its pinned FB2, with MOVED_NOTES, FIXES and ADDED_NOTES applied. */
 export async function loadChapter(work: TektologyWork): Promise<Fb2Chapter> {
   const chapter = parseFb2Chapter(await bookXml(work.file), work.prefix);
   const notes = new Map(chapter.notes);
@@ -245,6 +316,12 @@ export async function loadChapter(work: TektologyWork): Promise<Fb2Chapter> {
     if (!par) throw new Error(`${work.slug}: no paragraph ${n} to correct`);
     if (par.text.split(wrong).length !== 2) throw new Error(`${work.slug} ${n}: "${wrong}" does not occur exactly once`);
     par.text = par.text.replace(wrong, right);
+  }
+  for (const [n, text] of ADDED_NOTES[work.slug] ?? []) {
+    const par = pars.get(n);
+    if (!par) throw new Error(`${work.slug}: no paragraph ${n} for an added note`);
+    notes.set(`${work.slug}-note${n}`, text);
+    par.noteIds.push(`${work.slug}-note${n}`);
   }
   return { ...chapter, notes };
 }

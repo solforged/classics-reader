@@ -1,6 +1,6 @@
 // Bogdanov: Alexander Bogdanov's philosophical and organizational works in Russian beside new parallel
 // English translations: Empiriomonism (Books I–III, 1904–1906), beginning with Book I, Essay 1, and Tektology (the
-// third edition, 1925–1929), beginning with Chapters I–III.
+// third edition, 1925–1929), beginning with Chapters I–IV.
 //
 // Structure. One collection per major work. Each Empiriomonism essay is one work, cited Book.Essay.Paragraph
 // ("Emp. 1.1.12" = Book I, Essay 1, Paragraph 12), with sections headed by their Roman numerals. Each Tektology chapter
@@ -31,7 +31,7 @@ export const site: ReaderSite = {
   eyebrow: "А. А. Богданов · Эмпириомонизм · Тектология",
   lede: "Alexander Bogdanov’s <i>Empiriomonism: Essays in Philosophy</i> (1904–1906), starting with the opening " +
     "sections of Book I, Essay 1 (<i>The Ideal of Cognition</i>), and his <i>Tektology: Universal Organizational " +
-    "Science</i>, starting with Chapters I–III, paragraph by paragraph beside new English translations. Click any Russian " +
+    "Science</i>, starting with Chapters I–IV, paragraph by paragraph beside new English translations. Click any Russian " +
     "word for its stressed headword, lemma, grammar, Wiktionary entry, and Bogdanov’s terms.",
   credits: "Russian texts: A. A. Bogdanov, <i>Эмпириомонизм. Статьи по философии</i> (Books I–III, 1904–1906), " +
     "V. N. Sadovsky’s Respublika edition (Moscow, 2003), and <i>Тектология. Всеобщая организационная наука</i>, the " +
@@ -132,6 +132,22 @@ export const site: ReaderSite = {
         "every difference felt in experience is an incomplete one. The regulative mechanism is selection: conservative, " +
         "which preserves or destroys forms as dynamic equilibria, and progressive, which increases or reduces a " +
         "complex’s sum of activities.",
+      collection: "tektology",
+      group: TEKT_BOOK_ONE,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: { ru: TEKT_RUSSIAN, en: TEKT_ENGLISH },
+    },
+    {
+      slug: "tektology-4",
+      abbr: "Tekt. 4",
+      title: "Глава IV. Устойчивость и организованность форм",
+      english: "Chapter IV. The Stability and Organizedness of Forms",
+      summary: "A complex is stable quantitatively, by the sum of activities it opposes to its environment, or " +
+        "structurally, by how its parts are combined. The whole holds only as well as its relatively weakest part: the " +
+        "law of relative resistances, or law of the minimum, which Bogdanov follows through building, warfare, " +
+        "upbringing and politics. A compact structure has few points of contact with its environment and a rosary " +
+        "structure many, to its advantage under positive selection and its harm under negative. Systems of equilibrium " +
+        "answer every disturbance with a counteraction, as Le Chatelier’s principle states.",
       collection: "tektology",
       group: TEKT_BOOK_ONE,
       levels: [{ name: "Paragraph", list: true, opening: true }],
