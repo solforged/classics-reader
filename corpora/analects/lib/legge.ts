@@ -16,8 +16,8 @@ export interface LeggeBook {
   /** Legge's English heading, e.g. "HSIO R.". */
   heading: string;
   units: LeggeUnit[];
-  /** The English of each chapter, in order, as printed (verse numbers included). */
-  english: string[];
+  /** The English of each chapter, in order, as printed: its paragraphs, numbered as Legge numbers them ("2. …"). */
+  english: string[][];
 }
 
 const CJK = /[\u3400-\u9fff]/u;
@@ -70,16 +70,22 @@ function typeset(text: string): string {
     .replace(/"/gu, "”");
 }
 
-/** Legge's English chapters of one book: the text after each "CHAPTER n." heading, unwrapped. */
-function englishChapters(lines: readonly string[], book: number): string[] {
+/**
+ * Legge's English chapters of one book: the text after each "CHAPTER n." heading, unwrapped, in paragraphs. Legge
+ * numbers the paragraphs of a long chapter, each on an indented line ("        2. 'Is it not delightful …").
+ */
+function englishChapters(lines: readonly string[], book: number): string[][] {
   const text = lines.join("\n");
   const headings = [...text.matchAll(new RegExp(ROMAN, "gu"))];
   // Numerals are misprinted in places, so chapters are told apart by position, never by their numeral.
   return headings.map((match, i) => {
     const end = headings[i + 1]?.index ?? text.length;
-    const body = text.slice(match.index + match[0].length, end).replace(/\s+/gu, " ").trim();
-    if (!body) throw new Error(`Book ${book}: an empty English chapter`);
-    return typeset(body);
+    const paragraphs = text.slice(match.index + match[0].length, end)
+      .split(/\n[ \t]+(?=\d+\.\s)/u)
+      .map((paragraph) => typeset(paragraph.replace(/\s+/gu, " ").trim()))
+      .filter(Boolean);
+    if (!paragraphs.length) throw new Error(`Book ${book}: an empty English chapter`);
+    return paragraphs;
   });
 }
 
