@@ -2,11 +2,21 @@
 
 [Back to the candidate map](../reader-candidates.md)
 
-## *Beowulf* · Old English
+## *Beowulf* · Old English · completed
 
-**First read:** Scyld’s funeral, lines 26–52. Keep the boat burial together as a scene but let readers cite a single alliterative line.
+**First read:** [Scyld’s funeral, lines 26–52](https://reader.solforged.io/#/oldenglish/read/beowulf?cite=26). The ship burial is one scene, but each verse line has its own citation.
 
-**Build:** [Slade’s facing text](https://heorot.dk/beowulf-rede-text.html) supplies numbered lines under CC BY 4.0, excluding manuscript images. Keep the half-lines; reuse Bosworth–Toller and Old English search. The prose reader’s ISWOC tags do not cover this poem. Check [York’s parsed poetry](https://www-users.york.ac.uk/~lang18/pcorpus.html) for reuse and edition overlap; otherwise review the pilot’s names, compounds and inflections by hand.
+**Edition:** The Old English reader contains the complete poem in [Benjamin Slade’s diacritically marked edition and facing translation](https://heorot.dk/beowulf-rede-text.html) (2002–2022; CC BY 4.0 applies to those texts, not the annotation sources). Citations follow Slade’s lineation (1–3182), correcting one label from 1593 to 1594. The gap at 2228b–2230a is marked `[…]` without reconstruction.
+
+The reader keeps Slade’s diacritics, half-lines and fitt headings. It omits his notes, manuscript images and audio.
+
+**Word help:** Each of the 17,316 word occurrences has a contextual lemma and grammatical analysis. The reader uses line-specific grammatical facts, not glossary prose, from [*Electronic Beowulf*](https://ebeowulf.uky.edu/eBeowulf/) (5th ed., 2026, edited by Kevin Kiernan, software by Ionut Emil Iacob). It supplies readings for Scyld’s funeral and where the editions differ.
+
+For those edition differences, secondary references include [Slade’s glossary](https://heorot.dk/glossary.html) and the glossary in [James A. Harrison and Robert Sharp’s *Bēowulf*](https://www.gutenberg.org/ebooks/9701) (4th ed., Project Gutenberg no. 9701).
+
+ISWOC annotates the prose texts, not the poem.
+
+**Dictionary help:** Every reading has a definition. Bosworth–Toller (CC BY 4.0) and Wiktionary (CC BY-SA 4.0) supply dictionary extracts. The reader’s own glossary explains poetic compounds, names and senses those works lack. Disputed readings are marked.
 
 ## *Hrafnkels saga* · Old Norse
 

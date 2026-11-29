@@ -2,7 +2,7 @@
 
 **Start with Sophocles’ *Antigone*.** Two sisters arguing about their brother’s burial make a good first page even if you never read another. The Greek dictionaries, numbered lines and speaker cues exist, and the treebank names the edition it annotates. Build the opening exchange and the chorus entrance first. If both read well, finish the play.
 
-**For a new medieval language, pick the *Chanson de Roland*.** The Oxford text already has verified lemmas and grammatical tags. The investment is an Old French glossary and a reliable match to the English laisses, not a tokenizer. **For medieval poetry without a new pack, pick *Beowulf*.** Slade supplies a licensed facing text; the cost is checking the words, not aligning two editions.
+**For a new medieval language, pick the *Chanson de Roland*.** The Oxford text already has verified lemmas and grammatical tags. The investment is an Old French glossary and a reliable match to the English laisses, not a tokenizer.
 
 ## Candidate map
 
@@ -11,12 +11,14 @@ Each linked plan names a first passage, source and translation leads, what the c
 | Where to invest | Candidates | First decision |
 |---|---|---|
 | [Import a passage that already has word-level annotation](candidates/annotated-passages.md) | *Antigone*, *Metamorphoses*, *Zhuangzi*, *Rāmāyaṇa* | For the smallest Latin change, choose Ovid’s Arachne in Book VI: it’s in the LASLA release we already use. For a different voice on the Chinese shelf, try the giant fish becoming a bird in *Zhuangzi*. |
-| [Reuse a language, invest in editing](candidates/editorial-pilots.md) | *Beowulf*, *Hrafnkels saga*, *Apology*, *Decameron*, *Thousand and One Nights* | A short saga or a Boccaccio tale can stand alone. For the *Nights*, settle which Arabic text the English translates before tagging anything. |
+| [Reuse a language, invest in editing](candidates/editorial-pilots.md) | *Hrafnkels saga*, *Apology*, *Decameron*, *Thousand and One Nights* | A short saga or a Boccaccio tale can stand alone. For the *Nights*, settle which Arabic text the English translates before tagging anything. |
 | [Open a new language shelf](candidates/new-language-packs.md) | *Chanson de Roland*, *Canterbury Tales*, *Tale of Genji*, *Táin Bó Cúailnge*, *Epic of Gilgamesh* | Try *Roland* first. For *Genji*, the *Táin* and *Gilgamesh*, establish a redistributable source **and** translation before writing a pack. |
 
 The baseline is the [reader list](../README.md) and [registry](../src/sites/registry.ts) at `71a9501` (13 readers, nine packs). Completing Homer or Vergil is a separate choice. Herodotus and Thucydides have work underway separately; Gothic and Old Church Slavonic readers also exist on a topic branch. None is counted as a new start here. Boethius's *Consolation of Philosophy*, once a candidate here, is now a collection of the Latin reader.
 
 The *Shahnameh*, also once a candidate, now has an edition with Rostam and Sohrab, on a Persian pack.
+
+[*Beowulf*](candidates/editorial-pilots.md#beowulf--old-english--completed) is complete. Every word in Slade’s edition has a contextual lemma, grammatical analysis and dictionary entry. The Old English reader includes its own glossary for poetic compounds, names and senses not covered by Bosworth–Toller or Wiktionary.
 
 ## What counts as a working backbone?
 
