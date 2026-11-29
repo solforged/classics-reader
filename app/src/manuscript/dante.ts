@@ -22,16 +22,19 @@ const COLLECTION_PLATES: Readonly<Record<"inferno" | "purgatorio" | "paradiso", 
     src: infernoWoodcut,
     alt: "Venetian-style woodcut of Dante at the edge of the dark forest facing the leopard, lion, and she-wolf before the flaming gate",
     rubric: "Cantica Prima · Inferno",
+    blurb: "Dante, lost in a dark wood in the spring of 1300, is led by Virgil down through the nine circles of Hell to frozen Cocytus at the earth’s center.",
   },
   purgatorio: {
     src: purgatorioWoodcut,
     alt: "Venetian-style woodcut of the seven-terraced mountain of Purgatory rising from the sea beneath four bright stars",
     rubric: "Cantica Seconda · Purgatorio",
+    blurb: "Virgil and Dante ascend the seven-terraced mountain of Purgatory from the shore of reeds to the Earthly Paradise, where Beatrice awaits.",
   },
   paradiso: {
     src: paradisoWoodcut,
     alt: "Venetian-style woodcut of the concentric celestial spheres encircling the radiant mystic white rose",
     rubric: "Cantica Terza · Paradiso",
+    blurb: "Beatrice guides Dante through the nine concentric heavens of the planets and fixed stars to the Empyrean and the Mystic White Rose.",
   },
 };
 

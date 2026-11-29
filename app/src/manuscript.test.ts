@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { hasManuscript, manuscriptModeLabel, manuscriptModeToast, manuscriptUnitLabel } from "./manuscript";
 import { renderHistoricalFigureHtml } from "./manuscript/helpers";
 import type { HistoricalFigureSpec } from "./manuscript/types";
+import { escInlineHtml } from "./render";
 
 describe("manuscript edition registry metadata", () => {
   test("recognizes all seven styled editions with distinct labels and units", () => {
@@ -115,6 +116,10 @@ describe("edition section, plate, and historical figure resolvers", () => {
     const figs = machiavelliEdition.figuresForWork?.("arte-della-guerra") ?? [];
     expect(figs.map((f) => f.cite)).toEqual(["2.19", "2.21", "3.8", "5.1", "6.3"]);
     expect(figs.every((f) => f.inColophon && f.kind === "monochrome")).toBe(true);
+
+    const groups = machiavelliEdition.groupsForCollection?.("machiavelli") ?? [];
+    expect(groups.map((g) => g.id)).toEqual(["principe", "arte"]);
+    expect(groups[1]?.plate?.rubric).toContain("Orti Oricellari");
   });
 
   test("Eddas resolve Nordic realms, seven woodcut clusters, and Ramsund + SÁM 66 figures", async () => {
@@ -129,7 +134,14 @@ describe("edition section, plate, and historical figure resolvers", () => {
     );
     expect(plates.size).toBe(7);
 
+    const eddaGroups = eddaEdition.groupsForCollection?.("poetic-edda") ?? [];
+    expect(eddaGroups.map((g) => g.section)).toEqual(["myth", "hero"]);
+    expect(eddaGroups[0]?.match("voluspa")).toBe(true);
+    expect(eddaGroups[1]?.match("fafnismal")).toBe(true);
+
     expect(eddaEdition.figuresForWork?.("fafnismal")[0]?.cite).toBe("intro");
+    expect(eddaEdition.figuresForWork?.("fafnismal")[0]?.inColophon).toBe(false);
+    expect(eddaEdition.figuresForWork?.("reginsmal")[0]?.inColophon).toBe(true);
     expect(eddaEdition.figuresForWork?.("gylfaginning")[0]?.cite).toBe("2");
     expect(eddaEdition.figuresForWork?.("gylfaginning")[0]?.kind).toBe("color");
   });
@@ -147,10 +159,19 @@ describe("edition section, plate, and historical figure resolvers", () => {
     expect(plates.size).toBe(5);
     expect(muqaddimahEdition.plateForCollection("muqaddimah")?.frame).toBe("medallion");
 
+    const muqGroups = muqaddimahEdition.groupsForCollection?.("muqaddimah") ?? [];
+    expect(muqGroups.map((g) => g.id)).toEqual(["preface-intro", "book-one"]);
+
     const figs = muqaddimahEdition.figuresForWork?.("discussion-2") ?? [];
     expect(figs).toHaveLength(1);
     expect(figs[0]?.cite).toBe("19");
     expect(figs[0]?.kind).toBe("color");
     expect(figs[0]?.rotatable?.initialLabel).toContain("North-Up");
+  });
+
+  test("escInlineHtml preserves inline italics while escaping unsafe tags", () => {
+    expect(escInlineHtml('Ibn Khaldūn’s <i>Muqaddima</i> & <script>x</script>')).toBe(
+      "Ibn Khaldūn’s <i>Muqaddima</i> &amp; &lt;script&gt;x&lt;/script&gt;",
+    );
   });
 });

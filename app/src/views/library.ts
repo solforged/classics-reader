@@ -3,10 +3,18 @@ import { formatCite, resolveCite } from "../../../src/lib/cite";
 import type { CatalogCollection, CatalogReader } from "../../../src/lib/pack-codec";
 import { openStorageModal, renderTopbar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
-import { hasManuscript, manuscriptSectionAttr, manuscriptUnitLabel, renderCollectionPlate, wireManuscriptInteractions } from "../manuscript";
+import {
+  hasManuscript,
+  manuscriptGroupsForCollection,
+  manuscriptSectionAttr,
+  manuscriptUnitLabel,
+  renderCollectionPlate,
+  renderPlateBanner,
+  wireManuscriptInteractions,
+} from "../manuscript";
 import { applyDisplayScript, loadLanguagePack } from "../packs";
 import type { InstallProgress, ProgressRecord, ReaderHomeData, WorkCoverageStats } from "../protocol";
-import { esc, formatBytes } from "../render";
+import { esc, escInlineHtml, formatBytes } from "../render";
 import {
   appState,
   collectionUpdateBytes,
@@ -617,7 +625,7 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
       </section>`
     : "";
 
-  const renderWorkItems = (sec: DisplayCollection) => sec.works.map((w) => {
+  const renderWorkItems = (sec: DisplayCollection, works: readonly DisplayWork[] = sec.works) => works.map((w) => {
     const cov = covBySlug.get(w.slug);
     const metaBits: string[] = [];
     if (w.progress && w.progress.furthestOrd > 0) metaBits.push(`at ${w.progress.lastCite}`);
@@ -629,9 +637,10 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
     const subtitle = w.english && w.english !== w.title ? w.english : "";
     const rowCls = sec.installed ? "toc-row" : "toc-row is-uninstalled";
     const colAttr = !sec.installed && sec.catalogCol ? ` data-col-open="${esc(sec.id)}"` : "";
+    const titleLangAttr = isRtlTitle(w.title) ? ` lang="${esc(pack.code)}" dir="auto"` : "";
     return `<li><a class="${rowCls}" href="${href}"${colAttr}>
       <span class="toc-row-top">
-        <span class="toc-title" title="${esc(w.title)}"><bdi>${esc(w.title)}</bdi></span>
+        <span class="toc-title"${titleLangAttr} title="${esc(w.title)}"><bdi>${esc(w.title)}</bdi></span>
         ${metaBits.length ? `<span class="toc-meta">${esc(metaBits.join(" · "))}</span>` : ""}
       </span>
       ${subtitle ? `<span class="toc-en" title="${esc(subtitle)}">${esc(subtitle)}</span>` : ""}
@@ -661,16 +670,40 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
       }
       colControlsHtml = `<span class="toc-col-actions">${parts.join(" · ")}</span>`;
     }
+    const groupSpecs = isManuscriptReader ? manuscriptGroupsForCollection(readerId, sec.id) : undefined;
+    const populatedGroups = groupSpecs
+      ?.map((g) => ({ spec: g, works: sec.works.filter((w) => g.match(w.slug)) }))
+      .filter((g) => g.works.length > 0);
+    const useGroups = Boolean(populatedGroups && populatedGroups.length > 1);
+    const bodyHtml = useGroups
+      ? populatedGroups!.map(({ spec, works }) => {
+        const gAttr = spec.section ? manuscriptSectionAttr(readerId, sec.id, spec.section) : "";
+        const gCount = `${works.length} ${unitLabel}${works.length === 1 ? "" : "s"}`;
+        const gPlate = spec.plate
+          ? renderPlateBanner(readerId, spec.plate, spec.section ?? sec.id, undefined, true)
+          : "";
+        return `<div class="toc-group" id="toc-grp-${esc(sec.id)}-${esc(spec.id)}"${gAttr}>
+          <header class="toc-group-head">
+            <h3>${esc(spec.title)}</h3>
+            <span class="ui-sans muted">${gCount}</span>
+          </header>
+          ${gPlate}
+          <ul class="toc-list${works.length > 4 ? " toc-grid" : ""}">
+            ${renderWorkItems(sec, works)}
+          </ul>
+        </div>`;
+      }).join("")
+      : `${isManuscriptReader ? renderCollectionPlate(readerId, sec.id, sec.intro) : ""}
+      <ul class="toc-list${sec.works.length > 4 ? " toc-grid" : ""}">
+        ${renderWorkItems(sec)}
+      </ul>`;
     return `<section class="toc-section" id="toc-col-${esc(sec.id)}"${sectionAttr}>
       <header class="lib-main-head${multiCol ? " toc-col-head" : ""}">
         <h2>${esc(multiCol ? sec.title : "Contents")}</h2>
         ${colControlsHtml}
       </header>
       ${isSplit ? dlSlot(sec.id) : ""}
-      ${isManuscriptReader ? renderCollectionPlate(readerId, sec.id, sec.intro) : ""}
-      <ul class="toc-list${sec.works.length > 4 ? " toc-grid" : ""}">
-        ${renderWorkItems(sec)}
-      </ul>
+      ${bodyHtml}
     </section>`;
   }).join("");
 
@@ -679,7 +712,8 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
 
   root.innerHTML = `${renderTopbar({
     crumbs: [...libraryCrumbs(readerId), { label: readerShortName }],
-    readerId: home ? readerId : undefined,
+    readerId,
+    hideReaderNav: !home,
     pack,
   })}
   <div class="lib-shell is-reader">
@@ -688,7 +722,7 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
         ${readerLangName !== readerName ? `<p class="lib-kicker">${esc(readerLangName)}</p>` : ""}
         <h1 class="reader-aside-title">${esc(readerName)}</h1>
         ${readerEyebrow ? `<p class="reader-aside-eyebrow">${esc(readerEyebrow)}</p>` : ""}
-        ${readerLede ? `<p class="reader-aside-lede">${esc(readerLede)}</p>` : ""}
+        ${readerLede ? `<p class="reader-aside-lede">${escInlineHtml(readerLede)}</p>` : ""}
       </header>
 
       ${readingBlockHtml}
@@ -854,7 +888,7 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
   applyDisplayScript(root, readerId, pack);
   const unwireManuscript = isManuscriptReader ? wireManuscriptInteractions(root) : null;
   const unwireTopbar = wireTopbar({
-    readerId: home ? readerId : undefined,
+    readerId,
     pack,
     onScriptChange: () => applyDisplayScript(root, readerId, pack),
   });

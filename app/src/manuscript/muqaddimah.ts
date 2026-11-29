@@ -14,13 +14,14 @@ const PLATES = {
     src: muqShamsa,
     alt: "Monochrome Islamic geometric illumination of a 12-pointed Marinid-Andalusian royal shamsa solar rosette radiating into interlaced girih star polygons and botanical arabesques",
     rubric: "al-Muqaddima · Marinid Royal Library at al-Qarawiyyīn",
-    blurb: "Ibn Khaldūn’s 1377 prolegomena to universal history: the Author’s Preface, the science of history, and the six prefatory discussions on human civilization (ʿilm al-ʿumrān).",
+    blurb: "Ibn Khaldūn’s 1377 Author’s Preface and Introduction on the merit of history, the craft of historical criticism, and the errors of transmitters.",
     frame: "medallion",
   },
   umran: {
     src: muqUmran,
     alt: "Aniconic Islamic architectural engraving of twin Maghribi horseshoe arches framing a Fez madrasa courtyard, domes, and minarets opposite desert sand dunes and date palms beneath crescent and stars",
-    rubric: "Kitāb al-ʿIbar · ʿIlm al-ʿUmrān (Desert & Sedentary Civilization)",
+    rubric: "Kitāb al-ʿIbar · ʿIlm al-ʿUmrān (Book One)",
+    blurb: "The foundations of the new science of human civilization: the preface to Book One and six prefatory discussions on society, the Seven Climes, climate, sustenance, and prophecy.",
   },
   climes: {
     src: muqClimes,
@@ -118,6 +119,24 @@ export const muqaddimahEdition: EditionVisuals = {
   resolveSection: resolveMuqaddimahSection,
   plateForWork: muqaddimahPlateForWork,
   plateForCollection: (col) => (col === "muqaddimah" ? PLATES.shamsa : undefined),
+  groupsForCollection: (col) => (col === "muqaddimah"
+    ? [
+        {
+          id: "preface-intro",
+          title: "Preface & Introduction",
+          section: "history",
+          match: (slug) => slug === "preface" || slug === "introduction",
+          plate: PLATES.shamsa,
+        },
+        {
+          id: "book-one",
+          title: "Book One · Human Civilization",
+          section: "climes",
+          match: (slug) => slug !== "preface" && slug !== "introduction",
+          plate: PLATES.umran,
+        },
+      ]
+    : undefined),
   figuresForWork: (slug) => (slug === "discussion-2" ? [IDRISI_MAP_FIGURE] : []),
   renderDivider: renderMuqaddimahDivider,
   renderTailpiece: renderMuqaddimahTailpiece,

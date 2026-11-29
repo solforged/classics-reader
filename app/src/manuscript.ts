@@ -1,8 +1,8 @@
 // Edition Manuscript & Period-Press Mode: lazy-loaded historical bookcraft registry,
 // monochrome woodblock plates, expandable historical figures, and zoom lightbox.
 import { renderHistoricalFigureHtml } from "./manuscript/helpers";
-import type { EditionVisuals, PlateSpec } from "./manuscript/types";
-import { esc } from "./render";
+import type { ContentsGroupSpec, EditionVisuals, PlateSpec } from "./manuscript/types";
+import { esc, escInlineHtml } from "./render";
 import { getManuscriptEnabled, setManuscriptEnabled } from "./state";
 
 interface ReaderEntryMeta {
@@ -89,11 +89,18 @@ export function manuscriptModeToast(readerId: string | undefined): string {
   return (readerId && READER_META[readerId]?.modeToast) || "Manuscript edition";
 }
 
-export function manuscriptSectionAttr(readerId: string | undefined, collectionId: string): string {
+export function manuscriptSectionAttr(readerId: string | undefined, collectionId: string, sectionOverride?: string): string {
   const ed = readerId ? loadedEditions.get(readerId) : undefined;
   if (!ed) return "";
-  const val = ed.resolveSection(collectionId, collectionId);
+  const val = sectionOverride ?? ed.resolveSection(collectionId, collectionId);
   return ` data-${ed.sectionAttr}="${esc(val)}"`;
+}
+
+export function manuscriptGroupsForCollection(
+  readerId: string | undefined,
+  collectionId: string,
+): readonly ContentsGroupSpec[] | undefined {
+  return readerId ? loadedEditions.get(readerId)?.groupsForCollection?.(collectionId) : undefined;
 }
 
 export function applyManuscriptAttrs(
@@ -166,14 +173,18 @@ export function renderColophonFigures(readerId: string | undefined, workSlug: st
   return `<div class="work-colophon-figures no-print">${figs.map((f) => renderHistoricalFigureHtml(f, false)).join("")}</div>`;
 }
 
-/** Illuminated collection plate shown on #/<reader> above a collection's contents. */
-export function renderCollectionPlate(readerId: string | undefined, collectionId: string, intro: string | undefined): string {
+/** Shared illuminated banner used for collection headers and thematic work groups on #/<reader>. */
+export function renderPlateBanner(
+  readerId: string | undefined,
+  art: PlateSpec | undefined,
+  section: string,
+  intro?: string,
+  isGroup = false,
+): string {
   const ed = readerId ? loadedEditions.get(readerId) : undefined;
-  const art = ed?.plateForCollection(collectionId);
   if (!ed || !art) return "";
-  const section = ed.resolveSection(collectionId, collectionId);
-  const body = intro || art.blurb;
-  return `<div class="ms-only ms-cantica-plate" data-${ed.sectionAttr}="${esc(section)}">
+  const bodyHtml = intro ? escInlineHtml(intro) : art.blurb ? esc(art.blurb) : "";
+  return `<div class="ms-only ms-cantica-plate${isGroup ? " is-group" : ""}" data-${ed.sectionAttr}="${esc(section)}">
     <figure class="${plateFrameClasses(art, "ms-cantica-woodcut")}">
       <button type="button" class="ms-plate-btn" aria-label="Enlarge plate: ${esc(art.rubric)}"
         data-zoom-src="${art.src}" data-zoom-title="${esc(art.rubric)}" data-zoom-caption="${esc(art.alt)}" data-zoom-kind="monochrome">
@@ -182,9 +193,16 @@ export function renderCollectionPlate(readerId: string | undefined, collectionId
     </figure>
     <div class="ms-cantica-note">
       <p class="ms-cantica-rubric">${esc(art.rubric)}</p>
-      ${body ? `<p class="ms-cantica-intro">${esc(body)}</p>` : ""}
+      ${bodyHtml ? `<p class="ms-cantica-intro">${bodyHtml}</p>` : ""}
     </div>
   </div>`;
+}
+
+/** Illuminated collection plate shown on #/<reader> above a collection's contents. */
+export function renderCollectionPlate(readerId: string | undefined, collectionId: string, intro: string | undefined): string {
+  const ed = readerId ? loadedEditions.get(readerId) : undefined;
+  if (!ed) return "";
+  return renderPlateBanner(readerId, ed.plateForCollection(collectionId), ed.resolveSection(collectionId, collectionId), intro);
 }
 
 /** Subtle inline SVG folio ornament separating the colophon from the opening text. */

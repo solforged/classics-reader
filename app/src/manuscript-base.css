@@ -120,6 +120,9 @@
 :root[data-manuscript] .work-colophon-text {
   min-width: 0;
 }
+:root[data-manuscript] .work-colophon-figures {
+  grid-column: 1 / -1;
+}
 :root[data-manuscript] .work-colophon-kicker {
   font-family: var(--ms-display);
   font-variant-caps: small-caps;
@@ -334,6 +337,18 @@
   font-family: var(--ms-display);
   font-size: 1.36rem;
   color: var(--ms-illum);
+}
+:root[data-manuscript] .toc-group-head {
+  border-bottom-color: color-mix(in srgb, var(--ms-illum) 42%, var(--border));
+}
+:root[data-manuscript] .toc-group-head h3 {
+  font-family: var(--ms-display);
+  font-size: 1.18rem;
+  color: var(--ms-illum);
+}
+:root[data-manuscript] .ms-cantica-plate.is-group {
+  grid-template-columns: min(17.5rem, 42%) minmax(0, 1fr);
+  padding: 0.85rem 0 1rem;
 }
 :root[data-manuscript] .ms-cantica-plate {
   display: grid;

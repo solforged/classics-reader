@@ -23,6 +23,10 @@ import {
 export const esc = (s: string): string =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+/** Escapes HTML while preserving simple trusted inline italics (`<i>`/`<em>`) used in corpus intros and ledes. */
+export const escInlineHtml = (s: string): string =>
+  esc(s).replace(/&lt;(\/?(?:i|em))&gt;/g, "<$1>");
+
 export function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
