@@ -155,7 +155,7 @@ describe("publish-r2 helpers and sync", () => {
     expect(() => r2ConfigFromEnv({ R2_BUCKET: "classics" })).toThrow(/required/);
   });
 
-  test("publishPacksToR2 skips unchanged packs, uploads catalog.json last with headers, and prunes stale packs", async () => {
+  test("R2 sync guards catalog coverage, uploads the catalog last, and prunes only obsolete packs", async () => {
     const dir = await makeTmp();
     const catalog: PackCatalog = {
       ...SAMPLE_CATALOG,
@@ -183,7 +183,7 @@ describe("publish-r2 helpers and sync", () => {
       port: 0,
       async fetch(req) {
         const url = new URL(req.url);
-        // Path-style S3 URLs: /<bucket> (LIST) or /<bucket>/<key...> (PUT/DELETE)
+        // Path-style S3 URLs: /<bucket> (LIST) or /<bucket>/<key...> (object operations)
         const parts = url.pathname.replace(/^\/+/, "").split("/");
         const bucket = parts[0]!;
         const key = decodeURIComponent(parts.slice(1).join("/"));
@@ -198,6 +198,10 @@ describe("publish-r2 helpers and sync", () => {
             `<?xml version="1.0" encoding="UTF-8"?><ListBucketResult><Name>${xmlEscape(bucket)}</Name><IsTruncated>false</IsTruncated>${items}</ListBucketResult>`,
             { headers: { "Content-Type": "application/xml" } },
           );
+        }
+        if (req.method === "GET") {
+          const object = objects.get(key);
+          return object ? new Response(object.body as BodyInit) : new Response(null, { status: 404 });
         }
         if (req.method === "PUT") {
           const body = new Uint8Array(await req.arrayBuffer());
@@ -219,36 +223,41 @@ describe("publish-r2 helpers and sync", () => {
     });
 
     try {
-      const endpoint = `http://127.0.0.1:${server.port}`;
-
-      // Dry-run performs zero writes or deletes.
-      const dry = await publishPacksToR2({
+      const options = {
         packsDir: dir,
         bucket: "test-bucket",
-        endpoint,
+        endpoint: `http://127.0.0.1:${server.port}`,
         accessKeyId: "AKIA_TEST",
         secretAccessKey: "SECRET_TEST",
         prefix: "packs",
-        dryRun: true,
         prune: true,
         log: () => {},
-      });
+      };
+
+      // A new bucket can plan its first release without an existing catalog.
+      const dry = await publishPacksToR2({ ...options, dryRun: true });
       expect(dry.skipped).toEqual(["lang-non.aaaaaaaaaaaa.pack.zst"]);
       expect(dry.pruned).toEqual(["corpus-edda-old.000000000000.pack.zst"]);
       expect(putOrder).toEqual([]);
       expect(deletedKeys).toEqual([]);
 
-      // Live sync uploads missing packs first, catalog.json LAST, and prunes only obsolete pack artifacts.
-      const res = await publishPacksToR2({
-        packsDir: dir,
-        bucket: "test-bucket",
-        endpoint,
-        accessKeyId: "AKIA_TEST",
-        secretAccessKey: "SECRET_TEST",
-        prefix: "packs",
-        prune: true,
-        log: () => {},
-      });
+      const [beowulf, edda] = SAMPLE_CATALOG.readers;
+      const work = { slug: "voluspa", abbr: "Vsp.", title: "Völuspá", english: "Prophecy", levels: [] };
+      const live: PackCatalog = {
+        ...SAMPLE_CATALOG,
+        readers: [
+          beowulf!,
+          { ...edda!, works: [work], collections: [{ ...edda!.collections![0]!, works: [work] }] },
+        ],
+      };
+      const liveBytes = new TextEncoder().encode(JSON.stringify(live));
+      objects.set("packs/catalog.json", { body: liveBytes });
+      await expect(publishPacksToR2(options)).rejects.toThrow(/would remove:\n  reader beowulf\n  work edda\/voluspa/);
+      expect(putOrder).toEqual([]);
+      expect(deletedKeys).toEqual([]);
+
+      // An explicit override still uploads packs before replacing the catalog.
+      const res = await publishPacksToR2({ ...options, allowCatalogRemovals: true });
 
       expect(res.skipped).toEqual(["lang-non.aaaaaaaaaaaa.pack.zst"]);
       expect(res.pruned).toEqual(["corpus-edda-old.000000000000.pack.zst"]);
@@ -265,6 +274,7 @@ describe("publish-r2 helpers and sync", () => {
         .toBe("public, max-age=0, must-revalidate");
       expect(objects.get("packs/catalog.json")!.contentType)
         .toBe("application/json; charset=utf-8");
+      expect(JSON.parse(new TextDecoder().decode(objects.get("packs/catalog.json")!.body))).toEqual(catalog);
       expect(deletedKeys).toEqual(["packs/corpus-edda-old.000000000000.pack.zst"]);
       expect(objects.has("packs/README.txt")).toBe(true);
     } finally {

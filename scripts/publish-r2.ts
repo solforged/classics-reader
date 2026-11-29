@@ -7,6 +7,7 @@
 //   bun run publish:r2 --dry-run             print upload/skip/prune plan without writing to R2
 //   bun run publish:r2 --prune               delete obsolete `.pack.zst` / `.db.zst` / `.db` objects not in catalog.json
 //   bun run publish:r2 --dir path/to/packs   publish from a custom directory (default: dist/packs)
+//   bun run publish:r2 --allow-catalog-removals   allow intentional removal of live readers or works
 //
 // Environment:
 //   R2_BUCKET             target R2 bucket name
@@ -18,7 +19,7 @@
 //   PACKS_URL             optional public base URL printed on completion
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import type { PackCatalog } from "../src/lib/pack-codec";
+import type { CatalogReader, PackCatalog } from "../src/lib/pack-codec";
 import { ROOT } from "./core/outputs";
 
 const PACK_CACHE_CONTROL = "public, max-age=31536000, immutable";
@@ -138,6 +139,7 @@ export interface PublishR2Options {
   region?: string;
   dryRun?: boolean;
   prune?: boolean;
+  allowCatalogRemovals?: boolean;
   concurrency?: number;
   log?: (line: string) => void;
 }
@@ -154,6 +156,12 @@ function isPackArtifactKey(name: string): boolean {
   return name.endsWith(".pack.zst") || name.endsWith(".db.zst") || name.endsWith(".db");
 }
 
+function* workSlugs(reader: CatalogReader): Iterable<string> {
+  for (const { works } of reader.collections?.length ? reader.collections : [reader]) {
+    for (const { slug } of works) yield slug;
+  }
+}
+
 /** Syncs `packsDir` to Cloudflare R2 (or any S3-compatible bucket) with content-addressed deduplication and atomic catalog cutover. */
 export async function publishPacksToR2(opts: PublishR2Options): Promise<PublishR2Result> {
   const log = opts.log ?? console.log;
@@ -161,7 +169,8 @@ export async function publishPacksToR2(opts: PublishR2Options): Promise<PublishR
   if (!existsSync(catalogPath)) {
     throw new Error(`${catalogPath} not found; run \`bun run pack\` first.`);
   }
-  const catalog = (await Bun.file(catalogPath).json()) as PackCatalog;
+  const catalogBytes = await Bun.file(catalogPath).bytes();
+  const catalog = JSON.parse(new TextDecoder().decode(catalogBytes)) as PackCatalog;
   const packFiles = collectCatalogPackFiles(catalog);
   for (const f of packFiles) {
     if (!existsSync(join(opts.packsDir, f))) {
@@ -191,6 +200,31 @@ export async function publishPacksToR2(opts: PublishR2Options): Promise<PublishR
       }
       continuationToken = res.isTruncated ? res.nextContinuationToken : undefined;
     } while (continuationToken);
+  }
+
+  const catalogKey = keyOf("catalog.json");
+  if (existingSizes.has(catalogKey)) {
+    const live = (await s3.file(catalogKey).json()) as PackCatalog;
+    const nextReaders = new Map(catalog.readers.map((reader) => [reader.id, reader]));
+    const removed: string[] = [];
+    for (const reader of live.readers) {
+      const next = nextReaders.get(reader.id);
+      if (!next) {
+        removed.push(`reader ${reader.id}`);
+        continue;
+      }
+      const nextWorks = new Set(workSlugs(next));
+      for (const slug of workSlugs(reader)) {
+        if (!nextWorks.has(slug)) removed.push(`work ${reader.id}/${slug}`);
+      }
+    }
+    if (removed.length) {
+      const message = `R2 catalog ${opts.bucket}/${catalogKey} would remove:\n  ${removed.join("\n  ")}`;
+      if (!opts.allowCatalogRemovals) {
+        throw new Error(`${message}\nRebuild the missing data or pass --allow-catalog-removals if intentional.`);
+      }
+      log(`Warning: ${message}`);
+    }
   }
 
   const toUpload: { name: string; bytes: number }[] = [];
@@ -245,7 +279,6 @@ export async function publishPacksToR2(opts: PublishR2Options): Promise<PublishR
   await Promise.all(Array.from({ length: Math.min(concurrency, toUpload.length) }, worker));
 
   // Upload catalog.json LAST so clients never observe a manifest referencing an absent pack.
-  const catalogBytes = new Uint8Array(await Bun.file(catalogPath).arrayBuffer());
   if (!opts.dryRun) {
     await putObject("catalog.json", catalogBytes, "application/json; charset=utf-8", CATALOG_CACHE_CONTROL);
   }
@@ -302,6 +335,7 @@ if (import.meta.main) {
   const args = process.argv.slice(2);
   const dryRun = args.includes("--dry-run");
   const prune = args.includes("--prune");
+  const allowCatalogRemovals = args.includes("--allow-catalog-removals");
   const dirIdx = args.indexOf("--dir");
   const packsDir = dirIdx >= 0 && args[dirIdx + 1] ? args[dirIdx + 1]! : join(ROOT, "dist", "packs");
   const cfg = r2ConfigFromEnv();
@@ -315,6 +349,6 @@ if (import.meta.main) {
     }
     throw new Error("Set R2_BUCKET, R2_ACCOUNT_ID (or R2_ENDPOINT), R2_ACCESS_KEY_ID, and R2_SECRET_ACCESS_KEY to publish to Cloudflare R2.");
   }
-  await publishPacksToR2({ packsDir, ...cfg, dryRun, prune });
+  await publishPacksToR2({ packsDir, ...cfg, dryRun, prune, allowCatalogRemovals });
   if (process.env.PACKS_URL) console.log(`live packs URL: ${process.env.PACKS_URL}`);
 }
