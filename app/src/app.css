@@ -1203,12 +1203,24 @@ body.mode-source .row {
 .row:focus-within .row-actions,
 .row-actions:has(.is-saved) { opacity: 1; }
 
+/* N source lines beside N translated paragraphs (Legge's Analects): the columns share the row's grid rows, pair by pair. */
+.row.aligned { grid-template-rows: repeat(var(--pairs), auto); row-gap: 0.6rem; }
+.row.aligned > * { grid-row: 1 / span var(--pairs); }
+.row.aligned > .col { display: grid; grid-template-rows: subgrid; align-content: start; }
+.row.aligned > .col.source > .stanza { display: contents; }
+.row.aligned > .col.translation > .prose { margin: 0; }
+
 /* A reading column squeezed by the outline and the word margin stacks the translation under the source. In px: the
    WebKit in Tern resolves rem in container conditions far smaller than the layout's rem, so 40rem never matched there. */
 .desk-main { container-type: inline-size; }
 @container (max-width: 640px) {
   .row { grid-template-columns: 3.4rem minmax(0, 1fr); }
   .row > .col.translation { grid-column: 2; margin-top: 0.55rem; }
+  /* Stacked, the pairs no longer sit side by side. */
+  .row.aligned { grid-template-rows: none; row-gap: 0; }
+  .row.aligned > * { grid-row: auto; }
+  .row.aligned > .col { display: block; }
+  .row.aligned > .col.translation > .prose:not(:last-child) { margin-bottom: 0.7rem; }
 }
 
 .bm-btn,
@@ -2301,6 +2313,10 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
     padding: 0.85rem 0;
   }
   .row > .col.translation { grid-column: auto; margin-top: 0; }
+  .row.aligned { grid-template-rows: none; }
+  .row.aligned > * { grid-row: auto; }
+  .row.aligned > .col { display: block; }
+  .row.aligned > .col.translation > .prose:not(:last-child) { margin-bottom: 0.7rem; }
   .row-gutter {
     flex-direction: row;
     align-items: center;

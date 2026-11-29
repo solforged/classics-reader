@@ -567,6 +567,12 @@ describe("web shell pure HTML renderers", () => {
     expect(chapterHtml).not.toContain('class="chap"');
     expect(chapterHtml).not.toContain('<h3 class="rubric"></h3>');
 
+    // Two source lines beside two translated paragraphs (Analects 2.5) share grid rows; a third paragraph does not pair.
+    const paired: DecodedRow = { ...dupStanza, cite: "5", sourceUnits: [{ kind: "stanza", label: "5", lines: [["a"], ["b"]] }], translationSides: [[{ kind: "prose", lines: ["1. A"] }, { kind: "prose", lines: ["2. B"] }]] };
+    expect(renderRowHtml(paired, nonSite, nonPack, ["non", "en"], {}, {}, false, UNLISTED)).toContain('class="row aligned" data-cite="5" data-ord="0" style="--pairs: 2"');
+    const unpaired: DecodedRow = { ...paired, translationSides: [[...paired.translationSides[0]!, { kind: "prose", lines: ["3. C"] }]] };
+    expect(renderRowHtml(unpaired, nonSite, nonPack, ["non", "en"], {}, {}, false, UNLISTED)).not.toContain("aligned");
+
     // A translator's heading with nothing on the source side is marked so Source mode can hide it.
     const titleOnly: DecodedRow = { ...dupStanza, cite: "t", sourceUnits: [], translationSides: [[{ kind: "head", lines: ["GYLFAGINNING"] }]] };
     expect(renderRowHtml(titleOnly, nonSite, nonPack, ["non", "en"], {}, {}, false, UNLISTED)).toContain('class="row no-source"');
