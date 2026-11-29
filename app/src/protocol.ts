@@ -110,6 +110,8 @@ export interface WorkMetaData {
   bookmarkedCites: string[];
   /** Corpus-local lemmaId -> VocabStatus (for non-zero statuses only, keeping payloads tiny). */
   vocabStatuses: Record<number, VocabStatus>;
+  /** Grammar feature key (study.ts `grammarFeaturesOf`) -> status, for the features the learner tracks. */
+  grammar: Record<string, VocabStatus>;
 }
 
 export interface AnalysisSummary {
@@ -408,6 +410,9 @@ export interface WorkerMethods {
     offset?: number;
   }) => SearchResponse;
   setVocabStatus: (args: { lang: string; lemma: string; homograph: string; status: VocabStatus }) => VocabStateRecord;
+  getGrammarStatuses: (args: { lang: string }) => Record<string, VocabStatus>;
+  /** `VOCAB_NEW` stops tracking the feature. */
+  setGrammarStatus: (args: { lang: string; feat: string; status: VocabStatus }) => void;
   bulkSetVocabStatus: (args: {
     readerId: string;
     status?: VocabStatus;
@@ -440,6 +445,8 @@ export interface WorkerMethods {
     workSlug?: string;
     upos?: string[];
     vocabFocus?: "known" | "learning" | "all";
+    /** Grammar feature keys; when given, every prompt carries at least one of them. */
+    grammar?: string[];
     limit?: number;
     seed?: number;
   }) => MorphDrillSet;

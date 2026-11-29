@@ -1,7 +1,7 @@
 // Pure learning, search, and i+1 passage scoring logic shared by the SQLite worker, UI, and unit tests.
 // Zero DOM or Web Worker dependencies.
 import type { LanguagePack } from "../../src/lang/types";
-import { parseMorph } from "../../src/lib/morph";
+import { formatMorph, parseMorph } from "../../src/lib/morph";
 import { decodeIdList, SIDE_SEP, UNIT_SEP } from "../../src/lib/pack-codec";
 import type { Paradigm } from "../../src/lib/paradigm";
 import { foldTranslation, renderHighlightedSnippet } from "../../src/lib/search-highlight";
@@ -804,4 +804,141 @@ export function checkParadigmAnswer(
   const norm = (s: string) => (fold ? fold(s) : s.toLowerCase());
   const target = norm(clean);
   return acceptedForms.some((form) => norm(form.trim().replace(/\s+/gu, " ")) === target);
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Grammar the learner tracks across all words (`user.db` `grammar`): "the optative", "the dative", "the aorist".
+// A feature key is a canonical UD feature subset, e.g. "Mood=Opt", "Voice=Mid,Pass" or "Aspect=|Tense=Past",
+// where an empty value means the feature must be absent (the Greek aorist is Tense=Past without Aspect).
+
+/** Inflectional features offered for tracking, in reading order. Aspect travels with Tense: tense names combine both. */
+const GRAMMAR_FEATS = [
+  "Tense",
+  "Aspect",
+  "Mood",
+  "Voice",
+  "VerbForm",
+  "Person",
+  "Case",
+  "Gender",
+  "Number",
+  "Degree",
+  "Strength",
+  "HebBinyan",
+  "HebConj",
+] as const;
+const VERBAL_FEATS = new Set(["Tense", "Aspect", "Mood", "Voice", "VerbForm", "Person", "HebBinyan", "HebConj"]);
+
+function formatGrammarKey(pairs: Readonly<Record<string, readonly string[]>>): string {
+  return Object.keys(pairs)
+    .sort()
+    .map((name) => `${name}=${[...new Set(pairs[name])].sort().join(",")}`)
+    .join("|");
+}
+
+/** Feature name → required values (empty: the feature must be absent). */
+export function parseGrammarKey(key: string): Record<string, string[]> {
+  const out: Record<string, string[]> = {};
+  for (const pair of key.split("|")) {
+    const eq = pair.indexOf("=");
+    if (eq > 0) out[pair.slice(0, eq)] = pair.slice(eq + 1).split(",").filter(Boolean);
+  }
+  return out;
+}
+
+/** The heading a key files under in pickers: "Tense" for tense keys (with their Aspect), else the feature name. */
+export function grammarDimension(key: string): string {
+  const names = Object.keys(parseGrammarKey(key));
+  return names.includes("Tense") ? "Tense" : (names[0] ?? "");
+}
+
+/**
+ * Grammar feature keys a UD analysis carries, one per inflectional dimension. Unmarked values (finite verb form,
+ * positive degree) and a noun's own gender are not inflections a learner tracks.
+ */
+export function grammarFeaturesOf(ud: string): string[] {
+  const { upos, feats } = parseMorph(ud);
+  if (!INFLECTABLE_UPOS.has(upos)) return [];
+  const isNoun = upos === "NOUN" || upos === "PROPN";
+  const keys: string[] = [];
+  for (const name of GRAMMAR_FEATS) {
+    const values = feats[name];
+    if (!values?.length) continue;
+    if (name === "Aspect" && feats.Tense?.length) continue;
+    if (name === "Gender" && isNoun) continue;
+    if (name === "VerbForm" && values.length === 1 && values[0] === "Fin") continue;
+    if (name === "Degree" && values.length === 1 && values[0] === "Pos") continue;
+    keys.push(formatGrammarKey(name === "Tense" ? { Aspect: feats.Aspect ?? [], Tense: values } : { [name]: values }));
+  }
+  return keys;
+}
+
+function featuresMatch(feats: Readonly<Record<string, string[]>>, want: Readonly<Record<string, string[]>>): boolean {
+  for (const [name, values] of Object.entries(want)) {
+    const have = feats[name] ?? [];
+    if (!values.length) {
+      if (have.length) return false;
+    } else if (!have.some((v) => values.includes(v))) {
+      return false;
+    }
+  }
+  return true;
+}
+
+/**
+ * Memoized test of whether a UD analysis carries any of `keys` (a Mood=Opt,Sub ambiguity matches Mood=Opt).
+ * With `all`, the analysis must carry every key, as in a search for aorist passive participles.
+ */
+export function createGrammarMatcher(keys: Iterable<string>, all = false): (ud: string) => boolean {
+  const wanted = [...new Set(keys)].map(parseGrammarKey);
+  const memo = new Map<string, boolean>();
+  return (ud) => {
+    if (!wanted.length) return false;
+    let hit = memo.get(ud);
+    if (hit === undefined) {
+      const { upos, feats } = parseMorph(ud);
+      hit = INFLECTABLE_UPOS.has(upos)
+        && (all ? wanted.every((w) => featuresMatch(feats, w)) : wanted.some((w) => featuresMatch(feats, w)));
+      memo.set(ud, hit);
+    }
+    return hit;
+  };
+}
+
+/**
+ * English name of a grammar feature key in the pack's own terms ("optative", "aorist", "past perfective"), from the
+ * pack's `describeMorph` over a word carrying only that feature. "" when the pack leaves the value unmarked (active
+ * voice in most packs); the key itself when the pack cannot label it.
+ */
+export function grammarFeatureLabel(
+  key: string,
+  describe: (morph: string) => { form: string; props: readonly string[] },
+): string {
+  const pairs = parseGrammarKey(key);
+  const feats: Record<string, string[]> = {};
+  for (const [name, values] of Object.entries(pairs)) if (values.length) feats[name] = values;
+  const verbal = Object.keys(pairs).some((name) => VERBAL_FEATS.has(name));
+  if (verbal && !feats.VerbForm) feats.VerbForm = ["Fin"];
+  let labelled = false;
+  for (const upos of verbal ? ["VERB"] : ["ADJ", "NOUN", "PRON"]) {
+    try {
+      const d = describe(formatMorph({ upos, feats }));
+      labelled = true;
+      const label = [d.form, ...d.props].join(" ").replace(/,/g, "").replace(/\s+/g, " ").trim();
+      if (label) return label;
+    } catch {
+      // The pack does not label this feature on this word class; try the next.
+    }
+  }
+  return labelled ? "" : Object.entries(feats).map(([name, values]) => `${name} ${values.join("/")}`).join(", ");
+}
+
+/** A grammar chip's next state: untracked → learning → known → untracked. */
+export function nextGrammarStatus(current: VocabStatus): VocabStatus {
+  return current === VOCAB_NEW ? VOCAB_LEARNING : current === VOCAB_LEARNING ? VOCAB_KNOWN : VOCAB_NEW;
+}
+
+/** The tracked features still being learned, the ones the reader marks in the text. */
+export function learningGrammarKeys(statuses: Readonly<Record<string, VocabStatus>>): string[] {
+  return Object.keys(statuses).filter((key) => statuses[key] === VOCAB_LEARNING);
 }

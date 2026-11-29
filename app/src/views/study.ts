@@ -11,10 +11,13 @@ import { appState, libraryCrumbs, packIdForReader, toast } from "../state";
 import {
   checkParadigmAnswer,
   formatInterval,
+  grammarFeatureLabel,
+  learningGrammarKeys,
   mulberry32,
   pickMorphDistractors,
   scheduleReview,
   shuffleInPlace,
+  VOCAB_LEARNING,
   type MorphChoiceCandidate,
   type MorphDrillChoice,
   type ReviewRating,
@@ -239,6 +242,12 @@ async function renderParsingTab(
   let workSlug = "";
   let uposFilter = "";
   let vocabFocus: "all" | "known" | "learning" = "all";
+  /** "" any form, "@learning" every feature being learned, else one grammar feature key. */
+  let grammarFilter = "";
+  const grammarStatuses = await db.call("getGrammarStatuses", { lang: home.langCode });
+  const learningKeys = learningGrammarKeys(grammarStatuses);
+  const trackedKeys = Object.keys(grammarStatuses)
+    .sort((a, b) => Number(grammarStatuses[b] === VOCAB_LEARNING) - Number(grammarStatuses[a] === VOCAB_LEARNING));
   let items: (MorphDrillItem & { choices: MorphDrillChoice[] })[] = [];
   let idx = 0;
   let score = 0;
@@ -265,6 +274,15 @@ async function renderParsingTab(
           <option value="learning">Learning / new</option>
         </select>
       </label>
+      ${trackedKeys.length
+        ? `<label>Grammar
+          <select id="md-grammar">
+            <option value="">Any form</option>
+            ${learningKeys.length > 1 ? `<option value="@learning">Everything I am learning (${learningKeys.length})</option>` : ""}
+            ${trackedKeys.map((k) => `<option value="${esc(k)}">${esc(grammarFeatureLabel(k, (m) => pack.describeMorph(m)) || k)}${grammarStatuses[k] === VOCAB_LEARNING ? "" : " (known)"}</option>`).join("")}
+          </select>
+        </label>`
+        : ""}
       <button class="text-action" type="button" id="md-new">New set</button>
     </div>
     <div class="workbook" id="md-stage"></div>`;
@@ -278,7 +296,7 @@ async function renderParsingTab(
 
   const renderCurrent = () => {
     if (!items.length) {
-      stage.innerHTML = `<p class="muted">No inflected parsing prompts match this filter${home.langCode === "lzh" ? " (Classical Chinese is uninflected)" : ""}.</p>`;
+      stage.innerHTML = `<p class="muted">No inflected parsing prompts match this filter${home.langCode === "lzh" ? " (Classical Chinese is uninflected)" : ""}${grammarFilter ? ". Try another work or word class, or All words" : ""}.</p>`;
       return;
     }
     if (idx >= items.length) {
@@ -370,6 +388,7 @@ async function renderParsingTab(
       workSlug: workSlug || undefined,
       upos: uposFilter ? uposFilter.split(",") : undefined,
       vocabFocus,
+      grammar: grammarFilter === "@learning" ? learningKeys : grammarFilter ? [grammarFilter] : undefined,
       limit: 10,
     });
     const labelOf = (ud: string) => pack.describeMorph(ud).form;
@@ -402,6 +421,10 @@ async function renderParsingTab(
   });
   pane.querySelector<HTMLSelectElement>("#md-focus")?.addEventListener("change", (e) => {
     vocabFocus = (e.target as HTMLSelectElement).value as typeof vocabFocus;
+    void loadSet();
+  });
+  pane.querySelector<HTMLSelectElement>("#md-grammar")?.addEventListener("change", (e) => {
+    grammarFilter = (e.target as HTMLSelectElement).value;
     void loadSet();
   });
   pane.querySelector("#md-new")?.addEventListener("click", () => void loadSet());

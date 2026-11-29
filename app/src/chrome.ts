@@ -68,7 +68,7 @@ export function renderTopbar(options: TopbarOptions): string {
         }).join("")
         + `</span>`
       : "";
-    const marksBtn = `<button class="bar-btn wide-only" type="button" id="tb-marks" aria-pressed="${options.reading.marksOn}" title="Subtle underlines on unlearned words (m)">Marks</button>`;
+    const marksBtn = `<button class="bar-btn wide-only" type="button" id="tb-marks" aria-pressed="${options.reading.marksOn}" title="Mark unlearned words and grammar you are learning (m)">Marks</button>`;
     const msBtn = msSupported
       ? `<button class="bar-btn wide-only" type="button" id="tb-manuscript" aria-pressed="${msOn}" title="Toggle ${esc(msLabel.toLowerCase())} style">${esc(msLabel)}</button>`
       : "";
