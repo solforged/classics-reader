@@ -220,6 +220,26 @@ export function wireTopbar(options: {
     if ((e.target as HTMLElement).closest("a")) closeMenu();
   });
 
+  // The reading controls fold into the Aa menu when they would crowd out the breadcrumbs. Their width depends on the
+  // reader (layouts, lens, manuscript style, script), the language of the labels and the browser's font size, so the
+  // bar is measured rather than switched at a fixed width.
+  const topbar = menuBtn?.classList.contains("compact-reading-only") ? menuBtn.closest<HTMLElement>(".topbar") : null;
+  const fitTopbar = () => {
+    if (!topbar?.isConnected) return;
+    const right = topbar.querySelector<HTMLElement>(".topbar-right")!;
+    topbar.classList.remove("is-compact");
+    const style = getComputedStyle(topbar);
+    const room = topbar.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - parseFloat(style.columnGap);
+    const outline = document.getElementById("tb-outline")?.offsetWidth ?? 0;
+    const crumbs = parseFloat(style.fontSize) * 12;
+    topbar.classList.toggle("is-compact", right.offsetWidth + outline + crumbs > room);
+  };
+  const resizeObserver = topbar ? new ResizeObserver(fitTopbar) : null;
+  if (topbar) {
+    resizeObserver!.observe(topbar);
+    void document.fonts.ready.then(fitTopbar);
+  }
+
   const onDocClick = (e: MouseEvent) => {
     if (!menuPop || menuPop.hidden) return;
     const t = e.target as Node;
@@ -277,6 +297,7 @@ export function wireTopbar(options: {
     const menuState = document.querySelector("#tb-menu-script .tb-menu-state");
     if (menuState) menuState.textContent = curLabel;
     appState.paletteContext.scriptNextLabel = nextLabel;
+    fitTopbar();
     options.onScriptChange?.();
   };
   if (options.readerId && options.pack?.scripts?.length) {
@@ -317,6 +338,7 @@ export function wireTopbar(options: {
   };
   document.addEventListener("keydown", onKey);
   return () => {
+    resizeObserver?.disconnect();
     document.removeEventListener("keydown", onKey);
     document.removeEventListener("click", onDocClick);
   };
