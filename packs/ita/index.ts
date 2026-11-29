@@ -7,7 +7,8 @@ import { paradigmHtml } from "./tables";
 
 export const pack: LanguagePack = {
   code: "it",
-  name: "Medieval Italian",
+  // Dante's Tuscan and Machiavelli's sixteenth-century Florentine share this pack.
+  name: "Italian",
   fold,
   searchKey,
   describeMorph,
