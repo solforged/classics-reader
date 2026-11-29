@@ -9,7 +9,16 @@ import type { PackedSiteMeta } from "../../src/lib/pack-codec";
 import { selectParadigm, type Paradigm } from "../../src/lib/paradigm";
 import type { WorkInfo } from "../../src/sites/types";
 import type { AnalysisSummary, DecodedRow, SavedCardRecord, VocabStateRecord } from "./protocol";
-import { VOCAB_FAMILIAR, VOCAB_KNOWN, VOCAB_LABELS, VOCAB_LEARNING, VOCAB_NEW, type VocabStatus } from "./study";
+import {
+  grammarFeatureLabel,
+  grammarFeaturesOf,
+  VOCAB_FAMILIAR,
+  VOCAB_KNOWN,
+  VOCAB_LABELS,
+  VOCAB_LEARNING,
+  VOCAB_NEW,
+  type VocabStatus,
+} from "./study";
 
 export const esc = (s: string): string =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -200,6 +209,32 @@ export function renderVocabStatusBar(
     + `</div>`;
 }
 
+/** Hover text of a grammar chip in each tracking state. */
+export function grammarChipTitle(label: string, status: VocabStatus): string {
+  if (status === VOCAB_LEARNING) return `Learning the ${label}: marked in every word. Click once you know it.`;
+  if (status === VOCAB_KNOWN) return `You know the ${label}. Click to stop tracking it.`;
+  return `Learn the ${label}: mark it in every word, not only this one`;
+}
+
+/** One toggle per grammar feature the readings carry ("aorist", "optative", "middle"), cycling untracked → learning → known. */
+export function renderGrammarChips(
+  morphs: readonly string[],
+  pack: LanguagePack,
+  statuses: Readonly<Record<string, VocabStatus>>,
+): string {
+  const chips = [...new Set(morphs.flatMap((m) => grammarFeaturesOf(m)))]
+    .map((key) => ({ key, label: grammarFeatureLabel(key, (m) => pack.describeMorph(m)) }))
+    .filter((c) => c.label);
+  if (!chips.length) return "";
+  return `<div class="gchips" role="group" aria-label="Grammar you are learning"><span class="gchips-label">Learn the form</span>`
+    + chips.map(({ key, label }) => {
+      const st = statuses[key] ?? VOCAB_NEW;
+      return `<button type="button" class="gchip" data-gfeat="${esc(key)}" data-glabel="${esc(label)}" data-gstate="${st}" `
+        + `aria-pressed="${st !== VOCAB_NEW}" title="${esc(grammarChipTitle(label, st))}">${esc(label)}</button>`;
+    }).join("")
+    + `</div>`;
+}
+
 export interface WordPanelRenderInput {
   readerId: string;
   workSlug: string;
@@ -215,12 +250,14 @@ export interface WordPanelRenderInput {
   paradigms: Readonly<Record<string, Paradigm[]>>;
   vocab: Readonly<Record<string, VocabStateRecord>>;
   cards: readonly SavedCardRecord[];
+  /** Tracked grammar feature statuses; omitted, the panel offers no grammar chips. */
+  grammar?: Readonly<Record<string, VocabStatus>>;
   /** Show the stored spelling (e.g. IAST) quietly beside display-script text (e.g. Devanagari). */
   showTranslit?: boolean;
 }
 
 export function renderWordPanelBody(input: WordPanelRenderInput): string {
-  const { readerId, workSlug, cite, tokIdx, word, contextGloss, site, pack, analyses, dicts, partDicts, paradigms, vocab, cards, showTranslit } = input;
+  const { readerId, workSlug, cite, tokIdx, word, contextGloss, site, pack, analyses, dicts, partDicts, paradigms, vocab, cards, grammar, showTranslit } = input;
   const glossHtml = contextGloss ? `<p lang="en"><strong>In context:</strong> ${esc(contextGloss)}</p>` : "";
   if (!analyses.length) {
     const q = encodeURIComponent(word);
@@ -310,6 +347,7 @@ export function renderWordPanelBody(input: WordPanelRenderInput): string {
       ${seg}<div><span class="lemma" lang="${esc(pack.code)}"><a href="${lemmaHref}">${esc(first.lemma)}</a></span>${readingTag} <span class="pos">${esc(pos)}</span>${site.sourceNotes[first.src] ?? ""}</div>
       ${renderReadingsHtml(readings, pack)}
       ${props.length ? `<div class="props">${esc(props.join(" · "))}</div>` : ""}
+      ${grammar ? renderGrammarChips(readings.map((r) => r.morph), pack, grammar) : ""}
       ${occurs}
       <div class="wp-learn-bar">
         ${renderVocabStatusBar(pack.code, first.lemma, first.homograph, first.lemmaId, status)}

@@ -17,7 +17,10 @@ import {
   buildParadigmDrill,
   checkParadigmAnswer,
   computeWorkCoverage,
+  createGrammarMatcher,
   formatInterval,
+  grammarFeatureLabel,
+  grammarFeaturesOf,
   highlightSnippet,
   inflectionSignature,
   mergeVocabStatusAfterReview,
@@ -881,5 +884,49 @@ describe("bulk vocabulary status planning", () => {
       { lemmaId: 2, prevStatus: VOCAB_KNOWN, status: VOCAB_LEARNING },
       { lemmaId: 3, prevStatus: VOCAB_KNOWN, status: VOCAB_FAMILIAR },
     ]);
+  });
+});
+
+describe("grammar feature tracking", () => {
+  const aoristOpt = "VERB Mood=Opt|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Mid";
+  const imperfect = "VERB Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act";
+  const aoristPart = "VERB Case=Nom|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part|Voice=Mid,Pass";
+  const label = (key: string) => grammarFeatureLabel(key, (m) => grcPack.describeMorph(m));
+
+  test("a Greek tense key carries its aspect, so the aorist never matches the imperfect", () => {
+    const aorist = grammarFeaturesOf(aoristOpt).find((k) => k.includes("Tense"))!;
+    expect(label(aorist)).toBe("aorist");
+    const isAorist = createGrammarMatcher([aorist]);
+    expect(isAorist(aoristOpt)).toBe(true);
+    expect(isAorist(aoristPart)).toBe(true);
+    expect(isAorist(imperfect)).toBe(false);
+  });
+
+  test("tracking the optative marks optatives of any verb and nothing else", () => {
+    const isOptative = createGrammarMatcher(["Mood=Opt"]);
+    expect(label("Mood=Opt")).toBe("optative");
+    expect(isOptative(aoristOpt)).toBe(true);
+    expect(isOptative("VERB Mood=Opt|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act")).toBe(true);
+    expect(isOptative(imperfect)).toBe(false);
+    expect(isOptative("NOUN Case=Dat|Gender=Fem|Number=Plur")).toBe(false);
+  });
+
+  test("a form the edition leaves ambiguous counts for each of its readings", () => {
+    expect(createGrammarMatcher(["Voice=Mid"])(aoristPart)).toBe(true);
+    expect(createGrammarMatcher(["Voice=Pass"])(aoristPart)).toBe(true);
+    expect(createGrammarMatcher(["Voice=Act"])(aoristPart)).toBe(false);
+  });
+
+  test("a search for several features requires all of them", () => {
+    const aoristParticiple = createGrammarMatcher(["Aspect=|Tense=Past", "VerbForm=Part"], true);
+    expect(aoristParticiple(aoristPart)).toBe(true);
+    expect(aoristParticiple(aoristOpt)).toBe(false);
+  });
+
+  test("a noun's own gender and unmarked values are not offered as grammar to learn", () => {
+    expect(grammarFeaturesOf("NOUN Case=Dat|Gender=Fem|Number=Plur")).toEqual(["Case=Dat", "Number=Plur"]);
+    expect(grammarFeaturesOf(aoristOpt)).not.toContain("VerbForm=Fin");
+    // Old Norse leaves the active voice unsaid, so there is nothing to label.
+    expect(grammarFeatureLabel("Voice=Act", (m) => nonPack.describeMorph(m))).toBe("");
   });
 });

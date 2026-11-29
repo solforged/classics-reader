@@ -15,7 +15,7 @@ import {
 } from "../manuscript";
 import { activeDisplayScript, applyDisplayScript, loadLanguagePack, readOriginalText } from "../packs";
 import type { AnalysisSummary } from "../protocol";
-import { esc, renderRowHtml, renderWordPanelBody } from "../render";
+import { esc, grammarChipTitle, renderRowHtml, renderWordPanelBody } from "../render";
 import {
   appState,
   getManuscriptEnabled,
@@ -30,7 +30,15 @@ import {
   toast,
   type ReadingMode,
 } from "../state";
-import { VOCAB_KNOWN, VOCAB_LEARNING, VOCAB_NEW, type VocabStatus } from "../study";
+import {
+  createGrammarMatcher,
+  learningGrammarKeys,
+  nextGrammarStatus,
+  VOCAB_KNOWN,
+  VOCAB_LEARNING,
+  VOCAB_NEW,
+  type VocabStatus,
+} from "../study";
 
 const CHUNK_SIZE = 45;
 
@@ -87,6 +95,19 @@ export async function renderWorkView(
   const analysesCache: Record<number, AnalysisSummary> = { ...initialChunk.analyses };
   const vocabStatuses: Record<number, VocabStatus> = { ...meta.vocabStatuses };
   const bookmarks = new Set(meta.bookmarkedCites);
+  const grammarStatuses: Record<string, VocabStatus> = { ...meta.grammar };
+  let grammarMatch = createGrammarMatcher(learningGrammarKeys(grammarStatuses));
+
+  /** Flags tokens with a reading in grammar being learned (`data-g`), whatever the word's own status. */
+  const markGrammar = (scope: ParentNode) => {
+    scope.querySelectorAll<HTMLElement>(".w[data-a]").forEach((el) => {
+      const hit = (el.dataset.a ?? "").split(" ").some((id) => {
+        const an = id ? analysesCache[Number(id)] : undefined;
+        return Boolean(an && grammarMatch(an.morph));
+      });
+      el.toggleAttribute("data-g", hit);
+    });
+  };
 
   // Outline HTML
   const outlineHtml = hasOutline
@@ -207,6 +228,7 @@ export async function renderWorkView(
   const loadNextBtn = document.getElementById("load-next-btn") as HTMLButtonElement;
 
   applyDisplayScript(root, readerId, pack);
+  markGrammar(textEl);
   if (isManuscriptReader) decorateManuscriptText(readerId, textEl, slug);
 
   const setDeskOutline = (open: boolean) => {
@@ -375,6 +397,7 @@ export async function renderWorkView(
       paradigms: result.paradigms,
       vocab: result.vocab,
       cards: result.cards,
+      grammar: grammarStatuses,
       showTranslit,
     });
     applyDisplayScript(scholiaEl, readerId, pack);
@@ -393,6 +416,28 @@ export async function renderWorkView(
   // Delegate familiarity & save-card actions inside scholia margin.
   scholiaBody.addEventListener("click", async (e) => {
     const target = e.target as HTMLElement;
+    const chip = target.closest<HTMLButtonElement>("[data-gfeat]");
+    if (chip) {
+      const feat = chip.dataset.gfeat!;
+      const label = chip.dataset.glabel!;
+      const status = nextGrammarStatus(grammarStatuses[feat] ?? VOCAB_NEW);
+      await db.call("setGrammarStatus", { lang: meta.langCode, feat, status });
+      if (status === VOCAB_NEW) delete grammarStatuses[feat];
+      else grammarStatuses[feat] = status;
+      scholiaBody.querySelectorAll<HTMLButtonElement>(`[data-gfeat="${CSS.escape(feat)}"]`).forEach((b) => {
+        b.dataset.gstate = String(status);
+        b.setAttribute("aria-pressed", String(status !== VOCAB_NEW));
+        b.title = grammarChipTitle(label, status);
+      });
+      grammarMatch = createGrammarMatcher(learningGrammarKeys(grammarStatuses));
+      markGrammar(textEl);
+      toast(
+        status === VOCAB_LEARNING
+          ? `Learning the ${label}${marksOn ? "" : ": turn on Marks (m) to see it in the text"}`
+          : status === VOCAB_KNOWN ? `Marked the ${label} known` : `Stopped tracking the ${label}`,
+      );
+      return;
+    }
     const statusBtn = target.closest<HTMLButtonElement>("[data-set-status]");
     if (statusBtn) {
       const group = statusBtn.closest<HTMLElement>(".vocab-pills")!;
@@ -464,6 +509,7 @@ export async function renderWorkView(
           renderRowHtml(r, meta.site, pack, activeSideIds, analysesCache, vocabStatuses, bookmarks.has(r.cite), meta.work),
         ).join("");
         applyDisplayScript(frag, readerId, pack);
+        markGrammar(frag);
         textEl.append(...frag.childNodes);
         if (isManuscriptReader) decorateManuscriptText(readerId, textEl, slug);
         loadedEnd += chunk.rows.length;
@@ -479,6 +525,7 @@ export async function renderWorkView(
           renderRowHtml(r, meta.site, pack, activeSideIds, analysesCache, vocabStatuses, bookmarks.has(r.cite), meta.work),
         ).join("");
         applyDisplayScript(frag, readerId, pack);
+        markGrammar(frag);
         textEl.prepend(...frag.childNodes);
         if (isManuscriptReader) decorateManuscriptText(readerId, textEl, slug);
         loadedStart = prevStart;
@@ -510,6 +557,7 @@ export async function renderWorkView(
         renderRowHtml(r, meta.site, pack, activeSideIds, analysesCache, vocabStatuses, bookmarks.has(r.cite), meta.work),
       ).join("");
       applyDisplayScript(textEl, readerId, pack);
+      markGrammar(textEl);
       if (isManuscriptReader) decorateManuscriptText(readerId, textEl, slug);
       loadPrevBar.hidden = loadedStart === 0;
       loadNextBar.hidden = loadedEnd >= meta.rowCount;

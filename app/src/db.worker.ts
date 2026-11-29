@@ -90,6 +90,7 @@ import type {
 import {
   buildParadigmDrill,
   computeWorkCoverage,
+  createGrammarMatcher,
   inflectionSignature,
   mergeVocabStatusAfterReview,
   morphDrillTier,
@@ -704,6 +705,15 @@ function loadUserVocabMap(langCode: string): Map<string, VocabStateRecord> {
     });
   }
   return map;
+}
+
+/** Grammar feature key -> status for the features a learner tracks in this language. */
+function loadGrammarStatuses(langCode: string): Record<string, VocabStatus> {
+  const out: Record<string, VocabStatus> = {};
+  for (const r of queryRows<{ feat: string; status: number }>(userDb, "SELECT feat, status FROM grammar WHERE lang = ?", [langCode])) {
+    out[r.feat] = r.status as VocabStatus;
+  }
+  return out;
 }
 
 function firstTranslationText(trText: string | null): string | null {
@@ -1325,6 +1335,7 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
         : null,
       bookmarkedCites,
       vocabStatuses,
+      grammar: loadGrammarStatuses(langCode),
     };
   },
 
@@ -1888,6 +1899,23 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     return getVocabState(lang, lemma, homograph);
   },
 
+  getGrammarStatuses({ lang }): Record<string, VocabStatus> {
+    return loadGrammarStatuses(lang);
+  },
+
+  setGrammarStatus({ lang, feat, status }): void {
+    if (status === VOCAB_NEW) {
+      execSql(userDb, "DELETE FROM grammar WHERE lang = ? AND feat = ?", [lang, feat]);
+      return;
+    }
+    execSql(
+      userDb,
+      "INSERT INTO grammar (lang, feat, status, updated_at) VALUES (?, ?, ?, ?) "
+      + "ON CONFLICT(lang, feat) DO UPDATE SET status = excluded.status, updated_at = excluded.updated_at",
+      [lang, feat, status, Date.now()],
+    );
+  },
+
   bulkSetVocabStatus({ readerId, status = VOCAB_KNOWN, onlyNew = false, lemmaIds, workSlug, cite, restore }): { changes: BulkVocabChange[] } {
     const corpusFile = `corpus-${readerId}.db`;
     const corpusDb = getPackDb(corpusFile);
@@ -2381,7 +2409,7 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     });
   },
 
-  getMorphDrills({ readerId, workSlug, upos, vocabFocus = "all", limit = 10, seed }): MorphDrillSet {
+  getMorphDrills({ readerId, workSlug, upos, vocabFocus = "all", grammar, limit = 10, seed }): MorphDrillSet {
     const empty: MorphDrillSet = { items: [], morphsByUpos: {} };
     const corpusFile = `corpus-${readerId}.db`;
     const corpusDb = getPackDb(corpusFile);
@@ -2389,6 +2417,9 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     const langCode = meta.lang_code!;
     const rng = mulberry32(seed ?? Date.now());
     const allowedUpos = upos?.length ? new Set(upos) : null;
+    const grammarMatch = grammar?.length ? createGrammarMatcher(grammar) : null;
+    /** Morphs a prompt may test when a grammar filter is set; every morph still serves as a distractor. */
+    const targetMorphIds = grammarMatch ? new Set<number>() : null;
 
     const morphById = new Map<number, { ud: string; upos: string }>();
     const morphsByUpos = new Map<string, string[]>();
@@ -2397,11 +2428,12 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
       if (!sig) continue;
       if (allowedUpos && !allowedUpos.has(sig.upos)) continue;
       morphById.set(m.id, { ud: m.ud, upos: sig.upos });
+      if (grammarMatch?.(m.ud)) targetMorphIds!.add(m.id);
       const list = morphsByUpos.get(sig.upos);
       if (list) list.push(m.ud);
       else morphsByUpos.set(sig.upos, [m.ud]);
     }
-    if (!morphById.size) return empty;
+    if (!morphById.size || targetMorphIds?.size === 0) return empty;
 
     const userVocab = loadUserVocabMap(langCode);
     const lemmaById = new Map<number, { lemma: string; homograph: string; upos: string; gloss: string; status: VocabStatus }>();
@@ -2470,7 +2502,7 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
       const tok = tokensOf(row)[tokIdx];
       if (!tok || tok.analyses.length !== 1) return;
       const analysis = analysisById.get(tok.analyses[0]!);
-      if (!analysis) return;
+      if (!analysis || (targetMorphIds && !targetMorphIds.has(analysis.morphId))) return;
       const pairKey = `${analysis.lemmaId}:${analysis.morphId}`;
       if (seenPairs.has(pairKey)) return;
       seenPairs.add(pairKey);
@@ -2532,7 +2564,38 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
       visitLocs(lookupLocs, "lookup");
     }
 
-    if (candidates.length < maxCandidates) {
+    if (candidates.length < maxCandidates && targetMorphIds) {
+      // A wanted form may be rare (the optative): walk only occurrences of lemmas that have it, a batch of rows at a time.
+      const lemmaIds = [...new Set([...analysisById.values()].filter((a) => targetMorphIds.has(a.morphId)).map((a) => a.lemmaId))];
+      const positions: { rowId: number; tokIdx: number }[] = [];
+      for (let i = 0; i < lemmaIds.length; i += 400) {
+        const slice = lemmaIds.slice(i, i + 400);
+        const postingRows = queryRows<{ postings: Uint8Array }>(
+          corpusDb,
+          `SELECT postings FROM lemma_postings WHERE lemma_id IN (${slice.map(() => "?").join(",")})`
+          + (targetWorkId !== undefined ? " AND work_id = ?" : ""),
+          targetWorkId !== undefined ? [...slice, targetWorkId] : slice,
+        );
+        for (const pr of postingRows) {
+          for (const p of decodePostings(asBytes(pr.postings))) positions.push({ rowId: p.rowId, tokIdx: p.tokIdx });
+        }
+      }
+      shuffleInPlace(positions, rng);
+      for (let i = 0; i < positions.length && candidates.length < maxCandidates; i += 400) {
+        const batch = positions.slice(i, i + 400);
+        const rowIds = [...new Set(batch.map((p) => p.rowId))];
+        const rowMap = new Map(queryRows<DrillRow>(
+          corpusDb,
+          `SELECT id, work_id, ord, cite, src_text, tr_text, layout_json, tok_blob FROM rows WHERE id IN (${rowIds.map(() => "?").join(",")})`,
+          rowIds,
+        ).map((r) => [r.id, r]));
+        for (const p of batch) {
+          const row = rowMap.get(p.rowId);
+          if (row) addCandidate(row, p.tokIdx, "sample");
+          if (candidates.length >= maxCandidates) break;
+        }
+      }
+    } else if (candidates.length < maxCandidates) {
       const sampledIds = shuffleInPlace(allRowIds, rng).slice(0, maxSampleRows);
       const sampledMap = new Map<number, DrillRow>();
       for (let i = 0; i < sampledIds.length; i += 400) {

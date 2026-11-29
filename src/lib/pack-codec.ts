@@ -162,6 +162,14 @@ CREATE TABLE IF NOT EXISTS cards (
 );
 CREATE INDEX IF NOT EXISTS idx_cards_lemma ON cards(lang, lemma, homograph);
 
+CREATE TABLE IF NOT EXISTS grammar (
+  lang TEXT NOT NULL,
+  feat TEXT NOT NULL,
+  status INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  PRIMARY KEY (lang, feat)
+) WITHOUT ROWID;
+
 CREATE TABLE IF NOT EXISTS progress (
   corpus_id TEXT NOT NULL,
   work_slug TEXT NOT NULL,

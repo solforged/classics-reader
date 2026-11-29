@@ -40,6 +40,8 @@
   --accent-soft: rgb(38 70 109 / 0.085);
   --accent-line: rgb(38 70 109 / 0.36);
   --mark-learning: #9a6c2e;
+  --mark-grammar: rgb(70 140 105 / 0.2);
+  --mark-grammar-fg: #2f6e4f;
   --hit: #efe5b8;
   --ok: #2e6949;
   --err: #8e3531;
@@ -62,6 +64,8 @@
   --accent-soft: rgb(138 176 216 / 0.13);
   --accent-line: rgb(138 176 216 / 0.4);
   --mark-learning: #c89a58;
+  --mark-grammar: rgb(110 185 145 / 0.2);
+  --mark-grammar-fg: #7fbf9a;
   --hit: #4b421c;
   --ok: #68aa84;
   --err: #d17773;
@@ -1272,6 +1276,9 @@ body.marks-on .w[data-s="1"] {
   text-underline-offset: 0.22em;
   text-decoration-thickness: 1.2px;
 }
+/* Grammar being learned (the optative, the dative) in any word: a low highlighter band, beside the word marks */
+body.marks-on .w[data-g] { box-shadow: inset 0 -0.38em var(--mark-grammar); }
+body.marks-on .w[data-g].is-active { box-shadow: inset 0 -1.5px var(--accent), inset 0 -0.38em var(--mark-grammar); }
 
 /* Reading modes: Parallel (default), Veil (progressive translation peek), Source */
 body.mode-source .col.translation { display: none; }
@@ -1542,6 +1549,28 @@ body.mode-veil .row.is-peeked .col.translation {
 }
 .card-save-btn:hover { color: var(--accent); }
 .card-save-btn.is-saved { color: var(--accent); font-weight: 500; }
+
+.gchips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.5rem;
+  margin: 0.3rem 0 0.2rem;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+}
+.gchips-label { color: var(--faint); }
+.gchip {
+  color: var(--muted);
+  padding: 0.04rem 0.4rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  transition: color 120ms, border-color 120ms, background 120ms;
+}
+.gchip:hover { color: var(--fg); border-color: var(--muted); }
+.gchip[data-gstate="1"] { color: var(--mark-grammar-fg); background: var(--mark-grammar); border-color: transparent; font-weight: 500; }
+.gchip[data-gstate="3"] { color: var(--accent); border-color: var(--accent-line); }
+.gchip[data-gstate="3"]::before { content: "✓ "; }
 
 /* Dictionary rendering inside scholia & lemma pages */
 .dict { margin-top: 0.5rem; }
