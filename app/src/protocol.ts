@@ -139,6 +139,27 @@ export interface WorkRowsChunk {
   analyses: Record<number, AnalysisSummary>;
 }
 
+/** A word of one stretch of a work, for learning before reading it. */
+export interface SectionWord {
+  lemmaId: number;
+  lemma: string;
+  homograph: string;
+  /** The lemma's own analysis, for its word class label. */
+  morph: string;
+  gloss: string;
+  /** Occurrences in the section. */
+  sectionCount: number;
+  /** Occurrences in the whole reader. */
+  count: number;
+}
+
+export interface SectionVocab {
+  /** Running words (tokens with an analysis) in the section. */
+  tokens: number;
+  /** Most frequent in the section first. */
+  words: SectionWord[];
+}
+
 export interface VocabStateRecord {
   lang: string;
   lemma: string;
@@ -432,6 +453,8 @@ export interface WorkerMethods {
   getWorkMeta: (args: { readerId: string; packId: string; slug: string }) => WorkMetaData;
   getWorkRows: (args: { readerId: string; slug: string; startOrd: number; limit: number }) => WorkRowsChunk;
   findRowOrd: (args: { readerId: string; slug: string; cite: string }) => { ord: number; cite: string; line?: number } | null;
+  /** Words of the rows with `fromOrd <= ord < toOrd`. */
+  getSectionVocab: (args: { readerId: string; slug: string; fromOrd: number; toOrd: number }) => SectionVocab;
   lookupWord: (args: {
     readerId: string;
     packId: string;
