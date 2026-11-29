@@ -63,6 +63,7 @@ export const READERS = {
   machiavelli: { pack: "ita", section: "classics" },
   muqaddimah: { pack: "ara", section: "classics" },
   nibelungen: { pack: "gmh", section: "classics" },
+  german: { pack: "deu", section: "classics" },
   shahnameh: { pack: "fas", section: "classics" },
   spanish: { pack: "osp", section: "classics" },
   altertum: { pack: "deu", section: "scholarship" },
