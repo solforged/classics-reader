@@ -1,7 +1,8 @@
 // Builds the Old English edition into generated/oldenglish/. Run `READER=oldenglish bun run fetch` first.
 // The Old English is ISWOC's text and annotation: Apollonius of Tyre by chapter (translated by Thorpe, cut at the
-// chapters: alignment.ts) and the Gospel of Mark by verse (the King James Version). Every token's lemma is matched to
-// a Bosworth–Toller entry, or to Wiktionary's for words it lacks (packs/ang/build/lexicon.ts).
+// chapters: alignment.ts) and the Gospel of Mark by verse (the King James Version). Every reading is explained by
+// Bosworth–Toller, Wiktionary, the names dictionary, or the work's own glossary.
+// Beowulf uses Slade's facing edition and a contextual annotation based on the Electronic Beowulf glossary.
 import { join } from "node:path";
 import type { Article, DictHit } from "../../src/lib/dict";
 import { parseMorph } from "../../src/lib/morph";
@@ -15,10 +16,16 @@ import type { OldEnglishParadigm } from "../../packs/ang/paradigm";
 import { AnalysisTable } from "../../scripts/core/analyses";
 import { parseKjvBook } from "../../scripts/core/kjv";
 import { Concordance, Outputs, statsLine } from "../../scripts/core/outputs";
+import { mergeDictRecords } from "../../scripts/core/pack";
 import { parseProiel, proielPieces, type ProielDivision, type ProielToken } from "../../scripts/core/proiel";
 import type { Analysis, Piece, Row, SourceUnit, TextUnit, Work } from "../../scripts/core/types";
 import { MISSING_VERSES, splitThorpe, type Paragraph } from "./alignment";
 import { CACHE } from "./fetch";
+import { buildBeowulf } from "./lib/beowulf";
+import { readGlossary } from "./lib/beowulf-glossary";
+import { createBeowulfWords } from "./lib/beowulf-words";
+import { addWorkDictionary, dictionaryConcordance } from "./lib/dictionary";
+import { parseSlade } from "./lib/slade";
 import { parseThorpe } from "./lib/thorpe";
 import { NAMES } from "./names";
 import { site } from "./site";
@@ -27,7 +34,9 @@ const read = (rel: string) => Bun.file(join(CACHE, rel)).text();
 const esc = (text: string): string => text.replace(/&/gu, "&amp;").replace(/</gu, "&lt;").replace(/>/gu, "&gt;");
 
 const wiktionary = await read("wiktionary.jsonl");
-const lexicon = new Lexicon(new BtDictionary(readBtCsv(await read("bosworth-toller.csv"))), new Wiktionary(wiktionary));
+const bt = new BtDictionary(readBtCsv(await read("bosworth-toller.csv")));
+const wikt = new Wiktionary(wiktionary);
+const lexicon = new Lexicon(bt, wikt);
 const apt = parseProiel(await read("iswoc/apt.xml"));
 const wscp = parseProiel(await read("iswoc/wscp.xml"));
 const thorpe = parseThorpe(await read("thorpe.json"));
@@ -182,15 +191,9 @@ const MARK_INTRO = [
     `${MISSING_VERSES.at(-1)}, so only the English shows for those.`,
 ];
 
-const works = [buildApollonius(), buildMark()];
-if (works.map((work) => work.slug).join() !== site.works.map((w) => w.slug).join()) {
-  throw new Error("The site lists other works than Apollonius of Tyre and Mark");
-}
+const prose = [buildApollonius(), buildMark()];
 const unused = lexicon.unused();
 if (unused.length) throw new Error(`Exception tables that no token used: ${unused.join(", ")}`);
-if (lexicon.problems.length) {
-  throw new Error(`Lemmas to add to FIXES, SPELLINGS or WITHOUT_ENTRY (packs/ang/build/lemmas.ts):\n${[...new Set(lexicon.problems)].join("\n")}`);
-}
 
 // Every name has a line in the names glossary, and every line a name.
 const described = new Map(Object.entries(NAMES).map(([lemma, gloss]) => [ang.fold(lemma), gloss]));
@@ -199,22 +202,45 @@ if (undescribed.length) throw new Error(`Names without a line in names.ts: ${und
 const unnamed = [...described.keys()].filter((key) => !names.has(key));
 if (unnamed.length) throw new Error(`names.ts describes names that no token has: ${unnamed.join(", ")}`);
 
-const nonNames = coverage.bt + coverage.wikt + coverage.none;
-if (coverage.bt < 0.99 * nonNames) throw new Error(`Only ${coverage.bt} of ${nonNames} words that are not names have a Bosworth–Toller entry`);
+const native = coverage.bt + coverage.wikt + coverage.none;
+if (coverage.bt <= 0.99 * native) throw new Error(`Primary lookup found only ${coverage.bt} of ${native} native prose readings in Bosworth–Toller`);
 
-// Dictionary records for every lemma: Bosworth–Toller's or Wiktionary's entries, and the names glossary.
-const records = lexicon.records();
-for (const [key, name] of names) {
-  const hit: DictHit = records.get(key) ?? { entries: {} };
-  const article: Article = { head: name.lemma, works: [...name.works], sections: [{ senses: [{ gloss: esc(described.get(key)!) }] }] };
-  records.set(key, { ...hit, entries: { ...hit.entries, names: [article] } });
+const glossaryXml = new TextDecoder("iso-8859-1").decode(await Bun.file(join(CACHE, "beowulf-gloss.xml")).arrayBuffer());
+const overrideFiles = await Promise.all(["1", "1062", "2123"].map(async (start) => {
+  const path = `data/beowulf/${start}.tsv`;
+  return { path, text: await Bun.file(join(import.meta.dir, path)).text() };
+}));
+const beowulfWords = createBeowulfWords(readGlossary(glossaryXml), overrideFiles, bt, wikt);
+const beowulf = buildBeowulf(parseSlade(await read("beowulf.html")), beowulfWords);
+const glossaryFiles = await Promise.all(["nouns-a-g", "nouns-h-r", "nouns-s-th", "modifiers", "verbs-function", "names"].map(async (name) => {
+  const path = `data/beowulf/lexicon/${name}.tsv`;
+  return { path, text: await Bun.file(join(import.meta.dir, path)).text() };
+}));
+const proseFiles = await Promise.all(["content", "function", "foreign"].map(async (name) => {
+  const path = `data/prose/lexicon/${name}.tsv`;
+  return { path, text: await Bun.file(join(import.meta.dir, path)).text(), ...(name === "foreign" ? { foreign: true as const } : {}) };
+}));
+const works = [...prose, beowulf];
+if (works.map((work) => work.slug).join() !== site.works.map((work) => work.slug).join()) {
+  throw new Error("The Old English build and site list different works");
 }
-const glossFor = (lemma: string, morph: string): string => {
-  const upos = parseMorph(morph).upos;
-  return (upos === "PROPN" ? described.get(ang.fold(lemma)) : undefined) ?? lexicon.gloss(lemma, upos);
-};
 
-// Inflection tables: Wiktionary's, with the forms ISWOC attests in the texts.
+// Keep the primary prose lookup separate until its senses have been checked: poem records may use other spellings.
+const proseRecords = lexicon.records();
+for (const [key, name] of names) {
+  const hit: DictHit = proseRecords.get(key) ?? { entries: {} };
+  const article: Article = { head: name.lemma, works: [...name.works], sections: [{ senses: [{ gloss: esc(described.get(key)!) }] }] };
+  proseRecords.set(key, { ...hit, entries: { ...hit.entries, names: [article] } });
+}
+const records = new Map<string, DictHit>();
+mergeDictRecords(records, proseRecords);
+mergeDictRecords(records, beowulfWords.records);
+const poemDictionary = addWorkDictionary("beowulf", [beowulf], glossaryFiles, records, bt, wikt);
+const proseDictionary = addWorkDictionary("prose", prose, proseFiles, proseRecords, bt, wikt);
+mergeDictRecords(records, proseRecords);
+const { glossFor, classFor } = dictionaryConcordance(proseDictionary, poemDictionary);
+
+// Only contextual readings attest forms: the ISWOC and Beowulf annotations.
 const paradigms = new ParadigmBuilder();
 for (const work of works) {
   for (const analysis of work.analyses) paradigms.use(analysis);
@@ -236,15 +262,19 @@ const outputs = new Outputs(site.id);
 await outputs.reset();
 const concordance = new Concordance(site.sides);
 for (const work of works) await outputs.writeWork(work);
-for (const work of works) console.log(statsLine(work.slug, work.rows.length, concordance.addWork(work.slug, work.rows, work.analyses)));
+for (const work of prose) console.log(statsLine(work.slug, work.rows.length, concordance.addWork(work.slug, work.rows, work.analyses)));
+const proseConcordanceSize = concordance.size;
+const poemCounts = concordance.addWork(beowulf.slug, beowulf.rows, beowulf.analyses);
+console.log(`beowulf: ${beowulf.rows.length} lines, ${poemCounts.words} words; ` +
+  `annotated ${poemCounts.annotated}, dictionary hits ${poemCounts.parsed} (${beowulf.analyses.length} analyses checked)`);
 await outputs.writeShards("lex", records);
 await outputs.writeShards("para", tables);
-await concordance.write(outputs, glossFor);
+await concordance.write(outputs, glossFor, classFor);
 
 const percent = (n: number, of: number) => `${((100 * n) / of).toFixed(2)}%`;
-console.log(`words that are not names: ${nonNames}; Bosworth–Toller ${coverage.bt} (${percent(coverage.bt, nonNames)}), ` +
-  `Wiktionary ${coverage.wikt}, without an entry ${coverage.none}; names ${coverage.names}, Latin ${coverage.foreign}; ` +
-  `written forms of two words: ${coverage.joined}`);
-console.log(`labelled morphologies: ${labelled.size}; lemmas with a dictionary record: ${records.size}; concordance lemmas: ${concordance.size}`);
+console.log(`prose: ${native + coverage.names + coverage.foreign} readings with substantive senses ` +
+  `(${native} native, ${coverage.names} names, ${coverage.foreign} foreign); ${coverage.joined} joined written forms`);
+console.log(`prose primary lookup: Bosworth–Toller ${coverage.bt} of ${native} native readings (${percent(coverage.bt, native)})`);
+console.log(`prose: labelled morphologies ${labelled.size}; dictionary keys ${proseRecords.size}; concordance lemmas ${proseConcordanceSize}`);
 console.log(`lemmas found only with or without the prefix ge-: ${lexicon.prefixed.length}`);
 console.log(`inflection tables: ${tableCount("wiktionary")} from Wiktionary, ${tableCount("edition")} of attested forms only`);

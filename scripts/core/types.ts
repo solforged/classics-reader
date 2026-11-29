@@ -54,7 +54,7 @@ export interface TextUnit {
 export type SideUnits = SourceUnit[] | TextUnit[];
 
 /** Source of a word analysis. e = the edition's own annotation for this occurrence;
- * a = attested elsewhere in the annotated edition with this spelling; w = Wiktionary form table;
+ * a = matching form attested elsewhere; w = dictionary candidate (Wiktionary inflected form or a headword match);
  * n = proper-name match from a names index (Bellows's for the Edda); its morph carries case and number only when
  * the written form matches a cell of the name's table. */
 export type AnalysisSource = "e" | "a" | "w" | "n";

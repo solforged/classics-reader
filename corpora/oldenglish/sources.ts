@@ -17,6 +17,10 @@
 // Wiktionary's Old English entries as kaikki.org extracts them, CC BY-SA 4.0. kaikki.org regenerates the file from
 // Wiktionary's dumps, so the file at this URL is likely to change: the hash pins the extract this build was made
 // with, and the fetch fails when upstream has moved on.
+//
+// Benjamin Slade's diacritically marked Beowulf and facing translation (22 June 2022), CC BY 4.0.
+// The separate manuscript-image permissions do not cover reuse here; the reader imports only text.
+export const BEOWULF_URL = "https://heorot.dk/beowulf-rede-text.html";
 export const ISWOC_COMMIT = "525cee4fb40590d7d514376c11acaed1bdd91c15";
 
 /** Wikisource's revision id of each proofread page of Thorpe's translation (index "…Apollonius of Tyre.djvu"), pages 37–60. */
@@ -44,6 +48,12 @@ export const SOURCES: Readonly<Record<string, readonly [string, string]>> = {
   "wiktionary.jsonl": [
     "https://kaikki.org/dictionary/Old%20English/kaikki.org-dictionary-OldEnglish.jsonl",
     "0a2204a8246f4f8adf44ae11ba06a760aa45b62f8f67df4b2747bf4e8dc0802f",
+  ],
+  "beowulf.html": [BEOWULF_URL, "e43e5f09aa70e277639f4ed231a51e08365602222f5a55626cf378303b6f3f60"],
+  // Electronic Beowulf 5 (ed. Kevin Kiernan): occurrence-level grammatical evidence, not glossary prose.
+  "beowulf-gloss.xml": [
+    "https://ebeowulf.uky.edu/eBeowulf/CD/js/json/gloss-info.xml",
+    "e8ff2190aaf4d1d0ef826c93e6b4faf11fe957f9a07627d38d4eee2bd4dbc541",
   ],
 };
 
