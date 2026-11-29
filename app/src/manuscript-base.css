@@ -1,0 +1,403 @@
+/* Shared Manuscript / Period-Press structural layout layer.
+   Lazy-loaded once when opening any styled edition. Individual themes supply palettes, fonts,
+   and tradition-specific bookcraft flourishes via CSS custom properties and :root[data-manuscript="<theme>"]. */
+
+/* Hidden completely in Critical Edition mode (zero layout footprint) */
+:root:not([data-manuscript]) .ms-only {
+  display: none !important;
+}
+:root:not([data-manuscript]) .ms-init,
+:root:not([data-manuscript]) .ms-init-box,
+:root:not([data-manuscript]) .ms-init-letter,
+:root:not([data-manuscript]) .ms-init-punct {
+  display: inline;
+  all: unset;
+}
+
+/* Defaults overridden by each edition theme */
+:root[data-manuscript] {
+  --ms-display: var(--serif);
+  --ms-grain-opacity: 0.034;
+  --ms-grain-opacity-dark: 0.028;
+  --ms-plate-sepia: 0.3;
+  --ms-plate-contrast: 1.06;
+  --ms-plate-dark-sepia: 0.32;
+}
+
+/* Subtle procedural paper-tooth grain (0 image bytes) */
+:root[data-manuscript] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: var(--ms-grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root[data-theme="dark"][data-manuscript] body::before {
+  opacity: var(--ms-grain-opacity-dark);
+}
+
+/* Soft folio edge atmosphere */
+:root[data-manuscript] body {
+  background-image: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--bg) 62%, transparent), color-mix(in srgb, var(--surface) 44%, transparent) 120%);
+  background-attachment: fixed;
+}
+
+/* ------------------------------------------------------------------ Top Bar */
+:root[data-manuscript] .topbar {
+  border-bottom: 1px solid var(--rule);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--ms-illum-2) 18%, transparent);
+}
+
+/* ------------------------------------------------------------------ Engraved / Woodblock Plates */
+:root[data-manuscript] .ms-woodcut-frame {
+  margin: 0;
+  padding: 5px;
+  background: color-mix(in srgb, var(--bg) 66%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--ms-illum) 44%, var(--rule));
+  box-shadow:
+    inset 0 0 0 2px var(--bg),
+    inset 0 0 0 3px color-mix(in srgb, var(--ms-illum-2) 44%, var(--rule));
+}
+:root[data-manuscript] .ms-woodcut-frame.is-unframed {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+:root[data-manuscript] .ms-woodcut-frame.is-medallion {
+  padding: 6px;
+  border-color: color-mix(in srgb, var(--ms-illum-2) 60%, var(--rule));
+  box-shadow:
+    inset 0 0 0 2px var(--bg),
+    inset 0 0 0 3.5px color-mix(in srgb, var(--ms-illum) 52%, var(--rule));
+}
+:root[data-manuscript] .ms-plate-btn {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+  text-align: left;
+}
+:root[data-manuscript] .ms-woodcut {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+  filter: sepia(var(--ms-plate-sepia)) contrast(var(--ms-plate-contrast));
+  opacity: 0.92;
+  transition: opacity 150ms ease;
+}
+:root[data-manuscript] .ms-plate-btn:hover .ms-woodcut {
+  opacity: 0.99;
+}
+:root[data-theme="dark"][data-manuscript] .ms-woodcut-frame {
+  background: color-mix(in srgb, var(--surface) 75%, var(--bg));
+  border-color: color-mix(in srgb, var(--ms-illum-2) 46%, var(--rule));
+}
+:root[data-theme="dark"][data-manuscript] .ms-woodcut-frame.is-unframed {
+  background: transparent;
+}
+:root[data-theme="dark"][data-manuscript] .ms-woodcut {
+  mix-blend-mode: screen;
+  filter: invert(0.88) sepia(var(--ms-plate-dark-sepia)) saturate(0.75) contrast(1.05);
+  opacity: 0.84;
+}
+
+/* ------------------------------------------------------------------ Reading Desk Colophon */
+:root[data-manuscript] .work-colophon {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(20.5rem, 42%);
+  align-items: center;
+  gap: 0.9rem 2rem;
+  padding-bottom: 1.15rem;
+  margin-bottom: 0.35rem;
+  border-bottom: 0;
+}
+:root[data-manuscript] .work-colophon:not(:has(.ms-woodcut-frame)) {
+  grid-template-columns: 1fr;
+}
+:root[data-manuscript] .work-colophon-text {
+  min-width: 0;
+}
+:root[data-manuscript] .work-colophon-kicker {
+  font-family: var(--ms-display);
+  font-variant-caps: small-caps;
+  letter-spacing: 0.08em;
+  font-size: 0.88rem;
+  color: var(--ms-rubric);
+}
+:root[data-manuscript] .work-colophon h1 {
+  font-family: var(--ms-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 3.7vw, 2.65rem);
+  line-height: 1.14;
+}
+:root[data-manuscript] .work-colophon .english {
+  font-family: var(--ms-display);
+  font-style: italic;
+  font-size: 1.12rem;
+  color: color-mix(in srgb, var(--fg) 76%, var(--muted));
+  margin-top: 0.28rem;
+}
+:root[data-manuscript] .work-colophon .summary {
+  font-size: 0.93rem;
+  color: var(--muted);
+  margin-top: 0.5rem;
+}
+
+/* Ornamental SVG Divider & Tailpiece */
+:root[data-manuscript] .ms-divider {
+  display: flex;
+  justify-content: center;
+  color: var(--ms-illum);
+  margin: 0.1rem 0 1.25rem;
+}
+:root[data-manuscript] .ms-divider svg {
+  width: min(17.5rem, 74%);
+  height: auto;
+}
+:root[data-manuscript] .ms-tailpiece {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.28rem;
+  color: var(--ms-rubric);
+  margin: 1.85rem 0 0.65rem;
+}
+:root[data-manuscript] .ms-explicit-label {
+  font-family: var(--ms-display);
+  font-style: italic;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--ms-rubric) 84%, var(--muted));
+}
+
+/* ------------------------------------------------------------------ Outline Rail & Facing Text */
+:root[data-manuscript] .outline-rail {
+  border-right: 3px double var(--border);
+  background: color-mix(in srgb, var(--surface) 44%, var(--bg));
+}
+:root[data-manuscript] .outline-label {
+  font-family: var(--ms-display);
+  font-variant-caps: small-caps;
+  color: var(--ms-rubric);
+  font-size: 0.92rem;
+  letter-spacing: 0.06em;
+}
+:root[data-manuscript] .outline-works a[aria-current="page"],
+:root[data-manuscript] .outline-entries a.is-here {
+  color: var(--ms-rubric);
+}
+
+:root[data-manuscript] .row {
+  gap: 0 1.65rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--rule) 34%, transparent);
+}
+:root[data-manuscript] .row:last-child {
+  border-bottom: 0;
+}
+
+/* Vertical plummet / jadwāl ruling separating source and translation (LTR & RTL safe) */
+@media (min-width: 761px) {
+  :root[data-manuscript] .text:not(.single):not([dir="rtl"]) .col.translation {
+    padding-left: 1.5rem;
+    border-left: 1px solid color-mix(in srgb, var(--rule) 52%, transparent);
+  }
+  :root[data-manuscript] .text:not(.single)[dir="rtl"] .col.translation {
+    padding-right: 1.5rem;
+    border-right: 1px solid color-mix(in srgb, var(--rule) 52%, transparent);
+  }
+}
+
+/* Rubrics & gutter citations */
+:root[data-manuscript] .col .rubric {
+  color: var(--ms-rubric);
+  font-weight: 500;
+}
+:root[data-manuscript] .col .rubric .chap {
+  color: var(--ms-illum-2);
+}
+:root[data-manuscript] .row-gutter .cite {
+  font-family: var(--ms-display);
+  font-style: italic;
+  font-size: 0.8rem;
+  color: color-mix(in srgb, var(--ms-rubric) 64%, var(--faint));
+}
+:root[data-manuscript] .row-gutter .cite:hover {
+  color: var(--ms-rubric);
+}
+:root[data-manuscript] .bm-btn.is-saved {
+  color: var(--ms-rubric);
+}
+
+/* Active word ink underline (overridden by Dante's quill wave) */
+:root[data-manuscript] .w.is-active {
+  background: color-mix(in srgb, var(--ms-illum) 11%, transparent);
+  box-shadow: inset 0 -1.5px color-mix(in srgb, var(--ms-rubric) 78%, transparent);
+}
+
+/* Warm parchment veil mode */
+:root[data-manuscript] body.mode-veil .col.translation {
+  opacity: 0.14;
+  filter: blur(2.6px) sepia(0.42);
+}
+:root[data-manuscript] body.mode-veil .row.is-peeked .col.translation {
+  opacity: 1;
+  filter: none;
+}
+@media (hover: hover) {
+  :root[data-manuscript] body.mode-veil .col.translation:hover {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+/* Enhanced historical figures in manuscript / period-press mode */
+:root[data-manuscript] .hist-figure {
+  border-color: color-mix(in srgb, var(--ms-illum) 36%, var(--rule));
+  background: color-mix(in srgb, var(--surface) 64%, var(--bg));
+}
+:root[data-manuscript] .hist-fig-tag {
+  font-family: var(--ms-display);
+  color: var(--ms-rubric);
+}
+:root[data-manuscript] .hist-fig-frame {
+  border-color: color-mix(in srgb, var(--ms-illum-2) 42%, var(--rule));
+  box-shadow: inset 0 0 0 2px var(--bg), inset 0 0 0 3px color-mix(in srgb, var(--rule) 45%, transparent);
+}
+
+/* ------------------------------------------------------------------ Scholia Apparatus Margin */
+:root[data-manuscript] .scholia {
+  border-left: 3px double var(--rule);
+  background: var(--surface);
+}
+:root[data-manuscript] .scholia-head {
+  border-bottom: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--surface-2) 48%, var(--surface));
+}
+:root[data-manuscript] .scholia-head h2 {
+  font-weight: 500;
+  font-size: 1.38rem;
+}
+:root[data-manuscript] .dict h4,
+:root[data-manuscript] .dict h2 {
+  color: var(--ms-rubric);
+  letter-spacing: 0.06em;
+}
+:root[data-manuscript] .name-entry {
+  border-left: 2px solid color-mix(in srgb, var(--ms-illum-2) 70%, var(--rule));
+  padding-left: 0.72rem;
+  margin-top: 0.35rem;
+}
+
+@keyframes ms-ink-reveal {
+  from {
+    opacity: 0.25;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+:root[data-manuscript] .scholia-body .an,
+:root[data-manuscript] .scholia-body .sandhi-strip,
+:root[data-manuscript] .scholia-body .wp-note {
+  animation: ms-ink-reveal 185ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-manuscript] .scholia-body .an,
+  :root[data-manuscript] .scholia-body .sandhi-strip,
+  :root[data-manuscript] .scholia-body .wp-note {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------------ Reader Contents Plates (#/<reader>) */
+:root[data-manuscript] .lib-shell.is-reader .lib-aside {
+  border-right: 3px double var(--border);
+}
+:root[data-manuscript] .reader-aside-title {
+  font-family: var(--ms-display);
+  font-size: 1.95rem;
+  line-height: 1.12;
+}
+:root[data-manuscript] .reader-aside-eyebrow,
+:root[data-manuscript] .lib-kicker {
+  color: var(--ms-rubric);
+}
+:root[data-manuscript] .toc-col-head {
+  border-bottom: 1.5px solid var(--ms-illum);
+}
+:root[data-manuscript] .toc-col-head h2 {
+  font-family: var(--ms-display);
+  font-size: 1.36rem;
+  color: var(--ms-illum);
+}
+:root[data-manuscript] .ms-cantica-plate {
+  display: grid;
+  grid-template-columns: min(21rem, 48%) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem 1.5rem;
+  padding: 1rem 0 1.15rem;
+  border-bottom: 1px solid var(--border);
+}
+:root[data-manuscript] .ms-cantica-rubric {
+  margin: 0 0 0.35rem;
+  font-family: var(--ms-display);
+  font-variant-caps: small-caps;
+  letter-spacing: 0.08em;
+  font-size: 0.9rem;
+  color: var(--ms-rubric);
+}
+:root[data-manuscript] .ms-cantica-intro {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.52;
+  color: var(--muted);
+}
+:root[data-manuscript] .folio-head h1 {
+  font-family: var(--ms-display);
+}
+:root[data-manuscript] .work-foot {
+  border-top: 1px solid var(--rule);
+}
+
+/* ------------------------------------------------------------------ Shared Responsive Rules */
+@media (max-width: 1119px) {
+  :root[data-manuscript] .outline-rail {
+    border-right: 1px solid var(--rule);
+    background: var(--bg);
+  }
+  :root[data-manuscript] .scholia {
+    border-left: 0;
+    border-top: 3px double var(--rule);
+  }
+}
+
+@media (max-width: 900px) {
+  :root[data-manuscript] .lib-shell.is-reader .lib-aside {
+    border-right: 0;
+    border-bottom: 3px double var(--border);
+  }
+}
+
+@media (max-width: 760px) {
+  :root[data-manuscript] .work-colophon {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+  :root[data-manuscript] .work-colophon .ms-woodcut-frame,
+  :root[data-manuscript] .ms-cantica-woodcut {
+    max-width: 22rem;
+  }
+  :root[data-manuscript] .ms-cantica-plate {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+  :root[data-manuscript] .col.translation {
+    padding-top: 0.38rem;
+    border-top: 1px dotted color-mix(in srgb, var(--rule) 50%, transparent);
+  }
+}

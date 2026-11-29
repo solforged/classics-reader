@@ -2,7 +2,7 @@
 import type { LanguagePack } from "../../src/lang/types";
 import { resolveCite, type CiteWork } from "../../src/lib/cite";
 import { db } from "./db.client";
-import { hasManuscript, toggleManuscript } from "./manuscript";
+import { hasManuscript, manuscriptModeLabel, manuscriptModeToast, toggleManuscript } from "./manuscript";
 import { activeDisplayScript, setDisplayScript } from "./packs";
 import { esc, formatBytes } from "./render";
 import {
@@ -55,6 +55,7 @@ export function renderTopbar(options: TopbarOptions): string {
 
   const msSupported = hasManuscript(options.readerId);
   const msOn = msSupported && getManuscriptEnabled();
+  const msLabel = manuscriptModeLabel(options.readerId);
 
   let readingControls = "";
   if (options.reading) {
@@ -68,11 +69,11 @@ export function renderTopbar(options: TopbarOptions): string {
       : "";
     const marksBtn = `<button class="bar-btn wide-only" type="button" id="tb-marks" aria-pressed="${options.reading.marksOn}" title="Subtle underlines on unlearned words (m)">Marks</button>`;
     const msBtn = msSupported
-      ? `<button class="bar-btn wide-only" type="button" id="tb-manuscript" aria-pressed="${msOn}" title="Toggle manuscript illumination">Manuscript</button>`
+      ? `<button class="bar-btn wide-only" type="button" id="tb-manuscript" aria-pressed="${msOn}" title="Toggle ${esc(msLabel.toLowerCase())} style">${esc(msLabel)}</button>`
       : "";
     readingControls = `${modeBtns}${modeBtns ? '<span class="bar-sep wide-only"></span>' : ""}${marksBtn}${msBtn}<span class="bar-sep wide-only"></span>`;
   } else if (msSupported) {
-    readingControls = `<button class="bar-btn mobile-hide" type="button" id="tb-manuscript" aria-pressed="${msOn}" title="Toggle manuscript illumination">Manuscript</button><span class="bar-sep mobile-hide"></span>`;
+    readingControls = `<button class="bar-btn mobile-hide" type="button" id="tb-manuscript" aria-pressed="${msOn}" title="Toggle ${esc(msLabel.toLowerCase())} style">${esc(msLabel)}</button><span class="bar-sep mobile-hide"></span>`;
   }
 
   const readerNav = options.readerId
@@ -121,7 +122,7 @@ export function renderTopbar(options: TopbarOptions): string {
           : ""}
         ${msSupported
           ? `<button type="button" class="tb-menu-row" id="tb-menu-manuscript" aria-pressed="${msOn}">
-              <span>Manuscript style</span>
+              <span>${esc(msLabel)} style</span>
               <span class="tb-menu-state">${msOn ? "On" : "Off"}</span>
             </button>`
           : ""}
@@ -226,7 +227,7 @@ export function wireTopbar(options: {
   document.getElementById("tb-menu-marks")?.addEventListener("click", () => options.onMarksToggle?.());
   const onToggleManuscript = () => {
     const next = toggleManuscript(options.readerId);
-    toast(next ? "Manuscript edition" : "Critical edition");
+    toast(next ? manuscriptModeToast(options.readerId) : "Critical edition");
   };
   document.getElementById("tb-manuscript")?.addEventListener("click", onToggleManuscript);
   document.getElementById("tb-menu-manuscript")?.addEventListener("click", onToggleManuscript);
@@ -455,11 +456,11 @@ export function openCommandPalette(): void {
         : []),
       ...(hasManuscript(ctx.readerId)
         ? [{
-          title: getManuscriptEnabled() ? "Switch to Critical edition" : "Switch to Manuscript edition",
+          title: getManuscriptEnabled() ? "Switch to Critical edition" : `Switch to ${manuscriptModeToast(ctx.readerId)}`,
           hint: "Style",
           run: () => {
             const next = toggleManuscript(ctx.readerId);
-            toast(next ? "Manuscript edition" : "Critical edition");
+            toast(next ? manuscriptModeToast(ctx.readerId) : "Critical edition");
           },
         }]
         : []),

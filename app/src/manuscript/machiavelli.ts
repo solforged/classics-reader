@@ -1,0 +1,180 @@
+// Machiavelli Cinquecento Florentine & Roman humanist press edition (1521 Giunta & 1532 Antonio Blado lineage),
+// plus five expandable historical tactical diagrams for Dell'arte della guerra.
+import histBattalion from "../assets/manuscript/hist/hist-mach-battalion.webp?url";
+import histBattle from "../assets/manuscript/hist/hist-mach-battle.webp?url";
+import histCamp from "../assets/manuscript/hist/hist-mach-camp.webp?url";
+import histHorns from "../assets/manuscript/hist/hist-mach-horns.webp?url";
+import histSquare from "../assets/manuscript/hist/hist-mach-square.webp?url";
+import machArte from "../assets/manuscript/mach-arte.webp?url";
+import machDiscorsi1 from "../assets/manuscript/mach-discorsi-1.webp?url";
+import machDiscorsi2 from "../assets/manuscript/mach-discorsi-2.webp?url";
+import machDiscorsi3 from "../assets/manuscript/mach-discorsi-3.webp?url";
+import machPrincipe from "../assets/manuscript/mach-principe.webp?url";
+import { esc } from "../render";
+import { decorateOpeningInitial } from "./helpers";
+import type { EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
+
+const PLATES = {
+  principe: {
+    src: machPrincipe,
+    alt: "Cinquecento Renaissance engraving of Florence's Palazzo Vecchio and Arno bridge above a crouching lion and watchful fox flanking a masonry dike restraining Fortune's river beneath a Florentine lily",
+    rubric: "Il Principe · Dell’arte della guerra",
+    blurb: "Statecraft and citizen arms in Cinquecento Florence: Il Principe (1513, printed 1532) and Dell’arte della guerra (printed by the Giunti in 1521).",
+  },
+  arte: {
+    src: machArte,
+    alt: "Cinquecento Renaissance engraving of the Orti Oricellari colonnade behind a balustrade with an unfurled Roman square camp plan, brass dividers, crossed pikes, and a classical helmet",
+    rubric: "Dell’arte della guerra · Orti Oricellari",
+  },
+  discorsi1: {
+    src: machDiscorsi1,
+    alt: "Cinquecento Renaissance engraving of a symmetrical Roman Forum colonnade and civic Rostra framed by fasces and balanced scales of civic law",
+    rubric: "Discorsi sopra la prima deca di Tito Livio",
+    blurb: "Book I examines Rome’s domestic foundations, the strife of Senate and plebs, civic religion, and republican institutions.",
+  },
+  discorsi2: {
+    src: machDiscorsi2,
+    alt: "Cinquecento Renaissance engraving of a paved Roman road passing aqueduct arches toward a fortified hill-colony, with a Roman eagle standard and a star-bastion plan with compass dividers",
+    rubric: "Discorsi · Libro Secondo",
+  },
+  discorsi3: {
+    src: machDiscorsi3,
+    alt: "Cinquecento Renaissance engraving of a classical Roman triumphal arch measured with a plumb-line and set-square beside an antique stone sundial, laurel wreath, and baton",
+    rubric: "Discorsi · Libro Terzo",
+  },
+} as const satisfies Record<string, PlateSpec>;
+
+const ARTE_FIGURES: readonly HistoricalFigureSpec[] = [
+  {
+    id: "mach-arte-battalion",
+    workSlug: "arte-della-guerra",
+    cite: "2.19",
+    inColophon: true,
+    title: "Figure I · Battalion Marching & Doubling Ranks (Book II)",
+    summary: "Book II diagram: ordinary battalion on the march & doubling flanks",
+    caption: "Historical typographic plan illustrating Fabrizio’s method of marching an ordinary battalion in five-man files and doubling ranks to turn the pikes toward either flank (o = shield-bearers, n = pikemen, C = centurions).",
+    credit: "After the 1521 Giunta diagrams, Opere di Niccolò Machiavelli, vol. II, p. 251 · Public domain via Wikimedia Commons.",
+    src: histBattalion,
+    alt: "Historical typographic tactical diagram showing Machiavelli's infantry battalion marching in column and doubling ranks on the flank",
+    kind: "monochrome",
+  },
+  {
+    id: "mach-arte-horns",
+    workSlug: "arte-della-guerra",
+    cite: "2.21",
+    inColophon: true,
+    title: "Figure II · Horned Battalion & Hollow Square (Book II)",
+    summary: "Book II diagram: battalion with two horns and hollow square (piazza in mezzo)",
+    caption: "How a single battalion deploys with two projecting wings (due corna) to shelter artillery or baggage, and closes into a hollow square (con piazza in mezzo) when surrounded.",
+    credit: "After the 1521 Giunta diagrams, Opere di Niccolò Machiavelli, vol. II, p. 259 · Public domain via Wikimedia Commons.",
+    src: histHorns,
+    alt: "Historical typographic tactical diagram showing a horned infantry battalion and a hollow square formation with central piazza",
+    kind: "monochrome",
+  },
+  {
+    id: "mach-arte-battle",
+    workSlug: "arte-della-guerra",
+    cite: "3.8",
+    inColophon: true,
+    title: "Figure III · Full Consular Army in Order of Battle (Book III)",
+    summary: "Book III diagram: two-regiment consular army drawn up for pitched battle",
+    caption: "Machiavelli’s model Roman-inspired order of battle combining two regiments (battaglioni) in three lines, flanked by heavy men-at-arms (r), light horse (e), pikemen, and forward artillery (θ) with the baggage train (Carriaggi) behind.",
+    credit: "After the 1521 Giunta diagrams, Opere di Niccolò Machiavelli, vol. II, pp. 280–281 · Public domain via Wikimedia Commons.",
+    src: histBattle,
+    alt: "Historical typographic diagram of Machiavelli's full consular army drawn up in three lines with cavalry flanks and artillery",
+    kind: "monochrome",
+  },
+  {
+    id: "mach-arte-square",
+    workSlug: "arte-della-guerra",
+    cite: "5.1",
+    inColophon: true,
+    title: "Figure IV · Hollow Marching Square (Book V)",
+    summary: "Book V diagram: hollow marching square (esercito quadrato) enclosing the baggage",
+    caption: "The quadrangular marching formation for moving safely through hostile territory, enclosing the baggage train (Carriaggi) and unarmed followers inside four armed faces able to meet attack from any direction.",
+    credit: "After the 1521 Giunta diagrams, Opere di Niccolò Machiavelli, vol. II, p. 324 · Public domain via Wikimedia Commons.",
+    src: histSquare,
+    alt: "Historical typographic diagram of Machiavelli's hollow square marching army with baggage train protected in the center",
+    kind: "monochrome",
+  },
+  {
+    id: "mach-arte-camp",
+    workSlug: "arte-della-guerra",
+    cite: "6.3",
+    inColophon: true,
+    title: "Figure V · Plan of the Fortified Roman Encampment (Book VI)",
+    summary: "Book VI engraving: fortified square encampment (la forma dell’alloggiamento)",
+    caption: "Engraved plan of Fabrizio’s standardized square Roman encampment for 24,000 infantry and 2,000 horse, showing the via capitanea, via traversa, central Piazza, provisions (munizioni da vivere), armoury, artillery ramparts, and four gates.",
+    credit: "Engraved by Gio. Canocchi (1782) after the 1521 Giunta camp layout, Opere di Niccolò Machiavelli, vol. II, p. 333 · Public domain via Wikimedia Commons.",
+    src: histCamp,
+    alt: "18th-century copperplate engraving of Machiavelli's fortified square Roman military encampment with tents, streets, central piazza, and perimeter artillery",
+    kind: "monochrome",
+  },
+];
+
+function resolveMachiavelliSection(col?: string, slug?: string): "principe" | "arte" | "discorsi" | "index" {
+  if (slug === "arte-della-guerra") return "arte";
+  if (col === "discorsi" || slug?.startsWith("discorsi")) return "discorsi";
+  if (slug === "principe" || col === "machiavelli") return "principe";
+  return "index";
+}
+
+function renderMachiavelliDivider(section: string): string {
+  const emblem = section === "arte"
+    ? `<polygon points="120,4.5 125.5,11 120,17.5 114.5,11" fill="none" stroke="currentColor" stroke-width="1.15" opacity="0.86"/>
+       <line x1="120" y1="2.5" x2="120" y2="19.5" stroke="currentColor" stroke-width="0.9" opacity="0.72"/>
+       <line x1="111.5" y1="11" x2="128.5" y2="11" stroke="currentColor" stroke-width="0.9" opacity="0.72"/>`
+    : `<path d="M120 4 C122 8, 125.5 9.5, 125.5 12.2 C125.5 14.5, 123 15.5, 121.2 14.2 L120 18 L118.8 14.2 C117 15.5, 114.5 14.5, 114.5 12.2 C114.5 9.5, 118 8, 120 4 Z" fill="none" stroke="currentColor" stroke-width="1.05" opacity="0.86"/>
+       <circle cx="120" cy="11.2" r="1.4" fill="currentColor" opacity="0.84"/>`;
+  return `<div class="ms-only ms-divider" aria-hidden="true">
+    <svg viewBox="0 0 240 22" width="240" height="22">
+      <line x1="8" y1="10" x2="98" y2="10" stroke="currentColor" stroke-width="0.9" opacity="0.4"/>
+      <line x1="28" y1="12.6" x2="98" y2="12.6" stroke="currentColor" stroke-width="0.65" opacity="0.24"/>
+      <line x1="142" y1="10" x2="232" y2="10" stroke="currentColor" stroke-width="0.9" opacity="0.4"/>
+      <line x1="142" y1="12.6" x2="212" y2="12.6" stroke="currentColor" stroke-width="0.65" opacity="0.24"/>
+      <rect x="104.5" y="9.5" width="3" height="3" transform="rotate(45 106 11)" fill="currentColor" opacity="0.58"/>
+      <rect x="132.5" y="9.5" width="3" height="3" transform="rotate(45 134 11)" fill="currentColor" opacity="0.58"/>
+      ${emblem}
+    </svg>
+  </div>`;
+}
+
+function renderMachiavelliTailpiece(workTitle: string): string {
+  return `<div class="ms-only ms-tailpiece" aria-hidden="true">
+    <svg viewBox="0 0 180 20" width="180" height="20">
+      <line x1="12" y1="10" x2="68" y2="10" stroke="currentColor" stroke-width="0.85" opacity="0.38"/>
+      <rect x="86" y="6" width="8" height="8" transform="rotate(45 90 10)" fill="none" stroke="currentColor" stroke-width="1.05" opacity="0.78"/>
+      <circle cx="90" cy="10" r="1.5" fill="currentColor" opacity="0.85"/>
+      <line x1="112" y1="10" x2="168" y2="10" stroke="currentColor" stroke-width="0.85" opacity="0.38"/>
+    </svg>
+    <span class="ms-explicit-label">FINIS · ${esc(workTitle)}</span>
+  </div>`;
+}
+
+let cssPromise: Promise<unknown> | undefined;
+
+export const machiavelliEdition: EditionVisuals = {
+  theme: "machiavelli",
+  sectionAttr: "realm",
+  loadCss: () => (cssPromise ??= import("../manuscript-machiavelli.css")),
+  resolveSection: resolveMachiavelliSection,
+  plateForWork: (_col, slug) => {
+    if (slug === "principe") return PLATES.principe;
+    if (slug === "arte-della-guerra") return PLATES.arte;
+    if (slug === "discorsi-2") return PLATES.discorsi2;
+    if (slug === "discorsi-3") return PLATES.discorsi3;
+    if (slug?.startsWith("discorsi")) return PLATES.discorsi1;
+    return undefined;
+  },
+  plateForCollection: (col) => {
+    if (col === "machiavelli") return PLATES.principe;
+    if (col === "discorsi") return PLATES.discorsi1;
+    return undefined;
+  },
+  figuresForWork: (slug) => (slug === "arte-della-guerra" ? ARTE_FIGURES : []),
+  renderDivider: renderMachiavelliDivider,
+  renderTailpiece: renderMachiavelliTailpiece,
+  decorateText: (textEl) => decorateOpeningInitial(textEl, {
+    selector: ".prose:first-of-type",
+  }),
+};

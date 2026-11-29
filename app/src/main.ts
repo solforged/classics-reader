@@ -8,6 +8,7 @@ import {
   appState,
   fetchCatalog,
   findCatalogReader,
+  findCollectionForWork,
   getManuscriptEnabled,
   isReaderInstalled,
   isWorkInstalled,
@@ -89,7 +90,8 @@ async function renderRoute(): Promise<void> {
         import("./views/reader"),
       ]);
       if (seq !== routeSeq) return;
-      applyManuscriptAttrs(readerId, getManuscriptEnabled(), workSlug.split("-")[0], workSlug);
+      const initialCol = findCollectionForWork(catReader, workSlug)?.id;
+      applyManuscriptAttrs(readerId, getManuscriptEnabled(), initialCol, workSlug);
       finish(await renderWorkView(root, readerId, workSlug, params.get("cite") ?? undefined, params.get("w") ?? undefined));
       return;
     }
