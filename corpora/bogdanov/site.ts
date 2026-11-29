@@ -1,6 +1,6 @@
 // Bogdanov: Alexander Bogdanov's philosophical and organizational works in Russian beside new parallel
 // English translations: Empiriomonism (Books I–III, 1904–1906), beginning with Book I, Essay 1, and Tektology (the
-// third edition, 1925–1929), beginning with Book 1 (Chapters I–IV and its four appendices).
+// third edition, 1925–1929): Book 1 (Chapters I–IV and its four appendices), and Book 2 from Chapter V on.
 //
 // Structure. One collection per major work. Each Empiriomonism essay is one work, cited Book.Essay.Paragraph
 // ("Emp. 1.1.12" = Book I, Essay 1, Paragraph 12), with sections headed by their Roman numerals. Each Tektology chapter
@@ -12,13 +12,14 @@ const BY_NC_SA = '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">C
 
 const BOOK_ONE = "Book I (1904)";
 const TEKT_BOOK_ONE = "Book 1";
+const TEKT_BOOK_TWO = "Book 2";
 
 const RUSSIAN_EDITION = "A. A. Bogdanov, Эмпириомонизм. Статьи по философии (1904–1906), text of V. N. Sadovsky’s " +
   "Respublika edition (Moscow, 2003). Morphology: UDPipe 2 (russian-syntagrus-ud-2.17-251125), machine-tagged.";
 const ENGLISH_EDITION = "A new paragraph-aligned English translation drafted for this reader directly from the Russian " +
   "text, with Bogdanov’s original footnotes rendered in English. It is not a published translation.";
 const TEKT_RUSSIAN = "A. A. Bogdanov, Тектология. Всеобщая организационная наука, the third edition as reprinted by " +
-  "Ekonomika (Moscow, 1989), Book 1, with a few transcription errors corrected. Morphology: UDPipe 2 " +
+  "Ekonomika (Moscow, 1989), with a few transcription errors corrected. Morphology: UDPipe 2 " +
   "(russian-syntagrus-ud-2.17-251125), machine-tagged.";
 const TEKT_ENGLISH = "A new paragraph-aligned English translation, AI-assisted and drafted for this reader directly from " +
   "the Russian, with Bogdanov’s own footnotes; Bogdanov’s terms follow the renderings of the Dudley and Gorelik " +
@@ -31,8 +32,8 @@ export const site: ReaderSite = {
   eyebrow: "А. А. Богданов · Эмпириомонизм · Тектология",
   lede: "Alexander Bogdanov’s <i>Empiriomonism: Essays in Philosophy</i> (1904–1906), starting with the opening " +
     "sections of Book I, Essay 1 (<i>The Ideal of Cognition</i>), and his <i>Tektology: Universal Organizational " +
-    "Science</i>, starting with all of Book 1, paragraph by paragraph beside new English translations. Click any Russian " +
-    "word for its stressed headword, lemma, grammar, Wiktionary entry, and Bogdanov’s terms.",
+    "Science</i>, all of Book 1 and continuing into Book 2, paragraph by paragraph beside new English translations. " +
+    "Click any Russian word for its stressed headword, lemma, grammar, Wiktionary entry, and Bogdanov’s terms.",
   credits: "Russian texts: A. A. Bogdanov, <i>Эмпириомонизм. Статьи по философии</i> (Books I–III, 1904–1906), " +
     "V. N. Sadovsky’s Respublika edition (Moscow, 2003), and <i>Тектология. Всеобщая организационная наука</i>, the " +
     "third edition as reprinted by Ekonomika (Moscow, 1989), both via RoyalLib FB2. Lemmas and morphology: " +
@@ -75,7 +76,7 @@ export const site: ReaderSite = {
       },
     },
   ],
-  groups: [BOOK_ONE, TEKT_BOOK_ONE],
+  groups: [BOOK_ONE, TEKT_BOOK_ONE, TEKT_BOOK_TWO],
   works: [
     {
       slug: "ideal-poznaniya",
@@ -206,6 +207,23 @@ export const site: ReaderSite = {
         "criticism must show how to do it better.",
       collection: "tektology",
       group: TEKT_BOOK_ONE,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: { ru: TEKT_RUSSIAN, en: TEKT_ENGLISH },
+    },
+    {
+      slug: "tektology-5",
+      abbr: "Tekt. 5",
+      title: "Глава V. Расхождение и схождение форм",
+      english: "Chapter V. The Divergence and Convergence of Forms",
+      summary: "Separated complexes diverge, and ever more, unless conjugation keeps evening out their differences; " +
+        "within a system, diverging parts can become complementary, as in the division of labor. But systemic " +
+        "divergence also breeds contradictions, which counter-differentiation resolves by joining the diverged parts " +
+        "through a new linkage. Bogdanov follows the scheme through racial and linguistic mixing, the origin of " +
+        "biological conjugation, generalization, the antifeudal revolutions and contemporary ideals, and into his own " +
+        "exchange transfusions of blood against old age. The convergence of forms is counter-differentiation at one " +
+        "remove.",
+      collection: "tektology",
+      group: TEKT_BOOK_TWO,
       levels: [{ name: "Paragraph", list: true, opening: true }],
       sources: { ru: TEKT_RUSSIAN, en: TEKT_ENGLISH },
     },

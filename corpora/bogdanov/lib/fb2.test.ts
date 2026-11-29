@@ -2,9 +2,10 @@ import { describe, expect, test } from "bun:test";
 import { cleanParagraphText, parseFb2Chapter, parseFb2Essay } from "./fb2";
 
 describe("Bogdanov FB2 parser", () => {
-  test("cleans editorial asterisks and missing ellipsis spacing", () => {
+  test("cleans editorial asterisks, missing ellipsis spacing and non-breaking hyphens", () => {
     expect(cleanParagraphText("эмпириокритицизм* в Эрнсте Махе*")).toBe("эмпириокритицизм в Эрнсте Махе");
     expect(cleanParagraphText("эмоциональные…Собственно")).toBe("эмоциональные… Собственно");
+    expect(cleanParagraphText("каких\u2011то")).toBe("каких-то");
   });
 
   test("extracts essay subtitle, sections, paragraphs, and stripped footnote links", () => {
@@ -85,10 +86,23 @@ describe("Bogdanov FB2 parser", () => {
     ]]);
   });
 
-  test("refuses what the reader cannot show yet and § subtitles inside a part", () => {
-    expect(() => parseFb2Chapter(tektology("<p>Текст.</p><poem><stanza><v>Стих</v></stanza></poem>"), "Глава 3."))
-      .toThrow("unsupported <poem>");
-    expect(() => parseFb2Chapter(tektology("<subtitle>§ 2. Далее</subtitle><p>Текст.</p>"), "Глава 3."))
-      .toThrow("needs a part of its own");
+  test("starts a part at each § subtitle and reads a poem as one paragraph", () => {
+    const chapter = parseFb2Chapter(tektology(`
+      <subtitle>§ 1. Закон</subtitle><p>Формула Гете:</p>
+      <poem><stanza><v>«Нелепым разумное стало, </v><v>И благо во зло обратилось».<a l:href="#n_5">[5]</a></v></stanza></poem>
+      <subtitle>§ 2. Далее</subtitle><p>Текст.</p>`), "Глава 3.");
+    expect(chapter.parts).toEqual([
+      [
+        { kind: "head", text: "§ 1. Закон" },
+        { kind: "par", n: 1, text: "Формула Гете:", noteIds: [] },
+        { kind: "par", n: 2, text: "«Нелепым разумное стало, / И благо во зло обратилось».", noteIds: ["n_5"] },
+      ],
+      [{ kind: "head", text: "§ 2. Далее" }, { kind: "par", n: 3, text: "Текст.", noteIds: [] }],
+    ]);
+  });
+
+  test("refuses what the reader cannot show yet", () => {
+    expect(() => parseFb2Chapter(tektology("<p>Текст.</p><table><tr><td>1</td></tr></table>"), "Глава 3."))
+      .toThrow("unsupported <table>");
   });
 });

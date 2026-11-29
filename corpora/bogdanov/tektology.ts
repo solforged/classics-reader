@@ -30,22 +30,24 @@ export const TEKTOLOGY_WORKS: readonly TektologyWork[] = [
   { slug: "tektology-appendix-2", key: "a2", file: "tektologiya-1.fb2.zip", prefix: "2. Организационные принципы" },
   { slug: "tektology-appendix-3", key: "a3", file: "tektologiya-1.fb2.zip", prefix: "3. Учение об аналогиях" },
   { slug: "tektology-appendix-4", key: "a4", file: "tektologiya-1.fb2.zip", prefix: "4. О критиках «Тектологии»" },
+  { slug: "tektology-5", key: "5", file: "tektologiya-2.fb2.zip", prefix: "Глава V." },
 ];
 
 /** A tagging unit: one part (FB2 innermost section) of a work, "t1-3" = Chapter 1, part 3, "ta1-1" = Appendix 1. */
 export const unitId = (work: TektologyWork, part: number): string => `t${work.key}-${part + 1}`;
 
 /**
- * Transcription errors in the FB2, corrected before tagging: [paragraph, wrong, right], where `wrong` must occur exactly
- * once in the paragraph. They are stray characters and full stops, words broken at the old line ends, misread letters,
- * and the Greek and Latin words of Chapter I's etymologies, which the OCR turned to noise; those follow the readings
- * of Dudley's translation (1996) of the same text («mard», «rhag», «ταγ»). Paragraphs 42–43 break in mid-word («про-» |
- * «цессы»); the word moves into 43, so that the edition's paragraphs stay as they are. From Chapter III on, each reading
- * is collated with traumlibrary.ru's text of the same 1989 book, which also shows where the FB2 has the better reading.
- * It is a proofread copy of the same OCR, not an independent one: the two share some errors (a Cyrillic «у» inside
- * French in Appendix 3), so where they agree on what is plainly a scanning error, it is corrected too.
+ * Transcription errors in the FB2, corrected before tagging: [paragraph or note id, wrong, right], where `wrong` must
+ * occur exactly once in the paragraph or note. They are stray characters and full stops, words broken at the old line
+ * ends, misread letters, and the Greek and Latin words of Chapter I's etymologies, which the OCR turned to noise; those
+ * follow the readings of Dudley's translation (1996) of the same text («mard», «rhag», «ταγ»). Paragraphs 42–43 break in
+ * mid-word («про-» | «цессы»); the word moves into 43, so that the edition's paragraphs stay as they are. From Chapter
+ * III on, each reading is collated with traumlibrary.ru's text of the same 1989 book, which also shows where the FB2 has
+ * the better reading. It is a proofread copy of the same OCR, not an independent one: the two share some errors (a
+ * Cyrillic «у» inside French in Appendix 3), so where they agree on what is plainly a scanning error, it is corrected
+ * too. Paragraph numbers are those after SOURCE_FIXES and MOVED_NOTES.
  */
-const FIXES: Readonly<Record<string, readonly (readonly [number, string, string])[]>> = {
+const FIXES: Readonly<Record<string, readonly (readonly [number | string, string, string])[]>> = {
   "tektology-1": [
     [4, "замещены. движениями", "замещены движениями"],
     [11, "гоожни", "можно"],
@@ -304,6 +306,150 @@ const FIXES: Readonly<Record<string, readonly (readonly [number, string, string]
     [30, "passium", "passim"],
     [36, "хорошб", "хорошо"],
   ],
+  // Chapter V: also Cyrillic «С», «Н», «О» for the Latin of °C and the formula H₂O, the Greek α and β of 133, and
+  // the fractions of 17, 131, 147 and 278.
+  "tektology-5": [
+    [14, "°С около", "°C около"],
+    [15, "атомов Н и", "атомов H и"],
+    [15, "и О.", "и O."],
+    [15, "атомами Н и", "атомами H и"],
+    [15, "и О,", "и O,"],
+    [17, "на ^ю или»/юо и", "на 9/10 или 99/100 и"],
+    [53, "связей» Частью", "связей. Частью"],
+    // 82, 219 and 282 are shared with traumlibrary.
+    [82, "типа как называемыми", "типа так называемыми"],
+    [83, "явление дезорганиза-ционное.", "явление дезорганизационное."],
+    [83, "те дезингрессий,", "те дезингрессии,"],
+    [84, "Так дезингрессий растут", "Так дезингрессии растут"],
+    [89, "углекислота известников,", "углекислота известняков,"],
+    [89, "взаимно дезорга-низационные соотношения", "взаимно дезорганизационные соотношения"],
+    [94, ", копъюгацион-ные процессы", ", конъюгационные процессы"],
+    [101, "для тектологиче-ской характеристики", "для тектологической характеристики"],
+    [106, "именем конъюгаци-онных процессов", "именем конъюгационных процессов"],
+    [107, "с дезорганиза-ционным (", "с дезорганизационным ("],
+    [108, "всякую ин-грессию генетически", "всякую ингрессию генетически"],
+    [116, "предполагает конъюга-ционные процессы", "предполагает конъюгационные процессы"],
+    [120, ". Сохраняться ли", ". Сохранятся ли"],
+    [122, "уменьшая дезингрессий,", "уменьшая дезингрессии,"],
+    [122, "сумму актив-ностей системы", "сумму активностей системы"],
+    [125, "рода конъюгацион-ных процессов", "рода конъюгационных процессов"],
+    [126, "к. дезорганизации", "к дезорганизации"],
+    [129, "иллюстраций,", "иллюстраций."],
+    [131, "оказывается 2 '/z —", "оказывается 2½—"],
+    [133, "вещества а,", "вещества α,"],
+    [133, "вещества р;", "вещества β;"],
+    [134, "повысить наменьшее за", "повысить наименьшее за"],
+    [135, "другой-только", "другой — только"],
+    [147, "°С.", "°C."],
+    [147, "в 2'/г раза", "в 2½ раза"],
+    [150, "возможности конъ-югировать,", "возможности конъюгировать,"],
+    [151, "клеток-как", "клеток — как"],
+    [156, "интенсивности дезин-грессий,", "интенсивности дезингрессий,"],
+    [161, "Рене Кантона)", "Рене Кэнтона)"],
+    [162, "парализовать. развитие", "парализовать развитие"],
+    [162, ", идущие следом", ", идущее следом"],
+    [166, "ее энтро-пическое рассеяние", "ее энтропическое рассеяние"],
+    [167, "выравнивание-только", "выравнивание — только"],
+    [170, "конъ-югационный", "конъюгационный"],
+    [174, ", суз-дальско-", ", суздальско-"],
+    [175, "«конъюгации»", "«конъюгаций»"],
+    [182, "одного. и", "одного и"],
+    [184, "бессознательно отбрасываем", "бессознательно «отбрасываем"],
+    [185, ", коиъюгируясь в", ", конъюгируясь в"],
+    [186, "истинного ложного", "истинного-ложного"],
+    [187, "элементов,,", "элементов,"],
+    [193, "старофранцузского. с", "старофранцузского с"],
+    [210, "уровне мимолетних переживаний", "уровне мимолетных переживаний"],
+    [216, "Схема контр дифференциации применима", "Схема контрдифференциации применима"],
+    [217, "— ив соответствии", "— и в соответствии"],
+    // Shared with traumlibrary: «из» for «и» («путем их сближения с живой практикой и пропитывания элементами…»).
+    [219, "практикой из пропитывания", "практикой и пропитывания"],
+    [220, "той тек-тологической задачи", "той тектологической задачи"],
+    [221, ". Челбвек говорит", ". Человек говорит"],
+    [228, "даже большого масштаба", "даже большего масштаба"],
+    [232, "внутри, этих", "внутри этих"],
+    [243, "разграничивающие дезингрессий усиливаются", "разграничивающие дезингрессии усиливаются"],
+    [248, "идеалов-то", "идеалов — то"],
+    [248, "работниками-товарищеское", "работниками — товарищеское"],
+    [250, "представители-католическое", "представители — католическое"],
+    [254, "ставится дезорганиза-ционным расхождением", "ставится дезорганизационным расхождением"],
+    [256, "и дезорганизацион-ный момент", "и дезорганизационный момент"],
+    [258, "Это-действительная", "Это — действительная"],
+    [258, ", т екто логически, действительное", ", тектологически действительное"],
+    [259, "не сословие-", "не сословно-"],
+    [265, "методам омо-лаживания,", "методам омолаживания,"],
+    [272, "переливанию ит индивидуума", "переливанию от индивидуума"],
+    [273, "Необходимое поранении может", "Необходимое поранение может"],
+    [274, "общей конъюгацион-ной формуле", "общей конъюгационной формуле"],
+    [277, "безвредного лимон-но-", "безвредного лимонно-"],
+    [278, "потребовалось б чрезмерно", "потребовалось бы чрезмерно"],
+    [278, ", 1/3 величины", ", ⅓ величины"],
+    [278, "—4 1/2 фунтов", "—4½ фунтов"],
+    [282, "пределы, индивидуальности", "пределы индивидуальности"],
+    [282, "старого или молодого", "старого и молодого"],
+    [285, "тела Необходимые факторы", "тела необходимые факторы"],
+    [290, "чем контр дифференциация,", "чем контрдифференциация,"],
+    [300, "«контр дифференциация»", "«контрдифференциация»"],
+    [300, "к дезингрес-сии.", "к дезингрессии."],
+    [300, "«контр дифференцированные»", "«контрдифференцированные»"],
+    [302, "ее облеплива-ния пластическим", "ее облепливания пластическим"],
+    [305, "косвенная контр дифференциация.", "косвенная контрдифференциация."],
+    [310, ".1 Что", ". Что"],
+    [314, "°С.", "°C."],
+    [315, "химическим бирегу-лятором,", "химическим бирегулятором,"],
+    [317, "°С.", "°C."],
+    [318, "комбинации.,", "комбинации,"],
+    [322, ", подходя щие для", ", подходящие для"],
+    ["n16", "веществом а,", "веществом α,"],
+    ["n16", "действие а окажется", "действие α окажется"],
+    ["n24", "связь коныогационных", "связь конъюгационных"],
+    ["n24", "конъюга-циям", "конъюгациям"],
+    ["n30", "чего Особенно", "чего особенно"],
+    ["n36", "Individualitat", "Individualität"],
+    // Shared with traumlibrary.
+    ["n41", "итоги первым опытом", "итоги первым опытам"],
+    ["n42", "жизнеспособности .", "жизнеспособности."],
+  ],
+};
+
+/**
+ * Errors in the FB2's markup, repaired in its XML before parsing: [wrong, right], where `wrong` must occur exactly once in
+ * the file. Book 2's OCR breaks a paragraph wherever a page ends a line, which traumlibrary has whole; it sets Chapter
+ * V's subheadings as paragraphs (a)–c) in italic, the numbered illustrations 1–8 of c) as bold run-in heads); and it
+ * once reads a semicolon as a note mark, linking note n22, whose text is «Missed footnotetext?».
+ */
+const SOURCE_FIXES: Readonly<Partial<Record<TektologyWork["file"], readonly (readonly [string, string])[]>>> = {
+  "tektologiya-2.fb2.zip": [
+    // Chapter V, paragraphs broken at a page end.
+    ["однородных комплексов;</p><p>конечно", "однородных комплексов; конечно"],
+    ["уничтожить эту неоднородность.</p><p>Между", "уничтожить эту неоднородность. Между"],
+    ["различной обработке.</p><p>А это", "различной обработке. А это"],
+    ["связи обеих частей:</p><p>раствор", "связи обеих частей: раствор"],
+    ["мере электрические:</p><p>положительные", "мере электрические: положительные"],
+    ["неустойчивости:</emphasis></p><p>порождает", "неустойчивости:</emphasis> порождает"],
+    ["ослаблению других;</p><p>и будет", "ослаблению других; и будет"],
+    ["ингрессии и конъюгации;</p><p>по отношению", "ингрессии и конъюгации; по отношению"],
+    ["со своей женой;</p><p>а то и она", "со своей женой; а то и она"],
+    ["программные и тактические;</p><p>равным", "программные и тактические; равным"],
+    ["практически непереходимой.</p><p>В наше", "практически непереходимой. В наше"],
+    ["ошибочно понято;</p><p>это — анархический", "ошибочно понято; это — анархический"],
+    ["хотя бы очень многих.</p><p>Это болезнь", "хотя бы очень многих. Это болезнь"],
+    ["строения и состава.</p><p>Есть и прямое", "строения и состава. Есть и прямое"],
+    // Chapter V, § 4's subheadings.
+    ["<p><emphasis>а) Образование связки</emphasis></p>", "<subtitle>a) Образование связки</subtitle>"],
+    ["<p><emphasis>Ь) Механизм устранения противоречий</emphasis></p>", "<subtitle>b) Механизм устранения противоречий</subtitle>"],
+    ["<p><emphasis>с) Некоторые дополнительные иллюстрации</emphasis></p>", "<subtitle>c) Некоторые дополнительные иллюстрации</subtitle>"],
+    ["<p><strong>1. Расовые, национальные, племенные смешения.</strong> ", "<subtitle>1. Расовые, национальные, племенные смешения.</subtitle><p>"],
+    ["<p><strong>2. Вопрос о происхождении биологической «конъюгации».</strong> ", "<subtitle>2. Вопрос о происхождении биологической «конъюгации».</subtitle><p>"],
+    ["<p><strong>3. Конъюгация психических комплексов.</strong> ", "<subtitle>3. Конъюгация психических комплексов.</subtitle><p>"],
+    ["<p><strong>4. Обобщение верное и неверное.</strong> ", "<subtitle>4. Обобщение верное и неверное.</subtitle><p>"],
+    ["<p><strong>5. Конъюгация диалектов и языков.</strong> ", "<subtitle>5. Конъюгация диалектов и языков.</subtitle><p>"],
+    ["<p><strong>6. Раздвоение и восстановление единства личности.</strong> ", "<subtitle>6. Раздвоение и восстановление единства личности.</subtitle><p>"],
+    ["<p><strong>7. Антифеодальные революции.</strong> ", "<subtitle>7. Антифеодальные революции.</subtitle><p>"],
+    ["<p><strong>8. Современные идеалы.</strong> ", "<subtitle>8. Современные идеалы.</subtitle><p>"],
+    // Chapter V, the semicolon read as a note mark.
+    ['раздражения</emphasis><a l:href="#n22" type="note">[22]</a><emphasis>,</emphasis>', "раздражения</emphasis>;"],
+  ],
 };
 
 /**
@@ -327,17 +473,33 @@ const ADDED_NOTES: Readonly<Record<string, readonly (readonly [number, string])[
   "tektology-4": [[60, "Несовершенство языка: никто не скажет, что мост подвергается экзамену."]],
   // The source of the «ореховцы» declaration quoted in 35, a party discussion sheet of Bogdanov's own time (1921).
   "tektology-appendix-1": [[35, "Королев Л. К. К вопросу об очередных задачах партии // Дискуссионный листок. № 1. С. 15."]],
+  // On «относительно 10 обнаружилось повышение жизнеспособности»: the eleventh participant of the transfusions.
+  "tektology-5": [[289, "Относительно одного юноши результаты остались невыясненными по случайным причинам."]],
 };
 
-/** Footnotes of the 1989 editors among Bogdanov's in the `n_` series; `c_` notes are all editorial commentary. */
+/**
+ * The 1989 editors' footnotes among Bogdanov's. In Book 1 they are in the `n_` series, and the `c_` notes are all their
+ * commentary; Book 2's FB2 numbers all notes in one series (`n1`, `n2`, …), which traumlibrary divides into footnotes and
+ * commentary.
+ */
 export const EDITORIAL_NOTES: ReadonlySet<string> = new Set([
   // On «эманации» in Tekt. 3, signed «— Ред.».
   "n_114",
   // The reference for «описание прибора взято у К. А. Тимирязева» in Tekt. 4.51, to an edition of 1937.
   "n_122",
+  // Chapter V: the commentary, and n20 (on Hannibal, «Согласно современным данным…»), a footnote of the editors'.
+  ...["n4", "n8", "n18", "n19", "n20", "n23", "n27", "n28", "n29", "n31", "n34", "n38", "n43", "n44", "n45"],
 ]);
 
 export const isEditorialNote = (id: string): boolean => id.startsWith("c_") || EDITORIAL_NOTES.has(id);
+
+/** Book 2's FB2 runs some of the editors' commentary on into Bogdanov's footnote: it is cut from these words. */
+const EDITORIAL_TAILS: Readonly<Record<string, string>> = {
+  n37: "Скорость восстановления взятой у донора крови",
+  n39: "Автор прав, но он не детализирует",
+  n41: "См. подробнее: Богданов А. А.",
+  n42: "Замечание, что «старая» кровь",
+};
 
 const xmlCache = new Map<string, string>();
 
@@ -348,12 +510,16 @@ async function bookXml(file: TektologyWork["file"]): Promise<string> {
     const sha = new Bun.CryptoHasher("sha256").update(bytes).digest("hex");
     if (sha !== SOURCES[file]![1]) throw new Error(`${file}: SHA-256 ${sha}, expected ${SOURCES[file]![1]}`);
     xml = decodeFb2Zip(bytes);
+    for (const [wrong, right] of SOURCE_FIXES[file] ?? []) {
+      if (xml.split(wrong).length !== 2) throw new Error(`${file}: "${wrong}" does not occur exactly once`);
+      xml = xml.replace(wrong, right);
+    }
     xmlCache.set(file, xml);
   }
   return xml;
 }
 
-/** The work's chapter from its pinned FB2, with MOVED_NOTES, FIXES and ADDED_NOTES applied. */
+/** The work's chapter from its pinned FB2, with SOURCE_FIXES, MOVED_NOTES, EDITORIAL_TAILS, FIXES and ADDED_NOTES applied. */
 export async function loadChapter(work: TektologyWork): Promise<Fb2Chapter> {
   const chapter = parseFb2Chapter(await bookXml(work.file), work.prefix);
   const notes = new Map(chapter.notes);
@@ -369,13 +535,20 @@ export async function loadChapter(work: TektologyWork): Promise<Fb2Chapter> {
     for (const part of chapter.parts) if (part.includes(moved)) part.splice(part.indexOf(moved), 1);
     for (const b of all) if (b.n > n) b.n--;
   }
+  for (const [id, words] of Object.entries(EDITORIAL_TAILS)) {
+    const text = notes.get(id);
+    if (text === undefined) continue;
+    if (text.split(words).length !== 2) throw new Error(`${id}: "${words}" does not occur exactly once`);
+    notes.set(id, text.slice(0, text.indexOf(words)).trimEnd());
+  }
   const pars = new Map<number, Extract<Fb2Block, { kind: "par" }>>();
   for (const part of chapter.parts) for (const b of part) if (b.kind === "par") pars.set(b.n, b);
-  for (const [n, wrong, right] of FIXES[work.slug] ?? []) {
-    const par = pars.get(n);
-    if (!par) throw new Error(`${work.slug}: no paragraph ${n} to correct`);
-    if (par.text.split(wrong).length !== 2) throw new Error(`${work.slug} ${n}: "${wrong}" does not occur exactly once`);
-    par.text = par.text.replace(wrong, right);
+  for (const [at, wrong, right] of FIXES[work.slug] ?? []) {
+    const text = typeof at === "number" ? pars.get(at)?.text : notes.get(at);
+    if (text === undefined) throw new Error(`${work.slug}: no paragraph or note ${at} to correct`);
+    if (text.split(wrong).length !== 2) throw new Error(`${work.slug} ${at}: "${wrong}" does not occur exactly once`);
+    if (typeof at === "number") pars.get(at)!.text = text.replace(wrong, right);
+    else notes.set(at, text.replace(wrong, right));
   }
   for (const [n, text] of ADDED_NOTES[work.slug] ?? []) {
     const par = pars.get(n);
