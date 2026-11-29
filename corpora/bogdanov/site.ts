@@ -244,6 +244,24 @@ export const site: ReaderSite = {
       levels: [{ name: "Paragraph", list: true, opening: true }],
       sources: { ru: TEKT_RUSSIAN, en: TEKT_ENGLISH },
     },
+    {
+      slug: "tektology-7",
+      abbr: "Tekt. 7",
+      title: "Глава VII. Пути и результаты подбора",
+      english: "Chapter VII. The Paths and Results of Selection",
+      summary: "In a complex system, selection acts first on the boundary elements that meet the environment and passes " +
+        "inward as chain selection, from technique to economy to ideology. A conservative environment perfects forms " +
+        "that a changing one destroys; man selects directly or through representative traits, and selection " +
+        "generalizes. Cognition selects among concepts: the hedonic selection of pleasure and suffering in the psyche, " +
+        "Darwin and Malthus, Crookes’s evolution of matter. Positive and negative selection are opposite in their " +
+        "results but unequal: organization multiplies its own possibilities, disorganization exhausts its own. Hence " +
+        "gravitation, the cell’s first reflexes, the laws of maximum and minimum and of entropy, and the irreversibility " +
+        "of nature, which is the inexhaustibility of creativity.",
+      collection: "tektology",
+      group: TEKT_BOOK_TWO,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: { ru: TEKT_RUSSIAN, en: TEKT_ENGLISH },
+    },
   ],
   sourceNotes: {},
   notes: {
