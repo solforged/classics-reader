@@ -24,6 +24,8 @@ import {
 export interface TopbarOptions {
   crumbs: Crumb[];
   readerId?: string;
+  /** Keep reader-scoped style controls visible while hiding Lexicon/Search/Study/Words links before any pack is installed. */
+  hideReaderNav?: boolean;
   activeNav?: "lexicon" | "search" | "study" | "words" | "review";
   pack?: LanguagePack;
   /** Reading-view inline controls (only rendered on the reading desk). */
@@ -87,20 +89,21 @@ export function renderTopbar(options: TopbarOptions): string {
     readingControls = `<button class="bar-btn mobile-hide" type="button" id="tb-manuscript" aria-pressed="${msOn}" title="Toggle ${esc(msLabel.toLowerCase())} style">${esc(msLabel)}</button><span class="bar-sep mobile-hide"></span>`;
   }
 
-  const readerNav = options.readerId
+  const showReaderNav = Boolean(options.readerId && !options.hideReaderNav);
+  const readerNav = showReaderNav
     ? `<span class="bar-group mobile-hide">`
-      + `<a class="bar-link${options.activeNav === "lexicon" ? " is-active" : ""}" href="#/${esc(options.readerId)}/lexicon">Lexicon</a>`
-      + `<a class="bar-link${options.activeNav === "search" ? " is-active" : ""}" href="#/${esc(options.readerId)}/search">Search</a>`
-      + `<a class="bar-link${options.activeNav === "study" ? " is-active" : ""}" href="#/${esc(options.readerId)}/study">Study</a>`
-      + `<a class="bar-link${options.activeNav === "words" ? " is-active" : ""}" href="#/${esc(options.readerId)}/words" title="My words: what you are learning, tracked grammar and review cards">Words</a>`
+      + `<a class="bar-link${options.activeNav === "lexicon" ? " is-active" : ""}" href="#/${esc(options.readerId!)}/lexicon">Lexicon</a>`
+      + `<a class="bar-link${options.activeNav === "search" ? " is-active" : ""}" href="#/${esc(options.readerId!)}/search">Search</a>`
+      + `<a class="bar-link${options.activeNav === "study" ? " is-active" : ""}" href="#/${esc(options.readerId!)}/study">Study</a>`
+      + `<a class="bar-link${options.activeNav === "words" ? " is-active" : ""}" href="#/${esc(options.readerId!)}/words" title="My words: what you are learning, tracked grammar and review cards">Words</a>`
       + `</span>`
     : "";
 
   let scriptBtn = "";
   let scriptCurLabel = "";
   let scriptNextLabel = "";
-  if (options.readerId && options.pack?.scripts?.length) {
-    const cur = activeDisplayScript(options.readerId, options.pack);
+  if (showReaderNav && options.pack?.scripts?.length) {
+    const cur = activeDisplayScript(options.readerId!, options.pack);
     const baseLabel = options.pack.scriptLabel ?? options.pack.name;
     scriptCurLabel = cur ? cur.label : baseLabel;
     scriptNextLabel = cur ? baseLabel : options.pack.scripts[0]!.label;
@@ -108,7 +111,7 @@ export function renderTopbar(options: TopbarOptions): string {
   }
 
   // Compact mobile/narrow popover for reading layout, marks, manuscript mode, reader nav, and theme.
-  const hasMenu = Boolean(options.readerId || options.reading);
+  const hasMenu = Boolean(showReaderNav || options.reading || msSupported);
   const menuClass = options.reading ? "compact-reading-only" : "mobile-only";
   const menuBtn = hasMenu
     ? `<button class="bar-btn ${menuClass}" type="button" id="tb-menu" aria-expanded="false" aria-haspopup="true" aria-controls="tb-menu-pop">${options.reading ? "Aa" : "Menu"}</button>`
@@ -147,12 +150,12 @@ export function renderTopbar(options: TopbarOptions): string {
               <span class="tb-menu-state">${esc(scriptCurLabel)}</span>
             </button>`
           : ""}
-        ${options.readerId
+        ${showReaderNav
           ? `<div class="tb-menu-nav">
-              <a class="tb-menu-link${options.activeNav === "lexicon" ? " is-active" : ""}" href="#/${esc(options.readerId)}/lexicon">Lexicon</a>
-              <a class="tb-menu-link${options.activeNav === "search" ? " is-active" : ""}" href="#/${esc(options.readerId)}/search">Search</a>
-              <a class="tb-menu-link${options.activeNav === "study" ? " is-active" : ""}" href="#/${esc(options.readerId)}/study">Study</a>
-              <a class="tb-menu-link${options.activeNav === "words" ? " is-active" : ""}" href="#/${esc(options.readerId)}/words">Words</a>
+              <a class="tb-menu-link${options.activeNav === "lexicon" ? " is-active" : ""}" href="#/${esc(options.readerId!)}/lexicon">Lexicon</a>
+              <a class="tb-menu-link${options.activeNav === "search" ? " is-active" : ""}" href="#/${esc(options.readerId!)}/search">Search</a>
+              <a class="tb-menu-link${options.activeNav === "study" ? " is-active" : ""}" href="#/${esc(options.readerId!)}/study">Study</a>
+              <a class="tb-menu-link${options.activeNav === "words" ? " is-active" : ""}" href="#/${esc(options.readerId!)}/words">Words</a>
             </div>`
           : ""}
         <button type="button" class="tb-menu-row" id="tb-menu-theme">

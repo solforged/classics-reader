@@ -18,13 +18,14 @@ const PLATES = {
   principe: {
     src: machPrincipe,
     alt: "Cinquecento Renaissance engraving of Florence's Palazzo Vecchio and Arno bridge above a crouching lion and watchful fox flanking a masonry dike restraining Fortune's river beneath a Florentine lily",
-    rubric: "Il Principe · Dell’arte della guerra",
-    blurb: "Statecraft and citizen arms in Cinquecento Florence: Il Principe (1513, printed 1532) and Dell’arte della guerra (printed by the Giunti in 1521).",
+    rubric: "Il Principe · Florentine Statecraft",
+    blurb: "Written in 1513 at Sant’Andrea in Percussina and printed in Rome by Antonio Blado (1532): how principalities are won, held, and defended by one’s own arms and virtù.",
   },
   arte: {
     src: machArte,
     alt: "Cinquecento Renaissance engraving of the Orti Oricellari colonnade behind a balustrade with an unfurled Roman square camp plan, brass dividers, crossed pikes, and a classical helmet",
     rubric: "Dell’arte della guerra · Orti Oricellari",
+    blurb: "Printed by the Giunti in Florence (1521): Fabrizio Colonna’s seven-book dialogue on citizen militia, Roman battle order, marching squares, and fortified encampments, with five expandable historical diagrams.",
   },
   discorsi1: {
     src: machDiscorsi1,
@@ -171,6 +172,24 @@ export const machiavelliEdition: EditionVisuals = {
     if (col === "discorsi") return PLATES.discorsi1;
     return undefined;
   },
+  groupsForCollection: (col) => (col === "machiavelli"
+    ? [
+        {
+          id: "principe",
+          title: "Il Principe",
+          section: "principe",
+          match: (slug) => slug === "principe",
+          plate: PLATES.principe,
+        },
+        {
+          id: "arte",
+          title: "Dell’arte della guerra",
+          section: "arte",
+          match: (slug) => slug === "arte-della-guerra",
+          plate: PLATES.arte,
+        },
+      ]
+    : undefined),
   figuresForWork: (slug) => (slug === "arte-della-guerra" ? ARTE_FIGURES : []),
   renderDivider: renderMachiavelliDivider,
   renderTailpiece: renderMachiavelliTailpiece,

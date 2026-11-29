@@ -57,8 +57,8 @@ const PLATES = {
   yggdrasill: {
     src: eddaYggdrasill,
     alt: "Carved Norse woodcut of Yggdrasill, the World-Ash, with an eagle in its branches, roots descending over Urd's well, Nidhogg coiled beneath, and sun and crescent moon above",
-    rubric: "Eddukvæði · Codex Regius (GKS 2365 4to)",
-    blurb: "Mythological and heroic poems of medieval Iceland, from the creation and Ragnarök of Völuspá to the Völsung and Niflung cycle.",
+    rubric: "Eddukvæði · Mythological Poems",
+    blurb: "Cosmogony, wisdom, and divine contests from the thirteenth-century Codex Regius (GKS 2365 4to): Völuspá, Hávamál, Þórr’s journeys, and Loki’s flyting.",
   },
   odin: {
     src: eddaOdin,
@@ -73,7 +73,8 @@ const PLATES = {
   sigurd: {
     src: eddaSigurd,
     alt: "Carved Norse woodcut inspired by the Ramsund rock carving: Sigurd thrusting Gram upward from a pit into the arching dragon Fafnir, flanked by two speaking birds, Regin's anvil, and Andvari's ring",
-    rubric: "Eddukvæði · Völsungs & the Slaying of Fáfnir",
+    rubric: "Eddukvæði · Heroic Poems (Völsungs & Niflungs)",
+    blurb: "Völundr the smith, the Helgi lays, Sigurðr’s slaying of Fáfnir, Brynhildr, and Guðrún’s vengeance in the burning hall of Atli.",
   },
   niflungs: {
     src: eddaNiflungs,
@@ -179,8 +180,26 @@ export const eddaEdition: EditionVisuals = {
     if (col === "prose-edda") return PLATES.gylfi;
     return undefined;
   },
+  groupsForCollection: (col) => (col === "poetic-edda"
+    ? [
+        {
+          id: "myth",
+          title: "Mythological Poems",
+          section: "myth",
+          match: (slug) => !HERO_SLUGS.has(slug),
+          plate: PLATES.yggdrasill,
+        },
+        {
+          id: "hero",
+          title: "Heroic Poems",
+          section: "hero",
+          match: (slug) => HERO_SLUGS.has(slug),
+          plate: PLATES.sigurd,
+        },
+      ]
+    : undefined),
   figuresForWork: (slug) => {
-    if (slug === "fafnismal") return [{ ...RAMSUND_FIGURE, workSlug: slug, cite: "intro" }];
+    if (slug === "fafnismal") return [{ ...RAMSUND_FIGURE, inColophon: false, workSlug: slug, cite: "intro" }];
     if (slug === "reginsmal") return [{ ...RAMSUND_FIGURE, workSlug: slug }];
     if (slug === "gylfaginning") return [SAM66_GYLFI_FIGURE];
     return [];

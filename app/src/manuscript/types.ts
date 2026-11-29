@@ -32,6 +32,17 @@ export interface HistoricalFigureSpec {
   rotatable?: { initialLabel: string; rotatedLabel: string };
 }
 
+export interface ContentsGroupSpec {
+  id: string;
+  title: string;
+  /** Optional realm/section token for palette shift (applied via data-<sectionAttr>). */
+  section?: string;
+  /** Matches works belonging to this group by work slug. */
+  match: (slug: string) => boolean;
+  /** Optional monochrome engraving plate rendered above this group on #/<reader>. */
+  plate?: PlateSpec;
+}
+
 export interface EditionVisuals {
   theme: ManuscriptTheme;
   /** HTML data-* attribute used for section-level pigment shifts. */
@@ -40,6 +51,8 @@ export interface EditionVisuals {
   resolveSection: (collectionId?: string, workSlug?: string) => string;
   plateForWork: (collectionId?: string, workSlug?: string) => PlateSpec | undefined;
   plateForCollection: (collectionId: string) => PlateSpec | undefined;
+  /** Optional thematic work groups within a collection on #/<reader> contents pages. */
+  groupsForCollection?: (collectionId: string) => readonly ContentsGroupSpec[] | undefined;
   figuresForWork?: (workSlug: string) => readonly HistoricalFigureSpec[];
   renderDivider: (section: string) => string;
   renderTailpiece: (workTitle: string) => string;

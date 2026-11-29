@@ -188,9 +188,9 @@ export async function renderWorkView(
             ${meta.work.summary ? `<p class="summary">${esc(meta.work.summary)}</p>` : ""}
             ${sourcesHtml ? `<details class="work-sources"><summary>Text &amp; translation</summary><dl>${sourcesHtml}</dl></details>` : ""}
             ${introHtml}
-            ${colophonFiguresHtml}
           </div>
           ${isManuscriptReader ? renderColophonPlate(readerId, meta.work.collection, slug) : ""}
+          ${colophonFiguresHtml}
         </header>
         ${isManuscriptReader ? renderManuscriptDivider(readerId, meta.work.collection, slug) : ""}
 
