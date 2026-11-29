@@ -3,7 +3,7 @@ import { formatCite, resolveCite } from "../../../src/lib/cite";
 import type { CatalogCollection, CatalogReader } from "../../../src/lib/pack-codec";
 import { openStorageModal, renderTopbar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
-import { hasManuscript, manuscriptSectionAttr, manuscriptUnitLabel, renderCollectionPlate } from "../manuscript";
+import { hasManuscript, manuscriptSectionAttr, manuscriptUnitLabel, renderCollectionPlate, wireManuscriptInteractions } from "../manuscript";
 import { applyDisplayScript, loadLanguagePack } from "../packs";
 import type { InstallProgress, ReaderHomeData, WorkCoverageStats } from "../protocol";
 import { esc, formatBytes } from "../render";
@@ -803,9 +803,14 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
   }
 
   applyDisplayScript(root, readerId, pack);
-  return wireTopbar({
+  const unwireManuscript = isManuscriptReader ? wireManuscriptInteractions(root) : null;
+  const unwireTopbar = wireTopbar({
     readerId: home ? readerId : undefined,
     pack,
     onScriptChange: () => applyDisplayScript(root, readerId, pack),
   });
+  return () => {
+    unwireTopbar();
+    unwireManuscript?.();
+  };
 }

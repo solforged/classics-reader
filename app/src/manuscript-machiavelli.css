@@ -1,0 +1,259 @@
+/* Machiavelli Period-Press Mode — 1521 Giunta (Florence) & 1532 Antonio Blado (Rome) Cinquecento octavo.
+   Structural layout lives in manuscript-base.css. */
+
+/* Lazy WOFF2-only Roman epigraphic capitals for Cinquecento title pages and monumental book headers */
+@font-face {
+  font-family: "Cinzel";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("@fontsource/cinzel/files/cinzel-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Cinzel";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url("@fontsource/cinzel/files/cinzel-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Cinzel";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("@fontsource/cinzel/files/cinzel-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* ------------------------------------------------------------------ Fabriano Rag Paper & Civic Palettes */
+:root[data-manuscript="machiavelli"] {
+  --ms-display: "Cinzel", "EB Garamond Variable", Georgia, serif;
+  --ms-rubric: #8c1f25;
+  --ms-illum: #8c1f25;
+  --ms-illum-2: #8e6d2f;
+  --ms-grain-opacity: 0.026;
+  --ms-plate-sepia: 0.16;
+  --ms-plate-contrast: 1.08;
+
+  /* Default / Il Principe: crisp Fabriano laid rag paper, carbon black ink, Florentine sealing-wax crimson */
+  --bg: #f6f2ea;
+  --surface: #eee8dc;
+  --surface-2: #e4dccb;
+  --fg: #19191b;
+  --muted: #56534d;
+  --faint: #848078;
+  --border: #d8d1c3;
+  --rule: #bab09d;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(140 31 37 / 0.085);
+  --accent-line: rgb(140 31 37 / 0.42);
+  --mark-learning: #8e6d2f;
+  --hit: #ebd89d;
+  --ok: #2e6243;
+  --err: #8c1f25;
+}
+
+/* Dell'arte della guerra: Pietra Serena slate & brass drafting ochre */
+:root[data-manuscript="machiavelli"][data-realm="arte"],
+:root[data-manuscript="machiavelli"] [data-realm="arte"] {
+  --ms-rubric: #892528;
+  --ms-illum: #334b5c;
+  --ms-illum-2: #8c6b2d;
+  --bg: #f4f3ee;
+  --surface: #eae8e0;
+  --surface-2: #dfdcd1;
+  --fg: #181b1e;
+  --muted: #51585f;
+  --faint: #7f878f;
+  --border: #d2d1c9;
+  --rule: #b0b3b5;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(51 75 92 / 0.09);
+  --accent-line: rgb(51 75 92 / 0.42);
+}
+
+/* Discorsi sopra la prima deca di Tito Livio: Roman porphyry terracotta & civic laurel */
+:root[data-manuscript="machiavelli"][data-realm="discorsi"],
+:root[data-manuscript="machiavelli"] [data-realm="discorsi"] {
+  --ms-rubric: #7e3424;
+  --ms-illum: #7e3424;
+  --ms-illum-2: #4d5e45;
+  --bg: #f6f1e8;
+  --surface: #ede6d8;
+  --surface-2: #e3d9c6;
+  --fg: #1b1815;
+  --muted: #5a5248;
+  --faint: #887f72;
+  --border: #d8cebe;
+  --rule: #bcaea0;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(126 52 36 / 0.09);
+  --accent-line: rgb(126 52 36 / 0.44);
+}
+
+/* Albergaccio Studiolo Dark Mode */
+:root[data-theme="dark"][data-manuscript="machiavelli"] {
+  --ms-rubric: #d96b68;
+  --ms-illum: #d96b68;
+  --ms-illum-2: #cfa75c;
+  --ms-plate-dark-sepia: 0.22;
+
+  --bg: #151619;
+  --surface: #1c1d21;
+  --surface-2: #24262c;
+  --fg: #ebe6dc;
+  --muted: #a19d94;
+  --faint: #706d66;
+  --border: #2c2e34;
+  --rule: #41444d;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(217 107 104 / 0.14);
+  --accent-line: rgb(217 107 104 / 0.48);
+  --mark-learning: #cfa75c;
+  --hit: #524520;
+  --ok: #6db086;
+  --err: #e07a74;
+}
+
+:root[data-theme="dark"][data-manuscript="machiavelli"][data-realm="arte"],
+:root[data-theme="dark"][data-manuscript="machiavelli"] [data-realm="arte"] {
+  --ms-rubric: #d4706d;
+  --ms-illum: #82aac7;
+  --ms-illum-2: #cfa85f;
+  --bg: #13171b;
+  --surface: #1a2026;
+  --surface-2: #222a32;
+  --border: #2b3540;
+  --rule: #3f4d5c;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(130 170 199 / 0.14);
+  --accent-line: rgb(130 170 199 / 0.46);
+}
+
+:root[data-theme="dark"][data-manuscript="machiavelli"][data-realm="discorsi"],
+:root[data-theme="dark"][data-manuscript="machiavelli"] [data-realm="discorsi"] {
+  --ms-rubric: #d48268;
+  --ms-illum: #d48268;
+  --ms-illum-2: #8fb280;
+  --bg: #171412;
+  --surface: #201c18;
+  --surface-2: #29241f;
+  --border: #352e27;
+  --rule: #4d4339;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(212 130 104 / 0.14);
+  --accent-line: rgb(212 130 104 / 0.46);
+}
+
+/* ------------------------------------------------------------------ Cinquecento Humanist Print Details */
+:root[data-manuscript="machiavelli"] .work-colophon h1 {
+  font-family: var(--ms-display);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  font-size: clamp(1.8rem, 3.3vw, 2.38rem);
+}
+:root[data-manuscript="machiavelli"] .work-colophon .english {
+  font-family: var(--serif);
+  font-style: italic;
+}
+:root[data-manuscript="machiavelli"] .reader-aside-title {
+  letter-spacing: 0.04em;
+  font-size: 1.72rem;
+}
+:root[data-manuscript="machiavelli"] .toc-col-head h2 {
+  letter-spacing: 0.06em;
+  font-size: 1.24rem;
+}
+
+/* Chancery italic Latin & Italian chapter rubrics (Blado / Arrighi lineage) */
+:root[data-manuscript="machiavelli"] .col .rubric {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.12rem;
+  color: var(--ms-rubric);
+  letter-spacing: 0.01em;
+}
+:root[data-manuscript="machiavelli"] .col .rubric .chap {
+  font-family: var(--ms-display);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 0.88em;
+  letter-spacing: 0.05em;
+  color: var(--ms-illum-2);
+}
+
+/* Humanist dialogue speaker cues in Dell'arte della guerra */
+:root[data-manuscript="machiavelli"] .speaker {
+  font-family: var(--ms-display);
+  font-variant-caps: normal;
+  font-size: 0.78em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--ms-illum);
+}
+
+/* Aldine printer's leaf accents */
+:root[data-manuscript="machiavelli"] .ms-cantica-rubric::before,
+:root[data-manuscript="machiavelli"] .dict h4::before,
+:root[data-manuscript="machiavelli"] .dict h2::before {
+  content: "❦ ";
+  color: var(--ms-illum-2);
+  font-size: 0.9em;
+}
+:root[data-manuscript="machiavelli"] .outline-works a[aria-current="page"]::before {
+  content: "❦";
+  font-size: 0.78em;
+  margin-right: 0.2rem;
+  color: var(--ms-illum-2);
+}
+:root[data-manuscript="machiavelli"] .ms-explicit-label {
+  font-family: var(--ms-display);
+  font-style: normal;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+}
+
+/* Squared Renaissance Woodblock Capolettera Initial (row ord=0) */
+:root[data-manuscript="machiavelli"] .row[data-ord="0"] .col.source::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+:root[data-manuscript="machiavelli"] .ms-init {
+  float: left;
+  position: relative;
+  margin: 0.18rem 0.55rem 0.12rem 0;
+  line-height: 1;
+}
+:root[data-manuscript="machiavelli"] .ms-init-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  background: color-mix(in srgb, var(--ms-illum) 8%, var(--bg));
+  border: 2px solid var(--fg);
+  box-shadow:
+    inset 0 0 0 2px var(--bg),
+    inset 0 0 0 3.5px var(--ms-illum),
+    inset 0 0 0 5.5px var(--bg),
+    inset 0 0 0 6.2px color-mix(in srgb, var(--ms-illum-2) 55%, transparent);
+}
+:root[data-manuscript="machiavelli"] .ms-init-letter {
+  font-family: var(--ms-display);
+  font-weight: 500;
+  font-size: 1.85rem;
+  line-height: 1;
+  color: var(--ms-illum);
+}
+:root[data-manuscript="machiavelli"] .row-gutter .cite {
+  font-family: var(--serif);
+}
+
+@media (max-width: 600px) {
+  :root[data-manuscript="machiavelli"] .ms-init-box { width: 2.6rem; height: 2.6rem; }
+  :root[data-manuscript="machiavelli"] .ms-init-letter { font-size: 1.62rem; }
+}

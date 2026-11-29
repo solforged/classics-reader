@@ -1,0 +1,47 @@
+// Shared types for individualized Manuscript & Period-Press edition presentations.
+
+export type ManuscriptTheme = "dante" | "sanskrit" | "machiavelli" | "edda" | "muqaddimah";
+
+export interface PlateSpec {
+  src: string;
+  alt: string;
+  rubric: string;
+  blurb?: string;
+  /** Frame treatment around the monochrome engraving (defaults to "ruled"). */
+  frame?: "ruled" | "medallion" | "unframed";
+}
+
+export interface HistoricalFigureSpec {
+  id: string;
+  /** Target work slug (e.g. "arte-della-guerra", "discussion-2", "inferno-11"). */
+  workSlug: string;
+  /** Optional passage citation to anchor an expandable inline figure below that row. */
+  cite?: string;
+  /** Also expose this figure in the work colophon header so readers can inspect it upfront. */
+  inColophon?: boolean;
+  title: string;
+  /** Short one-line disclosure label shown when collapsed. */
+  summary: string;
+  caption: string;
+  credit: string;
+  src: string;
+  alt: string;
+  /** "monochrome" applies multiply/invert blend modes; "color" preserves original manuscript pigments. */
+  kind: "monochrome" | "color";
+  /** Optional 180-degree rotation control (e.g. al-Idrīsī's authentic south-up circular world map). */
+  rotatable?: { initialLabel: string; rotatedLabel: string };
+}
+
+export interface EditionVisuals {
+  theme: ManuscriptTheme;
+  /** HTML data-* attribute used for section-level pigment shifts. */
+  sectionAttr: "cantica" | "realm";
+  loadCss: () => Promise<unknown>;
+  resolveSection: (collectionId?: string, workSlug?: string) => string;
+  plateForWork: (collectionId?: string, workSlug?: string) => PlateSpec | undefined;
+  plateForCollection: (collectionId: string) => PlateSpec | undefined;
+  figuresForWork?: (workSlug: string) => readonly HistoricalFigureSpec[];
+  renderDivider: (section: string) => string;
+  renderTailpiece: (workTitle: string) => string;
+  decorateText?: (textEl: HTMLElement) => void;
+}

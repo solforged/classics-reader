@@ -7,9 +7,11 @@ import {
   applyManuscriptAttrs,
   decorateManuscriptText,
   hasManuscript,
+  renderColophonFigures,
   renderColophonPlate,
   renderExplicitTailpiece,
   renderManuscriptDivider,
+  wireManuscriptInteractions,
 } from "../manuscript";
 import { activeDisplayScript, applyDisplayScript, loadLanguagePack, readOriginalText } from "../packs";
 import type { AnalysisSummary } from "../protocol";
@@ -125,6 +127,9 @@ export async function renderWorkView(
     ]
     : [...libraryCrumbs(readerId), { label: meta.work.title }];
 
+  const titleLangAttr = /[\u0590-\u06FF]/u.test(meta.work.title) ? ` lang="${esc(pack.code)}" dir="auto"` : "";
+  const colophonFiguresHtml = isManuscriptReader ? renderColophonFigures(readerId, slug) : "";
+
   root.innerHTML = `${renderTopbar({
     crumbs,
     readerId,
@@ -138,11 +143,12 @@ export async function renderWorkView(
         <header class="work-colophon">
           <div class="work-colophon-text">
             <p class="work-colophon-kicker">${esc(collection ? `${collection.title} · ` : "")}${esc(meta.work.abbr)}</p>
-            <h1>${esc(meta.work.title)}</h1>
+            <h1${titleLangAttr}>${esc(meta.work.title)}</h1>
             ${meta.work.english && meta.work.english !== meta.work.title ? `<p class="english">${esc(meta.work.english)}</p>` : ""}
             ${meta.work.summary ? `<p class="summary">${esc(meta.work.summary)}</p>` : ""}
             ${sourcesHtml ? `<details class="work-sources"><summary>Text &amp; translation</summary><dl>${sourcesHtml}</dl></details>` : ""}
             ${introHtml}
+            ${colophonFiguresHtml}
           </div>
           ${isManuscriptReader ? renderColophonPlate(readerId, meta.work.collection, slug) : ""}
         </header>
@@ -201,7 +207,7 @@ export async function renderWorkView(
   const loadNextBtn = document.getElementById("load-next-btn") as HTMLButtonElement;
 
   applyDisplayScript(root, readerId, pack);
-  if (isManuscriptReader) decorateManuscriptText(readerId, textEl);
+  if (isManuscriptReader) decorateManuscriptText(readerId, textEl, slug);
 
   const setDeskOutline = (open: boolean) => {
     outlineOpen = hasOutline && open;
@@ -470,6 +476,7 @@ export async function renderWorkView(
         ).join("");
         applyDisplayScript(frag, readerId, pack);
         textEl.append(...frag.childNodes);
+        if (isManuscriptReader) decorateManuscriptText(readerId, textEl, slug);
         loadedEnd += chunk.rows.length;
         loadNextBar.hidden = loadedEnd >= meta.rowCount;
       } else if (direction === "prev" && loadedStart > 0) {
@@ -484,7 +491,7 @@ export async function renderWorkView(
         ).join("");
         applyDisplayScript(frag, readerId, pack);
         textEl.prepend(...frag.childNodes);
-        if (isManuscriptReader && prevStart === 0) decorateManuscriptText(readerId, textEl);
+        if (isManuscriptReader) decorateManuscriptText(readerId, textEl, slug);
         loadedStart = prevStart;
         loadPrevBar.hidden = loadedStart === 0;
         window.scrollBy(0, document.documentElement.scrollHeight - prevHeight);
@@ -514,7 +521,7 @@ export async function renderWorkView(
         renderRowHtml(r, meta.site, pack, activeSideIds, analysesCache, vocabStatuses, bookmarks.has(r.cite), meta.work),
       ).join("");
       applyDisplayScript(textEl, readerId, pack);
-      if (isManuscriptReader && winStart === 0) decorateManuscriptText(readerId, textEl);
+      if (isManuscriptReader) decorateManuscriptText(readerId, textEl, slug);
       loadPrevBar.hidden = loadedStart === 0;
       loadNextBar.hidden = loadedEnd >= meta.rowCount;
     }
@@ -901,6 +908,8 @@ export async function renderWorkView(
     },
   });
 
+  const unwireManuscript = isManuscriptReader ? wireManuscriptInteractions(root) : null;
+
   // Scroll to initial target citation if supplied in URL
   if (targetCite) {
     requestAnimationFrame(() => void jumpToCite(targetCite, targetWord, true));
@@ -910,6 +919,7 @@ export async function renderWorkView(
     unmounted = true;
     lookupSeq++;
     unwireTopbar();
+    unwireManuscript?.();
     nextObs.disconnect();
     window.removeEventListener("scroll", onScroll);
     document.removeEventListener("keydown", onDeskKey);
