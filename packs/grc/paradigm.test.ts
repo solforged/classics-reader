@@ -123,4 +123,13 @@ describe("paradigmHtml", () => {
     expect(html("Ὀδυσσῆος")).toContain('<span lang="grc">Ὀδῠσσῆος</span>');
     expect(html("Ὀδυσσῆος")).not.toContain("para-here");
   });
+
+  test("counts a cell's occurrences on lemma pages, and only marks them in the word panel", () => {
+    builder.attest("Ὀδυσσῆος", [analysis]);
+    const [twice] = builder.build([odysseus]);
+    const counted = paradigmHtml(twice!, { id: "t", counts: true });
+    expect(counted).toMatch(/<span class="para-attested is-count" aria-label="attested 2× [^"]*">2<\/span>/u);
+    expect(counted).toContain("A number counts the occurrences of forms attested");
+    expect(paradigmHtml(twice!, { id: "t" })).toMatch(/<span class="para-attested" aria-label="attested 2× [^"]*">·<\/span>/u);
+  });
 });

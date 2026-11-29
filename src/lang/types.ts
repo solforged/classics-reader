@@ -58,6 +58,8 @@ export interface TableOptions {
   highlight?: readonly string[];
   /** Written form of this word, excluding any other words joined to it. */
   form?: string;
+  /** Show how often each cell is attested (lemma pages) instead of only whether it is. */
+  counts?: boolean;
 }
 
 /** Inflection tables (src/lib/paradigm.ts shards) for packs whose build writes them. */

@@ -238,7 +238,7 @@ export async function renderLemmaDetail(root: HTMLElement, readerId: string, lem
   const paradigmsHtml = pack.tables && data.paradigms.length
     ? `<section style="margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--border)">
         <p class="lang-heading">${esc(pack.tables.heading(data.paradigms[0]!.kind))}</p>
-        ${data.paradigms.map((p, i) => pack.tables!.html(p, { id: `lemma-para-${i}` })).join("")}
+        ${data.paradigms.map((p, i) => pack.tables!.html(p, { id: `lemma-para-${i}`, counts: true })).join("")}
       </section>`
     : "";
 

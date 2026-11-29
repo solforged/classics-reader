@@ -32,3 +32,18 @@ export function selectParadigm(records: readonly Paradigm[], lemma: string, kind
   return records.find((record) => record.kind === kind && record.lemma === lemma)
     ?? records.find((record) => record.kind === kind && isParadigmSpellingCompatible(record, lemma));
 }
+
+/**
+ * The mark after an attested table cell: a dot, or with `counts` the number of occurrences, so a learner can see
+ * which forms the texts use and how often. `note` is the hover text (escaped here).
+ */
+export function attestationMarker(count: number, note: string, counts = false): string {
+  if (!count) return "";
+  const label = note.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  return `<span class="para-attested${counts ? " is-count" : ""}" aria-label="${label}">${counts ? count : "·"}</span>`;
+}
+
+/** The table legend's phrase for those marks. */
+export function attestationLegend(counts = false): string {
+  return counts ? "A number counts the occurrences of forms" : "A dot marks forms";
+}
