@@ -395,6 +395,16 @@ export async function renderWorkView(
     }
   };
 
+  /** On narrow screens the word panel is a bottom sheet: a word it would cover scrolls into the text left above it. */
+  const keepAboveSheet = (el: HTMLElement) => {
+    if (getComputedStyle(scholiaEl).position !== "fixed") return;
+    const sheetTop = scholiaEl.getBoundingClientRect().top;
+    const topbar = document.querySelector<HTMLElement>(".topbar")?.getBoundingClientRect().bottom ?? 0;
+    const word = el.getBoundingClientRect();
+    if (word.top >= topbar && word.bottom <= sheetTop - 8) return;
+    window.scrollBy({ top: word.top - (topbar + sheetTop) / 2 + word.height / 2, behavior: "smooth" });
+  };
+
   const inspectWord = async (entry: WordEntry, pushHistory: boolean, recordLookup: boolean) => {
     const seq = ++lookupSeq;
     if (pushHistory && currentWord && (currentWord.word !== entry.word || currentWord.cite !== entry.cite || currentWord.tokIdx !== entry.tokIdx)) {
@@ -417,6 +427,7 @@ export async function renderWorkView(
     scholiaBody.innerHTML = `<p class="wp-empty">Looking up…</p>`;
     applyDisplayScript(scholiaEl, readerId, pack);
     openScholia();
+    if (entry.el) keepAboveSheet(entry.el);
 
     const result = await db.call("lookupWord", {
       readerId,
@@ -611,6 +622,15 @@ export async function renderWorkView(
   loadNextBtn.addEventListener("click", () => void loadMore("next"));
   loadPrevBtn.addEventListener("click", () => void loadMore("prev"));
 
+  // The row under the reading line, two fifths down, is the one being read: progress, the outline and `k` follow it.
+  const readingLineY = () => Math.max(140, window.innerHeight * 0.4);
+  /** Brings `el` just above the reading line, so the passage jumped to is the one progress and the outline then show. */
+  const scrollToReadingLine = (el: HTMLElement, instant: boolean) => {
+    const topbar = document.querySelector<HTMLElement>(".topbar")?.getBoundingClientRect().bottom ?? 0;
+    const offset = Math.max(topbar + 16, readingLineY() - 48);
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: instant ? "auto" : "smooth" });
+  };
+
   // Jump to any citation in the current work (re-windowing if outside loaded range).
   const jumpToCite = async (cite: string, highlightWord?: string, instant = false) => {
     const found = await db.call("findRowOrd", { readerId, slug, cite });
@@ -642,7 +662,7 @@ export async function renderWorkView(
         ? rowEl.querySelector<HTMLElement>(`.l[data-n="${CSS.escape(String(found.line))}"]`)
         : null;
       (lineEl ?? rowEl).classList.add("is-focus");
-      (lineEl ?? rowEl).scrollIntoView({ behavior: instant ? "auto" : "smooth", block: "center" });
+      scrollToReadingLine(lineEl ?? rowEl, instant);
       if (highlightWord) {
         const key = pack.searchKey(highlightWord);
         const searchIn = lineEl ?? rowEl;
@@ -927,9 +947,9 @@ export async function renderWorkView(
     if (progressTimer !== null) return;
     progressTimer = window.setTimeout(() => {
       progressTimer = null;
+      if (unmounted) return;
       const rows = textEl.querySelectorAll<HTMLElement>(".row");
-      // The row under the reading line, two fifths down: the one a jump centres, and the one a resume should centre.
-      const readingLine = Math.max(140, window.innerHeight * 0.4);
+      const readingLine = readingLineY();
       let current: HTMLElement | null = null;
       for (const r of rows) {
         const top = r.getBoundingClientRect().top;
@@ -1039,6 +1059,9 @@ export async function renderWorkView(
   // Scroll to initial target citation if supplied in URL
   if (targetCite) {
     requestAnimationFrame(() => void jumpToCite(targetCite, targetWord, true));
+  } else {
+    // Opening a work counts as reading it, before any scroll.
+    onScroll();
   }
 
   return () => {
