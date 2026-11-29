@@ -36,6 +36,10 @@ const plain = (html: string): string => html.replace(/<[^>]+>/gu, "").replace(/&
   .replace(/&amp;/gu, "&").replace(/\s+/gu, " ").trim();
 const escape = (text: string): string => text.replace(/&/gu, "&amp;").replace(/</gu, "&lt;").replace(/>/gu, "&gt;");
 const reading = (lemma: string, upos: string): string => `${lemma}\t${upos}`;
+// A sense's opening words that continue the grammar rather than give a meaning: ōðer's "and ordinal, used as adj. and
+// as subst., always of strong declension", þe's "particle.", sinc-þegu's "or indecl.", the Supplement's "in Northern
+// Gospels".
+const GRAMMAR_REMARK = /^(?:(?:and|or|also)\s|particle\.?$|indecl\.?$|used as\b|always of\b|in (?:Northern|Southern|Kentish|West Saxon)\b)|\bof (?:strong|weak) declension\b/iu;
 const substantive = (gloss: string): boolean =>
   /\p{L}/u.test(gloss) && !REFERENCE.test(gloss) && !SPELLING_REFERENCE.test(gloss) && !INFLECTION.test(gloss);
 
@@ -43,11 +47,18 @@ function fitsHead(article: Article, key: string, capitalized: boolean): boolean 
   return CAPITALIZED.test(article.head) === capitalized && (!capitalized || fold(article.head) === key);
 }
 
+/** A Bosworth–Toller sense's meaning: its leading grammar remarks and gender ("or indecl. ; f. Acceptance of …") dropped. */
+function btMeaning(gloss: string): string {
+  const parts = gloss.split(/\s*;\s*/u);
+  while (parts.length && GRAMMAR_REMARK.test(parts[0]!)) parts.shift();
+  return parts.join("; ").replace(/^(?:[mfn]\.\s+)+/u, "");
+}
+
 function btGloss(article: Article, upos?: string): string | undefined {
   for (const section of article.sections) {
     if (upos && section.classes?.length && !section.classes.includes(upos)) continue;
     for (const sense of section.senses ?? []) {
-      const gloss = plain(sense.gloss);
+      const gloss = btMeaning(plain(sense.gloss));
       if (substantive(gloss)) return gloss;
     }
   }
