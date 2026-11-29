@@ -2,16 +2,14 @@
 
 The [reading and editorial guide](README.md) covers the edition, citations and review conventions. This page covers adding English to the reader.
 
-## Continue tome II
+## Publish a division
 
-[volume.ts](volume.ts) defines every division of tome II, with its slug and its French book and chapter rubrics. To publish one:
+[volume.ts](volume.ts) defines every printed division of a tome, with its slug and its French book and chapter rubrics. Tomes I and II are fully published; to publish a division of a later tome:
 
 1. Write `data/<slug>.json`: one `{ "id", "en" }` object per French row, in order, with an optional reader’s `note`. Keep each `[n]` note call in the English, in the same order.
-2. Add English for the division’s notes to `data/michelet-t2-notes.json`, one block per French block. The build rejects English for notes in divisions that are not yet published.
+2. Add English for the division’s notes to the tome’s notes file, such as `data/michelet-t2-notes.json`, one block per French block. The build rejects English for notes in divisions that are not yet published.
 3. If [volume.ts](volume.ts) gives the division French rubrics, add English rubrics with the same blocks and line breaks to `englishHeadings` in [site.ts](site.ts).
-4. Add the division to tome 2 in [site.ts](site.ts) in print order, with its abbreviation, pages and summary. Give a new book its own group.
-
-The remaining divisions are, in order: `michelet-t2-l3` (pp. 79–193), `michelet-t2-l3-supplement` (pp. 194–198), `michelet-t2-l4-c1` to `-c5` (pp. 199–427) and `michelet-t2-contents` (pp. 429–440).
+4. Add the division to its tome in [site.ts](site.ts) in print order, with its abbreviation, pages and summary. Give a new book its own group.
 
 ## Add a tome
 

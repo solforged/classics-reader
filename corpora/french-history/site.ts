@@ -8,6 +8,9 @@ const bookII = "Livre II · Les Allemands";
 const contents = "Table des matières · Contents";
 const frontII = "Tome II · Pièces liminaires · Front matter";
 const bookIIcontinued = "Livre II (suite) · Les Carlovingiens";
+const bookIII = "Livre III · Tableau de la France";
+const bookIV = "Livre IV · 1000–1180";
+const contentsII = "Tome II · Table des matières · Contents";
 const roman: Record<Tome, string> = { 1: "I", 2: "II" };
 const edition = "Jules Michelet, Histoire de France, nouvelle édition, revue et augmentée (Paris: Librairie internationale, A. Lacroix & Cie, 1876), tome";
 const english = "AI-assisted English draft made from the facing French for this reader; awaiting independent human review.";
@@ -22,6 +25,12 @@ export const englishHeadings: Record<string, readonly string[]> = {
   "michelet-t1-l2-c1": ["BOOK II\nTHE GERMANS", "CHAPTER ONE\nTHE GERMANIC WORLD—INVASION—MEROVINGIANS"],
   "michelet-t1-l2-c2": ["CHAPTER II\nCAROLINGIANS—8TH, 9TH AND 10TH CENTURIES"],
   "michelet-t2-l2-c3": ["HISTORY OF FRANCE", "CHAPTER III\nContinuation of Chapter II\nDISSOLUTION OF THE CAROLINGIAN EMPIRE"],
+  "michelet-t2-l3": ["BOOK III\nA PICTURE OF FRANCE"],
+  "michelet-t2-l4-c1": ["BOOK IV", "CHAPTER ONE\nTHE YEAR 1000. THE KING OF FRANCE AND THE FRENCH POPE. ROBERT AND GERBERT.—FEUDAL FRANCE\n1000-1031"],
+  "michelet-t2-l4-c2": ["CHAPTER II\n11TH CENTURY.—GREGORY VII.—ALLIANCE OF THE NORMANS AND THE CHURCH.—CONQUESTS OF THE TWO SICILIES AND OF ENGLAND.\n1026-1095"],
+  "michelet-t2-l4-c3": ["CHAPTER III\nTHE CRUSADE\n1095-1099"],
+  "michelet-t2-l4-c4": ["CHAPTER IV\nCONSEQUENCES OF THE CRUSADE—THE COMMUNES\n—ABELARD\n—FIRST HALF OF THE 12TH CENTURY\n1100-1135"],
+  "michelet-t2-l4-c5": ["CHAPTER V\nTHE KING OF FRANCE AND THE KING OF ENGLAND. LOUIS THE YOUNG, HENRY II (PLANTAGENET).—SECOND CRUSADE; HUMILIATION OF LOUIS.—THOMAS BECKET, HUMILIATION OF HENRY (SECOND HALF OF THE 12TH CENTURY).\n1135-1180"],
 };
 
 type Division = Pick<WorkInfo, "slug" | "abbr" | "title" | "english" | "summary" | "group"> & {
@@ -119,25 +128,65 @@ const divisions: Readonly<Record<Tome, readonly Division[]>> = {
       group: bookIIcontinued, pages: "livre II, chapitre III, pp. 1–78",
       summary: "Continuing the second book of the first volume, Michelet follows Louis the Pious, his sons’ revolts and the partition of the Empire, the raids of the Northmen and the rise of local lords, down to the accession of Hugh Capet in 987. He closes the first period of French history by setting material unity, which divides, against the unity of the spirit.",
     },
+    {
+      slug: "michelet-t2-l3", abbr: "Mich. II.3", title: "Tableau de la France", english: "A Picture of France",
+      group: bookIII, pages: "livre III, pp. 79–193",
+      summary: "With the feudal age, France appears in her geographical divisions. Michelet travels around the provinces from Brittany through the West, the Pyrenees, Languedoc and Provence, up the eastern frontier to Lorraine, then through Lyons, Burgundy, Champagne, Normandy and Flanders to Picardy, Paris and the Île-de-France. He weighs the long struggle with England and closes on the centralization that made France a single person.",
+    },
+    {
+      slug: "michelet-t2-l3-supplement", abbr: "Mich. II.3 Écl.", title: "Éclaircissements : Colliberts, Cagots, Caqueux, Gésitains", english: "Supplement: Colliberts, Cagots, Caqueux and Gésitains",
+      group: bookIII, pages: "livre III, pp. 194–198", level: "Row",
+      summary: "Michelet gathers what old laws, charters and scholars record of the outcast communities of western and southern France and the conflicting accounts of their origin.",
+    },
+    {
+      slug: "michelet-t2-l4-c1", abbr: "Mich. II.4.1", title: "L’an 1000 — Robert et Gerbert — France féodale", english: "The Year 1000 — Robert and Gerbert — Feudal France",
+      group: bookIV, pages: "livre IV, chapitre I, pp. 199–225",
+      summary: "Michelet describes the dread of the world’s end around the year 1000 and the hope that followed it: the saintly King Robert, Gerbert as Pope Sylvester II, and the Capetians’ reliance on the Church and the Normans. He then traces the rivalry of the houses of Blois, Anjou and Normandy through the weak reigns of Henry I and Philip I.",
+    },
+    {
+      slug: "michelet-t2-l4-c2", abbr: "Mich. II.4.2", title: "Grégoire VII — Les Normands et l’Église — Deux-Siciles et Angleterre", english: "Gregory VII — The Normans and the Church — The Two Sicilies and England",
+      group: bookIV, pages: "livre IV, chapitre II, pp. 226–271",
+      summary: "Gregory VII sets out to free the Church from the feudal world and raise it above the Empire. Allied with the papacy, the Normans conquer southern Italy and Sicily, and William the Bastard takes England at Hastings in 1066 and divides it among his followers.",
+    },
+    {
+      slug: "michelet-t2-l4-c3", abbr: "Mich. II.4.3", title: "La Croisade", english: "The Crusade",
+      group: bookIV, pages: "livre IV, chapitre III, pp. 272–309",
+      summary: "After a survey of Islam and its divisions, Michelet follows the First Crusade from Urban II’s preaching at Clermont through Constantinople, Nicaea and Antioch to the taking of Jerusalem in 1099 and the feudal kingdom of Godfrey of Bouillon.",
+    },
+    {
+      slug: "michelet-t2-l4-c4", abbr: "Mich. II.4.4", title: "Suites de la croisade — Les communes — Abailard", english: "Consequences of the Crusade — The Communes — Abelard",
+      group: bookIV, pages: "livre IV, chapitre IV, pp. 310–352",
+      summary: "The crusade leaves Europe readier for equality. Towns win communes, and Louis VI leans on them and on the Church against the barons. Abelard’s teaching meets Saint Bernard’s opposition, while Héloïse, Robert d’Arbrissel and the cult of the Virgin raise the standing of women.",
+    },
+    {
+      slug: "michelet-t2-l4-c5", abbr: "Mich. II.4.5", title: "Louis le Jeune et Henri II — Seconde croisade — Thomas Becket", english: "Louis the Young and Henry II — The Second Crusade — Thomas Becket",
+      group: bookIV, pages: "livre IV, chapitre V, pp. 353–427",
+      summary: "Michelet sets the violent, heroic kings of England against the pale but lawful king of France. Louis VII’s failed Second Crusade and his divorce give Eleanor’s Aquitaine to Henry II. Becket’s struggle and murder, the revolt of Henry’s sons and his lonely death leave the Church’s ally, Philip Augustus, to profit.",
+    },
+    {
+      slug: "michelet-t2-contents", abbr: "Mich. II Table", title: "Table des matières", english: "Volume Contents",
+      group: contentsII, pages: "pp. 429–440", level: "Row",
+      summary: "The detailed contents of the volume, from the end of Livre II through Livre IV and the supplement, in print order, with the original page references and the printer’s colophon.",
+    },
   ],
 };
 
 const collections = {
   1: { id: "tome-1", title: "Histoire de France · Tome I", subtitle: "From the Celts to the Carolingians · complete" },
-  2: { id: "tome-2", title: "Histoire de France · Tome II", subtitle: "From Louis the Pious to Philip Augustus · in progress" },
+  2: { id: "tome-2", title: "Histoire de France · Tome II", subtitle: "From Louis the Pious to Philip Augustus · complete" },
 } as const satisfies Record<Tome, { id: string; title: string; subtitle: string }>;
 
 export const site: ReaderSite = {
   id: ID, name: "Michelet, Histoire de France", shortName: "Michelet",
   eyebrow: "Jules Michelet · Histoire de France, tomes I–II",
-  lede: "Read the complete first volume in French beside an English draft, and the second as its translation proceeds. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
+  lede: "Read the first two volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
   credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–II, A. Lacroix &amp; Cie, 1876, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
   corpus: "Michelet’s Histoire de France", searchHint: "Search the drafted volumes in French or English. Accents are optional: try <i>eclair</i> for <i>éclair</i>.",
   searchPlaceholder: "e.g. Juillet, résurrection, Strabon",
   countNote: "The lexicon counts only selected French readings in the first nine paragraphs of the 1869 preface and the first three of Celts and Iberians. It is not a frequency list of the whole history.",
   sides: [{ id: "fr", role: "source", label: "French" }, { id: "en", role: "translation", label: "English", lang: "en" }],
   collections: tomeNumbers.map(tome => collections[tome]),
-  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued],
+  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII],
   works: tomeNumbers.flatMap(tome => divisions[tome].map(({ pages, level = "Paragraph", ...division }) => ({
     ...division, collection: collections[tome].id, levels: [{ name: level, list: true, opening: true }],
     sources: { fr: `${edition} ${roman[tome]}, ${pages}.`, en: english },
