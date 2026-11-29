@@ -1,0 +1,2236 @@
+# generator = UDPipe 2, https://lindat.mff.cuni.cz/services/udpipe
+# udpipe_model = russian-syntagrus-ud-2.17-251125
+# udpipe_model_licence = CC BY-NC-SA
+# unit = ta2-1
+# par = 1
+# sent_id = ta2-1-p1-s1
+# text = Вопрос о планомерности общественного хозяйства был с величайшей яркостью и глубиной поставлен Марксом в его критике капитализма.
+1	Вопрос	вопрос	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	о	о	ADP	_	_	_	_	_	_
+3	планомерности	планомерность	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+4	общественного	общественный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+5	хозяйства	хозяйство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+6	был	быть	AUX	_	Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+7	с	с	ADP	_	_	_	_	_	_
+8	величайшей	величайший	ADJ	_	Case=Ins|Degree=Sup|Gender=Fem|Number=Sing	_	_	_	_
+9	яркостью	яркость	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+10	и	и	CCONJ	_	_	_	_	_	_
+11	глубиной	глубина	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+12	поставлен	поставить	VERB	_	Aspect=Perf|Gender=Masc|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	_
+13	Марксом	Маркс	PROPN	_	Animacy=Anim|Case=Ins|Gender=Masc|NameType=Sur|Number=Sing	_	_	_	_
+14	в	в	ADP	_	_	_	_	_	_
+15	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+16	критике	критика	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+17	капитализма	капитализм	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 1
+# sent_id = ta2-1-p1-s2
+# text = Маркс показал, что все противоречия капитализма, все неразлучные с ним бедствия и растрата сил с их жестокими обострениями в виде кризисов имеют одну общую основу: анархию производства, отсутствие планомерной организации производства и всего общественного хозяйства.
+1	Маркс	Маркс	PROPN	_	Animacy=Anim|Case=Nom|Gender=Masc|NameType=Sur|Number=Sing	_	_	_	_
+2	показал	показать	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	что	что	SCONJ	_	_	_	_	_	_
+5	все	весь	DET	_	Case=Nom|Number=Plur|PronType=Tot	_	_	_	_
+6	противоречия	противоречие	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	_	_	_	_
+7	капитализма	капитализм	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	все	весь	DET	_	Case=Nom|Number=Plur|PronType=Tot	_	_	_	_
+10	неразлучные	неразлучный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+11	с	с	ADP	_	_	_	_	_	_
+12	ним	он	PRON	_	Case=Ins|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+13	бедствия	бедствие	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	_	_	_	_
+14	и	и	CCONJ	_	_	_	_	_	_
+15	растрата	растрата	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+16	сил	сила	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+17	с	с	ADP	_	_	_	_	_	_
+18	их	их	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+19	жестокими	жестокий	ADJ	_	Case=Ins|Degree=Pos|Number=Plur	_	_	_	_
+20	обострениями	обострение	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Plur	_	_	_	_
+21	в	в	ADP	_	ExtPos=ADP	_	_	_	_
+22	виде	вид	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+23	кризисов	кризис	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+24	имеют	иметь	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+25	одну	один	NUM	_	Case=Acc|Gender=Fem|Number=Sing|NumForm=Word|NumType=Card	_	_	_	_
+26	общую	общий	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+27	основу	основа	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+28	:	:	PUNCT	_	_	_	_	_	_
+29	анархию	анархия	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+30	производства	производство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+31	,	,	PUNCT	_	_	_	_	_	_
+32	отсутствие	отсутствие	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+33	планомерной	планомерный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+34	организации	организация	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+35	производства	производство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+36	и	и	CCONJ	_	_	_	_	_	_
+37	всего	весь	DET	_	Case=Gen|Gender=Neut|Number=Sing|PronType=Tot	_	_	_	_
+38	общественного	общественный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+39	хозяйства	хозяйство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+40	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ta2-1
+# par = 2
+# sent_id = ta2-1-p2-s1
+# text = С тех пор эта анархия привела человечество к величайшему крушению, какое знает история.
+1	С	с	ADP	_	ExtPos=ADV	_	_	_	_
+2	тех	тот	DET	_	Case=Gen|Number=Plur|PronType=Dem	_	_	_	_
+3	пор	пора	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+4	эта	этот	DET	_	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+5	анархия	анархия	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+6	привела	привести	VERB	_	Aspect=Perf|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+7	человечество	человечество	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+8	к	к	ADP	_	_	_	_	_	_
+9	величайшему	величайший	ADJ	_	Case=Dat|Degree=Sup|Gender=Neut|Number=Sing	_	_	_	_
+10	крушению	крушение	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	какое	какой	DET	_	Case=Acc|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+13	знает	знать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+14	история	история	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 2
+# sent_id = ta2-1-p2-s2
+# text = И в нашей стране оно проявилось всего сильнее.
+1	И	и	CCONJ	_	_	_	_	_	_
+2	в	в	ADP	_	_	_	_	_	_
+3	нашей	наш	DET	_	Case=Loc|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs	_	_	_	_
+4	стране	страна	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+5	оно	оно	PRON	_	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+6	проявилось	проявиться	VERB	_	Aspect=Perf|Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Mid	_	_	_	_
+7	всего	всего	PART	_	_	_	_	_	_
+8	сильнее	сильно	ADV	_	Degree=Cmp	_	_	_	SpaceAfter=No
+9	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 2
+# sent_id = ta2-1-p2-s3
+# text = Теперь для нас вопрос о хозяйственной планомерности выступает как самый острый жизненный вопрос, от которого зависит наша историческая судьба.
+1	Теперь	теперь	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+2	для	для	ADP	_	_	_	_	_	_
+3	нас	мы	PRON	_	Case=Gen|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+4	вопрос	вопрос	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+5	о	о	ADP	_	_	_	_	_	_
+6	хозяйственной	хозяйственный	ADJ	_	Case=Loc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+7	планомерности	планомерность	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+8	выступает	выступать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+9	как	как	SCONJ	_	_	_	_	_	_
+10	самый	самый	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Emp	_	_	_	_
+11	острый	острый	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+12	жизненный	жизненный	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+13	вопрос	вопрос	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	от	от	ADP	_	_	_	_	_	_
+16	которого	который	DET	_	Case=Gen|Gender=Masc|Number=Sing|PronType=Rel	_	_	_	_
+17	зависит	зависеть	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+18	наша	наш	DET	_	Case=Nom|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs	_	_	_	_
+19	историческая	исторический	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+20	судьба	судьба	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ta2-1
+# par = 3
+# sent_id = ta2-1-p3-s1
+# text = Какое хозяйство может быть названо планомерным?
+1	Какое	какой	DET	_	Case=Nom|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+2	хозяйство	хозяйство	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+3	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+4	быть	быть	AUX	_	VerbForm=Inf|Voice=Act	_	_	_	_
+5	названо	назвать	VERB	_	Aspect=Perf|Gender=Neut|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	_
+6	планомерным	планомерный	ADJ	_	Case=Ins|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+7	?	?	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 3
+# sent_id = ta2-1-p3-s2
+# text = Такое, в котором все части стройно согласованы на основе единого, методически выработанного хозяйственного плана.
+1	Такое	такой	DET	_	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	в	в	ADP	_	_	_	_	_	_
+4	котором	который	DET	_	Case=Loc|Gender=Neut|Number=Sing|PronType=Rel	_	_	_	_
+5	все	весь	DET	_	Case=Nom|Number=Plur|PronType=Tot	_	_	_	_
+6	части	часть	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+7	стройно	стройно	ADV	_	Degree=Pos	_	_	_	_
+8	согласованы	согласовать	VERB	_	Aspect=Perf|Number=Plur|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	_
+9	на	на	ADP	_	_	_	_	_	_
+10	основе	основа	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+11	единого	единый	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	методически	методически	ADV	_	Degree=Pos	_	_	_	_
+14	выработанного	выработать	VERB	_	Aspect=Perf|Case=Gen|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+15	хозяйственного	хозяйственный	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+16	плана	план	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ta2-1
+# par = 4
+# sent_id = ta2-1-p4-s1
+# text = Как же следует приступить к решению этой задачи, беспримерной и по масштабу, и по своим трудностям?
+1	Как	как	ADV	_	Degree=Pos|PronType=Int	_	_	_	_
+2	же	же	PART	_	_	_	_	_	_
+3	следует	следовать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+4	приступить	приступить	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+5	к	к	ADP	_	_	_	_	_	_
+6	решению	решение	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+7	этой	этот	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+8	задачи	задача	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	беспримерной	беспримерный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+11	и	и	CCONJ	_	_	_	_	_	_
+12	по	по	ADP	_	_	_	_	_	_
+13	масштабу	масштаб	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	и	и	CCONJ	_	_	_	_	_	_
+16	по	по	ADP	_	_	_	_	_	_
+17	своим	свой	DET	_	Case=Dat|Number=Plur|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+18	трудностям	трудность	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+19	?	?	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 4
+# sent_id = ta2-1-p4-s2
+# text = Принципы решения могут быть установлены лишь с научно-организационной точки зрения.
+1	Принципы	принцип	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+2	решения	решение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+3	могут	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+4	быть	быть	AUX	_	VerbForm=Inf|Voice=Act	_	_	_	_
+5	установлены	установить	VERB	_	Aspect=Perf|Number=Plur|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	_
+6	лишь	лишь	PART	_	_	_	_	_	_
+7	с	с	ADP	_	_	_	_	_	_
+8	научно-организационной	научно-организационный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+9	точки	точка	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+10	зрения	зрение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 4
+# sent_id = ta2-1-p4-s3
+# text = Сущность ее может быть сведена к следующим двум положениям:
+1	Сущность	сущность	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	ее	ее	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+3	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+4	быть	быть	AUX	_	VerbForm=Inf|Voice=Act	_	_	_	_
+5	сведена	свести	VERB	_	Aspect=Perf|Gender=Fem|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	_
+6	к	к	ADP	_	_	_	_	_	_
+7	следующим	следующий	ADJ	_	Case=Dat|Degree=Pos|Number=Plur	_	_	_	_
+8	двум	два	NUM	_	Case=Dat|Gender=Masc|NumForm=Word|NumType=Card	_	_	_	_
+9	положениям	положение	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+10	:	:	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ta2-1
+# par = 5
+# sent_id = ta2-1-p5-s1
+# text = 1)
+1	1	1	NUM	_	NumForm=Digit|NumType=Card	_	_	_	SpaceAfter=No
+2	)	)	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 5
+# sent_id = ta2-1-p5-s2
+# text = Всякое организованное целое есть система активностей, развертывающихся в определенной среде в непрерывном взаимодействии с нею.
+1	Всякое	всякий	DET	_	Case=Nom|Gender=Neut|Number=Sing|PronType=Tot	_	_	_	_
+2	организованное	организовать	VERB	_	Aspect=Perf|Case=Nom|Gender=Neut|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+3	целое	целое	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+4	есть	быть	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+5	система	система	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+6	активностей	активность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	развертывающихся	развертываться	VERB	_	Aspect=Imp|Case=Gen|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Mid	_	_	_	_
+9	в	в	ADP	_	_	_	_	_	_
+10	определенной	определенный	ADJ	_	Case=Loc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+11	среде	среда	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+12	в	в	ADP	_	_	_	_	_	_
+13	непрерывном	непрерывный	ADJ	_	Case=Loc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+14	взаимодействии	взаимодействие	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+15	с	с	ADP	_	_	_	_	_	_
+16	нею	она	PRON	_	Case=Ins|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 5
+# sent_id = ta2-1-p5-s3
+# text = Так, общество представляет систему человеческих активностей в природной среде в борьбе с ее сопротивлениями.
+1	Так	так	ADV	_	Degree=Pos|PronType=Dem	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	общество	общество	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+4	представляет	представлять	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+5	систему	система	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+6	человеческих	человеческий	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+7	активностей	активность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+8	в	в	ADP	_	_	_	_	_	_
+9	природной	природный	ADJ	_	Case=Loc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+10	среде	среда	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+11	в	в	ADP	_	_	_	_	_	_
+12	борьбе	борьба	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+13	с	с	ADP	_	_	_	_	_	_
+14	ее	ее	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+15	сопротивлениями	сопротивление	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ta2-1
+# par = 6
+# sent_id = ta2-1-p6-s1
+# text = 2)
+1	2	2	NUM	_	NumForm=Digit|NumType=Card	_	_	_	SpaceAfter=No
+2	)	)	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 6
+# sent_id = ta2-1-p6-s2
+# text = Каждая часть организованной системы находится в определенном функциональном отношении к целому.
+1	Каждая	каждый	DET	_	Case=Nom|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+2	часть	часть	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+3	организованной	организовать	VERB	_	Aspect=Perf|Case=Gen|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+4	системы	система	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+5	находится	находиться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+6	в	в	ADP	_	_	_	_	_	_
+7	определенном	определенный	ADJ	_	Case=Loc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+8	функциональном	функциональный	ADJ	_	Case=Loc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+9	отношении	отношение	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+10	к	к	ADP	_	_	_	_	_	_
+11	целому	целое	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 6
+# sent_id = ta2-1-p6-s3
+# text = Так, в обществе каждая отрасль его хозяйства, каждое предприятие, каждый работник выполняют свою определенную функцию.
+1	Так	так	ADV	_	Degree=Pos|PronType=Dem	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	в	в	ADP	_	_	_	_	_	_
+4	обществе	общество	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+5	каждая	каждый	DET	_	Case=Nom|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+6	отрасль	отрасль	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+7	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+8	хозяйства	хозяйство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	каждое	каждый	DET	_	Case=Nom|Gender=Neut|Number=Sing|PronType=Tot	_	_	_	_
+11	предприятие	предприятие	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	каждый	каждый	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Tot	_	_	_	_
+14	работник	работник	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+15	выполняют	выполнять	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+16	свою	свой	DET	_	Case=Acc|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+17	определенную	определенный	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+18	функцию	функция	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ta2-1
+# par = 7
+# sent_id = ta2-1-p7-s1
+# text = Таковы два основных момента научно-организационной точки зрения, из которых надо обязательно исходить во всяком исследовании, во всяком построении, относящемся к вопросам организационного равновесия и развития.
+1	Таковы	таков	DET	_	Number=Plur|PronType=Dem|Variant=Short	_	_	_	_
+2	два	два	NUM	_	Case=Nom|Gender=Masc|NumForm=Word|NumType=Card	_	_	_	_
+3	основных	основной	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+4	момента	момент	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+5	научно-организационной	научно-организационный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+6	точки	точка	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+7	зрения	зрение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	из	из	ADP	_	_	_	_	_	_
+10	которых	который	DET	_	Case=Gen|Number=Plur|PronType=Rel	_	_	_	_
+11	надо	надо	VERB	_	_	_	_	_	_
+12	обязательно	обязательно	ADV	_	Degree=Pos	_	_	_	_
+13	исходить	исходить	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+14	во	в	ADP	_	_	_	_	_	_
+15	всяком	всякий	DET	_	Case=Loc|Gender=Neut|Number=Sing|PronType=Tot	_	_	_	_
+16	исследовании	исследование	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	во	в	ADP	_	_	_	_	_	_
+19	всяком	всякий	DET	_	Case=Loc|Gender=Neut|Number=Sing|PronType=Tot	_	_	_	_
+20	построении	построение	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	относящемся	относиться	VERB	_	Aspect=Imp|Case=Dat|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Mid	_	_	_	_
+23	к	к	ADP	_	_	_	_	_	_
+24	вопросам	вопрос	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+25	организационного	организационный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+26	равновесия	равновесие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+27	и	и	CCONJ	_	_	_	_	_	_
+28	развития	развитие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+29	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ta2-1
+# par = 8
+# sent_id = ta2-1-p8-s1
+# text = Равновесия, конечно, в первую очередь, развития — во вторую.
+1	Равновесия	равновесие	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	конечно	конечно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	в	в	ADP	_	ExtPos=ADV	_	_	_	_
+6	первую	первый	ADJ	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+7	очередь	очередь	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	развития	развитие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+10	—	—	PUNCT	_	_	_	_	_	_
+11	во	в	ADP	_	_	_	_	_	_
+12	вторую	второй	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ta2-1
+# par = 9
+# sent_id = ta2-1-p9-s1
+# text = Первый из вопросов организации общественного хозяйства касается закономерности, связывающей производство и распределение.
+1	Первый	первый	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+2	из	из	ADP	_	_	_	_	_	_
+3	вопросов	вопрос	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+4	организации	организация	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+5	общественного	общественный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+6	хозяйства	хозяйство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+7	касается	касаться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+8	закономерности	закономерность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	связывающей	связывать	VERB	_	Aspect=Imp|Case=Gen|Gender=Fem|Number=Sing|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+11	производство	производство	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+12	и	и	CCONJ	_	_	_	_	_	_
+13	распределение	распределение	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 9
+# sent_id = ta2-1-p9-s2
+# text = Рассматривая то и другое как функционально-необходимые части хозяйственного процесса и зная, что производство дает все продукты для распределения, а распределение служит в свою очередь для поддержания производства, легко установить следующее условие равновесия: равновесие общественного хозяйства возможно тогда, когда каждый его элемент путем распределения получает все необходимые средства для выполнения своей социально-производительной функции.
+1	Рассматривая	рассматривать	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Act	_	_	_	_
+2	то	то	PRON	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+3	и	и	CCONJ	_	_	_	_	_	_
+4	другое	другой	DET	_	Case=Acc|Gender=Neut|Number=Sing|PronType=Tot	_	_	_	_
+5	как	как	SCONJ	_	_	_	_	_	_
+6	функционально	функциональный	ADJ	_	Degree=Pos	_	_	_	SpaceAfter=No
+7	-	-	PUNCT	_	_	_	_	_	SpaceAfter=No
+8	необходимые	необходимый	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+9	части	часть	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+10	хозяйственного	хозяйственный	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+11	процесса	процесс	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+12	и	и	CCONJ	_	_	_	_	_	_
+13	зная	знать	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Act	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	что	что	SCONJ	_	_	_	_	_	_
+16	производство	производство	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+17	дает	давать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+18	все	весь	DET	_	Case=Acc|Number=Plur|PronType=Tot	_	_	_	_
+19	продукты	продукт	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+20	для	для	ADP	_	_	_	_	_	_
+21	распределения	распределение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	а	а	CCONJ	_	_	_	_	_	_
+24	распределение	распределение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+25	служит	служить	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+26	в	в	ADP	_	_	_	_	_	_
+27	свою	свой	DET	_	Case=Acc|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+28	очередь	очередь	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+29	для	для	ADP	_	_	_	_	_	_
+30	поддержания	поддержание	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+31	производства	производство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	_	_	_	_	_	_
+33	легко	легкий	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	_
+34	установить	установить	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+35	следующее	следующий	ADJ	_	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+36	условие	условие	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+37	равновесия	равновесие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+38	:	:	PUNCT	_	_	_	_	_	_
+39	равновесие	равновесие	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+40	общественного	общественный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+41	хозяйства	хозяйство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+42	возможно	возможный	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	_
+43	тогда	тогда	ADV	_	Degree=Pos|PronType=Dem	_	_	_	SpaceAfter=No
+44	,	,	PUNCT	_	_	_	_	_	_
+45	когда	когда	ADV	_	Degree=Pos|PronType=Rel	_	_	_	_
+46	каждый	каждый	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Tot	_	_	_	_
+47	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+48	элемент	элемент	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+49	путем	путем	ADP	_	_	_	_	_	_
+50	распределения	распределение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+51	получает	получать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+52	все	весь	DET	_	Case=Acc|Number=Plur|PronType=Tot	_	_	_	_
+53	необходимые	необходимый	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+54	средства	средство	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Plur	_	_	_	_
+55	для	для	ADP	_	_	_	_	_	_
+56	выполнения	выполнение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+57	своей	свой	DET	_	Case=Gen|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+58	социально	социальный	ADJ	_	Degree=Pos	_	_	_	SpaceAfter=No
+59	-	-	PUNCT	_	_	_	_	_	SpaceAfter=No
+60	производительной	производительный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+61	функции	функция	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+62	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 9
+# sent_id = ta2-1-p9-s3
+# text = Так, работнику должны даваться средства потребления, достаточные для поддержания его нормальной рабочей силы, предприятию — материалы, топливо, орудия в надлежащем количестве для дальнейшего производства и т. д.
+1	Так	так	ADV	_	Degree=Pos|PronType=Dem	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	работнику	работник	NOUN	_	Animacy=Anim|Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+4	должны	должен	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	_
+5	даваться	давать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Pass	_	_	_	_
+6	средства	средство	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	_	_	_	_
+7	потребления	потребление	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	достаточные	достаточный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+10	для	для	ADP	_	_	_	_	_	_
+11	поддержания	поддержание	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+12	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+13	нормальной	нормальный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+14	рабочей	рабочий	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+15	силы	сила	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	предприятию	предприятие	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+18	—	—	PUNCT	_	_	_	_	_	_
+19	материалы	материал	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	топливо	топливо	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	орудия	орудие	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	_	_	_	_
+24	в	в	ADP	_	_	_	_	_	_
+25	надлежащем	надлежащий	ADJ	_	Case=Loc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+26	количестве	количество	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+27	для	для	ADP	_	_	_	_	_	_
+28	дальнейшего	дальнейший	ADJ	_	Case=Gen|Degree=Sup|Gender=Neut|Number=Sing	_	_	_	_
+29	производства	производство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+30	и	и	CCONJ	_	_	_	_	_	_
+31	т.	так	ADV	_	Degree=Pos|ExtPos=NOUN|PronType=Dem	_	_	_	_
+32	д	далее	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+33	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ta2-1
+# par = 10
+# sent_id = ta2-1-p10-s1
+# text = Приложим организационную точку зрения в вопросе о соотношении отраслей производства.
+1	Приложим	приложить	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=1|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+2	организационную	организационный	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+3	точку	точка	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+4	зрения	зрение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+5	в	в	ADP	_	_	_	_	_	_
+6	вопросе	вопрос	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+7	о	о	ADP	_	_	_	_	_	_
+8	соотношении	соотношение	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+9	отраслей	отрасль	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+10	производства	производство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 10
+# sent_id = ta2-1-p10-s2
+# text = Они функционально связаны между собой цепной связью: одни для других дают необходимые средства производства, в том числе и те, которые производят предметы потребления и тем самым доставляют для всех других средства восстановления рабочей силы.
+1	Они	они	PRON	_	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	функционально	функционально	ADV	_	Degree=Pos	_	_	_	_
+3	связаны	связать	VERB	_	Aspect=Perf|Number=Plur|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	_
+4	между	между	ADP	_	_	_	_	_	_
+5	собой	себя	PRON	_	Case=Ins|PronType=Prs|Reflex=Yes	_	_	_	_
+6	цепной	цепной	ADJ	_	Case=Ins|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+7	связью	связь	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+8	:	:	PUNCT	_	_	_	_	_	_
+9	одни	один	DET	_	Case=Nom|Number=Plur|PronType=Ind	_	_	_	_
+10	для	для	ADP	_	_	_	_	_	_
+11	других	другой	DET	_	Case=Gen|Number=Plur|PronType=Tot	_	_	_	_
+12	дают	давать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+13	необходимые	необходимый	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+14	средства	средство	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Plur	_	_	_	_
+15	производства	производство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	в	в	ADP	_	_	_	_	_	_
+18	том	тот	DET	_	Case=Loc|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+19	числе	число	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+20	и	и	PART	_	_	_	_	_	_
+21	те	тот	DET	_	Case=Acc|Number=Plur|PronType=Dem	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	которые	который	DET	_	Case=Nom|Number=Plur|PronType=Rel	_	_	_	_
+24	производят	производить	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+25	предметы	предмет	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+26	потребления	потребление	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+27	и	и	CCONJ	_	_	_	_	_	_
+28	тем	то	PRON	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+29	самым	самый	DET	_	Case=Ins|Gender=Neut|Number=Sing|PronType=Emp	_	_	_	_
+30	доставляют	доставлять	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+31	для	для	ADP	_	_	_	_	_	_
+32	всех	весь	DET	_	Case=Gen|Number=Plur|PronType=Tot	_	_	_	_
+33	других	другой	DET	_	Case=Gen|Number=Plur|PronType=Tot	_	_	_	_
+34	средства	средство	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Plur	_	_	_	_
+35	восстановления	восстановление	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+36	рабочей	рабочий	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+37	силы	сила	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+38	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 10
+# sent_id = ta2-1-p10-s3
+# text = Конечно, это не простая линейная цепь: если, например, металлургическая промышленность дает железо, сталь и проч. для машиностроительной и других отраслей, обрабатывающих металлы, то сама от них же получает машины и инструменты; угольная питает все другие топливом, а сама у многих из них берет орудия и материалы.
+1	Конечно	конечно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	это	это	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+4	не	не	PART	_	Polarity=Neg	_	_	_	_
+5	простая	простой	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+6	линейная	линейный	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+7	цепь	цепь	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+8	:	:	PUNCT	_	_	_	_	_	_
+9	если	если	SCONJ	_	_	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	например	например	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	металлургическая	металлургический	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+14	промышленность	промышленность	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+15	дает	давать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+16	железо	железо	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	сталь	сталь	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+19	и	и	CCONJ	_	_	_	_	_	_
+20	проч.	прочий	DET	_	Abbr=Yes|PronType=Tot	_	_	_	_
+21	для	для	ADP	_	_	_	_	_	_
+22	машиностроительной	машиностроительный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+23	и	и	CCONJ	_	_	_	_	_	_
+24	других	другой	DET	_	Case=Gen|Number=Plur|PronType=Tot	_	_	_	_
+25	отраслей	отрасль	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	_	_	_	_	_	_
+27	обрабатывающих	обрабатывать	VERB	_	Aspect=Imp|Case=Gen|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+28	металлы	металл	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	_	_	_	_	_	_
+30	то	то	SCONJ	_	_	_	_	_	_
+31	сама	сам	DET	_	Case=Nom|Gender=Fem|Number=Sing|PronType=Emp	_	_	_	_
+32	от	от	ADP	_	_	_	_	_	_
+33	них	они	PRON	_	Case=Gen|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+34	же	же	PART	_	_	_	_	_	_
+35	получает	получать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+36	машины	машина	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+37	и	и	CCONJ	_	_	_	_	_	_
+38	инструменты	инструмент	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+39	;	;	PUNCT	_	_	_	_	_	_
+40	угольная	угольный	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+41	питает	питать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+42	все	весь	DET	_	Case=Acc|Number=Plur|PronType=Tot	_	_	_	_
+43	другие	другой	DET	_	Animacy=Inan|Case=Acc|Number=Plur|PronType=Tot	_	_	_	_
+44	топливом	топливо	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+45	,	,	PUNCT	_	_	_	_	_	_
+46	а	а	CCONJ	_	_	_	_	_	_
+47	сама	сам	DET	_	Case=Nom|Gender=Fem|Number=Sing|PronType=Emp	_	_	_	_
+48	у	у	ADP	_	_	_	_	_	_
+49	многих	многий	DET	_	Case=Gen|Number=Plur|PronType=Tot	_	_	_	_
+50	из	из	ADP	_	_	_	_	_	_
+51	них	они	PRON	_	Case=Gen|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+52	берет	брать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+53	орудия	орудие	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Plur	_	_	_	_
+54	и	и	CCONJ	_	_	_	_	_	_
+55	материалы	материал	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+56	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 10
+# sent_id = ta2-1-p10-s4
+# text = Таким образом, цепная связь не раз переплетается возвратными ветвями; но, очевидно, это только делает ее еще более тесной.
+1	Таким	такой	DET	_	Case=Ins|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+2	образом	образ	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	цепная	цепной	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+5	связь	связь	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+6	не	не	PART	_	Polarity=Neg	_	_	_	_
+7	раз	раз	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+8	переплетается	переплетать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+9	возвратными	возвратный	ADJ	_	Case=Ins|Degree=Pos|Number=Plur	_	_	_	_
+10	ветвями	ветвь	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+11	;	;	PUNCT	_	_	_	_	_	_
+12	но	но	CCONJ	_	_	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	очевидно	очевидно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	это	это	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+17	только	только	PART	_	_	_	_	_	_
+18	делает	делать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+19	ее	она	PRON	_	Case=Acc|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+20	еще	еще	ADV	_	Degree=Pos	_	_	_	_
+21	более	более	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+22	тесной	тесный	ADJ	_	Case=Ins|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ta2-1
+# par = 11
+# sent_id = ta2-1-p11-s1
+# text = Из цепной связи прямо вытекает определенная пропорциональность отраслей как необходимое условие равновесия хозяйственной системы: все они должны быть взаимно достаточны, иначе равновесие нарушается и происходит в той или иной мере дезорганизация целого.
+1	Из	из	ADP	_	_	_	_	_	_
+2	цепной	цепной	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+3	связи	связь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+4	прямо	прямо	ADV	_	Degree=Pos	_	_	_	_
+5	вытекает	вытекать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+6	определенная	определенный	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+7	пропорциональность	пропорциональность	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+8	отраслей	отрасль	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+9	как	как	SCONJ	_	_	_	_	_	_
+10	необходимое	необходимый	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+11	условие	условие	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+12	равновесия	равновесие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+13	хозяйственной	хозяйственный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+14	системы	система	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+15	:	:	PUNCT	_	_	_	_	_	_
+16	все	весь	DET	_	Case=Nom|Number=Plur|PronType=Tot	_	_	_	_
+17	они	они	PRON	_	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+18	должны	должен	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	_
+19	быть	быть	AUX	_	VerbForm=Inf|Voice=Act	_	_	_	_
+20	взаимно	взаимно	ADV	_	Degree=Pos	_	_	_	_
+21	достаточны	достаточный	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	иначе	иначе	CCONJ	_	_	_	_	_	_
+24	равновесие	равновесие	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+25	нарушается	нарушаться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+26	и	и	CCONJ	_	_	_	_	_	_
+27	происходит	происходить	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+28	в	в	ADP	_	_	_	_	_	_
+29	той	тот	DET	_	Case=Loc|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+30	или	или	CCONJ	_	_	_	_	_	_
+31	иной	иной	DET	_	Case=Loc|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+32	мере	мера	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+33	дезорганизация	дезорганизация	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+34	целого	целое	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+35	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 11
+# sent_id = ta2-1-p11-s2
+# text = Перед нами единый цепной механизм, первое звено которого — производство основных средств производства, а последнее — производство предметов потребления, поддерживающих жизнь и трудовую энергию общества; при данной определенной технике соотношения всех звеньев этого механизма должны быть вполне определенны.
+1	Перед	перед	ADP	_	_	_	_	_	_
+2	нами	мы	PRON	_	Case=Ins|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+3	единый	единый	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+4	цепной	цепной	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+5	механизм	механизм	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	первое	первый	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+8	звено	звено	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+9	которого	который	DET	_	Case=Gen|Gender=Masc|Number=Sing|PronType=Rel	_	_	_	_
+10	—	—	PUNCT	_	_	_	_	_	_
+11	производство	производство	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+12	основных	основной	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+13	средств	средство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	_
+14	производства	производство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	а	а	CCONJ	_	_	_	_	_	_
+17	последнее	последний	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+18	—	—	PUNCT	_	_	_	_	_	_
+19	производство	производство	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+20	предметов	предмет	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+21	потребления	потребление	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	поддерживающих	поддерживать	VERB	_	Aspect=Imp|Case=Gen|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+24	жизнь	жизнь	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+25	и	и	CCONJ	_	_	_	_	_	_
+26	трудовую	трудовой	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+27	энергию	энергия	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+28	общества	общество	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+29	;	;	PUNCT	_	_	_	_	_	_
+30	при	при	ADP	_	_	_	_	_	_
+31	данной	данный	ADJ	_	Case=Loc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+32	определенной	определенный	ADJ	_	Case=Loc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+33	технике	техника	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+34	соотношения	соотношение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	_	_	_	_
+35	всех	весь	DET	_	Case=Gen|Number=Plur|PronType=Tot	_	_	_	_
+36	звеньев	звено	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	_
+37	этого	этот	DET	_	Case=Gen|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+38	механизма	механизм	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+39	должны	должен	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	_
+40	быть	быть	AUX	_	VerbForm=Inf|Voice=Act	_	_	_	_
+41	вполне	вполне	ADV	_	Degree=Pos	_	_	_	_
+42	определенны	определенный	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	SpaceAfter=No
+43	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ta2-1
+# par = 12
+# sent_id = ta2-1-p12-s1
+# text = По тем же основаниям объективная возможность расширения разных отраслей связана опять-таки пропорциональностью, конечно, поскольку не меняется техника и с ней само строение системы.
+1	По	по	ADP	_	_	_	_	_	_
+2	тем	тот	DET	_	Case=Dat|Number=Plur|PronType=Dem	_	_	_	_
+3	же	же	PART	_	_	_	_	_	_
+4	основаниям	основание	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+5	объективная	объективный	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+6	возможность	возможность	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+7	расширения	расширение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+8	разных	разный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+9	отраслей	отрасль	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+10	связана	связать	VERB	_	Aspect=Perf|Gender=Fem|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	_
+11	опять-таки	опять-таки	ADV	_	Degree=Pos	_	_	_	_
+12	пропорциональностью	пропорциональность	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	конечно	конечно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	поскольку	поскольку	SCONJ	_	_	_	_	_	_
+17	не	не	PART	_	Polarity=Neg	_	_	_	_
+18	меняется	меняться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+19	техника	техника	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+20	и	и	CCONJ	_	_	_	_	_	_
+21	с	с	ADP	_	_	_	_	_	_
+22	ней	она	PRON	_	Case=Ins|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+23	само	сам	DET	_	Case=Nom|Gender=Neut|Number=Sing|PronType=Emp	_	_	_	_
+24	строение	строение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+25	системы	система	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 12
+# sent_id = ta2-1-p12-s2
+# text = Если, например, производство железа расширяется на 5 %, то все отрасли, зависящие от него по цепной связи, вместе могут расшириться не более как на 5 %, иначе для них не хватит потребляемого ими железа; а если они расширяются меньше этого, то часть производимого железа остается излишней, неиспользованной.
+1	Если	если	SCONJ	_	_	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	например	например	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	производство	производство	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+6	железа	железо	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+7	расширяется	расширяться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+8	на	на	ADP	_	_	_	_	_	_
+9	5	5	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+10	%	%	SYM	_	_	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	то	то	SCONJ	_	_	_	_	_	_
+13	все	весь	DET	_	Case=Nom|Number=Plur|PronType=Tot	_	_	_	_
+14	отрасли	отрасль	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	зависящие	зависеть	VERB	_	Aspect=Imp|Case=Nom|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+17	от	от	ADP	_	_	_	_	_	_
+18	него	он	PRON	_	Case=Gen|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+19	по	по	ADP	_	_	_	_	_	_
+20	цепной	цепной	ADJ	_	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+21	связи	связь	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	вместе	вместе	ADV	_	Degree=Pos	_	_	_	_
+24	могут	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+25	расшириться	расшириться	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Mid	_	_	_	_
+26	не	не	PART	_	Polarity=Neg	_	_	_	_
+27	более	более	ADV	_	Degree=Cmp|ExtPos=ADV|PronType=Tot	_	_	_	_
+28	как	как	SCONJ	_	_	_	_	_	_
+29	на	на	ADP	_	_	_	_	_	_
+30	5	5	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+31	%	%	SYM	_	_	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	_	_	_	_	_	_
+33	иначе	иначе	CCONJ	_	_	_	_	_	_
+34	для	для	ADP	_	_	_	_	_	_
+35	них	они	PRON	_	Case=Gen|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+36	не	не	PART	_	Polarity=Neg	_	_	_	_
+37	хватит	хватить	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+38	потребляемого	потреблять	VERB	_	Aspect=Imp|Case=Gen|Gender=Neut|Number=Sing|Tense=Pres|VerbForm=Part|Voice=Pass	_	_	_	_
+39	ими	они	PRON	_	Case=Ins|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+40	железа	железо	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+41	;	;	PUNCT	_	_	_	_	_	_
+42	а	а	CCONJ	_	_	_	_	_	_
+43	если	если	SCONJ	_	_	_	_	_	_
+44	они	они	PRON	_	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+45	расширяются	расширяться	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+46	меньше	мало	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+47	этого	это	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+48	,	,	PUNCT	_	_	_	_	_	_
+49	то	то	SCONJ	_	_	_	_	_	_
+50	часть	часть	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+51	производимого	производить	VERB	_	Aspect=Imp|Case=Gen|Gender=Neut|Number=Sing|Tense=Pres|VerbForm=Part|Voice=Pass	_	_	_	_
+52	железа	железо	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+53	остается	оставаться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+54	излишней	излишний	ADJ	_	Case=Ins|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+55	,	,	PUNCT	_	_	_	_	_	_
+56	неиспользованной	неиспользованный	ADJ	_	Case=Ins|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+57	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 12
+# sent_id = ta2-1-p12-s3
+# text = Равным образом отрасли, дающие средства для производства железа, очевидно, должны были доставить их на 5 % больше прежнего, т. е. должны были сами расшириться на 5 %.
+1	Равным	равный	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+2	образом	образ	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	_
+3	отрасли	отрасль	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	дающие	давать	VERB	_	Aspect=Imp|Case=Nom|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+6	средства	средство	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Plur	_	_	_	_
+7	для	для	ADP	_	_	_	_	_	_
+8	производства	производство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+9	железа	железо	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	очевидно	очевидно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	должны	должен	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	_
+14	были	быть	AUX	_	Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+15	доставить	доставить	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+16	их	они	PRON	_	Case=Acc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+17	на	на	ADP	_	_	_	_	_	_
+18	5	5	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+19	%	%	SYM	_	_	_	_	_	_
+20	больше	больше	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+21	прежнего	прежний	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	т.	то	PRON	_	Animacy=Inan|Case=Nom|ExtPos=CCONJ|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+24	е.	быть	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+25	должны	должен	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	_
+26	были	быть	AUX	_	Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+27	сами	сам	DET	_	Case=Nom|Number=Plur|PronType=Emp	_	_	_	_
+28	расшириться	расшириться	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Mid	_	_	_	_
+29	на	на	ADP	_	_	_	_	_	_
+30	5	5	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+31	%	%	SYM	_	_	_	_	_	SpaceAfter=No
+32	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ta2-1
+# par = 13
+# sent_id = ta2-1-p13-s1
+# text = Вследствие такой зависимости расширение хозяйственного процесса в целом, организован ли он стихийно-анархически или планомерно подчиняется закону наименьших; и ясно, что расширение хозяйственного целого зависит от наиболее отстающих его частей.
+1	Вследствие	вследствие	ADP	_	_	_	_	_	_
+2	такой	такой	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+3	зависимости	зависимость	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+4	расширение	расширение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+5	хозяйственного	хозяйственный	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+6	процесса	процесс	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+7	в	в	ADP	_	_	_	_	_	_
+8	целом	целое	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	организован	организовать	VERB	_	Aspect=Perf|Gender=Masc|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	_
+11	ли	ли	PART	_	_	_	_	_	_
+12	он	он	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+13	стихийно	стихийно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+14	-	-	PUNCT	_	_	_	_	_	SpaceAfter=No
+15	анархически	анархически	ADV	_	Degree=Pos	_	_	_	_
+16	или	или	CCONJ	_	_	_	_	_	_
+17	планомерно	планомерно	ADV	_	Degree=Pos	_	_	_	_
+18	подчиняется	подчиняться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+19	закону	закон	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+20	наименьших	наименьший	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	SpaceAfter=No
+21	;	;	PUNCT	_	_	_	_	_	_
+22	и	и	CCONJ	_	_	_	_	_	_
+23	ясно	ясный	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	_	_	_	_	_	_
+25	что	что	SCONJ	_	_	_	_	_	_
+26	расширение	расширение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+27	хозяйственного	хозяйственный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+28	целого	целое	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+29	зависит	зависеть	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+30	от	от	ADP	_	_	_	_	_	_
+31	наиболее	наиболее	ADV	_	Degree=Sup|PronType=Tot	_	_	_	_
+32	отстающих	отставать	VERB	_	Aspect=Imp|Case=Gen|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+33	его	он	PRON	_	Case=Gen|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+34	частей	часть	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+35	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 13
+# sent_id = ta2-1-p13-s2
+# text = Так, предположим, что для нового цикла производства какой-нибудь из необходимых его элементов может быть получен в количестве, увеличенном против прежнего только на 2 %, между тем как другие элементы могли бы возрасти на 4, на 6, на 9 % и т. д.
+1	Так	так	ADV	_	Degree=Pos|PronType=Dem	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	предположим	предположить	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=1|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	что	что	SCONJ	_	_	_	_	_	_
+6	для	для	ADP	_	_	_	_	_	_
+7	нового	новый	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+8	цикла	цикл	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+9	производства	производство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+10	какой-нибудь	какой-нибудь	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Ind	_	_	_	_
+11	из	из	ADP	_	_	_	_	_	_
+12	необходимых	необходимый	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+13	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+14	элементов	элемент	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+15	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+16	быть	быть	AUX	_	VerbForm=Inf|Voice=Act	_	_	_	_
+17	получен	получить	VERB	_	Aspect=Perf|Gender=Masc|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	_
+18	в	в	ADP	_	_	_	_	_	_
+19	количестве	количество	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	увеличенном	увеличить	VERB	_	Aspect=Perf|Case=Loc|Gender=Neut|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+22	против	против	ADP	_	_	_	_	_	_
+23	прежнего	прежний	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+24	только	только	PART	_	_	_	_	_	_
+25	на	на	ADP	_	_	_	_	_	_
+26	2	2	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+27	%	%	SYM	_	_	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	_	_	_	_	_	_
+29	между	между	ADP	_	ExtPos=SCONJ	_	_	_	_
+30	тем	то	PRON	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+31	как	как	SCONJ	_	_	_	_	_	_
+32	другие	другой	DET	_	Case=Nom|Number=Plur|PronType=Tot	_	_	_	_
+33	элементы	элемент	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+34	могли	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+35	бы	бы	AUX	_	Mood=Cnd	_	_	_	_
+36	возрасти	возрасти	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+37	на	на	ADP	_	_	_	_	_	_
+38	4	4	NUM	_	NumForm=Digit|NumType=Card	_	_	_	SpaceAfter=No
+39	,	,	PUNCT	_	_	_	_	_	_
+40	на	на	ADP	_	_	_	_	_	_
+41	6	6	NUM	_	NumForm=Digit|NumType=Card	_	_	_	SpaceAfter=No
+42	,	,	PUNCT	_	_	_	_	_	_
+43	на	на	ADP	_	_	_	_	_	_
+44	9	9	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+45	%	%	SYM	_	_	_	_	_	_
+46	и	и	CCONJ	_	_	_	_	_	_
+47	т.	так	ADV	_	Degree=Pos|ExtPos=NOUN|PronType=Dem	_	_	_	_
+48	д	далее	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+49	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 13
+# sent_id = ta2-1-p13-s3
+# text = В таком случае и расширение других отраслей будет реально успешным лишь в пределах 2 %; а если оно и пойдет дальше этого, то окажется бесплодным, или сменится соответственной задержкой.
+1	В	в	ADP	_	_	_	_	_	_
+2	таком	такой	DET	_	Case=Loc|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+3	случае	случай	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+4	и	и	PART	_	_	_	_	_	_
+5	расширение	расширение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+6	других	другой	DET	_	Case=Gen|Number=Plur|PronType=Tot	_	_	_	_
+7	отраслей	отрасль	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+8	будет	быть	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+9	реально	реально	ADV	_	Degree=Pos	_	_	_	_
+10	успешным	успешный	ADJ	_	Case=Ins|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+11	лишь	лишь	PART	_	_	_	_	_	_
+12	в	в	ADP	_	_	_	_	_	_
+13	пределах	предел	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Plur	_	_	_	_
+14	2	2	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+15	%	%	SYM	_	_	_	_	_	SpaceAfter=No
+16	;	;	PUNCT	_	_	_	_	_	_
+17	а	а	CCONJ	_	_	_	_	_	_
+18	если	если	SCONJ	_	_	_	_	_	_
+19	оно	оно	PRON	_	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+20	и	и	PART	_	_	_	_	_	_
+21	пойдет	пойти	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+22	дальше	далеко	ADV	_	Degree=Cmp	_	_	_	_
+23	этого	это	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	_	_	_	_	_	_
+25	то	то	SCONJ	_	_	_	_	_	_
+26	окажется	оказаться	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Mid	_	_	_	_
+27	бесплодным	бесплодный	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	_	_	_	_	_	_
+29	или	или	CCONJ	_	_	_	_	_	_
+30	сменится	смениться	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Mid	_	_	_	_
+31	соответственной	соответственный	ADJ	_	Case=Ins|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+32	задержкой	задержка	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+33	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ta2-1
+# par = 14
+# sent_id = ta2-1-p14-s1
+# text = Та же скрытая предпосылка составляет основу Марксовой теории кризисов.
+1	Та	тот	DET	_	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+2	же	же	PART	_	_	_	_	_	_
+3	скрытая	скрытый	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+4	предпосылка	предпосылка	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+5	составляет	составлять	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+6	основу	основа	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+7	Марксовой	марксовый	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+8	теории	теория	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+9	кризисов	кризис	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 14
+# sent_id = ta2-1-p14-s2
+# text = Именно Маркс установил, что одно звено общественного хозяйства — потребление рабочих масс — не может при рыночной системе капитализма расширяться с такой скоростью, как другие производственные звенья: рабочий может покупать только на свою заработную плату; а число занятых, и следовательно, покупающих рабочих растет благодаря техническому прогрессу не так быстро, как производство.
+1	Именно	именно	PART	_	_	_	_	_	_
+2	Маркс	Маркс	PROPN	_	Animacy=Anim|Case=Nom|Gender=Masc|NameType=Sur|Number=Sing	_	_	_	_
+3	установил	установить	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	что	что	SCONJ	_	_	_	_	_	_
+6	одно	один	NUM	_	Case=Nom|Gender=Neut|Number=Sing|NumForm=Word|NumType=Card	_	_	_	_
+7	звено	звено	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+8	общественного	общественный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+9	хозяйства	хозяйство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+10	—	—	PUNCT	_	_	_	_	_	_
+11	потребление	потребление	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+12	рабочих	рабочий	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+13	масс	масса	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+14	—	—	PUNCT	_	_	_	_	_	_
+15	не	не	PART	_	Polarity=Neg	_	_	_	_
+16	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+17	при	при	ADP	_	_	_	_	_	_
+18	рыночной	рыночный	ADJ	_	Case=Loc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+19	системе	система	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+20	капитализма	капитализм	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+21	расширяться	расширяться	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Mid	_	_	_	_
+22	с	с	ADP	_	_	_	_	_	_
+23	такой	такой	DET	_	Case=Ins|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+24	скоростью	скорость	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	как	как	SCONJ	_	_	_	_	_	_
+27	другие	другой	DET	_	Case=Nom|Number=Plur|PronType=Tot	_	_	_	_
+28	производственные	производственный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+29	звенья	звено	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+30	:	:	PUNCT	_	_	_	_	_	_
+31	рабочий	рабочий	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+32	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+33	покупать	покупать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+34	только	только	PART	_	_	_	_	_	_
+35	на	на	ADP	_	_	_	_	_	_
+36	свою	свой	DET	_	Case=Acc|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+37	заработную	заработный	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+38	плату	плата	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+39	;	;	PUNCT	_	_	_	_	_	_
+40	а	а	CCONJ	_	_	_	_	_	_
+41	число	число	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+42	занятых	занять	VERB	_	Aspect=Perf|Case=Gen|Number=Plur|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+43	,	,	PUNCT	_	_	_	_	_	_
+44	и	и	CCONJ	_	_	_	_	_	_
+45	следовательно	следовательно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+46	,	,	PUNCT	_	_	_	_	_	_
+47	покупающих	покупать	VERB	_	Aspect=Imp|Case=Gen|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+48	рабочих	рабочий	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+49	растет	расти	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+50	благодаря	благодаря	ADP	_	_	_	_	_	_
+51	техническому	технический	ADJ	_	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+52	прогрессу	прогресс	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+53	не	не	PART	_	Polarity=Neg	_	_	_	_
+54	так	так	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+55	быстро	быстро	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+56	,	,	PUNCT	_	_	_	_	_	_
+57	как	как	SCONJ	_	_	_	_	_	_
+58	производство	производство	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+59	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ta2-1
+# par = 15
+# sent_id = ta2-1-p15-s1
+# text = Между этим звеном и остальными получается противоречие; вследствие большой длины цепной связи отраслей и отсутствия общего планомерного учета оно долго остается скрытым и накопляется, пока не разразится кризисом.
+1	Между	между	ADP	_	_	_	_	_	_
+2	этим	этот	DET	_	Case=Ins|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+3	звеном	звено	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	_	_	_	_
+4	и	и	CCONJ	_	_	_	_	_	_
+5	остальными	остальной	DET	_	Case=Ins|Number=Plur|PronType=Tot	_	_	_	_
+6	получается	получаться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+7	противоречие	противоречие	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+8	;	;	PUNCT	_	_	_	_	_	_
+9	вследствие	вследствие	ADP	_	_	_	_	_	_
+10	большой	большой	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+11	длины	длина	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+12	цепной	цепной	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+13	связи	связь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+14	отраслей	отрасль	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+15	и	и	CCONJ	_	_	_	_	_	_
+16	отсутствия	отсутствие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+17	общего	общий	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+18	планомерного	планомерный	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+19	учета	учет	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+20	оно	оно	PRON	_	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+21	долго	долго	ADV	_	Degree=Pos	_	_	_	_
+22	остается	оставаться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+23	скрытым	скрытый	ADJ	_	Case=Ins|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+24	и	и	CCONJ	_	_	_	_	_	_
+25	накопляется	накопляться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	_	_	_	_	_	_
+27	пока	пока	SCONJ	_	_	_	_	_	_
+28	не	не	PART	_	Polarity=Neg	_	_	_	_
+29	разразится	разразиться	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Mid	_	_	_	_
+30	кризисом	кризис	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+31	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ta2-1
+# par = 16
+# sent_id = ta2-1-p16-s1
+# text = Теперь выступает вопрос, какова должна быть постановка задачи в фазе перехода к научной планомерности общественного хозяйства?
+1	Теперь	теперь	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+2	выступает	выступать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+3	вопрос	вопрос	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	какова	каков	DET	_	Gender=Fem|Number=Sing|PronType=Dem|Variant=Short	_	_	_	_
+6	должна	должен	ADJ	_	Degree=Pos|Gender=Fem|Number=Sing|Variant=Short	_	_	_	_
+7	быть	быть	AUX	_	VerbForm=Inf|Voice=Act	_	_	_	_
+8	постановка	постановка	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+9	задачи	задача	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+10	в	в	ADP	_	_	_	_	_	_
+11	фазе	фаза	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+12	перехода	переход	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+13	к	к	ADP	_	_	_	_	_	_
+14	научной	научный	ADJ	_	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+15	планомерности	планомерность	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+16	общественного	общественный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+17	хозяйства	хозяйство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+18	?	?	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ta2-1
+# par = 17
+# sent_id = ta2-1-p17-s1
+# text = Для распределения производительных сил требуется прежде всего научно-статистический расчет пропорций разных звеньев экономического целого, который соответствовал бы его равновесию.
+1	Для	для	ADP	_	_	_	_	_	_
+2	распределения	распределение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+3	производительных	производительный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+4	сил	сила	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+5	требуется	требоваться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+6	прежде	прежде	ADP	_	ExtPos=ADV	_	_	_	_
+7	всего	всё	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing|PronType=Tot	_	_	_	_
+8	научно-статистический	научно-статистический	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+9	расчет	расчет	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+10	пропорций	пропорция	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+11	разных	разный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+12	звеньев	звено	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	_
+13	экономического	экономический	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+14	целого	целое	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	который	который	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Rel	_	_	_	_
+17	соответствовал	соответствовать	VERB	_	Aspect=Imp|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+18	бы	бы	AUX	_	Mood=Cnd	_	_	_	_
+19	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+20	равновесию	равновесие	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 17
+# sent_id = ta2-1-p17-s2
+# text = Если бы переход совершался в спокойных условиях, без общей катастрофы хозяйства, то расчет мог бы исходить из фактических отношений, какие наблюдались в производственной системе до переворота.
+1	Если	если	SCONJ	_	_	_	_	_	_
+2	бы	бы	AUX	_	Mood=Cnd	_	_	_	_
+3	переход	переход	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	совершался	совершаться	VERB	_	Aspect=Imp|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Mid	_	_	_	_
+5	в	в	ADP	_	_	_	_	_	_
+6	спокойных	спокойный	ADJ	_	Case=Loc|Degree=Pos|Number=Plur	_	_	_	_
+7	условиях	условие	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	без	без	ADP	_	_	_	_	_	_
+10	общей	общий	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+11	катастрофы	катастрофа	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+12	хозяйства	хозяйство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	то	то	SCONJ	_	_	_	_	_	_
+15	расчет	расчет	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+16	мог	мочь	VERB	_	Aspect=Imp|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+17	бы	бы	AUX	_	Mood=Cnd	_	_	_	_
+18	исходить	исходить	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+19	из	из	ADP	_	_	_	_	_	_
+20	фактических	фактический	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+21	отношений	отношение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	какие	какой	DET	_	Case=Nom|Number=Plur|PronType=Int,Rel	_	_	_	_
+24	наблюдались	наблюдать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Pass	_	_	_	_
+25	в	в	ADP	_	_	_	_	_	_
+26	производственной	производственный	ADJ	_	Case=Loc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+27	системе	система	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+28	до	до	ADP	_	_	_	_	_	_
+29	переворота	переворот	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 17
+# sent_id = ta2-1-p17-s3
+# text = Но при наличности катастрофы, глубоко изменяющей и сам состав общества, и его внутренние тенденции, а следовательно, также и характер, и сумму его потребностей, расчет по необходимости должен делаться наново.
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	при	при	ADP	_	_	_	_	_	_
+3	наличности	наличность	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+4	катастрофы	катастрофа	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	глубоко	глубоко	ADV	_	Degree=Pos	_	_	_	_
+7	изменяющей	изменять	VERB	_	Aspect=Imp|Case=Gen|Gender=Fem|Number=Sing|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+8	и	и	CCONJ	_	_	_	_	_	_
+9	сам	сам	DET	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing|PronType=Emp	_	_	_	_
+10	состав	состав	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+11	общества	общество	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	и	и	CCONJ	_	_	_	_	_	_
+14	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+15	внутренние	внутренний	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+16	тенденции	тенденция	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	а	а	CCONJ	_	_	_	_	_	_
+19	следовательно	следовательно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	также	также	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+22	и	и	PART	_	_	_	_	_	_
+23	характер	характер	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	_	_	_	_	_	_
+25	и	и	CCONJ	_	_	_	_	_	_
+26	сумму	сумма	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+27	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+28	потребностей	потребность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	_	_	_	_	_	_
+30	расчет	расчет	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+31	по	по	ADP	_	_	_	_	_	_
+32	необходимости	необходимость	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+33	должен	должен	ADJ	_	Degree=Pos|Gender=Masc|Number=Sing|Variant=Short	_	_	_	_
+34	делаться	делать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Pass	_	_	_	_
+35	наново	наново	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+36	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ta2-1
+# par = 18
+# sent_id = ta2-1-p18-s1
+# text = Так как цель общественного хозяйства есть в первую очередь удовлетворение человеческих потребностей (а затем, конечно, и их развитие), то исходным пунктом расчета должны явиться именно эти потребности — конечное звено цепного механизма, к которому должны приспособляться все прочие звенья.
+1	Так	так	ADV	_	Degree=Pos|ExtPos=SCONJ|PronType=Dem	_	_	_	_
+2	как	как	SCONJ	_	_	_	_	_	_
+3	цель	цель	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+4	общественного	общественный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+5	хозяйства	хозяйство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+6	есть	быть	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+7	в	в	ADP	_	ExtPos=ADV	_	_	_	_
+8	первую	первый	ADJ	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+9	очередь	очередь	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+10	удовлетворение	удовлетворение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+11	человеческих	человеческий	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+12	потребностей	потребность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+13	(	(	PUNCT	_	_	_	_	_	SpaceAfter=No
+14	а	а	CCONJ	_	_	_	_	_	_
+15	затем	затем	ADV	_	Degree=Pos|PronType=Dem	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	конечно	конечно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	и	и	PART	_	_	_	_	_	_
+20	их	они	PRON	_	Case=Gen|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+21	развитие	развитие	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+22	)	)	PUNCT	_	_	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	то	то	SCONJ	_	_	_	_	_	_
+25	исходным	исходный	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+26	пунктом	пункт	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	_
+27	расчета	расчет	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+28	должны	должен	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	_
+29	явиться	явиться	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Mid	_	_	_	_
+30	именно	именно	PART	_	_	_	_	_	_
+31	эти	этот	DET	_	Case=Nom|Number=Plur|PronType=Dem	_	_	_	_
+32	потребности	потребность	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+33	—	—	PUNCT	_	_	_	_	_	_
+34	конечное	конечный	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+35	звено	звено	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+36	цепного	цепной	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+37	механизма	механизм	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+38	,	,	PUNCT	_	_	_	_	_	_
+39	к	к	ADP	_	_	_	_	_	_
+40	которому	который	DET	_	Case=Dat|Gender=Masc|Number=Sing|PronType=Rel	_	_	_	_
+41	должны	должен	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	_
+42	приспособляться	приспособляться	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Mid	_	_	_	_
+43	все	весь	DET	_	Case=Nom|Number=Plur|PronType=Tot	_	_	_	_
+44	прочие	прочий	DET	_	Case=Nom|Number=Plur|PronType=Tot	_	_	_	_
+45	звенья	звено	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+46	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ta2-1
+# par = 19
+# sent_id = ta2-1-p19-s1
+# text = Путь расчета схематически таков.
+1	Путь	путь	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	расчета	расчет	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+3	схематически	схематически	ADV	_	Degree=Pos	_	_	_	_
+4	таков	таков	DET	_	Gender=Masc|Number=Sing|PronType=Dem|Variant=Short	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 19
+# sent_id = ta2-1-p19-s2
+# text = Налицо такое-то количество населения, а именно столько-то таких-то рабочих сил определенных степеней квалификации плюс такие-то нетрудоспособные элементы.
+1	Налицо	налицо	ADV	_	Degree=Pos	_	_	_	_
+2	такое-то	такой-то	DET	_	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+3	количество	количество	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+4	населения	население	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	а	а	CCONJ	_	ExtPos=ADV	_	_	_	_
+7	именно	именно	PART	_	_	_	_	_	_
+8	столько-то	столько-то	ADV	_	Degree=Pos|PronType=Ind	_	_	_	_
+9	таких-то	такой-то	DET	_	Case=Gen|Number=Plur|PronType=Dem	_	_	_	_
+10	рабочих	рабочий	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+11	сил	сила	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+12	определенных	определенный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+13	степеней	степень	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+14	квалификации	квалификация	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+15	плюс	плюс	ADP	_	_	_	_	_	_
+16	такие-то	такой-то	DET	_	Case=Acc|Number=Plur|PronType=Dem	_	_	_	_
+17	нетрудоспособные	нетрудоспособный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+18	элементы	элемент	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 19
+# sent_id = ta2-1-p19-s3
+# text = На основе прежнего опыта, физиологии, статистики выясняются их нормальные жизненные бюджеты, устанавливается, что для намеченного периода производства восстановление всех этих рабочих сил и поддержание нерабочих элементов, считая тут и подготовку будущих работников, требуют в общей сумме таких-то и таких количеств определенных предметов потребления.
+1	На	на	ADP	_	_	_	_	_	_
+2	основе	основа	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+3	прежнего	прежний	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+4	опыта	опыт	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	физиологии	физиология	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	статистики	статистика	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+9	выясняются	выяснять	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+10	их	их	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+11	нормальные	нормальный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+12	жизненные	жизненный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+13	бюджеты	бюджет	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	устанавливается	устанавливать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	что	что	SCONJ	_	_	_	_	_	_
+18	для	для	ADP	_	_	_	_	_	_
+19	намеченного	наметить	VERB	_	Aspect=Perf|Case=Gen|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+20	периода	период	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+21	производства	производство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+22	восстановление	восстановление	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+23	всех	весь	DET	_	Case=Gen|Number=Plur|PronType=Tot	_	_	_	_
+24	этих	этот	DET	_	Case=Gen|Number=Plur|PronType=Dem	_	_	_	_
+25	рабочих	рабочий	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+26	сил	сила	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+27	и	и	CCONJ	_	_	_	_	_	_
+28	поддержание	поддержание	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+29	нерабочих	нерабочий	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+30	элементов	элемент	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+31	,	,	PUNCT	_	_	_	_	_	_
+32	считая	считать	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Act	_	_	_	_
+33	тут	тут	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+34	и	и	PART	_	_	_	_	_	_
+35	подготовку	подготовка	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+36	будущих	будущий	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+37	работников	работник	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+38	,	,	PUNCT	_	_	_	_	_	_
+39	требуют	требовать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+40	в	в	ADP	_	_	_	_	_	_
+41	общей	общий	ADJ	_	Case=Loc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+42	сумме	сумма	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+43	таких	такой	DET	_	Case=Gen|Number=Plur|PronType=Dem	_	_	_	SpaceAfter=No
+44	-то	-то	PUNCT	_	_	_	_	_	_
+45	и	и	PART	_	_	_	_	_	_
+46	таких	такой	DET	_	Case=Gen|Number=Plur|PronType=Dem	_	_	_	_
+47	количеств	количество	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	_
+48	определенных	определенный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+49	предметов	предмет	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+50	потребления	потребление	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+51	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 19
+# sent_id = ta2-1-p19-s4
+# text = Производство этих предметов предполагает такую-то вычисленную техниками затрату определенных материалов, топлива, орудий, вообще средств производства; а для их производства требуется в свою очередь наличность таких-то средств и т. д.
+1	Производство	производство	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+2	этих	этот	DET	_	Case=Gen|Number=Plur|PronType=Dem	_	_	_	_
+3	предметов	предмет	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+4	предполагает	предполагать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+5	такую-то	такой-то	DET	_	Case=Acc|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+6	вычисленную	вычислить	VERB	_	Aspect=Perf|Case=Acc|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+7	техниками	техника	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Plur	_	_	_	_
+8	затрату	затрата	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+9	определенных	определенный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+10	материалов	материал	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	топлива	топливо	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	орудий	орудие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	вообще	вообще	ADV	_	Degree=Pos	_	_	_	_
+17	средств	средство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	_
+18	производства	производство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+19	;	;	PUNCT	_	_	_	_	_	_
+20	а	а	CCONJ	_	_	_	_	_	_
+21	для	для	ADP	_	_	_	_	_	_
+22	их	они	PRON	_	Case=Gen|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+23	производства	производство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+24	требуется	требоваться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+25	в	в	ADP	_	_	_	_	_	_
+26	свою	свой	DET	_	Case=Acc|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+27	очередь	очередь	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+28	наличность	наличность	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+29	таких	такой	DET	_	Case=Gen|Number=Plur|PronType=Dem	_	_	_	SpaceAfter=No
+30	-то	-то	PUNCT	_	_	_	_	_	_
+31	средств	средство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	_
+32	и	и	CCONJ	_	_	_	_	_	_
+33	т.	так	ADV	_	Degree=Pos|ExtPos=NOUN|PronType=Dem	_	_	_	_
+34	д	далее	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+35	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 19
+# sent_id = ta2-1-p19-s5
+# text = Подведение итогов дает в результате цепную схему типа А—В—С—D—Е… причем А обозначает, например, производство 100 миллионов тонн угля, В — производство 10 миллионов тонн чугуна, Е — производство 200 миллионов гектолитров зерна и проч.
+1	Подведение	подведение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+2	итогов	итог	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+3	дает	давать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+4	в	в	ADP	_	_	_	_	_	_
+5	результате	результат	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+6	цепную	цепной	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+7	схему	схема	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+8	типа	тип	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+9	А—В—С—D	а—в—с—d	X	_	Foreign=Yes	_	_	_	SpaceAfter=No
+10	—	—	PUNCT	_	_	_	_	_	SpaceAfter=No
+11	Е	е	X	_	_	_	_	_	SpaceAfter=No
+12	…	…	PUNCT	_	_	_	_	_	_
+13	причем	причем	CCONJ	_	_	_	_	_	_
+14	А	а	X	_	Foreign=Yes	_	_	_	_
+15	обозначает	обозначать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	например	например	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	производство	производство	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+20	100	100	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+21	миллионов	миллион	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+22	тонн	тонна	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+23	угля	уголь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	_	_	_	_	_	_
+25	В	в	ADP	_	_	_	_	_	_
+26	—	—	PUNCT	_	_	_	_	_	_
+27	производство	производство	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+28	10	10	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+29	миллионов	миллион	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+30	тонн	тонна	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+31	чугуна	чугун	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	_	_	_	_	_	_
+33	Е	е	NOUN	_	InflClass=Ind	_	_	_	_
+34	—	—	PUNCT	_	_	_	_	_	_
+35	производство	производство	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+36	200	200	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+37	миллионов	миллион	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+38	гектолитров	гектолитр	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+39	зерна	зерно	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+40	и	и	CCONJ	_	_	_	_	_	_
+41	проч	проч	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+42	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 19
+# sent_id = ta2-1-p19-s6
+# text = Элементы, способные заменять друг друга, как, например, разные виды топлива, должны при этом рассматриваться как одно звено.
+1	Элементы	элемент	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	способные	способный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+4	заменять	заменять	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+5	друг	друг	PRON	_	Case=Nom|ExtPos=PRON|PronType=Rcp	_	_	_	_
+6	друга	друг	PRON	_	Case=Acc|PronType=Rcp	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	как	как	SCONJ	_	_	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	например	например	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	разные	разный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+13	виды	вид	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+14	топлива	топливо	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	должны	должен	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	_
+17	при	при	ADP	_	_	_	_	_	_
+18	этом	это	PRON	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+19	рассматриваться	рассматривать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Pass	_	_	_	_
+20	как	как	SCONJ	_	_	_	_	_	_
+21	одно	один	NUM	_	Case=Nom|Gender=Neut|Number=Sing|NumForm=Word|NumType=Card	_	_	_	_
+22	звено	звено	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 19
+# sent_id = ta2-1-p19-s7
+# text = Так будет определена норма равновесия, исходный пункт всех дальнейших научно-практических построений.
+1	Так	так	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+2	будет	быть	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+3	определена	определить	VERB	_	Aspect=Perf|Gender=Fem|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	_
+4	норма	норма	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+5	равновесия	равновесие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	исходный	исходный	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+8	пункт	пункт	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+9	всех	весь	DET	_	Case=Gen|Number=Plur|PronType=Tot	_	_	_	_
+10	дальнейших	дальнейший	ADJ	_	Case=Gen|Degree=Sup|Number=Plur	_	_	_	_
+11	научно-практических	научно-практический	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+12	построений	построение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ta2-1
+# par = 20
+# sent_id = ta2-1-p20-s1
+# text = С ней надо тогда сравнить наличное состояние элементов производства.
+1	С	с	ADP	_	_	_	_	_	_
+2	ней	она	PRON	_	Case=Ins|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	надо	надо	VERB	_	_	_	_	_	_
+4	тогда	тогда	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+5	сравнить	сровнять	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+6	наличное	наличный	ADJ	_	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+7	состояние	состояние	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+8	элементов	элемент	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+9	производства	производство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 20
+# sent_id = ta2-1-p20-s2
+# text = Если они более чем достаточны для выполнения схемы, то остается внести в нее расчет возможного и желательного расширения, развития производства.
+1	Если	если	SCONJ	_	_	_	_	_	_
+2	они	они	PRON	_	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+3	более	более	ADV	_	Degree=Cmp|ExtPos=ADV|PronType=Tot	_	_	_	_
+4	чем	чем	SCONJ	_	_	_	_	_	_
+5	достаточны	достаточный	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	_
+6	для	для	ADP	_	_	_	_	_	_
+7	выполнения	выполнение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+8	схемы	схема	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	то	то	SCONJ	_	_	_	_	_	_
+11	остается	оставаться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+12	внести	внести	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+13	в	в	ADP	_	_	_	_	_	_
+14	нее	она	PRON	_	Case=Acc|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+15	расчет	расчет	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+16	возможного	возможный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+17	и	и	CCONJ	_	_	_	_	_	_
+18	желательного	желательный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+19	расширения	расширение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	развития	развитие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+22	производства	производство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ta2-1
+# par = 21
+# sent_id = ta2-1-p21-s1
+# text = Но если переход к планомерной организации совершается после глубокой хозяйственной катастрофы, тогда фактическая наличность условий производства может оказаться во многих частях ниже схемы и реальный ее вид будет, положим, такой:
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	если	если	SCONJ	_	_	_	_	_	_
+3	переход	переход	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	к	к	ADP	_	_	_	_	_	_
+5	планомерной	планомерный	ADJ	_	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+6	организации	организация	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+7	совершается	совершать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+8	после	после	ADP	_	_	_	_	_	_
+9	глубокой	глубокий	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+10	хозяйственной	хозяйственный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+11	катастрофы	катастрофа	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	тогда	тогда	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+14	фактическая	фактический	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+15	наличность	наличность	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+16	условий	условие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	_
+17	производства	производство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+18	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+19	оказаться	оказаться	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Mid	_	_	_	_
+20	во	в	ADP	_	_	_	_	_	_
+21	многих	многий	DET	_	Case=Loc|Number=Plur|PronType=Tot	_	_	_	_
+22	частях	часть	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Plur	_	_	_	_
+23	ниже	ниже	ADV	_	Degree=Cmp	_	_	_	_
+24	схемы	схема	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+25	и	и	CCONJ	_	_	_	_	_	_
+26	реальный	реальный	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+27	ее	ее	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+28	вид	вид	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+29	будет	быть	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	_	_	_	_	_	_
+31	положим	положить	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=1|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	_	_	_	_	_	_
+33	такой	такой	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+34	:	:	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ta2-1
+# par = 22
+# sent_id = ta2-1-p22-s1
+# text = 0,2А — 0,3В — 0,5С — 0,7D —… и т. д.
+1	0,2А	0,2а	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+2	—	—	PUNCT	_	_	_	_	_	_
+3	0,3В	0,3в	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+4	—	—	PUNCT	_	_	_	_	_	_
+5	0,5С	0,5с	X	_	_	_	_	_	_
+6	—	—	PUNCT	_	_	_	_	_	_
+7	0,7D	0,7D	X	_	Foreign=Yes	_	_	_	_
+8	—	—	PUNCT	_	_	_	_	_	SpaceAfter=No
+9	…	…	PUNCT	_	_	_	_	_	_
+10	и	и	CCONJ	_	_	_	_	_	_
+11	т.	так	ADV	_	Degree=Pos|ExtPos=NOUN|PronType=Dem	_	_	_	_
+12	д	далее	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ta2-1
+# par = 23
+# sent_id = ta2-1-p23-s1
+# text = Тогда дело идет, очевидно, прежде всего о восстановлении производства.
+1	Тогда	тогда	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+2	дело	дело	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+3	идет	идти	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	очевидно	очевидно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	прежде	прежде	ADP	_	ExtPos=ADV	_	_	_	_
+8	всего	всё	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing|PronType=Tot	_	_	_	_
+9	о	о	ADP	_	_	_	_	_	_
+10	восстановлении	восстановление	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+11	производства	производство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 23
+# sent_id = ta2-1-p23-s2
+# text = Согласно закону наименьших наиболее задерживающую роль в деле восстановления будут играть отрасли наиболее отстающие, например в нашей схеме отрасль А. Это будут «ударные» отрасли по нынешней терминологии, их надо усиливать в первую очередь, направляя туда рабочие силы и подходящие средства труда из отраслей наименее отстающих.
+1	Согласно	согласно	ADP	_	_	_	_	_	_
+2	закону	закон	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+3	наименьших	наименьший	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+4	наиболее	наиболее	ADV	_	Degree=Sup|PronType=Tot	_	_	_	_
+5	задерживающую	задерживать	VERB	_	Aspect=Imp|Case=Acc|Gender=Fem|Number=Sing|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+6	роль	роль	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+7	в	в	ADP	_	_	_	_	_	_
+8	деле	дело	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+9	восстановления	восстановление	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+10	будут	быть	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+11	играть	играть	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+12	отрасли	отрасль	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+13	наиболее	наиболее	ADV	_	Degree=Sup|PronType=Tot	_	_	_	_
+14	отстающие	отставать	VERB	_	Aspect=Imp|Case=Nom|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	например	например	ADV	_	Degree=Pos	_	_	_	_
+17	в	в	ADP	_	_	_	_	_	_
+18	нашей	наш	DET	_	Case=Loc|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs	_	_	_	_
+19	схеме	схема	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+20	отрасль	отрасль	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+21	А.	А	PROPN	_	Abbr=Yes|NameType=Giv	_	_	_	_
+22	Это	это	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+23	будут	быть	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+24	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+25	ударные	ударный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	SpaceAfter=No
+26	»	»	PUNCT	_	_	_	_	_	_
+27	отрасли	отрасль	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+28	по	по	ADP	_	_	_	_	_	_
+29	нынешней	нынешний	ADJ	_	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+30	терминологии	терминология	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+31	,	,	PUNCT	_	_	_	_	_	_
+32	их	они	PRON	_	Case=Acc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+33	надо	надо	VERB	_	_	_	_	_	_
+34	усиливать	усиливать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+35	в	в	ADP	_	ExtPos=ADV	_	_	_	_
+36	первую	первый	ADJ	_	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+37	очередь	очередь	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+38	,	,	PUNCT	_	_	_	_	_	_
+39	направляя	направлять	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Act	_	_	_	_
+40	туда	туда	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+41	рабочие	рабочий	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+42	силы	сила	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+43	и	и	CCONJ	_	_	_	_	_	_
+44	подходящие	подходящий	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+45	средства	средство	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Plur	_	_	_	_
+46	труда	труд	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+47	из	из	ADP	_	_	_	_	_	_
+48	отраслей	отрасль	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+49	наименее	наименее	ADV	_	Degree=Cmp	_	_	_	_
+50	отстающих	отставать	VERB	_	Aspect=Imp|Case=Gen|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+51	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 23
+# sent_id = ta2-1-p23-s3
+# text = Так придется повышать одну за другой, в порядке их минимальности величины, стоящие ниже нормы, пока не удастся достичь ее по всей линии.
+1	Так	так	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+2	придется	прийтись	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Mid	_	_	_	_
+3	повышать	повышать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+4	одну	один	DET	_	Case=Acc|Gender=Fem|Number=Sing|PronType=Ind	_	_	_	_
+5	за	за	ADP	_	_	_	_	_	_
+6	другой	другой	DET	_	Case=Ins|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	в	в	ADP	_	_	_	_	_	_
+9	порядке	порядок	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+10	их	их	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+11	минимальности	минимальность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+12	величины	величина	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	стоящие	стоять	VERB	_	Animacy=Inan|Aspect=Imp|Case=Acc|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+15	ниже	низко	ADV	_	Degree=Cmp	_	_	_	_
+16	нормы	норма	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	пока	пока	SCONJ	_	_	_	_	_	_
+19	не	не	PART	_	Polarity=Neg	_	_	_	_
+20	удастся	удаться	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Mid	_	_	_	_
+21	достичь	достичь	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+22	ее	она	PRON	_	Case=Acc|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+23	по	по	ADP	_	_	_	_	_	_
+24	всей	весь	DET	_	Case=Dat|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+25	линии	линия	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 23
+# sent_id = ta2-1-p23-s4
+# text = Это порядок целесообразности; ибо, например, было бы ошибочно стараться поднять транспорт сразу до нормальной величины, если ему благодаря слабости других отраслей еще долго не приходилось бы использовать всю свою провозоспособность.
+1	Это	это	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+2	порядок	порядок	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	целесообразности	целесообразность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+4	;	;	PUNCT	_	_	_	_	_	_
+5	ибо	ибо	SCONJ	_	_	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	например	например	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	было	быть	AUX	_	Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+10	бы	бы	AUX	_	Mood=Cnd	_	_	_	_
+11	ошибочно	ошибочный	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	_
+12	стараться	стараться	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Mid	_	_	_	_
+13	поднять	поднять	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+14	транспорт	транспорт	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+15	сразу	сразу	ADV	_	Degree=Pos	_	_	_	_
+16	до	до	ADP	_	_	_	_	_	_
+17	нормальной	нормальный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+18	величины	величина	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	если	если	SCONJ	_	_	_	_	_	_
+21	ему	он	PRON	_	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+22	благодаря	благодаря	ADP	_	_	_	_	_	_
+23	слабости	слабость	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+24	других	другой	DET	_	Case=Gen|Number=Plur|PronType=Tot	_	_	_	_
+25	отраслей	отрасль	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+26	еще	еще	ADV	_	Degree=Pos	_	_	_	_
+27	долго	долго	ADV	_	Degree=Pos	_	_	_	_
+28	не	не	PART	_	Polarity=Neg	_	_	_	_
+29	приходилось	приходиться	VERB	_	Aspect=Imp|Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Mid	_	_	_	_
+30	бы	бы	AUX	_	Mood=Cnd	_	_	_	_
+31	использовать	использовать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+32	всю	весь	DET	_	Case=Acc|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+33	свою	свой	DET	_	Case=Acc|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+34	провозоспособность	провозоспособность	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+35	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ta2-1
+# par = 24
+# sent_id = ta2-1-p24-s1
+# text = Исключения из такой последовательности представляют, конечно, случаи, когда над задачей восстановления производства общество вынуждено поставить задачу своего непосредственного спасения; например, недопроизводство хлеба, хотя бы здесь и не было самого низкого минимума, угрожало бы скорой гибелью части рабочих сил общества, или, положим, стратегическая необходимость заставляет во что бы то ни стало поднимать транспорт и отрасли, связанные с войной, и т. п.
+1	Исключения	исключение	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Plur	_	_	_	_
+2	из	из	ADP	_	_	_	_	_	_
+3	такой	такой	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+4	последовательности	последовательность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+5	представляют	представлять	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	конечно	конечно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	случаи	случай	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	когда	когда	SCONJ	_	_	_	_	_	_
+12	над	над	ADP	_	_	_	_	_	_
+13	задачей	задача	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+14	восстановления	восстановление	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+15	производства	производство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+16	общество	общество	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+17	вынуждено	вынужденный	ADJ	_	Aspect=Perf|Gender=Neut|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	_
+18	поставить	поставить	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+19	задачу	задача	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+20	своего	свой	DET	_	Case=Gen|Gender=Neut|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+21	непосредственного	непосредственный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+22	спасения	спасение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+23	;	;	PUNCT	_	_	_	_	_	_
+24	например	например	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	недопроизводство	недопроизводство	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+27	хлеба	хлеб	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	_	_	_	_	_	_
+29	хотя	хотя	PART	_	ExtPos=ADV	_	_	_	_
+30	бы	бы	PART	_	_	_	_	_	_
+31	здесь	здесь	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+32	и	и	PART	_	_	_	_	_	_
+33	не	не	PART	_	Polarity=Neg	_	_	_	_
+34	было	быть	VERB	_	Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+35	самого	самый	DET	_	Case=Gen|Gender=Masc|Number=Sing|PronType=Emp	_	_	_	_
+36	низкого	низкий	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+37	минимума	минимум	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+38	,	,	PUNCT	_	_	_	_	_	_
+39	угрожало	угрожать	VERB	_	Aspect=Imp|Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+40	бы	бы	AUX	_	Mood=Cnd	_	_	_	_
+41	скорой	скорый	ADJ	_	Case=Ins|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+42	гибелью	гибель	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+43	части	часть	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+44	рабочих	рабочий	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+45	сил	сила	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+46	общества	общество	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+47	,	,	PUNCT	_	_	_	_	_	_
+48	или	или	CCONJ	_	_	_	_	_	SpaceAfter=No
+49	,	,	PUNCT	_	_	_	_	_	_
+50	положим	положить	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=1|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+51	,	,	PUNCT	_	_	_	_	_	_
+52	стратегическая	стратегический	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+53	необходимость	необходимость	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+54	заставляет	заставлять	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+55	во	во	ADP	_	ExtPos=ADV	_	_	_	_
+56	что	что	PRON	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+57	бы	бы	PART	_	_	_	_	_	_
+58	то	то	PRON	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+59	ни	ни	PART	_	Polarity=Neg	_	_	_	_
+60	стало	стать	VERB	_	Aspect=Perf|Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+61	поднимать	поднимать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+62	транспорт	транспорт	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+63	и	и	CCONJ	_	_	_	_	_	_
+64	отрасли	отрасль	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+65	,	,	PUNCT	_	_	_	_	_	_
+66	связанные	связать	VERB	_	Animacy=Inan|Aspect=Perf|Case=Acc|Number=Plur|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+67	с	с	ADP	_	_	_	_	_	_
+68	войной	война	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+69	,	,	PUNCT	_	_	_	_	_	_
+70	и	и	CCONJ	_	_	_	_	_	_
+71	т.	то	PRON	_	Animacy=Inan|Case=Dat|ExtPos=NOUN|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+72	п.	подобный	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+
+# unit = ta2-1
+# par = 24
+# sent_id = ta2-1-p24-s2
+# text = Но это и будет уже вынужденным нарушением экономической планомерности.
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	это	это	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+3	и	и	PART	_	_	_	_	_	_
+4	будет	быть	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+5	уже	уже	ADV	_	Degree=Pos	_	_	_	_
+6	вынужденным	вынужденный	ADJ	_	Case=Ins|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+7	нарушением	нарушение	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	_	_	_	_
+8	экономической	экономический	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+9	планомерности	планомерность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ta2-1
+# par = 25
+# sent_id = ta2-1-p25-s1
+# text = Планомерная организация производства, пока она не станет мировой, может быть вынуждена прибегать к товарообмену с другими обществами, хотя бы еще капиталистического типа.
+1	Планомерная	планомерный	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+2	организация	организация	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+3	производства	производство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	пока	пока	SCONJ	_	_	_	_	_	_
+6	она	она	PRON	_	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+7	не	не	PART	_	Polarity=Neg	_	_	_	_
+8	станет	стать	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Mid	_	_	_	_
+9	мировой	мировой	ADJ	_	Case=Ins|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+12	быть	быть	AUX	_	VerbForm=Inf|Voice=Act	_	_	_	_
+13	вынуждена	вынудить	ADJ	_	Aspect=Perf|Gender=Fem|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	_
+14	прибегать	прибегать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+15	к	к	ADP	_	_	_	_	_	_
+16	товарообмену	товарообмен	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+17	с	с	ADP	_	_	_	_	_	_
+18	другими	другой	DET	_	Case=Ins|Number=Plur|PronType=Tot	_	_	_	_
+19	обществами	общество	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	хотя	хотя	PART	_	ExtPos=ADV	_	_	_	_
+22	бы	бы	PART	_	_	_	_	_	_
+23	еще	еще	ADV	_	Degree=Pos	_	_	_	_
+24	капиталистического	капиталистический	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+25	типа	тип	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 25
+# sent_id = ta2-1-p25-s2
+# text = В фазе восстановления подорванного катастрофой хозяйства товарообмен может практически облегчить задачу.
+1	В	в	ADP	_	_	_	_	_	_
+2	фазе	фаза	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+3	восстановления	восстановление	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+4	подорванного	подорвать	VERB	_	Aspect=Perf|Case=Gen|Gender=Neut|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+5	катастрофой	катастрофа	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+6	хозяйства	хозяйство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+7	товарообмен	товарообмен	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+8	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+9	практически	практически	ADV	_	Degree=Pos	_	_	_	_
+10	облегчить	облегчить	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+11	задачу	задача	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 25
+# sent_id = ta2-1-p25-s3
+# text = Но ее теоретическая, т. е. плановая, сторона усложняется.
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	ее	ее	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+3	теоретическая	теоретический	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	т.	то	PRON	_	Animacy=Inan|Case=Nom|ExtPos=CCONJ|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+6	е.	быть	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+7	плановая	плановый	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	сторона	сторона	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+10	усложняется	усложняться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 25
+# sent_id = ta2-1-p25-s4
+# text = Для товарообмена нужен относительный излишек в некоторых отраслях, чтобы было чем расплачиваться; например, коэффициент С должен быть повышен, допустим, в полтора раза, Е — в два раза.
+1	Для	для	ADP	_	_	_	_	_	_
+2	товарообмена	товарообмен	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+3	нужен	нужный	ADJ	_	Degree=Pos|Gender=Masc|Number=Sing|Variant=Short	_	_	_	_
+4	относительный	относительный	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+5	излишек	излишек	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+6	в	в	ADP	_	_	_	_	_	_
+7	некоторых	некоторый	DET	_	Case=Loc|Number=Plur|PronType=Ind	_	_	_	_
+8	отраслях	отрасль	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	чтобы	чтобы	SCONJ	_	Mood=Cnd	_	_	_	_
+11	было	быть	VERB	_	Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+12	чем	что	PRON	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+13	расплачиваться	расплачиваться	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Mid	_	_	_	SpaceAfter=No
+14	;	;	PUNCT	_	_	_	_	_	_
+15	например	например	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	коэффициент	коэффициент	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+18	С	С	NOUN	_	Foreign=Yes	_	_	_	_
+19	должен	должен	ADJ	_	Degree=Pos|Gender=Masc|Number=Sing|Variant=Short	_	_	_	_
+20	быть	быть	AUX	_	VerbForm=Inf|Voice=Act	_	_	_	_
+21	повышен	повысить	VERB	_	Aspect=Perf|Gender=Masc|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	допустим	допустить	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=1|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	_	_	_	_	_	_
+25	в	в	ADP	_	_	_	_	_	_
+26	полтора	полтора	NUM	_	Case=Acc|Gender=Masc|NumForm=Word|NumType=Card	_	_	_	_
+27	раза	раз	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	_	_	_	_	_	_
+29	Е	е	NOUN	_	Foreign=Yes	_	_	_	_
+30	—	—	PUNCT	_	_	_	_	_	_
+31	в	в	ADP	_	_	_	_	_	_
+32	два	два	NUM	_	Animacy=Inan|Case=Acc|Gender=Masc|NumForm=Word|NumType=Card	_	_	_	_
+33	раза	раз	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+34	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 25
+# sent_id = ta2-1-p25-s5
+# text = Очевидно, что тогда по цепной связи придется соответственно изменить и другие коэффициенты.
+1	Очевидно	очевидный	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	что	что	SCONJ	_	_	_	_	_	_
+4	тогда	тогда	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+5	по	по	ADP	_	_	_	_	_	_
+6	цепной	цепной	ADJ	_	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+7	связи	связь	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+8	придется	прийтись	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Mid	_	_	_	_
+9	соответственно	соответственно	ADV	_	Degree=Pos	_	_	_	_
+10	изменить	изменить	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+11	и	и	PART	_	_	_	_	_	_
+12	другие	другой	DET	_	Animacy=Inan|Case=Acc|Number=Plur|PronType=Tot	_	_	_	_
+13	коэффициенты	коэффициент	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 25
+# sent_id = ta2-1-p25-s6
+# text = При крайней разрухе получение относительного излишка в некоторых отраслях может оказаться недостижимым; тогда возможна его замена временной распродажей некоторой доли неэксплуатируемых естественных богатств — их отдача иностранному капиталу в аренду, на концессию и т. п.
+1	При	при	ADP	_	_	_	_	_	_
+2	крайней	крайний	ADJ	_	Case=Loc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+3	разрухе	разруха	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+4	получение	получение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+5	относительного	относительный	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+6	излишка	излишек	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+7	в	в	ADP	_	_	_	_	_	_
+8	некоторых	некоторый	DET	_	Case=Loc|Number=Plur|PronType=Ind	_	_	_	_
+9	отраслях	отрасль	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Plur	_	_	_	_
+10	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+11	оказаться	оказаться	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Mid	_	_	_	_
+12	недостижимым	недостижимый	ADJ	_	Case=Ins|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+13	;	;	PUNCT	_	_	_	_	_	_
+14	тогда	тогда	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+15	возможна	возможный	ADJ	_	Degree=Pos|Gender=Fem|Number=Sing|Variant=Short	_	_	_	_
+16	его	он	PRON	_	Case=Gen|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+17	замена	замена	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+18	временной	временный	ADJ	_	Case=Ins|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+19	распродажей	распродажа	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+20	некоторой	некоторый	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Ind	_	_	_	_
+21	доли	доля	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+22	неэксплуатируемых	неэксплуатируемый	ADJ	_	Aspect=Imp|Case=Gen|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Pass	_	_	_	_
+23	естественных	естественный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+24	богатств	богатство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	_
+25	—	—	PUNCT	_	_	_	_	_	_
+26	их	они	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+27	отдача	отдача	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+28	иностранному	иностранный	ADJ	_	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+29	капиталу	капитал	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+30	в	в	ADP	_	_	_	_	_	_
+31	аренду	аренда	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	_	_	_	_	_	_
+33	на	на	ADP	_	_	_	_	_	_
+34	концессию	концессия	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+35	и	и	CCONJ	_	_	_	_	_	_
+36	т.	то	PRON	_	Animacy=Inan|Case=Dat|ExtPos=NOUN|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+37	п.	подобный	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+
+# unit = ta2-1
+# par = 26
+# sent_id = ta2-1-p26-s1
+# text = Специальную трудность в построении хозяйственного плана Советской России представляет связь ее единого государственного, почти всецело промышленного хозяйства, с 20 миллионами мелких крестьянских хозяйств.
+1	Специальную	специальный	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+2	трудность	трудность	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+3	в	в	ADP	_	_	_	_	_	_
+4	построении	построение	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+5	хозяйственного	хозяйственный	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+6	плана	план	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+7	Советской	советский	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+8	России	Россия	PROPN	_	Animacy=Inan|Case=Gen|Gender=Fem|NameType=Geo|Number=Sing	_	_	_	_
+9	представляет	представлять	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+10	связь	связь	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+11	ее	ее	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+12	единого	единый	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+13	государственного	государственный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	почти	почти	ADV	_	Degree=Pos	_	_	_	_
+16	всецело	всецело	ADV	_	Degree=Pos	_	_	_	_
+17	промышленного	промышленный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+18	хозяйства	хозяйство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	с	с	ADP	_	_	_	_	_	_
+21	20	20	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+22	миллионами	миллион	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Plur	_	_	_	_
+23	мелких	мелкий	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+24	крестьянских	крестьянский	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+25	хозяйств	хозяйство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 26
+# sent_id = ta2-1-p26-s2
+# text = Связь эта имеет характер частью реквизиции, а главным образом обмена.
+1	Связь	связь	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	эта	этот	DET	_	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+3	имеет	иметь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+4	характер	характер	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+5	частью	часть	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+6	реквизиции	реквизиция	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	а	а	CCONJ	_	_	_	_	_	_
+9	главным	главный	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+10	образом	образ	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	_
+11	обмена	обмен	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 26
+# sent_id = ta2-1-p26-s3
+# text = Вполне включить всю эту массу в хозяйственный план, т. е. полностью учесть и урегулировать ее, очевидно, немыслимо.
+1	Вполне	вполне	ADV	_	Degree=Pos	_	_	_	_
+2	включить	включить	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+3	всю	весь	DET	_	Case=Acc|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+4	эту	этот	DET	_	Case=Acc|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+5	массу	масса	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+6	в	в	ADP	_	_	_	_	_	_
+7	хозяйственный	хозяйственный	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+8	план	план	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	т.	то	PRON	_	Animacy=Inan|Case=Nom|ExtPos=CCONJ|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+11	е.	быть	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+12	полностью	полностью	ADV	_	Degree=Pos	_	_	_	_
+13	учесть	учесть	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+14	и	и	CCONJ	_	_	_	_	_	_
+15	урегулировать	урегулировать	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+16	ее	она	PRON	_	Case=Acc|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	очевидно	очевидно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	немыслимо	немыслимый	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 26
+# sent_id = ta2-1-p26-s4
+# text = Но и рассматривать ее как нечто внешнее, как «иностранную» державу, с которой ведется товарообмен, тоже невозможно: из нее огосударственное хозяйство черпает важнейшие жизненные соки — продовольствие, в значительной мере топливо, частью даже рабочую силу; и между тем крестьянское хозяйство также подорвано и тоже нуждается в восстановлении, ему необходимо давать нужные средства, чтобы могла поддерживаться его производительность.
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	и	и	PART	_	_	_	_	_	_
+3	рассматривать	рассматривать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+4	ее	она	PRON	_	Case=Acc|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+5	как	как	SCONJ	_	_	_	_	_	_
+6	нечто	нечто	PRON	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing|PronType=Ind	_	_	_	_
+7	внешнее	внешний	ADJ	_	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	как	как	SCONJ	_	_	_	_	_	_
+10	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+11	иностранную	иностранный	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+12	»	»	PUNCT	_	_	_	_	_	_
+13	державу	держава	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	с	с	ADP	_	_	_	_	_	_
+16	которой	который	DET	_	Case=Ins|Gender=Fem|Number=Sing|PronType=Rel	_	_	_	_
+17	ведется	вести	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+18	товарообмен	товарообмен	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	тоже	тоже	PART	_	_	_	_	_	_
+21	невозможно	невозможный	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	SpaceAfter=No
+22	:	:	PUNCT	_	_	_	_	_	_
+23	из	из	ADP	_	_	_	_	_	_
+24	нее	она	PRON	_	Case=Gen|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+25	огосударственное	огосударственный	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+26	хозяйство	хозяйство	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+27	черпает	черпать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+28	важнейшие	важнейший	ADJ	_	Animacy=Inan|Case=Acc|Degree=Sup|Number=Plur	_	_	_	_
+29	жизненные	жизненный	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+30	соки	сок	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+31	—	—	PUNCT	_	_	_	_	_	_
+32	продовольствие	продовольствие	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+33	,	,	PUNCT	_	_	_	_	_	_
+34	в	в	ADP	_	ExtPos=ADV	_	_	_	_
+35	значительной	значительный	ADJ	_	Case=Loc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+36	мере	мера	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+37	топливо	топливо	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+38	,	,	PUNCT	_	_	_	_	_	_
+39	частью	часть	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+40	даже	даже	PART	_	_	_	_	_	_
+41	рабочую	рабочий	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+42	силу	сила	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+43	;	;	PUNCT	_	_	_	_	_	_
+44	и	и	CCONJ	_	_	_	_	_	_
+45	между	между	ADP	_	_	_	_	_	_
+46	тем	то	PRON	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+47	крестьянское	крестьянский	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+48	хозяйство	хозяйство	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+49	также	также	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+50	подорвано	подорвать	VERB	_	Aspect=Perf|Gender=Neut|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	_
+51	и	и	CCONJ	_	_	_	_	_	_
+52	тоже	тоже	PART	_	_	_	_	_	_
+53	нуждается	нуждаться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+54	в	в	ADP	_	_	_	_	_	_
+55	восстановлении	восстановление	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+56	,	,	PUNCT	_	_	_	_	_	_
+57	ему	он	PRON	_	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+58	необходимо	необходимый	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	_
+59	давать	давать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+60	нужные	нужный	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+61	средства	средство	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+62	,	,	PUNCT	_	_	_	_	_	_
+63	чтобы	чтобы	SCONJ	_	Mood=Cnd	_	_	_	_
+64	могла	мочь	VERB	_	Aspect=Imp|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+65	поддерживаться	поддерживать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Pass	_	_	_	_
+66	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+67	производительность	производительность	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+68	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 26
+# sent_id = ta2-1-p26-s5
+# text = В этих пределах его насущные потребности должны быть учтены и включены в систему общего плана; иначе все расчеты могут быть на деле разрушены.
+1	В	в	ADP	_	_	_	_	_	_
+2	этих	этот	DET	_	Case=Loc|Number=Plur|PronType=Dem	_	_	_	_
+3	пределах	предел	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Plur	_	_	_	_
+4	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+5	насущные	насущный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+6	потребности	потребность	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+7	должны	должен	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	_
+8	быть	быть	AUX	_	VerbForm=Inf|Voice=Act	_	_	_	_
+9	учтены	учесть	VERB	_	Aspect=Perf|Number=Plur|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	_
+10	и	и	CCONJ	_	_	_	_	_	_
+11	включены	включить	VERB	_	Aspect=Perf|Number=Plur|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	_
+12	в	в	ADP	_	_	_	_	_	_
+13	систему	система	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+14	общего	общий	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+15	плана	план	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+16	;	;	PUNCT	_	_	_	_	_	_
+17	иначе	иначе	CCONJ	_	_	_	_	_	_
+18	все	весь	DET	_	Case=Nom|Number=Plur|PronType=Tot	_	_	_	_
+19	расчеты	расчет	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+20	могут	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+21	быть	быть	AUX	_	VerbForm=Inf|Voice=Act	_	_	_	_
+22	на	на	ADP	_	_	_	_	_	_
+23	деле	дело	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+24	разрушены	разрушить	VERB	_	Aspect=Perf|Number=Plur|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ta2-1
+# par = 27
+# sent_id = ta2-1-p27-s1
+# text = Здесь нам не приходится идти дальше самых общих, принципиальных соображений о методах научно-планомерной организации хозяйства.
+1	Здесь	здесь	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+2	нам	мы	PRON	_	Case=Dat|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+3	не	не	PART	_	Polarity=Neg	_	_	_	_
+4	приходится	приходиться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+5	идти	идти	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+6	дальше	далеко	ADV	_	Degree=Cmp	_	_	_	_
+7	самых	самый	DET	_	Case=Gen|Number=Plur|PronType=Emp	_	_	_	_
+8	общих	общий	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	принципиальных	принципиальный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+11	соображений	соображение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	_
+12	о	о	ADP	_	_	_	_	_	_
+13	методах	метод	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Plur	_	_	_	_
+14	научно-планомерной	научно-планомерный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+15	организации	организация	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+16	хозяйства	хозяйство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 27
+# sent_id = ta2-1-p27-s2
+# text = Но очевидно, что задача при всей ее сложности и трудности тектологически вполне разрешима.
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	очевидно	очевидный	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	что	что	SCONJ	_	_	_	_	_	_
+5	задача	задача	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+6	при	при	ADP	_	_	_	_	_	_
+7	всей	весь	DET	_	Case=Loc|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+8	ее	ее	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+9	сложности	сложность	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+10	и	и	CCONJ	_	_	_	_	_	_
+11	трудности	трудность	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+12	тектологически	тектологически	ADV	_	Degree=Pos	_	_	_	_
+13	вполне	вполне	ADV	_	Degree=Pos	_	_	_	_
+14	разрешима	разрешимый	ADJ	_	Degree=Pos|Gender=Fem|Number=Sing|Variant=Short	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ta2-1
+# par = 27
+# sent_id = ta2-1-p27-s3
+# text = И, очевидно, только тектологически.
+1	И	и	CCONJ	_	_	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	очевидно	очевидно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	только	только	PART	_	_	_	_	_	_
+6	тектологически	тектологически	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+7	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No

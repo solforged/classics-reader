@@ -12,23 +12,28 @@ export const TEKTOLOGY_DATA = join(import.meta.dir, "data", "tektology");
 
 export interface TektologyWork {
   slug: string;
-  /** Chapter number in citations ("Tekt. 1.42"). */
-  chapter: number;
-  /** FB2 file (a key of SOURCES) and the chapter title's opening words in it. */
+  /** The work's key in its unit ids ("t3-1", "ta1-1"): the chapter number, or "a" and a Book 1 appendix's number. */
+  key: string;
+  /** FB2 file (a key of SOURCES) and the opening words of the work's title in it. */
   file: "tektologiya-1.fb2.zip" | "tektologiya-2.fb2.zip";
   prefix: string;
 }
 
 export const TEKTOLOGY_WORKS: readonly TektologyWork[] = [
-  { slug: "tektology-1", chapter: 1, file: "tektologiya-1.fb2.zip", prefix: "Глава 1." },
+  { slug: "tektology-1", key: "1", file: "tektologiya-1.fb2.zip", prefix: "Глава 1." },
   // The FB2 titles this chapter "Глава 2" only; its name, Основные понятия и методы, is in site.ts.
-  { slug: "tektology-2", chapter: 2, file: "tektologiya-1.fb2.zip", prefix: "Глава 2" },
-  { slug: "tektology-3", chapter: 3, file: "tektologiya-1.fb2.zip", prefix: "Глава 3." },
-  { slug: "tektology-4", chapter: 4, file: "tektologiya-1.fb2.zip", prefix: "Глава IV." },
+  { slug: "tektology-2", key: "2", file: "tektologiya-1.fb2.zip", prefix: "Глава 2" },
+  { slug: "tektology-3", key: "3", file: "tektologiya-1.fb2.zip", prefix: "Глава 3." },
+  { slug: "tektology-4", key: "4", file: "tektologiya-1.fb2.zip", prefix: "Глава IV." },
+  // Book 1's appendices, each a work of one part.
+  { slug: "tektology-appendix-1", key: "a1", file: "tektologiya-1.fb2.zip", prefix: "1. Труд и потребности работника" },
+  { slug: "tektology-appendix-2", key: "a2", file: "tektologiya-1.fb2.zip", prefix: "2. Организационные принципы" },
+  { slug: "tektology-appendix-3", key: "a3", file: "tektologiya-1.fb2.zip", prefix: "3. Учение об аналогиях" },
+  { slug: "tektology-appendix-4", key: "a4", file: "tektologiya-1.fb2.zip", prefix: "4. О критиках «Тектологии»" },
 ];
 
-/** A tagging unit: one part (FB2 innermost section) of a chapter, "t1-3" = Chapter 1, part 3. */
-export const unitId = (work: TektologyWork, part: number): string => `t${work.chapter}-${part + 1}`;
+/** A tagging unit: one part (FB2 innermost section) of a work, "t1-3" = Chapter 1, part 3, "ta1-1" = Appendix 1. */
+export const unitId = (work: TektologyWork, part: number): string => `t${work.key}-${part + 1}`;
 
 /**
  * Transcription errors in the FB2, corrected before tagging: [paragraph, wrong, right], where `wrong` must occur exactly
@@ -36,8 +41,9 @@ export const unitId = (work: TektologyWork, part: number): string => `t${work.ch
  * and the Greek and Latin words of Chapter I's etymologies, which the OCR turned to noise; those follow the readings
  * of Dudley's translation (1996) of the same text («mard», «rhag», «ταγ»). Paragraphs 42–43 break in mid-word («про-» |
  * «цессы»); the word moves into 43, so that the edition's paragraphs stay as they are. From Chapter III on, each reading
- * is collated with a second, independent digitization of the same 1989 book (traumlibrary.ru), which also shows where
- * the FB2 has the better reading.
+ * is collated with traumlibrary.ru's text of the same 1989 book, which also shows where the FB2 has the better reading.
+ * It is a proofread copy of the same OCR, not an independent one: the two share some errors (a Cyrillic «у» inside
+ * French in Appendix 3), so where they agree on what is plainly a scanning error, it is corrected too.
  */
 const FIXES: Readonly<Record<string, readonly (readonly [number, string, string])[]>> = {
   "tektology-1": [
@@ -246,6 +252,58 @@ const FIXES: Readonly<Record<string, readonly (readonly [number, string, string]
     [177, "величину Вч, т. е. B+Bi—Bs.", "величину В₂, т. е. В + В₁ — В₂."],
     [177, "прибавилось Bi—Bi,", "прибавилось В₁ — В₂,"],
   ],
+  // The appendices, collated with traumlibrary, which has every reading below except 1, 5, 39 and 57 of Appendix 3 and
+  // 30 of Appendix 4, scanning errors the two texts share; otherwise only typography (inner „ “ quotes, spaced dashes)
+  // differs.
+  "tektology-appendix-1": [
+    [7, "элемецты", "элементы"],
+    [13, "еди-ницами", "единицами"],
+    [25, "механизме. и вот", "механизме, и вот"],
+    [38, "собутЫльничество", "собутыльничество"],
+    [38, "восприниматься Приблизительно", "восприниматься приблизительно"],
+  ],
+  "tektology-appendix-2": [
+    [15, "долго, остается", "долго остается"],
+    // The OCR read «D» as «0»; the chain is А—В—С—D—Е (19).
+    [22, "0.2А — 0,3В — 0,5С — 0,70 —", "0,2А — 0,3В — 0,5С — 0,7D —"],
+    [26, "огосу-дарственное", "огосударственное"],
+  ],
+  "tektology-appendix-3": [
+    [1, "Nouwelle Collection", "Nouvelle Collection"],
+    [3, "1'electricite", "l'electricite"],
+    // As printed in 31.
+    [5, "causes intantanees", "causes instantanées"],
+    [9, "(ressemblances des roles)", "(ressemblances des rôles)"],
+    [9, "(types des roles)", "(types des rôles)"],
+    [9, "type de role.", "type de rôle."],
+    [15, "равенства и фактических", "равенства их фактических"],
+    [21, "почвы, (terrain)", "почвы (terrain)"],
+    [31, "(instantanees)", "(instantanées)"],
+    [32, "(role excitateur", "(rôle excitateur"],
+    [33, "(role regulateur", "(rôle regulateur"],
+    [36, "(par enchainement)", "(par enchaînement)"],
+    [39, "для оплодотворение", "для оплодотворения"],
+    [40, "конкретном^", "конкретном"],
+    [47, "машина'", "машина"],
+    [48, "signaux brides)", "signaux bridés)"],
+    [48, "гальва-нометрии", "гальванометрии"],
+    // The «у» is Cyrillic.
+    [57, "il у aurait", "il y aurait"],
+    [63, "вытекают-из", "вытекают из"],
+    [66, "донауч-ного", "донаучного"],
+    [66, "донаучно-го", "донаучного"],
+    [70, "(philosophic Naturelle)", "(philosophie Naturelle)"],
+  ],
+  "tektology-appendix-4": [
+    [1, "литератуpa", "литература"],
+    [3, "кжниге", "к книге"],
+    [9, "«Тектологию»), А у", "«Тектологию»). А у"],
+    [13, "элементах-активно-стях", "элементах-активностях"],
+    [15, "для них, тут", "для них тут"],
+    [20, "чтобы, не", "чтобы не"],
+    [30, "passium", "passim"],
+    [36, "хорошб", "хорошо"],
+  ],
 };
 
 /**
@@ -267,6 +325,8 @@ const MOVED_NOTES: Readonly<Record<string, readonly (readonly [number, number])[
 const ADDED_NOTES: Readonly<Record<string, readonly (readonly [number, string])[]>> = {
   // On «испытывают вновь выстроенный мост … заставляют сделать одно из самых трудных вычислений».
   "tektology-4": [[60, "Несовершенство языка: никто не скажет, что мост подвергается экзамену."]],
+  // The source of the «ореховцы» declaration quoted in 35, a party discussion sheet of Bogdanov's own time (1921).
+  "tektology-appendix-1": [[35, "Королев Л. К. К вопросу об очередных задачах партии // Дискуссионный листок. № 1. С. 15."]],
 };
 
 /** Footnotes of the 1989 editors among Bogdanov's in the `n_` series; `c_` notes are all editorial commentary. */
