@@ -48,7 +48,9 @@ function verse(raw: string, id: number, side: keyof typeof CAESURA): string {
   if (halves.length !== expected || halves.some((half) => !half)) {
     malformed(id, `expected ${expected} nonempty ${side} verse ${expected === 1 ? "part" : "parts"}`);
   }
-  return halves.join(CAESURA[side]);
+  // The translation types its parenthetic dashes as spaced double hyphens ("We --of the Spear-Danes"): set them as em
+  // dashes, closed up to the word before.
+  return (side === "en" ? halves.map((half) => half.replace(/\s*--/g, "—")) : halves).join(CAESURA[side]);
 }
 
 /** Slade's facing HTML, one citation per verse row, with the fitt headings kept in place. */
