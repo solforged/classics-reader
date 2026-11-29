@@ -41,7 +41,9 @@ function enrich(packCode: string, dict: Dictionary, html: string, headword: stri
 const repeatedHead = (article: Article) => article.head.replace(/[-‑·.]/g, "");
 
 function senseHtml(packCode: string, dict: Dictionary, sense: Sense, headword: string): string {
-  const marker = sense.marker ? `<span class="sense-number">${sense.marker}</span>` : "";
+  // The gutter fits "12." or "b."; Toller's nested markers ("(a α)") would run into the gloss, so they go inline.
+  const cls = sense.marker && sense.marker.length > 3 ? "sense-number is-long" : "sense-number";
+  const marker = sense.marker ? `<span class="${cls}">${sense.marker}</span>` : "";
   const gloss = `<span class="sense-gloss">${enrich(packCode, dict, sense.gloss, headword)}</span>`;
   const examples = sense.examples ? `<span class="sense-examples">${enrich(packCode, dict, sense.examples, headword)}</span>` : "";
   return marker + gloss + examples;

@@ -205,12 +205,23 @@ function examplesHtml(examples: readonly Element[]): string | undefined {
   const chosen = new Set(byLength.slice(0, MAX_EXAMPLES));
   for (const ex of quoted.filter((candidate) => chosen.has(candidate))) {
     const kids = childrenOf(ex);
-    const oe = inline(childrenOf(kids.find((child) => nameOf(child) === "oe")!), MAX_QUOTE);
+    const oeEl = kids.find((child) => nameOf(child) === "oe")!;
+    const refs = kids.find((child) => nameOf(child) === "references");
+    const cited = refs ? ` ${inline([refs])}` : "";
+    // A quotation broken off at "(" has a gloss inside it tagged as the translation ("Þonne léte hé (" <trans>God) his
+    // (the reward) hine (Lucifer )</trans> "lange wealdan"): read the parts in order, the Old English emphasised.
+    if (plain(oeEl).endsWith("(")) {
+      const upToRefs = refs ? kids.slice(0, kids.indexOf(refs)) : kids;
+      const body = upToRefs.map((child) => (child === oeEl ? `<em lang="ang">${inline(childrenOf(child), MAX_QUOTE)}</em>` : inline([child]))).join(" ");
+      const tidy = body.replace(/\(\s*(<\/em>)?\s+/gu, "($1").replace(/\s+\)/gu, ")").replace(/\s+/gu, " ").replace(/[,;\s]+$/u, "");
+      parts.push(`${tidy}${cited}`);
+      continue;
+    }
+    const oe = inline(childrenOf(oeEl), MAX_QUOTE);
     const translations = kids.filter((child) => nameOf(child) === "trans");
     const translation = translations.find((child) => !/^la/iu.test(attr(child, "lang"))) ?? translations[0];
     const said = translation ? inline(childrenOf(translation), MAX_QUOTE).replace(/[,;\s]+$/u, "") : "";
-    const refs = kids.find((child) => nameOf(child) === "references");
-    parts.push(`<em lang="ang">${oe}</em>${said ? ` “${said}”` : ""}${refs ? ` ${inline([refs])}` : ""}`);
+    parts.push(`<em lang="ang">${oe}</em>${said ? ` “${said}”` : ""}${cited}`);
   }
   return parts.length ? parts.join("<br>") : undefined;
 }

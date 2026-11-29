@@ -1700,6 +1700,7 @@ body.mode-veil .row.is-peeked .col.translation {
   font-size: 0.84em;
   font-variant-numeric: tabular-nums;
 }
+.sense-number.is-long { position: static; margin-right: 0.4em; }
 .sense-gloss i, .homograph-gloss i { font-style: normal; }
 .sense-examples { display: block; color: var(--muted); font-size: 0.88em; margin-top: 0.12rem; }
 .headword-repeat { color: color-mix(in srgb, var(--accent) 68%, var(--muted)); }
