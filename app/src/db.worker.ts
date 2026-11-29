@@ -81,6 +81,8 @@ import type {
   RpcResponse,
   SavedCardRecord,
   SearchResponse,
+  SectionVocab,
+  SectionWord,
   StudyPassageHit,
   VocabStateRecord,
   VocabSummary,
@@ -1460,6 +1462,68 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     }
 
     return { rows, analyses };
+  },
+
+  getSectionVocab({ readerId, slug, fromOrd, toOrd }): SectionVocab {
+    const corpusFile = `corpus-${readerId}.db`;
+    const corpusDb = getPackDb(corpusFile);
+    const workRow = getCorpusCache(corpusFile).worksBySlug.get(slug);
+    if (!workRow) return { tokens: 0, words: [] };
+
+    // Count each word once per token; a written form that joins several words (a compound, an enclitic) counts for each.
+    const countByAnalysisSet = new Map<string, number>();
+    let tokens = 0;
+    for (const r of queryRows<{ tok_blob: Uint8Array }>(
+      corpusDb,
+      "SELECT tok_blob FROM rows WHERE work_id = ? AND ord >= ? AND ord < ?",
+      [workRow.id, fromOrd, toOrd],
+    )) {
+      for (const tok of decodeTokenStream(asBytes(r.tok_blob))) {
+        if (!tok.analyses.length) continue;
+        tokens++;
+        const key = tok.analyses.join(" ");
+        countByAnalysisSet.set(key, (countByAnalysisSet.get(key) ?? 0) + 1);
+      }
+    }
+    const analysisIds = [...new Set([...countByAnalysisSet.keys()].flatMap((key) => key.split(" ").map(Number)))];
+    const lemmaOfAnalysis = new Map<number, number>();
+    for (let i = 0; i < analysisIds.length; i += 400) {
+      const slice = analysisIds.slice(i, i + 400);
+      for (const a of queryRows<{ id: number; lemma_id: number }>(
+        corpusDb,
+        `SELECT id, lemma_id FROM analyses WHERE id IN (${slice.map(() => "?").join(",")})`,
+        slice,
+      )) lemmaOfAnalysis.set(a.id, a.lemma_id);
+    }
+    const sectionCount = new Map<number, number>();
+    for (const [key, n] of countByAnalysisSet) {
+      const lemmaIds = new Set(key.split(" ").map((id) => lemmaOfAnalysis.get(Number(id))).filter((id) => id !== undefined));
+      for (const id of lemmaIds) sectionCount.set(id, (sectionCount.get(id) ?? 0) + n);
+    }
+
+    const lemmaIds = [...sectionCount.keys()];
+    const words: SectionWord[] = [];
+    for (let i = 0; i < lemmaIds.length; i += 400) {
+      const slice = lemmaIds.slice(i, i + 400);
+      for (const l of queryRows<{ id: number; lemma: string; homograph: string; morph: string; gloss: string; count: number }>(
+        corpusDb,
+        `SELECT l.id, l.lemma, l.homograph, m.ud AS morph, l.gloss, l.count FROM lemmas l JOIN morphs m ON m.id = l.morph_id
+         WHERE l.id IN (${slice.map(() => "?").join(",")})`,
+        slice,
+      )) {
+        words.push({
+          lemmaId: l.id,
+          lemma: l.lemma,
+          homograph: l.homograph,
+          morph: l.morph,
+          gloss: l.gloss,
+          sectionCount: sectionCount.get(l.id)!,
+          count: l.count,
+        });
+      }
+    }
+    words.sort((a, b) => b.sectionCount - a.sectionCount || b.count - a.count || a.lemma.localeCompare(b.lemma));
+    return { tokens, words };
   },
 
   findRowOrd({ readerId, slug, cite }): { ord: number; cite: string; line?: number } | null {

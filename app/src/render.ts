@@ -8,7 +8,7 @@ import { renderReadingsHtml as renderSharedReadingsHtml } from "../../src/lib/mo
 import type { PackedSiteMeta } from "../../src/lib/pack-codec";
 import { selectParadigm, type Paradigm } from "../../src/lib/paradigm";
 import type { WorkInfo } from "../../src/sites/types";
-import type { AnalysisSummary, CardKind, DecodedRow, SavedCardRecord, VocabStateRecord } from "./protocol";
+import type { AnalysisSummary, CardKind, DecodedRow, SavedCardRecord, SectionVocab, VocabStateRecord } from "./protocol";
 import {
   grammarDimension,
   grammarFeatureLabel,
@@ -228,6 +228,48 @@ export function grammarChipTitle(label: string, status: VocabStatus): string {
   if (status === VOCAB_LEARNING) return `Learning the ${label}: marked in every word. Click once you know it.`;
   if (status === VOCAB_KNOWN) return `You know the ${label}. Click to stop tracking it.`;
   return `Learn the ${label}: mark it in every word, not only this one`;
+}
+
+/**
+ * The word panel's list of a section's words to learn before reading it: the words the learner does not know yet, most
+ * frequent in the section first, with untouched ones checked for the bulk actions.
+ */
+export function renderSectionVocabBody(
+  readerId: string,
+  pack: LanguagePack,
+  vocab: SectionVocab,
+  statusOf: (lemmaId: number) => VocabStatus,
+): string {
+  const unknown = vocab.words.filter((w) => statusOf(w.lemmaId) !== VOCAB_KNOWN);
+  const knownTokens = vocab.words.reduce((n, w) => n + (statusOf(w.lemmaId) === VOCAB_KNOWN ? w.sectionCount : 0), 0);
+  const coverage = vocab.tokens ? Math.min(100, Math.round((knownTokens / vocab.tokens) * 100)) : 0;
+  const known = vocab.words.length - unknown.length;
+  const summary = `<p class="prep-summary">${vocab.words.length.toLocaleString("en")} words in ${vocab.tokens.toLocaleString("en")} running words. `
+    + `You know ${known.toLocaleString("en")} of them, ${coverage}% of the running text.</p>`;
+  if (!unknown.length) {
+    return `<div class="prep">${summary}<p class="wp-empty">${vocab.words.length ? "You know every word here." : "No annotated words in this section."}</p></div>`;
+  }
+  const rows = unknown.map((w) => {
+    const status = statusOf(w.lemmaId);
+    const pos = pack.describeMorph(w.morph).pos;
+    return `<li><label>
+        <input type="checkbox" data-prep-lemma="${w.lemmaId}"${status === VOCAB_NEW ? " checked" : ""} />
+        <span class="prep-word"><a href="#/${esc(readerId)}/lemma/${w.lemmaId}" lang="${esc(pack.code)}">${esc(w.lemma)}</a>`
+      + `${w.homograph ? `<sup>${esc(w.homograph)}</sup>` : ""}${pos ? ` <span class="pos">${esc(pos)}</span>` : ""}`
+      + `${w.gloss ? ` <span class="prep-gloss">${esc(w.gloss)}</span>` : ""}</span>
+        <span class="prep-count" title="${w.sectionCount}× here, ${w.count}× in the reader">${w.sectionCount}×</span>
+        ${status === VOCAB_LEARNING ? `<span class="prep-status">${VOCAB_LABELS[status]}</span>` : ""}
+      </label></li>`;
+  }).join("");
+  return `<div class="prep">${summary}
+      <div class="prep-actions">
+        <span>Checked:</span>
+        <button class="text-action" type="button" data-prep-act="${VOCAB_LEARNING}">Learn</button>
+        <button class="text-action" type="button" data-prep-act="${VOCAB_KNOWN}">Mark known</button>
+        <button class="text-action muted-action" type="button" data-prep-check="none">Uncheck all</button>
+      </div>
+      <ol class="prep-list">${rows}</ol>
+    </div>`;
 }
 
 const DIMENSION_LABELS: Readonly<Record<string, string>> = {

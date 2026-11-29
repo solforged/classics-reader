@@ -14,8 +14,16 @@ import {
   wireManuscriptInteractions,
 } from "../manuscript";
 import { activeDisplayScript, applyDisplayScript, loadLanguagePack, readOriginalText } from "../packs";
-import type { AnalysisSummary, CardKind } from "../protocol";
-import { cardButtonLabel, esc, grammarChipTitle, grammarInventoryGroups, renderRowHtml, renderWordPanelBody } from "../render";
+import type { AnalysisSummary, CardKind, SectionVocab } from "../protocol";
+import {
+  cardButtonLabel,
+  esc,
+  grammarChipTitle,
+  grammarInventoryGroups,
+  renderRowHtml,
+  renderSectionVocabBody,
+  renderWordPanelBody,
+} from "../render";
 import {
   appState,
   getManuscriptEnabled,
@@ -125,10 +133,11 @@ export async function renderWorkView(
         ${meta.outline.length
           ? `<p class="outline-label">${esc(meta.work.title)}</p>
              <ol class="outline-entries">
-               ${meta.outline.map((entry) => `<li><a href="#" data-jump-cite="${esc(entry.cite)}" data-jump-ord="${entry.ord}">
+               ${meta.outline.map((entry, i) => `<li><a href="#" data-jump-cite="${esc(entry.cite)}" data-jump-ord="${entry.ord}">
                  <span class="onum">${esc(entry.num)}</span>
                  <span class="otext" lang="${esc(pack.code)}" dir="auto">${esc(entry.text)}</span>
-               </a></li>`).join("")}
+               </a><button type="button" class="outline-prep" data-prep="${i}" title="Words to learn before reading this section"
+                 aria-label="Words in ${esc(entry.num)}">Words</button></li>`).join("")}
              </ol>`
           : ""}
         ${siblings.length > 1
@@ -307,6 +316,34 @@ export async function renderWorkView(
         b.setAttribute("aria-pressed", String(Number(b.dataset.setStatus) === st));
       });
     });
+    if (prepView && scholiaBody.querySelector(".prep")) renderPrep(prepView);
+  };
+
+  // Pre-reading list: the words of one outline section, shown in the scholia margin.
+  let prepView: SectionVocab | null = null;
+  const renderPrep = (vocab: SectionVocab) => {
+    scholiaBody.innerHTML = renderSectionVocabBody(readerId, pack, vocab, (id) => vocabStatuses[id] ?? VOCAB_NEW);
+    applyDisplayScript(scholiaEl, readerId, pack);
+  };
+  const showPrep = async (index: number) => {
+    const entry = meta.outline[index]!;
+    const next = meta.outline[index + 1];
+    const seq = ++lookupSeq;
+    textEl.querySelector(".w.is-active")?.classList.remove("is-active");
+    scholiaTitle.removeAttribute("lang");
+    scholiaTitle.innerHTML = `Words in <span lang="${esc(pack.code)}">${esc(entry.text || entry.num)}</span>`;
+    scholiaBack.hidden = true;
+    scholiaBody.innerHTML = `<p class="wp-empty">Counting words…</p>`;
+    openScholia();
+    const vocab = await db.call("getSectionVocab", {
+      readerId,
+      slug,
+      fromOrd: entry.ord,
+      toOrd: next ? next.ord : Number.MAX_SAFE_INTEGER,
+    });
+    if (unmounted || seq !== lookupSeq) return;
+    prepView = vocab;
+    renderPrep(vocab);
   };
 
   const applyBulkVocab = async (
@@ -423,9 +460,30 @@ export async function renderWorkView(
     if (outlineOpen && window.innerWidth < 1120) setDeskOutline(false);
   });
 
-  // Delegate familiarity & save-card actions inside scholia margin.
+  // Delegate familiarity, save-card and pre-reading actions inside scholia margin.
   scholiaBody.addEventListener("click", async (e) => {
     const target = e.target as HTMLElement;
+    const prepAct = target.closest<HTMLButtonElement>("[data-prep-act], [data-prep-check]");
+    if (prepAct) {
+      const boxes = [...scholiaBody.querySelectorAll<HTMLInputElement>("[data-prep-lemma]")];
+      if (prepAct.dataset.prepCheck) {
+        boxes.forEach((b) => { b.checked = false; });
+        return;
+      }
+      const ids = boxes.filter((b) => b.checked).map((b) => Number(b.dataset.prepLemma));
+      if (!ids.length) {
+        toast("Check the words first");
+        return;
+      }
+      const status = Number(prepAct.dataset.prepAct) as VocabStatus;
+      const label = status === VOCAB_KNOWN ? "known" : "learning";
+      await applyBulkVocab(
+        { readerId, lemmaIds: ids, status },
+        `Checked words already ${label}`,
+        (n) => `Marked ${n} ${n === 1 ? "word" : "words"} ${label}`,
+      );
+      return;
+    }
     const chip = target.closest<HTMLButtonElement>("[data-gfeat]");
     if (chip) {
       const feat = chip.dataset.gfeat!;
@@ -839,7 +897,14 @@ export async function renderWorkView(
 
   // Outline click navigation
   document.getElementById("outline-rail")?.addEventListener("click", (e) => {
-    const link = (e.target as HTMLElement).closest<HTMLAnchorElement>("[data-jump-cite]");
+    const target = e.target as HTMLElement;
+    const prep = target.closest<HTMLButtonElement>("[data-prep]");
+    if (prep) {
+      void showPrep(Number(prep.dataset.prep));
+      if (window.innerWidth < 1120) setDeskOutline(false);
+      return;
+    }
+    const link = target.closest<HTMLAnchorElement>("[data-jump-cite]");
     if (!link) return;
     e.preventDefault();
     void jumpToCite(link.dataset.jumpCite!);
