@@ -1531,7 +1531,8 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
       Object.values(dicts).flatMap((hit) => hit?.parts ?? []),
     );
 
-    // Optionally record lookup in user.db and return current vocab + saved cards for these lemmas.
+    // Optionally record lookup in user.db (a count only: looking a word up says nothing about knowing it)
+    // and return current vocab + saved cards for these lemmas.
     const now = Date.now();
     const vocab: Record<string, VocabStateRecord> = {};
     const cards: SavedCardRecord[] = [];
@@ -1539,9 +1540,8 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
       if (recordLookup) {
         execSql(
           userDb,
-          "INSERT INTO vocab (lang, lemma, homograph, status, lookups, updated_at) VALUES (?, ?, ?, 1, 1, ?) "
-          + "ON CONFLICT(lang, lemma, homograph) DO UPDATE SET lookups = lookups + 1, "
-          + "status = CASE WHEN status = 0 THEN 1 ELSE status END, updated_at = excluded.updated_at",
+          "INSERT INTO vocab (lang, lemma, homograph, status, lookups, updated_at) VALUES (?, ?, ?, 0, 1, ?) "
+          + "ON CONFLICT(lang, lemma, homograph) DO UPDATE SET lookups = lookups + 1, updated_at = excluded.updated_at",
           [langCode, lemma, homograph, now],
         );
         execSql(
