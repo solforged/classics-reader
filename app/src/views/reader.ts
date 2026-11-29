@@ -33,7 +33,7 @@ import {
 import {
   createGrammarMatcher,
   learningGrammarKeys,
-  nextGrammarStatus,
+  nextVocabStatus,
   VOCAB_KNOWN,
   VOCAB_LEARNING,
   VOCAB_NEW,
@@ -192,7 +192,7 @@ export async function renderWorkView(
 
         <div class="work-complete-bar no-print">
           <button class="rule-btn" type="button" id="mark-work-known">Mark remaining untouched words known</button>
-          <span class="ui-sans muted">Keeps Learning &amp; Familiar words untouched</span>
+          <span class="ui-sans muted">Keeps Learning words untouched</span>
         </div>
 
         <nav class="work-foot no-print" aria-label="Adjacent works">
@@ -420,7 +420,7 @@ export async function renderWorkView(
     if (chip) {
       const feat = chip.dataset.gfeat!;
       const label = chip.dataset.glabel!;
-      const status = nextGrammarStatus(grammarStatuses[feat] ?? VOCAB_NEW);
+      const status = nextVocabStatus(grammarStatuses[feat] ?? VOCAB_NEW);
       await db.call("setGrammarStatus", { lang: meta.langCode, feat, status });
       if (status === VOCAB_NEW) delete grammarStatuses[feat];
       else grammarStatuses[feat] = status;

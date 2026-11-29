@@ -6,7 +6,7 @@ import { db } from "../db.client";
 import { activeDisplayScript, applyDisplayScript, loadLanguagePack } from "../packs";
 import { esc, renderVocabStatusBar } from "../render";
 import { appState, isCollectionInstalled, libraryCrumbs, packIdForReader, toast } from "../state";
-import { buildFtsQuery, highlightSnippet, VOCAB_KNOWN, VOCAB_LABELS, VOCAB_NEW, type VocabStatus } from "../study";
+import { buildFtsQuery, highlightSnippet, nextVocabStatus, VOCAB_KNOWN, VOCAB_LABELS, VOCAB_NEW, type VocabStatus } from "../study";
 import { partialCoverageHtml, wirePartialCoverage } from "./library";
 
 export async function renderLexicon(root: HTMLElement, readerId: string, initialQuery = ""): Promise<() => void> {
@@ -22,7 +22,7 @@ export async function renderLexicon(root: HTMLElement, readerId: string, initial
 
   let query = initialQuery;
   let sort: "freq" | "alpha" = "freq";
-  let statusFilter: "all" | "new" | "learning" | "familiar" | "known" = "all";
+  let statusFilter: "all" | "new" | "learning" | "known" = "all";
   let offset = 0;
   const pageSize = 80;
 
@@ -46,12 +46,11 @@ export async function renderLexicon(root: HTMLElement, readerId: string, initial
       <input type="search" id="lex-q" value="${esc(query)}" placeholder="Filter by lemma or gloss…" autocomplete="off" spellcheck="false" />
     </div>
     <div class="filter-strip">
-      <label>Familiarity
+      <label>Status
         <select id="lex-status">
           <option value="all">All</option>
           <option value="new">New</option>
           <option value="learning">Learning</option>
-          <option value="familiar">Familiar</option>
           <option value="known">Known</option>
         </select>
       </label>
@@ -120,7 +119,7 @@ export async function renderLexicon(root: HTMLElement, readerId: string, initial
             <td class="num">
               <button class="text-action${r.status === 0 ? " muted-action" : ""}" type="button"
                 data-cycle-lemma="${esc(r.lemma)}" data-cycle-hom="${esc(r.homograph)}" data-cycle-status="${r.status}"
-                title="Click to cycle familiarity">${VOCAB_LABELS[r.status]}</button>
+                title="Click to cycle New, Learning, Known">${VOCAB_LABELS[r.status]}</button>
             </td>
           </tr>`;
         }).join("")}
@@ -148,7 +147,7 @@ export async function renderLexicon(root: HTMLElement, readerId: string, initial
   bodyEl.addEventListener("click", async (e) => {
     const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-cycle-lemma]");
     if (!btn) return;
-    const next = (((Number(btn.dataset.cycleStatus) + 1) % 4) as VocabStatus);
+    const next = nextVocabStatus(Number(btn.dataset.cycleStatus) as VocabStatus);
     await db.call("setVocabStatus", {
       lang: home.langCode,
       lemma: btn.dataset.cycleLemma!,

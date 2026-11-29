@@ -59,7 +59,6 @@ export interface BookmarkRecord {
 export interface VocabSummary {
   totalLemmas: number;
   known: number;
-  familiar: number;
   learning: number;
 }
 
@@ -302,7 +301,6 @@ export interface WorkCoverageStats {
   collection: string;
   uniqueLemmas: number;
   knownUnique: number;
-  familiarUnique: number;
   learningUnique: number;
   totalTokens: number;
   knownTokens: number;
@@ -387,7 +385,7 @@ export interface WorkerMethods {
     queryKey?: string;
     queryFold?: string;
     sort: "freq" | "alpha";
-    statusFilter: "all" | "new" | "learning" | "familiar" | "known";
+    statusFilter: "all" | "new" | "learning" | "known";
     offset: number;
     limit: number;
   }) => LexiconPage;

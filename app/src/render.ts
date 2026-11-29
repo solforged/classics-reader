@@ -12,7 +12,6 @@ import type { AnalysisSummary, DecodedRow, SavedCardRecord, VocabStateRecord } f
 import {
   grammarFeatureLabel,
   grammarFeaturesOf,
-  VOCAB_FAMILIAR,
   VOCAB_KNOWN,
   VOCAB_LABELS,
   VOCAB_LEARNING,
@@ -201,8 +200,8 @@ export function renderVocabStatusBar(
   lemmaId: number,
   current: VocabStatus,
 ): string {
-  const levels: VocabStatus[] = [VOCAB_NEW, VOCAB_LEARNING, VOCAB_FAMILIAR, VOCAB_KNOWN];
-  return `<div class="vocab-pills" role="group" aria-label="Word familiarity" data-lang="${esc(langCode)}" data-lemma="${esc(lemma)}" data-homograph="${esc(homograph)}" data-lemma-id="${lemmaId}">`
+  const levels: VocabStatus[] = [VOCAB_NEW, VOCAB_LEARNING, VOCAB_KNOWN];
+  return `<div class="vocab-pills" role="group" aria-label="Word status" data-lang="${esc(langCode)}" data-lemma="${esc(lemma)}" data-homograph="${esc(homograph)}" data-lemma-id="${lemmaId}">`
     + levels.map((st) =>
       `<button type="button" class="vpill vpill-${st}" data-set-status="${st}" aria-pressed="${st === current}">${VOCAB_LABELS[st]}</button>`,
     ).join("")

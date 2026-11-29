@@ -249,8 +249,8 @@ export function migrateMovedCorpora(
 
 /**
  * Applies `USER_DB_SCHEMA`, idempotently migrates legacy `user.db` databases whose `cards` table
- * predates per-card FSRS columns (`due_at`, `stability`, `difficulty`, `reviewed_at`), and
- * optionally migrates `corpus_id` references for moved readers.
+ * predates per-card FSRS columns (`due_at`, `stability`, `difficulty`, `reviewed_at`), folds the retired
+ * Familiar word status (2) into Known (3), and optionally migrates `corpus_id` references for moved readers.
  */
 export function ensureUserDbSchema(
   adapter: UserDbSqlAdapter,
@@ -274,6 +274,7 @@ export function ensureUserDbSchema(
       + "WHERE due_at IS NULL",
     );
   }
+  adapter.exec("UPDATE vocab SET status = 3 WHERE status = 2");
   if (moved) migrateMovedCorpora(adapter, moved);
 }
 

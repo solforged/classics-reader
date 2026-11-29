@@ -31,7 +31,6 @@ import {
   planBulkVocabChanges,
   rankPassagesIPlusOne,
   scheduleReview,
-  VOCAB_FAMILIAR,
   VOCAB_KNOWN,
   VOCAB_LEARNING,
   VOCAB_NEW,
@@ -52,7 +51,8 @@ describe("spaced repetition scheduler", () => {
     expect(r2.intervalDays).toBeLessThan(r3.intervalDays);
     expect(r3.intervalDays).toBeLessThan(r4.intervalDays);
     expect(r1.status).toBe(VOCAB_LEARNING);
-    expect(r4.status).toBe(VOCAB_FAMILIAR);
+    // Even an Easy first review stays Learning: Known needs three weeks' stability.
+    expect(r4.status).toBe(VOCAB_LEARNING);
     expect(r3.dueAt).toBeGreaterThan(now);
   });
 
@@ -102,15 +102,12 @@ describe("spaced repetition scheduler", () => {
     expect(formatInterval(400)).toBe("1.1y");
   });
 
-  test("mergeVocabStatusAfterReview promotes upward without demoting Familiar or Known lemmas", () => {
+  test("mergeVocabStatusAfterReview promotes upward without demoting Known lemmas", () => {
     // Drilling an archaic form of a Known lemma (e.g. veggiendo -> vedere) never demotes it.
     expect(mergeVocabStatusAfterReview(VOCAB_KNOWN, VOCAB_LEARNING)).toBe(VOCAB_KNOWN);
-    expect(mergeVocabStatusAfterReview(VOCAB_KNOWN, VOCAB_FAMILIAR)).toBe(VOCAB_KNOWN);
-    expect(mergeVocabStatusAfterReview(VOCAB_FAMILIAR, VOCAB_LEARNING)).toBe(VOCAB_FAMILIAR);
-    // Learning/Familiar lemmas still graduate upward as card stability grows.
+    // New and Learning lemmas still graduate upward as card stability grows.
     expect(mergeVocabStatusAfterReview(VOCAB_NEW, VOCAB_LEARNING)).toBe(VOCAB_LEARNING);
-    expect(mergeVocabStatusAfterReview(VOCAB_LEARNING, VOCAB_FAMILIAR)).toBe(VOCAB_FAMILIAR);
-    expect(mergeVocabStatusAfterReview(VOCAB_FAMILIAR, VOCAB_KNOWN)).toBe(VOCAB_KNOWN);
+    expect(mergeVocabStatusAfterReview(VOCAB_LEARNING, VOCAB_KNOWN)).toBe(VOCAB_KNOWN);
   });
 });
 
@@ -559,7 +556,7 @@ describe("web shell pure HTML renderers", () => {
 describe("per-work vocabulary coverage", () => {
   test("computes unique-lemma, token-weighted, and passage-readiness stats per work", () => {
     const postings = [
-      // Work 1: 100 running tokens across 4 lemmas (lemmas 1 & 2 known/familiar cover 85/100 tokens)
+      // Work 1: 100 running tokens across 4 lemmas (lemmas 1 & 2 known cover 85/100 tokens)
       { workId: 1, lemmaId: 1, count: 60 },
       { workId: 1, lemmaId: 2, count: 25 },
       { workId: 1, lemmaId: 3, count: 10 },
@@ -575,10 +572,10 @@ describe("per-work vocabulary coverage", () => {
     ];
     const statusById = new Map<number, VocabStatus>([
       [1, VOCAB_KNOWN],
-      [2, VOCAB_FAMILIAR],
+      [2, VOCAB_KNOWN],
       [3, VOCAB_LEARNING],
       [5, VOCAB_KNOWN],
-      [6, VOCAB_FAMILIAR],
+      [6, VOCAB_KNOWN],
     ]);
 
     const stats = computeWorkCoverage([1, 2, 3], postings, rows, statusById);
@@ -586,8 +583,7 @@ describe("per-work vocabulary coverage", () => {
 
     const w1 = stats[0]!;
     expect(w1.uniqueLemmas).toBe(4);
-    expect(w1.knownUnique).toBe(1);
-    expect(w1.familiarUnique).toBe(1);
+    expect(w1.knownUnique).toBe(2);
     expect(w1.learningUnique).toBe(1);
     expect(w1.totalTokens).toBe(100);
     expect(w1.knownTokens).toBe(85);
@@ -841,11 +837,11 @@ describe("paradigm-cell cloze drills", () => {
 });
 
 describe("bulk vocabulary status planning", () => {
-  test("onlyNew preserves Learning/Familiar words while promoting untouched New words and supports exact Undo", () => {
+  test("onlyNew preserves Learning words while promoting untouched New words and supports exact Undo", () => {
     const state = new Map<number, VocabStatus>([
       [1, VOCAB_NEW],
       [2, VOCAB_LEARNING],
-      [3, VOCAB_FAMILIAR],
+      [3, VOCAB_LEARNING],
       [4, VOCAB_KNOWN],
     ]);
     const get = (id: number) => state.get(id) ?? VOCAB_NEW;
@@ -862,7 +858,7 @@ describe("bulk vocabulary status planning", () => {
     ]);
     for (const c of swept) state.set(c.lemmaId, c.status);
 
-    // Explicit overwrite (onlyNew = false) updates Learning & Familiar too, skipping already-Known.
+    // Explicit overwrite (onlyNew = false) updates Learning words too, skipping already-Known.
     const forced = planBulkVocabChanges(
       [2, 3, 4].map((lemmaId) => ({ lemmaId, status: VOCAB_KNOWN })),
       get,
@@ -870,7 +866,7 @@ describe("bulk vocabulary status planning", () => {
     );
     expect(forced).toEqual([
       { lemmaId: 2, prevStatus: VOCAB_LEARNING, status: VOCAB_KNOWN },
-      { lemmaId: 3, prevStatus: VOCAB_FAMILIAR, status: VOCAB_KNOWN },
+      { lemmaId: 3, prevStatus: VOCAB_LEARNING, status: VOCAB_KNOWN },
     ]);
     for (const c of forced) state.set(c.lemmaId, c.status);
 
@@ -882,7 +878,7 @@ describe("bulk vocabulary status planning", () => {
     );
     expect(restored).toEqual([
       { lemmaId: 2, prevStatus: VOCAB_KNOWN, status: VOCAB_LEARNING },
-      { lemmaId: 3, prevStatus: VOCAB_KNOWN, status: VOCAB_FAMILIAR },
+      { lemmaId: 3, prevStatus: VOCAB_KNOWN, status: VOCAB_LEARNING },
     ]);
   });
 });

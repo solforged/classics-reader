@@ -64,7 +64,7 @@ export async function renderStudyRoom(root: HTMLElement, readerId: string, initi
   <main class="folio wide">
     <header class="folio-head">
       <h1>Study · ${esc(home.site.shortName)}</h1>
-      <p class="folio-meta">${esc(home.langName)} · ${home.vocab.known + home.vocab.familiar} of ${home.vocab.totalLemmas.toLocaleString("en")} lemmas known or familiar${home.vocab.learning ? ` · ${home.vocab.learning} learning` : ""}</p>
+      <p class="folio-meta">${esc(home.langName)} · ${home.vocab.known} of ${home.vocab.totalLemmas.toLocaleString("en")} lemmas known${home.vocab.learning ? ` · ${home.vocab.learning} learning` : ""}</p>
     </header>
     ${partialCoverageHtml(readerId)}
     <div class="tab-strip" role="tablist" id="study-tabs">
@@ -157,7 +157,7 @@ async function renderPassagesTab(
             ${coverage.map((c) => `<tr>
               <td><a href="#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(c.workSlug)}">${esc(c.workTitle)}</a></td>
               <td class="num">${Math.round(c.tokenCoverage * 100)}%</td>
-              <td class="num">${c.knownUnique + c.familiarUnique} / ${c.uniqueLemmas}</td>
+              <td class="num">${c.knownUnique} / ${c.uniqueLemmas}</td>
               <td class="num">${c.iPlusOneRows}</td>
             </tr>`).join("")}
           </tbody>
