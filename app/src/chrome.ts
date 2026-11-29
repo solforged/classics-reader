@@ -24,7 +24,7 @@ import {
 export interface TopbarOptions {
   crumbs: Crumb[];
   readerId?: string;
-  activeNav?: "lexicon" | "search" | "study" | "review";
+  activeNav?: "lexicon" | "search" | "study" | "words" | "review";
   pack?: LanguagePack;
   /** Reading-view inline controls (only rendered on the reading desk). */
   reading?: {
@@ -82,6 +82,7 @@ export function renderTopbar(options: TopbarOptions): string {
       + `<a class="bar-link${options.activeNav === "lexicon" ? " is-active" : ""}" href="#/${esc(options.readerId)}/lexicon">Lexicon</a>`
       + `<a class="bar-link${options.activeNav === "search" ? " is-active" : ""}" href="#/${esc(options.readerId)}/search">Search</a>`
       + `<a class="bar-link${options.activeNav === "study" ? " is-active" : ""}" href="#/${esc(options.readerId)}/study">Study</a>`
+      + `<a class="bar-link${options.activeNav === "words" ? " is-active" : ""}" href="#/${esc(options.readerId)}/words" title="My words: what you are learning, tracked grammar and review cards">Words</a>`
       + `</span>`
     : "";
 
@@ -138,6 +139,7 @@ export function renderTopbar(options: TopbarOptions): string {
               <a class="tb-menu-link${options.activeNav === "lexicon" ? " is-active" : ""}" href="#/${esc(options.readerId)}/lexicon">Lexicon</a>
               <a class="tb-menu-link${options.activeNav === "search" ? " is-active" : ""}" href="#/${esc(options.readerId)}/search">Search</a>
               <a class="tb-menu-link${options.activeNav === "study" ? " is-active" : ""}" href="#/${esc(options.readerId)}/study">Study</a>
+              <a class="tb-menu-link${options.activeNav === "words" ? " is-active" : ""}" href="#/${esc(options.readerId)}/words">Words</a>
             </div>`
           : ""}
         <button type="button" class="tb-menu-row" id="tb-menu-theme">

@@ -145,6 +145,12 @@ async function renderRoute(): Promise<void> {
       finish(await renderStudyRoom(root, readerId, params.get("tab") ?? undefined));
       return;
     }
+    if (segs[1] === "words") {
+      const { renderMyWords } = await import("./views/words");
+      if (seq !== routeSeq) return;
+      finish(await renderMyWords(root, readerId));
+      return;
+    }
     finish(await renderLibrary(root, null));
   } catch (err) {
     if (seq !== routeSeq) return;

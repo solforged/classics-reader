@@ -31,6 +31,7 @@ import {
   planBulkVocabChanges,
   rankPassagesIPlusOne,
   scheduleReview,
+  toCsv,
   VOCAB_KNOWN,
   VOCAB_LEARNING,
   VOCAB_NEW,
@@ -927,5 +928,15 @@ describe("grammar feature tracking", () => {
     expect(grammarFeaturesOf(aoristOpt)).not.toContain("VerbForm=Fin");
     // Old Norse leaves the active voice unsaid, so there is nothing to label.
     expect(grammarFeatureLabel("Voice=Act", (m) => nonPack.describeMorph(m))).toBe("");
+  });
+});
+
+describe("CSV export", () => {
+  test("quotes fields holding commas, quotes or line breaks and leaves the rest bare", () => {
+    expect(toCsv([
+      ["Front", "Back"],
+      ["μῆνιν <b>ἄειδε</b>", "sing, goddess"],
+      ['he said "no"', "line one\nline two"],
+    ])).toBe('Front,Back\r\nμῆνιν <b>ἄειδε</b>,"sing, goddess"\r\n"he said ""no""","line one\nline two"\r\n');
   });
 });

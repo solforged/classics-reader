@@ -275,6 +275,47 @@ export interface StudyPassageHit {
   unknownLemmas: { id: number; lemma: string; gloss: string }[];
 }
 
+/** A word the learner has marked or looked up, as it occurs in one reader. */
+export interface MyWordRow {
+  lemmaId: number;
+  lemma: string;
+  homograph: string;
+  upos: string;
+  /** The lemma's own analysis, for its word class label. */
+  morph: string;
+  gloss: string;
+  count: number;
+  status: VocabStatus;
+  lookups: number;
+  updatedAt: number;
+  /** Works of this reader the word occurs in. */
+  workSlugs: string[];
+}
+
+export interface MyCardRow {
+  card: SavedCardRecord;
+  lemmaId: number | null;
+  gloss: string;
+  workTitle: string;
+  workAbbr: string;
+  workLevels: PackedWorkMeta["levels"];
+  /** Null when the card's passage is not installed. */
+  excerpt: TokenExcerpt | null;
+}
+
+/** Everything the learner has collected in one reader's language: words, tracked grammar and review cards. */
+export interface MyWordsData {
+  readerId: string;
+  langCode: string;
+  langName: string;
+  langDir?: "rtl";
+  site: PackedSiteMeta;
+  works: { slug: string; title: string }[];
+  words: MyWordRow[];
+  grammar: { feat: string; status: VocabStatus; updatedAt: number }[];
+  cards: MyCardRow[];
+}
+
 export interface DueReviewItem {
   card: SavedCardRecord;
   vocab: VocabStateRecord;
@@ -439,6 +480,8 @@ export interface WorkerMethods {
     userNote?: string | null;
   }) => { card: SavedCardRecord; dueReviewCount: number };
   deleteCard: (args: { cardId: number }) => { dueReviewCount: number };
+  setCardNote: (args: { cardId: number; note: string }) => void;
+  getMyWords: (args: { readerId: string }) => MyWordsData;
   getDueReviews: (args: { lang?: string; limit?: number; includeAll?: boolean }) => ReviewQueueResult;
   submitReview: (args: { cardId: number; rating: ReviewRating }) => ReviewUpdate & { dueReviewCount: number };
   getStudyPassages: (args: { readerId: string; packId: string; workSlug?: string; limit?: number }) => StudyPassageHit[];

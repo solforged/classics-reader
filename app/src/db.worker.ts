@@ -67,6 +67,9 @@ import type {
   LexiconRow,
   MorphDrillItem,
   MorphDrillSet,
+  MyCardRow,
+  MyWordRow,
+  MyWordsData,
   OutlineEntry,
   ParadigmDrillItem,
   ProgressRecord,
@@ -2070,6 +2073,115 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
   deleteCard({ cardId }) {
     execSql(userDb, "DELETE FROM cards WHERE id = ?", [cardId]);
     return { dueReviewCount: getDueReviewCount() };
+  },
+
+  setCardNote({ cardId, note }): void {
+    execSql(userDb, "UPDATE cards SET user_note = ? WHERE id = ?", [note.trim() || null, cardId]);
+  },
+
+  getMyWords({ readerId }): MyWordsData {
+    const corpusFile = `corpus-${readerId}.db`;
+    const corpusDb = getPackDb(corpusFile);
+    const { meta, site, worksList, worksById, worksBySlug } = getCorpusCache(corpusFile);
+    const langCode = meta.lang_code!;
+
+    // Words the learner marked or looked up, as far as this reader's texts contain them.
+    const touched = new Map(queryRows<{ lemma: string; homograph: string; status: number; lookups: number; updated_at: number }>(
+      userDb,
+      "SELECT lemma, homograph, status, lookups, updated_at FROM vocab WHERE lang = ? AND (status <> 0 OR lookups > 0)",
+      [langCode],
+    ).map((v) => [`${v.lemma}\0${v.homograph}`, v]));
+    const words: MyWordRow[] = [];
+    if (touched.size) {
+      for (const l of queryRows<{ id: number; lemma: string; homograph: string; upos: string; morph: string; gloss: string; count: number }>(
+        corpusDb,
+        "SELECT l.id, l.lemma, l.homograph, l.upos, m.ud AS morph, l.gloss, l.count FROM lemmas l JOIN morphs m ON m.id = l.morph_id WHERE l.count > 0",
+      )) {
+        const v = touched.get(`${l.lemma}\0${l.homograph}`);
+        if (!v) continue;
+        words.push({
+          lemmaId: l.id,
+          lemma: l.lemma,
+          homograph: l.homograph,
+          upos: l.upos,
+          morph: l.morph,
+          gloss: l.gloss,
+          count: l.count,
+          status: v.status as VocabStatus,
+          lookups: v.lookups,
+          updatedAt: v.updated_at,
+          workSlugs: [],
+        });
+      }
+      const byId = new Map(words.map((w) => [w.lemmaId, w]));
+      const ids = [...byId.keys()];
+      for (let i = 0; i < ids.length; i += 400) {
+        const slice = ids.slice(i, i + 400);
+        for (const p of queryRows<{ lemma_id: number; work_id: number }>(
+          corpusDb,
+          `SELECT lemma_id, work_id FROM lemma_postings WHERE lemma_id IN (${slice.map(() => "?").join(",")})`,
+          slice,
+        )) {
+          const slug = worksById.get(p.work_id)?.slug;
+          if (slug) byId.get(p.lemma_id)!.workSlugs.push(slug);
+        }
+      }
+      words.sort((a, b) => b.updatedAt - a.updatedAt);
+    }
+
+    type ExcerptRow = { cite: string; src_text: string; layout_json: string | null; tok_blob: Uint8Array };
+    const rowCache = new Map<string, ExcerptRow | undefined>();
+    const cards = queryRows<CardRow>(
+      userDb,
+      `SELECT ${CARD_COLUMNS} FROM cards WHERE corpus_id = ? ORDER BY created_at DESC`,
+      [readerId],
+    ).map((c): MyCardRow => {
+      const work = worksBySlug.get(c.work_slug);
+      const lemmaRow = queryOne<{ id: number; gloss: string }>(
+        corpusDb,
+        "SELECT id, gloss FROM lemmas WHERE lemma = ? AND homograph = ? LIMIT 1",
+        [c.lemma, c.homograph],
+      );
+      let excerpt: MyCardRow["excerpt"] = null;
+      if (work) {
+        const key = `${work.id}\0${c.cite}`;
+        if (!rowCache.has(key)) {
+          rowCache.set(key, queryOne<ExcerptRow>(
+            corpusDb,
+            "SELECT cite, src_text, layout_json, tok_blob FROM rows WHERE work_id = ? AND cite = ?",
+            [work.id, c.cite],
+          ));
+        }
+        const row = rowCache.get(key);
+        const tok = row ? decodeTokenStream(asBytes(row.tok_blob))[c.tok_idx] : undefined;
+        if (row && tok) excerpt = extractTokenExcerpt(row.cite, row.src_text, row.layout_json, tok, 70);
+      }
+      return {
+        card: cardRecord(c),
+        lemmaId: lemmaRow?.id ?? null,
+        gloss: lemmaRow?.gloss ?? "",
+        workTitle: work?.meta.title ?? c.work_slug,
+        workAbbr: work?.meta.abbr ?? c.work_slug,
+        workLevels: work?.meta.levels ?? [],
+        excerpt,
+      };
+    });
+
+    return {
+      readerId,
+      langCode,
+      langName: meta.lang_name!,
+      ...(meta.lang_dir === "rtl" ? { langDir: "rtl" as const } : {}),
+      site,
+      works: worksList.map((w) => ({ slug: w.slug, title: w.meta.title })),
+      words,
+      grammar: queryRows<{ feat: string; status: number; updated_at: number }>(
+        userDb,
+        "SELECT feat, status, updated_at FROM grammar WHERE lang = ? ORDER BY updated_at DESC",
+        [langCode],
+      ).map((g) => ({ feat: g.feat, status: g.status as VocabStatus, updatedAt: g.updated_at })),
+      cards,
+    };
   },
 
   getDueReviews({ lang, limit = 25, includeAll = false }): ReviewQueueResult {
