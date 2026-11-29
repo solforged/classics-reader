@@ -45,7 +45,7 @@ const VALUE: Labels = {
   InflClass: { Ind: "indeclinable" },
   Abbr: { Yes: "abbreviation" },
   Foreign: { Yes: "foreign word" },
-  NameType: { Giv: "given name", Sur: "surname", Geo: "place name", Pat: "patronymic", Oth: "" },
+  NameType: { Giv: "given name", Sur: "surname", Geo: "place name", Pat: "patronymic", Pro: "title of a work", Oth: "" },
   "Person[psor]": { "1": "1st person", "2": "2nd person", "3": "3rd person" },
   "Number[psor]": { Sing: "singular", Plur: "plural", Dual: "dual" },
 };
