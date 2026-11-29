@@ -76,6 +76,8 @@ const ROMAN_TO_KEY: Readonly<Record<string, string>> = {
 export function cleanParagraphText(raw: string): string {
   return raw
     .replace(/\u00a0/gu, " ")
+    // Book 2 of Tektology spells hyphens as non-breaking ones («каких‑то»), which UDPipe does not take for hyphens.
+    .replace(/\u2011/gu, "-")
     // Strip Respublika 2003 back-matter commentary asterisks attached to words (e.g. "эмпириокритицизм*").
     .replace(/([а-яА-ЯёЁ])\*/gu, "$1")
     // Restore missing space after ellipsis before a capitalized Russian word ("эмоциональные…Собственно").
@@ -238,9 +240,10 @@ export interface Fb2Chapter {
 }
 
 /**
- * Extracts the chapter whose title starts with `prefix` ("Глава 1."). Elements the reader cannot show yet (poems,
- * tables, images, epigraphs) throw, so a chapter that has them is handled deliberately. A note on the title itself
- * (an appendix's "a report read in 1921") is linked from the first paragraph, ahead of that paragraph's own notes.
+ * Extracts the chapter whose title starts with `prefix` ("Глава 1."). A § subtitle (Book 2 marks its §§ so, Book 1 with
+ * sections) starts a new part. A poem becomes one paragraph, its verses joined by " / ". Elements the reader cannot
+ * show yet (tables, images, epigraphs) throw, so a chapter that has them is handled deliberately. A note on the title
+ * itself (an appendix's "a report read in 1921") is linked from the first paragraph, ahead of that paragraph's own notes.
  */
 export function parseFb2Chapter(xml: string, prefix: string): Fb2Chapter {
   const { main, notes } = readDocument(xml);
@@ -271,18 +274,25 @@ export function parseFb2Chapter(xml: string, prefix: string): Fb2Chapter {
     }
     for (const sub of nested) walk(sub, false);
     if (!own.length) return;
-    const blocks = pending;
+    let blocks = pending;
     pending = [];
     for (const el of own) {
       const tag = localName(el);
       if (tag === "empty-line") continue;
       if (tag === "subtitle") {
         const head = heading(el);
-        if (head.text.startsWith("§")) throw new Error(`${prefix}: § subtitle "${head.text}" needs a part of its own`);
+        if (head.text.startsWith("§") && blocks.some((b) => b.kind === "par")) {
+          parts.push(blocks);
+          blocks = [];
+        }
         blocks.push(head);
       } else if (tag === "p") {
         const { text, noteIds } = collectParagraph(el);
         if (text) blocks.push({ kind: "par", n: ++n, text, noteIds });
+      } else if (tag === "poem") {
+        const verses = el.getElementsByTagName("v");
+        const lines = Array.from({ length: verses.length }, (_, k) => collectParagraph(verses.item(k)!));
+        blocks.push({ kind: "par", n: ++n, text: lines.map((l) => l.text).join(" / "), noteIds: lines.flatMap((l) => l.noteIds) });
       } else {
         throw new Error(`${prefix}: unsupported <${tag}> in the text`);
       }

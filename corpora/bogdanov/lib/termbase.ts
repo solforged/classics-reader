@@ -141,7 +141,8 @@ export const TERMS: readonly Term[] = [
     ru: /(?<!\p{L})подвижн\p{L}* равновеси/iu, en: /dynamic equilibri/i, term: "подвижное равновесие", rendering: "dynamic equilibrium", source: "both",
   },
   {
-    ru: /(?<!\p{L})систем\p{L}* равновеси/iu, en: /systems? of equilibri/i, term: "система равновесия", rendering: "system of equilibrium", source: "both",
+    // The noun only: «системное равновесие» is "systemic equilibrium".
+    ru: /(?<!\p{L})систем(?!н)\p{L}* равновеси/iu, en: /systems? of equilibri/i, term: "система равновесия", rendering: "system of equilibrium", source: "both",
   },
   {
     ru: /(?<!\p{L})бирегулятор/iu, en: /biregulat/i, term: "бирегулятор", rendering: "biregulator", source: "Gorelik",
