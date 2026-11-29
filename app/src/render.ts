@@ -206,8 +206,21 @@ export function renderRowHtml(
     }
   }
 
+  // A source of N plain lines beside N translated paragraphs (Legge's numbered Analects paragraphs) lines up pair by
+  // pair: the columns share the row's grid rows.
+  const only = row.sourceUnits.length === 1 ? row.sourceUnits[0] : undefined;
+  const activeTr = trSides.filter((s) => activeSideIds.includes(s.id));
+  const trUnits = activeTr.length === 1 ? row.translationSides[trSides.indexOf(activeTr[0]!)] ?? [] : [];
+  const sourceShown = !!sourceSide && activeSideIds.includes(sourceSide.id);
+  // The stanza's own label may be set only when the gutter already shows it (and so it is not rendered).
+  const pairs = sourceShown && only?.kind === "stanza" && (!only.label || isRedundantStanzaLabel(only.label, row.cite, 1))
+    && !only.speaker && only.firstLine === undefined
+    && !only.hemistichs && only.lines.length > 1 && trUnits.length === only.lines.length && trUnits.every((u) => u.kind === "prose")
+    ? trUnits.length
+    : 0;
+
   const bmCls = bookmarked ? "bm-btn is-saved" : "bm-btn";
-  return `<section class="${rowCls}" data-cite="${esc(row.cite)}" data-ord="${row.ord}">
+  return `<section class="${rowCls}${pairs ? " aligned" : ""}" data-cite="${esc(row.cite)}" data-ord="${row.ord}"${pairs ? ` style="--pairs: ${pairs}"` : ""}>
     <div class="row-gutter no-print">
       <a class="cite" href="#" data-cite-copy="${esc(row.cite)}" title="Copy link to passage ${esc(row.cite)}">${esc(row.cite)}</a>
       <div class="row-actions">
