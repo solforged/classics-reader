@@ -3,7 +3,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pack } from "../../../packs/ang";
-import { BtDictionary } from "../../../packs/ang/build/bt";
+import { BtDictionary, btKey } from "../../../packs/ang/build/bt";
 import { Wiktionary } from "../../../packs/ang/build/wiktionary";
 import { Concordance, type Outputs } from "../../../scripts/core/outputs";
 import { corpusDictionaryIds, splitDictRecords } from "../../../scripts/core/pack";
@@ -69,6 +69,15 @@ test("Bosworth–Toller aliases match the head's printed casing", () => {
   }], records, bt, noWikt);
   expect(records.get("alwalda")?.entries.bt?.map(({ head }) => head)).toEqual(["Ealwealda"]);
   expect(records.get("clamm")?.entries.bt?.map(({ head }) => head)).toEqual(["clom"]);
+});
+
+test("Bosworth–Toller grammar notes name the right genders and drop corrections to other pages", () => {
+  const bt = new BtDictionary([
+    { id: "1", headword: "hé", body: "<column><gramGrp><pos>pronoun</pos></gramGrp><grammar>m: heó; f: hit;  n.</grammar><def>He, she, it</def></column>" },
+    { id: "2", headword: "hé", body: '<entry add="1"><column><gramGrp><pos>pronoun</pos></gramGrp><grammar>[In p. 513, col. 1. l. 60 Enachis should be read for Enac his.]</grammar><def>nom. sing. m. hé</def></column></entry>' },
+  ]);
+  const sections = bt.article(btKey("hé"))!.articles[0]!.sections;
+  expect(sections.map((section) => section.grammar)).toEqual(["f. heō; n. hit", undefined]);
 });
 
 test("empty articles, unrelated common homographs, and names from another work do not cover a reading", () => {
