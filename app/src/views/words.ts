@@ -165,9 +165,13 @@ export async function renderMyWords(root: HTMLElement, readerId: string): Promis
     if (!data.grammar.length) {
       grammarEl.innerHTML = `<p class="muted">None yet. In the word panel, click a form’s feature (optative, dative, aorist) to track it in every word.</p>`;
     } else {
+      const base = `#/${encodeURIComponent(readerId)}`;
       grammarEl.innerHTML = `<div class="gchips">${data.grammar.map((g) => {
         const label = featureLabel(g.feat);
-        return `<button type="button" class="gchip" data-gfeat="${esc(g.feat)}" data-gstate="${g.status}" aria-pressed="${g.status !== VOCAB_NEW}" title="${esc(grammarChipTitle(label, g.status))}">${esc(label)}</button>`;
+        const f = encodeURIComponent(g.feat);
+        return `<span class="mw-gfeat"><button type="button" class="gchip" data-gfeat="${esc(g.feat)}" data-gstate="${g.status}" aria-pressed="${g.status !== VOCAB_NEW}" title="${esc(grammarChipTitle(label, g.status))}">${esc(label)}</button>`
+          + ` <a class="faint" href="${base}/forms?f=${f}" title="Every ${esc(label)} in the texts">find</a>`
+          + ` <a class="faint" href="${base}/study?tab=parsing&amp;g=${f}" title="Parse ${esc(label)} forms in context">drill</a></span>`;
       }).join("")}</div>`;
     }
     const current = grammarFilter;

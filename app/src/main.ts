@@ -142,13 +142,19 @@ async function renderRoute(): Promise<void> {
     if (segs[1] === "study") {
       const { renderStudyRoom } = await import("./views/study");
       if (seq !== routeSeq) return;
-      finish(await renderStudyRoom(root, readerId, params.get("tab") ?? undefined));
+      finish(await renderStudyRoom(root, readerId, params.get("tab") ?? undefined, params.getAll("g")));
       return;
     }
     if (segs[1] === "words") {
       const { renderMyWords } = await import("./views/words");
       if (seq !== routeSeq) return;
       finish(await renderMyWords(root, readerId));
+      return;
+    }
+    if (segs[1] === "forms") {
+      const { renderForms } = await import("./views/forms");
+      if (seq !== routeSeq) return;
+      finish(await renderForms(root, readerId, params));
       return;
     }
     finish(await renderLibrary(root, null));

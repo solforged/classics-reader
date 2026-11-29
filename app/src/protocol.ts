@@ -316,6 +316,25 @@ export interface MyWordsData {
   cards: MyCardRow[];
 }
 
+/** One occurrence whose reading carries every searched grammar feature. */
+export interface FormSearchHit {
+  workSlug: string;
+  workTitle: string;
+  workAbbr: string;
+  workLevels: PackedWorkMeta["levels"];
+  rowCite: string;
+  excerpt: TokenExcerpt;
+  lemmaId: number;
+  lemma: string;
+  gloss: string;
+  morph: string;
+}
+
+export interface FormSearchResponse {
+  total: number;
+  hits: FormSearchHit[];
+}
+
 export interface DueReviewItem {
   card: SavedCardRecord;
   vocab: VocabStateRecord;
@@ -482,6 +501,17 @@ export interface WorkerMethods {
   deleteCard: (args: { cardId: number }) => { dueReviewCount: number };
   setCardNote: (args: { cardId: number; note: string }) => void;
   getMyWords: (args: { readerId: string }) => MyWordsData;
+  /** Unambiguous grammar feature keys attested in the reader's analyses, for pickers. */
+  getGrammarInventory: (args: { readerId: string }) => string[];
+  searchForms: (args: {
+    readerId: string;
+    feats: string[];
+    workSlug?: string;
+    upos?: string[];
+    wordStatus?: "any" | "new" | "learning" | "known";
+    offset: number;
+    limit: number;
+  }) => FormSearchResponse;
   getDueReviews: (args: { lang?: string; limit?: number; includeAll?: boolean }) => ReviewQueueResult;
   submitReview: (args: { cardId: number; rating: ReviewRating }) => ReviewUpdate & { dueReviewCount: number };
   getStudyPassages: (args: { readerId: string; packId: string; workSlug?: string; limit?: number }) => StudyPassageHit[];
@@ -491,8 +521,9 @@ export interface WorkerMethods {
     workSlug?: string;
     upos?: string[];
     vocabFocus?: "known" | "learning" | "all";
-    /** Grammar feature keys; when given, every prompt carries at least one of them. */
+    /** Grammar feature keys; when given, every prompt carries at least one of them (all of them with `grammarAll`). */
     grammar?: string[];
+    grammarAll?: boolean;
     limit?: number;
     seed?: number;
   }) => MorphDrillSet;
