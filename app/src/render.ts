@@ -93,7 +93,8 @@ function renderSourceUnit(
   if (u.kind === "head") {
     // The gutter already shows a heading number equal to the row's citation.
     const label = u.label && listed && u.label !== rowCite ? `<span class="chap">${esc(u.label)}</span> ` : "";
-    return `<h3 class="rubric">${label}${u.lines.map(pieces).join(" ")}</h3>`;
+    const text = u.lines.map(pieces).join(" ");
+    return label || text ? `<h3 class="rubric">${label}${text}</h3>` : "";
   }
   if (u.kind === "prose") {
     return `<p class="prose">${speakerCue(u)}${u.lines.map(pieces).join(" ")}</p>`;
@@ -123,14 +124,35 @@ const figureHtml = (u: { figure?: { src: string; alt: string } }): string =>
 const plainTrText = (s: string): string =>
   esc(s).replace(/ \| /g, '<span class="cz" aria-hidden="true"></span>');
 
-function renderTextUnit(u: Omit<TextUnit, "key">, rowCite: string, labeledStanzaCount: number): string {
+const ROMAN: Readonly<Record<string, number>> = { i: 1, v: 5, x: 10, l: 50, c: 100, d: 500, m: 1000 };
+
+/** A heading label's number, Arabic or Roman ("32", "IV"), or NaN for any other label. */
+function labelNumber(label: string): number {
+  if (/^\d+$/.test(label)) return Number(label);
+  if (!/^[ivxlcdm]+$/i.test(label)) return Number.NaN;
+  const digits = [...label.toLowerCase()].map((c) => ROMAN[c]!);
+  return digits.reduce((n, d, i) => (d < (digits[i + 1] ?? 0) ? n - d : n + d), 0);
+}
+
+const sameNumber = (a: string, b: string): boolean => a === b || labelNumber(a) === labelNumber(b);
+
+/**
+ * A translation heading's label repeats a number already on screen: the row's citation in the gutter (Gylfaginning's
+ * "I" on row 1), or the chapter number the source heading beside it shows (Genesis "3", Rigveda "32").
+ */
+function isRepeatedHeadLabel(label: string, rowCite: string, sourceHeadLabel: string | undefined): boolean {
+  return sameNumber(label, rowCite) || (sourceHeadLabel !== undefined && sameNumber(label, sourceHeadLabel));
+}
+
+function renderTextUnit(u: Omit<TextUnit, "key">, rowCite: string, labeledStanzaCount: number, sourceHeadLabel?: string): string {
   const notes = (u.notes ?? [])
     .map((k) => `<button class="note-btn" type="button" data-note="${esc(k)}" title="Translator’s note">n</button>`)
     .join("");
   if (u.kind === "figure") return figureHtml(u);
   if (u.kind === "head") {
-    const label = u.label && u.label !== rowCite ? `<span class="chap">${esc(u.label)}</span>` : "";
+    const label = u.label && !isRepeatedHeadLabel(u.label, rowCite, sourceHeadLabel) ? `<span class="chap">${esc(u.label)}</span>` : "";
     const text = u.lines.map(plainTrText).join(" ");
+    if (!label && !text && !notes) return "";
     return `<h3 class="rubric">${label}${label && text ? " " : ""}${text}${notes}</h3>`;
   }
   if (u.kind === "prose") {
@@ -161,6 +183,12 @@ export function renderRowHtml(
   const trSides = site.sides.filter((s) => s.role === "translation");
   const cols: string[] = [];
 
+  // The chapter number a source heading shows, which the translation's heading need not repeat.
+  const sourceSide = site.sides.find((s) => s.role === "source");
+  const sourceHead = sourceSide && activeSideIds.includes(sourceSide.id) && listed
+    ? row.sourceUnits.find((u) => u.kind === "head" && u.label && u.label !== row.cite)
+    : undefined;
+
   for (const side of site.sides) {
     if (!activeSideIds.includes(side.id)) continue;
     if (side.role === "source") {
@@ -173,7 +201,7 @@ export function renderRowHtml(
       const trLabeled = units.filter((u) => u.kind === "stanza" && u.label).length;
       const dirAttr = pack.dir ? ' dir="ltr"' : "";
       const langAttr = side.lang ? ` lang="${esc(side.lang)}"` : "";
-      const inner = units.map((u) => renderTextUnit(u, row.cite, trLabeled)).join("");
+      const inner = units.map((u) => renderTextUnit(u, row.cite, trLabeled, sourceHead?.label)).join("");
       cols.push(`<div class="col translation" data-side="${esc(side.id)}"${langAttr}${dirAttr}>${inner}</div>`);
     }
   }

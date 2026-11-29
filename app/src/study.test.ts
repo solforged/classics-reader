@@ -481,6 +481,20 @@ describe("web shell pure HTML renderers", () => {
     // Untranslated work (like Háttatal) with activeSideIds = ["hbo"] omits translation column cleanly.
     const single = renderRowHtml(genRow, hboSite, hboPack, ["hbo"], {}, {}, false, LISTED);
     expect(single).not.toContain('class="col translation"');
+
+    // The chapter number shows once, on the source side: the translation's matching "1" heading is dropped whole.
+    const bothHeads: DecodedRow = { ...genRow, translationSides: [[{ kind: "head", label: "1", lines: [] }, { kind: "prose", lines: ["In the beginning"] }]] };
+    expect(renderRowHtml(bothHeads, hboSite, hboPack, ["hbo", "en"], {}, {}, false, LISTED).match(/class="chap"/g)).toHaveLength(1);
+    expect(renderRowHtml(bothHeads, hboSite, hboPack, ["hbo", "en"], {}, {}, false, LISTED)).not.toContain('<h3 class="rubric"></h3>');
+
+    // Without the source column, the translation keeps its chapter number.
+    expect(renderRowHtml(bothHeads, hboSite, hboPack, ["en"], {}, {}, false, LISTED)).toContain('<span class="chap">1</span>');
+
+    // A titled hymn keeps its title but not the number (Rigveda 1.32.1: "32" / "32 Indra").
+    const hymn: DecodedRow = { ...genRow, cite: "32.1", sourceUnits: [{ kind: "head", label: "32", lines: [] }], translationSides: [[{ kind: "head", label: "32", lines: ["Indra"] }]] };
+    const hymnHtml = renderRowHtml(hymn, hboSite, hboPack, ["hbo", "en"], {}, {}, false, LISTED);
+    expect(hymnHtml.match(/class="chap"/g)).toHaveLength(1);
+    expect(hymnHtml).toContain('<h3 class="rubric">Indra</h3>');
   });
 
   test("renderRowHtml suppresses redundant stanza labels and colliding first-line numbers", () => {
@@ -547,9 +561,11 @@ describe("web shell pure HTML renderers", () => {
     };
     expect(renderRowHtml(tercet109, site, itaPack, ["it"], {}, {}, false, UNLISTED)).toContain('<span class="lnum" aria-hidden="true">110</span>');
 
-    // A chapter heading numbered like its row (Gylfaginning 1) leaves the number to the gutter.
-    const chapter: DecodedRow = { ...dupStanza, sourceUnits: [{ kind: "head", label: "1", lines: [[["Frá", [1]]]] }], translationSides: [[{ kind: "head", label: "1", lines: ["Of Gylfi"] }]] };
-    expect(renderRowHtml(chapter, nonSite, nonPack, ["non", "en"], {}, {}, false, LISTED)).not.toContain('class="chap"');
+    // A chapter heading numbered like its row (Gylfaginning 1, Bellows's "I") leaves the number to the gutter.
+    const chapter: DecodedRow = { ...dupStanza, sourceUnits: [{ kind: "head", label: "1", lines: [[["Frá", [1]]]] }], translationSides: [[{ kind: "head", label: "I", lines: [] }, { kind: "prose", lines: ["King Gylfi"] }]] };
+    const chapterHtml = renderRowHtml(chapter, nonSite, nonPack, ["non", "en"], {}, {}, false, LISTED);
+    expect(chapterHtml).not.toContain('class="chap"');
+    expect(chapterHtml).not.toContain('<h3 class="rubric"></h3>');
 
     // A translator's heading with nothing on the source side is marked so Source mode can hide it.
     const titleOnly: DecodedRow = { ...dupStanza, cite: "t", sourceUnits: [], translationSides: [[{ kind: "head", lines: ["GYLFAGINNING"] }]] };
