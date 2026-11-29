@@ -422,6 +422,29 @@ export async function renderAutoInstall(
   return unwire;
 }
 
+/**
+ * Lexicon, search or study asked for (a shared link, a bookmark) before any of a split reader's collections is on the
+ * device: offers the whole reader, then opens what was asked for.
+ */
+export function renderNeedsDownload(root: HTMLElement, readerId: string, targetHash: string, view: string): () => void {
+  const reader = findCatalogReader(readerId)!;
+  const contents = `#/${encodeURIComponent(readerId)}`;
+  root.innerHTML = `${renderTopbar({ crumbs: [...libraryCrumbs(reader.id), { label: reader.shortName, href: contents }, { label: view }] })}
+    <main class="folio">
+      <div class="folio-head"><h1>${esc(view)} · ${esc(reader.shortName)}</h1></div>
+      <p>${esc(view)} works on the texts on this device, and none of ${esc(reader.shortName)}’s collections is downloaded yet.</p>
+      <p><button class="rule-btn" type="button" id="needs-dl">Download all · ${formatBytes(wireSizeBytes(reader))}</button>
+        <a class="muted" href="${contents}">or choose a collection</a></p>
+    </main>`;
+  let cleanup = wireTopbar({});
+  document.getElementById("needs-dl")?.addEventListener("click", () => {
+    cleanup();
+    cleanup = () => {};
+    void renderAutoInstall(root, readerId, targetHash).then((unwire) => { cleanup = unwire; });
+  });
+  return () => cleanup();
+}
+
 /** Table of contents for a reader, matching the Library 2-zone editorial desk.
  *  Supports collection-split readers both before and after individual collections are installed. */
 export async function renderReaderContents(root: HTMLElement, readerId: string): Promise<() => void> {

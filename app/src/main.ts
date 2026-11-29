@@ -13,9 +13,13 @@ import {
   isReaderInstalled,
   isWorkInstalled,
   syncInstalled,
-  toast,
 } from "./state";
-import { renderAutoInstall, renderLibrary, renderReaderContents } from "./views/library";
+import { renderAutoInstall, renderLibrary, renderNeedsDownload, renderReaderContents } from "./views/library";
+
+/** The reader views that need its texts on the device, by route segment. */
+const REFERENCE_VIEWS: Readonly<Record<string, string>> = {
+  lexicon: "Lexicon", lemma: "Lexicon", search: "Search", study: "Study", words: "My words", forms: "Forms",
+};
 
 const root = document.getElementById("app")!;
 let activeCleanup: (() => void) | null = null;
@@ -106,11 +110,8 @@ async function renderRoute(): Promise<void> {
     // Reference & Study views require at least one installed pack/collection.
     if (!isReaderInstalled(readerId)) {
       if (isSplit) {
-        toast("Download a collection first to use lexicon, search, or study.");
-        await ensureManuscriptCss(readerId);
-        if (seq !== routeSeq) return;
-        applyManuscriptAttrs(readerId, getManuscriptEnabled(), "index");
-        finish(await renderReaderContents(root, readerId));
+        const view = REFERENCE_VIEWS[segs[1]!] ?? "Lexicon";
+        finish(renderNeedsDownload(root, readerId, location.hash, view));
         return;
       }
       finish(await renderAutoInstall(root, readerId, location.hash));
