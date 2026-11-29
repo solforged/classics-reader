@@ -71,6 +71,23 @@ describe("shared buildWorkOutline", () => {
       { id: "1.1", ord: 0, num: "1", text: "Arma virumque cano" },
       { id: "1.12", ord: 1, num: "12", text: "Urbs antiqua fuit" },
     ]);
+
+    const drama = buildWorkOutline(
+      [{ name: "Line" }],
+      [
+        { id: "zueignung", ord: 0, headText: "Zueignung" },
+        { id: "1", ord: 1, firstLine: 1, lineCount: 8, firstBodyLine: "Ihr naht euch wieder," },
+        { id: "truber-tag", ord: 2, headText: "Trüber Tag. Feld." },
+        { id: "truber-tag.1", ord: 3, firstBodyLine: "Im Elend! Verzweifelnd!" },
+        { id: "kerker", ord: 4, headText: "Kerker" },
+        { id: "4405", ord: 5, firstLine: 4405, lineCount: 7, firstBodyLine: "Mich faßt ein längst entwohnter Schauer," },
+      ],
+    );
+    expect(drama).toEqual([
+      { id: "zueignung", ord: 0, num: "1", text: "Zueignung" },
+      { id: "truber-tag", ord: 2, num: "", text: "Trüber Tag. Feld." },
+      { id: "kerker", ord: 4, num: "4405", text: "Kerker" },
+    ]);
   });
 });
 

@@ -25,8 +25,9 @@ export interface SourceUnit {
    */
   hemistichs?: true;
   /**
-   * A dialogue's speaker whose turn this prose unit opens ("Fabrizio"). The page prints it before the text as a small-caps
-   * cue, outside the words: it has no analysis, and the search text and the concordance read only `lines`.
+   * A dialogue or drama speaker whose turn this unit opens ("Fabrizio", "Faust"). The page prints it before the text
+   * as a small-caps cue (inline on prose, above the first line on verse), outside the words: it has no analysis, and
+   * the search text and the concordance read only `lines`.
    */
   speaker?: string;
   lines: Piece[][];
