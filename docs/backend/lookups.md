@@ -2,12 +2,6 @@
 
 [Backend candidate map](../backend-candidates.md)
 
-## Static reader: split oversized dictionary files
-
-[showWord](../../src/scripts/reader.ts) already has the morphology on the page. It concurrently fetches dictionary and paradigm JSON for **every** candidate lemma, then dictionary entries for compound parts. Dictionary and table files are fetched once per page and reused on later clicks. The first table opens by default; fetching it only after another click would be a UX regression.
-
-[Replaying 20 clicks in three readers](static-clicks.md) showed that splitting only oversized files reduces cold lookup bytes by 41% in Edda and 27% in Homer without dividing the small Chinese files. The tradeoff is four or five extra requests. Check longer sessions before splitting further; a separate reliability check is whether a transient fetch failure leaves a failed or empty promise in the page cache.
-
 ## Installed PWA: a click should cost zero grammar requests
 
 [lookupBlockRecord and lookupWord](../../app/src/db.worker.ts) read corpus and language SQLite blocks, not a remote dictionary. The 64-entry LRU avoids repeat inflate/JSON parse, but even a hit selects `first_fold, body` before checking the cache. Concurrent lookups can request the same uncached block. Larger blocks can improve compression while increasing first-click parsing and worker memory.

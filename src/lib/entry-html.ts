@@ -1,5 +1,5 @@
-// Pure dictionary-entry HTML renderer shared by the Astro build (src/lib/entry.ts) and the offline-first web shell.
-// Accepts the active LanguagePack explicitly so the multi-language web shell never depends on @reader/pack.
+// Pure dictionary-entry HTML renderer for the offline-first web shell. Takes the active LanguagePack explicitly,
+// since the shell switches between languages.
 import type { Dictionary, LanguagePack } from "../lang/types";
 import type { Article, ArticleSection, DictHit, Sense } from "./dict";
 import { parseMorph } from "./morph";
@@ -95,7 +95,7 @@ function articleHtml(pack: LanguagePack, dict: Dictionary, article: Article, mor
     }
     return `<section class="entry-section">${source}</section>`;
   }).join("");
-  // A right-to-left language's headword carries its code, which sets its direction and font (Base.astro, global.css).
+  // A right-to-left language's headword carries its code, which sets its direction and font (app/src/app.css).
   const attrs = pack.dir ? ` lang="${pack.code}"` : "";
   return `<article class="dict-article"><b class="entry-headword"${attrs} data-entry-ui>${esc(article.head)}</b>${blocks}</article>`;
 }
@@ -165,7 +165,7 @@ export interface DictionaryOptions {
   properNoun?: boolean;
   parts?: ReadonlyMap<string, DictHit | undefined>;
   fullTitles?: boolean;
-  /** Turns a normalized passage citation into an href for the current shell (Astro or PWA). */
+  /** Turns a normalized passage citation into an href in the app. */
   citeHref?: (workSlug: string, cite: string) => string;
   /** Optional link target for a compound part's own lemma page. */
   lemmaHref?: (lemma: string) => string | undefined;

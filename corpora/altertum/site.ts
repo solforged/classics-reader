@@ -26,10 +26,6 @@ export const site: ReaderSite = {
   id: "altertum",
   name: "Mommsen, Staatsrecht",
   shortName: "Mommsen",
-  homeTitle: "Mommsen, Staatsrecht: Mommsen’s Römisches Staatsrecht in German and English",
-  description: "Read Theodor Mommsen’s Römisches Staatsrecht in German beside a new English translation, with his " +
-    "footnotes in both languages, word-by-word grammar, German Wiktionary entries, a Roman-law glossary, and " +
-    "full-text search.",
   eyebrow: "Theodor Mommsen · Römisches Staatsrecht",
   lede: "The founding works of nineteenth-century classical scholarship in their original German beside new English " +
     "translations. The reader opens with Theodor Mommsen’s <i>Römisches Staatsrecht</i>, the systematic account of the " +

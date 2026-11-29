@@ -71,14 +71,14 @@ if (!preview && !stageOnly) {
 }
 
 if (!skipBuild) {
-  await run([process.execPath, "run", "app:build"], { APP_BASE: "/", VITE_PACKS_URL: packsUrl });
+  await run([process.execPath, "run", "build"], { APP_BASE: "/", VITE_PACKS_URL: packsUrl });
 }
 
 const appDir = join(ROOT, "dist", "app");
 const stageDir = join(ROOT, "dist", "cloudflare");
 
 if (!existsSync(join(appDir, "index.html"))) {
-  throw new Error("dist/app/index.html not found; run `bun run app:build` first.");
+  throw new Error("dist/app/index.html not found; run `bun run build` first.");
 }
 
 await rm(stageDir, { recursive: true, force: true });

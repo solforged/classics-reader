@@ -9,9 +9,6 @@ export const site: ReaderSite = {
   id: "oldenglish",
   name: "Old English",
   shortName: "Old English",
-  homeTitle: "Old English: Apollonius of Tyre and the Gospel of Mark in Old English and English",
-  description: "Read Apollonius of Tyre and the West-Saxon Gospel of Mark in Old English with English translations, " +
-    "word-by-word grammar from the ISWOC treebank, Bosworth–Toller dictionary entries and full-text search.",
   eyebrow: "Ænglisc · Old English prose",
   lede: "A prose romance and a Gospel in the English of about the year 1000, each with a facing English translation. " +
     "Click any Old English word for its lemma, grammar and Bosworth–Toller entry; <i>n</i> + <i>æs</i> written together as " +

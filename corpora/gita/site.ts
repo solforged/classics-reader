@@ -46,9 +46,6 @@ export const site: ReaderSite = {
   id: "gita",
   name: "Bhagavadgītā",
   shortName: "Gītā",
-  homeTitle: "Bhagavadgītā: the Bhagavadgītā in Sanskrit and English",
-  description: "Read all eighteen chapters of the Bhagavadgītā in Sanskrit with Annie Besant’s English translation, " +
-    "word-by-word grammar, a DCS dictionary and full-text search.",
   eyebrow: "Bhagavadgītā · Eighteen chapters",
   lede: "The Bhagavadgītā in Sanskrit with a facing English translation, across all eighteen chapters. " +
     "Click any Sanskrit word for its lemma, grammar and dictionary entry, including the words joined by sandhi or in compounds.",

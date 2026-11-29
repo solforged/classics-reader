@@ -117,10 +117,6 @@ export const site: ReaderSite = {
   id: "mikhailovsky",
   name: "Mikhailovsky",
   shortName: "Mikhailovsky",
-  homeTitle: "Mikhailovsky: Nikolay Mikhailovsky’s Heroes and the Crowd in Russian and English",
-  description: "Read Nikolay Mikhailovsky’s complete Heroes and the Crowd (Герои и толпа, 1882, Sections I–X) in " +
-    "Russian beside a new English translation, with word-by-word grammar, Russian Wiktionary entries, a " +
-    "socio-psychological glossary, and full-text search.",
   eyebrow: "Н. К. Михайловский · Герои и толпа",
   lede: "Nikolay Mikhailovsky’s complete 1882 study of mass psychology, imitation, and leadership, <i>Heroes and the " +
     "Crowd</i> (<i>Герои и толпа</i>, Sections I–X), in Russian beside a new English translation. Long paragraphs are " +

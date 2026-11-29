@@ -20,11 +20,6 @@ export const site: ReaderSite = {
   id: "greek",
   name: "Ancient Greek",
   shortName: "Ancient Greek",
-  homeTitle: "Ancient Greek: Homer, Hesiod, Pindar, Herodotus, Thucydides, Xenophon, Plutarch, Epictetus, Marcus Aurelius and Anna Komnene in Greek and English",
-  description: "Read Homer’s Iliad and Odyssey, Hesiod’s Works and Days and Theogony, Pindar’s victory odes, " +
-    "the histories of Herodotus and Thucydides, Xenophon’s Hellenica and Anabasis, Plutarch’s Parallel Lives, Epictetus’s " +
-    "Discourses and Enchiridion, Marcus Aurelius’s Meditations and the opening of Anna Komnene’s Alexiad in Greek with facing English translations, word-by-word grammar, dictionaries, " +
-    "and full-text search.",
   eyebrow: "Ὅμηρος · Ἡσίοδος · Πίνδαρος · Ἡρόδοτος · Θουκυδίδης · Ξενοφῶν · Πλούταρχος · Ἐπίκτητος · Μάρκος Αὐρήλιος · Ἄννα Κομνηνή",
   lede: "Greek poetry, history, biography and philosophy with facing English: the first books of Homer’s Iliad and Odyssey, " +
     "Hesiod’s Works and Days and Theogony, Pindar’s victory odes, the whole of Herodotus’s Histories and Thucydides’ " +

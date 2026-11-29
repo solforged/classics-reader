@@ -38,10 +38,6 @@ export const site: ReaderSite = {
   id: "spanish",
   name: "Cantar de mio Cid",
   shortName: "Cid",
-  homeTitle: "Cantar de mio Cid: the Cantar de mio Cid in Old Spanish and English",
-  description: "Read the Cantar de mio Cid in Old Spanish beside Rose and Bacon’s verse translation, laisse by " +
-    "laisse, with machine-tagged lemmas and grammar, Wiktionary entries for the old and the modern word, and " +
-    "full-text search.",
   eyebrow: "Cantar de mio Cid · Old Spanish",
   lede: "The epic of Castile, written down about 1200 and copied by Per Abbat in 1207: Rodrigo Díaz of Bivar, the " +
     "Cid, banished by his king, wins Valencia from the Moors, regains the king’s favour, and avenges the dishonour " +

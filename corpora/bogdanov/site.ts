@@ -28,10 +28,6 @@ export const site: ReaderSite = {
   id: "bogdanov",
   name: "Bogdanov",
   shortName: "Bogdanov",
-  homeTitle: "Bogdanov: Alexander Bogdanov’s Empiriomonism and Tektology in Russian and English",
-  description: "Read Alexander Bogdanov’s Empiriomonism (Эмпириомонизм, 1904–1906) and Tektology (Тектология, " +
-    "1913–1922) in Russian beside new English translations, with word-by-word grammar, Russian Wiktionary entries, a " +
-    "glossary of Bogdanov’s terms, and full-text search.",
   eyebrow: "А. А. Богданов · Эмпириомонизм · Тектология",
   lede: "Alexander Bogdanov’s <i>Empiriomonism: Essays in Philosophy</i> (1904–1906), starting with the opening " +
     "sections of Book I, Essay 1 (<i>The Ideal of Cognition</i>), and his <i>Tektology: Universal Organizational " +

@@ -37,9 +37,6 @@ export const site: ReaderSite = {
   id: "muqaddimah",
   name: "Ibn Khaldūn, Muqaddimah",
   shortName: "Ibn Khaldūn",
-  homeTitle: "Ibn Khaldūn, Muqaddimah: Ibn Khaldūn’s Muqaddimah in Arabic and English",
-  description: "Read the opening of Ibn Khaldūn’s Muqaddimah in Arabic with a new English translation, word-by-word " +
-    "grammar (vocalized form, lemma, root, morphology), Lane’s Lexicon, Wiktionary and full-text search.",
   eyebrow: "Ibn Khaldūn · al-Muqaddima",
   lede: "The opening of Ibn Khaldūn’s <i>Muqaddimah</i> (1377): the author’s preface, the Introduction on the science of " +
     "history, the preface to Book One and its six prefatory discussions, paragraph by paragraph, with a new English " +

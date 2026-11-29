@@ -1,5 +1,5 @@
-// Thematic sections on the library page and in the offline PWA catalogue. Keeping sections as library-level metadata
-// leaves reader URLs flat (/<id>/) and lets readers move between sections without breaking links or user state.
+// Thematic sections of the library in the offline app's catalogue. Keeping sections as library-level metadata leaves
+// reader URLs flat (#/<id>/) and lets readers move between sections without breaking links or user state.
 export const SECTIONS = [
   {
     id: "classics",
@@ -48,9 +48,8 @@ export interface SectionInfo {
   readonly byLanguage?: true;
 }
 
-// Every reader site. A site `id` lives in corpora/<id>/ (site.ts, Sources.astro, build.ts, fetch.ts) and reads its
-// language through packs/<pack>/. READER picks the site for the data build (scripts/run.ts) and for Astro
-// (astro.config.mjs, which aliases @reader/site, @reader/pack and @reader/sources to the chosen files).
+// Every reader. A reader `id` lives in corpora/<id>/ (site.ts, build.ts, fetch.ts) and reads its language through
+// packs/<pack>/. READER picks the reader for the data build (scripts/run.ts); scripts/pack.ts packs every built one.
 export const READERS = {
   edda: { pack: "non", section: "classics" },
   gita: { pack: "san", section: "classics" },
@@ -81,8 +80,8 @@ export const READERS = {
 export type ReaderId = keyof typeof READERS;
 
 /**
- * Readers that became a collection of another: the combined site (scripts/site.ts) forwards their old addresses, /<id>/
- * to the collection's page and /<id>/<work>/ to the work's.
+ * Readers that became a collection of another: the app sends their old #/<id>/ addresses to the new reader
+ * (app/src/main.ts) and moves their saved data and installed packs over (app/src/db.worker.ts).
  */
 export const MOVED: Readonly<Record<string, { reader: ReaderId; collection: string }>> = {
   aeneid: { reader: "latin", collection: "vergil" },

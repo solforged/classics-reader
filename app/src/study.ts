@@ -329,7 +329,7 @@ export function highlightSnippet(
     contextFn: pack?.searchContext,
     maxChars,
     wholeWords,
-  }) ?? "";
+  });
 }
 
 // ---------------------------------------------------------------------------------------------------------------

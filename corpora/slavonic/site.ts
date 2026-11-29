@@ -12,9 +12,6 @@ export const site: ReaderSite = {
   id: "slavonic",
   name: "Codex Marianus",
   shortName: "Codex Marianus",
-  homeTitle: "Codex Marianus: the Gospels in Old Church Slavonic and English",
-  description: "Read the four Gospels of the Codex Marianus in Old Church Slavonic beside the King James Version, with " +
-    "word-by-word grammar from the PROIEL treebank, the Greek each word translates, Wiktionary entries and full-text search.",
   eyebrow: "Codex Marianus · Old Church Slavonic",
   lede: "The Gospels as the first Slavonic translators gave them, in a Glagolitic manuscript of about the year 1000, " +
     "each verse beside the King James Version. Click any word for its lemma and grammar, the Greek word it translates " +

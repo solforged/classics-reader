@@ -166,10 +166,6 @@ export const site: ReaderSite = {
   id: "dante",
   name: "Dante, Commedia",
   shortName: "Dante",
-  homeTitle: "Dante, Commedia: the Divine Comedy in Italian and English",
-  description: "Read Dante’s Divine Comedy, all hundred cantos, in the Italian of Petrocchi’s edition with " +
-    "Longfellow’s line-for-line English, word-by-word grammar from the UD Old Italian treebank, Wiktionary and " +
-    "Toynbee’s dictionary of names in Dante, and full-text search.",
   eyebrow: "La Commedia · Inferno · Purgatorio · Paradiso",
   lede: "The Divine Comedy in Dante’s Florentine, tercet by tercet, with Henry Wadsworth Longfellow’s translation " +
     "beside it line for line. Click any Italian word for its lemma, grammar and dictionary entries, and any name " +

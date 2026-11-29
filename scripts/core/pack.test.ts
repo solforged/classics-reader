@@ -392,8 +392,6 @@ describe("buildCorpusPack, buildLangPack, and ATTACH queries", () => {
       id: "mini-edda",
       name: "Mini Edda",
       shortName: "Mini Edda",
-      homeTitle: "Mini Edda",
-      description: "Test reader",
       eyebrow: "Test",
       lede: "",
       credits: "",
@@ -580,7 +578,7 @@ describe("buildCorpusPack, buildLangPack, and ATTACH queries", () => {
 
     // Classical Chinese: no whitespace between characters
     const lzhSite: ReaderSite = {
-      id: "mini-lzh", name: "Mini LZH", shortName: "LZH", homeTitle: "LZH", description: "",
+      id: "mini-lzh", name: "Mini LZH", shortName: "LZH",
       eyebrow: "", lede: "", credits: "", corpus: "", searchHint: "", searchPlaceholder: "", countNote: "",
       sides: [{ id: "lzh", role: "source", label: "Chinese" }, { id: "en", role: "translation", label: "English", lang: "en" }],
       collections: [{ id: "c", title: "C" }], groups: ["G"],
@@ -612,7 +610,7 @@ describe("buildCorpusPack, buildLangPack, and ATTACH queries", () => {
 
     // Arabic: unvocalized surface + vocalized clitic segments
     const araSite: ReaderSite = {
-      id: "mini-ara", name: "Mini ARA", shortName: "ARA", homeTitle: "ARA", description: "",
+      id: "mini-ara", name: "Mini ARA", shortName: "ARA",
       eyebrow: "", lede: "", credits: "", corpus: "", searchHint: "", searchPlaceholder: "", countNote: "",
       sides: [{ id: "ar", role: "source", label: "Arabic" }, { id: "en", role: "translation", label: "English", lang: "en" }],
       collections: [{ id: "c", title: "C" }], groups: ["G"],
@@ -654,7 +652,7 @@ describe("buildCorpusPack, buildLangPack, and ATTACH queries", () => {
   test("throws if lexicon.json counts disagree with work tokens", async () => {
     const dir = await makeTmp();
     const site: ReaderSite = {
-      id: "bad", name: "Bad", shortName: "Bad", homeTitle: "Bad", description: "",
+      id: "bad", name: "Bad", shortName: "Bad",
       eyebrow: "", lede: "", credits: "", corpus: "", searchHint: "", searchPlaceholder: "", countNote: "",
       sides: [{ id: "it", role: "source", label: "Italian" }],
       collections: [{ id: "c", title: "C" }], groups: ["G"],
@@ -733,7 +731,7 @@ describe("buildCorpusPack, buildLangPack, and ATTACH queries", () => {
   test("indexes Latin FTS translation & source queries, search_key, and lookup indexes", async () => {
     const dir = await makeTmp();
     const latSite: ReaderSite = {
-      id: "mini-lat", name: "Mini Lat", shortName: "Lat", homeTitle: "Lat", description: "",
+      id: "mini-lat", name: "Mini Lat", shortName: "Lat",
       eyebrow: "", lede: "", credits: "", corpus: "", searchHint: "", searchPlaceholder: "", countNote: "",
       sides: [{ id: "la", role: "source", label: "Latin" }, { id: "en", role: "translation", label: "English", lang: "en" }],
       collections: [{ id: "c", title: "C" }], groups: ["G"],
@@ -944,7 +942,7 @@ describe("buildCorpusPack, buildLangPack, and ATTACH queries", () => {
     // 4. End-to-end Wire v2 encode -> zstd -> hydrateCorpusPack / hydrateLangPack round-trip
     const dir = await makeTmp();
     const site: ReaderSite = {
-      id: "wire-lat", name: "Wire Lat", shortName: "WLat", homeTitle: "WLat", description: "",
+      id: "wire-lat", name: "Wire Lat", shortName: "WLat",
       eyebrow: "", lede: "", credits: "", corpus: "", searchHint: "", searchPlaceholder: "", countNote: "",
       sides: [{ id: "la", role: "source", label: "Latin" }, { id: "en", role: "translation", label: "English", lang: "en" }],
       collections: [{ id: "c", title: "C" }], groups: ["G"],
@@ -1077,7 +1075,7 @@ describe("buildCorpusPack, buildLangPack, and ATTACH queries", () => {
 
   test("ingestCorpusCollection & removeCorpusCollection install, merge, replace, and prune collections atomically", async () => {
     const site: ReaderSite = {
-      id: "split-ita", name: "Split Italian", shortName: "Split IT", homeTitle: "Split IT", description: "",
+      id: "split-ita", name: "Split Italian", shortName: "Split IT",
       eyebrow: "", lede: "", credits: "", corpus: "", searchHint: "", searchPlaceholder: "", countNote: "",
       sides: [{ id: "it", role: "source", label: "Italian" }, { id: "en", role: "translation", label: "English", lang: "en" }],
       collections: [

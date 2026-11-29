@@ -17,10 +17,6 @@ export const site: ReaderSite = {
   id: "gothic",
   name: "Gothic Bible",
   shortName: "Gothic Bible",
-  homeTitle: "Gothic Bible: Wulfila’s Bible in Gothic and English",
-  description: "Read what survives of Wulfila’s Gothic Bible, the Gospels and the Epistles of Paul, beside the King James " +
-    "Version, with word-by-word grammar from the PROIEL treebank, the Greek each word translates, Wiktionary entries, " +
-    "Gothic letters and full-text search.",
   eyebrow: "Gutisk · Gothic",
   lede: "The oldest long text in a Germanic language: Bishop Wulfila’s translation of the Bible from the Greek, made " +
     "in the fourth century and surviving in sixth-century manuscripts from Ostrogothic Italy. Each verse stands beside " +

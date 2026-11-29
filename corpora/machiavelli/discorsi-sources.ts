@@ -1,5 +1,5 @@
-// Pinned sources of the Discorsi sopra la prima Deca di Tito Livio (discorsi.ts). This module imports only JSON and
-// defines constants, so Sources.astro can import it under Node; lib/discorsi-text.ts reads the files.
+// Pinned sources of the Discorsi sopra la prima Deca di Tito Livio (discorsi.ts). lib/discorsi-text.ts reads the
+// files.
 //
 // Italian: Mario Martelli's edition (Niccolò Machiavelli, Tutte le opere, Sansoni, Firenze 1971) in Liber Liber's
 // transcription, in its ODT edition. fetch.ts downloads the ODT and checks it against DISCORSI_SOURCE.odt. The build
