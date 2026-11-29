@@ -6,18 +6,19 @@ import { decodeIdList, SIDE_SEP, UNIT_SEP } from "../../src/lib/pack-codec";
 import type { Paradigm } from "../../src/lib/paradigm";
 import { foldTranslation, renderHighlightedSnippet } from "../../src/lib/search-highlight";
 
-/** Learner familiarity state stored in `user.db` `vocab.status`. */
+/**
+ * Learner state of a word stored in `user.db` `vocab.status` (and of a grammar feature in `grammar.status`).
+ * Known keeps the value 3 that stored databases already use; the former Familiar (2) migrates to Known.
+ */
 export const VOCAB_NEW = 0;
 export const VOCAB_LEARNING = 1;
-export const VOCAB_FAMILIAR = 2;
 export const VOCAB_KNOWN = 3;
 
-export type VocabStatus = 0 | 1 | 2 | 3;
+export type VocabStatus = typeof VOCAB_NEW | typeof VOCAB_LEARNING | typeof VOCAB_KNOWN;
 
 export const VOCAB_LABELS: Readonly<Record<VocabStatus, string>> = {
   0: "New",
   1: "Learning",
-  2: "Familiar",
   3: "Known",
 };
 
@@ -29,8 +30,7 @@ export interface BulkVocabChange {
 
 /**
  * Computes exact vocabulary status transitions for bulk mark/undo operations.
- * When `onlyNew` is true, only untouched (`VOCAB_NEW`) lemmas change so looked-up
- * `Learning` or `Familiar` words are preserved.
+ * When `onlyNew` is true, only untouched (`VOCAB_NEW`) lemmas change so `Learning` words are preserved.
  */
 export function planBulkVocabChanges(
   targets: readonly { lemmaId: number; status: VocabStatus }[],
@@ -114,11 +114,7 @@ export function scheduleReview(prev: ReviewState, rating: ReviewRating, nowMs = 
 
   const intervalDays = Math.round(stability * 100) / 100;
   const dueAt = Math.round(nowMs + intervalDays * DAY_MS);
-  const status: VocabStatus =
-    rating === 1 ? VOCAB_LEARNING
-      : stability >= 21 ? VOCAB_KNOWN
-        : stability >= 5 ? VOCAB_FAMILIAR
-          : VOCAB_LEARNING;
+  const status: VocabStatus = rating !== 1 && stability >= 21 ? VOCAB_KNOWN : VOCAB_LEARNING;
 
   return {
     stability: Math.round(stability * 1000) / 1000,
@@ -130,9 +126,9 @@ export function scheduleReview(prev: ReviewState, rating: ReviewRating, nowMs = 
 }
 
 /**
- * Merges a card's reviewed mastery state into the lemma's vocabulary status without ever demoting
- * `Familiar` or `Known` lemmas (so drilling an archaic or irregular form of a known word never
- * drags the lemma back into `Learning`).
+ * Merges a card's reviewed mastery state into the lemma's vocabulary status without ever demoting a
+ * `Known` lemma (so drilling an archaic or irregular form of a known word never drags the lemma back
+ * into `Learning`).
  */
 export function mergeVocabStatusAfterReview(current: VocabStatus, reviewed: VocabStatus): VocabStatus {
   return (reviewed > current ? reviewed : current) as VocabStatus;
@@ -384,7 +380,6 @@ export interface WorkCoverageMetrics {
   workId: number;
   uniqueLemmas: number;
   knownUnique: number;
-  familiarUnique: number;
   learningUnique: number;
   totalTokens: number;
   knownTokens: number;
@@ -396,7 +391,7 @@ export interface WorkCoverageMetrics {
 }
 
 /**
- * Aggregates per-work unique-lemma breakdown, running-token coverage (`status >= VOCAB_FAMILIAR`),
+ * Aggregates per-work unique-lemma breakdown, running-token coverage (`status === VOCAB_KNOWN`),
  * and i+1 passage readiness from corpus postings and `rows.lemmas_blob`.
  */
 export function computeWorkCoverage(
@@ -414,7 +409,6 @@ export function computeWorkCoverage(
       workId,
       uniqueLemmas: 0,
       knownUnique: 0,
-      familiarUnique: 0,
       learningUnique: 0,
       totalTokens: 0,
       knownTokens: 0,
@@ -432,10 +426,12 @@ export function computeWorkCoverage(
     const status = lemmaStatusById.get(p.lemmaId) ?? VOCAB_NEW;
     m.uniqueLemmas++;
     m.totalTokens += p.count;
-    if (status === VOCAB_KNOWN) m.knownUnique++;
-    else if (status === VOCAB_FAMILIAR) m.familiarUnique++;
-    else if (status === VOCAB_LEARNING) m.learningUnique++;
-    if (status >= VOCAB_FAMILIAR) m.knownTokens += p.count;
+    if (status === VOCAB_KNOWN) {
+      m.knownUnique++;
+      m.knownTokens += p.count;
+    } else if (status === VOCAB_LEARNING) {
+      m.learningUnique++;
+    }
   }
 
   for (const row of rows) {
@@ -446,7 +442,7 @@ export function computeWorkCoverage(
     m.eligibleRows++;
     let unknown = 0;
     for (const id of ids) {
-      if ((lemmaStatusById.get(id) ?? VOCAB_NEW) < VOCAB_FAMILIAR) unknown++;
+      if (lemmaStatusById.get(id) !== VOCAB_KNOWN) unknown++;
     }
     if (unknown === 0) m.fluentRows++;
     else if (unknown <= maxUnknownTarget) m.iPlusOneRows++;
@@ -456,7 +452,7 @@ export function computeWorkCoverage(
   for (const workId of workIds) {
     const m = byWork.get(workId)!;
     m.tokenCoverage = m.totalTokens > 0 ? m.knownTokens / m.totalTokens : 0;
-    m.lemmaCoverage = m.uniqueLemmas > 0 ? (m.knownUnique + m.familiarUnique) / m.uniqueLemmas : 0;
+    m.lemmaCoverage = m.uniqueLemmas > 0 ? m.knownUnique / m.uniqueLemmas : 0;
     result.push(m);
   }
   return result;
@@ -654,7 +650,7 @@ export function morphDrillTier(
 ): number {
   const boost = source === "card" ? -2 : source === "lookup" ? -1 : 0;
   if (vocabFocus === "known") {
-    return status >= VOCAB_FAMILIAR ? boost : status === VOCAB_LEARNING ? 1 : 2;
+    return status === VOCAB_KNOWN ? boost : status === VOCAB_LEARNING ? 1 : 2;
   }
   if (vocabFocus === "learning") {
     if (status === VOCAB_LEARNING) return boost;
@@ -662,7 +658,7 @@ export function morphDrillTier(
     return 2;
   }
   if (source !== "sample") return boost;
-  return status === VOCAB_LEARNING || status === VOCAB_FAMILIAR ? 0 : 1;
+  return status === VOCAB_LEARNING ? 0 : 1;
 }
 
 /**
@@ -678,16 +674,16 @@ export function paradigmDrillTier(
 ): number {
   if (vocabFocus === "frequent") return 0;
   if (vocabFocus === "known") {
-    if (status >= VOCAB_FAMILIAR) return hasSavedCard ? -2 : hasRecentLookup || lookups > 0 ? -1 : 0;
+    if (status === VOCAB_KNOWN) return hasSavedCard ? -2 : hasRecentLookup || lookups > 0 ? -1 : 0;
     return 1;
   }
   if (vocabFocus === "learning") {
     if (status === VOCAB_LEARNING) return hasSavedCard ? -1 : 0;
-    if (status === VOCAB_FAMILIAR) return hasSavedCard ? 0 : 1;
-    return lookups > 0 || hasRecentLookup ? 2 : 3;
+    if (status === VOCAB_NEW) return lookups > 0 || hasRecentLookup ? 1 : 2;
+    return 3;
   }
   if (hasSavedCard) return -1;
-  return status === VOCAB_LEARNING || status === VOCAB_FAMILIAR || lookups > 0 || hasRecentLookup ? 0 : 1;
+  return status === VOCAB_LEARNING || lookups > 0 || hasRecentLookup ? 0 : 1;
 }
 
 /**
@@ -933,8 +929,8 @@ export function grammarFeatureLabel(
   return labelled ? "" : Object.entries(feats).map(([name, values]) => `${name} ${values.join("/")}`).join(", ");
 }
 
-/** A grammar chip's next state: untracked → learning → known → untracked. */
-export function nextGrammarStatus(current: VocabStatus): VocabStatus {
+/** Next state of a cycling status control (lexicon rows, grammar chips): new → learning → known → new. */
+export function nextVocabStatus(current: VocabStatus): VocabStatus {
   return current === VOCAB_NEW ? VOCAB_LEARNING : current === VOCAB_LEARNING ? VOCAB_KNOWN : VOCAB_NEW;
 }
 

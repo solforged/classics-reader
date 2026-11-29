@@ -566,10 +566,10 @@ describe("buildCorpusPack, buildLangPack, and ATTACH queries", () => {
     expect(inflateBlock<DictHit>(corpusBlock.body)["vit"]!.entries.bellows).toHaveLength(1);
 
     // 6. User vocab joins against corpus.lemmas by stable natural key (lang, lemma, homograph)
-    userDb.run("INSERT INTO vocab (lang, lemma, homograph, status, updated_at) VALUES ('non', 'vit', '', 2, 1000)");
+    userDb.run("INSERT INTO vocab (lang, lemma, homograph, status, updated_at) VALUES ('non', 'vit', '', 3, 1000)");
     const knownIds = new Set(
       userDb.query<{ id: number }, []>(
-        "SELECT l.id FROM corpus.lemmas l JOIN main.vocab v ON v.lang = 'non' AND v.lemma = l.lemma AND v.homograph = l.homograph WHERE v.status = 2",
+        "SELECT l.id FROM corpus.lemmas l JOIN main.vocab v ON v.lang = 'non' AND v.lemma = l.lemma AND v.homograph = l.homograph WHERE v.status = 3",
       ).all().map((r) => r.id),
     );
     expect(knownIds.has(vitRow.id)).toBe(true);

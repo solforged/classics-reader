@@ -100,7 +100,6 @@ import {
   rankPassagesIPlusOne,
   scheduleReview,
   shuffleInPlace,
-  VOCAB_FAMILIAR,
   VOCAB_KNOWN,
   VOCAB_LEARNING,
   VOCAB_NEW,
@@ -1209,7 +1208,6 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     const vocab: VocabSummary = {
       totalLemmas: getCorpusLexiconTotals(corpusFile).total,
       known: 0,
-      familiar: 0,
       learning: 0,
     };
     if (userVocab.size > 0) {
@@ -1217,7 +1215,6 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
       for (const l of corpusLemmas) {
         const st = userVocab.get(`${l.lemma}\0${l.homograph}`)?.status ?? VOCAB_NEW;
         if (st === VOCAB_KNOWN) vocab.known++;
-        else if (st === VOCAB_FAMILIAR) vocab.familiar++;
         else if (st === VOCAB_LEARNING) vocab.learning++;
       }
     }
@@ -1603,7 +1600,7 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     const totals = getCorpusLexiconTotals(corpusFile);
 
     // Fast short-circuit when filtering for non-new status with an empty user vocab table.
-    if (userVocab.size === 0 && (statusFilter === "learning" || statusFilter === "familiar" || statusFilter === "known")) {
+    if (userVocab.size === 0 && (statusFilter === "learning" || statusFilter === "known")) {
       return { total: totals.total, filtered: 0, totalOccurrences: totals.totalOccurrences, rows: [] };
     }
 
@@ -1697,7 +1694,6 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
       const status: VocabStatus = uv?.status ?? VOCAB_NEW;
       if (statusFilter === "new" && status !== VOCAB_NEW) continue;
       if (statusFilter === "learning" && status !== VOCAB_LEARNING) continue;
-      if (statusFilter === "familiar" && status !== VOCAB_FAMILIAR) continue;
       if (statusFilter === "known" && status !== VOCAB_KNOWN) continue;
       if (
         q
@@ -2023,7 +2019,7 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
 
   saveCard({ lang, lemma, homograph, corpusId, workSlug, cite, tokIdx, morphUd, userNote }) {
     const now = Date.now();
-    // Ensure a vocab row exists and promote untouched New -> Learning without touching Familiar/Known.
+    // Ensure a vocab row exists and promote untouched New -> Learning without touching Known.
     execSql(
       userDb,
       "INSERT INTO vocab (lang, lemma, homograph, status, lookups, updated_at) VALUES (?, ?, ?, 1, 0, ?) "
@@ -2309,7 +2305,7 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     )) {
       lemmaInfo.set(l.id, { lemma: l.lemma, gloss: l.gloss });
       const status = userVocab.get(`${l.lemma}\0${l.homograph}`)?.status ?? VOCAB_NEW;
-      if (status >= VOCAB_FAMILIAR) knownLemmaIds.add(l.id);
+      if (status === VOCAB_KNOWN) knownLemmaIds.add(l.id);
     }
 
     const targetWork = workSlug ? worksBySlug.get(workSlug)?.id : undefined;

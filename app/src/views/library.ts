@@ -431,7 +431,7 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
     return wireTopbar({});
   }
 
-  const hasVocabProgress = Boolean(home && home.vocab.known + home.vocab.familiar + home.vocab.learning > 0);
+  const hasVocabProgress = Boolean(home && home.vocab.known + home.vocab.learning > 0);
   const [pack, coverage]: [Awaited<ReturnType<typeof loadLanguagePack>>, WorkCoverageStats[]] = await Promise.all([
     loadLanguagePack(packId || home?.langCode || ""),
     home && hasVocabProgress ? db.call("getWorkCoverage", { readerId, includePassages: false }) : Promise.resolve([]),
@@ -724,8 +724,8 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
           </div>
           ${hasVocabProgress && home
             ? `<div class="lib-stats-row">
-                <span>Known or familiar</span>
-                <span class="num">${(home.vocab.known + home.vocab.familiar).toLocaleString("en")}</span>
+                <span>Known</span>
+                <span class="num">${home.vocab.known.toLocaleString("en")}</span>
               </div>`
             : ""}
         </div>
