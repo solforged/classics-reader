@@ -227,6 +227,23 @@ export const site: ReaderSite = {
       levels: [{ name: "Paragraph", list: true, opening: true }],
       sources: { ru: TEKT_RUSSIAN, en: TEKT_ENGLISH },
     },
+    {
+      slug: "tektology-6",
+      abbr: "Tekt. 6",
+      title: "Глава VI. Формы централистические и скелетные («эгрессия» и «дегрессия»)",
+      english: "Chapter VI. Centralist and Skeletal Forms (“Egression” and “Degression”)",
+      summary: "Systemic divergence yields two forms found on a world scale. Egression concentrates activities in a " +
+        "central complex, as the Sun among its planets, the brain in the organism or the organizer in an " +
+        "authoritarian collective; its strength and its limits both lie in the center. Degression fixes activities " +
+        "in a skeleton, from the shell and the bone to words, norms, dogmas and the world forms of space and time; " +
+        "it protects the plastic part but lags behind its growth, and the ossified skeleton must be shed or broken " +
+        "through. Seven diagrams illustrate the schemes. Ingression collects the content to be organized, egression " +
+        "concentrates it, and degression fixes it.",
+      collection: "tektology",
+      group: TEKT_BOOK_TWO,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: { ru: TEKT_RUSSIAN, en: TEKT_ENGLISH },
+    },
   ],
   sourceNotes: {},
   notes: {

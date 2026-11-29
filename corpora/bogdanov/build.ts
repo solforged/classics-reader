@@ -207,8 +207,9 @@ const unusedNotes = [...noteTranslations.keys()].filter((k) => !usedNotes.has(k)
 if (unusedNotes.length) throw new Error(`Unused notes in data/notes.tsv: ${unusedNotes.join(", ")}`);
 
 // Tektology: one work per chapter, cut into parts (the FB2's innermost sections) for tagging. A part's English TSV keys
-// its headings h1, h2, … in order and its paragraphs by their number in the chapter. Only Bogdanov's footnotes are
-// kept: every note a paragraph links to is either translated in data/tektology/notes.tsv or editorial (tektology.ts).
+// its headings h1, h2, …, its figures f1, f2, … (each row the image's alt text) in order, and its paragraphs by their
+// number in the chapter. Only Bogdanov's footnotes are kept: every note a paragraph links to is either translated in
+// data/tektology/notes.tsv or editorial (tektology.ts).
 const tektNotes = parseTsvMap(await Bun.file(join(TEKTOLOGY_DATA, "notes.tsv")).text(), "data/tektology/notes.tsv");
 const usedTektNotes = new Set<string>();
 for (const plan of TEKTOLOGY_WORKS) {
@@ -229,6 +230,7 @@ for (const plan of TEKTOLOGY_WORKS) {
     const enMap = parseTsvMap(await Bun.file(join(TEKTOLOGY_DATA, "en", `${unit}.tsv`)).text(), enLabel);
     const expected = new Set<string>();
     let heads = 0;
+    let figures = 0;
     for (const block of blocks) {
       if (block.kind === "head") {
         const key = `h${++heads}`;
@@ -241,6 +243,22 @@ for (const plan of TEKTOLOGY_WORKS) {
           sides: {
             ru: [{ key: `ru-${id}`, kind: "head", lines: [[block.text]] } satisfies SourceUnit],
             en: [{ key: `en-${id}`, kind: "head", lines: [en] } satisfies TextUnit],
+          },
+        });
+        continue;
+      }
+      if (block.kind === "figure") {
+        // A diagram: its English row is the image's alt text; the Russian side repeats the image without one.
+        const key = `f${++figures}`;
+        expected.add(key);
+        const alt = enMap.get(key);
+        if (!alt) throw new Error(`${enLabel}: missing figure ${key}`);
+        const id = `f${p + 1}-${figures}`;
+        rows.push({
+          id,
+          sides: {
+            ru: [{ key: `ru-${id}`, kind: "figure", lines: [], figure: { src: block.src, alt: "" } } satisfies SourceUnit],
+            en: [{ key: `en-${id}`, kind: "figure", lines: [], figure: { src: block.src, alt } } satisfies TextUnit],
           },
         });
         continue;
@@ -272,8 +290,8 @@ for (const plan of TEKTOLOGY_WORKS) {
         },
       });
     }
-    if (conlluPars.size !== expected.size - heads) {
-      throw new Error(`${unit}: CoNLL-U has ${conlluPars.size} paragraphs, the FB2 part ${expected.size - heads}`);
+    if (conlluPars.size !== expected.size - heads - figures) {
+      throw new Error(`${unit}: CoNLL-U has ${conlluPars.size} paragraphs, the FB2 part ${expected.size - heads - figures}`);
     }
     const extra = [...enMap.keys()].filter((k) => !expected.has(k));
     if (extra.length) throw new Error(`${enLabel}: keys not in the chapter part: ${extra.join(", ")}`);

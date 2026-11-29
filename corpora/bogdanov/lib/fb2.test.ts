@@ -48,6 +48,8 @@ describe("Bogdanov FB2 parser", () => {
   <body name="notes">
     <section id="n_5"><title><p>5</p></title><p>Примечание автора<a l:href="#c_2"><sup>{2}</sup></a>.</p></section>
   </body>
+  <binary id="img_0.png" content-type="image/png">iVBO
+  Rw==</binary>
 </FictionBook>`;
 
   test("cuts a chapter at its innermost sections, numbering paragraphs through the chapter", () => {
@@ -99,6 +101,15 @@ describe("Bogdanov FB2 parser", () => {
       ],
       [{ kind: "head", text: "§ 2. Далее" }, { kind: "par", n: 3, text: "Текст.", noteIds: [] }],
     ]);
+  });
+
+  test("reads an image, alone in a paragraph, as a figure with its binary as a data URI", () => {
+    const chapter = parseFb2Chapter(tektology(`<p>Вид:</p><p><image l:href="#img_0.png"/></p><p>Далее.</p>`), "Глава 3.");
+    expect(chapter.parts).toEqual([[
+      { kind: "par", n: 1, text: "Вид:", noteIds: [] },
+      { kind: "figure", src: "data:image/png;base64,iVBORw==" },
+      { kind: "par", n: 2, text: "Далее.", noteIds: [] },
+    ]]);
   });
 
   test("refuses what the reader cannot show yet", () => {

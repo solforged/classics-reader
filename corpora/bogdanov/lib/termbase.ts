@@ -92,6 +92,8 @@ export const TERMS: readonly Term[] = [
     ru: /(?<!\p{L})связк/iu, en: /linkage/i, term: "связка", rendering: "linkage", source: "both",
     note: "The elements common to complexes in a chain connection. Where the word has its ordinary sense (“bundle”, “ligament”), the paragraph is exempted.",
     glossary: { head: "свя́зка", pos: "noun", gloss: "linkage (in Tektology): the elements common to two complexes, through which they are joined in a chain connection" },
+    // Tekt. 6.98: «голосовые связки», the vocal cords.
+    except: ["tektology-6:98"],
   },
   {
     ru: /(?<!\p{L})ингресс/iu, en: /(?<!dis)ingress/i, term: "ингрессия", rendering: "ingression", source: "both",
@@ -200,6 +202,8 @@ export const TERMS: readonly Term[] = [
   },
   {
     ru: /(?<!\p{L})схожден/iu, en: /converg/i, term: "схождение", rendering: "convergence", source: "both",
+    // Tekt. 6.92: «схождение вниз», the Latin sense of «degressio» (a going down).
+    except: ["tektology-6:92"],
   },
   {
     ru: /(?<!\p{L})системн\p{L}* противоречи/iu, en: /systemic contradiction/i, term: "системное противоречие", rendering: "systemic contradiction",
@@ -210,7 +214,7 @@ export const TERMS: readonly Term[] = [
     term: "дополнительная связь, дополнительное соотношение", rendering: "complementary connection, relation", source: "Gorelik",
   },
   {
-    // The FB2 misprints эгрессия as «агрессия» through Chapter VI; the build corrects it before tagging.
+    // The FB2 prints эгрессия as «агрессия» throughout Book 2; tektology.ts (SOURCE_FIXES) corrects it before parsing.
     ru: /(?<!\p{L})эгресс/iu, en: /egress/i, term: "эгрессия", rendering: "egression", source: "Gorelik",
     glossary: { head: "эгре́ссия", pos: "noun", gloss: "egression: centralist organization, in which one complex of higher organization leads and joins the others" },
   },
