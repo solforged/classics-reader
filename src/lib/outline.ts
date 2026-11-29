@@ -63,6 +63,10 @@ export function buildWorkOutline(
       if (leadingNum && leadingNum[1] === parts[listedDepth]) text = text.slice(leadingNum[0].length);
       outline.push({ id: r.id, ord: r.ord, num: parts[listedDepth]!, text });
     }
+    // A listed level below the top restarts its numbers (Kaṭha's vallīs 1–3 in each adhyāya): number by the division.
+    if (new Set(outline.map((o) => o.num)).size < outline.length) {
+      for (const o of outline) o.num = o.id.split(".").slice(0, listedDepth + 1).join(".");
+    }
     return outline;
   }
 

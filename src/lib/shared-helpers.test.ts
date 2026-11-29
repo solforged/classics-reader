@@ -50,6 +50,18 @@ describe("shared buildWorkOutline", () => {
     ]);
   });
 
+  test("numbers a listed level that restarts by its whole division (Kaṭha 1.1–2.3)", () => {
+    const out = buildWorkOutline(
+      [{ name: "Adhyāya" }, { name: "Vallī", list: true }, { name: "Verse" }],
+      [
+        { id: "1.1.1", ord: 0, headText: "Adhyāya 1 · Vallī 1" },
+        { id: "1.2.1", ord: 1, headText: "Adhyāya 1 · Vallī 2" },
+        { id: "2.1.1", ord: 2, headText: "Adhyāya 2 · Vallī 1" },
+      ],
+    );
+    expect(out.map((o) => o.num)).toEqual(["1.1", "1.2", "2.1"]);
+  });
+
   test("outlines long verse paragraphs but omits short uniform stanzas (tercets/quatrains)", () => {
     const tercets = buildWorkOutline(
       [{ name: "Canto" }, { name: "Line" }],
