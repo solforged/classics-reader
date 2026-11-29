@@ -4,7 +4,7 @@ import { dictionaryHtmlFor } from "../../../src/lib/entry-html";
 import { renderTopbar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
 import { activeDisplayScript, applyDisplayScript, loadLanguagePack } from "../packs";
-import { esc, renderVocabStatusBar } from "../render";
+import { esc, formSearchExamples, grammarInventoryGroups, renderVocabStatusBar } from "../render";
 import { appState, isCollectionInstalled, libraryCrumbs, packIdForReader, toast } from "../state";
 import { buildFtsQuery, highlightSnippet, nextVocabStatus, VOCAB_KNOWN, VOCAB_LABELS, VOCAB_NEW, type VocabStatus } from "../study";
 import { partialCoverageHtml, wirePartialCoverage } from "./library";
@@ -329,8 +329,13 @@ export async function renderLemmaDetail(root: HTMLElement, readerId: string, lem
 
 export async function renderSearch(root: HTMLElement, readerId: string, initialQuery = ""): Promise<() => void> {
   const packId = packIdForReader(readerId);
-  const home = await db.call("getReaderHome", { readerId, packId });
+  const [home, inventory] = await Promise.all([
+    db.call("getReaderHome", { readerId, packId }),
+    db.call("getGrammarInventory", { readerId }),
+  ]);
   const pack = await loadLanguagePack(packId || home.langCode);
+  // Readers without morphology (no grammar to choose) get no forms link.
+  const formExamples = formSearchExamples(grammarInventoryGroups(inventory, pack));
 
   document.title = `Search · ${home.site.shortName}`;
   appState.paletteContext = {
@@ -356,7 +361,7 @@ export async function renderSearch(root: HTMLElement, readerId: string, initialQ
     <header class="folio-head">
       <h1>Search · ${esc(home.site.shortName)}</h1>
       ${home.site.searchHint ? `<p class="folio-meta">${home.site.searchHint}</p>` : ""}
-      <p class="folio-meta"><a href="#/${encodeURIComponent(readerId)}/forms">Search by grammatical form</a>: every optative, every aorist passive participle</p>
+      ${formExamples.length ? `<p class="folio-meta"><a href="#/${encodeURIComponent(readerId)}/forms">Search by grammatical form</a>: ${formExamples.map((f) => `every ${esc(f)}`).join(", ")}</p>` : ""}
     </header>
     ${partialCoverageHtml(readerId)}
     <div class="search-line">
