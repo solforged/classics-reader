@@ -152,6 +152,7 @@ CREATE TABLE IF NOT EXISTS cards (
   work_slug TEXT NOT NULL,
   cite TEXT NOT NULL,
   tok_idx INTEGER NOT NULL,
+  kind TEXT NOT NULL DEFAULT 'word',
   morph_ud TEXT,
   user_note TEXT,
   due_at INTEGER,
@@ -249,8 +250,9 @@ export function migrateMovedCorpora(
 
 /**
  * Applies `USER_DB_SCHEMA`, idempotently migrates legacy `user.db` databases whose `cards` table
- * predates per-card FSRS columns (`due_at`, `stability`, `difficulty`, `reviewed_at`), folds the retired
- * Familiar word status (2) into Known (3), and optionally migrates `corpus_id` references for moved readers.
+ * predates per-card FSRS columns (`due_at`, `stability`, `difficulty`, `reviewed_at`) or card kinds
+ * (`kind`, word or form), folds the retired Familiar word status (2) into Known (3), and optionally
+ * migrates `corpus_id` references for moved readers.
  */
 export function ensureUserDbSchema(
   adapter: UserDbSqlAdapter,
@@ -263,6 +265,7 @@ export function ensureUserDbSchema(
   if (!cardCols.has("stability")) adapter.exec("ALTER TABLE cards ADD COLUMN stability REAL");
   if (!cardCols.has("difficulty")) adapter.exec("ALTER TABLE cards ADD COLUMN difficulty REAL");
   if (!cardCols.has("reviewed_at")) adapter.exec("ALTER TABLE cards ADD COLUMN reviewed_at INTEGER");
+  if (!cardCols.has("kind")) adapter.exec("ALTER TABLE cards ADD COLUMN kind TEXT NOT NULL DEFAULT 'word'");
   if (addedDueAt) {
     adapter.exec(
       "UPDATE cards SET "

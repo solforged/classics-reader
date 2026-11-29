@@ -8,7 +8,7 @@ import { renderReadingsHtml as renderSharedReadingsHtml } from "../../src/lib/mo
 import type { PackedSiteMeta } from "../../src/lib/pack-codec";
 import { selectParadigm, type Paradigm } from "../../src/lib/paradigm";
 import type { WorkInfo } from "../../src/sites/types";
-import type { AnalysisSummary, DecodedRow, SavedCardRecord, VocabStateRecord } from "./protocol";
+import type { AnalysisSummary, CardKind, DecodedRow, SavedCardRecord, VocabStateRecord } from "./protocol";
 import {
   grammarFeatureLabel,
   grammarFeaturesOf,
@@ -208,6 +208,20 @@ export function renderVocabStatusBar(
     + `</div>`;
 }
 
+const CARD_BUTTON_TEXT: Readonly<Record<CardKind, { save: string; saved: string; title: string }>> = {
+  word: { save: "Save word", saved: "✓ Word saved", title: "Review what this word means, in this passage" },
+  form: {
+    save: "Save form",
+    saved: "✓ Form saved",
+    title: "Review how to parse this form, in this passage. Trains the grammar you track, not the word.",
+  },
+};
+
+/** Text of a word panel's save button; `others` counts the lemma's cards of this kind elsewhere. */
+export function cardButtonLabel(kind: CardKind, saved: boolean, others: number): string {
+  return saved ? CARD_BUTTON_TEXT[kind].saved : `${CARD_BUTTON_TEXT[kind].save}${others > 0 ? ` (${others})` : ""}`;
+}
+
 /** Hover text of a grammar chip in each tracking state. */
 export function grammarChipTitle(label: string, status: VocabStatus): string {
   if (status === VOCAB_LEARNING) return `Learning the ${label}: marked in every word. Click once you know it.`;
@@ -318,15 +332,18 @@ export function renderWordPanelBody(input: WordPanelRenderInput): string {
       ? `<details class="candidate-dictionary"><summary>Dictionary</summary><div class="dict">${dictHtml}</div></details>`
       : `<div class="dict">${dictHtml}</div>`;
 
-    const savedHere = cards.find((c) => c.lemma === first.lemma && c.homograph === first.homograph && c.corpusId === readerId && c.workSlug === workSlug && c.cite === cite && c.tokIdx === tokIdx);
-    const totalCards = cards.filter((c) => c.lemma === first.lemma && c.homograph === first.homograph).length;
-    const otherCards = savedHere ? Math.max(0, totalCards - 1) : totalCards;
-    const cardBtn = `<button type="button" class="card-save-btn${savedHere ? " is-saved" : ""}" data-save-card="${i}" `
-      + `${savedHere ? `data-card-id="${savedHere.id}" ` : ""}`
-      + `data-other-cards="${otherCards}" data-lemma-id="${first.lemmaId}" `
-      + `data-lemma="${esc(first.lemma)}" data-homograph="${esc(first.homograph)}" data-morph="${esc(first.morph)}" `
-      + `data-cite="${esc(cite)}" data-tok="${tokIdx}" aria-pressed="${Boolean(savedHere)}">`
-      + `${savedHere ? "✓ Saved" : "Save passage"}${otherCards > 0 && !savedHere ? ` (${otherCards})` : ""}</button>`;
+    const sameLemmaCards = cards.filter((c) => c.lemma === first.lemma && c.homograph === first.homograph);
+    const cardBtn = (kind: CardKind) => {
+      const saved = sameLemmaCards.find((c) => c.kind === kind && c.corpusId === readerId && c.workSlug === workSlug && c.cite === cite && c.tokIdx === tokIdx);
+      const others = sameLemmaCards.filter((c) => c.kind === kind).length - (saved ? 1 : 0);
+      return `<button type="button" class="card-save-btn${saved ? " is-saved" : ""}" data-save-card="${kind}" `
+        + `${saved ? `data-card-id="${saved.id}" ` : ""}`
+        + `data-other-cards="${others}" data-lemma-id="${first.lemmaId}" `
+        + `data-lemma="${esc(first.lemma)}" data-homograph="${esc(first.homograph)}" data-morph="${esc(first.morph)}" `
+        + `data-cite="${esc(cite)}" data-tok="${tokIdx}" aria-pressed="${Boolean(saved)}" title="${esc(CARD_BUTTON_TEXT[kind].title)}">`
+        + `${cardButtonLabel(kind, Boolean(saved), others)}</button>`;
+    };
+    const cardBtns = `<span class="card-save-group">${cardBtn("word")}${grammarFeaturesOf(first.morph).length ? cardBtn("form") : ""}</span>`;
 
     const lemmaHref = `#/${esc(readerId)}/lemma/${first.lemmaId}`;
     const readingTag = hit?.reading
@@ -350,7 +367,7 @@ export function renderWordPanelBody(input: WordPanelRenderInput): string {
       ${occurs}
       <div class="wp-learn-bar">
         ${renderVocabStatusBar(pack.code, first.lemma, first.homograph, first.lemmaId, status)}
-        ${cardBtn}
+        ${cardBtns}
       </div>
       ${paradigmHtml}
       ${dictBlock}

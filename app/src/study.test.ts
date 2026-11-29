@@ -285,13 +285,15 @@ describe("web shell pure HTML renderers", () => {
     expect(html).toContain("stato");
     expect(html).toContain("looked up 2×");
     expect(html).toContain('data-set-status="3"');
-    expect(html).toContain("Save passage");
+    expect(html).toContain("Save word");
+    expect(html).toContain("Save form");
     expect(html).toContain('aria-pressed="false"');
     expect(html).toContain("state, polity");
     expect(html.startsWith('<p lang="en"><strong>In context:</strong> political &lt;entities&gt;</p>')).toBe(true);
 
-    // When a card is already saved at this token alongside another passage of the same lemma,
-    // render toggle metadata (`data-card-id`, `data-other-cards`, `aria-pressed="true"`).
+    // When a word card is already saved at this token alongside another passage of the same lemma,
+    // render toggle metadata (`data-card-id`, `data-other-cards`, `aria-pressed="true"`). A form card
+    // at the same token is its own toggle and does not count as one of the word's cards.
     const savedHtml = renderWordPanelBody({
       readerId: "machiavelli",
       workSlug: "principe",
@@ -310,14 +312,15 @@ describe("web shell pure HTML renderers", () => {
         "stato\0": { lang: "it", lemma: "stato", homograph: "", status: VOCAB_KNOWN, lookups: 1, dueAt: null, stability: null, difficulty: null, updatedAt: 1 },
       },
       cards: [
-        { id: 42, lang: "it", lemma: "stato", homograph: "", corpusId: "machiavelli", workSlug: "principe", cite: "1.1", tokIdx: 0, morphUd: null, userNote: null, dueAt: 1, stability: null, difficulty: null, reviewedAt: null, createdAt: 1 },
-        { id: 43, lang: "it", lemma: "stato", homograph: "", corpusId: "machiavelli", workSlug: "principe", cite: "2.3", tokIdx: 4, morphUd: null, userNote: null, dueAt: 1, stability: null, difficulty: null, reviewedAt: null, createdAt: 2 },
+        { id: 42, lang: "it", lemma: "stato", homograph: "", corpusId: "machiavelli", workSlug: "principe", cite: "1.1", tokIdx: 0, kind: "word", morphUd: null, userNote: null, dueAt: 1, stability: null, difficulty: null, reviewedAt: null, createdAt: 1 },
+        { id: 43, lang: "it", lemma: "stato", homograph: "", corpusId: "machiavelli", workSlug: "principe", cite: "2.3", tokIdx: 4, kind: "word", morphUd: null, userNote: null, dueAt: 1, stability: null, difficulty: null, reviewedAt: null, createdAt: 2 },
+        { id: 44, lang: "it", lemma: "stato", homograph: "", corpusId: "machiavelli", workSlug: "principe", cite: "1.1", tokIdx: 0, kind: "form", morphUd: "NOUN Gender=Masc|Number=Plur", userNote: null, dueAt: 1, stability: null, difficulty: null, reviewedAt: null, createdAt: 3 },
       ],
     });
-    expect(savedHtml).toContain('data-card-id="42"');
-    expect(savedHtml).toContain('data-other-cards="1"');
-    expect(savedHtml).toContain('aria-pressed="true"');
-    expect(savedHtml).toContain("✓ Saved");
+    expect(savedHtml).toContain('data-save-card="word" data-card-id="42" data-other-cards="1"');
+    expect(savedHtml).toContain('data-save-card="form" data-card-id="44" data-other-cards="0"');
+    expect(savedHtml).toContain("✓ Word saved");
+    expect(savedHtml).toContain("✓ Form saved");
   });
 
   test("renderWordPanelBody renders multi-paragraph Toynbee names with clickable Commedia citations", () => {

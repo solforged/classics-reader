@@ -91,6 +91,7 @@ import {
   buildParadigmDrill,
   computeWorkCoverage,
   createGrammarMatcher,
+  grammarFeaturesOf,
   inflectionSignature,
   mergeVocabStatusAfterReview,
   morphDrillTier,
@@ -767,34 +768,39 @@ function getVocabState(lang: string, lemma: string, homograph: string): VocabSta
     : defaultVocabState(lang, lemma, homograph);
 }
 
-function getLemmaCards(lang: string, lemma: string, homograph: string): SavedCardRecord[] {
-  return queryRows<{
-    id: number;
-    corpus_id: string;
-    work_slug: string;
-    cite: string;
-    tok_idx: number;
-    morph_ud: string | null;
-    user_note: string | null;
-    due_at: number | null;
-    stability: number | null;
-    difficulty: number | null;
-    reviewed_at: number | null;
-    created_at: number;
-  }>(
-    userDb,
-    "SELECT id, corpus_id, work_slug, cite, tok_idx, morph_ud, user_note, due_at, stability, difficulty, reviewed_at, created_at "
-    + "FROM cards WHERE lang = ? AND lemma = ? AND homograph = ? ORDER BY created_at DESC",
-    [lang, lemma, homograph],
-  ).map((c): SavedCardRecord => ({
+const CARD_COLUMNS = "id, lang, lemma, homograph, corpus_id, work_slug, cite, tok_idx, kind, morph_ud, user_note, "
+  + "due_at, stability, difficulty, reviewed_at, created_at";
+
+type CardRow = {
+  id: number;
+  lang: string;
+  lemma: string;
+  homograph: string;
+  corpus_id: string;
+  work_slug: string;
+  cite: string;
+  tok_idx: number;
+  kind: string;
+  morph_ud: string | null;
+  user_note: string | null;
+  due_at: number | null;
+  stability: number | null;
+  difficulty: number | null;
+  reviewed_at: number | null;
+  created_at: number;
+};
+
+function cardRecord(c: CardRow): SavedCardRecord {
+  return {
     id: c.id,
-    lang,
-    lemma,
-    homograph,
+    lang: c.lang,
+    lemma: c.lemma,
+    homograph: c.homograph,
     corpusId: c.corpus_id,
     workSlug: c.work_slug,
     cite: c.cite,
     tokIdx: c.tok_idx,
+    kind: c.kind === "form" ? "form" : "word",
     morphUd: c.morph_ud,
     userNote: c.user_note,
     dueAt: c.due_at,
@@ -802,7 +808,28 @@ function getLemmaCards(lang: string, lemma: string, homograph: string): SavedCar
     difficulty: c.difficulty,
     reviewedAt: c.reviewed_at,
     createdAt: c.created_at,
-  }));
+  };
+}
+
+function getLemmaCards(lang: string, lemma: string, homograph: string): SavedCardRecord[] {
+  return queryRows<CardRow>(
+    userDb,
+    `SELECT ${CARD_COLUMNS} FROM cards WHERE lang = ? AND lemma = ? AND homograph = ? ORDER BY created_at DESC`,
+    [lang, lemma, homograph],
+  ).map(cardRecord);
+}
+
+function writeGrammarStatus(lang: string, feat: string, status: VocabStatus): void {
+  if (status === VOCAB_NEW) {
+    execSql(userDb, "DELETE FROM grammar WHERE lang = ? AND feat = ?", [lang, feat]);
+    return;
+  }
+  execSql(
+    userDb,
+    "INSERT INTO grammar (lang, feat, status, updated_at) VALUES (?, ?, ?, ?) "
+    + "ON CONFLICT(lang, feat) DO UPDATE SET status = excluded.status, updated_at = excluded.updated_at",
+    [lang, feat, status, Date.now()],
+  );
 }
 
 function defaultVocabState(lang: string, lemma: string, homograph: string): VocabStateRecord {
@@ -1900,16 +1927,7 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
   },
 
   setGrammarStatus({ lang, feat, status }): void {
-    if (status === VOCAB_NEW) {
-      execSql(userDb, "DELETE FROM grammar WHERE lang = ? AND feat = ?", [lang, feat]);
-      return;
-    }
-    execSql(
-      userDb,
-      "INSERT INTO grammar (lang, feat, status, updated_at) VALUES (?, ?, ?, ?) "
-      + "ON CONFLICT(lang, feat) DO UPDATE SET status = excluded.status, updated_at = excluded.updated_at",
-      [lang, feat, status, Date.now()],
-    );
+    writeGrammarStatus(lang, feat, status);
   },
 
   bulkSetVocabStatus({ readerId, status = VOCAB_KNOWN, onlyNew = false, lemmaIds, workSlug, cite, restore }): { changes: BulkVocabChange[] } {
@@ -2017,81 +2035,36 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     return true;
   },
 
-  saveCard({ lang, lemma, homograph, corpusId, workSlug, cite, tokIdx, morphUd, userNote }) {
+  saveCard({ lang, lemma, homograph, corpusId, workSlug, cite, tokIdx, kind, morphUd, userNote }) {
     const now = Date.now();
-    // Ensure a vocab row exists and promote untouched New -> Learning without touching Known.
-    execSql(
-      userDb,
-      "INSERT INTO vocab (lang, lemma, homograph, status, lookups, updated_at) VALUES (?, ?, ?, 1, 0, ?) "
-      + "ON CONFLICT(lang, lemma, homograph) DO UPDATE SET status = CASE WHEN status = 0 THEN 1 ELSE status END, "
-      + "updated_at = excluded.updated_at",
-      [lang, lemma, homograph, now],
-    );
-    // Avoid duplicating the exact same passage token card.
-    const existing = queryOne<{
-      id: number;
-      morph_ud: string | null;
-      user_note: string | null;
-      due_at: number | null;
-      stability: number | null;
-      difficulty: number | null;
-      reviewed_at: number | null;
-      created_at: number;
-    }>(
-      userDb,
-      "SELECT id, morph_ud, user_note, due_at, stability, difficulty, reviewed_at, created_at FROM cards "
-      + "WHERE lang = ? AND lemma = ? AND homograph = ? AND corpus_id = ? AND work_slug = ? AND cite = ? AND tok_idx = ?",
-      [lang, lemma, homograph, corpusId, workSlug, cite, tokIdx],
-    );
-    if (existing) {
-      return {
-        card: {
-          id: existing.id,
-          lang,
-          lemma,
-          homograph,
-          corpusId,
-          workSlug,
-          cite,
-          tokIdx,
-          morphUd: existing.morph_ud,
-          userNote: existing.user_note,
-          dueAt: existing.due_at,
-          stability: existing.stability,
-          difficulty: existing.difficulty,
-          reviewedAt: existing.reviewed_at,
-          createdAt: existing.created_at,
-        },
-        dueReviewCount: getDueReviewCount(),
-      };
+    // A word card says the word is being learned: promote untouched New -> Learning without touching Known.
+    // A form card drills grammar, so the word keeps its status.
+    if (kind === "word") {
+      execSql(
+        userDb,
+        "INSERT INTO vocab (lang, lemma, homograph, status, lookups, updated_at) VALUES (?, ?, ?, 1, 0, ?) "
+        + "ON CONFLICT(lang, lemma, homograph) DO UPDATE SET status = CASE WHEN status = 0 THEN 1 ELSE status END, "
+        + "updated_at = excluded.updated_at",
+        [lang, lemma, homograph, now],
+      );
     }
-    execSql(
+    // Avoid duplicating the exact same passage token card of this kind.
+    let row = queryOne<CardRow>(
       userDb,
-      "INSERT INTO cards (lang, lemma, homograph, corpus_id, work_slug, cite, tok_idx, morph_ud, user_note, due_at, created_at) "
-      + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-      [lang, lemma, homograph, corpusId, workSlug, cite, tokIdx, morphUd, userNote ?? null, now, now],
+      `SELECT ${CARD_COLUMNS} FROM cards `
+      + "WHERE lang = ? AND lemma = ? AND homograph = ? AND corpus_id = ? AND work_slug = ? AND cite = ? AND tok_idx = ? AND kind = ?",
+      [lang, lemma, homograph, corpusId, workSlug, cite, tokIdx, kind],
     );
-    const id = Number(queryOne<{ id: number }>(userDb, "SELECT last_insert_rowid() AS id")!.id);
-    return {
-      card: {
-        id,
-        lang,
-        lemma,
-        homograph,
-        corpusId,
-        workSlug,
-        cite,
-        tokIdx,
-        morphUd,
-        userNote: userNote ?? null,
-        dueAt: now,
-        stability: null,
-        difficulty: null,
-        reviewedAt: null,
-        createdAt: now,
-      },
-      dueReviewCount: getDueReviewCount(),
-    };
+    if (!row) {
+      execSql(
+        userDb,
+        "INSERT INTO cards (lang, lemma, homograph, corpus_id, work_slug, cite, tok_idx, kind, morph_ud, user_note, due_at, created_at) "
+        + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        [lang, lemma, homograph, corpusId, workSlug, cite, tokIdx, kind, morphUd, userNote ?? null, now, now],
+      );
+      row = queryOne<CardRow>(userDb, `SELECT ${CARD_COLUMNS} FROM cards WHERE id = last_insert_rowid()`)!;
+    }
+    return { card: cardRecord(row), dueReviewCount: getDueReviewCount() };
   },
 
   deleteCard({ cardId }) {
@@ -2121,22 +2094,7 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     }
     const whereSql = where.length ? `WHERE ${where.join(" AND ")}` : "";
 
-    const cardRows = queryRows<{
-      id: number;
-      lang: string;
-      lemma: string;
-      homograph: string;
-      corpus_id: string;
-      work_slug: string;
-      cite: string;
-      tok_idx: number;
-      morph_ud: string | null;
-      user_note: string | null;
-      due_at: number | null;
-      stability: number | null;
-      difficulty: number | null;
-      reviewed_at: number | null;
-      created_at: number;
+    const cardRows = queryRows<CardRow & {
       status: number | null;
       lookups: number | null;
       vocab_due_at: number | null;
@@ -2145,8 +2103,7 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
       updated_at: number | null;
     }>(
       userDb,
-      `SELECT c.id, c.lang, c.lemma, c.homograph, c.corpus_id, c.work_slug, c.cite, c.tok_idx, c.morph_ud, c.user_note,
-              c.due_at, c.stability, c.difficulty, c.reviewed_at, c.created_at,
+      `SELECT ${CARD_COLUMNS.split(", ").map((col) => `c.${col}`).join(", ")},
               v.status, v.lookups, v.due_at AS vocab_due_at, v.stability AS vocab_stability,
               v.difficulty AS vocab_difficulty, v.updated_at
        FROM cards c
@@ -2199,23 +2156,7 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
         [c.lemma, c.homograph],
       );
       items.push({
-        card: {
-          id: c.id,
-          lang: c.lang,
-          lemma: c.lemma,
-          homograph: c.homograph,
-          corpusId: c.corpus_id,
-          workSlug: c.work_slug,
-          cite: c.cite,
-          tokIdx: c.tok_idx,
-          morphUd: c.morph_ud,
-          userNote: c.user_note,
-          dueAt: c.due_at,
-          stability: c.stability,
-          difficulty: c.difficulty,
-          reviewedAt: c.reviewed_at,
-          createdAt: c.created_at,
-        },
+        card: cardRecord(c),
         vocab: {
           lang: c.lang,
           lemma: c.lemma,
@@ -2245,19 +2186,7 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
 
   submitReview({ cardId, rating }) {
     const now = Date.now();
-    const card = queryOne<{
-      lang: string;
-      lemma: string;
-      homograph: string;
-      due_at: number | null;
-      stability: number | null;
-      difficulty: number | null;
-      reviewed_at: number | null;
-    }>(
-      userDb,
-      "SELECT lang, lemma, homograph, due_at, stability, difficulty, reviewed_at FROM cards WHERE id = ?",
-      [cardId],
-    );
+    const card = queryOne<CardRow>(userDb, `SELECT ${CARD_COLUMNS} FROM cards WHERE id = ?`, [cardId]);
     if (!card) throw new Error(`Card #${cardId} not found`);
 
     const prevVocab = getVocabState(card.lang, card.lemma, card.homograph);
@@ -2278,14 +2207,25 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
       [update.dueAt, update.stability, update.difficulty, now, cardId],
     );
 
-    const nextVocabStatus = mergeVocabStatusAfterReview(prevVocab.status, update.status);
-    if (nextVocabStatus !== prevVocab.status) {
-      execSql(
-        userDb,
-        "INSERT INTO vocab (lang, lemma, homograph, status, lookups, updated_at) VALUES (?, ?, ?, ?, 0, ?) "
-        + "ON CONFLICT(lang, lemma, homograph) DO UPDATE SET status = excluded.status, updated_at = excluded.updated_at",
-        [card.lang, card.lemma, card.homograph, nextVocabStatus, now],
-      );
+    if (card.kind === "form") {
+      // A form card trains the tracked grammar it carries (the optative, the dative), never the word.
+      const tracked = loadGrammarStatuses(card.lang);
+      for (const feat of grammarFeaturesOf(card.morph_ud ?? "")) {
+        const current = tracked[feat];
+        if (current === undefined) continue;
+        const next = mergeVocabStatusAfterReview(current, update.status);
+        if (next !== current) writeGrammarStatus(card.lang, feat, next);
+      }
+    } else {
+      const nextVocabStatus = mergeVocabStatusAfterReview(prevVocab.status, update.status);
+      if (nextVocabStatus !== prevVocab.status) {
+        execSql(
+          userDb,
+          "INSERT INTO vocab (lang, lemma, homograph, status, lookups, updated_at) VALUES (?, ?, ?, ?, 0, ?) "
+          + "ON CONFLICT(lang, lemma, homograph) DO UPDATE SET status = excluded.status, updated_at = excluded.updated_at",
+          [card.lang, card.lemma, card.homograph, nextVocabStatus, now],
+        );
+      }
     }
     return { ...update, dueReviewCount: getDueReviewCount() };
   },

@@ -14,8 +14,8 @@ import {
   wireManuscriptInteractions,
 } from "../manuscript";
 import { activeDisplayScript, applyDisplayScript, loadLanguagePack, readOriginalText } from "../packs";
-import type { AnalysisSummary } from "../protocol";
-import { esc, grammarChipTitle, renderRowHtml, renderWordPanelBody } from "../render";
+import type { AnalysisSummary, CardKind } from "../protocol";
+import { cardButtonLabel, esc, grammarChipTitle, renderRowHtml, renderWordPanelBody } from "../render";
 import {
   appState,
   getManuscriptEnabled,
@@ -459,6 +459,7 @@ export async function renderWorkView(
 
     const saveBtn = target.closest<HTMLButtonElement>("[data-save-card]");
     if (saveBtn) {
+      const kind = saveBtn.dataset.saveCard as CardKind;
       const existingId = Number(saveBtn.dataset.cardId);
       const otherCards = Number(saveBtn.dataset.otherCards ?? 0);
       if (existingId) {
@@ -466,7 +467,7 @@ export async function renderWorkView(
         delete saveBtn.dataset.cardId;
         saveBtn.classList.remove("is-saved");
         saveBtn.setAttribute("aria-pressed", "false");
-        saveBtn.textContent = otherCards > 0 ? `Save passage (${otherCards})` : "Save passage";
+        saveBtn.textContent = cardButtonLabel(kind, false, otherCards);
         appState.bootInfo.dueReviewCount = res.dueReviewCount;
         toast("Removed from review");
       } else {
@@ -478,19 +479,21 @@ export async function renderWorkView(
           workSlug: slug,
           cite: saveBtn.dataset.cite!,
           tokIdx: Number(saveBtn.dataset.tok),
+          kind,
           morphUd: saveBtn.dataset.morph || null,
         });
         saveBtn.dataset.cardId = String(res.card.id);
         saveBtn.classList.add("is-saved");
         saveBtn.setAttribute("aria-pressed", "true");
-        saveBtn.textContent = "✓ Saved";
+        saveBtn.textContent = cardButtonLabel(kind, true, otherCards);
         appState.bootInfo.dueReviewCount = res.dueReviewCount;
+        // Saving a word puts it in Learning (as the worker did); a form card leaves the word alone.
         const lemmaId = Number(saveBtn.dataset.lemmaId);
-        if (!Number.isNaN(lemmaId) && (vocabStatuses[lemmaId] ?? VOCAB_NEW) === VOCAB_NEW) {
+        if (kind === "word" && !Number.isNaN(lemmaId) && (vocabStatuses[lemmaId] ?? VOCAB_NEW) === VOCAB_NEW) {
           vocabStatuses[lemmaId] = VOCAB_LEARNING;
           refreshTokenMarks([lemmaId]);
         }
-        toast("Passage saved to review");
+        toast(kind === "word" ? "Word saved to review" : "Form saved to review: you will parse it");
       }
     }
   });
