@@ -2247,6 +2247,8 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
   .scholia-body {
     padding-bottom: calc(2.5rem + env(safe-area-inset-bottom, 0px));
   }
+  /* Room to scroll the last lines above the sheet. */
+  .desk.has-scholia .desk-main { padding-bottom: calc(min(60vh, 30rem) + 2rem); }
 }
 
 @media (max-width: 900px) {
