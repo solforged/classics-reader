@@ -352,6 +352,9 @@ mark { background: var(--hit); color: inherit; padding: 0 1px; }
 
 .mobile-only,
 .compact-reading-only { display: none; }
+/* chrome.ts wireTopbar sets is-compact when the reading controls don't fit beside the breadcrumbs. */
+.topbar.is-compact .wide-only { display: none !important; }
+.topbar.is-compact .compact-reading-only { display: inline-flex; align-items: center; }
 .icon-search { font-size: 1.08rem; line-height: 1; }
 
 /* Compact popover menu for reading layout, marks, reader navigation & theme */
@@ -2232,11 +2235,6 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
     border-bottom: 1px solid var(--border);
     padding-bottom: 1.4rem;
   }
-}
-
-@media (max-width: 860px) {
-  .wide-only { display: none !important; }
-  .compact-reading-only { display: inline-flex; align-items: center; }
 }
 
 @media (max-width: 760px) {
