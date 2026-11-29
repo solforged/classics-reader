@@ -50,7 +50,7 @@ import {
   type HydrationSpelling,
   type PackSqlQueryTarget,
 } from "../../src/lib/pack-wire";
-import type { Paradigm } from "../../src/lib/paradigm";
+import { isParadigmSpellingCompatible, type Paradigm } from "../../src/lib/paradigm";
 import { MOVED } from "../../src/sites/registry";
 import { searchSql } from "./search-sql";
 import type {
@@ -1836,7 +1836,7 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
       vocab,
       dict,
       partDicts,
-      paradigms: paras ?? [],
+      paradigms: paras.filter((p) => isParadigmSpellingCompatible(p, l.lemma)),
       byWork,
       totalPostings,
       concordance,
@@ -2719,8 +2719,7 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     for (let i = 0; i < maxScan && items.length < limit; i++) {
       const l = prioritized[i]!;
       const paras = await lookupMergedParadigms(corpusFile, langFile, l.fold);
-      if (!paras.length) continue;
-      const filtered = kind ? paras.filter((p) => p.kind === kind) : paras;
+      const filtered = paras.filter((p) => (!kind || p.kind === kind) && isParadigmSpellingCompatible(p, l.lemma));
       if (!filtered.length) continue;
 
       const wantedKinds = preferredKindsForUpos(l.upos);
