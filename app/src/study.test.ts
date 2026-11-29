@@ -126,7 +126,7 @@ describe("i+1 passage ranking", () => {
   test("surfaces 1–3 unknown-word passages ahead of 0-unknown and hard passages", () => {
     const known = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
     const rows = [
-      { rowId: 1, workId: 1, ord: 0, cite: "1", lemmasBlob: encodeIdList([1, 2, 3, 4, 5]) }, // 0 unknown (fluent)
+      { rowId: 1, workId: 1, ord: 0, cite: "1", lemmasBlob: encodeIdList([1, 2, 8, 9, 10]) }, // 0 unknown (fluent)
       { rowId: 2, workId: 1, ord: 1, cite: "2", lemmasBlob: encodeIdList([1, 2, 3, 4, 5, 6, 7, 20]) }, // 1 unknown (87.5% -> best i+1!)
       { rowId: 3, workId: 1, ord: 2, cite: "3", lemmasBlob: encodeIdList([1, 2, 20, 21, 22, 23, 24]) }, // 5 unknown (hard)
       { rowId: 4, workId: 1, ord: 3, cite: "4", lemmasBlob: encodeIdList([1, 2, 3, 4, 20, 21]) }, // 2 unknown (66.7% -> i+1)
@@ -136,12 +136,16 @@ describe("i+1 passage ranking", () => {
     expect(ranked[0]!.unknownIds).toEqual([20]);
   });
 
-  test("recommends a recurring formula once, at its first occurrence", () => {
+  test("recommends a recurring formula once, at its first occurrence, variants included", () => {
+    // וְ לְ יהוה אֶל אָמַר מֹשֶׁה: "And the LORD spoke unto Moses, saying".
     const formula = encodeIdList([1, 2, 3, 4, 5, 6]);
     const rows = [
       { rowId: 1, workId: 1, ord: 0, cite: "1", lemmasBlob: formula },
       { rowId: 2, workId: 1, ord: 1, cite: "2", lemmasBlob: encodeIdList([1, 2, 3, 7, 8]) },
       { rowId: 3, workId: 2, ord: 0, cite: "1", lemmasBlob: formula },
+      // "…unto me, saying" (אֲנִי for מֹשֶׁה) and "…unto Moses and unto Aaron, saying" (+ אַהֲרֹן).
+      { rowId: 4, workId: 3, ord: 0, cite: "2.2", lemmasBlob: encodeIdList([1, 2, 3, 4, 5, 9]) },
+      { rowId: 5, workId: 2, ord: 1, cite: "7.8", lemmasBlob: encodeIdList([1, 2, 3, 4, 5, 6, 10]) },
     ];
     expect(rankPassagesIPlusOne(rows, new Set()).map((r) => r.rowId)).toEqual([1, 2]);
   });

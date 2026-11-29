@@ -183,12 +183,12 @@ export function rankPassagesIPlusOne(
   const limit = options.limit ?? 30;
   const coldStart = knownLemmaIds.size === 0;
   const scored: ScoredPassage[] = [];
-  const lemmaKeys = new Map<number, string>();
+  const lemmaSets = new Map<number, Set<number>>();
 
   for (const row of rows) {
     const ids = decodeIdList(row.lemmasBlob);
     if (ids.length < minLemmas) continue;
-    lemmaKeys.set(row.rowId, ids.join(","));
+    lemmaSets.set(row.rowId, new Set(ids));
     const unknownIds: number[] = [];
     let idSum = 0;
     for (const id of ids) {
@@ -231,17 +231,28 @@ export function rankPassagesIPlusOne(
   }
 
   scored.sort((a, b) => a.score - b.score || a.rowId - b.rowId);
-  // Formulaic verses ("And the LORD spoke unto Moses, saying") recur with the same words: recommend them once.
-  const seen = new Set<string>();
+  // Formulaic verses recur with nearly the same words ("And the LORD spoke unto Moses, saying", "…unto me, saying",
+  // "…unto Moses and unto Aaron, saying"): a passage sharing most of its lemmas with one already picked is skipped.
   const picked: ScoredPassage[] = [];
+  const pickedSets: Set<number>[] = [];
   for (const p of scored) {
     if (picked.length >= limit) break;
-    const key = lemmaKeys.get(p.rowId)!;
-    if (seen.has(key)) continue;
-    seen.add(key);
+    const set = lemmaSets.get(p.rowId)!;
+    if (pickedSets.some((other) => overlap(set, other) >= FORMULA_OVERLAP)) continue;
+    pickedSets.push(set);
     picked.push(p);
   }
   return picked;
+}
+
+/** Jaccard overlap of two passages' lemma sets at which the later one only repeats the earlier formula: "And the LORD
+ * spoke unto Moses, saying" against "…unto me, saying" is 5 of 7, and against "And the LORD spake unto me" 5 of 8. */
+const FORMULA_OVERLAP = 0.6;
+
+function overlap(a: ReadonlySet<number>, b: ReadonlySet<number>): number {
+  let shared = 0;
+  for (const id of a) if (b.has(id)) shared++;
+  return shared / (a.size + b.size - shared);
 }
 
 // ---------------------------------------------------------------------------------------------------------------
