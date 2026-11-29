@@ -1,6 +1,6 @@
 // Bogdanov: Alexander Bogdanov's philosophical and organizational works in Russian beside new parallel
 // English translations: Empiriomonism (Books I–III, 1904–1906), beginning with Book I, Essay 1, and Tektology (the
-// third edition, 1925–1929), beginning with Chapters I–II.
+// third edition, 1925–1929), beginning with Chapters I–III.
 //
 // Structure. One collection per major work. Each Empiriomonism essay is one work, cited Book.Essay.Paragraph
 // ("Emp. 1.1.12" = Book I, Essay 1, Paragraph 12), with sections headed by their Roman numerals. Each Tektology chapter
@@ -31,7 +31,7 @@ export const site: ReaderSite = {
   eyebrow: "А. А. Богданов · Эмпириомонизм · Тектология",
   lede: "Alexander Bogdanov’s <i>Empiriomonism: Essays in Philosophy</i> (1904–1906), starting with the opening " +
     "sections of Book I, Essay 1 (<i>The Ideal of Cognition</i>), and his <i>Tektology: Universal Organizational " +
-    "Science</i>, starting with Chapters I–II, paragraph by paragraph beside new English translations. Click any Russian " +
+    "Science</i>, starting with Chapters I–III, paragraph by paragraph beside new English translations. Click any Russian " +
     "word for its stressed headword, lemma, grammar, Wiktionary entry, and Bogdanov’s terms.",
   credits: "Russian texts: A. A. Bogdanov, <i>Эмпириомонизм. Статьи по философии</i> (Books I–III, 1904–1906), " +
     "V. N. Sadovsky’s Respublika edition (Moscow, 2003), and <i>Тектология. Всеобщая организационная наука</i>, the " +
@@ -115,6 +115,23 @@ export const site: ReaderSite = {
         "less perfectly than the resistances they meet. Mathematics is the tektology of neutral complexes. Bogdanov " +
         "sets out the relativity of organizedness, tektology's symbolic and experimental methods, and its relation to " +
         "the special sciences, which it unifies and checks, and to philosophy, which it is to make superfluous.",
+      collection: "tektology",
+      group: TEKT_BOOK_ONE,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: { ru: TEKT_RUSSIAN, en: TEKT_ENGLISH },
+    },
+    {
+      slug: "tektology-3",
+      abbr: "Tekt. 3",
+      title: "Глава III. Основные организационные механизмы",
+      english: "Chapter III. The Basic Organizational Mechanisms",
+      summary: "The formative mechanism joins and separates. Conjugation of complexes yields chain connections " +
+        "through the linkages they share; ingression, joining through such a linkage, underlies cooperation, " +
+        "association and generalization, and so all cognition and the social bond of a common language and ideology. " +
+        "Disingression, the mutual paralysis of opposed activities, draws the boundaries that make complexes separate; " +
+        "every difference felt in experience is an incomplete one. The regulative mechanism is selection: conservative, " +
+        "which preserves or destroys forms as dynamic equilibria, and progressive, which increases or reduces a " +
+        "complex’s sum of activities.",
       collection: "tektology",
       group: TEKT_BOOK_ONE,
       levels: [{ name: "Paragraph", list: true, opening: true }],

@@ -17,7 +17,7 @@ export const UDPIPE_MODEL = "russian-syntagrus-ud-2.17-251125";
 export const KAIKKI_URL = "https://kaikki.org/dictionary/Russian/kaikki.org-dictionary-Russian.jsonl";
 
 /** SHA-256 of data/wiktionary.jsonl. */
-export const WIKTIONARY_SHA = "30d5552ad6bd734acdf63ab3601157cdb770341d1a727f3aa200a8f77dcf8328";
+export const WIKTIONARY_SHA = "0150a5bc60766377f4136f9cf97eb4474509bc5253113dba0905201a04ed0a0f";
 
 /** Cache path → [URL, SHA-256]. */
 export const SOURCES: Readonly<Record<string, readonly [string, string]>> = {
@@ -65,4 +65,16 @@ export const TEKTOLOGY_CONLLU_SHA: Readonly<Record<string, string>> = {
   "t2-3": "b093d3688de32b577425c2990f81fc8b43cc181d7061abef1758488c5f6f672f",
   "t2-4": "90d39511719e05f363c8ca65ec147cd1525fc3451346712a0d577fdb9186f955",
   "t2-5": "e28b68c08b54d6c5737317c55815358dab877932af0a4fc746a8fd493aa4bcd9",
+  "t3-1": "91f469a413bf3bf5b69cd0420a2d3c4916f226b73cd87b1cf3dc947a4273f09f",
+  "t3-2": "a9908c6e3aef42a5ab38d7abcd78e099da93f42c6ec72ef3e72310be364de734",
+  "t3-3": "c8a8f7b488ef9a7b52d16d12e37174b17c6f808018ac499d8105024afcef58d8",
+  "t3-4": "ff6af1ef380536564ab0c1fc88d2a45fa858ca17b42c3baf7fd160ff6f0e32f3",
+  "t3-5": "25291aec32d6e24bde3ea9a3d614e6e2d3b2529b81321f4767d2c7adb31b2fc6",
+  "t3-6": "9aaef6eb478756ad25559a62b48b522539ec81cb9054995db902c246b0921d32",
+  "t3-7": "d16fe7468095260c069564e14147a7e67772df94d26850f63e36dc96615e5782",
+  "t3-8": "d68cc20a0ff6bd93f8758abba776a9e22dab18105b87408aeec36049b9ed1e7f",
+  "t3-9": "3d722de18a3519fd15417cf82e0c08f88793c13a4d3e651c2bc2c51c5e90f02d",
+  "t3-10": "d99425d37abdcd590d3213198ffc9d8a6cfb5a21fa0e3f2b3295948eca68a246",
+  "t3-11": "754164e64e52008828ad1ff442d5c78448d7995cc28c0230c56143332f754aa0",
+  "t3-12": "70593cc7bba1ba8f7faeb31b3ce5cdd6ca88a908aaa56591c813935aecf1506a",
 };

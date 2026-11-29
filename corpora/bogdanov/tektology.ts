@@ -23,6 +23,7 @@ export const TEKTOLOGY_WORKS: readonly TektologyWork[] = [
   { slug: "tektology-1", chapter: 1, file: "tektologiya-1.fb2.zip", prefix: "Глава 1." },
   // The FB2 titles this chapter "Глава 2" only; its name, Основные понятия и методы, is in site.ts.
   { slug: "tektology-2", chapter: 2, file: "tektologiya-1.fb2.zip", prefix: "Глава 2" },
+  { slug: "tektology-3", chapter: 3, file: "tektologiya-1.fb2.zip", prefix: "Глава 3." },
 ];
 
 /** A tagging unit: one part (FB2 innermost section) of a chapter, "t1-3" = Chapter 1, part 3. */
@@ -33,7 +34,9 @@ export const unitId = (work: TektologyWork, part: number): string => `t${work.ch
  * once in the paragraph. They are stray characters and full stops, words broken at the old line ends, misread letters,
  * and the Greek and Latin words of Chapter I's etymologies, which the OCR turned to noise; those follow the readings
  * of Dudley's translation (1996) of the same text («mard», «rhag», «ταγ»). Paragraphs 42–43 break in mid-word («про-» |
- * «цессы»); the word moves into 43, so that the edition's paragraphs stay as they are.
+ * «цессы»); the word moves into 43, so that the edition's paragraphs stay as they are. From Chapter III on, each reading
+ * is collated with a second, independent digitization of the same 1989 book (traumlibrary.ru), which also shows where
+ * the FB2 has the better reading.
  */
 const FIXES: Readonly<Record<string, readonly (readonly [number, string, string])[]>> = {
   "tektology-1": [
@@ -116,6 +119,73 @@ const FIXES: Readonly<Record<string, readonly (readonly [number, string, string]
     [92, "точка зрения, проводилась", "точка зрения проводилась"],
     [97, "архи-тектурно", "архитектурно"],
   ],
+  // Collated with the traumlibrary text, which has every reading below. The Greek in 137–138, garbled in both, is the
+  // dictionary form of the words Bogdanov glosses. Where both texts agree on a slip (8 «стремлений и поле сознания»,
+  // 89 «цепью дезингрессии»), they are left as printed and the English follows the sense.
+  "tektology-3": [
+    [5, "про-изводно", "производно"],
+    [9, "конъюгацион-ных", "конъюгационных"],
+    [9, "тенденцией, И", "тенденцией. И"],
+    [12, "усилий вух", "усилий двух"],
+    [12, "известа;", "известна;"],
+    [13, "активно-стей", "активностей"],
+    [35, "X',", "X;"],
+    [35, "смерти людей о", "смерти людей, о"],
+    [52, "средство— «анализ»", "средство — «анализ»"],
+    [60, "нескольких ингрессии", "нескольких ингрессий"],
+    [63, "в йей", "в ней"],
+    [69, "легче, однако воспринимается", "легче, однако, воспринимается"],
+    [70, "активно-стей", "активностей"],
+    [75, "ингрес-сию", "ингрессию"],
+    [80, "ак-тивностям", "активностям"],
+    [83, "тектологи-ческой", "тектологической"],
+    [84, "т. е. полных дезингрессии", "т. е. полных дезингрессий"],
+    [93, "устраненные дезингрессий", "устраненные дезингрессии"],
+    [94, "дезорганиза-ционным", "дезорганизационным"],
+    [94, "распадающая", "распадающаяся"],
+    [95, "различным.? зависимости от выбора точки зрения.,", "различным в зависимости от выбора точки зрения."],
+    [95, "мещан-ско-консервативная", "мещанско-консервативная"],
+    [98, "«стерпится—слюбится»", "«стерпится — слюбится»"],
+    [99, "тек-тологических", "тектологических"],
+    [102, "всех радиации", "всех радиаций"],
+    [105, "дезин-грессия", "дезингрессия"],
+    [106, "не Объясняет", "не объясняет"],
+    [115, "дезин-грессии", "дезингрессии"],
+    [119, "дузингрессии", "дезингрессии"],
+    [122, "от-дельностями", "отдельностями"],
+    [122, "дезингрес-сий", "дезингрессий"],
+    [128, "ком-плесами", "комплексами"],
+    [129, "область полных дезингрессии", "область полных дезингрессий"],
+    [130, "новых ингрессии и дезингрессии", "новых ингрессий и дезингрессий"],
+    [132, "актив-ностей", "активностей"],
+    [137, "«n^avav»", "«πλανᾶν»"],
+    [138, "«титтсо»", "«τάττω»"],
+    [138, "«техсоу»", "«τέκτων»"],
+    [148, "то жр", "то же"],
+    [152, "ингрессивно-связан-ных", "ингрессивно-связанных"],
+    [153, "ингрес-сивной", "ингрессивной"],
+    // Neighbours indistinguishable, extremes distinct: the OCR read «С >» as «О».
+    [169, "А=В, В=С, О А", "А = В, В = С, С > А"],
+    [170, "эво-люционно", "эволюционно"],
+    [184, "тектологи-ческой", "тектологической"],
+    // The subject is «условия», plural.
+    [192, "найма играет", "найма играют"],
+    // «был бы гибелен» agrees with «деятель», not «вещество».
+    [195, "вещество, которые", "вещество, который"],
+    [203, "«любовь «и", "«любовь» и"],
+    [204, "центральной-для", "центральной для"],
+    [206, "некоторых гипертрофии", "некоторых гипертрофий"],
+    [218, "дезассими-ляции", "дезассимиляции"],
+    [223, "Очерь", "Очень"],
+    [224, "в Другую", "в другую"],
+    [224, "неблагоприятны, для", "неблагоприятны для"],
+    [225, "актив-ностей", "активностей"],
+    [228, "дезас-симиляции", "дезассимиляции"],
+    [237, "которых, тем самым", "которых тем самым"],
+    [239, "— ив практике", "— и в практике"],
+    [242, "оторваны, для", "оторваны для"],
+    [242, "тек-тологических", "тектологических"],
+  ],
 };
 
 /**
@@ -126,10 +196,15 @@ const FIXES: Readonly<Record<string, readonly (readonly [number, string, string]
 const MOVED_NOTES: Readonly<Record<string, readonly (readonly [number, number])[]>> = {
   // «В общих чертах такое доказательство…» documents the proof promised at the end of 91.
   "tektology-2": [[94, 91]],
+  // «В математическом анализе есть особый символ…» is the note on 238; traumlibrary sets it as a footnote.
+  "tektology-3": [[239, 238]],
 };
 
 /** Footnotes of the 1989 editors among Bogdanov's in the `n_` series; `c_` notes are all editorial commentary. */
-export const EDITORIAL_NOTES: ReadonlySet<string> = new Set([]);
+export const EDITORIAL_NOTES: ReadonlySet<string> = new Set([
+  // On «эманации» in Tekt. 3, signed «— Ред.».
+  "n_114",
+]);
 
 export const isEditorialNote = (id: string): boolean => id.startsWith("c_") || EDITORIAL_NOTES.has(id);
 
