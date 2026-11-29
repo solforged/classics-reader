@@ -86,18 +86,19 @@ function renderSourceUnit(
   const label = u.label && !isRedundantStanzaLabel(u.label, rowCite, labeledStanzaCount)
     ? `<span class="slabel">${esc(u.label)}</span>`
     : "";
+  const speaker = u.speaker ? `<span class="speaker">${esc(u.speaker)}</span>` : "";
   // Verse of two hemistichs (Arabic, Persian): the halves of a line stand apart, numbered or not.
   const line = (l: Piece[]): string => u.hemistichs ? `<span class="hemi">${renderPieces(l, (s) => esc(s).replace(HEMISTICH_BREAK, HEMISTICH_GAP))}</span>` : pieces(l);
   if (u.firstLine !== undefined) {
     const first = u.firstLine;
-    return `<div class="stanza stichic">${label}${u.lines.map((l, i) => {
+    return `<div class="stanza stichic">${label}${speaker}${u.lines.map((l, i) => {
       const n = first + i;
       const dupGutter = i === 0 && (rowCite === String(n) || rowCite.endsWith(`.${n}`));
       return `<div class="l" data-n="${n}">${n % 5 || dupGutter ? "" : `<span class="lnum" aria-hidden="true">${n}</span>`}${line(l)}</div>`;
     }).join("")}</div>`;
   }
-  if (u.hemistichs) return `<div class="stanza stichic">${label}${u.lines.map((l) => `<div class="l">${line(l)}</div>`).join("")}</div>`;
-  return `<div class="stanza">${label}${u.lines.map((l) => `<div class="l">${pieces(l)}</div>`).join("")}</div>`;
+  if (u.hemistichs) return `<div class="stanza stichic">${label}${speaker}${u.lines.map((l) => `<div class="l">${line(l)}</div>`).join("")}</div>`;
+  return `<div class="stanza">${label}${speaker}${u.lines.map((l) => `<div class="l">${pieces(l)}</div>`).join("")}</div>`;
 }
 
 const plainTrText = (s: string): string =>
@@ -118,8 +119,9 @@ function renderTextUnit(u: Omit<TextUnit, "key">, rowCite: string, labeledStanza
   const label = u.label && !isRedundantStanzaLabel(u.label, rowCite, labeledStanzaCount)
     ? `<span class="slabel">${esc(u.label)}</span>`
     : "";
-  return `<div class="${u.stichic ? "stanza stichic" : "stanza"}">${label}${u.lines.map((l, i) =>
-    `<div class="l">${i ? "" : speakerCue(u)}${plainTrText(l)}</div>`).join("")}${notes}</div>`;
+  const speaker = u.speaker ? `<span class="speaker">${esc(u.speaker)}</span>` : "";
+  return `<div class="${u.stichic ? "stanza stichic" : "stanza"}">${label}${speaker}${u.lines.map((l) =>
+    `<div class="l">${plainTrText(l)}</div>`).join("")}${notes}</div>`;
 }
 
 export function renderRowHtml(

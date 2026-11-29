@@ -66,6 +66,27 @@ export function buildWorkOutline(
     return outline;
   }
 
+  // Verse works divided by standalone scene/section heading rows (e.g. drama cited continuously by line number).
+  const hasVerse = rows.some((r) => r.firstLine !== undefined);
+  if (hasVerse) {
+    const headings: OutlineItem[] = [];
+    for (let i = 0; i < rows.length; i++) {
+      const r = rows[i]!;
+      if (!r.headText || r.firstLine !== undefined) continue;
+      let num = "";
+      for (let j = i + 1; j < rows.length; j++) {
+        const next = rows[j]!;
+        if (next.headText && next.firstLine === undefined) break;
+        if (next.firstLine !== undefined) {
+          num = String(next.firstLine);
+          break;
+        }
+      }
+      headings.push({ id: r.id, ord: r.ord, num, text: r.headText });
+    }
+    if (headings.length) return headings;
+  }
+
   let maxLines = 0;
   const candidates: OutlineItem[] = [];
   for (const r of rows) {

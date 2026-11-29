@@ -228,6 +228,21 @@ describe("web shell pure HTML renderers", () => {
     expect(html).toContain("All states.");
   });
 
+  test("renderRowHtml renders speaker cues above numbered verse on both source and translation sides", () => {
+    const row: DecodedRow = {
+      id: 2,
+      ord: 1,
+      cite: "354",
+      continues: false,
+      sourceUnits: [{ kind: "stanza", firstLine: 354, speaker: "Faust", lines: [[["Habe", [1]], " nun, ach!"], [["Philosophie", [2]]]] }],
+      translationSides: [[{ kind: "stanza", stichic: true, speaker: "Faust", lines: ["I’ve studied now Philosophy", "And Jurisprudence, Medicine,—"] }]],
+    };
+    const html = renderRowHtml(row, site, itaPack, ["it", "en"], {}, {}, false, UNLISTED);
+    expect(html).toContain('<div class="stanza stichic"><span class="speaker">Faust</span><div class="l" data-n="354">');
+    expect(html).toContain('<div class="stanza stichic"><span class="speaker">Faust</span><div class="l">I’ve studied now Philosophy</div>');
+    expect(html).toContain('<div class="l" data-n="355"><span class="lnum" aria-hidden="true">355</span>');
+  });
+
   test("renderWordPanelBody includes morphology, vocab pills, save button, and dictionary HTML", () => {
     const html = renderWordPanelBody({
       readerId: "machiavelli",
