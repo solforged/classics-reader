@@ -79,6 +79,9 @@ export const pindar: Collection = {
       credit: "Diane Arnson Svarlien’s note to her translation (1990), via the Perseus Digital Library.",
       introLabel: "About this ode",
     },
+    sourceNotes: {
+      e: `<span class="badge" title="Tagged automatically by GLAUx 2.1 and not checked word by word">machine-tagged</span>`,
+    },
   },
   groups: GROUPS,
   credits: "Pindar: Sir John Sandys’s Loeb text (1915), public domain, via the Perseus Digital Library; annotation from " +

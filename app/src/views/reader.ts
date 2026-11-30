@@ -457,6 +457,7 @@ export async function renderWorkView(
       cards: result.cards,
       grammar: grammarStatuses,
       showTranslit,
+      sourceNotes: collection?.sourceNotes ? { ...meta.site.sourceNotes, ...collection.sourceNotes } : meta.site.sourceNotes,
     });
     applyDisplayScript(scholiaEl, readerId, pack);
   };

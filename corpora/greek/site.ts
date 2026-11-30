@@ -26,7 +26,9 @@ export const site: ReaderSite = {
     "Peloponnesian War, Xenophon’s Hellenica and Anabasis, all of Plutarch’s Parallel Lives, Epictetus’s Discourses and Enchiridion as Arrian recorded them, Marcus Aurelius’s Meditations, and the prologue and first " +
     "twelve books of Anna Komnene’s Alexiad. Click any Greek word for its lemma, grammar and dictionary entries: " +
     "Autenrieth’s Homeric Dictionary for Homer’s words, the Middle Liddell and the LSJ. Homer and Hesiod use " +
-    "hand-annotated Perseus treebank data; the Alexiad’s annotation is a tagger’s, not checked word by word.",
+    "hand-annotated Perseus treebank data; Herodotus, Thucydides, Xenophon’s Hellenica and Plutarch use partly " +
+    "hand-checked GLAUx data; Pindar, Xenophon’s Anabasis, Epictetus and Marcus Aurelius use automatic GLAUx " +
+    "tagging; and the Alexiad is tagged by UDPipe 2 and Morpheus, checked by hand only where doubtful.",
   credits: `${COLLECTIONS.map((c) => c.credits).join(" ")} Perseus’s encodings are ${CC_BY_SA}. Dictionaries: ` +
     "Autenrieth’s <i>Homeric Dictionary</i> (1891), as Perseus publishes it; the Middle Liddell (1889) and Liddell, " +
     `Scott and Jones’s <i>Greek-English Lexicon</i> (1940), Perseus’s editions, ${CC_BY_SA}.`,

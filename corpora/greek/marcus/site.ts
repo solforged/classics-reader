@@ -57,6 +57,9 @@ export const marcus: Collection = {
     title: "Marcus Aurelius",
     subtitle: "Μάρκος Αὐρήλιος · Τὰ εἰς ἑαυτόν · the Meditations",
     notes: { credit: "George Long’s note to his translation (1862), via English Wikisource.", introLabel: "About this book" },
+    sourceNotes: {
+      e: `<span class="badge" title="Tagged automatically by GLAUx 2.1 and not checked word by word">machine-tagged</span>`,
+    },
   },
   groups: GROUPS,
   credits: "Marcus Aurelius: Jan Hendrik Leopold’s Teubner text (1908), public domain, via the Perseus Digital " +

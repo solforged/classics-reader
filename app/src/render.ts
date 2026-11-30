@@ -407,10 +407,13 @@ export interface WordPanelRenderInput {
   grammar?: Readonly<Record<string, VocabStatus>>;
   /** Show the stored spelling (e.g. IAST) quietly beside display-script text (e.g. Devanagari). */
   showTranslit?: boolean;
+  /** Effective per-analysis source badges (merges collection overrides over site.sourceNotes). */
+  sourceNotes?: Readonly<Record<string, string>>;
 }
 
 export function renderWordPanelBody(input: WordPanelRenderInput): string {
-  const { readerId, workSlug, cite, tokIdx, word, contextGloss, site, pack, analyses, dicts, partDicts, paradigms, vocab, cards, grammar, showTranslit } = input;
+  const { readerId, workSlug, cite, tokIdx, word, contextGloss, site, pack, analyses, dicts, partDicts, paradigms, vocab, cards, grammar, showTranslit, sourceNotes } = input;
+  const sourceBadges = sourceNotes ?? site.sourceNotes;
   const glossHtml = contextGloss ? `<p lang="en"><strong>In context:</strong> ${esc(contextGloss)}</p>` : "";
   if (!analyses.length) {
     const q = encodeURIComponent(word);
@@ -500,7 +503,7 @@ export function renderWordPanelBody(input: WordPanelRenderInput): string {
       : (lookups > 0 ? `<div class="meta">looked up ${lookups}×</div>` : "");
 
     return `<div class="an" data-i="${i}">
-      ${seg}<div><span class="lemma" lang="${esc(pack.code)}"><a href="${lemmaHref}">${esc(first.lemma)}</a></span>${readingTag} <span class="pos">${esc(pos)}</span>${site.sourceNotes[first.src] ?? ""}</div>
+      ${seg}<div><span class="lemma" lang="${esc(pack.code)}"><a href="${lemmaHref}">${esc(first.lemma)}</a></span>${readingTag} <span class="pos">${esc(pos)}</span>${sourceBadges[first.src] ?? ""}</div>
       ${renderReadingsHtml(readings, pack)}
       ${props.length ? `<div class="props">${esc(props.join(" · "))}</div>` : ""}
       ${grammar ? renderGrammarChips(readings.map((r) => r.morph), pack, grammar) : ""}

@@ -26,7 +26,8 @@ export const site: ReaderSite = {
     "and his revision of the Gospels, with the older Latin of the books he left as he found them, each verse beside " +
     "the Douay-Rheims, the English translation made from the Vulgate itself. Click any word for its lemma and grammar, " +
     "its Wiktionary entry, and in the New Testament the Greek word it translates, in the Old the Hebrew word and the " +
-    "Septuagint’s in the same place.",
+    "Septuagint’s in the same place. The New Testament uses PROIEL’s reviewed treebank annotation; the Old Testament " +
+    "(and verses PROIEL lacks) is machine-tagged by UDPipe 2.",
   credits: "Latin text and annotation of the New Testament: the PROIEL treebank’s Vulgate (Dag Haug and others), after " +
     "the electronic text of the Bible Foundation and On-Line Book Initiative as Perseus published it, " +
     `${CC_BY_NC_SA}. The Old Testament and the verses the treebank lacks: the Clementine Vulgate (public domain) via ` +

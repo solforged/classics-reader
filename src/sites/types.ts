@@ -65,6 +65,8 @@ export interface CollectionInfo {
   intro?: string;
   /** Translator's notes of this collection's English, in place of the site's (ReaderSite.notes). */
   notes?: NotesInfo;
+  /** Badge (HTML) after the lemma of an analysis for this collection, overriding ReaderSite.sourceNotes. */
+  sourceNotes?: Readonly<Record<string, string>>;
 }
 
 /** How a translation's notes and work introductions are labelled. */
