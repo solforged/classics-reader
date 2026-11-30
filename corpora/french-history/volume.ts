@@ -13,6 +13,16 @@ interface Layout {
   headings: Readonly<Partial<Record<string, readonly string[]>>>;
   /** Printed endnotes, numbered 1 to notes. */
   notes: number;
+  /**
+   * Older (2007) transcriptions: plain-text license blocks in <pre>, endnotes as body paragraphs
+   * anchored #noteN after the contents, and editorial matter to leave out of the printed rows.
+   */
+  legacy?: {
+    /** Opening of the transcriber's note, which is not printed text. */
+    transcriberNote: string;
+    /** Openings of printed paragraphs whose <p> tag the transcription omits. */
+    bareParagraphs: readonly string[];
+  };
 }
 
 // Selector IDs identify page anchors, not links to those pages.
@@ -71,8 +81,37 @@ export const layouts: Readonly<Record<Tome, Layout>> = {
     },
     notes: 515,
   },
+  // Tome III opens mid-book too: Livre IV continues from tome II's chapter V.
+  3: {
+    sections: [
+      ["michelet-t3-front", null],
+      ["michelet-t3-l4-c6", "h1:has(+ h3 #page001)"],
+      ["michelet-t3-l4-c7", "h3:has(#page059)"],
+      ["michelet-t3-l4-c8", "h3:has(#page116)"],
+      ["michelet-t3-l4-supplement", "h3:has(#page196)"],
+      ["michelet-t3-l5-c1", "h2:has(#page235)"],
+      ["michelet-t3-l5-c2", "h3:has(#page263)"],
+      ["michelet-t3-contents", "h2:has(+ span #page335)"],
+    ],
+    headings: {
+      "michelet-t3-l4-c6": ["HISTOIRE DE FRANCE", "CHAPITRE VI", "1200. INNOCENT III. — LE PAPE PRÉVAUT PAR LES ARMES DES FRANÇAIS DU NORD, SUR LE ROI D'ANGLETERRE ET L'EMPEREUR D'ALLEMAGNE, SUR L'EMPIRE GREC ET SUR LES ALBIGEOIS. — GRANDEUR DU ROI DE FRANCE.", "1180-1204"],
+      "michelet-t3-l4-c7": ["CHAPITRE VII", "RUINE DE JEAN. — DÉFAITE DE L'EMPEREUR. — GUERRE DES ALBIGEOIS. — GRANDEUR DU ROI DE FRANCE", "1204-1216"],
+      "michelet-t3-l4-c8": ["CHAPITRE VIII", "PREMIÈRE MOITIÉ DU XIIIe SIÈCLE — MYSTICISME — LOUIS IX — SAINTETÉ DU ROI DE FRANCE", "1218-1270"],
+      "michelet-t3-l4-supplement": ["ÉCLAIRCISSEMENTS", "LUTTE DES MENDIANTS DE L'UNIVERSITÉ — SAINT THOMAS — DOUTES DE SAINT LOUIS — LA PASSION, COMME PRINCIPE D'ART AU MOYEN ÂGE."],
+      "michelet-t3-l5-c1": ["LIVRE V", "CHAPITRE PREMIER", "VÊPRES SICILIENNES", "1270-1299"],
+      "michelet-t3-l5-c2": ["CHAPITRE II", "PHILIPPE LE BEL — BONIFACE VIII", "1285-1304"],
+    },
+    notes: 390,
+    legacy: {
+      transcriberNote: "[Notes au lecteur de ce fichier digital.",
+      bareParagraphs: ["La mort d'Henri II fut un malheur pour Philippe;"],
+    },
+  },
 };
 
+const inlineTags = ["a", "b", "cite", "em", "i", "span", "sup"];
+/** The paragraph that opens each endnote in a legacy transcription. */
+export const legacyNoteStart = 'p:has(> a[id^="note"]:not([id^="notetag"]):first-child)';
 const blank = (node: AnyNode) => node.type === "comment" || (node.type === "text" && !node.data.trim());
 const prose = (s: string) => s.replace(/\s+/gu, " ").trim();
 const lines = (s: string) => s.split("\n").map(prose).join("\n").trim();
@@ -87,7 +126,7 @@ function inline(node: AnyNode, slug: string): string {
   if (node.type === "comment") return "";
   if (node.type !== "tag") return unexpected(slug, node);
   if (node.name === "br") return "\n";
-  if (!["a", "b", "cite", "em", "i", "span", "sup"].includes(node.name)) return unexpected(slug, node);
+  if (!inlineTags.includes(node.name)) return unexpected(slug, node);
   const text = inlineChildren(node, slug);
   if (node.name === "span" && hasClass(node, "pagenum")) {
     if (!/^\(p\. (?:[ivxlcdm]+|\d+)\)$/u.test(prose(text))) throw new Error(`${slug}: unexpected page marker ${JSON.stringify(text)}`);
@@ -118,7 +157,7 @@ function listRows(list: Element, slug: string, append: (text: string) => void): 
 
 /** Extract the printed text of one tome, excluding its endnote apparatus. Does not mutate the DOM. */
 export function extractVolume($: CheerioAPI, tome: Tome): Array<{ slug: string; rows: Array<{ id: number; fr: string }> }> {
-  const { sections, headings: volumeHeadings } = layouts[tome];
+  const { sections, headings: volumeHeadings, legacy } = layouts[tome];
   const pg = `PG ${TOMES[tome].ebook}`;
   const matchingTag = (node: AnyNode | undefined, selector: string): Element | undefined =>
     node?.type === "tag" && $(node).is(selector) ? node : undefined;
@@ -127,21 +166,42 @@ export function extractVolume($: CheerioAPI, tome: Tome): Array<{ slug: string; 
   // Drop empty navigation anchors between blocks (tome II): they carry no printed text.
   const nodes = body.contents().toArray().filter(node => !blank(node) &&
     !(node.type === "tag" && node.name === "a" && !!node.attribs.id && node.children.every(blank)));
-  const start = matchingTag(nodes.shift(), "div");
-  const end = matchingTag(nodes.pop(), "div");
-  if (!start || prose($(start).text()) !== `*** START OF THE PROJECT GUTENBERG EBOOK ${TOMES[tome].ebook} ***` ||
-      !end || prose($(end).text()) !== `*** END OF THE PROJECT GUTENBERG EBOOK ${TOMES[tome].ebook} ***`) {
-    throw new Error(`${pg}: unexpected Gutenberg wrapper`);
+  if (legacy) {
+    const start = matchingTag(nodes.shift(), "pre");
+    const end = matchingTag(nodes.pop(), "pre");
+    // The license header also carries the producers' credit.
+    const header = start && prose($(start).text());
+    if (!header?.includes(`[EBook #${TOMES[tome].ebook}]`) || !header.includes("*** START OF THIS PROJECT GUTENBERG EBOOK HISTOIRE DE FRANCE ***") ||
+        !end || !prose($(end).text()).startsWith("End of the Project Gutenberg EBook of Histoire de France")) {
+      throw new Error(`${pg}: unexpected Gutenberg wrapper`);
+    }
+    // The endnotes run from note 1 to the end; extractEndnotes reads them.
+    const notes = nodes.findIndex(node => matchingTag(node, legacyNoteStart));
+    if (notes < 0 || nodes.slice(notes).some(node => !matchingTag(node, "p, div.poem"))) {
+      throw new Error(`${pg}: expected the terminal endnotes`);
+    }
+    nodes.splice(notes);
+    const note = nodes.findIndex(node => matchingTag(node, "p") && prose($(node).text()).startsWith(legacy.transcriberNote));
+    if (note < 0) throw new Error(`${pg}: missing transcriber's note`);
+    nodes.splice(note, 1);
+  } else {
+    const start = matchingTag(nodes.shift(), "div");
+    const end = matchingTag(nodes.pop(), "div");
+    if (!start || prose($(start).text()) !== `*** START OF THE PROJECT GUTENBERG EBOOK ${TOMES[tome].ebook} ***` ||
+        !end || prose($(end).text()) !== `*** END OF THE PROJECT GUTENBERG EBOOK ${TOMES[tome].ebook} ***`) {
+      throw new Error(`${pg}: unexpected Gutenberg wrapper`);
+    }
+    // Do not hide unrecognized trailing material by truncating everything after a Notes heading.
+    const notes = matchingTag(nodes.pop(), "div.footnote");
+    const notesHeading = matchingTag(nodes.pop(), "h2");
+    if (!notes || !notesHeading || prose($(notesHeading).text()) !== "Notes") {
+      throw new Error(`${pg}: expected the terminal Notes block`);
+    }
   }
-  // Do not hide unrecognized trailing material by truncating everything after a Notes heading.
-  const notes = matchingTag(nodes.pop(), "div.footnote");
-  const notesHeading = matchingTag(nodes.pop(), "h2");
-  if (!notes || !notesHeading || prose($(notesHeading).text()) !== "Notes") {
-    throw new Error(`${pg}: expected the terminal Notes block`);
-  }
+  const bare = new Set(legacy?.bareParagraphs);
 
   let cursor = 0;
-  return sections.map(([slug, selector], section) => {
+  const volume = sections.map(([slug, selector], section) => {
     const rows: Array<{ id: number; fr: string }> = [];
     const append = (text: string) => {
       const fr = lines(text);
@@ -153,7 +213,7 @@ export function extractVolume($: CheerioAPI, tome: Tome): Array<{ slug: string; 
       const headings = volumeHeadings[slug];
       if (headings) {
         for (const expected of headings) {
-          const node = matchingTag(nodes[cursor++], "p, h1, h2, h3");
+          const node = matchingTag(nodes[cursor++], "p, h1, h2, h3, h4");
           if (!node || lines(inlineChildren(node, slug)) !== expected) {
             throw new Error(`${slug}: expected metadata heading ${JSON.stringify(expected)}`);
           }
@@ -168,8 +228,23 @@ export function extractVolume($: CheerioAPI, tome: Tome): Array<{ slug: string; 
     for (;; cursor++) {
       const node = nodes[cursor];
       if (!node || (next && matchingTag(node, next))) break;
+      if (node.type === "text") {
+        // A printed paragraph without its <p>: gather it up to the next block.
+        const opening = [...bare].find(text => prose(node.data).startsWith(text));
+        if (!opening) return unexpected(slug, node);
+        bare.delete(opening);
+        let text = "";
+        for (; nodes[cursor] && (nodes[cursor]!.type === "text" || (nodes[cursor]!.type === "tag" && inlineTags.includes((nodes[cursor] as Element).name))); cursor++) {
+          text += inline(nodes[cursor]!, slug);
+        }
+        cursor--;
+        append(text);
+        continue;
+      }
       if (node.type !== "tag") return unexpected(slug, node);
-      if (["p", "h1", "h5"].includes(node.name)) append(inlineChildren(node, slug));
+      if (node.name === "p" && hasClass(node, "index")) inlineChildren(node, slug).split("\n").forEach(append);
+      else if (/^h[1-6]$/u.test(node.name) || node.name === "p") append(inlineChildren(node, slug));
+      else if (node.name === "span" && hasClass(node, "pagenum")) inline(node, slug);
       else if (node.name === "ul") listRows(node, slug, append);
       else if (node.name === "div" && hasClass(node, "index")) {
         for (const block of node.children) {
@@ -195,4 +270,6 @@ export function extractVolume($: CheerioAPI, tome: Tome): Array<{ slug: string; 
     if (!rows.length) throw new Error(`${slug}: no printed rows`);
     return { slug, rows };
   });
+  if (bare.size) throw new Error(`${pg}: missing bare paragraph ${JSON.stringify([...bare][0])}`);
+  return volume;
 }

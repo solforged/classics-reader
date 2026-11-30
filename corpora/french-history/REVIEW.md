@@ -12,3 +12,14 @@ In tome II, each division has had one AI-assisted check against the pinned Frenc
 - **Livre IV, chapitre IV** (60 rows, notes 382–442): 16 proposed, 16 applied, plus two fixes from the check’s doubts. Doubtful: *contre les hommes* (¶14, perhaps *comme*); notes 428–431 seem shifted by one; *Chart. ann. 1115* under Louis VII (note 441).
 - **Livre IV, chapitre V** (107 rows, notes 443–515): 23 proposed, 23 applied, plus two factual reader’s notes the check suggested (¶78, ¶87). Doubtful: *Henri VI* (¶86), *Dès 1214* (¶24), *Briakspear* beside *Breakspear* (¶29, ¶38).
 - **Contents** (218 rows): 10 proposed, 10 applied. The entries keep the printed page numbers and use the chapters’ names; *Kenterbury* is Canterbury, as in the chapters.
+
+## Tome III transcription
+
+The 2007 transcription of tome III opens with a transcriber’s note, which the rows leave out. It reports three changes:
+
+- The symbol printed as “P. 2” in note 17 is illegible in the book.
+- Unmatched closing quotation marks on pages 65 and 67 were removed.
+- The call to note 133 was moved from page 130 to page 129, after note 132.
+
+Its contents give page references only as links, so the rows omit them. One printed paragraph in chapter VI lacks its paragraph tag; [volume.ts](volume.ts) names it.
+

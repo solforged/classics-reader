@@ -1,6 +1,8 @@
 import type { CheerioAPI } from "cheerio";
 import type { AnyNode, Element } from "domhandler";
 import { hasClass } from "../../scripts/core/html";
+import type { Tome } from "./sources";
+import { layouts, legacyNoteStart } from "./volume";
 
 const definition = '[id^="footnote"]:not([id^="footnotetag"]), [name^="footnote"]:not([name^="footnotetag"])';
 const backlink = 'a[href^="#footnotetag"]';
@@ -16,11 +18,11 @@ function elements(parent: Element, allowed: string[], context: string): Element[
   });
 }
 
-function blockText(nodes: AnyNode[]): string {
+function blockText(nodes: AnyNode[], skip?: AnyNode): string {
   const fragments: string[] = [];
   function visit(node: AnyNode): void {
     if (node.type === "text") fragments.push(node.data.replace(/\s+/gu, " "));
-    else if (node.type === "tag" && !hasClass(node, "pagenum")) {
+    else if (node.type === "tag" && !hasClass(node, "pagenum") && node !== skip) {
       if (node.name === "br") fragments.push("\n");
       else node.children.forEach(visit);
     }
@@ -56,8 +58,60 @@ function tableBlock(table: Element, context: string): string {
   return `{${caption === undefined ? "" : `"caption":${JSON.stringify(caption)},`}"rows":[\n${rows.join(",\n")}\n]}`;
 }
 
-/** Extract PG 47969's endnotes as printed, not as numbered by position or by note call. */
-export function extractEndnotes($: CheerioAPI): Map<string, string[]> {
+/**
+ * Read a legacy transcription's endnotes: body paragraphs from note 1 to the end, each opening with
+ * an anchor and a "Note N:" label, some closing with a "(retour)" link. Neither is printed text.
+ */
+function legacyEndnotes($: CheerioAPI): Map<string, string[]> {
+  const body = $("body")[0]!;
+  const start = significant(body.children).findIndex(node => $(node).is(legacyNoteStart));
+  const markers = new Set($('[id^="note"]:not([id^="notetag"]), a[href^="#notetag"]').toArray());
+  const notes = new Map<string, string[]>();
+  let blocks: string[] | undefined;
+  let n = "";
+  if (start < 0) throw new Error("No endnotes found");
+  for (const block of significant(body.children).slice(start)) {
+    if (block.type === "tag" && block.name === "pre" && block === body.children.findLast(c => c.type === "tag")) break;
+    if (block.type !== "tag") throw new Error(`Endnote ${n}: stray text`);
+    let children = significant(block.children);
+    if ($(block).is(legacyNoteStart)) {
+      const [anchor, label] = children;
+      const id = anchor?.type === "tag" ? anchor.attribs.id : undefined;
+      n = /^note([1-9]\d*)$/u.exec(id ?? "")?.[1] ?? "";
+      if (!n || anchor?.type !== "tag" || anchor.attribs.name !== id || significant(anchor.children).length ||
+          label?.type !== "tag" || label.name !== "b" || prose($(label).text()) !== `Note ${n}:`) {
+        throw new Error(`Endnote after ${notes.size}: malformed anchor or label`);
+      }
+      if (notes.has(n)) throw new Error(`Duplicate endnote ${n}`);
+      markers.delete(anchor);
+      blocks = [];
+      notes.set(n, blocks);
+      children = children.slice(2);
+    }
+    if (!blocks) throw new Error("Stray block before first endnote");
+    // The backlink closes the note's last block, sometimes inside a closing span.
+    const links = $(block).find('a[href^="#notetag"]').toArray();
+    const back = links[0];
+    if (back) {
+      if (links.length > 1 || block.name !== "p" || $(back).attr("href") !== `#notetag${n}` ||
+          blockText(children).replace(/\s*\(retour\)$/u, "") !== blockText(children, back)) throw new Error(`Endnote ${n}: invalid backlink`);
+      markers.delete(back);
+    }
+    const texts = block.name === "p" ? [blockText(children, back)]
+      : block.name === "div" && hasClass(block, "poem") ? elements(block, ["p"], `Endnote ${n}`).map(p => blockText(p.children))
+      : [];
+    if (!texts.length) throw new Error(`Endnote ${n}: unsupported <${block.name}>`);
+    for (const text of texts) if (text) blocks.push(text);
+  }
+  const [stray] = markers;
+  if (stray) throw new Error(`Stray endnote marker: ${$(stray).attr("id") ?? $(stray).attr("href")}`);
+  for (const [n, texts] of notes) if (!texts.length) throw new Error(`Endnote ${n}: missing body`);
+  return notes;
+}
+
+/** Extract a tome's endnotes as printed, not as numbered by position or by note call. */
+export function extractEndnotes($: CheerioAPI, tome: Tome): Map<string, string[]> {
+  if (layouts[tome].legacy) return legacyEndnotes($);
   const section = $("div.footnote");
   if (section.length !== 1) throw new Error(`Expected one endnote section, found ${section.length}`);
   const markers = new Set($(definition + ", " + backlink).toArray());

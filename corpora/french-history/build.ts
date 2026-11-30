@@ -20,9 +20,11 @@ for (const tome of tomeNumbers) {
   const bytes = await Bun.file(join(cacheDir(site.id), file)).bytes();
   const sha = new Bun.CryptoHasher("sha256").update(bytes).digest("hex");
   if (sha !== TOMES[tome].sha) throw new Error(`${file}: SHA-256 ${sha}, expected ${TOMES[tome].sha}; check the edition before rebuilding`);
-  const $ = load(new TextDecoder().decode(bytes));
+  // Older transcriptions declare ISO-8859-1.
+  const charset = /<meta[^>]*charset=([\w-]+)/iu.exec(new TextDecoder("ascii").decode(bytes.subarray(0, 1024)))?.[1] ?? "utf-8";
+  const $ = load(new TextDecoder(charset).decode(bytes));
   const volume = extractVolume($, tome);
-  const frenchNotes = extractEndnotes($);
+  const frenchNotes = extractEndnotes($, tome);
   const noteCount = layouts[tome].notes;
   if (frenchNotes.size !== noteCount) throw new Error(`${file}: expected ${noteCount} French endnotes, found ${frenchNotes.size}`);
   for (let n = 1; n <= noteCount; n++) {
@@ -40,7 +42,7 @@ for (const tome of tomeNumbers) {
     siteSlugs: site.works.filter(w => w.slug.startsWith(prefix)).map(w => w.slug),
     frenchHeadings: layouts[tome].headings,
     englishHeadings: Object.fromEntries(Object.entries(englishHeadings).filter(([slug]) => slug.startsWith(prefix))),
-    noteCalls: extractNoteCalls($), frenchNotes,
+    noteCalls: extractNoteCalls($, layouts[tome].legacy ? "note" : "footnote"), frenchNotes,
     englishNotes: dataFiles.includes(noteFile) ? await Bun.file(join(data, noteFile)).text() : "{}",
   }));
 }
