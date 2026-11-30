@@ -1,0 +1,2978 @@
+# generator = UDPipe 2, https://lindat.mff.cuni.cz/services/udpipe
+# udpipe_model = russian-syntagrus-ud-2.17-251125
+# udpipe_model_licence = CC BY-NC-SA
+# unit = people-and-revolution
+# par = 1
+# sent_id = people-and-revolution-p1-s1
+# text = Мы говорили в прошлый раз, при каких условиях народ наш может превратиться из возможной революционной силы в действительную, из возможного революционера — в революционера реального.
+1	Мы	мы	PRON	_	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	говорили	говорить	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+3	в	в	ADP	_	_	_	_	_	_
+4	прошлый	прошлый	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+5	раз	раз	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	при	при	ADP	_	_	_	_	_	_
+8	каких	какой	DET	_	Case=Loc|Number=Plur|PronType=Int,Rel	_	_	_	_
+9	условиях	условие	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Plur	_	_	_	_
+10	народ	народ	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+11	наш	наш	DET	_	Case=Nom|Gender=Masc|Number=Sing|Poss=Yes|PronType=Prs	_	_	_	_
+12	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+13	превратиться	превратиться	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Mid	_	_	_	_
+14	из	из	ADP	_	_	_	_	_	_
+15	возможной	возможный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+16	революционной	революционный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+17	силы	сила	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+18	в	в	ADP	_	_	_	_	_	_
+19	действительную	действительный	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	из	из	ADP	_	_	_	_	_	_
+22	возможного	возможный	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+23	революционера	революционер	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+24	—	—	PUNCT	_	_	_	_	_	_
+25	в	в	ADP	_	_	_	_	_	_
+26	революционера	революционер	NOUN	_	Animacy=Anim|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+27	реального	реальный	ADJ	_	Animacy=Anim|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+28	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 1
+# sent_id = people-and-revolution-p1-s2
+# text = Теперь является другой вопрос, не менее существенный: как велика может быть в данное время эта действительная революционная сила народа?
+1	Теперь	теперь	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+2	является	являться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+3	другой	другой	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Tot	_	_	_	_
+4	вопрос	вопрос	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	не	не	PART	_	Polarity=Neg	_	_	_	_
+7	менее	менее	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+8	существенный	существенный	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+9	:	:	PUNCT	_	_	_	_	_	_
+10	как	как	ADV	_	Degree=Pos|PronType=Int	_	_	_	_
+11	велика	большой	ADJ	_	Degree=Pos|Gender=Fem|Number=Sing|Variant=Short	_	_	_	_
+12	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+13	быть	быть	AUX	_	VerbForm=Inf|Voice=Act	_	_	_	_
+14	в	в	ADP	_	_	_	_	_	_
+15	данное	данный	ADJ	_	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+16	время	время	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+17	эта	этот	DET	_	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+18	действительная	действительный	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+19	революционная	революционный	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+20	сила	сила	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+21	народа	народ	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+22	?	?	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 1
+# sent_id = people-and-revolution-p1-s3
+# text = Имеем ли мы право возлагать на нее чересчур большие надежды и упования?
+1	Имеем	иметь	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+2	ли	ли	PART	_	_	_	_	_	_
+3	мы	мы	PRON	_	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+4	право	право	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+5	возлагать	возлагать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+6	на	на	ADP	_	_	_	_	_	_
+7	нее	она	PRON	_	Case=Acc|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+8	чересчур	чересчур	ADV	_	Degree=Pos	_	_	_	_
+9	большие	большой	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+10	надежды	надежда	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+11	и	и	CCONJ	_	_	_	_	_	_
+12	упования	упование	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+13	?	?	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 1
+# sent_id = people-and-revolution-p1-s4
+# text = В состоянии ли она, предоставленная сама себе, осуществить основные принципы социальной революции?
+1	В	в	ADP	_	_	_	_	_	_
+2	состоянии	состояние	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+3	ли	ли	PART	_	_	_	_	_	_
+4	она	она	PRON	_	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	предоставленная	предоставить	VERB	_	Aspect=Perf|Case=Nom|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+7	сама	сам	DET	_	Case=Nom|ExtPos=PRON|Gender=Fem|Number=Sing|PronType=Emp	_	_	_	_
+8	себе	себя	PRON	_	Case=Dat|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	осуществить	осуществить	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+11	основные	основной	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+12	принципы	принцип	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+13	социальной	социальный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+14	революции	революция	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+15	?	?	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = people-and-revolution
+# par = 2
+# sent_id = people-and-revolution-p2-s1
+# text = Ответы на эти вопросы должны определить, с одной стороны, степень возможного, желательного участия народа в революции, с другой — ту роль, которую будет обязано играть в ней революционное меньшинство.
+1	Ответы	ответ	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+2	на	на	ADP	_	_	_	_	_	_
+3	эти	этот	DET	_	Case=Acc|Number=Plur|PronType=Dem	_	_	_	_
+4	вопросы	вопрос	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+5	должны	должен	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	_
+6	определить	определить	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	с	с	ADP	_	_	_	_	_	_
+9	одной	один	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Ind	_	_	_	_
+10	стороны	сторона	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	степень	степень	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+13	возможного	возможный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	желательного	желательный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+16	участия	участие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+17	народа	народ	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+18	в	в	ADP	_	_	_	_	_	_
+19	революции	революция	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	с	с	ADP	_	_	_	_	_	_
+22	другой	другой	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+23	—	—	PUNCT	_	_	_	_	_	_
+24	ту	тот	DET	_	Case=Acc|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+25	роль	роль	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	_	_	_	_	_	_
+27	которую	который	DET	_	Case=Acc|Gender=Fem|Number=Sing|PronType=Rel	_	_	_	_
+28	будет	быть	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+29	обязано	обязанный	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	_
+30	играть	играть	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+31	в	в	ADP	_	_	_	_	_	_
+32	ней	она	PRON	_	Case=Loc|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+33	революционное	революционный	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+34	меньшинство	меньшинство	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+35	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = people-and-revolution
+# par = 3
+# sent_id = people-and-revolution-p3-s1
+# text = Само собою понятно, что, чем менее существует в народе революционных элементов, чем ничтожнее размеры его революционной силы, тем незначительнее должна быть его роль в деле осуществления «социального переворота» и тем большим значением, тем большей властью и влиянием должно пользоваться революционное меньшинство.
+1	Само	сам	DET	_	Case=Nom|ExtPos=PRON|Gender=Neut|Number=Sing|PronType=Emp	_	_	_	_
+2	собою	себя	PRON	_	Case=Ins|PronType=Prs|Reflex=Yes	_	_	_	_
+3	понятно	понятный	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	что	что	SCONJ	_	_	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	чем	чем	SCONJ	_	_	_	_	_	_
+8	менее	менее	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+9	существует	существовать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+10	в	в	ADP	_	_	_	_	_	_
+11	народе	народ	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+12	революционных	революционный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+13	элементов	элемент	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	чем	чем	SCONJ	_	_	_	_	_	_
+16	ничтожнее	ничтожный	ADJ	_	Degree=Cmp	_	_	_	_
+17	размеры	размер	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+18	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+19	революционной	революционный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+20	силы	сила	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	тем	тем	SCONJ	_	_	_	_	_	_
+23	незначительнее	незначительно	ADV	_	Degree=Cmp	_	_	_	_
+24	должна	должен	ADJ	_	Degree=Pos|Gender=Fem|Number=Sing|Variant=Short	_	_	_	_
+25	быть	быть	AUX	_	VerbForm=Inf|Voice=Act	_	_	_	_
+26	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+27	роль	роль	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+28	в	в	ADP	_	_	_	_	_	_
+29	деле	дело	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+30	осуществления	осуществление	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+31	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+32	социального	социальный	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+33	переворота	переворот	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+34	»	»	PUNCT	_	_	_	_	_	_
+35	и	и	CCONJ	_	_	_	_	_	_
+36	тем	тем	SCONJ	_	_	_	_	_	_
+37	большим	большой	ADJ	_	Case=Ins|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+38	значением	значение	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+39	,	,	PUNCT	_	_	_	_	_	_
+40	тем	тем	SCONJ	_	_	_	_	_	_
+41	большей	больший	ADJ	_	Case=Ins|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+42	властью	власть	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+43	и	и	CCONJ	_	_	_	_	_	_
+44	влиянием	влияние	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	_	_	_	_
+45	должно	должен	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	_
+46	пользоваться	пользоваться	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Mid	_	_	_	_
+47	революционное	революционный	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+48	меньшинство	меньшинство	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+49	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 3
+# sent_id = people-and-revolution-p3-s2
+# text = Точно так же и наоборот: участие народа в революции должно быть тем больше, чем большее количество революционных элементов он в себе содержит.
+1	Точно	точно	ADV	_	Degree=Pos	_	_	_	_
+2	так	так	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+3	же	же	PART	_	_	_	_	_	_
+4	и	и	PART	_	_	_	_	_	_
+5	наоборот	наоборот	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+6	:	:	PUNCT	_	_	_	_	_	_
+7	участие	участие	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+8	народа	народ	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+9	в	в	ADP	_	_	_	_	_	_
+10	революции	революция	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+11	должно	должен	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	_
+12	быть	быть	AUX	_	VerbForm=Inf|Voice=Act	_	_	_	_
+13	тем	то	PRON	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+14	больше	большой	ADJ	_	Degree=Cmp	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	чем	чем	SCONJ	_	_	_	_	_	_
+17	большее	больший	ADJ	_	Case=Acc|Degree=Cmp|Gender=Neut|Number=Sing	_	_	_	_
+18	количество	количество	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+19	революционных	революционный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+20	элементов	элемент	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+21	он	он	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+22	в	в	ADP	_	_	_	_	_	_
+23	себе	себя	PRON	_	Case=Loc|PronType=Prs|Reflex=Yes	_	_	_	_
+24	содержит	содержать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = people-and-revolution
+# par = 4
+# sent_id = people-and-revolution-p4-s1
+# text = Эта истина так же бесспорна и очевидна, как и то, что дважды два — четыре.
+1	Эта	этот	DET	_	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+2	истина	истина	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+3	так	так	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+4	же	же	PART	_	_	_	_	_	_
+5	бесспорна	бесспорный	ADJ	_	Degree=Pos|Gender=Fem|Number=Sing|Variant=Short	_	_	_	_
+6	и	и	CCONJ	_	_	_	_	_	_
+7	очевидна	очевидный	ADJ	_	Degree=Pos|Gender=Fem|Number=Sing|Variant=Short	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	как	как	SCONJ	_	_	_	_	_	_
+10	и	и	PART	_	_	_	_	_	_
+11	то	то	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	что	что	SCONJ	_	_	_	_	_	_
+14	дважды	дважды	ADV	_	Degree=Pos	_	_	_	_
+15	два	два	NUM	_	Case=Nom|Gender=Masc|NumForm=Word|NumType=Card	_	_	_	_
+16	—	—	PUNCT	_	_	_	_	_	_
+17	четыре	четыре	NUM	_	Case=Nom|NumForm=Word|NumType=Card	_	_	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = people-and-revolution
+# par = 5
+# sent_id = people-and-revolution-p5-s1
+# text = Чем же определяется вообще революционная сила той или другой общественной среды?
+1	Чем	что	PRON	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+2	же	же	PART	_	_	_	_	_	_
+3	определяется	определять	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+4	вообще	вообще	ADV	_	Degree=Pos	_	_	_	_
+5	революционная	революционный	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+6	сила	сила	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+7	той	тот	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+8	или	или	CCONJ	_	_	_	_	_	_
+9	другой	другой	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+10	общественной	общественный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+11	среды	среда	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+12	?	?	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = people-and-revolution
+# par = 6
+# sent_id = people-and-revolution-p6-s1
+# text = Она определяется главным образом двумя данными: с одной стороны, характером идеалов этой среды, с другой — ее отношениями к окружающей ее действительности.
+1	Она	она	PRON	_	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	определяется	определять	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+3	главным	главный	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+4	образом	образ	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	_
+5	двумя	два	NUM	_	Case=Ins|Gender=Neut|NumForm=Word|NumType=Card	_	_	_	_
+6	данными	данные	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+7	:	:	PUNCT	_	_	_	_	_	_
+8	с	с	ADP	_	_	_	_	_	_
+9	одной	один	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Ind	_	_	_	_
+10	стороны	сторона	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	характером	характер	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	_
+13	идеалов	идеал	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+14	этой	этот	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+15	среды	среда	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	с	с	ADP	_	_	_	_	_	_
+18	другой	другой	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+19	—	—	PUNCT	_	_	_	_	_	_
+20	ее	ее	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+21	отношениями	отношение	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Plur	_	_	_	_
+22	к	к	ADP	_	_	_	_	_	_
+23	окружающей	окружать	VERB	_	Aspect=Imp|Case=Dat|Gender=Fem|Number=Sing|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+24	ее	она	PRON	_	Case=Acc|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+25	действительности	действительность	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = people-and-revolution
+# par = 7
+# sent_id = people-and-revolution-p7-s1
+# text = Эти идеалы могут быть или консервативны (если они стремятся к сохранению всех или некоторых наиболее существенных из данных форм исторически сложившегося общежития) или революционны (если они стремятся к устранению, к пересозданию этих форм); эти отношения могут быть или враждебны, или миролюбивы.
+1	Эти	этот	DET	_	Case=Nom|Number=Plur|PronType=Dem	_	_	_	_
+2	идеалы	идеал	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+3	могут	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+4	быть	быть	AUX	_	VerbForm=Inf|Voice=Act	_	_	_	_
+5	или	или	CCONJ	_	_	_	_	_	_
+6	консервативны	консервативный	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	_
+7	(	(	PUNCT	_	_	_	_	_	SpaceAfter=No
+8	если	если	SCONJ	_	_	_	_	_	_
+9	они	они	PRON	_	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+10	стремятся	стремиться	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+11	к	к	ADP	_	_	_	_	_	_
+12	сохранению	сохранение	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+13	всех	все	PRON	_	Animacy=Anim|Case=Gen|Number=Plur|PronType=Tot	_	_	_	_
+14	или	или	CCONJ	_	_	_	_	_	_
+15	некоторых	некоторый	DET	_	Case=Gen|Number=Plur|PronType=Ind	_	_	_	_
+16	наиболее	наиболее	ADV	_	Degree=Sup|PronType=Tot	_	_	_	_
+17	существенных	существенный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+18	из	из	ADP	_	_	_	_	_	_
+19	данных	данный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+20	форм	форма	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+21	исторически	исторически	ADV	_	Degree=Pos	_	_	_	_
+22	сложившегося	сложиться	VERB	_	Aspect=Perf|Case=Gen|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part|Voice=Mid	_	_	_	_
+23	общежития	общежитие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+24	)	)	PUNCT	_	_	_	_	_	_
+25	или	или	CCONJ	_	_	_	_	_	_
+26	революционны	революционный	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	_
+27	(	(	PUNCT	_	_	_	_	_	SpaceAfter=No
+28	если	если	SCONJ	_	_	_	_	_	_
+29	они	они	PRON	_	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+30	стремятся	стремиться	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+31	к	к	ADP	_	_	_	_	_	_
+32	устранению	устранение	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+33	,	,	PUNCT	_	_	_	_	_	_
+34	к	к	ADP	_	_	_	_	_	_
+35	пересозданию	пересоздание	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+36	этих	этот	DET	_	Case=Gen|Number=Plur|PronType=Dem	_	_	_	_
+37	форм	форма	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+38	)	)	PUNCT	_	_	_	_	_	SpaceAfter=No
+39	;	;	PUNCT	_	_	_	_	_	_
+40	эти	этот	DET	_	Case=Nom|Number=Plur|PronType=Dem	_	_	_	_
+41	отношения	отношение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	_	_	_	_
+42	могут	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+43	быть	быть	AUX	_	VerbForm=Inf|Voice=Act	_	_	_	_
+44	или	или	CCONJ	_	_	_	_	_	_
+45	враждебны	враждебный	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	SpaceAfter=No
+46	,	,	PUNCT	_	_	_	_	_	_
+47	или	или	CCONJ	_	_	_	_	_	_
+48	миролюбивы	миролюбивый	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	SpaceAfter=No
+49	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = people-and-revolution
+# par = 8
+# sent_id = people-and-revolution-p8-s1
+# text = Каковы же общественные идеалы нашего народа?
+1	Каковы	каков	DET	_	Number=Plur|PronType=Int|Variant=Short	_	_	_	_
+2	же	же	PART	_	_	_	_	_	_
+3	общественные	общественный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+4	идеалы	идеал	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+5	нашего	наш	DET	_	Case=Gen|Gender=Masc|Number=Sing|Poss=Yes|PronType=Prs	_	_	_	_
+6	народа	народ	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+7	?	?	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 8
+# sent_id = people-and-revolution-p8-s2
+# text = Каковы его отношения к окружающей его действительности?
+1	Каковы	каков	DET	_	Number=Plur|PronType=Int|Variant=Short	_	_	_	_
+2	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+3	отношения	отношение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	_	_	_	_
+4	к	к	ADP	_	_	_	_	_	_
+5	окружающей	окружать	VERB	_	Aspect=Imp|Case=Dat|Gender=Fem|Number=Sing|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+6	его	он	PRON	_	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+7	действительности	действительность	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+8	?	?	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = people-and-revolution
+# par = 9
+# sent_id = people-and-revolution-p9-s1
+# text = Его общественный идеал — самоуправляющаяся община, подчинение лица миру, право частного пользования, но отнюдь не частного владения землей, круговая порука, братская солидарность всех членов общины — одним словом, идеал с ясно выраженным коммунистическим оттенком.
+1	Его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+2	общественный	общественный	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+3	идеал	идеал	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	—	—	PUNCT	_	_	_	_	_	_
+5	самоуправляющаяся	самоуправляющийся	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+6	община	община	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	подчинение	подчинение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+9	лица	лицо	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+10	миру	мир	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	право	право	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+13	частного	частный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+14	пользования	пользование	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	но	но	CCONJ	_	_	_	_	_	_
+17	отнюдь	отнюдь	ADV	_	Degree=Pos	_	_	_	_
+18	не	не	PART	_	Polarity=Neg	_	_	_	_
+19	частного	частный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+20	владения	владение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+21	землей	земля	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	круговая	круговой	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+24	порука	порука	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	братская	братский	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+27	солидарность	солидарность	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+28	всех	весь	DET	_	Case=Gen|Number=Plur|PronType=Tot	_	_	_	_
+29	членов	член	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+30	общины	община	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+31	—	—	PUNCT	_	_	_	_	_	_
+32	одним	один	NUM	_	Case=Ins|Gender=Neut|Number=Sing|NumForm=Word|NumType=Card	_	_	_	_
+33	словом	слово	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+34	,	,	PUNCT	_	_	_	_	_	_
+35	идеал	идеал	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+36	с	с	ADP	_	_	_	_	_	_
+37	ясно	ясно	ADV	_	Degree=Pos	_	_	_	_
+38	выраженным	выразить	VERB	_	Aspect=Perf|Case=Ins|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+39	коммунистическим	коммунистический	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+40	оттенком	оттенок	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+41	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 9
+# sent_id = people-and-revolution-p9-s2
+# text = Конечно, от форм жизни, обусловливающих этот идеал, еще очень далеко до полного коммунизма; коммунизм кроется в них, так сказать, в зерне, в зародыше.
+1	Конечно	конечно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	от	от	ADP	_	_	_	_	_	_
+4	форм	форма	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+5	жизни	жизнь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	обусловливающих	обусловливать	VERB	_	Aspect=Imp|Case=Gen|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+8	этот	этот	DET	_	Case=Acc|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+9	идеал	идеал	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	еще	еще	ADV	_	Degree=Pos	_	_	_	_
+12	очень	очень	ADV	_	Degree=Pos	_	_	_	_
+13	далеко	далекий	ADV	_	Degree=Pos	_	_	_	_
+14	до	до	ADP	_	_	_	_	_	_
+15	полного	полный	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+16	коммунизма	коммунизм	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+17	;	;	PUNCT	_	_	_	_	_	_
+18	коммунизм	коммунизм	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+19	кроется	крыться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+20	в	в	ADP	_	_	_	_	_	_
+21	них	они	PRON	_	Case=Loc|Number=Plur|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	так	так	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+24	сказать	сказать	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	в	в	ADP	_	_	_	_	_	_
+27	зерне	зерно	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	_	_	_	_	_	_
+29	в	в	ADP	_	_	_	_	_	_
+30	зародыше	зародыш	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+31	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 9
+# sent_id = people-and-revolution-p9-s3
+# text = Это зерно может разрастись, но может и заглохнуть, — все зависит от того, в каком направлении будет развиваться наша экономическая жизнь.
+1	Это	этот	DET	_	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+2	зерно	зерно	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+3	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+4	разрастись	разрастись	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Mid	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	но	но	CCONJ	_	_	_	_	_	_
+7	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+8	и	и	PART	_	_	_	_	_	_
+9	заглохнуть	заглохнуть	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	—	—	PUNCT	_	_	_	_	_	_
+12	все	всё	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Tot	_	_	_	_
+13	зависит	зависеть	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+14	от	от	ADP	_	_	_	_	_	_
+15	того	то	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	в	в	ADP	_	_	_	_	_	_
+18	каком	какой	DET	_	Case=Loc|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+19	направлении	направление	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+20	будет	быть	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+21	развиваться	развиваться	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Mid	_	_	_	_
+22	наша	наш	DET	_	Case=Nom|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs	_	_	_	_
+23	экономическая	экономический	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+24	жизнь	жизнь	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 9
+# sent_id = people-and-revolution-p9-s4
+# text = Если она будет развиваться в том направлении, в каком она развивается теперь, — в направлении буржуазного прогресса, — то нет сомнения, что нашу общину (а следовательно, и наши народные идеалы) постигнет судьба западноевропейской общины: она погибнет, как погибла община в Англии, Германии, Италии, Испании и Франции.
+1	Если	если	SCONJ	_	_	_	_	_	_
+2	она	она	PRON	_	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	будет	быть	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+4	развиваться	развиваться	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Mid	_	_	_	_
+5	в	в	ADP	_	_	_	_	_	_
+6	том	тот	DET	_	Case=Loc|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+7	направлении	направление	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	в	в	ADP	_	_	_	_	_	_
+10	каком	какой	DET	_	Case=Loc|Gender=Neut|Number=Sing|PronType=Rel	_	_	_	_
+11	она	она	PRON	_	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+12	развивается	развиваться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+13	теперь	теперь	ADV	_	Degree=Pos|PronType=Dem	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	—	—	PUNCT	_	_	_	_	_	_
+16	в	в	ADP	_	_	_	_	_	_
+17	направлении	направление	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+18	буржуазного	буржуазный	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+19	прогресса	прогресс	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	—	—	PUNCT	_	_	_	_	_	_
+22	то	то	SCONJ	_	_	_	_	_	_
+23	нет	нет	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+24	сомнения	сомнение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	что	что	SCONJ	_	_	_	_	_	_
+27	нашу	наш	DET	_	Case=Acc|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs	_	_	_	_
+28	общину	община	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+29	(	(	PUNCT	_	_	_	_	_	SpaceAfter=No
+30	а	а	CCONJ	_	_	_	_	_	_
+31	следовательно	следовательно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	_	_	_	_	_	_
+33	и	и	PART	_	_	_	_	_	_
+34	наши	наш	DET	_	Animacy=Inan|Case=Acc|Number=Plur|Poss=Yes|PronType=Prs	_	_	_	_
+35	народные	народный	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+36	идеалы	идеал	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+37	)	)	PUNCT	_	_	_	_	_	_
+38	постигнет	постичь	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+39	судьба	судьба	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+40	западноевропейской	западноевропейский	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+41	общины	община	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+42	:	:	PUNCT	_	_	_	_	_	_
+43	она	она	PRON	_	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+44	погибнет	погибнуть	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+45	,	,	PUNCT	_	_	_	_	_	_
+46	как	как	SCONJ	_	_	_	_	_	_
+47	погибла	погибнуть	VERB	_	Aspect=Perf|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+48	община	община	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+49	в	в	ADP	_	_	_	_	_	_
+50	Англии	Англия	PROPN	_	Animacy=Inan|Case=Loc|Gender=Fem|NameType=Geo|Number=Sing	_	_	_	SpaceAfter=No
+51	,	,	PUNCT	_	_	_	_	_	_
+52	Германии	Германия	PROPN	_	Animacy=Inan|Case=Loc|Gender=Fem|NameType=Geo|Number=Sing	_	_	_	SpaceAfter=No
+53	,	,	PUNCT	_	_	_	_	_	_
+54	Италии	Италия	PROPN	_	Animacy=Inan|Case=Loc|Gender=Fem|NameType=Geo|Number=Sing	_	_	_	SpaceAfter=No
+55	,	,	PUNCT	_	_	_	_	_	_
+56	Испании	Испания	PROPN	_	Animacy=Inan|Case=Loc|Gender=Fem|NameType=Geo|Number=Sing	_	_	_	_
+57	и	и	CCONJ	_	_	_	_	_	_
+58	Франции	Франция	PROPN	_	Animacy=Inan|Case=Loc|Gender=Fem|NameType=Geo|Number=Sing	_	_	_	SpaceAfter=No
+59	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 9
+# sent_id = people-and-revolution-p9-s5
+# text = Но если революция поставит вовремя плотину быстро несущимся волнам буржуазного прогресса, если она остановит его течение и даст ему другое, совершенно противоположное направление, тогда, нет сомнения, при благоприятном уходе наша теперешняя община обратится мало-помалу в общину-коммуну.
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	если	если	SCONJ	_	_	_	_	_	_
+3	революция	революция	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+4	поставит	поставить	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+5	вовремя	вовремя	ADV	_	Degree=Pos	_	_	_	_
+6	плотину	плотина	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+7	быстро	быстро	ADV	_	Degree=Pos	_	_	_	_
+8	несущимся	несться	VERB	_	Aspect=Imp|Case=Dat|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Mid	_	_	_	_
+9	волнам	волна	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+10	буржуазного	буржуазный	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+11	прогресса	прогресс	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	если	если	SCONJ	_	_	_	_	_	_
+14	она	она	PRON	_	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+15	остановит	остановить	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+16	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+17	течение	течение	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+18	и	и	CCONJ	_	_	_	_	_	_
+19	даст	дать	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+20	ему	он	PRON	_	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+21	другое	другой	DET	_	Case=Acc|Gender=Neut|Number=Sing|PronType=Tot	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	совершенно	совершенно	ADV	_	Degree=Pos	_	_	_	_
+24	противоположное	противоположный	ADJ	_	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+25	направление	направление	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	_	_	_	_	_	_
+27	тогда	тогда	ADV	_	Degree=Pos|PronType=Dem	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	_	_	_	_	_	_
+29	нет	нет	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+30	сомнения	сомнение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+31	,	,	PUNCT	_	_	_	_	_	_
+32	при	при	ADP	_	_	_	_	_	_
+33	благоприятном	благоприятный	ADJ	_	Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+34	уходе	уход	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+35	наша	наш	DET	_	Case=Nom|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs	_	_	_	_
+36	теперешняя	теперешний	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+37	община	община	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+38	обратится	обратиться	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Mid	_	_	_	_
+39	мало-помалу	мало-помалу	ADV	_	Degree=Pos	_	_	_	_
+40	в	в	ADP	_	_	_	_	_	_
+41	общину	община	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+42	-	-	PUNCT	_	_	_	_	_	SpaceAfter=No
+43	коммуну	коммуна	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+44	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = people-and-revolution
+# par = 10
+# sent_id = people-and-revolution-p10-s1
+# text = В настоящее же время она стоит, так сказать, на перепутье двух дорог: одна ведет к царству коммунизма, другая — к царству индивидуализма; куда толкнет ее жизнь, туда она и пойдет.
+1	В	в	ADP	_	_	_	_	_	_
+2	настоящее	настоящий	ADJ	_	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+3	же	же	PART	_	_	_	_	_	_
+4	время	время	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+5	она	она	PRON	_	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+6	стоит	стоять	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	так	так	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+9	сказать	сказать	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	на	на	ADP	_	_	_	_	_	_
+12	перепутье	перепутье	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+13	двух	два	NUM	_	Case=Gen|Gender=Fem|NumForm=Word|NumType=Card	_	_	_	_
+14	дорог	дорога	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+15	:	:	PUNCT	_	_	_	_	_	_
+16	одна	один	DET	_	Case=Nom|Gender=Fem|Number=Sing|PronType=Ind	_	_	_	_
+17	ведет	вести	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+18	к	к	ADP	_	_	_	_	_	_
+19	царству	царство	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+20	коммунизма	коммунизм	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	другая	другой	DET	_	Case=Nom|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+23	—	—	PUNCT	_	_	_	_	_	_
+24	к	к	ADP	_	_	_	_	_	_
+25	царству	царство	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+26	индивидуализма	индивидуализм	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+27	;	;	PUNCT	_	_	_	_	_	_
+28	куда	куда	ADV	_	Degree=Pos|PronType=Rel	_	_	_	_
+29	толкнет	толкнуть	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+30	ее	ее	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+31	жизнь	жизнь	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	_	_	_	_	_	_
+33	туда	туда	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+34	она	она	PRON	_	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+35	и	и	PART	_	_	_	_	_	_
+36	пойдет	пойти	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+37	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 10
+# sent_id = people-and-revolution-p10-s2
+# text = Если же жизнь не толкнет ее ни в ту, ни в другую сторону, она так навеки и останется на перепутье.
+1	Если	если	SCONJ	_	_	_	_	_	_
+2	же	же	PART	_	_	_	_	_	_
+3	жизнь	жизнь	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+4	не	не	PART	_	Polarity=Neg	_	_	_	_
+5	толкнет	толкнуть	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+6	ее	она	PRON	_	Case=Acc|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+7	ни	ни	CCONJ	_	_	_	_	_	_
+8	в	в	ADP	_	_	_	_	_	_
+9	ту	тот	DET	_	Case=Acc|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	ни	ни	CCONJ	_	_	_	_	_	_
+12	в	в	ADP	_	_	_	_	_	_
+13	другую	другой	DET	_	Case=Acc|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+14	сторону	сторона	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	она	она	PRON	_	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+17	так	так	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+18	навеки	навеки	ADV	_	Degree=Pos	_	_	_	_
+19	и	и	PART	_	_	_	_	_	_
+20	останется	остаться	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Mid	_	_	_	_
+21	на	на	ADP	_	_	_	_	_	_
+22	перепутье	перепутье	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 10
+# sent_id = people-and-revolution-p10-s3
+# text = В ней самой нет ничего такого, что бы могло двинуть ее вперед или назад; все ее элементы находятся в устойчивом равновесии.
+1	В	в	ADP	_	_	_	_	_	_
+2	ней	она	PRON	_	Case=Loc|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	самой	сам	DET	_	Case=Loc|Gender=Fem|Number=Sing|PronType=Emp	_	_	_	_
+4	нет	нет	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+5	ничего	ничто	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing|PronType=Neg	_	_	_	_
+6	такого	такой	DET	_	Case=Gen|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	что	что	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+9	бы	бы	AUX	_	Mood=Cnd	_	_	_	_
+10	могло	мочь	VERB	_	Aspect=Imp|Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+11	двинуть	двинуть	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+12	ее	она	PRON	_	Case=Acc|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+13	вперед	вперед	ADV	_	Degree=Pos	_	_	_	_
+14	или	или	CCONJ	_	_	_	_	_	_
+15	назад	назад	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+16	;	;	PUNCT	_	_	_	_	_	_
+17	все	весь	DET	_	Case=Nom|Number=Plur|PronType=Tot	_	_	_	_
+18	ее	ее	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+19	элементы	элемент	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+20	находятся	находиться	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+21	в	в	ADP	_	_	_	_	_	_
+22	устойчивом	устойчивый	ADJ	_	Case=Loc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+23	равновесии	равновесие	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 10
+# sent_id = people-and-revolution-p10-s4
+# text = Вот почему она почти ни на волос не изменилась в течение нескольких веков, вот почему она, предоставленная самой себе, может просуществовать in status quo еще тысячи, миллионы лет.
+1	Вот	вот	PART	_	_	_	_	_	_
+2	почему	почему	ADV	_	Degree=Pos|PronType=Rel	_	_	_	_
+3	она	она	PRON	_	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+4	почти	почти	ADV	_	Degree=Pos	_	_	_	_
+5	ни	ни	PART	_	_	_	_	_	_
+6	на	на	ADP	_	_	_	_	_	_
+7	волос	волос	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+8	не	не	PART	_	Polarity=Neg	_	_	_	_
+9	изменилась	измениться	VERB	_	Aspect=Perf|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Mid	_	_	_	_
+10	в	в	ADP	_	ExtPos=ADP	_	_	_	_
+11	течение	течение	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+12	нескольких	несколько	NUM	_	Case=Gen|NumForm=Word|NumType=Card	_	_	_	_
+13	веков	век	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	вот	вот	PART	_	_	_	_	_	_
+16	почему	почему	ADV	_	Degree=Pos|PronType=Rel	_	_	_	_
+17	она	она	PRON	_	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	предоставленная	предоставить	VERB	_	Aspect=Perf|Case=Nom|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+20	самой	сам	DET	_	Case=Dat|Gender=Fem|Number=Sing|PronType=Emp	_	_	_	_
+21	себе	себя	PRON	_	Case=Dat|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+24	просуществовать	просуществовать	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+25	in	in	X	_	Foreign=Yes	_	_	_	_
+26	status	status	X	_	Foreign=Yes	_	_	_	_
+27	quo	quo	X	_	Foreign=Yes	_	_	_	_
+28	еще	еще	ADV	_	Degree=Pos	_	_	_	_
+29	тысячи	тысяча	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	_	_	_	_	_	_
+31	миллионы	миллион	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+32	лет	год	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+33	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 10
+# sent_id = people-and-revolution-p10-s5
+# text = Она способна приурочиваться к всевозможным политическим переворотам.
+1	Она	она	PRON	_	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	способна	способный	ADJ	_	Degree=Pos|Gender=Fem|Number=Sing|Variant=Short	_	_	_	_
+3	приурочиваться	приурочиваться	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Mid	_	_	_	_
+4	к	к	ADP	_	_	_	_	_	_
+5	всевозможным	всевозможный	ADJ	_	Case=Dat|Degree=Pos|Number=Plur	_	_	_	_
+6	политическим	политический	ADJ	_	Case=Dat|Degree=Pos|Number=Plur	_	_	_	_
+7	переворотам	переворот	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+8	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = people-and-revolution
+# par = 11
+# sent_id = people-and-revolution-p11-s1
+# text = Каковы формы общежития, таковы и идеалы, порождаемые ими.
+1	Каковы	каков	DET	_	Number=Plur|PronType=Int|Variant=Short	_	_	_	_
+2	формы	форма	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+3	общежития	общежитие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	таковы	таков	DET	_	Number=Plur|PronType=Dem|Variant=Short	_	_	_	_
+6	и	и	PART	_	_	_	_	_	_
+7	идеалы	идеал	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	порождаемые	порождать	VERB	_	Aspect=Imp|Case=Nom|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Pass	_	_	_	_
+10	ими	они	PRON	_	Case=Ins|Number=Plur|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 11
+# sent_id = people-and-revolution-p11-s2
+# text = Если первые консервативны, если в них не содержится никакого внутреннего стимула к дальнейшему развитию, то точно таким же консервативным характером запечатлены будут и последние.
+1	Если	если	SCONJ	_	_	_	_	_	_
+2	первые	первый	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+3	консервативны	консервативный	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	если	если	SCONJ	_	_	_	_	_	_
+6	в	в	ADP	_	_	_	_	_	_
+7	них	они	PRON	_	Case=Loc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+8	не	не	PART	_	Polarity=Neg	_	_	_	_
+9	содержится	содержаться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+10	никакого	никакой	DET	_	Case=Gen|Gender=Masc|Number=Sing|PronType=Neg	_	_	_	_
+11	внутреннего	внутренний	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+12	стимула	стимул	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+13	к	к	ADP	_	_	_	_	_	_
+14	дальнейшему	дальнейший	ADJ	_	Case=Dat|Degree=Sup|Gender=Neut|Number=Sing	_	_	_	_
+15	развитию	развитие	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	то	то	SCONJ	_	_	_	_	_	_
+18	точно	точно	ADV	_	Degree=Pos	_	_	_	_
+19	таким	такой	DET	_	Case=Ins|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+20	же	же	PART	_	_	_	_	_	_
+21	консервативным	консервативный	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+22	характером	характер	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	_
+23	запечатлены	запечатлеть	VERB	_	Aspect=Perf|Number=Plur|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	_
+24	будут	быть	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+25	и	и	PART	_	_	_	_	_	_
+26	последние	последний	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = people-and-revolution
+# par = 12
+# sent_id = people-and-revolution-p12-s1
+# text = И действительно, общественный идеал нашего народа не идет далее окаменелых форм его быта.
+1	И	и	CCONJ	_	_	_	_	_	_
+2	действительно	действительно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	общественный	общественный	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+5	идеал	идеал	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+6	нашего	наш	DET	_	Case=Gen|Gender=Masc|Number=Sing|Poss=Yes|PronType=Prs	_	_	_	_
+7	народа	народ	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+8	не	не	PART	_	Polarity=Neg	_	_	_	_
+9	идет	идти	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+10	далее	далее	ADV	_	Degree=Cmp	_	_	_	_
+11	окаменелых	окаменелый	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+12	форм	форма	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+13	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+14	быта	быт	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 12
+# sent_id = people-and-revolution-p12-s2
+# text = Дальше своей веками освященной, обычной формы землевладения, въевшегося в плоть и кровь патриархального чинопочитания, пассивного подчинения лица миру, — дальше своих традиционных семейных отношений и т. п. он ничего не видит, ничего не знает и знать ничего не хочет.
+1	Дальше	далеко	ADV	_	Degree=Cmp	_	_	_	_
+2	своей	свой	DET	_	Case=Gen|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+3	веками	век	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Plur	_	_	_	_
+4	освященной	освятить	VERB	_	Aspect=Perf|Case=Gen|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	обычной	обычный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+7	формы	форма	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+8	землевладения	землевладение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	въевшегося	въеться	VERB	_	Aspect=Perf|Case=Gen|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part|Voice=Mid	_	_	_	_
+11	в	в	ADP	_	_	_	_	_	_
+12	плоть	плоть	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+13	и	и	CCONJ	_	_	_	_	_	_
+14	кровь	кровь	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+15	патриархального	патриархальный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+16	чинопочитания	чинопочитание	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	пассивного	пассивный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+19	подчинения	подчинение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+20	лица	лицо	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+21	миру	мир	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	—	—	PUNCT	_	_	_	_	_	_
+24	дальше	далеко	ADV	_	Degree=Cmp	_	_	_	_
+25	своих	свой	DET	_	Case=Gen|Number=Plur|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+26	традиционных	традиционный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+27	семейных	семейный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+28	отношений	отношение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	_
+29	и	и	CCONJ	_	_	_	_	_	_
+30	т.	то	PRON	_	Animacy=Inan|Case=Dat|ExtPos=NOUN|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+31	п.	подобный	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+32	он	он	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+33	ничего	ничто	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing|PronType=Neg	_	_	_	_
+34	не	не	PART	_	Polarity=Neg	_	_	_	_
+35	видит	видеть	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+36	,	,	PUNCT	_	_	_	_	_	_
+37	ничего	ничто	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing|PronType=Neg	_	_	_	_
+38	не	не	PART	_	Polarity=Neg	_	_	_	_
+39	знает	знать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+40	и	и	CCONJ	_	_	_	_	_	_
+41	знать	знать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+42	ничего	ничто	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing|PronType=Neg	_	_	_	_
+43	не	не	PART	_	Polarity=Neg	_	_	_	_
+44	хочет	хотеть	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+45	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 12
+# sent_id = people-and-revolution-p12-s3
+# text = Предоставьте ему устроить свою жизнь по его собственной воле, и вы увидите, что он не внесет в нее ничего нового, — он распространит формы своей жизни, свою общину, свой мир, свою семью на те сферы, из которых они теперь вытеснены влиянием буржуазного прогресса, но этим и ограничится его реформаторская деятельность, и перед нами явится тот же старый крестьянский мир с его заскорузлыми, окаменевшими устоями, с его неподвижным консерватизмом.
+1	Предоставьте	предоставить	VERB	_	Aspect=Perf|Mood=Imp|Number=Plur|Person=2|VerbForm=Fin|Voice=Act	_	_	_	_
+2	ему	он	PRON	_	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	устроить	устроить	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+4	свою	свой	DET	_	Case=Acc|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+5	жизнь	жизнь	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+6	по	по	ADP	_	_	_	_	_	_
+7	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+8	собственной	собственный	ADJ	_	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+9	воле	воля	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	и	и	CCONJ	_	_	_	_	_	_
+12	вы	вы	PRON	_	Case=Nom|Number=Plur|Person=2|PronType=Prs	_	_	_	_
+13	увидите	увидеть	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=2|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	что	что	SCONJ	_	_	_	_	_	_
+16	он	он	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+17	не	не	PART	_	Polarity=Neg	_	_	_	_
+18	внесет	внести	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+19	в	в	ADP	_	_	_	_	_	_
+20	нее	она	PRON	_	Case=Acc|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+21	ничего	ничто	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing|PronType=Neg	_	_	_	_
+22	нового	новый	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	—	—	PUNCT	_	_	_	_	_	_
+25	он	он	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+26	распространит	распространить	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+27	формы	форма	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+28	своей	свой	DET	_	Case=Gen|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+29	жизни	жизнь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	_	_	_	_	_	_
+31	свою	свой	DET	_	Case=Acc|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+32	общину	община	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+33	,	,	PUNCT	_	_	_	_	_	_
+34	свой	свой	DET	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+35	мир	мир	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+36	,	,	PUNCT	_	_	_	_	_	_
+37	свою	свой	DET	_	Case=Acc|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+38	семью	семья	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+39	на	на	ADP	_	_	_	_	_	_
+40	те	тот	DET	_	Case=Acc|Number=Plur|PronType=Dem	_	_	_	_
+41	сферы	сфера	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+42	,	,	PUNCT	_	_	_	_	_	_
+43	из	из	ADP	_	_	_	_	_	_
+44	которых	который	DET	_	Case=Gen|Number=Plur|PronType=Rel	_	_	_	_
+45	они	они	PRON	_	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+46	теперь	теперь	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+47	вытеснены	вытеснить	VERB	_	Aspect=Perf|Number=Plur|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	_
+48	влиянием	влияние	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	_	_	_	_
+49	буржуазного	буржуазный	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+50	прогресса	прогресс	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+51	,	,	PUNCT	_	_	_	_	_	_
+52	но	но	CCONJ	_	_	_	_	_	_
+53	этим	это	PRON	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+54	и	и	PART	_	_	_	_	_	_
+55	ограничится	ограничиться	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Mid	_	_	_	_
+56	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+57	реформаторская	реформаторский	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+58	деятельность	деятельность	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+59	,	,	PUNCT	_	_	_	_	_	_
+60	и	и	CCONJ	_	_	_	_	_	_
+61	перед	перед	ADP	_	_	_	_	_	_
+62	нами	мы	PRON	_	Case=Ins|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+63	явится	явиться	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Mid	_	_	_	_
+64	тот	тот	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+65	же	же	PART	_	_	_	_	_	_
+66	старый	старый	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+67	крестьянский	крестьянский	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+68	мир	мир	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+69	с	с	ADP	_	_	_	_	_	_
+70	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+71	заскорузлыми	заскорузлый	ADJ	_	Case=Ins|Degree=Pos|Number=Plur	_	_	_	SpaceAfter=No
+72	,	,	PUNCT	_	_	_	_	_	_
+73	окаменевшими	окаменеть	VERB	_	Aspect=Perf|Case=Ins|Number=Plur|Tense=Past|VerbForm=Part|Voice=Act	_	_	_	_
+74	устоями	устой	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+75	,	,	PUNCT	_	_	_	_	_	_
+76	с	с	ADP	_	_	_	_	_	_
+77	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+78	неподвижным	неподвижный	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+79	консерватизмом	консерватизм	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+80	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = people-and-revolution
+# par = 13
+# sent_id = people-and-revolution-p13-s1
+# text = Итак, положительные идеалы нашего крестьянства еще не революционны; они не могут быть идеалами революции.
+1	Итак	итак	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	положительные	положительный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+4	идеалы	идеал	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+5	нашего	наш	DET	_	Case=Gen|Gender=Neut|Number=Sing|Poss=Yes|PronType=Prs	_	_	_	_
+6	крестьянства	крестьянство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+7	еще	еще	ADV	_	Degree=Pos	_	_	_	_
+8	не	не	PART	_	Polarity=Neg	_	_	_	_
+9	революционны	революционный	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	SpaceAfter=No
+10	;	;	PUNCT	_	_	_	_	_	_
+11	они	они	PRON	_	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+12	не	не	PART	_	Polarity=Neg	_	_	_	_
+13	могут	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+14	быть	быть	AUX	_	VerbForm=Inf|Voice=Act	_	_	_	_
+15	идеалами	идеал	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Plur	_	_	_	_
+16	революции	революция	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 13
+# sent_id = people-and-revolution-p13-s2
+# text = Самое полное и беспрепятственное применение их к жизни очень мало пододвинет нас к конечной цели социальной революции — к торжеству коммунизма.
+1	Самое	самый	DET	_	Case=Nom|Gender=Neut|Number=Sing|PronType=Emp	_	_	_	_
+2	полное	полный	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+3	и	и	CCONJ	_	_	_	_	_	_
+4	беспрепятственное	беспрепятственный	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+5	применение	применение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+6	их	их	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+7	к	к	ADP	_	_	_	_	_	_
+8	жизни	жизнь	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+9	очень	очень	ADV	_	Degree=Pos	_	_	_	_
+10	мало	мало	ADV	_	Degree=Pos|PronType=Tot	_	_	_	_
+11	пододвинет	пододвинуть	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+12	нас	мы	PRON	_	Case=Acc|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+13	к	к	ADP	_	_	_	_	_	_
+14	конечной	конечный	ADJ	_	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+15	цели	цель	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+16	социальной	социальный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+17	революции	революция	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+18	—	—	PUNCT	_	_	_	_	_	_
+19	к	к	ADP	_	_	_	_	_	_
+20	торжеству	торжество	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+21	коммунизма	коммунизм	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = people-and-revolution
+# par = 14
+# sent_id = people-and-revolution-p14-s1
+# text = Для того чтобы приблизиться к этой цели, чтобы приготовить почву для коммунизма, мы должны внести новые элементы, новые факторы в исторически сложившийся строй народной общины — такие элементы, такие факторы, которые вывели бы ее из ее устойчивого равновесия, сдвинули бы ее с ее насиженного места, толкнули бы ее на дорогу коммунистического развития.
+1	Для	для	ADP	_	_	_	_	_	_
+2	того	то	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+3	чтобы	чтобы	SCONJ	_	Mood=Cnd	_	_	_	_
+4	приблизиться	приблизиться	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Mid	_	_	_	_
+5	к	к	ADP	_	_	_	_	_	_
+6	этой	этот	DET	_	Case=Dat|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+7	цели	цель	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	чтобы	чтобы	SCONJ	_	Mood=Cnd	_	_	_	_
+10	приготовить	приготовить	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+11	почву	почва	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+12	для	для	ADP	_	_	_	_	_	_
+13	коммунизма	коммунизм	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	мы	мы	PRON	_	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+16	должны	должен	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	_
+17	внести	внести	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+18	новые	новый	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+19	элементы	элемент	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	новые	новый	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+22	факторы	фактор	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+23	в	в	ADP	_	_	_	_	_	_
+24	исторически	исторически	ADV	_	Degree=Pos	_	_	_	_
+25	сложившийся	сложиться	VERB	_	Animacy=Inan|Aspect=Perf|Case=Acc|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part|Voice=Mid	_	_	_	_
+26	строй	строй	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+27	народной	народный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+28	общины	община	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+29	—	—	PUNCT	_	_	_	_	_	_
+30	такие	такой	DET	_	Case=Nom|Number=Plur|PronType=Dem	_	_	_	_
+31	элементы	элемент	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	_	_	_	_	_	_
+33	такие	такой	DET	_	Case=Nom|Number=Plur|PronType=Dem	_	_	_	_
+34	факторы	фактор	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+35	,	,	PUNCT	_	_	_	_	_	_
+36	которые	который	DET	_	Case=Nom|Number=Plur|PronType=Rel	_	_	_	_
+37	вывели	вывести	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+38	бы	бы	AUX	_	Mood=Cnd	_	_	_	_
+39	ее	она	PRON	_	Case=Acc|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+40	из	из	ADP	_	_	_	_	_	_
+41	ее	ее	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+42	устойчивого	устойчивый	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+43	равновесия	равновесие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+44	,	,	PUNCT	_	_	_	_	_	_
+45	сдвинули	сдвинуть	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+46	бы	бы	AUX	_	Mood=Cnd	_	_	_	_
+47	ее	она	PRON	_	Case=Acc|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+48	с	с	ADP	_	_	_	_	_	_
+49	ее	ее	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+50	насиженного	насиженный	ADJ	_	Aspect=Perf|Case=Gen|Gender=Neut|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+51	места	место	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+52	,	,	PUNCT	_	_	_	_	_	_
+53	толкнули	толкнуть	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+54	бы	бы	AUX	_	Mood=Cnd	_	_	_	_
+55	ее	она	PRON	_	Case=Acc|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+56	на	на	ADP	_	_	_	_	_	_
+57	дорогу	дорога	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+58	коммунистического	коммунистический	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+59	развития	развитие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+60	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 14
+# sent_id = people-and-revolution-p14-s2
+# text = Но представления об этих новых элементах, новых факторах мы тщетно стали бы искать в народном идеале; он еще их не знает; они еще ему чужды; они присущи лишь социалистическому миросозерцанию революционного меньшинства.
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	представления	представление	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Plur	_	_	_	_
+3	об	об	ADP	_	_	_	_	_	_
+4	этих	этот	DET	_	Case=Loc|Number=Plur|PronType=Dem	_	_	_	_
+5	новых	новый	ADJ	_	Case=Loc|Degree=Pos|Number=Plur	_	_	_	_
+6	элементах	элемент	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	новых	новый	ADJ	_	Case=Loc|Degree=Pos|Number=Plur	_	_	_	_
+9	факторах	фактор	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Plur	_	_	_	_
+10	мы	мы	PRON	_	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+11	тщетно	тщетно	ADV	_	Degree=Pos	_	_	_	_
+12	стали	стать	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+13	бы	бы	AUX	_	Mood=Cnd	_	_	_	_
+14	искать	искать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+15	в	в	ADP	_	_	_	_	_	_
+16	народном	народный	ADJ	_	Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+17	идеале	идеал	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+18	;	;	PUNCT	_	_	_	_	_	_
+19	он	он	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+20	еще	еще	ADV	_	Degree=Pos	_	_	_	_
+21	их	они	PRON	_	Case=Gen|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+22	не	не	PART	_	Polarity=Neg	_	_	_	_
+23	знает	знать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+24	;	;	PUNCT	_	_	_	_	_	_
+25	они	они	PRON	_	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+26	еще	еще	ADV	_	Degree=Pos	_	_	_	_
+27	ему	он	PRON	_	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+28	чужды	чуждый	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	SpaceAfter=No
+29	;	;	PUNCT	_	_	_	_	_	_
+30	они	они	PRON	_	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+31	присущи	присущий	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	_
+32	лишь	лишь	PART	_	_	_	_	_	_
+33	социалистическому	социалистический	ADJ	_	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+34	миросозерцанию	миросозерцание	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+35	революционного	революционный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+36	меньшинства	меньшинство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+37	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 14
+# sent_id = people-and-revolution-p14-s3
+# text = Вот почему идеал этого меньшинства как более широкий и более революционный, чем народный идеал, и должен во время революции господствовать над последним.
+1	Вот	вот	PART	_	_	_	_	_	_
+2	почему	почему	ADV	_	Degree=Pos|PronType=Rel	_	_	_	_
+3	идеал	идеал	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	этого	этот	DET	_	Case=Gen|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+5	меньшинства	меньшинство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+6	как	как	SCONJ	_	_	_	_	_	_
+7	более	более	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+8	широкий	широкий	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+9	и	и	CCONJ	_	_	_	_	_	_
+10	более	более	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+11	революционный	революционный	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	чем	чем	SCONJ	_	_	_	_	_	_
+14	народный	народный	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+15	идеал	идеал	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	и	и	CCONJ	_	_	_	_	_	_
+18	должен	должен	ADJ	_	Degree=Pos|Gender=Masc|Number=Sing|Variant=Short	_	_	_	_
+19	во	во	ADP	_	ExtPos=ADP	_	_	_	_
+20	время	время	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+21	революции	революция	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+22	господствовать	господствовать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+23	над	над	ADP	_	_	_	_	_	_
+24	последним	последний	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 14
+# sent_id = people-and-revolution-p14-s4
+# text = Народ не в состоянии построить на развалинах старого мира такой новый мир, который был бы способен прогрессировать, развиваться в направлении коммунистического идеала; потому при построении этого нового мира он не может и не должен играть никакой выдающейся, первенствующей роли.
+1	Народ	народ	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	не	не	PART	_	Polarity=Neg	_	_	_	_
+3	в	в	ADP	_	_	_	_	_	_
+4	состоянии	состояние	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+5	построить	построить	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+6	на	на	ADP	_	_	_	_	_	_
+7	развалинах	развалины	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Plur	_	_	_	_
+8	старого	старый	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+9	мира	мир	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+10	такой	такой	DET	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+11	новый	новый	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+12	мир	мир	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	который	который	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Rel	_	_	_	_
+15	был	быть	AUX	_	Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+16	бы	бы	AUX	_	Mood=Cnd	_	_	_	_
+17	способен	способный	ADJ	_	Degree=Pos|Gender=Masc|Number=Sing|Variant=Short	_	_	_	_
+18	прогрессировать	прогрессировать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	развиваться	развиваться	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Mid	_	_	_	_
+21	в	в	ADP	_	_	_	_	_	_
+22	направлении	направление	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+23	коммунистического	коммунистический	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+24	идеала	идеал	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+25	;	;	PUNCT	_	_	_	_	_	_
+26	потому	потому	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+27	при	при	ADP	_	_	_	_	_	_
+28	построении	построение	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+29	этого	этот	DET	_	Case=Gen|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+30	нового	новый	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+31	мира	мир	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+32	он	он	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+33	не	не	PART	_	Polarity=Neg	_	_	_	_
+34	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+35	и	и	CCONJ	_	_	_	_	_	_
+36	не	не	PART	_	Polarity=Neg	_	_	_	_
+37	должен	должен	ADJ	_	Degree=Pos|Gender=Masc|Number=Sing|Variant=Short	_	_	_	_
+38	играть	играть	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+39	никакой	никакой	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+40	выдающейся	выдающийся	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+41	,	,	PUNCT	_	_	_	_	_	_
+42	первенствующей	первенствовать	VERB	_	Aspect=Imp|Case=Gen|Gender=Fem|Number=Sing|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+43	роли	роль	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+44	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 14
+# sent_id = people-and-revolution-p14-s5
+# text = Эта роль и это значение принадлежат исключительно революционному меньшинству.
+1	Эта	этот	DET	_	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+2	роль	роль	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+3	и	и	CCONJ	_	_	_	_	_	_
+4	это	этот	DET	_	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+5	значение	значение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+6	принадлежат	принадлежать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+7	исключительно	исключительно	ADV	_	Degree=Pos	_	_	_	_
+8	революционному	революционный	ADJ	_	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+9	меньшинству	меньшинство	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = people-and-revolution
+# par = 15
+# sent_id = people-and-revolution-p15-s1
+# text = Но если народ не имеет существенного значения как положительная революционная сила (т. е. с точки зрения его положительных идеалов), то, может быть, он имеет значение как сила отрицательная, революционно-разрушительная?
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	если	если	SCONJ	_	_	_	_	_	_
+3	народ	народ	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	не	не	PART	_	Polarity=Neg	_	_	_	_
+5	имеет	иметь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+6	существенного	существенный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+7	значения	значение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+8	как	как	SCONJ	_	_	_	_	_	_
+9	положительная	положительный	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+10	революционная	революционный	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+11	сила	сила	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+12	(	(	PUNCT	_	_	_	_	_	SpaceAfter=No
+13	т.	то	PRON	_	Animacy=Inan|Case=Nom|ExtPos=CCONJ|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+14	е.	быть	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+15	с	с	ADP	_	_	_	_	_	_
+16	точки	точка	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+17	зрения	зрение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+18	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+19	положительных	положительный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+20	идеалов	идеал	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+21	)	)	PUNCT	_	_	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	то	то	SCONJ	_	_	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	_	_	_	_	_	_
+25	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+26	быть	быть	VERB	_	VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	_	_	_	_	_	_
+28	он	он	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+29	имеет	иметь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+30	значение	значение	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+31	как	как	SCONJ	_	_	_	_	_	_
+32	сила	сила	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+33	отрицательная	отрицательный	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+34	,	,	PUNCT	_	_	_	_	_	_
+35	революционно	революционный	ADJ	_	Degree=Pos	_	_	_	SpaceAfter=No
+36	-	-	PUNCT	_	_	_	_	_	SpaceAfter=No
+37	разрушительная	разрушительный	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+38	?	?	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = people-and-revolution
+# par = 16
+# sent_id = people-and-revolution-p16-s1
+# text = Действительно, народ наш — исконный враг помещиков и властей.
+1	Действительно	действительно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	народ	народ	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	наш	наш	DET	_	Case=Nom|Gender=Masc|Number=Sing|Poss=Yes|PronType=Prs	_	_	_	_
+5	—	—	PUNCT	_	_	_	_	_	_
+6	исконный	исконный	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+7	враг	враг	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+8	помещиков	помещик	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+9	и	и	CCONJ	_	_	_	_	_	_
+10	властей	власть	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 16
+# sent_id = people-and-revolution-p16-s2
+# text = И те и другие грабят его, эксплуатируют, выжимают из него лучшие соки… и тех и других он глубоко ненавидит…
+1	И	и	CCONJ	_	_	_	_	_	_
+2	те	тот	DET	_	Case=Nom|Number=Plur|PronType=Dem	_	_	_	_
+3	и	и	CCONJ	_	_	_	_	_	_
+4	другие	другой	DET	_	Case=Nom|Number=Plur|PronType=Tot	_	_	_	_
+5	грабят	грабить	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+6	его	он	PRON	_	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	эксплуатируют	эксплуатировать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	выжимают	выжимать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+11	из	из	ADP	_	_	_	_	_	_
+12	него	он	PRON	_	Case=Gen|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+13	лучшие	лучший	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+14	соки	сок	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+15	…	…	PUNCT	_	_	_	_	_	_
+16	и	и	CCONJ	_	_	_	_	_	_
+17	тех	тот	DET	_	Animacy=Anim|Case=Acc|Number=Plur|PronType=Dem	_	_	_	_
+18	и	и	CCONJ	_	_	_	_	_	_
+19	других	другой	DET	_	Animacy=Anim|Case=Acc|Number=Plur|PronType=Tot	_	_	_	_
+20	он	он	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+21	глубоко	глубоко	ADV	_	Degree=Pos	_	_	_	_
+22	ненавидит	ненавидеть	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+23	…	…	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 16
+# sent_id = people-and-revolution-p16-s3
+# text = Дайте возможность этой ненависти свободно проявиться наружу — и он одним могучим порывом уничтожит теперешних защитников и охранителей данного status quo, он возвратит себе отнятую у него землю, он разрушит все, что до сих пор давило и гнело его мир, его общину, он жестоко отомстит своим врагам.
+1	Дайте	дать	VERB	_	Aspect=Perf|Mood=Imp|Number=Plur|Person=2|VerbForm=Fin|Voice=Act	_	_	_	_
+2	возможность	возможность	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+3	этой	этот	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+4	ненависти	ненависть	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+5	свободно	свободно	ADV	_	Degree=Pos	_	_	_	_
+6	проявиться	проявиться	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Mid	_	_	_	_
+7	наружу	наружу	ADV	_	Degree=Pos	_	_	_	_
+8	—	—	PUNCT	_	_	_	_	_	_
+9	и	и	CCONJ	_	_	_	_	_	_
+10	он	он	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+11	одним	один	DET	_	Case=Ins|Gender=Masc|Number=Sing|PronType=Ind	_	_	_	_
+12	могучим	могучий	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+13	порывом	порыв	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	_
+14	уничтожит	уничтожить	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+15	теперешних	теперешний	ADJ	_	Animacy=Anim|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+16	защитников	защитник	NOUN	_	Animacy=Anim|Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+17	и	и	CCONJ	_	_	_	_	_	_
+18	охранителей	охранитель	NOUN	_	Animacy=Anim|Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+19	данного	данный	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+20	status	status	X	_	Foreign=Yes	_	_	_	_
+21	quo	quo	X	_	Foreign=Yes	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	он	он	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+24	возвратит	возвратить	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+25	себе	себя	PRON	_	Case=Dat|PronType=Prs|Reflex=Yes	_	_	_	_
+26	отнятую	отнять	VERB	_	Aspect=Perf|Case=Acc|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+27	у	у	ADP	_	_	_	_	_	_
+28	него	он	PRON	_	Case=Gen|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+29	землю	земля	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	_	_	_	_	_	_
+31	он	он	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+32	разрушит	разрушить	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+33	все	всё	PRON	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing|PronType=Tot	_	_	_	SpaceAfter=No
+34	,	,	PUNCT	_	_	_	_	_	_
+35	что	что	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+36	до	до	ADP	_	ExtPos=ADV	_	_	_	_
+37	сих	сей	DET	_	Case=Gen|Number=Plur|PronType=Dem	_	_	_	_
+38	пор	пора	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+39	давило	давить	VERB	_	Aspect=Imp|Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+40	и	и	CCONJ	_	_	_	_	_	_
+41	гнело	гнеть	VERB	_	Aspect=Imp|Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+42	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+43	мир	мир	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+44	,	,	PUNCT	_	_	_	_	_	_
+45	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+46	общину	община	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+47	,	,	PUNCT	_	_	_	_	_	_
+48	он	он	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+49	жестоко	жестоко	ADV	_	Degree=Pos	_	_	_	_
+50	отомстит	отомстить	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+51	своим	свой	DET	_	Case=Dat|Number=Plur|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+52	врагам	враг	NOUN	_	Animacy=Anim|Case=Dat|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+53	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 16
+# sent_id = people-and-revolution-p16-s4
+# text = Но дальше он не пойдет.
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	дальше	далеко	ADV	_	Degree=Cmp	_	_	_	_
+3	он	он	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+4	не	не	PART	_	Polarity=Neg	_	_	_	_
+5	пойдет	пойти	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+6	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = people-and-revolution
+# par = 17
+# sent_id = people-and-revolution-p17-s1
+# text = Разрушив учреждения, чуждые, враждебные привычным ему формам общежития, уничтожив всех своих непосредственных врагов, захватив в свои руки их достояние, он, более свободный, более довольный, более обеспеченный, возвратится в свою «святую святых» — в свой «мир», в свою общину, к своей семье.
+1	Разрушив	разрушить	VERB	_	Aspect=Perf|Tense=Past|VerbForm=Conv|Voice=Act	_	_	_	_
+2	учреждения	учреждение	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	чуждые	чуждый	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	враждебные	враждебный	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+7	привычным	привычный	ADJ	_	Case=Dat|Degree=Pos|Number=Plur	_	_	_	_
+8	ему	он	PRON	_	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+9	формам	форма	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+10	общежития	общежитие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	уничтожив	уничтожить	VERB	_	Aspect=Perf|Tense=Past|VerbForm=Conv|Voice=Act	_	_	_	_
+13	всех	весь	DET	_	Animacy=Anim|Case=Acc|Number=Plur|PronType=Tot	_	_	_	_
+14	своих	свой	DET	_	Animacy=Anim|Case=Acc|Number=Plur|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+15	непосредственных	непосредственный	ADJ	_	Animacy=Anim|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+16	врагов	враг	NOUN	_	Animacy=Anim|Case=Acc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	захватив	захватить	VERB	_	Aspect=Perf|Tense=Past|VerbForm=Conv|Voice=Act	_	_	_	_
+19	в	в	ADP	_	_	_	_	_	_
+20	свои	свой	DET	_	Case=Acc|Number=Plur|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+21	руки	рука	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+22	их	их	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+23	достояние	достояние	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	_	_	_	_	_	_
+25	он	он	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	_	_	_	_	_	_
+27	более	более	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+28	свободный	свободный	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	_	_	_	_	_	_
+30	более	более	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+31	довольный	довольный	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	_	_	_	_	_	_
+33	более	более	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+34	обеспеченный	обеспеченный	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+35	,	,	PUNCT	_	_	_	_	_	_
+36	возвратится	возвратиться	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Mid	_	_	_	_
+37	в	в	ADP	_	_	_	_	_	_
+38	свою	свой	DET	_	Case=Acc|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+39	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+40	святую	святой	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+41	святых	святой	NOUN	_	Animacy=Anim|Case=Acc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+42	»	»	PUNCT	_	_	_	_	_	_
+43	—	—	PUNCT	_	_	_	_	_	_
+44	в	в	ADP	_	_	_	_	_	_
+45	свой	свой	DET	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+46	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+47	мир	мир	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+48	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+49	,	,	PUNCT	_	_	_	_	_	_
+50	в	в	ADP	_	_	_	_	_	_
+51	свою	свой	DET	_	Case=Acc|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+52	общину	община	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+53	,	,	PUNCT	_	_	_	_	_	_
+54	к	к	ADP	_	_	_	_	_	_
+55	своей	свой	DET	_	Case=Dat|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+56	семье	семья	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+57	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 17
+# sent_id = people-and-revolution-p17-s2
+# text = Его внутренний мир, обветшалые, традиционные формы его жизни останутся нетронутыми, он любит их, он дорожит ими, и он не прикоснется к ним ни единым пальцем.
+1	Его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+2	внутренний	внутренний	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+3	мир	мир	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	обветшалые	обветшалый	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	традиционные	традиционный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+8	формы	форма	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+9	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+10	жизни	жизнь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+11	останутся	остаться	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=3|Tense=Fut|VerbForm=Fin|Voice=Mid	_	_	_	_
+12	нетронутыми	нетронутый	ADJ	_	Case=Ins|Degree=Pos|Number=Plur	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	он	он	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+15	любит	любить	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+16	их	они	PRON	_	Case=Acc|Number=Plur|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	он	он	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+19	дорожит	дорожить	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+20	ими	они	PRON	_	Case=Ins|Number=Plur|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	и	и	CCONJ	_	_	_	_	_	_
+23	он	он	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+24	не	не	PART	_	Polarity=Neg	_	_	_	_
+25	прикоснется	прикоснуться	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Mid	_	_	_	_
+26	к	к	ADP	_	_	_	_	_	_
+27	ним	они	PRON	_	Case=Dat|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+28	ни	ни	PART	_	_	_	_	_	_
+29	единым	единый	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+30	пальцем	палец	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+31	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = people-and-revolution
+# par = 18
+# sent_id = people-and-revolution-p18-s1
+# text = Таким образом, даже в деле разрушения революционная сила нашего народа может иметь лишь относительное значение.
+1	Таким	такой	DET	_	Case=Ins|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+2	образом	образ	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	даже	даже	PART	_	_	_	_	_	_
+5	в	в	ADP	_	_	_	_	_	_
+6	деле	дело	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+7	разрушения	разрушение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+8	революционная	революционный	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+9	сила	сила	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+10	нашего	наш	DET	_	Case=Gen|Gender=Masc|Number=Sing|Poss=Yes|PronType=Prs	_	_	_	_
+11	народа	народ	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+12	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+13	иметь	иметь	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+14	лишь	лишь	PART	_	_	_	_	_	_
+15	относительное	относительный	ADJ	_	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+16	значение	значение	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 18
+# sent_id = people-and-revolution-p18-s2
+# text = Опираясь на нее, пользуясь ею, революционное меньшинство уничтожит непосредственных врагов революции и устранит первоначальные препятствия, мешающие практическому осуществлению социально-революционных идеалов.
+1	Опираясь	опираться	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Mid	_	_	_	_
+2	на	на	ADP	_	_	_	_	_	_
+3	нее	она	PRON	_	Case=Acc|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	пользуясь	пользоваться	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Mid	_	_	_	_
+6	ею	она	PRON	_	Case=Ins|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	революционное	революционный	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+9	меньшинство	меньшинство	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+10	уничтожит	уничтожить	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+11	непосредственных	непосредственный	ADJ	_	Animacy=Anim|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+12	врагов	враг	NOUN	_	Animacy=Anim|Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+13	революции	революция	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+14	и	и	CCONJ	_	_	_	_	_	_
+15	устранит	устранить	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+16	первоначальные	первоначальный	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+17	препятствия	препятствие	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	мешающие	мешать	VERB	_	Animacy=Inan|Aspect=Imp|Case=Acc|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+20	практическому	практический	ADJ	_	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+21	осуществлению	осуществление	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+22	социально	социальный	ADJ	_	Degree=Pos	_	_	_	SpaceAfter=No
+23	-	-	PUNCT	_	_	_	_	_	SpaceAfter=No
+24	революционных	революционный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+25	идеалов	идеал	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 18
+# sent_id = people-and-revolution-p18-s3
+# text = Но оно не может на этом и успокоиться.
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	оно	оно	PRON	_	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	не	не	PART	_	Polarity=Neg	_	_	_	_
+4	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+5	на	на	ADP	_	_	_	_	_	_
+6	этом	это	PRON	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+7	и	и	PART	_	_	_	_	_	_
+8	успокоиться	успокоиться	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Mid	_	_	_	SpaceAfter=No
+9	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 18
+# sent_id = people-and-revolution-p18-s4
+# text = Оно должно внести свою разрушительно-революционную деятельность и в недра крестьянской жизни, — оно должно стремиться устранить из этой жизни ее обветшалые, враждебные коммунистическому прогрессу формы, заменяя их формами наиболее приспособленными к потребностям этого прогресса.
+1	Оно	оно	PRON	_	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	должно	должен	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	_
+3	внести	внести	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+4	свою	свой	DET	_	Case=Acc|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+5	разрушительно	разрушительный	ADJ	_	Degree=Pos	_	_	_	SpaceAfter=No
+6	-	-	PUNCT	_	_	_	_	_	SpaceAfter=No
+7	революционную	революционный	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+8	деятельность	деятельность	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+9	и	и	PART	_	_	_	_	_	_
+10	в	в	ADP	_	_	_	_	_	_
+11	недра	недра	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Plur	_	_	_	_
+12	крестьянской	крестьянский	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+13	жизни	жизнь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	—	—	PUNCT	_	_	_	_	_	_
+16	оно	оно	PRON	_	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+17	должно	должен	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	_
+18	стремиться	стремиться	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Mid	_	_	_	_
+19	устранить	устранить	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+20	из	из	ADP	_	_	_	_	_	_
+21	этой	этот	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+22	жизни	жизнь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+23	ее	ее	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+24	обветшалые	обветшалый	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	враждебные	враждебный	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+27	коммунистическому	коммунистический	ADJ	_	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+28	прогрессу	прогресс	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+29	формы	форма	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	_	_	_	_	_	_
+31	заменяя	заменять	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Act	_	_	_	_
+32	их	они	PRON	_	Case=Acc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+33	формами	форма	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Plur	_	_	_	_
+34	наиболее	наиболее	ADV	_	Degree=Sup|PronType=Tot	_	_	_	_
+35	приспособленными	приспособить	VERB	_	Aspect=Perf|Case=Ins|Number=Plur|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+36	к	к	ADP	_	_	_	_	_	_
+37	потребностям	потребность	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+38	этого	этот	DET	_	Case=Gen|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+39	прогресса	прогресс	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+40	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = people-and-revolution
+# par = 19
+# sent_id = people-and-revolution-p19-s1
+# text = Но вот именно для того, чтобы иметь возможность продолжать свою разрушительно-революционную деятельность и в тех сферах, где она едва ли может рассчитывать на живую поддержку и содействие большинства народа, — для этого-то революционное меньшинство и должно обладать силой, властью и авторитетом.
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	вот	вот	PART	_	_	_	_	_	_
+3	именно	именно	PART	_	_	_	_	_	_
+4	для	для	ADP	_	_	_	_	_	_
+5	того	то	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	чтобы	чтобы	SCONJ	_	Mood=Cnd	_	_	_	_
+8	иметь	иметь	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+9	возможность	возможность	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+10	продолжать	продолжать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+11	свою	свой	DET	_	Case=Acc|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+12	разрушительно	разрушительный	ADJ	_	Degree=Pos	_	_	_	SpaceAfter=No
+13	-	-	PUNCT	_	_	_	_	_	SpaceAfter=No
+14	революционную	революционный	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+15	деятельность	деятельность	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+16	и	и	CCONJ	_	_	_	_	_	_
+17	в	в	ADP	_	_	_	_	_	_
+18	тех	тот	DET	_	Case=Loc|Number=Plur|PronType=Dem	_	_	_	_
+19	сферах	сфера	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	где	где	ADV	_	Degree=Pos|PronType=Rel	_	_	_	_
+22	она	она	PRON	_	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+23	едва	едва	ADV	_	Degree=Pos|ExtPos=ADV	_	_	_	_
+24	ли	ли	PART	_	_	_	_	_	_
+25	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+26	рассчитывать	рассчитывать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+27	на	на	ADP	_	_	_	_	_	_
+28	живую	живой	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+29	поддержку	поддержка	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+30	и	и	CCONJ	_	_	_	_	_	_
+31	содействие	содействие	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+32	большинства	большинство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+33	народа	народ	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+34	,	,	PUNCT	_	_	_	_	_	_
+35	—	—	PUNCT	_	_	_	_	_	_
+36	для	для	ADP	_	_	_	_	_	_
+37	этого-	этог	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+38	то	тот	SCONJ	_	_	_	_	_	_
+39	революционное	революционный	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+40	меньшинство	меньшинство	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+41	и	и	PART	_	_	_	_	_	_
+42	должно	должен	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	_
+43	обладать	обладать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+44	силой	сила	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+45	,	,	PUNCT	_	_	_	_	_	_
+46	властью	власть	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+47	и	и	CCONJ	_	_	_	_	_	_
+48	авторитетом	авторитет	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+49	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 19
+# sent_id = people-and-revolution-p19-s2
+# text = И чем больше будет эта сила, чем тверже и энергичнее будет эта власть, тем полнее и всестороннее осуществятся в жизни идеи социальной революции и тем легче будет избежать столкновения с консервативными элементами народа.
+1	И	и	CCONJ	_	_	_	_	_	_
+2	чем	чем	SCONJ	_	_	_	_	_	_
+3	больше	большой	ADJ	_	Degree=Cmp	_	_	_	_
+4	будет	быть	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+5	эта	этот	DET	_	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+6	сила	сила	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	чем	чем	SCONJ	_	_	_	_	_	_
+9	тверже	твержый	ADJ	_	Degree=Cmp	_	_	_	_
+10	и	и	CCONJ	_	_	_	_	_	_
+11	энергичнее	энергичный	ADJ	_	Degree=Cmp	_	_	_	_
+12	будет	быть	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+13	эта	этот	DET	_	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+14	власть	власть	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	тем	тем	SCONJ	_	_	_	_	_	_
+17	полнее	полно	ADV	_	Degree=Cmp	_	_	_	_
+18	и	и	CCONJ	_	_	_	_	_	_
+19	всестороннее	всесторонний	ADV	_	Degree=Cmp	_	_	_	_
+20	осуществятся	осуществиться	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=3|Tense=Fut|VerbForm=Fin|Voice=Mid	_	_	_	_
+21	в	в	ADP	_	_	_	_	_	_
+22	жизни	жизнь	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+23	идеи	идея	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+24	социальной	социальный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+25	революции	революция	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+26	и	и	CCONJ	_	_	_	_	_	_
+27	тем	тем	SCONJ	_	_	_	_	_	_
+28	легче	легкий	ADJ	_	Degree=Cmp	_	_	_	_
+29	будет	быть	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+30	избежать	избегнуть	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+31	столкновения	столкновение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+32	с	с	ADP	_	_	_	_	_	_
+33	консервативными	консервативный	ADJ	_	Case=Ins|Degree=Pos|Number=Plur	_	_	_	_
+34	элементами	элемент	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Plur	_	_	_	_
+35	народа	народ	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+36	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = people-and-revolution
+# par = 20
+# sent_id = people-and-revolution-p20-s1
+# text = Итак, отношение революционного меньшинства к народу и участие последнего в революции может быть определено следующим образом: революционное меньшинство, освободив народ из-под ига гнетущего его страха и ужаса перед властью предержащею, открывает ему возможность проявить свою разрушительно-революционную силу и, опираясь на эту силу, искусно направляя ее к уничтожению непосредственных врагов революции, оно разрушает охраняющие их твердыни и лишает их всяких средств к сопротивлению и противодействию.
+1	Итак	итак	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	отношение	отношение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+4	революционного	революционный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+5	меньшинства	меньшинство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+6	к	к	ADP	_	_	_	_	_	_
+7	народу	народ	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+8	и	и	CCONJ	_	_	_	_	_	_
+9	участие	участие	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+10	последнего	последний	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+11	в	в	ADP	_	_	_	_	_	_
+12	революции	революция	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+13	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+14	быть	быть	AUX	_	VerbForm=Inf|Voice=Act	_	_	_	_
+15	определено	определить	VERB	_	Aspect=Perf|Gender=Neut|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	_
+16	следующим	следующий	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+17	образом	образ	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+18	:	:	PUNCT	_	_	_	_	_	_
+19	революционное	революционный	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+20	меньшинство	меньшинство	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	освободив	освободить	VERB	_	Aspect=Perf|Tense=Past|VerbForm=Conv|Voice=Act	_	_	_	_
+23	народ	народ	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+24	из-под	из-под	ADP	_	_	_	_	_	_
+25	ига	иго	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+26	гнетущего	гнетущий	VERB	_	Aspect=Imp|Case=Gen|Gender=Masc|Number=Sing|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+27	его	он	PRON	_	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+28	страха	страх	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+29	и	и	CCONJ	_	_	_	_	_	_
+30	ужаса	ужас	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+31	перед	перед	ADP	_	_	_	_	_	_
+32	властью	власть	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+33	предержащею	предержаща	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+34	,	,	PUNCT	_	_	_	_	_	_
+35	открывает	открывать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+36	ему	он	PRON	_	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+37	возможность	возможность	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+38	проявить	проявить	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+39	свою	свой	DET	_	Case=Acc|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+40	разрушительно	разрушительный	ADJ	_	Degree=Pos	_	_	_	SpaceAfter=No
+41	-	-	PUNCT	_	_	_	_	_	SpaceAfter=No
+42	революционную	революционный	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+43	силу	сила	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+44	и	и	CCONJ	_	_	_	_	_	SpaceAfter=No
+45	,	,	PUNCT	_	_	_	_	_	_
+46	опираясь	опираться	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Mid	_	_	_	_
+47	на	на	ADP	_	_	_	_	_	_
+48	эту	этот	DET	_	Case=Acc|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+49	силу	сила	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+50	,	,	PUNCT	_	_	_	_	_	_
+51	искусно	искусно	ADV	_	Degree=Pos	_	_	_	_
+52	направляя	направлять	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Act	_	_	_	_
+53	ее	она	PRON	_	Case=Acc|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+54	к	к	ADP	_	_	_	_	_	_
+55	уничтожению	уничтожение	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+56	непосредственных	непосредственный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+57	врагов	враг	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+58	революции	революция	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+59	,	,	PUNCT	_	_	_	_	_	_
+60	оно	оно	PRON	_	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+61	разрушает	разрушать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+62	охраняющие	охранять	VERB	_	Animacy=Inan|Aspect=Imp|Case=Acc|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+63	их	они	PRON	_	Case=Acc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+64	твердыни	твердыня	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+65	и	и	CCONJ	_	_	_	_	_	_
+66	лишает	лишать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+67	их	они	PRON	_	Case=Acc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+68	всяких	всякий	DET	_	Case=Gen|Number=Plur|PronType=Tot	_	_	_	_
+69	средств	средство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	_
+70	к	к	ADP	_	_	_	_	_	_
+71	сопротивлению	сопротивление	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+72	и	и	CCONJ	_	_	_	_	_	_
+73	противодействию	противодействие	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+74	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 20
+# sent_id = people-and-revolution-p20-s2
+# text = Затем, пользуясь своей силой и своим авторитетом, оно вносит новые прогрессивно-коммунистические элементы в условия народной жизни; сдвигает эту жизнь с ее вековых устоев, одухотворяет ее окоченевшие и заскорузлые формы.
+1	Затем	затем	ADV	_	Degree=Pos|PronType=Dem	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	пользуясь	пользоваться	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Mid	_	_	_	_
+4	своей	свой	DET	_	Case=Ins|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+5	силой	сила	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+6	и	и	CCONJ	_	_	_	_	_	_
+7	своим	свой	DET	_	Case=Ins|Gender=Masc|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+8	авторитетом	авторитет	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	оно	оно	PRON	_	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+11	вносит	вносить	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+12	новые	новый	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+13	прогрессивно	прогрессивный	ADJ	_	Degree=Pos	_	_	_	SpaceAfter=No
+14	-	-	PUNCT	_	_	_	_	_	SpaceAfter=No
+15	коммунистические	коммунистический	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+16	элементы	элемент	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+17	в	в	ADP	_	_	_	_	_	_
+18	условия	условие	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Plur	_	_	_	_
+19	народной	народный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+20	жизни	жизнь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+21	;	;	PUNCT	_	_	_	_	_	_
+22	сдвигает	сдвигать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+23	эту	этот	DET	_	Case=Acc|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+24	жизнь	жизнь	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+25	с	с	ADP	_	_	_	_	_	_
+26	ее	ее	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+27	вековых	вековой	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+28	устоев	устой	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	_	_	_	_	_	_
+30	одухотворяет	одухотворять	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+31	ее	ее	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+32	окоченевшие	окоченеть	VERB	_	Animacy=Inan|Aspect=Perf|Case=Acc|Number=Plur|Tense=Past|VerbForm=Part|Voice=Act	_	_	_	_
+33	и	и	CCONJ	_	_	_	_	_	_
+34	заскорузлые	заскорузлый	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+35	формы	форма	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+36	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = people-and-revolution
+# par = 21
+# sent_id = people-and-revolution-p21-s1
+# text = В своей реформаторской деятельности революционное меньшинство не должно рассчитывать на активную поддержку народа.
+1	В	в	ADP	_	_	_	_	_	_
+2	своей	свой	DET	_	Case=Loc|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+3	реформаторской	реформаторский	ADJ	_	Case=Loc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+4	деятельности	деятельность	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+5	революционное	революционный	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+6	меньшинство	меньшинство	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+7	не	не	PART	_	Polarity=Neg	_	_	_	_
+8	должно	должен	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	_
+9	рассчитывать	рассчитывать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+10	на	на	ADP	_	_	_	_	_	_
+11	активную	активный	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+12	поддержку	поддержка	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+13	народа	народ	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = people-and-revolution
+# par = 22
+# sent_id = people-and-revolution-p22-s1
+# text = Революционная роль последнего кончается с той минуты, когда он разрушит непосредственно гнетущие его учреждения, уничтожит своих непосредственных тиранов-эксплуататоров.
+1	Революционная	революционный	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+2	роль	роль	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+3	последнего	последний	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+4	кончается	кончаться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+5	с	с	ADP	_	_	_	_	_	_
+6	той	тот	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+7	минуты	минута	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	когда	когда	SCONJ	_	_	_	_	_	_
+10	он	он	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+11	разрушит	разрушить	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+12	непосредственно	непосредственно	ADV	_	Degree=Pos	_	_	_	_
+13	гнетущие	гнести	VERB	_	Animacy=Inan|Aspect=Imp|Case=Acc|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+14	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+15	учреждения	учреждение	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	уничтожит	уничтожить	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+18	своих	свой	DET	_	Animacy=Anim|Case=Acc|Number=Plur|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+19	непосредственных	непосредственный	ADJ	_	Animacy=Anim|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+20	тиранов	тиран	NOUN	_	Animacy=Anim|Case=Acc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+21	-	-	PUNCT	_	_	_	_	_	SpaceAfter=No
+22	эксплуататоров	эксплуататор	NOUN	_	Animacy=Anim|Case=Acc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = people-and-revolution
+# par = 23
+# sent_id = people-and-revolution-p23-s1
+# text = Но так как, с одной стороны, существование революционных идеалов не будет находиться в противоречии с его насущными, реальными потребностями, а с другой стороны, реформы, вводимые меньшинством, будут проникнуты тем же духом общинной солидарности, каким проникнут и весь строй народной жизни, то нет ни малейших оснований предполагать, чтобы народ отказал революционерам в своей пассивной поддержке.
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	так	так	ADV	_	Degree=Pos|ExtPos=SCONJ|PronType=Dem	_	_	_	_
+3	как	как	SCONJ	_	_	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	с	с	ADP	_	_	_	_	_	_
+6	одной	один	NUM	_	Case=Gen|Gender=Fem|Number=Sing|NumForm=Word|NumType=Card	_	_	_	_
+7	стороны	сторона	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	существование	существование	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+10	революционных	революционный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+11	идеалов	идеал	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+12	не	не	PART	_	Polarity=Neg	_	_	_	_
+13	будет	быть	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+14	находиться	находиться	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Mid	_	_	_	_
+15	в	в	ADP	_	_	_	_	_	_
+16	противоречии	противоречие	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+17	с	с	ADP	_	_	_	_	_	_
+18	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+19	насущными	насущный	ADJ	_	Case=Ins|Degree=Pos|Number=Plur	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	реальными	реальный	ADJ	_	Case=Ins|Degree=Pos|Number=Plur	_	_	_	_
+22	потребностями	потребность	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	а	а	CCONJ	_	_	_	_	_	_
+25	с	с	ADP	_	_	_	_	_	_
+26	другой	другой	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+27	стороны	сторона	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	_	_	_	_	_	_
+29	реформы	реформа	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	_	_	_	_	_	_
+31	вводимые	вводить	VERB	_	Aspect=Imp|Case=Nom|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Pass	_	_	_	_
+32	меньшинством	меньшинство	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+33	,	,	PUNCT	_	_	_	_	_	_
+34	будут	быть	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+35	проникнуты	проникнуть	VERB	_	Aspect=Perf|Number=Plur|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	_
+36	тем	тот	DET	_	Case=Ins|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+37	же	же	PART	_	_	_	_	_	_
+38	духом	дух	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	_
+39	общинной	общинный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+40	солидарности	солидарность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+41	,	,	PUNCT	_	_	_	_	_	_
+42	каким	какой	DET	_	Case=Ins|Gender=Masc|Number=Sing|PronType=Int,Rel	_	_	_	_
+43	проникнут	проникнуть	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+44	и	и	PART	_	_	_	_	_	_
+45	весь	весь	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Tot	_	_	_	_
+46	строй	строй	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+47	народной	народный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+48	жизни	жизнь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+49	,	,	PUNCT	_	_	_	_	_	_
+50	то	то	SCONJ	_	_	_	_	_	_
+51	нет	нет	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+52	ни	ни	PART	_	Polarity=Neg	_	_	_	_
+53	малейших	малейший	ADJ	_	Case=Gen|Degree=Sup|Number=Plur	_	_	_	_
+54	оснований	основание	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	_
+55	предполагать	предполагать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+56	,	,	PUNCT	_	_	_	_	_	_
+57	чтобы	чтобы	SCONJ	_	Mood=Cnd	_	_	_	_
+58	народ	народ	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+59	отказал	отказать	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+60	революционерам	революционер	NOUN	_	Animacy=Anim|Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+61	в	в	ADP	_	_	_	_	_	_
+62	своей	свой	DET	_	Case=Loc|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+63	пассивной	пассивный	ADJ	_	Case=Loc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+64	поддержке	поддержка	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+65	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 23
+# sent_id = people-and-revolution-p23-s2
+# text = Напротив, они имеют полное право рассчитывать на нее: ведь их революционный идеал в общих своих чертах есть тот же консервативный идеал народа, только полнее и всестороннее развитый в известном, определенном направлении.
+1	Напротив	напротив	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	они	они	PRON	_	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+4	имеют	иметь	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+5	полное	полный	ADJ	_	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+6	право	право	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+7	рассчитывать	рассчитывать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+8	на	на	ADP	_	_	_	_	_	_
+9	нее	она	PRON	_	Case=Acc|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+10	:	:	PUNCT	_	_	_	_	_	_
+11	ведь	ведь	PART	_	_	_	_	_	_
+12	их	их	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+13	революционный	революционный	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+14	идеал	идеал	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+15	в	в	ADP	_	_	_	_	_	_
+16	общих	общий	ADJ	_	Case=Loc|Degree=Pos|Number=Plur	_	_	_	_
+17	своих	свой	DET	_	Case=Loc|Number=Plur|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+18	чертах	черта	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Plur	_	_	_	_
+19	есть	быть	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+20	тот	тот	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+21	же	же	PART	_	_	_	_	_	_
+22	консервативный	консервативный	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+23	идеал	идеал	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+24	народа	народ	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	только	только	PART	_	_	_	_	_	_
+27	полнее	полно	ADV	_	Degree=Cmp	_	_	_	_
+28	и	и	CCONJ	_	_	_	_	_	_
+29	всестороннее	всесторонно	ADV	_	Degree=Cmp	_	_	_	_
+30	развитый	развить	VERB	_	Aspect=Perf|Case=Nom|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+31	в	в	ADP	_	_	_	_	_	_
+32	известном	известный	ADJ	_	Case=Loc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+33	,	,	PUNCT	_	_	_	_	_	_
+34	определенном	определенный	ADJ	_	Case=Loc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+35	направлении	направление	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+36	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = people-and-revolution
+# par = 24
+# sent_id = people-and-revolution-p24-s1
+# text = Следовательно, проводя его в жизнь, они будут мочь до известной степени опираться на консервативную силу народа, как прежде они опирались на его силу революционную.
+1	Следовательно	следовательно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	проводя	проводить	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Act	_	_	_	_
+4	его	он	PRON	_	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+5	в	в	ADP	_	_	_	_	_	_
+6	жизнь	жизнь	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	они	они	PRON	_	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+9	будут	быть	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+10	мочь	мочь	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+11	до	до	ADP	_	_	_	_	_	_
+12	известной	известный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+13	степени	степень	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+14	опираться	опираться	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Mid	_	_	_	_
+15	на	на	ADP	_	_	_	_	_	_
+16	консервативную	консервативный	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+17	силу	сила	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+18	народа	народ	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	как	как	SCONJ	_	_	_	_	_	_
+21	прежде	прежде	ADV	_	Degree=Pos	_	_	_	_
+22	они	они	PRON	_	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+23	опирались	опираться	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Mid	_	_	_	_
+24	на	на	ADP	_	_	_	_	_	_
+25	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+26	силу	сила	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+27	революционную	революционный	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+28	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = people-and-revolution
+# par = 25
+# sent_id = people-and-revolution-p25-s1
+# text = Таким образом, революционное меньшинство, пользуясь разрушительно-революционной силой народа, уничтожит врагов революции и, основываясь на общем духе положительного народного идеала (т. е. на консервативных силах народа), положит основание новому разумному порядку общежития.
+1	Таким	такой	DET	_	Case=Ins|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+2	образом	образ	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	революционное	революционный	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+5	меньшинство	меньшинство	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	пользуясь	пользоваться	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Mid	_	_	_	_
+8	разрушительно	разрушительный	ADJ	_	Degree=Pos	_	_	_	SpaceAfter=No
+9	-	-	PUNCT	_	_	_	_	_	SpaceAfter=No
+10	революционной	революционный	ADJ	_	Case=Ins|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+11	силой	сила	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+12	народа	народ	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	уничтожит	уничтожить	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+15	врагов	враг	NOUN	_	Animacy=Anim|Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+16	революции	революция	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+17	и	и	CCONJ	_	_	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	основываясь	основываться	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Mid	_	_	_	_
+20	на	на	ADP	_	_	_	_	_	_
+21	общем	общий	ADJ	_	Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+22	духе	дух	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+23	положительного	положительный	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+24	народного	народный	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+25	идеала	идеал	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+26	(	(	PUNCT	_	_	_	_	_	SpaceAfter=No
+27	т.	то	PRON	_	Animacy=Inan|Case=Nom|ExtPos=CCONJ|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+28	е.	быть	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+29	на	на	ADP	_	_	_	_	_	_
+30	консервативных	консервативный	ADJ	_	Case=Loc|Degree=Pos|Number=Plur	_	_	_	_
+31	силах	сила	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Plur	_	_	_	_
+32	народа	народ	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+33	)	)	PUNCT	_	_	_	_	_	SpaceAfter=No
+34	,	,	PUNCT	_	_	_	_	_	_
+35	положит	положить	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+36	основание	основание	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+37	новому	новый	ADJ	_	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+38	разумному	разумный	ADJ	_	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+39	порядку	порядок	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+40	общежития	общежитие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+41	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = people-and-revolution
+# par = 26
+# sent_id = people-and-revolution-p26-s1
+# text = Вот общая формула, определяющая относительную роль и участие в революции тех двух факторов, от совместной деятельности которых зависит ее успех.
+1	Вот	вот	PART	_	_	_	_	_	_
+2	общая	общий	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+3	формула	формула	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	определяющая	определять	VERB	_	Aspect=Imp|Case=Nom|Gender=Fem|Number=Sing|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+6	относительную	относительный	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+7	роль	роль	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+8	и	и	CCONJ	_	_	_	_	_	_
+9	участие	участие	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+10	в	в	ADP	_	_	_	_	_	_
+11	революции	революция	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+12	тех	тот	DET	_	Case=Gen|Number=Plur|PronType=Dem	_	_	_	_
+13	двух	два	NUM	_	Case=Gen|Gender=Masc|NumForm=Word|NumType=Card	_	_	_	_
+14	факторов	фактор	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	от	от	ADP	_	_	_	_	_	_
+17	совместной	совместный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+18	деятельности	деятельность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+19	которых	который	DET	_	Case=Gen|Number=Plur|PronType=Rel	_	_	_	_
+20	зависит	зависеть	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+21	ее	ее	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+22	успех	успех	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 26
+# sent_id = people-and-revolution-p26-s2
+# text = Формула эта с логической неизбежностью вытекает из сделанной нами оценки характера и объема действительной революционной силы, заключающейся в настоящее время в нашем народе.
+1	Формула	формула	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	эта	этот	DET	_	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+3	с	с	ADP	_	_	_	_	_	_
+4	логической	логический	ADJ	_	Case=Ins|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+5	неизбежностью	неизбежность	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+6	вытекает	вытекать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+7	из	из	ADP	_	_	_	_	_	_
+8	сделанной	сделать	VERB	_	Aspect=Perf|Case=Gen|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+9	нами	мы	PRON	_	Case=Ins|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+10	оценки	оценка	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+11	характера	характер	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+12	и	и	CCONJ	_	_	_	_	_	_
+13	объема	объем	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+14	действительной	действительный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+15	революционной	революционный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+16	силы	сила	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	заключающейся	заключаться	VERB	_	Aspect=Imp|Case=Gen|Gender=Fem|Number=Sing|Tense=Pres|VerbForm=Part|Voice=Mid	_	_	_	_
+19	в	в	ADP	_	ExtPos=ADV	_	_	_	_
+20	настоящее	настоящий	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+21	время	время	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+22	в	в	ADP	_	_	_	_	_	_
+23	нашем	наш	DET	_	Case=Loc|Gender=Masc|Number=Sing|Poss=Yes|PronType=Prs	_	_	_	_
+24	народе	народ	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = people-and-revolution
+# par = 27
+# sent_id = people-and-revolution-p27-s1
+# text = Кто согласен с этой оценкой, для того обязательна и наша формула.
+1	Кто	кто	PRON	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing|PronType=Int,Rel	_	_	_	_
+2	согласен	согласный	ADJ	_	Degree=Pos|Gender=Masc|Number=Sing|Variant=Short	_	_	_	_
+3	с	с	ADP	_	_	_	_	_	_
+4	этой	этот	DET	_	Case=Ins|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+5	оценкой	оценка	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	для	для	ADP	_	_	_	_	_	_
+8	того	то	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+9	обязательна	обязательный	ADJ	_	Degree=Pos|Gender=Fem|Number=Sing|Variant=Short	_	_	_	_
+10	и	и	PART	_	_	_	_	_	_
+11	наша	наш	DET	_	Case=Nom|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs	_	_	_	_
+12	формула	формула	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 27
+# sent_id = people-and-revolution-p27-s2
+# text = А кто же не согласится с нами, что разрушительно-революционная сила народа может иметь значение лишь для явлений и факторов общественной жизни, стоящих вне сферы внутреннего крестьянского быта, вне сферы его патриархально-общинных отношений, что самый этот «внутренний быт», что эти «патриархально-общинные» отношения представляются народу чем-то священным и неприкосновенным?
+1	А	а	CCONJ	_	_	_	_	_	_
+2	кто	кто	PRON	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing|PronType=Int,Rel	_	_	_	_
+3	же	же	PART	_	_	_	_	_	_
+4	не	не	PART	_	Polarity=Neg	_	_	_	_
+5	согласится	согласиться	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Mid	_	_	_	_
+6	с	с	ADP	_	_	_	_	_	_
+7	нами	мы	PRON	_	Case=Ins|Number=Plur|Person=1|PronType=Prs	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	что	что	SCONJ	_	_	_	_	_	_
+10	разрушительно	разрушительный	ADJ	_	Degree=Pos	_	_	_	SpaceAfter=No
+11	-	-	PUNCT	_	_	_	_	_	SpaceAfter=No
+12	революционная	революционный	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+13	сила	сила	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+14	народа	народ	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+15	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+16	иметь	иметь	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+17	значение	значение	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+18	лишь	лишь	PART	_	_	_	_	_	_
+19	для	для	ADP	_	_	_	_	_	_
+20	явлений	явление	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	_
+21	и	и	CCONJ	_	_	_	_	_	_
+22	факторов	фактор	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+23	общественной	общественный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+24	жизни	жизнь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	стоящих	стоять	VERB	_	Aspect=Imp|Case=Gen|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+27	вне	вне	ADP	_	_	_	_	_	_
+28	сферы	сфера	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+29	внутреннего	внутренний	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+30	крестьянского	крестьянский	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+31	быта	быт	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	_	_	_	_	_	_
+33	вне	вне	ADP	_	_	_	_	_	_
+34	сферы	сфера	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+35	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+36	патриархально	патриархальный	ADJ	_	Degree=Pos	_	_	_	SpaceAfter=No
+37	-	-	PUNCT	_	_	_	_	_	SpaceAfter=No
+38	общинных	общинный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+39	отношений	отношение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+40	,	,	PUNCT	_	_	_	_	_	_
+41	что	что	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+42	самый	самый	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Emp	_	_	_	_
+43	этот	этот	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+44	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+45	внутренний	внутренний	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+46	быт	быт	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+47	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+48	,	,	PUNCT	_	_	_	_	_	_
+49	что	что	SCONJ	_	_	_	_	_	_
+50	эти	этот	DET	_	Case=Nom|Number=Plur|PronType=Dem	_	_	_	_
+51	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+52	патриархально	патриархальный	ADJ	_	Degree=Pos	_	_	_	SpaceAfter=No
+53	-	-	PUNCT	_	_	_	_	_	SpaceAfter=No
+54	общинные	общинный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	SpaceAfter=No
+55	»	»	PUNCT	_	_	_	_	_	_
+56	отношения	отношение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	_	_	_	_
+57	представляются	представляться	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+58	народу	народ	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+59	чем-то	что-то	PRON	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing|PronType=Ind	_	_	_	_
+60	священным	священный	ADJ	_	Case=Ins|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+61	и	и	CCONJ	_	_	_	_	_	_
+62	неприкосновенным	неприкосновенный	ADJ	_	Case=Ins|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+63	?	?	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 27
+# sent_id = people-and-revolution-p27-s3
+# text = Кто не согласится с нами, что исторически выработавшиеся формы народной жизни отличаются крайней устойчивостью, неподвижностью и что, следовательно, таким же свойством должен отличаться и общественный идеал народа?
+1	Кто	кто	PRON	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing|PronType=Int,Rel	_	_	_	_
+2	не	не	PART	_	Polarity=Neg	_	_	_	_
+3	согласится	согласиться	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Mid	_	_	_	_
+4	с	с	ADP	_	_	_	_	_	_
+5	нами	мы	PRON	_	Case=Ins|Number=Plur|Person=1|PronType=Prs	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	что	что	SCONJ	_	_	_	_	_	_
+8	исторически	исторически	ADV	_	Degree=Pos	_	_	_	_
+9	выработавшиеся	выработаться	VERB	_	Aspect=Perf|Case=Nom|Number=Plur|Tense=Past|VerbForm=Part|Voice=Mid	_	_	_	_
+10	формы	форма	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+11	народной	народный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+12	жизни	жизнь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+13	отличаются	отличаться	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+14	крайней	крайний	ADJ	_	Case=Ins|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+15	устойчивостью	устойчивость	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	неподвижностью	неподвижность	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+18	и	и	CCONJ	_	_	_	_	_	_
+19	что	что	SCONJ	_	_	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	следовательно	следовательно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	таким	такой	DET	_	Case=Ins|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+24	же	же	PART	_	_	_	_	_	_
+25	свойством	свойство	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	_	_	_	_
+26	должен	должен	ADJ	_	Degree=Pos|Gender=Masc|Number=Sing|Variant=Short	_	_	_	_
+27	отличаться	отличаться	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Mid	_	_	_	_
+28	и	и	PART	_	_	_	_	_	_
+29	общественный	общественный	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+30	идеал	идеал	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+31	народа	народ	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+32	?	?	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 27
+# sent_id = people-and-revolution-p27-s4
+# text = Но согласиться с этими двумя положениями — значит согласиться и с выведенным из них заключением об общем характере действительной революционной силы народа.
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	согласиться	согласиться	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Mid	_	_	_	_
+3	с	с	ADP	_	_	_	_	_	_
+4	этими	этот	DET	_	Case=Ins|Number=Plur|PronType=Dem	_	_	_	_
+5	двумя	два	NUM	_	Case=Ins|Gender=Neut|NumForm=Word|NumType=Card	_	_	_	_
+6	положениями	положение	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Plur	_	_	_	_
+7	—	—	PUNCT	_	_	_	_	_	_
+8	значит	значить	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+9	согласиться	согласиться	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Mid	_	_	_	_
+10	и	и	PART	_	_	_	_	_	_
+11	с	с	ADP	_	_	_	_	_	_
+12	выведенным	вывести	VERB	_	Aspect=Perf|Case=Ins|Gender=Neut|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+13	из	из	ADP	_	_	_	_	_	_
+14	них	они	PRON	_	Case=Gen|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+15	заключением	заключение	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	_	_	_	_
+16	об	об	ADP	_	_	_	_	_	_
+17	общем	общий	ADJ	_	Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+18	характере	характер	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+19	действительной	действительный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+20	революционной	революционный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+21	силы	сила	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+22	народа	народ	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = people-and-revolution
+# par = 28
+# sent_id = people-and-revolution-p28-s1
+# text = Признавая же это заключение, мы должны быть последовательны.
+1	Признавая	признавать	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Act	_	_	_	_
+2	же	же	PART	_	_	_	_	_	_
+3	это	этот	DET	_	Case=Acc|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+4	заключение	заключение	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	мы	мы	PRON	_	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+7	должны	должен	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	_
+8	быть	быть	AUX	_	VerbForm=Inf|Voice=Act	_	_	_	_
+9	последовательны	последовательный	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 28
+# sent_id = people-and-revolution-p28-s2
+# text = Мы не должны сами перед собою лгать и лицемерить; мы должны прямо, не жмурясь и не конфузясь, взглянуть в глаза грубой действительности.
+1	Мы	мы	PRON	_	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	не	не	PART	_	Polarity=Neg	_	_	_	_
+3	должны	должен	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	_
+4	сами	сам	DET	_	Case=Nom|Number=Plur|PronType=Emp	_	_	_	_
+5	перед	перед	ADP	_	_	_	_	_	_
+6	собою	себя	PRON	_	Case=Ins|PronType=Prs|Reflex=Yes	_	_	_	_
+7	лгать	лгать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+8	и	и	CCONJ	_	_	_	_	_	_
+9	лицемерить	лицемерить	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+10	;	;	PUNCT	_	_	_	_	_	_
+11	мы	мы	PRON	_	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+12	должны	должен	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	_
+13	прямо	прямо	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	не	не	PART	_	Polarity=Neg	_	_	_	_
+16	жмурясь	жмуриться	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Mid	_	_	_	_
+17	и	и	CCONJ	_	_	_	_	_	_
+18	не	не	PART	_	Polarity=Neg	_	_	_	_
+19	конфузясь	конфузиться	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Mid	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	взглянуть	взглянуть	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+22	в	в	ADP	_	_	_	_	_	_
+23	глаза	глаз	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+24	грубой	грубый	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+25	действительности	действительность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = people-and-revolution
+# par = 29
+# sent_id = people-and-revolution-p29-s1
+# text = Мы должны навсегда вычеркнуть из своего словаря пошлые и бессмысленные фразы о каком-то народном гении, фразы, взятые нами напрокат у реакционеров-славянофилов.
+1	Мы	мы	PRON	_	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	должны	должен	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	_
+3	навсегда	навсегда	ADV	_	Degree=Pos|PronType=Tot	_	_	_	_
+4	вычеркнуть	вычеркнуть	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+5	из	из	ADP	_	_	_	_	_	_
+6	своего	свой	DET	_	Case=Gen|Gender=Masc|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+7	словаря	словарь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+8	пошлые	пошлый	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+9	и	и	CCONJ	_	_	_	_	_	_
+10	бессмысленные	бессмысленный	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+11	фразы	фраза	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+12	о	о	ADP	_	_	_	_	_	_
+13	каком-то	какой-то	DET	_	Case=Loc|Gender=Masc|Number=Sing|PronType=Ind	_	_	_	_
+14	народном	народный	ADJ	_	Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+15	гении	гений	NOUN	_	Animacy=Anim|Case=Loc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	фразы	фраза	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	взятые	взять	VERB	_	Animacy=Inan|Aspect=Perf|Case=Acc|Number=Plur|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+20	нами	мы	PRON	_	Case=Ins|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+21	напрокат	напрокат	ADV	_	Degree=Pos	_	_	_	_
+22	у	у	ADP	_	_	_	_	_	_
+23	реакционеров	реакционер	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+24	-	-	PUNCT	_	_	_	_	_	SpaceAfter=No
+25	славянофилов	славянофил	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 29
+# sent_id = people-and-revolution-p29-s2
+# text = Мы не должны, мы не имеем права возлагать на народ чересчур больших надежд и упований.
+1	Мы	мы	PRON	_	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	не	не	PART	_	Polarity=Neg	_	_	_	_
+3	должны	должен	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	мы	мы	PRON	_	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+6	не	не	PART	_	Polarity=Neg	_	_	_	_
+7	имеем	иметь	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+8	права	право	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+9	возлагать	возлагать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+10	на	на	ADP	_	_	_	_	_	_
+11	народ	народ	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+12	чересчур	чересчур	ADV	_	Degree=Pos	_	_	_	_
+13	больших	большой	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+14	надежд	надежда	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+15	и	и	CCONJ	_	_	_	_	_	_
+16	упований	упование	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 29
+# sent_id = people-and-revolution-p29-s3
+# text = Нечего говорить глупости, будто народ, «предоставленный самому себе», может осуществить социальную революцию, может сам наилучшим образом устроить свою судьбу…
+1	Нечего	нечего	VERB	_	Case=Gen|Polarity=Neg	_	_	_	_
+2	говорить	говорить	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+3	глупости	глупость	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	будто	будто	SCONJ	_	_	_	_	_	_
+6	народ	народ	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+9	предоставленный	предоставить	VERB	_	Aspect=Perf|Case=Nom|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+10	самому	сам	DET	_	Case=Dat|Gender=Masc|Number=Sing|PronType=Emp	_	_	_	_
+11	себе	себя	PRON	_	Case=Dat|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+12	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+15	осуществить	осуществить	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+16	социальную	социальный	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+17	революцию	революция	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+20	сам	сам	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Emp	_	_	_	_
+21	наилучшим	наилучший	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+22	образом	образ	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	_
+23	устроить	устроить	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+24	свою	свой	DET	_	Case=Acc|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+25	судьбу	судьба	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+26	…	…	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 29
+# sent_id = people-and-revolution-p29-s4
+# text = Народ — необходимый фактор социальной революции, но только тогда, когда революционное меньшинство возьмет в свои руки дело этой революции, когда оно постоянно будет направлять и руководить как революционными, так и консервативными силами народа.
+1	Народ	народ	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	—	—	PUNCT	_	_	_	_	_	_
+3	необходимый	необходимый	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+4	фактор	фактор	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+5	социальной	социальный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+6	революции	революция	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	но	но	CCONJ	_	_	_	_	_	_
+9	только	только	PART	_	_	_	_	_	_
+10	тогда	тогда	ADV	_	Degree=Pos|PronType=Dem	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	когда	когда	ADV	_	Degree=Pos|PronType=Rel	_	_	_	_
+13	революционное	революционный	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+14	меньшинство	меньшинство	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+15	возьмет	взять	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+16	в	в	ADP	_	_	_	_	_	_
+17	свои	свой	DET	_	Case=Acc|Number=Plur|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+18	руки	рука	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+19	дело	дело	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+20	этой	этот	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+21	революции	революция	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	когда	когда	SCONJ	_	_	_	_	_	_
+24	оно	оно	PRON	_	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+25	постоянно	постоянно	ADV	_	Degree=Pos	_	_	_	_
+26	будет	быть	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+27	направлять	направлять	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+28	и	и	CCONJ	_	_	_	_	_	_
+29	руководить	руководить	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+30	как	как	SCONJ	_	_	_	_	_	_
+31	революционными	революционный	ADJ	_	Case=Ins|Degree=Pos|Number=Plur	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	_	_	_	_	_	_
+33	так	так	ADV	_	Degree=Pos|ExtPos=CCONJ|PronType=Dem	_	_	_	_
+34	и	и	PART	_	_	_	_	_	_
+35	консервативными	консервативный	ADJ	_	Case=Ins|Degree=Pos|Number=Plur	_	_	_	_
+36	силами	сила	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Plur	_	_	_	_
+37	народа	народ	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+38	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 29
+# sent_id = people-and-revolution-p29-s5
+# text = Мы не должны этого скрывать.
+1	Мы	мы	PRON	_	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	не	не	PART	_	Polarity=Neg	_	_	_	_
+3	должны	должен	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	_
+4	этого	это	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+5	скрывать	скрывать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+6	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 29
+# sent_id = people-and-revolution-p29-s6
+# text = Истины не следует бояться.
+1	Истины	истина	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+2	не	не	PART	_	Polarity=Neg	_	_	_	_
+3	следует	следовать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+4	бояться	бояться	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Mid	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 29
+# sent_id = people-and-revolution-p29-s7
+# text = Только трусам свойственно льстить и вилять перед ими же самими созданными кумирами.
+1	Только	только	PART	_	_	_	_	_	_
+2	трусам	трус	NOUN	_	Animacy=Anim|Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+3	свойственно	свойственный	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	_
+4	льстить	льстить	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+5	и	и	CCONJ	_	_	_	_	_	_
+6	вилять	вилять	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+7	перед	перед	ADP	_	_	_	_	_	_
+8	ими	они	PRON	_	Case=Ins|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+9	же	же	PART	_	_	_	_	_	_
+10	самими	сам	DET	_	Case=Ins|Number=Plur|PronType=Emp	_	_	_	_
+11	созданными	создать	VERB	_	Aspect=Perf|Case=Ins|Number=Plur|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+12	кумирами	кумир	NOUN	_	Animacy=Anim|Case=Ins|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 29
+# sent_id = people-and-revolution-p29-s8
+# text = У нас нет и не должно быть кумиров.
+1	У	у	ADP	_	_	_	_	_	_
+2	нас	мы	PRON	_	Case=Gen|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+3	нет	нет	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+4	и	и	CCONJ	_	_	_	_	_	_
+5	не	не	PART	_	Polarity=Neg	_	_	_	_
+6	должно	должен	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	_
+7	быть	быть	VERB	_	VerbForm=Inf|Voice=Act	_	_	_	_
+8	кумиров	кумир	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+9	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 29
+# sent_id = people-and-revolution-p29-s9
+# text = Нам незачем коленопреклоняться перед народом, возводить его на пьедестал.
+1	Нам	мы	PRON	_	Case=Dat|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	незачем	незачем	VERB	_	Polarity=Neg	_	_	_	_
+3	коленопреклоняться	коленопреклоняться	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Mid	_	_	_	_
+4	перед	перед	ADP	_	_	_	_	_	_
+5	народом	народ	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	возводить	возводить	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+8	его	он	PRON	_	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+9	на	на	ADP	_	_	_	_	_	_
+10	пьедестал	пьедестал	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 29
+# sent_id = people-and-revolution-p29-s10
+# text = Напротив, чем строже мы будем относиться к нему, чем откровеннее мы будем высказывать наше о нем мнение, тем более мы докажем ему свое к нему уважение, свою к нему любовь.
+1	Напротив	напротив	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	чем	чем	SCONJ	_	_	_	_	_	_
+4	строже	строго	ADV	_	Degree=Cmp	_	_	_	_
+5	мы	мы	PRON	_	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+6	будем	быть	AUX	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+7	относиться	относиться	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Mid	_	_	_	_
+8	к	к	ADP	_	_	_	_	_	_
+9	нему	он	PRON	_	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	чем	чем	SCONJ	_	_	_	_	_	_
+12	откровеннее	откровенно	ADV	_	Degree=Cmp	_	_	_	_
+13	мы	мы	PRON	_	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+14	будем	быть	AUX	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+15	высказывать	высказывать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+16	наше	наш	DET	_	Case=Acc|Gender=Neut|Number=Sing|Poss=Yes|PronType=Prs	_	_	_	_
+17	о	о	ADP	_	_	_	_	_	_
+18	нем	он	PRON	_	Case=Loc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+19	мнение	мнение	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	тем	тем	SCONJ	_	_	_	_	_	_
+22	более	более	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+23	мы	мы	PRON	_	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+24	докажем	доказать	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=1|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+25	ему	он	PRON	_	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+26	свое	свой	DET	_	Case=Acc|Gender=Neut|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+27	к	к	ADP	_	_	_	_	_	_
+28	нему	он	PRON	_	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+29	уважение	уважение	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	_	_	_	_	_	_
+31	свою	свой	DET	_	Case=Acc|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+32	к	к	ADP	_	_	_	_	_	_
+33	нему	он	PRON	_	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+34	любовь	любовь	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+35	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 29
+# sent_id = people-and-revolution-p29-s11
+# text = Тот не уважает народ, кто льстит ему.
+1	Тот	тот	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+2	не	не	PART	_	Polarity=Neg	_	_	_	_
+3	уважает	уважать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+4	народ	народ	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	кто	кто	PRON	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing|PronType=Int,Rel	_	_	_	_
+7	льстит	льстить	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+8	ему	он	PRON	_	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+9	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 29
+# sent_id = people-and-revolution-p29-s12
+# text = Тот не любит его, тому и не дорого его счастье, кто с фарисейским лицемерием уверяет его, будто он только сам себя может спасти, кто сваливает исключительно на одни его плечи великое дело социальной революции.
+1	Тот	тот	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+2	не	не	PART	_	Polarity=Neg	_	_	_	_
+3	любит	любить	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+4	его	он	PRON	_	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	тому	то	PRON	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+7	и	и	PART	_	_	_	_	_	_
+8	не	не	PART	_	Polarity=Neg	_	_	_	_
+9	дорого	дорогой	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	_
+10	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+11	счастье	счастье	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	кто	кто	PRON	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing|PronType=Int,Rel	_	_	_	_
+14	с	с	ADP	_	_	_	_	_	_
+15	фарисейским	фарисейский	ADJ	_	Case=Ins|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+16	лицемерием	лицемерие	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	_	_	_	_
+17	уверяет	уверять	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+18	его	он	PRON	_	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	будто	будто	SCONJ	_	_	_	_	_	_
+21	он	он	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+22	только	только	PART	_	_	_	_	_	_
+23	сам	сам	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Emp	_	_	_	_
+24	себя	себя	PRON	_	Case=Acc|PronType=Prs|Reflex=Yes	_	_	_	_
+25	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+26	спасти	спасти	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	_	_	_	_	_	_
+28	кто	кто	PRON	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing|PronType=Int,Rel	_	_	_	_
+29	сваливает	сваливать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+30	исключительно	исключительно	ADV	_	Degree=Pos	_	_	_	_
+31	на	на	ADP	_	_	_	_	_	_
+32	одни	один	DET	_	Animacy=Inan|Case=Acc|Number=Plur|PronType=Ind	_	_	_	_
+33	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+34	плечи	плечо	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Plur	_	_	_	_
+35	великое	великий	ADJ	_	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+36	дело	дело	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+37	социальной	социальный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+38	революции	революция	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+39	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = people-and-revolution
+# par = 30
+# sent_id = people-and-revolution-p30-s1
+# text = Освобождение народа посредством народа — это та же теория народной самопомощи, под громкими фразами которой буржуазные экономисты стараются скрыть свое бессердечное, свое эгоистическое отношение к народным страданиям, к народному горю.
+1	Освобождение	освобождение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+2	народа	народ	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+3	посредством	посредством	ADP	_	_	_	_	_	_
+4	народа	народ	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+5	—	—	PUNCT	_	_	_	_	_	_
+6	это	это	PART	_	_	_	_	_	_
+7	та	тот	DET	_	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+8	же	же	PART	_	_	_	_	_	_
+9	теория	теория	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+10	народной	народный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+11	самопомощи	самопомощь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	под	под	ADP	_	_	_	_	_	_
+14	громкими	громкий	ADJ	_	Case=Ins|Degree=Pos|Number=Plur	_	_	_	_
+15	фразами	фраза	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Plur	_	_	_	_
+16	которой	который	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Rel	_	_	_	_
+17	буржуазные	буржуазный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+18	экономисты	экономист	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+19	стараются	стараться	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+20	скрыть	скрыть	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+21	свое	свой	DET	_	Case=Acc|Gender=Neut|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+22	бессердечное	бессердечный	ADJ	_	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	свое	свой	DET	_	Case=Acc|Gender=Neut|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+25	эгоистическое	эгоистический	ADJ	_	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+26	отношение	отношение	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+27	к	к	ADP	_	_	_	_	_	_
+28	народным	народный	ADJ	_	Case=Dat|Degree=Pos|Number=Plur	_	_	_	_
+29	страданиям	страдание	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	_	_	_	_	_	_
+31	к	к	ADP	_	_	_	_	_	_
+32	народному	народный	ADJ	_	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+33	горю	горе	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+34	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 30
+# sent_id = people-and-revolution-p30-s2
+# text = Люди, близко принимающие к сердцу это горе и эти страдания, — честные, преданные революционеры, — они должны не только понимать, они должны чувствовать всю ее лживость.
+1	Люди	человек	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	близко	близко	ADV	_	Degree=Pos	_	_	_	_
+4	принимающие	принимать	VERB	_	Aspect=Imp|Case=Nom|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+5	к	к	ADP	_	_	_	_	_	_
+6	сердцу	сердце	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+7	это	этот	DET	_	Case=Acc|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+8	горе	горе	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+9	и	и	CCONJ	_	_	_	_	_	_
+10	эти	этот	DET	_	Case=Acc|Number=Plur|PronType=Dem	_	_	_	_
+11	страдания	страдание	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	—	—	PUNCT	_	_	_	_	_	_
+14	честные	честный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	преданные	преданный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+17	революционеры	революционер	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	—	—	PUNCT	_	_	_	_	_	_
+20	они	они	PRON	_	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+21	должны	должен	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	_
+22	не	не	PART	_	Polarity=Neg	_	_	_	_
+23	только	только	PART	_	_	_	_	_	_
+24	понимать	понимать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	они	они	PRON	_	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+27	должны	должен	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	_
+28	чувствовать	чувствовать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+29	всю	весь	DET	_	Case=Acc|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+30	ее	ее	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+31	лживость	лживость	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+32	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 30
+# sent_id = people-and-revolution-p30-s3
+# text = Они должны знать, что миф народной самопомощи изобретен врагами народа для того, чтобы как можно дольше удержать народ в его теперешнем беспомощном положении.
+1	Они	они	PRON	_	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	должны	должен	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	_
+3	знать	знать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	что	что	SCONJ	_	_	_	_	_	_
+6	миф	миф	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+7	народной	народный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+8	самопомощи	самопомощь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+9	изобретен	изобрести	VERB	_	Aspect=Perf|Gender=Masc|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	_
+10	врагами	враг	NOUN	_	Animacy=Anim|Case=Ins|Gender=Masc|Number=Plur	_	_	_	_
+11	народа	народ	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+12	для	для	ADP	_	_	_	_	_	_
+13	того	то	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	чтобы	чтобы	SCONJ	_	Mood=Cnd	_	_	_	_
+16	как	как	ADV	_	Degree=Pos|ExtPos=ADV|PronType=Rel	_	_	_	_
+17	можно	можно	VERB	_	_	_	_	_	_
+18	дольше	долго	ADV	_	Degree=Cmp	_	_	_	_
+19	удержать	удержать	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+20	народ	народ	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+21	в	в	ADP	_	_	_	_	_	_
+22	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+23	теперешнем	теперешний	ADJ	_	Case=Loc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+24	беспомощном	беспомощный	ADJ	_	Case=Loc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+25	положении	положение	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 30
+# sent_id = people-and-revolution-p30-s4
+# text = Потому всякий, кто признает и пропагандирует этот миф, — враг народа, друг и союзник (сознательный или бессознательный) его эксплуататоров и грабителей.
+1	Потому	потому	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+2	всякий	всякий	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Tot	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	кто	кто	PRON	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing|PronType=Int,Rel	_	_	_	_
+5	признает	признавать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+6	и	и	CCONJ	_	_	_	_	_	_
+7	пропагандирует	пропагандировать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+8	этот	этот	DET	_	Case=Acc|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+9	миф	миф	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	—	—	PUNCT	_	_	_	_	_	_
+12	враг	враг	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+13	народа	народ	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	друг	друг	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+16	и	и	CCONJ	_	_	_	_	_	_
+17	союзник	союзник	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+18	(	(	PUNCT	_	_	_	_	_	SpaceAfter=No
+19	сознательный	сознательный	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+20	или	или	CCONJ	_	_	_	_	_	_
+21	бессознательный	бессознательный	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+22	)	)	PUNCT	_	_	_	_	_	_
+23	его	он	PRON	_	Case=Gen|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+24	эксплуататоров	эксплуататор	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+25	и	и	CCONJ	_	_	_	_	_	_
+26	грабителей	грабитель	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = people-and-revolution
+# par = 31
+# sent_id = people-and-revolution-p31-s1
+# text = Народ не может себя спасти, народ, сам себе предоставленный, не может устроить своей судьбы сообразно реальным потребностям, не может провести и осуществить в жизни идеи социальной революции.
+1	Народ	народ	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	не	не	PART	_	Polarity=Neg	_	_	_	_
+3	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+4	себя	себя	PRON	_	Case=Acc|PronType=Prs|Reflex=Yes	_	_	_	_
+5	спасти	спасти	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	народ	народ	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	сам	сам	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Emp	_	_	_	_
+10	себе	себя	PRON	_	Case=Dat|PronType=Prs|Reflex=Yes	_	_	_	_
+11	предоставленный	предоставить	VERB	_	Aspect=Perf|Case=Nom|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	не	не	PART	_	Polarity=Neg	_	_	_	_
+14	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+15	устроить	устроить	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+16	своей	свой	DET	_	Case=Gen|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+17	судьбы	судьба	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+18	сообразно	сообразно	ADP	_	_	_	_	_	_
+19	реальным	реальный	ADJ	_	Case=Dat|Degree=Pos|Number=Plur	_	_	_	_
+20	потребностям	потребность	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	не	не	PART	_	Polarity=Neg	_	_	_	_
+23	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+24	провести	провести	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+25	и	и	CCONJ	_	_	_	_	_	_
+26	осуществить	осуществить	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+27	в	в	ADP	_	_	_	_	_	_
+28	жизни	жизнь	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+29	идеи	идея	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+30	социальной	социальный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+31	революции	революция	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+32	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 31
+# sent_id = people-and-revolution-p31-s2
+# text = С этим согласны даже и защитники мифа народной самопомощи; но при этом они лицемерно прибавляют, будто народ лишь в настоящее время не может ничего для себя сделать, но что в ближайшем будущем, когда он просветится и поумнеет, этой невозможности для него не будет существовать.
+1	С	с	ADP	_	_	_	_	_	_
+2	этим	это	PRON	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+3	согласны	согласный	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	_
+4	даже	даже	PART	_	_	_	_	_	_
+5	и	и	PART	_	_	_	_	_	_
+6	защитники	защитник	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+7	мифа	миф	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+8	народной	народный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+9	самопомощи	самопомощь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+10	;	;	PUNCT	_	_	_	_	_	_
+11	но	но	CCONJ	_	_	_	_	_	_
+12	при	при	ADP	_	_	_	_	_	_
+13	этом	это	PRON	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+14	они	они	PRON	_	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+15	лицемерно	лицемерно	ADV	_	Degree=Pos	_	_	_	_
+16	прибавляют	прибавлять	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	будто	будто	SCONJ	_	_	_	_	_	_
+19	народ	народ	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+20	лишь	лишь	PART	_	_	_	_	_	_
+21	в	в	ADP	_	ExtPos=ADV	_	_	_	_
+22	настоящее	настоящий	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+23	время	время	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+24	не	не	PART	_	Polarity=Neg	_	_	_	_
+25	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+26	ничего	ничто	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing|PronType=Neg	_	_	_	_
+27	для	для	ADP	_	_	_	_	_	_
+28	себя	себя	PRON	_	Case=Gen|PronType=Prs|Reflex=Yes	_	_	_	_
+29	сделать	сделать	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	_	_	_	_	_	_
+31	но	но	CCONJ	_	_	_	_	_	_
+32	что	что	SCONJ	_	_	_	_	_	_
+33	в	в	ADP	_	_	_	_	_	_
+34	ближайшем	ближайший	ADJ	_	Case=Loc|Degree=Sup|Gender=Neut|Number=Sing	_	_	_	_
+35	будущем	будущее	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+36	,	,	PUNCT	_	_	_	_	_	_
+37	когда	когда	SCONJ	_	_	_	_	_	_
+38	он	он	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+39	просветится	просветиться	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Mid	_	_	_	_
+40	и	и	CCONJ	_	_	_	_	_	_
+41	поумнеет	поумнеть	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+42	,	,	PUNCT	_	_	_	_	_	_
+43	этой	этот	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+44	невозможности	невозможность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+45	для	для	ADP	_	_	_	_	_	_
+46	него	он	PRON	_	Case=Gen|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+47	не	не	PART	_	Polarity=Neg	_	_	_	_
+48	будет	быть	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+49	существовать	существовать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+50	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = people-and-revolution
+# par = 32
+# sent_id = people-and-revolution-p32-s1
+# text = Ложь, наглая, возмутительная ложь!
+1	Ложь	ложь	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	наглая	наглый	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	возмутительная	возмутительный	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+6	ложь	ложь	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+7	!	!	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 32
+# sent_id = people-and-revolution-p32-s2
+# text = Пока народ будет находиться в тех экономических и политических условиях, в каких он находится теперь, — ни его идеалы, ни его отношения к окружающей его сфере измениться не могут, следовательно, и в будущем он останется настолько же беспомощным, насколько он беспомощен в настоящем.
+1	Пока	пока	SCONJ	_	_	_	_	_	_
+2	народ	народ	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	будет	быть	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+4	находиться	находиться	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Mid	_	_	_	_
+5	в	в	ADP	_	_	_	_	_	_
+6	тех	тот	DET	_	Case=Loc|Number=Plur|PronType=Dem	_	_	_	_
+7	экономических	экономический	ADJ	_	Case=Loc|Degree=Pos|Number=Plur	_	_	_	_
+8	и	и	CCONJ	_	_	_	_	_	_
+9	политических	политический	ADJ	_	Case=Loc|Degree=Pos|Number=Plur	_	_	_	_
+10	условиях	условие	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	в	в	ADP	_	_	_	_	_	_
+13	каких	какой	DET	_	Case=Loc|Number=Plur|PronType=Rel	_	_	_	_
+14	он	он	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+15	находится	находиться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+16	теперь	теперь	ADV	_	Degree=Pos|PronType=Dem	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	—	—	PUNCT	_	_	_	_	_	_
+19	ни	ни	CCONJ	_	_	_	_	_	_
+20	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+21	идеалы	идеал	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	ни	ни	CCONJ	_	_	_	_	_	_
+24	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+25	отношения	отношение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	_	_	_	_
+26	к	к	ADP	_	_	_	_	_	_
+27	окружающей	окружать	VERB	_	Aspect=Imp|Case=Dat|Gender=Fem|Number=Sing|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+28	его	он	PRON	_	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+29	сфере	сфера	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+30	измениться	измениться	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Mid	_	_	_	_
+31	не	не	PART	_	Polarity=Neg	_	_	_	_
+32	могут	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+33	,	,	PUNCT	_	_	_	_	_	_
+34	следовательно	следовательно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+35	,	,	PUNCT	_	_	_	_	_	_
+36	и	и	CCONJ	_	_	_	_	_	_
+37	в	в	ADP	_	_	_	_	_	_
+38	будущем	будущее	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+39	он	он	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+40	останется	остаться	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Mid	_	_	_	_
+41	настолько	настолько	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+42	же	же	PART	_	_	_	_	_	_
+43	беспомощным	беспомощный	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+44	,	,	PUNCT	_	_	_	_	_	_
+45	насколько	насколько	SCONJ	_	_	_	_	_	_
+46	он	он	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+47	беспомощен	беспомощный	ADJ	_	Degree=Pos|Gender=Masc|Number=Sing|Variant=Short	_	_	_	_
+48	в	в	ADP	_	_	_	_	_	_
+49	настоящем	настоящее	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+50	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = people-and-revolution
+# par = 33
+# sent_id = people-and-revolution-p33-s1
+# text = Потому людей, которые возлагают на фантастическое будущее какие бы то ни было надежды, которые ради него готовы откладывать дело революции в долгий ящик и проповедовать необходимость выжидания и терпения, — таких людей мы должны считать или лицемерными шарлатанами, замаскированными врагами народа, или же просто наивными дураками, верующими в чудеса.
+1	Потому	потому	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+2	людей	человек	NOUN	_	Animacy=Anim|Case=Acc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	которые	который	DET	_	Case=Nom|Number=Plur|PronType=Rel	_	_	_	_
+5	возлагают	возлагать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+6	на	на	ADP	_	_	_	_	_	_
+7	фантастическое	фантастический	ADJ	_	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+8	будущее	будущее	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+9	какие	какой	DET	_	Case=Acc|Number=Plur|PronType=Int,Rel	_	_	_	_
+10	бы	бы	PART	_	_	_	_	_	_
+11	то	то	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+12	ни	ни	PART	_	Polarity=Neg	_	_	_	_
+13	было	быть	VERB	_	Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+14	надежды	надежда	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	которые	который	DET	_	Case=Nom|Number=Plur|PronType=Rel	_	_	_	_
+17	ради	ради	ADP	_	_	_	_	_	_
+18	него	он	PRON	_	Case=Gen|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+19	готовы	готовый	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	_
+20	откладывать	откладывать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+21	дело	дело	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+22	революции	революция	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+23	в	в	ADP	_	_	_	_	_	_
+24	долгий	долгий	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+25	ящик	ящик	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+26	и	и	CCONJ	_	_	_	_	_	_
+27	проповедовать	проповедовать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+28	необходимость	необходимость	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+29	выжидания	выжидание	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+30	и	и	CCONJ	_	_	_	_	_	_
+31	терпения	терпение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	_	_	_	_	_	_
+33	—	—	PUNCT	_	_	_	_	_	_
+34	таких	такой	DET	_	Animacy=Anim|Case=Acc|Number=Plur|PronType=Dem	_	_	_	_
+35	людей	человек	NOUN	_	Animacy=Anim|Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+36	мы	мы	PRON	_	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+37	должны	должен	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	_
+38	считать	считать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+39	или	или	CCONJ	_	_	_	_	_	_
+40	лицемерными	лицемерный	ADJ	_	Case=Ins|Degree=Pos|Number=Plur	_	_	_	_
+41	шарлатанами	шарлатан	NOUN	_	Animacy=Anim|Case=Ins|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+42	,	,	PUNCT	_	_	_	_	_	_
+43	замаскированными	замаскировать	VERB	_	Aspect=Perf|Case=Ins|Number=Plur|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+44	врагами	враг	NOUN	_	Animacy=Anim|Case=Ins|Gender=Masc|Number=Plur	_	_	_	_
+45	народа	народ	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+46	,	,	PUNCT	_	_	_	_	_	_
+47	или	или	CCONJ	_	ExtPos=CCONJ	_	_	_	_
+48	же	же	PART	_	_	_	_	_	_
+49	просто	просто	PART	_	_	_	_	_	_
+50	наивными	наивный	ADJ	_	Case=Ins|Degree=Pos|Number=Plur	_	_	_	_
+51	дураками	дурак	NOUN	_	Animacy=Anim|Case=Ins|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+52	,	,	PUNCT	_	_	_	_	_	_
+53	верующими	веровать	VERB	_	Aspect=Imp|Case=Ins|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+54	в	в	ADP	_	_	_	_	_	_
+55	чудеса	чудо	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+56	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = people-and-revolution
+# par = 34
+# sent_id = people-and-revolution-p34-s1
+# text = Ни в настоящем, ни в будущем народ, сам себе предоставленный, не в силах осуществить социальную революцию.
+1	Ни	ни	CCONJ	_	_	_	_	_	_
+2	в	в	ADP	_	_	_	_	_	_
+3	настоящем	настоящее	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	ни	ни	CCONJ	_	_	_	_	_	_
+6	в	в	ADP	_	_	_	_	_	_
+7	будущем	будущее	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+8	народ	народ	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	сам	сам	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Emp	_	_	_	_
+11	себе	себя	PRON	_	Case=Dat|PronType=Prs|Reflex=Yes	_	_	_	_
+12	предоставленный	предоставить	VERB	_	Aspect=Perf|Case=Nom|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	не	не	PART	_	Polarity=Neg	_	_	_	_
+15	в	в	ADP	_	_	_	_	_	_
+16	силах	сила	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Plur	_	_	_	_
+17	осуществить	осуществить	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+18	социальную	социальный	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+19	революцию	революция	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = people-and-revolution
+# par = 34
+# sent_id = people-and-revolution-p34-s2
+# text = Только мы, революционное меньшинство, можем это сделать, — и мы должны это сделать как можно скорее!
+1	Только	только	PART	_	_	_	_	_	_
+2	мы	мы	PRON	_	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	революционное	революционный	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+5	меньшинство	меньшинство	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	можем	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+8	это	это	PRON	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+9	сделать	сделать	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	—	—	PUNCT	_	_	_	_	_	_
+12	и	и	CCONJ	_	_	_	_	_	_
+13	мы	мы	PRON	_	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+14	должны	должен	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	_
+15	это	это	PRON	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+16	сделать	сделать	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+17	как	как	ADV	_	Degree=Pos|ExtPos=ADV|PronType=Rel	_	_	_	_
+18	можно	можно	VERB	_	_	_	_	_	_
+19	скорее	скоро	ADV	_	Degree=Cmp	_	_	_	SpaceAfter=No
+20	!	!	PUNCT	_	_	_	_	_	SpaceAfter=No
