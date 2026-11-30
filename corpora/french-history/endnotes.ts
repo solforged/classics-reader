@@ -2,7 +2,7 @@ import type { CheerioAPI } from "cheerio";
 import type { AnyNode, Element } from "domhandler";
 import { hasClass } from "../../scripts/core/html";
 import type { Tome } from "./sources";
-import { layouts, legacyNoteStart } from "./volume";
+import { layouts, legacyNoteStart, type NotePrefix } from "./volume";
 
 const definition = '[id^="footnote"]:not([id^="footnotetag"]), [name^="footnote"]:not([name^="footnotetag"])';
 const backlink = 'a[href^="#footnotetag"]';
@@ -60,24 +60,30 @@ function tableBlock(table: Element, context: string): string {
 
 /**
  * Read a legacy transcription's endnotes: body paragraphs from note 1 to the end, each opening with
- * an anchor and a "Note N:" label, some closing with a "(retour)" link. Neither is printed text.
+ * an anchor and a "Note N:" label, some closing with a "(retour)" or "(Retour au texte)" link.
+ * Neither is printed text.
  */
-function legacyEndnotes($: CheerioAPI): Map<string, string[]> {
+function legacyEndnotes($: CheerioAPI, prefix: NotePrefix, tails: Readonly<Record<string, string>> = {}): Map<string, string[]> {
   const body = $("body")[0]!;
-  const start = significant(body.children).findIndex(node => $(node).is(legacyNoteStart));
-  const markers = new Set($('[id^="note"]:not([id^="notetag"]), a[href^="#notetag"]').toArray());
+  const opening = legacyNoteStart(prefix);
+  const start = significant(body.children).findIndex(node => $(node).is(opening));
+  const markers = new Set($(`[id^="${prefix}"]:not([id^="${prefix}tag"]), a[href^="#${prefix}tag"]`).toArray());
   const notes = new Map<string, string[]>();
   let blocks: string[] | undefined;
   let n = "";
   if (start < 0) throw new Error("No endnotes found");
   for (const block of significant(body.children).slice(start)) {
     if (block.type === "tag" && block.name === "pre" && block === body.children.findLast(c => c.type === "tag")) break;
+    if (block.type === "text" && blocks?.length && prose(block.data) === tails[n]) {
+      blocks.push(`${blocks.pop()} ${tails[n]}`);
+      continue;
+    }
     if (block.type !== "tag") throw new Error(`Endnote ${n}: stray text`);
     let children = significant(block.children);
-    if ($(block).is(legacyNoteStart)) {
+    if ($(block).is(opening)) {
       const [anchor, label] = children;
       const id = anchor?.type === "tag" ? anchor.attribs.id : undefined;
-      n = /^note([1-9]\d*)$/u.exec(id ?? "")?.[1] ?? "";
+      n = new RegExp(`^${prefix}([1-9]\\d*)$`, "u").exec(id ?? "")?.[1] ?? "";
       if (!n || anchor?.type !== "tag" || anchor.attribs.name !== id || significant(anchor.children).length ||
           label?.type !== "tag" || label.name !== "b" || prose($(label).text()) !== `Note ${n}:`) {
         throw new Error(`Endnote after ${notes.size}: malformed anchor or label`);
@@ -90,11 +96,11 @@ function legacyEndnotes($: CheerioAPI): Map<string, string[]> {
     }
     if (!blocks) throw new Error("Stray block before first endnote");
     // The backlink closes the note's last block, sometimes inside a closing span.
-    const links = $(block).find('a[href^="#notetag"]').toArray();
+    const links = $(block).find(`a[href^="#${prefix}tag"]`).toArray();
     const back = links[0];
     if (back) {
-      if (links.length > 1 || block.name !== "p" || $(back).attr("href") !== `#notetag${n}` ||
-          blockText(children).replace(/\s*\(retour\)$/u, "") !== blockText(children, back)) throw new Error(`Endnote ${n}: invalid backlink`);
+      if (links.length > 1 || block.name !== "p" || $(back).attr("href") !== `#${prefix}tag${n}` ||
+          blockText(children).replace(/\s*\((?:retour|Retour au texte)\)$/u, "") !== blockText(children, back)) throw new Error(`Endnote ${n}: invalid backlink`);
       markers.delete(back);
     }
     const texts = block.name === "p" ? [blockText(children, back)]
@@ -111,7 +117,8 @@ function legacyEndnotes($: CheerioAPI): Map<string, string[]> {
 
 /** Extract a tome's endnotes as printed, not as numbered by position or by note call. */
 export function extractEndnotes($: CheerioAPI, tome: Tome): Map<string, string[]> {
-  if (layouts[tome].legacy) return legacyEndnotes($);
+  const { legacy } = layouts[tome];
+  if (legacy) return legacyEndnotes($, legacy.notePrefix, legacy.noteTails);
   const section = $("div.footnote");
   if (section.length !== 1) throw new Error(`Expected one endnote section, found ${section.length}`);
   const markers = new Set($(definition + ", " + backlink).toArray());

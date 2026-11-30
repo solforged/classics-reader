@@ -15,7 +15,7 @@ const bookIVcontinued = "Livre IV (suite) · 1180–1270";
 const bookV = "Livre V · 1270–1304";
 const frontIII = "Tome III · Pièces liminaires · Front matter";
 const contentsIII = "Tome III · Table des matières · Contents";
-const roman: Record<Tome, string> = { 1: "I", 2: "II", 3: "III" };
+const roman: Record<Tome, string> = { 1: "I", 2: "II", 3: "III", 4: "IV" };
 const edition = "Jules Michelet, Histoire de France, nouvelle édition, revue et augmentée (Paris: Librairie internationale, A. Lacroix & Cie, 1876), tome";
 const english = "AI-assisted English draft made from the facing French for this reader; awaiting independent human review.";
 
@@ -221,12 +221,14 @@ const divisions: Readonly<Record<Tome, readonly Division[]>> = {
       summary: "The detailed contents of the volume, from the end of Livre IV through Livre V, chapter II, in print order, with the printer’s colophon. The transcription gives the page references only as links, so they are not shown.",
     },
   ],
+  4: [],
 };
 
 const collections = {
   1: { id: "tome-1", title: "Histoire de France · Tome I", subtitle: "From the Celts to the Carolingians · complete" },
   2: { id: "tome-2", title: "Histoire de France · Tome II", subtitle: "From Louis the Pious to Philip Augustus · complete" },
   3: { id: "tome-3", title: "Histoire de France · Tome III", subtitle: "From Philip Augustus to Philip the Fair · complete" },
+  4: { id: "tome-4", title: "Histoire de France · Tome IV", subtitle: "From Philip the Fair to John the Good · in progress" },
 } as const satisfies Record<Tome, { id: string; title: string; subtitle: string }>;
 
 export const site: ReaderSite = {

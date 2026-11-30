@@ -120,3 +120,14 @@ test("reads legacy notes, their continuations and verse, without labels or backl
   expect(() => legacy(note("1", "Une note.").replace("Note 1:", "Note 2:") + note("2", "Une autre."))).toThrow("malformed anchor or label");
   expect(() => legacy(note("1", "Une note.") + note("1", "Encore."))).toThrow("Duplicate endnote 1");
 });
+
+// Tome IV: the same layout under #footnoteN, with "(Retour au texte)" links and one ending left outside its note.
+const legacyIV = (html: string) => extractEndnotes(load(`<p>Texte<a id="footnotetag421" name="footnotetag421"></a><a href="#footnote421">[421]</a>.</p>
+  ${html}<pre>End of the Project Gutenberg EBook</pre>`), 4);
+const noteIV = (text: string) => `<p><a id="footnote421" name="footnote421"></a>\n<b>Note 421:</b> Perrens, c. XIV,
+  <a href="#footnotetag421"><span class="smaller">(Retour au texte)</span></a></p>${text}`;
+
+test("reads tome IV's notes and rejoins the ending its transcription leaves outside note 421", () => {
+  expect([...legacyIV(noteIV("1860.]"))]).toEqual([["421", ["Perrens, c. XIV, 1860.]"]]]);
+  expect(() => legacyIV(noteIV("1861.]"))).toThrow("Endnote 421: stray text");
+});
