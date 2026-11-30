@@ -32,7 +32,6 @@ export const LEMMA_FIXES: Readonly<Record<string, string>> = {
 };
 
 export const NO_ENTRY: Readonly<Record<string, string>> = {
-  "ἐπισταμένως": "adverb from ἐπίσταμαι (Theog. 87, Op. 107)",
   "περιοίχομαι": "Epic περοίχεται, ‘runs around’ (Theog. 733)",
   "ἀμφοράω": "‘look all around’, the participle ἀμφιιδών at Op. 701",
 };

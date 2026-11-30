@@ -36,10 +36,18 @@ function bookDiv(xml: string, book: number): Element {
   return divs[0]!;
 }
 
-/** Book `book` of the Greek: numbered lines (speech wrappers and milestones read through) and the card milestones. */
-export function parseGreek(xml: string, book: number): GreekBook {
+/**
+ * Book `book` of the Greek: numbered lines (speech wrappers and milestones read through) and the card milestones.
+ * `misnamed` gives, by the line a card names, the line it stands before where the two differ; `omitted`, the numbers of
+ * lines the edition leaves out without a word.
+ */
+export function parseGreek(xml: string, book: number, { misnamed = {}, omitted = [] }: {
+  misnamed?: Readonly<Record<number, number>>;
+  omitted?: readonly number[];
+} = {}): GreekBook {
   const lines: GreekLine[] = [];
   const cards: number[] = [];
+  const deleted: number[] = [...omitted]; // the numbers of lines left out
   let pending: number | undefined;
   const walk = (node: Element): void => {
     for (const child of children(node).filter(isElement)) {
@@ -47,7 +55,8 @@ export function parseGreek(xml: string, book: number): GreekBook {
       if (name === "milestone") {
         if (child.getAttribute("unit") !== "card") throw new Error(`Unexpected Greek milestone ${child.toString()}`);
         if (pending !== undefined) throw new Error(`Greek card ${pending} is followed by another card`);
-        pending = Number(child.getAttribute("n"));
+        const named = Number(child.getAttribute("n"));
+        pending = misnamed[named] ?? named;
       } else if (name === "l") {
         const n = Number(child.getAttribute("n"));
         if (!Number.isInteger(n) || n < 1) throw new Error(`Greek line "${child.getAttribute("n")}" is not numbered`);
@@ -57,11 +66,24 @@ export function parseGreek(xml: string, book: number): GreekBook {
           pending = undefined;
         }
         const inner = Array.from(child.getElementsByTagName("*") as unknown as ArrayLike<Element>);
+        // A line the editor deletes (Il. 8.548, 550–552, which only Plato's Alcibiades II quotes) is left out, as
+        // GLAUx leaves it out.
+        if (inner.length === 1 && inner[0]!.localName === "del" && collapse(child.textContent ?? "") === collapse(inner[0]!.textContent ?? "")) {
+          deleted.push(n);
+          continue;
+        }
+        // Within a line: paragraph marks, and a quotation inside a speech (Il. 6.479), read through.
         const marks = inner.filter((el) => el.localName === "milestone");
-        if (marks.length !== inner.length || marks.some((el) => !/^para$/iu.test(el.getAttribute("unit") ?? ""))) {
-          throw new Error(`Greek line ${n} has markup other than paragraph marks`);
+        const quotes = inner.filter((el) => el.localName === "q");
+        if (marks.length + quotes.length !== inner.length || marks.some((el) => !/^para$/iu.test(el.getAttribute("unit") ?? ""))) {
+          throw new Error(`Greek line ${n} has markup other than paragraph marks and quotations`);
         }
         lines.push({ n, text: collapse(child.textContent ?? ""), paragraph: marks.length > 0 });
+      } else if (name === "note") {
+        // Lines the editor omits (Il. 9.458–461, which only Plutarch quotes), as GLAUx does.
+        const [, from, to] = /^This edition omits lines (\d+)-(\d+)\.$/u.exec(collapse(child.textContent ?? "")) ?? [];
+        if (!from) throw new Error(`Unexpected note in Greek book ${book}: ${child.textContent}`);
+        for (let n = Number(from); n <= Number(to); n++) deleted.push(n);
       } else if (name === "q") {
         walk(child);
       } else throw new Error(`Unexpected element in Greek book ${book}: ${name}`);
@@ -70,8 +92,8 @@ export function parseGreek(xml: string, book: number): GreekBook {
   walk(bookDiv(xml, book));
   if (pending !== undefined || cards[0] !== 1) throw new Error(`Greek book ${book} does not open with a card`);
   // The editor may print a line out of its numbered place (Od. 3.305 before 304), but every number is printed once.
-  const numbers = lines.map((line) => line.n).sort((a, b) => a - b);
-  if (numbers.some((n, i) => n !== i + 1)) throw new Error(`Greek book ${book} does not number its lines 1 to ${lines.length}`);
+  const numbers = [...lines.map((line) => line.n), ...deleted].sort((a, b) => a - b);
+  if (numbers.some((n, i) => n !== i + 1)) throw new Error(`Greek book ${book} does not number its lines 1 to ${numbers.length}`);
   return { lines, cards };
 }
 
