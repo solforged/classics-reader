@@ -129,6 +129,14 @@ for (const slug of WORK_SLUGS) {
         workNotes[nid] = `<p>${esc(enNote)}</p>`;
         noteKeys.push(nid);
       }
+      const trKey = `${slug}:${rec.par}`;
+      const trNote = noteTranslations.get(trKey);
+      if (trNote) {
+        const nid = `tr-${slug}-${rec.par}`;
+        usedNotes.add(trKey);
+        workNotes[nid] = `<p>${esc(trNote)}</p>`;
+        noteKeys.push(nid);
+      }
 
       const pieces = buildPieces(cPar.sentences, table);
       const glossKey = `${slug}:${rec.par}`;
