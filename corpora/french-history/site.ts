@@ -24,6 +24,11 @@ const bookVIend = "Livre VI (fin) · 1364–1380";
 const bookVII = "Livre VII · 1380–1400";
 const bookVIII = "Livre VIII · 1400–1415";
 const contentsV = "Tome V · Table des matières · Contents";
+const frontVI = "Tome VI · Pièces liminaires · Front matter";
+const bookIX = "Livre IX · 1414–1422";
+const bookX = "Livre X · 1422–1431";
+const bookXI = "Livre XI · 1431–1440";
+const contentsVI = "Tome VI · Table des matières · Contents";
 const roman: Record<Tome, string> = { 1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII" };
 const edition = "Jules Michelet, Histoire de France, nouvelle édition, revue et augmentée (Paris: Librairie internationale, A. Lacroix & Cie, 1876), tome";
 const english = "AI-assisted English draft made from the facing French for this reader; awaiting independent human review.";
@@ -65,6 +70,14 @@ export const englishHeadings: Record<string, readonly string[]> = {
   "michelet-t5-l8-c1": ["BOOK VIII", "CHAPTER ONE", "THE DUKE OF ORLÉANS, THE DUKE OF BURGUNDY—MURDER OF THE DUKE OF ORLÉANS\n1400-1407"],
   "michelet-t5-l8-c2": ["CHAPTER II", "STRUGGLE OF THE TWO PARTIES.—CABOCHIENS.—ATTEMPTS AT REFORM IN THE STATE AND IN THE CHURCH\n1408-1414"],
   "michelet-t5-l8-c3": ["CHAPTER III", "ATTEMPTS AT REFORM IN THE STATE AND IN THE CHURCH—CABOCHIENS OF PARIS; GREAT ORDINANCE—COUNCILS OF PISA AND CONSTANCE.\n1409-1415"],
+  "michelet-t6-l9-c1": ["BOOK IX", "CHAPTER ONE\nENGLAND: THE STATE, THE CHURCH.—AGINCOURT.\n1414-1415"],
+  "michelet-t6-l9-c2": ["CHAPTER II\nDEATH OF THE CONSTABLE OF ARMAGNAC; DEATH OF THE DUKE OF BURGUNDY—HENRY V\n1416-1421"],
+  "michelet-t6-l9-c3": ["CHAPTER III\n—CONTINUATION—\nCOUNCIL OF CONSTANCE—DEATH OF CHARLES VI AND OF HENRY V TWO KINGS OF FRANCE, CHARLES VII AND HENRY VI\n1414-1422"],
+  "michelet-t6-l10-c1": ["BOOK X", "CHAPTER ONE\nCHARLES VII—HENRY VI—THE IMITATION—THE MAID\n1422-1429"],
+  "michelet-t6-l10-c2": ["CHAPTER II\nCHARLES VII—HENRY VI—SIEGE OF ORLÉANS\n1422-1429"],
+  "michelet-t6-l10-c3": ["CHAPTER III\nTHE MAID OF ORLÉANS\n1429"],
+  "michelet-t6-l10-c4": ["CHAPTER IV\nTHE CARDINAL OF WINCHESTER.—TRIAL AND DEATH OF THE MAID\n1429-1431"],
+  "michelet-t6-l11-c1": ["BOOK XI", "CHAPTER ONE\nHENRY VI AND CHARLES VII.—DISCORD IN ENGLAND; RECONCILIATION OF THE FRENCH PRINCES.—STATE OF FRANCE.\n1431-1440"],
 };
 
 type Division = Pick<WorkInfo, "slug" | "abbr" | "title" | "english" | "summary" | "group"> & {
@@ -344,7 +357,58 @@ const divisions: Readonly<Record<Tome, readonly Division[]>> = {
       summary: "The detailed contents of the volume, from Livre VI, chapter IV, through Livre VIII, in print order, with the original page references and the printer’s colophon.",
     },
   ],
-  6: [],
+  6: [
+    {
+      slug: "michelet-t6-front", abbr: "Mich. VI Lim.", title: "Pièces liminaires", english: "Front Matter",
+      group: frontVI, pages: "unnumbered front matter", level: "Row",
+      summary: "The title page of the sixth volume of this revised and enlarged 1876 edition.",
+    },
+    {
+      slug: "michelet-t6-l9-c1", abbr: "Mich. VI.9.1", title: "L’Angleterre : l’État, l’Église — Azincourt", english: "England: the State, the Church — Agincourt",
+      group: bookIX, pages: "livre IX, chapitre I, pp. 1–47",
+      summary: "Opening Livre IX, Michelet explains England under the house of Lancaster, its kings bound to the Church and its war on a schismatic France. Henry V lands, takes Harfleur and crushes the French chivalry at Agincourt in 1415.",
+    },
+    {
+      slug: "michelet-t6-l9-c2", abbr: "Mich. VI.9.2", title: "Mort du connétable d’Armagnac ; mort du duc de Bourgogne — Henri V", english: "Death of the Constable of Armagnac; Death of the Duke of Burgundy — Henry V",
+      group: bookIX, pages: "livre IX, chapitre II, pp. 48–89",
+      summary: "The Armagnacs rule Paris by terror until the Burgundians retake it and massacre the constable and his party. Henry V conquers Normandy and besieges Rouen; John the Fearless is murdered at Montereau, and Henry, allied with Burgundy, presses on to Melun.",
+    },
+    {
+      slug: "michelet-t6-l9-c3", abbr: "Mich. VI.9.3", title: "Concile de Constance — Mort de Charles VI et d’Henri V", english: "Council of Constance — Deaths of Charles VI and Henry V",
+      group: bookIX, pages: "livre IX, chapitre III, pp. 90–132",
+      summary: "Henry V rules from the Louvre while Michelet turns back to the council of Constance, the Gallicans and the burning of Hus. Paris starves under English taxes; Henry dies before Meaux is forgotten, Charles VI follows him, and France has two kings.",
+    },
+    {
+      slug: "michelet-t6-l10-c1", abbr: "Mich. VI.10.1", title: "Charles VII — Henri VI — L’Imitation — La Pucelle", english: "Charles VII — Henry VI — The Imitation — The Maid",
+      group: bookX, pages: "livre X, chapitre I, pp. 133–152",
+      summary: "Opening Livre X, Michelet reads the Imitation of Christ as the book of a France at the edge of death, follows the mystics who prepared it, and sets out the religious and popular causes of the revival that the Maid would lead.",
+    },
+    {
+      slug: "michelet-t6-l10-c2", abbr: "Mich. VI.10.2", title: "Charles VII — Henri VI — Siége d’Orléans", english: "Charles VII — Henry VI — The Siege of Orléans",
+      group: bookX, pages: "livre X, chapitre II, pp. 153–175",
+      summary: "Charles VII’s little court at Bourges is torn by favourites while Bedford governs for the child Henry VI. Jacqueline of Hainaut sets Gloucester against Burgundy, and the English lay siege to Orléans, where the Battle of the Herrings leaves the city near despair.",
+    },
+    {
+      slug: "michelet-t6-l10-c3", abbr: "Mich. VI.10.3", title: "La Pucelle d’Orléans", english: "The Maid of Orléans",
+      group: bookX, pages: "livre X, chapitre III, pp. 176–219",
+      summary: "Michelet tells Joan’s childhood at Domremy, her voices, her journey through Vaucouleurs to Chinon and her examination at Poitiers. She relieves Orléans in ten days, wins at Patay and leads Charles VII to his coronation at Rheims.",
+    },
+    {
+      slug: "michelet-t6-l10-c4", abbr: "Mich. VI.10.4", title: "Le cardinal de Winchester — Procès et mort de la Pucelle", english: "The Cardinal of Winchester — Trial and Death of the Maid",
+      group: bookX, pages: "livre X, chapitre IV, pp. 220–307",
+      summary: "After Rheims the Maid’s fortune turns: the failure before Paris, her capture at Compiègne and her sale to the English. Michelet follows Cardinal Beaufort’s policy and Cauchon’s trial at Rouen session by session, to her abjuration, relapse and burning in 1431.",
+    },
+    {
+      slug: "michelet-t6-l11-c1", abbr: "Mich. VI.11.1", title: "Henri VI et Charles VII — Discorde de l’Angleterre ; réconciliation des princes français — État de la France", english: "Henry VI and Charles VII — Discord in England; Reconciliation of the French Princes — State of France",
+      group: bookXI, pages: "livre XI, chapitre I, pp. 308–345",
+      summary: "After the Maid’s death, Gloucester and Winchester divide England while Burgundy is won back at the Treaty of Arras and Paris returns to Charles VII. Michelet surveys a France ruined by the Écorcheurs and the barons, with the crimes of Gilles de Rais.",
+    },
+    {
+      slug: "michelet-t6-contents", abbr: "Mich. VI Table", title: "Table des matières", english: "Volume Contents",
+      group: contentsVI, pages: "pp. 346–351", level: "Row",
+      summary: "The detailed contents of the volume, Livres IX–X and Livre XI, chapter I, in print order, with the original page references and the printer’s colophon.",
+    },
+  ],
   7: [],
   8: [],
 };
@@ -355,22 +419,22 @@ const collections = {
   3: { id: "tome-3", title: "Histoire de France · Tome III", subtitle: "From Philip Augustus to Philip the Fair · complete" },
   4: { id: "tome-4", title: "Histoire de France · Tome IV", subtitle: "From Philip the Fair to John the Good · complete" },
   5: { id: "tome-5", title: "Histoire de France · Tome V", subtitle: "Charles V and Charles VI · complete" },
-  6: { id: "tome-6", title: "Histoire de France · Tome VI", subtitle: "Agincourt and Joan of Arc · in progress" },
+  6: { id: "tome-6", title: "Histoire de France · Tome VI", subtitle: "Agincourt and Joan of Arc · complete" },
   7: { id: "tome-7", title: "Histoire de France · Tome VII", subtitle: "From Charles VII to the League of the Public Weal · in progress" },
   8: { id: "tome-8", title: "Histoire de France · Tome VIII", subtitle: "Louis XI and Charles the Bold · in progress" },
 } as const satisfies Record<Tome, { id: string; title: string; subtitle: string }>;
 
 export const site: ReaderSite = {
   id: ID, name: "Michelet, Histoire de France", shortName: "Michelet",
-  eyebrow: "Jules Michelet · Histoire de France, tomes I–V",
-  lede: "Read the first five volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
-  credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–V, A. Lacroix &amp; Cie, 1876, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
+  eyebrow: "Jules Michelet · Histoire de France, tomes I–VI",
+  lede: "Read the first six volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
+  credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–VI, A. Lacroix &amp; Cie, 1876, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
   corpus: "Michelet’s Histoire de France", searchHint: "Search the drafted volumes in French or English. Accents are optional: try <i>eclair</i> for <i>éclair</i>.",
   searchPlaceholder: "e.g. Juillet, résurrection, Strabon",
   countNote: "The lexicon counts only selected French readings in the first nine paragraphs of the 1869 preface and the first three of Celts and Iberians. It is not a frequency list of the whole history.",
   sides: [{ id: "fr", role: "source", label: "French" }, { id: "en", role: "translation", label: "English", lang: "en" }],
   collections: tomeNumbers.filter(tome => divisions[tome].length).map(tome => collections[tome]),
-  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII, frontIII, bookIVcontinued, bookV, contentsIII, frontIV, bookVcontinued, bookVI, contentsIV, frontV, bookVIend, bookVII, bookVIII, contentsV],
+  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII, frontIII, bookIVcontinued, bookV, contentsIII, frontIV, bookVcontinued, bookVI, contentsIV, frontV, bookVIend, bookVII, bookVIII, contentsV, frontVI, bookIX, bookX, bookXI, contentsVI],
   works: tomeNumbers.flatMap(tome => divisions[tome].map(({ pages, level = "Paragraph", ...division }) => ({
     ...division, collection: collections[tome].id, levels: [{ name: level, list: true, opening: true }],
     sources: { fr: `${edition} ${roman[tome]}, ${pages}.`, en: english },
