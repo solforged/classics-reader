@@ -132,6 +132,71 @@ const ITEMS: readonly GlossaryItem[] = [
     pos: "noun",
     gloss: "palpation, feeling/handling by touch (verbal noun from ощу́пывать)",
   },
+  {
+    head: "среда́",
+    pos: "noun",
+    gloss: "environment; medium (in Tektology, the totality of external complexes and activities surrounding a complex, or a physical/biological medium)",
+  },
+  {
+    head: "сли́тный",
+    pos: "adjective",
+    gloss: "compact (in Tektology): having few points of contact with the environment, as opposed to a rosary structure",
+  },
+  {
+    head: "тектологи́ческий",
+    pos: "adjective",
+    gloss: "tektological: pertaining to tektology, Bogdanov’s universal organizational science",
+  },
+  {
+    head: "тектологи́чески",
+    pos: "adverb",
+    gloss: "tektologically: from the standpoint of tektology",
+  },
+  {
+    head: "конъюгацио́нный",
+    pos: "adjective",
+    gloss: "conjugational: pertaining to conjugation, the joining of complexes or their activities",
+  },
+  {
+    head: "конъюги́ровать",
+    pos: "verb",
+    gloss: "to conjugate: to join complexes or their activities together",
+  },
+  {
+    head: "дезорганиза́ция",
+    pos: "noun",
+    gloss: "disorganization: the breaking or weakening of organizational connections in a complex",
+  },
+  {
+    head: "дезорганизова́ть",
+    pos: "verb",
+    gloss: "to disorganize: to break or weaken the organizational connections of a complex",
+  },
+  {
+    head: "дезорганизацио́нный",
+    pos: "adjective",
+    gloss: "disorganizational: tending to break or weaken organizational connections",
+  },
+  {
+    head: "эгресси́вный",
+    pos: "adjective",
+    gloss: "egressive: organized by egression, around a central leading complex",
+  },
+  {
+    head: "ингресси́вный",
+    pos: "adjective",
+    gloss: "ingressive: joined by ingression, through an intermediate linkage",
+  },
+  {
+    head: "дегресси́вный",
+    pos: "adjective",
+    gloss: "degressive: organized by degression, through a stabilizing skeletal form",
+  },
+  {
+    head: "дезингресси́вный",
+    pos: "adjective",
+    gloss: "disingressive: pertaining to disingression, the mutual cancelling of opposed activities at a boundary",
+  },
 ];
 
 export const buildGlossary = (fold: (s: string) => string): Map<string, { article: Article; gloss: string }> =>
