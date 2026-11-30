@@ -197,8 +197,8 @@ const steingass = new Steingass(join(CACHE, DERIVED.steingass));
 const wiktLines = (await readPinned(WIKTIONARY, WIKTIONARY_SHA, "data/wiktionary.jsonl")).split("\n").filter(Boolean);
 const isName = (line: string) => (JSON.parse(line) as { pos: string }).pos === "name";
 // Wiktionary's names (نامور is also Namur) stand only for names, and its common words for the rest.
-const wiktNames = new Wiktionary(wiktLines.filter(isName).join("\n"), { fold });
-const wiktCommon = new Wiktionary(wiktLines.filter((line) => !isName(line)).join("\n"), { fold });
+const wiktNames = new Wiktionary(wiktLines.filter(isName).join("\n"), { fold, lemmasOnly: true });
+const wiktCommon = new Wiktionary(wiktLines.filter((line) => !isName(line)).join("\n"), { fold, lemmasOnly: true });
 
 const usedAliases = new Set<string>();
 const plainText = (html: string) => html.replace(/<[^>]+>/gu, "").replace(/&amp;/gu, "&").replace(/&lt;/gu, "<").replace(/&gt;/gu, ">");
@@ -240,10 +240,10 @@ const compounds = new Map<string, [string, string]>();
  * a key), else the start of Steingass's first article. A compound shown by its parts is glossed by naming them
  * (پر + اندیشه): Steingass's first definition of a part is often another homograph's (کوه "A window").
  */
-function gloss(lemma: string, name: boolean): string {
+function gloss(lemma: string, name: boolean, upos?: string): string {
   const parts = compounds.get(lemma);
   if (parts) return parts.join(" + ");
-  const entries = (name ? wiktNames : wiktCommon).entries(fold(lemma));
+  const entries = (name ? wiktNames : wiktCommon).entries(fold(lemma), name, upos);
   const wikt = (entries.find((entry) => entry.head === lemma) ?? entries[0])?.glosses[0];
   return wikt ?? plainText(steingassArticles(lemma)[0]?.sections[0]?.text ?? "").split(/[;—]/u)[0]!.trim();
 }
@@ -305,7 +305,10 @@ for (const work of works) {
   console.log(statsLine(work.slug, work.rows.length, concordance.addWork(work.slug, work.rows, work.analyses)));
 }
 await outputs.writeShards("lex", records);
-await concordance.write(outputs, (lemma, morph) => gloss(lemma, parseMorph(morph).upos === "PROPN"));
+await concordance.write(outputs, (lemma, morph) => {
+  const upos = parseMorph(morph).upos;
+  return gloss(lemma, upos === "PROPN", upos);
+});
 
 const percent = (n: number, of: number) => `${((100 * n) / of).toFixed(2)}%`;
 const allRows = works.flatMap((work) => work.rows);

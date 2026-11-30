@@ -311,10 +311,22 @@ export interface BtArticle {
   glosses: { classes: string[]; gloss: string }[];
 }
 
+// A sense's opening words that continue the grammar rather than give a meaning: ōðer's "and ordinal, used as adj. and
+// as subst., always of strong declension", þe's "particle.", sinc-þegu's "or indecl.", the Supplement's "in Northern
+// Gospels".
+const GRAMMAR_REMARK = /^(?:(?:and|or|also)\s|particle\.?$|indecl\.?$|used as\b|always of\b|in (?:Northern|Southern|Kentish|West Saxon)\b)|\bof (?:strong|weak) declension\b/iu;
+
+/** A Bosworth–Toller sense's meaning: its leading grammar remarks and gender ("or indecl. ; f. Acceptance of …") dropped. */
+export function btMeaning(gloss: string): string {
+  const parts = gloss.split(/\s*;\s*/u);
+  while (parts.length && GRAMMAR_REMARK.test(parts[0]!)) parts.shift();
+  return parts.join("; ").replace(/^(?:[mfn]\.\s+)+/u, "");
+}
+
 /** A short plain-text gloss from a sense: "a king, ruler, emperor" (up to the first semicolon, which starts the Latin). */
 function shortGloss(sense: Sense): string {
-  const text = sense.gloss.replace(/<[^>]+>/gu, "").replace(/&lt;/gu, "<").replace(/&gt;/gu, ">").replace(/&amp;/gu, "&")
-    .replace(/\s+/gu, " ").trim();
+  const text = btMeaning(sense.gloss.replace(/<[^>]+>/gu, "").replace(/&lt;/gu, "<").replace(/&gt;/gu, ">").replace(/&amp;/gu, "&")
+    .replace(/\s+/gu, " ").trim());
   const first = (text.split(";")[0] ?? "").replace(/[\s.,:]+$/u, "");
   return first.length > 90 ? `${first.slice(0, 90).replace(/\s+\S*$/u, "")}…` : first;
 }

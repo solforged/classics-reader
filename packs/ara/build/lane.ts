@@ -294,13 +294,42 @@ export interface LaneOptions {
   limit: number;
 }
 
-/** The first italic phrase of an article, cut to a short gloss for the lexicon list. */
+const CROSS_REF = /^(?:i\.\s*q\.?|syn\.\s*with|q\.\s*v\.?|see\b)/iu;
+const BARE_SUBJ = /^(?:he|she|it|they|we|one)[,.]?$/iu;
+const BRIDGE = /^(?:\s*(?:,?\s*(?:or|and)\s*|\([^()]*(?:\([^()]*\)[^()]*)*\)|\[[^\[\]]*(?:\[[^\[\]]*\][^\[\]]*)*\]))*\s*$/u;
+const unescHtml = (html: string): string =>
+  html.replace(/<[^>]+>/gu, "").replace(/&amp;/gu, "&").replace(/&lt;/gu, "<").replace(/&gt;/gu, ">").trim();
+
+/**
+ * The first substantive italic definition of a Lane article, cut to a short gloss for the lexicon list.
+ * Skips cross-reference italics ("i. q.", "syn. with") and joins split subject pronouns ("He, or it, entered",
+ * "It [a camel...] was driven") across roman conjunctions, parentheticals, and bracketed notes.
+ */
 export function glossOf(article: Article): string {
   const html = article.sections.flatMap((section) => section.senses ?? []).map((sense) => sense.gloss).join(" ");
-  const first = /<i>([^]*?)<\/i>/u.exec(html)?.[1] ?? "";
-  const text = first.replace(/<[^>]+>/gu, "").replace(/&amp;/gu, "&").replace(/&lt;/gu, "<").replace(/&gt;/gu, ">").trim();
-  const clause = /^[^;:(]+/u.exec(text)?.[0].replace(/[\s,.]+$/u, "") ?? "";
-  return clause.length <= 70 ? clause : `${clause.slice(0, 70).trimEnd()}…`;
+  const runs = [...html.matchAll(/<i>([^]*?)<\/i>/gu)];
+  for (let i = 0; i < runs.length; i++) {
+    const first = unescHtml(runs[i]![1]!);
+    if (!first || CROSS_REF.test(first)) continue;
+    let text = first;
+    let end = runs[i]!.index + runs[i]![0].length;
+    while (i + 1 < runs.length && (BARE_SUBJ.test(text) || /,\s*$/u.test(text))) {
+      const gap = html.slice(end, runs[i + 1]!.index);
+      if (!BRIDGE.test(gap)) break;
+      const next = unescHtml(runs[i + 1]![1]!);
+      if (!next || CROSS_REF.test(next)) break;
+      const conj = /\b(or|and)\b/iu.exec(gap.replace(/\([^()]*\)|\[[^\[\]]*\]/gu, ""))?.[1];
+      text = conj ? `${text} ${conj} ${next}` : `${text.replace(/,\s*$/u, "")} ${next}`;
+      end = runs[i + 1]!.index + runs[i + 1]![0].length;
+      i++;
+      if (!BARE_SUBJ.test(text) && !/,\s*$/u.test(text)) break;
+    }
+    if (BARE_SUBJ.test(text)) continue;
+    const clause = /^[^;:(]+/u.exec(text)?.[0].replace(/[\s,.]+$/u, "") ?? "";
+    if (!clause || CROSS_REF.test(clause)) continue;
+    return clause.length <= 70 ? clause : `${clause.slice(0, 70).trimEnd()}…`;
+  }
+  return "";
 }
 
 /** An entry as an Article, cut to `options.limit` characters; `cut` counts the senses left out. */

@@ -27,4 +27,10 @@ export const DICTIONARIES: readonly Dictionary[] = [
     style: "article",
     collapsed: true,
   },
+  {
+    id: "editorial",
+    title: "Editorial note",
+    fullTitle: "Editorial notes for lemmas absent from the classical lexica",
+    style: "article",
+  },
 ];

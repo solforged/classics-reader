@@ -303,19 +303,16 @@ if (unusedTekt.length) throw new Error(`Unused notes in data/tektology/notes.tsv
 
 // Dictionary records: Wiktionary (with stressed headwords) + philosophical glossary.
 const records = new Map<string, DictHit>();
-const glosses = new Map<string, string>();
 const coverage = { wikt: 0, glossary: 0, none: 0 };
 const missing = new Map<string, number>();
 
 for (const [key, { lemma, name, foreign, tokens }] of lemmas) {
   const wiktHit = wikt.article(key, name) ?? wiktFallback.article(key, name);
-  const wiktGloss = wikt.gloss(key, name) || wiktFallback.gloss(key, name);
   const glossHit = glossary.get(key);
   const entries: Record<string, Article[]> = {};
   if (wiktHit) entries.wikt = wiktHit;
   if (glossHit) entries.glossary = [glossHit.article];
   if (Object.keys(entries).length) records.set(key, { entries });
-  glosses.set(key, glossHit?.gloss || wiktGloss);
 
   if (name || foreign) continue;
   if (wiktHit) coverage.wikt += tokens;
@@ -338,7 +335,12 @@ const concordance = new Concordance(site.sides, { markPosition: true });
 for (const work of works) await outputs.writeWork(work);
 for (const work of works) console.log(statsLine(work.slug, work.rows.length, concordance.addWork(work.slug, work.rows, work.analyses)));
 await outputs.writeShards("lex", records);
-await concordance.write(outputs, (lemma) => glosses.get(pack.fold(lemma)) ?? "");
+await concordance.write(outputs, (lemma, morph) => {
+  const key = pack.fold(lemma);
+  const upos = parseMorph(morph).upos;
+  const name = upos === "PROPN";
+  return glossary.get(key)?.gloss || wikt.gloss(key, name, upos) || wiktFallback.gloss(key, name, upos);
+});
 
 const pct = (n: number) => `${((100 * n) / counted).toFixed(2)}%`;
 console.log(
