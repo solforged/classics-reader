@@ -2,7 +2,7 @@
 // English of a plausible length (a dropped clause shows as a short row), and wherever a term of data/terms.tsv occurs in
 // the German of a row, one of its fixed renderings occurs in the English of that row.
 import { describe, expect, test } from "bun:test";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { pack } from "../../packs/deu";
 import { parseConlluUnit } from "../gcr/lib/conllu";
@@ -13,44 +13,75 @@ import { WORK_SLUGS } from "./sources";
 const DATA = join(import.meta.dir, "data");
 const read = (...path: string[]) => readFileSync(join(DATA, ...path), "utf8");
 const words = (s: string) => s.split(/\s+/u).filter((w) => /\p{L}/u.test(w)).length;
+const escapeRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
 
-/** German lemma (folded) → English renderings (lowercase). */
+/** German lemma (folded) → word-boundary regexes for its allowed English renderings. */
 const TERMS = new Map(
   read("terms.tsv").split("\n").filter((l) => l && !l.startsWith("#")).map((line) => {
     const [de, en] = line.split("\t");
-    return [pack.fold(de!), en!.split("|").map((r) => r.toLowerCase())] as const;
+    const renderings = en!.split("|").map((r) => r.toLowerCase());
+    const patterns = renderings.map((r) => new RegExp(`(?<!\\p{L})${escapeRegex(r)}(?!\\p{L})`, "u"));
+    return [pack.fold(de!), { renderings, patterns }] as const;
   }),
 );
+
+function readNotes(slug: string): [string, string, string][] {
+  const path = join(DATA, "notes", `${slug}.tsv`);
+  if (!existsSync(path)) return [];
+  return [...parseTsvMap(readFileSync(path, "utf8"), `notes/${slug}.tsv`)].map(([id, value]) => {
+    const [de = "", en = ""] = value.split("\t");
+    return [id, de, en];
+  });
+}
+
+function checkTerms(id: string, lemmas: Iterable<string>, enText: string, misses: string[]): void {
+  const en = enText.toLowerCase();
+  for (const lemma of lemmas) {
+    const entry = TERMS.get(lemma);
+    if (entry && !entry.patterns.some((re) => re.test(en))) {
+      misses.push(`${id}: ${lemma} → ${entry.renderings.join(" | ")}`);
+    }
+  }
+}
 
 describe.each(WORK_SLUGS.map((slug) => [slug]))("%s", (slug) => {
   const source = parseSourceTsv(read("de", `${slug}.tsv`), `de/${slug}.tsv`);
   const english = parseTsvMap(read("en", `${slug}.tsv`), `en/${slug}.tsv`);
   const conllu = new Map(parseConlluUnit(read("conllu", `${slug}.conllu`), slug).map((p) => [p.par, p]));
+  const notes = readNotes(slug);
 
-  test("every row's English is of a plausible length", () => {
+  test("every row's and footnote's English is of a plausible length", () => {
     const off = source.paragraphs.flatMap((p) => {
       const de = words(p.text);
       const en = words((english.get(String(p.par)) ?? "").replace(/\{\d+-\d+\}/gu, ""));
       // Short rows (a dateline, a sentence across a page break) vary too much to judge.
       return de >= 12 && (en < 0.9 * de || en > 2 * de) ? [`${p.rowId}: ${de} German words, ${en} English`] : [];
     });
+    for (const [id, deText, enText] of notes) {
+      const de = words(deText);
+      const en = words(enText);
+      if (de >= 12 && (en < 0.9 * de || en > 2 * de)) off.push(`note ${id}: ${de} German words, ${en} English`);
+    }
     expect(off).toEqual([]);
   });
 
   test("the German terms of the termbase keep their English renderings", () => {
     const misses: string[] = [];
     for (const p of source.paragraphs) {
-      const en = (english.get(String(p.par)) ?? "").toLowerCase();
       const found = new Set<string>();
       for (const sentence of conllu.get(p.par)?.sentences ?? []) {
         for (const surface of sentence.surfaces) {
           for (const w of surface.words) found.add(pack.fold(normalizeLemma(w.lemma, w.form)));
         }
       }
-      for (const lemma of found) {
-        const renderings = TERMS.get(lemma);
-        if (renderings && !renderings.some((r) => en.includes(r))) misses.push(`${p.rowId}: ${lemma} → ${renderings.join(" | ")}`);
+      checkTerms(p.rowId, found, english.get(String(p.par)) ?? "", misses);
+    }
+    for (const [id, deText, enText] of notes) {
+      const found = new Set<string>();
+      for (const token of deText.match(/\p{L}+/gu) ?? []) {
+        found.add(pack.fold(normalizeLemma(token, token)));
       }
+      checkTerms(`note ${id}`, found, enText, misses);
     }
     expect(misses).toEqual([]);
   });
