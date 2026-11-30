@@ -135,7 +135,7 @@ export const site: ReaderSite = {
       slug: "discussion-3",
       abbr: "Muq. 1.3",
       title: "المقدمة الثالثة",
-      english: "Third Discussion: The Temperate Zones and the Effect of the Air on Skin Colour",
+      english: "Third Discussion: The Temperate Zones and the Effect of the Air on Skin Color",
       summary: "Which climes are temperate and which are not, and how the air shapes people’s complexions and conditions.",
       collection: "muqaddimah",
       group: CHAPTER_ONE,
