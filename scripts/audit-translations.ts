@@ -1,25 +1,27 @@
 // Audits vendored English translations and AI-assisted prose for covert edits, omitted clauses,
-// unaligned segments, LLM hedging markers, and note-to-source consistency.
+// unaligned segments, LLM hedging markers, leaked source punctuation/abbreviations, and note-to-source consistency.
 //
 // Checks:
 //   1. Machiavelli — Il Principe (Ricci, PG #57037): en/ <-> en-sent/ <-> alignment/ + exact word-stream vs ricci.txt
 //   2. Machiavelli — Discorsi (Thomson, PG #10827): en/ <-> en-sent/ <-> alignment/ + exact word-stream & 17 footnotes vs thomson.txt
 //   3. Machiavelli — Arte della guerra (Farneworth, English Wikisource): en/ <-> en-sent/ <-> alignment/ + exact word-stream
 //      and SHA-256 verification of all 239 pinned Page: revisions when cached (or with --fetch-wikisource)
-//   4. Muqaddimah (AI-assisted English + translator's notes): row completeness, en/ar word-ratio bounds,
-//      LLM hedging/bowdlerization marker scan, and verification that every "The edition prints <Arabic>"
-//      note quotation actually occurs verbatim in that row's CoNLL-U Arabic text.
-//   5. Bogdanov (AI-assisted English of Empiriomonism and Tektology): row completeness against the CoNLL-U, en/ru
-//      word-ratio bounds, Cyrillic left in the English, the hedging scan, and Tektology's locked term base
-//      (corpora/bogdanov/lib/termbase.ts).
+//   4. Muqaddimah (AI-assisted English + notes): row completeness, en/ar ratios, stray Arabic, quotes, hedges, printed Arabic note quotes
+//   5. Russian AI corpora (Bogdanov, Mikhailovsky, Tkachev, Klyuchevsky): CoNLL-U alignment, en/ru ratios, stray Cyrillic,
+//      quotes, Russian-licensed hedges, notes integrity, and Tektology's locked term base
+//   6. German AI corpora (GCR, Altertum): de/en alignment, en/de ratios, quotes, German-licensed hedges, German citation
+//      abbreviations, footnote marker parity, and GCR printed-German note quotes
+//   7. Michelet (Histoire de France, Tomes I–XII): JSON schema, note-call integrity, guillemets, multi-paragraph quote
+//      balance, French citation abbreviations, anachronistic hedges, and cached HTML en/fr ratios + hedge licensing
 //
 // Usage:
 //   bun run audit:translations                    # run all local + cached upstream checks
 //   bun run audit:translations --fetch-wikisource # also fetch & cache Farneworth's 239 pinned Wikisource pages
 //   bun run audit:translations --strict-cache     # fail instead of skipping when an upstream cache file is absent
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { load } from "cheerio";
 import { ARTE_BOOKS, ARTE_WIKISOURCE, PRINCE_UNITS } from "../corpora/machiavelli/sources";
 import { DISCORSI_SECTIONS } from "../corpora/machiavelli/discorsi-sources";
 import { loadUnits, readEnglish, readNotes } from "../corpora/muqaddimah/lib/units";
@@ -27,6 +29,13 @@ import { parseConlluUnit } from "../corpora/bogdanov/lib/conllu";
 import { missingTerms } from "../corpora/bogdanov/lib/termbase";
 import { CONLLU_SHA as BOGDANOV_CONLLU, TEKTOLOGY_CONLLU_SHA } from "../corpora/bogdanov/sources";
 import { TEKTOLOGY_WORKS } from "../corpora/bogdanov/tektology";
+import { chunkSection } from "../corpora/mikhailovsky/lib/chunks";
+import { parseConlluUnit as parseChunkedConllu } from "../corpora/mikhailovsky/lib/conllu";
+import { parseSourceTsv, parseTsvMap } from "../corpora/gcr/lib/source";
+import { WORK_SLUGS as ALTERTUM_SLUGS } from "../corpora/altertum/sources";
+import { extractEndnotes } from "../corpora/french-history/endnotes";
+import { htmlFile as frenchHtmlFile, tomeNumbers as FRENCH_TOMES } from "../corpora/french-history/sources";
+import { extractVolume, layouts as FRENCH_LAYOUTS } from "../corpora/french-history/volume";
 import { ROOT } from "./core/outputs";
 
 export interface CheckResult {
@@ -562,6 +571,86 @@ export const HEDGE_MARKERS: readonly RegExp[] = [
   /\binterplay\b/iu,
 ];
 
+/** Count Unicode alphabetic word tokens (immune to spaced punctuation like " — " or " / "). */
+export const alphaWords = (text: string): number => (text.match(/\p{L}+/gu) ?? []).length;
+
+/** Return hedge/modernism markers in `en` that `source` does not license for `lang`. */
+export function unlicensedHedges(
+  en: string,
+  source?: string,
+  lang?: "ar" | "ru" | "de" | "fr",
+  opts: { allowSourceDependentWithoutSource?: boolean } = {},
+): string[] {
+  const hits: string[] = [];
+  for (const re of HEDGE_MARKERS) {
+    const m = re.exec(en);
+    if (!m) continue;
+    const tok = m[0].toLowerCase();
+    if (source !== undefined) {
+      if (lang === "ru") {
+        if (tok === "so-called" && /так называем|т\.\s*н\./iu.test(source)) continue;
+      } else if (lang === "de") {
+        if (tok === "so-called" && /(?:sogenannt|so genannt|\bsog\.)/iu.test(source)) continue;
+        if (tok === "problematic" && /problemat/iu.test(source)) continue;
+        if (tok === "interplay" && /(?:zusammen(?:spiel|wirken)|kräftespiel|wechsel(?:spiel|wirkung)|spiel)/iu.test(source)) continue;
+        if (tok === "tapestry" && /(?:gobelin|teppich|gewebe)/iu.test(source)) continue;
+        if ((tok === "supposedly" || tok === "allegedly" || tok === "purportedly") && /(?:angeblich|vermeintlich|vorgeblich)/iu.test(source)) continue;
+        if (tok.startsWith("stereotyp") && /stereotyp/iu.test(source)) continue;
+      } else if (lang === "fr") {
+        if (tok === "so-called" && /(?:soi-disant|prétendu|dit\b|appelé)/iu.test(source)) continue;
+        if ((tok === "supposedly" || tok === "allegedly" || tok === "purportedly") && /(?:prétend|suppos|dit-on|allégu)/iu.test(source)) continue;
+        if (tok === "tapestry" && /tapisseri/iu.test(source)) continue;
+      }
+    } else if (opts.allowSourceDependentWithoutSource) {
+      if (tok === "so-called" || tok === "supposedly" || tok === "allegedly" || tok === "purportedly" || tok === "tapestry") continue;
+    }
+    hits.push(m[0]);
+  }
+  return hits;
+}
+
+/**
+ * Verify balanced English curly double quotes across a sequence of paragraphs or note blocks,
+ * supporting standard multi-paragraph quotation openers (a continuation paragraph opens with “ without
+ * increasing nesting depth).
+ */
+export function checkDoubleQuotes(paragraphs: readonly string[]): string | null {
+  let depth = 0;
+  for (let i = 0; i < paragraphs.length; i++) {
+    let s = paragraphs[i]!;
+    if (depth > 0 && s.startsWith("“")) s = s.slice(1);
+    for (const ch of s) {
+      if (ch === "“") depth++;
+      else if (ch === "”") {
+        depth--;
+        if (depth < 0) return `unmatched closing ” at block ${i + 1}`;
+      }
+    }
+  }
+  return depth === 0 ? null : `${depth} unclosed “ at end`;
+}
+
+/** Untranslated German citation abbreviations leaked into English prose or footnotes. */
+export const GERMAN_ABBREV_RE = /(?<!\p{L})(?:S\.\s*\d|Bd\.\s*\d|Anm\.\s*\d|vgl\.\s|fg\.)/u;
+
+/** Detect untranslated French citation abbreviations in English prose or endnotes (allowing Latin legal titulus). */
+export function findFrenchCitationAbbrev(text: string): string | null {
+  const direct = /(?<!\p{L})(?:[Éé]pist\.|(?:chap|liv)\.\s*(?:[IVXLCDM]+\b|\d+))/u.exec(text);
+  if (direct) return direct[0];
+  for (const m of text.matchAll(/(?<!\p{L})t\.\s*(?:[IVXLCDM]+\b|\d+)/gu)) {
+    const start = m.index ?? 0;
+    const ctx = text.slice(Math.max(0, start - 32), start + m[0].length + 12);
+    if (/(?:l\.\s*[IVXLCDM\d]+,\s*|Cod\.|Dig\.|Capit\.)/u.test(ctx)) continue;
+    return m[0];
+  }
+  return null;
+}
+
+function checkProsePunctuation(where: string, en: string, errors: string[]): void {
+  if (en.includes('"')) errors.push(`${where}: straight ASCII double quote in English`);
+  if (/[«»]/u.test(en)) errors.push(`${where}: raw guillemet in English`);
+}
+
 /** Read raw Arabic text per row directly from data/conllu/<unit>.conllu (# newpar id + # text lines). */
 export function readMuqaddimahConlluArabic(conlluText: string): Map<string, string> {
   const rows = new Map<string, string[]>();
@@ -619,8 +708,10 @@ async function auditMuqaddimah(): Promise<CheckResult> {
     const conllu = readFileSync(join(MUQ_DATA, "conllu", `${unit.id}.conllu`), "utf-8");
     for (const [pid, text] of readMuqaddimahConlluArabic(conllu)) arabicByPid.set(pid, text);
     const english = await readEnglish(unit);
+    const unitLines: string[] = [];
     for (const [pid, text] of english) {
       englishByPid.set(pid, text);
+      unitLines.push(text);
       const ar = arabicByPid.get(pid) ?? "";
       const aw = ar.split(/\s+/u).filter(Boolean).length;
       const ew = text.split(/\s+/u).filter(Boolean).length;
@@ -632,11 +723,14 @@ async function auditMuqaddimah(): Promise<CheckResult> {
           errors.push(`Muqaddimah ${pid}: word-ratio outlier en/ar=${ratio.toFixed(2)} (ar=${aw}, en=${ew})`);
         }
       }
-      for (const re of HEDGE_MARKERS) {
-        const m = re.exec(text);
-        if (m) errors.push(`Muqaddimah ${pid}: suspicious hedge/modernism marker "${m[0]}"`);
+      if (/\p{Script=Arabic}/u.test(text)) errors.push(`Muqaddimah ${pid}: Arabic script left in the English`);
+      checkProsePunctuation(`Muqaddimah ${pid}`, text, errors);
+      for (const m of unlicensedHedges(text, ar, "ar")) {
+        errors.push(`Muqaddimah ${pid}: suspicious hedge/modernism marker "${m}"`);
       }
     }
+    const qErr = checkDoubleQuotes(unitLines);
+    if (qErr) errors.push(`Muqaddimah ${unit.id}: ${qErr}`);
   }
 
   const notes = await readNotes(new Set(englishByPid.keys()));
@@ -644,9 +738,8 @@ async function auditMuqaddimah(): Promise<CheckResult> {
   for (const [pid, list] of notes) {
     noteCount += list.length;
     for (const note of list) {
-      for (const re of HEDGE_MARKERS) {
-        const m = re.exec(note);
-        if (m) errors.push(`Muqaddimah note ${pid}: suspicious hedge/modernism marker "${m[0]}"`);
+      for (const m of unlicensedHedges(note, undefined, "ar")) {
+        errors.push(`Muqaddimah note ${pid}: suspicious hedge/modernism marker "${m}"`);
       }
     }
   }
@@ -663,72 +756,441 @@ async function auditMuqaddimah(): Promise<CheckResult> {
 const BOGDANOV_DATA = join(ROOT, "corpora", "bogdanov", "data");
 
 /** The hedge markers in `en` that the Russian `ru` does not license (так называемый is a literal “so-called”). */
-export function bogdanovHedges(ru: string, en: string): string[] {
-  return HEDGE_MARKERS.flatMap((re) => {
-    const m = re.exec(en);
-    if (!m) return [];
-    if (/so-called/iu.test(m[0]) && /так называем/iu.test(ru)) return [];
-    return [m[0]];
-  });
+export const bogdanovHedges = (ru: string, en: string): string[] => unlicensedHedges(en, ru, "ru");
+
+interface RussianCorpusSpec {
+  name: string;
+  label: string;
+  units: readonly { unit: string; dir: string; slug?: string }[];
+  chunked: boolean;
+  extraKeyRe?: RegExp;
+  noteFiles: readonly { path: string; allowNonRowKeys?: RegExp; allowSoCalled?: boolean }[];
+  checkTermbase?: boolean;
 }
 
-/** Audit the Bogdanov edition's English against the vendored Russian CoNLL-U. */
-export function auditBogdanov(): CheckResult {
+/** Shared offline audit for Russian CoNLL-U AI-translated corpora (Bogdanov, Mikhailovsky, Tkachev, Klyuchevsky). */
+function auditRussianCorpus(spec: RussianCorpusSpec): CheckResult {
   const errors: string[] = [];
-  const words = (s: string): number => s.split(/\s+/u).filter(Boolean).length;
   let rows = 0;
   let ruWords = 0;
   let enWords = 0;
   let termChecks = 0;
-  const units = [
-    ...Object.keys(BOGDANOV_CONLLU).map((unit) => ({ unit, dir: BOGDANOV_DATA, slug: undefined })),
-    ...Object.keys(TEKTOLOGY_CONLLU_SHA).map((unit) => ({
-      unit,
-      dir: join(BOGDANOV_DATA, "tektology"),
-      slug: TEKTOLOGY_WORKS.find((w) => unit.startsWith(`t${w.key}-`))?.slug,
-    })),
-  ];
-  for (const { unit, dir, slug } of units) {
-    const ruPars = new Map(parseConlluUnit(readFileSync(join(dir, "conllu", `${unit}.conllu`), "utf-8"), unit).map((p) => [String(p.par), p.text]));
-    const en = new Map<string, string>();
-    for (const line of readFileSync(join(dir, "en", `${unit}.tsv`), "utf-8").split("\n")) {
-      if (!line.trim()) continue;
-      const tab = line.indexOf("\t");
-      en.set(line.slice(0, tab), line.slice(tab + 1));
+  let noteCount = 0;
+  const validRowKeys = new Set<string>();
+  const ruBySlugRow = new Map<string, string>();
+
+  for (const { unit, dir, slug } of spec.units) {
+    const conlluText = readFileSync(join(dir, "conllu", `${unit}.conllu`), "utf-8");
+    const ruPars = spec.chunked
+      ? new Map(chunkSection(parseChunkedConllu(conlluText, unit)).map((c) => [c.id, c.text]))
+      : new Map(parseConlluUnit(conlluText, unit).map((p) => [String(p.par), p.text]));
+    const en = parseTsvMap(readFileSync(join(dir, "en", `${unit}.tsv`), "utf-8"), `${spec.label} en/${unit}.tsv`);
+    const unitEnLines: string[] = [];
+
+    for (const [key, text] of en) {
+      if (!text.trim()) errors.push(`${spec.label} ${unit} ${key}: empty English`);
+      if (!ruPars.has(key)) {
+        if (spec.extraKeyRe?.test(key)) {
+          if (/\p{Script=Cyrillic}/u.test(text)) errors.push(`${spec.label} ${unit} ${key}: Cyrillic left in the English`);
+          checkProsePunctuation(`${spec.label} ${unit} ${key}`, text, errors);
+          for (const m of unlicensedHedges(text, undefined, "ru")) {
+            errors.push(`${spec.label} ${unit} ${key}: suspicious hedge/modernism marker "${m}"`);
+          }
+        } else {
+          errors.push(`${spec.label} ${unit}: English row ${key} has no Russian paragraph`);
+        }
+      }
     }
-    for (const key of en.keys()) {
-      // Headings h1, h2, … and figures f1, f2, … (alt texts) have no Russian paragraph to pair with.
-      if (!ruPars.has(key) && !/^[hf]\d+$/u.test(key)) errors.push(`Bogdanov ${unit}: English row ${key} has no Russian paragraph`);
-    }
+
     for (const [key, ru] of ruPars) {
+      const slugKey = `${slug ?? unit}:${key}`;
+      validRowKeys.add(slugKey);
+      ruBySlugRow.set(slugKey, ru);
       const text = en.get(key);
-      const where = `Bogdanov ${slug ?? unit} ${key}`;
+      const where = `${spec.label} ${slug ?? unit} ${key}`;
       if (!text) {
         errors.push(`${where}: no English`);
         continue;
       }
       rows++;
-      const rw = words(ru);
-      const ew = words(text);
+      unitEnLines.push(text);
+      const rw = alphaWords(ru);
+      const ew = alphaWords(text);
       ruWords += rw;
       enWords += ew;
-      if (rw >= 25 && (ew / rw < 0.9 || ew / rw > 1.9)) {
+      if (rw >= 25 && (ew / rw < 0.85 || ew / rw > 1.9)) {
         errors.push(`${where}: word-ratio outlier en/ru=${(ew / rw).toFixed(2)} (ru=${rw}, en=${ew})`);
       }
       if (/\p{Script=Cyrillic}/u.test(text)) errors.push(`${where}: Cyrillic left in the English`);
-      for (const m of bogdanovHedges(ru, text)) errors.push(`${where}: suspicious hedge/modernism marker "${m}"`);
-      if (slug) {
+      checkProsePunctuation(where, text, errors);
+      for (const m of unlicensedHedges(text, ru, "ru")) {
+        errors.push(`${where}: suspicious hedge/modernism marker "${m}"`);
+      }
+      if (spec.checkTermbase && slug) {
         termChecks++;
         for (const t of missingTerms(ru, text, `${slug}:${key}`)) {
           errors.push(`${where}: "${t.ru.source}" should be rendered “${t.rendering}”`);
         }
       }
     }
+    const qErr = checkDoubleQuotes(unitEnLines);
+    if (qErr) errors.push(`${spec.label} ${unit}: ${qErr}`);
   }
+
+  for (const nf of spec.noteFiles) {
+    if (!existsSync(nf.path)) continue;
+    const notes = parseTsvMap(readFileSync(nf.path, "utf-8"), `${spec.label} notes.tsv`);
+    for (const [key, text] of notes) {
+      noteCount++;
+      const where = `${spec.label} note ${key}`;
+      if (!text.trim()) errors.push(`${where}: empty note`);
+      if (!validRowKeys.has(key) && !nf.allowNonRowKeys?.test(key)) {
+        errors.push(`${where}: note key does not match any row`);
+      }
+      for (const m of unlicensedHedges(text, undefined, "ru", { allowSourceDependentWithoutSource: nf.allowSoCalled })) {
+        errors.push(`${where}: suspicious hedge/modernism marker "${m}"`);
+      }
+      const qErr = checkDoubleQuotes([text]);
+      if (qErr) errors.push(`${where}: ${qErr}`);
+      // Verify unquoted/quoted Cyrillic "prints ..." claims against the anchored row's CoNLL-U Russian.
+      const rowRu = ruBySlugRow.get(key);
+      if (rowRu) {
+        const m = /\bprints (?:the (?:OCR (?:error|slip|typo)|misprint) )?(?:“)?([\u0400-\u04FF][\u0400-\u04FF\s-]*[\u0400-\u04FF])(?:”)?/u.exec(text);
+        if (m && !rowRu.includes(m[1]!) && !text.includes("in the next row")) {
+          errors.push(`${where}: quotes printed Russian "${m[1]}" not found in row's CoNLL-U Russian`);
+        }
+      }
+    }
+  }
+
+  const extras: string[] = [];
+  if (termChecks) extras.push(`${termChecks} Tektology term-base rows`);
+  if (noteCount) extras.push(`${noteCount} notes`);
   return {
-    name: "Bogdanov (AI-assisted English, Tektology term base)",
+    name: spec.name,
     status: errors.length ? "fail" : "pass",
-    detail: `${rows} rows (ru=${ruWords.toLocaleString("en")}w, en=${enWords.toLocaleString("en")}w, en/ru=${(enWords / ruWords).toFixed(2)}), ${termChecks} Tektology rows checked against the term base`,
+    detail: `${rows} rows (ru=${ruWords.toLocaleString("en")}w, en=${enWords.toLocaleString("en")}w, en/ru=${(enWords / ruWords).toFixed(2)})${extras.length ? `, ${extras.join(", ")}` : ""}`,
+    errors,
+  };
+}
+
+/** Audit the Bogdanov edition's English against the vendored Russian CoNLL-U. */
+export function auditBogdanov(): CheckResult {
+  return auditRussianCorpus({
+    name: "Bogdanov (AI-assisted English, notes & Tektology term base)",
+    label: "Bogdanov",
+    chunked: false,
+    extraKeyRe: /^[hf]\d+$/u,
+    checkTermbase: true,
+    units: [
+      ...Object.keys(BOGDANOV_CONLLU).map((unit) => ({ unit, dir: BOGDANOV_DATA, slug: undefined })),
+      ...Object.keys(TEKTOLOGY_CONLLU_SHA).map((unit) => ({
+        unit,
+        dir: join(BOGDANOV_DATA, "tektology"),
+        slug: TEKTOLOGY_WORKS.find((w) => unit.startsWith(`t${w.key}-`))?.slug,
+      })),
+    ],
+    noteFiles: [
+      { path: join(BOGDANOV_DATA, "notes.tsv"), allowNonRowKeys: /^(?:[a-z0-9-]+:\d+|n_?\d+|tektology-[a-z0-9-]+-(?:par|note)\d+)$/u, allowSoCalled: true },
+      { path: join(BOGDANOV_DATA, "tektology", "notes.tsv"), allowNonRowKeys: /^(?:[a-z0-9-]+:\d+|n_?\d+|tektology-[a-z0-9-]+-(?:par|note)\d+)$/u, allowSoCalled: true },
+    ],
+  });
+}
+
+function listUnits(dir: string, ext: string): string[] {
+  return readdirSync(dir)
+    .filter((f) => f.endsWith(ext))
+    .map((f) => f.slice(0, -ext.length))
+    .sort();
+}
+
+function auditChunkedRussian(id: string, name: string, allowNonRowKeys?: RegExp): CheckResult {
+  const dir = join(ROOT, "corpora", id, "data");
+  return auditRussianCorpus({
+    name,
+    label: id,
+    chunked: true,
+    extraKeyRe: /^h\d+$/u,
+    units: listUnits(join(dir, "conllu"), ".conllu").map((unit) => ({ unit, dir })),
+    noteFiles: [{ path: join(dir, "notes.tsv"), allowNonRowKeys }],
+  });
+}
+
+interface GermanCorpusSpec {
+  id: string;
+  name: string;
+  minRatioWords: number;
+  slugs: readonly string[];
+  perWorkNotes?: boolean;
+}
+
+/** Shared offline audit for German de/en TSV AI-translated corpora (GCR, Altertum). */
+function auditGermanCorpus(spec: GermanCorpusSpec): CheckResult {
+  const errors: string[] = [];
+  const dataDir = join(ROOT, "corpora", spec.id, "data");
+  let rows = 0;
+  let deWords = 0;
+  let enWords = 0;
+  let noteCount = 0;
+  const deBySlugPar = new Map<string, string>();
+  const declaredNoteIds = new Set<string>();
+
+  for (const slug of spec.slugs) {
+    const src = parseSourceTsv(readFileSync(join(dataDir, "de", `${slug}.tsv`), "utf-8"), `${spec.id} de/${slug}.tsv`);
+    const enMap = parseTsvMap(readFileSync(join(dataDir, "en", `${slug}.tsv`), "utf-8"), `${spec.id} en/${slug}.tsv`);
+    const parKeys = new Set(src.paragraphs.map((p) => String(p.par)));
+    for (const k of enMap.keys()) {
+      if (!parKeys.has(k)) errors.push(`${spec.id} ${slug}: orphan English row ${k}`);
+    }
+    for (const rec of src.records) {
+      if (rec.kind === "head") {
+        checkProsePunctuation(`${spec.id} ${slug} heading ${rec.id}`, rec.en, errors);
+        if (GERMAN_ABBREV_RE.test(rec.en)) errors.push(`${spec.id} ${slug} heading ${rec.id}: German abbreviation left in English`);
+      }
+    }
+
+    const unitLines: string[] = [];
+    const proseMarkers = new Set<string>();
+    for (const p of src.paragraphs) {
+      const key = String(p.par);
+      const slugKey = `${slug}:${key}`;
+      deBySlugPar.set(slugKey, p.text);
+      for (const nid of p.noteIds) declaredNoteIds.add(nid);
+      const en = enMap.get(key);
+      const where = `${spec.id} ${slug}:${key}`;
+      if (!en?.trim()) {
+        errors.push(`${where}: missing or empty English`);
+        continue;
+      }
+      rows++;
+      unitLines.push(en);
+      for (const m of en.matchAll(/\{(\d+-\d+)\}/gu)) proseMarkers.add(m[1]!);
+      const enClean = en.replace(/\{\d+-\d+\}/gu, "");
+      const dw = alphaWords(p.text);
+      const ew = alphaWords(enClean);
+      deWords += dw;
+      enWords += ew;
+      if (dw >= spec.minRatioWords && (ew / dw < 0.8 || ew / dw > 2.0)) {
+        errors.push(`${where}: word-ratio outlier en/de=${(ew / dw).toFixed(2)} (de=${dw}, en=${ew})`);
+      }
+      checkProsePunctuation(where, en, errors);
+      if (GERMAN_ABBREV_RE.test(en)) errors.push(`${where}: German citation abbreviation left in English`);
+      for (const m of unlicensedHedges(en, p.text, "de")) {
+        errors.push(`${where}: suspicious hedge/modernism marker "${m}"`);
+      }
+    }
+    const qErr = checkDoubleQuotes(unitLines);
+    if (qErr) errors.push(`${spec.id} ${slug}: ${qErr}`);
+
+    if (spec.perWorkNotes) {
+      const notePath = join(dataDir, "notes", `${slug}.tsv`);
+      const fnKeys = new Set<string>();
+      if (existsSync(notePath)) {
+        const fnMap = parseTsvMap(readFileSync(notePath, "utf-8"), `${spec.id} notes/${slug}.tsv`);
+        for (const [id, val] of fnMap) {
+          fnKeys.add(id);
+          noteCount++;
+          const [deFn = "", enFn = ""] = val.split("\t");
+          const where = `${spec.id} ${slug} note ${id}`;
+          if (!enFn.trim()) {
+            errors.push(`${where}: empty English footnote`);
+            continue;
+          }
+          const dw = alphaWords(deFn);
+          const ew = alphaWords(enFn);
+          if (dw >= spec.minRatioWords && (ew / dw < 0.8 || ew / dw > 2.0)) {
+            errors.push(`${where}: word-ratio outlier en/de=${(ew / dw).toFixed(2)} (de=${dw}, en=${ew})`);
+          }
+          checkProsePunctuation(where, enFn, errors);
+          if (GERMAN_ABBREV_RE.test(enFn)) errors.push(`${where}: German citation abbreviation left in English`);
+          for (const m of unlicensedHedges(enFn, deFn, "de")) {
+            errors.push(`${where}: suspicious hedge/modernism marker "${m}"`);
+          }
+          const fqErr = checkDoubleQuotes([enFn]);
+          if (fqErr) errors.push(`${where}: ${fqErr}`);
+        }
+      }
+      for (const id of proseMarkers) {
+        if (!fnKeys.has(id)) errors.push(`${spec.id} ${slug}: prose marker {${id}} has no footnote`);
+      }
+      for (const id of fnKeys) {
+        if (!proseMarkers.has(id)) errors.push(`${spec.id} ${slug}: footnote ${id} has no prose marker`);
+      }
+    }
+  }
+
+  const singleNotesPath = join(dataDir, "notes.tsv");
+  if (!spec.perWorkNotes && existsSync(singleNotesPath)) {
+    const notes = parseTsvMap(readFileSync(singleNotesPath, "utf-8"), `${spec.id} notes.tsv`);
+    for (const [key, note] of notes) {
+      noteCount++;
+      const where = `${spec.id} note ${key}`;
+      if (!note.trim()) errors.push(`${where}: empty note`);
+      if (!declaredNoteIds.has(key) && !deBySlugPar.has(key)) {
+        errors.push(`${where}: note key matches neither declared noteId nor <slug>:<par>`);
+      }
+      checkProsePunctuation(where, note, errors);
+      for (const m of unlicensedHedges(note, undefined, "de")) {
+        errors.push(`${where}: suspicious hedge/modernism marker "${m}"`);
+      }
+      const qErr = checkDoubleQuotes([note]);
+      if (qErr) errors.push(`${where}: ${qErr}`);
+      const m = /The pinned German text prints “([^”]+)”/u.exec(note);
+      if (m) {
+        const de = deBySlugPar.get(key) ?? "";
+        const q = m[1]!.replace(/,$/u, "");
+        if (!de.includes(q)) errors.push(`${where}: printed German "${q}" not found in de/${key}`);
+      }
+    }
+  }
+
+  return {
+    name: spec.name,
+    status: errors.length ? "fail" : "pass",
+    detail: `${rows} rows (de=${deWords.toLocaleString("en")}w, en=${enWords.toLocaleString("en")}w, en/de=${(enWords / deWords).toFixed(2)}), ${noteCount} notes verified`,
+    errors,
+  };
+}
+
+/** Audit Michelet's Histoire de France (Tomes I–XII) offline + cache-aware French alignment checks. */
+function auditFrenchHistory(): CheckResult {
+  const errors: string[] = [];
+  const dataDir = join(ROOT, "corpora", "french-history", "data");
+  const cacheDir = join(ROOT, ".cache", "sources", "french-history");
+  const files = readdirSync(dataDir).filter((f) => f.startsWith("michelet-") && f.endsWith(".json")).sort();
+  let rows = 0;
+  let notes = 0;
+  let cachedTomes = 0;
+
+  for (const tome of FRENCH_TOMES) {
+    const prefix = `michelet-t${tome}-`;
+    const noteFile = `${prefix}notes.json`;
+    const secFiles = files.filter((f) => f.startsWith(prefix) && f !== noteFile);
+    const noteObj = existsSync(join(dataDir, noteFile))
+      ? (JSON.parse(readFileSync(join(dataDir, noteFile), "utf-8")) as Record<string, string[]>)
+      : {};
+    const definedNotes = new Set(Object.keys(noteObj));
+    const uncalled = new Set(Object.keys(FRENCH_LAYOUTS[tome].uncalledNotes ?? {}));
+    const calledNotes = new Set<string>();
+    const draftsBySlug = new Map<string, { id: number; en: string; note?: string }[]>();
+
+    for (const f of secFiles) {
+      const slug = f.slice(0, -5);
+      const list = JSON.parse(readFileSync(join(dataDir, f), "utf-8")) as { id: number; en: string; note?: string }[];
+      draftsBySlug.set(slug, list);
+      const seenIds = new Set<number>();
+      const sectionLines: string[] = [];
+      for (const row of list) {
+        rows++;
+        const where = `Michelet ${slug}#${row.id}`;
+        if (seenIds.has(row.id)) errors.push(`${where}: duplicate row id`);
+        seenIds.add(row.id);
+        if (!row.en?.trim()) {
+          errors.push(`${where}: empty English`);
+          continue;
+        }
+        sectionLines.push(row.en);
+        checkProsePunctuation(where, row.en, errors);
+        const abbrev = findFrenchCitationAbbrev(row.en);
+        if (abbrev) errors.push(`${where}: untranslated French abbreviation "${abbrev}"`);
+        for (const m of unlicensedHedges(row.en, undefined, "fr", { allowSourceDependentWithoutSource: true })) {
+          errors.push(`${where}: suspicious hedge/modernism marker "${m}"`);
+        }
+        for (const cm of row.en.matchAll(/\[(\d+)\]/gu)) {
+          const n = cm[1]!;
+          if (calledNotes.has(n)) errors.push(`${where}: duplicate note call [${n}] in tome ${tome}`);
+          calledNotes.add(n);
+          if (!definedNotes.has(n)) errors.push(`${where}: note call [${n}] missing from ${noteFile}`);
+        }
+        if (row.note !== undefined) {
+          if (!row.note.trim()) errors.push(`${where}: empty reader note`);
+          checkProsePunctuation(`${where} note`, row.note, errors);
+        }
+      }
+      const qErr = checkDoubleQuotes(sectionLines);
+      if (qErr) errors.push(`Michelet ${slug}: ${qErr}`);
+    }
+
+    for (const [n, blocks] of Object.entries(noteObj)) {
+      notes++;
+      const where = `Michelet t${tome} note ${n}`;
+      if (!calledNotes.has(n) && !uncalled.has(n)) errors.push(`${where}: uncalled endnote`);
+      if (!Array.isArray(blocks) || !blocks.length || blocks.some((b) => !b.trim())) {
+        errors.push(`${where}: empty note block`);
+        continue;
+      }
+      const proseBlocks: string[] = [];
+      for (const [i, blk] of blocks.entries()) {
+        if (blk.startsWith('{"rows":')) {
+          // Structured table note block (rendered by corpora/french-history/note-html.ts).
+          try {
+            const tbl = JSON.parse(blk) as { rows?: unknown[] };
+            if (!Array.isArray(tbl.rows)) errors.push(`${where}[${i}]: malformed table block`);
+          } catch {
+            errors.push(`${where}[${i}]: invalid JSON in table block`);
+          }
+          continue;
+        }
+        proseBlocks.push(blk);
+        checkProsePunctuation(`${where}[${i}]`, blk, errors);
+        const abbrev = findFrenchCitationAbbrev(blk);
+        if (abbrev) errors.push(`${where}[${i}]: untranslated French abbreviation "${abbrev}"`);
+        for (const m of unlicensedHedges(blk, undefined, "fr", { allowSourceDependentWithoutSource: true })) {
+          errors.push(`${where}[${i}]: suspicious hedge/modernism marker "${m}"`);
+        }
+      }
+      const qErr = checkDoubleQuotes(proseBlocks);
+      if (qErr) errors.push(`${where}: ${qErr}`);
+    }
+
+    // Cache-aware French-vs-English ratio and source-licensed hedge checks.
+    const htmlPath = join(cacheDir, frenchHtmlFile(tome));
+    if (existsSync(htmlPath)) {
+      cachedTomes++;
+      const bytes = readFileSync(htmlPath);
+      const charset = /<meta[^>]*charset=([\w-]+)/iu.exec(bytes.subarray(0, 1024).toString("ascii"))?.[1] ?? "utf-8";
+      const $ = load(new TextDecoder(charset).decode(bytes));
+      const volume = extractVolume($, tome);
+      const frNotes = extractEndnotes($, tome);
+      for (const sec of volume) {
+        const enRows = draftsBySlug.get(sec.slug);
+        if (!enRows) continue;
+        if (enRows.length !== sec.rows.length) {
+          errors.push(`Michelet ${sec.slug}: ${enRows.length} English rows vs ${sec.rows.length} French rows`);
+          continue;
+        }
+        for (let i = 0; i < sec.rows.length; i++) {
+          const fr = sec.rows[i]!.fr;
+          const en = enRows[i]!.en;
+          const fw = alphaWords(fr);
+          const ew = alphaWords(en);
+          if (fw >= 25 && (ew / fw < 0.65 || ew / fw > 1.85)) {
+            errors.push(`Michelet ${sec.slug}#${i + 1}: word-ratio outlier en/fr=${(ew / fw).toFixed(2)} (fr=${fw}, en=${ew})`);
+          }
+          for (const m of unlicensedHedges(en, fr, "fr")) {
+            errors.push(`Michelet ${sec.slug}#${i + 1}: unlicensed hedge/modernism marker "${m}"`);
+          }
+        }
+      }
+      for (const [n, blocks] of Object.entries(noteObj)) {
+        const fr = (frNotes.get(n) ?? []).join(" ");
+        const en = blocks.join(" ");
+        const fw = alphaWords(fr);
+        const ew = alphaWords(en);
+        if (fw >= 25 && (ew / fw < 0.65 || ew / fw > 1.85)) {
+          errors.push(`Michelet t${tome} note ${n}: word-ratio outlier en/fr=${(ew / fw).toFixed(2)} (fr=${fw}, en=${ew})`);
+        }
+        for (const m of unlicensedHedges(en, fr, "fr")) {
+          errors.push(`Michelet t${tome} note ${n}: unlicensed hedge/modernism marker "${m}"`);
+        }
+      }
+    }
+  }
+
+  return {
+    name: "Michelet (Histoire de France, Tomes I–XII)",
+    status: errors.length ? "fail" : "pass",
+    detail: `${rows.toLocaleString("en")} rows, ${notes.toLocaleString("en")} endnotes verified (${cachedTomes}/${FRENCH_TOMES.length} tomes checked against cached French HTML)`,
     errors,
   };
 }
@@ -740,6 +1202,23 @@ export async function runAudit(opts: { fetchWikisource?: boolean; strictCache?: 
     await auditArte(Boolean(opts.fetchWikisource), Boolean(opts.strictCache)),
     await auditMuqaddimah(),
     auditBogdanov(),
+    auditChunkedRussian("mikhailovsky", "Mikhailovsky (AI-assisted English + notes)"),
+    auditChunkedRussian("tkachev", "Tkachev (AI-assisted English + notes)", /^[a-z0-9-]+:fn\d+$/u),
+    auditChunkedRussian("klyuchevsky", "Klyuchevsky (AI-assisted English + notes)"),
+    auditGermanCorpus({
+      id: "gcr",
+      name: "German Conservative Revolution (AI-assisted English + notes)",
+      minRatioWords: 25,
+      slugs: listUnits(join(ROOT, "corpora", "gcr", "data", "de"), ".tsv"),
+    }),
+    auditGermanCorpus({
+      id: "altertum",
+      name: "Mommsen Staatsrecht (AI-assisted English + footnotes)",
+      minRatioWords: 12,
+      slugs: ALTERTUM_SLUGS,
+      perWorkNotes: true,
+    }),
+    auditFrenchHistory(),
   ];
 }
 

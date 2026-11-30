@@ -1,11 +1,16 @@
 import { describe, expect, test } from "bun:test";
 import {
+  alphaWords,
+  checkDoubleQuotes,
+  findFrenchCitationAbbrev,
   firstWordDiff,
+  GERMAN_ABBREV_RE,
   normalizeWords,
   readMuqaddimahConlluArabic,
   removeWordSubsequence,
   runAudit,
   stripFarneworthWikitext,
+  unlicensedHedges,
   verifyMuqaddimahNoteQuotes,
 } from "./audit-translations";
 
@@ -52,11 +57,44 @@ describe("audit-translations helpers", () => {
     );
     expect(bad.length).toBe(1);
   });
+
+  test("alphaWords ignores spaced punctuation and digits", () => {
+    expect(alphaWords("A — B / C (1887) — Über")).toBe(4);
+  });
+
+  test("unlicensedHedges licenses literal source cognates and catches unlicensed hedges", () => {
+    expect(unlicensedHedges("the so-called law", "так называемый закон", "ru")).toEqual([]);
+    expect(unlicensedHedges("the so-called law", "этот закон", "ru")).toEqual(["so-called"]);
+    expect(unlicensedHedges("sog. interplay and problematic tapestry", "Das sog. Zusammenspiel einer problematischen Gobelin-Kunst", "de")).toEqual([]);
+    expect(unlicensedHedges("lust is supposedly a special case", "Herrschsucht sei ein Spezialfall", "de")).toEqual(["supposedly"]);
+    expect(unlicensedHedges("the Bayeux Tapestry", "la tapisserie de Bayeux", "fr")).toEqual([]);
+    expect(unlicensedHedges("restoring the interplay", "rétablir l'action réciproque", "fr")).toEqual(["interplay"]);
+  });
+
+  test("checkDoubleQuotes allows multi-paragraph continuation quotes and catches imbalances", () => {
+    expect(checkDoubleQuotes(["He said: “First paragraph.", "“Second paragraph.”"])).toBeNull();
+    expect(checkDoubleQuotes(["He said: “First.", "Second.”"])).toBeNull();
+    expect(checkDoubleQuotes(["Stray close.”"])).toContain("unmatched closing");
+    expect(checkDoubleQuotes(["“Never closed."])).toContain("unclosed");
+  });
+
+  test("citation abbreviation guards catch French and German leaks while keeping Latin and names", () => {
+    expect(findFrenchCitationAbbrev("Michelet (t. VII, p. 12)")).toBe("t. VII");
+    expect(findFrenchCitationAbbrev("Pausan., liv. X, chap. III")).toBe("liv. X");
+    expect(findFrenchCitationAbbrev("Sidon., l. I, Épist. III")).toBe("Épist.");
+    expect(findFrenchCitationAbbrev("Cod. Theod., l. X, t. XXXI")).toBeNull();
+    expect(findFrenchCitationAbbrev("Perrens, Ét. Marcel, p. 251")).toBeNull();
+
+    expect(GERMAN_ABBREV_RE.test("Cäsar und der Senat S. 3")).toBe(true);
+    expect(GERMAN_ABBREV_RE.test("vgl. Livy 41, 10, 5 fg.")).toBe(true);
+    expect(GERMAN_ABBREV_RE.test("Cäsar und der Senat p. 3")).toBe(false);
+  });
 });
 
 describe("repository translation invariants", () => {
-  test("vendored English and Muqaddimah invariants pass", async () => {
+  test("vendored English and all 8 AI-translated corpora invariants pass", async () => {
     const results = await runAudit();
+    expect(results.length).toBe(11);
     for (const r of results) {
       expect(r.errors, `${r.name}: ${r.errors.join("; ")}`).toEqual([]);
       expect(r.status).not.toBe("fail");
