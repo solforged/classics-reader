@@ -92,6 +92,41 @@ const GLOSSARY: readonly GlossaryItem[] = [
     pos: "adjective",
     gloss: "centralizing, centralist",
   },
+  {
+    head: "реакционе́р",
+    pos: "noun",
+    gloss: "reactionary; революционеры-реакционеры, Tkachev’s name for the propagandists who would put off the revolution",
+  },
+  {
+    head: "самопо́мощь",
+    pos: "noun",
+    gloss: "self-help; народная самопомощь, “the people’s self-help,” for Tkachev a myth of bourgeois economists",
+  },
+  {
+    head: "выжида́ние",
+    pos: "noun",
+    gloss: "waiting, temporizing; теория выжидания, the theory of waiting for the people to be ready",
+  },
+  {
+    head: "парализи́ровать",
+    pos: "verb",
+    gloss: "(dated) to paralyse (modern парализовать)",
+  },
+  {
+    head: "пререка́ние",
+    pos: "noun",
+    gloss: "wrangling, altercation (usually plural)",
+  },
+  {
+    head: "ону́ча",
+    pos: "noun",
+    gloss: "foot-rag: the cloth a peasant wound round his foot and shin under bast shoes",
+  },
+  {
+    head: "перепу́тье",
+    pos: "noun",
+    gloss: "crossroads; на перепутье, at the parting of the ways",
+  },
 ];
 
 /** UDPipe SynTagRus lemma → the lemma meant. */
@@ -101,6 +136,9 @@ const LEMMA_ALIASES: Readonly<Record<string, string>> = {
   борющтя: "бороться",
   возвышеннейший: "возвышенный",
   благороднейший: "благородный",
+  онуч: "онуча",
+  кичаться: "кичиться",
+  "групп“а": "группа",
 };
 
 export const TKACHEV: WikisourceReader = {
@@ -120,6 +158,41 @@ export const TKACHEV: WikisourceReader = {
         ["подрывают <его в корне", "подрывают его в корне"],
         ["отвечающую се наклонностям", "отвечающую ее наклонностям"],
         ["франко-русской войной", "франко-прусской войной"],
+      ],
+    },
+    {
+      slug: "our-illusions",
+      source: "our-illusions.wiki",
+      fixes: [
+        ["преступно?\"", "преступно?"],
+        ["патриозные барьеры", "партийные барьеры"],
+        // Tkachev's footnote, set in braces across a paragraph break, and the Soviet editors' gloss inside it.
+        ["укрыться {«Enfant terrible» (ужасный ребенок — ''ред.)'' царствующего", "укрыться<ref>«Enfant terrible» царствующего"],
+        ["описывая: делаемые", "описывая делаемые"],
+        ["надо знать народ!».\n\nНе говорят", "надо знать народ!». Не говорят"],
+        ["своею собственною?}.", "своею собственною?</ref>."],
+      ],
+    },
+    {
+      slug: "people-and-revolution",
+      source: "people-and-revolution.wiki",
+      fixes: [["у индейцев. Однако, у афганцев", "у индейцев, у афганцев"]],
+    },
+    {
+      slug: "revolutionaries-reactionaries",
+      source: "revolutionaries-reactionaries.wiki",
+      fixes: [
+        ["ваша же революционная партия", "наша же революционная партия"],
+        ["революции; в настоящем", "революции в настоящем"],
+        ["молодежи: начало", "молодежи начало"],
+        ["отношение, к практиковавшимся", "отношение к практиковавшимся"],
+        ["в горазда большей", "в гораздо большей"],
+        ["может ли это удастся и когда это может удастся", "может ли это удаться и когда это может удаться"],
+        ["буржуазного \"прогресса.", "буржуазного «прогресса»."],
+        ["задыхалась и: изнывала", "задыхалась и изнывала"],
+        ["эта утодия", "эта утопия"],
+        ["Если; они", "Если они"],
+        ["самым Деморализирующим", "самым деморализирующим"],
       ],
     },
   ],
