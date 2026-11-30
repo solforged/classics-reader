@@ -40,7 +40,7 @@ const bookXV = "Livre XV · 1466–1468";
 const bookXVI = "Livre XVI · 1469–1475";
 const bookXVII = "Livre XVII · 1476–1483";
 const contentsVIII = "Tome VIII · Table des matières · Contents";
-const roman: Record<Tome, string> = { 1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII" };
+const roman: Record<Tome, string> = { 1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII", 9: "IX", 10: "X" };
 const edition = "Jules Michelet, Histoire de France, nouvelle édition, revue et augmentée (Paris: Librairie internationale, A. Lacroix & Cie, 1876), tome";
 const english = "AI-assisted English draft made from the facing French for this reader; awaiting independent human review.";
 
@@ -570,6 +570,8 @@ const divisions: Readonly<Record<Tome, readonly Division[]>> = {
       summary: "The detailed contents of the volume, Livres XV–XVII, in print order, with the original page references and the printer’s colophon.",
     },
   ],
+  9: [],
+  10: [],
 };
 
 const collections = {
@@ -581,6 +583,8 @@ const collections = {
   6: { id: "tome-6", title: "Histoire de France · Tome VI", subtitle: "Agincourt and Joan of Arc · complete" },
   7: { id: "tome-7", title: "Histoire de France · Tome VII", subtitle: "From Charles VII to the League of the Public Weal · complete" },
   8: { id: "tome-8", title: "Histoire de France · Tome VIII", subtitle: "Louis XI and Charles the Bold · complete" },
+  9: { id: "tome-9", title: "Histoire de France · Tome IX", subtitle: "The Renaissance · in progress" },
+  10: { id: "tome-10", title: "Histoire de France · Tome X", subtitle: "The Reformation · in progress" },
 } as const satisfies Record<Tome, { id: string; title: string; subtitle: string }>;
 
 export const site: ReaderSite = {

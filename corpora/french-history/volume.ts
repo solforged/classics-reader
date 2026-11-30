@@ -258,6 +258,122 @@ export const layouts: Readonly<Record<Tome, Layout>> = {
     },
     notes: 456,
   },
+  // Tome IX, the Renaissance: an untitled preface, an introduction in fourteen sections and Livre I, chapters I–XVII (1483–1515).
+  // Several section and chapter rubrics carry note calls, so those rubrics stay numbered rows.
+  9: {
+    sections: [
+      ["michelet-t9-front", null],
+      ["michelet-t9-preface", "p:has(#pagei)"],
+      ["michelet-t9-intro-1", "h2:has(#page5)"],
+      ["michelet-t9-intro-2", "h3:contains(\"§ II\")"],
+      ["michelet-t9-intro-3", "h3:contains(\"§ III\")"],
+      ["michelet-t9-intro-4", "h3:contains(\"§ IV\")"],
+      ["michelet-t9-intro-5", "h3:contains(\"§ V\")"],
+      ["michelet-t9-intro-6", "h3:contains(\"§ VI\")"],
+      ["michelet-t9-intro-7", "h3:contains(\"§ VII\")"],
+      ["michelet-t9-intro-8", "h3:contains(\"§ VIII\")"],
+      ["michelet-t9-intro-9", "h3:contains(\"§ IX\")"],
+      ["michelet-t9-intro-10", "h3:contains(\"§ X\")"],
+      ["michelet-t9-intro-11", "h3:contains(\"§ XI\")"],
+      ["michelet-t9-intro-12", "h3:contains(\"§ XII\")"],
+      ["michelet-t9-intro-13", "h3:contains(\"§ XIII\")"],
+      ["michelet-t9-intro-14", "h3:contains(\"§ XIV\")"],
+      ["michelet-t9-l1-c1", "h1:has(#page123)"],
+      ["michelet-t9-l1-c2", "h3:has(#page141)"],
+      ["michelet-t9-l1-c3", "h3:has(#page160)"],
+      ["michelet-t9-l1-c4", "h3:has(#page175)"],
+      ["michelet-t9-l1-c5", "h3:has(#page188)"],
+      ["michelet-t9-l1-c6", "h3:has(#page210)"],
+      ["michelet-t9-l1-c7", "h3:has(#page228)"],
+      ["michelet-t9-l1-c8", "h3:has(#page241)"],
+      ["michelet-t9-l1-c9", "h3:has(#page264)"],
+      ["michelet-t9-l1-c10", "h3:has(#page276)"],
+      ["michelet-t9-l1-c11", "h3:has(#page289)"],
+      ["michelet-t9-l1-c12", "h3:has(#page310)"],
+      ["michelet-t9-l1-c13", "h3:has(#page338)"],
+      ["michelet-t9-l1-c14", "h3:has(#page354)"],
+      ["michelet-t9-l1-c15", "h3:has(#page363)"],
+      ["michelet-t9-l1-c16", "h3:has(#page382)"],
+      ["michelet-t9-l1-c17", "h3:has(#page394)"],
+      ["michelet-t9-contents", "h2:has(#page402)"],
+    ],
+    headings: {
+      "michelet-t9-intro-1": ["INTRODUCTION"],
+      "michelet-t9-l1-c1": ["HISTOIRE\nDE FRANCE\n\nAU XVIe SIÈCLE", "LIVRE PREMIER", "CHAPITRE PREMIER\nLA FRANCE, RÉUNIE SOUS CHARLES VIII, ENVAHIT L'ITALIE\n1483-1494"],
+      "michelet-t9-l1-c2": ["CHAPITRE II\nDÉCOUVERTE DE L'ITALIE\n1494-1495"],
+      "michelet-t9-l1-c3": ["CHAPITRE III\nLA DÉCOUVERTE DE ROME—FORNOUE\n1495"],
+      "michelet-t9-l1-c4": ["CHAPITRE IV\nRÉSULTATS GÉNÉRAUX—LA FRANCE SE CARACTÉRISE—L'ARMÉE ADOPTE ET DÉFEND PISE, MALGRÉ LE ROI.\n1496"],
+      "michelet-t9-l1-c6": ["CHAPITRE VI\nAVÉNEMENT DE CÉSAR BORGIA—SON ALLIANCE AVEC GEORGES D'AMBOISE\n1498-1504"],
+      "michelet-t9-l1-c7": ["CHAPITRE VII\nLA CHUTE DE CÉSAR BORGIA—LA DÉCONFITURE D'AMBOISE ET DE LOUIS XII\n1501-1503"],
+      "michelet-t9-l1-c8": ["CHAPITRE VIII\nLA FRANCE PORTE LE DERNIER COUP À L'ITALIE—LIGUE DE CAMBRAI\n1504-1509"],
+      "michelet-t9-l1-c9": ["CHAPITRE IX\nLA PUNITION DE LA FRANCE.—LIGUE SAINTE CONTRE ELLE\n1510-1512"],
+      "michelet-t9-l1-c10": ["CHAPITRE X\nLA BATAILLE DE RAVENNE.—LE DANGER DE LA FRANCE\n1512-1514"],
+      "michelet-t9-l1-c11": ["CHAPITRE XI\nLA SITUATION S'ÉCLAIRCIT.—L'ANTIQUITÉ. ÉRASME. LES ÉTIENNE\n1512-1514"],
+      "michelet-t9-l1-c12": ["CHAPITRE XII\nLA SITUATION RESTE ENCORE OBSCURE.—DE MICHEL-ANGE, COMME PROPHÈTE\n1512-1514"],
+      "michelet-t9-l1-c13": ["CHAPITRE XIII\nCHARLES-QUINT\n1512-1514"],
+      "michelet-t9-l1-c14": ["CHAPITRE XIV\nFRANÇOIS Ier\n1512-1514"],
+      "michelet-t9-l1-c15": ["CHAPITRE XV\nMARIGNAN\n1515"],
+      "michelet-t9-l1-c16": ["CHAPITRE XVI\nESPÉRANCES DE L'EUROPE.—FRANÇOIS Ier REPOUSSE L'ITALIE ET L'ALLEMAGNE\n1515"],
+      "michelet-t9-l1-c17": ["CHAPITRE XVII\nCARACTÈRE DE CE PREMIER ÂGE DE LA RENAISSANCE\n1515"],
+    },
+    notes: 33,
+  },
+  // Tome X, the Reformation: a preface, a note on method and chapters I–XXI (1508–1547), not grouped into books.
+  10: {
+    sections: [
+      ["michelet-t10-front", null],
+      ["michelet-t10-preface", "h1:has(+ p #pageI)"],
+      ["michelet-t10-method", "h2:has(#page9)"],
+      ["michelet-t10-c1", "h3:has(#page11)"],
+      ["michelet-t10-c2", "h3:has(#page33)"],
+      ["michelet-t10-c3", "h3:has(#page49)"],
+      ["michelet-t10-c4", "h3:has(#page63)"],
+      ["michelet-t10-c5", "h3:has(#page81)"],
+      ["michelet-t10-c6", "h3:has(#page101)"],
+      ["michelet-t10-c7", "h3:has(#page122)"],
+      ["michelet-t10-c8", "h3:has(#page143)"],
+      ["michelet-t10-c9", "h3:has(#page172)"],
+      ["michelet-t10-c10", "h3:has(#page188)"],
+      ["michelet-t10-c11", "h3:has(#page209)"],
+      ["michelet-t10-c12", "h3:has(#page220)"],
+      ["michelet-t10-c13", "h3:has(#page243)"],
+      ["michelet-t10-c14", "h3:has(#page258)"],
+      ["michelet-t10-c15", "h3:has(#page275)"],
+      ["michelet-t10-c16", "h3:has(#page307)"],
+      ["michelet-t10-c17", "h3:has(#page323)"],
+      ["michelet-t10-c18", "h3:has(#page343)"],
+      ["michelet-t10-c19", "h3:has(#page358)"],
+      ["michelet-t10-c20", "h3:has(#page378)"],
+      ["michelet-t10-c21", "h3:has(#page406)"],
+      ["michelet-t10-contents", "h2:has(#page431)"],
+    ],
+    headings: {
+      "michelet-t10-preface": ["HISTOIRE DE FRANCE"],
+      "michelet-t10-method": ["NOTE DE LA MÉTHODE"],
+      "michelet-t10-c1": ["CHAPITRE PREMIER", "LE TURC.—LES JUIFS\n1508-1512"],
+      "michelet-t10-c2": ["CHAPITRE II"],
+      "michelet-t10-c3": ["CHAPITRE III", "LA BANQUE—L'ÉLECTION IMPÉRIALE ET LES INDULGENCES\n1516-1519"],
+      "michelet-t10-c4": ["CHAPITRE IV", "—SUITE—\nLA BANQUE—LES INDULGENCES DE L'ÉLECTION\n1516-1519"],
+      "michelet-t10-c5": ["CHAPITRE V", "RÉACTION CONTRE LA BANQUE—MELANCOLIA—LUTHER—LA MUSIQUE\n1516-1519"],
+      "michelet-t10-c6": ["CHAPITRE VI", "—SUITE—\nLUTHER\n1517-1523"],
+      "michelet-t10-c7": ["CHAPITRE VII", "LA COUR, LA RÉFORME, LA GUERRE IMMINENTE—LE CAMP DU DRAP D'OR\n1520"],
+      "michelet-t10-c8": ["CHAPITRE VIII", "LA GUERRE.—LA RÉFORME.—MARGUERITE\n1521-1522"],
+      "michelet-t10-c9": ["CHAPITRE IX"],
+      "michelet-t10-c10": ["CHAPITRE X", "LA DÉFECTION DU CONNÉTABLE.—SON INVASION\n1523-1524"],
+      "michelet-t10-c11": ["CHAPITRE XI"],
+      "michelet-t10-c12": ["CHAPITRE XII", "LA CAPTIVITÉ\n1525"],
+      "michelet-t10-c13": ["CHAPITRE XIII", "LE TRAITÉ DE MADRID ET SA VIOLATION\n1525-1526"],
+      "michelet-t10-c14": ["CHAPITRE XIV", "LE SAC DE ROME\n1527"],
+      "michelet-t10-c15": ["CHAPITRE XV", "SOLIMAN SAUVE L'EUROPE\n1529-1532"],
+      "michelet-t10-c16": ["CHAPITRE XVI", "LA RÉFORME FRANÇAISE\n1521-1526"],
+      "michelet-t10-c17": ["CHAPITRE XVII", "SUITE DE LA RÉFORME EN FRANCE ET EN ANGLETERRE\n1526-1535"],
+      "michelet-t10-c18": ["CHAPITRE XVIII", "FLUCTUATION DU ROI ENTRE L'ANCIEN ET LE NOUVEL ESPRIT\n1530-1535"],
+      "michelet-t10-c19": ["CHAPITRE XIX", "FRANÇOIS Ier ET CHARLES-QUINT—FONTAINEBLEAU—LE GARGANTUA\n1535"],
+      "michelet-t10-c20": ["CHAPITRE XX", "ROME ET LES JÉSUITES—INVASION DE LA PROVENCE—FRANÇOIS Ier CÈDE À LA RÉACTION\n1535-1538"],
+      "michelet-t10-c21": ["CHAPITRE XXI", "DERNIÈRE GUERRE, RUINE ET MORT DE FRANÇOIS Ier\n1539-1547"],
+    },
+    notes: 31,
+  },
 };
 
 const inlineTags = ["a", "abbr", "b", "cite", "em", "i", "span", "sup"];
@@ -284,7 +400,8 @@ function inline(node: AnyNode, slug: string): string {
   if (!inlineTags.includes(node.name)) return unexpected(slug, node);
   const text = inlineChildren(node, slug);
   if (node.name === "span" && hasClass(node, "pagenum")) {
-    if (!/^\(p\. (?:[ivxlcdm]+|\d+)\)$/u.test(prose(text))) throw new Error(`${slug}: unexpected page marker ${JSON.stringify(text)}`);
+    // Tome X numbers its preface pages in capitals.
+    if (!/^\(p\. (?:[ivxlcdm]+|[IVXLCDM]+|\d+)\)$/u.test(prose(text))) throw new Error(`${slug}: unexpected page marker ${JSON.stringify(text)}`);
     return "";
   }
   // Tome V links some Latin to the transcriber's French translations ("[TD-n]"); they are not printed text.
@@ -357,8 +474,8 @@ export function extractVolume($: CheerioAPI, tome: Tome): Array<{ slug: string; 
         !end || prose($(end).text()) !== `*** END OF THE PROJECT GUTENBERG EBOOK ${TOMES[tome].ebook} ***`) {
       throw new Error(`${pg}: unexpected Gutenberg wrapper`);
     }
-    // Tomes V and VI open with a transcriber's note, which is not printed text.
-    if (matchingTag(nodes[0], ".tn")) nodes.shift();
+    // Tomes V, VI and X open with a transcriber's note, which is not printed text; tome X repeats it.
+    while (matchingTag(nodes[0], ".tn")) nodes.shift();
     // Do not hide unrecognized trailing material by truncating everything after a Notes heading.
     const notes = matchingTag(nodes.pop(), "div.footnote");
     const notesHeading = matchingTag(nodes.pop(), "h2");
@@ -429,6 +546,14 @@ export function extractVolume($: CheerioAPI, tome: Tome): Array<{ slug: string; 
           const poem = matchingTag(stanza, "p.poem");
           if (!poem) return unexpected(slug, stanza);
           append(inlineChildren(poem, slug));
+        }
+      } else if (node.name === "div" && hasClass(node, "quote")) {
+        // Tomes IX and X set some long quotations as indented blocks of paragraphs.
+        for (const block of node.children) {
+          if (blank(block)) continue;
+          const paragraph = matchingTag(block, "p");
+          if (!paragraph) return unexpected(slug, block);
+          append(inlineChildren(paragraph, slug));
         }
       } else if (node.name === "div" && hasClass(node, "figcenter")) {
         const [image, ...rest] = node.children.filter(child => !blank(child));
