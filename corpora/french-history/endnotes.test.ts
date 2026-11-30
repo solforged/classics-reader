@@ -139,3 +139,10 @@ test("leaves out tome V's links to the transcriber's translations and the transl
   expect([...extract(start("50", `: «Vix quadraginta caballos.${td}» Wals.`) + translations)]).toEqual([["50", [": «Vix quadraginta caballos.» Wals."]]]);
   expect(() => extract(start("50", ": Une note.") + translations + "<p>Une suite.</p>")).toThrow("Translations: unexpected block");
 });
+
+test("ignores a table's column widths (tome X, note 24)", () => {
+  const notes = extract(start("24", ": Une chanson.") + `
+    <table summary="Poème."><colgroup><col width="50%"><col width="50%"></colgroup>
+      <tr><td>Ay vist una Fantina</td><td>J'ai vu une Fantine</td></tr></table>`);
+  expect(JSON.parse(notes.get("24")![1]!)).toEqual({ rows: [["Ay vist una Fantina", "J'ai vu une Fantine"]] });
+});

@@ -47,8 +47,10 @@ function tableBlock(table: Element, context: string): string {
       };
     })));
   }
-  for (const part of elements(table, ["caption", "tr", "thead", "tbody", "tfoot"], context)) {
-    if (part.name === "caption") {
+  for (const part of elements(table, ["caption", "colgroup", "tr", "thead", "tbody", "tfoot"], context)) {
+    // Column widths (tome X, note 24) are layout, not printed text.
+    if (part.name === "colgroup") elements(part, ["col"], context);
+    else if (part.name === "caption") {
       if (caption !== undefined) throw new Error(`${context}: duplicate table caption`);
       caption = blockText(part.children);
     } else if (part.name === "tr") addRow(part);

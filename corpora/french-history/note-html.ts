@@ -58,10 +58,10 @@ function parseTable(block: string, context: string): Table {
   return { caption: value.caption, rows };
 }
 
-function tableHtml(n: string, { caption, rows }: Table, lang: "fr" | "en"): string {
+function tableHtml(tome: Tome, n: string, { caption, rows }: Table, lang: "fr" | "en"): string {
   const body = rows.map((row, r) => `<tr>${row.map(({ text, colspan, rowspan }, c) => {
-    // The source uses <td> throughout, but has language headings in 113 and row labels in both tables.
-    const scope = !text ? "" : n === "113" && r === 0 ? "col"
+    // The source uses <td> throughout, but tome I has language headings in 113 and row labels in both its tables.
+    const scope = !text || tome !== 1 ? "" : n === "113" && r === 0 ? "col"
       : c === 0 && (n === "113" || r === 1 || r === 2) ? "row" : "";
     const tag = scope ? "th" : "td";
     return `<${tag}${scope ? ` scope="${scope}"` : ""}${colspan ? ` colspan="${colspan}"` : ""}${rowspan ? ` rowspan="${rowspan}"` : ""}>${lines(text)}</${tag}>`;
@@ -75,8 +75,8 @@ function tableHtml(n: string, { caption, rows }: Table, lang: "fr" | "en"): stri
 /** Render a paired endnote from a complete Michelet tome, not the prose-only pilot. */
 export function renderNote(tome: Tome, n: string, fr: string[], en: string[]): string {
   const context = `Tome ${tome}, endnote ${n}`;
-  // Only tome I's notes 111 and 113 carry tables; tableHtml's header cells are theirs.
-  const hasTable = tome === 1 && (n === "111" || n === "113");
+  // Only these notes carry a table, as their second block: tome I's languages and tome X's song beside its translation.
+  const hasTable = (tome === 1 && (n === "111" || n === "113")) || (tome === 10 && n === "24");
   if (!fr.length || fr.length !== en.length) throw new Error(`${context}: mismatched or empty block count`);
   if (hasTable && fr.length < 2) throw new Error(`${context}: missing table block`);
   const original: string[] = [];
@@ -107,8 +107,8 @@ export function renderNote(tome: Tome, n: string, fr: string[], en: string[]): s
           }
         }
       }
-      original.push(tableHtml(n, a, "fr"));
-      translation.push(tableHtml(n, b, "en"));
+      original.push(tableHtml(tome, n, a, "fr"));
+      translation.push(tableHtml(tome, n, b, "en"));
     } else {
       if (french.trim() === ":" || english.trim() === ":") throw new Error(`${context}: unexpected label-only block`);
       original.push(`<p>${lines(i === 0 ? french.replace(/^:[ \t]*/u, "") : french)}</p>`);

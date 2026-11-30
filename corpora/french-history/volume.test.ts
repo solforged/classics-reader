@@ -309,3 +309,39 @@ test("reads tome V without its transcriber's note or links to the transcriber's 
   ]);
   expect(() => extractVolume(load(tomeV.replace("[TD-1]", "[TD]")), 5)).toThrow("unexpected translation link");
 });
+
+// Tome X (2013): a repeated transcriber's note, preface pages numbered in capitals and a
+// quotation set as a block of paragraphs. Its chapters are not grouped into books.
+const headX = (slug: string, n: string) => {
+  const [chapter, rubric] = layouts[10].headings[slug] ?? [];
+  return `<h3>${page(n)} ${chapter}</h3>${rubric ? `<h4>${rubric.replaceAll("\n", "<br>")}</h4>` : ""}`;
+};
+const chaptersX = [11, 33, 49, 63, 81, 101, 122, 143, 172, 188, 209, 220, 243, 258, 275, 307, 323, 343, 358, 378, 406]
+  .map((n, i) => `${headX(`michelet-t10-c${i + 1}`, String(n))}${i === 1 ? "<h4>LA PRESSE[2]</h4>" : ""}<p>Chapitre ${i + 1}.</p>`).join("\n");
+const tomeX = `<div>*** START OF THE PROJECT GUTENBERG EBOOK 42141 ***</div>
+<div class="tn"><p>Notes au lecteur de ce fichier digital:</p></div>
+<p class="tn">Note: Seules les erreurs clairement introduites par le typographe ont été corrigées.</p>
+<h1>HISTOIRE DE FRANCE</h1><p class="p2 center">TOME DIZIÈME</p>
+<h1>HISTOIRE DE FRANCE</h1>
+<p>${page("I")} J'ai, pour l'histoire.</p><p class="date">Paris, 21 juin 1855.</p>
+<h2>${page("9")} NOTE DE LA MÉTHODE</h2><p>Un événement.</p>
+${chaptersX}
+<div class="quote"><p>«Audict an 1534.</p>
+  <p>${page("353")} «Le 4 décembre.</p></div>
+<h2>${page("431")} TABLE DES MATIÈRES</h2>
+<h2>Notes</h2>
+<div class="footnote"><p><a id="footnote1" name="footnote1"></a><b><a href="#footnotetag1">1</a></b>: Une note.</p></div>
+<div>*** END OF THE PROJECT GUTENBERG EBOOK 42141 ***</div>`;
+
+test("reads tome X without its repeated transcriber's note and keeps block quotations as rows", () => {
+  const volume = extractVolume(load(tomeX), 10);
+  const rows = new Map(volume.map(section => [section.slug, section.rows.map(row => row.fr)]));
+  expect(rows.get("michelet-t10-front")).toEqual(["HISTOIRE DE FRANCE", "TOME DIZIÈME"]);
+  expect(rows.get("michelet-t10-preface")).toEqual(["J'ai, pour l'histoire.", "Paris, 21 juin 1855."]);
+  expect(rows.get("michelet-t10-method")).toEqual(["Un événement."]);
+  // A rubric with a note call stays a numbered row, so its call can be checked and translated.
+  expect(rows.get("michelet-t10-c2")).toEqual(["LA PRESSE[2]", "Chapitre 2."]);
+  expect(rows.get("michelet-t10-c21")).toEqual(["Chapitre 21.", "«Audict an 1534.", "«Le 4 décembre."]);
+  expect(rows.get("michelet-t10-contents")).toEqual(["TABLE DES MATIÈRES"]);
+  expect(() => extractVolume(load(tomeX.replace('<div class="quote"><p>', '<div class="quote"><ul><li>x</li></ul><p>')), 10)).toThrow("unexpected <ul>");
+});

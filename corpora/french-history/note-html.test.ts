@@ -123,3 +123,14 @@ test("rejects missing, malformed, foreign, or misaligned table blocks", () => {
 test("treats tome II's notes 111 and 113 as prose: only tome I's carry tables", () => {
   expect(renderNote(2, "111", [": Texte."], ["Text."])).toContain("<p>Text.</p>");
 });
+
+test("renders tome X's note 24 song beside its translation without header cells", () => {
+  const song = (verse: string, version: string) => ({ rows: [[verse, version], [{ text: "", colspan: "2" }], ["Una serp", "Un serpent"]] });
+  const $ = load(renderNote(10, "24", [": Une chanson.", JSON.stringify(song("Ay vist una Fantina", "J'ai vu une Fantine")), "Fragment."],
+    ["A song.", JSON.stringify(song("Ay vist una Fantina", "I saw a Fantine")), "Fragment."]));
+  expect($("table")).toHaveLength(2);
+  expect($("th")).toHaveLength(0);
+  expect($("section[lang=en] td").first().text()).toBe("Ay vist una Fantina");
+  expect($("section[lang=en] td").eq(1).text()).toBe("I saw a Fantine");
+  expect(renderNote(9, "24", [": Texte."], ["Text."])).toContain("<p>Text.</p>");
+});

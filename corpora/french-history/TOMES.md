@@ -17,3 +17,7 @@ Tome VI has Livres IX–X (1414–1431), on Agincourt and Joan of Arc, and opens
 Tome VII has the rest of Livre XI (1439–1453), Livres XII–XIII (1436–1464) and Livre XIV, chapter I, on the League of the Public Weal (1465). [Its review record](REVIEW-tome-7.md) lists the doubtful readings.
 
 Tome VIII has Livres XV–XVII (1466–1483), from Charles the Bold’s wars on Liège to the death of Louis XI. [Its review record](REVIEW-tome-8.md) lists the doubtful readings.
+
+Tome IX, the *Renaissance*, restarts the numbering of books. It has an untitled preface (1855), an introduction in fourteen sections, and Livre I, chapters I–XVII (1483–1515), from Charles VIII’s invasion of Italy to Marignano. Several section and chapter rubrics carry note calls, so they stay numbered rows of their divisions. [Its review record](REVIEW-tome-9.md) lists the doubtful readings.
+
+Tome X, the *Réformation*, has a preface (1855), a *Note de la méthode* and chapters I–XXI (1508–1547), not grouped into books, from Luther to the death of Francis I. [Its review record](REVIEW-tome-10.md) lists what its transcription changed.
