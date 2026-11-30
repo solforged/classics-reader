@@ -9,3 +9,11 @@ Tome II opens with Livre II, chapitre III, “Suite du chapitre II”, which con
 Tome III continues Livre IV with chapters VI–VIII (1180–1270) and a supplement, then opens Livre V with chapters I–II (1270–1304) before the volume contents. [Its review record](REVIEW-tome-3.md) lists what its older transcription changed.
 
 Tome IV opens with the *Préface de 1837*, then has Livre V, chapters III–V (1305–1328), Livre VI, chapters I–III (1328–1364), and the contents. [Its review record](REVIEW-tome-4.md) lists what its transcription changed.
+
+Tome V opens with the *Préface de 1840*, then ends Livre VI with chapter IV (1364–1380) and has Livres VII–VIII (1380–1415) and the contents. [Its review record](REVIEW-tome-5.md) lists what its transcription added.
+
+Tome VI has Livres IX–X (1414–1431), on Agincourt and Joan of Arc, and opens Livre XI with chapter I (1431–1440).
+
+Tome VII has the rest of Livre XI (1439–1453), Livres XII–XIII (1436–1464) and Livre XIV, chapter I, on the League of the Public Weal (1465).
+
+Tome VIII has Livres XV–XVII (1466–1483), from Charles the Bold’s wars on Liège to the death of Louis XI.

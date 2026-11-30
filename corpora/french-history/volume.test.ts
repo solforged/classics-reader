@@ -269,3 +269,43 @@ test("reads tome IV's legacy transcription without its editorial matter, content
   expect(() => extractVolume(load(tomeIV.replace("(Retour à la Table des Matières)", "(Retour)")), 4)).toThrow("unexpected contents link");
   expect(() => extractVolume(load(tomeIV.replace("1860.]", "1861.]")), 4)).toThrow("expected the terminal endnotes");
 });
+
+// Tome V (2013): the newer layout, with a transcriber's note, links to the transcriber's
+// translations ("[TD-n]"), and book and chapter rubrics inside the contents index.
+const headV = (slug: string, tags: string[], n: string) => layouts[5].headings[slug]!
+  .map((text, i) => `<${tags[i]}>${i === 0 ? page(n) : ""}${text.replaceAll("\n", "<br>")}</${tags[i]}>`).join("\n");
+const td = '<a id="tradtag1" name="tradtag1"></a><a href="#trad1"><span class="smaller">[TD-1]</span></a>';
+const tomeV = `<div>*** START OF THE PROJECT GUTENBERG EBOOK 41967 ***</div>
+<p class="tn">Note: Seules les erreurs clairement introduites par le typographe ont été corrigées.</p>
+<h1>HISTOIRE DE FRANCE</h1><p class="p2 center">TOME CINQUIÈME</p>
+${headV("michelet-t5-preface", ["h2"], "i")}<p>Ce volume.</p>
+${headV("michelet-t5-l6-c4", ["h2", "h3", "h4"], "1")}<p>«Deum timete${td}», dit-il.</p>
+${headV("michelet-t5-l7-c1", ["h2", "h3", "h4"], "73")}<p>Suger.</p>
+${headV("michelet-t5-l7-c2", ["h3", "h4"], "105")}<p>Le roi.</p>
+${headV("michelet-t5-l7-c3", ["h3", "h4"], "129")}<p>La folie.</p>
+${headV("michelet-t5-l8-c1", ["h2", "h3", "h4"], "163")}<p>Orléans.</p>
+${headV("michelet-t5-l8-c2", ["h3", "h4"], "226")}<p>Les partis.</p>
+${headV("michelet-t5-l8-c3", ["h3", "h4"], "280")}<p>Constance.</p><h3>FIN DU CINQUIÈME VOLUME.</h3>
+<h2>${page("337")} TABLE DES MATIÈRES</h2>
+<div class="index"><h3>LIVRE VI<br>CHAPITRE IV</h3>
+<ul class="none"><li>Bertrand Duguesclin <span class="ralign"><a href="#page3">3</a></span></li></ul></div>
+<h2>Notes</h2>
+<div class="footnote"><p><a id="footnote1" name="footnote1"></a><b><a href="#footnotetag1">1</a></b>: Une note.</p></div>
+<div>*** END OF THE PROJECT GUTENBERG EBOOK 41967 ***</div>`;
+
+test("reads tome V without its transcriber's note or links to the transcriber's translations", () => {
+  const volume = extractVolume(load(tomeV), 5);
+  expect(volume.map(section => [section.slug, section.rows.map(row => row.fr)])).toEqual([
+    ["michelet-t5-front", ["HISTOIRE DE FRANCE", "TOME CINQUIÈME"]],
+    ["michelet-t5-preface", ["Ce volume."]],
+    ["michelet-t5-l6-c4", ["«Deum timete», dit-il."]],
+    ["michelet-t5-l7-c1", ["Suger."]],
+    ["michelet-t5-l7-c2", ["Le roi."]],
+    ["michelet-t5-l7-c3", ["La folie."]],
+    ["michelet-t5-l8-c1", ["Orléans."]],
+    ["michelet-t5-l8-c2", ["Les partis."]],
+    ["michelet-t5-l8-c3", ["Constance.", "FIN DU CINQUIÈME VOLUME."]],
+    ["michelet-t5-contents", ["TABLE DES MATIÈRES", "LIVRE VI\nCHAPITRE IV", "Bertrand Duguesclin 3"]],
+  ]);
+  expect(() => extractVolume(load(tomeV.replace("[TD-1]", "[TD]")), 5)).toThrow("unexpected translation link");
+});

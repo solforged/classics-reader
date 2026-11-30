@@ -144,11 +144,129 @@ export const layouts: Readonly<Record<Tome, Layout>> = {
       noteTails: { 421: "1860.]" },
     },
   },
+  // Tome V opens with the 1840 preface, then ends Livre VI and has Livres VII–VIII.
+  5: {
+    sections: [
+      ["michelet-t5-front", null],
+      ["michelet-t5-preface", "h2:has(#pagei)"],
+      ["michelet-t5-l6-c4", "h2:has(#page1)"],
+      ["michelet-t5-l7-c1", "h2:has(#page73)"],
+      ["michelet-t5-l7-c2", "h3:has(#page105)"],
+      ["michelet-t5-l7-c3", "h3:has(#page129)"],
+      ["michelet-t5-l8-c1", "h2:has(#page163)"],
+      ["michelet-t5-l8-c2", "h3:has(#page226)"],
+      ["michelet-t5-l8-c3", "h3:has(#page280)"],
+      ["michelet-t5-contents", "h2:has(#page337)"],
+    ],
+    headings: {
+      "michelet-t5-preface": ["PRÉFACE DE 1840"],
+      "michelet-t5-l6-c4": ["LIVRE VI", "CHAPITRE IV", "CHARLES V—EXPULSION DES ANGLAIS\n1364-1380"],
+      "michelet-t5-l7-c1": ["LIVRE VII", "CHAPITRE PREMIER", "JEUNESSE DE CHARLES VI\n1380-1383"],
+      "michelet-t5-l7-c2": ["CHAPITRE II", "JEUNESSE DE CHARLES VI\nSUITE\n1384-1391"],
+      "michelet-t5-l7-c3": ["CHAPITRE III", "FOLIE DE CHARLES VI\n1392-1400"],
+      "michelet-t5-l8-c1": ["LIVRE VIII", "CHAPITRE PREMIER", "LE DUC D'ORLÉANS, LE DUC DE BOURGOGNE—MEURTRE DU DUC D'ORLÉANS\n1400-1407"],
+      "michelet-t5-l8-c2": ["CHAPITRE II", "LUTTE DES DEUX PARTIS.—CABOCHIENS.—ESSAIS DE RÉFORME DANS L'ÉTAT ET DANS L'ÉGLISE\n1408-1414"],
+      "michelet-t5-l8-c3": ["CHAPITRE III", "ESSAIS DE RÉFORME DANS L'ÉTAT ET DANS L'ÉGLISE—CABOCHIENS DE PARIS; GRANDE ORDONNANCE—CONCILES DE PISE ET DE CONSTANCE.\n1409-1415"],
+    },
+    notes: 451,
+  },
+  // Tome VI: Livres IX–X and the opening of Livre XI.
+  6: {
+    sections: [
+      ["michelet-t6-front", null],
+      ["michelet-t6-l9-c1", "h2:has(#page1)"],
+      ["michelet-t6-l9-c2", "h3:has(#page48)"],
+      ["michelet-t6-l9-c3", "h3:has(#page90)"],
+      ["michelet-t6-l10-c1", "h2:has(#page133)"],
+      ["michelet-t6-l10-c2", "h3:has(#page153)"],
+      ["michelet-t6-l10-c3", "h3:has(#page176)"],
+      ["michelet-t6-l10-c4", "h3:has(#page220)"],
+      ["michelet-t6-l11-c1", "h2:has(#page308)"],
+      ["michelet-t6-contents", "h2:has(#page346)"],
+    ],
+    headings: {
+      "michelet-t6-l9-c1": ["LIVRE IX", "CHAPITRE PREMIER\nL'ANGLETERRE: L'ÉTAT, L'ÉGLISE.—AZINCOURT.\n1414-1415"],
+      "michelet-t6-l9-c2": ["CHAPITRE II\nMORT DU CONNÉTABLE D'ARMAGNAC; MORT DU DUC DE BOURGOGNE—HENRI V\n1416-1421"],
+      "michelet-t6-l9-c3": ["CHAPITRE III\n—SUITE—\nCONCILE DE CONSTANCE—MORT DE CHARLES VI ET D'HENRI V DEUX ROIS DE FRANCE, CHARLES VII ET HENRI VI\n1414-1422"],
+      "michelet-t6-l10-c1": ["LIVRE X", "CHAPITRE PREMIER\nCHARLES VII—HENRI VI—L'IMITATION—LA PUCELLE\n1422-1429"],
+      "michelet-t6-l10-c2": ["CHAPITRE II\nCHARLES VII—HENRI VI—SIÉGE D'ORLÉANS\n1422-1429"],
+      "michelet-t6-l10-c3": ["CHAPITRE III\nLA PUCELLE D'ORLÉANS\n1429"],
+      "michelet-t6-l10-c4": ["CHAPITRE IV\nLE CARDINAL DE WINCHESTER.—PROCÈS ET MORT DE LA PUCELLE\n1429-1431"],
+      "michelet-t6-l11-c1": ["LIVRE XI", "CHAPITRE PREMIER\nHENRI VI ET CHARLES VII.—DISCORDE DE L'ANGLETERRE; RÉCONCILIATION DES PRINCES FRANÇAIS.—ÉTAT DE LA FRANCE.\n1431-1440"],
+    },
+    notes: 568,
+  },
+  // Tome VII: the rest of Livre XI, Livres XII–XIII and the opening of Livre XIV.
+  7: {
+    sections: [
+      ["michelet-t7-front", null],
+      ["michelet-t7-l11-c2", "h2:has(#page1)"],
+      ["michelet-t7-l11-c3", "h3:has(#page43)"],
+      ["michelet-t7-l12-c1", "h2:has(#page91)"],
+      ["michelet-t7-l12-c2", "h3:has(#page141)"],
+      ["michelet-t7-l12-c3", "h3:has(#page156)"],
+      ["michelet-t7-l12-c4", "h3:has(#page171)"],
+      ["michelet-t7-l13-c1", "h2:has(#page193)"],
+      ["michelet-t7-l13-c2", "h3:has(#page231)"],
+      ["michelet-t7-l14-c1", "h2:has(#page276)"],
+      ["michelet-t7-contents", "h2:has(#page323)"],
+    ],
+    headings: {
+      "michelet-t7-l11-c2": ["LIVRE XI", "CHAPITRE II\nRÉFORME ET PACIFICATION DE LA FRANCE\n1439-1448"],
+      "michelet-t7-l11-c3": ["CHAPITRE III\nTROUBLES DE L'ANGLETERRE.—LES ANGLAIS CHASSÉS DE FRANCE\n1442-1453"],
+      "michelet-t7-l12-c1": ["LIVRE XII", "CHAPITRE PREMIER\nCHARLES VII. PHILIPPE LE BON.—GUERRE DE FLANDRE.\n1436-1453"],
+      "michelet-t7-l12-c2": ["CHAPITRE II\nGRANDEUR DE LA MAISON DE BOURGOGNE. SES FÊTES—LA RENAISSANCE\n1453-1454"],
+      "michelet-t7-l12-c3": ["CHAPITRE III\nRIVALITÉ DE CHARLES VII ET DE PHILIPPE LE BON—JACQUES CŒUR—LE DAUPHIN LOUIS\n1452-1456"],
+      "michelet-t7-l12-c4": ["CHAPITRE IV\nSUITE DE LA RIVALITÉ DE CHARLES VII ET DE PHILIPPE LE BON\n1456-1461"],
+      "michelet-t7-l13-c1": ["LIVRE XIII", "CHAPITRE PREMIER\nLOUIS XI\n1461-1463"],
+      "michelet-t7-l13-c2": ["CHAPITRE II\nLOUIS XI—SA RÉVOLUTION\n1462-1464"],
+      "michelet-t7-l14-c1": ["LIVRE XIV", "CHAPITRE PREMIER\nCONTRE-RÉVOLUTION FÉODALE: BIEN PUBLIC\n1465"],
+    },
+    notes: 491,
+  },
+  // Tome VIII: Livres XV–XVII, to the death of Louis XI.
+  8: {
+    sections: [
+      ["michelet-t8-front", null],
+      ["michelet-t8-l15-c1", "h2:has(#page1)"],
+      ["michelet-t8-l15-c2", "h3:has(#page56)"],
+      ["michelet-t8-l15-c3", "h3:has(#page86)"],
+      ["michelet-t8-l15-c4", "h3:has(#page115)"],
+      ["michelet-t8-l16-c1", "h2:has(#page154)"],
+      ["michelet-t8-l16-c2", "h3:has(#page187)"],
+      ["michelet-t8-l16-c3", "h3:has(#page219)"],
+      ["michelet-t8-l17-c1", "h2:has(#page243)"],
+      ["michelet-t8-l17-c2", "h3:has(#page263)"],
+      ["michelet-t8-l17-c3", "h3:has(#page281)"],
+      ["michelet-t8-l17-c4", "h3:has(#page303)"],
+      ["michelet-t8-l17-c5", "h3:has(#page328)"],
+      ["michelet-t8-contents", "h2:has(#page360)"],
+    ],
+    headings: {
+      "michelet-t8-l15-c1": ["LIVRE XV", "CHAPITRE PREMIER\nLOUIS XI REPREND LA NORMANDIE—CHARLES LE TÉMÉRAIRE RUINE DINANT ET LIÉGE\n1466-1468"],
+      "michelet-t8-l15-c2": ["CHAPITRE II\n—SUITE—\nSAC DE DINANT\n1466"],
+      "michelet-t8-l15-c3": ["CHAPITRE III\nALLIANCE DU DUC DE BOURGOGNE ET DE L'ANGLETERRE—REDDITION DE LIÉGE\n1466-1467"],
+      "michelet-t8-l15-c4": ["CHAPITRE IV\nPÉRONNE.—DESTRUCTION DE LIÉGE\n1468"],
+      "michelet-t8-l16-c1": ["LIVRE XVI", "CHAPITRE PREMIER\nDIVERSIONS D'ANGLETERRE.—MORT DU FRÈRE DE LOUIS XI. BEAUVAIS\n1469-1472"],
+      "michelet-t8-l16-c2": ["CHAPITRE II\nDIVERSION ALLEMANDE\n1473-1475"],
+      "michelet-t8-l16-c3": ["CHAPITRE III\nDESCENTE ANGLAISE\n1475"],
+      "michelet-t8-l17-c1": ["LIVRE XVII", "CHAPITRE PREMIER\nGUERRE DES SUISSES—BATAILLE DE GRANSON ET DE MORAT\n1476"],
+      "michelet-t8-l17-c2": ["CHAPITRE II\nNANCY—MORT DE CHARLES LE TÉMÉRAIRE\n1476-1477"],
+      "michelet-t8-l17-c3": ["CHAPITRE III\nCONTINUATION—RUINE DU TÉMÉRAIRE—MARIE ET MAXIMILIEN\n1477"],
+      "michelet-t8-l17-c4": ["CHAPITRE IV\nOBSTACLES—DÉFIANCES—PROCÈS DU DUC DE NEMOURS\n1477-1479"],
+      "michelet-t8-l17-c5": ["CHAPITRE V\nLOUIS XI TRIOMPHE, RECUEILLE ET MEURT\n1480-1482"],
+    },
+    notes: 456,
+  },
 };
 
 const inlineTags = ["a", "abbr", "b", "cite", "em", "i", "span", "sup"];
 /** The paragraph that opens each endnote in a legacy transcription. */
 export const legacyNoteStart = (prefix: NotePrefix) => `p:has(> a[id^="${prefix}"]:not([id^="${prefix}tag"]):first-child)`;
+/** A link to one of the transcriber's translations that follow tome V's notes. */
+export const isTranslationLink = (node: AnyNode): boolean => node.type === "tag" && node.name === "a" &&
+  /^#trad[1-9]\d*$/u.test(node.attribs.href ?? "") && /^\[TD-[1-9]\d*\]$/u.test(textOf(node).trim());
+const textOf = (node: AnyNode): string => node.type === "text" ? node.data : node.type === "tag" ? node.children.map(textOf).join("") : "";
 const blank = (node: AnyNode) => node.type === "comment" || (node.type === "text" && !node.data.trim());
 const prose = (s: string) => s.replace(/\s+/gu, " ").trim();
 const lines = (s: string) => s.split("\n").map(prose).join("\n").trim();
@@ -169,6 +287,9 @@ function inline(node: AnyNode, slug: string): string {
     if (!/^\(p\. (?:[ivxlcdm]+|\d+)\)$/u.test(prose(text))) throw new Error(`${slug}: unexpected page marker ${JSON.stringify(text)}`);
     return "";
   }
+  // Tome V links some Latin to the transcriber's French translations ("[TD-n]"); they are not printed text.
+  if (isTranslationLink(node)) return "";
+  if (node.name === "a" && node.attribs.href?.startsWith("#trad")) throw new Error(`${slug}: unexpected translation link ${JSON.stringify(text)}`);
   // Tome IV closes some divisions with a link back to its contents; it is not printed text.
   if (node.name === "a" && node.attribs.href === "#tam") {
     if (prose(text) !== "(Retour à la Table des Matières)") throw new Error(`${slug}: unexpected contents link ${JSON.stringify(text)}`);
@@ -236,6 +357,8 @@ export function extractVolume($: CheerioAPI, tome: Tome): Array<{ slug: string; 
         !end || prose($(end).text()) !== `*** END OF THE PROJECT GUTENBERG EBOOK ${TOMES[tome].ebook} ***`) {
       throw new Error(`${pg}: unexpected Gutenberg wrapper`);
     }
+    // Tomes V and VI open with a transcriber's note, which is not printed text.
+    if (matchingTag(nodes[0], ".tn")) nodes.shift();
     // Do not hide unrecognized trailing material by truncating everything after a Notes heading.
     const notes = matchingTag(nodes.pop(), "div.footnote");
     const notesHeading = matchingTag(nodes.pop(), "h2");
@@ -295,7 +418,7 @@ export function extractVolume($: CheerioAPI, tome: Tome): Array<{ slug: string; 
         for (const block of node.children) {
           if (blank(block)) continue;
           if (matchingTag(block, "ul")) listRows(block as Element, slug, append);
-          else if (matchingTag(block, "p")) append(inlineChildren(block as Element, slug));
+          else if (matchingTag(block, "p, h3")) append(inlineChildren(block as Element, slug));
           else return unexpected(slug, block);
         }
       }

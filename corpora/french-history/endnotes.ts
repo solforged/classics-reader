@@ -2,7 +2,7 @@ import type { CheerioAPI } from "cheerio";
 import type { AnyNode, Element } from "domhandler";
 import { hasClass } from "../../scripts/core/html";
 import type { Tome } from "./sources";
-import { layouts, legacyNoteStart, type NotePrefix } from "./volume";
+import { isTranslationLink, layouts, legacyNoteStart, type NotePrefix } from "./volume";
 
 const definition = '[id^="footnote"]:not([id^="footnotetag"]), [name^="footnote"]:not([name^="footnotetag"])';
 const backlink = 'a[href^="#footnotetag"]';
@@ -22,7 +22,7 @@ function blockText(nodes: AnyNode[], skip?: AnyNode): string {
   const fragments: string[] = [];
   function visit(node: AnyNode): void {
     if (node.type === "text") fragments.push(node.data.replace(/\s+/gu, " "));
-    else if (node.type === "tag" && !hasClass(node, "pagenum") && node !== skip) {
+    else if (node.type === "tag" && !hasClass(node, "pagenum") && node !== skip && !isTranslationLink(node)) {
       if (node.name === "br") fragments.push("\n");
       else node.children.forEach(visit);
     }
@@ -126,7 +126,22 @@ export function extractEndnotes($: CheerioAPI, tome: Tome): Map<string, string[]
   let blocks: string[] | undefined;
   let context = "Endnotes";
 
-  for (const block of elements(section[0]!, ["p", "div", "table"], context)) {
+  // Tome V's notes end with the transcriber's French translations of Latin and other quotations,
+  // under their own heading; they are not printed text.
+  let parts = significant(section[0]!.children);
+  const translations = parts.findIndex(node => node.type === "tag" && node.name === "h2" &&
+    prose($(node).text()) === "Traductions effectuées lors de la préparation de ce fichier.");
+  if (translations >= 0) {
+    if (parts.slice(translations + 1).some(node => node.type !== "tag" || !$(node).is('p:has(> a[id^="trad"]:first-child)'))) {
+      throw new Error("Translations: unexpected block");
+    }
+    parts = parts.slice(0, translations);
+  }
+  const blockElements = parts.map(node => {
+    if (node.type !== "tag" || !["p", "div", "table"].includes(node.name)) throw new Error(`${context}: stray text or unsupported block in <div>`);
+    return node;
+  });
+  for (const block of blockElements) {
     let children = block.children;
     if (block.name === "p") {
       const [anchor, label] = significant(children);
