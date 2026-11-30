@@ -4,9 +4,11 @@
 export const LEMMA_ALIASES: Readonly<Record<string, string>> = {
   Acte: "Act",
   Aemter: "Amt",
+  Aender: "ändern",
   Ämter: "Amt",
   Amtsführung: "Amtführung",
   Amtsgebiets: "Amtsgebiet",
+  anderr: "anderer",
   Auspicie: "Auspicium",
   Auszugsauspicie: "Auszugsauspicien",
   Auxilium: "auxilium",
@@ -22,10 +24,13 @@ export const LEMMA_ALIASES: Readonly<Record<string, string>> = {
   Comitie: "Comitien",
   commandirend: "commandiren",
   Competenze: "Competenz",
+  Competenzen: "Competenz",
   Consulartribunen: "Consulartribun",
+  Consulats: "Consulat",
   Consuln: "Consul",
   Consuls: "Consul",
   curulischen: "curulisch",
+  darselb: "dasselbe",
   darzulegen: "darlegen",
   darzustellend: "darstellen",
   dasjenig: "dasjenige",
@@ -34,8 +39,10 @@ export const LEMMA_ALIASES: Readonly<Record<string, string>> = {
   derjenig: "derjenige",
   derselb: "derselbe",
   diejenig: "diejenige",
+  dsrselbe: "dasselbe",
   Fasce: "Fasces",
   Finanzwesens: "Finanzwesen",
+  genöthigen: "nöthigen",
   gerechtfertigen: "rechtfertigen",
   Geschwornen: "Geschworne",
   gieben: "geben",
@@ -45,6 +52,8 @@ export const LEMMA_ALIASES: Readonly<Record<string, string>> = {
   horchen: "gehorchen",
   indess: "indes",
   jenseit: "jenseits",
+  jüng: "jung",
+  Kriegsalterthümern: "Kriegsalterthümer",
   Kriegstribune: "Kriegstribun",
   Kurze: "kurz",
   kürz: "kurz",
@@ -56,12 +65,14 @@ export const LEMMA_ALIASES: Readonly<Record<string, string>> = {
   mandirt: "mandiren",
   Militärtribune: "Militärtribun",
   minores: "minor",
+  mochen: "mögen",
   Municipien: "Municipium",
   Nachtrage: "Nachtragen",
   Oberfeldherrn: "Oberfeldherr",
   patricischen: "patricisch",
   Priesterthümer: "Priesterthum",
   Principats: "Principat",
+  Privatalterthümern: "Privatalterthümer",
   Promagistrate: "Promagistrat",
   promagistratischen: "promagistratisch",
   prorogirt: "prorogiren",
@@ -74,6 +85,7 @@ export const LEMMA_ALIASES: Readonly<Record<string, string>> = {
   Specialcompetenzen: "Specialcompetenz",
   Staatsalterthümern: "Staatsalterthümer",
   Stadtpräfecte: "Stadtpräfect",
+  statthafen: "statthaft",
   tribunicischen: "tribunicisch",
   Volkstribune: "Volkstribun",
   Wahlqualificationen: "Wahlqualification",
@@ -105,6 +117,8 @@ export function modernKey(key: string): string | undefined {
     .replace(/c(?![hk])/gu, "k")
     .replace(/kk/gu, "k")
     .replace(/ir(en|end|ung|t|te|ten|ter|tes|bar)$/u, "ier$1")
-    .replace(/elung$/u, "lung");
+    .replace(/elung$/u, "lung")
+    .replace(/niss$/u, "nis")
+    .replace(/(sä|gesa)mmt/gu, "$1mt");
   return modern === key ? undefined : modern;
 }

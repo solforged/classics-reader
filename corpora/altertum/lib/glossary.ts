@@ -400,7 +400,7 @@ const ITEMS: readonly GlossaryItem[] = [
   {
     head: "Unterbeamte",
     pos: "noun",
-    gloss: "lower magistrate: an official without imperium, originally the chief magistrate’s assistant (quaestor, aedile and the like)",
+    gloss: "lower magistrate, subordinate official: an official without imperium, originally the chief magistrate’s assistant (quaestor, aedile and the like)",
   },
   {
     head: "Promagistrat",
@@ -445,7 +445,7 @@ const ITEMS: readonly GlossaryItem[] = [
   {
     head: "Befehlsrecht",
     pos: "noun",
-    gloss: "right to command: the positive side of magisterial power, as against the right to forbid",
+    gloss: "right to give orders (right to command): the positive side of magisterial power, as against the right of prohibition",
   },
   {
     head: "Verbietungsrecht",
@@ -605,7 +605,7 @@ const ITEMS: readonly GlossaryItem[] = [
   {
     head: "Geschäftstheilung",
     pos: "noun",
-    gloss: "division of business: the apportioning of an office’s duties among colleagues, by lot, by agreement (comparatio) or by rotation",
+    gloss: "division of business, division of duties: the apportioning of an office’s duties among colleagues, by lot, by agreement (comparatio) or by rotation",
   },
   {
     head: "gerirend",
@@ -665,7 +665,7 @@ const ITEMS: readonly GlossaryItem[] = [
   {
     head: "Rogation",
     pos: "noun",
-    gloss: "rogation (rogatio): a bill or a nomination put by a magistrate to the vote of the people",
+    gloss: "proposal to the people (rogatio): a bill or a nomination put by a magistrate to the vote of the people",
   },
   {
     head: "Lustrum",
