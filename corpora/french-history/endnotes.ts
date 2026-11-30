@@ -119,9 +119,15 @@ function legacyEndnotes($: CheerioAPI, prefix: NotePrefix, tails: Readonly<Recor
 
 /** Extract a tome's endnotes as printed, not as numbered by position or by note call. */
 export function extractEndnotes($: CheerioAPI, tome: Tome): Map<string, string[]> {
-  const { legacy } = layouts[tome];
+  const { legacy, notes: count, uncalledNotes } = layouts[tome];
   if (legacy) return legacyEndnotes($, legacy.notePrefix, legacy.noteTails);
   const section = $("div.footnote");
+  // Tome XI prints no endnotes; still reject any note markup it might carry.
+  if (!count) {
+    const [stray] = $(`div.footnote, ${definition}, ${backlink}, a[href^="#footnote"]`).toArray();
+    if (stray) throw new Error(`Unexpected endnote markup in a tome without notes: <${stray.type === "tag" ? stray.name : stray.type}>`);
+    return new Map();
+  }
   if (section.length !== 1) throw new Error(`Expected one endnote section, found ${section.length}`);
   const markers = new Set($(definition + ", " + backlink).toArray());
   const notes = new Map<string, string[]>();
@@ -157,12 +163,14 @@ export function extractEndnotes($: CheerioAPI, tome: Tome): Map<string, string[]
         if (notes.has(n)) throw new Error(`Duplicate endnote ${n}`);
         const back = label?.type === "tag" && label.name === "b" ? significant(label.children) : [];
         const link = back[0];
-        if (back.length !== 1 || !link || !$(link).is(backlink)
-          || $(link).attr("href") !== `#footnotetag${n}` || $(link).text().trim() !== n) {
+        // A note without a call in the text has a bare number for its label.
+        const uncalled = Object.hasOwn(uncalledNotes ?? {}, n);
+        if (uncalled ? back.length !== 1 || link?.type !== "text" || link.data.trim() !== n
+          : back.length !== 1 || !link || !$(link).is(backlink) || $(link).attr("href") !== `#footnotetag${n}` || $(link).text().trim() !== n) {
           throw new Error(`Endnote ${n}: invalid backlink`);
         }
         markers.delete(anchor);
-        markers.delete(link);
+        if (!uncalled) markers.delete(link!);
         context = `Endnote ${n}`;
         blocks = [];
         notes.set(n, blocks);

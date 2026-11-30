@@ -27,6 +27,13 @@ interface Layout {
     /** Printed endings of endnotes that the transcription leaves after the note's closing </p>, by note number. */
     noteTails?: Readonly<Record<string, string>>;
   };
+  /** A 2012 transcription with plain-text license blocks but the newer markup of text and endnotes (tome XII). */
+  licenseInPre?: true;
+  /**
+   * Printed notes that the transcription gives no call, by number, with the division whose
+   * first row shows them. The reader cannot place a call the transcription lacks.
+   */
+  uncalledNotes?: Readonly<Record<string, string>>;
 }
 
 export type NotePrefix = "note" | "footnote";
@@ -374,6 +381,130 @@ export const layouts: Readonly<Record<Tome, Layout>> = {
     },
     notes: 31,
   },
+  // Tome XI, the Wars of Religion: an untitled preface (1856) and chapters I–XXVI (1547–1572), not grouped into books, without endnotes.
+  11: {
+    sections: [
+      ["michelet-t11-front", null],
+      ["michelet-t11-preface", "p:has(#pageI)"],
+      ["michelet-t11-c1", "h1:has(#page9)"],
+      ["michelet-t11-c2", "h3:has(#page21)"],
+      ["michelet-t11-c3", "h3:has(#page36)"],
+      ["michelet-t11-c4", "h3:has(#page55)"],
+      ["michelet-t11-c5", "h3:has(#page74)"],
+      ["michelet-t11-c6", "h3:has(#page89)"],
+      ["michelet-t11-c7", "h3:has(#page103)"],
+      ["michelet-t11-c8", "h3:has(#page117)"],
+      ["michelet-t11-c9", "h3:has(#page135)"],
+      ["michelet-t11-c10", "h3:has(#page159)"],
+      ["michelet-t11-c11", "h3:has(#page174)"],
+      ["michelet-t11-c12", "h3:has(#page193)"],
+      ["michelet-t11-c13", "h3:has(#page207)"],
+      ["michelet-t11-c14", "h3:has(#page232)"],
+      ["michelet-t11-c15", "h3:has(#page240)"],
+      ["michelet-t11-c16", "h3:has(#page249)"],
+      ["michelet-t11-c17", "h3:has(#page274)"],
+      ["michelet-t11-c18", "h3:has(#page284)"],
+      ["michelet-t11-c19", "h3:has(#page294)"],
+      ["michelet-t11-c20", "h3:has(#page309)"],
+      ["michelet-t11-c21", "h3:has(#page324)"],
+      ["michelet-t11-c22", "h3:has(#page343)"],
+      ["michelet-t11-c23", "h3:has(#page358)"],
+      ["michelet-t11-c24", "h3:has(#page372)"],
+      ["michelet-t11-c25", "h3:has(#page385)"],
+      ["michelet-t11-c26", "h3:has(#page394)"],
+      ["michelet-t11-contents", "h2:has(#page409)"],
+    ],
+    headings: {
+      "michelet-t11-c1": ["HISTOIRE DE FRANCE\nAU XVIe SIÈCLE", "CHAPITRE PREMIER\nHENRI II—LA COUR ET LA FRANCE—AFFAIRE DE JARNAC\n1547"],
+      "michelet-t11-c2": ["CHAPITRE II\nLE COUP DE JARNAC—10 JUILLET\n1547"],
+      "michelet-t11-c3": ["CHAPITRE III\nDIANE.—CATHERINE.—LES GUISES\n1547-1559"],
+      "michelet-t11-c4": ["CHAPITRE IV\nL'INTRIGUE ESPAGNOLE\n1547-1559"],
+      "michelet-t11-c5": ["CHAPITRE V\nLES MARTYRS\n1547-1559"],
+      "michelet-t11-c6": ["CHAPITRE VI\nL'ÉCOLE DES MARTYRS\n1547-1559"],
+      "michelet-t11-c7": ["CHAPITRE VII\nPOLITIQUE DES GUISES—LA GUERRE—METZ\n1548-1552"],
+      "michelet-t11-c8": ["CHAPITRE VIII\nRONSARD—MARIE LA SANGUINAIRE—SAINT-QUENTIN\n1553-1558"],
+      "michelet-t11-c9": ["CHAPITRE IX\nPERSÉCUTION—MORT D'HENRI II\n1558-1559"],
+      "michelet-t11-c10": ["CHAPITRE X\nROYAUTÉ DES GUISES SOUS FRANÇOIS II\n1559-1560"],
+      "michelet-t11-c11": ["CHAPITRE XI\nTERRORISME DES GUISES—LA RENAUDIE\n1560"],
+      "michelet-t11-c12": ["CHAPITRE XII\nMORT DE FRANÇOIS II ET CHUTE DES GUISES\n1560"],
+      "michelet-t11-c13": ["CHAPITRE XIII\nCHARLES IX—LE TRIUMVIRAT—POISSY ET PONTOISE\n1561"],
+      "michelet-t11-c14": ["CHAPITRE XIV\nINTRIGUE DES GUISES EN ALLEMAGNE\n1562"],
+      "michelet-t11-c15": ["CHAPITRE XV\nMASSACRE DE VASSY\n1562"],
+      "michelet-t11-c16": ["CHAPITRE XVI\nPREMIÈRE GUERRE DE RELIGION\n1562-1563"],
+      "michelet-t11-c17": ["CHAPITRE XVII\nLA PAIX, ET POINT DE PAIX\n1563-1564"],
+      "michelet-t11-c18": ["CHAPITRE XVIII\nLE DUC D'ALBE.—LA SECONDE GUERRE CIVILE\n1564-1567"],
+      "michelet-t11-c19": ["CHAPITRE XIX\n—SUITE—\nCONQUÊTE DE LA LIBERTÉ RELIGIEUSE\n1568-1570"],
+      "michelet-t11-c20": ["CHAPITRE XX\nCHARLES IX CONTRE PHILIPPE II\n1570-1572"],
+      "michelet-t11-c21": ["CHAPITRE XXI\nCOLIGNY À PARIS.—OCCASION DE LA SAINT-BARTHÉLEMY\n1572"],
+      "michelet-t11-c22": ["CHAPITRE XXII\nLES NOCES VERMEILLES\nAoût 1572"],
+      "michelet-t11-c23": ["CHAPITRE XXIII\nBLESSURE DE COLIGNY.—CHARLES IX CONSENT À SA MORT\n22-23 Août 1572"],
+      "michelet-t11-c24": ["CHAPITRE XXIV\nMORT DE COLIGNY ET MASSACRE DU LOUVRE\n22-26 Août 1572"],
+      "michelet-t11-c25": ["CHAPITRE XXV\nQUELLE PART PARIS EUT AU MASSACRE\nAoût 1572"],
+      "michelet-t11-c26": ["CHAPITRE XXVI\nSUITE DU MASSACRE\nAoût, Septembre et Octobre 1572"],
+    },
+    notes: 0,
+  },
+  // Tome XII, the League and Henry IV: chapters I–XXV (1573–1598), a conclusion and Michelet's notes to tome XI.
+  12: {
+    sections: [
+      ["michelet-t12-front", null],
+      ["michelet-t12-c1", "h1:has(+ h2 #page1)"],
+      ["michelet-t12-c2", "h2:has(#page14)"],
+      ["michelet-t12-c3", "h2:has(#page40)"],
+      ["michelet-t12-c4", "h2:has(#page52)"],
+      ["michelet-t12-c5", "h2:has(#page58)"],
+      ["michelet-t12-c6", "h2:has(#page72)"],
+      ["michelet-t12-c7", "h2:has(#page81)"],
+      ["michelet-t12-c8", "h2:has(#page89)"],
+      ["michelet-t12-c9", "h2:has(#page102)"],
+      ["michelet-t12-c10", "h2:has(#page122)"],
+      ["michelet-t12-c11", "h2:has(#page138)"],
+      ["michelet-t12-c12", "h2:has(#page159)"],
+      ["michelet-t12-c13", "h2:has(#page175)"],
+      ["michelet-t12-c14", "h2:has(#page195)"],
+      ["michelet-t12-c15", "h2:has(#page212)"],
+      ["michelet-t12-c16", "h2:has(#page223)"],
+      ["michelet-t12-c17", "h2:has(#page234)"],
+      ["michelet-t12-c18", "h2:has(#page256)"],
+      ["michelet-t12-c19", "h2:has(#page274)"],
+      ["michelet-t12-c20", "h2:has(#page293)"],
+      ["michelet-t12-c21", "h2:has(#page311)"],
+      ["michelet-t12-c22", "h2:has(#page322)"],
+      ["michelet-t12-c23", "h2:has(#page332)"],
+      ["michelet-t12-c24", "h2:has(#page347)"],
+      ["michelet-t12-c25", "h2:has(#page358)"],
+      ["michelet-t12-conclusion", "h2:has(#page370)"],
+      ["michelet-t12-notes-xi", "h2:has(#page387)"],
+      ["michelet-t12-contents", "h2:has(#page401)"],
+    ],
+    headings: {
+      "michelet-t12-c1": ["HISTOIRE\nDE FRANCE", "CHAPITRE PREMIER\nLE LENDEMAIN DE LA SAINT-BARTHÉLEMY.—TRIOMPHE DE CHARLES IX\n1573-1574"],
+      "michelet-t12-c2": ["CHAPITRE II\nFIN DE CHARLES IX\n1573-1574"],
+      "michelet-t12-c3": ["CHAPITRE III\nDES SCIENCES AVANT LA SAINT-BARTHÉLEMY\n1573-1574"],
+      "michelet-t12-c4": ["CHAPITRE IV\nDÉCADENCE DU SIÈCLE. TRIOMPHE DE LA MORT\n1573-1574"],
+      "michelet-t12-c5": ["CHAPITRE V\nHENRI III\n1574-1576"],
+      "michelet-t12-c6": ["CHAPITRE VI\nLA LIGUE\n1576"],
+      "michelet-t12-c7": ["CHAPITRE VII\nLA LIGUE ÉCHOUE AUX ÉTATS DE BLOIS\n1576-1577"],
+      "michelet-t12-c10": ["CHAPITRE X\nLA LIGUE ÉCLATE\n1583-1586"],
+      "michelet-t12-c11": ["CHAPITRE XI\nLES CONSPIRATIONS DE REIMS.—MORT DE MARIE STUART\n1584-1587"],
+      "michelet-t12-c12": ["CHAPITRE XII\nHENRI III EST FORCÉ DE S'ANÉANTIR LUI-MÊME\n1587"],
+      "michelet-t12-c13": ["CHAPITRE XIII\nLE ROI D'ESPAGNE FAIT FAIRE LES BARRICADES DE PARIS\nMai 1588"],
+      "michelet-t12-c15": ["CHAPITRE XV\nLE ROI, GUISE ET PARIS PENDANT L'EXPÉDITION DE L'ARMADA\nMai-Août 1588."],
+      "michelet-t12-c16": ["CHAPITRE XVI\nLA LIGUE AUX ÉTATS DE BLOIS Août-Décembre 1588"],
+      "michelet-t12-c17": ["CHAPITRE XVII\nMORT D'HENRI DE GUISE\nDécembre 1588"],
+      "michelet-t12-c19": ["CHAPITRE XIX\nHENRI ET LE ROI DE NAVARRE ASSIÉGENT PARIS.\nMORT D'HENRI III.\n1589"],
+      "michelet-t12-c20": ["CHAPITRE XX\nHENRI IV—ARQUES ET IVRY\n1589-1590"],
+      "michelet-t12-c21": ["CHAPITRE XXI\nSIÉGE DE PARIS\n1590-1592"],
+      "michelet-t12-c22": ["CHAPITRE XXII\nAVORTEMENT DES SEIZE ET DE L'ESPAGNE—SIÉGE DE ROME\n1591-1592"],
+      "michelet-t12-c23": ["CHAPITRE XXIII\nMONTAIGNE.—LA MÉNIPPÉE.—L'ABJURATION\n1592-1593"],
+      "michelet-t12-c24": ["CHAPITRE XXIV\nL'ENTRÉE À PARIS\nMars 1594"],
+      "michelet-t12-c25": ["CHAPITRE XXV\nPAIX AVEC L'ESPAGNE.—ÉDIT DE NANTES\n1596-1598"],
+      "michelet-t12-conclusion": ["CONCLUSION\nDE L'HISTOIRE DU XVIe SIÈCLE"],
+    },
+    notes: 15,
+    licenseInPre: true,
+    uncalledNotes: { 8: "michelet-t12-c12" },
+  },
 };
 
 const inlineTags = ["a", "abbr", "b", "cite", "em", "i", "span", "sup"];
@@ -446,7 +577,8 @@ export function extractVolume($: CheerioAPI, tome: Tome): Array<{ slug: string; 
   // Drop empty navigation anchors between blocks (tome II): they carry no printed text.
   const nodes = body.contents().toArray().filter(node => !blank(node) &&
     !(node.type === "tag" && node.name === "a" && !!node.attribs.id && node.children.every(blank)));
-  if (legacy) {
+  // Older transcriptions (tomes III, IV and XII) wrap the text in plain-text license blocks.
+  if (legacy || layouts[tome].licenseInPre) {
     const start = matchingTag(nodes.shift(), "pre");
     const end = matchingTag(nodes.pop(), "pre");
     // The license header also carries the producers' credit.
@@ -455,6 +587,15 @@ export function extractVolume($: CheerioAPI, tome: Tome): Array<{ slug: string; 
         !end || !prose($(end).text()).startsWith("End of the Project Gutenberg EBook of Histoire de France")) {
       throw new Error(`${pg}: unexpected Gutenberg wrapper`);
     }
+  } else {
+    const start = matchingTag(nodes.shift(), "div");
+    const end = matchingTag(nodes.pop(), "div");
+    if (!start || prose($(start).text()) !== `*** START OF THE PROJECT GUTENBERG EBOOK ${TOMES[tome].ebook} ***` ||
+        !end || prose($(end).text()) !== `*** END OF THE PROJECT GUTENBERG EBOOK ${TOMES[tome].ebook} ***`) {
+      throw new Error(`${pg}: unexpected Gutenberg wrapper`);
+    }
+  }
+  if (legacy) {
     // The endnotes run from note 1 to the end; extractEndnotes reads them.
     const notes = nodes.findIndex(node => matchingTag(node, legacyNoteStart(legacy.notePrefix)));
     const tails = new Set(Object.values(legacy.noteTails ?? {}));
@@ -468,19 +609,17 @@ export function extractVolume($: CheerioAPI, tome: Tome): Array<{ slug: string; 
       nodes.splice(note, 1);
     }
   } else {
-    const start = matchingTag(nodes.shift(), "div");
-    const end = matchingTag(nodes.pop(), "div");
-    if (!start || prose($(start).text()) !== `*** START OF THE PROJECT GUTENBERG EBOOK ${TOMES[tome].ebook} ***` ||
-        !end || prose($(end).text()) !== `*** END OF THE PROJECT GUTENBERG EBOOK ${TOMES[tome].ebook} ***`) {
-      throw new Error(`${pg}: unexpected Gutenberg wrapper`);
-    }
-    // Tomes V, VI and X open with a transcriber's note, which is not printed text; tome X repeats it.
+    // A transcriber's note, which is not printed text, opens tomes V, VI and X (twice in X) and closes tome XII.
     while (matchingTag(nodes[0], ".tn")) nodes.shift();
+    while (matchingTag(nodes.at(-1), ".tn")) nodes.pop();
     // Do not hide unrecognized trailing material by truncating everything after a Notes heading.
-    const notes = matchingTag(nodes.pop(), "div.footnote");
-    const notesHeading = matchingTag(nodes.pop(), "h2");
-    if (!notes || !notesHeading || prose($(notesHeading).text()) !== "Notes") {
-      throw new Error(`${pg}: expected the terminal Notes block`);
+    // Tome XI has no endnotes and so no Notes block.
+    if (layouts[tome].notes) {
+      const notes = matchingTag(nodes.pop(), "div.footnote");
+      const notesHeading = matchingTag(nodes.pop(), "h2");
+      if (!notes || !notesHeading || prose($(notesHeading).text()) !== "Notes") {
+        throw new Error(`${pg}: expected the terminal Notes block`);
+      }
     }
   }
   const bare = new Set(legacy?.bareParagraphs);

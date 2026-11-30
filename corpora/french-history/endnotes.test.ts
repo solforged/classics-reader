@@ -146,3 +146,11 @@ test("ignores a table's column widths (tome X, note 24)", () => {
       <tr><td>Ay vist una Fantina</td><td>J'ai vu une Fantine</td></tr></table>`);
   expect(JSON.parse(notes.get("24")![1]!)).toEqual({ rows: [["Ay vist una Fantina", "J'ai vu une Fantine"]] });
 });
+
+test("reads a note without a call only where the layout expects one (tome XII, note 8)", () => {
+  const tomeXII = (html: string) => extractEndnotes(load(section(start("7", ": Avant.") + html)), 12);
+  const bare = `<p><a id="footnote8" name="footnote8"></a><b>8</b>: Sans appel.</p>`;
+  expect([...tomeXII(bare)]).toEqual([["7", [": Avant."]], ["8", [": Sans appel."]]]);
+  expect(() => extract(bare)).toThrow("Endnote 8: invalid backlink");
+  expect(() => tomeXII(bare.replace("<b>8</b>", "<b>9</b>"))).toThrow("Endnote 8: invalid backlink");
+});

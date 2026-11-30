@@ -345,3 +345,54 @@ test("reads tome X without its repeated transcriber's note and keeps block quota
   expect(rows.get("michelet-t10-contents")).toEqual(["TABLE DES MATIÈRES"]);
   expect(() => extractVolume(load(tomeX.replace('<div class="quote"><p>', '<div class="quote"><ul><li>x</li></ul><p>')), 10)).toThrow("unexpected <ul>");
 });
+
+// Tome XI (2013) has no endnotes, so no closing Notes block.
+const chaptersXI = layouts[11].sections.slice(2, -1).map(([slug, selector], i) => {
+  const n = /#page(\d+)/u.exec(selector!)![1]!;
+  const blocks = layouts[11].headings[slug]!.map(h => h.replaceAll("\n", "<br>"));
+  const head = i ? `<h3>${page(n)} ${blocks[0]}</h3>` : `<h1>${page(n)} ${blocks[0]}</h1><h3>${blocks[1]}</h3>`;
+  return `${head}${i ? "" : '<p class="poem10">Plus ferme foy<br>jamais ne fut jurée</p>'}<p>Chapitre ${i + 1}.</p>`;
+}).join("\n");
+const tomeXI = `<div>*** START OF THE PROJECT GUTENBERG EBOOK 42744 ***</div>
+<h1>HISTOIRE DE FRANCE</h1><p class="p2 center">TOME ONZIÈME</p>
+<p class="p4">${page("I")} Dans cette préface.</p>
+<div class="quote"><p>Dans le prochain volume.</p></div>
+${chaptersXI}
+<p class="p2 center smaller">FIN DU TOME ONZIÈME</p>
+<h2>${page("409")} TABLE DES MATIÈRES</h2>
+<div class="index"><ul class="none"><li>Préface I</li></ul></div>
+<div>*** END OF THE PROJECT GUTENBERG EBOOK 42744 ***</div>`;
+
+test("reads tome XI, which has no endnotes", () => {
+  const rows = new Map(extractVolume(load(tomeXI), 11).map(section => [section.slug, section.rows.map(row => row.fr)]));
+  expect(rows.get("michelet-t11-preface")).toEqual(["Dans cette préface.", "Dans le prochain volume."]);
+  expect(rows.get("michelet-t11-c1")).toEqual(["Plus ferme foy\njamais ne fut jurée", "Chapitre 1."]);
+  expect(rows.get("michelet-t11-c26")).toEqual(["Chapitre 26.", "FIN DU TOME ONZIÈME"]);
+  expect(rows.get("michelet-t11-contents")).toEqual(["TABLE DES MATIÈRES", "Préface I"]);
+});
+
+// Tome XII (2012) has plain-text license blocks, endnotes in a closing Notes block and a
+// transcriber's note after them. Chapter rubrics with a note call stay numbered rows.
+const chaptersXII = layouts[12].sections.slice(1).map(([slug, selector], i) => {
+  const n = /#page(\d+)/u.exec(selector!)?.[1] ?? "1";
+  const blocks = (layouts[12].headings[slug] ?? [`RUBRIQUE ${i + 1}`]).map(h => h.replaceAll("\n", "<br>"));
+  const head = i ? `<h2>${page(n)} ${blocks[0]}</h2>` : `<h1>${blocks[0]}</h1><h2>${page(n)} ${blocks[1]}</h2>`;
+  return `${head}<p>Division ${i + 1}.</p>`;
+}).join("\n");
+const tomeXII = `<pre>[EBook #39335]
+*** START OF THIS PROJECT GUTENBERG EBOOK HISTOIRE DE FRANCE 1573-1598 ***</pre>
+<h1>HISTOIRE<br>DE FRANCE</h1><p class="p4 center">TOME DOUZIÈME</p>
+${chaptersXII}
+<h2>Notes</h2>
+<div class="footnote"><p><a id="footnote1" name="footnote1"></a><b><a href="#footnotetag1">1</a></b>: Une note.</p></div>
+<div class="p4 tn"><p>La note 8 n'a pas d'ancre dans le texte.</p></div>
+<pre>End of the Project Gutenberg EBook of Histoire de France 1573-1598</pre>`;
+
+test("reads tome XII's license blocks and leaves out its closing notes and transcriber's note", () => {
+  const rows = new Map(extractVolume(load(tomeXII), 12).map(section => [section.slug, section.rows.map(row => row.fr)]));
+  expect(rows.get("michelet-t12-front")).toEqual(["HISTOIRE\nDE FRANCE", "TOME DOUZIÈME"]);
+  expect(rows.get("michelet-t12-c1")).toEqual(["Division 1."]);
+  expect(rows.get("michelet-t12-c8")).toEqual(["RUBRIQUE 8", "Division 8."]);
+  expect(rows.get("michelet-t12-contents")).toEqual(["RUBRIQUE 28", "Division 28."]);
+  expect(() => extractVolume(load(tomeXII.replace("<h2>Notes</h2>", "")), 12)).toThrow("expected the terminal Notes block");
+});
