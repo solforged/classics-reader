@@ -12,7 +12,7 @@ const GLOSSARY: readonly GlossaryItem[] = [
     gloss: "(Klyuchevsky’s key term) human community: the common life of people in society, whose course is the historical process",
   },
   {
-    head: "пре́емство",
+    head: "прее́мство",
     pos: "noun",
     gloss: "succession, continuity: the handing on of a generation’s material and spiritual possessions to the next, by inheritance and upbringing",
   },
@@ -115,6 +115,11 @@ const GLOSSARY: readonly GlossaryItem[] = [
     head: "софи́йский",
     pos: "adjective",
     gloss: "of St Sophia; Софийский собор, the Cathedral of St Sophia",
+  },
+  {
+    head: "неотделённый",
+    pos: "adjective",
+    gloss: "unseparated, not portioned off (in old Russian family property law, of kin who remained within an undivided household estate)",
   },
 ];
 
