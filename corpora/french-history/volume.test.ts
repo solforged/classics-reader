@@ -116,7 +116,7 @@ test("keeps independent nested TOC entries, printed page references and colophon
 test("rejects unaccounted-for text, markup, and section boundaries instead of dropping them", () => {
   expect(() => extract(fixture.replace("<p>Une autre race.", "Texte entre deux blocs.<p>Une autre race."))).toThrow("michelet-t1-l1-c1: unexpected text");
   expect(() => extract(fixture.replace("<p>Une autre race.</p>", "<blockquote>Une autre race.</blockquote>"))).toThrow("unexpected <blockquote>");
-  expect(() => extract(fixture.replace("C<sup>ie</sup>", "C<abbr>ie</abbr>"))).toThrow("unexpected <abbr>");
+  expect(() => extract(fixture.replace("C<sup>ie</sup>", "C<small>ie</small>"))).toThrow("unexpected <small>");
   expect(() => extract(fixture.replace("(p. ii)", "A printed sentence."))).toThrow("unexpected page marker");
   expect(() => extract(fixture.replace("CELTES ET IBÈRES</h3>", "UN AUTRE TITRE</h3>"))).toThrow("expected metadata heading");
   expect(() => extract(fixture.replace('id="eclair1_1"', 'id="other"'))).toThrow("michelet-t1-l1-c1-supplement: expected h4:has(#eclair1_1)");
@@ -217,4 +217,55 @@ test("reads tome III's legacy transcription without its editorial matter or endn
   expect(() => extractVolume(load(tomeIII.replace("[Notes au lecteur", "[Note")), 3)).toThrow("missing transcriber's note");
   expect(() => extractVolume(load(tomeIII.replace("[EBook #20415]", "[EBook #20416]")), 3)).toThrow("unexpected Gutenberg wrapper");
   expect(() => extractVolume(load(tomeIII.replace("<h6>PARIS", "<div>PARIS").replace("MODERNE.</h6>", "MODERNE.</div>")), 3)).toThrow();
+});
+
+// Tome IV's 2007 transcription: like tome III's, but with #footnoteN anchors, a two-paragraph
+// transcriber's note, links back to the contents, and one note ending outside its paragraph.
+const headIV = (slug: string, tags: string[], n: string) => layouts[4].headings[slug]!
+  .map((text, i) => `<${tags[i] ?? "h4"}>${i === 0 && n ? page(n) : ""}${text.replace("\n", "<br>")}</${tags[i] ?? "h4"}>`).join("\n");
+const tam = '<a href="#tam"><span class="smaller">(Retour à la Table des Matières)</span></a>';
+const tomeIV = `<pre>Title: Histoire de France 1305-1364 (Volume 4 of 19)
+Release Date: September 9, 2007 [EBook #22552]
+*** START OF THIS PROJECT GUTENBERG EBOOK HISTOIRE DE FRANCE 1305-1364 ***
+Produced by volunteers.</pre>
+<p class="tn">[Transcriber's note: Seules les erreurs clairement introduites ont été corrigées.</p>
+<p class="tn">La note 276 n'étant pas complète dans l'édition utilisée...]</p>
+<h1>HISTOIRE DE FRANCE</h1><h3>TOME QUATRIÈME</h3>
+<h1>HISTOIRE
+
+DE FRANCE</h1>
+<h2>${page("001")} PRÉFACE DE 1837</h2>
+<p>L'ère nationale est le <span class="smcap"><abbr title="14">XIV</abbr></span><sup>e</sup> siècle<a id="footnotetag1" name="footnotetag1"></a><a href="#footnote1" title="Lien vers la note 1"><span class="smaller">[1]</span></a>.${tam}</p>
+<h2>${page("003")} LIVRE <abbr title="5">V</abbr>.</h2>
+${headIV("michelet-t4-l5-c3", ["h3"], "").split("\n").slice(1).join("\n")}<p>L'or.${tam}</p>
+${headIV("michelet-t4-l5-c4", ["h3"], "044")}<p>Le Temple.</p>
+${headIV("michelet-t4-l5-c5", ["h3"], "101")}<p>Le procès.</p>
+${headIV("michelet-t4-l6-c1", ["h2", "h3"], "156")}<p>L'Angleterre.</p>
+${headIV("michelet-t4-l6-c2", ["h3"], "238")}<p>Poitiers.</p>
+${headIV("michelet-t4-l6-c3", ["h3"], "260")}<p>Jacquerie.</p><h3>FIN DU QUATRIÈME VOLUME.</h3>
+<a id="tam" name="tam"></a>
+<h2>${page("331")} TABLE DES MATIÈRES</h2>
+<p class="p2 index"><a href="#page003">L'or.</a></p>
+<h3>PARIS.&mdash;IMPRIMERIE MODERNE.</h3>
+<p class="p2"><a id="footnote1" name="footnote1"></a>
+<b>Note 1:</b> Une note, c. <abbr title="14">XIV</abbr>,
+<a href="#footnotetag1"><span class="smaller">(Retour au texte)</span></a></p>1860.]
+<pre>End of the Project Gutenberg EBook of Histoire de France 1305-1364 (Volume 4</pre>`;
+
+test("reads tome IV's legacy transcription without its editorial matter, contents links or endnotes", () => {
+  const volume = extractVolume(load(tomeIV), 4);
+  expect(volume.map(section => [section.slug, section.rows.map(row => row.fr)])).toEqual([
+    ["michelet-t4-front", ["HISTOIRE DE FRANCE", "TOME QUATRIÈME"]],
+    ["michelet-t4-preface", ["L'ère nationale est le XIVe siècle[1]."]],
+    ["michelet-t4-l5-c3", ["L'or."]],
+    ["michelet-t4-l5-c4", ["Le Temple."]],
+    ["michelet-t4-l5-c5", ["Le procès."]],
+    ["michelet-t4-l6-c1", ["L'Angleterre."]],
+    ["michelet-t4-l6-c2", ["Poitiers."]],
+    ["michelet-t4-l6-c3", ["Jacquerie.", "FIN DU QUATRIÈME VOLUME."]],
+    ["michelet-t4-contents", ["TABLE DES MATIÈRES", "L'or.", "PARIS.—IMPRIMERIE MODERNE."]],
+  ]);
+  expect(() => extractVolume(load(tomeIV.replace("La note 276", "La note 277")), 4)).toThrow("missing transcriber's note");
+  expect(() => extractVolume(load(tomeIV.replace("(Retour à la Table des Matières)", "(Retour)")), 4)).toThrow("unexpected contents link");
+  expect(() => extractVolume(load(tomeIV.replace("1860.]", "1861.]")), 4)).toThrow("expected the terminal endnotes");
 });

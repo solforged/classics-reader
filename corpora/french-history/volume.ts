@@ -15,15 +15,21 @@ interface Layout {
   notes: number;
   /**
    * Older (2007) transcriptions: plain-text license blocks in <pre>, endnotes as body paragraphs
-   * anchored #noteN after the contents, and editorial matter to leave out of the printed rows.
+   * after the contents, and editorial matter to leave out of the printed rows.
    */
   legacy?: {
-    /** Opening of the transcriber's note, which is not printed text. */
-    transcriberNote: string;
+    /** Anchor prefix of endnotes (#noteN) and their calls (#notetagN). */
+    notePrefix: NotePrefix;
+    /** Openings of the transcriber's note paragraphs, which are not printed text. */
+    transcriberNotes: readonly string[];
     /** Openings of printed paragraphs whose <p> tag the transcription omits. */
     bareParagraphs: readonly string[];
+    /** Printed endings of endnotes that the transcription leaves after the note's closing </p>, by note number. */
+    noteTails?: Readonly<Record<string, string>>;
   };
 }
+
+export type NotePrefix = "note" | "footnote";
 
 // Selector IDs identify page anchors, not links to those pages.
 export const layouts: Readonly<Record<Tome, Layout>> = {
@@ -103,15 +109,46 @@ export const layouts: Readonly<Record<Tome, Layout>> = {
     },
     notes: 390,
     legacy: {
-      transcriberNote: "[Notes au lecteur de ce fichier digital.",
+      notePrefix: "note",
+      transcriberNotes: ["[Notes au lecteur de ce fichier digital."],
       bareParagraphs: ["La mort d'Henri II fut un malheur pour Philippe;"],
+    },
+  },
+  // Tome IV opens with the 1837 preface, then continues Livre V from tome III's chapter II.
+  4: {
+    sections: [
+      ["michelet-t4-front", null],
+      ["michelet-t4-preface", "h1:has(+ h2 #page001)"],
+      ["michelet-t4-l5-c3", "h2:has(#page003)"],
+      ["michelet-t4-l5-c4", "h3:has(#page044)"],
+      ["michelet-t4-l5-c5", "h3:has(#page101)"],
+      ["michelet-t4-l6-c1", "h2:has(#page156)"],
+      ["michelet-t4-l6-c2", "h3:has(#page238)"],
+      ["michelet-t4-l6-c3", "h3:has(#page260)"],
+      ["michelet-t4-contents", "h2:has(#page331)"],
+    ],
+    headings: {
+      "michelet-t4-preface": ["HISTOIRE DE FRANCE", "PRÉFACE DE 1837"],
+      "michelet-t4-l5-c3": ["LIVRE V.", "CHAPITRE III.", "L'OR — LE FISC — LES TEMPLIERS", "1305-1307."],
+      "michelet-t4-l5-c4": ["CHAPITRE IV.", "— SUITE —\nDESTRUCTION DE L'ORDRE DU TEMPLE", "1307-1314."],
+      "michelet-t4-l5-c5": ["CHAPITRE V.", "SUITE DU RÈGNE DE PHILIPPE LE BEL\n— SES TROIS FILS — PROCÈS — INSTITUTIONS", "1314-1328."],
+      "michelet-t4-l6-c1": ["LIVRE VI.", "CHAPITRE PREMIER.", "L'ANGLETERRE — PHILIPPE DE VALOIS", "1328-1349."],
+      "michelet-t4-l6-c2": ["CHAPITRE II.", "JEAN — BATAILLE DE POITIERS", "1350-1356."],
+      "michelet-t4-l6-c3": ["CHAPITRE III.", "— SUITE —\nÉTATS GÉNÉRAUX — PARIS — JACQUERIE — PESTE", "1356-1364."],
+    },
+    notes: 452,
+    legacy: {
+      notePrefix: "footnote",
+      transcriberNotes: ["[Transcriber's note: Seules les erreurs", "La note 276 n'étant pas complète"],
+      bareParagraphs: [],
+      noteTails: { 421: "1860.]" },
     },
   },
 };
 
-const inlineTags = ["a", "b", "cite", "em", "i", "span", "sup"];
+const inlineTags = ["a", "abbr", "b", "cite", "em", "i", "span", "sup"];
 /** The paragraph that opens each endnote in a legacy transcription. */
-export const legacyNoteStart = 'p:has(> a[id^="note"]:not([id^="notetag"]):first-child)';
+export const legacyNoteStart = (prefix: NotePrefix) => `p:has(> a[id^="${prefix}"]:not([id^="${prefix}tag"]):first-child)`;
 const blank = (node: AnyNode) => node.type === "comment" || (node.type === "text" && !node.data.trim());
 const prose = (s: string) => s.replace(/\s+/gu, " ").trim();
 const lines = (s: string) => s.split("\n").map(prose).join("\n").trim();
@@ -130,6 +167,11 @@ function inline(node: AnyNode, slug: string): string {
   const text = inlineChildren(node, slug);
   if (node.name === "span" && hasClass(node, "pagenum")) {
     if (!/^\(p\. (?:[ivxlcdm]+|\d+)\)$/u.test(prose(text))) throw new Error(`${slug}: unexpected page marker ${JSON.stringify(text)}`);
+    return "";
+  }
+  // Tome IV closes some divisions with a link back to its contents; it is not printed text.
+  if (node.name === "a" && node.attribs.href === "#tam") {
+    if (prose(text) !== "(Retour à la Table des Matières)") throw new Error(`${slug}: unexpected contents link ${JSON.stringify(text)}`);
     return "";
   }
   return text;
@@ -171,19 +213,22 @@ export function extractVolume($: CheerioAPI, tome: Tome): Array<{ slug: string; 
     const end = matchingTag(nodes.pop(), "pre");
     // The license header also carries the producers' credit.
     const header = start && prose($(start).text());
-    if (!header?.includes(`[EBook #${TOMES[tome].ebook}]`) || !header.includes("*** START OF THIS PROJECT GUTENBERG EBOOK HISTOIRE DE FRANCE ***") ||
+    if (!header?.includes(`[EBook #${TOMES[tome].ebook}]`) || !/\*\*\* START OF THIS PROJECT GUTENBERG EBOOK HISTOIRE DE FRANCE[\d -]*\*\*\*/u.test(header) ||
         !end || !prose($(end).text()).startsWith("End of the Project Gutenberg EBook of Histoire de France")) {
       throw new Error(`${pg}: unexpected Gutenberg wrapper`);
     }
     // The endnotes run from note 1 to the end; extractEndnotes reads them.
-    const notes = nodes.findIndex(node => matchingTag(node, legacyNoteStart));
-    if (notes < 0 || nodes.slice(notes).some(node => !matchingTag(node, "p, div.poem"))) {
+    const notes = nodes.findIndex(node => matchingTag(node, legacyNoteStart(legacy.notePrefix)));
+    const tails = new Set(Object.values(legacy.noteTails ?? {}));
+    if (notes < 0 || nodes.slice(notes).some(node => !matchingTag(node, "p, div.poem") && !(node.type === "text" && tails.has(prose(node.data))))) {
       throw new Error(`${pg}: expected the terminal endnotes`);
     }
     nodes.splice(notes);
-    const note = nodes.findIndex(node => matchingTag(node, "p") && prose($(node).text()).startsWith(legacy.transcriberNote));
-    if (note < 0) throw new Error(`${pg}: missing transcriber's note`);
-    nodes.splice(note, 1);
+    for (const opening of legacy.transcriberNotes) {
+      const note = nodes.findIndex(node => matchingTag(node, "p") && prose($(node).text()).startsWith(opening));
+      if (note < 0) throw new Error(`${pg}: missing transcriber's note`);
+      nodes.splice(note, 1);
+    }
   } else {
     const start = matchingTag(nodes.shift(), "div");
     const end = matchingTag(nodes.pop(), "div");
