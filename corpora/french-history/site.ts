@@ -197,13 +197,13 @@ export const englishHeadings: Record<string, readonly string[]> = {
   "michelet-t12-c4": ["CHAPTER IV\nDECLINE OF THE CENTURY. TRIUMPH OF DEATH\n1573-1574"],
   "michelet-t12-c5": ["CHAPTER V\nHENRY III\n1574-1576"],
   "michelet-t12-c6": ["CHAPTER VI\nTHE LEAGUE\n1576"],
-  "michelet-t12-c7": ["CHAPTER VII\nTHE LEAGUE FAILS AT THE STATES OF BLOIS\n1576-1577"],
+  "michelet-t12-c7": ["CHAPTER VII\nTHE LEAGUE FAILS AT THE ESTATES OF BLOIS\n1576-1577"],
   "michelet-t12-c10": ["CHAPTER X\nTHE LEAGUE BREAKS OUT\n1583-1586"],
   "michelet-t12-c11": ["CHAPTER XI\nTHE CONSPIRACIES OF RHEIMS.—DEATH OF MARY STUART\n1584-1587"],
   "michelet-t12-c12": ["CHAPTER XII\nHENRY III IS FORCED TO ANNIHILATE HIMSELF\n1587"],
   "michelet-t12-c13": ["CHAPTER XIII\nTHE KING OF SPAIN HAS THE BARRICADES OF PARIS MADE\nMay 1588"],
   "michelet-t12-c15": ["CHAPTER XV\nTHE KING, GUISE AND PARIS DURING THE EXPEDITION OF THE ARMADA\nMay-August 1588."],
-  "michelet-t12-c16": ["CHAPTER XVI\nTHE LEAGUE AT THE STATES OF BLOIS August-December 1588"],
+  "michelet-t12-c16": ["CHAPTER XVI\nTHE LEAGUE AT THE ESTATES OF BLOIS August-December 1588"],
   "michelet-t12-c17": ["CHAPTER XVII\nDEATH OF HENRI DE GUISE\nDecember 1588"],
   "michelet-t12-c19": ["CHAPTER XIX\nHENRY AND THE KING OF NAVARRE BESIEGE PARIS.\nDEATH OF HENRY III.\n1589"],
   "michelet-t12-c20": ["CHAPTER XX\nHENRY IV—ARQUES AND IVRY\n1589-1590"],
@@ -261,7 +261,7 @@ const divisions: Readonly<Record<Tome, readonly Division[]>> = {
     {
       slug: "michelet-t1-l1-c3", abbr: "Mich. I.1.3", title: "La Gaule sous l’Empire — Gaule chrétienne", english: "Gaul under the Empire — Christian Gaul",
       group: bookI, pages: "livre I, chapitre III, pp. 77–126",
-      summary: "Gaul both absorbs and reshapes Roman rule. Michelet links imperial decline to the conditions of labor and taxation, then follows the growth of the Christian Church and the dispute over Pelagius.",
+      summary: "Gaul both absorbs and reshapes Roman rule. Michelet links imperial decline to the conditions of labour and taxation, then follows the growth of the Christian Church and the dispute over Pelagius.",
     },
     {
       slug: "michelet-t1-l1-c3-supplement", abbr: "Mich. I.1.3 Écl.", title: "Éclaircissements : la légende de saint Martin", english: "Supplement: The Legend of Saint Martin",
@@ -427,12 +427,12 @@ const divisions: Readonly<Record<Tome, readonly Division[]>> = {
     {
       slug: "michelet-t4-l6-c2", abbr: "Mich. IV.6.2", title: "Jean — Bataille de Poitiers", english: "John — Battle of Poitiers",
       group: bookVI, pages: "livre VI, chapitre II, pp. 238–259",
-      summary: "After the plague, Michelet turns to Petrarch’s hopes in Rienzi and the emperor, then to King John: his prodigal court, the States’ demands to vote and collect the taxes, the quarrel with Charles the Bad, and the defeat and capture of the king at Poitiers in 1356.",
+      summary: "After the plague, Michelet turns to Petrarch’s hopes in Rienzi and the emperor, then to King John: his prodigal court, the Estates’ demands to vote and collect the taxes, the quarrel with Charles the Bad, and the defeat and capture of the king at Poitiers in 1356.",
     },
     {
-      slug: "michelet-t4-l6-c3", abbr: "Mich. IV.6.3", title: "États généraux — Paris — Jacquerie — Peste", english: "States General — Paris — Jacquerie — Plague",
+      slug: "michelet-t4-l6-c3", abbr: "Mich. IV.6.3", title: "États généraux — Paris — Jacquerie — Peste", english: "Estates General — Paris — Jacquerie — Plague",
       group: bookVI, pages: "livre VI, chapitre III, pp. 260–330",
-      summary: "With the king a prisoner, the States General of 1356–1358 try to govern France. Michelet follows Étienne Marcel and Paris against the dauphin, the Jacquerie and its crushing, Charles the Bad’s double game, the ravages of the companies, the Treaty of Brétigny and John’s return, and closes with his death in London in 1364.",
+      summary: "With the king a prisoner, the Estates General of 1356–1358 try to govern France. Michelet follows Étienne Marcel and Paris against the dauphin, the Jacquerie and its crushing, Charles the Bad’s double game, the ravages of the companies, the Treaty of Brétigny and John’s return, and closes with his death in London in 1364.",
     },
     {
       slug: "michelet-t4-contents", abbr: "Mich. IV Table", title: "Table des matières", english: "Volume Contents",
@@ -484,7 +484,7 @@ const divisions: Readonly<Record<Tome, readonly Division[]>> = {
     {
       slug: "michelet-t5-l8-c3", abbr: "Mich. V.8.3", title: "Essais de réforme — Cabochiens de Paris — Conciles de Pise et de Constance", english: "Attempts at Reform — the Cabochiens of Paris — the Councils of Pisa and Constance",
       group: bookVIII, pages: "livre VIII, chapitre III, pp. 280–336",
-      summary: "The Burgundian party convokes the States, the butchers of Paris rise with Caboche, and the University drafts the great Cabochian ordinance before the Armagnac reaction sweeps it away. Michelet ends with the attempts to reform the Church at Pisa and Constance.",
+      summary: "The Burgundian party convokes the Estates, the butchers of Paris rise with Caboche, and the University drafts the great Cabochian ordinance before the Armagnac reaction sweeps it away. Michelet ends with the attempts to reform the Church at Pisa and Constance.",
     },
     {
       slug: "michelet-t5-contents", abbr: "Mich. V Table", title: "Table des matières", english: "Volume Contents",
@@ -625,7 +625,7 @@ const divisions: Readonly<Record<Tome, readonly Division[]>> = {
     {
       slug: "michelet-t8-l15-c4", abbr: "Mich. VIII.15.4", title: "Péronne — Destruction de Liége", english: "Péronne — The Destruction of Liège",
       group: bookXV, pages: "livre XV, chapitre IV, pp. 115–153",
-      summary: "The duke marries Margaret of York and the king calls the States General against the princes. Louis XI goes to Péronne, finds himself the duke’s prisoner when Liège rises again, signs the treaty and must watch the taking and destruction of Liège.",
+      summary: "The duke marries Margaret of York and the king calls the Estates General against the princes. Louis XI goes to Péronne, finds himself the duke’s prisoner when Liège rises again, signs the treaty and must watch the taking and destruction of Liège.",
     },
     {
       slug: "michelet-t8-l16-c1", abbr: "Mich. VIII.16.1", title: "Diversions d’Angleterre — Mort du frère de Louis XI — Beauvais", english: "English Diversions — Death of the Brother of Louis XI — Beauvais",
@@ -1046,7 +1046,7 @@ const divisions: Readonly<Record<Tome, readonly Division[]>> = {
     {
       slug: "michelet-t11-c13", abbr: "Mich. XI.13", title: "Charles IX — Le Triumvirat — Poissy et Pontoise", english: "Charles IX — The Triumvirate — Poissy and Pontoise",
       group: chaptersXI, pages: "chapitre XIII, pp. 207–231",
-      summary: "Under Charles IX the States of Orléans expose the deficit, and Montmorency joins Guise and Saint-André in the triumvirate. At Pontoise a deputy of the Third proposes taking church property; Michelet argues the clergy turned the Poissy colloquy to its profit, before the Saint-Médard riot and the January edict of 1562.",
+      summary: "Under Charles IX the Estates of Orléans expose the deficit, and Montmorency joins Guise and Saint-André in the triumvirate. At Pontoise a deputy of the Third proposes taking church property; Michelet argues the clergy turned the Poissy colloquy to its profit, before the Saint-Médard riot and the January edict of 1562.",
     },
     {
       slug: "michelet-t11-c14", abbr: "Mich. XI.14", title: "Intrigue des Guises en Allemagne", english: "The Intrigue of the Guises in Germany",
@@ -1153,12 +1153,12 @@ const divisions: Readonly<Record<Tome, readonly Division[]>> = {
     {
       slug: "michelet-t12-c6", abbr: "Mich. XII.6", title: "La Ligue", english: "The League",
       group: chaptersXII, pages: "chapitre VI, pp. 72–80",
-      summary: "Michelet traces the League to the Paris clergy’s appeal to Spain and Guise in 1561 and to the preaching of the curés, and sets its offensive character against the defensive Protestant unions. The League spreads by rumour and fear, and Henry III opens the States of Blois with the Gelosi.",
+      summary: "Michelet traces the League to the Paris clergy’s appeal to Spain and Guise in 1561 and to the preaching of the curés, and sets its offensive character against the defensive Protestant unions. The League spreads by rumour and fear, and Henry III opens the Estates of Blois with the Gelosi.",
     },
     {
-      slug: "michelet-t12-c7", abbr: "Mich. XII.7", title: "La Ligue échoue aux États de Blois", english: "The League Fails at the States of Blois",
+      slug: "michelet-t12-c7", abbr: "Mich. XII.7", title: "La Ligue échoue aux États de Blois", english: "The League Fails at the Estates of Blois",
       group: chaptersXII, pages: "chapitre VII, pp. 81–88",
-      summary: "At the States of Blois (1576–1577) the League tries to subject the king to a commission of the States, but the Third Estate saves him and the States refuse money for war. Henry III signs the League, then fears the Guises’ successes and makes the Peace of Bergerac.",
+      summary: "At the Estates of Blois (1576–1577) the League tries to subject the king to a commission of the Estates, but the Third Estate saves him and the Estates refuse money for war. Henry III signs the League, then fears the Guises’ successes and makes the Peace of Bergerac.",
     },
     {
       slug: "michelet-t12-c8", abbr: "Mich. XII.8", title: "Le vieux parti échoue dans l’intrigue de Don Juan", english: "The Old Party Fails in the Intrigue of Don John",
@@ -1198,17 +1198,17 @@ const divisions: Readonly<Record<Tome, readonly Division[]>> = {
     {
       slug: "michelet-t12-c15", abbr: "Mich. XII.15", title: "Le roi, Guise et Paris pendant l’expédition de l’Armada", english: "The King, Guise and Paris during the Expedition of the Armada",
       group: chaptersXII, pages: "chapitre XV, pp. 212–222",
-      summary: "While the Armada threatens, Guise asks Spain for help and also courts Henry III through penitents, the Parlement and the queen mother. The frightened king sends Épernon away, calls the States General and signs the act of Union of July 1588, which hands strongholds and commands to the Guises.",
+      summary: "While the Armada threatens, Guise asks Spain for help and also courts Henry III through penitents, the Parlement and the queen mother. The frightened king sends Épernon away, calls the Estates General and signs the act of Union of July 1588, which hands strongholds and commands to the Guises.",
     },
     {
-      slug: "michelet-t12-c16", abbr: "Mich. XII.16", title: "La Ligue aux États de Blois", english: "The League at the States of Blois",
+      slug: "michelet-t12-c16", abbr: "Mich. XII.16", title: "La Ligue aux États de Blois", english: "The League at the Estates of Blois",
       group: chaptersXII, pages: "chapitre XVI, pp. 223–233",
-      summary: "After the Armada’s defeat, Philip II backs Guise again, and the League-packed States General at Blois refuse taxes, censure the king’s tolerance and exclude a heretic heir. Henry III dismisses his mother’s councillors and sounds out Navarre, and after Savoy seizes Saluzzo he judges Guise ripe for killing.",
+      summary: "After the Armada’s defeat, Philip II backs Guise again, and the League-packed Estates General at Blois refuse taxes, censure the king’s tolerance and exclude a heretic heir. Henry III dismisses his mother’s councillors and sounds out Navarre, and after Savoy seizes Saluzzo he judges Guise ripe for killing.",
     },
     {
       slug: "michelet-t12-c17", abbr: "Mich. XII.17", title: "Mort d’Henri de Guise", english: "Death of Henri de Guise",
       group: chaptersXII, pages: "chapitre XVII, pp. 234–255",
-      summary: "At the States of Blois, Henry III resolves to kill Guise. On 23 December 1588 the Forty-Five stab the duke in the royal antechamber, and the cardinal de Guise is killed the next day. Catherine de’ Medici, rebuked by the cardinal de Bourbon, dies on 5 January.",
+      summary: "At the Estates of Blois, Henry III resolves to kill Guise. On 23 December 1588 the Forty-Five stab the duke in the royal antechamber, and the cardinal de Guise is killed the next day. Catherine de’ Medici, rebuked by the cardinal de Bourbon, dies on 5 January.",
     },
     {
       slug: "michelet-t12-c18", abbr: "Mich. XII.18", title: "Le terrorisme de la Ligue", english: "The Terrorism of the League",
@@ -1238,7 +1238,7 @@ const divisions: Readonly<Record<Tome, readonly Division[]>> = {
     {
       slug: "michelet-t12-c23", abbr: "Mich. XII.23", title: "Montaigne — La Ménippée — L’abjuration", english: "Montaigne — The Ménippée — The Abjuration",
       group: chaptersXII, pages: "chapitre XXIII, pp. 332–346",
-      summary: "Michelet reads Montaigne’s Essays as the gospel of indifference and the Ménippée as the satire of the League’s States General, where Spain’s candidates fail. Henry IV’s passion for Gabrielle d’Estrées and the fear of a rival Bourbon lead to his abjuration in July 1593.",
+      summary: "Michelet reads Montaigne’s Essays as the gospel of indifference and the Ménippée as the satire of the League’s Estates General, where Spain’s candidates fail. Henry IV’s passion for Gabrielle d’Estrées and the fear of a rival Bourbon lead to his abjuration in July 1593.",
     },
     {
       slug: "michelet-t12-c24", abbr: "Mich. XII.24", title: "L’entrée à Paris", english: "The Entry into Paris",
