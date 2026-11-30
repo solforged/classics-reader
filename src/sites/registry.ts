@@ -77,6 +77,7 @@ export const READERS = {
   "french-history": { pack: "fra", section: "history" },
   bogdanov: { pack: "rus", section: "left" },
   mikhailovsky: { pack: "rus", section: "left" },
+  tkachev: { pack: "rus", section: "left" },
   gcr: { pack: "deu", section: "conservative-revolution" },
 } as const satisfies Readonly<Record<string, { pack: string; section: SectionId }>>;
 
