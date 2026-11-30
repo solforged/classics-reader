@@ -276,7 +276,7 @@ export class AraLexicon {
     const lane = found.entries.map((entry) => this.article(entry));
     const wikt = this.wiktionary.lookup(lemma, upos);
     if (!lane.length && !wikt) return undefined;
-    const gloss = wikt?.gloss || (lane[0] ? glossOf(lane[0]) : "");
+    const gloss = wikt?.gloss || lane.map(glossOf).find(Boolean) || "";
     const shownRoot = this.root(lemma, root, upos);
     return {
       entries: { ...(lane.length ? { lane } : {}), ...(wikt ? { wikt: wikt.articles } : {}) },

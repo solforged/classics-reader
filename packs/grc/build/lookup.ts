@@ -62,8 +62,22 @@ interface Lookup {
 
 const plain = (html: string): string =>
   html.replace(/<[^>]+>/gu, "").replace(/&lt;/gu, "<").replace(/&gt;/gu, ">").replace(/&amp;/gu, "&").replace(/\s+/gu, " ").trim();
+const esc = (text: string): string => text.replace(/&/gu, "&amp;").replace(/</gu, "&lt;").replace(/>/gu, "&gt;");
 /** A gloss that only sends the reader elsewhere ("see μάλα", "= ἕλωρ, Il. 1.4"): what it says and the word it names. */
 const REFERENCE = /^((?:see|=|v\.|Sup\. of|Comp\. of|poet\. form of)\s+([\p{Script=Greek}\u0345]+))/u;
+/** A NO_ENTRY value that merely states absence from the lexica rather than giving a gloss. */
+const BARE_ABSENCE = /^(?:not a headword of the |(?:a|an)\s+[^:“‘"']*?\bneither dictionary lists\b)/iu;
+
+/** Cleans a NO_ENTRY description for display as an editorial gloss, or "" if it carries no definition. */
+export function editorialNote(note: string): string {
+  const trimmed = note.trim();
+  if (!trimmed || BARE_ABSENCE.test(trimmed)) return "";
+  return trimmed
+    .replace(/:\s+(?:a|an)\s+[^:]*?\b(?:neither dictionary|none of the dictionaries|the LSJ)\b[^]*$/iu, "")
+    .replace(/,\s+which\s+(?:neither dictionary|none of the dictionaries|the LSJ)\b[^]*$/iu, "")
+    .replace(/:\s*(?:neither dictionary|none of the dictionaries|the LSJ|later than either dictionary)\b[^]*$/iu, "")
+    .trim();
+}
 
 export async function lookUpLemmas({
   lemmaTokens, read, files, homeric, noEntry: listed, minCoverage, names, own, related,
@@ -146,7 +160,8 @@ export async function lookUpLemmas({
   const glosses = new Map<string, string>();
   for (const [lemma, { found, via }] of lookups) {
     const mine = own?.get(lemma);
-    if (!found.length && !mine) continue;
+    const note = !found.length && !mine ? editorialNote(listed[lemma] ?? "") : "";
+    if (!found.length && !mine && !note) continue;
     const key = greek.fold(lemma);
     const entries: Record<string, Article[]> = {};
     for (const { id, found: hit } of found) {
@@ -155,16 +170,22 @@ export async function lookUpLemmas({
     const record: DictHit = { entries, ...(via ? { via } : {}) };
     // A name and a word that differ only in the capital (Χάρις, χάρις) find the same entries and share the record, with
     // the entries each brings of its own (Dodson's Stephen and crown for Στέφανος and στέφανος).
-    const json = JSON.stringify(record);
-    if (shared.has(key) && shared.get(key) !== json) throw new Error(`The lemmas ${lemma} and another have the same key ${key}`);
-    shared.set(key, json);
+    if (found.length || mine) {
+      const json = JSON.stringify(record);
+      if (shared.has(key) && shared.get(key) !== json) throw new Error(`The lemmas ${lemma} and another have the same key ${key}`);
+      shared.set(key, json);
+    }
     const kept = records.get(key) ?? { ...record, entries: {} };
-    for (const [id, articles] of Object.entries(mine?.entries ?? {})) {
+    const extra: Record<string, Article[]> = {
+      ...mine?.entries,
+      ...(note ? { editorial: [{ head: lemma, sections: [{ senses: [{ gloss: esc(note) }] }] }] } : {}),
+    };
+    for (const [id, articles] of Object.entries(extra)) {
       const known = new Set((kept.entries[id] ?? []).map((article) => JSON.stringify(article)));
       kept.entries[id] = [...kept.entries[id] ?? [], ...articles.filter((article) => !known.has(JSON.stringify(article)))];
     }
     records.set(key, { ...kept, entries: { ...kept.entries, ...entries } });
-    glosses.set(lemma, mine?.gloss || glossOf(lemma));
+    glosses.set(lemma, mine?.gloss || note || glossOf(lemma));
   }
 
   const per: Record<string, number> = {};

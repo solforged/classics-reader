@@ -19,6 +19,11 @@ test("a Wiktionary head line drops the headword printed above it", () => {
     { label: "<i>noun</i> ", grammar: "arma • (árma) n pl", senses: [{ gloss: "arms" }] },
   ] }] } });
   expect(html).toContain('<div class="entry-grammar"><i>noun</i> (árma) n pl</div>');
+
+  const interj = dictionaryHtmlFor(pack, { entries: { wikt: [{ head: "а", sections: [
+    { label: "<i>interjection</i> ", grammar: "а! • (a!)", senses: [{ gloss: "ah!" }] },
+  ] }] } });
+  expect(interj).toContain('<div class="entry-grammar"><i>interjection</i> (a!)</div>');
 });
 
 test("a compound's parts in a running-text dictionary show all their entries, not a first gloss of the wrong sense", () => {

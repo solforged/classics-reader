@@ -185,20 +185,6 @@ const records = new Map<string, DictHit>();
 const glosses = new Map<string, string>();
 const coverage = { old: 0, modern: 0, none: 0 };
 const without = new Map<string, number>();
-/** Wiktionary's parts of speech for a UD word class, for the gloss of the right homograph (como the conjunction). */
-const POS: Readonly<Record<string, readonly string[]>> = {
-  NOUN: ["noun"], PROPN: ["name", "noun"], VERB: ["verb"], AUX: ["verb"], ADJ: ["adj"], ADV: ["adv"], ADP: ["prep"],
-  CCONJ: ["conj"], SCONJ: ["conj"], PRON: ["pron"], DET: ["det", "article", "pron"], NUM: ["num"], INTJ: ["intj"],
-};
-/** The first gloss of the entry for the word class, or "". */
-function glossAs(dictionary: Wiktionary, key: string, name: boolean, upos: string): string {
-  const entries = dictionary.entries(key, name);
-  for (const pos of POS[upos] ?? []) {
-    const entry = entries.find((e) => e.pos === pos);
-    if (entry) return entry.glosses[0] ?? "";
-  }
-  return "";
-}
 for (const [lemma, entry] of lemmas) {
   const { tokens } = entry;
   const key = pack.fold(lemma);
@@ -213,8 +199,7 @@ for (const [lemma, entry] of lemmas) {
   if (now) record.entries["wikt-es"] = [...record.entries["wikt-es"] ?? [], ...now.filter((article) => !heads.has(article.head))];
   if (Object.keys(record.entries).length) records.set(key, record);
   // The Old Spanish entry of the word's class, else the modern one, else whatever either has first.
-  glosses.set(lemma, GLOSSES[lemma] ?? (glossAs(wikt, key, name, upos) || glossAs(wiktEs, modern, name, upos) ||
-    (old ? wikt.gloss(key, name) : "") || (now ? wiktEs.gloss(modern, name) : "")));
+  glosses.set(lemma, GLOSSES[lemma] ?? ((old ? wikt.gloss(key, name, upos) : "") || (now ? wiktEs.gloss(modern, name, upos) : "")));
   if (name) continue;
   if (old) coverage.old += tokens;
   else if (now) coverage.modern += tokens;

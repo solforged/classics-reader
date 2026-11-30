@@ -75,9 +75,11 @@ test("Bosworth–Toller grammar notes name the right genders and drop correction
   const bt = new BtDictionary([
     { id: "1", headword: "hé", body: "<column><gramGrp><pos>pronoun</pos></gramGrp><grammar>m: heó; f: hit;  n.</grammar><def>He, she, it</def></column>" },
     { id: "2", headword: "hé", body: '<entry add="1"><column><gramGrp><pos>pronoun</pos></gramGrp><grammar>[In p. 513, col. 1. l. 60 Enachis should be read for Enac his.]</grammar><def>nom. sing. m. hé</def></column></entry>' },
+    { id: "3", headword: "óðer", body: "<column><gramGrp><pos>adjective</pos></gramGrp><def>and ordinal, used as adj. and as subst., always of strong declension; other, second</def></column>" },
   ]);
   const sections = bt.article(btKey("hé"))!.articles[0]!.sections;
   expect(sections.map((section) => section.grammar)).toEqual(["f. heō; n. hit", undefined]);
+  expect(bt.gloss(btKey("óðer"), "ADJ")).toBe("other, second");
 });
 
 test("empty articles, unrelated common homographs, and names from another work do not cover a reading", () => {

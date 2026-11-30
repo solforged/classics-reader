@@ -20,7 +20,7 @@ export interface DcsDictionary {
  * gloss has, and which the export also garbles into halfwidth forms, "gr\uFFF6\uFFDFte"), German function words, or
  * German word endings mark them. Word edges are Unicode-aware: "Pādas" holds no "das".
  */
-const GERMAN = /[äöüß\uFFDF-\uFFFC]|(?<!\p{L})(?:und|oder|der|das|dem|des|ein|eine|einer|eines|einem|einen|nicht|mit|von|zum|zur|sich|auf|für|bei|aus|wie|als|sehr|werden|alle|allen|aller|etwas|jemand|jemandem|jemanden)(?!\p{L})|\p{L}(?:keit|heit|lich|lichen|ungen)(?!\p{L})/u;
+const GERMAN = /[ÄÖÜäöüß\uFFDF-\uFFFC]|(?<!\p{L})(?:[Uu]nd|[Oo]der|[Dd]er|[Dd]as|[Dd]em|[Dd]es|[Ee]in|[Ee]ine|[Ee]iner|[Ee]ines|[Ee]inem|[Ee]inen|[Nn]icht|[Mm]it|[Vv]on|[Zz]um|[Zz]ur|[Ss]ich|[Aa]uf|[Ff]ür|[Bb]ei|[Aa]us|[Ww]ie|als|[Ss]ehr|[Ww]erden|alle|allen|aller|[Ee]twas|[Jj]emand|[Jj]emandem|[Jj]emanden)(?!\p{L})|\p{L}(?:keit|heit|lich|lichen|ungen|schaft)(?!\p{L})/u;
 
 /** A meaning in English: not left in German. */
 const englishMeaning = (sense: string): boolean => !GERMAN.test(sense);

@@ -337,8 +337,10 @@ export class Wiktionary {
   }
 }
 
-/** A gloss reduced to its first clause, for a list. */
-function shortGloss(gloss: string): string {
-  const clause = gloss.split(/[;,(]/u)[0]!.trim();
+/** A gloss reduced to its first clause, for a list, with inline usage brackets and parentheticals dropped. */
+export function shortGloss(gloss: string): string {
+  let clean = gloss;
+  for (let i = 0; i < 3; i++) clean = clean.replace(/\s*\[[^\[\]]*\]/gu, "").replace(/\s*\([^()]*\)/gu, "");
+  const clause = clean.replace(/\s+/gu, " ").trim().split(/[;,]/u)[0]!.trim();
   return clause.length <= 70 ? clause : `${clause.slice(0, 70).trimEnd()}…`;
 }
