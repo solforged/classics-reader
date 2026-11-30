@@ -44,6 +44,9 @@ export const epictetus: Collection = {
     title: "Epictetus",
     subtitle: "Ἐπίκτητος · Ἀρριανοῦ τῶν Ἐπικτήτου Διατριβῶν · Ἐγχειρίδιον · the Discourses and the Enchiridion",
     notes: { credit: "George Long’s note to his translation (1877), via the Perseus Digital Library.", introLabel: "About this book" },
+    sourceNotes: {
+      e: `<span class="badge" title="Tagged automatically by GLAUx 2.1 and not checked word by word">machine-tagged</span>`,
+    },
   },
   groups: GROUPS,
   credits: "Epictetus: Heinrich Schenkl’s Teubner text (1916) and George Long’s translation (1877), public domain, via " +

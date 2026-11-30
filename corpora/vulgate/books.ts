@@ -26,7 +26,14 @@ export const GROUPS = [...OLD_TESTAMENT, ...NEW_TESTAMENT] as const;
 export type Group = (typeof GROUPS)[number];
 
 export const COLLECTIONS = [
-  { id: "old-testament", title: "Vetus Testamentum", subtitle: "The Old Testament of the Vulgate" },
+  {
+    id: "old-testament",
+    title: "Vetus Testamentum",
+    subtitle: "The Old Testament of the Vulgate",
+    sourceNotes: {
+      e: `<span class="badge" title="Tagged by UDPipe 2 (trained on PROIEL Latin) and not reviewed word by word; about one word in ten may be wrong">machine-tagged</span>`,
+    },
+  },
   { id: "new-testament", title: "Novum Testamentum", subtitle: "The New Testament of the Vulgate" },
 ] as const;
 

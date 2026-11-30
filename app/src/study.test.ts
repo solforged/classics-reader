@@ -326,6 +326,27 @@ describe("web shell pure HTML renderers", () => {
     expect(savedHtml).toContain('data-save-card="form" data-card-id="44" data-other-cards="0"');
     expect(savedHtml).toContain("✓ Word saved");
     expect(savedHtml).toContain("✓ Form saved");
+
+    const badgedHtml = renderWordPanelBody({
+      readerId: "machiavelli",
+      workSlug: "principe",
+      cite: "1.1",
+      tokIdx: 0,
+      word: "stati",
+      site,
+      pack: itaPack,
+      analyses: [
+        { id: 1, lemmaId: 5, lemma: "stato", homograph: "", morph: "NOUN Gender=Masc|Number=Plur", src: "e", seg: null, count: 120 },
+      ],
+      dicts: {},
+      partDicts: {},
+      paradigms: {},
+      vocab: {},
+      cards: [],
+      sourceNotes: { e: '<span class="badge">machine-tagged</span>' },
+    });
+    expect(badgedHtml).toContain('<span class="badge">machine-tagged</span>');
+    expect(html).not.toContain("machine-tagged");
   });
 
   test("renderWordPanelBody renders multi-paragraph Toynbee names with clickable Commedia citations", () => {
