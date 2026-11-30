@@ -44,6 +44,9 @@ const frontIX = "Tome IX · Pièces liminaires · Front matter";
 const introIX = "Tome IX · Introduction";
 const bookIrenaissance = "Livre I · 1483–1515";
 const contentsIX = "Tome IX · Table des matières · Contents";
+const frontX = "Tome X · Pièces liminaires · Front matter";
+const chaptersX = "Tome X · Chapitres I–XXI · 1508–1547";
+const contentsX = "Tome X · Table des matières · Contents";
 const roman: Record<Tome, string> = { 1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII", 9: "IX", 10: "X" };
 const edition = "Jules Michelet, Histoire de France, nouvelle édition, revue et augmentée (Paris: Librairie internationale, A. Lacroix & Cie, 1876), tome";
 const english = "AI-assisted English draft made from the facing French for this reader; awaiting independent human review.";
@@ -131,6 +134,29 @@ export const englishHeadings: Record<string, readonly string[]> = {
   "michelet-t9-l1-c15": ["CHAPTER XV\nMARIGNANO\n1515"],
   "michelet-t9-l1-c16": ["CHAPTER XVI\nHOPES OF EUROPE.—FRANCIS I REPULSES ITALY AND GERMANY\n1515"],
   "michelet-t9-l1-c17": ["CHAPTER XVII\nCHARACTER OF THIS FIRST AGE OF THE RENAISSANCE\n1515"],
+  "michelet-t10-preface": ["HISTORY OF FRANCE"],
+  "michelet-t10-method": ["NOTE ON METHOD"],
+  "michelet-t10-c1": ["CHAPTER ONE", "THE TURK.—THE JEWS\n1508-1512"],
+  "michelet-t10-c2": ["CHAPTER II"],
+  "michelet-t10-c3": ["CHAPTER III", "BANKING—THE IMPERIAL ELECTION AND THE INDULGENCES\n1516-1519"],
+  "michelet-t10-c4": ["CHAPTER IV", "—CONTINUATION—\nBANKING—THE INDULGENCES OF THE ELECTION\n1516-1519"],
+  "michelet-t10-c5": ["CHAPTER V", "REACTION AGAINST BANKING—MELANCOLIA—LUTHER—MUSIC\n1516-1519"],
+  "michelet-t10-c6": ["CHAPTER VI", "—CONTINUATION—\nLUTHER\n1517-1523"],
+  "michelet-t10-c7": ["CHAPTER VII", "THE COURT, THE REFORMATION, THE IMMINENT WAR—THE FIELD OF THE CLOTH OF GOLD\n1520"],
+  "michelet-t10-c8": ["CHAPTER VIII", "THE WAR.—THE REFORMATION.—MARGUERITE\n1521-1522"],
+  "michelet-t10-c9": ["CHAPTER IX"],
+  "michelet-t10-c10": ["CHAPTER X", "THE CONSTABLE’S DEFECTION.—HIS INVASION\n1523-1524"],
+  "michelet-t10-c11": ["CHAPTER XI"],
+  "michelet-t10-c12": ["CHAPTER XII", "THE CAPTIVITY\n1525"],
+  "michelet-t10-c13": ["CHAPTER XIII", "THE TREATY OF MADRID AND ITS VIOLATION\n1525-1526"],
+  "michelet-t10-c14": ["CHAPTER XIV", "THE SACK OF ROME\n1527"],
+  "michelet-t10-c15": ["CHAPTER XV", "SULEIMAN SAVES EUROPE\n1529-1532"],
+  "michelet-t10-c16": ["CHAPTER XVI", "THE FRENCH REFORMATION\n1521-1526"],
+  "michelet-t10-c17": ["CHAPTER XVII", "CONTINUATION OF THE REFORMATION IN FRANCE AND IN ENGLAND\n1526-1535"],
+  "michelet-t10-c18": ["CHAPTER XVIII", "THE KING’S WAVERING BETWEEN THE OLD AND THE NEW SPIRIT\n1530-1535"],
+  "michelet-t10-c19": ["CHAPTER XIX", "FRANCIS I AND CHARLES V—FONTAINEBLEAU—GARGANTUA\n1535"],
+  "michelet-t10-c20": ["CHAPTER XX", "ROME AND THE JESUITS—INVASION OF PROVENCE—FRANCIS I YIELDS TO THE REACTION\n1535-1538"],
+  "michelet-t10-c21": ["CHAPTER XXI", "LAST WAR, RUIN AND DEATH OF FRANCIS I\n1539-1547"],
 };
 
 type Division = Pick<WorkInfo, "slug" | "abbr" | "title" | "english" | "summary" | "group"> & {
@@ -763,7 +789,133 @@ const divisions: Readonly<Record<Tome, readonly Division[]>> = {
       summary: "The detailed contents of the volume, the preface, the introduction and Livre I, in print order, with the original page references and the printer’s colophon.",
     },
   ],
-  10: [],
+  10: [
+    {
+      slug: "michelet-t10-front", abbr: "Mich. X Lim.", title: "Pièces liminaires", english: "Front Matter",
+      group: frontX, pages: "unnumbered front matter", level: "Row",
+      summary: "The title page of the tenth volume of this revised and enlarged 1876 edition.",
+    },
+    {
+      slug: "michelet-t10-preface", abbr: "Mich. X Préf.", title: "Préface", english: "Preface",
+      group: frontX, pages: "pp. I–VIII",
+      summary: "Michelet presents the newly published documents that renew the history of Francis I’s reign, from the Granvelle papers to the Venetian reports, and weighs their reliability. He then sums up the volume: a Renaissance betrayed by the king’s fickleness and saved by Calvin’s Geneva.",
+    },
+    {
+      slug: "michelet-t10-method", abbr: "Mich. X Méth.", title: "Note de la méthode", english: "Note on Method",
+      group: frontX, pages: "pp. 9–10",
+      summary: "Michelet hails Quinet’s article of April 1855 as the collapse of the doctrinaire history that held that fourteen centuries of despotism had founded liberty. He recalls that only Sismondi and he resisted this school’s worship of success, and calls for clearing away its ruins.",
+    },
+    {
+      slug: "michelet-t10-c1", abbr: "Mich. X.1", title: "Le Turc — Les Juifs", english: "The Turk — The Jews",
+      group: chaptersX, pages: "chapitre I, pp. 11–32",
+      summary: "The Turkish advance and the flood of Jews expelled from Spain and Portugal haunt the early sixteenth century. Michelet compares Turkish and Spanish ravages, describes the persecution of the Jews, and follows Pico’s and Reuchlin’s defence of Hebrew books and the Kabbalah against Pfefferkorn and the Dominicans.",
+    },
+    {
+      slug: "michelet-t10-c2", abbr: "Mich. X.2", title: "La presse — Le chevalier Hutten", english: "The Press — The Knight Hutten",
+      group: chaptersX, pages: "chapitre II, pp. 33–48",
+      summary: "Germany’s restless life of cities, peasants and scholars contrasts with France. The Dominicans’ attack on Reuchlin is routed by the satirical Epistolæ obscurorum virorum, chiefly the work of the knight Ulrich Hutten, who publishes Valla against the Donation of Constantine, lingers at the court of Mainz, then joins Sickingen.",
+    },
+    {
+      slug: "michelet-t10-c3", abbr: "Mich. X.3", title: "La banque — L’élection impériale et les indulgences", english: "Banking — The Imperial Election and the Indulgences",
+      group: chaptersX, pages: "chapitre III, pp. 49–62",
+      summary: "Michelet traces how the Fuggers and German banking overtook the Jewish and Italian banks. He portrays the young, spendthrift courts of Henry VIII, Francis I and Leo X, and the Flemings stripping Spain, and sets the imperial election against Sultan Selim’s threat.",
+    },
+    {
+      slug: "michelet-t10-c4", abbr: "Mich. X.4", title: "Suite — La banque — Les indulgences de l’élection", english: "Continuation — Banking — The Indulgences of the Election",
+      group: chaptersX, pages: "chapitre IV, pp. 63–80",
+      summary: "The Fuggers and the archbishop of Mainz run both Tetzel’s sale of indulgences and the imperial election. Margaret of Austria buys the electors, spreads fear of the French and wins over Sickingen’s army, and Charles V is elected in June 1519, at Hungary’s cost.",
+    },
+    {
+      slug: "michelet-t10-c5", abbr: "Mich. X.5", title: "Réaction contre la banque — Melancolia — Luther — La musique", english: "Reaction against Banking — Melancolia — Luther — Music",
+      group: chaptersX, pages: "chapitre V, pp. 81–100",
+      summary: "Michelet reads Germany’s silent despair at being sold in the election through Dürer’s Melencolia, then shows it released in Luther’s hymns. He traces music back to popular song and the Reformation psalm, and presents Luther’s heroic joy as Germany’s answer.",
+    },
+    {
+      slug: "michelet-t10-c6", abbr: "Mich. X.6", title: "Suite — Luther", english: "Continuation — Luther",
+      group: chaptersX, pages: "chapitre VI, pp. 101–121",
+      summary: "Michelet credits Luther with purifying the family by putting the Bible in place of the confessor and with making reading popular. He then follows Luther’s forerunners, his preaching, the Diet of Worms and the Wartburg, his tolerance, and his difficulty with the runaway nuns who come to him.",
+    },
+    {
+      slug: "michelet-t10-c7", abbr: "Mich. X.7", title: "La cour, la Réforme, la guerre imminente — Le camp du drap d’or", english: "The Court, the Reformation, the Imminent War — The Field of the Cloth of Gold",
+      group: chaptersX, pages: "chapitre VII, pp. 122–142",
+      summary: "Michelet roots the French Reformation in the despair of the undefended North and sets out the quarrel of Francis I and Charles V. At the Field of the Cloth of Gold, Francis outshines and throws Henry VIII, the young Anne Boleyn appears, and Wolsey turns to the Emperor.",
+    },
+    {
+      slug: "michelet-t10-c8", abbr: "Mich. X.8", title: "La guerre — La Réforme — Marguerite", english: "The War — The Reformation — Marguerite",
+      group: chaptersX, pages: "chapitre VIII, pp. 143–171",
+      summary: "The war of 1521 opens with Francis I short of money: Bayard holds Mézières, Wolsey’s Calais conference favours Charles V, and the abandoned North turns to the reform at Meaux. Michelet portrays Marguerite, her letters and her brother’s brutality, and blames Louise of Savoy for losing Milan.",
+    },
+    {
+      slug: "michelet-t10-c9", abbr: "Mich. X.9", title: "Le connétable de Bourbon", english: "The Constable of Bourbon",
+      group: chaptersX, pages: "chapitre IX, pp. 172–187",
+      summary: "Michelet traces the constable of Bourbon’s Gonzaga and Montpensier descent, his marriage to the Bourbon heiress and his almost royal power. Louise of Savoy, who wants to marry him, contests his inheritance at law, and Bourbon, backed by the nobility and the parlements, negotiates with the Emperor.",
+    },
+    {
+      slug: "michelet-t10-c10", abbr: "Mich. X.10", title: "La défection du connétable — Son invasion", english: "The Constable’s Defection — His Invasion",
+      group: chaptersX, pages: "chapitre X, pp. 188–208",
+      summary: "Bourbon’s treaty with Charles V and Henry VIII leads to the invasion of 1523, his flight, and the discord and retreat of the English and imperial armies. Diane de Poitiers saves Saint-Vallier, Bayard dies, and in 1524 Bourbon invades Provence and besieges Marseilles.",
+    },
+    {
+      slug: "michelet-t10-c11", abbr: "Mich. X.11", title: "La bataille de Pavie", english: "The Battle of Pavia",
+      group: chaptersX, pages: "chapitre XI, pp. 209–219",
+      summary: "Francis I crosses into Lombardy, takes Milan and besieges Pavia, lingering four months amid Italian villas while his army melts away. Pescara, Leyva and Bourbon rally the Imperialists; at Pavia the king charges before his own guns, his nobles fall, and he surrenders to Lannoy.",
+    },
+    {
+      slug: "michelet-t10-c12", abbr: "Mich. X.12", title: "La captivité", english: "The Captivity",
+      group: chaptersX, pages: "chapitre XII, pp. 220–242",
+      summary: "Captive after Pavia, Francis I sends his ring to the Sultan and begs Charles V, who demands half of France. Ill in a Madrid tower, he is revived by Marguerite; Michelet suspects the French court of betraying the Italian plot that Pescara then betrays.",
+    },
+    {
+      slug: "michelet-t10-c13", abbr: "Mich. X.13", title: "Le traité de Madrid et sa violation", english: "The Treaty of Madrid and Its Violation",
+      group: chaptersX, pages: "chapitre XIII, pp. 243–257",
+      summary: "Francis I abdicates in prison and Marguerite carries the act home, while Spanish opinion, England and the Sultan turn toward him. He signs the treaty of Madrid after secretly protesting, breaks it once free, takes Anne de Pisseleu as mistress, marries Marguerite off and builds Chambord.",
+    },
+    {
+      slug: "michelet-t10-c14", abbr: "Mich. X.14", title: "Le sac de Rome", english: "The Sack of Rome",
+      group: chaptersX, pages: "chapitre XIV, pp. 258–274",
+      summary: "Bourbon leads the Imperial army and Frondsberg’s German bands from ruined Milan to Rome, where he dies in the assault on 6 May and the city is sacked. Michelet weighs Europe’s muted response, Machiavelli’s last writing on the plague of Florence and Michelangelo’s Medici tomb.",
+    },
+    {
+      slug: "michelet-t10-c15", abbr: "Mich. X.15", title: "Soliman sauve l’Europe", english: "Suleiman Saves Europe",
+      group: chaptersX, pages: "chapitre XV, pp. 275–306",
+      summary: "Michelet praises the discipline and moderation of the Turkish armies and the civilizing viziers, above all Ibrahim, victor of Mohács in 1526. Francis I, beaten in Italy, signs the Peace of Cambrai and abandons his allies; Suleiman fails before Vienna, invades again in 1532, and Ibrahim falls to Roxelana.",
+    },
+    {
+      slug: "michelet-t10-c16", abbr: "Mich. X.16", title: "La Réforme française", english: "The French Reformation",
+      group: chaptersX, pages: "chapitre XVI, pp. 307–322",
+      summary: "Michelet turns to the origins of the French Reformation, from the Vaudois of the Alps to the reformers of France, the Low Countries and England. Charles V leads the persecutions, the first French martyrs die in 1525, the king saves Berquin, and Zwingli appeals to Francis I.",
+    },
+    {
+      slug: "michelet-t10-c17", abbr: "Mich. X.17", title: "Suite de la Réforme en France et en Angleterre", english: "Continuation of the Reformation in France and in England",
+      group: chaptersX, pages: "chapitre XVII, pp. 323–342",
+      summary: "As Montmorency gains ground at court, Marguerite despairs of converting her brother, and Henry VIII pursues his divorce. In Paris a mutilated image of the Virgin revives persecution: Béda and his Cappets, Loyola at Montaigu, Berquin’s execution in 1529, and the king’s reply to the Sorbonne, the Collège de France.",
+    },
+    {
+      slug: "michelet-t10-c18", abbr: "Mich. X.18", title: "Fluctuation du roi entre l’ancien et le nouvel esprit", english: "The King’s Wavering between the Old and the New Spirit",
+      group: chaptersX, pages: "chapitre XVIII, pp. 343–357",
+      summary: "Michelet praises the Reformation as a founder of schools, then follows Francis I’s wavering around 1532: courted by the Protestants and the pope, he weds his son to Catherine de’ Medici. After the placards of October 1534, Paris burns Protestants all winter and the Sorbonne wins an ordinance abolishing printing.",
+    },
+    {
+      slug: "michelet-t10-c19", abbr: "Mich. X.19", title: "François Ier et Charles-Quint — Fontainebleau — Le Gargantua", english: "Francis I and Charles V — Fontainebleau — Gargantua",
+      group: chaptersX, pages: "chapitre XIX, pp. 358–377",
+      summary: "In 1535 the ailing Francis I withdraws to Fontainebleau, where Rosso, Andrea del Sarto and Jean Goujon make a French Italy for him. Michelet then turns to Rabelais and Gargantua, a book of education built on trust in nature, noble but incomplete before the coming Jesuit reaction.",
+    },
+    {
+      slug: "michelet-t10-c20", abbr: "Mich. X.20", title: "Rome et les jésuites — Invasion de la Provence — François Ier cède à la réaction", english: "Rome and the Jesuits — Invasion of Provence — Francis I Yields to the Reaction",
+      group: chaptersX, pages: "chapitre XX, pp. 378–405",
+      summary: "Michelet sets Loyola’s Exercises and the Society of Jesus, with its obedience unto sin, at the head of the Catholic reaction under Paul III. Charles V takes Tunis and invades Provence, which Montmorency lays waste; Diane de Poitiers rises, and at Aigues-Mortes Francis I turns to the Emperor.",
+    },
+    {
+      slug: "michelet-t10-c21", abbr: "Mich. X.21", title: "Dernière guerre, ruine et mort de François Ier", english: "Last War, Ruin and Death of Francis I",
+      group: chaptersX, pages: "chapitre XXI, pp. 406–430",
+      summary: "After 1538 the ailing Francis I yields to Montmorency, Diane de Poitiers and the cardinals. Charles V crosses France, the last war brings Cérisoles and the invasion of 1544, the Waldensians of Provence are massacred, and the king dies as refugees found Calvin’s Geneva.",
+    },
+    {
+      slug: "michelet-t10-contents", abbr: "Mich. X Table", title: "Table des matières", english: "Volume Contents",
+      group: contentsX, pages: "pp. 431–439", level: "Row",
+      summary: "The detailed contents of the volume, the preface, the note on method and chapters I–XXI, in print order, with the original page references and the printer’s colophon.",
+    },
+  ],
 };
 
 const collections = {
@@ -776,20 +928,20 @@ const collections = {
   7: { id: "tome-7", title: "Histoire de France · Tome VII", subtitle: "From Charles VII to the League of the Public Weal · complete" },
   8: { id: "tome-8", title: "Histoire de France · Tome VIII", subtitle: "Louis XI and Charles the Bold · complete" },
   9: { id: "tome-9", title: "Histoire de France · Tome IX", subtitle: "The Renaissance · complete" },
-  10: { id: "tome-10", title: "Histoire de France · Tome X", subtitle: "The Reformation · in progress" },
+  10: { id: "tome-10", title: "Histoire de France · Tome X", subtitle: "The Reformation · complete" },
 } as const satisfies Record<Tome, { id: string; title: string; subtitle: string }>;
 
 export const site: ReaderSite = {
   id: ID, name: "Michelet, Histoire de France", shortName: "Michelet",
-  eyebrow: "Jules Michelet · Histoire de France, tomes I–IX",
-  lede: "Read the first nine volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
-  credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–IX, A. Lacroix &amp; Cie, 1876, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
+  eyebrow: "Jules Michelet · Histoire de France, tomes I–X",
+  lede: "Read the first ten volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
+  credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–X, A. Lacroix &amp; Cie, 1876, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
   corpus: "Michelet’s Histoire de France", searchHint: "Search the drafted volumes in French or English. Accents are optional: try <i>eclair</i> for <i>éclair</i>.",
   searchPlaceholder: "e.g. Juillet, résurrection, Strabon",
   countNote: "The lexicon counts only selected French readings in the first nine paragraphs of the 1869 preface and the first three of Celts and Iberians. It is not a frequency list of the whole history.",
   sides: [{ id: "fr", role: "source", label: "French" }, { id: "en", role: "translation", label: "English", lang: "en" }],
   collections: tomeNumbers.filter(tome => divisions[tome].length).map(tome => collections[tome]),
-  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII, frontIII, bookIVcontinued, bookV, contentsIII, frontIV, bookVcontinued, bookVI, contentsIV, frontV, bookVIend, bookVII, bookVIII, contentsV, frontVI, bookIX, bookX, bookXI, contentsVI, frontVII, bookXIcontinued, bookXII, bookXIII, bookXIV, contentsVII, frontVIII, bookXV, bookXVI, bookXVII, contentsVIII, frontIX, introIX, bookIrenaissance, contentsIX],
+  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII, frontIII, bookIVcontinued, bookV, contentsIII, frontIV, bookVcontinued, bookVI, contentsIV, frontV, bookVIend, bookVII, bookVIII, contentsV, frontVI, bookIX, bookX, bookXI, contentsVI, frontVII, bookXIcontinued, bookXII, bookXIII, bookXIV, contentsVII, frontVIII, bookXV, bookXVI, bookXVII, contentsVIII, frontIX, introIX, bookIrenaissance, contentsIX, frontX, chaptersX, contentsX],
   works: tomeNumbers.flatMap(tome => divisions[tome].map(({ pages, level = "Paragraph", ...division }) => ({
     ...division, collection: collections[tome].id, levels: [{ name: level, list: true, opening: true }],
     sources: { fr: `${edition} ${roman[tome]}, ${pages}.`, en: english },
