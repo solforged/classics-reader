@@ -47,6 +47,9 @@ const contentsIX = "Tome IX · Table des matières · Contents";
 const frontX = "Tome X · Pièces liminaires · Front matter";
 const chaptersX = "Tome X · Chapitres I–XXI · 1508–1547";
 const contentsX = "Tome X · Table des matières · Contents";
+const frontXI = "Tome XI · Pièces liminaires · Front matter";
+const chaptersXI = "Tome XI · Chapitres I–XXVI · 1547–1572";
+const contentsXI = "Tome XI · Table des matières · Contents";
 const roman: Record<Tome, string> = { 1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII", 9: "IX", 10: "X", 11: "XI", 12: "XII" };
 // Tomes XII–XVIII of the edition are dated 1877 on their title pages.
 const edition = (tome: Tome) => `Jules Michelet, Histoire de France, nouvelle édition, revue et augmentée (Paris: Librairie internationale, A. Lacroix & Cie, ${tome >= 12 && tome <= 18 ? 1877 : 1876}), tome`;
@@ -158,6 +161,32 @@ export const englishHeadings: Record<string, readonly string[]> = {
   "michelet-t10-c19": ["CHAPTER XIX", "FRANCIS I AND CHARLES V—FONTAINEBLEAU—GARGANTUA\n1535"],
   "michelet-t10-c20": ["CHAPTER XX", "ROME AND THE JESUITS—INVASION OF PROVENCE—FRANCIS I YIELDS TO THE REACTION\n1535-1538"],
   "michelet-t10-c21": ["CHAPTER XXI", "LAST WAR, RUIN AND DEATH OF FRANCIS I\n1539-1547"],
+  "michelet-t11-c1": ["HISTORY OF FRANCE\nIN THE 16TH CENTURY", "CHAPTER ONE\nHENRY II—THE COURT AND FRANCE—THE JARNAC AFFAIR\n1547"],
+  "michelet-t11-c2": ["CHAPTER II\nTHE STROKE OF JARNAC—10 JULY\n1547"],
+  "michelet-t11-c3": ["CHAPTER III\nDIANE.—CATHERINE.—THE GUISES\n1547-1559"],
+  "michelet-t11-c4": ["CHAPTER IV\nTHE SPANISH INTRIGUE\n1547-1559"],
+  "michelet-t11-c5": ["CHAPTER V\nTHE MARTYRS\n1547-1559"],
+  "michelet-t11-c6": ["CHAPTER VI\nTHE SCHOOL OF THE MARTYRS\n1547-1559"],
+  "michelet-t11-c7": ["CHAPTER VII\nTHE POLICY OF THE GUISES—THE WAR—METZ\n1548-1552"],
+  "michelet-t11-c8": ["CHAPTER VIII\nRONSARD—BLOODY MARY—SAINT-QUENTIN\n1553-1558"],
+  "michelet-t11-c9": ["CHAPTER IX\nPERSECUTION—DEATH OF HENRY II\n1558-1559"],
+  "michelet-t11-c10": ["CHAPTER X\nTHE KINGSHIP OF THE GUISES UNDER FRANCIS II\n1559-1560"],
+  "michelet-t11-c11": ["CHAPTER XI\nTHE TERRORISM OF THE GUISES—LA RENAUDIE\n1560"],
+  "michelet-t11-c12": ["CHAPTER XII\nDEATH OF FRANCIS II AND FALL OF THE GUISES\n1560"],
+  "michelet-t11-c13": ["CHAPTER XIII\nCHARLES IX—THE TRIUMVIRATE—POISSY AND PONTOISE\n1561"],
+  "michelet-t11-c14": ["CHAPTER XIV\nTHE INTRIGUE OF THE GUISES IN GERMANY\n1562"],
+  "michelet-t11-c15": ["CHAPTER XV\nTHE MASSACRE OF VASSY\n1562"],
+  "michelet-t11-c16": ["CHAPTER XVI\nTHE FIRST WAR OF RELIGION\n1562-1563"],
+  "michelet-t11-c17": ["CHAPTER XVII\nPEACE, AND NO PEACE\n1563-1564"],
+  "michelet-t11-c18": ["CHAPTER XVIII\nTHE DUKE OF ALBA.—THE SECOND CIVIL WAR\n1564-1567"],
+  "michelet-t11-c19": ["CHAPTER XIX\n—CONTINUATION—\nTHE CONQUEST OF RELIGIOUS LIBERTY\n1568-1570"],
+  "michelet-t11-c20": ["CHAPTER XX\nCHARLES IX AGAINST PHILIP II\n1570-1572"],
+  "michelet-t11-c21": ["CHAPTER XXI\nCOLIGNY IN PARIS.—THE OCCASION OF THE SAINT BARTHOLOMEW\n1572"],
+  "michelet-t11-c22": ["CHAPTER XXII\nTHE CRIMSON WEDDING\nAugust 1572"],
+  "michelet-t11-c23": ["CHAPTER XXIII\nCOLIGNY WOUNDED.—CHARLES IX CONSENTS TO HIS DEATH\n22-23 August 1572"],
+  "michelet-t11-c24": ["CHAPTER XXIV\nDEATH OF COLIGNY AND MASSACRE OF THE LOUVRE\n22-26 August 1572"],
+  "michelet-t11-c25": ["CHAPTER XXV\nWHAT PART PARIS HAD IN THE MASSACRE\nAugust 1572"],
+  "michelet-t11-c26": ["CHAPTER XXVI\nTHE MASSACRE CONTINUED\nAugust, September and October 1572"],
 };
 
 type Division = Pick<WorkInfo, "slug" | "abbr" | "title" | "english" | "summary" | "group"> & {
@@ -917,7 +946,153 @@ const divisions: Readonly<Record<Tome, readonly Division[]>> = {
       summary: "The detailed contents of the volume, the preface, the note on method and chapters I–XXI, in print order, with the original page references and the printer’s colophon.",
     },
   ],
-  11: [],
+  11: [
+    {
+      slug: "michelet-t11-front", abbr: "Mich. XI Lim.", title: "Pièces liminaires", english: "Front Matter",
+      group: frontXI, pages: "unnumbered front matter", level: "Row",
+      summary: "The title page of the eleventh volume of this revised and enlarged 1876 edition.",
+    },
+    {
+      slug: "michelet-t11-preface", abbr: "Mich. XI Préf.", title: "Préface", english: "Preface",
+      group: frontXI, pages: "pp. I–VIII",
+      summary: "Michelet explains why art and letters give way here to the religious revolution and its martyrs, and how new archives from Madrid, Brussels and Rome show the blind groping behind the Saint Bartholomew. Above it all he sets Coligny, hero of duty and conscience, whose death saves his cause.",
+    },
+    {
+      slug: "michelet-t11-c1", abbr: "Mich. XI.1", title: "Henri II — La cour et la France — Affaire de Jarnac", english: "Henry II — The Court and France — The Jarnac Affair",
+      group: chaptersXI, pages: "chapitre I, pp. 9–20",
+      summary: "Henry II’s reign opens as a chivalric romance ruled by Diane de Poitiers and the Guises. To humiliate the duchess d’Étampes, the king revives the judicial duel and authorizes La Châtaigneraie’s challenge to Jarnac, while impoverished nobles flock to Saint-Germain for the spectacle.",
+    },
+    {
+      slug: "michelet-t11-c2", abbr: "Mich. XI.2", title: "Le coup de Jarnac — 10 juillet", english: "The Stroke of Jarnac — 10 July",
+      group: chaptersXI, pages: "chapitre II, pp. 21–35",
+      summary: "On 10 July 1547 at Saint-Germain, before the court, Jarnac hamstrings the king’s champion La Châtaigneraie with an unexpected stroke. Abandoned by Henry II, the loser tears off his bandages and dies; the crowd pillages his feast, and “the stroke of Jarnac” becomes a proverb against royalty.",
+    },
+    {
+      slug: "michelet-t11-c3", abbr: "Mich. XI.3", title: "Diane — Catherine — Les Guises", english: "Diane — Catherine — The Guises",
+      group: chaptersXI, pages: "chapitre III, pp. 36–54",
+      summary: "Diane de Poitiers, ageing mistress of a passive Henry II, holds him through building at Anet, where Goujon carves her as Diana, and through her control of Catherine de’ Medici. Michelet traces the rise of the grasping Guises: Antoinette, Duke Claude, and the cardinal of Lorraine’s many sees.",
+    },
+    {
+      slug: "michelet-t11-c4", abbr: "Mich. XI.4", title: "L’intrigue espagnole", english: "The Spanish Intrigue",
+      group: chaptersXI, pages: "chapitre IV, pp. 55–73",
+      summary: "Michelet sets Spain and Protestantism face to face as the drama’s two real actors. He traces Spain’s idle, romance-fed spirit through Teresa and Loyola, argues that Jesuit Exercitia, colleges and confession work through the senses, and shows Charles V yielding to the Inquisition.",
+    },
+    {
+      slug: "michelet-t11-c5", abbr: "Mich. XI.5", title: "Les martyrs", english: "The Martyrs",
+      group: chaptersXI, pages: "chapitre V, pp. 74–88",
+      summary: "Michelet describes the first Reformed communities, their changed morals and part-singing, and forty years of non-resistance under persecution. He recounts Charles V’s laws in the Low Countries, women buried alive, a tailor’s journeyman burned before Henry II, and the friendship of the martyrs Gilles and Just Jusberg.",
+    },
+    {
+      slug: "michelet-t11-c6", abbr: "Mich. XI.6", title: "L’école des martyrs", english: "The School of the Martyrs",
+      group: chaptersXI, pages: "chapitre VI, pp. 89–102",
+      summary: "Michelet presents Calvin, the young jurist whose Institutes defended persecuted Protestants in a new French prose, brought by Farel to merry Geneva. Calvin remakes the town into a school of martyrs, sending out books and colporteurs, while Marot’s and Beza’s psalms, set by Goudimel, sustain the persecuted.",
+    },
+    {
+      slug: "michelet-t11-c7", abbr: "Mich. XI.7", title: "Politique des Guises — La guerre — Metz", english: "The Policy of the Guises — The War — Metz",
+      group: chaptersXI, pages: "chapitre VII, pp. 103–116",
+      summary: "Michelet follows the policy of the Guises and Diane from 1548, which he calls folly: Mary Stuart brought to France, Charles V’s arrogance after Muhlberg, the seizure of Metz, Toul and Verdun, and Guise’s defence of Metz, paid for by selling judgeships and restoring Church jurisdictions.",
+    },
+    {
+      slug: "michelet-t11-c8", abbr: "Mich. XI.8", title: "Ronsard — Marie la Sanguinaire — Saint-Quentin", english: "Ronsard — Bloody Mary — Saint-Quentin",
+      group: chaptersXI, pages: "chapitre VIII, pp. 117–134",
+      summary: "Michelet sets Ronsard, the Guises’ court poet, against Rabelais. He then follows Mary Tudor’s marriage to Philip II, the Guises’ Italian war for Pope Paul IV, Coligny’s defence of Saint-Quentin, Montmorency’s defeat and capture, and Guise’s recapture of Calais in 1558.",
+    },
+    {
+      slug: "michelet-t11-c9", abbr: "Mich. XI.9", title: "Persécution — Mort d’Henri II", english: "Persecution — Death of Henry II",
+      group: chaptersXI, pages: "chapitre IX, pp. 135–158",
+      summary: "Michelet argues that French Protestantism had to take up the sword. He traces the founding of the Church of Paris, the psalm-singing at the Pré-aux-Clercs, the rue Saint-Jacques raid, the mercuriale that breaks the Parlement, Henry II’s fatal tournament wound and the first national synod of 1559.",
+    },
+    {
+      slug: "michelet-t11-c10", abbr: "Mich. XI.10", title: "Royauté des Guises sous François II", english: "The Kingship of the Guises under Francis II",
+      group: chaptersXI, pages: "chapitre X, pp. 159–173",
+      summary: "After Henry II’s death the Guises take power through Francis II and Mary Stuart. Michelet portrays the Guises, Catherine and the young queen, shows the king of Navarre betraying the Protestants, and describes Spain’s influence in France and Philip II’s ruinous budget.",
+    },
+    {
+      slug: "michelet-t11-c11", abbr: "Mich. XI.11", title: "Terrorisme des Guises — La Renaudie", english: "The Terrorism of the Guises — La Renaudie",
+      group: chaptersXI, pages: "chapitre XI, pp. 174–192",
+      summary: "In 1560 the Guises rule Paris through the clergy’s hold on the people, and an informer betrays the Paris church. Resistance spreads while the Châtillons and Condé remain obedient. La Renaudie’s plot is betrayed and the court withdraws to Amboise. The chapter ends with his death and the executions.",
+    },
+    {
+      slug: "michelet-t11-c12", abbr: "Mich. XI.12", title: "Mort de François II et chute des Guises", english: "Death of Francis II and Fall of the Guises",
+      group: chaptersXI, pages: "chapitre XII, pp. 193–206",
+      summary: "After Amboise the Guises waver: Catherine, watched by Mary Stuart, forms a timid third party with the Châtillons, L’Hospital becomes chancellor, and Coligny pleads for toleration at Fontainebleau. Lured to Orléans, Navarre is held and Condé condemned, until Francis II’s death in December 1560 breaks the Guises’ power.",
+    },
+    {
+      slug: "michelet-t11-c13", abbr: "Mich. XI.13", title: "Charles IX — Le Triumvirat — Poissy et Pontoise", english: "Charles IX — The Triumvirate — Poissy and Pontoise",
+      group: chaptersXI, pages: "chapitre XIII, pp. 207–231",
+      summary: "Under Charles IX the States of Orléans expose the deficit, and Montmorency joins Guise and Saint-André in the triumvirate. At Pontoise a deputy of the Third proposes taking church property; Michelet argues the clergy turned the Poissy colloquy to its profit, before the Saint-Médard riot and the January edict of 1562.",
+    },
+    {
+      slug: "michelet-t11-c14", abbr: "Mich. XI.14", title: "Intrigue des Guises en Allemagne", english: "The Intrigue of the Guises in Germany",
+      group: chaptersXI, pages: "chapitre XIV, pp. 232–239",
+      summary: "Michelet reads the Guises’ winter journey to Saverne as a deliberate deception: the duke and the cardinal of Lorraine feign Lutheran beliefs and swear to Christopher of Württemberg not to persecute, so that German Protestants will not aid their French brethren while Spain pushes for war.",
+    },
+    {
+      slug: "michelet-t11-c15", abbr: "Mich. XI.15", title: "Massacre de Vassy", english: "The Massacre of Vassy",
+      group: chaptersXI, pages: "chapitre XV, pp. 240–248",
+      summary: "Michelet traces the Guises’ quarrel with the Reformed church of Vassy, near Joinville, to the massacre of 1 March 1562, when the duke’s men attack a service in a barn. Shielded by Montmorency and Spain’s ambassador, Guise enters Paris, and his party adopts Spanish red.",
+    },
+    {
+      slug: "michelet-t11-c16", abbr: "Mich. XI.16", title: "Première guerre de religion", english: "The First War of Religion",
+      group: chaptersXI, pages: "chapitre XVI, pp. 249–273",
+      summary: "Massacres at Vassy and Sens drive the Protestants to arms under Condé and Coligny, while Michelet casts the Guises as the party of the foreigner. Catherine’s parleys sap the rising, Catholic massacres spread, Guise wins at Dreux and Poltrot assassinates him before Orléans.",
+    },
+    {
+      slug: "michelet-t11-c17", abbr: "Mich. XI.17", title: "La paix, et point de paix", english: "Peace, and No Peace",
+      group: chaptersXI, pages: "chapitre XVII, pp. 274–283",
+      summary: "Condé signs the Peace of Amboise (1563), trading the towns’ freedom of worship for the lords’, and Catherine bends to Spain. Michelet denies that any middle party was possible, then follows the murders of Protestants, Mouvans’s killing of Charry and d’Andelot’s wedding near Nancy.",
+    },
+    {
+      slug: "michelet-t11-c18", abbr: "Mich. XI.18", title: "Le duc d’Albe — La seconde guerre civile", english: "The Duke of Alba — The Second Civil War",
+      group: chaptersXI, pages: "chapitre XVIII, pp. 284–293",
+      summary: "With the duke of Alba in the ascendant, Spain pushes France toward repression: the Bayonne interview, edicts against the Protestants, and Alba’s army passing Geneva. Coligny proposes seizing the king, the Protestants besiege Paris, and Montmorency falls at Saint-Denis (1567).",
+    },
+    {
+      slug: "michelet-t11-c19", abbr: "Mich. XI.19", title: "Suite — Conquête de la liberté religieuse", english: "Continuation — The Conquest of Religious Liberty",
+      group: chaptersXI, pages: "chapitre XIX, pp. 294–308",
+      summary: "Michelet turns from Philip II, Don Carlos and Mary Stuart’s fall to the rise of Henry of Anjou, Catherine’s favourite. After the Peace of Longjumeau, Condé and Coligny flee to La Rochelle; Condé is murdered at Jarnac, Coligny is beaten at Montcontour but wins the Peace of Saint-Germain (1570).",
+    },
+    {
+      slug: "michelet-t11-c20", abbr: "Mich. XI.20", title: "Charles IX contre Philippe II", english: "Charles IX against Philip II",
+      group: chaptersXI, pages: "chapitre XX, pp. 309–323",
+      summary: "Michelet portrays Catherine de’ Medici as an Italian scribbler devoted to Henry of Anjou, and Charles IX as a violent, jealous king who loves Marie Touchet. Charles courts England and the Protestants against Philip II, and Coligny comes to court at Blois in 1571.",
+    },
+    {
+      slug: "michelet-t11-c21", abbr: "Mich. XI.21", title: "Coligny à Paris — Occasion de la Saint-Barthélemy", english: "Coligny in Paris — The Occasion of the Saint Bartholomew",
+      group: chaptersXI, pages: "chapitre XXI, pp. 324–342",
+      summary: "Michelet explains why Coligny, ill, bereaved and weary of his own party, trusts Charles IX and comes to Paris. The king backs the Dutch rising and the Navarre marriage, but Catherine and Anjou obstruct him, and Genlis’s defeat before Mons in July 1572 discourages him.",
+    },
+    {
+      slug: "michelet-t11-c22", abbr: "Mich. XI.22", title: "Les noces vermeilles", english: "The Crimson Wedding",
+      group: chaptersXI, pages: "chapitre XXII, pp. 343–357",
+      summary: "Coligny stays in Paris through the summer of 1572 to hold the Protestant cause together while French volunteers fight in Holland. The Guises fill the city with armed men, preachers rage, Navarre marries Marguerite on 18 August, and Anjou, threatened by his brother, plots Coligny’s murder with the Guises.",
+    },
+    {
+      slug: "michelet-t11-c23", abbr: "Mich. XI.23", title: "Blessure de Coligny — Charles IX consent à sa mort", english: "Coligny Wounded — Charles IX Consents to His Death",
+      group: chaptersXI, pages: "chapitre XXIII, pp. 358–371",
+      summary: "On 22 August 1572 Maurevert’s shot wounds Coligny, and Charles IX visits him and promises vengeance. Fearing exposure, Catherine and Anjou send Retz to frighten the king with a Protestant rising, and late on 23 August Charles IX consents to the massacre, which Catherine then half regrets.",
+    },
+    {
+      slug: "michelet-t11-c24", abbr: "Mich. XI.24", title: "Mort de Coligny et massacre du Louvre", english: "Death of Coligny and Massacre of the Louvre",
+      group: chaptersXI, pages: "chapitre XXIV, pp. 372–384",
+      summary: "Before dawn on 24 August 1572 Guise’s men break into Coligny’s lodging. Behme runs the admiral through, and his body is thrown from the window, mutilated and hung at Montfaucon. Marguerite’s memoirs tell how, at the Louvre, Navarre’s gentlemen are slaughtered under Charles IX’s eyes.",
+    },
+    {
+      slug: "michelet-t11-c25", abbr: "Mich. XI.25", title: "Quelle part Paris eut au massacre", english: "What Part Paris Had in the Massacre",
+      group: chaptersXI, pages: "chapitre XXV, pp. 385–393",
+      summary: "Michelet weighs Paris’s share in the massacre. Guise, Tavannes, Nevers and Montpensier direct the killing, the Hôtel de Ville asks the king to stop it, and ruined shopkeepers join in. Captain Charpentier, a professor and Ramus’s rival, has Pierre Ramus murdered on 26 August.",
+    },
+    {
+      slug: "michelet-t11-c26", abbr: "Mich. XI.26", title: "Suite du massacre", english: "The Massacre Continued",
+      group: chaptersXI, pages: "chapitre XXVI, pp. 394–408",
+      summary: "On 25 August the massacre resumes. A Cordelier’s flowering hawthorn and the bells revive the killing, and neighbours and office-seekers murder for gain. Charles IX declares himself its author before the Parlement, the provinces follow unevenly, and the Parlement condemns the dead Coligny.",
+    },
+    {
+      slug: "michelet-t11-contents", abbr: "Mich. XI Table", title: "Table des matières", english: "Volume Contents",
+      group: contentsXI, pages: "pp. 409–416", level: "Row",
+      summary: "The detailed contents of the volume, the preface and chapters I–XXVI, in print order, with the original page references and the printer’s colophon.",
+    },
+  ],
   12: [],
 };
 
@@ -932,21 +1107,21 @@ const collections = {
   8: { id: "tome-8", title: "Histoire de France · Tome VIII", subtitle: "Louis XI and Charles the Bold · complete" },
   9: { id: "tome-9", title: "Histoire de France · Tome IX", subtitle: "The Renaissance · complete" },
   10: { id: "tome-10", title: "Histoire de France · Tome X", subtitle: "The Reformation · complete" },
-  11: { id: "tome-11", title: "Histoire de France · Tome XI", subtitle: "The Wars of Religion" },
+  11: { id: "tome-11", title: "Histoire de France · Tome XI", subtitle: "The Wars of Religion · complete" },
   12: { id: "tome-12", title: "Histoire de France · Tome XII", subtitle: "The League and Henry IV" },
 } as const satisfies Record<Tome, { id: string; title: string; subtitle: string }>;
 
 export const site: ReaderSite = {
   id: ID, name: "Michelet, Histoire de France", shortName: "Michelet",
-  eyebrow: "Jules Michelet · Histoire de France, tomes I–X",
-  lede: "Read the first ten volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
-  credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–X, A. Lacroix &amp; Cie, 1876, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
+  eyebrow: "Jules Michelet · Histoire de France, tomes I–XI",
+  lede: "Read the first eleven volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
+  credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–XI, A. Lacroix &amp; Cie, 1876, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
   corpus: "Michelet’s Histoire de France", searchHint: "Search the drafted volumes in French or English. Accents are optional: try <i>eclair</i> for <i>éclair</i>.",
   searchPlaceholder: "e.g. Juillet, résurrection, Strabon",
   countNote: "The lexicon counts only selected French readings in the first nine paragraphs of the 1869 preface and the first three of Celts and Iberians. It is not a frequency list of the whole history.",
   sides: [{ id: "fr", role: "source", label: "French" }, { id: "en", role: "translation", label: "English", lang: "en" }],
   collections: tomeNumbers.filter(tome => divisions[tome].length).map(tome => collections[tome]),
-  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII, frontIII, bookIVcontinued, bookV, contentsIII, frontIV, bookVcontinued, bookVI, contentsIV, frontV, bookVIend, bookVII, bookVIII, contentsV, frontVI, bookIX, bookX, bookXI, contentsVI, frontVII, bookXIcontinued, bookXII, bookXIII, bookXIV, contentsVII, frontVIII, bookXV, bookXVI, bookXVII, contentsVIII, frontIX, introIX, bookIrenaissance, contentsIX, frontX, chaptersX, contentsX],
+  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII, frontIII, bookIVcontinued, bookV, contentsIII, frontIV, bookVcontinued, bookVI, contentsIV, frontV, bookVIend, bookVII, bookVIII, contentsV, frontVI, bookIX, bookX, bookXI, contentsVI, frontVII, bookXIcontinued, bookXII, bookXIII, bookXIV, contentsVII, frontVIII, bookXV, bookXVI, bookXVII, contentsVIII, frontIX, introIX, bookIrenaissance, contentsIX, frontX, chaptersX, contentsX, frontXI, chaptersXI, contentsXI],
   works: tomeNumbers.flatMap(tome => divisions[tome].map(({ pages, level = "Paragraph", ...division }) => ({
     ...division, collection: collections[tome].id, levels: [{ name: level, list: true, opening: true }],
     sources: { fr: `${edition(tome)} ${roman[tome]}, ${pages}.`, en: english },
