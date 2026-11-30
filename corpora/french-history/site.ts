@@ -19,7 +19,7 @@ const frontIV = "Tome IV · Pièces liminaires · Front matter";
 const bookVcontinued = "Livre V (suite) · 1305–1328";
 const bookVI = "Livre VI · 1328–1364";
 const contentsIV = "Tome IV · Table des matières · Contents";
-const roman: Record<Tome, string> = { 1: "I", 2: "II", 3: "III", 4: "IV" };
+const roman: Record<Tome, string> = { 1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII" };
 const edition = "Jules Michelet, Histoire de France, nouvelle édition, revue et augmentée (Paris: Librairie internationale, A. Lacroix & Cie, 1876), tome";
 const english = "AI-assisted English draft made from the facing French for this reader; awaiting independent human review.";
 
@@ -279,6 +279,10 @@ const divisions: Readonly<Record<Tome, readonly Division[]>> = {
       summary: "The detailed contents of the volume, from Livre V, chapter III, through Livre VI, in print order, with the printer’s colophon. The transcription gives the page references only as links, so they are not shown.",
     },
   ],
+  5: [],
+  6: [],
+  7: [],
+  8: [],
 };
 
 const collections = {
@@ -286,6 +290,10 @@ const collections = {
   2: { id: "tome-2", title: "Histoire de France · Tome II", subtitle: "From Louis the Pious to Philip Augustus · complete" },
   3: { id: "tome-3", title: "Histoire de France · Tome III", subtitle: "From Philip Augustus to Philip the Fair · complete" },
   4: { id: "tome-4", title: "Histoire de France · Tome IV", subtitle: "From Philip the Fair to John the Good · complete" },
+  5: { id: "tome-5", title: "Histoire de France · Tome V", subtitle: "Charles V and Charles VI · in progress" },
+  6: { id: "tome-6", title: "Histoire de France · Tome VI", subtitle: "Agincourt and Joan of Arc · in progress" },
+  7: { id: "tome-7", title: "Histoire de France · Tome VII", subtitle: "From Charles VII to the League of the Public Weal · in progress" },
+  8: { id: "tome-8", title: "Histoire de France · Tome VIII", subtitle: "Louis XI and Charles the Bold · in progress" },
 } as const satisfies Record<Tome, { id: string; title: string; subtitle: string }>;
 
 export const site: ReaderSite = {

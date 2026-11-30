@@ -131,3 +131,11 @@ test("reads tome IV's notes and rejoins the ending its transcription leaves outs
   expect([...legacyIV(noteIV("1860.]"))]).toEqual([["421", ["Perrens, c. XIV, 1860.]"]]]);
   expect(() => legacyIV(noteIV("1861.]"))).toThrow("Endnote 421: stray text");
 });
+
+test("leaves out tome V's links to the transcriber's translations and the translations themselves", () => {
+  const td = '<a id="tradtag1" name="tradtag1"></a><a href="#trad1"><span class="smaller">[TD-1]</span></a>';
+  const translations = `<h2>Traductions effectuées lors de la préparation de ce fichier.</h2>
+    <p><a id="trad1" name="trad1"></a><b><a href="#tradtag1">TD-1</a></b>: «à peine quarante chevaux»</p>`;
+  expect([...extract(start("50", `: «Vix quadraginta caballos.${td}» Wals.`) + translations)]).toEqual([["50", [": «Vix quadraginta caballos.» Wals."]]]);
+  expect(() => extract(start("50", ": Une note.") + translations + "<p>Une suite.</p>")).toThrow("Translations: unexpected block");
+});

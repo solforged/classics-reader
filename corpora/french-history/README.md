@@ -8,6 +8,10 @@ Jules Michelet, *Histoire de France*, nouvelle édition, revue et augmentée (Pa
 | II | [#43321](https://www.gutenberg.org/files/43321/43321-h/43321-h.htm) | 10 divisions, 796 rows | 515 | complete |
 | III | [#20415](https://www.gutenberg.org/files/20415/20415-h/20415-h.htm) | 8 divisions, 701 rows | 390 | complete |
 | IV | [#22552](https://www.gutenberg.org/files/22552/22552-h/22552-h.htm) | 9 divisions, 805 rows | 452 | complete |
+| V | [#41967](https://www.gutenberg.org/files/41967/41967-h/41967-h.htm) | 10 divisions, 863 rows | 451 | none yet |
+| VI | [#42186](https://www.gutenberg.org/files/42186/42186-h/42186-h.htm) | 10 divisions, 880 rows | 568 | none yet |
+| VII | [#42694](https://www.gutenberg.org/files/42694/42694-h/42694-h.htm) | 11 divisions, 737 rows | 491 | none yet |
+| VIII | [#43311](https://www.gutenberg.org/files/43311/43311-h/43311-h.htm) | 14 divisions, 969 rows | 456 | none yet |
 
 The HTML files match the SHA-256 hashes in [sources.ts](sources.ts). We have not collated them against images of the printings.
 
