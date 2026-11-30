@@ -93,7 +93,7 @@ export const CONLLU_SHA: Readonly<Record<MuqUnit, string>> = {
 };
 
 /** SHA-256 of data/units.json. */
-export const UNITS_SHA = "29fd89c7cb058cedc8659c69e754234e5fb2b8b573e1717fdb7cddfd491f4a0c";
+export const UNITS_SHA = "64d3a7c196812597463b5ae7d7513cacc66a6a2d0ae675cdd072e0e819f3e1b7";
 
 /** SHA-256 of data/wiktionary.json. */
 export const WIKTIONARY_SHA = "0b1282f33ea4ffbe5ff55232d31a969c7a000b85340ef83395b141869949ead5";

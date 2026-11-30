@@ -99,7 +99,7 @@ export const WORKS: readonly WorkSpec[] = [
     opening: { line: 1143, level: 3 },
   },
   {
-    slug: "discussion-3", titleEn: "Third Discussion: The Temperate Zones and the Effect of the Air on Skin Colour",
+    slug: "discussion-3", titleEn: "Third Discussion: The Temperate Zones and the Effect of the Air on Skin Color",
     first: 2188, last: 2295, opening: { line: 2188, level: 3 },
   },
   {
@@ -124,6 +124,13 @@ export const WORKS: readonly WorkSpec[] = [
 const LEAKED_FOOTNOTES: readonly { line: number; text: string }[] = [
   { line: 2918, text: "[1] وعراف اليمامة هو رباح بن عجلة وعراف نجد الأبلق الأسدي." },
 ];
+
+/**
+ * Shamela line 2062 ("# الإقليم السابع") starts a new "# " line mid-sentence after "...وبقيتها في" (discussion-2.85),
+ * mistaking the closing phrase for a zone heading. Keeping it as its own row preserves CoNLL-U alignment, while marking
+ * it `continues` suppresses a spurious paragraph mark before the lowercase continuation.
+ */
+const CONTINUING_LINES = new Set([2062]);
 
 const HEADING = /^### (\|{1,4}) (.*)$/u;
 const PAGE = /PageV\d+P\d+/gu;
@@ -334,7 +341,7 @@ export function parseOpenITI(markdown: string): OitiWork[] {
           pid: `${spec.slug}.${n}`, work: spec.slug, n, kind: draft.kind, text: piece, source: [draft.first, draft.last],
           ...(draft.kind === "head" ? { level: draft.level! } : {}),
           ...(draft.kind === "verse" ? { lines: draft.lines } : {}),
-          ...(k > 0 ? { continues: true as const } : {}),
+          ...(k > 0 || CONTINUING_LINES.has(draft.first) ? { continues: true as const } : {}),
         });
       });
       at++;
