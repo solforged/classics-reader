@@ -6,12 +6,15 @@ Jules Michelet, *Histoire de France*, nouvelle édition, revue et augmentée (Pa
 |---|---|---|---|---|
 | I | [#47969](https://www.gutenberg.org/files/47969/47969-h/47969-h.htm) | 15 divisions, 1,004 rows | 318 | complete |
 | II | [#43321](https://www.gutenberg.org/files/43321/43321-h/43321-h.htm) | 10 divisions, 796 rows | 515 | complete |
+| III | [#20415](https://www.gutenberg.org/files/20415/20415-h/20415-h.htm) | 8 divisions, 701 rows | 390 | none yet |
 
 The HTML files match the SHA-256 hashes in [sources.ts](sources.ts). We have not collated them against images of the printings.
 
 Tome I covers the preliminaries and publisher’s lists; the *Préface de 1869* and its contents; Livre I, chapters I–IV, and Livre II, chapters I–II, with all five supplements; and the volume contents and printer’s colophon. The advertised *Histoire de la Révolution française* is a separate work.
 
 Tome II opens with Livre II, chapitre III, “Suite du chapitre II”, which continues tome I. It then has Livre III, *Tableau de la France*, and its supplement on the Colliberts and Cagots; Livre IV, chapters I–V (1000–1180); and the volume contents.
+
+Tome III continues Livre IV with chapters VI–VIII (1180–1270) and a supplement, then opens Livre V with chapters I–II (1270–1304) before the volume contents. [The review record](REVIEW.md) lists what its older transcription changed.
 
 ## Read and cite
 

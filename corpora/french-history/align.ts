@@ -28,18 +28,18 @@ const numbers = (s: string) => Array.from(s.matchAll(/\[(\d+)\]/gu), m => m[1]!)
 const sameOrder = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((s, i) => s === b[i]);
 
 /** Read numbered calls, not the printed page-and-note cross-reference that also links to note 139. */
-export function extractNoteCalls($: CheerioAPI): string[] {
-  const markers = new Set($('[id^="footnotetag"], [name^="footnotetag"]').toArray());
+export function extractNoteCalls($: CheerioAPI, prefix: "footnote" | "note" = "footnote"): string[] {
+  const markers = new Set($(`[id^="${prefix}tag"], [name^="${prefix}tag"]`).toArray());
   const calls: string[] = [];
-  for (const link of $('a[href^="#footnote"]:not([href^="#footnotetag"])').toArray()) {
+  for (const link of $(`a[href^="#${prefix}"]:not([href^="#${prefix}tag"])`).toArray()) {
     const href = $(link).attr("href")!;
     const label = $(link).text().trim();
     if (href === "#footnote139" && label === "1") continue;
-    const n = /^#footnote([1-9]\d*)$/u.exec(href)?.[1];
+    const n = new RegExp(`^#${prefix}([1-9]\\d*)$`, "u").exec(href)?.[1];
     const marker = $(link).prev("a");
     const name = marker.attr("name");
-    if (!n || label !== `[${n}]` || (marker.attr("id") ?? name) !== `footnotetag${n}` ||
-        (name !== undefined && name !== `footnotetag${n}`) || !markers.delete(marker[0]!)) {
+    if (!n || label !== `[${n}]` || (marker.attr("id") ?? name) !== `${prefix}tag${n}` ||
+        (name !== undefined && name !== `${prefix}tag${n}`) || !markers.delete(marker[0]!)) {
       throw new Error(`Malformed French note call: ${href} (${label})`);
     }
     calls.push(n);

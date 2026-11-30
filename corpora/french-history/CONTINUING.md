@@ -14,3 +14,5 @@ The [reading and editorial guide](README.md) covers the edition, citations and r
 ## Add a tome
 
 Pin the Gutenberg HTML in `TOMES` in [sources.ts](sources.ts) and run `bun run fetch`. Add its print divisions, French rubrics and note count to `layouts` in [volume.ts](volume.ts). Selectors match the elements, with their page anchors, that open each division. Then add its roman numeral, collection and translated divisions to [site.ts](site.ts). `bun run data` stops if the transcription contains markup the extractor does not recognize, rather than silently dropping text. The 1876 tome numbers do not match Gutenberg’s ten-volume *Moyen Âge* edition (#38243 and following), which is a different edition.
+
+Older transcriptions, such as tome III’s, differ in encoding, license blocks and endnote markup. Mark them `legacy` in their layout.

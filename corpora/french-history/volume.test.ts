@@ -119,7 +119,7 @@ test("rejects unaccounted-for text, markup, and section boundaries instead of dr
   expect(() => extract(fixture.replace("C<sup>ie</sup>", "C<abbr>ie</abbr>"))).toThrow("unexpected <abbr>");
   expect(() => extract(fixture.replace("(p. ii)", "A printed sentence."))).toThrow("unexpected page marker");
   expect(() => extract(fixture.replace("CELTES ET IBÈRES</h3>", "UN AUTRE TITRE</h3>"))).toThrow("expected metadata heading");
-  expect(() => extract(fixture.replace('id="eclair1_1"', 'id="other"'))).toThrow("unexpected <h4>");
+  expect(() => extract(fixture.replace('id="eclair1_1"', 'id="other"'))).toThrow("michelet-t1-l1-c1-supplement: expected h4:has(#eclair1_1)");
   expect(() => extract(fixture.replace("alt=\"Décoration\" /></div>", "alt=\"Décoration\" />Une légende.</div>"))).toThrow("unexpected ornament content");
   expect(() => extract(fixture.replace("<div>*** END", "<p>Un épilogue.</p><div>*** END"))).toThrow("expected the terminal Notes block");
 });
@@ -172,4 +172,49 @@ test("splits tome II at its own rubrics, skipping navigation anchors and keeping
   expect(() => extractVolume(load(tomeII.replace('<a id="l4c1" name="l4c1"></a>', '<a id="l4c1">Texte</a>')), 2))
     .toThrow("expected metadata heading");
   expect(() => extractVolume(load(tomeII), 1)).toThrow("PG 47969: unexpected Gutenberg wrapper");
+});
+
+// Tome III's 2007 transcription: license blocks in <pre>, unlabeled rubrics in <h4>, a
+// transcriber's note, a paragraph without its <p>, and endnotes as trailing body paragraphs.
+const head = (slug: string, tags: string[], n: string) => layouts[3].headings[slug]!
+  .map((text, i) => `<${tags[i] ?? "h4"}>${text}${i === tags.length - 1 ? page(n) : ""}</${tags[i] ?? "h4"}>`).join("\n");
+const tomeIII = `<pre>The Project Gutenberg EBook of Histoire de France
+Release Date: January 22, 2007 [EBook #20415]
+*** START OF THIS PROJECT GUTENBERG EBOOK HISTOIRE DE FRANCE ***
+Produced by volunteers.</pre>
+<p>[Notes au lecteur de ce fichier digital.<br>Un guillemet a été retiré.]</p>
+<h1>HISTOIRE<br>DE FRANCE</h1><p class="p2"> </p><h3>TOME TROISIÈME</h3><h6>1876</h6>
+${head("michelet-t3-l4-c6", ["h1", "h3"], "001")}
+<p>La face du ${page("002")} monde.</p>
+La mort d'Henri II fut un malheur pour Philippe; elle<a id="notetag1" name="notetag1"></a><a href="#note1">[1]</a>.
+${head("michelet-t3-l4-c7", ["h3"], "059")}<p>Voilà le pape.</p>
+${head("michelet-t3-l4-c8", ["h3"], "116")}<p>Saint Louis.</p>
+${head("michelet-t3-l4-supplement", ["h3"], "196")}<p class="poem">Un vers,<br>un autre.</p>
+${head("michelet-t3-l5-c1", ["h2"], "235")}<p>Le fils de saint Louis.</p>
+${head("michelet-t3-l5-c2", ["h3"], "263")}<p>Philippe le Bel.</p><h3>FIN DU TROISIÈME VOLUME.</h3>
+<h2>TABLE DES MATIÈRES</h2>${page("335")}<h3>CHAPITRE VI</h3>
+<p class="index"><a href="#page001">Situation du monde.</a><br>
+<span class="index-5"><a href="#page031">1187. Prise de Jérusalem.</a></span><br></p>
+<h6>PARIS. &mdash; IMPRIMERIE MODERNE.</h6>
+<p><a id="note1" name="note1"></a><b>Note 1:</b> Une note.<a href="#notetag1">(retour)</a></p>
+<pre>End of the Project Gutenberg EBook of Histoire de France, by Jules Michelet</pre>`;
+
+test("reads tome III's legacy transcription without its editorial matter or endnotes", () => {
+  const volume = extractVolume(load(tomeIII), 3);
+  expect(volume.map(section => [section.slug, section.rows.map(row => row.fr)])).toEqual([
+    ["michelet-t3-front", ["HISTOIRE\nDE FRANCE", "TOME TROISIÈME", "1876"]],
+    ["michelet-t3-l4-c6", ["La face du monde.", "La mort d'Henri II fut un malheur pour Philippe; elle[1]."]],
+    ["michelet-t3-l4-c7", ["Voilà le pape."]],
+    ["michelet-t3-l4-c8", ["Saint Louis."]],
+    ["michelet-t3-l4-supplement", ["Un vers,\nun autre."]],
+    ["michelet-t3-l5-c1", ["Le fils de saint Louis."]],
+    ["michelet-t3-l5-c2", ["Philippe le Bel.", "FIN DU TROISIÈME VOLUME."]],
+    ["michelet-t3-contents", [
+      "TABLE DES MATIÈRES", "CHAPITRE VI", "Situation du monde.", "1187. Prise de Jérusalem.", "PARIS. — IMPRIMERIE MODERNE.",
+    ]],
+  ]);
+  expect(() => extractVolume(load(tomeIII.replace("La mort d'Henri", "La vie d'Henri")), 3)).toThrow("unexpected text");
+  expect(() => extractVolume(load(tomeIII.replace("[Notes au lecteur", "[Note")), 3)).toThrow("missing transcriber's note");
+  expect(() => extractVolume(load(tomeIII.replace("[EBook #20415]", "[EBook #20416]")), 3)).toThrow("unexpected Gutenberg wrapper");
+  expect(() => extractVolume(load(tomeIII.replace("<h6>PARIS", "<div>PARIS").replace("MODERNE.</h6>", "MODERNE.</div>")), 3)).toThrow();
 });

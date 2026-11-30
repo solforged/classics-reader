@@ -136,3 +136,9 @@ test("publishes only drafted sections, still checking the calls of the rest", ()
   expect(() => run({ ...published, englishNotes: JSON.stringify(rest), noteCalls: ["6", "5", "139"] }))
     .toThrow(`${chapter}: [5] does not match the French note-call anchors`);
 });
+
+test("reads tome III's note-call anchors under their own prefix", () => {
+  const html = '<p>A<a id="notetag1" name="notetag1"></a><a href="#note1">[1]</a>.</p><p><a id="note1"></a>Note.<a href="#notetag1">(retour)</a></p>';
+  expect(extractNoteCalls(load(html), "note")).toEqual(["1"]);
+  expect(() => extractNoteCalls(load(html.replace(">[1]<", ">[2]<")), "note")).toThrow("Malformed French note call");
+});

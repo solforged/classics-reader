@@ -5,7 +5,7 @@ import { extractEndnotes } from "./endnotes";
 const start = (n: string, text: string) => `<p><a id="footnote${n}" name="footnote${n}"></a>
   <b><a href="#footnotetag${n}">${n}</a></b>${text}</p>`;
 const section = (html: string) => `<div class="footnote">${html}</div>`;
-const extract = (html: string) => extractEndnotes(load(section(html)));
+const extract = (html: string) => extractEndnotes(load(section(html)), 1);
 
 test("keeps printed IDs, every continuation, and inline source content", () => {
   const $ = load(`<p>À Westminster<a id="footnotetag139"></a><a href="#footnote139">[139]</a>.</p>
@@ -20,8 +20,8 @@ test("keeps printed IDs, every continuation, and inline source content", () => {
     ["139", [": Édouard Ier la fit placer, en 1300, à Westminster.", "Voy. les Éclaircissements.", "Œuvre & citation «φ\u1f71ος»."]],
     ["7", [". Un autre texte."]],
   ];
-  expect([...extractEndnotes($)]).toEqual(expected);
-  expect([...extractEndnotes($)]).toEqual(expected); // Do not consume markers in the shared DOM.
+  expect([...extractEndnotes($, 1)]).toEqual(expected);
+  expect([...extractEndnotes($, 1)]).toEqual(expected); // Do not consume markers in the shared DOM.
 });
 
 test("preserves verse and epigraph breaks, including after a colon-only start (151, 185)", () => {
@@ -101,5 +101,22 @@ test("rejects stray blocks and unconsumed note markers", () => {
   expect(() => extract(n + "Texte hors paragraphe.")).toThrow("stray text");
   expect(() => extract(n + '<p>Une suite <a id="footnote4"></a>mal rattachée.</p>')).toThrow("Stray endnote marker: footnote4");
   expect(() => extract(n + '<p>Une suite <a href="#footnotetag4">4</a>.</p>')).toThrow("Stray endnote marker: #footnotetag4");
-  expect(() => extractEndnotes(load(section(n) + start("4", ": Hors des notes.")))).toThrow("Stray endnote marker: footnote4");
+  expect(() => extractEndnotes(load(section(n) + start("4", ": Hors des notes.")), 1)).toThrow("Stray endnote marker: footnote4");
+});
+
+// Tome III (2007 transcription): body-level notes labeled "Note N:", with an optional "(retour)" link.
+const legacy = (html: string) => extractEndnotes(load(`<p>Texte<a id="notetag1" name="notetag1"></a><a href="#note1">[1]</a>
+  <a id="notetag2" name="notetag2"></a><a href="#note2">[2]</a>.</p>${html}<pre>End of the Project Gutenberg EBook</pre>`), 3);
+const note = (n: string, text: string) => `<p><a id="note${n}" name="note${n}"></a>\n<b>Note ${n}:</b> ${text}</p>`;
+
+test("reads legacy notes, their continuations and verse, without labels or backlinks", () => {
+  expect([...legacy(note("1", "Une note.") + note("2", "Une autre:") + `<div class="poem"><p>Un vers,<br>un autre.</p></div>
+    <p><span class="left40">(Virg.)<a href="#notetag2">(retour)</a></span></p>`)]).toEqual([
+    ["1", ["Une note."]],
+    ["2", ["Une autre:", "Un vers,\nun autre.", "(Virg.)"]],
+  ]);
+  expect(() => legacy(note("1", 'Une note.<a href="#notetag2">(retour)</a>') + note("2", "Une autre."))).toThrow("Endnote 1: invalid backlink");
+  expect(() => legacy(note("1", 'Une <a href="#notetag1">(retour)</a> note.') + note("2", "Une autre."))).toThrow("Endnote 1: invalid backlink");
+  expect(() => legacy(note("1", "Une note.").replace("Note 1:", "Note 2:") + note("2", "Une autre."))).toThrow("malformed anchor or label");
+  expect(() => legacy(note("1", "Une note.") + note("1", "Encore."))).toThrow("Duplicate endnote 1");
 });

@@ -11,7 +11,7 @@ const bookIIcontinued = "Livre II (suite) · Les Carlovingiens";
 const bookIII = "Livre III · Tableau de la France";
 const bookIV = "Livre IV · 1000–1180";
 const contentsII = "Tome II · Table des matières · Contents";
-const roman: Record<Tome, string> = { 1: "I", 2: "II" };
+const roman: Record<Tome, string> = { 1: "I", 2: "II", 3: "III" };
 const edition = "Jules Michelet, Histoire de France, nouvelle édition, revue et augmentée (Paris: Librairie internationale, A. Lacroix & Cie, 1876), tome";
 const english = "AI-assisted English draft made from the facing French for this reader; awaiting independent human review.";
 
@@ -169,11 +169,13 @@ const divisions: Readonly<Record<Tome, readonly Division[]>> = {
       summary: "The detailed contents of the volume, from the end of Livre II through Livre IV and the supplement, in print order, with the original page references and the printer’s colophon.",
     },
   ],
+  3: [],
 };
 
 const collections = {
   1: { id: "tome-1", title: "Histoire de France · Tome I", subtitle: "From the Celts to the Carolingians · complete" },
   2: { id: "tome-2", title: "Histoire de France · Tome II", subtitle: "From Louis the Pious to Philip Augustus · complete" },
+  3: { id: "tome-3", title: "Histoire de France · Tome III", subtitle: "From Philip Augustus to Philip the Fair · in progress" },
 } as const satisfies Record<Tome, { id: string; title: string; subtitle: string }>;
 
 export const site: ReaderSite = {
@@ -185,7 +187,7 @@ export const site: ReaderSite = {
   searchPlaceholder: "e.g. Juillet, résurrection, Strabon",
   countNote: "The lexicon counts only selected French readings in the first nine paragraphs of the 1869 preface and the first three of Celts and Iberians. It is not a frequency list of the whole history.",
   sides: [{ id: "fr", role: "source", label: "French" }, { id: "en", role: "translation", label: "English", lang: "en" }],
-  collections: tomeNumbers.map(tome => collections[tome]),
+  collections: tomeNumbers.filter(tome => divisions[tome].length).map(tome => collections[tome]),
   groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII],
   works: tomeNumbers.flatMap(tome => divisions[tome].map(({ pages, level = "Paragraph", ...division }) => ({
     ...division, collection: collections[tome].id, levels: [{ name: level, list: true, opening: true }],
