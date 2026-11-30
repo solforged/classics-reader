@@ -11,7 +11,7 @@ import { readAgdt, type AgdtWord } from "../../../../packs/grc/build/agdt";
 import { searchKey } from "../../../../packs/grc/spelling";
 import { CACHE, cached } from "../../common";
 import { TAG_PATCHES } from "../annotation";
-import { alignBook, books, glauxBooks, repairWord } from "../build";
+import { alignBook, books, emptyUsed, glauxBooks, repairWord } from "../build";
 import { REVIEW_SOURCES } from "../sources";
 
 const OUT = join(CACHE, "..", "..", "homer-review");
@@ -135,7 +135,7 @@ for (const [poem, book] of books()) {
     }
     const key = `${poem.abbr} ${book}.${line.n} ${word.surface}`;
     const patches = TAG_PATCHES[key];
-    const repaired = repairWord(key, word.tokens, { patches: new Set(), fixes: new Set(), classes: new Set() });
+    const repaired = repairWord(key, word.tokens, emptyUsed());
     for (const [k, token] of word.tokens.entries()) {
       compared++;
       const ours = repaired[k]!;
