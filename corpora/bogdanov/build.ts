@@ -62,10 +62,13 @@ const wikt = new Wiktionary(wiktText, { fold: pack.fold, lemmasOnly: true });
 const wiktFallback = new Wiktionary(wiktText, { fold: pack.fold });
 const glossary = buildGlossary(pack.fold);
 
-/** Small table repairing UDPipe lemmatization quirks (e.g. pluralia tantum путы, fleeting vowel мох). */
+/** Small table repairing UDPipe lemmatization quirks (e.g. pluralia tantum путы, fleeting vowel мох, Ле-Шателье). */
 const LEMMA_ALIASES: Readonly<Record<string, string>> = {
   "пут": "путы",
   "мх": "мох",
+  "ле-шателое": "Ле-Шателье",
+  "ле-шатяеуье": "Ле-Шателье",
+  "ле-шатьть": "Ле-Шателье",
 };
 /** UDPipe feature errors by lemma: [wrong, right] in the feature string. Мах is Ernst Mach, tagged a zoonym. */
 const MORPH_FIXES: Readonly<Record<string, readonly [string, string]>> = {
@@ -281,6 +284,14 @@ for (const plan of TEKTOLOGY_WORKS) {
         } else if (!isEditorialNote(nid)) {
           throw new Error(`${unit} par ${block.n}: note ${nid} is neither translated nor listed as editorial`);
         }
+      }
+      const trKey = `${plan.slug}:${block.n}`;
+      const trNote = tektNotes.get(trKey);
+      if (trNote) {
+        const nid = `tr-${plan.slug}-${block.n}`;
+        usedTektNotes.add(trKey);
+        workNotes[nid] = `<p>${esc(trNote)}</p>`;
+        noteKeys.push(nid);
       }
       rows.push({
         id,

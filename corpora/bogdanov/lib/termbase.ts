@@ -66,6 +66,7 @@ export const TERMS: readonly Term[] = [
   },
   {
     ru: /(?<!\p{L})комплекс/iu, en: /complex/i, term: "комплекс", rendering: "complex", source: "both",
+    glossary: { head: "ко́мплекс", pos: "noun", gloss: "complex (in Tektology): any organized whole or combination of elements, activities and resistances" },
   },
   {
     ru: /(?<!\p{L})нейтральн\p{L}* комплекс/iu, en: /neutral complex/i, term: "нейтральный комплекс", rendering: "neutral complex", source: "both",
@@ -203,6 +204,7 @@ export const TERMS: readonly Term[] = [
   },
   {
     ru: /(?<!\p{L})схожден/iu, en: /converg/i, term: "схождение", rendering: "convergence", source: "both",
+    glossary: { head: "схожде́ние", pos: "noun", gloss: "convergence (in Tektology): the drawing together of forms in a similar environment or through counter-differentiation" },
     // Tekt. 6.92: «схождение вниз», the Latin sense of «degressio» (a going down).
     except: ["tektology-6:92"],
   },
@@ -229,6 +231,7 @@ export const TERMS: readonly Term[] = [
   },
   {
     ru: /(?<!\p{L})скелетн/iu, en: /skelet/i, term: "скелетная (форма)", rendering: "skeletal (form)", source: "Gorelik",
+    glossary: { head: "скеле́тный", pos: "adjective", gloss: "skeletal (in Tektology): belonging to degression, where a lower, more stable complex fixes and protects a higher, more plastic one" },
   },
   {
     ru: /(?<!\p{L})организационн\p{L}* диалектик/iu, en: /organizational dialectic/i,
