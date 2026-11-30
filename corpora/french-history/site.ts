@@ -50,6 +50,10 @@ const contentsX = "Tome X · Table des matières · Contents";
 const frontXI = "Tome XI · Pièces liminaires · Front matter";
 const chaptersXI = "Tome XI · Chapitres I–XXVI · 1547–1572";
 const contentsXI = "Tome XI · Table des matières · Contents";
+const frontXII = "Tome XII · Pièces liminaires · Front matter";
+const chaptersXII = "Tome XII · Chapitres I–XXV · 1573–1598";
+const endXII = "Tome XII · Conclusion et notes";
+const contentsXII = "Tome XII · Table des matières · Contents";
 const roman: Record<Tome, string> = { 1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII", 9: "IX", 10: "X", 11: "XI", 12: "XII" };
 // Tomes XII–XVIII of the edition are dated 1877 on their title pages.
 const edition = (tome: Tome) => `Jules Michelet, Histoire de France, nouvelle édition, revue et augmentée (Paris: Librairie internationale, A. Lacroix & Cie, ${tome >= 12 && tome <= 18 ? 1877 : 1876}), tome`;
@@ -187,6 +191,28 @@ export const englishHeadings: Record<string, readonly string[]> = {
   "michelet-t11-c24": ["CHAPTER XXIV\nDEATH OF COLIGNY AND MASSACRE OF THE LOUVRE\n22-26 August 1572"],
   "michelet-t11-c25": ["CHAPTER XXV\nWHAT PART PARIS HAD IN THE MASSACRE\nAugust 1572"],
   "michelet-t11-c26": ["CHAPTER XXVI\nTHE MASSACRE CONTINUED\nAugust, September and October 1572"],
+  "michelet-t12-c1": ["HISTORY\nOF FRANCE", "CHAPTER ONE\nTHE MORROW OF THE SAINT BARTHOLOMEW.—TRIUMPH OF CHARLES IX\n1573-1574"],
+  "michelet-t12-c2": ["CHAPTER II\nEND OF CHARLES IX\n1573-1574"],
+  "michelet-t12-c3": ["CHAPTER III\nTHE SCIENCES BEFORE THE SAINT BARTHOLOMEW\n1573-1574"],
+  "michelet-t12-c4": ["CHAPTER IV\nDECLINE OF THE CENTURY. TRIUMPH OF DEATH\n1573-1574"],
+  "michelet-t12-c5": ["CHAPTER V\nHENRY III\n1574-1576"],
+  "michelet-t12-c6": ["CHAPTER VI\nTHE LEAGUE\n1576"],
+  "michelet-t12-c7": ["CHAPTER VII\nTHE LEAGUE FAILS AT THE STATES OF BLOIS\n1576-1577"],
+  "michelet-t12-c10": ["CHAPTER X\nTHE LEAGUE BREAKS OUT\n1583-1586"],
+  "michelet-t12-c11": ["CHAPTER XI\nTHE CONSPIRACIES OF RHEIMS.—DEATH OF MARY STUART\n1584-1587"],
+  "michelet-t12-c12": ["CHAPTER XII\nHENRY III IS FORCED TO ANNIHILATE HIMSELF\n1587"],
+  "michelet-t12-c13": ["CHAPTER XIII\nTHE KING OF SPAIN HAS THE BARRICADES OF PARIS MADE\nMay 1588"],
+  "michelet-t12-c15": ["CHAPTER XV\nTHE KING, GUISE AND PARIS DURING THE EXPEDITION OF THE ARMADA\nMay-August 1588."],
+  "michelet-t12-c16": ["CHAPTER XVI\nTHE LEAGUE AT THE STATES OF BLOIS August-December 1588"],
+  "michelet-t12-c17": ["CHAPTER XVII\nDEATH OF HENRI DE GUISE\nDecember 1588"],
+  "michelet-t12-c19": ["CHAPTER XIX\nHENRY AND THE KING OF NAVARRE BESIEGE PARIS.\nDEATH OF HENRY III.\n1589"],
+  "michelet-t12-c20": ["CHAPTER XX\nHENRY IV—ARQUES AND IVRY\n1589-1590"],
+  "michelet-t12-c21": ["CHAPTER XXI\nTHE SIEGE OF PARIS\n1590-1592"],
+  "michelet-t12-c22": ["CHAPTER XXII\nMISCARRIAGE OF THE SIXTEEN AND OF SPAIN—THE SIEGE OF ROME\n1591-1592"],
+  "michelet-t12-c23": ["CHAPTER XXIII\nMONTAIGNE.—THE MÉNIPPÉE.—THE ABJURATION\n1592-1593"],
+  "michelet-t12-c24": ["CHAPTER XXIV\nTHE ENTRY INTO PARIS\nMarch 1594"],
+  "michelet-t12-c25": ["CHAPTER XXV\nPEACE WITH SPAIN.—EDICT OF NANTES\n1596-1598"],
+  "michelet-t12-conclusion": ["CONCLUSION\nOF THE HISTORY OF THE 16TH CENTURY"],
 };
 
 type Division = Pick<WorkInfo, "slug" | "abbr" | "title" | "english" | "summary" | "group"> & {
@@ -1093,7 +1119,153 @@ const divisions: Readonly<Record<Tome, readonly Division[]>> = {
       summary: "The detailed contents of the volume, the preface and chapters I–XXVI, in print order, with the original page references and the printer’s colophon.",
     },
   ],
-  12: [],
+  12: [
+    {
+      slug: "michelet-t12-front", abbr: "Mich. XII Lim.", title: "Pièces liminaires", english: "Front Matter",
+      group: frontXII, pages: "unnumbered front matter", level: "Row",
+      summary: "The title page of the twelfth volume of this revised and enlarged 1876 edition, printed in 1877.",
+    },
+    {
+      slug: "michelet-t12-c1", abbr: "Mich. XII.1", title: "Le lendemain de la Saint-Barthélemy — Triomphe de Charles IX", english: "The Morrow of the Saint Bartholomew — Triumph of Charles IX",
+      group: chaptersXII, pages: "chapitre I, pp. 1–13",
+      summary: "In the months after the Saint Bartholomew, Europe courts the house of France: Elizabeth stands godmother, William the Silent seeks Charles IX’s protection, Anjou seeks the Polish crown. Michelet argues that policy replaces religion, while Charles IX, Guise, Rome and Philip II dispute the credit for premeditation.",
+    },
+    {
+      slug: "michelet-t12-c2", abbr: "Mich. XII.2", title: "Fin de Charles IX", english: "End of Charles IX",
+      group: chaptersXII, pages: "chapitre II, pp. 14–39",
+      summary: "Haunted and isolated after the massacre, Charles IX watches La Rochelle defeat his army, the Nassaus fail and the Protestant South demand guarantees. Michelet praises the republican ideas of Languedoc and Hotman’s Franco-Gallia, then recounts Catherine’s repression of the Politiques’ plot and Charles’s death in May 1574.",
+    },
+    {
+      slug: "michelet-t12-c3", abbr: "Mich. XII.3", title: "Des sciences avant la Saint-Barthélemy", english: "The Sciences before the Saint Bartholomew",
+      group: chaptersXII, pages: "chapitre III, pp. 40–51",
+      summary: "Turning back from the massacres, Michelet traces the sixteenth century’s sciences of life: Paracelsus’s chemistry, the anatomy of Vesalius in Paris, Servetus’s discovery of the pulmonary circulation, and Rabelais, whose laughing book crowns them with a humane education of science and nature.",
+    },
+    {
+      slug: "michelet-t12-c4", abbr: "Mich. XII.4", title: "Décadence du siècle — Triomphe de la mort", english: "Decline of the Century — Triumph of Death",
+      group: chaptersXII, pages: "chapitre IV, pp. 52–57",
+      summary: "Michelet sees the age after the Saint Bartholomew shrink into decadence: great men are dead, art grimaces, and Michelangelo leaves a triumphal arch to Death. He reads Germain Pilon’s tomb of Valentina Balbiani, Birague’s wife, as the sculpture of death triumphant.",
+    },
+    {
+      slug: "michelet-t12-c5", abbr: "Mich. XII.5", title: "Henri III", english: "Henry III",
+      group: chaptersXII, pages: "chapitre V, pp. 58–71",
+      summary: "Henry III flees Poland, lingers in Venice and returns enfeebled under Catherine’s sway; her war policy unites Politiques and Protestants. Alençon escapes, Guise wins at Dormans, Marguerite has Du Guast murdered, and the peace of May 1576 dismembers the kingdom.",
+    },
+    {
+      slug: "michelet-t12-c6", abbr: "Mich. XII.6", title: "La Ligue", english: "The League",
+      group: chaptersXII, pages: "chapitre VI, pp. 72–80",
+      summary: "Michelet traces the League to the Paris clergy’s appeal to Spain and Guise in 1561 and to the preaching of the curés, and sets its offensive character against the defensive Protestant unions. The League spreads by rumour and fear, and Henry III opens the States of Blois with the Gelosi.",
+    },
+    {
+      slug: "michelet-t12-c7", abbr: "Mich. XII.7", title: "La Ligue échoue aux États de Blois", english: "The League Fails at the States of Blois",
+      group: chaptersXII, pages: "chapitre VII, pp. 81–88",
+      summary: "At the States of Blois (1576–1577) the League tries to subject the king to a commission of the States, but the Third Estate saves him and the States refuse money for war. Henry III signs the League, then fears the Guises’ successes and makes the Peace of Bergerac.",
+    },
+    {
+      slug: "michelet-t12-c8", abbr: "Mich. XII.8", title: "Le vieux parti échoue dans l’intrigue de Don Juan", english: "The Old Party Fails in the Intrigue of Don John",
+      group: chaptersXII, pages: "chapitre VIII, pp. 89–101",
+      summary: "Philip II, bankrupt and cautious, will not back the Catholic party’s schemes; Michelet ascribes its hidden drive to the Jesuits, through confession and teaching. Their romance of Don John, sent to the Low Countries, ends with Escovedo’s murder and Don John’s death in 1578.",
+    },
+    {
+      slug: "michelet-t12-c9", abbr: "Mich. XII.9", title: "Le Gesù — Premier assassinat du prince d’Orange", english: "The Gesù — First Assassination of the Prince of Orange",
+      group: chaptersXII, pages: "chapitre IX, pp. 102–121",
+      summary: "The Jesuits rule Rome under Gregory XIII and teach tyrannicide in their seminaries, using the romance of the captive Mary Stuart. Granvelle has Philip II outlaw William of Orange; the Dutch answer with his Apology and depose Philip, and a young Spaniard stabs Orange.",
+    },
+    {
+      slug: "michelet-t12-c10", abbr: "Mich. XII.10", title: "La Ligue éclate", english: "The League Breaks Out",
+      group: chaptersXII, pages: "chapitre X, pp. 122–137",
+      summary: "Guise’s plan to invade England stalls, Orange is murdered and Farnese besieges Antwerp while Henry III dares not accept the Low Countries. Michelet calls the League, signed with Spain at Joinville, a political affair; Guise takes Châlons and Catherine yields everything at Nemours (1585).",
+    },
+    {
+      slug: "michelet-t12-c11", abbr: "Mich. XII.11", title: "Les conspirations de Reims — Mort de Marie Stuart", english: "The Conspiracies of Rheims — Death of Mary Stuart",
+      group: chaptersXII, pages: "chapitre XI, pp. 138–158",
+      summary: "Michelet traces the murderous spirit of the English seminaries of Rheims and the Jesuits’ plots against Elizabeth, from Parry to Savage and Babington. Walsingham lets the plot ripen through Gifford; Mary Stuart, who approves the killing of Elizabeth, is tried, and Michelet asks why her death still moves readers.",
+    },
+    {
+      slug: "michelet-t12-c12", abbr: "Mich. XII.12", title: "Henri III est forcé de s’anéantir lui-même", english: "Henry III Is Forced to Annihilate Himself",
+      group: chaptersXII, pages: "chapitre XII, pp. 159–174",
+      summary: "Michelet calls the League an intrigue under the pretext of religion, kept alive by the clergy, Paris mobs and Spanish money. Henry III, torn between Épernon and Joyeuse, must fight the German army; Navarre crushes Joyeuse at Coutras (1587), and the League at Nancy demands the king’s submission.",
+    },
+    {
+      slug: "michelet-t12-c13", abbr: "Mich. XII.13", title: "Le roi d’Espagne fait faire les barricades de Paris", english: "The King of Spain Has the Barricades of Paris Made",
+      group: chaptersXII, pages: "chapitre XIII, pp. 175–194",
+      summary: "Michelet argues that Guise, tied to Philip II, must act on Spain’s timetable, so the Barricades of May 1588 clear the way for the Armada. Guise enters Paris against Henry III’s wishes, the Leaguers barricade the city and the king slips away through the Tuileries.",
+    },
+    {
+      slug: "michelet-t12-c14", abbr: "Mich. XII.14", title: "L’Armada", english: "The Armada",
+      group: chaptersXII, pages: "chapitre XIV, pp. 195–211",
+      summary: "The Armada sails from Lisbon in May 1588 while Holland blockades Parma in Flanders and the Guises try to open Boulogne to Spain. Drake’s fireships and English gunnery break the fleet, storms wreck it around Scotland and Ireland, and Elizabeth triumphs at Tilbury.",
+    },
+    {
+      slug: "michelet-t12-c15", abbr: "Mich. XII.15", title: "Le roi, Guise et Paris pendant l’expédition de l’Armada", english: "The King, Guise and Paris during the Expedition of the Armada",
+      group: chaptersXII, pages: "chapitre XV, pp. 212–222",
+      summary: "While the Armada threatens, Guise asks Spain for help and also courts Henry III through penitents, the Parlement and the queen mother. The frightened king sends Épernon away, calls the States General and signs the act of Union of July 1588, which hands strongholds and commands to the Guises.",
+    },
+    {
+      slug: "michelet-t12-c16", abbr: "Mich. XII.16", title: "La Ligue aux États de Blois", english: "The League at the States of Blois",
+      group: chaptersXII, pages: "chapitre XVI, pp. 223–233",
+      summary: "After the Armada’s defeat, Philip II backs Guise again, and the League-packed States General at Blois refuse taxes, censure the king’s tolerance and exclude a heretic heir. Henry III dismisses his mother’s councillors and sounds out Navarre, and after Savoy seizes Saluzzo he judges Guise ripe for killing.",
+    },
+    {
+      slug: "michelet-t12-c17", abbr: "Mich. XII.17", title: "Mort d’Henri de Guise", english: "Death of Henri de Guise",
+      group: chaptersXII, pages: "chapitre XVII, pp. 234–255",
+      summary: "At the States of Blois, Henry III resolves to kill Guise. On 23 December 1588 the Forty-Five stab the duke in the royal antechamber, and the cardinal de Guise is killed the next day. Catherine de’ Medici, rebuked by the cardinal de Bourbon, dies on 5 January.",
+    },
+    {
+      slug: "michelet-t12-c18", abbr: "Mich. XII.18", title: "Le terrorisme de la Ligue", english: "The Terrorism of the League",
+      group: chaptersXII, pages: "chapitre XVIII, pp. 256–273",
+      summary: "After Guise’s death, the Sorbonne releases the people from their oath and Mayenne governs through the Sixteen’s General Council of the Union. The Parlement is taken to the Bastille, Duranti is murdered at Toulouse, and Michelet compares the League’s terrorism with that of 1793.",
+    },
+    {
+      slug: "michelet-t12-c19", abbr: "Mich. XII.19", title: "Henri et le roi de Navarre assiégent Paris — Mort d’Henri III", english: "Henry and the King of Navarre Besiege Paris — Death of Henry III",
+      group: chaptersXII, pages: "chapitre XIX, pp. 274–292",
+      summary: "Michelet portrays the king of Navarre, a Gascon soldier steered by Mornay and the Huguenot leaders. The two kings meet at Plessis-lez-Tours, the League is driven back at Tours and Senlis, and the royal army besieges Paris until the monk Jacques Clément stabs Henry III at Saint-Cloud.",
+    },
+    {
+      slug: "michelet-t12-c20", abbr: "Mich. XII.20", title: "Henri IV — Arques et Ivry", english: "Henry IV — Arques and Ivry",
+      group: chaptersXII, pages: "chapitre XX, pp. 293–310",
+      summary: "Henry IV comes to the throne poor and deserted by many Catholics, and he refuses to give up Calais to Elizabeth. He holds off Mayenne’s larger army at Arques, attacks the suburbs of Paris, wins Venice’s recognition and beats the League at Ivry on 14 March 1590.",
+    },
+    {
+      slug: "michelet-t12-c21", abbr: "Mich. XII.21", title: "Siége de Paris", english: "The Siege of Paris",
+      group: chaptersXII, pages: "chapitre XXI, pp. 311–321",
+      summary: "After the death of the old cardinal de Bourbon, the League turns openly to Spain. Henry IV starves Paris through the terror of the 1590 siege, until the prince of Parma marches in, takes Lagny and Corbeil to relieve the city, and withdraws.",
+    },
+    {
+      slug: "michelet-t12-c22", abbr: "Mich. XII.22", title: "Avortement des Seize et de l’Espagne — Siége de Rome", english: "Miscarriage of the Sixteen and of Spain — The Siege of Rome",
+      group: chaptersXII, pages: "chapitre XXII, pp. 322–331",
+      summary: "Ambroise Paré, Palissy, La Noue and Châtillon die. The Sixteen hang President Brisson, and Mayenne punishes them. Parma escapes Henry IV at Rouen and Caudebec by crossing the Seine and then dies, while those around the king, Chicot among them, press him to convert.",
+    },
+    {
+      slug: "michelet-t12-c23", abbr: "Mich. XII.23", title: "Montaigne — La Ménippée — L’abjuration", english: "Montaigne — The Ménippée — The Abjuration",
+      group: chaptersXII, pages: "chapitre XXIII, pp. 332–346",
+      summary: "Michelet reads Montaigne’s Essays as the gospel of indifference and the Ménippée as the satire of the League’s States General, where Spain’s candidates fail. Henry IV’s passion for Gabrielle d’Estrées and the fear of a rival Bourbon lead to his abjuration in July 1593.",
+    },
+    {
+      slug: "michelet-t12-c24", abbr: "Mich. XII.24", title: "L’entrée à Paris", english: "The Entry into Paris",
+      group: chaptersXII, pages: "chapitre XXIV, pp. 347–357",
+      summary: "The Reformed protest at the king’s conversion, while Protestant Europe and the Vaudois offer him the sea and Italy. Disorder spreads, Barrière plots murder and the towns rally, until Brissac and Lhuillier open Paris in March 1594 and the Spaniards march out.",
+    },
+    {
+      slug: "michelet-t12-c25", abbr: "Mich. XII.25", title: "Paix avec l’Espagne — Édit de Nantes", english: "Peace with Spain — Edict of Nantes",
+      group: chaptersXII, pages: "chapitre XXV, pp. 358–369",
+      summary: "Henry IV buys Villars’s submission, survives Jean Chastel’s knife, expels the Jesuits, wins at Fontaine-Française and obtains the pope’s absolution. After Amiens he makes the peace of Vervins without his allies, and the Edict of Nantes gives the Huguenots less than the peaces of Charles IX and Henry III.",
+    },
+    {
+      slug: "michelet-t12-conclusion", abbr: "Mich. XII Concl.", title: "Conclusion de l’histoire du XVIe siècle", english: "Conclusion: Of the History of the Sixteenth Century",
+      group: endXII, pages: "pp. 370–386",
+      summary: "Michelet declares his history partial for right and truth and sums up the century. He treats the Renaissance and the Reformation as one movement toward liberty and the League as the old party’s mask and the party of the foreigner, and takes Palestrina’s music as a sign that the Catholic reaction stayed mute.",
+    },
+    {
+      slug: "michelet-t12-notes-xi", abbr: "Mich. XII Notes", title: "Notes des guerres de religion", english: "Notes to the Wars of Religion",
+      group: endXII, pages: "pp. 387–400",
+      summary: "Michelet’s notes to the Wars of Religion, keyed to that volume’s chapters and pages: his sources on Henry II’s reign, Catherine de’ Medici, the martyrs, Calvin and Servetus, Ronsard, the Protestant historians, Alba and William of Orange, Coligny’s portraits and the Saint Bartholomew, with Morillon’s unpublished letters to Granvelle.",
+    },
+    {
+      slug: "michelet-t12-contents", abbr: "Mich. XII Table", title: "Table des matières", english: "Volume Contents",
+      group: contentsXII, pages: "pp. 401 ff.", level: "Row",
+      summary: "The detailed contents of the volume, chapters I–XXV, the conclusion and the notes to the Wars of Religion, in print order, with the original page references and the printer’s colophon.",
+    },
+  ],
 };
 
 const collections = {
@@ -1108,20 +1280,20 @@ const collections = {
   9: { id: "tome-9", title: "Histoire de France · Tome IX", subtitle: "The Renaissance · complete" },
   10: { id: "tome-10", title: "Histoire de France · Tome X", subtitle: "The Reformation · complete" },
   11: { id: "tome-11", title: "Histoire de France · Tome XI", subtitle: "The Wars of Religion · complete" },
-  12: { id: "tome-12", title: "Histoire de France · Tome XII", subtitle: "The League and Henry IV" },
+  12: { id: "tome-12", title: "Histoire de France · Tome XII", subtitle: "The League and Henry IV · complete" },
 } as const satisfies Record<Tome, { id: string; title: string; subtitle: string }>;
 
 export const site: ReaderSite = {
   id: ID, name: "Michelet, Histoire de France", shortName: "Michelet",
-  eyebrow: "Jules Michelet · Histoire de France, tomes I–XI",
-  lede: "Read the first eleven volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
-  credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–XI, A. Lacroix &amp; Cie, 1876, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
+  eyebrow: "Jules Michelet · Histoire de France, tomes I–XII",
+  lede: "Read the first twelve volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
+  credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–XII, A. Lacroix &amp; Cie, 1876–1877, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
   corpus: "Michelet’s Histoire de France", searchHint: "Search the drafted volumes in French or English. Accents are optional: try <i>eclair</i> for <i>éclair</i>.",
   searchPlaceholder: "e.g. Juillet, résurrection, Strabon",
   countNote: "The lexicon counts only selected French readings in the first nine paragraphs of the 1869 preface and the first three of Celts and Iberians. It is not a frequency list of the whole history.",
   sides: [{ id: "fr", role: "source", label: "French" }, { id: "en", role: "translation", label: "English", lang: "en" }],
   collections: tomeNumbers.filter(tome => divisions[tome].length).map(tome => collections[tome]),
-  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII, frontIII, bookIVcontinued, bookV, contentsIII, frontIV, bookVcontinued, bookVI, contentsIV, frontV, bookVIend, bookVII, bookVIII, contentsV, frontVI, bookIX, bookX, bookXI, contentsVI, frontVII, bookXIcontinued, bookXII, bookXIII, bookXIV, contentsVII, frontVIII, bookXV, bookXVI, bookXVII, contentsVIII, frontIX, introIX, bookIrenaissance, contentsIX, frontX, chaptersX, contentsX, frontXI, chaptersXI, contentsXI],
+  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII, frontIII, bookIVcontinued, bookV, contentsIII, frontIV, bookVcontinued, bookVI, contentsIV, frontV, bookVIend, bookVII, bookVIII, contentsV, frontVI, bookIX, bookX, bookXI, contentsVI, frontVII, bookXIcontinued, bookXII, bookXIII, bookXIV, contentsVII, frontVIII, bookXV, bookXVI, bookXVII, contentsVIII, frontIX, introIX, bookIrenaissance, contentsIX, frontX, chaptersX, contentsX, frontXI, chaptersXI, contentsXI, frontXII, chaptersXII, endXII, contentsXII],
   works: tomeNumbers.flatMap(tome => divisions[tome].map(({ pages, level = "Paragraph", ...division }) => ({
     ...division, collection: collections[tome].id, levels: [{ name: level, list: true, opening: true }],
     sources: { fr: `${edition(tome)} ${roman[tome]}, ${pages}.`, en: english },
