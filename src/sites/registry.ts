@@ -75,6 +75,7 @@ export const READERS = {
   vulgate: { pack: "lat", section: "bible" },
   slavonic: { pack: "chu", section: "bible" },
   "french-history": { pack: "fra", section: "history" },
+  klyuchevsky: { pack: "rus", section: "history" },
   bogdanov: { pack: "rus", section: "left" },
   mikhailovsky: { pack: "rus", section: "left" },
   tkachev: { pack: "rus", section: "left" },
