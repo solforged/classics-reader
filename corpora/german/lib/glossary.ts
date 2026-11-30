@@ -1,12 +1,7 @@
 // Corpus glossary for the German classics reader: characters, places, literary/folkloric allusions, and archaic
 // terms in Goethe's Faust I that Wiktionary either omits or does not gloss in their Faustian sense.
 import type { Article } from "../../../src/lib/dict";
-
-interface GlossaryItem {
-  head: string;
-  pos: string;
-  gloss: string;
-}
+import { buildGlossary as makeGlossary, type GlossaryItem } from "../../../scripts/core/glossary";
 
 const ITEMS: readonly GlossaryItem[] = [
   // Principal figures & spirits
@@ -243,9 +238,9 @@ const ITEMS: readonly GlossaryItem[] = [
     gloss: "pentagram (Drudenfuß); the flaw in its outer angle lets Mephistopheles enter Faust’s study but prevents him from leaving",
   },
   {
-    head: "Hexen-Einmaleins",
+    head: "Einmaleins",
     pos: "noun, neuter",
-    gloss: "‘witch’s multiplication table’: the nonsense numeric incantation declaimed by the Witch in Hexenküche (lines 2540–2552)",
+    gloss: "Hexen-Einmaleins (‘witch’s multiplication table’): the nonsense numeric incantation declaimed by the Witch in Hexenküche (lines 2540–2552)",
   },
   {
     head: "Rabenstein",
@@ -273,9 +268,9 @@ const ITEMS: readonly GlossaryItem[] = [
     gloss: "electuary: a thick medicinal paste or herbal confection mixed with honey or syrup, used by Faust and his father during the plague",
   },
   {
-    head: "Schlüssels",
-    pos: "noun, masculine",
-    gloss: "Salomonis Schlüssel (Clavicula Salomonis), a famous Renaissance grimoire of spirit conjuration",
+    head: "Salomonis",
+    pos: "proper noun, genitive",
+    gloss: "Salomonis Schlüssel (Clavicula Salomonis), a famous Renaissance grimoire of spirit conjuration (Studierzimmer, line 1258)",
   },
   {
     head: "Äolsharfe",
@@ -405,15 +400,5 @@ const ITEMS: readonly GlossaryItem[] = [
   },
 ];
 
-export function buildGlossary(fold: (s: string) => string): Map<string, { article: Article; gloss: string }> {
-  const map = new Map<string, { article: Article; gloss: string }>();
-  for (const item of ITEMS) {
-    const key = fold(item.head);
-    if (map.has(key)) throw new Error(`corpora/german/lib/glossary.ts: duplicate head ${item.head}`);
-    map.set(key, {
-      article: { head: item.head, sections: [{ label: `<i>${item.pos}</i> `, senses: [{ gloss: item.gloss }] }] },
-      gloss: item.gloss,
-    });
-  }
-  return map;
-}
+export const buildGlossary = (fold: (s: string) => string): Map<string, { article: Article; gloss: string }> =>
+  makeGlossary(ITEMS, fold, "corpora/german/lib/glossary.ts");

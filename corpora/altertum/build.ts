@@ -166,8 +166,8 @@ const coverage = { wikt: 0, glossary: 0, none: 0 };
 const missing = new Map<string, number>();
 
 for (const [key, { lemma, name, foreign, tokens }] of lemmas) {
-  // Mommsen's spelling first, then the modern one (Function → Funktion, Theil → Teil).
-  const keys = [key, modernKey(key)].filter((k) => k !== undefined);
+  // Mommsen's spelling first, then the modern one (Function → Funktion, Theil → Teil); skip for names/Latin (capitales ↛ Kapitales).
+  const keys = [key, ...(name || foreign ? [] : [modernKey(key)])].filter((k) => k !== undefined);
   const wiktHit = keys.map((k) => wikt.article(k, name) ?? wiktFallback.article(k, name)).find(Boolean);
   const glossHit = glossary.get(key);
   const entries: Record<string, Article[]> = {};
@@ -202,7 +202,7 @@ await concordance.write(outputs, (lemma, morph) => {
   if (glossHit?.gloss) return glossHit.gloss;
   const upos = parseMorph(morph).upos;
   const name = upos === "PROPN";
-  const keys = [key, modernKey(key)].filter((k) => k !== undefined);
+  const keys = [key, ...(name ? [] : [modernKey(key)])].filter((k) => k !== undefined);
   return keys.map((k) => wikt.gloss(k, name, upos) || wiktFallback.gloss(k, name, upos)).find(Boolean) ?? "";
 });
 

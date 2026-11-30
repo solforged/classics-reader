@@ -231,6 +231,7 @@ export const LEMMA_ALIASES: Readonly<Record<string, string>> = {
   Juchheisa: "juchheisa",
   "Jud'": "Jude",
   "künft'gen": "künftig",
+  Latwerg: "Latwerge",
   Laun: "Laune",
   Liebche: "Liebchen",
   Müh: "Mühe",

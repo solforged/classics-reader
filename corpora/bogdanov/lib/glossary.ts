@@ -3,13 +3,8 @@
 // иннервационный, жизнеразность, подстановка, психофизический). Tektology's coinages come from the term base
 // (lib/termbase.ts), so that the word panel gives the same renderings as the translation.
 import type { Article } from "../../../src/lib/dict";
+import { buildGlossary as makeGlossary, type GlossaryItem } from "../../../scripts/core/glossary";
 import { TERMS } from "./termbase";
-
-interface GlossaryItem {
-  head: string;
-  pos: string;
-  gloss: string;
-}
 
 const ITEMS: readonly GlossaryItem[] = [
   {
@@ -139,18 +134,5 @@ const ITEMS: readonly GlossaryItem[] = [
   },
 ];
 
-export function buildGlossary(fold: (s: string) => string): Map<string, { article: Article; gloss: string }> {
-  const map = new Map<string, { article: Article; gloss: string }>();
-  const terms = TERMS.flatMap((t) => (t.glossary ? [t.glossary] : []));
-  for (const item of [...ITEMS, ...terms]) {
-    if (map.has(fold(item.head))) throw new Error(`glossary: "${item.head}" is defined twice`);
-    map.set(fold(item.head), {
-      article: {
-        head: item.head,
-        sections: [{ label: `<i>${item.pos}</i> `, senses: [{ gloss: item.gloss }] }],
-      },
-      gloss: item.gloss,
-    });
-  }
-  return map;
-}
+export const buildGlossary = (fold: (s: string) => string): Map<string, { article: Article; gloss: string }> =>
+  makeGlossary([...ITEMS, ...TERMS.flatMap((t) => (t.glossary ? [t.glossary] : []))], fold, "corpora/bogdanov/lib/glossary.ts");

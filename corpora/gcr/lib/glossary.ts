@@ -1,12 +1,7 @@
 // Corpus-specific philosophical, political, and historical glossary for the Conservative Revolution edition: covers
 // Weimar-era concepts, authorial coinages, and compounds across Moeller van den Bruck, Jünger, Freyer, and Spengler.
 import type { Article } from "../../../src/lib/dict";
-
-interface GlossaryItem {
-  head: string;
-  pos: string;
-  gloss: string;
-}
+import { buildGlossary as makeGlossary, type GlossaryItem } from "../../../scripts/core/glossary";
 
 const ITEMS: readonly GlossaryItem[] = [
   // Moeller van den Bruck — Der preußische Stil & Das dritte Reich
@@ -3343,7 +3338,12 @@ const ITEMS: readonly GlossaryItem[] = [
   {
     head: "durchgeistigen",
     pos: "verb",
-    gloss: "to spiritualize, permeate with intellect and spirit",
+    gloss: "to intellectualize, infuse or permeate with waking mind/intellect",
+  },
+  {
+    head: "durchgeistigt",
+    pos: "adjective",
+    gloss: "intellectualized, mind-infused (permeated by articulate waking mind/Geist, contrasted in Spengler with Seele)",
   },
   {
     head: "bewachsen",
@@ -3644,7 +3644,7 @@ const ITEMS: readonly GlossaryItem[] = [
   {
     head: "Prägnanz",
     pos: "noun",
-    gloss: "concision, pregnant clarity, sharp expressive precision",
+    gloss: "concision, incisive clarity, sharp expressive precision",
   },
   {
     head: "Naturalismus",
@@ -4412,7 +4412,22 @@ const ITEMS: readonly GlossaryItem[] = [
   {
     head: "Klassizität",
     pos: "noun",
-    gloss: "classicism, classical clarity and timeless formal rigor (Moeller’s ideal of authentic northern classicism as opposed to academic imitation)",
+    gloss: "classicality: timeless formal clarity and rigor (Moeller’s ideal of authentic northern classicality, explicitly contrasted with academic classicism / Klassizismus)",
+  },
+  {
+    head: "Gesellschaft",
+    pos: "noun",
+    gloss: "society: in Tönnies and Freyer, an associational, rule-structured social order contrasted with organic Gemeinschaft (community)",
+  },
+  {
+    head: "Dienstbarkeit",
+    pos: "noun",
+    gloss: "subservience, serviceability, willingness to serve (in Moeller’s Prussian ethos, service to the whole rather than legal servitude)",
+  },
+  {
+    head: "Stand",
+    pos: "noun",
+    gloss: "estate, social order or rank (in Freyer and Moeller, a historically grounded social estate as opposed to an economic class)",
   },
   {
     head: "Palladio",
@@ -5315,7 +5330,7 @@ const ITEMS: readonly GlossaryItem[] = [
   {
     head: "Durchgeistigung",
     pos: "noun",
-    gloss: "spiritualization, permeation of vital drives and feelings by articulate intellect or spirit",
+    gloss: "intellectualization, permeation of vital drives and feelings by articulate mind/intellect (Spengler’s Geist, contrasted with Seele)",
   },
   {
     head: "pathisch",
@@ -5335,7 +5350,7 @@ const ITEMS: readonly GlossaryItem[] = [
   {
     head: "gattungsmäßig",
     pos: "adjective",
-    gloss: "pertaining to the genus or species, generic rather than individual",
+    gloss: "pertaining to the species (Gattung), collective or species-typical rather than individual",
   },
   {
     head: "Experimentator",
@@ -5360,7 +5375,7 @@ const ITEMS: readonly GlossaryItem[] = [
   {
     head: "Gattungsinstinkt",
     pos: "noun",
-    gloss: "genus-instinct, species-level instinctive pattern of understanding and action",
+    gloss: "species-instinct (or genus-instinct when paired with Artinstinkt): species-level instinctive pattern of understanding and action",
   },
   {
     head: "Instinktleben",
@@ -8090,16 +8105,5 @@ const ITEMS: readonly GlossaryItem[] = [
   },
 ];
 
-export function buildGlossary(fold: (s: string) => string): Map<string, { article: Article; gloss: string }> {
-  const map = new Map<string, { article: Article; gloss: string }>();
-  for (const item of ITEMS) {
-    map.set(fold(item.head), {
-      article: {
-        head: item.head,
-        sections: [{ label: `<i>${item.pos}</i> `, senses: [{ gloss: item.gloss }] }],
-      },
-      gloss: item.gloss,
-    });
-  }
-  return map;
-}
+export const buildGlossary = (fold: (s: string) => string): Map<string, { article: Article; gloss: string }> =>
+  makeGlossary(ITEMS, fold, "corpora/gcr/lib/glossary.ts");
