@@ -11,6 +11,10 @@ const bookIIcontinued = "Livre II (suite) · Les Carlovingiens";
 const bookIII = "Livre III · Tableau de la France";
 const bookIV = "Livre IV · 1000–1180";
 const contentsII = "Tome II · Table des matières · Contents";
+const bookIVcontinued = "Livre IV (suite) · 1180–1270";
+const bookV = "Livre V · 1270–1304";
+const frontIII = "Tome III · Pièces liminaires · Front matter";
+const contentsIII = "Tome III · Table des matières · Contents";
 const roman: Record<Tome, string> = { 1: "I", 2: "II", 3: "III" };
 const edition = "Jules Michelet, Histoire de France, nouvelle édition, revue et augmentée (Paris: Librairie internationale, A. Lacroix & Cie, 1876), tome";
 const english = "AI-assisted English draft made from the facing French for this reader; awaiting independent human review.";
@@ -31,6 +35,12 @@ export const englishHeadings: Record<string, readonly string[]> = {
   "michelet-t2-l4-c3": ["CHAPTER III\nTHE CRUSADE\n1095-1099"],
   "michelet-t2-l4-c4": ["CHAPTER IV\nCONSEQUENCES OF THE CRUSADE—THE COMMUNES\n—ABELARD\n—FIRST HALF OF THE 12TH CENTURY\n1100-1135"],
   "michelet-t2-l4-c5": ["CHAPTER V\nTHE KING OF FRANCE AND THE KING OF ENGLAND. LOUIS THE YOUNG, HENRY II (PLANTAGENET).—SECOND CRUSADE; HUMILIATION OF LOUIS.—THOMAS BECKET, HUMILIATION OF HENRY (SECOND HALF OF THE 12TH CENTURY).\n1135-1180"],
+  "michelet-t3-l4-c6": ["HISTORY OF FRANCE", "CHAPTER VI", "1200. INNOCENT III.—THE POPE PREVAILS BY THE ARMS OF THE FRENCH OF THE NORTH OVER THE KING OF ENGLAND AND THE EMPEROR OF GERMANY, OVER THE GREEK EMPIRE AND OVER THE ALBIGENSIANS.—GREATNESS OF THE KING OF FRANCE.", "1180-1204"],
+  "michelet-t3-l4-c7": ["CHAPTER VII", "RUIN OF JOHN.—DEFEAT OF THE EMPEROR.—WAR OF THE ALBIGENSIANS.—GREATNESS OF THE KING OF FRANCE", "1204-1216"],
+  "michelet-t3-l4-c8": ["CHAPTER VIII", "FIRST HALF OF THE 13TH CENTURY—MYSTICISM—LOUIS IX—SANCTITY OF THE KING OF FRANCE", "1218-1270"],
+  "michelet-t3-l4-supplement": ["SUPPLEMENTARY NOTES", "STRUGGLE OF THE MENDICANTS OF THE UNIVERSITY—SAINT THOMAS—DOUBTS OF SAINT LOUIS—THE PASSION AS THE PRINCIPLE OF ART IN THE MIDDLE AGES."],
+  "michelet-t3-l5-c1": ["BOOK V", "CHAPTER ONE", "SICILIAN VESPERS", "1270-1299"],
+  "michelet-t3-l5-c2": ["CHAPTER II", "PHILIP THE FAIR—BONIFACE VIII", "1285-1304"],
 };
 
 type Division = Pick<WorkInfo, "slug" | "abbr" | "title" | "english" | "summary" | "group"> & {
@@ -169,26 +179,67 @@ const divisions: Readonly<Record<Tome, readonly Division[]>> = {
       summary: "The detailed contents of the volume, from the end of Livre II through Livre IV and the supplement, in print order, with the original page references and the printer’s colophon.",
     },
   ],
-  3: [],
+  3: [
+    {
+      slug: "michelet-t3-front", abbr: "Mich. III Lim.", title: "Pièces liminaires", english: "Front Matter",
+      group: frontIII, pages: "unnumbered front matter", level: "Row",
+      summary: "The title page of the third volume of this revised and enlarged 1876 edition.",
+    },
+    {
+      slug: "michelet-t3-l4-c6", abbr: "Mich. III.4.6", title: "Innocent III — Le pape prévaut par les armes des Français du Nord", english: "Innocent III — The Pope Prevails by the Arms of the French of the North",
+      group: bookIVcontinued, pages: "livre IV, chapitre VI, pp. 1–58",
+      summary: "Continuing Livre IV, Michelet surveys the religious unrest of the late twelfth century: mysticism in Flanders and on the Rhine, rationalism in the Alps, and the Manichaeans of Languedoc. Innocent III faces this revolt. Philip Augustus rises against Henry II and Richard, the Third Crusade fails, and the Fourth is turned by Venice against Constantinople.",
+    },
+    {
+      slug: "michelet-t3-l4-c7", abbr: "Mich. III.4.7", title: "Ruine de Jean — Défaite de l’empereur — Guerre des Albigeois", english: "Ruin of John — Defeat of the Emperor — War of the Albigensians",
+      group: bookIVcontinued, pages: "livre IV, chapitre VII, pp. 59–115",
+      summary: "Philip Augustus takes Normandy from John after Arthur’s murder. Saint Dominic and the legates preach against the heretics, and after Pierre de Castelnau’s murder Simon de Montfort leads the crusade that sacks Béziers and wins at Muret. After Philip’s victory over John’s allies at Bouvines, the weakness of every other state works to the profit of the king of France.",
+    },
+    {
+      slug: "michelet-t3-l4-c8", abbr: "Mich. III.4.8", title: "Mysticisme — Louis IX — Sainteté du roi de France", english: "Mysticism — Louis IX — Sanctity of the King of France",
+      group: bookIVcontinued, pages: "livre IV, chapitre VIII, pp. 116–195",
+      summary: "The Dominicans and Franciscans carry a new mysticism to the people. Under Blanche of Castile and then Louis IX the monarchy subdues the barons and the South. Michelet follows Saint Louis’s crusade in Egypt and his captivity, the struggle of the popes with Frederick II, Charles of Anjou’s conquest of Naples, the last crusade at Tunis, and the king’s justice and piety.",
+    },
+    {
+      slug: "michelet-t3-l4-supplement", abbr: "Mich. III.4 Écl.", title: "Éclaircissements : les Mendiants et l’Université, saint Thomas, doutes de saint Louis, la Passion dans l’art", english: "Supplement: The Mendicants and the University, Saint Thomas, Saint Louis’s Doubts, the Passion in Art",
+      group: bookIVcontinued, pages: "livre IV, pp. 196–234",
+      summary: "Closing Livre IV, Michelet turns to the University’s quarrel with the mendicant orders and to Saint Thomas, then to the doubts that tried Saint Louis’s faith. He treats the Passion as the principle of medieval art, from epic and drama to the Gothic church, and ends with a word on the National Archives from which he drew the volume.",
+    },
+    {
+      slug: "michelet-t3-l5-c1", abbr: "Mich. III.5.1", title: "Vêpres siciliennes", english: "The Sicilian Vespers",
+      group: bookV, pages: "livre V, chapitre I, pp. 235–262",
+      summary: "Opening Livre V, Michelet turns from Saint Louis to his brother Charles of Anjou, master of Naples and Sicily. John of Procida and Peter of Aragon conspire against him, the Sicilians rise at the Vespers of 1282, and Philip the Bold’s crusade against Aragon ends in retreat and death.",
+    },
+    {
+      slug: "michelet-t3-l5-c2", abbr: "Mich. III.5.2", title: "Philippe le Bel — Boniface VIII", english: "Philip the Fair — Boniface VIII",
+      group: bookV, pages: "livre V, chapitre II, pp. 263–334",
+      summary: "Philip the Fair’s legists and his hunger for money set the crown against the Church and the feudal lords. Michelet follows the Jubilee of 1300 and Boniface VIII’s bulls, the Estates of 1302, the Flemish victory at Courtrai, Nogaret’s seizure of the pope at Anagni, and the war that ends with Mons-en-Puelle.",
+    },
+    {
+      slug: "michelet-t3-contents", abbr: "Mich. III Table", title: "Table des matières", english: "Volume Contents",
+      group: contentsIII, pages: "from p. 335", level: "Row",
+      summary: "The detailed contents of the volume, from the end of Livre IV through Livre V, chapter II, in print order, with the printer’s colophon. The transcription gives the page references only as links, so they are not shown.",
+    },
+  ],
 };
 
 const collections = {
   1: { id: "tome-1", title: "Histoire de France · Tome I", subtitle: "From the Celts to the Carolingians · complete" },
   2: { id: "tome-2", title: "Histoire de France · Tome II", subtitle: "From Louis the Pious to Philip Augustus · complete" },
-  3: { id: "tome-3", title: "Histoire de France · Tome III", subtitle: "From Philip Augustus to Philip the Fair · in progress" },
+  3: { id: "tome-3", title: "Histoire de France · Tome III", subtitle: "From Philip Augustus to Philip the Fair · complete" },
 } as const satisfies Record<Tome, { id: string; title: string; subtitle: string }>;
 
 export const site: ReaderSite = {
   id: ID, name: "Michelet, Histoire de France", shortName: "Michelet",
-  eyebrow: "Jules Michelet · Histoire de France, tomes I–II",
-  lede: "Read the first two volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
-  credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–II, A. Lacroix &amp; Cie, 1876, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
+  eyebrow: "Jules Michelet · Histoire de France, tomes I–III",
+  lede: "Read the first three volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
+  credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–III, A. Lacroix &amp; Cie, 1876, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
   corpus: "Michelet’s Histoire de France", searchHint: "Search the drafted volumes in French or English. Accents are optional: try <i>eclair</i> for <i>éclair</i>.",
   searchPlaceholder: "e.g. Juillet, résurrection, Strabon",
   countNote: "The lexicon counts only selected French readings in the first nine paragraphs of the 1869 preface and the first three of Celts and Iberians. It is not a frequency list of the whole history.",
   sides: [{ id: "fr", role: "source", label: "French" }, { id: "en", role: "translation", label: "English", lang: "en" }],
   collections: tomeNumbers.filter(tome => divisions[tome].length).map(tome => collections[tome]),
-  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII],
+  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII, frontIII, bookIVcontinued, bookV, contentsIII],
   works: tomeNumbers.flatMap(tome => divisions[tome].map(({ pages, level = "Paragraph", ...division }) => ({
     ...division, collection: collections[tome].id, levels: [{ name: level, list: true, opening: true }],
     sources: { fr: `${edition} ${roman[tome]}, ${pages}.`, en: english },

@@ -4,7 +4,7 @@ The [reading and editorial guide](README.md) covers the edition, citations and r
 
 ## Publish a division
 
-[volume.ts](volume.ts) defines every printed division of a tome, with its slug and its French book and chapter rubrics. Tomes I and II are fully published; to publish a division of a later tome:
+[volume.ts](volume.ts) defines every printed division of a tome, with its slug and its French book and chapter rubrics. Tomes I–III are fully published; to publish a division of a later tome:
 
 1. Write `data/<slug>.json`: one `{ "id", "en" }` object per French row, in order, with an optional reader’s `note`. Keep each `[n]` note call in the English, in the same order.
 2. Add English for the division’s notes to the tome’s notes file, such as `data/michelet-t2-notes.json`, one block per French block. The build rejects English for notes in divisions that are not yet published.
