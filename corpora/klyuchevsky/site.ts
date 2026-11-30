@@ -1,5 +1,5 @@
 // Klyuchevsky: V. O. Klyuchevsky's «Курс русской истории» (A Course of Russian History), lecture by lecture, in Russian
-// beside a new English translation, starting with Lecture I.
+// beside a new English translation, starting with Lectures I and II.
 //
 // Structure. One collection, "course", for the Course. Each lecture is one work ("Klyuch. 1" for Lecture I), cited by
 // row; the lecture's synopsis is its first row and its marginal headings are heading rows. Paragraphs over 140
@@ -30,6 +30,18 @@ const WORKS: readonly Pick<WorkInfo, "slug" | "abbr" | "title" | "english" | "su
       "society and the land combine differently in each place and time, and Russia, settled late on an open plain by " +
       "simple communities, shows those combinations unusually clearly.",
   },
+  {
+    slug: "lecture-2",
+    abbr: "Klyuch. 2",
+    title: "Лекция II",
+    english: "Lecture II. The Plan of the Course",
+    group: PART_ONE,
+    summary: "The plan of the whole Course. Russian history is the history of a country being colonized, and its " +
+      "periods are the halts of a people moving across the plain: Dnieper Rus of towns and trade, Upper Volga Rus of " +
+      "appanage princes, Muscovite Great Russia, and the all-Russian empire of the nobility. Klyuchevsky starts from " +
+      "political and economic facts because ideas enter history only when institutions take them up, and ends on what " +
+      "the study of the past is for.",
+  },
 ];
 
 export const site: ReaderSite = {
@@ -40,8 +52,8 @@ export const site: ReaderSite = {
   lede: "Vasily Klyuchevsky’s <i>Course of Russian History</i>, the lectures he gave at Moscow University and published " +
     "from 1904, became the classic account of how Russian society and the Russian state grew out of colonization of " +
     "the plain. In English it has only C. J. Hogarth’s free early-twentieth-century version. Read it here lecture by " +
-    "lecture in Russian beside a new English translation, starting with Lecture I. Click any Russian word for its " +
-    "stressed headword, lemma, grammar and Wiktionary entry.",
+    "lecture in Russian beside a new English translation, beginning with the two opening lectures, on method and on " +
+    "the plan of the course. Click any Russian word for its stressed headword, lemma, grammar and Wiktionary entry.",
   credits: "Russian text: V. O. Klyuchevsky, <i>Курс русской истории</i>, in the text of his <i>Сочинения в девяти " +
     "томах</i> (Moscow: Mysl, 1987–1990) via Russian Wikisource (public domain). Lemmas and morphology: " +
     `<a href="https://lindat.mff.cuni.cz/services/udpipe/">UDPipe 2</a> (<code>russian-syntagrus-ud-2.17-251125</code>, ${BY_NC_SA}). ` +

@@ -76,6 +76,46 @@ const GLOSSARY: readonly GlossaryItem[] = [
     pos: "adjective",
     gloss: "of the Caves; Печерский монастырь, the Kiev Caves Monastery",
   },
+  {
+    head: "верхнево́лжский",
+    pos: "adjective",
+    gloss: "Upper Volga; Верхневолжская Русь, Klyuchevsky’s second period (13th to mid-15th century)",
+  },
+  {
+    head: "днепро́вский",
+    pos: "adjective",
+    gloss: "Dnieper; Днепровская Русь, Klyuchevsky’s first period (8th to 13th century)",
+  },
+  {
+    head: "среднево́лжский",
+    pos: "adjective",
+    gloss: "middle Volga",
+  },
+  {
+    head: "нарожде́ние",
+    pos: "noun",
+    gloss: "birth, natural increase (of a population)",
+  },
+  {
+    head: "звероло́вство",
+    pos: "noun",
+    gloss: "trapping, hunting for furs",
+  },
+  {
+    head: "новоза́нятый",
+    pos: "adjective",
+    gloss: "newly occupied, newly settled",
+  },
+  {
+    head: "переде́ржка",
+    pos: "noun",
+    gloss: "overspending, overdraft (in an account); Klyuchevsky’s image of a people’s history as a ledger",
+  },
+  {
+    head: "софи́йский",
+    pos: "adjective",
+    gloss: "of St Sophia; Софийский собор, the Cathedral of St Sophia",
+  },
 ];
 
 /** UDPipe SynTagRus lemma → the lemma meant. */
@@ -85,12 +125,18 @@ const LEMMA_ALIASES: Readonly<Record<string, string>> = {
   чернозь: "чернозём",
   суглинка: "суглинок",
   неотделенный: "неотделённый",
+  суглинк: "суглинок",
+  борющтя: "бороться",
 };
 
 export const KLYUCHEVSKY: WikisourceReader = {
   site,
   dir: import.meta.dir,
-  works: [{ slug: "lecture-1", source: "lecture-1.wiki" }],
+  works: [
+    { slug: "lecture-1", source: "lecture-1.wiki" },
+    // The 1987 edition's Latin credo, typed in Cyrillic look-alikes on Wikisource.
+    { slug: "lecture-2", source: "lecture-2.wiki", fixes: [["{{lang|la|сгеdo}}", "credo"]] },
+  ],
   sources: SOURCES,
   conllu: CONLLU_SHA,
   wiktionary: WIKTIONARY_SHA,
