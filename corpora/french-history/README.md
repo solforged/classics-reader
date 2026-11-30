@@ -11,7 +11,7 @@ Jules Michelet, *Histoire de France*, nouvelle édition, revue et augmentée (Pa
 | V | [#41967](https://www.gutenberg.org/files/41967/41967-h/41967-h.htm) | 10 divisions, 863 rows | 451 | complete |
 | VI | [#42186](https://www.gutenberg.org/files/42186/42186-h/42186-h.htm) | 10 divisions, 880 rows | 568 | complete |
 | VII | [#42694](https://www.gutenberg.org/files/42694/42694-h/42694-h.htm) | 11 divisions, 737 rows | 491 | complete |
-| VIII | [#43311](https://www.gutenberg.org/files/43311/43311-h/43311-h.htm) | 14 divisions, 969 rows | 456 | none yet |
+| VIII | [#43311](https://www.gutenberg.org/files/43311/43311-h/43311-h.htm) | 14 divisions, 969 rows | 456 | complete |
 
 The HTML files match the SHA-256 hashes in [sources.ts](sources.ts). We have not collated them against images of the printings.
 
@@ -40,7 +40,7 @@ To add a later tome, follow [Continuing the Michelet translation](CONTINUING.md)
 
 The English for tome I has had a second AI-assisted comparison against the pinned French: 1,004 rows, ten book and chapter rubrics, and 392 blocks in the 318 notes. Corrections included the placement of note calls, quoted speakers and the distinction between *les Gaules* (territory) and *les Gaulois* (people). Neither the translation nor the word help has had independent human review.
 
-Each translated division of tomes II–VII has had one AI-assisted check against the pinned French; from tome IV, a further agent also rechecks about a tenth of the checked parts. The review records, [REVIEW.md](REVIEW.md) for tome II and `REVIEW-tome-N.md` from tome III on, such as [tome V’s](REVIEW-tome-5.md), list the corrections and doubtful readings.
+Each translated division of tomes II–VIII has had one AI-assisted check against the pinned French; from tome IV, a further agent also rechecks about a tenth of the checked parts. The review records, [REVIEW.md](REVIEW.md) for tome II and `REVIEW-tome-N.md` from tome III on, such as [tome V’s](REVIEW-tome-5.md), list the corrections and doubtful readings.
 
 When reviewing a passage, compare clauses, negations, quotations, citations and changes of speaker. Keep doubtful readings for collation rather than silently correcting them.
 
