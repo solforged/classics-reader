@@ -1,6 +1,6 @@
 # Reading and revising Michelet
 
-Jules Michelet, *Histoire de France*, nouvelle édition, revue et augmentée (Paris: Librairie internationale, A. Lacroix & Cie, 1876), in nineteen tomes. Each tome is a separate Project Gutenberg transcription, and the title pages give the date and imprint:
+Jules Michelet, *Histoire de France*, nouvelle édition, revue et augmentée (Paris: Librairie internationale, A. Lacroix & Cie, 1876), in nineteen tomes; the title pages of tomes XII–XVIII are dated 1877. Each tome is a separate Project Gutenberg transcription, and the title pages give the date and imprint:
 
 | Tome | Project Gutenberg | Printed divisions | Notes | Translated |
 |---|---|---|---|---|
@@ -14,6 +14,8 @@ Jules Michelet, *Histoire de France*, nouvelle édition, revue et augmentée (Pa
 | VIII | [#43311](https://www.gutenberg.org/files/43311/43311-h/43311-h.htm) | 14 divisions, 969 rows | 456 | complete |
 | IX | [#42662](https://www.gutenberg.org/files/42662/42662-h/42662-h.htm) | 34 divisions, 1,438 rows | 33 | complete |
 | X | [#42141](https://www.gutenberg.org/files/42141/42141-h/42141-h.htm) | 25 divisions, 1,843 rows | 31 | complete |
+| XI | [#42744](https://www.gutenberg.org/files/42744/42744-h/42744-h.htm) | 29 divisions, 1,766 rows | 0 | none yet |
+| XII | [#39335](https://www.gutenberg.org/files/39335/39335-h/39335-h.htm) | 29 divisions, 1,625 rows | 15 | none yet |
 
 The HTML files match the SHA-256 hashes in [sources.ts](sources.ts). We have not collated them against images of the printings.
 

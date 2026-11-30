@@ -17,4 +17,4 @@ Pin the Gutenberg HTML in `TOMES` in [sources.ts](sources.ts) and run `bun run f
 
 `bun run data` stops if the transcription contains markup the extractor does not recognize, rather than silently dropping text. The 1876 tome numbers do not match Gutenberg’s ten-volume *Moyen Âge* edition (#38243 and following), which is a different edition.
 
-Older transcriptions, such as those of tomes III and IV, differ in encoding, license blocks and endnote markup. Mark them `legacy` in their layout, with their note anchor prefix and the openings of the transcriber’s note.
+Older transcriptions, such as those of tomes III and IV, differ in encoding, license blocks and endnote markup. Mark them `legacy` in their layout, with their note anchor prefix and the openings of the transcriber’s note. Some 2012 transcriptions, such as tome XII’s, keep the older license blocks but use the newer markup: mark them `licenseInPre`. List any note that a transcription gives no call in `uncalledNotes`, with the division whose first row shows it.

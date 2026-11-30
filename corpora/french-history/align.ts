@@ -18,6 +18,8 @@ interface Alignment {
   frenchHeadings: Headings;
   englishHeadings: Headings;
   noteCalls: readonly string[];
+  /** Notes without a call in the transcription, by number, with the division whose first row shows them. */
+  uncalledNotes?: Readonly<Record<string, string>>;
   frenchNotes: ReadonlyMap<string, string[]>;
   englishNotes: string;
 }
@@ -71,7 +73,7 @@ function parseNoteDrafts(json: string): Map<string, string[]> {
  * Pair a tome's drafted sections with the French. A section without a draft is not published, but its
  * note calls are still checked; English notes must belong to published sections.
  */
-export function align({ tome, volume, siteSlugs, drafts, frenchHeadings, englishHeadings, noteCalls, frenchNotes, englishNotes }: Alignment): Work[] {
+export function align({ tome, volume, siteSlugs, drafts, frenchHeadings, englishHeadings, noteCalls, uncalledNotes = {}, frenchNotes, englishNotes }: Alignment): Work[] {
   const slugs = volume.map(s => s.slug);
   const sections = new Set(slugs);
   for (const slug of drafts.keys()) {
@@ -83,6 +85,9 @@ export function align({ tome, volume, siteSlugs, drafts, frenchHeadings, english
   }
   for (const slug of Object.keys(englishHeadings)) {
     if (!drafts.has(slug) || !Object.hasOwn(frenchHeadings, slug)) throw new Error(`Orphan English heading section: ${slug}`);
+  }
+  for (const [n, slug] of Object.entries(uncalledNotes)) {
+    if (!sections.has(slug) || !frenchNotes.has(n) || noteCalls.includes(n)) throw new Error(`Uncalled note ${n}: expected a printed note without a call, shown in a division`);
   }
   const translated = parseNoteDrafts(englishNotes);
   for (const n of translated.keys()) {
@@ -104,6 +109,7 @@ export function align({ tome, volume, siteSlugs, drafts, frenchHeadings, english
     const draftRows = drafts.get(slug);
     if (!drafts.has(slug)) {
       for (const { fr } of rows) for (const n of numbers(fr)) call(n, slug);
+      for (const [n, host] of Object.entries(uncalledNotes)) if (host === slug) called.add(n);
       continue;
     }
     if (!Array.isArray(draftRows) || draftRows.length !== rows.length) {
@@ -130,8 +136,11 @@ export function align({ tome, volume, siteSlugs, drafts, frenchHeadings, english
       }
       const calls = numbers(fr);
       if (!sameOrder(calls, numbers(draft.en))) throw new Error(`${where}: English note calls differ from French`);
-      const keys = calls.map(n => {
-        call(n, where);
+      // A note without a call shows after the English of its division's first row.
+      const uncalled = rowId === 1 ? Object.keys(uncalledNotes).filter(n => uncalledNotes[n] === slug) : [];
+      const keys = [...calls, ...uncalled].map(n => {
+        if (uncalled.includes(n)) called.add(n);
+        else call(n, where);
         const original = frenchNotes.get(n);
         if (!original) throw new Error(`${where}: missing French definition of note ${n}`);
         const english = translated.get(n);

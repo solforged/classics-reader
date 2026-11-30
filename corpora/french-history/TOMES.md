@@ -21,3 +21,7 @@ Tome VIII has Livres XV–XVII (1466–1483), from Charles the Bold’s wars on 
 Tome IX, the *Renaissance*, restarts the numbering of books. It has an untitled preface (1855), an introduction in fourteen sections, and Livre I, chapters I–XVII (1483–1515), from Charles VIII’s invasion of Italy to Marignano. Several section and chapter rubrics carry note calls, so they stay numbered rows of their divisions. [Its review record](REVIEW-tome-9.md) lists the doubtful readings.
 
 Tome X, the *Réformation*, has a preface (1855), a *Note de la méthode* and chapters I–XXI (1508–1547), not grouped into books, from Luther to the death of Francis I. [Its review record](REVIEW-tome-10.md) lists what its transcription changed.
+
+Tome XI, the *Guerres de religion*, has an untitled preface (1856), which ends with a note on its sources, and chapters I–XXVI (1547–1572), not grouped into books, from Henry II to the Saint Bartholomew’s Day massacre. It prints no notes; Michelet gives them at the end of tome XII. [Its review record](REVIEW-tome-11.md) lists the doubtful readings.
+
+Tome XII, *La Ligue et Henri IV*, has chapters I–XXV (1573–1598), not grouped into books, from the aftermath of the massacre to the Edict of Nantes, a conclusion on the history of the sixteenth century, and Michelet’s *Notes des guerres de religion*, his notes to tome XI. Four chapter rubrics and the notes’ title carry note calls, so they stay numbered rows. [Its review record](REVIEW-tome-12.md) lists what its transcription changed.

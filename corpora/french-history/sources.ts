@@ -13,6 +13,8 @@ export const TOMES = {
   8: { ebook: "43311", sha: "1f0c5ee7da2017cbaf79dfe5c5185df5024ee092752d6cd7aca92c0e8949c465", mirror: "4/3/3/1/43311" },
   9: { ebook: "42662", sha: "3fe88c5376d264ece360aa791b00abfe9696827a4a98d57abdcad7fad904ef68", mirror: "4/2/6/6/42662" },
   10: { ebook: "42141", sha: "5576820866073635d7e2f4f8adf8fd17ee4b9c70a7b525d5da3ead2b7e3f3c75", mirror: "4/2/1/4/42141" },
+  11: { ebook: "42744", sha: "fefefb45ef068d37eb6f0d9d73859d8da79b01353dca5ada2d2f3aba2cdf31bf", mirror: "4/2/7/4/42744" },
+  12: { ebook: "39335", sha: "77a568a2f9fe95127fdcce646dbf480c08a271649462105df57766d98e637d2f", mirror: "3/9/3/3/39335" },
 } as const;
 export type Tome = keyof typeof TOMES;
 export const tomeNumbers = Object.keys(TOMES).map(Number) as Tome[];

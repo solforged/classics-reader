@@ -42,7 +42,7 @@ for (const tome of tomeNumbers) {
     siteSlugs: site.works.filter(w => w.slug.startsWith(prefix)).map(w => w.slug),
     frenchHeadings: layouts[tome].headings,
     englishHeadings: Object.fromEntries(Object.entries(englishHeadings).filter(([slug]) => slug.startsWith(prefix))),
-    noteCalls: extractNoteCalls($, layouts[tome].legacy?.notePrefix), frenchNotes,
+    noteCalls: extractNoteCalls($, layouts[tome].legacy?.notePrefix), uncalledNotes: layouts[tome].uncalledNotes, frenchNotes,
     englishNotes: dataFiles.includes(noteFile) ? await Bun.file(join(data, noteFile)).text() : "{}",
   }));
 }

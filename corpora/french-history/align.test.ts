@@ -142,3 +142,13 @@ test("reads tome III's note-call anchors under their own prefix", () => {
   expect(extractNoteCalls(load(html), "note")).toEqual(["1"]);
   expect(() => extractNoteCalls(load(html.replace(">[1]<", ">[2]<")), "note")).toThrow("Malformed French note call");
 });
+
+test("shows a note without a call after its division's first row", () => {
+  const notes = new Map([...frenchNotes, ["8", [": Sans appel."]]]);
+  const english = JSON.stringify({ ...englishNotes, "8": [": Uncalled."] });
+  const [, ch] = run({ uncalledNotes: { 8: chapter }, frenchNotes: notes, englishNotes: english });
+  expect(textUnits(ch!.rows[0]!, "en").at(-1)!.notes).toEqual(["michelet-5", "michelet-6", "michelet-8", "reader-1"]);
+  expect(ch!.notes["michelet-8"]).toContain("Uncalled.");
+  expect(() => run({ frenchNotes: notes, englishNotes: english })).toThrow("Unreferenced French note 8");
+  expect(() => run({ uncalledNotes: { 5: chapter } })).toThrow("Uncalled note 5");
+});

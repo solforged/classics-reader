@@ -47,8 +47,9 @@ const contentsIX = "Tome IX · Table des matières · Contents";
 const frontX = "Tome X · Pièces liminaires · Front matter";
 const chaptersX = "Tome X · Chapitres I–XXI · 1508–1547";
 const contentsX = "Tome X · Table des matières · Contents";
-const roman: Record<Tome, string> = { 1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII", 9: "IX", 10: "X" };
-const edition = "Jules Michelet, Histoire de France, nouvelle édition, revue et augmentée (Paris: Librairie internationale, A. Lacroix & Cie, 1876), tome";
+const roman: Record<Tome, string> = { 1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII", 9: "IX", 10: "X", 11: "XI", 12: "XII" };
+// Tomes XII–XVIII of the edition are dated 1877 on their title pages.
+const edition = (tome: Tome) => `Jules Michelet, Histoire de France, nouvelle édition, revue et augmentée (Paris: Librairie internationale, A. Lacroix & Cie, ${tome >= 12 && tome <= 18 ? 1877 : 1876}), tome`;
 const english = "AI-assisted English draft made from the facing French for this reader; awaiting independent human review.";
 
 // Match the blocks and line breaks of volumeHeadings. Other rubrics are already part of the numbered text.
@@ -916,6 +917,8 @@ const divisions: Readonly<Record<Tome, readonly Division[]>> = {
       summary: "The detailed contents of the volume, the preface, the note on method and chapters I–XXI, in print order, with the original page references and the printer’s colophon.",
     },
   ],
+  11: [],
+  12: [],
 };
 
 const collections = {
@@ -929,6 +932,8 @@ const collections = {
   8: { id: "tome-8", title: "Histoire de France · Tome VIII", subtitle: "Louis XI and Charles the Bold · complete" },
   9: { id: "tome-9", title: "Histoire de France · Tome IX", subtitle: "The Renaissance · complete" },
   10: { id: "tome-10", title: "Histoire de France · Tome X", subtitle: "The Reformation · complete" },
+  11: { id: "tome-11", title: "Histoire de France · Tome XI", subtitle: "The Wars of Religion" },
+  12: { id: "tome-12", title: "Histoire de France · Tome XII", subtitle: "The League and Henry IV" },
 } as const satisfies Record<Tome, { id: string; title: string; subtitle: string }>;
 
 export const site: ReaderSite = {
@@ -944,7 +949,7 @@ export const site: ReaderSite = {
   groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII, frontIII, bookIVcontinued, bookV, contentsIII, frontIV, bookVcontinued, bookVI, contentsIV, frontV, bookVIend, bookVII, bookVIII, contentsV, frontVI, bookIX, bookX, bookXI, contentsVI, frontVII, bookXIcontinued, bookXII, bookXIII, bookXIV, contentsVII, frontVIII, bookXV, bookXVI, bookXVII, contentsVIII, frontIX, introIX, bookIrenaissance, contentsIX, frontX, chaptersX, contentsX],
   works: tomeNumbers.flatMap(tome => divisions[tome].map(({ pages, level = "Paragraph", ...division }) => ({
     ...division, collection: collections[tome].id, levels: [{ name: level, list: true, opening: true }],
-    sources: { fr: `${edition} ${roman[tome]}, ${pages}.`, en: english },
+    sources: { fr: `${edition(tome)} ${roman[tome]}, ${pages}.`, en: english },
   }))),
   notes: { credit: "Michelet, Histoire de France · Draft apparatus", introLabel: "About this division" }, sourceNotes: {},
 };
