@@ -19,6 +19,11 @@ const frontIV = "Tome IV · Pièces liminaires · Front matter";
 const bookVcontinued = "Livre V (suite) · 1305–1328";
 const bookVI = "Livre VI · 1328–1364";
 const contentsIV = "Tome IV · Table des matières · Contents";
+const frontV = "Tome V · Pièces liminaires · Front matter";
+const bookVIend = "Livre VI (fin) · 1364–1380";
+const bookVII = "Livre VII · 1380–1400";
+const bookVIII = "Livre VIII · 1400–1415";
+const contentsV = "Tome V · Table des matières · Contents";
 const roman: Record<Tome, string> = { 1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII" };
 const edition = "Jules Michelet, Histoire de France, nouvelle édition, revue et augmentée (Paris: Librairie internationale, A. Lacroix & Cie, 1876), tome";
 const english = "AI-assisted English draft made from the facing French for this reader; awaiting independent human review.";
@@ -52,6 +57,14 @@ export const englishHeadings: Record<string, readonly string[]> = {
   "michelet-t4-l6-c1": ["BOOK VI.", "CHAPTER ONE.", "ENGLAND—PHILIP OF VALOIS", "1328-1349."],
   "michelet-t4-l6-c2": ["CHAPTER II.", "JOHN—BATTLE OF POITIERS", "1350-1356."],
   "michelet-t4-l6-c3": ["CHAPTER III.", "—CONTINUATION—\nSTATES GENERAL—PARIS—JACQUERIE—PLAGUE", "1356-1364."],
+  "michelet-t5-preface": ["PREFACE OF 1840"],
+  "michelet-t5-l6-c4": ["BOOK VI", "CHAPTER IV", "CHARLES V—EXPULSION OF THE ENGLISH\n1364-1380"],
+  "michelet-t5-l7-c1": ["BOOK VII", "CHAPTER ONE", "YOUTH OF CHARLES VI\n1380-1383"],
+  "michelet-t5-l7-c2": ["CHAPTER II", "YOUTH OF CHARLES VI\nCONTINUED\n1384-1391"],
+  "michelet-t5-l7-c3": ["CHAPTER III", "MADNESS OF CHARLES VI\n1392-1400"],
+  "michelet-t5-l8-c1": ["BOOK VIII", "CHAPTER ONE", "THE DUKE OF ORLÉANS, THE DUKE OF BURGUNDY—MURDER OF THE DUKE OF ORLÉANS\n1400-1407"],
+  "michelet-t5-l8-c2": ["CHAPTER II", "STRUGGLE OF THE TWO PARTIES.—CABOCHIENS.—ATTEMPTS AT REFORM IN THE STATE AND IN THE CHURCH\n1408-1414"],
+  "michelet-t5-l8-c3": ["CHAPTER III", "ATTEMPTS AT REFORM IN THE STATE AND IN THE CHURCH—CABOCHIENS OF PARIS; GREAT ORDINANCE—COUNCILS OF PISA AND CONSTANCE.\n1409-1415"],
 };
 
 type Division = Pick<WorkInfo, "slug" | "abbr" | "title" | "english" | "summary" | "group"> & {
@@ -279,7 +292,58 @@ const divisions: Readonly<Record<Tome, readonly Division[]>> = {
       summary: "The detailed contents of the volume, from Livre V, chapter III, through Livre VI, in print order, with the printer’s colophon. The transcription gives the page references only as links, so they are not shown.",
     },
   ],
-  5: [],
+  5: [
+    {
+      slug: "michelet-t5-front", abbr: "Mich. V Lim.", title: "Pièces liminaires", english: "Front Matter",
+      group: frontV, pages: "unnumbered front matter", level: "Row",
+      summary: "The title page of the fifth volume of this revised and enlarged 1876 edition.",
+    },
+    {
+      slug: "michelet-t5-preface", abbr: "Mich. V Préf.", title: "Préface de 1840", english: "Preface of 1840",
+      group: frontV, pages: "pp. i–iii",
+      summary: "Michelet’s preface to the volumes on the crisis of the fifteenth century: the schism of the Church and of Orléans and Burgundy, France’s descent toward ruin, and the ordinances, registers and council acts that now give his history its sources.",
+    },
+    {
+      slug: "michelet-t5-l6-c4", abbr: "Mich. V.6.4", title: "Charles V — Expulsion des Anglais", english: "Charles V — Expulsion of the English",
+      group: bookVIend, pages: "livre VI, chapitre IV, pp. 1–72",
+      summary: "Closing Livre VI, Michelet follows Charles the Wise, a sickly king who wins by policy. Du Guesclin leads the Companies into Spain, the war with England resumes, and the English are driven back to a few ports. The chapter ends with the Great Schism, the misery of the taxed people and the king’s death.",
+    },
+    {
+      slug: "michelet-t5-l7-c1", abbr: "Mich. V.7.1", title: "Jeunesse de Charles VI", english: "The Youth of Charles VI",
+      group: bookVII, pages: "livre VII, chapitre I, pp. 73–104",
+      summary: "Opening Livre VII, Michelet sets the boy king Charles VI among his quarrelling uncles. Paris, Rouen and Ghent rise against the taxes; the French crush the Flemings at Roosebeke and return to punish Paris.",
+    },
+    {
+      slug: "michelet-t5-l7-c2", abbr: "Mich. V.7.2", title: "Jeunesse de Charles VI (suite)", english: "The Youth of Charles VI, Continued",
+      group: bookVII, pages: "livre VII, chapitre II, pp. 105–128",
+      summary: "Flanders is pacified at a price, the king sends his uncles home and rules with his father’s old counsellors. Michelet follows the festivals of the court, the arrival of Valentina Visconti, the king’s journey to Languedoc and the spiritual crisis that precedes his madness.",
+    },
+    {
+      slug: "michelet-t5-l7-c3", abbr: "Mich. V.7.3", title: "Folie de Charles VI", english: "The Madness of Charles VI",
+      group: bookVII, pages: "livre VII, chapitre III, pp. 129–162",
+      summary: "The attack on Clisson leads to the king’s first fit of madness in the forest of Le Mans. Michelet follows the schism, the crusade that ends at Nicopolis, the cures tried on the king and the Bal des Ardents, and the fall of Richard II in England.",
+    },
+    {
+      slug: "michelet-t5-l8-c1", abbr: "Mich. V.8.1", title: "Le duc d’Orléans, le duc de Bourgogne — Meurtre du duc d’Orléans", english: "The Duke of Orléans, the Duke of Burgundy — Murder of the Duke of Orléans",
+      group: bookVIII, pages: "livre VIII, chapitre I, pp. 163–225",
+      summary: "Opening Livre VIII, Michelet sets the king’s brother Louis of Orléans, prodigal and unpopular, against the Burgundians, Philip the Bold and then John the Fearless. Their rivalry over the government, the schism and Paris ends with the murder of Orléans in the rue Barbette in 1407.",
+    },
+    {
+      slug: "michelet-t5-l8-c2", abbr: "Mich. V.8.2", title: "Lutte des deux partis — Cabochiens", english: "Struggle of the Two Parties — Cabochiens",
+      group: bookVIII, pages: "livre VIII, chapitre II, pp. 226–279",
+      summary: "John the Fearless has Jean Petit justify the murder, wins at Othée and makes himself master of Paris. Michelet follows the war of Armagnacs and Burgundians, the plundering bands that blacken the countryside and the turn of the towns against the Orléans party.",
+    },
+    {
+      slug: "michelet-t5-l8-c3", abbr: "Mich. V.8.3", title: "Essais de réforme — Cabochiens de Paris — Conciles de Pise et de Constance", english: "Attempts at Reform — the Cabochiens of Paris — the Councils of Pisa and Constance",
+      group: bookVIII, pages: "livre VIII, chapitre III, pp. 280–336",
+      summary: "The Burgundian party convokes the States, the butchers of Paris rise with Caboche, and the University drafts the great Cabochian ordinance before the Armagnac reaction sweeps it away. Michelet ends with the attempts to reform the Church at Pisa and Constance.",
+    },
+    {
+      slug: "michelet-t5-contents", abbr: "Mich. V Table", title: "Table des matières", english: "Volume Contents",
+      group: contentsV, pages: "pp. 337–344", level: "Row",
+      summary: "The detailed contents of the volume, from Livre VI, chapter IV, through Livre VIII, in print order, with the original page references and the printer’s colophon.",
+    },
+  ],
   6: [],
   7: [],
   8: [],
@@ -290,7 +354,7 @@ const collections = {
   2: { id: "tome-2", title: "Histoire de France · Tome II", subtitle: "From Louis the Pious to Philip Augustus · complete" },
   3: { id: "tome-3", title: "Histoire de France · Tome III", subtitle: "From Philip Augustus to Philip the Fair · complete" },
   4: { id: "tome-4", title: "Histoire de France · Tome IV", subtitle: "From Philip the Fair to John the Good · complete" },
-  5: { id: "tome-5", title: "Histoire de France · Tome V", subtitle: "Charles V and Charles VI · in progress" },
+  5: { id: "tome-5", title: "Histoire de France · Tome V", subtitle: "Charles V and Charles VI · complete" },
   6: { id: "tome-6", title: "Histoire de France · Tome VI", subtitle: "Agincourt and Joan of Arc · in progress" },
   7: { id: "tome-7", title: "Histoire de France · Tome VII", subtitle: "From Charles VII to the League of the Public Weal · in progress" },
   8: { id: "tome-8", title: "Histoire de France · Tome VIII", subtitle: "Louis XI and Charles the Bold · in progress" },
@@ -298,15 +362,15 @@ const collections = {
 
 export const site: ReaderSite = {
   id: ID, name: "Michelet, Histoire de France", shortName: "Michelet",
-  eyebrow: "Jules Michelet · Histoire de France, tomes I–IV",
-  lede: "Read the first four volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
-  credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–IV, A. Lacroix &amp; Cie, 1876, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
+  eyebrow: "Jules Michelet · Histoire de France, tomes I–V",
+  lede: "Read the first five volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
+  credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–V, A. Lacroix &amp; Cie, 1876, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
   corpus: "Michelet’s Histoire de France", searchHint: "Search the drafted volumes in French or English. Accents are optional: try <i>eclair</i> for <i>éclair</i>.",
   searchPlaceholder: "e.g. Juillet, résurrection, Strabon",
   countNote: "The lexicon counts only selected French readings in the first nine paragraphs of the 1869 preface and the first three of Celts and Iberians. It is not a frequency list of the whole history.",
   sides: [{ id: "fr", role: "source", label: "French" }, { id: "en", role: "translation", label: "English", lang: "en" }],
   collections: tomeNumbers.filter(tome => divisions[tome].length).map(tome => collections[tome]),
-  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII, frontIII, bookIVcontinued, bookV, contentsIII, frontIV, bookVcontinued, bookVI, contentsIV],
+  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII, frontIII, bookIVcontinued, bookV, contentsIII, frontIV, bookVcontinued, bookVI, contentsIV, frontV, bookVIend, bookVII, bookVIII, contentsV],
   works: tomeNumbers.flatMap(tome => divisions[tome].map(({ pages, level = "Paragraph", ...division }) => ({
     ...division, collection: collections[tome].id, levels: [{ name: level, list: true, opening: true }],
     sources: { fr: `${edition} ${roman[tome]}, ${pages}.`, en: english },
