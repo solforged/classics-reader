@@ -21,7 +21,7 @@ export const site: ReaderSite = {
   name: "Ancient Greek",
   shortName: "Ancient Greek",
   eyebrow: "Ὅμηρος · Ἡσίοδος · Πίνδαρος · Ἡρόδοτος · Θουκυδίδης · Ξενοφῶν · Πλούταρχος · Ἐπίκτητος · Μάρκος Αὐρήλιος · Ἄννα Κομνηνή",
-  lede: "Greek poetry, history, biography and philosophy with facing English: the first books of Homer’s Iliad and Odyssey, " +
+  lede: "Greek poetry, history, biography and philosophy with facing English: the first three books of Homer’s Iliad and Odyssey, " +
     "Hesiod’s Works and Days and Theogony, Pindar’s victory odes, the whole of Herodotus’s Histories and Thucydides’ " +
     "Peloponnesian War, Xenophon’s Hellenica and Anabasis, all of Plutarch’s Parallel Lives, Epictetus’s Discourses and Enchiridion as Arrian recorded them, Marcus Aurelius’s Meditations, and the prologue and first " +
     "twelve books of Anna Komnene’s Alexiad. Click any Greek word for its lemma, grammar and dictionary entries: " +
@@ -34,7 +34,7 @@ export const site: ReaderSite = {
   searchHint: "Accents, breathings and capitals are optional: <i>μηνιν</i> finds <i>μῆνιν</i>, " +
     "<i>αχιλλευς</i> finds <i>Ἀχιλλεύς</i>.",
   searchPlaceholder: "e.g. μῆνιν, Ἀχιλλεύς, wrath",
-  countNote: "Counts use the Perseus Ancient Greek Dependency Treebank for Homer, its GLAUx version for Hesiod, and the collections’ own annotations for the other works. " +
+  countNote: "Counts use the Perseus Ancient Greek Dependency Treebank in its GLAUx version for Homer and Hesiod, and the collections’ own annotations for the other works. " +
     "A written word that the annotation divides (<i>οὐδέ</i> as <i>οὐ</i> + <i>δέ</i>, a crasis as its two words) counts once for each of its words. Glosses come from Autenrieth’s Homeric Dictionary for Homer’s words, " +
     "then the Middle Liddell and the LSJ.",
   sides: [{ id: "grc", role: "source", label: "Greek" }, { id: "en", role: "translation", label: "English", lang: "en" }],

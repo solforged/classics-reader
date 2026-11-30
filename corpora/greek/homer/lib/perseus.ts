@@ -1,4 +1,4 @@
-// Parses Perseus canonical-greekLit EpiDoc TEI for book 1 of the Iliad or Odyssey: the Greek text (perseus-grc2) and
+// Parses Perseus canonical-greekLit EpiDoc TEI for a book of the Iliad or Odyssey: the Greek text (perseus-grc2) and
 // A. T. Murray's English prose (perseus-eng3). Both mark the Loeb pages as "cards" named by the Greek line that opens
 // them. Murray's prose is not line for line: Perseus also records, every fifth line, the point in his English where that
 // line is reached; those marks fall mid-sentence and are not used.
@@ -12,6 +12,7 @@ export interface GreekLine {
 }
 
 export interface GreekBook {
+  /** The lines in printed order. */
   lines: GreekLine[];
   /** First line of each Loeb page, ascending. */
   cards: number[];
@@ -49,7 +50,7 @@ export function parseGreek(xml: string, book: number): GreekBook {
         pending = Number(child.getAttribute("n"));
       } else if (name === "l") {
         const n = Number(child.getAttribute("n"));
-        if (n !== lines.length + 1) throw new Error(`Greek line ${child.getAttribute("n")} follows ${lines.length}`);
+        if (!Number.isInteger(n) || n < 1) throw new Error(`Greek line "${child.getAttribute("n")}" is not numbered`);
         if (pending !== undefined) {
           if (pending !== n) throw new Error(`Greek card ${pending} stands before line ${n}`);
           cards.push(n);
@@ -68,6 +69,9 @@ export function parseGreek(xml: string, book: number): GreekBook {
   };
   walk(bookDiv(xml, book));
   if (pending !== undefined || cards[0] !== 1) throw new Error(`Greek book ${book} does not open with a card`);
+  // The editor may print a line out of its numbered place (Od. 3.305 before 304), but every number is printed once.
+  const numbers = lines.map((line) => line.n).sort((a, b) => a - b);
+  if (numbers.some((n, i) => n !== i + 1)) throw new Error(`Greek book ${book} does not number its lines 1 to ${lines.length}`);
   return { lines, cards };
 }
 
