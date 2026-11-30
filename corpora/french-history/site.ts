@@ -29,6 +29,12 @@ const bookIX = "Livre IX · 1414–1422";
 const bookX = "Livre X · 1422–1431";
 const bookXI = "Livre XI · 1431–1440";
 const contentsVI = "Tome VI · Table des matières · Contents";
+const frontVII = "Tome VII · Pièces liminaires · Front matter";
+const bookXIcontinued = "Livre XI (suite) · 1439–1453";
+const bookXII = "Livre XII · 1436–1461";
+const bookXIII = "Livre XIII · 1461–1464";
+const bookXIV = "Livre XIV · 1465";
+const contentsVII = "Tome VII · Table des matières · Contents";
 const roman: Record<Tome, string> = { 1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII" };
 const edition = "Jules Michelet, Histoire de France, nouvelle édition, revue et augmentée (Paris: Librairie internationale, A. Lacroix & Cie, 1876), tome";
 const english = "AI-assisted English draft made from the facing French for this reader; awaiting independent human review.";
@@ -78,6 +84,15 @@ export const englishHeadings: Record<string, readonly string[]> = {
   "michelet-t6-l10-c3": ["CHAPTER III\nTHE MAID OF ORLÉANS\n1429"],
   "michelet-t6-l10-c4": ["CHAPTER IV\nTHE CARDINAL OF WINCHESTER.—TRIAL AND DEATH OF THE MAID\n1429-1431"],
   "michelet-t6-l11-c1": ["BOOK XI", "CHAPTER ONE\nHENRY VI AND CHARLES VII.—DISCORD IN ENGLAND; RECONCILIATION OF THE FRENCH PRINCES.—STATE OF FRANCE.\n1431-1440"],
+  "michelet-t7-l11-c2": ["BOOK XI", "CHAPTER II\nREFORM AND PACIFICATION OF FRANCE\n1439-1448"],
+  "michelet-t7-l11-c3": ["CHAPTER III\nTROUBLES IN ENGLAND.—THE ENGLISH DRIVEN OUT OF FRANCE\n1442-1453"],
+  "michelet-t7-l12-c1": ["BOOK XII", "CHAPTER ONE\nCHARLES VII. PHILIP THE GOOD.—WAR OF FLANDERS.\n1436-1453"],
+  "michelet-t7-l12-c2": ["CHAPTER II\nGREATNESS OF THE HOUSE OF BURGUNDY. ITS FESTIVALS—THE RENAISSANCE\n1453-1454"],
+  "michelet-t7-l12-c3": ["CHAPTER III\nRIVALRY OF CHARLES VII AND PHILIP THE GOOD—JACQUES CŒUR—THE DAUPHIN LOUIS\n1452-1456"],
+  "michelet-t7-l12-c4": ["CHAPTER IV\nCONTINUATION OF THE RIVALRY OF CHARLES VII AND PHILIP THE GOOD\n1456-1461"],
+  "michelet-t7-l13-c1": ["BOOK XIII", "CHAPTER ONE\nLOUIS XI\n1461-1463"],
+  "michelet-t7-l13-c2": ["CHAPTER II\nLOUIS XI—HIS REVOLUTION\n1462-1464"],
+  "michelet-t7-l14-c1": ["BOOK XIV", "CHAPTER ONE\nFEUDAL COUNTER-REVOLUTION: THE PUBLIC WEAL\n1465"],
 };
 
 type Division = Pick<WorkInfo, "slug" | "abbr" | "title" | "english" | "summary" | "group"> & {
@@ -409,7 +424,63 @@ const divisions: Readonly<Record<Tome, readonly Division[]>> = {
       summary: "The detailed contents of the volume, Livres IX–X and Livre XI, chapter I, in print order, with the original page references and the printer’s colophon.",
     },
   ],
-  7: [],
+  7: [
+    {
+      slug: "michelet-t7-front", abbr: "Mich. VII Lim.", title: "Pièces liminaires", english: "Front Matter",
+      group: frontVII, pages: "unnumbered front matter", level: "Row",
+      summary: "The title page of the seventh volume of this revised and enlarged 1876 edition.",
+    },
+    {
+      slug: "michelet-t7-l11-c2", abbr: "Mich. VII.11.2", title: "Réforme et pacification de la France", english: "Reform and Pacification of France",
+      group: bookXIcontinued, pages: "livre XI, chapitre II, pp. 1–42",
+      summary: "Charles VII’s counsellors reform the men-at-arms, and the king puts down the Praguerie of the great lords and the dauphin. The bands of soldiers are drained off toward Lorraine and the Swiss, who fight at Saint-Jacques, and the regular gendarmerie and the francs-archers are founded.",
+    },
+    {
+      slug: "michelet-t7-l11-c3", abbr: "Mich. VII.11.3", title: "Troubles de l’Angleterre — Les Anglais chassés de France", english: "Troubles in England — The English Driven Out of France",
+      group: bookXIcontinued, pages: "livre XI, chapitre III, pp. 43–90",
+      summary: "Margaret of Anjou marries Henry VI while Winchester, Gloucester and Suffolk quarrel over the peace. Normandy is lost, Suffolk falls, Cade and then York rise, and Charles VII takes Guienne; after Talbot’s death and the surrender of Bordeaux the English keep only Calais.",
+    },
+    {
+      slug: "michelet-t7-l12-c1", abbr: "Mich. VII.12.1", title: "Charles VII — Philippe le Bon — Guerre de Flandre", english: "Charles VII — Philip the Good — The War of Flanders",
+      group: bookXII, pages: "livre XII, chapitre I, pp. 91–140",
+      summary: "Opening Livre XII, Michelet weighs the rivalry of France and Burgundy and portrays Flanders, its trades, guilds and communal symbols. Philip the Good subdues Bruges and then Ghent, whose rising ends in defeat at Gavre in 1453.",
+    },
+    {
+      slug: "michelet-t7-l12-c2", abbr: "Mich. VII.12.2", title: "Grandeur de la maison de Bourgogne — Ses fêtes — La Renaissance", english: "Greatness of the House of Burgundy — Its Festivals — The Renaissance",
+      group: bookXII, pages: "livre XII, chapitre II, pp. 141–155",
+      summary: "After Gavre and the fall of Constantinople, Philip the Good plans a crusade and holds the Feast of the Pheasant in 1454. Michelet turns to the Golden Fleece, Van Eyck’s Lamb and the school of Bruges.",
+    },
+    {
+      slug: "michelet-t7-l12-c3", abbr: "Mich. VII.12.3", title: "Rivalité de Charles VII et de Philippe le Bon — Jacques Cœur — Le dauphin Louis", english: "Rivalry of Charles VII and Philip the Good — Jacques Cœur — The Dauphin Louis",
+      group: bookXII, pages: "livre XII, chapitre III, pp. 156–170",
+      summary: "The duke of Burgundy leans on the dauphin Louis against Brézé and the king’s court. Jacques Cœur is ruined in 1452, the duke of Alençon falls in 1456, and the dauphin flees from the Dauphiné to Burgundy.",
+    },
+    {
+      slug: "michelet-t7-l12-c4", abbr: "Mich. VII.12.4", title: "Suite de la rivalité de Charles VII et de Philippe le Bon", english: "The Rivalry of Charles VII and Philip the Good, Continued",
+      group: bookXII, pages: "livre XII, chapitre IV, pp. 171–192",
+      summary: "While the dauphin lives as the duke’s guest at Genappe, Charles VII presses on Luxembourg. Michelet weighs the splendour and weakness of Burgundy, a composite empire drawn toward France, against the critical spirit of France, printing and the Parlement.",
+    },
+    {
+      slug: "michelet-t7-l13-c1", abbr: "Mich. VII.13.1", title: "Louis XI", english: "Louis XI",
+      group: bookXIII, pages: "livre XIII, chapitre I, pp. 193–230",
+      summary: "Opening Livre XIII, Louis XI is crowned at Rheims under Burgundian escort and at once replaces his father’s officers. Poor and pressed, he abolishes the Pragmatic Sanction, occupies Roussillon, neutralizes England and arbitrates in Spain.",
+    },
+    {
+      slug: "michelet-t7-l13-c2", abbr: "Mich. VII.13.2", title: "Louis XI — Sa révolution", english: "Louis XI — His Revolution",
+      group: bookXIII, pages: "livre XIII, chapitre II, pp. 231–275",
+      summary: "Using the quarrel of the Croy and the count of Charolais, Louis XI buys back the towns on the Somme. He threatens the nobles, the clergy and the duke of Brittany, breaks with Burgundy in 1464 and tries to abolish the hunting rights of the lords.",
+    },
+    {
+      slug: "michelet-t7-l14-c1", abbr: "Mich. VII.14.1", title: "Contre-révolution féodale : Bien public", english: "Feudal Counter-Revolution: The Public Weal",
+      group: bookXIV, pages: "livre XIV, chapitre I, pp. 276–322",
+      summary: "Opening Livre XIV, the princes form the League of the Public Weal against an isolated Louis XI. After the battle of Montlhéry they besiege Paris, Liège rises, Rouen is handed over, and the king accepts the Treaty of Conflans and loses Normandy.",
+    },
+    {
+      slug: "michelet-t7-contents", abbr: "Mich. VII Table", title: "Table des matières", english: "Volume Contents",
+      group: contentsVII, pages: "pp. 323–328", level: "Row",
+      summary: "The detailed contents of the volume, the rest of Livre XI, Livres XII–XIII and Livre XIV, chapter I, in print order, with the original page references and the printer’s colophon.",
+    },
+  ],
   8: [],
 };
 
@@ -420,21 +491,21 @@ const collections = {
   4: { id: "tome-4", title: "Histoire de France · Tome IV", subtitle: "From Philip the Fair to John the Good · complete" },
   5: { id: "tome-5", title: "Histoire de France · Tome V", subtitle: "Charles V and Charles VI · complete" },
   6: { id: "tome-6", title: "Histoire de France · Tome VI", subtitle: "Agincourt and Joan of Arc · complete" },
-  7: { id: "tome-7", title: "Histoire de France · Tome VII", subtitle: "From Charles VII to the League of the Public Weal · in progress" },
+  7: { id: "tome-7", title: "Histoire de France · Tome VII", subtitle: "From Charles VII to the League of the Public Weal · complete" },
   8: { id: "tome-8", title: "Histoire de France · Tome VIII", subtitle: "Louis XI and Charles the Bold · in progress" },
 } as const satisfies Record<Tome, { id: string; title: string; subtitle: string }>;
 
 export const site: ReaderSite = {
   id: ID, name: "Michelet, Histoire de France", shortName: "Michelet",
-  eyebrow: "Jules Michelet · Histoire de France, tomes I–VI",
-  lede: "Read the first six volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
-  credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–VI, A. Lacroix &amp; Cie, 1876, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
+  eyebrow: "Jules Michelet · Histoire de France, tomes I–VII",
+  lede: "Read the first seven volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
+  credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–VII, A. Lacroix &amp; Cie, 1876, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
   corpus: "Michelet’s Histoire de France", searchHint: "Search the drafted volumes in French or English. Accents are optional: try <i>eclair</i> for <i>éclair</i>.",
   searchPlaceholder: "e.g. Juillet, résurrection, Strabon",
   countNote: "The lexicon counts only selected French readings in the first nine paragraphs of the 1869 preface and the first three of Celts and Iberians. It is not a frequency list of the whole history.",
   sides: [{ id: "fr", role: "source", label: "French" }, { id: "en", role: "translation", label: "English", lang: "en" }],
   collections: tomeNumbers.filter(tome => divisions[tome].length).map(tome => collections[tome]),
-  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII, frontIII, bookIVcontinued, bookV, contentsIII, frontIV, bookVcontinued, bookVI, contentsIV, frontV, bookVIend, bookVII, bookVIII, contentsV, frontVI, bookIX, bookX, bookXI, contentsVI],
+  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII, frontIII, bookIVcontinued, bookV, contentsIII, frontIV, bookVcontinued, bookVI, contentsIV, frontV, bookVIend, bookVII, bookVIII, contentsV, frontVI, bookIX, bookX, bookXI, contentsVI, frontVII, bookXIcontinued, bookXII, bookXIII, bookXIV, contentsVII],
   works: tomeNumbers.flatMap(tome => divisions[tome].map(({ pages, level = "Paragraph", ...division }) => ({
     ...division, collection: collections[tome].id, levels: [{ name: level, list: true, opening: true }],
     sources: { fr: `${edition} ${roman[tome]}, ${pages}.`, en: english },
