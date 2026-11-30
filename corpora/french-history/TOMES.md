@@ -12,7 +12,7 @@ Tome IV opens with the *Préface de 1837*, then has Livre V, chapters III–V (1
 
 Tome V opens with the *Préface de 1840*, then ends Livre VI with chapter IV (1364–1380) and has Livres VII–VIII (1380–1415) and the contents. [Its review record](REVIEW-tome-5.md) lists what its transcription added.
 
-Tome VI has Livres IX–X (1414–1431), on Agincourt and Joan of Arc, and opens Livre XI with chapter I (1431–1440).
+Tome VI has Livres IX–X (1414–1431), on Agincourt and Joan of Arc, and opens Livre XI with chapter I (1431–1440). [Its review record](REVIEW-tome-6.md) notes a transcription problem in note 360.
 
 Tome VII has the rest of Livre XI (1439–1453), Livres XII–XIII (1436–1464) and Livre XIV, chapter I, on the League of the Public Weal (1465).
 
