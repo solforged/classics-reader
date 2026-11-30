@@ -14,6 +14,6 @@ Tome V opens with the *Préface de 1840*, then ends Livre VI with chapter IV (13
 
 Tome VI has Livres IX–X (1414–1431), on Agincourt and Joan of Arc, and opens Livre XI with chapter I (1431–1440). [Its review record](REVIEW-tome-6.md) notes a transcription problem in note 360.
 
-Tome VII has the rest of Livre XI (1439–1453), Livres XII–XIII (1436–1464) and Livre XIV, chapter I, on the League of the Public Weal (1465).
+Tome VII has the rest of Livre XI (1439–1453), Livres XII–XIII (1436–1464) and Livre XIV, chapter I, on the League of the Public Weal (1465). [Its review record](REVIEW-tome-7.md) lists the doubtful readings.
 
 Tome VIII has Livres XV–XVII (1466–1483), from Charles the Bold’s wars on Liège to the death of Louis XI.
