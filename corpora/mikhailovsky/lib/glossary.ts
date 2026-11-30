@@ -449,6 +449,11 @@ const ITEMS: readonly GlossaryItem[] = [
     pos: "noun",
     gloss: "shedding (especially of blood, пролитие крови)",
   },
+  {
+    head: "патри́ций",
+    pos: "noun",
+    gloss: "patrician: member of the hereditary ruling elite of ancient Rome or of medieval European free cities",
+  },
 ];
 
 export const buildGlossary = (fold: (s: string) => string): Map<string, { article: Article; gloss: string }> =>
