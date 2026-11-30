@@ -3,12 +3,7 @@
 // leaves as its lemma; lib/lemmas.ts maps inflected Latin to these heads). The English column of the reader renders
 // the German terms as data/terms.tsv fixes them.
 import type { Article } from "../../../src/lib/dict";
-
-interface GlossaryItem {
-  head: string;
-  pos: string;
-  gloss: string;
-}
+import { buildGlossary as makeGlossary, type GlossaryItem } from "../../../scripts/core/glossary";
 
 const ITEMS: readonly GlossaryItem[] = [
   // German terms of the Staatsrecht
@@ -38,14 +33,29 @@ const ITEMS: readonly GlossaryItem[] = [
     gloss: "military affairs: the organization and conduct of war as a subject of its own",
   },
   {
+    head: "Amt",
+    pos: "noun",
+    gloss: "office: a public Roman magistracy or function of state",
+  },
+  {
+    head: "Beamte",
+    pos: "noun",
+    gloss: "official, magistrate: holder of a public Roman office (Mommsen alternates Beamter and Magistrat)",
+  },
+  {
     head: "Amtshandlung",
     pos: "noun",
     gloss: "official act: an act a magistrate performs by virtue of his office",
   },
   {
-    head: "Alterthümer",
+    head: "Privatalterthümer",
     pos: "noun, plural",
-    gloss: "antiquities: in titles such as Handbuch der römischen Alterthümer, the systematic description of an ancient people’s institutions and life",
+    gloss: "private antiquities: Roman domestic, economic, and social life as a branch of classical antiquities",
+  },
+  {
+    head: "Militäralterthümer",
+    pos: "noun, plural",
+    gloss: "military antiquities: the Roman army and warfare as a branch of classical antiquities",
   },
   {
     head: "Alterthum",
@@ -83,6 +93,41 @@ const ITEMS: readonly GlossaryItem[] = [
     gloss: "collegiality: the Roman principle that an office is held by two or more colleagues each with full and equal power, each able to act alone and to block the other",
   },
   {
+    head: "College",
+    pos: "noun",
+    gloss: "colleague: a fellow holder of the same Roman magistracy with equal power (1887 spelling of Kollege)",
+  },
+  {
+    head: "Consul",
+    pos: "noun",
+    gloss: "consul: one of the two annually elected chief magistrates of the Roman Republic holding supreme imperium",
+  },
+  {
+    head: "Censor",
+    pos: "noun",
+    gloss: "censor: Roman magistrate elected to conduct the census, review the senate roll, and let public contracts",
+  },
+  {
+    head: "Dictator",
+    pos: "noun",
+    gloss: "dictator: extraordinary sole chief magistrate appointed in emergencies with supreme imperium for up to six months",
+  },
+  {
+    head: "Aedil",
+    pos: "noun",
+    gloss: "aedile: Roman magistrate (plebeian or curule) charged with the care of the city, markets, grain supply, and public games",
+  },
+  {
+    head: "Volksversammlung",
+    pos: "noun",
+    gloss: "assembly of the people: a formal voting assembly of the Roman citizen body (comitia)",
+  },
+  {
+    head: "Feldherr",
+    pos: "noun",
+    gloss: "commander: a Roman magistrate exercising military command in the field (imperium militiae)",
+  },
+  {
     head: "Competenz",
     pos: "noun",
     gloss: "competence: the sphere of business assigned to a magistrate, in contrast to the undivided magisterial power that colleagues share",
@@ -95,12 +140,7 @@ const ITEMS: readonly GlossaryItem[] = [
   {
     head: "Auspicium",
     pos: "noun",
-    gloss: "the auspices: the right and duty of a magistrate to ascertain the will of the gods by signs before a public act",
-  },
-  {
-    head: "Auspicien",
-    pos: "noun, plural",
-    gloss: "the auspices (auspicia): signs of the gods’ will taken by the magistrate before public acts; the right to take them belongs to the magistracy itself",
+    gloss: "the auspices (auspicium / auspicia): the right and duty of a magistrate to ascertain the will of the gods by signs before a public act",
   },
   {
     head: "Imperium",
@@ -420,12 +460,12 @@ const ITEMS: readonly GlossaryItem[] = [
   {
     head: "Auszugsauspicien",
     pos: "noun, plural",
-    gloss: "auspices of departure: the auspices taken on the Capitol before a magistrate leaves the city as general",
+    gloss: "auspices of departure: the auspices taken on the Capitol before a magistrate leaves the city as commander",
   },
   {
     head: "feldherrlich",
     pos: "adjective",
-    gloss: "of the general: belonging to the magistrate in command of an army",
+    gloss: "of the commander: belonging to the magistrate in command of an army",
   },
   {
     head: "nichtstädtisch",
@@ -580,7 +620,7 @@ const ITEMS: readonly GlossaryItem[] = [
   {
     head: "Oberfeldherr",
     pos: "noun",
-    gloss: "commander-in-chief: the magistrate in supreme command when several generals take the field together",
+    gloss: "commander-in-chief: the magistrate in supreme command when several commanders take the field together",
   },
   {
     head: "monarchisch",
@@ -886,15 +926,5 @@ const ITEMS: readonly GlossaryItem[] = [
   },
 ];
 
-export function buildGlossary(fold: (s: string) => string): Map<string, { article: Article; gloss: string }> {
-  const map = new Map<string, { article: Article; gloss: string }>();
-  for (const item of ITEMS) {
-    const key = fold(item.head);
-    if (map.has(key)) throw new Error(`lib/glossary.ts: duplicate head ${item.head}`);
-    map.set(key, {
-      article: { head: item.head, sections: [{ label: `<i>${item.pos}</i> `, senses: [{ gloss: item.gloss }] }] },
-      gloss: item.gloss,
-    });
-  }
-  return map;
-}
+export const buildGlossary = (fold: (s: string) => string): Map<string, { article: Article; gloss: string }> =>
+  makeGlossary(ITEMS, fold, "corpora/altertum/lib/glossary.ts");

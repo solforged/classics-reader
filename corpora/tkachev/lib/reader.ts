@@ -18,6 +18,7 @@ import { AnalysisTable } from "../../../scripts/core/analyses";
 import { cacheDir, fetchPinned, keepWiktionary } from "../../../scripts/core/fetch";
 import { Concordance, Outputs, statsLine } from "../../../scripts/core/outputs";
 import type { Piece, Row, SourceUnit, TextUnit, Work } from "../../../scripts/core/types";
+import { buildGlossary, type GlossaryItem } from "../../../scripts/core/glossary";
 import { Wiktionary } from "../../../scripts/core/wiktionary";
 import type { Article, DictHit } from "../../../src/lib/dict";
 import { parseMorph } from "../../../src/lib/morph";
@@ -30,12 +31,7 @@ import { paragraphsOf, parseWikisource, type WikiText } from "./wikisource";
 export const UDPIPE_MODEL = "russian-syntagrus-ud-2.17-251125";
 const KAIKKI_URL = "https://kaikki.org/dictionary/Russian/kaikki.org-dictionary-Russian.jsonl";
 
-export interface GlossaryItem {
-  /** Stressed headword. */
-  head: string;
-  pos: string;
-  gloss: string;
-}
+export type { GlossaryItem } from "../../../scripts/core/glossary";
 
 export interface WikisourceWork {
   slug: string;
@@ -147,26 +143,13 @@ export async function tagReader(reader: WikisourceReader, slugs: readonly string
   }
 }
 
-function buildGlossary(items: readonly GlossaryItem[]): Map<string, { article: Article; gloss: string }> {
-  const map = new Map<string, { article: Article; gloss: string }>();
-  for (const item of items) {
-    const key = pack.fold(item.head);
-    if (map.has(key)) throw new Error(`glossary: duplicate headword ${item.head}`);
-    map.set(key, {
-      article: { head: item.head, sections: [{ label: `<i>${item.pos}</i> `, senses: [{ gloss: item.gloss }] }] },
-      gloss: item.gloss,
-    });
-  }
-  return map;
-}
-
 /** build.ts: writes generated/<id>/. */
 export async function buildReader(reader: WikisourceReader): Promise<void> {
   const data = join(reader.dir, "data");
   const wiktText = await readPinned(join(data, "wiktionary.jsonl"), reader.wiktionary, "data/wiktionary.jsonl");
   const wikt = new Wiktionary(wiktText, { fold: pack.fold, lemmasOnly: true });
   const wiktFallback = new Wiktionary(wiktText, { fold: pack.fold });
-  const glossary = buildGlossary(reader.glossary);
+  const glossary = buildGlossary(reader.glossary, pack.fold, "glossary");
   const aliases = reader.lemmaAliases ?? {};
   const noteHtml = reader.noteHtml ?? ((en: string) => `<p>${esc(en)}</p>`);
   const notes = parseTsvMap(await Bun.file(join(data, "notes.tsv")).text(), "data/notes.tsv");

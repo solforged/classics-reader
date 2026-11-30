@@ -1,12 +1,7 @@
 // Corpus-specific socio-psychological and 19th-century historical glossary for Mikhailovsky's «Герои и толпа»:
 // covers key analytical terms, 19th-century Russian realia, and literary/historical expressions.
 import type { Article } from "../../../src/lib/dict";
-
-interface GlossaryItem {
-  head: string;
-  pos: string;
-  gloss: string;
-}
+import { buildGlossary as makeGlossary, type GlossaryItem } from "../../../scripts/core/glossary";
 
 const ITEMS: readonly GlossaryItem[] = [
   {
@@ -456,16 +451,5 @@ const ITEMS: readonly GlossaryItem[] = [
   },
 ];
 
-export function buildGlossary(fold: (s: string) => string): Map<string, { article: Article; gloss: string }> {
-  const map = new Map<string, { article: Article; gloss: string }>();
-  for (const item of ITEMS) {
-    map.set(fold(item.head), {
-      article: {
-        head: item.head,
-        sections: [{ label: `<i>${item.pos}</i> `, senses: [{ gloss: item.gloss }] }],
-      },
-      gloss: item.gloss,
-    });
-  }
-  return map;
-}
+export const buildGlossary = (fold: (s: string) => string): Map<string, { article: Article; gloss: string }> =>
+  makeGlossary(ITEMS, fold, "corpora/mikhailovsky/lib/glossary.ts");
