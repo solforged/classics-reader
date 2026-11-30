@@ -35,6 +35,11 @@ const bookXII = "Livre XII · 1436–1461";
 const bookXIII = "Livre XIII · 1461–1464";
 const bookXIV = "Livre XIV · 1465";
 const contentsVII = "Tome VII · Table des matières · Contents";
+const frontVIII = "Tome VIII · Pièces liminaires · Front matter";
+const bookXV = "Livre XV · 1466–1468";
+const bookXVI = "Livre XVI · 1469–1475";
+const bookXVII = "Livre XVII · 1476–1483";
+const contentsVIII = "Tome VIII · Table des matières · Contents";
 const roman: Record<Tome, string> = { 1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII" };
 const edition = "Jules Michelet, Histoire de France, nouvelle édition, revue et augmentée (Paris: Librairie internationale, A. Lacroix & Cie, 1876), tome";
 const english = "AI-assisted English draft made from the facing French for this reader; awaiting independent human review.";
@@ -93,6 +98,18 @@ export const englishHeadings: Record<string, readonly string[]> = {
   "michelet-t7-l13-c1": ["BOOK XIII", "CHAPTER ONE\nLOUIS XI\n1461-1463"],
   "michelet-t7-l13-c2": ["CHAPTER II\nLOUIS XI—HIS REVOLUTION\n1462-1464"],
   "michelet-t7-l14-c1": ["BOOK XIV", "CHAPTER ONE\nFEUDAL COUNTER-REVOLUTION: THE PUBLIC WEAL\n1465"],
+  "michelet-t8-l15-c1": ["BOOK XV", "CHAPTER ONE\nLOUIS XI RETAKES NORMANDY—CHARLES THE BOLD RUINS DINANT AND LIÈGE\n1466-1468"],
+  "michelet-t8-l15-c2": ["CHAPTER II\n—CONTINUATION—\nSACK OF DINANT\n1466"],
+  "michelet-t8-l15-c3": ["CHAPTER III\nALLIANCE OF THE DUKE OF BURGUNDY AND ENGLAND—SURRENDER OF LIÈGE\n1466-1467"],
+  "michelet-t8-l15-c4": ["CHAPTER IV\nPÉRONNE.—DESTRUCTION OF LIÈGE\n1468"],
+  "michelet-t8-l16-c1": ["BOOK XVI", "CHAPTER ONE\nENGLISH DIVERSIONS.—DEATH OF THE BROTHER OF LOUIS XI. BEAUVAIS\n1469-1472"],
+  "michelet-t8-l16-c2": ["CHAPTER II\nGERMAN DIVERSION\n1473-1475"],
+  "michelet-t8-l16-c3": ["CHAPTER III\nENGLISH LANDING\n1475"],
+  "michelet-t8-l17-c1": ["BOOK XVII", "CHAPTER ONE\nWAR OF THE SWISS—BATTLE OF GRANSON AND OF MORAT\n1476"],
+  "michelet-t8-l17-c2": ["CHAPTER II\nNANCY—DEATH OF CHARLES THE BOLD\n1476-1477"],
+  "michelet-t8-l17-c3": ["CHAPTER III\nCONTINUATION—RUIN OF CHARLES THE BOLD—MARY AND MAXIMILIAN\n1477"],
+  "michelet-t8-l17-c4": ["CHAPTER IV\nOBSTACLES—MISTRUST—TRIAL OF THE DUKE OF NEMOURS\n1477-1479"],
+  "michelet-t8-l17-c5": ["CHAPTER V\nLOUIS XI TRIUMPHS, GATHERS IN, AND DIES\n1480-1482"],
 };
 
 type Division = Pick<WorkInfo, "slug" | "abbr" | "title" | "english" | "summary" | "group"> & {
@@ -481,7 +498,78 @@ const divisions: Readonly<Record<Tome, readonly Division[]>> = {
       summary: "The detailed contents of the volume, the rest of Livre XI, Livres XII–XIII and Livre XIV, chapter I, in print order, with the original page references and the printer’s colophon.",
     },
   ],
-  8: [],
+  8: [
+    {
+      slug: "michelet-t8-front", abbr: "Mich. VIII Lim.", title: "Pièces liminaires", english: "Front Matter",
+      group: frontVIII, pages: "unnumbered front matter", level: "Row",
+      summary: "The title page of the eighth volume of this revised and enlarged 1876 edition.",
+    },
+    {
+      slug: "michelet-t8-l15-c1", abbr: "Mich. VIII.15.1", title: "Louis XI reprend la Normandie — Charles le Téméraire ruine Dinant et Liége", english: "Louis XI Retakes Normandy — Charles the Bold Ruins Dinant and Liège",
+      group: bookXV, pages: "livre XV, chapitre I, pp. 1–55",
+      summary: "Opening Livre XV, Michelet portrays the industry and liberties of Liège and Dinant and their rivalry with the duke of Burgundy’s subjects. Stirred up by France, the two towns defy the duke, are abandoned by Louis XI and accept a wretched peace, while the king retakes Normandy.",
+    },
+    {
+      slug: "michelet-t8-l15-c2", abbr: "Mich. VIII.15.2", title: "Sac de Dinant", english: "The Sack of Dinant",
+      group: bookXV, pages: "livre XV, chapitre II, pp. 56–85",
+      summary: "Louis XI wins back the houses of Bourbon, Anjou and Orléans and the constable de Saint-Pol. Michelet describes Dinant’s brassware and the Liège exiles of the Green Tent before Charles the Bold besieges, sacks and burns the town in August 1466.",
+    },
+    {
+      slug: "michelet-t8-l15-c3", abbr: "Mich. VIII.15.3", title: "Alliance du duc de Bourgogne et de l’Angleterre — Reddition de Liége", english: "Alliance of the Duke of Burgundy and England — Surrender of Liège",
+      group: bookXV, pages: "livre XV, chapitre III, pp. 86–114",
+      summary: "Charolais negotiates with Edward IV while Warwick courts Louis XI. Philip the Good dies in 1467 and Ghent revolts at Charles’s accession; the new duke beats the Liégeois at Saint-Trond and imposes his sentence on Liège.",
+    },
+    {
+      slug: "michelet-t8-l15-c4", abbr: "Mich. VIII.15.4", title: "Péronne — Destruction de Liége", english: "Péronne — The Destruction of Liège",
+      group: bookXV, pages: "livre XV, chapitre IV, pp. 115–153",
+      summary: "The duke marries Margaret of York and the king calls the States General against the princes. Louis XI goes to Péronne, finds himself the duke’s prisoner when Liège rises again, signs the treaty and must watch the taking and destruction of Liège.",
+    },
+    {
+      slug: "michelet-t8-l16-c1", abbr: "Mich. VIII.16.1", title: "Diversions d’Angleterre — Mort du frère de Louis XI — Beauvais", english: "English Diversions — Death of the Brother of Louis XI — Beauvais",
+      group: bookXVI, pages: "livre XVI, chapitre I, pp. 154–186",
+      summary: "Opening Livre XVI, Warwick holds three kings in his hand, flees to France and restores Henry VI, until Edward IV returns to win at Barnet and Tewkesbury. The king’s brother dies in 1472, and Charles the Bold’s invasion fails before Beauvais.",
+    },
+    {
+      slug: "michelet-t8-l16-c2", abbr: "Mich. VIII.16.2", title: "Diversion allemande", english: "The German Diversion",
+      group: bookXVI, pages: "livre XVI, chapitre II, pp. 187–218",
+      summary: "Charles the Bold dreams of a great kingdom of Burgundy on the Rhine: he takes Guelders, meets the emperor and occupies Lorraine’s border towns. Alsace rises against Hagenbach, the Swiss ally with Louis XI, and the duke spends a year before Neuss.",
+    },
+    {
+      slug: "michelet-t8-l16-c3", abbr: "Mich. VIII.16.3", title: "Descente anglaise", english: "The English Landing",
+      group: bookXVI, pages: "livre XVI, chapitre III, pp. 219–242",
+      summary: "Edward IV lands in 1475 but is received neither by the duke nor by Saint-Pol, and Louis XI buys him off at Picquigny. Armagnac and then Saint-Pol, handed over by the duke, are punished, and Charles the Bold, master of Lorraine, turns toward the South.",
+    },
+    {
+      slug: "michelet-t8-l17-c1", abbr: "Mich. VIII.17.1", title: "Guerre des Suisses — Bataille de Granson et de Morat", english: "War of the Swiss — Battles of Grandson and Morat",
+      group: bookXVII, pages: "livre XVII, chapitre I, pp. 243–262",
+      summary: "Opening Livre XVII, Michelet surveys the Swiss, Savoy and Vaud before Charles the Bold is beaten at Grandson in March 1476. Ill at Lausanne, he gathers a new army, besieges Morat and is routed there in June while Louis XI watches from Lyons.",
+    },
+    {
+      slug: "michelet-t8-l17-c2", abbr: "Mich. VIII.17.2", title: "Nancy — Mort de Charles le Téméraire", english: "Nancy — The Death of Charles the Bold",
+      group: bookXVII, pages: "livre XVII, chapitre II, pp. 263–280",
+      summary: "Refused by his subjects and sunk in melancholy, the duke besieges Nancy in the autumn of 1476. René of Lorraine hires a Swiss army and beats him on 5 January 1477, and Charles the Bold is killed.",
+    },
+    {
+      slug: "michelet-t8-l17-c3", abbr: "Mich. VIII.17.3", title: "Ruine du Téméraire — Marie et Maximilien", english: "The Ruin of Charles the Bold — Mary and Maximilian",
+      group: bookXVII, pages: "livre XVII, chapitre III, pp. 281–302",
+      summary: "Louis XI seizes Picardy and the two Burgundies while Flanders rises. He uses Hugonet and Humbercourt to get Arras; Mary of Burgundy fails to save them from the men of Ghent, and her marriage to Maximilian is agreed.",
+    },
+    {
+      slug: "michelet-t8-l17-c4", abbr: "Mich. VIII.17.4", title: "Obstacles — Défiances — Procès du duc de Nemours", english: "Obstacles — Mistrust — The Trial of the Duke of Nemours",
+      group: bookXVII, pages: "livre XVII, chapitre IV, pp. 303–327",
+      summary: "Louis XI loses and retakes Arras, fails at Tournai and cannot stop Mary’s marriage to Maximilian. The duke of Nemours is tried and executed, the king gives up Hainaut and Cambrai, reforms the army and recovers after Guinegate.",
+    },
+    {
+      slug: "michelet-t8-l17-c5", abbr: "Mich. VIII.17.5", title: "Louis XI triomphe, recueille et meurt", english: "Louis XI Triumphs, Gathers In, and Dies",
+      group: bookXVII, pages: "livre XVII, chapitre V, pp. 328–359",
+      summary: "Outliving his neighbours, Louis XI dominates the great fiefs, tries Bourbon and the count of Perche by commission and inherits Maine and Provence. Mary of Burgundy dies, the treaty of Arras promises her daughter to the dauphin, and the king dies at Plessis in 1483.",
+    },
+    {
+      slug: "michelet-t8-contents", abbr: "Mich. VIII Table", title: "Table des matières", english: "Volume Contents",
+      group: contentsVIII, pages: "pp. 360–367", level: "Row",
+      summary: "The detailed contents of the volume, Livres XV–XVII, in print order, with the original page references and the printer’s colophon.",
+    },
+  ],
 };
 
 const collections = {
@@ -492,20 +580,20 @@ const collections = {
   5: { id: "tome-5", title: "Histoire de France · Tome V", subtitle: "Charles V and Charles VI · complete" },
   6: { id: "tome-6", title: "Histoire de France · Tome VI", subtitle: "Agincourt and Joan of Arc · complete" },
   7: { id: "tome-7", title: "Histoire de France · Tome VII", subtitle: "From Charles VII to the League of the Public Weal · complete" },
-  8: { id: "tome-8", title: "Histoire de France · Tome VIII", subtitle: "Louis XI and Charles the Bold · in progress" },
+  8: { id: "tome-8", title: "Histoire de France · Tome VIII", subtitle: "Louis XI and Charles the Bold · complete" },
 } as const satisfies Record<Tome, { id: string; title: string; subtitle: string }>;
 
 export const site: ReaderSite = {
   id: ID, name: "Michelet, Histoire de France", shortName: "Michelet",
-  eyebrow: "Jules Michelet · Histoire de France, tomes I–VII",
-  lede: "Read the first seven volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
-  credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–VII, A. Lacroix &amp; Cie, 1876, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
+  eyebrow: "Jules Michelet · Histoire de France, tomes I–VIII",
+  lede: "Read the first eight volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
+  credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–VIII, A. Lacroix &amp; Cie, 1876, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
   corpus: "Michelet’s Histoire de France", searchHint: "Search the drafted volumes in French or English. Accents are optional: try <i>eclair</i> for <i>éclair</i>.",
   searchPlaceholder: "e.g. Juillet, résurrection, Strabon",
   countNote: "The lexicon counts only selected French readings in the first nine paragraphs of the 1869 preface and the first three of Celts and Iberians. It is not a frequency list of the whole history.",
   sides: [{ id: "fr", role: "source", label: "French" }, { id: "en", role: "translation", label: "English", lang: "en" }],
   collections: tomeNumbers.filter(tome => divisions[tome].length).map(tome => collections[tome]),
-  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII, frontIII, bookIVcontinued, bookV, contentsIII, frontIV, bookVcontinued, bookVI, contentsIV, frontV, bookVIend, bookVII, bookVIII, contentsV, frontVI, bookIX, bookX, bookXI, contentsVI, frontVII, bookXIcontinued, bookXII, bookXIII, bookXIV, contentsVII],
+  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII, frontIII, bookIVcontinued, bookV, contentsIII, frontIV, bookVcontinued, bookVI, contentsIV, frontV, bookVIend, bookVII, bookVIII, contentsV, frontVI, bookIX, bookX, bookXI, contentsVI, frontVII, bookXIcontinued, bookXII, bookXIII, bookXIV, contentsVII, frontVIII, bookXV, bookXVI, bookXVII, contentsVIII],
   works: tomeNumbers.flatMap(tome => divisions[tome].map(({ pages, level = "Paragraph", ...division }) => ({
     ...division, collection: collections[tome].id, levels: [{ name: level, list: true, opening: true }],
     sources: { fr: `${edition} ${roman[tome]}, ${pages}.`, en: english },

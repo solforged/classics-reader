@@ -16,4 +16,4 @@ Tome VI has Livres IX–X (1414–1431), on Agincourt and Joan of Arc, and opens
 
 Tome VII has the rest of Livre XI (1439–1453), Livres XII–XIII (1436–1464) and Livre XIV, chapter I, on the League of the Public Weal (1465). [Its review record](REVIEW-tome-7.md) lists the doubtful readings.
 
-Tome VIII has Livres XV–XVII (1466–1483), from Charles the Bold’s wars on Liège to the death of Louis XI.
+Tome VIII has Livres XV–XVII (1466–1483), from Charles the Bold’s wars on Liège to the death of Louis XI. [Its review record](REVIEW-tome-8.md) lists the doubtful readings.
