@@ -15,6 +15,10 @@ const bookIVcontinued = "Livre IV (suite) · 1180–1270";
 const bookV = "Livre V · 1270–1304";
 const frontIII = "Tome III · Pièces liminaires · Front matter";
 const contentsIII = "Tome III · Table des matières · Contents";
+const frontIV = "Tome IV · Pièces liminaires · Front matter";
+const bookVcontinued = "Livre V (suite) · 1305–1328";
+const bookVI = "Livre VI · 1328–1364";
+const contentsIV = "Tome IV · Table des matières · Contents";
 const roman: Record<Tome, string> = { 1: "I", 2: "II", 3: "III", 4: "IV" };
 const edition = "Jules Michelet, Histoire de France, nouvelle édition, revue et augmentée (Paris: Librairie internationale, A. Lacroix & Cie, 1876), tome";
 const english = "AI-assisted English draft made from the facing French for this reader; awaiting independent human review.";
@@ -41,6 +45,13 @@ export const englishHeadings: Record<string, readonly string[]> = {
   "michelet-t3-l4-supplement": ["SUPPLEMENTARY NOTES", "STRUGGLE OF THE MENDICANTS OF THE UNIVERSITY—SAINT THOMAS—DOUBTS OF SAINT LOUIS—THE PASSION AS THE PRINCIPLE OF ART IN THE MIDDLE AGES."],
   "michelet-t3-l5-c1": ["BOOK V", "CHAPTER ONE", "SICILIAN VESPERS", "1270-1299"],
   "michelet-t3-l5-c2": ["CHAPTER II", "PHILIP THE FAIR—BONIFACE VIII", "1285-1304"],
+  "michelet-t4-preface": ["HISTORY OF FRANCE", "PREFACE OF 1837"],
+  "michelet-t4-l5-c3": ["BOOK V.", "CHAPTER III.", "GOLD—THE FISC—THE TEMPLARS", "1305-1307."],
+  "michelet-t4-l5-c4": ["CHAPTER IV.", "—CONTINUATION—\nDESTRUCTION OF THE ORDER OF THE TEMPLE", "1307-1314."],
+  "michelet-t4-l5-c5": ["CHAPTER V.", "THE REIGN OF PHILIP THE FAIR CONTINUED\n—HIS THREE SONS—TRIALS—INSTITUTIONS", "1314-1328."],
+  "michelet-t4-l6-c1": ["BOOK VI.", "CHAPTER ONE.", "ENGLAND—PHILIP OF VALOIS", "1328-1349."],
+  "michelet-t4-l6-c2": ["CHAPTER II.", "JOHN—BATTLE OF POITIERS", "1350-1356."],
+  "michelet-t4-l6-c3": ["CHAPTER III.", "—CONTINUATION—\nSTATES GENERAL—PARIS—JACQUERIE—PLAGUE", "1356-1364."],
 };
 
 type Division = Pick<WorkInfo, "slug" | "abbr" | "title" | "english" | "summary" | "group"> & {
@@ -221,27 +232,73 @@ const divisions: Readonly<Record<Tome, readonly Division[]>> = {
       summary: "The detailed contents of the volume, from the end of Livre IV through Livre V, chapter II, in print order, with the printer’s colophon. The transcription gives the page references only as links, so they are not shown.",
     },
   ],
-  4: [],
+  4: [
+    {
+      slug: "michelet-t4-front", abbr: "Mich. IV Lim.", title: "Pièces liminaires", english: "Front Matter",
+      group: frontIV, pages: "unnumbered front matter", level: "Row",
+      summary: "The title page of the fourth volume of this revised and enlarged 1876 edition.",
+    },
+    {
+      slug: "michelet-t4-preface", abbr: "Mich. IV Préf.", title: "Préface de 1837", english: "Preface of 1837",
+      group: frontIV, pages: "pp. 1–2",
+      summary: "Michelet’s short preface to the volume as first published in 1837: the fourteenth century as the national era of France, when legists succeed priests and knights, the chronicle succeeds the epic, and French law shows its early maturity.",
+    },
+    {
+      slug: "michelet-t4-l5-c3", abbr: "Mich. IV.5.3", title: "L’or — Le fisc — Les Templiers", english: "Gold — The Fisc — The Templars",
+      group: bookVcontinued, pages: "livre V, chapitre III, pp. 3–43",
+      summary: "Michelet opens with the new reign of gold and the fiscal hunger of Philip the Fair, who squeezes Jews, Lombards and coinage alike. He follows the bargain that made Clement V pope, then turns to the Order of the Temple, its origins, wealth and secrets, and the king’s sudden arrest of every Templar in France in October 1307.",
+    },
+    {
+      slug: "michelet-t4-l5-c4", abbr: "Mich. IV.5.4", title: "Destruction de l’ordre du Temple", english: "Destruction of the Order of the Temple",
+      group: bookVcontinued, pages: "livre V, chapitre IV, pp. 44–100",
+      summary: "Clement V yields to Philip the Fair. Michelet follows the trial of the Templars through the papal commission, the defenders who retract and the brothers burned in 1310, the process against Boniface’s memory, and the council of Vienne that suppresses the order. He ends with Molay’s death and the passing of the symbolic Middle Ages.",
+    },
+    {
+      slug: "michelet-t4-l5-c5", abbr: "Mich. IV.5.5", title: "Suite du règne de Philippe le Bel — Ses trois fils", english: "The Reign of Philip the Fair Continued — His Three Sons",
+      group: bookVcontinued, pages: "livre V, chapitre V, pp. 101–155",
+      summary: "After the Temple come other trials: sorcery, the adultery of the king’s daughters-in-law, the death of Philip the Fair and the fall of Marigny under Louis X. Michelet weighs the institutions of the reign and the weak rule of Philip the Tall, the persecution of the lepers and the Jews, and closes with Isabella’s invasion of England and the end of Charles the Fair.",
+    },
+    {
+      slug: "michelet-t4-l6-c1", abbr: "Mich. IV.6.1", title: "L’Angleterre — Philippe de Valois", english: "England — Philip of Valois",
+      group: bookVI, pages: "livre VI, chapitre I, pp. 156–237",
+      summary: "Opening Livre VI, Michelet sets mercantile England beside feudal France. Edward III claims the French crown, Artevelde’s Flanders sides with England, and the war runs from the sea fight at Sluys through the Breton wars to Crécy and the siege of Calais. The chapter ends with the Black Death and the Flagellants.",
+    },
+    {
+      slug: "michelet-t4-l6-c2", abbr: "Mich. IV.6.2", title: "Jean — Bataille de Poitiers", english: "John — Battle of Poitiers",
+      group: bookVI, pages: "livre VI, chapitre II, pp. 238–259",
+      summary: "After the plague, Michelet turns to Petrarch’s hopes in Rienzi and the emperor, then to King John: his prodigal court, the States’ demands to vote and collect the taxes, the quarrel with Charles the Bad, and the defeat and capture of the king at Poitiers in 1356.",
+    },
+    {
+      slug: "michelet-t4-l6-c3", abbr: "Mich. IV.6.3", title: "États généraux — Paris — Jacquerie — Peste", english: "States General — Paris — Jacquerie — Plague",
+      group: bookVI, pages: "livre VI, chapitre III, pp. 260–330",
+      summary: "With the king a prisoner, the States General of 1356–1358 try to govern France. Michelet follows Étienne Marcel and Paris against the dauphin, the Jacquerie and its crushing, Charles the Bad’s double game, the ravages of the companies, the Treaty of Brétigny and John’s return, and closes with his death in London in 1364.",
+    },
+    {
+      slug: "michelet-t4-contents", abbr: "Mich. IV Table", title: "Table des matières", english: "Volume Contents",
+      group: contentsIV, pages: "from p. 331", level: "Row",
+      summary: "The detailed contents of the volume, from Livre V, chapter III, through Livre VI, in print order, with the printer’s colophon. The transcription gives the page references only as links, so they are not shown.",
+    },
+  ],
 };
 
 const collections = {
   1: { id: "tome-1", title: "Histoire de France · Tome I", subtitle: "From the Celts to the Carolingians · complete" },
   2: { id: "tome-2", title: "Histoire de France · Tome II", subtitle: "From Louis the Pious to Philip Augustus · complete" },
   3: { id: "tome-3", title: "Histoire de France · Tome III", subtitle: "From Philip Augustus to Philip the Fair · complete" },
-  4: { id: "tome-4", title: "Histoire de France · Tome IV", subtitle: "From Philip the Fair to John the Good · in progress" },
+  4: { id: "tome-4", title: "Histoire de France · Tome IV", subtitle: "From Philip the Fair to John the Good · complete" },
 } as const satisfies Record<Tome, { id: string; title: string; subtitle: string }>;
 
 export const site: ReaderSite = {
   id: ID, name: "Michelet, Histoire de France", shortName: "Michelet",
-  eyebrow: "Jules Michelet · Histoire de France, tomes I–III",
-  lede: "Read the first three volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
-  credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–III, A. Lacroix &amp; Cie, 1876, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
+  eyebrow: "Jules Michelet · Histoire de France, tomes I–IV",
+  lede: "Read the first four volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
+  credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–IV, A. Lacroix &amp; Cie, 1876, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
   corpus: "Michelet’s Histoire de France", searchHint: "Search the drafted volumes in French or English. Accents are optional: try <i>eclair</i> for <i>éclair</i>.",
   searchPlaceholder: "e.g. Juillet, résurrection, Strabon",
   countNote: "The lexicon counts only selected French readings in the first nine paragraphs of the 1869 preface and the first three of Celts and Iberians. It is not a frequency list of the whole history.",
   sides: [{ id: "fr", role: "source", label: "French" }, { id: "en", role: "translation", label: "English", lang: "en" }],
   collections: tomeNumbers.filter(tome => divisions[tome].length).map(tome => collections[tome]),
-  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII, frontIII, bookIVcontinued, bookV, contentsIII],
+  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII, frontIII, bookIVcontinued, bookV, contentsIII, frontIV, bookVcontinued, bookVI, contentsIV],
   works: tomeNumbers.flatMap(tome => divisions[tome].map(({ pages, level = "Paragraph", ...division }) => ({
     ...division, collection: collections[tome].id, levels: [{ name: level, list: true, opening: true }],
     sources: { fr: `${edition} ${roman[tome]}, ${pages}.`, en: english },

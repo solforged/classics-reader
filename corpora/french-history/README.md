@@ -7,17 +7,11 @@ Jules Michelet, *Histoire de France*, nouvelle édition, revue et augmentée (Pa
 | I | [#47969](https://www.gutenberg.org/files/47969/47969-h/47969-h.htm) | 15 divisions, 1,004 rows | 318 | complete |
 | II | [#43321](https://www.gutenberg.org/files/43321/43321-h/43321-h.htm) | 10 divisions, 796 rows | 515 | complete |
 | III | [#20415](https://www.gutenberg.org/files/20415/20415-h/20415-h.htm) | 8 divisions, 701 rows | 390 | complete |
-| IV | [#22552](https://www.gutenberg.org/files/22552/22552-h/22552-h.htm) | 9 divisions, 805 rows | 452 | none yet |
+| IV | [#22552](https://www.gutenberg.org/files/22552/22552-h/22552-h.htm) | 9 divisions, 805 rows | 452 | complete |
 
 The HTML files match the SHA-256 hashes in [sources.ts](sources.ts). We have not collated them against images of the printings.
 
-Tome I covers the preliminaries and publisher’s lists; the *Préface de 1869* and its contents; Livre I, chapters I–IV, and Livre II, chapters I–II, with all five supplements; and the volume contents and printer’s colophon. The advertised *Histoire de la Révolution française* is a separate work.
-
-Tome II opens with Livre II, chapitre III, “Suite du chapitre II”, which continues tome I. It then has Livre III, *Tableau de la France*, and its supplement on the Colliberts and Cagots; Livre IV, chapters I–V (1000–1180); and the volume contents.
-
-Tome III continues Livre IV with chapters VI–VIII (1180–1270) and a supplement, then opens Livre V with chapters I–II (1270–1304) before the volume contents. [Its review record](REVIEW-tome-3.md) lists what its older transcription changed.
-
-Tome IV opens with the *Préface de 1837*, then has Livre V, chapters III–V (1305–1328), Livre VI, chapters I–III (1328–1364), and the contents. [Its review record](REVIEW-tome-4.md) lists what its transcription changed.
+[What each tome contains](TOMES.md) lists its divisions and what its transcription changed.
 
 ## Read and cite
 
@@ -42,7 +36,7 @@ To add a later tome, follow [Continuing the Michelet translation](CONTINUING.md)
 
 The English for tome I has had a second AI-assisted comparison against the pinned French: 1,004 rows, ten book and chapter rubrics, and 392 blocks in the 318 notes. Corrections included the placement of note calls, quoted speakers and the distinction between *les Gaules* (territory) and *les Gaulois* (people). Neither the translation nor the word help has had independent human review.
 
-Each translated division of tomes II and III has had one AI-assisted check against the pinned French; the review records for [tome II](REVIEW.md) and [tome III](REVIEW-tome-3.md) list the corrections and doubtful readings for each.
+Each translated division of tomes II–IV has had one AI-assisted check against the pinned French; from tome IV, a further agent also rechecks about a tenth of the checked parts. The review records for [tome II](REVIEW.md), [tome III](REVIEW-tome-3.md) and [tome IV](REVIEW-tome-4.md) list the corrections and doubtful readings.
 
 When reviewing a passage, compare clauses, negations, quotations, citations and changes of speaker. Keep doubtful readings for collation rather than silently correcting them.
 
