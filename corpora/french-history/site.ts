@@ -40,6 +40,10 @@ const bookXV = "Livre XV · 1466–1468";
 const bookXVI = "Livre XVI · 1469–1475";
 const bookXVII = "Livre XVII · 1476–1483";
 const contentsVIII = "Tome VIII · Table des matières · Contents";
+const frontIX = "Tome IX · Pièces liminaires · Front matter";
+const introIX = "Tome IX · Introduction";
+const bookIrenaissance = "Livre I · 1483–1515";
+const contentsIX = "Tome IX · Table des matières · Contents";
 const roman: Record<Tome, string> = { 1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII", 9: "IX", 10: "X" };
 const edition = "Jules Michelet, Histoire de France, nouvelle édition, revue et augmentée (Paris: Librairie internationale, A. Lacroix & Cie, 1876), tome";
 const english = "AI-assisted English draft made from the facing French for this reader; awaiting independent human review.";
@@ -110,6 +114,23 @@ export const englishHeadings: Record<string, readonly string[]> = {
   "michelet-t8-l17-c3": ["CHAPTER III\nCONTINUATION—RUIN OF CHARLES THE BOLD—MARY AND MAXIMILIAN\n1477"],
   "michelet-t8-l17-c4": ["CHAPTER IV\nOBSTACLES—MISTRUST—TRIAL OF THE DUKE OF NEMOURS\n1477-1479"],
   "michelet-t8-l17-c5": ["CHAPTER V\nLOUIS XI TRIUMPHS, GATHERS IN, AND DIES\n1480-1482"],
+  "michelet-t9-intro-1": ["INTRODUCTION"],
+  "michelet-t9-l1-c1": ["HISTORY\nOF FRANCE\n\nIN THE 16TH CENTURY", "BOOK ONE", "CHAPTER ONE\nFRANCE, UNITED UNDER CHARLES VIII, INVADES ITALY\n1483-1494"],
+  "michelet-t9-l1-c2": ["CHAPTER II\nTHE DISCOVERY OF ITALY\n1494-1495"],
+  "michelet-t9-l1-c3": ["CHAPTER III\nTHE DISCOVERY OF ROME—FORNOVO\n1495"],
+  "michelet-t9-l1-c4": ["CHAPTER IV\nGENERAL RESULTS—FRANCE TAKES ON HER CHARACTER—THE ARMY ADOPTS AND DEFENDS PISA, DESPITE THE KING.\n1496"],
+  "michelet-t9-l1-c6": ["CHAPTER VI\nRISE OF CESARE BORGIA—HIS ALLIANCE WITH GEORGES D’AMBOISE\n1498-1504"],
+  "michelet-t9-l1-c7": ["CHAPTER VII\nTHE FALL OF CESARE BORGIA—THE DISCOMFITURE OF AMBOISE AND OF LOUIS XII\n1501-1503"],
+  "michelet-t9-l1-c8": ["CHAPTER VIII\nFRANCE DEALS ITALY THE LAST BLOW—LEAGUE OF CAMBRAI\n1504-1509"],
+  "michelet-t9-l1-c9": ["CHAPTER IX\nTHE PUNISHMENT OF FRANCE.—HOLY LEAGUE AGAINST HER\n1510-1512"],
+  "michelet-t9-l1-c10": ["CHAPTER X\nTHE BATTLE OF RAVENNA.—THE DANGER OF FRANCE\n1512-1514"],
+  "michelet-t9-l1-c11": ["CHAPTER XI\nTHE SITUATION CLEARS.—ANTIQUITY. ERASMUS. THE ESTIENNES\n1512-1514"],
+  "michelet-t9-l1-c12": ["CHAPTER XII\nTHE SITUATION STILL REMAINS OBSCURE.—OF MICHELANGELO AS PROPHET\n1512-1514"],
+  "michelet-t9-l1-c13": ["CHAPTER XIII\nCHARLES V\n1512-1514"],
+  "michelet-t9-l1-c14": ["CHAPTER XIV\nFRANCIS I\n1512-1514"],
+  "michelet-t9-l1-c15": ["CHAPTER XV\nMARIGNANO\n1515"],
+  "michelet-t9-l1-c16": ["CHAPTER XVI\nHOPES OF EUROPE.—FRANCIS I REPULSES ITALY AND GERMANY\n1515"],
+  "michelet-t9-l1-c17": ["CHAPTER XVII\nCHARACTER OF THIS FIRST AGE OF THE RENAISSANCE\n1515"],
 };
 
 type Division = Pick<WorkInfo, "slug" | "abbr" | "title" | "english" | "summary" | "group"> & {
@@ -570,7 +591,178 @@ const divisions: Readonly<Record<Tome, readonly Division[]>> = {
       summary: "The detailed contents of the volume, Livres XV–XVII, in print order, with the original page references and the printer’s colophon.",
     },
   ],
-  9: [],
+  9: [
+    {
+      slug: "michelet-t9-front", abbr: "Mich. IX Lim.", title: "Pièces liminaires", english: "Front Matter",
+      group: frontIX, pages: "unnumbered front matter", level: "Row",
+      summary: "The title page of the ninth volume of this revised and enlarged 1876 edition.",
+    },
+    {
+      slug: "michelet-t9-preface", abbr: "Mich. IX Préf.", title: "Préface", english: "Preface",
+      group: frontIX, pages: "pp. i–iv",
+      summary: "Michelet places the Renaissance between his finished histories of the Middle Ages and the Revolution, reviews scholarship since then, and protests against a history that crushes the will. He calls on the living forces of the individual, citing Luther, Columbus and Copernicus as the foundation of the 16th century.",
+    },
+    {
+      slug: "michelet-t9-intro-1", abbr: "Mich. IX Intr. 1", title: "§ I. Sens et portée de la Renaissance", english: "§ I. Meaning and Scope of the Renaissance",
+      group: introIX, pages: "introduction, § I, pp. 5–7",
+      summary: "Michelet rejects views of the Renaissance as only new art, revived learning or sceptical doubt. He defines the 16th century, from Columbus to Copernicus and Galileo, by the discovery of the world and of man, and by the reconciliation of antiquity, the East and the modern West.",
+    },
+    {
+      slug: "michelet-t9-intro-2", abbr: "Mich. IX Intr. 2", title: "§ II. L’ère de la Renaissance", english: "§ II. The Era of the Renaissance",
+      group: introIX, pages: "introduction, § II, pp. 7–14",
+      summary: "Michelet traces the repeated endings of the Middle Ages from Abelard and the Eternal Gospel to Dante, printing and the discoveries. He notes how the legend, the councils, art, scholasticism and science dried up or degenerated, so that the 16th century begins from nothing, through an immense heroic will.",
+    },
+    {
+      slug: "michelet-t9-intro-3", abbr: "Mich. IX Intr. 3", title: "§ III. L’organisation de l’ordre et l’énervation de l’individu, du XIIe au XVe siècle", english: "§ III. The Organization of Order and the Enervation of the Individual, from the 12th to the 15th Century",
+      group: introIX, pages: "introduction, § III, pp. 14–18",
+      summary: "Michelet argues that between the 12th and 15th centuries papal and royal monarchy built order on the ruin of councils, communes and estates, while literature and character declined. He answers Guizot and Augustin Thierry: civil liberty and administrative progress came with the enervation of the individual soul.",
+    },
+    {
+      slug: "michelet-t9-intro-4", abbr: "Mich. IX Intr. 4", title: "§ IV. Nobles origines du Moyen âge — Abaissement au XIIIe siècle", english: "§ IV. Noble Origins of the Middle Ages — Degradation in the 13th Century",
+      group: introIX, pages: "introduction, § IV, pp. 18–25",
+      summary: "Michelet traces medieval tyranny back to a free tenth century of mutual defence pacts, which produced the Song of Roland. He then follows the slide into serfdom and the wordy reworkings of the poem made under Saint Louis, a break he places around 1200.",
+    },
+    {
+      slug: "michelet-t9-intro-5", abbr: "Mich. IX Intr. 5", title: "§ V. Des abdications successives de l’indépendance humaine, du XIIe au XVe siècle", english: "§ V. Of the Successive Abdications of Human Independence, from the 12th to the 15th Century",
+      group: introIX, pages: "introduction, § V, pp. 25–33",
+      summary: "Michelet contrasts the serf’s ambiguous status with ancient slavery and reads medieval farce as the laughter of the unfree. The communes surrender to the king, a corrupt royal bourgeoisie rises, and centralization leaves even Louis XI king of a void, while La Boétie writes the Contr’un.",
+    },
+    {
+      slug: "michelet-t9-intro-6", abbr: "Mich. IX Intr. 6", title: "§ VI. De la création du peuple des sots", english: "§ VI. Of the Creation of the People of Fools",
+      group: introIX, pages: "introduction, § VI, pp. 33–44",
+      summary: "Michelet blames scholastic realism for creating a “people of fools”. Abelard is silenced, the mystics are tamed, and a falsified Arab Aristotle shapes Albertus Magnus, Saint Thomas, Duns Scotus and Raymond Lull. The schools’ endless disputations outlive Ockham as an exercise in nothing.",
+    },
+    {
+      slug: "michelet-t9-intro-7", abbr: "Mich. IX Intr. 7", title: "§ VII. Proscription de la nature", english: "§ VII. The Proscription of Nature",
+      group: introIX, pages: "introduction, § VII, pp. 44–59",
+      summary: "Michelet argues that the medieval Church proscribed nature: God the Father goes unworshipped, monks scrape classical manuscripts, and Arab and Jewish medicine at Salerno revives the study of nature. Roger Bacon’s Opus majus foretells modern science, but the popes forbid anatomy and the 14th century turns to astrology and alchemy.",
+    },
+    {
+      slug: "michelet-t9-intro-8", abbr: "Mich. IX Intr. 8", title: "§ VIII. Prophétie de la Renaissance — Évangile éternel — Impuissance de Dante", english: "§ VIII. Prophecy of the Renaissance — The Eternal Gospel — Dante’s Impotence",
+      group: introIX, pages: "introduction, § VIII, pp. 59–64",
+      summary: "Michelet traces the Renaissance’s first, missed opportunity to the twelfth century: Abelard’s Paraclete and his doctrine of the Spirit as love, the Waldensian Eternal Gospel, and Joachim of Flora’s three ages, the last an age of liberty, knowledge and childhood.",
+    },
+    {
+      slug: "michelet-t9-intro-9", abbr: "Mich. IX Intr. 9", title: "§ IX. L’évangile héroïque — Jean et Jeanne — Efforts impuissants", english: "§ IX. The Heroic Gospel — John and Joan — Powerless Efforts",
+      group: introIX, pages: "introduction, § IX, pp. 64–71",
+      summary: "Michelet argues that after Joachim every attempt at renewal, from Dante and Petrarch to Luther, stays within the medieval frame. New national languages and Joan of Arc’s heroic Gospel of the fatherland go unheard, and the Middle Ages leave France split into two peoples.",
+    },
+    {
+      slug: "michelet-t9-intro-10", abbr: "Mich. IX Intr. 10", title: "§ X. L’architecture rationnelle et mathématique — La déroute du gothique", english: "§ X. Rational and Mathematical Architecture — The Rout of the Gothic",
+      group: introIX, pages: "introduction, § X, pp. 71–85",
+      summary: "With theology and science closed, the decisive blow falls in art. Michelet contrasts the Gothic cathedral, propped by buttresses and endless repairs, with Roman building, and tells how Brunelleschi studies Rome’s ruins, defeats the masters at the 1420 Florentine congress and raises a self-supporting dome.",
+    },
+    {
+      slug: "michelet-t9-intro-11", abbr: "Mich. IX Intr. 11", title: "§ XI. Élans et rechute — Vinci — L’imprimerie — La Bible", english: "§ XI. Surges and Relapse — Vinci — Printing — The Bible",
+      group: introIX, pages: "introduction, § XI, pp. 85–92",
+      summary: "Brunelleschi’s dome finds few imitators, the Gothic declines into ornament, and Flemish painting falls back after Van Eyck. Leonardo da Vinci stands alone as prophet of science; printing at first spreads scholastic books, and the newly translated Bible bewilders more than it guides.",
+    },
+    {
+      slug: "michelet-t9-intro-12", abbr: "Mich. IX Intr. 12", title: "§ XII. La farce de Patelin — La bourgeoisie — L’ennemi", english: "§ XII. The Farce of Patelin — The Bourgeoisie — The Enemy",
+      group: introIX, pages: "introduction, § XII, pp. 92–100",
+      summary: "Michelet reads the farce of Patelin and the romance Petit Jehan de Saintré as portraits of a swindling bourgeoisie and a degraded nobility. He describes the ennui of worn-out satire and church chant, while the people secretly keep the old cults of springs and oaks.",
+    },
+    {
+      slug: "michelet-t9-intro-13", abbr: "Mich. IX Intr. 13", title: "§ XIII. La sorcellerie — Résumé", english: "§ XIII. Witchcraft — Summary",
+      group: introIX, pages: "introduction, § XIII, pp. 100–119",
+      summary: "Michelet portrays the Dominican Sprenger, author of the Hammer of Witches, and his mission to Germany in 1484. He covers the outcast old woman turned witch, the inquisitor’s scholastic method and credulity, and a Devil who seems to share creation with God, answered only by the rosary.",
+    },
+    {
+      slug: "michelet-t9-intro-14", abbr: "Mich. IX Intr. 14", title: "§ XIV. Résumé de l’introduction", english: "§ XIV. Summary of the Introduction",
+      group: introIX, pages: "introduction, § XIV, pp. 119–122",
+      summary: "Michelet sums up why the Renaissance came three centuries late: scholasticism, sterile mysticism, the bargain between king and pope, and the faith in Evil shared by inquisitor and witch. Printing and the fall of Constantinople change nothing yet, so renewal must come from heroic wills.",
+    },
+    {
+      slug: "michelet-t9-l1-c1", abbr: "Mich. IX.1.1", title: "La France, réunie sous Charles VIII, envahit l’Italie", english: "France, United under Charles VIII, Invades Italy",
+      group: bookIrenaissance, pages: "livre I, chapitre I, pp. 123–140",
+      summary: "Charles VIII’s army enters Rome on 31 December 1494 and shows Italy a new French art of war. Michelet looks back on the Estates of 1484 and Anne de Beaujeu’s rule. He weighs the Turkish and Spanish threats to Italy, including the Inquisition and the expulsion of the Jews.",
+    },
+    {
+      slug: "michelet-t9-l1-c2", abbr: "Mich. IX.1.2", title: "Découverte de l’Italie", english: "The Discovery of Italy",
+      group: bookIrenaissance, pages: "livre I, chapitre II, pp. 141–159",
+      summary: "Savonarola prophesies Italy’s ruin as Charles VIII crosses the Alps. Michelet describes French wonder at Italy, its decay under tyrannies and the quarrel of three courts, then the king’s liberation of Pisa from Florence, his armed entry into Florence and the ransom he exacts.",
+    },
+    {
+      slug: "michelet-t9-l1-c3", abbr: "Mich. IX.1.3", title: "La découverte de Rome — Fornoue", english: "The Discovery of Rome — Fornovo",
+      group: bookIrenaissance, pages: "livre I, chapitre III, pp. 160–174",
+      summary: "Michelet portrays Alexander VI and the corrupt popes before him. Charles VIII enters Rome, spares the pope, takes the Turkish prince Djem, who soon dies, and conquers Naples without a fight; on the way home his small army wins the battle of Fornovo.",
+    },
+    {
+      slug: "michelet-t9-l1-c4", abbr: "Mich. IX.1.4", title: "Résultats généraux — La France se caractérise — L’armée adopte et défend Pise, malgré le roi", english: "General Results — France Takes On Her Character — The Army Adopts and Defends Pisa, Despite the King",
+      group: bookIrenaissance, pages: "livre I, chapitre IV, pp. 175–187",
+      summary: "Michelet argues that the discovery of Italy, more than that of America, awakens Europe and launches the Renaissance and the Reformation, while France reveals her sensual, generous character. French soldiers defend Pisa against Florence despite the king’s orders, and Pisan exiles settle in France.",
+    },
+    {
+      slug: "michelet-t9-l1-c5", abbr: "Mich. IX.1.5", title: "Abandon du parti français à Florence — Mort de Savonarole", english: "Abandonment of the French Party in Florence — Death of Savonarola",
+      group: bookIrenaissance, pages: "livre I, chapitre V, pp. 188–209",
+      summary: "Michelet faults France for abandoning its Florentine allies. Savonarola’s republic of clemency condemns the Medicean traitors but loses the people. Alexander VI excommunicates him, and the ordeal by fire fails on the day Charles VIII dies. On 23 May 1498 he is hanged and burned.",
+    },
+    {
+      slug: "michelet-t9-l1-c6", abbr: "Mich. IX.1.6", title: "Avénement de César Borgia — Son alliance avec Georges d’Amboise", english: "Rise of Cesare Borgia — His Alliance with Georges d’Amboise",
+      group: bookIrenaissance, pages: "livre I, chapitre VI, pp. 210–227",
+      summary: "Burchard’s journal recounts the murder of the duke of Gandia, which makes Cesare Borgia master of Rome. Cesare wins over Georges d’Amboise and Louis XII; the king takes Milan from Ludovico Sforza, Cesare seizes the Romagna with French lances, and the treaty of Granada divides Naples.",
+    },
+    {
+      slug: "michelet-t9-l1-c7", abbr: "Mich. IX.1.7", title: "La chute de César Borgia — La déconfiture d’Amboise et de Louis XII", english: "The Fall of Cesare Borgia — The Discomfiture of Amboise and of Louis XII",
+      group: bookIrenaissance, pages: "livre I, chapitre VII, pp. 228–240",
+      summary: "Michelet sets Machiavelli’s Cesare Borgia against the Legations. Cesare marries Lucrezia into Ferrara, takes Urbino and strangles his rebel captains. Alexander VI dies of poison in 1503, Amboise loses the tiara to Julius II, the French lose Naples on the Garigliano, and Gonsalvo ships Cesare to Spain.",
+    },
+    {
+      slug: "michelet-t9-l1-c8", abbr: "Mich. IX.1.8", title: "La France porte le dernier coup à l’Italie — Ligue de Cambrai", english: "France Deals Italy the Last Blow — League of Cambrai",
+      group: bookIrenaissance, pages: "livre I, chapitre VIII, pp. 241–263",
+      summary: "Michelet blames France for handing Italy over to foreigners. Anne of Brittany’s marriage treaty nearly gives France to the infant Charles V, and Margaret of Austria weaves the League of Cambrai. Louis XII crushes Genoa, then routs Venice on the Adda, and Venice’s people rise for Saint Mark.",
+    },
+    {
+      slug: "michelet-t9-l1-c9", abbr: "Mich. IX.1.9", title: "La punition de la France — Ligue sainte contre elle", english: "The Punishment of France — Holy League against Her",
+      group: bookIrenaissance, pages: "livre I, chapitre IX, pp. 264–275",
+      summary: "Margaret of Austria quietly builds a coalition of Maximilian, Ferdinand and Henry VIII while Julius II fights France noisily and Louis XII hesitates. La Palice raises a French infantry, Gaston de Foix relieves Bologna and sacks Brescia, and Maximilian orders his landsknechts to desert before the battle.",
+    },
+    {
+      slug: "michelet-t9-l1-c10", abbr: "Mich. IX.1.10", title: "La bataille de Ravenne — Le danger de la France", english: "The Battle of Ravenna — The Danger of France",
+      group: bookIrenaissance, pages: "livre I, chapitre X, pp. 276–288",
+      summary: "At Ravenna (1512) the new French infantry fights beside the German landsknechts, and Gaston de Foix wins but is killed. The army is disbanded and Italy lost; Leo X succeeds Julius II, and Louis XII, beaten at Novara and Guinegate, marries a young English princess and dies.",
+    },
+    {
+      slug: "michelet-t9-l1-c11", abbr: "Mich. IX.1.11", title: "La situation s’éclaircit — L’antiquité. Érasme. Les Étienne", english: "The Situation Clears — Antiquity. Erasmus. The Estiennes",
+      group: bookIrenaissance, pages: "livre I, chapitre XI, pp. 289–309",
+      summary: "Michelet reviews Louis XII’s reign: thrift, judicial reform and the written Customs drafted under Rochefort. Printing, Roman law and the recovery of antiquity undermine Church authority, while Erasmus’s Adages, the Greek schools of Paris and the Estienne printing house spread the new learning.",
+    },
+    {
+      slug: "michelet-t9-l1-c12", abbr: "Mich. IX.1.12", title: "La situation reste encore obscure — De Michel-Ange, comme prophète", english: "The Situation Still Remains Obscure — Of Michelangelo as Prophet",
+      group: bookIrenaissance, pages: "livre I, chapitre XII, pp. 310–337",
+      summary: "Under the new idolatry of kingship, law, history and art grow servile, and the sack of Brescia marks Italy’s ruin. Michelet presents Michelangelo as Italy’s prophet and conscience, from the Moses to the prophets and sibyls of the Sistine ceiling.",
+    },
+    {
+      slug: "michelet-t9-l1-c13", abbr: "Mich. IX.1.13", title: "Charles-Quint", english: "Charles V",
+      group: bookIrenaissance, pages: "livre I, chapitre XIII, pp. 338–353",
+      summary: "Michelet traces Charles V to the dynastic marriages of Burgundy, Austria and Spain and sees in him a cold centralizer of many peoples. He describes Margaret of Austria’s court and Franc-Comtois councillors, the Croys, and de Chièvres’s training of the young prince, whose first treaties turn against both grandfathers.",
+    },
+    {
+      slug: "michelet-t9-l1-c14", abbr: "Mich. IX.1.14", title: "François Ier", english: "Francis I",
+      group: bookIrenaissance, pages: "livre I, chapitre XIV, pp. 354–362",
+      summary: "Michelet portrays the young Francis I through Marguerite’s adoring verses: his upbringing at Cognac and Amboise by Louise of Savoy and his sister, his reckless youth, and the hopes of France and of an Italy ravaged by Swiss and Spanish troops as he prepares to invade.",
+    },
+    {
+      slug: "michelet-t9-l1-c15", abbr: "Mich. IX.1.15", title: "Marignan", english: "Marignano",
+      group: bookIrenaissance, pages: "livre I, chapitre XV, pp. 363–381",
+      summary: "Michelet praises the French infantry’s five-day crossing of the Alps in 1515 under Pietro Navarro. He then tells the two-day battle of Marignano against the Swiss, whom the cardinal of Sion has stirred up, until Alviano’s Venetians arrive. Maximilian Sforza gives up Milan and the Swiss are bought off.",
+    },
+    {
+      slug: "michelet-t9-l1-c16", abbr: "Mich. IX.1.16", title: "Espérances de l’Europe — François Ier repousse l’Italie et l’Allemagne", english: "Hopes of Europe — Francis I Repulses Italy and Germany",
+      group: bookIrenaissance, pages: "livre I, chapitre XVI, pp. 382–393",
+      summary: "After Marignano, Leo X fears the victor. Michelet sets out the policy open to Francis I: to support the German revolution, the chiefs of the Black Bands and the secularization of the Church. Instead, ruled by his mother and Duprat, he allies with the Medici and signs the Concordat.",
+    },
+    {
+      slug: "michelet-t9-l1-c17", abbr: "Mich. IX.1.17", title: "Caractère de ce premier âge de la Renaissance", english: "Character of This First Age of the Renaissance",
+      group: bookIrenaissance, pages: "livre I, chapitre XVII, pp. 394–401",
+      summary: "Michelet sums up the first age of the Renaissance, from Charles VIII’s expedition to 1515. A new people is born, and Columbus, Copernicus and Luther lay the foundations of the new Church. The age’s true meaning is a return to Nature, with goodness and tolerance toward all living things.",
+    },
+    {
+      slug: "michelet-t9-contents", abbr: "Mich. IX Table", title: "Table des matières", english: "Volume Contents",
+      group: contentsIX, pages: "pp. 402–411", level: "Row",
+      summary: "The detailed contents of the volume, the preface, the introduction and Livre I, in print order, with the original page references and the printer’s colophon.",
+    },
+  ],
   10: [],
 };
 
@@ -583,21 +775,21 @@ const collections = {
   6: { id: "tome-6", title: "Histoire de France · Tome VI", subtitle: "Agincourt and Joan of Arc · complete" },
   7: { id: "tome-7", title: "Histoire de France · Tome VII", subtitle: "From Charles VII to the League of the Public Weal · complete" },
   8: { id: "tome-8", title: "Histoire de France · Tome VIII", subtitle: "Louis XI and Charles the Bold · complete" },
-  9: { id: "tome-9", title: "Histoire de France · Tome IX", subtitle: "The Renaissance · in progress" },
+  9: { id: "tome-9", title: "Histoire de France · Tome IX", subtitle: "The Renaissance · complete" },
   10: { id: "tome-10", title: "Histoire de France · Tome X", subtitle: "The Reformation · in progress" },
 } as const satisfies Record<Tome, { id: string; title: string; subtitle: string }>;
 
 export const site: ReaderSite = {
   id: ID, name: "Michelet, Histoire de France", shortName: "Michelet",
-  eyebrow: "Jules Michelet · Histoire de France, tomes I–VIII",
-  lede: "Read the first eight volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
-  credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–VIII, A. Lacroix &amp; Cie, 1876, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
+  eyebrow: "Jules Michelet · Histoire de France, tomes I–IX",
+  lede: "Read the first nine volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
+  credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–IX, A. Lacroix &amp; Cie, 1876, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
   corpus: "Michelet’s Histoire de France", searchHint: "Search the drafted volumes in French or English. Accents are optional: try <i>eclair</i> for <i>éclair</i>.",
   searchPlaceholder: "e.g. Juillet, résurrection, Strabon",
   countNote: "The lexicon counts only selected French readings in the first nine paragraphs of the 1869 preface and the first three of Celts and Iberians. It is not a frequency list of the whole history.",
   sides: [{ id: "fr", role: "source", label: "French" }, { id: "en", role: "translation", label: "English", lang: "en" }],
   collections: tomeNumbers.filter(tome => divisions[tome].length).map(tome => collections[tome]),
-  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII, frontIII, bookIVcontinued, bookV, contentsIII, frontIV, bookVcontinued, bookVI, contentsIV, frontV, bookVIend, bookVII, bookVIII, contentsV, frontVI, bookIX, bookX, bookXI, contentsVI, frontVII, bookXIcontinued, bookXII, bookXIII, bookXIV, contentsVII, frontVIII, bookXV, bookXVI, bookXVII, contentsVIII],
+  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII, frontIII, bookIVcontinued, bookV, contentsIII, frontIV, bookVcontinued, bookVI, contentsIV, frontV, bookVIend, bookVII, bookVIII, contentsV, frontVI, bookIX, bookX, bookXI, contentsVI, frontVII, bookXIcontinued, bookXII, bookXIII, bookXIV, contentsVII, frontVIII, bookXV, bookXVI, bookXVII, contentsVIII, frontIX, introIX, bookIrenaissance, contentsIX],
   works: tomeNumbers.flatMap(tome => divisions[tome].map(({ pages, level = "Paragraph", ...division }) => ({
     ...division, collection: collections[tome].id, levels: [{ name: level, list: true, opening: true }],
     sources: { fr: `${edition} ${roman[tome]}, ${pages}.`, en: english },
