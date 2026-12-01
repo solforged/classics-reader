@@ -20,7 +20,9 @@ import { SOURCES as HOMER } from "./homer/sources";
 import * as hymns from "./hymns/build";
 import { SOURCES as HYMNS } from "./hymns/sources";
 import * as longinus from "./longinus/build";
+import * as lysias from "./lysias/build";
 import { SOURCES as LONGINUS } from "./longinus/sources";
+import { SOURCES as LYSIAS } from "./lysias/sources";
 import * as lucian from "./lucian/build";
 import { SOURCES as LUCIAN } from "./lucian/sources";
 import * as marcus from "./marcus/build";
@@ -59,6 +61,7 @@ export const COLLECTIONS: readonly CollectionSource[] = [
   { id: "herodotus", sources: HERODOTUS, lemmas: herodotus.lemmas, build: herodotus.build },
   { id: "thucydides", sources: THUCYDIDES, lemmas: thucydides.lemmas, build: thucydides.build },
   { id: "xenophon", sources: XENOPHON, lemmas: xenophon.lemmas, build: xenophon.build },
+  { id: "lysias", sources: LYSIAS, lemmas: lysias.lemmas, build: lysias.build },
   { id: "plato", sources: PLATO, lemmas: plato.lemmas, build: plato.build },
   { id: "aristotle", sources: ARISTOTLE, lemmas: aristotle.lemmas, build: aristotle.build },
   { id: "plutarch", sources: PLUTARCH, lemmas: plutarch.lemmas, build: plutarch.build },
