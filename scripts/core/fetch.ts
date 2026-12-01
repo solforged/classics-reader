@@ -3,11 +3,28 @@
 // --kaikki, rewritten from kaikki.org's current dump. Used by the Bible readers' and the Bogdanov edition's fetch.ts.
 import { exists, mkdir, rename } from "node:fs/promises";
 import { dirname, join } from "node:path";
+import { READERS } from "../../src/sites/registry";
 import { formatEntries, scanKaikki, sortEntries } from "./kaikki";
 import { ROOT } from "./outputs";
+import { sha256 } from "./pins";
 import { zipMember } from "./zip";
 
-const sha256 = (bytes: Uint8Array | string): string => new Bun.CryptoHasher("sha256").update(bytes).digest("hex");
+/**
+ * The keys of a language pack's shared Wiktionary extract (packs/<pack>/data/): the union of what each reader the
+ * registry lists for the pack needs, as the `wiktionaryKeys()` its corpora/<id>/fetch.ts exports gives them. Every
+ * reader of the pack rewrites the extract for all of them, so no reader's entries are lost to another's --kaikki.
+ */
+export async function sharedWiktionaryKeys(pack: string): Promise<Set<string>> {
+  const keys = new Set<string>();
+  for (const [id, reader] of Object.entries(READERS)) {
+    if (reader.pack !== pack) continue;
+    // The registry names the readers at run time (as scripts/pack.ts loads their sites), so the import is dynamic.
+    const fetcher = (await import(join(ROOT, "corpora", id, "fetch.ts"))) as { wiktionaryKeys?: () => Promise<Iterable<string>> };
+    if (!fetcher.wiktionaryKeys) throw new Error(`corpora/${id}/fetch.ts exports no wiktionaryKeys() for the shared ${pack} extract`);
+    for (const key of await fetcher.wiktionaryKeys()) keys.add(key);
+  }
+  return keys;
+}
 
 export interface PinnedSources {
   /** The reader's id: its cache directory and the name in messages. */
