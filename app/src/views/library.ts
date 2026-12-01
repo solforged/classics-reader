@@ -158,7 +158,7 @@ export async function renderLibrary(root: HTMLElement, initialSection: string | 
           </a></li>`;
         }).join("")}
       </ul>`
-    : `<p class="muted" style="margin:0;font-size:0.9rem;line-height:1.45">Select any text from the catalogue to open it immediately${info.storageMode === "memory" ? "" : " for offline reading"}.</p>`;
+    : `<p class="muted" style="margin:0;font-size:0.9rem;line-height:1.45">Read each text in its original language beside an English translation, and click a word for its dictionary entry and grammar. A text downloads when you first open it${info.storageMode === "memory" ? "" : " and then works offline"}.</p>`;
 
   // Section-grouped editorial catalogue (falls back to flat grid when only one section is populated).
   const catalogSections = (catalog?.sections && catalog.sections.length
@@ -254,10 +254,10 @@ export async function renderLibrary(root: HTMLElement, initialSection: string | 
   root.innerHTML = `${renderTopbar({
     crumbs: [{ label: "Classics Reader" }],
   })}
-  <div class="lib-shell">
+  <div class="lib-shell lib-home">
     <aside class="lib-aside">
-      <section class="lib-aside-block">
-        <h2 class="lib-kicker">${ribbons.length ? "Continue reading" : "Reading desk"}</h2>
+      <section class="lib-aside-block lib-reading">
+        <h2 class="lib-kicker">${ribbons.length ? "Continue reading" : "How it works"}</h2>
         ${readingAsideHtml}
       </section>
 
