@@ -1,4 +1,4 @@
-// Lightweight offline-first Service Worker for the Classics Reader shell.
+// Lightweight offline-first Service Worker for the Glossa shell.
 // Caches shell assets (HTML/JS/CSS/WASM/fonts) and falls back to cached catalog.json when offline.
 // Binary packs (.db / .db.zst / .pack.zst) bypass HTTP caching because they are stored persistently in OPFS.
 // Production builds stamp a content-hashed CACHE_NAME and PRECACHE_URLS (vite.app.config.ts).

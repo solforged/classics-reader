@@ -1,4 +1,4 @@
-// Vite configuration for the offline-first Classics Reader web shell (app/).
+// Vite configuration for the offline-first Glossa web shell (app/).
 // Serves dist/packs/ at /packs/ during `vite dev` and `vite preview` so local packs built with `bun run pack`
 // can be installed directly into browser OPFS without duplicating binary files.
 import { createHash } from "node:crypto";

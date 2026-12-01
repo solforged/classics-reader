@@ -1,4 +1,4 @@
-# Classics Reader
+# Glossa
 
 Read the Eddas, Homer, the Bhagavadgītā, and more in the original language alongside an English translation. Click a word for its dictionary entry and grammar, or jump to a passage by citation.
 

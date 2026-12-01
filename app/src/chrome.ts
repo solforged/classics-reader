@@ -856,7 +856,7 @@ export function openStorageModal(): void {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `classics-reader-user-${new Date().toISOString().slice(0, 10)}.db`;
+      a.download = `glossa-user-${new Date().toISOString().slice(0, 10)}.db`;
       a.click();
       URL.revokeObjectURL(url);
       toast("Exported user.db");

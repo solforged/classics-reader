@@ -128,7 +128,7 @@ export function wirePartialCoverage(root: HTMLElement, readerId: string): void {
 }
 
 export async function renderLibrary(root: HTMLElement, initialSection: string | null): Promise<() => void> {
-  document.title = "Classics Reader";
+  document.title = "Glossa";
   appState.paletteContext = {};
 
   const info = appState.bootInfo;
@@ -264,7 +264,7 @@ export async function renderLibrary(root: HTMLElement, initialSection: string | 
     : "";
 
   root.innerHTML = `${renderTopbar({
-    crumbs: [{ label: "Classics Reader" }],
+    crumbs: [{ label: "Glossa" }],
   })}
   <div class="lib-shell lib-home">
     <aside class="lib-aside">
@@ -462,7 +462,7 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
   const readerEyebrow = home?.site.eyebrow ?? catalogReader!.eyebrow;
   const readerLede = home?.site.lede ?? "";
 
-  document.title = `${readerName} · Classics Reader`;
+  document.title = `${readerName} · Glossa`;
   const paletteWorks = (catalogReader?.works ?? home?.works.map((w) => ({
     slug: w.slug,
     abbr: w.meta.abbr,

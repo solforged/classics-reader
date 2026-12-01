@@ -1,4 +1,4 @@
-// Offline-first Classics Reader v2 entry point & hash router.
+// Offline-first Glossa v2 entry point & hash router.
 import "./app.css";
 import { MOVED } from "../../src/sites/registry";
 import { db } from "./db.client";
