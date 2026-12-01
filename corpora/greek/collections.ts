@@ -13,6 +13,8 @@ import * as hesiod from "./hesiod/build";
 import { SOURCES as HESIOD } from "./hesiod/sources";
 import * as homer from "./homer/build";
 import { SOURCES as HOMER } from "./homer/sources";
+import * as longinus from "./longinus/build";
+import { SOURCES as LONGINUS } from "./longinus/sources";
 import * as marcus from "./marcus/build";
 import { SOURCES as MARCUS } from "./marcus/sources";
 import * as pindar from "./pindar/build";
@@ -51,5 +53,6 @@ export const COLLECTIONS: readonly CollectionSource[] = [
   { id: "plutarch", sources: PLUTARCH, lemmas: plutarch.lemmas, build: plutarch.build },
   { id: "epictetus", sources: EPICTETUS, lemmas: epictetus.lemmas, build: epictetus.build },
   { id: "marcus", sources: MARCUS, lemmas: marcus.lemmas, build: marcus.build },
+  { id: "longinus", sources: LONGINUS, lemmas: longinus.lemmas, build: longinus.build },
   { id: "anna", sources: ANNA, lemmas: anna.lemmas, build: anna.build },
 ];
