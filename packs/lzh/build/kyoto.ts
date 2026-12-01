@@ -1,14 +1,10 @@
-// Shared helpers for Kyoto University Treebank (UD_Classical_Chinese-Kyoto) corpora:
-// Mencius (KR1h0001), Great Learning (KR1d0052_043), Doctrine of the Mean (KR1d0052_032),
-// and Stratagems of the Warring States (KR2e0003).
-import type { DictHit } from "../../../src/lib/dict";
-import { parseMorph } from "../../../src/lib/morph";
+// Shared helpers for Kyoto University Treebank (UD_Classical_Chinese-Kyoto) corpora: the treebank's documents, Legge's
+// bilingual Wikisource pages, and the alignment of one to the other, for Mencius (KR1h0001), the Great Learning
+// (KR1d0052_043), the Doctrine of the Mean (KR1d0052_032) and the Stratagems of the Warring States (KR2e0003).
 import type { AnalysisTable } from "../../../scripts/core/analyses";
 import type { Piece } from "../../../scripts/core/types";
-import { dictionaryRecord, firstPinyin, type LemmaUse, type Lookups } from "./dictionary";
-import { kyotoMorph } from "./morph";
-import { describeMorph, glossText } from "../morph";
 import { fold } from "../spelling";
+import type { LemmaState } from "./state";
 
 const HAN = /\p{Script=Han}/u;
 
@@ -324,65 +320,16 @@ export function alignKyotoToPunctuated(
   return { blocks, same, diffs: dist, kyotoChars: n, punctChars: m };
 }
 
-/** Tracks observed morphologies, Kyoto glosses, and lemma uses across a Kyoto-annotated Classical Chinese corpus. */
-export class KyotoCorpusState {
-  readonly labelled = new Set<string>();
-  readonly uses = new Map<string, LemmaUse>();
-
-  private bump(map: Map<string, Map<string, number>>, upos: string, key: string): void {
-    const counts = map.get(upos) ?? new Map<string, number>();
-    counts.set(key, (counts.get(key) ?? 0) + 1);
-    map.set(upos, counts);
+/** A block's pieces: Kyoto's words with the punctuation the punctuated edition has before and after them. */
+export function blockPieces(state: LemmaState, block: AlignedBlock, table: AnalysisTable): Piece[] {
+  const pieces: Piece[] = [];
+  for (let i = 0; i < block.tokens.length; i++) {
+    const before = block.punctBefore.get(i);
+    if (before) pieces.push(before);
+    const tok = block.tokens[i]!;
+    pieces.push([tok.form, [state.analysisFor(tok.form, tok, table)]]);
+    const after = block.punctAfter.get(i);
+    if (after) pieces.push(after);
   }
-
-  analysisFor(token: KyotoWord, table: AnalysisTable): number {
-    const lemma = fold(token.form);
-    const morph = kyotoMorph(token);
-    if (!this.labelled.has(morph)) {
-      describeMorph(morph);
-      this.labelled.add(morph);
-    }
-    let use = this.uses.get(lemma);
-    if (!use) this.uses.set(lemma, use = { lemma, morphs: new Map(), glosses: new Map() });
-    this.bump(use.morphs, token.upos, morph);
-    if (token.gloss) this.bump(use.glosses, token.upos, token.gloss);
-    return table.add([lemma, morph, "e"]);
-  }
-
-  blockPieces(block: AlignedBlock, table: AnalysisTable): Piece[] {
-    const pieces: Piece[] = [];
-    for (let i = 0; i < block.tokens.length; i++) {
-      const before = block.punctBefore.get(i);
-      if (before) pieces.push(before);
-      const tok = block.tokens[i]!;
-      pieces.push([tok.form, [this.analysisFor(tok, table)]]);
-      const after = block.punctAfter.get(i);
-      if (after) pieces.push(after);
-    }
-    return pieces;
-  }
-
-  buildDictionary(lookups: Lookups): { records: Map<string, DictHit>; coverage: { wiktionary: number; unihan: number; reading: number } } {
-    const records = new Map<string, DictHit>();
-    const coverage = { wiktionary: 0, unihan: 0, reading: 0 };
-    for (const use of this.uses.values()) {
-      const record = dictionaryRecord(use, lookups);
-      records.set(fold(use.lemma), record);
-      if (record.entries.wiktionary) coverage.wiktionary++;
-      if (record.entries.unihan) coverage.unihan++;
-      if (record.reading) coverage.reading++;
-    }
-    return { records, coverage };
-  }
-
-  glossFor(lemma: string, morph: string, records: ReadonlyMap<string, DictHit>): string {
-    const use = this.uses.get(lemma);
-    const glosses = use?.glosses.get(parseMorph(morph).upos);
-    const reading = records.get(fold(lemma))?.reading;
-    if (glosses?.size) {
-      const [gloss] = [...glosses].sort((a, b) => b[1] - a[1])[0]!;
-      return `${reading ? `${firstPinyin(reading)} · ` : ""}${glossText(gloss).text}`;
-    }
-    return reading ? firstPinyin(reading) : "";
-  }
+  return pieces;
 }

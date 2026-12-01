@@ -1,0 +1,32 @@
+import { describe, expect, test } from "bun:test";
+import { AnalysisTable } from "../../../scripts/core/analyses";
+import { parseUnihanReadings } from "./unihan";
+import { LemmaState } from "./state";
+
+const noun = { upos: "NOUN", xpos: "n,名詞,人,人", feats: {} };
+
+describe("LemmaState", () => {
+  test("a lemma's treebank glosses and morphologies add up across the texts that tag it", () => {
+    const state = new LemmaState();
+    const table = new AnalysisTable();
+    state.analysisFor("子", { ...noun, gloss: "master" }, table);
+    state.analysisFor("子", { ...noun, gloss: "master" }, new AnalysisTable());
+    state.analysisFor("子", noun, new AnalysisTable()); // a Stanza token: no gloss
+    const use = state.uses.get("子")!;
+    expect([...use.glosses.get("NOUN")!.values()]).toEqual([2]);
+    expect([...use.morphs.get("NOUN")!.values()].reduce((a, b) => a + b, 0)).toBe(3);
+  });
+
+  test("the lexicon takes the treebank's gloss for a class it tagged, and Unihan's definition for one it did not", () => {
+    const state = new LemmaState();
+    state.analysisFor("道", { ...noun, gloss: "way" }, new AnalysisTable());
+    const verb = { upos: "VERB", xpos: "v,動詞,行為,動作", feats: {} };
+    state.analysisFor("道", verb, new AnalysisTable()); // tagged by Stanza only as a verb
+    const unihan = parseUnihanReadings("U+9053\tkDefinition\tway, road; speak\nU+9053\tkMandarin\tdào\n", new Set(["道"]));
+    const lookups = { wiktionary: new Map(), unihan };
+    const { records } = state.buildDictionary(lookups);
+    const morphOf = (upos: string) => [...state.uses.get("道")!.morphs.get(upos)!.keys()][0]!;
+    expect(state.glossFor("道", morphOf("NOUN"), records, lookups)).toBe("dào · way");
+    expect(state.glossFor("道", morphOf("VERB"), records, lookups)).toBe("dào · way, road; speak");
+  });
+});

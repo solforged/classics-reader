@@ -64,10 +64,6 @@ def tag_text(nlp: stanza.Pipeline, text: str) -> list[tuple[str, str, str, str, 
 
 
 def resolve_model_dir() -> str:
-    for candidate in ("~/.cache/lzh-tools/stanza", "~/.cache/hanfeizi-tools/stanza"):
-        path = os.path.expanduser(candidate)
-        if os.path.isdir(os.path.join(path, "lzh")):
-            return path
     path = os.path.expanduser("~/.cache/lzh-tools/stanza")
     os.makedirs(path, exist_ok=True)
     return path

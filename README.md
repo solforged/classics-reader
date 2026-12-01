@@ -20,6 +20,8 @@ bun run dev
 
 For **Michelet, Histoire de France**, use `READER=french-history`. Volumes I–XII (1876–1877) are complete in French beside an AI-assisted English draft, with all their notes. Word help covers selected words in twelve opening paragraphs of volume I. The [Michelet reading and editorial guide](corpora/french-history/README.md) identifies the edition, gives starting citations and describes what still needs review.
 
+For **Classical Chinese**, use `READER=chinese`: the *Analects*, the *Great Learning*, the *Doctrine of the Mean* and *Mencius* beside James Legge’s English, and the *Daodejing*, *Zhuangzi*, *Han Feizi* and *Zhanguoce* beside new AI-assisted translations. Search and the lexicon cover all eight together; each downloads separately, and addresses of the former single-text readers (`#/mencius/…`) open the same pages here.
+
 For **Old English**, use `READER=oldenglish`. Read [*Apollonius of Tyre*](https://reader.solforged.io/#/oldenglish/read/apollonius-of-tyre) alongside Benjamin Thorpe’s translation (1834) and [*The Gospel of Mark*](https://reader.solforged.io/#/oldenglish/read/mark) alongside the King James Version (1611). Both translations are in the public domain; the ISWOC prose texts and annotations are CC BY-NC-SA 4.0. Every reading in both prose works has a dictionary entry, including each part of a joined form, the embedded Latin words in *Apollonius of Tyre* and foreign expressions in Mark.
 
 Read [**Beowulf**](https://reader.solforged.io/#/oldenglish/read/beowulf) in Benjamin Slade’s edition and facing translation (2002–2022; CC BY 4.0 for those texts). Every word has a contextual lemma, grammatical analysis and dictionary entry. Start with [Scyld’s ship burial, lines 26–52](https://reader.solforged.io/#/oldenglish/read/beowulf?cite=26).
@@ -28,7 +30,7 @@ The poem’s readings draw on grammatical facts, not glossary prose, from [*Elec
 
 All three works use Bosworth–Toller (CC BY 4.0), including entries under variant headwords, and Wiktionary (CC BY-SA 4.0). Separate prose and *Beowulf* glossaries explain readings those dictionaries miss. For poetic compounds and names, editors consulted Slade’s glossary and translation and Harrison and Sharp’s public-domain glossary and list of names. Some readings remain disputed.
 
-Each edition’s credits are in its `corpora/<id>/site.ts` (`credits`) and its pinned sources in `corpora/<id>/sources.ts`.
+Each edition’s credits are in its `corpora/<id>/site.ts` (`credits`) and its pinned sources in `corpora/<id>/sources.ts`; a reader made of collections (Greek, Latin, Chinese) keeps both per collection, in `corpora/<id>/<collection>/`.
 
 ## Deploy
 
