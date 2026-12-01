@@ -9,6 +9,7 @@ const GLAUX = `https://raw.githubusercontent.com/alekkeersmaekers/glaux/${GLAUX_
 
 /** Each work's GLAUx file: its GLAUx number and SHA-256, by work slug. */
 export const WORKS = {
+  trachiniae: ["0011-001", "99b1a47edd078ab247ad861b98fa641f1ec2c822a58207dfe3c78576c1eed2a9"],
   ajax: ["0011-003", "1841323275750a304097ce1d71498c63909dc65f22a3ae79d2df674264a99cde"],
   electra: ["0011-005", "b79fe82eea62d2613e723b6639c60b5209aabd9d39ad18acfc4ffa0c219655f4"],
   antigone: ["0011-002", "2fa970fdf1cdd8834f336ed912f7afdb679ec63ed8e74edec9b37f40430b85bc"],
