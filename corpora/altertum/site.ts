@@ -1,7 +1,7 @@
 // Mommsen and Rohde: the founding works of nineteenth-century classical scholarship in German beside new English
 // translations. Its collections are Theodor Mommsen's Römisches Staatsrecht (3rd ed., 1887), from the prefaces through
 // the opening chapters of Die Magistratur, and Erwin Rohde's Der griechische Roman und seine Vorläufer (1876), from the
-// preface through the first section of Part One.
+// preface through Part One.
 import type { ReaderSite, WorkInfo } from "../../src/sites/types";
 
 const BY_SA = '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>';
@@ -9,6 +9,7 @@ const BY_NC_SA = '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">C
 
 const STAATSRECHT_GROUP = "Römisches Staatsrecht";
 const ROMAN_GROUP = "Der griechische Roman";
+const EROTIK_GROUP = "I. Die erotische Erzählung der hellenistischen Dichter";
 const EDITION = "Theodor Mommsen, Römisches Staatsrecht, Bd. 1 (3rd ed., Leipzig: S. Hirzel, 1887)";
 const ROHDE_EDITION = "Erwin Rohde, Der griechische Roman und seine Vorläufer (Leipzig: Breitkopf und Härtel, 1876)";
 const MORPH_NOTE = "Morphology: UDPipe 2 (german-gsd-ud-2.17-251125), machine-tagged.";
@@ -28,11 +29,10 @@ const section = (work: Pick<WorkInfo, "slug" | "abbr" | "title" | "english" | "s
 });
 
 /** A section of Der griechische Roman: rows are cut at the 1876 page breaks and cited page.part (Gr. Rom. 4.1). */
-const romanSection = (work: Pick<WorkInfo, "slug" | "title" | "english" | "summary">, pages: string): WorkInfo => ({
+const romanSection = (work: Pick<WorkInfo, "slug" | "title" | "english" | "summary" | "group">, pages: string): WorkInfo => ({
   ...work,
   abbr: "Gr. Rom.",
   collection: "rohde",
-  group: ROMAN_GROUP,
   levels: [{ name: "Page" }, { name: "Part" }],
   paragraphMarks: true,
   sources: { de: `${ROHDE_EDITION}, ${pages}. ${MORPH_NOTE}`, en: ROHDE_ENGLISH },
@@ -87,15 +87,16 @@ export const site: ReaderSite = {
         "griechische Roman und seine Vorläufer</i> (1876), asks how the Greek love novel of the imperial age " +
         "(Heliodorus, Achilles Tatius, Longus) came to be, and finds its forerunners in the erotic poetry of the " +
         "Hellenistic poets and in fabulous travel tales and utopias. It has no English translation. Included here are " +
-        "the preface, the introduction, and the first section of Part One: how the Greeks lost their mythical way of " +
-        "feeling.",
+        "the preface, the introduction, and Part One, on the erotic narrative of the Hellenistic poets: how the Greeks " +
+        "lost their mythical way of feeling, where the love stories of Hellenistic poetry came from, and how they " +
+        "prepared the late Greek love novel.",
       notes: {
         credit: "Rohde’s footnote, in his German and in English.",
         introLabel: "About this text",
       },
     },
   ],
-  groups: [STAATSRECHT_GROUP, ROMAN_GROUP],
+  groups: [STAATSRECHT_GROUP, ROMAN_GROUP, EROTIK_GROUP],
   works: [
     {
       slug: "staatsrecht-vorwort",
@@ -175,6 +176,7 @@ export const site: ReaderSite = {
       summary: "The Greek novel as a riddle: prose poetry about love, without myth, born old. Why it cannot come from " +
         "Oriental fables, the novella or New Comedy, and why its first germ lies in the love stories of the " +
         "Hellenistic poets.",
+      group: ROMAN_GROUP,
     }, "pp. 1–10"),
     romanSection({
       slug: "roman-mythos",
@@ -182,7 +184,99 @@ export const site: ReaderSite = {
       english: "The Dissolution of the Greeks’ Mythical Way of Feeling",
       summary: "Part One, section 1: why the older poets kept to inherited myth, and how science, a new piety, " +
         "allegory and Euripides ended the living belief that had sustained mythical poetry.",
+      group: EROTIK_GROUP,
     }, "pp. 11–15"),
+    romanSection({
+      slug: "roman-individualismus",
+      title: "Individualistischer Zug der hellenistischen Culturepoche",
+      english: "The Individualist Bent of the Hellenistic Age",
+      summary: "Part One, section 2: the Hellenistic monarchies, the great new cities and the split between the " +
+        "educated and the people loosen the individual from the faith and customs of his tribe.",
+      group: EROTIK_GROUP,
+    }, "pp. 15–19"),
+    romanSection({
+      slug: "roman-mythische-stoffe",
+      title: "Stellung der Dichter hellenistischer Zeit zu mythischen Stoffen",
+      english: "The Hellenistic Poets and Mythical Material",
+      summary: "Part One, section 3: the learned poets of the Hellenistic courts still told the old myths, but as " +
+        "scholars and artists rather than believers; Apollonius’ Medea shows what feeling they could still give them.",
+      group: EROTIK_GROUP,
+    }, "pp. 19–22"),
+    romanSection({
+      slug: "roman-legenden",
+      title: "Neue Stoffe erzählender Dichtung. Legenden; im Besonderen erotische Legenden",
+      english: "New Material for Narrative Poetry: Legends, and Erotic Legends in Particular",
+      summary: "Part One, section 4: the poets turn to local legends of out-of-the-way places, and above all to " +
+        "legends of love.",
+      group: EROTIK_GROUP,
+    }, "pp. 22–27"),
+    romanSection({
+      slug: "roman-tragiker",
+      title: "Erotische Sagen dichterisch ausgeführt von Stesichorus; von Sophokles und Euripides",
+      english: "Erotic Legends in the Poetry of Stesichorus, Sophocles and Euripides",
+      summary: "Part One, section 5: epic and older tragedy shunned love as a passive affliction; Stesichorus’ lyric " +
+        "narratives, Sophocles’ Phaedra, the first love tragedy, and above all Euripides brought it on stage.",
+      group: EROTIK_GROUP,
+    }, "pp. 27–35"),
+    romanSection({
+      slug: "roman-pantomimus",
+      title: "Von den jüngeren Tragikern und vom Pantomimus",
+      english: "In the Younger Tragedians and the Pantomime",
+      summary: "Part One, section 6: the later tragedians follow Euripides with Scylla, Myrrha, Byblis and Harpalyke, " +
+        "and the love fables survive in the pantomime.",
+      group: EROTIK_GROUP,
+    }, "pp. 35–38"),
+    romanSection({
+      slug: "roman-historiker",
+      title: "Erotische Sagen, gesammelt von Historikern und Antiquaren",
+      english: "Erotic Legends Collected by Historians and Antiquarians",
+      summary: "Part One, section 7: Ctesias, the general historians and the local histories of Miletus, Ephesus and " +
+        "Bithynia gathered love legends before the poets; the Persian dream-love of Zariadres and Odatis and its " +
+        "Eastern kin; Antiochus and Stratonice.",
+      group: EROTIK_GROUP,
+    }, "pp. 38–55"),
+    romanSection({
+      slug: "roman-philosophen",
+      title: "Schriften der Philosophen über Liebe und Liebesabenteuer",
+      english: "Writings of the Philosophers on Love and Love Adventures",
+      summary: "Part One, section 8: after Euripides the Peripatetics, Clearchus of Soli above all, wrote on love in " +
+        "anecdotes and pedantic questions that already sound like the novelists’ gallant sophistry.",
+      group: EROTIK_GROUP,
+    }, "pp. 55–59"),
+    romanSection({
+      slug: "roman-frauen",
+      title: "Thatsächliche Lebensverhältnisse der griechischen Frauen in hellenistischer Zeit",
+      english: "The Actual Conditions of Greek Women’s Lives in the Hellenistic Age",
+      summary: "Part One, section 9: love becomes the supreme passion of poetry, yet only at the courts did women’s " +
+        "real position change; the new erotic poetry voices a longing, not the life of secluded wives.",
+      group: EROTIK_GROUP,
+    }, "pp. 59–72"),
+    romanSection({
+      slug: "roman-erotiker",
+      title: "Erotische Erzählungen der hellenistischen Dichter",
+      english: "Erotic Narratives of the Hellenistic Poets",
+      summary: "Part One, section 10: from Mimnermus and Antimachus to the love stories of Philetas, Hermesianax, " +
+        "Alexander Aetolus, Phanocles, Callimachus, Euphorion, Nicander and Parthenius.",
+      group: EROTIK_GROUP,
+    }, "pp. 72–97"),
+    romanSection({
+      slug: "roman-parthenius",
+      title: "Urkundlichkeit dieser erotischen Erzählungen",
+      english: "The Sources of These Erotic Narratives",
+      summary: "Part One, section 11: the poets took their love stories from attested legend, carried sentimental love " +
+        "into heroic myth and even Olympus (Medea, Oenone and Paris), drew on the historians’ collections, and " +
+        "Parthenius gathered them, with source notes added by a later scholar.",
+      group: EROTIK_GROUP,
+    }, "pp. 97–116"),
+    romanSection({
+      slug: "roman-vorlaeufer",
+      title: "Die erotische Erzählung der hellenistischen Dichter als Vorläufer des spätgriechischen Liebesromanes",
+      english: "The Erotic Narrative of the Hellenistic Poets as Forerunner of the Late Greek Love Novel",
+      summary: "Part One, section 12: Hellenistic love poetry, a poetry of feeling, reconstructed from Catullus, Ovid, " +
+        "Nonnus and Musaeus; the festival meeting, love at first sight and its symptoms make these tales the " +
+        "oldest Greek love novels in miniature.",
+      group: EROTIK_GROUP,
+    }, "pp. 116–166"),
   ],
   sourceNotes: {},
   notes: {

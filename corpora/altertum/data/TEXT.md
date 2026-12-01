@@ -68,8 +68,9 @@ from a copy Google scanned: Internet Archive item
    the different copies share errors (*Hesse* for *liesse*), so the vote only proposes; the image decides. Paragraph
    breaks, footnotes, note markers and the Greek were read off the image.
 4. The text keeps the 1876 spelling and punctuation, joining only words hyphenated at line ends. The space the printer
-   set before commas, colons and semicolons is dropped. Rohde's guillemets » « and apostrophes ’ are kept; letter-spaced
-   emphasis is not marked.
+   set before commas, colons and semicolons is dropped. Letter-spaced emphasis is not marked.
+5. Rohde's guillemets » « and apostrophes ’ are kept, but not the » he repeats at the start of each line of a long
+   quotation. The Greek raised stop is the middle dot · (U+00B7).
 
 ## What is left out
 
@@ -79,3 +80,19 @@ from a copy Google scanned: Internet Archive item
 
 The introduction has no printed heading; its title comes from the table of contents. Its numbered parts (2, 3) and
 those of Part One are printed as headings.
+
+## Misprints corrected
+
+| Page | Print | Text |
+| --- | --- | --- |
+| 22 n. 1 | *an den Bergk achte* | *dachte* |
+| 56 | *ἐρωτικόι* | *ἐρωτικοί* |
+| 61 | *die Liebe aber der Hetärea aufbehalten* | *Hetäre* |
+| 72 n. 3 (on p. 73) | *von der Lectüre des Antimachus herkommen läst* | *lässt* |
+| 82 | *durchaus Mode. derartige abgeschlossene Bilder* | *Mode, derartige* |
+| 85 n. 1 | *wie erklär* (at the foot of the page; p. 86 goes on *es sich*) | *erklärt* |
+| 96 | *gewesen zu zein* | *sein* |
+| 128 | *in seine Erzählung eindrängt. und* | *eindrängt, und* |
+| 130 | *Methamorphosen* | *Metamorphosen* |
+| 139 | *ursprünlich* | *ursprünglich* |
+| 158 n. 2 (on p. 159) | *ein siebenbürgisches Märchen be* | *bei* |
