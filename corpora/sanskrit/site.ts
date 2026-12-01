@@ -71,14 +71,40 @@ const bhartrhari: Collection = {
   }],
 };
 
-const COLLECTIONS: readonly Collection[] = [kalidasa, bhartrhari];
+const asvaghosa: Collection = {
+  info: {
+    id: "asvaghosa",
+    title: "Aśvaghoṣa",
+    subtitle: "Buddhacarita · the acts of the Buddha",
+    notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
+  },
+  groups: ["Buddhacarita"],
+  credits: "",
+  works: [{
+    slug: "buddhacarita-3",
+    abbr: "BCar. 3",
+    title: "Buddhacarita, canto 3",
+    english: "The prince is shaken",
+    summary: "Prince Siddhārtha, kept from all sorrow in his father’s palace, rides out to the city park. The women of " +
+      "the city crowd the windows to see him, and on the road the gods show him an old man, then a sick man, then a " +
+      "corpse carried out by mourners. Each time his charioteer tells him that this awaits everyone. After the old " +
+      "and the sick man he turns home; after the corpse he is driven on to the park, where nothing can please him.",
+    collection: "asvaghosa",
+    group: "Buddhacarita",
+    levels: [{ name: "Canto" }, { name: "Verse" }],
+    sources: SOURCES,
+  }],
+};
+
+const COLLECTIONS: readonly Collection[] = [kalidasa, asvaghosa, bhartrhari];
 
 export const site: ReaderSite = {
   id: "sanskrit",
   name: "Classical Sanskrit",
   shortName: "Sanskrit",
-  eyebrow: "Kālidāsa · Bhartṛhari",
+  eyebrow: "Kālidāsa · Aśvaghoṣa · Bhartṛhari",
   lede: "Classical Sanskrit poetry with facing English: Kālidāsa’s <i>Meghadūta</i>, the cloud messenger, and the fifth canto of his <i>Kumārasaṃbhava</i>; " +
+    "the third canto of Aśvaghoṣa’s <i>Buddhacarita</i>, in which the prince first sees old age, sickness and death; " +
     "Bhartṛhari’s <i>Nītiśataka</i>, a hundred verses on worldly wisdom. " +
     "Click any Sanskrit word for its lemma, grammar and dictionary entry, including the words joined by sandhi or in compounds. " +
     "The English is the reader’s own AI-assisted draft, awaiting review.",
