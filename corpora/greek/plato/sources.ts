@@ -10,6 +10,7 @@ const GLAUX = `https://raw.githubusercontent.com/alekkeersmaekers/glaux/${GLAUX_
 /** Each work's GLAUx file: its cache path, its GLAUx number and SHA-256. */
 export const WORKS = {
   apology: ["0059-002", "ba1caa1949386974fd70d7f9dc5d149a21fcf4fa3eb0529774aace5789c97da5"],
+  crito: ["0059-003", "a6753876122130ad9e16add169720fe7b1221cb358fe7a8744313a2e8d69e1f1"],
 } as const satisfies Record<string, readonly [string, string]>;
 
 export type PlatoWork = keyof typeof WORKS;

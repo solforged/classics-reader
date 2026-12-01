@@ -1,4 +1,4 @@
-// Plato: the Apology, in Greek (Burnet's Oxford text as GLAUx gives it, with GLAUx's hand-checked annotation) beside
+// Plato: the Apology and the Crito, in Greek (Burnet's Oxford text as GLAUx gives it, with GLAUx's hand-checked annotation) beside
 // the reader's own English, one Stephanus section per row. A collection of the Ancient Greek reader
 // (corpora/greek/site.ts).
 import type { Collection } from "../../../src/sites/types";
@@ -9,7 +9,7 @@ export const plato: Collection = {
   info: {
     id: "plato",
     title: "Plato",
-    subtitle: "Πλάτων · Ἀπολογία Σωκράτους · the Apology of Socrates",
+    subtitle: "Πλάτων · Ἀπολογία Σωκράτους · Κρίτων · the Apology and the Crito",
     notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
   },
   groups: GROUPS,
@@ -28,6 +28,22 @@ export const plato: Collection = {
       collection: "plato",
       group: GROUPS[0],
       levels: [{ name: "Stephanus page", example: "17a" }],
+      sources: {
+        grc: "J. Burnet, Oxford (1900); annotation: GLAUx 2.1, checked by hand (CC BY-SA 4.0)",
+        en: "The reader’s own draft (AI-assisted, 2026)",
+      },
+    },
+    {
+      slug: "crito",
+      abbr: "Pl. Cri.",
+      title: "Crito",
+      english: "Crito",
+      summary: "Before dawn in prison, days before his execution, Socrates is woken by his old friend Crito, who has " +
+        "arranged his escape. Socrates will not go: one must never do wrong, even in return for wrong, and he lets the " +
+        "Laws of Athens make the case that to break them now would undo the agreement of a lifetime.",
+      collection: "plato",
+      group: GROUPS[0],
+      levels: [{ name: "Stephanus page", example: "43a" }],
       sources: {
         grc: "J. Burnet, Oxford (1900); annotation: GLAUx 2.1, checked by hand (CC BY-SA 4.0)",
         en: "The reader’s own draft (AI-assisted, 2026)",
