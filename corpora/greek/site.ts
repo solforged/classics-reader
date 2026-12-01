@@ -3,6 +3,7 @@
 // lexicon and search (corpora/greek/build.ts).
 import type { Collection, ReaderSite } from "../../src/sites/types";
 import { anna } from "./anna/site";
+import { aristotle } from "./aristotle/site";
 import { epictetus } from "./epictetus/site";
 import { herodotus } from "./herodotus/site";
 import { hesiod } from "./hesiod/site";
@@ -13,21 +14,22 @@ import { plutarch } from "./plutarch/site";
 import { thucydides } from "./thucydides/site";
 import { xenophon } from "./xenophon/site";
 
-const COLLECTIONS: readonly Collection[] = [homer, hesiod, pindar, herodotus, thucydides, xenophon, plutarch, epictetus, marcus, anna];
+const COLLECTIONS: readonly Collection[] = [homer, hesiod, pindar, herodotus, thucydides, xenophon, aristotle, plutarch, epictetus, marcus, anna];
 const CC_BY_SA = '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>';
 
 export const site: ReaderSite = {
   id: "greek",
   name: "Ancient Greek",
   shortName: "Ancient Greek",
-  eyebrow: "Ὅμηρος · Ἡσίοδος · Πίνδαρος · Ἡρόδοτος · Θουκυδίδης · Ξενοφῶν · Πλούταρχος · Ἐπίκτητος · Μάρκος Αὐρήλιος · Ἄννα Κομνηνή",
+  eyebrow: "Ὅμηρος · Ἡσίοδος · Πίνδαρος · Ἡρόδοτος · Θουκυδίδης · Ξενοφῶν · Ἀριστοτέλης · Πλούταρχος · Ἐπίκτητος · Μάρκος Αὐρήλιος · Ἄννα Κομνηνή",
   lede: "Greek poetry, history, biography and philosophy with facing English: Homer’s Iliad and Odyssey, " +
     "Hesiod’s Works and Days and Theogony, Pindar’s victory odes, the whole of Herodotus’s Histories and Thucydides’ " +
-    "Peloponnesian War, Xenophon’s Hellenica and Anabasis, all of Plutarch’s Parallel Lives, Epictetus’s Discourses and Enchiridion as Arrian recorded them, Marcus Aurelius’s Meditations, and the prologue and first " +
+    "Peloponnesian War, Xenophon’s Hellenica and Anabasis, Aristotle’s Politics, Constitution of the Athenians, " +
+    "Nicomachean Ethics and Eudemian Ethics, all of Plutarch’s Parallel Lives, Epictetus’s Discourses and Enchiridion as Arrian recorded them, Marcus Aurelius’s Meditations, and the prologue and first " +
     "twelve books of Anna Komnene’s Alexiad. Click any Greek word for its lemma, grammar and dictionary entries: " +
     "Autenrieth’s Homeric Dictionary for Homer’s words, the Middle Liddell and the LSJ. Homer and Hesiod use " +
-    "hand-annotated Perseus treebank data; Herodotus, Thucydides, Xenophon’s Hellenica and Plutarch use partly " +
-    "hand-checked GLAUx data; Pindar, Xenophon’s Anabasis, Epictetus and Marcus Aurelius use automatic GLAUx " +
+    "hand-annotated Perseus treebank data; Herodotus, Thucydides, Xenophon’s Hellenica, Aristotle’s Politics and Plutarch use partly " +
+    "hand-checked GLAUx data; Pindar, Xenophon’s Anabasis, Aristotle’s Constitution of the Athenians and Ethics, Epictetus and Marcus Aurelius use automatic GLAUx " +
     "tagging; and the Alexiad is tagged by UDPipe 2 and Morpheus, checked by hand only where doubtful.",
   credits: `${COLLECTIONS.map((c) => c.credits).join(" ")} Perseus’s encodings are ${CC_BY_SA}. Dictionaries: ` +
     "Autenrieth’s <i>Homeric Dictionary</i> (1891), as Perseus publishes it; the Middle Liddell (1889) and Liddell, " +

@@ -106,6 +106,8 @@ const PRONOUN_TYPE: Readonly<Record<string, string>> = {
   "τηλικοῦτος": "Dem", "ἡλίκος": "Rel", "πηλίκος": "Int", "πότερος": "Int",
   // GLAUx (Epictetus)
   "δεῖνα": "Ind", "ποσός": "Ind",
+  // GLAUx (Aristotle)
+  "οἱοσδήποτε": "Ind",
 };
 /** Subordinating conjunctions; any conjunction AGDT attaches as AuxC is one too. */
 const SUBORDINATORS: Readonly<Record<string, true>> = Object.fromEntries([
