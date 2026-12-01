@@ -22,4 +22,4 @@ Four translators drafted it, two reviewers checked every section against the Gre
 
 ## Recommendations
 
-- The *Euthyphro* and *Phaedo*, which complete the trial and death of Socrates, are both in GLAUx (`0059-001`, `0059-004`). The build takes them by adding `WORKS` entries.
+- The *Euthyphro* is now in the reader too: see [REVIEW-euthyphro.md](REVIEW-euthyphro.md). The *Phaedo* (`0059-004`) is in GLAUx, and the build takes it by adding a `WORKS` entry.

@@ -11,8 +11,9 @@ const PLATO: GlauxTextCollection = {
   works: plato.works.map((info) => ({
     info, glaux: glauxFile(info.slug as PlatoWork), english: join(import.meta.dir, `${info.slug}.en.md`),
   })),
-  // Deponents GLAUx lemmatizes in the active, and a perfect of στερέω it misreads (ἐστερῆσθαι, Cri. 44b).
-  LEMMA_FIXES: { "ἀπολογέω": "ἀπολογέομαι", "προσχράω": "προσχράομαι", "εἰστερέω": "στερέω" },
+  // Deponents GLAUx lemmatizes in the active, a perfect of στερέω it misreads (ἐστερῆσθαι, Cri. 44b), and ἀφίημι with
+  // a rough breathing.
+  LEMMA_FIXES: { "ἀπολογέω": "ἀπολογέομαι", "προσχράω": "προσχράομαι", "εἰστερέω": "στερέω", "ἁφίημι": "ἀφίημι" },
   NO_ENTRY: {},
 };
 

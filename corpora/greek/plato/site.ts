@@ -1,5 +1,5 @@
-// Plato: the Apology and the Crito, in Greek (Burnet's Oxford text as GLAUx gives it, with GLAUx's hand-checked annotation) beside
-// the reader's own English, one Stephanus section per row. A collection of the Ancient Greek reader
+// Plato: the Euthyphro, Apology and Crito, in Greek (Burnet's Oxford text as GLAUx gives it, with GLAUx's hand-checked
+// annotation) beside the reader's own English, one Stephanus section per row. A collection of the Ancient Greek reader
 // (corpora/greek/site.ts).
 import type { Collection } from "../../../src/sites/types";
 
@@ -9,7 +9,7 @@ export const plato: Collection = {
   info: {
     id: "plato",
     title: "Plato",
-    subtitle: "Πλάτων · Ἀπολογία Σωκράτους · Κρίτων · the Apology and the Crito",
+    subtitle: "Πλάτων · Εὐθύφρων · Ἀπολογία Σωκράτους · Κρίτων · the trial of Socrates",
     notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
   },
   groups: GROUPS,
@@ -17,6 +17,22 @@ export const plato: Collection = {
     '(<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>); the English is the reader’s own ' +
     "AI-assisted draft, awaiting review.",
   works: [
+    {
+      slug: "euthyphro",
+      abbr: "Pl. Euthphr.",
+      title: "Euthyphro",
+      english: "Euthyphro",
+      summary: "Outside the court where he must answer Meletus’ charge of impiety, Socrates meets Euthyphro, who is " +
+        "prosecuting his own father for murder, and asks him what holiness is. Each definition fails: is the holy " +
+        "loved by the gods because it is holy, or holy because it is loved?",
+      collection: "plato",
+      group: GROUPS[0],
+      levels: [{ name: "Stephanus page", example: "2a" }],
+      sources: {
+        grc: "J. Burnet, Oxford (1900); annotation: GLAUx 2.1, checked by hand (CC BY-SA 4.0)",
+        en: "The reader’s own draft (AI-assisted, 2026)",
+      },
+    },
     {
       slug: "apology",
       abbr: "Pl. Ap.",
