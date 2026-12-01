@@ -30,7 +30,7 @@ export const site: ReaderSite = {
   shortName: "Ancient Greek",
   eyebrow: "Ὅμηρος · Ἡσίοδος · Ὁμηρικοὶ ὕμνοι · Πίνδαρος · Αἰσχύλος · Σοφοκλῆς · Εὐριπίδης · Ἡρόδοτος · Θουκυδίδης · Ξενοφῶν · Πλάτων · Ἀριστοτέλης · Πλούταρχος · Ἐπίκτητος · Μάρκος Αὐρήλιος · Λογγῖνος · Λουκιανός · Ἄννα Κομνηνή",
   lede: "Greek poetry, drama, history, biography and philosophy with facing English: Homer’s Iliad and Odyssey, " +
-    "Hesiod’s Works and Days and Theogony, the Homeric Hymn to Demeter, Pindar’s victory odes, Aeschylus’ Agamemnon and Libation Bearers, Sophocles’ Antigone, Euripides’ Medea, the whole of Herodotus’s Histories and Thucydides’ " +
+    "Hesiod’s Works and Days and Theogony, the Homeric Hymn to Demeter, Pindar’s victory odes, Aeschylus’ Agamemnon and Libation Bearers, Sophocles’ Antigone and Oedipus the King, Euripides’ Medea, the whole of Herodotus’s Histories and Thucydides’ " +
     "Peloponnesian War, Xenophon’s Hellenica and Anabasis, Plato’s Euthyphro, Apology and Crito, Aristotle’s Politics, Constitution of the Athenians, " +
     "Nicomachean and Eudemian Ethics, Metaphysics, Rhetoric, Poetics and Economics, all of Plutarch’s Parallel Lives, Epictetus’s Discourses and Enchiridion as Arrian recorded them, Marcus Aurelius’s Meditations, the treatise On the Sublime ascribed to Longinus, Lucian’s True Histories, and the prologue and first " +
     "twelve books of Anna Komnene’s Alexiad. Click any Greek word for its lemma, grammar and dictionary entries: " +
