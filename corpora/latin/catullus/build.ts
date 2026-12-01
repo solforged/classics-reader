@@ -1,5 +1,5 @@
 // Builds Catullus's Carmina from Merrill's Latin (Perseus) and LASLA beside the reader's own English
-// (lib/translated-verse.ts), each poem a passage aligned to LASLA's tokens of the same poem.
+// (lib/translated.ts), each poem a passage aligned to LASLA's tokens of the same poem.
 //
 // LASLA divides some poems otherwise than Merrill: it numbers 2.11–13 as poem 2b, Merrill's 14a as 14b, and 78.7–10
 // as 78b; it keeps 68 whole where Merrill prints 68.1–40 and 68a (LASLA's 68.41–160); and it ends with a fragment
@@ -8,7 +8,7 @@ import { join } from "node:path";
 import type { LatinAnnotator } from "../../../packs/lat/build/annotate";
 import { laslaWords, readLasla, repairLasla, type LaslaWord } from "../../../packs/lat/build/lasla";
 import { cached, type CollectionBuild } from "../common";
-import { buildTranslatedVerse, perseusDivisions, type Passage } from "../lib/translated-verse";
+import { buildTranslated, perseusDivisions, type Passage } from "../lib/translated";
 import { catullus } from "./site";
 import { LASLA_FILE, LATIN_FILE } from "./sources";
 
@@ -85,7 +85,7 @@ export async function build(annotator: LatinAnnotator): Promise<CollectionBuild>
   if (unfixed.length) throw new Error(`Catullus: TEXT_FIXES not used: ${unfixed.join(", ")}`);
   const unused = [...new Set(lasla.map((line) => line.book))].filter((poem) => !used.has(poem) && !UNPRINTED.has(poem));
   if (unused.length) throw new Error(`Catullus: LASLA's poems ${unused.join(", ")} are in no poem of Merrill's`);
-  const { work, summary } = await buildTranslatedVerse({
+  const { work, summary } = await buildTranslated({
     info: catullus.works[0]!, passages, laslaSource: source, english: join(import.meta.dir, "carmina.en.md"), noteKey: "tr",
   }, annotator);
   return { works: [work], summary: [summary] };
