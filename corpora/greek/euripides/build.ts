@@ -25,6 +25,18 @@ const EURIPIDES: GlauxTextCollection = {
     "συνΒακχεύω": "συμβακχεύω",
     "σωφρώ": "σώφρων",
     "κατακτ́ω": "κατακτείνω",
+    // The Hippolytus: a capitalized interrogative (1182), crasis (666, 1197), Doric and epic forms (770, 1093, 1289),
+    // a verbal adjective (114), and middle and poetic forms under their dictionary verbs.
+    "Τί": "τίς",
+    "μιμέω": "μιμέομαι",
+    "ἀμφιίσχω": "ἀμπέχω",
+    "προνοοῦμαι": "προνοέω",
+    "κἀκείνης": "ἐκεῖνος",
+    "δείρα": "δειρή",
+    "θίχω": "θιγγάνω",
+    "συγκυνάγω": "συγκυνηγέω",
+    "κἀπιδαυρία": "Ἐπιδαύριος",
+    "σχέθω%": "ἔχω",
   },
   NO_ENTRY: {
     "παιδολέτειρα": "“child-slayer” (Med. 849): the LSJ names it only under παιδολέτις",

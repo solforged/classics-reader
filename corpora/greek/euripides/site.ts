@@ -1,4 +1,4 @@
-// Euripides: the Medea and the Bacchae, in Greek (the Perseus text as GLAUx gives it, with GLAUx's hand-checked
+// Euripides: the Medea, the Hippolytus and the Bacchae, in Greek (the Perseus text as GLAUx gives it, with GLAUx's hand-checked
 // annotation and its speakers) beside the reader's own English. A collection of the Ancient Greek reader (corpora/greek/site.ts).
 import type { Collection } from "../../../src/sites/types";
 
@@ -8,11 +8,11 @@ export const euripides: Collection = {
   info: {
     id: "euripides",
     title: "Euripides",
-    subtitle: "Εὐριπίδης · Μήδεια · Βάκχαι",
+    subtitle: "Εὐριπίδης · Μήδεια · Ἱππόλυτος · Βάκχαι",
     notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
   },
   groups: GROUPS,
-  credits: "Euripides: the Greek texts of the Medea and the Bacchae as the Perseus Digital Library gives it (Gilbert Murray’s Oxford text, " +
+  credits: "Euripides: the Greek texts of the Medea, the Hippolytus and the Bacchae as the Perseus Digital Library gives it (Gilbert Murray’s Oxford text, " +
     "1902, public domain), tokenized and annotated by GLAUx 2.1 " +
     '(<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>); the English is the reader’s own ' +
     "AI-assisted draft, awaiting review.",
@@ -25,6 +25,22 @@ export const euripides: Collection = {
       summary: "In Corinth, Jason abandons Medea, who saved him and left her home for him, to marry the king’s daughter, " +
         "and Creon orders her into exile. Given one day’s grace, she secures a refuge in Athens from Aegeus, kills the " +
         "princess and Creon with poisoned gifts, then kills her own sons, and escapes in the chariot of the Sun.",
+      collection: "euripides",
+      group: GROUPS[0],
+      levels: [{ name: "Line" }],
+      sources: {
+        grc: "Perseus (Murray, 1902); annotation: GLAUx 2.1, checked by hand (CC BY-SA 4.0)",
+        en: "The reader’s own draft (AI-assisted, 2026)",
+      },
+    },
+    {
+      slug: "hippolytus",
+      abbr: "Eur. Hipp.",
+      title: "Hippolytus",
+      english: "Hippolytus",
+      summary: "Aphrodite, slighted by the chaste huntsman Hippolytus, makes his stepmother Phaedra fall in love with him. " +
+        "The Nurse betrays the secret; Phaedra hangs herself, leaving a tablet that accuses him, and Theseus curses his son. " +
+        "A bull from the sea wrecks his chariot, and Artemis reveals the truth to father and dying son.",
       collection: "euripides",
       group: GROUPS[0],
       levels: [{ name: "Line" }],
