@@ -12,6 +12,7 @@ export const WORKS = {
   euthyphro: ["0059-001", "9bd6c59db1c2f33c1532ce19c8cd6a21aabe03341339ecb2c9c06eb752919893"],
   apology: ["0059-002", "ba1caa1949386974fd70d7f9dc5d149a21fcf4fa3eb0529774aace5789c97da5"],
   crito: ["0059-003", "a6753876122130ad9e16add169720fe7b1221cb358fe7a8744313a2e8d69e1f1"],
+  ion: ["0059-027", "60ebdbfc22b1dc7e30a351587fbba3f8c59876e16ae90d311e1f01dd306d6051"],
 } as const satisfies Record<string, readonly [string, string]>;
 
 export type PlatoWork = keyof typeof WORKS;

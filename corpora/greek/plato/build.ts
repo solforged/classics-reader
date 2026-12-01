@@ -12,8 +12,13 @@ const PLATO: GlauxTextCollection = {
     info, glaux: glauxFile(info.slug as PlatoWork), english: join(import.meta.dir, `${info.slug}.en.md`),
   })),
   // Deponents GLAUx lemmatizes in the active, a perfect of στερέω it misreads (ἐστερῆσθαι, Cri. 44b), and ἀφίημι with
-  // a rough breathing.
-  LEMMA_FIXES: { "ἀπολογέω": "ἀπολογέομαι", "προσχράω": "προσχράομαι", "εἰστερέω": "στερέω", "ἁφίημι": "ἀφίημι" },
+  // a rough breathing. In the Ion, GLAUx garbles the lemma of ᾄδω (532d–536b) and of Ἔρεβόσδε (539a), and files two
+  // adjectives under forms the dictionaries do not list.
+  LEMMA_FIXES: {
+    "ἀπολογέω": "ἀπολογέομαι", "προσχράω": "προσχράομαι", "εἰστερέω": "στερέω", "ἁφίημι": "ἀφίημι",
+    "αἱͅδω": "ἀείδω", "ᾁδω": "ἀείδω", "γιᾁδσκω": "ἀείδω", "αιγ̔ͅδσκω": "ἀείδω", "ρίβοσδτω": "Ἔρεβος",
+    "σιδήριος": "σιδήρεος", "πλάγιον": "πλάγιος",
+  },
   NO_ENTRY: {},
 };
 
