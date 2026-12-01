@@ -1,0 +1,38 @@
+// Aeschylus: the Agamemnon, in Greek (the Perseus text as GLAUx gives it, with GLAUx's hand-checked annotation and its
+// speakers) beside the reader's own English. A collection of the Ancient Greek reader (corpora/greek/site.ts).
+import type { Collection } from "../../../src/sites/types";
+
+const GROUPS = ["Tragedies"] as const;
+
+export const aeschylus: Collection = {
+  info: {
+    id: "aeschylus",
+    title: "Aeschylus",
+    subtitle: "Αἰσχύλος · Ἀγαμέμνων · the Agamemnon",
+    notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
+  },
+  groups: GROUPS,
+  credits: "Aeschylus: the Greek text of the Agamemnon as the Perseus Digital Library gives it (Herbert Weir Smyth’s Loeb, " +
+    "1926, public domain), tokenized and annotated by GLAUx 2.1 " +
+    '(<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>); the English is the reader’s own ' +
+    "AI-assisted draft, awaiting review.",
+  works: [
+    {
+      slug: "agamemnon",
+      abbr: "Aesch. Ag.",
+      title: "Agamemnon",
+      english: "Agamemnon",
+      summary: "The first play of the Oresteia. A beacon brings word to Argos that Troy has fallen. Agamemnon comes home " +
+        "with the captive prophetess Cassandra, and his wife Clytemnestra, who has not forgiven the sacrifice of their " +
+        "daughter Iphigenia, lures him across the purple tapestries into the palace and kills him and Cassandra; her " +
+        "lover Aegisthus takes the throne.",
+      collection: "aeschylus",
+      group: GROUPS[0],
+      levels: [{ name: "Line" }],
+      sources: {
+        grc: "Perseus (Smyth, 1926); annotation: GLAUx 2.1, checked by hand (CC BY-SA 4.0)",
+        en: "The reader’s own draft (AI-assisted, 2026)",
+      },
+    },
+  ],
+};
