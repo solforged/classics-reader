@@ -157,6 +157,30 @@ const nagarjuna: Collection = {
   }],
 };
 
+const bharavi: Collection = {
+  info: {
+    id: "bharavi",
+    title: "Bhāravi",
+    subtitle: "Kirātārjunīya · Arjuna and the mountain man",
+    notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
+  },
+  groups: ["Kirātārjunīya"],
+  credits: "",
+  works: [{
+    slug: "kiratarjuniya-1",
+    abbr: "Kir. 1",
+    title: "Kirātārjunīya, canto 1",
+    english: "Draupadī’s rebuke",
+    summary: "In exile in the forest, Yudhiṣṭhira hears from his spy that his enemy Duryodhana rules wisely and well " +
+      "and fears only the Pāṇḍavas. Draupadī, unable to bear it, recalls the brothers’ lost splendour, shames her " +
+      "husband for his patience, and urges him to win back the kingdom by force.",
+    collection: "bharavi",
+    group: "Kirātārjunīya",
+    levels: [{ name: "Canto" }, { name: "Verse" }],
+    sources: SOURCES,
+  }],
+};
+
 const amaru: Collection = {
   info: {
     id: "amaru",
@@ -205,15 +229,15 @@ const jayadeva: Collection = {
   }],
 };
 
-const COLLECTIONS: readonly Collection[] = [valmiki, kalidasa, asvaghosa, nagarjuna, bhartrhari, amaru, jayadeva];
+const COLLECTIONS: readonly Collection[] = [valmiki, kalidasa, asvaghosa, nagarjuna, bharavi, bhartrhari, amaru, jayadeva];
 
 export const site: ReaderSite = {
   id: "sanskrit",
   name: "Classical Sanskrit",
   shortName: "Sanskrit",
-  eyebrow: "Vālmīki · Kālidāsa · Aśvaghoṣa · Nāgārjuna · Bhartṛhari · Amaru · Jayadeva",
+  eyebrow: "Vālmīki · Kālidāsa · Aśvaghoṣa · Nāgārjuna · Bhāravi · Bhartṛhari · Amaru · Jayadeva",
   lede: "Classical Sanskrit poetry with facing English: the second canto of Vālmīki’s <i>Rāmāyaṇa</i>, in which poetry is born from grief; Kālidāsa’s <i>Meghadūta</i>, the cloud messenger, and the fifth canto of his <i>Kumārasaṃbhava</i>; " +
-    "the third and thirteenth cantos of Aśvaghoṣa’s <i>Buddhacarita</i>, in which the prince first sees old age, sickness and death, and defeats Māra; the twenty-fourth chapter of Nāgārjuna’s <i>Mūlamadhyamakakārikā</i>, on emptiness and the noble truths; " +
+    "the third and thirteenth cantos of Aśvaghoṣa’s <i>Buddhacarita</i>, in which the prince first sees old age, sickness and death, and defeats Māra; the twenty-fourth chapter of Nāgārjuna’s <i>Mūlamadhyamakakārikā</i>, on emptiness and the noble truths; the first canto of Bhāravi’s <i>Kirātārjunīya</i>, in which Draupadī goads Yudhiṣṭhira to war; " +
     "Bhartṛhari’s <i>Nītiśataka</i>, a hundred verses on worldly wisdom; the <i>Amaruśataka</i>, a hundred verses on love; and the first canto of Jayadeva’s <i>Gītagovinda</i>. " +
     "Click any Sanskrit word for its lemma, grammar and dictionary entry, including the words joined by sandhi or in compounds. " +
     "The English is the reader’s own AI-assisted draft, awaiting review.",
