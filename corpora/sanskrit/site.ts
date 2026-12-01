@@ -177,6 +177,30 @@ const kalidasa: Collection = {
     group: "Kumārasaṃbhava",
     levels: [{ name: "Canto" }, { name: "Verse" }],
     sources: SOURCES,
+  }, {
+    slug: "kumarasambhava-7",
+    abbr: "Kum. 7",
+    title: "Kumārasaṃbhava, canto 7",
+    english: "The wedding of Śiva and Pārvatī",
+    summary: "The women of the mountain’s household bathe and adorn Pārvatī, while Śiva’s snakes and skull become " +
+      "wedding finery and he rides out with the gods. The women of the city crowd the windows to see him. Himālaya gives " +
+      "his daughter, the couple circle the fire, and the gods’ celebrations end with Śiva restoring Kāma to life.",
+    collection: "kalidasa",
+    group: "Kumārasaṃbhava",
+    levels: [{ name: "Canto" }, { name: "Verse" }],
+    sources: SOURCES,
+  }, {
+    slug: "kumarasambhava-8",
+    abbr: "Kum. 8",
+    title: "Kumārasaṃbhava, canto 8",
+    english: "The love of Śiva and Pārvatī",
+    summary: "Pārvatī’s shyness gives way to love. The couple wander Kailāsa, Meru and the Mandara mountain, and at " +
+      "sunset on Gandhamādana Śiva describes the evening, the darkness and the rising moon to her. They drink and make " +
+      "love, and more than a hundred seasons pass like a single night.",
+    collection: "kalidasa",
+    group: "Kumārasaṃbhava",
+    levels: [{ name: "Canto" }, { name: "Verse" }],
+    sources: SOURCES,
   }, ...[
     { canto: 1, season: "Grīṣma", english: "Summer", summary: "The fierce sun, nights cooled by moonlight and pools, lovers on " +
       "palace roofs; then the forest in drought: panting deer and elephants, snakes sheltering under peacocks, and forest fire." },
@@ -484,7 +508,7 @@ export const site: ReaderSite = {
   name: "Classical Sanskrit",
   shortName: "Sanskrit",
   eyebrow: "Vyāsa · Vālmīki · Kālidāsa · Aśvaghoṣa · Nāgārjuna · Bhāravi · Bhartṛhari · Amaru · Bilhaṇa · Jayadeva · Nārāyaṇa · Somadeva",
-  lede: "Classical Sanskrit poetry with facing English: the opening of the story of Nala and Damayantī from the <i>Mahābhārata</i>; the first two cantos of Vālmīki’s <i>Rāmāyaṇa</i>, Nārada’s story of Rāma and the birth of poetry from grief; Kālidāsa’s <i>Meghadūta</i>, the cloud messenger, and the first six cantos of his <i>Kumārasaṃbhava</i>, from the birth of Pārvatī and the burning of Kāma to Pārvatī’s penance and the Seven Sages’ embassy for her hand, and the six cantos of the <i>Ṛtusaṃhāra</i>, the round of the seasons ascribed to him; " +
+  lede: "Classical Sanskrit poetry with facing English: the opening of the story of Nala and Damayantī from the <i>Mahābhārata</i>; the first two cantos of Vālmīki’s <i>Rāmāyaṇa</i>, Nārada’s story of Rāma and the birth of poetry from grief; Kālidāsa’s <i>Meghadūta</i>, the cloud messenger, and the first eight cantos of his <i>Kumārasaṃbhava</i>, the part usually held to be his, from the birth of Pārvatī and the burning of Kāma to her penance, her wedding to Śiva and their love, and the six cantos of the <i>Ṛtusaṃhāra</i>, the round of the seasons ascribed to him; " +
     "the third and thirteenth cantos of Aśvaghoṣa’s <i>Buddhacarita</i>, in which the prince first sees old age, sickness and death, and defeats Māra, and the fourth to sixth cantos of his <i>Saundarananda</i>, Nanda’s parting from his wife, his ordination and her lament; the twenty-fourth and twenty-fifth chapters of Nāgārjuna’s <i>Mūlamadhyamakakārikā</i>, on emptiness, the noble truths and nirvāṇa; the first canto of Bhāravi’s <i>Kirātārjunīya</i>, in which Draupadī goads Yudhiṣṭhira to war; " +
     "Bhartṛhari’s <i>Nītiśataka</i>, a hundred verses on worldly wisdom; the <i>Amaruśataka</i>, a hundred verses on love; Bilhaṇa’s <i>Caurapañcāśikā</i>, fifty stanzas of a secret love remembered; the first canto of Jayadeva’s <i>Gītagovinda</i>; the introduction to Nārāyaṇa’s <i>Hitopadeśa</i>, the book of fables; and the first chapter of Somadeva’s <i>Kathāsaritsāgara</i>, the ocean of story. " +
     "Click any Sanskrit word for its lemma, grammar and dictionary entry, including the words joined by sandhi or in compounds. " +
