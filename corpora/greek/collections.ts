@@ -1,5 +1,7 @@
 // The build side of the Ancient Greek reader's collections, in reading order: each one's cache directory, pinned
 // sources, lemmas (for the Wiktionary extract) and build. corpora/greek/site.ts lists the same collections' works.
+import * as aeschylus from "./aeschylus/build";
+import { SOURCES as AESCHYLUS } from "./aeschylus/sources";
 import * as anna from "./anna/build";
 import { SOURCES as ANNA } from "./anna/sources";
 import * as aristotle from "./aristotle/build";
@@ -51,6 +53,7 @@ export const COLLECTIONS: readonly CollectionSource[] = [
   { id: "hesiod", sources: HESIOD, lemmas: hesiod.lemmas, build: hesiod.build },
   { id: "hymns", sources: HYMNS, lemmas: hymns.lemmas, build: hymns.build },
   { id: "pindar", sources: PINDAR, lemmas: pindar.lemmas, build: pindar.build },
+  { id: "aeschylus", sources: AESCHYLUS, lemmas: aeschylus.lemmas, build: aeschylus.build },
   { id: "sophocles", sources: SOPHOCLES, lemmas: sophocles.lemmas, build: sophocles.build },
   { id: "euripides", sources: EURIPIDES, lemmas: euripides.lemmas, build: euripides.build },
   { id: "herodotus", sources: HERODOTUS, lemmas: herodotus.lemmas, build: herodotus.build },
