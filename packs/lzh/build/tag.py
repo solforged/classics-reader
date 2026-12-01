@@ -1,16 +1,14 @@
-"""Tags the Han Feizi chapters with Stanza's Classical Chinese model (lzh, kyoto_nocharlm),
-trained on UD_Classical_Chinese-Kyoto, and writes one CoNLL-U file per chapter into data/conllu/.
+"""Shared Stanza Classical Chinese (lzh, kyoto_nocharlm) tagger for Classical Chinese corpora.
+
+Input TSV columns:
+    slug <TAB> rowNumber <TAB> continues(0|1) <TAB> sentIndex <TAB> punctuatedText
 
 Usage:
-    bun corpora/hanfeizi/tools/dump.ts > /tmp/hfz-sents.tsv
-    ~/.cache/shahnameh-tools/.venv/bin/python corpora/hanfeizi/tools/tag.py /tmp/hfz-sents.tsv corpora/hanfeizi/data/conllu
+    ~/.cache/shahnameh-tools/.venv/bin/python packs/lzh/build/tag.py <sents.tsv> <out-dir>
 
 UD_Classical_Chinese-Kyoto contains no punctuation, so each sentence is stripped of punctuation
-before tagging. If Stanza ever merges characters across an intervening punctuation mark, that
-sentence is re-tagged split at its punctuation boundaries so no token crosses punctuation.
-Because Classical Chinese is uninflected and Stanza's seq2seq lemmatizer can occasionally
-hallucinate unrelated characters on rare words (e.g. 牂 → 將), each token's lemma is kept as
-its surface form; orthographic variants are folded by packs/lzh/spelling.ts at build time.
+before tagging. If any multi-character token bridges a punctuation mark in the original text,
+that sentence is re-tagged split at its punctuation boundaries so no token crosses punctuation.
 """
 
 import os
@@ -24,25 +22,21 @@ HAN_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\U00020000-\U0002e
 
 
 def strip_punct_with_boundaries(text: str) -> tuple[str, set[int]]:
-    """Returns (han_only_string, set of han indices immediately followed by punctuation)."""
     han: list[str] = []
     punct_after: set[int] = set()
     for ch in text:
         if HAN_RE.match(ch):
             han.append(ch)
-        else:
-            if han:
-                punct_after.add(len(han) - 1)
+        elif han:
+            punct_after.add(len(han) - 1)
     return "".join(han), punct_after
 
 
 def tag_text(nlp: stanza.Pipeline, text: str) -> list[tuple[str, str, str, str, str]]:
-    """Tags one punctuated sentence, returning (form, lemma, upos, xpos, feats) tuples."""
     clean, punct_after = strip_punct_with_boundaries(text)
     doc = nlp(clean)
     words = [w for sent in doc.sentences for w in sent.words]
 
-    # Check if any multi-character token crosses a punctuation mark in the original text.
     crosses = False
     pos = 0
     for w in words:
@@ -55,7 +49,6 @@ def tag_text(nlp: stanza.Pipeline, text: str) -> list[tuple[str, str, str, str, 
         pos += len(w.text)
 
     if crosses:
-        # Re-tag split at punctuation segments so tokens never bridge punctuation.
         clauses = [seg for seg in re.split(r"[^\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\U00020000-\U0002ebef]+", text) if seg]
         words = []
         for clause in clauses:
@@ -67,15 +60,21 @@ def tag_text(nlp: stanza.Pipeline, text: str) -> list[tuple[str, str, str, str, 
     if joined != clean:
         raise SystemExit(f"Token mismatch for {text!r}: got {joined!r}, expected {clean!r}")
 
-    return [
-        (w.text, w.text, w.upos or "X", w.xpos or "_", w.feats or "_")
-        for w in words
-    ]
+    return [(w.text, w.text, w.upos or "X", w.xpos or "_", w.feats or "_") for w in words]
+
+
+def resolve_model_dir() -> str:
+    for candidate in ("~/.cache/lzh-tools/stanza", "~/.cache/hanfeizi-tools/stanza"):
+        path = os.path.expanduser(candidate)
+        if os.path.isdir(os.path.join(path, "lzh")):
+            return path
+    path = os.path.expanduser("~/.cache/lzh-tools/stanza")
+    os.makedirs(path, exist_ok=True)
+    return path
 
 
 def main(tsv_path: str, out_dir: str) -> None:
-    model_dir = os.path.expanduser("~/.cache/hanfeizi-tools/stanza")
-    os.makedirs(model_dir, exist_ok=True)
+    model_dir = resolve_model_dir()
     stanza.download("lzh", model_dir=model_dir, processors="tokenize,pos,lemma", verbose=False)
     nlp = stanza.Pipeline("lzh", dir=model_dir, processors="tokenize,pos,lemma", download_method=None, verbose=False)
 
@@ -103,10 +102,9 @@ def main(tsv_path: str, out_dir: str) -> None:
     os.makedirs(out_dir, exist_ok=True)
     for slug, blocks in by_slug.items():
         header = f"# generator = Stanza {stanza.__version__}, Classical Chinese (lzh, kyoto_nocharlm)\n"
-        out_path = os.path.join(out_dir, f"{slug}.conllu")
-        with open(out_path, "w", encoding="utf-8") as out:
+        with open(os.path.join(out_dir, f"{slug}.conllu"), "w", encoding="utf-8") as out:
             out.write(header + "\n" + "\n\n".join(blocks) + "\n")
-    print(f"Tagged {len(by_slug)} chapters, {total_tokens:,} tokens -> {out_dir}")
+    print(f"Tagged {len(by_slug)} works, {total_tokens:,} tokens -> {out_dir}")
 
 
 if __name__ == "__main__":

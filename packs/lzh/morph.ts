@@ -65,8 +65,8 @@ const CATEGORY: Record<string, string> = {
 const CLASS: Record<string, string> = {
   // nouns
   "不可譲-属性": "inalienable: attribute", "不可譲-疾病": "inalienable: illness", "不可譲-身体": "inalienable: body part",
-  "主体-動物": "entity: animal", "主体-書物": "entity: book", "主体-機関": "entity: institution", "主体-集団": "entity: group",
-  "主体-国名": "entity: state", "人-人": "person", "人-役割": "person: role or title", "人-関係": "person: relation",
+  "主体-動物": "entity: animal", "主体-書物": "entity: book", "主体-機関": "entity: institution", "主体-神仏": "entity: deity or spirit",
+  "主体-集団": "entity: group", "主体-国名": "entity: state", "人-人": "person", "人-役割": "person: role or title", "人-関係": "person: relation",
   "人-名": "person: given name", "人-姓氏": "person: surname", "人-その他の人名": "person: other name",
   "人-複合的人名": "person: compound name", "制度-儀礼": "institution: rite", "制度-場": "institution: setting",
   "可搬-乗り物": "movable: vehicle", "可搬-伝達": "movable: message or record", "可搬-成果物": "movable: product",

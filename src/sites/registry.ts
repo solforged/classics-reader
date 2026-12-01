@@ -59,6 +59,8 @@ export const READERS = {
   greek: { pack: "grc", section: "classics" },
   oldenglish: { pack: "ang", section: "classics" },
   analects: { pack: "lzh", section: "classics" },
+  daodejing: { pack: "lzh", section: "classics" },
+  zhuangzi: { pack: "lzh", section: "classics" },
   hanfeizi: { pack: "lzh", section: "classics" },
   dante: { pack: "ita", section: "classics" },
   machiavelli: { pack: "ita", section: "classics" },

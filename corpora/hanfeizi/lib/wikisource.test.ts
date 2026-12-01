@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { parseChapterConllu } from "./conllu";
+import { parseChapterConllu } from "../../../packs/lzh/build/stanza";
 import { parseWikisourceChapter, splitParagraphToRows, splitSentences } from "./wikisource";
 
 describe("Han Feizi Wikisource parser", () => {
