@@ -186,9 +186,11 @@ export async function buildGlauxText(collection: GlauxTextCollection): Promise<C
           unit.lines.push(line(items));
           continue;
         }
+        // The cue is set in small capitals, which in Greek take no accents or breathings (ΑΝΤΙΓΟΝΗ for Ἀντιγόνη).
         grc.push({
           key: `g-${id}-${grc.length}`, kind: work.verse ? "stanza" : "prose", lines: [line(items)],
-          ...(work.verse && Number.isInteger(number) ? { firstLine: number } : {}), ...(turn ? { speaker } : {}),
+          ...(work.verse && Number.isInteger(number) ? { firstLine: number } : {}),
+          ...(turn ? { speaker: speaker!.normalize("NFD").replace(/\p{M}/gu, "").normalize("NFC") } : {}),
         });
       }
       const keys = rowNotes.map((note, k) => {
