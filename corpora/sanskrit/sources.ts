@@ -16,6 +16,7 @@ const DCS = `https://raw.githubusercontent.com/OliverHellwig/sanskrit/${DCS_COMM
 export const DCS_FILES: Readonly<Record<string, { file: string; part?: string }>> = {
   "meghaduta-1": { file: "Meghadūta/Meghadūta-0000-Megh, Pūrvameghaḥ-2848.conllu", part: "1" },
   "meghaduta-2": { file: "Meghadūta/Meghadūta-0001-Megh, Uttarameghaḥ-7334.conllu", part: "2" },
+  "nitisataka": { file: "Śatakatraya/Śatakatraya-0000-ŚTr, 1-9676.conllu" },
 };
 
 /** A work's DCS file under the cache. */
