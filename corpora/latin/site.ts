@@ -6,6 +6,7 @@ import { caesar } from "./caesar/site";
 import { catullus } from "./catullus/site";
 import { cicero } from "./cicero/site";
 import { horace } from "./horace/site";
+import { juvenal } from "./juvenal/site";
 import { lucretius } from "./lucretius/site";
 import { ovid } from "./ovid/site";
 import { sallust } from "./sallust/site";
@@ -13,7 +14,7 @@ import { seneca } from "./seneca/site";
 import { tacitus } from "./tacitus/site";
 import { vergil } from "./vergil/site";
 
-const COLLECTIONS: readonly Collection[] = [vergil, horace, ovid, lucretius, catullus, cicero, caesar, sallust, seneca, tacitus, boethius, aquinas];
+const COLLECTIONS: readonly Collection[] = [vergil, horace, ovid, lucretius, catullus, cicero, caesar, sallust, seneca, tacitus, juvenal, boethius, aquinas];
 const CC_BY_SA = '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>';
 const CC_BY_NC_SA = '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>';
 
@@ -21,16 +22,16 @@ export const site: ReaderSite = {
   id: "latin",
   name: "Latin",
   shortName: "Latin",
-  eyebrow: "Vergilius · Horatius · Ovidius · Lucretius · Catullus · Cicero · Caesar · Sallustius · Seneca · Tacitus · Boethius · Thomas de Aquino",
+  eyebrow: "Vergilius · Horatius · Ovidius · Lucretius · Catullus · Cicero · Caesar · Sallustius · Seneca · Tacitus · Iuvenalis · Boethius · Thomas de Aquino",
   lede: "Read Vergil’s Eclogues, the fourth book of his Georgics and the twelve books of his Aeneid, the four books of Horace’s Odes and his Ars Poetica, the sixth, tenth and eleventh books of Ovid’s Metamorphoses, the first book of Lucretius’s " +
     "<i>On the Nature of Things</i>, the poems of Catullus, Cicero’s speeches against " +
     "Catiline and for the poet Archias and his dialogues <i>On Old Age</i> and <i>On Friendship</i>, the first book of Caesar’s <i>Gallic War</i>, Sallust’s <i>War with Catiline</i>, Seneca’s 124 letters to Lucilius, " +
-    "Tacitus’s <i>Agricola</i>, <i>Germania</i> and <i>Dialogue on Orators</i>, Boethius’s <i>Consolation of Philosophy</i>, and Aquinas’s <i>Summa contra Gentiles</i>, selections from the " +
+    "Tacitus’s <i>Agricola</i>, <i>Germania</i> and <i>Dialogue on Orators</i>, Juvenal’s tenth Satire, Boethius’s <i>Consolation of Philosophy</i>, and Aquinas’s <i>Summa contra Gentiles</i>, selections from the " +
     "<i>Summa Theologiae</i> and two short works. Click a Latin word for available lemmas, grammar and dictionary entries. " +
-    "The English of the Eclogues, the Georgics, the Ars Poetica, Ovid, Lucretius, Catullus, the Pro Archia, Caesar, Sallust and Tacitus is the reader’s own AI-assisted draft, awaiting review.",
+    "The English of the Eclogues, the Georgics, the Ars Poetica, Ovid, Lucretius, Catullus, the Pro Archia, Caesar, Sallust, Tacitus and Juvenal is the reader’s own AI-assisted draft, awaiting review.",
   credits: COLLECTIONS.map((c) => c.credits).join(" ") +
     ` Perseus’s encodings and Wikisource’s transcriptions are ${CC_BY_SA}. Latin annotation of Vergil, ` +
-    `Horace, Ovid, Lucretius, Catullus, Cicero, Caesar, Sallust, Seneca and Tacitus: LASLA, Université de Liège, as converted by CIRCSE (LASLA v1.0.1), ${CC_BY_NC_SA}; of Boethius: UDPipe’s ` +
+    `Horace, Ovid, Lucretius, Catullus, Cicero, Caesar, Sallust, Seneca, Tacitus and Juvenal: LASLA, Université de Liège, as converted by CIRCSE (LASLA v1.0.1), ${CC_BY_NC_SA}; of Boethius: UDPipe’s ` +
     `output, ${CC_BY_NC_SA}. Dictionaries: Frieze’s Aeneid vocabulary ` +
     `(1902), revised by Dickinson College Commentaries, and Lewis and Short (1879) via Perseus, both ${CC_BY_SA}.`,
   corpus: "the Latin texts",
