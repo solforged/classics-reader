@@ -25,6 +25,8 @@ export interface PaletteContext {
 export const appState = {
   bootInfo: null as unknown as BootInfo,
   catalog: null as PackCatalog | null,
+  /** Settles once the network catalog has been adopted or failed; true when it replaced `catalog`. */
+  catalogSettled: Promise.resolve(false) as Promise<boolean>,
   installedSet: new Set<string>(),
   activeInstallReader: null as string | null,
   paletteContext: {} as PaletteContext,
@@ -140,21 +142,53 @@ export function packIdForReader(readerId: string): string {
   return "";
 }
 
-export async function fetchCatalog(): Promise<PackCatalog | null> {
+const CATALOG_CACHE_KEY = "classics-catalog-cache";
+
+/**
+ * Returns the catalog saved by the last successful fetch (null if none) and a promise of the
+ * network copy. `fresh` resolves to null when the fetch fails or returns the saved text unchanged,
+ * so callers can paint from `cached` at once and adopt `fresh` only when it differs.
+ */
+export function loadCatalog(): { cached: PackCatalog | null; fresh: Promise<PackCatalog | null> } {
+  let cachedText: string | null = null;
+  let cached: PackCatalog | null = null;
   try {
-    const res = await fetch(`${PACKS_BASE.replace(/\/?$/, "/")}catalog.json`, { cache: "no-cache" });
-    if (!res.ok) return null;
-    const data = (await res.json()) as PackCatalog;
-    localStorage.setItem("classics-catalog-cache", JSON.stringify(data));
-    return data;
+    const text = localStorage.getItem(CATALOG_CACHE_KEY);
+    if (text) {
+      cached = JSON.parse(text) as PackCatalog;
+      cachedText = text;
+    }
   } catch {
+    cached = null;
+  }
+  const fresh = (async (): Promise<PackCatalog | null> => {
     try {
-      const cached = localStorage.getItem("classics-catalog-cache");
-      return cached ? (JSON.parse(cached) as PackCatalog) : null;
+      const res = await fetch(`${PACKS_BASE.replace(/\/?$/, "/")}catalog.json`, { cache: "no-cache" });
+      if (!res.ok) return null;
+      const text = await res.text();
+      if (text === cachedText) return null;
+      const data = JSON.parse(text) as PackCatalog;
+      try {
+        localStorage.setItem(CATALOG_CACHE_KEY, text);
+      } catch {
+        // Quota exceeded: still use the fresh catalog this session.
+      }
+      return data;
     } catch {
       return null;
     }
-  }
+  })();
+  return { cached, fresh };
+}
+
+/** Re-reads a reader from the settled network catalog, so an install never uses pack files a newer catalog pruned. */
+async function settledCatalogReader(
+  readerId: string,
+): Promise<{ reader: CatalogReader; language: PackCatalog["languages"][string] } | null> {
+  await appState.catalogSettled;
+  const reader = findCatalogReader(readerId);
+  const language = reader && appState.catalog?.languages[reader.pack];
+  return reader && language ? { reader, language } : null;
 }
 
 export async function installReaderPack(
@@ -163,14 +197,14 @@ export async function installReaderPack(
   options?: { onlyInstalled?: boolean },
 ): Promise<boolean> {
   if (!appState.catalog || appState.activeInstallReader) return false;
-  const language = appState.catalog.languages[reader.pack];
-  if (!language) return false;
   appState.activeInstallReader = reader.id;
   const unsub = onProgress ? db.onProgress(onProgress) : null;
   try {
+    const current = await settledCatalogReader(reader.id);
+    if (!current) return false;
     const installed = await db.call("installReader", {
-      reader,
-      language,
+      reader: current.reader,
+      language: current.language,
       packsBaseUrl: PACKS_BASE,
       ...(options?.onlyInstalled ? { onlyInstalled: true } : {}),
     });
@@ -191,15 +225,16 @@ export async function installCollectionPack(
   onProgress?: (p: InstallProgress) => void,
 ): Promise<boolean> {
   if (!appState.catalog || appState.activeInstallReader) return false;
-  const language = appState.catalog.languages[reader.pack];
-  if (!language) return false;
   appState.activeInstallReader = `${reader.id}:${collection.id}`;
   const unsub = onProgress ? db.onProgress(onProgress) : null;
   try {
+    const current = await settledCatalogReader(reader.id);
+    const currentCollection = current?.reader.collections?.find((c) => c.id === collection.id);
+    if (!current || !currentCollection) return false;
     const installed = await db.call("installCollection", {
       readerId: reader.id,
-      collection,
-      language,
+      collection: currentCollection,
+      language: current.language,
       packsBaseUrl: PACKS_BASE,
     });
     syncInstalled(installed);
