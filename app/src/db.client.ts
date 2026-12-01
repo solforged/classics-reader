@@ -31,6 +31,15 @@ export class ReaderDbClient {
       for (const entry of this.pending.values()) entry.reject(err);
       this.pending.clear();
     };
+    // A page in the back/forward cache keeps its worker, and with it the exclusive OPFS handles: release them on
+    // the way out and reacquire on restore (see "Page lifecycle" in db.worker.ts).
+    window.addEventListener("pagehide", () => {
+      void this.call("pauseStorage").catch(() => {});
+    });
+    window.addEventListener("pageshow", (event) => {
+      // If another page kept the handles, boot afresh: that reports the lock and offers a retry.
+      if (event.persisted) void this.call("resumeStorage").catch(() => location.reload());
+    });
   }
 
   onProgress(listener: (p: InstallProgress) => void): () => void {
