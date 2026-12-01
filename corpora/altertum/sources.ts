@@ -41,9 +41,13 @@ export const WORK_SLUGS = [
   "roman-erotiker",
   "roman-parthenius",
   "roman-vorlaeufer",
+  "roman-reisefabel",
+  "roman-reisemaerchen",
+  "roman-utopien",
+  "roman-antonius-diogenes",
 ] as const;
 
 export type WorkSlug = (typeof WORK_SLUGS)[number];
 
 /** SHA-256 of data/wiktionary.jsonl (updated after `bun corpora/altertum/fetch.ts --kaikki`). */
-export const WIKTIONARY_SHA = "e15415564e01f06003c629fce0273414cc5ca5ae4a1159d50fd6d9f44fc15188";
+export const WIKTIONARY_SHA = "4bee61d18ce7b7a224bb66f60c68d48b9a3f9a5e612c3fff8aeab631d01544bb";

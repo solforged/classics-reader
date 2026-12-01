@@ -1280,6 +1280,166 @@ const ITEMS: readonly GlossaryItem[] = [
     pos: "adjective",
     gloss: "ingenious, clever, full of meaning",
   },
+  {
+    head: "ethnographisch",
+    pos: "adjective",
+    gloss: "ethnographic: describing foreign peoples, their lands and customs; for Rohde, of the travellers’ and geographers’ tales of distant peoples",
+  },
+  {
+    head: "Erdichtung",
+    pos: "noun",
+    gloss: "fiction, invention: something made up rather than reported",
+  },
+  {
+    head: "erdichtet",
+    pos: "adjective",
+    gloss: "invented, made up, fictitious",
+  },
+  {
+    head: "Reisedichtung",
+    pos: "noun",
+    gloss: "travel fiction: invented tales of journeys to distant and fabulous lands",
+  },
+  {
+    head: "Reisefabulistik",
+    pos: "noun",
+    gloss: "fabulous travel-telling: the invention of wondrous tales of journeys and distant peoples",
+  },
+  {
+    head: "Fabulistik",
+    pos: "noun",
+    gloss: "fable-telling: the invention of fabulous tales",
+  },
+  {
+    head: "Reisefabulist",
+    pos: "noun",
+    gloss: "teller of fabulous travel tales",
+  },
+  {
+    head: "Reiseroman",
+    pos: "noun",
+    gloss: "travel novel: a novel built on a fabulous journey",
+  },
+  {
+    head: "Reisebeschreiber",
+    pos: "noun",
+    gloss: "writer of travel accounts",
+  },
+  {
+    head: "Wunderbericht",
+    pos: "noun",
+    gloss: "report of marvels, a traveller’s account of wonders",
+  },
+  {
+    head: "Wundererzählung",
+    pos: "noun",
+    gloss: "tale of marvels",
+  },
+  {
+    head: "Märchendichtung",
+    pos: "noun",
+    gloss: "fairy-tale poetry; the invention of fairy tales",
+  },
+  {
+    head: "Volksdichtung",
+    pos: "noun",
+    gloss: "folk poetry, popular poetry",
+  },
+  {
+    head: "Romandichter",
+    pos: "noun",
+    gloss: "writer of novels, novelist",
+  },
+  {
+    head: "Grundthema",
+    pos: "noun",
+    gloss: "basic theme, main subject",
+  },
+  {
+    head: "Kunstweise",
+    pos: "noun",
+    gloss: "artistic manner, way of composing",
+  },
+  {
+    head: "Phantasiewelt",
+    pos: "noun",
+    gloss: "world of the imagination, imaginary world",
+  },
+  {
+    head: "Glückszustand",
+    pos: "noun",
+    gloss: "state of happiness, blessed condition",
+  },
+  {
+    head: "halbmenschlich",
+    pos: "adjective",
+    gloss: "half-human",
+  },
+  {
+    head: "wunderreich",
+    pos: "adjective",
+    gloss: "full of wonders",
+  },
+  {
+    head: "urgriechisch",
+    pos: "adjective",
+    gloss: "primevally Greek, Greek from the beginning",
+  },
+  {
+    head: "vorgriechisch",
+    pos: "adjective",
+    gloss: "pre-Greek",
+  },
+  {
+    head: "parodistisch",
+    pos: "adjective",
+    gloss: "parodic, by way of parody",
+  },
+  {
+    head: "mannichfaltig",
+    pos: "adjective",
+    gloss: "manifold, varied (older spelling of mannigfaltig)",
+  },
+  {
+    head: "geheimnissvoll",
+    pos: "adjective",
+    gloss: "mysterious (older spelling of geheimnisvoll)",
+  },
+  {
+    head: "fabulös",
+    pos: "adjective",
+    gloss: "fabulous, legendary; Rohde writes fabulos",
+  },
+  {
+    head: "Pythagoreismus",
+    pos: "noun",
+    gloss: "Pythagoreanism, the doctrine and way of life of the Pythagoreans",
+  },
+  {
+    head: "Erdstrecke",
+    pos: "noun",
+    gloss: "tract of land, stretch of the earth",
+  },
+  {
+    head: "Erdgrenze",
+    pos: "noun",
+    gloss: "limit of the earth, the edge of the known world",
+  },
+  {
+    head: "pythagoreisch",
+    pos: "adjective",
+    gloss: "Pythagorean",
+  },
+  {
+    head: "Verschlingung",
+    pos: "noun",
+    gloss: "interweaving, entanglement (of plot threads)",
+  },
+  {
+    head: "Naivetät",
+    pos: "noun",
+    gloss: "naivety, naturalness (older spelling of Naivität)",
+  },
   // Scholars, works and names Rohde cites
   {
     head: "Chassang",
@@ -1395,6 +1555,86 @@ const ITEMS: readonly GlossaryItem[] = [
     head: "Eros",
     pos: "proper noun",
     gloss: "Eros, the Greek god of love, son of Aphrodite",
+  },
+  {
+    head: "Hyperboreer",
+    pos: "proper noun",
+    gloss: "the Hyperboreans, a fabulous blessed people ‘beyond the north wind’",
+  },
+  {
+    head: "Tyche",
+    pos: "proper noun",
+    gloss: "Tyche, Fortune, the Greek goddess of chance",
+  },
+  {
+    head: "Diadochen",
+    pos: "proper noun",
+    gloss: "the Diadochi, Alexander’s successors who divided his empire",
+  },
+  {
+    head: "Thulite",
+    pos: "proper noun",
+    gloss: "Thulite, an inhabitant of Thule",
+  },
+  {
+    head: "Thule",
+    pos: "proper noun",
+    gloss: "Thule, the island at the northern edge of the world first reported by Pytheas",
+  },
+  {
+    head: "Pygmäen",
+    pos: "proper noun",
+    gloss: "the Pygmies, a fabulous dwarf people at the edges of the earth",
+  },
+  {
+    head: "Arimaspen",
+    pos: "proper noun",
+    gloss: "the Arimaspians, a one-eyed people of the far north in Aristeas and Herodotus",
+  },
+  {
+    head: "panchäisch",
+    pos: "adjective",
+    gloss: "Panchaean: of Panchaea, the utopian island of Euhemerus’ Sacred Record",
+  },
+  {
+    head: "rhipäisch",
+    pos: "adjective",
+    gloss: "Rhipaean: of the Rhipaean mountains, a fabulous range in the far north",
+  },
+  {
+    head: "Scythe",
+    pos: "proper noun",
+    gloss: "Scythian (older spelling of Skythe)",
+  },
+  {
+    head: "Aethiope",
+    pos: "proper noun",
+    gloss: "Ethiopian (older spelling of Äthiopier)",
+  },
+  {
+    head: "Byzantiner",
+    pos: "proper noun",
+    gloss: "Byzantine, a writer of the Byzantine age",
+  },
+  {
+    head: "Diogenes",
+    pos: "proper noun",
+    gloss: "Antonius Diogenes, author of the novel The Wonders beyond Thule (1st century AD?), known from Photius’ summary",
+  },
+  {
+    head: "Paapis",
+    pos: "proper noun",
+    gloss: "Paapis, the Egyptian magician who pursues Derkyllis in Antonius Diogenes’ novel",
+  },
+  {
+    head: "Porphyrius",
+    pos: "proper noun",
+    gloss: "Porphyry (3rd century AD), Neoplatonist philosopher, who drew on Antonius Diogenes in his Life of Pythagoras",
+  },
+  {
+    head: "Diodor",
+    pos: "proper noun",
+    gloss: "Diodorus Siculus (1st century BC), author of a universal history that preserves Euhemerus and Iambulus",
   },
 ];
 

@@ -79,7 +79,8 @@ from a copy Google scanned: Internet Archive item
   marks its place.
 
 The introduction has no printed heading; its title comes from the table of contents. Its numbered parts (2, 3) and
-those of Part One are printed as headings.
+those of Parts One and Two are printed as headings, and their titles are the first sentence of their entries in the
+table of contents.
 
 ## Misprints corrected
 
@@ -96,3 +97,16 @@ those of Part One are printed as headings.
 | 130 | *Methamorphosen* | *Metamorphosen* |
 | 139 | *ursprünlich* | *ursprünglich* |
 | 158 n. 2 (on p. 159) | *ein siebenbürgisches Märchen be* | *bei* |
+| 169 | *Emfindungsweise* | *Empfindungsweise* |
+| 169 | *nach der verlorenen Sicherhei des Lebens* (at the end of a line) | *Sicherheit* |
+| 198 | *dem philosopischen Musterstaat* | *philosophischen* |
+| 212 | the second note numbered *1)* | *2)* |
+| 222 | *in die pragmatische Mythendeutung ein. zu deren Aufnahme* | *ein, zu* |
+| 239 n. 2 (on p. 240) | *Hierocles in seinen abenteuerlichsn Φιλίστορες* | *abenteuerlichsten* |
+| 247 n. 1 (on p. 248) | *welches Antheus den mit ihm Herumschwärmenden* | *Antheas* |
+| 266 | *die wundenbarsten Nachrichten* | *wunderbarsten* |
+| 272 | *760 Nächte«, Dinias der Arkader* | *»Dinias* |
+| 274 | *jene aberteuerliche Gelehrsamkeit* | *abenteuerliche* |
+| 280 | *die weltlenkende und vewirrende Macht* | *verwirrende* |
+| 281 | *in dem Volksbewustsein* | *Volksbewusstsein* |
+| 284 | *in einer ewig »jenseits» gelegenen Welt* | *»jenseits«* |
