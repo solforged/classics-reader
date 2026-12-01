@@ -93,9 +93,9 @@ export function bunSqlTarget(db: Database): PackSqlQueryTarget {
 // ---------------------------------------------------------------------------------------------------------------
 // Splitting & merging language-shared vs corpus-specific dictionaries and paradigms
 
-/** Dictionary ids that belong to one corpus rather than the shared language (currently proper-name indices). */
+/** Dictionary ids that belong to one corpus rather than the shared language (proper-name indices and corpus-only glosses). */
 export function corpusDictionaryIds(pack: LanguagePack): Set<string> {
-  return new Set(pack.dictionaries.filter((d) => d.style === "names").map((d) => d.id));
+  return new Set(pack.dictionaries.filter((d) => d.style === "names" || d.corpusOnly).map((d) => d.id));
 }
 
 /** Splits a reader's dictionary records into shared language entries and corpus-local entries (e.g. Toynbee, Bellows). */

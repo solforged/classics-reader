@@ -92,9 +92,9 @@ describe("audit-translations helpers", () => {
 });
 
 describe("repository translation invariants", () => {
-  test("vendored English and all 8 AI-translated corpora invariants pass", async () => {
+  test("vendored English and all 9 AI-translated corpora invariants pass", async () => {
     const results = await runAudit();
-    expect(results.length).toBe(11);
+    expect(results.length).toBe(12);
     for (const r of results) {
       expect(r.errors, `${r.name}: ${r.errors.join("; ")}`).toEqual([]);
       expect(r.status).not.toBe("fail");

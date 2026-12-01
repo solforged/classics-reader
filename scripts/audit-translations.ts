@@ -13,6 +13,7 @@
 //      abbreviations, footnote marker parity, and GCR printed-German note quotes
 //   7. Michelet (Histoire de France, Tomes I–XII): JSON schema, note-call integrity, guillemets, multi-paragraph quote
 //      balance, French citation abbreviations, anachronistic hedges, and cached HTML en/fr ratios + hedge licensing
+//   8. Han Feizi (AI-assisted English + notes): CoNLL-U row alignment, en/lzh ratios, stray Han chars, quotes, hedges, notes
 //
 // Usage:
 //   bun run audit:translations                    # run all local + cached upstream checks
@@ -36,6 +37,8 @@ import { WORK_SLUGS as ALTERTUM_SLUGS } from "../corpora/altertum/sources";
 import { extractEndnotes } from "../corpora/french-history/endnotes";
 import { htmlFile as frenchHtmlFile, tomeNumbers as FRENCH_TOMES } from "../corpora/french-history/sources";
 import { extractVolume, layouts as FRENCH_LAYOUTS } from "../corpora/french-history/volume";
+import { parseChapterConllu as parseHanFeiziConllu } from "../corpora/hanfeizi/lib/conllu";
+import { CHAPTERS as HANFEIZI_CHAPTERS } from "../corpora/hanfeizi/sources";
 import { ROOT } from "./core/outputs";
 
 export interface CheckResult {
@@ -1195,6 +1198,86 @@ function auditFrenchHistory(): CheckResult {
   };
 }
 
+/** Audit Han Feizi AI-assisted English & translator's notes. */
+function auditHanFeizi(): CheckResult {
+  const errors: string[] = [];
+  const dataDir = join(ROOT, "corpora", "hanfeizi", "data");
+  const validRows = new Set<string>();
+  let totalRows = 0;
+  let totalHan = 0;
+  let totalEnWords = 0;
+
+  for (const ch of HANFEIZI_CHAPTERS) {
+    const conllu = readFileSync(join(dataDir, "conllu", `${ch.slug}.conllu`), "utf-8");
+    const taggedRows = parseHanFeiziConllu(conllu, ch.slug);
+    const enPath = join(dataDir, "en", `${ch.slug}.tsv`);
+    if (!existsSync(enPath)) {
+      errors.push(`Han Feizi ${ch.slug}: missing data/en/${ch.slug}.tsv`);
+      continue;
+    }
+    const enMap = parseTsvMap(readFileSync(enPath, "utf-8"), `hanfeizi/en/${ch.slug}.tsv`);
+    const expectedIds = taggedRows.map((r) => `${ch.slug}.${r.row}`);
+    for (const id of expectedIds) validRows.add(id);
+
+    const missing = expectedIds.filter((id) => !enMap.has(id));
+    const extra = [...enMap.keys()].filter((id) => !expectedIds.includes(id));
+    if (missing.length) errors.push(`Han Feizi ${ch.slug}: missing English rows (${missing.join(", ")})`);
+    if (extra.length) errors.push(`Han Feizi ${ch.slug}: extra English rows (${extra.join(", ")})`);
+
+    const enParas: string[] = [];
+    for (const row of taggedRows) {
+      const id = `${ch.slug}.${row.row}`;
+      const en = enMap.get(id);
+      if (!en) continue;
+      totalRows++;
+      enParas.push(en);
+      const han = (row.text.match(/\p{Script=Han}/gu) ?? []).length;
+      const ew = alphaWords(en);
+      totalHan += han;
+      totalEnWords += ew;
+      if (han >= 40 && (ew / han < 0.55 || ew / han > 3.5)) {
+        errors.push(`Han Feizi ${id}: length-ratio outlier en_words/han=${(ew / han).toFixed(2)} (han=${han}, en=${ew})`);
+      }
+      if (/\p{Script=Han}/u.test(en)) errors.push(`Han Feizi ${id}: stray Han character in English`);
+      checkProsePunctuation(`Han Feizi ${id}`, en, errors);
+      const qErr = checkDoubleQuotes([en]);
+      if (qErr) errors.push(`Han Feizi ${id}: ${qErr}`);
+      for (const m of unlicensedHedges(en)) errors.push(`Han Feizi ${id}: unlicensed hedge/modernism marker "${m}"`);
+    }
+    const chQuoteErr = checkDoubleQuotes(enParas);
+    if (chQuoteErr) errors.push(`Han Feizi ${ch.slug}: ${chQuoteErr}`);
+  }
+
+  let totalNotes = 0;
+  const notesPath = join(dataDir, "notes.tsv");
+  if (existsSync(notesPath)) {
+    for (const line of readFileSync(notesPath, "utf-8").split("\n")) {
+      if (!line.trim()) continue;
+      const tab = line.indexOf("\t");
+      if (tab < 1) {
+        errors.push(`Han Feizi notes.tsv: malformed line ${line.slice(0, 60)}`);
+        continue;
+      }
+      const id = line.slice(0, tab);
+      const note = line.slice(tab + 1);
+      totalNotes++;
+      if (!validRows.has(id)) errors.push(`Han Feizi notes.tsv: orphan note key "${id}"`);
+      checkProsePunctuation(`Han Feizi note ${id}`, note, errors);
+      const qErr = checkDoubleQuotes([note]);
+      if (qErr) errors.push(`Han Feizi note ${id}: ${qErr}`);
+      for (const m of unlicensedHedges(note)) errors.push(`Han Feizi note ${id}: unlicensed hedge/modernism marker "${m}"`);
+    }
+  }
+
+  const ratio = totalHan ? (totalEnWords / totalHan).toFixed(2) : "0.00";
+  return {
+    name: "Han Feizi (AI-assisted English + notes)",
+    status: errors.length ? "fail" : "pass",
+    detail: `${totalRows} rows (${HANFEIZI_CHAPTERS.length} chapters), ${totalNotes} notes verified (en_words/han=${ratio})`,
+    errors,
+  };
+}
+
 export async function runAudit(opts: { fetchWikisource?: boolean; strictCache?: boolean } = {}): Promise<CheckResult[]> {
   return [
     auditPrince(Boolean(opts.strictCache)),
@@ -1219,6 +1302,7 @@ export async function runAudit(opts: { fetchWikisource?: boolean; strictCache?: 
       perWorkNotes: true,
     }),
     auditFrenchHistory(),
+    auditHanFeizi(),
   ];
 }
 

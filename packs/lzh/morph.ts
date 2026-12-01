@@ -6,7 +6,7 @@ import { parseMorph } from "../../src/lib/morph";
 import type { MorphLabel } from "../../src/lang/types";
 
 const VALUE: Record<string, Record<string, string>> = {
-  Degree: { Pos: "adjectival (stative)", Equ: "similative (‘like’)" },
+  Degree: { Pos: "adjectival (stative)", Equ: "similative (‘like’)", Sup: "superlative" },
   PronType: { Prs: "personal", Dem: "demonstrative", Int: "interrogative" },
   Polarity: { Neg: "negative" },
   Person: { "1": "1st person", "2": "2nd person", "3": "3rd person" },
@@ -17,7 +17,7 @@ const VALUE: Record<string, Record<string, string>> = {
   VerbType: { Cop: "copula" },
   Mood: { Pot: "potential (‘can’)", Des: "desiderative (‘want to’)", Nec: "necessitative (‘must’)" },
   Voice: { Pass: "passive" },
-  AdvType: { Cau: "interrogative of reason or manner", Tim: "temporal" },
+  AdvType: { Cau: "interrogative of reason or manner", Deg: "of degree", Tim: "temporal" },
   Aspect: { Perf: "perfective" },
   Tense: { Fut: "future", Past: "past", Pres: "present" },
   NounType: { Clf: "classifier or unit of measure" },
@@ -87,9 +87,10 @@ const CLASS: Record<string, string> = {
   "判断-推定": "judgement: presumption", "判断-確定": "judgement: certainty", "判断-逆接": "judgement: contrast",
   "否定-体言否定": "negation: of nouns", "否定-有界": "negation: of an event (‘did not’)",
   "否定-無界": "negation: general", "否定-禁止": "negation: prohibition", "時相-変化": "time: change",
-  "時相-完了": "time: completion", "時相-将来": "time: future", "時相-現在": "time: present", "時相-終局": "time: finality",
-  "時相-緊接": "time: immediate succession", "時相-過去": "time: past", "疑問-原因": "question: reason",
-  "疑問-反語": "question: rhetorical", "疑問-所在": "question: place", "範囲-共同": "scope: together",
+  "時相-完了": "time: completion", "時相-将来": "time: future", "時相-恒常": "time: constant", "時相-現在": "time: present",
+  "時相-終局": "time: finality", "時相-継起": "time: subsequent", "時相-緊接": "time: immediate succession", "時相-過去": "time: past",
+  "疑問-原因": "question: reason", "疑問-反語": "question: rhetorical", "疑問-所在": "question: place",
+  "程度-極度": "degree: extreme", "範囲-共同": "scope: together",
   "範囲-総括": "scope: all", "範囲-限定": "scope: only", "頻度-重複": "frequency: again", "頻度-頻繁": "frequency: often",
   // prepositions
   "基盤": "with, by (basis)", "源泉": "from (source)", "経由": "through, by way of", "関係": "to, for (relation)",

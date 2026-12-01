@@ -71,7 +71,8 @@ export function readingLine(lemma: string, lookups: Lookups): string | undefined
 export const firstPinyin = (reading: string): string => reading.split(/,| \(/u)[0]!.trim();
 
 export function dictionaryRecord(use: LemmaUse, lookups: Lookups): DictHit {
-  const entries: Record<string, Article[]> = { kyoto: [kyotoArticle(use)] };
+  const entries: Record<string, Article[]> = {};
+  if (use.glosses.size) entries.kyoto = [kyotoArticle(use)];
   const wiktionary = wiktionaryArticle(use.lemma, lookups.wiktionary.get(use.lemma) ?? []);
   if (wiktionary) entries.wiktionary = [wiktionary];
   const unihan = lookups.unihan.get(use.lemma);
