@@ -1,17 +1,20 @@
 // Shorey and Laing's Latin (Perseus) is the text; each printed word takes LASLA's annotation of the same word
 // (alignment.ts, packs/lat/build/annotate.ts). Rows are the Latin stanzas, beside the same lines of Conington's
 // English, which keeps the Latin's line count in all but two of the odes he translated; those two, like a stichic ode,
-// are one row.
+// are one row. The Ars Poetica is built from Perseus's Latin and LASLA beside the reader's own English
+// (lib/translated.ts), a paragraph per row.
+import { join } from "node:path";
 import { alignWords, type PrintedWord } from "../../../packs/lat/build/align";
 import type { LatinAnnotator } from "../../../packs/lat/build/annotate";
 import { laslaWords, readLasla, repairLasla, type LaslaToken, type LaslaWord } from "../../../packs/lat/build/lasla";
 import { AnalysisTable } from "../../../scripts/core/analyses";
 import type { Piece, Row, SourceUnit, TextUnit, Work } from "../../../scripts/core/types";
 import { cached, type CollectionBuild } from "../common";
+import { buildTranslated, fixMisprints, perseusDivisions } from "../lib/translated";
 import { MISCOUNTED, READINGS } from "./alignment";
 import { parseOdes, type Poem } from "./lib/perseus";
-import { UNTRANSLATED } from "./site";
-import { BOOKS, laslaFile } from "./sources";
+import { horace, UNTRANSLATED } from "./site";
+import { ARS_LASLA, ARS_LATIN, BOOKS, laslaFile } from "./sources";
 
 const read = cached("horace");
 
@@ -21,8 +24,32 @@ async function readOdes(): Promise<string[]> {
   return odes;
 }
 
+/** LASLA cites the Ars Poetica by line alone ("Versus_333"), read as book 1 of a book of lines. */
+const arsSource = async (): Promise<string> =>
+  repairLasla((await read(ARS_LASLA)).replace(/CitationHierarchy=Versus_/gu, "CitationHierarchy=Liber_1,Versus_")).source;
+
 export async function words(): Promise<LaslaWord[]> {
-  return (await readOdes()).flatMap(laslaWords);
+  return [...(await readOdes()).flatMap(laslaWords), ...laslaWords(await arsSource())];
+}
+
+/** Perseus's misprints in the Ars Poetica, by line: its text and the edition's. */
+const ARS_FIXES: Readonly<Record<string, readonly [string, string]>> = { "439": ["mulius", "melius"] };
+
+/** The Ars Poetica: Perseus prints it without a division, so the whole poem is one passage, cited by line. */
+async function buildArs(annotator: LatinAnnotator): Promise<{ work: Work; summary: string }> {
+  const source = await arsSource();
+  const xml = (await read(ARS_LATIN)).replace(/(<div[^>]*type="edition"[^>]*>)/u, '$1<div type="textpart" subtype="poem" n="1">');
+  const [poem, ...rest] = perseusDivisions(xml, "poem");
+  if (!poem || rest.length) throw new Error("Ars Poetica: Perseus's file is not one poem");
+  const fixed = new Set<string>();
+  const lines = fixMisprints("", poem.lines, ARS_FIXES, fixed);
+  if (fixed.size !== Object.keys(ARS_FIXES).length) throw new Error("Ars Poetica: a misprint fix was not made");
+  const tokens = readLasla(source).flatMap((line) => line.tokens);
+  const info = horace.works.find((work) => work.slug === "ars-poetica")!;
+  return buildTranslated({
+    info, passages: [{ prefix: "", lines, tokens }], laslaSource: source,
+    english: join(import.meta.dir, "ars-poetica.en.md"), noteKey: "tr",
+  }, annotator);
 }
 
 /** A line's parts: the text between words, and each word's letters with its index into the ode's words. */
@@ -125,7 +152,10 @@ export async function build(annotator: LatinAnnotator): Promise<CollectionBuild>
   if (unused.length) throw new Error(`READINGS not found in the text: ${unused.join(", ")}`);
 
   const lineCount = latinOdes.reduce((n, poem) => n + poem.stanzas.reduce((m, stanza) => m + stanza.lines.length, 0), 0);
+  const ars = await buildArs(annotator);
+  works.push(ars.work);
   return { works, summary: [
+    ars.summary,
     `odes: ${latinOdes.length}, ${lineCount} lines; rows: ${stanzaRows} stanzas, ` +
       `${works.reduce((n, w) => n + w.rows.length, 0) - stanzaRows} whole odes; words broken across lines: ${broken}`,
   ] };

@@ -81,14 +81,15 @@ export function perseusDivisions(xml: string, subtype: string, unit: "line" | "s
 }
 
 /**
- * A passage's lines with misprints of the Perseus transcription corrected. `fixes` gives, by "prefix.line", the text as
- * Perseus has it and as the edition prints it; each fix made is added to `fixed`, so a build can require every one.
+ * A passage's lines with misprints of the Perseus transcription corrected. `fixes` gives, by row id ("prefix.line", or
+ * the line alone for an empty prefix), the text as Perseus has it and as the edition prints it; each fix made is added
+ * to `fixed`, so a build can require every one.
  */
 export function fixMisprints(
   prefix: string, lines: readonly PrintedLine[], fixes: Readonly<Record<string, readonly [string, string]>>, fixed: Set<string>,
 ): PrintedLine[] {
   return lines.map((line) => {
-    const key = `${prefix}.${line.n}`;
+    const key = prefix ? `${prefix}.${line.n}` : line.n;
     const fix = fixes[key];
     if (!fix) return line;
     if (!line.text.includes(fix[0]) || line.supplied.some(Boolean)) throw new Error(`${key}: "${fix[0]}" is not in the line`);
@@ -100,7 +101,10 @@ export function fixMisprints(
 
 /** A passage of the text, aligned to LASLA as a whole: a paragraph of a long poem, a poem of a book of them, a chapter. */
 export interface Passage {
-  /** What its lines are cited under ("1" of Lucretius 1.146, "14a" of Catullus 14a.1): a row id is prefix.line. */
+  /**
+   * What its lines are cited under ("1" of Lucretius 1.146, "14a" of Catullus 14a.1): a row id is prefix.line, or the
+   * line alone when the prefix is empty (a single poem cited by line, as Horace's Ars Poetica 333).
+   */
   prefix: string;
   lines: readonly PrintedLine[];
   /** LASLA's tokens of the passage, in order. */
@@ -163,7 +167,7 @@ export async function buildTranslated(work: TranslatedWork, annotator: LatinAnno
     dropped += left;
     const ids = aligned.map((word) => annotator.wordIds(word, table));
     return passage.lines.map((line, l) => ({
-      id: `${passage.prefix}.${line.n}`, n: line.n, opensPassage: l === 0, opensParagraph: line.card !== undefined,
+      id: passage.prefix ? `${passage.prefix}.${line.n}` : line.n, n: line.n, opensPassage: l === 0, opensParagraph: line.card !== undefined,
       pieces: parts[l]!.map((part): Piece => {
         if (typeof part === "string") return part;
         const { surface, supplied: isSupplied } = words[part]!;

@@ -2,7 +2,7 @@
 // John Conington's English, one stanza per row.
 import type { Collection, WorkInfo } from "../../../src/sites/types";
 
-const GROUPS = ["Book 1", "Book 2", "Book 3", "Book 4"] as const;
+const GROUPS = ["Book 1", "Book 2", "Book 3", "Book 4", "Ars Poetica"] as const;
 
 /** The odes Conington left out of his translation. */
 export const UNTRANSLATED: ReadonlySet<string> = new Set(["1.25", "2.5", "3.20", "4.10"]);
@@ -123,10 +123,16 @@ const BOOKS: readonly (readonly (readonly [string, string])[])[] = [
 ];
 
 export const horace: Collection = {
-  info: { id: "horace", title: "Horace", subtitle: "Q. Horatius Flaccus · Odes" },
-  credits: "Horace: Paul Shorey and Gordon J. Laing’s Latin (1919) and John Conington’s English (1882).",
+  info: {
+    id: "horace",
+    title: "Horace",
+    subtitle: "Q. Horatius Flaccus · Odes · Ars Poetica",
+    notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
+  },
+  credits: "Horace: Paul Shorey and Gordon J. Laing’s Latin (1919) and John Conington’s English (1882) of the Odes; the " +
+    "Latin of the Ars Poetica as the Perseus Digital Library gives it, with the reader’s own AI-assisted English, awaiting review.",
   groups: GROUPS,
-  works: BOOKS.flatMap((odes, b) => odes.map(([english, summary], i): WorkInfo => ({
+  works: [...BOOKS.flatMap((odes, b) => odes.map(([english, summary], i): WorkInfo => ({
     slug: `odes-${b + 1}-${i + 1}`,
     abbr: `Carm. ${b + 1}.${i + 1}`,
     title: `Odes ${b + 1}.${i + 1}`,
@@ -139,5 +145,20 @@ export const horace: Collection = {
       la: "Shorey and Laing (1919); annotation LASLA (CC BY-NC-SA 4.0)",
       en: UNTRANSLATED.has(`${b + 1}.${i + 1}`) ? "Conington (1882) did not translate this ode" : "John Conington (1882)",
     },
-  }))),
+  }))), {
+    slug: "ars-poetica",
+    abbr: "Ars P.",
+    title: "Ars Poetica",
+    english: "The art of poetry",
+    summary: "Horace’s verse letter to the Pisos on writing poetry: unity and decorum, the choice and coining of words, " +
+      "the metres and the genres, the rules of tragedy and satyr play, the Greek models to be studied night and day, " +
+      "the union of the useful and the sweet, and the mad poet who falls into a well.",
+    collection: "horace",
+    group: GROUPS[4],
+    levels: [{ name: "Line" }],
+    sources: {
+      la: "Perseus; annotation LASLA (CC BY-NC-SA 4.0)",
+      en: "The reader’s own draft (AI-assisted, 2026)",
+    },
+  }],
 };
