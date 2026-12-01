@@ -144,8 +144,9 @@ export async function buildTranslatedVerse(work: TranslatedVerseWork, annotator:
       notes[key] = note;
       return key;
     });
-    const en = paragraphs.map((text, p): TextUnit => ({
-      key: `${noteKey}-${id}-${p}`, kind: "prose", lines: [text], ...(p === paragraphs.length - 1 && keys.length ? { notes: keys } : {}),
+    const en = paragraphs.map(({ text, speaker }, p): TextUnit => ({
+      key: `${noteKey}-${id}-${p}`, kind: "prose", lines: [text], ...(speaker ? { speaker } : {}),
+      ...(p === paragraphs.length - 1 && keys.length ? { notes: keys } : {}),
     }));
     return { id, sides: { la, en } };
   });
