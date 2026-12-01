@@ -1,7 +1,7 @@
 // Mommsen and Rohde: the founding works of nineteenth-century classical scholarship in German beside new English
 // translations. Its collections are Theodor Mommsen's Römisches Staatsrecht (3rd ed., 1887), from the prefaces through
-// the opening chapters of Die Magistratur, and Erwin Rohde's Der griechische Roman und seine Vorläufer (1876), from the
-// preface through Part Three.
+// the opening chapters of Die Magistratur, and Erwin Rohde's Der griechische Roman und seine Vorläufer (1876), its
+// preface, introduction and four parts.
 import type { ReaderSite, WorkInfo } from "../../src/sites/types";
 
 const BY_SA = '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>';
@@ -12,6 +12,7 @@ const ROMAN_GROUP = "Der griechische Roman";
 const EROTIK_GROUP = "I. Die erotische Erzählung der hellenistischen Dichter";
 const UTOPIEN_GROUP = "II. Ethnographische Utopien, Fabeln und Romane";
 const SOPHISTIK_GROUP = "III. Die griechische Sophistik der Kaiserzeit";
+const ROMANE_GROUP = "IV. Die einzelnen sophistischen Liebesromane";
 const EDITION = "Theodor Mommsen, Römisches Staatsrecht, Bd. 1 (3rd ed., Leipzig: S. Hirzel, 1887)";
 const ROHDE_EDITION = "Erwin Rohde, Der griechische Roman und seine Vorläufer (Leipzig: Breitkopf und Härtel, 1876)";
 const MORPH_NOTE = "Morphology: UDPipe 2 (german-gsd-ud-2.17-251125), machine-tagged.";
@@ -88,19 +89,20 @@ export const site: ReaderSite = {
       intro: "Philologist, friend of Nietzsche, and later the author of <i>Psyche</i>. His first book, <i>Der " +
         "griechische Roman und seine Vorläufer</i> (1876), asks how the Greek love novel of the imperial age " +
         "(Heliodorus, Achilles Tatius, Longus) came to be, and finds its forerunners in the erotic poetry of the " +
-        "Hellenistic poets and in fabulous travel tales and utopias. It has no English translation. Included here are " +
-        "the preface, the introduction, Part One, on the erotic narrative of the Hellenistic poets (how the Greeks " +
-        "lost their mythical way of feeling, where the love stories of Hellenistic poetry came from, and how they " +
-        "prepared the late Greek love novel), Part Two, on the fabulous travel tales and utopias that gave the " +
-        "novel its adventures by land and sea, and Part Three, on the Greek sophists of the imperial age, whose " +
-        "rhetoric gave the novel its form.",
+        "Hellenistic poets and in fabulous travel tales and utopias. It has no English translation. Included here is " +
+        "the whole text: the preface, the introduction, Part One, on the erotic narrative of the Hellenistic poets " +
+        "(how the Greeks lost their mythical way of feeling, where the love stories of Hellenistic poetry came from, " +
+        "and how they prepared the late Greek love novel), Part Two, on the fabulous travel tales and utopias that " +
+        "gave the novel its adventures by land and sea, Part Three, on the Greek sophists of the imperial age, whose " +
+        "rhetoric gave the novel its form, and Part Four, on the individual sophistic love novels from Iamblichus " +
+        "and Xenophon of Ephesus to Heliodorus, Longus and their Byzantine imitators.",
       notes: {
         credit: "Rohde’s footnote, in his German and in English.",
         introLabel: "About this text",
       },
     },
   ],
-  groups: [STAATSRECHT_GROUP, ROMAN_GROUP, EROTIK_GROUP, UTOPIEN_GROUP, SOPHISTIK_GROUP],
+  groups: [STAATSRECHT_GROUP, ROMAN_GROUP, EROTIK_GROUP, UTOPIEN_GROUP, SOPHISTIK_GROUP, ROMANE_GROUP],
   works: [
     {
       slug: "staatsrecht-vorwort",
@@ -356,6 +358,78 @@ export const site: ReaderSite = {
         "narrative”; the three periods of the sophistic, from Hadrian to Gaza.",
       group: SOPHISTIK_GROUP,
     }, "pp. 336–360"),
+    romanSection({
+      slug: "roman-jamblichus",
+      title: "Des Jamblichus Babylonische Geschichten",
+      english: "Iamblichus’ Babylonian Stories",
+      summary: "Part Four, section 1: Iamblichus, a Syrian schooled in Babylonian lore, wrote under King Soaemus " +
+        "after the Parthian war; the story of Rhodanes and Sinonis from Photius’ excerpt; a chain of outward " +
+        "adventures ruled by Tyche, on Antonius Diogenes’ pattern, with sophistic speeches and descriptions.",
+      group: ROMANE_GROUP,
+    }, "pp. 361–381"),
+    romanSection({
+      slug: "roman-xenophon",
+      title: "Des Xenophon von Ephesus Ephesische Geschichten",
+      english: "Xenophon of Ephesus’ Ephesian Stories",
+      summary: "Part Four, section 2: Habrocomes and Anthia, parted, captured and reunited at Rhodes; an early date " +
+        "from Xenophon’s settings, offices and borrowings; puppet characters, a dry and compressed narrative that " +
+        "may be an epitome, and plain, unrhetorical language.",
+      group: ROMANE_GROUP,
+    }, "pp. 381–408"),
+    romanSection({
+      slug: "roman-apollonius",
+      title: "Geschichte des Apollonius von Tyrus",
+      english: "The Story of Apollonius of Tyre",
+      summary: "Part Four, section 3: the Latin Story of Apollonius of Tyre, a chapbook coarsened by a Christian " +
+        "reviser from a Greek sophistic novel of the third century or later, whose Antiochus prologue and stay at " +
+        "Tarsus are clumsy additions.",
+      group: ROMANE_GROUP,
+    }, "pp. 408–424"),
+    romanSection({
+      slug: "roman-heliodor",
+      title: "Des Heliodor Aethiopische Geschichten",
+      english: "Heliodorus’ Ethiopian Stories",
+      summary: "Part Four, section 4: Theagenes and Chariclea book by book; not the Christian bishop of Tricca but a " +
+        "devout Neopythagorean of the sun cult of Emesa, after Apollonius of Tyana; a bookish Ethiopia, a masterly " +
+        "plan and a bombastic style; probably of Aurelian’s age.",
+      group: ROMANE_GROUP,
+    }, "pp. 424–467"),
+    romanSection({
+      slug: "roman-achilles-tatius",
+      title: "Des Achilles Tatius Geschichte von Leucippe und Klitophon",
+      english: "Achilles Tatius’ Story of Leucippe and Clitophon",
+      summary: "Part Four, section 5: the plot; dated after Musaeus and before Aristaenetus, a contemporary of " +
+        "Nonnus’ school and probably a Christian; hollow gods, a spiteful Tyche, soulless characters and a story " +
+        "overgrown by speeches, letters and descriptions: the most pronounced sophistic.",
+      group: ROMANE_GROUP,
+    }, "pp. 467–485"),
+    romanSection({
+      slug: "roman-chariton",
+      title: "Des Chariton Geschichte von Chaereas und Kallirrhoë",
+      english: "Chariton’s Story of Chaereas and Callirhoe",
+      summary: "Part Four, section 6: the plot; Chariton of Aphrodisias, a rhetor behind an allegorical name, writes " +
+        "a naive “historical” novel driven by Aphrodite on Xenophon’s machinery; the plainest design of the " +
+        "sophistic novels, with tearful figures and a clear, purer, Homer-inlaid style.",
+      group: ROMANE_GROUP,
+    }, "pp. 485–498"),
+    romanSection({
+      slug: "roman-longus",
+      title: "Des Longus Hirtengeschichte von Daphnis und Chloë",
+      english: "Longus’ Pastoral Story of Daphnis and Chloe",
+      summary: "Part Four, section 7: the four books; date and home uncertain; the pastoral novel grown from the " +
+        "Hellenistic love of country life, comedy and the sophists’ idyllic descriptions; the Greek feeling for " +
+        "nature; borrowed adventures and a studied, thoroughly sophistic naivety of style.",
+      group: ROMANE_GROUP,
+    }, "pp. 498–521"),
+    romanSection({
+      slug: "roman-byzantiner",
+      title: "Byzantinische Liebesromane",
+      english: "Byzantine Love Novels",
+      summary: "Part Four, section 8: the Byzantine imitations of the Comnenian age, Eustathius’ Hysmine and " +
+        "Hysminias, Theodorus Prodromus, Nicetas Eugenianus and Constantine Manasses; traces of late Greek novels " +
+        "in Western romance, and Boccaccio’s Cimone and Efigenia, which ends the book.",
+      group: ROMANE_GROUP,
+    }, "pp. 521–542"),
   ],
   sourceNotes: {},
   notes: {

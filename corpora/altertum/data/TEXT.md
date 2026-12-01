@@ -77,9 +77,11 @@ from a copy Google scanned: Internet Archive item
 - The dedication to Otto Ribbeck, the table of contents, running heads, page numbers and signatures.
 - The footnote markers in the German: each footnote is attached to the row that carries its marker, and the English
   marks its place.
+- The addenda (Nachträge, pp. 543–545), the list of misprints (Druckfehler, p. 546), whose corrections are made in the
+  text (see below), and the index (Register, pp. 547–552).
 
 The introduction has no printed heading; its title comes from the table of contents. Its numbered parts (2, 3) and
-those of Parts One to Three are printed as headings, and their titles are the first sentence of their entries in the
+those of Parts One to Four are printed as headings, and their titles are the first sentence of their entries in the
 table of contents.
 
 ## Misprints corrected
@@ -148,4 +150,20 @@ p. 360; the others were found in proofreading.
 | 320 † | *des innersten Wesens der Dinge entbrannten aufs Neue* | *entbrannte* |
 | 328 | *fördersam ent- / entgegenkamen* (the syllable repeated across the line break) | *entgegenkamen* |
 | 331 | *eingemauerte antike Bruckstücke* | *Bruchstücke* |
-| 346 n. 2 | *Schauplatzt* | *Schauplatz* |
+| 346 n. 2 † | *Schauplatzt* | *Schauplatz* |
+| 360 † | *müssen wir wider Willen, bei dieser Vertheilung* | *müssen wir, wider Willen, bei* |
+| 371 † | *Erzähhlung* | *Erzählung* |
+| 385 † | *Hipothous* (twice) | *Hippothous* |
+| 386 | *Hipothous* | *Hippothous* |
+| 397 | the third note numbered *2)* | *3)* |
+| 402 | *Dichters. ein wenig* | *Dichters, ein* |
+| 423 n. 4 † | *Zeit vo* | *vor* |
+| 429 † | *bis her* | *bisher* |
+| 439 n. 2 † | *Vorgaukelung* | *Vorgaukelungen* |
+| 439 n. 2 (on p. 440) † | *poëtische Kunst* | *goëtische* |
+| 458 † | *zusammenadirt* | *zusammenaddirt* |
+| 463 | the second note numbered *3)* | *2)* |
+| 468 † | *ergreift* | *angreift* |
+| 470 † | *antretender* | *eintretender* |
+| 515 † | *Zustände sind* | *Zustände ist* |
+| 539 | *spätgriechisher* | *spätgriechischer* |
