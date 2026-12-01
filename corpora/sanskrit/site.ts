@@ -93,6 +93,18 @@ const asvaghosa: Collection = {
     group: "Buddhacarita",
     levels: [{ name: "Canto" }, { name: "Verse" }],
     sources: SOURCES,
+  }, {
+    slug: "buddhacarita-13",
+    abbr: "BCar. 13",
+    title: "Buddhacarita, canto 13",
+    english: "The defeat of Māra",
+    summary: "The Bodhisattva sits beneath the tree resolved on liberation. Māra, the god of love and death, sends his " +
+      "sons and daughters, shoots his arrows, and hurls a monstrous army at him; the Bodhisattva does not move, a " +
+      "being in the sky rebukes Māra, and his army scatters.",
+    collection: "asvaghosa",
+    group: "Buddhacarita",
+    levels: [{ name: "Canto" }, { name: "Verse" }],
+    sources: SOURCES,
   }],
 };
 
@@ -152,7 +164,7 @@ export const site: ReaderSite = {
   shortName: "Sanskrit",
   eyebrow: "Kālidāsa · Aśvaghoṣa · Bhartṛhari · Amaru · Jayadeva",
   lede: "Classical Sanskrit poetry with facing English: Kālidāsa’s <i>Meghadūta</i>, the cloud messenger, and the fifth canto of his <i>Kumārasaṃbhava</i>; " +
-    "the third canto of Aśvaghoṣa’s <i>Buddhacarita</i>, in which the prince first sees old age, sickness and death; " +
+    "the third and thirteenth cantos of Aśvaghoṣa’s <i>Buddhacarita</i>, in which the prince first sees old age, sickness and death, and defeats Māra; " +
     "Bhartṛhari’s <i>Nītiśataka</i>, a hundred verses on worldly wisdom; the <i>Amaruśataka</i>, a hundred verses on love; and the first canto of Jayadeva’s <i>Gītagovinda</i>. " +
     "Click any Sanskrit word for its lemma, grammar and dictionary entry, including the words joined by sandhi or in compounds. " +
     "The English is the reader’s own AI-assisted draft, awaiting review.",
