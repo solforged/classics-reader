@@ -605,9 +605,9 @@ export function unlicensedHedges(
         if ((tok === "supposedly" || tok === "allegedly" || tok === "purportedly") && /(?:angeblich|vermeintlich|vorgeblich)/iu.test(source)) continue;
         if (tok.startsWith("stereotyp") && /stereotyp/iu.test(source)) continue;
       } else if (lang === "fr") {
-        if (tok === "so-called" && /(?:soi-disant|prétendu|dit\b|appelé)/iu.test(source)) continue;
-        if ((tok === "supposedly" || tok === "allegedly" || tok === "purportedly") && /(?:prétend|suppos|dit-on|allégu)/iu.test(source)) continue;
-        if (tok === "tapestry" && /tapisseri/iu.test(source)) continue;
+        if (tok === "so-called" && /(?:soi-disant|prétendu|\bdite?s?\b|appelé)/iu.test(source)) continue;
+        if ((tok === "supposedly" || tok === "allegedly" || tok === "purportedly") && /(?:soi-disant|prétend|suppos|dit-on|allégu)/iu.test(source)) continue;
+        if (tok === "tapestry" && /tapiss/iu.test(source)) continue;
       }
     } else if (opts.allowSourceDependentWithoutSource) {
       if (tok === "so-called" || tok === "supposedly" || tok === "allegedly" || tok === "purportedly" || tok === "tapestry") continue;
