@@ -983,7 +983,7 @@ export function buildLangWirePack(input: LangWireBuildInput): {
 
 /** Builds a local `lang-<pack>.db` SQLite pack by encoding Wire v2 and hydrating it locally. */
 export async function buildLangPack(input: LangPackInput): Promise<LangPackStats> {
-  const { outPath, targetBlockBytes = 65_536 } = input;
+  const { outPath, targetBlockBytes } = input;
   const { wireBytes } = buildLangWirePack(input);
 
   await mkdir(dirname(outPath), { recursive: true });

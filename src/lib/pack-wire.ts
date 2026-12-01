@@ -1591,9 +1591,12 @@ export function encodeLangWirePack(input: LangWireInput): Uint8Array {
 }
 
 export interface HydrateLangOptions {
-  /** Target uncompressed block size for local `dict_blocks` / `para_blocks` (default 65_536). */
+  /**
+   * Target uncompressed block size for local `dict_blocks` / `para_blocks` (default 262_144).
+   * Larger blocks deflate better and waste less of their last overflow page.
+   */
   targetBlockBytes?: number;
-  /** SQLite page size (default 16_384). */
+  /** SQLite page size (default 4096; blocks live in overflow pages, so small pages waste least). */
   pageSize?: number;
 }
 
@@ -1606,7 +1609,7 @@ export interface HydrateLangStats {
 
 /**
  * Hydrates a local SQLite language DB from an uncompressed `CRPK` v2 wire payload into compact,
- * rowid-table 64 KB deflated blocks (with compact interned paradigm blocks decoded lazily on lookup).
+ * rowid-table 256 KB deflated blocks (with compact interned paradigm blocks decoded lazily on lookup).
  */
 export async function hydrateLangPack(
   db: PackSqlTarget,
@@ -1614,7 +1617,7 @@ export async function hydrateLangPack(
   compressBlock: BlockCompressor,
   options: HydrateLangOptions = {},
 ): Promise<HydrateLangStats> {
-  const { targetBlockBytes = 65_536 } = options;
+  const { targetBlockBytes = 262_144, pageSize = 4096 } = options;
   const container = decodeWireContainer(wireBytes);
   if (container.kind !== WIRE_KIND_LANG) {
     throw new Error(`Expected lang wire pack (kind=${WIRE_KIND_LANG}), got ${container.kind}`);
@@ -1629,7 +1632,6 @@ export async function hydrateLangPack(
   const paraBuf = container.sections.get("para");
   const paraKeysJson = paraKeysBuf ? textDecoder.decode(paraKeysBuf) : null;
   const sortedPara = paraBuf ? (JSON.parse(textDecoder.decode(paraBuf)) as [string, CompactParadigm[]][]) : [];
-  const pageSize = options.pageSize ?? (sortedDict.length + sortedPara.length >= 2000 ? 16_384 : 4096);
 
   const [dictBlocks, paraBlocks] = await Promise.all([
     buildBlocksAsync(sortedDict, compressBlock, targetBlockBytes),
