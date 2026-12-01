@@ -1,8 +1,8 @@
 // Builds books of Ovid's Metamorphoses from Magnus's Latin (Perseus) and LASLA beside the reader's own English
 // (lib/translated.ts). LASLA's files of the Metamorphoses cite no lines, so each book is one passage, aligned to all of
 // its LASLA tokens at once; the build cites each of LASLA's words by its sentence, which readLasla requires, and numbers
-// the words of each sentence in order (LASLA numbers the eighth word of its third sentence 50). LASLA's file of book 10
-// holds book 9 before it; book 10 starts at the sentence BOOK_STARTS gives.
+// the words of each sentence in order (LASLA numbers the eighth word of its third sentence 50). Where LASLA's file holds
+// more than the book (books 9 and 10; 7, 11 and 14), BOOK_SPANS gives the sentences the book runs from and to.
 import { join } from "node:path";
 import type { LatinAnnotator } from "../../../packs/lat/build/annotate";
 import { laslaWords, readLasla, repairLasla, type LaslaWord } from "../../../packs/lat/build/lasla";
@@ -13,9 +13,13 @@ import { LATIN_FILE, laslaFile, type OvidBook } from "./sources";
 
 const read = cached("ovid");
 
-/** The text of the sentence a book starts at, in a LASLA file that holds more than the book. */
-const BOOK_STARTS: Partial<Record<OvidBook, string>> = {
-  10: "inde per inmensum croceo uelatus amictu",
+/**
+ * In a LASLA file that holds more than the book, the opening words of the book's first sentence and, if another book
+ * follows it, of that book's first sentence.
+ */
+const BOOK_SPANS: Partial<Record<OvidBook, { from: string; to?: string }>> = {
+  10: { from: "inde per inmensum croceo uelatus amictu" },
+  11: { from: "carmine dum tali siluas animosque ferarum", to: "iamque Giganteis iniectam faucibus aetnen" },
 };
 
 const bookOf = (slug: string): OvidBook => Number(slug.replace("metamorphoses-", "")) as OvidBook;
@@ -23,11 +27,12 @@ const bookOf = (slug: string): OvidBook => Number(slug.replace("metamorphoses-",
 /** LASLA's source of a book, each word cited by the book and its sentence ("Liber_6,Versus_<sentence>"), numbered in order. */
 async function laslaSource(book: OvidBook): Promise<string> {
   let blocks = (await read(laslaFile(book))).split(/\n(?=# sent_id)/u);
-  const start = BOOK_STARTS[book];
-  if (start) {
-    const at = blocks.findIndex((block) => block.includes(`# text = ${start}`));
-    if (at < 1) throw new Error(`Ovid: LASLA's file of book ${book} has no sentence "${start}" after book ${book - 1}`);
-    blocks = [...blocks.slice(0, 1).filter((block) => !block.startsWith("# sent_id")), ...blocks.slice(at)];
+  const span = BOOK_SPANS[book];
+  if (span) {
+    const at = (words: string): number => blocks.findIndex((block) => block.includes(`# text = ${words}`));
+    const [from, to] = [at(span.from), span.to ? at(span.to) : blocks.length];
+    if (from < 1 || to <= from) throw new Error(`Ovid: LASLA's file of book ${book} does not hold it where BOOK_SPANS says`);
+    blocks = [...blocks.slice(0, 1).filter((block) => !block.startsWith("# sent_id")), ...blocks.slice(from, to)];
   }
   let sentence = 0;
   const cited = blocks.map((block) => {

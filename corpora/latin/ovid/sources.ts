@@ -1,7 +1,7 @@
-// Pinned sources of Ovid in the Latin reader: books 6 and 10 of the Metamorphoses.
+// Pinned sources of Ovid in the Latin reader: books 6, 10 and 11 of the Metamorphoses.
 //
 // LASLA (Université de Liège), lemmatized and tagged, as CIRCSE converted it to CoNLL-U: CC BY-NC-SA 4.0. Release v1.0.1.
-// LASLA's file of book 10 holds book 9 as well.
+// LASLA's file of book 10 holds book 9 as well, and its file of book 11 holds books 7 and 14.
 //
 // Perseus canonical-latinLit (CC BY-SA 4.0): Hugo Magnus's Latin (Gotha, 1892), public domain. The English is the
 // reader's own (metamorphoses-<book>.en.md beside this file).
@@ -11,6 +11,7 @@ import { LASLA_COMMIT, PERSEUS_COMMIT } from "../sources";
 const LASLA_BOOKS = {
   6: ["OvMETAM06", "b13e742dfa8590744bc3e2246a79ba026d3eea7173315a1f5fe6b9de0311e202"],
   10: ["OvMETAM0910", "b0f520aba71facb4b5914a0c321a2327d198a9e1446b9b1a180740fcc0e907ea"],
+  11: ["OvMETAM071114", "850780ae6e1cdb88b735b9e728a4e4cc41df7df9c957f764afc14ba5c78a2c2b"],
 } as const satisfies Record<number, readonly [string, string]>;
 
 export type OvidBook = keyof typeof LASLA_BOOKS;
