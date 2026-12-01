@@ -439,6 +439,9 @@ interface PaletteSection {
   items: PaletteAction[];
 }
 
+/** Lowercase without accents, so "voluspa" finds Völuspá. */
+const foldCase = (text: string): string => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+
 export function openCommandPalette(): void {
   document.getElementById("cr-palette-modal")?.remove();
   const ctx = appState.paletteContext;
@@ -484,9 +487,9 @@ export function openCommandPalette(): void {
 
   const buildSections = (rawQuery: string): PaletteSection[] => {
     const q = rawQuery.trim();
-    const tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
+    const tokens = foldCase(q).split(/\s+/).filter(Boolean);
     const matches = (...parts: string[]) => {
-      const hay = parts.join(" ").toLowerCase();
+      const hay = foldCase(parts.join(" "));
       return tokens.every((t) => hay.includes(t));
     };
     const out: PaletteSection[] = [];
@@ -510,7 +513,7 @@ export function openCommandPalette(): void {
       }
 
       if (ctx.readerId && ctx.works?.length) {
-        const citeWorks: CiteWork[] = ctx.works.map((w) => ({ slug: w.slug, abbr: w.abbr, levels: w.levels }));
+        const citeWorks: CiteWork[] = ctx.works.map((w) => ({ slug: w.slug, abbr: w.abbr, title: w.title, levels: w.levels }));
         const res = resolveCite(q, citeWorks);
         if (res) {
           const targetWork = ctx.works.find((w) => w.slug === res.work.slug);
@@ -638,10 +641,11 @@ export function openCommandPalette(): void {
       })), tokens.length ? 8 : 6, false);
     }
 
-    // Other readers: when typing, or on the Library where there is no reader to start from.
+    // Other readers: when typing, or on the Library where there is no reader to start from. Collection titles name
+    // authors ("Homer", "Spengler") that reader names do not.
     if (appState.catalog && (tokens.length || !ctx.readerId)) {
       add("Readers", appState.catalog.readers
-        .filter((r) => matches(r.name, r.shortName, r.language))
+        .filter((r) => matches(r.name, r.shortName, r.language, r.eyebrow, ...(r.collections ?? []).map((c) => c.title)))
         .map((r) => {
           const cols = r.collections;
           const offlineNote = cols?.length
@@ -656,6 +660,24 @@ export function openCommandPalette(): void {
             run: () => go(cols?.length ? `#/${encodeURIComponent(r.id)}` : readerEntryHash(r)),
           };
         }), 8, false);
+    }
+
+    // Works of every other reader by title: "iliad", "beowulf", "faust".
+    if (appState.catalog && tokens.length) {
+      const found: PaletteAction[] = [];
+      for (const r of appState.catalog.readers) {
+        if (r.id === ctx.readerId) continue;
+        for (const w of r.works) {
+          if (found.length === 8) break;
+          if (!matches(w.title, w.english, w.abbr)) continue;
+          found.push({
+            title: w.title,
+            hint: `${r.shortName} · ${w.english || w.abbr}`,
+            run: () => go(`#/${encodeURIComponent(r.id)}/read/${encodeURIComponent(w.slug)}`),
+          });
+        }
+      }
+      add(ctx.readerId ? "Works in other readers" : "Works", found, 8, false);
     }
 
     // App-wide commands, found by typing (the theme lives under This work on the reading desk).

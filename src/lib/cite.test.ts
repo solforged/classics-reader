@@ -97,6 +97,45 @@ describe("an abbreviation that names several divisions", () => {
   });
 });
 
+describe("a title in place of the abbreviation", () => {
+  const bookLine = [{ name: "Book" }, { name: "Line" }];
+  const chapterVerse = [{ name: "Chapter" }, { name: "Verse" }];
+  const titled: CiteWork[] = [
+    { slug: "voluspa", abbr: "Vsp", title: "Völuspá", levels: stanza },
+    { slug: "iliad-1", abbr: "Il. 1", title: "Iliad, book 1", levels: bookLine },
+    { slug: "iliad-12", abbr: "Il. 12", title: "Iliad, book 12", levels: bookLine },
+    { slug: "inferno-4", abbr: "Inf. 4", title: "Inferno IV", levels: [{ name: "Canto" }, { name: "Line" }] },
+    { slug: "odes-1-7", abbr: "Carm. 1.7", title: "Odes 1.7", levels: [{ name: "Book" }, { name: "Ode" }, { name: "Line" }] },
+    { slug: "in-catilinam-2", abbr: "Cat. 2", title: "In Catilinam 2", levels: [{ name: "Section" }] },
+    { slug: "analects-1", abbr: "An. 1", title: "學而 Xué ér", levels: [{ name: "Chapter" }] },
+    { slug: "genesis", abbr: "Gen", title: "Genesis", levels: chapterVerse },
+    { slug: "nt-mark", abbr: "Mark", title: "Mark", levels: chapterVerse },
+    { slug: "gothic-mark", abbr: "Got. Mk", title: "Mark", levels: chapterVerse },
+  ];
+  test("reads the title as the abbreviation it stands for", () => {
+    expect(resolveCite("Voluspa 45", titled)).toEqual({ slug: "voluspa", cite: "45" });
+    expect(resolveCite("Genesis 1:1", titled)).toEqual({ slug: "genesis", cite: "1.1" });
+    expect(resolveCite("Iliad 1.1", titled)).toEqual({ slug: "iliad-1", cite: "1.1" });
+    expect(resolveCite("iliad 12 5", titled)).toEqual({ slug: "iliad-12", cite: "12.5" });
+    expect(resolveCite("Iliad 1", titled)).toEqual({ slug: "iliad-1", cite: "" });
+    expect(resolveCite("Inferno 4.10", titled)).toEqual({ slug: "inferno-4", cite: "4.10" });
+    expect(resolveCite("Odes 1.7.3", titled)).toEqual({ slug: "odes-1-7", cite: "1.7.3" });
+    expect(resolveCite("In Catilinam 2 5", titled)).toEqual({ slug: "in-catilinam-2", cite: "5" });
+  });
+  test("still reads the abbreviation", () => {
+    expect(resolveCite("Il. 1.1", titled)).toEqual({ slug: "iliad-1", cite: "1.1" });
+  });
+  test("prefers an abbreviation to a title of the same length", () => {
+    expect(resolveCite("Mark 1:1", titled)).toEqual({ slug: "nt-mark", cite: "1.1" });
+    expect(resolveCite("Mark 1:1", titled.toReversed())).toEqual({ slug: "nt-mark", cite: "1.1" });
+  });
+  test("gives a numbered work no title prefix when the title does not end in its number", () => {
+    expect(resolveCite("Xue er 3", titled)).toBeUndefined();
+    expect(resolveCite("Iliad 2.1", titled)).toBeUndefined();
+    expect(resolveCite("Inferno 5.1", titled)).toBeUndefined();
+  });
+});
+
 describe("cross-reader catalog citations", () => {
   test("resolves overlapping abbreviations across all registered readers by longest match", async () => {
     const allWorks: (CiteWork & { reader: ReaderId })[] = [];
@@ -108,7 +147,7 @@ describe("cross-reader catalog citations", () => {
         const other = seen.get(key);
         expect(other === undefined || other === id).toBe(true);
         seen.set(key, id);
-        allWorks.push({ reader: id, slug: w.slug, abbr: w.abbr, levels: w.levels });
+        allWorks.push({ reader: id, slug: w.slug, abbr: w.abbr, title: w.title, levels: w.levels });
       }
     }
     expect(resolveWork("Od 1", allWorks)).toMatchObject({ work: { reader: "greek", slug: "odyssey-1" }, cite: "" });
@@ -123,5 +162,10 @@ describe("cross-reader catalog citations", () => {
     expect(resolveWork("Kaṭha 1.3.3", allWorks)).toMatchObject({ work: { reader: "upanishads", slug: "katha" }, cite: "1.3.3" });
     expect(resolveWork("Muṇḍ 3.1.1", allWorks)).toMatchObject({ work: { reader: "upanishads", slug: "mundaka" }, cite: "3.1.1" });
     expect(resolveWork("ChU 6.8.7", allWorks)).toMatchObject({ work: { reader: "upanishads", slug: "chandogya-6" }, cite: "8.7" });
+    expect(resolveWork("Iliad 1.1", allWorks)).toMatchObject({ work: { reader: "greek", slug: "iliad-1" }, cite: "1.1" });
+    expect(resolveWork("Genesis 1:1", allWorks)).toMatchObject({ work: { slug: "genesis" }, cite: "1.1" });
+    expect(resolveWork("Beowulf 26", allWorks)).toMatchObject({ work: { reader: "oldenglish", slug: "beowulf" }, cite: "26" });
+    expect(resolveWork("Inferno 1.1", allWorks)).toMatchObject({ work: { reader: "dante", slug: "inferno-1" }, cite: "1.1" });
+    expect(resolveWork("Hávamál 1", allWorks)).toMatchObject({ work: { reader: "edda", slug: "havamal" }, cite: "1" });
   });
 });
