@@ -11,7 +11,7 @@ import type { WorkInfo } from "../../src/sites/types";
 import type { AnalysisSummary, CardKind, DecodedRow, SavedCardRecord, SectionVocab, VocabStateRecord } from "./protocol";
 import {
   grammarDimension,
-  grammarFeatureLabel,
+  packGrammarFeatureLabel,
   grammarFeaturesOf,
   VOCAB_KNOWN,
   VOCAB_LABELS,
@@ -344,20 +344,24 @@ export interface GrammarGroup {
 export function grammarInventoryGroups(keys: readonly string[], pack: LanguagePack): GrammarGroup[] {
   const groups = new Map<string, { key: string; label: string }[]>();
   for (const key of keys) {
-    const label = grammarFeatureLabel(key, (m) => pack.describeMorph(m));
+    const label = packGrammarFeatureLabel(key, (m) => pack.describeMorph(m));
     if (!label) continue;
     const dimension = grammarDimension(key);
     const list = groups.get(dimension);
-    if (list) list.push({ key, label });
-    else groups.set(dimension, [{ key, label }]);
+    if (!list) groups.set(dimension, [{ key, label }]);
+    else if (!list.some((o) => o.label === label)) list.push({ key, label });
   }
-  return Object.keys(DIMENSION_LABELS)
-    .filter((dimension) => groups.has(dimension))
-    .map((dimension) => ({
-      dimension,
-      label: DIMENSION_LABELS[dimension]!,
-      options: groups.get(dimension)!.sort((a, b) => a.label.localeCompare(b.label)),
-    }));
+  const dimensions = Object.keys(DIMENSION_LABELS).filter((dimension) => groups.has(dimension));
+  // A label offered under two dimensions (Latin "perfect" as tense and aspect) is qualified so the menu never repeats itself.
+  const seen = new Map<string, number>();
+  for (const d of dimensions) for (const o of groups.get(d)!) seen.set(o.label, (seen.get(o.label) ?? 0) + 1);
+  return dimensions.map((dimension) => ({
+    dimension,
+    label: DIMENSION_LABELS[dimension]!,
+    options: groups.get(dimension)!
+      .map((o) => (seen.get(o.label)! > 1 ? { key: o.key, label: `${o.label} (${DIMENSION_LABELS[dimension]!.toLowerCase()})` } : o))
+      .sort((a, b) => a.label.localeCompare(b.label)),
+  }));
 }
 
 /** Two grammar features this reader's texts carry, for the "Search by grammatical form" hint ("every subjunctive, every dative"). */
@@ -376,8 +380,8 @@ export function renderGrammarChips(
   statuses: Readonly<Record<string, VocabStatus>>,
 ): string {
   const chips = [...new Set(morphs.flatMap((m) => grammarFeaturesOf(m)))]
-    .map((key) => ({ key, label: grammarFeatureLabel(key, (m) => pack.describeMorph(m)) }))
-    .filter((c) => c.label);
+    .map((key) => ({ key, label: packGrammarFeatureLabel(key, (m) => pack.describeMorph(m)) }))
+    .filter((c): c is { key: string; label: string } => !!c.label);
   if (!chips.length) return "";
   return `<div class="gchips" role="group" aria-label="Grammar you are learning"><span class="gchips-label">Learn the form</span>`
     + chips.map(({ key, label }) => {

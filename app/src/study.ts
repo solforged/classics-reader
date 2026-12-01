@@ -921,6 +921,19 @@ export function grammarFeatureLabel(
   key: string,
   describe: (morph: string) => { form: string; props: readonly string[] },
 ): string {
+  return packGrammarFeatureLabel(key, describe) ?? rawFeatureLabel(key);
+}
+
+function rawFeatureLabel(key: string): string {
+  return Object.entries(parseGrammarKey(key)).filter(([, values]) => values.length)
+    .map(([name, values]) => `${name} ${values.join("/")}`).join(", ");
+}
+
+/** Like `grammarFeatureLabel`, but null when the pack cannot label the feature at all ("" still means unmarked). */
+export function packGrammarFeatureLabel(
+  key: string,
+  describe: (morph: string) => { form: string; props: readonly string[] },
+): string | null {
   const pairs = parseGrammarKey(key);
   const feats: Record<string, string[]> = {};
   for (const [name, values] of Object.entries(pairs)) if (values.length) feats[name] = values;
@@ -937,7 +950,7 @@ export function grammarFeatureLabel(
       // The pack does not label this feature on this word class; try the next.
     }
   }
-  return labelled ? "" : Object.entries(feats).map(([name, values]) => `${name} ${values.join("/")}`).join(", ");
+  return labelled ? "" : null;
 }
 
 /** Next state of a cycling status control (lexicon rows, grammar chips): new → learning → known → new. */

@@ -20,6 +20,7 @@ import {
   createGrammarMatcher,
   formatInterval,
   grammarFeatureLabel,
+  packGrammarFeatureLabel,
   grammarFeaturesOf,
   highlightSnippet,
   inflectionSignature,
@@ -975,6 +976,12 @@ describe("grammar feature tracking", () => {
     expect(grammarFeaturesOf(aoristOpt)).not.toContain("VerbForm=Fin");
     // Old Norse leaves the active voice unsaid, so there is nothing to label.
     expect(grammarFeatureLabel("Voice=Act", (m) => nonPack.describeMorph(m))).toBe("");
+  });
+
+  test("features the pack cannot label are dropped from the highlight menu, not shown as raw keys", () => {
+    const unlabelled = () => { throw new Error("no label"); };
+    expect(packGrammarFeatureLabel("Mood=Des", unlabelled)).toBe(null);
+    expect(grammarFeatureLabel("Mood=Des", unlabelled)).toBe("Mood Des");
   });
 });
 
