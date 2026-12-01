@@ -2,7 +2,7 @@
 
 The Latin is the text Perseus gives for book 1 (`phi0550.phi001.perseus-lat1`). Perseus catalogues it with W. E. Leonard's 1916 translation and names no editor of the Latin. Its 19 supplied words are marked. Deleted lines (769, 873) appear in square brackets, and lost lines (1094–1101) as "…".
 
-LASLA's annotation (`LucrDRN1`) follows its own edition. The build pairs each row's words with LASLA's tokens of the same lines by the cheapest alignment ([lib/translated-verse.ts](../lib/translated-verse.ts)). A word LASLA reads otherwise takes candidate analyses. In all, 97.6% of the 7,266 words are annotated, and 129 LASLA tokens have no printed word.
+LASLA's annotation (`LucrDRN1`) follows its own edition. The build pairs each row's words with LASLA's tokens of the same lines by the cheapest alignment ([lib/translated.ts](../lib/translated.ts)). A word LASLA reads otherwise takes candidate analyses. In all, 97.6% of the 7,266 words are annotated, and 129 LASLA tokens have no printed word.
 
 The English in [de-rerum-natura-1.en.md](de-rerum-natura-1.en.md) is a new AI-assisted prose draft. Each row starts at one of Perseus's 27 paragraphs or at a sentence end within one, giving 69 rows of about 8 to 25 lines. **No reader of Latin has reviewed it yet.**
 

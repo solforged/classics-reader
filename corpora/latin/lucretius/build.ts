@@ -1,10 +1,10 @@
-// Builds book 1 of Lucretius from Perseus's Latin and LASLA beside the reader's own English (lib/translated-verse.ts).
+// Builds book 1 of Lucretius from Perseus's Latin and LASLA beside the reader's own English (lib/translated.ts).
 // Each of Perseus's paragraphs ("cards") is a passage, aligned to LASLA's tokens of the same lines.
 import { join } from "node:path";
 import type { LatinAnnotator } from "../../../packs/lat/build/annotate";
 import { laslaWords, readLasla, repairLasla, type LaslaWord } from "../../../packs/lat/build/lasla";
 import { cached, type CollectionBuild } from "../common";
-import { buildTranslatedVerse, lineNumber, perseusDivisions, type Passage, type PrintedLine } from "../lib/translated-verse";
+import { buildTranslated, lineNumber, perseusDivisions, type Passage, type PrintedLine } from "../lib/translated";
 import { lucretius } from "./site";
 import { LASLA_FILE, LATIN_FILE } from "./sources";
 
@@ -31,7 +31,7 @@ export async function build(annotator: LatinAnnotator): Promise<CollectionBuild>
     return { prefix: "1", lines, tokens: lasla.filter((line) => lineNumber(line.line) >= from && lineNumber(line.line) < to).flatMap((line) => line.tokens) };
   });
   if (lineNumber(lasla[0]!.line) < lineNumber(book.lines[0]!.n)) throw new Error("Lucretius: LASLA's lines begin before Perseus's");
-  const { work, summary } = await buildTranslatedVerse({
+  const { work, summary } = await buildTranslated({
     info: lucretius.works[0]!, passages, laslaSource: source,
     english: join(import.meta.dir, "de-rerum-natura-1.en.md"), noteKey: "tr",
   }, annotator);

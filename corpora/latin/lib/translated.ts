@@ -1,8 +1,9 @@
-// Builds a work of Latin verse beside the reader's own English (scripts/core/translation.ts): Perseus's Latin lines are
-// the text, and each row runs from the line its "## <passage>.<line>" heading names to the next heading's. The text
-// comes in passages (a book's paragraphs, a book of poems' poems), each paired with LASLA's tokens of the same lines by
-// the cheapest alignment (packs/lat/build/align.ts alignProse), so a word LASLA's edition reads otherwise takes
-// candidate readings instead of failing the build. Rows never cross a passage.
+// Builds a work of Latin verse or prose beside the reader's own English (scripts/core/translation.ts): Perseus's Latin
+// lines (or a prose work's sections) are the text, and each row runs from the line its "## <passage>.<line>" heading
+// names to the next heading's. The text comes in passages (a book's paragraphs, a book of poems' poems, a prose work's
+// chapters), each paired with LASLA's tokens of the same lines by the cheapest alignment (packs/lat/build/align.ts
+// alignProse), so a word LASLA's edition reads otherwise takes candidate readings instead of failing the build. Rows
+// never cross a passage.
 import { fold } from "../../../packs/lat/spelling";
 import { alignProse, type PrintedWord } from "../../../packs/lat/build/align";
 import type { LatinAnnotator } from "../../../packs/lat/build/annotate";
@@ -13,8 +14,8 @@ import type { Piece, Row, SourceUnit, TextUnit, Work } from "../../../scripts/co
 import type { WorkInfo } from "../../../src/sites/types";
 
 /**
- * A printed line: its number as the edition cites it ("860a"), its text, which of its characters the editor supplied,
- * and the edition's paragraph ("card") it opens, if any.
+ * A printed line, or a prose work's section: its number as the edition cites it ("860a"), its text, which of its
+ * characters the editor supplied, and the edition's paragraph ("card") it opens, if any.
  */
 export interface PrintedLine {
   n: string;
@@ -25,23 +26,31 @@ export interface PrintedLine {
 
 const ENTITY: Readonly<Record<string, string>> = { "&amp;": "&", "&quot;": "\"", "&lt;": "<", "&gt;": ">", "&apos;": "'" };
 
+/** A verse line (<l n=...>), or the <milestone unit="card"/> before one. */
+const VERSE = /<milestone unit="card" n="(?<card>[^"]+)"\/>|<l\b[^>]*?\bn="(?<n>[^"]+)"[^>]*>(?<inner>[\s\S]*?)<\/l>/gu;
+/** A prose section: <div subtype="section" n=...>, its text in <p>s, the first indented if it opens a paragraph. */
+const SECTION = /<div type="textpart" subtype="section"[^>]*?\bn="(?<n>[^"]+)"[^>]*>(?<inner>(?<indent>\s*<p rend="align\(indent\)")?[\s\S]*?)<\/div>/gu;
+
 /**
- * The divisions of a Perseus TEI poem of one subtype (books, poems), each with its lines (<l n=...>). Words the editor
- * supplies (<add>) are marked supplied; what he deletes (<del>) is printed in square brackets, a lost line (<gap/>) as
- * "…"; a <milestone unit="card"/> before a line opens a paragraph there.
+ * The divisions of a Perseus TEI text of one subtype (books, poems, chapters), each with its lines (<l n=...>), or its
+ * sections when `unit` is "section". Words the editor supplies (<add>) are marked supplied; what he deletes (<del>) is
+ * printed in square brackets, a lost line (<gap/>) as "…"; a <milestone unit="card"/> before a line, or an indented
+ * section, opens a paragraph there.
  */
-export function perseusDivisions(xml: string, subtype: string): { n: string; lines: PrintedLine[] }[] {
+export function perseusDivisions(xml: string, subtype: string, unit: "line" | "section" = "line"): { n: string; lines: PrintedLine[] }[] {
   const opening = new RegExp(`<div type="textpart" subtype="${subtype}"[^>]*?\\bn="([^"]+)"[^>]*>`, "gu");
   const starts = [...xml.matchAll(opening)];
   return starts.map((start, d) => {
     const body = xml.slice(start.index + start[0].length, starts[d + 1]?.index);
     const lines: PrintedLine[] = [];
     let card: string | undefined;
-    for (const [, milestone, n, inner] of body.matchAll(/<milestone unit="card" n="([^"]+)"\/>|<l\b[^>]*?\bn="([^"]+)"[^>]*>([\s\S]*?)<\/l>/gu)) {
+    for (const { groups } of body.matchAll(unit === "line" ? VERSE : SECTION)) {
+      const { card: milestone, n, inner, indent } = groups!;
       if (milestone) {
         card = milestone;
         continue;
       }
+      if (indent) card = n;
       let text = "";
       const supplied: boolean[] = [];
       let adding = false;
@@ -71,7 +80,7 @@ export function perseusDivisions(xml: string, subtype: string): { n: string; lin
   });
 }
 
-/** A passage of the text, aligned to LASLA as a whole: a paragraph of a long poem, or a poem of a book of them. */
+/** A passage of the text, aligned to LASLA as a whole: a paragraph of a long poem, a poem of a book of them, a chapter. */
 export interface Passage {
   /** What its lines are cited under ("1" of Lucretius 1.146, "14a" of Catullus 14a.1): a row id is prefix.line. */
   prefix: string;
@@ -80,7 +89,7 @@ export interface Passage {
   tokens: readonly LaslaToken[];
 }
 
-export interface TranslatedVerseWork {
+export interface TranslatedWork {
   info: WorkInfo;
   passages: readonly Passage[];
   /** LASLA's source, whose readings tell another word from a respelling. */
@@ -89,6 +98,8 @@ export interface TranslatedVerseWork {
   english: string;
   /** Prefix of the English's unit and note keys. */
   noteKey: string;
+  /** Prose: each line is a section, and the sections the edition indents open paragraphs. */
+  prose?: true;
 }
 
 /** The line's number for margins and ranges: 860 for "860a", 12 for LASLA's "12*". */
@@ -97,7 +108,7 @@ export const lineNumber = (n: string): number => Number.parseInt(n, 10);
 /** A printed line as text and words: each word by its index into the passage's printed words. */
 type LineParts = (string | number)[];
 
-export async function buildTranslatedVerse(work: TranslatedVerseWork, annotator: LatinAnnotator): Promise<{ work: Work; summary: string }> {
+export async function buildTranslated(work: TranslatedWork, annotator: LatinAnnotator): Promise<{ work: Work; summary: string }> {
   const { info, passages, noteKey } = work;
   const english = parseTranslation(await Bun.file(work.english).text(), `${info.abbr} (English)`);
   // The work's own readings of each written form tell a respelling from another word (sunt for LASLA's sint).
@@ -134,7 +145,7 @@ export async function buildTranslatedVerse(work: TranslatedVerseWork, annotator:
     dropped += left;
     const ids = aligned.map((word) => annotator.wordIds(word, table));
     return passage.lines.map((line, l) => ({
-      id: `${passage.prefix}.${line.n}`, n: line.n, opensPassage: l === 0,
+      id: `${passage.prefix}.${line.n}`, n: line.n, opensPassage: l === 0, opensParagraph: line.card !== undefined,
       pieces: parts[l]!.map((part): Piece => {
         if (typeof part === "string") return part;
         const { surface, supplied: isSupplied } = words[part]!;
@@ -155,12 +166,17 @@ export async function buildTranslatedVerse(work: TranslatedVerseWork, annotator:
 
   const notes: Record<string, string> = {};
   const rows = english.rows.map(({ id, paragraphs, notes: rowNotes }, r): Row => {
-    // Each run of consecutively numbered lines is a unit, so that the margin numbers lines the editor moves (Lucr.
-    // 1.15 before 14) or adds (860a) as he does.
+    // Prose: a paragraph from each section the edition indents. Verse: each run of consecutively numbered lines is a
+    // unit, so that the margin numbers lines the editor moves (Lucr. 1.15 before 14) or adds (860a) as he does.
     const la: SourceUnit[] = [];
     for (const line of lines.slice(starts[r], starts[r + 1])) {
-      const n = lineNumber(line.n);
       const unit = la.at(-1);
+      if (work.prose) {
+        if (unit && !line.opensParagraph) unit.lines.push(line.pieces);
+        else la.push({ key: `la-${line.id}`, kind: "prose", lines: [line.pieces] });
+        continue;
+      }
+      const n = lineNumber(line.n);
       if (unit && String(n) === line.n && n === unit.firstLine! + unit.lines.length) unit.lines.push(line.pieces);
       else la.push({ key: `la-${line.id}`, kind: "stanza", firstLine: n, lines: [line.pieces] });
     }
@@ -177,7 +193,7 @@ export async function buildTranslatedVerse(work: TranslatedVerseWork, annotator:
   });
   return {
     work: { slug: info.slug, rows, analyses: table.list, notes, ...(english.intro.length ? { intro: english.intro } : {}) },
-    summary: `${info.abbr}: ${lines.length} lines in ${passages.length} passages and ${rows.length} rows; words the editor supplied: ` +
+    summary: `${info.abbr}: ${lines.length} ${work.prose ? "sections" : "lines"} in ${passages.length} passages and ${rows.length} rows; words the editor supplied: ` +
       `${supplied}; LASLA tokens the text lacks: ${dropped}; translator's notes: ${Object.keys(notes).length}`,
   };
 }
