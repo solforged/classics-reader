@@ -45,6 +45,11 @@ export interface GlauxTextCollection {
    * [Longin.] Subl. 16.2), by GLAUx's "sentence.word" id: the token's form. They are left out. Every entry must be used.
    */
   SLIPS?: Readonly<Record<string, string>>;
+  /**
+   * GLAUx's tags that give a word the wrong part of speech (ἄθεος as a pronoun, Pers. 808), by GLAUx's "sentence.word"
+   * id: [GLAUx's tag, the right one]. Every entry must be used.
+   */
+  TAG_FIXES?: Readonly<Record<string, readonly [string, string]>>;
   /** GLAUx's speaker labels that misspell the edition's (παις β for Παῖς β), by label: the edition's. Every entry must be used. */
   SPEAKERS?: Readonly<Record<string, string>>;
 }
@@ -113,9 +118,10 @@ export async function glauxTextLemmas(collection: GlauxTextCollection): Promise<
 }
 
 export async function buildGlauxText(collection: GlauxTextCollection): Promise<CollectionBuild> {
-  const { LEMMA_FIXES, NO_ENTRY, SLIPS = {}, SPEAKERS = {}, noteKey } = collection;
+  const { LEMMA_FIXES, NO_ENTRY, SLIPS = {}, SPEAKERS = {}, TAG_FIXES = {}, noteKey } = collection;
   const usedFixes = new Set<string>();
   const usedSlips = new Set<string>();
+  const usedTags = new Set<string>();
   const usedSpeakers = new Set<string>();
   const lemmaTokens = new Map<string, number>();
   const counts = { tokens: 0, words: 0, divided: 0, unanalysed: 0, garbled: 0, notes: 0 };
@@ -128,6 +134,12 @@ export async function buildGlauxText(collection: GlauxTextCollection): Promise<C
       if (SLIPS[token.at] !== token.form) throw new Error(`${info.abbr}: GLAUx ${token.at} is ${token.form}, not the slip ${SLIPS[token.at]}`);
       usedSlips.add(token.at);
       return false;
+    }).map((token) => {
+      const fix = TAG_FIXES[token.at];
+      if (!fix) return token;
+      if (token.postag !== fix[0]) throw new Error(`${info.abbr}: GLAUx tags ${token.at} ${token.postag}, not ${fix[0]}`);
+      usedTags.add(token.at);
+      return { ...token, postag: fix[1] };
     });
     const english = parseTranslation(await Bun.file(work.english).text(), `${info.abbr} (English)`);
     const items = itemsOf(tokens);
@@ -231,6 +243,8 @@ export async function buildGlauxText(collection: GlauxTextCollection): Promise<C
   if (unused.length) throw new Error(`${collection.id}: LEMMA_FIXES not used: ${unused.join(", ")}`);
   const unusedSlips = Object.keys(SLIPS).filter((at) => !usedSlips.has(at));
   if (unusedSlips.length) throw new Error(`${collection.id}: SLIPS not used: ${unusedSlips.join(", ")}`);
+  const unusedTags = Object.keys(TAG_FIXES).filter((at) => !usedTags.has(at));
+  if (unusedTags.length) throw new Error(`${collection.id}: TAG_FIXES not used: ${unusedTags.join(", ")}`);
   const unusedSpeakers = Object.keys(SPEAKERS).filter((speaker) => !usedSpeakers.has(speaker));
   if (unusedSpeakers.length) throw new Error(`${collection.id}: SPEAKERS not used: ${unusedSpeakers.join(", ")}`);
   return {
