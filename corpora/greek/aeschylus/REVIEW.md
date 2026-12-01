@@ -25,5 +25,5 @@ Eight translators drafted it, four reviewers checked every line against the Gree
 
 ## Recommendations
 
-- The *Libation Bearers* and *Eumenides* are in GLAUx (`0085-006`, `0085-007`). Adding them would complete the *Oresteia*, and each needs only a `WORKS` entry and its English.
+- The *Libation Bearers* is now in the reader too: see [REVIEW-libation-bearers.md](REVIEW-libation-bearers.md). The *Eumenides* (`0085-007`) would complete the *Oresteia*.
 - West's Teubner (1990) or Page's OCT (1972) is the modern text to prefer, and Fraenkel's commentary (1950) would settle most of the doubts above.
