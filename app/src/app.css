@@ -1117,6 +1117,9 @@ mark { background: var(--hit); color: inherit; padding: 0 1px; }
 }
 
 /* ------------------------------------------------------------------ Reading Desk (3-zone) */
+/* Not inherited: toggling the outline or the word panel would otherwise re-resolve style on every node of a long text. */
+@property --outline-w { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --scholia-w { syntax: "<length>"; inherits: false; initial-value: 0px; }
 .desk {
   --outline-w: 0px;
   --scholia-w: 0px;
@@ -1293,6 +1296,12 @@ body.mode-source .desk-inner { max-width: 38rem; }
   border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
   scroll-margin-top: calc(var(--topbar-h) + 1rem);
   transition: background-color 140ms;
+  /* Rows far from the viewport are skipped by layout, style and paint, so a long work that has been scrolled through
+     costs about what the visible rows cost. The size is the content height of a typical verse row (the padding and
+     border come on top); `auto` swaps in the real height once a row has been rendered. This implies paint
+     containment: nothing in a row may draw outside its box. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 5rem;
 }
 .text.single .row,
 body.mode-source .row {
@@ -1339,18 +1348,17 @@ body.mode-source .row {
 .row.aligned > .col.source > .stanza { display: contents; }
 .row.aligned > .col.translation > .prose { margin: 0; }
 
-/* A reading column squeezed by the outline and the word margin stacks the translation under the source. In px: the
-   WebKit in Tern resolves rem in container conditions far smaller than the layout's rem, so 40rem never matched there. */
-.desk-main { container-type: inline-size; }
-@container (max-width: 640px) {
-  .row { grid-template-columns: 3.4rem minmax(0, 1fr); }
-  .row > .col.translation { grid-column: 2; margin-top: 0.55rem; }
-  /* Stacked, the pairs no longer sit side by side. */
-  .row.aligned { grid-template-rows: none; row-gap: 0; }
-  .row.aligned > * { grid-row: auto; }
-  .row.aligned > .col { display: block; }
-  .row.aligned > .col.translation > .prose:not(:last-child) { margin-bottom: 0.7rem; }
-}
+/* A reading column squeezed by the outline and the word margin (.is-narrow, set by a ResizeObserver in the reader at
+   640px; the px is deliberate, rem in container conditions resolved far smaller than the layout's rem in Tern's WebKit)
+   stacks the translation under the source. This is a class and not an @container query because every width change,
+   such as opening or closing the word panel, made WebKit re-resolve style for the whole subtree, 200 ms at 40K nodes. */
+:where(.desk-main.is-narrow) .row { grid-template-columns: 3.4rem minmax(0, 1fr); }
+:where(.desk-main.is-narrow) .row > .col.translation { grid-column: 2; margin-top: 0.55rem; }
+/* Stacked, the pairs no longer sit side by side. */
+:where(.desk-main.is-narrow) .row.aligned { grid-template-rows: none; row-gap: 0; }
+:where(.desk-main.is-narrow) .row.aligned > * { grid-row: auto; }
+:where(.desk-main.is-narrow) .row.aligned > .col { display: block; }
+:where(.desk-main.is-narrow) .row.aligned > .col.translation > .prose:not(:last-child) { margin-bottom: 0.7rem; }
 
 .bm-btn,
 .mark-known-btn {
@@ -2779,6 +2787,8 @@ dialog.fig-lightbox::backdrop {
 }
 
 @media print {
+  /* Printing must lay out every row, not just the ones near the viewport. */
+  .row { content-visibility: visible; }
   .topbar, .outline-rail, .scholia, .no-print, .chunk-bar, .work-foot { display: none !important; }
   .desk { display: block; }
   body { background: #fff; color: #000; font-size: 11pt; }

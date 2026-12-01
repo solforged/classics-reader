@@ -244,6 +244,11 @@ export async function renderWorkView(
   const loadPrevBtn = document.getElementById("load-prev-btn") as HTMLButtonElement;
   const loadNextBtn = document.getElementById("load-next-btn") as HTMLButtonElement;
 
+  // Stacks translation under source in a squeezed column (.desk-main.is-narrow in app.css); 640px = the content width.
+  const deskMain = deskEl.querySelector<HTMLElement>(".desk-main")!;
+  const narrowObs = new ResizeObserver((entries) => deskMain.classList.toggle("is-narrow", entries[0]!.contentRect.width <= 640));
+  narrowObs.observe(deskMain);
+
   applyDisplayScript(root, readerId, pack);
   markGrammar(textEl);
   if (isManuscriptReader) decorateManuscriptText(readerId, textEl, slug);
@@ -618,11 +623,37 @@ export async function renderWorkView(
 
   // The row under the reading line, two fifths down, is the one being read: progress, the outline and `k` follow it.
   const readingLineY = () => Math.max(140, window.innerHeight * 0.4);
+  let reaimToken = 0;
   /** Brings `el` just above the reading line, so the passage jumped to is the one progress and the outline then show. */
   const scrollToReadingLine = (el: HTMLElement, instant: boolean) => {
     const topbar = document.querySelector<HTMLElement>(".topbar")?.getBoundingClientRect().bottom ?? 0;
     const offset = Math.max(topbar + 16, readingLineY() - 48);
-    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: instant ? "auto" : "smooth" });
+    const behavior = instant ? "auto" : "smooth";
+    const aim = () => el.getBoundingClientRect().top + window.scrollY - offset;
+    let aimed = aim();
+    window.scrollTo({ top: aimed, behavior });
+    // Rows skipped by content-visibility are laid out at an estimated height until they are first drawn; when the rows
+    // between here and the passage get their real heights it moves, so keep re-aiming until it holds still. A newer
+    // jump or the reader scrolling by hand ends it, so it never pulls the page back from under them.
+    const token = ++reaimToken;
+    let frames = 0;
+    let still = 0;
+    let userMoved = false;
+    const onUser = () => { userMoved = true; };
+    const userEvents = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
+    for (const t of userEvents) window.addEventListener(t, onUser, { passive: true, once: true });
+    const stop = () => { for (const t of userEvents) window.removeEventListener(t, onUser); };
+    const reaim = () => {
+      if (unmounted || userMoved || token !== reaimToken || ++frames > 90) return stop();
+      const now = aim();
+      if (Math.abs(now - aimed) > 1) {
+        aimed = now;
+        still = 0;
+        window.scrollTo({ top: aimed, behavior });
+      } else if (++still >= 15) return stop();
+      requestAnimationFrame(reaim);
+    };
+    requestAnimationFrame(reaim);
   };
 
   // Jump to any citation in the current work (re-windowing if outside loaded range).
@@ -1060,6 +1091,7 @@ export async function renderWorkView(
     unwireTopbar();
     unwireManuscript?.();
     nextObs.disconnect();
+    narrowObs.disconnect();
     window.removeEventListener("scroll", onScroll);
     document.removeEventListener("keydown", onDeskKey);
     document.removeEventListener("selectionchange", scheduleSelUpdate);
