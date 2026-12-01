@@ -3,7 +3,7 @@
 person). Each "## 1.<line>" heading opens a row beside the Latin lines from that line to the next heading's;
 "> " paragraphs are notes. Review notes: REVIEW.md. -->
 
-This prose translation was drafted for this reader from the Latin text of book 1 that the Perseus Digital Library gives, row by row, so that each paragraph of English renders the run of lines beside it; where a sentence runs over a row's last line, the English breaks off with it.
+This prose translation was drafted for this reader from the Latin text of book 1 that the Perseus Digital Library gives, row by row, so that each paragraph of English renders the run of lines beside it; where a sentence runs over a row’s last line, the English breaks off with it.
 
 Lucretius never uses the Greek word “atom,” and neither does the translation: *primordia* are “first-beginnings,” *corpora prima* “first bodies,” *semina rerum* “seeds of things,” *inane* “void.” *Religio* is “religion,” but in the sense of fear-ridden cult. Epicurus, whom the poem praises but does not name, is “a man of Greece.”
 
@@ -239,7 +239,7 @@ Besides, why should anyone do away with everything and wish to leave only the na
 
 ## 1.705
 
-Therefore those who have thought that the matter of things is fire, and that the whole sum can consist of fire; and those who have set up air as the beginning from which things are generated, or who have supposed that water by itself fashions things, or that earth creates all things and turns into the natures of all things—these seem to have wandered far indeed from the truth. Add also those who double the first-beginnings of things, joining air to fire and earth to water, and those who think that all things can grow out of four things—fire, earth, breath and rain. Foremost of these is Empedocles of Acragas, whom the three-cornered island bore within its shores, around which the Ionian sea, flowing in great windings, sprays brine from its grey-green waves, and a narrow strait with its rushing water divides the shores of Aeolian lands from its borders. Here is vast Charybdis, and here the rumblings of Etna threaten that the wrath of its flames is gathering again, to vomit once more out of its throat the fire's force burst forth, and to hurl again to the sky the lightning flashes of flame.
+Therefore those who have thought that the matter of things is fire, and that the whole sum can consist of fire; and those who have set up air as the beginning from which things are generated, or who have supposed that water by itself fashions things, or that earth creates all things and turns into the natures of all things—these seem to have wandered far indeed from the truth. Add also those who double the first-beginnings of things, joining air to fire and earth to water, and those who think that all things can grow out of four things—fire, earth, breath and rain. Foremost of these is Empedocles of Acragas, whom the three-cornered island bore within its shores, around which the Ionian sea, flowing in great windings, sprays brine from its grey-green waves, and a narrow strait with its rushing water divides the shores of Aeolian lands from its borders. Here is vast Charybdis, and here the rumblings of Etna threaten that the wrath of its flames is gathering again, to vomit once more out of its throat the fire’s force burst forth, and to hurl again to the sky the lightning flashes of flame.
 
 > *Empedocles*: of Acragas (Agrigento) in Sicily, “the three-cornered island” (*triquetris*), fifth-century philosopher-poet who posited four “roots”—fire, air, water, earth. Lucretius praises him warmly, yet rejects his system. *Anima* in 715 is “breath” or air.
 
@@ -247,7 +247,7 @@ Therefore those who have thought that the matter of things is fire, and that the
 
 Though this great land seems in many ways to be wondered at by the nations of mankind and is said to be worth seeing, rich in good things and fortified by a great force of men, it seems nevertheless to have held within it nothing more glorious than this man, nothing more holy, wonderful and dear. Indeed the songs of his godlike heart cry aloud and set forth his splendid discoveries, so that he hardly seems to have been born of mortal stock.
 
-Yet he and those lesser men we mentioned above, though they were far, far inferior in many respects, and though in making many fine and godlike discoveries they gave answers as from the sanctuary of the heart, more holy and on much surer reasoning than the Pythia who speaks from Phoebus's tripod and laurel, nevertheless made a wreck of things in the matter of first-beginnings, and there, great men, fell heavily with a great fall.
+Yet he and those lesser men we mentioned above, though they were far, far inferior in many respects, and though in making many fine and godlike discoveries they gave answers as from the sanctuary of the heart, more holy and on much surer reasoning than the Pythia who speaks from Phoebus’s tripod and laurel, nevertheless made a wreck of things in the matter of first-beginnings, and there, great men, fell heavily with a great fall.
 
 ## 1.742
 
