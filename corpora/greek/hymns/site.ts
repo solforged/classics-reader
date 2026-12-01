@@ -1,0 +1,39 @@
+// The Homeric Hymns: the Hymn to Demeter, in Greek (Evelyn-White's text as GLAUx gives it, with the Perseus treebank's
+// hand annotation) beside the reader's own English, an episode or speech per row. A collection of the Ancient Greek
+// reader (corpora/greek/site.ts).
+import type { Collection } from "../../../src/sites/types";
+
+const GROUPS = ["Homeric Hymns"] as const;
+
+export const hymns: Collection = {
+  info: {
+    id: "hymns",
+    title: "Homeric Hymns",
+    subtitle: "Ὁμηρικοὶ ὕμνοι · Εἰς Δημήτραν · the Hymn to Demeter",
+    notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
+  },
+  groups: GROUPS,
+  credits: "Homeric Hymns: Hugh G. Evelyn-White’s text (Loeb, 1914), public domain, as the Perseus Digital Library gives " +
+    "it, tokenized by GLAUx 2.1 with the Perseus treebank’s annotation " +
+    '(<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>); the English is the reader’s own ' +
+    "AI-assisted draft, awaiting review.",
+  works: [
+    {
+      slug: "hymn-to-demeter",
+      abbr: "h.Cer.",
+      title: "Hymn to Demeter",
+      english: "The Hymn to Demeter",
+      summary: "Hades carries off Persephone with Zeus’s consent. Demeter searches the earth, learns the truth from " +
+        "Helios, and in disguise nurses the infant Demophoön at Eleusis. Revealed, she has a temple built, withholds " +
+        "the harvest until Zeus yields, and wins her daughter back for two-thirds of the year; then she teaches the " +
+        "Mysteries.",
+      collection: "hymns",
+      group: GROUPS[0],
+      levels: [{ name: "Line" }],
+      sources: {
+        grc: "Perseus (Evelyn-White, 1914); annotation: Perseus treebank in GLAUx 2.1, by hand (CC BY-SA 4.0)",
+        en: "The reader’s own draft (AI-assisted, 2026)",
+      },
+    },
+  ],
+};

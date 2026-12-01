@@ -13,6 +13,8 @@ import * as hesiod from "./hesiod/build";
 import { SOURCES as HESIOD } from "./hesiod/sources";
 import * as homer from "./homer/build";
 import { SOURCES as HOMER } from "./homer/sources";
+import * as hymns from "./hymns/build";
+import { SOURCES as HYMNS } from "./hymns/sources";
 import * as longinus from "./longinus/build";
 import { SOURCES as LONGINUS } from "./longinus/sources";
 import * as marcus from "./marcus/build";
@@ -43,6 +45,7 @@ export interface CollectionSource {
 export const COLLECTIONS: readonly CollectionSource[] = [
   { id: "homer", sources: HOMER, lemmas: homer.lemmas, build: homer.build },
   { id: "hesiod", sources: HESIOD, lemmas: hesiod.lemmas, build: hesiod.build },
+  { id: "hymns", sources: HYMNS, lemmas: hymns.lemmas, build: hymns.build },
   { id: "pindar", sources: PINDAR, lemmas: pindar.lemmas, build: pindar.build },
   { id: "sophocles", sources: SOPHOCLES, lemmas: sophocles.lemmas, build: sophocles.build },
   { id: "herodotus", sources: HERODOTUS, lemmas: herodotus.lemmas, build: herodotus.build },
