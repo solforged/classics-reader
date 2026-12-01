@@ -3,8 +3,9 @@
 //
 // Only Bogdanov's own text is translated: the 1989 edition's foreword, biographical sketch, commentary, index and
 // bibliography, the editors' notes among the footnotes (see EDITORIAL_NOTES), the preface to the posthumous second
-// edition of Part III (by his followers), and Book 2's memorial pieces (Bogdanov's 1918 essay on Marx, Bukharin's
-// funeral speech, Takhtajan's essay), which are not part of Tektology, stay out.
+// edition of Part III (by his followers), and the tributes at the end of Book 2 (Bukharin's funeral speech,
+// Takhtajan's essay) stay out. Bogdanov's 1918 essay on Marx, which Book 2 prints before them, is in, though it is not
+// part of Tektology.
 import { join } from "node:path";
 import { cacheDir } from "../../scripts/core/fetch";
 import { decodeFb2Zip, type Fb2Block, type Fb2Chapter, parseFb2Chapter } from "./lib/fb2";
@@ -16,7 +17,7 @@ export interface TektologyWork {
   slug: string;
   /**
    * The work's key in its unit ids ("t3-1", "ta1-1", "tp1-1"): the chapter number, or "a" and an appendix's number,
-   * or "p" and a preface's number.
+   * or "p" and a preface's number; "m" is the essay on Marx.
    */
   key: string;
   /** FB2 file (a key of SOURCES) and the opening words of the work's title in it. */
@@ -52,6 +53,8 @@ export const TEKTOLOGY_WORKS: readonly TektologyWork[] = [
   { slug: "tektology-9", key: "9", file: "tektologiya-2.fb2.zip", prefix: "Глава IX." },
   // Book 2's appendix, Bogdanov's reply to N. Karev and I. Vainshtein (1927–1928).
   { slug: "tektology-appendix-5", key: "a5", file: "tektologiya-2.fb2.zip", prefix: "НАУКА И РАССУЖДАТЕЛЬСТВО" },
+  // Bogdanov's essay for the centenary of Marx's birth (1918), printed at the end of Book 2.
+  { slug: "tektology-marx", key: "m", file: "tektologiya-2.fb2.zip", prefix: "А. Богданов ПАМЯТИ ВЕЛИКОГО УЧИТЕЛЯ" },
 ];
 
 /** A tagging unit: one part (FB2 innermost section) of a work, "t1-3" = Chapter 1, part 3, "ta1-1" = Appendix 1. */
@@ -767,6 +770,13 @@ const FIXES: Readonly<Record<string, readonly (readonly [number | string, string
     ["n140", "Missed footnotetext", "Философия живого опыта. С. 199."],
     ["n143", "Pssim", "Passim"],
   ],
+  // The essay on Marx, collated with traumlibrary, which has every reading below.
+  "tektology-marx": [
+    [3, "живая идея..", "живая идея…"],
+    [13, "Маркс — мыслитель", "Маркс-мыслитель"],
+    [15, "шире» чем", "шире, чем"],
+    [23, "Идите дальше?", "Идите дальше!"],
+  ],
 };
 
 /**
@@ -890,6 +900,9 @@ const SOURCE_FIXES: Readonly<Partial<Record<TektologyWork["file"], readonly (rea
     ["кто‑то его обвинил;</p><p>но никто другой", "кто‑то его обвинил; но никто другой"],
     ["основной фокус:</p><p>стремление уничтожить", "основной фокус: стремление уничтожить"],
     ["противоположность действию;</p><p>таким образом", "противоположность действию; таким образом"],
+    // The essay on Marx, paragraphs broken at a page end.
+    ["злоупотребление силою;</p><p>что кажется свободою", "злоупотребление силою; что кажется свободою"],
+    ["основал в Германии;</p><p>сам он очутился", "основал в Германии; сам он очутился"],
   ],
 };
 

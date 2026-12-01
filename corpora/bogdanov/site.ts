@@ -1,6 +1,7 @@
 // Bogdanov: Alexander Bogdanov's philosophical and organizational works in Russian beside new parallel
 // English translations: Empiriomonism (Books I–III, 1904–1906), beginning with Book I, Essay 1, and Tektology (the
-// third edition, 1925–1929), complete: Bogdanov's prefaces, Chapters I–IX and the appendices of both books.
+// third edition, 1925–1929), complete: Bogdanov's prefaces, Chapters I–IX and the appendices of both books, with his
+// 1918 essay on Marx, which the edition prints at the end of Book 2.
 //
 // Structure. One collection per major work. Each Empiriomonism essay is one work, cited Book.Essay.Paragraph
 // ("Emp. 1.1.12" = Book I, Essay 1, Paragraph 12), with sections headed by their Roman numerals. Each Tektology chapter
@@ -399,6 +400,21 @@ export const site: ReaderSite = {
         "without them objections become word-play. He takes Karev’s premises apart one field at a time and answers " +
         "the report of his own ideological death. Under “Clerical Critics” he turns on Johann Plenge’s German review " +
         "and on I. Vainshtein’s book, issued with A. M. Deborin’s preface.",
+      collection: "tektology",
+      group: TEKT_BOOK_TWO,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: { ru: TEKT_RUSSIAN, en: TEKT_ENGLISH },
+    },
+    {
+      slug: "tektology-marx",
+      abbr: "Marx",
+      title: "Памяти великого учителя. Маркс и его дело",
+      english: "In Memory of the Great Teacher: Marx and His Cause (1918)",
+      summary: "Bogdanov’s essay for the centenary of Marx’s birth, which the 1989 edition prints at the end of Book 2. " +
+        "As Copernicus made astronomy simple by ceasing to look from the Earth, Marx transformed " +
+        "social science by looking at society from the standpoint of the working class. Bogdanov follows Marx the " +
+        "organizer through the defeats of 1848 and of the First International to the hope of a Third, and presents " +
+        "him as the model of a new type, uniting creative thought and creative practice.",
       collection: "tektology",
       group: TEKT_BOOK_TWO,
       levels: [{ name: "Paragraph", list: true, opening: true }],
