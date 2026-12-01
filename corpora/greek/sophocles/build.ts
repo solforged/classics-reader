@@ -20,12 +20,13 @@ const SOPHOCLES: GlauxTextCollection = {
     "νήλιπος": "νηλίπους", "ἐξεφίστημι": "ἐξεπίσταμαι", "διασκεδάω": "διασκεδάννυμι", "ἐπινίζω": "ἐπινίσσομαι",
     "τηλικόσς": "τηλικόσδε", "τήλικαισδος": "τηλικόσδε", "τοσήνς": "τοσόσδε", "τείθημι": "πείθω",
     "ἐξανασχάω": "ἐξανέχω", "χά̓ς": "ἕτερος", "χᾶ̓ς": "ἕτερος", "σχέθω%": "ἔχω", "διάζω": "διάγω",
-    "ἐξαφοράω": "ἐξοράω",
+    "ἐξαφοράω": "ἐξοράω", "προσβλώσκω": "βλώσκω",
   },
   NO_ENTRY: {
     "διαπωτάομαι": "“flies abroad” (OT 1310): a compound of πωτάομαι neither dictionary lists",
     "αὐτόπετρος": "“of natural rock” (OC 192): neither dictionary lists it",
     "ἡλιοστεγής": "“shading from the sun” (OC 313): neither dictionary lists it",
+    "ἐρίβοια": "Eriboea, Ajax’s mother (Aj. 569): the dictionaries list her only under the adjective",
   },
 };
 
