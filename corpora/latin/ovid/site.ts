@@ -1,5 +1,5 @@
-// Ovid: book 6 of the Metamorphoses, in Latin (Magnus's text with LASLA's annotation) beside the reader's own English,
-// an episode or speech per row.
+// Ovid: books 6 and 10 of the Metamorphoses, in Latin (Magnus's text with LASLA's annotation) beside the reader's own
+// English, an episode or speech per row.
 import type { Collection } from "../../../src/sites/types";
 
 const GROUPS = ["Metamorphoses"] as const;
@@ -22,6 +22,21 @@ export const ovid: Collection = {
     summary: "Arachne challenges Minerva at the loom and becomes a spider; Niobe boasts against Latona and loses her " +
       "children to Apollo and Diana; the Lycian peasants become frogs; Marsyas is flayed; Tereus rapes Philomela, and " +
       "Procne’s revenge ends in three birds; Boreas carries off Orithyia.",
+    collection: "ovid",
+    group: GROUPS[0],
+    levels: [{ name: "Book" }, { name: "Line" }],
+    sources: {
+      la: "Magnus (1892); annotation LASLA (CC BY-NC-SA 4.0)",
+      en: "The reader’s own draft (AI-assisted, 2026)",
+    },
+  }, {
+    slug: "metamorphoses-10",
+    abbr: "Ov. Met. 10",
+    title: "Metamorphoses, book 10",
+    english: "The songs of Orpheus",
+    summary: "Orpheus loses Eurydice twice, then sings to the trees and beasts of Thrace: Cyparissus and Hyacinthus, the " +
+      "Cerastae and the Propoetides, Pygmalion and his statue, Myrrha’s love for her father, and Venus’ love for Adonis, " +
+      "with her tale of Atalanta and Hippomenes.",
     collection: "ovid",
     group: GROUPS[0],
     levels: [{ name: "Book" }, { name: "Line" }],
