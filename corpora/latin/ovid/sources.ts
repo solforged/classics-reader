@@ -1,4 +1,4 @@
-// Pinned sources of Ovid in the Latin reader: books 6, 7, 10 and 11 of the Metamorphoses.
+// Pinned sources of Ovid in the Latin reader: books 6, 7, 10, 11 and 14 of the Metamorphoses.
 //
 // LASLA (Université de Liège), lemmatized and tagged, as CIRCSE converted it to CoNLL-U: CC BY-NC-SA 4.0. Release v1.0.1.
 // LASLA's file of book 10 holds book 9 as well, and its file of book 11 holds books 7 and 14.
@@ -13,6 +13,7 @@ const LASLA_BOOKS = {
   7: ["OvMETAM071114", "850780ae6e1cdb88b735b9e728a4e4cc41df7df9c957f764afc14ba5c78a2c2b"],
   10: ["OvMETAM0910", "b0f520aba71facb4b5914a0c321a2327d198a9e1446b9b1a180740fcc0e907ea"],
   11: ["OvMETAM071114", "850780ae6e1cdb88b735b9e728a4e4cc41df7df9c957f764afc14ba5c78a2c2b"],
+  14: ["OvMETAM071114", "850780ae6e1cdb88b735b9e728a4e4cc41df7df9c957f764afc14ba5c78a2c2b"],
 } as const satisfies Record<number, readonly [string, string]>;
 
 export type OvidBook = keyof typeof LASLA_BOOKS;
