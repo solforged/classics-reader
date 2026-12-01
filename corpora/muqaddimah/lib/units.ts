@@ -5,7 +5,7 @@
 // other, so a row cannot be missing or repeated on either side. data/notes.tsv, if there is one, holds the notes.
 import { join } from "node:path";
 import { OPENITI, UNITS, UNITS_SHA, type MuqUnit } from "../sources";
-import { readPinned } from "./pins";
+import { readPinned } from "../../../scripts/core/pins";
 
 export const DATA = join(import.meta.dir, "..", "data");
 

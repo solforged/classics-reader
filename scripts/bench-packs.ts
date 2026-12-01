@@ -9,7 +9,7 @@
 //   bun scripts/bench-packs.ts --level 22          test another zstd compression level (default: 19)
 import { Database } from "bun:sqlite";
 import { existsSync } from "node:fs";
-import { mkdtemp, readdir, rm } from "node:fs/promises";
+import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
@@ -36,6 +36,7 @@ import {
   corpusDictionaryIds,
   mergeDictRecords,
   mergeParadigmRecords,
+  readShardDir,
   sliceCollectionData,
   splitDictRecords,
   splitParadigmRecords,
@@ -61,17 +62,6 @@ const targets: ReaderId[] = requested.length
 if (!targets.length) {
   console.error("No built readers found under generated/. Run `READER=<id> bun run data` first.");
   process.exit(1);
-}
-
-async function readShardDir<T>(dir: string): Promise<Map<string, T>> {
-  const out = new Map<string, T>();
-  if (!existsSync(dir)) return out;
-  const files = (await readdir(dir)).filter((name) => name.endsWith(".json")).sort();
-  for (const name of files) {
-    const rec = (await Bun.file(join(dir, name)).json()) as Record<string, T>;
-    for (const [k, v] of Object.entries(rec)) out.set(k, v);
-  }
-  return out;
 }
 
 const fmtMB = (b: number) => `${(b / 1e6).toFixed(2).padStart(6)}M`;

@@ -21,6 +21,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import type { CatalogReader, PackCatalog } from "../src/lib/pack-codec";
 import { ROOT } from "./core/outputs";
+import { sha256 } from "./core/pins";
 
 const PACK_CACHE_CONTROL = "public, max-age=31536000, immutable";
 const CATALOG_CACHE_CONTROL = "public, max-age=0, must-revalidate";
@@ -42,12 +43,6 @@ export function collectCatalogPackFiles(catalog: PackCatalog): string[] {
   }
   return [...files].sort();
 }
-
-const sha256Hex = (data: string | Uint8Array): string => {
-  const h = new Bun.CryptoHasher("sha256");
-  h.update(data);
-  return h.digest("hex");
-};
 
 const hmacBytes = (key: string | Uint8Array, msg: string): Uint8Array => {
   const h = new Bun.CryptoHasher("sha256", key);
@@ -90,7 +85,7 @@ export function signS3Put(opts: SignPutOptions): { url: string; headers: Record<
   const iso = now.toISOString().replace(/[:-]|\.\d{3}/g, "");
   const amzDate = iso;
   const dateStamp = iso.slice(0, 8);
-  const payloadHash = sha256Hex(opts.body);
+  const payloadHash = sha256(opts.body);
 
   const canonicalHeaders = [
     `cache-control:${opts.cacheControl}`,
@@ -110,7 +105,7 @@ export function signS3Put(opts: SignPutOptions): { url: string; headers: Record<
   ].join("\n");
 
   const scope = `${dateStamp}/${region}/s3/aws4_request`;
-  const stringToSign = ["AWS4-HMAC-SHA256", amzDate, scope, sha256Hex(canonicalRequest)].join("\n");
+  const stringToSign = ["AWS4-HMAC-SHA256", amzDate, scope, sha256(canonicalRequest)].join("\n");
   const kDate = hmacBytes(`AWS4${opts.secretAccessKey}`, dateStamp);
   const kRegion = hmacBytes(kDate, region);
   const kService = hmacBytes(kRegion, "s3");

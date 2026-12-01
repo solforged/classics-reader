@@ -38,6 +38,7 @@ import { formatClementine, type ClementineVerse } from "../lib/clementine";
 import { parseVpl } from "../lib/vpl";
 import { CLEMENTINE, DOUAY, MODEL } from "../sources";
 import { LEMMAS } from "./lemmas";
+import { sha256 } from "../../../scripts/core/pins";
 
 const API = "https://lindat.mff.cuni.cz/services/udpipe/api/process";
 /** Words in a request to UDPipe at most, unless one verse has more. */
@@ -311,7 +312,7 @@ async function udpipe(lines: readonly string[]): Promise<string[][][]> {
       words += lines[end++]!.split(" ").length;
     }
     const input = lines.slice(start, end).join("\n");
-    const answer = Bun.file(join(ANSWERS, `${new Bun.CryptoHasher("sha256").update(`${MODEL}\n${input}`).digest("hex")}.conllu`));
+    const answer = Bun.file(join(ANSWERS, `${sha256(`${MODEL}\n${input}`)}.conllu`));
     let result: string;
     if (await answer.exists()) result = await answer.text();
     else {

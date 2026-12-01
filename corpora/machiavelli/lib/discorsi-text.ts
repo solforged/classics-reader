@@ -31,7 +31,7 @@ import { ROOT } from "../../../scripts/core/outputs";
 import { zipMember } from "../../../scripts/core/zip";
 import { DISCORSI_CACHE, DISCORSI_SECTIONS, DISCORSI_SHA, DISCORSI_SOURCE, DISCORSI_UNITS, type DiscorsiFix, type DiscorsiKind } from "../discorsi-sources";
 import { DATA } from "./align";
-import { readPinned, sha256 } from "./pins";
+import { readPinned, sha256 } from "../../../scripts/core/pins";
 
 /** The vendored files, <kind>/<name>.<extension>. */
 export const DISCORSI_DATA = join(DATA, "discorsi");

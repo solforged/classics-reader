@@ -8,6 +8,7 @@ import { cacheDir, fetchPinned, keepWiktionary } from "../../scripts/core/fetch"
 import { spelling } from "./lib/lemmas";
 import { parseTags } from "./lib/tags";
 import { KAIKKI_ES_URL, KAIKKI_URL, MIRRORS, PIDAL_SHA, SOURCES, TAGS_SHA, WIKTIONARY_ES_SHA, WIKTIONARY_SHA } from "./sources";
+import { sha256 } from "../../scripts/core/pins";
 
 export const CACHE = cacheDir("spanish");
 export const PIDAL = join(import.meta.dir, "data", "pidal.txt");
@@ -15,14 +16,12 @@ export const TAGS = join(import.meta.dir, "data", "tags.tsv");
 export const WIKTIONARY = join(import.meta.dir, "data", "wiktionary.jsonl");
 export const WIKTIONARY_ES = join(import.meta.dir, "data", "wiktionary-es.jsonl");
 
-const sha256 = async (path: string) => new Bun.CryptoHasher("sha256").update(await Bun.file(path).bytes()).digest("hex");
-
 if (import.meta.main) {
   const force = process.argv.includes("--force");
   const kaikki = process.argv.includes("--kaikki");
   await fetchPinned({ reader: "spanish", sources: SOURCES, mirrors: MIRRORS }, force);
   for (const [path, sha] of [[PIDAL, PIDAL_SHA], [TAGS, TAGS_SHA]] as const) {
-    const actual = await sha256(path);
+    const actual = sha256(await Bun.file(path).bytes());
     if (actual !== sha) throw new Error(`${path}: SHA-256 ${actual}, expected ${sha}`);
     console.log(`checked ${path.slice(join(import.meta.dir, "../..").length + 1)}`);
   }

@@ -6,7 +6,7 @@
 // Couplets are numbered through the story from 1, in Ganjoor's order (the CoNLL-U's sent_id), and within their section
 // (k), which with the section is the reader's citation: Soh. 5.12 is sh5's twelfth couplet, as on ganjoor.net.
 import { join } from "node:path";
-import { readPinned } from "./pins";
+import { readPinned } from "../../../scripts/core/pins";
 import { GANJOOR, SECTIONS, type Section } from "../sources";
 
 export interface Couplet {

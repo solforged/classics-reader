@@ -30,10 +30,11 @@ import { STEINGASS_ALIASES } from "./lib/aliases";
 import { parseSection, type CoupletAnnotation } from "./lib/conllu";
 import { coupletText, readCouplets, readTitles } from "./lib/ganjoor";
 import { scanCouplet } from "./lib/meter";
-import { readPinned } from "./lib/pins";
+import { readPinned } from "../../scripts/core/pins";
 import { parseWarner, type WarnerParagraph } from "./lib/warner";
 import { site } from "./site";
 import { CONLLU_SHA, DERIVED, SECTIONS, WIKTIONARY_SHA, type Section } from "./sources";
+import { esc } from "../../scripts/core/html";
 
 /**
  * Share of the words that are not names whose lemma must have a Steingass or Wiktionary entry: a floor under the
@@ -138,8 +139,6 @@ function pieces(annotation: CoupletAnnotation, table: AnalysisTable): Piece[] {
   if (shown !== annotation.vocalized) throw new Error(`Couplet ${annotation.n}: the pieces rebuild ${JSON.stringify(shown)}`);
   return out;
 }
-
-const esc = (text: string) => text.replace(/&/gu, "&amp;").replace(/</gu, "&lt;").replace(/>/gu, "&gt;");
 
 const works: Work[] = SECTIONS.map((section: Section, s) => {
   const table = new AnalysisTable();

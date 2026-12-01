@@ -14,11 +14,10 @@ import { alignPath, cover, DATA, parseBeads, parseSentences, placeEnglish, prose
 import type { Annotator } from "./lib/annotate";
 import { paragraphFile, parseUnit, type Sentence } from "./lib/conllu";
 import { assertFromGutenberg } from "./lib/gutenberg";
-import { sha256 } from "./lib/pins";
+import { sha256 } from "../../scripts/core/pins";
 import { titleCase } from "./lib/title";
 import { chapterOf, PRINCE_CONLLU_SHA, PRINCE_TEXT, PRINCE_UNITS, type PrinceUnit } from "./sources";
-
-const esc = (text: string): string => text.replace(/&/gu, "&amp;").replace(/</gu, "&lt;").replace(/>/gu, "&gt;");
+import { esc } from "../../scripts/core/html";
 
 /**
  * Ricci's all-caps heading as a title (lib/title.ts). A chapter is "Chapter I. The Various Kinds…"; the dedication's

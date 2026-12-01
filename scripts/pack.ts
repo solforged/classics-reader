@@ -28,6 +28,7 @@ import {
   mergeDictRecords,
   mergeParadigmRecords,
   PACK_SCHEMA_VERSION,
+  readShardDir,
   sliceCollectionData,
   splitDictRecords,
   splitParadigmRecords,
@@ -38,17 +39,6 @@ import {
   type CatalogReader,
 } from "./core/pack";
 import type { LemmaStat, Work } from "./core/types";
-
-async function readShardDir<T>(dir: string): Promise<Map<string, T>> {
-  const out = new Map<string, T>();
-  if (!existsSync(dir)) return out;
-  const files = (await readdir(dir)).filter((name) => name.endsWith(".json")).sort();
-  for (const name of files) {
-    const rec = (await Bun.file(join(dir, name)).json()) as Record<string, T>;
-    for (const [key, value] of Object.entries(rec)) out.set(key, value);
-  }
-  return out;
-}
 
 const fmtMB = (bytes: number) => `${(bytes / 1e6).toFixed(2).padStart(6)} MB`;
 

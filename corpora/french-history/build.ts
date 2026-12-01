@@ -11,6 +11,7 @@ import { englishHeadings, site } from "./site";
 import { htmlFile, TOMES, tomeNumbers } from "./sources";
 import { extractVolume, layouts } from "./volume";
 import { dict, glosses } from "./words";
+import { sha256 } from "../../scripts/core/pins";
 
 const data = join(import.meta.dir, "data");
 const dataFiles = (await readdir(data)).filter(file => file.endsWith(".json"));
@@ -18,7 +19,7 @@ const works: Work[] = [];
 for (const tome of tomeNumbers) {
   const file = htmlFile(tome);
   const bytes = await Bun.file(join(cacheDir(site.id), file)).bytes();
-  const sha = new Bun.CryptoHasher("sha256").update(bytes).digest("hex");
+  const sha = sha256(bytes);
   if (sha !== TOMES[tome].sha) throw new Error(`${file}: SHA-256 ${sha}, expected ${TOMES[tome].sha}; check the edition before rebuilding`);
   // Older transcriptions declare ISO-8859-1.
   const charset = /<meta[^>]*charset=([\w-]+)/iu.exec(new TextDecoder("ascii").decode(bytes.subarray(0, 1024)))?.[1] ?? "utf-8";

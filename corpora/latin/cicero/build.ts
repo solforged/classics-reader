@@ -9,10 +9,10 @@ import { cached, type CollectionBuild } from "../common";
 import { repairEnglish } from "./alignment";
 import { parseSections } from "./lib/perseus";
 import { laslaFile, perseusFile, WORKS } from "./sources";
+import { esc } from "../../../scripts/core/html";
 
 const read = cached("cicero");
 const readWork = async (work: (typeof WORKS)[number]) => repairLasla(await read(laslaFile(work)));
-const esc = (text: string) => text.replace(/&/gu, "&amp;").replace(/</gu, "&lt;").replace(/>/gu, "&gt;");
 
 export async function words(): Promise<LaslaWord[]> {
   const corpus: LaslaWord[] = [];

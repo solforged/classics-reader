@@ -9,11 +9,11 @@
 // kaikki.org has deprecated its Arabic file (no complete archived copy exists), so --kaikki can fail once the file is gone; a
 // build never needs it. If the dump is already in the cache (or MUQ_KAIKKI names a copy), --kaikki checks that
 // copy against the pin instead of downloading it.
-import { createHash } from "node:crypto";
 import { copyFile, exists, mkdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { cacheDir, download, downloadToFile, verifyFile } from "../../scripts/core/fetch";
 import { ROOT } from "../../scripts/core/outputs";
+import { sha256 } from "../../scripts/core/pins";
 import { CONLLU_SHA, DERIVED, KAIKKI, LANE, OPENITI, UNITS, UNITS_SHA, WIKTIONARY_SHA } from "./sources";
 import { deriveWiktionary } from "./tools/extract";
 
@@ -22,8 +22,6 @@ export const DATA = join(ROOT, "corpora", "muqaddimah", "data");
 
 /** A file fetch.ts left in the cache. */
 export const readCached = (rel: string): Promise<string> => Bun.file(join(CACHE, rel)).text();
-
-const sha256 = (data: Uint8Array): string => createHash("sha256").update(data).digest("hex");
 
 async function cached(rel: string): Promise<boolean> {
   const hit = await exists(join(CACHE, rel));
@@ -52,12 +50,6 @@ async function fetchLane(): Promise<void> {
   console.log(`fetched muqaddimah/${DERIVED.lane}/ (Lane's Lexicon, ${LANE.credit})`);
 }
 
-async function fileSha(path: string): Promise<string> {
-  const hash = createHash("sha256");
-  for await (const chunk of Bun.file(path).stream()) hash.update(chunk);
-  return hash.digest("hex");
-}
-
 /** The vendored files against their pins. */
 export async function checkVendored(): Promise<void> {
   const files: [string, string][] = [
@@ -66,7 +58,7 @@ export async function checkVendored(): Promise<void> {
     ...UNITS.map((unit): [string, string] => [join(DATA, "conllu", `${unit}.conllu`), CONLLU_SHA[unit]!]),
   ];
   for (const [path, sha] of files) {
-    const actual = await fileSha(path);
+    const actual = sha256(await Bun.file(path).bytes());
     if (actual !== sha) throw new Error(`${path.slice(ROOT.length + 1)}: SHA-256 ${actual}, pin ${sha}; copy the reviewed file in and run tools/pins.ts`);
   }
   console.log(`checked ${files.length} vendored files against sources.ts`);

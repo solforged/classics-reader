@@ -16,6 +16,7 @@
 // and a page's vocalization can differ from them, so the second kind of match exists, and `lookup` says which it used.
 import type { Article, ArticleSection, Sense } from "../../../src/lib/dict";
 import { sameShape, skeleton, spellings, vocalKey } from "./keys";
+import { esc } from "../../../scripts/core/html";
 
 export interface WiktSense {
   glosses: string[];
@@ -226,8 +227,6 @@ export const formatExtract = (extract: WiktionaryExtract): string =>
 
 // ---------------------------------------------------------------------------------------------------------------
 // Articles
-
-const esc = (text: string): string => text.replace(/&/gu, "&amp;").replace(/</gu, "&lt;").replace(/>/gu, "&gt;");
 
 const ARABIC_RUN = /[\u0600-\u06FF\u0750-\u077F]+(?:\s[\u0600-\u06FF\u0750-\u077F]+)*/gu;
 

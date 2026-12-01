@@ -11,6 +11,7 @@
 // turn (link); a word without such a word has none. The foreign words of the Latin (the Hebrew letters of Psalm 118 and
 // Lamentations) take no part.
 import { clementineVerses, type ParallelAlignment } from "../fetch";
+import { sha256 } from "../../../scripts/core/pins";
 
 /** Rounds of pairing the verses, the first by their numbers. */
 const ROUNDS = 3;
@@ -299,5 +300,5 @@ export async function writeAlignment(path: string, alignment: ParallelAlignment,
   const text = JSON.stringify(alignment);
   await Bun.write(path, Bun.gzipSync(new TextEncoder().encode(text), { level: 9 }));
   console.log(`glossed lemmas: ${Object.keys(alignment.glosses).length}`);
-  console.log(`SHA-256 ${new Bun.CryptoHasher("sha256").update(text).digest("hex")}: ${pin} in sources.ts`);
+  console.log(`SHA-256 ${sha256(text)}: ${pin} in sources.ts`);
 }

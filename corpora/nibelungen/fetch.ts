@@ -7,6 +7,7 @@ import { cacheDir, fetchPinned, keepWiktionary } from "../../scripts/core/fetch"
 import { ALIASES, LEMMAS, looseKey } from "./lib/lemmas";
 import { parseLexicon, parseStanzas } from "./lib/mhdbdb";
 import { KAIKKI_URL, MIRRORS, SOURCES, TAGS_SHA, WIKTIONARY_SHA } from "./sources";
+import { sha256 } from "../../scripts/core/pins";
 
 export const CACHE = cacheDir("nibelungen");
 export const WIKTIONARY = join(import.meta.dir, "data", "wiktionary.jsonl");
@@ -18,7 +19,7 @@ export const dictionaryKey = (word: string): string => looseKey(pack.fold(word))
 if (import.meta.main) {
   const force = process.argv.includes("--force");
   await fetchPinned({ reader: "nibelungen", sources: SOURCES, mirrors: MIRRORS }, force);
-  const tags = new Bun.CryptoHasher("sha256").update(await Bun.file(TAGS).bytes()).digest("hex");
+  const tags = sha256(await Bun.file(TAGS).bytes());
   if (tags !== TAGS_SHA) throw new Error(`corpora/nibelungen/data/tags.tsv: SHA-256 ${tags}, expected ${TAGS_SHA}`);
   console.log("checked corpora/nibelungen/data/tags.tsv");
   await keepWiktionary({
