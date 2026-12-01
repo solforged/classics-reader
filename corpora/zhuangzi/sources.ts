@@ -1,6 +1,6 @@
 // Pinned sources for the Zhuangzi (莊子) edition: the seven Inner Chapters (內篇, Ch. 1–7) from Chinese Wikisource
-// (zh.wikisource.org/wiki/莊子), tagged with Stanza 1.15.1 (lzh, kyoto_nocharlm), plus Unicode Unihan 18.0.0 and
-// a pinned Wiktionary extract in data/wiktionary.jsonl. Outer and Miscellaneous chapters can be appended directly.
+// (zh.wikisource.org/wiki/莊子), tagged with Stanza 1.15.1 (lzh, kyoto_nocharlm), plus Unicode Unihan 18.0.0.
+// Outer and Miscellaneous chapters can be appended directly.
 import { UNIHAN_FILES } from "../../packs/lzh/build/sources";
 
 export interface ChapterSource {
@@ -85,9 +85,6 @@ export const CHAPTERS: readonly ChapterSource[] = [
     sha: "86577a73429ece1fa978ac7ab2f3772c01b2c081b4e59205daeeaf057c8e12d1",
   },
 ];
-
-/** SHA-256 of corpora/zhuangzi/data/wiktionary.jsonl (updated when --kaikki rewrites the extract). */
-export const WIKTIONARY_SHA = "9149a7257681817db96ddb87371a99970f2b33fd47bdf07e2e61bd0521fb12aa";
 
 export const CACHE = {
   chapter: (slug: string) => `chapters/${slug}.txt`,

@@ -1,14 +1,17 @@
 // Downloads the pinned Zhuangzi Wikisource revisions and Unihan 18.0.0 into .cache/sources/zhuangzi,
-// and verifies corpora/zhuangzi/data/wiktionary.jsonl (or regenerates it from kaikki.org with --kaikki).
+// and checks the shared Wiktionary extract (packs/lzh/data/wiktionary.jsonl; --kaikki rewrites it).
 import { join } from "node:path";
-import { keepChineseWiktionary } from "../../packs/lzh/build/fetch";
+import { headwordsFromConllu, keepChineseWiktionary } from "../../packs/lzh/build/fetch";
 import { UNIHAN_SOURCES, wikisourceRawUrl } from "../../packs/lzh/build/sources";
-import { fetchPinned } from "../../scripts/core/fetch";
+import { fetchPinned, sharedWiktionaryKeys } from "../../scripts/core/fetch";
 import { ROOT } from "../../scripts/core/outputs";
-import { CACHE as FILES, CHAPTERS, WIKTIONARY_SHA } from "./sources";
+import { CACHE as FILES, CHAPTERS } from "./sources";
 
 export const CACHE = join(ROOT, ".cache", "sources", "zhuangzi");
 export const DATA = join(ROOT, "corpora", "zhuangzi", "data");
+
+/** The words of the reader's texts, for the shared Wiktionary extract. */
+export const wiktionaryKeys = (): Promise<Set<string>> => headwordsFromConllu(CHAPTERS.map((ch) => join(DATA, "conllu", `${ch.slug}.conllu`)));
 
 if (import.meta.main) {
   const force = process.argv.includes("--force");
@@ -16,13 +19,5 @@ if (import.meta.main) {
   const skipWikt = process.argv.includes("--no-wiktionary");
   const chapters = CHAPTERS.map((ch) => [FILES.chapter(ch.slug), [wikisourceRawUrl(ch.revid), ch.sha]] as const);
   await fetchPinned({ reader: "zhuangzi", sources: { ...Object.fromEntries(chapters), ...UNIHAN_SOURCES } }, force);
-  if (!skipWikt) {
-    await keepChineseWiktionary({
-      reader: "zhuangzi",
-      extractPath: join(DATA, "wiktionary.jsonl"),
-      sha: WIKTIONARY_SHA,
-      conlluPaths: CHAPTERS.map((ch) => join(DATA, "conllu", `${ch.slug}.conllu`)),
-      rewrite: kaikki,
-    });
-  }
+  if (!skipWikt) await keepChineseWiktionary("zhuangzi", kaikki, () => sharedWiktionaryKeys("lzh"));
 }

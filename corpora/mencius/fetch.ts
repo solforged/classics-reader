@@ -1,14 +1,17 @@
 // Downloads pinned Kyoto UD (KR1h0001_001–014), Legge's 14 Wikisource pages, and Unihan 18.0.0 into
-// .cache/sources/mencius, and verifies corpora/mencius/data/wiktionary.jsonl (or rewrites it with --kaikki).
+// .cache/sources/mencius, and checks the shared Wiktionary extract (packs/lzh/data/wiktionary.jsonl; --kaikki rewrites it).
 import { join } from "node:path";
-import { fetchKyotoDocs, keepChineseWiktionary } from "../../packs/lzh/build/fetch";
+import { fetchKyotoDocs, headwordsFromConllu, keepChineseWiktionary } from "../../packs/lzh/build/fetch";
 import { enWikisourceRawUrl, UNIHAN_SOURCES } from "../../packs/lzh/build/sources";
-import { fetchPinned } from "../../scripts/core/fetch";
+import { fetchPinned, sharedWiktionaryKeys } from "../../scripts/core/fetch";
 import { ROOT } from "../../scripts/core/outputs";
-import { BOOKS, CACHE as FILES, MENCIUS_DOC, WIKTIONARY_SHA } from "./sources";
+import { BOOKS, CACHE as FILES, MENCIUS_DOC } from "./sources";
 
 export const CACHE = join(ROOT, ".cache", "sources", "mencius");
 export const DATA = join(ROOT, "corpora", "mencius", "data");
+
+/** The words of the reader's texts, for the shared Wiktionary extract. */
+export const wiktionaryKeys = (): Promise<Set<string>> => headwordsFromConllu([join(CACHE, FILES.kyoto)]);
 
 if (import.meta.main) {
   const force = process.argv.includes("--force");
@@ -17,13 +20,5 @@ if (import.meta.main) {
   await fetchKyotoDocs("mencius", [{ dest: FILES.kyoto, matchDoc: (id) => MENCIUS_DOC.test(id), count: 14 }], force);
   const legge = BOOKS.map((book) => [FILES.legge(book.slug), [enWikisourceRawUrl(book.revid), book.sha]] as const);
   await fetchPinned({ reader: "mencius", sources: { ...Object.fromEntries(legge), ...UNIHAN_SOURCES } }, force);
-  if (!skipWikt) {
-    await keepChineseWiktionary({
-      reader: "mencius",
-      extractPath: join(DATA, "wiktionary.jsonl"),
-      sha: WIKTIONARY_SHA,
-      conlluPaths: [join(CACHE, FILES.kyoto)],
-      rewrite: kaikki,
-    });
-  }
+  if (!skipWikt) await keepChineseWiktionary("mencius", kaikki, () => sharedWiktionaryKeys("lzh"));
 }

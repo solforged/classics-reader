@@ -124,8 +124,6 @@ export const BOOKS: readonly MenciusBookSource[] = [
 ];
 
 export const MENCIUS_DOC = /^KR1h0001_(\d{3})$/u;
-export const WIKTIONARY_SHA = "f054bd24cc08821e0c31f0b79ccd5eff820a72ac4fd7242433c0b3da823e8f80";
-
 export const CACHE = {
   kyoto: "kyoto-mencius.conllu",
   legge: (slug: string) => `legge/${slug}.txt`,

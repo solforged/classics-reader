@@ -9,6 +9,11 @@
 //
 // Unicode Unihan database 18.0.0 (kDefinition, kMandarin, kCantonese, variant relations): Unicode Terms of Use. The
 // archive is not pinned, its two members are.
+//
+// Wiktionary's Chinese entries (CC BY-SA 4.0 and GFDL) as extracted by Wiktextract and published by kaikki.org, reduced
+// to the headwords and characters of every Chinese text (packs/lzh/data/wiktionary.jsonl). kaikki.org republishes its
+// dump weekly, so the dump is not pinned, the extract is: `fetch --kaikki` rewrites it and prints the new hash.
+import { join } from "node:path";
 
 export const KYOTO_COMMIT = "59ee9e05a0ad55514e03b443411e69f45af64b7e";
 
@@ -43,3 +48,7 @@ export const wikisourceRawUrl = (revid: number): string =>
 /** A page of English Wikisource at an exact revision, as wikitext. */
 export const enWikisourceRawUrl = (revid: number): string =>
   `https://en.wikisource.org/w/index.php?oldid=${revid}&action=raw`;
+
+/** The Chinese Wiktionary extract kept in the repository, and its SHA-256. */
+export const WIKTIONARY = join(import.meta.dir, "..", "data", "wiktionary.jsonl");
+export const WIKTIONARY_SHA = "1e3834a9de1edfac24b7cea568adf6302f11f393f281e0b62857f09b38bf652b";

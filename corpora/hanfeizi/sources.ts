@@ -1,6 +1,5 @@
 // Pinned sources for the Han Feizi edition. Every download is checked against its SHA-256; fetch.ts keeps the raw
-// Wikisource chapter revisions and Unihan files in .cache/sources/hanfeizi, and verifies the vendored Wiktionary
-// extract in data/wiktionary.jsonl (regenerated with --kaikki).
+// Wikisource chapter revisions and Unihan files in .cache/sources/hanfeizi.
 //
 // Chinese text: Chinese Wikisource (zh.wikisource.org/wiki/韓非子), punctuated Traditional Chinese, CC BY-SA 4.0 / public
 // domain ancient text, pinned by exact MediaWiki revision ID (oldid) and SHA-256.
@@ -10,9 +9,6 @@
 // in data/conllu/.
 //
 // Unicode Unihan database 18.0.0 (kDefinition, kMandarin, kCantonese, kXHC1983, variant relations): Unicode Terms of Use.
-//
-// Wiktionary's Chinese entries (CC BY-SA 4.0 and GFDL) as extracted by Wiktextract and published by kaikki.org, reduced
-// to the headwords and characters of this corpus in data/wiktionary.jsonl.
 import { UNIHAN_FILES } from "../../packs/lzh/build/sources";
 
 export interface ChapterSource {
@@ -160,9 +156,6 @@ export const UNIHAN: { url: string; sha: string; members: Readonly<Record<string
 };
 
 export const KAIKKI_URL = "https://kaikki.org/dictionary/Chinese/kaikki.org-dictionary-Chinese.jsonl";
-
-/** SHA-256 of corpora/hanfeizi/data/wiktionary.jsonl (updated when --kaikki rewrites the extract). */
-export const WIKTIONARY_SHA = "681f3ed86ac01739bded3d12056b6f592453fb319dce3a7f452abf53487c13de";
 
 /** What fetch.ts leaves under .cache/sources/hanfeizi. */
 export const CACHE = {
