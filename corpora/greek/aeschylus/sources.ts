@@ -11,6 +11,7 @@ const GLAUX = `https://raw.githubusercontent.com/alekkeersmaekers/glaux/${GLAUX_
 export const WORKS = {
   agamemnon: ["0085-005", "ea15665b808ed876bd065e423962bb312fe095808e5e4338b3bbb66520c20df9"],
   "libation-bearers": ["0085-006", "d8ff3ccda15bde3b9b2cd15cc12050aa6e35d26de7ecd1be6a49e172d404189e"],
+  eumenides: ["0085-007", "56ea9d1b7cf267008e9a303edc6969302328881026899acb415393ed93aa63c6"],
 } as const satisfies Record<string, readonly [string, string]>;
 
 export type AeschylusWork = keyof typeof WORKS;

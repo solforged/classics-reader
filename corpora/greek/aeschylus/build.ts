@@ -37,7 +37,13 @@ const AESCHYLUS: GlauxTextCollection = {
     "θετοσκυθρωπός": "“with a put-on scowl” (Cho. 738): neither dictionary lists it",
     "ὀξυχρεκτός": "“shrill-struck” (Cho. 822, ὀξύκρεκτον): neither dictionary lists it",
     "ἀνεπίμομφος": "“blameless” (Cho. 830): the LSJ lists only ἐπίμομφος",
+    "πύπαξ": "a cry of the Furies (Eum. 143): neither dictionary lists it",
+    "ἐκματεύω": "“search out” (Eum. 247): a compound of ματεύω neither dictionary lists",
+    "περεσκηνόω": "“wrapped as in a tent” (Eum. 634, περεσκήνωσεν): a compound of σκηνόω neither dictionary lists",
+    "ματροκασιγνήτης": "“sisters by one mother” (Eum. 962): neither dictionary lists it",
   },
+  // GLAUx writes one of the Chorus's cues unaccented (Eum. 140).
+  SPEAKERS: { "Χορος": "Χορός" },
 };
 
 export const lemmas = (): Promise<Set<string>> => glauxTextLemmas(AESCHYLUS);
