@@ -1,4 +1,4 @@
-// Lucian: the first book of the True Histories, in Greek (A. M. Harmon's text as GLAUx gives it, with GLAUx's partly
+// Lucian: the True Histories, in Greek (A. M. Harmon's text as GLAUx gives it, with GLAUx's partly
 // hand-checked annotation) beside the reader's own English, a section or a few per row. A collection of the Ancient
 // Greek reader (corpora/greek/site.ts).
 import type { Collection } from "../../../src/sites/types";
@@ -25,6 +25,23 @@ export const lucian: Collection = {
       summary: "Lucian swears that nothing he will say is true, then sails past the Pillars of Heracles: to an island " +
         "with a river of wine and vine-women, up to the Moon in a whirlwind and into the war of the Moon-folk against " +
         "the Sun over the colonising of the Morning Star, and down again into the belly of a whale fifteen hundred stades long.",
+      collection: "lucian",
+      group: GROUPS[0],
+      levels: [{ name: "Book" }, { name: "Section" }],
+      sources: {
+        grc: "A. M. Harmon, Loeb (1913); annotation: GLAUx 2.1, partly checked by hand (CC BY-SA 4.0)",
+        en: "The reader’s own draft (AI-assisted, 2026)",
+      },
+    },
+    {
+      slug: "true-histories-2",
+      abbr: "Luc. VH 2",
+      title: "True Histories, book 2",
+      english: "A True Story, continued",
+      summary: "Out of the whale and over seas of ice and milk to the Isle of the Blessed, where the travellers dine with " +
+        "heroes and philosophers, Lucian questions Homer and Helen elopes again; then past the Isle of the Wicked and " +
+        "the Isle of Dreams to Calypso, through pumpkin-pirates and ass-legged women, to a continent and a promise of " +
+        "books to come.",
       collection: "lucian",
       group: GROUPS[0],
       levels: [{ name: "Book" }, { name: "Section" }],
