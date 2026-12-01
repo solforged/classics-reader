@@ -2926,7 +2926,7 @@
 # unit = roman-historiker
 # par = 17
 # sent_id = roman-historiker-p17-s1
-# text = Von einer Gattenwahl berichtet z. B. die wohlbekannte Sage von Nal und Damajanti, die des Mahabharata erzählt;
+# text = Von einer Gattenwahl berichtet z. B. die wohlbekannte Sage von Nal und Damajanti, die das Mahabharata erzählt;
 1	Von	von	ADP	APPR	_	_	_	_	_
 2	einer	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
 3	Gattenwahl	Gattenwahl	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
@@ -2940,11 +2940,11 @@
 11	von	von	ADP	APPR	_	_	_	_	_
 12	Nal	Nal	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
 13	und	und	CCONJ	KON	_	_	_	_	_
-14	Damajanti	Damajanti	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+14	Damajanti	Damajanti	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
 15	,	,	PUNCT	$,	_	_	_	_	_
 16	die	der	PRON	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
-17	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
-18	Mahabharata	Mahabharata	PROPN	NE	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+17	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+18	Mahabharata	Mahabharata	PROPN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
 19	erzählt	erzählen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
 20	;	;	PUNCT	$.	_	_	_	_	_
 

@@ -606,9 +606,9 @@
 # unit = roman-antonius-diogenes
 # par = 4
 # sent_id = roman-antonius-diogenes-p4-s1
-# text = So weit wir die Anlage dieser Erzählungen übersehen können, finden wir nun in der Einleitung, welche den Helden an den Ort seiner Erlebnisse zu führen hat (und allenfalls in der entgegengesetzten Schlusspartie), diesen in einiger Bewegung: im Uebrigen nimmt er nur die Stellung eines ruhig, wenn auch verwundert aufmerkenden Zuschauers ein, an dessen Auge die Reihe der Bilder fremdartigsten Lebens sacht vorübergleitet.
+# text = So weit wir die Anlage dieser Erzählungen übersehen können, finden wir nur in der Einleitung, welche den Helden an den Ort seiner Erlebnisse zu führen hat (und allenfalls in der entgegengesetzten Schlusspartie), diesen in einiger Bewegung: im Uebrigen nimmt er nur die Stellung eines ruhig, wenn auch verwundert aufmerkenden Zuschauers ein, an dessen Auge die Reihe der Bilder fremdartigsten Lebens sacht vorübergleitet.
 1	So	so	ADV	ADV	_	_	_	_	_
-2	weit	weit	ADJ	KOUS	Degree=Pos	_	_	_	_
+2	weit	weit	SCONJ	KOUS	_	_	_	_	_
 3	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
 4	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
 5	Anlage	Anlage	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
@@ -619,7 +619,7 @@
 10	,	,	PUNCT	$,	_	_	_	_	_
 11	finden	finden	VERB	VVFIN	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
 12	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
-13	nun	nun	ADV	ADV	_	_	_	_	_
+13	nur	nur	ADV	ADV	_	_	_	_	_
 14	in	in	ADP	APPR	_	_	_	_	_
 15	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
 16	Einleitung	Einleitung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
@@ -1809,7 +1809,7 @@
 # unit = roman-antonius-diogenes
 # par = 12
 # sent_id = roman-antonius-diogenes-p12-s3
-# text = Die Pragmatisirung der alten Sagen einerseits, ihre Durchdringung mit dem Geiste einer ritterlichen Galanterie andererseits hatten, in hellenistischer Zeit, dieselben für eine solche letzte Verarbeitung, wie mich dünkt, auf das förderlichste vorbereitet; und wirklich finden sich ja in dem ursprünglich griechisch geschriebenen Roman des angeblichen Dictys, und in Philostrat’s »Heroica« deutliche Ansätze zu einem solchen mythologischen Romane.
+# text = Die Pragmatisirung der alten Sagen einerseits, ihre Durchdringung mit dem Geiste einer ritterlichen Galanterie andererseits hatten, in hellenistischer Zeit, dieselben für eine solche letzte Verarbeitung, wie mich dünkt, auf das förderlichste vorbereitet; und wirklich finden sich ja in dem ursprünglich griechisch geschriebenen Roman des angeblichen Dictys, und in Philostrat’s »Heroicus« deutliche Ansätze zu einem solchen mythologischen Romane.
 1	Die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
 2	Pragmatisirung	Pragmatisirung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
 3	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
@@ -1867,10 +1867,10 @@
 55	in	in	ADP	APPR	_	_	_	_	_
 56	Philostrat’s	Philostrat’s	PROPN	NE	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
 57	»	»	PUNCT	$(	_	_	_	_	SpaceAfter=No
-58	Heroica	Heroica	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+58	Heroicus	Heroicus	PROPN	NE	Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
 59	«	«	PUNCT	$(	_	_	_	_	_
-60	deutliche	deutlich	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
-61	Ansätze	Ansatz	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+60	deutliche	deutlich	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+61	Ansätze	Ansatz	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
 62	zu	zu	ADP	APPR	_	_	_	_	_
 63	einem	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
 64	solchen	solcher	DET	PIAT	Case=Dat|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
@@ -2318,7 +2318,7 @@
 # unit = roman-antonius-diogenes
 # par = 16
 # sent_id = roman-antonius-diogenes-p16-s5
-# text = Abschnitt seiner »Bibliothek«, d. i. in der Sammlung seiner Lesefrüchte, uns wenigstens in den allgemeinsten Umrissen einige Kenntniss des Romans des Antonius Diogenes vermittelt hat.
+# text = Abschnitt seiner »Bibliothek«, d. i. der Sammlung seiner Lesefrüchte, uns wenigstens in den allgemeinsten Umrissen einige Kenntniss des Romans des Antonius Diogenes vermittelt hat.
 1	Abschnitt	Abschnitt	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
 2	seiner	sein	DET	PPOSAT	Case=Gen|Gender=Fem|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
 3	»	»	PUNCT	$(	_	_	_	_	SpaceAfter=No
@@ -2327,8 +2327,8 @@
 6	,	,	PUNCT	$,	_	_	_	_	_
 7	d	d	X	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
 8	.	.	PUNCT	$.	_	_	_	_	_
-9	i.	i.	X	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
-10	in	in	ADP	APPR	_	_	_	_	_
+9	i	i	X	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	$.	_	_	_	_	_
 11	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
 12	Sammlung	Sammlung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
 13	seiner	sein	DET	PPOSAT	Case=Gen|Gender=Neut|Gender[psor]=Masc,Neut|Number=Plur|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
@@ -4795,7 +4795,7 @@
 # unit = roman-antonius-diogenes
 # par = 37
 # sent_id = roman-antonius-diogenes-p37-s5
-# text = Zamolxis gebietet ihnen durch Orakelspruch, zunächst nach Thule zu gehen, wie es das Schicksal wolle: später würden sie nach Hause zurückkehren, aber erst nach vielen Leiden, und nachdem sie durch eine harte Strafe, welche ihr Leben in Tod am Tage und Wiederaufleben in der Nacht eintheilen werde, ihre unfreiwillige Versündigung gegen ihre Eltern gesühnt haben würde.
+# text = Zamolxis gebietet ihnen durch Orakelspruch, zunächst nach Thule zu gehen, wie es das Schicksal wolle: später würden sie nach Hause zurückkehren, aber erst nach vielen Leiden, und nachdem sie durch eine harte Strafe, welche ihr Leben in Tod am Tage und Wiederaufleben in der Nacht eintheilen werde, ihre unfreiwillige Versündigung gegen ihre Eltern gesühnt haben würden.
 1	Zamolxis	Zamolxis	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
 2	gebietet	bieten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
 3	ihnen	sie	PRON	PPER	Case=Dat|Number=Plur|Person=3|PronType=Prs	_	_	_	_
@@ -4860,7 +4860,7 @@
 61	Eltern	Eltern	NOUN	NN	Case=Acc|Number=Plur	_	_	_	_
 62	gesühnt	sühnen	VERB	VVPP	VerbForm=Part	_	_	_	_
 63	haben	haben	AUX	VAINF	VerbForm=Inf	_	_	_	_
-64	würde	werden	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+64	würden	werden	AUX	VAFIN	Mood=Sub|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
 65	.	.	PUNCT	$.	_	_	_	_	_
 
 # unit = roman-antonius-diogenes
