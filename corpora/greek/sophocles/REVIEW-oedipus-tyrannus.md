@@ -30,5 +30,5 @@ Eight translators drafted it, four reviewers checked every line against the Gree
 
 ## Recommendations
 
-- GLAUx also has the *Oedipus at Colonus* (`0011-007`), *Electra* (`0011-005`), *Ajax* (`0011-003`), *Philoctetes* (`0011-006`) and *Women of Trachis* (`0011-001`). Each needs only a `WORKS` entry and its English.
+- The *Oedipus at Colonus* is now in the reader too: see [REVIEW-oedipus-at-colonus.md](REVIEW-oedipus-at-colonus.md). GLAUx also has the *Electra* (`0011-005`), *Ajax* (`0011-003`), *Philoctetes* (`0011-006`) and *Women of Trachis* (`0011-001`). Each needs only a `WORKS` entry and its English.
 - Jebb's commentary, or Finglass's (Cambridge, 2018), would settle most of the doubts above.
