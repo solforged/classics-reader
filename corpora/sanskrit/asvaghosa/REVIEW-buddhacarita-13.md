@@ -15,7 +15,7 @@ Three translators drafted it, two reviewers checked every verse against the Sans
 ## Check first
 
 1. **13.5, 13.11, 13.37**: the allusions. A reviewer with Johnston's notes can identify them.
-2. **13.56** *dṛśyarūpa*: the sky-being is "of visible form", as the Sanskrit says, though it is often described as invisible.
+2. **13.56** *dṛśyarūpa*: the sky-being is "of visible form", as the Sanskrit says. Its identity is not given.
 3. **13.16** *kiṃ syād acitto na śaraḥ sa eṣaḥ*: the construction is ambiguous.
 4. **13.18** *śaladruma*: possibly a corruption of *śailadruma*, "rocks and trees".
 5. **13.65** *kṣamāśipha*: root-fibre or bark.
