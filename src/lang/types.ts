@@ -36,6 +36,8 @@ export interface Dictionary {
   collapsed?: boolean;
   /** Shown only when the dictionary with this id has no entries. */
   fallbackFor?: string;
+  /** Entries belong to one corpus rather than the shared language pack (e.g. corpus-specific gloss counts). */
+  corpusOnly?: boolean;
   /** For `style: "names"`, render even when the corpus tags proper names as common nouns/adjectives (e.g. DCS Sanskrit). */
   anyPos?: boolean;
   /** Abbreviation → expansion, marked up with <abbr> in grammar notes, glosses and examples. */

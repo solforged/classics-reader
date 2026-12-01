@@ -8,6 +8,7 @@ export const DICTIONARIES: readonly Dictionary[] = [
     title: "In the Analects",
     fullTitle: "Glosses in the Kyoto University Treebank, with the number of occurrences in the Analects",
     style: "glosses",
+    corpusOnly: true,
   },
   {
     id: "wiktionary",
