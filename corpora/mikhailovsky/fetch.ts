@@ -3,8 +3,10 @@
 // Russian dump for the lemmas attested in the vendored CoNLL-U units.
 import { join } from "node:path";
 import { pack } from "../../packs/rus";
+import { UDPIPE } from "../../packs/rus/build/udpipe";
+import { parseConlluUnit } from "../../scripts/core/conllu";
 import { cacheDir, fetchPinned, keepWiktionary } from "../../scripts/core/fetch";
-import { parseConlluUnit } from "./lib/conllu";
+import { readPinned } from "../../scripts/core/pins";
 import { CONLLU_SHA, KAIKKI_URL, SOURCES, WIKTIONARY_SHA } from "./sources";
 
 export const CACHE = cacheDir("mikhailovsky");
@@ -29,17 +31,12 @@ export const EXTRA_LEMMAS: readonly string[] = [
   "патриций",
 ];
 
-const sha256 = (bytes: Uint8Array): string => new Bun.CryptoHasher("sha256").update(bytes).digest("hex");
-
 if (import.meta.main) {
   const force = process.argv.includes("--force");
   await fetchPinned({ reader: "mikhailovsky", sources: SOURCES }, force);
   for (const [unit, expected] of Object.entries(CONLLU_SHA)) {
     const path = join(DATA, "conllu", `${unit}.conllu`);
-    const actual = sha256(await Bun.file(path).bytes());
-    if (actual !== expected) {
-      throw new Error(`corpora/mikhailovsky/data/conllu/${unit}.conllu: SHA-256 ${actual}, expected ${expected}`);
-    }
+    await readPinned(path, expected, `corpora/mikhailovsky/data/conllu/${unit}.conllu`);
     console.log(`checked corpora/mikhailovsky/data/conllu/${unit}.conllu`);
   }
   await keepWiktionary({
@@ -53,7 +50,7 @@ if (import.meta.main) {
       const keys = new Set<string>();
       for (const unit of Object.keys(CONLLU_SHA)) {
         const text = await Bun.file(join(DATA, "conllu", `${unit}.conllu`)).text();
-        for (const par of parseConlluUnit(text, unit)) {
+        for (const par of parseConlluUnit(text, unit, UDPIPE)) {
           for (const sent of par.sentences) {
             for (const surf of sent.surfaces) {
               for (const w of surf.words) keys.add(pack.fold(w.lemma));

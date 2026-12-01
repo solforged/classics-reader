@@ -10,8 +10,6 @@
 // (`bun corpora/altertum/fetch.ts --kaikki` regenerates the extract from the current dump), and the glossary of the
 // texts' terms and names in lib/glossary.ts.
 
-export { UDPIPE_MODEL } from "../gcr/sources";
-
 export const KAIKKI_URL = "https://kaikki.org/dictionary/German/kaikki.org-dictionary-German.jsonl";
 
 /** The scans the German was transcribed from (Internet Archive items), by collection. */

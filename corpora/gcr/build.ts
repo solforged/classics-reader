@@ -6,35 +6,27 @@
 // (data/wiktionary.jsonl) and the corpus glossary (lib/glossary.ts).
 import { join } from "node:path";
 import { pack } from "../../packs/deu";
+import { UDPIPE } from "../../packs/deu/build/udpipe";
 import { AnalysisTable } from "../../scripts/core/analyses";
+import { parseConlluUnit, type Sentence } from "../../scripts/core/conllu";
+import { esc } from "../../scripts/core/html";
 import { Concordance, Outputs, statsLine } from "../../scripts/core/outputs";
+import { readPinned } from "../../scripts/core/pins";
+import { applyContextGlosses, parseContextGlosses, parseSourceTsv, parseTsvMap, type ParagraphRecord } from "../../scripts/core/source-tsv";
 import type { Piece, Row, SourceUnit, TextUnit, Work } from "../../scripts/core/types";
 import { Wiktionary } from "../../scripts/core/wiktionary";
 import type { Article, DictHit } from "../../src/lib/dict";
 import { parseMorph } from "../../src/lib/morph";
 import { DATA, WIKTIONARY } from "./fetch";
-import { parseConlluUnit, type Sentence } from "./lib/conllu";
 import { buildGlossary } from "./lib/glossary";
 import { normalizeLemma } from "./lib/lemmas";
-import { applyContextGlosses, parseContextGlosses, parseSourceTsv, parseTsvMap, type ParagraphRecord } from "./lib/source";
 import { site } from "./site";
 import { CONLLU_SHA, SOURCE_SHA, WIKTIONARY_SHA, WORK_SLUGS } from "./sources";
 
 /** Minimum share of common German tokens (excluding names and foreign words) that must have a dictionary entry. */
 const MIN_COVERAGE = 0.94;
 
-const sha256 = (bytes: Uint8Array): string => new Bun.CryptoHasher("sha256").update(bytes).digest("hex");
-
-async function readPinnedText(path: string, expected: string, label: string): Promise<string> {
-  const bytes = await Bun.file(path).bytes();
-  const actual = sha256(bytes);
-  if (actual !== expected) throw new Error(`${label}: SHA-256 ${actual}, expected ${expected}`);
-  return new TextDecoder().decode(bytes);
-}
-
-const esc = (s: string): string => s.replace(/&/gu, "&amp;").replace(/</gu, "&lt;").replace(/>/gu, "&gt;");
-
-const wiktText = await readPinnedText(WIKTIONARY, WIKTIONARY_SHA, "data/wiktionary.jsonl");
+const wiktText = await readPinned(WIKTIONARY, WIKTIONARY_SHA, "data/wiktionary.jsonl");
 const wikt = new Wiktionary(wiktText, { fold: pack.fold, lemmasOnly: true });
 const wiktFallback = new Wiktionary(wiktText, { fold: pack.fold });
 const glossary = buildGlossary(pack.fold);
@@ -90,10 +82,10 @@ function buildPieces(sentences: readonly Sentence[], table: AnalysisTable): Piec
 
 const works: Work[] = [];
 for (const slug of WORK_SLUGS) {
-  const deText = await readPinnedText(join(DATA, "de", `${slug}.tsv`), SOURCE_SHA[slug]!, `data/de/${slug}.tsv`);
+  const deText = await readPinned(join(DATA, "de", `${slug}.tsv`), SOURCE_SHA[slug]!, `data/de/${slug}.tsv`);
   const parsedSrc = parseSourceTsv(deText, `data/de/${slug}.tsv`);
-  const conlluText = await readPinnedText(join(DATA, "conllu", `${slug}.conllu`), CONLLU_SHA[slug]!, `data/conllu/${slug}.conllu`);
-  const conlluPars = parseConlluUnit(conlluText, slug);
+  const conlluText = await readPinned(join(DATA, "conllu", `${slug}.conllu`), CONLLU_SHA[slug]!, `data/conllu/${slug}.conllu`);
+  const conlluPars = parseConlluUnit(conlluText, slug, UDPIPE);
   if (conlluPars.length !== parsedSrc.paragraphs.length) {
     throw new Error(`${slug}: CoNLL-U has ${conlluPars.length} paragraphs, source has ${parsedSrc.paragraphs.length}`);
   }

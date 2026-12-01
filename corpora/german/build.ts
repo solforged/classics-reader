@@ -5,14 +5,16 @@
 // corpus glossary (lib/glossary.ts), and writes works, dictionary shards, and lexicon/concordance.
 import { join } from "node:path";
 import { pack } from "../../packs/deu";
+import { UDPIPE } from "../../packs/deu/build/udpipe";
 import { AnalysisTable } from "../../scripts/core/analyses";
+import { parseConlluUnit, type Sentence, type Surface } from "../../scripts/core/conllu";
 import { cacheDir } from "../../scripts/core/fetch";
 import { Concordance, Outputs, statsLine } from "../../scripts/core/outputs";
+import { readPinned } from "../../scripts/core/pins";
 import type { Piece, Row, SourceUnit, TextUnit, Work } from "../../scripts/core/types";
 import { Wiktionary } from "../../scripts/core/wiktionary";
 import type { Article, DictHit } from "../../src/lib/dict";
 import { parseMorph } from "../../src/lib/morph";
-import { parseConlluUnit, type Sentence, type Surface } from "../gcr/lib/conllu";
 import { FAUST1_CONLLU, WIKTIONARY } from "./fetch";
 import { alignFaust1 } from "./goethe/lib/faust1";
 import { buildGlossary } from "./lib/glossary";
@@ -23,17 +25,7 @@ import { FAUST1_CONLLU_SHA, GOETHE_SOURCES, WIKTIONARY_SHA } from "./sources";
 /** Minimum share of common German tokens (excluding names and foreign words) that must have a dictionary entry. */
 const MIN_COVERAGE = 0.94;
 
-const sha256 = (bytes: Uint8Array): string => new Bun.CryptoHasher("sha256").update(bytes).digest("hex");
-
-async function readVerified(path: string, expectedSha: string, label: string): Promise<string> {
-  const bytes = await Bun.file(path).bytes();
-  if (expectedSha && sha256(bytes) !== expectedSha) {
-    throw new Error(`${label}: SHA-256 ${sha256(bytes)}, expected ${expectedSha}`);
-  }
-  return new TextDecoder().decode(bytes);
-}
-
-const wiktText = await readVerified(WIKTIONARY, WIKTIONARY_SHA, "corpora/german/data/wiktionary.jsonl");
+const wiktText = await readPinned(WIKTIONARY, WIKTIONARY_SHA, "corpora/german/data/wiktionary.jsonl");
 const wikt = new Wiktionary(wiktText, { fold: pack.fold, lemmasOnly: true });
 const wiktFallback = new Wiktionary(wiktText, { fold: pack.fold });
 const glossary = buildGlossary(pack.fold);
@@ -122,12 +114,12 @@ function buildLinePieces(sentences: readonly Sentence[], expectedLines: readonly
 
 // Build Goethe: Faust I
 const cache = cacheDir("german");
-const deXml = await readVerified(join(cache, "goethe-faust-1-de.xml"), GOETHE_SOURCES["goethe-faust-1-de.xml"]![1], "goethe-faust-1-de.xml");
-const enTxt = await readVerified(join(cache, "goethe-faust-1-taylor.txt"), GOETHE_SOURCES["goethe-faust-1-taylor.txt"]![1], "goethe-faust-1-taylor.txt");
-const conlluText = await readVerified(FAUST1_CONLLU, FAUST1_CONLLU_SHA, "goethe/data/conllu/faust-1.conllu");
+const deXml = await readPinned(join(cache, "goethe-faust-1-de.xml"), GOETHE_SOURCES["goethe-faust-1-de.xml"]![1], "goethe-faust-1-de.xml");
+const enTxt = await readPinned(join(cache, "goethe-faust-1-taylor.txt"), GOETHE_SOURCES["goethe-faust-1-taylor.txt"]![1], "goethe-faust-1-taylor.txt");
+const conlluText = await readPinned(FAUST1_CONLLU, FAUST1_CONLLU_SHA, "goethe/data/conllu/faust-1.conllu");
 
 const plan = alignFaust1(deXml, enTxt);
-const conllu = new Map(parseConlluUnit(conlluText, "faust-1").map((p) => [p.par, p]));
+const conllu = new Map(parseConlluUnit(conlluText, "faust-1", UDPIPE).map((p) => [p.par, p]));
 if (conllu.size !== plan.paragraphs.length) {
   throw new Error(`faust-1: CoNLL-U has ${conllu.size} paragraphs, source plan has ${plan.paragraphs.length}`);
 }

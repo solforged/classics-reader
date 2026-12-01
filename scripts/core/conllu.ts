@@ -1,7 +1,7 @@
-// Reads a vendored Russian CoNLL-U unit (from UDPipe 2 russian-syntagrus) for Bogdanov's Empiriomonism.
-// Strict: every sentence's tokens must rebuild `# text` character for character, and every paragraph must appear in
-// ascending order. Punctuation/symbol tokens without Cyrillic or Latin word characters remain plain text.
-import { normalizeRussianMorph } from "../../../packs/rus/build/morph";
+// Reads a vendored CoNLL-U unit that UDPipe 2 tagged from numbered prose paragraphs (scripts/core/udpipe.ts), for the
+// Russian and German readers. Strict: every sentence's tokens must rebuild `# text` character for character, and every
+// paragraph must appear in ascending order. Punctuation/symbol tokens without word characters remain plain text.
+// Multi-word tokens (German im = in + dem) expand to their words.
 
 export interface Token {
   form: string;
@@ -31,6 +31,21 @@ export interface Paragraph {
   sentences: Sentence[];
 }
 
+/** From UPOS, the FEATS column and the XPOS column, the morphology string a language pack labels (packs/<lang>/build/morph.ts). */
+export type MorphNormalizer = (upos: string, feats: string, xpos: string) => string;
+
+/** The UDPipe 2 model a language's units are tagged with, and what is particular to its output. */
+export interface UdpipeModel {
+  /** The model's name in LINDAT's service ("russian-syntagrus-ud-2.17-251125"). */
+  name: string;
+  /**
+   * Quotation marks the model glues onto the adjacent word: they are tagged as ASCII " and restored afterwards
+   * (SynTagRus was trained with ASCII quotes, GSD handles them cleanly, and neither reads typographic ones).
+   */
+  quotes: RegExp;
+  morph: MorphNormalizer;
+}
+
 const COMMENT_KEYS = new Set([
   "generator", "udpipe_model", "udpipe_model_licence", "unit", "par", "sent_id", "text", "newdoc", "newpar",
 ]);
@@ -46,7 +61,10 @@ export function surfaceText(surfaces: readonly Surface[]): string {
   return out;
 }
 
-function parseSentence(block: string, unit: string): Sentence {
+/** UDPipe occasionally splits a hyphenated compound as "научно" + "-критические" with lemma "-критический". */
+const cleanLemma = (raw: string): string => raw.replace(/^-+(?=[\p{L}])/u, "");
+
+function parseSentence(block: string, unit: string, model: UdpipeModel): Sentence {
   const comments: Record<string, string> = {};
   const rows: string[][] = [];
   for (const line of block.split("\n")) {
@@ -88,7 +106,7 @@ function parseSentence(block: string, unit: string): Sentence {
         if (!part || part[0] !== String(expect)) throw new Error(`${where}: range ${id} lacks word ${expect}`);
         const upos = part[3]!;
         if (upos !== "PUNCT" && HAS_WORD_CHAR.test(part[1]!)) {
-          words.push({ form: part[1]!, lemma: part[2]!, upos, morph: normalizeRussianMorph(upos, part[5]!) });
+          words.push({ form: part[1]!, lemma: cleanLemma(part[2]!), upos, morph: model.morph(upos, part[5]!, part[4]!) });
         }
       }
       const noSpace = cols[9]!.includes("SpaceAfter=No");
@@ -96,12 +114,10 @@ function parseSentence(block: string, unit: string): Sentence {
       continue;
     }
     const form = cols[1]!;
-    // UDPipe occasionally splits a hyphenated compound as "научно" + "-критические" with lemma "-критический".
-    const lemma = cols[2]!.replace(/^-+(?=[\p{L}])/u, "");
     const upos = cols[3]!;
     const noSpace = cols[9]!.includes("SpaceAfter=No");
     const clickable = upos !== "PUNCT" && HAS_WORD_CHAR.test(form);
-    const words = clickable ? [{ form, lemma, upos, morph: normalizeRussianMorph(upos, cols[5]!) }] : [];
+    const words = clickable ? [{ form, lemma: cleanLemma(cols[2]!), upos, morph: model.morph(upos, cols[5]!, cols[4]!) }] : [];
     surfaces.push({ form, words, spaceAfter: !noSpace });
     i++;
   }
@@ -113,11 +129,11 @@ function parseSentence(block: string, unit: string): Sentence {
 }
 
 /** Parses a CoNLL-U unit into paragraphs, checking that sentences rebuild each paragraph cleanly. */
-export function parseConlluUnit(conllu: string, unit: string): Paragraph[] {
+export function parseConlluUnit(conllu: string, unit: string, model: UdpipeModel): Paragraph[] {
   const blocks = conllu.trim().split(/\n\n+/u).filter(Boolean);
   const byPar = new Map<number, Sentence[]>();
   for (const block of blocks) {
-    const sentence = parseSentence(block, unit);
+    const sentence = parseSentence(block, unit, model);
     const list = byPar.get(sentence.par);
     if (list) list.push(sentence);
     else byPar.set(sentence.par, [sentence]);

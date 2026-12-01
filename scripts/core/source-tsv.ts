@@ -1,4 +1,5 @@
-// Parses the pinned German source TSVs (corpora/gcr/data/de/<slug>.tsv) and parallel English TSVs (data/en/<slug>.tsv).
+// Parses a German reader's pinned source TSVs (corpora/<id>/data/de/<slug>.tsv, as the Conservative Revolution and
+// scholarship editions keep them) and the key-value TSVs beside them (English rows in data/en/<slug>.tsv, notes).
 //
 // Source TSV format (one record per line, tab-separated):
 //   H\t<id>\t<de_heading>\t<en_heading>
@@ -10,7 +11,7 @@
 // annotations and the 1-based keys in `data/en/<slug>.tsv`. Consecutive `P` records sharing the same `rowId` (e.g. a
 // multi-paragraph Spengler fragment) belong to a single reader Row.
 
-import type { Piece } from "../../../scripts/core/types";
+import type { Piece } from "./types";
 
 export interface HeadingRecord {
   kind: "head";
@@ -67,6 +68,7 @@ export function parseSourceTsv(text: string, label: string): ParsedSource {
   return { records, paragraphs };
 }
 
+/** A TSV of `key<TAB>value` lines as a map, rejecting a line without a key and a repeated key. */
 export function parseTsvMap(text: string, label: string): Map<string, string> {
   const map = new Map<string, string>();
   for (const [idx, line] of text.split("\n").entries()) {

@@ -2,8 +2,9 @@
 // kaikki.org's German dump for every lemma attested in the CoNLL-U, in the authors' spelling and the modern one.
 import { join } from "node:path";
 import { pack } from "../../packs/deu";
+import { UDPIPE } from "../../packs/deu/build/udpipe";
+import { parseConlluUnit } from "../../scripts/core/conllu";
 import { keepWiktionary } from "../../scripts/core/fetch";
-import { parseConlluUnit } from "../gcr/lib/conllu";
 import { modernKey, normalizeLemma } from "./lib/lemmas";
 import { KAIKKI_URL, WIKTIONARY_SHA, WORK_SLUGS } from "./sources";
 
@@ -22,7 +23,7 @@ if (import.meta.main) {
       const keys = new Set<string>();
       for (const slug of WORK_SLUGS) {
         const text = await Bun.file(join(DATA, "conllu", `${slug}.conllu`)).text();
-        for (const par of parseConlluUnit(text, slug)) {
+        for (const par of parseConlluUnit(text, slug, UDPIPE)) {
           for (const sent of par.sentences) {
             for (const surf of sent.surfaces) {
               for (const w of surf.words) {

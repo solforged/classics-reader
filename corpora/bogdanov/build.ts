@@ -7,15 +7,19 @@
 // Russian extract (data/wiktionary.jsonl) and the philosophical glossary (lib/glossary.ts).
 import { join } from "node:path";
 import { pack } from "../../packs/rus";
+import { UDPIPE } from "../../packs/rus/build/udpipe";
 import { AnalysisTable } from "../../scripts/core/analyses";
+import { parseConlluUnit, type Sentence } from "../../scripts/core/conllu";
+import { esc } from "../../scripts/core/html";
 import { Concordance, Outputs, statsLine } from "../../scripts/core/outputs";
+import { readPinned } from "../../scripts/core/pins";
+import { parseTsvMap } from "../../scripts/core/source-tsv";
 import type { Piece, Row, SourceUnit, TextUnit, Work } from "../../scripts/core/types";
 import { Wiktionary } from "../../scripts/core/wiktionary";
 import type { Article, DictHit } from "../../src/lib/dict";
 import { parseMorph } from "../../src/lib/morph";
 import { CACHE, DATA, WIKTIONARY } from "./fetch";
-import { parseConlluUnit, type Sentence } from "./lib/conllu";
-import { decodeFb2Zip, parseFb2Essay } from "./lib/fb2";
+import { parseFb2Essay, readFb2Zip } from "./lib/fb2";
 import { buildGlossary } from "./lib/glossary";
 import { site } from "./site";
 import { CONLLU_SHA, SOURCES, TEKTOLOGY_CONLLU_SHA, WIKTIONARY_SHA } from "./sources";
@@ -24,38 +28,8 @@ import { isEditorialNote, loadChapter, TEKTOLOGY_DATA, TEKTOLOGY_WORKS, unitId }
 /** Minimum share of common Russian tokens (excluding names and foreign words) that must have a dictionary entry. */
 const MIN_COVERAGE = 0.94;
 
-const sha256 = (bytes: Uint8Array): string => new Bun.CryptoHasher("sha256").update(bytes).digest("hex");
-
-async function readPinnedBytes(path: string, expected: string, label: string): Promise<Uint8Array> {
-  const bytes = await Bun.file(path).bytes();
-  const actual = sha256(bytes);
-  if (actual !== expected) throw new Error(`${label}: SHA-256 ${actual}, expected ${expected}`);
-  return bytes;
-}
-
-const esc = (s: string): string => s.replace(/&/gu, "&amp;").replace(/</gu, "&lt;").replace(/>/gu, "&gt;");
-
-function parseTsvMap(text: string, label: string): Map<string, string> {
-  const map = new Map<string, string>();
-  for (const line of text.split("\n")) {
-    if (!line.trim()) continue;
-    const tab = line.indexOf("\t");
-    if (tab <= 0) throw new Error(`${label}: malformed TSV line ${JSON.stringify(line.slice(0, 60))}`);
-    const key = line.slice(0, tab);
-    const val = line.slice(tab + 1);
-    if (map.has(key)) throw new Error(`${label}: duplicate key "${key}"`);
-    map.set(key, val);
-  }
-  return map;
-}
-
-const zipBytes = await readPinnedBytes(
-  join(CACHE, "empiriomonizm.fb2.zip"),
-  SOURCES["empiriomonizm.fb2.zip"]![1],
-  "empiriomonizm.fb2.zip",
-);
-const xml = decodeFb2Zip(zipBytes);
-const wiktText = new TextDecoder().decode(await readPinnedBytes(WIKTIONARY, WIKTIONARY_SHA, "data/wiktionary.jsonl"));
+const xml = await readFb2Zip(join(CACHE, "empiriomonizm.fb2.zip"), SOURCES["empiriomonizm.fb2.zip"]![1], "empiriomonizm.fb2.zip");
+const wiktText = await readPinned(WIKTIONARY, WIKTIONARY_SHA, "data/wiktionary.jsonl");
 // Prefer non-form-of senses first, falling back to full Wiktionary entries for Russian verbal nouns
 // (явление, tagged noun-from-verb), comparatives/superlatives (больший, новейший), and adverbs (далее).
 const wikt = new Wiktionary(wiktText, { fold: pack.fold, lemmasOnly: true });
@@ -156,10 +130,8 @@ for (const plan of WORK_PLANS) {
   for (const u of plan.units) {
     const section = essay.sections.find((s) => s.key === u.sectionKey);
     if (!section) throw new Error(`${plan.essay}: missing FB2 section "${u.sectionKey}"`);
-    const conlluText = new TextDecoder().decode(
-      await readPinnedBytes(join(DATA, "conllu", `${u.unit}.conllu`), CONLLU_SHA[u.unit]!, `data/conllu/${u.unit}.conllu`),
-    );
-    const conlluPars = parseConlluUnit(conlluText, u.unit);
+    const conlluText = await readPinned(join(DATA, "conllu", `${u.unit}.conllu`), CONLLU_SHA[u.unit]!, `data/conllu/${u.unit}.conllu`);
+    const conlluPars = parseConlluUnit(conlluText, u.unit, UDPIPE);
     if (conlluPars.length !== section.paragraphs.length) {
       throw new Error(`${u.unit}: CoNLL-U has ${conlluPars.length} paragraphs, FB2 has ${section.paragraphs.length}`);
     }
@@ -229,10 +201,8 @@ for (const plan of TEKTOLOGY_WORKS) {
     const blocks = chapter.parts[p]!;
     const sha = TEKTOLOGY_CONLLU_SHA[unit];
     if (!sha) throw new Error(`${unit}: no pinned CoNLL-U (tag it with tools/tag.ts)`);
-    const conlluText = new TextDecoder().decode(
-      await readPinnedBytes(join(TEKTOLOGY_DATA, "conllu", `${unit}.conllu`), sha, `data/tektology/conllu/${unit}.conllu`),
-    );
-    const conlluPars = new Map(parseConlluUnit(conlluText, unit).map((par) => [par.par, par]));
+    const conlluText = await readPinned(join(TEKTOLOGY_DATA, "conllu", `${unit}.conllu`), sha, `data/tektology/conllu/${unit}.conllu`);
+    const conlluPars = new Map(parseConlluUnit(conlluText, unit, UDPIPE).map((par) => [par.par, par]));
     const enLabel = `data/tektology/en/${unit}.tsv`;
     const enMap = parseTsvMap(await Bun.file(join(TEKTOLOGY_DATA, "en", `${unit}.tsv`)).text(), enLabel);
     const expected = new Set<string>();

@@ -8,14 +8,17 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { pack } from "../../packs/deu";
+import { UDPIPE } from "../../packs/deu/build/udpipe";
 import { AnalysisTable } from "../../scripts/core/analyses";
+import { parseConlluUnit, type Sentence } from "../../scripts/core/conllu";
+import { esc } from "../../scripts/core/html";
 import { Concordance, Outputs, statsLine } from "../../scripts/core/outputs";
+import { readPinned } from "../../scripts/core/pins";
+import { parseSourceTsv, parseTsvMap } from "../../scripts/core/source-tsv";
 import type { Piece, Row, SourceUnit, TextUnit, Work } from "../../scripts/core/types";
 import { Wiktionary } from "../../scripts/core/wiktionary";
 import type { Article, DictHit } from "../../src/lib/dict";
 import { parseMorph } from "../../src/lib/morph";
-import { parseConlluUnit, type Sentence } from "../gcr/lib/conllu";
-import { parseSourceTsv, parseTsvMap } from "../gcr/lib/source";
 import { DATA, WIKTIONARY } from "./fetch";
 import { buildGlossary } from "./lib/glossary";
 import { modernKey, normalizeLemma } from "./lib/lemmas";
@@ -25,17 +28,13 @@ import { WIKTIONARY_SHA, WORK_SLUGS } from "./sources";
 /** Minimum share of common German tokens (excluding names and foreign words) that must have a dictionary entry. */
 const MIN_COVERAGE = 0.94;
 
-const sha256 = (bytes: Uint8Array): string => new Bun.CryptoHasher("sha256").update(bytes).digest("hex");
-const esc = (s: string): string => s.replace(/&/gu, "&amp;").replace(/</gu, "&lt;").replace(/>/gu, "&gt;");
 const SUPERSCRIPT = "⁰¹²³⁴⁵⁶⁷⁸⁹";
 const superscript = (n: string): string => [...n].map((d) => SUPERSCRIPT[Number(d)]).join("");
 /** A footnote's id: the 1887 page and the note's number on it, e.g. "4-1". */
 const NOTE_ID = /^(\d+)-(\d+)$/u;
 const NOTE_MARK = /\{(\d+-\d+)\}/gu;
 
-const wiktBytes = await Bun.file(WIKTIONARY).bytes();
-if (sha256(wiktBytes) !== WIKTIONARY_SHA) throw new Error(`data/wiktionary.jsonl: SHA-256 ${sha256(wiktBytes)}, expected ${WIKTIONARY_SHA}`);
-const wiktText = new TextDecoder().decode(wiktBytes);
+const wiktText = await readPinned(WIKTIONARY, WIKTIONARY_SHA, "data/wiktionary.jsonl");
 const wikt = new Wiktionary(wiktText, { fold: pack.fold, lemmasOnly: true });
 const wiktFallback = new Wiktionary(wiktText, { fold: pack.fold });
 const glossary = buildGlossary(pack.fold);
@@ -103,7 +102,7 @@ const works: Work[] = [];
 for (const slug of WORK_SLUGS) {
   const label = `data/de/${slug}.tsv`;
   const source = parseSourceTsv(await Bun.file(join(DATA, "de", `${slug}.tsv`)).text(), label);
-  const conllu = new Map(parseConlluUnit(await Bun.file(join(DATA, "conllu", `${slug}.conllu`)).text(), slug).map((p) => [p.par, p]));
+  const conllu = new Map(parseConlluUnit(await Bun.file(join(DATA, "conllu", `${slug}.conllu`)).text(), slug, UDPIPE).map((p) => [p.par, p]));
   if (conllu.size !== source.paragraphs.length) {
     throw new Error(`${slug}: CoNLL-U has ${conllu.size} paragraphs, source has ${source.paragraphs.length}`);
   }
