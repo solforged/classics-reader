@@ -1,0 +1,29 @@
+// Pinned sources of the Sanskrit reader: each work's DCS file (text and annotation) and the DCS dictionary, from one
+// commit of the Digital Corpus of Sanskrit (Oliver Hellwig, CC BY 4.0). The English of every work is the reader's own
+// (<collection>/<work>.en.md). The CDSL dictionaries are shared with the other Sanskrit readers (packs/san/build/sources.ts).
+import { join } from "node:path";
+import { ROOT } from "../../scripts/core/outputs";
+
+export const DCS_COMMIT = "8aeed5a1343d0e48b64eb32af8c00e8c6eb29359";
+export const CACHE = join(ROOT, ".cache", "sources", "sanskrit");
+
+const DCS = `https://raw.githubusercontent.com/OliverHellwig/sanskrit/${DCS_COMMIT}`;
+
+/**
+ * Each work's DCS file, by work slug, and the number its rows are cited under ("1" of "Megh. 1.5"), if any: DCS
+ * numbers the verses of each file from 1.
+ */
+export const DCS_FILES: Readonly<Record<string, { file: string; part?: string }>> = {
+  "meghaduta-1": { file: "Meghadūta/Meghadūta-0000-Megh, Pūrvameghaḥ-2848.conllu", part: "1" },
+  "meghaduta-2": { file: "Meghadūta/Meghadūta-0001-Megh, Uttarameghaḥ-7334.conllu", part: "2" },
+};
+
+/** A work's DCS file under the cache. */
+export const dcsFile = (slug: string): string => `dcs/${slug}.conllu`;
+
+/** Cache path → URL. */
+export const SOURCES: Readonly<Record<string, string>> = {
+  "dictionary.csv": `${DCS}/dcs/data/conllu/lookup/dictionary.csv`,
+  ...Object.fromEntries(Object.entries(DCS_FILES).map(([slug, { file }]) =>
+    [dcsFile(slug), `${DCS}/dcs/data/conllu/files/${file.split("/").map(encodeURIComponent).join("/")}`])),
+};
