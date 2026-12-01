@@ -117,6 +117,18 @@ const kalidasa: Collection = {
     levels: [{ name: "Canto" }, { name: "Verse" }],
     sources: SOURCES,
   }, {
+    slug: "kumarasambhava-2",
+    abbr: "Kum. 2",
+    title: "Kumārasaṃbhava, canto 2",
+    english: "The gods before Brahmā",
+    summary: "Oppressed by the demon Tāraka, the gods go to Brahmā and praise him as the creator and the one god in three " +
+      "forms. Bṛhaspati tells of Tāraka’s tyranny over heaven and the seasons. Brahmā answers that only a son of Śiva " +
+      "can kill the demon, and Śiva must be drawn to Pārvatī, so Indra turns his thoughts to Kāma, the god of love.",
+    collection: "kalidasa",
+    group: "Kumārasaṃbhava",
+    levels: [{ name: "Canto" }, { name: "Verse" }],
+    sources: SOURCES,
+  }, {
     slug: "kumarasambhava-3",
     abbr: "Kum. 3",
     title: "Kumārasaṃbhava, canto 3",
@@ -148,6 +160,19 @@ const kalidasa: Collection = {
     summary: "After Śiva burns Kāma to ash, Pārvatī turns from beauty to austerity to win him. She keeps a fierce " +
       "penance through the seasons; a young ascetic comes to her hermitage, mocks the god she has chosen, and is " +
       "answered with her scorn, until he shows himself as Śiva and calls himself her slave.",
+    collection: "kalidasa",
+    group: "Kumārasaṃbhava",
+    levels: [{ name: "Canto" }, { name: "Verse" }],
+    sources: SOURCES,
+  }, {
+    slug: "kumarasambhava-6",
+    abbr: "Kum. 6",
+    title: "Kumārasaṃbhava, canto 6",
+    english: "The Seven Sages ask for Pārvatī",
+    summary: "Śiva sends the Seven Sages and Arundhatī through the sky to the Himālaya to ask for Pārvatī’s hand. They " +
+      "come to the mountain’s city of Oṣadhiprastha. Aṅgiras speaks for Śiva, and Pārvatī, at her father’s side, " +
+      "counts the petals of a lotus. Himālaya gives his consent, the wedding is fixed for the fourth day, and Śiva " +
+      "waits impatiently.",
     collection: "kalidasa",
     group: "Kumārasaṃbhava",
     levels: [{ name: "Canto" }, { name: "Verse" }],
@@ -459,7 +484,7 @@ export const site: ReaderSite = {
   name: "Classical Sanskrit",
   shortName: "Sanskrit",
   eyebrow: "Vyāsa · Vālmīki · Kālidāsa · Aśvaghoṣa · Nāgārjuna · Bhāravi · Bhartṛhari · Amaru · Bilhaṇa · Jayadeva · Nārāyaṇa · Somadeva",
-  lede: "Classical Sanskrit poetry with facing English: the opening of the story of Nala and Damayantī from the <i>Mahābhārata</i>; the first two cantos of Vālmīki’s <i>Rāmāyaṇa</i>, Nārada’s story of Rāma and the birth of poetry from grief; Kālidāsa’s <i>Meghadūta</i>, the cloud messenger, and the first, third, fourth and fifth cantos of his <i>Kumārasaṃbhava</i>, the birth of Pārvatī, the burning of Kāma, Rati’s lament and Pārvatī’s penance, and the six cantos of the <i>Ṛtusaṃhāra</i>, the round of the seasons ascribed to him; " +
+  lede: "Classical Sanskrit poetry with facing English: the opening of the story of Nala and Damayantī from the <i>Mahābhārata</i>; the first two cantos of Vālmīki’s <i>Rāmāyaṇa</i>, Nārada’s story of Rāma and the birth of poetry from grief; Kālidāsa’s <i>Meghadūta</i>, the cloud messenger, and the first six cantos of his <i>Kumārasaṃbhava</i>, from the birth of Pārvatī and the burning of Kāma to Pārvatī’s penance and the Seven Sages’ embassy for her hand, and the six cantos of the <i>Ṛtusaṃhāra</i>, the round of the seasons ascribed to him; " +
     "the third and thirteenth cantos of Aśvaghoṣa’s <i>Buddhacarita</i>, in which the prince first sees old age, sickness and death, and defeats Māra, and the fourth to sixth cantos of his <i>Saundarananda</i>, Nanda’s parting from his wife, his ordination and her lament; the twenty-fourth and twenty-fifth chapters of Nāgārjuna’s <i>Mūlamadhyamakakārikā</i>, on emptiness, the noble truths and nirvāṇa; the first canto of Bhāravi’s <i>Kirātārjunīya</i>, in which Draupadī goads Yudhiṣṭhira to war; " +
     "Bhartṛhari’s <i>Nītiśataka</i>, a hundred verses on worldly wisdom; the <i>Amaruśataka</i>, a hundred verses on love; Bilhaṇa’s <i>Caurapañcāśikā</i>, fifty stanzas of a secret love remembered; the first canto of Jayadeva’s <i>Gītagovinda</i>; the introduction to Nārāyaṇa’s <i>Hitopadeśa</i>, the book of fables; and the first chapter of Somadeva’s <i>Kathāsaritsāgara</i>, the ocean of story. " +
     "Click any Sanskrit word for its lemma, grammar and dictionary entry, including the words joined by sandhi or in compounds. " +

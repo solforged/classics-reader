@@ -80,6 +80,10 @@ const FORM_REPAIRS: Readonly<Record<string, string>> = {
   "485393:10": "ātmabhuvā", // ātmabhuvopadiṣṭam, Kum. 3.16
   "485439:2": "vadhūbhyas", // latāvadhūbhyas, Kum. 3.39
   "485130:2": "kaṇḍūḥ", // kapolakaṇḍūḥ, Kum. 1.9
+  "485236:6": "śriyām", // parimlānamukhaśriyām, Kum. 2.2
+  "485247:2": "bhājaḥ", // prasūtibhājaḥ, Kum. 2.7
+  "485278:7": "tviṣā", // daṇḍenāstamitatviṣā, Kum. 2.23
+  "485920:3": "bhujām", // yajñabhāgabhujāṃ, Kum. 6.72
   "357484:3": "balabhidaḥ", // dhanurbalabhido, ṚtuS 3.12
   "357521:3": "śālinīnām", // stanaśālinīnāṃ, ṚtuS 4.2
   "357594:6": "bhāsām", // śaśāṅkabhāsāṃ, ṚtuS 6.4
@@ -108,10 +112,16 @@ for (const info of site.works) {
   const idOf = (verse: number): string => (source.part ? `${source.part}.${verse}` : String(verse));
   // The verses in order, each its half-verses.
   const verses = new Map<number, DcsToken[][]>();
+  // DCS leaves out the first half of a few verses (Kum. 6.38): a verse may open at a later half, but not skip one.
+  const lastHalf = new Map<number, number>();
   for (const sentence of parseConllu(repairForms(await Bun.file(join(CACHE, dcsFile(info.slug))).text()))) {
     if (sentence.verse === null) throw new Error(`${info.abbr}: DCS sentence ${sentence.id} cites no verse`);
     const halves = verses.get(sentence.verse) ?? [];
-    if (sentence.part !== halves.length + 1) throw new Error(`${info.abbr}: DCS sentence ${sentence.id} is half ${sentence.part} of verse ${sentence.verse}, after ${halves.length}`);
+    const after = lastHalf.get(sentence.verse);
+    if (sentence.part === null || (after === undefined ? sentence.part < 1 : sentence.part !== after + 1)) {
+      throw new Error(`${info.abbr}: DCS sentence ${sentence.id} is half ${sentence.part} of verse ${sentence.verse}, after ${after ?? 0}`);
+    }
+    lastHalf.set(sentence.verse, sentence.part);
     halves.push(sentence.tokens);
     verses.set(sentence.verse, halves);
   }
