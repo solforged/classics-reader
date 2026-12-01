@@ -20,6 +20,7 @@ export const DCS_FILES: Readonly<Record<string, { file: string; part?: string }>
   "nitisataka": { file: "Śatakatraya/Śatakatraya-0000-ŚTr, 1-9676.conllu" },
   "buddhacarita-3": { file: "Buddhacarita/Buddhacarita-0002-BCar, 3-6776.conllu", part: "3" },
   "amarusataka": { file: "Amaruśataka/Amaruśataka-0000-AmaruŚ, 1-950.conllu" },
+  "gitagovinda-1": { file: "Gītagovinda/Gītagovinda-0000-GītGov, 1-2479.conllu", part: "1" },
 };
 
 /** A work's DCS file under the cache. */

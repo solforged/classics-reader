@@ -120,16 +120,40 @@ const amaru: Collection = {
   }],
 };
 
-const COLLECTIONS: readonly Collection[] = [kalidasa, asvaghosa, bhartrhari, amaru];
+const jayadeva: Collection = {
+  info: {
+    id: "jayadeva",
+    title: "Jayadeva",
+    subtitle: "Gītagovinda · the cowherd in song",
+    notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
+  },
+  groups: ["Gītagovinda"],
+  credits: "",
+  works: [{
+    slug: "gitagovinda-1",
+    abbr: "GītGov. 1",
+    title: "Gītagovinda, canto 1",
+    english: "Joyful Kṛṣṇa",
+    summary: "Jayadeva’s twelfth-century song-poem on the love of Rādhā and Kṛṣṇa opens with the two of them on the " +
+      "bank of the Yamunā at nightfall, a hymn to Kṛṣṇa in his ten incarnations, and spring in Vṛndāvana, where " +
+      "Rādhā’s friend shows her Kṛṣṇa playing among the cowherd women.",
+    collection: "jayadeva",
+    group: "Gītagovinda",
+    levels: [{ name: "Canto" }, { name: "Verse" }],
+    sources: SOURCES,
+  }],
+};
+
+const COLLECTIONS: readonly Collection[] = [kalidasa, asvaghosa, bhartrhari, amaru, jayadeva];
 
 export const site: ReaderSite = {
   id: "sanskrit",
   name: "Classical Sanskrit",
   shortName: "Sanskrit",
-  eyebrow: "Kālidāsa · Aśvaghoṣa · Bhartṛhari · Amaru",
+  eyebrow: "Kālidāsa · Aśvaghoṣa · Bhartṛhari · Amaru · Jayadeva",
   lede: "Classical Sanskrit poetry with facing English: Kālidāsa’s <i>Meghadūta</i>, the cloud messenger, and the fifth canto of his <i>Kumārasaṃbhava</i>; " +
     "the third canto of Aśvaghoṣa’s <i>Buddhacarita</i>, in which the prince first sees old age, sickness and death; " +
-    "Bhartṛhari’s <i>Nītiśataka</i>, a hundred verses on worldly wisdom; and the <i>Amaruśataka</i>, a hundred verses on love. " +
+    "Bhartṛhari’s <i>Nītiśataka</i>, a hundred verses on worldly wisdom; the <i>Amaruśataka</i>, a hundred verses on love; and the first canto of Jayadeva’s <i>Gītagovinda</i>. " +
     "Click any Sanskrit word for its lemma, grammar and dictionary entry, including the words joined by sandhi or in compounds. " +
     "The English is the reader’s own AI-assisted draft, awaiting review.",
   credits: "Sanskrit text, annotation and primary dictionary: Oliver Hellwig, Digital Corpus of Sanskrit (2010–2024), " +
