@@ -1,9 +1,9 @@
-// Vergil: the Eclogues, in Latin (Greenough's text with LASLA's annotation) beside the reader's own English, and the
-// Aeneid, all twelve books, in Latin (Greenough's text with LASLA's annotation) and Theodore C. Williams's English, one
-// work per book and one paragraph of Greenough's per row.
+// Vergil: the Eclogues and Georgics 4, in Latin (Greenough's text with LASLA's annotation) beside the reader's own
+// English, and the Aeneid, all twelve books, in Latin (Greenough's text with LASLA's annotation) and Theodore C.
+// Williams's English, one work per book and one paragraph of Greenough's per row.
 import type { Collection, WorkInfo } from "../../../src/sites/types";
 
-const GROUPS = ["Eclogues", "Aeneid"] as const;
+const GROUPS = ["Eclogues", "Georgics", "Aeneid"] as const;
 
 /** Each book's subject and summary, in order. */
 const BOOKS: readonly (readonly [english: string, summary: string])[] = [
@@ -40,11 +40,11 @@ export const vergil: Collection = {
   info: {
     id: "vergil",
     title: "Vergil",
-    subtitle: "P. Vergilius Maro · Eclogues · Aeneid",
+    subtitle: "P. Vergilius Maro · Eclogues · Georgics · Aeneid",
     notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
   },
   credits: "Vergil: J. B. Greenough’s Latin (1881) and Theodore C. Williams’s English of the Aeneid (1910); the English " +
-    "of the Eclogues is the reader’s own AI-assisted draft, awaiting review.",
+    "of the Eclogues and Georgics is the reader’s own AI-assisted draft, awaiting review.",
   groups: GROUPS,
   works: [{
     slug: "eclogues",
@@ -61,6 +61,21 @@ export const vergil: Collection = {
       la: "Greenough (1881); annotation LASLA (CC BY-NC-SA 4.0)",
       en: "The reader’s own draft (AI-assisted, 2026)",
     },
+  }, {
+    slug: "georgics-4",
+    abbr: "G.",
+    title: "Georgics, book 4",
+    english: "The bees, Aristaeus and Orpheus",
+    summary: "The last book of Vergil’s poem on farming: the hive and its site, the bees’ battles, their commonwealth " +
+      "and the old gardener of Corycus, the rebirth of a lost hive from a slain bullock; then Aristaeus, who lost his " +
+      "bees, binds the sea-god Proteus and hears how Orpheus won Eurydice back from the dead and lost her again.",
+    collection: "vergil",
+    group: GROUPS[1],
+    levels: [{ name: "Book" }, { name: "Line" }],
+    sources: {
+      la: "Greenough (1881); annotation LASLA (CC BY-NC-SA 4.0)",
+      en: "The reader’s own draft (AI-assisted, 2026)",
+    },
   }, ...BOOKS.map(([english, summary], i): WorkInfo => ({
     slug: `aeneid-${i + 1}`,
     abbr: `Aen. ${i + 1}`,
@@ -68,7 +83,7 @@ export const vergil: Collection = {
     english,
     summary,
     collection: "vergil",
-    group: GROUPS[1],
+    group: GROUPS[2],
     levels: [{ name: "Book" }, { name: "Line" }],
     sources: {
       la: "Greenough (1881); annotation LASLA (CC BY-NC-SA 4.0)",

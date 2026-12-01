@@ -139,7 +139,7 @@ function resolveLatinSection(col?: string, slug?: string): "augustan" | "republi
 function latinPlateForWork(col?: string, slug?: string): PlateSpec | undefined {
   const book = aeneidBookNum(slug);
   if (book >= 7) return PLATES.vergilItaly;
-  if (book >= 1 || (col === "vergil" && slug !== "eclogues")) return PLATES.vergilVoyage;
+  if (book >= 1 || (col === "vergil" && slug !== "eclogues" && slug !== "georgics-4")) return PLATES.vergilVoyage;
   if (col === "horace" || slug?.startsWith("odes")) return PLATES.horace;
   if (col === "cicero" || slug?.startsWith("in-catilinam") || slug === "de-senectute" || slug === "de-amicitia") return PLATES.cicero;
   if (col === "seneca" || slug?.startsWith("epistula")) return PLATES.seneca;
@@ -205,6 +205,7 @@ export const latinEdition: EditionVisuals = {
     if (col === "vergil") {
       return [
         { id: "eclogues", title: "Eclogues", section: "augustan", match: (slug) => slug === "eclogues" },
+        { id: "georgics", title: "Georgics", section: "augustan", match: (slug) => slug.startsWith("georgics") },
         {
           id: "voyage",
           title: "Books I–VI · The Voyage & Carthage",

@@ -230,7 +230,7 @@ describe("edition section, plate, and historical figure resolvers", () => {
     );
     expect(plates.size).toBe(8);
 
-    expect(latinEdition.groupsForCollection?.("vergil")?.map((g) => g.id)).toEqual(["eclogues", "voyage", "latium"]);
+    expect(latinEdition.groupsForCollection?.("vergil")?.map((g) => g.id)).toEqual(["eclogues", "georgics", "voyage", "latium"]);
     expect(latinEdition.groupsForCollection?.("aquinas")?.map((g) => g.id)).toEqual(["summa-theologiae", "scg-opuscula"]);
 
     expect(latinEdition.figuresForWork?.("aeneid-1")[0]?.cite).toBe("1.418");
