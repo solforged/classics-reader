@@ -67,11 +67,11 @@ For if things came from nothing, every kind could be born from everything, and n
 
 ## 1.174
 
-Besides, why do we see the rose in spring, grain in summer heat, the vines poured out as autumn urges, unless it is because, when the fixed seeds of things have flowed together at their proper time, whatever is created is revealed, while the seasons are present and the living earth safely brings delicate things out into the borders of light? But if they came from nothing, they would spring up suddenly, at unfixed intervals and at the wrong parts of the year, since there would be no first-beginnings that could be kept from union in generation at an unfavourable time. Nor again, for the growth of things, would there be any need of a space of time—
+Besides, why do we see the rose in spring, grain in summer heat, the vines poured out as autumn urges, unless it is because, when the fixed seeds of things have flowed together at their proper time, whatever is created is revealed, while the seasons are present and the living earth safely brings delicate things out into the borders of light? But if they came from nothing, they would spring up suddenly, at unfixed intervals and at the wrong parts of the year, since there would be no first-beginnings that could be kept from union in generation at an unfavourable time.
 
-## 1.185
+## 1.184
 
-—for the coming together of seed, if they could grow from nothing; for little infants would turn suddenly into young men, and trees would spring up from the earth in an instant. It is plain that none of this happens, since all things grow gradually, as is natural from a fixed seed, and in growing keep their kind; so that you can know that each thing grows and is nourished from its own matter.
+Nor again, for the growth of things, would there be any need of a space of time for the coming together of seed, if they could grow from nothing; for little infants would turn suddenly into young men, and trees would spring up from the earth in an instant. It is plain that none of this happens, since all things grow gradually, as is natural from a fixed seed, and in growing keep their kind; so that you can know that each thing grows and is nourished from its own matter.
 
 Add to this that without regular showers in the year the earth cannot send up its gladdening produce, and again that living creatures, deprived of food, cannot propagate their kind and preserve life; so that you might rather suppose that there are many bodies common to many things, as we see letters common to many words, than that anything can exist without first-beginnings.
 
@@ -161,13 +161,13 @@ For whatever things are named, you will find either to be properties joined to t
 
 Time too does not exist by itself; rather, from the things themselves comes the sense of what has been done in the past, then what is present, and what is to follow thereafter. And it must be admitted that no one perceives time by itself, apart from the motion or quiet rest of things. Again, when people say it is a fact that Tyndareus’s daughter was carried off and the Trojan-born nations were conquered in war, we must beware lest they somehow force us to admit that these exist in themselves, since those generations of men, of whom these were the events, have been carried off by irrevocable past time; for whatever has been done may be called an event of the lands in one case, of the regions themselves in another.
 
-> 449–470: *Coniunctum* (property) and *eventum* (event) are Lucretius’s technical pair. *Tyndaridem* (464) is Helen, daughter of Tyndareus.
+> Lines 449–470: *Coniunctum* (property) and *eventum* (event) are Lucretius’s technical pair. *Tyndaridem* (464) is Helen, daughter of Tyndareus.
 
 ## 1.471
 
 Indeed, if there had been no matter of things, and no place or space in which all things are done, never would the fire of love, kindled by the beauty of Tyndareus’s daughter and smouldering in the Phrygian Alexander’s heart, have set ablaze the famous struggles of savage war; nor would the wooden horse, unnoticed, in a night-birth of the Greeks have set Pergama on fire by delivering its brood on the Trojans. So you may see that all deeds, entirely, do not exist by themselves like body, nor are they said to exist in the same way as void; rather, you may fairly call them events of body and of place, in which each thing is done.
 
-> 471–474: *Tyndaridis* (473) is again Helen; Alexander (474) is Paris, who carried her off to Troy.
+> Lines 471–474: *Tyndaridis* (473) is again Helen; Alexander (474) is Paris, who carried her off to Troy.
 
 ## 1.483
 
@@ -189,7 +189,7 @@ Then again, if there were nothing that was called void, everything would be soli
 
 Besides, if matter had not been everlasting, everything would long ago have gone back wholly to nothing, and all that we see would have been born again out of nothing. But since I showed above that nothing can be created from nothing and that what is born cannot be called back to nothing, the first-beginnings must have an immortal body, into which each thing can be dissolved at its last hour, so that matter may be supplied for the renewal of things. The first-beginnings, then, are of solid singleness; and in no other way could they, preserved through the ages, have renewed things from time without end.
 
-> *Primordia … solida simplicitate*: *simplicitas* (also 609, 612, 574) means that the first bodies are single, without parts of the kind a compound thing has; “singleness” keeps this sense.
+> *Primordia … solida simplicitate*: *simplicitas* (also 574, 609, 612) means that the first bodies are single, without parts of the kind a compound thing has; “singleness” keeps this sense.
 
 ## 1.551
 
@@ -363,7 +363,7 @@ In these matters, Memmius, keep far away from believing what some say: that all 
 
 But a vain … to the foolish these things … * * * embracing what they hold … * * * for there can be no middle … infinite; nor at all, even if there were a middle, could anything stay there … * * * rather than by far any other reason whatever … * * * For all place and space, which we call void, must give way through the middle, and through what is not the middle, equally to weights, in whatever direction their motions are carried. And there is no place where bodies, when they have come there, can lose the force of weight and stand in the void; nor must what is void support anything, but must go on yielding, as its nature demands. Things cannot, then, be held together in this way, conquered by desire for the middle.
 
-> Lines 1068–1073 are badly mutilated in the manuscripts; I render only what is recoverable and mark the gaps with “…” and “* * *”. In 1071, 1074–1075 and 1078 the editor’s supplements are translated.
+> Lines 1068–1073 are badly mutilated in the manuscripts; only what is recoverable is rendered, and the gaps are marked with “…” and “* * *”. In 1071, 1074–1075 and 1078 the editor’s supplements are translated.
 
 ## 1.1083
 
