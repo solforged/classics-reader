@@ -1,0 +1,889 @@
+# generator = UDPipe 2, https://lindat.mff.cuni.cz/services/udpipe
+# udpipe_model = russian-syntagrus-ud-2.17-251125
+# udpipe_model_licence = CC BY-NC-SA
+# unit = tp5-1
+# par = 1
+# sent_id = tp5-1-p1-s1
+# text = Те годы, которые прошли со времени первого издания, принесли немало нового материала; в работе оформились и некоторые новые выводы, а старым удалось придать больше точности, хотя по существу ни от чего сколько-нибудь важного отказываться пока не приходилось.
+1	Те	тот	DET	_	Case=Nom|Number=Plur|PronType=Dem	_	_	_	_
+2	годы	год	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	которые	который	DET	_	Case=Nom|Number=Plur|PronType=Rel	_	_	_	_
+5	прошли	пройти	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+6	со	с	ADP	_	_	_	_	_	_
+7	времени	время	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+8	первого	первый	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+9	издания	издание	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	принесли	принести	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+12	немало	немало	ADV	_	Degree=Pos|PronType=Tot	_	_	_	_
+13	нового	новый	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+14	материала	материал	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+15	;	;	PUNCT	_	_	_	_	_	_
+16	в	в	ADP	_	_	_	_	_	_
+17	работе	работа	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+18	оформились	оформиться	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Mid	_	_	_	_
+19	и	и	PART	_	_	_	_	_	_
+20	некоторые	некоторый	DET	_	Case=Nom|Number=Plur|PronType=Ind	_	_	_	_
+21	новые	новый	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+22	выводы	вывод	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	а	а	CCONJ	_	_	_	_	_	_
+25	старым	старый	ADJ	_	Case=Dat|Degree=Pos|Number=Plur	_	_	_	_
+26	удалось	удаться	VERB	_	Aspect=Perf|Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Mid	_	_	_	_
+27	придать	придать	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+28	больше	много	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+29	точности	точность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	_	_	_	_	_	_
+31	хотя	хотя	SCONJ	_	_	_	_	_	_
+32	по	по	ADP	_	_	_	_	_	_
+33	существу	существо	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+34	ни	ни	PART	_	_	_	_	_	_
+35	от	от	ADP	_	_	_	_	_	_
+36	чего	что	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+37	сколько-нибудь	сколько-нибудь	ADV	_	Degree=Pos|PronType=Ind	_	_	_	_
+38	важного	важный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+39	отказываться	отказываться	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Mid	_	_	_	_
+40	пока	пока	ADV	_	Degree=Pos	_	_	_	_
+41	не	не	PART	_	Polarity=Neg	_	_	_	_
+42	приходилось	приходиться	VERB	_	Aspect=Imp|Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Mid	_	_	_	SpaceAfter=No
+43	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = tp5-1
+# par = 1
+# sent_id = tp5-1-p1-s2
+# text = Всего менее удовлетворительным казался мне сам порядок изложения, который первоначально шел по линии, так сказать, наименьших сопротивлений, начиная с того, что было наиболее подготовлено предыдущим развитием науки, и переходя к менее привычным концепциям, а не по линии наибольшей логической последовательности.
+1	Всего	всего	PART	_	_	_	_	_	_
+2	менее	менее	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+3	удовлетворительным	удовлетворительный	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+4	казался	казаться	VERB	_	Aspect=Imp|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Mid	_	_	_	_
+5	мне	я	PRON	_	Case=Dat|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+6	сам	сам	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Emp	_	_	_	_
+7	порядок	порядок	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+8	изложения	изложение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	который	который	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Rel	_	_	_	_
+11	первоначально	первоначально	ADV	_	Degree=Pos	_	_	_	_
+12	шел	идти	VERB	_	Aspect=Imp|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+13	по	по	ADP	_	_	_	_	_	_
+14	линии	линия	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	так	так	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+17	сказать	сказать	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	наименьших	наименьший	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+20	сопротивлений	сопротивление	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	начиная	начинать	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Act	_	_	_	_
+23	с	с	ADP	_	_	_	_	_	_
+24	того	то	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	что	что	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+27	было	быть	AUX	_	Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+28	наиболее	наиболее	ADV	_	Degree=Sup|PronType=Tot	_	_	_	_
+29	подготовлено	подготовить	VERB	_	Aspect=Perf|Gender=Neut|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	_
+30	предыдущим	предыдущий	ADJ	_	Case=Ins|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+31	развитием	развитие	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	_	_	_	_
+32	науки	наука	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+33	,	,	PUNCT	_	_	_	_	_	_
+34	и	и	CCONJ	_	_	_	_	_	_
+35	переходя	переходить	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Act	_	_	_	_
+36	к	к	ADP	_	_	_	_	_	_
+37	менее	менее	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+38	привычным	привычный	ADJ	_	Case=Dat|Degree=Pos|Number=Plur	_	_	_	_
+39	концепциям	концепция	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+40	,	,	PUNCT	_	_	_	_	_	_
+41	а	а	CCONJ	_	_	_	_	_	_
+42	не	не	PART	_	Polarity=Neg	_	_	_	_
+43	по	по	ADP	_	_	_	_	_	_
+44	линии	линия	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+45	наибольшей	наибольший	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+46	логической	логический	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+47	последовательности	последовательность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+48	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = tp5-1
+# par = 1
+# sent_id = tp5-1-p1-s3
+# text = Нужна была переработка.
+1	Нужна	нужный	ADJ	_	Degree=Pos|Gender=Fem|Number=Sing|Variant=Short	_	_	_	_
+2	была	быть	AUX	_	Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+3	переработка	переработка	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+4	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = tp5-1
+# par = 1
+# sent_id = tp5-1-p1-s4
+# text = Она была намечена и частью выполнена в ряде журнальных статей «Очерки организационной науки» (журнал «Пролетарская культура».
+1	Она	она	PRON	_	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	была	быть	AUX	_	Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+3	намечена	наметить	VERB	_	Aspect=Perf|Gender=Fem|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	_
+4	и	и	CCONJ	_	_	_	_	_	_
+5	частью	часть	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+6	выполнена	выполнить	VERB	_	Aspect=Perf|Gender=Fem|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	_
+7	в	в	ADP	_	_	_	_	_	_
+8	ряде	ряд	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+9	журнальных	журнальный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+10	статей	статья	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+11	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+12	Очерки	очерк	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+13	организационной	организационный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+14	науки	наука	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+15	»	»	PUNCT	_	_	_	_	_	_
+16	(	(	PUNCT	_	_	_	_	_	SpaceAfter=No
+17	журнал	журнал	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+18	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+19	Пролетарская	пролетарский	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+20	культура	культура	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+21	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = tp5-1
+# par = 1
+# sent_id = tp5-1-p1-s5
+# text = 1919–1921 № 7—20).
+1	1919	1919	ADJ	_	NumForm=Digit|NumType=Ord	_	_	_	SpaceAfter=No
+2	–	–	PUNCT	_	_	_	_	_	SpaceAfter=No
+3	1921	1921	ADJ	_	NumForm=Digit|NumType=Ord	_	_	_	_
+4	№	№	SYM	_	_	_	_	_	_
+5	7	7	NUM	_	NumForm=Digit|NumType=Card	_	_	_	SpaceAfter=No
+6	—	—	PUNCT	_	_	_	_	_	SpaceAfter=No
+7	20	20	NUM	_	NumForm=Digit|NumType=Card	_	_	_	SpaceAfter=No
+8	)	)	PUNCT	_	_	_	_	_	SpaceAfter=No
+9	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = tp5-1
+# par = 1
+# sent_id = tp5-1-p1-s6
+# text = Но по редакционным условиям пришлось значительно сократить материал.
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	по	по	ADP	_	_	_	_	_	_
+3	редакционным	редакционный	ADJ	_	Case=Dat|Degree=Pos|Number=Plur	_	_	_	_
+4	условиям	условие	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+5	пришлось	прийтись	VERB	_	Aspect=Perf|Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Mid	_	_	_	_
+6	значительно	значительно	ADV	_	Degree=Pos	_	_	_	_
+7	сократить	сократить	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+8	материал	материал	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+9	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = tp5-1
+# par = 1
+# sent_id = tp5-1-p1-s7
+# text = В нынешнем издании взята за основу архитектура «Очерков», но включен по возможности весь прежний материал и частью новый — к сожалению, далеко не весь, какой накопился: не позволила ограниченность времени и сил, а откладывать не приходилось, первое издание стало библиографической редкостью, даже журнал с «Очерками» мало кому из интересующихся удавалось достать.
+1	В	в	ADP	_	_	_	_	_	_
+2	нынешнем	нынешний	ADJ	_	Case=Loc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+3	издании	издание	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+4	взята	взять	VERB	_	Aspect=Perf|Gender=Fem|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	_
+5	за	за	ADP	_	_	_	_	_	_
+6	основу	основа	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+7	архитектура	архитектура	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+8	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+9	Очерков	очерк	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+10	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	но	но	CCONJ	_	_	_	_	_	_
+13	включен	включить	VERB	_	Aspect=Perf|Gender=Masc|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	_
+14	по	по	ADP	_	_	_	_	_	_
+15	возможности	возможность	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+16	весь	весь	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Tot	_	_	_	_
+17	прежний	прежний	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+18	материал	материал	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+19	и	и	CCONJ	_	_	_	_	_	_
+20	частью	часть	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+21	новый	новый	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+22	—	—	PUNCT	_	_	_	_	_	_
+23	к	к	ADP	_	_	_	_	_	_
+24	сожалению	сожаление	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	далеко	далеко	ADV	_	Degree=Pos	_	_	_	_
+27	не	не	PART	_	Polarity=Neg	_	_	_	_
+28	весь	весь	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Tot	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	_	_	_	_	_	_
+30	какой	какой	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Int,Rel	_	_	_	_
+31	накопился	накопиться	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Mid	_	_	_	SpaceAfter=No
+32	:	:	PUNCT	_	_	_	_	_	_
+33	не	не	PART	_	Polarity=Neg	_	_	_	_
+34	позволила	позволить	VERB	_	Aspect=Perf|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+35	ограниченность	ограниченность	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+36	времени	время	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+37	и	и	CCONJ	_	_	_	_	_	_
+38	сил	сила	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+39	,	,	PUNCT	_	_	_	_	_	_
+40	а	а	CCONJ	_	_	_	_	_	_
+41	откладывать	откладывать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+42	не	не	PART	_	Polarity=Neg	_	_	_	_
+43	приходилось	приходиться	VERB	_	Aspect=Imp|Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Mid	_	_	_	SpaceAfter=No
+44	,	,	PUNCT	_	_	_	_	_	_
+45	первое	первый	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+46	издание	издание	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+47	стало	стать	VERB	_	Aspect=Perf|Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Mid	_	_	_	_
+48	библиографической	библиографический	ADJ	_	Case=Ins|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+49	редкостью	редкость	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+50	,	,	PUNCT	_	_	_	_	_	_
+51	даже	даже	PART	_	_	_	_	_	_
+52	журнал	журнал	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+53	с	с	ADP	_	_	_	_	_	_
+54	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+55	Очерками	очерк	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+56	»	»	PUNCT	_	_	_	_	_	_
+57	мало	мало	NUM	_	Case=Acc|NumForm=Word|NumType=Card	_	_	_	_
+58	кому	кто	PRON	_	Animacy=Anim|Case=Dat|Gender=Masc|Number=Sing|PronType=Int,Rel	_	_	_	_
+59	из	из	ADP	_	_	_	_	_	_
+60	интересующихся	интересоваться	VERB	_	Aspect=Imp|Case=Gen|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Mid	_	_	_	_
+61	удавалось	удаваться	VERB	_	Aspect=Imp|Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Mid	_	_	_	_
+62	достать	достать	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+63	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = tp5-1
+# par = 2
+# sent_id = tp5-1-p2-s1
+# text = Главное изменение в архитектуре работы сводится к тому, что формирующий механизм поставлен впереди регулирующего, как это логически и должно быть; кроме того, дан сначала общий очерк обоих механизмов, а потом уже более подробное исследование.
+1	Главное	главный	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+2	изменение	изменение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+3	в	в	ADP	_	_	_	_	_	_
+4	архитектуре	архитектура	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+5	работы	работа	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+6	сводится	сводиться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+7	к	к	ADP	_	_	_	_	_	_
+8	тому	то	PRON	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	что	что	SCONJ	_	_	_	_	_	_
+11	формирующий	формировать	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Sing|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+12	механизм	механизм	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+13	поставлен	поставить	VERB	_	Aspect=Perf|Gender=Masc|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	_
+14	впереди	впереди	ADP	_	_	_	_	_	_
+15	регулирующего	регулировать	VERB	_	Aspect=Imp|Case=Gen|Gender=Masc|Number=Sing|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	как	как	SCONJ	_	_	_	_	_	_
+18	это	это	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+19	логически	логически	ADV	_	Degree=Pos	_	_	_	_
+20	и	и	PART	_	_	_	_	_	_
+21	должно	должен	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	_
+22	быть	быть	VERB	_	VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+23	;	;	PUNCT	_	_	_	_	_	_
+24	кроме	кроме	ADP	_	_	_	_	_	_
+25	того	то	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	_	_	_	_	_	_
+27	дан	дать	VERB	_	Aspect=Perf|Gender=Masc|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	_
+28	сначала	сначала	ADV	_	Degree=Pos	_	_	_	_
+29	общий	общий	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+30	очерк	очерк	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+31	обоих	оба	NUM	_	Case=Gen|Gender=Masc|NumForm=Word|NumType=Card	_	_	_	_
+32	механизмов	механизм	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+33	,	,	PUNCT	_	_	_	_	_	_
+34	а	а	CCONJ	_	_	_	_	_	_
+35	потом	потом	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+36	уже	уже	ADV	_	Degree=Pos	_	_	_	_
+37	более	более	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+38	подробное	подробный	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+39	исследование	исследование	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+40	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = tp5-1
+# par = 3
+# sent_id = tp5-1-p3-s1
+# text = Есть небольшая перемена в терминологии.
+1	Есть	быть	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+2	небольшая	небольшой	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+3	перемена	перемена	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+4	в	в	ADP	_	_	_	_	_	_
+5	терминологии	терминология	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+6	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = tp5-1
+# par = 3
+# sent_id = tp5-1-p3-s2
+# text = Выражение «конъюгационная сумма», недостаточно соответствовавшее идее сложения активностей, мысленно выделенных анализом из целого комплекса, заменено выражением «аналитическая сумма», более точным.
+1	Выражение	выражение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+2	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+3	конъюгационная	конъюгационный	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+4	сумма	сумма	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+5	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	недостаточно	недостаточно	ADV	_	Degree=Pos	_	_	_	_
+8	соответствовавшее	соответствовать	VERB	_	Aspect=Imp|Case=Nom|Gender=Neut|Number=Sing|Tense=Past|VerbForm=Part|Voice=Act	_	_	_	_
+9	идее	идея	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+10	сложения	сложение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+11	активностей	активность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	мысленно	мысленно	ADV	_	Degree=Pos	_	_	_	_
+14	выделенных	выделить	VERB	_	Aspect=Perf|Case=Gen|Number=Plur|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+15	анализом	анализ	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	_
+16	из	из	ADP	_	_	_	_	_	_
+17	целого	целый	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+18	комплекса	комплекс	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	заменено	заменить	VERB	_	Aspect=Perf|Gender=Neut|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	_
+21	выражением	выражение	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	_	_	_	_
+22	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+23	аналитическая	аналитический	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+24	сумма	сумма	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+25	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	_	_	_	_	_	_
+27	более	более	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+28	точным	точный	ADJ	_	Case=Ins|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+29	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = tp5-1
+# par = 3
+# sent_id = tp5-1-p3-s3
+# text = Термин «копуляция» устранен как не вполне необходимый и т. п.
+1	Термин	термин	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+3	копуляция	копуляция	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+4	»	»	PUNCT	_	_	_	_	_	_
+5	устранен	устранить	VERB	_	Aspect=Perf|Gender=Masc|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	_
+6	как	как	SCONJ	_	_	_	_	_	_
+7	не	не	PART	_	Polarity=Neg	_	_	_	_
+8	вполне	вполне	ADV	_	Degree=Pos	_	_	_	_
+9	необходимый	необходимый	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+10	и	и	CCONJ	_	_	_	_	_	_
+11	т.	то	PRON	_	Animacy=Inan|Case=Dat|ExtPos=NOUN|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+12	п.	подобный	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+
+# unit = tp5-1
+# par = 4
+# sent_id = tp5-1-p4-s1
+# text = Третья, новая часть работы охватывает учение о кризисах и организационную диалектику.
+1	Третья	третий	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	новая	новый	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+4	часть	часть	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+5	работы	работа	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+6	охватывает	охватывать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+7	учение	учение	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+8	о	о	ADP	_	_	_	_	_	_
+9	кризисах	кризис	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Plur	_	_	_	_
+10	и	и	CCONJ	_	_	_	_	_	_
+11	организационную	организационный	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+12	диалектику	диалектика	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = tp5-1
+# par = 4
+# sent_id = tp5-1-p4-s2
+# text = Этим завершается изложение общей организационной теории, поскольку она успела для меня выясниться.
+1	Этим	это	PRON	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+2	завершается	завершаться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+3	изложение	изложение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+4	общей	общий	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+5	организационной	организационный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+6	теории	теория	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	поскольку	поскольку	SCONJ	_	_	_	_	_	_
+9	она	она	PRON	_	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+10	успела	успеть	VERB	_	Aspect=Perf|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+11	для	для	ADP	_	_	_	_	_	_
+12	меня	я	PRON	_	Case=Gen|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+13	выясниться	выясниться	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Mid	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = tp5-1
+# par = 4
+# sent_id = tp5-1-p4-s3
+# text = Дальше должны последовать специальные работы по приложению этой теории к отдельным областям науки, которые ей предстоит глубоко преобразовать.
+1	Дальше	далеко	ADV	_	Degree=Cmp	_	_	_	_
+2	должны	должен	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	_
+3	последовать	последовать	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+4	специальные	специальный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+5	работы	работа	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+6	по	по	ADP	_	_	_	_	_	_
+7	приложению	приложение	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+8	этой	этот	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+9	теории	теория	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+10	к	к	ADP	_	_	_	_	_	_
+11	отдельным	отдельный	ADJ	_	Case=Dat|Degree=Pos|Number=Plur	_	_	_	_
+12	областям	область	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+13	науки	наука	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	которые	который	DET	_	Animacy=Inan|Case=Acc|Number=Plur|PronType=Rel	_	_	_	_
+16	ей	она	PRON	_	Case=Dat|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+17	предстоит	предстоять	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+18	глубоко	глубоко	ADV	_	Degree=Pos	_	_	_	_
+19	преобразовать	преобразовать	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = tp5-1
+# par = 4
+# sent_id = tp5-1-p4-s4
+# text = Две такие работы, относящиеся одна к социальным наукам, другая к психологии, мною уже в значительной мере подготовлены.
+1	Две	два	NUM	_	Case=Nom|Gender=Fem|NumForm=Word|NumType=Card	_	_	_	_
+2	такие	такой	DET	_	Case=Nom|Number=Plur|PronType=Dem	_	_	_	_
+3	работы	работа	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	относящиеся	относиться	VERB	_	Aspect=Imp|Case=Nom|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Mid	_	_	_	_
+6	одна	один	DET	_	Case=Nom|Gender=Fem|Number=Sing|PronType=Ind	_	_	_	_
+7	к	к	ADP	_	_	_	_	_	_
+8	социальным	социальный	ADJ	_	Case=Dat|Degree=Pos|Number=Plur	_	_	_	_
+9	наукам	наука	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	другая	другой	DET	_	Case=Nom|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+12	к	к	ADP	_	_	_	_	_	_
+13	психологии	психология	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	мною	я	PRON	_	Case=Ins|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+16	уже	уже	ADV	_	Degree=Pos	_	_	_	_
+17	в	в	ADP	_	ExtPos=ADV	_	_	_	_
+18	значительной	значительный	ADJ	_	Case=Loc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+19	мере	мера	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+20	подготовлены	подготовить	VERB	_	Aspect=Perf|Number=Plur|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = tp5-1
+# par = 4
+# sent_id = tp5-1-p4-s5
+# text = Первая из них даже отчасти опубликована.
+1	Первая	первый	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+2	из	из	ADP	_	_	_	_	_	_
+3	них	они	PRON	_	Case=Gen|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+4	даже	даже	PART	_	_	_	_	_	_
+5	отчасти	отчасти	ADV	_	Degree=Pos	_	_	_	_
+6	опубликована	опубликовать	VERB	_	Aspect=Perf|Gender=Fem|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+7	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = tp5-1
+# par = 4
+# sent_id = tp5-1-p4-s6
+# text = Дело в том, что я систематически применял методы тектологии, не обозначая их этим именем, в ряде работ по экономической науке и по развитию идеологий; таковы особенно три учебника по политической экономии — «Начальный курс», «Краткий курс» и большой «Курс», написанные в сотрудничестве с И. Степановым, где мне принадлежат именно отделы теоретические и методологические, а также «Наука об общественном сознании».
+1	Дело	дело	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+2	в	в	ADP	_	_	_	_	_	_
+3	том	то	PRON	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	что	что	SCONJ	_	_	_	_	_	_
+6	я	я	PRON	_	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+7	систематически	систематически	ADV	_	Degree=Pos	_	_	_	_
+8	применял	применять	VERB	_	Aspect=Imp|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+9	методы	метод	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+10	тектологии	тектология	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	не	не	PART	_	Polarity=Neg	_	_	_	_
+13	обозначая	обозначать	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Act	_	_	_	_
+14	их	они	PRON	_	Case=Acc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+15	этим	этот	DET	_	Case=Ins|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+16	именем	имя	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	в	в	ADP	_	_	_	_	_	_
+19	ряде	ряд	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+20	работ	работа	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+21	по	по	ADP	_	_	_	_	_	_
+22	экономической	экономический	ADJ	_	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+23	науке	наука	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+24	и	и	CCONJ	_	_	_	_	_	_
+25	по	по	ADP	_	_	_	_	_	_
+26	развитию	развитие	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+27	идеологий	идеология	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+28	;	;	PUNCT	_	_	_	_	_	_
+29	таковы	таков	DET	_	Number=Plur|PronType=Dem|Variant=Short	_	_	_	_
+30	особенно	особенно	ADV	_	Degree=Pos	_	_	_	_
+31	три	три	NUM	_	Case=Nom|NumForm=Word|NumType=Card	_	_	_	_
+32	учебника	учебник	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+33	по	по	ADP	_	_	_	_	_	_
+34	политической	политический	ADJ	_	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+35	экономии	экономия	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+36	—	—	PUNCT	_	_	_	_	_	_
+37	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+38	Начальный	начальный	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+39	курс	курс	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+40	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+41	,	,	PUNCT	_	_	_	_	_	_
+42	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+43	Краткий	краткий	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+44	курс	курс	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+45	»	»	PUNCT	_	_	_	_	_	_
+46	и	и	CCONJ	_	_	_	_	_	_
+47	большой	большой	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+48	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+49	Курс	курс	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+50	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+51	,	,	PUNCT	_	_	_	_	_	_
+52	написанные	написать	VERB	_	Aspect=Perf|Case=Nom|Number=Plur|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+53	в	в	ADP	_	_	_	_	_	_
+54	сотрудничестве	сотрудничество	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+55	с	с	ADP	_	_	_	_	_	_
+56	И.	И	PROPN	_	Abbr=Yes|NameType=Giv	_	_	_	_
+57	Степановым	Степанов	PROPN	_	Animacy=Anim|Case=Ins|Gender=Masc|NameType=Sur|Number=Sing	_	_	_	SpaceAfter=No
+58	,	,	PUNCT	_	_	_	_	_	_
+59	где	где	ADV	_	Degree=Pos|PronType=Rel	_	_	_	_
+60	мне	я	PRON	_	Case=Dat|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+61	принадлежат	принадлежать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+62	именно	именно	PART	_	_	_	_	_	_
+63	отделы	отдел	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+64	теоретические	теоретический	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+65	и	и	CCONJ	_	_	_	_	_	_
+66	методологические	методологический	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	SpaceAfter=No
+67	,	,	PUNCT	_	_	_	_	_	_
+68	а	а	CCONJ	_	ExtPos=CCONJ	_	_	_	_
+69	также	также	PART	_	_	_	_	_	_
+70	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+71	Наука	наука	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+72	об	об	ADP	_	_	_	_	_	_
+73	общественном	общественный	ADJ	_	Case=Loc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+74	сознании	сознание	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+75	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+76	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = tp5-1
+# par = 4
+# sent_id = tp5-1-p4-s7
+# text = В публичном академическом докладе я наметил приложение той же точки зрения к учению о развитии социальной техники и т. д.
+1	В	в	ADP	_	_	_	_	_	_
+2	публичном	публичный	ADJ	_	Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+3	академическом	академический	ADJ	_	Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+4	докладе	доклад	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+5	я	я	PRON	_	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+6	наметил	наметить	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+7	приложение	приложение	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+8	той	тот	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+9	же	же	PART	_	_	_	_	_	_
+10	точки	точка	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+11	зрения	зрение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+12	к	к	ADP	_	_	_	_	_	_
+13	учению	учение	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+14	о	о	ADP	_	_	_	_	_	_
+15	развитии	развитие	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+16	социальной	социальный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+17	техники	техника	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+18	и	и	CCONJ	_	_	_	_	_	_
+19	т.	так	ADV	_	Degree=Pos|ExtPos=NOUN|PronType=Dem	_	_	_	_
+20	д	далее	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = tp5-1
+# par = 4
+# sent_id = tp5-1-p4-s8
+# text = Тут мне придется главным образом свести в одно целое готовые элементы.
+1	Тут	тут	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+2	мне	я	PRON	_	Case=Dat|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+3	придется	прийтись	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Mid	_	_	_	_
+4	главным	главный	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+5	образом	образ	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	_
+6	свести	свести	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+7	в	в	ADP	_	_	_	_	_	_
+8	одно	один	NUM	_	Case=Acc|Gender=Neut|Number=Sing|NumForm=Word|NumType=Card	_	_	_	_
+9	целое	целое	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+10	готовые	готовый	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+11	элементы	элемент	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = tp5-1
+# par = 4
+# sent_id = tp5-1-p4-s9
+# text = Но все это должно, по моему плану, войти в новый цикл работ, для которых нынешняя послужит общей базой и которые я надеюсь выполнить не только своими собственными силами.
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	все	весь	DET	_	Case=Nom|Gender=Neut|Number=Sing|PronType=Tot	_	_	_	_
+3	это	это	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+4	должно	должен	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	по	по	ADP	_	_	_	_	_	_
+7	моему	мой	DET	_	Case=Dat|Gender=Masc|Number=Sing|Poss=Yes|PronType=Prs	_	_	_	_
+8	плану	план	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	войти	войти	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+11	в	в	ADP	_	_	_	_	_	_
+12	новый	новый	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+13	цикл	цикл	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+14	работ	работа	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	для	для	ADP	_	_	_	_	_	_
+17	которых	который	DET	_	Case=Gen|Number=Plur|PronType=Rel	_	_	_	_
+18	нынешняя	нынешний	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+19	послужит	послужить	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+20	общей	общий	ADJ	_	Case=Ins|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+21	базой	база	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+22	и	и	CCONJ	_	_	_	_	_	_
+23	которые	который	DET	_	Animacy=Inan|Case=Acc|Number=Plur|PronType=Rel	_	_	_	_
+24	я	я	PRON	_	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+25	надеюсь	надеяться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+26	выполнить	выполнить	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+27	не	не	PART	_	Polarity=Neg	_	_	_	_
+28	только	только	PART	_	_	_	_	_	_
+29	своими	свой	DET	_	Case=Ins|Number=Plur|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+30	собственными	собственный	ADJ	_	Case=Ins|Degree=Pos|Number=Plur	_	_	_	_
+31	силами	сила	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+32	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = tp5-1
+# par = 5
+# sent_id = tp5-1-p5-s1
+# text = Если девять лет назад моя попытка оказалась идеологически несвоевременной, то теперь уже дело обстоит совсем иначе.
+1	Если	если	SCONJ	_	_	_	_	_	_
+2	девять	девять	NUM	_	Case=Acc|NumForm=Word|NumType=Card	_	_	_	_
+3	лет	год	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+4	назад	назад	ADV	_	Degree=Pos	_	_	_	_
+5	моя	мой	DET	_	Case=Nom|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs	_	_	_	_
+6	попытка	попытка	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+7	оказалась	оказаться	VERB	_	Aspect=Perf|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Mid	_	_	_	_
+8	идеологически	идеологически	ADV	_	Degree=Pos	_	_	_	_
+9	несвоевременной	несвоевременный	ADJ	_	Case=Ins|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	то	то	SCONJ	_	_	_	_	_	_
+12	теперь	теперь	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+13	уже	уже	ADV	_	Degree=Pos	_	_	_	_
+14	дело	дело	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+15	обстоит	обстоять	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+16	совсем	совсем	ADV	_	Degree=Pos	_	_	_	_
+17	иначе	иначе	ADV	_	Degree=Pos|PronType=Tot	_	_	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = tp5-1
+# par = 5
+# sent_id = tp5-1-p5-s2
+# text = Пережитые годы — годы великой дезорганизации, как и великих организационных попыток, — породили во всем мире острую потребность в научной постановке вопросов организации.
+1	Пережитые	пережить	VERB	_	Aspect=Perf|Case=Nom|Number=Plur|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+2	годы	год	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+3	—	—	PUNCT	_	_	_	_	_	_
+4	годы	год	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+5	великой	великий	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+6	дезорганизации	дезорганизация	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	как	как	SCONJ	_	_	_	_	_	_
+9	и	и	PART	_	_	_	_	_	_
+10	великих	великий	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+11	организационных	организационный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+12	попыток	попытка	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	—	—	PUNCT	_	_	_	_	_	_
+15	породили	породить	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+16	во	в	ADP	_	_	_	_	_	_
+17	всем	весь	DET	_	Case=Loc|Gender=Masc|Number=Sing|PronType=Tot	_	_	_	_
+18	мире	мир	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+19	острую	острый	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+20	потребность	потребность	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+21	в	в	ADP	_	_	_	_	_	_
+22	научной	научный	ADJ	_	Case=Loc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+23	постановке	постановка	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+24	вопросов	вопрос	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+25	организации	организация	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = tp5-1
+# par = 5
+# sent_id = tp5-1-p5-s3
+# text = Развиваются частичные прикладные науки этого типа — об организации мастерской, об организации предприятия, учреждения вообще, армии…
+1	Развиваются	развиваться	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+2	частичные	частичный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+3	прикладные	прикладной	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+4	науки	наука	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+5	этого	этот	DET	_	Case=Gen|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+6	типа	тип	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+7	—	—	PUNCT	_	_	_	_	_	_
+8	об	об	ADP	_	_	_	_	_	_
+9	организации	организация	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+10	мастерской	мастерская	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	об	об	ADP	_	_	_	_	_	_
+13	организации	организация	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+14	предприятия	предприятие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	учреждения	учреждение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+17	вообще	вообще	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	армии	армия	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+20	…	…	PUNCT	_	_	_	_	_	_
+
+# unit = tp5-1
+# par = 5
+# sent_id = tp5-1-p5-s4
+# text = Все сильнее начинают чувствовать недостаточность и шаткую эмпиричность этих попыток, необходимость расширить задачу, хотя не доходят до мирового ее масштаба и универсальных закономерностей…
+1	Все	все	PART	_	_	_	_	_	_
+2	сильнее	сильно	ADV	_	Degree=Cmp	_	_	_	_
+3	начинают	начинать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+4	чувствовать	чувствовать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+5	недостаточность	недостаточность	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+6	и	и	CCONJ	_	_	_	_	_	_
+7	шаткую	шаткий	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+8	эмпиричность	эмпиричность	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+9	этих	этот	DET	_	Case=Gen|Number=Plur|PronType=Dem	_	_	_	_
+10	попыток	попытка	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	необходимость	необходимость	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+13	расширить	расширить	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+14	задачу	задача	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	хотя	хотя	SCONJ	_	_	_	_	_	_
+17	не	не	PART	_	Polarity=Neg	_	_	_	_
+18	доходят	доходить	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+19	до	до	ADP	_	_	_	_	_	_
+20	мирового	мировой	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+21	ее	ее	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+22	масштаба	масштаб	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+23	и	и	CCONJ	_	_	_	_	_	_
+24	универсальных	универсальный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+25	закономерностей	закономерность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+26	…	…	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = tp5-1
+# par = 6
+# sent_id = tp5-1-p6-s1
+# text = К счастью, по-видимому, все же не придется ждать, пока европейцы самостоятельно повторят то, что уже сделано.
+1	К	к	ADP	_	_	_	_	_	_
+2	счастью	счастье	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	по-видимому	по-видимому	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	все	все	PART	_	ExtPos=ADV	_	_	_	_
+7	же	же	PART	_	_	_	_	_	_
+8	не	не	PART	_	Polarity=Neg	_	_	_	_
+9	придется	прийтись	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Mid	_	_	_	_
+10	ждать	ждать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	пока	пока	SCONJ	_	_	_	_	_	_
+13	европейцы	европеец	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+14	самостоятельно	самостоятельно	ADV	_	Degree=Pos	_	_	_	_
+15	повторят	повторить	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+16	то	то	PRON	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	что	что	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+19	уже	уже	ADV	_	Degree=Pos	_	_	_	_
+20	сделано	сделать	VERB	_	Aspect=Perf|Gender=Neut|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = tp5-1
+# par = 6
+# sent_id = tp5-1-p6-s2
+# text = По крайней мере в России я с большой радостью могу констатировать, что моя надежда на присоединение товарищей со-работников, наконец, оправдалась.
+1	По	по	ADP	_	ExtPos=ADV	_	_	_	_
+2	крайней	крайний	ADJ	_	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+3	мере	мера	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+4	в	в	ADP	_	_	_	_	_	_
+5	России	Россия	PROPN	_	Animacy=Inan|Case=Loc|Gender=Fem|NameType=Geo|Number=Sing	_	_	_	_
+6	я	я	PRON	_	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+7	с	с	ADP	_	_	_	_	_	_
+8	большой	большой	ADJ	_	Case=Ins|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+9	радостью	радость	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+10	могу	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+11	констатировать	констатировать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	что	что	SCONJ	_	_	_	_	_	_
+14	моя	мой	DET	_	Case=Nom|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs	_	_	_	_
+15	надежда	надежда	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+16	на	на	ADP	_	_	_	_	_	_
+17	присоединение	присоединение	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+18	товарищей	товарищ	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+19	со-работников	со-работник	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	наконец	наконец	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	оправдалась	оправдаться	VERB	_	Aspect=Perf|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Mid	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = tp5-1
+# par = 6
+# sent_id = tp5-1-p6-s3
+# text = Ряд молодых — и даже не только молодых — ученых определенно пошли по пути тектологического исследования, применяя его методы и наиболее установленные выводы к различным живым вопросам практики и науки: о государственно-хозяйственном плане, о программах и приемах педагогики, об анализе переходных экономических форм, о социально-психологических типах и проч.
+1	Ряд	ряд	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	молодых	молодой	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+3	—	—	PUNCT	_	_	_	_	_	_
+4	и	и	CCONJ	_	_	_	_	_	_
+5	даже	даже	PART	_	_	_	_	_	_
+6	не	не	PART	_	Polarity=Neg	_	_	_	_
+7	только	только	PART	_	_	_	_	_	_
+8	молодых	молодой	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+9	—	—	PUNCT	_	_	_	_	_	_
+10	ученых	ученый	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+11	определенно	определенно	ADV	_	Degree=Pos	_	_	_	_
+12	пошли	пойти	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+13	по	по	ADP	_	_	_	_	_	_
+14	пути	путь	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+15	тектологического	тектологический	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+16	исследования	исследование	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	применяя	применять	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Act	_	_	_	_
+19	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+20	методы	метод	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+21	и	и	CCONJ	_	_	_	_	_	_
+22	наиболее	наиболее	ADV	_	Degree=Sup|PronType=Tot	_	_	_	_
+23	установленные	установить	VERB	_	Animacy=Inan|Aspect=Perf|Case=Acc|Number=Plur|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+24	выводы	вывод	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+25	к	к	ADP	_	_	_	_	_	_
+26	различным	различный	ADJ	_	Case=Dat|Degree=Pos|Number=Plur	_	_	_	_
+27	живым	живой	ADJ	_	Case=Dat|Degree=Pos|Number=Plur	_	_	_	_
+28	вопросам	вопрос	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+29	практики	практика	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+30	и	и	CCONJ	_	_	_	_	_	_
+31	науки	наука	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+32	:	:	PUNCT	_	_	_	_	_	_
+33	о	о	ADP	_	_	_	_	_	_
+34	государственно	государственный	ADJ	_	Degree=Pos	_	_	_	SpaceAfter=No
+35	-	-	PUNCT	_	_	_	_	_	SpaceAfter=No
+36	хозяйственном	хозяйственный	ADJ	_	Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+37	плане	план	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+38	,	,	PUNCT	_	_	_	_	_	_
+39	о	о	ADP	_	_	_	_	_	_
+40	программах	программа	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Plur	_	_	_	_
+41	и	и	CCONJ	_	_	_	_	_	_
+42	приемах	прием	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Plur	_	_	_	_
+43	педагогики	педагогика	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+44	,	,	PUNCT	_	_	_	_	_	_
+45	об	об	ADP	_	_	_	_	_	_
+46	анализе	анализ	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+47	переходных	переходный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+48	экономических	экономический	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+49	форм	форма	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+50	,	,	PUNCT	_	_	_	_	_	_
+51	о	о	ADP	_	_	_	_	_	_
+52	социально	социальный	ADJ	_	Degree=Pos	_	_	_	SpaceAfter=No
+53	-	-	PUNCT	_	_	_	_	_	SpaceAfter=No
+54	психологических	психологический	ADJ	_	Case=Loc|Degree=Pos|Number=Plur	_	_	_	_
+55	типах	тип	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Plur	_	_	_	_
+56	и	и	CCONJ	_	_	_	_	_	_
+57	проч	проч	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+58	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = tp5-1
+# par = 6
+# sent_id = tp5-1-p6-s4
+# text = В литературе пока результаты еще по количеству невелики, но работа идет — работа жизненная, упорная и убежденная.
+1	В	в	ADP	_	_	_	_	_	_
+2	литературе	литература	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+3	пока	пока	ADV	_	Degree=Pos	_	_	_	_
+4	результаты	результат	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+5	еще	еще	ADV	_	Degree=Pos	_	_	_	_
+6	по	по	ADP	_	_	_	_	_	_
+7	количеству	количество	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+8	невелики	небольшой	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	но	но	CCONJ	_	_	_	_	_	_
+11	работа	работа	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+12	идет	идти	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+13	—	—	PUNCT	_	_	_	_	_	_
+14	работа	работа	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+15	жизненная	жизненный	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	упорная	упорный	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+18	и	и	CCONJ	_	_	_	_	_	_
+19	убежденная	убежденный	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = tp5-1
+# par = 7
+# sent_id = tp5-1-p7-s1
+# text = Приветствуя товарищей по делу, я посвящаю им эту книгу.
+1	Приветствуя	приветствовать	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Act	_	_	_	_
+2	товарищей	товарищ	NOUN	_	Animacy=Anim|Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+3	по	по	ADP	_	_	_	_	_	_
+4	делу	дело	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	я	я	PRON	_	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+7	посвящаю	посвящать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+8	им	они	PRON	_	Case=Dat|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+9	эту	этот	DET	_	Case=Acc|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+10	книгу	книга	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = tp5-1
+# par = 8
+# sent_id = tp5-1-p8-s1
+# text = 19 ноября 1921 года.
+1	19	19	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+2	ноября	ноябрь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+3	1921	1921	ADJ	_	NumForm=Digit|NumType=Ord	_	_	_	_
+4	года	год	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = tp5-1
+# par = 8
+# sent_id = tp5-1-p8-s2
+# text = Москва.
+1	Москва	Москва	PROPN	_	Animacy=Inan|Case=Nom|Gender=Fem|NameType=Geo|Number=Sing	_	_	_	SpaceAfter=No
+2	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No

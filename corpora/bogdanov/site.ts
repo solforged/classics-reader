@@ -92,6 +92,87 @@ export const site: ReaderSite = {
       sources: { ru: RUSSIAN_EDITION, en: ENGLISH_EDITION },
     },
     {
+      slug: "tektology-preface-1",
+      abbr: "Tekt. Pref. 1",
+      title: "От автора",
+      english: "From the Author (1924)",
+      summary: "Bogdanov’s note to the third edition: the preface he wrote for the German translation will serve " +
+        "instead of a new one, and his remarks on the criticism of the work go to an appendix at the end of the book.",
+      collection: "tektology",
+      group: TEKT_BOOK_ONE,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: { ru: TEKT_RUSSIAN, en: TEKT_ENGLISH },
+    },
+    {
+      slug: "tektology-preface-2",
+      abbr: "Tekt. Pref. 2",
+      title: "Предисловие к немецкому переводу",
+      english: "Preface to the German Translation (1923)",
+      summary: "Problems are solved more readily when posed in generalized form, and every problem, practical, " +
+        "cognitive or aesthetic, is at bottom organizational. Since the heterogeneity of the problems a person or a " +
+        "class faces is the chief difficulty of life, universal organizational methods are needed. Bogdanov finds " +
+        "them taking shape in energetics, in selection and in the mechanism of equilibrium, and in the first Western " +
+        "attempts at a general theory of organization.",
+      collection: "tektology",
+      group: TEKT_BOOK_ONE,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: { ru: TEKT_RUSSIAN, en: TEKT_ENGLISH },
+    },
+    {
+      slug: "tektology-preface-3",
+      abbr: "Tekt. Pref. 3",
+      title: "Предисловие к 1-му изданию I части",
+      english: "Preface to the First Edition of Part I (1912)",
+      summary: "The first part studies the formative principle of ingression and the regulative principle of world " +
+        "selection. Bogdanov stresses the new science’s practical use and presents it as the necessary continuation " +
+        "of what people have done in practice and theory, not a leap, in the conviction that he will not remain alone.",
+      collection: "tektology",
+      group: TEKT_BOOK_ONE,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: { ru: TEKT_RUSSIAN, en: TEKT_ENGLISH },
+    },
+    {
+      slug: "tektology-preface-4",
+      abbr: "Tekt. Pref. 4",
+      title: "Предисловие к 1-му изданию II части",
+      english: "Preface to the First Edition of Part II (1916–1917)",
+      summary: "Written during the world war, which Bogdanov reads as an organizational crisis on a world scale: war " +
+        "poses the organizational task more acutely, in constantly new circumstances and integrally, treating men, " +
+        "machines and terrain as mutually replaceable. He answers a reviewer who would call tektology a philosophy, " +
+        "and adds a postscript on the revolution of 1917.",
+      collection: "tektology",
+      group: TEKT_BOOK_ONE,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: { ru: TEKT_RUSSIAN, en: TEKT_ENGLISH },
+    },
+    {
+      slug: "tektology-preface-5",
+      abbr: "Tekt. Pref. 5",
+      title: "Предисловие ко 2-му изданию",
+      english: "Preface to the Second Edition (1921)",
+      summary: "The second edition places the formative mechanism before the regulative, replaces the “conjugational " +
+        "sum” with the “analytical sum”, and adds a third part on crises and organizational dialectics. The years of " +
+        "great disorganization have made the question of organization urgent, and Bogdanov greets the comrades who " +
+        "have joined the work.",
+      collection: "tektology",
+      group: TEKT_BOOK_ONE,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: { ru: TEKT_RUSSIAN, en: TEKT_ENGLISH },
+    },
+    {
+      slug: "tektology-preface-6",
+      abbr: "Tekt. Pref. 6",
+      title: "Предисловие к 3-му изданию II части",
+      english: "Preface to the Third Edition of Part II",
+      summary: "Specialists who have never read Bogdanov arrive at tektological ideas on their own: J. W. Classen on " +
+        "the refraction of light, V. I. Tadiev on the unity of life, and T. Brailsford Robertson, whose account of " +
+        "growth and senescence could pass for the chapter on the law of the minimum.",
+      collection: "tektology",
+      group: TEKT_BOOK_ONE,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: { ru: TEKT_RUSSIAN, en: TEKT_ENGLISH },
+    },
+    {
       slug: "tektology-1",
       abbr: "Tekt. 1",
       title: "Глава I. Введение",
@@ -257,6 +338,18 @@ export const site: ReaderSite = {
         "results but unequal: organization multiplies its own possibilities, disorganization exhausts its own. Hence " +
         "gravitation, the cell’s first reflexes, the laws of maximum and minimum and of entropy, and the irreversibility " +
         "of nature, which is the inexhaustibility of creativity.",
+      collection: "tektology",
+      group: TEKT_BOOK_TWO,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: { ru: TEKT_RUSSIAN, en: TEKT_ENGLISH },
+    },
+    {
+      slug: "tektology-preface-7",
+      abbr: "Tekt. Pref. 7",
+      title: "От автора",
+      english: "From the Author: Part III (1928)",
+      summary: "Part III appeared first in Grzhebin’s Berlin edition of 1922, its first half in Samara in 1921; this " +
+        "edition adds the articles on Petrović’s doctrine of analogies and on the critics of <i>Tektology</i>.",
       collection: "tektology",
       group: TEKT_BOOK_TWO,
       levels: [{ name: "Paragraph", list: true, opening: true }],

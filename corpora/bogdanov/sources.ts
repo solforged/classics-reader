@@ -54,8 +54,17 @@ export const CONLLU_SHA: Readonly<Record<string, string>> = {
   "1-1-s1": "84ad2bb89b2351577501be36f2599d2075081157b01dd1f0c54a50f9368b5160",
 };
 
-/** Vendored CoNLL-U of Tektology's parts (data/tektology/conllu/, units "t<key>-<part>": "t3-1", "ta1-1") → SHA-256. */
+/**
+ * Vendored CoNLL-U of Tektology's parts (data/tektology/conllu/, units "t<key>-<part>": "t3-1", "ta1-1", "tp1-1") →
+ * SHA-256.
+ */
 export const TEKTOLOGY_CONLLU_SHA: Readonly<Record<string, string>> = {
+  "tp1-1": "3d9849029317300a66831e256b91f3de882d9779b98173b600c42eba0fd266f4",
+  "tp2-1": "82710db09550ef37fe67ed973bb120914d8a809ca3c693abc09b6bba33568559",
+  "tp3-1": "2bcd2c8c26cc01d60ca1d25d35e13700e905023d528bf0ec9fd6968cc22ac195",
+  "tp4-1": "07bbd78fff524e7cd00a593ab9999291be4d273fb85483b8b0f81220b89742de",
+  "tp5-1": "62b456be5d53baf5c30adad0d0bacdc027556084f6a36a92883b4853f483cd38",
+  "tp6-1": "9ab522b4e79d5e273e32d37d691949adde8925641e992446120bd85d69e43578",
   "t1-1": "b090c010ff566098b8d3db12196db3afd6ed25978fbfa8e5ea3651b200e6d848",
   "t1-2": "6bf3c90eb3046c75c4adb4ec24cbd4fcfe704797576e2537fdb44dc1740df559",
   "t1-3": "dd0709a9d9bc674a7bcaaf418994ffce837cf257c4bd6cc10b31db4cfe0e15f6",
@@ -105,6 +114,7 @@ export const TEKTOLOGY_CONLLU_SHA: Readonly<Record<string, string>> = {
   "t7-4": "0368bc9c09bd49ee5a9f94d7c13f2ad900fc0f4918f52808cd01c23e2c37c730",
   "t7-5": "ce8ee65b25570794c619d1231d1c8ea767aeb03bdb60cc9ad064d146a0439100",
   "t7-6": "7edd4030370ccedecde2086f736cb49c770605bf59d9da31e85f6203f7561b9d",
+  "tp7-1": "7db7267a0e47b28678d2adf16e6a043bfc0ac8271da0d02e8d16be169c4ef8e4",
   "t8-1": "3285937342cf668761f8b94623044c04246106d917e18f378b6d463dcbb969dd",
   "t8-2": "877cc9b8a648719bb062108ff01de3338a27cfbb5c0922008bce14699aef2b23",
   "t8-3": "dd1081001472197117ee35e24a8580c072fea1401243f41af4cd83cea4a1d1ac",
