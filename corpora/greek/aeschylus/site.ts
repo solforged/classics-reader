@@ -1,6 +1,6 @@
-// Aeschylus: the Agamemnon and the Libation Bearers, in Greek (the Perseus text as GLAUx gives it, with GLAUx's
-// hand-checked annotation and its speakers) beside the reader's own English. A collection of the Ancient Greek reader
-// (corpora/greek/site.ts).
+// Aeschylus: the Oresteia (Agamemnon, Libation Bearers, Eumenides), in Greek (the Perseus text as GLAUx gives it,
+// with GLAUx's hand-checked annotation and its speakers) beside the reader's own English. A collection of the Ancient
+// Greek reader (corpora/greek/site.ts).
 import type { Collection } from "../../../src/sites/types";
 
 const GROUPS = ["Tragedies"] as const;
@@ -9,11 +9,11 @@ export const aeschylus: Collection = {
   info: {
     id: "aeschylus",
     title: "Aeschylus",
-    subtitle: "Αἰσχύλος · Ἀγαμέμνων · Χοηφόροι · the Oresteia",
+    subtitle: "Αἰσχύλος · Ὀρέστεια · the Oresteia",
     notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
   },
   groups: GROUPS,
-  credits: "Aeschylus: the Greek text of the Agamemnon and the Libation Bearers as the Perseus Digital Library gives it (Herbert Weir Smyth’s Loeb, " +
+  credits: "Aeschylus: the Greek text of the Oresteia as the Perseus Digital Library gives it (Herbert Weir Smyth’s Loeb, " +
     "1926, public domain), tokenized and annotated by GLAUx 2.1 " +
     '(<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>); the English is the reader’s own ' +
     "AI-assisted draft, awaiting review.",
@@ -44,6 +44,22 @@ export const aeschylus: Collection = {
         "libations to their father’s tomb. Brother and sister call on the dead Agamemnon in a great lament; then Orestes, " +
         "disguised as a stranger with news of his own death, kills Aegisthus and, with Apollo’s sanction, his mother " +
         "Clytemnestra. As he stands over the bodies, the Furies begin to close in on him.",
+      collection: "aeschylus",
+      group: GROUPS[0],
+      levels: [{ name: "Line" }],
+      sources: {
+        grc: "Perseus (Smyth, 1926); annotation: GLAUx 2.1, checked by hand (CC BY-SA 4.0)",
+        en: "The reader’s own draft (AI-assisted, 2026)",
+      },
+    },
+    {
+      slug: "eumenides",
+      abbr: "Aesch. Eum.",
+      title: "Eumenides",
+      english: "The Kindly Ones",
+      summary: "The last play of the Oresteia. The Furies pursue Orestes from Apollo’s shrine at Delphi to Athens, where " +
+        "Athena founds the court of the Areopagus to try him for his mother’s murder. The votes are equal and Orestes " +
+        "is acquitted; Athena persuades the raging Furies to accept a home and honour in Athens as the Kindly Ones.",
       collection: "aeschylus",
       group: GROUPS[0],
       levels: [{ name: "Line" }],
