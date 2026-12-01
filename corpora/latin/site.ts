@@ -4,10 +4,11 @@ import { aquinas } from "./aquinas/site";
 import { boethius } from "./boethius/site";
 import { cicero } from "./cicero/site";
 import { horace } from "./horace/site";
+import { lucretius } from "./lucretius/site";
 import { seneca } from "./seneca/site";
 import { vergil } from "./vergil/site";
 
-const COLLECTIONS: readonly Collection[] = [vergil, horace, cicero, seneca, boethius, aquinas];
+const COLLECTIONS: readonly Collection[] = [vergil, horace, lucretius, cicero, seneca, boethius, aquinas];
 const CC_BY_SA = '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>';
 const CC_BY_NC_SA = '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>';
 
@@ -15,14 +16,16 @@ export const site: ReaderSite = {
   id: "latin",
   name: "Latin",
   shortName: "Latin",
-  eyebrow: "Vergilius · Horatius · Cicero · Seneca · Boethius · Thomas de Aquino",
-  lede: "Read the twelve books of Vergil’s Aeneid, the four books of Horace’s Odes, Cicero’s speeches against " +
+  eyebrow: "Vergilius · Horatius · Lucretius · Cicero · Seneca · Boethius · Thomas de Aquino",
+  lede: "Read the twelve books of Vergil’s Aeneid, the four books of Horace’s Odes, the first book of Lucretius’s " +
+    "<i>On the Nature of Things</i>, Cicero’s speeches against " +
     "Catiline and his dialogues <i>On Old Age</i> and <i>On Friendship</i>, Seneca’s 124 letters to Lucilius, " +
     "Boethius’s <i>Consolation of Philosophy</i>, and Aquinas’s <i>Summa contra Gentiles</i>, selections from the " +
-    "<i>Summa Theologiae</i> and two short works. Click a Latin word for available lemmas, grammar and dictionary entries.",
+    "<i>Summa Theologiae</i> and two short works. Click a Latin word for available lemmas, grammar and dictionary entries. " +
+    "Lucretius’s English is the reader’s own AI-assisted draft, awaiting review.",
   credits: COLLECTIONS.map((c) => c.credits).join(" ") +
     ` Perseus’s encodings and Wikisource’s transcriptions are ${CC_BY_SA}. Latin annotation of Vergil, ` +
-    `Horace, Cicero and Seneca: LASLA, Université de Liège, as converted by CIRCSE (LASLA v1.0.1), ${CC_BY_NC_SA}; of Boethius: UDPipe’s ` +
+    `Horace, Lucretius, Cicero and Seneca: LASLA, Université de Liège, as converted by CIRCSE (LASLA v1.0.1), ${CC_BY_NC_SA}; of Boethius: UDPipe’s ` +
     `output, ${CC_BY_NC_SA}. Dictionaries: Frieze’s Aeneid vocabulary ` +
     `(1902), revised by Dickinson College Commentaries, and Lewis and Short (1879) via Perseus, both ${CC_BY_SA}.`,
   corpus: "the Latin texts",
