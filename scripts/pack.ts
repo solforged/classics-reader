@@ -184,7 +184,7 @@ for (const id of targets) {
           rows: built.stats.rows,
           tokens: built.stats.tokens,
           lemmas: built.stats.lemmas,
-          works: workInfos.map(({ slug, abbr, title, english, levels }) => ({ slug, abbr, title, english, levels })),
+          works: workInfos.map(({ slug, abbr, title, english, levels, group }) => ({ slug, abbr, title, english, levels, group })),
           ...wire,
         };
       });

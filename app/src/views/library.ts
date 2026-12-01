@@ -11,6 +11,7 @@ import {
   renderPlateBanner,
   wireManuscriptInteractions,
 } from "../manuscript";
+import type { ContentsGroupSpec } from "../manuscript/types";
 import { applyDisplayScript, loadLanguagePack } from "../packs";
 import type { InstallProgress, ProgressRecord, ReaderHomeData, WorkCoverageStats } from "../protocol";
 import { esc, escInlineHtml, formatBytes } from "../render";
@@ -59,6 +60,23 @@ const isRtlTitle = (title: string): boolean => /[\u0590-\u06FF]/u.test(title);
 
 function compactWorkTitle(title: string, english?: string): string {
   return english && isRtlTitle(title) ? english : title;
+}
+
+/** A collection with more works than this lists them one line each. */
+const COMPACT_WORKS = 40;
+
+/**
+ * Titles without the words every title of a series begins with, for a list under a heading that names the series:
+ * "Odes 1.1", "Odes 1.2" read "1.1", "1.2"; "Iliad, book 1" reads "1". Titles sharing no whole word stay as they are.
+ */
+function seriesTitles(titles: readonly string[]): readonly string[] {
+  if (titles.length < 2) return titles;
+  let prefix = titles[0]!;
+  for (const t of titles) {
+    while (!t.startsWith(prefix)) prefix = prefix.slice(0, -1);
+  }
+  const cut = prefix.lastIndexOf(" ") + 1;
+  return cut < 3 ? titles : titles.map((t) => t.slice(cut));
 }
 
 /** Where Continue reading resumes: "Start" while the reader has not got past the first row (a title row's "t"). */
@@ -484,6 +502,7 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
     title: string;
     english: string;
     levels: readonly { name: string; list?: boolean; opening?: boolean }[];
+    group?: string;
     rowCount?: number;
     hasWordHelp?: boolean;
     progress: ReaderHomeData["works"][number]["progress"];
@@ -516,6 +535,7 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
             title: w.title,
             english: w.english,
             levels: w.levels,
+            group: w.group ?? hw?.meta.group,
             rowCount: hw?.rowCount,
             hasWordHelp: hw?.hasWordHelp,
             progress: hw?.progress ?? null,
@@ -538,6 +558,7 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
             title: w.meta.title,
             english: w.meta.english,
             levels: w.meta.levels,
+            group: w.meta.group,
             rowCount: w.rowCount,
             hasWordHelp: w.hasWordHelp,
             progress: w.progress,
@@ -628,27 +649,36 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
       </section>`
     : "";
 
-  const renderWorkItems = (sec: DisplayCollection, works: readonly DisplayWork[] = sec.works) => works.map((w) => {
-    const cov = covBySlug.get(w.slug);
-    const metaBits: string[] = [];
-    if (w.progress && w.progress.furthestOrd > 0) metaBits.push(`at ${w.progress.lastCite}`);
-    if (hasVocabProgress && cov && cov.totalTokens > 0) metaBits.push(`${Math.round(cov.tokenCoverage * 100)}% known`);
-    if (!metaBits.length && w.rowCount) metaBits.push(`${w.rowCount} passages`);
-    const href = w.progress
-      ? `#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(w.slug)}?cite=${encodeURIComponent(w.progress.lastCite)}`
-      : `#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(w.slug)}`;
-    const subtitle = w.english && w.english !== w.title ? w.english : "";
-    const rowCls = sec.installed ? "toc-row" : "toc-row is-uninstalled";
-    const colAttr = !sec.installed && sec.catalogCol ? ` data-col-open="${esc(sec.id)}"` : "";
-    const titleLangAttr = isRtlTitle(w.title) ? ` lang="${esc(pack.code)}" dir="auto"` : "";
-    return `<li><a class="${rowCls}" href="${href}"${colAttr}>
-      <span class="toc-row-top">
-        <span class="toc-title"${titleLangAttr} title="${esc(w.title)}"><bdi>${esc(w.title)}</bdi></span>
-        ${metaBits.length ? `<span class="toc-meta">${esc(metaBits.join(" · "))}</span>` : ""}
-      </span>
-      ${subtitle ? `<span class="toc-en" title="${esc(subtitle)}">${esc(subtitle)}</span>` : ""}
-    </a></li>`;
-  }).join("");
+  const renderWorkItems = (sec: DisplayCollection, works: readonly DisplayWork[], compact: boolean) => {
+    const labels = compact ? seriesTitles(works.map((w) => w.title)) : undefined;
+    return works.map((w, i) => {
+      const cov = covBySlug.get(w.slug);
+      const metaBits: string[] = [];
+      if (w.progress && w.progress.furthestOrd > 0) metaBits.push(`at ${w.progress.lastCite}`);
+      if (hasVocabProgress && cov && cov.totalTokens > 0) metaBits.push(`${Math.round(cov.tokenCoverage * 100)}% known`);
+      if (!compact && !metaBits.length && w.rowCount) metaBits.push(`${w.rowCount} passages`);
+      const href = w.progress
+        ? `#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(w.slug)}?cite=${encodeURIComponent(w.progress.lastCite)}`
+        : `#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(w.slug)}`;
+      const subtitle = w.english && w.english !== w.title ? w.english : "";
+      const rowCls = `toc-row${compact ? " is-compact" : ""}${sec.installed ? "" : " is-uninstalled"}`;
+      const colAttr = !sec.installed && sec.catalogCol ? ` data-col-open="${esc(sec.id)}"` : "";
+      const titleLangAttr = isRtlTitle(w.title) ? ` lang="${esc(pack.code)}" dir="auto"` : "";
+      const titleHtml = `<span class="toc-title"${titleLangAttr} title="${esc(w.title)}"><bdi>${esc(labels?.[i] ?? w.title)}</bdi></span>`;
+      const metaHtml = metaBits.length ? `<span class="toc-meta">${esc(metaBits.join(" · "))}</span>` : "";
+      const enHtml = subtitle ? `<span class="toc-en" title="${esc(subtitle)}">${esc(subtitle)}</span>` : "";
+      return compact
+        ? `<li><a class="${rowCls}" href="${href}"${colAttr}>${titleHtml}${enHtml}${metaHtml}</a></li>`
+        : `<li><a class="${rowCls}" href="${href}"${colAttr}>
+          <span class="toc-row-top">${titleHtml}${metaHtml}</span>
+          ${enHtml}
+        </a></li>`;
+    }).join("");
+  };
+  const listClass = (count: number, compact: boolean) =>
+    `toc-list${compact ? " toc-compact" : count > 4 ? " toc-grid" : ""}`;
+  // Phones start with groups closed but the ones being read, so a long collection opens as its list of headings.
+  const groupsOpen = !matchMedia("(max-width: 900px)").matches;
 
   const multiCol = sections.length > 1;
   const isManuscriptReader = hasManuscript(readerId);
@@ -673,32 +703,41 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
       }
       colControlsHtml = `<span class="toc-col-actions">${parts.join(" · ")}</span>`;
     }
-    const groupSpecs = isManuscriptReader ? manuscriptGroupsForCollection(readerId, sec.id) : undefined;
-    const populatedGroups = groupSpecs
-      ?.map((g) => ({ spec: g, works: sec.works.filter((w) => g.match(w.slug)) }))
+    // Headings within a collection: the edition's own, with their plates, else the groups its works name.
+    const editionGroups = (isManuscriptReader ? manuscriptGroupsForCollection(readerId, sec.id) : undefined)
+      ?.map((spec) => ({ id: spec.id, title: spec.title, spec, works: sec.works.filter((w) => spec.match(w.slug)) }))
       .filter((g) => g.works.length > 0);
-    const useGroups = Boolean(populatedGroups && populatedGroups.length > 1);
-    const bodyHtml = useGroups
-      ? populatedGroups!.map(({ spec, works }) => {
-        const gAttr = spec.section ? manuscriptSectionAttr(readerId, sec.id, spec.section) : "";
+    let groups: { id: string; title: string; spec?: ContentsGroupSpec; works: DisplayWork[] }[] = [];
+    if (editionGroups && editionGroups.length > 1) {
+      groups = editionGroups;
+    } else if (sec.works.every((w) => w.group)) {
+      const byGroup = Map.groupBy(sec.works, (w) => w.group!);
+      if (byGroup.size > 1) groups = [...byGroup].map(([title, works], i) => ({ id: `g${i + 1}`, title, works }));
+    }
+    const compact = sec.works.length > COMPACT_WORKS;
+    const collectionPlate = isManuscriptReader && !groups.some((g) => g.spec) ? renderCollectionPlate(readerId, sec.id, sec.intro) : "";
+    const bodyHtml = groups.length
+      ? collectionPlate + groups.map(({ id, title, spec, works }) => {
+        const gAttr = spec?.section ? manuscriptSectionAttr(readerId, sec.id, spec.section) : "";
         const gCount = `${works.length} ${unitLabel}${works.length === 1 ? "" : "s"}`;
-        const gPlate = spec.plate
+        const gPlate = spec?.plate
           ? renderPlateBanner(readerId, spec.plate, spec.section ?? sec.id, undefined, true)
           : "";
-        return `<div class="toc-group" id="toc-grp-${esc(sec.id)}-${esc(spec.id)}"${gAttr}>
-          <header class="toc-group-head">
-            <h3>${esc(spec.title)}</h3>
+        const open = groupsOpen || works.some((w) => w.progress);
+        return `<details class="toc-group" id="toc-grp-${esc(sec.id)}-${esc(id)}"${gAttr}${open ? " open" : ""}>
+          <summary class="toc-group-head">
+            <h3>${esc(title)}</h3>
             <span class="ui-sans muted">${gCount}</span>
-          </header>
+          </summary>
           ${gPlate}
-          <ul class="toc-list${works.length > 4 ? " toc-grid" : ""}">
-            ${renderWorkItems(sec, works)}
+          <ul class="${listClass(works.length, compact)}">
+            ${renderWorkItems(sec, works, compact)}
           </ul>
-        </div>`;
+        </details>`;
       }).join("")
-      : `${isManuscriptReader ? renderCollectionPlate(readerId, sec.id, sec.intro) : ""}
-      <ul class="toc-list${sec.works.length > 4 ? " toc-grid" : ""}">
-        ${renderWorkItems(sec)}
+      : `${collectionPlate}
+      <ul class="${listClass(sec.works.length, compact)}">
+        ${renderWorkItems(sec, sec.works, compact)}
       </ul>`;
     return `<section class="toc-section" id="toc-col-${esc(sec.id)}"${sectionAttr}>
       <header class="lib-main-head${multiCol ? " toc-col-head" : ""}">
