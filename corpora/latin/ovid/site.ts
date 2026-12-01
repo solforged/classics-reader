@@ -1,5 +1,5 @@
-// Ovid: books 6 and 10 of the Metamorphoses, in Latin (Magnus's text with LASLA's annotation) beside the reader's own
-// English, an episode or speech per row.
+// Ovid: books 6, 10 and 11 of the Metamorphoses, in Latin (Magnus's text with LASLA's annotation) beside the reader's
+// own English, an episode or speech per row.
 import type { Collection } from "../../../src/sites/types";
 
 const GROUPS = ["Metamorphoses"] as const;
@@ -37,6 +37,21 @@ export const ovid: Collection = {
     summary: "Orpheus loses Eurydice twice, then sings to the trees and beasts of Thrace: Cyparissus and Hyacinthus, the " +
       "Cerastae and the Propoetides, Pygmalion and his statue, Myrrha’s love for her father, and Venus’ love for Adonis, " +
       "with her tale of Atalanta and Hippomenes.",
+    collection: "ovid",
+    group: GROUPS[0],
+    levels: [{ name: "Book" }, { name: "Line" }],
+    sources: {
+      la: "Magnus (1892); annotation LASLA (CC BY-NC-SA 4.0)",
+      en: "The reader’s own draft (AI-assisted, 2026)",
+    },
+  }, {
+    slug: "metamorphoses-11",
+    abbr: "Ov. Met. 11",
+    title: "Metamorphoses, book 11",
+    english: "Orpheus’ death, Midas, Ceyx and Alcyone",
+    summary: "The Thracian women tear Orpheus apart and his head sings down the Hebrus; Bacchus grants Midas the golden " +
+      "touch and Apollo gives him ass’s ears; Peleus wins Thetis; Ceyx drowns at sea, and Alcyone, warned in a dream, " +
+      "finds his body and both become kingfishers; Aesacus becomes a diving bird.",
     collection: "ovid",
     group: GROUPS[0],
     levels: [{ name: "Book" }, { name: "Line" }],

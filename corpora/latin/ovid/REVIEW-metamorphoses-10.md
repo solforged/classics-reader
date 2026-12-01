@@ -24,4 +24,4 @@ Five translators drafted it, two reviewers checked every line against the Latin,
 
 ## Recommendations
 
-- LASLA's file of books 7, 11 and 14 (`OvMETAM071114`) is the next to add. Book 11 (the death of Orpheus, Midas, Ceyx and Alcyone) follows on from this one. `BOOK_STARTS` handles a file that holds several books.
+- Book 11, which follows on from this one, is now in the reader: see [REVIEW-metamorphoses-11.md](REVIEW-metamorphoses-11.md).
