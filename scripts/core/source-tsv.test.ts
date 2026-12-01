@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
-import type { Piece } from "../../../scripts/core/types";
-import { applyContextGlosses, parseContextGlosses, parseSourceTsv, parseTsvMap } from "./source";
+import { applyContextGlosses, parseContextGlosses, parseSourceTsv, parseTsvMap } from "./source-tsv";
+import type { Piece } from "./types";
 
-describe("GCR source TSV parser", () => {
+describe("source TSV parser", () => {
   test("parses headings, sequential paragraphs, multi-paragraph rowIds, and note keys", () => {
     const sample = [
       "H\ts-1\tLeben und Kosmos\tLife and Cosmos",

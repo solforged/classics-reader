@@ -10,8 +10,6 @@
 // Dictionary: Wiktionary's German entries (CC BY-SA 4.0 / GFDL) extracted from kaikki.org into data/wiktionary.jsonl
 // (`bun corpora/gcr/fetch.ts --kaikki` regenerates the extract from the current dump).
 
-export const UDPIPE_MODEL = "german-gsd-ud-2.17-251125";
-
 export const KAIKKI_URL = "https://kaikki.org/dictionary/German/kaikki.org-dictionary-German.jsonl";
 
 export const WORK_SLUGS = [

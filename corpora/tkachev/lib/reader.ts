@@ -7,28 +7,31 @@
 //   notes.tsv             `<slug>:fn<k>`, the author's k-th footnote in the work, in English; `<slug>:<row>`, a
 //                         translator's note on that row
 //   wiktionary.jsonl      kaikki.org's Russian entries for the lemmas (`fetch.ts --kaikki`), pinned in sources.ts
-// Paragraphs over 140 words are cut at sentence ends into rows (marked `continues`, see ../../mikhailovsky/lib/chunks.ts).
+// Paragraphs over 140 words are cut at sentence ends into rows (marked `continues`, see scripts/core/chunks.ts).
 //
 // To add a work: pin its page (`&oldid=…&action=raw`) in sources.ts and run fetch; list it in corpus.ts (with `fixes`
 // for slips the text shows) and site.ts; run tools/tag.ts <slug> and pin the CoNLL-U; write en/<slug>.tsv and any
 // notes; run `fetch.ts --kaikki` and pin the new extract; then build. The build names whatever is missing.
 import { join } from "node:path";
 import { pack } from "../../../packs/rus";
+import { UDPIPE } from "../../../packs/rus/build/udpipe";
 import { AnalysisTable } from "../../../scripts/core/analyses";
+import { chunkSection } from "../../../scripts/core/chunks";
+import { parseConlluUnit, type Sentence } from "../../../scripts/core/conllu";
 import { cacheDir, fetchPinned, keepWiktionary } from "../../../scripts/core/fetch";
+import { esc } from "../../../scripts/core/html";
 import { Concordance, Outputs, statsLine } from "../../../scripts/core/outputs";
+import { readPinned } from "../../../scripts/core/pins";
+import { parseTsvMap } from "../../../scripts/core/source-tsv";
 import type { Piece, Row, SourceUnit, TextUnit, Work } from "../../../scripts/core/types";
+import { tagToFile } from "../../../scripts/core/udpipe";
 import { buildGlossary, type GlossaryItem } from "../../../scripts/core/glossary";
 import { Wiktionary } from "../../../scripts/core/wiktionary";
 import type { Article, DictHit } from "../../../src/lib/dict";
 import { parseMorph } from "../../../src/lib/morph";
 import type { ReaderSite } from "../../../src/sites/types";
-import { chunkSection } from "../../mikhailovsky/lib/chunks";
-import { parseConlluUnit, type Sentence } from "../../mikhailovsky/lib/conllu";
-import { tagParagraphs } from "../../mikhailovsky/lib/udpipe";
 import { paragraphsOf, parseWikisource, type WikiText } from "./wikisource";
 
-export const UDPIPE_MODEL = "russian-syntagrus-ud-2.17-251125";
 const KAIKKI_URL = "https://kaikki.org/dictionary/Russian/kaikki.org-dictionary-Russian.jsonl";
 
 export type { GlossaryItem } from "../../../scripts/core/glossary";
@@ -61,30 +64,6 @@ export interface WikisourceReader {
   noteHtml?: (en: string, kind: "author" | "translator") => string;
 }
 
-const sha256 = (bytes: Uint8Array | string): string => new Bun.CryptoHasher("sha256").update(bytes).digest("hex");
-
-async function readPinned(path: string, expected: string, label: string): Promise<string> {
-  const bytes = await Bun.file(path).bytes();
-  const actual = sha256(bytes);
-  if (actual !== expected) throw new Error(`${label}: SHA-256 ${actual}, expected ${expected}`);
-  return new TextDecoder().decode(bytes);
-}
-
-const esc = (s: string): string => s.replace(/&/gu, "&amp;").replace(/</gu, "&lt;").replace(/>/gu, "&gt;");
-
-export function parseTsvMap(text: string, label: string): Map<string, string> {
-  const map = new Map<string, string>();
-  for (const line of text.split("\n")) {
-    if (!line.trim()) continue;
-    const tab = line.indexOf("\t");
-    if (tab <= 0) throw new Error(`${label}: malformed TSV line ${JSON.stringify(line.slice(0, 60))}`);
-    const key = line.slice(0, tab);
-    if (map.has(key)) throw new Error(`${label}: duplicate key "${key}"`);
-    map.set(key, line.slice(tab + 1));
-  }
-  return map;
-}
-
 /** A work's page from the cache, checked against its pin and parsed. */
 export async function loadWork(reader: WikisourceReader, work: WikisourceWork): Promise<WikiText> {
   const pin = reader.sources[work.source];
@@ -96,7 +75,7 @@ export async function loadWork(reader: WikisourceReader, work: WikisourceWork): 
 async function loadConllu(reader: WikisourceReader, slug: string) {
   const sha = reader.conllu[slug];
   if (!sha) throw new Error(`${slug}: no pinned CoNLL-U (tag it with tools/tag.ts)`);
-  return parseConlluUnit(await readPinned(join(reader.dir, "data", "conllu", `${slug}.conllu`), sha, `data/conllu/${slug}.conllu`), slug);
+  return parseConlluUnit(await readPinned(join(reader.dir, "data", "conllu", `${slug}.conllu`), sha, `data/conllu/${slug}.conllu`), slug, UDPIPE);
 }
 
 /** fetch.ts: downloads the pinned pages and checks the vendored data; `--kaikki` rewrites the Wiktionary extract. */
@@ -137,9 +116,7 @@ export async function tagReader(reader: WikisourceReader, slugs: readonly string
     const work = reader.works.find((w) => w.slug === slug);
     if (!work) throw new Error(`unknown work "${slug}"; expected one of ${reader.works.map((w) => w.slug).join(", ")}`);
     const pars = paragraphsOf(await loadWork(reader, work));
-    const { conllu, sentences } = await tagParagraphs(slug, pars, UDPIPE_MODEL);
-    await Bun.write(join(reader.dir, "data", "conllu", `${slug}.conllu`), conllu);
-    console.log(`wrote data/conllu/${slug}.conllu (${pars.length} pars, ${sentences} sentences) SHA-256 ${sha256(conllu)}`);
+    await tagToFile(join(reader.dir, "data", "conllu", `${slug}.conllu`), slug, pars, UDPIPE);
   }
 }
 

@@ -26,17 +26,14 @@ import { load } from "cheerio";
 import { ARTE_BOOKS, ARTE_WIKISOURCE, PRINCE_UNITS } from "../corpora/machiavelli/sources";
 import { DISCORSI_SECTIONS } from "../corpora/machiavelli/discorsi-sources";
 import { loadUnits, readEnglish, readNotes } from "../corpora/muqaddimah/lib/units";
-import { parseConlluUnit } from "../corpora/bogdanov/lib/conllu";
 import { missingTerms } from "../corpora/bogdanov/lib/termbase";
 import { CONLLU_SHA as BOGDANOV_CONLLU, TEKTOLOGY_CONLLU_SHA } from "../corpora/bogdanov/sources";
 import { TEKTOLOGY_WORKS } from "../corpora/bogdanov/tektology";
-import { chunkSection } from "../corpora/mikhailovsky/lib/chunks";
-import { parseConlluUnit as parseChunkedConllu } from "../corpora/mikhailovsky/lib/conllu";
-import { parseSourceTsv, parseTsvMap } from "../corpora/gcr/lib/source";
 import { WORK_SLUGS as ALTERTUM_SLUGS } from "../corpora/altertum/sources";
 import { extractEndnotes } from "../corpora/french-history/endnotes";
 import { htmlFile as frenchHtmlFile, tomeNumbers as FRENCH_TOMES } from "../corpora/french-history/sources";
 import { extractVolume, layouts as FRENCH_LAYOUTS } from "../corpora/french-history/volume";
+import { UDPIPE as RUSSIAN } from "../packs/rus/build/udpipe";
 import { parseChapterConllu as parseClassicalChineseConllu } from "../packs/lzh/build/stanza";
 import { parseKyotoDocs } from "../packs/lzh/build/kyoto";
 import { PARTS as DAODEJING_PARTS } from "../corpora/daodejing/sources";
@@ -44,7 +41,10 @@ import { CHAPTERS as HANFEIZI_CHAPTERS } from "../corpora/hanfeizi/sources";
 import { CHAPTERS as ZHUANGZI_CHAPTERS } from "../corpora/zhuangzi/sources";
 import { segmentStratagem as segmentZhanguoce } from "../corpora/zhanguoce/lib/rows";
 import { STRATAGEMS as ZHANGUOCE_STRATAGEMS } from "../corpora/zhanguoce/sources";
+import { chunkSection } from "./core/chunks";
+import { parseConlluUnit } from "./core/conllu";
 import { ROOT } from "./core/outputs";
+import { parseSourceTsv, parseTsvMap } from "./core/source-tsv";
 
 export interface CheckResult {
   name: string;
@@ -790,8 +790,8 @@ function auditRussianCorpus(spec: RussianCorpusSpec): CheckResult {
   for (const { unit, dir, slug } of spec.units) {
     const conlluText = readFileSync(join(dir, "conllu", `${unit}.conllu`), "utf-8");
     const ruPars = spec.chunked
-      ? new Map(chunkSection(parseChunkedConllu(conlluText, unit)).map((c) => [c.id, c.text]))
-      : new Map(parseConlluUnit(conlluText, unit).map((p) => [String(p.par), p.text]));
+      ? new Map(chunkSection(parseConlluUnit(conlluText, unit, RUSSIAN)).map((c) => [c.id, c.text]))
+      : new Map(parseConlluUnit(conlluText, unit, RUSSIAN).map((p) => [String(p.par), p.text]));
     const en = parseTsvMap(readFileSync(join(dir, "en", `${unit}.tsv`), "utf-8"), `${spec.label} en/${unit}.tsv`);
     const unitEnLines: string[] = [];
 

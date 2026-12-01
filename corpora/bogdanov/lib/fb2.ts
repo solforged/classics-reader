@@ -2,6 +2,7 @@
 // Alexander Bogdanov's Empiriomonism (Books I–III, Respublika 2003 critical edition) and Tektology (Ekonomika 1989).
 import { inflateRawSync } from "node:zlib";
 import { DOMParser, type Element, type Node } from "@xmldom/xmldom";
+import { sha256 } from "../../../scripts/core/pins";
 
 const EOCD = 0x06054b50;
 const CENTRAL = 0x02014b50;
@@ -138,6 +139,14 @@ export function decodeFb2Zip(zip: Uint8Array): string {
   const asciiHead = new TextDecoder("latin1").decode(raw.subarray(0, 128));
   const enc = /encoding=["']([^"']+)["']/iu.exec(asciiHead)?.[1]?.toLowerCase() ?? "utf-8";
   return new TextDecoder(enc).decode(raw);
+}
+
+/** The FB2 XML of a cached ZIP, after its bytes are checked against the pin. `label` names the file in the error. */
+export async function readFb2Zip(path: string, sha: string, label: string): Promise<string> {
+  const bytes = await Bun.file(path).bytes();
+  const actual = sha256(bytes);
+  if (actual !== sha) throw new Error(`${label}: SHA-256 ${actual}, expected ${sha}`);
+  return decodeFb2Zip(bytes);
 }
 
 interface Fb2Document {

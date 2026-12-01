@@ -8,7 +8,7 @@
 // part of Tektology.
 import { join } from "node:path";
 import { cacheDir } from "../../scripts/core/fetch";
-import { decodeFb2Zip, type Fb2Block, type Fb2Chapter, parseFb2Chapter } from "./lib/fb2";
+import { type Fb2Block, type Fb2Chapter, parseFb2Chapter, readFb2Zip } from "./lib/fb2";
 import { SOURCES } from "./sources";
 
 export const TEKTOLOGY_DATA = join(import.meta.dir, "data", "tektology");
@@ -998,10 +998,7 @@ const xmlCache = new Map<string, string>();
 async function bookXml(file: TektologyWork["file"]): Promise<string> {
   let xml = xmlCache.get(file);
   if (!xml) {
-    const bytes = await Bun.file(join(cacheDir("bogdanov"), file)).bytes();
-    const sha = new Bun.CryptoHasher("sha256").update(bytes).digest("hex");
-    if (sha !== SOURCES[file]![1]) throw new Error(`${file}: SHA-256 ${sha}, expected ${SOURCES[file]![1]}`);
-    xml = decodeFb2Zip(bytes);
+    xml = await readFb2Zip(join(cacheDir("bogdanov"), file), SOURCES[file]![1], file);
     for (const [wrong, right, count = 1] of SOURCE_FIXES[file] ?? []) {
       if (xml.split(wrong).length !== count + 1) throw new Error(`${file}: "${wrong}" does not occur ${count} time(s)`);
       xml = xml.replaceAll(wrong, right);

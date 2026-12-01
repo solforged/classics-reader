@@ -2,8 +2,9 @@
 // regenerates) corpora/german/data/wiktionary.jsonl for every lemma attested in the German collections' CoNLL-U files.
 import { join } from "node:path";
 import { pack } from "../../packs/deu";
+import { UDPIPE } from "../../packs/deu/build/udpipe";
+import { parseConlluUnit } from "../../scripts/core/conllu";
 import { fetchPinned, keepWiktionary } from "../../scripts/core/fetch";
-import { parseConlluUnit } from "../gcr/lib/conllu";
 import { lookupKeys, normalizeLemma } from "./lib/lemmas";
 import { GOETHE_MIRRORS, GOETHE_SOURCES, KAIKKI_URL, WIKTIONARY_SHA } from "./sources";
 
@@ -31,7 +32,7 @@ if (import.meta.main) {
     keys: async () => {
       const keys = new Set<string>();
       const conlluText = await Bun.file(FAUST1_CONLLU).text();
-      for (const par of parseConlluUnit(conlluText, "faust-1")) {
+      for (const par of parseConlluUnit(conlluText, "faust-1", UDPIPE)) {
         for (const sent of par.sentences) {
           for (const surf of sent.surfaces) {
             for (const w of surf.words) {

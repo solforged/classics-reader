@@ -5,8 +5,9 @@ import { describe, expect, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { pack } from "../../packs/deu";
-import { parseConlluUnit } from "../gcr/lib/conllu";
-import { parseSourceTsv, parseTsvMap } from "../gcr/lib/source";
+import { UDPIPE } from "../../packs/deu/build/udpipe";
+import { parseConlluUnit } from "../../scripts/core/conllu";
+import { parseSourceTsv, parseTsvMap } from "../../scripts/core/source-tsv";
 import { normalizeLemma } from "./lib/lemmas";
 import { site } from "./site";
 import { WORK_SLUGS } from "./sources";
@@ -50,7 +51,7 @@ function checkTerms(terms: Termbase, id: string, lemmas: Iterable<string>, enTex
 describe.each(WORK_SLUGS.map((slug) => [slug]))("%s", (slug) => {
   const source = parseSourceTsv(read("de", `${slug}.tsv`), `de/${slug}.tsv`);
   const english = parseTsvMap(read("en", `${slug}.tsv`), `en/${slug}.tsv`);
-  const conllu = new Map(parseConlluUnit(read("conllu", `${slug}.conllu`), slug).map((p) => [p.par, p]));
+  const conllu = new Map(parseConlluUnit(read("conllu", `${slug}.conllu`), slug, UDPIPE).map((p) => [p.par, p]));
   const notes = readNotes(slug);
   const terms = TERMS.get(site.works.find((w) => w.slug === slug)!.collection!)!;
 

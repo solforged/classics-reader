@@ -3,8 +3,10 @@
 // Russian dump for the lemmas attested in the vendored CoNLL-U units.
 import { join } from "node:path";
 import { pack } from "../../packs/rus";
+import { UDPIPE } from "../../packs/rus/build/udpipe";
+import { parseConlluUnit } from "../../scripts/core/conllu";
 import { cacheDir, fetchPinned, keepWiktionary } from "../../scripts/core/fetch";
-import { parseConlluUnit } from "./lib/conllu";
+import { readPinned } from "../../scripts/core/pins";
 import { CONLLU_SHA, KAIKKI_URL, MIRRORS, SOURCES, TEKTOLOGY_CONLLU_SHA, WIKTIONARY_SHA } from "./sources";
 import { TEKTOLOGY_DATA } from "./tektology";
 
@@ -18,14 +20,11 @@ export const CONLLU_UNITS: readonly (readonly [string, string, string])[] = [
   ...Object.entries(TEKTOLOGY_CONLLU_SHA).map(([unit, sha]) => [unit, join(TEKTOLOGY_DATA, "conllu", `${unit}.conllu`), sha] as const),
 ];
 
-const sha256 = (bytes: Uint8Array): string => new Bun.CryptoHasher("sha256").update(bytes).digest("hex");
-
 if (import.meta.main) {
   const force = process.argv.includes("--force");
   await fetchPinned({ reader: "bogdanov", sources: SOURCES, mirrors: MIRRORS }, force);
   for (const [unit, path, expected] of CONLLU_UNITS) {
-    const actual = sha256(await Bun.file(path).bytes());
-    if (actual !== expected) throw new Error(`${unit}.conllu: SHA-256 ${actual}, expected ${expected}`);
+    await readPinned(path, expected, `${unit}.conllu`);
     console.log(`checked ${unit}.conllu`);
   }
   await keepWiktionary({
@@ -39,7 +38,7 @@ if (import.meta.main) {
       const keys = new Set<string>();
       for (const [unit, path] of CONLLU_UNITS) {
         const text = await Bun.file(path).text();
-        for (const par of parseConlluUnit(text, unit)) {
+        for (const par of parseConlluUnit(text, unit, UDPIPE)) {
           for (const sent of par.sentences) {
             for (const surf of sent.surfaces) {
               for (const w of surf.words) keys.add(pack.fold(w.lemma));

@@ -1,7 +1,31 @@
 import { describe, expect, test } from "bun:test";
+import { UDPIPE as DEU } from "../../packs/deu/build/udpipe";
+import { UDPIPE as RUS } from "../../packs/rus/build/udpipe";
 import { parseConlluUnit } from "./conllu";
 
-describe("GCR CoNLL-U parser", () => {
+describe("parseConlluUnit", () => {
+  test("rebuilds Russian text with punctuation and keeps punctuation non-clickable", () => {
+    const sample = [
+      "# unit = s1",
+      "# par = 1",
+      "# sent_id = s1-p1-s1",
+      "# text = «Герой» — это человек.",
+      "1\t«\t«\tPUNCT\t_\t_\t2\tpunct\t_\tSpaceAfter=No",
+      "2\tГерой\tгерой\tNOUN\t_\tAnimacy=Anim|Case=Nom|Gender=Masc|Number=Sing\t5\tnsubj\t_\tSpaceAfter=No",
+      "3\t»\t»\tPUNCT\t_\t_\t2\tpunct\t_\t_",
+      "4\t—\t—\tPUNCT\t_\t_\t5\tpunct\t_\t_",
+      "5\tэто\tэто\tPART\t_\t_\t6\texpl\t_\t_",
+      "6\tчеловек\tчеловек\tNOUN\t_\tAnimacy=Anim|Case=Nom|Gender=Masc|Number=Sing\t0\troot\t_\tSpaceAfter=No",
+      "7\t.\t.\tPUNCT\t_\t_\t6\tpunct\t_\t_",
+    ].join("\n");
+
+    const pars = parseConlluUnit(sample, "s1", RUS);
+    expect(pars).toHaveLength(1);
+    expect(pars[0]!.text).toBe("«Герой» — это человек.");
+    expect(pars[0]!.sentences[0]!.surfaces[0]!.words).toEqual([]);
+    expect(pars[0]!.sentences[0]!.surfaces[1]!.words[0]!.lemma).toBe("герой");
+  });
+
   test("rebuilds exact German text including preposition-article contractions and separable particles", () => {
     const sample = [
       "# unit = sample",
@@ -17,7 +41,7 @@ describe("GCR CoNLL-U parser", () => {
       "6\tauf\tauf\tADP\tPTKVZ\t_\t_\t_\t_\tSpaceAfter=No",
       "7\t.\t.\tPUNCT\t$.\t_\t_\t_\t_\t_",
     ].join("\n");
-    const pars = parseConlluUnit(sample, "sample");
+    const pars = parseConlluUnit(sample, "sample", DEU);
     expect(pars).toHaveLength(1);
     expect(pars[0]!.text).toBe("Er stand im Raume auf.");
     const surfaces = pars[0]!.sentences[0]!.surfaces;

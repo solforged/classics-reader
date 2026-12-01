@@ -7,15 +7,19 @@
 // every lemma in Wiktionary's Russian extract (data/wiktionary.jsonl) and the corpus glossary (lib/glossary.ts).
 import { join } from "node:path";
 import { pack } from "../../packs/rus";
+import { UDPIPE } from "../../packs/rus/build/udpipe";
 import { AnalysisTable } from "../../scripts/core/analyses";
+import { chunkSection } from "../../scripts/core/chunks";
+import { parseConlluUnit, type Sentence } from "../../scripts/core/conllu";
+import { esc } from "../../scripts/core/html";
 import { Concordance, Outputs, statsLine } from "../../scripts/core/outputs";
+import { readPinned } from "../../scripts/core/pins";
+import { parseTsvMap } from "../../scripts/core/source-tsv";
 import type { Piece, Row, SourceUnit, TextUnit, Work } from "../../scripts/core/types";
 import { Wiktionary } from "../../scripts/core/wiktionary";
 import type { Article, DictHit } from "../../src/lib/dict";
 import { parseMorph } from "../../src/lib/morph";
 import { CACHE, DATA, WIKTIONARY } from "./fetch";
-import { chunkSection } from "./lib/chunks";
-import { parseConlluUnit, type Sentence } from "./lib/conllu";
 import { buildGlossary } from "./lib/glossary";
 import { parseWikiEssay } from "./lib/wiki";
 import { site } from "./site";
@@ -24,40 +28,9 @@ import { CONLLU_SHA, SOURCES, WIKTIONARY_SHA } from "./sources";
 /** Minimum share of common Russian tokens (excluding names and foreign words) that must have a dictionary entry. */
 const MIN_COVERAGE = 0.94;
 
-const sha256 = (bytes: Uint8Array): string => new Bun.CryptoHasher("sha256").update(bytes).digest("hex");
-
-async function readPinnedBytes(path: string, expected: string, label: string): Promise<Uint8Array> {
-  const bytes = await Bun.file(path).bytes();
-  const actual = sha256(bytes);
-  if (actual !== expected) throw new Error(`${label}: SHA-256 ${actual}, expected ${expected}`);
-  return bytes;
-}
-
-const esc = (s: string): string => s.replace(/&/gu, "&amp;").replace(/</gu, "&lt;").replace(/>/gu, "&gt;");
-
-function parseTsvMap(text: string, label: string): Map<string, string> {
-  const map = new Map<string, string>();
-  for (const line of text.split("\n")) {
-    if (!line.trim()) continue;
-    const tab = line.indexOf("\t");
-    if (tab <= 0) throw new Error(`${label}: malformed TSV line ${JSON.stringify(line.slice(0, 60))}`);
-    const key = line.slice(0, tab);
-    const val = line.slice(tab + 1);
-    if (map.has(key)) throw new Error(`${label}: duplicate key "${key}"`);
-    map.set(key, val);
-  }
-  return map;
-}
-
-const rawWiki = new TextDecoder().decode(
-  await readPinnedBytes(
-    join(CACHE, "geroi-i-tolpa.wiki"),
-    SOURCES["geroi-i-tolpa.wiki"]![1],
-    "geroi-i-tolpa.wiki",
-  ),
-);
+const rawWiki = await readPinned(join(CACHE, "geroi-i-tolpa.wiki"), SOURCES["geroi-i-tolpa.wiki"]![1], "geroi-i-tolpa.wiki");
 const essay = parseWikiEssay(rawWiki);
-const wiktText = new TextDecoder().decode(await readPinnedBytes(WIKTIONARY, WIKTIONARY_SHA, "data/wiktionary.jsonl"));
+const wiktText = await readPinned(WIKTIONARY, WIKTIONARY_SHA, "data/wiktionary.jsonl");
 const wikt = new Wiktionary(wiktText, { fold: pack.fold, lemmasOnly: true });
 const wiktFallback = new Wiktionary(wiktText, { fold: pack.fold });
 const glossary = buildGlossary(pack.fold);
@@ -142,10 +115,8 @@ const works: Work[] = [];
 for (const plan of WORK_PLANS) {
   const section = essay.sections.find((s) => s.key === plan.sectionKey);
   if (!section) throw new Error(`${plan.slug}: missing Wikisource section "${plan.sectionKey}"`);
-  const conlluText = new TextDecoder().decode(
-    await readPinnedBytes(join(DATA, "conllu", `${plan.unit}.conllu`), CONLLU_SHA[plan.unit]!, `data/conllu/${plan.unit}.conllu`),
-  );
-  const conlluPars = parseConlluUnit(conlluText, plan.unit);
+  const conlluText = await readPinned(join(DATA, "conllu", `${plan.unit}.conllu`), CONLLU_SHA[plan.unit]!, `data/conllu/${plan.unit}.conllu`);
+  const conlluPars = parseConlluUnit(conlluText, plan.unit, UDPIPE);
   if (conlluPars.length !== section.paragraphs.length) {
     throw new Error(`${plan.unit}: CoNLL-U has ${conlluPars.length} paragraphs, source has ${section.paragraphs.length}`);
   }

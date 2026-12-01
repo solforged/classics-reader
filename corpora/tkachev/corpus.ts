@@ -1,9 +1,8 @@
 // The Tkachev reader's works, pinned data and glossary, for fetch.ts, tools/tag.ts and build.ts (lib/reader.ts).
+import { esc } from "../../scripts/core/html";
 import type { GlossaryItem, WikisourceReader } from "./lib/reader";
 import { site } from "./site";
 import { CONLLU_SHA, SOURCES, WIKTIONARY_SHA } from "./sources";
-
-const esc = (s: string): string => s.replace(/&/gu, "&amp;").replace(/</gu, "&lt;").replace(/>/gu, "&gt;");
 
 /** Tkachev's own terms and the period words Wiktionary lacks or glosses too narrowly. */
 const GLOSSARY: readonly GlossaryItem[] = [
