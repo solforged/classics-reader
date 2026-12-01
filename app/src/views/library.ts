@@ -209,6 +209,22 @@ export async function renderLibrary(root: HTMLElement, initialSection: string | 
         </li>`;
   }).join("");
 
+  /** A section's shelves, each under its heading; a catalogue packed before shelves has one, untitled. */
+  const renderShelves = (s: (typeof catalogSections)[number]): string => {
+    const shelves: (CatalogShelf & { readers: CatalogReader[] })[] = s.shelves?.length
+      ? s.shelves.map((sh) => ({ ...sh, readers: s.readers.filter((r) => r.shelf === sh.id) })).filter((sh) => sh.readers.length > 0)
+      : [{ id: s.id, readers: s.readers }];
+    return shelves.map((sh) => `<div class="cat-shelf">
+        ${sh.title
+          ? `<header class="cat-shelf-head">
+              <h3>${esc(sh.title)}</h3>
+              ${sh.subtitle ? `<p class="cat-section-sub">${esc(sh.subtitle)}</p>` : ""}
+            </header>`
+          : ""}
+        <ul class="cat-grid">${renderReaderItems(sh.readers)}</ul>
+      </div>`).join("");
+  };
+
   let catalogueBody = "";
   if (readers.length) {
     catalogueBody = multiSection
@@ -217,7 +233,7 @@ export async function renderLibrary(root: HTMLElement, initialSection: string | 
             <h2>${esc(s.title)}</h2>
             ${s.subtitle ? `<p class="cat-section-sub">${esc(s.subtitle)}</p>` : ""}
           </header>
-          <ul class="cat-grid">${renderReaderItems(s.readers)}</ul>
+          ${renderShelves(s)}
         </section>`).join("")
       : `<ul class="cat-grid">${renderReaderItems(readers)}</ul>`;
   } else {
@@ -238,7 +254,8 @@ export async function renderLibrary(root: HTMLElement, initialSection: string | 
       : `<p class="muted">Catalogue unavailable while offline and no texts are cached yet.</p>`;
   }
 
-  const shownSection = initialSection && catalogSections.some((s) => s.id === initialSection) ? initialSection : "all";
+  // A shelf id names its section: links from before shelves filtered by what is now a shelf ("?section=history").
+  const shownSection = catalogSections.find((s) => s.id === initialSection || s.shelves?.some((sh) => sh.id === initialSection))?.id ?? "all";
   const sectionTabsHtml = multiSection
     ? `<nav class="cat-section-tabs" aria-label="Filter by section">
         <button class="cat-tab" type="button" data-section-filter="all" aria-pressed="${shownSection === "all"}">All <span>${readers.length}</span></button>

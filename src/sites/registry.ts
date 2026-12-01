@@ -1,93 +1,94 @@
-// Thematic sections of the library in the offline app's catalogue. Keeping sections as library-level metadata leaves
-// reader URLs flat (#/<id>/) and lets readers move between sections without breaking links or user state.
+// Sections of the library in the offline app's catalogue, each filtered on its own, and the shelves within them, each
+// under its own heading; a shelf without a title has none. Keeping both as library-level metadata leaves reader URLs
+// flat (#/<id>/) and lets readers move between shelves without breaking links or user state.
 export const SECTIONS = [
   {
     id: "classics",
     title: "Classics",
-    subtitle: "Ancient, medieval, and early modern texts",
-    byLanguage: true,
-  },
-  {
-    id: "scholarship",
-    title: "Classical Scholarship",
-    subtitle: "Nineteenth-century scholarship on the ancient world, in German and English",
+    subtitle: "Epic, scripture, philosophy and poetry, from antiquity to Goethe",
+    shelves: [
+      { id: "greek-latin", title: "Greek & Latin" },
+      { id: "germanic", title: "Norse & Germanic" },
+      { id: "indian", title: "Indian" },
+      { id: "chinese", title: "Chinese" },
+      { id: "persian-arabic", title: "Persian & Arabic" },
+      { id: "romance", title: "Italian & Spanish" },
+    ],
   },
   {
     id: "bible",
     title: "The Bible",
     subtitle: "The Hebrew Bible and the New Testament in their original languages and their early translations",
+    shelves: [{ id: "bible" }],
   },
   {
-    id: "history",
-    title: "History",
-    subtitle: "Historical writing in its original languages",
-  },
-  {
-    id: "left",
-    title: "Marx & the Radical Left",
-    subtitle: "Marxism, empiriomonism, proletarian culture, and revolutionary avant-garde",
-  },
-  {
-    id: "cosmism",
-    title: "Russian Cosmism",
-    subtitle: "Philosophy of the common task, cosmic evolution, and technoscientific futurism",
-  },
-  {
-    id: "conservative-revolution",
-    title: "German Conservative Revolution",
-    subtitle: "Nietzsche-adjacent and Weimar-era conservative radicalism",
+    id: "modern",
+    title: "Modern",
+    subtitle: "History, scholarship and political thought of the nineteenth and twentieth centuries",
+    shelves: [
+      { id: "history", title: "History", subtitle: "Historical writing in its original languages" },
+      { id: "scholarship", title: "Classical Scholarship", subtitle: "Nineteenth-century German scholarship on the ancient world" },
+      {
+        id: "left",
+        title: "Marx & the Radical Left",
+        subtitle: "Marxism, empiriomonism, proletarian culture, and revolutionary avant-garde",
+      },
+      {
+        id: "cosmism",
+        title: "Russian Cosmism",
+        subtitle: "Philosophy of the common task, cosmic evolution, and technoscientific futurism",
+      },
+      {
+        id: "conservative-revolution",
+        title: "German Conservative Revolution",
+        subtitle: "Nietzsche-adjacent and Weimar-era conservative radicalism",
+      },
+    ],
   },
 ] as const;
 
-export type SectionId = (typeof SECTIONS)[number]["id"];
-
-export interface SectionInfo {
-  readonly id: SectionId;
-  readonly title: string;
-  readonly subtitle: string;
-  readonly byLanguage?: true;
-}
+export type ShelfId = (typeof SECTIONS)[number]["shelves"][number]["id"];
 
 // Every reader. A reader `id` lives in corpora/<id>/ (site.ts, build.ts, fetch.ts) and reads its language through
 // packs/<pack>/. READER picks the reader for the data build (scripts/run.ts); scripts/pack.ts packs every built one.
 export const READERS = {
-  edda: { pack: "non", section: "classics" },
-  rigveda: { pack: "san", section: "classics" },
-  upanishads: { pack: "san", section: "classics" },
-  gita: { pack: "san", section: "classics" },
-  latin: { pack: "lat", section: "classics" },
-  greek: { pack: "grc", section: "classics" },
-  oldenglish: { pack: "ang", section: "classics" },
-  analects: { pack: "lzh", section: "classics" },
-  daxue: { pack: "lzh", section: "classics" },
-  zhongyong: { pack: "lzh", section: "classics" },
-  mencius: { pack: "lzh", section: "classics" },
-  daodejing: { pack: "lzh", section: "classics" },
-  zhuangzi: { pack: "lzh", section: "classics" },
-  hanfeizi: { pack: "lzh", section: "classics" },
-  zhanguoce: { pack: "lzh", section: "classics" },
-  dante: { pack: "ita", section: "classics" },
-  machiavelli: { pack: "ita", section: "classics" },
-  muqaddimah: { pack: "ara", section: "classics" },
-  nibelungen: { pack: "gmh", section: "classics" },
-  german: { pack: "deu", section: "classics" },
-  shahnameh: { pack: "fas", section: "classics" },
-  spanish: { pack: "osp", section: "classics" },
-  altertum: { pack: "deu", section: "scholarship" },
+  greek: { pack: "grc", shelf: "greek-latin" },
+  latin: { pack: "lat", shelf: "greek-latin" },
+  edda: { pack: "non", shelf: "germanic" },
+  oldenglish: { pack: "ang", shelf: "germanic" },
+  nibelungen: { pack: "gmh", shelf: "germanic" },
+  german: { pack: "deu", shelf: "germanic" },
+  rigveda: { pack: "san", shelf: "indian" },
+  upanishads: { pack: "san", shelf: "indian" },
+  gita: { pack: "san", shelf: "indian" },
+  analects: { pack: "lzh", shelf: "chinese" },
+  daxue: { pack: "lzh", shelf: "chinese" },
+  zhongyong: { pack: "lzh", shelf: "chinese" },
+  mencius: { pack: "lzh", shelf: "chinese" },
+  daodejing: { pack: "lzh", shelf: "chinese" },
+  zhuangzi: { pack: "lzh", shelf: "chinese" },
+  hanfeizi: { pack: "lzh", shelf: "chinese" },
+  zhanguoce: { pack: "lzh", shelf: "chinese" },
+  shahnameh: { pack: "fas", shelf: "persian-arabic" },
+  muqaddimah: { pack: "ara", shelf: "persian-arabic" },
+  dante: { pack: "ita", shelf: "romance" },
+  machiavelli: { pack: "ita", shelf: "romance" },
+  spanish: { pack: "osp", shelf: "romance" },
   // The Bible: the originals, then the translations in the order they were made.
-  tanakh: { pack: "hbo", section: "bible" },
-  greeknt: { pack: "grc", section: "bible" },
-  septuagint: { pack: "grc", section: "bible" },
-  gothic: { pack: "got", section: "bible" },
-  vulgate: { pack: "lat", section: "bible" },
-  slavonic: { pack: "chu", section: "bible" },
-  "french-history": { pack: "fra", section: "history" },
-  klyuchevsky: { pack: "rus", section: "history" },
-  bogdanov: { pack: "rus", section: "left" },
-  mikhailovsky: { pack: "rus", section: "left" },
-  tkachev: { pack: "rus", section: "left" },
-  gcr: { pack: "deu", section: "conservative-revolution" },
-} as const satisfies Readonly<Record<string, { pack: string; section: SectionId }>>;
+  tanakh: { pack: "hbo", shelf: "bible" },
+  greeknt: { pack: "grc", shelf: "bible" },
+  septuagint: { pack: "grc", shelf: "bible" },
+  gothic: { pack: "got", shelf: "bible" },
+  vulgate: { pack: "lat", shelf: "bible" },
+  slavonic: { pack: "chu", shelf: "bible" },
+  "french-history": { pack: "fra", shelf: "history" },
+  klyuchevsky: { pack: "rus", shelf: "history" },
+  altertum: { pack: "deu", shelf: "scholarship" },
+  bogdanov: { pack: "rus", shelf: "left" },
+  mikhailovsky: { pack: "rus", shelf: "left" },
+  tkachev: { pack: "rus", shelf: "left" },
+  gcr: { pack: "deu", shelf: "conservative-revolution" },
+} as const satisfies Readonly<Record<string, { pack: string; shelf: ShelfId }>>;
 
 export type ReaderId = keyof typeof READERS;
 

@@ -16,7 +16,7 @@ import { join } from "node:path";
 import type { LanguagePack } from "../src/lang/types";
 import type { DictHit } from "../src/lib/dict";
 import type { Paradigm } from "../src/lib/paradigm";
-import { READERS, SECTIONS, type ReaderId } from "../src/sites/registry";
+import { READERS, SECTIONS, type ReaderId, type ShelfId } from "../src/sites/registry";
 import type { ReaderSite } from "../src/sites/types";
 import { ROOT } from "./core/outputs";
 import {
@@ -80,6 +80,13 @@ const includeFts = !args.includes("--no-fts");
 const outIdx = args.indexOf("--out");
 const outDir = outIdx >= 0 && args[outIdx + 1] ? args[outIdx + 1]! : join(ROOT, "dist", "packs");
 const requested = args.filter((arg, i) => !arg.startsWith("--") && (outIdx < 0 || i !== outIdx + 1));
+
+/** A reader's shelf and the section holding it. */
+function shelfFields(id: ReaderId): { section: string; shelf: ShelfId } {
+  const shelf = READERS[id].shelf;
+  const section = SECTIONS.find((s) => s.shelves.some((sh) => sh.id === shelf))!;
+  return { section: section.id, shelf };
+}
 
 const allIds = Object.keys(READERS) as ReaderId[];
 let targets: ReaderId[];
@@ -214,7 +221,7 @@ for (const id of targets) {
         return {
           id,
           pack: packId,
-          section: READERS[id].section,
+          ...shelfFields(id),
           name: activeSite.name,
           shortName: activeSite.shortName,
           language: pack.name,
@@ -275,7 +282,7 @@ for (const id of targets) {
         return {
           id,
           pack: packId,
-          section: READERS[id].section,
+          ...shelfFields(id),
           name: activeSite.name,
           shortName: activeSite.shortName,
           language: pack.name,
@@ -341,10 +348,15 @@ for (const [packId, bundle] of langBundles) {
 
 const catalogReaders = await Promise.all(corpusJobs);
 const catalogLanguages: Record<string, CatalogLanguage> = Object.fromEntries(await Promise.all(langJobs));
-const activeSectionIds = new Set(catalogReaders.map((r) => r.section));
+const activeShelfIds = new Set(catalogReaders.map((r) => r.shelf));
 const catalogSections = SECTIONS
-  .filter((s) => activeSectionIds.has(s.id))
-  .map(({ id, title, subtitle }) => ({ id, title, subtitle }));
+  .map(({ id, title, subtitle, shelves }) => ({
+    id,
+    title,
+    subtitle,
+    shelves: shelves.filter((s) => activeShelfIds.has(s.id)),
+  }))
+  .filter((s) => s.shelves.length > 0);
 
 const catalogPath = await writePackCatalog(outDir, {
   schemaVersion: PACK_SCHEMA_VERSION,
