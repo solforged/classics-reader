@@ -47,6 +47,7 @@ export const TEKTOLOGY_WORKS: readonly TektologyWork[] = [
   { slug: "tektology-6", key: "6", file: "tektologiya-2.fb2.zip", prefix: "Глава VI." },
   { slug: "tektology-7", key: "7", file: "tektologiya-2.fb2.zip", prefix: "Глава VII." },
   { slug: "tektology-8", key: "8", file: "tektologiya-2.fb2.zip", prefix: "Глава VIII." },
+  { slug: "tektology-9", key: "9", file: "tektologiya-2.fb2.zip", prefix: "Глава IX." },
 ];
 
 /** A tagging unit: one part (FB2 innermost section) of a work, "t1-3" = Chapter 1, part 3, "ta1-1" = Appendix 1. */
@@ -664,7 +665,60 @@ const FIXES: Readonly<Record<string, readonly (readonly [number | string, string
   "tektology-preface-6": [
     ["n_82", "Robertson Т. В.", "Robertson T. B."],
   ],
+  // Chapter IX, collated with traumlibrary and gtmarket.ru. The three texts share the OCR's «-ии» for the genitive plural
+  // «системных дифференциаций» in 7, 12, 28 and 38, and print alike five readings the grammar rules out: «система
+  // дифференциации» (17), «носителях … и приобретении» (38), «больше недавние» (92), «обостренное создание своего Я» (99)
+  // and «в сотнях миллионах лет» (101). «Группировка В» for «А» in 97 is a misprint of sense, kept with a translator's note.
+  "tektology-9": [
+    [4, "текто-логическим", "тектологическим"],
+    [5, "системных дифференциации", "системных дифференциаций"],
+    [6, "определенногв", "определенного"],
+    [7, "системных дифференциации", "системных дифференциаций"],
+    [12, "системных дифференциации", "системных дифференциаций"],
+    [13, "элементами,. подчиняясь", "элементами, подчиняясь"],
+    [17, "система дифференциации", "системная дифференциация"],
+    [18, "к тектологическому акту»", "к «тектологическому акту»"],
+    [19, "кризисов С и О", "кризисов С и D"],
+    [26, "системных дифференциации", "системных дифференциаций"],
+    [26, "дезорга-низационным", "дезорганизационным"],
+    [28, "системных дифференциации", "системных дифференциаций"],
+    [38, "системных дифференциации", "системных дифференциаций"],
+    [38, "дезингрес-сии", "дезингрессии"],
+    [38, "и приобретении нового", "и приобретения нового"],
+    [39, "дез-организационными", "дезорганизационными"],
+    [41, "дезин-грессии", "дезингрессии"],
+    [50, "до-гегелевской", "догегелевской"],
+    [53, "де-грессивных", "дегрессивных"],
+    [54, "элемен-тов-активностей", "элементов-активностей"],
+    [54, "бесплодны»затраты", "бесплодные затраты"],
+    [69, "внутренних дезингрессии", "внутренних дезингрессий"],
+    [73, "текто-логически", "тектологически"],
+    [81, "тектологиче-ского", "тектологического"],
+    [86, "«нала-гаясь»", "«налагаясь»"],
+    [89, "коллектив-действует", "коллектив — действует"],
+    [92, "отпадают больше недавние", "отпадают более недавние"],
+    [96, "тенденции-точное", "тенденции — точное"],
+    [97, "В так- же", "В также"],
+    [99, "обостренное создание", "обостренное сознание"],
+    [101, "сотнях миллионах лет био генезиса", "сотнях миллионов лет биогенезиса"],
+  ],
 };
+
+/**
+ * Ringelmann's table in Chapter IX, § 3, which the reader cannot show as a table: each row becomes a paragraph of its
+ * own, its cells divided by " | " and the empty cell (no loss for one worker) a dash.
+ */
+const RINGELMANN: readonly (readonly string[])[] = [
+  ["Число участников", "Сумма напряжений (эффективная)", "Средняя величина полезного действия на 1 человека", "Величина потери на 1 человека"],
+  ["1", "100", "100", ""],
+  ["2", "186", "93", "7"],
+  ["3", "255", "85", "15"],
+  ["4", "308", "77", "23"],
+  ["5", "350", "70", "30"],
+  ["6", "378", "63", "37"],
+  ["7", "392", "56", "44"],
+  ["8", "392", "49", "51"],
+];
 
 /**
  * Errors in the FB2's markup, repaired in its XML before parsing: [wrong, right, count], where `wrong` must occur exactly
@@ -755,6 +809,16 @@ const SOURCE_FIXES: Readonly<Partial<Record<TektologyWork["file"], readonly (rea
     ['тип замирающий<a l:href="#n84" type="note">[84]</a>.', "тип замирающий."],
     // Part III's preface, a paragraph broken at a page end.
     ["числе экземпляров;</p><p>ее первая половина", "числе экземпляров; ее первая половина"],
+    // Chapter IX, paragraphs broken at a page end (one after a full stop, which traumlibrary and gtmarket.ru join).
+    ["утверждением зерна:</p><p>отрицание потому", "утверждением зерна: отрицание потому"],
+    ["в 100 фунтов, но не более;</p><p>семь человек", "в 100 фунтов, но не более; семь человек"],
+    ["группировках уменьшились.</p><p>То и другое", "группировках уменьшились. То и другое"],
+    ["не одинаково типичны:</p><p>здесь есть", "не одинаково типичны: здесь есть"],
+    // Chapter IX: Ringelmann's table.
+    [
+      `<table>${RINGELMANN.map((row) => `<tr>${row.map((c) => (c ? `<td align="left">${c}</td>` : "<td/>")).join("")}</tr>`).join("")}</table>`,
+      RINGELMANN.map((row) => `<p>${row.map((c) => c || "—").join(" | ")}</p>`).join(""),
+    ],
   ],
 };
 
@@ -820,6 +884,8 @@ export const EDITORIAL_NOTES: ReadonlySet<string> = new Set([
   ...["n46", "n48", "n50", "n52", "n55", "n56", "n57", "n58"],
   // Chapter VII: the commentary on 6 and 19 (the FB2 has the text of the second under the first's mark, n60).
   ...["n60", "n61"],
+  // Chapter IX: the commentary on «логизм».
+  "n90",
 ]);
 
 export const isEditorialNote = (id: string): boolean => id.startsWith("c_") || EDITORIAL_NOTES.has(id);
