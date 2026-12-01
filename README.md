@@ -36,12 +36,28 @@ Each edition’s credits are in its `corpora/<id>/site.ts` (`credits`) and its p
 
 ## Deploy
 
-`mise run deploy:cloudflare` publishes packs to R2 and deploys the app to production. The catalog is built from locally generated data, so generate data for every reader you want to publish. Use `--no-pack` to reuse a complete `dist/packs/` instead. Before uploading anything, the publisher compares against the catalog in the target R2 bucket and refuses to drop existing readers or works. Use `--allow-catalog-removals` only for intentional removals.
+Production deploys publish packs to R2 and the app to Cloudflare Pages. The catalog is built from locally generated data, so generate data for every reader you want to publish. Use `--no-pack` to reuse a complete `dist/packs/` instead. Before uploading anything, the publisher compares against the catalog in the target R2 bucket and refuses to drop existing readers or works. Use `--allow-catalog-removals` only for intentional removals.
 
-For local authentication, enable the 1Password desktop integration for `op`. In the gitignored `fnox.local.toml`, define a [1Password provider](https://fnox.jdx.dev/providers/1password) and put references for `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, and `R2_SECRET_ACCESS_KEY` under `[profiles.production.secrets]`. Then deploy with fnox, which mise installs for this task:
+On macOS, `mise run deploy` loads credentials from Keychain via [fnox](https://fnox.jdx.dev/providers/keychain). Set this up once per Mac by creating the gitignored `fnox.local.toml`:
+
+```toml
+[providers.keychain]
+type = "keychain"
+service = "fnox.classics-reader.production"
+```
+
+Run this from an interactive terminal and enter each credential at the hidden prompt. fnox stores the values in Keychain and writes only references to `fnox.local.toml`.
+
+```sh
+for key in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY; do
+  mise exec fnox@1.50.0 -- fnox -c ./fnox.local.toml -P production set --provider keychain "$key" || break
+done
+```
+
+Then deploy:
 
 ```sh
 mise run deploy
 ```
 
-If [credentials](scripts/deploy-cloudflare.ts) are already supplied by your environment, run the deploy task directly. Use `mise run deploy:cloudflare --stage-only` to build into `dist/cloudflare/` without credentials or uploads, or `--preview` with Pages credentials to deploy a preview without touching R2.
+If [credentials](scripts/deploy-cloudflare.ts) are already supplied by your environment, use `mise run deploy:cloudflare` directly. Use `mise run deploy:cloudflare --stage-only` to build into `dist/cloudflare/` without credentials or uploads, or `--preview` with Pages credentials to deploy a preview without touching R2.
