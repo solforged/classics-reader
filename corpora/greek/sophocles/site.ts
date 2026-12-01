@@ -1,4 +1,4 @@
-// Sophocles: the Ajax, Electra, Antigone, Oedipus the King, Philoctetes and Oedipus at Colonus, in Greek (the Perseus text as GLAUx gives it, with
+// Sophocles: the seven plays (Women of Trachis, Ajax, Electra, Antigone, Oedipus the King, Philoctetes and Oedipus at Colonus), in Greek (the Perseus text as GLAUx gives it, with
 // GLAUx's hand-checked annotation and its speakers) beside the reader's own English. A collection of the Ancient Greek
 // reader (corpora/greek/site.ts).
 import type { Collection } from "../../../src/sites/types";
@@ -9,15 +9,32 @@ export const sophocles: Collection = {
   info: {
     id: "sophocles",
     title: "Sophocles",
-    subtitle: "Σοφοκλῆς · Αἴας · Ἠλέκτρα · Ἀντιγόνη · Οἰδίπους Τύραννος · Φιλοκτήτης · Οἰδίπους ἐπὶ Κολωνῷ",
+    subtitle: "Σοφοκλῆς · Τραχίνιαι · Αἴας · Ἠλέκτρα · Ἀντιγόνη · Οἰδίπους Τύραννος · Φιλοκτήτης · Οἰδίπους ἐπὶ Κολωνῷ",
     notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
   },
   groups: GROUPS,
-  credits: "Sophocles: the Greek texts of the Ajax, the Electra, the Antigone, the Philoctetes and the two Oedipus plays as the Perseus Digital Library gives it (Francis Storr’s Loeb, 1912, " +
+  credits: "Sophocles: the Greek texts of the Women of Trachis, the Ajax, the Electra, the Antigone, the Philoctetes and the two Oedipus plays as the Perseus Digital Library gives it (Francis Storr’s Loeb, 1912, " +
     "public domain), tokenized and annotated by GLAUx 2.1 " +
     '(<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>); the English is the reader’s own ' +
     "AI-assisted draft, awaiting review.",
   works: [
+    {
+      slug: "trachiniae",
+      abbr: "Soph. Trach.",
+      title: "Women of Trachis",
+      english: "Trachiniae",
+      summary: "Deianira waits at Trachis for Heracles. Word comes that he has sacked Oechalia, and among the captives " +
+        "he sends home is Iole, whom he loves. To win him back Deianira sends him a robe smeared with the blood the " +
+        "centaur Nessus gave her as a love charm. It is poison: Heracles is eaten alive by it, Deianira kills herself, " +
+        "and the dying hero orders his son Hyllus to burn him on Mount Oeta and marry Iole.",
+      collection: "sophocles",
+      group: GROUPS[0],
+      levels: [{ name: "Line" }],
+      sources: {
+        grc: "Perseus (Storr, 1912); annotation: GLAUx 2.1, checked by hand (CC BY-SA 4.0)",
+        en: "The reader’s own draft (AI-assisted, 2026)",
+      },
+    },
     {
       slug: "ajax",
       abbr: "Soph. Aj.",

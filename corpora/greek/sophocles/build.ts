@@ -15,7 +15,8 @@ const SOPHOCLES: GlauxTextCollection = {
   // dictionaries list under τοιγάρ (OT 1519). In the Oedipus at Colonus, GLAUx's garbled lemmas of crasis, elided
   // and Doric forms, and of Perseus's misprints τείθων (797) and διάζετον (1619) for πείθων and διάξετον. In the
   // Philoctetes, GLAUx's garbled lemmas of crasis (οὑκείνου 625, ἐμοὔστι 812), of contracted and Doric forms, of a
-  // drawn-out cry (746) and of two words it takes for verbs (εἰσοπίσω 1103, πέργαμα 1334; see TAG_FIXES).
+  // drawn-out cry (746) and of two words it takes for verbs (εἰσοπίσω 1103, πέργαμα 1334; see TAG_FIXES). In the
+  // Women of Trachis, a feminine the dictionaries list under its masculine, a compound of βλώσκω and a middle.
   LEMMA_FIXES: {
     "οἷον": "οἷος", "συμφράζω": "συμφράζομαι", "ἁδυεπής": "ἡδυεπής", "τοιγαροῦν": "τοιγάρ",
     "προσταλάω": "προστέλλω", "συνθάω": "σύνθημα", "ε͂νδος": "ὅδε", "εῖνδος": "ὅδε", "ποτόν": "ποτός",
@@ -25,7 +26,7 @@ const SOPHOCLES: GlauxTextCollection = {
     "ἐξαφοράω": "ἐξοράω", "προσβλώσκω": "βλώσκω", "πάγχρυσος": "παγχρύσεος",
     "προυσσω": "προέχω", "προυφανάω": "προφαίνω", "προυφαίνω": "προφαίνω", "τοσῷς": "τοσόσδε", "περισέω": "πέρθω",
     "ὁΰκεινος": "ἐκεῖνος", "ἔμοοι": "ἐγώ", "ταῦτος": "οὗτος", "παπαππαπαππαπαππαπαῖ": "παπαῖ", "εἰσοπίζω": "εἰσοπίσω",
-    "περιγαμέω": "Πέργαμον",
+    "περιγαμέω": "Πέργαμον", "νησιῶτις": "νησιώτης", "ἐπιβλώσκω": "βλώσκω", "ἐκμαίνομαι": "ἐκμαίνω",
   },
   NO_ENTRY: {
     "διαπωτάομαι": "“flies abroad” (OT 1310): a compound of πωτάομαι neither dictionary lists",
