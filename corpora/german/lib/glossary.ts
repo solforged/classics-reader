@@ -1,9 +1,8 @@
 // Corpus glossary for the German classics reader: characters, places, literary/folkloric allusions, and archaic
 // terms in Goethe's Faust I that Wiktionary either omits or does not gloss in their Faustian sense.
-import type { Article } from "../../../src/lib/dict";
-import { buildGlossary as makeGlossary, type GlossaryItem } from "../../../scripts/core/glossary";
+import type { GlossaryItem } from "../../../scripts/core/glossary";
 
-const ITEMS: readonly GlossaryItem[] = [
+export const GLOSSARY: readonly GlossaryItem[] = [
   // Principal figures & spirits
   {
     head: "Faust",
@@ -399,6 +398,3 @@ const ITEMS: readonly GlossaryItem[] = [
     gloss: "to track down, scent out, spy out",
   },
 ];
-
-export const buildGlossary = (fold: (s: string) => string): Map<string, { article: Article; gloss: string }> =>
-  makeGlossary(ITEMS, fold, "corpora/german/lib/glossary.ts");

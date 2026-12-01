@@ -1,6 +1,8 @@
 // The Klyuchevsky reader's works, pinned data and glossary, for fetch.ts, tools/tag.ts and build.ts
-// (../tkachev/lib/reader.ts).
-import type { GlossaryItem, WikisourceReader } from "../tkachev/lib/reader";
+// (scripts/core/wikisource-reader.ts).
+import { RUSSIAN } from "../../packs/rus/build/reader";
+import type { GlossaryItem } from "../../scripts/core/glossary";
+import type { WikisourceReader } from "../../scripts/core/wikisource-reader";
 import { site } from "./site";
 import { CONLLU_SHA, SOURCES } from "./sources";
 
@@ -136,6 +138,7 @@ const LEMMA_ALIASES: Readonly<Record<string, string>> = {
 
 export const KLYUCHEVSKY: WikisourceReader = {
   site,
+  language: RUSSIAN,
   dir: import.meta.dir,
   works: [
     { slug: "lecture-1", source: "lecture-1.wiki" },

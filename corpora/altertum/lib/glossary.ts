@@ -2,10 +2,9 @@
 // 1887 spelling and the Latin he writes as Latin (keyed by the form UDPipe leaves as its lemma; lib/lemmas.ts maps
 // inflected Latin to these heads), then Rohde's terms for the novel and its forerunners and the scholars, works and
 // names he cites. The English column of the reader renders the German terms as data/terms/<collection>.tsv fixes them.
-import type { Article } from "../../../src/lib/dict";
-import { buildGlossary as makeGlossary, type GlossaryItem } from "../../../scripts/core/glossary";
+import type { GlossaryItem } from "../../../scripts/core/glossary";
 
-const ITEMS: readonly GlossaryItem[] = [
+export const GLOSSARY: readonly GlossaryItem[] = [
   // German terms of the Staatsrecht
   {
     head: "Staatsrecht",
@@ -2662,6 +2661,3 @@ const ITEMS: readonly GlossaryItem[] = [
     gloss: "Thersander, Melite’s husband in Achilles Tatius’ novel",
   },
 ];
-
-export const buildGlossary = (fold: (s: string) => string): Map<string, { article: Article; gloss: string }> =>
-  makeGlossary(ITEMS, fold, "corpora/altertum/lib/glossary.ts");

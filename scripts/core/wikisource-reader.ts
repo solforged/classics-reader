@@ -1,5 +1,6 @@
-// Fetch, tag and build steps of a Russian reader made from pinned Wikisource pages, one page per work. Shared by the
-// Tkachev and Klyuchevsky readers, whose fetch.ts, tools/tag.ts and build.ts call these with their own config.
+// A reader of Russian prose from pinned Wikisource pages, one page per work: Tkachev's articles and Klyuchevsky's
+// lectures, whose corpus.ts give this their works, pinned data and glossary, and whose fetch.ts, tools/tag.ts and build.ts
+// call fetchWikisourceReader, tagWikisourceReader and buildWikisourceReader.
 //
 // Per reader, under corpora/<id>/data/:
 //   conllu/<slug>.conllu  UDPipe 2 tagging of the work's paragraphs (tools/tag.ts), pinned in sources.ts
@@ -10,30 +11,21 @@
 //
 // To add a work: pin its page (`&oldid=…&action=raw`) in sources.ts and run fetch; list it in corpus.ts (with `fixes`
 // for slips the text shows) and site.ts; run tools/tag.ts <slug> and pin the CoNLL-U; write en/<slug>.tsv and any
-// notes; run `fetch.ts --kaikki` and pin the new extract (packs/rus/build/wiktionary.ts); then build. The build names whatever is missing.
+// notes; run `fetch.ts --kaikki` and pin the new extract (packs/rus/build/wiktionary.ts); then build. The build names
+// whatever is missing.
 import { join } from "node:path";
-import { pack } from "../../../packs/rus";
-import { UDPIPE } from "../../../packs/rus/build/udpipe";
-import { keepExtract, readWiktionary } from "../../../packs/rus/build/wiktionary";
-import { AnalysisTable } from "../../../scripts/core/analyses";
-import { chunkSection } from "../../../scripts/core/chunks";
-import { parseConlluUnit, type Sentence } from "../../../scripts/core/conllu";
-import { cacheDir, fetchPinned } from "../../../scripts/core/fetch";
-import { esc } from "../../../scripts/core/html";
-import { Concordance, Outputs, statsLine } from "../../../scripts/core/outputs";
-import { readPinned } from "../../../scripts/core/pins";
-import { parseTsvMap } from "../../../scripts/core/source-tsv";
-import type { Piece, Row, SourceUnit, TextUnit, Work } from "../../../scripts/core/types";
-import { tagToFile } from "../../../scripts/core/udpipe";
-import { buildGlossary, type GlossaryItem } from "../../../scripts/core/glossary";
-import { Wiktionary } from "../../../scripts/core/wiktionary";
-import type { Article, DictHit } from "../../../src/lib/dict";
-import { parseMorph } from "../../../src/lib/morph";
-import type { ReaderSite } from "../../../src/sites/types";
+import type { ReaderSite } from "../../src/sites/types";
+import { chunkSection } from "./chunks";
+import { cacheDir, fetchPinned } from "./fetch";
+import type { GlossaryItem } from "./glossary";
+import { esc } from "./html";
+import { readPinned } from "./pins";
+import { parseTsvMap } from "./source-tsv";
+import type { Row, SourceUnit, TextUnit, Work } from "./types";
+import { AnalysisTable } from "./analyses";
+import { tagToFile } from "./udpipe";
+import { buildUdpipeReader, conlluKeys, readConllu, type UdpipeLanguage, type Words } from "./udpipe-reader";
 import { paragraphsOf, parseWikisource, type WikiText } from "./wikisource";
-
-
-export type { GlossaryItem } from "../../../scripts/core/glossary";
 
 export interface WikisourceWork {
   slug: string;
@@ -45,6 +37,7 @@ export interface WikisourceWork {
 
 export interface WikisourceReader {
   site: ReaderSite;
+  language: UdpipeLanguage;
   /** The reader's corpus directory (corpora/<id>). */
   dir: string;
   works: readonly WikisourceWork[];
@@ -53,44 +46,39 @@ export interface WikisourceReader {
   /** Work slug → SHA-256 of data/conllu/<slug>.conllu. */
   conllu: Readonly<Record<string, string>>;
   glossary: readonly GlossaryItem[];
-  /** UDPipe lemma → the lemma meant, where SynTagRus lemmatizes a word wrongly. */
+  /** UDPipe lemma → the lemma meant, where the tagger lemmatizes a word wrongly. */
   lemmaAliases?: Readonly<Record<string, string>>;
-  /** Minimum share of common Russian words (not names or foreign words) with a dictionary entry. */
+  /** Minimum share of common words (not names or foreign words) with a dictionary entry. */
   minCoverage: number;
   /** Notes HTML for the author's footnotes and the translator's, by kind. */
   noteHtml?: (en: string, kind: "author" | "translator") => string;
 }
 
 /** A work's page from the cache, checked against its pin and parsed. */
-export async function loadWork(reader: WikisourceReader, work: WikisourceWork): Promise<WikiText> {
+async function loadWork(reader: WikisourceReader, work: WikisourceWork): Promise<WikiText> {
   const pin = reader.sources[work.source];
   if (!pin) throw new Error(`${work.slug}: no pinned source ${work.source}`);
   const raw = await readPinned(join(cacheDir(reader.site.id), work.source), pin[1], work.source);
   return parseWikisource(raw, work.fixes);
 }
 
-async function loadConllu(reader: WikisourceReader, slug: string) {
+function loadConllu(reader: WikisourceReader, slug: string) {
   const sha = reader.conllu[slug];
   if (!sha) throw new Error(`${slug}: no pinned CoNLL-U (tag it with tools/tag.ts)`);
-  return parseConlluUnit(await readPinned(join(reader.dir, "data", "conllu", `${slug}.conllu`), sha, `data/conllu/${slug}.conllu`), slug, UDPIPE);
+  return readConllu(reader.language, slug, join(reader.dir, "data", "conllu", `${slug}.conllu`), sha);
 }
 
 /** The folded lemmas of the reader's works and of its lemma aliases: what it needs of Wiktionary. */
-export async function wiktionaryKeys(reader: WikisourceReader): Promise<Set<string>> {
-  const keys = new Set<string>();
-  for (const work of reader.works) {
-    for (const par of await loadConllu(reader, work.slug)) {
-      for (const sent of par.sentences) {
-        for (const surf of sent.surfaces) for (const w of surf.words) keys.add(pack.fold(w.lemma));
-      }
-    }
-  }
-  for (const lemma of Object.values(reader.lemmaAliases ?? {})) keys.add(pack.fold(lemma));
+export async function wikisourceKeys(reader: WikisourceReader): Promise<Set<string>> {
+  const { fold } = reader.language.pack;
+  const units = reader.works.map(({ slug }) => [slug, join(reader.dir, "data", "conllu", `${slug}.conllu`), reader.conllu[slug]] as const);
+  const keys = await conlluKeys(reader.language, units, (w) => [fold(w.lemma)]);
+  for (const lemma of Object.values(reader.lemmaAliases ?? {})) keys.add(fold(lemma));
   return keys;
 }
 
 /** fetch.ts: downloads the pinned pages and checks the vendored data; `--kaikki` rewrites the Wiktionary extract. */
-export async function fetchReader(reader: WikisourceReader, argv: readonly string[]): Promise<void> {
+export async function fetchWikisourceReader(reader: WikisourceReader, argv: readonly string[]): Promise<void> {
   const force = argv.includes("--force");
   await fetchPinned({ reader: reader.site.id, sources: reader.sources }, force);
   for (const work of reader.works) {
@@ -98,76 +86,38 @@ export async function fetchReader(reader: WikisourceReader, argv: readonly strin
     await loadConllu(reader, work.slug);
     console.log(`checked corpora/${reader.site.id}/data/conllu/${work.slug}.conllu`);
   }
-  await keepExtract(argv.includes("--kaikki"), force);
+  await reader.language.keepExtract(argv.includes("--kaikki"), force);
 }
 
 /** tools/tag.ts: tags the named works (all, without names) and writes their CoNLL-U for pinning. */
-export async function tagReader(reader: WikisourceReader, slugs: readonly string[]): Promise<void> {
+export async function tagWikisourceReader(reader: WikisourceReader, slugs: readonly string[]): Promise<void> {
   const chosen = slugs.length ? slugs : reader.works.map((w) => w.slug);
   for (const slug of chosen) {
     const work = reader.works.find((w) => w.slug === slug);
     if (!work) throw new Error(`unknown work "${slug}"; expected one of ${reader.works.map((w) => w.slug).join(", ")}`);
     const pars = paragraphsOf(await loadWork(reader, work));
-    await tagToFile(join(reader.dir, "data", "conllu", `${slug}.conllu`), slug, pars, UDPIPE);
+    await tagToFile(join(reader.dir, "data", "conllu", `${slug}.conllu`), slug, pars, reader.language.model);
   }
 }
 
 /** build.ts: writes generated/<id>/. */
-export async function buildReader(reader: WikisourceReader): Promise<void> {
-  const data = join(reader.dir, "data");
-  const wiktText = await readWiktionary();
-  const wikt = new Wiktionary(wiktText, { fold: pack.fold, lemmasOnly: true });
-  const wiktFallback = new Wiktionary(wiktText, { fold: pack.fold });
-  const glossary = buildGlossary(reader.glossary, pack.fold, "glossary");
+export async function buildWikisourceReader(reader: WikisourceReader): Promise<void> {
   const aliases = reader.lemmaAliases ?? {};
+  await buildUdpipeReader({
+    site: reader.site,
+    language: reader.language,
+    glossary: reader.glossary,
+    minCoverage: reader.minCoverage,
+    repair: ({ lemma, morph }) => ({ lemma: aliases[lemma] ?? lemma, morph }),
+    works: (words) => wikisourceWorks(reader, words),
+  });
+}
+
+async function wikisourceWorks(reader: WikisourceReader, words: Words): Promise<Work[]> {
+  const data = join(reader.dir, "data");
   const noteHtml = reader.noteHtml ?? ((en: string) => `<p>${esc(en)}</p>`);
   const notes = parseTsvMap(await Bun.file(join(data, "notes.tsv")).text(), "data/notes.tsv");
   const usedNotes = new Set<string>();
-
-  const lemmas = new Map<string, { lemma: string; name: boolean; foreign: boolean; tokens: number }>();
-  const labelled = new Set<string>();
-
-  function buildPieces(sentences: readonly Sentence[], table: AnalysisTable): Piece[] {
-    const pieces: Piece[] = [];
-    for (let s = 0; s < sentences.length; s++) {
-      if (s > 0) pieces.push(" ");
-      const surfaces = sentences[s]!.surfaces;
-      for (let i = 0; i < surfaces.length; i++) {
-        const surf = surfaces[i]!;
-        if (!surf.words.length) {
-          pieces.push(surf.form);
-        } else {
-          const ids = surf.words.map((w) => {
-            const lemma = aliases[w.lemma] ?? w.lemma;
-            if (!labelled.has(w.morph)) {
-              pack.describeMorph(w.morph);
-              labelled.add(w.morph);
-            }
-            const key = pack.fold(lemma);
-            const { upos, feats } = parseMorph(w.morph);
-            const isName = upos === "PROPN";
-            const isForeign = upos === "X" || feats.Foreign?.includes("Yes") || !/[а-яё]/iu.test(lemma);
-            const cur = lemmas.get(key);
-            if (cur) {
-              cur.tokens++;
-              cur.name &&= isName;
-              cur.foreign &&= isForeign;
-            } else {
-              lemmas.set(key, { lemma, name: isName, foreign: isForeign, tokens: 1 });
-            }
-            return table.add([lemma, w.morph, "e"]);
-          });
-          pieces.push([surf.form, ids]);
-        }
-        if (i < surfaces.length - 1 && surf.spaceAfter) pieces.push(" ");
-      }
-    }
-    return pieces.reduce<Piece[]>((out, piece) => {
-      if (typeof piece === "string" && typeof out.at(-1) === "string") out[out.length - 1] += piece;
-      else out.push(piece);
-      return out;
-    }, []);
-  }
 
   const works: Work[] = [];
   for (const plan of reader.works) {
@@ -242,7 +192,7 @@ export async function buildReader(reader: WikisourceReader): Promise<void> {
           id: row.id,
           ...(row.continues ? { continues: true as const } : {}),
           sides: {
-            ru: [{ key: `ru-${row.id}`, kind: "prose", lines: [buildPieces(row.sentences, table)] } satisfies SourceUnit],
+            ru: [{ key: `ru-${row.id}`, kind: "prose", lines: [words.pieces(row.sentences, table)] } satisfies SourceUnit],
             en: [{
               key: `en-${row.id}`,
               kind: "prose",
@@ -262,48 +212,5 @@ export async function buildReader(reader: WikisourceReader): Promise<void> {
   const unused = [...notes.keys()].filter((k) => !usedNotes.has(k));
   if (unused.length) throw new Error(`data/notes.tsv: notes for no row: ${unused.join(", ")}`);
 
-  const records = new Map<string, DictHit>();
-  const coverage = { wikt: 0, glossary: 0, none: 0 };
-  const missing = new Map<string, number>();
-  for (const [key, { lemma, name, foreign, tokens }] of lemmas) {
-    const wiktHit = wikt.article(key, name) ?? wiktFallback.article(key, name);
-    const glossHit = glossary.get(key);
-    const entries: Record<string, Article[]> = {};
-    if (wiktHit) entries.wikt = wiktHit;
-    if (glossHit) entries.glossary = [glossHit.article];
-    if (Object.keys(entries).length) records.set(key, { entries });
-    if (name || foreign) continue;
-    if (wiktHit) coverage.wikt += tokens;
-    else if (glossHit) coverage.glossary += tokens;
-    else {
-      coverage.none += tokens;
-      missing.set(lemma, tokens);
-    }
-  }
-  const counted = coverage.wikt + coverage.glossary + coverage.none;
-  const topMissing = [...missing].sort((a, b) => b[1] - a[1]).map(([l, n]) => `${l} (${n})`);
-  if (coverage.none > (1 - reader.minCoverage) * counted) {
-    throw new Error(`${coverage.none} of ${counted} common words have no dictionary entry: ${topMissing.slice(0, 40).join(", ")}`);
-  }
-
-  const outputs = new Outputs(reader.site.id);
-  await outputs.reset();
-  const concordance = new Concordance(reader.site.sides);
-  for (const work of works) await outputs.writeWork(work);
-  for (const work of works) console.log(statsLine(work.slug, work.rows.length, concordance.addWork(work.slug, work.rows, work.analyses)));
-  await outputs.writeShards("lex", records);
-  await concordance.write(outputs, (lemma, morph) => {
-    const key = pack.fold(lemma);
-    const upos = parseMorph(morph).upos;
-    const name = upos === "PROPN";
-    return glossary.get(key)?.gloss || wikt.gloss(key, name, upos) || wiktFallback.gloss(key, name, upos);
-  });
-
-  const pct = (n: number) => `${((100 * n) / counted).toFixed(2)}%`;
-  console.log(
-    `common words ${counted}: Wiktionary ${coverage.wikt} (${pct(coverage.wikt)}), `
-    + `glossary only ${coverage.glossary} (${pct(coverage.glossary)}), `
-    + `missing ${coverage.none} (${pct(coverage.none)})${topMissing.length ? `: ${topMissing.slice(0, 30).join(", ")}` : ""}`,
-  );
-  console.log(`lemmas ${lemmas.size}, dictionary records ${records.size}, labelled morphologies ${labelled.size}`);
+  return works;
 }

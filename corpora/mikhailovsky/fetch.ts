@@ -2,12 +2,11 @@
 // CoNLL-U files and the Russian Wiktionary extract (packs/rus/build/wiktionary.ts); with --kaikki, rewrites the extract
 // from kaikki.org's dump for the lemmas of every Russian reader, these units' among them (wiktionaryKeys).
 import { join } from "node:path";
-import { pack } from "../../packs/rus";
-import { UDPIPE } from "../../packs/rus/build/udpipe";
+import { RUSSIAN } from "../../packs/rus/build/reader";
 import { keepExtract } from "../../packs/rus/build/wiktionary";
-import { parseConlluUnit } from "../../scripts/core/conllu";
 import { cacheDir, fetchPinned } from "../../scripts/core/fetch";
 import { readPinned } from "../../scripts/core/pins";
+import { conlluKeys } from "../../scripts/core/udpipe-reader";
 import { CONLLU_SHA, SOURCES } from "./sources";
 
 export const CACHE = cacheDir("mikhailovsky");
@@ -33,18 +32,9 @@ export const EXTRA_LEMMAS: readonly string[] = [
 
 /** The folded lemmas of the units and the repaired ones: what the reader needs of Wiktionary. */
 export async function wiktionaryKeys(): Promise<Set<string>> {
-  const keys = new Set<string>();
-  for (const unit of Object.keys(CONLLU_SHA)) {
-    const text = await Bun.file(join(DATA, "conllu", `${unit}.conllu`)).text();
-    for (const par of parseConlluUnit(text, unit, UDPIPE)) {
-      for (const sent of par.sentences) {
-        for (const surf of sent.surfaces) {
-          for (const w of surf.words) keys.add(pack.fold(w.lemma));
-        }
-      }
-    }
-  }
-  for (const alias of EXTRA_LEMMAS) keys.add(pack.fold(alias));
+  const units = Object.keys(CONLLU_SHA).map((unit) => [unit, join(DATA, "conllu", `${unit}.conllu`)] as const);
+  const keys = await conlluKeys(RUSSIAN, units, (w) => [RUSSIAN.pack.fold(w.lemma)]);
+  for (const alias of EXTRA_LEMMAS) keys.add(RUSSIAN.pack.fold(alias));
   return keys;
 }
 

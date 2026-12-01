@@ -1,6 +1,8 @@
-// The Tkachev reader's works, pinned data and glossary, for fetch.ts, tools/tag.ts and build.ts (lib/reader.ts).
+// The Tkachev reader's works, pinned data and glossary, for fetch.ts, tools/tag.ts and build.ts (scripts/core/wikisource-reader.ts).
+import { RUSSIAN } from "../../packs/rus/build/reader";
 import { esc } from "../../scripts/core/html";
-import type { GlossaryItem, WikisourceReader } from "./lib/reader";
+import type { GlossaryItem } from "../../scripts/core/glossary";
+import type { WikisourceReader } from "../../scripts/core/wikisource-reader";
 import { site } from "./site";
 import { CONLLU_SHA, SOURCES } from "./sources";
 
@@ -142,6 +144,7 @@ const LEMMA_ALIASES: Readonly<Record<string, string>> = {
 
 export const TKACHEV: WikisourceReader = {
   site,
+  language: RUSSIAN,
   dir: import.meta.dir,
   works: [
     {
