@@ -154,6 +154,18 @@ const nagarjuna: Collection = {
     group: "Mūlamadhyamakakārikā",
     levels: [{ name: "Chapter" }, { name: "Verse" }],
     sources: SOURCES,
+  }, {
+    slug: "mulamadhyamakakarika-25",
+    abbr: "MMK 25",
+    title: "Mūlamadhyamakakārikā, chapter 25",
+    english: "The examination of nirvāṇa",
+    summary: "Nirvāṇa is neither abandoned nor attained, neither an existent nor a non-existent, neither both nor " +
+      "neither. Nāgārjuna concludes that there is not the slightest difference between nirvāṇa and saṃsāra, and that " +
+      "the Buddha taught no doctrine to anyone anywhere: peace is the stilling of all proliferation.",
+    collection: "nagarjuna",
+    group: "Mūlamadhyamakakārikā",
+    levels: [{ name: "Chapter" }, { name: "Verse" }],
+    sources: SOURCES,
   }],
 };
 
@@ -237,7 +249,7 @@ export const site: ReaderSite = {
   shortName: "Sanskrit",
   eyebrow: "Vālmīki · Kālidāsa · Aśvaghoṣa · Nāgārjuna · Bhāravi · Bhartṛhari · Amaru · Jayadeva",
   lede: "Classical Sanskrit poetry with facing English: the second canto of Vālmīki’s <i>Rāmāyaṇa</i>, in which poetry is born from grief; Kālidāsa’s <i>Meghadūta</i>, the cloud messenger, and the fifth canto of his <i>Kumārasaṃbhava</i>; " +
-    "the third and thirteenth cantos of Aśvaghoṣa’s <i>Buddhacarita</i>, in which the prince first sees old age, sickness and death, and defeats Māra; the twenty-fourth chapter of Nāgārjuna’s <i>Mūlamadhyamakakārikā</i>, on emptiness and the noble truths; the first canto of Bhāravi’s <i>Kirātārjunīya</i>, in which Draupadī goads Yudhiṣṭhira to war; " +
+    "the third and thirteenth cantos of Aśvaghoṣa’s <i>Buddhacarita</i>, in which the prince first sees old age, sickness and death, and defeats Māra; the twenty-fourth and twenty-fifth chapters of Nāgārjuna’s <i>Mūlamadhyamakakārikā</i>, on emptiness, the noble truths and nirvāṇa; the first canto of Bhāravi’s <i>Kirātārjunīya</i>, in which Draupadī goads Yudhiṣṭhira to war; " +
     "Bhartṛhari’s <i>Nītiśataka</i>, a hundred verses on worldly wisdom; the <i>Amaruśataka</i>, a hundred verses on love; and the first canto of Jayadeva’s <i>Gītagovinda</i>. " +
     "Click any Sanskrit word for its lemma, grammar and dictionary entry, including the words joined by sandhi or in compounds. " +
     "The English is the reader’s own AI-assisted draft, awaiting review.",
