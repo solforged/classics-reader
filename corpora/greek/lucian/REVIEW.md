@@ -25,5 +25,5 @@ Four translators drafted it, two reviewers checked every sentence against the Gr
 
 ## Recommendations
 
-- Book 2 (the Isle of the Blessed, Homer's interview, the Isle of Dreams) is in the same GLAUx file. It needs only a second work and its English.
+- Book 2 is now in the reader too; its notes are in [REVIEW-true-histories-2.md](REVIEW-true-histories-2.md).
 - A reviewer should decide whether "Moon-people" and "Sun-people" should be Selenites and Heliotes, as in many English versions.
