@@ -11,16 +11,16 @@ import { pack as greek } from "../../packs/grc";
 import { lookUpLemmas } from "../../packs/grc/build/lookup";
 import { lxxHeadwords, lxxMorph } from "../../packs/grc/build/lxxmorph";
 import { ParadigmBuilder } from "../../packs/grc/build/paradigms";
+import { GRC_CACHE, LSJ_PARTS, lsjFile } from "../../packs/grc/build/sources";
 import { parseExtract } from "../../packs/grc/build/wiktionary";
 import type { GreekParadigm } from "../../packs/grc/paradigm";
 import { AnalysisTable } from "../../scripts/core/analyses";
 import { Concordance, Outputs, statsLine } from "../../scripts/core/outputs";
 import type { Piece, Row, SourceUnit, TextUnit, Work } from "../../scripts/core/types";
-import { LSJ_PARTS, lsjFile } from "../greek/sources";
 import { CHAPTERS, DIFFERENCES, ENGLISH_ORDER, ENGLISH_ZONES, MOVES, ODES_ORDER, REPAIRS, UNPRINTED } from "./alignment";
 import { FIXES, fixWord, LEMMAS, NO_ENTRY } from "./annotation";
 import { BOOKS, type Book } from "./books";
-import { CACHE, GREEK_CACHE, readWiktionary } from "./fetch";
+import { CACHE, readWiktionary } from "./fetch";
 import { alignBook, type Item } from "./lib/align";
 import {
   Associations, type BrentonVerse, englishWords, greekLemmas, joinVerses, parseBrenton, placeEnglish, type Split,
@@ -246,7 +246,7 @@ if (works.map((work) => work.slug).join() !== site.works.map((work) => work.slug
 // accents (χερουβιν, αλληλουια).
 const isName = (lemma: string) => /^\p{Lu}/u.test(lemma) || !/[\u0300\u0301\u0342]/u.test(lemma.normalize("NFD"));
 const { records, glosses, summary } = await lookUpLemmas({
-  lemmaTokens, read: (rel) => Bun.file(join(GREEK_CACHE, rel)).text(), homeric: new Set(), noEntry: NO_ENTRY,
+  lemmaTokens, read: (rel) => Bun.file(join(GRC_CACHE, rel)).text(), homeric: new Set(), noEntry: NO_ENTRY,
   minCoverage: MIN_COVERAGE, names: isName, related: lxxHeadwords,
   files: { liddell: "middle-liddell.xml", lsj: lsjFile, lsjParts: LSJ_PARTS },
 });

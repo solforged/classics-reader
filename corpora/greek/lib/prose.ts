@@ -6,6 +6,7 @@
 // its own. A chapter's title (<head>, Epictetus's) goes with its first section.
 import { DOMParser, type Element, type Node } from "@xmldom/xmldom";
 import type { Span, SpanKind } from "./text";
+import { esc } from "../../../scripts/core/html";
 
 /** A section's text in order: prose, or verse lines quoted in it. */
 export type Block<T> = { kind: "prose"; text: T } | { kind: "verse"; lines: T[] };
@@ -32,7 +33,6 @@ export const NOTE_MARK = "\uE004";
 const children = (node: Node): Node[] => Array.from(node.childNodes as unknown as ArrayLike<Node>);
 const isElement = (node: Node): node is Element => node.nodeType === 1;
 const collapse = (text: string): string => text.replace(/\s+/gu, " ").trim();
-const esc = (text: string): string => text.replace(/&/gu, "&amp;").replace(/</gu, "&lt;").replace(/>/gu, "&gt;");
 const subtype = (el: Element): string => (el.getAttribute("subtype") ?? "").toLowerCase();
 const divs = (el: Element, kind: string): Element[] =>
   children(el).filter(isElement).filter((c) => c.localName === "div" && subtype(c) === kind);

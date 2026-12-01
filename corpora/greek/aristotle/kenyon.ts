@@ -4,8 +4,8 @@
 // punctuation (with two omitted in OCR, #39 in ch. 20 and #87 in ch. 33, and #55 fused onto "70055"); we strip them in
 // strict sequential order 1..184 and attach each note's HTML to its chapter.
 import type { Section } from "../lib/prose";
+import { esc } from "../../../scripts/core/html";
 
-const esc = (text: string): string => text.replace(/&/gu, "&amp;").replace(/</gu, "&lt;").replace(/>/gu, "&gt;");
 
 /** Straight quotes made curly; single quotes in Kenyon's prose are apostrophes or paired ‘…’. */
 const curly = (text: string): string =>

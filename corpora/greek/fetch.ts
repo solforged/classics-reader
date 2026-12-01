@@ -6,15 +6,15 @@
 // lemmas of every collection.
 import { exists, mkdir, rename } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { extractWiktionary, formatExtract } from "../../packs/grc/build/wiktionary";
+import { GRC_SOURCES } from "../../packs/grc/build/sources";
+import { extractWiktionary, formatExtract, KAIKKI_URL } from "../../packs/grc/build/wiktionary";
+import { sha256 } from "../../scripts/core/pins";
 import { COLLECTIONS } from "./collections";
 import { CACHE, readWiktionary, WIKTIONARY } from "./common";
-import { KAIKKI_URL, SOURCES, WIKTIONARY_SHA } from "./sources";
+import { WIKTIONARY_SHA } from "./sources";
 
 const USER_AGENT = "ClassicsReader/1.0 (static parallel-text reader; build-time fetch)";
 const ATTEMPTS = 4;
-
-const sha256 = (bytes: Uint8Array | string): string => new Bun.CryptoHasher("sha256").update(bytes).digest("hex");
 
 async function get(rel: string, url: string, sha: string, force: boolean): Promise<void> {
   const dest = join(CACHE, rel);
@@ -53,7 +53,7 @@ async function getDump(force: boolean): Promise<string> {
 }
 
 const force = process.argv.includes("--force");
-for (const [rel, [url, sha]] of Object.entries(SOURCES)) await get(rel, url, sha, force);
+for (const [rel, [url, sha]] of Object.entries(GRC_SOURCES)) await get(rel, url, sha, force);
 for (const { id, sources } of COLLECTIONS) {
   for (const [rel, [url, sha]] of Object.entries(sources)) await get(join(id, rel), url, sha, force);
 }

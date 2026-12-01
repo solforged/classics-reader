@@ -12,10 +12,10 @@
 import { join } from "node:path";
 import { lookUpLemmas } from "../../../packs/grc/build/lookup";
 import { lxxHeadwords } from "../../../packs/grc/build/lxxmorph";
-import { LSJ_PARTS, lsjFile } from "../../greek/sources";
+import { GRC_CACHE, LSJ_PARTS, lsjFile } from "../../../packs/grc/build/sources";
 import { MOVES, UNPRINTED } from "../../septuagint/alignment";
 import { fixWord } from "../../septuagint/annotation";
-import { CACHE as LXX_CACHE, GREEK_CACHE } from "../../septuagint/fetch";
+import { CACHE as LXX_CACHE } from "../../septuagint/fetch";
 import { readLxxMorph } from "../../septuagint/lib/lxxmorph";
 import { lxxMorphFile } from "../../septuagint/sources";
 import { BOOKS, OLD_TESTAMENT } from "../books";
@@ -107,7 +107,7 @@ for (const book of oldTestament) {
 
 const { verses, lemmaTokens } = align(await latinVerses(oldTestament.map((book) => book.code)), greek);
 const { glosses } = await lookUpLemmas({
-  lemmaTokens, read: (rel) => Bun.file(join(GREEK_CACHE, rel)).text(), homeric: new Set(), noEntry: {}, minCoverage: 0,
+  lemmaTokens, read: (rel) => Bun.file(join(GRC_CACHE, rel)).text(), homeric: new Set(), noEntry: {}, minCoverage: 0,
   // Any lemma may lack an entry: it is shown without a gloss.
   names: () => true, related: lxxHeadwords,
   files: { liddell: "middle-liddell.xml", lsj: lsjFile, lsjParts: LSJ_PARTS },

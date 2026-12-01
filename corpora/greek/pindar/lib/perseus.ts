@@ -5,6 +5,7 @@
 // her milestones match the Greek's.
 import { DOMParser, type Element, type Node } from "@xmldom/xmldom";
 import type { Span, SpanKind } from "../../lib/text";
+import { esc } from "../../../../scripts/core/html";
 
 export interface GreekLine {
   n: number;
@@ -33,7 +34,6 @@ export interface EnglishPassage {
 const children = (node: Node): Node[] => Array.from(node.childNodes as unknown as ArrayLike<Node>);
 const isElement = (node: Node): node is Element => node.nodeType === 1;
 const collapse = (text: string): string => text.replace(/\s+/gu, " ").trim();
-const esc = (text: string): string => text.replace(/&/gu, "&amp;").replace(/</gu, "&lt;").replace(/>/gu, "&gt;");
 
 function poems(xml: string): Element[] {
   const doc = new DOMParser().parseFromString(xml, "text/xml");

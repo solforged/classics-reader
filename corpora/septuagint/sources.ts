@@ -9,14 +9,12 @@
 // Sir Lancelot Brenton's English Septuagint (1844; public domain) as eBible.org publishes it, a verse to a line.
 // eBible regenerates its zip archives, so the hash pins the text file in it (scripts/core/fetch.ts).
 //
-// The Middle Liddell and the LSJ are the Ancient Greek reader's pins, fetched into its cache, which both readers read.
+// The Middle Liddell and the LSJ are the Ancient Greek readers' shared pins (packs/grc/build/sources.ts), fetched into
+// their cache.
 //
 // Wiktionary's Ancient Greek entries (CC BY-SA 4.0), as extracted by kaikki.org, give the inflection tables: the build
 // reads an extract kept in data/wiktionary.jsonl.gz, its text pinned here; `bun corpora/septuagint/fetch.ts --kaikki`
 // rewrites it from the dump in the Ancient Greek reader's cache for the lemmas of the text.
-import { SOURCES as GREEK } from "../greek/sources";
-
-export { KAIKKI_URL } from "../greek/sources";
 
 export const LXX_MORPH_COMMIT = "c91f6b1e8fb3ba37df701e6ae31f675ace71a2b2";
 const LXX_MORPH = `https://raw.githubusercontent.com/OpenScriptorium/lxx-morph/${LXX_MORPH_COMMIT}/db/seeds/lxx_morph`;
@@ -323,11 +321,6 @@ export const SOURCES: Readonly<Record<string, readonly [string, string, string?]
 
 /** Wikisource's revision of a book's page, for the Sources page. */
 export const wikisourceRevision = (file: string): number | undefined => WIKISOURCE_PAGES[file]?.[0];
-
-/** The Ancient Greek reader's dictionaries this reader shows, by their path under that reader's cache. */
-export const DICTIONARIES: Readonly<Record<string, readonly [string, string]>> = Object.fromEntries(
-  Object.entries(GREEK).filter(([rel]) => rel !== "autenrieth.xml"),
-);
 
 /** SHA-256 of the text of data/wiktionary.jsonl.gz. */
 export const WIKTIONARY_SHA = "cdac9b854fa72a6c3f31b84185948ccec7c998df2b69758566bd7f17500237d2";

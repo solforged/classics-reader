@@ -13,6 +13,7 @@ import { CACHE, cached } from "../../common";
 import { TAG_PATCHES } from "../annotation";
 import { alignBook, books, emptyUsed, glauxBooks, repairWord } from "../build";
 import { REVIEW_SOURCES } from "../sources";
+import { sha256 } from "../../../../scripts/core/pins";
 
 const OUT = join(CACHE, "..", "..", "homer-review");
 const POSITIONS = ["part of speech", "person", "number", "tense", "mood", "voice", "gender", "case", "degree"] as const;
@@ -59,7 +60,6 @@ const sameLemma = (glaux: string, agdt: string): boolean =>
   !agdt || searchKey(glaux) === searchKey(agdt.replace(/^[\u02bd\u1fbf\u1ffe\u2018\u2019']+|\d+$/gu, "")) ||
   LEMMA_CONVENTIONS.has(`${glaux}/${agdt}`);
 
-const sha256 = (text: string): string => new Bun.CryptoHasher("sha256").update(text).digest("hex");
 
 async function fetchAgdt(rel: string): Promise<string> {
   const [url, sha] = REVIEW_SOURCES[rel]!;

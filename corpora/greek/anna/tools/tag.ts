@@ -14,13 +14,13 @@ import { join } from "node:path";
 import { HeadwordIndex } from "../../../../packs/grc/build/headwords";
 import { parseLiddell, parseLsj, type LexiconEntry } from "../../../../packs/grc/build/lexica";
 import { CACHE, cached } from "../../common";
-import { LSJ_PARTS, lsjFile } from "../../sources";
+import { LSJ_PARTS, lsjFile } from "../../../../packs/grc/build/sources";
 import type { Part } from "../../lib/text";
 import { conlluFile, readGreek, WORKS } from "../build";
 import { MORPHEUS_TABLE, UDPIPE_MODEL } from "../sources";
+import { sha256 } from "../../../../scripts/core/pins";
 
 const API = "https://lindat.mff.cuni.cz/services/udpipe/api/process";
-const sha256 = (text: string): string => new Bun.CryptoHasher("sha256").update(text).digest("hex");
 
 const read = cached();
 const entries: LexiconEntry[] = parseLiddell(await read("middle-liddell.xml"), () => true);
