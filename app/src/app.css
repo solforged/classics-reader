@@ -860,6 +860,16 @@ mark { background: var(--hit); color: inherit; padding: 0 1px; }
   color: var(--muted);
   font-size: 0.88rem;
 }
+.cat-shelf + .cat-shelf { margin-top: 1.7rem; }
+.cat-shelf-head { margin-bottom: 0.7rem; }
+.cat-shelf-head h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 500;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.07em;
+  color: var(--ink-soft, var(--muted));
+}
 
 .cat-grid {
   list-style: none;
@@ -2534,6 +2544,8 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
   .desk-main { padding: 1.4rem 1rem 4.5rem; }
   .folio { padding: 1.8rem 1rem 4.5rem; }
   .lib-shell { padding: 1.5rem 1rem 4.5rem; }
+  /* Keeps the section filters on one line at 390px. */
+  .cat-tab { padding: 0.3rem 0.6rem; }
 }
 
 /* ------------------------------------------------------------------ Expandable Historical Figures & Lightbox */

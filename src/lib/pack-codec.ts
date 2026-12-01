@@ -307,10 +307,19 @@ export interface CatalogWork {
   levels: readonly CitationLevel[];
 }
 
+/** A heading within a catalogue section; one without a title shows its readers without a heading. */
+export interface CatalogShelf {
+  id: string;
+  title?: string;
+  subtitle?: string;
+}
+
 export interface CatalogSection {
   id: string;
   title: string;
   subtitle?: string;
+  /** In order; absent from catalogues packed before shelves, which list a section's readers under no heading. */
+  shelves?: CatalogShelf[];
 }
 
 export interface CatalogCollection extends CompressedPackInfo {
@@ -327,6 +336,7 @@ export interface CatalogReader extends CompressedPackInfo {
   id: string;
   pack: string;
   section?: string;
+  shelf?: string;
   name: string;
   shortName: string;
   language: string;
