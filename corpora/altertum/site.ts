@@ -1,7 +1,7 @@
 // Mommsen and Rohde: the founding works of nineteenth-century classical scholarship in German beside new English
 // translations. Its collections are Theodor Mommsen's Römisches Staatsrecht (3rd ed., 1887), from the prefaces through
 // the opening chapters of Die Magistratur, and Erwin Rohde's Der griechische Roman und seine Vorläufer (1876), from the
-// preface through Part One.
+// preface through Part Two.
 import type { ReaderSite, WorkInfo } from "../../src/sites/types";
 
 const BY_SA = '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>';
@@ -10,6 +10,7 @@ const BY_NC_SA = '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">C
 const STAATSRECHT_GROUP = "Römisches Staatsrecht";
 const ROMAN_GROUP = "Der griechische Roman";
 const EROTIK_GROUP = "I. Die erotische Erzählung der hellenistischen Dichter";
+const UTOPIEN_GROUP = "II. Ethnographische Utopien, Fabeln und Romane";
 const EDITION = "Theodor Mommsen, Römisches Staatsrecht, Bd. 1 (3rd ed., Leipzig: S. Hirzel, 1887)";
 const ROHDE_EDITION = "Erwin Rohde, Der griechische Roman und seine Vorläufer (Leipzig: Breitkopf und Härtel, 1876)";
 const MORPH_NOTE = "Morphology: UDPipe 2 (german-gsd-ud-2.17-251125), machine-tagged.";
@@ -87,16 +88,17 @@ export const site: ReaderSite = {
         "griechische Roman und seine Vorläufer</i> (1876), asks how the Greek love novel of the imperial age " +
         "(Heliodorus, Achilles Tatius, Longus) came to be, and finds its forerunners in the erotic poetry of the " +
         "Hellenistic poets and in fabulous travel tales and utopias. It has no English translation. Included here are " +
-        "the preface, the introduction, and Part One, on the erotic narrative of the Hellenistic poets: how the Greeks " +
+        "the preface, the introduction, Part One, on the erotic narrative of the Hellenistic poets (how the Greeks " +
         "lost their mythical way of feeling, where the love stories of Hellenistic poetry came from, and how they " +
-        "prepared the late Greek love novel.",
+        "prepared the late Greek love novel), and Part Two, on the fabulous travel tales and utopias that gave the " +
+        "novel its adventures by land and sea.",
       notes: {
         credit: "Rohde’s footnote, in his German and in English.",
         introLabel: "About this text",
       },
     },
   ],
-  groups: [STAATSRECHT_GROUP, ROMAN_GROUP, EROTIK_GROUP],
+  groups: [STAATSRECHT_GROUP, ROMAN_GROUP, EROTIK_GROUP, UTOPIEN_GROUP],
   works: [
     {
       slug: "staatsrecht-vorwort",
@@ -277,6 +279,45 @@ export const site: ReaderSite = {
         "oldest Greek love novels in miniature.",
       group: EROTIK_GROUP,
     }, "pp. 116–166"),
+    romanSection({
+      slug: "roman-reisefabel",
+      title: "Der griechische Roman äusserlich zusammengesetzt aus einer erotischen Fabel und einer Masse " +
+        "phantastischer Abenteuer zu Land und See",
+      english: "The Greek Novel Outwardly Composed of an Erotic Fable and a Mass of Fantastic Adventures by Land and Sea",
+      summary: "Part Two, section 1: prose should have made the novel an inward, psychological genre; the Greek " +
+        "novel instead piles up outward adventures by land and sea and joins its stock love story to a second " +
+        "element, the fabulous travel tale.",
+      group: UTOPIEN_GROUP,
+    }, "pp. 167–172"),
+    romanSection({
+      slug: "roman-reisemaerchen",
+      title: "Ethnographische Phantasien und Märchen in der Odyssee — den Argonautenabenteuern — dem Gedichte des " +
+        "Aristeas — den Reiseberichten des Pytheas, Ktesias, Megasthenes u. A.",
+      english: "Ethnographic Fantasies and Fairy Tales in the Odyssey, the Argonauts’ Adventures, the Poem of Aristeas " +
+        "and the Travel Reports of Pytheas, Ctesias, Megasthenes and Others",
+      summary: "Part Two, section 2: the poetry of the strange, from sailors’ legends, the Odyssey and the Argonauts " +
+        "to the wonder reports of Aristeas, Ctesias and Megasthenes; Indian travel tales, Sindbad and the Alexander " +
+        "romance; Lucian’s True Stories as the parody of a large literature.",
+      group: UTOPIEN_GROUP,
+    }, "pp. 172–194"),
+    romanSection({
+      slug: "roman-utopien",
+      title: "Verbindung ethnographischer Fabulistik mit philosophischen und politischen Idealvorstellungen",
+      english: "The Joining of Ethnographic Fable-Telling with Philosophical and Political Ideals",
+      summary: "Part Two, section 3: utopias set among distant, virtuous peoples: Plato’s Atlantis, Theopompus’ " +
+        "Meropis, Hecataeus’ Hyperboreans, the blessed islands of the west, Euhemerus’ Panchaea and the island of " +
+        "Iambulus, which Rohde reads as the Stoic and Cynic ideal rather than a real Sunda island.",
+      group: UTOPIEN_GROUP,
+    }, "pp. 194–242"),
+    romanSection({
+      slug: "roman-antonius-diogenes",
+      title: "Verbindung ethnographischer Phantastik mit einer erotischen Fabel zum Roman",
+      english: "The Joining of Ethnographic Fantasy with an Erotic Fable into the Novel",
+      summary: "Part Two, section 4: Antonius Diogenes’ Wonders beyond Thule, known from Photius, dated to the first " +
+        "century and the Pythagorean revival: a repertory of travellers’ wonders with a thin love story, and the " +
+        "model of the later novels, whose ruling power is Tyche, chance.",
+      group: UTOPIEN_GROUP,
+    }, "pp. 242–287"),
   ],
   sourceNotes: {},
   notes: {
