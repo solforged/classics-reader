@@ -24,6 +24,8 @@ export interface GlauxTextWork {
   select?: (token: GlauxWord) => boolean;
   /** Verse: each of GLAUx's lines is a printed line, numbered by it. */
   verse?: true;
+  /** GLAUx's markers are the edition's lacunae, printed as "…" (packs/grc/build/glaux.ts readGlaux). */
+  lacunae?: true;
 }
 
 export interface GlauxTextCollection {
@@ -36,6 +38,11 @@ export interface GlauxTextCollection {
   LEMMA_FIXES: Readonly<Record<string, string>>;
   /** Lemmas that no dictionary lists, with the reason. */
   NO_ENTRY: Readonly<Record<string, string>>;
+  /**
+   * Tokens of the transcription that are no word of the edition (Perseus's σχήματος, ματος for the σχήματος of
+   * [Longin.] Subl. 16.2), by GLAUx's "sentence.word" id: the token's form. They are left out. Every entry must be used.
+   */
+  SLIPS?: Readonly<Record<string, string>>;
 }
 
 /** What the text prints: a word, made of one token or more, or punctuation. */
@@ -94,7 +101,7 @@ function gap(before: Item, after: Item): string {
 export async function glauxTextLemmas(collection: GlauxTextCollection): Promise<Set<string>> {
   const out = new Set(Object.values(collection.LEMMA_FIXES));
   for (const work of collection.works) {
-    for (const token of readGlaux(await cached(collection.id)(work.glaux))) {
+    for (const token of readGlaux(await cached(collection.id)(work.glaux), { lacunae: work.lacunae })) {
       if (token.lemma && (!work.select || work.select(token))) out.add(collection.LEMMA_FIXES[token.lemma] ?? token.lemma);
     }
   }
@@ -102,14 +109,21 @@ export async function glauxTextLemmas(collection: GlauxTextCollection): Promise<
 }
 
 export async function buildGlauxText(collection: GlauxTextCollection): Promise<CollectionBuild> {
-  const { LEMMA_FIXES, NO_ENTRY, noteKey } = collection;
+  const { LEMMA_FIXES, NO_ENTRY, SLIPS = {}, noteKey } = collection;
   const usedFixes = new Set<string>();
+  const usedSlips = new Set<string>();
   const lemmaTokens = new Map<string, number>();
   const counts = { tokens: 0, words: 0, divided: 0, unanalysed: 0, garbled: 0, notes: 0 };
   const works: Work[] = [];
   for (const work of collection.works) {
     const { info } = work;
-    const tokens = readGlaux(await cached(collection.id)(work.glaux)).filter((token) => !work.select || work.select(token));
+    const tokens = readGlaux(await cached(collection.id)(work.glaux), { lacunae: work.lacunae }).filter((token) => {
+      if (work.select && !work.select(token)) return false;
+      if (SLIPS[token.at] === undefined) return true;
+      if (SLIPS[token.at] !== token.form) throw new Error(`${info.abbr}: GLAUx ${token.at} is ${token.form}, not the slip ${SLIPS[token.at]}`);
+      usedSlips.add(token.at);
+      return false;
+    });
     const english = parseTranslation(await Bun.file(work.english).text(), `${info.abbr} (English)`);
     const items = itemsOf(tokens);
 
@@ -209,6 +223,8 @@ export async function buildGlauxText(collection: GlauxTextCollection): Promise<C
   }
   const unused = Object.keys(LEMMA_FIXES).filter((lemma) => !usedFixes.has(lemma));
   if (unused.length) throw new Error(`${collection.id}: LEMMA_FIXES not used: ${unused.join(", ")}`);
+  const unusedSlips = Object.keys(SLIPS).filter((at) => !usedSlips.has(at));
+  if (unusedSlips.length) throw new Error(`${collection.id}: SLIPS not used: ${unusedSlips.join(", ")}`);
   return {
     works, lemmaTokens, noEntry: NO_ENTRY,
     summary: [`  ${works.length} works, ${works.reduce((n, w) => n + w.rows.length, 0)} rows; tokens: ${counts.tokens} in ` +
