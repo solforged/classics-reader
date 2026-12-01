@@ -233,7 +233,7 @@ do we not think them either gods or children of gods? Do you say so or not? — 
 
 ## 27e
 
-as if someone believed in the children of horses, or even of asses, namely mules, but did not believe in horses and asses. No, Meletus, there is no way you wrote this indictment other than as a test of us, or because you were at a loss for any true wrong to charge me with. But that you could persuade any man of even small intelligence that it is not the same person who believes in spiritual and divine things, and again that the same person believes neither
+as if someone believed in the children of horses, or even of asses, namely mules, but did not believe in horses and asses. No, Meletus, there is no way you wrote this indictment other than as a test of us, or because you were at a loss for any true wrong to charge me with. But that you could persuade any man of even small intelligence that it is not the same person who believes in spiritual and divine things and who, again, believes neither
 
 ## 28a
 
@@ -387,7 +387,9 @@ is somehow different from most people. Now if those among you who are thought to
 
 ## 35b
 
-might suppose that those Athenians who are distinguished in virtue, whom they themselves single out above themselves for offices and other honours, are no better than women. These things, men of Athens, those of us who have any reputation at all ought not to do, and if we do them, you ought not to allow it; instead you should make plain that you will far more readily convict the man who stages these pitiful dramas and makes the city a laughing-stock than the man who keeps quiet. But quite apart from reputation, gentlemen, it does not seem to me right
+might suppose that those Athenians who are distinguished in virtue, whom they themselves single out above themselves for offices and other honours, are no better than women. These things, men of Athens, you who have any reputation at all ought not to do, and if we do them, you ought not to allow it; instead you should make plain that you will far more readily convict the man who stages these pitiful dramas and makes the city a laughing-stock than the man who keeps quiet. But quite apart from reputation, gentlemen, it does not seem to me right
+
+> The text reads *humas*, “you who have a reputation”; some editors read *hēmas*, “we”, which fits the contrast with “if we do them”.
 
 ## 35c
 
@@ -407,7 +409,7 @@ outcome, that you have voted against me, is due to many things, and not least th
 
 ## 36b
 
-a thousand drachmas for not obtaining a fifth part of the votes. So the man proposes death as my penalty. Very well. And what shall I propose to you in return, men of Athens? Surely what I deserve, is it not? What, then? What do I deserve to suffer or to pay, because in my life I did not keep quiet, but neglected what most people care for—money-making, estate management, military commands, public speaking, the other offices, the conspiracies and factions that arise in the city—since I thought myself
+a thousand drachmas for not obtaining a fifth part of the votes. So the man proposes death as my penalty. Very well. And what shall I propose to you in return, men of Athens? Surely what I deserve, is it not? What, then? What do I deserve to suffer or to pay, because, having learned what I had, I did not keep quiet in my life, but neglected what most people care for—money-making, estate management, military commands, public speaking, the other offices, the conspiracies and factions that arise in the city—since I thought myself
 
 ## 36c
 

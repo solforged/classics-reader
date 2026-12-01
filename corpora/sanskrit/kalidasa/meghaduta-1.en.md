@@ -21,7 +21,7 @@ Parted from his wife, the lovesick yakṣa spent some months on that mountain, h
 
 ## 1.3
 
-Standing before it, which stirred his longing, the servant of the king of kings thought for a long while, somehow holding his tears within. Even a happy man’s mind turns strange at the sight of a cloud; how much more so that of one whose beloved, longing to be held about the neck, is far away.
+Standing before it, which stirred his longing, the servant of the king of kings thought for a long while, somehow holding his tears within. Even a happy man’s mind turns strange at the sight of a cloud; how much more so that of one who longs to embrace his beloved, and she is far away.
 
 ## 1.4
 
@@ -221,7 +221,7 @@ There make yourself a cloud of flowers, and bathe Skanda, who dwells there alway
 
 ## 1.48
 
-Then, with your thunder deepened as though by the mountain’s echo, make dance that peacock of Agni’s son: its fallen feather, ringed with bright eyes, Bhavānī, out of love for her son, wears on her ear beside her blue lotus petal, and the glance of her eyes is washed by the light of Hara’s moon.
+Then, with your thunder deepened as though by the mountain’s echo, make dance that peacock of Agni’s son, the corners of whose eyes are washed by the light of Hara’s moon: its fallen feather, ringed with bright eyes, Bhavānī, out of love for her son, wears on her ear beside her blue lotus petal.
 
 ## 1.49
 
@@ -307,5 +307,5 @@ Taking the water of Mānasa that bears golden lotuses, giving Airāvata, for a m
 
 ## 1.67
 
-You will not fail to recognise Alakā, roaming at will, once you have seen her in his lap like a lover’s, her Gaṅgā-garment slipped from her. With her lofty mansions she bears, in the season, your mass of clouds that pours out water, as a woman bears her hair strung with a net of pearls.
+You, who roam at will, will not fail to recognise Alakā once you have seen her in his lap like a lover’s, her Gaṅgā-garment slipped from her. With her lofty mansions she bears, in the season, your mass of clouds that pours out water, as a woman bears her hair strung with a net of pearls.
 

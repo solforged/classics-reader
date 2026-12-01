@@ -5,9 +5,9 @@ Review notes: REVIEW.md. -->
 
 ## 2.1
 
-In Alakā the palaces could match you in every particular. Where you shake out Indra’s bow, they have lovely women; where you are streaked with lightning, they have paintings; where you rumble deep and mellow, they have drums beaten for the music. You hold water within, and their jewelled floors hold clear depths; you are high, and their turrets scrape the clouds.
+In Alakā the palaces could match you in every particular. Where you flash and flicker, they have lovely women; where you carry Indra’s bow, they have paintings; where you rumble deep and mellow, they have drums beaten for the music. You hold water within, and their jewelled floors hold clear depths; you are high, and their turrets scrape the clouds.
 
-> Alakā is Kubera’s city in the Himālaya. The comparison runs point by point: Indra’s bow with the women, lightning with the pictures, thunder with the drums, the water in the cloud with the glitter of the floors.
+> Alakā is Kubera’s city in the Himālaya. The comparison runs point by point: the flashing cloud with the lovely women, Indra’s bow with the paintings, thunder with the drums, the water in the cloud with the glitter of the floors.
 
 ## 2.2
 

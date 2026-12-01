@@ -107,11 +107,11 @@ The draft has not yet been checked by a reader of Greek. Corrections are welcome
 
 ## 162
 
-**Creon.** Gentlemen, the gods, after tossing our city on a heavy storm, have set it upright again. I have summoned you, apart from all the rest, by special messengers, for two reasons. First, I knew well that you always revered the power of Laius’ throne. Then again, when Oedipus was setting the city right, and after he perished, you stayed steadfast in your loyalty to his children. Now, since those two have died on one day, by a double doom, striking and being struck, with the stain of kindred hands upon them, I hold all the power and the throne, as nearest kin to the dead. It is impossible to know fully any man’s soul, mind and judgment until he has been shown in the practice of rule and of law. For my part, whoever guides the whole city and does not hold to the best counsels, but keeps his tongue locked up through some fear, seems to me the worst of men, now as always. And whoever counts a friend of more account than his own country, I say he is nothing to me. Let Zeus who sees all things always be my witness: I would never keep silent when I saw ruin marching on the citizens in place of safety, nor ever make a man hostile to this land my friend. I know that the city is what keeps us safe, and only while she sails upright do we make our friends.
+**Creon.** Gentlemen, the gods, after tossing our city on a heavy storm, have set it upright again. I have summoned you, apart from all the rest, by special messengers, for two reasons. First, I knew well that you always revered the power of Laius’ throne. Then again, when Oedipus was setting the city right, and after he perished, you stayed steadfast in your loyalty to his children. Now, since those two have died on one day, by a double doom, striking and being struck, with the stain of kindred hands upon them, I hold all the power and the throne, as nearest kin to the dead. It is impossible to know fully any man’s soul, mind and judgment until he has been shown in the practice of rule and of law. For my part, whoever guides the whole city and does not hold to the best counsels, but keeps his tongue locked up through some fear, seems to me the worst of men, now as always. And whoever counts a friend of more account than his own country, I say he is nothing to me. Let Zeus who sees all things always be my witness: I would never keep silent when I saw ruin marching on the citizens in place of safety, nor ever make a man hostile to this land my friend. I know that the city is what keeps us safe, and only while she sails upright do we make our friends. By such rules I make this city great.
 
 ## 192
 
-**Creon.** By such rules I make this city great. And in keeping with them I have now proclaimed to the citizens this edict about the sons of Oedipus. Eteocles, who died fighting for this city, having surpassed all in the spear, is to be hidden in a tomb and given every rite of purification that goes down to the noblest dead. But his brother—I mean Polynices—who came back from exile and wished to burn to the ground his fatherland and the gods of his race, wished to taste kindred blood and to lead the rest off in slavery: as for him, it has been proclaimed to this city that no one is to bury him or lament him, but to leave him unburied, his body a feast for birds and dogs, mangled for all to see. Such is my resolve; and never, from me at least, will the wicked be honoured above the just. But whoever is well-disposed to this city, dead or alive, he will be honoured by me alike.
+**Creon.** And in keeping with them I have now proclaimed to the citizens this edict about the sons of Oedipus. Eteocles, who died fighting for this city, having surpassed all in the spear, is to be hidden in a tomb and given every rite of purification that goes down to the noblest dead. But his brother—I mean Polynices—who came back from exile and wished to burn to the ground his fatherland and the gods of his race, wished to taste kindred blood and to lead the rest off in slavery: as for him, it has been proclaimed to this city that no one is to bury him or lament him, but to leave him unburied, his body a feast for birds and dogs, mangled for all to see. Such is my resolve; and never, from me at least, will the wicked be honoured above the just. But whoever is well-disposed to this city, dead or alive, he will be honoured by me alike.
 
 > The edict’s ban on burial (204–206) is the premise of the whole play.
 
@@ -405,11 +405,11 @@ The draft has not yet been checked by a reader of Greek. Corrections are welcome
 
 **Haemon.** Father, I am yours, and you guide me with good judgments, which I will follow. No marriage will be worth more to me than your good leadership.
 
-**Creon.** Yes, my son, that is how you should hold it in your heart: to stand behind your father’s judgment in everything. For this is why men pray to have obedient children growing up in their homes: so that they may pay back the enemy with harm and honour the friend as his father does. But the man who fathers useless children—what can you say of him but that he has produced troubles for himself and plenty of laughter for his enemies? So do not, my son, ever throw away your wits for pleasure’s sake, because of a woman, knowing that this embrace goes cold when the wife in your bed is bad. What wound could be greater than a false friend? No: spit her out like an enemy, and let this girl find a husband in Hades. For since I caught her openly, the only one in the whole city who disobeyed, I shall not make myself a liar to the city, but kill her. Let her chant her hymn to Zeus, god of kindred. If I let my own kin be disorderly by nature, I will surely do so with those outside the family.
+**Creon.** Yes, my son, that is how you should hold it in your heart: to stand behind your father’s judgment in everything. For this is why men pray to have obedient children growing up in their homes: so that they may pay back the enemy with harm and honour the friend as his father does. But the man who fathers useless children—what can you say of him but that he has produced troubles for himself and plenty of laughter for his enemies? So do not, my son, ever throw away your wits for pleasure’s sake, because of a woman, knowing that this embrace goes cold when the wife in your bed is bad. What wound could be greater than a false friend? No: spit her out like an enemy, and let this girl find a husband in Hades.
 
 ## 655
 
-**Creon.** Whoever is a good man in his own household will also be seen to be just in the city. But the one who transgresses, or does violence to the laws, or thinks to give orders to his rulers, such a man will get no praise from me. No: the man whom the city appoints must be obeyed in small things and in just ones and in the opposite. And I am sure that such a man would rule well, and would also be willing to be ruled well, and in the storm of battle would stand at his post as a loyal and good comrade. There is no greater evil than anarchy. It destroys cities, it overturns households, it breaks the ranks of allied spears into flight; but of those who stay upright, it is obedience that saves most lives. So we must defend the order of things, and never be beaten by a woman. If we must fall, better to fall to a man; then we would not be called weaker than women.
+**Creon.** For since I caught her openly, the only one in the whole city who disobeyed, I shall not make myself a liar to the city, but kill her. Let her chant her hymn to Zeus, god of kindred. If I let my own kin be disorderly by nature, I will surely do so with those outside the family. Whoever is a good man in his own household will also be seen to be just in the city. But the one who transgresses, or does violence to the laws, or thinks to give orders to his rulers, such a man will get no praise from me. No: the man whom the city appoints must be obeyed in small things and in just ones and in the opposite. And I am sure that such a man would rule well, and would also be willing to be ruled well, and in the storm of battle would stand at his post as a loyal and good comrade. There is no greater evil than anarchy. It destroys cities, it overturns households, it breaks the ranks of allied spears into flight; but of those who stay upright, it is obedience that saves most lives. So we must defend the order of things, and never be beaten by a woman. If we must fall, better to fall to a man; then we would not be called weaker than women.
 
 ## 681
 
@@ -581,7 +581,7 @@ The draft has not yet been checked by a reader of Greek. Corrections are welcome
 
 **Antigone.** Ah me, those words have come very close to death.
 
-**Chorus.** I offer you no comfort, as if this will not be fulfilled just so.
+**Chorus.** I offer no encouragement to hope that this will not be fulfilled just so.
 
 ## 937
 
@@ -627,15 +627,15 @@ The draft has not yet been checked by a reader of Greek. Corrections are welcome
 
 ## 1033
 
-**Creon.** Old man, all of you shoot at me like archers at a mark; I am not even free from your prophetic craft, but have long been sold and traded on by that tribe. Make your profit, trade in the electrum of Sardis if you like, and the gold of India; but you will not hide that man in a tomb. Not even if the eagles of Zeus want to snatch him up as carrion and carry him to the throne of Zeus will I, for fear of this pollution, allow his burial; for I know well that no man has the power to pollute the gods. But the cleverest men, old Tiresias, fall low, a shameful fall, when they dress up shameful words finely for the sake of gain.
+**Creon.** Old man, all of you shoot at me like archers at a mark; I am not even free from your prophetic craft, but have long been sold and traded on by that tribe. Make your profit, trade in the electrum of Sardis if you like, and the gold of India; but you will not hide that man in a tomb. Not even if the eagles of Zeus want to snatch him up as carrion and carry him to the throne of Zeus will I, with no fear of this pollution, allow his burial; for I know well that no man has the power to pollute the gods. But the cleverest men, old Tiresias, fall low, a shameful fall, when they dress up shameful words finely for the sake of gain.
 
 ## 1048
 
-**Tiresias.** Alas! Does any man know, does anyone consider—
+**Tiresias.** Alas!
 
-**Creon.** What now? What common saying are you about to utter?
+**Creon.** What is it? What common saying do you mean?
 
-**Tiresias.** —how far good counsel is the best of possessions?
+**Tiresias.** How far good counsel is the best of possessions!
 
 **Creon.** As far, I think, as folly is the greatest harm.
 
@@ -659,7 +659,7 @@ The draft has not yet been checked by a reader of Greek. Corrections are welcome
 
 **Creon.** Speak it, but not for profit.
 
-**Tiresias.** I do not think that I am doing that, as far as you are concerned.
+**Tiresias.** So I think I am speaking, as far as you are concerned.
 
 **Creon.** Be sure you will not make a trade of my judgment.
 
@@ -775,7 +775,7 @@ The draft has not yet been checked by a reader of Greek. Corrections are welcome
 
 ## 1284
 
-**Creon.** Alas, alas, harbour of Hades that no sacrifice can cleanse, why, why do you destroy me? You who sent me this heavy news, what word do you speak? Ai, ai, you have killed again a man already dead. What do you say, boy? What new word do you tell me—ai, ai—that a woman’s doom, slaughter on top of slaughter, lies heaped upon this?
+**Creon.** Alas, alas, why, why do you destroy me? You who sent me this heavy news, what word do you speak? Ai, ai, you have killed again a man already dead. What do you say, boy? What new word do you tell me—ai, ai—that a woman’s doom, slaughter on top of slaughter, lies heaped upon this?
 
 **Chorus.** You can see it. It is no longer inside.
 
