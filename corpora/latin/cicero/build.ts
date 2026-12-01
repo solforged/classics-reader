@@ -1,4 +1,6 @@
 // Aligns each section of Cicero’s Latin to LASLA and to the English, retaining the editions’ paragraphs and speakers.
+// The Pro Archia is built from Perseus's Latin and LASLA beside the reader's own English (lib/translated.ts).
+import { join } from "node:path";
 import { fold } from "../../../packs/lat/spelling";
 import { alignProse, type PrintedWord } from "../../../packs/lat/build/align";
 import type { LatinAnnotator } from "../../../packs/lat/build/annotate";
@@ -6,18 +8,36 @@ import { laslaWords, readLasla, repairLasla, type LaslaToken, type LaslaWord } f
 import { AnalysisTable } from "../../../scripts/core/analyses";
 import type { Piece, Row, SourceUnit, TextUnit, Work } from "../../../scripts/core/types";
 import { cached, type CollectionBuild } from "../common";
+import { buildTranslated, perseusDivisions } from "../lib/translated";
 import { repairEnglish } from "./alignment";
 import { parseSections } from "./lib/perseus";
-import { laslaFile, perseusFile, WORKS } from "./sources";
+import { cicero } from "./site";
+import { ARCHIA, laslaFile, perseusFile, WORKS } from "./sources";
 import { esc } from "../../../scripts/core/html";
 
 const read = cached("cicero");
 const readWork = async (work: (typeof WORKS)[number]) => repairLasla(await read(laslaFile(work)));
+const archiaSource = async (): Promise<string> => repairLasla(await read(ARCHIA.lasla)).source;
 
 export async function words(): Promise<LaslaWord[]> {
   const corpus: LaslaWord[] = [];
   for (const work of WORKS) corpus.push(...laslaWords((await readWork(work)).source));
+  corpus.push(...laslaWords(await archiaSource()));
   return corpus;
+}
+
+/** The Pro Archia: Perseus prints its sections without a division, so the speech is one passage, cited by section. */
+async function buildArchia(annotator: LatinAnnotator): Promise<{ work: Work; summary: string }> {
+  const source = await archiaSource();
+  const xml = (await read(ARCHIA.latin)).replace(/(<div[^>]*type="edition"[^>]*>)/u, '$1<div type="textpart" subtype="speech" n="1">');
+  const [speech, ...rest] = perseusDivisions(xml, "speech", "section");
+  if (!speech || rest.length) throw new Error("Pro Archia: Perseus's file is not one speech");
+  const tokens = readLasla(source).flatMap((line) => line.tokens);
+  const info = cicero.works.find((work) => work.slug === "pro-archia")!;
+  return buildTranslated({
+    info, passages: [{ prefix: "", lines: speech.lines, tokens }], laslaSource: source,
+    english: join(import.meta.dir, "pro-archia.en.md"), noteKey: "tr", prose: true,
+  }, annotator);
 }
 
 export async function build(annotator: LatinAnnotator): Promise<CollectionBuild> {
@@ -102,8 +122,11 @@ export async function build(annotator: LatinAnnotator): Promise<CollectionBuild>
     const work: Work = { slug: info.slug, rows, analyses, notes, ...(english.intro.length ? { intro: english.intro.map(esc) } : {}) };
     works.push(work);
   }
+  const archia = await buildArchia(annotator);
+  works.push(archia.work);
   return { works, summary: [
     `works: ${works.length}; sections: ${works.reduce((n, w) => n + w.rows.length, 0)}; translator’s notes: ${noteCount}; ` +
       `LASLA ranges repaired: ${repaired.length} (${[...new Set(repaired)].join(", ")}); tokens the text lacks: ${dropped}`,
+    archia.summary,
   ] };
 }

@@ -1,8 +1,8 @@
 // Cicero: the four speeches In Catilinam and the dialogues De Senectute and De Amicitia in Latin (with
-// LASLA's annotation) and English, one section per row.
+// LASLA's annotation) and English, one section per row; and the Pro Archia beside the reader's own English.
 import type { Collection, WorkInfo } from "../../../src/sites/types";
 
-const GROUPS = ["In Catilinam", "Dialogues"] as const;
+const GROUPS = ["In Catilinam", "Dialogues", "Pro Archia"] as const;
 
 const speech = (n: number, english: string, summary: string): WorkInfo => ({
   slug: `in-catilinam-${n}`,
@@ -38,11 +38,13 @@ export const cicero: Collection = {
   info: {
     id: "cicero", title: "Cicero", subtitle: "M. Tullius Cicero · Speeches and dialogues",
     notes: {
-      credit: "Translator’s note (Falconer 1923, Yonge 1856), via the Perseus Digital Library.",
-      introLabel: "Yonge’s argument",
+      credit: "Translator’s note (Falconer 1923, Yonge 1856, via the Perseus Digital Library; for the Pro Archia, the " +
+        "reader’s own draft translation, AI-assisted and not yet reviewed).",
+      introLabel: "Introduction",
     },
   },
-  credits: "Cicero: A. C. Clark’s Latin (1908), C. D. Yonge’s English (1856), and W. A. Falconer’s Latin and English (1923).",
+  credits: "Cicero: A. C. Clark’s Latin (1908, 1911), C. D. Yonge’s English (1856), and W. A. Falconer’s Latin and English " +
+    "(1923); the English of the Pro Archia is the reader’s own AI-assisted draft, awaiting review.",
   groups: GROUPS,
   works: [
     speech(1, "First Speech against Catiline", "8 November 63 BC, in the Senate: Cicero confronts Catiline with " +
@@ -58,5 +60,21 @@ export const cicero: Collection = {
       "pleasure, or fear death."),
     dialogue("de-amicitia", "Amic.", "Laelius de Amicitia", "Laelius on Friendship", "Soon after the death of Scipio " +
       "in 129 BC, Laelius talks with his sons-in-law Fannius and Scaevola about friendship, which only good men can share."),
+    {
+      slug: "pro-archia",
+      abbr: "Arch.",
+      title: "Pro Archia",
+      english: "In Defence of the Poet Archias",
+      summary: "62 BC: Cicero defends the Roman citizenship of his old teacher, the Greek poet Archias, and turns the " +
+        "case into a praise of literature, which refreshes the mind, keeps the examples of the past alive and gives " +
+        "great men and their country lasting glory.",
+      collection: "cicero",
+      group: GROUPS[2],
+      levels: [{ name: "Section" }],
+      sources: {
+        la: "A. C. Clark (1911); annotation LASLA (CC BY-NC-SA 4.0)",
+        en: "The reader’s own draft (AI-assisted, 2026)",
+      },
+    },
   ],
 };

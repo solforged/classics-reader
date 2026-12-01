@@ -30,6 +30,9 @@ export const WORKS: readonly CiceroWork[] = [
   { slug: "de-amicitia", lasla: "Cicero_DeAmicitia_CicAmici", perseus: "phi052", latin: "lat2", english: "eng2" },
 ];
 
+/** The Pro Archia, beside the reader's own English (pro-archia.en.md): LASLA's file and Perseus's Latin, under the cache. */
+export const ARCHIA = { lasla: "lasla/Cicero_ProArchia_CicArch.conllup", latin: "perseus/phi0474.phi016.perseus-lat2.xml" } as const;
+
 const LASLA_SHA: Readonly<Record<string, string>> = {
   Cicero_InCatilinam_CicCat1: "da05962fdd95a246b229e033bc364361bebf4daff271a8b9295351a756ae1660",
   Cicero_InCatilinam_CicCat2: "a04f41ff1f3fc05ed71ec0d5ec7853d80d3b8c5a2bd0341908a0ef446aca3566",
@@ -37,6 +40,7 @@ const LASLA_SHA: Readonly<Record<string, string>> = {
   Cicero_InCatilinam_CicCat4: "e6bbe036975d304a361f7e915f9b7e7fe2c13b687a1f3b47bcaaa6c5a0bfa8bb",
   Cicero_DeSenectute_CicSenec: "022a66a7651388d0e1ff36683be7b4f73a9bfd34df06426243c16cd89303f30a",
   Cicero_DeAmicitia_CicAmici: "75a9f580b033f53474d3232d91aceedffc2643401cd4b286ca58eae53f54ee77",
+  Cicero_ProArchia_CicArch: "0b7b2b6dc1000b87608c1353c00c6e7b72eadba8eab474bddc2a2d22d384c30e",
 };
 
 const PERSEUS_SHA: Readonly<Record<string, string>> = {
@@ -46,6 +50,7 @@ const PERSEUS_SHA: Readonly<Record<string, string>> = {
   "phi0474.phi051.perseus-eng1": "3c6f0e42cf7fffc1c102724754966321762d1a440ac2a18d73bd6123ad6ae196",
   "phi0474.phi052.perseus-lat2": "72b06bbc51124747f047ab7bd376bb20bac10a260a413c6359ff25aa7b7d3f52",
   "phi0474.phi052.perseus-eng2": "ba5521bd239168dbff0ad34a49707a1235ef8c54381b77d57c660897c0c8f662",
+  "phi0474.phi016.perseus-lat2": "c8228e4af1de60d366f11be5ee8739e45358ab1bd6bea9e4fc02d62043050e1a",
 };
 
 /** LASLA's file for a work, under the cache. */
