@@ -112,11 +112,6 @@ export interface LemmaStat {
   homograph?: string;
   count: number;
   works: Record<string, number>;
-  /**
-   * Concordance lines: slug, citation (the row id, or the line's own number in numbered verse: "1.742"), line with
-   * the word marked ⟦…⟧, 1 = probable (not edition-annotated).
-   */
-  occ: [string, string, string, number][];
   /** Short gloss for the lexicon list. */
   gloss: string;
 }

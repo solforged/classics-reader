@@ -491,10 +491,8 @@ describe("buildCorpusPack, buildLangPack, and ATTACH queries", () => {
       (lemma, morph) => (lemma === "vit" ? (morph.startsWith("PRON") ? "pron" : "noun") : ""),
     );
     const lexicon = (await Bun.file(lexiconPath).json()) as LemmaStat[];
-    // Sanity: outputs.ts caps occ at 400 while count is 420!
     const vitNoun = lexicon.find((l) => l.lemma === "vit" && !l.homograph)!;
     expect(vitNoun.count).toBe(420);
-    expect(vitNoun.occ).toHaveLength(400);
 
     // Corpus + Lang packs
     const allDict = new Map<string, DictHit>([
@@ -610,7 +608,7 @@ describe("buildCorpusPack, buildLangPack, and ATTACH queries", () => {
       notes: {},
     };
     const lzhLex: LemmaStat[] = ["學", "而", "時", "習", "之"].map((lemma, i) => ({
-      lemma, morph: lzhWork.analyses[i]![1], count: 1, works: { b1: 1 }, occ: [], gloss: "",
+      lemma, morph: lzhWork.analyses[i]![1], count: 1, works: { b1: 1 }, gloss: "",
     }));
     const lzhDbPath = join(dir, "corpus-mini-lzh.db");
     await buildCorpusPack({ site: lzhSite, pack: lzh, works: [lzhWork], lexicon: lzhLex, outPath: lzhDbPath });
@@ -648,7 +646,7 @@ describe("buildCorpusPack, buildLangPack, and ATTACH queries", () => {
       notes: {},
     };
     const araLex: LemmaStat[] = araWork.analyses.map((a) => ({
-      lemma: a[0], morph: a[1], count: 1, works: { p: 1 }, occ: [], gloss: "",
+      lemma: a[0], morph: a[1], count: 1, works: { p: 1 }, gloss: "",
     }));
     const araDbPath = join(dir, "corpus-mini-ara.db");
     await buildCorpusPack({ site: araSite, pack: ara, works: [araWork], lexicon: araLex, outPath: araDbPath });
@@ -677,7 +675,7 @@ describe("buildCorpusPack, buildLangPack, and ATTACH queries", () => {
       analyses: [["amore", "NOUN", "e"]],
       notes: {},
     };
-    const badLexicon: LemmaStat[] = [{ lemma: "amore", morph: "NOUN", count: 99, works: { w: 99 }, occ: [], gloss: "love" }];
+    const badLexicon: LemmaStat[] = [{ lemma: "amore", morph: "NOUN", count: 99, works: { w: 99 }, gloss: "love" }];
     await expect(
       buildCorpusPack({ site, pack: ita, works: [work], lexicon: badLexicon, outPath: join(dir, "bad.db") }),
     ).rejects.toThrow(/counted 1 postings, expected 99/);
@@ -768,7 +766,7 @@ describe("buildCorpusPack, buildLangPack, and ATTACH queries", () => {
       notes: {},
     };
     const latLex: LemmaStat[] = latWork.analyses.map((a) => ({
-      lemma: a[0], morph: a[1], count: 1, works: { a1: 1 }, occ: [], gloss: "",
+      lemma: a[0], morph: a[1], count: 1, works: { a1: 1 }, gloss: "",
     }));
     const dbPath = join(dir, "corpus-mini-lat.db");
     await buildCorpusPack({ site: latSite, pack: lat, works: [latWork], lexicon: latLex, outPath: dbPath });
@@ -982,7 +980,7 @@ describe("buildCorpusPack, buildLangPack, and ATTACH queries", () => {
       notes: {},
     };
     const lex: LemmaStat[] = work.analyses.map((a) => ({
-      lemma: a[0], morph: a[1], count: 1, works: { b1: 1 }, occ: [], gloss: a[0],
+      lemma: a[0], morph: a[1], count: 1, works: { b1: 1 }, gloss: a[0],
     }));
 
     const { wireBytes: corpusWire } = buildCorpusWirePack({ site, pack: lat, packId: "lat", works: [work], lexicon: lex });
@@ -1134,9 +1132,9 @@ describe("buildCorpusPack, buildLangPack, and ATTACH queries", () => {
     };
 
     const fullLex: LemmaStat[] = [
-      { lemma: "amore", morph: "NOUN Gender=Masc|Number=Sing", count: 2, works: { w1: 1, w2: 1 }, occ: [], gloss: "love" },
-      { lemma: "selva", morph: "NOUN Gender=Fem|Number=Sing", count: 1, works: { w1: 1 }, occ: [], gloss: "forest" },
-      { lemma: "stella", morph: "NOUN Gender=Fem|Number=Plur", count: 2, works: { w1: 1, w2: 1 }, occ: [], gloss: "star" },
+      { lemma: "amore", morph: "NOUN Gender=Masc|Number=Sing", count: 2, works: { w1: 1, w2: 1 }, gloss: "love" },
+      { lemma: "selva", morph: "NOUN Gender=Fem|Number=Sing", count: 1, works: { w1: 1 }, gloss: "forest" },
+      { lemma: "stella", morph: "NOUN Gender=Fem|Number=Plur", count: 2, works: { w1: 1, w2: 1 }, gloss: "star" },
     ];
     const fullCorpusDict = new Map<string, DictHit>([
       ["selva", { entries: { toynbee: [{ head: "Selva", works: ["w1"], sections: [{ senses: [{ gloss: "Dark wood" }] }] }] } }],

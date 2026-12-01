@@ -242,7 +242,7 @@ if (coverage.none > (1 - MIN_COVERAGE) * counted) {
 
 const outputs = new Outputs(site.id);
 await outputs.reset();
-const concordance = new Concordance(site.sides, { markPosition: true });
+const concordance = new Concordance(site.sides);
 for (const work of works) await outputs.writeWork(work);
 for (const work of works) console.log(statsLine(work.slug, work.rows.length, concordance.addWork(work.slug, work.rows, work.analyses)));
 await outputs.writeShards("lex", records);

@@ -214,7 +214,7 @@ const paradigms = readerTables(works, wiktionary);
 // ---- Outputs ----------------------------------------------------------------------------------------------------
 const outputs = new Outputs(site.id);
 await outputs.reset();
-const concordance = new Concordance(site.sides, { markPosition: true });
+const concordance = new Concordance(site.sides);
 for (const work of works) {
   await outputs.writeWork(work);
   const stats = concordance.addWork(work.slug, work.rows, work.analyses);

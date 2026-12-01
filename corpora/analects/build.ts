@@ -161,8 +161,7 @@ function glossFor(lemma: string, morph: string): string {
 
 const outputs = new Outputs(site.id);
 await outputs.reset();
-// Chinese has no spaces, so a concordance line marks the word at its own place, not the first occurrence of its text.
-const concordance = new Concordance(site.sides, { markPosition: true });
+const concordance = new Concordance(site.sides);
 const total: WorkCounts = { words: 0, parsed: 0, annotated: 0 };
 let rowCount = 0;
 for (const work of works) {

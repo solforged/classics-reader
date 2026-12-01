@@ -489,7 +489,7 @@ export function sliceCollectionData(
       }
     }
     if (count > 0 || usedLemmas.has(stat.lemma)) {
-      slicedLex.push({ ...stat, count, works: subWorks, occ: [] });
+      slicedLex.push({ ...stat, count, works: subWorks });
     }
   }
   slicedLex.sort((a, b) => b.count - a.count || (a.lemma < b.lemma ? -1 : a.lemma > b.lemma ? 1 : 0));

@@ -1,6 +1,6 @@
 // Shared by every reader's build: writes what scripts/pack.ts packs for the app, under generated/<id>/.
 //   data/works/<slug>.json   aligned rows, analyses, notes, intro per work
-//   data/lexicon.json        lemma frequencies and concordance
+//   data/lexicon.json        lemma frequencies
 //   public/lex/<shard>.json  dictionary records (src/lib/dict.ts)
 //   public/para/<shard>.json inflection tables (src/lib/paradigm.ts)
 import { mkdir, rm } from "node:fs/promises";
@@ -69,43 +69,14 @@ interface LemmaBucket {
   morphs: string[];
   count: number;
   works: Record<string, number>;
-  occ: [string, string, string, number, number][];
 }
 
-/** Concordance options. */
-export interface ConcordanceOptions {
-  /**
-   * Mark each concordance word at its own place in the line. Otherwise the first occurrence of its text is marked,
-   * which is wrong for a script without spaces, where one character recurs within a line.
-   */
-  markPosition?: boolean;
-  /**
-   * Keep at most this many characters of the line on each side of the word, cut back to a space and marked with an
-   * ellipsis, and mark the word at its own place. For prose whose line is a whole paragraph: without it every
-   * concordance entry repeats its paragraph, so a lexicon page grows with paragraph length times occurrences.
-   */
-  context?: number;
-}
-
-/** The line around [start, end) with the word marked, cut to `context` characters a side at spaces. */
-function excerpt(line: string, start: number, end: number, context: number): string {
-  let left = line.slice(Math.max(0, start - context), start);
-  if (start > context) left = `… ${left.slice(left.indexOf(" ") + 1)}`;
-  let right = line.slice(end, end + context);
-  if (end + context < line.length) {
-    const cut = right.lastIndexOf(" ");
-    right = `${cut > 0 ? right.slice(0, cut) : right} …`;
-  }
-  return `${left}⟦${line.slice(start, end)}⟧${right}`;
-}
-
-/** The lexicon's frequencies and concordance lines. Source sides supply the words. */
+/** The lexicon's lemma frequencies. Source sides supply the words. */
 export class Concordance {
   private readonly lemmas = new Map<string, Map<string, LemmaBucket>>();
-  private occurrence = 0;
   private readonly sources: readonly string[];
 
-  constructor(sides: readonly SideSpec[], private readonly options: ConcordanceOptions = {}) {
+  constructor(sides: readonly SideSpec[]) {
     this.sources = sides.filter((side) => side.role === "source").map((side) => side.id);
   }
 
@@ -114,27 +85,17 @@ export class Concordance {
     const counts: WorkCounts = { words: 0, parsed: 0, annotated: 0 };
     for (const row of rows) {
       for (const u of this.sources.flatMap((side) => sourceUnits(row, side))) {
-        for (const [l, line] of u.lines.entries()) {
-          // Numbered verse cites its line (1.742), which the reader finds inside the row; other units cite the row.
-          const cite = u.firstLine === undefined ? row.id : [...row.id.split(".").slice(0, -1), u.firstLine + l].join(".");
-          const lineText = line.map((p) => (typeof p === "string" ? p : p[0])).join("");
-          let offset = 0;
+        for (const line of u.lines) {
           for (const p of line) {
-            const start = offset;
-            offset += typeof p === "string" ? p.length : p[0].length;
             if (typeof p === "string") continue;
             counts.words++;
             if (p[1].length) counts.parsed++;
             const as = p[1].map((id) => analyses[id]!);
             if (as.some((a) => a[2] === "e")) counts.annotated++;
             const lemmaSet = new Set(as.filter((a) => a[2] === "e").map((a) => a[0]));
-            let probable = 0;
             if (!lemmaSet.size) {
               const cands = new Set(as.map((a) => a[0]));
-              if (cands.size === 1) {
-                lemmaSet.add([...cands][0]!);
-                probable = 1;
-              }
+              if (cands.size === 1) lemmaSet.add([...cands][0]!);
             }
             for (const lemma of lemmaSet) {
               const readings = as.filter((a) => a[0] === lemma && (!as.some((a) => a[2] === "e") || a[2] === "e"));
@@ -144,21 +105,11 @@ export class Concordance {
               if (!buckets) this.lemmas.set(lemma, buckets = new Map());
               let st = buckets.get(key);
               if (!st) {
-                st = { lemma, morph: readings[0]?.[1] ?? "", morphs, count: 0, works: {}, occ: [] };
+                st = { lemma, morph: readings[0]?.[1] ?? "", morphs, count: 0, works: {} };
                 buckets.set(key, st);
               }
               st.count++;
               st.works[slug] = (st.works[slug] ?? 0) + 1;
-              if (st.occ.length < 400) {
-                const end = start + p[0].length;
-                const marked = this.options.context !== undefined
-                  ? excerpt(lineText, start, end, this.options.context)
-                  : this.options.markPosition
-                    ? `${lineText.slice(0, start)}⟦${p[0]}⟧${lineText.slice(end)}`
-                    : lineText.replace(p[0], `⟦${p[0]}⟧`);
-                st.occ.push([slug, cite, marked, probable, this.occurrence]);
-              }
-              this.occurrence++;
             }
           }
         }
@@ -187,12 +138,11 @@ export class Concordance {
         const key = [...keys][0]!;
         let group = groups.get(key);
         if (!group) {
-          group = { ...bucket, count: 0, works: {}, occ: [], classes: new Set() };
+          group = { ...bucket, count: 0, works: {}, classes: new Set() };
           groups.set(key, group);
         }
         group.count += bucket.count;
         for (const [slug, count] of Object.entries(bucket.works)) group.works[slug] = (group.works[slug] ?? 0) + count;
-        group.occ.push(...bucket.occ);
         for (const morph of bucket.morphs) group.classes.add(parseMorph(morph).upos);
       }
       let first = true;
@@ -201,7 +151,6 @@ export class Concordance {
           lemma, morph: group.morph,
           ...(groups.size > 1 ? { classes: [...group.classes], ...(!first ? { homograph: key } : {}) } : {}),
           count: group.count, works: group.works,
-          occ: group.occ.sort((a, b) => a[4] - b[4]).slice(0, 400).map(([slug, row, line, probable]) => [slug, row, line, probable]),
           gloss: shortGloss(glossFor(lemma, group.morph)),
         });
         first = false;

@@ -319,7 +319,7 @@ export async function buildReader(reader: WikisourceReader): Promise<void> {
 
   const outputs = new Outputs(reader.site.id);
   await outputs.reset();
-  const concordance = new Concordance(reader.site.sides, { markPosition: true });
+  const concordance = new Concordance(reader.site.sides);
   for (const work of works) await outputs.writeWork(work);
   for (const work of works) console.log(statsLine(work.slug, work.rows.length, concordance.addWork(work.slug, work.rows, work.analyses)));
   await outputs.writeShards("lex", records);
