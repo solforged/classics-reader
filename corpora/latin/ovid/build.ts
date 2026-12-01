@@ -19,6 +19,7 @@ const read = cached("ovid");
  */
 const BOOK_SPANS: Partial<Record<OvidBook, { from: string; to?: string }>> = {
   7: { from: "iamque fretum Minyae Pagasaea puppe secabant", to: "carmine dum tali siluas animosque ferarum" },
+  9: { from: "quae gemitus truncaeque deo Neptunius heros", to: "inde per inmensum croceo uelatus amictu" },
   10: { from: "inde per inmensum croceo uelatus amictu" },
   11: { from: "carmine dum tali siluas animosque ferarum", to: "iamque Giganteis iniectam faucibus aetnen" },
   14: { from: "iamque Giganteis iniectam faucibus aetnen" },

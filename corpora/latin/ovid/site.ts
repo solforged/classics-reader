@@ -1,4 +1,4 @@
-// Ovid: books 6, 7, 10, 11 and 14 of the Metamorphoses, in Latin (Magnus's text with LASLA's annotation) beside the reader's
+// Ovid: books 6, 7, 9, 10, 11 and 14 of the Metamorphoses, in Latin (Magnus's text with LASLA's annotation) beside the reader's
 // own English, an episode or speech per row.
 import type { Collection } from "../../../src/sites/types";
 
@@ -38,6 +38,22 @@ export const ovid: Collection = {
       "with her herbs and tricks Pelias’ daughters into killing him; she flees to Athens and tries to poison Theseus. " +
       "Aeacus tells of the plague on Aegina and the ants that became the Myrmidons, and Cephalus of how his javelin " +
       "killed his wife Procris.",
+    collection: "ovid",
+    group: GROUPS[0],
+    levels: [{ name: "Book" }, { name: "Line" }],
+    sources: {
+      la: "Magnus (1892); annotation LASLA (CC BY-NC-SA 4.0)",
+      en: "The reader’s own draft (AI-assisted, 2026)",
+    },
+  }, {
+    slug: "metamorphoses-9",
+    abbr: "Ov. Met. 9",
+    title: "Metamorphoses, book 9",
+    english: "Hercules, Byblis, Iphis",
+    summary: "The river Achelous tells how he wrestled Hercules for Deianira and lost a horn. The centaur Nessus’ poisoned " +
+      "shirt kills Hercules on Mount Oeta, and he becomes a god. Alcmena tells of his birth and her maid Galanthis, and " +
+      "Iole of her sister Dryope, who became a tree. Byblis falls in love with her brother Caunus and dissolves into a " +
+      "spring. In Crete, Isis turns Iphis, a girl raised as a boy, into a man on the eve of her wedding to Ianthe.",
     collection: "ovid",
     group: GROUPS[0],
     levels: [{ name: "Book" }, { name: "Line" }],
