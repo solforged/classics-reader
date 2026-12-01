@@ -170,8 +170,8 @@ for (const [key, { lemma, name, foreign, tokens }] of lemmas) {
   const wiktHit = keys.map((k) => wikt.article(k, name) ?? wiktFallback.article(k, name)).find(Boolean);
   const glossHit = glossary.get(key);
   const entries: Record<string, Article[]> = {};
-  if (glossHit) entries.glossary = [glossHit.article];
   if (wiktHit) entries.wikt = wiktHit;
+  if (glossHit) entries.glossary = [glossHit.article];
   if (Object.keys(entries).length) records.set(key, { entries });
 
   if (name || foreign) continue;
