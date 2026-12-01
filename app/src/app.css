@@ -2417,20 +2417,17 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
   }
   .lib-main { order: 1; }
   .lib-aside {
-    order: 2;
     position: static;
     border-right: 0;
     padding-right: 0;
-    border-top: 1px solid var(--border);
-    padding-top: 1.4rem;
-  }
-  .lib-shell.is-reader .lib-aside {
-    order: 0;
-    border-top: 0;
-    padding-top: 0;
     border-bottom: 1px solid var(--border);
     padding-bottom: 1.4rem;
   }
+  /* On the Library the desk's blocks join the page: reading above the texts, the rest below them. */
+  .lib-home .lib-aside { display: contents; }
+  .lib-home .lib-aside-block { order: 2; margin-bottom: 0; }
+  .lib-home .lib-reading { order: 0; }
+  .lib-home .lib-aside-block:last-child { border-top: 1px solid var(--border); padding-top: 1.4rem; }
 }
 
 @media (max-width: 760px) {
