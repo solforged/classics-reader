@@ -80,6 +80,24 @@ export function perseusDivisions(xml: string, subtype: string, unit: "line" | "s
   });
 }
 
+/**
+ * A passage's lines with misprints of the Perseus transcription corrected. `fixes` gives, by "prefix.line", the text as
+ * Perseus has it and as the edition prints it; each fix made is added to `fixed`, so a build can require every one.
+ */
+export function fixMisprints(
+  prefix: string, lines: readonly PrintedLine[], fixes: Readonly<Record<string, readonly [string, string]>>, fixed: Set<string>,
+): PrintedLine[] {
+  return lines.map((line) => {
+    const key = `${prefix}.${line.n}`;
+    const fix = fixes[key];
+    if (!fix) return line;
+    if (!line.text.includes(fix[0]) || line.supplied.some(Boolean)) throw new Error(`${key}: "${fix[0]}" is not in the line`);
+    fixed.add(key);
+    const text = line.text.replace(fix[0], fix[1]);
+    return { ...line, text, supplied: Array<boolean>(text.length).fill(false) };
+  });
+}
+
 /** A passage of the text, aligned to LASLA as a whole: a paragraph of a long poem, a poem of a book of them, a chapter. */
 export interface Passage {
   /** What its lines are cited under ("1" of Lucretius 1.146, "14a" of Catullus 14a.1): a row id is prefix.line. */
