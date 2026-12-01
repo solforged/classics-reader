@@ -2,8 +2,7 @@
 // coinages and technical compounds that Wiktionary omits or only glosses generically (e.g. эмпириомонизм,
 // иннервационный, жизнеразность, подстановка, психофизический). Tektology's coinages come from the term base
 // (lib/termbase.ts), so that the word panel gives the same renderings as the translation.
-import type { Article } from "../../../src/lib/dict";
-import { buildGlossary as makeGlossary, type GlossaryItem } from "../../../scripts/core/glossary";
+import type { GlossaryItem } from "../../../scripts/core/glossary";
 import { TERMS } from "./termbase";
 
 const ITEMS: readonly GlossaryItem[] = [
@@ -199,5 +198,4 @@ const ITEMS: readonly GlossaryItem[] = [
   },
 ];
 
-export const buildGlossary = (fold: (s: string) => string): Map<string, { article: Article; gloss: string }> =>
-  makeGlossary([...ITEMS, ...TERMS.flatMap((t) => (t.glossary ? [t.glossary] : []))], fold, "corpora/bogdanov/lib/glossary.ts");
+export const GLOSSARY: readonly GlossaryItem[] = [...ITEMS, ...TERMS.flatMap((t) => (t.glossary ? [t.glossary] : []))];

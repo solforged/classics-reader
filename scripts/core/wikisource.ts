@@ -1,5 +1,5 @@
 // Parses a pinned Russian Wikisource page (raw wikitext) into headings and numbered paragraphs, with the author's
-// <ref> footnotes lifted out of the text. Shared by the Tkachev and Klyuchevsky readers.
+// <ref> footnotes lifted out of the text.
 //
 // The page's first heading is the work's title; later headings become heading rows. Anything before the title (the
 // {{Отексте}} header and the edition line) and from a «КОММЕНТАРИИ» heading or {{примечания}} on (the modern

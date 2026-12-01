@@ -1,5 +1,6 @@
-// Builds the Tkachev reader into generated/tkachev/ (see lib/reader.ts). Run `READER=tkachev bun run fetch` first.
-import { buildReader } from "./lib/reader";
+// Builds the Tkachev reader into generated/tkachev/ (see scripts/core/wikisource-reader.ts). Run
+// `READER=tkachev bun run fetch` first.
+import { buildWikisourceReader } from "../../scripts/core/wikisource-reader";
 import { TKACHEV } from "./corpus";
 
-await buildReader(TKACHEV);
+await buildWikisourceReader(TKACHEV);

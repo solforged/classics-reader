@@ -1,6 +1,6 @@
-// Builds the Klyuchevsky reader into generated/klyuchevsky/ (see ../tkachev/lib/reader.ts). Run
+// Builds the Klyuchevsky reader into generated/klyuchevsky/ (see scripts/core/wikisource-reader.ts). Run
 // `READER=klyuchevsky bun run fetch` first.
-import { buildReader } from "../tkachev/lib/reader";
+import { buildWikisourceReader } from "../../scripts/core/wikisource-reader";
 import { KLYUCHEVSKY } from "./corpus";
 
-await buildReader(KLYUCHEVSKY);
+await buildWikisourceReader(KLYUCHEVSKY);
