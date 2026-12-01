@@ -96,16 +96,40 @@ const asvaghosa: Collection = {
   }],
 };
 
-const COLLECTIONS: readonly Collection[] = [kalidasa, asvaghosa, bhartrhari];
+const amaru: Collection = {
+  info: {
+    id: "amaru",
+    title: "Amaru",
+    subtitle: "Amaruśataka · the hundred verses of Amaru",
+    notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
+  },
+  groups: ["Amaruśataka"],
+  credits: "",
+  works: [{
+    slug: "amarusataka",
+    abbr: "Amar.",
+    title: "Amaruśataka",
+    english: "The hundred verses of Amaru",
+    summary: "Single-stanza love poems of the seventh or eighth century: lovers’ quarrels and reconciliations, a " +
+      "woman’s pride and her friends’ advice, the husband about to leave on a journey, nights together and the " +
+      "morning after, each a whole scene caught in four lines.",
+    collection: "amaru",
+    group: "Amaruśataka",
+    levels: [{ name: "Verse" }],
+    sources: SOURCES,
+  }],
+};
+
+const COLLECTIONS: readonly Collection[] = [kalidasa, asvaghosa, bhartrhari, amaru];
 
 export const site: ReaderSite = {
   id: "sanskrit",
   name: "Classical Sanskrit",
   shortName: "Sanskrit",
-  eyebrow: "Kālidāsa · Aśvaghoṣa · Bhartṛhari",
+  eyebrow: "Kālidāsa · Aśvaghoṣa · Bhartṛhari · Amaru",
   lede: "Classical Sanskrit poetry with facing English: Kālidāsa’s <i>Meghadūta</i>, the cloud messenger, and the fifth canto of his <i>Kumārasaṃbhava</i>; " +
     "the third canto of Aśvaghoṣa’s <i>Buddhacarita</i>, in which the prince first sees old age, sickness and death; " +
-    "Bhartṛhari’s <i>Nītiśataka</i>, a hundred verses on worldly wisdom. " +
+    "Bhartṛhari’s <i>Nītiśataka</i>, a hundred verses on worldly wisdom; and the <i>Amaruśataka</i>, a hundred verses on love. " +
     "Click any Sanskrit word for its lemma, grammar and dictionary entry, including the words joined by sandhi or in compounds. " +
     "The English is the reader’s own AI-assisted draft, awaiting review.",
   credits: "Sanskrit text, annotation and primary dictionary: Oliver Hellwig, Digital Corpus of Sanskrit (2010–2024), " +
