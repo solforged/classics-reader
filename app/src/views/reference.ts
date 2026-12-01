@@ -354,7 +354,6 @@ export async function renderSearch(root: HTMLElement, readerId: string, initialQ
       { label: "Search" },
     ],
     readerId,
-    activeNav: "search",
     pack,
   })}
   <main class="folio">

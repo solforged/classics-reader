@@ -17,6 +17,8 @@ export interface PaletteContext {
   onToggleMarks?: () => void;
   onToggleOutline?: () => void;
   onToggleScript?: () => void;
+  /** Opens the Highlight form picker; only present while the bar has one. */
+  onOpenHighlight?: () => void;
   scriptNextLabel?: string;
 }
 
