@@ -41,6 +41,8 @@ const AESCHYLUS: GlauxTextCollection = {
     "ἐκματεύω": "“search out” (Eum. 247): a compound of ματεύω neither dictionary lists",
     "περεσκηνόω": "“wrapped as in a tent” (Eum. 634, περεσκήνωσεν): a compound of σκηνόω neither dictionary lists",
     "ματροκασιγνήτης": "“sisters by one mother” (Eum. 962): neither dictionary lists it",
+    "τηλέπλαγκτος": "“far-wandering” (PV 577, τηλέπλαγκτοι): neither dictionary lists it",
+    "εὐνήτειρα": "“bedfellow” (PV 896, εὐνάτειραν): neither dictionary lists it",
   },
   // GLAUx writes one of the Chorus's cues unaccented (Eum. 140).
   SPEAKERS: { "Χορος": "Χορός" },
