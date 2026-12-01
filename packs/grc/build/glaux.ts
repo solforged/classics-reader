@@ -38,9 +38,12 @@ const attributes = (text: string): Record<string, string> => {
  * Every printed token of the file in document order, punctuation included, in NFC; ellipsis nodes, deleted words and
  * page-break markers are left out, and a word a marker fell in keeps its letters but no lemma or tag. Where the
  * markers are the edition's lacunae (`lacunae`: "Longinus", whose lost leaves GLAUx marks "G_2F", "G?"), each is
- * printed as "…" instead. Throws when a word lies outside a sentence or lacks a form, tag or line.
+ * printed as "…" instead. Where square brackets mark letters the editor restored (`restored`: the papyrus-damaged
+ * lines of the Hymn to Demeter, "[τοῦτο]"), not letters he deleted, the word counts as supplied. Throws when a word
+ * lies outside a sentence or lacks a form, tag or line.
  */
-export function readGlaux(xml: string, { lacunae = false }: { lacunae?: boolean } = {}): GlauxWord[] {
+export function readGlaux(xml: string, { lacunae = false, restored = false }: { lacunae?: boolean; restored?: boolean } = {}): GlauxWord[] {
+  const supplied = restored ? /[<[]/u : /</u;
   const words: GlauxWord[] = [];
   let sentence: string | undefined;
   let seen = 0;
@@ -70,7 +73,7 @@ export function readGlaux(xml: string, { lacunae = false }: { lacunae?: boolean 
       }
       words.push({
         at: `${sentence}.${a.id}`, form: a.form.normalize("NFC"), lemma: (a.lemma ?? "").normalize("NFC"),
-        postag: a.postag, relation: a.relation ?? "", line, ...book, ...(a.form_original?.includes("<") ? { supplied: true } : {}),
+        postag: a.postag, relation: a.relation ?? "", line, ...book, ...(a.form_original && supplied.test(a.form_original) ? { supplied: true } : {}),
         ...(a.speaker ? { speaker: a.speaker.normalize("NFC") } : {}),
       });
     } else {
