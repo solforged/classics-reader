@@ -5,11 +5,14 @@ import type { HistoricalFigureSpec } from "./manuscript/types";
 import { escInlineHtml } from "./render";
 
 describe("manuscript edition registry metadata", () => {
-  test("recognizes all nine styled editions with distinct labels and units", () => {
-    for (const id of ["dante", "machiavelli", "edda", "muqaddimah", "greek", "latin", "rigveda", "gita", "upanishads"]) {
+  test("recognizes all eleven styled editions with distinct labels and units", () => {
+    for (const id of [
+      "dante", "machiavelli", "edda", "muqaddimah", "greek", "latin",
+      "rigveda", "gita", "upanishads", "vulgate", "tanakh",
+    ]) {
       expect(hasManuscript(id)).toBe(true);
     }
-    expect(hasManuscript("vulgate")).toBe(false);
+    expect(hasManuscript("french-history")).toBe(false);
     expect(hasManuscript(undefined)).toBe(false);
 
     expect(manuscriptModeLabel("dante")).toBe("Manuscript");
@@ -17,6 +20,8 @@ describe("manuscript edition registry metadata", () => {
     expect(manuscriptModeLabel("muqaddimah")).toBe("Manuscript");
     expect(manuscriptModeLabel("greek")).toBe("Manuscript");
     expect(manuscriptModeLabel("latin")).toBe("Manuscript");
+    expect(manuscriptModeLabel("vulgate")).toBe("Manuscript");
+    expect(manuscriptModeLabel("tanakh")).toBe("Manuscript");
     expect(manuscriptModeLabel("machiavelli")).toBe("Period Press");
     expect(manuscriptModeToast("machiavelli")).toBe("Period press edition");
 
@@ -26,7 +31,9 @@ describe("manuscript edition registry metadata", () => {
     expect(manuscriptUnitLabel("muqaddimah")).toBe("section");
     expect(manuscriptUnitLabel("greek")).toBe("work");
     expect(manuscriptUnitLabel("latin")).toBe("work");
-    expect(manuscriptUnitLabel("vulgate")).toBe("work");
+    expect(manuscriptUnitLabel("vulgate")).toBe("book");
+    expect(manuscriptUnitLabel("tanakh")).toBe("book");
+    expect(manuscriptUnitLabel("french-history")).toBe("work");
   });
 });
 
@@ -236,6 +243,69 @@ describe("edition section, plate, and historical figure resolvers", () => {
     expect(latinEdition.figuresForWork?.("aeneid-4")[0]?.cite).toBe("4.659");
     expect(latinEdition.figuresForWork?.("consolation-2")[0]?.cite).toBe("2.p2.3");
     expect(latinEdition.figuresForWork?.("summa-theologiae-i")[0]?.inColophon).toBe(true);
+  });
+
+  test("Vulgate resolves 5 canonical realms, 7 Gothic plates, OT/NT groups, and 4 historical figures", async () => {
+    const { vulgateEdition } = await import("./manuscript/vulgate");
+    expect(vulgateEdition.resolveSection("old-testament", "genesis")).toBe("law");
+    expect(vulgateEdition.resolveSection("old-testament", "psalms")).toBe("wisdom");
+    expect(vulgateEdition.resolveSection("old-testament", "isaiah")).toBe("prophets");
+    expect(vulgateEdition.resolveSection("new-testament", "john")).toBe("gospels");
+    expect(vulgateEdition.resolveSection("new-testament", "apocalypse")).toBe("apocalypse");
+
+    const plates = new Set(
+      [
+        ["old-testament", "genesis"],
+        ["old-testament", "1-maccabees"],
+        ["old-testament", "psalms"],
+        ["old-testament", "isaiah"],
+        ["new-testament", "john"],
+        ["new-testament", "romans"],
+        ["new-testament", "apocalypse"],
+      ].map(([col, slug]) => vulgateEdition.plateForWork(col, slug)?.rubric),
+    );
+    expect(plates.size).toBe(7);
+
+    expect(vulgateEdition.groupsForCollection?.("old-testament")?.map((g) => g.id)).toEqual([
+      "pentateuch", "histories", "wisdom", "prophets",
+    ]);
+    expect(vulgateEdition.groupsForCollection?.("new-testament")?.map((g) => g.id)).toEqual([
+      "gospels", "epistles", "apocalypse",
+    ]);
+
+    expect(vulgateEdition.figuresForWork?.("genesis")[0]?.inColophon).toBe(true);
+    expect(vulgateEdition.figuresForWork?.("ezra")[0]?.inColophon).toBe(true);
+    expect(vulgateEdition.figuresForWork?.("matthew")[0]?.cite).toBe("1.18");
+    expect(vulgateEdition.figuresForWork?.("apocalypse")[0]?.cite).toBe("1.12");
+    expect(vulgateEdition.figuresForWork?.("apocalypse")[0]?.kind).toBe("monochrome");
+  });
+
+  test("Tanakh resolves 3 Masoretic realms, 3 aniconic plates, canonical groups, and 3 historical figures", async () => {
+    const { tanakhEdition } = await import("./manuscript/tanakh");
+    expect(tanakhEdition.resolveSection("torah", "genesis")).toBe("torah");
+    expect(tanakhEdition.resolveSection("neviim", "isaiah")).toBe("neviim");
+    expect(tanakhEdition.resolveSection("ketuvim", "psalms")).toBe("ketuvim");
+
+    const plates = new Set(
+      [
+        ["torah", "genesis"],
+        ["neviim", "joshua"],
+        ["ketuvim", "psalms"],
+      ].map(([col, slug]) => tanakhEdition.plateForWork(col, slug)?.rubric),
+    );
+    expect(plates.size).toBe(3);
+
+    expect(tanakhEdition.groupsForCollection?.("torah")).toBeUndefined();
+    expect(tanakhEdition.groupsForCollection?.("neviim")?.map((g) => g.id)).toEqual([
+      "former-prophets", "latter-prophets", "twelve-prophets",
+    ]);
+    expect(tanakhEdition.groupsForCollection?.("ketuvim")?.map((g) => g.id)).toEqual([
+      "sifrei-emet", "five-scrolls", "late-writings",
+    ]);
+
+    expect(tanakhEdition.figuresForWork?.("genesis")[0]?.inColophon).toBe(true);
+    expect(tanakhEdition.figuresForWork?.("deuteronomy")[0]?.cite).toBe("5.6");
+    expect(tanakhEdition.figuresForWork?.("isaiah")[0]?.inColophon).toBe(true);
   });
 
   test("escInlineHtml preserves inline italics while escaping unsafe tags", () => {
