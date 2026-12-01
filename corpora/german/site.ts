@@ -9,9 +9,10 @@ const BY_NC_SA = '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">C
 
 export const site: ReaderSite = {
   id: "german",
-  name: "German",
-  shortName: "German",
-  eyebrow: "Johann Wolfgang von Goethe · Faust I",
+  // Named for its one work until a second author joins Goethe; then "German", like "Latin" and "Ancient Greek".
+  name: "Goethe, Faust I",
+  shortName: "Faust",
+  eyebrow: "Johann Wolfgang von Goethe · Der Tragödie erster Teil",
   lede: "Read German literary classics in the original beside facing English translations, opening with the complete " +
     "first part of Goethe’s <i>Faust</i> (lines 1–4612 and <i>Trüber Tag. Feld.</i>) paired with Bayard Taylor’s " +
     "translation in the original metres. Click any German word for its lemma, grammar, Wiktionary entry, and notes " +
