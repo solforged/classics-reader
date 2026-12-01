@@ -43,7 +43,7 @@ export async function renderForms(root: HTMLElement, readerId: string, params: U
 
   root.innerHTML = `${renderTopbar({
     crumbs: [
-      ...libraryCrumbs(readerId),
+      ...libraryCrumbs(),
       { label: home.site.shortName, href: `#/${encodeURIComponent(readerId)}` },
       { label: "Search", href: `#/${encodeURIComponent(readerId)}/search` },
       { label: "Forms" },

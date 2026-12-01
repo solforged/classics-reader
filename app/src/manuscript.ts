@@ -1,14 +1,11 @@
-// Edition Manuscript & Period-Press Mode: lazy-loaded historical bookcraft registry,
-// monochrome woodblock plates, expandable historical figures, and zoom lightbox.
+// Edition manuscripts: lazy-loaded historical bookcraft registry, monochrome woodblock plates,
+// expandable historical figures, and zoom lightbox.
 import { renderHistoricalFigureHtml } from "./manuscript/helpers";
 import type { ContentsGroupSpec, EditionVisuals, PlateSpec } from "./manuscript/types";
 import { esc, escInlineHtml } from "./render";
-import { getManuscriptEnabled, setManuscriptEnabled } from "./state";
 
 interface ReaderEntryMeta {
   unitLabel: string;
-  modeLabel?: string;
-  modeToast?: string;
   load: () => Promise<EditionVisuals>;
 }
 
@@ -19,8 +16,6 @@ const READER_META: Readonly<Record<string, ReaderEntryMeta>> = {
   },
   machiavelli: {
     unitLabel: "work",
-    modeLabel: "Period Press",
-    modeToast: "Period press edition",
     load: async () => (await import("./manuscript/machiavelli")).machiavelliEdition,
   },
   edda: {
@@ -81,10 +76,6 @@ let baseCssPromise: Promise<unknown> | undefined;
 const loadedEditions = new Map<string, EditionVisuals>();
 const loadingEditions = new Map<string, Promise<EditionVisuals>>();
 
-let activeReaderId: string | undefined;
-let activeCollectionId: string | undefined;
-let activeWorkSlug: string | undefined;
-
 export function hasManuscript(readerId: string | undefined): boolean {
   return Boolean(readerId && Object.hasOwn(READER_META, readerId));
 }
@@ -113,14 +104,6 @@ export function manuscriptUnitLabel(readerId: string | undefined): string {
   return (readerId && READER_META[readerId]?.unitLabel) || "work";
 }
 
-export function manuscriptModeLabel(readerId: string | undefined): string {
-  return (readerId && READER_META[readerId]?.modeLabel) || "Manuscript";
-}
-
-export function manuscriptModeToast(readerId: string | undefined): string {
-  return (readerId && READER_META[readerId]?.modeToast) || "Manuscript edition";
-}
-
 export function manuscriptSectionAttr(readerId: string | undefined, collectionId: string, sectionOverride?: string): string {
   const ed = readerId ? loadedEditions.get(readerId) : undefined;
   if (!ed) return "";
@@ -135,20 +118,12 @@ export function manuscriptGroupsForCollection(
   return readerId ? loadedEditions.get(readerId)?.groupsForCollection?.(collectionId) : undefined;
 }
 
-export function applyManuscriptAttrs(
-  readerId: string | undefined,
-  enabled: boolean,
-  collectionId?: string,
-  workSlug?: string,
-): void {
+export function applyManuscriptAttrs(readerId: string | undefined, collectionId?: string, workSlug?: string): void {
   const html = document.documentElement;
-  activeReaderId = readerId;
-  activeCollectionId = collectionId;
-  activeWorkSlug = workSlug;
   const ed = readerId ? loadedEditions.get(readerId) : undefined;
   delete html.dataset.cantica;
   delete html.dataset.realm;
-  if (ed && enabled) {
+  if (ed) {
     html.dataset.manuscript = ed.theme;
     html.dataset[ed.sectionAttr] = ed.resolveSection(collectionId, workSlug);
   } else {
@@ -156,25 +131,7 @@ export function applyManuscriptAttrs(
   }
 }
 
-export function toggleManuscript(readerId: string | undefined): boolean {
-  if (!hasManuscript(readerId)) return false;
-  const next = !getManuscriptEnabled();
-  setManuscriptEnabled(next);
-  applyManuscriptAttrs(readerId ?? activeReaderId, next, activeCollectionId, activeWorkSlug);
-  document.getElementById("tb-manuscript")?.setAttribute("aria-pressed", String(next));
-  const menuBtn = document.getElementById("tb-menu-manuscript");
-  if (menuBtn) {
-    menuBtn.setAttribute("aria-pressed", String(next));
-    const stateEl = menuBtn.querySelector(".tb-menu-state");
-    if (stateEl) stateEl.textContent = next ? "On" : "Off";
-  }
-  return next;
-}
-
 export function clearManuscriptAttrs(): void {
-  activeReaderId = undefined;
-  activeCollectionId = undefined;
-  activeWorkSlug = undefined;
   delete document.documentElement.dataset.manuscript;
   delete document.documentElement.dataset.cantica;
   delete document.documentElement.dataset.realm;
@@ -185,7 +142,7 @@ function plateFrameClasses(plate: PlateSpec, extra = ""): string {
   return `ms-only ms-woodcut-frame${mod}${extra ? ` ${extra}` : ""}`;
 }
 
-/** Framed bookplate vignette for a work colophon (hidden automatically when Manuscript mode is off). */
+/** Framed bookplate vignette for a work colophon. */
 export function renderColophonPlate(readerId: string | undefined, collectionId?: string, workSlug?: string): string {
   const art = readerId ? loadedEditions.get(readerId)?.plateForWork(collectionId, workSlug) : undefined;
   if (!art) return "";
@@ -197,7 +154,7 @@ export function renderColophonPlate(readerId: string | undefined, collectionId?:
   </figure>`;
 }
 
-/** Expandable historical figures surfaced in the work colophon (visible in both Critical & Manuscript modes). */
+/** Expandable historical figures surfaced in the work colophon. */
 export function renderColophonFigures(readerId: string | undefined, workSlug: string): string {
   const figs = (readerId ? loadedEditions.get(readerId)?.figuresForWork?.(workSlug) : undefined)
     ?.filter((f) => f.inColophon);

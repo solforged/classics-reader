@@ -1,4 +1,4 @@
-// Ibn Khaldūn Muqaddimah Manuscript Mode — 14th-century Marinid Fez (al-Qarawiyyīn) & Mamluk Cairo
+// Ibn Khaldūn Muqaddimah manuscript theme — 14th-century Marinid Fez (al-Qarawiyyīn) & Mamluk Cairo
 // strictly aniconic tadhhīb geometric illumination, RTL jadwāl ruling, and al-Idrīsī's rotatable world map.
 import histIdrisi from "../assets/manuscript/hist/hist-muq-idrisi.webp?url";
 import muqAstrolabe from "../assets/manuscript/muq-astrolabe.webp?url";

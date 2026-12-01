@@ -58,7 +58,7 @@ export async function renderStudyRoom(
 
   root.innerHTML = `${renderTopbar({
     crumbs: [
-      ...libraryCrumbs(readerId),
+      ...libraryCrumbs(),
       { label: home.site.shortName, href: home.works.length > 1 ? `#/${encodeURIComponent(readerId)}` : `#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(home.works[0]!.slug)}` },
       { label: "Study" },
     ],

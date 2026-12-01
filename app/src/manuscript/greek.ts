@@ -1,4 +1,4 @@
-// Ancient Greek Manuscript Mode — 10 classical & Byzantine authors, 11 cohesive monochrome engraving plates,
+// Ancient Greek manuscript theme — 10 classical & Byzantine authors, 11 cohesive monochrome engraving plates,
 // four historical pigment realms (Archaic terracotta, Aegean history cobalt, Stoa slate, Byzantine porphyra),
 // and three expandable public-domain historical figures (Townley Homer, Gerasa Thucydides mosaic, Alexios I).
 import grcAnna from "../assets/manuscript/grc-anna.webp?url";

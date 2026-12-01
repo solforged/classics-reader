@@ -1,11 +1,11 @@
 import { describe, expect, test } from "bun:test";
-import { hasManuscript, manuscriptModeLabel, manuscriptModeToast, manuscriptUnitLabel } from "./manuscript";
+import { hasManuscript, manuscriptUnitLabel } from "./manuscript";
 import { renderHistoricalFigureHtml } from "./manuscript/helpers";
 import type { HistoricalFigureSpec } from "./manuscript/types";
 import { escInlineHtml } from "./render";
 
 describe("manuscript edition registry metadata", () => {
-  test("recognizes all fifteen styled editions with distinct labels and units", () => {
+  test("recognizes all fifteen styled editions with their units", () => {
     for (const id of [
       "dante", "machiavelli", "edda", "muqaddimah", "greek", "latin",
       "rigveda", "gita", "upanishads", "vulgate", "tanakh",
@@ -15,21 +15,6 @@ describe("manuscript edition registry metadata", () => {
     }
     expect(hasManuscript("french-history")).toBe(false);
     expect(hasManuscript(undefined)).toBe(false);
-
-    expect(manuscriptModeLabel("dante")).toBe("Manuscript");
-    expect(manuscriptModeLabel("edda")).toBe("Manuscript");
-    expect(manuscriptModeLabel("muqaddimah")).toBe("Manuscript");
-    expect(manuscriptModeLabel("greek")).toBe("Manuscript");
-    expect(manuscriptModeLabel("latin")).toBe("Manuscript");
-    expect(manuscriptModeLabel("vulgate")).toBe("Manuscript");
-    expect(manuscriptModeLabel("tanakh")).toBe("Manuscript");
-    expect(manuscriptModeLabel("septuagint")).toBe("Manuscript");
-    expect(manuscriptModeLabel("greeknt")).toBe("Manuscript");
-    expect(manuscriptModeLabel("gothic")).toBe("Manuscript");
-    expect(manuscriptModeLabel("slavonic")).toBe("Manuscript");
-    expect(manuscriptModeLabel("machiavelli")).toBe("Period Press");
-    expect(manuscriptModeToast("machiavelli")).toBe("Period press edition");
-
     expect(manuscriptUnitLabel("dante")).toBe("canto");
     expect(manuscriptUnitLabel("machiavelli")).toBe("work");
     expect(manuscriptUnitLabel("edda")).toBe("text");

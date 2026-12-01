@@ -1,4 +1,4 @@
-// Shared types for individualized Manuscript & Period-Press edition presentations.
+// Shared types for the individual manuscript editions: each reader's permanent look.
 
 export type ManuscriptTheme =
   | "dante"
