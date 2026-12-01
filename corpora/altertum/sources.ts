@@ -49,9 +49,17 @@ export const WORK_SLUGS = [
   "roman-sophisten",
   "roman-sophistenlitteratur",
   "roman-schulthemen",
+  "roman-jamblichus",
+  "roman-xenophon",
+  "roman-apollonius",
+  "roman-heliodor",
+  "roman-achilles-tatius",
+  "roman-chariton",
+  "roman-longus",
+  "roman-byzantiner",
 ] as const;
 
 export type WorkSlug = (typeof WORK_SLUGS)[number];
 
 /** SHA-256 of data/wiktionary.jsonl (updated after `bun corpora/altertum/fetch.ts --kaikki`). */
-export const WIKTIONARY_SHA = "669ca7e59f5e82a07415f56d624a6e259d5aca48b33e45b1f3ce4a95e7da012b";
+export const WIKTIONARY_SHA = "5206c17c1b868ff2c176bf6cd080ac4c4d80e36a8ee94a1e662470d7125dda5e";

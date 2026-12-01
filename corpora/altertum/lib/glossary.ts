@@ -1755,6 +1755,636 @@ const ITEMS: readonly GlossaryItem[] = [
     pos: "noun",
     gloss: "philhellene, a lover and patron of the Greeks",
   },
+  {
+    head: "Gymnosophist",
+    pos: "noun",
+    gloss: "gymnosophist: one of the “naked sages” of India, or in Heliodorus of Ethiopia",
+  },
+  {
+    head: "Erkennungszeichen",
+    pos: "noun",
+    gloss: "token of recognition, by which a lost child or lover is recognized",
+  },
+  {
+    head: "Grabgewölbe",
+    pos: "noun",
+    gloss: "burial vault",
+  },
+  {
+    head: "Nilmündung",
+    pos: "noun",
+    gloss: "mouth of the Nile",
+  },
+  {
+    head: "Keuschheitsprobe",
+    pos: "noun",
+    gloss: "chastity test, an ordeal proving virginity",
+  },
+  {
+    head: "Excurs",
+    pos: "noun",
+    gloss: "excursus, digression",
+  },
+  {
+    head: "Artemistempel",
+    pos: "noun",
+    gloss: "temple of Artemis",
+  },
+  {
+    head: "Hauptperson",
+    pos: "noun",
+    gloss: "main character",
+  },
+  {
+    head: "Wahrsagung",
+    pos: "noun",
+    gloss: "prophecy, soothsaying",
+  },
+  {
+    head: "Götterleitung",
+    pos: "noun",
+    gloss: "guidance by the gods, divine direction of the plot",
+  },
+  {
+    head: "Scribent",
+    pos: "noun",
+    gloss: "scribbler, hack writer",
+  },
+  {
+    head: "Wiedererkennung",
+    pos: "noun",
+    gloss: "recognition (anagnorisis)",
+  },
+  {
+    head: "Sumpfräuber",
+    pos: "noun",
+    gloss: "marsh robber: one of the herdsmen-brigands of the Nile delta",
+  },
+  {
+    head: "Opferung",
+    pos: "noun",
+    gloss: "sacrifice, offering up",
+  },
+  {
+    head: "Vorstellungsweise",
+    pos: "noun",
+    gloss: "way of thinking, conception",
+  },
+  {
+    head: "neupythagoreisch",
+    pos: "adjective",
+    gloss: "Neopythagorean",
+  },
+  {
+    head: "vielbewundert",
+    pos: "adjective",
+    gloss: "much admired",
+  },
+  {
+    head: "Charakterzeichnung",
+    pos: "noun",
+    gloss: "characterization, the drawing of character",
+  },
+  {
+    head: "Bukolen",
+    pos: "noun",
+    gloss: "the Boukoloi, the herdsmen-brigands of the Nile delta",
+  },
+  {
+    head: "Neoplatonismus",
+    pos: "noun",
+    gloss: "Neoplatonism",
+  },
+  {
+    head: "Abgeschmacktheit",
+    pos: "noun",
+    gloss: "tastelessness, absurdity",
+  },
+  {
+    head: "Seefahrt",
+    pos: "noun",
+    gloss: "sea voyage",
+  },
+  {
+    head: "Nymphengrotte",
+    pos: "noun",
+    gloss: "grotto of the nymphs",
+  },
+  {
+    head: "Hirtenroman",
+    pos: "noun",
+    gloss: "pastoral novel",
+  },
+  {
+    head: "Naturgefühl",
+    pos: "noun",
+    gloss: "feeling for nature",
+  },
+  {
+    head: "rhodisch",
+    pos: "adjective",
+    gloss: "Rhodian, of Rhodes",
+  },
+  {
+    head: "Lebensgeschichte",
+    pos: "noun",
+    gloss: "life story, biography",
+  },
+  {
+    head: "Partherkrieg",
+    pos: "noun",
+    gloss: "Parthian war",
+  },
+  {
+    head: "Partherkönig",
+    pos: "noun",
+    gloss: "king of the Parthians",
+  },
+  {
+    head: "Redeblume",
+    pos: "noun",
+    gloss: "flower of speech, rhetorical ornament",
+  },
+  {
+    head: "weiterfliehen",
+    pos: "verb",
+    gloss: "to flee further",
+  },
+  {
+    head: "Romanerzählung",
+    pos: "noun",
+    gloss: "the narrative of a novel",
+  },
+  {
+    head: "Darstellungsweise",
+    pos: "noun",
+    gloss: "manner of presentation",
+  },
+  {
+    head: "kunstgerecht",
+    pos: "adjective",
+    gloss: "according to the rules of art",
+  },
+  {
+    head: "Gerichtsrede",
+    pos: "noun",
+    gloss: "forensic speech",
+  },
+  {
+    head: "Weihgeschenk",
+    pos: "noun",
+    gloss: "votive offering",
+  },
+  {
+    head: "Liebeswerbung",
+    pos: "noun",
+    gloss: "courtship, wooing",
+  },
+  {
+    head: "Byzantier",
+    pos: "noun",
+    gloss: "Byzantine, inhabitant of Byzantium",
+  },
+  {
+    head: "Schlafpulver",
+    pos: "noun",
+    gloss: "sleeping powder",
+  },
+  {
+    head: "sowenig",
+    pos: "conjunction",
+    gloss: "as little (as), however little",
+  },
+  {
+    head: "sogut",
+    pos: "conjunction",
+    gloss: "as well (as), just as",
+  },
+  {
+    head: "Erquickung",
+    pos: "noun",
+    gloss: "refreshment",
+  },
+  {
+    head: "Praefect",
+    pos: "noun",
+    gloss: "prefect",
+  },
+  {
+    head: "einschiffen",
+    pos: "verb",
+    gloss: "to embark; sich einschiffen: to take ship",
+  },
+  {
+    head: "zuvörderst",
+    pos: "adverb",
+    gloss: "first of all",
+  },
+  {
+    head: "Ansetzung",
+    pos: "noun",
+    gloss: "dating, fixing of a date",
+  },
+  {
+    head: "unabwendlich",
+    pos: "adjective",
+    gloss: "inevitable (older form of unabwendbar)",
+  },
+  {
+    head: "Inhaltsübersicht",
+    pos: "noun",
+    gloss: "summary of contents",
+  },
+  {
+    head: "Seesturm",
+    pos: "noun",
+    gloss: "storm at sea",
+  },
+  {
+    head: "Ungeschick",
+    pos: "noun",
+    gloss: "clumsiness",
+  },
+  {
+    head: "zusammenhanglos",
+    pos: "adjective",
+    gloss: "incoherent, disconnected",
+  },
+  {
+    head: "Volksbuch",
+    pos: "noun",
+    gloss: "chapbook, popular book",
+  },
+  {
+    head: "unverrichtet",
+    pos: "adjective",
+    gloss: "unaccomplished; unverrichteter Dinge: without having achieved anything",
+  },
+  {
+    head: "Meeresufer",
+    pos: "noun",
+    gloss: "seashore",
+  },
+  {
+    head: "Schiffsraum",
+    pos: "noun",
+    gloss: "ship’s hold",
+  },
+  {
+    head: "Räthselfrage",
+    pos: "noun",
+    gloss: "riddle",
+  },
+  {
+    head: "Märchenkönig",
+    pos: "noun",
+    gloss: "fairy-tale king",
+  },
+  {
+    head: "Apolloniusroman",
+    pos: "noun",
+    gloss: "the Apollonius novel, the Story of Apollonius of Tyre",
+  },
+  {
+    head: "Gastfreund",
+    pos: "noun",
+    gloss: "guest-friend: a host or guest bound by hospitality",
+  },
+  {
+    head: "Inconvenienz",
+    pos: "noun",
+    gloss: "impropriety, unseemliness",
+  },
+  {
+    head: "Orakelspruch",
+    pos: "noun",
+    gloss: "oracle, oracular saying",
+  },
+  {
+    head: "Tyrier",
+    pos: "noun",
+    gloss: "Tyrian, man of Tyre",
+  },
+  {
+    head: "Liebesantrag",
+    pos: "noun",
+    gloss: "amorous proposal, declaration of love",
+  },
+  {
+    head: "Mitgefangene",
+    pos: "noun",
+    gloss: "fellow prisoner",
+  },
+  {
+    head: "Schwestersohn",
+    pos: "noun",
+    gloss: "sister’s son, nephew",
+  },
+  {
+    head: "Prophetenwürde",
+    pos: "noun",
+    gloss: "office of prophet",
+  },
+  {
+    head: "Isistempel",
+    pos: "noun",
+    gloss: "temple of Isis",
+  },
+  {
+    head: "Kriegszug",
+    pos: "noun",
+    gloss: "campaign, military expedition",
+  },
+  {
+    head: "Smaragdgrube",
+    pos: "noun",
+    gloss: "emerald mine",
+  },
+  {
+    head: "aethiopisch",
+    pos: "adjective",
+    gloss: "Ethiopian",
+  },
+  {
+    head: "Serer",
+    pos: "noun",
+    gloss: "the Seres, the silk people of the far east (the Chinese)",
+  },
+  {
+    head: "Troglodyten",
+    pos: "noun",
+    gloss: "Troglodytes, cave-dwellers of the Red Sea coast",
+  },
+  {
+    head: "Hochzeitsfest",
+    pos: "noun",
+    gloss: "wedding feast",
+  },
+  {
+    head: "Mittelwesen",
+    pos: "noun",
+    gloss: "intermediate being between gods and men, daemon",
+  },
+  {
+    head: "meroïtisch",
+    pos: "adjective",
+    gloss: "Meroitic, of Meroë",
+  },
+  {
+    head: "kurzweg",
+    pos: "adverb",
+    gloss: "simply, without further ado",
+  },
+  {
+    head: "absichtsvoll",
+    pos: "adjective",
+    gloss: "deliberate, intentional",
+  },
+  {
+    head: "Gliederpuppe",
+    pos: "noun",
+    gloss: "jointed doll, puppet",
+  },
+  {
+    head: "Musterhaftigkeit",
+    pos: "noun",
+    gloss: "exemplariness",
+  },
+  {
+    head: "Idealgestalt",
+    pos: "noun",
+    gloss: "ideal figure",
+  },
+  {
+    head: "Liebesnoth",
+    pos: "noun",
+    gloss: "distress of love, lovesickness",
+  },
+  {
+    head: "Frühlicht",
+    pos: "noun",
+    gloss: "light of dawn",
+  },
+  {
+    head: "nachrühmen",
+    pos: "verb",
+    gloss: "to say in someone’s praise, credit someone with",
+  },
+  {
+    head: "auxomitisch",
+    pos: "adjective",
+    gloss: "Axumite, of the kingdom of Axum",
+  },
+  {
+    head: "unleidlich",
+    pos: "adjective",
+    gloss: "unbearable",
+  },
+  {
+    head: "Sentenz",
+    pos: "noun",
+    gloss: "maxim, sententia",
+  },
+  {
+    head: "selbsterfunden",
+    pos: "adjective",
+    gloss: "invented by oneself",
+  },
+  {
+    head: "Soloecismus",
+    pos: "noun",
+    gloss: "solecism",
+  },
+  {
+    head: "kenntlich",
+    pos: "adjective",
+    gloss: "recognizable",
+  },
+  {
+    head: "Wirkungskreis",
+    pos: "noun",
+    gloss: "sphere of activity",
+  },
+  {
+    head: "Neuplatoniker",
+    pos: "noun",
+    gloss: "Neoplatonist",
+  },
+  {
+    head: "Glaubensweise",
+    pos: "noun",
+    gloss: "manner of belief, creed",
+  },
+  {
+    head: "Anschauungsweise",
+    pos: "noun",
+    gloss: "way of looking at things, outlook",
+  },
+  {
+    head: "Festgesandtschaft",
+    pos: "noun",
+    gloss: "festal embassy (theoria)",
+  },
+  {
+    head: "Sühnopfer",
+    pos: "noun",
+    gloss: "expiatory sacrifice",
+  },
+  {
+    head: "Reminiscenz",
+    pos: "noun",
+    gloss: "reminiscence, echo of an earlier text",
+  },
+  {
+    head: "Exercitium",
+    pos: "noun",
+    gloss: "exercise, school exercise",
+  },
+  {
+    head: "fortschleppen",
+    pos: "verb",
+    gloss: "to drag away",
+  },
+  {
+    head: "Gerichtssitzung",
+    pos: "noun",
+    gloss: "court session",
+  },
+  {
+    head: "Weichlichkeit",
+    pos: "noun",
+    gloss: "softness, effeminacy",
+  },
+  {
+    head: "Pflegeältern",
+    pos: "noun",
+    gloss: "foster parents (older spelling of Pflegeeltern)",
+  },
+  {
+    head: "Hirtenflur",
+    pos: "noun",
+    gloss: "pasture, the shepherds’ fields",
+  },
+  {
+    head: "Traubenernte",
+    pos: "noun",
+    gloss: "grape harvest, vintage",
+  },
+  {
+    head: "Fabulist",
+    pos: "noun",
+    gloss: "fable-teller, storyteller",
+  },
+  {
+    head: "Landschaftsmalerei",
+    pos: "noun",
+    gloss: "landscape painting",
+  },
+  {
+    head: "Naturempfindung",
+    pos: "noun",
+    gloss: "feeling for nature",
+  },
+  {
+    head: "Affectation",
+    pos: "noun",
+    gloss: "affectation",
+  },
+  {
+    head: "Ethopoeie",
+    pos: "noun",
+    gloss: "ethopoeia: a rhetorical exercise in the speech a given character would make",
+  },
+  {
+    head: "hirtenmässig",
+    pos: "adjective",
+    gloss: "shepherd-like, pastoral",
+  },
+  {
+    head: "Carrikatur",
+    pos: "noun",
+    gloss: "caricature",
+  },
+  {
+    head: "Hss",
+    pos: "noun",
+    gloss: "manuscripts (abbreviation of Handschriften)",
+  },
+  {
+    head: "Trimeter",
+    pos: "noun",
+    gloss: "trimeter, the iambic verse of drama",
+  },
+  {
+    head: "Parther",
+    pos: "noun",
+    gloss: "Parthian",
+  },
+  {
+    head: "spätbyzantinisch",
+    pos: "adjective",
+    gloss: "late Byzantine",
+  },
+  {
+    head: "Rhodier",
+    pos: "noun",
+    gloss: "Rhodian, man of Rhodes",
+  },
+  {
+    head: "Elternpaar",
+    pos: "noun",
+    gloss: "pair of parents",
+  },
+  {
+    head: "Räuberhaus",
+    pos: "noun",
+    gloss: "robbers’ house",
+  },
+  {
+    head: "Schulmodell",
+    pos: "noun",
+    gloss: "school model, set pattern",
+  },
+  {
+    head: "altbabylonisch",
+    pos: "adjective",
+    gloss: "Old Babylonian",
+  },
+  {
+    head: "altspartanisch",
+    pos: "adjective",
+    gloss: "old Spartan",
+  },
+  {
+    head: "heldenmüthig",
+    pos: "adjective",
+    gloss: "heroic",
+  },
+  {
+    head: "innerste",
+    pos: "adjective",
+    gloss: "innermost",
+  },
+  {
+    head: "kolophonisch",
+    pos: "adjective",
+    gloss: "Colophonian, of Colophon",
+  },
+  {
+    head: "Mytilenäer",
+    pos: "noun",
+    gloss: "Mytilenean, man of Mytilene",
+  },
+  {
+    head: "Methymnäer",
+    pos: "noun",
+    gloss: "Methymnean, man of Methymna",
+  },
+  {
+    head: "Auswuchs",
+    pos: "noun",
+    gloss: "excrescence, outgrowth",
+  },
   // Scholars, works and names Rohde cites
   {
     head: "Chassang",
@@ -1960,6 +2590,76 @@ const ITEMS: readonly GlossaryItem[] = [
     head: "Favorinus",
     pos: "proper noun",
     gloss: "Favorinus of Arelate (c. AD 80–160), sophist and philosopher",
+  },
+  {
+    head: "Rhodanes",
+    pos: "proper noun",
+    gloss: "Rhodanes, the hero of Iamblichus’ Babylonian Stories",
+  },
+  {
+    head: "Sinonis",
+    pos: "proper noun",
+    gloss: "Sinonis, the heroine of Iamblichus’ Babylonian Stories",
+  },
+  {
+    head: "Garmus",
+    pos: "proper noun",
+    gloss: "Garmus, king of Babylon in Iamblichus’ Babylonian Stories",
+  },
+  {
+    head: "Damas",
+    pos: "proper noun",
+    gloss: "Damas, an officer of King Garmus in Iamblichus’ Babylonian Stories",
+  },
+  {
+    head: "Habrokomes",
+    pos: "proper noun",
+    gloss: "Habrocomes, the hero of Xenophon of Ephesus’ Ephesian Stories",
+  },
+  {
+    head: "Antheia",
+    pos: "proper noun",
+    gloss: "Anthia, the heroine of Xenophon of Ephesus’ Ephesian Stories",
+  },
+  {
+    head: "Hippothous",
+    pos: "proper noun",
+    gloss: "Hippothous, the robber chief in Xenophon of Ephesus",
+  },
+  {
+    head: "Rhode",
+    pos: "proper noun",
+    gloss: "Rhode, Anthia’s maid in Xenophon of Ephesus",
+  },
+  {
+    head: "Theagenes",
+    pos: "proper noun",
+    gloss: "Theagenes, the hero of Heliodorus’ Ethiopian Stories",
+  },
+  {
+    head: "Thisbe",
+    pos: "proper noun",
+    gloss: "Thisbe, the slave girl in Heliodorus’ Ethiopian Stories (also the Babylonian heroine of Pyramus and Thisbe)",
+  },
+  {
+    head: "Xenophon",
+    pos: "proper noun",
+    gloss: "Xenophon of Ephesus, author of the Ephesian Stories; also the Athenian historian",
+  },
+  {
+    head: "Klitophon",
+    pos: "proper noun",
+    gloss: "Clitophon, the narrator and hero of Achilles Tatius’ novel",
+  },
+  {
+    head: "Melite",
+    pos: "proper noun",
+    gloss: "Melite, the Ephesian widow in Achilles Tatius’ novel",
+  },
+  {
+    head: "Thersander",
+    pos: "proper noun",
+    gloss: "Thersander, Melite’s husband in Achilles Tatius’ novel",
   },
 ];
 
