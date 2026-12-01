@@ -1,0 +1,21 @@
+// Pinned sources of Plato in the Ancient Greek reader. Each file is checked against its SHA-256 after download.
+//
+// GLAUx v2.1 (Alek Keersmaekers, KU Leuven; Zenodo 10.5281/zenodo.17295426, CC BY-SA 4.0) is both the text and its
+// annotation (lib/glaux-text.ts): its tokens of Burnet's Oxford text as Perseus gives it, each with its Stephanus
+// section. The English is the reader's own (<work>.en.md beside this file).
+import { GLAUX_COMMIT } from "../epictetus/sources";
+
+const GLAUX = `https://raw.githubusercontent.com/alekkeersmaekers/glaux/${GLAUX_COMMIT}/xml`;
+
+/** Each work's GLAUx file: its cache path, its GLAUx number and SHA-256. */
+export const WORKS = {
+  apology: ["0059-002", "ba1caa1949386974fd70d7f9dc5d149a21fcf4fa3eb0529774aace5789c97da5"],
+} as const satisfies Record<string, readonly [string, string]>;
+
+export type PlatoWork = keyof typeof WORKS;
+export const glauxFile = (work: PlatoWork): string => `${work}.xml`;
+
+/** Cache path → [URL, SHA-256]. */
+export const SOURCES: Readonly<Record<string, readonly [string, string]>> = Object.fromEntries(
+  Object.entries(WORKS).map(([work, [file, sha]]) => [glauxFile(work as PlatoWork), [`${GLAUX}/${file}.xml`, sha]]),
+);

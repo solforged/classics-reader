@@ -10,27 +10,29 @@ import { hesiod } from "./hesiod/site";
 import { homer } from "./homer/site";
 import { marcus } from "./marcus/site";
 import { pindar } from "./pindar/site";
+import { plato } from "./plato/site";
 import { plutarch } from "./plutarch/site";
 import { thucydides } from "./thucydides/site";
 import { xenophon } from "./xenophon/site";
 
-const COLLECTIONS: readonly Collection[] = [homer, hesiod, pindar, herodotus, thucydides, xenophon, aristotle, plutarch, epictetus, marcus, anna];
+const COLLECTIONS: readonly Collection[] = [homer, hesiod, pindar, herodotus, thucydides, xenophon, plato, aristotle, plutarch, epictetus, marcus, anna];
 const CC_BY_SA = '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>';
 
 export const site: ReaderSite = {
   id: "greek",
   name: "Ancient Greek",
   shortName: "Ancient Greek",
-  eyebrow: "Ὅμηρος · Ἡσίοδος · Πίνδαρος · Ἡρόδοτος · Θουκυδίδης · Ξενοφῶν · Ἀριστοτέλης · Πλούταρχος · Ἐπίκτητος · Μάρκος Αὐρήλιος · Ἄννα Κομνηνή",
+  eyebrow: "Ὅμηρος · Ἡσίοδος · Πίνδαρος · Ἡρόδοτος · Θουκυδίδης · Ξενοφῶν · Πλάτων · Ἀριστοτέλης · Πλούταρχος · Ἐπίκτητος · Μάρκος Αὐρήλιος · Ἄννα Κομνηνή",
   lede: "Greek poetry, history, biography and philosophy with facing English: Homer’s Iliad and Odyssey, " +
     "Hesiod’s Works and Days and Theogony, Pindar’s victory odes, the whole of Herodotus’s Histories and Thucydides’ " +
-    "Peloponnesian War, Xenophon’s Hellenica and Anabasis, Aristotle’s Politics, Constitution of the Athenians, " +
+    "Peloponnesian War, Xenophon’s Hellenica and Anabasis, Plato’s Apology, Aristotle’s Politics, Constitution of the Athenians, " +
     "Nicomachean and Eudemian Ethics, Metaphysics, Rhetoric, Poetics and Economics, all of Plutarch’s Parallel Lives, Epictetus’s Discourses and Enchiridion as Arrian recorded them, Marcus Aurelius’s Meditations, and the prologue and first " +
     "twelve books of Anna Komnene’s Alexiad. Click any Greek word for its lemma, grammar and dictionary entries: " +
     "Autenrieth’s Homeric Dictionary for Homer’s words, the Middle Liddell and the LSJ. Homer and Hesiod use " +
-    "hand-annotated Perseus treebank data; Herodotus, Thucydides, Xenophon’s Hellenica, Aristotle’s Politics and Plutarch use partly " +
+    "hand-annotated Perseus treebank data; Herodotus, Thucydides, Xenophon’s Hellenica, Plato’s Apology, Aristotle’s Politics and Plutarch use partly " +
     "hand-checked GLAUx data; Pindar, Xenophon’s Anabasis, Aristotle’s other treatises, Epictetus and Marcus Aurelius use automatic GLAUx " +
-    "tagging; and the Alexiad is tagged by UDPipe 2 and Morpheus, checked by hand only where doubtful.",
+    "tagging; and the Alexiad is tagged by UDPipe 2 and Morpheus, checked by hand only where doubtful. Plato’s English is the reader’s own " +
+    "AI-assisted draft, awaiting review.",
   credits: `${COLLECTIONS.map((c) => c.credits).join(" ")} Perseus’s encodings are ${CC_BY_SA}. Dictionaries: ` +
     "Autenrieth’s <i>Homeric Dictionary</i> (1891), as Perseus publishes it; the Middle Liddell (1889) and Liddell, " +
     `Scott and Jones’s <i>Greek-English Lexicon</i> (1940), Perseus’s editions, ${CC_BY_SA}.`,

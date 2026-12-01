@@ -20,7 +20,7 @@ import { decorateOpeningInitial } from "./helpers";
 import type { EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
 const HISTORY_COLS = new Set(["herodotus", "thucydides", "xenophon", "plutarch"]);
-const STOA_COLS = new Set(["aristotle", "epictetus", "marcus"]);
+const STOA_COLS = new Set(["plato", "aristotle", "epictetus", "marcus"]);
 
 const PLATES = {
   iliad: {
