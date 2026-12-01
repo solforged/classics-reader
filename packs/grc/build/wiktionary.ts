@@ -8,8 +8,9 @@
 // "contracted present") followed by its forms. The extract keeps those rows, and only the Epic and Attic tables: the
 // reader shows those two (Ionic, Doric, Koine … are left out). Romanizations, which kaikki lists among the forms
 // untagged, are left out too.
-import { exists, mkdir, rename } from "node:fs/promises";
+import { exists, mkdir } from "node:fs/promises";
 import { join } from "node:path";
+import { downloadToFile } from "../../../scripts/core/fetch";
 import { formatEntries, parseEntries, scanKaikki, sortEntries } from "../../../scripts/core/kaikki";
 import { sha256 } from "../../../scripts/core/pins";
 import { fold } from "../spelling";
@@ -111,12 +112,8 @@ export async function keepWiktionary(keys: () => Promise<Iterable<string>>, rewr
   }
   const dump = join(GRC_CACHE, "kaikki-grc.jsonl");
   if (force || !await exists(dump)) {
-    const response = await fetch(KAIKKI_URL, { headers: { "User-Agent": "ClassicsReader/1.0 (grc; build-time fetch)" } });
-    if (!response.ok || !response.body) throw new Error(`${KAIKKI_URL}: HTTP ${response.status}`);
-    await mkdir(GRC_CACHE, { recursive: true });
-    await Bun.write(`${dump}.part`, response);
-    await rename(`${dump}.part`, dump);
-    console.log(`fetched greek/kaikki-grc.jsonl (${Bun.file(dump).size.toLocaleString()} bytes)`);
+    const size = await downloadToFile(dump, KAIKKI_URL, { reader: "greek" });
+    console.log(`fetched greek/kaikki-grc.jsonl (${size.toLocaleString()} bytes)`);
   }
   const text = formatExtract(await extractWiktionary(dump, await keys()));
   const gzip = Bun.gzipSync(new TextEncoder().encode(text), { level: 9 });
