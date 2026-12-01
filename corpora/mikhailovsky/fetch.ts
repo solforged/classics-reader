@@ -1,17 +1,17 @@
-// Downloads the pinned Wikisource raw text (sources.ts) into .cache/sources/mikhailovsky, checks the vendored
-// CoNLL-U files and Wiktionary extract in data/; with --kaikki, rewrites data/wiktionary.jsonl from kaikki.org's
-// Russian dump for the lemmas attested in the vendored CoNLL-U units.
+// Downloads the pinned Wikisource raw text (sources.ts) into .cache/sources/mikhailovsky and checks the vendored
+// CoNLL-U files and the Russian Wiktionary extract (packs/rus/build/wiktionary.ts); with --kaikki, rewrites the extract
+// from kaikki.org's dump for the lemmas of every Russian reader, these units' among them (wiktionaryKeys).
 import { join } from "node:path";
 import { pack } from "../../packs/rus";
 import { UDPIPE } from "../../packs/rus/build/udpipe";
+import { keepExtract } from "../../packs/rus/build/wiktionary";
 import { parseConlluUnit } from "../../scripts/core/conllu";
-import { cacheDir, fetchPinned, keepWiktionary } from "../../scripts/core/fetch";
+import { cacheDir, fetchPinned } from "../../scripts/core/fetch";
 import { readPinned } from "../../scripts/core/pins";
-import { CONLLU_SHA, KAIKKI_URL, SOURCES, WIKTIONARY_SHA } from "./sources";
+import { CONLLU_SHA, SOURCES } from "./sources";
 
 export const CACHE = cacheDir("mikhailovsky");
 export const DATA = join(import.meta.dir, "data");
-export const WIKTIONARY = join(DATA, "wiktionary.jsonl");
 
 /** Extra repaired lemmas (kept in sync with LEMMA_ALIASES in build.ts). */
 export const EXTRA_LEMMAS: readonly string[] = [
@@ -31,7 +31,24 @@ export const EXTRA_LEMMAS: readonly string[] = [
   "патриций",
 ];
 
-if (import.meta.main) {
+/** The folded lemmas of the units and the repaired ones: what the reader needs of Wiktionary. */
+export async function wiktionaryKeys(): Promise<Set<string>> {
+  const keys = new Set<string>();
+  for (const unit of Object.keys(CONLLU_SHA)) {
+    const text = await Bun.file(join(DATA, "conllu", `${unit}.conllu`)).text();
+    for (const par of parseConlluUnit(text, unit, UDPIPE)) {
+      for (const sent of par.sentences) {
+        for (const surf of sent.surfaces) {
+          for (const w of surf.words) keys.add(pack.fold(w.lemma));
+        }
+      }
+    }
+  }
+  for (const alias of EXTRA_LEMMAS) keys.add(pack.fold(alias));
+  return keys;
+}
+
+async function main(): Promise<void> {
   const force = process.argv.includes("--force");
   await fetchPinned({ reader: "mikhailovsky", sources: SOURCES }, force);
   for (const [unit, expected] of Object.entries(CONLLU_SHA)) {
@@ -39,27 +56,7 @@ if (import.meta.main) {
     await readPinned(path, expected, `corpora/mikhailovsky/data/conllu/${unit}.conllu`);
     console.log(`checked corpora/mikhailovsky/data/conllu/${unit}.conllu`);
   }
-  await keepWiktionary({
-    reader: "mikhailovsky",
-    path: WIKTIONARY,
-    sha: WIKTIONARY_SHA,
-    url: KAIKKI_URL,
-    language: "Russian",
-    fold: pack.fold,
-    keys: async () => {
-      const keys = new Set<string>();
-      for (const unit of Object.keys(CONLLU_SHA)) {
-        const text = await Bun.file(join(DATA, "conllu", `${unit}.conllu`)).text();
-        for (const par of parseConlluUnit(text, unit, UDPIPE)) {
-          for (const sent of par.sentences) {
-            for (const surf of sent.surfaces) {
-              for (const w of surf.words) keys.add(pack.fold(w.lemma));
-            }
-          }
-        }
-      }
-      for (const alias of EXTRA_LEMMAS) keys.add(pack.fold(alias));
-      return keys;
-    },
-  }, process.argv.includes("--kaikki"), force);
+  await keepExtract(process.argv.includes("--kaikki"), force);
 }
+
+if (import.meta.main) void main();

@@ -9,13 +9,8 @@
 // Lemmas and morphology: UDPipe 2 (russian-syntagrus-ud-2.17-251125, CC BY-NC-SA 4.0), vendored per section under
 // data/conllu/ (Empiriomonism) and data/tektology/conllu/ (Tektology), pinned by SHA-256 below.
 //
-// Dictionary: Wiktionary's Russian entries (CC BY-SA 4.0 / GFDL) extracted from kaikki.org into data/wiktionary.jsonl
-// (`bun corpora/bogdanov/fetch.ts --kaikki` regenerates the extract from the current dump).
-
-export const KAIKKI_URL = "https://kaikki.org/dictionary/Russian/kaikki.org-dictionary-Russian.jsonl";
-
-/** SHA-256 of data/wiktionary.jsonl. */
-export const WIKTIONARY_SHA = "1033844ae26a6bd0fd65c778ece44ddcb0fc6098392961cceaff475711060702";
+// Dictionary: Wiktionary's Russian entries (CC BY-SA 4.0 / GFDL) extracted from kaikki.org into
+// packs/rus/data/wiktionary.jsonl (`READER=<id> bun run fetch --kaikki` regenerates it from the current dump).
 
 /** Cache path → [URL, SHA-256]. */
 export const SOURCES: Readonly<Record<string, readonly [string, string]>> = {

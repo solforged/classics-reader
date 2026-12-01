@@ -4,26 +4,26 @@
 // record character for character against its UDPipe 2 CoNLL-U (data/conllu/), pairs it with the English of the same
 // record (data/en/<work>.tsv), and attaches the author's footnotes (data/notes/<work>.tsv) in German and English. English
 // rows mark a footnote's place with {<page>-<n>}, which becomes the printed note number in superscript. Every lemma is
-// looked up in Wiktionary's German extract (data/wiktionary.jsonl) and the reader's glossary (lib/glossary.ts).
+// looked up in Wiktionary's German extract (packs/deu/data/wiktionary.jsonl) and the reader's glossary (lib/glossary.ts).
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { pack } from "../../packs/deu";
 import { UDPIPE } from "../../packs/deu/build/udpipe";
+import { readWiktionary } from "../../packs/deu/build/wiktionary";
 import { AnalysisTable } from "../../scripts/core/analyses";
 import { parseConlluUnit, type Sentence } from "../../scripts/core/conllu";
 import { esc } from "../../scripts/core/html";
 import { Concordance, Outputs, statsLine } from "../../scripts/core/outputs";
-import { readPinned } from "../../scripts/core/pins";
 import { parseSourceTsv, parseTsvMap } from "../../scripts/core/source-tsv";
 import type { Piece, Row, SourceUnit, TextUnit, Work } from "../../scripts/core/types";
 import { Wiktionary } from "../../scripts/core/wiktionary";
 import type { Article, DictHit } from "../../src/lib/dict";
 import { parseMorph } from "../../src/lib/morph";
-import { DATA, WIKTIONARY } from "./fetch";
+import { DATA } from "./fetch";
 import { buildGlossary } from "./lib/glossary";
 import { modernKey, normalizeLemma } from "./lib/lemmas";
 import { site } from "./site";
-import { WIKTIONARY_SHA, WORK_SLUGS } from "./sources";
+import { WORK_SLUGS } from "./sources";
 
 /** Minimum share of common German tokens (excluding names and foreign words) that must have a dictionary entry. */
 const MIN_COVERAGE = 0.94;
@@ -34,7 +34,7 @@ const superscript = (n: string): string => [...n].map((d) => SUPERSCRIPT[Number(
 const NOTE_ID = /^(\d+)-(\d+)$/u;
 const NOTE_MARK = /\{(\d+-\d+)\}/gu;
 
-const wiktText = await readPinned(WIKTIONARY, WIKTIONARY_SHA, "data/wiktionary.jsonl");
+const wiktText = await readWiktionary();
 const wikt = new Wiktionary(wiktText, { fold: pack.fold, lemmasOnly: true });
 const wiktFallback = new Wiktionary(wiktText, { fold: pack.fold });
 const glossary = buildGlossary(pack.fold);

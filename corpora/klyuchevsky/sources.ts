@@ -7,8 +7,8 @@
 // Lemmas and morphology: UDPipe 2 (russian-syntagrus-ud-2.17-251125, CC BY-NC-SA 4.0), vendored per lecture under
 // data/conllu/ and pinned by SHA-256 below.
 //
-// Dictionary: Wiktionary's Russian entries (CC BY-SA 4.0 / GFDL) extracted from kaikki.org into data/wiktionary.jsonl
-// (`bun corpora/klyuchevsky/fetch.ts --kaikki` regenerates the extract from the current dump).
+// Dictionary: Wiktionary's Russian entries (CC BY-SA 4.0 / GFDL) extracted from kaikki.org into
+// packs/rus/data/wiktionary.jsonl (`READER=<id> bun run fetch --kaikki` regenerates it from the current dump).
 
 /** Cache path → [URL, SHA-256]. */
 export const SOURCES: Readonly<Record<string, readonly [string, string]>> = {
@@ -27,6 +27,3 @@ export const CONLLU_SHA: Readonly<Record<string, string>> = {
   "lecture-1": "e5784637e9442d4b190c87fdb56efddbdfc60777f5f349bf00751b8fc585d7a0",
   "lecture-2": "1a9bd9fdb1328649403ccc9770ef2d2643233eed6bdba64c6ff878448e058943",
 };
-
-/** SHA-256 of data/wiktionary.jsonl. */
-export const WIKTIONARY_SHA = "237dd7abf55a727a07a625329130d5b8c6fc1b1bdc9cdf7192015ce0b6b6c9e9";

@@ -1,11 +1,12 @@
 // Builds the German classics reader into generated/german/. Run `READER=german bun run fetch` first.
 //
 // Reads each collection's pinned upstream sources, pairs each aligned German text unit against its pinned UDPipe 2
-// CoNLL-U character for character, looks up every lemma in Wiktionary's German extract (data/wiktionary.jsonl) and the
+// CoNLL-U character for character, looks up every lemma in Wiktionary's German extract (packs/deu/data/wiktionary.jsonl) and the
 // corpus glossary (lib/glossary.ts), and writes works, dictionary shards, and lexicon/concordance.
 import { join } from "node:path";
 import { pack } from "../../packs/deu";
 import { UDPIPE } from "../../packs/deu/build/udpipe";
+import { readWiktionary } from "../../packs/deu/build/wiktionary";
 import { AnalysisTable } from "../../scripts/core/analyses";
 import { parseConlluUnit, type Sentence, type Surface } from "../../scripts/core/conllu";
 import { cacheDir } from "../../scripts/core/fetch";
@@ -15,17 +16,17 @@ import type { Piece, Row, SourceUnit, TextUnit, Work } from "../../scripts/core/
 import { Wiktionary } from "../../scripts/core/wiktionary";
 import type { Article, DictHit } from "../../src/lib/dict";
 import { parseMorph } from "../../src/lib/morph";
-import { FAUST1_CONLLU, WIKTIONARY } from "./fetch";
+import { FAUST1_CONLLU } from "./fetch";
 import { alignFaust1 } from "./goethe/lib/faust1";
 import { buildGlossary } from "./lib/glossary";
 import { lookupKeys, normalizeLemma } from "./lib/lemmas";
 import { site } from "./site";
-import { FAUST1_CONLLU_SHA, GOETHE_SOURCES, WIKTIONARY_SHA } from "./sources";
+import { FAUST1_CONLLU_SHA, GOETHE_SOURCES } from "./sources";
 
 /** Minimum share of common German tokens (excluding names and foreign words) that must have a dictionary entry. */
 const MIN_COVERAGE = 0.94;
 
-const wiktText = await readPinned(WIKTIONARY, WIKTIONARY_SHA, "corpora/german/data/wiktionary.jsonl");
+const wiktText = await readWiktionary();
 const wikt = new Wiktionary(wiktText, { fold: pack.fold, lemmasOnly: true });
 const wiktFallback = new Wiktionary(wiktText, { fold: pack.fold });
 const glossary = buildGlossary(pack.fold);

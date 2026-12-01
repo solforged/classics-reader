@@ -6,19 +6,19 @@
 //   en/<slug>.tsv         the English: headings keyed h1, h2, … and rows keyed by their number in the work
 //   notes.tsv             `<slug>:fn<k>`, the author's k-th footnote in the work, in English; `<slug>:<row>`, a
 //                         translator's note on that row
-//   wiktionary.jsonl      kaikki.org's Russian entries for the lemmas (`fetch.ts --kaikki`), pinned in sources.ts
 // Paragraphs over 140 words are cut at sentence ends into rows (marked `continues`, see scripts/core/chunks.ts).
 //
 // To add a work: pin its page (`&oldid=…&action=raw`) in sources.ts and run fetch; list it in corpus.ts (with `fixes`
 // for slips the text shows) and site.ts; run tools/tag.ts <slug> and pin the CoNLL-U; write en/<slug>.tsv and any
-// notes; run `fetch.ts --kaikki` and pin the new extract; then build. The build names whatever is missing.
+// notes; run `fetch.ts --kaikki` and pin the new extract (packs/rus/build/wiktionary.ts); then build. The build names whatever is missing.
 import { join } from "node:path";
 import { pack } from "../../../packs/rus";
 import { UDPIPE } from "../../../packs/rus/build/udpipe";
+import { keepExtract, readWiktionary } from "../../../packs/rus/build/wiktionary";
 import { AnalysisTable } from "../../../scripts/core/analyses";
 import { chunkSection } from "../../../scripts/core/chunks";
 import { parseConlluUnit, type Sentence } from "../../../scripts/core/conllu";
-import { cacheDir, fetchPinned, keepWiktionary } from "../../../scripts/core/fetch";
+import { cacheDir, fetchPinned } from "../../../scripts/core/fetch";
 import { esc } from "../../../scripts/core/html";
 import { Concordance, Outputs, statsLine } from "../../../scripts/core/outputs";
 import { readPinned } from "../../../scripts/core/pins";
@@ -32,7 +32,6 @@ import { parseMorph } from "../../../src/lib/morph";
 import type { ReaderSite } from "../../../src/sites/types";
 import { paragraphsOf, parseWikisource, type WikiText } from "./wikisource";
 
-const KAIKKI_URL = "https://kaikki.org/dictionary/Russian/kaikki.org-dictionary-Russian.jsonl";
 
 export type { GlossaryItem } from "../../../scripts/core/glossary";
 
@@ -53,8 +52,6 @@ export interface WikisourceReader {
   sources: Readonly<Record<string, readonly [string, string]>>;
   /** Work slug → SHA-256 of data/conllu/<slug>.conllu. */
   conllu: Readonly<Record<string, string>>;
-  /** SHA-256 of data/wiktionary.jsonl. */
-  wiktionary: string;
   glossary: readonly GlossaryItem[];
   /** UDPipe lemma → the lemma meant, where SynTagRus lemmatizes a word wrongly. */
   lemmaAliases?: Readonly<Record<string, string>>;
@@ -78,6 +75,20 @@ async function loadConllu(reader: WikisourceReader, slug: string) {
   return parseConlluUnit(await readPinned(join(reader.dir, "data", "conllu", `${slug}.conllu`), sha, `data/conllu/${slug}.conllu`), slug, UDPIPE);
 }
 
+/** The folded lemmas of the reader's works and of its lemma aliases: what it needs of Wiktionary. */
+export async function wiktionaryKeys(reader: WikisourceReader): Promise<Set<string>> {
+  const keys = new Set<string>();
+  for (const work of reader.works) {
+    for (const par of await loadConllu(reader, work.slug)) {
+      for (const sent of par.sentences) {
+        for (const surf of sent.surfaces) for (const w of surf.words) keys.add(pack.fold(w.lemma));
+      }
+    }
+  }
+  for (const lemma of Object.values(reader.lemmaAliases ?? {})) keys.add(pack.fold(lemma));
+  return keys;
+}
+
 /** fetch.ts: downloads the pinned pages and checks the vendored data; `--kaikki` rewrites the Wiktionary extract. */
 export async function fetchReader(reader: WikisourceReader, argv: readonly string[]): Promise<void> {
   const force = argv.includes("--force");
@@ -87,26 +98,7 @@ export async function fetchReader(reader: WikisourceReader, argv: readonly strin
     await loadConllu(reader, work.slug);
     console.log(`checked corpora/${reader.site.id}/data/conllu/${work.slug}.conllu`);
   }
-  await keepWiktionary({
-    reader: reader.site.id,
-    path: join(reader.dir, "data", "wiktionary.jsonl"),
-    sha: reader.wiktionary,
-    url: KAIKKI_URL,
-    language: "Russian",
-    fold: pack.fold,
-    keys: async () => {
-      const keys = new Set<string>();
-      for (const work of reader.works) {
-        for (const par of await loadConllu(reader, work.slug)) {
-          for (const sent of par.sentences) {
-            for (const surf of sent.surfaces) for (const w of surf.words) keys.add(pack.fold(w.lemma));
-          }
-        }
-      }
-      for (const lemma of Object.values(reader.lemmaAliases ?? {})) keys.add(pack.fold(lemma));
-      return keys;
-    },
-  }, argv.includes("--kaikki"), force);
+  await keepExtract(argv.includes("--kaikki"), force);
 }
 
 /** tools/tag.ts: tags the named works (all, without names) and writes their CoNLL-U for pinning. */
@@ -123,7 +115,7 @@ export async function tagReader(reader: WikisourceReader, slugs: readonly string
 /** build.ts: writes generated/<id>/. */
 export async function buildReader(reader: WikisourceReader): Promise<void> {
   const data = join(reader.dir, "data");
-  const wiktText = await readPinned(join(data, "wiktionary.jsonl"), reader.wiktionary, "data/wiktionary.jsonl");
+  const wiktText = await readWiktionary();
   const wikt = new Wiktionary(wiktText, { fold: pack.fold, lemmasOnly: true });
   const wiktFallback = new Wiktionary(wiktText, { fold: pack.fold });
   const glossary = buildGlossary(reader.glossary, pack.fold, "glossary");

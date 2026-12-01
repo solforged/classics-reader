@@ -10,8 +10,8 @@
 // Lemmas and morphology: UDPipe 2 (russian-syntagrus-ud-2.17-251125, CC BY-NC-SA 4.0), vendored per work under
 // data/conllu/ and pinned by SHA-256 below.
 //
-// Dictionary: Wiktionary's Russian entries (CC BY-SA 4.0 / GFDL) extracted from kaikki.org into data/wiktionary.jsonl
-// (`bun corpora/tkachev/fetch.ts --kaikki` regenerates the extract from the current dump).
+// Dictionary: Wiktionary's Russian entries (CC BY-SA 4.0 / GFDL) extracted from kaikki.org into
+// packs/rus/data/wiktionary.jsonl (`READER=<id> bun run fetch --kaikki` regenerates it from the current dump).
 
 /** Cache path → [URL, SHA-256]. */
 export const SOURCES: Readonly<Record<string, readonly [string, string]>> = {
@@ -40,6 +40,3 @@ export const CONLLU_SHA: Readonly<Record<string, string>> = {
   "people-and-revolution": "21bb714f27fd371287fdc6ae6fd75f6b57829c991e17bf49852278d737d97a01",
   "revolutionaries-reactionaries": "4239f6a20ab5a6b44a751ce3b058ce7584703482b85e685b5c66f7d912c261f8",
 };
-
-/** SHA-256 of data/wiktionary.jsonl. */
-export const WIKTIONARY_SHA = "b3006b0f199434c381729e34bb1b0e5aba5de4bfb04a446cc415a638abf7aa23";

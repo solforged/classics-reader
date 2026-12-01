@@ -4,10 +4,11 @@
 // verifies each section's paragraphs character for character against the vendored UDPipe 2 CoNLL-U under data/conllu/,
 // cuts long paragraphs (>140 Russian words) at sentence ends into balanced reader rows (marked `continues` so WorkPage
 // opens only original paragraph starts with ¶), pairs them with data/en/<unit>.tsv and data/notes.tsv, and looks up
-// every lemma in Wiktionary's Russian extract (data/wiktionary.jsonl) and the corpus glossary (lib/glossary.ts).
+// every lemma in Wiktionary's Russian extract (packs/rus/data/wiktionary.jsonl) and the corpus glossary (lib/glossary.ts).
 import { join } from "node:path";
 import { pack } from "../../packs/rus";
 import { UDPIPE } from "../../packs/rus/build/udpipe";
+import { readWiktionary } from "../../packs/rus/build/wiktionary";
 import { AnalysisTable } from "../../scripts/core/analyses";
 import { chunkSection } from "../../scripts/core/chunks";
 import { parseConlluUnit, type Sentence } from "../../scripts/core/conllu";
@@ -19,18 +20,18 @@ import type { Piece, Row, SourceUnit, TextUnit, Work } from "../../scripts/core/
 import { Wiktionary } from "../../scripts/core/wiktionary";
 import type { Article, DictHit } from "../../src/lib/dict";
 import { parseMorph } from "../../src/lib/morph";
-import { CACHE, DATA, WIKTIONARY } from "./fetch";
+import { CACHE, DATA } from "./fetch";
 import { buildGlossary } from "./lib/glossary";
 import { parseWikiEssay } from "./lib/wiki";
 import { site } from "./site";
-import { CONLLU_SHA, SOURCES, WIKTIONARY_SHA } from "./sources";
+import { CONLLU_SHA, SOURCES } from "./sources";
 
 /** Minimum share of common Russian tokens (excluding names and foreign words) that must have a dictionary entry. */
 const MIN_COVERAGE = 0.94;
 
 const rawWiki = await readPinned(join(CACHE, "geroi-i-tolpa.wiki"), SOURCES["geroi-i-tolpa.wiki"]![1], "geroi-i-tolpa.wiki");
 const essay = parseWikiEssay(rawWiki);
-const wiktText = await readPinned(WIKTIONARY, WIKTIONARY_SHA, "data/wiktionary.jsonl");
+const wiktText = await readWiktionary();
 const wikt = new Wiktionary(wiktText, { fold: pack.fold, lemmasOnly: true });
 const wiktFallback = new Wiktionary(wiktText, { fold: pack.fold });
 const glossary = buildGlossary(pack.fold);
