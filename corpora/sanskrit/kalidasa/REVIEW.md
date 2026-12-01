@@ -23,4 +23,6 @@ The second pass fixed many construals. For example, at 1.6 "who takes what shape
 ## Recommendations
 
 - Name the edition DCS follows, or collate the text against Hultzsch (1911) or Mallinātha's vulgate, before citing verse numbers.
-- The same reader takes more DCS texts with no new code. Each needs an entry in `sources.ts` `DCS_FILES`, a work in `site.ts`, and its English. Candidates are Kālidāsa's *Kumārasaṃbhava*, the *Yogasūtra*, Aśvaghoṣa's *Buddhacarita* and the *Hitopadeśa*.
+- The same reader takes more DCS texts with no new code. Each needs an entry in `sources.ts` `DCS_FILES`, a work in `site.ts`, and its English. Candidates are the other cantos of the *Kumārasaṃbhava*, Aśvaghoṣa's *Buddhacarita* and the *Hitopadeśa*. DCS's *Yogasūtra* is not ready: its files skip sūtras (1.41–43, 1.45) and number book 4 differently from the standard text.
+
+The fifth canto of the *Kumārasaṃbhava* has its own notes: [REVIEW-kumarasambhava-5.md](REVIEW-kumarasambhava-5.md).
