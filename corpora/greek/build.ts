@@ -8,12 +8,12 @@ import { pack as greek } from "../../packs/grc";
 import { lookUpLemmas } from "../../packs/grc/build/lookup";
 import { ParadigmBuilder } from "../../packs/grc/build/paradigms";
 import { LSJ_PARTS, lsjFile } from "../../packs/grc/build/sources";
-import { parseExtract } from "../../packs/grc/build/wiktionary";
+import { parseExtract, readWiktionary } from "../../packs/grc/build/wiktionary";
 import type { GreekParadigm } from "../../packs/grc/paradigm";
 import { Concordance, Outputs, statsLine } from "../../scripts/core/outputs";
 import { sourceUnits, type Work } from "../../scripts/core/types";
 import { COLLECTIONS } from "./collections";
-import { cached, labelled, readWiktionary } from "./common";
+import { cached, labelled } from "./common";
 import { site } from "./site";
 
 /**

@@ -11,10 +11,6 @@
 //
 // The Middle Liddell and the LSJ are the Ancient Greek readers' shared pins (packs/grc/build/sources.ts), fetched into
 // their cache.
-//
-// Wiktionary's Ancient Greek entries (CC BY-SA 4.0), as extracted by kaikki.org, give the inflection tables: the build
-// reads an extract kept in data/wiktionary.jsonl.gz, its text pinned here; `bun corpora/septuagint/fetch.ts --kaikki`
-// rewrites it from the dump in the Ancient Greek reader's cache for the lemmas of the text.
 
 export const LXX_MORPH_COMMIT = "c91f6b1e8fb3ba37df701e6ae31f675ace71a2b2";
 const LXX_MORPH = `https://raw.githubusercontent.com/OpenScriptorium/lxx-morph/${LXX_MORPH_COMMIT}/db/seeds/lxx_morph`;
@@ -321,6 +317,3 @@ export const SOURCES: Readonly<Record<string, readonly [string, string, string?]
 
 /** Wikisource's revision of a book's page, for the Sources page. */
 export const wikisourceRevision = (file: string): number | undefined => WIKISOURCE_PAGES[file]?.[0];
-
-/** SHA-256 of the text of data/wiktionary.jsonl.gz. */
-export const WIKTIONARY_SHA = "cdac9b854fa72a6c3f31b84185948ccec7c998df2b69758566bd7f17500237d2";

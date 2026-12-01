@@ -1,52 +1,35 @@
 // Downloads the Greek New Testament edition's pinned sources (sources.ts) into .cache/sources/greeknt, and the
 // dictionaries it shares with the Ancient Greek reader into that reader's cache, .cache/sources/greek. Checks the
-// Wiktionary extract kept in data/; with --kaikki, rewrites it for the lemmas of the text from kaikki.org's Ancient
-// Greek dump in the Ancient Greek reader's cache, streaming the dump there first if it is missing.
-import { exists, mkdir, rename } from "node:fs/promises";
+// Wiktionary extract the Ancient Greek readers share (packs/grc/data); with --kaikki, rewrites it for the lemmas of all
+// of them (packs/grc/build/wiktionary.ts). Exports this edition's lemmas for that rewrite.
 import { join } from "node:path";
-import { GRC_BIBLE_DICTIONARIES, GRC_CACHE } from "../../packs/grc/build/sources";
-import { extractWiktionary, formatExtract, KAIKKI_URL } from "../../packs/grc/build/wiktionary";
-import { cacheDir, fetchPinned } from "../../scripts/core/fetch";
-import { sha256 } from "../../scripts/core/pins";
+import { GRC_BIBLE_DICTIONARIES } from "../../packs/grc/build/sources";
+import { keepWiktionary } from "../../packs/grc/build/wiktionary";
+import { cacheDir, fetchPinned, sharedWiktionaryKeys } from "../../scripts/core/fetch";
 import { BOOKS } from "./books";
 import { readBook } from "./lib/tischendorf";
-import {  MIRRORS, SOURCES, tischendorfFile, WIKTIONARY_SHA } from "./sources";
+import { MIRRORS, SOURCES, tischendorfFile } from "./sources";
 
 export const CACHE = cacheDir("greeknt");
-/** The Wiktionary extract kept in the repository, gzipped; WIKTIONARY_SHA pins its text. */
-export const WIKTIONARY = join(import.meta.dir, "data", "wiktionary.jsonl.gz");
-export const readWiktionary = async (): Promise<string> =>
-  new TextDecoder().decode(Bun.gunzipSync(await Bun.file(WIKTIONARY).bytes()));
 
-if (import.meta.main) {
+/** The lemmas of the text, for the Ancient Greek readers' shared Wiktionary extract. */
+export async function wiktionaryKeys(): Promise<Set<string>> {
+  const lemmas = new Set<string>();
+  for (const book of BOOKS) {
+    for (const word of readBook(await Bun.file(join(CACHE, tischendorfFile(book.file))).text(), book.file)) lemmas.add(word.lemma);
+  }
+  return lemmas;
+}
+
+/**
+ * The downloads and the extract's check or rewrite. Not awaited at the top level: the rewrite imports every Ancient
+ * Greek reader's fetch.ts (sharedWiktionaryKeys), this one included, which must have finished evaluating by then.
+ */
+async function main(): Promise<void> {
   const force = process.argv.includes("--force");
   await fetchPinned({ reader: "greeknt", sources: SOURCES, mirrors: MIRRORS }, force);
   await fetchPinned({ reader: "greek", sources: GRC_BIBLE_DICTIONARIES }, force);
-  if (process.argv.includes("--kaikki")) {
-    const dump = join(GRC_CACHE, "kaikki-grc.jsonl");
-    if (force || !await exists(dump)) {
-      const response = await fetch(KAIKKI_URL, { headers: { "User-Agent": "ClassicsReader/1.0 (greeknt; build-time fetch)" } });
-      if (!response.ok || !response.body) throw new Error(`${KAIKKI_URL}: HTTP ${response.status}`);
-      await mkdir(GRC_CACHE, { recursive: true });
-      await Bun.write(`${dump}.part`, response);
-      await rename(`${dump}.part`, dump);
-      console.log(`fetched greek/kaikki-grc.jsonl (${Bun.file(dump).size.toLocaleString()} bytes)`);
-    }
-    const lemmas = new Set<string>();
-    for (const book of BOOKS) {
-      for (const word of readBook(await Bun.file(join(CACHE, tischendorfFile(book.file))).text(), book.file)) lemmas.add(word.lemma);
-    }
-    const text = formatExtract(await extractWiktionary(dump, lemmas));
-    const gzip = Bun.gzipSync(new TextEncoder().encode(text), { level: 9 });
-    await mkdir(join(import.meta.dir, "data"), { recursive: true });
-    await Bun.write(WIKTIONARY, gzip);
-    const sha = sha256(text);
-    console.log(`wrote corpora/greeknt/data/wiktionary.jsonl.gz (${Buffer.byteLength(text).toLocaleString()} bytes, ` +
-      `${gzip.length.toLocaleString()} gzipped), SHA-256 of the text ${sha}`);
-    if (sha !== WIKTIONARY_SHA) console.log("the extract changed: set WIKTIONARY_SHA in corpora/greeknt/sources.ts");
-  } else {
-    const actual = sha256(await readWiktionary());
-    if (actual !== WIKTIONARY_SHA) throw new Error(`corpora/greeknt/data/wiktionary.jsonl.gz: SHA-256 ${actual}, expected ${WIKTIONARY_SHA}`);
-    console.log("checked greeknt/data/wiktionary.jsonl.gz");
-  }
+  await keepWiktionary(() => sharedWiktionaryKeys("grc"), process.argv.includes("--kaikki"), force);
 }
+
+if (import.meta.main) void main();
