@@ -305,6 +305,8 @@ export interface CatalogWork {
   title: string;
   english: string;
   levels: readonly CitationLevel[];
+  /** The work's heading on its reader's contents page; given for a collection's works, so the page groups them before download. */
+  group?: string;
 }
 
 /** A heading within a catalogue section; one without a title shows its readers without a heading. */
