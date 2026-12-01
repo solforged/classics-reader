@@ -11,7 +11,8 @@ const AESCHYLUS: GlauxTextCollection = {
   works: aeschylus.works.map((info) => ({
     info, glaux: glauxFile(info.slug as AeschylusWork), english: join(import.meta.dir, `${info.slug}.en.md`), verse: true,
   })),
-  // GLAUx's lemmas the dictionaries do not list, by the lemma they list (n-s---fg- is a tag in the lemma's place, Ag. 950).
+  // GLAUx's lemmas the dictionaries do not list, by the lemma they list (n-s---fg- is a tag in the lemma's place, Ag. 950;
+  // κυπτός is Perseus's misprint of κρυπτός, Cho. 773).
   LEMMA_FIXES: {
     "ἵκταρ": "ἴκταρ",
     "βρεσβύς": "πρέσβυς",
@@ -20,6 +21,9 @@ const AESCHYLUS: GlauxTextCollection = {
     "προσβλώσκω": "προσμολεῖν",
     "n-s---fg-": "ξένος",
     "μελάγκερος": "μελάγκερως",
+    "προσείδομαι": "προσέοικα",
+    "πυρδαῆτις": "πυρδαής",
+    "κυπτός": "κρυπτός",
   },
   NO_ENTRY: {
     "ἀτλησικάρδιος": "“of unenduring heart” (Ag. 430): the LSJ lists only τλησικάρδιος",
@@ -27,6 +31,12 @@ const AESCHYLUS: GlauxTextCollection = {
     "παραμάω": "“heap up beside” (Ag. 986): a compound of ἀμάω neither dictionary lists",
     "ἐπεγχύδην": "“poured in, without stint” (Ag. 1137, ἐπεγχύδαν): neither dictionary lists it",
     "δυσφροίμιος": "“of ill prelude” (Ag. 1216): neither dictionary lists it",
+    "πανάρκετος": "“all-sufficing” (Cho. 70, παναρκέτας): neither dictionary lists it",
+    "χρυσόκμητος": "“wrought of gold” (Cho. 617): neither dictionary lists it",
+    "ἐπεικότως": "“fittingly” (Cho. 628): an adverb from the perfect of ἐπέοικε, which neither dictionary lists",
+    "θετοσκυθρωπός": "“with a put-on scowl” (Cho. 738): neither dictionary lists it",
+    "ὀξυχρεκτός": "“shrill-struck” (Cho. 822, ὀξύκρεκτον): neither dictionary lists it",
+    "ἀνεπίμομφος": "“blameless” (Cho. 830): the LSJ lists only ἐπίμομφος",
   },
 };
 
