@@ -82,10 +82,10 @@ const kalidasa: Collection = {
   info: {
     id: "kalidasa",
     title: "Kālidāsa",
-    subtitle: "Meghadūta · Kumārasaṃbhava",
+    subtitle: "Meghadūta · Kumārasaṃbhava · Ṛtusaṃhāra",
     notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
   },
-  groups: ["Meghadūta", "Kumārasaṃbhava"],
+  groups: ["Meghadūta", "Kumārasaṃbhava", "Ṛtusaṃhāra"],
   credits: "",
   works: [...[
     { part: 1, title: "Pūrvamegha", english: "The cloud’s journey", summary: "A yakṣa, exiled for a year to Rāmagiri and parted from his wife, sees a " +
@@ -128,7 +128,30 @@ const kalidasa: Collection = {
     group: "Kumārasaṃbhava",
     levels: [{ name: "Canto" }, { name: "Verse" }],
     sources: SOURCES,
-  }],
+  }, ...[
+    { canto: 1, season: "Grīṣma", english: "Summer", summary: "The fierce sun, nights cooled by moonlight and pools, lovers on " +
+      "palace roofs; then the forest in drought: panting deer and elephants, snakes sheltering under peacocks, and forest fire." },
+    { canto: 2, season: "Varṣā", english: "The rains", summary: "The monsoon comes like a king with thunder for drums: clouds, " +
+      "lightning, swollen rivers running to the sea, dancing peacocks, and travellers’ wives pining for their husbands." },
+    { canto: 3, season: "Śarad", english: "Autumn", summary: "Autumn comes like a bride, dressed in kāśa flowers and lotuses: " +
+      "clear skies and rivers, geese, ripening rice, moonlit nights, and the beauty of women borrowed from the season." },
+    { canto: 4, season: "Hemanta", english: "Early winter", summary: "The cold season: ripening rice, frost on the lotus pools, " +
+      "women who put away their summer ornaments, and lovers’ marks seen in the morning." },
+    { canto: 5, season: "Śiśira", english: "Late winter", summary: "The coldest season: closed windows, fires and sunshine, " +
+      "heavy cloaks and aloe smoke, long nights and the warmth of lovers." },
+    { canto: 6, season: "Vasanta", english: "Spring", summary: "Spring as the warrior Kāma: mango blossom for arrows, a string of " +
+      "bees, the koel’s call, flowering aśoka and kiṃśuka, and the lovers whom the season overthrows." },
+  ].map(({ canto, season, english, summary }): WorkInfo => ({
+    slug: `rtusamhara-${canto}`,
+    abbr: `ṚtuS ${canto}`,
+    title: `Ṛtusaṃhāra, canto ${canto} (${season})`,
+    english,
+    summary,
+    collection: "kalidasa",
+    group: "Ṛtusaṃhāra",
+    levels: [{ name: "Canto" }, { name: "Verse" }],
+    sources: SOURCES,
+  }))],
 };
 
 const bhartrhari: Collection = {
@@ -378,7 +401,7 @@ export const site: ReaderSite = {
   name: "Classical Sanskrit",
   shortName: "Sanskrit",
   eyebrow: "Vyāsa · Vālmīki · Kālidāsa · Aśvaghoṣa · Nāgārjuna · Bhāravi · Bhartṛhari · Amaru · Bilhaṇa · Jayadeva · Nārāyaṇa · Somadeva",
-  lede: "Classical Sanskrit poetry with facing English: the opening of the story of Nala and Damayantī from the <i>Mahābhārata</i>; the first two cantos of Vālmīki’s <i>Rāmāyaṇa</i>, Nārada’s story of Rāma and the birth of poetry from grief; Kālidāsa’s <i>Meghadūta</i>, the cloud messenger, and the third and fifth cantos of his <i>Kumārasaṃbhava</i>, the burning of Kāma and Pārvatī’s penance; " +
+  lede: "Classical Sanskrit poetry with facing English: the opening of the story of Nala and Damayantī from the <i>Mahābhārata</i>; the first two cantos of Vālmīki’s <i>Rāmāyaṇa</i>, Nārada’s story of Rāma and the birth of poetry from grief; Kālidāsa’s <i>Meghadūta</i>, the cloud messenger, and the third and fifth cantos of his <i>Kumārasaṃbhava</i>, the burning of Kāma and Pārvatī’s penance, and the six cantos of the <i>Ṛtusaṃhāra</i>, the round of the seasons ascribed to him; " +
     "the third and thirteenth cantos of Aśvaghoṣa’s <i>Buddhacarita</i>, in which the prince first sees old age, sickness and death, and defeats Māra; the twenty-fourth and twenty-fifth chapters of Nāgārjuna’s <i>Mūlamadhyamakakārikā</i>, on emptiness, the noble truths and nirvāṇa; the first canto of Bhāravi’s <i>Kirātārjunīya</i>, in which Draupadī goads Yudhiṣṭhira to war; " +
     "Bhartṛhari’s <i>Nītiśataka</i>, a hundred verses on worldly wisdom; the <i>Amaruśataka</i>, a hundred verses on love; Bilhaṇa’s <i>Caurapañcāśikā</i>, fifty stanzas of a secret love remembered; the first canto of Jayadeva’s <i>Gītagovinda</i>; the introduction to Nārāyaṇa’s <i>Hitopadeśa</i>, the book of fables; and the first chapter of Somadeva’s <i>Kathāsaritsāgara</i>, the ocean of story. " +
     "Click any Sanskrit word for its lemma, grammar and dictionary entry, including the words joined by sandhi or in compounds. " +
