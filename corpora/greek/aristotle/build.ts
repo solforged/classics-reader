@@ -9,19 +9,22 @@ import { formatCite } from "../../../src/lib/cite";
 import type { WorkInfo } from "../../../src/sites/types";
 import { analysis, cached, countLemma, type CollectionBuild } from "../common";
 import { align, crasis, segments } from "../lib/glaux";
-import { NOTE_MARK, parseEnglishBekker, parseGreekBekker, parseGreekChapters, type Block, type Section } from "../lib/prose";
+import { NOTE_MARK, parseEnglish, parseEnglishBekker, parseGreek, parseGreekBekker, parseGreekChapters, type Block, type Section } from "../lib/prose";
 import { cut, fixText, textOf, type Part, type Span, type Word } from "../lib/text";
 import { ANNOTATION } from "./annotation";
 import { parseKenyon } from "./kenyon";
 import { aristotle } from "./site";
-import { ATH_POL_FILES, rackhamFiles } from "./sources";
+import { ATH_POL_FILES, perseusFiles } from "./sources";
 
 const PUNCTUATION = /[ ,.;·:!?—–'’‘“”«»()…〈〉†-]/gu;
 
-/** NE books that open mid-Bekker-page (carried over from the end of the previous book). */
+/** Books that open mid-Bekker-page (carried over from the end of the previous book). */
 const OPENING_PAGE: Readonly<Record<string, string>> = {
   "nicomachean-ethics-2": "1103a",
   "nicomachean-ethics-7": "1145a",
+  "metaphysics-14": "1087a",
+  "rhetoric-2": "1377b",
+  "rhetoric-3": "1403b",
 };
 
 const garbled = (token: AgdtWord): boolean =>
@@ -40,16 +43,20 @@ interface TreatiseSpec {
   files: { greek: string; english: string; glaux: string };
   noteKey: string;
   works: WorkInfo[];
-  bekker: boolean;
+  mode: "bekker" | "chapters" | "sections";
 }
 
 function treatises(): TreatiseSpec[] {
   const byGroup = (group: string) => aristotle.works.filter((w) => w.group === group);
   return [
-    { id: "politics", files: rackhamFiles("politics"), noteKey: "rk", works: byGroup("Politics"), bekker: true },
-    { id: "athenian-constitution", files: ATH_POL_FILES, noteKey: "kn", works: byGroup("Constitution of the Athenians"), bekker: false },
-    { id: "nicomachean-ethics", files: rackhamFiles("nicomachean-ethics"), noteKey: "rk", works: byGroup("Nicomachean Ethics"), bekker: true },
-    { id: "eudemian-ethics", files: rackhamFiles("eudemian-ethics"), noteKey: "rk", works: byGroup("Eudemian Ethics"), bekker: true },
+    { id: "politics", files: perseusFiles("politics", "rackham.xml"), noteKey: "rk", works: byGroup("Politics"), mode: "bekker" },
+    { id: "athenian-constitution", files: ATH_POL_FILES, noteKey: "kn", works: byGroup("Constitution of the Athenians"), mode: "chapters" },
+    { id: "nicomachean-ethics", files: perseusFiles("nicomachean-ethics", "rackham.xml"), noteKey: "rk", works: byGroup("Nicomachean Ethics"), mode: "bekker" },
+    { id: "eudemian-ethics", files: perseusFiles("eudemian-ethics", "rackham.xml"), noteKey: "rk", works: byGroup("Eudemian Ethics"), mode: "bekker" },
+    { id: "metaphysics", files: perseusFiles("metaphysics"), noteKey: "tr", works: byGroup("Metaphysics"), mode: "bekker" },
+    { id: "rhetoric", files: perseusFiles("rhetoric"), noteKey: "fr", works: byGroup("Rhetoric"), mode: "bekker" },
+    { id: "poetics", files: perseusFiles("poetics"), noteKey: "fy", works: byGroup("Poetics"), mode: "sections" },
+    { id: "economics", files: perseusFiles("economics"), noteKey: "ar", works: byGroup("Economics"), mode: "bekker" },
   ];
 }
 
@@ -107,16 +114,20 @@ export async function build(only?: readonly string[]): Promise<CollectionBuild> 
     }[] = [];
 
     for (const info of treatise.works) {
-      const book = treatise.bekker ? info.slug.slice(info.slug.lastIndexOf("-") + 1) : undefined;
+      const book = treatise.mode === "bekker" ? info.slug.slice(info.slug.lastIndexOf("-") + 1) : undefined;
       const openingPage = OPENING_PAGE[info.slug] ?? "";
-      const greek = treatise.bekker
-        ? parseGreekBekker(greekXml, book!, `${info.abbr} (Greek)`, openingPage)
-        : parseGreekChapters(greekXml, `${info.abbr} (Greek)`);
-      const english = treatise.bekker
-        ? parseEnglishBekker(englishRaw, book!, `${info.abbr} (English)`, openingPage)
-        : parseKenyon(englishRaw, `${info.abbr} (English)`);
+      const greek = treatise.mode === "bekker"
+        ? parseGreekBekker(greekXml, book, `${info.abbr} (Greek)`, openingPage)
+        : treatise.mode === "sections"
+          ? parseGreek(greekXml, undefined, `${info.abbr} (Greek)`)
+          : parseGreekChapters(greekXml, `${info.abbr} (Greek)`);
+      const english = treatise.mode === "bekker"
+        ? parseEnglishBekker(englishRaw, book, `${info.abbr} (English)`, openingPage)
+        : treatise.mode === "sections"
+          ? parseEnglish(englishRaw, undefined, `${info.abbr} (English)`)
+          : parseKenyon(englishRaw, `${info.abbr} (English)`);
       const rowId = (s: { chapter: string; section: string }): string =>
-        (treatise.bekker ? `${book}.${s.section}` : s.chapter);
+        (treatise.mode === "bekker" ? `${book}.${s.section}` : treatise.mode === "sections" ? `${s.chapter}.${s.section}` : s.chapter);
 
       if (greek.length !== english.length) {
         throw new Error(`${info.abbr}: Greek has ${greek.length} rows, English has ${english.length}`);
@@ -175,12 +186,13 @@ export async function build(only?: readonly string[]): Promise<CollectionBuild> 
       if (words[w]!.deleted) counts.deleted++;
       if (!given.length) return [];
       const key = `${words[w]!.at} ${surface}`;
-      const patches = TAG_PATCHES[key];
+      const patchKey = given.length === 1 && given[0]!.at in TAG_PATCHES ? given[0]!.at : key;
+      const patches = TAG_PATCHES[patchKey];
       // Mutilated papyrus fragments bordering lacunae in Ath. Pol. 67–68 (GLAUx marks them postag="z" or lemma="G").
       const papyrusFragment = treatise.id === "athenian-constitution" && given.length === 1 && !patches
         && (given[0]!.postag[0] === "z" || (!given[0]!.lemma && given[0]!.postag === "---------"));
       if (patches?.length === 0 || papyrusFragment) {
-        if (patches?.length === 0) used.patches.add(key);
+        if (patches?.length === 0) used.patches.add(patchKey);
         return [];
       }
       const divided = given.slice(1).every((token) => token.form.startsWith("-")) || given.some(crasis);
@@ -189,7 +201,7 @@ export async function build(only?: readonly string[]): Promise<CollectionBuild> 
       const tokens = broken ? [{ ...given[0]!, form: surface }] : given;
       if (patches) {
         if (patches.length !== tokens.length) throw new Error(`${key}: ${patches.length} patches for ${tokens.length} tokens`);
-        used.patches.add(key);
+        used.patches.add(patchKey);
       }
       counts.words++;
       if (broken) counts.broken++;
@@ -274,6 +286,6 @@ export async function build(only?: readonly string[]): Promise<CollectionBuild> 
       `tokens: ${counts.tokens} in ${counts.words} printed words (${counts.divided} divided by GLAUx, ${counts.crasis} of them crases; ` +
       `${counts.broken} broken by GLAUx and joined), ` +
       `${counts.patched} patched, ${counts.garbled} names lemmatized by their printed form, ${counts.deleted} deleted by the editor; ` +
-      `Rackham’s & Kenyon’s notes: ${counts.notes}`],
+      `translator notes: ${counts.notes}`],
   };
 }

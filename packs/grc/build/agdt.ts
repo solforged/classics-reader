@@ -107,7 +107,7 @@ const PRONOUN_TYPE: Readonly<Record<string, string>> = {
   // GLAUx (Epictetus)
   "δεῖνα": "Ind", "ποσός": "Ind",
   // GLAUx (Aristotle)
-  "οἱοσδήποτε": "Ind",
+  "οἱοσδήποτε": "Ind", "τηλικόσδε": "Dem",
 };
 /** Subordinating conjunctions; any conjunction AGDT attaches as AuxC is one too. */
 const SUBORDINATORS: Readonly<Record<string, true>> = Object.fromEntries([
