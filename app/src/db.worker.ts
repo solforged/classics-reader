@@ -1093,6 +1093,40 @@ function buildOutline(
 }
 
 // ---------------------------------------------------------------------------------------------------------------
+// OPFS acquisition
+
+const OPFS_POOL_OPTIONS = {
+  name: "opfs-sahpool",
+  directory: "/classics-reader-v1",
+  initialCapacity: 12,
+  // A failed init (handles still held by another page) must neither delete the pool's files nor stay cached, so
+  // acquisition can be retried. `forceReinitIfPreviouslyFailed` is missing from the library's typings.
+  preserveOnInitFailure: true,
+  forceReinitIfPreviouslyFailed: true,
+};
+
+/** Waits between acquisition attempts (~2.5 s in total) for another page to let go of the sync access handles. */
+const OPFS_LOCK_BACKOFF_MS = [100, 200, 400, 800, 1000];
+
+/** Chromium and Firefox report a held handle as NoModificationAllowedError, WebKit as InvalidStateError. */
+function isOpfsLockError(err: unknown): boolean {
+  const msg = err instanceof Error ? `${err.name}: ${err.message}` : String(err);
+  return /InvalidStateError|NoModificationAllowedError|AccessHandle|lock|already open|in use/i.test(msg);
+}
+
+async function withLockRetry<T>(acquire: () => Promise<T>): Promise<T> {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await acquire();
+    } catch (err) {
+      const delay = OPFS_LOCK_BACKOFF_MS[attempt];
+      if (delay === undefined || !isOpfsLockError(err)) throw err;
+      await new Promise((resolve) => setTimeout(resolve, delay));
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------------------------------------------
 // RPC handlers
 
 const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0]) => Promise<ReturnType<WorkerMethods[K]>> | ReturnType<WorkerMethods[K]> } = {
@@ -1100,20 +1134,13 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     if (!sqlite3) {
       sqlite3 = await sqlite3InitModule();
       try {
-        poolUtil = await sqlite3.installOpfsSAHPoolVfs({
-          name: "opfs-sahpool",
-          directory: "/classics-reader-v1",
-          initialCapacity: 12,
-        });
+        poolUtil = await withLockRetry(() => sqlite3.installOpfsSAHPoolVfs(OPFS_POOL_OPTIONS));
         cachedOpfsFiles = null;
         userDb = new poolUtil.OpfsSAHPoolDb("/user.db");
         storageMode = "opfs";
         storageReason = undefined;
       } catch (err) {
-        const msg = err instanceof Error ? `${err.name}: ${err.message}` : String(err);
-        storageReason = /NoModificationAllowedError|AccessHandle|lock|already open|in use/i.test(msg)
-          ? "locked"
-          : "unsupported";
+        storageReason = isOpfsLockError(err) ? "locked" : "unsupported";
         console.warn("[classics-reader] OPFS unavailable, using in-memory storage:", err);
         poolUtil = null;
         cachedOpfsFiles = null;
@@ -1133,6 +1160,37 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
       latestProgress: recentProgress[0] ?? null,
       recentProgress,
     };
+  },
+
+  /** `pagehide`: hand the OPFS handles to the next page. See "Page lifecycle" below. */
+  pauseStorage(): void {
+    if (!poolUtil) {
+      openStorageGate();
+      return;
+    }
+    for (const file of [...openPacks.keys()]) closePackDb(file);
+    userDb.close();
+    try {
+      poolUtil.pauseVfs();
+    } catch (err) {
+      console.warn("[classics-reader] could not release OPFS handles:", err);
+    }
+  },
+
+  /** `pageshow` from the back/forward cache: take the handles back, or fail the parked RPCs if another page kept them. */
+  async resumeStorage(): Promise<void> {
+    const pool = poolUtil;
+    if (!pool || !storageGate) return;
+    try {
+      await withLockRetry(() => pool.unpauseVfs());
+      cachedOpfsFiles = null;
+      userDb = new pool.OpfsSAHPoolDb("/user.db");
+    } catch (err) {
+      const reason = err instanceof Error ? `${err.name}: ${err.message}` : String(err);
+      openStorageGate(new Error(`Offline storage could not be reacquired (${reason})`));
+      throw err;
+    }
+    openStorageGate();
   },
 
   async installReader({ reader, language, packsBaseUrl, onlyInstalled }): Promise<InstalledPackRecord[]> {
@@ -3160,7 +3218,30 @@ let exclusiveTail: Promise<void> = Promise.resolve();
 let activeShared = 0;
 let sharedDrainedResolve: (() => void) | null = null;
 
-async function runExclusive<T>(work: () => Promise<T> | T): Promise<T> {
+// Page lifecycle. OPFS sync access handles are exclusive, and WebKit keeps a page that was navigated away from
+// (workers included) in its back/forward cache, so the departed page's handles would lock the next page or tab
+// out of storage. The client therefore sends pauseStorage on `pagehide`: every DB is closed and the SAH pool is
+// paused, which releases its handles. A page restored from the cache sends resumeStorage on `pageshow`, which
+// reacquires them and reopens user.db (pack DBs reopen lazily). RPCs arriving in between wait on `storageGate`,
+// which closes when pauseStorage arrives (not when it runs) so they park outside the exclusive chain that
+// resumeStorage needs. A failed resume leaves the gate rejected: every RPC then reports it.
+let storageGate: Promise<void> | null = null;
+let settleStorageGate: ((failure?: Error) => void) | null = null;
+
+function closeStorageGate(): void {
+  if (storageGate) return;
+  storageGate = new Promise<void>((resolve, reject) => {
+    settleStorageGate = (failure) => (failure ? reject(failure) : resolve());
+  });
+  storageGate.catch(() => {});
+}
+
+function openStorageGate(failure?: Error): void {
+  settleStorageGate?.(failure);
+  if (!failure) storageGate = null;
+}
+
+async function chainExclusive<T>(work: () => Promise<T> | T): Promise<T> {
   const prev = exclusiveTail;
   let release!: () => void;
   exclusiveTail = new Promise<void>((r) => { release = r; });
@@ -3175,8 +3256,19 @@ async function runExclusive<T>(work: () => Promise<T> | T): Promise<T> {
   }
 }
 
+async function runExclusive<T>(work: () => Promise<T> | T): Promise<T> {
+  if (storageGate) await storageGate;
+  return chainExclusive(work);
+}
+
 async function runWithGate<T>(method: WorkerMethodName, work: () => Promise<T> | T): Promise<T> {
-  if (EXCLUSIVE_METHODS.has(method)) return runExclusive(work);
+  if (method === "pauseStorage") {
+    closeStorageGate();
+    return chainExclusive(work);
+  }
+  if (method === "resumeStorage") return chainExclusive(work);
+  if (storageGate) await storageGate;
+  if (EXCLUSIVE_METHODS.has(method)) return chainExclusive(work);
   if (method === "installReader" || method === "installCollection") return work();
   await exclusiveTail;
   activeShared++;
