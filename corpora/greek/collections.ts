@@ -7,6 +7,8 @@ import { SOURCES as ARISTOTLE } from "./aristotle/sources";
 import type { CollectionBuild } from "./common";
 import * as epictetus from "./epictetus/build";
 import { SOURCES as EPICTETUS } from "./epictetus/sources";
+import * as euripides from "./euripides/build";
+import { SOURCES as EURIPIDES } from "./euripides/sources";
 import * as herodotus from "./herodotus/build";
 import { SOURCES as HERODOTUS } from "./herodotus/sources";
 import * as hesiod from "./hesiod/build";
@@ -50,6 +52,7 @@ export const COLLECTIONS: readonly CollectionSource[] = [
   { id: "hymns", sources: HYMNS, lemmas: hymns.lemmas, build: hymns.build },
   { id: "pindar", sources: PINDAR, lemmas: pindar.lemmas, build: pindar.build },
   { id: "sophocles", sources: SOPHOCLES, lemmas: sophocles.lemmas, build: sophocles.build },
+  { id: "euripides", sources: EURIPIDES, lemmas: euripides.lemmas, build: euripides.build },
   { id: "herodotus", sources: HERODOTUS, lemmas: herodotus.lemmas, build: herodotus.build },
   { id: "thucydides", sources: THUCYDIDES, lemmas: thucydides.lemmas, build: thucydides.build },
   { id: "xenophon", sources: XENOPHON, lemmas: xenophon.lemmas, build: xenophon.build },
