@@ -12,17 +12,17 @@ import { DodsonLexicon } from "../../packs/grc/build/equivalents";
 import { lookUpLemmas } from "../../packs/grc/build/lookup";
 import { ParadigmBuilder } from "../../packs/grc/build/paradigms";
 import { robinsonMorph } from "../../packs/grc/build/robinson";
+import { GRC_CACHE, LSJ_PARTS, lsjFile } from "../../packs/grc/build/sources";
 import { parseExtract } from "../../packs/grc/build/wiktionary";
 import type { GreekParadigm } from "../../packs/grc/paradigm";
 import { AnalysisTable } from "../../scripts/core/analyses";
 import { parseKjvNt } from "../../scripts/core/kjv";
 import { Concordance, Outputs, statsLine } from "../../scripts/core/outputs";
 import type { Row, TextUnit, Work } from "../../scripts/core/types";
-import { LSJ_PARTS, lsjFile } from "../greek/sources";
 import { JOINED, OMITTED, RENUMBER, RENUMBERED } from "./alignment";
 import { NO_ENTRY } from "./annotation";
 import { BOOKS } from "./books";
-import { CACHE, GREEK_CACHE, readWiktionary } from "./fetch";
+import { CACHE, readWiktionary } from "./fetch";
 import { readBook, versePieces, type TischWord } from "./lib/tischendorf";
 import { site } from "./site";
 import { tischendorfFile } from "./sources";
@@ -138,7 +138,7 @@ for (const [lemma, numbers] of strongs) {
   own.set(lemma, { entries: { dodson: found.map((entry) => entry.article) }, gloss: glosses.join("; ") });
 }
 const { records, glosses, summary } = await lookUpLemmas({
-  lemmaTokens, read: (rel) => Bun.file(join(GREEK_CACHE, rel)).text(), homeric: new Set(), noEntry: NO_ENTRY,
+  lemmaTokens, read: (rel) => Bun.file(join(GRC_CACHE, rel)).text(), homeric: new Set(), noEntry: NO_ENTRY,
   minCoverage: MIN_COVERAGE, names: true, own,
   files: { liddell: "middle-liddell.xml", lsj: lsjFile, lsjParts: LSJ_PARTS },
 });

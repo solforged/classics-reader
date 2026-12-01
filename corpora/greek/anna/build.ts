@@ -4,6 +4,7 @@
 // row is a chapter, beside Dawes's English of it (lib/dawes.ts).
 import { join } from "node:path";
 import { AnalysisTable } from "../../../scripts/core/analyses";
+import { sha256 } from "../../../scripts/core/pins";
 import type { Piece, Row, SourceUnit, TextUnit, Work } from "../../../scripts/core/types";
 import { formatCite } from "../../../src/lib/cite";
 import type { WorkInfo } from "../../../src/sites/types";
@@ -154,7 +155,7 @@ async function readConllu(slug: string): Promise<Map<string, Token[]>> {
   const file = Bun.file(conlluFile(slug));
   if (!await file.exists()) throw new Error(`data/${slug}.conllu is missing: run bun corpora/greek/anna/tools/tag.ts`);
   const text = await file.text();
-  const sha = new Bun.CryptoHasher("sha256").update(text).digest("hex");
+  const sha = sha256(text);
   if (sha !== CONLLU_SHA[slug]) throw new Error(`data/${slug}.conllu: SHA-256 ${sha}, expected ${CONLLU_SHA[slug] ?? "none"} (sources.ts CONLLU_SHA)`);
   const chapters = new Map<string, Token[]>();
   let sentence = "";

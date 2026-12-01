@@ -11,6 +11,9 @@
 import { formatEntries, parseEntries, scanKaikki, sortEntries } from "../../../scripts/core/kaikki";
 import { fold } from "../spelling";
 
+/** kaikki.org's dump of the English Wiktionary's Ancient Greek entries. */
+export const KAIKKI_URL = "https://kaikki.org/dictionary/Ancient%20Greek/kaikki.org-dictionary-AncientGreek.jsonl";
+
 export interface WiktForm {
   form: string;
   tags: string[];

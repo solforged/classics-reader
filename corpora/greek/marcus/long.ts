@@ -4,13 +4,13 @@
 // paragraphs: prose, or verse (a quotation set apart in a {{center block}} or {{left block}}, or lines broken by
 // <br>). Long's footnotes (<ref>) become the section's notes in HTML, marked in its text by NOTE_MARK.
 import { NOTE_MARK, type Block, type Section } from "../lib/prose";
+import { esc } from "../../../scripts/core/html";
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"] as const;
 
 /** Marks standing for structure while the wikitext is read. */
 const MARK = { verse: "\u0003", verseEnd: "\u0004", note: "\uE010", noteEnd: "\uE011", br: "\u0006" } as const;
 
-const esc = (text: string): string => text.replace(/&/gu, "&amp;").replace(/</gu, "&lt;").replace(/>/gu, "&gt;");
 
 /** Straight quotation marks made curly: a double mark opens after a space, a dash or an opening bracket; a single mark is an apostrophe. */
 const curly = (text: string): string =>

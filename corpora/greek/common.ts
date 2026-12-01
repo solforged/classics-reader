@@ -4,11 +4,11 @@
 import { join } from "node:path";
 import { pack as greek } from "../../packs/grc";
 import { agdtMorph, type AgdtWord } from "../../packs/grc/build/agdt";
-import { ROOT } from "../../scripts/core/outputs";
+import { GRC_CACHE } from "../../packs/grc/build/sources";
 import type { Analysis, Work } from "../../scripts/core/types";
 
 /** The reader's cache: the dictionaries and the Wiktionary dump, and each collection's sources under its id. */
-export const CACHE = join(ROOT, ".cache", "sources", "greek");
+export const CACHE = GRC_CACHE;
 
 /**
  * The Wiktionary extract kept in the repository (fetch.ts --kaikki rewrites it), gzipped: the tables of every

@@ -4,33 +4,30 @@
 // Greek dump in the Ancient Greek reader's cache, streaming the dump there first if it is missing.
 import { exists, mkdir, rename } from "node:fs/promises";
 import { join } from "node:path";
-import { extractWiktionary, formatExtract } from "../../packs/grc/build/wiktionary";
+import { GRC_BIBLE_DICTIONARIES, GRC_CACHE } from "../../packs/grc/build/sources";
+import { extractWiktionary, formatExtract, KAIKKI_URL } from "../../packs/grc/build/wiktionary";
 import { cacheDir, fetchPinned } from "../../scripts/core/fetch";
+import { sha256 } from "../../scripts/core/pins";
 import { BOOKS } from "./books";
 import { readBook } from "./lib/tischendorf";
-import { DICTIONARIES, KAIKKI_URL, MIRRORS, SOURCES, tischendorfFile, WIKTIONARY_SHA } from "./sources";
+import {  MIRRORS, SOURCES, tischendorfFile, WIKTIONARY_SHA } from "./sources";
 
 export const CACHE = cacheDir("greeknt");
-/** The Ancient Greek reader's cache, which holds the dictionaries and the Wiktionary dump. */
-export const GREEK_CACHE = cacheDir("greek");
-
 /** The Wiktionary extract kept in the repository, gzipped; WIKTIONARY_SHA pins its text. */
 export const WIKTIONARY = join(import.meta.dir, "data", "wiktionary.jsonl.gz");
 export const readWiktionary = async (): Promise<string> =>
   new TextDecoder().decode(Bun.gunzipSync(await Bun.file(WIKTIONARY).bytes()));
 
-const sha256 = (text: string): string => new Bun.CryptoHasher("sha256").update(text).digest("hex");
-
 if (import.meta.main) {
   const force = process.argv.includes("--force");
   await fetchPinned({ reader: "greeknt", sources: SOURCES, mirrors: MIRRORS }, force);
-  await fetchPinned({ reader: "greek", sources: DICTIONARIES }, force);
+  await fetchPinned({ reader: "greek", sources: GRC_BIBLE_DICTIONARIES }, force);
   if (process.argv.includes("--kaikki")) {
-    const dump = join(GREEK_CACHE, "kaikki-grc.jsonl");
+    const dump = join(GRC_CACHE, "kaikki-grc.jsonl");
     if (force || !await exists(dump)) {
       const response = await fetch(KAIKKI_URL, { headers: { "User-Agent": "ClassicsReader/1.0 (greeknt; build-time fetch)" } });
       if (!response.ok || !response.body) throw new Error(`${KAIKKI_URL}: HTTP ${response.status}`);
-      await mkdir(GREEK_CACHE, { recursive: true });
+      await mkdir(GRC_CACHE, { recursive: true });
       await Bun.write(`${dump}.part`, response);
       await rename(`${dump}.part`, dump);
       console.log(`fetched greek/kaikki-grc.jsonl (${Bun.file(dump).size.toLocaleString()} bytes)`);

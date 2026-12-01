@@ -7,6 +7,7 @@
 import { pack as greek } from "../../packs/grc";
 import { lookUpLemmas } from "../../packs/grc/build/lookup";
 import { ParadigmBuilder } from "../../packs/grc/build/paradigms";
+import { LSJ_PARTS, lsjFile } from "../../packs/grc/build/sources";
 import { parseExtract } from "../../packs/grc/build/wiktionary";
 import type { GreekParadigm } from "../../packs/grc/paradigm";
 import { Concordance, Outputs, statsLine } from "../../scripts/core/outputs";
@@ -14,7 +15,6 @@ import { sourceUnits, type Work } from "../../scripts/core/types";
 import { COLLECTIONS } from "./collections";
 import { cached, labelled, readWiktionary } from "./common";
 import { site } from "./site";
-import { LSJ_PARTS, lsjFile } from "./sources";
 
 /**
  * Share of tokens whose lemma must have a dictionary entry. Names may have none: most of Pindar's victors, their kin

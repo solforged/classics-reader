@@ -9,6 +9,7 @@ import { pack as greek } from "../index";
 import { looseKey, unaccent } from "../spelling";
 import { bareKey, HeadwordIndex, type Found } from "./headwords";
 import { headwordForm, parseAutenrieth, parseLiddell, parseLsj, type LexiconEntry } from "./lexica";
+import { esc } from "../../../scripts/core/html";
 
 const LSJ_ENTRIES = 116_497;
 /** Longest LSJ article kept, in characters of senses (the LSJ's entry for ἐπί alone is 100 KB). */
@@ -62,7 +63,6 @@ interface Lookup {
 
 const plain = (html: string): string =>
   html.replace(/<[^>]+>/gu, "").replace(/&lt;/gu, "<").replace(/&gt;/gu, ">").replace(/&amp;/gu, "&").replace(/\s+/gu, " ").trim();
-const esc = (text: string): string => text.replace(/&/gu, "&amp;").replace(/</gu, "&lt;").replace(/>/gu, "&gt;");
 /** A gloss that only sends the reader elsewhere ("see μάλα", "= ἕλωρ, Il. 1.4"): what it says and the word it names. */
 const REFERENCE = /^((?:see|=|v\.|Sup\. of|Comp\. of|poet\. form of)\s+([\p{Script=Greek}\u0345]+))/u;
 /** A NO_ENTRY value that merely states absence from the lexica rather than giving a gloss. */

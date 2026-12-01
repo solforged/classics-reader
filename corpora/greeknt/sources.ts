@@ -5,16 +5,14 @@
 // book. The King James Version (Project Gutenberg #10) and Jeffrey Dodson's lexicon of the Greek New Testament
 // (public domain; CC0 in the Biblical Humanities repository's TEI) are the Codex Marianus edition's files and pins.
 //
-// The Middle Liddell and the LSJ are the Ancient Greek reader's pins, fetched into its cache, which both readers read.
+// The Middle Liddell and the LSJ are the Ancient Greek readers' shared pins (packs/grc/build/sources.ts), fetched into
+// their cache.
 //
 // Wiktionary's Ancient Greek entries (CC BY-SA 4.0), as extracted by kaikki.org, give the inflection tables: the build
 // reads an extract kept in data/wiktionary.jsonl.gz, its text pinned here; `bun corpora/greeknt/fetch.ts --kaikki`
 // rewrites it from the dump in the Ancient Greek reader's cache for the lemmas of the text.
-import { SOURCES as GREEK } from "../greek/sources";
 import { MIRRORS as SLAVONIC_MIRRORS, SOURCES as SLAVONIC } from "../slavonic/sources";
 import { BOOKS } from "./books";
-
-export { KAIKKI_URL } from "../greek/sources";
 
 export const TISCHENDORF_COMMIT = "795f2f4f9fe7cb98bf8736b0c5cb59c43aa9c32e";
 const TISCHENDORF = `https://raw.githubusercontent.com/morphgnt/tischendorf-data/${TISCHENDORF_COMMIT}/word-per-line/2.8/Unicode`;
@@ -63,11 +61,6 @@ export const SOURCES: Readonly<Record<string, readonly [string, string]>> = {
 };
 
 export const MIRRORS: Readonly<Record<string, readonly string[]>> = { "kjv.txt": SLAVONIC_MIRRORS["kjv.txt"]! };
-
-/** The Ancient Greek reader's dictionaries this reader shows, by their path under that reader's cache. */
-export const DICTIONARIES: Readonly<Record<string, readonly [string, string]>> = Object.fromEntries(
-  Object.entries(GREEK).filter(([rel]) => rel !== "autenrieth.xml"),
-);
 
 /** SHA-256 of the text of data/wiktionary.jsonl.gz. */
 export const WIKTIONARY_SHA = "1ad9a50115193d220987ff964dcde7a158bae6262b595e3c99d7b8f91e755509";
