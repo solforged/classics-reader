@@ -266,8 +266,13 @@ function openFigureLightbox(opts: {
   </div>`;
   document.body.append(dlg);
 
-  const cleanup = () => dlg.remove();
-  dlg.addEventListener("close", cleanup);
+  const onRoute = () => dlg.close();
+  dlg.addEventListener("close", () => {
+    window.removeEventListener("hashchange", onRoute);
+    dlg.remove();
+  });
+  // Back or a link leaves the page the plate belongs to.
+  window.addEventListener("hashchange", onRoute);
   dlg.addEventListener("click", (e) => {
     if (e.target === dlg) dlg.close();
   });

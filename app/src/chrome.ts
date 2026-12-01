@@ -482,6 +482,7 @@ export function openCommandPalette(): void {
 
   const close = () => {
     document.removeEventListener("keydown", onKey);
+    window.removeEventListener("hashchange", close);
     backdrop.remove();
   };
 
@@ -753,6 +754,8 @@ export function openCommandPalette(): void {
     if (e.target === backdrop) close();
   });
   document.addEventListener("keydown", onKey);
+  // A route change (Back, a link) leaves the page the palette was opened on.
+  window.addEventListener("hashchange", close);
   renderList();
   input.focus();
 }
@@ -879,6 +882,7 @@ export function openStorageModal(): void {
 
   const close = () => {
     document.removeEventListener("keydown", onKey);
+    window.removeEventListener("hashchange", close);
     backdrop.remove();
   };
   const onKey = (e: KeyboardEvent) => {
@@ -889,6 +893,8 @@ export function openStorageModal(): void {
     if (e.target === backdrop) close();
   });
   document.addEventListener("keydown", onKey);
+  // Back or a link leaves the page; removing a pack re-renders the same route and keeps the modal open.
+  window.addEventListener("hashchange", close);
   renderInner();
   document.body.append(backdrop);
 }
