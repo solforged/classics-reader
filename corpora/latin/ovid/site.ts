@@ -1,4 +1,4 @@
-// Ovid: books 6, 7, 10 and 11 of the Metamorphoses, in Latin (Magnus's text with LASLA's annotation) beside the reader's
+// Ovid: books 6, 7, 10, 11 and 14 of the Metamorphoses, in Latin (Magnus's text with LASLA's annotation) beside the reader's
 // own English, an episode or speech per row.
 import type { Collection } from "../../../src/sites/types";
 
@@ -68,6 +68,21 @@ export const ovid: Collection = {
     summary: "The Thracian women tear Orpheus apart and his head sings down the Hebrus; Bacchus grants Midas the golden " +
       "touch and Apollo gives him ass’s ears; Peleus wins Thetis; Ceyx drowns at sea, and Alcyone, warned in a dream, " +
       "finds his body and both become kingfishers; Aesacus becomes a diving bird.",
+    collection: "ovid",
+    group: GROUPS[0],
+    levels: [{ name: "Book" }, { name: "Line" }],
+    sources: {
+      la: "Magnus (1892); annotation LASLA (CC BY-NC-SA 4.0)",
+      en: "The reader’s own draft (AI-assisted, 2026)",
+    },
+  }, {
+    slug: "metamorphoses-14",
+    abbr: "Ov. Met. 14",
+    title: "Metamorphoses, book 14",
+    english: "Scylla, Circe, Aeneas, Pomona and Vertumnus",
+    summary: "Glaucus asks Circe for help with Scylla, and Circe turns her into a monster. Aeneas sails on past Carthage " +
+      "and Cumae, where the Sibyl tells her story; Macareus tells of Circe and of Picus and Canens. Aeneas wins his war " +
+      "in Latium and becomes a god; Vertumnus woos Pomona; Romulus is taken up to heaven.",
     collection: "ovid",
     group: GROUPS[0],
     levels: [{ name: "Book" }, { name: "Line" }],

@@ -21,6 +21,7 @@ const BOOK_SPANS: Partial<Record<OvidBook, { from: string; to?: string }>> = {
   7: { from: "iamque fretum Minyae Pagasaea puppe secabant", to: "carmine dum tali siluas animosque ferarum" },
   10: { from: "inde per inmensum croceo uelatus amictu" },
   11: { from: "carmine dum tali siluas animosque ferarum", to: "iamque Giganteis iniectam faucibus aetnen" },
+  14: { from: "iamque Giganteis iniectam faucibus aetnen" },
 };
 
 /** Perseus's misprints of Magnus's text, by "book.line": [as printed, as Magnus has it]. */
