@@ -5,8 +5,8 @@ import type { Dictionary } from "../../src/lang/types";
 export const DICTIONARIES: readonly Dictionary[] = [
   {
     id: "kyoto",
-    title: "In the Analects",
-    fullTitle: "Glosses in the Kyoto University Treebank, with the number of occurrences in the Analects",
+    title: "In this text",
+    fullTitle: "Glosses in the Kyoto University Treebank, with occurrence counts in this text",
     style: "glosses",
     corpusOnly: true,
   },
