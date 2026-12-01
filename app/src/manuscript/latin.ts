@@ -131,7 +131,7 @@ function aeneidBookNum(slug?: string): number {
 function resolveLatinSection(col?: string, slug?: string): "augustan" | "republic" | "ravenna" | "scholastic" | "index" {
   if (col === "aquinas" || slug?.startsWith("summa-") || slug?.startsWith("de-ente") || slug?.startsWith("de-principiis")) return "scholastic";
   if (col === "boethius" || slug?.startsWith("consolation")) return "ravenna";
-  if (col === "lucretius" || col === "cicero" || col === "seneca" || slug?.startsWith("in-catilinam") || slug === "de-senectute" || slug === "de-amicitia" || slug?.startsWith("epistula")) return "republic";
+  if (col === "lucretius" || col === "catullus" || col === "cicero" || col === "seneca" || slug?.startsWith("in-catilinam") || slug === "de-senectute" || slug === "de-amicitia" || slug?.startsWith("epistula")) return "republic";
   if (col === "vergil" || col === "horace" || slug?.startsWith("aeneid") || slug?.startsWith("odes")) return "augustan";
   return "index";
 }
