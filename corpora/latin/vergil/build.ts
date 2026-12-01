@@ -1,6 +1,6 @@
 // Aligns Greenough's Latin of the Aeneid to LASLA by line and to Williams's English by paragraph, one work per book;
-// builds the Eclogues from Greenough's Latin and LASLA beside the reader's own English (lib/translated.ts), each
-// eclogue a passage aligned to LASLA's tokens of the same eclogue.
+// builds the Eclogues and Georgics 4 from Greenough's Latin and LASLA beside the reader's own English
+// (lib/translated.ts), each eclogue or book a passage aligned to LASLA's tokens of the same eclogue or book.
 import { join } from "node:path";
 import type { LatinAnnotator } from "../../../packs/lat/build/annotate";
 import { laslaWords, readLasla, repairLasla, type LaslaWord } from "../../../packs/lat/build/lasla";
@@ -12,41 +12,59 @@ import { AENEID_BOOKS, aeneidFile } from "../sources";
 import { alignBook, OMITTED, READINGS, SHIFTED, UNEVEN } from "./alignment";
 import { parseEnglish, parseLatin, type LatinLine } from "./lib/perseus";
 import { vergil } from "./site";
-import { ECLOGUES_LASLA, ECLOGUES_LATIN } from "./sources";
+import { ECLOGUES_LASLA, ECLOGUES_LATIN, GEORGICS_LATIN, georgicsLasla } from "./sources";
 
 const read = cached("vergil");
 
+/** A work in the reader's own English: its Latin and LASLA files, Perseus's division of it, and the misprints fixed. */
+interface Translated {
+  slug: string;
+  latin: string;
+  lasla: string;
+  /** Perseus's division ("poem" for an eclogue), and which of them the work holds, if not all. */
+  subtype: string;
+  only?: string;
+  /** Misprints in Perseus's transcription of Greenough, by "division.line": [as Perseus has it, as printed]. */
+  fixes: Readonly<Record<string, readonly [string, string]>>;
+}
+
+const TRANSLATED: readonly Translated[] = [
+  {
+    slug: "eclogues", latin: ECLOGUES_LATIN, lasla: ECLOGUES_LASLA, subtype: "poem",
+    fixes: {
+      "2.24": ["Aracimtho", "Aracyntho"],
+      "7.3": ["Trhyrsis", "Thyrsis"],
+      "8.5": ["Illonis", "Damonis"],
+      "9.1": ["te, Moeri", "Quo te, Moeri"],
+      "9.39": ["`huc", "huc"],
+    },
+  },
+  { slug: "georgics-4", latin: GEORGICS_LATIN, lasla: georgicsLasla(4), subtype: "book", only: "4", fixes: {} },
+];
+
 /**
- * LASLA cites the Eclogues by "Ecloga_3,Versus_12", read as a book of lines. Its refrain at 8.28a, which Greenough does
- * not print, is read as the line before it, as packs/lat/build/lasla.ts reads only numbers.
+ * A work's LASLA source. LASLA cites the Eclogues by "Ecloga_3,Versus_12", read as a book of lines; its refrain at
+ * 8.28a, which Greenough does not print, is read as the line before it, as packs/lat/build/lasla.ts reads only numbers.
  */
-const eclogueSource = async (): Promise<string> => repairLasla((await read(ECLOGUES_LASLA))
+const translatedSource = async (work: Translated): Promise<string> => repairLasla((await read(work.lasla))
   .replace(/\bEcloga_(?=\d)/gu, "Liber_")
   .replace(/Versus_(\d+)[a-z]+(?=[|\t])/gu, "Versus_$1")).source;
 
-/** Misprints in Perseus's transcription of Greenough's Eclogues, by "eclogue.line": [as Perseus has it, as printed]. */
-const ECLOGUE_FIXES: Readonly<Record<string, readonly [string, string]>> = {
-  "2.24": ["Aracimtho", "Aracyntho"],
-  "7.3": ["Trhyrsis", "Thyrsis"],
-  "8.5": ["Illonis", "Damonis"],
-  "9.1": ["te, Moeri", "Quo te, Moeri"],
-  "9.39": ["`huc", "huc"],
-};
-
-async function buildEclogues(annotator: LatinAnnotator): Promise<{ work: Work; summary: string }> {
-  const source = await eclogueSource();
+async function buildOwn(work: Translated, annotator: LatinAnnotator): Promise<{ work: Work; summary: string }> {
+  const source = await translatedSource(work);
   const lasla = readLasla(source);
   const fixed = new Set<string>();
-  const passages = perseusDivisions(await read(ECLOGUES_LATIN), "poem").map(({ n, lines }): Passage => {
+  const divisions = perseusDivisions(await read(work.latin), work.subtype).filter(({ n }) => !work.only || n === work.only);
+  const passages = divisions.map(({ n, lines }): Passage => {
     const tokens = lasla.filter((line) => line.book === Number(n)).flatMap((line) => line.tokens);
-    if (!tokens.length) throw new Error(`Eclogue ${n}: LASLA has no such eclogue`);
-    return { prefix: n, tokens, lines: fixMisprints(n, lines, ECLOGUE_FIXES, fixed) };
+    if (!tokens.length) throw new Error(`${work.slug} ${n}: LASLA has no such ${work.subtype}`);
+    return { prefix: n, tokens, lines: fixMisprints(n, lines, work.fixes, fixed) };
   });
-  const unfixed = Object.keys(ECLOGUE_FIXES).filter((key) => !fixed.has(key));
-  if (unfixed.length) throw new Error(`Eclogues: ECLOGUE_FIXES not used: ${unfixed.join(", ")}`);
-  if (new Set(lasla.map((line) => line.book)).size !== passages.length) throw new Error("Eclogues: LASLA's eclogues are not Greenough's");
-  const info = vergil.works.find((work) => work.slug === "eclogues")!;
-  return buildTranslated({ info, passages, laslaSource: source, english: join(import.meta.dir, "eclogues.en.md"), noteKey: "tr" }, annotator);
+  const unfixed = Object.keys(work.fixes).filter((key) => !fixed.has(key));
+  if (unfixed.length) throw new Error(`${work.slug}: misprint fixes not used: ${unfixed.join(", ")}`);
+  if (new Set(lasla.map((line) => line.book)).size !== passages.length) throw new Error(`${work.slug}: LASLA's divisions are not Greenough's`);
+  const info = vergil.works.find(({ slug }) => slug === work.slug)!;
+  return buildTranslated({ info, passages, laslaSource: source, english: join(import.meta.dir, `${work.slug}.en.md`), noteKey: "tr" }, annotator);
 }
 
 /** LASLA's books, repaired from the whole poem: Aeneid 7 never has the quando of its quandoquidem alone. */
@@ -58,7 +76,8 @@ async function readBooks(): Promise<string[]> {
 }
 
 export async function words(): Promise<LaslaWord[]> {
-  return [...laslaWords(await eclogueSource()), ...(await readBooks()).flatMap(laslaWords)];
+  const own = await Promise.all(TRANSLATED.map(translatedSource));
+  return [...own.flatMap(laslaWords), ...(await readBooks()).flatMap(laslaWords)];
 }
 
 /** A paragraph's Latin lines as units of consecutive lines: Greenough prints 10.717–718 before 714–716. */
@@ -79,9 +98,13 @@ export async function build(annotator: LatinAnnotator): Promise<CollectionBuild>
   const williams = await read("williams.xml");
   const books = await readBooks();
   const used = new Set<string>();
-  const eclogues = await buildEclogues(annotator);
-  const works: Work[] = [eclogues.work];
-  const summary: string[] = [eclogues.summary];
+  const works: Work[] = [];
+  const summary: string[] = [];
+  for (const work of TRANSLATED) {
+    const built = await buildOwn(work, annotator);
+    works.push(built.work);
+    summary.push(built.summary);
+  }
   for (let book = 1; book <= AENEID_BOOKS; book++) {
     const cards = parseLatin(greenough, book);
     const english = parseEnglish(williams, book);
