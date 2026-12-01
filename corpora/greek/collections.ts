@@ -21,6 +21,8 @@ import * as plato from "./plato/build";
 import { SOURCES as PLATO } from "./plato/sources";
 import * as plutarch from "./plutarch/build";
 import { SOURCES as PLUTARCH } from "./plutarch/sources";
+import * as sophocles from "./sophocles/build";
+import { SOURCES as SOPHOCLES } from "./sophocles/sources";
 import * as thucydides from "./thucydides/build";
 import { SOURCES as THUCYDIDES } from "./thucydides/sources";
 import * as xenophon from "./xenophon/build";
@@ -40,6 +42,7 @@ export const COLLECTIONS: readonly CollectionSource[] = [
   { id: "homer", sources: HOMER, lemmas: homer.lemmas, build: homer.build },
   { id: "hesiod", sources: HESIOD, lemmas: hesiod.lemmas, build: hesiod.build },
   { id: "pindar", sources: PINDAR, lemmas: pindar.lemmas, build: pindar.build },
+  { id: "sophocles", sources: SOPHOCLES, lemmas: sophocles.lemmas, build: sophocles.build },
   { id: "herodotus", sources: HERODOTUS, lemmas: herodotus.lemmas, build: herodotus.build },
   { id: "thucydides", sources: THUCYDIDES, lemmas: thucydides.lemmas, build: thucydides.build },
   { id: "xenophon", sources: XENOPHON, lemmas: xenophon.lemmas, build: xenophon.build },
