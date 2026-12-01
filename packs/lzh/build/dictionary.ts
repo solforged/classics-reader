@@ -5,6 +5,7 @@ import type { Article, DictHit } from "../../../src/lib/dict";
 import { describeMorph, glossText } from "../morph";
 import type { UnihanChar } from "./unihan";
 import { type WiktEntry, wiktionaryArticle, wiktionaryReadings } from "./wiktionary";
+import { esc } from "../../../scripts/core/html";
 
 /** What the treebank says about one lemma. */
 export interface LemmaUse {
@@ -21,7 +22,6 @@ export interface Lookups {
   unihan: ReadonlyMap<string, UnihanChar>;
 }
 
-const esc = (text: string): string => text.replace(/&/gu, "&amp;").replace(/</gu, "&lt;").replace(/>/gu, "&gt;");
 const TONED = /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜńňǹḿ]/u;
 const byCount = <T,>(map: ReadonlyMap<T, number>): T[] => [...map].sort((a, b) => b[1] - a[1]).map(([key]) => key);
 

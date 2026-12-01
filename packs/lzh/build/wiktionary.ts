@@ -5,6 +5,7 @@
 import type { Article, ArticleSection, Sense } from "../../../src/lib/dict";
 import { readPinned } from "../../../scripts/core/pins";
 import { WIKTIONARY, WIKTIONARY_SHA } from "./sources";
+import { esc } from "../../../scripts/core/html";
 
 export interface WiktSense {
   glosses?: string[];
@@ -46,7 +47,6 @@ export function parseWiktionary(source: string): Map<string, WiktEntry[]> {
   return out;
 }
 
-const esc = (text: string): string => text.replace(/&/gu, "&amp;").replace(/</gu, "&lt;").replace(/>/gu, "&gt;");
 
 /** Senses of other Chinese languages and registers than a reader of the classics needs. */
 const MODERN = [

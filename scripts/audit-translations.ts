@@ -36,11 +36,11 @@ import { extractVolume, layouts as FRENCH_LAYOUTS } from "../corpora/french-hist
 import { UDPIPE as RUSSIAN } from "../packs/rus/build/udpipe";
 import { parseChapterConllu as parseClassicalChineseConllu } from "../packs/lzh/build/stanza";
 import { parseKyotoDocs } from "../packs/lzh/build/kyoto";
-import { PARTS as DAODEJING_PARTS } from "../corpora/daodejing/sources";
-import { CHAPTERS as HANFEIZI_CHAPTERS } from "../corpora/hanfeizi/sources";
-import { CHAPTERS as ZHUANGZI_CHAPTERS } from "../corpora/zhuangzi/sources";
-import { segmentStratagem as segmentZhanguoce } from "../corpora/zhanguoce/lib/rows";
-import { STRATAGEMS as ZHANGUOCE_STRATAGEMS } from "../corpora/zhanguoce/sources";
+import { PARTS as DAODEJING_PARTS } from "../corpora/chinese/daodejing/sources";
+import { CHAPTERS as HANFEIZI_CHAPTERS } from "../corpora/chinese/hanfeizi/sources";
+import { CHAPTERS as ZHUANGZI_CHAPTERS } from "../corpora/chinese/zhuangzi/sources";
+import { segmentStratagem as segmentZhanguoce } from "../corpora/chinese/zhanguoce/lib/rows";
+import { STRATAGEMS as ZHANGUOCE_STRATAGEMS } from "../corpora/chinese/zhanguoce/sources";
 import { chunkSection } from "./core/chunks";
 import { parseConlluUnit } from "./core/conllu";
 import { ROOT } from "./core/outputs";
@@ -1210,7 +1210,7 @@ function auditClassicalChineseCorpus(opts: {
   slugs: readonly string[];
 }): CheckResult {
   const errors: string[] = [];
-  const dataDir = join(ROOT, "corpora", opts.id, "data");
+  const dataDir = join(ROOT, "corpora", "chinese", opts.id, "data");
   const validRows = new Set<string>();
   let totalRows = 0;
   let totalHan = 0;
@@ -1290,12 +1290,12 @@ function auditClassicalChineseCorpus(opts: {
 /** Audit Zhanguoce (Kyoto UD + AI-assisted English & notes). */
 function auditZhanguoce(strictCache: boolean): CheckResult {
   const errors: string[] = [];
-  const dataDir = join(ROOT, "corpora", "zhanguoce", "data");
-  const kyotoPath = join(ROOT, ".cache", "sources", "zhanguoce", "kyoto-zhanguoce.conllu");
+  const dataDir = join(ROOT, "corpora", "chinese", "zhanguoce", "data");
+  const kyotoPath = join(ROOT, ".cache", "sources", "chinese", "zhanguoce", "kyoto.conllu");
   const kyotoByDoc = existsSync(kyotoPath)
     ? new Map(parseKyotoDocs(readFileSync(kyotoPath, "utf-8")).map((d) => [d.id, d]))
     : null;
-  if (!kyotoByDoc && strictCache) errors.push("Zhanguoce: missing .cache/sources/zhanguoce/kyoto-zhanguoce.conllu");
+  if (!kyotoByDoc && strictCache) errors.push("Zhanguoce: missing .cache/sources/chinese/zhanguoce/kyoto.conllu");
 
   const validRows = new Set<string>();
   let totalRows = 0;

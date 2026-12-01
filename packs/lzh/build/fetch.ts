@@ -3,13 +3,11 @@
 // addresses of packs/lzh/build/sources.ts.
 import { exists, mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { cacheDir, fetchPinned } from "../../../scripts/core/fetch";
+import { cacheDir, fetchPinned, stream } from "../../../scripts/core/fetch";
 import { ROOT } from "../../../scripts/core/outputs";
 import { readPinned, sha256 } from "../../../scripts/core/pins";
 import { fold } from "../spelling";
 import { KAIKKI_CHINESE_URL, KYOTO_FILES, kyotoUrl, WIKTIONARY, WIKTIONARY_SHA } from "./sources";
-
-const userAgent = (reader: string) => `ClassicsReader/1.0 (${reader}; static parallel-text reader; build-time fetch)`;
 
 /** The documents of a text in the treebank, and the cache file that keeps them. */
 export interface KyotoExtract {
@@ -123,8 +121,6 @@ export async function keepChineseWiktionary(reader: string, rewrite: boolean, ke
     return;
   }
   const wanted = await keys();
-  const response = await fetch(KAIKKI_CHINESE_URL, { headers: { "User-Agent": userAgent(reader) } });
-  if (!response.ok || !response.body) throw new Error(`${KAIKKI_CHINESE_URL}: HTTP ${response.status}`);
   const decoder = new TextDecoder();
   const kept: string[] = [];
   let lines = 0;
@@ -135,7 +131,7 @@ export async function keepChineseWiktionary(reader: string, rewrite: boolean, ke
     const entry = JSON.parse(line) as RawEntry;
     if (wanted.has(entry.word) || wanted.has(fold(entry.word))) kept.push(reduceChineseEntry(entry));
   };
-  for await (const chunk of response.body) {
+  for await (const chunk of stream(KAIKKI_CHINESE_URL, { reader })) {
     const parts = (rest + decoder.decode(chunk, { stream: true })).split("\n");
     rest = parts.pop()!;
     for (const line of parts) take(line);

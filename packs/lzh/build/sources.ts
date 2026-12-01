@@ -1,5 +1,5 @@
-// Pinned sources every Classical Chinese reader shares: the Kyoto University Treebank for Classical Chinese, the Unicode
-// Unihan database, and the Wikisource and kaikki.org addresses the texts and Wiktionary entries come from. Each file is
+// Pinned sources every Classical Chinese reader shares: the Kyoto University Treebank for Classical Chinese, and the
+// Wikisource and kaikki.org addresses the texts and Wiktionary entries come from. Each file is
 // checked against its SHA-256 after download (scripts/core/fetch.ts fetchPinned; packs/lzh/build/fetch.ts).
 //
 // Kyoto University Treebank for Classical Chinese, as released in UD_Classical_Chinese-Kyoto (Universal Dependencies
@@ -7,8 +7,6 @@
 // the treebank's train, dev and test files. The repository's README metadata says "PD" while its LICENSE.txt says
 // CC BY-SA 4.0; the readers follow the licence file. The underlying text is Kanripo (CHANT).
 //
-// Unicode Unihan database 18.0.0 (kDefinition, kMandarin, kCantonese, variant relations): Unicode Terms of Use. The
-// archive is not pinned, its two members are.
 //
 // Wiktionary's Chinese entries (CC BY-SA 4.0 and GFDL) as extracted by Wiktextract and published by kaikki.org, reduced
 // to the headwords and characters of every Chinese text (packs/lzh/data/wiktionary.jsonl). kaikki.org republishes its
@@ -26,18 +24,6 @@ export const KYOTO_FILES: Readonly<Record<string, string>> = {
 };
 export const kyotoUrl = (file: string): string =>
   `https://raw.githubusercontent.com/UniversalDependencies/UD_Classical_Chinese-Kyoto/${KYOTO_COMMIT}/${file}`;
-
-export const UNICODE_VERSION = "18.0.0";
-const UNIHAN_URL = `https://www.unicode.org/Public/${UNICODE_VERSION}/ucd/Unihan.zip`;
-
-/** Where the build reads Unihan's readings and variants, relative to a reader's cache. */
-export const UNIHAN_FILES = { readings: "unihan-readings.txt", variants: "unihan-variants.txt" } as const;
-
-/** The two Unihan files as scripts/core/fetch.ts pins them: archive URL, SHA-256 of the member, member. */
-export const UNIHAN_SOURCES: Readonly<Record<string, readonly [url: string, sha: string, member: string]>> = {
-  [UNIHAN_FILES.readings]: [UNIHAN_URL, "9d39995b5de714e8ce93716ed5d15eaa0792d68e407cdf8a0add2893b8f4150b", "Unihan_Readings.txt"],
-  [UNIHAN_FILES.variants]: [UNIHAN_URL, "4ccfd34b08ac7b9c14353f6668ba43e3796d85c4cdce7952b635be16015aafa2", "Unihan_Variants.txt"],
-};
 
 export const KAIKKI_CHINESE_URL = "https://kaikki.org/dictionary/Chinese/kaikki.org-dictionary-Chinese.jsonl";
 

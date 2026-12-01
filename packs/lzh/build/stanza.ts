@@ -1,14 +1,10 @@
 // Shared build helpers for Stanza-tagged Classical Chinese corpora (Han Feizi, Daodejing, Zhuangzi):
-// strict CoNLL-U parsing, sentence/row splitting, token-punctuation interleaving, TSV/note readers,
-// and Unihan/Wiktionary lexicon glosses.
-import type { DictHit } from "../../../src/lib/dict";
-import { parseMorph } from "../../../src/lib/morph";
+// strict CoNLL-U parsing, Wikisource paragraphs, sentence/row splitting, token-punctuation interleaving, and TSV/note
+// readers.
 import type { AnalysisTable } from "../../../scripts/core/analyses";
 import type { Piece } from "../../../scripts/core/types";
-import { firstPinyin, type LemmaUse, type Lookups } from "./dictionary";
-import { kyotoMorph } from "./morph";
-import { describeMorph } from "../morph";
-import { fold } from "../spelling";
+import type { LemmaState } from "./state";
+import { esc } from "../../../scripts/core/html";
 
 export const HAN_CHAR = /\p{Script=Han}/u;
 export const HAN_GLOBAL = /\p{Script=Han}/gu;
@@ -217,98 +213,91 @@ export function readNotesMap(text: string, label: string): Map<string, string[]>
   return out;
 }
 
-const esc = (s: string): string => s.replace(/&/gu, "&amp;").replace(/</gu, "&lt;").replace(/>/gu, "&gt;");
 
 /** Formats a translator's note to safe HTML, wrapping Chinese spans in lang="lzh-Hant". */
 export function noteHtml(note: string): string {
   return esc(note).replace(/([\p{Script=Han}，。、；：？！「」『』《》（）]+)/gu, '<span lang="lzh-Hant">$1</span>');
 }
 
-/** Tracks observed morphologies and lemma uses across a Stanza-tagged Classical Chinese corpus. */
-export class StanzaCorpusState {
-  readonly labelled = new Set<string>();
-  readonly uses = new Map<string, LemmaUse>();
-
-  private bump(map: Map<string, Map<string, number>>, upos: string, key: string): void {
-    const counts = map.get(upos) ?? new Map<string, number>();
-    counts.set(key, (counts.get(key) ?? 0) + 1);
-    map.set(upos, counts);
-  }
-
-  analysisFor(token: StanzaToken, table: AnalysisTable): number {
-    const lemma = fold(token.lemma);
-    const morph = kyotoMorph(token);
-    if (!this.labelled.has(morph)) {
-      describeMorph(morph); // Throws on any unlabelled word class, feature, value or Kyoto semantic class.
-      this.labelled.add(morph);
-    }
-    let use = this.uses.get(lemma);
-    if (!use) this.uses.set(lemma, use = { lemma, morphs: new Map(), glosses: new Map() });
-    this.bump(use.morphs, token.upos, morph);
-    return table.add([lemma, morph, "e"]);
-  }
-
-  /** Interleaves a row's tagged Han tokens with exact punctuation from each sentence's # text. */
-  rowPieces(tagged: TaggedRow, table: AnalysisTable): Piece[] {
-    const pieces: Piece[] = [];
-    for (const sent of tagged.sentences) {
-      const chars = [...sent.text];
-      let pos = 0;
-      let punct = "";
-      const flushPunct = () => {
-        if (punct) {
-          pieces.push(punct);
-          punct = "";
-        }
-      };
-      for (const token of sent.tokens) {
-        while (pos < chars.length && !HAN_CHAR.test(chars[pos]!)) {
-          punct += chars[pos]!;
-          pos++;
-        }
-        flushPunct();
-        const formChars = [...token.form];
-        const slice = chars.slice(pos, pos + formChars.length).join("");
-        if (slice !== token.form) {
-          throw new Error(`${sent.id}: token "${token.form}" does not match text slice "${slice}" at offset ${pos}`);
-        }
-        pieces.push([token.form, [this.analysisFor(token, table)]]);
-        pos += formChars.length;
+/** Interleaves a row's tagged Han tokens with exact punctuation from each sentence's # text. */
+export function rowPieces(state: LemmaState, tagged: TaggedRow, table: AnalysisTable): Piece[] {
+  const pieces: Piece[] = [];
+  for (const sent of tagged.sentences) {
+    const chars = [...sent.text];
+    let pos = 0;
+    let punct = "";
+    const flushPunct = () => {
+      if (punct) {
+        pieces.push(punct);
+        punct = "";
       }
-      while (pos < chars.length) {
-        if (HAN_CHAR.test(chars[pos]!)) throw new Error(`${sent.id}: trailing untagged Han character "${chars[pos]}"`);
+    };
+    for (const token of sent.tokens) {
+      while (pos < chars.length && !HAN_CHAR.test(chars[pos]!)) {
         punct += chars[pos]!;
         pos++;
       }
       flushPunct();
+      const formChars = [...token.form];
+      const slice = chars.slice(pos, pos + formChars.length).join("");
+      if (slice !== token.form) {
+        throw new Error(`${sent.id}: token "${token.form}" does not match text slice "${slice}" at offset ${pos}`);
+      }
+      pieces.push([token.form, [state.analysisFor(token.lemma, token, table)]]);
+      pos += formChars.length;
     }
-    return pieces;
+    while (pos < chars.length) {
+      if (HAN_CHAR.test(chars[pos]!)) throw new Error(`${sent.id}: trailing untagged Han character "${chars[pos]}"`);
+      punct += chars[pos]!;
+      pos++;
+    }
+    flushPunct();
   }
+  return pieces;
 }
 
-const stripHtml = (html: string): string =>
-  html.replace(/<[^>]+>/gu, "").replace(/&amp;/gu, "&").replace(/&lt;/gu, "<").replace(/&gt;/gu, ">").replace(/\s+/gu, " ").trim();
+export interface ParsedChapter {
+  /** The edition's paragraphs: no whitespace, only the characters `allowed` lists. */
+  paragraphs: string[];
+  /** The paragraphs, the long ones cut at sentence boundaries. */
+  rows: TextRow[];
+  /** The {{另|primary|variant}} readings the text resolved to their primary form. */
+  variants: { primary: string; variant: string }[];
+}
 
-const shorten = (text: string, max = 72): string => (text.length <= max ? text : `${text.slice(0, max - 1).trimEnd()}…`);
+/**
+ * The paragraphs and rows of a Chinese Wikisource page's text (the part of the wikitext that is the work): resolves
+ * {{另|primary|variant}} reading templates to their primary text, rejects any other markup, and checks every
+ * character against `allowed`.
+ */
+export function parseWikisourceBody(wikitext: string, allowed: RegExp, label: string): ParsedChapter {
+  const variants: { primary: string; variant: string }[] = [];
+  const cleaned = wikitext
+    .replace(/\{\{另\|([^|{}]+)\|([^|{}]+)\}\}/gu, (_, primary: string, variant: string) => {
+      variants.push({ primary, variant });
+      return primary;
+    })
+    .trim();
 
-/** Short lexicon gloss: pinyin + Unihan summary for single characters (or Wiktionary sense for compounds). */
-export function shortChineseGloss(
-  lemma: string,
-  morph: string,
-  records: ReadonlyMap<string, DictHit>,
-  lookups: Lookups,
-): string {
-  const record = records.get(fold(lemma));
-  const upos = parseMorph(morph).upos;
-  const reading = record?.reading ? `${firstPinyin(record.reading)} · ` : "";
-  const unihanDef = lookups.unihan.get(lemma)?.definition?.replace(/;\s*Kangxi radical \d+/gu, "").trim();
-  if (unihanDef) return `${reading}${shorten(unihanDef)}`;
-  const sections = record?.entries.wiktionary?.[0]?.sections ?? [];
-  const preferred = sections.find((s) => s.classes?.includes(upos)) ?? sections[0];
-  const rawWikt = preferred?.senses?.[0]?.gloss;
-  if (rawWikt) {
-    const cleaned = stripHtml(rawWikt).replace(/^\([^)]+\)\s*/u, "");
-    if (cleaned) return `${reading}${shorten(cleaned)}`;
+  const bad = cleaned.match(/[{}<>[\]|]/u);
+  if (bad) throw new Error(`${label}: unexpected markup character ${JSON.stringify(bad[0])} in body`);
+
+  const paragraphs = cleaned
+    .split(/\n\s*\n/u)
+    .map((p) => p.replace(/\s+/gu, "").trim())
+    .filter(Boolean);
+  if (!paragraphs.length) throw new Error(`${label}: no paragraphs found`);
+
+  for (const [i, para] of paragraphs.entries()) {
+    if (!allowed.test(para)) {
+      const stray = [...para].find((c) => !allowed.test(c));
+      throw new Error(`${label} paragraph ${i + 1}: unexpected character ${JSON.stringify(stray)} (U+${stray?.codePointAt(0)?.toString(16)})`);
+    }
   }
-  return reading.replace(/ · $/u, "");
+
+  const rows: TextRow[] = [];
+  for (const para of paragraphs) {
+    splitParagraphToRows(para).forEach((text, idx) => rows.push({ index: rows.length + 1, continues: idx > 0, text }));
+  }
+  return { paragraphs, rows, variants };
 }
