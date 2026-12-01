@@ -45,6 +45,8 @@ export interface GlauxTextCollection {
    * [Longin.] Subl. 16.2), by GLAUx's "sentence.word" id: the token's form. They are left out. Every entry must be used.
    */
   SLIPS?: Readonly<Record<string, string>>;
+  /** GLAUx's speaker labels that misspell the edition's (παις β for Παῖς β), by label: the edition's. Every entry must be used. */
+  SPEAKERS?: Readonly<Record<string, string>>;
 }
 
 /** What the text prints: a word, made of one token or more, or punctuation. */
@@ -111,9 +113,10 @@ export async function glauxTextLemmas(collection: GlauxTextCollection): Promise<
 }
 
 export async function buildGlauxText(collection: GlauxTextCollection): Promise<CollectionBuild> {
-  const { LEMMA_FIXES, NO_ENTRY, SLIPS = {}, noteKey } = collection;
+  const { LEMMA_FIXES, NO_ENTRY, SLIPS = {}, SPEAKERS = {}, noteKey } = collection;
   const usedFixes = new Set<string>();
   const usedSlips = new Set<string>();
+  const usedSpeakers = new Set<string>();
   const lemmaTokens = new Map<string, number>();
   const counts = { tokens: 0, words: 0, divided: 0, unanalysed: 0, garbled: 0, notes: 0 };
   const works: Work[] = [];
@@ -187,9 +190,10 @@ export async function buildGlauxText(collection: GlauxTextCollection): Promise<C
       // The row's lines (verse) or passage (prose), divided where the speaker changes, even within a line.
       const parts: { n: string; speaker?: string; items: Item[] }[] = [];
       for (const item of runs[i]!) {
+        const speaker = item.speaker !== undefined && item.speaker in SPEAKERS ? (usedSpeakers.add(item.speaker), SPEAKERS[item.speaker]!) : item.speaker;
         const last = parts.at(-1);
-        if (last && last.speaker === item.speaker && (!work.verse || last.n === item.line)) last.items.push(item);
-        else parts.push({ n: item.line, ...(item.speaker ? { speaker: item.speaker } : {}), items: [item] });
+        if (last && last.speaker === speaker && (!work.verse || last.n === item.line)) last.items.push(item);
+        else parts.push({ n: item.line, ...(speaker ? { speaker } : {}), items: [item] });
       }
       const grc: SourceUnit[] = [];
       for (const { n, speaker, items } of parts) {
@@ -227,6 +231,8 @@ export async function buildGlauxText(collection: GlauxTextCollection): Promise<C
   if (unused.length) throw new Error(`${collection.id}: LEMMA_FIXES not used: ${unused.join(", ")}`);
   const unusedSlips = Object.keys(SLIPS).filter((at) => !usedSlips.has(at));
   if (unusedSlips.length) throw new Error(`${collection.id}: SLIPS not used: ${unusedSlips.join(", ")}`);
+  const unusedSpeakers = Object.keys(SPEAKERS).filter((speaker) => !usedSpeakers.has(speaker));
+  if (unusedSpeakers.length) throw new Error(`${collection.id}: SPEAKERS not used: ${unusedSpeakers.join(", ")}`);
   return {
     works, lemmaTokens, noEntry: NO_ENTRY,
     summary: [`  ${works.length} works, ${works.reduce((n, w) => n + w.rows.length, 0)} rows; tokens: ${counts.tokens} in ` +
