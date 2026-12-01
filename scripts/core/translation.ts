@@ -21,10 +21,11 @@ const html = (text: string): string =>
 
 /**
  * Reads a translation in Markdown. Paragraphs before the first heading are the work's introduction. Each "## <id>"
- * heading opens a row; its paragraphs, parted by blank lines, are the English, and a paragraph opening "> " is the
- * translator's note on the row. A paragraph opening with a name in bold and a full stop ("**Creon.** ") opens that
- * speaker's turn. HTML comments (<!-- -->) are for the reviewer only; one turns off the prose linter, as the
- * paragraphs follow the source's, not the house style for documents.
+ * heading opens a row; its paragraphs, parted by blank lines, are the English, in plain text, and a paragraph opening
+ * "> " is the translator's note on the row; only the introduction and the notes may mark *emphasis*. A paragraph
+ * opening with a name in bold and a full stop ("**Creon.** ") opens that speaker's turn. HTML comments (<!-- -->) are
+ * for the reviewer only; one turns off the prose linter, as the paragraphs follow the source's, not the house style
+ * for documents.
  */
 export function parseTranslation(text: string, what: string): Translation {
   const out: Translation = { intro: [], rows: [] };
@@ -48,7 +49,10 @@ export function parseTranslation(text: string, what: string): Translation {
       row.notes.push(html(paragraph.replace(/^> /u, "").replace(/ > /gu, " ")));
     } else if (row) {
       const cue = paragraph.match(/^\*\*([^*]+)\.\*\*\s+/u);
-      row.paragraphs.push(cue ? { text: paragraph.slice(cue[0].length), speaker: cue[1]! } : { text: paragraph });
+      const text = cue ? paragraph.slice(cue[0].length) : paragraph;
+      // The English is plain text: the page would print *emphasis* with its asterisks.
+      if (/\*[^*\s][^*]*\*/u.test(text)) throw new Error(`${what}: row ${row.id} marks emphasis, which only notes and the introduction can`);
+      row.paragraphs.push(cue ? { text, speaker: cue[1]! } : { text });
     } else {
       out.intro.push(html(paragraph));
     }
