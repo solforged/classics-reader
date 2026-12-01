@@ -13,7 +13,7 @@ The draft has not yet been checked by a reader of Greek. Corrections are welcome
 
 ## 1
 
-**Antigone.** Ismene, my own sister, my very own flesh and blood—do you know of any evil from Oedipus’ legacy that Zeus has not yet brought to pass for the two of us while we still live? There is nothing painful, nothing ruinous, nothing shameful or dishonored that I have not seen in your sorrows and mine. And now what is this proclamation that they say the general has just made to the whole city? Have you heard anything? Or has it escaped you that the troubles of our enemies are marching against those we love?
+**Antigone.** Ismene, my own sister, my very own flesh and blood—do you know of any evil from Oedipus’ legacy that Zeus has not yet brought to pass for the two of us while we still live? There is nothing painful, nothing ruinous, nothing shameful or dishonoured that I have not seen in your sorrows and mine. And now what is this proclamation that they say the general has just made to the whole city? Have you heard anything? Or has it escaped you that the troubles of our enemies are marching against those we love?
 
 **Ismene.** No word of our own people has reached me, Antigone, either welcome or painful, since the day we two sisters were robbed of our two brothers, who died on a single day, each by the other’s hand. And since the Argive army went away during this very night, I know nothing more, neither that I am any more fortunate nor any more stricken.
 
@@ -23,7 +23,7 @@ The draft has not yet been checked by a reader of Greek. Corrections are welcome
 
 **Ismene.** What is it? You plainly are brooding over some dark word.
 
-**Antigone.** Has Creon not honored one of our two brothers with burial and dishonored the other? Eteocles, they say, he has hidden beneath the earth with due process of justice and custom, so that he is honored among the dead below. But the poor dead body of Polynices—they say it has been proclaimed to the citizens that no one is to cover it with a grave or mourn it, but to leave it unwept, unburied, a sweet treasure for the birds as they look out for the pleasure of a meal. Such, they say, is what the good Creon has proclaimed to you and to me—yes, to me as well—and he is coming here to announce it plainly to those who do not know, and he treats the matter as no trifle: whoever does any of these things is to be put to death by public stoning in the city. That is how things stand for you, and you will soon show whether you are noble by nature or a coward born of noble stock.
+**Antigone.** Has Creon not honoured one of our two brothers with burial and dishonoured the other? Eteocles, they say, he has hidden beneath the earth with due process of justice and custom, so that he is honoured among the dead below. But the poor dead body of Polynices—they say it has been proclaimed to the citizens that no one is to cover it with a grave or mourn it, but to leave it unwept, unburied, a sweet treasure for the birds as they look out for the pleasure of a meal. Such, they say, is what the good Creon has proclaimed to you and to me—yes, to me as well—and he is coming here to announce it plainly to those who do not know, and he treats the matter as no trifle: whoever does any of these things is to be put to death by public stoning in the city. That is how things stand for you, and you will soon show whether you are noble by nature or a coward born of noble stock.
 
 > The brothers Eteocles and Polynices killed each other in the fight for Thebes; Creon, now ruler as nearest male kin, buries Eteocles, who defended the city, and forbids burial for Polynices, who led the Argive army against it. Denial of burial was a grave religious as well as civic penalty.
 
@@ -51,9 +51,9 @@ The draft has not yet been checked by a reader of Greek. Corrections are welcome
 
 ## 69
 
-**Antigone.** I would not urge you, and if you wished to act now, you would not be welcome to act with me. Be what you think fit; I shall bury him. It is a fine thing for me to die doing this. I shall lie beside him, loved, with one I love, having committed a holy crime. For the time in which I must please those below is longer than the time for those here. There I shall lie forever. But you, if it seems good to you, go on dishonoring what the gods hold in honor.
+**Antigone.** I would not urge you, and if you wished to act now, you would not be welcome to act with me. Be what you think fit; I shall bury him. It is a fine thing for me to die doing this. I shall lie beside him, loved, with one I love, having committed a holy crime. For the time in which I must please those below is longer than the time for those here. There I shall lie forever. But you, if it seems good to you, go on dishonouring what the gods hold in honour.
 
-**Ismene.** I do not dishonor them; but to act against the citizens I am by nature helpless.
+**Ismene.** I do not dishonour them; but to act against the citizens I am by nature helpless.
 
 **Antigone.** Make that your excuse. I shall go and heap up a grave for my dearest brother.
 
@@ -155,7 +155,7 @@ The draft has not yet been checked by a reader of Greek. Corrections are welcome
 
 **Creon.** What are you saying? What man dared to do this?
 
-**Guard.** I don’t know. There was no mark of a pick there, no earth thrown up by a mattock. The ground was hard and dry, unbroken, with no wheel-tracks on it, and the doer left no trace. When the first day-watchman showed it to us, it was an unpleasant wonder to everyone. The body had vanished—not buried in a tomb, but covered over with a thin dust, as by someone avoiding pollution. And there was no sign of a wild beast or any dog having come and torn at it. Then bad words began to roar among us, guard accusing guard, and it would have come to blows in the end, with no one there to stop it. For each of us was the one who had done it, and no one was clearly guilty; each swore he did not know. We were ready to lift red-hot iron in our hands, to walk through fire, and to swear by the gods that we had not done it, nor knew anyone who had planned it or carried it out. At last, when our searching got us nowhere, one man spoke, and made us all bow our heads to the ground in fear; for we could neither argue against him nor see how we could do well by following his advice. He said that this matter must be reported to you and not hidden. This carried, and the lot fell on me, unlucky as I am, to win this prize. So I am here, unwilling, and unwelcome too, I am sure; for no one loves the bearer of bad news.
+**Guard.** I do not know. There was no mark of a pick there, no earth thrown up by a mattock. The ground was hard and dry, unbroken, with no wheel-tracks on it, and the doer left no trace. When the first day-watchman showed it to us, it was an unpleasant wonder to everyone. The body had vanished—not buried in a tomb, but covered over with a thin dust, as by someone avoiding pollution. And there was no sign of a wild beast or any dog having come and torn at it. Then bad words began to roar among us, guard accusing guard, and it would have come to blows in the end, with no one there to stop it. For each of us was the one who had done it, and no one was clearly guilty; each swore he did not know. We were ready to lift red-hot iron in our hands, to walk through fire, and to swear by the gods that we had not done it, nor knew anyone who had planned it or carried it out. At last, when our searching got us nowhere, one man spoke, and made us all bow our heads to the ground in fear; for we could neither argue against him nor see how we could do well by following his advice. He said that this matter must be reported to you and not hidden. This carried, and the lot fell on me, unlucky as I am, to win this prize. So I am here, unwilling, and unwelcome too, I am sure; for no one loves the bearer of bad news.
 
 ## 278
 
@@ -171,7 +171,7 @@ The draft has not yet been checked by a reader of Greek. Corrections are welcome
 
 **Guard.** May I say something, or shall I turn and go as I am?
 
-**Creon.** Don’t you know even now how irritating your talk is?
+**Creon.** Do you not know even now how irritating your talk is?
 
 **Guard.** Does it bite in your ears or in your soul?
 
@@ -179,7 +179,7 @@ The draft has not yet been checked by a reader of Greek. Corrections are welcome
 
 **Guard.** The doer troubles your mind; I trouble your ears.
 
-**Creon.** Ugh, you are plainly a born chatterbox.
+**Creon.** Ah, you are plainly a born chatterbox.
 
 **Guard.** Perhaps, but I never did this deed.
 
@@ -195,7 +195,7 @@ The draft has not yet been checked by a reader of Greek. Corrections are welcome
 
 **Chorus.** Many are the wonders, and none is more wonderful than man. This creature crosses the grey sea in the winter south wind, passing under the surges that break all round him. He wears away Earth, the highest of the gods, the undying, the untiring, as the ploughs go back and forth year after year, turning the soil with the offspring of horses.
 
-> The “first stasimon” (332ff.) turns on the ambiguity of *deinos*, “wonderful” and “terrible”: the ode praises human ingenuity but ends by marking its moral limit. “Wonders” here keeps both senses open.
+> The “first stasimon” (332 ff.) turns on the ambiguity of *deinos*, “wonderful” and “terrible”: the ode praises human ingenuity but ends by marking its moral limit. “Wonders” here keeps both senses open.
 
 ## 343
 
@@ -567,7 +567,7 @@ The draft has not yet been checked by a reader of Greek. Corrections are welcome
 
 **Antigone.** And yet I honoured you, in the judgment of the wise. For never, if I had been a mother of children, or if a husband of mine had died and lay rotting, would I have taken on this burden against the will of the citizens. By what law do I say this? A husband, if one died, I could have had another; and a child by another man, if I lost this one; but with my mother and father hidden away in Hades, no brother could ever be born to me. Such was the law by which I honoured you above all, and for this Creon thought I did wrong and dared terrible things, my own dear brother. And now he seizes me and leads me away like this, without a bed, without a wedding song, with no share in marriage or in the rearing of children; but so deserted by friends, in my misery, I go alive to the vault of the dead.
 
-> Lines 904–920 are the most disputed passage in the play. Aristotle (Rhetoric 1417a) quotes 911–912; the reasoning recalls Herodotus 3.119, where the wife of Intaphrenes chooses to save her brother rather than her husband or children; Goethe told Eckermann (1827) that he wished the passage spurious. I translate them as transmitted.
+> Lines 904–920 are the most disputed passage in the play. Aristotle (Rhetoric 1417a) quotes 911–912; the reasoning recalls Herodotus 3.119, where the wife of Intaphrenes chooses to save her brother rather than her husband or children; Goethe told Eckermann (1827) that he wished the passage spurious. They are translated here as transmitted.
 
 ## 921
 
@@ -699,11 +699,11 @@ The draft has not yet been checked by a reader of Greek. Corrections are welcome
 
 ## 1126
 
-**Chorus.** Above the twin-peaked rock the smoky glare of torches has seen you, where the Corycian nymphs, your Bacchants, move, and beside the stream of Castalia. And the ivy-clad slopes of the Nysaean hills and the green shore thick with grapes send you, while immortal voices cry “Euoi!” in your honor, to watch over the streets of Thebes.
+**Chorus.** Above the twin-peaked rock the smoky glare of torches has seen you, where the Corycian nymphs, your Bacchants, move, and beside the stream of Castalia. And the ivy-clad slopes of the Nysaean hills and the green shore thick with grapes send you, while immortal voices cry “Euoi!” in your honour, to watch over the streets of Thebes.
 
 ## 1137
 
-**Chorus.** This city you honor above all others, you and your mother, struck by lightning. And now, since the whole city is held in the grip of a violent plague, come with purifying step over the slope of Parnassus, or over the groaning strait.
+**Chorus.** This city you honour above all others, you and your mother, struck by lightning. And now, since the whole city is held in the grip of a violent plague, come with purifying step over the slope of Parnassus, or over the groaning strait.
 
 ## 1146
 
@@ -711,7 +711,7 @@ The draft has not yet been checked by a reader of Greek. Corrections are welcome
 
 ## 1155
 
-**Messenger.** Neighbors of Cadmus and of the house of Amphion, there is no kind of human life, however it stands, that I would ever praise or blame. For fortune sets upright and fortune brings low the lucky and the unlucky alike, always; and no one can foretell what is fixed for mortals. Creon was once an enviable man, I thought: he saved this land of Cadmus from its enemies, took on the whole sole rule of the country and steered it, flourishing in a noble stock of children. And now everything is gone. For when a man has lost his pleasures, I do not count him as living; I count him a living corpse. Be as rich as you like in your house, and live with a king’s display; but if joy is missing from these things, I would not buy all the rest for the shadow of smoke, compared with real pleasure.
+**Messenger.** Neighbours of Cadmus and of the house of Amphion, there is no kind of human life, however it stands, that I would ever praise or blame. For fortune sets upright and fortune brings low the lucky and the unlucky alike, always; and no one can foretell what is fixed for mortals. Creon was once an enviable man, I thought: he saved this land of Cadmus from its enemies, took on the whole sole rule of the country and steered it, flourishing in a noble stock of children. And now everything is gone. For when a man has lost his pleasures, I do not count him as living; I count him a living corpse. Be as rich as you like in your house, and live with a king’s display; but if joy is missing from these things, I would not buy all the rest for the shadow of smoke, compared with real pleasure.
 
 ## 1172
 
@@ -763,7 +763,7 @@ The draft has not yet been checked by a reader of Greek. Corrections are welcome
 
 **Chorus.** Alas, it seems you have seen justice, but late.
 
-**Creon.** Alas, I have learned it, wretch that I am. On my head the god then, then struck me with a great weight, and drove me on wild paths, alas, overturning my joy and trampling it underfoot. Ah, ah, the bitter labors of mortals!
+**Creon.** Alas, I have learned it, wretch that I am. On my head the god then, then struck me with a great weight, and drove me on wild paths, alas, overturning my joy and trampling it underfoot. Ah, ah, the bitter labours of mortals!
 
 ## 1278
 
@@ -775,7 +775,7 @@ The draft has not yet been checked by a reader of Greek. Corrections are welcome
 
 ## 1284
 
-**Creon.** Alas, alas, harbor of Hades that no sacrifice can cleanse, why, why do you destroy me? You who sent me this heavy news, what word do you speak? Ai, ai, you have killed again a man already dead. What do you say, boy? What new word do you tell me—ai, ai—that a woman’s doom, slaughter on top of slaughter, lies heaped upon this?
+**Creon.** Alas, alas, harbour of Hades that no sacrifice can cleanse, why, why do you destroy me? You who sent me this heavy news, what word do you speak? Ai, ai, you have killed again a man already dead. What do you say, boy? What new word do you tell me—ai, ai—that a woman’s doom, slaughter on top of slaughter, lies heaped upon this?
 
 **Chorus.** You can see it. It is no longer inside.
 

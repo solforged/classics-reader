@@ -19,7 +19,7 @@ There the trees are always in flower, loud with maddened bees; the lotus ponds a
 
 ## 2.4
 
-There tears come to the eyes only from joy, never from other causes; the only fever is love’s, born of the arrows of flowers, and it is cured by union with the beloved. There is no parting but the quarrel of lovers, and for the lords of wealth no age other than youth.
+There tears come to the eyes only from joy, never from other causes; the only fever is love’s, born of the arrows of flowers, and it is cured by union with the beloved. There is no parting but the quarrel of lovers, and for the yakṣas no age other than youth.
 
 ## 2.5
 
@@ -29,7 +29,7 @@ There the yakṣas come with their finest women to terraces of white crystal, st
 
 There the maidens, cooled by breezes wet with the waters of the Mandākinī and sheltered from the heat by the shade of the mandāra trees on its bank, play with jewels that must be searched for, hidden where they were tossed in handfuls of golden sand. The gods themselves long for these maidens.
 
-> DCS prints the instrumental *amaraprārthitayā*, which cannot agree with *kanyāḥ*; I take it as “sought by the gods”, said of the maidens.
+> DCS prints the instrumental *amaraprārthitayā*, which cannot agree with *kanyāḥ*; it is taken as “sought by the gods”, said of the maidens.
 
 ## 2.7
 
@@ -47,7 +47,7 @@ There at midnight the moonstones, hanging from their nets of thread, drip clear 
 
 ## 2.10
 
-There lovers whose treasures within their houses never run out enjoy, every day, the park outside called Vaibhrāja, with the heavenly courtesans for company; kiṃnaras with passionate throats sing the fame of the lord of wealth beside them, and the lovers chat as they go.
+There lovers whose treasures within their houses never run out enjoy, every day, the park outside called Vaibhrāja, with the heavenly courtesans for company; Kiṃnaras with passionate throats sing the fame of the lord of wealth beside them, and the lovers chat as they go.
 
 ## 2.11
 
@@ -83,7 +83,7 @@ On its bank is a pleasure-hill with a summit built of lovely sapphires, beautifu
 
 ## 2.18
 
-Here there is a red aśoka with trembling shoots, and a lovely kesara, both close to the arbour of mādhavī creeper that is fenced with kuruvaka. One of them, with me, longs for the left foot of your friend; the other wants the wine of her mouth, and under the pretext of a pregnancy-longing asks for it.
+There is a red aśoka with trembling shoots, and a lovely kesara, both close to the arbour of mādhavī creeper that is fenced with kuravaka. One of them, with me, longs for the left foot of your friend; the other wants the wine of her mouth, and under the pretext of a pregnancy-longing asks for it.
 
 > Folk belief: the aśoka blooms when kicked by a woman’s foot, the kesara (bakula) when she sprays it with wine from her mouth.
 
@@ -103,7 +103,7 @@ Once there, make yourself small as a young elephant, to arrive quickly, and sett
 
 There you will see a slender young woman, dark, with sharp teeth, lips like ripe bimba fruit, thin at the waist, with the eyes of a startled doe, a deep navel, slow of step from the weight of her hips, a little bowed by her breasts. She is the first creation of the Creator in the realm of young women.
 
-> *Śyāmā* is variously understood as “dark” or as a type of woman whose limbs are cool in summer and warm in winter; I follow the first. *Śikharidaśanā* is “sharp-toothed” or “with teeth like pomegranate seeds”.
+> *Śyāmā* is variously understood as “dark” or as a type of woman whose limbs are cool in summer and warm in winter; the first is followed. *Śikharidaśanā* is “sharp-toothed” or “with teeth like pomegranate seeds”.
 
 ## 2.23
 
@@ -177,13 +177,13 @@ Wake her with your breeze, cool with your own spray; and when she has revived, t
 
 ## 2.40
 
-When you have spoken so, she will look up toward you, as Maithilī toward the son of the wind, her heart rising with longing, and she will receive you with honor. Then, gentle cloud, she will listen with full attention; for the news a husband sends, brought by a friend, is for women little less than a meeting.
+When you have spoken so, she will look up toward you, as Maithilī toward the son of the wind, her heart rising with longing, and she will receive you with honour. Then, gentle cloud, she will listen with full attention; for the news a husband sends, brought by a friend, is for women little less than a meeting.
 
 > Maithilī is Sītā, and the “son of the wind” is Hanumān, who brought her Rāma’s message in Laṅkā.
 
 ## 2.41
 
-Then, long-lived one, to do her a kindness, at my word and of your own accord, say to her: “Your husband, living in the hermitage on Rāmagiri, is unharmed and asks after your welfare, weak woman, he who is parted from you.” For beings whose misfortunes come easily, this is the first thing to be asked.
+Then, long-lived one, to do her a kindness, at my word and of your own accord, say to her: “Your husband, living in the hermitage on Rāmagiri, is unharmed and asks after your welfare, frail woman, he who is parted from you.” For beings whose misfortunes come easily, this is the first thing to be asked.
 
 ## 2.42
 
@@ -199,7 +199,7 @@ Then, long-lived one, to do her a kindness, at my word and of your own accord, s
 
 ## 2.45
 
-“I paint you on a rock with mineral colors, angry in your love, and when I try to draw myself fallen at your feet, my sight is again and again clouded by swelling tears. Even in that picture cruel fate will not allow us to meet.”
+“I paint you on a rock with mineral colours, angry in your love, and when I try to draw myself fallen at your feet, my sight is again and again clouded by swelling tears. Even in that picture cruel fate will not allow us to meet.”
 
 ## 2.46
 

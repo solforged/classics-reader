@@ -11,53 +11,53 @@ The draft has not yet been checked by a reader of Sanskrit. Corrections are welc
 
 ## 1.1
 
-A certain yakṣa, careless in his duty, was stripped of his greatness by his master’s curse—a year’s exile, made heavy by separation from his beloved. He made his dwelling among the hermitages of Rāmagiri, where the waters are made holy by Janaka’s daughter’s bathing and the trees give dense, cool shade.
+A certain yakṣa, careless in his duty, was stripped of his greatness by his master’s curse—a year’s exile, made heavy by separation from his beloved. He made his dwelling among the hermitages of Rāmagiri, where the waters are made holy by the bathing of Janaka’s daughter and the trees give dense, cool shade.
 
 > Janaka’s daughter is Sītā; Rāmagiri is the hill where Rāma and Sītā stayed in exile. The yakṣa’s master is Kubera, lord of wealth.
 
 ## 1.2
 
-Parted from his wife, the lovesick yakṣa spent some months on that mountain, his forearms bare, the gold bracelets slipped from them with his thinness. On the first day of Āṣāḍha he saw a cloud clinging to the mountain’s peak, lovely to look at, like an elephant bent on playing at butting a bank.
+Parted from his wife, the lovesick yakṣa spent some months on that mountain, his forearms bare, the gold bracelet fallen from them through his thinness. On the first day of Āṣāḍha he saw a cloud clinging to the mountain’s peak, lovely to look at, like an elephant bent on playing at butting a bank.
 
 ## 1.3
 
-Standing before it, the sight that stirred his longing, the servant of the king of kings thought for a long while, somehow holding his tears within. Even a happy man’s mind turns strange at the sight of a cloud; how much more one whose beloved, who longs to be held about the neck, is far away.
+Standing before it, which stirred his longing, the servant of the king of kings thought for a long while, somehow holding his tears within. Even a happy man’s mind turns strange at the sight of a cloud; how much more so that of one whose beloved, longing to be held about the neck, is far away.
 
 ## 1.4
 
-With the rains at hand, wishing to keep his beloved alive and to send her news of his well-being by the cloud, he made it a welcome-offering of fresh kuṭaja blossoms and, glad, greeted it.
+With the rains at hand, wishing to keep his beloved alive and to send her news of his well-being by the cloud, he offered it a welcome of fresh kuṭaja blossoms and greeted it gladly.
 
 ## 1.5
 
-What a meeting of smoke, fire, water and wind is a cloud, and what are messages, which must be carried by living beings with keen senses! Thinking nothing of this in his eagerness, the yakṣa made his request of it; for those tormented by love are by nature wretched, and cannot tell the sentient from the insentient.
+What is a cloud, a mere meeting of smoke, fire, water and wind, and what are messages, which must be carried by living beings with keen senses! Heedless of this in his eagerness, the yakṣa made his request to it; for those tormented by love are by nature wretched, and cannot tell the sentient from the insentient.
 
 ## 1.6
 
-Born, I know, in the renowned line of the Puṣkara and Āvartaka clouds, Indra’s own chosen minister, taking what shape you will—so I come to you with a petition, an exile by fate’s decree, far from my kin. Better a plea made in vain to one of high worth than granted by one who is base.
+Born, I know, in the renowned line of the Puṣkara and Āvartaka clouds, Indra’s own chosen minister, taking what shape you will—so I come to you as a petitioner, an exile by fate’s decree, far from my kin. Better a plea made in vain to one of high worth than one granted by a base man.
 
 ## 1.7
 
-You are the refuge of the scorched, cloud; so carry to my beloved the message of me, parted from her by the anger of the lord of wealth. You must go to the dwelling of the lords of the yakṣas called Alakā, whose palaces are washed by the moonlight from the head of Śiva, who sits in the garden outside.
+You are the refuge of the scorched, cloud; so carry my message to my beloved, from me, parted from her by the anger of the lord of wealth. You must go to Alakā, the dwelling of the lords of the yakṣas, whose palaces are washed by the moonlight from the head of Śiva, who sits in the garden outside.
 
 ## 1.8
 
-When you rise onto the wind’s path, travellers’ wives will look up at you, their hair lifted from their brows, taking heart from your coming. Who would neglect a wife wasted by separation when you have gathered? Only someone not his own master, as I am.
+When you have risen on the wind’s path, travellers’ wives will gaze up at you, lifting their hair from their brows, taking heart at your coming. Who would neglect a wife wasted by separation once you have gathered? Only one not his own master, as I am.
 
 ## 1.9
 
-You will surely find my wife, who is faithful to one husband, intent on counting the days, still alive, and you, whose course is unobstructed, will see her as your brother’s wife. The bond of hope usually holds up women’s hearts, tender as flowers, which would otherwise at once fall in separation.
+You will surely find my wife, who is faithful to one husband, intent on counting the days, still alive; and you, whose course is unobstructed, will see her as your brother’s wife. The bond of hope usually holds up women’s hearts, tender as flowers, which would otherwise fall at once in separation.
 
 ## 1.10
 
-The wind is gently, gently driving you on, favorable, and here on your left this cātaka sings sweetly, a fellow of your own kind. Surely rows of cranes, knowing the moment of conception, will form garlands in the sky and wait on you, a sight pleasing to the eye.
+A favourable wind drives you gently, gently on, and here on your left this cātaka sings sweetly, a fellow of your own kind. Surely rows of cranes, knowing the time of conception, will form garlands in the sky and wait on you—a sight pleasing to the eye.
 
 ## 1.11
 
-Hearing your thunder, sweet to the ear, which can make the earth teem with mushrooms, the wild geese, longing for Lake Mānasa, will join you as companions in the sky, carrying lotus-fibre shoots from Kailāsa as provisions for the journey.
+Hearing your thunder, sweet to the ear, which can make the earth teem with mushrooms, the wild geese, longing for Lake Mānasa, will join you as companions in the sky, carrying shoots of lotus fibre as provisions for the journey as far as Kailāsa.
 
 ## 1.12
 
-Take leave of this dear friend, the lofty mountain, embracing him: his slopes are marked by the footprints of Raghu’s lord, which men revere. Whenever you come to him, he shows his affection in warm tears that long separation has stored up.
+Take leave of this dear friend, the lofty mountain, by embracing him: his slopes are marked by the footprints of Raghu’s lord, which men revere. Whenever you come to him, he shows his affection in warm tears that long separation has stored up.
 
 > The footprints are Rāma’s, the lord of the Raghus; the mountain is Rāmagiri.
 
@@ -67,23 +67,23 @@ First hear the road, which I shall describe to suit your journey; then, cloud, y
 
 ## 1.14
 
-“Is the wind carrying off the mountain’s peak?” So the simple Siddha women will wonder, faces upturned, watching your bold flight in startled amazement. Rise from this place of moist cane thickets and fly northward, avoiding on the way the rough swipes of the thick trunks of the elephants of the quarters.
+“Is the wind carrying off the mountain’s peak?” So the simple Siddha women will wonder, faces upturned, watching your bold flight with startled amazement. Rise from this place of moist cane thickets and fly northward, avoiding on the way the rough blows of the thick trunks of the elephants of the quarters.
 
 > The diṅnāgas are the elephants who guard the directions of space.
 
 ## 1.15
 
-In front, this piece of Indra’s bow, lovely to see, is rising from the top of an anthill, like a blend of the lights of jewels; with it your dark body will take on a greater glory, like Viṣṇu in a cowherd’s dress with a peacock feather shining on it.
+Ahead, this fragment of Indra’s bow, lovely to see, rises from the top of an anthill, like a blend of the lights of jewels; with it your dark body will take on a greater glory, like Viṣṇu in a cowherd’s dress with a peacock feather shining on it.
 
 ## 1.16
 
-The farmers’ reward depends on you: so the women of the countryside, who know the play of brows, drink you in with eyes tender with love. Climb the highland just ploughed and fragrant, and then go a little west, swiftly, and again north.
+“The harvest depends on you,” think the women of the countryside, who know the play of brows, and they drink you in with eyes tender with love. Climb the highland, fragrant from fresh ploughing, and then go a little west, swiftly, and again north.
 
 > DCS prints “abhijñaiḥ” (“skilled in”); it is translated as printed.
 
 ## 1.17
 
-Āmrakūṭa, the mountain, will bear you gladly on his head, weary with the road, since you have put out the forest fires with your showers. Even a mean man will not turn his back on a friend who comes for shelter, remembering his earlier kindness; how much less one so high.
+Āmrakūṭa, the mountain, will bear you gladly on his head, weary with the road, since you have put out the forest fires with your showers. Even a base man will not turn his back on a friend who comes for shelter, remembering his earlier kindness; how much less one so high.
 
 > The “earlier kindness” is the cloud’s quenching of the forest fire.
 
@@ -93,7 +93,7 @@ When you, dark as a glossy braid, climb its peak, the mountain, its slopes cover
 
 ## 1.19
 
-Resting a moment on that mountain, in whose bowers the forest-dwellers’ wives have enjoyed themselves, and your rain spent so that you move more swiftly, you will cross the road beyond. Then you will see Revā, broken up on the rocky foot of the Vindhya, like patterns daubed in ash on an elephant’s body.
+Resting a moment on that mountain, in whose bowers the forest-dwellers’ wives have taken their pleasure, you will move more swiftly, your rain spent, and cross the road beyond. Then you will see Revā, scattered over the rocky foot of the Vindhya, like patterns daubed in ash on an elephant’s body.
 
 ## 1.20
 
@@ -101,7 +101,7 @@ Resting a moment on that mountain, in whose bowers the forest-dwellers’ wives 
 
 ## 1.21
 
-Having poured out your rain, take Revā’s water, bitter and scented with the ichor of wild elephants, its flow checked by clumps of rose-apple, and go on. The wind will not be able to lift you, being full inside; every empty thing is light, and fullness is weight.
+Having poured out your rain, take Revā’s water, pungent and scented with the ichor of wild elephants, its flow checked by clumps of rose-apple, and go on. The wind will not be able to lift you, since you are full inside; every empty thing is light, and fullness is weight.
 
 ## 1.22
 
@@ -111,17 +111,17 @@ The deer, having seen the nīpa tawny-green with half-grown filaments, having gr
 
 ## 1.23
 
-Siddhas, watching the cātaka birds skilled at catching drops of water, and pointing out as they count the cranes formed in lines, will honor you when you come at the thunder’s hour, with trembling embraces from their startled beloved companions.
+Siddhas, watching the cātaka birds skilled at catching drops of water, and pointing out, as they count them, the cranes formed in lines, will honour you when you come at the time of thunder, with trembling embraces from their startled beloved companions.
 
 ## 1.24
 
-I foresee, friend, delay for you, though you long to hurry for my beloved’s sake, on every mountain sweet with kakubha trees; peacocks will make their cries your welcome, their eyes wet, glancing at you with pale-cornered looks, and you will find it hard to press on swiftly.
+I foresee, friend, delay for you on every mountain sweet with kakubha trees, though you long to hurry for my beloved’s sake; peacocks, their eyes wet, will make their cries your welcome and glance at you with pale-cornered looks, and you will find it hard to press on swiftly.
 
 > DCS prints “pratudyātaḥ”, apparently a corruption of “pratyudyātaḥ”, “met on the way”; the verse is translated on that sense.
 
 ## 1.25
 
-At your approach, the Daśārṇa country will have hedges of ketaka pale where the spikes burst open, village shrines busy with the nests being begun by crows, and the edges of the rose-apple groves dark with ripe fruit; its wild geese will stay only a few days.
+At your approach, the Daśārṇa country will have hedges of ketaka pale where the spikes burst open, village shrines busy with the nests that crows are beginning to build, and the edges of the rose-apple groves dark with ripe fruit; its wild geese will stay only a few days.
 
 ## 1.26
 
@@ -129,19 +129,19 @@ Going to its capital, famed in the regions of those Daśārṇas as Vidiśā, yo
 
 ## 1.27
 
-There, for rest, you may stay on the hill called Nīcaiḥ, which seems to bristle with delight at your touch, with its full-blown kadamba flowers. With caves that breathe out the perfume of courtesans’ love, it proclaims the unbridled youth of the townsmen.
+There, to rest, you may stay on the hill called Nīcaiḥ, which seems to bristle with delight at your touch through its full-blown kadamba flowers. With its caves that breathe out the perfume of courtesans’ love, it proclaims the unbridled youth of the townsmen.
 
 ## 1.28
 
-Rested, go on, sprinkling with your fresh drops the jasmine buds in the gardens by the forest streams, and by giving a moment’s shade to the faces of the flower-pickers, whose lotus ear-ornaments are wilted from wiping the sweat off their cheeks, make yourself known to them.
+Rested, go on, sprinkling with your fresh drops the jasmine buds in the gardens by the forest streams, and by giving a moment’s shade to the faces of the flower-pickers, whose lotus ear-ornaments are wilted from wiping the sweat off their cheeks, make their acquaintance.
 
 ## 1.29
 
-Though the road is crooked for you going north, do not turn your back on the pleasure of Ujjayinī’s palace terraces. If you do not delight in the restless, sidelong eyes of the city women, startled by flashes of your lightning, you are cheated.
+Though the road is crooked for you going north, do not turn your back on the pleasures of Ujjayinī’s palace terraces. If you do not delight in the restless, sidelong eyes of the city women, startled by flashes of your lightning, you are cheated.
 
 ## 1.30
 
-On the road to the Nirvindhyā, whose girdle is a line of birds crying out at the stir of the waves, who glides along with a charming stumble, showing her navel in a whirlpool, meet her and be filled with love. For with their lovers, women’s first words of love are playful gestures.
+On the road, meet the Nirvindhyā—whose girdle is a line of birds crying out at the stir of the waves, who glides along with a charming stumble, showing her navel in a whirlpool—and be filled with love. For with their lovers, women’s first words of love are playful gestures.
 
 ## 1.31
 
@@ -149,15 +149,15 @@ When you have passed the Nirvindhyā, there is the Sindhu, her thin water drawn 
 
 ## 1.32
 
-Reaching Avanti, where the village elders know the tale of Udayana, go to the city mentioned before, grand in its splendor, Viśālā—a shining piece of heaven, it seems, carried down with their remaining merit by the dwellers in heaven who came to earth when the reward of their good deeds had dwindled.
+Reaching Avanti, where the village elders know the tale of Udayana, go to the city mentioned before, Viśālā, grand in its splendour—a shining piece of heaven, it seems, carried down with their remaining merit by the dwellers in heaven who came to earth when the reward of their good deeds had dwindled.
 
 ## 1.33
 
-At dawn the Śiprā wind, scented with the fragrance of opened lotuses, prolonging the clear, sweet, drunken cry of the cranes, caresses the body and takes away women’s weariness after love, like a beloved who coaxes with flattering pleas.
+At dawn the Śiprā wind, scented with the fragrance of opened lotuses, prolonging the clear, sweet, drunken cry of the cranes, caresses the limbs and takes away women’s weariness after love, like a beloved who coaxes with flattering pleas.
 
 ## 1.34
 
-Seeing in its markets, heaped by the million, strings of pearls, great pearls, loose beads, conch and oyster shells, emeralds green as young grass with shoots of light, and pieces of coral, one realizes that the oceans are left with only water.
+Seeing in its markets, heaped by the million, strings of pearls, great pearls, loose beads, conch and oyster shells, emeralds green as young grass with shoots of light, and pieces of coral, one realises that the oceans are left with only water.
 
 ## 1.35
 
@@ -171,11 +171,11 @@ Your body swollen with the incense smoke that pours from the lattices to perfume
 
 ## 1.37
 
-Gazed at with reverence by the Gaṇas, who take you for the colour of their lord’s throat, go on to the holy abode of Caṇḍīśvara, teacher of the three worlds. Its gardens are stirred by the winds of the Gandhavatī, scented with the pollen of blue lotuses and bitter with the perfumed bathing of young women sporting in the water.
+Gazed at with reverence by the Gaṇas, who take you for the colour of their lord’s throat, go on to the holy abode of Caṇḍīśvara, teacher of the three worlds. Its gardens are stirred by the winds of the Gandhavatī, scented with the pollen of blue lotuses and pungent with the perfumes of young women sporting in the water.
 
 ## 1.38
 
-Even if you reach Mahākāla at some other hour than evening, cloud, you must wait there until the sun passes out of your sight. Serving as the drum at the twilight offering of the Trident-bearer, an office worthy of praise, you will win the full reward of your deep-toned thunder.
+Even if you reach Mahākāla at some other hour than evening, cloud, you must wait there until the sun passes out of your sight. Serving as the drum at the twilight worship of the Trident-bearer, an office worthy of praise, you will win the full reward of your deep-toned thunder.
 
 > Mahākāla is the Śiva temple at Ujjayinī. *apy anyasmin … kāle* is read as “even at another time,” that is, even if you arrive before dusk.
 
@@ -185,7 +185,7 @@ There the courtesans, whose girdles chime with the graceful tread of their feet 
 
 ## 1.40
 
-Then, wrapping the forest of Śiva’s lofty tree-like arms in your circle, and bearing the red twilight glow like a fresh japā flower, take away, when the dance begins, Paśupati’s desire for the wet elephant hide. Bhavānī, her fear gone and her eyes steady and calm, will see your devotion.
+Then, wrapping the forest of Śiva’s lofty, tree-like arms in your circle, and bearing the red twilight glow like a fresh japā flower, take away, when the dance begins, Paśupati’s desire for the wet elephant hide. Bhavānī, her fear gone and her eyes steady and calm, will see your devotion.
 
 ## 1.41
 
@@ -197,7 +197,7 @@ Spend the night on the roof-turret of some house where the pigeons are asleep, w
 
 ## 1.43
 
-At that hour the tears of wives whose lovers have wronged them are to be dried by those lovers, so quickly leave the sun’s path. He too is returning to take the dew-tears from the face of his lotus-wife, and if you block his rays he will be bitterly angry with you.
+At that hour the tears of wives whose lovers have wronged them are to be dried by those lovers, so leave the sun’s path quickly. He too is returning to take the dew-tears from the face of his lotus-wife, and if you block his rays he will be bitterly angry with you.
 
 ## 1.44
 
@@ -221,7 +221,7 @@ There make yourself a cloud of flowers, and bathe Skanda, who dwells there alway
 
 ## 1.48
 
-Then, with your thunder deepened as though by the mountain’s echo, make dance that peacock of the son of Agni: its fallen feather, ringed with bright eyes, Bhavānī, out of love for her son, wears on her ear beside her blue lotus petal, and the glance of her eyes is washed by the light of Hara’s moon.
+Then, with your thunder deepened as though by the mountain’s echo, make dance that peacock of Agni’s son: its fallen feather, ringed with bright eyes, Bhavānī, out of love for her son, wears on her ear beside her blue lotus petal, and the glance of her eyes is washed by the light of Hara’s moon.
 
 ## 1.49
 
@@ -231,15 +231,15 @@ Having worshipped the god born in the reed-thicket, and passed on, while pairs o
 
 ## 1.50
 
-When you bend down to take her water, thief of Viṣṇu’s colour, the sky-wanderers will surely look down and, bending their gaze, see the stream of that river, though broad, thin from the distance, like a single strand of pearls on the earth with a great sapphire in the middle.
+When you bend down to take her water, thief of Viṣṇu’s colour, the sky-wanderers will surely look down and, lowering their gaze, see the stream of that river, though broad, thin from the distance, like a single strand of pearls on the earth with a great sapphire in the middle.
 
 ## 1.51
 
-Crossing her, go on, making your reflection the object of the curiosity of the Daśapura women’s eyes, which know the play of vine-like brows, whose dark-and-white lustre flashes upward as the lashes lift, and which steal the beauty of bees that follow a flung kunda blossom.
+Crossing her, go on, making your reflection the object of the curiosity of the eyes of the Daśapura women, which know the play of vine-like brows, whose dark-and-white lustre flashes upward as the lashes lift, and which steal the beauty of bees that follow a flung kunda blossom.
 
 ## 1.52
 
-Then, passing with your shadow through the land of Brahmāvarta, go to the field of the Kauravas that tells of the battle of warriors, where Arjuna, wielder of the Gāṇḍīva, rained hundreds of sharp arrows on the faces of the kings, as you rain downpours on lotuses.
+Then, passing with your shadow through the land of Brahmāvarta, go to the field of the Kauravas that bears witness to the battle of warriors, where Arjuna, wielder of the Gāṇḍīva, rained hundreds of sharp arrows on the faces of the kings, as you rain downpours on lotuses.
 
 ## 1.53
 
@@ -249,17 +249,17 @@ Partake, gentle friend, of those waters of the Sarasvatī that the plough-bearer
 
 ## 1.54
 
-From there go on towards Kanakhala, to the daughter of Jahnu, who comes down from the king of mountains, the line of stairs by which Sagara’s sons went to heaven. She mocked Gaurī’s frowning brow, laughing, as it were, in foam, and with hands of waves caught on the moon seized Śambhu by the hair.
+From there go on to Kanakhala, to the daughter of Jahnu, who comes down from the king of mountains, the line of stairs by which Sagara’s sons went to heaven. She mocked Gaurī’s frowning brow, laughing, as it were, in foam, and with hands of waves caught on the moon seized Śambhu by the hair.
 
 ## 1.55
 
-If you wish to drink her water, clear as crystal, slantwise, hanging in the sky with your rear half lowered like Indra’s elephant, then, as your shadow slips into her stream, she will at once look lovely, as if she were joined with the Yamunā at a place where it does not belong.
+If you wish to drink her crystal-clear water, slantwise, hanging in the sky with your rear half lowered like Indra’s elephant, then, as your shadow slips into her stream, she will at once look lovely, as if she were joined with the Yamunā at a place where it does not belong.
 
 > The Gaṅgā and Yamunā meet at Prayāga, not here; the dark reflection makes the Gaṅgā look as if she were meeting the Yamunā out of place.
 
 ## 1.56
 
-Reaching the very mountain where she rises, white with snow, whose rocks are perfumed by the musk of the deer that rest there, and sitting on its peak to relieve the weariness of the road, you will bear a bright splendour comparable to the mud thrown up by the bull of the three-eyed god.
+Reaching the very mountain where she rises, white with snow, whose rocks are perfumed by the musk of the deer that rest there, and sitting on its peak to relieve the weariness of the road, you will bear a shining beauty comparable to the mud thrown up by the bull of the three-eyed god.
 
 > The dark cloud on the white peak is like mud on the white bull’s horns.
 
@@ -269,11 +269,11 @@ If a forest fire, born of the friction of pine trunks, should spread in the wind
 
 ## 1.58
 
-On that mountain the śarabhas, rushing in their fury to leap over you, who have left the road below, will only break their own limbs. Strew them with fierce showers of hail. For who would not become an object of contempt when their efforts are in vain?
+On that mountain the śarabhas, rushing in their fury to leap over you, who have left the road below, will only break their own limbs. Strew them with fierce showers of hail. For who whose efforts are in vain would not become an object of contempt?
 
 ## 1.59
 
-There, bowing in devotion, circle the stone that shows clearly the footprint of the moon-crested god, constantly worshipped with offerings by the Siddhas. Seeing it, believers whose sins are shaken off, after leaving the body, become fit to attain the eternal rank among Śiva’s host.
+There, bowing in devotion, circle the stone that shows clearly the footprint of the moon-crested god, constantly worshipped with offerings by the Siddhas. Believers who see it, their sins shaken off, become fit after leaving the body to attain the eternal rank among Śiva’s host.
 
 ## 1.60
 
@@ -281,7 +281,7 @@ The bamboos, filled by the winds, sound sweetly; the Kiṃnarīs, enraptured, si
 
 ## 1.61
 
-Passing the various wonders along the slope of the snow mountain, go north through the Krauñca pass, the Haṃsa-gate, the path of the fame of Bhṛgu’s lord, lovely in your slanting length, dark like the foot of Viṣṇu raised to bind Bali.
+Passing the various wonders along the slope of the snow mountain, go north through the Krauñca pass, the gate of the wild geese, the path of the fame of Bhṛgu’s lord, lovely in your slanting length, dark like the foot of Viṣṇu raised to bind Bali.
 
 > Paraśurāma (Bhṛgupati) is said to have cleft the Krauñca mountain with an arrow. Viṣṇu, as Vāmana, strode across the worlds to subdue Bali.
 
@@ -291,15 +291,15 @@ Going higher, you will be the guest of Kailāsa, mirror of the heavenly women, w
 
 ## 1.63
 
-I imagine that when you rest on its slope, dark as smooth, crushed collyrium, the beauty of that mountain, pale like the freshly cut tusk of an elephant, will be wonderful, a sight for steady eyes, as if the plough-bearer had thrown a dark-blue cloth over his shoulder.
+I imagine that when you, dark as smooth, crushed collyrium, rest on its slope, the beauty of that mountain, pale like the freshly cut tusk of an elephant, will be wonderful, a sight for unblinking eyes, as if the plough-bearer had thrown a dark-blue cloth over his shoulder.
 
 ## 1.64
 
-If Gaurī, her hand given to Śambhu and the serpent bracelet put aside, should walk on foot on that pleasure mountain, then shape your body in graceful ripples, hold back the flood of water within you, and become a stair for her, going ahead, so that she may climb its jewelled slope.
+If Gaurī, her hand given to Śambhu and the serpent bracelet put aside, should go on foot on that pleasure-hill, then shape your body in graceful ripples, hold back the flood of water within you, and become a stair for her, going ahead, so that she may climb its jewelled slope.
 
 ## 1.65
 
-There the young women of the gods will certainly take you as a fountain-house, striking you with the diamonds of their bracelets so that the water pours out. If you do not escape them, friend, since you were caught in the heat, frighten them, playful as they are, with your thunder harsh to the ear.
+There the young women of the gods will surely take you for a fountain-house, striking you with the diamonds of their bracelets so that the water pours out. If there is no release for you from them, friend, since you were caught in the heat, frighten them, playful as they are, with your thunder harsh to the ear.
 
 ## 1.66
 
@@ -307,5 +307,5 @@ Taking the water of Mānasa that bears golden lotuses, giving Airāvata, for a m
 
 ## 1.67
 
-You will not fail to recognize Alakā, roaming at will, once you have seen her in his lap like a lover’s, her Gaṅgā-garment slipped from her. With her lofty mansions she bears, in the season, your mass of clouds that pours out water, as a woman bears her hair strung with a net of pearls.
+You will not fail to recognise Alakā, roaming at will, once you have seen her in his lap like a lover’s, her Gaṅgā-garment slipped from her. With her lofty mansions she bears, in the season, your mass of clouds that pours out water, as a woman bears her hair strung with a net of pearls.
 

@@ -15,7 +15,7 @@ How you, men of Athens, have been affected by my accusers, I do not know; as for
 
 ## 17b
 
-since I am a clever speaker. That they were not ashamed to be refuted by me at once in fact, as soon as it becomes plain that I am not a clever speaker in the slightest—this seemed to me the most shameless thing about them, unless indeed by a clever speaker they mean one who speaks the truth. If that is what they mean, then I would admit that I am an orator—but not of their kind. These men, then, as I say, have said little or nothing true; but from me you will hear the whole truth—not, by Zeus, men of Athens, in finely phrased speeches like theirs,
+since I am a clever speaker. That they were not ashamed when they would at once be refuted by me in fact, as soon as it becomes plain that I am not a clever speaker in the slightest—this seemed to me the most shameless thing about them, unless indeed by a clever speaker they mean one who speaks the truth. If that is what they mean, then I would admit that I am an orator—but not of their kind. These men, then, as I say, have said little or nothing true; but from me you will hear the whole truth—not, by Zeus, men of Athens, in finely phrased speeches like theirs,
 
 ## 17c
 
@@ -51,7 +51,7 @@ to remove from you, in so short a time, the slander that you have held for so lo
 
 ## 19b
 
-from which my slander arose, and in reliance on which Meletus brought this indictment against me. Well then: what did the slanderers say in slandering me? I must read out their sworn complaint, as though they were prosecutors: “Socrates does wrong and is meddlesome, investigating the things beneath the earth and in the heavens, and the weaker argument the stronger,
+from which my slander arose, and in reliance on which Meletus brought this indictment against me. Well then: what did the slanderers say in slandering me? I must read out their sworn affidavit, as though they were prosecutors: “Socrates does wrong and is meddlesome, investigating the things beneath the earth and in the heavens, and the weaker argument the stronger,
 
 ## 19c
 
@@ -225,7 +225,7 @@ remember not to make a disturbance if I conduct my arguments in my accustomed ma
 
 Is there anyone who believes that there are spiritual things, but does not believe in spirits? — “There is not.” — How helpful of you to answer, though barely, under compulsion from these men! So you say that I believe in spiritual things and teach them, whether new or old; but in any case I believe in spiritual things, by your account, and you swore to this in your affidavit. But if I believe in spiritual things, it is surely quite necessary that I believe in spirits. Is it not so? — It is; I take you as agreeing, since you do not answer. And spirits,
 
-> *Daimonia* (“spiritual things”) and *daimones* (“spirits”) are cognate; Socrates exploits that the indictment’s “new spiritual things” entails belief in spirits. Plato does not give Meletus’ replies speaker labels; the exchange is reconstructed from the Greek.
+> *Daimonia* (“spiritual things”) and *daimones* (“spirits”) are cognate; Socrates exploits the fact that the indictment’s “new spiritual things” entails belief in spirits. Plato does not give Meletus’ replies speaker labels; the exchange is reconstructed from the Greek.
 
 ## 27d
 
@@ -255,11 +255,11 @@ feared to live as a coward and not avenge his friends. ‘Straight away,’ he s
 
 ## 28e
 
-Athens, if, when the commanders whom you chose to command me stationed me at Potidaea, at Amphipolis, and at Delium, I stayed where they stationed me, like anyone else, and ran the risk of death, but now that the god has stationed me—as I thought and believed—ordering me to live practising philosophy and examining myself and others, I should then, from fear of death or
+Athens, if, when the commanders whom you chose to command me stationed me at Potidaea, at Amphipolis, and at Delium, I stayed where they stationed me, like anyone else, and ran the risk of death, but now that the god has stationed me—as I thought and believed—ordering me to live practising philosophy and examining myself and others, I should from fear of death or
 
 ## 29a
 
-or anything else whatever, I should desert my post. That would be a terrible thing, and then indeed someone might justly bring me before a court for not believing that there are gods, since I would be disobeying the oracle, fearing death, and thinking myself wise when I am not. For to fear death, gentlemen, is nothing other than to think oneself wise when one is not; it is to think one knows what one does not know. No one knows whether death may not turn out to be the greatest of all goods for a human being, yet people fear it as though they knew well
+anything else whatever, desert my post. That would be a terrible thing, and then indeed someone might justly bring me before a court for not believing that there are gods, since I would be disobeying the oracle, fearing death, and thinking myself wise when I am not. For to fear death, gentlemen, is nothing other than to think oneself wise when one is not; it is to think one knows what one does not know. No one knows whether death may not turn out to be the greatest of all goods for a human being, yet people fear it as though they knew well
 
 ## 29b
 
@@ -355,7 +355,7 @@ time with me? You have heard, men of Athens; I have told you the whole truth: th
 
 ## 33d
 
-and have corrupted others, then surely, if some of them, having grown older, realised that I ever gave them bad advice when they were young, they ought now to come up here to accuse me and take revenge; and if they were unwilling themselves, some of their relatives, fathers and brothers and other kinsmen, if their relatives had suffered any harm from me, ought now to remember and take revenge. In any case, many of them are present here whom I can see: first Crito here, my contemporary
+and have corrupted others, then surely, if some of them, having grown older, realized that I ever gave them bad advice when they were young, they ought now to come up here to accuse me and take revenge; and if they were unwilling themselves, some of their relatives, fathers and brothers and other kinsmen, if their relatives had suffered any harm from me, ought now to remember and take revenge. In any case, many of them are present here whom I can see: first Crito here, my contemporary
 
 ## 33e
 
@@ -379,7 +379,7 @@ anger. If any of you is like this—I do not claim that you are, but if so—I t
 
 ## 34e
 
-Athens, nor from disrespect for you; whether I am confident in the face of death or not is another matter, but as for reputation, mine and yours and that of the whole city, it does not seem to me honourable that I should do any of these things, at my age and with this name, whether it is true or false, at any rate it is held
+Athens, nor from disrespect for you; whether I am confident in the face of death or not is another matter, but as for reputation, mine and yours and that of the whole city, it does not seem to me honourable that I should do any of these things, at my age and with this name—whether true or false, at any rate it is held
 
 ## 35a
 
@@ -415,7 +415,7 @@ too honest in truth to survive if I entered on those paths? I did not go where I
 
 ## 36d
 
-way—what, then, do I deserve to suffer for being such a man? Something good, men of Athens, if I am really to be penalised according to what I deserve; and moreover a good that would suit me. What suits a poor man, a benefactor, who needs leisure to exhort you? Nothing suits him better, men of Athens, than to be given his meals in the Prytaneum, far more than if one of you has won at Olympia with a horse, or a two-horse or four-horse chariot. For he makes you seem happy, whereas I make you
+way—what, then, do I deserve to suffer for being such a man? Something good, men of Athens, if I am really to be penalized according to what I deserve; and moreover a good that would suit me. What suits a poor man, a benefactor, who needs leisure to exhort you? Nothing suits him better, men of Athens, than to be given his meals in the Prytaneum, far more than if one of you has won at Olympia with a horse, or a two-horse or four-horse chariot. For he makes you seem happy, whereas I make you
 
 ## 36e
 
@@ -487,7 +487,7 @@ But with those who voted for my acquittal I should gladly talk about what has ha
 
 ## 40a
 
-as my friends, I wish to show what this thing that has just happened to me means. For something marvellous has happened to me, judges—for in calling you judges I should be calling you by the right name. My usual prophetic sign, that of the divine, has throughout all my previous time been very frequent, opposing me even in quite small matters if I was about to do something not right. But now there has happened to me what you yourselves see, the very thing that one might think, and that is held to be, the extreme of evils. Yet to me
+as my friends, I wish to show what this thing that has just happened to me means. For something marvellous has happened to me, judges—for in calling you judges I should be calling you by the right name. My usual prophetic power, that of the divine sign, has throughout all my previous time been very frequent, opposing me even in quite small matters if I was about to do something not right. But now there has happened to me what you yourselves see, the very thing that one might think, and that is held to be, the extreme of evils. Yet to me
 
 > “Judges” (*dikastai*): until now Socrates has addressed the whole jury as “men of Athens”; he here reserves the title of judge for those who voted to acquit him, as he says in the same sentence.
 
