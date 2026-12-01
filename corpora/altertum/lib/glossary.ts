@@ -1045,6 +1045,241 @@ const ITEMS: readonly GlossaryItem[] = [
     pos: "adjective",
     gloss: "Alexandrian: of the Hellenistic poets and scholars of Alexandria under the Ptolemies",
   },
+  {
+    head: "Dichtungsweise",
+    pos: "noun",
+    gloss: "manner of poetry, poetic manner",
+  },
+  {
+    head: "Empfindungsweise",
+    pos: "noun",
+    gloss: "way of feeling; for Rohde the mythical way of feeling, the shared emotional relation to myth that the Hellenistic age lost",
+  },
+  {
+    head: "Liebesabenteuer",
+    pos: "noun",
+    gloss: "love adventure, amorous adventure",
+  },
+  {
+    head: "Volkssage",
+    pos: "noun",
+    gloss: "folk legend: a legend told among the people, not invented by a poet",
+  },
+  {
+    head: "Liebeslegende",
+    pos: "noun",
+    gloss: "love legend: a local legend whose subject is a love story",
+  },
+  {
+    head: "Liebessage",
+    pos: "noun",
+    gloss: "love legend: an inherited legend whose subject is a love story",
+  },
+  {
+    head: "Ortssage",
+    pos: "noun",
+    gloss: "local legend, attached to one town, place or cult",
+  },
+  {
+    head: "Ortslegende",
+    pos: "noun",
+    gloss: "local legend (see Ortssage)",
+  },
+  {
+    head: "Volkslegende",
+    pos: "noun",
+    gloss: "folk legend (see Volkssage)",
+  },
+  {
+    head: "Heroensage",
+    pos: "noun",
+    gloss: "heroic legend, legend of the heroes",
+  },
+  {
+    head: "Sagenstoff",
+    pos: "noun",
+    gloss: "legendary material, the matter of legend",
+  },
+  {
+    head: "Verwandlungssage",
+    pos: "noun",
+    gloss: "legend of a metamorphosis, a transformation into an animal, plant, stone or spring",
+  },
+  {
+    head: "Metamorphosensammlung",
+    pos: "noun",
+    gloss: "collection of metamorphosis legends, such as Nicander’s and Parthenius’ Metamorphoses",
+  },
+  {
+    head: "Erotiker",
+    pos: "noun",
+    gloss: "erotic poet: a poet of love stories, above all the Hellenistic elegists; also a writer on love (the Peripatetics’ treatises)",
+  },
+  {
+    head: "spätgriechisch",
+    pos: "adjective",
+    gloss: "late Greek: of the Greek literature of the Roman empire, the age of the sophistic novels",
+  },
+  {
+    head: "Erzählungskunst",
+    pos: "noun",
+    gloss: "art of narrative, storytelling as an art",
+  },
+  {
+    head: "Erzählungsweise",
+    pos: "noun",
+    gloss: "manner of narration",
+  },
+  {
+    head: "Liebesleidenschaft",
+    pos: "noun",
+    gloss: "passion of love",
+  },
+  {
+    head: "Liebesempfindung",
+    pos: "noun",
+    gloss: "feeling of love",
+  },
+  {
+    head: "Liebesbündniss",
+    pos: "noun",
+    gloss: "love union, a bond of love (older spelling of Liebesbündnis)",
+  },
+  {
+    head: "Liebesbund",
+    pos: "noun",
+    gloss: "bond of love, a lovers’ union",
+  },
+  {
+    head: "Liebesfabel",
+    pos: "noun",
+    gloss: "love fable: the plot of a love story",
+  },
+  {
+    head: "Liebespoesie",
+    pos: "noun",
+    gloss: "love poetry",
+  },
+  {
+    head: "Liebestragödie",
+    pos: "noun",
+    gloss: "love tragedy, a tragedy whose plot is a love; for Rohde, Sophocles’ Phaedra was the first",
+  },
+  {
+    head: "Liebesnovelle",
+    pos: "noun",
+    gloss: "love novella, a short tale of love",
+  },
+  {
+    head: "Liebesintrigue",
+    pos: "noun",
+    gloss: "love intrigue (older spelling of Liebesintrige)",
+  },
+  {
+    head: "Liebesgöttin",
+    pos: "noun",
+    gloss: "goddess of love, Aphrodite",
+  },
+  {
+    head: "Weiberliebe",
+    pos: "noun",
+    gloss: "love of women (as against the love of boys)",
+  },
+  {
+    head: "Gattenwahl",
+    pos: "noun",
+    gloss: "choice of a husband or wife; in the legends, the bride’s choice of her husband at a feast",
+  },
+  {
+    head: "Tragiker",
+    pos: "noun",
+    gloss: "tragedian, writer of tragedies",
+  },
+  {
+    head: "Tragödiendichter",
+    pos: "noun",
+    gloss: "tragic poet",
+  },
+  {
+    head: "Peripatetiker",
+    pos: "noun",
+    gloss: "Peripatetic, a philosopher of Aristotle’s school",
+  },
+  {
+    head: "Lehrgedicht",
+    pos: "noun",
+    gloss: "didactic poem",
+  },
+  {
+    head: "Volksüberlieferung",
+    pos: "noun",
+    gloss: "popular tradition",
+  },
+  {
+    head: "Pantomimus",
+    pos: "noun",
+    gloss: "pantomime: the Roman imperial dance drama in which one masked dancer mimed a mythical story to song and music",
+  },
+  {
+    head: "Traumgesicht",
+    pos: "noun",
+    gloss: "dream vision",
+  },
+  {
+    head: "Stubendichtung",
+    pos: "noun",
+    gloss: "study poetry, poetry made at the desk (Rohde’s word for the learned Hellenistic poetry)",
+  },
+  {
+    head: "Seelenmalerei",
+    pos: "noun",
+    gloss: "painting of the soul: the depiction of inner feeling",
+  },
+  {
+    head: "althellenisch",
+    pos: "adjective",
+    gloss: "of old Hellas, of the Greece before Alexander",
+  },
+  {
+    head: "unepisch",
+    pos: "adjective",
+    gloss: "unepic, foreign to the manner of epic",
+  },
+  {
+    head: "Historisirung",
+    pos: "noun",
+    gloss: "historicizing: turning a myth into history (older spelling of Historisierung)",
+  },
+  {
+    head: "Mannichfaltigkeit",
+    pos: "noun",
+    gloss: "variety, diversity (older spelling of Mannigfaltigkeit)",
+  },
+  {
+    head: "verhängnissvoll",
+    pos: "adjective",
+    gloss: "fateful, disastrous (older spelling of verhängnisvoll)",
+  },
+  {
+    head: "phantasievoll",
+    pos: "adjective",
+    gloss: "imaginative (older spelling of fantasievoll)",
+  },
+  {
+    head: "Hetäre",
+    pos: "noun",
+    gloss: "hetaera, a Greek courtesan",
+  },
+  {
+    head: "Königszeit",
+    pos: "noun",
+    gloss: "age of the kings; for Rohde, the Hellenistic monarchies after Alexander",
+  },
+  {
+    head: "sinnreich",
+    pos: "adjective",
+    gloss: "ingenious, clever, full of meaning",
+  },
   // Scholars, works and names Rohde cites
   {
     head: "Chassang",
@@ -1120,6 +1355,46 @@ const ITEMS: readonly GlossaryItem[] = [
     head: "Gräen",
     pos: "proper noun",
     gloss: "the Graeae, sisters of the Gorgons, grey-haired from birth (Hesiod, Theogony 270–271)",
+  },
+  {
+    head: "Aphrodite",
+    pos: "proper noun",
+    gloss: "Aphrodite, Greek goddess of love",
+  },
+  {
+    head: "Hippolytus",
+    pos: "proper noun",
+    gloss: "Hippolytus, son of Theseus, loved by his stepmother Phaedra; Euripides’ tragedy on him",
+  },
+  {
+    head: "Nonnus",
+    pos: "proper noun",
+    gloss: "Nonnus of Panopolis (5th century AD), author of the Dionysiaca, a Greek epic in 48 books",
+  },
+  {
+    head: "Aetia",
+    pos: "proper noun",
+    gloss: "the Aetia (‘Causes’) of Callimachus, elegiac poem on the origins of cults, customs and names",
+  },
+  {
+    head: "Stratonice",
+    pos: "proper noun",
+    gloss: "Stratonice, wife of Seleucus I, given by him to his son Antiochus, who was sick with love for her",
+  },
+  {
+    head: "Erasistratus",
+    pos: "proper noun",
+    gloss: "Erasistratus of Ceos (3rd century BC), physician who diagnosed Antiochus’ love for Stratonice",
+  },
+  {
+    head: "Kleopatra",
+    pos: "proper noun",
+    gloss: "Cleopatra",
+  },
+  {
+    head: "Eros",
+    pos: "proper noun",
+    gloss: "Eros, the Greek god of love, son of Aphrodite",
   },
 ];
 

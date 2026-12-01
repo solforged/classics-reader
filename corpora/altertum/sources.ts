@@ -30,9 +30,20 @@ export const WORK_SLUGS = [
   "roman-vorrede",
   "roman-einleitung",
   "roman-mythos",
+  "roman-individualismus",
+  "roman-mythische-stoffe",
+  "roman-legenden",
+  "roman-tragiker",
+  "roman-pantomimus",
+  "roman-historiker",
+  "roman-philosophen",
+  "roman-frauen",
+  "roman-erotiker",
+  "roman-parthenius",
+  "roman-vorlaeufer",
 ] as const;
 
 export type WorkSlug = (typeof WORK_SLUGS)[number];
 
 /** SHA-256 of data/wiktionary.jsonl (updated after `bun corpora/altertum/fetch.ts --kaikki`). */
-export const WIKTIONARY_SHA = "08311c8a64c842b2b93fe871e86a2910aa8198cd3003171a70d212869c679a70";
+export const WIKTIONARY_SHA = "e15415564e01f06003c629fce0273414cc5ca5ae4a1159d50fd6d9f44fc15188";

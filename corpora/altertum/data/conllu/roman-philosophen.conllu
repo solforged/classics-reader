@@ -1,0 +1,770 @@
+# generator = UDPipe 2, https://lindat.mff.cuni.cz/services/udpipe
+# udpipe_model = german-gsd-ud-2.17-251125
+# udpipe_model_licence = CC BY-NC-SA
+# unit = roman-philosophen
+# par = 1
+# sent_id = roman-philosophen-p1-s1
+# text = Indem nun also durch dieses von allen Seiten lebhaft genährte Interesse das griechische Volk gewisser Maassen selbst erst mit dem reichen Schatze seiner Liebessagen bekannt geworden war, nachdem namentlich in den Dramen des Euripides die Leidenschaft, über ihr eignes Wesen erstaunt und entsetzt, mit grübelndem Scharfsinn sich gegen sich selbst gekehrt hatte, war es nicht mehr als billig, dass auch die Philosophie ihre Reflexion diesem dunklen Räthsel zuwendete, dessen verhängnissvolle Bedeutung jetzt erst, so scheint es, den Griechen ganz fühlbar wurde.
+1	Indem	indem	SCONJ	KOUS	_	_	_	_	_
+2	nun	nun	ADV	ADV	_	_	_	_	_
+3	also	also	ADV	ADV	_	_	_	_	_
+4	durch	durch	ADP	APPR	_	_	_	_	_
+5	dieses	dieser	DET	PDAT	Case=Acc|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+6	von	von	ADP	APPR	_	_	_	_	_
+7	allen	alle	DET	PIAT	Case=Dat|Gender=Fem|Number=Plur|PronType=Tot	_	_	_	_
+8	Seiten	Seite	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+9	lebhaft	lebhaft	ADJ	ADJD	Degree=Pos	_	_	_	_
+10	genährte	genährt	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+11	Interesse	Interesse	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+12	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+13	griechische	griechisch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+14	Volk	Volk	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+15	gewisser	gewiß	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+16	Maassen	Maassen	NOUN	NN	Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+17	selbst	selbst	ADV	ADV	_	_	_	_	_
+18	erst	erst	ADV	ADV	_	_	_	_	_
+19	mit	mit	ADP	APPR	_	_	_	_	_
+20	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+21	reichen	reich	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+22	Schatze	Schatz	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+23	seiner	sein	DET	PPOSAT	Case=Gen|Gender=Fem|Gender[psor]=Masc,Neut|Number=Plur|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+24	Liebessagen	Liebessagen	NOUN	NN	Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+25	bekannt	bekennen	ADJ	ADJD	Degree=Pos	_	_	_	_
+26	geworden	werden	VERB	VAPP	VerbForm=Part	_	_	_	_
+27	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	$,	_	_	_	_	_
+29	nachdem	nachdem	SCONJ	KOUS	_	_	_	_	_
+30	namentlich	namentlich	ADJ	ADJD	Degree=Pos	_	_	_	_
+31	in	in	ADP	APPR	_	_	_	_	_
+32	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+33	Dramen	Drama	NOUN	NN	Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+34	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+35	Euripides	Euripides	PROPN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+36	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+37	Leidenschaft	Leidenschaft	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+38	,	,	PUNCT	$,	_	_	_	_	_
+39	über	über	ADP	APPR	_	_	_	_	_
+40	ihr	ihr	DET	PPOSAT	Case=Acc|Gender=Neut|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+41	eignes	eign	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+42	Wesen	Wesen	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+43	erstaunt	erstaunt	VERB	ADJD	_	_	_	_	_
+44	und	und	CCONJ	KON	_	_	_	_	_
+45	entsetzt	entsetzen	VERB	ADJD	_	_	_	_	SpaceAfter=No
+46	,	,	PUNCT	$,	_	_	_	_	_
+47	mit	mit	ADP	APPR	_	_	_	_	_
+48	grübelndem	grübelnd	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+49	Scharfsinn	Scharfsinn	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+50	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+51	gegen	gegen	ADP	APPR	_	_	_	_	_
+52	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+53	selbst	selbst	ADV	ADV	_	_	_	_	_
+54	gekehrt	kehren	VERB	VVPP	VerbForm=Part	_	_	_	_
+55	hatte	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+56	,	,	PUNCT	$,	_	_	_	_	_
+57	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+58	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+59	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+60	mehr	mehr	ADV	ADV	_	_	_	_	_
+61	als	als	SCONJ	KOKOM	_	_	_	_	_
+62	billig	billig	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+63	,	,	PUNCT	$,	_	_	_	_	_
+64	dass	dass	SCONJ	KOUS	_	_	_	_	_
+65	auch	auch	ADV	ADV	_	_	_	_	_
+66	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+67	Philosophie	Philosophie	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+68	ihre	ihr	DET	PPOSAT	Case=Acc|Gender=Fem|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+69	Reflexion	Reflexion	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+70	diesem	dieser	DET	PDAT	Case=Dat|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+71	dunklen	dunkel	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+72	Räthsel	Räthsel	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+73	zuwendete	zuwenden	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+74	,	,	PUNCT	$,	_	_	_	_	_
+75	dessen	der	PRON	PRELAT	Case=Gen|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+76	verhängnissvolle	verhängnissvoll	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+77	Bedeutung	Bedeutung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+78	jetzt	jetzt	ADV	ADV	_	_	_	_	_
+79	erst	erst	ADV	ADV	_	_	_	_	SpaceAfter=No
+80	,	,	PUNCT	$,	_	_	_	_	_
+81	so	so	ADV	ADV	_	_	_	_	_
+82	scheint	scheinen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+83	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+84	,	,	PUNCT	$,	_	_	_	_	_
+85	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+86	Griechen	Grieche	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+87	ganz	ganz	ADJ	ADV	_	_	_	_	_
+88	fühlbar	fühlbar	ADJ	ADJD	Degree=Pos	_	_	_	_
+89	wurde	werden	VERB	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+90	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = roman-philosophen
+# par = 2
+# sent_id = roman-philosophen-p2-s1
+# text = Plato hatte den Eros in einem überschwänglichen Sinne gefeiert, der uns hier nicht berührt.
+1	Plato	Plato	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	hatte	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+3	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+4	Eros	Eros	PROPN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+5	in	in	ADP	APPR	_	_	_	_	_
+6	einem	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+7	überschwänglichen	überschwänglich	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+8	Sinne	Sinn	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+9	gefeiert	feiern	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	$,	_	_	_	_	_
+11	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+12	uns	wir	PRON	PPER	Case=Acc|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+13	hier	hier	ADV	ADV	_	_	_	_	_
+14	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+15	berührt	berühren	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = roman-philosophen
+# par = 2
+# sent_id = roman-philosophen-p2-s2
+# text = Dem mehr sinnlichen und irdischen Wesen der Liebe und ihren Wirkungen in Leben, Geschichte und Sage widmeten erst spätere Denker, schon auf der Grenze des »Hellenismus« stehend, eine intensive Aufmerksamkeit.
+1	Dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	mehr	mehr	ADV	ADV	_	_	_	_	_
+3	sinnlichen	sinnlich	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+4	und	und	CCONJ	KON	_	_	_	_	_
+5	irdischen	irdisch	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+6	Wesen	Wesen	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+7	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	Liebe	Liebe	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+9	und	und	CCONJ	KON	_	_	_	_	_
+10	ihren	ihr	DET	PPOSAT	Case=Dat|Gender=Fem|Number=Plur|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+11	Wirkungen	Wirkung	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+12	in	in	ADP	APPR	_	_	_	_	_
+13	Leben	Leben	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	$,	_	_	_	_	_
+15	Geschichte	Geschichte	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+16	und	und	CCONJ	KON	_	_	_	_	_
+17	Sage	Sage	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+18	widmeten	widmen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+19	erst	erst	ADV	ADV	_	_	_	_	_
+20	spätere	spät	ADJ	ADJA	Case=Nom|Degree=Cmp|Gender=Masc|Number=Plur	_	_	_	_
+21	Denker	Denker	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	$,	_	_	_	_	_
+23	schon	schon	ADV	ADV	_	_	_	_	_
+24	auf	auf	ADP	APPR	_	_	_	_	_
+25	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+26	Grenze	Grenze	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+27	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+28	»	»	PUNCT	$(	_	_	_	_	SpaceAfter=No
+29	Hellenismus	Hellenismus	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+30	«	«	PUNCT	$(	_	_	_	_	_
+31	stehend	stehend	VERB	ADJD	_	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	$,	_	_	_	_	_
+33	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+34	intensive	intensiv	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+35	Aufmerksamkeit	Aufmerksamkeit	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+36	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = roman-philosophen
+# par = 2
+# sent_id = roman-philosophen-p2-s3
+# text = Voran standen die Peripatetiker: es gab Untersuchungen »über die Liebe« von Aristoteles selbst, von Theophrast, Klearch, Aristo u. A. Auch die andern Schulen aber bezeugen durch den unermüdlichen Wetteifer der Untersuchung das unerschöpfliche Erstaunen, mit dem diese Zeit das Problem der Liebesleidenschaft betrachtete:
+1	Voran	voran	ADV	ADV	_	_	_	_	_
+2	standen	stehen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+3	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+4	Peripatetiker	Peripatetiker	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+5	:	:	PUNCT	$.	_	_	_	_	_
+6	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+7	gab	geben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+8	Untersuchungen	Untersuchung	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+9	»	»	PUNCT	$(	_	_	_	_	SpaceAfter=No
+10	über	über	ADP	APPR	_	_	_	_	_
+11	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+12	Liebe	Liebe	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+13	«	«	PUNCT	$(	_	_	_	_	_
+14	von	von	ADP	APPR	_	_	_	_	_
+15	Aristoteles	Aristoteles	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+16	selbst	selbst	ADV	ADV	_	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	$,	_	_	_	_	_
+18	von	von	ADP	APPR	_	_	_	_	_
+19	Theophrast	Theophrast	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	$,	_	_	_	_	_
+21	Klearch	Klearch	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	$,	_	_	_	_	_
+23	Aristo	Aristo	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+24	u	u	X	KON	_	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	$.	_	_	_	_	_
+26	A	A	X	XY	_	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	$.	_	_	_	_	_
+28	Auch	auch	ADV	ADV	_	_	_	_	_
+29	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+30	andern	andern	DET	ADJA	Case=Nom|Gender=Fem|Number=Plur|PronType=Ind	_	_	_	_
+31	Schulen	Schule	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+32	aber	aber	ADV	ADV	_	_	_	_	_
+33	bezeugen	bezeugen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+34	durch	durch	ADP	APPR	_	_	_	_	_
+35	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+36	unermüdlichen	unermüdlich	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+37	Wetteifer	Wetteifer	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+38	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+39	Untersuchung	Untersuchung	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+40	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+41	unerschöpfliche	unerschöpflich	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+42	Erstaunen	Erstaunen	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+43	,	,	PUNCT	$,	_	_	_	_	_
+44	mit	mit	ADP	APPR	_	_	_	_	_
+45	dem	der	PRON	PRELS	Case=Dat|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+46	diese	dieser	DET	PDAT	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+47	Zeit	Zeit	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+48	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+49	Problem	Problem	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+50	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+51	Liebesleidenschaft	Liebesleidenschaft	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+52	betrachtete	betrachten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+53	:	:	PUNCT	$.	_	_	_	_	_
+
+# unit = roman-philosophen
+# par = 2
+# sent_id = roman-philosophen-p2-s4
+# text = Sokratiker, Stoiker, Epikureer, ja auch Cyniker handelten von der Natur der Liebe in eignen Schriften: περὶ ἔρωτος, ἐρωτικοί, ἐρωτικαὶ τέχναι überschrieben.
+1	Sokratiker	Sokratiker	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	$,	_	_	_	_	_
+3	Stoiker	Stoiker	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	$,	_	_	_	_	_
+5	Epikureer	Epikureer	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	$,	_	_	_	_	_
+7	ja	ja	ADV	ADV	_	_	_	_	_
+8	auch	auch	ADV	ADV	_	_	_	_	_
+9	Cyniker	Cyniker	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+10	handelten	handeln	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+11	von	von	ADP	APPR	_	_	_	_	_
+12	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	Natur	Natur	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+14	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+15	Liebe	Liebe	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+16	in	in	ADP	APPR	_	_	_	_	_
+17	eignen	eigen	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+18	Schriften	Schrift	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+19	:	:	PUNCT	$.	_	_	_	_	_
+20	π	π	PROPN	FM	Foreign=Yes	_	_	_	SpaceAfter=No
+21	ερὶ	ερὶ	PROPN	FM	Foreign=Yes	_	_	_	_
+22	ἔρωτος	ἔρωτος	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	$,	_	_	_	_	_
+24	ἐρωτικοί	ἐρωτικοί	PROPN	FM	Case=Nom|Number=Sing	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	$,	_	_	_	_	_
+26	ἐρωτικαὶ	ἐρωτικαὶ	PROPN	FM	Foreign=Yes	_	_	_	_
+27	τέχναι	τέχναι	PROPN	NE	Foreign=Yes	_	_	_	_
+28	überschrieben	überschreiben	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+29	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = roman-philosophen
+# par = 2
+# sent_id = roman-philosophen-p2-s5
+# text = Einzig die peripatetischen Schriften dieser Art sind uns, ihrer Anlage nach, einigermaassen bekannt.
+1	Einzig	einzig	ADJ	ADV	Degree=Pos	_	_	_	_
+2	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	peripatetischen	peripatetisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+4	Schriften	Schrift	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+5	dieser	dieser	DET	PDAT	Case=Gen|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+6	Art	Art	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+7	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	uns	wir	PRON	PPER	Case=Dat|Number=Plur|Person=1|PronType=Prs	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	$,	_	_	_	_	_
+10	ihrer	ihr	DET	PPOSAT	Case=Dat|Gender=Fem|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+11	Anlage	Anlage	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+12	nach	nach	ADP	APPO	_	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	$,	_	_	_	_	_
+14	einigermaassen	einigermaassen	ADV	ADV	_	_	_	_	_
+15	bekannt	bekennen	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = roman-philosophen
+# par = 2
+# sent_id = roman-philosophen-p2-s6
+# text = Die Ueberreste derselben, wie sie uns vornehmlich Athenäus überliefert, zum Theil auch Plutarch seinem Ἐρωτικός, einem späten Nachklang dieser ganzen Gattung der Schriftstellerei, eingewebt hat, lassen uns erkennen, dass jene Philosophen auch diese Untersuchungen vorzugsweise im Dienste ihrer weit ausgedehnten charakterologischen Studien unternommen hatten.
+1	Die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	Ueberreste	Ueberrest	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+3	derselben	derselbe	DET	PDS	Case=Gen|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	$,	_	_	_	_	_
+5	wie	wie	SCONJ	KOUS	_	_	_	_	_
+6	sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+7	uns	wir	PRON	PPER	Case=Dat|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+8	vornehmlich	vornehmlich	ADJ	ADJD	Degree=Pos	_	_	_	_
+9	Athenäus	Athenäus	PROPN	NE	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+10	überliefert	überliefern	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12-13	zum	_	_	_	_	_	_	_	_
+12	zu	zu	ADP	APPR	_	_	_	_	_
+13	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+14	Theil	Theil	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+15	auch	auch	ADV	ADV	_	_	_	_	_
+16	Plutarch	Plutarch	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+17	seinem	sein	DET	PPOSAT	Case=Dat|Gender=Masc|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+18	Ἐρωτικός	ἐρωτικός	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	$,	_	_	_	_	_
+20	einem	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+21	späten	spät	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+22	Nachklang	Nachklang	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+23	dieser	dieser	DET	PDAT	Case=Gen|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+24	ganzen	ganz	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+25	Gattung	Gattung	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+26	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+27	Schriftstellerei	Schriftstellerei	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	$,	_	_	_	_	_
+29	eingewebt	einweben	VERB	VVPP	VerbForm=Part	_	_	_	_
+30	hat	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+31	,	,	PUNCT	$,	_	_	_	_	_
+32	lassen	lassen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+33	uns	wir	PRON	PPER	Case=Dat|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+34	erkennen	erkennen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+35	,	,	PUNCT	$,	_	_	_	_	_
+36	dass	dass	SCONJ	KOUS	_	_	_	_	_
+37	jene	jener	DET	PDAT	Case=Nom|Gender=Masc|Number=Plur|PronType=Dem	_	_	_	_
+38	Philosophen	Philosoph	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+39	auch	auch	ADV	ADV	_	_	_	_	_
+40	diese	dieser	DET	PDAT	Case=Acc|Gender=Fem|Number=Plur|PronType=Dem	_	_	_	_
+41	Untersuchungen	Untersuchung	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+42	vorzugsweise	vorzugsweise	ADV	ADV	_	_	_	_	_
+43-44	im	_	_	_	_	_	_	_	_
+43	in	in	ADP	APPR	_	_	_	_	_
+44	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+45	Dienste	Dienst	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+46	ihrer	ihr	DET	PPOSAT	Case=Gen|Gender=Fem|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+47	weit	weit	ADJ	ADJD	Degree=Pos	_	_	_	_
+48	ausgedehnten	ausgedehnt	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+49	charakterologischen	charakterologisch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+50	Studien	Studie	NOUN	NN	Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+51	unternommen	unternehmen	VERB	VVPP	VerbForm=Part	_	_	_	_
+52	hatten	haben	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+53	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = roman-philosophen
+# par = 3
+# sent_id = roman-philosophen-p3-s1
+# text = Wie man die nur scheinbar rein historischen Studien der Peripatetiker auf litterarhistorischem, antiquarischem, culturhistorischem Gebiete ihrer Anlage und Art nach nur dann recht verstehen kann, wenn man sie als Sammlungen allerreichsten empirischen Materials zur Illustrirung philosophischer Beobachtung auffasst: so wendete andrerseits in der Behandlung eigentlich philosophischer Gegenstände von allgemeinerem Interesse ihre Betrachtung sich weniger dem innersten Wesen der psychologischen Erscheinungen, als deren charakteristischer Aeusserung in einzelnen Ausbrüchen der Leidenschaft, dauernden Gewohnheiten, festgestellten Sitten und Einrichtungen zu.
+1	Wie	wie	ADV	KOUS	_	_	_	_	_
+2	man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+3	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+4	nur	nur	ADV	ADV	_	_	_	_	_
+5	scheinbar	scheinbar	ADJ	ADJD	Degree=Pos	_	_	_	_
+6	rein	rein	ADJ	ADV	Degree=Pos	_	_	_	_
+7	historischen	historisch	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+8	Studien	Studie	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+9	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	Peripatetiker	Peripatetiker	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+11	auf	auf	ADP	APPR	_	_	_	_	_
+12	litterarhistorischem	litterarhistorisch	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	$,	_	_	_	_	_
+14	antiquarischem	antiquarisch	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	$,	_	_	_	_	_
+16	culturhistorischem	culturhistorischem	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+17	Gebiete	Gebiet	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+18	ihrer	ihr	DET	PPOSAT	Case=Gen|Gender=Fem|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+19	Anlage	Anlage	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+20	und	und	CCONJ	KON	_	_	_	_	_
+21	Art	Art	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+22	nach	nach	ADP	APPO	_	_	_	_	_
+23	nur	nur	ADV	ADV	_	_	_	_	_
+24	dann	dann	ADV	ADV	_	_	_	_	_
+25	recht	recht	ADJ	ADV	Degree=Pos	_	_	_	_
+26	verstehen	verstehen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+27	kann	können	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	$,	_	_	_	_	_
+29	wenn	wenn	SCONJ	KOUS	_	_	_	_	_
+30	man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+31	sie	sie	PRON	PPER	Case=Acc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+32	als	als	ADP	KOKOM	_	_	_	_	_
+33	Sammlungen	Sammlung	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+34	allerreichsten	allerreich	ADJ	ADJA	Case=Gen|Degree=Sup|Gender=Neut|Number=Sing	_	_	_	_
+35	empirischen	empirisch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+36	Materials	Materials	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+37-38	zur	_	_	_	_	_	_	_	_
+37	zu	zu	ADP	APPR	_	_	_	_	_
+38	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+39	Illustrirung	Illustrirung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+40	philosophischer	philosophisch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+41	Beobachtung	Beobachtung	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+42	auffasst	auffassen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+43	:	:	PUNCT	$.	_	_	_	_	_
+44	so	so	ADV	ADV	_	_	_	_	_
+45	wendete	wenden	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+46	andrerseits	andrerseits	ADV	ADV	_	_	_	_	_
+47	in	in	ADP	APPR	_	_	_	_	_
+48	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+49	Behandlung	Behandlung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+50	eigentlich	eigentlich	ADJ	ADV	Degree=Pos	_	_	_	_
+51	philosophischer	philosophisch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+52	Gegenstände	Gegenstand	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+53	von	von	ADP	APPR	_	_	_	_	_
+54	allgemeinerem	allgemeinerer	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+55	Interesse	Interesse	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+56	ihre	ihr	DET	PPOSAT	Case=Acc|Gender=Fem|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+57	Betrachtung	Betrachtung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+58	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+59	weniger	weniger	ADV	ADV	_	_	_	_	_
+60	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+61	innersten	inner	ADJ	ADJA	Case=Dat|Degree=Sup|Gender=Neut|Number=Sing	_	_	_	_
+62	Wesen	Wesen	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+63	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+64	psychologischen	psychologisch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+65	Erscheinungen	Erscheinung	NOUN	NN	Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+66	,	,	PUNCT	$,	_	_	_	_	_
+67	als	als	ADP	KOKOM	_	_	_	_	_
+68	deren	der	PRON	PDAT	Case=Gen|Number=Plur|PronType=Dem,Rel	_	_	_	_
+69	charakteristischer	charakteristisch	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+70	Aeusserung	Aeusserung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+71	in	in	ADP	APPR	_	_	_	_	_
+72	einzelnen	einzeln	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+73	Ausbrüchen	Ausbruch	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+74	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+75	Leidenschaft	Leidenschaft	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+76	,	,	PUNCT	$,	_	_	_	_	_
+77	dauernden	dauernd	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+78	Gewohnheiten	Gewohnheit	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+79	,	,	PUNCT	$,	_	_	_	_	_
+80	festgestellten	festgestellt	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+81	Sitten	Sitte	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+82	und	und	CCONJ	KON	_	_	_	_	_
+83	Einrichtungen	Einrichtung	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+84	zu	zu	ADP	PTKVZ	_	_	_	_	SpaceAfter=No
+85	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = roman-philosophen
+# par = 3
+# sent_id = roman-philosophen-p3-s2
+# text = Auch die Schriften »Ueber die Liebe« standen auf diesem Grenzgebiete der historischen und der psychologisch-philosophischen Betrachtungsweise.
+1	Auch	auch	ADV	ADV	_	_	_	_	_
+2	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	Schriften	Schrift	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+4	»	»	PUNCT	$(	_	_	_	_	SpaceAfter=No
+5	Ueber	Ueber	PROPN	NN	_	_	_	_	_
+6	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	Liebe	Liebe	PROPN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+8	«	«	PUNCT	$(	_	_	_	_	_
+9	standen	stehen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+10	auf	auf	ADP	APPR	_	_	_	_	_
+11	diesem	dieser	DET	PDAT	Case=Dat|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+12	Grenzgebiete	Grenzgebiete	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+13	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	historischen	historisch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+15	und	und	CCONJ	KON	_	_	_	_	_
+16	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+17	psychologisch	psychologisch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+18	-	-	PUNCT	$(	_	_	_	_	SpaceAfter=No
+19	philosophischen	philosophisch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+20	Betrachtungsweise	Betrachtungsweise	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = roman-philosophen
+# par = 3
+# sent_id = roman-philosophen-p3-s3
+# text = Ganz besonders merkwürdig ist in dieser Beziehung das Buch des Klearch von Soli »Ueber die Liebe«, aus dem uns Athenäus, der es noch selbst in Händen hatte, zahlreiche Fragmente erhalten hat.
+1	Ganz	ganz	ADJ	ADV	Degree=Pos	_	_	_	_
+2	besonders	besonders	ADV	ADV	_	_	_	_	_
+3	merkwürdig	merkwürdig	ADJ	ADJD	Degree=Pos	_	_	_	_
+4	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	in	in	ADP	APPR	_	_	_	_	_
+6	dieser	dieser	DET	PDAT	Case=Dat|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+7	Beziehung	Beziehung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+8	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+9	Buch	Buch	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+10	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+11	Klearch	Klearch	PROPN	NE	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+12	von	von	ADP	APPR	_	_	_	_	_
+13	Soli	Soli	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+14	»	»	PUNCT	$(	_	_	_	_	SpaceAfter=No
+15	Ueber	Ueber	PROPN	NE	_	_	_	_	_
+16	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+17	Liebe	Liebe	PROPN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+18	«	«	PUNCT	$(	_	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	$,	_	_	_	_	_
+20	aus	aus	ADP	APPR	_	_	_	_	_
+21	dem	der	PRON	PRELS	Case=Dat|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+22	uns	wir	PRON	PPER	Case=Dat|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+23	Athenäus	Athenäus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	$,	_	_	_	_	_
+25	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+26	es	es	PRON	PPER	Case=Acc|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+27	noch	noch	ADV	ADV	_	_	_	_	_
+28	selbst	selbst	ADV	ADV	_	_	_	_	_
+29	in	in	ADP	APPR	_	_	_	_	_
+30	Händen	Hand	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+31	hatte	haben	VERB	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	$,	_	_	_	_	_
+33	zahlreiche	zahlreich	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Plur	_	_	_	_
+34	Fragmente	Fragment	NOUN	NN	Case=Acc|Gender=Neut|Number=Plur	_	_	_	_
+35	erhalten	erhalten	VERB	VVPP	VerbForm=Part	_	_	_	_
+36	hat	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+37	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = roman-philosophen
+# par = 3
+# sent_id = roman-philosophen-p3-s4
+# text = Wie Aristoteles, Theophrast, Heraclides Ponticus in ihren Schriften über die Liebe allerlei denkwürdige Volkssagen von leidenschaftlicher Liebe und ihren Schicksalen mitgetheilt hatten, so lässt auch Klearch es sich angelegen sein, durch historische und sagenhafte Beispiele die Natur der Liebe zu erläutern.
+1	Wie	wie	SCONJ	KOUS	_	_	_	_	_
+2	Aristoteles	Aristoteles	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	$,	_	_	_	_	_
+4	Theophrast	Theophrast	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	Heraclides	Heraclides	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+7	Ponticus	Ponticus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+8	in	in	ADP	APPR	_	_	_	_	_
+9	ihren	ihr	DET	PPOSAT	Case=Dat|Gender=Fem|Number=Plur|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+10	Schriften	Schrift	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+11	über	über	ADP	APPR	_	_	_	_	_
+12	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	Liebe	Liebe	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+14	allerlei	allerlei	DET	PIAT	_	_	_	_	_
+15	denkwürdige	denkwürdig	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+16	Volkssagen	Volkssagen	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+17	von	von	ADP	APPR	_	_	_	_	_
+18	leidenschaftlicher	leidenschaftlich	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+19	Liebe	Liebe	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+20	und	und	CCONJ	KON	_	_	_	_	_
+21	ihren	ihr	DET	PPOSAT	Case=Dat|Gender=Neut|Number=Plur|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+22	Schicksalen	Schicksal	NOUN	NN	Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+23	mitgetheilt	mittheilen	VERB	VVPP	VerbForm=Part	_	_	_	_
+24	hatten	haben	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	$,	_	_	_	_	_
+26	so	so	ADV	ADV	_	_	_	_	_
+27	lässt	lassen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+28	auch	auch	ADV	ADV	_	_	_	_	_
+29	Klearch	Klearch	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+30	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+31	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+32	angelegen	angelegen	ADJ	ADJD	Degree=Pos	_	_	_	_
+33	sein	sein	AUX	VAINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+34	,	,	PUNCT	$,	_	_	_	_	_
+35	durch	durch	ADP	APPR	_	_	_	_	_
+36	historische	historisch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Plur	_	_	_	_
+37	und	und	CCONJ	KON	_	_	_	_	_
+38	sagenhafte	sagenhaft	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Plur	_	_	_	_
+39	Beispiele	Beispiel	NOUN	NN	Case=Acc|Gender=Neut|Number=Plur	_	_	_	_
+40	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+41	Natur	Natur	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+42	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+43	Liebe	Liebe	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+44	zu	zu	PART	PTKZU	_	_	_	_	_
+45	erläutern	erläutern	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+46	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = roman-philosophen
+# par = 3
+# sent_id = roman-philosophen-p3-s5
+# text = Auch von der Liebesdichtung handelte er.
+1	Auch	auch	ADV	ADV	_	_	_	_	_
+2	von	von	ADP	APPR	_	_	_	_	_
+3	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+4	Liebesdichtung	Liebesdichtung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+5	handelte	handeln	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+6	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+7	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = roman-philosophen
+# par = 3
+# sent_id = roman-philosophen-p3-s6
+# text = Vorzugsweise aber beschäftigen ihn die Art und die Gründe der sinnreichen Gebräuche eines zarten Liebeswerbens, wie sie von jeher in Griechenland herkömmlich waren.
+1	Vorzugsweise	vorzugsweise	ADV	ADV	_	_	_	_	_
+2	aber	aber	ADV	ADV	_	_	_	_	_
+3	beschäftigen	beschäftigen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	ihn	er	PRON	PPER	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+5	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+6	Art	Art	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+7	und	und	CCONJ	KON	_	_	_	_	_
+8	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	Gründe	Grund	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+10	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	sinnreichen	sinnreich	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+12	Gebräuche	Gebrauch	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+13	eines	ein	DET	ART	Case=Gen|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+14	zarten	zart	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+15	Liebeswerbens	Liebeswerben	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	$,	_	_	_	_	_
+17	wie	wie	SCONJ	KOUS	_	_	_	_	_
+18	sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+19	von	von	ADP	APPR	_	_	_	_	_
+20	jeher	jeher	ADV	ADV	_	_	_	_	_
+21	in	in	ADP	APPR	_	_	_	_	_
+22	Griechenland	Griechenland	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+23	herkömmlich	herkömmlich	ADJ	ADJD	Degree=Pos	_	_	_	_
+24	waren	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = roman-philosophen
+# par = 3
+# sent_id = roman-philosophen-p3-s7
+# text = Ganz in der Art der in seiner Secte üblichen ζητήματα und προβλήματα stellt er spitzfindige Untersuchungen darüber an: warum wohl Liebende Blumen und Aepfel in Händen zu tragen pflegen;
+1	Ganz	ganz	ADJ	ADV	Case=Dat|Degree=Pos	_	_	_	_
+2	in	in	ADP	APPR	_	_	_	_	_
+3	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+4	Art	Art	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+5	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+6	in	in	ADP	APPR	_	_	_	_	_
+7	seiner	sein	DET	PPOSAT	Case=Dat|Gender=Fem|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+8	Secte	Secte	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+9	üblichen	üblich	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+10	ζητήματα	ζητήματα	PROPN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+11	und	und	CCONJ	KON	_	_	_	_	_
+12	π	π	PROPN	NN	_	_	_	_	SpaceAfter=No
+13	ροβλήματα	ροβλήματα	PROPN	NE	Foreign=Yes	_	_	_	_
+14	stellt	stellen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+16	spitzfindige	spitzfindig	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+17	Untersuchungen	Untersuchung	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+18	darüber	darüber	ADV	PAV	PronType=Dem	_	_	_	_
+19	an	an	ADP	PTKVZ	_	_	_	_	SpaceAfter=No
+20	:	:	PUNCT	$.	_	_	_	_	_
+21	warum	warum	ADV	PWAV	PronType=Int	_	_	_	_
+22	wohl	wohl	ADV	ADV	_	_	_	_	_
+23	Liebende	liebend	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+24	Blumen	Blume	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+25	und	und	CCONJ	KON	_	_	_	_	_
+26	Aepfel	Aepfel	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+27	in	in	ADP	APPR	_	_	_	_	_
+28	Händen	Hand	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+29	zu	zu	PART	PTKZU	_	_	_	_	_
+30	tragen	tragen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+31	pflegen	pflegen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+32	;	;	PUNCT	$.	_	_	_	_	_
+
+# unit = roman-philosophen
+# par = 3
+# sent_id = roman-philosophen-p3-s8
+# text = warum man glaube, dass ein Zerfallen des beim Mahle getragnen Kranzes die Verliebtheit des Trägers andeute;
+1	warum	warum	ADV	PWAV	PronType=Int	_	_	_	_
+2	man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+3	glaube	glauben	VERB	VVFIN	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	$,	_	_	_	_	_
+5	dass	dass	SCONJ	KOUS	_	_	_	_	_
+6	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+7	Zerfallen	Zerfallen	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+8	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9-10	beim	_	_	_	_	_	_	_	_
+9	bei	bei	ADP	APPR	_	_	_	_	_
+10	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+11	Mahle	Mahl	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+12	getragnen	getragn	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+13	Kranzes	Kranz	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+14	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+15	Verliebtheit	Verliebtheit	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+16	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+17	Trägers	Träger	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+18	andeute	andeun	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+19	;	;	PUNCT	$.	_	_	_	_	_
+
+# unit = roman-philosophen
+# par = 3
+# sent_id = roman-philosophen-p3-s9
+# text = warum man der Geliebten Thüre zu bekränzen pflege.
+1	warum	warum	ADV	PWAV	PronType=Int	_	_	_	_
+2	man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+3	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+4	Geliebten	Geliebte	NOUN	ADJA	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+5	Thüre	Thüre	PROPN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+6	zu	zu	PART	PTKZU	_	_	_	_	_
+7	bekränzen	bekränzen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+8	pflege	pflegen	VERB	VVFIN	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+9	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = roman-philosophen
+# par = 4
+# sent_id = roman-philosophen-p4-s1
+# text = Diese Betrachtungen nun, in denen der Philosoph durch immer sinnreichere und künstlichere Deutungen des Einfachsten und Verständlichsten sich selbst zu übertreffen, und noch einmal zu übertreffen sich abmüht, schlagen schon völlig den Ton der späteren Romanschreiber an, jenen unangenehmen Ton einer frostigen erotischen Sophistik, die in ihrem sonderbaren galanten Witze vergnügt umhertändelt, ohne jemals einen Klang einfacher und ächter Empfindung zu finden.
+1	Diese	dieser	DET	PDAT	Case=Nom|Gender=Fem|Number=Plur|PronType=Dem	_	_	_	_
+2	Betrachtungen	Betrachtung	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+3	nun	nun	ADV	ADV	_	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	$,	_	_	_	_	_
+5	in	in	ADP	APPR	_	_	_	_	_
+6	denen	der	PRON	PRELS	Case=Dat|Number=Plur|PronType=Dem,Rel	_	_	_	_
+7	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	Philosoph	Philosoph	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+9	durch	durch	ADP	APPR	_	_	_	_	_
+10	immer	immer	ADV	ADV	_	_	_	_	_
+11	sinnreichere	sinnreich	ADJ	ADJA	Case=Acc|Degree=Cmp|Gender=Fem|Number=Plur	_	_	_	_
+12	und	und	CCONJ	KON	_	_	_	_	_
+13	künstlichere	künstlich	ADJ	ADJA	Case=Acc|Degree=Cmp|Gender=Fem|Number=Plur	_	_	_	_
+14	Deutungen	Deutung	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+15	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+16	Einfachsten	Einfachst	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+17	und	und	CCONJ	KON	_	_	_	_	_
+18	Verständlichsten	Verständlichste	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+19	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+20	selbst	selbst	ADV	ADV	_	_	_	_	_
+21	zu	zu	PART	PTKZU	_	_	_	_	_
+22	übertreffen	übertreffen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	$,	_	_	_	_	_
+24	und	und	CCONJ	KON	_	_	_	_	_
+25	noch	noch	ADV	ADV	_	_	_	_	_
+26	einmal	einmal	ADV	ADV	_	_	_	_	_
+27	zu	zu	PART	PTKZU	_	_	_	_	_
+28	übertreffen	übertreffen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+29	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+30	abmüht	abmühen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+31	,	,	PUNCT	$,	_	_	_	_	_
+32	schlagen	schlagen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+33	schon	schon	ADV	ADV	_	_	_	_	_
+34	völlig	völlig	ADJ	ADJD	Degree=Pos	_	_	_	_
+35	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+36	Ton	Ton	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+37	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+38	späteren	spät	ADJ	ADJA	Case=Gen|Degree=Cmp|Gender=Masc|Number=Plur	_	_	_	_
+39	Romanschreiber	Romanschreiber	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+40	an	an	ADP	PTKVZ	_	_	_	_	SpaceAfter=No
+41	,	,	PUNCT	$,	_	_	_	_	_
+42	jenen	jener	DET	PDAT	Case=Acc|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+43	unangenehmen	unangenehm	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+44	Ton	Ton	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+45	einer	ein	DET	ART	Case=Gen|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+46	frostigen	frostig	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+47	erotischen	erotisch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+48	Sophistik	Sophistik	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+49	,	,	PUNCT	$,	_	_	_	_	_
+50	die	der	PRON	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+51	in	in	ADP	APPR	_	_	_	_	_
+52	ihrem	ihr	DET	PPOSAT	Case=Dat|Gender=Masc|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+53	sonderbaren	sonderbar	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+54	galanten	galant	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+55	Witze	Witze	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+56	vergnügt	vergnügen	ADJ	ADJD	Degree=Pos	_	_	_	_
+57	umhertändelt	umhertändelt	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+58	,	,	PUNCT	$,	_	_	_	_	_
+59	ohne	ohne	ADP	KOUI	_	_	_	_	_
+60	jemals	jemals	ADV	ADV	_	_	_	_	_
+61	einen	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+62	Klang	Klang	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+63	einfacher	einfach	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+64	und	und	CCONJ	KON	_	_	_	_	_
+65	ächter	ächt	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+66	Empfindung	Empfindung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+67	zu	zu	PART	PTKZU	_	_	_	_	_
+68	finden	finden	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+69	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = roman-philosophen
+# par = 4
+# sent_id = roman-philosophen-p4-s2
+# text = Auch die süssliche Manier, in welcher Klearch die schöne Volkssage von der Eriphanis vorträgt, erinnert uns daran, dass wir uns dem galanten Zeitalter der griechischen Poesie nähern.
+1	Auch	auch	ADV	ADV	_	_	_	_	_
+2	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+3	süssliche	süsslich	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+4	Manier	Manier	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	in	in	ADP	APPR	_	_	_	_	_
+7	welcher	welcher	DET	PRELS	Case=Dat|Gender=Fem|Number=Sing|PronType=Int,Rel	_	_	_	_
+8	Klearch	Klearch	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+9	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+10	schöne	schön	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+11	Volkssage	Volkssage	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+12	von	von	ADP	APPR	_	_	_	_	_
+13	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	Eriphanis	Eriphanis	PROPN	NE	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+15	vorträgt	vortragen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	$,	_	_	_	_	_
+17	erinnert	erinnern	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+18	uns	wir	PRON	PPER	Case=Dat|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+19	daran	daran	ADV	PAV	PronType=Dem	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	$,	_	_	_	_	_
+21	dass	dass	SCONJ	KOUS	_	_	_	_	_
+22	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+23	uns	wir	PRON	PRF	Case=Acc|Number=Plur|Person=1|PronType=Prs|Reflex=Yes	_	_	_	_
+24	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+25	galanten	galant	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+26	Zeitalter	Zeitalter	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+27	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+28	griechischen	griechisch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+29	Poesie	Poesie	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+30	nähern	nähern	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+31	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
