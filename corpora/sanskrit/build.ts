@@ -76,6 +76,7 @@ const FORM_REPAIRS: Readonly<Record<string, string>> = {
   "357730:7": "giri", // antargiri, Kir. 1.34
   "357742:9": "srajām", // rājaśiraḥsrajāṃ, Kir. 1.40
   "357745:4": "sampadām", // aparyāsitavīryasampadāṃ, Kir. 1.41
+  "112268:7": "pūrvakam", // vidhipūrvakam, Rām. 1.1.74
 };
 const repaired = new Set<string>();
 

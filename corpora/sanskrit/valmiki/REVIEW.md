@@ -21,5 +21,5 @@ Two translators drafted it, a reviewer checked every verse against the Sanskrit,
 
 ## Recommendations
 
-- The DCS has the whole Rāmāyaṇa, a file to a canto, and the build takes each as a work with `part` set to its book and canto. Canto 1 (Nārada's summary of the story) is the natural companion to this one.
-- The DCS text is close to the vulgate. The Baroda critical edition is the reference a reviewer should compare it with.
+- Canto 1 (Nārada's summary of the story) is now in the reader too: see [REVIEW-ramayana-1-1.md](REVIEW-ramayana-1-1.md).
+- A reviewer should compare the DCS text with the Baroda critical edition.

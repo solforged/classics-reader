@@ -24,6 +24,7 @@ export const DCS_FILES: Readonly<Record<string, { file: string; part?: string }>
   "mulamadhyamakakarika-25": { file: "Mūlamadhyamakārikāḥ/Mūlamadhyamakārikāḥ-0024-MMadhKār, 25-3677.conllu", part: "25" },
   "kiratarjuniya-1": { file: "Kirātārjunīya/Kirātārjunīya-0000-Kir, 1-2265.conllu", part: "1" },
   "amarusataka": { file: "Amaruśataka/Amaruśataka-0000-AmaruŚ, 1-950.conllu" },
+  "ramayana-1-1": { file: "Rāmāyaṇa/Rāmāyaṇa-0000-Rām, Bā, 1-1067.conllu", part: "1.1" },
   "ramayana-1-2": { file: "Rāmāyaṇa/Rāmāyaṇa-0001-Rām, Bā, 2-1070.conllu", part: "1.2" },
   "gitagovinda-1": { file: "Gītagovinda/Gītagovinda-0000-GītGov, 1-2479.conllu", part: "1" },
 };
