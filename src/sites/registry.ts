@@ -61,6 +61,7 @@ export const READERS = {
   rigveda: { pack: "san", shelf: "indian" },
   upanishads: { pack: "san", shelf: "indian" },
   gita: { pack: "san", shelf: "indian" },
+  sanskrit: { pack: "san", shelf: "indian" },
   analects: { pack: "lzh", shelf: "chinese" },
   daxue: { pack: "lzh", shelf: "chinese" },
   zhongyong: { pack: "lzh", shelf: "chinese" },

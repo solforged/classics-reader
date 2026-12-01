@@ -1,0 +1,65 @@
+// Sanskrit: one reader for classical Sanskrit works, each author a collection, in the Digital Corpus of Sanskrit's text
+// and annotation beside the reader's own English. The Ṛgveda, the Upaniṣads and the Bhagavadgītā keep readers of their own.
+import type { Collection, ReaderSite, WorkInfo } from "../../src/sites/types";
+
+const SOURCES = {
+  sa: "Digital Corpus of Sanskrit (Hellwig), CC BY 4.0",
+  en: "The reader’s own draft (AI-assisted, 2026)",
+} as const;
+
+const kalidasa: Collection = {
+  info: {
+    id: "kalidasa",
+    title: "Kālidāsa",
+    subtitle: "Meghadūta · the Cloud Messenger",
+    notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
+  },
+  groups: ["Meghadūta"],
+  credits: "",
+  works: [
+    { part: 1, title: "Pūrvamegha", english: "The cloud’s journey", summary: "A yakṣa, exiled for a year to Rāmagiri and parted from his wife, sees a " +
+      "cloud at the start of the rains and asks it to carry his message north to Alakā. He maps its course across India: " +
+      "rivers, mountains and cities, Ujjayinī and the Mahākāla temple, Kurukṣetra, the Himālaya and Kailāsa." },
+    { part: 2, title: "Uttaramegha", english: "The message", summary: "Alakā, the city of the yakṣas, and the house where his wife waits, wasted " +
+      "with longing. The yakṣa gives the cloud his message: four months of the curse remain; he sees her in everything, " +
+      "and they will be together when Viṣṇu wakes." },
+  ].map(({ part, title, english, summary }): WorkInfo => ({
+    slug: `meghaduta-${part}`,
+    abbr: `Megh. ${part}`,
+    title: `Meghadūta, ${title}`,
+    english,
+    summary,
+    collection: "kalidasa",
+    group: "Meghadūta",
+    levels: [{ name: "Part" }, { name: "Verse" }],
+    sources: SOURCES,
+  })),
+};
+
+const COLLECTIONS: readonly Collection[] = [kalidasa];
+
+export const site: ReaderSite = {
+  id: "sanskrit",
+  name: "Classical Sanskrit",
+  shortName: "Sanskrit",
+  eyebrow: "Kālidāsa",
+  lede: "Classical Sanskrit poetry with facing English: Kālidāsa’s <i>Meghadūta</i>, the cloud messenger. " +
+    "Click any Sanskrit word for its lemma, grammar and dictionary entry, including the words joined by sandhi or in compounds. " +
+    "The English is the reader’s own AI-assisted draft, awaiting review.",
+  credits: "Sanskrit text, annotation and primary dictionary: Oliver Hellwig, Digital Corpus of Sanskrit (2010–2024), " +
+    '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. ' +
+    "Additional dictionary: Arthur Anthony Macdonell, <i>A Practical Sanskrit Dictionary</i> (1893), public domain via Cologne Digital Sanskrit Dictionaries, " +
+    '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. ' +
+    "The English is the reader’s own AI-assisted draft, awaiting review.",
+  corpus: "the Sanskrit texts",
+  searchHint: "IAST diacritics are optional: <i>megha</i> finds <i>meghaḥ</i>, <i>yaksa</i> finds <i>yakṣa</i>. " +
+    "Devanagari works too: <i lang=\"sa-Deva\">मेघ</i> finds <i>megha</i>. Words joined by sandhi or in compounds can be searched separately.",
+  searchPlaceholder: "e.g. megha, यक्ष, cloud",
+  countNote: "Counts use DCS annotation. Each written token counts once for each lemma it contains, including " +
+    "words joined by sandhi or in compounds. Glosses come from the DCS dictionary (Oliver Hellwig, CC BY 4.0).",
+  sides: [{ id: "sa", role: "source", label: "Sanskrit" }, { id: "en", role: "translation", label: "English", lang: "en" }],
+  collections: COLLECTIONS.map((c) => c.info),
+  groups: COLLECTIONS.flatMap((c) => c.groups),
+  works: COLLECTIONS.flatMap((c) => c.works),
+  sourceNotes: {},
+};
