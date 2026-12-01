@@ -223,6 +223,28 @@ const asvaghosa: Collection = {
     group: "Saundarananda",
     levels: [{ name: "Canto" }, { name: "Verse" }],
     sources: SOURCES,
+  }, {
+    slug: "saundarananda-5",
+    abbr: "Saund. 5",
+    title: "Saundarananda, canto 5",
+    english: "Nanda is ordained",
+    summary: "Nanda overtakes the Buddha on the road and is led, against his will, to the monastery. The Buddha preaches " +
+      "to him on the dangers of desire and has his head shaved; Nanda, in the robe, weeps for Sundarī.",
+    collection: "asvaghosa",
+    group: "Saundarananda",
+    levels: [{ name: "Canto" }, { name: "Verse" }],
+    sources: SOURCES,
+  }, {
+    slug: "saundarananda-6",
+    abbr: "Saund. 6",
+    title: "Saundarananda, canto 6",
+    english: "Sundarī’s lament",
+    summary: "Sundarī waits on the palace roof for Nanda’s return. When she learns that he has been ordained, she grieves " +
+      "and rails against him and against fate, and her women try to console her.",
+    collection: "asvaghosa",
+    group: "Saundarananda",
+    levels: [{ name: "Canto" }, { name: "Verse" }],
+    sources: SOURCES,
   }],
 };
 
@@ -414,7 +436,7 @@ export const site: ReaderSite = {
   shortName: "Sanskrit",
   eyebrow: "Vyāsa · Vālmīki · Kālidāsa · Aśvaghoṣa · Nāgārjuna · Bhāravi · Bhartṛhari · Amaru · Bilhaṇa · Jayadeva · Nārāyaṇa · Somadeva",
   lede: "Classical Sanskrit poetry with facing English: the opening of the story of Nala and Damayantī from the <i>Mahābhārata</i>; the first two cantos of Vālmīki’s <i>Rāmāyaṇa</i>, Nārada’s story of Rāma and the birth of poetry from grief; Kālidāsa’s <i>Meghadūta</i>, the cloud messenger, and the third and fifth cantos of his <i>Kumārasaṃbhava</i>, the burning of Kāma and Pārvatī’s penance, and the six cantos of the <i>Ṛtusaṃhāra</i>, the round of the seasons ascribed to him; " +
-    "the third and thirteenth cantos of Aśvaghoṣa’s <i>Buddhacarita</i>, in which the prince first sees old age, sickness and death, and defeats Māra, and the fourth canto of his <i>Saundarananda</i>, Nanda’s parting from his wife; the twenty-fourth and twenty-fifth chapters of Nāgārjuna’s <i>Mūlamadhyamakakārikā</i>, on emptiness, the noble truths and nirvāṇa; the first canto of Bhāravi’s <i>Kirātārjunīya</i>, in which Draupadī goads Yudhiṣṭhira to war; " +
+    "the third and thirteenth cantos of Aśvaghoṣa’s <i>Buddhacarita</i>, in which the prince first sees old age, sickness and death, and defeats Māra, and the fourth to sixth cantos of his <i>Saundarananda</i>, Nanda’s parting from his wife, his ordination and her lament; the twenty-fourth and twenty-fifth chapters of Nāgārjuna’s <i>Mūlamadhyamakakārikā</i>, on emptiness, the noble truths and nirvāṇa; the first canto of Bhāravi’s <i>Kirātārjunīya</i>, in which Draupadī goads Yudhiṣṭhira to war; " +
     "Bhartṛhari’s <i>Nītiśataka</i>, a hundred verses on worldly wisdom; the <i>Amaruśataka</i>, a hundred verses on love; Bilhaṇa’s <i>Caurapañcāśikā</i>, fifty stanzas of a secret love remembered; the first canto of Jayadeva’s <i>Gītagovinda</i>; the introduction to Nārāyaṇa’s <i>Hitopadeśa</i>, the book of fables; and the first chapter of Somadeva’s <i>Kathāsaritsāgara</i>, the ocean of story. " +
     "Click any Sanskrit word for its lemma, grammar and dictionary entry, including the words joined by sandhi or in compounds. " +
     "The English is the reader’s own AI-assisted draft, awaiting review.",
