@@ -176,7 +176,6 @@ export async function renderLibrary(root: HTMLElement, initialSection: string | 
     const cols = r.collections;
     const isSplit = Boolean(cols?.length);
     const installedColCount = cols ? cols.filter((c) => isCollectionInstalled(r.id, c.id)).length : 0;
-    const minColBytes = cols?.length ? Math.min(...cols.map((c) => c.zstBytes)) : 0;
 
     let rightMeta: string;
     if (update) {
@@ -190,16 +189,12 @@ export async function renderLibrary(root: HTMLElement, initialSection: string | 
     }
 
     const eyebrow = r.eyebrow || r.works.slice(0, 2).map((w) => compactWorkTitle(w.title, w.english)).join(", ");
-    const facts = `${r.tokens.toLocaleString("en")} words · ${r.lemmas.toLocaleString("en")} lemmas`
-      + `${r.works.length > 1 ? ` · ${r.works.length} works` : ""}`
-      + `${isSplit && installedColCount === 0 ? ` · from ${formatBytes(minColBytes)}` : ""}`;
     const inner = `<span class="cat-head">
         <span class="cat-lang">${esc(r.language)}</span>
         <span class="cat-right">${rightMeta}</span>
       </span>
       <span class="cat-title">${esc(r.name)}</span>
-      <span class="cat-eyebrow" title="${esc(eyebrow)}"><bdi>${esc(eyebrow)}</bdi></span>
-      <span class="cat-facts">${esc(facts)}</span>`;
+      <span class="cat-eyebrow" title="${esc(eyebrow)}"><bdi>${esc(eyebrow)}</bdi></span>`;
 
     // Split readers open directly to their collection table of contents without downloading everything up front.
     return installed || isSplit
