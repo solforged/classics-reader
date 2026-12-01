@@ -1,14 +1,53 @@
-// Aligns Greenough's Latin to LASLA by line and to Williams's English by paragraph, one work per book.
+// Aligns Greenough's Latin of the Aeneid to LASLA by line and to Williams's English by paragraph, one work per book;
+// builds the Eclogues from Greenough's Latin and LASLA beside the reader's own English (lib/translated.ts), each
+// eclogue a passage aligned to LASLA's tokens of the same eclogue.
+import { join } from "node:path";
 import type { LatinAnnotator } from "../../../packs/lat/build/annotate";
 import { laslaWords, readLasla, repairLasla, type LaslaWord } from "../../../packs/lat/build/lasla";
 import { AnalysisTable } from "../../../scripts/core/analyses";
 import type { Piece, Row, SourceUnit, TextUnit, Work } from "../../../scripts/core/types";
 import { cached, type CollectionBuild } from "../common";
+import { buildTranslated, fixMisprints, perseusDivisions, type Passage } from "../lib/translated";
 import { AENEID_BOOKS, aeneidFile } from "../sources";
 import { alignBook, OMITTED, READINGS, SHIFTED, UNEVEN } from "./alignment";
 import { parseEnglish, parseLatin, type LatinLine } from "./lib/perseus";
+import { vergil } from "./site";
+import { ECLOGUES_LASLA, ECLOGUES_LATIN } from "./sources";
 
 const read = cached("vergil");
+
+/**
+ * LASLA cites the Eclogues by "Ecloga_3,Versus_12", read as a book of lines. Its refrain at 8.28a, which Greenough does
+ * not print, is read as the line before it, as packs/lat/build/lasla.ts reads only numbers.
+ */
+const eclogueSource = async (): Promise<string> => repairLasla((await read(ECLOGUES_LASLA))
+  .replace(/\bEcloga_(?=\d)/gu, "Liber_")
+  .replace(/Versus_(\d+)[a-z]+(?=[|\t])/gu, "Versus_$1")).source;
+
+/** Misprints in Perseus's transcription of Greenough's Eclogues, by "eclogue.line": [as Perseus has it, as printed]. */
+const ECLOGUE_FIXES: Readonly<Record<string, readonly [string, string]>> = {
+  "2.24": ["Aracimtho", "Aracyntho"],
+  "7.3": ["Trhyrsis", "Thyrsis"],
+  "8.5": ["Illonis", "Damonis"],
+  "9.1": ["te, Moeri", "Quo te, Moeri"],
+  "9.39": ["`huc", "huc"],
+};
+
+async function buildEclogues(annotator: LatinAnnotator): Promise<{ work: Work; summary: string }> {
+  const source = await eclogueSource();
+  const lasla = readLasla(source);
+  const fixed = new Set<string>();
+  const passages = perseusDivisions(await read(ECLOGUES_LATIN), "poem").map(({ n, lines }): Passage => {
+    const tokens = lasla.filter((line) => line.book === Number(n)).flatMap((line) => line.tokens);
+    if (!tokens.length) throw new Error(`Eclogue ${n}: LASLA has no such eclogue`);
+    return { prefix: n, tokens, lines: fixMisprints(n, lines, ECLOGUE_FIXES, fixed) };
+  });
+  const unfixed = Object.keys(ECLOGUE_FIXES).filter((key) => !fixed.has(key));
+  if (unfixed.length) throw new Error(`Eclogues: ECLOGUE_FIXES not used: ${unfixed.join(", ")}`);
+  if (new Set(lasla.map((line) => line.book)).size !== passages.length) throw new Error("Eclogues: LASLA's eclogues are not Greenough's");
+  const info = vergil.works.find((work) => work.slug === "eclogues")!;
+  return buildTranslated({ info, passages, laslaSource: source, english: join(import.meta.dir, "eclogues.en.md"), noteKey: "tr" }, annotator);
+}
 
 /** LASLA's books, repaired from the whole poem: Aeneid 7 never has the quando of its quandoquidem alone. */
 async function readBooks(): Promise<string[]> {
@@ -19,7 +58,7 @@ async function readBooks(): Promise<string[]> {
 }
 
 export async function words(): Promise<LaslaWord[]> {
-  return (await readBooks()).flatMap(laslaWords);
+  return [...laslaWords(await eclogueSource()), ...(await readBooks()).flatMap(laslaWords)];
 }
 
 /** A paragraph's Latin lines as units of consecutive lines: Greenough prints 10.717–718 before 714–716. */
@@ -40,8 +79,9 @@ export async function build(annotator: LatinAnnotator): Promise<CollectionBuild>
   const williams = await read("williams.xml");
   const books = await readBooks();
   const used = new Set<string>();
-  const works: Work[] = [];
-  const summary: string[] = [];
+  const eclogues = await buildEclogues(annotator);
+  const works: Work[] = [eclogues.work];
+  const summary: string[] = [eclogues.summary];
   for (let book = 1; book <= AENEID_BOOKS; book++) {
     const cards = parseLatin(greenough, book);
     const english = parseEnglish(williams, book);

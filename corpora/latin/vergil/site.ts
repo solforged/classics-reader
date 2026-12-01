@@ -1,8 +1,9 @@
-// Vergil: Vergil's Aeneid, all twelve books, in Latin (Greenough's text with LASLA's annotation) and Theodore C.
-// Williams's English, one work per book and one paragraph of Greenough's per row.
+// Vergil: the Eclogues, in Latin (Greenough's text with LASLA's annotation) beside the reader's own English, and the
+// Aeneid, all twelve books, in Latin (Greenough's text with LASLA's annotation) and Theodore C. Williams's English, one
+// work per book and one paragraph of Greenough's per row.
 import type { Collection, WorkInfo } from "../../../src/sites/types";
 
-const GROUPS = ["Books"] as const;
+const GROUPS = ["Eclogues", "Aeneid"] as const;
 
 /** Each book's subject and summary, in order. */
 const BOOKS: readonly (readonly [english: string, summary: string])[] = [
@@ -36,21 +37,42 @@ const BOOKS: readonly (readonly [english: string, summary: string])[] = [
 ];
 
 export const vergil: Collection = {
-  info: { id: "vergil", title: "Vergil", subtitle: "P. Vergilius Maro · Aeneid" },
-  credits: "Vergil: J. B. Greenough’s Latin (1881) and Theodore C. Williams’s English (1910).",
+  info: {
+    id: "vergil",
+    title: "Vergil",
+    subtitle: "P. Vergilius Maro · Eclogues · Aeneid",
+    notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
+  },
+  credits: "Vergil: J. B. Greenough’s Latin (1881) and Theodore C. Williams’s English of the Aeneid (1910); the English " +
+    "of the Eclogues is the reader’s own AI-assisted draft, awaiting review.",
   groups: GROUPS,
-  works: BOOKS.map(([english, summary], i): WorkInfo => ({
+  works: [{
+    slug: "eclogues",
+    abbr: "Ecl.",
+    title: "Eclogues",
+    english: "The shepherds’ songs",
+    summary: "Vergil’s ten pastoral poems: Meliboeus driven from his farm while Tityrus sings at ease, Corydon’s " +
+      "hopeless love for Alexis, singing matches, the child of the golden age, the lament for Daphnis, Silenus’ song " +
+      "of the world’s beginning, the sorceress’s spells, and Gallus dying of love in Arcadia.",
+    collection: "vergil",
+    group: GROUPS[0],
+    levels: [{ name: "Eclogue", list: true }, { name: "Line" }],
+    sources: {
+      la: "Greenough (1881); annotation LASLA (CC BY-NC-SA 4.0)",
+      en: "The reader’s own draft (AI-assisted, 2026)",
+    },
+  }, ...BOOKS.map(([english, summary], i): WorkInfo => ({
     slug: `aeneid-${i + 1}`,
     abbr: `Aen. ${i + 1}`,
     title: `Aeneid, book ${i + 1}`,
     english,
     summary,
     collection: "vergil",
-    group: "Books",
+    group: GROUPS[1],
     levels: [{ name: "Book" }, { name: "Line" }],
     sources: {
       la: "Greenough (1881); annotation LASLA (CC BY-NC-SA 4.0)",
       en: "Theodore C. Williams (1910)",
     },
-  })),
+  }))],
 };
