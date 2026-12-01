@@ -32,6 +32,12 @@ export const DCS_FILES: Readonly<Record<string, { file: string; part?: string }>
   "mahabharata-3-51": { file: "Mahābhārata/Mahābhārata-0348-MBh, 3, 51-1278.conllu", part: "3.51" },
   "hitopadesa-0": { file: "Hitopadeśa/Hitopadeśa-0000-Hitop, 0-2243.conllu", part: "0" },
   "kathasaritsagara-1-1": { file: "Kathāsaritsāgara/Kathāsaritsāgara-0000-KSS, 1, 1-9907.conllu", part: "1.1" },
+  "rtusamhara-1": { file: "Ṛtusaṃhāra/Ṛtusaṃhāra-0000-ṚtuS, Prathamaḥ sargaḥ-2259.conllu", part: "1" },
+  "rtusamhara-2": { file: "Ṛtusaṃhāra/Ṛtusaṃhāra-0001-ṚtuS, Dvitīyaḥ sargaḥ-2260.conllu", part: "2" },
+  "rtusamhara-3": { file: "Ṛtusaṃhāra/Ṛtusaṃhāra-0002-ṚtuS, Tṛtīyaḥ sargaḥ-2261.conllu", part: "3" },
+  "rtusamhara-4": { file: "Ṛtusaṃhāra/Ṛtusaṃhāra-0003-ṚtuS, Caturthaḥ sargaḥ-2262.conllu", part: "4" },
+  "rtusamhara-5": { file: "Ṛtusaṃhāra/Ṛtusaṃhāra-0004-ṚtuS, Pañcamaḥ sargaḥ-2263.conllu", part: "5" },
+  "rtusamhara-6": { file: "Ṛtusaṃhāra/Ṛtusaṃhāra-0005-ṚtuS, Ṣaṣṭhaḥ sargaḥ-2264.conllu", part: "6" },
   "caurapancasika": { file: "Caurapañcaśikā/Caurapañcaśikā-0000-CauP, 1-9077.conllu" },
 };
 
