@@ -1061,6 +1061,6 @@ export async function compressPackFile(dbPath: string, level = 19): Promise<Comp
 /** Writes `catalog.json` into `packsDir`. */
 export async function writePackCatalog(packsDir: string, catalog: PackCatalog): Promise<string> {
   const path = join(packsDir, "catalog.json");
-  await Bun.write(path, JSON.stringify(catalog, null, 2) + "\n");
+  await Bun.write(path, JSON.stringify(catalog) + "\n");
   return path;
 }
