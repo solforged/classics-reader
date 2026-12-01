@@ -788,25 +788,6 @@ mark { background: var(--hit); color: inherit; padding: 0 1px; }
   white-space: nowrap;
 }
 
-.goto-line {
-  display: flex;
-  align-items: baseline;
-  gap: 0.4rem;
-  border-bottom: 1px solid var(--rule);
-  padding-bottom: 0.25rem;
-}
-.goto-line:focus-within { border-bottom-color: var(--accent); }
-.goto-line input {
-  flex: 1;
-  min-width: 0;
-  background: transparent;
-  border: 0;
-  font-size: 0.94rem;
-  padding: 0.15rem 0;
-}
-.goto-line input:focus { outline: none; }
-.goto-line input::placeholder { color: var(--faint); font-style: italic; }
-
 .lib-stats {
   margin: 0;
   display: grid;
@@ -2538,7 +2519,6 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
 
   /* Prevent iOS Safari auto-zoom on form controls (< 16px). */
   .filter-strip select,
-  .goto-line input,
   .search-line input,
   .cloze-input,
   .palette-input {

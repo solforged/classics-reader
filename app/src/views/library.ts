@@ -1,5 +1,4 @@
 // Library catalogue (2-zone editorial desk with seamless on-click install) and multi-work Reader Contents view.
-import { formatCite, resolveCite } from "../../../src/lib/cite";
 import type { CatalogCollection, CatalogReader } from "../../../src/lib/pack-codec";
 import { openStorageModal, renderTopbar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
@@ -263,14 +262,6 @@ export async function renderLibrary(root: HTMLElement, initialSection: string | 
       </section>
 
       <section class="lib-aside-block">
-        <h2 class="lib-kicker">Jump to passage</h2>
-        <form class="goto-line" id="lib-goto">
-          <input type="search" id="lib-goto-input" autocomplete="off" spellcheck="false"
-            placeholder="Aen. 1.157, Il. 1.1, Gen 3:1…" aria-label="Jump to citation" />
-        </form>
-      </section>
-
-      <section class="lib-aside-block">
         <h2 class="lib-kicker">Library</h2>
         <div class="lib-stats">
           <div class="lib-stats-row">
@@ -318,24 +309,6 @@ export async function renderLibrary(root: HTMLElement, initialSection: string | 
       showSection(target);
       history.replaceState(null, "", target === "all" ? "#/" : sectionHash(target));
     });
-  });
-
-  // Inline citation jump across all catalog readers (flattened so longest abbreviation wins across readers).
-  document.getElementById("lib-goto")?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const input = document.getElementById("lib-goto-input") as HTMLInputElement | null;
-    const q = input?.value.trim() ?? "";
-    if (!q || !catalog) return;
-    const allWorks = catalog.readers.flatMap((reader) =>
-      reader.works.map((w) => ({ readerId: reader.id, slug: w.slug, abbr: w.abbr, levels: w.levels })),
-    );
-    const res = resolveCite(q, allWorks);
-    if (res) {
-      const qs = res.cite ? `?cite=${encodeURIComponent(res.cite)}` : "";
-      go(`#/${encodeURIComponent(res.work.readerId)}/read/${encodeURIComponent(res.work.slug)}${qs}`);
-      return;
-    }
-    toast(`Citation “${q}” not recognized`);
   });
 
   // Seamless on-click install -> open directly to text; an update downloads the newer packs and stays here.
@@ -596,11 +569,6 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
       </section>`
     : "";
 
-  const firstAnyWork = sections[0]?.works[0];
-  const sampleCite = firstAnyWork
-    ? formatCite(firstAnyWork, firstAnyWork.levels.map(() => "1").join("."))
-    : "1.1";
-
   const collectionsNavHtml = sections.length > 1
     ? `<section class="lib-aside-block">
         <h2 class="lib-kicker">Collections</h2>
@@ -749,15 +717,6 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
       </header>
 
       ${readingBlockHtml}
-
-      <section class="lib-aside-block">
-        <h2 class="lib-kicker">Jump to passage</h2>
-        <form class="goto-line" id="reader-goto">
-          <input type="search" id="reader-goto-input" autocomplete="off" spellcheck="false"
-            placeholder="${esc(sampleCite)}…" aria-label="Jump to citation in ${esc(readerShortName)}" />
-        </form>
-      </section>
-
       ${bulkActionsHtml}
       ${collectionsNavHtml}
       ${bookmarksAsideHtml}
@@ -793,21 +752,6 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
       ${contentsMainHtml}
     </main>
   </div>`;
-
-  // Scoped citation jump for this reader
-  document.getElementById("reader-goto")?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const input = document.getElementById("reader-goto-input") as HTMLInputElement | null;
-    const q = input?.value.trim() ?? "";
-    if (!q) return;
-    const res = resolveCite(q, paletteWorks);
-    if (res) {
-      const qs = res.cite ? `?cite=${encodeURIComponent(res.cite)}` : "";
-      go(`#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(res.work.slug)}${qs}`);
-      return;
-    }
-    toast(`Citation “${q}” not recognized`);
-  });
 
   // Collection anchor smooth scroll (without altering hash router)
   root.querySelectorAll<HTMLButtonElement>("[data-scroll-col]").forEach((btn) => {
