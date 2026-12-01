@@ -1,7 +1,7 @@
 // Mommsen and Rohde: the founding works of nineteenth-century classical scholarship in German beside new English
 // translations. Its collections are Theodor Mommsen's Römisches Staatsrecht (3rd ed., 1887), from the prefaces through
 // the opening chapters of Die Magistratur, and Erwin Rohde's Der griechische Roman und seine Vorläufer (1876), from the
-// preface through Part Two.
+// preface through Part Three.
 import type { ReaderSite, WorkInfo } from "../../src/sites/types";
 
 const BY_SA = '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>';
@@ -11,6 +11,7 @@ const STAATSRECHT_GROUP = "Römisches Staatsrecht";
 const ROMAN_GROUP = "Der griechische Roman";
 const EROTIK_GROUP = "I. Die erotische Erzählung der hellenistischen Dichter";
 const UTOPIEN_GROUP = "II. Ethnographische Utopien, Fabeln und Romane";
+const SOPHISTIK_GROUP = "III. Die griechische Sophistik der Kaiserzeit";
 const EDITION = "Theodor Mommsen, Römisches Staatsrecht, Bd. 1 (3rd ed., Leipzig: S. Hirzel, 1887)";
 const ROHDE_EDITION = "Erwin Rohde, Der griechische Roman und seine Vorläufer (Leipzig: Breitkopf und Härtel, 1876)";
 const MORPH_NOTE = "Morphology: UDPipe 2 (german-gsd-ud-2.17-251125), machine-tagged.";
@@ -90,15 +91,16 @@ export const site: ReaderSite = {
         "Hellenistic poets and in fabulous travel tales and utopias. It has no English translation. Included here are " +
         "the preface, the introduction, Part One, on the erotic narrative of the Hellenistic poets (how the Greeks " +
         "lost their mythical way of feeling, where the love stories of Hellenistic poetry came from, and how they " +
-        "prepared the late Greek love novel), and Part Two, on the fabulous travel tales and utopias that gave the " +
-        "novel its adventures by land and sea.",
+        "prepared the late Greek love novel), Part Two, on the fabulous travel tales and utopias that gave the " +
+        "novel its adventures by land and sea, and Part Three, on the Greek sophists of the imperial age, whose " +
+        "rhetoric gave the novel its form.",
       notes: {
         credit: "Rohde’s footnote, in his German and in English.",
         introLabel: "About this text",
       },
     },
   ],
-  groups: [STAATSRECHT_GROUP, ROMAN_GROUP, EROTIK_GROUP, UTOPIEN_GROUP],
+  groups: [STAATSRECHT_GROUP, ROMAN_GROUP, EROTIK_GROUP, UTOPIEN_GROUP, SOPHISTIK_GROUP],
   works: [
     {
       slug: "staatsrecht-vorwort",
@@ -318,6 +320,42 @@ export const site: ReaderSite = {
         "model of the later novels, whose ruling power is Tyche, chance.",
       group: UTOPIEN_GROUP,
     }, "pp. 242–287"),
+    romanSection({
+      slug: "roman-rhetorik",
+      title: "Aeussere und innere Gründe der erneuten Blüthe griechischer Rhetorik in der Kaiserzeit",
+      english: "Outward and Inner Causes of the Renewed Flowering of Greek Rhetoric under the Empire",
+      summary: "Part Three, section 1: from Attic oratory through the Asianic school and Rome to the “second " +
+        "sophistic” of the second century, revived by imperial favour, the need for finished prose, rhetoric’s place " +
+        "in education, and a Hellenic pride that found its last form in the art of speech.",
+      group: SOPHISTIK_GROUP,
+    }, "pp. 288–301"),
+    romanSection({
+      slug: "roman-sophisten",
+      title: "Wirksamkeit der Sophisten als Lehrer und als Prunkredner",
+      english: "The Work of the Sophists as Teachers and as Display Orators",
+      summary: "Part Three, section 2: imperial and civic chairs of rhetoric; the sophists of Smyrna and Athens and " +
+        "their improvised display speeches, with claque, sing-song delivery, tours and fame; their vanity and " +
+        "rivalries, in Herodes Atticus, Polemo, Aristides and others.",
+      group: SOPHISTIK_GROUP,
+    }, "pp. 301–318"),
+    romanSection({
+      slug: "roman-sophistenlitteratur",
+      title: "Litterarische Thätigkeit der Sophisten",
+      english: "The Literary Activity of the Sophists",
+      summary: "Part Three, section 3: sophistic oratory annexes history and philosophy, turns to the glorified past " +
+        "and to fantasy, and imitates Gorgias and the Asianists; grammarians supply an Attic vocabulary; rhetoric " +
+        "seeks its own poetry in prose, from which the love novel came.",
+      group: SOPHISTIK_GROUP,
+    }, "pp. 318–336"),
+    romanSection({
+      slug: "roman-schulthemen",
+      title: "Phantastische Schulthemen der Sophisten",
+      english: "The Sophists’ Fantastic School Themes",
+      summary: "Part Three, section 4: violent and erotic school themes in Seneca and Quintilian; love letters, " +
+        "erotic progymnasmata and novelists known only by name; the novel as the rhetorical school’s “dramatic " +
+        "narrative”; the three periods of the sophistic, from Hadrian to Gaza.",
+      group: SOPHISTIK_GROUP,
+    }, "pp. 336–360"),
   ],
   sourceNotes: {},
   notes: {

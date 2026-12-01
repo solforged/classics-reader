@@ -1440,6 +1440,321 @@ const ITEMS: readonly GlossaryItem[] = [
     pos: "noun",
     gloss: "naivety, naturalness (older spelling of Naivität)",
   },
+  {
+    head: "Sophist",
+    pos: "noun",
+    gloss: "sophist: for Rohde, the travelling teacher and display orator of the Greek renaissance under the Roman empire (the ‘Second Sophistic’)",
+  },
+  {
+    head: "Sophistik",
+    pos: "noun",
+    gloss: "the sophistic: the rhetorical movement of the Greek sophists of the imperial age, the ‘Second Sophistic’",
+  },
+  {
+    head: "Rhetor",
+    pos: "noun",
+    gloss: "rhetor, teacher of rhetoric",
+  },
+  {
+    head: "Rhetorenschule",
+    pos: "noun",
+    gloss: "school of rhetoric",
+  },
+  {
+    head: "Beredtsamkeit",
+    pos: "noun",
+    gloss: "eloquence, oratory (older spelling of Beredsamkeit)",
+  },
+  {
+    head: "Staatsberedtsamkeit",
+    pos: "noun",
+    gloss: "political oratory, the eloquence of the assembly and the state",
+  },
+  {
+    head: "asianisch",
+    pos: "adjective",
+    gloss: "Asianic: of the florid, ornate style of oratory associated with the cities of Asia Minor, opposed to Atticism",
+  },
+  {
+    head: "Asianer",
+    pos: "noun",
+    gloss: "Asianist, an orator of the Asianic style",
+  },
+  {
+    head: "altattisch",
+    pos: "adjective",
+    gloss: "Old Attic: of the classical Athenian orators and their language",
+  },
+  {
+    head: "rednerisch",
+    pos: "adjective",
+    gloss: "oratorical, rhetorical",
+  },
+  {
+    head: "Redelehrer",
+    pos: "noun",
+    gloss: "teacher of oratory",
+  },
+  {
+    head: "Redekünstler",
+    pos: "noun",
+    gloss: "artist in words, virtuoso orator",
+  },
+  {
+    head: "Prunkrede",
+    pos: "noun",
+    gloss: "display speech, epideictic oration delivered for show",
+  },
+  {
+    head: "Prunkredner",
+    pos: "noun",
+    gloss: "display orator",
+  },
+  {
+    head: "epideiktisch",
+    pos: "adjective",
+    gloss: "epideictic: of the oratory of display and praise, as opposed to forensic and deliberative speech",
+  },
+  {
+    head: "Declamator",
+    pos: "noun",
+    gloss: "declaimer, a speaker of school declamations",
+  },
+  {
+    head: "Uebungsrede",
+    pos: "noun",
+    gloss: "practice speech, school declamation",
+  },
+  {
+    head: "Improvisator",
+    pos: "noun",
+    gloss: "improviser, a speaker who extemporizes",
+  },
+  {
+    head: "Kunstübung",
+    pos: "noun",
+    gloss: "practice of an art; artistic practice",
+  },
+  {
+    head: "kunstmässig",
+    pos: "adjective",
+    gloss: "artistic, according to the rules of art (older spelling of kunstmäßig)",
+  },
+  {
+    head: "Schreibart",
+    pos: "noun",
+    gloss: "style of writing",
+  },
+  {
+    head: "Stilart",
+    pos: "noun",
+    gloss: "kind of style",
+  },
+  {
+    head: "Manierist",
+    pos: "noun",
+    gloss: "mannerist, a writer of affected style",
+  },
+  {
+    head: "Prosadichtung",
+    pos: "noun",
+    gloss: "prose poetry: imaginative literature in prose",
+  },
+  {
+    head: "Schaustellung",
+    pos: "noun",
+    gloss: "exhibition, public display",
+  },
+  {
+    head: "adelich",
+    pos: "adjective",
+    gloss: "noble, aristocratic (older spelling of adelig)",
+  },
+  {
+    head: "Hellenenthum",
+    pos: "noun",
+    gloss: "Hellenism, Greekness, the Greek nation and its culture (older spelling of Hellenentum)",
+  },
+  {
+    head: "Schriftwerk",
+    pos: "noun",
+    gloss: "written work",
+  },
+  {
+    head: "Geschichtschreibung",
+    pos: "noun",
+    gloss: "historiography (older spelling of Geschichtsschreibung)",
+  },
+  {
+    head: "Lehrstuhl",
+    pos: "noun",
+    gloss: "professorial chair; here an endowed chair of rhetoric",
+  },
+  {
+    head: "Zusammenwirken",
+    pos: "noun",
+    gloss: "cooperation, interplay, combined effect",
+  },
+  {
+    head: "zuströmen",
+    pos: "verb",
+    gloss: "to stream towards, flock to",
+  },
+  {
+    head: "Schwelgerei",
+    pos: "noun",
+    gloss: "indulgence, luxurious revelling",
+  },
+  {
+    head: "Selbstgefühl",
+    pos: "noun",
+    gloss: "self-esteem, sense of one’s own worth",
+  },
+  {
+    head: "Stadtgemeinde",
+    pos: "noun",
+    gloss: "municipality, city community",
+  },
+  {
+    head: "Wettspiel",
+    pos: "noun",
+    gloss: "contest, competitive game",
+  },
+  {
+    head: "Lebhaftigkeit",
+    pos: "noun",
+    gloss: "liveliness, vivacity",
+  },
+  {
+    head: "Beflissenheit",
+    pos: "noun",
+    gloss: "zeal, eagerness, assiduity",
+  },
+  {
+    head: "Widerstreit",
+    pos: "noun",
+    gloss: "conflict, contention",
+  },
+  {
+    head: "Zurüstung",
+    pos: "noun",
+    gloss: "preparation, equipment",
+  },
+  {
+    head: "unorganisch",
+    pos: "adjective",
+    gloss: "inorganic: not grown naturally, mechanically put together",
+  },
+  {
+    head: "ephesisch",
+    pos: "adjective",
+    gloss: "Ephesian, of Ephesus",
+  },
+  {
+    head: "entgegentreten",
+    pos: "verb",
+    gloss: "to step up to, confront, oppose",
+  },
+  {
+    head: "zurückschließen",
+    pos: "verb",
+    gloss: "to infer backwards, conclude from a later state to an earlier one",
+  },
+  {
+    head: "Scheinkampf",
+    pos: "noun",
+    gloss: "mock fight, sham battle",
+  },
+  {
+    head: "Schulsaal",
+    pos: "noun",
+    gloss: "schoolroom, lecture hall",
+  },
+  {
+    head: "Traumbild",
+    pos: "noun",
+    gloss: "dream image, vision",
+  },
+  {
+    head: "Kunstrede",
+    pos: "noun",
+    gloss: "artistic speech, a speech composed by the rules of rhetoric",
+  },
+  {
+    head: "Prachtrede",
+    pos: "noun",
+    gloss: "showpiece speech, display oration",
+  },
+  {
+    head: "Kunstreise",
+    pos: "noun",
+    gloss: "art tour: a sophist’s journey from city to city to give display speeches",
+  },
+  {
+    head: "Rednerkampf",
+    pos: "noun",
+    gloss: "oratorical contest",
+  },
+  {
+    head: "Gelegenheitsrede",
+    pos: "noun",
+    gloss: "occasional speech, a speech for a particular occasion",
+  },
+  {
+    head: "Schulberedtsamkeit",
+    pos: "noun",
+    gloss: "school eloquence: the oratory of the rhetorical schools",
+  },
+  {
+    head: "Kunstvermögen",
+    pos: "noun",
+    gloss: "artistic ability, skill in an art",
+  },
+  {
+    head: "Kunstrednerei",
+    pos: "noun",
+    gloss: "artificial speechifying (disparaging)",
+  },
+  {
+    head: "Redeübung",
+    pos: "noun",
+    gloss: "speaking exercise, practice in oratory",
+  },
+  {
+    head: "Lehrvortrag",
+    pos: "noun",
+    gloss: "lecture, teaching discourse",
+  },
+  {
+    head: "Narthexträger",
+    pos: "noun",
+    gloss: "narthex-bearer: one carrying the fennel wand (narthex) in Dionysiac rites, as opposed to the true bacchant",
+  },
+  {
+    head: "Bakche",
+    pos: "noun",
+    gloss: "bacchant, a true votary of Dionysus",
+  },
+  {
+    head: "autoschediastisch",
+    pos: "adjective",
+    gloss: "improvised, extempore (from Greek αὐτοσχέδιος)",
+  },
+  {
+    head: "Sophistenzeit",
+    pos: "noun",
+    gloss: "the age of the sophists",
+  },
+  {
+    head: "Helladarch",
+    pos: "noun",
+    gloss: "Helladarch, president of the Panhellenic league in the imperial age",
+  },
+  {
+    head: "Philhellene",
+    pos: "noun",
+    gloss: "philhellene, a lover and patron of the Greeks",
+  },
   // Scholars, works and names Rohde cites
   {
     head: "Chassang",
@@ -1635,6 +1950,16 @@ const ITEMS: readonly GlossaryItem[] = [
     head: "Diodor",
     pos: "proper noun",
     gloss: "Diodorus Siculus (1st century BC), author of a universal history that preserves Euhemerus and Iambulus",
+  },
+  {
+    head: "Antonine",
+    pos: "proper noun",
+    gloss: "the Antonines, the Roman emperors from Antoninus Pius to Commodus (AD 138–192)",
+  },
+  {
+    head: "Favorinus",
+    pos: "proper noun",
+    gloss: "Favorinus of Arelate (c. AD 80–160), sophist and philosopher",
   },
 ];
 

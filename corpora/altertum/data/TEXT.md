@@ -79,7 +79,7 @@ from a copy Google scanned: Internet Archive item
   marks its place.
 
 The introduction has no printed heading; its title comes from the table of contents. Its numbered parts (2, 3) and
-those of Parts One and Two are printed as headings, and their titles are the first sentence of their entries in the
+those of Parts One to Three are printed as headings, and their titles are the first sentence of their entries in the
 table of contents.
 
 ## Misprints corrected
@@ -110,3 +110,7 @@ table of contents.
 | 280 | *die weltlenkende und vewirrende Macht* | *verwirrende* |
 | 281 | *in dem Volksbewustsein* | *Volksbewusstsein* |
 | 284 | *in einer ewig »jenseits» gelegenen Welt* | *»jenseits«* |
+| 288 | *in leidlichem Frieden blühen- / ten Städten* | *blühenden* |
+| 328 | *fördersam ent- / entgegenkamen* (the syllable repeated across the line break) | *entgegenkamen* |
+| 331 | *eingemauerte antike Bruckstücke* | *Bruchstücke* |
+| 346 n. 2 | *Schauplatzt* | *Schauplatz* |
