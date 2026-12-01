@@ -348,16 +348,39 @@ const somadeva: Collection = {
   }],
 };
 
-const COLLECTIONS: readonly Collection[] = [vyasa, valmiki, kalidasa, asvaghosa, nagarjuna, bharavi, bhartrhari, amaru, jayadeva, narayana, somadeva];
+const bilhana: Collection = {
+  info: {
+    id: "bilhana",
+    title: "Bilhaṇa",
+    subtitle: "Caurapañcāśikā · fifty stanzas of a secret love",
+    notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
+  },
+  groups: ["Caurapañcāśikā"],
+  credits: "",
+  works: [{
+    slug: "caurapancasika",
+    abbr: "CauP",
+    title: "Caurapañcāśikā",
+    english: "Fifty stanzas of a secret love",
+    summary: "Bilhaṇa’s eleventh-century lyric of remembered love: fifty stanzas, each opening “Even now”, in which a " +
+      "poet recalls a princess he loved in secret, her face, her body, her words and their nights together.",
+    collection: "bilhana",
+    group: "Caurapañcāśikā",
+    levels: [{ name: "Verse" }],
+    sources: SOURCES,
+  }],
+};
+
+const COLLECTIONS: readonly Collection[] = [vyasa, valmiki, kalidasa, asvaghosa, nagarjuna, bharavi, bhartrhari, amaru, bilhana, jayadeva, narayana, somadeva];
 
 export const site: ReaderSite = {
   id: "sanskrit",
   name: "Classical Sanskrit",
   shortName: "Sanskrit",
-  eyebrow: "Vyāsa · Vālmīki · Kālidāsa · Aśvaghoṣa · Nāgārjuna · Bhāravi · Bhartṛhari · Amaru · Jayadeva · Nārāyaṇa · Somadeva",
+  eyebrow: "Vyāsa · Vālmīki · Kālidāsa · Aśvaghoṣa · Nāgārjuna · Bhāravi · Bhartṛhari · Amaru · Bilhaṇa · Jayadeva · Nārāyaṇa · Somadeva",
   lede: "Classical Sanskrit poetry with facing English: the opening of the story of Nala and Damayantī from the <i>Mahābhārata</i>; the first two cantos of Vālmīki’s <i>Rāmāyaṇa</i>, Nārada’s story of Rāma and the birth of poetry from grief; Kālidāsa’s <i>Meghadūta</i>, the cloud messenger, and the third and fifth cantos of his <i>Kumārasaṃbhava</i>, the burning of Kāma and Pārvatī’s penance; " +
     "the third and thirteenth cantos of Aśvaghoṣa’s <i>Buddhacarita</i>, in which the prince first sees old age, sickness and death, and defeats Māra; the twenty-fourth and twenty-fifth chapters of Nāgārjuna’s <i>Mūlamadhyamakakārikā</i>, on emptiness, the noble truths and nirvāṇa; the first canto of Bhāravi’s <i>Kirātārjunīya</i>, in which Draupadī goads Yudhiṣṭhira to war; " +
-    "Bhartṛhari’s <i>Nītiśataka</i>, a hundred verses on worldly wisdom; the <i>Amaruśataka</i>, a hundred verses on love; the first canto of Jayadeva’s <i>Gītagovinda</i>; the introduction to Nārāyaṇa’s <i>Hitopadeśa</i>, the book of fables; and the first chapter of Somadeva’s <i>Kathāsaritsāgara</i>, the ocean of story. " +
+    "Bhartṛhari’s <i>Nītiśataka</i>, a hundred verses on worldly wisdom; the <i>Amaruśataka</i>, a hundred verses on love; Bilhaṇa’s <i>Caurapañcāśikā</i>, fifty stanzas of a secret love remembered; the first canto of Jayadeva’s <i>Gītagovinda</i>; the introduction to Nārāyaṇa’s <i>Hitopadeśa</i>, the book of fables; and the first chapter of Somadeva’s <i>Kathāsaritsāgara</i>, the ocean of story. " +
     "Click any Sanskrit word for its lemma, grammar and dictionary entry, including the words joined by sandhi or in compounds. " +
     "The English is the reader’s own AI-assisted draft, awaiting review.",
   credits: "Sanskrit text, annotation and primary dictionary: Oliver Hellwig, Digital Corpus of Sanskrit (2010–2024), " +

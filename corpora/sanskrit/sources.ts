@@ -32,6 +32,7 @@ export const DCS_FILES: Readonly<Record<string, { file: string; part?: string }>
   "mahabharata-3-51": { file: "Mahābhārata/Mahābhārata-0348-MBh, 3, 51-1278.conllu", part: "3.51" },
   "hitopadesa-0": { file: "Hitopadeśa/Hitopadeśa-0000-Hitop, 0-2243.conllu", part: "0" },
   "kathasaritsagara-1-1": { file: "Kathāsaritsāgara/Kathāsaritsāgara-0000-KSS, 1, 1-9907.conllu", part: "1.1" },
+  "caurapancasika": { file: "Caurapañcaśikā/Caurapañcaśikā-0000-CauP, 1-9077.conllu" },
 };
 
 /** A work's DCS file under the cache. */
