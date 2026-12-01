@@ -24,6 +24,13 @@ const AESCHYLUS: GlauxTextCollection = {
     "προσείδομαι": "προσέοικα",
     "πυρδαῆτις": "πυρδαής",
     "κυπτός": "κρυπτός",
+    "ἐπαναθρῳσκω": "ἀναθρῴσκω",
+    "νησιῶτις": "νησιώτης",
+    "αὐθημερόν": "αὐθημερεί",
+    "ἀσαφηνής": "ἀσαφής",
+    "ᾉδοβάτης": "Ἁιδοβάτης",
+    "οἰοῖ": "οἴ",
+    "οἰοιοῖ": "οἴ",
   },
   NO_ENTRY: {
     "ἀτλησικάρδιος": "“of unenduring heart” (Ag. 430): the LSJ lists only τλησικάρδιος",
@@ -43,9 +50,17 @@ const AESCHYLUS: GlauxTextCollection = {
     "ματροκασιγνήτης": "“sisters by one mother” (Eum. 962): neither dictionary lists it",
     "τηλέπλαγκτος": "“far-wandering” (PV 577, τηλέπλαγκτοι): neither dictionary lists it",
     "εὐνήτειρα": "“bedfellow” (PV 896, εὐνάτειραν): neither dictionary lists it",
+    "ἀμίστρης": "Amistres, a Persian commander (Pers. 21)",
+    "ἀστασπης": "Astaspes, a Persian commander (Pers. 22)",
+    "μασίστρης": "Masistres, a Persian commander (Pers. 30)",
+    "πρωτόμοιρος": "“first to meet their fate” (Pers. 568, πρωτόμοιροι): neither dictionary lists it",
+    "ποδουχέω": "“guide the steps” (Pers. 656, ποδούχει): neither dictionary lists it",
+    "αἱματοσφαγής": "“of bloody slaughter” (Pers. 816): neither dictionary lists it",
   },
   // GLAUx writes one of the Chorus's cues unaccented (Eum. 140).
   SPEAKERS: { "Χορος": "Χορός" },
+  // κἀθέων (Pers. 808), "and godless", tagged as a pronoun.
+  TAG_FIXES: { "356.102370970": ["p-p---ng-", "a-p---ng-"] },
 };
 
 export const lemmas = (): Promise<Set<string>> => glauxTextLemmas(AESCHYLUS);

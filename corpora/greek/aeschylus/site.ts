@@ -1,6 +1,6 @@
-// Aeschylus: the Oresteia (Agamemnon, Libation Bearers, Eumenides) and the Prometheus Bound, in Greek (the Perseus text
-// as GLAUx gives it, with GLAUx's hand-checked annotation and its speakers) beside the reader's own English. A collection of the Ancient
-// Greek reader (corpora/greek/site.ts).
+// Aeschylus: the Persians, the Oresteia (Agamemnon, Libation Bearers, Eumenides) and the Prometheus Bound, in Greek (the
+// Perseus text as GLAUx gives it, with GLAUx's hand-checked annotation and its speakers) beside the reader's own English.
+// A collection of the Ancient Greek reader (corpora/greek/site.ts).
 import type { Collection } from "../../../src/sites/types";
 
 const GROUPS = ["Tragedies"] as const;
@@ -9,15 +9,31 @@ export const aeschylus: Collection = {
   info: {
     id: "aeschylus",
     title: "Aeschylus",
-    subtitle: "Αἰσχύλος · Ὀρέστεια · Προμηθεὺς Δεσμώτης",
+    subtitle: "Αἰσχύλος · Πέρσαι · Ὀρέστεια · Προμηθεὺς Δεσμώτης",
     notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
   },
   groups: GROUPS,
-  credits: "Aeschylus: the Greek text of the Oresteia and the Prometheus Bound as the Perseus Digital Library gives it (Herbert Weir Smyth’s Loeb, " +
+  credits: "Aeschylus: the Greek text of the Persians, the Oresteia and the Prometheus Bound as the Perseus Digital Library gives it (Herbert Weir Smyth’s Loeb, " +
     "1926, public domain), tokenized and annotated by GLAUx 2.1 " +
     '(<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>); the English is the reader’s own ' +
     "AI-assisted draft, awaiting review.",
   works: [
+    {
+      slug: "persians",
+      abbr: "Aesch. Pers.",
+      title: "Persians",
+      english: "The Persians",
+      summary: "At Susa the Persian elders and Queen Atossa wait for news of Xerxes’ invasion of Greece. A messenger tells " +
+        "of the disaster at Salamis; the ghost of Darius, called up from his tomb, condemns his son’s pride and foretells " +
+        "Plataea; Xerxes returns in rags to lament with the chorus. The oldest surviving tragedy, staged in 472 BC.",
+      collection: "aeschylus",
+      group: GROUPS[0],
+      levels: [{ name: "Line" }],
+      sources: {
+        grc: "Perseus (Smyth, 1926); annotation: GLAUx 2.1, checked by hand (CC BY-SA 4.0)",
+        en: "The reader’s own draft (AI-assisted, 2026)",
+      },
+    },
     {
       slug: "agamemnon",
       abbr: "Aesch. Ag.",
