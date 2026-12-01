@@ -1417,6 +1417,17 @@ body.mode-source .row {
 }
 .stanza:not(.stichic) .l:nth-child(even of .l) { padding-inline-start: 2.1em; }
 .stanza.stichic .l { padding-inline-start: 0; text-indent: 0; }
+/* RTL hanging indent without a negative text-indent. In a right-to-left block WebKit handles a negative indent on a
+   path that makes every repaint of a Hebrew or Arabic verse text cost time proportional to all the rows loaded
+   (350 ms to recolour one word at the end of Genesis; the same Latin text costs 20 ms): hiding the indent, or
+   clipping .l, .col or .text, removed it. A zero-width inline-block with a negative inline-start margin outdents the
+   first line identically. */
+.text[dir="rtl"] .stanza:not(.stichic) .l { text-indent: 0; }
+.text[dir="rtl"] .stanza:not(.stichic) .l::before {
+  content: "";
+  display: inline-block;
+  margin-inline-start: -1.2em;
+}
 /* Classical Chinese chapters are prose sentences, not verse: no hanging or alternate indent. */
 .col.source:lang(lzh) .stanza .l,
 .col.source:lang(lzh) .stanza:not(.stichic) .l:nth-child(even of .l) {
