@@ -13,7 +13,7 @@
 //      abbreviations, footnote marker parity, and GCR printed-German note quotes
 //   7. Michelet (Histoire de France, Tomes I–XII): JSON schema, note-call integrity, guillemets, multi-paragraph quote
 //      balance, French citation abbreviations, anachronistic hedges, and cached HTML en/fr ratios + hedge licensing
-//   8. Classical Chinese AI corpora (Han Feizi, Daodejing, Zhuangzi): CoNLL-U row alignment, en/lzh ratios, stray Han chars, quotes, hedges, notes
+//   8. Classical Chinese AI corpora (Han Feizi, Daodejing, Zhuangzi, Zhanguoce): alignment, en/lzh ratios, stray Han chars, quotes, hedges, notes
 //
 // Usage:
 //   bun run audit:translations                    # run all local + cached upstream checks
@@ -38,9 +38,12 @@ import { extractEndnotes } from "../corpora/french-history/endnotes";
 import { htmlFile as frenchHtmlFile, tomeNumbers as FRENCH_TOMES } from "../corpora/french-history/sources";
 import { extractVolume, layouts as FRENCH_LAYOUTS } from "../corpora/french-history/volume";
 import { parseChapterConllu as parseClassicalChineseConllu } from "../packs/lzh/build/stanza";
+import { parseKyotoDocs } from "../packs/lzh/build/kyoto";
 import { PARTS as DAODEJING_PARTS } from "../corpora/daodejing/sources";
 import { CHAPTERS as HANFEIZI_CHAPTERS } from "../corpora/hanfeizi/sources";
 import { CHAPTERS as ZHUANGZI_CHAPTERS } from "../corpora/zhuangzi/sources";
+import { segmentStratagem as segmentZhanguoce } from "../corpora/zhanguoce/lib/rows";
+import { STRATAGEMS as ZHANGUOCE_STRATAGEMS } from "../corpora/zhanguoce/sources";
 import { ROOT } from "./core/outputs";
 
 export interface CheckResult {
@@ -1284,6 +1287,91 @@ function auditClassicalChineseCorpus(opts: {
   };
 }
 
+/** Audit Zhanguoce (Kyoto UD + AI-assisted English & notes). */
+function auditZhanguoce(strictCache: boolean): CheckResult {
+  const errors: string[] = [];
+  const dataDir = join(ROOT, "corpora", "zhanguoce", "data");
+  const kyotoPath = join(ROOT, ".cache", "sources", "zhanguoce", "kyoto-zhanguoce.conllu");
+  const kyotoByDoc = existsSync(kyotoPath)
+    ? new Map(parseKyotoDocs(readFileSync(kyotoPath, "utf-8")).map((d) => [d.id, d]))
+    : null;
+  if (!kyotoByDoc && strictCache) errors.push("Zhanguoce: missing .cache/sources/zhanguoce/kyoto-zhanguoce.conllu");
+
+  const validRows = new Set<string>();
+  let totalRows = 0;
+  let totalHan = 0;
+  let totalEnWords = 0;
+
+  for (const s of ZHANGUOCE_STRATAGEMS) {
+    const enPath = join(dataDir, "en", `${s.slug}.tsv`);
+    if (!existsSync(enPath)) {
+      errors.push(`Zhanguoce ${s.slug}: missing data/en/${s.slug}.tsv`);
+      continue;
+    }
+    const enMap = parseTsvMap(readFileSync(enPath, "utf-8"), `zhanguoce/en/${s.slug}.tsv`);
+    const segs = kyotoByDoc ? segmentZhanguoce(kyotoByDoc.get(s.kyotoDoc)!) : null;
+    if (segs) {
+      const expectedIds = segs.map((seg) => `${s.slug}.${seg.index}`);
+      const missing = expectedIds.filter((id) => !enMap.has(id));
+      const extra = [...enMap.keys()].filter((id) => !expectedIds.includes(id));
+      if (missing.length) errors.push(`Zhanguoce ${s.slug}: missing English rows (${missing.join(", ")})`);
+      if (extra.length) errors.push(`Zhanguoce ${s.slug}: extra English rows (${extra.join(", ")})`);
+    }
+    const enParas: string[] = [];
+    for (const [id, en] of enMap) {
+      validRows.add(id);
+      totalRows++;
+      enParas.push(en);
+      const ew = alphaWords(en);
+      totalEnWords += ew;
+      if (segs) {
+        const idx = Number(id.split(".").at(-1));
+        const han = segs.find((seg) => seg.index === idx)?.hanCount ?? 0;
+        totalHan += han;
+        if (han >= 30 && (ew / han < 0.55 || ew / han > 3.6)) {
+          errors.push(`Zhanguoce ${id}: length-ratio outlier en_words/han=${(ew / han).toFixed(2)} (han=${han}, en=${ew})`);
+        }
+      }
+      if (/\p{Script=Han}/u.test(en)) errors.push(`Zhanguoce ${id}: stray Han character in English`);
+      checkProsePunctuation(`Zhanguoce ${id}`, en, errors);
+      const qErr = checkDoubleQuotes([en]);
+      if (qErr) errors.push(`Zhanguoce ${id}: ${qErr}`);
+      for (const m of unlicensedHedges(en)) errors.push(`Zhanguoce ${id}: unlicensed hedge/modernism marker "${m}"`);
+    }
+    const chQuoteErr = checkDoubleQuotes(enParas);
+    if (chQuoteErr) errors.push(`Zhanguoce ${s.slug}: ${chQuoteErr}`);
+  }
+
+  let totalNotes = 0;
+  const notesPath = join(dataDir, "notes.tsv");
+  if (existsSync(notesPath)) {
+    for (const line of readFileSync(notesPath, "utf-8").split("\n")) {
+      if (!line.trim()) continue;
+      const tab = line.indexOf("\t");
+      if (tab < 1) {
+        errors.push(`Zhanguoce notes.tsv: malformed line ${line.slice(0, 60)}`);
+        continue;
+      }
+      const id = line.slice(0, tab);
+      const note = line.slice(tab + 1);
+      totalNotes++;
+      if (!validRows.has(id)) errors.push(`Zhanguoce notes.tsv: orphan note key "${id}"`);
+      checkProsePunctuation(`Zhanguoce note ${id}`, note, errors);
+      const qErr = checkDoubleQuotes([note]);
+      if (qErr) errors.push(`Zhanguoce note ${id}: ${qErr}`);
+      for (const m of unlicensedHedges(note)) errors.push(`Zhanguoce note ${id}: unlicensed hedge/modernism marker "${m}"`);
+    }
+  }
+
+  const ratioNote = totalHan ? ` (en_words/han=${(totalEnWords / totalHan).toFixed(2)})` : " (cached Kyoto absent)";
+  return {
+    name: "Zhanguoce (AI-assisted English + notes)",
+    status: errors.length ? "fail" : "pass",
+    detail: `${totalRows} rows (${ZHANGUOCE_STRATAGEMS.length} stratagems), ${totalNotes} notes verified${ratioNote}`,
+    errors,
+  };
+}
+
 export async function runAudit(opts: { fetchWikisource?: boolean; strictCache?: boolean } = {}): Promise<CheckResult[]> {
   return [
     auditPrince(Boolean(opts.strictCache)),
@@ -1311,6 +1399,7 @@ export async function runAudit(opts: { fetchWikisource?: boolean; strictCache?: 
     auditClassicalChineseCorpus({ id: "hanfeizi", label: "Han Feizi", slugs: HANFEIZI_CHAPTERS.map((c) => c.slug) }),
     auditClassicalChineseCorpus({ id: "daodejing", label: "Daodejing", slugs: DAODEJING_PARTS.map((p) => p.slug) }),
     auditClassicalChineseCorpus({ id: "zhuangzi", label: "Zhuangzi", slugs: ZHUANGZI_CHAPTERS.map((c) => c.slug) }),
+    auditZhanguoce(Boolean(opts.strictCache)),
   ];
 }
 
