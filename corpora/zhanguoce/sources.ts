@@ -2,6 +2,7 @@
 // Chu, Zhao, Wei, Han, and Yan from the Kyoto University Treebank (UD_Classical_Chinese-Kyoto, KR2e0003), with
 // Kyoto's hand-annotated lemmas, parts of speech, semantic classes and glosses, beside a new AI-assisted English
 // translation. Structured so any of the remaining 481 stratagems in KR2e0003 can be appended directly.
+import { UNIHAN_FILES } from "../../packs/lzh/build/sources";
 
 export interface StratagemSource {
   /** Reader work number (1–20 in this selection). */
@@ -178,6 +179,6 @@ export const WIKTIONARY_SHA = "8d240ef838fe40d0423d33e149a446a2e9f3ed494f62e1424
 
 export const CACHE = {
   kyoto: "kyoto-zhanguoce.conllu",
-  readings: "unihan-readings.txt",
-  variants: "unihan-variants.txt",
+  readings: UNIHAN_FILES.readings,
+  variants: UNIHAN_FILES.variants,
 } as const;

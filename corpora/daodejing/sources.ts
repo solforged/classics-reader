@@ -1,6 +1,7 @@
 // Pinned sources for the Daodejing (道德經) edition: Wang Bi's received 81-chapter text from Chinese Wikisource
 // (zh.wikisource.org/wiki/道德經_(王弼本), commentary lines stripped), tagged with Stanza 1.15.1 (lzh, kyoto_nocharlm),
 // plus Unicode Unihan 18.0.0 and a pinned Wiktionary extract in data/wiktionary.jsonl.
+import { UNIHAN_FILES } from "../../packs/lzh/build/sources";
 
 export interface PartSpec {
   slug: "daojing" | "dejing";
@@ -47,6 +48,6 @@ export const WIKTIONARY_SHA = "89c8373f0e4922c141ca1b676e5cab7eef9e27cee4bf2ec65
 
 export const CACHE = {
   wangbi: "daodejing-wangbi.txt",
-  readings: "unihan-readings.txt",
-  variants: "unihan-variants.txt",
+  readings: UNIHAN_FILES.readings,
+  variants: UNIHAN_FILES.variants,
 } as const;

@@ -13,6 +13,7 @@
 //
 // Wiktionary's Chinese entries (CC BY-SA 4.0 and GFDL) as extracted by Wiktextract and published by kaikki.org, reduced
 // to the headwords and characters of this corpus in data/wiktionary.jsonl.
+import { UNIHAN_FILES } from "../../packs/lzh/build/sources";
 
 export interface ChapterSource {
   /** Traditional chapter number (1–55). */
@@ -166,6 +167,6 @@ export const WIKTIONARY_SHA = "681f3ed86ac01739bded3d12056b6f592453fb319dce3a7f4
 /** What fetch.ts leaves under .cache/sources/hanfeizi. */
 export const CACHE = {
   chapter: (slug: string) => `chapters/${slug}.txt`,
-  readings: "unihan-readings.txt",
-  variants: "unihan-variants.txt",
+  readings: UNIHAN_FILES.readings,
+  variants: UNIHAN_FILES.variants,
 } as const;

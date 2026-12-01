@@ -1,0 +1,45 @@
+// Pinned sources every Classical Chinese reader shares: the Kyoto University Treebank for Classical Chinese, the Unicode
+// Unihan database, and the Wikisource and kaikki.org addresses the texts and Wiktionary entries come from. Each file is
+// checked against its SHA-256 after download (scripts/core/fetch.ts fetchPinned; packs/lzh/build/fetch.ts).
+//
+// Kyoto University Treebank for Classical Chinese, as released in UD_Classical_Chinese-Kyoto (Universal Dependencies
+// v2.18, commit below): lemma, UPOS, XPOS, features, English gloss and dependency relation for every token, spread over
+// the treebank's train, dev and test files. The repository's README metadata says "PD" while its LICENSE.txt says
+// CC BY-SA 4.0; the readers follow the licence file. The underlying text is Kanripo (CHANT).
+//
+// Unicode Unihan database 18.0.0 (kDefinition, kMandarin, kCantonese, variant relations): Unicode Terms of Use. The
+// archive is not pinned, its two members are.
+
+export const KYOTO_COMMIT = "59ee9e05a0ad55514e03b443411e69f45af64b7e";
+
+/** Treebank file → SHA-256 of the file at KYOTO_COMMIT. */
+export const KYOTO_FILES: Readonly<Record<string, string>> = {
+  "lzh_kyoto-ud-train.conllu": "ce1202b74d176440a8a94d959e7ccd22496de49c80ca70bcda283bbc49191b68",
+  "lzh_kyoto-ud-dev.conllu": "b67614202e30006f9cada1abccbd8f04371f50bd9821791db4c3932a3fd6b3a7",
+  "lzh_kyoto-ud-test.conllu": "e492ba5f5054ee560c33197e1681a5c18c3f21adff7dca82be3ed4af09cbf1e5",
+  "LICENSE.txt": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79",
+};
+export const kyotoUrl = (file: string): string =>
+  `https://raw.githubusercontent.com/UniversalDependencies/UD_Classical_Chinese-Kyoto/${KYOTO_COMMIT}/${file}`;
+
+export const UNICODE_VERSION = "18.0.0";
+const UNIHAN_URL = `https://www.unicode.org/Public/${UNICODE_VERSION}/ucd/Unihan.zip`;
+
+/** Where the build reads Unihan's readings and variants, relative to a reader's cache. */
+export const UNIHAN_FILES = { readings: "unihan-readings.txt", variants: "unihan-variants.txt" } as const;
+
+/** The two Unihan files as scripts/core/fetch.ts pins them: archive URL, SHA-256 of the member, member. */
+export const UNIHAN_SOURCES: Readonly<Record<string, readonly [url: string, sha: string, member: string]>> = {
+  [UNIHAN_FILES.readings]: [UNIHAN_URL, "9d39995b5de714e8ce93716ed5d15eaa0792d68e407cdf8a0add2893b8f4150b", "Unihan_Readings.txt"],
+  [UNIHAN_FILES.variants]: [UNIHAN_URL, "4ccfd34b08ac7b9c14353f6668ba43e3796d85c4cdce7952b635be16015aafa2", "Unihan_Variants.txt"],
+};
+
+export const KAIKKI_CHINESE_URL = "https://kaikki.org/dictionary/Chinese/kaikki.org-dictionary-Chinese.jsonl";
+
+/** A page of Chinese Wikisource at an exact revision, as wikitext. */
+export const wikisourceRawUrl = (revid: number): string =>
+  `https://zh.wikisource.org/w/index.php?oldid=${revid}&action=raw`;
+
+/** A page of English Wikisource at an exact revision, as wikitext. */
+export const enWikisourceRawUrl = (revid: number): string =>
+  `https://en.wikisource.org/w/index.php?oldid=${revid}&action=raw`;

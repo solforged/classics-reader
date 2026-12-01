@@ -1,90 +1,77 @@
-// Shared fetch helpers for Classical Chinese corpora: pinned Wikisource downloads, Unicode Unihan 18.0.0 extraction,
-// and streaming/verifying a corpus-local Chinese Wiktionary extract from kaikki.org.
+// Fetch helpers for the Classical Chinese readers: the treebank's documents for a text, and the corpus's pinned Chinese
+// Wiktionary extract, streamed from kaikki.org. Pinned downloads go through scripts/core/fetch.ts (fetchPinned) with the
+// addresses of packs/lzh/build/sources.ts.
 import { exists, mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
+import { cacheDir, fetchPinned } from "../../../scripts/core/fetch";
 import { ROOT } from "../../../scripts/core/outputs";
-import { zipMember } from "../../../scripts/core/zip";
+import { sha256 } from "../../../scripts/core/pins";
 import { fold } from "../spelling";
-
-export const UNICODE_VERSION = "18.0.0";
-export const UNIHAN: { url: string; sha: string; members: Readonly<Record<string, string>> } = {
-  url: `https://www.unicode.org/Public/${UNICODE_VERSION}/ucd/Unihan.zip`,
-  sha: "4c93ea9c1f636451729a840978f1667a53886af37ba854fdcce109721c63d43e",
-  members: {
-    "Unihan_Readings.txt": "9d39995b5de714e8ce93716ed5d15eaa0792d68e407cdf8a0add2893b8f4150b",
-    "Unihan_Variants.txt": "4ccfd34b08ac7b9c14353f6668ba43e3796d85c4cdce7952b635be16015aafa2",
-  },
-};
-
-export const KAIKKI_CHINESE_URL = "https://kaikki.org/dictionary/Chinese/kaikki.org-dictionary-Chinese.jsonl";
-export const wikisourceRawUrl = (revid: number): string =>
-  `https://zh.wikisource.org/w/index.php?oldid=${revid}&action=raw`;
-
-export const sha256 = (bytes: Uint8Array | string): string => new Bun.CryptoHasher("sha256").update(bytes).digest("hex");
+import { KAIKKI_CHINESE_URL, KYOTO_FILES, kyotoUrl } from "./sources";
 
 const userAgent = (reader: string) => `ClassicsReader/1.0 (${reader}; static parallel-text reader; build-time fetch)`;
 
-export async function fetchPinnedFile(
-  reader: string,
-  cacheDir: string,
-  rel: string,
-  url: string,
-  sha: string,
-  force: boolean,
-): Promise<void> {
-  const dest = join(cacheDir, rel);
-  if (!force && await exists(dest)) {
-    console.log(`cached  ${reader}/${rel}`);
-    return;
-  }
-  const response = await fetch(url, { headers: { "User-Agent": userAgent(reader) } });
-  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
-  const bytes = new Uint8Array(await response.arrayBuffer());
-  const actual = sha256(bytes);
-  if (actual !== sha) throw new Error(`${url}: SHA-256 ${actual}, expected ${sha}; the source changed upstream`);
-  await mkdir(dirname(dest), { recursive: true });
-  await Bun.write(dest, bytes);
-  console.log(`fetched ${reader}/${rel} (${bytes.length.toLocaleString()} bytes)`);
+/** The documents of a text in the treebank, and the cache file that keeps them. */
+export interface KyotoExtract {
+  /** Cache path of the file holding the documents, sorted by id. */
+  dest: string;
+  matchDoc: (id: string) => boolean;
+  /** How many documents there must be. */
+  count: number;
 }
 
-export async function fetchUnihanFiles(
-  reader: string,
-  cacheDir: string,
-  readingsRel: string,
-  variantsRel: string,
-  force: boolean,
-): Promise<void> {
-  const rPath = join(cacheDir, readingsRel);
-  const vPath = join(cacheDir, variantsRel);
-  if (!force && await exists(rPath) && await exists(vPath)) {
-    console.log(`cached  ${reader}/${readingsRel}`);
-    console.log(`cached  ${reader}/${variantsRel}`);
-    return;
+/** The treebank's files, as kept in a reader's cache for the extracts that are not cached yet. */
+const KYOTO_DIR = "kyoto";
+
+/**
+ * Leaves each extract's documents of the treebank (UD_Classical_Chinese-Kyoto) in the reader's cache. The treebank's
+ * files are downloaded, and kept in the cache, only when an extract is missing.
+ */
+export async function fetchKyotoDocs(reader: string, extracts: readonly KyotoExtract[], force: boolean): Promise<void> {
+  const todo: KyotoExtract[] = [];
+  for (const extract of extracts) {
+    if (!force && await exists(join(cacheDir(reader), extract.dest))) console.log(`cached  ${reader}/${extract.dest}`);
+    else todo.push(extract);
   }
-  const response = await fetch(UNIHAN.url, { headers: { "User-Agent": userAgent(reader) } });
-  if (!response.ok) throw new Error(`${UNIHAN.url}: HTTP ${response.status}`);
-  const zip = new Uint8Array(await response.arrayBuffer());
-  const zipSha = sha256(zip);
-  if (zipSha !== UNIHAN.sha) throw new Error(`${UNIHAN.url}: SHA-256 ${zipSha}, expected ${UNIHAN.sha}`);
-  const names = { "Unihan_Readings.txt": readingsRel, "Unihan_Variants.txt": variantsRel } as const;
-  for (const [member, sha] of Object.entries(UNIHAN.members)) {
-    const bytes = zipMember(zip, member);
-    const actual = sha256(bytes);
-    if (actual !== sha) throw new Error(`${UNIHAN.url}: ${member} has SHA-256 ${actual}, expected ${sha}`);
-    const dest = join(cacheDir, names[member as keyof typeof names]);
+  if (!todo.length) return;
+  const sources = Object.entries(KYOTO_FILES).map(([file, sha]) => [join(KYOTO_DIR, file), [kyotoUrl(file), sha]] as const);
+  await fetchPinned({ reader, sources: Object.fromEntries(sources) }, force);
+  const docs = todo.map(() => new Map<string, string[]>());
+  for (const [file] of Object.entries(KYOTO_FILES)) {
+    if (file === "LICENSE.txt") continue;
+    let current: string[] | undefined;
+    for (const line of (await Bun.file(join(cacheDir(reader), KYOTO_DIR, file)).text()).split("\n")) {
+      const id = /^# newdoc id = (\S+)$/u.exec(line)?.[1];
+      if (id !== undefined) {
+        const [at] = todo.flatMap((extract, i) => (extract.matchDoc(id) ? [i] : []));
+        current = at === undefined ? undefined : [];
+        if (current) {
+          if (docs[at!]!.has(id)) throw new Error(`Treebank document ${id} occurs twice`);
+          docs[at!]!.set(id, current);
+        }
+      }
+      current?.push(line);
+    }
+  }
+  for (const [i, extract] of todo.entries()) {
+    const found = docs[i]!;
+    if (found.size !== extract.count) throw new Error(`${reader}: found ${found.size} Kyoto documents for ${extract.dest}, expected ${extract.count}`);
+    const ordered = [...found].sort(([a], [b]) => (a < b ? -1 : 1));
+    const out = ordered.map(([, lines]) => lines.join("\n").replace(/\n+$/u, "")).join("\n\n") + "\n";
+    const dest = join(cacheDir(reader), extract.dest);
     await mkdir(dirname(dest), { recursive: true });
-    await Bun.write(dest, bytes);
-    console.log(`fetched ${reader}/${names[member as keyof typeof names]} (${bytes.length.toLocaleString()} bytes)`);
+    await Bun.write(dest, out);
+    console.log(`fetched ${reader}/${extract.dest} (${Buffer.byteLength(out).toLocaleString()} bytes, ${ordered.length} docs)`);
   }
 }
 
-interface RawSense { glosses?: string[]; tags?: string[]; raw_tags?: string[]; alt_of?: { word: string }[]; form_of?: { word: string }[] }
+export interface RawSense { glosses?: string[]; tags?: string[]; raw_tags?: string[]; alt_of?: { word: string }[]; form_of?: { word: string }[] }
 interface RawSound { zh_pron?: string; tags?: string[] }
-interface RawEntry { word: string; pos: string; senses?: RawSense[]; sounds?: RawSound[] }
+export interface RawEntry { word: string; pos: string; senses?: RawSense[]; sounds?: RawSound[] }
 
 const PRONUNCIATIONS = new Set(["Pinyin", "Jyutping", "Middle-Chinese", "Old-Chinese"]);
 
-function reduceChineseEntry(entry: RawEntry): string {
+export function reduceChineseEntry(entry: RawEntry): string {
   return JSON.stringify({
     word: entry.word,
     pos: entry.pos,

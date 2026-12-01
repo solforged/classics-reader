@@ -1,7 +1,9 @@
 // Downloads the pinned Han Feizi Wikisource revisions and Unihan 18.0.0 into .cache/sources/hanfeizi,
 // and verifies corpora/hanfeizi/data/wiktionary.jsonl (or regenerates it from kaikki.org with --kaikki).
 import { join } from "node:path";
-import { fetchPinnedFile, fetchUnihanFiles, keepChineseWiktionary, wikisourceRawUrl } from "../../packs/lzh/build/fetch";
+import { keepChineseWiktionary } from "../../packs/lzh/build/fetch";
+import { UNIHAN_SOURCES, wikisourceRawUrl } from "../../packs/lzh/build/sources";
+import { fetchPinned } from "../../scripts/core/fetch";
 import { ROOT } from "../../scripts/core/outputs";
 import { CACHE as FILES, CHAPTERS, WIKTIONARY_SHA } from "./sources";
 
@@ -12,10 +14,8 @@ if (import.meta.main) {
   const force = process.argv.includes("--force");
   const kaikki = process.argv.includes("--kaikki");
   const skipWikt = process.argv.includes("--no-wiktionary");
-  for (const ch of CHAPTERS) {
-    await fetchPinnedFile("hanfeizi", CACHE, FILES.chapter(ch.slug), wikisourceRawUrl(ch.revid), ch.sha, force);
-  }
-  await fetchUnihanFiles("hanfeizi", CACHE, FILES.readings, FILES.variants, force);
+  const chapters = CHAPTERS.map((ch) => [FILES.chapter(ch.slug), [wikisourceRawUrl(ch.revid), ch.sha]] as const);
+  await fetchPinned({ reader: "hanfeizi", sources: { ...Object.fromEntries(chapters), ...UNIHAN_SOURCES } }, force);
   if (!skipWikt) {
     await keepChineseWiktionary({
       reader: "hanfeizi",
