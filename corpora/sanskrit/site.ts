@@ -70,6 +70,18 @@ const kalidasa: Collection = {
     levels: [{ name: "Part" }, { name: "Verse" }],
     sources: SOURCES,
   })), {
+    slug: "kumarasambhava-3",
+    abbr: "Kum. 3",
+    title: "Kumārasaṃbhava, canto 3",
+    english: "The burning of Kāma",
+    summary: "Indra sends Kāma, the god of love, with Spring as his ally to break Śiva’s meditation. Spring floods the " +
+      "mountain forest out of season, and Pārvatī comes to serve the god; as Kāma aims his flower-arrow, the fire of " +
+      "Śiva’s third eye burns him to ashes.",
+    collection: "kalidasa",
+    group: "Kumārasaṃbhava",
+    levels: [{ name: "Canto" }, { name: "Verse" }],
+    sources: SOURCES,
+  }, {
     slug: "kumarasambhava-5",
     abbr: "Kum. 5",
     title: "Kumārasaṃbhava, canto 5",
@@ -260,7 +272,7 @@ export const site: ReaderSite = {
   name: "Classical Sanskrit",
   shortName: "Sanskrit",
   eyebrow: "Vālmīki · Kālidāsa · Aśvaghoṣa · Nāgārjuna · Bhāravi · Bhartṛhari · Amaru · Jayadeva",
-  lede: "Classical Sanskrit poetry with facing English: the first two cantos of Vālmīki’s <i>Rāmāyaṇa</i>, Nārada’s story of Rāma and the birth of poetry from grief; Kālidāsa’s <i>Meghadūta</i>, the cloud messenger, and the fifth canto of his <i>Kumārasaṃbhava</i>; " +
+  lede: "Classical Sanskrit poetry with facing English: the first two cantos of Vālmīki’s <i>Rāmāyaṇa</i>, Nārada’s story of Rāma and the birth of poetry from grief; Kālidāsa’s <i>Meghadūta</i>, the cloud messenger, and the third and fifth cantos of his <i>Kumārasaṃbhava</i>, the burning of Kāma and Pārvatī’s penance; " +
     "the third and thirteenth cantos of Aśvaghoṣa’s <i>Buddhacarita</i>, in which the prince first sees old age, sickness and death, and defeats Māra; the twenty-fourth and twenty-fifth chapters of Nāgārjuna’s <i>Mūlamadhyamakakārikā</i>, on emptiness, the noble truths and nirvāṇa; the first canto of Bhāravi’s <i>Kirātārjunīya</i>, in which Draupadī goads Yudhiṣṭhira to war; " +
     "Bhartṛhari’s <i>Nītiśataka</i>, a hundred verses on worldly wisdom; the <i>Amaruśataka</i>, a hundred verses on love; and the first canto of Jayadeva’s <i>Gītagovinda</i>. " +
     "Click any Sanskrit word for its lemma, grammar and dictionary entry, including the words joined by sandhi or in compounds. " +
