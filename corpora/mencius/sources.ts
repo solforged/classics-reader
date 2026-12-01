@@ -1,6 +1,7 @@
 // Pinned sources for Mencius (孟子): all fourteen books in the Kyoto University Treebank (UD_Classical_Chinese-Kyoto,
 // KR1h0001_001 … KR1h0001_014) aligned with James Legge's Chinese and English text on English Wikisource
 // (The Chinese Classics, vol. 2, 1895).
+import { UNIHAN_FILES } from "../../packs/lzh/build/sources";
 
 export interface MenciusBookSource {
   /** Book number 1–14 (traditional 7 books × Part I / Part II). */
@@ -128,6 +129,6 @@ export const WIKTIONARY_SHA = "f054bd24cc08821e0c31f0b79ccd5eff820a72ac4fd724243
 export const CACHE = {
   kyoto: "kyoto-mencius.conllu",
   legge: (slug: string) => `legge/${slug}.txt`,
-  readings: "unihan-readings.txt",
-  variants: "unihan-variants.txt",
+  readings: UNIHAN_FILES.readings,
+  variants: UNIHAN_FILES.variants,
 } as const;

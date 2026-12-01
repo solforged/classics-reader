@@ -1,23 +1,16 @@
 // Shared helpers for Kyoto University Treebank (UD_Classical_Chinese-Kyoto) corpora:
 // Mencius (KR1h0001), Great Learning (KR1d0052_043), Doctrine of the Mean (KR1d0052_032),
 // and Stratagems of the Warring States (KR2e0003).
-import { exists, mkdir } from "node:fs/promises";
-import { dirname, join } from "node:path";
 import type { DictHit } from "../../../src/lib/dict";
 import { parseMorph } from "../../../src/lib/morph";
 import type { AnalysisTable } from "../../../scripts/core/analyses";
 import type { Piece } from "../../../scripts/core/types";
-import { KYOTO_FILES, kyotoUrl } from "../../../corpora/analects/sources";
 import { dictionaryRecord, firstPinyin, type LemmaUse, type Lookups } from "./dictionary";
-import { sha256 } from "./fetch";
 import { kyotoMorph } from "./morph";
 import { describeMorph, glossText } from "../morph";
 import { fold } from "../spelling";
 
 const HAN = /\p{Script=Han}/u;
-
-export const enWikisourceRawUrl = (revid: number): string =>
-  `https://en.wikisource.org/w/index.php?oldid=${revid}&action=raw`;
 
 export interface KyotoWord {
   form: string;
@@ -40,53 +33,6 @@ export interface KyotoDoc {
   sentences: KyotoSentence[];
   /** All body tokens (excluding title sentence and any stray PUNCT tokens). */
   tokens: KyotoWord[];
-}
-
-/** Downloads pinned UD_Classical_Chinese-Kyoto files, checks SHA-256s, and caches matching documents sorted by ID. */
-export async function fetchKyotoDocs(opts: {
-  reader: string;
-  cacheDir: string;
-  destRel: string;
-  matchDoc: (id: string) => boolean;
-  expectedCount?: number;
-  force: boolean;
-}): Promise<void> {
-  const dest = join(opts.cacheDir, opts.destRel);
-  if (!opts.force && await exists(dest)) {
-    console.log(`cached  ${opts.reader}/${opts.destRel}`);
-    return;
-  }
-  const docs = new Map<string, string[]>();
-  const headers = { "User-Agent": `ClassicsReader/1.0 (${opts.reader}; build-time fetch)` };
-  for (const [file, sha] of Object.entries(KYOTO_FILES)) {
-    const url = kyotoUrl(file);
-    const response = await fetch(url, { headers });
-    if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
-    const bytes = new Uint8Array(await response.arrayBuffer());
-    const actual = sha256(bytes);
-    if (actual !== sha) throw new Error(`${url}: SHA-256 ${actual}, expected ${sha}`);
-    if (file === "LICENSE.txt") continue;
-    let current: string[] | undefined;
-    for (const line of new TextDecoder().decode(bytes).split("\n")) {
-      const id = /^# newdoc id = (\S+)$/u.exec(line)?.[1];
-      if (id !== undefined) {
-        current = opts.matchDoc(id) ? [] : undefined;
-        if (current) {
-          if (docs.has(id)) throw new Error(`Treebank document ${id} occurs twice`);
-          docs.set(id, current);
-        }
-      }
-      current?.push(line);
-    }
-  }
-  if (opts.expectedCount !== undefined && docs.size !== opts.expectedCount) {
-    throw new Error(`${opts.reader}: found ${docs.size} Kyoto documents, expected ${opts.expectedCount}`);
-  }
-  const ordered = [...docs].sort(([a], [b]) => (a < b ? -1 : 1));
-  const out = ordered.map(([, lines]) => lines.join("\n").replace(/\n+$/u, "")).join("\n\n") + "\n";
-  await mkdir(dirname(dest), { recursive: true });
-  await Bun.write(dest, out);
-  console.log(`fetched ${opts.reader}/${opts.destRel} (${Buffer.byteLength(out).toLocaleString()} bytes, ${ordered.length} docs)`);
 }
 
 const parsePairs = (field: string): Record<string, string> => {
