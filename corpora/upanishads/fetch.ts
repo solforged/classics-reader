@@ -3,23 +3,10 @@
 import { exists, mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fetchSanDictionaries } from "../../packs/san/build/sources";
-import { ROOT } from "../../scripts/core/outputs";
+import { cacheDir, download, fetchPinned } from "../../scripts/core/fetch";
 import { DCS_DICTIONARY_URL, DCS_FILES, dcsRawUrl, SA_WIKISOURCE_PAGES, SBE_PAGES } from "./sources";
 
-export const CACHE = join(ROOT, ".cache", "sources", "upanishads");
-
-const USER_AGENT = "ClassicsReader/1.0 (static parallel-text Upanishads reader; build-time fetch)";
-
-async function fetchToCache(rel: string, url: string, force: boolean): Promise<boolean> {
-  const dest = join(CACHE, rel);
-  if (!force && await exists(dest)) return false;
-  const response = await fetch(url, { headers: { "User-Agent": USER_AGENT } });
-  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
-  const bytes = new Uint8Array(await response.arrayBuffer());
-  await mkdir(dirname(dest), { recursive: true });
-  await Bun.write(dest, bytes);
-  return true;
-}
+export const CACHE = cacheDir("upanishads");
 
 /** Fetches pinned MediaWiki revision contents in batches of up to 45 revids per API request. */
 async function fetchWikisourceBatch(
@@ -35,13 +22,11 @@ async function fetchWikisourceBatch(
 
   let fetched = 0;
   for (let i = 0; i < missing.length; i += 45) {
-    if (i > 0) await Bun.sleep(600);
     const slice = missing.slice(i, i + 45);
     const revids = slice.map((s) => s.revid).join("|");
     const url = `https://${host}/w/api.php?action=query&prop=revisions&revids=${revids}&rvprop=ids|content&rvslots=main&format=json`;
-    const response = await fetch(url, { headers: { "User-Agent": USER_AGENT } });
-    if (!response.ok) throw new Error(`${host} revids batch: HTTP ${response.status}`);
-    const data = await response.json() as {
+    const bytes = await download(url, { reader: "upanishads", spacing: { [host]: 600 } });
+    const data = JSON.parse(new TextDecoder().decode(bytes)) as {
       query?: { pages?: Record<string, { revisions?: { revid: number; slots?: { main?: { "*": string } } }[] }> };
     };
     const byRev = new Map<number, string>();
@@ -63,26 +48,14 @@ async function fetchWikisourceBatch(
   return fetched;
 }
 
-async function fetchDcsPool(force: boolean, concurrency = 10): Promise<number> {
-  let cursor = 0;
-  let fetched = 0;
-  const worker = async () => {
-    while (cursor < DCS_FILES.length) {
-      const item = DCS_FILES[cursor++]!;
-      if (await fetchToCache(item.local, dcsRawUrl(item.path), force)) fetched++;
-    }
-  };
-  await Promise.all(Array.from({ length: concurrency }, worker));
-  return fetched;
-}
-
 if (import.meta.main) {
   const force = process.argv.includes("--force");
   await fetchSanDictionaries(force);
-  const dictFetched = await fetchToCache("dictionary.csv", DCS_DICTIONARY_URL, force);
-  console.log(`${dictFetched ? "fetched" : "cached "} upanishads/dictionary.csv`);
-  const dcsFetched = await fetchDcsPool(force);
-  console.log(`dcs: ${DCS_FILES.length} files (${dcsFetched} fetched, ${DCS_FILES.length - dcsFetched} cached)`);
+  await fetchPinned({
+    reader: "upanishads",
+    sources: { "dictionary.csv": DCS_DICTIONARY_URL, ...Object.fromEntries(DCS_FILES.map(({ local, path }) => [local, dcsRawUrl(path)])) },
+    concurrency: 10,
+  }, force);
   const sbeFetched = await fetchWikisourceBatch("en.wikisource.org", SBE_PAGES, force);
   console.log(`sbe: ${SBE_PAGES.length} pages (${sbeFetched} fetched, ${SBE_PAGES.length - sbeFetched} cached)`);
   const saFetched = await fetchWikisourceBatch("sa.wikisource.org", SA_WIKISOURCE_PAGES, force);

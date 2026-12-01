@@ -8,7 +8,7 @@ import { exists, mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { looseKey } from "../../packs/ita/spelling";
 import { type RawEntry, redirects, reduceEntry, type WiktEntry } from "../../packs/ita/build/wiktionary";
-import { ROOT } from "../../scripts/core/outputs";
+import { cacheDir, download, fetchPinned, gutenbergMirrors, stream } from "../../scripts/core/fetch";
 import { zipMember } from "../../scripts/core/zip";
 import { DISCORSI_CACHE, DISCORSI_SOURCE, DISCORSI_UNITS } from "./discorsi-sources";
 import { ARTE_UNITS, DERIVED, GUTENBERG, KAIKKI, LIBERLIBER, PRINCE_UNITS } from "./sources";
@@ -16,34 +16,10 @@ import { ARTE_DATA, DATA } from "./lib/align";
 import { checkDiscorsiData, DISCORSI_DATA } from "./lib/discorsi-text";
 import { sha256 } from "./lib/pins";
 
-export const CACHE = join(ROOT, ".cache", "sources", "machiavelli");
+export const CACHE = cacheDir("machiavelli");
 
 /** A file fetch.ts left in the cache. */
 export const readCached = (rel: string): Promise<string> => Bun.file(join(CACHE, rel)).text();
-
-const HEADERS = { "User-Agent": "MachiavelliReader/1.0 (static parallel-text reader; build-time fetch)" };
-
-const mirrorsOf = (url: string): string[] =>
-  url.startsWith("https://www.gutenberg.org/")
-    ? [url, url.replace("https://www.gutenberg.org/", "https://gutenberg.pglaf.org/")]
-    : [url];
-
-async function download(url: string, sha: string): Promise<Uint8Array> {
-  let lastError: unknown;
-  for (const address of mirrorsOf(url)) {
-    try {
-      const response = await fetch(address, { headers: HEADERS });
-      if (!response.ok) throw new Error(`${address}: HTTP ${response.status}`);
-      const bytes = new Uint8Array(await response.arrayBuffer());
-      const actual = sha256(bytes);
-      if (actual !== sha) throw new Error(`${address}: SHA-256 ${actual}, expected ${sha}; the source changed upstream`);
-      return bytes;
-    } catch (error) {
-      lastError = error;
-    }
-  }
-  throw lastError;
-}
 
 async function save(rel: string, content: Uint8Array | string): Promise<void> {
   await mkdir(CACHE, { recursive: true });
@@ -84,9 +60,6 @@ async function lemmaKeys(): Promise<Set<string>> {
  */
 async function fetchWiktionary(wanted: ReadonlySet<string>): Promise<void> {
   const [url, sha] = KAIKKI;
-  const response = await fetch(url, { headers: HEADERS });
-  if (!response.ok || !response.body) throw new Error(`${url}: HTTP ${response.status}`);
-  const hasher = new Bun.CryptoHasher("sha256");
   const decoder = new TextDecoder();
   const kept = new Map<string, WiktEntry[]>();
   const all = new Map<string, WiktEntry[]>();
@@ -100,15 +73,12 @@ async function fetchWiktionary(wanted: ReadonlySet<string>): Promise<void> {
     (all.get(entry.word) ?? all.set(entry.word, []).get(entry.word)!).push(reduced);
     if (wanted.has(looseKey(entry.word))) (kept.get(entry.word) ?? kept.set(entry.word, []).get(entry.word)!).push(reduced);
   };
-  for await (const chunk of response.body) {
-    hasher.update(chunk);
+  for await (const chunk of stream(url, { reader: "machiavelli", sha })) {
     const parts = (rest + decoder.decode(chunk, { stream: true })).split("\n");
     rest = parts.pop()!;
     for (const line of parts) take(line);
   }
   take(rest + decoder.decode());
-  const actual = hasher.digest("hex");
-  if (actual !== sha) throw new Error(`${url}: SHA-256 ${actual}, expected ${sha}`);
   let added = 0;
   for (let step = 0; step < 2; step++) {
     const next = new Set<string>();
@@ -141,7 +111,7 @@ async function wiktionaryKeys(wanted: ReadonlySet<string>): Promise<{ fresh: boo
 
 /** Liber Liber's ZIP, checked against its pin; the text file inside, decoded to UTF-8 and checked again. */
 async function fetchLiberLiber(): Promise<string> {
-  const zip = await download(LIBERLIBER.url, LIBERLIBER.zipSha);
+  const zip = await download(LIBERLIBER.url, { reader: "machiavelli", sha: LIBERLIBER.zipSha });
   const text = new TextDecoder(LIBERLIBER.encoding).decode(zipMember(zip, LIBERLIBER.member));
   const actual = sha256(text);
   if (actual !== LIBERLIBER.textSha) throw new Error(`${LIBERLIBER.url}: ${LIBERLIBER.member} decodes to SHA-256 ${actual}, expected ${LIBERLIBER.textSha}`);
@@ -150,12 +120,13 @@ async function fetchLiberLiber(): Promise<string> {
 
 if (import.meta.main) {
   const force = process.argv.includes("--force");
-  const [url, sha] = GUTENBERG;
-  if (force || !await cached("ricci.txt")) await save("ricci.txt", await download(url, sha));
-  if (force || !await cached(DERIVED.arteText)) await save(DERIVED.arteText, await fetchLiberLiber());
   const { odt, thomson } = DISCORSI_SOURCE;
-  if (force || !await cached(DISCORSI_CACHE.odt)) await save(DISCORSI_CACHE.odt, await download(odt.url, odt.sha));
-  if (force || !await cached(DISCORSI_CACHE.thomson)) await save(DISCORSI_CACHE.thomson, await download(thomson.url, thomson.sha));
+  await fetchPinned({
+    reader: "machiavelli",
+    sources: { "ricci.txt": GUTENBERG, [DISCORSI_CACHE.odt]: [odt.url, odt.sha], [DISCORSI_CACHE.thomson]: [thomson.url, thomson.sha] },
+    mirrors: gutenbergMirrors,
+  }, force);
+  if (force || !await cached(DERIVED.arteText)) await save(DERIVED.arteText, await fetchLiberLiber());
   console.log(`checked machiavelli/data/discorsi: ${await checkDiscorsiData()} files match pins.json`);
   const wanted = await lemmaKeys();
   const { fresh, keys } = await wiktionaryKeys(wanted);
