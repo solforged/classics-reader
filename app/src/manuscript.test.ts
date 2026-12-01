@@ -5,10 +5,11 @@ import type { HistoricalFigureSpec } from "./manuscript/types";
 import { escInlineHtml } from "./render";
 
 describe("manuscript edition registry metadata", () => {
-  test("recognizes all eleven styled editions with distinct labels and units", () => {
+  test("recognizes all fifteen styled editions with distinct labels and units", () => {
     for (const id of [
       "dante", "machiavelli", "edda", "muqaddimah", "greek", "latin",
       "rigveda", "gita", "upanishads", "vulgate", "tanakh",
+      "septuagint", "greeknt", "gothic", "slavonic",
     ]) {
       expect(hasManuscript(id)).toBe(true);
     }
@@ -22,6 +23,10 @@ describe("manuscript edition registry metadata", () => {
     expect(manuscriptModeLabel("latin")).toBe("Manuscript");
     expect(manuscriptModeLabel("vulgate")).toBe("Manuscript");
     expect(manuscriptModeLabel("tanakh")).toBe("Manuscript");
+    expect(manuscriptModeLabel("septuagint")).toBe("Manuscript");
+    expect(manuscriptModeLabel("greeknt")).toBe("Manuscript");
+    expect(manuscriptModeLabel("gothic")).toBe("Manuscript");
+    expect(manuscriptModeLabel("slavonic")).toBe("Manuscript");
     expect(manuscriptModeLabel("machiavelli")).toBe("Period Press");
     expect(manuscriptModeToast("machiavelli")).toBe("Period press edition");
 
@@ -33,6 +38,10 @@ describe("manuscript edition registry metadata", () => {
     expect(manuscriptUnitLabel("latin")).toBe("work");
     expect(manuscriptUnitLabel("vulgate")).toBe("book");
     expect(manuscriptUnitLabel("tanakh")).toBe("book");
+    expect(manuscriptUnitLabel("septuagint")).toBe("book");
+    expect(manuscriptUnitLabel("greeknt")).toBe("book");
+    expect(manuscriptUnitLabel("gothic")).toBe("book");
+    expect(manuscriptUnitLabel("slavonic")).toBe("gospel");
     expect(manuscriptUnitLabel("french-history")).toBe("work");
   });
 });
@@ -306,6 +315,64 @@ describe("edition section, plate, and historical figure resolvers", () => {
     expect(tanakhEdition.figuresForWork?.("genesis")[0]?.inColophon).toBe(true);
     expect(tanakhEdition.figuresForWork?.("deuteronomy")[0]?.cite).toBe("5.6");
     expect(tanakhEdition.figuresForWork?.("isaiah")[0]?.inColophon).toBe(true);
+  });
+
+  test("Septuagint resolves 4 realms, 4 plates, canonical groups, and Vienna Genesis + Vaticanus figures", async () => {
+    const { septuagintEdition } = await import("./manuscript/septuagint");
+    expect(septuagintEdition.resolveSection("septuagint", "genesis")).toBe("law");
+    expect(septuagintEdition.resolveSection("septuagint", "joshua-alexandrinus")).toBe("histories");
+    expect(septuagintEdition.resolveSection("septuagint", "odes")).toBe("wisdom");
+    expect(septuagintEdition.resolveSection("septuagint", "daniel-theodotion")).toBe("prophets");
+
+    const plates = new Set(
+      ["genesis", "1-maccabees", "psalms", "isaiah"].map((slug) => septuagintEdition.plateForWork("septuagint", slug)?.rubric),
+    );
+    expect(plates.size).toBe(4);
+    expect(septuagintEdition.groupsForCollection?.("septuagint")?.map((g) => g.id)).toEqual([
+      "law", "histories", "wisdom", "prophets",
+    ]);
+    expect(septuagintEdition.figuresForWork?.("genesis")[0]?.cite).toBe("24.15");
+    expect(septuagintEdition.figuresForWork?.("joshua")[0]?.inColophon).toBe(true);
+  });
+
+  test("Greek NT resolves 3 realms, 3 plates, 4 canonical groups, and Sinaiticus + Alexandrinus figures", async () => {
+    const { greekntEdition } = await import("./manuscript/greeknt");
+    expect(greekntEdition.resolveSection("new-testament", "john")).toBe("gospels");
+    expect(greekntEdition.resolveSection("new-testament", "romans")).toBe("epistles");
+    expect(greekntEdition.resolveSection("new-testament", "revelation")).toBe("revelation");
+
+    const plates = new Set(
+      ["matthew", "romans", "revelation"].map((slug) => greekntEdition.plateForWork("new-testament", slug)?.rubric),
+    );
+    expect(plates.size).toBe(3);
+    expect(greekntEdition.groupsForCollection?.("new-testament")?.map((g) => g.id)).toEqual([
+      "gospels-acts", "paul", "general", "revelation",
+    ]);
+    expect(greekntEdition.figuresForWork?.("matthew")[0]?.cite).toBe("6.9");
+    expect(greekntEdition.figuresForWork?.("luke")[0]?.inColophon).toBe(true);
+    expect(greekntEdition.figuresForWork?.("1-john")[0]?.inColophon).toBe(true);
+  });
+
+  test("Gothic Bible resolves Codex Argenteus & Ambrosian Palimpsest realms, Ravenna plates, and 2 Uppsala folios", async () => {
+    const { gothicEdition } = await import("./manuscript/gothic");
+    expect(gothicEdition.resolveSection("gospels", "mark")).toBe("argenteus");
+    expect(gothicEdition.resolveSection("epistles", "romans")).toBe("palimpsest");
+    expect(gothicEdition.plateForCollection("gospels")?.rubric).toContain("Argenteus");
+    expect(gothicEdition.plateForCollection("epistles")?.rubric).toContain("Ambrosiani");
+    expect(gothicEdition.figuresForWork?.("mark")[0]?.cite).toBe("3.26");
+    expect(gothicEdition.figuresForWork?.("john")[0]?.cite).toBe("12.37");
+  });
+
+  test("Codex Marianus resolves synoptic/johannine realms, 2 pletenka plates, and Marianus + Ostromir figures", async () => {
+    const { slavonicEdition } = await import("./manuscript/slavonic");
+    expect(slavonicEdition.resolveSection("codex-marianus", "mark")).toBe("synoptic");
+    expect(slavonicEdition.resolveSection("codex-marianus", "luke")).toBe("johannine");
+    const plates = new Set(
+      ["matthew", "luke"].map((slug) => slavonicEdition.plateForWork("codex-marianus", slug)?.rubric),
+    );
+    expect(plates.size).toBe(2);
+    expect(slavonicEdition.figuresForWork?.("mark")[0]?.inColophon).toBe(true);
+    expect(slavonicEdition.figuresForWork?.("luke")[0]?.inColophon).toBe(true);
   });
 
   test("escInlineHtml preserves inline italics while escaping unsafe tags", () => {

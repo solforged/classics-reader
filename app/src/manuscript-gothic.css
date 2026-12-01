@@ -1,0 +1,156 @@
+/* Gothic Bible Manuscript Mode — Codex Argenteus (6th-century Ostrogothic Ravenna: tinted
+   rose-lilac parchment with Tyrian purple, silver-slate & gold in light mode; dramatic deep
+   purple-dyed parchment with shimmering silver & gold ink in dark mode) and Bobbio Ambrosian
+   Palimpsests (scraped bone vellum & iron-gall ochre for Paul’s Epistles).
+   Reuses bundled Noto Sans Gothic & Uncial Antiqua / EB Garamond (0 new font deps).
+   Structural layout lives in manuscript-base.css. */
+
+/* ------------------------------------------------------------------ Codex Argenteus Light Mode */
+:root[data-manuscript="gothic"] {
+  --ms-display: var(--serif);
+  --ms-rubric: #5c224f;
+  --ms-illum: #5c224f;
+  --ms-illum-2: #9e7622;
+  --ms-silver: #5e6474;
+  --ms-grain-opacity: 0.032;
+  /* Zero sepia on unframed Codex Argenteus arcade so pure-white background multiplies seamlessly */
+  --ms-plate-sepia: 0;
+  --ms-plate-contrast: 1.08;
+
+  /* Default / Gospels (Codex Argenteus): subtle rose-lilac tinted parchment, Tyrian purple & gold */
+  --bg: #f5eff4;
+  --surface: #ece3eb;
+  --surface-2: #e1d4e0;
+  --fg: #1d1820;
+  --muted: #5a4f5e;
+  --faint: #867a8a;
+  --border: #d6c7d5;
+  --rule: #baa6b9;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(92 34 79 / 0.095);
+  --accent-line: rgb(92 34 79 / 0.44);
+  --mark-learning: #9e7622;
+  --hit: #edd99a;
+  --ok: #2e6248;
+  --err: #8e2c3a;
+}
+
+/* Epistles of Paul (Ambrosian Palimpsests of Bobbio): scraped warm bone parchment & iron-gall ochre */
+:root[data-manuscript="gothic"][data-realm="palimpsest"],
+:root[data-manuscript="gothic"] [data-realm="palimpsest"] {
+  --ms-rubric: #6e4a26;
+  --ms-illum: #6e4a26;
+  --ms-illum-2: #524b5c;
+  --ms-plate-sepia: 0.3;
+  --bg: #f4efe4;
+  --surface: #ebe4d4;
+  --surface-2: #dfd6c1;
+  --fg: #1f1b16;
+  --muted: #5e5549;
+  --faint: #8a7f70;
+  --border: #d6ccba;
+  --rule: #baae96;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(110 74 38 / 0.09);
+  --accent-line: rgb(110 74 38 / 0.42);
+}
+
+/* ------------------------------------------------------------------ Authentic Purple-Parchment Dark Mode */
+:root[data-theme="dark"][data-manuscript="gothic"] {
+  --ms-rubric: #e0bc66;
+  --ms-illum: #c8bfe0;
+  --ms-illum-2: #e0bc66;
+  --ms-silver: #d4cde6;
+  /* Minimal sepia so inverted plates gleam like metallic silver etching on purple vellum */
+  --ms-plate-dark-sepia: 0.08;
+
+  /* True Codex Argenteus: deep Tyrian purple-plum parchment with silver-white & gold ink */
+  --bg: #19111b;
+  --surface: #211725;
+  --surface-2: #2b1e30;
+  --fg: #eeeaf3;
+  --muted: #b0a4ba;
+  --faint: #7c6f88;
+  --border: #3f2c46;
+  --rule: #5a4164;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(200 191 224 / 0.15);
+  --accent-line: rgb(200 191 224 / 0.48);
+  --mark-learning: #e0bc66;
+  --hit: #564521;
+  --ok: #72ba99;
+  --err: #e27885;
+}
+
+:root[data-theme="dark"][data-manuscript="gothic"][data-realm="palimpsest"],
+:root[data-theme="dark"][data-manuscript="gothic"] [data-realm="palimpsest"] {
+  --ms-rubric: #d6ae5e;
+  --ms-illum: #d6ae5e;
+  --ms-illum-2: #b5adc2;
+  --ms-plate-dark-sepia: 0.34;
+  --bg: #161412;
+  --surface: #1f1c18;
+  --surface-2: #29251f;
+  --fg: #ece5d8;
+  --muted: #a79e90;
+  --faint: #776f63;
+  --border: #342f27;
+  --rule: #4c4539;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(214 174 94 / 0.14);
+  --accent-line: rgb(214 174 94 / 0.46);
+}
+
+/* ------------------------------------------------------------------ Codex Argenteus Silver & Gold Craft */
+:root[data-manuscript="gothic"] .ms-cantica-rubric::before,
+:root[data-manuscript="gothic"] .dict h4::before,
+:root[data-manuscript="gothic"] .dict h2::before {
+  content: "✦ ";
+  color: var(--ms-illum-2);
+  font-size: 0.84em;
+}
+:root[data-manuscript="gothic"] .outline-works a[aria-current="page"]::before {
+  content: "✦ ";
+  font-size: 0.72em;
+  color: var(--ms-illum-2);
+}
+
+/* Chapter-opening gold-rubricated breaks */
+:root[data-manuscript="gothic"] .row[data-cite$=".1"]:not([data-ord="0"]) {
+  margin-top: 0.85rem;
+  padding-top: 0.8rem;
+  border-top: 3px double color-mix(in srgb, var(--ms-illum-2) 48%, var(--rule));
+}
+:root[data-manuscript="gothic"] .row[data-cite$=".1"]:not([data-ord="0"]) .row-gutter .cite {
+  color: var(--ms-illum-2);
+  font-weight: 600;
+  font-style: normal;
+}
+
+/* Script-toggle-safe gilded/silvered Ravenna incipit cartouche on row ord=0 */
+:root[data-manuscript="gothic"] .w.ms-init-word {
+  display: inline-block;
+  text-indent: 0;
+  line-height: 1.32;
+  padding: 0.04em 0.4em 0.08em;
+  margin-inline-end: 0.2em;
+  border-radius: 2px;
+  color: var(--ms-illum);
+  background: color-mix(in srgb, var(--ms-illum) 10%, var(--bg));
+  border: 1.5px solid color-mix(in srgb, var(--ms-illum-2) 78%, var(--rule));
+  box-shadow:
+    inset 0 0 0 2px var(--bg),
+    inset 0 0 0 3px color-mix(in srgb, var(--ms-illum) 68%, var(--rule));
+}
+:root[data-theme="dark"][data-manuscript="gothic"]:not([data-realm="palimpsest"]) .w.ms-init-word {
+  color: var(--ms-illum-2);
+  background: color-mix(in srgb, var(--ms-illum-2) 11%, var(--bg));
+  border-color: color-mix(in srgb, var(--ms-illum) 70%, var(--rule));
+  box-shadow:
+    inset 0 0 0 2px var(--bg),
+    inset 0 0 0 3px color-mix(in srgb, var(--ms-illum-2) 72%, var(--rule));
+}
+:root[data-manuscript="gothic"] .w.ms-init-word:hover,
+:root[data-manuscript="gothic"] .w.ms-init-word.is-active {
+  background: color-mix(in srgb, var(--ms-illum) 17%, var(--bg));
+}
