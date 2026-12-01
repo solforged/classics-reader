@@ -1,6 +1,19 @@
 // Shared types for individualized Manuscript & Period-Press edition presentations.
 
-export type ManuscriptTheme = "dante" | "sanskrit" | "machiavelli" | "edda" | "muqaddimah" | "greek" | "latin" | "vulgate" | "tanakh";
+export type ManuscriptTheme =
+  | "dante"
+  | "sanskrit"
+  | "machiavelli"
+  | "edda"
+  | "muqaddimah"
+  | "greek"
+  | "latin"
+  | "vulgate"
+  | "tanakh"
+  | "septuagint"
+  | "greeknt"
+  | "gothic"
+  | "slavonic";
 
 export interface PlateSpec {
   src: string;

@@ -59,6 +59,22 @@ const READER_META: Readonly<Record<string, ReaderEntryMeta>> = {
     unitLabel: "book",
     load: async () => (await import("./manuscript/tanakh")).tanakhEdition,
   },
+  septuagint: {
+    unitLabel: "book",
+    load: async () => (await import("./manuscript/septuagint")).septuagintEdition,
+  },
+  greeknt: {
+    unitLabel: "book",
+    load: async () => (await import("./manuscript/greeknt")).greekntEdition,
+  },
+  gothic: {
+    unitLabel: "book",
+    load: async () => (await import("./manuscript/gothic")).gothicEdition,
+  },
+  slavonic: {
+    unitLabel: "gospel",
+    load: async () => (await import("./manuscript/slavonic")).slavonicEdition,
+  },
 };
 
 let baseCssPromise: Promise<unknown> | undefined;
