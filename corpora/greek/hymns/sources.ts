@@ -11,6 +11,7 @@ const GLAUX = `https://raw.githubusercontent.com/alekkeersmaekers/glaux/${GLAUX_
 /** Each work's GLAUx file: its GLAUx number and SHA-256, by work slug. */
 export const WORKS = {
   "hymn-to-demeter": ["0013-002", "3103c7310c203adbadb5a82dd4d612abb07cb1494f309a5034dac0d980a959b6"],
+  "hymn-to-hermes": ["0013-004", "9fa3ff1c086bac206eadc532472e3ce542ba93bf8448e9426d435d405b0b17bd"],
   "hymn-to-aphrodite": ["0013-005", "3412c1f3d11dd3ea2c714e134b3c3d29e36cf93e0c7c0193d9d57128a226135f"],
 } as const satisfies Record<string, readonly [string, string]>;
 
