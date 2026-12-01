@@ -1,10 +1,10 @@
-// Builds the Mommsen edition into generated/altertum/. Run `READER=altertum bun run fetch` first.
+// Builds the scholarship texts (Mommsen, Rohde) into generated/altertum/. Run `READER=altertum bun run fetch` first.
 //
-// Reads the German source TSVs (data/de/<work>.tsv: one record per row, cut at the 1887 page breaks), checks each
+// Reads the German source TSVs (data/de/<work>.tsv: one record per row, cut at the printed page breaks), checks each
 // record character for character against its UDPipe 2 CoNLL-U (data/conllu/), pairs it with the English of the same
-// record (data/en/<work>.tsv), and attaches Mommsen's footnotes (data/notes/<work>.tsv) in German and English. English
+// record (data/en/<work>.tsv), and attaches the author's footnotes (data/notes/<work>.tsv) in German and English. English
 // rows mark a footnote's place with {<page>-<n>}, which becomes the printed note number in superscript. Every lemma is
-// looked up in Wiktionary's German extract (data/wiktionary.jsonl) and the Roman-law glossary (lib/glossary.ts).
+// looked up in Wiktionary's German extract (data/wiktionary.jsonl) and the reader's glossary (lib/glossary.ts).
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { pack } from "../../packs/deu";
@@ -166,7 +166,7 @@ const coverage = { wikt: 0, glossary: 0, none: 0 };
 const missing = new Map<string, number>();
 
 for (const [key, { lemma, name, foreign, tokens }] of lemmas) {
-  // Mommsen's spelling first, then the modern one (Function → Funktion, Theil → Teil); skip for names/Latin (capitales ↛ Kapitales).
+  // The author's spelling first, then the modern one (Function → Funktion, Theil → Teil); skip for names/Latin (capitales ↛ Kapitales).
   const keys = [key, ...(name || foreign ? [] : [modernKey(key)])].filter((k) => k !== undefined);
   const wiktHit = keys.map((k) => wikt.article(k, name) ?? wiktFallback.article(k, name)).find(Boolean);
   const glossHit = glossary.get(key);

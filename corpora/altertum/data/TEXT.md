@@ -49,3 +49,33 @@ title page reads *Dritte Auflage*, 1887). The book is in the public domain.
 | 63 n. 2 | *templum verstauden*; *das juliche Municipalgesetz* | *verstanden*; *julische* |
 | 64 | *auspiciumurbanum* | *auspicium urbanum* |
 | 67 n. 4 | *propiusve it oppidum* | *id* |
+
+# Rohde, *Der griechische Roman* (1876)
+
+Erwin Rohde, *Der griechische Roman und seine Vorläufer* (Leipzig: Breitkopf und Härtel, 1876), the first edition,
+from a copy Google scanned: Internet Archive item
+[`bub_gb_Z8PDE6tgCX0C`](https://archive.org/details/bub_gb_Z8PDE6tgCX0C). The book is in the public domain. The second
+(1900) and third (1914) editions, published after Rohde's death, add material; this text is the first edition of 1876.
+
+1. Page images: `https://archive.org/download/bub_gb_Z8PDE6tgCX0C/page/n<leaf>.jpg` (2500 wide). Printed page *p* is
+   leaf *p* + 17; the preface (pp. VII–X) is leaves 12–15.
+2. Six OCRs of each page: the Archive's own of this copy and of two other copies of 1876
+   ([`dergriechischer03rohdgoog`](https://archive.org/details/dergriechischer03rohdgoog),
+   [`bub_gb_AGoNAAAAQAAJ`](https://archive.org/details/bub_gb_AGoNAAAAQAAJ)) and of the second edition
+   ([`bub_gb_weFxAAAAIAAJ`](https://archive.org/details/bub_gb_weFxAAAAIAAJ), catalogued as 1876), and Apple Vision's
+   (`tools/ocr.swift`, compiled with `swiftc`) of this copy and of `dergriechischer03rohdgoog`.
+3. A word-level vote of the six, hyphenation joined, then every page read against its image. The Archive's OCRs of
+   the different copies share errors (*Hesse* for *liesse*), so the vote only proposes; the image decides. Paragraph
+   breaks, footnotes, note markers and the Greek were read off the image.
+4. The text keeps the 1876 spelling and punctuation, joining only words hyphenated at line ends. The space the printer
+   set before commas, colons and semicolons is dropped. Rohde's guillemets » « and apostrophes ’ are kept; letter-spaced
+   emphasis is not marked.
+
+## What is left out
+
+- The dedication to Otto Ribbeck, the table of contents, running heads, page numbers and signatures.
+- The footnote markers in the German: each footnote is attached to the row that carries its marker, and the English
+  marks its place.
+
+The introduction has no printed heading; its title comes from the table of contents. Its numbered parts (2, 3) and
+those of Part One are printed as headings.

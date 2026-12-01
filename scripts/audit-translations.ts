@@ -1213,7 +1213,7 @@ export async function runAudit(opts: { fetchWikisource?: boolean; strictCache?: 
     }),
     auditGermanCorpus({
       id: "altertum",
-      name: "Mommsen Staatsrecht (AI-assisted English + footnotes)",
+      name: "Mommsen and Rohde (AI-assisted English + footnotes)",
       minRatioWords: 12,
       slugs: ALTERTUM_SLUGS,
       perWorkNotes: true,
