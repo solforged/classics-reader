@@ -26,6 +26,8 @@ export interface GlauxTextWork {
   verse?: true;
   /** GLAUx's markers are the edition's lacunae, printed as "…" (packs/grc/build/glaux.ts readGlaux). */
   lacunae?: true;
+  /** Square brackets in GLAUx's original forms mark letters the editor restored, printed as supplied (readGlaux). */
+  restored?: true;
 }
 
 export interface GlauxTextCollection {
@@ -101,7 +103,7 @@ function gap(before: Item, after: Item): string {
 export async function glauxTextLemmas(collection: GlauxTextCollection): Promise<Set<string>> {
   const out = new Set(Object.values(collection.LEMMA_FIXES));
   for (const work of collection.works) {
-    for (const token of readGlaux(await cached(collection.id)(work.glaux), { lacunae: work.lacunae })) {
+    for (const token of readGlaux(await cached(collection.id)(work.glaux), work)) {
       if (token.lemma && (!work.select || work.select(token))) out.add(collection.LEMMA_FIXES[token.lemma] ?? token.lemma);
     }
   }
@@ -117,7 +119,7 @@ export async function buildGlauxText(collection: GlauxTextCollection): Promise<C
   const works: Work[] = [];
   for (const work of collection.works) {
     const { info } = work;
-    const tokens = readGlaux(await cached(collection.id)(work.glaux), { lacunae: work.lacunae }).filter((token) => {
+    const tokens = readGlaux(await cached(collection.id)(work.glaux), work).filter((token) => {
       if (work.select && !work.select(token)) return false;
       if (SLIPS[token.at] === undefined) return true;
       if (SLIPS[token.at] !== token.form) throw new Error(`${info.abbr}: GLAUx ${token.at} is ${token.form}, not the slip ${SLIPS[token.at]}`);
