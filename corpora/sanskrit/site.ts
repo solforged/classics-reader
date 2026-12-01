@@ -132,6 +132,31 @@ const asvaghosa: Collection = {
   }],
 };
 
+const nagarjuna: Collection = {
+  info: {
+    id: "nagarjuna",
+    title: "Nāgārjuna",
+    subtitle: "Mūlamadhyamakakārikā · the root verses on the middle way",
+    notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
+  },
+  groups: ["Mūlamadhyamakakārikā"],
+  credits: "",
+  works: [{
+    slug: "mulamadhyamakakarika-24",
+    abbr: "MMK 24",
+    title: "Mūlamadhyamakakārikā, chapter 24",
+    english: "The examination of the noble truths",
+    summary: "An opponent objects that if everything is empty, the four noble truths, the path, the Saṅgha, the " +
+      "Dharma and the Buddha are all impossible. Nāgārjuna answers with the two truths and turns the charge around: " +
+      "emptiness is dependent origination, the middle way, and only because things are empty can there be suffering, " +
+      "its end and the path to it.",
+    collection: "nagarjuna",
+    group: "Mūlamadhyamakakārikā",
+    levels: [{ name: "Chapter" }, { name: "Verse" }],
+    sources: SOURCES,
+  }],
+};
+
 const amaru: Collection = {
   info: {
     id: "amaru",
@@ -180,15 +205,15 @@ const jayadeva: Collection = {
   }],
 };
 
-const COLLECTIONS: readonly Collection[] = [valmiki, kalidasa, asvaghosa, bhartrhari, amaru, jayadeva];
+const COLLECTIONS: readonly Collection[] = [valmiki, kalidasa, asvaghosa, nagarjuna, bhartrhari, amaru, jayadeva];
 
 export const site: ReaderSite = {
   id: "sanskrit",
   name: "Classical Sanskrit",
   shortName: "Sanskrit",
-  eyebrow: "Vālmīki · Kālidāsa · Aśvaghoṣa · Bhartṛhari · Amaru · Jayadeva",
+  eyebrow: "Vālmīki · Kālidāsa · Aśvaghoṣa · Nāgārjuna · Bhartṛhari · Amaru · Jayadeva",
   lede: "Classical Sanskrit poetry with facing English: the second canto of Vālmīki’s <i>Rāmāyaṇa</i>, in which poetry is born from grief; Kālidāsa’s <i>Meghadūta</i>, the cloud messenger, and the fifth canto of his <i>Kumārasaṃbhava</i>; " +
-    "the third and thirteenth cantos of Aśvaghoṣa’s <i>Buddhacarita</i>, in which the prince first sees old age, sickness and death, and defeats Māra; " +
+    "the third and thirteenth cantos of Aśvaghoṣa’s <i>Buddhacarita</i>, in which the prince first sees old age, sickness and death, and defeats Māra; the twenty-fourth chapter of Nāgārjuna’s <i>Mūlamadhyamakakārikā</i>, on emptiness and the noble truths; " +
     "Bhartṛhari’s <i>Nītiśataka</i>, a hundred verses on worldly wisdom; the <i>Amaruśataka</i>, a hundred verses on love; and the first canto of Jayadeva’s <i>Gītagovinda</i>. " +
     "Click any Sanskrit word for its lemma, grammar and dictionary entry, including the words joined by sandhi or in compounds. " +
     "The English is the reader’s own AI-assisted draft, awaiting review.",
