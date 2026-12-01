@@ -7,10 +7,8 @@
 // Lemmas and morphology: UDPipe 2 (german-gsd-ud-2.17-251125, CC BY-NC-SA 4.0), vendored per work under data/conllu/
 // and pinned by SHA-256 below.
 //
-// Dictionary: Wiktionary's German entries (CC BY-SA 4.0 / GFDL) extracted from kaikki.org into data/wiktionary.jsonl
-// (`bun corpora/gcr/fetch.ts --kaikki` regenerates the extract from the current dump).
-
-export const KAIKKI_URL = "https://kaikki.org/dictionary/German/kaikki.org-dictionary-German.jsonl";
+// Dictionary: Wiktionary's German entries (CC BY-SA 4.0 / GFDL) extracted from kaikki.org into
+// packs/deu/data/wiktionary.jsonl (`READER=<id> bun run fetch --kaikki` regenerates it from the current dump).
 
 export const WORK_SLUGS = [
   "preussischer-stil-1",
@@ -72,9 +70,6 @@ export const WORK_SLUGS = [
 ] as const;
 
 export type WorkSlug = (typeof WORK_SLUGS)[number];
-
-/** SHA-256 of data/wiktionary.jsonl (updated after `bun corpora/gcr/fetch.ts --kaikki`). */
-export const WIKTIONARY_SHA = "943874b1f1c2500fdd494d2471562f903bc981eeb42b1e15722a65e23617cdd7";
 
 /** Vendored German source TSVs → SHA-256. */
 export const SOURCE_SHA: Readonly<Record<WorkSlug, string>> = {

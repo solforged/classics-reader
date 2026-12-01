@@ -3,10 +3,11 @@
 // Reads the five pinned German opening texts (corpora/gcr/data/de/*.tsv), verifies each paragraph character for
 // character against the vendored UDPipe 2 CoNLL-U under data/conllu/, pairs them with the parallel English TSVs under
 // data/en/ and original footnotes in data/notes.tsv, and looks up every lemma in Wiktionary's German extract
-// (data/wiktionary.jsonl) and the corpus glossary (lib/glossary.ts).
+// (packs/deu/data/wiktionary.jsonl) and the corpus glossary (lib/glossary.ts).
 import { join } from "node:path";
 import { pack } from "../../packs/deu";
 import { UDPIPE } from "../../packs/deu/build/udpipe";
+import { readWiktionary } from "../../packs/deu/build/wiktionary";
 import { AnalysisTable } from "../../scripts/core/analyses";
 import { parseConlluUnit, type Sentence } from "../../scripts/core/conllu";
 import { esc } from "../../scripts/core/html";
@@ -17,16 +18,16 @@ import type { Piece, Row, SourceUnit, TextUnit, Work } from "../../scripts/core/
 import { Wiktionary } from "../../scripts/core/wiktionary";
 import type { Article, DictHit } from "../../src/lib/dict";
 import { parseMorph } from "../../src/lib/morph";
-import { DATA, WIKTIONARY } from "./fetch";
+import { DATA } from "./fetch";
 import { buildGlossary } from "./lib/glossary";
 import { normalizeLemma } from "./lib/lemmas";
 import { site } from "./site";
-import { CONLLU_SHA, SOURCE_SHA, WIKTIONARY_SHA, WORK_SLUGS } from "./sources";
+import { CONLLU_SHA, SOURCE_SHA, WORK_SLUGS } from "./sources";
 
 /** Minimum share of common German tokens (excluding names and foreign words) that must have a dictionary entry. */
 const MIN_COVERAGE = 0.94;
 
-const wiktText = await readPinned(WIKTIONARY, WIKTIONARY_SHA, "data/wiktionary.jsonl");
+const wiktText = await readWiktionary();
 const wikt = new Wiktionary(wiktText, { fold: pack.fold, lemmasOnly: true });
 const wiktFallback = new Wiktionary(wiktText, { fold: pack.fold });
 const glossary = buildGlossary(pack.fold);

@@ -4,10 +4,11 @@
 // FB2 archives, verifies each section's paragraphs character for character against the vendored UDPipe 2 CoNLL-U
 // (data/conllu/, data/tektology/conllu/), pairs them with the parallel English TSVs (data/en/, data/tektology/en/) and
 // Bogdanov's own footnotes (data/notes.tsv, data/tektology/notes.tsv), and looks up every lemma in Wiktionary's
-// Russian extract (data/wiktionary.jsonl) and the philosophical glossary (lib/glossary.ts).
+// Russian extract (packs/rus/data/wiktionary.jsonl) and the philosophical glossary (lib/glossary.ts).
 import { join } from "node:path";
 import { pack } from "../../packs/rus";
 import { UDPIPE } from "../../packs/rus/build/udpipe";
+import { readWiktionary } from "../../packs/rus/build/wiktionary";
 import { AnalysisTable } from "../../scripts/core/analyses";
 import { parseConlluUnit, type Sentence } from "../../scripts/core/conllu";
 import { esc } from "../../scripts/core/html";
@@ -18,18 +19,18 @@ import type { Piece, Row, SourceUnit, TextUnit, Work } from "../../scripts/core/
 import { Wiktionary } from "../../scripts/core/wiktionary";
 import type { Article, DictHit } from "../../src/lib/dict";
 import { parseMorph } from "../../src/lib/morph";
-import { CACHE, DATA, WIKTIONARY } from "./fetch";
+import { CACHE, DATA } from "./fetch";
 import { parseFb2Essay, readFb2Zip } from "./lib/fb2";
 import { buildGlossary } from "./lib/glossary";
 import { site } from "./site";
-import { CONLLU_SHA, SOURCES, TEKTOLOGY_CONLLU_SHA, WIKTIONARY_SHA } from "./sources";
+import { CONLLU_SHA, SOURCES, TEKTOLOGY_CONLLU_SHA } from "./sources";
 import { isEditorialNote, loadChapter, TEKTOLOGY_DATA, TEKTOLOGY_WORKS, unitId } from "./tektology";
 
 /** Minimum share of common Russian tokens (excluding names and foreign words) that must have a dictionary entry. */
 const MIN_COVERAGE = 0.94;
 
 const xml = await readFb2Zip(join(CACHE, "empiriomonizm.fb2.zip"), SOURCES["empiriomonizm.fb2.zip"]![1], "empiriomonizm.fb2.zip");
-const wiktText = await readPinned(WIKTIONARY, WIKTIONARY_SHA, "data/wiktionary.jsonl");
+const wiktText = await readWiktionary();
 // Prefer non-form-of senses first, falling back to full Wiktionary entries for Russian verbal nouns
 // (явление, tagged noun-from-verb), comparatives/superlatives (больший, новейший), and adverbs (далее).
 const wikt = new Wiktionary(wiktText, { fold: pack.fold, lemmasOnly: true });

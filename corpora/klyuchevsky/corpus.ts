@@ -2,7 +2,7 @@
 // (../tkachev/lib/reader.ts).
 import type { GlossaryItem, WikisourceReader } from "../tkachev/lib/reader";
 import { site } from "./site";
-import { CONLLU_SHA, SOURCES, WIKTIONARY_SHA } from "./sources";
+import { CONLLU_SHA, SOURCES } from "./sources";
 
 /** Klyuchevsky's terms and the period words Wiktionary lacks or glosses too narrowly. */
 const GLOSSARY: readonly GlossaryItem[] = [
@@ -144,7 +144,6 @@ export const KLYUCHEVSKY: WikisourceReader = {
   ],
   sources: SOURCES,
   conllu: CONLLU_SHA,
-  wiktionary: WIKTIONARY_SHA,
   glossary: GLOSSARY,
   lemmaAliases: LEMMA_ALIASES,
   minCoverage: 0.94,

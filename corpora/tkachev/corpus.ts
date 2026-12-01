@@ -2,7 +2,7 @@
 import { esc } from "../../scripts/core/html";
 import type { GlossaryItem, WikisourceReader } from "./lib/reader";
 import { site } from "./site";
-import { CONLLU_SHA, SOURCES, WIKTIONARY_SHA } from "./sources";
+import { CONLLU_SHA, SOURCES } from "./sources";
 
 /** Tkachev's own terms and the period words Wiktionary lacks or glosses too narrowly. */
 const GLOSSARY: readonly GlossaryItem[] = [
@@ -197,7 +197,6 @@ export const TKACHEV: WikisourceReader = {
   ],
   sources: SOURCES,
   conllu: CONLLU_SHA,
-  wiktionary: WIKTIONARY_SHA,
   glossary: GLOSSARY,
   lemmaAliases: LEMMA_ALIASES,
   minCoverage: 0.94,
