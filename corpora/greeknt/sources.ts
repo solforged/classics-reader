@@ -7,10 +7,6 @@
 //
 // The Middle Liddell and the LSJ are the Ancient Greek readers' shared pins (packs/grc/build/sources.ts), fetched into
 // their cache.
-//
-// Wiktionary's Ancient Greek entries (CC BY-SA 4.0), as extracted by kaikki.org, give the inflection tables: the build
-// reads an extract kept in data/wiktionary.jsonl.gz, its text pinned here; `bun corpora/greeknt/fetch.ts --kaikki`
-// rewrites it from the dump in the Ancient Greek reader's cache for the lemmas of the text.
 import { MIRRORS as SLAVONIC_MIRRORS, SOURCES as SLAVONIC } from "../slavonic/sources";
 import { BOOKS } from "./books";
 
@@ -61,6 +57,3 @@ export const SOURCES: Readonly<Record<string, readonly [string, string]>> = {
 };
 
 export const MIRRORS: Readonly<Record<string, readonly string[]>> = { "kjv.txt": SLAVONIC_MIRRORS["kjv.txt"]! };
-
-/** SHA-256 of the text of data/wiktionary.jsonl.gz. */
-export const WIKTIONARY_SHA = "1ad9a50115193d220987ff964dcde7a158bae6262b595e3c99d7b8f91e755509";

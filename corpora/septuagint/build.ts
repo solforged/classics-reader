@@ -12,7 +12,7 @@ import { lookUpLemmas } from "../../packs/grc/build/lookup";
 import { lxxHeadwords, lxxMorph } from "../../packs/grc/build/lxxmorph";
 import { ParadigmBuilder } from "../../packs/grc/build/paradigms";
 import { GRC_CACHE, LSJ_PARTS, lsjFile } from "../../packs/grc/build/sources";
-import { parseExtract } from "../../packs/grc/build/wiktionary";
+import { parseExtract, readWiktionary } from "../../packs/grc/build/wiktionary";
 import type { GreekParadigm } from "../../packs/grc/paradigm";
 import { AnalysisTable } from "../../scripts/core/analyses";
 import { Concordance, Outputs, statsLine } from "../../scripts/core/outputs";
@@ -20,7 +20,7 @@ import type { Piece, Row, SourceUnit, TextUnit, Work } from "../../scripts/core/
 import { CHAPTERS, DIFFERENCES, ENGLISH_ORDER, ENGLISH_ZONES, MOVES, ODES_ORDER, REPAIRS, UNPRINTED } from "./alignment";
 import { FIXES, fixWord, LEMMAS, NO_ENTRY } from "./annotation";
 import { BOOKS, type Book } from "./books";
-import { CACHE, readWiktionary } from "./fetch";
+import { CACHE } from "./fetch";
 import { alignBook, type Item } from "./lib/align";
 import {
   Associations, type BrentonVerse, englishWords, greekLemmas, joinVerses, parseBrenton, placeEnglish, type Split,
