@@ -65,6 +65,7 @@ export const READERS = {
   daodejing: { pack: "lzh", section: "classics" },
   zhuangzi: { pack: "lzh", section: "classics" },
   hanfeizi: { pack: "lzh", section: "classics" },
+  zhanguoce: { pack: "lzh", section: "classics" },
   dante: { pack: "ita", section: "classics" },
   machiavelli: { pack: "ita", section: "classics" },
   muqaddimah: { pack: "ara", section: "classics" },
