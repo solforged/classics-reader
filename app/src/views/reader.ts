@@ -1,7 +1,7 @@
 // Three-zone critical-edition Reading Desk:
 //   Left: collapsible Outline rail   Center: facing text (Parallel / Veil / Source)   Right: Scholia apparatus margin
 import { formatCite } from "../../../src/lib/cite";
-import { renderTopbar, wireTopbar } from "../chrome";
+import { renderTopbar, syncReadingBar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
 import {
   applyManuscriptAttrs,
@@ -39,7 +39,6 @@ import {
 } from "../state";
 import {
   createGrammarMatcher,
-  grammarFeatureLabel,
   learningGrammarKeys,
   nextVocabStatus,
   VOCAB_KNOWN,
@@ -173,7 +172,7 @@ export async function renderWorkView(
     crumbs,
     readerId,
     pack,
-    reading: { hasTranslation, mode: readingMode, marksOn, outlineOpen, hasOutline, lens: grammarInventoryGroups(inventory, pack) },
+    reading: { hasTranslation, mode: readingMode, marksOn, hasLearned: Object.values(vocabStatuses).some((st) => st !== VOCAB_NEW), outlineOpen, hasOutline, lens: grammarInventoryGroups(inventory, pack) },
   })}
   <div class="desk${outlineOpen ? " has-outline" : ""}" id="reading-desk">
     ${outlineHtml}
@@ -261,24 +260,16 @@ export async function renderWorkView(
     readingMode = mode;
     setReadingMode(mode);
     syncBodyClasses();
-    document.querySelectorAll<HTMLButtonElement>("[data-read-mode]").forEach((btn) => {
-      btn.setAttribute("aria-pressed", String(btn.dataset.readMode === mode));
-    });
-    if (mode === "veil") toast("Translation veiled (click or hover to peek)");
-    else if (mode === "source") toast("Translation hidden (Parallel brings it back)");
+    syncReadingBar({ mode });
+    if (mode === "veil") toast("Translation set to Peek — hover or tap a passage to reveal it");
+    else if (mode === "source") toast("Translation hidden — choose Shown in Aa to bring it back");
   };
 
   const toggleMarks = () => {
     marksOn = !marksOn;
     setMarksEnabled(marksOn);
     syncBodyClasses();
-    document.getElementById("tb-marks")?.setAttribute("aria-pressed", String(marksOn));
-    const menuMarks = document.getElementById("tb-menu-marks");
-    if (menuMarks) {
-      menuMarks.setAttribute("aria-pressed", String(marksOn));
-      const stateEl = menuMarks.querySelector(".tb-menu-state");
-      if (stateEl) stateEl.textContent = marksOn ? "On" : "Off";
-    }
+    syncReadingBar({ marksOn });
   };
 
   let lookupSeq = 0;
@@ -318,6 +309,7 @@ export async function renderWorkView(
       });
     });
     if (prepView && scholiaBody.querySelector(".prep")) renderPrep(prepView);
+    syncReadingBar({ hasLearned: Object.values(vocabStatuses).some((st) => st !== VOCAB_NEW) });
   };
 
   // Pre-reading list: the words of one outline section, shown in the scholia margin.
@@ -993,6 +985,7 @@ export async function renderWorkView(
       return;
     }
     if (e.key === "Escape") {
+      if (document.querySelector(".tb-pop:not([hidden])")) return;
       if (!selBarEl.hidden) {
         window.getSelection()?.removeAllRanges();
         hideSelBar();
@@ -1014,7 +1007,7 @@ export async function renderWorkView(
       toggleMarks();
     } else if (e.key === "v" && !e.metaKey && !e.ctrlKey && !e.altKey && hasTranslation) {
       setDeskMode(readingMode === "veil" ? "parallel" : "veil");
-    } else if (e.key === " " && readingMode === "veil" && focusedRowEl) {
+    } else if (e.key === " " && readingMode === "veil" && focusedRowEl && !target?.closest(".tb-pop")) {
       e.preventDefault();
       focusedRowEl.classList.toggle("is-peeked");
     }
@@ -1041,11 +1034,7 @@ export async function renderWorkView(
     onLensChange: (key) => {
       lensMatch = key ? createGrammarMatcher([key]) : null;
       markGrammar(textEl);
-      if (key) {
-        const n = textEl.querySelectorAll(".w[data-lens]").length;
-        const label = grammarFeatureLabel(key, (m) => pack.describeMorph(m));
-        toast(n ? `${n} ${label} ${n === 1 ? "form" : "forms"} in the loaded passages` : `No ${label} forms in the loaded passages`);
-      }
+      if (key) syncReadingBar({ lensCount: textEl.querySelectorAll(".w[data-lens]").length });
     },
     onScriptChange: () => {
       applyDisplayScript(root, readerId, pack);

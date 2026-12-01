@@ -278,7 +278,8 @@ mark { background: var(--hit); color: inherit; padding: 0 1px; }
 .topbar {
   position: sticky;
   top: 0;
-  z-index: 30;
+  /* Above the narrow-width outline rail and scholia overlays (35–40), so the bar's popovers are never covered. */
+  z-index: 45;
   height: var(--topbar-h);
   display: flex;
   align-items: center;
@@ -299,24 +300,23 @@ mark { background: var(--hit); color: inherit; padding: 0 1px; }
   flex: 1 1 auto;
 }
 
-/* ‹ parent replaces the ancestors once chrome.ts wireTopbar finds the full trail doesn't fit. */
+/* ‹ parent replaces the ancestors below 1100px (see the media query after .bar-pop). */
 .crumb-back {
   display: none;
   align-items: center;
   gap: 0.25rem;
-  min-width: 3.5em;
   flex: 0 100 auto;
   color: var(--muted);
   text-decoration: none;
 }
+/* The parent name can shrink to a stub, but the link never pads a short name with empty space. */
 .crumb-back span {
+  min-width: 1.5em;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .crumb-back:hover { color: var(--accent); }
-.topbar.crumbs-collapsed .crumb-back { display: inline-flex; }
-.topbar.crumbs-collapsed .crumbs .anc { display: none; }
 
 .crumbs {
   display: flex;
@@ -325,7 +325,7 @@ mark { background: var(--hit); color: inherit; padding: 0 1px; }
   min-width: 0;
   overflow: hidden;
 }
-/* Ancestors keep their full names; the bar collapses them before the current title may ellipsize. */
+/* Ancestors keep their full names; below 1100px they collapse before the current title may ellipsize. */
 .crumbs a {
   color: var(--muted);
   text-decoration: none;
@@ -347,51 +347,90 @@ mark { background: var(--hit); color: inherit; padding: 0 1px; }
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.6rem;
   flex: none;
 }
 
-.mobile-only,
-.compact-reading-only { display: none; }
-/* chrome.ts wireTopbar sets is-compact when the reading controls don't fit beside the breadcrumbs. */
-.topbar.is-compact .wide-only { display: none !important; }
-.topbar.is-compact .compact-reading-only { display: inline-flex; align-items: center; }
+.mobile-only { display: none; }
 .icon-search { font-size: 1.08rem; line-height: 1; }
 
-/* Compact popover menu for reading layout, marks, reader navigation & theme */
-.tb-menu-pop {
+/* Popovers: Highlight, Aa and (phones) the ⋯ navigation menu. chrome.ts wireTopbar anchors each under its trigger. */
+.tb-pop {
   position: absolute;
   top: calc(100% + 0.35rem);
-  right: max(0.75rem, env(safe-area-inset-right, 0px));
+  left: 0;
   z-index: 50;
-  width: min(16.5rem, calc(100vw - 1.5rem));
+  width: min(21rem, calc(100vw - 1rem));
   background: var(--bg);
   border: 1px solid var(--rule);
   border-radius: 2px;
   box-shadow: 0 10px 28px rgb(0 0 0 / 0.22);
-  padding: 0.45rem 0;
+  padding: 0.3rem 0;
   font-family: var(--sans);
   font-size: 0.8rem;
+  color: var(--fg);
 }
-.tb-menu-section {
-  padding: 0.45rem 0.85rem 0.65rem;
-  border-bottom: 1px solid var(--border);
-}
-.tb-menu-label {
-  display: block;
+.tb-pop-title {
+  margin: 0;
+  padding: 0.55rem 0.9rem 0.15rem;
+  font: inherit;
   font-size: 0.68rem;
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
-  margin-bottom: 0.45rem;
 }
-.tb-menu-seg {
+.tb-pop-sec {
+  padding: 0.55rem 0.9rem 0.65rem;
+  border-bottom: 1px solid var(--border);
+}
+.tb-pop > .tb-pop-sec:last-child,
+.tb-hl-body > .tb-pop-sec:last-child { border-bottom: 0; }
+.tb-pop-label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--fg);
+  margin-bottom: 0.4rem;
+}
+.tb-pop-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+.tb-pop-row .tb-pop-label { margin-bottom: 0.4rem; }
+.tb-pop-note {
+  margin: 0.45rem 0 0;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.tb-pop-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+.tb-key {
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  color: var(--faint);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 0.04rem 0.32rem;
+  line-height: 1.3;
+}
+.tb-seg {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
   border: 1px solid var(--rule);
   border-radius: 2px;
   overflow: hidden;
 }
+.tb-seg-2 { grid-template-columns: repeat(2, 1fr); }
+.tb-seg-3 { grid-template-columns: repeat(3, 1fr); }
 .tb-seg-btn {
   padding: 0.42rem 0.25rem;
   font-size: 0.76rem;
@@ -400,66 +439,112 @@ mark { background: var(--hit); color: inherit; padding: 0 1px; }
   text-align: center;
 }
 .tb-seg-btn:last-child { border-right: 0; }
+.tb-seg-btn:hover { color: var(--fg); }
 .tb-seg-btn[aria-pressed="true"] {
   background: var(--accent-soft);
   color: var(--accent);
   font-weight: 500;
 }
-.tb-menu-row {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
+/* An on/off switch: a small track with a knob, then its label. */
+.tb-switch {
+  display: inline-flex;
   align-items: center;
-  padding: 0.6rem 0.85rem;
+  gap: 0.55rem;
+  padding: 0.15rem 0;
   color: var(--fg);
-  border-bottom: 1px solid var(--border);
   text-align: left;
 }
-.tb-menu-row:last-child { border-bottom: 0; }
-.tb-menu-row:hover { background: var(--surface); }
-.tb-menu-state { font-size: 0.74rem; color: var(--muted); }
-.tb-menu-row[aria-pressed="true"] .tb-menu-state { color: var(--accent); font-weight: 500; }
-/* The lens value sits at the row's end like the other rows' states, not mid-row at the width of its longest option. */
-.tb-menu-select { field-sizing: content; text-align-last: right; }
-.tb-menu-select,
-.bar-select {
-  max-width: 7.5rem;
-  appearance: none;
-  -webkit-appearance: none;
-  border-radius: 0;
-  font: inherit;
+.tb-switch-track {
+  position: relative;
+  flex: none;
+  width: 1.7rem;
+  height: 0.95rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--surface);
+  transition: background-color 120ms, border-color 120ms;
+}
+.tb-switch-track::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: calc(0.95rem - 4px);
+  height: calc(0.95rem - 4px);
+  border-radius: 50%;
+  background: var(--muted);
+  transition: transform 120ms, background-color 120ms;
+}
+.tb-switch[aria-checked="true"] .tb-switch-track { background: var(--accent-soft); border-color: var(--accent); }
+.tb-switch[aria-checked="true"] .tb-switch-track::after { background: var(--accent); transform: translateX(0.75rem); }
+/* The legend draws the same marks body.marks-on puts on the text. */
+.tb-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+.tb-legend .lg { color: var(--fg); margin-inline-end: 0.2rem; }
+.tb-legend .lg-new {
+  text-decoration: underline dotted var(--accent-line);
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+.tb-legend .lg-learning {
+  text-decoration: underline solid var(--mark-learning);
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1.2px;
+}
+.tb-legend .lg-grammar { box-shadow: inset 0 -0.38em var(--mark-grammar); }
+.tb-select { position: relative; display: block; }
+.tb-select::after {
+  content: "▾";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0.6rem;
+  display: flex;
+  align-items: center;
   font-size: 0.8rem;
   color: var(--muted);
-  background: transparent;
-  border: 0;
-  border-bottom: 1.5px solid transparent;
-  padding: 0.15rem 0;
+  pointer-events: none;
+}
+.tb-select select {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--fg);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 0.42rem 1.8rem 0.42rem 0.55rem;
   cursor: pointer;
 }
-.bar-select:hover { color: var(--fg); }
-.bar-select:has(option:checked:not([value=""])) { color: var(--accent); border-bottom-color: var(--accent); }
-.bar-select option,
-.tb-menu-select option { color: var(--fg); background: var(--surface); }
-.tb-menu-nav {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  border-bottom: 1px solid var(--border);
-}
+.tb-select select:has(option:checked:not([value=""])) { border-color: var(--accent); color: var(--accent); }
+.tb-select option { color: var(--fg); background: var(--surface); }
+.tb-pop-menu { width: min(12rem, calc(100vw - 1rem)); padding: 0.25rem 0; }
 .tb-menu-link {
-  padding: 0.6rem 0.25rem;
-  text-align: center;
+  display: block;
+  padding: 0.6rem 0.9rem;
   color: var(--muted);
   text-decoration: none;
-  border-right: 1px solid var(--border);
 }
-.tb-menu-link:last-child { border-right: 0; }
-.tb-menu-link:hover,
+.tb-menu-link:nth-last-child(2) { border-bottom: 1px solid var(--border); }
+.tb-menu-link:hover { background: var(--surface); color: var(--fg); }
 .tb-menu-link.is-active { color: var(--accent); font-weight: 500; }
+.tb-menu-link.is-active::before { content: "• "; }
+.tb-aa-hl:empty { display: none; }
+.tb-aa-hl { border-top: 1px solid var(--border); }
 
 .bar-group {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.8rem;
 }
 .bar-sep {
   width: 1px;
@@ -479,10 +564,41 @@ mark { background: var(--hit); color: inherit; padding: 0 1px; }
 }
 .bar-btn:hover,
 .bar-link:hover { color: var(--fg); }
-.bar-btn[aria-pressed="true"],
+/* Three looks: links underline the current page, popover triggers show label ▾ and a dot, the Outline toggle turns accent. */
 .bar-link.is-active {
   color: var(--accent);
   border-bottom-color: var(--accent);
+}
+.bar-toggle[aria-pressed="true"] { color: var(--accent); }
+.bar-pop {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.2rem 0.4rem;
+  border-radius: 2px;
+}
+.bar-pop.mobile-only { display: none; }
+.bar-pop[aria-expanded="true"] { color: var(--fg); background: var(--accent-soft); }
+.bar-pop .tb-caret { font-size: 0.85rem; line-height: 1; opacity: 0.8; }
+/* A corner badge, so the caret stays beside the label and the trigger keeps its width either way. */
+.tb-dot {
+  position: absolute;
+  top: 0.15rem;
+  right: 0.1rem;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: transparent;
+}
+.bar-pop[data-active="true"] .tb-dot { background: var(--accent); }
+.bar-pop[data-pop="aa"] .tb-dot { display: none; }
+.bar-pop[data-pop="nav"] { font-size: 1rem; line-height: 1; }
+
+/* Below 1100px the trail is always ‹ parent › title. */
+@media (max-width: 1099px) {
+  .crumb-back { display: inline-flex; }
+  .crumbs .anc { display: none; }
 }
 .bar-btn.icon-glyph {
   font-size: 0.9rem;
@@ -2294,12 +2410,25 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
     min-height: 36px;
     padding: 0.25rem 0.32rem;
   }
-  #tb-menu,
-  #tb-palette,
-  #tb-theme {
+  .topbar .bar-sep,
+  .crumbs .sep { display: none; }
+  .bar-pop.mobile-only { display: inline-flex; }
+  .bar-pop .tb-caret { display: none; }
+  .bar-pop[data-pop="aa"] .tb-dot { display: inline-block; }
+  .bar-pop,
+  #tb-palette {
     min-width: 34px;
     justify-content: center;
   }
+  .tb-pop {
+    left: 0 !important;
+    right: 0;
+    width: auto;
+    max-height: calc(100vh - var(--topbar-h) - 1rem);
+    overflow-y: auto;
+  }
+  .tb-pop-menu { left: auto !important; width: min(12rem, calc(100vw - 1rem)); right: max(0.5rem, env(safe-area-inset-right, 0px)); }
+  .tb-key { display: none; }
   .scholia-close {
     min-width: 36px;
     min-height: 36px;

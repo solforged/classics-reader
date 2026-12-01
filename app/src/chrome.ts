@@ -33,6 +33,8 @@ export interface TopbarOptions {
     marksOn: boolean;
     outlineOpen: boolean;
     hasOutline: boolean;
+    /** Whether any word is marked Learning or Known in this reader's language. */
+    hasLearned: boolean;
     /** Grammar the Highlight lens offers, grouped by dimension; empty for readers without inflection. */
     lens: readonly { label: string; options: readonly { key: string; label: string }[] }[];
   };
@@ -44,27 +46,58 @@ const paletteKey = (() => {
   return /^(Mac|iPhone|iPad|iPod)/i.test(platform) ? "⌘K" : "Ctrl K";
 })();
 
-const LAYOUTS = [
-  { mode: "parallel", label: "Parallel", tip: "Parallel: original and translation side by side", hint: "Original and translation side by side" },
-  { mode: "veil", label: "Veil", tip: "Veil: translation blurred until you hover or tap (v)", hint: "Translation blurred until hover or tap (v)" },
-  { mode: "source", label: "Source", tip: "Source: original only", hint: "Original only" },
-] as const satisfies readonly { mode: ReadingMode; label: string; tip: string; hint: string }[];
+const TRANSLATION = [
+  { mode: "parallel", label: "Shown", help: "Original and translation side by side" },
+  { mode: "veil", label: "Peek", help: "Translation blurred until you hover or tap a passage" },
+  { mode: "source", label: "Hidden", help: "Original only" },
+] as const satisfies readonly { mode: ReadingMode; label: string; help: string }[];
 
 const isDark = () => document.documentElement.dataset.theme === "dark";
 const themeAction = () => (isDark() ? "Switch to light theme" : "Switch to dark theme");
 
-/** Keeps the bar button and the menu row in step with the theme, however it was toggled. */
+/** Keeps the Theme segments in step with the theme, however it was toggled. */
 function switchTheme(): void {
   toggleTheme();
-  const btn = document.getElementById("tb-theme");
-  btn?.setAttribute("aria-label", themeAction());
-  btn?.setAttribute("title", themeAction());
-  const state = document.querySelector("#tb-menu-theme .tb-menu-state");
-  if (state) state.textContent = isDark() ? "Dark" : "Light";
+  document.querySelectorAll<HTMLButtonElement>("[data-theme-set]").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String((btn.dataset.themeSet === "dark") === isDark()));
+  });
+}
+
+/** The accent dot on Highlight (and on Aa, where phones keep the Highlight section) shows while Marks or a form is on. */
+function syncHighlightDots(): void {
+  const marks = document.getElementById("tb-hl-marks")?.getAttribute("aria-checked") === "true";
+  const lens = Boolean((document.getElementById("tb-lens") as HTMLSelectElement | null)?.value);
+  document.querySelectorAll<HTMLElement>('.bar-pop[data-pop="highlight"], .bar-pop[data-pop="aa"]').forEach((btn) => {
+    btn.dataset.active = String(marks || lens);
+  });
+}
+
+/** Brings the popover controls in step with reader state changed outside them (keys, palette, vocabulary edits). */
+export function syncReadingBar(s: { mode?: ReadingMode; marksOn?: boolean; hasLearned?: boolean; lensCount?: number | null }): void {
+  if (s.mode) {
+    document.querySelectorAll<HTMLButtonElement>("[data-read-mode]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.readMode === s.mode));
+    });
+    const help = document.getElementById("tb-tr-help");
+    if (help) help.textContent = TRANSLATION.find((t) => t.mode === s.mode)?.help ?? "";
+  }
+  if (s.marksOn !== undefined) document.getElementById("tb-hl-marks")?.setAttribute("aria-checked", String(s.marksOn));
+  const empty = document.getElementById("tb-hl-empty");
+  if (empty && s.hasLearned !== undefined) empty.hidden = s.hasLearned;
+  if (s.lensCount !== undefined) {
+    const count = document.getElementById("tb-hl-count");
+    const clear = document.getElementById("tb-hl-clear");
+    if (count) {
+      count.hidden = s.lensCount === null;
+      count.textContent = s.lensCount === null ? "" : `${s.lensCount || "None"} on this page`;
+    }
+    if (clear) clear.hidden = s.lensCount === null;
+  }
+  syncHighlightDots();
 }
 
 export function renderTopbar(options: TopbarOptions): string {
-  // Ancestors carry "anc" so the bar can collapse them into the single ‹ parent link when the trail doesn't fit.
+  // Ancestors carry "anc": CSS collapses them into the single ‹ parent link below 1100px.
   const last = options.crumbs.length - 1;
   const crumbsHtml = options.crumbs.map((c, i) => {
     const anc = i < last ? " anc" : "";
@@ -80,93 +113,108 @@ export function renderTopbar(options: TopbarOptions): string {
     ? `<a class="crumb-back" href="${parentCrumb.href}">‹ <span>${esc(parentCrumb.label)}</span></a>`
     : "";
 
-  const outlineBtn = options.reading?.hasOutline
-    ? `<button class="bar-btn" type="button" id="tb-outline" aria-pressed="${options.reading.outlineOpen}" title="Outline (o)">Outline</button><span class="bar-sep"></span>`
+  const reading = options.reading;
+  const outlineBtn = reading?.hasOutline
+    ? `<button class="bar-btn bar-toggle" type="button" id="tb-outline" aria-pressed="${reading.outlineOpen}" title="Outline (o)">Outline</button><span class="bar-sep"></span>`
     : "";
 
-  let readingControls = "";
-  let readingLensMenu = "";
-  if (options.reading) {
-    const modeBtns = options.reading.hasTranslation
-      ? `<span class="bar-group wide-only" role="group" aria-label="Layout">`
-        + LAYOUTS.map((l) => `<button class="bar-btn" type="button" data-read-mode="${l.mode}" title="${esc(l.tip)}" aria-pressed="${options.reading!.mode === l.mode}">${l.label}</button>`).join("")
-        + `</span>`
+  const popBtn = (name: string, haspopup: "dialog" | "menu", label: string, dot: boolean, active = false) =>
+    `<button class="bar-btn bar-pop" type="button" id="tb-btn-${name}" data-pop="${name}" data-active="${active}" aria-expanded="false" aria-haspopup="${haspopup}" aria-controls="tb-pop-${name}">`
+    + `<span class="bar-pop-label">${label}</span>${dot ? '<span class="tb-dot" aria-hidden="true"></span>' : ""}<span class="tb-caret" aria-hidden="true">▾</span></button>`;
+
+  // Highlight: Marks switch with its legend, and the grammatical-form picker. Phones move this block into the Aa sheet.
+  let highlightBody = "";
+  if (reading) {
+    const lensHtml = reading.lens.length
+      ? `<div class="tb-pop-sec">
+          <label class="tb-pop-label" for="tb-lens">A grammatical form</label>
+          <span class="tb-select"><select id="tb-lens">
+            <option value="">None</option>
+            ${reading.lens.map((g) => `<optgroup label="${esc(g.label)}">${g.options.map((o) => `<option value="${esc(o.key)}">${esc(o.label)}</option>`).join("")}</optgroup>`).join("")}
+          </select></span>
+          <div class="tb-pop-foot"><span id="tb-hl-count" hidden></span><button class="text-action" type="button" id="tb-hl-clear" hidden>Clear ✕</button></div>
+        </div>`
       : "";
-    const marksBtn = `<button class="bar-btn wide-only" type="button" id="tb-marks" aria-pressed="${options.reading.marksOn}" title="Marks: underline words you haven't learned (m)">Marks</button>`;
-    const lensSelect = (id: string, cls: string, emptyLabel: string) => options.reading!.lens.length
-      ? `<select class="${cls}" id="${id}" aria-label="Highlight" title="Highlight every occurrence of a form on the page">`
-        + `<option value="">${emptyLabel}</option>`
-        + options.reading!.lens.map((g) => `<optgroup label="${esc(g.label)}">${g.options.map((o) => `<option value="${esc(o.key)}">${esc(o.label)}</option>`).join("")}</optgroup>`).join("")
-        + `</select>`
-      : "";
-    readingLensMenu = lensSelect("tb-menu-lens", "tb-menu-select", "None");
-    readingControls = `${modeBtns}${modeBtns ? '<span class="bar-sep wide-only"></span>' : ""}${marksBtn}${lensSelect("tb-lens", "bar-select wide-only", "Highlight…")}<span class="bar-sep wide-only"></span>`;
+    highlightBody = `<div class="tb-hl-body" id="tb-hl-body">
+      <h2 class="tb-pop-title" id="tb-hl-title">Highlight in the text</h2>
+      <div class="tb-pop-sec">
+        <div class="tb-pop-row">
+          <button class="tb-switch" type="button" id="tb-hl-marks" role="switch" aria-checked="${reading.marksOn}" title="Underline words you haven't learned (m)"><span class="tb-switch-track" aria-hidden="true"></span>Words I haven't learned</button>
+          <kbd class="tb-key">m</kbd>
+        </div>
+        <ul class="tb-legend" aria-label="Underline styles">
+          <li><span class="lg lg-new">word</span> new</li>
+          <li><span class="lg lg-learning">word</span> learning</li>
+          <li><span class="lg lg-grammar">word</span> grammar you track</li>
+        </ul>
+        <p class="tb-pop-note" id="tb-hl-empty"${reading.hasLearned ? " hidden" : ""}>Nothing learned yet — click a word and mark it Learning or Known.</p>
+      </div>
+      ${lensHtml}
+    </div>`;
   }
 
   const showReaderNav = Boolean(options.readerId && !options.hideReaderNav);
+  const navItems = [
+    { key: "lexicon", label: "Lexicon", title: "" },
+    { key: "search", label: "Search", title: "" },
+    { key: "study", label: "Study", title: "" },
+    { key: "words", label: "My words", title: "My words: what you are learning, tracked grammar and review cards" },
+  ] as const;
   const readerNav = showReaderNav
-    ? `<span class="bar-group mobile-hide">`
-      + `<a class="bar-link${options.activeNav === "lexicon" ? " is-active" : ""}" href="#/${esc(options.readerId!)}/lexicon">Lexicon</a>`
-      + `<a class="bar-link${options.activeNav === "search" ? " is-active" : ""}" href="#/${esc(options.readerId!)}/search">Search</a>`
-      + `<a class="bar-link${options.activeNav === "study" ? " is-active" : ""}" href="#/${esc(options.readerId!)}/study">Study</a>`
-      + `<a class="bar-link${options.activeNav === "words" ? " is-active" : ""}" href="#/${esc(options.readerId!)}/words" title="My words: what you are learning, tracked grammar and review cards">My words</a>`
-      + `</span>`
+    ? `<nav class="bar-group bar-nav mobile-hide" aria-label="Reader">`
+      + navItems.map((n) => {
+        const on = options.activeNav === n.key;
+        return `<a class="bar-link${on ? " is-active" : ""}" href="#/${esc(options.readerId!)}/${n.key}"${on ? ' aria-current="page"' : ""}${n.title ? ` title="${esc(n.title)}"` : ""}>${n.label}</a>`;
+      }).join("")
+      + `</nav><span class="bar-sep mobile-hide"></span>`
     : "";
 
-  let scriptBtn = "";
-  let scriptCurLabel = "";
-  let scriptNextLabel = "";
-  if (showReaderNav && options.pack?.scripts?.length) {
-    const cur = activeDisplayScript(options.readerId!, options.pack);
-    const baseLabel = options.pack.scriptLabel ?? options.pack.name;
-    scriptCurLabel = cur ? cur.label : baseLabel;
-    scriptNextLabel = cur ? baseLabel : options.pack.scripts[0]!.label;
-    scriptBtn = `<button class="bar-btn" type="button" id="tb-script" title="Switch script to ${esc(scriptNextLabel)}">${esc(scriptNextLabel)}</button>`;
+  // Aa: text settings only. Nothing in it navigates.
+  const pack = options.pack;
+  const scripts = showReaderNav && pack?.scripts?.length ? pack.scripts : undefined;
+  let scriptSec = "";
+  if (scripts) {
+    const cur = activeDisplayScript(options.readerId!, pack!);
+    const segs = [{ id: "", label: pack!.scriptLabel ?? pack!.name }, { id: scripts[0]!.id, label: scripts[0]!.label }];
+    scriptSec = `<div class="tb-pop-sec">
+      <span class="tb-pop-label" id="tb-script-label">Script</span>
+      <div class="tb-seg tb-seg-2" role="group" aria-labelledby="tb-script-label">
+        ${segs.map((s) => `<button type="button" class="tb-seg-btn" data-script="${esc(s.id)}" aria-pressed="${(cur?.id ?? "") === s.id}">${esc(s.label)}</button>`).join("")}
+      </div>
+    </div>`;
   }
-
-  // Compact mobile/narrow popover for reading layout, marks, highlight, reader nav, and theme.
-  const hasMenu = Boolean(showReaderNav || options.reading);
-  const menuClass = options.reading ? "compact-reading-only" : "mobile-only";
-  const menuBtn = hasMenu
-    ? `<button class="bar-btn ${menuClass}" type="button" id="tb-menu" aria-expanded="false" aria-haspopup="true" aria-controls="tb-menu-pop">${options.reading ? "Aa" : "Menu"}</button>`
+  const translationSec = reading?.hasTranslation
+    ? `<div class="tb-pop-sec">
+        <div class="tb-pop-row"><span class="tb-pop-label" id="tb-tr-label">Translation</span><kbd class="tb-key">v</kbd></div>
+        <div class="tb-seg tb-seg-3" role="group" aria-labelledby="tb-tr-label">
+          ${TRANSLATION.map((t) => `<button type="button" class="tb-seg-btn" data-read-mode="${t.mode}" aria-pressed="${reading.mode === t.mode}">${t.label}</button>`).join("")}
+        </div>
+        <p class="tb-pop-note" id="tb-tr-help">${TRANSLATION.find((t) => t.mode === reading.mode)?.help ?? ""}</p>
+      </div>`
     : "";
-  const menuPopHtml = hasMenu
-    ? `<div class="tb-menu-pop no-print" id="tb-menu-pop" hidden role="menu">
-        ${options.reading?.hasTranslation
-          ? `<div class="tb-menu-section">
-              <span class="tb-menu-label">Layout</span>
-              <div class="tb-menu-seg" role="group" aria-label="Layout">
-                ${LAYOUTS.map((l) => `<button type="button" class="tb-seg-btn" data-read-mode="${l.mode}" title="${esc(l.tip)}" aria-pressed="${options.reading!.mode === l.mode}">${l.label}</button>`).join("")}
-              </div>
-            </div>`
-          : ""}
-        ${options.reading
-          ? `<button type="button" class="tb-menu-row" id="tb-menu-marks" aria-pressed="${options.reading.marksOn}">
-              <span>Marks</span>
-              <span class="tb-menu-state">${options.reading.marksOn ? "On" : "Off"}</span>
-            </button>`
-          : ""}
-        ${readingLensMenu
-          ? `<label class="tb-menu-row"><span>Highlight</span>${readingLensMenu}</label>`
-          : ""}
-        ${scriptBtn
-          ? `<button type="button" class="tb-menu-row" id="tb-menu-script">
-              <span>Script</span>
-              <span class="tb-menu-state">${esc(scriptCurLabel)}</span>
-            </button>`
-          : ""}
-        ${showReaderNav
-          ? `<div class="tb-menu-nav">
-              <a class="tb-menu-link${options.activeNav === "lexicon" ? " is-active" : ""}" href="#/${esc(options.readerId!)}/lexicon">Lexicon</a>
-              <a class="tb-menu-link${options.activeNav === "search" ? " is-active" : ""}" href="#/${esc(options.readerId!)}/search">Search</a>
-              <a class="tb-menu-link${options.activeNav === "study" ? " is-active" : ""}" href="#/${esc(options.readerId!)}/study">Study</a>
-              <a class="tb-menu-link${options.activeNav === "words" ? " is-active" : ""}" href="#/${esc(options.readerId!)}/words">My words</a>
-            </div>`
-          : ""}
-        <button type="button" class="tb-menu-row" id="tb-menu-theme">
-          <span>Theme</span>
-          <span class="tb-menu-state">${isDark() ? "Dark" : "Light"}</span>
-        </button>
+  const aaPop = `<div class="tb-pop no-print" id="tb-pop-aa" role="dialog" aria-labelledby="tb-aa-title" hidden>
+      <h2 class="tb-pop-title" id="tb-aa-title">Reading settings</h2>
+      ${translationSec}
+      ${scriptSec}
+      <div class="tb-pop-sec">
+        <span class="tb-pop-label" id="tb-theme-label">Theme</span>
+        <div class="tb-seg tb-seg-2" role="group" aria-labelledby="tb-theme-label">
+          <button type="button" class="tb-seg-btn" data-theme-set="light" aria-pressed="${!isDark()}">Light</button>
+          <button type="button" class="tb-seg-btn" data-theme-set="dark" aria-pressed="${isDark()}">Dark</button>
+        </div>
+      </div>
+      ${reading ? '<div class="tb-aa-hl" id="tb-aa-hl"></div>' : ""}
+    </div>`;
+  const highlightPop = reading
+    ? `<div class="tb-pop no-print" id="tb-pop-highlight" role="dialog" aria-labelledby="tb-hl-title" hidden>${highlightBody}</div>`
+    : "";
+
+  // Phones: ⋯ is the navigation menu, so the links that sit on the bar elsewhere stay reachable.
+  const navMenu = showReaderNav
+    ? `<div class="tb-pop tb-pop-menu no-print" id="tb-pop-nav" role="menu" aria-label="Go to" hidden>
+        ${[...navItems, { key: "review", label: "Review", title: "" }].map((n) =>
+          `<a class="tb-menu-link${options.activeNav === n.key ? " is-active" : ""}" role="menuitem" href="#/${n.key === "review" ? "review" : `${esc(options.readerId!)}/${n.key}`}"${options.activeNav === n.key ? ' aria-current="page"' : ""}>${n.label}</a>`).join("")}
+        <a class="tb-menu-link" role="menuitem" href="#/">Library</a>
       </div>`
     : "";
 
@@ -181,6 +229,7 @@ export function renderTopbar(options: TopbarOptions): string {
       </div>`
     : "";
 
+  const active = Boolean(reading?.marksOn);
   return `<header class="topbar no-print">
     <div class="topbar-left">
       ${outlineBtn}
@@ -188,14 +237,16 @@ export function renderTopbar(options: TopbarOptions): string {
       <nav class="crumbs" aria-label="Breadcrumb">${crumbsHtml}</nav>
     </div>
     <div class="topbar-right">
-      ${readingControls}
       ${readerNav}
-      ${scriptBtn}
-      ${menuBtn}
+      ${reading ? `<span class="bar-hl-slot mobile-hide">${popBtn("highlight", "dialog", "Highlight", true, active)}</span>` : ""}
+      ${popBtn("aa", "dialog", "Aa", Boolean(reading), active)}
+      <span class="bar-sep"></span>
       <button class="bar-btn" type="button" id="tb-palette" aria-label="Jump or search" title="Jump to passage, work, or command (${paletteKey} or /)"><span class="kbd-hint desktop-only">${paletteKey}</span><span class="mobile-only icon-search" aria-hidden="true">⌕</span></button>
-      <button class="bar-btn icon-glyph${hasMenu ? " mobile-hide" : ""}" type="button" id="tb-theme" aria-label="${themeAction()}" title="${themeAction()}">◐</button>
+      ${showReaderNav ? `<button class="bar-btn bar-pop mobile-only" type="button" id="tb-btn-nav" data-pop="nav" aria-expanded="false" aria-haspopup="menu" aria-controls="tb-pop-nav" aria-label="Go to" title="Go to">⋯</button>` : ""}
     </div>
-    ${menuPopHtml}
+    ${highlightPop}
+    ${aaPop}
+    ${navMenu}
   </header>${storageBanner}`;
 }
 
@@ -206,156 +257,137 @@ export function wireTopbar(options: {
   onModeChange?: (mode: ReadingMode) => void;
   onMarksToggle?: () => void;
   onOutlineToggle?: () => void;
-  /** A Highlight lens choice: a grammar feature key, or "" for none. */
+  /** A Highlight lens choice: a grammar feature key, or "" for none. The handler reports the page count via syncReadingBar. */
   onLensChange?: (key: string) => void;
 }): () => void {
-  const menuBtn = document.getElementById("tb-menu");
-  const menuPop = document.getElementById("tb-menu-pop");
-  const closeMenu = () => {
-    if (!menuPop) return;
-    menuPop.hidden = true;
-    menuBtn?.setAttribute("aria-expanded", "false");
-  };
-
-  menuBtn?.addEventListener("click", (e) => {
-    e.stopPropagation();
-    if (!menuPop) return;
-    const nextOpen = menuPop.hidden;
-    menuPop.hidden = !nextOpen;
-    menuBtn.setAttribute("aria-expanded", String(nextOpen));
-  });
-  menuPop?.addEventListener("click", (e) => {
-    if ((e.target as HTMLElement).closest("a")) closeMenu();
-  });
-
-  // The trail collapses to ‹ parent › title, and the reading controls fold into the Aa menu, when they would crowd
-  // out the breadcrumbs. Widths depend on the reader (layouts, lens, script), the language of the labels and the
-  // browser's font size, so the bar is measured rather than switched at a fixed width.
-  const topbar = document.querySelector<HTMLElement>(".topbar");
-  const canCompact = Boolean(menuBtn?.classList.contains("compact-reading-only"));
+  // Popovers (Highlight, Aa, ⋯): one open at a time, anchored under their trigger.
+  const triggers = [...document.querySelectorAll<HTMLButtonElement>(".bar-pop")];
+  const popOf = (btn: HTMLElement) => document.getElementById(btn.getAttribute("aria-controls")!)!;
   const phone = window.matchMedia("(max-width: 760px)");
-  const fitTopbar = () => {
-    if (!topbar?.isConnected) return;
-    const right = topbar.querySelector<HTMLElement>(".topbar-right")!;
-    const trail = topbar.querySelector<HTMLElement>(".crumbs")!;
-    const back = topbar.querySelector<HTMLElement>(".crumb-back");
-    const outline = document.getElementById("tb-outline");
-    const px = (v: string) => parseFloat(v) || 0;
-    const style = getComputedStyle(topbar);
-    const em = px(style.fontSize);
-    const gap = px(style.columnGap);
-    const leftGap = px(getComputedStyle(trail.parentElement!).columnGap);
-    const trailGap = px(getComputedStyle(trail).columnGap);
-    const natural = (el: HTMLElement) => Math.max(el.offsetWidth, el.scrollWidth);
-    const room = () => topbar.clientWidth - px(style.paddingLeft) - px(style.paddingRight) - gap - right.offsetWidth;
-    // The outline button, its 1px divider and the gaps around both.
-    const outlineWidth = () => (outline ? outline.offsetWidth + 1 + 2 * leftGap : 0);
-    const fullTrail = () => {
-      const kids = [...trail.children] as HTMLElement[];
-      return outlineWidth() + kids.reduce((n, k) => n + natural(k), 0) + trailGap * (kids.length - 1);
-    };
-    // What `‹ parent › title` needs: the parent may shrink to a few words, the title stays whole up to a long one.
-    const collapsedMin = () => {
-      const label = back!.querySelector<HTMLElement>("span")!;
-      const parent = back!.offsetWidth - label.offsetWidth + label.scrollWidth;
-      const sep = trail.querySelector<HTMLElement>(".sep:not(.anc)");
-      return outlineWidth() + Math.min(parent, 8 * em) + leftGap
-        + (sep ? natural(sep) + trailGap : 0) + Math.min(natural(trail.lastElementChild as HTMLElement), 16 * em);
-    };
+  let openBtn: HTMLButtonElement | null = null;
 
-    topbar.classList.remove("is-compact", "crumbs-collapsed");
-    const forced = Boolean(back) && phone.matches;
-    if (!forced && fullTrail() <= room()) return;
-    if (back) topbar.classList.add("crumbs-collapsed");
-    if (!canCompact || (back ? collapsedMin() : fullTrail()) <= room()) return;
-    topbar.classList.add("is-compact");
-    if (!back) return;
-    topbar.classList.remove("crumbs-collapsed");
-    if (forced || fullTrail() > room()) topbar.classList.add("crumbs-collapsed");
+  const closePop = (returnFocus = false) => {
+    if (!openBtn) return;
+    const btn = openBtn;
+    openBtn = null;
+    popOf(btn).hidden = true;
+    btn.setAttribute("aria-expanded", "false");
+    if (returnFocus) btn.focus();
   };
-  const resizeObserver = topbar ? new ResizeObserver(fitTopbar) : null;
-  if (topbar) {
-    resizeObserver!.observe(topbar);
-    void document.fonts.ready.then(fitTopbar);
+  const placePop = () => {
+    if (!openBtn) return;
+    const pop = popOf(openBtn);
+    if (phone.matches) {
+      pop.style.left = "";
+      return;
+    }
+    const bar = pop.offsetParent?.getBoundingClientRect();
+    const rect = openBtn.getBoundingClientRect();
+    if (!bar) return;
+    // Physical coordinates, so right-to-left pages anchor the same way.
+    const left = Math.min(Math.max(rect.right - pop.offsetWidth, 8), window.innerWidth - pop.offsetWidth - 8);
+    pop.style.left = `${left - bar.left}px`;
+  };
+  const openPop = (btn: HTMLButtonElement) => {
+    closePop();
+    openBtn = btn;
+    const pop = popOf(btn);
+    pop.hidden = false;
+    btn.setAttribute("aria-expanded", "true");
+    placePop();
+    pop.querySelector<HTMLElement>("button:not([hidden]), select, a[href]")?.focus();
+  };
+  for (const btn of triggers) {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (openBtn === btn) closePop(true);
+      else openPop(btn);
+    });
   }
-
   const onDocClick = (e: MouseEvent) => {
-    if (!menuPop || menuPop.hidden) return;
+    if (!openBtn) return;
     const t = e.target as Node;
-    if (!menuPop.contains(t) && !menuBtn?.contains(t)) closeMenu();
+    if (!popOf(openBtn).contains(t) && !openBtn.contains(t)) closePop();
   };
   document.addEventListener("click", onDocClick);
+  document.querySelectorAll(".tb-pop-menu a").forEach((a) => a.addEventListener("click", () => closePop()));
 
-  document.getElementById("tb-theme")?.addEventListener("click", switchTheme);
+  // On phones the Highlight block is a section of the Aa sheet instead of a popover of its own.
+  const hlBody = document.getElementById("tb-hl-body");
+  const hlHome = document.getElementById("tb-pop-highlight");
+  const hlSlot = document.getElementById("tb-aa-hl");
+  const placeHighlight = () => {
+    closePop();
+    if (hlBody && hlHome && hlSlot) (phone.matches ? hlSlot : hlHome).append(hlBody);
+  };
+  placeHighlight();
+  phone.addEventListener("change", placeHighlight);
+  window.addEventListener("resize", placePop);
+
   document.getElementById("tb-retry-storage")?.addEventListener("click", () => location.reload());
-  document.getElementById("tb-menu-theme")?.addEventListener("click", () => {
-    switchTheme();
-    closeMenu();
-  });
   document.getElementById("tb-palette")?.addEventListener("click", () => {
-    closeMenu();
+    closePop();
     openCommandPalette();
   });
   document.getElementById("tb-outline")?.addEventListener("click", () => {
-    closeMenu();
+    closePop();
     options.onOutlineToggle?.();
   });
-  document.getElementById("tb-marks")?.addEventListener("click", () => options.onMarksToggle?.());
-  document.getElementById("tb-menu-marks")?.addEventListener("click", () => options.onMarksToggle?.());
-  const lensSelects = ["tb-lens", "tb-menu-lens"]
-    .map((id) => document.getElementById(id) as HTMLSelectElement | null)
-    .filter((el): el is HTMLSelectElement => el !== null);
-  for (const select of lensSelects) {
-    select.addEventListener("change", () => {
-      for (const other of lensSelects) other.value = select.value;
-      options.onLensChange?.(select.value);
-    });
-  }
+  document.getElementById("tb-hl-marks")?.addEventListener("click", () => options.onMarksToggle?.());
+  const lens = document.getElementById("tb-lens") as HTMLSelectElement | null;
+  const chooseLens = () => {
+    options.onLensChange?.(lens!.value);
+    if (!lens!.value) syncReadingBar({ lensCount: null });
+    else syncHighlightDots();
+  };
+  lens?.addEventListener("change", chooseLens);
+  document.getElementById("tb-hl-clear")?.addEventListener("click", () => {
+    lens!.value = "";
+    chooseLens();
+    lens!.focus();
+  });
   document.querySelectorAll<HTMLButtonElement>("[data-read-mode]").forEach((btn) => {
     btn.addEventListener("click", () => options.onModeChange?.(btn.dataset.readMode as ReadingMode));
   });
-  const onToggleScript = () => {
-    if (!options.readerId || !options.pack?.scripts?.length) return;
-    const cur = activeDisplayScript(options.readerId, options.pack);
-    const nextScript = cur ? "" : options.pack.scripts[0]!.id;
-    setDisplayScript(options.readerId, nextScript, options.pack);
-    const baseLabel = options.pack.scriptLabel ?? options.pack.name;
-    const curLabel = nextScript ? options.pack.scripts[0]!.label : baseLabel;
-    const nextLabel = nextScript ? baseLabel : options.pack.scripts[0]!.label;
-    const btn = document.getElementById("tb-script");
-    if (btn) {
-      btn.textContent = nextLabel;
-      btn.title = `Switch script to ${nextLabel}`;
-    }
-    const menuState = document.querySelector("#tb-menu-script .tb-menu-state");
-    if (menuState) menuState.textContent = curLabel;
-    appState.paletteContext.scriptNextLabel = nextLabel;
-    fitTopbar();
+  document.querySelectorAll<HTMLButtonElement>("[data-theme-set]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if ((btn.dataset.themeSet === "dark") !== isDark()) switchTheme();
+    });
+  });
+
+  const scripts = options.pack?.scripts;
+  const setScript = (scriptId: string) => {
+    if (!options.readerId || !options.pack || !scripts?.length) return;
+    if ((activeDisplayScript(options.readerId, options.pack)?.id ?? "") === scriptId) return;
+    setDisplayScript(options.readerId, scriptId, options.pack);
+    document.querySelectorAll<HTMLButtonElement>("[data-script]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.script === scriptId));
+    });
+    appState.paletteContext.scriptNextLabel = scriptId ? (options.pack.scriptLabel ?? options.pack.name) : scripts[0]!.label;
     options.onScriptChange?.();
   };
-  if (options.readerId && options.pack?.scripts?.length) {
+  if (options.readerId && options.pack && scripts?.length) {
     const cur = activeDisplayScript(options.readerId, options.pack);
-    const baseLabel = options.pack.scriptLabel ?? options.pack.name;
-    appState.paletteContext.scriptNextLabel = cur ? baseLabel : options.pack.scripts[0]!.label;
-    appState.paletteContext.onToggleScript = onToggleScript;
+    appState.paletteContext.scriptNextLabel = cur ? (options.pack.scriptLabel ?? options.pack.name) : scripts[0]!.label;
+    appState.paletteContext.onToggleScript = () => {
+      setScript(activeDisplayScript(options.readerId!, options.pack!) ? "" : scripts[0]!.id);
+    };
   } else {
     delete appState.paletteContext.scriptNextLabel;
     delete appState.paletteContext.onToggleScript;
   }
-  document.getElementById("tb-script")?.addEventListener("click", onToggleScript);
-  document.getElementById("tb-menu-script")?.addEventListener("click", () => {
-    onToggleScript();
-    closeMenu();
+  document.querySelectorAll<HTMLButtonElement>("[data-script]").forEach((btn) => {
+    btn.addEventListener("click", () => setScript(btn.dataset.script!));
   });
 
   const onKey = (e: KeyboardEvent) => {
-    if (e.key === "Escape" && menuPop && !menuPop.hidden) {
-      closeMenu();
+    if (e.key === "Escape" && openBtn) {
+      closePop(true);
       return;
     }
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
-      closeMenu();
+      closePop();
       openCommandPalette();
       return;
     }
@@ -365,15 +397,16 @@ export function wireTopbar(options: {
     }
     if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey) {
       e.preventDefault();
-      closeMenu();
+      closePop();
       openCommandPalette();
     }
   };
   document.addEventListener("keydown", onKey);
   return () => {
-    resizeObserver?.disconnect();
     document.removeEventListener("keydown", onKey);
     document.removeEventListener("click", onDocClick);
+    window.removeEventListener("resize", placePop);
+    phone.removeEventListener("change", placeHighlight);
   };
 }
 
@@ -525,10 +558,10 @@ export function openCommandPalette(): void {
     // 4. Navigation & mode commands.
     const cmds: PaletteAction[] = [
       ...(ctx.onToggleMode
-        ? LAYOUTS.map((l) => ({ title: `Layout: ${l.label}`, hint: l.hint, run: () => ctx.onToggleMode?.(l.mode) }))
+        ? TRANSLATION.map((t) => ({ title: `Translation: ${t.label}`, hint: t.help, run: () => ctx.onToggleMode?.(t.mode) }))
         : []),
       ...(ctx.onToggleMarks
-        ? [{ title: `Marks: ${document.body.classList.contains("marks-on") ? "off" : "on"}`, hint: "Underline words you haven't learned (m)", run: () => ctx.onToggleMarks?.() }]
+        ? [{ title: `Words I haven't learned: ${document.body.classList.contains("marks-on") ? "off" : "on"}`, hint: "Underline them in the text (m)", run: () => ctx.onToggleMarks?.() }]
         : []),
       ...(ctx.onToggleOutline
         ? [{ title: `${document.getElementById("reading-desk")?.classList.contains("has-outline") ? "Hide" : "Show"} outline`, hint: "o", run: () => ctx.onToggleOutline?.() }]
