@@ -31,6 +31,8 @@ import * as pindar from "./pindar/build";
 import { SOURCES as PINDAR } from "./pindar/sources";
 import * as plato from "./plato/build";
 import { SOURCES as PLATO } from "./plato/sources";
+import * as theocritus from "./theocritus/build";
+import { SOURCES as THEOCRITUS } from "./theocritus/sources";
 import * as plutarch from "./plutarch/build";
 import { SOURCES as PLUTARCH } from "./plutarch/sources";
 import * as sophocles from "./sophocles/build";
@@ -64,6 +66,7 @@ export const COLLECTIONS: readonly CollectionSource[] = [
   { id: "lysias", sources: LYSIAS, lemmas: lysias.lemmas, build: lysias.build },
   { id: "plato", sources: PLATO, lemmas: plato.lemmas, build: plato.build },
   { id: "aristotle", sources: ARISTOTLE, lemmas: aristotle.lemmas, build: aristotle.build },
+  { id: "theocritus", sources: THEOCRITUS, lemmas: theocritus.lemmas, build: theocritus.build },
   { id: "plutarch", sources: PLUTARCH, lemmas: plutarch.lemmas, build: plutarch.build },
   { id: "epictetus", sources: EPICTETUS, lemmas: epictetus.lemmas, build: epictetus.build },
   { id: "marcus", sources: MARCUS, lemmas: marcus.lemmas, build: marcus.build },

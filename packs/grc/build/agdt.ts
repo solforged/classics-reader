@@ -110,6 +110,8 @@ const PRONOUN_TYPE: Readonly<Record<string, string>> = {
   "οἱοσδήποτε": "Ind", "τηλικόσδε": "Dem",
   // GLAUx (Euripides, Plato): possessives tagged as pronouns
   "ἐμός": "Prs", "σός": "Prs", "ἡμέτερος": "Prs", "ὑμέτερος": "Prs", "σφέτερος": "Prs",
+  // GLAUx (Theocritus): the Doric demonstrative τῆνος, and the relative ὅκα ("when") tagged as a pronoun
+  "τῆνος": "Dem", "ὅκα": "Rel",
 };
 /** Subordinating conjunctions; any conjunction AGDT attaches as AuxC is one too. */
 const SUBORDINATORS: Readonly<Record<string, true>> = Object.fromEntries([

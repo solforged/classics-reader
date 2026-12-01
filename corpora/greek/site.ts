@@ -18,27 +18,28 @@ import { marcus } from "./marcus/site";
 import { pindar } from "./pindar/site";
 import { plato } from "./plato/site";
 import { plutarch } from "./plutarch/site";
+import { theocritus } from "./theocritus/site";
 import { sophocles } from "./sophocles/site";
 import { thucydides } from "./thucydides/site";
 import { xenophon } from "./xenophon/site";
 
-const COLLECTIONS: readonly Collection[] = [homer, hesiod, hymns, pindar, aeschylus, sophocles, euripides, herodotus, thucydides, xenophon, lysias, plato, aristotle, plutarch, epictetus, marcus, longinus, lucian, anna];
+const COLLECTIONS: readonly Collection[] = [homer, hesiod, hymns, pindar, aeschylus, sophocles, euripides, herodotus, thucydides, xenophon, lysias, plato, aristotle, theocritus, plutarch, epictetus, marcus, longinus, lucian, anna];
 const CC_BY_SA = '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>';
 
 export const site: ReaderSite = {
   id: "greek",
   name: "Ancient Greek",
   shortName: "Ancient Greek",
-  eyebrow: "Ὅμηρος · Ἡσίοδος · Ὁμηρικοὶ ὕμνοι · Πίνδαρος · Αἰσχύλος · Σοφοκλῆς · Εὐριπίδης · Ἡρόδοτος · Θουκυδίδης · Ξενοφῶν · Λυσίας · Πλάτων · Ἀριστοτέλης · Πλούταρχος · Ἐπίκτητος · Μάρκος Αὐρήλιος · Λογγῖνος · Λουκιανός · Ἄννα Κομνηνή",
+  eyebrow: "Ὅμηρος · Ἡσίοδος · Ὁμηρικοὶ ὕμνοι · Πίνδαρος · Αἰσχύλος · Σοφοκλῆς · Εὐριπίδης · Ἡρόδοτος · Θουκυδίδης · Ξενοφῶν · Λυσίας · Πλάτων · Ἀριστοτέλης · Θεόκριτος · Πλούταρχος · Ἐπίκτητος · Μάρκος Αὐρήλιος · Λογγῖνος · Λουκιανός · Ἄννα Κομνηνή",
   lede: "Greek poetry, drama, history, biography and philosophy with facing English: Homer’s Iliad and Odyssey, " +
     "Hesiod’s Works and Days and Theogony, the Homeric Hymn to Demeter, Pindar’s victory odes, Aeschylus’ Oresteia, Sophocles’ Antigone, Oedipus the King and Oedipus at Colonus, Euripides’ Medea, Hippolytus, Trojan Women and Bacchae, the whole of Herodotus’s Histories and Thucydides’ " +
     "Peloponnesian War, Xenophon’s Hellenica and Anabasis, Lysias’s speech On the Murder of Eratosthenes, Plato’s Euthyphro, Apology and Crito, Aristotle’s Politics, Constitution of the Athenians, " +
-    "Nicomachean and Eudemian Ethics, Metaphysics, Rhetoric, Poetics and Economics, all of Plutarch’s Parallel Lives, Epictetus’s Discourses and Enchiridion as Arrian recorded them, Marcus Aurelius’s Meditations, the treatise On the Sublime ascribed to Longinus, Lucian’s True Histories, and the prologue and first " +
+    "Nicomachean and Eudemian Ethics, Metaphysics, Rhetoric, Poetics and Economics, Theocritus’ first Idyll, all of Plutarch’s Parallel Lives, Epictetus’s Discourses and Enchiridion as Arrian recorded them, Marcus Aurelius’s Meditations, the treatise On the Sublime ascribed to Longinus, Lucian’s True Histories, and the prologue and first " +
     "twelve books of Anna Komnene’s Alexiad. Click any Greek word for its lemma, grammar and dictionary entries: " +
     "Autenrieth’s Homeric Dictionary for Homer’s words, the Middle Liddell and the LSJ. Homer, Hesiod and the Hymn to Demeter use " +
     "hand-annotated Perseus treebank data; Aeschylus, Sophocles, Euripides, Herodotus, Thucydides, Xenophon’s Hellenica, Lysias, Plato’s Euthyphro, Apology and Crito, Aristotle’s Politics, Plutarch and Lucian use partly " +
-    "hand-checked GLAUx data; Pindar, Xenophon’s Anabasis, Aristotle’s other treatises, Epictetus, Marcus Aurelius and Longinus use automatic GLAUx " +
-    "tagging; and the Alexiad is tagged by UDPipe 2 and Morpheus, checked by hand only where doubtful. The English of the Hymn to Demeter, Aeschylus, Sophocles, Euripides, Lysias, Plato, Longinus and Lucian is the reader’s own " +
+    "hand-checked GLAUx data; Pindar, Xenophon’s Anabasis, Aristotle’s other treatises, Theocritus, Epictetus, Marcus Aurelius and Longinus use automatic GLAUx " +
+    "tagging; and the Alexiad is tagged by UDPipe 2 and Morpheus, checked by hand only where doubtful. The English of the Hymn to Demeter, Aeschylus, Sophocles, Euripides, Lysias, Plato, Theocritus, Longinus and Lucian is the reader’s own " +
     "AI-assisted draft, awaiting review.",
   credits: `${COLLECTIONS.map((c) => c.credits).join(" ")} Perseus’s encodings are ${CC_BY_SA}. Dictionaries: ` +
     "Autenrieth’s <i>Homeric Dictionary</i> (1891), as Perseus publishes it; the Middle Liddell (1889) and Liddell, " +
