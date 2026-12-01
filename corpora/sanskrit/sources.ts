@@ -22,6 +22,8 @@ export const DCS_FILES: Readonly<Record<string, { file: string; part?: string }>
   "buddhacarita-3": { file: "Buddhacarita/Buddhacarita-0002-BCar, 3-6776.conllu", part: "3" },
   "buddhacarita-13": { file: "Buddhacarita/Buddhacarita-0012-BCar, 13-6967.conllu", part: "13" },
   "saundarananda-4": { file: "Saundarānanda/Saundarānanda-0003-SaundĀ, 4-10435.conllu", part: "4" },
+  "saundarananda-5": { file: "Saundarānanda/Saundarānanda-0004-SaundĀ, 5-10460.conllu", part: "5" },
+  "saundarananda-6": { file: "Saundarānanda/Saundarānanda-0005-SaundĀ, 6-10488.conllu", part: "6" },
   "mulamadhyamakakarika-24": { file: "Mūlamadhyamakārikāḥ/Mūlamadhyamakārikāḥ-0023-MMadhKār, 24-3676.conllu", part: "24" },
   "mulamadhyamakakarika-25": { file: "Mūlamadhyamakārikāḥ/Mūlamadhyamakārikāḥ-0024-MMadhKār, 25-3677.conllu", part: "25" },
   "kiratarjuniya-1": { file: "Kirātārjunīya/Kirātārjunīya-0000-Kir, 1-2265.conllu", part: "1" },
