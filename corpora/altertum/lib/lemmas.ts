@@ -1,5 +1,5 @@
-// Repairs UDPipe 2 (german-gsd) lemmas on Mommsen's 1887 German: stems it misreads in the older spelling (giebt,
-// grösseren) and inflected forms it leaves as lemmas, so every token reaches its dictionary headword.
+// Repairs UDPipe 2 (german-gsd) lemmas on the 1876 and 1887 German of Rohde and Mommsen: stems it misreads in the
+// older spelling (giebt, grösseren) and inflected forms it leaves as lemmas, so every token reaches its dictionary headword.
 
 export const LEMMA_ALIASES: Readonly<Record<string, string>> = {
   Acte: "Act",
@@ -9,13 +9,16 @@ export const LEMMA_ALIASES: Readonly<Record<string, string>> = {
   Amtsführung: "Amtführung",
   Amtsgebiets: "Amtsgebiet",
   anderr: "anderer",
+  Anhange: "Anhang",
   Auspicie: "Auspicium",
   Auszugsauspicie: "Auszugsauspicien",
   Auxilium: "auxilium",
   Balk: "Balken",
   Beamter: "Beamte",
   Beckerschen: "Beckersch",
+  beseeln: "beseelen",
   besonder: "besondere",
+  besondern: "besondere",
   bewägen: "bewegen",
   bließen: "bloss",
   Centurion: "Centurio",
@@ -40,6 +43,9 @@ export const LEMMA_ALIASES: Readonly<Record<string, string>> = {
   derselb: "derselbe",
   diejenig: "diejenige",
   dsrselbe: "dasselbe",
+  edelst: "edel",
+  entgegenbrachen: "entgegenbringen",
+  Erklärenswerthe: "erklärenswerth",
   Fasce: "Fasces",
   Finanzwesens: "Finanzwesen",
   genöthigen: "nöthigen",
@@ -50,6 +56,7 @@ export const LEMMA_ALIASES: Readonly<Record<string, string>> = {
   gröoß: "groß",
   hauptstädtischen: "hauptstädtisch",
   horchen: "gehorchen",
+  hülfreicher: "hülfreich",
   indess: "indes",
   jenseit: "jenseits",
   jüng: "jung",
@@ -58,6 +65,7 @@ export const LEMMA_ALIASES: Readonly<Record<string, string>> = {
   Kurze: "kurz",
   kürz: "kurz",
   Loose: "Loos",
+  Maasse: "Maass",
   Magistrate: "Magistrat",
   magistratu: "magistratus",
   maiores: "maior",
@@ -67,9 +75,12 @@ export const LEMMA_ALIASES: Readonly<Record<string, string>> = {
   minores: "minor",
   mochen: "mögen",
   Municipien: "Municipium",
+  nachblieben: "nachbleiben",
   Nachtrage: "Nachtragen",
+  Novellendichters: "Novellendichter",
   Oberfeldherrn: "Oberfeldherr",
   patricischen: "patricisch",
+  Period: "Periode",
   Priesterthümer: "Priesterthum",
   Principats: "Principat",
   Privatalterthümern: "Privatalterthümer",
@@ -80,15 +91,28 @@ export const LEMMA_ALIASES: Readonly<Record<string, string>> = {
   provocatione: "provocatio",
   publicum: "publicus",
   Quästore: "Quästor",
+  rechtfertigender: "rechtfertigend",
   Rechtssystems: "Rechtssystem",
+  siebzehnt: "siebzehnte",
   Sortition: "sortitio",
   Specialcompetenzen: "Specialcompetenz",
   Staatsalterthümern: "Staatsalterthümer",
   Stadtpräfecte: "Stadtpräfect",
   statthafen: "statthaft",
+  Thalgründe: "Thalgrund",
+  Thate: "That",
   tribunicischen: "tribunicisch",
+  Umblicke: "Umblick",
+  Unwerthe: "Unwerth",
+  Unwill: "Unwille",
   Volkstribune: "Volkstribun",
+  Vorhall: "Vorhalle",
   Wahlqualificationen: "Wahlqualification",
+  Waldesrande: "Waldesrand",
+  Werdeprocesses: "Werdeprocess",
+  wöhnen: "gewöhnen",
+  Zeil: "Zeile",
+  zurücurufen: "zurückrufen",
   Zwischenkönige: "Zwischenkönig",
   übl: "übel",
 };
@@ -105,9 +129,9 @@ export const normalizeLemma = (lemma: string, form?: string): string =>
   (form !== undefined ? FORM_ALIASES[`${form} ${lemma}`] : undefined) ?? LEMMA_ALIASES[lemma] ?? lemma;
 
 /**
- * The modern spelling of a folded 1887 lemma, for dictionary lookup only (the reader shows the lemma as Mommsen
- * spells it): Ue- Oe- Ae- → Ü- Ö- Ä-, th → t, c → k or z, -iren/-irung → -ieren/-ierung, -elung → -lung.
- * Undefined when the spelling is already modern.
+ * The modern spelling of a folded 1876/1887 lemma, for dictionary lookup only (the reader shows the lemma as the
+ * author spells it): Ue- Oe- Ae- → Ü- Ö- Ä-, th → t, c → k or z, -iren/-irung → -ieren/-ierung, -elung → -lung,
+ * Litter- → Liter-, aass → ass (Maass → Maß). Undefined when the spelling is already modern.
  */
 export function modernKey(key: string): string | undefined {
   const modern = key
@@ -119,6 +143,8 @@ export function modernKey(key: string): string | undefined {
     .replace(/ir(en|end|ung|t|te|ten|ter|tes|bar)$/u, "ier$1")
     .replace(/elung$/u, "lung")
     .replace(/niss$/u, "nis")
-    .replace(/(sä|gesa)mmt/gu, "$1mt");
+    .replace(/(sä|gesa)mmt/gu, "$1mt")
+    .replace(/litter/gu, "liter")
+    .replace(/aass/gu, "ass");
   return modern === key ? undefined : modern;
 }

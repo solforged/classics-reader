@@ -1,5 +1,5 @@
 // Checks the Wiktionary extract kept under corpora/altertum/data/; with --kaikki, rewrites data/wiktionary.jsonl from
-// kaikki.org's German dump for every lemma attested in the CoNLL-U, in Mommsen's spelling and the modern one.
+// kaikki.org's German dump for every lemma attested in the CoNLL-U, in the authors' spelling and the modern one.
 import { join } from "node:path";
 import { pack } from "../../packs/deu";
 import { keepWiktionary } from "../../scripts/core/fetch";

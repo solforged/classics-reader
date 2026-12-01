@@ -1,7 +1,7 @@
-// The Roman-law glossary for Mommsen’s Staatsrecht: Mommsen's constitutional vocabulary in the sense the
-// Staatsrecht gives it, German terms in his 1887 spelling and the Latin he writes as Latin (keyed by the form UDPipe
-// leaves as its lemma; lib/lemmas.ts maps inflected Latin to these heads). The English column of the reader renders
-// the German terms as data/terms.tsv fixes them.
+// The reader's glossary: Mommsen's constitutional vocabulary in the sense the Staatsrecht gives it, German terms in his
+// 1887 spelling and the Latin he writes as Latin (keyed by the form UDPipe leaves as its lemma; lib/lemmas.ts maps
+// inflected Latin to these heads), then Rohde's terms for the novel and its forerunners and the scholars, works and
+// names he cites. The English column of the reader renders the German terms as data/terms/<collection>.tsv fixes them.
 import type { Article } from "../../../src/lib/dict";
 import { buildGlossary as makeGlossary, type GlossaryItem } from "../../../scripts/core/glossary";
 
@@ -923,6 +923,203 @@ const ITEMS: readonly GlossaryItem[] = [
     head: "Wilamowitz",
     pos: "proper noun",
     gloss: "Ulrich von Wilamowitz-Moellendorff (1848–1931), classical philologist and Mommsen’s son-in-law",
+  },
+  // Rohde’s terms for the novel and its forerunners
+  {
+    head: "Romandichtung",
+    pos: "noun",
+    gloss: "novel-writing: the novel as a kind of poetry, for Rohde a ‘prosaic poetry’ that kept the matter of poetry and gave up verse",
+  },
+  {
+    head: "Romanlitteratur",
+    pos: "noun",
+    gloss: "novel literature: the Greek novels and their fragments as a body of literature",
+  },
+  {
+    head: "Romanschreiber",
+    pos: "noun",
+    gloss: "novelist, writer of novels",
+  },
+  {
+    head: "Novellistik",
+    pos: "noun",
+    gloss: "novella literature: the short realistic tale (the Milesian tales, Boccaccio’s kind) as a genre, which Rohde keeps apart from the novel",
+  },
+  {
+    head: "Novellenlitteratur",
+    pos: "noun",
+    gloss: "novella literature: the body of short realistic tales (see Novellistik)",
+  },
+  {
+    head: "novellistisch",
+    pos: "adjective",
+    gloss: "of the novella; in the manner of the novella",
+  },
+  {
+    head: "Novellenerzählung",
+    pos: "noun",
+    gloss: "novella-tale: a single short tale of the novella kind",
+  },
+  {
+    head: "Novellendichter",
+    pos: "noun",
+    gloss: "novella writer",
+  },
+  {
+    head: "Litteraturgattung",
+    pos: "noun",
+    gloss: "literary genre (older spelling of Literaturgattung)",
+  },
+  {
+    head: "Litteraturgeschichte",
+    pos: "noun",
+    gloss: "literary history (older spelling of Literaturgeschichte)",
+  },
+  {
+    head: "litterarhistorisch",
+    pos: "adjective",
+    gloss: "literary-historical (older spelling of literarhistorisch)",
+  },
+  {
+    head: "Erzählungslitteratur",
+    pos: "noun",
+    gloss: "narrative literature: storytelling in prose and verse as a body of literature",
+  },
+  {
+    head: "Dichtungsgattung",
+    pos: "noun",
+    gloss: "genre of poetry, literary kind",
+  },
+  {
+    head: "Liebesdichtung",
+    pos: "noun",
+    gloss: "love poetry; for Rohde, poetry whose matter is the story of a love",
+  },
+  {
+    head: "Liebeserzählung",
+    pos: "noun",
+    gloss: "love story, erotic narrative",
+  },
+  {
+    head: "Sagendichtung",
+    pos: "noun",
+    gloss: "poetry of legend: poetry whose matter is the inherited myths of gods and heroes",
+  },
+  {
+    head: "Dichtermythen",
+    pos: "noun, plural",
+    gloss: "poets’ myths: the myths as the poets had shaped them, as against the popular belief behind them",
+  },
+  {
+    head: "Götterglaube",
+    pos: "noun",
+    gloss: "belief in the gods",
+  },
+  {
+    head: "Volksglaube",
+    pos: "noun",
+    gloss: "popular belief: the religion of the people, as against the poets’ and philosophers’ versions of it",
+  },
+  {
+    head: "Volksphantasie",
+    pos: "noun",
+    gloss: "popular imagination: the collective imagination of a people, from which Rohde derives myth",
+  },
+  {
+    head: "Ausartung",
+    pos: "noun",
+    gloss: "degeneration; after Schiller, the false extreme into which the naive (as realism) or the sentimental (as idealism) can fall",
+  },
+  {
+    head: "Auctorität",
+    pos: "noun",
+    gloss: "authority (older spelling of Autorität)",
+  },
+  {
+    head: "milesisch",
+    pos: "adjective",
+    gloss: "Milesian; die milesischen Fabeln, the Milesian tales: short erotic and comic stories named after the Milesiaka of Aristides of Miletus",
+  },
+  {
+    head: "alexandrinisch",
+    pos: "adjective",
+    gloss: "Alexandrian: of the Hellenistic poets and scholars of Alexandria under the Ptolemies",
+  },
+  // Scholars, works and names Rohde cites
+  {
+    head: "Chassang",
+    pos: "proper noun",
+    gloss: "Alexis Chassang (1827–1888), French Hellenist, author of Histoire du roman et de ses rapports avec l’histoire dans l’antiquité grecque et latine (1862)",
+  },
+  {
+    head: "Huet",
+    pos: "proper noun",
+    gloss: "Pierre-Daniel Huet (1630–1721), Bishop of Avranches, whose Traité de l’origine des romans (1670) derived the novel from the Orient",
+  },
+  {
+    head: "Dunlop",
+    pos: "proper noun",
+    gloss: "John Colin Dunlop (1785–1842), Scottish author of The History of Fiction (1814)",
+  },
+  {
+    head: "Koraïs",
+    pos: "proper noun",
+    gloss: "Adamantios Koraïs (1748–1833), Greek scholar in Paris; his edition of Heliodorus’ Aethiopica (1804) opens with a letter on the Greek novel",
+  },
+  {
+    head: "Villemain",
+    pos: "proper noun",
+    gloss: "Abel-François Villemain (1790–1870), French critic and minister, author of an Essai sur les romans grecs",
+  },
+  {
+    head: "Buttmann",
+    pos: "proper noun",
+    gloss: "Philipp Buttmann (1764–1829), Berlin philologist, author of Mythologus (1828–1829)",
+  },
+  {
+    head: "Scudéry",
+    pos: "proper noun",
+    gloss: "Georges de Scudéry (1601–1667), under whose name his sister Madeleine (1607–1701) published the long heroic novels Artamène and Clélie",
+  },
+  {
+    head: "Gomberville",
+    pos: "proper noun",
+    gloss: "Marin Le Roy de Gomberville (1600–1674), French author of heroic novels (Polexandre)",
+  },
+  {
+    head: "Aristides",
+    pos: "proper noun",
+    gloss: "Aristides of Miletus (about 100 BC), author of the lost Milesiaka, the bawdy tales that gave the Milesian tales their name",
+  },
+  {
+    head: "Milet",
+    pos: "proper noun",
+    gloss: "Miletus, Greek city on the coast of Asia Minor",
+  },
+  {
+    head: "Tatius",
+    pos: "proper noun",
+    gloss: "Achilles Tatius, author of the Greek novel Leucippe and Clitophon",
+  },
+  {
+    head: "Pantschatantra",
+    pos: "proper noun",
+    gloss: "the Panchatantra, Sanskrit collection of animal fables",
+  },
+  {
+    head: "Sindabad",
+    pos: "proper noun",
+    gloss: "the Book of Sindbad, the oriental frame tale of the Seven Sages (not Sindbad the Sailor)",
+  },
+  {
+    head: "Vetâlapantschavinçati",
+    pos: "proper noun",
+    gloss: "the Vetālapañcaviṃśati, ‘Twenty-five tales of the vampire’, Sanskrit story collection",
+  },
+  {
+    head: "Gräen",
+    pos: "proper noun",
+    gloss: "the Graeae, sisters of the Gorgons, grey-haired from birth (Hesiod, Theogony 270–271)",
   },
 ];
 
