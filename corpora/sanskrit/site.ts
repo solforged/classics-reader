@@ -43,6 +43,41 @@ const valmiki: Collection = {
   }],
 };
 
+const vyasa: Collection = {
+  info: {
+    id: "vyasa",
+    title: "Vyāsa",
+    subtitle: "Mahābhārata · the story of Nala",
+    notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
+  },
+  groups: ["Mahābhārata"],
+  credits: "",
+  works: [{
+    slug: "mahabharata-3-50",
+    abbr: "MBh. 3.50",
+    title: "Mahābhārata, Āraṇyakaparvan 50",
+    english: "Nala and the golden swan",
+    summary: "The sage Bṛhadaśva begins the story of Nala for the exiled Yudhiṣṭhira. Nala, king of the Niṣadhas, and " +
+      "Damayantī, princess of Vidarbha, fall in love by report alone; a golden swan that Nala catches and frees carries " +
+      "his praises to her.",
+    collection: "vyasa",
+    group: "Mahābhārata",
+    levels: [{ name: "Book" }, { name: "Chapter" }, { name: "Verse" }],
+    sources: SOURCES,
+  }, {
+    slug: "mahabharata-3-51",
+    abbr: "MBh. 3.51",
+    title: "Mahābhārata, Āraṇyakaparvan 51",
+    english: "Damayantī’s self-choice is proclaimed",
+    summary: "Damayantī pines for Nala, and her father proclaims her svayaṃvara, at which she will choose her husband. " +
+      "The kings of the earth set out for Vidarbha; Nārada tells Indra of it, and the gods go too, meeting Nala on the way.",
+    collection: "vyasa",
+    group: "Mahābhārata",
+    levels: [{ name: "Book" }, { name: "Chapter" }, { name: "Verse" }],
+    sources: SOURCES,
+  }],
+};
+
 const kalidasa: Collection = {
   info: {
     id: "kalidasa",
@@ -265,14 +300,14 @@ const jayadeva: Collection = {
   }],
 };
 
-const COLLECTIONS: readonly Collection[] = [valmiki, kalidasa, asvaghosa, nagarjuna, bharavi, bhartrhari, amaru, jayadeva];
+const COLLECTIONS: readonly Collection[] = [vyasa, valmiki, kalidasa, asvaghosa, nagarjuna, bharavi, bhartrhari, amaru, jayadeva];
 
 export const site: ReaderSite = {
   id: "sanskrit",
   name: "Classical Sanskrit",
   shortName: "Sanskrit",
-  eyebrow: "Vālmīki · Kālidāsa · Aśvaghoṣa · Nāgārjuna · Bhāravi · Bhartṛhari · Amaru · Jayadeva",
-  lede: "Classical Sanskrit poetry with facing English: the first two cantos of Vālmīki’s <i>Rāmāyaṇa</i>, Nārada’s story of Rāma and the birth of poetry from grief; Kālidāsa’s <i>Meghadūta</i>, the cloud messenger, and the third and fifth cantos of his <i>Kumārasaṃbhava</i>, the burning of Kāma and Pārvatī’s penance; " +
+  eyebrow: "Vyāsa · Vālmīki · Kālidāsa · Aśvaghoṣa · Nāgārjuna · Bhāravi · Bhartṛhari · Amaru · Jayadeva",
+  lede: "Classical Sanskrit poetry with facing English: the opening of the story of Nala and Damayantī from the <i>Mahābhārata</i>; the first two cantos of Vālmīki’s <i>Rāmāyaṇa</i>, Nārada’s story of Rāma and the birth of poetry from grief; Kālidāsa’s <i>Meghadūta</i>, the cloud messenger, and the third and fifth cantos of his <i>Kumārasaṃbhava</i>, the burning of Kāma and Pārvatī’s penance; " +
     "the third and thirteenth cantos of Aśvaghoṣa’s <i>Buddhacarita</i>, in which the prince first sees old age, sickness and death, and defeats Māra; the twenty-fourth and twenty-fifth chapters of Nāgārjuna’s <i>Mūlamadhyamakakārikā</i>, on emptiness, the noble truths and nirvāṇa; the first canto of Bhāravi’s <i>Kirātārjunīya</i>, in which Draupadī goads Yudhiṣṭhira to war; " +
     "Bhartṛhari’s <i>Nītiśataka</i>, a hundred verses on worldly wisdom; the <i>Amaruśataka</i>, a hundred verses on love; and the first canto of Jayadeva’s <i>Gītagovinda</i>. " +
     "Click any Sanskrit word for its lemma, grammar and dictionary entry, including the words joined by sandhi or in compounds. " +

@@ -28,6 +28,8 @@ export const DCS_FILES: Readonly<Record<string, { file: string; part?: string }>
   "ramayana-1-1": { file: "Rāmāyaṇa/Rāmāyaṇa-0000-Rām, Bā, 1-1067.conllu", part: "1.1" },
   "ramayana-1-2": { file: "Rāmāyaṇa/Rāmāyaṇa-0001-Rām, Bā, 2-1070.conllu", part: "1.2" },
   "gitagovinda-1": { file: "Gītagovinda/Gītagovinda-0000-GītGov, 1-2479.conllu", part: "1" },
+  "mahabharata-3-50": { file: "Mahābhārata/Mahābhārata-0347-MBh, 3, 50-1276.conllu", part: "3.50" },
+  "mahabharata-3-51": { file: "Mahābhārata/Mahābhārata-0348-MBh, 3, 51-1278.conllu", part: "3.51" },
 };
 
 /** A work's DCS file under the cache. */
