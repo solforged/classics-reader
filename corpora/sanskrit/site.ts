@@ -17,6 +17,18 @@ const valmiki: Collection = {
   groups: ["Rāmāyaṇa"],
   credits: "",
   works: [{
+    slug: "ramayana-1-1",
+    abbr: "Rām. 1.1",
+    title: "Rāmāyaṇa, Bālakāṇḍa 1",
+    english: "Nārada’s story of Rāma",
+    summary: "Vālmīki asks the sage Nārada whether there is now in the world a man perfect in virtue. Nārada names " +
+      "Rāma and tells his whole story in brief: the exile with Sītā and Lakṣmaṇa, Sītā’s abduction by Rāvaṇa, the " +
+      "alliance with Sugrīva and Hanumān, the war in Laṅkā, the return to Ayodhyā and Rāma’s golden reign.",
+    collection: "valmiki",
+    group: "Rāmāyaṇa",
+    levels: [{ name: "Book" }, { name: "Canto" }, { name: "Verse" }],
+    sources: SOURCES,
+  }, {
     slug: "ramayana-1-2",
     abbr: "Rām. 1.2",
     title: "Rāmāyaṇa, Bālakāṇḍa 2",
@@ -248,7 +260,7 @@ export const site: ReaderSite = {
   name: "Classical Sanskrit",
   shortName: "Sanskrit",
   eyebrow: "Vālmīki · Kālidāsa · Aśvaghoṣa · Nāgārjuna · Bhāravi · Bhartṛhari · Amaru · Jayadeva",
-  lede: "Classical Sanskrit poetry with facing English: the second canto of Vālmīki’s <i>Rāmāyaṇa</i>, in which poetry is born from grief; Kālidāsa’s <i>Meghadūta</i>, the cloud messenger, and the fifth canto of his <i>Kumārasaṃbhava</i>; " +
+  lede: "Classical Sanskrit poetry with facing English: the first two cantos of Vālmīki’s <i>Rāmāyaṇa</i>, Nārada’s story of Rāma and the birth of poetry from grief; Kālidāsa’s <i>Meghadūta</i>, the cloud messenger, and the fifth canto of his <i>Kumārasaṃbhava</i>; " +
     "the third and thirteenth cantos of Aśvaghoṣa’s <i>Buddhacarita</i>, in which the prince first sees old age, sickness and death, and defeats Māra; the twenty-fourth and twenty-fifth chapters of Nāgārjuna’s <i>Mūlamadhyamakakārikā</i>, on emptiness, the noble truths and nirvāṇa; the first canto of Bhāravi’s <i>Kirātārjunīya</i>, in which Draupadī goads Yudhiṣṭhira to war; " +
     "Bhartṛhari’s <i>Nītiśataka</i>, a hundred verses on worldly wisdom; the <i>Amaruśataka</i>, a hundred verses on love; and the first canto of Jayadeva’s <i>Gītagovinda</i>. " +
     "Click any Sanskrit word for its lemma, grammar and dictionary entry, including the words joined by sandhi or in compounds. " +
