@@ -20,7 +20,7 @@ import { decorateOpeningInitial } from "./helpers";
 import type { EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
 const HISTORY_COLS = new Set(["herodotus", "thucydides", "xenophon", "plutarch"]);
-const STOA_COLS = new Set(["epictetus", "marcus"]);
+const STOA_COLS = new Set(["aristotle", "epictetus", "marcus"]);
 
 const PLATES = {
   iliad: {
@@ -133,6 +133,10 @@ function resolveGreekSection(col?: string, slug?: string): "archaic" | "history"
   if (col === "anna" || slug?.startsWith("alexiad")) return "byzantine";
   if (
     (col && STOA_COLS.has(col))
+    || slug?.startsWith("politics")
+    || slug === "athenian-constitution"
+    || slug?.startsWith("nicomachean-ethics")
+    || slug?.startsWith("eudemian-ethics")
     || slug?.startsWith("discourses")
     || slug === "enchiridion"
     || slug?.startsWith("meditations")

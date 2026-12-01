@@ -124,6 +124,163 @@ function sections<T>(work: Element, what: string,
   return out;
 }
 
+const BEKKER = /^\d{4}[ab]$/u;
+
+const finalizeGreek = (blocks: Blocks<Span>): Block<Span[]>[] =>
+  blocks.blocks.flatMap((block): Block<Span[]>[] => {
+    if (block.kind === "verse") return [{ kind: "verse", lines: block.lines.map(tidySpans).filter((line) => line.length) }];
+    const text = tidySpans(block.text);
+    return text.length ? [{ kind: "prose", text }] : [];
+  });
+
+/**
+ * Walks Greek TEI nodes into one section, or (when `splitBekker` is set) splits across Bekker page milestones
+ * (`1094a`, `1214a`), flushing each Bekker page into `out`.
+ */
+function walkGreek(root: Element, where: string, out: Section<Span[]>[],
+  initial: { chapter: string; section: string }, splitBekker = false): void {
+  let blocks = new Blocks<Span>();
+  let section: Section<Span[]> = { chapter: initial.chapter, section: initial.section, paragraph: false, blocks: [], notes: [] };
+  let first = true;
+  let opening = true; // nothing of the current section's text read yet
+  let freshIndented = false; // an indented <p> just opened, before any non-whitespace text
+  let supplied = false; // inside the editor's angle brackets
+  let quoted = 0; // inside a quotation
+  let label: string | undefined; // a speaker in a quoted dialogue, printed before his next line
+  const flush = (nextSection: string): void => {
+    section.blocks = finalizeGreek(blocks);
+    if (section.blocks.length) out.push(section);
+    blocks = new Blocks<Span>();
+    section = { chapter: initial.chapter, section: nextSection, paragraph: freshIndented, blocks: [], notes: [] };
+    first = false;
+    opening = true;
+  };
+  /**
+   * Reads an element's children; verse in it, its lines broken by <lb/>, becomes lines: Schenkl's Epictetus begins
+   * each line with one, after the prose that leads into the quotation; Leopold's Marcus breaks the lines with them,
+   * and what comes before the first is the first line.
+   */
+  const lines = (el: Node, kind: SpanKind): void => {
+    const parts = children(el);
+    const breaks = parts.flatMap((c, i) => (isElement(c) && c.localName === "lb" ? [i] : []));
+    if (!breaks.length) return parts.forEach((c) => walk(c, kind));
+    const before = parts.slice(0, breaks[0]);
+    if (before.some((c) => /\S/u.test(c.textContent ?? ""))) blocks.line(() => before.forEach((c) => walk(c, kind)));
+    else before.forEach((c) => walk(c, kind));
+    breaks.forEach((at, b) => blocks.line(() => parts.slice(at + 1, breaks[b + 1]).forEach((c) => walk(c, kind))));
+  };
+  const walk = (node: Node, kind: SpanKind): void => {
+    if (node.nodeType === 3) {
+      const text = greekText(node.nodeValue ?? "");
+      if (/\S/u.test(text)) {
+        opening = false;
+        freshIndented = false;
+      }
+      // Angle brackets set off the editor's supplements: they stay in the text, and what they hold is supplied.
+      for (const part of text.split(/([〈〉])/u)) {
+        if (!part) continue;
+        if (part === "〈") supplied = true;
+        blocks.add({ text: part, kind: supplied && kind === "text" && part !== "〈" ? "supplied" : kind }, !/\S/u.test(part));
+        if (part === "〉") supplied = false;
+      }
+      return;
+    }
+    if (!isElement(node)) return;
+    switch (node.localName) {
+      case "div":
+        return children(node).forEach((c) => walk(c, kind));
+      case "p": {
+        const indented = /indent/u.test(node.getAttribute("rend") ?? "");
+        if (first && indented) section.paragraph = true;
+        first = false;
+        freshIndented = indented;
+        blocks.paragraph();
+        return lines(node, kind);
+      }
+      case "sp":
+      case "lg":
+        return children(node).forEach((c) => walk(c, kind));
+      case "num":
+        children(node).forEach((c) => walk(c, kind));
+        return blocks.add({ text: "\u02b9", kind }, false); // Greek numeral keraia (ʹ)
+      case "list": {
+        if (node.getAttribute("rend") === "row") {
+          const items = children(node).filter(isElement).filter((c) => c.localName === "item");
+          return blocks.line(() => {
+            items.forEach((item, i) => {
+              if (i > 0) blocks.add({ text: " · ", kind }, false);
+              children(item).forEach((c) => walk(c, kind));
+            });
+          });
+        }
+        return children(node).forEach((c) => walk(c, kind));
+      }
+      case "item":
+        return children(node).forEach((c) => walk(c, kind));
+      case "speaker":
+        if (quoted) label = collapse(node.textContent ?? "");
+        else section.speaker = collapse(node.textContent ?? "");
+        return;
+      case "l":
+        return blocks.line(() => {
+          if (label) blocks.add({ text: `${label} `, kind: "label" }, false);
+          label = undefined;
+          children(node).forEach((c) => walk(c, kind));
+        });
+      case "quote":
+      case "cit": {
+        quoted++;
+        lines(node, kind);
+        quoted--;
+        return;
+      }
+      case "q":
+      case "choice":
+      case "corr":
+        return children(node).forEach((c) => walk(c, kind));
+      case "add":
+        return children(node).forEach((c) => walk(c, kind === "text" ? "supplied" : kind));
+      case "del":
+        return children(node).forEach((c) => walk(c, "deleted"));
+      case "gap":
+        return blocks.add({ text: " … ", kind }, false);
+      case "note": // a footnote number, set between two words without a space
+      case "bibl":
+      case "title": // a reference the text cites, as a <bibl>
+        return blocks.add({ text: " ", kind }, true);
+      case "sic": // a <choice>'s or <corr>'s reading, left for its correction; alone, words the editor marks as corrupt
+        if (["choice", "corr"].includes((node.parentNode as Element | null)?.localName ?? "")) return;
+        blocks.add({ text: "†", kind }, false);
+        children(node).forEach((c) => walk(c, kind));
+        return blocks.add({ text: "†", kind }, false);
+      case "milestone": {
+        const unit = node.getAttribute("unit") ?? "";
+        const n = node.getAttribute("n") ?? "";
+        if (splitBekker && (unit === "page" || unit === "section") && BEKKER.test(n)) {
+          if (opening && !section.section) {
+            section.section = n;
+            if (freshIndented) section.paragraph = true;
+          } else if (section.section !== n) {
+            flush(n);
+          }
+          return;
+        }
+        if (opening && unit === "para") section.paragraph = true;
+        return;
+      }
+      case "pb":
+      case "label": // the numbers of sections printed as one, "(25, 26)" (Schenkl's Epictetus 2.13.25)
+      case "head":
+        return;
+      default:
+        throw new Error(`${where}: unexpected element ${node.localName}`);
+    }
+  };
+  children(root).forEach((c) => walk(c, "text"));
+  section.blocks = finalizeGreek(blocks);
+  if (section.blocks.length || !splitBekker) out.push(section);
+}
+
 /**
  * The Greek of a work (`book`, or the whole edition), section by section, in spans. Editorial notes (<note>, footnote
  * numbers) and references (<bibl>) are left out; a lacuna (<gap>) is an ellipsis; a <choice> reads its correction, and
@@ -132,101 +289,50 @@ function sections<T>(work: Element, what: string,
  */
 export function parseGreek(xml: string, book: string | undefined, what: string): Section<Span[]>[] {
   return sections<Span[]>(workDiv(xml, book, what), what, (div, section, where) => {
-    const blocks = new Blocks<Span>();
-    let first = true;
-    let opening = true; // nothing of the section's text read yet
-    let supplied = false; // inside the editor's angle brackets
-    let quoted = 0; // inside a quotation
-    let label: string | undefined; // a speaker in a quoted dialogue, printed before his next line
-    /**
-     * Reads an element's children; verse in it, its lines broken by <lb/>, becomes lines: Schenkl's Epictetus begins
-     * each line with one, after the prose that leads into the quotation; Leopold's Marcus breaks the lines with them,
-     * and what comes before the first is the first line.
-     */
-    const lines = (el: Node, kind: SpanKind): void => {
-      const parts = children(el);
-      const breaks = parts.flatMap((c, i) => (isElement(c) && c.localName === "lb" ? [i] : []));
-      if (!breaks.length) return parts.forEach((c) => walk(c, kind));
-      const before = parts.slice(0, breaks[0]);
-      if (before.some((c) => /\S/u.test(c.textContent ?? ""))) blocks.line(() => before.forEach((c) => walk(c, kind)));
-      else before.forEach((c) => walk(c, kind));
-      breaks.forEach((at, b) => blocks.line(() => parts.slice(at + 1, breaks[b + 1]).forEach((c) => walk(c, kind))));
-    };
-    const walk = (node: Node, kind: SpanKind): void => {
-      if (node.nodeType === 3) {
-        const text = greekText(node.nodeValue ?? "");
-        if (/\S/u.test(text)) opening = false;
-        // Angle brackets set off the editor's supplements: they stay in the text, and what they hold is supplied.
-        for (const part of text.split(/([〈〉])/u)) {
-          if (!part) continue;
-          if (part === "〈") supplied = true;
-          blocks.add({ text: part, kind: supplied && kind === "text" && part !== "〈" ? "supplied" : kind }, !/\S/u.test(part));
-          if (part === "〉") supplied = false;
-        }
-        return;
-      }
-      if (!isElement(node)) return;
-      switch (node.localName) {
-        case "p":
-          if (first && /indent/u.test(node.getAttribute("rend") ?? "")) section.paragraph = true;
-          first = false;
-          blocks.paragraph();
-          return lines(node, kind);
-        case "sp":
-          return children(node).forEach((c) => walk(c, kind));
-        case "speaker":
-          if (quoted) label = collapse(node.textContent ?? "");
-          else section.speaker = collapse(node.textContent ?? "");
-          return;
-        case "l":
-          return blocks.line(() => {
-            if (label) blocks.add({ text: `${label} `, kind: "label" }, false);
-            label = undefined;
-            children(node).forEach((c) => walk(c, kind));
-          });
-        case "quote":
-        case "cit": {
-          quoted++;
-          lines(node, kind);
-          quoted--;
-          return;
-        }
-        case "q":
-        case "choice":
-        case "corr":
-          return children(node).forEach((c) => walk(c, kind));
-        case "add":
-          return children(node).forEach((c) => walk(c, kind === "text" ? "supplied" : kind));
-        case "del":
-          return children(node).forEach((c) => walk(c, "deleted"));
-        case "gap":
-          return blocks.add({ text: " … ", kind }, false);
-        case "note": // a footnote number, set between two words without a space
-        case "bibl":
-        case "title": // a reference the text cites, as a <bibl>
-          return blocks.add({ text: " ", kind }, true);
-        case "sic": // a <choice>'s or <corr>'s reading, left for its correction; alone, words the editor marks as corrupt
-          if (["choice", "corr"].includes((node.parentNode as Element | null)?.localName ?? "")) return;
-          blocks.add({ text: "†", kind }, false);
-          children(node).forEach((c) => walk(c, kind));
-          return blocks.add({ text: "†", kind }, false);
-        case "milestone":
-          if (opening && node.getAttribute("unit") === "para") section.paragraph = true;
-          return;
-        case "pb":
-        case "label": // the numbers of sections printed as one, "(25, 26)" (Schenkl's Epictetus 2.13.25)
-          return;
-        default:
-          throw new Error(`${where}: unexpected element ${node.localName}`);
-      }
-    };
-    children(div).forEach((c) => walk(c, "text"));
-    section.blocks = blocks.blocks.flatMap((block): Block<Span[]>[] => {
-      if (block.kind === "verse") return [{ kind: "verse", lines: block.lines.map(tidySpans).filter((line) => line.length) }];
-      const text = tidySpans(block.text);
-      return text.length ? [{ kind: "prose", text }] : [];
-    });
+    const out: Section<Span[]>[] = [];
+    walkGreek(div, where, out, { chapter: section.chapter, section: section.section });
+    Object.assign(section, out[0]!);
   });
+}
+
+/**
+ * The Greek of an Aristotle book, one section per Bekker page (`1252a`, `1094a`, `1214a`): reads direct
+ * `<div subtype="bekker_page">` divisions (Politics) or splits on Bekker page milestones (Nicomachean and Eudemian
+ * Ethics). `openingPage` names the Bekker page when a book opens mid-page (NE books 2 and 7).
+ */
+export function parseGreekBekker(xml: string, book: string, what: string, openingPage = ""): Section<Span[]>[] {
+  const work = workDiv(xml, book, what);
+  const bekkerDivs = divs(work, "bekker_page");
+  const out: Section<Span[]>[] = [];
+  if (bekkerDivs.length) {
+    for (const div of bekkerDivs) {
+      const page = div.getAttribute("n") ?? "";
+      if (!BEKKER.test(page)) throw new Error(`${what}: bekker_page "${page}"`);
+      walkGreek(div, `${what} ${page}`, out, { chapter: book, section: page });
+    }
+  } else {
+    walkGreek(work, what, out, { chapter: book, section: openingPage }, true);
+  }
+  if (!out.length) throw new Error(`${what}: no Bekker pages`);
+  for (const s of out) if (!BEKKER.test(s.section)) throw new Error(`${what}: missing Bekker page on section "${s.section}"`);
+  return out;
+}
+
+/**
+ * The Greek of a chapter-numbered prose work whose top divisions are `<div subtype="section" n="1..N">` holding
+ * `<div subtype="subsection">`s (Aristotle's Constitution of the Athenians): skips non-numeric trailing fragments
+ * (`frag_1`…) and merges each chapter's subsections into one section.
+ */
+export function parseGreekChapters(xml: string, what: string): Section<Span[]>[] {
+  const work = workDiv(xml, undefined, what);
+  const out: Section<Span[]>[] = [];
+  for (const div of divs(work, "section")) {
+    const n = div.getAttribute("n") ?? "";
+    if (!/^\d+$/u.test(n)) continue;
+    walkGreek(div, `${what} ${n}`, out, { chapter: n, section: "1" });
+  }
+  if (!out.length) throw new Error(`${what}: no chapters`);
+  return out;
 }
 
 /**
@@ -237,7 +343,7 @@ export function parseGreek(xml: string, book: string | undefined, what: string):
  * and a question mark where a page break fell inside a word ("μ?ὲν"); both are left out.
  */
 const greekText = (text: string): string =>
-  text.replace(/\u1fbd|(?<=\p{L}\p{M}*)\u2019/gu, "\u02bc").replace(/\u02bd/gu, "")
+  text.replace(/\u1fbd|(?<=\p{L}\p{M}*)\u2019/gu, "\u02bc").replace(/[\u02bd\u1fbe]/gu, "")
     .replace(/(?<=[\s\p{P}])[\u02bc\u1fdd\p{M}]+(?!\p{L})/gu, "")
     .replace(/\?+(?=\p{L})/gu, "");
 
@@ -328,6 +434,189 @@ function quotationMarks(work: Element): (el: Element) => Marks {
   };
 }
 
+const finalizeEnglish = (blocks: Blocks<string>): Block<string>[] => {
+  const tidy = (parts: readonly string[]) => marked(collapse(parts.join(""))).replace(/\s+([,.;:!?])/gu, "$1");
+  return blocks.blocks.flatMap((block): Block<string>[] => {
+    if (block.kind === "verse") return [{ kind: "verse", lines: block.lines.map(tidy).filter(Boolean) }];
+    const text = tidy(block.text);
+    return text ? [{ kind: "prose", text }] : [];
+  });
+};
+
+/**
+ * Walks English TEI nodes into one section, or (when `splitBekker` is set) splits across Bekker page milestones
+ * (`1094a`, `1214a`), flushing each Bekker page into `out`.
+ */
+function walkEnglish(root: Element, marks: (el: Element) => Marks, where: string, out: Section<string>[],
+  initial: { chapter: string; section: string }, splitBekker = false): void {
+  let blocks = new Blocks<string>();
+  let section: Section<string> = { chapter: initial.chapter, section: initial.section, paragraph: false, blocks: [], notes: [] };
+  let opening = true; // nothing of the section's text read yet
+  let freshIndented = false; // an indented <p> just opened, before any non-whitespace text
+  let quoted = 0; // inside a quotation
+  let label: string | undefined; // a speaker in a quoted dialogue, printed before his next line
+  const flush = (nextSection: string): void => {
+    section.blocks = finalizeEnglish(blocks);
+    if (section.blocks.length) out.push(section);
+    blocks = new Blocks<string>();
+    section = { chapter: initial.chapter, section: nextSection, paragraph: freshIndented, blocks: [], notes: [] };
+    opening = true;
+  };
+  const html = (node: Node): string => {
+    if (node.nodeType === 3) return esc(node.nodeValue ?? "");
+    if (!isElement(node)) return "";
+    const inner = () => children(node).map(html).join("");
+    switch (node.localName) {
+      case "title":
+      case "emph":
+        return `<i>${inner()}</i>`;
+      case "foreign":
+        return node.getAttribute("xml:lang") === "grc" ? `<span lang="grc">${inner()}</span>` : `<i>${inner()}</i>`;
+      case "reg":
+      case "pb":
+      case "sic":
+        return "";
+      case "p": // a note of several paragraphs (Long's)
+        return `<p>${inner()}</p>`;
+      case "q": {
+        const { open, close, continued } = marks(node);
+        return `${continued ? "" : open}${inner()}${close}`;
+      }
+      case "name":
+      case "placeName":
+      case "persName":
+      case "surname":
+      case "date":
+      case "bibl":
+      case "quote":
+      case "l":
+      case "lg":
+      case "cit":
+      case "choice":
+      case "corr":
+      case "gloss":
+      case "hi":
+        return inner();
+      default:
+        throw new Error(`${where}: unexpected element ${node.localName} in a note`);
+    }
+  };
+  const walk = (node: Node): void => {
+    if (node.nodeType === 3) {
+      const text = node.nodeValue ?? "";
+      if (/\S/u.test(text)) {
+        opening = false;
+        freshIndented = false;
+      }
+      return blocks.add(text, !/\S/u.test(text));
+    }
+    if (!isElement(node)) return;
+    switch (node.localName) {
+      case "div":
+        return children(node).forEach(walk);
+      case "p": {
+        const indented = /indent/u.test(node.getAttribute("rend") ?? "");
+        if (opening && indented) section.paragraph = true;
+        freshIndented = indented;
+        blocks.paragraph();
+        return children(node).forEach(walk);
+      }
+      case "lb":
+        blocks.paragraph();
+        return;
+      case "milestone": {
+        const unit = node.getAttribute("unit") ?? "";
+        const n = node.getAttribute("n") ?? "";
+        if (splitBekker && (unit === "page" || unit === "section") && BEKKER.test(n)) {
+          if (opening && !section.section) {
+            section.section = n;
+            if (freshIndented) section.paragraph = true;
+          } else if (section.section !== n) {
+            flush(n);
+          }
+          return;
+        }
+        if (opening && unit === "para") section.paragraph = true;
+        return;
+      }
+      case "said":
+      case "q": {
+        if (node.getAttribute("who") && !section.speaker) section.speaker = node.getAttribute("who")!;
+        if (!isQuotation(node)) return children(node).forEach(walk);
+        const { open, close, continued } = marks(node);
+        // As printed, a quotation run on from the section before opens again where a paragraph opens.
+        if (open && (!continued || (opening && section.paragraph))) blocks.add(open, false);
+        children(node).forEach(walk);
+        return close ? blocks.add(close, false) : undefined;
+      }
+      case "sp":
+      case "lg":
+        return children(node).forEach(walk);
+      case "list": {
+        if (node.getAttribute("rend") === "row") {
+          const items = children(node).filter(isElement).filter((c) => c.localName === "item");
+          return blocks.line(() => {
+            items.forEach((item, i) => {
+              if (i > 0) blocks.add(" · ", false);
+              children(item).forEach(walk);
+            });
+          });
+        }
+        return children(node).forEach(walk);
+      }
+      case "item":
+        return children(node).forEach(walk);
+      case "speaker":
+        if (quoted) label = collapse(node.textContent ?? "");
+        else section.speaker = collapse(node.textContent ?? "");
+        return;
+      case "note":
+        section.notes.push(marked(collapse(children(node).map(html).join(""))));
+        return blocks.add(` ${NOTE_MARK} `, true);
+      case "l":
+        return blocks.line(() => {
+          if (label) blocks.add(`${label}: `, false);
+          label = undefined;
+          children(node).forEach(walk);
+        });
+      case "label": // a speaker's name at the head of a quoted line (Long's Epictetus)
+        return blocks.add(`${collapse(node.textContent ?? "")} `, false);
+      case "reg":
+      case "bibl":
+      case "pb":
+      case "sic":
+      case "head":
+        return;
+      case "gap":
+        return blocks.add(" … ", false);
+      case "quote":
+      case "cit":
+        quoted++;
+        children(node).forEach(walk);
+        quoted--;
+        return;
+      case "name":
+      case "placeName":
+      case "persName":
+      case "surname":
+      case "date":
+      case "title":
+      case "foreign":
+      case "gloss":
+      case "emph":
+      case "hi":
+      case "choice":
+      case "corr":
+        return children(node).forEach(walk);
+      default:
+        throw new Error(`${where}: unexpected element ${node.localName}`);
+    }
+  };
+  children(root).forEach(walk);
+  section.blocks = finalizeEnglish(blocks);
+  if (section.blocks.length || !splitBekker) out.push(section);
+}
+
 /**
  * The English of a work (`book`, or the whole translation), section by section. Names are read as their text, without
  * the gazetteer's regularized form (<reg>); references (<bibl>) outside a note are left out; each <note> is cut out to
@@ -338,129 +627,32 @@ export function parseEnglish(xml: string, book: string | undefined, what: string
   const work = workDiv(xml, book, what);
   const marks = quotationMarks(work);
   return sections<string>(work, what, (div, section, where) => {
-    const blocks = new Blocks<string>();
-    let opening = true; // nothing of the section's text read yet
-    let quoted = 0; // inside a quotation
-    let label: string | undefined; // a speaker in a quoted dialogue, printed before his next line
-    const html = (node: Node): string => {
-      if (node.nodeType === 3) return esc(node.nodeValue ?? "");
-      if (!isElement(node)) return "";
-      const inner = () => children(node).map(html).join("");
-      switch (node.localName) {
-        case "title":
-        case "emph":
-          return `<i>${inner()}</i>`;
-        case "foreign":
-          return node.getAttribute("xml:lang") === "grc" ? `<span lang="grc">${inner()}</span>` : `<i>${inner()}</i>`;
-        case "reg":
-        case "pb":
-        case "sic":
-          return "";
-        case "p": // a note of several paragraphs (Long's)
-          return `<p>${inner()}</p>`;
-        case "q": {
-          const { open, close, continued } = marks(node);
-          return `${continued ? "" : open}${inner()}${close}`;
-        }
-        case "name":
-        case "placeName":
-        case "persName":
-        case "surname":
-        case "date":
-        case "bibl":
-        case "quote":
-        case "l":
-        case "lg":
-        case "cit":
-        case "choice":
-        case "corr":
-        case "gloss":
-        case "hi":
-          return inner();
-        default:
-          throw new Error(`${where}: unexpected element ${node.localName} in a note`);
-      }
-    };
-    const walk = (node: Node): void => {
-      if (node.nodeType === 3) {
-        const text = node.nodeValue ?? "";
-        if (/\S/u.test(text)) opening = false;
-        return blocks.add(text, !/\S/u.test(text));
-      }
-      if (!isElement(node)) return;
-      switch (node.localName) {
-        case "p":
-          if (opening && /indent/u.test(node.getAttribute("rend") ?? "")) section.paragraph = true;
-          blocks.paragraph();
-          return children(node).forEach(walk);
-        case "milestone":
-          if (opening && node.getAttribute("unit") === "para") section.paragraph = true;
-          return;
-        case "said":
-        case "q": {
-          if (node.getAttribute("who") && !section.speaker) section.speaker = node.getAttribute("who")!;
-          if (!isQuotation(node)) return children(node).forEach(walk);
-          const { open, close, continued } = marks(node);
-          // As printed, a quotation run on from the section before opens again where a paragraph opens.
-          if (open && (!continued || (opening && section.paragraph))) blocks.add(open, false);
-          children(node).forEach(walk);
-          return close ? blocks.add(close, false) : undefined;
-        }
-        case "sp":
-          return children(node).forEach(walk);
-        case "speaker":
-          if (quoted) label = collapse(node.textContent ?? "");
-          else section.speaker = collapse(node.textContent ?? "");
-          return;
-        case "note":
-          section.notes.push(marked(collapse(children(node).map(html).join(""))));
-          return blocks.add(` ${NOTE_MARK} `, true);
-        case "l":
-          return blocks.line(() => {
-            if (label) blocks.add(`${label}: `, false);
-            label = undefined;
-            children(node).forEach(walk);
-          });
-        case "lg":
-          return children(node).forEach(walk);
-        case "label": // a speaker's name at the head of a quoted line (Long's Epictetus)
-          return blocks.add(`${collapse(node.textContent ?? "")} `, false);
-        case "reg":
-        case "bibl":
-        case "pb":
-        case "sic":
-          return;
-        case "gap":
-          return blocks.add(" … ", false);
-        case "quote":
-        case "cit":
-          quoted++;
-          children(node).forEach(walk);
-          quoted--;
-          return;
-        case "name":
-        case "placeName":
-        case "persName":
-        case "surname":
-        case "date":
-        case "title":
-        case "foreign":
-        case "gloss":
-        case "emph":
-        case "hi":
-        case "choice":
-        case "corr":
-          return children(node).forEach(walk);
-        default:
-          throw new Error(`${where}: unexpected element ${node.localName}`);
-      }
-    };
-    children(div).forEach(walk);
-    const tidy = (parts: readonly string[]) => marked(collapse(parts.join(""))).replace(/\s+([,.;:!?])/gu, "$1");
-    section.blocks = blocks.blocks.flatMap((block): Block<string>[] => {
-      if (block.kind === "verse") return [{ kind: "verse", lines: block.lines.map(tidy).filter(Boolean) }];
-      const text = tidy(block.text);
-      return text ? [{ kind: "prose", text }] : [];
-    });
+    const out: Section<string>[] = [];
+    walkEnglish(div, marks, where, out, { chapter: section.chapter, section: section.section });
+    Object.assign(section, out[0]!);
   });
+}
+
+/**
+ * The English of an Aristotle book, one section per Bekker page (`1252a`, `1094a`, `1214a`): reads direct
+ * `<div subtype="bekker_page">` divisions (Politics) or splits on Bekker page milestones (Nicomachean and Eudemian
+ * Ethics). `openingPage` names the Bekker page when a book opens mid-page (NE books 2 and 7).
+ */
+export function parseEnglishBekker(xml: string, book: string, what: string, openingPage = ""): Section<string>[] {
+  const work = workDiv(xml, book, what);
+  const marks = quotationMarks(work);
+  const bekkerDivs = divs(work, "bekker_page");
+  const out: Section<string>[] = [];
+  if (bekkerDivs.length) {
+    for (const div of bekkerDivs) {
+      const page = div.getAttribute("n") ?? "";
+      if (!BEKKER.test(page)) throw new Error(`${what}: bekker_page "${page}"`);
+      walkEnglish(div, marks, `${what} ${page}`, out, { chapter: book, section: page });
+    }
+  } else {
+    walkEnglish(work, marks, what, out, { chapter: book, section: openingPage }, true);
+  }
+  if (!out.length) throw new Error(`${what}: no Bekker pages`);
+  for (const s of out) if (!BEKKER.test(s.section)) throw new Error(`${what}: missing Bekker page on section "${s.section}"`);
+  return out;
 }
