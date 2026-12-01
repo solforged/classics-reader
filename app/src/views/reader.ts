@@ -26,7 +26,6 @@ import {
 } from "../render";
 import {
   appState,
-  getManuscriptEnabled,
   getMarksEnabled,
   getOutlineOpen,
   getReadingMode,
@@ -67,7 +66,7 @@ export async function renderWorkView(
 
   document.title = `${meta.work.title} · ${meta.site.shortName}`;
   const isManuscriptReader = hasManuscript(readerId);
-  applyManuscriptAttrs(readerId, getManuscriptEnabled(), meta.work.collection, slug);
+  applyManuscriptAttrs(readerId, meta.work.collection, slug);
 
   const activeSideIds = meta.activeSideIds;
   const hasTranslation = activeSideIds.length > 1;
@@ -161,11 +160,11 @@ export async function renderWorkView(
 
   const crumbs = meta.works.length > 1 || meta.site.collections.length > 1
     ? [
-      ...libraryCrumbs(readerId),
+      ...libraryCrumbs(),
       { label: meta.site.shortName, href: `#/${encodeURIComponent(readerId)}` },
       { label: meta.work.title },
     ]
-    : [...libraryCrumbs(readerId), { label: meta.work.title }];
+    : [...libraryCrumbs(), { label: meta.work.title }];
 
   const titleLangAttr = /[\u0590-\u06FF]/u.test(meta.work.title) ? ` lang="${esc(pack.code)}" dir="auto"` : "";
   const colophonFiguresHtml = isManuscriptReader ? renderColophonFigures(readerId, slug) : "";
@@ -265,6 +264,8 @@ export async function renderWorkView(
     document.querySelectorAll<HTMLButtonElement>("[data-read-mode]").forEach((btn) => {
       btn.setAttribute("aria-pressed", String(btn.dataset.readMode === mode));
     });
+    if (mode === "veil") toast("Translation veiled (click or hover to peek)");
+    else if (mode === "source") toast("Translation hidden (Parallel brings it back)");
   };
 
   const toggleMarks = () => {
@@ -1013,7 +1014,6 @@ export async function renderWorkView(
       toggleMarks();
     } else if (e.key === "v" && !e.metaKey && !e.ctrlKey && !e.altKey && hasTranslation) {
       setDeskMode(readingMode === "veil" ? "parallel" : "veil");
-      toast(readingMode === "veil" ? "Translation veiled (click or hover to peek)" : "Parallel view");
     } else if (e.key === " " && readingMode === "veil" && focusedRowEl) {
       e.preventDefault();
       focusedRowEl.classList.toggle("is-peeked");

@@ -28,7 +28,7 @@ export async function renderLexicon(root: HTMLElement, readerId: string, initial
 
   root.innerHTML = `${renderTopbar({
     crumbs: [
-      ...libraryCrumbs(readerId),
+      ...libraryCrumbs(),
       { label: home.site.shortName, href: home.works.length > 1 ? `#/${encodeURIComponent(readerId)}` : `#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(home.works[0]!.slug)}` },
       { label: "Lexicon" },
     ],
@@ -248,7 +248,7 @@ export async function renderLemmaDetail(root: HTMLElement, readerId: string, lem
 
   root.innerHTML = `${renderTopbar({
     crumbs: [
-      ...libraryCrumbs(readerId),
+      ...libraryCrumbs(),
       { label: data.site.shortName, href: `#/${encodeURIComponent(readerId)}` },
       { label: "Lexicon", href: `#/${encodeURIComponent(readerId)}/lexicon` },
       { label: data.lemma.lemma },
@@ -349,7 +349,7 @@ export async function renderSearch(root: HTMLElement, readerId: string, initialQ
 
   root.innerHTML = `${renderTopbar({
     crumbs: [
-      ...libraryCrumbs(readerId),
+      ...libraryCrumbs(),
       { label: home.site.shortName, href: home.works.length > 1 ? `#/${encodeURIComponent(readerId)}` : `#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(home.works[0]!.slug)}` },
       { label: "Search" },
     ],

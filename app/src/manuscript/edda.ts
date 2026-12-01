@@ -1,4 +1,4 @@
-// Eddas Manuscript Mode — 13th-century Icelandic Codex Regius (GKS 2365 4to) & Snorra Edda,
+// Eddas manuscript theme — 13th-century Icelandic Codex Regius (GKS 2365 4to) & Snorra Edda,
 // Junicode 2 medievalist Old Norse typography, 7 Viking-Age woodcut plates, and Ramsund + SÁM 66 historical figures.
 import eddaGylfi from "../assets/manuscript/edda-gylfi.webp?url";
 import eddaNiflungs from "../assets/manuscript/edda-niflungs.webp?url";

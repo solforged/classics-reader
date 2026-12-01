@@ -57,7 +57,7 @@ export async function renderMyWords(root: HTMLElement, readerId: string): Promis
 
   root.innerHTML = `${renderTopbar({
     crumbs: [
-      ...libraryCrumbs(readerId),
+      ...libraryCrumbs(),
       { label: data.site.shortName, href: `#/${encodeURIComponent(readerId)}` },
       { label: "My words" },
     ],

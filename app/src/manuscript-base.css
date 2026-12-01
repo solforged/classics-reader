@@ -1,18 +1,6 @@
-/* Shared Manuscript / Period-Press structural layout layer.
+/* Shared manuscript structural layout layer.
    Lazy-loaded once when opening any styled edition. Individual themes supply palettes, fonts,
    and tradition-specific bookcraft flourishes via CSS custom properties and :root[data-manuscript="<theme>"]. */
-
-/* Hidden completely in Critical Edition mode (zero layout footprint) */
-:root:not([data-manuscript]) .ms-only {
-  display: none !important;
-}
-:root:not([data-manuscript]) .ms-init,
-:root:not([data-manuscript]) .ms-init-box,
-:root:not([data-manuscript]) .ms-init-letter,
-:root:not([data-manuscript]) .ms-init-punct {
-  display: inline;
-  all: unset;
-}
 
 /* Defaults overridden by each edition theme */
 :root[data-manuscript] {
@@ -256,7 +244,7 @@
   }
 }
 
-/* Enhanced historical figures in manuscript / period-press mode */
+/* Enhanced historical figures */
 :root[data-manuscript] .hist-figure {
   border-color: color-mix(in srgb, var(--ms-illum) 36%, var(--rule));
   background: color-mix(in srgb, var(--surface) 64%, var(--bg));

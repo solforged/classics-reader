@@ -9,7 +9,6 @@ import {
   fetchCatalog,
   findCatalogReader,
   findCollectionForWork,
-  getManuscriptEnabled,
   isReaderInstalled,
   isWorkInstalled,
   syncInstalled,
@@ -84,7 +83,7 @@ async function renderRoute(): Promise<void> {
       }
       await ensureManuscriptCss(readerId);
       if (seq !== routeSeq) return;
-      applyManuscriptAttrs(readerId, getManuscriptEnabled(), "index");
+      applyManuscriptAttrs(readerId, "index");
       finish(await renderReaderContents(root, readerId));
       return;
     }
@@ -102,7 +101,7 @@ async function renderRoute(): Promise<void> {
       ]);
       if (seq !== routeSeq) return;
       const initialCol = findCollectionForWork(catReader, workSlug)?.id;
-      applyManuscriptAttrs(readerId, getManuscriptEnabled(), initialCol, workSlug);
+      applyManuscriptAttrs(readerId, initialCol, workSlug);
       finish(await renderWorkView(root, readerId, workSlug, params.get("cite") ?? undefined, params.get("w") ?? undefined));
       return;
     }
@@ -120,7 +119,7 @@ async function renderRoute(): Promise<void> {
 
     await ensureManuscriptCss(readerId);
     if (seq !== routeSeq) return;
-    applyManuscriptAttrs(readerId, getManuscriptEnabled(), "index");
+    applyManuscriptAttrs(readerId, "index");
 
     if (segs[1] === "lexicon") {
       const { renderLexicon } = await import("./views/reference");

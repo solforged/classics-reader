@@ -1,6 +1,6 @@
 // Shared application state, preferences, catalog/pack management, and navigation helpers.
 import type { CatalogCollection, CatalogReader, PackCatalog } from "../../src/lib/pack-codec";
-import { READERS, SECTIONS, type ReaderId } from "../../src/sites/registry";
+import { READERS, type ReaderId } from "../../src/sites/registry";
 import { db } from "./db.client";
 import type { BootInfo, InstallProgress, InstalledPackRecord } from "./protocol";
 
@@ -72,13 +72,9 @@ export function sectionHash(sectionId: string): string {
   return `#/?section=${encodeURIComponent(sectionId)}`;
 }
 
-/** Library › Section: the crumbs above an edition's own (the section is omitted for an id the registry lacks). */
-export function libraryCrumbs(readerId?: string): Crumb[] {
-  const crumbs: Crumb[] = [{ label: "Library", href: "#/" }];
-  const sectionId = readerId && Object.hasOwn(READERS, readerId) ? READERS[readerId as ReaderId].section : undefined;
-  const section = SECTIONS.find((s) => s.id === sectionId);
-  if (section) crumbs.push({ label: section.title, href: sectionHash(section.id) });
-  return crumbs;
+/** The crumbs above any reader-scoped page; the reader's own crumb follows. */
+export function libraryCrumbs(): Crumb[] {
+  return [{ label: "Library", href: "#/" }];
 }
 
 export function findCollectionForWork(reader: CatalogReader | undefined, workSlug: string): CatalogCollection | undefined {
@@ -307,12 +303,4 @@ export function getOutlineOpen(): boolean {
 
 export function setOutlineOpen(open: boolean): void {
   localStorage.setItem("cr-outline", open ? "1" : "0");
-}
-
-export function getManuscriptEnabled(): boolean {
-  return localStorage.getItem("cr-manuscript") !== "0";
-}
-
-export function setManuscriptEnabled(on: boolean): void {
-  localStorage.setItem("cr-manuscript", on ? "1" : "0");
 }

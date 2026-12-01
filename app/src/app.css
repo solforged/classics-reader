@@ -76,7 +76,6 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-:root:not([data-manuscript]) .ms-only { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 
 body {
@@ -300,11 +299,13 @@ mark { background: var(--hit); color: inherit; padding: 0 1px; }
   flex: 1 1 auto;
 }
 
+/* ‹ parent replaces the ancestors once chrome.ts wireTopbar finds the full trail doesn't fit. */
 .crumb-back {
   display: none;
   align-items: center;
   gap: 0.25rem;
-  min-width: 0;
+  min-width: 3.5em;
+  flex: 0 100 auto;
   color: var(--muted);
   text-decoration: none;
 }
@@ -314,6 +315,8 @@ mark { background: var(--hit); color: inherit; padding: 0 1px; }
   white-space: nowrap;
 }
 .crumb-back:hover { color: var(--accent); }
+.topbar.crumbs-collapsed .crumb-back { display: inline-flex; }
+.topbar.crumbs-collapsed .crumbs .anc { display: none; }
 
 .crumbs {
   display: flex;
@@ -322,21 +325,17 @@ mark { background: var(--hit); color: inherit; padding: 0 1px; }
   min-width: 0;
   overflow: hidden;
 }
-/* Ancestors give up their width long before the current page's title does. */
+/* Ancestors keep their full names; the bar collapses them before the current title may ellipsize. */
 .crumbs a {
   color: var(--muted);
   text-decoration: none;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  flex: 0 100 auto;
-  min-width: 2.2em;
+  flex: none;
 }
 .crumbs a:hover { color: var(--accent); }
 .crumbs .sep { color: var(--faint); user-select: none; flex: none; }
-.crumbs .here {
-  color: var(--fg);
-  font-weight: 500;
+.crumbs .here { color: var(--fg); font-weight: 500; }
+.crumbs > :last-child {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -420,6 +419,8 @@ mark { background: var(--hit); color: inherit; padding: 0 1px; }
 .tb-menu-row:hover { background: var(--surface); }
 .tb-menu-state { font-size: 0.74rem; color: var(--muted); }
 .tb-menu-row[aria-pressed="true"] .tb-menu-state { color: var(--accent); font-weight: 500; }
+/* The lens value sits at the row's end like the other rows' states, not mid-row at the width of its longest option. */
+.tb-menu-select { field-sizing: content; text-align-last: right; }
 .tb-menu-select,
 .bar-select {
   max-width: 7.5rem;
@@ -989,7 +990,7 @@ mark { background: var(--hit); color: inherit; padding: 0 1px; }
   color: var(--muted);
 }
 
-/* ------------------------------------------------------------------ Reading Desk (3-zone critical edition) */
+/* ------------------------------------------------------------------ Reading Desk (3-zone) */
 .desk {
   --outline-w: 0px;
   --scholia-w: 0px;
@@ -2114,7 +2115,7 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
 .conc-cite:hover { text-decoration: underline; }
 .conc-text strong { font-weight: 600; color: var(--accent); }
 
-/* ------------------------------------------------------------------ ⌘K Command Palette & Storage Modal */
+/* ------------------------------------------------------------------ Command Palette & Storage Modal */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -2279,10 +2280,8 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
 
 @media (max-width: 760px) {
   .desktop-only,
-  .mobile-hide,
-  .crumbs.has-mobile-back { display: none !important; }
+  .mobile-hide { display: none !important; }
   .mobile-only { display: inline-flex; align-items: center; }
-  .crumb-back { display: inline-flex; }
 
   .topbar {
     padding-inline: max(0.7rem, env(safe-area-inset-left, 0px)) max(0.7rem, env(safe-area-inset-right, 0px));

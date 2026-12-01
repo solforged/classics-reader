@@ -378,7 +378,7 @@ export async function renderAutoInstall(
 ): Promise<() => void> {
   const reader = findCatalogReader(readerId);
   if (!reader) {
-    root.innerHTML = `${renderTopbar({ crumbs: [...libraryCrumbs(readerId), { label: readerId }] })}
+    root.innerHTML = `${renderTopbar({ crumbs: [...libraryCrumbs(), { label: readerId }] })}
       <main class="folio">
         <div class="folio-head"><h1>Text unavailable</h1></div>
         <p class="muted">“${esc(readerId)}” is not installed locally and could not be found in the catalogue.</p>
@@ -391,7 +391,7 @@ export async function renderAutoInstall(
   const heading = targetCol ? `${reader.shortName} · ${targetCol.title}` : reader.name;
   const downloadBytes = targetCol ? collectionWireSizeBytes(reader, targetCol) : wireSizeBytes(reader);
 
-  root.innerHTML = `${renderTopbar({ crumbs: [...libraryCrumbs(reader.id), { label: reader.shortName }] })}
+  root.innerHTML = `${renderTopbar({ crumbs: [...libraryCrumbs(), { label: reader.shortName }] })}
     <main class="folio">
       <div class="folio-head">
         <h1>${esc(heading)}</h1>
@@ -429,7 +429,7 @@ export async function renderAutoInstall(
 export function renderNeedsDownload(root: HTMLElement, readerId: string, targetHash: string, view: string): () => void {
   const reader = findCatalogReader(readerId)!;
   const contents = `#/${encodeURIComponent(readerId)}`;
-  root.innerHTML = `${renderTopbar({ crumbs: [...libraryCrumbs(reader.id), { label: reader.shortName, href: contents }, { label: view }] })}
+  root.innerHTML = `${renderTopbar({ crumbs: [...libraryCrumbs(), { label: reader.shortName, href: contents }, { label: view }] })}
     <main class="folio">
       <div class="folio-head"><h1>${esc(view)} · ${esc(reader.shortName)}</h1></div>
       <p>${esc(view)} works on the texts on this device, and none of ${esc(reader.shortName)}’s collections is downloaded yet.</p>
@@ -453,7 +453,7 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
   const installed = isReaderInstalled(readerId);
   const home: ReaderHomeData | null = installed ? await db.call("getReaderHome", { readerId, packId }) : null;
   if (!home && !catalogReader) {
-    root.innerHTML = `${renderTopbar({ crumbs: [...libraryCrumbs(readerId), { label: readerId }] })}
+    root.innerHTML = `${renderTopbar({ crumbs: [...libraryCrumbs(), { label: readerId }] })}
       <main class="folio">
         <div class="folio-head"><h1>Text unavailable</h1></div>
         <p class="muted">“${esc(readerId)}” is not installed locally and could not be found in the catalogue.</p>
@@ -734,7 +734,7 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
   const totalLemmasCount = home?.vocab.totalLemmas ?? catalogReader?.lemmas ?? 0;
 
   root.innerHTML = `${renderTopbar({
-    crumbs: [...libraryCrumbs(readerId), { label: readerShortName }],
+    crumbs: [...libraryCrumbs(), { label: readerShortName }],
     readerId,
     hideReaderNav: !home,
     pack,

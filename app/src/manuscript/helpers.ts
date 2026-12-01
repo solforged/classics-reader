@@ -5,7 +5,7 @@ import type { HistoricalFigureSpec } from "./types";
 /**
  * Decorates the first letter of the first source word in row ord=0 inside its `.w` token so it renders as
  * a historical drop-cap (Trecento fleuronné, Renaissance woodblock capolettera, or Norse Lombardic initial)
- * while staying a single clickable word token and vanishing cleanly in Critical Edition mode.
+ * while staying a single clickable word token.
  */
 export function decorateOpeningInitial(
   textEl: HTMLElement,

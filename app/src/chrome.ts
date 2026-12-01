@@ -1,13 +1,11 @@
-// Shared top bar, unified ⌘K command/jump palette, and offline storage modal.
+// Shared top bar, unified command/jump palette, and offline storage modal.
 import type { LanguagePack } from "../../src/lang/types";
 import { formatCite, resolveCite, type CiteWork } from "../../src/lib/cite";
 import { db } from "./db.client";
-import { hasManuscript, manuscriptModeLabel, manuscriptModeToast, toggleManuscript } from "./manuscript";
 import { activeDisplayScript, setDisplayScript } from "./packs";
 import { esc, formatBytes } from "./render";
 import {
   appState,
-  getManuscriptEnabled,
   go,
   isCollectionInstalled,
   isReaderInstalled,
@@ -40,12 +38,40 @@ export interface TopbarOptions {
   };
 }
 
+/** Mac and iOS get ⌘; everywhere else the shortcut is Ctrl. */
+const paletteKey = (() => {
+  const platform = (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform ?? navigator.platform;
+  return /^(Mac|iPhone|iPad|iPod)/i.test(platform) ? "⌘K" : "Ctrl K";
+})();
+
+const LAYOUTS = [
+  { mode: "parallel", label: "Parallel", tip: "Parallel: original and translation side by side", hint: "Original and translation side by side" },
+  { mode: "veil", label: "Veil", tip: "Veil: translation blurred until you hover or tap (v)", hint: "Translation blurred until hover or tap (v)" },
+  { mode: "source", label: "Source", tip: "Source: original only", hint: "Original only" },
+] as const satisfies readonly { mode: ReadingMode; label: string; tip: string; hint: string }[];
+
+const isDark = () => document.documentElement.dataset.theme === "dark";
+const themeAction = () => (isDark() ? "Switch to light theme" : "Switch to dark theme");
+
+/** Keeps the bar button and the menu row in step with the theme, however it was toggled. */
+function switchTheme(): void {
+  toggleTheme();
+  const btn = document.getElementById("tb-theme");
+  btn?.setAttribute("aria-label", themeAction());
+  btn?.setAttribute("title", themeAction());
+  const state = document.querySelector("#tb-menu-theme .tb-menu-state");
+  if (state) state.textContent = isDark() ? "Dark" : "Light";
+}
+
 export function renderTopbar(options: TopbarOptions): string {
+  // Ancestors carry "anc" so the bar can collapse them into the single ‹ parent link when the trail doesn't fit.
+  const last = options.crumbs.length - 1;
   const crumbsHtml = options.crumbs.map((c, i) => {
-    const sep = i > 0 ? '<span class="sep" aria-hidden="true">›</span>' : "";
+    const anc = i < last ? " anc" : "";
+    const sep = i > 0 ? `<span class="sep${anc}" aria-hidden="true">›</span>` : "";
     const inner = c.href
-      ? `<a href="${c.href}" dir="auto" title="${esc(c.label)}">${esc(c.label)}</a>`
-      : `<span class="here" dir="auto" title="${esc(c.label)}">${esc(c.label)}</span>`;
+      ? `<a${anc ? ' class="anc"' : ""} href="${c.href}" dir="auto" title="${esc(c.label)}">${esc(c.label)}</a>`
+      : `<span class="here${anc}" dir="auto" title="${esc(c.label)}">${esc(c.label)}</span>`;
     return `${sep}${inner}`;
   }).join("");
 
@@ -55,38 +81,26 @@ export function renderTopbar(options: TopbarOptions): string {
     : "";
 
   const outlineBtn = options.reading?.hasOutline
-    ? `<button class="bar-btn" type="button" id="tb-outline" aria-pressed="${options.reading.outlineOpen}" title="Toggle outline (o)">Contents</button><span class="bar-sep"></span>`
+    ? `<button class="bar-btn" type="button" id="tb-outline" aria-pressed="${options.reading.outlineOpen}" title="Outline (o)">Outline</button><span class="bar-sep"></span>`
     : "";
-
-  const msSupported = hasManuscript(options.readerId);
-  const msOn = msSupported && getManuscriptEnabled();
-  const msLabel = manuscriptModeLabel(options.readerId);
 
   let readingControls = "";
   let readingLensMenu = "";
   if (options.reading) {
     const modeBtns = options.reading.hasTranslation
-      ? `<span class="bar-group wide-only" role="group" aria-label="Reading layout">`
-        + (["parallel", "veil", "source"] as const).map((m) => {
-          const label = m === "parallel" ? "Parallel" : m === "veil" ? "Veil" : "Source";
-          return `<button class="bar-btn" type="button" data-read-mode="${m}" aria-pressed="${options.reading!.mode === m}">${label}</button>`;
-        }).join("")
+      ? `<span class="bar-group wide-only" role="group" aria-label="Layout">`
+        + LAYOUTS.map((l) => `<button class="bar-btn" type="button" data-read-mode="${l.mode}" title="${esc(l.tip)}" aria-pressed="${options.reading!.mode === l.mode}">${l.label}</button>`).join("")
         + `</span>`
       : "";
-    const marksBtn = `<button class="bar-btn wide-only" type="button" id="tb-marks" aria-pressed="${options.reading.marksOn}" title="Mark unlearned words and grammar you are learning (m)">Marks</button>`;
-    const msBtn = msSupported
-      ? `<button class="bar-btn wide-only" type="button" id="tb-manuscript" aria-pressed="${msOn}" title="Toggle ${esc(msLabel.toLowerCase())} style">${esc(msLabel)}</button>`
-      : "";
-    const lensSelect = (id: string, cls: string) => options.reading!.lens.length
-      ? `<select class="${cls}" id="${id}" aria-label="Highlight a grammatical form" title="Highlight every occurrence of a form on the page">`
-        + `<option value="">Highlight…</option>`
+    const marksBtn = `<button class="bar-btn wide-only" type="button" id="tb-marks" aria-pressed="${options.reading.marksOn}" title="Marks: underline words you haven't learned (m)">Marks</button>`;
+    const lensSelect = (id: string, cls: string, emptyLabel: string) => options.reading!.lens.length
+      ? `<select class="${cls}" id="${id}" aria-label="Highlight" title="Highlight every occurrence of a form on the page">`
+        + `<option value="">${emptyLabel}</option>`
         + options.reading!.lens.map((g) => `<optgroup label="${esc(g.label)}">${g.options.map((o) => `<option value="${esc(o.key)}">${esc(o.label)}</option>`).join("")}</optgroup>`).join("")
         + `</select>`
       : "";
-    readingLensMenu = lensSelect("tb-menu-lens", "tb-menu-select");
-    readingControls = `${modeBtns}${modeBtns ? '<span class="bar-sep wide-only"></span>' : ""}${marksBtn}${lensSelect("tb-lens", "bar-select wide-only")}${msBtn}<span class="bar-sep wide-only"></span>`;
-  } else if (msSupported) {
-    readingControls = `<button class="bar-btn mobile-hide" type="button" id="tb-manuscript" aria-pressed="${msOn}" title="Toggle ${esc(msLabel.toLowerCase())} style">${esc(msLabel)}</button><span class="bar-sep mobile-hide"></span>`;
+    readingLensMenu = lensSelect("tb-menu-lens", "tb-menu-select", "None");
+    readingControls = `${modeBtns}${modeBtns ? '<span class="bar-sep wide-only"></span>' : ""}${marksBtn}${lensSelect("tb-lens", "bar-select wide-only", "Highlight…")}<span class="bar-sep wide-only"></span>`;
   }
 
   const showReaderNav = Boolean(options.readerId && !options.hideReaderNav);
@@ -95,7 +109,7 @@ export function renderTopbar(options: TopbarOptions): string {
       + `<a class="bar-link${options.activeNav === "lexicon" ? " is-active" : ""}" href="#/${esc(options.readerId!)}/lexicon">Lexicon</a>`
       + `<a class="bar-link${options.activeNav === "search" ? " is-active" : ""}" href="#/${esc(options.readerId!)}/search">Search</a>`
       + `<a class="bar-link${options.activeNav === "study" ? " is-active" : ""}" href="#/${esc(options.readerId!)}/study">Study</a>`
-      + `<a class="bar-link${options.activeNav === "words" ? " is-active" : ""}" href="#/${esc(options.readerId!)}/words" title="My words: what you are learning, tracked grammar and review cards">Words</a>`
+      + `<a class="bar-link${options.activeNav === "words" ? " is-active" : ""}" href="#/${esc(options.readerId!)}/words" title="My words: what you are learning, tracked grammar and review cards">My words</a>`
       + `</span>`
     : "";
 
@@ -110,8 +124,8 @@ export function renderTopbar(options: TopbarOptions): string {
     scriptBtn = `<button class="bar-btn" type="button" id="tb-script" title="Switch script to ${esc(scriptNextLabel)}">${esc(scriptNextLabel)}</button>`;
   }
 
-  // Compact mobile/narrow popover for reading layout, marks, manuscript mode, reader nav, and theme.
-  const hasMenu = Boolean(showReaderNav || options.reading || msSupported);
+  // Compact mobile/narrow popover for reading layout, marks, highlight, reader nav, and theme.
+  const hasMenu = Boolean(showReaderNav || options.reading);
   const menuClass = options.reading ? "compact-reading-only" : "mobile-only";
   const menuBtn = hasMenu
     ? `<button class="bar-btn ${menuClass}" type="button" id="tb-menu" aria-expanded="false" aria-haspopup="true" aria-controls="tb-menu-pop">${options.reading ? "Aa" : "Menu"}</button>`
@@ -121,28 +135,19 @@ export function renderTopbar(options: TopbarOptions): string {
         ${options.reading?.hasTranslation
           ? `<div class="tb-menu-section">
               <span class="tb-menu-label">Layout</span>
-              <div class="tb-menu-seg" role="group" aria-label="Reading layout">
-                ${(["parallel", "veil", "source"] as const).map((m) => {
-                  const label = m === "parallel" ? "Parallel" : m === "veil" ? "Veil" : "Source";
-                  return `<button type="button" class="tb-seg-btn" data-read-mode="${m}" aria-pressed="${options.reading!.mode === m}">${label}</button>`;
-                }).join("")}
+              <div class="tb-menu-seg" role="group" aria-label="Layout">
+                ${LAYOUTS.map((l) => `<button type="button" class="tb-seg-btn" data-read-mode="${l.mode}" title="${esc(l.tip)}" aria-pressed="${options.reading!.mode === l.mode}">${l.label}</button>`).join("")}
               </div>
             </div>`
           : ""}
         ${options.reading
           ? `<button type="button" class="tb-menu-row" id="tb-menu-marks" aria-pressed="${options.reading.marksOn}">
-              <span>Vocabulary marks</span>
+              <span>Marks</span>
               <span class="tb-menu-state">${options.reading.marksOn ? "On" : "Off"}</span>
             </button>`
           : ""}
         ${readingLensMenu
           ? `<label class="tb-menu-row"><span>Highlight</span>${readingLensMenu}</label>`
-          : ""}
-        ${msSupported
-          ? `<button type="button" class="tb-menu-row" id="tb-menu-manuscript" aria-pressed="${msOn}">
-              <span>${esc(msLabel)} style</span>
-              <span class="tb-menu-state">${msOn ? "On" : "Off"}</span>
-            </button>`
           : ""}
         ${scriptBtn
           ? `<button type="button" class="tb-menu-row" id="tb-menu-script">
@@ -155,12 +160,12 @@ export function renderTopbar(options: TopbarOptions): string {
               <a class="tb-menu-link${options.activeNav === "lexicon" ? " is-active" : ""}" href="#/${esc(options.readerId!)}/lexicon">Lexicon</a>
               <a class="tb-menu-link${options.activeNav === "search" ? " is-active" : ""}" href="#/${esc(options.readerId!)}/search">Search</a>
               <a class="tb-menu-link${options.activeNav === "study" ? " is-active" : ""}" href="#/${esc(options.readerId!)}/study">Study</a>
-              <a class="tb-menu-link${options.activeNav === "words" ? " is-active" : ""}" href="#/${esc(options.readerId!)}/words">Words</a>
+              <a class="tb-menu-link${options.activeNav === "words" ? " is-active" : ""}" href="#/${esc(options.readerId!)}/words">My words</a>
             </div>`
           : ""}
         <button type="button" class="tb-menu-row" id="tb-menu-theme">
-          <span>Appearance</span>
-          <span class="tb-menu-state">◐ Toggle</span>
+          <span>Theme</span>
+          <span class="tb-menu-state">${isDark() ? "Dark" : "Light"}</span>
         </button>
       </div>`
     : "";
@@ -180,15 +185,15 @@ export function renderTopbar(options: TopbarOptions): string {
     <div class="topbar-left">
       ${outlineBtn}
       ${backHtml}
-      <nav class="crumbs${backHtml ? " has-mobile-back" : ""}" aria-label="Breadcrumb">${crumbsHtml}</nav>
+      <nav class="crumbs" aria-label="Breadcrumb">${crumbsHtml}</nav>
     </div>
     <div class="topbar-right">
       ${readingControls}
       ${readerNav}
       ${scriptBtn}
       ${menuBtn}
-      <button class="bar-btn" type="button" id="tb-palette" aria-label="Jump or search" title="Jump to passage, work, or command (⌘K or /)"><span class="kbd-hint desktop-only">⌘K</span><span class="mobile-only icon-search" aria-hidden="true">⌕</span></button>
-      <button class="bar-btn icon-glyph${hasMenu ? " mobile-hide" : ""}" type="button" id="tb-theme" aria-label="Toggle dark mode" title="Toggle theme">◐</button>
+      <button class="bar-btn" type="button" id="tb-palette" aria-label="Jump or search" title="Jump to passage, work, or command (${paletteKey} or /)"><span class="kbd-hint desktop-only">${paletteKey}</span><span class="mobile-only icon-search" aria-hidden="true">⌕</span></button>
+      <button class="bar-btn icon-glyph${hasMenu ? " mobile-hide" : ""}" type="button" id="tb-theme" aria-label="${themeAction()}" title="${themeAction()}">◐</button>
     </div>
     ${menuPopHtml}
   </header>${storageBanner}`;
@@ -223,19 +228,50 @@ export function wireTopbar(options: {
     if ((e.target as HTMLElement).closest("a")) closeMenu();
   });
 
-  // The reading controls fold into the Aa menu when they would crowd out the breadcrumbs. Their width depends on the
-  // reader (layouts, lens, manuscript style, script), the language of the labels and the browser's font size, so the
-  // bar is measured rather than switched at a fixed width.
-  const topbar = menuBtn?.classList.contains("compact-reading-only") ? menuBtn.closest<HTMLElement>(".topbar") : null;
+  // The trail collapses to ‹ parent › title, and the reading controls fold into the Aa menu, when they would crowd
+  // out the breadcrumbs. Widths depend on the reader (layouts, lens, script), the language of the labels and the
+  // browser's font size, so the bar is measured rather than switched at a fixed width.
+  const topbar = document.querySelector<HTMLElement>(".topbar");
+  const canCompact = Boolean(menuBtn?.classList.contains("compact-reading-only"));
+  const phone = window.matchMedia("(max-width: 760px)");
   const fitTopbar = () => {
     if (!topbar?.isConnected) return;
     const right = topbar.querySelector<HTMLElement>(".topbar-right")!;
-    topbar.classList.remove("is-compact");
+    const trail = topbar.querySelector<HTMLElement>(".crumbs")!;
+    const back = topbar.querySelector<HTMLElement>(".crumb-back");
+    const outline = document.getElementById("tb-outline");
+    const px = (v: string) => parseFloat(v) || 0;
     const style = getComputedStyle(topbar);
-    const room = topbar.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - parseFloat(style.columnGap);
-    const outline = document.getElementById("tb-outline")?.offsetWidth ?? 0;
-    const crumbs = parseFloat(style.fontSize) * 12;
-    topbar.classList.toggle("is-compact", right.offsetWidth + outline + crumbs > room);
+    const em = px(style.fontSize);
+    const gap = px(style.columnGap);
+    const leftGap = px(getComputedStyle(trail.parentElement!).columnGap);
+    const trailGap = px(getComputedStyle(trail).columnGap);
+    const natural = (el: HTMLElement) => Math.max(el.offsetWidth, el.scrollWidth);
+    const room = () => topbar.clientWidth - px(style.paddingLeft) - px(style.paddingRight) - gap - right.offsetWidth;
+    // The outline button, its 1px divider and the gaps around both.
+    const outlineWidth = () => (outline ? outline.offsetWidth + 1 + 2 * leftGap : 0);
+    const fullTrail = () => {
+      const kids = [...trail.children] as HTMLElement[];
+      return outlineWidth() + kids.reduce((n, k) => n + natural(k), 0) + trailGap * (kids.length - 1);
+    };
+    // What `‹ parent › title` needs: the parent may shrink to a few words, the title stays whole up to a long one.
+    const collapsedMin = () => {
+      const label = back!.querySelector<HTMLElement>("span")!;
+      const parent = back!.offsetWidth - label.offsetWidth + label.scrollWidth;
+      const sep = trail.querySelector<HTMLElement>(".sep:not(.anc)");
+      return outlineWidth() + Math.min(parent, 8 * em) + leftGap
+        + (sep ? natural(sep) + trailGap : 0) + Math.min(natural(trail.lastElementChild as HTMLElement), 16 * em);
+    };
+
+    topbar.classList.remove("is-compact", "crumbs-collapsed");
+    const forced = Boolean(back) && phone.matches;
+    if (!forced && fullTrail() <= room()) return;
+    if (back) topbar.classList.add("crumbs-collapsed");
+    if (!canCompact || (back ? collapsedMin() : fullTrail()) <= room()) return;
+    topbar.classList.add("is-compact");
+    if (!back) return;
+    topbar.classList.remove("crumbs-collapsed");
+    if (forced || fullTrail() > room()) topbar.classList.add("crumbs-collapsed");
   };
   const resizeObserver = topbar ? new ResizeObserver(fitTopbar) : null;
   if (topbar) {
@@ -250,10 +286,10 @@ export function wireTopbar(options: {
   };
   document.addEventListener("click", onDocClick);
 
-  document.getElementById("tb-theme")?.addEventListener("click", toggleTheme);
+  document.getElementById("tb-theme")?.addEventListener("click", switchTheme);
   document.getElementById("tb-retry-storage")?.addEventListener("click", () => location.reload());
   document.getElementById("tb-menu-theme")?.addEventListener("click", () => {
-    toggleTheme();
+    switchTheme();
     closeMenu();
   });
   document.getElementById("tb-palette")?.addEventListener("click", () => {
@@ -275,12 +311,6 @@ export function wireTopbar(options: {
       options.onLensChange?.(select.value);
     });
   }
-  const onToggleManuscript = () => {
-    const next = toggleManuscript(options.readerId);
-    toast(next ? manuscriptModeToast(options.readerId) : "Critical edition");
-  };
-  document.getElementById("tb-manuscript")?.addEventListener("click", onToggleManuscript);
-  document.getElementById("tb-menu-manuscript")?.addEventListener("click", onToggleManuscript);
   document.querySelectorAll<HTMLButtonElement>("[data-read-mode]").forEach((btn) => {
     btn.addEventListener("click", () => options.onModeChange?.(btn.dataset.readMode as ReadingMode));
   });
@@ -348,7 +378,7 @@ export function wireTopbar(options: {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Unified ⌘K Command & Citation Jump Palette
+// Unified Command & Citation Jump Palette
 
 interface PaletteAction {
   title: string;
@@ -495,26 +525,16 @@ export function openCommandPalette(): void {
     // 4. Navigation & mode commands.
     const cmds: PaletteAction[] = [
       ...(ctx.onToggleMode
-        ? [
-          { title: "Reading layout: Parallel", hint: "Facing text", run: () => ctx.onToggleMode?.("parallel") },
-          { title: "Reading layout: Veil translation", hint: "Peek on click/hover", run: () => ctx.onToggleMode?.("veil") },
-          { title: "Reading layout: Source only", hint: "Single column", run: () => ctx.onToggleMode?.("source") },
-        ]
+        ? LAYOUTS.map((l) => ({ title: `Layout: ${l.label}`, hint: l.hint, run: () => ctx.onToggleMode?.(l.mode) }))
         : []),
-      ...(ctx.onToggleMarks ? [{ title: "Toggle vocabulary marks", hint: "m", run: () => ctx.onToggleMarks?.() }] : []),
-      ...(ctx.onToggleOutline ? [{ title: "Toggle outline rail", hint: "o", run: () => ctx.onToggleOutline?.() }] : []),
+      ...(ctx.onToggleMarks
+        ? [{ title: `Marks: ${document.body.classList.contains("marks-on") ? "off" : "on"}`, hint: "Underline words you haven't learned (m)", run: () => ctx.onToggleMarks?.() }]
+        : []),
+      ...(ctx.onToggleOutline
+        ? [{ title: `${document.getElementById("reading-desk")?.classList.contains("has-outline") ? "Hide" : "Show"} outline`, hint: "o", run: () => ctx.onToggleOutline?.() }]
+        : []),
       ...(ctx.onToggleScript && ctx.scriptNextLabel
         ? [{ title: `Switch script to ${ctx.scriptNextLabel}`, hint: "Script", run: () => ctx.onToggleScript?.() }]
-        : []),
-      ...(hasManuscript(ctx.readerId)
-        ? [{
-          title: getManuscriptEnabled() ? "Switch to Critical edition" : `Switch to ${manuscriptModeToast(ctx.readerId)}`,
-          hint: "Style",
-          run: () => {
-            const next = toggleManuscript(ctx.readerId);
-            toast(next ? manuscriptModeToast(ctx.readerId) : "Critical edition");
-          },
-        }]
         : []),
       ...(ctx.readerId
         ? [
@@ -525,7 +545,7 @@ export function openCommandPalette(): void {
       { title: "Open Library catalogue", hint: "All texts", run: () => go("#/") },
       { title: "Open Review queue", hint: "All languages", run: () => go("#/review") },
       { title: "Offline storage & backup", hint: "OPFS · user.db", run: () => openStorageModal() },
-      { title: "Toggle dark mode", hint: "Theme", run: toggleTheme },
+      { title: themeAction(), hint: "Theme", run: switchTheme },
     ];
     for (const c of cmds) {
       if (ql && !`${c.title} ${c.hint}`.toLowerCase().includes(ql)) continue;
