@@ -1,4 +1,4 @@
-// Sophocles: the Ajax, Electra, Antigone, Oedipus the King and Oedipus at Colonus, in Greek (the Perseus text as GLAUx gives it, with
+// Sophocles: the Ajax, Electra, Antigone, Oedipus the King, Philoctetes and Oedipus at Colonus, in Greek (the Perseus text as GLAUx gives it, with
 // GLAUx's hand-checked annotation and its speakers) beside the reader's own English. A collection of the Ancient Greek
 // reader (corpora/greek/site.ts).
 import type { Collection } from "../../../src/sites/types";
@@ -9,11 +9,11 @@ export const sophocles: Collection = {
   info: {
     id: "sophocles",
     title: "Sophocles",
-    subtitle: "Σοφοκλῆς · Αἴας · Ἠλέκτρα · Ἀντιγόνη · Οἰδίπους Τύραννος · Οἰδίπους ἐπὶ Κολωνῷ",
+    subtitle: "Σοφοκλῆς · Αἴας · Ἠλέκτρα · Ἀντιγόνη · Οἰδίπους Τύραννος · Φιλοκτήτης · Οἰδίπους ἐπὶ Κολωνῷ",
     notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
   },
   groups: GROUPS,
-  credits: "Sophocles: the Greek texts of the Ajax, the Electra, the Antigone and the two Oedipus plays as the Perseus Digital Library gives it (Francis Storr’s Loeb, 1912, " +
+  credits: "Sophocles: the Greek texts of the Ajax, the Electra, the Antigone, the Philoctetes and the two Oedipus plays as the Perseus Digital Library gives it (Francis Storr’s Loeb, 1912, " +
     "public domain), tokenized and annotated by GLAUx 2.1 " +
     '(<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>); the English is the reader’s own ' +
     "AI-assisted draft, awaiting review.",
@@ -76,6 +76,23 @@ export const sophocles: Collection = {
         "out. Oedipus, who saved the city from the Sphinx and married Laius’ widow Jocasta, swears to find him. The " +
         "prophet Tiresias, a messenger from Corinth and Laius’ old herdsman bring him the truth: he killed his father " +
         "and married his mother. Jocasta hangs herself, and Oedipus blinds himself.",
+      collection: "sophocles",
+      group: GROUPS[0],
+      levels: [{ name: "Line" }],
+      sources: {
+        grc: "Perseus (Storr, 1912); annotation: GLAUx 2.1, checked by hand (CC BY-SA 4.0)",
+        en: "The reader’s own draft (AI-assisted, 2026)",
+      },
+    },
+    {
+      slug: "philoctetes",
+      abbr: "Soph. Phil.",
+      title: "Philoctetes",
+      english: "Philoctetes",
+      summary: "The Greeks abandoned Philoctetes on Lemnos with a festering snake-bite, but Troy cannot fall without " +
+        "him and the bow of Heracles. Odysseus brings the young Neoptolemus to win the bow by a lie. Neoptolemus gains " +
+        "the sick man’s trust and the bow, then turns against the deception and gives it back. Philoctetes refuses to " +
+        "go to Troy, until Heracles appears from the sky and sends him.",
       collection: "sophocles",
       group: GROUPS[0],
       levels: [{ name: "Line" }],
