@@ -84,6 +84,10 @@ const FORM_REPAIRS: Readonly<Record<string, string>> = {
   "485247:2": "bhājaḥ", // prasūtibhājaḥ, Kum. 2.7
   "485278:7": "tviṣā", // daṇḍenāstamitatviṣā, Kum. 2.23
   "485920:3": "bhujām", // yajñabhāgabhujāṃ, Kum. 6.72
+  "486023:6": "bhājā", // tasyārdhaśarīrabhājā, Kum. 7.28
+  "486220:4": "srajoḥ", // daṣṭatāmarasakesarasrajoḥ, Kum. 8.32
+  "486278:5": "tviṣā", // pakvaphalinīphalatviṣā, Kum. 8.61
+  "486314:4": "hriyoḥ", // viparivartitahriyor, Kum. 8.79
   "357484:3": "balabhidaḥ", // dhanurbalabhido, ṚtuS 3.12
   "357521:3": "śālinīnām", // stanaśālinīnāṃ, ṚtuS 4.2
   "357594:6": "bhāsām", // śaśāṅkabhāsāṃ, ṚtuS 6.4

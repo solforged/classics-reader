@@ -22,6 +22,8 @@ export const DCS_FILES: Readonly<Record<string, { file: string; part?: string }>
   "kumarasambhava-4": { file: "Kumārasaṃbhava/Kumārasaṃbhava-0003-KumSaṃ, 4-7328.conllu", part: "4" },
   "kumarasambhava-5": { file: "Kumārasaṃbhava/Kumārasaṃbhava-0004-KumSaṃ, 5-7332.conllu", part: "5" },
   "kumarasambhava-6": { file: "Kumārasaṃbhava/Kumārasaṃbhava-0005-KumSaṃ, 6-7343.conllu", part: "6" },
+  "kumarasambhava-7": { file: "Kumārasaṃbhava/Kumārasaṃbhava-0006-KumSaṃ, 7-8650.conllu", part: "7" },
+  "kumarasambhava-8": { file: "Kumārasaṃbhava/Kumārasaṃbhava-0007-KumSaṃ, 8-8657.conllu", part: "8" },
   "nitisataka": { file: "Śatakatraya/Śatakatraya-0000-ŚTr, 1-9676.conllu" },
   "buddhacarita-3": { file: "Buddhacarita/Buddhacarita-0002-BCar, 3-6776.conllu", part: "3" },
   "buddhacarita-13": { file: "Buddhacarita/Buddhacarita-0012-BCar, 13-6967.conllu", part: "13" },
