@@ -132,7 +132,7 @@ function resolveLatinSection(col?: string, slug?: string): "augustan" | "republi
   if (col === "aquinas" || slug?.startsWith("summa-") || slug?.startsWith("de-ente") || slug?.startsWith("de-principiis")) return "scholastic";
   if (col === "boethius" || slug?.startsWith("consolation")) return "ravenna";
   if (col === "lucretius" || col === "catullus" || col === "cicero" || col === "caesar" || col === "sallust" || col === "seneca" || col === "tacitus" || col === "juvenal" || slug?.startsWith("in-catilinam") || slug === "de-senectute" || slug === "de-amicitia" || slug?.startsWith("epistula")) return "republic";
-  if (col === "vergil" || col === "horace" || col === "ovid" || slug?.startsWith("aeneid") || slug?.startsWith("odes")) return "augustan";
+  if (col === "vergil" || col === "horace" || col === "propertius" || col === "ovid" || slug?.startsWith("aeneid") || slug?.startsWith("odes")) return "augustan";
   return "index";
 }
 
