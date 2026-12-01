@@ -5012,7 +5012,7 @@
 # unit = roman-utopien
 # par = 35
 # sent_id = roman-utopien-p35-s7
-# text = Mit besonderm Behagen schilderte Euhemerus die Schönheiten dieser Insel, namentlich die üppige Fruchtbarkeit der, die Hauptstadt Panara umgebende Ebene, die Fülle des Baumwuchses, das segensreich strömende Wasser, die Mannichfaltigkeit der Thierwelt, den Reichthum an Metallen.
+# text = Mit besonderm Behagen schilderte Euhemerus die Schönheiten dieser Insel, namentlich die üppige Fruchtbarkeit der, die Hauptstadt Panara umgebenden Ebene, die Fülle des Baumwuchses, das segensreich strömende Wasser, die Mannichfaltigkeit der Thierwelt, den Reichthum an Metallen.
 1	Mit	mit	ADP	APPR	_	_	_	_	_
 2	besonderm	besonderm	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
 3	Behagen	Behagen	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
@@ -5032,8 +5032,8 @@
 17	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
 18	Hauptstadt	Hauptstadt	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
 19	Panara	Panara	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
-20	umgebende	umgebend	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
-21	Ebene	Ebene	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+20	umgebenden	umgebend	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+21	Ebene	Ebene	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
 22	,	,	PUNCT	$,	_	_	_	_	_
 23	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
 24	Fülle	Fülle	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
@@ -6920,15 +6920,15 @@
 # unit = roman-utopien
 # par = 50
 # sent_id = roman-utopien-p50-s2
-# text = Wenn andererseits der Zusammenhang, in welchen Lucian dieses Schriftstellers gedenkt, uns verleiten könnte, in seinem Buche nichts als ein Gewebe toller Lügenmärchen zu vermuthen, so dient Diodors magerer Auszug doch, uns von einer so einseitigen Vorstellung zurückzubringen.
+# text = Wenn andererseits der Zusammenhang, in welchem Lucian dieses Schriftstellers gedenkt, uns verleiten könnte, in seinem Buche nichts als ein Gewebe toller Lügenmärchen zu vermuthen, so dient Diodors magerer Auszug doch, uns von einer so einseitigen Vorstellung zurückzubringen.
 1	Wenn	wenn	SCONJ	KOUS	_	_	_	_	_
 2	andererseits	andererseits	ADV	ADV	_	_	_	_	_
 3	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
 4	Zusammenhang	Zusammenhang	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
 5	,	,	PUNCT	$,	_	_	_	_	_
 6	in	in	ADP	APPR	_	_	_	_	_
-7	welchen	welcher	DET	PRELS	Case=Dat|Gender=Masc|Number=Sing|PronType=Int,Rel	_	_	_	_
-8	Lucian	Lucian	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+7	welchem	welcher	DET	PRELS	Case=Dat|Gender=Masc|Number=Sing|PronType=Int,Rel	_	_	_	_
+8	Lucian	Lucian	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
 9	dieses	dieser	DET	PDAT	Case=Gen|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
 10	Schriftstellers	Schriftsteller	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
 11	gedenkt	gedenken	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No

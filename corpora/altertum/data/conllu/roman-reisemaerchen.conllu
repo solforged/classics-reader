@@ -2641,7 +2641,7 @@
 15-16	am	_	_	_	_	_	_	_	_
 15	an	an	ADP	APPR	_	_	_	_	_
 16	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
-17	frühesten	früh	ADJ	ADJA	Case=Dat|Degree=Sup|Gender=Masc|Number=Sing	_	_	_	_
+17	frühesten	früh	ADJ	ADJA	Case=Dat|Degree=Sup|Gender=Neut|Number=Sing	_	_	_	_
 18	und	und	CCONJ	KON	_	_	_	_	_
 19	weitesten	weit	ADJ	ADJA	Case=Dat|Degree=Sup|Gender=Masc|Number=Sing	_	_	_	_
 20	beliebte	beliebt	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
@@ -2948,7 +2948,7 @@
 # unit = roman-reisemaerchen
 # par = 21
 # sent_id = roman-reisemaerchen-p21-s3
-# text = Wir würden aber kaum eine Ahnung von der Fruchtbarkeit und populären Bedeutung dieser Art der Litteratur haben, wenn nicht das Zerrbild derselben, welche Lucian in seinen »Wahren Erzählungen« aufgestellt hat, uns aufmerksam machen müsste.
+# text = Wir würden aber kaum eine Ahnung von der Fruchtbarkeit und populären Bedeutung dieser Art der Litteratur haben, wenn nicht das Zerrbild derselben, welches Lucian in seinen »Wahren Erzählungen« aufgestellt hat, uns aufmerksam machen müsste.
 1	Wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
 2	würden	werden	AUX	VAFIN	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
 3	aber	aber	ADV	ADV	_	_	_	_	_
@@ -2973,7 +2973,7 @@
 22	Zerrbild	Zerrbild	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
 23	derselben	derselbe	DET	PDS	Case=Gen|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
 24	,	,	PUNCT	$,	_	_	_	_	_
-25	welche	welcher	DET	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Int,Rel	_	_	_	_
+25	welches	welcher	DET	PRELS	Case=Acc|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
 26	Lucian	Lucian	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
 27	in	in	ADP	APPR	_	_	_	_	_
 28	seinen	sein	DET	PPOSAT	Case=Dat|Gender=Fem|Gender[psor]=Masc,Neut|Number=Plur|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_

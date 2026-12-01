@@ -84,33 +84,68 @@ table of contents.
 
 ## Misprints corrected
 
+Pages marked † are corrections Rohde lists himself among the misprints on p. 546, which also asks for the comma on
+p. 360; the others were found in proofreading.
+
 | Page | Print | Text |
 | --- | --- | --- |
-| 22 n. 1 | *an den Bergk achte* | *dachte* |
+| 12 † | *dieser Sagen zu schwinden begonnen* | *begannen* |
+| 21 n. 3 † | *namentlich dann in den nächtlichen Seelenleiden der Medea* | *in der Schilderung der nächtlichen Seelenleiden* |
+| 22 n. 1 † | *an den Bergk achte* | *dachte* |
+| 28 † | *so müsste doch wiederum die Liebesleidenschaft* | *musste* |
+| 36 † | *aus jener verbrecherischen Liebe zum Landesfeinde hervorgehen liess* | *liessen* |
+| 48 † | *Damajanti, die des Mahabharata erzählt* | *das* |
 | 56 | *ἐρωτικόι* | *ἐρωτικοί* |
 | 61 | *die Liebe aber der Hetärea aufbehalten* | *Hetäre* |
-| 72 n. 3 (on p. 73) | *von der Lectüre des Antimachus herkommen läst* | *lässt* |
+| 61 † | *Komedie* | *Komödie* |
+| 72 n. 3 (on p. 73) † | *von der Lectüre des Antimachus herkommen läst* | *lässt* |
 | 82 | *durchaus Mode. derartige abgeschlossene Bilder* | *Mode, derartige* |
-| 85 n. 1 | *wie erklär* (at the foot of the page; p. 86 goes on *es sich*) | *erklärt* |
+| 85 n. 1 † | *wie erklär* (at the foot of the page; p. 86 goes on *es sich*) | *erklärt* |
+| 87 n. 1 † | *Cydippe non est oris, Homeris bei* | *Homere, tui* |
+| 88 † | *Meisterschaft des Dichters, die mit klarem Bewusstsein* | *der* |
 | 96 | *gewesen zu zein* | *sein* |
 | 128 | *in seine Erzählung eindrängt. und* | *eindrängt, und* |
 | 130 | *Methamorphosen* | *Metamorphosen* |
 | 139 | *ursprünlich* | *ursprünglich* |
+| 139 n. 1 (on p. 141) † | *eines bloss recitiren Gedichtes* | *recitirten* |
+| 143 n. 2 (on p. 144) † | *dem Parthenius vindiicirten Sage* | *vindicirten* |
+| 153 n. 3 † | *τοῦ λείμωνος* | *λειμῶνος* |
 | 158 n. 2 (on p. 159) | *ein siebenbürgisches Märchen be* | *bei* |
+| 158 n. 2 † | *des νάρκισσος zu, ἀνεμώνῃ* | *zur* |
+| 158 n. 2 † | *(Walz Rhet. I 270). — Geopon. XI 29* | *=* |
 | 169 | *Emfindungsweise* | *Empfindungsweise* |
 | 169 | *nach der verlorenen Sicherhei des Lebens* (at the end of a line) | *Sicherheit* |
+| 185 n. 2 (on p. 186) † | *nunmehr liessen sie den Anfang* | *vielmehr* |
+| 187 n. 1 † | *in der Briefmosaik III 17* | *in das* |
+| 187 n. 1 (on p. 188) † | *die ἀρχὴ τῆς πυρείας* | *πορείας* |
+| 187 n. 1 (on p. 189) † | *eine Nachlässigkeit in c. 39* | *29* |
+| 190 † | *das Zerrbild derselben, welche Lucian* | *welches* |
 | 198 | *dem philosopischen Musterstaat* | *philosophischen* |
 | 212 | the second note numbered *1)* | *2)* |
+| 221 † | *der, die Hauptstadt Panara umgebende Ebene* | *umgebenden* |
 | 222 | *in die pragmatische Mythendeutung ein. zu deren Aufnahme* | *ein, zu* |
+| 232 † | *in welchen Lucian dieses* | *welchem* |
+| 233 n. 1 (on p. 234) † | *also das ἐγκέφαλον φοίνικος* | *den ἐγκέφαλος* |
+| 233 n. 1 (on p. 238) † | *Andere bis F. A. Wolf* | *bei* |
+| 235 † | *in den Berichten pes Jambulus* | *des* |
 | 239 n. 2 (on p. 240) | *Hierocles in seinen abenteuerlichsn Φιλίστορες* | *abenteuerlichsten* |
-| 247 n. 1 (on p. 248) | *welches Antheus den mit ihm Herumschwärmenden* | *Antheas* |
-| 266 | *die wundenbarsten Nachrichten* | *wunderbarsten* |
+| 240 n. 1 (on p. 241) † | *κατὰ τοῖς χιλίους στίχους* | *τούς* |
+| 243 † | *finden wir nun in der Einleitung* | *nur* |
+| 247 † | *in Philostrat’s »Heroica«* | *»Heroicus«* |
+| 247 n. 1 (on p. 248) † | *welches Antheus den mit ihm Herumschwärmenden* | *Antheas* |
+| 247 n. 1 (on p. 248) † | *Denn wenn Asopodor sich rühmte* | *Antheas* |
+| 250 † | *d. i. in der Sammlung seiner* | *d. i. der Sammlung* |
+| 253 n. 2 (on p. 254) † | *über des Pythagores Reisen* | *Pythagoras* |
+| 266 † | *die wundenbarsten Nachrichten* | *wunderbarsten* |
+| 266 † | *ihre unfreiwillige Versündigung gegen ihre Eltern gesühnt haben würde* | *würden* |
+| 269 n. 1 (on p. 270) † | *die erste von Helicon nach Delphi* | *vom* |
 | 272 | *760 Nächte«, Dinias der Arkader* | *»Dinias* |
-| 274 | *jene aberteuerliche Gelehrsamkeit* | *abenteuerliche* |
-| 280 | *die weltlenkende und vewirrende Macht* | *verwirrende* |
+| 274 † | *jene aberteuerliche Gelehrsamkeit* | *abenteuerliche* |
+| 280 † | *die weltlenkende und vewirrende Macht* | *verwirrende* |
 | 281 | *in dem Volksbewustsein* | *Volksbewusstsein* |
 | 284 | *in einer ewig »jenseits» gelegenen Welt* | *»jenseits«* |
-| 288 | *in leidlichem Frieden blühen- / ten Städten* | *blühenden* |
+| 288 † | *in leidlichem Frieden blühen- / ten Städten* | *blühenden* |
+| 320 † | *des innersten Wesens der Dinge entbrannten aufs Neue* | *entbrannte* |
 | 328 | *fördersam ent- / entgegenkamen* (the syllable repeated across the line break) | *entgegenkamen* |
 | 331 | *eingemauerte antike Bruckstücke* | *Bruchstücke* |
 | 346 n. 2 | *Schauplatzt* | *Schauplatz* |

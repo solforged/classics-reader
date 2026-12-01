@@ -123,7 +123,7 @@
 # unit = roman-pantomimus
 # par = 4
 # sent_id = roman-pantomimus-p4-s3
-# text = auf spätere Dichter weisen aber, neben Ganymedes und Hylas, die Schoeneische Atalante, deren romantische Liebe zum Hippomenes Pacuvius, nach griechischem Vorgange, zum Gegenstand einer Tragödie machte, und die megarische Scylla, deren Verrath an Vater und Vaterstadt diese Tragödiendichter vermuthlich zuerst statt aus dem alterthümlichen Motive einer Verlockung durch goldnen Schmuck, wie es Aeschylus kennt, aus jener verbrecherischen Liebe zum Landesfeinde hervorgehen liess, die dann den Späteren durchaus als sein eigentliches Motiv gelten musste.
+# text = auf spätere Dichter weisen aber, neben Ganymedes und Hylas, die Schoeneische Atalante, deren romantische Liebe zum Hippomenes Pacuvius, nach griechischem Vorgange, zum Gegenstand einer Tragödie machte, und die megarische Scylla, deren Verrath an Vater und Vaterstadt diese Tragödiendichter vermuthlich zuerst statt aus dem alterthümlichen Motive einer Verlockung durch goldnen Schmuck, wie es Aeschylus kennt, aus jener verbrecherischen Liebe zum Landesfeinde hervorgehen liessen, die dann den Späteren durchaus als sein eigentliches Motiv gelten musste.
 1	auf	auf	ADP	APPR	_	_	_	_	_
 2	spätere	spät	ADJ	ADJA	Case=Nom|Degree=Cmp|Gender=Masc|Number=Plur	_	_	_	_
 3	Dichter	Dichter	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
@@ -171,7 +171,7 @@
 43	Vater	Vater	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
 44	und	und	CCONJ	KON	_	_	_	_	_
 45	Vaterstadt	Vaterstadt	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
-46	diese	dieser	DET	PDAT	Case=Acc|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+46	diese	dieser	DET	PDAT	Case=Acc|Gender=Masc|Number=Plur|PronType=Dem	_	_	_	_
 47	Tragödiendichter	Tragödiendichter	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
 48	vermuthlich	vermuthlich	ADJ	ADJD	Degree=Pos	_	_	_	_
 49	zuerst	zuerst	ADV	ADV	_	_	_	_	_
@@ -200,9 +200,9 @@
 71	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
 72	Landesfeinde	Landesfeinde	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
 73	hervorgehen	hervorgehen	VERB	VVINF	VerbForm=Inf	_	_	_	_
-74	liess	lassen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+74	liessen	liessen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
 75	,	,	PUNCT	$,	_	_	_	_	_
-76	die	der	PRON	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+76	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
 77	dann	dann	ADV	ADV	_	_	_	_	_
 78	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
 79	Späteren	Spätere	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
