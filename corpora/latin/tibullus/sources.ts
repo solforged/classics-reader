@@ -1,4 +1,4 @@
-// Pinned sources of Tibullus in the Latin reader: the first and third books of the Elegies.
+// Pinned sources of Tibullus in the Latin reader: the three books of the Elegies.
 //
 // LASLA (Université de Liège), lemmatized and tagged, as CIRCSE converted it to CoNLL-U: CC BY-NC-SA 4.0. Release v1.0.1.
 //
@@ -9,6 +9,7 @@ import { LASLA_COMMIT, PERSEUS_COMMIT } from "../sources";
 /** LASLA's file of each book: its name in LASLA and SHA-256. */
 const LASLA_BOOKS = {
   1: ["TibEleg1", "3c1cda8d93c454d5cece349c89d650df2f60f1e35e61d818ecfb6bc11af7b6a4"],
+  2: ["TibEleg2", "0f1fef0206aef9a33ed570c55438499c73eb2ec1899cc7feb213e89069a6bddb"],
   3: ["TibEleg3", "1d7ad31adef360ca2ccc0eec27feb530aa00109533307fd6ed1d693d4bc86e9e"],
 } as const satisfies Record<number, readonly [string, string]>;
 

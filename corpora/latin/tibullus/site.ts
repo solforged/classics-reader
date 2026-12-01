@@ -1,4 +1,4 @@
-// Tibullus: the first and third books of the Elegies, in Latin (Postgate's text with LASLA's annotation) beside the reader's own
+// Tibullus: the three books of the Elegies, in Latin (Postgate's text with LASLA's annotation) beside the reader's own
 // English, a poem or a part of a long poem per row.
 import type { Collection } from "../../../src/sites/types";
 
@@ -8,7 +8,7 @@ export const tibullus: Collection = {
   info: {
     id: "tibullus",
     title: "Tibullus",
-    subtitle: "Albius Tibullus · Elegiae · Books 1 and 3",
+    subtitle: "Albius Tibullus · Elegiae · Books 1–3",
     notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
   },
   credits: "Tibullus: J. P. Postgate’s Latin (Oxford, 1905), public domain, via the Perseus Digital Library; " +
@@ -22,6 +22,21 @@ export const tibullus: Collection = {
     summary: "Tibullus’ first book of elegies: the quiet country life he prefers to wealth and war, his love for Delia " +
       "and her shut door, his illness on Corcyra, the boy Marathus, the triumph of his patron Messalla, and a prayer " +
       "for peace against the makers of the sword.",
+    collection: "tibullus",
+    group: GROUPS[0],
+    levels: [{ name: "Poem", list: true }, { name: "Line" }],
+    sources: {
+      la: "Postgate (1905); annotation LASLA (CC BY-NC-SA 4.0)",
+      en: "The reader’s own draft (AI-assisted, 2026)",
+    },
+  }, {
+    slug: "tibullus-2",
+    abbr: "Tib. 2",
+    title: "Elegies, book 2",
+    english: "The Ambarvalia and Nemesis",
+    summary: "Tibullus’ second book: the country festival of the Ambarvalia and the gifts of the gods of the fields, a " +
+      "birthday poem for Cornutus, the poet enslaved to the greedy Nemesis, who keeps him from the country, Apollo " +
+      "welcoming Messalinus into his college of priests with a vision of early Rome, and Hope, which sustains a lover.",
     collection: "tibullus",
     group: GROUPS[0],
     levels: [{ name: "Poem", list: true }, { name: "Line" }],

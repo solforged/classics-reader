@@ -11,9 +11,9 @@ The English in [tibullus-3.en.md](tibullus-3.en.md) is a new AI-assisted prose d
 
 - Speech is in quotation marks, closed at the end of each row and reopened in the next: Apollo in 3.4 and the epitaph in 3.2.
 - Sulpicia's poems (3.13–3.18) keep her first person, feminine voice.
-- Perseus' transcription has two typos, `cacruleo` (3.4.18) and `mauultl` (3.4.58). The English reads them as *caeruleo* and *mauult*.
+- Perseus' transcription has two typos, `cacruleo` (3.4.18) and `mauultl` (3.4.58). The reader prints Postgate's *caeruleo* and *mauult* (`TEXT_FIXES` in [build.ts](build.ts)), and the English translates them.
 - Postgate transposes lines in 3.10 (printing 16, 21–22, 17–20, 23–26). The English follows his order, and a note says so.
-- LASLA's edition differs from Postgate's in places, and 42 of its tokens are not in Postgate's text. 99.0% of the words are annotated.
+- LASLA's edition differs from Postgate's in places, and 41 of its tokens are not in Postgate's text. 99.0% of the words are annotated.
 
 ## Check first
 

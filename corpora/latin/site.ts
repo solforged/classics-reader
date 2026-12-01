@@ -25,7 +25,7 @@ export const site: ReaderSite = {
   name: "Latin",
   shortName: "Latin",
   eyebrow: "Vergilius · Horatius · Tibullus · Propertius · Ovidius · Lucretius · Catullus · Cicero · Caesar · Sallustius · Seneca · Tacitus · Iuvenalis · Boethius · Thomas de Aquino",
-  lede: "Read Vergil’s Eclogues, the fourth book of his Georgics and the twelve books of his Aeneid, the four books of Horace’s Odes and his Ars Poetica, the first and third books of the Elegies of Tibullus (with the Sulpicia poems) and the first book of Propertius, the sixth, seventh, ninth, tenth, eleventh and fourteenth books of Ovid’s Metamorphoses, the first book of Lucretius’s " +
+  lede: "Read Vergil’s Eclogues, the fourth book of his Georgics and the twelve books of his Aeneid, the four books of Horace’s Odes and his Ars Poetica, the three books of the Elegies of Tibullus (with the Sulpicia poems) and the first book of Propertius, the sixth, seventh, ninth, tenth, eleventh and fourteenth books of Ovid’s Metamorphoses, the first book of Lucretius’s " +
     "<i>On the Nature of Things</i>, the poems of Catullus, Cicero’s speeches against " +
     "Catiline and for the poet Archias and his dialogues <i>On Old Age</i> and <i>On Friendship</i>, the first book of Caesar’s <i>Gallic War</i>, Sallust’s <i>War with Catiline</i>, Seneca’s 124 letters to Lucilius, " +
     "Tacitus’s <i>Agricola</i>, <i>Germania</i> and <i>Dialogue on Orators</i>, Juvenal’s tenth Satire, Boethius’s <i>Consolation of Philosophy</i>, and Aquinas’s <i>Summa contra Gentiles</i>, selections from the " +
