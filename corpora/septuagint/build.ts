@@ -260,8 +260,7 @@ const tableCount = (source: GreekParadigm["source"]) => [...tables.values()].fla
 
 const outputs = new Outputs(site.id);
 await outputs.reset();
-// A verse repeats words (καὶ … καὶ), so each concordance word is marked at its own place.
-const concordance = new Concordance(site.sides, { markPosition: true });
+const concordance = new Concordance(site.sides);
 for (const work of works) {
   await outputs.writeWork(work);
   console.log(statsLine(work.slug, work.rows.length, concordance.addWork(work.slug, work.rows, work.analyses)));

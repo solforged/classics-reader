@@ -37,7 +37,7 @@ const { records, coverage } = state.buildDictionary(lookups);
 
 const outputs = new Outputs(site.id);
 await outputs.reset();
-const concordance = new Concordance(site.sides, { markPosition: true, context: 24 });
+const concordance = new Concordance(site.sides);
 const work = { slug: "daxue", rows, analyses: table.list, notes: {} };
 await outputs.writeWork(work);
 const counts = concordance.addWork(work.slug, work.rows, work.analyses);

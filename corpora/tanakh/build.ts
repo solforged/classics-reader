@@ -140,7 +140,7 @@ const glossFor = (lemma: string) => glosses.get(lemma) ?? "";
 
 const outputs = new Outputs(site.id);
 await outputs.reset();
-const concordance = new Concordance(site.sides, { context: 80 });
+const concordance = new Concordance(site.sides);
 for (const work of works) {
   await outputs.writeWork(work);
   const stats = concordance.addWork(work.slug, work.rows, work.analyses);

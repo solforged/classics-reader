@@ -89,7 +89,7 @@ for (const use of state.uses.values()) {
 
 const outputs = new Outputs(site.id);
 await outputs.reset();
-const concordance = new Concordance(site.sides, { markPosition: true, context: 24 });
+const concordance = new Concordance(site.sides);
 const total: WorkCounts = { words: 0, parsed: 0, annotated: 0 };
 let rowCount = 0;
 for (const work of works) {

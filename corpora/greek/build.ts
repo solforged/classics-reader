@@ -42,10 +42,7 @@ const { records, glosses, summary: lookupSummary } = await lookUpLemmas({
   files: { autenrieth: "autenrieth.xml", liddell: "middle-liddell.xml", lsj: lsjFile, lsjParts: LSJ_PARTS },
 });
 
-// A line repeats words (καὶ … καὶ), so each concordance word is marked at its own place. A line of the Alexiad is a
-// whole paragraph, some 5,800 characters on average, and repeating it in every entry grew the lexicon past the 512 MB a
-// string can hold, so a line is cut 400 characters either side of the word, which leaves nearly every other section whole.
-const concordance = new Concordance(site.sides, { context: 400 });
+const concordance = new Concordance(site.sides);
 const outputs = new Outputs(site.id);
 await outputs.reset();
 const paradigms = new ParadigmBuilder();

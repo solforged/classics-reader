@@ -50,7 +50,7 @@ if (works.length !== site.works.length) throw new Error(`Site lists ${site.works
 
 const out = new Outputs(site.id);
 await out.reset();
-const concordance = new Concordance(site.sides, { context: 70 });
+const concordance = new Concordance(site.sides);
 for (const work of works) {
   await out.writeWork(work);
   const counts = concordance.addWork(work.slug, work.rows, work.analyses);
