@@ -137,6 +137,10 @@ function resolveGreekSection(col?: string, slug?: string): "archaic" | "history"
     || slug === "athenian-constitution"
     || slug?.startsWith("nicomachean-ethics")
     || slug?.startsWith("eudemian-ethics")
+    || slug?.startsWith("metaphysics")
+    || slug?.startsWith("rhetoric")
+    || slug === "poetics"
+    || slug?.startsWith("economics")
     || slug?.startsWith("discourses")
     || slug === "enchiridion"
     || slug?.startsWith("meditations")

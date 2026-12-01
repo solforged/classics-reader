@@ -100,7 +100,7 @@ function sections<T>(work: Element, what: string,
     const heads = children(chapter).filter(isElement).filter((child) => child.localName === "head");
     const heading = heads.length ? collapse(heads.map(withoutNotes).join(" ")) : undefined;
     const first = out.length;
-    if (!divs(chapter, "section").length && !divs(chapter, "chapter").length) {
+    if (!divs(chapter, "section").length && !divs(chapter, "chapter").length && !divs(chapter, "subchapter").length) {
       const whole = chapter.cloneNode(true) as Element;
       for (const head of children(whole).filter(isElement).filter((child) => child.localName === "head")) whole.removeChild(head);
       const section: Section<T> = { chapter: c, section: "1", paragraph: false, blocks: [], notes: [] };
@@ -109,9 +109,9 @@ function sections<T>(work: Element, what: string,
     }
     for (const child of out.length > first ? [] : children(chapter).filter(isElement)) {
       // Crawley's paragraph marks between chapters, and the chapter's title, read above.
-      if (child.localName === "milestone" || child.localName === "head") continue;
+      if (child.localName === "milestone" || child.localName === "head" || child.localName === "pb") continue;
       // A division inside a chapter is a section, whatever its subtype: Perseus calls four of a comparison's chapters.
-      if (child.localName !== "div" || !["section", "chapter"].includes(subtype(child))) {
+      if (child.localName !== "div" || !["section", "chapter", "subchapter"].includes(subtype(child))) {
         throw new Error(`${what} ${c}: unexpected ${child.localName}`);
       }
       const section: Section<T> = { chapter: c, section: child.getAttribute("n") ?? "", paragraph: false, blocks: [], notes: [] };
@@ -124,7 +124,7 @@ function sections<T>(work: Element, what: string,
   return out;
 }
 
-const BEKKER = /^\d{4}[ab]$/u;
+const BEKKER = /^\d{3,4}[ab]$/u;
 
 const finalizeGreek = (blocks: Blocks<Span>): Block<Span[]>[] =>
   blocks.blocks.flatMap((block): Block<Span[]>[] => {
@@ -296,11 +296,11 @@ export function parseGreek(xml: string, book: string | undefined, what: string):
 }
 
 /**
- * The Greek of an Aristotle book, one section per Bekker page (`1252a`, `1094a`, `1214a`): reads direct
- * `<div subtype="bekker_page">` divisions (Politics) or splits on Bekker page milestones (Nicomachean and Eudemian
- * Ethics). `openingPage` names the Bekker page when a book opens mid-page (NE books 2 and 7).
+ * The Greek of an Aristotle work or book, one section per Bekker page (`980a`, `1252a`, `1447a`): reads direct
+ * `<div subtype="bekker_page">` divisions (Politics) or splits on Bekker page milestones (Metaphysics, Rhetoric,
+ * Poetics, Ethics, Economics). `openingPage` names the Bekker page when a book opens mid-page.
  */
-export function parseGreekBekker(xml: string, book: string, what: string, openingPage = ""): Section<Span[]>[] {
+export function parseGreekBekker(xml: string, book: string | undefined, what: string, openingPage = ""): Section<Span[]>[] {
   const work = workDiv(xml, book, what);
   const bekkerDivs = divs(work, "bekker_page");
   const out: Section<Span[]>[] = [];
@@ -308,10 +308,10 @@ export function parseGreekBekker(xml: string, book: string, what: string, openin
     for (const div of bekkerDivs) {
       const page = div.getAttribute("n") ?? "";
       if (!BEKKER.test(page)) throw new Error(`${what}: bekker_page "${page}"`);
-      walkGreek(div, `${what} ${page}`, out, { chapter: book, section: page });
+      walkGreek(div, `${what} ${page}`, out, { chapter: book ?? "", section: page });
     }
   } else {
-    walkGreek(work, what, out, { chapter: book, section: openingPage }, true);
+    walkGreek(work, what, out, { chapter: book ?? "", section: openingPage }, true);
   }
   if (!out.length) throw new Error(`${what}: no Bekker pages`);
   for (const s of out) if (!BEKKER.test(s.section)) throw new Error(`${what}: missing Bekker page on section "${s.section}"`);
@@ -343,7 +343,7 @@ export function parseGreekChapters(xml: string, what: string): Section<Span[]>[]
  * and a question mark where a page break fell inside a word ("μ?ὲν"); both are left out.
  */
 const greekText = (text: string): string =>
-  text.replace(/\u1fbd|(?<=\p{L}\p{M}*)\u2019/gu, "\u02bc").replace(/[\u02bd\u1fbe]/gu, "")
+  text.replace(/[\u1fbd\u1fbf]|(?<=\p{L}\p{M}*)\u2019/gu, "\u02bc").replace(/[\u02bd\u1fbe]/gu, "")
     .replace(/(?<=[\s\p{P}])[\u02bc\u1fdd\p{M}]+(?!\p{L})/gu, "")
     .replace(/\?+(?=\p{L})/gu, "");
 
@@ -603,6 +603,7 @@ function walkEnglish(root: Element, marks: (el: Element) => Marks, where: string
       case "title":
       case "foreign":
       case "gloss":
+      case "term":
       case "emph":
       case "hi":
       case "choice":
@@ -634,11 +635,11 @@ export function parseEnglish(xml: string, book: string | undefined, what: string
 }
 
 /**
- * The English of an Aristotle book, one section per Bekker page (`1252a`, `1094a`, `1214a`): reads direct
- * `<div subtype="bekker_page">` divisions (Politics) or splits on Bekker page milestones (Nicomachean and Eudemian
- * Ethics). `openingPage` names the Bekker page when a book opens mid-page (NE books 2 and 7).
+ * The English of an Aristotle work or book, one section per Bekker page (`980a`, `1252a`, `1447a`): reads direct
+ * `<div subtype="bekker_page">` divisions (Politics) or splits on Bekker page milestones (Metaphysics, Rhetoric,
+ * Poetics, Ethics, Economics). `openingPage` names the Bekker page when a book opens mid-page.
  */
-export function parseEnglishBekker(xml: string, book: string, what: string, openingPage = ""): Section<string>[] {
+export function parseEnglishBekker(xml: string, book: string | undefined, what: string, openingPage = ""): Section<string>[] {
   const work = workDiv(xml, book, what);
   const marks = quotationMarks(work);
   const bekkerDivs = divs(work, "bekker_page");
@@ -647,10 +648,10 @@ export function parseEnglishBekker(xml: string, book: string, what: string, open
     for (const div of bekkerDivs) {
       const page = div.getAttribute("n") ?? "";
       if (!BEKKER.test(page)) throw new Error(`${what}: bekker_page "${page}"`);
-      walkEnglish(div, marks, `${what} ${page}`, out, { chapter: book, section: page });
+      walkEnglish(div, marks, `${what} ${page}`, out, { chapter: book ?? "", section: page });
     }
   } else {
-    walkEnglish(work, marks, what, out, { chapter: book, section: openingPage }, true);
+    walkEnglish(work, marks, what, out, { chapter: book ?? "", section: openingPage }, true);
   }
   if (!out.length) throw new Error(`${what}: no Bekker pages`);
   for (const s of out) if (!BEKKER.test(s.section)) throw new Error(`${what}: missing Bekker page on section "${s.section}"`);

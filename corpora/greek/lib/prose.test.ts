@@ -21,12 +21,27 @@ test("parseGreekBekker reads direct bekker_page divs and splits milestone-marked
   </div></div></body></text></TEI>`, "1", "Pol. 1");
   expect(direct.map((s) => [s.section, s.paragraph])).toEqual([["1252a", true], ["1252b", false]]);
 
-  const milestone = parseGreekBekker(`<TEI><text><body><div type="edition"><div subtype="book" n="2">
+  const milestone = parseGreekBekker(`<TEI><text><body><div type="edition"><div subtype="book" n="1">
+    <div subtype="section" n="1"><p rend="align(indent)"><milestone unit="page" n="980a"/>πάντες ἄνθρωποι <milestone unit="page" n="980b"/>φύσει.</p></div>
+  </div></div></body></text></TEI>`, "1", "Met. 1");
+  expect(milestone.map((s) => [s.section, s.paragraph, s.blocks.map((b) => (b.kind === "prose" ? textOf(b.text).chars.join("") : ""))])).toEqual([
+    ["980a", true, ["πάντες ἄνθρωποι"]],
+    ["980b", false, ["φύσει."]],
+  ]);
+
+  const carry = parseGreekBekker(`<TEI><text><body><div type="edition"><div subtype="book" n="2">
     <div subtype="section" n="1"><p rend="align(indent)">διττῆς δὴ <milestone unit="page" n="1103b"/>καὶ τῆς ἠθικῆς.</p></div>
   </div></div></body></text></TEI>`, "2", "EN 2", "1103a");
-  expect(milestone.map((s) => [s.section, s.paragraph, s.blocks.map((b) => (b.kind === "prose" ? textOf(b.text).chars.join("") : ""))])).toEqual([
-    ["1103a", true, ["διττῆς δὴ"]],
-    ["1103b", false, ["καὶ τῆς ἠθικῆς."]],
+  expect(carry.map((s) => s.section)).toEqual(["1103a", "1103b"]);
+});
+
+test("parseGreek handles subchapter divs, <pb/> between subchapters, and U+1FBF elision marks", () => {
+  const secs = parseGreek(`<TEI><text><body><div type="edition">
+    <div subtype="chapter" n="1"><div subtype="subchapter" n="1"><p>τούτοις δ\u1fbf ἢ χωρίς.</p></div><pb n="239"/><div subtype="subchapter" n="2"><p>δεύτερον.</p></div></div>
+  </div></body></text></TEI>`, undefined, "Poet.");
+  expect(secs.map((s) => [`${s.chapter}.${s.section}`, s.blocks[0]?.kind === "prose" ? textOf(s.blocks[0].text).chars.join("") : ""])).toEqual([
+    ["1.1", "τούτοις δʼ ἢ χωρίς."],
+    ["1.2", "δεύτερον."],
   ]);
 });
 
