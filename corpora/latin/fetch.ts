@@ -4,11 +4,10 @@ import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { checkedExtract, extractWiktionary, formatExtract, WIKTIONARY, WIKTIONARY_SHA } from "../../packs/lat/build/wiktionary";
 import { downloadToFile, fetchPinned } from "../../scripts/core/fetch";
+import { sha256 } from "../../scripts/core/pins";
 import { COLLECTIONS } from "./collections";
 import { CACHE } from "./common";
 import { KAIKKI_URL, SOURCES } from "./sources";
-
-const sha256 = (bytes: Uint8Array | string) => new Bun.CryptoHasher("sha256").update(bytes).digest("hex");
 
 if (import.meta.main) {
   const force = process.argv.includes("--force");

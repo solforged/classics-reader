@@ -19,7 +19,7 @@ import { join } from "node:path";
 import { ROOT } from "../../../scripts/core/outputs";
 import { countWords, FIRST_LINE, LAST_LINE, parseOpenITI, type OitiRow, type OitiWork } from "../lib/openiti";
 import { DERIVED, OPENITI } from "../sources";
-import { createHash } from "node:crypto";
+import { sha256 } from "../../../scripts/core/pins";
 
 export const MAX_WORDS = 4500;
 export const UNITS_FILE = join(ROOT, "corpora", "muqaddimah", "data", "units.json");
@@ -115,7 +115,7 @@ if (import.meta.main) {
   };
   const source = arg("--source", join(ROOT, ".cache", "sources", "muqaddimah", DERIVED.openiti));
   const bytes = new Uint8Array(await Bun.file(source).arrayBuffer());
-  const sha = createHash("sha256").update(bytes).digest("hex");
+  const sha = sha256(bytes);
   if (sha !== OPENITI.sha256) throw new Error(`${source}: SHA-256 ${sha}, pin ${OPENITI.sha256}`);
   const works = parseOpenITI(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
   const plans = planUnits(works);

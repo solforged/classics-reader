@@ -331,5 +331,5 @@ export async function keepWiktionary(extract: WiktionaryExtract, rewrite: boolea
   await Bun.write(extract.path, text);
   const sha = sha256(text);
   console.log(`wrote ${name} (${entries.length} entries, ${Buffer.byteLength(text).toLocaleString()} bytes), SHA-256 ${sha}`);
-  if (sha !== extract.sha) console.log(`the extract changed: update its pin in corpora/${extract.reader}/sources.ts`);
+  if (sha !== extract.sha) console.log(`the extract changed: update the SHA-256 pin of its path (${name})`);
 }

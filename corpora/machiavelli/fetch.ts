@@ -14,7 +14,7 @@ import { DISCORSI_CACHE, DISCORSI_SOURCE, DISCORSI_UNITS } from "./discorsi-sour
 import { ARTE_UNITS, DERIVED, GUTENBERG, KAIKKI, LIBERLIBER, PRINCE_UNITS } from "./sources";
 import { ARTE_DATA, DATA } from "./lib/align";
 import { checkDiscorsiData, DISCORSI_DATA } from "./lib/discorsi-text";
-import { sha256 } from "./lib/pins";
+import { sha256 } from "../../scripts/core/pins";
 
 export const CACHE = cacheDir("machiavelli");
 

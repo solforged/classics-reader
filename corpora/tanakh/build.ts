@@ -17,9 +17,9 @@ import { CACHE } from "./fetch";
 import { readHebrewBible } from "./hebrew";
 import { parseJps, type JpsBook } from "./lib/jps";
 import { site } from "./site";
+import { esc } from "../../scripts/core/html";
 
 const read = (rel: string) => Bun.file(join(CACHE, rel)).text();
-const esc = (text: string) => text.replace(/&/gu, "&amp;").replace(/</gu, "&lt;").replace(/>/gu, "&gt;");
 
 if (site.works.map((work) => work.slug).join() !== BOOKS.map((book) => book.slug).join()) throw new Error("The site's works are not the books");
 const unknownFixes = Object.keys(JPS_FIXES).filter((osis) => !BOOKS.some((book) => book.osis === osis));

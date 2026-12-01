@@ -9,6 +9,7 @@ import { parseProiel } from "../../scripts/core/proiel";
 import { lemmaSpellings } from "./latin";
 import { readClementine, type ClementineVerse } from "./lib/clementine";
 import { CLEMENTINE_SHA, KAIKKI_URL, SOURCES, WIKTIONARY_SHA } from "./sources";
+import { sha256 } from "../../scripts/core/pins";
 
 export const CACHE = cacheDir("vulgate");
 export const WIKTIONARY = join(import.meta.dir, "data", "wiktionary.jsonl");
@@ -42,7 +43,7 @@ export interface ParallelAlignment {
 /** An alignment tools/align.ts wrote (SEPTUAGINT, HEBREW), checked against its SHA-256 in sources.ts. */
 export async function parallelAlignment(path: string, sha: string): Promise<ParallelAlignment> {
   const text = new TextDecoder().decode(Bun.gunzipSync(await Bun.file(path).bytes()));
-  if (new Bun.CryptoHasher("sha256").update(text).digest("hex") !== sha) {
+  if (sha256(text) !== sha) {
     throw new Error(`data/${basename(path)} does not match its SHA-256 in sources.ts`);
   }
   // Written by tools/align.ts and pinned by its hash.

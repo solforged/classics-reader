@@ -4,6 +4,7 @@
 //   bun corpora/latin/seneca/tools/pin.ts
 import { join } from "node:path";
 import { revisionsUrl } from "../sources";
+import { sha256 } from "../../../../scripts/core/pins";
 
 const API = "https://en.wikisource.org/w/api.php";
 const LETTERS = 124;
@@ -54,7 +55,7 @@ const pages = await revisions([...new Set([...included.values()].flat())], false
 const lines: string[] = [];
 for (const [n, titles] of included) {
   const revids = titles.map((title) => pages.get(title)!.revisions![0]!.revid);
-  const sha = new Bun.CryptoHasher("sha256").update(await get(revisionsUrl(revids))).digest("hex");
+  const sha = sha256(await get(revisionsUrl(revids)));
   lines.push(`  [${n}, [${revids.join(", ")}], "${sha}"],`);
   await Bun.sleep(500);
 }

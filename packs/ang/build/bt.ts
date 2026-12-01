@@ -6,6 +6,7 @@
 import { load, type CheerioAPI } from "cheerio";
 import type { AnyNode, Element } from "domhandler";
 import type { Article, ArticleSection, Sense } from "../../../src/lib/dict";
+import { esc } from "../../../scripts/core/html";
 
 export interface BtRow {
   id: string;
@@ -100,8 +101,6 @@ const nameOf = (node: Node): string => (isTag(node) ? node.name : "");
 const childrenOf = (node: Node): Node[] => ("children" in node ? (node.children as Node[]) : []);
 const rawText = (node: Node): string => (node.type === "text" ? node.data : childrenOf(node).map(rawText).join(""));
 const attr = (node: Node, name: string): string => (isTag(node) ? (node.attribs[name] ?? "") : "");
-
-const esc = (text: string): string => text.replace(/&/gu, "&amp;").replace(/</gu, "&lt;").replace(/>/gu, "&gt;");
 
 /** Text as shown: length marks as macrons, whitespace collapsed, the stray literal <b> and <i> of some entries dropped. */
 const clean = (text: string): string => macronize(text).replace(/<\/?[a-z]+>/giu, "").replace(/\s+/gu, " ");

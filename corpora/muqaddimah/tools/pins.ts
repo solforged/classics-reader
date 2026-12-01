@@ -5,7 +5,7 @@
 //
 //   bun corpora/muqaddimah/tools/pins.ts
 import { join } from "node:path";
-import { sha256 } from "../lib/pins";
+import { sha256 } from "../../../scripts/core/pins";
 
 const DATA = join(import.meta.dir, "..", "data");
 const SOURCES = join(import.meta.dir, "..", "sources.ts");

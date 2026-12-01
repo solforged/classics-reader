@@ -26,6 +26,7 @@ import type { Article, ArticleSection, Sense } from "../../../src/lib/dict";
 import { LANE_AVAILABILITY, LANE_CREDIT } from "../dictionaries";
 import { checkBuckwalter, tryToArabic } from "./buckwalter";
 import { firstWord, skeleton, spellings, verbStems, vocalKey, withoutArticle } from "./keys";
+import { esc } from "../../../scripts/core/html";
 
 /** The number of <entryFree> elements in the files at the pinned commit. */
 const ENTRIES = 48_103;
@@ -195,8 +196,6 @@ const parser = new DOMParser({
 
 const children = (node: Node): Node[] => Array.from(node.childNodes as unknown as ArrayLike<Node>);
 const elements = (node: Node): Element[] => children(node).filter((child): child is Element => child.nodeType === 1);
-
-const esc = (text: string): string => text.replace(/&/gu, "&amp;").replace(/</gu, "&lt;").replace(/>/gu, "&gt;");
 
 /** Counts of Arabic spans the converter refused, by their text. */
 export type Unconverted = Map<string, number>;

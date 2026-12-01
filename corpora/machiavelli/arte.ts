@@ -23,16 +23,15 @@ import { ARTE_DATA, cover, englishBlocks, parseBeads, parseSegments, placeEnglis
 import type { Annotator } from "./lib/annotate";
 import { parseUnit, type Sentence } from "./lib/conllu";
 import { parseArteText, SPEAKERS, type ArteBook } from "./lib/liberliber";
-import { readPinned, sha256 } from "./lib/pins";
+import { readPinned, sha256 } from "../../scripts/core/pins";
 import { titleCase } from "./lib/title";
 import { ARTE_BOOKS, ARTE_SHA, ARTE_UNITS, bookNumber, bookOf, DERIVED, LIBERLIBER, type ArteUnit } from "./sources";
+import { esc } from "../../scripts/core/html";
 
 /** The Italian ids are the annotation's sent_ids ("1-1-2-16", "p-1-14"); the English are Farneworth's clause ids ("E1-3-21", "Ep-1-1"). */
 const ARTE_ID = /^(?:E[p1-7]-\d+-\d+|(?:p|[1-7]-[1-4])-\d+-\d+)$/u;
 
 const ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII"];
-
-const esc = (text: string): string => text.replace(/&/gu, "&amp;").replace(/</gu, "&lt;").replace(/>/gu, "&gt;");
 
 const unitFile = (kind: "conllu" | "alignment", unit: ArteUnit, extension: string): Promise<string> =>
   readPinned(join(ARTE_DATA, kind, `${unit}.${extension}`), ARTE_SHA[kind][unit], `${kind}/${unit}.${extension}`);

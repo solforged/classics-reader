@@ -5,6 +5,7 @@ import { renderNote } from "./note-html";
 import type { Tome } from "./sources";
 import type { extractVolume } from "./volume";
 import { pieces } from "./words";
+import { esc } from "../../scripts/core/html";
 
 interface Draft { id: number; en: string; note?: string }
 type Headings = Readonly<Partial<Record<string, readonly string[]>>>;
@@ -25,7 +26,6 @@ interface Alignment {
 }
 
 const nonempty = (s: unknown): s is string => typeof s === "string" && !!s.trim();
-const esc = (s: string) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const numbers = (s: string) => Array.from(s.matchAll(/\[(\d+)\]/gu), m => m[1]!);
 const sameOrder = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((s, i) => s === b[i]);
 

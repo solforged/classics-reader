@@ -11,6 +11,7 @@
 import { join } from "node:path";
 import { parseEntries, scanKaikki, sortEntries } from "../../../scripts/core/kaikki";
 import { fold } from "../spelling";
+import { sha256 } from "../../../scripts/core/pins";
 
 export interface WiktForm {
   form: string;
@@ -105,7 +106,7 @@ export const WIKTIONARY_SHA = "f1c1b819f00e96c8e1367d29083e95028676f1691b916b54c
 
 export async function checkedExtract(): Promise<Uint8Array> {
   const bytes = Bun.gunzipSync(await Bun.file(WIKTIONARY).bytes());
-  const actual = new Bun.CryptoHasher("sha256").update(bytes).digest("hex");
+  const actual = sha256(bytes);
   if (actual !== WIKTIONARY_SHA) throw new Error(`${WIKTIONARY}: SHA-256 ${actual}, expected ${WIKTIONARY_SHA}`);
   return bytes;
 }

@@ -20,12 +20,12 @@ import { layCantica, spaced, type Item } from "./lines";
 import { namesFor, NO_TOYNBEE } from "./names";
 import { site, SUBJECTS } from "./site";
 import { DERIVED } from "./sources";
+import { esc } from "../../scripts/core/html";
 
 /** Share of the words that are not names or foreign whose lemma must have a Wiktionary entry. */
 const MIN_COVERAGE = 0.99;
 
 const read = (rel: string) => Bun.file(join(CACHE, rel)).text();
-const esc = (text: string): string => text.replace(/&/gu, "&amp;").replace(/</gu, "&lt;").replace(/>/gu, "&gt;");
 
 const sentences = parseCommedia(await read(DERIVED.treebank));
 const italian = parseItalian(await read("gutenberg-italian.txt"));

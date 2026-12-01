@@ -7,7 +7,8 @@
 // across packs, joins use stable natural keys (`fold` for dictionaries, `(lang, lemma, homograph)` for user state)
 // so rebuilding or adding a reader never renumbers another pack or invalidates user data.
 import { Database } from "bun:sqlite";
-import { mkdir, rename, rm } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { mkdir, readdir, rename, rm } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { deflateRawSync, inflateRawSync } from "node:zlib";
@@ -65,6 +66,18 @@ export {
 const deflateFast = (raw: Uint8Array): Uint8Array => deflateRawSync(raw, { level: 6 });
 export const inflateBlock = <T>(body: Uint8Array): Record<string, T> =>
   decodeCompressedBlock<T>(body, (buf) => inflateRawSync(buf));
+
+/** The records of every .json shard in a directory (generated/<id>/public/lex, para), merged; an absent directory is empty. */
+export async function readShardDir<T>(dir: string): Promise<Map<string, T>> {
+  const out = new Map<string, T>();
+  if (!existsSync(dir)) return out;
+  const files = (await readdir(dir)).filter((name) => name.endsWith(".json")).sort();
+  for (const name of files) {
+    const rec = (await Bun.file(join(dir, name)).json()) as Record<string, T>;
+    for (const [key, value] of Object.entries(rec)) out.set(key, value);
+  }
+  return out;
+}
 
 /** Wraps a `bun:sqlite` `Database` as a `PackSqlQueryTarget` for shared wire hydration & collection ingest. */
 export function bunSqlTarget(db: Database): PackSqlQueryTarget {

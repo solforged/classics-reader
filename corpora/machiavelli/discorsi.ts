@@ -9,9 +9,9 @@ import { cover, englishBlocks, parseBeads, parseSegments, placeEnglish, type Sen
 import type { Annotator } from "./lib/annotate";
 import { parseUnit, type Sentence } from "./lib/conllu";
 import { getDiscorsiText, readDiscorsi } from "./lib/discorsi-text";
+import { esc } from "../../scripts/core/html";
 
 const ID = /^(?:disc-[0-3]-\d+-\d+-\d+|E[1-3]-\d+-\d+-\d+)$/u;
-const esc = (text: string): string => text.replace(/&/gu, "&amp;").replace(/</gu, "&lt;").replace(/>/gu, "&gt;");
 
 // These three indivisible English clauses straddle Italian paragraph boundaries. Keep each with the earlier
 // paragraph; splitting or repeating it would change Thomson's text. Every entry must be used exactly once.

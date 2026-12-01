@@ -29,9 +29,9 @@ import { parseSlade } from "./lib/slade";
 import { parseThorpe } from "./lib/thorpe";
 import { NAMES } from "./names";
 import { site } from "./site";
+import { esc } from "../../scripts/core/html";
 
 const read = (rel: string) => Bun.file(join(CACHE, rel)).text();
-const esc = (text: string): string => text.replace(/&/gu, "&amp;").replace(/</gu, "&lt;").replace(/>/gu, "&gt;");
 
 const wiktionary = await read("wiktionary.jsonl");
 const bt = new BtDictionary(readBtCsv(await read("bosworth-toller.csv")));

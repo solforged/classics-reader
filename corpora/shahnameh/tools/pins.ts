@@ -4,7 +4,7 @@
 //
 //   bun corpora/shahnameh/tools/pins.ts
 import { join } from "node:path";
-import { sha256 } from "../lib/pins";
+import { sha256 } from "../../../scripts/core/pins";
 import { SECTIONS } from "../sources";
 
 const DATA = join(import.meta.dir, "..", "data");

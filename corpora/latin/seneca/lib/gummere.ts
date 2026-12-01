@@ -5,6 +5,8 @@
 // becomes paragraphs: prose, or the lines of a verse quotation set apart ({{center block}}, or {{c}} after the
 // heading); Gummere's footnotes (<ref>) become notes in HTML, on the paragraph they are marked in.
 
+import { esc } from "../../../../scripts/core/html";
+
 export interface Paragraph {
   kind: "prose" | "verse";
   /** Prose: the paragraph's text; verse: its lines. Plain text. */
@@ -39,8 +41,6 @@ export function roman(n: number): string {
   for (const [value, numeral] of ROMAN) for (; n >= value; n -= value) out += numeral;
   return out;
 }
-
-const esc = (text: string): string => text.replace(/&/gu, "&amp;").replace(/</gu, "&lt;").replace(/>/gu, "&gt;");
 
 const ENTITIES: Readonly<Record<string, string>> = { "&nbsp;": " ", "&ndash;": "–", "&mdash;": "—", "&amp;": "&" };
 

@@ -31,7 +31,7 @@ import { CACHE } from "./fetch";
 import { Annotator, type Occurrence } from "./lib/annotate";
 import { parseUnit } from "./lib/conllu";
 import { countWords, parseOpenITI, type OitiRow } from "./lib/openiti";
-import { readPinned } from "./lib/pins";
+import { readPinned } from "../../scripts/core/pins";
 import { DATA, loadUnits, noteHtml, readEnglish, readNotes, type UnitInfo } from "./lib/units";
 import { site } from "./site";
 import { CONLLU_SHA, DERIVED, OPENITI, WIKTIONARY_SHA } from "./sources";
