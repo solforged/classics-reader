@@ -3172,7 +3172,7 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
       }
       const hasUserTable = ["vocab", "cards", "progress", "bookmarks", "installed_packs"].some((t) => tables.has(t));
       if (!hasUserTable) {
-        throw new Error("Selected database does not contain Classics Reader learner tables");
+        throw new Error("Selected database does not contain Glossa learner tables");
       }
 
       // Apply migrations on the staged copy, then reconcile installed_packs with this device's local packs

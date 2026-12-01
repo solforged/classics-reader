@@ -821,7 +821,7 @@ async function renderReviewPane(pane: HTMLElement, options: { lang?: string }): 
 }
 
 export async function renderGlobalReview(root: HTMLElement): Promise<() => void> {
-  document.title = "Review · Classics Reader";
+  document.title = "Review · Glossa";
   appState.paletteContext = {};
   root.innerHTML = `${renderTopbar({
     crumbs: [...libraryCrumbs(), { label: "Review" }],
