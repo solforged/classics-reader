@@ -1,5 +1,5 @@
-// The Homeric Hymns: the Hymn to Demeter, in Greek (Evelyn-White's text as GLAUx gives it, with the Perseus treebank's
-// hand annotation) beside the reader's own English, an episode or speech per row. A collection of the Ancient Greek
+// The Homeric Hymns: the Hymns to Demeter and to Aphrodite, in Greek (Evelyn-White's text as GLAUx gives it, with the
+// Perseus treebank's hand annotation of Demeter and GLAUx's automatic annotation of Aphrodite) beside the reader's own English, an episode or speech per row. A collection of the Ancient Greek
 // reader (corpora/greek/site.ts).
 import type { Collection } from "../../../src/sites/types";
 
@@ -9,12 +9,12 @@ export const hymns: Collection = {
   info: {
     id: "hymns",
     title: "Homeric Hymns",
-    subtitle: "Ὁμηρικοὶ ὕμνοι · Εἰς Δημήτραν · the Hymn to Demeter",
+    subtitle: "Ὁμηρικοὶ ὕμνοι · Εἰς Δημήτραν · Εἰς Ἀφροδίτην",
     notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
   },
   groups: GROUPS,
   credits: "Homeric Hymns: Hugh G. Evelyn-White’s text (Loeb, 1914), public domain, as the Perseus Digital Library gives " +
-    "it, tokenized by GLAUx 2.1 with the Perseus treebank’s annotation " +
+    "it, tokenized by GLAUx 2.1 with the Perseus treebank’s annotation of the Hymn to Demeter and GLAUx’s own of the Hymn to Aphrodite " +
     '(<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>); the English is the reader’s own ' +
     "AI-assisted draft, awaiting review.",
   works: [
@@ -32,6 +32,22 @@ export const hymns: Collection = {
       levels: [{ name: "Line" }],
       sources: {
         grc: "Perseus (Evelyn-White, 1914); annotation: Perseus treebank in GLAUx 2.1, by hand (CC BY-SA 4.0)",
+        en: "The reader’s own draft (AI-assisted, 2026)",
+      },
+    },
+    {
+      slug: "hymn-to-aphrodite",
+      abbr: "h.Ven.",
+      title: "Hymn to Aphrodite",
+      english: "The Hymn to Aphrodite",
+      summary: "Aphrodite subdues gods and mortals alike, all but Athena, Artemis and Hestia, until Zeus makes her love a " +
+        "mortal. Disguised as a Phrygian princess, she comes to Anchises on Mount Ida and lies with him. Revealed, she " +
+        "tells him of Ganymede and Tithonus, foretells the birth of Aeneas, and warns him never to boast of her.",
+      collection: "hymns",
+      group: GROUPS[0],
+      levels: [{ name: "Line" }],
+      sources: {
+        grc: "Perseus (Evelyn-White, 1914); annotation: GLAUx 2.1 (CC BY-SA 4.0)",
         en: "The reader’s own draft (AI-assisted, 2026)",
       },
     },
