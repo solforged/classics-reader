@@ -126,4 +126,5 @@ export const TEKTOLOGY_CONLLU_SHA: Readonly<Record<string, string>> = {
   "t9-2": "955f94555922b3e9549a7efb930d5ed21755dfac50331de9a4415073dd3e7d87",
   "t9-3": "77eb7670fbe2d1cc098288eab3c1a2dc6a5b6073baecd58e9cfdc551e71eba8e",
   "t9-4": "83f504d0646295139e0945cfb5bee379688f87f43dc2ce40b2f01698f082cd7e",
+  "ta5-1": "0c0570920fb60c92bf677724e5dd29a9b0df4c478488fbd779ab3a62eff0738c",
 };

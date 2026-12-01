@@ -70,9 +70,13 @@ const LEMMA_ALIASES: Readonly<Record<string, string>> = {
   "ле-шатяеуье": "Ле-Шателье",
   "ле-шатьть": "Ле-Шателье",
 };
-/** UDPipe feature errors by lemma: [wrong, right] in the feature string. Мах is Ernst Mach, tagged a zoonym. */
+/**
+ * UDPipe feature errors by lemma: [wrong, right] in the feature string. Мах is Ernst Mach, tagged a zoonym; the пол of
+ * «полвека», which UDPipe splits off, is a fraction, not a Roman numeral.
+ */
 const MORPH_FIXES: Readonly<Record<string, readonly [string, string]>> = {
   "Мах": ["NameType=Zoo", "NameType=Prs"],
+  "пол": ["NumForm=Roman|", ""],
 };
 const noteTranslations = parseTsvMap(await Bun.file(join(DATA, "notes.tsv")).text(), "data/notes.tsv");
 

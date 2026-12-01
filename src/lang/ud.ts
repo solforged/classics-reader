@@ -28,7 +28,7 @@ const VALUE: Labels = {
   },
   // Every finite verb is active unless marked otherwise; saying so would only add a word.
   Voice: { Act: "", Mid: "middle", Pass: "passive" },
-  NumType: { Card: "cardinal", Ord: "ordinal", Sets: "collective" },
+  NumType: { Card: "cardinal", Ord: "ordinal", Sets: "collective", Frac: "fractional" },
   NumForm: { Digit: "written in digits", Roman: "Roman numeral", Word: "" },
   PronType: {
     Prs: "personal", Dem: "demonstrative", Int: "interrogative", Ind: "indefinite", Tot: "universal", Neg: "negative",

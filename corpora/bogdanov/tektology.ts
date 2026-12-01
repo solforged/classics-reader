@@ -2,7 +2,9 @@
 // units, and the few transcription errors the build corrects. Read by build.ts and tools/tag.ts.
 //
 // Only Bogdanov's own text is translated: the 1989 edition's foreword, biographical sketch, commentary, index and
-// bibliography, and the editors' notes among the footnotes, stay out (see EDITORIAL_NOTES).
+// bibliography, the editors' notes among the footnotes (see EDITORIAL_NOTES), the preface to the posthumous second
+// edition of Part III (by his followers), and Book 2's memorial pieces (Bogdanov's 1918 essay on Marx, Bukharin's
+// funeral speech, Takhtajan's essay), which are not part of Tektology, stay out.
 import { join } from "node:path";
 import { cacheDir } from "../../scripts/core/fetch";
 import { decodeFb2Zip, type Fb2Block, type Fb2Chapter, parseFb2Chapter } from "./lib/fb2";
@@ -48,6 +50,8 @@ export const TEKTOLOGY_WORKS: readonly TektologyWork[] = [
   { slug: "tektology-7", key: "7", file: "tektologiya-2.fb2.zip", prefix: "Глава VII." },
   { slug: "tektology-8", key: "8", file: "tektologiya-2.fb2.zip", prefix: "Глава VIII." },
   { slug: "tektology-9", key: "9", file: "tektologiya-2.fb2.zip", prefix: "Глава IX." },
+  // Book 2's appendix, Bogdanov's reply to N. Karev and I. Vainshtein (1927–1928).
+  { slug: "tektology-appendix-5", key: "a5", file: "tektologiya-2.fb2.zip", prefix: "НАУКА И РАССУЖДАТЕЛЬСТВО" },
 ];
 
 /** A tagging unit: one part (FB2 innermost section) of a work, "t1-3" = Chapter 1, part 3, "ta1-1" = Appendix 1. */
@@ -702,6 +706,67 @@ const FIXES: Readonly<Record<string, readonly (readonly [number | string, string
     [99, "обостренное создание", "обостренное сознание"],
     [101, "сотнях миллионах лет био генезиса", "сотнях миллионов лет биогенезиса"],
   ],
+  // Appendix 5, collated with traumlibrary. Scanning errors both texts share are corrected too (34, 44 «д..», 102, 124
+  // «Ganzez», n137, n143), and so are Plenge's German compounds it splits (108, 124). Five notes the FB2 marks «Missed
+  // footnotetext» take their texts from traumlibrary, and n102 loses a running head the OCR took into it.
+  "tektology-appendix-5": [
+    [3, "на кбторые", "на которые"],
+    [4, "фразы—это", "фразы — это"],
+    [33, "положение-что", "положение — что"],
+    [34, "физика, непонятна", "физика непонятна"],
+    [40, "специально об организации людей", "специально об «организации людей"],
+    [44, "То,, что", "То, что"],
+    [44, "и т. д..", "и т. д."],
+    [46, "даже просто философских", "даже не просто философских"],
+    [47, "дальше—от", "дальше — от"],
+    [56, "текто-логия прибавляет", "тектология прибавляет"],
+    [57, "текто-логия требует", "тектология требует"],
+    [65, "«приемлемости»?, не", "«приемлемости»? не"],
+    [69, "пролетариата, от просто", "пролетариата, тот просто"],
+    [69, "—с точки", "— с точки"],
+    [79, "текто-логии", "тектологии"],
+    [80, "для Канта был немыслима", "для Канта была немыслима"],
+    [81, "на его. Канта", "на его, Канта"],
+    [81, "справляется-что", "справляется — что"],
+    [82, "-меня", "меня"],
+    [94, "Конрада, Шмидта", "Конрада Шмидта"],
+    [94, "Гильфердинга. К., Шмидт", "Гильфердинга. К. Шмидт"],
+    [101, "~~ Рассуждение", "Рассуждение"],
+    [102, "qui sexcuse", "qui s'excuse"],
+    [107, "Weltwirtschaft-liches", "Weltwirtschaftliches"],
+    [108, "auf bau-enden", "aufbauenden"],
+    [113, "Eriebniss", "Erlebniss"],
+    [113, "«старом»мире", "«старом» мире"],
+    [117, "«сохранение»в", "«сохранение» в"],
+    [117, "сохранения»и", "сохранения» и"],
+    [120, "текто-логии", "тектологии"],
+    [123, "сщественное", "существенное"],
+    [124, "Ganzez", "Ganze"],
+    [124, "большое, чем", "большее, чем"],
+    [124, "Zweck vorgange", "Zweckvorgänge"],
+    [125, "частей»(стр.", "частей» (стр."],
+    [126, "«цели»в", "«цели» в"],
+    [127, "существование»и", "существование» и"],
+    [127, "«экономия»в", "«экономия» в"],
+    [128, "установить»свое", "установить» свое"],
+    [128, "жаргоне»относительно", "жаргоне» относительно"],
+    [129, "также-как", "также — как"],
+    [135, "малограмотно-Еще", "малограмотно. Еще"],
+    [156, "в ее истине»(Наука", "в ее истине»» (Наука"],
+    [161, "была антинаучная и реакционна даже", "была антинаучна и реакционна даже"],
+    [177, "А. В.)", "А. Б.)"],
+    [184, "текто-логии", "тектологии"],
+    [184, "По-своему", "по-своему"],
+    ["n102", " 10 А. А. Богданов, кн. 2", ""],
+    ["n103", "Missed footnotetext", "Тектология. Кн. 1. С. 25—26."],
+    ["n104", "Missed footnotetext", "Под знаменем марксизма. 1926. № 4—5. С. 17—19."],
+    ["n111", "Missed footnotetext", "Тектология. Кн. 1. 3-е изд. С. 219 (2-е изд. Гржебина. С. 182)."],
+    ["n112", "Missed footnotetext", "Под знаменем марксизма. 1926. № 4—5. С. 43."],
+    ["n125", "Vorwarts", "Vorwärts"],
+    ["n137", "allegemeine", "allgemeine"],
+    ["n140", "Missed footnotetext", "Философия живого опыта. С. 199."],
+    ["n143", "Pssim", "Passim"],
+  ],
 };
 
 /**
@@ -819,6 +884,12 @@ const SOURCE_FIXES: Readonly<Partial<Record<TektologyWork["file"], readonly (rea
       `<table>${RINGELMANN.map((row) => `<tr>${row.map((c) => (c ? `<td align="left">${c}</td>` : "<td/>")).join("")}</tr>`).join("")}</table>`,
       RINGELMANN.map((row) => `<p>${row.map((c) => c || "—").join(" | ")}</p>`).join(""),
     ],
+    // Appendix 5, paragraphs broken at a page end.
+    ["состояние равновесия;</p><p>это потому", "состояние равновесия; это потому"],
+    ["французская поговорка:</p><p>«qui", "французская поговорка: «qui"],
+    ["кто‑то его обвинил;</p><p>но никто другой", "кто‑то его обвинил; но никто другой"],
+    ["основной фокус:</p><p>стремление уничтожить", "основной фокус: стремление уничтожить"],
+    ["противоположность действию;</p><p>таким образом", "противоположность действию; таким образом"],
   ],
 };
 
@@ -866,6 +937,11 @@ const ADDED_NOTES: Readonly<Record<string, readonly (readonly [number, string])[
   "tektology-8": [[84, "Математически легко показать, что ту же роль играет обратимость воздействий и в других наших примерах."]],
   // On the lectures of «проф. И. В. Классена «О природе света»» in 2.
   "tektology-preface-6": [[2, "Классен И. В. Двенадцать лекций о природе света. М., 1922."]],
+  // On «Он цитирует из главы «Роль разностей в опыте»» (28), and on Plekhanov in 174.
+  "tektology-appendix-5": [
+    [28, "Тектология. Кн. 1. С. 176."],
+    [174, "Основные вопросы марксизма в т. XVIII Собр. соч. С. 211—212."],
+  ],
 };
 
 /**
@@ -884,8 +960,8 @@ export const EDITORIAL_NOTES: ReadonlySet<string> = new Set([
   ...["n46", "n48", "n50", "n52", "n55", "n56", "n57", "n58"],
   // Chapter VII: the commentary on 6 and 19 (the FB2 has the text of the second under the first's mark, n60).
   ...["n60", "n61"],
-  // Chapter IX: the commentary on «логизм».
-  "n90",
+  // Chapter IX: the commentary on «логизм» (n90). Appendix 5: n124, on Lenin's book, signed «— Ред.».
+  ...["n90", "n124"],
 ]);
 
 export const isEditorialNote = (id: string): boolean => id.startsWith("c_") || EDITORIAL_NOTES.has(id);
