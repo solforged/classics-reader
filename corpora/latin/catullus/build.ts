@@ -8,7 +8,7 @@ import { join } from "node:path";
 import type { LatinAnnotator } from "../../../packs/lat/build/annotate";
 import { laslaWords, readLasla, repairLasla, type LaslaWord } from "../../../packs/lat/build/lasla";
 import { cached, type CollectionBuild } from "../common";
-import { buildTranslated, perseusDivisions, type Passage } from "../lib/translated";
+import { buildTranslated, fixMisprints, perseusDivisions, type Passage } from "../lib/translated";
 import { catullus } from "./site";
 import { LASLA_FILE, LATIN_FILE } from "./sources";
 
@@ -69,17 +69,7 @@ export async function build(annotator: LatinAnnotator): Promise<CollectionBuild>
       if (!poemLines.length) throw new Error(`Catullus ${n}: LASLA has no poem ${poem}`);
       return poemLines.flatMap((line) => line.tokens);
     });
-    return {
-      prefix: n, tokens,
-      lines: lines.map((line) => {
-        const fix = TEXT_FIXES[`${n}.${line.n}`];
-        if (!fix) return line;
-        if (!line.text.includes(fix[0]) || line.supplied.some(Boolean)) throw new Error(`Catullus ${n}.${line.n}: "${fix[0]}" is not in the line`);
-        fixed.add(`${n}.${line.n}`);
-        const text = line.text.replace(fix[0], fix[1]);
-        return { ...line, text, supplied: Array<boolean>(text.length).fill(false) };
-      }),
-    };
+    return { prefix: n, tokens, lines: fixMisprints(n, lines, TEXT_FIXES, fixed) };
   });
   const unfixed = Object.keys(TEXT_FIXES).filter((key) => !fixed.has(key));
   if (unfixed.length) throw new Error(`Catullus: TEXT_FIXES not used: ${unfixed.join(", ")}`);
