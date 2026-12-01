@@ -24,5 +24,5 @@ The review pass fixed, for example, 2.3 *conditores* (Mannus's three sons are th
 
 ## Recommendations
 
-- The *Agricola* (`TacAgric`, Perseus `phi1351.phi001`) can follow with no new code: add its sources and a translation file.
+- The *Agricola* is now in the reader too: see [REVIEW-agricola.md](REVIEW-agricola.md).
 - The same `prose: true` path suits other LASLA prose with Perseus chapters and sections, such as Sallust's *Catiline* and Caesar's *Gallic War*.
