@@ -3,24 +3,12 @@
 // the Wiktionary entries the treebank's lemmas need.
 import { exists, mkdir } from "node:fs/promises";
 import { join } from "node:path";
-import { ROOT } from "../../scripts/core/outputs";
+import { cacheDir, download, fetchPinned, stream } from "../../scripts/core/fetch";
 import { looseKey } from "../../packs/ita/spelling";
 import { type RawEntry, redirects, reduceEntry, type WiktEntry } from "../../packs/ita/build/wiktionary";
 import { DERIVED, FILES, KAIKKI, MIRRORS, UD_FILES, udUrl } from "./sources";
 
-export const CACHE = join(ROOT, ".cache", "sources", "dante");
-
-const HEADERS = { "User-Agent": "DanteReader/1.0 (static parallel-text reader; build-time fetch)" };
-const sha256 = (bytes: Uint8Array): string => new Bun.CryptoHasher("sha256").update(bytes).digest("hex");
-
-async function download(url: string, sha: string): Promise<Uint8Array> {
-  const response = await fetch(url, { headers: HEADERS });
-  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
-  const bytes = new Uint8Array(await response.arrayBuffer());
-  const actual = sha256(bytes);
-  if (actual !== sha) throw new Error(`${url}: SHA-256 ${actual}, expected ${sha}; the source changed upstream`);
-  return bytes;
-}
+export const CACHE = cacheDir("dante");
 
 async function save(rel: string, content: Uint8Array | string): Promise<void> {
   await mkdir(CACHE, { recursive: true });
@@ -41,7 +29,7 @@ const SENT_ID = /^# sent_id = OldItalian_Dante_(Inferno|Purgatorio|Paradiso)-(\d
 async function fetchTreebank(): Promise<void> {
   const sentences: { cantica: number; n: number; text: string }[] = [];
   for (const [file, sha] of Object.entries(UD_FILES)) {
-    const bytes = await download(udUrl(file), sha);
+    const bytes = await download(udUrl(file), { reader: "dante", sha });
     if (file === "LICENSE.txt") continue;
     for (const block of new TextDecoder().decode(bytes).split(/\n{2,}/u)) {
       if (!block.trim()) continue;
@@ -78,9 +66,6 @@ async function lemmaKeys(): Promise<Set<string>> {
 async function fetchWiktionary(): Promise<void> {
   const [url, sha] = KAIKKI;
   const wanted = await lemmaKeys();
-  const response = await fetch(url, { headers: HEADERS });
-  if (!response.ok || !response.body) throw new Error(`${url}: HTTP ${response.status}`);
-  const hasher = new Bun.CryptoHasher("sha256");
   const decoder = new TextDecoder();
   const kept = new Map<string, WiktEntry[]>();
   /** Every entry by headword, reduced, for the redirect targets. */
@@ -95,15 +80,12 @@ async function fetchWiktionary(): Promise<void> {
     (all.get(entry.word) ?? all.set(entry.word, []).get(entry.word)!).push(reduced);
     if (wanted.has(looseKey(entry.word))) (kept.get(entry.word) ?? kept.set(entry.word, []).get(entry.word)!).push(reduced);
   };
-  for await (const chunk of response.body) {
-    hasher.update(chunk);
+  for await (const chunk of stream(url, { reader: "dante", sha })) {
     const parts = (rest + decoder.decode(chunk, { stream: true })).split("\n");
     rest = parts.pop()!;
     for (const line of parts) take(line);
   }
   take(rest + decoder.decode());
-  const actual = hasher.digest("hex");
-  if (actual !== sha) throw new Error(`${url}: SHA-256 ${actual}, expected ${sha}`);
   let added = 0;
   for (let step = 0; step < 2; step++) {
     const next = new Set<string>();
@@ -125,19 +107,6 @@ async function fetchWiktionary(): Promise<void> {
 if (import.meta.main) {
   const force = process.argv.includes("--force");
   if (force || !await cached(DERIVED.treebank)) await fetchTreebank();
-  for (const [rel, [url, sha]] of Object.entries(FILES)) {
-    if (!force && await cached(rel)) continue;
-    let bytes: Uint8Array | undefined;
-    for (const address of [url, ...MIRRORS[rel] ?? []]) {
-      try {
-        bytes = await download(address, sha);
-        break;
-      } catch (error) {
-        console.log(`${error instanceof Error ? error.message : error}; trying the next address`);
-      }
-    }
-    if (!bytes) throw new Error(`${rel}: no address served the pinned file`);
-    await save(rel, bytes);
-  }
+  await fetchPinned({ reader: "dante", sources: FILES, mirrors: MIRRORS }, force);
   if (force || !await cached(DERIVED.wiktionary)) await fetchWiktionary();
 }

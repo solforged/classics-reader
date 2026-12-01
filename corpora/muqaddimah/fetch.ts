@@ -12,28 +12,18 @@
 import { createHash } from "node:crypto";
 import { copyFile, exists, mkdir, rm } from "node:fs/promises";
 import { join } from "node:path";
+import { cacheDir, download, downloadToFile, verifyFile } from "../../scripts/core/fetch";
 import { ROOT } from "../../scripts/core/outputs";
 import { CONLLU_SHA, DERIVED, KAIKKI, LANE, OPENITI, UNITS, UNITS_SHA, WIKTIONARY_SHA } from "./sources";
 import { deriveWiktionary } from "./tools/extract";
 
-export const CACHE = join(ROOT, ".cache", "sources", "muqaddimah");
+export const CACHE = cacheDir("muqaddimah");
 export const DATA = join(ROOT, "corpora", "muqaddimah", "data");
 
 /** A file fetch.ts left in the cache. */
 export const readCached = (rel: string): Promise<string> => Bun.file(join(CACHE, rel)).text();
 
-const HEADERS = { "User-Agent": "MuqaddimahReader/1.0 (static parallel-text reader; build-time fetch)" };
-
 const sha256 = (data: Uint8Array): string => createHash("sha256").update(data).digest("hex");
-
-async function download(url: string, sha: string): Promise<Uint8Array> {
-  const response = await fetch(url, { headers: HEADERS, redirect: "follow" });
-  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
-  const bytes = new Uint8Array(await response.arrayBuffer());
-  const actual = sha256(bytes);
-  if (actual !== sha) throw new Error(`${url}: SHA-256 ${actual}, expected ${sha}; the source changed upstream`);
-  return bytes;
-}
 
 async function cached(rel: string): Promise<boolean> {
   const hit = await exists(join(CACHE, rel));
@@ -42,7 +32,7 @@ async function cached(rel: string): Promise<boolean> {
 }
 
 async function fetchOpenITI(): Promise<void> {
-  const bytes = await download(OPENITI.url, OPENITI.sha256);
+  const bytes = await download(OPENITI.url, { reader: "muqaddimah", sha: OPENITI.sha256 });
   if (bytes.length !== OPENITI.bytes) throw new Error(`${OPENITI.url}: ${bytes.length} bytes, expected ${OPENITI.bytes}`);
   await Bun.write(join(CACHE, DERIVED.openiti), bytes);
   console.log(`fetched muqaddimah/${DERIVED.openiti} (${bytes.length.toLocaleString()} bytes)`);
@@ -50,7 +40,7 @@ async function fetchOpenITI(): Promise<void> {
 
 /** The tarball, checked against its pin, unpacked without its top directory. */
 async function fetchLane(): Promise<void> {
-  const bytes = await download(LANE.url, LANE.sha256);
+  const bytes = await download(LANE.url, { reader: "muqaddimah", sha: LANE.sha256 });
   const tarball = join(CACHE, "lane.tar.gz");
   await Bun.write(tarball, bytes);
   const dir = join(CACHE, DERIVED.lane);
@@ -60,24 +50,6 @@ async function fetchLane(): Promise<void> {
   if ((await untar.exited) !== 0) throw new Error(`tar could not unpack ${tarball}`);
   await rm(tarball);
   console.log(`fetched muqaddimah/${DERIVED.lane}/ (Lane's Lexicon, ${LANE.credit})`);
-}
-
-/** Streams a large file to disk through the hash; keeps it only if it matches the pin. */
-async function streamTo(url: string, sha: string, path: string): Promise<void> {
-  const response = await fetch(url, { headers: HEADERS, redirect: "follow" });
-  if (!response.ok || !response.body) throw new Error(`${url}: HTTP ${response.status}`);
-  const hash = createHash("sha256");
-  const out = Bun.file(path).writer();
-  for await (const chunk of response.body) {
-    hash.update(chunk);
-    out.write(chunk);
-  }
-  await out.end();
-  const actual = hash.digest("hex");
-  if (actual !== sha) {
-    await rm(path);
-    throw new Error(`${url}: SHA-256 ${actual}, expected ${sha}`);
-  }
 }
 
 async function fileSha(path: string): Promise<string> {
@@ -103,11 +75,15 @@ export async function checkVendored(): Promise<void> {
 async function fetchKaikki(force: boolean): Promise<void> {
   const target = join(CACHE, DERIVED.kaikki);
   const given = process.env.MUQ_KAIKKI;
-  if (given) await copyFile(given, target);
-  if (!force && !given && await exists(target)) console.log(`cached  muqaddimah/${DERIVED.kaikki}`);
-  else if (!given) await streamTo(KAIKKI.url, KAIKKI.sha256, target);
-  const actual = await fileSha(target);
-  if (actual !== KAIKKI.sha256) throw new Error(`${target}: SHA-256 ${actual}, expected ${KAIKKI.sha256}`);
+  if (given) {
+    await copyFile(given, target);
+    await verifyFile(target, KAIKKI.sha256);
+  } else if (!force && await exists(target)) {
+    console.log(`cached  muqaddimah/${DERIVED.kaikki}`);
+    await verifyFile(target, KAIKKI.sha256);
+  } else {
+    await downloadToFile(target, KAIKKI.url, { reader: "muqaddimah", sha: KAIKKI.sha256 });
+  }
   const derived = sha256(new TextEncoder().encode(await deriveWiktionary(target)));
   if (derived !== WIKTIONARY_SHA) throw new Error(`the extract derived from the kaikki.org dump has SHA-256 ${derived}, data/wiktionary.json is pinned as ${WIKTIONARY_SHA}`);
   console.log("data/wiktionary.json is what the kaikki.org dump gives");
