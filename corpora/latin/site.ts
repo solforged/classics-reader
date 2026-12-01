@@ -25,7 +25,7 @@ export const site: ReaderSite = {
   lede: "Read the twelve books of Vergil’s Aeneid, the four books of Horace’s Odes, the sixth, tenth and eleventh books of Ovid’s Metamorphoses, the first book of Lucretius’s " +
     "<i>On the Nature of Things</i>, the poems of Catullus, Cicero’s speeches against " +
     "Catiline and his dialogues <i>On Old Age</i> and <i>On Friendship</i>, the first book of Caesar’s <i>Gallic War</i>, Sallust’s <i>War with Catiline</i>, Seneca’s 124 letters to Lucilius, " +
-    "Tacitus’s <i>Agricola</i> and <i>Germania</i>, Boethius’s <i>Consolation of Philosophy</i>, and Aquinas’s <i>Summa contra Gentiles</i>, selections from the " +
+    "Tacitus’s <i>Agricola</i>, <i>Germania</i> and <i>Dialogue on Orators</i>, Boethius’s <i>Consolation of Philosophy</i>, and Aquinas’s <i>Summa contra Gentiles</i>, selections from the " +
     "<i>Summa Theologiae</i> and two short works. Click a Latin word for available lemmas, grammar and dictionary entries. " +
     "The English of Ovid, Lucretius, Catullus, Caesar, Sallust and Tacitus is the reader’s own AI-assisted draft, awaiting review.",
   credits: COLLECTIONS.map((c) => c.credits).join(" ") +

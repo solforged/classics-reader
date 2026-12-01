@@ -1,4 +1,4 @@
-// Builds Tacitus's Agricola and Germania from Furneaux's Latin (Perseus) and LASLA beside the reader's own English
+// Builds Tacitus's Agricola, Germania and Dialogue on Orators from Furneaux's Latin (Perseus) and LASLA beside the reader's own English
 // (lib/translated.ts): each chapter is a passage, aligned to LASLA's tokens of the same chapter, and its sections are
 // printed as paragraphs.
 import { join } from "node:path";
