@@ -1,5 +1,5 @@
 // Library catalogue (2-zone editorial desk with seamless on-click install) and multi-work Reader Contents view.
-import type { CatalogCollection, CatalogReader } from "../../../src/lib/pack-codec";
+import type { CatalogCollection, CatalogReader, CatalogShelf } from "../../../src/lib/pack-codec";
 import { openStorageModal, renderTopbar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
 import {
