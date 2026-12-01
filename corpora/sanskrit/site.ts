@@ -324,16 +324,40 @@ const narayana: Collection = {
   }],
 };
 
-const COLLECTIONS: readonly Collection[] = [vyasa, valmiki, kalidasa, asvaghosa, nagarjuna, bharavi, bhartrhari, amaru, jayadeva, narayana];
+const somadeva: Collection = {
+  info: {
+    id: "somadeva",
+    title: "Somadeva",
+    subtitle: "Kathāsaritsāgara · the ocean of story",
+    notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
+  },
+  groups: ["Kathāsaritsāgara"],
+  credits: "",
+  works: [{
+    slug: "kathasaritsagara-1-1",
+    abbr: "KSS 1.1",
+    title: "Kathāsaritsāgara 1.1",
+    english: "The story told on Kailāsa",
+    summary: "The opening of Somadeva’s eleventh-century ocean of stories. On Kailāsa, Śiva tells Pārvatī a story " +
+      "never heard before; his attendant Puṣpadanta overhears it and tells it to his wife, and Pārvatī’s curse sends " +
+      "him and Mālyavān down to be born as men until the story has been told on earth.",
+    collection: "somadeva",
+    group: "Kathāsaritsāgara",
+    levels: [{ name: "Book" }, { name: "Wave" }, { name: "Verse" }],
+    sources: SOURCES,
+  }],
+};
+
+const COLLECTIONS: readonly Collection[] = [vyasa, valmiki, kalidasa, asvaghosa, nagarjuna, bharavi, bhartrhari, amaru, jayadeva, narayana, somadeva];
 
 export const site: ReaderSite = {
   id: "sanskrit",
   name: "Classical Sanskrit",
   shortName: "Sanskrit",
-  eyebrow: "Vyāsa · Vālmīki · Kālidāsa · Aśvaghoṣa · Nāgārjuna · Bhāravi · Bhartṛhari · Amaru · Jayadeva · Nārāyaṇa",
+  eyebrow: "Vyāsa · Vālmīki · Kālidāsa · Aśvaghoṣa · Nāgārjuna · Bhāravi · Bhartṛhari · Amaru · Jayadeva · Nārāyaṇa · Somadeva",
   lede: "Classical Sanskrit poetry with facing English: the opening of the story of Nala and Damayantī from the <i>Mahābhārata</i>; the first two cantos of Vālmīki’s <i>Rāmāyaṇa</i>, Nārada’s story of Rāma and the birth of poetry from grief; Kālidāsa’s <i>Meghadūta</i>, the cloud messenger, and the third and fifth cantos of his <i>Kumārasaṃbhava</i>, the burning of Kāma and Pārvatī’s penance; " +
     "the third and thirteenth cantos of Aśvaghoṣa’s <i>Buddhacarita</i>, in which the prince first sees old age, sickness and death, and defeats Māra; the twenty-fourth and twenty-fifth chapters of Nāgārjuna’s <i>Mūlamadhyamakakārikā</i>, on emptiness, the noble truths and nirvāṇa; the first canto of Bhāravi’s <i>Kirātārjunīya</i>, in which Draupadī goads Yudhiṣṭhira to war; " +
-    "Bhartṛhari’s <i>Nītiśataka</i>, a hundred verses on worldly wisdom; the <i>Amaruśataka</i>, a hundred verses on love; the first canto of Jayadeva’s <i>Gītagovinda</i>; and the introduction to Nārāyaṇa’s <i>Hitopadeśa</i>, the book of fables. " +
+    "Bhartṛhari’s <i>Nītiśataka</i>, a hundred verses on worldly wisdom; the <i>Amaruśataka</i>, a hundred verses on love; the first canto of Jayadeva’s <i>Gītagovinda</i>; the introduction to Nārāyaṇa’s <i>Hitopadeśa</i>, the book of fables; and the first chapter of Somadeva’s <i>Kathāsaritsāgara</i>, the ocean of story. " +
     "Click any Sanskrit word for its lemma, grammar and dictionary entry, including the words joined by sandhi or in compounds. " +
     "The English is the reader’s own AI-assisted draft, awaiting review.",
   credits: "Sanskrit text, annotation and primary dictionary: Oliver Hellwig, Digital Corpus of Sanskrit (2010–2024), " +
