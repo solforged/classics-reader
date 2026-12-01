@@ -11,12 +11,12 @@ const kalidasa: Collection = {
   info: {
     id: "kalidasa",
     title: "Kālidāsa",
-    subtitle: "Meghadūta · the Cloud Messenger",
+    subtitle: "Meghadūta · Kumārasaṃbhava",
     notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
   },
-  groups: ["Meghadūta"],
+  groups: ["Meghadūta", "Kumārasaṃbhava"],
   credits: "",
-  works: [
+  works: [...[
     { part: 1, title: "Pūrvamegha", english: "The cloud’s journey", summary: "A yakṣa, exiled for a year to Rāmagiri and parted from his wife, sees a " +
       "cloud at the start of the rains and asks it to carry his message north to Alakā. He maps its course across India: " +
       "rivers, mountains and cities, Ujjayinī and the Mahākāla temple, Kurukṣetra, the Himālaya and Kailāsa." },
@@ -33,7 +33,19 @@ const kalidasa: Collection = {
     group: "Meghadūta",
     levels: [{ name: "Part" }, { name: "Verse" }],
     sources: SOURCES,
-  })),
+  })), {
+    slug: "kumarasambhava-5",
+    abbr: "Kum. 5",
+    title: "Kumārasaṃbhava, canto 5",
+    english: "Pārvatī’s penance",
+    summary: "After Śiva burns Kāma to ash, Pārvatī turns from beauty to austerity to win him. She keeps a fierce " +
+      "penance through the seasons; a young ascetic comes to her hermitage, mocks the god she has chosen, and is " +
+      "answered with her scorn, until he shows himself as Śiva and calls himself her slave.",
+    collection: "kalidasa",
+    group: "Kumārasaṃbhava",
+    levels: [{ name: "Canto" }, { name: "Verse" }],
+    sources: SOURCES,
+  }],
 };
 
 const bhartrhari: Collection = {
@@ -66,7 +78,7 @@ export const site: ReaderSite = {
   name: "Classical Sanskrit",
   shortName: "Sanskrit",
   eyebrow: "Kālidāsa · Bhartṛhari",
-  lede: "Classical Sanskrit poetry with facing English: Kālidāsa’s <i>Meghadūta</i>, the cloud messenger, and " +
+  lede: "Classical Sanskrit poetry with facing English: Kālidāsa’s <i>Meghadūta</i>, the cloud messenger, and the fifth canto of his <i>Kumārasaṃbhava</i>; " +
     "Bhartṛhari’s <i>Nītiśataka</i>, a hundred verses on worldly wisdom. " +
     "Click any Sanskrit word for its lemma, grammar and dictionary entry, including the words joined by sandhi or in compounds. " +
     "The English is the reader’s own AI-assisted draft, awaiting review.",
