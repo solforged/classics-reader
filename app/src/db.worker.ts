@@ -194,9 +194,11 @@ function foldForLang(langCode: string, text: string): string {
   return spellingForLang(langCode).fold(text);
 }
 
-// Small LRU cache for inflated dictionary / paradigm blocks.
-const BLOCK_CACHE_LIMIT = 64;
-const blockCache = new Map<string, Record<string, unknown>>();
+// Small LRU cache for inflated dictionary / paradigm blocks, capped by inflated bytes because
+// language blocks (256 KB) are larger than corpus blocks (64 KB).
+const BLOCK_CACHE_BYTES = 8 * 1024 * 1024;
+const blockCache = new Map<string, { block: Record<string, unknown>; bytes: number }>();
+let blockCacheBytes = 0;
 const textDecoder = new TextDecoder();
 
 function emitProgress(progress: InstallProgress): void {
@@ -277,8 +279,11 @@ function invalidatePackCache(file: string): void {
   paraCellKeysCache.delete(file);
   blockBoundariesCache.delete(`${file}:dict_blocks`);
   blockBoundariesCache.delete(`${file}:para_blocks`);
-  for (const key of blockCache.keys()) {
-    if (key.startsWith(`${file}:`)) blockCache.delete(key);
+  for (const [key, entry] of blockCache) {
+    if (key.startsWith(`${file}:`)) {
+      blockCache.delete(key);
+      blockCacheBytes -= entry.bytes;
+    }
   }
 }
 
@@ -618,22 +623,29 @@ async function lookupBlockRecord<T>(file: string, table: "dict_blocks" | "para_b
   if (firstFold === null) return null;
 
   const cacheKey = `${file}:${table}:${firstFold}`;
-  let block = blockCache.get(cacheKey);
-  if (!block) {
+  let entry = blockCache.get(cacheKey);
+  if (!entry) {
     const hit = queryOne<{ body: Uint8Array }>(db, `SELECT body FROM ${table} WHERE first_fold = ?`, [firstFold]);
     if (!hit) return null;
     const raw = await inflateRaw(asBytes(hit.body));
-    block = JSON.parse(textDecoder.decode(raw)) as Record<string, unknown>;
-    if (blockCache.size >= BLOCK_CACHE_LIMIT) {
-      const oldest = blockCache.keys().next().value;
-      if (oldest !== undefined) blockCache.delete(oldest);
+    // A concurrent lookup may have filled this key while we inflated; keep the byte count exact.
+    entry = blockCache.get(cacheKey)
+      ?? { block: JSON.parse(textDecoder.decode(raw)) as Record<string, unknown>, bytes: raw.byteLength };
+    if (!blockCache.has(cacheKey)) {
+      for (const [oldKey, old] of blockCache) {
+        if (blockCacheBytes + entry.bytes <= BLOCK_CACHE_BYTES) break;
+        blockCache.delete(oldKey);
+        blockCacheBytes -= old.bytes;
+      }
+      blockCache.set(cacheKey, entry);
+      blockCacheBytes += entry.bytes;
     }
-    blockCache.set(cacheKey, block);
   } else {
     // Refresh LRU recency — zero SQL queries or WASM blob copies on warm hits.
     blockCache.delete(cacheKey);
-    blockCache.set(cacheKey, block);
+    blockCache.set(cacheKey, entry);
   }
+  const block = entry.block;
   const value = block[foldKey];
   if (value === undefined) return null;
   if (table === "para_blocks") {
