@@ -88,10 +88,11 @@ export function parseBrodeur(html: string): TextUnit[] {
     if ($(el).find("#dynamic_layout_overrider").length) continue;
     if (el.name === "div") continue; // centered titles are handled through their <p> children
     if (el.name === "dl") {
+      // Nested <dl> blocks hold the following verse lines, which `find("dd")` returns in their own right.
       const lines = $(el)
         .find("dd")
         .toArray()
-        .map((dd) => inline(dd, { skip: skipWs }).replace(/\u200b/g, "").replace(/\s{2,}/g, "  ").trim())
+        .map((dd) => inline(dd, { skip: (c) => skipWs(c) || c.name === "dl" }).replace(/\u200b/g, "").replace(/\s{2,}/g, "  ").trim())
         .filter(Boolean);
       if (lines.length) units.push({ key: `c${chapter}.s${++n}`, kind: "stanza", lines });
       continue;
