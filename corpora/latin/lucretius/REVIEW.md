@@ -17,12 +17,11 @@ Four translators drafted it. A second pass checked every row against the Latin a
 ## Check first
 
 1. **44–49**: The note says these lines recur at 2.646–651 and that many editors bracket them here. Confirm the recurrence and the editors against an apparatus.
-2. **271**: The text reads *verberat incita corpus*, but the draft renders Lachmann's *pontum*, "lashes the sea". Choose one and note it.
+2. **271**: The text reads *verberat incita corpus*, but the draft renders Lachmann's *pontum*, "lashes the sea", and says so in a note. Confirm the choice.
 3. **873 and 1085–1086**: The notes on the interpolation and the transposition come from memory, not from an apparatus.
 4. **1068–1075**: The lines are mutilated and the draft's rendering is partial. Compare Bailey's supplements.
 5. **146–148**: *naturae species ratioque* is now "the outward aspect of nature and the reasoned account of it". It is a famous phrase and deserves a deliberate choice.
-6. **639**: *inanis* is "empty-headed" in the text but "shallow" in the note. Make them agree.
-7. **476–477**: The Trojan horse's *partu*, "night-birth", is deliberately literal and may read oddly.
+6. **476–477**: The Trojan horse's *partu*, "night-birth", is deliberately literal and may read oddly.
 
 ## Recommendations
 
