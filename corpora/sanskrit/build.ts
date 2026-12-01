@@ -60,13 +60,19 @@ function pieces(tokens: readonly DcsToken[], table: AnalysisTable): Piece[] {
 
 /**
  * The written form of a word DCS leaves without one ("_"), a member of a compound or of a token sandhi joins, by
- * "sentence:word": the written token contains it. Every entry must be used.
+ * "sentence:word": the written token contains it. Such a word's features may open with a stray "_|", which goes too.
+ * Every entry must be used.
  */
 const FORM_REPAIRS: Readonly<Record<string, string>> = {
   "387038:6": "muṣām", // kundakṣepānugamadhukaraśrīmuṣām, Megh. 1.51
   "387112:8": "bhāsam", // alpālpabhāsaṃ, Megh. 2.21
   "387152:11": "vipadām", // sulabhavipadāṃ, Megh. 2.41
   "573515:10": "niḥsīmānaḥ", // niḥsīmānaścaritravibhūtayaḥ, Nīti. 46
+  "102859:5": "bibhrat", // bibhraccalatkuṇḍalaṃ, Amar. 3
+  "102859:6": "calat",
+  "102892:6": "cakṣuṣoḥ", // miśrībhavaccakṣuṣor
+  "102950:5": "svedacchidaḥ", // karmavyagrakuṭumbinīkucataṭasvedacchidaḥ
+  "103014:6": "muṣā", // dhṛtimuṣā
 };
 const repaired = new Set<string>();
 
@@ -74,11 +80,11 @@ const repaired = new Set<string>();
 function repairForms(source: string): string {
   return source.split(/\n(?=# sent_id = |# text = )/u).map((block) => {
     const sentence = block.match(/^# sent_id = (\d+)$/mu)?.[1];
-    return block.replace(/^(\d+)\t_\t/gmu, (row, word: string) => {
+    return block.replace(/^(\d+)\t_\t([^\t]*\t[^\t]*\t[^\t]*\t)(?:_\|)?/gmu, (row, word: string, columns: string) => {
       const form = FORM_REPAIRS[`${sentence}:${word}`];
       if (!form) return row;
       repaired.add(`${sentence}:${word}`);
-      return `${word}\t${form}\t`;
+      return `${word}\t${form}\t${columns}`;
     });
   }).join("\n");
 }

@@ -19,6 +19,7 @@ export const DCS_FILES: Readonly<Record<string, { file: string; part?: string }>
   "kumarasambhava-5": { file: "Kumārasaṃbhava/Kumārasaṃbhava-0004-KumSaṃ, 5-7332.conllu", part: "5" },
   "nitisataka": { file: "Śatakatraya/Śatakatraya-0000-ŚTr, 1-9676.conllu" },
   "buddhacarita-3": { file: "Buddhacarita/Buddhacarita-0002-BCar, 3-6776.conllu", part: "3" },
+  "amarusataka": { file: "Amaruśataka/Amaruśataka-0000-AmaruŚ, 1-950.conllu" },
 };
 
 /** A work's DCS file under the cache. */
