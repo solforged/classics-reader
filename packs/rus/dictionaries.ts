@@ -10,4 +10,5 @@ export const DICTIONARIES: readonly Dictionary[] = [{
   title: "Glossary",
   fullTitle: "Corpus philosophical and literary glossary",
   style: "article",
+  corpusOnly: true,
 }];
