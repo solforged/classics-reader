@@ -1,0 +1,198 @@
+// Builds Greek works from GLAUx alone, beside the reader's own English. GLAUx's tokens are both the text and its
+// annotation, so the two cannot disagree: the printed words are rebuilt from the tokens (οὐ + -δὲ is οὐδὲ; a crasis,
+// τα- + τἀληθῆ, is its whole word, analysed as both), punctuation stands between them as printed, and the words the
+// editor supplied keep his mark. GLAUx keeps no paragraphs or speakers, so a row is a run of the text's citation units
+// (Stephanus pages, sections, lines). The English is Markdown beside the collection (scripts/core/translation.ts): each
+// "## <row id>" heading opens a row, which runs to the next heading's unit.
+import { readGlaux, type GlauxWord } from "../../../packs/grc/build/glaux";
+import { AnalysisTable } from "../../../scripts/core/analyses";
+import { parseTranslation } from "../../../scripts/core/translation";
+import type { Piece, Row, SourceUnit, TextUnit, Work } from "../../../scripts/core/types";
+import { formatCite } from "../../../src/lib/cite";
+import type { WorkInfo } from "../../../src/sites/types";
+import { analysis, cached, countLemma, type CollectionBuild } from "../common";
+import { garbled, untagged } from "../prose";
+import { crasis, segments } from "./glaux";
+
+export interface GlauxTextWork {
+  info: WorkInfo;
+  /** GLAUx's file of the work, under the collection's cache. */
+  glaux: string;
+  /** The English: a Markdown file, by its path. */
+  english: string;
+  /** GLAUx's tokens of this work, when its file holds more than the work. */
+  select?: (token: GlauxWord) => boolean;
+  /** Verse: each of GLAUx's lines is a printed line, numbered by it. */
+  verse?: true;
+}
+
+export interface GlauxTextCollection {
+  /** The collection's id, its cache directory. */
+  id: string;
+  /** Prefix of the English's unit and note keys. */
+  noteKey: string;
+  works: readonly GlauxTextWork[];
+  /** Lemmas no dictionary knows, by GLAUx's lemma: the lemma the dictionaries know. Every entry must be used. */
+  LEMMA_FIXES: Readonly<Record<string, string>>;
+  /** Lemmas that no dictionary lists, with the reason. */
+  NO_ENTRY: Readonly<Record<string, string>>;
+}
+
+/** What the text prints: a word, made of one token or more, or punctuation. */
+type Item =
+  | { kind: "word"; surface: string; tokens: GlauxWord[]; line: string; supplied: boolean }
+  | { kind: "mark"; text: string; line: string };
+
+/** Marks printed close against the word before them, and those against the word after. */
+const CLOSING = /^[,.·;:!?)\]”’»…]$/u;
+const OPENING = /^[([“‘«]$/u;
+
+/**
+ * The text's words and punctuation, in order. GLAUx writes the elision mark as ’ and a quotation mark as ", which
+ * opens and closes by turns; the reader prints ʼ (as Perseus does) and “ ”.
+ */
+export function itemsOf(tokens: readonly GlauxWord[]): Item[] {
+  const items: Item[] = [];
+  let quoted = false;
+  for (let t = 0; t < tokens.length; t++) {
+    const token = tokens[t]!;
+    const form = token.form.replace(/[’']/gu, "ʼ");
+    if (!/\p{L}/u.test(form)) {
+      const text = form === "\"" ? ((quoted = !quoted) ? "“" : "”") : form;
+      items.push({ kind: "mark", text, line: token.line });
+      continue;
+    }
+    const last = items.at(-1);
+    if (form.startsWith("-") && last?.kind === "word") { // οὐ + -δὲ
+      last.surface += form.slice(1);
+      last.tokens.push(token);
+      last.supplied ||= Boolean(token.supplied);
+      continue;
+    }
+    const whole = tokens[t + 1];
+    if (crasis(token) && whole && /\p{L}/u.test(whole.form)) { // τα- + τἀληθῆ
+      items.push({ kind: "word", surface: whole.form.replace(/[’']/gu, "ʼ"), tokens: [token, whole], line: token.line, supplied: Boolean(token.supplied || whole.supplied) });
+      t++;
+      continue;
+    }
+    items.push({ kind: "word", surface: form, tokens: [token], line: token.line, supplied: Boolean(token.supplied) });
+  }
+  return items;
+}
+
+/** The space, if any, printed between two items. */
+function gap(before: Item, after: Item): string {
+  if (after.kind === "mark" && (CLOSING.test(after.text) || after.text === "—")) return "";
+  if (before.kind === "mark" && (OPENING.test(before.text) || before.text === "—")) return "";
+  return " ";
+}
+
+/** GLAUx's lemmas, with the repairs of LEMMA_FIXES; the Wiktionary extract's lemmas. */
+export async function glauxTextLemmas(collection: GlauxTextCollection): Promise<Set<string>> {
+  const out = new Set(Object.values(collection.LEMMA_FIXES));
+  for (const work of collection.works) {
+    for (const token of readGlaux(await cached(collection.id)(work.glaux))) {
+      if (token.lemma && (!work.select || work.select(token))) out.add(collection.LEMMA_FIXES[token.lemma] ?? token.lemma);
+    }
+  }
+  return out;
+}
+
+export async function buildGlauxText(collection: GlauxTextCollection): Promise<CollectionBuild> {
+  const { LEMMA_FIXES, NO_ENTRY, noteKey } = collection;
+  const usedFixes = new Set<string>();
+  const lemmaTokens = new Map<string, number>();
+  const counts = { tokens: 0, words: 0, divided: 0, unanalysed: 0, garbled: 0, notes: 0 };
+  const works: Work[] = [];
+  for (const work of collection.works) {
+    const { info } = work;
+    const tokens = readGlaux(await cached(collection.id)(work.glaux)).filter((token) => !work.select || work.select(token));
+    const english = parseTranslation(await Bun.file(work.english).text(), `${info.abbr} (English)`);
+    const items = itemsOf(tokens);
+
+    // Each row takes the items from the unit its heading names to the next heading's.
+    const runs: Item[][] = english.rows.map(() => []);
+    let r = -1;
+    for (const item of items) {
+      if (english.rows[r + 1]?.id === item.line) r++;
+      if (r < 0) throw new Error(`${info.abbr}: the text opens at ${item.line}, before the English's first row (${english.rows[0]?.id})`);
+      runs[r]!.push(item);
+    }
+    if (r !== english.rows.length - 1) throw new Error(`${formatCite(info, english.rows[r + 1]!.id)}: GLAUx has no such unit, or not here`);
+
+    const table = new AnalysisTable();
+    const notes: Record<string, string> = {};
+    const piece = (item: Item): Piece => {
+      if (item.kind === "mark") return item.text;
+      counts.words++;
+      const parts = item.tokens.length > 1 ? segments(item.surface, item.tokens) : [undefined];
+      if (item.tokens.length > 1) counts.divided++;
+      const ids: number[] = [];
+      item.tokens.forEach((token, k) => {
+        if (untagged(token)) return;
+        const lemma0 = garbled(token) ? (counts.garbled++, token.form) : token.lemma;
+        const lemma = LEMMA_FIXES[lemma0] ?? lemma0;
+        if (lemma0 in LEMMA_FIXES) usedFixes.add(lemma0);
+        counts.tokens++;
+        countLemma(lemmaTokens, lemma);
+        ids.push(table.add(analysis({ ...token, lemma }, parts[k])));
+      });
+      if (!ids.length) {
+        counts.unanalysed++;
+        return item.surface;
+      }
+      return item.supplied ? [item.surface, ids, 1] : [item.surface, ids];
+    };
+    const line = (run: readonly Item[]): Piece[] => {
+      const out: Piece[] = [];
+      run.forEach((item, i) => {
+        if (i > 0) {
+          const space = gap(run[i - 1]!, item);
+          if (space) out.push(space);
+        }
+        out.push(piece(item));
+      });
+      // Adjacent plain pieces join, as a printed text's would.
+      return out.reduce<Piece[]>((joined, p) => {
+        if (typeof p === "string" && typeof joined.at(-1) === "string") joined[joined.length - 1] += p;
+        else joined.push(p);
+        return joined;
+      }, []);
+    };
+    const rows = english.rows.map(({ id, paragraphs, notes: rowNotes }, i): Row => {
+      const run = runs[i]!;
+      let grc: SourceUnit;
+      if (work.verse) {
+        const lines: Item[][] = [];
+        for (const item of run) {
+          if (!lines.length || lines.at(-1)!.at(-1)!.line !== item.line) lines.push([]);
+          lines.at(-1)!.push(item);
+        }
+        const first = Number(run[0]!.line);
+        grc = { key: `g-${id}`, kind: "stanza", lines: lines.map(line), ...(Number.isInteger(first) ? { firstLine: first } : {}) };
+      } else {
+        grc = { key: `g-${id}`, kind: "prose", lines: [line(run)] };
+      }
+      const keys = rowNotes.map((note, k) => {
+        const key = `${noteKey}-${id}-n${k + 1}`;
+        notes[key] = note;
+        return key;
+      });
+      counts.notes += keys.length;
+      const en = paragraphs.map((text, b): TextUnit => ({
+        key: `${noteKey}-${id}-${b}`, kind: "prose", lines: [text],
+        ...(b === paragraphs.length - 1 && keys.length ? { notes: keys } : {}),
+      }));
+      return { id, sides: { grc: [grc], en } };
+    });
+    works.push({ slug: info.slug, rows, analyses: table.list, notes, ...(english.intro.length ? { intro: english.intro } : {}) });
+  }
+  const unused = Object.keys(LEMMA_FIXES).filter((lemma) => !usedFixes.has(lemma));
+  if (unused.length) throw new Error(`${collection.id}: LEMMA_FIXES not used: ${unused.join(", ")}`);
+  return {
+    works, lemmaTokens, noEntry: NO_ENTRY,
+    summary: [`  ${works.length} works, ${works.reduce((n, w) => n + w.rows.length, 0)} rows; tokens: ${counts.tokens} in ` +
+      `${counts.words} printed words (${counts.divided} divided by GLAUx), ${counts.unanalysed} words without analysis, ` +
+      `${counts.garbled} names lemmatized by their printed form; translator's notes: ${counts.notes}`],
+  };
+}
