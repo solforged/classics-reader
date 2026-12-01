@@ -1,6 +1,6 @@
 // Bogdanov: Alexander Bogdanov's philosophical and organizational works in Russian beside new parallel
 // English translations: Empiriomonism (Books I–III, 1904–1906), beginning with Book I, Essay 1, and Tektology (the
-// third edition, 1925–1929): Book 1 (Chapters I–IV and its four appendices), and Book 2 from Chapter V on.
+// third edition, 1925–1929), complete: Bogdanov's prefaces, Chapters I–IX and the appendices of both books.
 //
 // Structure. One collection per major work. Each Empiriomonism essay is one work, cited Book.Essay.Paragraph
 // ("Emp. 1.1.12" = Book I, Essay 1, Paragraph 12), with sections headed by their Roman numerals. Each Tektology chapter
@@ -32,7 +32,8 @@ export const site: ReaderSite = {
   eyebrow: "А. А. Богданов · Эмпириомонизм · Тектология",
   lede: "Alexander Bogdanov’s <i>Empiriomonism: Essays in Philosophy</i> (1904–1906), starting with the opening " +
     "sections of Book I, Essay 1 (<i>The Ideal of Cognition</i>), and his <i>Tektology: Universal Organizational " +
-    "Science</i>, all of Book 1 and continuing into Book 2, paragraph by paragraph beside new English translations. " +
+    "Science</i>, complete with Bogdanov’s prefaces and appendices, paragraph by paragraph beside new English " +
+    "translations. " +
     "Click any Russian word for its stressed headword, lemma, grammar, Wiktionary entry, and Bogdanov’s terms.",
   credits: "Russian texts: A. A. Bogdanov, <i>Эмпириомонизм. Статьи по философии</i> (Books I–III, 1904–1906), " +
     "V. N. Sadovsky’s Respublika edition (Moscow, 2003), and <i>Тектология. Всеобщая организационная наука</i>, the " +
@@ -383,6 +384,21 @@ export const site: ReaderSite = {
         "can grow in quantity while declining in structure, as Ringelmann’s experiments on joint effort show, and " +
         "what counts as progress depends on the environment. The newest layers of a form are the least durable, so " +
         "destruction retraces formation in reverse, and development repeats its history in abbreviated form.",
+      collection: "tektology",
+      group: TEKT_BOOK_TWO,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: { ru: TEKT_RUSSIAN, en: TEKT_ENGLISH },
+    },
+    {
+      slug: "tektology-appendix-5",
+      abbr: "Tekt. App. 5",
+      title: "Приложение. Наука и рассуждательство",
+      english: "Appendix. Science and Armchair Reasoning",
+      summary: "Bogdanov’s reply to N. Karev’s three articles “Tektology or Dialectics?” (1926): criticism of a " +
+        "science requires knowing the natural-scientific, mathematical and social-scientific cycles it rests on, and " +
+        "without them objections become word-play. He takes Karev’s premises apart one field at a time and answers " +
+        "the report of his own ideological death. Under “Clerical Critics” he turns on Johann Plenge’s German review " +
+        "and on I. Vainshtein’s book, issued with A. M. Deborin’s preface.",
       collection: "tektology",
       group: TEKT_BOOK_TWO,
       levels: [{ name: "Paragraph", list: true, opening: true }],
