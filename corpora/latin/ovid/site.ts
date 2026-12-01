@@ -1,4 +1,4 @@
-// Ovid: books 6, 10 and 11 of the Metamorphoses, in Latin (Magnus's text with LASLA's annotation) beside the reader's
+// Ovid: books 6, 7, 10 and 11 of the Metamorphoses, in Latin (Magnus's text with LASLA's annotation) beside the reader's
 // own English, an episode or speech per row.
 import type { Collection } from "../../../src/sites/types";
 
@@ -22,6 +22,22 @@ export const ovid: Collection = {
     summary: "Arachne challenges Minerva at the loom and becomes a spider; Niobe boasts against Latona and loses her " +
       "children to Apollo and Diana; the Lycian peasants become frogs; Marsyas is flayed; Tereus rapes Philomela, and " +
       "Procne’s revenge ends in three birds; Boreas carries off Orithyia.",
+    collection: "ovid",
+    group: GROUPS[0],
+    levels: [{ name: "Book" }, { name: "Line" }],
+    sources: {
+      la: "Magnus (1892); annotation LASLA (CC BY-NC-SA 4.0)",
+      en: "The reader’s own draft (AI-assisted, 2026)",
+    },
+  }, {
+    slug: "metamorphoses-7",
+    abbr: "Ov. Met. 7",
+    title: "Metamorphoses, book 7",
+    english: "Medea, Aeacus’ plague, Cephalus and Procris",
+    summary: "Medea, torn between duty and love, helps Jason win the golden fleece, restores his father Aeson’s youth " +
+      "with her herbs and tricks Pelias’ daughters into killing him; she flees to Athens and tries to poison Theseus. " +
+      "Aeacus tells of the plague on Aegina and the ants that became the Myrmidons, and Cephalus of how his javelin " +
+      "killed his wife Procris.",
     collection: "ovid",
     group: GROUPS[0],
     levels: [{ name: "Book" }, { name: "Line" }],

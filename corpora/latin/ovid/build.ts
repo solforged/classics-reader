@@ -7,7 +7,7 @@ import { join } from "node:path";
 import type { LatinAnnotator } from "../../../packs/lat/build/annotate";
 import { laslaWords, readLasla, repairLasla, type LaslaWord } from "../../../packs/lat/build/lasla";
 import { cached, type CollectionBuild } from "../common";
-import { buildTranslated, perseusDivisions } from "../lib/translated";
+import { buildTranslated, fixMisprints, perseusDivisions } from "../lib/translated";
 import { ovid } from "./site";
 import { LATIN_FILE, laslaFile, type OvidBook } from "./sources";
 
@@ -18,8 +18,14 @@ const read = cached("ovid");
  * follows it, of that book's first sentence.
  */
 const BOOK_SPANS: Partial<Record<OvidBook, { from: string; to?: string }>> = {
+  7: { from: "iamque fretum Minyae Pagasaea puppe secabant", to: "carmine dum tali siluas animosque ferarum" },
   10: { from: "inde per inmensum croceo uelatus amictu" },
   11: { from: "carmine dum tali siluas animosque ferarum", to: "iamque Giganteis iniectam faucibus aetnen" },
+};
+
+/** Perseus's misprints of Magnus's text, by "book.line": [as printed, as Magnus has it]. */
+const TEXT_FIXES: Readonly<Record<string, readonly [string, string]>> = {
+  "7.664": ["redituraqua", "redituraque"],
 };
 
 const bookOf = (slug: string): OvidBook => Number(slug.replace("metamorphoses-", "")) as OvidBook;
@@ -57,6 +63,7 @@ export async function words(): Promise<LaslaWord[]> {
 export async function build(annotator: LatinAnnotator): Promise<CollectionBuild> {
   const books = perseusDivisions(await read(LATIN_FILE), "book");
   const out: CollectionBuild = { works: [], summary: [] };
+  const fixed = new Set<string>();
   for (const info of ovid.works) {
     const n = bookOf(info.slug);
     const source = await laslaSource(n);
@@ -64,11 +71,13 @@ export async function build(annotator: LatinAnnotator): Promise<CollectionBuild>
     if (!book) throw new Error(`Ovid: Perseus has no book ${n}`);
     const tokens = readLasla(source).flatMap((line) => line.tokens);
     const { work, summary } = await buildTranslated({
-      info, passages: [{ prefix: String(n), lines: book.lines, tokens }], laslaSource: source,
+      info, passages: [{ prefix: String(n), lines: fixMisprints(String(n), book.lines, TEXT_FIXES, fixed), tokens }], laslaSource: source,
       english: join(import.meta.dir, `${info.slug}.en.md`), noteKey: "tr",
     }, annotator);
     out.works.push(work);
     out.summary.push(summary);
   }
+  const unfixed = Object.keys(TEXT_FIXES).filter((key) => !fixed.has(key));
+  if (unfixed.length) throw new Error(`Ovid: TEXT_FIXES not used: ${unfixed.join(", ")}`);
   return out;
 }
