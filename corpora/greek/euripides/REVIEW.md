@@ -29,7 +29,7 @@ Six translators drafted it, four reviewers checked every line against the Greek,
 6. **679**: the oracle's "foot of the wineskin". The note gives the usual sexual reading.
 
 ## Recommendations
+
 - Speaker cues print without accents, as for Sophocles. At 1270a the cue keeps Murray's angle brackets (`<Παις>`), which mark the editor's attribution. A reviewer may prefer to drop them.
-- The speaker cues print without accents, as for Sophocles (ΠΑΙΣ Α). Αngle brackets mark the editor's attribution at 1270a, `<Παις>`. A reviewer may prefer to drop them.
 - Diggle's OCT (1984) is the modern text to prefer when an open-licence edition becomes available.
 - GLAUx has other plays of Euripides, and the build takes another play by adding a `WORKS` entry. The *Bacchae* and *Hippolytus* are natural next choices.
