@@ -294,13 +294,20 @@ export function setMarksEnabled(on: boolean): void {
   localStorage.setItem("cr-marks", on ? "1" : "0");
 }
 
+/** Below this width the outline rail is an overlay drawer, not a docked column (app.css `max-width: 1119px`). */
+const OVERLAY_RAIL = "(max-width: 1119px)";
+
+/** The stored preference is the docked rail's: the overlay drawer always starts closed, so it never covers the text on load. */
 export function getOutlineOpen(): boolean {
+  if (window.matchMedia(OVERLAY_RAIL).matches) return false;
   const stored = localStorage.getItem("cr-outline");
   if (stored === "0") return false;
   if (stored === "1") return true;
   return window.innerWidth >= 1280;
 }
 
+/** Opening or closing the overlay drawer leaves the docked rail's preference alone. */
 export function setOutlineOpen(open: boolean): void {
+  if (window.matchMedia(OVERLAY_RAIL).matches) return;
   localStorage.setItem("cr-outline", open ? "1" : "0");
 }
