@@ -15,6 +15,7 @@ export class Outputs {
   private readonly root: string;
   readonly data: string;
   readonly public: string;
+  private readonly slugs = new Set<string>();
 
   constructor(readonly id: string) {
     this.root = join(ROOT, "generated", id);
@@ -30,7 +31,10 @@ export class Outputs {
     }
   }
 
+  /** Writes a work's file; two works with one slug would overwrite each other, so a repeated slug is an error. */
   async writeWork(work: Work): Promise<void> {
+    if (this.slugs.has(work.slug)) throw new Error(`${this.id}: two works have the slug ${work.slug}`);
+    this.slugs.add(work.slug);
     await Bun.write(join(this.data, "works", `${work.slug}.json`), JSON.stringify(work));
   }
 
