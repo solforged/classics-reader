@@ -16,7 +16,9 @@ const DCS = `https://raw.githubusercontent.com/OliverHellwig/sanskrit/${DCS_COMM
 export const DCS_FILES: Readonly<Record<string, { file: string; part?: string }>> = {
   "meghaduta-1": { file: "Meghadūta/Meghadūta-0000-Megh, Pūrvameghaḥ-2848.conllu", part: "1" },
   "meghaduta-2": { file: "Meghadūta/Meghadūta-0001-Megh, Uttarameghaḥ-7334.conllu", part: "2" },
+  "kumarasambhava-1": { file: "Kumārasaṃbhava/Kumārasaṃbhava-0000-KumSaṃ, 1-7305.conllu", part: "1" },
   "kumarasambhava-3": { file: "Kumārasaṃbhava/Kumārasaṃbhava-0002-KumSaṃ, 3-7315.conllu", part: "3" },
+  "kumarasambhava-4": { file: "Kumārasaṃbhava/Kumārasaṃbhava-0003-KumSaṃ, 4-7328.conllu", part: "4" },
   "kumarasambhava-5": { file: "Kumārasaṃbhava/Kumārasaṃbhava-0004-KumSaṃ, 5-7332.conllu", part: "5" },
   "nitisataka": { file: "Śatakatraya/Śatakatraya-0000-ŚTr, 1-9676.conllu" },
   "buddhacarita-3": { file: "Buddhacarita/Buddhacarita-0002-BCar, 3-6776.conllu", part: "3" },
