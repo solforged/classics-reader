@@ -49,7 +49,6 @@ export async function renderForms(root: HTMLElement, readerId: string, params: U
       { label: "Forms" },
     ],
     readerId,
-    activeNav: "search",
     pack,
   })}
   <main class="folio wide">
