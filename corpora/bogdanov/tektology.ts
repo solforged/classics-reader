@@ -12,7 +12,10 @@ export const TEKTOLOGY_DATA = join(import.meta.dir, "data", "tektology");
 
 export interface TektologyWork {
   slug: string;
-  /** The work's key in its unit ids ("t3-1", "ta1-1"): the chapter number, or "a" and a Book 1 appendix's number. */
+  /**
+   * The work's key in its unit ids ("t3-1", "ta1-1", "tp1-1"): the chapter number, or "a" and an appendix's number,
+   * or "p" and a preface's number.
+   */
   key: string;
   /** FB2 file (a key of SOURCES) and the opening words of the work's title in it. */
   file: "tektologiya-1.fb2.zip" | "tektologiya-2.fb2.zip";
@@ -20,6 +23,16 @@ export interface TektologyWork {
 }
 
 export const TEKTOLOGY_WORKS: readonly TektologyWork[] = [
+  // Bogdanov's prefaces, each a work of one part: his note to the third edition (1924), which the preface to the German
+  // translation replaces, then the earlier editions' prefaces as Book 1 prints them, and Part III's (1928).
+  { slug: "tektology-preface-1", key: "p1", file: "tektologiya-1.fb2.zip", prefix: "От автора" },
+  { slug: "tektology-preface-2", key: "p2", file: "tektologiya-1.fb2.zip", prefix: "Предисловие к немецкому переводу" },
+  { slug: "tektology-preface-3", key: "p3", file: "tektologiya-1.fb2.zip", prefix: "Предисловие к 1-му изданию I части" },
+  { slug: "tektology-preface-4", key: "p4", file: "tektologiya-1.fb2.zip", prefix: "Предисловие к 1-му изданию II части" },
+  // The first title in Book 1 that starts so; the preface to the second edition of Part III follows it.
+  { slug: "tektology-preface-5", key: "p5", file: "tektologiya-1.fb2.zip", prefix: "Предисловие ко 2-му изданию" },
+  { slug: "tektology-preface-6", key: "p6", file: "tektologiya-1.fb2.zip", prefix: "Предисловие к 3-му изданию II части" },
+  { slug: "tektology-preface-7", key: "p7", file: "tektologiya-2.fb2.zip", prefix: "От автора" },
   { slug: "tektology-1", key: "1", file: "tektologiya-1.fb2.zip", prefix: "Глава 1." },
   // The FB2 titles this chapter "Глава 2" only; its name, Основные понятия и методы, is in site.ts.
   { slug: "tektology-2", key: "2", file: "tektologiya-1.fb2.zip", prefix: "Глава 2" },
@@ -609,6 +622,48 @@ const FIXES: Readonly<Record<string, readonly (readonly [number | string, string
     ["n80", "Из психологии общества»", "«Из психологии общества»"],
     ["n86", "кариокине-за *,", "кариокинеза,"],
   ],
+  // The prefaces, collated with traumlibrary, which has every reading below; «мы будет» (2.7), «Р. S.» (4.30) and the
+  // Cyrillic initials of n_82 are scanning errors the two texts share.
+  "tektology-preface-2": [
+    [1, "тира Гиерон", "тиран Гиерон"],
+    [4, "так называемыми, «философскими»", "так называемыми «философскими»"],
+    [7, "мы будет брать", "мы будем брать"],
+    [19, "„биологические", "биологические"],
+    [21, "происхождении двойных", "происхождения двойных"],
+    [23, "бртопоры", "брошюры"],
+    [24, "все sue она", "все же она"],
+  ],
+  "tektology-preface-3": [
+    [3, "применимость, науки", "применимость науки"],
+    [3, "Из области", "из области"],
+  ],
+  "tektology-preface-4": [
+    [5, "текто-логия", "тектология"],
+    [9, "легкомогут", "легко могут"],
+    [12, "текто-логического", "тектологического"],
+    [16, "кра, иняя остдота, и актуадь-ность", "крайняя острота, и актуальность"],
+    [17, "среды ri глубокий", "среды и глубокий"],
+    [18, "«Русское. Богатство»", "«Русское Богатство»"],
+    [22, "тектоло-i гии", "тектологии"],
+    [23, "Текто-логия", "Тектология"],
+    [25, "положим. Земли", "положим, Земли"],
+    // The OCR closes the critic's inner „ “ quotes with ASCII ".
+    [25, '„прогрессивный подбор"', "„прогрессивный подбор“"],
+    [25, '„ингрессия"', "„ингрессия“"],
+    [25, '„эгрессия"', "„эгрессия“"],
+    [25, '„дегрессия"', "„дегрессия“"],
+    [26, "даеще", "да еще"],
+    [30, "Р. S.", "P. S."],
+    [30, "(ijiodm", "форм"],
+  ],
+  "tektology-preface-5": [
+    [4, "элемен-тЫ", "элементы"],
+    [5, "девять лет, назад", "девять лет назад"],
+    [6, "текто-логического", "тектологического"],
+  ],
+  "tektology-preface-6": [
+    ["n_82", "Robertson Т. В.", "Robertson T. B."],
+  ],
 };
 
 /**
@@ -616,9 +671,23 @@ const FIXES: Readonly<Record<string, readonly (readonly [number | string, string
  * `count` times (default once) in the file. Book 2's OCR breaks a paragraph wherever a page ends a line, which
  * traumlibrary has whole; it sets Chapter V's subheadings as paragraphs (a)–c) in italic, the numbered illustrations 1–8
  * of c) as bold run-in heads); it once reads a semicolon as a note mark, linking note n22, whose text is «Missed
- * footnotetext?»; and it prints Bogdanov's «эгрессия» as «агрессия» throughout, where traumlibrary never does.
+ * footnotetext?»; and it prints Bogdanov's «эгрессия» as «агрессия» throughout, where traumlibrary never does. Book 1's
+ * prefaces break at page ends the same way.
  */
 const SOURCE_FIXES: Readonly<Partial<Record<TektologyWork["file"], readonly (readonly [string, string, number?])[]>>> = {
+  "tektologiya-1.fb2.zip": [
+    // The prefaces to the German translation and to the first edition of Part I, paragraphs broken at a page end.
+    ["каменщиков и проч.;</p><p>и осуществимо", "каменщиков и проч.; и осуществимо"],
+    ["физико-химических наук;</p><p>и затем", "физико-химических наук; и затем"],
+    ["организационных принципов:</p><p>формирующего", "организационных принципов: формирующего"],
+    ["счастливая особенность:</p><p>уже с первых", "счастливая особенность: уже с первых"],
+    // The preface to the second edition: Bogdanov's note on its title stands between the halves of a paragraph, the
+    // second beginning «Я также применял», where traumlibrary has the sentence whole («я систематически применял»).
+    // ADDED_NOTES restores the note.
+    ["я систематически</p><p>Второе издание «Тектологии» было напечатано в Берлине, у 3. И. Гржебина (1922\u00a0г.); " +
+      "оно включало обе первые части и вновь написанную третью. По условиям, зависевшим от издательства, а не от автора, " +
+      "только малая часть этого издания попала на русский книжный рынок.</p><p>Я также применял", "я систематически применял"],
+  ],
   "tektologiya-2.fb2.zip": [
     ["агресс", "эгресс", 53],
     // Chapter V, paragraphs broken at a page end.
@@ -684,6 +753,8 @@ const SOURCE_FIXES: Readonly<Partial<Record<TektologyWork["file"], readonly (rea
     // stands for the note on the paragraph before (see ADDED_NOTES).
     ['живых белков<a l:href="#n81" type="note">[81]</a>;', "живых белков;"],
     ['тип замирающий<a l:href="#n84" type="note">[84]</a>.', "тип замирающий."],
+    // Part III's preface, a paragraph broken at a page end.
+    ["числе экземпляров;</p><p>ее первая половина", "числе экземпляров; ее первая половина"],
   ],
 };
 
@@ -704,6 +775,11 @@ const MOVED_NOTES: Readonly<Record<string, readonly (readonly [number, number])[
  * `<slug>-note<n>`, linked at the end of its paragraph.
  */
 const ADDED_NOTES: Readonly<Record<string, readonly (readonly [number, string])[]>> = {
+  // The note on the title of the preface to the second edition, set between the halves of its paragraph 4 (see
+  // SOURCE_FIXES); traumlibrary prints it as a footnote. «3. И.» is the OCR's for «З. И.» (Zinovy Grzhebin).
+  "tektology-preface-5": [[1, "Второе издание «Тектологии» было напечатано в Берлине, у З. И. Гржебина (1922 г.); оно " +
+    "включало обе первые части и вновь написанную третью. По условиям, зависевшим от издательства, а не от автора, только " +
+    "малая часть этого издания попала на русский книжный рынок."]],
   // On «испытывают вновь выстроенный мост … заставляют сделать одно из самых трудных вычислений».
   "tektology-4": [[60, "Несовершенство языка: никто не скажет, что мост подвергается экзамену."]],
   // The source of the «ореховцы» declaration quoted in 35, a party discussion sheet of Bogdanov's own time (1921).
@@ -724,6 +800,8 @@ const ADDED_NOTES: Readonly<Record<string, readonly (readonly [number, string])[
   ],
   // On «Вернемся к нашему первому примеру…» in 84, whose mark the FB2 sets in 85 without a text.
   "tektology-8": [[84, "Математически легко показать, что ту же роль играет обратимость воздействий и в других наших примерах."]],
+  // On the lectures of «проф. И. В. Классена «О природе света»» in 2.
+  "tektology-preface-6": [[2, "Классен И. В. Двенадцать лекций о природе света. М., 1922."]],
 };
 
 /**
