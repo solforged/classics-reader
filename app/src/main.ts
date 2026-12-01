@@ -6,7 +6,7 @@ import { applyManuscriptAttrs, clearManuscriptAttrs, ensureManuscriptCss } from 
 import { esc } from "./render";
 import {
   appState,
-  fetchCatalog,
+  loadCatalog,
   findCatalogReader,
   findCollectionForWork,
   isReaderInstalled,
@@ -174,13 +174,25 @@ async function main(): Promise<void> {
   if ("serviceWorker" in navigator && import.meta.env.PROD) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   }
-  const [boot, cat] = await Promise.all([db.call("boot"), fetchCatalog()]);
+  // Paint from the saved catalog at once; the network copy replaces it when it differs.
+  const { cached, fresh } = loadCatalog();
+  appState.catalog = cached;
+  appState.catalogSettled = fresh.then((next) => {
+    if (next) appState.catalog = next;
+    return next !== null;
+  });
+  const [boot] = await Promise.all([db.call("boot"), cached ? null : appState.catalogSettled]);
   appState.bootInfo = boot;
-  appState.catalog = cat;
   syncInstalled(boot.installed);
 
   window.addEventListener("hashchange", () => void renderRoute());
   await renderRoute();
+  // The library lists packs and their updates; other views pick up the new catalog on their next render.
+  if (cached) {
+    void appState.catalogSettled.then((changed) => {
+      if (changed && parseHash().path === "/") void renderRoute();
+    });
+  }
 }
 
 void main();
