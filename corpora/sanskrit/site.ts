@@ -7,6 +7,30 @@ const SOURCES = {
   en: "The reader’s own draft (AI-assisted, 2026)",
 } as const;
 
+const valmiki: Collection = {
+  info: {
+    id: "valmiki",
+    title: "Vālmīki",
+    subtitle: "Rāmāyaṇa · the first poem",
+    notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
+  },
+  groups: ["Rāmāyaṇa"],
+  credits: "",
+  works: [{
+    slug: "ramayana-1-2",
+    abbr: "Rām. 1.2",
+    title: "Rāmāyaṇa, Bālakāṇḍa 2",
+    english: "The first śloka",
+    summary: "After Nārada has told him the story of Rāma, Vālmīki goes down to the Tamasā to bathe and sees a hunter " +
+      "shoot one of a pair of mating curlews. His grief breaks out in a curse that falls into metre, the first śloka; " +
+      "Brahmā appears and bids him tell the whole of Rāma’s story in that measure.",
+    collection: "valmiki",
+    group: "Rāmāyaṇa",
+    levels: [{ name: "Book" }, { name: "Canto" }, { name: "Verse" }],
+    sources: SOURCES,
+  }],
+};
+
 const kalidasa: Collection = {
   info: {
     id: "kalidasa",
@@ -156,14 +180,14 @@ const jayadeva: Collection = {
   }],
 };
 
-const COLLECTIONS: readonly Collection[] = [kalidasa, asvaghosa, bhartrhari, amaru, jayadeva];
+const COLLECTIONS: readonly Collection[] = [valmiki, kalidasa, asvaghosa, bhartrhari, amaru, jayadeva];
 
 export const site: ReaderSite = {
   id: "sanskrit",
   name: "Classical Sanskrit",
   shortName: "Sanskrit",
-  eyebrow: "Kālidāsa · Aśvaghoṣa · Bhartṛhari · Amaru · Jayadeva",
-  lede: "Classical Sanskrit poetry with facing English: Kālidāsa’s <i>Meghadūta</i>, the cloud messenger, and the fifth canto of his <i>Kumārasaṃbhava</i>; " +
+  eyebrow: "Vālmīki · Kālidāsa · Aśvaghoṣa · Bhartṛhari · Amaru · Jayadeva",
+  lede: "Classical Sanskrit poetry with facing English: the second canto of Vālmīki’s <i>Rāmāyaṇa</i>, in which poetry is born from grief; Kālidāsa’s <i>Meghadūta</i>, the cloud messenger, and the fifth canto of his <i>Kumārasaṃbhava</i>; " +
     "the third and thirteenth cantos of Aśvaghoṣa’s <i>Buddhacarita</i>, in which the prince first sees old age, sickness and death, and defeats Māra; " +
     "Bhartṛhari’s <i>Nītiśataka</i>, a hundred verses on worldly wisdom; the <i>Amaruśataka</i>, a hundred verses on love; and the first canto of Jayadeva’s <i>Gītagovinda</i>. " +
     "Click any Sanskrit word for its lemma, grammar and dictionary entry, including the words joined by sandhi or in compounds. " +
