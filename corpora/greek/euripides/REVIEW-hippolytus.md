@@ -31,5 +31,5 @@ Eight translators drafted it, four reviewers checked every line against the Gree
 
 ## Recommendations
 
-- The *Trojan Women* (`0006-011`) and *Alcestis* (`0006-002`) are good next choices, also in GLAUx. Each needs only a `WORKS` entry and its English.
+- The *Trojan Women* is now in the reader too: see [REVIEW-trojan-women.md](REVIEW-trojan-women.md). The *Alcestis* (`0006-002`) is a good next choice, also in GLAUx. Each needs only a `WORKS` entry and its English.
 - Barrett's commentary (Oxford, 1964) would settle most of the doubts above.

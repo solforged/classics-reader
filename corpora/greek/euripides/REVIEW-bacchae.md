@@ -32,5 +32,5 @@ Eight translators drafted it, four reviewers checked every line against the Gree
 
 ## Recommendations
 
-- GLAUx has all of Euripides. The *Hippolytus* (`0006-005`) and *Trojan Women* (`0006-011`) are the strongest next choices. Each needs only a `WORKS` entry and its English.
+- The *Hippolytus* and *Trojan Women* are now in the reader too: see [REVIEW-hippolytus.md](REVIEW-hippolytus.md) and [REVIEW-trojan-women.md](REVIEW-trojan-women.md).
 - Dodds's commentary (Oxford, 1960) would settle most of the doubts above.

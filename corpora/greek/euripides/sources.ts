@@ -11,6 +11,7 @@ const GLAUX = `https://raw.githubusercontent.com/alekkeersmaekers/glaux/${GLAUX_
 export const WORKS = {
   medea: ["0006-003", "bd114ae9ec68de1d1cc9ec59bebf88b6ae1d43712d3b669b59e3684070e4c146"],
   hippolytus: ["0006-005", "5e09eec55cdbb2423961b109c5186ebbe58b41cbc77fc54aa9c0bba4490e37e8"],
+  "trojan-women": ["0006-011", "5ced00cf5b3cf51f1079e2af06ec024f3fef497a9a5dc4ee306fc91bd52e30a3"],
   bacchae: ["0006-017", "6696ce291b1f811407aeb9bc1b4936fc98e3d0b2e8c635e2fa568fb9db7f23ef"],
 } as const satisfies Record<string, readonly [string, string]>;
 
