@@ -1,7 +1,8 @@
-// Downloads a reader's pinned sources into .cache/sources/<reader> and checks each file's SHA-256, and keeps the
-// reader's Wiktionary extract (data/wiktionary.jsonl in the reader's directory): checked against its pin, or, with
-// --kaikki, rewritten from kaikki.org's current dump. Used by the Bible readers' and the Bogdanov edition's fetch.ts.
-import { exists, mkdir, rename } from "node:fs/promises";
+// The transport of every reader's fetch.ts: downloads (User-Agent, retries with backoff, mirrors, rate limits, SHA-256
+// check) and the cache of a reader's pinned sources in .cache/sources/<reader>; and the reader's Wiktionary extract
+// (data/wiktionary.jsonl in the reader's directory), checked against its pin or, with --kaikki, rewritten from
+// kaikki.org's current dump. What a reader derives from a download stays in the reader's fetch.ts.
+import { exists, mkdir, rename, rm } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { READERS } from "../../src/sites/registry";
 import { formatEntries, scanKaikki, sortEntries } from "./kaikki";
@@ -26,52 +27,251 @@ export async function sharedWiktionaryKeys(pack: string): Promise<Set<string>> {
   return keys;
 }
 
+/** What a request needs beyond its address: the transport policy every download shares. */
+export interface RequestOptions {
+  /** The reader's id, for the User-Agent and the messages. */
+  reader: string;
+  /** Tries per address before the next one (default 1); a failed request and a hash mismatch both count. */
+  attempts?: number;
+  /** Wait before try k + 1 is backoffMs × k milliseconds (default 1000). */
+  backoffMs?: number;
+  /** Host → least milliseconds between the starts of requests to it, for a host that limits its rate. */
+  spacing?: Readonly<Record<string, number>>;
+}
+
+export interface DownloadOptions extends RequestOptions {
+  /** SHA-256 the downloaded bytes (the member's, with `member`) must have. Without it the bytes are taken as they come. */
+  sha?: string;
+  /** The URL is a zip archive and the file is this member: a host that regenerates its archives cannot have them pinned. */
+  member?: string;
+  /** Other addresses of the same file, tried in turn when the first fails. */
+  mirrors?: readonly string[];
+  /** The part of the bytes the pin covers, when the pin leaves something out (a page's HTML comments). */
+  pinnedPart?: (bytes: Uint8Array) => Uint8Array;
+}
+
 export interface PinnedSources {
   /** The reader's id: its cache directory and the name in messages. */
   reader: string;
   /**
    * Cache path → [URL, SHA-256], or [URL of a zip archive, SHA-256 of its member, member]: a host that regenerates its
-   * archives (eBible) cannot have the archive itself pinned.
+   * archives (eBible) cannot have the archive itself pinned. A bare URL is a file addressed by a commit or revision of
+   * its own, which is kept as it comes. One archive serves all its members with a single download.
    */
-  sources: Readonly<Record<string, readonly [url: string, sha: string, member?: string]>>;
-  /** Fallback addresses tried when the primary host is down. */
-  mirrors?: Readonly<Record<string, readonly string[]>>;
+  sources: Readonly<Record<string, string | readonly [url: string, sha: string, member?: string]>>;
+  /** Fallback addresses tried when the primary host is down: by cache path, or from a source's URL. */
+  mirrors?: Readonly<Record<string, readonly string[]>> | ((url: string) => readonly string[]);
+  /** The cache directory, when the files are not under .cache/sources/<reader>. */
+  dir?: string;
+  /** Tries per address and wait between tries, as in `RequestOptions`. */
+  attempts?: number;
+  backoffMs?: number;
+  /** Host → least milliseconds between requests to it, as in `RequestOptions`. */
+  spacing?: Readonly<Record<string, number>>;
+  /** Downloads running at once (default 1). Above one, the log gives a summary instead of a line per file. */
+  concurrency?: number;
+  /** Check each cached file against its pin, so that a file that has gone stale stops the fetch. */
+  verify?: boolean;
+  /** A file the cache lacks is an error rather than a download. */
+  offline?: boolean;
+  /** The part of a file the pin covers, as in `DownloadOptions`. */
+  pinnedPart?: (rel: string, bytes: Uint8Array) => Uint8Array;
 }
 
 export const cacheDir = (reader: string): string => join(ROOT, ".cache", "sources", reader);
 
+/** Where Project Gutenberg's files also are while its main site is down (gutenberg.pglaf.org keeps the old layout). */
+export function gutenbergMirrors(url: string): string[] {
+  const old = /^https:\/\/www\.gutenberg\.org\/files\/(\d+)\/(.*)$/u.exec(url);
+  if (old) {
+    const [, id, rest] = old;
+    return [`https://gutenberg.pglaf.org/${id!.length > 1 ? id!.slice(0, -1).split("").join("/") : "0"}/${id}/${rest}`];
+  }
+  return url.startsWith("https://www.gutenberg.org/") ? [url.replace("https://www.gutenberg.org/", "https://gutenberg.pglaf.org/")] : [];
+}
+
 const userAgent = (reader: string) => `ClassicsReader/1.0 (${reader}; static parallel-text reader; build-time fetch)`;
 
-/** Downloads every pinned source the cache lacks (all of them with `force`). */
-export async function fetchPinned({ reader, sources, mirrors = {} }: PinnedSources, force: boolean): Promise<void> {
-  for (const [rel, [url, sha, member]] of Object.entries(sources)) {
-    const dest = join(cacheDir(reader), rel);
-    if (!force && await exists(dest)) {
-      console.log(`cached  ${reader}/${rel}`);
-      continue;
+/** A rate-limited response is waited out this many times before it counts as the answer. */
+const RATE_LIMIT_RETRIES = 7;
+
+/** When the next request to a host may start. */
+const nextStart = new Map<string, number>();
+
+/** One request, after the host's pause, with a rate limit (HTTP 429) waited out as the response's Retry-After says. */
+async function request(address: string, { reader, spacing }: RequestOptions): Promise<Response> {
+  const host = new URL(address).host;
+  for (let limited = 0; ; limited++) {
+    const interval = spacing?.[host];
+    if (interval) {
+      const start = Math.max(Date.now(), nextStart.get(host) ?? 0);
+      nextStart.set(host, start + interval);
+      if (start > Date.now()) await Bun.sleep(start - Date.now());
     }
-    let lastError: unknown;
-    for (const address of [url, ...mirrors[rel] ?? []]) {
+    const response = await fetch(address, { headers: { "User-Agent": userAgent(reader) } });
+    if (response.status !== 429 || limited === RATE_LIMIT_RETRIES) return response;
+    await response.body?.cancel();
+    const seconds = Number(response.headers.get("retry-after") ?? 10);
+    await Bun.sleep(1000 * (Number.isFinite(seconds) ? seconds : 10));
+  }
+}
+
+/** `run` on each address in turn, `attempts` times on each; the last failure is thrown when none succeeds. */
+async function tryAddresses<T>(
+  addresses: readonly string[],
+  { reader, attempts = 1, backoffMs = 1000 }: RequestOptions,
+  run: (address: string) => Promise<T>,
+): Promise<T> {
+  let failure: unknown;
+  for (const [index, address] of addresses.entries()) {
+    for (let attempt = 1; attempt <= attempts; attempt++) {
       try {
-        const response = await fetch(address, { headers: { "User-Agent": userAgent(reader) } });
-        if (!response.ok) throw new Error(`${address}: HTTP ${response.status}`);
-        const download = new Uint8Array(await response.arrayBuffer());
-        const bytes = member ? zipMember(download, member) : download;
-        const actual = sha256(bytes);
-        if (actual !== sha) {
-          throw new Error(`${address}${member ? ` (${member})` : ""}: SHA-256 ${actual}, expected ${sha}; the source changed upstream`);
-        }
-        await mkdir(dirname(dest), { recursive: true });
-        await Bun.write(dest, bytes);
-        console.log(`fetched ${reader}/${rel} (${bytes.length.toLocaleString()} bytes)`);
-        lastError = undefined;
-        break;
+        return await run(address);
       } catch (error) {
-        lastError = error;
+        failure = error;
+        const last = attempt === attempts && index === addresses.length - 1;
+        if (!last) console.log(`retry   ${reader}: ${error instanceof Error ? error.message : error}`);
+        if (attempt < attempts) await Bun.sleep(backoffMs * attempt);
       }
     }
-    if (lastError) throw lastError;
   }
+  throw failure;
+}
+
+/** The archives downloaded or being downloaded, by address, so that their members share one download. */
+type Archives = Map<string, Promise<Uint8Array>>;
+
+async function obtain(url: string, options: DownloadOptions, archives?: Archives): Promise<Uint8Array> {
+  const { member, sha, pinnedPart } = options;
+  return tryAddresses([url, ...options.mirrors ?? []], options, async (address) => {
+    const shared = member ? archives?.get(address) : undefined;
+    const pending = shared ?? (async () => {
+      const response = await request(address, options);
+      if (!response.ok) throw new Error(`${address}: HTTP ${response.status}`);
+      return new Uint8Array(await response.arrayBuffer());
+    })();
+    if (member && archives && !shared) archives.set(address, pending);
+    try {
+      const download = await pending;
+      const bytes = member ? zipMember(download, member) : download;
+      const actual = sha === undefined ? undefined : sha256(pinnedPart ? pinnedPart(bytes) : bytes);
+      if (actual !== undefined && actual !== sha) {
+        throw new Error(`${address}${member ? ` (${member})` : ""}: SHA-256 ${actual}, expected ${sha}; the source changed upstream`);
+      }
+      return bytes;
+    } catch (error) {
+      if (archives?.get(address) === pending) archives.delete(address);
+      throw error;
+    }
+  });
+}
+
+/** The bytes at `url`, checked against `sha` when it is given, after retries, mirrors and rate limits as `options` say. */
+export const download = (url: string, options: DownloadOptions): Promise<Uint8Array> => obtain(url, options);
+
+/** The chunks of a large download, hashed on the way: when `sha` is given the stream fails at its end if it does not match. */
+export async function* stream(url: string, options: RequestOptions & { sha?: string }): AsyncGenerator<Uint8Array> {
+  const response = await request(url, options);
+  if (!response.ok || !response.body) throw new Error(`${url}: HTTP ${response.status}`);
+  const hash = options.sha === undefined ? undefined : new Bun.CryptoHasher("sha256");
+  for await (const chunk of response.body) {
+    hash?.update(chunk);
+    yield chunk;
+  }
+  const actual = hash?.digest("hex");
+  if (actual !== undefined && actual !== options.sha) throw new Error(`${url}: SHA-256 ${actual}, expected ${options.sha}`);
+}
+
+/**
+ * Streams a large download to `dest` (beside it as a .part file until it is complete, and not at all if `sha` is given
+ * and does not match). Returns the size.
+ */
+export async function downloadToFile(dest: string, url: string, options: RequestOptions & { sha?: string }): Promise<number> {
+  const part = `${dest}.${process.pid}.part`;
+  await mkdir(dirname(dest), { recursive: true });
+  const out = Bun.file(part).writer();
+  let size = 0;
+  try {
+    try {
+      for await (const chunk of stream(url, options)) {
+        out.write(chunk);
+        size += chunk.length;
+      }
+    } finally {
+      await out.end();
+    }
+  } catch (error) {
+    await rm(part, { force: true });
+    throw error;
+  }
+  await rename(part, dest);
+  return size;
+}
+
+/** The file at `path` against `sha`, streamed through the hash. */
+export async function verifyFile(path: string, sha: string): Promise<void> {
+  const hash = new Bun.CryptoHasher("sha256");
+  for await (const chunk of Bun.file(path).stream()) hash.update(chunk);
+  const actual = hash.digest("hex");
+  if (actual !== sha) throw new Error(`${path}: SHA-256 ${actual}, expected ${sha}; fetch with --force to replace it`);
+}
+
+/** Downloads every pinned source the cache lacks (all of them with `force`). */
+export async function fetchPinned(spec: PinnedSources, force: boolean): Promise<void> {
+  const { reader, sources, mirrors, concurrency = 1 } = spec;
+  const dir = spec.dir ?? cacheDir(reader);
+  const files = Object.entries(sources);
+  const archives: Archives = new Map();
+  const quiet = concurrency > 1;
+  const done = { cached: 0, fetched: 0 };
+
+  const one = async (rel: string, source: string | readonly [string, string, string?]): Promise<void> => {
+    const [url, sha, member] = typeof source === "string" ? ([source, undefined, undefined] as const) : source;
+    const dest = join(dir, rel);
+    if (!force && await exists(dest)) {
+      const checked = spec.verify && sha !== undefined;
+      if (checked) {
+        const bytes = await Bun.file(dest).bytes();
+        const actual = sha256(spec.pinnedPart ? spec.pinnedPart(rel, bytes) : bytes);
+        if (actual !== sha) throw new Error(`${reader}/${rel}: SHA-256 ${actual}, expected ${sha}; fetch with --force to replace it`);
+      }
+      done.cached++;
+      if (!quiet) console.log(`${checked ? "checked" : "cached "} ${reader}/${rel}`);
+      return;
+    }
+    if (spec.offline) throw new Error(`${reader}/${rel}: missing cached source`);
+    const bytes = await obtain(url, {
+      ...spec,
+      sha,
+      member,
+      mirrors: typeof mirrors === "function" ? mirrors(url) : mirrors?.[rel],
+      pinnedPart: spec.pinnedPart && ((part) => spec.pinnedPart!(rel, part)),
+    }, archives);
+    await mkdir(dirname(dest), { recursive: true });
+    await Bun.write(dest, bytes);
+    done.fetched++;
+    if (!quiet) console.log(`fetched ${reader}/${rel} (${bytes.length.toLocaleString()} bytes)`);
+  };
+
+  let next = 0;
+  let failed = false;
+  const worker = async () => {
+    while (!failed && next < files.length) {
+      const [rel, source] = files[next++]!;
+      try {
+        await one(rel, source);
+      } catch (error) {
+        failed = true;
+        throw error;
+      }
+      const finished = done.cached + done.fetched;
+      if (quiet && done.fetched > 0 && finished % 200 === 0) {
+        console.log(`        ${reader} ${finished}/${files.length} files (${done.fetched} fetched, ${done.cached} cached)`);
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(concurrency, files.length) }, worker));
+  if (quiet) console.log(`ready   ${reader} (${files.length} files: ${done.fetched} fetched, ${done.cached} cached)`);
 }
 
 export interface WiktionaryExtract {
@@ -115,12 +315,8 @@ export async function keepWiktionary(extract: WiktionaryExtract, rewrite: boolea
   }
   const dump = join(cacheDir(extract.reader), extract.dump ?? "kaikki.jsonl");
   if (force || !await exists(dump)) {
-    const response = await fetch(extract.url, { headers: { "User-Agent": userAgent(extract.reader) } });
-    if (!response.ok || !response.body) throw new Error(`${extract.url}: HTTP ${response.status}`);
-    await mkdir(dirname(dump), { recursive: true });
-    await Bun.write(`${dump}.part`, response);
-    await rename(`${dump}.part`, dump);
-    console.log(`fetched ${extract.reader}/${extract.dump ?? "kaikki.jsonl"} (${Bun.file(dump).size.toLocaleString()} bytes)`);
+    const size = await downloadToFile(dump, extract.url, { reader: extract.reader });
+    console.log(`fetched ${extract.reader}/${extract.dump ?? "kaikki.jsonl"} (${size.toLocaleString()} bytes)`);
   }
   const entries: RawEntry[] = [];
   for await (const raw of scanKaikki<RawEntry>(dump, extract.language, extract.fold, await extract.keys())) {
