@@ -40,8 +40,8 @@ export interface GlauxTextCollection {
 
 /** What the text prints: a word, made of one token or more, or punctuation. */
 type Item =
-  | { kind: "word"; surface: string; tokens: GlauxWord[]; line: string; supplied: boolean }
-  | { kind: "mark"; text: string; line: string };
+  | { kind: "word"; surface: string; tokens: GlauxWord[]; line: string; speaker?: string; supplied: boolean }
+  | { kind: "mark"; text: string; line: string; speaker?: string };
 
 /** Marks printed close against the word before them, and those against the word after. */
 const CLOSING = /^[,.·;:!?)\]”’»…]$/u;
@@ -59,7 +59,7 @@ export function itemsOf(tokens: readonly GlauxWord[]): Item[] {
     const form = token.form.replace(/[’']/gu, "ʼ");
     if (!/\p{L}/u.test(form)) {
       const text = form === "\"" ? ((quoted = !quoted) ? "“" : "”") : form;
-      items.push({ kind: "mark", text, line: token.line });
+      items.push({ kind: "mark", text, line: token.line, ...(token.speaker ? { speaker: token.speaker } : {}) });
       continue;
     }
     const last = items.at(-1);
@@ -71,11 +71,14 @@ export function itemsOf(tokens: readonly GlauxWord[]): Item[] {
     }
     const whole = tokens[t + 1];
     if (crasis(token) && whole && /\p{L}/u.test(whole.form)) { // τα- + τἀληθῆ
-      items.push({ kind: "word", surface: whole.form.replace(/[’']/gu, "ʼ"), tokens: [token, whole], line: token.line, supplied: Boolean(token.supplied || whole.supplied) });
+      items.push({
+        kind: "word", surface: whole.form.replace(/[’']/gu, "ʼ"), tokens: [token, whole], line: token.line,
+        ...(token.speaker ? { speaker: token.speaker } : {}), supplied: Boolean(token.supplied || whole.supplied),
+      });
       t++;
       continue;
     }
-    items.push({ kind: "word", surface: form, tokens: [token], line: token.line, supplied: Boolean(token.supplied) });
+    items.push({ kind: "word", surface: form, tokens: [token], line: token.line, ...(token.speaker ? { speaker: token.speaker } : {}), supplied: Boolean(token.supplied) });
   }
   return items;
 }
@@ -125,7 +128,10 @@ export async function buildGlauxText(collection: GlauxTextCollection): Promise<C
     const piece = (item: Item): Piece => {
       if (item.kind === "mark") return item.text;
       counts.words++;
-      const parts = item.tokens.length > 1 ? segments(item.surface, item.tokens) : [undefined];
+      // A crasis (κα- + κοὐ, and -δὲ after it in κοὐδὲ) gives both its words the crasis as written; a part after it, its own letters.
+      const parts = item.tokens.length === 1 ? [undefined]
+        : item.tokens.some(crasis) ? item.tokens.map((token, k) => (k < 2 ? item.tokens[1]! : token).form.replace(/^-/u, "").replace(/[’']/gu, "ʼ"))
+        : segments(item.surface, item.tokens);
       if (item.tokens.length > 1) counts.divided++;
       const ids: number[] = [];
       item.tokens.forEach((token, k) => {
@@ -159,19 +165,31 @@ export async function buildGlauxText(collection: GlauxTextCollection): Promise<C
         return joined;
       }, []);
     };
+    // The speaker of the turn before, across rows: a unit opening another's turn names its speaker.
+    let speaking: string | undefined;
     const rows = english.rows.map(({ id, paragraphs, notes: rowNotes }, i): Row => {
-      const run = runs[i]!;
-      let grc: SourceUnit;
-      if (work.verse) {
-        const lines: Item[][] = [];
-        for (const item of run) {
-          if (!lines.length || lines.at(-1)!.at(-1)!.line !== item.line) lines.push([]);
-          lines.at(-1)!.push(item);
+      // The row's lines (verse) or passage (prose), divided where the speaker changes, even within a line.
+      const parts: { n: string; speaker?: string; items: Item[] }[] = [];
+      for (const item of runs[i]!) {
+        const last = parts.at(-1);
+        if (last && last.speaker === item.speaker && (!work.verse || last.n === item.line)) last.items.push(item);
+        else parts.push({ n: item.line, ...(item.speaker ? { speaker: item.speaker } : {}), items: [item] });
+      }
+      const grc: SourceUnit[] = [];
+      for (const { n, speaker, items } of parts) {
+        const turn = speaker !== undefined && speaker !== speaking;
+        if (speaker !== undefined) speaking = speaker;
+        const unit = grc.at(-1);
+        const number = Number(n);
+        // A verse unit is a run of consecutively numbered lines of one turn, so that the margin numbers them.
+        if (work.verse && unit && !turn && unit.firstLine !== undefined && number === unit.firstLine + unit.lines.length) {
+          unit.lines.push(line(items));
+          continue;
         }
-        const first = Number(run[0]!.line);
-        grc = { key: `g-${id}`, kind: "stanza", lines: lines.map(line), ...(Number.isInteger(first) ? { firstLine: first } : {}) };
-      } else {
-        grc = { key: `g-${id}`, kind: "prose", lines: [line(run)] };
+        grc.push({
+          key: `g-${id}-${grc.length}`, kind: work.verse ? "stanza" : "prose", lines: [line(items)],
+          ...(work.verse && Number.isInteger(number) ? { firstLine: number } : {}), ...(turn ? { speaker } : {}),
+        });
       }
       const keys = rowNotes.map((note, k) => {
         const key = `${noteKey}-${id}-n${k + 1}`;
@@ -179,11 +197,11 @@ export async function buildGlauxText(collection: GlauxTextCollection): Promise<C
         return key;
       });
       counts.notes += keys.length;
-      const en = paragraphs.map((text, b): TextUnit => ({
-        key: `${noteKey}-${id}-${b}`, kind: "prose", lines: [text],
+      const en = paragraphs.map(({ text, speaker }, b): TextUnit => ({
+        key: `${noteKey}-${id}-${b}`, kind: "prose", lines: [text], ...(speaker ? { speaker } : {}),
         ...(b === paragraphs.length - 1 && keys.length ? { notes: keys } : {}),
       }));
-      return { id, sides: { grc: [grc], en } };
+      return { id, sides: { grc, en } };
     });
     works.push({ slug: info.slug, rows, analyses: table.list, notes, ...(english.intro.length ? { intro: english.intro } : {}) });
   }

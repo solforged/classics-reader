@@ -18,6 +18,8 @@ export interface GlauxWord extends AgdtWord {
   book?: string;
   /** The editor supplied the word, or part of it (`form_original` "<μέ>γας"). */
   supplied?: true;
+  /** Who speaks the word, in a drama (`speaker`, "Κρέων"). */
+  speaker?: string;
 }
 
 const ENTITY: Readonly<Record<string, string>> = { "&amp;": "&", "&quot;": "\"", "&lt;": "<", "&gt;": ">", "&apos;": "'" };
@@ -64,6 +66,7 @@ export function readGlaux(xml: string): GlauxWord[] {
       words.push({
         at: `${sentence}.${a.id}`, form: a.form.normalize("NFC"), lemma: (a.lemma ?? "").normalize("NFC"),
         postag: a.postag, relation: a.relation ?? "", line, ...book, ...(a.form_original?.includes("<") ? { supplied: true } : {}),
+        ...(a.speaker ? { speaker: a.speaker.normalize("NFC") } : {}),
       });
     } else {
       sentence = undefined;
