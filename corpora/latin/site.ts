@@ -22,7 +22,7 @@ export const site: ReaderSite = {
   name: "Latin",
   shortName: "Latin",
   eyebrow: "Vergilius · Horatius · Ovidius · Lucretius · Catullus · Cicero · Caesar · Sallustius · Seneca · Tacitus · Boethius · Thomas de Aquino",
-  lede: "Read the twelve books of Vergil’s Aeneid, the four books of Horace’s Odes, the sixth book of Ovid’s Metamorphoses, the first book of Lucretius’s " +
+  lede: "Read the twelve books of Vergil’s Aeneid, the four books of Horace’s Odes, the sixth and tenth books of Ovid’s Metamorphoses, the first book of Lucretius’s " +
     "<i>On the Nature of Things</i>, the poems of Catullus, Cicero’s speeches against " +
     "Catiline and his dialogues <i>On Old Age</i> and <i>On Friendship</i>, the first book of Caesar’s <i>Gallic War</i>, Sallust’s <i>War with Catiline</i>, Seneca’s 124 letters to Lucilius, " +
     "Tacitus’s <i>Germania</i>, Boethius’s <i>Consolation of Philosophy</i>, and Aquinas’s <i>Summa contra Gentiles</i>, selections from the " +
