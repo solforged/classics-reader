@@ -9,8 +9,6 @@ export const LEGGE = {
   sha: "d7bffc7218292c18a3ca49808d3d47b10c3968b1922a49e55762edbf8eadbf5c",
 } as const;
 
-export const WIKTIONARY_SHA = "8cb31a56ced86d06961a3778fad2e1d7516fd4a4cd44e94e2a8bcc5885d503fd";
-
 export const CACHE = {
   kyoto: "kyoto-zhongyong.conllu",
   legge: "legge-zhongyong.txt",

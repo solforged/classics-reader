@@ -7,7 +7,7 @@ import { pack as chinese } from "../../packs/lzh";
 import { dictionaryRecord } from "../../packs/lzh/build/dictionary";
 import { noteHtml, parseChapterConllu, readNotesMap, readTsvMap, shortChineseGloss, StanzaCorpusState } from "../../packs/lzh/build/stanza";
 import { parseUnihanReadings, parseUnihanVariants } from "../../packs/lzh/build/unihan";
-import { parseWiktionary } from "../../packs/lzh/build/wiktionary";
+import { readWiktionary } from "../../packs/lzh/build/wiktionary";
 import { AnalysisTable } from "../../scripts/core/analyses";
 import { Concordance, Outputs, statsLine, type WorkCounts } from "../../scripts/core/outputs";
 import type { Row, SourceUnit, TextUnit, Work } from "../../scripts/core/types";
@@ -83,7 +83,7 @@ if (orphanNotes.length) throw new Error(`Unused note keys in data/notes.tsv: ${o
 
 const chars = new Set([...state.uses.keys()].flatMap((lemma) => [...lemma]));
 const lookups = {
-  wiktionary: parseWiktionary(await Bun.file(join(DATA, "wiktionary.jsonl")).text()),
+  wiktionary: await readWiktionary(),
   unihan: parseUnihanReadings(await readCache(FILES.readings), chars),
 };
 const records = new Map<string, DictHit>();

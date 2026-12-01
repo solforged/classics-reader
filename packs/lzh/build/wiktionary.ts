@@ -1,8 +1,10 @@
-// Wiktionary's Chinese entries, as corpora/analects/fetch.ts reduces the kaikki.org dump: for each headword of the
-// treebank its entries (one per reading of a character, or one per part of speech of a word) with their senses and
-// their Mandarin, Middle Chinese and Old Chinese pronunciations. This builds the word panel's articles and the
-// lemma's reading line (pinyin with Middle Chinese).
+// Wiktionary's Chinese entries, as packs/lzh/build/fetch.ts reduces the kaikki.org dump into packs/lzh/data/: for each
+// headword of the texts its entries (one per reading of a character, or one per part of speech of a word) with their
+// senses and their Mandarin, Middle Chinese and Old Chinese pronunciations. This builds the word panel's articles and
+// the lemma's reading line (pinyin with Middle Chinese).
 import type { Article, ArticleSection, Sense } from "../../../src/lib/dict";
+import { readPinned } from "../../../scripts/core/pins";
+import { WIKTIONARY, WIKTIONARY_SHA } from "./sources";
 
 export interface WiktSense {
   glosses?: string[];
@@ -27,6 +29,11 @@ export interface Reading {
   /** Old Chinese: Baxter–Sagart and Zhengzhang reconstructions. */
   bs: string[];
   zz: string[];
+}
+
+/** The extract kept in the repository, parsed, after its bytes are checked against the pin. */
+export async function readWiktionary(): Promise<Map<string, WiktEntry[]>> {
+  return parseWiktionary(await readPinned(WIKTIONARY, WIKTIONARY_SHA, "packs/lzh/data/wiktionary.jsonl"));
 }
 
 export function parseWiktionary(source: string): Map<string, WiktEntry[]> {

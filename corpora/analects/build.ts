@@ -10,7 +10,7 @@ import { parseKyoto, type KyotoToken } from "../../packs/lzh/build/conllu";
 import { dictionaryRecord, firstPinyin, type LemmaUse } from "../../packs/lzh/build/dictionary";
 import { kyotoMorph } from "../../packs/lzh/build/morph";
 import { parseUnihanReadings, parseUnihanVariants, variantField } from "../../packs/lzh/build/unihan";
-import { parseWiktionary } from "../../packs/lzh/build/wiktionary";
+import { readWiktionary } from "../../packs/lzh/build/wiktionary";
 import { glossText } from "../../packs/lzh/morph";
 import { fold, VARIANTS } from "../../packs/lzh/spelling";
 import { AnalysisTable } from "../../scripts/core/analyses";
@@ -136,7 +136,7 @@ if (unused.length) throw new Error(`Alignment exceptions no longer needed: ${unu
 // Dictionary records for every lemma, keyed like the shards: the pack's fold of the lemma as shown.
 const chars = new Set([...uses.keys()].flatMap((lemma) => [...lemma]));
 const lookups = {
-  wiktionary: parseWiktionary(await read(FILES.wiktionary)),
+  wiktionary: await readWiktionary(),
   unihan: parseUnihanReadings(await read(FILES.readings), chars),
 };
 const records = new Map<string, DictHit>();

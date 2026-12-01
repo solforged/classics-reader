@@ -3,11 +3,11 @@ import { join } from "node:path";
 import { parseMorph } from "../../src/lib/morph";
 import { alignKyotoToPunctuated, KyotoCorpusState, parseKyotoDocs, parseLeggeWikisource } from "../../packs/lzh/build/kyoto";
 import { parseUnihanReadings, parseUnihanVariants } from "../../packs/lzh/build/unihan";
-import { parseWiktionary } from "../../packs/lzh/build/wiktionary";
+import { readWiktionary } from "../../packs/lzh/build/wiktionary";
 import { AnalysisTable } from "../../scripts/core/analyses";
 import { Concordance, Outputs, statsLine, type WorkCounts } from "../../scripts/core/outputs";
 import type { Row, SourceUnit, TextUnit, Work } from "../../scripts/core/types";
-import { CACHE as DIR, DATA } from "./fetch";
+import { CACHE as DIR } from "./fetch";
 import { site } from "./site";
 import { BOOKS, CACHE as FILES } from "./sources";
 
@@ -44,7 +44,7 @@ for (const book of BOOKS) {
 
 const chars = new Set([...state.uses.keys()].flatMap((lemma) => [...lemma]));
 const lookups = {
-  wiktionary: parseWiktionary(await Bun.file(join(DATA, "wiktionary.jsonl")).text()),
+  wiktionary: await readWiktionary(),
   unihan: parseUnihanReadings(await readCache(FILES.readings), chars),
 };
 const { records, coverage } = state.buildDictionary(lookups);

@@ -175,8 +175,6 @@ export const STRATAGEMS: readonly StratagemSource[] = [
   },
 ];
 
-export const WIKTIONARY_SHA = "8d240ef838fe40d0423d33e149a446a2e9f3ed494f62e1424630a1aed89d179b";
-
 export const CACHE = {
   kyoto: "kyoto-zhanguoce.conllu",
   readings: UNIHAN_FILES.readings,

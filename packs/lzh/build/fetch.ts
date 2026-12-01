@@ -1,13 +1,13 @@
-// Fetch helpers for the Classical Chinese readers: the treebank's documents for a text, and the corpus's pinned Chinese
+// Fetch helpers for the Classical Chinese readers: the treebank's documents for a text, and the pinned Chinese
 // Wiktionary extract, streamed from kaikki.org. Pinned downloads go through scripts/core/fetch.ts (fetchPinned) with the
 // addresses of packs/lzh/build/sources.ts.
 import { exists, mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { cacheDir, fetchPinned } from "../../../scripts/core/fetch";
 import { ROOT } from "../../../scripts/core/outputs";
-import { sha256 } from "../../../scripts/core/pins";
+import { readPinned, sha256 } from "../../../scripts/core/pins";
 import { fold } from "../spelling";
-import { KAIKKI_CHINESE_URL, KYOTO_FILES, kyotoUrl } from "./sources";
+import { KAIKKI_CHINESE_URL, KYOTO_FILES, kyotoUrl, WIKTIONARY, WIKTIONARY_SHA } from "./sources";
 
 const userAgent = (reader: string) => `ClassicsReader/1.0 (${reader}; static parallel-text reader; build-time fetch)`;
 
@@ -88,7 +88,11 @@ export function reduceChineseEntry(entry: RawEntry): string {
   });
 }
 
-async function headwordsFromConllu(paths: readonly string[]): Promise<Set<string>> {
+/**
+ * The words whose Wiktionary entries a text needs: every form and lemma of the CoNLL-U files, with their folded forms and
+ * the characters they are written with (a lemma without an entry reads as its characters).
+ */
+export async function headwordsFromConllu(paths: readonly string[]): Promise<Set<string>> {
   const words = new Set<string>();
   for (const path of paths) {
     if (!await exists(path)) throw new Error(`Missing ${path}; run tag.py before --kaikki`);
@@ -105,28 +109,21 @@ async function headwordsFromConllu(paths: readonly string[]): Promise<Set<string
   return words;
 }
 
-/** Verifies or streams a corpus's pinned Chinese Wiktionary extract in packs/lzh/build/wiktionary.ts shape. */
-export async function keepChineseWiktionary(opts: {
-  reader: string;
-  extractPath: string;
-  sha: string;
-  conlluPaths: readonly string[];
-  rewrite: boolean;
-}): Promise<void> {
-  const relName = opts.extractPath.startsWith(ROOT) ? opts.extractPath.slice(ROOT.length + 1) : opts.extractPath;
-  if (!opts.rewrite) {
-    if (!await exists(opts.extractPath)) {
-      throw new Error(`Missing ${relName}; run with --kaikki to generate it`);
-    }
-    const actual = sha256(await Bun.file(opts.extractPath).bytes());
-    if (opts.sha && actual !== opts.sha) {
-      throw new Error(`${relName}: SHA-256 ${actual}, expected ${opts.sha}`);
-    }
+/**
+ * Checks the Chinese Wiktionary extract (packs/lzh/data/wiktionary.jsonl) against its pin, or with `rewrite` streams
+ * kaikki.org's current dump and rewrites the extract from it: every entry whose headword, or its fold, is in `keys()`
+ * (headwordsFromConllu), in the shape of packs/lzh/build/wiktionary.ts. The headword is the entry's own `word`, not the
+ * first one in the line: a sense's synonyms and variants carry words too.
+ */
+export async function keepChineseWiktionary(reader: string, rewrite: boolean, keys: () => Promise<ReadonlySet<string>>): Promise<void> {
+  const relName = WIKTIONARY.slice(ROOT.length + 1);
+  if (!rewrite) {
+    await readPinned(WIKTIONARY, WIKTIONARY_SHA, relName);
     console.log(`checked ${relName}`);
     return;
   }
-  const wanted = await headwordsFromConllu(opts.conlluPaths);
-  const response = await fetch(KAIKKI_CHINESE_URL, { headers: { "User-Agent": userAgent(opts.reader) } });
+  const wanted = await keys();
+  const response = await fetch(KAIKKI_CHINESE_URL, { headers: { "User-Agent": userAgent(reader) } });
   if (!response.ok || !response.body) throw new Error(`${KAIKKI_CHINESE_URL}: HTTP ${response.status}`);
   const decoder = new TextDecoder();
   const kept: string[] = [];
@@ -135,11 +132,8 @@ export async function keepChineseWiktionary(opts: {
   const take = (line: string) => {
     if (!line) return;
     lines++;
-    const match = /"word": "((?:[^"\\]|\\.)*)"/u.exec(line);
-    if (!match) return;
-    const word = JSON.parse(`"${match[1]}"`) as string;
-    if (!wanted.has(word) && !wanted.has(fold(word))) return;
-    kept.push(reduceChineseEntry(JSON.parse(line) as RawEntry));
+    const entry = JSON.parse(line) as RawEntry;
+    if (wanted.has(entry.word) || wanted.has(fold(entry.word))) kept.push(reduceChineseEntry(entry));
   };
   for await (const chunk of response.body) {
     const parts = (rest + decoder.decode(chunk, { stream: true })).split("\n");
@@ -147,10 +141,10 @@ export async function keepChineseWiktionary(opts: {
     for (const line of parts) take(line);
   }
   take(rest + decoder.decode());
-  await mkdir(dirname(opts.extractPath), { recursive: true });
+  await mkdir(dirname(WIKTIONARY), { recursive: true });
   const text = kept.join("\n") + "\n";
-  await Bun.write(opts.extractPath, text);
+  await Bun.write(WIKTIONARY, text);
   const actual = sha256(text);
   console.log(`wrote ${relName} (${kept.length.toLocaleString()} / ${lines.toLocaleString()} entries, ${Buffer.byteLength(text).toLocaleString()} bytes), SHA-256 ${actual}`);
-  if (actual !== opts.sha) console.log(`update WIKTIONARY_SHA in corpora/${opts.reader}/sources.ts`);
+  if (actual !== WIKTIONARY_SHA) console.log("the extract changed: update WIKTIONARY_SHA in packs/lzh/build/sources.ts");
 }
