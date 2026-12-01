@@ -10,6 +10,7 @@ const GLAUX = `https://raw.githubusercontent.com/alekkeersmaekers/glaux/${GLAUX_
 /** Each work's GLAUx file: its GLAUx number and SHA-256, by work slug. */
 export const WORKS = {
   antigone: ["0011-002", "2fa970fdf1cdd8834f336ed912f7afdb679ec63ed8e74edec9b37f40430b85bc"],
+  "oedipus-tyrannus": ["0011-004", "ef18605abc8038154c7b829dd0de5a39e4a68cc6a123f7c32c26101dfa8c05bc"],
 } as const satisfies Record<string, readonly [string, string]>;
 
 export type SophoclesWork = keyof typeof WORKS;

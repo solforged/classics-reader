@@ -11,9 +11,12 @@ const SOPHOCLES: GlauxTextCollection = {
   works: sophocles.works.map((info) => ({
     info, glaux: glauxFile(info.slug as SophoclesWork), english: join(import.meta.dir, `${info.slug}.en.md`), verse: true,
   })),
-  // An adverb GLAUx lemmatizes as its own word, and a deponent in the active.
-  LEMMA_FIXES: { "οἷον": "οἷος", "συμφράζω": "συμφράζομαι" },
-  NO_ENTRY: {},
+  // An adverb GLAUx lemmatizes as its own word, a deponent in the active, a Doric form (OT 151) and a particle the
+  // dictionaries list under τοιγάρ (OT 1519).
+  LEMMA_FIXES: { "οἷον": "οἷος", "συμφράζω": "συμφράζομαι", "ἁδυεπής": "ἡδυεπής", "τοιγαροῦν": "τοιγάρ" },
+  NO_ENTRY: {
+    "διαπωτάομαι": "“flies abroad” (OT 1310): a compound of πωτάομαι neither dictionary lists",
+  },
 };
 
 export const lemmas = (): Promise<Set<string>> => glauxTextLemmas(SOPHOCLES);
