@@ -46,6 +46,22 @@ export function decorateOpeningInitial(
   firstText.parentNode?.insertBefore(wrap, firstText);
 }
 
+/**
+ * Marks the opening word token in row ord=0 as a traditional framed initial-word panel (used for Hebrew
+ * Masoretic Bibles, where splitting a letter would sever combining niqqud and cantillation marks).
+ * Keeps the word a single clickable `.w` token and has zero visual effect in Critical Edition mode.
+ */
+export function decorateOpeningWord(
+  textEl: HTMLElement,
+  options: { selector: string },
+): void {
+  const target = textEl.querySelector<HTMLElement>(`.row[data-ord="0"] .col.source ${options.selector}`);
+  if (!target || target.querySelector(".ms-init-word")) return;
+  const firstWord = target.querySelector<HTMLElement>(".w");
+  if (!firstWord) return;
+  firstWord.classList.add("ms-init-word");
+}
+
 /** Renders an expandable `<details class="hist-figure">` panel for a historical diagram, map, or manuscript plate. */
 export function renderHistoricalFigureHtml(fig: HistoricalFigureSpec, inline: boolean): string {
   const monoCls = fig.kind === "monochrome" ? " is-mono" : "";

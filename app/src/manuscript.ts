@@ -51,6 +51,14 @@ const READER_META: Readonly<Record<string, ReaderEntryMeta>> = {
     unitLabel: "text",
     load: async () => (await import("./manuscript/sanskrit")).sanskritEditions.upanishads,
   },
+  vulgate: {
+    unitLabel: "book",
+    load: async () => (await import("./manuscript/vulgate")).vulgateEdition,
+  },
+  tanakh: {
+    unitLabel: "book",
+    load: async () => (await import("./manuscript/tanakh")).tanakhEdition,
+  },
 };
 
 let baseCssPromise: Promise<unknown> | undefined;

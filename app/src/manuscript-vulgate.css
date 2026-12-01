@@ -1,0 +1,334 @@
+/* Latin Vulgate Manuscript Mode — Carolingian & High Gothic illuminated Bible codex:
+   aged calfskin vellum, cinnabar vermilion, abbey Psalter emerald, prophetic porphyry,
+   Gospel lapis ultramarine & gold leaf, and Patmos Apocalypse crimson-indigo.
+   Reuses bundled IM Fell English & Uncial Antiqua WOFF2 faces (0 new font deps).
+   Structural layout lives in manuscript-base.css. */
+
+@font-face {
+  font-family: "IM Fell English";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("@fontsource/im-fell-english/files/im-fell-english-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "IM Fell English";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url("@fontsource/im-fell-english/files/im-fell-english-latin-400-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Uncial Antiqua";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("@fontsource/uncial-antiqua/files/uncial-antiqua-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* ------------------------------------------------------------------ Vellum & Canonical Pigment Realms */
+:root[data-manuscript="vulgate"] {
+  --ms-display: "IM Fell English", "EB Garamond Variable", Georgia, serif;
+  --ms-uncial: "Uncial Antiqua", "IM Fell English", Georgia, serif;
+  --ms-rubric: #91271f;
+  --ms-illum: #91271f;
+  --ms-illum-2: #9d7021;
+  --ms-chap-alt: #224574;
+  --ms-grain-opacity: 0.035;
+  --ms-plate-sepia: 0.28;
+  --ms-plate-contrast: 1.07;
+
+  /* Default / Pentateuch & Histories: warm calfskin vellum, cinnabar vermilion & burnished gold */
+  --bg: #f5eee0;
+  --surface: #ede3cf;
+  --surface-2: #e3d6bc;
+  --fg: #1f1913;
+  --muted: #5d5043;
+  --faint: #897a68;
+  --border: #d8cab0;
+  --rule: #bda987;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(145 39 31 / 0.09);
+  --accent-line: rgb(145 39 31 / 0.44);
+  --mark-learning: #9d7021;
+  --hit: #edd999;
+  --ok: #2c6043;
+  --err: #91271f;
+}
+
+/* Psalter & Wisdom Books: abbey emerald-verdigris & leaf gold */
+:root[data-manuscript="vulgate"][data-realm="wisdom"],
+:root[data-manuscript="vulgate"] [data-realm="wisdom"] {
+  --ms-rubric: #8f2c22;
+  --ms-illum: #245a49;
+  --ms-illum-2: #a3771f;
+  --ms-chap-alt: #245a49;
+  --bg: #f4f1e4;
+  --surface: #ebe6d3;
+  --surface-2: #e0d9bf;
+  --border: #d5cdb5;
+  --rule: #b7ad8e;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(36 90 73 / 0.095);
+  --accent-line: rgb(36 90 73 / 0.42);
+}
+
+/* The Prophets: rubricated porphyry-burgundy & antique gold */
+:root[data-manuscript="vulgate"][data-realm="prophets"],
+:root[data-manuscript="vulgate"] [data-realm="prophets"] {
+  --ms-rubric: #8d2922;
+  --ms-illum: #742333;
+  --ms-illum-2: #9b6e26;
+  --ms-chap-alt: #2b456b;
+  --bg: #f5efe4;
+  --surface: #ece3d4;
+  --surface-2: #e1d5c1;
+  --border: #d7c9b6;
+  --rule: #bba88e;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(116 35 51 / 0.095);
+  --accent-line: rgb(116 35 51 / 0.44);
+}
+
+/* Four Gospels, Acts & Epistles: Carolingian lapis ultramarine, gold leaf & cinnabar rubrics */
+:root[data-manuscript="vulgate"][data-realm="gospels"],
+:root[data-manuscript="vulgate"] [data-realm="gospels"] {
+  --ms-rubric: #942820;
+  --ms-illum: #204274;
+  --ms-illum-2: #a67a20;
+  --ms-chap-alt: #204274;
+  --bg: #f6f2e6;
+  --surface: #eee7d5;
+  --surface-2: #e4dac2;
+  --border: #d7ceba;
+  --rule: #bcaf91;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(32 66 116 / 0.09);
+  --accent-line: rgb(32 66 116 / 0.42);
+}
+
+/* Apocalypse of John: Patmos crimson-vermilion & nocturnal indigo */
+:root[data-manuscript="vulgate"][data-realm="apocalypse"],
+:root[data-manuscript="vulgate"] [data-realm="apocalypse"] {
+  --ms-rubric: #9b2420;
+  --ms-illum: #9b2420;
+  --ms-illum-2: #2a3e72;
+  --ms-chap-alt: #2a3e72;
+  --bg: #f4eee4;
+  --surface: #ebe1d3;
+  --surface-2: #dfd2be;
+  --border: #d4c5b2;
+  --rule: #b8a38c;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(155 36 32 / 0.1);
+  --accent-line: rgb(155 36 32 / 0.46);
+}
+
+/* ------------------------------------------------------------------ Candlelit Scriptorium Dark Modes */
+:root[data-theme="dark"][data-manuscript="vulgate"] {
+  --ms-rubric: #de6f5e;
+  --ms-illum: #de6f5e;
+  --ms-illum-2: #dbb45e;
+  --ms-chap-alt: #82ace0;
+  --ms-plate-dark-sepia: 0.34;
+
+  --bg: #161310;
+  --surface: #1f1a15;
+  --surface-2: #29221b;
+  --fg: #ede4d4;
+  --muted: #a99d8b;
+  --faint: #786c5c;
+  --border: #342b22;
+  --rule: #4c3e30;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(222 111 94 / 0.14);
+  --accent-line: rgb(222 111 94 / 0.48);
+  --mark-learning: #dbb45e;
+  --hit: #55461f;
+  --ok: #6db086;
+  --err: #e07868;
+}
+
+:root[data-theme="dark"][data-manuscript="vulgate"][data-realm="wisdom"],
+:root[data-theme="dark"][data-manuscript="vulgate"] [data-realm="wisdom"] {
+  --ms-rubric: #dc7260;
+  --ms-illum: #72bd9d;
+  --ms-illum-2: #dfb962;
+  --ms-chap-alt: #72bd9d;
+  --bg: #121714;
+  --surface: #19201c;
+  --surface-2: #222b25;
+  --border: #2b3830;
+  --rule: #405347;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(114 189 157 / 0.14);
+  --accent-line: rgb(114 189 157 / 0.46);
+}
+
+:root[data-theme="dark"][data-manuscript="vulgate"][data-realm="prophets"],
+:root[data-theme="dark"][data-manuscript="vulgate"] [data-realm="prophets"] {
+  --ms-rubric: #dc7163;
+  --ms-illum: #d47b90;
+  --ms-illum-2: #d8b260;
+  --ms-chap-alt: #89add8;
+  --bg: #171215;
+  --surface: #20191d;
+  --surface-2: #2a2126;
+  --border: #392c33;
+  --rule: #523f49;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(212 123 144 / 0.14);
+  --accent-line: rgb(212 123 144 / 0.46);
+}
+
+:root[data-theme="dark"][data-manuscript="vulgate"][data-realm="gospels"],
+:root[data-theme="dark"][data-manuscript="vulgate"] [data-realm="gospels"] {
+  --ms-rubric: #de7160;
+  --ms-illum: #83aee4;
+  --ms-illum-2: #e2be68;
+  --ms-chap-alt: #83aee4;
+  --bg: #12161d;
+  --surface: #181e28;
+  --surface-2: #212936;
+  --border: #2b3547;
+  --rule: #404f69;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(131 174 228 / 0.14);
+  --accent-line: rgb(131 174 228 / 0.46);
+}
+
+:root[data-theme="dark"][data-manuscript="vulgate"][data-realm="apocalypse"],
+:root[data-theme="dark"][data-manuscript="vulgate"] [data-realm="apocalypse"] {
+  --ms-rubric: #e37262;
+  --ms-illum: #e37262;
+  --ms-illum-2: #8aaee6;
+  --ms-chap-alt: #8aaee6;
+  --bg: #151217;
+  --surface: #1e1921;
+  --surface-2: #28212c;
+  --border: #362c3d;
+  --rule: #4f4059;
+  --accent: var(--ms-illum);
+  --accent-soft: rgb(227 114 98 / 0.15);
+  --accent-line: rgb(227 114 98 / 0.48);
+}
+
+/* ------------------------------------------------------------------ Vulgate Gothic Bookcraft */
+:root[data-manuscript="vulgate"] .work-colophon-kicker::before,
+:root[data-manuscript="vulgate"] .ms-cantica-rubric::before,
+:root[data-manuscript="vulgate"] .dict h4::before,
+:root[data-manuscript="vulgate"] .dict h2::before {
+  content: "¶ ";
+  color: var(--ms-rubric);
+  opacity: 0.85;
+}
+:root[data-manuscript="vulgate"] .outline-works a[aria-current="page"]::before {
+  content: "✠ ";
+  font-size: 0.72em;
+  color: var(--ms-illum-2);
+}
+:root[data-manuscript="vulgate"] .toc-title,
+:root[data-manuscript="vulgate"] .work-foot {
+  font-family: var(--ms-display);
+}
+:root[data-manuscript="vulgate"] .toc-title {
+  font-size: 1.06rem;
+}
+
+/* Chapter-opening rubrication across Bible chapters (rows ending in .1 after row 0) */
+:root[data-manuscript="vulgate"] .row[data-cite$=".1"]:not([data-ord="0"]) {
+  margin-top: 0.9rem;
+  padding-top: 0.85rem;
+  border-top: 3px double color-mix(in srgb, var(--ms-illum) 36%, var(--rule));
+}
+:root[data-manuscript="vulgate"] .row[data-cite$=".1"]:not([data-ord="0"]) .row-gutter .cite {
+  color: var(--ms-rubric);
+  font-weight: 600;
+  font-style: normal;
+}
+:root[data-manuscript="vulgate"] .row[data-cite$=".1"]:not([data-ord="0"]) .row-gutter .cite::before {
+  content: "¶ ";
+  color: var(--ms-chap-alt);
+  font-weight: 400;
+}
+
+/* Illuminated Uncial Opening Drop-Cap (row ord=0) */
+:root[data-manuscript="vulgate"] .row[data-ord="0"] .col.source::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+:root[data-manuscript="vulgate"] .ms-init-punct {
+  float: left;
+  font-family: var(--ms-display);
+  font-size: 1.05rem;
+  line-height: 1.2;
+  color: var(--ms-rubric);
+  margin: 0.18rem 0.16rem 0 -0.45rem;
+}
+:root[data-manuscript="vulgate"] .ms-init {
+  float: left;
+  position: relative;
+  margin: 0.14rem 0.48rem 0.1rem 0;
+  line-height: 1;
+}
+:root[data-manuscript="vulgate"] .ms-init-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.95rem;
+  height: 2.95rem;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--ms-illum) 11%, var(--bg));
+  border: 1.5px solid var(--ms-illum);
+  box-shadow:
+    inset 0 0 0 2.5px var(--bg),
+    inset 0 0 0 3.5px color-mix(in srgb, var(--ms-illum-2) 72%, var(--ms-illum));
+}
+:root[data-manuscript="vulgate"] .ms-init-letter {
+  font-family: var(--ms-uncial);
+  font-size: 2rem;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--ms-illum);
+  transform: translateY(0.03em);
+}
+:root[data-manuscript="vulgate"] .ms-init-filigree {
+  position: absolute;
+  left: -14px;
+  top: -8px;
+  width: 14px;
+  height: 68px;
+  color: var(--ms-rubric);
+  pointer-events: none;
+}
+
+/* Glossa Ordinaria apparatus headings */
+:root[data-manuscript="vulgate"] .scholia-head h2 {
+  font-family: var(--ms-display);
+  font-weight: 400;
+  font-size: 1.42rem;
+}
+:root[data-manuscript="vulgate"] .an .lemma {
+  font-family: var(--ms-display);
+  font-weight: 400;
+  font-size: 1.34rem;
+}
+:root[data-manuscript="vulgate"] .dict h4,
+:root[data-manuscript="vulgate"] .dict h2 {
+  font-family: var(--ms-display);
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 760px) {
+  :root[data-manuscript="vulgate"] .ms-init-filigree { display: none; }
+  :root[data-manuscript="vulgate"] .ms-init-punct { margin-left: 0; }
+}
+@media (max-width: 600px) {
+  :root[data-manuscript="vulgate"] .ms-init { margin-right: 0.4rem; }
+  :root[data-manuscript="vulgate"] .ms-init-box { width: 2.55rem; height: 2.55rem; }
+  :root[data-manuscript="vulgate"] .ms-init-letter { font-size: 1.76rem; }
+}
