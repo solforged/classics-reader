@@ -36,14 +36,38 @@ const kalidasa: Collection = {
   })),
 };
 
-const COLLECTIONS: readonly Collection[] = [kalidasa];
+const bhartrhari: Collection = {
+  info: {
+    id: "bhartrhari",
+    title: "Bhartṛhari",
+    subtitle: "Nītiśataka · the hundred verses on conduct",
+    notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
+  },
+  groups: ["Śatakatraya"],
+  credits: "",
+  works: [{
+    slug: "nitisataka",
+    abbr: "Nīti.",
+    title: "Nītiśataka",
+    english: "The hundred verses on conduct",
+    summary: "The first of Bhartṛhari’s three centuries: single-stanza poems on fools and the learned, pride and " +
+      "honour, wealth and its servants, friends and villains, fate and effort, and the conduct of the good.",
+    collection: "bhartrhari",
+    group: "Śatakatraya",
+    levels: [{ name: "Verse" }],
+    sources: SOURCES,
+  }],
+};
+
+const COLLECTIONS: readonly Collection[] = [kalidasa, bhartrhari];
 
 export const site: ReaderSite = {
   id: "sanskrit",
   name: "Classical Sanskrit",
   shortName: "Sanskrit",
-  eyebrow: "Kālidāsa",
-  lede: "Classical Sanskrit poetry with facing English: Kālidāsa’s <i>Meghadūta</i>, the cloud messenger. " +
+  eyebrow: "Kālidāsa · Bhartṛhari",
+  lede: "Classical Sanskrit poetry with facing English: Kālidāsa’s <i>Meghadūta</i>, the cloud messenger, and " +
+    "Bhartṛhari’s <i>Nītiśataka</i>, a hundred verses on worldly wisdom. " +
     "Click any Sanskrit word for its lemma, grammar and dictionary entry, including the words joined by sandhi or in compounds. " +
     "The English is the reader’s own AI-assisted draft, awaiting review.",
   credits: "Sanskrit text, annotation and primary dictionary: Oliver Hellwig, Digital Corpus of Sanskrit (2010–2024), " +

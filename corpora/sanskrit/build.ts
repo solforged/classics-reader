@@ -59,13 +59,14 @@ function pieces(tokens: readonly DcsToken[], table: AnalysisTable): Piece[] {
 }
 
 /**
- * The written form of a word DCS leaves without one ("_"), the last member of a compound, by "sentence:word": the
- * compound's written token ends in it. Every entry must be used.
+ * The written form of a word DCS leaves without one ("_"), a member of a compound or of a token sandhi joins, by
+ * "sentence:word": the written token contains it. Every entry must be used.
  */
 const FORM_REPAIRS: Readonly<Record<string, string>> = {
   "387038:6": "muṣām", // kundakṣepānugamadhukaraśrīmuṣām, Megh. 1.51
   "387112:8": "bhāsam", // alpālpabhāsaṃ, Megh. 2.21
   "387152:11": "vipadām", // sulabhavipadāṃ, Megh. 2.41
+  "573515:10": "niḥsīmānaḥ", // niḥsīmānaścaritravibhūtayaḥ, Nīti. 46
 };
 const repaired = new Set<string>();
 
