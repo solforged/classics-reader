@@ -1,0 +1,2812 @@
+# generator = UDPipe 2, https://lindat.mff.cuni.cz/services/udpipe
+# udpipe_model = russian-syntagrus-ud-2.17-251125
+# udpipe_model_licence = CC BY-NC-SA
+# unit = t9-3
+# par = 52
+# sent_id = t9-3-p52-s1
+# text = Нам приходилось уже много раз пользоваться понятиями об организационном прогрессе и регрессе.
+1	Нам	мы	PRON	_	Case=Dat|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	приходилось	приходиться	VERB	_	Aspect=Imp|Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Mid	_	_	_	_
+3	уже	уже	ADV	_	Degree=Pos	_	_	_	_
+4	много	много	NUM	_	Case=Acc|NumForm=Word|NumType=Card	_	_	_	_
+5	раз	раз	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+6	пользоваться	пользоваться	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Mid	_	_	_	_
+7	понятиями	понятие	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Plur	_	_	_	_
+8	об	об	ADP	_	_	_	_	_	_
+9	организационном	организационный	ADJ	_	Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+10	прогрессе	прогресс	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+11	и	и	CCONJ	_	_	_	_	_	_
+12	регрессе	регресс	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 52
+# sent_id = t9-3-p52-s2
+# text = Смысл их, вообще говоря, жизненно понятен и привычен для нас; поэтому было возможно пока обходиться без более точного их исследования и определения.
+1	Смысл	смысл	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	их	их	DET	_	Poss=Yes|PronType=Prs	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	вообще	вообще	ADV	_	Degree=Pos	_	_	_	_
+5	говоря	говорить	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Act	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	жизненно	жизненно	ADV	_	Degree=Pos	_	_	_	_
+8	понятен	понятный	ADJ	_	Degree=Pos|Gender=Masc|Number=Sing|Variant=Short	_	_	_	_
+9	и	и	CCONJ	_	_	_	_	_	_
+10	привычен	привычный	ADJ	_	Degree=Pos|Gender=Masc|Number=Sing|Variant=Short	_	_	_	_
+11	для	для	ADP	_	_	_	_	_	_
+12	нас	мы	PRON	_	Case=Gen|Number=Plur|Person=1|PronType=Prs	_	_	_	SpaceAfter=No
+13	;	;	PUNCT	_	_	_	_	_	_
+14	поэтому	поэтому	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+15	было	быть	AUX	_	Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+16	возможно	возможный	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	_
+17	пока	пока	ADV	_	Degree=Pos	_	_	_	_
+18	обходиться	обходиться	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Mid	_	_	_	_
+19	без	без	ADP	_	_	_	_	_	_
+20	более	более	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+21	точного	точный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+22	их	они	PRON	_	Case=Gen|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+23	исследования	исследование	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+24	и	и	CCONJ	_	_	_	_	_	_
+25	определения	определение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 52
+# sent_id = t9-3-p52-s3
+# text = Но то и другое необходимо для научно-объективной оценки тектологических актов, бесконечная цепь которых образует эволюцию мира.
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	то	то	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+3	и	и	CCONJ	_	_	_	_	_	_
+4	другое	другой	DET	_	Case=Nom|Gender=Neut|Number=Sing|PronType=Tot	_	_	_	_
+5	необходимо	необходимый	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	_
+6	для	для	ADP	_	_	_	_	_	_
+7	научно-объективной	научно-объективный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+8	оценки	оценка	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+9	тектологических	тектологический	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+10	актов	акт	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	бесконечная	бесконечный	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+13	цепь	цепь	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+14	которых	который	DET	_	Case=Gen|Number=Plur|PronType=Rel	_	_	_	_
+15	образует	образовывать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+16	эволюцию	эволюция	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+17	мира	мир	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = t9-3
+# par = 53
+# sent_id = t9-3-p53-s1
+# text = Все обычные человеческие оценки с точки зрения добра, красоты, истины, т. е. оценки моральные, эстетические, познавательные, имеют одну общую основу: все они представляют организационные оценки.
+1	Все	весь	DET	_	Case=Nom|Number=Plur|PronType=Tot	_	_	_	_
+2	обычные	обычный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+3	человеческие	человеческий	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+4	оценки	оценка	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+5	с	с	ADP	_	_	_	_	_	_
+6	точки	точка	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+7	зрения	зрение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+8	добра	добро	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	красоты	красота	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	истины	истина	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	т.	то	PRON	_	Animacy=Inan|Case=Nom|ExtPos=CCONJ|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+15	е.	быть	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+16	оценки	оценка	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+17	моральные	моральный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	эстетические	эстетический	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	познавательные	познавательный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	имеют	иметь	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+24	одну	один	NUM	_	Case=Acc|Gender=Fem|Number=Sing|NumForm=Word|NumType=Card	_	_	_	_
+25	общую	общий	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+26	основу	основа	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+27	:	:	PUNCT	_	_	_	_	_	_
+28	все	весь	DET	_	Case=Nom|Number=Plur|PronType=Tot	_	_	_	_
+29	они	они	PRON	_	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+30	представляют	представлять	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+31	организационные	организационный	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+32	оценки	оценка	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+33	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 53
+# sent_id = t9-3-p53-s2
+# text = За их фетишизированной формой, затемняющей этот их характер для индивидуалистического сознания, скрывается вопрос об уровне социально-жизненной организованности.
+1	За	за	ADP	_	_	_	_	_	_
+2	их	их	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+3	фетишизированной	фетишизированный	ADJ	_	Aspect=Perf|Case=Ins|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+4	формой	форма	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	затемняющей	затемнять	VERB	_	Aspect=Imp|Case=Ins|Gender=Fem|Number=Sing|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+7	этот	этот	DET	_	Case=Acc|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+8	их	их	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+9	характер	характер	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+10	для	для	ADP	_	_	_	_	_	_
+11	индивидуалистического	индивидуалистический	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+12	сознания	сознание	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	скрывается	скрываться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+15	вопрос	вопрос	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+16	об	об	ADP	_	_	_	_	_	_
+17	уровне	уровень	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+18	социально	социальный	ADJ	_	Degree=Pos	_	_	_	SpaceAfter=No
+19	-	-	PUNCT	_	_	_	_	_	SpaceAfter=No
+20	жизненной	жизненный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+21	организованности	организованность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 53
+# sent_id = t9-3-p53-s3
+# text = Так, нравственно лучшим признается то, что повышает организованность коллективной жизни в сфере дегрессивных норм поведения людей; «прекрасным» — то, что повышает ее в сфере мировосприятия, «истинным» — в сфере систематизации опыта.
+1	Так	так	ADV	_	Degree=Pos|PronType=Dem	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	нравственно	нравственно	ADV	_	Degree=Pos	_	_	_	_
+4	лучшим	лучший	ADJ	_	Case=Ins|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+5	признается	признавать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+6	то	то	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	что	что	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+9	повышает	повышать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+10	организованность	организованность	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+11	коллективной	коллективный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+12	жизни	жизнь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+13	в	в	ADP	_	_	_	_	_	_
+14	сфере	сфера	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+15	дегрессивных	дегрессивный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+16	норм	норма	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+17	поведения	поведение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+18	людей	человек	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+19	;	;	PUNCT	_	_	_	_	_	_
+20	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+21	прекрасным	прекрасный	ADJ	_	Case=Ins|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+22	»	»	PUNCT	_	_	_	_	_	_
+23	—	—	PUNCT	_	_	_	_	_	_
+24	то	то	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	что	что	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+27	повышает	повышать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+28	ее	она	PRON	_	Case=Acc|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+29	в	в	ADP	_	_	_	_	_	_
+30	сфере	сфера	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+31	мировосприятия	мировосприятие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	_	_	_	_	_	_
+33	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+34	истинным	истинный	ADJ	_	Case=Ins|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+35	»	»	PUNCT	_	_	_	_	_	_
+36	—	—	PUNCT	_	_	_	_	_	_
+37	в	в	ADP	_	_	_	_	_	_
+38	сфере	сфера	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+39	систематизации	систематизация	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+40	опыта	опыт	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+41	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 53
+# sent_id = t9-3-p53-s4
+# text = Всюду оценки по существу сводятся к более или менее грубому, приблизительному и смутно выраженному количественному сравнению организованности, так сказать, ее «измерению» теми или иными, шаблонными и неточными масштабами.
+1	Всюду	всюду	ADV	_	Degree=Pos|PronType=Tot	_	_	_	_
+2	оценки	оценка	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+3	по	по	ADP	_	_	_	_	_	_
+4	существу	существо	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+5	сводятся	сводиться	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+6	к	к	ADP	_	_	_	_	_	_
+7	более	более	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+8	или	или	CCONJ	_	_	_	_	_	_
+9	менее	менее	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+10	грубому	грубый	ADJ	_	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	приблизительному	приблизительный	ADJ	_	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+13	и	и	CCONJ	_	_	_	_	_	_
+14	смутно	смутно	ADV	_	Degree=Pos	_	_	_	_
+15	выраженному	выраженный	VERB	_	Aspect=Perf|Case=Dat|Gender=Neut|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+16	количественному	количественный	ADJ	_	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+17	сравнению	сравнение	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+18	организованности	организованность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	так	так	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+21	сказать	сказать	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	ее	ее	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+24	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+25	измерению	измерение	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+26	»	»	PUNCT	_	_	_	_	_	_
+27	теми	тот	DET	_	Case=Ins|Number=Plur|PronType=Dem	_	_	_	_
+28	или	или	CCONJ	_	_	_	_	_	_
+29	иными	иной	DET	_	Case=Ins|Number=Plur|PronType=Tot	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	_	_	_	_	_	_
+31	шаблонными	шаблонный	ADJ	_	Case=Ins|Degree=Pos|Number=Plur	_	_	_	_
+32	и	и	CCONJ	_	_	_	_	_	_
+33	неточными	неточный	ADJ	_	Case=Ins|Degree=Pos|Number=Plur	_	_	_	_
+34	масштабами	масштаб	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+35	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 53
+# sent_id = t9-3-p53-s5
+# text = И потому все они должны освещаться научно-организационным исследованием, а по мере развития и замещаться научно-организационными оценками.
+1	И	и	CCONJ	_	_	_	_	_	_
+2	потому	потому	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+3	все	весь	DET	_	Case=Nom|Number=Plur|PronType=Tot	_	_	_	_
+4	они	они	PRON	_	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+5	должны	должен	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	_
+6	освещаться	освещать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Pass	_	_	_	_
+7	научно-организационным	научно-организационный	ADJ	_	Case=Ins|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+8	исследованием	исследование	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	а	а	CCONJ	_	_	_	_	_	_
+11	по	по	ADP	_	ExtPos=ADP	_	_	_	_
+12	мере	мера	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+13	развития	развитие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+14	и	и	PART	_	_	_	_	_	_
+15	замещаться	замещаться	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Pass	_	_	_	_
+16	научно-организационными	научно-организационный	ADJ	_	Case=Ins|Degree=Pos|Number=Plur	_	_	_	_
+17	оценками	оценка	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = t9-3
+# par = 54
+# sent_id = t9-3-p54-s1
+# text = Простейшие критерии для них мы уже наметили, когда рассматривали вопросы о количественной и структурной устойчивости.
+1	Простейшие	простейший	ADJ	_	Animacy=Inan|Case=Acc|Degree=Sup|Number=Plur	_	_	_	_
+2	критерии	критерий	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+3	для	для	ADP	_	_	_	_	_	_
+4	них	они	PRON	_	Case=Gen|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+5	мы	мы	PRON	_	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+6	уже	уже	ADV	_	Degree=Pos	_	_	_	_
+7	наметили	наметить	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	когда	когда	SCONJ	_	_	_	_	_	_
+10	рассматривали	рассматривать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+11	вопросы	вопрос	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+12	о	о	ADP	_	_	_	_	_	_
+13	количественной	количественный	ADJ	_	Case=Loc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+14	и	и	CCONJ	_	_	_	_	_	_
+15	структурной	структурный	ADJ	_	Case=Loc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+16	устойчивости	устойчивость	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 54
+# sent_id = t9-3-p54-s2
+# text = Организованность повышается количественно тогда, когда в рамках данной формы, при данной ее структуре объединяется, накопляется более значительная сумма элементов-активностей, например когда масса туманности или планеты возрастает за счет материала из окружающих пространств.
+1	Организованность	организованность	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	повышается	повышаться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+3	количественно	количественно	ADV	_	Degree=Pos	_	_	_	_
+4	тогда	тогда	ADV	_	Degree=Pos|PronType=Dem	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	когда	когда	ADV	_	Degree=Pos|PronType=Rel	_	_	_	_
+7	в	в	ADP	_	_	_	_	_	_
+8	рамках	рамка	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Plur	_	_	_	_
+9	данной	данный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+10	формы	форма	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	при	при	ADP	_	_	_	_	_	_
+13	данной	данный	ADJ	_	Case=Loc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+14	ее	ее	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+15	структуре	структура	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+16	объединяется	объединять	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	накопляется	накоплять	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+19	более	более	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+20	значительная	значительный	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+21	сумма	сумма	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+22	элементов	элемент	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+23	-	-	PUNCT	_	_	_	_	_	SpaceAfter=No
+24	активностей	активность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	например	например	ADV	_	Degree=Pos	_	_	_	_
+27	когда	когда	SCONJ	_	_	_	_	_	_
+28	масса	масса	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+29	туманности	туманность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+30	или	или	CCONJ	_	_	_	_	_	_
+31	планеты	планета	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+32	возрастает	возрастать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+33	за	за	ADP	_	ExtPos=ADP	_	_	_	_
+34	счет	счет	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+35	материала	материал	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+36	из	из	ADP	_	_	_	_	_	_
+37	окружающих	окружать	VERB	_	Aspect=Imp|Case=Gen|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+38	пространств	пространство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+39	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 54
+# sent_id = t9-3-p54-s3
+# text = Структурно организованность повышается тогда, когда в рамках системы ее активность соединяется с меньшими дезингрессиями, например когда в механизме уменьшаются вредные трения частей, когда увеличивается коэффициент использования энергии, т. е. становятся меньше ее бесплодные затраты.
+1	Структурно	структурно	ADV	_	Degree=Pos	_	_	_	_
+2	организованность	организованность	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+3	повышается	повышаться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+4	тогда	тогда	ADV	_	Degree=Pos|PronType=Dem	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	когда	когда	ADV	_	Degree=Pos|PronType=Rel	_	_	_	_
+7	в	в	ADP	_	_	_	_	_	_
+8	рамках	рамка	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Plur	_	_	_	_
+9	системы	система	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+10	ее	ее	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+11	активность	активность	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+12	соединяется	соединяться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+13	с	с	ADP	_	_	_	_	_	_
+14	меньшими	меньший	ADJ	_	Case=Ins|Degree=Pos|Number=Plur	_	_	_	_
+15	дезингрессиями	дезингрессия	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	например	например	ADV	_	Degree=Pos	_	_	_	_
+18	когда	когда	SCONJ	_	_	_	_	_	_
+19	в	в	ADP	_	_	_	_	_	_
+20	механизме	механизм	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+21	уменьшаются	уменьшаться	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+22	вредные	вредный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+23	трения	трение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	_	_	_	_
+24	частей	часть	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	когда	когда	SCONJ	_	_	_	_	_	_
+27	увеличивается	увеличиваться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+28	коэффициент	коэффициент	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+29	использования	использование	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+30	энергии	энергия	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+31	,	,	PUNCT	_	_	_	_	_	_
+32	т.	то	PRON	_	Animacy=Inan|Case=Nom|ExtPos=CCONJ|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+33	е.	быть	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+34	становятся	становиться	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+35	меньше	мало	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+36	ее	ее	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+37	бесплодные	бесплодный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+38	затраты	затрата	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+39	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = t9-3
+# par = 55
+# sent_id = t9-3-p55-s1
+# text = Мы также знаем, что количественное повышение организованности может идти рядом со структурным ее понижением, и обратно.
+1	Мы	мы	PRON	_	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	также	также	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+3	знаем	знать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	что	что	SCONJ	_	_	_	_	_	_
+6	количественное	количественный	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+7	повышение	повышение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+8	организованности	организованность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+9	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+10	идти	идти	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+11	рядом	рядом	ADV	_	Degree=Pos	_	_	_	_
+12	со	с	ADP	_	_	_	_	_	_
+13	структурным	структурный	ADJ	_	Case=Ins|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+14	ее	ее	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+15	понижением	понижение	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	и	и	CCONJ	_	_	_	_	_	_
+18	обратно	обратно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 55
+# sent_id = t9-3-p55-s2
+# text = Практически та или другая сторона перевешивает, и вопрос о «регрессе» или «прогрессе» решается принципиально просто.
+1	Практически	практически	ADV	_	Degree=Pos	_	_	_	_
+2	та	тот	DET	_	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+3	или	или	CCONJ	_	_	_	_	_	_
+4	другая	другой	DET	_	Case=Nom|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+5	сторона	сторона	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+6	перевешивает	перевешивать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	и	и	CCONJ	_	_	_	_	_	_
+9	вопрос	вопрос	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+10	о	о	ADP	_	_	_	_	_	_
+11	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+12	регрессе	регресс	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+13	»	»	PUNCT	_	_	_	_	_	_
+14	или	или	CCONJ	_	_	_	_	_	_
+15	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+16	прогрессе	прогресс	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+17	»	»	PUNCT	_	_	_	_	_	_
+18	решается	решать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+19	принципиально	принципиально	ADV	_	Degree=Pos	_	_	_	_
+20	просто	просто	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 55
+# sent_id = t9-3-p55-s3
+# text = Для наглядности берем иллюстрацию.
+1	Для	для	ADP	_	_	_	_	_	_
+2	наглядности	наглядность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+3	берем	брать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+4	иллюстрацию	иллюстрация	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 55
+# sent_id = t9-3-p55-s4
+# text = Профессор М. Рингельман сделал ряд опытов, чтобы определить реальные изменения организованности в сотрудничестве при увеличении числа участников, — «если несколько человек стремятся совместными усилиями преодолеть препятствие»; к сожалению, не было указано, какое именно, — хотя, несомненно, соотношения в каждом данном случае зависят и от характера работы, и от способов координации сил для нее.
+1	Профессор	профессор	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	М.	М	PROPN	_	Abbr=Yes|NameType=Giv	_	_	_	_
+3	Рингельман	Рингельман	PROPN	_	Animacy=Anim|Case=Nom|Gender=Masc|NameType=Sur|Number=Sing	_	_	_	_
+4	сделал	сделать	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+5	ряд	ряд	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+6	опытов	опыт	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	чтобы	чтобы	SCONJ	_	Mood=Cnd	_	_	_	_
+9	определить	определить	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+10	реальные	реальный	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+11	изменения	изменение	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Plur	_	_	_	_
+12	организованности	организованность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+13	в	в	ADP	_	_	_	_	_	_
+14	сотрудничестве	сотрудничество	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+15	при	при	ADP	_	_	_	_	_	_
+16	увеличении	увеличение	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+17	числа	число	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+18	участников	участник	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	—	—	PUNCT	_	_	_	_	_	_
+21	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+22	если	если	SCONJ	_	_	_	_	_	_
+23	несколько	несколько	NUM	_	Case=Nom|NumForm=Word|NumType=Card	_	_	_	_
+24	человек	человек	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+25	стремятся	стремиться	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+26	совместными	совместный	ADJ	_	Case=Ins|Degree=Pos|Number=Plur	_	_	_	_
+27	усилиями	усилие	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Plur	_	_	_	_
+28	преодолеть	преодолеть	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+29	препятствие	препятствие	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+30	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+31	;	;	PUNCT	_	_	_	_	_	_
+32	к	к	ADP	_	_	_	_	_	_
+33	сожалению	сожаление	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+34	,	,	PUNCT	_	_	_	_	_	_
+35	не	не	PART	_	Polarity=Neg	_	_	_	_
+36	было	быть	AUX	_	Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+37	указано	указать	VERB	_	Aspect=Perf|Gender=Neut|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+38	,	,	PUNCT	_	_	_	_	_	_
+39	какое	какой	DET	_	Case=Nom|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+40	именно	именно	PART	_	_	_	_	_	SpaceAfter=No
+41	,	,	PUNCT	_	_	_	_	_	_
+42	—	—	PUNCT	_	_	_	_	_	_
+43	хотя	хотя	SCONJ	_	_	_	_	_	SpaceAfter=No
+44	,	,	PUNCT	_	_	_	_	_	_
+45	несомненно	несомненно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+46	,	,	PUNCT	_	_	_	_	_	_
+47	соотношения	соотношение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	_	_	_	_
+48	в	в	ADP	_	_	_	_	_	_
+49	каждом	каждый	DET	_	Case=Loc|Gender=Masc|Number=Sing|PronType=Tot	_	_	_	_
+50	данном	данный	ADJ	_	Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+51	случае	случай	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+52	зависят	зависеть	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+53	и	и	CCONJ	_	_	_	_	_	_
+54	от	от	ADP	_	_	_	_	_	_
+55	характера	характер	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+56	работы	работа	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+57	,	,	PUNCT	_	_	_	_	_	_
+58	и	и	CCONJ	_	_	_	_	_	_
+59	от	от	ADP	_	_	_	_	_	_
+60	способов	способ	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+61	координации	координация	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+62	сил	сила	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+63	для	для	ADP	_	_	_	_	_	_
+64	нее	она	PRON	_	Case=Gen|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+65	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 55
+# sent_id = t9-3-p55-s5
+# text = Получилась следующая таблица.
+1	Получилась	получиться	VERB	_	Aspect=Perf|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Mid	_	_	_	_
+2	следующая	следующий	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+3	таблица	таблица	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+4	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = t9-3
+# par = 56
+# sent_id = t9-3-p56-s1
+# text = Число участников | Сумма напряжений (эффективная) | Средняя величина полезного действия на 1 человека | Величина потери на 1 человека
+1	Число	число	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+2	участников	участник	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+3	|	|	PUNCT	_	_	_	_	_	_
+4	Сумма	сумма	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+5	напряжений	напряжение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	_
+6	(	(	PUNCT	_	_	_	_	_	SpaceAfter=No
+7	эффективная	эффективный	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+8	)	)	PUNCT	_	_	_	_	_	_
+9	|	|	PUNCT	_	_	_	_	_	_
+10	Средняя	средний	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+11	величина	величина	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+12	полезного	полезный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+13	действия	действие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+14	на	на	ADP	_	_	_	_	_	_
+15	1	1	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+16	человека	человек	NOUN	_	Animacy=Anim|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+17	|	|	PUNCT	_	_	_	_	_	_
+18	Величина	величина	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+19	потери	потеря	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+20	на	на	ADP	_	_	_	_	_	_
+21	1	1	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+22	человека	человек	NOUN	_	Animacy=Anim|Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+
+# unit = t9-3
+# par = 57
+# sent_id = t9-3-p57-s1
+# text = 1 | 100 | 100 | —
+1	1	1	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+2	|	|	PUNCT	_	_	_	_	_	_
+3	100	100	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+4	|	|	PUNCT	_	_	_	_	_	_
+5	100	100	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+6	|	|	PUNCT	_	_	_	_	_	_
+7	—	—	SYM	_	_	_	_	_	SpaceAfter=No
+
+# unit = t9-3
+# par = 58
+# sent_id = t9-3-p58-s1
+# text = 2 | 186 | 93 | 7
+1	2	2	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+2	|	|	PUNCT	_	_	_	_	_	_
+3	186	186	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+4	|	|	PUNCT	_	_	_	_	_	_
+5	93	93	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+6	|	|	PUNCT	_	_	_	_	_	_
+7	7	7	NUM	_	NumForm=Digit|NumType=Card	_	_	_	SpaceAfter=No
+
+# unit = t9-3
+# par = 59
+# sent_id = t9-3-p59-s1
+# text = 3 | 255 | 85 | 15
+1	3	3	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+2	|	|	PUNCT	_	_	_	_	_	_
+3	255	255	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+4	|	|	PUNCT	_	_	_	_	_	_
+5	85	85	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+6	|	|	PUNCT	_	_	_	_	_	_
+7	15	15	NUM	_	NumForm=Digit|NumType=Card	_	_	_	SpaceAfter=No
+
+# unit = t9-3
+# par = 60
+# sent_id = t9-3-p60-s1
+# text = 4 | 308 | 77 | 23
+1	4	4	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+2	|	|	PUNCT	_	_	_	_	_	_
+3	308	308	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+4	|	|	PUNCT	_	_	_	_	_	_
+5	77	77	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+6	|	|	PUNCT	_	_	_	_	_	_
+7	23	23	NUM	_	NumForm=Digit|NumType=Card	_	_	_	SpaceAfter=No
+
+# unit = t9-3
+# par = 61
+# sent_id = t9-3-p61-s1
+# text = 5 | 350 | 70 | 30
+1	5	5	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+2	|	|	PUNCT	_	_	_	_	_	_
+3	350	350	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+4	|	|	PUNCT	_	_	_	_	_	_
+5	70	70	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+6	|	|	PUNCT	_	_	_	_	_	_
+7	30	30	NUM	_	NumForm=Digit|NumType=Card	_	_	_	SpaceAfter=No
+
+# unit = t9-3
+# par = 62
+# sent_id = t9-3-p62-s1
+# text = 6 | 378 | 63 | 37
+1	6	6	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+2	|	|	PUNCT	_	_	_	_	_	_
+3	378	378	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+4	|	|	PUNCT	_	_	_	_	_	_
+5	63	63	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+6	|	|	PUNCT	_	_	_	_	_	_
+7	37	37	NUM	_	NumForm=Digit|NumType=Card	_	_	_	SpaceAfter=No
+
+# unit = t9-3
+# par = 63
+# sent_id = t9-3-p63-s1
+# text = 7 | 392 | 56 | 44
+1	7	7	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+2	|	|	PUNCT	_	_	_	_	_	_
+3	392	392	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+4	|	|	PUNCT	_	_	_	_	_	_
+5	56	56	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+6	|	|	PUNCT	_	_	_	_	_	_
+7	44	44	NUM	_	NumForm=Digit|NumType=Card	_	_	_	SpaceAfter=No
+
+# unit = t9-3
+# par = 64
+# sent_id = t9-3-p64-s1
+# text = 8 | 392 | 49 | 51
+1	8	8	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+2	|	|	PUNCT	_	_	_	_	_	_
+3	392	392	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+4	|	|	PUNCT	_	_	_	_	_	_
+5	49	49	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+6	|	|	PUNCT	_	_	_	_	_	_
+7	51	51	NUM	_	NumForm=Digit|NumType=Card	_	_	_	SpaceAfter=No
+
+# unit = t9-3
+# par = 65
+# sent_id = t9-3-p65-s1
+# text = На уровне 7 человек прогресс количественный уравновешивается регрессом структурным, лишние дезингрессии парализуют прибавленные активности.
+1	На	на	ADP	_	_	_	_	_	_
+2	уровне	уровень	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+3	7	7	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+4	человек	человек	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+5	прогресс	прогресс	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+6	количественный	количественный	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+7	уравновешивается	уравновешивать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+8	регрессом	регресс	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	_
+9	структурным	структурный	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	лишние	лишний	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+12	дезингрессии	дезингрессия	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+13	парализуют	парализовать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+14	прибавленные	прибавить	VERB	_	Animacy=Inan|Aspect=Perf|Case=Acc|Number=Plur|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+15	активности	активность	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 65
+# sent_id = t9-3-p65-s2
+# text = Но уже здесь мы наталкиваемся на усложнение вопроса, вытекающее из соотносительности организации с ее средой, с теми сопротивлениями или «препятствиями», которые ей приходится преодолевать.
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	уже	уже	ADV	_	Degree=Pos	_	_	_	_
+3	здесь	здесь	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+4	мы	мы	PRON	_	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+5	наталкиваемся	наталкиваться	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+6	на	на	ADP	_	_	_	_	_	_
+7	усложнение	усложнение	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+8	вопроса	вопрос	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	вытекающее	вытекать	VERB	_	Aspect=Imp|Case=Acc|Gender=Neut|Number=Sing|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+11	из	из	ADP	_	_	_	_	_	_
+12	соотносительности	соотносительность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+13	организации	организация	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+14	с	с	ADP	_	_	_	_	_	_
+15	ее	ее	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+16	средой	среда	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	с	с	ADP	_	_	_	_	_	_
+19	теми	тот	DET	_	Case=Ins|Number=Plur|PronType=Dem	_	_	_	_
+20	сопротивлениями	сопротивление	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Plur	_	_	_	_
+21	или	или	CCONJ	_	_	_	_	_	_
+22	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+23	препятствиями	препятствие	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+24	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	которые	который	DET	_	Animacy=Inan|Case=Acc|Number=Plur|PronType=Rel	_	_	_	_
+27	ей	она	PRON	_	Case=Dat|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+28	приходится	приходиться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+29	преодолевать	преодолевать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = t9-3
+# par = 66
+# sent_id = t9-3-p66-s1
+# text = Допустим, что таблица относится к работе по уборке камней с сильно засоренного и загроможденного ими участка.
+1	Допустим	допустить	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=1|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	что	что	SCONJ	_	_	_	_	_	_
+4	таблица	таблица	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+5	относится	относиться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+6	к	к	ADP	_	_	_	_	_	_
+7	работе	работа	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+8	по	по	ADP	_	_	_	_	_	_
+9	уборке	уборка	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+10	камней	камень	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+11	с	с	ADP	_	_	_	_	_	_
+12	сильно	сильно	ADV	_	Degree=Pos	_	_	_	_
+13	засоренного	засорить	VERB	_	Aspect=Perf|Case=Gen|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+14	и	и	CCONJ	_	_	_	_	_	_
+15	загроможденного	загромодить	VERB	_	Aspect=Perf|Case=Gen|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+16	ими	они	PRON	_	Case=Ins|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+17	участка	участок	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 66
+# sent_id = t9-3-p66-s2
+# text = Один человек может убирать камни в 100 фунтов, но не более; семь человек уберут и те камни, которые достигают 392 фунтов и которые при разрозненности работников остались бы на месте.
+1	Один	один	NUM	_	Case=Nom|Gender=Masc|Number=Sing|NumForm=Word|NumType=Card	_	_	_	_
+2	человек	человек	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+4	убирать	убирать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+5	камни	камень	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+6	в	в	ADP	_	_	_	_	_	_
+7	100	100	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+8	фунтов	фунт	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	но	но	CCONJ	_	_	_	_	_	_
+11	не	не	PART	_	Polarity=Neg	_	_	_	_
+12	более	более	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	SpaceAfter=No
+13	;	;	PUNCT	_	_	_	_	_	_
+14	семь	семь	NUM	_	Case=Nom|NumForm=Word|NumType=Card	_	_	_	_
+15	человек	человек	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+16	уберут	убрать	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+17	и	и	PART	_	_	_	_	_	_
+18	те	тот	DET	_	Case=Acc|Number=Plur|PronType=Dem	_	_	_	_
+19	камни	камень	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	которые	который	DET	_	Case=Nom|Number=Plur|PronType=Rel	_	_	_	_
+22	достигают	достигать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+23	392	392	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+24	фунтов	фунт	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+25	и	и	CCONJ	_	_	_	_	_	_
+26	которые	который	DET	_	Case=Nom|Number=Plur|PronType=Rel	_	_	_	_
+27	при	при	ADP	_	_	_	_	_	_
+28	разрозненности	разрозненность	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+29	работников	работник	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+30	остались	остаться	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Mid	_	_	_	_
+31	бы	бы	AUX	_	Mood=Cnd	_	_	_	_
+32	на	на	ADP	_	_	_	_	_	_
+33	месте	место	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+34	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 66
+# sent_id = t9-3-p66-s3
+# text = Ясно, что если все камни мелкие, меньше 100 фунтов, то увеличение числа непосредственно объединяемых в общем акте рабочих было бы отнюдь не прогрессом по отношению к их задаче, а только увеличением вредных трений, взаимных помех.
+1	Ясно	ясный	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	что	что	SCONJ	_	_	_	_	_	_
+4	если	если	SCONJ	_	_	_	_	_	_
+5	все	весь	DET	_	Case=Nom|Number=Plur|PronType=Tot	_	_	_	_
+6	камни	камень	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+7	мелкие	мелкий	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	меньше	мало	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+10	100	100	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+11	фунтов	фунт	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	то	то	SCONJ	_	_	_	_	_	_
+14	увеличение	увеличение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+15	числа	число	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+16	непосредственно	непосредственно	ADV	_	Degree=Pos	_	_	_	_
+17	объединяемых	объединять	VERB	_	Aspect=Imp|Case=Gen|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Pass	_	_	_	_
+18	в	в	ADP	_	_	_	_	_	_
+19	общем	общий	ADJ	_	Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+20	акте	акт	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+21	рабочих	рабочий	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+22	было	быть	AUX	_	Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+23	бы	бы	AUX	_	Mood=Cnd	_	_	_	_
+24	отнюдь	отнюдь	ADV	_	Degree=Pos	_	_	_	_
+25	не	не	PART	_	Polarity=Neg	_	_	_	_
+26	прогрессом	прогресс	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	_
+27	по	по	ADP	_	ExtPos=ADP	_	_	_	_
+28	отношению	отношение	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+29	к	к	ADP	_	_	_	_	_	_
+30	их	их	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+31	задаче	задача	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	_	_	_	_	_	_
+33	а	а	CCONJ	_	_	_	_	_	_
+34	только	только	PART	_	_	_	_	_	_
+35	увеличением	увеличение	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	_	_	_	_
+36	вредных	вредный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+37	трений	трение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+38	,	,	PUNCT	_	_	_	_	_	_
+39	взаимных	взаимный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+40	помех	помеха	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+41	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 66
+# sent_id = t9-3-p66-s4
+# text = Если есть камни до 200 фунтов, то объединять следует не более, как по 3 человека, если до 300 — по 4 и т. д.
+1	Если	если	SCONJ	_	_	_	_	_	_
+2	есть	быть	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+3	камни	камень	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+4	до	до	ADP	_	_	_	_	_	_
+5	200	200	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+6	фунтов	фунт	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	то	то	SCONJ	_	_	_	_	_	_
+9	объединять	объединять	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+10	следует	следовать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+11	не	не	PART	_	Polarity=Neg	_	_	_	_
+12	более	более	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	как	как	SCONJ	_	_	_	_	_	_
+15	по	по	ADP	_	_	_	_	_	_
+16	3	3	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+17	человека	человек	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	если	если	SCONJ	_	_	_	_	_	_
+20	до	до	ADP	_	_	_	_	_	_
+21	300	300	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+22	—	—	PUNCT	_	_	_	_	_	_
+23	по	по	ADP	_	_	_	_	_	_
+24	4	4	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+25	и	и	CCONJ	_	_	_	_	_	_
+26	т.	так	ADV	_	Degree=Pos|ExtPos=NOUN|PronType=Dem	_	_	_	_
+27	д	далее	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+28	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 66
+# sent_id = t9-3-p66-s5
+# text = Как видим, расширение группировки может оцениваться и положительно, и отрицательно, смотря по условиям конкретной практической задачи.
+1	Как	как	SCONJ	_	_	_	_	_	_
+2	видим	видеть	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	расширение	расширение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+5	группировки	группировка	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+6	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+7	оцениваться	оценивать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Pass	_	_	_	_
+8	и	и	CCONJ	_	_	_	_	_	_
+9	положительно	положительно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	и	и	CCONJ	_	_	_	_	_	_
+12	отрицательно	отрицательно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	смотря	смотреть	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Act	_	_	_	_
+15	по	по	ADP	_	_	_	_	_	_
+16	условиям	условие	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+17	конкретной	конкретный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+18	практической	практический	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+19	задачи	задача	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = t9-3
+# par = 67
+# sent_id = t9-3-p67-s1
+# text = Вполне аналогична по способу решения тактическая задача о введении более крупных или более мелких частей на разных боевых участках.
+1	Вполне	вполне	ADV	_	Degree=Pos	_	_	_	_
+2	аналогична	аналогичный	ADJ	_	Degree=Pos|Gender=Fem|Number=Sing|Variant=Short	_	_	_	_
+3	по	по	ADP	_	_	_	_	_	_
+4	способу	способ	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+5	решения	решение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+6	тактическая	тактический	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+7	задача	задача	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+8	о	о	ADP	_	_	_	_	_	_
+9	введении	введение	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+10	более	более	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+11	крупных	крупный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+12	или	или	CCONJ	_	_	_	_	_	_
+13	более	более	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+14	мелких	мелкий	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+15	частей	часть	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+16	на	на	ADP	_	_	_	_	_	_
+17	разных	разный	ADJ	_	Case=Loc|Degree=Pos|Number=Plur	_	_	_	_
+18	боевых	боевой	ADJ	_	Case=Loc|Degree=Pos|Number=Plur	_	_	_	_
+19	участках	участок	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 67
+# sent_id = t9-3-p67-s2
+# text = И того же типа электротехническая задача о включении элементов батареи параллельном и последовательном, в зависимости от внешних и внутренних сопротивлений цепи: включение параллельное здесь соответствует случаю, когда работники действуют параллельно, не сплетая своих усилий в одно коллективное; последовательное соответствует второму случаю, с более высоким в результате напряжением.
+1	И	и	CCONJ	_	_	_	_	_	_
+2	того	тот	DET	_	Case=Gen|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+3	же	же	PART	_	_	_	_	_	_
+4	типа	тип	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+5	электротехническая	электротехнический	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+6	задача	задача	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+7	о	о	ADP	_	_	_	_	_	_
+8	включении	включение	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+9	элементов	элемент	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+10	батареи	батарея	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+11	параллельном	параллельный	ADJ	_	Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+12	и	и	CCONJ	_	_	_	_	_	_
+13	последовательном	последовательный	ADJ	_	Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	в	в	ADP	_	_	_	_	_	_
+16	зависимости	зависимость	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+17	от	от	ADP	_	_	_	_	_	_
+18	внешних	внешний	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+19	и	и	CCONJ	_	_	_	_	_	_
+20	внутренних	внутренний	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+21	сопротивлений	сопротивление	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	_
+22	цепи	цепь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+23	:	:	PUNCT	_	_	_	_	_	_
+24	включение	включение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+25	параллельное	параллельный	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+26	здесь	здесь	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+27	соответствует	соответствовать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+28	случаю	случай	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	_	_	_	_	_	_
+30	когда	когда	SCONJ	_	_	_	_	_	_
+31	работники	работник	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+32	действуют	действовать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+33	параллельно	параллельно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+34	,	,	PUNCT	_	_	_	_	_	_
+35	не	не	PART	_	Polarity=Neg	_	_	_	_
+36	сплетая	сплетать	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Act	_	_	_	_
+37	своих	свой	DET	_	Case=Gen|Number=Plur|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+38	усилий	усилие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	_
+39	в	в	ADP	_	_	_	_	_	_
+40	одно	один	NUM	_	Case=Acc|Gender=Neut|Number=Sing|NumForm=Word|NumType=Card	_	_	_	_
+41	коллективное	коллективный	ADJ	_	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+42	;	;	PUNCT	_	_	_	_	_	_
+43	последовательное	последовательный	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+44	соответствует	соответствовать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+45	второму	второй	ADJ	_	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+46	случаю	случай	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+47	,	,	PUNCT	_	_	_	_	_	_
+48	с	с	ADP	_	_	_	_	_	_
+49	более	более	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+50	высоким	высокий	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+51	в	в	ADP	_	_	_	_	_	_
+52	результате	результат	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+53	напряжением	напряжение	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+54	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = t9-3
+# par = 68
+# sent_id = t9-3-p68-s1
+# text = Но иначе приходится решать задачу, если вместо определенных сопротивлений выступают неопределенные.
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	иначе	иначе	ADV	_	Degree=Pos|PronType=Tot	_	_	_	_
+3	приходится	приходиться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+4	решать	решать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+5	задачу	задача	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	если	если	SCONJ	_	_	_	_	_	_
+8	вместо	вместо	ADP	_	_	_	_	_	_
+9	определенных	определенный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+10	сопротивлений	сопротивление	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	_
+11	выступают	выступать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+12	неопределенные	неопределенный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 68
+# sent_id = t9-3-p68-s2
+# text = Пусть, например, дело идет о той же расчистке почвы от камней, пней и проч., причем известно только то, что условия крайне разнообразны, препятствия имеются самых различных ступеней трудности.
+1	Пусть	пусть	PART	_	_	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	например	например	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	дело	дело	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+6	идет	идти	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+7	о	о	ADP	_	_	_	_	_	_
+8	той	тот	DET	_	Case=Loc|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+9	же	же	PART	_	_	_	_	_	_
+10	расчистке	расчистка	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+11	почвы	почва	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+12	от	от	ADP	_	_	_	_	_	_
+13	камней	камень	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	пней	пень	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+16	и	и	CCONJ	_	_	_	_	_	_
+17	проч.	прочий	DET	_	Abbr=Yes|PronType=Tot	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	причем	причем	CCONJ	_	_	_	_	_	_
+20	известно	известный	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	_
+21	только	только	PART	_	_	_	_	_	_
+22	то	то	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	что	что	SCONJ	_	_	_	_	_	_
+25	условия	условие	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	_	_	_	_
+26	крайне	крайне	ADV	_	Degree=Pos	_	_	_	_
+27	разнообразны	разнообразный	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	_	_	_	_	_	_
+29	препятствия	препятствие	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	_	_	_	_
+30	имеются	иметься	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+31	самых	самый	DET	_	Case=Gen|Number=Plur|PronType=Emp	_	_	_	_
+32	различных	различный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+33	ступеней	ступень	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+34	трудности	трудность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+35	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 68
+# sent_id = t9-3-p68-s3
+# text = Тогда, очевидно, наиболее совершенна та группировка, при которой будет преодолеваться наибольшая доля препятствий, в нашем примере — до величины 392; и расширение коллективов будет прогрессивно до размера 7 человек, дальше чего внутренние дезингрессии перевешивают прибавляющиеся активности.
+1	Тогда	тогда	ADV	_	Degree=Pos|PronType=Dem	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	очевидно	очевидно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	наиболее	наиболее	ADV	_	Degree=Sup|PronType=Tot	_	_	_	_
+6	совершенна	совершенный	ADJ	_	Degree=Pos|Gender=Fem|Number=Sing|Variant=Short	_	_	_	_
+7	та	тот	DET	_	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+8	группировка	группировка	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	при	при	ADP	_	_	_	_	_	_
+11	которой	который	DET	_	Case=Loc|Gender=Fem|Number=Sing|PronType=Rel	_	_	_	_
+12	будет	быть	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+13	преодолеваться	преодолевать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Pass	_	_	_	_
+14	наибольшая	наибольший	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+15	доля	доля	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+16	препятствий	препятствие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	в	в	ADP	_	_	_	_	_	_
+19	нашем	наш	DET	_	Case=Loc|Gender=Masc|Number=Sing|Poss=Yes|PronType=Prs	_	_	_	_
+20	примере	пример	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+21	—	—	PUNCT	_	_	_	_	_	_
+22	до	до	ADP	_	_	_	_	_	_
+23	величины	величина	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+24	392	392	NUM	_	NumForm=Digit|NumType=Card	_	_	_	SpaceAfter=No
+25	;	;	PUNCT	_	_	_	_	_	_
+26	и	и	CCONJ	_	_	_	_	_	_
+27	расширение	расширение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+28	коллективов	коллектив	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+29	будет	быть	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+30	прогрессивно	прогрессивно	ADV	_	Degree=Pos	_	_	_	_
+31	до	до	ADP	_	_	_	_	_	_
+32	размера	размер	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+33	7	7	NUM	_	NumForm=Digit|NumType=Card	_	_	_	_
+34	человек	человек	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+35	,	,	PUNCT	_	_	_	_	_	_
+36	дальше	далеко	ADV	_	Degree=Cmp	_	_	_	_
+37	чего	что	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+38	внутренние	внутренний	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+39	дезингрессии	дезингрессия	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+40	перевешивают	перевешивать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+41	прибавляющиеся	прибавляться	VERB	_	Animacy=Inan|Aspect=Imp|Case=Acc|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Mid	_	_	_	_
+42	активности	активность	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+43	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 68
+# sent_id = t9-3-p68-s4
+# text = Прогресс же за этим пределом возможен только через изменение самого способа сочетания сил.
+1	Прогресс	прогресс	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	же	же	PART	_	_	_	_	_	_
+3	за	за	ADP	_	_	_	_	_	_
+4	этим	этот	DET	_	Case=Ins|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+5	пределом	предел	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	_
+6	возможен	возможный	ADJ	_	Degree=Pos|Gender=Masc|Number=Sing|Variant=Short	_	_	_	_
+7	только	только	PART	_	_	_	_	_	_
+8	через	через	ADP	_	_	_	_	_	_
+9	изменение	изменение	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+10	самого	сам	DET	_	Case=Gen|Gender=Masc|Number=Sing|PronType=Emp	_	_	_	_
+11	способа	способ	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+12	сочетания	сочетание	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+13	сил	сила	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = t9-3
+# par = 69
+# sent_id = t9-3-p69-s1
+# text = Когда вопрос ставится о прогрессе форм в более общем смысле, например относительно организмов, видов, социальных формаций, то организационная задача выступает в еще гораздо менее определенном виде, сопротивления приходится принимать в расчет самые различные не только по величине, но и по характеру.
+1	Когда	когда	SCONJ	_	_	_	_	_	_
+2	вопрос	вопрос	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	ставится	ставить	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+4	о	о	ADP	_	_	_	_	_	_
+5	прогрессе	прогресс	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+6	форм	форма	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+7	в	в	ADP	_	_	_	_	_	_
+8	более	более	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+9	общем	общий	ADJ	_	Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+10	смысле	смысл	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	например	например	ADV	_	Degree=Pos	_	_	_	_
+13	относительно	относительно	ADP	_	_	_	_	_	_
+14	организмов	организм	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	видов	вид	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	социальных	социальный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+19	формаций	формация	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	то	то	SCONJ	_	_	_	_	_	_
+22	организационная	организационный	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+23	задача	задача	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+24	выступает	выступать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+25	в	в	ADP	_	_	_	_	_	_
+26	еще	еще	ADV	_	Degree=Pos	_	_	_	_
+27	гораздо	гораздо	ADV	_	Degree=Pos	_	_	_	_
+28	менее	менее	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+29	определенном	определенный	ADJ	_	Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+30	виде	вид	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+31	,	,	PUNCT	_	_	_	_	_	_
+32	сопротивления	сопротивление	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Plur	_	_	_	_
+33	приходится	приходиться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+34	принимать	принимать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+35	в	в	ADP	_	_	_	_	_	_
+36	расчет	расчет	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+37	самые	самый	DET	_	Animacy=Inan|Case=Acc|Number=Plur|PronType=Emp	_	_	_	_
+38	различные	различный	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+39	не	не	PART	_	Polarity=Neg	_	_	_	_
+40	только	только	PART	_	_	_	_	_	_
+41	по	по	ADP	_	_	_	_	_	_
+42	величине	величина	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+43	,	,	PUNCT	_	_	_	_	_	_
+44	но	но	CCONJ	_	ExtPos=CCONJ	_	_	_	_
+45	и	и	PART	_	_	_	_	_	_
+46	по	по	ADP	_	_	_	_	_	_
+47	характеру	характер	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+48	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 69
+# sent_id = t9-3-p69-s2
+# text = Тогда говорят, что прогресс есть возрастание «жизнеспособности», относя это понятие к «борьбе за существование», т. е. к всевозможным взаимодействиям со средой.
+1	Тогда	тогда	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+2	говорят	говорить	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	что	что	SCONJ	_	_	_	_	_	_
+5	прогресс	прогресс	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+6	есть	быть	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+7	возрастание	возрастание	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+8	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+9	жизнеспособности	жизнеспособность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+10	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	относя	относить	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Act	_	_	_	_
+13	это	этот	DET	_	Case=Acc|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+14	понятие	понятие	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+15	к	к	ADP	_	_	_	_	_	_
+16	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+17	борьбе	борьба	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+18	за	за	ADP	_	_	_	_	_	_
+19	существование	существование	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+20	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	т.	то	PRON	_	Animacy=Inan|Case=Nom|ExtPos=CCONJ|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+23	е.	быть	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+24	к	к	ADP	_	_	_	_	_	_
+25	всевозможным	всевозможный	ADJ	_	Case=Dat|Degree=Pos|Number=Plur	_	_	_	_
+26	взаимодействиям	взаимодействие	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+27	со	с	ADP	_	_	_	_	_	_
+28	средой	среда	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+29	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 69
+# sent_id = t9-3-p69-s3
+# text = Понятно, что и возрастание суммы активностей данного комплекса, и гармонизация их связи, т. е. уменьшение внутренних дезингрессий, позволяют в более значительном масштабе преодолевать разрушительно направленные активности сопротивления среды.
+1	Понятно	понятный	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	что	что	SCONJ	_	_	_	_	_	_
+4	и	и	CCONJ	_	_	_	_	_	_
+5	возрастание	возрастание	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+6	суммы	сумма	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+7	активностей	активность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+8	данного	данный	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+9	комплекса	комплекс	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	и	и	CCONJ	_	_	_	_	_	_
+12	гармонизация	гармонизация	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+13	их	их	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+14	связи	связь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	т.	то	PRON	_	Animacy=Inan|Case=Nom|ExtPos=CCONJ|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+17	е.	быть	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+18	уменьшение	уменьшение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+19	внутренних	внутренний	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+20	дезингрессий	дезингрессия	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	позволяют	позволять	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+23	в	в	ADP	_	_	_	_	_	_
+24	более	более	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+25	значительном	значительный	ADJ	_	Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+26	масштабе	масштаб	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+27	преодолевать	преодолевать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+28	разрушительно	разрушительно	ADV	_	Degree=Pos	_	_	_	_
+29	направленные	направить	VERB	_	Animacy=Inan|Aspect=Perf|Case=Acc|Number=Plur|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+30	активности	активность	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+31	сопротивления	сопротивление	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+32	среды	среда	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+33	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 69
+# sent_id = t9-3-p69-s4
+# text = Но так как тут существенна и сама форма этих враждебных моментов среды — для одних может получаться повышение способности преодолевать их, а вместе с тем для других — понижение, то приходится оценку относить не ко всем возможным случаям, а только к наиболее постоянным, повторяющимся условиям среды, с их типическими, наиболее вероятными изменениями.
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	так	так	ADV	_	Degree=Pos|ExtPos=SCONJ|PronType=Dem	_	_	_	_
+3	как	как	SCONJ	_	_	_	_	_	_
+4	тут	тут	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+5	существенна	существенный	ADJ	_	Degree=Pos|Gender=Fem|Number=Sing|Variant=Short	_	_	_	_
+6	и	и	PART	_	_	_	_	_	_
+7	сама	сам	DET	_	Case=Nom|Gender=Fem|Number=Sing|PronType=Emp	_	_	_	_
+8	форма	форма	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+9	этих	этот	DET	_	Case=Gen|Number=Plur|PronType=Dem	_	_	_	_
+10	враждебных	враждебный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+11	моментов	момент	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+12	среды	среда	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+13	—	—	PUNCT	_	_	_	_	_	_
+14	для	для	ADP	_	_	_	_	_	_
+15	одних	один	DET	_	Case=Gen|Number=Plur|PronType=Ind	_	_	_	_
+16	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+17	получаться	получаться	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Mid	_	_	_	_
+18	повышение	повышение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+19	способности	способность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+20	преодолевать	преодолевать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+21	их	они	PRON	_	Case=Acc|Number=Plur|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	а	а	CCONJ	_	_	_	_	_	_
+24	вместе	вместе	ADV	_	Degree=Pos	_	_	_	_
+25	с	с	ADP	_	_	_	_	_	_
+26	тем	то	PRON	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+27	для	для	ADP	_	_	_	_	_	_
+28	других	другой	DET	_	Case=Gen|Number=Plur|PronType=Tot	_	_	_	_
+29	—	—	PUNCT	_	_	_	_	_	_
+30	понижение	понижение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+31	,	,	PUNCT	_	_	_	_	_	_
+32	то	то	SCONJ	_	_	_	_	_	_
+33	приходится	приходиться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+34	оценку	оценка	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+35	относить	относить	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+36	не	не	PART	_	Polarity=Neg	_	_	_	_
+37	ко	ко	ADP	_	_	_	_	_	_
+38	всем	весь	DET	_	Case=Dat|Number=Plur|PronType=Tot	_	_	_	_
+39	возможным	возможный	ADJ	_	Case=Dat|Degree=Pos|Number=Plur	_	_	_	_
+40	случаям	случай	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+41	,	,	PUNCT	_	_	_	_	_	_
+42	а	а	CCONJ	_	_	_	_	_	_
+43	только	только	PART	_	_	_	_	_	_
+44	к	к	ADP	_	_	_	_	_	_
+45	наиболее	наиболее	ADV	_	Degree=Sup|PronType=Tot	_	_	_	_
+46	постоянным	постоянный	ADJ	_	Case=Dat|Degree=Pos|Number=Plur	_	_	_	SpaceAfter=No
+47	,	,	PUNCT	_	_	_	_	_	_
+48	повторяющимся	повторяться	VERB	_	Aspect=Imp|Case=Dat|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Mid	_	_	_	_
+49	условиям	условие	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+50	среды	среда	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+51	,	,	PUNCT	_	_	_	_	_	_
+52	с	с	ADP	_	_	_	_	_	_
+53	их	их	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+54	типическими	типический	ADJ	_	Case=Ins|Degree=Pos|Number=Plur	_	_	_	SpaceAfter=No
+55	,	,	PUNCT	_	_	_	_	_	_
+56	наиболее	наиболее	ADV	_	Degree=Sup|PronType=Tot	_	_	_	_
+57	вероятными	вероятный	ADJ	_	Case=Ins|Degree=Pos|Number=Plur	_	_	_	_
+58	изменениями	изменение	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+59	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = t9-3
+# par = 70
+# sent_id = t9-3-p70-s1
+# text = Нередко бывает так, что в живом комплексе, например организме, одни группировки элементов развиваются по количеству и связности, другие же регрессируют, или остаются в прежнем виде, или хотя бы тоже развиваются, но не вполне параллельно, а отставая от первых.
+1	Нередко	нередко	ADV	_	Degree=Pos	_	_	_	_
+2	бывает	бывать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+3	так	так	ADV	_	Degree=Pos|PronType=Dem	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	что	что	SCONJ	_	_	_	_	_	_
+6	в	в	ADP	_	_	_	_	_	_
+7	живом	живой	ADJ	_	Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+8	комплексе	комплекс	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	например	например	ADV	_	Degree=Pos	_	_	_	_
+11	организме	организм	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	одни	один	DET	_	Case=Nom|Number=Plur|PronType=Ind	_	_	_	_
+14	группировки	группировка	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+15	элементов	элемент	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+16	развиваются	развиваться	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+17	по	по	ADP	_	_	_	_	_	_
+18	количеству	количество	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+19	и	и	CCONJ	_	_	_	_	_	_
+20	связности	связность	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	другие	другой	DET	_	Case=Nom|Number=Plur|PronType=Tot	_	_	_	_
+23	же	же	PART	_	_	_	_	_	_
+24	регрессируют	регрессировать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	или	или	CCONJ	_	_	_	_	_	_
+27	остаются	оставаться	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+28	в	в	ADP	_	_	_	_	_	_
+29	прежнем	прежний	ADJ	_	Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+30	виде	вид	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+31	,	,	PUNCT	_	_	_	_	_	_
+32	или	или	CCONJ	_	_	_	_	_	_
+33	хотя	хотя	PART	_	ExtPos=ADV	_	_	_	_
+34	бы	бы	PART	_	_	_	_	_	_
+35	тоже	тоже	PART	_	_	_	_	_	_
+36	развиваются	развиваться	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	SpaceAfter=No
+37	,	,	PUNCT	_	_	_	_	_	_
+38	но	но	CCONJ	_	_	_	_	_	_
+39	не	не	PART	_	Polarity=Neg	_	_	_	_
+40	вполне	вполне	ADV	_	Degree=Pos	_	_	_	_
+41	параллельно	параллельно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+42	,	,	PUNCT	_	_	_	_	_	_
+43	а	а	CCONJ	_	_	_	_	_	_
+44	отставая	отставать	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Act	_	_	_	_
+45	от	от	ADP	_	_	_	_	_	_
+46	первых	первый	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	SpaceAfter=No
+47	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 70
+# sent_id = t9-3-p70-s2
+# text = Происходит, положим, у какого-нибудь животного прогресс в области его произвольно-мускульной системы, но нет ему соответствия в пищеварительном аппарате; или, например, у человека возрастают, гармонизируются активности высших нервных центров, но нет параллельного повышения работы органов выделения.
+1	Происходит	происходить	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	положим	положить	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=1|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	у	у	ADP	_	_	_	_	_	_
+6	какого-нибудь	какой-нибудь	DET	_	Case=Gen|Gender=Neut|Number=Sing|PronType=Ind	_	_	_	_
+7	животного	животное	NOUN	_	Animacy=Anim|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+8	прогресс	прогресс	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+9	в	в	ADP	_	_	_	_	_	_
+10	области	область	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+11	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+12	произвольно	произвольный	ADJ	_	Degree=Pos	_	_	_	SpaceAfter=No
+13	-	-	PUNCT	_	_	_	_	_	SpaceAfter=No
+14	мускульной	мускульный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+15	системы	система	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	но	но	CCONJ	_	_	_	_	_	_
+18	нет	нет	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+19	ему	он	PRON	_	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+20	соответствия	соответствие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+21	в	в	ADP	_	_	_	_	_	_
+22	пищеварительном	пищеварительный	ADJ	_	Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+23	аппарате	аппарат	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+24	;	;	PUNCT	_	_	_	_	_	_
+25	или	или	CCONJ	_	_	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	_	_	_	_	_	_
+27	например	например	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	_	_	_	_	_	_
+29	у	у	ADP	_	_	_	_	_	_
+30	человека	человек	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+31	возрастают	возрастать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	_	_	_	_	_	_
+33	гармонизируются	гармонизировать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+34	активности	активность	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+35	высших	высший	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+36	нервных	нервный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+37	центров	центр	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+38	,	,	PUNCT	_	_	_	_	_	_
+39	но	но	CCONJ	_	_	_	_	_	_
+40	нет	нет	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+41	параллельного	параллельный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+42	повышения	повышение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+43	работы	работа	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+44	органов	орган	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+45	выделения	выделение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+46	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 70
+# sent_id = t9-3-p70-s3
+# text = Что тогда получается?
+1	Что	что	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+2	тогда	тогда	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+3	получается	получаться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	SpaceAfter=No
+4	?	?	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = t9-3
+# par = 71
+# sent_id = t9-3-p71-s1
+# text = Животное быстрее бегает, сильнее действует когтями и челюстями.
+1	Животное	животное	NOUN	_	Animacy=Anim|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+2	быстрее	быстро	ADV	_	Degree=Cmp	_	_	_	_
+3	бегает	бегать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	сильнее	сильно	ADV	_	Degree=Cmp	_	_	_	_
+6	действует	действовать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+7	когтями	коготь	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Plur	_	_	_	_
+8	и	и	CCONJ	_	_	_	_	_	_
+9	челюстями	челюсть	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 71
+# sent_id = t9-3-p71-s2
+# text = Это, очевидно, позволяет ему добывать больше пищи.
+1	Это	это	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	очевидно	очевидно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	позволяет	позволять	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+6	ему	он	PRON	_	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+7	добывать	добывать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+8	больше	много	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+9	пищи	пища	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 71
+# sent_id = t9-3-p71-s3
+# text = Но в то же время это означает и повышенные затраты энергии на мускульные сокращения, изнашивание тканей, охлаждение поверхности тела при беге и проч.
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	в	в	ADP	_	_	_	_	_	_
+3	то	тот	DET	_	Case=Acc|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+4	же	же	PART	_	_	_	_	_	_
+5	время	время	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+6	это	это	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+7	означает	означать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+8	и	и	PART	_	_	_	_	_	_
+9	повышенные	повышенный	ADJ	_	Animacy=Inan|Aspect=Perf|Case=Acc|Number=Plur|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+10	затраты	затрата	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+11	энергии	энергия	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+12	на	на	ADP	_	_	_	_	_	_
+13	мускульные	мускульный	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+14	сокращения	сокращение	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	изнашивание	изнашивание	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+17	тканей	ткань	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	охлаждение	охлаждение	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+20	поверхности	поверхность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+21	тела	тело	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+22	при	при	ADP	_	_	_	_	_	_
+23	беге	бег	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+24	и	и	CCONJ	_	_	_	_	_	_
+25	проч	проч	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 71
+# sent_id = t9-3-p71-s4
+# text = Повышение затрат требует усиленной ассимиляции; увеличенное количество пищи могло бы дать материал для этого, но при условии надлежащего усиления пищеварительных функций.
+1	Повышение	повышение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+2	затрат	затрата	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+3	требует	требовать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+4	усиленной	усилить	VERB	_	Aspect=Perf|Case=Gen|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+5	ассимиляции	ассимиляция	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+6	;	;	PUNCT	_	_	_	_	_	_
+7	увеличенное	увеличить	VERB	_	Aspect=Perf|Case=Nom|Gender=Neut|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+8	количество	количество	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+9	пищи	пища	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+10	могло	мочь	VERB	_	Aspect=Imp|Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+11	бы	бы	AUX	_	Mood=Cnd	_	_	_	_
+12	дать	дать	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+13	материал	материал	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+14	для	для	ADP	_	_	_	_	_	_
+15	этого	это	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	но	но	CCONJ	_	_	_	_	_	_
+18	при	при	ADP	_	_	_	_	_	_
+19	условии	условие	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+20	надлежащего	надлежащий	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+21	усиления	усиление	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+22	пищеварительных	пищеварительный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+23	функций	функция	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 71
+# sent_id = t9-3-p71-s5
+# text = Если его нет, то обнаруживается, в большей или меньшей степени, дезорганизация, ведущая к ослаблению системы, а затем, может быть, и к ее разрушению.
+1	Если	если	SCONJ	_	_	_	_	_	_
+2	его	он	PRON	_	Case=Gen|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	нет	нет	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	то	то	SCONJ	_	_	_	_	_	_
+6	обнаруживается	обнаруживаться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	в	в	ADP	_	_	_	_	_	_
+9	большей	больший	ADJ	_	Case=Loc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+10	или	или	CCONJ	_	_	_	_	_	_
+11	меньшей	меньший	ADJ	_	Case=Loc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+12	степени	степень	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	дезорганизация	дезорганизация	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	ведущая	вести	VERB	_	Aspect=Imp|Case=Nom|Gender=Fem|Number=Sing|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+17	к	к	ADP	_	_	_	_	_	_
+18	ослаблению	ослабление	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+19	системы	система	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	а	а	CCONJ	_	_	_	_	_	_
+22	затем	затем	ADV	_	Degree=Pos|PronType=Dem	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+25	быть	быть	VERB	_	VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	_	_	_	_	_	_
+27	и	и	PART	_	_	_	_	_	_
+28	к	к	ADP	_	_	_	_	_	_
+29	ее	ее	PRON	_	Poss=Yes|PronType=Prs	_	_	_	_
+30	разрушению	разрушение	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+31	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 71
+# sent_id = t9-3-p71-s6
+# text = Рост мускульной энергии, непосредственно являющийся прогрессом как возможность шире овладевать элементами среды, так сказать — завоевывать ее, оказывается структурным регрессом благодаря дисгармоничности развития, несоответствию разных его сторон.
+1	Рост	рост	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	мускульной	мускульный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+3	энергии	энергия	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	непосредственно	непосредственно	ADV	_	Degree=Pos	_	_	_	_
+6	являющийся	являться	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Sing|Tense=Pres|VerbForm=Part|Voice=Mid	_	_	_	_
+7	прогрессом	прогресс	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	_
+8	как	как	SCONJ	_	_	_	_	_	_
+9	возможность	возможность	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+10	шире	широко	ADV	_	Degree=Cmp	_	_	_	_
+11	овладевать	овладевать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+12	элементами	элемент	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Plur	_	_	_	_
+13	среды	среда	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	так	так	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+16	сказать	сказать	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+17	—	—	PUNCT	_	_	_	_	_	_
+18	завоевывать	завоевывать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+19	ее	она	PRON	_	Case=Acc|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	оказывается	оказываться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+22	структурным	структурный	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+23	регрессом	регресс	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	_
+24	благодаря	благодаря	ADP	_	_	_	_	_	_
+25	дисгармоничности	дисгармоничность	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+26	развития	развитие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	_	_	_	_	_	_
+28	несоответствию	несоответствие	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+29	разных	разный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+30	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+31	сторон	сторона	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+32	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = t9-3
+# par = 72
+# sent_id = t9-3-p72-s1
+# text = Аналогичным образом усиление и усложнение функций нервных центров неизбежно влечет за собой рост не только их ассимиляции, но также распада их тканей.
+1	Аналогичным	аналогичный	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+2	образом	образ	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	_
+3	усиление	усиление	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+4	и	и	CCONJ	_	_	_	_	_	_
+5	усложнение	усложнение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+6	функций	функция	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+7	нервных	нервный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+8	центров	центр	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+9	неизбежно	неизбежно	ADV	_	Degree=Pos	_	_	_	_
+10	влечет	влечь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+11	за	за	ADP	_	_	_	_	_	_
+12	собой	себя	PRON	_	Case=Ins|PronType=Prs|Reflex=Yes	_	_	_	_
+13	рост	рост	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+14	не	не	PART	_	Polarity=Neg	_	_	_	_
+15	только	только	PART	_	_	_	_	_	_
+16	их	их	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+17	ассимиляции	ассимиляция	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	но	но	CCONJ	_	ExtPos=CCONJ	_	_	_	_
+20	также	также	PART	_	_	_	_	_	_
+21	распада	распад	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+22	их	их	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+23	тканей	ткань	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 72
+# sent_id = t9-3-p72-s2
+# text = Если работа органов выделения, почек и других не развивается в соответствии с этим, то организм засоряется и отравляется продуктами распада: структурный регресс, который при достаточной его степени может и погубить организм.
+1	Если	если	SCONJ	_	_	_	_	_	_
+2	работа	работа	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+3	органов	орган	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+4	выделения	выделение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	почек	почка	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+7	и	и	CCONJ	_	_	_	_	_	_
+8	других	другой	DET	_	Case=Gen|Number=Plur|PronType=Tot	_	_	_	_
+9	не	не	PART	_	Polarity=Neg	_	_	_	_
+10	развивается	развиваться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+11	в	в	ADP	_	ExtPos=ADP	_	_	_	_
+12	соответствии	соответствие	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+13	с	с	ADP	_	_	_	_	_	_
+14	этим	это	PRON	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	то	то	SCONJ	_	_	_	_	_	_
+17	организм	организм	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+18	засоряется	засорять	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+19	и	и	CCONJ	_	_	_	_	_	_
+20	отравляется	отравлять	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+21	продуктами	продукт	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Plur	_	_	_	_
+22	распада	распад	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+23	:	:	PUNCT	_	_	_	_	_	_
+24	структурный	структурный	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+25	регресс	регресс	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	_	_	_	_	_	_
+27	который	который	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Rel	_	_	_	_
+28	при	при	ADP	_	_	_	_	_	_
+29	достаточной	достаточный	ADJ	_	Case=Loc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+30	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+31	степени	степень	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+32	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+33	и	и	PART	_	_	_	_	_	_
+34	погубить	погубить	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+35	организм	организм	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+36	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = t9-3
+# par = 73
+# sent_id = t9-3-p73-s1
+# text = «Соответствие» разных сторон развития системы здесь вообще не надо понимать в смысле простой пропорциональности.
+1	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+2	Соответствие	соответствие	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+3	»	»	PUNCT	_	_	_	_	_	_
+4	разных	разный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+5	сторон	сторона	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+6	развития	развитие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+7	системы	система	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+8	здесь	здесь	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+9	вообще	вообще	ADV	_	Degree=Pos	_	_	_	_
+10	не	не	PART	_	Polarity=Neg	_	_	_	_
+11	надо	надо	VERB	_	_	_	_	_	_
+12	понимать	понимать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+13	в	в	ADP	_	_	_	_	_	_
+14	смысле	смысл	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+15	простой	простой	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+16	пропорциональности	пропорциональность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 73
+# sent_id = t9-3-p73-s2
+# text = При удвоении, положим, функции мускулов требуется не удвоение работы пищеварительных органов, а меньше того, но зато, может быть, более чем удвоение нервных затрат.
+1	При	при	ADP	_	_	_	_	_	_
+2	удвоении	удвоение	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	положим	положить	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=1|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	функции	функция	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+7	мускулов	мускул	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+8	требуется	требоваться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+9	не	не	PART	_	Polarity=Neg	_	_	_	_
+10	удвоение	удвоение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+11	работы	работа	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+12	пищеварительных	пищеварительный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+13	органов	орган	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	а	а	CCONJ	_	_	_	_	_	_
+16	меньше	мало	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+17	того	то	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	но	но	CCONJ	_	_	_	_	_	_
+20	зато	зато	PART	_	_	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+23	быть	быть	VERB	_	VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	_	_	_	_	_	_
+25	более	более	ADV	_	Degree=Cmp|ExtPos=ADV|PronType=Tot	_	_	_	_
+26	чем	чем	SCONJ	_	_	_	_	_	_
+27	удвоение	удвоение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+28	нервных	нервный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+29	затрат	затрата	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 73
+# sent_id = t9-3-p73-s3
+# text = Иногда даже необходимо, чтобы с усилением группировки А происходило уменьшение или ослабление группировки В; так, например, значительному развитию головного мозга тектологически соответствует отнюдь не утолщение черепных костей и не укрепление их швов, а совершенно обратные изменения.
+1	Иногда	иногда	ADV	_	Degree=Pos|PronType=Tot	_	_	_	_
+2	даже	даже	PART	_	_	_	_	_	_
+3	необходимо	необходимый	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	чтобы	чтобы	SCONJ	_	Mood=Cnd	_	_	_	_
+6	с	с	ADP	_	_	_	_	_	_
+7	усилением	усиление	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	_	_	_	_
+8	группировки	группировка	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+9	А	А	NOUN	_	InflClass=Ind	_	_	_	_
+10	происходило	происходить	VERB	_	Aspect=Imp|Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+11	уменьшение	уменьшение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+12	или	или	CCONJ	_	_	_	_	_	_
+13	ослабление	ослабление	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+14	группировки	группировка	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+15	В	в	PROPN	_	Foreign=Yes	_	_	_	SpaceAfter=No
+16	;	;	PUNCT	_	_	_	_	_	_
+17	так	так	ADV	_	Degree=Pos|PronType=Dem	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	например	например	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	значительному	значительный	ADJ	_	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+22	развитию	развитие	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+23	головного	головной	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+24	мозга	мозг	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+25	тектологически	тектологически	ADV	_	Degree=Pos	_	_	_	_
+26	соответствует	соответствовать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+27	отнюдь	отнюдь	ADV	_	Degree=Pos	_	_	_	_
+28	не	не	PART	_	Polarity=Neg	_	_	_	_
+29	утолщение	утолщение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+30	черепных	черепной	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+31	костей	кость	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+32	и	и	CCONJ	_	_	_	_	_	_
+33	не	не	PART	_	Polarity=Neg	_	_	_	_
+34	укрепление	укрепление	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+35	их	их	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+36	швов	шов	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+37	,	,	PUNCT	_	_	_	_	_	_
+38	а	а	CCONJ	_	_	_	_	_	_
+39	совершенно	совершенно	ADV	_	Degree=Pos	_	_	_	_
+40	обратные	обратный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+41	изменения	изменение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+42	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = t9-3
+# par = 74
+# sent_id = t9-3-p74-s1
+# text = Но случай прогресса одних функций рядом с регрессом других ставит перед нами другой вопрос.
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	случай	случай	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	прогресса	прогресс	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+4	одних	один	DET	_	Case=Gen|Number=Plur|PronType=Ind	_	_	_	_
+5	функций	функция	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+6	рядом	рядом	ADV	_	Degree=Pos	_	_	_	_
+7	с	с	ADP	_	_	_	_	_	_
+8	регрессом	регресс	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	_
+9	других	другой	DET	_	Case=Gen|Number=Plur|PronType=Tot	_	_	_	_
+10	ставит	ставить	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+11	перед	перед	ADP	_	_	_	_	_	_
+12	нами	мы	PRON	_	Case=Ins|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+13	другой	другой	DET	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing|PronType=Tot	_	_	_	_
+14	вопрос	вопрос	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 74
+# sent_id = t9-3-p74-s2
+# text = В природе нередко встречается приспособление к суженной обстановке путем так называемой «редукции».
+1	В	в	ADP	_	_	_	_	_	_
+2	природе	природа	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+3	нередко	нередко	ADV	_	Degree=Pos	_	_	_	_
+4	встречается	встречаться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+5	приспособление	приспособление	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+6	к	к	ADP	_	_	_	_	_	_
+7	суженной	сужить	VERB	_	Aspect=Perf|Case=Dat|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+8	обстановке	обстановка	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+9	путем	путем	ADP	_	_	_	_	_	_
+10	так	так	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+11	называемой	называть	VERB	_	Aspect=Imp|Case=Gen|Gender=Fem|Number=Sing|Tense=Pres|VerbForm=Part|Voice=Pass	_	_	_	_
+12	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+13	редукции	редукция	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+14	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 74
+# sent_id = t9-3-p74-s3
+# text = Так, например, рыбы, живущие в подземном озере, подвергаются атрофии органов зрения; иные паразитические животные, утрачивая почти до конца органы внешних чувств и двигательные, сводятся к механизмам пищеварения и размножения.
+1	Так	так	ADV	_	Degree=Pos|PronType=Dem	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	например	например	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	рыбы	рыба	NOUN	_	Animacy=Anim|Case=Nom|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	живущие	жить	VERB	_	Aspect=Imp|Case=Nom|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+8	в	в	ADP	_	_	_	_	_	_
+9	подземном	подземный	ADJ	_	Case=Loc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+10	озере	озеро	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	подвергаются	подвергать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+13	атрофии	атрофия	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+14	органов	орган	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+15	зрения	зрение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+16	;	;	PUNCT	_	_	_	_	_	_
+17	иные	иной	DET	_	Case=Nom|Number=Plur|PronType=Tot	_	_	_	_
+18	паразитические	паразитический	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+19	животные	животное	NOUN	_	Animacy=Anim|Case=Nom|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	утрачивая	утрачивать	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Act	_	_	_	_
+22	почти	почти	ADV	_	Degree=Pos	_	_	_	_
+23	до	до	ADP	_	_	_	_	_	_
+24	конца	конец	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+25	органы	орган	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+26	внешних	внешний	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+27	чувств	чувство	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	_
+28	и	и	CCONJ	_	_	_	_	_	_
+29	двигательные	двигательный	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	_	_	_	_	_	_
+31	сводятся	сводиться	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+32	к	к	ADP	_	_	_	_	_	_
+33	механизмам	механизм	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+34	пищеварения	пищеварение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+35	и	и	CCONJ	_	_	_	_	_	_
+36	размножения	размножение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+37	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 74
+# sent_id = t9-3-p74-s4
+# text = И это, конечно, результаты подбора, приспособления, выгодные для данных видов в их борьбе за жизнь.
+1	И	и	CCONJ	_	_	_	_	_	_
+2	это	это	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	конечно	конечно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	результаты	результат	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+7	подбора	подбор	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	приспособления	приспособление	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	выгодные	выгодный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+12	для	для	ADP	_	_	_	_	_	_
+13	данных	данный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+14	видов	вид	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+15	в	в	ADP	_	_	_	_	_	_
+16	их	их	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+17	борьбе	борьба	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+18	за	за	ADP	_	_	_	_	_	_
+19	жизнь	жизнь	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 74
+# sent_id = t9-3-p74-s5
+# text = Но можно ли признавать это организационным прогрессом?
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	можно	можно	VERB	_	_	_	_	_	_
+3	ли	ли	PART	_	_	_	_	_	_
+4	признавать	признавать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+5	это	это	PRON	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+6	организационным	организационный	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+7	прогрессом	прогресс	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+8	?	?	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 74
+# sent_id = t9-3-p74-s6
+# text = Для точного ответа надо принять во внимание связь между формой и средой не для данного только момента, а во всем историческом их развитии.
+1	Для	для	ADP	_	_	_	_	_	_
+2	точного	точный	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+3	ответа	ответ	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+4	надо	надо	VERB	_	_	_	_	_	_
+5	принять	принять	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+6	во	в	ADP	_	_	_	_	_	_
+7	внимание	внимание	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+8	связь	связь	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+9	между	между	ADP	_	_	_	_	_	_
+10	формой	форма	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+11	и	и	CCONJ	_	_	_	_	_	_
+12	средой	среда	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+13	не	не	PART	_	Polarity=Neg	_	_	_	_
+14	для	для	ADP	_	_	_	_	_	_
+15	данного	данный	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+16	только	только	PART	_	_	_	_	_	_
+17	момента	момент	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	а	а	CCONJ	_	_	_	_	_	_
+20	во	в	ADP	_	_	_	_	_	_
+21	всем	весь	DET	_	Case=Loc|Gender=Neut|Number=Sing|PronType=Tot	_	_	_	_
+22	историческом	исторический	ADJ	_	Case=Loc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+23	их	их	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+24	развитии	развитие	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = t9-3
+# par = 75
+# sent_id = t9-3-p75-s1
+# text = Тогда окажется вот что.
+1	Тогда	тогда	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+2	окажется	оказаться	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Mid	_	_	_	_
+3	вот	вот	PART	_	_	_	_	_	_
+4	что	что	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 75
+# sent_id = t9-3-p75-s2
+# text = Мировая среда вообще изменчива; а ей в конечном счете определяется конкретная среда всякой данной формы.
+1	Мировая	мировой	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+2	среда	среда	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+3	вообще	вообще	ADV	_	Degree=Pos	_	_	_	_
+4	изменчива	изменчивый	ADJ	_	Degree=Pos|Gender=Fem|Number=Sing|Variant=Short	_	_	_	SpaceAfter=No
+5	;	;	PUNCT	_	_	_	_	_	_
+6	а	а	CCONJ	_	_	_	_	_	_
+7	ей	она	PRON	_	Case=Dat|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+8	в	в	ADP	_	ExtPos=ADV	_	_	_	_
+9	конечном	конечный	ADJ	_	Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+10	счете	счет	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+11	определяется	определять	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+12	конкретная	конкретный	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+13	среда	среда	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+14	всякой	всякий	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+15	данной	данный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+16	формы	форма	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 75
+# sent_id = t9-3-p75-s3
+# text = Поэтому если понятие «прогресса» означает такой характер развития, который обусловливает победы данной формы над ее средой — не одну частную победу, а победы вообще, возрастающую возможность завоевания элементов среды, — то это понятие должно относиться к условиям изменяющейся среды.
+1	Поэтому	поэтому	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+2	если	если	SCONJ	_	_	_	_	_	_
+3	понятие	понятие	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+4	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+5	прогресса	прогресс	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+6	»	»	PUNCT	_	_	_	_	_	_
+7	означает	означать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+8	такой	такой	DET	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+9	характер	характер	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+10	развития	развитие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	который	который	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Rel	_	_	_	_
+13	обусловливает	обусловливать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+14	победы	победа	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+15	данной	данный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+16	формы	форма	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+17	над	над	ADP	_	_	_	_	_	_
+18	ее	ее	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+19	средой	среда	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+20	—	—	PUNCT	_	_	_	_	_	_
+21	не	не	PART	_	Polarity=Neg	_	_	_	_
+22	одну	один	NUM	_	Case=Acc|Gender=Fem|Number=Sing|NumForm=Word|NumType=Card	_	_	_	_
+23	частную	частный	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+24	победу	победа	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	а	а	CCONJ	_	_	_	_	_	_
+27	победы	победа	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+28	вообще	вообще	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	_	_	_	_	_	_
+30	возрастающую	возрастать	VERB	_	Aspect=Imp|Case=Acc|Gender=Fem|Number=Sing|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+31	возможность	возможность	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+32	завоевания	завоевание	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+33	элементов	элемент	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+34	среды	среда	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+35	,	,	PUNCT	_	_	_	_	_	_
+36	—	—	PUNCT	_	_	_	_	_	_
+37	то	то	SCONJ	_	_	_	_	_	_
+38	это	этот	DET	_	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+39	понятие	понятие	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+40	должно	должен	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	_
+41	относиться	относиться	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Mid	_	_	_	_
+42	к	к	ADP	_	_	_	_	_	_
+43	условиям	условие	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+44	изменяющейся	изменяться	VERB	_	Aspect=Imp|Case=Gen|Gender=Fem|Number=Sing|Tense=Pres|VerbForm=Part|Voice=Mid	_	_	_	_
+45	среды	среда	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+46	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 75
+# sent_id = t9-3-p75-s4
+# text = Правда, изменения могут быть бесконечно разнообразны, и никакой тектологический прогресс не приспособляет форму ко всем возможным изменениям, но он должен приспособлять ее к типическим, к наиболее повторяющимся, наиболее вероятным изменениям среды.
+1	Правда	правда	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	изменения	изменение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	_	_	_	_
+4	могут	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+5	быть	быть	AUX	_	VerbForm=Inf|Voice=Act	_	_	_	_
+6	бесконечно	бесконечно	ADV	_	Degree=Pos	_	_	_	_
+7	разнообразны	разнообразный	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	и	и	CCONJ	_	_	_	_	_	_
+10	никакой	никакой	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Neg	_	_	_	_
+11	тектологический	тектологический	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+12	прогресс	прогресс	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+13	не	не	PART	_	Polarity=Neg	_	_	_	_
+14	приспособляет	приспособлять	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+15	форму	форма	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+16	ко	ко	ADP	_	_	_	_	_	_
+17	всем	весь	DET	_	Case=Dat|Number=Plur|PronType=Tot	_	_	_	_
+18	возможным	возможный	ADJ	_	Case=Dat|Degree=Pos|Number=Plur	_	_	_	_
+19	изменениям	изменение	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	но	но	CCONJ	_	_	_	_	_	_
+22	он	он	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+23	должен	должен	ADJ	_	Degree=Pos|Gender=Masc|Number=Sing|Variant=Short	_	_	_	_
+24	приспособлять	приспособлять	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+25	ее	она	PRON	_	Case=Acc|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+26	к	к	ADP	_	_	_	_	_	_
+27	типическим	типический	ADJ	_	Case=Dat|Degree=Pos|Number=Plur	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	_	_	_	_	_	_
+29	к	к	ADP	_	_	_	_	_	_
+30	наиболее	наиболее	ADV	_	Degree=Sup|PronType=Tot	_	_	_	_
+31	повторяющимся	повторяться	VERB	_	Aspect=Imp|Case=Dat|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Mid	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	_	_	_	_	_	_
+33	наиболее	наиболее	ADV	_	Degree=Sup|PronType=Tot	_	_	_	_
+34	вероятным	вероятный	ADJ	_	Case=Dat|Degree=Pos|Number=Plur	_	_	_	_
+35	изменениям	изменение	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+36	среды	среда	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+37	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = t9-3
+# par = 76
+# sent_id = t9-3-p76-s1
+# text = Разумеется, для различных частей мировой среды типические изменения могут быть различны.
+1	Разумеется	разумеется	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	для	для	ADP	_	_	_	_	_	_
+4	различных	различный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+5	частей	часть	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+6	мировой	мировой	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+7	среды	среда	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+8	типические	типический	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+9	изменения	изменение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	_	_	_	_
+10	могут	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+11	быть	быть	AUX	_	VerbForm=Inf|Voice=Act	_	_	_	_
+12	различны	различный	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 76
+# sent_id = t9-3-p76-s2
+# text = Однако для них легко установить одну общую черту, тем более постоянную, чем в большем масштабе времени среда берется.
+1	Однако	однако	ADV	_	Degree=Pos	_	_	_	_
+2	для	для	ADP	_	_	_	_	_	_
+3	них	они	PRON	_	Case=Gen|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+4	легко	легкий	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	_
+5	установить	установить	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+6	одну	один	NUM	_	Case=Acc|Gender=Fem|Number=Sing|NumForm=Word|NumType=Card	_	_	_	_
+7	общую	общий	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+8	черту	черта	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	тем	то	PRON	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+11	более	более	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+12	постоянную	постоянный	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	чем	чем	SCONJ	_	_	_	_	_	_
+15	в	в	ADP	_	_	_	_	_	_
+16	большем	больший	ADJ	_	Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+17	масштабе	масштаб	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+18	времени	время	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+19	среда	среда	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+20	берется	браться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 76
+# sent_id = t9-3-p76-s3
+# text = Это — расширение среды, равносильное также ее усложнению.
+1	Это	это	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+2	—	—	PUNCT	_	_	_	_	_	_
+3	расширение	расширение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+4	среды	среда	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	равносильное	равносильный	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+7	также	также	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+8	ее	ее	PRON	_	Poss=Yes|PronType=Prs	_	_	_	_
+9	усложнению	усложнение	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = t9-3
+# par = 77
+# sent_id = t9-3-p77-s1
+# text = Систематический, устойчивый прогресс реализуется как завоевание среды; а оно означает углубление, проникновение в ткань ее комплексов, которое увеличивает сумму соотношений с ней и их разнообразие, — что и выражается терминами «расширение», «усложнение» среды.
+1	Систематический	систематический	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	устойчивый	устойчивый	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+4	прогресс	прогресс	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+5	реализуется	реализоваться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+6	как	как	SCONJ	_	_	_	_	_	_
+7	завоевание	завоевание	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+8	среды	среда	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+9	;	;	PUNCT	_	_	_	_	_	_
+10	а	а	CCONJ	_	_	_	_	_	_
+11	оно	оно	PRON	_	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+12	означает	означать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+13	углубление	углубление	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	проникновение	проникновение	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+16	в	в	ADP	_	_	_	_	_	_
+17	ткань	ткань	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+18	ее	ее	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+19	комплексов	комплекс	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	которое	который	DET	_	Case=Nom|Gender=Neut|Number=Sing|PronType=Rel	_	_	_	_
+22	увеличивает	увеличивать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+23	сумму	сумма	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+24	соотношений	соотношение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	_
+25	с	с	ADP	_	_	_	_	_	_
+26	ней	она	PRON	_	Case=Ins|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+27	и	и	CCONJ	_	_	_	_	_	_
+28	их	их	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+29	разнообразие	разнообразие	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	_	_	_	_	_	_
+31	—	—	PUNCT	_	_	_	_	_	_
+32	что	что	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+33	и	и	PART	_	_	_	_	_	_
+34	выражается	выражать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+35	терминами	термин	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Plur	_	_	_	_
+36	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+37	расширение	расширение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+38	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+39	,	,	PUNCT	_	_	_	_	_	_
+40	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+41	усложнение	усложнение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+42	»	»	PUNCT	_	_	_	_	_	_
+43	среды	среда	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+44	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 77
+# sent_id = t9-3-p77-s2
+# text = Редуцирующее развитие приспособляет систему к среде суживающейся, т. е. к некоторым временным и частным условиям, а не к типическим изменениям.
+1	Редуцирующее	редуцировать	VERB	_	Aspect=Imp|Case=Nom|Gender=Neut|Number=Sing|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+2	развитие	развитие	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+3	приспособляет	приспособлять	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+4	систему	система	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+5	к	к	ADP	_	_	_	_	_	_
+6	среде	среда	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+7	суживающейся	суживаться	VERB	_	Aspect=Imp|Case=Gen|Gender=Fem|Number=Sing|Tense=Pres|VerbForm=Part|Voice=Mid	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	т.	то	PRON	_	Animacy=Inan|Case=Nom|ExtPos=CCONJ|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+10	е.	быть	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+11	к	к	ADP	_	_	_	_	_	_
+12	некоторым	некоторый	DET	_	Case=Dat|Number=Plur|PronType=Ind	_	_	_	_
+13	временным	временный	ADJ	_	Case=Dat|Degree=Pos|Number=Plur	_	_	_	_
+14	и	и	CCONJ	_	_	_	_	_	_
+15	частным	частный	ADJ	_	Case=Dat|Degree=Pos|Number=Plur	_	_	_	_
+16	условиям	условие	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	а	а	CCONJ	_	_	_	_	_	_
+19	не	не	PART	_	Polarity=Neg	_	_	_	_
+20	к	к	ADP	_	_	_	_	_	_
+21	типическим	типический	ADJ	_	Case=Dat|Degree=Pos|Number=Plur	_	_	_	_
+22	изменениям	изменение	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 77
+# sent_id = t9-3-p77-s3
+# text = Но тем самым предопределяется, в общем, неприспособленность к среде расширяющейся, типически-изменчивой.
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	тем	то	PRON	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+3	самым	самый	DET	_	Case=Ins|Gender=Neut|Number=Sing|PronType=Emp	_	_	_	_
+4	предопределяется	предопределяться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	в	в	ADP	_	_	_	_	_	_
+7	общем	общий	ADJ	_	Case=Loc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	неприспособленность	неприспособленность	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+10	к	к	ADP	_	_	_	_	_	_
+11	среде	среда	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+12	расширяющейся	расширяться	VERB	_	Aspect=Imp|Case=Gen|Gender=Fem|Number=Sing|Tense=Pres|VerbForm=Part|Voice=Mid	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	типически	типически	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+15	-	-	PUNCT	_	_	_	_	_	SpaceAfter=No
+16	изменчивой	изменчивый	ADJ	_	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 77
+# sent_id = t9-3-p77-s4
+# text = Это, очевидно, структурный регресс.
+1	Это	это	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	очевидно	очевидно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	структурный	структурный	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+6	регресс	регресс	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+7	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = t9-3
+# par = 78
+# sent_id = t9-3-p78-s1
+# text = Он, без сомнения, часто сопровождается количественным прогрессом, но тогда лишь временным и частичным.
+1	Он	он	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	без	без	ADP	_	_	_	_	_	_
+4	сомнения	сомнение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	часто	часто	ADV	_	Degree=Pos	_	_	_	_
+7	сопровождается	сопровождаться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+8	количественным	количественный	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+9	прогрессом	прогресс	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	но	но	CCONJ	_	_	_	_	_	_
+12	тогда	тогда	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+13	лишь	лишь	PART	_	_	_	_	_	_
+14	временным	временный	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+15	и	и	CCONJ	_	_	_	_	_	_
+16	частичным	частичный	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 78
+# sent_id = t9-3-p78-s2
+# text = Например, паразит с редуцированной организацией, живя за счет соков широко распространенного вида, может размножиться сильнее прежнего, достигнуть больших размеров тела, вообще, охватить своей видовой формой большее количество материи и энергии.
+1	Например	например	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	паразит	паразит	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	с	с	ADP	_	_	_	_	_	_
+5	редуцированной	редуцировать	VERB	_	Aspect=Perf|Case=Ins|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+6	организацией	организация	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	живя	жить	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Act	_	_	_	_
+9	за	за	ADP	_	ExtPos=ADP	_	_	_	_
+10	счет	счет	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+11	соков	сок	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+12	широко	широко	ADV	_	Degree=Pos	_	_	_	_
+13	распространенного	распространенный	VERB	_	Aspect=Perf|Case=Gen|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+14	вида	вид	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+17	размножиться	размножиться	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Mid	_	_	_	_
+18	сильнее	сильно	ADV	_	Degree=Cmp	_	_	_	_
+19	прежнего	прежний	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	достигнуть	достигнуть	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+22	больших	большой	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+23	размеров	размер	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+24	тела	тело	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	вообще	вообще	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	_	_	_	_	_	_
+28	охватить	охватить	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+29	своей	свой	DET	_	Case=Ins|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+30	видовой	видовой	ADJ	_	Case=Ins|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+31	формой	форма	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+32	большее	больший	ADJ	_	Case=Acc|Degree=Cmp|Gender=Neut|Number=Sing	_	_	_	_
+33	количество	количество	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+34	материи	материя	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+35	и	и	CCONJ	_	_	_	_	_	_
+36	энергии	энергия	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+37	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 78
+# sent_id = t9-3-p78-s3
+# text = Но поскольку редукция произошла, постольку заранее ограничивается и суживается сама возможность дальнейшего завоевательного движения.
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	поскольку	поскольку	SCONJ	_	_	_	_	_	_
+3	редукция	редукция	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+4	произошла	произойти	VERB	_	Aspect=Perf|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	постольку	постольку	SCONJ	_	_	_	_	_	_
+7	заранее	заранее	ADV	_	Degree=Pos	_	_	_	_
+8	ограничивается	ограничиваться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+9	и	и	CCONJ	_	_	_	_	_	_
+10	суживается	суживать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+11	сама	сам	DET	_	Case=Nom|Gender=Fem|Number=Sing|PronType=Emp	_	_	_	_
+12	возможность	возможность	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+13	дальнейшего	дальнейший	ADJ	_	Case=Gen|Degree=Sup|Gender=Neut|Number=Sing	_	_	_	_
+14	завоевательного	завоевательный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+15	движения	движение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 78
+# sent_id = t9-3-p78-s4
+# text = Паразит приспособился к определенным «хозяевам», которых эксплуатирует, и уже тем самым исключается его распространение в более широких размерах, чем распространение «хозяев».
+1	Паразит	паразит	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	приспособился	приспособиться	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Mid	_	_	_	_
+3	к	к	ADP	_	_	_	_	_	_
+4	определенным	определенный	ADJ	_	Case=Dat|Degree=Pos|Number=Plur	_	_	_	_
+5	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+6	хозяевам	хозяин	NOUN	_	Animacy=Anim|Case=Dat|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+7	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	которых	который	DET	_	Animacy=Anim|Case=Acc|Number=Plur|PronType=Rel	_	_	_	_
+10	эксплуатирует	эксплуатировать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	и	и	CCONJ	_	_	_	_	_	_
+13	уже	уже	ADV	_	Degree=Pos	_	_	_	_
+14	тем	то	PRON	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+15	самым	самый	DET	_	Case=Ins|Gender=Neut|Number=Sing|PronType=Emp	_	_	_	_
+16	исключается	исключать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+17	его	он	PRON	_	Case=Gen|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+18	распространение	распространение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+19	в	в	ADP	_	_	_	_	_	_
+20	более	более	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+21	широких	широкий	ADJ	_	Case=Loc|Degree=Pos|Number=Plur	_	_	_	_
+22	размерах	размер	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	чем	чем	SCONJ	_	_	_	_	_	_
+25	распространение	распространение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+26	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+27	хозяев	хозяин	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+28	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+29	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 78
+# sent_id = t9-3-p78-s5
+# text = Но и в этих рамках, если паразит размножается слишком сильно, новый предел кладется вымиранием «хозяев»; а поскольку они сами жизнеспособны и тектологически активны, постольку еще борьбой их против паразитической эксплуатации.
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	и	и	PART	_	_	_	_	_	_
+3	в	в	ADP	_	_	_	_	_	_
+4	этих	этот	DET	_	Case=Loc|Number=Plur|PronType=Dem	_	_	_	_
+5	рамках	рамка	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	если	если	SCONJ	_	_	_	_	_	_
+8	паразит	паразит	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+9	размножается	размножаться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+10	слишком	слишком	ADV	_	Degree=Pos	_	_	_	_
+11	сильно	сильно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	новый	новый	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+14	предел	предел	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+15	кладется	класться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+16	вымиранием	вымирание	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	_	_	_	_
+17	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+18	хозяев	хозяин	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+19	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+20	;	;	PUNCT	_	_	_	_	_	_
+21	а	а	CCONJ	_	_	_	_	_	_
+22	поскольку	поскольку	SCONJ	_	_	_	_	_	_
+23	они	они	PRON	_	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+24	сами	сам	DET	_	Case=Nom|Number=Plur|PronType=Emp	_	_	_	_
+25	жизнеспособны	жизнеспособный	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	_
+26	и	и	CCONJ	_	_	_	_	_	_
+27	тектологически	тектологически	ADV	_	Degree=Pos	_	_	_	_
+28	активны	активный	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	_	_	_	_	_	_
+30	постольку	постольку	SCONJ	_	_	_	_	_	_
+31	еще	еще	ADV	_	Degree=Pos	_	_	_	_
+32	борьбой	борьба	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+33	их	они	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+34	против	против	ADP	_	_	_	_	_	_
+35	паразитической	паразитический	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+36	эксплуатации	эксплуатация	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+37	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 78
+# sent_id = t9-3-p78-s6
+# text = Человек, например, рано или поздно истребит всех своих паразитов.
+1	Человек	человек	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	например	например	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	рано	рано	ADV	_	Degree=Pos	_	_	_	_
+6	или	или	CCONJ	_	_	_	_	_	_
+7	поздно	поздно	ADV	_	Degree=Pos	_	_	_	_
+8	истребит	истребить	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+9	всех	весь	DET	_	Animacy=Anim|Case=Acc|Number=Plur|PronType=Tot	_	_	_	_
+10	своих	свой	DET	_	Animacy=Anim|Case=Acc|Number=Plur|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+11	паразитов	паразит	NOUN	_	Animacy=Anim|Case=Acc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = t9-3
+# par = 79
+# sent_id = t9-3-p79-s1
+# text = Не исключена, безусловно, и возможность того, что границы жизни редуцированного вида все-таки будут вновь расширены на каких-либо иных и новых путях приспособления; но это уже случится не благодаря утрате организмом части его органов и функций, а несмотря на нее, например, если не вполне редуцированные группировки вновь шаг за шагом восстанавливаются.
+1	Не	не	PART	_	Polarity=Neg	_	_	_	_
+2	исключена	исключить	VERB	_	Aspect=Perf|Gender=Fem|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	безусловно	безусловно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	и	и	PART	_	_	_	_	_	_
+7	возможность	возможность	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+8	того	то	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	что	что	SCONJ	_	_	_	_	_	_
+11	границы	граница	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+12	жизни	жизнь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+13	редуцированного	редуцировать	VERB	_	Aspect=Perf|Case=Gen|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+14	вида	вид	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+15	все-таки	все-таки	PART	_	_	_	_	_	_
+16	будут	быть	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+17	вновь	вновь	ADV	_	Degree=Pos	_	_	_	_
+18	расширены	расширить	VERB	_	Aspect=Perf|Number=Plur|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	_
+19	на	на	ADP	_	_	_	_	_	_
+20	каких-либо	какой-либо	DET	_	Case=Loc|Number=Plur|PronType=Ind	_	_	_	_
+21	иных	иной	DET	_	Case=Loc|Number=Plur|PronType=Tot	_	_	_	_
+22	и	и	CCONJ	_	_	_	_	_	_
+23	новых	новый	ADJ	_	Case=Loc|Degree=Pos|Number=Plur	_	_	_	_
+24	путях	путь	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Plur	_	_	_	_
+25	приспособления	приспособление	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+26	;	;	PUNCT	_	_	_	_	_	_
+27	но	но	CCONJ	_	_	_	_	_	_
+28	это	это	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+29	уже	уже	ADV	_	Degree=Pos	_	_	_	_
+30	случится	случиться	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Mid	_	_	_	_
+31	не	не	PART	_	Polarity=Neg	_	_	_	_
+32	благодаря	благодаря	ADP	_	_	_	_	_	_
+33	утрате	утрата	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+34	организмом	организм	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	_
+35	части	часть	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+36	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+37	органов	орган	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+38	и	и	CCONJ	_	_	_	_	_	_
+39	функций	функция	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+40	,	,	PUNCT	_	_	_	_	_	_
+41	а	а	CCONJ	_	_	_	_	_	_
+42	несмотря	несмотря	ADV	_	Degree=Pos|ExtPos=ADV	_	_	_	_
+43	на	на	ADP	_	_	_	_	_	_
+44	нее	она	PRON	_	Case=Acc|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+45	,	,	PUNCT	_	_	_	_	_	_
+46	например	например	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+47	,	,	PUNCT	_	_	_	_	_	_
+48	если	если	SCONJ	_	_	_	_	_	_
+49	не	не	PART	_	Polarity=Neg	_	_	_	_
+50	вполне	вполне	ADV	_	Degree=Pos	_	_	_	_
+51	редуцированные	редуцировать	VERB	_	Aspect=Perf|Case=Nom|Number=Plur|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+52	группировки	группировка	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+53	вновь	вновь	ADV	_	Degree=Pos	_	_	_	_
+54	шаг	шаг	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+55	за	за	ADP	_	_	_	_	_	_
+56	шагом	шаг	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	_
+57	восстанавливаются	восстанавливаться	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	SpaceAfter=No
+58	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = t9-3
+# par = 80
+# sent_id = t9-3-p80-s1
+# text = Итак, приспособление к суженной среде само по себе должно рассматриваться как структурный регресс, потому что ведет к сокращению организационных возможностей.
+1	Итак	итак	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	приспособление	приспособление	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+4	к	к	ADP	_	_	_	_	_	_
+5	суженной	сужить	VERB	_	Aspect=Perf|Case=Dat|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+6	среде	среда	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+7	само	сам	DET	_	Case=Nom|Gender=Neut|Number=Sing|PronType=Emp	_	_	_	_
+8	по	по	ADP	_	_	_	_	_	_
+9	себе	себя	PRON	_	Case=Dat|PronType=Prs|Reflex=Yes	_	_	_	_
+10	должно	должен	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	_
+11	рассматриваться	рассматривать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Pass	_	_	_	_
+12	как	как	SCONJ	_	_	_	_	_	_
+13	структурный	структурный	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+14	регресс	регресс	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	потому	потому	ADV	_	Degree=Pos|ExtPos=SCONJ|PronType=Dem	_	_	_	_
+17	что	что	SCONJ	_	_	_	_	_	_
+18	ведет	вести	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+19	к	к	ADP	_	_	_	_	_	_
+20	сокращению	сокращение	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+21	организационных	организационный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+22	возможностей	возможность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = t9-3
+# par = 81
+# sent_id = t9-3-p81-s1
+# text = Вопрос о прогрессе организованной формы в ее сложной изменчивой среде не решается, следовательно, простой констатацией того, что сумма элементов данной формы возросла или что дезингрессии в отдельных ее группировках уменьшились.
+1	Вопрос	вопрос	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	о	о	ADP	_	_	_	_	_	_
+3	прогрессе	прогресс	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+4	организованной	организовать	VERB	_	Aspect=Perf|Case=Gen|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+5	формы	форма	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+6	в	в	ADP	_	_	_	_	_	_
+7	ее	ее	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+8	сложной	сложный	ADJ	_	Case=Loc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+9	изменчивой	изменчивый	ADJ	_	Case=Loc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+10	среде	среда	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+11	не	не	PART	_	Polarity=Neg	_	_	_	_
+12	решается	решать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	следовательно	следовательно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	простой	простой	ADJ	_	Case=Ins|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+17	констатацией	констатация	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+18	того	то	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	что	что	SCONJ	_	_	_	_	_	_
+21	сумма	сумма	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+22	элементов	элемент	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+23	данной	данный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+24	формы	форма	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+25	возросла	возрасти	VERB	_	Aspect=Perf|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+26	или	или	CCONJ	_	_	_	_	_	_
+27	что	что	SCONJ	_	_	_	_	_	_
+28	дезингрессии	дезингрессия	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+29	в	в	ADP	_	_	_	_	_	_
+30	отдельных	отдельный	ADJ	_	Case=Loc|Degree=Pos|Number=Plur	_	_	_	_
+31	ее	ее	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+32	группировках	группировка	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Plur	_	_	_	_
+33	уменьшились	уменьшиться	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Mid	_	_	_	SpaceAfter=No
+34	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 81
+# sent_id = t9-3-p81-s2
+# text = То и другое можно назвать «элементарными факторами прогресса», количественного и структурного.
+1	То	то	PRON	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+2	и	и	CCONJ	_	_	_	_	_	_
+3	другое	другой	DET	_	Case=Acc|Gender=Neut|Number=Sing|PronType=Tot	_	_	_	_
+4	можно	можно	VERB	_	_	_	_	_	_
+5	назвать	назвать	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+6	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+7	элементарными	элементарный	ADJ	_	Case=Ins|Degree=Pos|Number=Plur	_	_	_	_
+8	факторами	фактор	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Plur	_	_	_	_
+9	прогресса	прогресс	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+10	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	количественного	количественный	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+13	и	и	CCONJ	_	_	_	_	_	_
+14	структурного	структурный	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 81
+# sent_id = t9-3-p81-s3
+# text = Затем еще должен быть решен вопрос о соотношениях этих элементарных факторов, т. е. находятся ли они в организационном соответствии между собой, в «гармонической» связи; их дисгармония есть уже момент общего структурного регресса.
+1	Затем	затем	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+2	еще	еще	ADV	_	Degree=Pos	_	_	_	_
+3	должен	должен	ADJ	_	Degree=Pos|Gender=Masc|Number=Sing|Variant=Short	_	_	_	_
+4	быть	быть	AUX	_	VerbForm=Inf|Voice=Act	_	_	_	_
+5	решен	решить	VERB	_	Aspect=Perf|Gender=Masc|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	_	_	_	_
+6	вопрос	вопрос	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+7	о	о	ADP	_	_	_	_	_	_
+8	соотношениях	соотношение	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Plur	_	_	_	_
+9	этих	этот	DET	_	Case=Gen|Number=Plur|PronType=Dem	_	_	_	_
+10	элементарных	элементарный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+11	факторов	фактор	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	т.	то	PRON	_	Animacy=Inan|Case=Nom|ExtPos=CCONJ|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+14	е.	быть	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+15	находятся	находиться	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+16	ли	ли	PART	_	_	_	_	_	_
+17	они	они	PRON	_	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+18	в	в	ADP	_	_	_	_	_	_
+19	организационном	организационный	ADJ	_	Case=Loc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+20	соответствии	соответствие	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+21	между	между	ADP	_	_	_	_	_	_
+22	собой	себя	PRON	_	Case=Ins|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	в	в	ADP	_	_	_	_	_	_
+25	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+26	гармонической	гармонический	ADJ	_	Case=Loc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+27	»	»	PUNCT	_	_	_	_	_	_
+28	связи	связь	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+29	;	;	PUNCT	_	_	_	_	_	_
+30	их	их	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+31	дисгармония	дисгармония	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+32	есть	быть	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+33	уже	уже	ADV	_	Degree=Pos	_	_	_	_
+34	момент	момент	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+35	общего	общий	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+36	структурного	структурный	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+37	регресса	регресс	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+38	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 81
+# sent_id = t9-3-p81-s4
+# text = И наконец, даже в рамках гармонии между ними остается вопрос о расширении или сужении возможностей дальнейшего тектологического развития.
+1	И	и	CCONJ	_	_	_	_	_	_
+2	наконец	наконец	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	даже	даже	PART	_	_	_	_	_	_
+5	в	в	ADP	_	_	_	_	_	_
+6	рамках	рамка	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Plur	_	_	_	_
+7	гармонии	гармония	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+8	между	между	ADP	_	_	_	_	_	_
+9	ними	они	PRON	_	Case=Ins|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+10	остается	оставаться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+11	вопрос	вопрос	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+12	о	о	ADP	_	_	_	_	_	_
+13	расширении	расширение	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+14	или	или	CCONJ	_	_	_	_	_	_
+15	сужении	сужение	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+16	возможностей	возможность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+17	дальнейшего	дальнейший	ADJ	_	Case=Gen|Degree=Sup|Gender=Neut|Number=Sing	_	_	_	_
+18	тектологического	тектологический	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+19	развития	развитие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 81
+# sent_id = t9-3-p81-s5
+# text = Фактически, первое выражается в возрастании многообразия и разносторонности группировок, второе — в уменьшении; причем последний случай есть также момент регресса.
+1	Фактически	фактически	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	первое	первый	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+4	выражается	выражаться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+5	в	в	ADP	_	_	_	_	_	_
+6	возрастании	возрастание	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+7	многообразия	многообразие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+8	и	и	CCONJ	_	_	_	_	_	_
+9	разносторонности	разносторонность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+10	группировок	группировка	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	второе	второй	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+13	—	—	PUNCT	_	_	_	_	_	_
+14	в	в	ADP	_	_	_	_	_	_
+15	уменьшении	уменьшение	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+16	;	;	PUNCT	_	_	_	_	_	_
+17	причем	причем	CCONJ	_	_	_	_	_	_
+18	последний	последний	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+19	случай	случай	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+20	есть	быть	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+21	также	также	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+22	момент	момент	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+23	регресса	регресс	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = t9-3
+# par = 82
+# sent_id = t9-3-p82-s1
+# text = «Чистый» прогресс, не связанный с регрессивными моментами, есть лишь предельное понятие, тектологическая схема.
+1	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+2	Чистый	чистый	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+3	»	»	PUNCT	_	_	_	_	_	_
+4	прогресс	прогресс	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	не	не	PART	_	Polarity=Neg	_	_	_	_
+7	связанный	связать	VERB	_	Aspect=Perf|Case=Nom|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+8	с	с	ADP	_	_	_	_	_	_
+9	регрессивными	регрессивный	ADJ	_	Case=Ins|Degree=Pos|Number=Plur	_	_	_	_
+10	моментами	момент	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	есть	быть	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+13	лишь	лишь	PART	_	_	_	_	_	_
+14	предельное	предельный	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+15	понятие	понятие	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	тектологическая	тектологический	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+18	схема	схема	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 82
+# sent_id = t9-3-p82-s2
+# text = В действительности они всегда к нему примешиваются; и дело только в соотношении двух сторон, в большей или меньшей степени перевеса одной над другой.
+1	В	в	ADP	_	_	_	_	_	_
+2	действительности	действительность	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+3	они	они	PRON	_	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+4	всегда	всегда	ADV	_	Degree=Pos|PronType=Tot	_	_	_	_
+5	к	к	ADP	_	_	_	_	_	_
+6	нему	он	PRON	_	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+7	примешиваются	примешиваться	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	SpaceAfter=No
+8	;	;	PUNCT	_	_	_	_	_	_
+9	и	и	CCONJ	_	_	_	_	_	_
+10	дело	дело	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+11	только	только	PART	_	_	_	_	_	_
+12	в	в	ADP	_	_	_	_	_	_
+13	соотношении	соотношение	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+14	двух	два	NUM	_	Case=Gen|Gender=Fem|NumForm=Word|NumType=Card	_	_	_	_
+15	сторон	сторона	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	в	в	ADP	_	_	_	_	_	_
+18	большей	больший	ADJ	_	Case=Loc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+19	или	или	CCONJ	_	_	_	_	_	_
+20	меньшей	меньший	ADJ	_	Case=Loc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+21	степени	степень	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+22	перевеса	перевес	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+23	одной	один	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Ind	_	_	_	_
+24	над	над	ADP	_	_	_	_	_	_
+25	другой	другой	DET	_	Case=Ins|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = t9-3
+# par = 83
+# sent_id = t9-3-p83-s1
+# text = Анализ этого соотношения иногда сложен и труден и обычно дает лишь приблизительные результаты.
+1	Анализ	анализ	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	этого	этот	DET	_	Case=Gen|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+3	соотношения	соотношение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+4	иногда	иногда	ADV	_	Degree=Pos|PronType=Tot	_	_	_	_
+5	сложен	сложный	ADJ	_	Degree=Pos|Gender=Masc|Number=Sing|Variant=Short	_	_	_	_
+6	и	и	CCONJ	_	_	_	_	_	_
+7	труден	трудный	ADJ	_	Degree=Pos|Gender=Masc|Number=Sing|Variant=Short	_	_	_	_
+8	и	и	CCONJ	_	_	_	_	_	_
+9	обычно	обычно	ADV	_	Degree=Pos	_	_	_	_
+10	дает	давать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+11	лишь	лишь	PART	_	_	_	_	_	_
+12	приблизительные	приблизительный	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+13	результаты	результат	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 83
+# sent_id = t9-3-p83-s2
+# text = Но его значение, даже и практическое, может быть огромным.
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+3	значение	значение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	даже	даже	PART	_	_	_	_	_	_
+6	и	и	PART	_	_	_	_	_	_
+7	практическое	практический	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+10	быть	быть	AUX	_	VerbForm=Inf|Voice=Act	_	_	_	_
+11	огромным	огромный	ADJ	_	Case=Ins|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 83
+# sent_id = t9-3-p83-s3
+# text = Особенно велико оно в деле решения вопросов социальной жизни и борьбы.
+1	Особенно	особенно	ADV	_	Degree=Pos	_	_	_	_
+2	велико	большой	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	_
+3	оно	оно	PRON	_	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+4	в	в	ADP	_	_	_	_	_	_
+5	деле	дело	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+6	решения	решение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+7	вопросов	вопрос	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+8	социальной	социальный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+9	жизни	жизнь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+10	и	и	CCONJ	_	_	_	_	_	_
+11	борьбы	борьба	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 83
+# sent_id = t9-3-p83-s4
+# text = Только на таком анализе и может основываться вполне объективная оценка того или иного преобразования социальных форм, точное понимание исторической роли и вероятной судьбы того или иного класса.
+1	Только	только	PART	_	_	_	_	_	_
+2	на	на	ADP	_	_	_	_	_	_
+3	таком	такой	DET	_	Case=Loc|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+4	анализе	анализ	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+5	и	и	PART	_	_	_	_	_	_
+6	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+7	основываться	основываться	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Mid	_	_	_	_
+8	вполне	вполне	ADV	_	Degree=Pos	_	_	_	_
+9	объективная	объективный	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+10	оценка	оценка	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+11	того	тот	DET	_	Case=Gen|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+12	или	или	CCONJ	_	_	_	_	_	_
+13	иного	иной	DET	_	Case=Gen|Gender=Neut|Number=Sing|PronType=Tot	_	_	_	_
+14	преобразования	преобразование	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+15	социальных	социальный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+16	форм	форма	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	точное	точный	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+19	понимание	понимание	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+20	исторической	исторический	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+21	роли	роль	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+22	и	и	CCONJ	_	_	_	_	_	_
+23	вероятной	вероятный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+24	судьбы	судьба	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+25	того	тот	DET	_	Case=Gen|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+26	или	или	CCONJ	_	_	_	_	_	_
+27	иного	иной	DET	_	Case=Gen|Gender=Masc|Number=Sing|PronType=Tot	_	_	_	_
+28	класса	класс	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+29	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = t9-3
+# par = 84
+# sent_id = t9-3-p84-s1
+# text = Например, в развитии античного общества прогресс жизни количественный, а во многих отношениях даже и структурный шел рядом с редукцией производительных активностей его центральной группировки — высшего класса и с общим регрессом жизни его низов.
+1	Например	например	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	в	в	ADP	_	_	_	_	_	_
+4	развитии	развитие	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+5	античного	античный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+6	общества	общество	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+7	прогресс	прогресс	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+8	жизни	жизнь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+9	количественный	количественный	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	а	а	CCONJ	_	_	_	_	_	_
+12	во	в	ADP	_	_	_	_	_	_
+13	многих	многий	DET	_	Case=Loc|Number=Plur|PronType=Tot	_	_	_	_
+14	отношениях	отношение	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Plur	_	_	_	_
+15	даже	даже	PART	_	_	_	_	_	_
+16	и	и	PART	_	_	_	_	_	_
+17	структурный	структурный	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+18	шел	идти	VERB	_	Aspect=Imp|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+19	рядом	рядом	ADV	_	Degree=Pos	_	_	_	_
+20	с	с	ADP	_	_	_	_	_	_
+21	редукцией	редукция	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+22	производительных	производительный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+23	активностей	активность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+24	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+25	центральной	центральный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+26	группировки	группировка	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+27	—	—	PUNCT	_	_	_	_	_	_
+28	высшего	высший	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+29	класса	класс	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+30	и	и	CCONJ	_	_	_	_	_	_
+31	с	с	ADP	_	_	_	_	_	_
+32	общим	общий	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+33	регрессом	регресс	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	_
+34	жизни	жизнь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+35	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+36	низов	низ	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+37	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 84
+# sent_id = t9-3-p84-s2
+# text = Этим определилась судьба античного общества, его переход в разложение, и затем крушение.
+1	Этим	это	PRON	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+2	определилась	определиться	VERB	_	Aspect=Perf|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Mid	_	_	_	_
+3	судьба	судьба	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+4	античного	античный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+5	общества	общество	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+8	переход	переход	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+9	в	в	ADP	_	_	_	_	_	_
+10	разложение	разложение	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	и	и	CCONJ	_	_	_	_	_	_
+13	затем	затем	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+14	крушение	крушение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = t9-3
+# par = 85
+# sent_id = t9-3-p85-s1
+# text = Можно полагать, что судьба новейшей буржуазии определится также редуктивным развитием ее производственных функций.
+1	Можно	можно	VERB	_	_	_	_	_	_
+2	полагать	полагать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	что	что	SCONJ	_	_	_	_	_	_
+5	судьба	судьба	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+6	новейшей	новейший	ADJ	_	Case=Gen|Degree=Sup|Gender=Fem|Number=Sing	_	_	_	_
+7	буржуазии	буржуазия	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+8	определится	определиться	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Mid	_	_	_	_
+9	также	также	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+10	редуктивным	редуктивный	ADJ	_	Case=Ins|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+11	развитием	развитие	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	_	_	_	_
+12	ее	ее	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+13	производственных	производственный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+14	функций	функция	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = t9-3
+# par = 85
+# sent_id = t9-3-p85-s2
+# text = Что же касается судьбы современного общества в целом, то она будет зависеть от соотношения прогрессивного и регрессивного моментов в развитии его низов.
+1	Что	что	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+2	же	же	PART	_	_	_	_	_	_
+3	касается	касаться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+4	судьбы	судьба	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+5	современного	современный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+6	общества	общество	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+7	в	в	ADP	_	_	_	_	_	_
+8	целом	целое	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	то	то	SCONJ	_	_	_	_	_	_
+11	она	она	PRON	_	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+12	будет	быть	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+13	зависеть	зависеть	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+14	от	от	ADP	_	_	_	_	_	_
+15	соотношения	соотношение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+16	прогрессивного	прогрессивный	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+17	и	и	CCONJ	_	_	_	_	_	_
+18	регрессивного	регрессивный	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+19	моментов	момент	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+20	в	в	ADP	_	_	_	_	_	_
+21	развитии	развитие	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+22	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+23	низов	низ	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No

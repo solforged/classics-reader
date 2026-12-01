@@ -372,6 +372,22 @@ export const site: ReaderSite = {
       levels: [{ name: "Paragraph", list: true, opening: true }],
       sources: { ru: TEKT_RUSSIAN, en: TEKT_ENGLISH },
     },
+    {
+      slug: "tektology-9",
+      abbr: "Tekt. 9",
+      title: "Глава IX. Организационная диалектика",
+      english: "Chapter IX. Organizational Dialectics",
+      summary: "Every organizational process runs through a tektological act of three phases: a conjugation (crisis " +
+        "C), systemic differentiation with its contradictions (crisis D), and consolidation. Hegel’s and Marx’s triad " +
+        "of thesis, antithesis and synthesis is a formal, philosophical expression of the same cycle. Organizedness " +
+        "can grow in quantity while declining in structure, as Ringelmann’s experiments on joint effort show, and " +
+        "what counts as progress depends on the environment. The newest layers of a form are the least durable, so " +
+        "destruction retraces formation in reverse, and development repeats its history in abbreviated form.",
+      collection: "tektology",
+      group: TEKT_BOOK_TWO,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: { ru: TEKT_RUSSIAN, en: TEKT_ENGLISH },
+    },
   ],
   sourceNotes: {},
   notes: {
