@@ -299,10 +299,10 @@ export async function buildProse(collection: ProseCollection): Promise<Collectio
  * Σολύγεια, τηεριμενες for Θηριμένης). Such a lemma has no accent or breathing, which no name's lemma lacks; the word
  * then takes its printed form as lemma.
  */
-const garbled = (token: AgdtWord): boolean => /^\p{Lu}/u.test(token.form) && !/[\u0300\u0301\u0313\u0314\u0342]/u.test(token.lemma.normalize("NFD"));
+export const garbled = (token: AgdtWord): boolean => /^\p{Lu}/u.test(token.form) && !/[\u0300\u0301\u0313\u0314\u0342]/u.test(token.lemma.normalize("NFD"));
 
 /** True when the token has no usable lemma or part of speech. */
-const untagged = (token: AgdtWord): boolean => !token.lemma || token.postag[0] === "-" || token.postag[0] === "x";
+export const untagged = (token: AgdtWord): boolean => !token.lemma || token.postag[0] === "-" || token.postag[0] === "x";
 
 /**
  * The English sections in the Greek's order: the same chapters and sections, numbered alike but for those listed in

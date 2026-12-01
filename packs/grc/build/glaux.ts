@@ -9,10 +9,15 @@
 import type { AgdtWord } from "./agdt";
 
 export interface GlauxWord extends AgdtWord {
-  /** The line the word stands in, "poem.line", or its section, "book.chapter.section", or Bekker page ("1252a"). */
+  /**
+   * The line the word stands in, "poem.line", or its section, "book.chapter.section", Bekker page ("1252a") or
+   * Stephanus page ("17a").
+   */
   line: string;
   /** The book attribute (`div_book`), when GLAUx carries it separately from `line`. */
   book?: string;
+  /** The editor supplied the word, or part of it (`form_original` "<μέ>γας"). */
+  supplied?: true;
 }
 
 const ENTITY: Readonly<Record<string, string>> = { "&amp;": "&", "&quot;": "\"", "&lt;": "<", "&gt;": ">", "&apos;": "'" };
@@ -48,7 +53,7 @@ export function readGlaux(xml: string): GlauxWord[] {
       const a = attributes(wordAttributes);
       if (a.artificial) continue;
       if (a.form === "" && a.form_original?.startsWith("{")) continue; // deleted by the editor: "{καὶ}"
-      const line = a.line ?? a.div_section ?? a.div_bekker_page ?? a.div_fragment ?? a.div_chapter;
+      const line = a.line ?? a.div_stephanus_section ?? a.div_section ?? a.div_bekker_page ?? a.div_fragment ?? a.div_chapter;
       if (!a.form || a.postag === undefined || !line) throw new Error(`GLAUx word without form, postag or line: ${token}`);
       const book = a.div_book ? { book: a.div_book } : {};
       if (a.lemma === "G") { // a page break
@@ -58,7 +63,7 @@ export function readGlaux(xml: string): GlauxWord[] {
       }
       words.push({
         at: `${sentence}.${a.id}`, form: a.form.normalize("NFC"), lemma: (a.lemma ?? "").normalize("NFC"),
-        postag: a.postag, relation: a.relation ?? "", line, ...book,
+        postag: a.postag, relation: a.relation ?? "", line, ...book, ...(a.form_original?.includes("<") ? { supplied: true } : {}),
       });
     } else {
       sentence = undefined;
