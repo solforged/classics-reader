@@ -4678,12 +4678,12 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Hesiodos",
     pos: "proper noun",
-    gloss: "Pindar, Theban lyric poet of the early fifth century BC; Ol. = his Olympian Odes. Alexander spared his house when Thebes fell",
+    gloss: "Hesiod, the early Greek poet of the Theogony and Works and Days",
   },
   {
     head: "Pindar",
     pos: "proper noun",
-    gloss: "Pindar, Theban lyric poet of the early fifth century BC; Ol. = his Olympian Odes",
+    gloss: "Pindar, Theban lyric poet of the early fifth century BC; Ol. = his Olympian Odes. Alexander spared his house when Thebes fell",
   },
   {
     head: "Aischylos",
@@ -11763,6 +11763,7229 @@ export const GLOSSARY: readonly GlossaryItem[] = [
     pos: "proper noun",
     gloss: "Aeneas Silvius, who at Basel had Jerome of Prague tell him of the Lithuanian pagans in his Historia de Europa (c. XXVI); he reports the serpent cult",
   },
+  // Usener §§9–14: Greek gods, heroes, persons and places
+  {
+    head: "Erechtheus",
+    pos: "proper noun",
+    gloss: "Attic hero and god, worshipped on the Acropolis with Athena; the Erechtheion is named after him. The name is analysed as ‘breaker’ (stem ἐρεκ-, ‘break, tear apart’); he is later merged with Poseidon, and the epithet ‘earth-born’ is given to him in Herodotus",
+  },
+  {
+    head: "Charis",
+    pos: "proper noun",
+    gloss: "Greek Charis (plural Charites, German Chariten): the Graces, goddesses of grace and festive joy, imagined in twos or threes; in Hesiod’s Theogony they are named Aglaia, Euphrosyne and Thalia, and the old Attic pair is Auxo and Hegemone",
+  },
+  {
+    head: "Kurotrophos",
+    pos: "proper noun",
+    gloss: "Greek ‘nurse of boys and children’ (κουροτρόφος), a goddess of Athenian cult who received sacrifice with Athena Polias and Pandrosos; she is also a type in art, a seated or standing woman holding a child",
+  },
+  {
+    head: "Pandrosos",
+    pos: "proper noun",
+    gloss: "Attic goddess, one of the three daughters of Kekrops with Aglauros and Herse; her name means ‘all-bedewing’, a goddess of the spring rain that brings growth, and her temple was the Pandroseion on the Acropolis",
+  },
+  {
+    head: "Erichthonios",
+    pos: "proper noun",
+    gloss: "Attic hero, the child born from the earth whom Athena hid in a chest entrusted to the daughters of Kekrops; the name is read as ἐρικ-χθον-, ‘earth-tearer’",
+  },
+  {
+    head: "Aglauros",
+    pos: "proper noun",
+    gloss: "Attic heroine, one of the three daughters of Kekrops; in the tradition from Philochoros she gave her life for the fatherland in the war of Eumolpos against Erechtheus, and her sanctuary lay below the north slope of the Acropolis, where the ephebes swore their oath (Agraulos is the variant spelling)",
+  },
+  {
+    head: "Aigina",
+    pos: "proper noun",
+    gloss: "Aigina, island in the Saronic Gulf; the cult of Damia and Auxesia was brought there from Epidauros according to Herodotus’ account",
+  },
+  {
+    head: "Thallo",
+    pos: "proper noun",
+    gloss: "Attic goddess, one of the two Horai honoured at Athens with Karpo, goddess of sprouting fruit; her name is synonymous with Thalia",
+  },
+  {
+    head: "Auxesia",
+    pos: "proper noun",
+    gloss: "Greek goddess of growth, paired with Damia (Spartan Damoia) in the cult of the Peloponnese and Aigina",
+  },
+  {
+    head: "Hegemone",
+    pos: "proper noun",
+    gloss: "Greek ‘the leader’: one of the old Attic Charites, paired with Auxo and named with them in the ephebes’ oath",
+  },
+  {
+    head: "Herse",
+    pos: "proper noun",
+    gloss: "Attic heroine, one of the three daughters of Kekrops with Aglauros and Pandrosos, who were given the chest with Erichthonios to keep",
+  },
+  {
+    head: "Kalligeneia",
+    pos: "proper noun",
+    gloss: "Greek goddess of birth invoked at the Thesmophoria, whose name is the title of the third day of that festival (τὰ Καλλιγένεια); ancient scholars guessed variously Ge or Demeter behind it",
+  },
+  {
+    head: "Kekrops",
+    pos: "proper noun",
+    gloss: "Legendary snake-footed, earth-born first king of Athens and founder of the Kekropia, the Acropolis; father of Aglauros, Herse and Pandrosos, with a shrine (Kekropion) beside the Pandroseion; Usener links the name to καρπός ‘fruit’",
+  },
+  {
+    head: "Polias",
+    pos: "proper noun",
+    gloss: "Greek ‘of the city’, in Athena Polias: Athena as the protecting goddess of the Athenian citadel, whose old temple on the Acropolis adjoined the Pandroseion with the sacred olive tree",
+  },
+  {
+    head: "Auxo",
+    pos: "proper noun",
+    gloss: "Attic goddess of growth, one of the old Attic Charites with Hegemone, who embodies the same idea as Auxesia; named with Thallo and Hegemone in the ephebes’ oath",
+  },
+  {
+    head: "Damia",
+    pos: "proper noun",
+    gloss: "Greek goddess of the Peloponnese and Aigina, paired with Auxesia (Spartan form Damoia); in the passage a goddess of the light of heaven",
+  },
+  {
+    head: "Epidaurier",
+    pos: "noun",
+    gloss: "The Epidaurians, people of Epidauros, who in Herodotus’ story set up the images of Damia and Auxesia on the advice of the Delphic oracle",
+  },
+  {
+    head: "Karpo",
+    pos: "proper noun",
+    gloss: "Attic goddess, one of the two Horai with Thallo; her name means ‘fruit’, the goddess of ripening fruit",
+  },
+  {
+    head: "Opaon",
+    pos: "proper noun",
+    gloss: "God of Cyprus honoured at Amargetti near Paphos, mostly as Opaon Melanthios; the name is derived from ὀπώρα, ὀπός ‘juice’, so ‘the ripener of fruit’",
+  },
+  {
+    head: "Aglaïa",
+    pos: "proper noun",
+    gloss: "Greek ‘the bright’ (of shimmering splendour), one of the three Charites in Hesiod, a goddess of heavenly light",
+  },
+  {
+    head: "Diomedes",
+    pos: "proper noun",
+    gloss: "Greek hero’s name; here the hero whose temple at Salamis on Cyprus stood in one sacred precinct with those of Athene and Agraulos, where a human sacrifice was made until the time of Tiberius",
+  },
+  {
+    head: "Eirene",
+    pos: "proper noun",
+    gloss: "Greek goddess Peace, daughter of Zeus and Themis in Hesiod’s Theogony, shown by Kephisodotos as a kindly maternal goddess",
+  },
+  {
+    head: "Erechtheion",
+    pos: "noun",
+    gloss: "The Erechtheion, the old temple of Athena Polias on the Acropolis of Athens, named after Erechtheus",
+  },
+  {
+    head: "Plutarch",
+    pos: "proper noun",
+    gloss: "Plutarch, Greek biographer and essayist (about AD 46 – after 119)",
+  },
+  {
+    head: "Themis",
+    pos: "proper noun",
+    gloss: "Greek goddess of right and custom, mother with Zeus of Eirene in Hesiod’s Theogony",
+  },
+  {
+    head: "Thesmophorien",
+    pos: "noun",
+    gloss: "The Thesmophoria, Greek festival of Demeter celebrated by women; at Athens its third day was named Kalligeneia",
+  },
+  {
+    head: "Boedromion",
+    pos: "proper noun",
+    gloss: "Attic month (about September–October), in which the great Eleusinia were held",
+  },
+  {
+    head: "Butes",
+    pos: "proper noun",
+    gloss: "Attic hero, brother of Erechtheus and forefather of the Eteobutadai, with an altar in the Erechtheion and his own priest; ‘cattle-herder’",
+  },
+  {
+    head: "Dionysostheater",
+    pos: "noun",
+    gloss: "The theatre of Dionysos at Athens, below the south slope of the Acropolis",
+  },
+  {
+    head: "Eleusinien",
+    pos: "proper noun",
+    gloss: "The great Eleusinia, the festival of Demeter at Eleusis held in the month Boedromion, with the jeering at the bridge (γεφυρισμοί)",
+  },
+  {
+    head: "Lakedaimon",
+    pos: "proper noun",
+    gloss: "Lakedaimon, the land of Sparta in Laconia",
+  },
+  {
+    head: "Mnesilochos",
+    pos: "proper noun",
+    gloss: "Character in Aristophanes’ Thesmophoriazusae, who calls on the Genetyllides",
+  },
+  {
+    head: "Selinus",
+    pos: "proper noun",
+    gloss: "Selinus, name of Greek towns, the best known on the south coast of Sicily; the old dedication to Maleates that Usener cites (IGA 57) comes from the Selinus in Laconia",
+  },
+  {
+    head: "Taletitas",
+    pos: "proper noun",
+    gloss: "Epithet of Zeus at Sparta (Zeus Taletitas), tied to the peak Taleton on Taygetos",
+  },
+  {
+    head: "Triptolemos",
+    pos: "proper noun",
+    gloss: "Hero of the Attic Demeter myth and also a god, as his temple and priesthood show",
+  },
+  {
+    head: "Zeuxippe",
+    pos: "proper noun",
+    gloss: "Attic heroine, mother of Butes, whose name means ‘she who yokes horses’",
+  },
+  {
+    head: "Zeuxippos",
+    pos: "proper noun",
+    gloss: "Name in an Attic relief inscription (CIA II 1573), ‘he who yokes horses’",
+  },
+  {
+    head: "Aigineten",
+    pos: "noun",
+    gloss: "The people of Aigina (Aiginetans); in Usener (after Herodotus) they carry off the sacred images of Damia and Auxesia after their revolt and set them up at Oia",
+  },
+  {
+    head: "Aigleïs",
+    pos: "proper noun",
+    gloss: "One of the daughters of Hyakinthos sacrificed to ward off a plague",
+  },
+  {
+    head: "Akrai",
+    pos: "proper noun",
+    gloss: "Akrai, Sicilian town founded by Syracuse, the source of a dedicatory inscription naming Kalligeneia",
+  },
+  {
+    head: "Akraiphia",
+    pos: "proper noun",
+    gloss: "Akraiphia, Boeotian town where Zeus was worshipped as Opōreus (Ὀπωρεύς)",
+  },
+  {
+    head: "Alkiphron",
+    pos: "proper noun",
+    gloss: "Alkiphron, Greek writer of fictitious letters, who has the hetaira Glykera swear by Kalligeneia",
+  },
+  {
+    head: "Amargetti",
+    pos: "proper noun",
+    gloss: "Village on Cyprus near Paphos, where the remains of a small sanctuary of Opaon were found",
+  },
+  {
+    head: "Amynandriden",
+    pos: "proper noun",
+    gloss: "Attic clan from which the priests of Kekrops were taken down to the imperial period",
+  },
+  {
+    head: "Anthesterien",
+    pos: "proper noun",
+    gloss: "The Anthesteria, Athenian spring festival of Dionysos, at which the Horai appear in the god’s retinue",
+  },
+  {
+    head: "Antimachos",
+    pos: "proper noun",
+    gloss: "Greek poet, who called the Charites daughters of Helios and Aigle",
+  },
+  {
+    head: "Aphrodisios",
+    pos: "proper noun",
+    gloss: "Name of a month at Salamis on Cyprus (23 September to 23 October), in which a human sacrifice was made",
+  },
+  {
+    head: "Athenaios",
+    pos: "proper noun",
+    gloss: "Athenaios, Greek writer (Deipnosophistai); here he preserves the anecdote that puts verses addressed to Kourotrophos in Sophokles’ mouth as he courted Theoris",
+  },
+  {
+    head: "Brimo",
+    pos: "proper noun",
+    gloss: "Greek goddess, named with Artemis and Hekate among those who claim the title Kurotrophos",
+  },
+  {
+    head: "Brizo",
+    pos: "proper noun",
+    gloss: "Goddess of Delos, ‘the sleeper’, goddess of sleep, to whom women of Delos brought small boats of food and prayed for dream revelations",
+  },
+  {
+    head: "Chloe",
+    pos: "proper noun",
+    gloss: "Epithet of Demeter in the pair ‘Demeter Chloe and Kore’, to whom Isidotos dedicated a Kurotrophos",
+  },
+  {
+    head: "Errephorien",
+    pos: "proper noun",
+    gloss: "The Errephoria (also Arrephoria), Athenian festival of Athena in the month Skirophorion at which Pandrosos was honoured",
+  },
+  {
+    head: "Erysichthon",
+    pos: "proper noun",
+    gloss: "Figure of the Dorian Triopas story, read as ‘earth-tearer’ and closely related to Erichthonios",
+  },
+  {
+    head: "Eteobutaden",
+    pos: "proper noun",
+    gloss: "The Eteobutadai, Attic priestly clan, descendants of Butes",
+  },
+  {
+    head: "Eumolpos",
+    pos: "proper noun",
+    gloss: "Legendary figure of Eleusis, who fought a war against Erechtheus",
+  },
+  {
+    head: "Euphorion",
+    pos: "proper noun",
+    gloss: "Euphorion, Greek poet of the 3rd century BC; Usener notes he already knew the type of the naked Charites",
+  },
+  {
+    head: "Euphrosyne",
+    pos: "proper noun",
+    gloss: "One of the three Charites in Hesiod, the middle one, goddess of joy and festivity",
+  },
+  {
+    head: "Gaieochos",
+    pos: "proper noun",
+    gloss: "Epithet of Poseidon, ‘earth-holder’, in ‘priest of Poseidon Gaieochos and of Erechtheus’",
+  },
+  {
+    head: "Genetyllis",
+    pos: "proper noun",
+    gloss: "Attic goddess of birth (plural Genetyllides), set by Usener beside Kalligeneia",
+  },
+  {
+    head: "Hesperide",
+    pos: "proper noun",
+    gloss: "One of the Hesperides, nymphs of the western garden; one of them is named Aigle",
+  },
+  {
+    head: "Hestia",
+    pos: "proper noun",
+    gloss: "Greek goddess of the hearth, guessed by ancient commentators to be the Kurotrophos",
+  },
+  {
+    head: "Hyakinthos",
+    pos: "proper noun",
+    gloss: "Mythical hero, whose daughters were sacrificed to ward off a plague; one of them was named Aigleïs",
+  },
+  {
+    head: "Iphigeneia",
+    pos: "proper noun",
+    gloss: "Greek heroine, daughter of Agamemnon, who in places was worshipped as a goddess",
+  },
+  {
+    head: "Isidotos",
+    pos: "proper noun",
+    gloss: "Dedicator of a Kurotrophos to Demeter Chloe and Kore in later times",
+  },
+  {
+    head: "Kekropia",
+    pos: "proper noun",
+    gloss: "The Kekropia, the Acropolis of Athens, founded by Kekrops",
+  },
+  {
+    head: "Kephisodotos",
+    pos: "proper noun",
+    gloss: "Athenian sculptor, maker of the statue of Eirene of which a copy stands in the Glyptothek at Munich",
+  },
+  {
+    head: "Kleta",
+    pos: "proper noun",
+    gloss: "One of the two Spartan names of the old pair of goddesses (Phaenna and Kleta) in Alkman, as in Athens Auxo and Hegemone",
+  },
+  {
+    head: "Klymene",
+    pos: "proper noun",
+    gloss: "Mother, with Helios, of one of the Aigles",
+  },
+  {
+    head: "Kolias",
+    pos: "proper noun",
+    gloss: "Kolias, cape on the coast of Attica, in the epithet of Aphrodite Kolias, in whose temple images of the Genetyllides stood",
+  },
+  {
+    head: "Lecho",
+    pos: "proper noun",
+    gloss: "Spartan goddess, ‘woman in childbed’, to whom two dedications survive",
+  },
+  {
+    head: "Malea",
+    pos: "proper noun",
+    gloss: "Cape Malea, the Laconian headland",
+  },
+  {
+    head: "Maleates",
+    pos: "proper noun",
+    gloss: "God honoured at Selinus and in the ritual of the Athenian Asklepios temple, next to Apollon; an apple-tree god",
+  },
+  {
+    head: "Melanthos",
+    pos: "proper noun",
+    gloss: "Melanthos, taken by the reporter of the Cyprus inscriptions to be the place of the sanctuary and the source of the epithet Melanthios",
+  },
+  {
+    head: "Minyer",
+    pos: "noun",
+    gloss: "The Minyans, the old people of Orchomenos in Boeotia, whose protectors the Charites are in Pindar",
+  },
+  {
+    head: "Oia",
+    pos: "proper noun",
+    gloss: "Oia, place in the middle of the island of Aigina, where the stolen images were set up",
+  },
+  {
+    head: "Okeaniden",
+    pos: "proper noun",
+    gloss: "The Oceanids, daughters of Okeanos, who claim the epithet Kurotrophos",
+  },
+  {
+    head: "Pandroseion",
+    pos: "proper noun",
+    gloss: "The Pandroseion, the temple of Pandrosos on the Acropolis next to the Erechtheion",
+  },
+  {
+    head: "Panopeus",
+    pos: "proper noun",
+    gloss: "Father of Aigle, ‘all-seer’",
+  },
+  {
+    head: "Paphos",
+    pos: "proper noun",
+    gloss: "Paphos, city of Cyprus",
+  },
+  {
+    head: "Pedio",
+    pos: "proper noun",
+    gloss: "Field goddess Pedio, to whom dedications (Πεδιοῖ) in a Sicilian Chalcidian colony were made",
+  },
+  {
+    head: "Peisistratos",
+    pos: "proper noun",
+    gloss: "Peisistratos, tyrant of Athens in the sixth century BC",
+  },
+  {
+    head: "Phaenna",
+    pos: "proper noun",
+    gloss: "One of the two Spartan names of the old pair of goddesses (Phaenna and Kleta) in Alkman",
+  },
+  {
+    head: "Phaleron",
+    pos: "proper noun",
+    gloss: "Phaleron, harbour town of Athens, where Opaon occurs as a human name",
+  },
+  {
+    head: "Phaon",
+    pos: "proper noun",
+    gloss: "Title figure of a play by the comic poet Plato, in which the Kurotrophos prescribes the offerings women must bring to gain access to him",
+  },
+  {
+    head: "Philochoros",
+    pos: "proper noun",
+    gloss: "Athenian historian, whose account of the war between Eumolpos and Erechtheus is mentioned",
+  },
+  {
+    head: "Piraeus",
+    pos: "proper noun",
+    gloss: "Piraeus, the harbour of Athens",
+  },
+  {
+    head: "Praxiteles",
+    pos: "proper noun",
+    gloss: "Athenian sculptor, who established the complete nakedness of Aphrodite",
+  },
+  {
+    head: "Skirophorion",
+    pos: "proper noun",
+    gloss: "Attic month (about June–July), in which the Errephoria were held",
+  },
+  {
+    head: "Taleton",
+    pos: "proper noun",
+    gloss: "Peak of Taygetos, sacred to Helios according to Pausanias",
+  },
+  {
+    head: "Taygetos",
+    pos: "proper noun",
+    gloss: "The Taygetos mountain range in Laconia",
+  },
+  {
+    head: "Thalia",
+    pos: "proper noun",
+    gloss: "Greek ‘the blooming’ (Thaleia, Thalia), one of the three Charites in Hesiod and name of a Muse, equivalent to Thallo",
+  },
+  {
+    head: "Theophrast",
+    pos: "proper noun",
+    gloss: "Theophrastos, Greek philosopher, pupil of Aristotle, author of the Characters",
+  },
+  {
+    head: "Theoris",
+    pos: "proper noun",
+    gloss: "Hetaira Theoris, whom Sophokles in old age courted",
+  },
+  {
+    head: "Thesmophoriazusen",
+    pos: "noun",
+    gloss: "Aristophanes’ comedy Thesmophoriazusae (Women at the Thesmophoria)",
+  },
+  {
+    head: "Thesmophorion",
+    pos: "noun",
+    gloss: "The Thesmophorion, sanctuary of Demeter Thesmophoros",
+  },
+  {
+    head: "Kekropstöchter",
+    pos: "noun",
+    gloss: "Daughters of Kekrops: Aglauros, Herse and Pandrosos, to whom Erichthonios was entrusted in a closed chest",
+  },
+  {
+    head: "Unteritalien",
+    pos: "proper noun",
+    gloss: "Southern Italy, the region of the Greek colonies there",
+  },
+  {
+    head: "Horen",
+    pos: "noun",
+    gloss: "The Horai (Hours, Seasons), goddesses of the seasons and the ripening of the field, closely related to the Charites; the Athenians honoured two, Thallo and Karpo",
+  },
+  {
+    head: "Phokaia",
+    pos: "proper noun",
+    gloss: "Phokaia, Ionian city of Asia Minor, whose cult had the goddesses Gennaides",
+  },
+  {
+    head: "Lukian",
+    pos: "proper noun",
+    gloss: "Lukian (Lucian), Greek satirist; his dialogues of courtesans (Hetairikoi Dialogoi) are cited",
+  },
+  {
+    head: "Hygieia",
+    pos: "proper noun",
+    gloss: "Greek goddess Hygieia, ‘Health’, worshipped with Asklepios and counted among his daughters",
+  },
+  {
+    head: "Cheiron",
+    pos: "proper noun",
+    gloss: "Greek centaur Cheiron, teacher of heroes such as Achilleus and Iason and of Asklepios, and reputed first physician; called son of Kronos",
+  },
+  {
+    head: "Iatros",
+    pos: "proper noun",
+    gloss: "Greek ‘physician’ (iatros): the healing hero-god worshipped at Athens and elsewhere in Attica, with a temple and priesthood there",
+  },
+  {
+    head: "Medeia",
+    pos: "proper noun",
+    gloss: "Greek sorceress Medeia, daughter of Aietes, brought from Colchis by Iason as his wife; mother of Medeios or Medos",
+  },
+  {
+    head: "Iaso",
+    pos: "proper noun",
+    gloss: "Greek goddess of healing, daughter of Asklepios (in Aristophanes’ Amphiaraos a daughter of Amphiaraos); the female counterpart of Iason",
+  },
+  {
+    head: "Panakeia",
+    pos: "proper noun",
+    gloss: "Greek goddess Panakeia, a daughter of Asklepios, worshipped with Iaso and Hygieia; also honoured on the island of Kalymna",
+  },
+  {
+    head: "Aigle",
+    pos: "proper noun",
+    gloss: "Greek Aigle, ‘radiance’, counted among the daughters of Asklepios; in Epidauros regarded as his mother",
+  },
+  {
+    head: "Iason",
+    pos: "proper noun",
+    gloss: "Greek hero Iason, leader of the Argonauts, pupil of Cheiron like Asklepios; son of Aison and Polymede, husband of Medeia",
+  },
+  {
+    head: "Paian",
+    pos: "proper noun",
+    gloss: "Greek healing god Paian (epic Paieon), averter of evils and physician; later combined with Apollon and Asklepios",
+  },
+  {
+    head: "Medeios",
+    pos: "proper noun",
+    gloss: "Greek Medeios, son of Medeia and Iason, raised by Cheiron according to Hesiod’s Theogony",
+  },
+  {
+    head: "Epione",
+    pos: "proper noun",
+    gloss: "Greek goddess Epione, wife of Asklepios at Epidauros",
+  },
+  {
+    head: "Akeso",
+    pos: "proper noun",
+    gloss: "Greek goddess Akeso, a daughter of Asklepios, ‘the healer’, counted with Iaso and Panakeia",
+  },
+  {
+    head: "Aristeides",
+    pos: "proper noun",
+    gloss: "Aelius Aristides, Greek orator, cited for his praise of Asklepios, Hygieia and Asklepios’ sons Machaon and Podaleirios",
+  },
+  {
+    head: "Idas",
+    pos: "proper noun",
+    gloss: "Greek Idas, one of the brothers of Herakles whose altars stood at Olympia; some assign his altar to Akesidas",
+  },
+  {
+    head: "Akesidas",
+    pos: "proper noun",
+    gloss: "Greek Akesidas, ‘son of the healer’, the name some gave to the Olympian brother of Herakles that Pausanias calls Idas",
+  },
+  {
+    head: "Amphiaraos",
+    pos: "proper noun",
+    gloss: "Greek seer-hero Amphiaraos, whose sanctuary at Oropos was a place of healing by incubation, with Iaso, Hygieia and Panakeia in his circle",
+  },
+  {
+    head: "Asklepieion",
+    pos: "proper noun",
+    gloss: "Greek Asklepieion, a sanctuary of Asklepios, here especially the one at Athens",
+  },
+  {
+    head: "Eleusis",
+    pos: "proper noun",
+    gloss: "Eleusis, the Attic town of the Eleusinian festival and cult",
+  },
+  {
+    head: "Epimedes",
+    pos: "proper noun",
+    gloss: "Greek Epimedes, one of the Elean brothers of Herakles, ‘skilled in herbs and magic’",
+  },
+  {
+    head: "Hermippos",
+    pos: "proper noun",
+    gloss: "Hermippos, Athenian comic poet who named Iaso, Panakeia and Aigle as daughters of Asklepios",
+  },
+  {
+    head: "Iasos",
+    pos: "proper noun",
+    gloss: "Greek Iasos (also Iasios), one of the Elean brothers of Herakles, whose name points to ἰᾶσθαι, ‘to heal’; also a town in Caria",
+  },
+  {
+    head: "Machaon",
+    pos: "proper noun",
+    gloss: "Greek hero Machaon, son of Asklepios and a physician of the epic",
+  },
+  {
+    head: "Medos",
+    pos: "proper noun",
+    gloss: "Greek Medos, son of Medeia, who becomes king of the Medes",
+  },
+  {
+    head: "Trikka",
+    pos: "proper noun",
+    gloss: "Trikka, the Thessalian town of an early cult of Asklepios",
+  },
+  {
+    head: "Paionios",
+    pos: "proper noun",
+    gloss: "Greek Paionios (also Paionaios), one of the brothers of Herakles whose altars stood at Olympia; a derivative of Paieon",
+  },
+  {
+    head: "Alkon",
+    pos: "proper noun",
+    gloss: "Greek hero Alkon, taught with Asklepios by Cheiron; son of Erechtheus, father of Phaleros",
+  },
+  {
+    head: "Antiocheia",
+    pos: "proper noun",
+    gloss: "Antiocheia (Antioch), name of several cities: the one where Domitian built a public bath with a statue of Medea, and another in Caria",
+  },
+  {
+    head: "Aristarchos",
+    pos: "proper noun",
+    gloss: "Aristarchos, Alexandrian scholar of Homer, who rejected readings that joined Apollon and Paieon",
+  },
+  {
+    head: "Aristomachos",
+    pos: "proper noun",
+    gloss: "Greek hero name, borne by a healing hero worshipped at Marathon, also given to a brother of Adrastos and worked into the legends of the Heraklid migration; Usener reads it as ‘best kneader’",
+  },
+  {
+    head: "Autolykos",
+    pos: "proper noun",
+    gloss: "Greek Autolykos, father of Polymede and so grandfather of Iason",
+  },
+  {
+    head: "Diod",
+    pos: "proper noun",
+    gloss: "Greek historian Diodorus Siculus, cited by book and chapter",
+  },
+  {
+    head: "Epios",
+    pos: "proper noun",
+    gloss: "Greek Epios, whose name derives from ἤπιος, ‘gentle’; an ancestor of a family of physicians, also Euepios",
+  },
+  {
+    head: "Hesiod",
+    pos: "proper noun",
+    gloss: "Hesiod, early Greek epic poet (Theogony, fragments)",
+  },
+  {
+    head: "Ianiskos",
+    pos: "proper noun",
+    gloss: "Greek Ianiskos, a son of Asklepios added at unknown sanctuaries to Machaon and Podaleirios",
+  },
+  {
+    head: "Iasis",
+    pos: "proper noun",
+    gloss: "Greek Iasis, one of the four nymphs of a healing spring near the Elean village Herakleia",
+  },
+  {
+    head: "Ionien",
+    pos: "proper noun",
+    gloss: "Ionia, the Ionian cities and region of the Aegean coast and islands",
+  },
+  {
+    head: "Kalliphaeia",
+    pos: "proper noun",
+    gloss: "Greek Kalliphaeia, one of the nymphs of a healing spring near the Elean village Herakleia",
+  },
+  {
+    head: "Krates",
+    pos: "proper noun",
+    gloss: "Krates, in Usener the ancient Homeric scholar (Krates of Mallos) who, against Aristarchos, accepted a reading of Odyssey δ 231 that makes Apollon and Paian one",
+  },
+  {
+    head: "Kureten",
+    pos: "proper noun",
+    gloss: "the Kuretes, named in one passage as the Idaean Dactyls to whom Rhea entrusts the infant Zeus",
+  },
+  {
+    head: "Lampetia",
+    pos: "proper noun",
+    gloss: "Greek Lampetia, keeper of the Sun’s cattle in the Odyssey; named by Hermippos as mother of Asklepios’ children",
+  },
+  {
+    head: "Lebadeia",
+    pos: "proper noun",
+    gloss: "Lebadeia, the Boeotian town with the cult of Trophonios and his cave",
+  },
+  {
+    head: "Nikophanes",
+    pos: "proper noun",
+    gloss: "Nikophanes, Greek painter, pupil of Pausias",
+  },
+  {
+    head: "Pacuvius",
+    pos: "proper noun",
+    gloss: "Pacuvius, Roman tragic poet, author of a Medus",
+  },
+  {
+    head: "Paros",
+    pos: "proper noun",
+    gloss: "Paros, Aegean island",
+  },
+  {
+    head: "Podaleirios",
+    pos: "proper noun",
+    gloss: "Greek hero Podaleirios, son of Asklepios and a physician of the epic",
+  },
+  {
+    head: "Polymede",
+    pos: "proper noun",
+    gloss: "Greek Polymede, daughter of Autolykos, mother of Iason; hangs herself when Aison is forced to suicide",
+  },
+  {
+    head: "Rhea",
+    pos: "proper noun",
+    gloss: "Greek goddess Rhea, mother of Zeus, who entrusts the infant Zeus to the Idaean Daktyls",
+  },
+  {
+    head: "Sekyon",
+    pos: "proper noun",
+    gloss: "Sekyon (Sikyon), a Peloponnesian cult place",
+  },
+  {
+    head: "Synallaxis",
+    pos: "proper noun",
+    gloss: "Greek Synallaxis, one of the four nymphs of a healing spring near the Elean village Herakleia; ‘exchanging suffering for health’",
+  },
+  {
+    head: "Tanagra",
+    pos: "proper noun",
+    gloss: "Tanagra, town in Boeotia",
+  },
+  {
+    head: "Telesphoros",
+    pos: "proper noun",
+    gloss: "Greek Telesphoros, the small hooded boy figure at Asklepios’ shrines, taken from Pergamon by Athens and Epidauros; a god bringing the final healing",
+  },
+  {
+    head: "Thestios",
+    pos: "proper noun",
+    gloss: "Greek Thestios, husband of Megamede",
+  },
+  {
+    head: "Trophonios",
+    pos: "proper noun",
+    gloss: "Greek hero Trophonios, whose cave oracle was at Lebadeia; brother of Agamedes",
+  },
+  {
+    head: "Abonoteichos",
+    pos: "proper noun",
+    gloss: "Abonoteichos, the town where the impostor Alexander gave his snake-god, the rejuvenated Asklepios, the name Glykon",
+  },
+  {
+    head: "Adrastos",
+    pos: "proper noun",
+    gloss: "Greek legendary hero Adrastos, to whose brother the name Aristomachos is given",
+  },
+  {
+    head: "Agamedes",
+    pos: "proper noun",
+    gloss: "Greek Agamedes, brother of Trophonios, to whom a ram was sacrificed before descending into Trophonios’ cave",
+  },
+  {
+    head: "Agamēde",
+    pos: "proper noun",
+    gloss: "Greek Agamēde, ‘blonde’ daughter of Augeias and wife of Mulios, who knew as many healing drugs as the earth grows",
+  },
+  {
+    head: "Aietes",
+    pos: "proper noun",
+    gloss: "Greek Aietes, father of Medeia by Idyia or Hekate",
+  },
+  {
+    head: "Aison",
+    pos: "proper noun",
+    gloss: "Greek Aison, father of Iason and husband of Polymede, forced by Pelias to suicide",
+  },
+  {
+    head: "Akesis",
+    pos: "proper noun",
+    gloss: "Greek Akesis, honoured by the Epidaurians, whom Pausanias equates with Telesphoros and Euhamerion",
+  },
+  {
+    head: "Alexanor",
+    pos: "proper noun",
+    gloss: "Greek Alexanor, at Titane on the Asopos, son of Machaon, said to have founded the Asklepios shrine there",
+  },
+  {
+    head: "Alexenor",
+    pos: "proper noun",
+    gloss: "Greek Alexenor, added at unknown cult places to Machaon and Podaleirios as a son of Asklepios",
+  },
+  {
+    head: "Amphiaraeion",
+    pos: "proper noun",
+    gloss: "the Amphiaraeion, the sanctuary of Amphiaraos at Oropos, where healing by incubation was practised",
+  },
+  {
+    head: "Ariphron",
+    pos: "proper noun",
+    gloss: "Ariphron of Sikyon, who praised Hygieia as the oldest of the gods",
+  },
+  {
+    head: "Arsinoos",
+    pos: "proper noun",
+    gloss: "Greek Arsinoos of Tenedos, father of Hekamede",
+  },
+  {
+    head: "Asopos",
+    pos: "proper noun",
+    gloss: "the Asopos, the river by which Titane lay",
+  },
+  {
+    head: "Astyphilos",
+    pos: "proper noun",
+    gloss: "Astyphilos, Athenian archon in 420, the year Asklepios received a sanctuary in Athens",
+  },
+  {
+    head: "Augeias",
+    pos: "proper noun",
+    gloss: "Greek Augeias, father of Agamēde",
+  },
+  {
+    head: "Darron",
+    pos: "proper noun",
+    gloss: "Darron, the Macedonian daemon of the fresh feeling of health",
+  },
+  {
+    head: "Demetrias",
+    pos: "proper noun",
+    gloss: "Demetrias, a town on the Pelion, where a family worshipped Cheiron as ancestor",
+  },
+  {
+    head: "Domitian",
+    pos: "proper noun",
+    gloss: "the Roman emperor Domitian, who built a public bath at Antiocheia",
+  },
+  {
+    head: "Ennius",
+    pos: "proper noun",
+    gloss: "Ennius, early Roman poet, named with Pacuvius",
+  },
+  {
+    head: "Epio",
+    pos: "proper noun",
+    gloss: "Greek Epio, a daughter of Asklepios in Herondas’ prayer, named with Panake and Iaso",
+  },
+  {
+    head: "Eryximachos",
+    pos: "proper noun",
+    gloss: "Greek Eryximachos, a physician, son of Akumenos",
+  },
+  {
+    head: "Euenor",
+    pos: "proper noun",
+    gloss: "Euenor of Akarnania, a physician active at Athens about 231",
+  },
+  {
+    head: "Euepios",
+    pos: "proper noun",
+    gloss: "Greek Euepios, an ancestor of a family of physicians",
+  },
+  {
+    head: "Euphronios",
+    pos: "proper noun",
+    gloss: "Euphronios, whose inscription shows that Hygieia was worshipped at Athens before the Peloponnesian War",
+  },
+  {
+    head: "Eurōstos",
+    pos: "proper noun",
+    gloss: "Eurōstos, a healing daemon at the Bosporos",
+  },
+  {
+    head: "Eusus",
+    pos: "proper noun",
+    gloss: "Eusus, a healing figure of unknown origin",
+  },
+  {
+    head: "Hekamede",
+    pos: "proper noun",
+    gloss: "Greek Hekamede, daughter of Arsinoos of Tenedos in the Iliad",
+  },
+  {
+    head: "Hermione",
+    pos: "proper noun",
+    gloss: "Hermione, here the town in the Argolid, where Usener notes the personal name Akestor",
+  },
+  {
+    head: "Herondas",
+    pos: "proper noun",
+    gloss: "Herondas, Greek poet of mimiambs, with a prayer at Kos to Asklepios and Hygieia",
+  },
+  {
+    head: "Iatrokles",
+    pos: "proper noun",
+    gloss: "Greek personal name Iatrokles; Usener cites the oligarch of that name as documentary proof of an old physician-god cult beside Asklepios",
+  },
+  {
+    head: "Ibykos",
+    pos: "proper noun",
+    gloss: "Ibykos, Greek lyric poet, who with Simonides told that Achilleus was taken to the Elysian field",
+  },
+  {
+    head: "Idomeneus",
+    pos: "proper noun",
+    gloss: "Greek hero Idomeneus, whose wife Mede is seduced and killed by Leukos",
+  },
+  {
+    head: "Idyia",
+    pos: "proper noun",
+    gloss: "Greek Idyia, mother of Medeia, also called Hekate",
+  },
+  {
+    head: "Iolkos",
+    pos: "proper noun",
+    gloss: "Iolkos, Thessalian city of the Argonaut legends",
+  },
+  {
+    head: "Ionides",
+    pos: "proper noun",
+    gloss: "the Ionides (Ionides or Ioniades), the four healing nymphs near Herakleia in Elis",
+  },
+  {
+    head: "Ioniskos",
+    pos: "proper noun",
+    gloss: "Greek name Ioniskos; Ianiskos is taken in the passage to be a form of or a mistake for it, a diminutive of Ion",
+  },
+  {
+    head: "Justinus",
+    pos: "proper noun",
+    gloss: "Justinus, Justin Martyr, the Christian apologist, under whose name a tradition is preserved that Apollon went to Cheiron’s school; in a note also Justin the Roman historian, cited for the name Medeios",
+  },
+  {
+    head: "Kinaithon",
+    pos: "proper noun",
+    gloss: "Kinaithon, Peloponnesian poet who did not link Medeios to later events of Medeia",
+  },
+  {
+    head: "Kolcherland",
+    pos: "proper noun",
+    gloss: "the Kolcherland, Colchis, Medeia’s homeland",
+  },
+  {
+    head: "Kynegetikos",
+    pos: "proper noun",
+    gloss: "Kynegetikos, the treatise on hunting by Xenophon, whose introduction lists Cheiron’s pupils",
+  },
+  {
+    head: "Leukos",
+    pos: "proper noun",
+    gloss: "Greek Leukos, who seduces and kills Mede, wife of Idomeneus",
+  },
+  {
+    head: "Likymnios",
+    pos: "proper noun",
+    gloss: "Greek Likymnios, who put Hygieia in relation to Apollon",
+  },
+  {
+    head: "Lysias",
+    pos: "proper noun",
+    gloss: "Lysias, Athenian orator, in whose speech 12 an oligarch Iatrokles of 411 is named",
+  },
+  {
+    head: "Makedonios",
+    pos: "proper noun",
+    gloss: "Makedonios, author of a paean naming Asklepios’ daughters",
+  },
+  {
+    head: "Megamede",
+    pos: "proper noun",
+    gloss: "Greek Megamede, wife of Thestios",
+  },
+  {
+    head: "Mende",
+    pos: "proper noun",
+    gloss: "Mende, a town in Thrace, home of a famous sculptor",
+  },
+  {
+    head: "Metapont",
+    pos: "proper noun",
+    gloss: "Metapont (Metapontum), Greek city in southern Italy; Usener cites its well-known coins to explain Apollo’s laurel branch",
+  },
+  {
+    head: "Mulios",
+    pos: "proper noun",
+    gloss: "Greek Mulios, husband of Agamēde",
+  },
+  {
+    head: "Oresinios",
+    pos: "proper noun",
+    gloss: "Oresinios, a name found for the Eleusinian ‘hero physician’",
+  },
+  {
+    head: "Paionia",
+    pos: "proper noun",
+    gloss: "Paionia, epithet of Athena at Oropos",
+  },
+  {
+    head: "Pausias",
+    pos: "proper noun",
+    gloss: "Pausias, Greek painter, teacher of Nikophanes",
+  },
+  {
+    head: "Pelias",
+    pos: "proper noun",
+    gloss: "Greek Pelias, who sent Iason on the Argonaut expedition and forced Aison to suicide",
+  },
+  {
+    head: "Perimēde",
+    pos: "proper noun",
+    gloss: "Greek Perimēde, ‘blonde’ sorceress whom Theokritos names with Kirke and Medeia",
+  },
+  {
+    head: "Pergamener",
+    pos: "proper noun",
+    gloss: "inhabitants of Pergamon (in Usener: worshippers of Telesphoros)",
+  },
+  {
+    head: "Phaleros",
+    pos: "proper noun",
+    gloss: "Greek Phaleros, son of Alkon",
+  },
+  {
+    head: "Philyride",
+    pos: "proper noun",
+    gloss: "Philyrides, ‘son of Philyra’, Cheiron",
+  },
+  {
+    head: "Propertius",
+    pos: "proper noun",
+    gloss: "Propertius, Roman elegiac poet, who sets Perimede beside Medeia as a famous sorceress",
+  },
+  {
+    head: "Pyrros",
+    pos: "proper noun",
+    gloss: "Pyrros, sculptor of the statue of Athena Hygieia",
+  },
+  {
+    head: "Statius",
+    pos: "proper noun",
+    gloss: "Statius, Roman poet, who calls Asklepios mitis deus",
+  },
+  {
+    head: "Tauromenion",
+    pos: "proper noun",
+    gloss: "Tauromenion, Greek city in Sicily",
+  },
+  {
+    head: "Telemachos",
+    pos: "proper noun",
+    gloss: "Telemachos of Acharnai, who in 420 won Asklepios his cult site in Athens and built temple and altar",
+  },
+  {
+    head: "Telephos",
+    pos: "proper noun",
+    gloss: "Greek hero Telephos, to whom Achilleus renders a medical service",
+  },
+  {
+    head: "Tenos",
+    pos: "proper noun",
+    gloss: "Tenos, Aegean island with a Poseidon Iatros",
+  },
+  {
+    head: "Zenodotos",
+    pos: "proper noun",
+    gloss: "Zenodotos of Mallos, who wrote a dialogue Paionie on the dispute over Paian and Apollon",
+  },
+  {
+    head: "Gargettos",
+    pos: "proper noun",
+    gloss: "Greek Gargettos, father of Ion",
+  },
+  {
+    head: "Lenaeen",
+    pos: "proper noun",
+    gloss: "the Lenaia, an Athenian festival at which Aristophanes’ Amphiaraos was staged in 414",
+  },
+  {
+    head: "Eleusinion",
+    pos: "proper noun",
+    gloss: "the Eleusinion, the Athenian sanctuary of the Eleusinian gods",
+  },
+  {
+    head: "Euhamerion",
+    pos: "proper noun",
+    gloss: "Greek Euhamerion, venerated as a god beside Asklepios at Titane; gave good, healthy days",
+  },
+  {
+    head: "Panake",
+    pos: "proper noun",
+    gloss: "Greek Panake, daughter of Asklepios at Kos, named in Herondas’ prayer",
+  },
+  {
+    head: "Pegaia",
+    pos: "proper noun",
+    gloss: "Greek Pegaia, one of the four nymphs of a healing spring near Herakleia",
+  },
+  {
+    head: "Kyrenaïs",
+    pos: "proper noun",
+    gloss: "the Kyrenaïs, Kyrenaika, the Greek region of Kyrene in North Africa, with the city Barke",
+  },
+  {
+    head: "Lukianos",
+    pos: "proper noun",
+    gloss: "Lukianos (Lucian of Samosata), Greek satirist, cited for his Toxaris",
+  },
+  {
+    head: "Daktylen",
+    pos: "proper noun",
+    gloss: "the Idaean Daktyloi, Idaean figures to whom Rhea entrusts the infant Zeus, named in the passage as the same as the Kuretes",
+  },
+  {
+    head: "Sosipolis",
+    pos: "proper noun",
+    gloss: "Greek cult figure whose name means ‘saviour of the city’: a special god of the Eleans at Olympia, whose sanctuary lay at the foot of the Kronos hill and who was pictured as a boy; at Magnesia on the Maeander a Zeus Sosipolis; at Gela a goddess shown on coins; also used as a personal name and as the name of an Athenian warship",
+  },
+  {
+    head: "Euangelos",
+    pos: "proper noun",
+    gloss: "Greek god ‘bringer of good news’, once worshipped by all the Ionians and honoured in the month Euangelios; in the Ionian tradition he sank to a plain hero (at Miletus ancestor of the priestly family of the Euangelidai, at Ephesos the new name of the shepherd Pixodaros); also a man’s name and a cult name of Hermes",
+  },
+  {
+    head: "Smyrna",
+    pos: "proper noun",
+    gloss: "Smyrna, Greek city on the west coast of Asia Minor (modern Izmir)",
+  },
+  {
+    head: "Erythrai",
+    pos: "proper noun",
+    gloss: "Erythrai, Greek city of Ionia on the west coast of Asia Minor",
+  },
+  {
+    head: "Phylakos",
+    pos: "proper noun",
+    gloss: "Greek hero ‘guardian’: at Delphi a hero with his own sanctuary beside the temple of Athena Pronaia, who was said to have helped the Delphians against the Persians; in Thessalian saga son of Deion and Diomede and father of Iphiklos",
+  },
+  {
+    head: "Eileithyia",
+    pos: "proper noun",
+    gloss: "Greek goddess of childbirth; at Olympia she had an altar (Eileithyia Olympia) in the forecourt of the sanctuary of Sosipolis",
+  },
+  {
+    head: "Eunostos",
+    pos: "proper noun",
+    gloss: "Greek hero of Tanagra in Boiotia, whose sanctuary no woman might enter; also named as a daimon and as a goddess Eunostos, in the context of the gods of the mill",
+  },
+  {
+    head: "Nostos",
+    pos: "proper noun",
+    gloss: "Greek daimon Nostos, named together with Eunostos among the small gods of the mill",
+  },
+  {
+    head: "Euphemos",
+    pos: "proper noun",
+    gloss: "Greek Dorian hero whose name goes with εὐφημεῖν, the ritual silence at a holy act; in §14 taken to be at bottom the Attic Hesychos, and named among the heroes of saga",
+  },
+  {
+    head: "Kibyratis",
+    pos: "proper noun",
+    gloss: "the Kibyratis, the district around Kibyra in the south-west of Asia Minor, the source of inscriptions to Sozon and to the Horophylax",
+  },
+  {
+    head: "Phytios",
+    pos: "proper noun",
+    gloss: "Greek hero of Aitolian saga (so Hekataios), son of Orestheus and ancestor of Oineus; also a cult name of Zeus and Helios and a personal name, current at Rhegion down to the sixth century BC",
+  },
+  {
+    head: "Sozon",
+    pos: "proper noun",
+    gloss: "Greek ‘saving’ god (Σώζων) peculiar to inner Asia Minor, worshipped in Pisidia, Phrygia, Karia, Pamphylia, the Kibyratis, Milyas and Lykia, and shown on votive reliefs as a rider; his name was probably coined in Hellenistic times; also used as a personal name",
+  },
+  {
+    head: "Achaia",
+    pos: "proper noun",
+    gloss: "Achaia, region on the north coast of the Peloponnese",
+  },
+  {
+    head: "Euangeliden",
+    pos: "proper noun",
+    gloss: "the Euangeliden, the priestly family at the Branchidai sanctuary at Miletus, who traced their descent from Euangelos",
+  },
+  {
+    head: "Euhodos",
+    pos: "proper noun",
+    gloss: "Greek hero and cult name ‘of the good road’: a statue of the ‘hero Euhodos’ was dedicated at Apollonopolis in Egypt by a Cretan, Pheidon, for success on his journey; Pan was also worshipped there as Euhodos",
+  },
+  {
+    head: "Gela",
+    pos: "proper noun",
+    gloss: "Gela, Greek city on the south coast of Sicily, whose coins show the river-god Gelas and Sosipolis",
+  },
+  {
+    head: "Gelas",
+    pos: "proper noun",
+    gloss: "the Gelas, river at Gela in Sicily, shown on the city’s coins as a bull-bodied river-god",
+  },
+  {
+    head: "Hesychos",
+    pos: "proper noun",
+    gloss: "Attic hero Hesychos, ancestor of the Hesychiden, to whom a ram was offered before every sacrifice to the Semnai (‘Venerable Ones’); in §14 a cult god of holy silence, identified with the Dorian Euphemos",
+  },
+  {
+    head: "Hesychiden",
+    pos: "proper noun",
+    gloss: "the Hesychiden, old Athenian noble family who tended the cult of the Semnai at the Areopag and traced themselves back to the hero Hesychos",
+  },
+  {
+    head: "Phytalmios",
+    pos: "proper noun",
+    gloss: "Greek cult name (from the root φυ ‘grow’) of Zeus and Dionysos, and of Poseidon beside Phytalios",
+  },
+  {
+    head: "Phytalios",
+    pos: "proper noun",
+    gloss: "Greek cult name of Poseidon (from the root φυ ‘grow’), beside Phytalmios",
+  },
+  {
+    head: "Phytalos",
+    pos: "proper noun",
+    gloss: "Phytalos of Attic saga, who received Demeter hospitably at his house on the Kephissos and was given the fig tree in return; ancestor of the Phytaliden",
+  },
+  {
+    head: "Phytaliden",
+    pos: "proper noun",
+    gloss: "the Phytaliden, the Attic family descended from Phytalos",
+  },
+  {
+    head: "Stephanephoros",
+    pos: "proper noun",
+    gloss: "Greek ‘wreath-bearer’: a hero whose heroon Antiphon mentions in a speech on boundary regulations at Athens, later linked with Attic coinage; also in Attic tribal saga; in §14 a special god in the narrowest sense, invoked by those who sought or held the honour of the wreath",
+  },
+  {
+    head: "Myiakores",
+    pos: "proper noun",
+    gloss: "Elean god ‘gnat-sweeper’ (Mückenfeger), expressly called a god: when sacrifice had been made to him no gnat was left; the city of Elis took over the cult of Zeus Apomyios",
+  },
+  {
+    head: "Agoraios",
+    pos: "adjective",
+    gloss: "Greek cult name ‘of the market’, as in Hermes Agoraios at Pharai in Achaia, before whose image an enquirer whispered his question and then listened for the first chance word",
+  },
+  {
+    head: "Aitolien",
+    pos: "proper noun",
+    gloss: "Aitolia, region of central Greece north of the Gulf of Corinth",
+  },
+  {
+    head: "Aliphera",
+    pos: "proper noun",
+    gloss: "Aliphera, town in Arkadia where the ‘gnat-hunter’ Myiagros received the first sacrifice at the town’s main festival",
+  },
+  {
+    head: "Alpheios",
+    pos: "proper noun",
+    gloss: "the Alpheios, river of the Peloponnese that runs past Olympia",
+  },
+  {
+    head: "Amorgos",
+    pos: "proper noun",
+    gloss: "Amorgos, Aegean island with a sanctuary of Apollon Prophylax",
+  },
+  {
+    head: "Amyklai",
+    pos: "proper noun",
+    gloss: "Amyklai, town in Lakonia with a temple of Alexandra",
+  },
+  {
+    head: "Anaxenor",
+    pos: "proper noun",
+    gloss: "Anaxenor, citharode high in the favour of Mark Antony, whose home city Magnesia on the Maeander honoured him with the priesthood of Zeus Sosipolis",
+  },
+  {
+    head: "Apollonopolis",
+    pos: "proper noun",
+    gloss: "Apollonopolis, a Greek-named town in Egypt, where a Cretan, Pheidon, dedicated a statue of the hero Euhodos",
+  },
+  {
+    head: "Harmodios",
+    pos: "proper noun",
+    gloss: "Harmodios, the tyrannicide, who with Aristogeiton had bronze statues at Athens; near them stood an altar of Eudanemos",
+  },
+  {
+    head: "Atthis",
+    pos: "proper noun",
+    gloss: "Greek local history of Attica; Hellanikos’ Atthis is cited for the presence of a Stephanephoros in Attic tribal saga",
+  },
+  {
+    head: "Boioter",
+    pos: "proper noun",
+    gloss: "the Boiotians, inhabitants of Boiotia",
+  },
+  {
+    head: "Branchidenheiligthum",
+    pos: "proper noun",
+    gloss: "the sanctuary of the Branchidai at Miletus, whose priestly family were the Euangelidai",
+  },
+  {
+    head: "Branchos",
+    pos: "proper noun",
+    gloss: "Branchos, in the Milesian story the man who took Euangelos as his adopted son",
+  },
+  {
+    head: "Deïon",
+    pos: "proper noun",
+    gloss: "Deion, father of Phylakos by Diomede",
+  },
+  {
+    head: "Diomede",
+    pos: "proper noun",
+    gloss: "Diomede, mother of Phylakos by Deion (not the Homeric hero Diomedes)",
+  },
+  {
+    head: "Dionysiasten",
+    pos: "proper noun",
+    gloss: "the Dionysiasten, a cult association of Dionysos at Athens made up solely of Attic citizens, which paid a priest of the god who had deserved well of it the honour of a hero",
+  },
+  {
+    head: "Erethymios",
+    pos: "proper noun",
+    gloss: "cult name of Apollon (also Erythibios) with a prominent place in the cult of Rhodes, shown on the net-covered navel stone of the Delphic god, whose list of priests survives on inscriptions; Hesychios attests an Apollon Erethymios and a festival Erethymia as Lykian",
+  },
+  {
+    head: "Eurymedon",
+    pos: "proper noun",
+    gloss: "the Eurymedon, river in Pamphylia (south Asia Minor) where Kimon won his victory; the altar of Pheme at Athens is said to have been set up after it",
+  },
+  {
+    head: "Kimon",
+    pos: "proper noun",
+    gloss: "Kimon, Athenian statesman and general, remembered for his victory at the Eurymedon",
+  },
+  {
+    head: "Harpokrates",
+    pos: "proper noun",
+    gloss: "Harpokrates, the Greek form of the Egyptian child-god Horus, who in Imperial times was made a god of silence",
+  },
+  {
+    head: "Hegesandros",
+    pos: "proper noun",
+    gloss: "Hegesandros, Greek author known through Athenaeus; Usener cites him (Athen. IV 173f) for the cult of Zeus Eilapinastes and Splanchnotomos on Cyprus",
+  },
+  {
+    head: "Heraklesbrüder",
+    pos: "proper noun",
+    gloss: "the brothers of Herakles, whose altars at Elis show that the saga of the boy Zeus and the armed dance of the Kureten was known there",
+  },
+  {
+    head: "Hermos",
+    pos: "proper noun",
+    gloss: "the Hermos, river of Lydia in western Asia Minor, where Demeter was worshipped as Erysibe",
+  },
+  {
+    head: "Hierapytna",
+    pos: "proper noun",
+    gloss: "Hierapytna, town in south-east Crete, whose month name Himalios attests a great festival of the mill goddess",
+  },
+  {
+    head: "Himalia",
+    pos: "proper noun",
+    gloss: "Himalia, nymph of Rhodes, a beloved of Zeus; related to the Dorian female daimon Himalis of the mill",
+  },
+  {
+    head: "Humann",
+    pos: "proper noun",
+    gloss: "Carl Humann, German engineer and excavator, who led the Berlin museums’ excavations in the market-place of Magnesia on the Maeander",
+  },
+  {
+    head: "Iphiklos",
+    pos: "proper noun",
+    gloss: "Iphiklos, son of Phylakos in saga, whose herd of cattle Melampus drove off",
+  },
+  {
+    head: "Kameiros",
+    pos: "proper noun",
+    gloss: "Kameiros, one of the old cities of Rhodes, where Mylas ‘one of the Telchines’ was said to have founded the cult of the Mylantian gods",
+  },
+  {
+    head: "Karneades",
+    pos: "proper noun",
+    gloss: "Karneades, Greek philosopher of the Academy; in §14 a syllogism of his is the evidence that the Epimylios and the Epiklibanios were also cult names of Artemis",
+  },
+  {
+    head: "Karystos",
+    pos: "proper noun",
+    gloss: "Karystos, town on Euboia, home of the captive girl who bore Euangelos",
+  },
+  {
+    head: "Kassandra",
+    pos: "proper noun",
+    gloss: "Kassandra, the Trojan prophetess of epic saga, with whom Alexandra was confused",
+  },
+  {
+    head: "Keos",
+    pos: "proper noun",
+    gloss: "Keos, Aegean island, where Apollon Smintheus was worshipped",
+  },
+  {
+    head: "Keraon",
+    pos: "proper noun",
+    gloss: "Spartan hero ‘wine-mixer’ (Κεράων), set up beside Matton at the common meals and in a street of Sparta",
+  },
+  {
+    head: "Matton",
+    pos: "proper noun",
+    gloss: "Spartan hero ‘bread-kneader’ (Μάττων), set up beside Keraon at the common meals and in a street of Sparta",
+  },
+  {
+    head: "Kerasos",
+    pos: "proper noun",
+    gloss: "Greek hero said to have first mixed water into wine; an older form of Keraon",
+  },
+  {
+    head: "Khodscha",
+    pos: "proper noun",
+    gloss: "Khodscha-tach, ‘the old stone’: a rock in the border land between Pamphylia and Phrygia covered with votive reliefs of the rider god Sozon",
+  },
+  {
+    head: "Klaikophoros",
+    pos: "proper noun",
+    gloss: "Greek hero ‘key-bearer’ (Κλαικοφόρος), named on an architrave block from the Asklepieion at Epidauros; Usener supposes that the priests responsible for locking the temple prayed to him",
+  },
+  {
+    head: "Kledon",
+    pos: "proper noun",
+    gloss: "Greek divine ‘omen of speech’ (κληδών), the chance word heard at a turning point: the Kledones had a sanctuary before Smyrna and altars of Kledon are mentioned by Aristeides",
+  },
+  {
+    head: "Lykophron",
+    pos: "proper noun",
+    gloss: "Lykophron, Hellenistic poet of Chalkis and author of the obscure poem Alexandra (cited as Alex.)",
+  },
+  {
+    head: "Maeander",
+    pos: "proper noun",
+    gloss: "the Maeander, river of western Asia Minor, on which Magnesia lay",
+  },
+  {
+    head: "Mandros",
+    pos: "proper noun",
+    gloss: "Mandros, Asia Minor counterpart of the Dalmatian Medaurus, who left many traces in old personal names and was isolated from them by Letronne",
+  },
+  {
+    head: "Melampus",
+    pos: "proper noun",
+    gloss: "Melampus, legendary seer, who in saga drives off the cattle of Iphiklos",
+  },
+  {
+    head: "Mimnermos",
+    pos: "proper noun",
+    gloss: "Mimnermos, early Greek elegiac poet, said to have mentioned the hero Daites in the Troad",
+  },
+  {
+    head: "Mylas",
+    pos: "proper noun",
+    gloss: "Mylas, said at Kameiros on Rhodes to have been one of the Telchines and the inventor of mills, who founded the cult of the Mylantian gods",
+  },
+  {
+    head: "Myrine",
+    pos: "proper noun",
+    gloss: "Myrine, Greek town where, according to Hesychios, a hero Teichophylax (‘wall-guard’) was worshipped",
+  },
+  {
+    head: "Neuilion",
+    pos: "proper noun",
+    gloss: "Neuilion (New Ilion), Greek town in the Troad, whose Smintheia were athletic prize games",
+  },
+  {
+    head: "Oineus",
+    pos: "proper noun",
+    gloss: "Oineus, hero of Aitolian saga, a descendant of Phytios",
+  },
+  {
+    head: "Oita",
+    pos: "proper noun",
+    gloss: "Oita (Oeta), mountain in central Greece, where Herakles Kornopion checks the locusts",
+  },
+  {
+    head: "Orestheus",
+    pos: "proper noun",
+    gloss: "Orestheus, son of Deukalion and king in Aitolia, whose bitch bore a vine cutting that grew into a vine; hence he named his own son Phytios",
+  },
+  {
+    head: "Ormelion",
+    pos: "proper noun",
+    gloss: "Ormelion (δῆμος Ὀρμηλέων), a place in the Kibyratis, tentatively identified with Tefeny",
+  },
+  {
+    head: "Orthopolis",
+    pos: "proper noun",
+    gloss: "Orthopolis, hero of Sikyonian local saga, reared by Demeter herself in the form of a strange nurse; the god who sets up and upholds the community",
+  },
+  {
+    head: "Pallas",
+    pos: "proper noun",
+    gloss: "Pallas, a cult name of Athena (Pallas Athene; Pallas Tritogeneia)",
+  },
+  {
+    head: "Pandionis",
+    pos: "proper noun",
+    gloss: "Pandionis, one of the Attic tribes (phylai); one of its demes was called Angele",
+  },
+  {
+    head: "Phaistos",
+    pos: "proper noun",
+    gloss: "Phaistos, Greek town in Crete, where Phytia was a cult name of Leto",
+  },
+  {
+    head: "Pharai",
+    pos: "proper noun",
+    gloss: "Pharai, town in Achaia where an oracle was consulted at the image of Hermes Agoraios (Pausanias VII 22)",
+  },
+  {
+    head: "Pheidon",
+    pos: "proper noun",
+    gloss: "Pheidon, a Cretan who dedicated at Apollonopolis in Egypt a statue of the ‘hero Euhodos’",
+  },
+  {
+    head: "Phemia",
+    pos: "proper noun",
+    gloss: "Phemia, cult name of Athena at Erythrai, where Zeus Phemios and Athena Phemia had a common priest",
+  },
+  {
+    head: "Phemios",
+    pos: "proper noun",
+    gloss: "Phemios, cult name of Zeus at Erythrai, where Zeus Phemios and Athena Phemia had a common priest",
+  },
+  {
+    head: "Phthiotis",
+    pos: "proper noun",
+    gloss: "Phthiotis, region of southern Thessaly, in which lay the town Phylake",
+  },
+  {
+    head: "Phylake",
+    pos: "proper noun",
+    gloss: "Phylake, a town in the Phthiotis linked with the hero Phylakos; also the female form Phylake, a cult name of Hekate",
+  },
+  {
+    head: "Pronaia",
+    pos: "proper noun",
+    gloss: "Pronaia, cult name of Athena at Delphi, whose temple stood beside the sanctuary of Phylakos",
+  },
+  {
+    head: "Rhegion",
+    pos: "proper noun",
+    gloss: "Rhegion (Rhegium), Greek city in southern Italy",
+  },
+  {
+    head: "Skolos",
+    pos: "proper noun",
+    gloss: "Skolos, town in Boiotia, where Demeter was worshipped as Megalartos and Megalomazos",
+  },
+  {
+    head: "Sminthios",
+    pos: "proper noun",
+    gloss: "Greek cult name of Apollon, ‘mouse-god’ (Σμίνθιος), who drives off the field mice and was worshipped on the coast of the Aiolis, in the Troad and on Tenedos, Lesbos and Keos; the name is also found as a place name",
+  },
+  {
+    head: "Soter",
+    pos: "proper noun",
+    gloss: "Greek Σωτήρ ‘saviour’, title of gods and of Hellenistic kings; in Usener the cult name of Zeus, worshipped in the market-place at Athens and other cities",
+  },
+  {
+    head: "Stheneboia",
+    pos: "proper noun",
+    gloss: "Stheneboia, tragedy of Euripides, in which the Athenian rule that fallen crumbs belong ‘to the heroes’ was neatly used and then taken up by comic poets",
+  },
+  {
+    head: "Stratonikeia",
+    pos: "proper noun",
+    gloss: "Stratonikeia, city in Karia, where an altar-shaped column dedicated to the highest Zeus and the good messenger was found",
+  },
+  {
+    head: "Taraxippos",
+    pos: "proper noun",
+    gloss: "Taraxippos, ‘horse-terrifier’, the daimon whom charioteers tried to appease at Olympia and on the Isthmos, there taken for Poseidon, on the Isthmos for Glaukos son of Sisyphos",
+  },
+  {
+    head: "Tefeny",
+    pos: "proper noun",
+    gloss: "Tefeny, place in south-west Asia Minor, possibly ancient Ormelion, with votive reliefs of the rider god and an inscription to a Horophylax",
+  },
+  {
+    head: "Telchine",
+    pos: "proper noun",
+    gloss: "one of the Telchines, mythical beings of Rhodes; Mylas, inventor of the mills, was said to be one",
+  },
+  {
+    head: "Telesidromos",
+    pos: "proper noun",
+    gloss: "Telesidromos, a figure worshipped at Eleusis (CIA 5), as god or as hero",
+  },
+  {
+    head: "Themisonion",
+    pos: "proper noun",
+    gloss: "Themisonion, city in Phrygia, whose coins show a bust of Sozon with a radiate head",
+  },
+  {
+    head: "Theron",
+    pos: "proper noun",
+    gloss: "Greek man’s name; in §11 Theron of Akragas, praised by Pindar as ‘pillar for Akragas’",
+  },
+  {
+    head: "Tmolos",
+    pos: "proper noun",
+    gloss: "Tmolos, mountain range of Lydia in western Asia Minor",
+  },
+  {
+    head: "Tritogeneia",
+    pos: "proper noun",
+    gloss: "Tritogeneia, cult name of Athena (Pallas Tritogeneia)",
+  },
+  {
+    head: "Chrysippos",
+    pos: "proper noun",
+    gloss: "Greek philosopher of the Stoic school (third century BC), cited in §14 for the bogey Alphito of his time and, via Seneca, in a note",
+  },
+  {
+    head: "tanagräisch",
+    pos: "adjective",
+    gloss: "of Tanagra, the town in Boiotia; the Tanagraean hero Eunostos",
+  },
+  {
+    head: "Leto",
+    pos: "proper noun",
+    gloss: "Greek goddess, mother of the divine twins (Apollon and Artemis), who bore them on Delos; in a story from Aristotle she came from the land of the Hyperboreans to Delos as a she-wolf, escorted by wolves, to escape Hera’s persecutions",
+  },
+  {
+    head: "Dike",
+    pos: "proper noun",
+    gloss: "Greek goddess of right and justice (δίκη, also the common word for ‘justice, judgment’); thought of as Zeus’s daughter or his assessor, she ‘sees everything’ and ‘brings everything to light’",
+  },
+  {
+    head: "Diomedie",
+    pos: "proper noun",
+    gloss: "the ‘Diomedy’: the Iliad’s book of Diomedes (cited as Ε), taken as a separate poem; its poet alone makes Lycia the homeland of Pandaros",
+  },
+  {
+    head: "Hyperboreerland",
+    pos: "proper noun",
+    gloss: "land of the Hyperboreans, the mythical land from which Leto, the singer Olen and Apollon were said to come to Delos and Delphi; for Usener a synonym of Lycia as the land of light",
+  },
+  {
+    head: "Argolis",
+    pos: "proper noun",
+    gloss: "the Argolid, the region of the north-eastern Peloponnese around Argos",
+  },
+  {
+    head: "Deukalion",
+    pos: "proper noun",
+    gloss: "Greek hero of the great flood, said to have landed on Parnassos, at the place below its highest peak, and ruled there; father of Orestheus, who ruled in Aitolia",
+  },
+  {
+    head: "Glaukos",
+    pos: "proper noun",
+    gloss: "Greek mythical name: the figure of Lycian legend named with Sarpedon, and Glaukos, Sisyphos’ son, torn apart by his own horses, whom charioteers at the Isthmos sought to appease as the daemon Taraxippos",
+  },
+  {
+    head: "Gymnasion",
+    pos: "noun",
+    gloss: "Greek gymnasion, gymnasium: the public place for athletic exercise and training",
+  },
+  {
+    head: "Heroon",
+    pos: "noun",
+    gloss: "Greek heroon: a hero’s shrine; the ‘heroon of Lykos’ in Aristophanes’ Wasps is probably only a shrine with the hero’s image",
+  },
+  {
+    head: "Heliast",
+    pos: "noun",
+    gloss: "Athenian juror (heliast), member of the popular court; Lykos is the patron saint of the Attic heliasts",
+  },
+  {
+    head: "Kyknos",
+    pos: "proper noun",
+    gloss: "Greek figure, son of Ares, overcome by Herakles in the story told by Hesiod’s Shield and Stesichoros and painted on vases; in the Cypria, a son of Poseidon set against Achilleus",
+  },
+  {
+    head: "Aressohn",
+    pos: "noun",
+    gloss: "son of Ares, as Kyknos is called",
+  },
+  {
+    head: "Aisepos",
+    pos: "proper noun",
+    gloss: "river of north-western Asia Minor; Zeleia, the home of Pandaros, lay on it",
+  },
+  {
+    head: "Amarynkeus",
+    pos: "proper noun",
+    gloss: "Greek hero of the Epeians, father of Diores",
+  },
+  {
+    head: "Epeier",
+    pos: "proper noun",
+    gloss: "the Epeians, a people of the Homeric epic (in Elis)",
+  },
+  {
+    head: "Amyklas",
+    pos: "proper noun",
+    gloss: "Greek mythical figure of Sparta (the Spartan name Ἀμύκλας), father of Kynortas; compared with Amykos",
+  },
+  {
+    head: "Amykos",
+    pos: "proper noun",
+    gloss: "king of the Bebrykes in the Argonaut legend; his opposition to Lykos, the Mariandynian, is also woven into the traditions of Herakles",
+  },
+  {
+    head: "Bebrykerkönig",
+    pos: "noun",
+    gloss: "king of the Bebrykes: the title of Amykos in the Argonaut legend",
+  },
+  {
+    head: "Andania",
+    pos: "proper noun",
+    gloss: "town in Messenia, where the mysteries of Demeter flourished",
+  },
+  {
+    head: "Antiope",
+    pos: "proper noun",
+    gloss: "heroine of Boeotian legend, daughter of Nykteus",
+  },
+  {
+    head: "Antiphon",
+    pos: "proper noun",
+    gloss: "Antiphon, Attic orator, cited by Usener (speech 5) for his explanation of why courts trying bloodshed were held under the open sky",
+  },
+  {
+    head: "Attalerthron",
+    pos: "proper noun",
+    gloss: "the throne of the Attalids, the kings of Pergamon; Aristonikos was its pretender",
+  },
+  {
+    head: "Bellerophon",
+    pos: "proper noun",
+    gloss: "Greek hero; Usener names his mission to Lycia among the legends into which Lycia is woven",
+  },
+  {
+    head: "Bithyner",
+    pos: "proper noun",
+    gloss: "a Bithynian; the Bithynians were a people of north-western Asia Minor, closely related to the Greeks according to the text, whose judges sat facing the sun",
+  },
+  {
+    head: "bithynisch",
+    pos: "adjective",
+    gloss: "Bithynian, of Bithynia in north-western Asia Minor",
+  },
+  {
+    head: "Boio",
+    pos: "proper noun",
+    gloss: "Greek poetess; in her poem the singer Olen came from the land of the Hyperboreans to Delphi and became the first prophet of Phoibos",
+  },
+  {
+    head: "Chimaireus",
+    pos: "proper noun",
+    gloss: "a daemon of Trojan soil, paired with Lykos; at the god’s bidding Menelaos was to win both over for the Spartans",
+  },
+  {
+    head: "Chryses",
+    pos: "proper noun",
+    gloss: "the old priest of the Iliad, whose prayer runs ‘may the Danaans pay for my tears’ (Α 42)",
+  },
+  {
+    head: "Danaiden",
+    pos: "proper noun",
+    gloss: "the Danaids, the daughters of Danaos",
+  },
+  {
+    head: "Danaos",
+    pos: "proper noun",
+    gloss: "mythical Greek king, father of the Danaids; his legend points the way to the origin of the name Danaoi",
+  },
+  {
+    head: "Gymnopaidia",
+    pos: "proper noun",
+    gloss: "Spartan festival, whose founding in Sparta (666) made full nakedness prevail",
+  },
+  {
+    head: "Hagnon",
+    pos: "proper noun",
+    gloss: "an author cited for the view that Apollon was born in Lycia",
+  },
+  {
+    head: "Herakliden",
+    pos: "proper noun",
+    gloss: "the Herakleidai, descendants of Herakles; a branch of them was named after Lykormas",
+  },
+  {
+    head: "Hyperboreerin",
+    pos: "noun",
+    gloss: "a Hyperborean woman, such as Laodike",
+  },
+  {
+    head: "Isaios",
+    pos: "proper noun",
+    gloss: "Isaios, Attic orator, cited as a writer in the midst of court life who attests the sacrifice of the juror’s fee to Lykos",
+  },
+  {
+    head: "Ithome",
+    pos: "proper noun",
+    gloss: "mountain and citadel in Messenia, with a spring from which water was brought daily to the temple of Zeus Ithomatas",
+  },
+  {
+    head: "Ithomatas",
+    pos: "proper noun",
+    gloss: "Zeus Ithomatas, Zeus of Mount Ithome in Messenia, to whose temple water was brought daily from the spring of the citadel Ithome",
+  },
+  {
+    head: "Kynortas",
+    pos: "proper noun",
+    gloss: "mythical king of Sparta, son of Amyklas and father of Perieres",
+  },
+  {
+    head: "Kyprische",
+    pos: "proper noun",
+    gloss: "the Cypria, the ‘Cyprian epic’ of the Trojan cycle, in which Kyknos faces Achilleus as Poseidon’s son",
+  },
+  {
+    head: "Kappadokier",
+    pos: "noun",
+    gloss: "a Cappadocian, person from Cappadocia in Asia Minor, as the saint Kanides is called",
+  },
+  {
+    head: "Kanides",
+    pos: "proper noun",
+    gloss: "Christian saint from Cappadocia (feast 10 June), so devout as an infant that he refused his mother’s left breast",
+  },
+  {
+    head: "Elpidios",
+    pos: "proper noun",
+    gloss: "Christian hermit, whose holiness showed in that for 25 years he never saw the sun once past midday, nor the stars rising in the west",
+  },
+  {
+    head: "Julianus",
+    pos: "proper noun",
+    gloss: "Julian, called the Apostate, Roman emperor who returned to the gods of Greece",
+  },
+  {
+    head: "Epiphanios",
+    pos: "proper noun",
+    gloss: "Epiphanios of Salamis, Greek Church Father, cited for the rule, in force before the end of the 4th century, that the Eucharist on Sundays and feast days fell in the first half of the day",
+  },
+  {
+    head: "komen",
+    pos: "noun",
+    gloss: "Greek: plural of kome (κώμη, ‘village’); the old village communities from which Sparta, and Megara, were formed",
+  },
+  {
+    head: "Lykeion",
+    pos: "proper noun",
+    gloss: "the Lykeion, a consecrated tract of great extent outside the walls of Athens, with plentiful trees even in Sulla’s time, later with a gymnasion; the citizen levy mustered and drilled there and the polemarch had his office there; Epidauros also had a gymnasion of this name, and a Lykeion in Thessaly belonged to the Peleus saga",
+  },
+  {
+    head: "Lykaon",
+    pos: "proper noun",
+    gloss: "Lykaon, legendary ancestor of the Arcadians, in whose story the horror of eating human flesh at the expiatory sacrifice to Zeus Lykaios takes shape; his surviving son is Nyktimos, and Pandaros is called his son",
+  },
+  {
+    head: "Lykier",
+    pos: "noun",
+    gloss: "the Lycians, people of Lykia; in the Athenian legend the Termilai got the name Lykier from Lykos",
+  },
+  {
+    head: "Lykeios",
+    pos: "proper noun",
+    gloss: "Lykeios, cult title of Apollon at Athens, where his statue stood in the gymnasion of the Lykeion; Usener argues that the god was named after the Lykeion, not the Lykeion after the god",
+  },
+  {
+    head: "Pandaros",
+    pos: "proper noun",
+    gloss: "Pandaros, the archer of the Iliad who leads the troops of Zeleia, dear to Apollon; the text takes him as mythologically equivalent to Pandion and names Lykaon as his father",
+  },
+  {
+    head: "Lykaion",
+    pos: "proper noun",
+    gloss: "the Lykaion, mountain in Arcadia, on whose southern slope lay Lykosura, the city that Pausanias calls the oldest under the sun",
+  },
+  {
+    head: "Ortygia",
+    pos: "proper noun",
+    gloss: "Ortygia, the earlier name of Delos, the island where Leto bore the divine twins; the text says the name means ‘rising of the light’, not ‘quail island’",
+  },
+  {
+    head: "Sarpedon",
+    pos: "proper noun",
+    gloss: "Sarpedon, figure of the Lycian sagas (named with Glaukos and Bellerophon); in the Athenian legend Lykos came to Sarpedon’s land of the Termilai; the name also occurs in the cult titles Apollon Sarpedonios and Artemis Sarpedonia",
+  },
+  {
+    head: "Lykomedes",
+    pos: "proper noun",
+    gloss: "Lykomedes, Greek personal name; in Usener the Lykomedes of Skyros who in one tradition threw Theseus from a rock and killed him; Usener calls the name merely a further formation from Lykos",
+  },
+  {
+    head: "Maleatas",
+    pos: "proper noun",
+    gloss: "Maleatas, title of Apollon at Epidauros, whose temple stood on Mount Kynortion south-east of the sanctuary of Asklepios; Usener counts Maleatas among the Greek special gods",
+  },
+  {
+    head: "Pan",
+    pos: "proper noun",
+    gloss: "Pan, Greek god, worshipped in Arcadia as Lykaios",
+  },
+  {
+    head: "Perikles",
+    pos: "proper noun",
+    gloss: "Perikles, Athenian statesman, under whose leadership the gymnasion at the Lykeion was built",
+  },
+  {
+    head: "Polybios",
+    pos: "proper noun",
+    gloss: "Polybios, Greek historian; in §12 his father is named as bearing the name Lykortas",
+  },
+  {
+    head: "Lykaios",
+    pos: "proper noun",
+    gloss: "Lykaios, title of Zeus, worshipped on a bare mountain peak that only the god and his priest could enter, with human sacrifice into imperial times",
+  },
+  {
+    head: "Lykaithos",
+    pos: "proper noun",
+    gloss: "Lykaithos, mythical king of Corinth and a favourite personal name on Kos and Rhodes; the text glosses it ‘he who makes the light burn’",
+  },
+  {
+    head: "Lykios",
+    pos: "proper noun",
+    gloss: "Lykios, title of Apollon, beside Lykeios; the Rhodian Lykos is said to have founded the sanctuary of Apollon Lykios on the Xanthos",
+  },
+  {
+    head: "Lykopolis",
+    pos: "proper noun",
+    gloss: "Lykopolis, Egyptian city in the Thebais, named because of its sun cult",
+  },
+  {
+    head: "Lykormas",
+    pos: "proper noun",
+    gloss: "Lykormas, name of the same meaning as Kynortas; a branch of the Herakleidai was named after him",
+  },
+  {
+    head: "Lykortas",
+    pos: "proper noun",
+    gloss: "Lykortas, a personal name the text glosses ‘he who lets the light rise’; Polybios’ father bore it, and it occurs in Arcadian legend",
+  },
+  {
+    head: "Makedonier",
+    pos: "noun",
+    gloss: "Macedonians; the text calls them the intermediate link between the Thracian-Bithynian peoples and the historical Greeks",
+  },
+  {
+    head: "Mariandyner",
+    pos: "noun",
+    gloss: "the Mariandynians, a people of north-western Asia Minor; in the Argonaut saga their Lykos is set against the Bebrykian king Amykos",
+  },
+  {
+    head: "Menestheus",
+    pos: "proper noun",
+    gloss: "Menestheus, Greek personal name; in Usener §12 a grandson of Erechtheus who in one tradition stirred up unrest at Athens, whereupon Theseus cursed the Athenians and left for Skyros",
+  },
+  {
+    head: "Nykteus",
+    pos: "proper noun",
+    gloss: "Nykteus, in the Boeotian saga the elder brother of Lykos and father of Antiope",
+  },
+  {
+    head: "Nyktimos",
+    pos: "proper noun",
+    gloss: "Nyktimos, in the Arcadian saga the surviving son of Lykaon",
+  },
+  {
+    head: "Olympos",
+    pos: "proper noun",
+    gloss: "Mount Olympos, where Zeus is enthroned on the bright height above the wreath of clouds",
+  },
+  {
+    head: "Olēn",
+    pos: "proper noun",
+    gloss: "Olēn, mythical singer to whom the Delians traced their old cult songs; held to be a Lycian, and by the poem of Boio the first prophet of Phoibos at Delphi",
+  },
+  {
+    head: "Palladion",
+    pos: "proper noun",
+    gloss: "the Palladion at Athens, where a law court stood under the protection of Zeus",
+  },
+  {
+    head: "Pandareos",
+    pos: "proper noun",
+    gloss: "Pandareos, a mythical figure whom the text, with Pandaros, takes as mythologically equivalent to Pandion",
+  },
+  {
+    head: "Peleussage",
+    pos: "noun",
+    gloss: "the Peleus saga; the Thessalian Lykeion is tied to it, and Ovid’s version places the spot where the wolf turned to stone on the border of Lokris and Phokis",
+  },
+  {
+    head: "Perieres",
+    pos: "proper noun",
+    gloss: "Perieres, son of the mythical Spartan king Kynortas",
+  },
+  {
+    head: "Pheneos",
+    pos: "proper noun",
+    gloss: "Pheneos, town in the north of Arcadia, near which lay Lykuria",
+  },
+  {
+    head: "Philokleon",
+    pos: "proper noun",
+    gloss: "Philokleon, the juror (heliast) of Aristophanes’ Wasps, who prays to the hero Lykos",
+  },
+  {
+    head: "Phlya",
+    pos: "proper noun",
+    gloss: "Phlya, Attic deme, cult seat of the priestly clan of the Lykomidai",
+  },
+  {
+    head: "Phoibos",
+    pos: "proper noun",
+    gloss: "Phoibos, Greek name of Apollon",
+  },
+  {
+    head: "Phokerland",
+    pos: "proper noun",
+    gloss: "Phokis, the land of the Phokians; in the text the mythical king Lykoros ruled there at the time of the great flood",
+  },
+  {
+    head: "Pythagoreer",
+    pos: "noun",
+    gloss: "the Pythagoreans, followers of Pythagoras",
+  },
+  {
+    head: "Semos",
+    pos: "proper noun",
+    gloss: "Semos, Greek writer who, like Apollodoros, knew the opinion that Apollon was born in Lykia",
+  },
+  {
+    head: "Stesichoros",
+    pos: "proper noun",
+    gloss: "Stesichoros, Greek lyric poet; with Hesiod he gave the saga of Kyknos and Herakles its poetic form",
+  },
+  {
+    head: "Teos",
+    pos: "proper noun",
+    gloss: "Teos, Greek city on the coast of Asia Minor; the inscription CIG 3064 names the Zoriadai of Teos",
+  },
+  {
+    head: "Termilen",
+    pos: "proper noun",
+    gloss: "the Termilai, the people of the land to which Lykos came to Sarpedon; from him they were afterwards called Lykians",
+  },
+  {
+    head: "Thebais",
+    pos: "proper noun",
+    gloss: "the Thebais, the region of Upper Egypt around Thebes, where Lykopolis lay",
+  },
+  {
+    head: "Trozen",
+    pos: "proper noun",
+    gloss: "Troizen, city in the Argolid, where Artemis was worshipped as Lykeia",
+  },
+  {
+    head: "Ostrakismos",
+    pos: "noun",
+    gloss: "ostracism, the Athenian vote of banishment by potsherds; the text says later tradition made Theseus its first victim",
+  },
+  {
+    head: "Despoina",
+    pos: "proper noun",
+    gloss: "Greek goddess whose name means ‘mistress’; in Arkadia (Lykosura) a goddess distinct from Kore or Persephone, regarded as Demeter’s daughter; in Attic belief Kore is called Despoina",
+  },
+  {
+    head: "Basileia",
+    pos: "proper noun",
+    gloss: "Greek ‘queen’ (βασίλεια): the maiden Pisthetairos wins as bride in Aristophanes’ Birds; a goddess of cult, and the name of games at Lebadeia",
+  },
+  {
+    head: "Alalkomenai",
+    pos: "proper noun",
+    gloss: "Boiotian city near which stood a temple of Athena (the Alalkomeneion); also the plural goddesses Ἀλαλκόμεναι whose sanctuary Usener infers behind the place name",
+  },
+  {
+    head: "Soteira",
+    pos: "proper noun",
+    gloss: "Greek Σώτειρα ‘saviour’ (feminine): in Arkadia the name of Kore or Persephone; also used of Artemis",
+  },
+  {
+    head: "Briseus",
+    pos: "proper noun",
+    gloss: "Greek Βρισεύς, cult epithet of Dionysos (Dionysos Briseus); its feminine counterpart is Briseïs",
+  },
+  {
+    head: "Briseïs",
+    pos: "proper noun",
+    gloss: "Greek Briseïs, the girl of the Iliad; Usener once took her as the feminine counterpart of Briseus, Wilamowitz takes her as ‘the girl of Bresa’",
+  },
+  {
+    head: "Kyzikos",
+    pos: "proper noun",
+    gloss: "Greek city on the Propontis; its cult kept an Apollon Iasonios and an Athena Iasonia",
+  },
+  {
+    head: "Lykosura",
+    pos: "proper noun",
+    gloss: "Arkadian city on the slopes of Mount Lykaion, called ‘the oldest city under the sun’ by Pausanias; site of the temple and statue group of Despoina",
+  },
+  {
+    head: "Menelaos",
+    pos: "proper noun",
+    gloss: "Greek hero, king of Sparta; in the Iliad Hera Argeia and Athena Alalkomeneis are his protecting goddesses",
+  },
+  {
+    head: "Alalkomeneus",
+    pos: "proper noun",
+    gloss: "Boiotian legendary figure, the first man, who was said to have raised Athena; also a cult epithet of Zeus",
+  },
+  {
+    head: "Areopag",
+    pos: "proper noun",
+    gloss: "the Areopagos, the hill at Athens where the Semnai were worshipped",
+  },
+  {
+    head: "Argeia",
+    pos: "proper noun",
+    gloss: "Greek ‘Argive’, epithet of Hera (Hera Argeia), with a temple at Sparta and cult also on Kos and among the Veneti",
+  },
+  {
+    head: "Argeïschen",
+    pos: "proper noun",
+    gloss: "Greek: Argive, of Argos (in ‘the Argive Hera’)",
+  },
+  {
+    head: "Basile",
+    pos: "proper noun",
+    gloss: "in Usener, the Attic goddess Βασίλη ‘queen’, sharing a sanctuary with Neleus in Athens; shown being carried off by Echelos on a relief",
+  },
+  {
+    head: "Empedokles",
+    pos: "proper noun",
+    gloss: "Greek philosopher and poet of Akragas, famed as a wind-stopper (Κωλυσανέμας, Ἀλεξανέμας) and who spoke of ‘queen Kypris’",
+  },
+  {
+    head: "Erinys",
+    pos: "proper noun",
+    gloss: "Greek avenging goddess, an epithet of Demeter (Demeter Erinys at Thelpusa); in Aischylos πότνια is her epithet",
+  },
+  {
+    head: "Erinyen",
+    pos: "proper noun",
+    gloss: "the Erinyes, Greek avenging goddesses",
+  },
+  {
+    head: "Eumeniden",
+    pos: "proper noun",
+    gloss: "the Eumenides, Greek goddesses; Usener finds behind them and the two Eleusinian deities the single concept of the Potniai",
+  },
+  {
+    head: "Kandaules",
+    pos: "proper noun",
+    gloss: "Lydian name Κανδαύλης, equated by ancient grammarians with Hermes and Herakles; for the Lydians a god, meaning the same as Κυνάγχης ‘dog-throttler’",
+  },
+  {
+    head: "Kaphyai",
+    pos: "proper noun",
+    gloss: "Arkadian town, near which lay the place Kondylea",
+  },
+  {
+    head: "Ogyges",
+    pos: "proper noun",
+    gloss: "Greek legendary figure, father of Alalkomenia, Thelxinoia and Aulis",
+  },
+  {
+    head: "Phigalia",
+    pos: "proper noun",
+    gloss: "Arkadian town with a ‘black’ Demeter, whose horse’s head was ringed by snakes",
+  },
+  {
+    head: "Phlius",
+    pos: "proper noun",
+    gloss: "Greek city in the northeastern Peloponnese",
+  },
+  {
+    head: "Phlias",
+    pos: "proper noun",
+    gloss: "Greek hero, son of Dionysos and Chthonophyle, also called Phlius, eponym of the city of Phlius",
+  },
+  {
+    head: "Phlye",
+    pos: "proper noun",
+    gloss: "Attic deme, whose eponym was Phlyos",
+  },
+  {
+    head: "Phlyos",
+    pos: "proper noun",
+    gloss: "Attic hero, son of Ge and father of Kelainos, eponym of the deme Phlye",
+  },
+  {
+    head: "Phoronis",
+    pos: "proper noun",
+    gloss: "early Greek epic poem (Φορωνίς), which spoke of ‘the Olympian queen, the Argive Hera’",
+  },
+  {
+    head: "Tychon",
+    pos: "proper noun",
+    gloss: "Greek Τύχων, god of the vineyards related to Priapos; as Hermes Tychon known in Ionia",
+  },
+  {
+    head: "Amaia",
+    pos: "proper noun",
+    gloss: "Greek Ἀμαία, a special goddess named in a proverb with Azesia",
+  },
+  {
+    head: "Azesia",
+    pos: "proper noun",
+    gloss: "Greek Ἀζησία ‘ripener’, a harvest goddess named in a proverb with Amaia",
+  },
+  {
+    head: "Anaphe",
+    pos: "proper noun",
+    gloss: "Greek island in the Aegean",
+  },
+  {
+    head: "Anytos",
+    pos: "proper noun",
+    gloss: "Titan at Lykosura, shown armed beside Despoina and called her educator",
+  },
+  {
+    head: "Ariadne",
+    pos: "proper noun",
+    gloss: "Cretan heroine, whom Theseus was unfaithful to",
+  },
+  {
+    head: "Aristarcho",
+    pos: "proper noun",
+    gloss: "Aristarchos, the Alexandrian Homeric scholar whose Homeric syntax and view of ἀλαλκ- Usener cites",
+  },
+  {
+    head: "Artaki",
+    pos: "proper noun",
+    gloss: "town in Mysia where a stone with a relief of Hermes was found",
+  },
+  {
+    head: "Aspalis",
+    pos: "proper noun",
+    gloss: "Greek heroine who hanged herself after Tartaros violated her; her body vanished and a statue was found instead",
+  },
+  {
+    head: "Asteris",
+    pos: "proper noun",
+    gloss: "small Greek island near Ithaka",
+  },
+  {
+    head: "Athenaïs",
+    pos: "proper noun",
+    gloss: "Greek legendary figure, named as wife of Alalkomeneus",
+  },
+  {
+    head: "Bendis",
+    pos: "proper noun",
+    gloss: "goddess of the pre-Greek tribes in the north of the Balkan peninsula, whom Usener equates with Artemis",
+  },
+  {
+    head: "Blaste",
+    pos: "proper noun",
+    gloss: "Greek goddess of growth, worshipped with Kurotrophos at the same place in Athens",
+  },
+  {
+    head: "Bresa",
+    pos: "proper noun",
+    gloss: "Greek place name; Wilamowitz takes Briseïs as ‘the girl of Bresa’",
+  },
+  {
+    head: "Byzantion",
+    pos: "proper noun",
+    gloss: "Greek city on the Bosporus, later Constantinople",
+  },
+  {
+    head: "Chthonophyle",
+    pos: "proper noun",
+    gloss: "Greek heroine, mother by Dionysos of Phlias",
+  },
+  {
+    head: "Deurioper",
+    pos: "proper noun",
+    gloss: "the Deuriopes, a people of an Illyrian region",
+  },
+  {
+    head: "Diodoros",
+    pos: "proper noun",
+    gloss: "Diodoros of Sicily, Greek historian (1st century BC); Usener here cites his euhemeristic myth of Basileia",
+  },
+  {
+    head: "Echelo",
+    pos: "proper noun",
+    gloss: "Echelos, Greek hero who carries off Basile on a relief",
+  },
+  {
+    head: "Euopis",
+    pos: "proper noun",
+    gloss: "Greek heroine who hanged herself; with Phaidra and Polymede, one of those whose name Usener takes as proof that the hanging motif rests on the idea of the dying moon",
+  },
+  {
+    head: "Phaidra",
+    pos: "proper noun",
+    gloss: "Greek heroine Phaedra, grouped by Usener with Euopis and Polymede",
+  },
+  {
+    head: "Haliartos",
+    pos: "proper noun",
+    gloss: "Boiotian town, in whose territory lay a sanctuary of the Praxidikai",
+  },
+  {
+    head: "Heliaden",
+    pos: "proper noun",
+    gloss: "the Heliades, ‘daughters of the sun’ of Greek myth",
+  },
+  {
+    head: "Herodianos",
+    pos: "proper noun",
+    gloss: "Herodianos, Greek grammarian, cited for the Brisēides",
+  },
+  {
+    head: "Hipponax",
+    pos: "proper noun",
+    gloss: "Greek iambic poet (6th century BC); Usener quotes his invocation of Hermes as Μαίης παῖς ‘child of Maia’ and Κυνάγχης",
+  },
+  {
+    head: "Ilissos",
+    pos: "proper noun",
+    gloss: "river of Athens; a sanctuary lay between the theatre of Dionysos and the Ilissos",
+  },
+  {
+    head: "Ismenos",
+    pos: "proper noun",
+    gloss: "river of Boiotia (Thebes)",
+  },
+  {
+    head: "Ithaka",
+    pos: "proper noun",
+    gloss: "Greek island, home of Odysseus",
+  },
+  {
+    head: "Kaystros",
+    pos: "proper noun",
+    gloss: "river of Asia Minor; at its mouth stood a sanctuary of Basileus",
+  },
+  {
+    head: "Knidos",
+    pos: "proper noun",
+    gloss: "Greek city in Asia Minor, with a sanctuary of Demeter from which a curse tablet survives",
+  },
+  {
+    head: "Kondylea",
+    pos: "proper noun",
+    gloss: "place near Kaphyai in Arkadia, with a sanctuary of Artemis Kondyleatis",
+  },
+  {
+    head: "Kondyleatis",
+    pos: "proper noun",
+    gloss: "Greek: Artemis Kondyleatis, Artemis of Kondylea in Arkadia",
+  },
+  {
+    head: "Kondylitis",
+    pos: "proper noun",
+    gloss: "Greek: Artemis Kondylitis, worshipped at Methymna on Lesbos",
+  },
+  {
+    head: "Kratinos",
+    pos: "proper noun",
+    gloss: "Greek comic poet, in whose plays Basileia played a role",
+  },
+  {
+    head: "Kynaitha",
+    pos: "proper noun",
+    gloss: "Arkadian city",
+  },
+  {
+    head: "Kynortion",
+    pos: "proper noun",
+    gloss: "Greek mountain, named with Kynaitha and Kynthos",
+  },
+  {
+    head: "Kynthos",
+    pos: "proper noun",
+    gloss: "mountain on Delos",
+  },
+  {
+    head: "Lokris",
+    pos: "proper noun",
+    gloss: "Greek region (Lokris) in central Greece",
+  },
+  {
+    head: "Mistra",
+    pos: "proper noun",
+    gloss: "place near Sparta where a temple law was found",
+  },
+  {
+    head: "Mykonos",
+    pos: "proper noun",
+    gloss: "Greek island in the Aegean",
+  },
+  {
+    head: "Olbia",
+    pos: "proper noun",
+    gloss: "Greek city on the Black Sea, with a cult of Zeus Basileus",
+  },
+  {
+    head: "Othrys",
+    pos: "proper noun",
+    gloss: "mountain range in Thessaly",
+  },
+  {
+    head: "Pasikrateia",
+    pos: "proper noun",
+    gloss: "name in an inscription of Selinus, which Usener takes as a renewal or variation of the concept Despoina",
+  },
+  {
+    head: "Pediakrates",
+    pos: "proper noun",
+    gloss: "Sicilian name, recalled by Usener beside Pasikrateia",
+  },
+  {
+    head: "Peitho",
+    pos: "proper noun",
+    gloss: "Greek goddess Peitho, Persuasion, who has her own cult and in art her own figure",
+  },
+  {
+    head: "Perserlande",
+    pos: "proper noun",
+    gloss: "the land of the Persians, Persia",
+  },
+  {
+    head: "Phanai",
+    pos: "proper noun",
+    gloss: "promontory on Chios, linked to Apollon Phanaios",
+  },
+  {
+    head: "Phersephatta",
+    pos: "proper noun",
+    gloss: "Greek form of the name Persephone, used in Aristophanes’ Thesmophoriazusae",
+  },
+  {
+    head: "Philemon",
+    pos: "proper noun",
+    gloss: "Greek comic poet of the New Comedy; Usener notes that he still distinguished the Semnai from the Eumenides",
+  },
+  {
+    head: "Pindaros",
+    pos: "proper noun",
+    gloss: "Pindar, Greek lyric poet",
+  },
+  {
+    head: "Pisthetairos",
+    pos: "proper noun",
+    gloss: "hero of Aristophanes’ Birds, who founds the bird kingdom",
+  },
+  {
+    head: "Pluton",
+    pos: "proper noun",
+    gloss: "Greek god Pluton, lord of the underworld",
+  },
+  {
+    head: "Potniai",
+    pos: "proper noun",
+    gloss: "Greek Πότνιαι, the Potniai (‘ladies’), title of Demeter and Kore, also of the Erinyes; with shifted accent Ποτνιαί, a cult site of Demeter and Kore in Boiotia",
+  },
+  {
+    head: "Praxinoa",
+    pos: "proper noun",
+    gloss: "Syracusan woman in Theokritos who swears by the πότνια",
+  },
+  {
+    head: "Priapos",
+    pos: "proper noun",
+    gloss: "Greek god Priapos, ithyphallic god of fertility and gardens",
+  },
+  {
+    head: "Skytobrachion",
+    pos: "proper noun",
+    gloss: "Dionysios Skytobrachion, Greek mythographer, whose account of Basileia Usener cites",
+  },
+  {
+    head: "Staphylos",
+    pos: "proper noun",
+    gloss: "Greek hero connected with Dionysos Eustaphylos",
+  },
+  {
+    head: "Strabon",
+    pos: "proper noun",
+    gloss: "Strabo, Greek geographer",
+  },
+  {
+    head: "Taureas",
+    pos: "proper noun",
+    gloss: "man whose wrestling school Plato locates opposite the sanctuary of Basile",
+  },
+  {
+    head: "Taygeton",
+    pos: "proper noun",
+    gloss: "mountain range in Lakonia",
+  },
+  {
+    head: "Tempe",
+    pos: "proper noun",
+    gloss: "valley in Thessaly, near which lay the place Lytai",
+  },
+  {
+    head: "Thelpusa",
+    pos: "proper noun",
+    gloss: "Arkadian town with a cult of Demeter Erinys",
+  },
+  {
+    head: "Thelxinoia",
+    pos: "proper noun",
+    gloss: "one of the three Praxidikai (oath goddesses), held to be a daughter of Ogyges",
+  },
+  {
+    head: "Theodoros",
+    pos: "proper noun",
+    gloss: "Greek man who dedicated a lance-head to Basileus",
+  },
+  {
+    head: "Tilphosischen",
+    pos: "proper noun",
+    gloss: "Greek: of the Tilphossion, a mountain in Boiotia",
+  },
+  {
+    head: "Trephonios",
+    pos: "proper noun",
+    gloss: "Greek hero with an oracle at Lebadeia",
+  },
+  {
+    head: "Triton",
+    pos: "proper noun",
+    gloss: "stream in Boiotia near Alalkomenai, tied to Athena’s birth story",
+  },
+  {
+    head: "Veji",
+    pos: "proper noun",
+    gloss: "ancient city north of Rome, where Iuno regina was worshipped",
+  },
+  {
+    head: "Lanuvium",
+    pos: "proper noun",
+    gloss: "Latin town where Iuno regina was worshipped",
+  },
+  {
+    head: "Veneter",
+    pos: "proper noun",
+    gloss: "the Veneti, a people with a cult of Hera Argeia and Diomedes in a sacred grove",
+  },
+  {
+    head: "Veneterland",
+    pos: "proper noun",
+    gloss: "the land of the Veneti, where Hera Argeia was worshipped in a sacred grove",
+  },
+  {
+    head: "Zakynthos",
+    pos: "proper noun",
+    gloss: "Greek island in the Ionian sea",
+  },
+  {
+    head: "Tartaro",
+    pos: "proper noun",
+    gloss: "Tartaros, in the legend of Aspalis the man who violated her",
+  },
+  {
+    head: "Lebadeer",
+    pos: "noun",
+    gloss: "the people of Lebadeia in Boiotia, who gave their city to Zeus Basileus",
+  },
+  {
+    head: "Lydier",
+    pos: "noun",
+    gloss: "the Lydians, people of Lydia in Asia Minor",
+  },
+  {
+    head: "Syrakusanerin",
+    pos: "noun",
+    gloss: "woman of Syracuse (Praxinoa in Theokritos)",
+  },
+  {
+    head: "Tarentinern",
+    pos: "noun",
+    gloss: "Tarentines, the people of Taras (Tarentum), for whom Aphrodite was queen",
+  },
+  {
+    head: "Thurischer",
+    pos: "adjective",
+    gloss: "of Thurii, a Greek city in southern Italy; gold leaves in Thurian graves address Persephone as queen",
+  },
+  {
+    head: "Kreterin",
+    pos: "noun",
+    gloss: "Cretan woman (Ariadne, the Cretan)",
+  },
+  {
+    head: "Marser",
+    pos: "noun",
+    gloss: "the Marsi, an Italic people, among whom Iouia regena was worshipped",
+  },
+  {
+    head: "Basileus",
+    pos: "proper noun",
+    gloss: "Greek βασιλεύς ‘king’: Zeus Basileus had cults on Paros, in Erythrai, Olbia and above all Lebadeia; traces of a god worshipped simply as ‘Basileus’ are scant",
+  },
+  {
+    head: "Alalkomene",
+    pos: "proper noun",
+    gloss: "Greek Ἀλαλκομένη, name of Athena as a warding-off goddess",
+  },
+  {
+    head: "Alalkomeneia",
+    pos: "proper noun",
+    gloss: "Greek Ἀλαλκομένεια, name in ‘spring of the Alalkomeneia’ near Mantineia in Arkadia",
+  },
+  {
+    head: "Alalkomeneïs",
+    pos: "proper noun",
+    gloss: "Greek Ἀλαλκομενηίς, feminine counterpart of the masculine Alalkomeneus, an epithet of Hera and Athena",
+  },
+  {
+    head: "Alalkomenia",
+    pos: "proper noun",
+    gloss: "Greek Ἀλαλκομενία, a daughter of Ogyges; also a name form used of Athena",
+  },
+  {
+    head: "Alalkomenion",
+    pos: "proper noun",
+    gloss: "Greek Ἀλαλκομένειον: an Attic mountain said to bear this name; also the temple of Athena near Alalkomenai",
+  },
+  {
+    head: "Aioler",
+    pos: "proper noun, plural",
+    gloss: "the Aiolians (Aeolians), one of the main Greek peoples, in Thessaly, Boiotia, Lesbos and Aiolis in Asia Minor",
+  },
+  {
+    head: "Theo",
+    pos: "proper noun",
+    gloss: "the beginning of a name, Theo…, the rest broken off: the donor of a dedication from Akrai",
+  },
+  // Usener §§9–14: Latin and other non-Greek words, Roman gods and western places
+  {
+    head: "Abeona",
+    pos: "proper noun",
+    gloss: "Roman god of the indigitamenta, ‘of going away’, a guardian of the departing child; named in the text as a parallel to Hegemone",
+  },
+  {
+    head: "Adeona",
+    pos: "proper noun",
+    gloss: "Roman god of the indigitamenta, ‘of coming to’, a guardian of the returning child; named in the text as a parallel to Hegemone",
+  },
+  {
+    head: "Domiduca",
+    pos: "proper noun",
+    gloss: "Roman god of the indigitamenta, ‘she who leads home’; named in the text as a parallel to Hegemone",
+  },
+  {
+    head: "Iterduca",
+    pos: "proper noun",
+    gloss: "Roman god of the indigitamenta, ‘she who leads on the way’; named in the text as a parallel to Hegemone",
+  },
+  {
+    head: "Annona",
+    pos: "proper noun",
+    gloss: "Latin: Annona, the produce of the year, personified as a Roman goddess; named in the text as a parallel to Opora",
+  },
+  {
+    head: "Aquileia",
+    pos: "proper noun",
+    gloss: "Aquileia, Roman city in north-eastern Italy, where an altar to Zeus Thales was set up",
+  },
+  {
+    head: "Capitolinus",
+    pos: "adjective",
+    gloss: "Latin: of the Capitol; Juppiter Capitolinus, Jupiter of the Capitoline hill in Rome",
+  },
+  {
+    head: "Constantine",
+    pos: "proper noun",
+    gloss: "Constantine, province of French Algeria in North Africa (ancient Numidia), where monuments of the goddess Nutrix were found",
+  },
+  {
+    head: "Tiberius",
+    pos: "proper noun",
+    gloss: "Tiberius, Roman emperor (AD 14–37)",
+  },
+  {
+    head: "Nutrix",
+    pos: "noun",
+    gloss: "Latin: nurse (dative Nutrici), the goddess Nutrix of Roman Africa, worshipped in dedications and with sacrifice",
+  },
+  {
+    head: "Ouicula",
+    pos: "noun",
+    gloss: "Latin: ouicula (ovicula), a little sheep, offered to Nutrix",
+  },
+  {
+    head: "arare",
+    pos: "verb",
+    gloss: "Latin: to plough; cognate with Greek ἐρέσσειν ‘to row’",
+  },
+  {
+    head: "aratrum",
+    pos: "noun",
+    gloss: "Latin: plough; the counterpart of Greek ἄροτρον",
+  },
+  {
+    head: "aritra",
+    pos: "noun",
+    gloss: "Vedic Sanskrit: aritra, ‘ship’ and ‘oar’, the Vedic counterpart of Greek ἄροτρον and Latin aratrum",
+  },
+  {
+    head: "carp",
+    pos: "word root",
+    gloss: "Latin stem carp- of carpere, ‘to pluck’, cited as cognate of Greek καρπός ‘fruit’ and German Herbst",
+  },
+  {
+    head: "caterua",
+    pos: "noun",
+    gloss: "Latin: caterua (caterva), literally a band or troop; here the name of a rite in which members of a community wound one another by throwing stones",
+  },
+  {
+    head: "dominus",
+    pos: "noun",
+    gloss: "Latin: lord, master (as in dominus Saturnus)",
+  },
+  {
+    head: "genetrix",
+    pos: "noun",
+    gloss: "Latin: she who bears, mother; corresponds to Greek Genetyllis",
+  },
+  {
+    head: "nixi",
+    pos: "adjective",
+    gloss: "Latin: nixi (in di nixi), the ‘kneeling’ gods of childbirth, named after the kneeling posture of women in labour",
+  },
+  {
+    head: "sap",
+    pos: "word root",
+    gloss: "Latin stem sap-; in Usener cited as cognate of Greek ὀπός ‘juice’ and German Saft",
+  },
+  {
+    head: "hari",
+    pos: "adjective",
+    gloss: "Vedic Sanskrit: hari, ‘fire-coloured, tawny’; the two tawny horses (hárī) of Indra",
+  },
+  {
+    head: "haritas",
+    pos: "noun",
+    gloss: "Vedic Sanskrit: haritas, the name of the sun-horses, corresponding to Greek Charites",
+  },
+  {
+    head: "Veda",
+    pos: "proper noun",
+    gloss: "The Veda, the oldest sacred texts of India",
+  },
+  {
+    head: "mĕderi",
+    pos: "verb",
+    gloss: "Latin: to heal, to treat (medeor)",
+  },
+  {
+    head: "mĕdicus",
+    pos: "noun",
+    gloss: "Latin: physician, healing (medicus)",
+  },
+  {
+    head: "medica",
+    pos: "adjective",
+    gloss: "Latin: healing (feminine of medicus), as in Minerua medica",
+  },
+  {
+    head: "mitis",
+    pos: "adjective",
+    gloss: "Latin: mild, gentle",
+  },
+  {
+    head: "Meditrina",
+    pos: "proper noun",
+    gloss: "Roman goddess dea Meditrina, whose name is related to medeor, ‘to heal’",
+  },
+  {
+    head: "Minerua",
+    pos: "proper noun",
+    gloss: "Latin spelling of Minerva, Roman goddess; Minerua medica ‘the healing Minerva’",
+  },
+  {
+    head: "mād",
+    pos: "word root",
+    gloss: "Zend and Greek word root mād- ‘to treat medically’, with long vowel (Latin has măd-)",
+  },
+  {
+    head: "mādh",
+    pos: "verb",
+    gloss: "Zend: to treat medically (mādha ‘wisdom, medicine’)",
+  },
+  {
+    head: "pavjavan",
+    pos: "proper noun",
+    gloss: "reconstructed base form (Grundform) from which the name Paian is derived, from the root pu",
+  },
+  {
+    head: "Mercurius",
+    pos: "proper noun",
+    gloss: "Latin: Mercury, the Roman god, identified with Hermes; Mercurius nuntius is the messenger shown leading Vibia to the banquet of the blessed in a catacomb painting",
+  },
+  {
+    head: "Crassus",
+    pos: "proper noun",
+    gloss: "Crassus, Roman family name; Marcus Licinius Crassus, who heard a fig-seller’s cry as an omen when he set out on the war against the Parthians",
+  },
+  {
+    head: "Flaccus",
+    pos: "proper noun",
+    gloss: "Latin family name Flaccus; in §14 Gessius Flaccus, strategos of Smyrna, who dedicated a gift to Herakles Hoplophylax",
+  },
+  {
+    head: "Gessius",
+    pos: "proper noun",
+    gloss: "Roman family name; Gessius Flaccus, strategos of Smyrna, who dedicated a gift to Herakles Hoplophylax",
+  },
+  {
+    head: "Vibia",
+    pos: "proper noun",
+    gloss: "Roman woman’s name; the Vibia of a wall painting in a pagan hypogeum of the catacombs of Praetextatus, led to the banquet of the blessed by the bonus angelus",
+  },
+  {
+    head: "Praetextatus",
+    pos: "proper noun",
+    gloss: "Praetextatus: the catacombs of St Praetextatus at Rome, with a wall painting from a pagan hypogeum",
+  },
+  {
+    head: "Quirinalis",
+    pos: "adjective",
+    gloss: "Latin: of Quirinus; the flamen Quirinalis is the priest of Quirinus, who offers the dog sacrifice of 25 April to Robigus",
+  },
+  {
+    head: "Robigus",
+    pos: "proper noun",
+    gloss: "Roman god of grain rust (mildew), also worshipped as a goddess Robigo; the flamen Quirinalis offers her the dog sacrifice of 25 April",
+  },
+  {
+    head: "Cauneas",
+    pos: "proper noun",
+    gloss: "the cry of a fig-seller before Crassus’ Parthian expedition, heard as caue ne eas ‘beware, do not go’, an omen (κληδών)",
+  },
+  {
+    head: "Tusculum",
+    pos: "proper noun",
+    gloss: "Tusculum, ancient town in Latium near Rome; a stone found there bears a dedication to Pheme Euangelos (IGSI 1120)",
+  },
+  {
+    head: "Vitruvius",
+    pos: "proper noun",
+    gloss: "Vitruvius, Roman architect and author of De architectura; Usener cites him (X 7) for the Ephesian story of the shepherd Pixodaros renamed Euangelos",
+  },
+  {
+    head: "Peregrinus",
+    pos: "proper noun",
+    gloss: "Peregrinus Proteus, the Cynic philosopher mocked by Lucian, who spread the word that after death he would become a ‘night-watch daimon’",
+  },
+  {
+    head: "Brahma",
+    pos: "proper noun",
+    gloss: "Brahma, god of Indian religion, later the creator god of Hinduism; Usener sets Brahmaṇaspati, later Brahma, beside Hesychos as a god formed out of the ritual itself",
+  },
+  {
+    head: "Lambaese",
+    pos: "proper noun",
+    gloss: "Lambaese (Lambaesis), Roman military town in Numidia (North Africa), source of a dedicatory inscription to Medaurus",
+  },
+  {
+    head: "Delmatien",
+    pos: "proper noun",
+    gloss: "Delmatien (Dalmatia), Roman province on the east coast of the Adriatic",
+  },
+  {
+    head: "Medaurus",
+    pos: "proper noun",
+    gloss: "Medaurus, a god worshipped in Dalmatia, whose figure a dedicatory inscription from Lambaese describes; set beside Sozon and Mandros as a parallel",
+  },
+  {
+    head: "Asur",
+    pos: "noun",
+    gloss: "Indian: the Asuras, the general name of the evil demons; in the Atharvaveda the Dānavás are equated with them",
+  },
+  {
+    head: "Dānu",
+    pos: "proper noun",
+    gloss: "Indian: in the hymns of the Rigveda a name for the demon fought by Indra, set beside Vṛtra or Ahi or standing alone; in Old Bactrian (the Yashts) dānu means ‘enemies’",
+  },
+  {
+    head: "Dānavá",
+    pos: "proper noun",
+    gloss: "Indian: patronymic form of Dānu, in the Rigveda a name of the demon fought by Indra, once (I 32, 9) identified with Vṛtra",
+  },
+  {
+    head: "Dānavás",
+    pos: "proper noun",
+    gloss: "Indian: plural of Dānavá; absent from the Rigveda, but found twice in the Atharvaveda, where it already means the Asuras, the evil demons; Usener sets it beside Greek Δαναοί",
+  },
+  {
+    head: "Ahi",
+    pos: "proper noun",
+    gloss: "Indian: a name, beside Vṛtra, for the demon fought by Indra in the hymns of the Rigveda, with which Dānu is set",
+  },
+  {
+    head: "Atharvaveda",
+    pos: "proper noun",
+    gloss: "the Atharvaveda, one of the four Vedas, the Indian sacred collections; cited for the plural Dānavás",
+  },
+  {
+    head: "Dyaush",
+    pos: "proper noun",
+    gloss: "Indian: the Vedic sky god, Dyaush-pitar (‘father Dyaush’), who became Greek Ζεὺς πατήρ and Roman Iuppiter, father of gods and men",
+  },
+  {
+    head: "kun",
+    pos: "word root",
+    gloss: "the root form kun beside kvan, to which Usener refers the Greek compounds in κυν-; he sets them beside those in λυκο- as equivalent in value",
+  },
+  {
+    head: "leuc",
+    pos: "word root",
+    gloss: "Latin: the old stem form leuc- (lovc-) of lux, ‘light’, as in Loucetius and Leucesius",
+  },
+  {
+    head: "Leucesius",
+    pos: "proper noun",
+    gloss: "Latin: a name built on the stem leuc- of lux, ‘light’, listed with Loucetius among the words for Iuppiter and Mars",
+  },
+  {
+    head: "cardo",
+    pos: "noun",
+    gloss: "Latin: hinge, pivot; the north–south line of the Roman land survey, which cuts the east–west line (decumanus); Usener’s ‘hinge-line’",
+  },
+  {
+    head: "decumanus",
+    pos: "noun",
+    gloss: "Latin: the east–west line of the Roman land survey, cut by the cardo",
+  },
+  {
+    head: "compitum",
+    pos: "noun",
+    gloss: "Latin: crossroads, the place where roads cross; the public square of a settlement",
+  },
+  {
+    head: "discrimen",
+    pos: "noun",
+    gloss: "Latin: dividing line, point of separation; Usener calls it the ‘cutting point’ of crossing lines",
+  },
+  {
+    head: "inuictus",
+    pos: "adjective",
+    gloss: "Latin: unconquered (invictus); Sol inuictus, the ‘Unconquered Sun’ of the Roman emperor cult",
+  },
+  {
+    head: "iou",
+    pos: "word root",
+    gloss: "Latin: the old form of the first element of iudex (iou-dex), ‘one who shows the law’, a judge",
+  },
+  {
+    head: "horae",
+    pos: "noun",
+    gloss: "Latin: hours (plural of hora); horae canonicae, the canonical hours of the Church’s daily prayer, seven in the breviary",
+  },
+  {
+    head: "canonicae",
+    pos: "adjective",
+    gloss: "Latin: canonical (feminine plural of canonicus), as in horae canonicae, the canonical hours",
+  },
+  {
+    head: "citoyen",
+    pos: "noun",
+    gloss: "French: citizen (as in ‘citoyen Dupuis’)",
+  },
+  {
+    head: "Loucetius",
+    pos: "proper noun",
+    gloss: "Latin: Loucetius, title of Iuppiter and Mars, named in §12 among the Latin words from the stem lovc- (leuc-) ‘shine’",
+  },
+  {
+    head: "Lucretilis",
+    pos: "proper noun",
+    gloss: "Latin name, listed with Lucretius as dependent on Lŭceres, i.e. on the short stem luc-, unlike the lengthened stem lovc- (leuc-) of the other Latin words for light",
+  },
+  {
+    head: "Lucretius",
+    pos: "proper noun",
+    gloss: "Latin family name Lucretius; Usener lists it with Lucretilis as dependent on Lŭceres and so on the short stem luc- ‘shine’",
+  },
+  {
+    head: "Lŭceres",
+    pos: "proper noun",
+    gloss: "Latin: the Luceres, one of the three old tribes of Rome (with Ramnes and Tities); in §12 the Latin form of the stem luc- with short u",
+  },
+  {
+    head: "Martius",
+    pos: "adjective",
+    gloss: "Latin: of Mars; in campus Martius, the ‘Field of Mars’ at Rome, the assembly and drill ground outside the city wall, which §12 compares with the Lykeion at Athens",
+  },
+  {
+    head: "Soranus",
+    pos: "proper noun",
+    gloss: "Latin: Soranus, a name; Usener compares it with Sol and takes it as probably of the same root and formation as Olēn",
+  },
+  {
+    head: "Tities",
+    pos: "proper noun",
+    gloss: "Latin: Tities (also Titii), one of the three old tribes of Rome (with Ramnes and Luceres)",
+  },
+  {
+    head: "lovc-",
+    pos: "word root",
+    gloss: "the lengthened stem form lovc- (leuc-) of the root luk ‘shine’, which the Italic languages use in lux, lucere, lumen, lucus, Luna and Mars Loucetius",
+  },
+  {
+    head: "luk",
+    pos: "word root",
+    gloss: "luk ‘shine’, the root whose initial l the European languages share against Aryan ruk",
+  },
+  {
+    head: "ruk",
+    pos: "word root",
+    gloss: "the Aryan (Indo-Iranian) form of the root ‘shine’, where the European languages have luk with initial l",
+  },
+  {
+    head: "lucere",
+    pos: "verb",
+    gloss: "Latin: to shine, be light",
+  },
+  {
+    head: "lucus",
+    pos: "noun",
+    gloss: "Latin: sacred grove, wood",
+  },
+  {
+    head: "lumen",
+    pos: "noun",
+    gloss: "Latin: light",
+  },
+  {
+    head: "lukabant",
+    pos: "word root",
+    gloss: "the reconstructed stem lukabant- (in lukabant-jo-), from which the text derives the name of the hill Lykabettos, in whose shadow the summer solstice was observed",
+  },
+  {
+    head: "tempestas",
+    pos: "noun",
+    gloss: "Latin: period of time, season; weather, storm; the text gives it as a further formation from tempus",
+  },
+  {
+    head: "pitar",
+    pos: "noun",
+    gloss: "Sanskrit: father, in the Vedic Dyaush-pitar (‘father heaven’), the counterpart of Zeus pater and Iuppiter",
+  },
+  {
+    head: "vrakas",
+    pos: "word root",
+    gloss: "the ‘wolf’ word that §12 gives as the source of Greek λύκος ‘wolf’, the sense that popular etymology put in place of the old light-word",
+  },
+  {
+    head: "Vṛtra",
+    pos: "proper noun",
+    gloss: "Vṛtra, the demon fought by Indra in the Rigveda, named in the hymns alongside Dānu and Ahi",
+  },
+  {
+    head: "Vylkana",
+    pos: "proper noun",
+    gloss: "Bulgarian: the beautiful Vylkana (the name means ‘she-wolf’) of a poem, beloved of the sun god, let down to earth before her delivery",
+  },
+  {
+    head: "Çatapathabrāhmana",
+    pos: "proper noun",
+    gloss: "the Śatapatha Brāhmaṇa, a Vedic prose text on the ritual; §12 cites it for the shortened vowel in danu",
+  },
+  {
+    head: "Dianae",
+    pos: "proper noun",
+    gloss: "Latin: dative of Diana, as in an inscription ‘Dianae reginae’",
+  },
+  {
+    head: "reginae",
+    pos: "noun",
+    gloss: "Latin: to the queen (dative of regina), as in ‘Dianae reginae’",
+  },
+  {
+    head: "regena",
+    pos: "noun",
+    gloss: "Italic dialect form of Latin regina ‘queen’, in Iouia regena, which Usener here places among the Marsi",
+  },
+  {
+    head: "Iouia",
+    pos: "proper noun",
+    gloss: "Italic goddess, the feminine counterpart of Iouis; Usener here cites Iouia regena among the Marsi",
+  },
+  {
+    head: "caeli",
+    pos: "noun",
+    gloss: "Latin: of heaven (genitive of caelum), as in regina caeli",
+  },
+  {
+    head: "caelorum",
+    pos: "noun",
+    gloss: "Latin: of the heavens (genitive plural of caelum), as in regina caelorum",
+  },
+  {
+    head: "mundi",
+    pos: "noun",
+    gloss: "Latin: of the world (genitive of mundus), as in regina mundi",
+  },
+  {
+    head: "candere",
+    pos: "verb",
+    gloss: "Latin: to glow, shine white",
+  },
+  {
+    head: "cista",
+    pos: "noun",
+    gloss: "Latin: chest, box; the mystery chest held by Despoina’s statue",
+  },
+  {
+    head: "fu",
+    pos: "word root",
+    gloss: "Latin root fu- ‘to be, grow’, in fuam and futuo, beside Greek φύω",
+  },
+  {
+    head: "futuo",
+    pos: "verb",
+    gloss: "Latin: I have sexual intercourse (with), cited under the root fu-",
+  },
+  {
+    head: "era",
+    pos: "noun",
+    gloss: "Latin: mistress, lady of the house",
+  },
+  {
+    head: "opes",
+    pos: "noun",
+    gloss: "Latin: means, resources, wealth (plural of ops)",
+  },
+  {
+    head: "optimus",
+    pos: "adjective",
+    gloss: "Latin: best, as in Iuppiter optimus maximus",
+  },
+  {
+    head: "quiritar",
+    pos: "verb",
+    gloss: "Latin quiritare: to cry out, wail loudly; Usener sets it beside the German for ‘to raise a hue and cry’",
+  },
+  {
+    head: "stringere",
+    pos: "verb",
+    gloss: "Latin: to draw tight, bind; Usener uses it (alongside ‘to lace, tie’) for the conjectured basic meaning of the root δυλ- behind δοῦλος",
+  },
+  {
+    head: "schematologia",
+    pos: "noun",
+    gloss: "Greek-derived Latin term for the study of figures (schemata) of speech, as in schematologia Aristarchea",
+  },
+  {
+    head: "Aristarchea",
+    pos: "adjective",
+    gloss: "Latin: Aristarchean, of Aristarchos, in schematologia Aristarchea",
+  },
+  {
+    head: "Cnidi",
+    pos: "proper noun",
+    gloss: "Latin: of Cnidus (Knidos), in Horace’s ‘O Venus regina Cnidi Paphique’",
+  },
+  {
+    head: "Paphique",
+    pos: "proper noun",
+    gloss: "Latin: and of Paphos, in Horace’s ‘O Venus regina Cnidi Paphique’",
+  },
+  {
+    head: "Marnā",
+    pos: "proper noun",
+    gloss: "Aramaic ‘our lord’, the title of the god of Gaza",
+  },
+  {
+    head: "Sūryā",
+    pos: "proper noun",
+    gloss: "Vedic goddess, daughter of the sun god Savitar and bride of Soma",
+  },
+  {
+    head: "Soma",
+    pos: "proper noun",
+    gloss: "Vedic god, bridegroom of Sūryā",
+  },
+  {
+    head: "Domna",
+    pos: "proper noun",
+    gloss: "Domna, woman’s name; in Usener a saint of the Christian calendar (26 December) in whom he sees the Mother of the gods, called domina ‘mistress’, living on; elsewhere the empress Julia Domna",
+  },
+  {
+    head: "ustae",
+    pos: "noun",
+    gloss: "Latin: the end of Aug(ustae), ‘august’, an epithet of the goddess Nutrix in the dedications Nutrici Aug(ustae)",
+  },
+  {
+    head: "danu",
+    pos: "noun",
+    gloss: "Sanskrit: dānu, the base word of Dānava (the Dānavas, demons of the Veda); from the Śatapatha Brāhmaṇa on it is used with short a",
+  },
+  // Usener §§9–14: German words, sigla, abbreviations and scholars
+  {
+    head: "hesiodisch",
+    pos: "adjective",
+    gloss: "Hesiodic, of or in the style of Hesiod",
+  },
+  {
+    head: "Sagenbildung",
+    pos: "noun",
+    gloss: "Formation of legend or myth",
+  },
+  {
+    head: "cultusnamen",
+    pos: "noun",
+    gloss: "Cult names, names under which a god is worshipped",
+  },
+  {
+    head: "epheben",
+    pos: "noun",
+    gloss: "Ephebes, young Athenian men of military age who took an oath and made sacrifices",
+  },
+  {
+    head: "Alterthümlichkeit",
+    pos: "noun",
+    gloss: "Antiquity, archaic character",
+  },
+  {
+    head: "Burggöttin",
+    pos: "noun",
+    gloss: "Goddess of the citadel, the protectress of a fortress",
+  },
+  {
+    head: "CIGS",
+    pos: "abbreviation",
+    gloss: "Corpus Inscriptionum Graecarum Graeciae Septentrionalis, the corpus of Greek inscriptions of ‘northern Greece’; vol. I covers the Megarid and Boeotia",
+  },
+  {
+    head: "COMüller",
+    pos: "proper noun",
+    gloss: "Run-together initials of C. O. Müller (Karl Otfried Müller), German classical scholar",
+  },
+  {
+    head: "epidaurischen",
+    pos: "adjective",
+    gloss: "Epidaurian, of Epidauros",
+  },
+  {
+    head: "erdaufreisser",
+    pos: "noun",
+    gloss: "One who tears up the earth, an earth-ripper",
+  },
+  {
+    head: "schollenbrecher",
+    pos: "noun",
+    gloss: "Clod-breaker, one who breaks up the clods of the field",
+  },
+  {
+    head: "schwurgöttinnen",
+    pos: "noun",
+    gloss: "Goddesses of oaths, called upon as witnesses to an oath",
+  },
+  {
+    head: "segensgöttinnen",
+    pos: "noun",
+    gloss: "Goddesses of blessing, giving growth and abundance",
+  },
+  {
+    head: "sondergöttern",
+    pos: "noun",
+    gloss: "Special gods, gods each limited to one narrow sphere of life",
+  },
+  {
+    head: "sondergöttinnen",
+    pos: "noun",
+    gloss: "Special goddesses, each limited to one narrow sphere of life",
+  },
+  {
+    head: "statuetten",
+    pos: "noun",
+    gloss: "Statuettes, small statues",
+  },
+  {
+    head: "terracotta",
+    pos: "noun",
+    gloss: "Terracotta, fired clay",
+  },
+  {
+    head: "umschau",
+    pos: "noun",
+    gloss: "Looking round, survey (umschau halten, to look about)",
+  },
+  {
+    head: "vWilamowitz",
+    pos: "proper noun",
+    gloss: "Run-together initials of U. von Wilamowitz-Moellendorff, German classical scholar",
+  },
+  {
+    head: "Ölbaumholz",
+    pos: "noun",
+    gloss: "Olive-wood",
+  },
+  {
+    head: "Madonna",
+    pos: "noun",
+    gloss: "The Madonna, the Virgin Mary, as in the image of the Madonna with the Christ child",
+  },
+  {
+    head: "ausmarsch",
+    pos: "noun",
+    gloss: "Marching out, departure of troops",
+  },
+  {
+    head: "diadochenzeit",
+    pos: "noun",
+    gloss: "The age of the Diadochi, the successors of Alexander the Great",
+  },
+  {
+    head: "gedankenkreis",
+    pos: "noun",
+    gloss: "Circle of ideas, range of thought",
+  },
+  {
+    head: "gottesbegriffs",
+    pos: "noun",
+    gloss: "Genitive of Gottesbegriff: of the concept of a god",
+  },
+  {
+    head: "hetär",
+    pos: "noun",
+    gloss: "Hetaira, courtesan",
+  },
+  {
+    head: "Sondergestaltung",
+    pos: "noun",
+    gloss: "Special formation, a separate form of a god",
+  },
+  {
+    head: "Reliefinschrift",
+    pos: "noun",
+    gloss: "Inscription on a relief",
+  },
+  {
+    head: "Inschriftenfund",
+    pos: "noun",
+    gloss: "Find of inscriptions",
+  },
+  {
+    head: "Herleitung",
+    pos: "noun",
+    gloss: "Derivation, tracing a word to its origin",
+  },
+  {
+    head: "Umarbeitung",
+    pos: "noun",
+    gloss: "Revision, reworking of a text",
+  },
+  {
+    head: "Umsprung",
+    pos: "noun",
+    gloss: "Jump or change of place; metathesis of a sound",
+  },
+  {
+    head: "Verpflanzung",
+    pos: "noun",
+    gloss: "Transplantation, carrying a cult to another place",
+  },
+  {
+    head: "verpflanzen",
+    pos: "verb",
+    gloss: "To transplant, to carry a cult to another place",
+  },
+  {
+    head: "Wandbild",
+    pos: "noun",
+    gloss: "Wall painting",
+  },
+  {
+    head: "Wollstoff",
+    pos: "noun",
+    gloss: "Woollen cloth",
+  },
+  {
+    head: "adverbiums",
+    pos: "noun",
+    gloss: "Genitive of Adverbium: of the adverb",
+  },
+  {
+    head: "alexandrinischer",
+    pos: "adjective",
+    gloss: "Alexandrian, of the Hellenistic period of Alexandria",
+  },
+  {
+    head: "allbenetzend",
+    pos: "adjective",
+    gloss: "All-wetting, all-moistening",
+  },
+  {
+    head: "allbeträufelnd",
+    pos: "adjective",
+    gloss: "All-bedewing, all-sprinkling",
+  },
+  {
+    head: "altattischer",
+    pos: "adjective",
+    gloss: "Old Attic, of early Athens",
+  },
+  {
+    head: "apfelbaumgott",
+    pos: "noun",
+    gloss: "God of the apple tree",
+  },
+  {
+    head: "aufstrahlen",
+    pos: "verb",
+    gloss: "To shine forth, to beam",
+  },
+  {
+    head: "bürgereid",
+    pos: "noun",
+    gloss: "Oath of a citizen",
+  },
+  {
+    head: "consonanz",
+    pos: "noun",
+    gloss: "Consonance, a sequence of consonants",
+  },
+  {
+    head: "cultusbereich",
+    pos: "noun",
+    gloss: "Sphere of a cult, the area where a god is worshipped",
+  },
+  {
+    head: "cultusbräuchen",
+    pos: "noun",
+    gloss: "Cult practices",
+  },
+  {
+    head: "cultusstätt",
+    pos: "noun",
+    gloss: "Cult site, place of worship",
+  },
+  {
+    head: "dh.",
+    pos: "abbreviation",
+    gloss: "das heisst, ‘that is’",
+  },
+  {
+    head: "dithyrambos",
+    pos: "noun",
+    gloss: "Dithyramb, a choral hymn in honour of Dionysos",
+  },
+  {
+    head: "einzelnamen",
+    pos: "noun",
+    gloss: "Individual names",
+  },
+  {
+    head: "entbindungsgöttinnen",
+    pos: "noun",
+    gloss: "Goddesses of childbirth",
+  },
+  {
+    head: "ephebeneid",
+    pos: "noun",
+    gloss: "Oath of the ephebes",
+  },
+  {
+    head: "erdgeboren",
+    pos: "adjective",
+    gloss: "Earth-born",
+  },
+  {
+    head: "erdschollen",
+    pos: "noun",
+    gloss: "Clods of earth",
+  },
+  {
+    head: "erglänzen",
+    pos: "verb",
+    gloss: "To begin to gleam, to shine",
+  },
+  {
+    head: "erntegott",
+    pos: "noun",
+    gloss: "God of the harvest",
+  },
+  {
+    head: "erstgenannt",
+    pos: "adjective",
+    gloss: "First-named",
+  },
+  {
+    head: "eröffnungsgebet",
+    pos: "noun",
+    gloss: "Opening prayer",
+  },
+  {
+    head: "ethnikon",
+    pos: "noun",
+    gloss: "Ethnikon, a word naming a people or place of origin",
+  },
+  {
+    head: "fetischmässig",
+    pos: "adjective",
+    gloss: "Fetish-like",
+  },
+  {
+    head: "feuerfarbig",
+    pos: "adjective",
+    gloss: "Fire-coloured",
+  },
+  {
+    head: "flurgöttin",
+    pos: "noun",
+    gloss: "Goddess of the fields",
+  },
+  {
+    head: "frauennamen",
+    pos: "noun",
+    gloss: "Women’s names",
+  },
+  {
+    head: "frühlingsregens",
+    pos: "noun",
+    gloss: "Genitive of Frühlingsregen: of the spring rain",
+  },
+  {
+    head: "geburtsgöttinnen",
+    pos: "noun",
+    gloss: "Goddesses of birth",
+  },
+  {
+    head: "geheimcultus",
+    pos: "noun",
+    gloss: "Secret cult",
+  },
+  {
+    head: "glyptothek",
+    pos: "noun",
+    gloss: "Glyptothek, a museum of sculpture, here at Munich",
+  },
+  {
+    head: "gutlandig",
+    pos: "adjective",
+    gloss: "Having good land",
+  },
+  {
+    head: "götterbegriffen",
+    pos: "noun",
+    gloss: "Dative plural of Götterbegriff: concepts of gods",
+  },
+  {
+    head: "herabgefallen",
+    pos: "adjective",
+    gloss: "Fallen down",
+  },
+  {
+    head: "hetärengesprächen",
+    pos: "noun",
+    gloss: "Dialogues of courtesans; Lukian’s Hetairikoi Dialogoi",
+  },
+  {
+    head: "indigamentengötter",
+    pos: "noun",
+    gloss: "Gods of the Roman indigitamenta, the lists of invocations",
+  },
+  {
+    head: "interlinearglosse",
+    pos: "noun",
+    gloss: "Interlinear gloss, a note written between the lines of a text",
+  },
+  {
+    head: "lebensinteressen",
+    pos: "noun",
+    gloss: "Interests of life, vital interests",
+  },
+  {
+    head: "legendarisch",
+    pos: "adjective",
+    gloss: "Legendary",
+  },
+  {
+    head: "masculinisch",
+    pos: "adjective",
+    gloss: "Masculine",
+  },
+  {
+    head: "meereswellen",
+    pos: "noun",
+    gloss: "Waves of the sea",
+  },
+  {
+    head: "metökenstande",
+    pos: "noun",
+    gloss: "Dative of Metökenstand: the status of metic, a resident alien",
+  },
+  {
+    head: "naturcultus",
+    pos: "noun",
+    gloss: "Nature cult",
+  },
+  {
+    head: "naturwidrig",
+    pos: "adjective",
+    gloss: "Contrary to nature, unnatural",
+  },
+  {
+    head: "nektarisch",
+    pos: "adjective",
+    gloss: "Nectar-like, of nectar",
+  },
+  {
+    head: "niedergtossen",
+    pos: "verb",
+    gloss: "Past participle ‘niedergestossen’: struck down, thrust down",
+  },
+  {
+    head: "opferritual",
+    pos: "noun",
+    gloss: "Sacrificial ritual",
+  },
+  {
+    head: "orchomenisch",
+    pos: "adjective",
+    gloss: "Of Orchomenos",
+  },
+  {
+    head: "ortsüblich",
+    pos: "adjective",
+    gloss: "Customary in a place, local",
+  },
+  {
+    head: "paphisch",
+    pos: "adjective",
+    gloss: "Of Paphos",
+  },
+  {
+    head: "parad",
+    pos: "abbreviation",
+    gloss: "Abbreviated title of a work of Antigonos, cited as ‘parad. 12’",
+  },
+  {
+    head: "purpurgekleideten",
+    pos: "adjective",
+    gloss: "Dressed in purple",
+  },
+  {
+    head: "rebensegens",
+    pos: "noun",
+    gloss: "Genitive of Rebensegen: of the blessing of the vine",
+  },
+  {
+    head: "redupliciert",
+    pos: "adjective",
+    gloss: "Reduplicated, formed with a doubled syllable",
+  },
+  {
+    head: "reinigungsritus",
+    pos: "noun",
+    gloss: "Rite of purification",
+  },
+  {
+    head: "rinderhirt",
+    pos: "noun",
+    gloss: "Cattle herd, cowherd",
+  },
+  {
+    head: "rinderzuchen",
+    pos: "noun",
+    gloss: "Cattle-breeding",
+  },
+  {
+    head: "rindsopfer",
+    pos: "noun",
+    gloss: "Sacrifice of an ox",
+  },
+  {
+    head: "sacralkalender",
+    pos: "noun",
+    gloss: "Sacral calendar, calendar of religious festivals and sacrifices",
+  },
+  {
+    head: "sangeskundig",
+    pos: "adjective",
+    gloss: "Skilled in song",
+  },
+  {
+    head: "schimpflieder",
+    pos: "noun",
+    gloss: "Songs of abuse, lampoons",
+  },
+  {
+    head: "schläferin",
+    pos: "noun",
+    gloss: "Female sleeper",
+  },
+  {
+    head: "schlangenfüssigen",
+    pos: "adjective",
+    gloss: "Snake-footed",
+  },
+  {
+    head: "spelttragend",
+    pos: "adjective",
+    gloss: "Bearing spelt, wheat-bearing",
+  },
+  {
+    head: "sprachwidrig",
+    pos: "adjective",
+    gloss: "Contrary to the usage of the language",
+  },
+  {
+    head: "sprossend",
+    pos: "adjective",
+    gloss: "Sprouting",
+  },
+  {
+    head: "städtebund",
+    pos: "noun",
+    gloss: "League of cities",
+  },
+  {
+    head: "umschaffen",
+    pos: "verb",
+    gloss: "To recreate, to remake",
+  },
+  {
+    head: "unvorgreiflich",
+    pos: "adjective",
+    gloss: "Not prejudging, not anticipating a decision",
+  },
+  {
+    head: "vorstehn",
+    pos: "verb",
+    gloss: "To preside over, to take charge of",
+  },
+  {
+    head: "votivbilder",
+    pos: "noun",
+    gloss: "Votive images, images dedicated to a god",
+  },
+  {
+    head: "weiberchör",
+    pos: "noun",
+    gloss: "Choruses of women",
+  },
+  {
+    head: "weihinschriften",
+    pos: "noun",
+    gloss: "Dedicatory inscriptions",
+  },
+  {
+    head: "weinbeer",
+    pos: "noun",
+    gloss: "Wine grape",
+  },
+  {
+    head: "widerspruchsvoll",
+    pos: "adjective",
+    gloss: "Full of contradiction",
+  },
+  {
+    head: "wunderzeichen",
+    pos: "noun",
+    gloss: "Wonders, miraculous signs",
+  },
+  {
+    head: "Welcker",
+    pos: "proper noun",
+    gloss: "F. G. Welcker (1784–1868), German classical philologist and archaeologist",
+  },
+  {
+    head: "Fritzsche",
+    pos: "proper noun",
+    gloss: "Fritzsche, German scholar and commentator on Aristophanes; here cited, with Welcker, for seeing Demeter in the goddess addressed in the verses Athenaeus preserves",
+  },
+  {
+    head: "Meineke",
+    pos: "proper noun",
+    gloss: "August Meineke (1790–1870), German classical philologist and editor of the Greek comic poets",
+  },
+  {
+    head: "Lehrs",
+    pos: "proper noun",
+    gloss: "Karl Lehrs (1802–1878), German classical philologist",
+  },
+  {
+    head: "Hogarth",
+    pos: "proper noun",
+    gloss: "Hogarth, the reporter of the excavation at Amargetti in the Journal of Hellenic Studies (1888)",
+  },
+  {
+    head: "CIL",
+    pos: "abbreviation",
+    gloss: "Corpus Inscriptionum Latinarum, collection of Latin inscriptions",
+  },
+  {
+    head: "Bakch",
+    pos: "abbreviation",
+    gloss: "Abbreviation of Euripides’ tragedy Bakchen (Bacchae)",
+  },
+  {
+    head: "Begriffsverwandschaft",
+    pos: "noun",
+    gloss: "Kinship of concept, relatedness of ideas",
+  },
+  {
+    head: "Beschützerin",
+    pos: "noun",
+    gloss: "Protectress, female protector",
+  },
+  {
+    head: "Burgherrin",
+    pos: "noun",
+    gloss: "Lady of the citadel",
+  },
+  {
+    head: "Charitenpaar",
+    pos: "noun",
+    gloss: "Pair of Charites",
+  },
+  {
+    head: "Christusknaben",
+    pos: "noun",
+    gloss: "Christ child (dative of Christusknabe)",
+  },
+  {
+    head: "Consonantenverbindung",
+    pos: "noun",
+    gloss: "Combination of consonants",
+  },
+  {
+    head: "Demetercult",
+    pos: "noun",
+    gloss: "Cult of Demeter",
+  },
+  {
+    head: "Demetersage",
+    pos: "noun",
+    gloss: "Legend of Demeter",
+  },
+  {
+    head: "Ehegöttin",
+    pos: "noun",
+    gloss: "Goddess of marriage",
+  },
+  {
+    head: "Einzelgottheiten",
+    pos: "noun",
+    gloss: "Individual deities",
+  },
+  {
+    head: "Flurengöttin",
+    pos: "noun",
+    gloss: "Goddess of the fields",
+  },
+  {
+    head: "Frauenliste",
+    pos: "noun",
+    gloss: "List of women",
+  },
+  {
+    head: "Freudebringerin",
+    pos: "noun",
+    gloss: "Bringer of joy (female)",
+  },
+  {
+    head: "Führerschaft",
+    pos: "noun",
+    gloss: "Leadership",
+  },
+  {
+    head: "Gebetformel",
+    pos: "noun",
+    gloss: "Formula of prayer",
+  },
+  {
+    head: "Gräberstadt",
+    pos: "noun",
+    gloss: "City of the dead, necropolis",
+  },
+  {
+    head: "Hochzeitsbad",
+    pos: "noun",
+    gloss: "Wedding bath",
+  },
+  {
+    head: "Höhengott",
+    pos: "noun",
+    gloss: "God of the height, a mountain god",
+  },
+  {
+    head: "Logographie",
+    pos: "noun",
+    gloss: "Logography, the writing of early prose chronicles",
+  },
+  {
+    head: "Maasstabe",
+    pos: "noun",
+    gloss: "Scale (dative of Maßstab)",
+  },
+  {
+    head: "Pflanzenwuchses",
+    pos: "noun",
+    gloss: "Genitive of Pflanzenwuchs: of the growth of plants",
+  },
+  {
+    head: "Reigentanz",
+    pos: "noun",
+    gloss: "Round dance",
+  },
+  {
+    head: "Saturnuspriester",
+    pos: "noun",
+    gloss: "Priest of Saturn",
+  },
+  {
+    head: "Schlangenfuss",
+    pos: "noun",
+    gloss: "Snake’s foot, snake-leg",
+  },
+  {
+    head: "Schutzherrin",
+    pos: "noun",
+    gloss: "Female protector",
+  },
+  {
+    head: "Sonnenross",
+    pos: "noun",
+    gloss: "Horse of the sun",
+  },
+  {
+    head: "sonnenrossen",
+    pos: "noun",
+    gloss: "Horses of the sun",
+  },
+  {
+    head: "Traumgöttin",
+    pos: "noun",
+    gloss: "Goddess of dreams",
+  },
+  {
+    head: "Triopassage",
+    pos: "noun",
+    gloss: "Triopas legend (the story of Triopas)",
+  },
+  {
+    head: "dreizahl",
+    pos: "noun",
+    gloss: "Threefold number, the number three",
+  },
+  {
+    head: "Asklepiostempels",
+    pos: "noun",
+    gloss: "Genitive of Asklepiostempel: of the temple of Asklepios",
+  },
+  {
+    head: "entgelen",
+    pos: "noun",
+    gloss: "Compensation, return (as in ‘in return for’)",
+  },
+  {
+    head: "gecehen",
+    pos: "verb",
+    gloss: "Past participle ‘gewichen’ of weichen: given way, yielded",
+  },
+  {
+    head: "Cultusstätte",
+    pos: "noun",
+    gloss: "cult site, place of worship",
+  },
+  {
+    head: "epidaurisch",
+    pos: "adjective",
+    gloss: "of Epidauros, Epidaurian",
+  },
+  {
+    head: "heilkräftig",
+    pos: "adjective",
+    gloss: "having healing power, curative",
+  },
+  {
+    head: "Argonautensage",
+    pos: "noun",
+    gloss: "the legend of the Argonauts",
+  },
+  {
+    head: "Argonautenfahrt",
+    pos: "noun",
+    gloss: "the voyage of the Argonauts",
+  },
+  {
+    head: "einweben",
+    pos: "verb",
+    gloss: "to weave into, work in",
+  },
+  {
+    head: "seitenstücken",
+    pos: "noun",
+    gloss: "counterpart, parallel (Seitenstück)",
+  },
+  {
+    head: "Asklepiaden",
+    pos: "noun",
+    gloss: "the Asklepiadai, the sons and descendants of Asklepios",
+  },
+  {
+    head: "Asklepiostöchter",
+    pos: "noun",
+    gloss: "daughters of Asklepios",
+  },
+  {
+    head: "Cultussprache",
+    pos: "noun",
+    gloss: "language of cult",
+  },
+  {
+    head: "cultusorte",
+    pos: "noun",
+    gloss: "places of cult",
+  },
+  {
+    head: "daemon",
+    pos: "noun",
+    gloss: "daemon, a lesser divine being",
+  },
+  {
+    head: "gesammtnam",
+    pos: "noun",
+    gloss: "collective name (Gesammtname, ‘name of all together’)",
+  },
+  {
+    head: "Göttersohn",
+    pos: "noun",
+    gloss: "son of a god",
+  },
+  {
+    head: "heroengestalten",
+    pos: "noun",
+    gloss: "hero figures",
+  },
+  {
+    head: "heroenopfer",
+    pos: "noun",
+    gloss: "sacrifice to a hero",
+  },
+  {
+    head: "idaeischen",
+    pos: "adjective",
+    gloss: "of Mount Ida, Idaean",
+  },
+  {
+    head: "herausgesponnen",
+    pos: "adjective",
+    gloss: "spun out, drawn out (of something)",
+  },
+  {
+    head: "kräuterkundig",
+    pos: "adjective",
+    gloss: "skilled in herbs",
+  },
+  {
+    head: "pompejanisch",
+    pos: "adjective",
+    gloss: "of Pompeii, Pompeian",
+  },
+  {
+    head: "vorauusetzen",
+    pos: "verb",
+    gloss: "to presuppose, assume (vorauszusetzen)",
+  },
+  {
+    head: "Anreihung",
+    pos: "noun",
+    gloss: "adding to a series, enrolment in a list",
+  },
+  {
+    head: "Ausdichtung",
+    pos: "noun",
+    gloss: "poetic elaboration",
+  },
+  {
+    head: "Begriffschatz",
+    pos: "noun",
+    gloss: "stock of concepts",
+  },
+  {
+    head: "Berufstitel",
+    pos: "noun",
+    gloss: "professional title",
+  },
+  {
+    head: "Durcharbeitung",
+    pos: "noun",
+    gloss: "thorough working-through",
+  },
+  {
+    head: "Dürftigkeit",
+    pos: "noun",
+    gloss: "poverty, scantiness",
+  },
+  {
+    head: "Götterarzt",
+    pos: "noun",
+    gloss: "physician of the gods",
+  },
+  {
+    head: "Griechenvolk",
+    pos: "noun",
+    gloss: "the Greek people",
+  },
+  {
+    head: "Hauptaltar",
+    pos: "noun",
+    gloss: "main altar",
+  },
+  {
+    head: "Heraklidenwanderung",
+    pos: "noun",
+    gloss: "the Migration of the Herakleidai, the Heraklids",
+  },
+  {
+    head: "Kneter",
+    pos: "noun",
+    gloss: "kneader, one who kneads (here a masseur)",
+  },
+  {
+    head: "Leibesschaden",
+    pos: "noun",
+    gloss: "bodily harm, injury",
+  },
+  {
+    head: "Pestzeit",
+    pos: "noun",
+    gloss: "time of plague",
+  },
+  {
+    head: "Silbenmessung",
+    pos: "noun",
+    gloss: "scansion, measure of syllables",
+  },
+  {
+    head: "Stammsag",
+    pos: "noun",
+    gloss: "legend of descent, tribal legend (Stammsage)",
+  },
+  {
+    head: "Tempusbildung",
+    pos: "noun",
+    gloss: "formation of tenses",
+  },
+  {
+    head: "Tochterverhältniss",
+    pos: "noun",
+    gloss: "relation of daughter to a parent",
+  },
+  {
+    head: "Asklepioscult",
+    pos: "noun",
+    gloss: "the cult of Asklepios",
+  },
+  {
+    head: "Asklepiosdienst",
+    pos: "noun",
+    gloss: "worship of Asklepios",
+  },
+  {
+    head: "Asklepiosheiligthümer",
+    pos: "noun",
+    gloss: "sanctuaries of Asklepios",
+  },
+  {
+    head: "Asklepiossage",
+    pos: "noun",
+    gloss: "the legend of Asklepios",
+  },
+  {
+    head: "Asklepiostempeln",
+    pos: "noun",
+    gloss: "temples of Asklepios",
+  },
+  {
+    head: "Dionysostempel",
+    pos: "noun",
+    gloss: "temple of Dionysos",
+  },
+  {
+    head: "Medeasage",
+    pos: "noun",
+    gloss: "the legend of Medea",
+  },
+  {
+    head: "Acharner",
+    pos: "noun",
+    gloss: "man of Acharnai, Acharnian",
+  },
+  {
+    head: "Sekyonier",
+    pos: "noun",
+    gloss: "man of Sekyon (Sikyon)",
+  },
+  {
+    head: "Reliefbild",
+    pos: "noun",
+    gloss: "relief picture",
+  },
+  {
+    head: "weihgeschenke",
+    pos: "noun",
+    gloss: "votive offerings",
+  },
+  {
+    head: "weihreliefs",
+    pos: "noun",
+    gloss: "votive reliefs",
+  },
+  {
+    head: "Archon",
+    pos: "noun",
+    gloss: "archon, Athenian chief magistrate, who gave his name to the year",
+  },
+  {
+    head: "absegelnd",
+    pos: "adjective",
+    gloss: "sailing away",
+  },
+  {
+    head: "actenstücks",
+    pos: "noun",
+    gloss: "document, record (Actenstück)",
+  },
+  {
+    head: "allmälich",
+    pos: "adverb",
+    gloss: "gradually",
+  },
+  {
+    head: "begriffsverwandte",
+    pos: "adjective",
+    gloss: "related in concept",
+  },
+  {
+    head: "bestkneter",
+    pos: "noun",
+    gloss: "best kneader (a hero of massage)",
+  },
+  {
+    head: "blosgelegt",
+    pos: "adjective",
+    gloss: "laid bare, uncovered",
+  },
+  {
+    head: "bringende",
+    pos: "adjective",
+    gloss: "bringing",
+  },
+  {
+    head: "cultusnam",
+    pos: "noun",
+    gloss: "cult name (Cultusname)",
+  },
+  {
+    head: "drehn",
+    pos: "verb",
+    gloss: "to turn, twist (drehen)",
+  },
+  {
+    head: "ebensowohl",
+    pos: "adverb",
+    gloss: "just as well, equally",
+  },
+  {
+    head: "eberjagd",
+    pos: "noun",
+    gloss: "boar hunt",
+  },
+  {
+    head: "einliegen",
+    pos: "verb",
+    gloss: "to lie in (a temple), as in incubation",
+  },
+  {
+    head: "elementarunterricht",
+    pos: "noun",
+    gloss: "elementary teaching",
+  },
+  {
+    head: "elfenbeinern",
+    pos: "adjective",
+    gloss: "made of ivory",
+  },
+  {
+    head: "elysisch",
+    pos: "adjective",
+    gloss: "Elysian, of Elysium",
+  },
+  {
+    head: "ep.",
+    pos: "abbreviation",
+    gloss: "abbreviation: here episch, epic (form); in citations elsewhere also epistula (letter) or epitome",
+  },
+  {
+    head: "fortreissen",
+    pos: "verb",
+    gloss: "to carry away, sweep along",
+  },
+  {
+    head: "gehaltlos",
+    pos: "adjective",
+    gloss: "without content, empty",
+  },
+  {
+    head: "gesammtbewusstsein",
+    pos: "noun",
+    gloss: "collective consciousness, shared awareness",
+  },
+  {
+    head: "geschmelzen",
+    pos: "verb",
+    gloss: "to melt (umgeschmolzen, melted down)",
+  },
+  {
+    head: "hebgsitiegen",
+    pos: "verb",
+    gloss: "to descend (herabgestiegen, descended)",
+  },
+  {
+    head: "heilgöttin",
+    pos: "noun",
+    gloss: "goddess of healing",
+  },
+  {
+    head: "herabstieg",
+    pos: "noun",
+    gloss: "descended, came down (past tense of herabsteigen)",
+  },
+  {
+    head: "hereinziehen",
+    pos: "verb",
+    gloss: "to draw in, bring in (hereingezogen)",
+  },
+  {
+    head: "heroe",
+    pos: "noun",
+    gloss: "hero (Heroe, Heros)",
+  },
+  {
+    head: "hesiodeisch",
+    pos: "adjective",
+    gloss: "Hesiodic, of Hesiod",
+  },
+  {
+    head: "hingewachsen",
+    pos: "adjective",
+    gloss: "added, accrued (hinzugewachsen, grown in addition)",
+  },
+  {
+    head: "hinüberführen",
+    pos: "verb",
+    gloss: "to lead across",
+  },
+  {
+    head: "knabeestalen",
+    pos: "noun",
+    gloss: "boy’s shape (Knabengestalt)",
+  },
+  {
+    head: "koisch",
+    pos: "adjective",
+    gloss: "of Kos, Koan",
+  },
+  {
+    head: "kunstgewandt",
+    pos: "adjective",
+    gloss: "skilled in art",
+  },
+  {
+    head: "lebensfrisch",
+    pos: "adjective",
+    gloss: "fresh with life",
+  },
+  {
+    head: "obenan",
+    pos: "adverb",
+    gloss: "at the top, foremost",
+  },
+  {
+    head: "oropisch",
+    pos: "adjective",
+    gloss: "of Oropos, Oropian",
+  },
+  {
+    head: "paeanen",
+    pos: "noun",
+    gloss: "paeans, hymns (plural of paean)",
+  },
+  {
+    head: "participial",
+    pos: "adjective",
+    gloss: "participial, of a participle",
+  },
+  {
+    head: "participialbildungen",
+    pos: "noun",
+    gloss: "participial formations",
+  },
+  {
+    head: "priessn",
+    pos: "verb",
+    gloss: "to praise (priesen, praised)",
+  },
+  {
+    head: "rvorgebilden",
+    pos: "verb",
+    gloss: "to develop, form (hervorgebildet)",
+  },
+  {
+    head: "rythmengeschlecht",
+    pos: "noun",
+    gloss: "rhythmic kind, class of rhythm",
+  },
+  {
+    head: "schlangengott",
+    pos: "noun",
+    gloss: "snake-god",
+  },
+  {
+    head: "schmerzmildernd",
+    pos: "adjective",
+    gloss: "soothing pain",
+  },
+  {
+    head: "solonisch",
+    pos: "adjective",
+    gloss: "Solonian, of Solon",
+  },
+  {
+    head: "sonnenrinder",
+    pos: "noun",
+    gloss: "cattle of the Sun",
+  },
+  {
+    head: "tergeschieben",
+    pos: "verb",
+    gloss: "to foist, substitute (untergeschoben)",
+  },
+  {
+    head: "unausgiebig",
+    pos: "adjective",
+    gloss: "unproductive, scanty",
+  },
+  {
+    head: "versprengt",
+    pos: "adjective",
+    gloss: "scattered, stray (versprengte)",
+  },
+  {
+    head: "vorangehn",
+    pos: "verb",
+    gloss: "to go ahead, advance",
+  },
+  {
+    head: "wehtagen",
+    pos: "noun",
+    gloss: "days of pain (wehtage)",
+  },
+  {
+    head: "zarthandig",
+    pos: "adjective",
+    gloss: "gentle-handed",
+  },
+  {
+    head: "zauberkundig",
+    pos: "adjective",
+    gloss: "skilled in magic",
+  },
+  {
+    head: "zubenennen",
+    pos: "verb",
+    gloss: "to assign by name to, call something that of (a person); also to give a surname or epithet to (zubenannt)",
+  },
+  {
+    head: "zugesellen",
+    pos: "verb",
+    gloss: "to join to, associate with",
+  },
+  {
+    head: "übelabwehr",
+    pos: "noun",
+    gloss: "warding off of evil",
+  },
+  {
+    head: "übelabwehrer",
+    pos: "noun",
+    gloss: "averter of evils",
+  },
+  {
+    head: "übelabwendend",
+    pos: "adjective",
+    gloss: "warding off evil",
+  },
+  {
+    head: "übersehn",
+    pos: "verb",
+    gloss: "to survey, overlook (übersehen)",
+  },
+  {
+    head: "Marksch",
+    pos: "abbreviation",
+    gloss: "abbreviated name of the editor of the Hesiod fragments, cited as ‘fr. 220 Marksch.’",
+  },
+  {
+    head: "Tox.",
+    pos: "abbreviation",
+    gloss: "Toxaris, the work by Lukian (Lucian)",
+  },
+  {
+    head: "Trach",
+    pos: "abbreviation",
+    gloss: "Trachiniai, the play by Sophokles",
+  },
+  {
+    head: "Nem.",
+    pos: "abbreviation",
+    gloss: "Nemean odes of Pindar",
+  },
+  {
+    head: "IGA",
+    pos: "abbreviation",
+    gloss: "Inscriptiones Graecae antiquissimae, the collection of the oldest Greek inscriptions",
+  },
+  {
+    head: "Körte",
+    pos: "proper noun",
+    gloss: "scholar Körte, cited for the founding of Asklepios’ cult in Athens and for views on Hygieia’s home",
+  },
+  {
+    head: "FKöpps",
+    pos: "proper noun",
+    gloss: "scholar F. Köpp, cited for a judgment on Hygieia and Epidauros",
+  },
+  {
+    head: "Jziehen",
+    pos: "proper noun",
+    gloss: "scholar J. Ziehen, cited for identifying the hooded boy figure of Telesphoros",
+  },
+  {
+    head: "Helbig",
+    pos: "proper noun",
+    gloss: "archaeologist Wolfgang Helbig, author of a catalogue of Campanian wall-paintings; Usener cites a Pompeian painting by its number",
+  },
+  {
+    head: "Pictet",
+    pos: "proper noun",
+    gloss: "scholar Pictet, cited for Latin medeor and Zend mādh",
+  },
+  {
+    head: "mauerwerk",
+    pos: "noun",
+    gloss: "masonry, stonework",
+  },
+  {
+    head: "mundstücn",
+    pos: "noun",
+    gloss: "mouthpiece (Mundstück)",
+  },
+  {
+    head: "massag",
+    pos: "noun",
+    gloss: "massage, kneading (Massage)",
+  },
+  {
+    head: "flügelthüren",
+    pos: "noun",
+    gloss: "double doors (Flügeltüren)",
+  },
+  {
+    head: "sohnschaft",
+    pos: "noun",
+    gloss: "sonship, relation of son to father",
+  },
+  {
+    head: "heilkraft",
+    pos: "noun",
+    gloss: "healing power",
+  },
+  {
+    head: "kehrvers",
+    pos: "noun",
+    gloss: "refrain",
+  },
+  {
+    head: "hymnus",
+    pos: "noun",
+    gloss: "hymn",
+  },
+  {
+    head: "volksnamen",
+    pos: "noun",
+    gloss: "name of a people (Volksname)",
+  },
+  {
+    head: "Rückwirkung",
+    pos: "noun",
+    gloss: "repercussion, reaction back upon, influence working back on its source",
+  },
+  {
+    head: "Lorbeerzweig",
+    pos: "noun",
+    gloss: "laurel branch",
+  },
+  {
+    head: "heimathsortes",
+    pos: "noun",
+    gloss: "of the home town (Heimatort, place of origin)",
+  },
+  {
+    head: "kindesverhältniss",
+    pos: "noun",
+    gloss: "relation of child to a parent",
+  },
+  {
+    head: "Paean",
+    pos: "noun",
+    gloss: "paean, a hymn of praise, here an Asklepios hymn",
+  },
+  {
+    head: "heilkunst",
+    pos: "noun",
+    gloss: "the art of healing, medicine",
+  },
+  {
+    head: "Kaibel",
+    pos: "proper noun",
+    gloss: "Georg Kaibel (1849–1901), German classical philologist, editor of the Greek epigrams (Epigrammata Graeca) and of the inscriptions of Sicily and Italy (IGSI)",
+  },
+  {
+    head: "Loeschcke",
+    pos: "proper noun",
+    gloss: "Georg Loeschcke, classical archaeologist, author of Vermuthungen zur griech. Kunstgeschichte und zur Topographie Athens (Dorpat 1884); Usener’s colleague",
+  },
+  {
+    head: "Imhoof",
+    pos: "proper noun",
+    gloss: "Imhoof-Blumer, the numismatist cited for Greek coins (Die Flügelgestalten der Athena und Nike, Vienna 1871; Monnaies grecques); he took the head on the coins of Gela for Nike",
+  },
+  {
+    head: "Robert",
+    pos: "proper noun",
+    gloss: "Robert, surname; Carl Robert, German classical scholar and archaeologist, who tried to show where the temple of Sosipolis stood at Olympia",
+  },
+  {
+    head: "Roscher",
+    pos: "proper noun",
+    gloss: "W. H. Roscher, German classical scholar, who observed that many names of so-called heroes point to inventions, trades and activities",
+  },
+  {
+    head: "Ramsay",
+    pos: "proper noun",
+    gloss: "W. M. Ramsay, British scholar and explorer of Asia Minor, who observed many similar rock reliefs of the rider god near Tefeny",
+  },
+  {
+    head: "Collignon",
+    pos: "proper noun",
+    gloss: "Collignon, the scholar who found the rock Khodscha-tach covered with votive reliefs of the rider god on the border of Pamphylia and Phrygia",
+  },
+  {
+    head: "Letronne",
+    pos: "proper noun",
+    gloss: "Jean-Antoine Letronne, French scholar of antiquity and inscriptions, who isolated Mandros from older personal names",
+  },
+  {
+    head: "Schubring",
+    pos: "proper noun",
+    gloss: "Schubring, scholar cited for the Sosipolis coins of Gela (Berliner Blätter für Münz-, Siegel- und Wappenkunde 6), who thought of Persephone as the goddess shown",
+  },
+  {
+    head: "Robertson",
+    pos: "proper noun",
+    gloss: "William Robertson Smith (1846–1894), Scottish scholar of Semitic religion, named in §14 as a scholar confused by the Spencerian theory",
+  },
+  {
+    head: "Smith",
+    pos: "proper noun",
+    gloss: "surname; in §14 William Robertson Smith (see Robertson); in the notes to §11 a Smith who published inscriptions in the Journal of Hellenic Studies",
+  },
+  {
+    head: "ABrinkmann",
+    pos: "proper noun",
+    gloss: "A. Brinkmann, a scholar whom Usener hopes will report on the later history of Sozon in Christian times",
+  },
+  {
+    head: "Spencersche",
+    pos: "adjective",
+    gloss: "‘of Spencer’: the Spencersche theorie, the theory of the English philosopher Herbert Spencer, which Usener says can cause confusion in the heads of specialists",
+  },
+  {
+    head: "Apollod",
+    pos: "abbreviation",
+    gloss: "Apollod.: Apollodoros, the author of the Greek mythological handbook (Bibliotheke), cited by book and chapter",
+  },
+  {
+    head: "Chr",
+    pos: "abbreviation",
+    gloss: "Chr.: Christus, as in v. Chr. ‘BC’ and n. Chr. ‘AD’; also the abbreviated first name of a scholar (Chr. Petersen)",
+  },
+  {
+    head: "IGSI",
+    pos: "abbreviation",
+    gloss: "Inscriptiones Graecae Siciliae et Italiae, the corpus of Greek inscriptions of Sicily and Italy edited by G. Kaibel (1890)",
+  },
+  {
+    head: "K.",
+    pos: "abbreviation",
+    gloss: "K.: in a citation of Galen, the edition of Kühn; also the initial of a forename (K. Keil)",
+  },
+  {
+    head: "Symp",
+    pos: "abbreviation",
+    gloss: "Symp.: Symposion, as in Plato’s dialogue (202e f., on daimons as mediators between gods and men) and Xenophon’s",
+  },
+  {
+    head: "ebend.",
+    pos: "abbreviation",
+    gloss: "ebend.: ebendaselbst, ‘in the same place’ (ibid.)",
+  },
+  {
+    head: "epigr",
+    pos: "abbreviation",
+    gloss: "epigr.: Epigrammata, as in Kaibel’s Epigrammata Graeca ex lapidibus conlecta (1878), cited by epigram number; in ‘Ephem. epigr.’ it is epigraphica (the journal Ephemeris epigraphica)",
+  },
+  {
+    head: "Mäusegott",
+    pos: "noun",
+    gloss: "‘mouse-god’: Usener’s name for Sminthios (Apollon Σμίνθιος), the god who drives off field mice",
+  },
+  {
+    head: "Mückenfeger",
+    pos: "noun",
+    gloss: "‘gnat-sweeper’: Usener’s rendering of the Elean god Myiakores",
+  },
+  {
+    head: "Mückenjäger",
+    pos: "noun",
+    gloss: "‘gnat-hunter’: Usener’s rendering of Μυίαγρος, called a hero by Pausanias, who received the first sacrifice at the main festival of Aliphera in Arkadia",
+  },
+  {
+    head: "Fliegenabwehrer",
+    pos: "noun",
+    gloss: "‘fly-averter’: Usener’s rendering of the cult name Apomyios of Zeus, whom Herakles was said to have first worshipped so",
+  },
+  {
+    head: "Kranzträger",
+    pos: "noun",
+    gloss: "‘wreath-bearer’: Usener’s rendering of the hero Stephanephoros",
+  },
+  {
+    head: "Speiser",
+    pos: "noun",
+    gloss: "‘one who feeds or dines’: agent noun of speisen; Usener’s rendering of the name Δειπνεύς of a hero worshipped in Achaia",
+  },
+  {
+    head: "Weinmischer",
+    pos: "noun",
+    gloss: "‘wine-mixer’: Usener’s rendering of the hero Keraon",
+  },
+  {
+    head: "Brodkneter",
+    pos: "noun",
+    gloss: "‘bread-kneader’: Usener’s rendering of the hero Matton",
+  },
+  {
+    head: "Molterer",
+    pos: "noun",
+    gloss: "miller (one paid with a share of the grist); in §14 Eunostos is called ‘the good miller’, among the gods of the mill",
+  },
+  {
+    head: "achäisch",
+    pos: "adjective",
+    gloss: "Achaean, of the Achaeans",
+  },
+  {
+    head: "aitolisch",
+    pos: "adjective",
+    gloss: "Aitolian, of Aitolia",
+  },
+  {
+    head: "beischreiben",
+    pos: "verb",
+    gloss: "to write beside, inscribe next to (a name beside a figure on a coin)",
+  },
+  {
+    head: "herabsinken",
+    pos: "verb",
+    gloss: "to sink down; of a god, to sink to the rank of a hero or daimon",
+  },
+  {
+    head: "Vertreiber",
+    pos: "noun",
+    gloss: "one who drives away, expeller",
+  },
+  {
+    head: "Beisitzer",
+    pos: "noun",
+    gloss: "one who sits beside another; assessor, associate",
+  },
+  {
+    head: "Dienerschaft",
+    pos: "noun",
+    gloss: "servanthood, the position of a servant (here of Ossa as messenger of Zeus)",
+  },
+  {
+    head: "Gattungsbegriff",
+    pos: "noun",
+    gloss: "generic concept, concept of a whole kind",
+  },
+  {
+    head: "Geburtsstunde",
+    pos: "noun",
+    gloss: "hour of birth",
+  },
+  {
+    head: "Grenzwächter",
+    pos: "noun",
+    gloss: "guard of a boundary or frontier",
+  },
+  {
+    head: "Heroisierung",
+    pos: "noun",
+    gloss: "heroization, raising of a dead man to the rank of hero",
+  },
+  {
+    head: "lichtreich",
+    pos: "noun",
+    gloss: "Lichtreich: the realm of light, the abode of the blessed; as an adjective, rich in light",
+  },
+  {
+    head: "Strafgeld",
+    pos: "noun",
+    gloss: "fine, money paid as a penalty",
+  },
+  {
+    head: "Waffentanz",
+    pos: "noun",
+    gloss: "dance in arms, war dance",
+  },
+  {
+    head: "beimischen",
+    pos: "verb",
+    gloss: "to mix in, add to a mixture",
+  },
+  {
+    head: "hereintragen",
+    pos: "verb",
+    gloss: "to carry in; to read something into a text",
+  },
+  {
+    head: "zusammenwerfen",
+    pos: "verb",
+    gloss: "to throw together; to confuse two things as one",
+  },
+  {
+    head: "Ahnengeist",
+    pos: "noun",
+    gloss: "spirit of an ancestor",
+  },
+  {
+    head: "Ahnenreihe",
+    pos: "noun",
+    gloss: "line of ancestors",
+  },
+  {
+    head: "altarförmig",
+    pos: "adjective",
+    gloss: "altar-shaped",
+  },
+  {
+    head: "andachtsvoll",
+    pos: "adjective",
+    gloss: "full of devotion, devout",
+  },
+  {
+    head: "archidamisch",
+    pos: "adjective",
+    gloss: "Archidamian, of Archidamos: the Archidamian War is the first part of the Peloponnesian War, led on the Spartan side by King Archidamos",
+  },
+  {
+    head: "Bauerngott",
+    pos: "noun",
+    gloss: "god of the peasants and the country",
+  },
+  {
+    head: "Begriffsbezeichnung",
+    pos: "noun",
+    gloss: "designation of a concept, name for a notion",
+  },
+  {
+    head: "Beschwörungsformel",
+    pos: "noun",
+    gloss: "incantation, spell formula",
+  },
+  {
+    head: "beseeltheit",
+    pos: "noun",
+    gloss: "Beseeltheit: the state of being animate, endowed with a soul",
+  },
+  {
+    head: "Bohnenmarkt",
+    pos: "noun",
+    gloss: "bean market",
+  },
+  {
+    head: "Brustbild",
+    pos: "noun",
+    gloss: "bust, portrait showing head and breast",
+  },
+  {
+    head: "Chlamys",
+    pos: "noun",
+    gloss: "Greek short cloak fastened at the shoulder (χλαμύς)",
+  },
+  {
+    head: "Cultusgott",
+    pos: "noun",
+    gloss: "cult god: a god formed out of the ritual itself, embodying an act or requirement of worship (here Hesychos, who brings the holy silence at sacrifice)",
+  },
+  {
+    head: "Cultusgenossenschaft",
+    pos: "noun",
+    gloss: "cult association, a body of worshippers of one god",
+  },
+  {
+    head: "daimon",
+    pos: "noun",
+    gloss: "Greek δαίμων: a divine being; in §14 the most general term for a divine being that, without being a god (θεός), shares in the divine attributes of immortality and superior power",
+  },
+  {
+    head: "Doppelaxt",
+    pos: "noun",
+    gloss: "double axe, an axe with a blade on each side",
+  },
+  {
+    head: "Doppelbeil",
+    pos: "noun",
+    gloss: "double axe, an axe with a blade on each side",
+  },
+  {
+    head: "Einzelbenennung",
+    pos: "noun",
+    gloss: "individual naming, separate name for a single thing",
+  },
+  {
+    head: "Erzbild",
+    pos: "noun",
+    gloss: "bronze statue",
+  },
+  {
+    head: "Fachgenosse",
+    pos: "noun",
+    gloss: "colleague in the same field",
+  },
+  {
+    head: "Familienmahl",
+    pos: "noun",
+    gloss: "family meal",
+  },
+  {
+    head: "Fliegengott",
+    pos: "noun",
+    gloss: "fly-god, god who keeps off flies",
+  },
+  {
+    head: "geloisch",
+    pos: "adjective",
+    gloss: "of Gela, Geloan",
+  },
+  {
+    head: "Geschichtlichkeit",
+    pos: "noun",
+    gloss: "historicity, historical reality",
+  },
+  {
+    head: "Geschlechtsreihe",
+    pos: "noun",
+    gloss: "line of descent, genealogical series",
+  },
+  {
+    head: "glanzbehaftet",
+    pos: "adjective",
+    gloss: "‘endowed with radiance’: Usener’s gloss of ἥρως in §14, where he sets Sanskrit svar-vat beside it",
+  },
+  {
+    head: "Götterberg",
+    pos: "noun",
+    gloss: "mountain of the gods",
+  },
+  {
+    head: "Götterbildchen",
+    pos: "noun",
+    gloss: "little image of a god",
+  },
+  {
+    head: "Götterkreis",
+    pos: "noun",
+    gloss: "circle of gods, the gods of a pantheon",
+  },
+  {
+    head: "Göttersage",
+    pos: "noun",
+    gloss: "legend of the gods",
+  },
+  {
+    head: "Göttertyp",
+    pos: "noun",
+    gloss: "type of a god, figure of a god as shown on coins",
+  },
+  {
+    head: "Götterverehrung",
+    pos: "noun",
+    gloss: "worship of the gods",
+  },
+  {
+    head: "Grenzregulierung",
+    pos: "noun",
+    gloss: "regulation of boundaries",
+  },
+  {
+    head: "Gräberverletzung",
+    pos: "noun",
+    gloss: "violation of graves",
+  },
+  {
+    head: "Handstellung",
+    pos: "noun",
+    gloss: "position of the hands",
+  },
+  {
+    head: "Hauptfest",
+    pos: "noun",
+    gloss: "main festival",
+  },
+  {
+    head: "Heroencult",
+    pos: "noun",
+    gloss: "hero cult",
+  },
+  {
+    head: "Heroenthum",
+    pos: "noun",
+    gloss: "heroship; the character or rank of a hero",
+  },
+  {
+    head: "Hirtengott",
+    pos: "noun",
+    gloss: "god of herdsmen, pastoral god",
+  },
+  {
+    head: "Hochsommerzeit",
+    pos: "noun",
+    gloss: "time of high summer",
+  },
+  {
+    head: "Hundeopfer",
+    pos: "noun",
+    gloss: "sacrifice of a dog",
+  },
+  {
+    head: "Hypogaeum",
+    pos: "noun",
+    gloss: "hypogeum, underground burial chamber",
+  },
+  {
+    head: "Inschriftsäule",
+    pos: "noun",
+    gloss: "column bearing an inscription",
+  },
+  {
+    head: "Kadmostochter",
+    pos: "noun",
+    gloss: "daughter of Kadmos (here Semele)",
+  },
+  {
+    head: "Kriegsausrüstung",
+    pos: "noun",
+    gloss: "military equipment, arms",
+  },
+  {
+    head: "Kyniker",
+    pos: "noun",
+    gloss: "Cynic, a follower of the Cynic school of philosophy",
+  },
+  {
+    head: "Landbevölkerung",
+    pos: "noun",
+    gloss: "rural population, country people",
+  },
+  {
+    head: "landesüblich",
+    pos: "adjective",
+    gloss: "customary in the land",
+  },
+  {
+    head: "Landplage",
+    pos: "noun",
+    gloss: "plague afflicting a whole country",
+  },
+  {
+    head: "Lebenssorge",
+    pos: "noun",
+    gloss: "care for life and livelihood",
+  },
+  {
+    head: "Löwenfell",
+    pos: "noun",
+    gloss: "lion’s skin",
+  },
+  {
+    head: "magnesisch",
+    pos: "adjective",
+    gloss: "of Magnesia, Magnesian",
+  },
+  {
+    head: "Marktgrenze",
+    pos: "noun",
+    gloss: "boundary of the market-place",
+  },
+  {
+    head: "marmelstein",
+    pos: "noun",
+    gloss: "older word for marble (Marmor)",
+  },
+  {
+    head: "Menschendämon",
+    pos: "noun",
+    gloss: "‘man-daimon’ (ἀνθρωποδαίμων): a newly coined term for the position between man and god",
+  },
+  {
+    head: "Mittelstellung",
+    pos: "noun",
+    gloss: "intermediate position",
+  },
+  {
+    head: "Modetheorie",
+    pos: "noun",
+    gloss: "fashionable theory",
+  },
+  {
+    head: "Mühlengöttin",
+    pos: "noun",
+    gloss: "goddess of the mill",
+  },
+  {
+    head: "Nabelstein",
+    pos: "noun",
+    gloss: "navel stone (Greek omphalos); here that of the Delphic god, covered by a net",
+  },
+  {
+    head: "Namenschatz",
+    pos: "noun",
+    gloss: "treasury of names, the whole stock of names",
+  },
+  {
+    head: "Nebenschoss",
+    pos: "noun",
+    gloss: "side shoot, offshoot; in Usener, a secondary formation beside a divine name (e.g. the feminine Φυλάκη beside Phylakos)",
+  },
+  {
+    head: "netzüberspannt",
+    pos: "adjective",
+    gloss: "covered over with a net",
+  },
+  {
+    head: "nächstliegend",
+    pos: "adjective",
+    gloss: "nearest at hand, most obvious",
+  },
+  {
+    head: "Opferschmaus",
+    pos: "noun",
+    gloss: "sacrificial feast",
+  },
+  {
+    head: "phyle",
+    pos: "noun",
+    gloss: "Greek φυλή: tribe, one of the divisions of the citizen body of a Greek city",
+  },
+  {
+    head: "Rebensteckling",
+    pos: "noun",
+    gloss: "vine cutting",
+  },
+  {
+    head: "Rebkäfer",
+    pos: "noun",
+    gloss: "vine beetle",
+  },
+  {
+    head: "Reitergott",
+    pos: "noun",
+    gloss: "rider god, a god shown on horseback",
+  },
+  {
+    head: "Schickung",
+    pos: "noun",
+    gloss: "dispensation, something sent by fate or a god",
+  },
+  {
+    head: "Schifferkneipe",
+    pos: "noun",
+    gloss: "sailors’ tavern",
+  },
+  {
+    head: "schifffahrthemmend",
+    pos: "adjective",
+    gloss: "hindering shipping",
+  },
+  {
+    head: "Schulhaupt",
+    pos: "noun",
+    gloss: "head of a school (of philosophy)",
+  },
+  {
+    head: "Seelengeleiter",
+    pos: "noun",
+    gloss: "guide of souls (Greek psychopompos), a title of Hermes",
+  },
+  {
+    head: "Seitengässchen",
+    pos: "noun",
+    gloss: "little side alley",
+  },
+  {
+    head: "sekyonisch",
+    pos: "adjective",
+    gloss: "of Sikyon (Sekyon), Sikyonian",
+  },
+  {
+    head: "Sibyllenorakel",
+    pos: "noun",
+    gloss: "oracle of a Sibyl; the Sibylline oracle to which the followers of Peregrinus appealed",
+  },
+  {
+    head: "Siegesgöttin",
+    pos: "noun",
+    gloss: "goddess of victory",
+  },
+  {
+    head: "Skolion",
+    pos: "noun",
+    gloss: "skolion, a Greek drinking song",
+  },
+  {
+    head: "smyrnäisch",
+    pos: "adjective",
+    gloss: "of Smyrna, Smyrnaean",
+  },
+  {
+    head: "stadtaufrichtend",
+    pos: "adjective",
+    gloss: "setting up the city, raising it upright",
+  },
+  {
+    head: "stadtbeschirmend",
+    pos: "adjective",
+    gloss: "protecting the city",
+  },
+  {
+    head: "Stammsage",
+    pos: "noun",
+    gloss: "tribal legend, saga of a tribe",
+  },
+  {
+    head: "standweise",
+    pos: "noun",
+    gloss: "the way in which a thing stands, its fixed condition",
+  },
+  {
+    head: "stierleibig",
+    pos: "adjective",
+    gloss: "bull-bodied",
+  },
+  {
+    head: "Strahlenkrone",
+    pos: "noun",
+    gloss: "crown of rays",
+  },
+  {
+    head: "städtegründend",
+    pos: "adjective",
+    gloss: "founding cities",
+  },
+  {
+    head: "Tempeljahrbuch",
+    pos: "noun",
+    gloss: "temple chronicle, a yearly record kept at a temple",
+  },
+  {
+    head: "Tempelsatzung",
+    pos: "noun",
+    gloss: "temple statute, the sacred law of a temple",
+  },
+  {
+    head: "Tempelverschluss",
+    pos: "noun",
+    gloss: "locking of a temple",
+  },
+  {
+    head: "Tempelwächter",
+    pos: "noun",
+    gloss: "temple guard",
+  },
+  {
+    head: "Teufelsvieh",
+    pos: "noun",
+    gloss: "‘devil’s cattle’: pests, vermin (here the locusts)",
+  },
+  {
+    head: "Thauschwestern",
+    pos: "noun",
+    gloss: "‘dew sisters’: the daughters of Kekrops (Aglauros, Herse, Pandrosos), the Attic dew goddesses treated in §9",
+  },
+  {
+    head: "traubenreich",
+    pos: "adjective",
+    gloss: "rich in grapes",
+  },
+  {
+    head: "Uebelabwehr",
+    pos: "noun",
+    gloss: "warding off of evil",
+  },
+  {
+    head: "Umprägung",
+    pos: "noun",
+    gloss: "recoining, remodelling into a new form",
+  },
+  {
+    head: "unausbleiblich",
+    pos: "adjective",
+    gloss: "unfailing, inevitable",
+  },
+  {
+    head: "unbedeckt",
+    pos: "adjective",
+    gloss: "uncovered",
+  },
+  {
+    head: "vernehmbar",
+    pos: "adjective",
+    gloss: "audible, perceptible",
+  },
+  {
+    head: "Votivbild",
+    pos: "noun",
+    gloss: "votive picture, offering in the form of a picture or relief",
+  },
+  {
+    head: "Votivtafel",
+    pos: "noun",
+    gloss: "votive tablet",
+  },
+  {
+    head: "Wegegöttin",
+    pos: "noun",
+    gloss: "goddess of roads",
+  },
+  {
+    head: "Weinbergsarbeit",
+    pos: "noun",
+    gloss: "work in the vineyard",
+  },
+  {
+    head: "Weltalter",
+    pos: "noun",
+    gloss: "age of the world, one of the ages of the world in Hesiod’s myth",
+  },
+  {
+    head: "Werthunterschied",
+    pos: "noun",
+    gloss: "difference in value",
+  },
+  {
+    head: "Zeusknabe",
+    pos: "noun",
+    gloss: "the boy Zeus",
+  },
+  {
+    head: "zusammengeschlungen",
+    pos: "adjective",
+    gloss: "twisted together, knotted together",
+  },
+  {
+    head: "Feigenhändler",
+    pos: "noun",
+    gloss: "fig-seller",
+  },
+  {
+    head: "Kleinbasel",
+    pos: "proper noun",
+    gloss: "Kleinbasel, the part of Basel on the right bank of the Rhine",
+  },
+  {
+    head: "Galliereinfall",
+    pos: "noun",
+    gloss: "invasion of the Gauls (Gauls = Galli); at Delphi the hero Phylakos was said to have intervened in it",
+  },
+  {
+    head: "Gebälkstück",
+    pos: "noun",
+    gloss: "block of an entablature, architrave block",
+  },
+  {
+    head: "Prägeperiode",
+    pos: "noun",
+    gloss: "period of coinage, a phase of a city’s minting",
+  },
+  {
+    head: "Tetradrachme",
+    pos: "noun",
+    gloss: "tetradrachm, a Greek silver coin of four drachmas",
+  },
+  {
+    head: "Specialforscher",
+    pos: "noun",
+    gloss: "specialist researcher (modern spelling Spezialforscher)",
+  },
+  {
+    head: "Wagenlenker",
+    pos: "noun",
+    gloss: "charioteer",
+  },
+  {
+    head: "herausgeschält",
+    pos: "verb",
+    gloss: "peeled out, isolated (past participle of herausschälen)",
+  },
+  {
+    head: "Breisig",
+    pos: "proper noun",
+    gloss: "town on the Rhine; its village law says the judge shall sit in the morning every Monday to hold court",
+  },
+  {
+    head: "Gottschee",
+    pos: "proper noun",
+    gloss: "a German-speaking language island (Sprachinsel) in Carniola, where the sun is said to go ‘to follow God’ rather than to set",
+  },
+  {
+    head: "Krain",
+    pos: "proper noun",
+    gloss: "Carniola, the region in the south-eastern Alps, now in Slovenia, with the German language island of Gottschee",
+  },
+  {
+    head: "Dupuis",
+    pos: "proper noun",
+    gloss: "Charles-François Dupuis, French author of Origine de tous les cultes ou religion universelle (Paris, year III); Usener names him among those who too hastily generalised a feature of Oriental religions",
+  },
+  {
+    head: "Dieterich",
+    pos: "proper noun",
+    gloss: "Albrecht Dieterich (1866–1908), German classical scholar, author of Nekyia, which Usener cites for the Orphic poem behind Plato’s eschatological pictures",
+  },
+  {
+    head: "Hölderlin",
+    pos: "proper noun",
+    gloss: "Friedrich Hölderlin (1770–1843), German poet, who dreamed himself back to the gods of Greece",
+  },
+  {
+    head: "El.",
+    pos: "abbreviation",
+    gloss: "Elektra, the tragedy of Sophokles or Euripides cited by title (Soph. El., Eur. El.); in ‘Johannes El.’ Eleemon, ‘the Almsgiver’ (Leontios’ Life of St John the Almsgiver)",
+  },
+  {
+    head: "Hipp",
+    pos: "abbreviation",
+    gloss: "Hippolytos, the tragedy of Euripides cited by title (Eur. Hipp.)",
+  },
+  {
+    head: "Joh.",
+    pos: "abbreviation",
+    gloss: "Johannes (John), as in the first epistle of John, or Johann as a given name",
+  },
+  {
+    head: "Abendseite",
+    pos: "noun",
+    gloss: "evening side, the west side",
+  },
+  {
+    head: "Allgemeingültigkeit",
+    pos: "noun",
+    gloss: "general validity",
+  },
+  {
+    head: "Amtssitz",
+    pos: "noun",
+    gloss: "official seat of an office-holder",
+  },
+  {
+    head: "Angellinie",
+    pos: "noun",
+    gloss: "hinge line: the north–south line (Latin cardo), which cuts the east–west line",
+  },
+  {
+    head: "Augenpaar",
+    pos: "noun",
+    gloss: "pair of eyes, as in the ‘shining pair of eyes’ of Zeus",
+  },
+  {
+    head: "Auguralwesen",
+    pos: "noun",
+    gloss: "augury: the whole practice of the augurs, which rested on the crossing of the lines of the sky",
+  },
+  {
+    head: "Baumwuchs",
+    pos: "noun",
+    gloss: "growth of trees, stand of trees",
+  },
+  {
+    head: "Beisitzerin",
+    pos: "noun",
+    gloss: "female assessor: she who sits beside a ruler or judge, as Dike beside Zeus",
+  },
+  {
+    head: "Bergesgipfel",
+    pos: "noun",
+    gloss: "mountain summit",
+  },
+  {
+    head: "Bergeshöhe",
+    pos: "noun",
+    gloss: "mountain height",
+  },
+  {
+    head: "Blutgericht",
+    pos: "noun",
+    gloss: "court of blood: a court for capital cases",
+  },
+  {
+    head: "Bärengestirn",
+    pos: "noun",
+    gloss: "the constellation of the Bear",
+  },
+  {
+    head: "Breviergebet",
+    pos: "noun",
+    gloss: "prayer of the breviary: the Church’s fixed daily prayers",
+  },
+  {
+    head: "Centralfeuer",
+    pos: "noun",
+    gloss: "central fire: the fire at the centre of the universe in the Pythagorean system",
+  },
+  {
+    head: "Dachsparren",
+    pos: "noun",
+    gloss: "rafter",
+  },
+  {
+    head: "Dittographie",
+    pos: "noun",
+    gloss: "dittography: the accidental double writing of a passage in a text",
+  },
+  {
+    head: "Doppelung",
+    pos: "noun",
+    gloss: "doubling, duplication",
+  },
+  {
+    head: "Dreiobolenstück",
+    pos: "noun",
+    gloss: "three-obol piece: a coin; the juror’s daily fee in Athens",
+  },
+  {
+    head: "Durchschnittsstand",
+    pos: "noun",
+    gloss: "average level",
+  },
+  {
+    head: "Eigenthumsanspruch",
+    pos: "noun",
+    gloss: "claim of ownership",
+  },
+  {
+    head: "Erlegung",
+    pos: "noun",
+    gloss: "slaying, killing",
+  },
+  {
+    head: "Fastnachtschwank",
+    pos: "noun",
+    gloss: "carnival farce",
+  },
+  {
+    head: "Felsgipfel",
+    pos: "noun",
+    gloss: "rocky summit",
+  },
+  {
+    head: "Felskuppe",
+    pos: "noun",
+    gloss: "rounded rocky hilltop",
+  },
+  {
+    head: "Flucher",
+    pos: "noun",
+    gloss: "one who curses or swears",
+  },
+  {
+    head: "Formenschönheit",
+    pos: "noun",
+    gloss: "beauty of form",
+  },
+  {
+    head: "Fronhof",
+    pos: "noun",
+    gloss: "the lord’s manorial farm, to which a dependent might flee",
+  },
+  {
+    head: "Frühstunde",
+    pos: "noun",
+    gloss: "early hour of the morning",
+  },
+  {
+    head: "Gaukelspiel",
+    pos: "noun",
+    gloss: "juggler’s trick, trickery",
+  },
+  {
+    head: "Geburtstätte",
+    pos: "noun",
+    gloss: "place of birth",
+  },
+  {
+    head: "Geläufigkeit",
+    pos: "noun",
+    gloss: "familiarity, currency",
+  },
+  {
+    head: "Gerichtshaus",
+    pos: "noun",
+    gloss: "court house",
+  },
+  {
+    head: "Gerichtsleben",
+    pos: "noun",
+    gloss: "court life: the life of the courts",
+  },
+  {
+    head: "Gerichtsordnung",
+    pos: "noun",
+    gloss: "order of the court: the way a court is arranged and conducted",
+  },
+  {
+    head: "Gerichtspflege",
+    pos: "noun",
+    gloss: "administration of justice",
+  },
+  {
+    head: "Gerichtstag",
+    pos: "noun",
+    gloss: "court day, a day on which a court sits",
+  },
+  {
+    head: "Gestirndienst",
+    pos: "noun",
+    gloss: "worship of the stars",
+  },
+  {
+    head: "Gotteslästerer",
+    pos: "noun",
+    gloss: "blasphemer",
+  },
+  {
+    head: "Grundanschauung",
+    pos: "noun",
+    gloss: "basic view, fundamental conception",
+  },
+  {
+    head: "Grundgedanke",
+    pos: "noun",
+    gloss: "basic idea",
+  },
+  {
+    head: "Grundtheiler",
+    pos: "noun",
+    gloss: "land divider: that which divides up the land, as the streets divide the whole parish",
+  },
+  {
+    head: "Grundvorstellung",
+    pos: "noun",
+    gloss: "basic idea, fundamental notion",
+  },
+  {
+    head: "Göttergeschlecht",
+    pos: "noun",
+    gloss: "race of gods",
+  },
+  {
+    head: "Götteropfer",
+    pos: "noun",
+    gloss: "sacrifice to the gods",
+  },
+  {
+    head: "Halbtod",
+    pos: "noun",
+    gloss: "half-death, as of sleep",
+  },
+  {
+    head: "Hegungsformel",
+    pos: "noun",
+    gloss: "formula of the Hegung, the formal opening of a court session; reservations were put into it to cover verdicts spoken after midday",
+  },
+  {
+    head: "Heiligenschrein",
+    pos: "noun",
+    gloss: "saint’s shrine",
+  },
+  {
+    head: "Heimathstätte",
+    pos: "noun",
+    gloss: "home place, the place of origin",
+  },
+  {
+    head: "Herrenmahl",
+    pos: "noun",
+    gloss: "the Lord’s Supper, the Christian Eucharist",
+  },
+  {
+    head: "Herrscherantlitz",
+    pos: "noun",
+    gloss: "countenance of the ruler",
+  },
+  {
+    head: "Herrschersitz",
+    pos: "noun",
+    gloss: "seat of the ruler",
+  },
+  {
+    head: "Herrscherstab",
+    pos: "noun",
+    gloss: "ruler’s staff, sceptre",
+  },
+  {
+    head: "Hilfsgenosse",
+    pos: "noun",
+    gloss: "ally, auxiliary",
+  },
+  {
+    head: "Himmelsabschnitt",
+    pos: "noun",
+    gloss: "section of the sky, as the east",
+  },
+  {
+    head: "Himmelslinie",
+    pos: "noun",
+    gloss: "line of the sky, such as the east–west and north–south lines",
+  },
+  {
+    head: "Himmelsseite",
+    pos: "noun",
+    gloss: "quarter of the sky, direction of the compass",
+  },
+  {
+    head: "Hochton",
+    pos: "noun",
+    gloss: "main stress, the high-pitched accent of a syllable",
+  },
+  {
+    head: "Hufspur",
+    pos: "noun",
+    gloss: "hoof track",
+  },
+  {
+    head: "Hundeschwanz",
+    pos: "noun",
+    gloss: "dog’s tail",
+  },
+  {
+    head: "Kaisercultus",
+    pos: "noun",
+    gloss: "emperor worship",
+  },
+  {
+    head: "Kaufmannsmärchen",
+    pos: "noun",
+    gloss: "merchant’s tale, a traveller’s story of trade",
+  },
+  {
+    head: "Kreuzhieb",
+    pos: "noun",
+    gloss: "crosswise cut, as with a sword",
+  },
+  {
+    head: "Kreuzungspunkt",
+    pos: "noun",
+    gloss: "crossing point",
+  },
+  {
+    head: "Landesviertel",
+    pos: "noun",
+    gloss: "quarter of a country",
+  },
+  {
+    head: "Landrecht",
+    pos: "noun",
+    gloss: "land law: the law of a territory",
+  },
+  {
+    head: "Leibesbürde",
+    pos: "noun",
+    gloss: "burden of the body, pregnancy",
+  },
+  {
+    head: "Lichtaufgang",
+    pos: "noun",
+    gloss: "rising of the light, sunrise; the place of the sun’s rising",
+  },
+  {
+    head: "Lichtberg",
+    pos: "noun",
+    gloss: "mountain of light",
+  },
+  {
+    head: "Lichtbringer",
+    pos: "noun",
+    gloss: "bringer of light",
+  },
+  {
+    head: "Lichterzeuger",
+    pos: "noun",
+    gloss: "begetter of light",
+  },
+  {
+    head: "Lichtgang",
+    pos: "noun",
+    gloss: "course of light: the year, as in Greek λυκάβας",
+  },
+  {
+    head: "Lichtglanz",
+    pos: "noun",
+    gloss: "radiance of light",
+  },
+  {
+    head: "Lichtland",
+    pos: "noun",
+    gloss: "land of light",
+  },
+  {
+    head: "Lichtwart",
+    pos: "noun",
+    gloss: "light-watch: a mountain height or promontory thought of as a look-out of the light",
+  },
+  {
+    head: "Liedersang",
+    pos: "noun",
+    gloss: "singing of songs",
+  },
+  {
+    head: "altheilig",
+    pos: "adjective",
+    gloss: "ancient and holy",
+  },
+  {
+    head: "apostelschüler",
+    pos: "noun",
+    gloss: "disciple of the apostles",
+  },
+  {
+    head: "ausgedichtet",
+    pos: "adjective",
+    gloss: "elaborated in poetry, embellished by poets",
+  },
+  {
+    head: "ausgestaltet",
+    pos: "adjective",
+    gloss: "shaped out, elaborated",
+  },
+  {
+    head: "bogenkundig",
+    pos: "adjective",
+    gloss: "skilled with the bow",
+  },
+  {
+    head: "dingpflichtig",
+    pos: "adjective",
+    gloss: "obliged to attend the court or assembly (Ding)",
+  },
+  {
+    head: "durchmustern",
+    pos: "verb",
+    gloss: "to go through, review",
+  },
+  {
+    head: "ehrfurchtsvoll",
+    pos: "adjective",
+    gloss: "reverent, full of awe",
+  },
+  {
+    head: "gefriedet",
+    pos: "adjective",
+    gloss: "enclosed and protected, of a sacred precinct",
+  },
+  {
+    head: "gegensätzlich",
+    pos: "adjective",
+    gloss: "opposed, contrasting",
+  },
+  {
+    head: "goldreich",
+    pos: "adjective",
+    gloss: "rich in gold",
+  },
+  {
+    head: "habsburgisch",
+    pos: "adjective",
+    gloss: "Habsburg, of the Habsburg dynasty",
+  },
+  {
+    head: "hereinblicken",
+    pos: "verb",
+    gloss: "to look in",
+  },
+  {
+    head: "herausgefühlt",
+    pos: "verb",
+    gloss: "sensed, felt out: participle of herausfühlen, to sense intuitively",
+  },
+  {
+    head: "hinwenden",
+    pos: "verb",
+    gloss: "to turn toward",
+  },
+  {
+    head: "Servius",
+    pos: "proper noun",
+    gloss: "Servius, Latin commentator on Vergil; Usener cites him in §12 for an explanation of the name Lycia",
+  },
+  {
+    head: "Sulla",
+    pos: "proper noun",
+    gloss: "Sulla, Roman general and dictator (died 78 BC); Usener notes that the Lykeion at Athens still had many trees in his time",
+  },
+  {
+    head: "Sachsenspiegel",
+    pos: "noun",
+    gloss: "the Sachsenspiegel (‘Saxon Mirror’), medieval German law-book, cited for the old noon limit of court sessions",
+  },
+  {
+    head: "Schwabenspiegel",
+    pos: "noun",
+    gloss: "the Schwabenspiegel (‘Swabian Mirror’), medieval German law-book, cited for the old noon limit of court sessions",
+  },
+  {
+    head: "Thomaskirche",
+    pos: "noun",
+    gloss: "the Thomaskirche, the church of St Thomas at Leipzig, on whose north side stood the ‘little house of fools’ where swearers and blasphemers were exposed",
+  },
+  {
+    head: "Matth.",
+    pos: "abbreviation",
+    gloss: "Matthäus: the Gospel of Matthew",
+  },
+  {
+    head: "Malach",
+    pos: "abbreviation",
+    gloss: "Malachi, the Old Testament book of the prophet Malachi (Malach. 4, 2: ‘sun of righteousness’)",
+  },
+  {
+    head: "Troad",
+    pos: "abbreviation",
+    gloss: "Troades: Euripides’ tragedy The Trojan Women",
+  },
+  {
+    head: "Wesp",
+    pos: "abbreviation",
+    gloss: "Wespen: Aristophanes’ comedy The Wasps",
+  },
+  {
+    head: "plur",
+    pos: "abbreviation",
+    gloss: "plural",
+  },
+  {
+    head: "uncz",
+    pos: "preposition",
+    gloss: "old German spelling of ‘until’ (Middle High German unz), as in the quoted law ‘from the time the sun rises until the middle of the day’",
+  },
+  {
+    head: "Tageshimmel",
+    pos: "noun",
+    gloss: "the sky of the day, the bright heaven of daytime",
+  },
+  {
+    head: "Schneidung",
+    pos: "noun",
+    gloss: "cutting, intersection; of the crossing of the east–west line (decumanus) by the line called cardo",
+  },
+  {
+    head: "Mittagshöhe",
+    pos: "noun",
+    gloss: "the height of noon, the sun at its highest",
+  },
+  {
+    head: "Sonnenlehen",
+    pos: "noun",
+    gloss: "‘sun fief’, land held as a gift of the sun",
+  },
+  {
+    head: "Mittelglied",
+    pos: "noun",
+    gloss: "intermediate link",
+  },
+  {
+    head: "Mitternachtseite",
+    pos: "noun",
+    gloss: "the north side (‘midnight side’)",
+  },
+  {
+    head: "Mordacht",
+    pos: "noun",
+    gloss: "outlawry for murder, declared by the lay judge in the old criminal court",
+  },
+  {
+    head: "Morgenzeit",
+    pos: "noun",
+    gloss: "morning time, the hours of the day before noon",
+  },
+  {
+    head: "Mutterbrust",
+    pos: "noun",
+    gloss: "mother’s breast",
+  },
+  {
+    head: "Nutzanwendung",
+    pos: "noun",
+    gloss: "practical application, moral drawn from a text",
+  },
+  {
+    head: "Observanz",
+    pos: "noun",
+    gloss: "observance, established practice",
+  },
+  {
+    head: "Opfervorschrift",
+    pos: "noun",
+    gloss: "rule for sacrifice",
+  },
+  {
+    head: "Personenstand",
+    pos: "noun",
+    gloss: "personal status",
+  },
+  {
+    head: "Psalmengesang",
+    pos: "noun",
+    gloss: "psalm-singing",
+  },
+  {
+    head: "Psalmist",
+    pos: "noun",
+    gloss: "psalmist, the author of a psalm",
+  },
+  {
+    head: "Raumvorstellung",
+    pos: "noun",
+    gloss: "idea of space, spatial conception",
+  },
+  {
+    head: "Raumverhältnis",
+    pos: "noun",
+    gloss: "spatial relation",
+  },
+  {
+    head: "Rechtsgültigkeit",
+    pos: "noun",
+    gloss: "legal validity",
+  },
+  {
+    head: "Rechtssatzung",
+    pos: "noun",
+    gloss: "legal ordinance, statute",
+  },
+  {
+    head: "Richtersold",
+    pos: "noun",
+    gloss: "judges’ pay, the pay for sitting on a jury",
+  },
+  {
+    head: "Richtstätte",
+    pos: "noun",
+    gloss: "place of execution",
+  },
+  {
+    head: "Satyrtanz",
+    pos: "noun",
+    gloss: "satyr dance",
+  },
+  {
+    head: "Schrecknis",
+    pos: "noun",
+    gloss: "terror, horror",
+  },
+  {
+    head: "Senatssitzung",
+    pos: "noun",
+    gloss: "session of the senate",
+  },
+  {
+    head: "Sprachinsel",
+    pos: "noun",
+    gloss: "language island, a small area where a language is spoken surrounded by speakers of another",
+  },
+  {
+    head: "Sprachvergleichung",
+    pos: "noun",
+    gloss: "comparative linguistics",
+  },
+  {
+    head: "Stammform",
+    pos: "noun",
+    gloss: "stem form",
+  },
+  {
+    head: "Umänderung",
+    pos: "noun",
+    gloss: "alteration, change",
+  },
+  {
+    head: "Verjagung",
+    pos: "noun",
+    gloss: "driving away, expulsion",
+  },
+  {
+    head: "Vätersitte",
+    pos: "noun",
+    gloss: "custom of the fathers, ancestral custom",
+  },
+  {
+    head: "Wolkenkranz",
+    pos: "noun",
+    gloss: "wreath of clouds",
+  },
+  {
+    head: "Prophetenwort",
+    pos: "noun",
+    gloss: "word of a prophet, prophetic saying",
+  },
+  {
+    head: "Rechtsspruch",
+    pos: "noun",
+    gloss: "legal judgment, verdict",
+  },
+  {
+    head: "Schamgürtel",
+    pos: "noun",
+    gloss: "girdle of modesty, loincloth",
+  },
+  {
+    head: "Stoßgebet",
+    pos: "noun",
+    gloss: "short prayer, ejaculation of prayer",
+  },
+  {
+    head: "Wortbedeutung",
+    pos: "noun",
+    gloss: "meaning of a word",
+  },
+  {
+    head: "Zwölftafelgesetz",
+    pos: "noun",
+    gloss: "the Law of the Twelve Tables, the early Roman code of law",
+  },
+  {
+    head: "Ächtungsformel",
+    pos: "noun",
+    gloss: "formula pronouncing outlawry (the ban)",
+  },
+  {
+    head: "Vasenmaler",
+    pos: "noun",
+    gloss: "vase painter",
+  },
+  {
+    head: "Mittelstufe",
+    pos: "noun",
+    gloss: "intermediate stage",
+  },
+  {
+    head: "Tageshälfte",
+    pos: "noun",
+    gloss: "half of the day",
+  },
+  {
+    head: "Todtengericht",
+    pos: "noun",
+    gloss: "judgment of the dead (old spelling of Totengericht)",
+  },
+  {
+    head: "Tempellegende",
+    pos: "noun",
+    gloss: "temple legend, a story told to explain a temple’s cult",
+  },
+  {
+    head: "Orphisches",
+    pos: "adjective",
+    gloss: "Orphic: of the religious poetry and doctrine attributed to Orpheus; here ‘an Orphic poem’",
+  },
+  {
+    head: "Narrenhäuschen",
+    pos: "noun",
+    gloss: "‘fools’ little house’: in Leipzig a small structure where cursers and blasphemers were put on show as a punishment",
+  },
+  {
+    head: "Nordportal",
+    pos: "noun",
+    gloss: "north portal",
+  },
+  {
+    head: "Mittagsgrenze",
+    pos: "noun",
+    gloss: "noon limit: the old rule that court business had to end at midday",
+  },
+  {
+    head: "Ostwestlinie",
+    pos: "noun",
+    gloss: "east–west line",
+  },
+  {
+    head: "Schneidepunkt",
+    pos: "noun",
+    gloss: "point of intersection",
+  },
+  {
+    head: "Reformationszeit",
+    pos: "noun",
+    gloss: "the time of the Reformation",
+  },
+  {
+    head: "Reinigungseid",
+    pos: "noun",
+    gloss: "oath of purgation, by which an accused cleared himself",
+  },
+  {
+    head: "Religionsmischerei",
+    pos: "noun",
+    gloss: "mixing of religions, syncretism",
+  },
+  {
+    head: "Richterbank",
+    pos: "noun",
+    gloss: "judges’ bench",
+  },
+  {
+    head: "Richtereid",
+    pos: "noun",
+    gloss: "oath of a judge",
+  },
+  {
+    head: "Rechtbringer",
+    pos: "noun",
+    gloss: "‘bringer of right’, the German rendering of the Greek word δικηφόρος",
+  },
+  {
+    head: "Rechtweiser",
+    pos: "noun",
+    gloss: "‘shower of the law’, the sense given for Latin iudex",
+  },
+  {
+    head: "Rechtsgefühl",
+    pos: "noun",
+    gloss: "sense of justice",
+  },
+  {
+    head: "Rechtsquelle",
+    pos: "noun",
+    gloss: "source of law",
+  },
+  {
+    head: "rechtsungültig",
+    pos: "adjective",
+    gloss: "legally invalid",
+  },
+  {
+    head: "Richtebold",
+    pos: "noun",
+    gloss: "‘judge-fellow’ (richten + -bold, as in Raufbold): a man given to sitting in judgment, so said of Philokleon in Aristophanes’ Wasps",
+  },
+  {
+    head: "Scholiastenwitz",
+    pos: "noun",
+    gloss: "a scholiast’s joke",
+  },
+  {
+    head: "Schuldbuch",
+    pos: "noun",
+    gloss: "book of debts or guilt; in §12 the great book in which Zeus enters every wrong",
+  },
+  {
+    head: "Somasaft",
+    pos: "noun",
+    gloss: "soma juice, the pressed drink of the Vedic sacrifice",
+  },
+  {
+    head: "Sommergott",
+    pos: "noun",
+    gloss: "summer god",
+  },
+  {
+    head: "Wintergott",
+    pos: "noun",
+    gloss: "winter god",
+  },
+  {
+    head: "Sonnenbürger",
+    pos: "noun",
+    gloss: "‘citizen of the sun’, Greek Ἡλιοπολῖται, the name Aristonikos gave to the runaway slaves and impoverished men he recruited",
+  },
+  {
+    head: "Sonnencult",
+    pos: "noun",
+    gloss: "sun cult (old spelling of Sonnenkult)",
+  },
+  {
+    head: "Sonnenkörper",
+    pos: "noun",
+    gloss: "sun’s body, the sun as a heavenly body",
+  },
+  {
+    head: "Staatsgeschäft",
+    pos: "noun",
+    gloss: "affair of state, public business",
+  },
+  {
+    head: "Stadtanlage",
+    pos: "noun",
+    gloss: "town plan, the layout of a town",
+  },
+  {
+    head: "stammfremd",
+    pos: "adjective",
+    gloss: "foreign to the stock, alien to the original word-family",
+  },
+  {
+    head: "Tagesstunde",
+    pos: "noun",
+    gloss: "hour of the day",
+  },
+  {
+    head: "tempelgründend",
+    pos: "adjective",
+    gloss: "temple-founding",
+  },
+  {
+    head: "troianisch",
+    pos: "adjective",
+    gloss: "Trojan",
+  },
+  {
+    head: "Täufling",
+    pos: "noun",
+    gloss: "person being baptized",
+  },
+  {
+    head: "unabweislich",
+    pos: "adjective",
+    gloss: "not to be refused, unavoidable",
+  },
+  {
+    head: "Unbestimmtheit",
+    pos: "noun",
+    gloss: "indeterminacy, vagueness",
+  },
+  {
+    head: "unerschüttert",
+    pos: "adjective",
+    gloss: "unshaken",
+  },
+  {
+    head: "unverkümmert",
+    pos: "adjective",
+    gloss: "unimpaired, undiminished",
+  },
+  {
+    head: "unversieglich",
+    pos: "adjective",
+    gloss: "inexhaustible, never drying up",
+  },
+  {
+    head: "Vorstellungsreihe",
+    pos: "noun",
+    gloss: "series of ideas",
+  },
+  {
+    head: "Wachtelinsel",
+    pos: "noun",
+    gloss: "quail island: the sense Usener rejects for the name Ortygia, which he takes as ‘rising of light’",
+  },
+  {
+    head: "welterhaltend",
+    pos: "adjective",
+    gloss: "sustaining the world",
+  },
+  {
+    head: "Willkomm",
+    pos: "noun",
+    gloss: "welcome (older form of Willkommen)",
+  },
+  {
+    head: "zurückträumen",
+    pos: "verb",
+    gloss: "to dream oneself back (in time)",
+  },
+  {
+    head: "überscheinen",
+    pos: "verb",
+    gloss: "to shine over",
+  },
+  {
+    head: "umgewerthet",
+    pos: "adjective",
+    gloss: "revalued, given a changed value or meaning",
+  },
+  {
+    head: "umritten",
+    pos: "verb",
+    gloss: "ridden around: of a boundary or territory circled on horseback",
+  },
+  {
+    head: "weitergebildet",
+    pos: "adjective",
+    gloss: "further developed, extended by a formative element",
+  },
+  {
+    head: "Dem.",
+    pos: "abbreviation",
+    gloss: "abbreviation: Demeter in lists of cult epithets (Dem. Ἁλῳάς); in source citations Demosthenes (schol. Dem. = scholia on Demosthenes)",
+  },
+  {
+    head: "Byz.",
+    pos: "abbreviation",
+    gloss: "abbreviation of Byzantios, ‘of Byzantion’; Steph. Byz. is Stephanos of Byzantion",
+  },
+  {
+    head: "Steph",
+    pos: "proper noun",
+    gloss: "Stephanos of Byzantion, Greek lexicographer of place names",
+  },
+  {
+    head: "Chr.",
+    pos: "abbreviation",
+    gloss: "abbreviation of Christus; v. Chr. ‘before Christ’, n. Chr. ‘after Christ’",
+  },
+  {
+    head: "subst",
+    pos: "abbreviation",
+    gloss: "abbreviation of Substantiv, noun",
+  },
+  {
+    head: "Isthm.",
+    pos: "abbreviation",
+    gloss: "abbreviation of Pindar’s Isthmian Odes",
+  },
+  {
+    head: "Oc.",
+    pos: "abbreviation",
+    gloss: "abbreviation of Sophokles’ Oedipus at Colonus (Oidipous epi Kolono)",
+  },
+  {
+    head: "Ot.",
+    pos: "abbreviation",
+    gloss: "abbreviation of Sophokles’ Oedipus Tyrannus",
+  },
+  {
+    head: "Soph.",
+    pos: "abbreviation",
+    gloss: "abbreviation of Sophokles",
+  },
+  {
+    head: "Thesm.",
+    pos: "abbreviation",
+    gloss: "abbreviation of Aristophanes’ Thesmophoriazusae",
+  },
+  {
+    head: "Polyb",
+    pos: "proper noun",
+    gloss: "abbreviation of Polybios, Greek historian",
+  },
+  {
+    head: "Theokr",
+    pos: "proper noun",
+    gloss: "abbreviation of Theokritos, Greek poet",
+  },
+  {
+    head: "Zenob",
+    pos: "proper noun",
+    gloss: "abbreviation of Zenobios, collector of Greek proverbs; Usener cites him e.g. for the proverb of Amaia and Azesia",
+  },
+  {
+    head: "lyd",
+    pos: "proper noun",
+    gloss: "abbreviation for ‘Lydian’ (the language of Lydia), here marking the form δαυλ- beside Greek δυλ-",
+  },
+  {
+    head: "Bopp",
+    pos: "proper noun",
+    gloss: "Franz Bopp, founder of comparative Indo-European linguistics",
+  },
+  {
+    head: "Friedländers",
+    pos: "proper noun",
+    gloss: "genitive of Friedländer, scholar whose survey of the schematologia Aristarchea Usener cites",
+  },
+  {
+    head: "LMeyer",
+    pos: "proper noun",
+    gloss: "L. Meyer, scholar who traced Alalkomenai to a root alk ‘to shine, gleam’, as Usener reports",
+  },
+  {
+    head: "Wieseler",
+    pos: "proper noun",
+    gloss: "Wieseler, scholar who tried to prove that Aristophanes had Athena herself in mind as Basileia",
+  },
+  {
+    head: "Nikolaos",
+    pos: "proper noun",
+    gloss: "Greek personal name (Nicholas); in Usener, St Nicholas, whose chapel on Thera preserves an ancient hero shrine",
+  },
+  {
+    head: "Einsiedeln",
+    pos: "proper noun",
+    gloss: "Swiss place of pilgrimage with its own Madonna, ‘the mother of God of Einsiedeln’",
+  },
+  {
+    head: "Loreto",
+    pos: "proper noun",
+    gloss: "Italian place of pilgrimage with its own Madonna, ‘the Madonna of Loreto’",
+  },
+  {
+    head: "Ortsbezeichnung",
+    pos: "noun",
+    gloss: "designation of a place, place name",
+  },
+  {
+    head: "Tempelbild",
+    pos: "noun",
+    gloss: "cult image in a temple, the statue of the deity",
+  },
+  {
+    head: "sondergottheit",
+    pos: "noun",
+    gloss: "special deity, a god of one particular concept",
+  },
+  {
+    head: "Sonderbegriff",
+    pos: "noun",
+    gloss: "special concept, a particular concept that a special god embodies",
+  },
+  {
+    head: "sonderbegriffen",
+    pos: "noun",
+    gloss: "dative plural of Sonderbegriff, special concepts",
+  },
+  {
+    head: "Einsetzung",
+    pos: "noun",
+    gloss: "institution, establishment (of a cult)",
+  },
+  {
+    head: "Gemarkung",
+    pos: "noun",
+    gloss: "territory, the bounds of a settlement",
+  },
+  {
+    head: "hochtons",
+    pos: "noun",
+    gloss: "genitive of Hochton, the high-pitched or stressed accent of a word",
+  },
+  {
+    head: "votivstein",
+    pos: "noun",
+    gloss: "votive stone, a stone dedicated to a deity",
+  },
+  {
+    head: "Preisspiel",
+    pos: "noun",
+    gloss: "games with prizes, a contest",
+  },
+  {
+    head: "correlat",
+    pos: "noun",
+    gloss: "correlate, something that implies its counterpart",
+  },
+  {
+    head: "lautbestehen",
+    pos: "noun",
+    gloss: "sound structure, the phonetic make-up of a word (lautbestand)",
+  },
+  {
+    head: "lichträuber",
+    pos: "noun",
+    gloss: "light-robber, one who steals light",
+  },
+  {
+    head: "Ölhändler",
+    pos: "noun",
+    gloss: "oil dealer",
+  },
+  {
+    head: "Ölhandlung",
+    pos: "noun",
+    gloss: "oil shop, oil trade",
+  },
+  {
+    head: "aristophanisch",
+    pos: "adjective",
+    gloss: "Aristophanic, of Aristophanes",
+  },
+  {
+    head: "Abhängigkeitsverhältniss",
+    pos: "noun",
+    gloss: "relation of dependence",
+  },
+  {
+    head: "Accentuation",
+    pos: "noun",
+    gloss: "accentuation, the placing of the word accent",
+  },
+  {
+    head: "Apaturienlegende",
+    pos: "noun",
+    gloss: "the legend of the Apaturia, an Athenian festival; in it two quarrelling gods, Xanthos and Melanthos, appear",
+  },
+  {
+    head: "Athenetempel",
+    pos: "noun",
+    gloss: "temple of Athena",
+  },
+  {
+    head: "Aufhellung",
+    pos: "noun",
+    gloss: "clarification, elucidation",
+  },
+  {
+    head: "Aufschiesse",
+    pos: "verb",
+    gloss: "shooting up, sprouting (in Usener, of the ear of grain)",
+  },
+  {
+    head: "Aufschüttung",
+    pos: "noun",
+    gloss: "heaping up (of the threshed grain)",
+  },
+  {
+    head: "Baumpflanzung",
+    pos: "noun",
+    gloss: "planting of trees",
+  },
+  {
+    head: "Begriffsgebiet",
+    pos: "noun",
+    gloss: "conceptual field, the range of one concept",
+  },
+  {
+    head: "Dionysoscultus",
+    pos: "noun",
+    gloss: "cult of Dionysos",
+  },
+  {
+    head: "Demeterheiligthums",
+    pos: "noun",
+    gloss: "genitive of Demeterheiligthum, sanctuary of Demeter",
+  },
+  {
+    head: "Ehrenname",
+    pos: "noun",
+    gloss: "title of honour",
+  },
+  {
+    head: "Einzelanwendung",
+    pos: "noun",
+    gloss: "individual application, a particular use of a concept",
+  },
+  {
+    head: "Gesetzlichkeit",
+    pos: "noun",
+    gloss: "conformity to law",
+  },
+  {
+    head: "Gisssbach",
+    pos: "noun",
+    gloss: "mountain torrent",
+  },
+  {
+    head: "Gottesnamen",
+    pos: "noun",
+    gloss: "name of a god",
+  },
+  {
+    head: "Hauptgottheit",
+    pos: "noun",
+    gloss: "principal deity",
+  },
+  {
+    head: "hauptgotte",
+    pos: "noun",
+    gloss: "principal god",
+  },
+  {
+    head: "Hochzeitspaar",
+    pos: "noun",
+    gloss: "bridal couple",
+  },
+  {
+    head: "Laufgraben",
+    pos: "noun",
+    gloss: "trench, approach trench in siege warfare",
+  },
+  {
+    head: "Logograph",
+    pos: "noun",
+    gloss: "logographer, early Greek prose chronicler",
+  },
+  {
+    head: "Löserin",
+    pos: "noun",
+    gloss: "woman who looses or releases (Greek Λύται)",
+  },
+  {
+    head: "Periegete",
+    pos: "noun",
+    gloss: "periegete, ancient writer of descriptions of places and sights",
+  },
+  {
+    head: "Reiferin",
+    pos: "noun",
+    gloss: "woman or goddess who ripens; German for Azesia",
+  },
+  {
+    head: "Sagengewebe",
+    pos: "noun",
+    gloss: "web of legend",
+  },
+  {
+    head: "Schlussstück",
+    pos: "noun",
+    gloss: "closing piece, the finale of a play",
+  },
+  {
+    head: "Schutzgöttin",
+    pos: "noun",
+    gloss: "protecting goddess",
+  },
+  {
+    head: "Spracherscheinung",
+    pos: "noun",
+    gloss: "linguistic phenomenon",
+  },
+  {
+    head: "Tempelgesetz",
+    pos: "noun",
+    gloss: "temple law, a regulation of a sanctuary",
+  },
+  {
+    head: "Tempelgründer",
+    pos: "noun",
+    gloss: "founder of a temple",
+  },
+  {
+    head: "Thebanerchor",
+    pos: "noun",
+    gloss: "chorus of Thebans",
+  },
+  {
+    head: "Todtenblässe",
+    pos: "noun",
+    gloss: "deathly pallor",
+  },
+  {
+    head: "Verfinsterung",
+    pos: "noun",
+    gloss: "darkening, eclipse",
+  },
+  {
+    head: "Vogelreich",
+    pos: "noun",
+    gloss: "kingdom of the birds",
+  },
+  {
+    head: "Vorschiebung",
+    pos: "noun",
+    gloss: "shifting forward (of the accent)",
+  },
+  {
+    head: "Wortbeziehung",
+    pos: "noun",
+    gloss: "relation between words",
+  },
+  {
+    head: "artbegriffe",
+    pos: "noun",
+    gloss: "subordinate concepts, concepts of a species",
+  },
+  {
+    head: "bauernspruchen",
+    pos: "noun",
+    gloss: "peasant saying, proverb",
+  },
+  {
+    head: "beiworten",
+    pos: "noun",
+    gloss: "epithets (dative plural of Beiwort)",
+  },
+  {
+    head: "besenstrich",
+    pos: "noun",
+    gloss: "stroke of the broom",
+  },
+  {
+    head: "betrachtungsweise",
+    pos: "noun",
+    gloss: "way of looking at things",
+  },
+  {
+    head: "brodgöttin",
+    pos: "noun",
+    gloss: "bread goddess",
+  },
+  {
+    head: "dichtersprach",
+    pos: "noun",
+    gloss: "poets’ language, poetic usage",
+  },
+  {
+    head: "dreifussraub",
+    pos: "noun",
+    gloss: "theft of the tripod (Herakles’ myth of seizing the Delphic tripod)",
+  },
+  {
+    head: "flurgöttern",
+    pos: "noun",
+    gloss: "gods of the fields, dative plural of Flurgott",
+  },
+  {
+    head: "fruchtertrags",
+    pos: "noun",
+    gloss: "genitive of Fruchtertrag, yield of the harvest",
+  },
+  {
+    head: "garbenbinden",
+    pos: "noun",
+    gloss: "binding of sheaves",
+  },
+  {
+    head: "gleichsehr",
+    pos: "adverb",
+    gloss: "equally, just as much",
+  },
+  {
+    head: "goldgelockt",
+    pos: "adjective",
+    gloss: "golden-haired",
+  },
+  {
+    head: "göttergebilden",
+    pos: "noun",
+    gloss: "figures of gods, divine shapes (dative plural)",
+  },
+  {
+    head: "götternamens",
+    pos: "noun",
+    gloss: "genitive of Göttername, name of a god",
+  },
+  {
+    head: "götterreich",
+    pos: "noun",
+    gloss: "realm of the gods",
+  },
+  {
+    head: "heiligenkalender",
+    pos: "noun",
+    gloss: "calendar of saints",
+  },
+  {
+    head: "hundewürger",
+    pos: "noun",
+    gloss: "dog-strangler, translation of Κυνάγχης",
+  },
+  {
+    head: "landessage",
+    pos: "noun",
+    gloss: "legend of a land, regional saga",
+  },
+  {
+    head: "lichtgöttin",
+    pos: "noun",
+    gloss: "goddess of light",
+  },
+  {
+    head: "lichtwürgens",
+    pos: "noun",
+    gloss: "genitive of Lichtwürgen, the strangling of light",
+  },
+  {
+    head: "lieblingsbruder",
+    pos: "noun",
+    gloss: "favourite brother",
+  },
+  {
+    head: "mehlgottheit",
+    pos: "noun",
+    gloss: "flour deity",
+  },
+  {
+    head: "mondviertels",
+    pos: "noun",
+    gloss: "genitive of Mondviertel, quarter of the moon",
+  },
+  {
+    head: "mysterienlade",
+    pos: "noun",
+    gloss: "mystery chest (cista) in cult",
+  },
+  {
+    head: "ringschule",
+    pos: "noun",
+    gloss: "wrestling school",
+  },
+  {
+    head: "personenname",
+    pos: "noun",
+    gloss: "personal name",
+  },
+  {
+    head: "pflanzenwuchs",
+    pos: "noun",
+    gloss: "plant growth, vegetation",
+  },
+  {
+    head: "quellnymphen",
+    pos: "noun",
+    gloss: "spring nymphs",
+  },
+  {
+    head: "scholiast",
+    pos: "noun",
+    gloss: "scholiast, ancient commentator who wrote notes on a text",
+  },
+  {
+    head: "schwurgott",
+    pos: "noun",
+    gloss: "god of oaths",
+  },
+  {
+    head: "schwurgöttern",
+    pos: "noun",
+    gloss: "gods of oaths, dative plural",
+  },
+  {
+    head: "sonnentöchtern",
+    pos: "noun",
+    gloss: "daughters of the sun, dative plural",
+  },
+  {
+    head: "spraceseten",
+    pos: "noun",
+    gloss: "law of language (Sprachgesetz)",
+  },
+  {
+    head: "sprachbesitz",
+    pos: "noun",
+    gloss: "inherited stock of language",
+  },
+  {
+    head: "sprachbewusstsein",
+    pos: "noun",
+    gloss: "linguistic consciousness",
+  },
+  {
+    head: "spürerin",
+    pos: "noun",
+    gloss: "woman who tracks, tracker (Greek Ἴχνη)",
+  },
+  {
+    head: "stadtgöttin",
+    pos: "noun",
+    gloss: "city goddess",
+  },
+  {
+    head: "tafeltrauben",
+    pos: "noun",
+    gloss: "table grapes",
+  },
+  {
+    head: "unterhändlern",
+    pos: "noun",
+    gloss: "negotiators, dative plural of Unterhändler",
+  },
+  {
+    head: "unverletzbarkeit",
+    pos: "noun",
+    gloss: "inviolability",
+  },
+  {
+    head: "urvätern",
+    pos: "noun",
+    gloss: "primeval ancestors, dative plural of Urvater",
+  },
+  {
+    head: "verehrungsform",
+    pos: "noun",
+    gloss: "form of worship",
+  },
+  {
+    head: "verwünschungstafel",
+    pos: "noun",
+    gloss: "curse tablet",
+  },
+  {
+    head: "verwünschungstafeln",
+    pos: "noun",
+    gloss: "curse tablets",
+  },
+  {
+    head: "weingären",
+    pos: "noun",
+    gloss: "vineyards (weingärten), plural of Weingarten",
+  },
+  {
+    head: "worestalen",
+    pos: "noun",
+    gloss: "shape of a word (wortgestalt)",
+  },
+  {
+    head: "seefahren",
+    pos: "noun",
+    gloss: "sea voyages (seefahrten)",
+  },
+  {
+    head: "kornernt",
+    pos: "noun",
+    gloss: "grain harvest",
+  },
+  {
+    head: "lebadeisch",
+    pos: "adjective",
+    gloss: "of Lebadeia",
+  },
+  {
+    head: "keisch",
+    pos: "adjective",
+    gloss: "of Keos",
+  },
+  {
+    head: "kopaisch",
+    pos: "adjective",
+    gloss: "of Lake Kopais in Boiotia",
+  },
+  {
+    head: "horazisch",
+    pos: "adjective",
+    gloss: "Horatian, of Horace",
+  },
+  {
+    head: "mythographisch",
+    pos: "adjective",
+    gloss: "of mythographers, concerning the writing of myth",
+  },
+  {
+    head: "vulgärgriechischen",
+    pos: "adjective",
+    gloss: "Vulgar Greek, of the popular spoken Greek of later times",
+  },
+  {
+    head: "cultusmässig",
+    pos: "adjective",
+    gloss: "cultic, in keeping with cult",
+  },
+  {
+    head: "befehdend",
+    pos: "adjective",
+    gloss: "feuding",
+  },
+  {
+    head: "menschenartig",
+    pos: "adjective",
+    gloss: "human-like",
+  },
+  {
+    head: "naturnothwendig",
+    pos: "adjective",
+    gloss: "necessary by nature",
+  },
+  {
+    head: "ortbezeichnend",
+    pos: "adjective",
+    gloss: "place-designating",
+  },
+  {
+    head: "übelabwehrend",
+    pos: "adjective",
+    gloss: "averting evil",
+  },
+  {
+    head: "vorgeschritten",
+    pos: "adjective",
+    gloss: "advanced",
+  },
+  {
+    head: "wortverwandt",
+    pos: "adjective",
+    gloss: "related in word, of the same word family",
+  },
+  {
+    head: "zweitletzt",
+    pos: "adjective",
+    gloss: "second to last",
+  },
+  {
+    head: "demen",
+    pos: "noun",
+    gloss: "demes, local districts of Attica",
+  },
+  {
+    head: "palmett",
+    pos: "noun",
+    gloss: "palmette, a palm-leaf ornament",
+  },
+  {
+    head: "heraussetzen",
+    pos: "verb",
+    gloss: "to put out, bring forth (herauszusetzen)",
+  },
+  {
+    head: "herauswachsen",
+    pos: "verb",
+    gloss: "to grow out of",
+  },
+  {
+    head: "hervorwuchs",
+    pos: "verb",
+    gloss: "grew forth (preterite of hervorwachsen)",
+  },
+  {
+    head: "hindurchwinden",
+    pos: "verb",
+    gloss: "to wind through",
+  },
+  {
+    head: "mitsprechen",
+    pos: "verb",
+    gloss: "to have a say",
+  },
+  {
+    head: "weiterspinnen",
+    pos: "verb",
+    gloss: "to spin further, develop further",
+  },
+  {
+    head: "zudenken",
+    pos: "verb",
+    gloss: "to assign to, destine for",
+  },
+  {
+    head: "zurückzuschließen",
+    pos: "verb",
+    gloss: "to infer back (zurückschliessen)",
+  },
+  {
+    head: "umwerthen",
+    pos: "verb",
+    gloss: "to revalue, reinterpret (umwerten)",
+  },
+  {
+    head: "vollwertig",
+    pos: "adjective",
+    gloss: "of full value, fully valid (old spelling vollwerthig)",
+  },
+  {
+    head: "reinigungs",
+    pos: "noun",
+    gloss: "of purification: the first part of a compound left open, as in reinigungs- und sühnopfer, ‘purificatory and expiatory sacrifices’",
+  },
+  {
+    head: "Wolfstöter",
+    pos: "noun",
+    gloss: "wolf-killer (Greek Λυκοκτόνος), as Apollon is called (old spelling wolfstödter)",
+  },
+  {
+    head: "Opfertier",
+    pos: "noun",
+    gloss: "sacrificial animal, victim (old spelling Opferthier)",
+  },
+  {
+    head: "Nichtwissen",
+    pos: "noun",
+    gloss: "not knowing, ignorance",
+  },
+  {
+    head: "Entzweiung",
+    pos: "noun",
+    gloss: "division, estrangement, discord",
+  },
   // Droysen's Greek world: peoples, places, persons and terms
   {
     head: "Abziehende",
@@ -14227,7 +21450,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Lykos",
     pos: "proper noun",
-    gloss: "the Lycus (Greater Zab), river of Assyria east of Nineveh",
+    gloss: "Lykos, a Greek name: of several rivers, among them the Lycus (Greater Zab) of Assyria east of Nineveh; and of a figure of Greek legend and cult, whom Usener takes to mean ‘light-bringer’: the brother of Nykteus at Thebes, the son of Pandion driven from Athens by Aigeus, the hero of the Lykeion and of the Athenian law courts",
   },
   {
     head: "Magnesia",
@@ -17152,7 +24375,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Glykera",
     pos: "proper noun",
-    gloss: "Glycera, Athenian courtesan, Harpalus’ second mistress after Pythionice (324 BC)",
+    gloss: "Glycera (Glykera), name of Athenian hetairai: in Droysen Harpalus’ second mistress after Pythionice (324 BC); in Usener the Glykera of a letter of Alkiphron, who swears by Kalligeneia",
   },
   {
     head: "Gorgos",
@@ -17207,17 +24430,17 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Apollodor",
     pos: "proper noun",
-    gloss: "Apollodorus of Amphipolis, Macedonian officer, Alexander’s governor of Babylon, brother of the seer Peithagoras (323 BC)",
+    gloss: "Apollodorus (Apollodoros), Greek name: in Droysen Apollodorus of Amphipolis, Macedonian officer, Alexander’s governor of Babylon, brother of the seer Peithagoras (323 BC); in Usener pseudo-Apollodoros, author of the mythological Library, and the Apollodoros cited by Strabo",
   },
   {
     head: "Aristogeiton",
     pos: "proper noun",
-    gloss: "Aristogeiton, Athenian orator and demagogue, acquitted in the Harpalus affair (324 BC)",
+    gloss: "Aristogeiton, Athenian name: in Droysen the orator and demagogue acquitted in the Harpalus affair (324 BC); in Usener the tyrannicide, who with Harmodios had bronze statues at Athens, near which stood an altar of Eudanemos",
   },
   {
     head: "Dionysios",
     pos: "proper noun",
-    gloss: "Dionysius of Messene, man found sitting on Alexander’s throne in Babylon in 323 BC, who said the god Sarapis had set him there",
+    gloss: "Dionysius (Dionysios), Greek name: in Droysen Dionysius of Messene, found sitting on Alexander’s throne in Babylon in 323 BC, who said the god Sarapis had set him there; in Usener the speaker in Plutarch’s dialogue who says that farmers take Thalia as their own, the mythographer Dionysios Skytobrachion and, in the notes, the geographers Dionysios Periegetes and Dionysios of Byzantium",
   },
   {
     head: "Kleomenes",
@@ -17247,7 +24470,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Eresos",
     pos: "proper noun",
-    gloss: "Eresus, city on Lesbos, to which Alexander ordered the return of exiles in 324 BC",
+    gloss: "Eresus (Eresos), city on Lesbos, to which Alexander ordered the return of exiles in 324 BC; Usener quotes its judges’ oath, which ended ‘so truly may Zeus and Helios help me’",
   },
   {
     head: "Jasos",
@@ -17257,7 +24480,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Kalymna",
     pos: "proper noun",
-    gloss: "Calymna, island off Caria in the Aegean",
+    gloss: "Calymna (Kalymna), Dorian island off Caria in the Aegean; Usener notes the worship of Panakeia there",
   },
   {
     head: "Kios",
@@ -17302,7 +24525,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Tlepolemos",
     pos: "proper noun",
-    gloss: "Tlepolemus, Macedonian officer, satrap of Carmania after Sibyrtius, then of Persis",
+    gloss: "Tlepolemus (Tlepolemos), Greek name: in Droysen the Macedonian officer, satrap of Carmania after Sibyrtius, then of Persis; in Usener the hero of Rhodes, whose death the women were said to have avenged on Helen Dendritis",
   },
   {
     head: "Zagrosgebirge",
@@ -17432,12 +24655,12 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Capua",
     pos: "proper noun",
-    gloss: "Capua, city of Campania in Italy",
+    gloss: "Capua, city of Campania in Italy; Usener notes the many votive images of a Kurotrophos excavated near it",
   },
   {
     head: "Daunier",
     pos: "proper noun, plural",
-    gloss: "the Daunians, people of Apulia in south-east Italy",
+    gloss: "the Daunians, people of Apulia in south-east Italy; Usener notes their cult of Alexandra",
   },
   {
     head: "Dekastateros",
@@ -17612,7 +24835,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Munychia",
     pos: "proper noun",
-    gloss: "Munychia, hill and harbour of the Piraeus at Athens",
+    gloss: "Munychia, hill and harbour of the Piraeus at Athens; Usener cites Polemon for a hero Akratopotes there",
   },
   {
     head: "Neapolis",
@@ -17737,7 +24960,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Zurückführung",
     pos: "noun",
-    gloss: "leading back, restoration",
+    gloss: "leading back, restoration; tracing something back to its origin",
   },
   {
     head: "gedrosisch",
@@ -18577,7 +25800,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Felsenbau",
     pos: "noun",
-    gloss: "rock construction",
+    gloss: "rock construction; rock dwelling, cave (in Usener’s Pindar quotation, Cheiron’s cave)",
   },
   {
     head: "Felsenmassen",

@@ -1,7 +1,7 @@
 // German scholarship on antiquity: founding works of nineteenth-century classical scholarship in German beside new
 // English translations. Its collections are Theodor Mommsen's Römisches Staatsrecht (3rd ed., 1887), from the prefaces
 // through the opening chapters of Die Magistratur, Erwin Rohde's Der griechische Roman und seine Vorläufer (1876), its
-// preface, introduction and four parts, Hermann Usener's Götternamen (1896), its preface and first eight sections, and
+// preface, introduction and four parts, Hermann Usener's Götternamen (1896), its preface and first fourteen sections, and
 // Johann Gustav Droysen's Geschichte des Hellenismus (2nd ed., 1877), from the preface through the four books of the
 // Geschichte Alexanders des Großen.
 import type { ReaderSite, WorkInfo } from "../../src/sites/types";
@@ -16,6 +16,7 @@ const UTOPIEN_GROUP = "II. Ethnographische Utopien, Fabeln und Romane";
 const SOPHISTIK_GROUP = "III. Die griechische Sophistik der Kaiserzeit";
 const ROMANE_GROUP = "IV. Die einzelnen sophistischen Liebesromane";
 const USENER_GROUP = "Götternamen";
+const USENER_GREEK_GROUP = "Griechische sondergötter";
 const HELLENISMUS_GROUP = "Geschichte des Hellenismus";
 const ALEXANDER_1_GROUP = "I. Geschichte Alexanders des Großen, Erstes Buch";
 const ALEXANDER_2_GROUP = "I. Geschichte Alexanders des Großen, Zweites Buch";
@@ -58,12 +59,19 @@ const romanSection = (work: Pick<WorkInfo, "slug" | "title" | "english" | "summa
   sources: { de: `${ROHDE_EDITION}, ${pages}. ${MORPH_NOTE}`, en: ROHDE_ENGLISH },
 });
 
-/** A section of Götternamen: rows are cut at the 1896 page breaks and cited page.part (Götternamen 11.2). */
-const usenerSection = (work: Pick<WorkInfo, "slug" | "title" | "english" | "summary">, pages: string): WorkInfo => ({
+/**
+ * A section of Götternamen: rows are cut at the 1896 page breaks and cited page.part (Götternamen 11.2). Sections 9–14
+ * stand under the book's own group heading, Griechische sondergötter.
+ */
+const usenerSection = (
+  work: Pick<WorkInfo, "slug" | "title" | "english" | "summary">,
+  pages: string,
+  group = USENER_GROUP,
+): WorkInfo => ({
   ...work,
   abbr: "Götternamen",
   collection: "usener",
-  group: USENER_GROUP,
+  group,
   levels: [{ name: "Page" }, { name: "Part" }],
   paragraphMarks: true,
   sources: { de: `${USENER_EDITION}, ${pages}. ${MORPH_NOTE}`, en: USENER_ENGLISH },
@@ -161,10 +169,12 @@ export const site: ReaderSite = {
         "<i>Götternamen</i> (1896) asks how peoples came to have gods with names of their own, and finds the answer " +
         "in language: the gods of a single moment and the special gods of a single activity came before the personal " +
         "gods, and a god’s name became a proper name once its meaning was no longer understood. The book has no English " +
-        "translation. Included here are the preface and the first eight sections: word and concept; how the names of " +
-        "gods multiply by formal and conceptual proliferation and by renewal of the concept; names of gods whose meaning " +
-        "is still transparent, the special gods of the Roman indigitamenta; the Lithuanian gods, with Usener’s " +
-        "alphabetical list of them; and the Christian saints of popular belief.",
+        "translation. Included here are the preface and the first fourteen sections: word and concept; how the names " +
+        "of gods multiply by formal and conceptual proliferation and by renewal of the concept; names of gods whose " +
+        "meaning is still transparent, the special gods of the Roman indigitamenta; the Lithuanian gods, with Usener’s " +
+        "alphabetical list of them; the Christian saints of popular belief; and the six sections on Greek special " +
+        "gods: the Attic gods of birth and growth, the divine physician, the gods who preserve the city, the light of " +
+        "the sky, epithets of the gods taken from special gods, and daemons and heroes as former special gods.",
       notes: {
         credit: "Usener’s footnote, in his German and in English.",
         introLabel: "About this text",
@@ -194,7 +204,8 @@ export const site: ReaderSite = {
   ],
   groups: [
     STAATSRECHT_GROUP, ROMAN_GROUP, EROTIK_GROUP, UTOPIEN_GROUP, SOPHISTIK_GROUP, ROMANE_GROUP, USENER_GROUP,
-    HELLENISMUS_GROUP, ALEXANDER_1_GROUP, ALEXANDER_2_GROUP, ALEXANDER_3_GROUP, ALEXANDER_4_GROUP,
+    USENER_GREEK_GROUP, HELLENISMUS_GROUP, ALEXANDER_1_GROUP, ALEXANDER_2_GROUP, ALEXANDER_3_GROUP,
+    ALEXANDER_4_GROUP,
   ],
   works: [
     {
@@ -595,6 +606,51 @@ export const site: ReaderSite = {
       summary: "Section 8: how the saints of the Catholic litanies took the place of the old special gods, each called " +
         "on against one ill or for one task, with an alphabetical list of saints and their patronages.",
     }, "pp. 116–122"),
+    usenerSection({
+      slug: "goetternamen-attische-sondergoetter",
+      title: "Attische",
+      english: "Attic Special Gods",
+      summary: "Section 9, the first on Greek special gods: the Attic gods of birth, nursing and growth, Καλλιγένεια, " +
+        "Κουροτρόφος and Nutrix, Damia and Auxesia, the Charites and the Horai, the daughters of Kekrops, Erichthonios " +
+        "and Erechtheus, Kekrops himself, and gods like them in other regions.",
+    }, "pp. 122–147", USENER_GREEK_GROUP),
+    usenerSection({
+      slug: "goetternamen-goettlicher-arzt",
+      title: "Der göttliche arzt",
+      english: "The Divine Physician",
+      summary: "Section 10: the healing gods, Iatros and Paian, the Elean brothers of Herakles, Cheiron, Akesidas and " +
+        "others, Medeia, and the family of Asklepios.",
+    }, "pp. 147–171", USENER_GREEK_GROUP),
+    usenerSection({
+      slug: "goetternamen-stadterhaltende-goetter",
+      title: "Stadterhaltende götter",
+      english: "Gods Who Preserve the City",
+      summary: "Section 11: the gods who keep a city safe, Sosipolis, Orthopolis and Sozon, and Alexandra.",
+    }, "pp. 172–177", USENER_GREEK_GROUP),
+    usenerSection({
+      slug: "goetternamen-licht-des-himmels",
+      title: "Das licht des himmels",
+      english: "The Light of the Sky",
+      summary: "Section 12: how the idea of the light of the sky branched out and was applied to life, its survival in " +
+        "Christianity, the times of day and ideas of space, Zeus, and the root luk- in Lykos, Lycia and the Lycians, " +
+        "the Danaoi, compounds in Λυκ- and Κυν-, the Lykeion, and Lykos as a god of the law court.",
+    }, "pp. 177–216", USENER_GREEK_GROUP),
+    usenerSection({
+      slug: "goetternamen-beinamen",
+      title: "Beinamen der götter",
+      english: "Epithets of the Gods",
+      summary: "Section 13: epithets of the great gods that were once special gods of their own, the ‘ruler’, Δέσποινα, " +
+        "Πότνια and Βασίλεια, epithets taken from places, how names of places relate to names of gods, and old special " +
+        "gods of the field surviving as epithets.",
+    }, "pp. 216–247", USENER_GREEK_GROUP),
+    usenerSection({
+      slug: "goetternamen-daemonen-und-heroen",
+      title: "Dämonen und heroen",
+      english: "Daemons and Heroes",
+      summary: "Section 14: daemons and heroes as former special gods, the animist theory, gods of the kitchen and the " +
+        "mill, of growth, of success, of averting evil and of keeping watch, Hesychos and Euphemos, gods of news and " +
+        "messages, and how widely such figures spread.",
+    }, "pp. 247–273", USENER_GREEK_GROUP),
     {
       slug: "hellenismus-vorwort",
       abbr: "Hell.² I Vorw.",
