@@ -3,10 +3,9 @@ import { exists, rename } from "node:fs/promises";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { checkedExtract, extractWiktionary, formatExtract, WIKTIONARY, WIKTIONARY_SHA } from "../../packs/lat/build/wiktionary";
-import { downloadToFile, fetchPinned } from "../../scripts/core/fetch";
+import { downloadToFile, fetchPinned, kaikkiDump } from "../../scripts/core/fetch";
 import { sha256 } from "../../scripts/core/pins";
 import { COLLECTIONS } from "./collections";
-import { CACHE } from "./common";
 import { KAIKKI_URL, SOURCES } from "./sources";
 
 if (import.meta.main) {
@@ -19,7 +18,7 @@ if (import.meta.main) {
     const lemmas = new Set<string>();
     for (const { words } of COLLECTIONS) for (const { lemma } of await words()) lemmas.add(lemma);
     // kaikki republishes the dump weekly, so it is kept in the cache unpinned and only read to rewrite the extract.
-    const dump = join(CACHE, "kaikki-la.jsonl");
+    const dump = kaikkiDump("Latin");
     if (force || !await exists(dump)) await downloadToFile(dump, KAIKKI_URL, { reader: "latin" });
     const text = formatExtract(await extractWiktionary(dump, lemmas));
     if (!text.trim()) throw new Error("No Latin entries extracted; refusing to replace the shared extract");

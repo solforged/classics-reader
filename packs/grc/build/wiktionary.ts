@@ -10,11 +10,10 @@
 // untagged, are left out too.
 import { exists, mkdir } from "node:fs/promises";
 import { join } from "node:path";
-import { downloadToFile } from "../../../scripts/core/fetch";
+import { downloadToFile, kaikkiDump } from "../../../scripts/core/fetch";
 import { formatEntries, parseEntries, scanKaikki, sortEntries } from "../../../scripts/core/kaikki";
 import { sha256 } from "../../../scripts/core/pins";
 import { fold } from "../spelling";
-import { GRC_CACHE } from "./sources";
 
 /** kaikki.org's dump of the English Wiktionary's Ancient Greek entries. */
 export const KAIKKI_URL = "https://kaikki.org/dictionary/Ancient%20Greek/kaikki.org-dictionary-AncientGreek.jsonl";
@@ -100,7 +99,7 @@ export const formatExtract = (entries: readonly WiktEntry[]): string => formatEn
 export const parseExtract = (text: string): WiktEntry[] => parseEntries<WiktEntry>(text);
 
 /**
- * With `rewrite`, streams kaikki's current dump into the Greek cache (it is not pinned: kaikki republishes it weekly)
+ * With `rewrite`, streams kaikki's current dump into the cache (`kaikkiDump`; not pinned: kaikki republishes it weekly)
  * and rewrites the extract from it for `keys`, the lemmas of every Ancient Greek reader (`sharedWiktionaryKeys("grc")`
  * in scripts/core/fetch.ts). Otherwise checks the extract against its pin.
  */
@@ -110,10 +109,10 @@ export async function keepWiktionary(keys: () => Promise<Iterable<string>>, rewr
     if (actual !== WIKTIONARY_SHA) throw new Error(`packs/grc/data/wiktionary.jsonl.gz: SHA-256 ${actual}, expected ${WIKTIONARY_SHA}`);
     return console.log("checked packs/grc/data/wiktionary.jsonl.gz");
   }
-  const dump = join(GRC_CACHE, "kaikki-grc.jsonl");
+  const dump = kaikkiDump("Ancient Greek");
   if (force || !await exists(dump)) {
     const size = await downloadToFile(dump, KAIKKI_URL, { reader: "greek" });
-    console.log(`fetched greek/kaikki-grc.jsonl (${size.toLocaleString()} bytes)`);
+    console.log(`fetched ${dump} (${size.toLocaleString()} bytes)`);
   }
   const text = formatExtract(await extractWiktionary(dump, await keys()));
   const gzip = Bun.gzipSync(new TextEncoder().encode(text), { level: 9 });
