@@ -5,6 +5,7 @@ import { renderTopbar, syncReadingBar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
 import {
   decorateManuscriptText,
+  ensureManuscriptCss,
   hasManuscript,
   renderColophonFigures,
   renderColophonPlate,
@@ -67,7 +68,9 @@ export async function renderWorkView(
   ]);
   const pack = await loadLanguagePack(packId || meta.langCode);
 
-  const isManuscriptReader = hasManuscript(readerId);
+  // The work's own collection may wear an edition of its own that the route did not know of (no catalogue).
+  await ensureManuscriptCss(readerId, meta.work.collection);
+  const isManuscriptReader = hasManuscript(readerId, meta.work.collection);
 
   const activeSideIds = meta.activeSideIds;
   const hasTranslation = activeSideIds.length > 1;
@@ -176,7 +179,7 @@ export async function renderWorkView(
     : [...libraryCrumbs(), { label: meta.work.title }];
 
   const titleLangAttr = /[\u0590-\u06FF]/u.test(meta.work.title) ? ` lang="${esc(pack.code)}" dir="auto"` : "";
-  const colophonFiguresHtml = isManuscriptReader ? renderColophonFigures(readerId, slug) : "";
+  const colophonFiguresHtml = isManuscriptReader ? renderColophonFigures(readerId, meta.work.collection, slug) : "";
 
   host.commit(`${renderTopbar({
     crumbs,
@@ -215,7 +218,7 @@ export async function renderWorkView(
         <div class="chunk-bar" id="load-next-bar"${loadedEnd >= meta.rowCount ? " hidden" : ""}>
           <button class="text-action" type="button" id="load-next-btn">Load more passages</button>
         </div>
-        ${isManuscriptReader ? renderExplicitTailpiece(readerId, meta.work.title) : ""}
+        ${isManuscriptReader ? renderExplicitTailpiece(readerId, meta.work.collection, meta.work.title) : ""}
 
         <div class="work-complete-bar no-print">
           <button class="rule-btn" type="button" id="mark-work-known">Mark remaining untouched words known</button>
@@ -265,7 +268,7 @@ export async function renderWorkView(
 
   applyDisplayScript(root, readerId, pack);
   markGrammar(textEl);
-  if (isManuscriptReader) decorateManuscriptText(readerId, textEl, slug);
+  if (isManuscriptReader) decorateManuscriptText(readerId, meta.work.collection, textEl, slug);
 
   const setDeskOutline = (open: boolean) => {
     outlineOpen = hasOutline && open;
@@ -608,7 +611,7 @@ export async function renderWorkView(
         applyDisplayScript(frag, readerId, pack);
         markGrammar(frag);
         textEl.append(...frag.childNodes);
-        if (isManuscriptReader) decorateManuscriptText(readerId, textEl, slug);
+        if (isManuscriptReader) decorateManuscriptText(readerId, meta.work.collection, textEl, slug);
         loadedEnd += chunk.rows.length;
         loadNextBar.hidden = loadedEnd >= meta.rowCount;
       } else if (direction === "prev" && loadedStart > 0) {
@@ -624,7 +627,7 @@ export async function renderWorkView(
         applyDisplayScript(frag, readerId, pack);
         markGrammar(frag);
         textEl.prepend(...frag.childNodes);
-        if (isManuscriptReader) decorateManuscriptText(readerId, textEl, slug);
+        if (isManuscriptReader) decorateManuscriptText(readerId, meta.work.collection, textEl, slug);
         loadedStart = prevStart;
         loadPrevBar.hidden = loadedStart === 0;
         window.scrollBy(0, document.documentElement.scrollHeight - prevHeight);
@@ -690,7 +693,7 @@ export async function renderWorkView(
       ).join("");
       applyDisplayScript(textEl, readerId, pack);
       markGrammar(textEl);
-      if (isManuscriptReader) decorateManuscriptText(readerId, textEl, slug);
+      if (isManuscriptReader) decorateManuscriptText(readerId, meta.work.collection, textEl, slug);
       loadPrevBar.hidden = loadedStart === 0;
       loadNextBar.hidden = loadedEnd >= meta.rowCount;
     }

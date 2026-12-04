@@ -1,7 +1,8 @@
-// Dante, Commedia: the whole Commedia in Italian (Petrocchi's text as UD_Italian-Old gives it, with the treebank's
+// Dante, La Commedia: the whole Commedia in Italian (Petrocchi's text as UD_Italian-Old gives it, with the treebank's
 // lemmas and morphology) beside Henry Wadsworth Longfellow's line-for-line translation, one tercet per row. Each
-// canto is a work; the three cantiche are the collections.
-import type { CollectionInfo, ReaderSite, WorkInfo } from "../../src/sites/types";
+// canto is a work; the three cantiche are the collection's home-page groups. A collection of the Italian Classics
+// reader (corpora/italian/site.ts).
+import type { Collection, WorkInfo } from "../../../src/sites/types";
 
 /**
  * Each canto's subjects as the contents of Longfellow's translation (Project Gutenberg #1004) list them: the first,
@@ -116,44 +117,23 @@ export const SUBJECTS: Readonly<Record<"inferno" | "purgatorio" | "paradiso", re
   ],
 };
 
-const COLLECTIONS: readonly (CollectionInfo & { id: keyof typeof SUBJECTS; abbr: string })[] = [
-  {
-    id: "inferno",
-    abbr: "Inf.",
-    title: "Inferno",
-    subtitle: "Hell",
-    intro: "Dante, lost in a dark wood in the spring of 1300, is led by Virgil down through the nine circles of Hell, " +
-      "where the damned suffer according to their sins, to Lucifer at the centre of the earth.",
-  },
-  {
-    id: "purgatorio",
-    abbr: "Purg.",
-    title: "Purgatorio",
-    subtitle: "Purgatory",
-    intro: "Virgil and Dante climb the mountain of Purgatory, where souls are cleansed of the seven deadly sins " +
-      "terrace by terrace, to the Earthly Paradise at its summit; there Virgil leaves Dante to Beatrice.",
-  },
-  {
-    id: "paradiso",
-    abbr: "Par.",
-    title: "Paradiso",
-    subtitle: "Paradise",
-    intro: "Beatrice leads Dante up through the nine heavens of the planets, the fixed stars and the Primum Mobile " +
-      "to the Empyrean, where Saint Bernard prays to the Virgin for his vision of God.",
-  },
+const CANTICHE: readonly { id: keyof typeof SUBJECTS; abbr: string; title: string }[] = [
+  { id: "inferno", abbr: "Inf.", title: "Inferno" },
+  { id: "purgatorio", abbr: "Purg.", title: "Purgatorio" },
+  { id: "paradiso", abbr: "Par.", title: "Paradiso" },
 ];
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI",
   "XVII", "XVIII", "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV", "XXV", "XXVI", "XXVII", "XXVIII", "XXIX", "XXX",
   "XXXI", "XXXII", "XXXIII", "XXXIV"];
 
-const works: WorkInfo[] = COLLECTIONS.flatMap(({ id, abbr, title }) => SUBJECTS[id].map(([english, rest], i): WorkInfo => ({
+const works: WorkInfo[] = CANTICHE.flatMap(({ id, abbr, title }) => SUBJECTS[id].map(([english, rest], i): WorkInfo => ({
   slug: `${id}-${i + 1}`,
   abbr: `${abbr} ${i + 1}`,
   title: `${title} ${ROMAN[i]}`,
   english,
   summary: rest || `${english}.`,
-  collection: id,
+  collection: "dante",
   group: title,
   levels: [{ name: "Canto" }, { name: "Line" }],
   sources: {
@@ -162,31 +142,20 @@ const works: WorkInfo[] = COLLECTIONS.flatMap(({ id, abbr, title }) => SUBJECTS[
   },
 })));
 
-export const site: ReaderSite = {
-  id: "dante",
-  name: "Dante, Commedia",
-  shortName: "Dante",
-  eyebrow: "La Commedia · Inferno · Purgatorio · Paradiso",
-  lede: "The Divine Comedy in Dante’s Florentine, tercet by tercet, with Henry Wadsworth Longfellow’s translation " +
-    "beside it line for line. Click any Italian word for its lemma, grammar and dictionary entries, and any name " +
-    "for Paget Toynbee’s account of it.",
+export const dante: Collection = {
+  info: {
+    id: "dante",
+    title: "Dante Alighieri",
+    subtitle: "La Commedia · Inferno · Purgatorio · Paradiso",
+    notes: { credit: "Henry Wadsworth Longfellow, The Divine Comedy of Dante Alighieri (1867).", introLabel: "About this canto" },
+    sourceNotes: {},
+  },
+  groups: CANTICHE.map(({ title }) => title),
+  works,
   credits: "Italian text and annotation: UD_Italian-Old (Claudia Corbetta, Marco Passarotti, Flavio Massimiliano " +
     "Cecchini, Giovanni Moretti), from the DanteSearch corpus (University of Pisa), as released in Universal " +
-    'Dependencies 2.18, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>: this reader’s ' +
+    'Dependencies 2.18, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>: the Commedia’s ' +
     "Italian data may be reused only under the same licence. The text is Giorgio Petrocchi’s (1966–67). English: Henry " +
-    "Wadsworth Longfellow’s translation (1867), public domain, via Project Gutenberg. Dictionaries: Wiktionary (via " +
-    'kaikki.org), <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, and Paget Toynbee, ' +
+    "Wadsworth Longfellow’s translation (1867), public domain, via Project Gutenberg. Names: Paget Toynbee, " +
     "<i>A Concise Dictionary of Proper Names and Notable Matters in the Works of Dante</i> (1914), public domain.",
-  corpus: "the Commedia",
-  searchHint: "Accents, apostrophes and capitals are optional: <i>perche</i> finds <i>perché</i>, <i>chi</i> " +
-    "finds <i>ch’i’</i>.",
-  searchPlaceholder: "e.g. selva oscura, Beatrice, love",
-  countNote: "Counts use the treebank’s lemmas, which are modern Italian citation forms (<i>loco</i> is counted under " +
-    "<i>luogo</i>). A written word that joins two words (<i>del</i> = <i>di</i> + <i>il</i>) counts once for each.",
-  sides: [{ id: "it", role: "source", label: "Italian" }, { id: "en", role: "translation", label: "English", lang: "en" }],
-  collections: COLLECTIONS.map(({ abbr: _, ...collection }) => collection),
-  groups: COLLECTIONS.map(({ title }) => title),
-  works,
-  sourceNotes: {},
-  notes: { credit: "Henry Wadsworth Longfellow, The Divine Comedy of Dante Alighieri (1867).", introLabel: "About this canto" },
 };

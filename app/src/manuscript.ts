@@ -4,19 +4,31 @@ import { renderHistoricalFigureHtml } from "./manuscript/helpers";
 import type { ContentsGroupSpec, EditionVisuals, PlateSpec } from "./manuscript/types";
 import { esc, escInlineHtml } from "./render";
 
-interface ReaderEntryMeta {
+/** One edition's look: how it counts a reader's works and how its visuals load. */
+interface EditionMeta {
   unitLabel: string;
   load: () => Promise<EditionVisuals>;
 }
 
+/**
+ * A reader wears one edition on every page, or, with `collections`, one edition for each of its collections (a
+ * collection without one has no manuscript look, nor has the reader's own page). One page wears one theme, so such a
+ * reader's collections have pages of their own (hasCollectionEditions).
+ */
+type ReaderEntryMeta = EditionMeta | { collections: Readonly<Record<string, EditionMeta>> };
+
 const READER_META: Readonly<Record<string, ReaderEntryMeta>> = {
-  dante: {
-    unitLabel: "canto",
-    load: async () => (await import("./manuscript/dante")).danteEdition,
-  },
-  machiavelli: {
-    unitLabel: "work",
-    load: async () => (await import("./manuscript/machiavelli")).machiavelliEdition,
+  italian: {
+    collections: {
+      dante: {
+        unitLabel: "canto",
+        load: async () => (await import("./manuscript/dante")).danteEdition,
+      },
+      machiavelli: {
+        unitLabel: "work",
+        load: async () => (await import("./manuscript/machiavelli")).machiavelliEdition,
+      },
+    },
   },
   edda: {
     unitLabel: "text",
@@ -69,39 +81,59 @@ const READER_META: Readonly<Record<string, ReaderEntryMeta>> = {
 };
 
 let baseCssPromise: Promise<unknown> | undefined;
-const loadedEditions = new Map<string, EditionVisuals>();
-const loadingEditions = new Map<string, Promise<EditionVisuals>>();
+/** Loaded and loading editions, by the edition that loads them: a reader's collections may share one. */
+const loadedEditions = new Map<EditionMeta, EditionVisuals>();
+const loadingEditions = new Map<EditionMeta, Promise<EditionVisuals>>();
 
-export function hasManuscript(readerId: string | undefined): boolean {
-  return Boolean(readerId && Object.hasOwn(READER_META, readerId));
+/** The edition a page of the reader's collection wears, if it wears one. */
+function editionMeta(readerId: string | undefined, collectionId: string | undefined): EditionMeta | undefined {
+  if (!readerId || !Object.hasOwn(READER_META, readerId)) return undefined;
+  const entry = READER_META[readerId]!;
+  if (!("collections" in entry)) return entry;
+  return collectionId !== undefined && Object.hasOwn(entry.collections, collectionId) ? entry.collections[collectionId] : undefined;
+}
+
+/** The loaded edition of a page of the reader's collection (ensureManuscriptCss loads it). */
+function loadedEdition(readerId: string | undefined, collectionId: string | undefined): EditionVisuals | undefined {
+  const meta = editionMeta(readerId, collectionId);
+  return meta && loadedEditions.get(meta);
+}
+
+/** Whether the reader's collections wear editions of their own, and the reader's own page none. */
+export function hasCollectionEditions(readerId: string | undefined): boolean {
+  return Boolean(readerId && Object.hasOwn(READER_META, readerId) && "collections" in READER_META[readerId]!);
+}
+
+export function hasManuscript(readerId: string | undefined, collectionId?: string): boolean {
+  return editionMeta(readerId, collectionId) !== undefined;
 }
 
 /** Lazy-loads manuscript-base.css, the tradition's stylesheet, and its edition visual module in parallel. */
-export function ensureManuscriptCss(readerId: string | undefined): Promise<unknown> | null {
-  if (!readerId || !Object.hasOwn(READER_META, readerId)) return null;
-  const cached = loadedEditions.get(readerId);
+export function ensureManuscriptCss(readerId: string | undefined, collectionId?: string): Promise<unknown> | null {
+  const meta = editionMeta(readerId, collectionId);
+  if (!meta) return null;
+  const cached = loadedEditions.get(meta);
   if (cached) return Promise.resolve(cached);
 
-  let pending = loadingEditions.get(readerId);
+  let pending = loadingEditions.get(meta);
   if (!pending) {
-    const meta = READER_META[readerId]!;
     baseCssPromise ??= import("./manuscript-base.css");
     pending = Promise.all([baseCssPromise, meta.load()]).then(async ([, ed]) => {
       await ed.loadCss();
-      loadedEditions.set(readerId, ed);
+      loadedEditions.set(meta, ed);
       return ed;
     });
-    loadingEditions.set(readerId, pending);
+    loadingEditions.set(meta, pending);
   }
   return pending;
 }
 
-export function manuscriptUnitLabel(readerId: string | undefined): string {
-  return (readerId && READER_META[readerId]?.unitLabel) || "work";
+export function manuscriptUnitLabel(readerId: string | undefined, collectionId?: string): string {
+  return editionMeta(readerId, collectionId)?.unitLabel ?? "work";
 }
 
 export function manuscriptSectionAttr(readerId: string | undefined, collectionId: string, sectionOverride?: string): string {
-  const ed = readerId ? loadedEditions.get(readerId) : undefined;
+  const ed = loadedEdition(readerId, collectionId);
   if (!ed) return "";
   const val = sectionOverride ?? ed.resolveSection(collectionId, collectionId);
   return ` data-${ed.sectionAttr}="${esc(val)}"`;
@@ -111,12 +143,12 @@ export function manuscriptGroupsForCollection(
   readerId: string | undefined,
   collectionId: string,
 ): readonly ContentsGroupSpec[] | undefined {
-  return readerId ? loadedEditions.get(readerId)?.groupsForCollection?.(collectionId) : undefined;
+  return loadedEdition(readerId, collectionId)?.groupsForCollection?.(collectionId);
 }
 
 export function applyManuscriptAttrs(readerId: string | undefined, collectionId?: string, workSlug?: string): void {
   const html = document.documentElement;
-  const ed = readerId ? loadedEditions.get(readerId) : undefined;
+  const ed = loadedEdition(readerId, collectionId);
   delete html.dataset.cantica;
   delete html.dataset.realm;
   if (ed) {
@@ -140,7 +172,7 @@ function plateFrameClasses(plate: PlateSpec, extra = ""): string {
 
 /** Framed bookplate vignette for a work colophon. */
 export function renderColophonPlate(readerId: string | undefined, collectionId?: string, workSlug?: string): string {
-  const art = readerId ? loadedEditions.get(readerId)?.plateForWork(collectionId, workSlug) : undefined;
+  const art = loadedEdition(readerId, collectionId)?.plateForWork(collectionId, workSlug);
   if (!art) return "";
   return `<figure class="${plateFrameClasses(art)}">
     <button type="button" class="ms-plate-btn" aria-label="Enlarge plate: ${esc(art.rubric)}"
@@ -151,8 +183,8 @@ export function renderColophonPlate(readerId: string | undefined, collectionId?:
 }
 
 /** Expandable historical figures surfaced in the work colophon. */
-export function renderColophonFigures(readerId: string | undefined, workSlug: string): string {
-  const figs = (readerId ? loadedEditions.get(readerId)?.figuresForWork?.(workSlug) : undefined)
+export function renderColophonFigures(readerId: string | undefined, collectionId: string | undefined, workSlug: string): string {
+  const figs = loadedEdition(readerId, collectionId)?.figuresForWork?.(workSlug)
     ?.filter((f) => f.inColophon);
   if (!figs?.length) return "";
   return `<div class="work-colophon-figures no-print">${figs.map((f) => renderHistoricalFigureHtml(f, false)).join("")}</div>`;
@@ -161,14 +193,16 @@ export function renderColophonFigures(readerId: string | undefined, workSlug: st
 /** Shared illuminated banner used for collection headers and thematic work groups on #/<reader>. */
 export function renderPlateBanner(
   readerId: string | undefined,
+  collectionId: string | undefined,
   art: PlateSpec | undefined,
   section: string,
   intro?: string,
   isGroup = false,
 ): string {
-  const ed = readerId ? loadedEditions.get(readerId) : undefined;
+  const ed = loadedEdition(readerId, collectionId);
   if (!ed || !art) return "";
-  const bodyHtml = intro ? escInlineHtml(intro) : art.blurb ? esc(art.blurb) : "";
+  const text = intro || art.blurb;
+  const bodyHtml = text ? escInlineHtml(text) : "";
   return `<div class="ms-only ms-cantica-plate${isGroup ? " is-group" : ""}" data-${ed.sectionAttr}="${esc(section)}">
     <figure class="${plateFrameClasses(art, "ms-cantica-woodcut")}">
       <button type="button" class="ms-plate-btn" aria-label="Enlarge plate: ${esc(art.rubric)}"
@@ -185,28 +219,27 @@ export function renderPlateBanner(
 
 /** Illuminated collection plate shown on #/<reader> above a collection's contents. */
 export function renderCollectionPlate(readerId: string | undefined, collectionId: string, intro: string | undefined): string {
-  const ed = readerId ? loadedEditions.get(readerId) : undefined;
+  const ed = loadedEdition(readerId, collectionId);
   if (!ed) return "";
-  return renderPlateBanner(readerId, ed.plateForCollection(collectionId), ed.resolveSection(collectionId, collectionId), intro);
+  return renderPlateBanner(readerId, collectionId, ed.plateForCollection(collectionId), ed.resolveSection(collectionId, collectionId), intro);
 }
 
 /** Subtle inline SVG folio ornament separating the colophon from the opening text. */
 export function renderManuscriptDivider(readerId: string | undefined, collectionId?: string, workSlug?: string): string {
-  const ed = readerId ? loadedEditions.get(readerId) : undefined;
+  const ed = loadedEdition(readerId, collectionId);
   if (!ed) return "";
   return ed.renderDivider(ed.resolveSection(collectionId, workSlug));
 }
 
 /** Delicate folio explicit / puṣpikā finial at the bottom of a work. */
-export function renderExplicitTailpiece(readerId: string | undefined, workTitle: string): string {
-  const ed = readerId ? loadedEditions.get(readerId) : undefined;
+export function renderExplicitTailpiece(readerId: string | undefined, collectionId: string | undefined, workTitle: string): string {
+  const ed = loadedEdition(readerId, collectionId);
   return ed ? ed.renderTailpiece(workTitle) : "";
 }
 
 /** Applies opening text ornaments and injects inline expandable historical figures anchored to rendered citations. */
-export function decorateManuscriptText(readerId: string | undefined, textEl: HTMLElement, workSlug?: string): void {
-  if (!readerId) return;
-  const ed = loadedEditions.get(readerId);
+export function decorateManuscriptText(readerId: string | undefined, collectionId: string | undefined, textEl: HTMLElement, workSlug?: string): void {
+  const ed = loadedEdition(readerId, collectionId);
   if (!ed) return;
   ed.decorateText?.(textEl);
   if (!workSlug || !ed.figuresForWork) return;

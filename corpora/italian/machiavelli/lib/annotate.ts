@@ -1,9 +1,9 @@
 // What the Machiavelli works share when their CoNLL-U becomes pieces and analyses: the Wiktionary lookup that measures
 // each lemma's coverage, the morphology conversion (lib/morph.ts), and exception-table bookkeeping. Figures are kept
 // per work, and lemma classes together, because one dictionary serves the corpus.
-import type { Wiktionary } from "../../../packs/ita/build/wiktionary";
-import type { AnalysisTable } from "../../../scripts/core/analyses";
-import type { Analysis, Piece } from "../../../scripts/core/types";
+import type { Wiktionary } from "../../../../packs/ita/build/wiktionary";
+import type { AnalysisTable } from "../../../../scripts/core/analyses";
+import type { Analysis, Piece } from "../../../../scripts/core/types";
 import { LEMMA_FIXES } from "../alignment";
 import type { Sentence, Token } from "./conllu";
 import { toPackMorph, type MorphStats } from "./morph";

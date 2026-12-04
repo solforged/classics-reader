@@ -18,6 +18,7 @@ export interface PlateSpec {
   src: string;
   alt: string;
   rubric: string;
+  /** Text under the rubric where the plate heads a collection or group (inline HTML: `<i>` and `<em>` only). */
   blurb?: string;
   /** Frame treatment around the monochrome engraving (defaults to "ruled"). */
   frame?: "ruled" | "medallion" | "unframed";

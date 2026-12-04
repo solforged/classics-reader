@@ -31,7 +31,7 @@ const PLATES = {
     src: machDiscorsi1,
     alt: "Cinquecento Renaissance engraving of a symmetrical Roman Forum colonnade and civic Rostra framed by fasces and balanced scales of civic law",
     rubric: "Discorsi sopra la prima deca di Tito Livio",
-    blurb: "Book I examines Rome’s domestic foundations, the strife of Senate and plebs, civic religion, and republican institutions.",
+    blurb: "<i>Discorsi sopra la prima deca di Tito Livio</i>: Machiavelli’s discourses on the first ten books of Livy’s history of Rome, written in the 1510s and printed in 1531, after his death. Book I is what Rome did within the city, Book II how it grew its empire, Book III how single men made it great. The Italian is Mario Martelli’s text; the English is Ninian Hill Thomson’s translation of 1883, which leaves out the dedication.",
   },
   discorsi2: {
     src: machDiscorsi2,
@@ -113,10 +113,10 @@ const ARTE_FIGURES: readonly HistoricalFigureSpec[] = [
   },
 ];
 
-function resolveMachiavelliSection(col?: string, slug?: string): "principe" | "arte" | "discorsi" | "index" {
+function resolveMachiavelliSection(_col?: string, slug?: string): "principe" | "arte" | "discorsi" | "index" {
   if (slug === "arte-della-guerra") return "arte";
-  if (col === "discorsi" || slug?.startsWith("discorsi")) return "discorsi";
-  if (slug === "principe" || col === "machiavelli") return "principe";
+  if (slug?.startsWith("discorsi")) return "discorsi";
+  if (slug === "principe") return "principe";
   return "index";
 }
 
@@ -167,11 +167,8 @@ export const machiavelliEdition: EditionVisuals = {
     if (slug?.startsWith("discorsi")) return PLATES.discorsi1;
     return undefined;
   },
-  plateForCollection: (col) => {
-    if (col === "machiavelli") return PLATES.principe;
-    if (col === "discorsi") return PLATES.discorsi1;
-    return undefined;
-  },
+  // The plates head the collection's groups.
+  plateForCollection: () => undefined,
   groupsForCollection: (col) => (col === "machiavelli"
     ? [
         {
@@ -187,6 +184,13 @@ export const machiavelliEdition: EditionVisuals = {
           section: "arte",
           match: (slug) => slug === "arte-della-guerra",
           plate: PLATES.arte,
+        },
+        {
+          id: "discorsi",
+          title: "Discorsi",
+          section: "discorsi",
+          match: (slug) => slug.startsWith("discorsi"),
+          plate: PLATES.discorsi1,
         },
       ]
     : undefined),

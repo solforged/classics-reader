@@ -1,5 +1,5 @@
-// Pinned sources for the Machiavelli edition. Downloads are checked against their SHA-256; fetch.ts keeps what the
-// build reads under .cache/sources/machiavelli. The morphology is not downloaded for either work: the CoNLL-U is
+// Pinned sources for the Machiavelli collection. Downloads are checked against their SHA-256; fetch.ts keeps what the
+// build reads under .cache/sources/italian/machiavelli. The morphology is not downloaded for either work: the CoNLL-U is
 // checked into data/ (the tagger is a service, and a build must not depend on it).
 //
 // Morphology: UDPipe 2, model italian-isdt-ud-2.17-251125, whose output the service marks CC BY-NC-SA. The CoNLL-U
@@ -32,8 +32,6 @@
 // that the 239 Page: revisions of data/arte/wikisource.json give after the apparatus is stripped (running heads,
 // catchwords, speaker labels moved to metadata, footnotes moved to data/arte/notes/); the hand-checked sentence
 // alignment is data/arte/alignment/. All of it is pinned by hash below.
-//
-// Wiktionary's Italian entries (CC BY-SA 4.0 and GFDL), the same kaikki.org capture the Commedia edition pins.
 import textManifest from "./data/text-manifest.json";
 import wikisource from "./data/arte/wikisource.json";
 import type { ArteBook } from "./lib/liberliber";
@@ -41,13 +39,7 @@ import type { ArteBook } from "./lib/liberliber";
 export const MODEL = "italian-isdt-ud-2.17-251125";
 export const MODEL_SERVICE = "https://lindat.mff.cuni.cz/services/udpipe/";
 
-/** The Commedia edition's kaikki.org capture. One dump serves both Italian readers. */
-export const KAIKKI: readonly [url: string, sha: string] = [
-  "https://web.archive.org/web/20250621125649id_/https://kaikki.org/dictionary/Italian/kaikki.org-dictionary-Italian.jsonl",
-  "f89847fdfa315aa414580be949e2c0c10c77281b3d2c17f66c5e64bacbf69dbf",
-];
-
-/** What fetch.ts derives, under .cache/sources/machiavelli. */
+/** What fetch.ts derives, under .cache/sources/italian/machiavelli. */
 export const DERIVED = {
   /**
    * Wiktionary entries whose headword matches an annotation lemma, and the entries those redirect to, with their

@@ -8,8 +8,8 @@
 //                                             the pack already calls that a past participle.
 //   Tense=Imp               left as it is       the pack already labels it imperfect
 //   ExtPos, Typo, Polarity  dropped             no pack label, and nothing the word panel shows
-import { describeMorph } from "../../../packs/ita/morph";
-import { formatMorph, parseMorph } from "../../../src/lib/morph";
+import { describeMorph } from "../../../../packs/ita/morph";
+import { formatMorph, parseMorph } from "../../../../src/lib/morph";
 
 const DROPPED: Record<string, true> = { ExtPos: true, Typo: true, Polarity: true };
 

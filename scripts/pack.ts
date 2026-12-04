@@ -6,7 +6,7 @@
 //
 // Usage:
 //   bun run pack                        pack every reader whose generated/<id>/ exists
-//   bun run pack edda machiavelli       pack only the named readers
+//   bun run pack edda italian           pack only the named readers
 //   bun run pack --write-db             also hydrate local .db files alongside .pack.zst (for inspection/debugging)
 //   bun run pack --out dir              write packs to a custom directory (default: dist/packs)
 import { existsSync } from "node:fs";

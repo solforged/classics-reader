@@ -714,9 +714,12 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
   const groupsOpen = !matchMedia("(max-width: 900px)").matches;
 
   const multiCol = !page && sections.length > 1;
-  const isManuscriptReader = hasManuscript(readerId);
-  const unitLabel = manuscriptUnitLabel(readerId);
-  const countLabel = (n: number) => `${n.toLocaleString("en")} ${unitLabel}${n === 1 ? "" : "s"}`;
+  const isManuscriptReader = hasManuscript(readerId, page?.id);
+  /** A count of works in the unit the collection's edition names them by (a page's own, else the reader's). */
+  const countLabel = (n: number, collectionId = page?.id) => {
+    const unitLabel = manuscriptUnitLabel(readerId, collectionId);
+    return `${n.toLocaleString("en")} ${unitLabel}${n === 1 ? "" : "s"}`;
+  };
   const totalWorksCount = sections.reduce((n, s) => n + s.works.length, 0);
   const totalLemmasCount = home?.vocab.totalLemmas ?? catalogReader?.lemmas ?? 0;
 
@@ -736,7 +739,7 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
     const sub = sec.subtitle || sec.works.slice(0, 2).map((w) => compactWorkTitle(w.title, w.english)).join(", ");
     return `<li class="cat-item"><a class="cat-row" href="${collectionHash(readerId, sec.id)}">
       <span class="cat-head">
-        <span class="cat-lang">${countLabel(sec.works.length)}</span>
+        <span class="cat-lang">${countLabel(sec.works.length, sec.id)}</span>
         <span class="cat-right">${state}</span>
       </span>
       <span class="cat-title">${esc(sec.title)}</span>
@@ -790,7 +793,7 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
         const gAttr = spec?.section ? manuscriptSectionAttr(readerId, sec.id, spec.section) : "";
         const gCount = countLabel(works.length);
         const gPlate = spec?.plate
-          ? renderPlateBanner(readerId, spec.plate, spec.section ?? sec.id, undefined, true)
+          ? renderPlateBanner(readerId, sec.id, spec.plate, spec.section ?? sec.id, undefined, true)
           : "";
         const open = groupsOpen || works.some((w) => w.progress);
         return `<details class="toc-group" id="toc-grp-${esc(sec.id)}-${esc(id)}"${gAttr}${open ? " open" : ""}>

@@ -6,18 +6,18 @@
 // first row, and the dedication's address, which has no rubric, is that heading. Ricci's sentences are placed
 // by data/alignment/<unit>.tsv. The English heading is that sentence in title case, the chapter number set off.
 import { join } from "node:path";
-import { AnalysisTable } from "../../scripts/core/analyses";
-import type { Row, SourceUnit, TextUnit, Work } from "../../scripts/core/types";
+import { AnalysisTable } from "../../../scripts/core/analyses";
+import type { Row, SourceUnit, TextUnit, Work } from "../../../scripts/core/types";
 import { PRINCE_BEAD_OVERRIDES, PRINCE_OMISSIONS } from "./alignment";
-import { readCached } from "./fetch";
+import { cached } from "../common";
 import { alignPath, cover, DATA, parseBeads, parseSentences, placeEnglish, proseBlocks, type Bead } from "./lib/align";
 import type { Annotator } from "./lib/annotate";
 import { paragraphFile, parseUnit, type Sentence } from "./lib/conllu";
 import { assertFromGutenberg } from "./lib/gutenberg";
-import { sha256 } from "../../scripts/core/pins";
+import { sha256 } from "../../../scripts/core/pins";
 import { titleCase } from "./lib/title";
 import { chapterOf, PRINCE_CONLLU_SHA, PRINCE_TEXT, PRINCE_UNITS, type PrinceUnit } from "./sources";
-import { esc } from "../../scripts/core/html";
+import { esc } from "../../../scripts/core/html";
 
 /**
  * Ricci's all-caps heading as a title (lib/title.ts). A chapter is "Chapter I. The Various Kinds…"; the dedication's
@@ -131,7 +131,7 @@ export async function buildPrince(an: Annotator): Promise<Work> {
     }
   }
 
-  assertFromGutenberg(await readCached("ricci.txt"), gutenbergParagraphs);
+  assertFromGutenberg(await cached("machiavelli", "ricci.txt"), gutenbergParagraphs);
   console.log(`principe: English sentences with no Italian sentence, shown with the paragraph before them: ${unaligned}`);
   return { slug: "principe", rows, analyses: table.list, notes: workNotes };
 }

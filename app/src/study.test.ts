@@ -196,7 +196,7 @@ describe("FTS5 query builder & snippet highlighter", () => {
 
 describe("web shell pure HTML renderers", () => {
   const site: PackedSiteMeta = {
-    id: "machiavelli",
+    id: "italian",
     name: "Machiavelli",
     shortName: "Machiavelli",
     eyebrow: "Test",
@@ -261,7 +261,7 @@ describe("web shell pure HTML renderers", () => {
 
   test("renderWordPanelBody includes morphology, vocab pills, save button, and dictionary HTML", () => {
     const html = renderWordPanelBody({
-      readerId: "machiavelli",
+      readerId: "italian",
       workSlug: "principe",
       cite: "1.1",
       tokIdx: 0,
@@ -301,7 +301,7 @@ describe("web shell pure HTML renderers", () => {
     // render toggle metadata (`data-card-id`, `data-other-cards`, `aria-pressed="true"`). A form card
     // at the same token is its own toggle and does not count as one of the word's cards.
     const savedHtml = renderWordPanelBody({
-      readerId: "machiavelli",
+      readerId: "italian",
       workSlug: "principe",
       cite: "1.1",
       tokIdx: 0,
@@ -318,9 +318,9 @@ describe("web shell pure HTML renderers", () => {
         "stato\0": { lang: "it", lemma: "stato", homograph: "", status: VOCAB_KNOWN, lookups: 1, dueAt: null, stability: null, difficulty: null, updatedAt: 1 },
       },
       cards: [
-        { id: 42, lang: "it", lemma: "stato", homograph: "", corpusId: "machiavelli", workSlug: "principe", cite: "1.1", tokIdx: 0, kind: "word", morphUd: null, userNote: null, dueAt: 1, stability: null, difficulty: null, reviewedAt: null, createdAt: 1 },
-        { id: 43, lang: "it", lemma: "stato", homograph: "", corpusId: "machiavelli", workSlug: "principe", cite: "2.3", tokIdx: 4, kind: "word", morphUd: null, userNote: null, dueAt: 1, stability: null, difficulty: null, reviewedAt: null, createdAt: 2 },
-        { id: 44, lang: "it", lemma: "stato", homograph: "", corpusId: "machiavelli", workSlug: "principe", cite: "1.1", tokIdx: 0, kind: "form", morphUd: "NOUN Gender=Masc|Number=Plur", userNote: null, dueAt: 1, stability: null, difficulty: null, reviewedAt: null, createdAt: 3 },
+        { id: 42, lang: "it", lemma: "stato", homograph: "", corpusId: "italian", workSlug: "principe", cite: "1.1", tokIdx: 0, kind: "word", morphUd: null, userNote: null, dueAt: 1, stability: null, difficulty: null, reviewedAt: null, createdAt: 1 },
+        { id: 43, lang: "it", lemma: "stato", homograph: "", corpusId: "italian", workSlug: "principe", cite: "2.3", tokIdx: 4, kind: "word", morphUd: null, userNote: null, dueAt: 1, stability: null, difficulty: null, reviewedAt: null, createdAt: 2 },
+        { id: 44, lang: "it", lemma: "stato", homograph: "", corpusId: "italian", workSlug: "principe", cite: "1.1", tokIdx: 0, kind: "form", morphUd: "NOUN Gender=Masc|Number=Plur", userNote: null, dueAt: 1, stability: null, difficulty: null, reviewedAt: null, createdAt: 3 },
       ],
     });
     expect(savedHtml).toContain('data-save-card="word" data-card-id="42" data-other-cards="1"');
@@ -329,7 +329,7 @@ describe("web shell pure HTML renderers", () => {
     expect(savedHtml).toContain("✓ Form saved");
 
     const badgedHtml = renderWordPanelBody({
-      readerId: "machiavelli",
+      readerId: "italian",
       workSlug: "principe",
       cite: "1.1",
       tokIdx: 0,
@@ -353,14 +353,14 @@ describe("web shell pure HTML renderers", () => {
   test("renderWordPanelBody renders multi-paragraph Toynbee names with clickable Commedia citations", () => {
     const danteSite: PackedSiteMeta = {
       ...site,
-      id: "dante",
+      id: "italian",
       sides: [
         { id: "it", role: "source", label: "Italian" },
         { id: "en", role: "translation", label: "English", lang: "en" },
       ],
     };
     const html = renderWordPanelBody({
-      readerId: "dante",
+      readerId: "italian",
       workSlug: "inferno-5",
       cite: "5.115",
       tokIdx: 0,
@@ -388,9 +388,9 @@ describe("web shell pure HTML renderers", () => {
     });
     expect(html).toContain('class="dict-article name-entry"');
     expect(html).not.toContain('<p class="name-gloss">');
-    expect(html).toContain('<a class="cite-ref" href="#/dante/read/inferno-5?cite=5.116">Inf. 5.116</a>');
-    expect(html).toContain('<a class="cite-ref" href="#/dante/read/purgatorio-12?cite=12.49">Purg. 12.49–51</a>');
-    expect(html).toContain('<a class="cite-ref" href="#/dante/read/paradiso-16?cite=16.112">Par. 16.112–14</a>');
+    expect(html).toContain('<a class="cite-ref" href="#/italian/read/inferno-5?cite=5.116">Inf. 5.116</a>');
+    expect(html).toContain('<a class="cite-ref" href="#/italian/read/purgatorio-12?cite=12.49">Purg. 12.49–51</a>');
+    expect(html).toContain('<a class="cite-ref" href="#/italian/read/paradiso-16?cite=16.112">Par. 16.112–14</a>');
     expect(html).toContain("<p>Second paragraph.</p>");
   });
 

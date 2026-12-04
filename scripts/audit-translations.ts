@@ -23,8 +23,8 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { load } from "cheerio";
-import { ARTE_BOOKS, ARTE_WIKISOURCE, PRINCE_UNITS } from "../corpora/machiavelli/sources";
-import { DISCORSI_SECTIONS } from "../corpora/machiavelli/discorsi-sources";
+import { ARTE_BOOKS, ARTE_WIKISOURCE, PRINCE_UNITS } from "../corpora/italian/machiavelli/sources";
+import { DISCORSI_SECTIONS } from "../corpora/italian/machiavelli/discorsi-sources";
 import { loadUnits, readEnglish, readNotes } from "../corpora/muqaddimah/lib/units";
 import { missingTerms } from "../corpora/russian-radicals/bogdanov/lib/termbase";
 import { CONLLU_SHA as BOGDANOV_CONLLU, TEKTOLOGY_CONLLU_SHA } from "../corpora/russian-radicals/bogdanov/sources";
@@ -60,8 +60,8 @@ export interface WordDiff {
   context: string;
 }
 
-const MACH_DATA = join(ROOT, "corpora", "machiavelli", "data");
-const MACH_CACHE = join(ROOT, ".cache", "sources", "machiavelli");
+const MACH_DATA = join(ROOT, "corpora", "italian", "machiavelli", "data");
+const MACH_CACHE = join(ROOT, ".cache", "sources", "italian", "machiavelli");
 const MUQ_DATA = join(ROOT, "corpora", "muqaddimah", "data");
 const FARNEWORTH_CACHE = join(MACH_CACHE, "farneworth-wikisource.json");
 
@@ -164,7 +164,7 @@ export function stripFarneworthWikitext(pages: readonly string[], book?: string)
   joined = joined
     .replace(/\{\{hws\|[^|}]*\|([^}]*)\}\}\s*\{\{hwe\|[^|}]*\|\1\}\}/gu, "$1")
     .replace(/\{\{hws\|([^|}]*)\|[^}]*\}\}\s*\{\{hwe\|([^|}]*)\|[^}]*\}\}/gu, (_, a: string, b: string) => `${a.replace(/-$/u, "")}${b}`)
-    // Keep original 1775 spelling from {{SIC|orig|corr}} as vendored in corpora/machiavelli/data/arte/en/.
+    // Keep original 1775 spelling from {{SIC|orig|corr}} as vendored in corpora/italian/machiavelli/data/arte/en/.
     .replace(/\{\{sic\|([^|}]*)\|[^}]*\}\}/giu, "$1")
     // Rejoin drop capitals (including {{di|N|fl={{sc|Fabrizio}}.}}) with their following {{uc|...}} run.
     .replace(/\{\{(?:di|dropinitial|drop initial)\|([^|}]*)(?:\|fl=\{\{sc\|[^}]+\}\}\.?)?[^}]*\}\}\s*\{\{uc\|([^}]*)\}\}/giu, "$1$2")
@@ -298,7 +298,7 @@ function auditPrince(strictCache: boolean): CheckResult {
   const start = sonIdx >= 0 ? raw.lastIndexOf("NICCOL", sonIdx) : -1;
   const end = raw.indexOf("*** END OF THE PROJECT GUTENBERG");
   if (start < 0 || end < 0) {
-    errors.push("Could not locate body boundaries in .cache/sources/machiavelli/ricci.txt");
+    errors.push("Could not locate body boundaries in .cache/sources/italian/machiavelli/ricci.txt");
   } else {
     const upWords = normalizeWords(raw.slice(start, end));
     // Strip the single "THE PRINCE" book title between the dedication and Chapter I, and trailing "THE END".
@@ -380,7 +380,7 @@ function auditDiscorsi(strictCache: boolean): CheckResult {
   const start = prefaceBody >= 0 ? raw.lastIndexOf("PREFACE", prefaceBody) : -1;
   const end = raw.indexOf("*** END OF THE PROJECT GUTENBERG");
   if (start < 0 || end < 0) {
-    errors.push("Could not locate body boundaries in .cache/sources/machiavelli/thomson.txt");
+    errors.push("Could not locate body boundaries in .cache/sources/italian/machiavelli/thomson.txt");
   } else {
     const upWords = normalizeWords(raw.slice(start, end));
     // Verify and strip each of Thomson's 17 vendored footnotes from the upstream stream.
