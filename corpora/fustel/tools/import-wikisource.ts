@@ -240,6 +240,100 @@ const CHAPTERS: readonly ChapterSpec[] = [
     headFr: "Chapitre XVII — Les anciens ignoraient la liberté",
     headEn: "Chapter XVII — The Ancients Knew Nothing of Individual Liberty",
   },
+  {
+    slug: "book4-ch1",
+    page: "La Cité antique, 1864/Livre IV/Chapitre I",
+    headFr: "Chapitre I — Patriciens et clients",
+    headEn: "Chapter I — Patricians and Clients",
+  },
+  {
+    slug: "book4-ch2",
+    page: "La Cité antique, 1864/Livre IV/Chapitre II",
+    headFr: "Chapitre II — Les plébéiens",
+    headEn: "Chapter II — The Plebeians",
+  },
+  {
+    slug: "book4-ch3",
+    page: "La Cité antique, 1864/Livre IV/Chapitre III",
+    headFr: "Chapitre III — Première révolution",
+    headEn: "Chapter III — First Revolution",
+    subheads: {
+      "1": ["1° L’autorité politique est enlevée aux rois", "1. Political Authority Is Taken Away from the Kings"],
+      "2": ["2° Histoire de cette révolution à Sparte", "2. History of This Revolution at Sparta"],
+      "3": ["3° Même révolution à Athènes", "3. The Same Revolution at Athens"],
+      "4": ["4° Même révolution à Rome", "4. The Same Revolution at Rome"],
+    },
+  },
+  {
+    slug: "book4-ch4",
+    page: "La Cité antique, 1864/Livre IV/Chapitre IV",
+    headFr: "Chapitre IV — L’aristocratie gouverne les cités",
+    headEn: "Chapter IV — The Aristocracy Governs the Cities",
+  },
+  {
+    slug: "book4-ch5",
+    page: "La Cité antique, 1864/Livre IV/Chapitre V",
+    headFr: "Chapitre V — Changements dans la constitution de la famille ; le droit d’aînesse disparaît ; la gens se démembre",
+    headEn: "Chapter V — Changes in the Constitution of the Family; Primogeniture Disappears; the Gens Breaks Up",
+  },
+  {
+    slug: "book4-ch6",
+    page: "La Cité antique, 1864/Livre IV/Chapitre VI",
+    headFr: "Chapitre VI — Les clients s’affranchissent",
+    headEn: "Chapter VI — The Clients Free Themselves",
+    subheads: {
+      "1": ["1° Ce que c’était d’abord que la clientèle et comment elle s’est transformée", "1. What Clientage Originally Was and How It Changed"],
+      "2": ["2° La clientèle disparaît à Athènes : œuvre de Solon", "2. Clientage Disappears at Athens: The Work of Solon"],
+      "3": ["3° Transformation de la clientèle à Rome", "3. Transformation of Clientage at Rome"],
+    },
+  },
+  {
+    slug: "book4-ch7",
+    page: "La Cité antique, 1864/Livre IV/Chapitre VII",
+    headFr: "Chapitre VII — La plèbe entre dans la cité",
+    headEn: "Chapter VII — The Plebs Enters the City",
+    subheads: {
+      "1": ["1° Histoire générale de cette révolution", "1. General History of This Revolution"],
+      "2": ["2° Histoire de cette révolution à Athènes", "2. History of This Revolution at Athens"],
+      "3": ["3° Histoire de cette révolution à Rome", "3. History of This Revolution at Rome"],
+    },
+  },
+  {
+    slug: "book4-ch8",
+    page: "La Cité antique, 1864/Livre IV/Chapitre VIII",
+    headFr: "Chapitre VIII — Changements dans le droit privé ; le code des Douze-Tables ; le code de Solon",
+    headEn: "Chapter VIII — Changes in Private Law; the Code of the Twelve Tables; the Code of Solon",
+  },
+  {
+    slug: "book4-ch9",
+    page: "La Cité antique, 1864/Livre IV/Chapitre IX",
+    headFr: "Chapitre IX — Nouveau principe de gouvernement ; l’intérêt public et le suffrage",
+    headEn: "Chapter IX — A New Principle of Government: Public Interest and Suffrage",
+  },
+  {
+    slug: "book4-ch10",
+    page: "La Cité antique, 1864/Livre IV/Chapitre X",
+    headFr: "Chapitre X — Une aristocratie de richesse essaie de se constituer ; établissement de la démocratie",
+    headEn: "Chapter X — An Aristocracy of Wealth Tries to Establish Itself; Rise of Democracy",
+  },
+  {
+    slug: "book4-ch11",
+    page: "La Cité antique, 1864/Livre IV/Chapitre XI",
+    headFr: "Chapitre XI — Règles du gouvernement démocratique ; exemple de la démocratie athénienne",
+    headEn: "Chapter XI — Rules of Democratic Government: The Example of Athenian Democracy",
+  },
+  {
+    slug: "book4-ch12",
+    page: "La Cité antique, 1864/Livre IV/Chapitre XII",
+    headFr: "Chapitre XII — Riches et pauvres ; la démocratie périt ; les tyrans populaires",
+    headEn: "Chapter XII — Rich and Poor; Democracy Perishes; Popular Tyrants",
+  },
+  {
+    slug: "book4-ch13",
+    page: "La Cité antique, 1864/Livre IV/Chapitre XIII",
+    headFr: "Chapitre XIII — Révolutions de Sparte",
+    headEn: "Chapter XIII — Revolutions of Sparta",
+  },
 ];
 
 const DATA = join(import.meta.dir, "..", "data");

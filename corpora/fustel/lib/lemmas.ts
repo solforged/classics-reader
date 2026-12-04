@@ -14,6 +14,7 @@ const LEMMA_REPAIRS: Readonly<Record<string, string>> = {
   mœur: "mœurs",
   mâne: "mânes",
   Lares: "Lare",
+  Lar: "Lare",
   pénate: "Pénates",
   Penates: "Pénates",
   penates: "Pénates",
@@ -168,16 +169,102 @@ const LEMMA_REPAIRS: Readonly<Record<string, string>> = {
   tîntir: "tenir",
   avire: "aviser",
   mundu: "mundus",
+  patre: "patres",
+  spartiat: "spartiate",
+  accroîtrt: "accroître",
+  "magisrats-prêtre": "magistrat-prêtre",
+  apparter: "appartenir",
+  dispartr: "disparaître",
+  Laconiens: "laconien",
+  Hilotes: "hilote",
+  Néodamodes: "néodamode",
+  Mothaces: "mothace",
+  Épeunactes: "épeunacte",
+  Eupatrides: "eupatride",
+  Thètes: "thète",
+  Génies: "génie",
+  Sabins: "sabin",
+  Samnites: "samnite",
+  Véiens: "véien",
+  Messéniens: "messénien",
+  Albains: "albain",
+  Platéens: "Platéen",
+  fussion: "être",
+  jouître: "jouir",
+  rege: "reges",
+  "voyons-nour": "voir",
+  "guerriers-prêtre": "guerrier-prêtre",
+  dévoluer: "dévolu",
+  complétérer: "compléter",
+  possédérer: "posséder",
+  plure: "plaire",
+  "connut-eller": "connaître",
+  conquire: "conquérir",
+  eupatrid: "eupatride",
+  "très-préci": "précis",
+  curiat: "curiate",
+  souvenir1: "souvenir",
+  dérire: "dériver",
+  sentître: "sentir",
+  grandre: "grandir",
+  celere: "celeres",
+  transmîttre: "transmettre",
+  gémettre: "gémir",
+  boir: "boire",
+  rier: "rire",
+  annonçer: "annoncer",
+  êutre: "émouvoir",
+  partageer: "partager",
+  irréfléchir: "irréfléchi",
+  protégérer: "protéger",
+  dissolver: "dissoudre",
+  fondâer: "fonder",
+  exclre: "exclure",
+  sûvre: "savoir",
+  sût: "savoir",
+  étendître: "étendre",
+  choisître: "choisir",
+  "avez-voir": "avoir",
+  "année-là": "année",
+  émuer: "émouvoir",
+  différâr: "différer",
+  sacrifiâer: "sacrifier",
+  interromper: "interrompre",
+  parurir: "paraître",
+  elui: "être",
+  focer: "forcer",
+  elel: "elle",
+  dusser: "devoir",
+  nuisîre: "nuire",
+  commît: "commettre",
+  tapageux: "tapageur",
+  ralentîtr: "ralentir",
+  donnasser: "donner",
+  unître: "unir",
+  ASsurât: "assurer",
+  effaçer: "effacer",
+  enduisir: "enduire",
+  vouvoir: "vouloir",
+  "gens-là": "gens",
+  avouâr: "avouer",
+  effréner: "effréné",
+  accomplîre: "accomplir",
+  brire: "briser",
+  répandir: "répandre",
+  vainquir: "vaincre",
+  fir: "faire",
 };
 
 /** 1864 spelling → modern Wiktionary headword (folded keys). */
 const MODERN_SPELLINGS: Readonly<Record<string, string>> = {
   complétement: "complètement",
+  avénement: "avènement",
   privilége: "privilège",
   cortége: "cortège",
   sacrilége: "sacrilège",
   collége: "collège",
   chorége: "chorège",
+  stratége: "stratège",
   siége: "siège",
   emblême: "emblème",
   poëte: "poète",
@@ -194,22 +281,29 @@ const LATIN_TOKENS = new Set([
   "manesque", "dii", "quisque", "gignere", "genitor", "genus", "prœnomen",
   "dum", "conderet", "aut", "multa", "considere", "sedem", "patriis",
   "obstant", "tantæ", "inveniunt", "spondeo", "pro", "aris", "removisse", "deos",
+  "exstitit", "incipiunt", "per", "rege",
 ]);
 
 /** Unambiguous 3rd-person imperfect subjunctive forms that UD_French-GSD (trained on journalism) mislabels. */
 const IMPERFECT_SUBJ_3SG = new Set([
-  "fût", "eût", "pût", "dût", "bût", "vînt", "tînt", "entretînt", "fît", "mît", "prît", "crût",
-  "reçût", "conçût", "répondît", "prétendît", "perdît", "réunît", "suffît", "éteignît", "permît",
+  "fût", "eût", "pût", "dût", "bût", "sût", "vînt", "devînt", "tînt", "appartînt", "entretînt",
+  "fît", "mît", "commît", "transmît", "prît", "crût", "parût", "disparût", "voulût",
+  "reçût", "conçût", "répondît", "prétendît", "perdît", "étendît", "réunît", "unît", "suffît",
+  "jouît", "sentît", "choisît", "produisît", "nuisît", "ralentît", "accomplît", "éteignît", "permît",
   "mangeât", "passât", "participât", "restât", "trouvât", "touchât", "séparât", "laissât",
   "préférât", "existât", "conférât", "commandât", "osât", "arrivât", "portât", "payât",
   "arrêtât", "continuât", "adoptât", "adressât", "allât", "avisât", "changeât", "confirmât",
   "emportât", "entrât", "glissât", "possédât", "propageât", "protégeât", "recommençât",
   "représentât", "succédât", "usât", "veillât", "votât",
+  "abusât", "éprouvât", "dérivât", "partageât", "donnât", "fondât", "ramenât", "attachât",
+  "convoquât", "différât", "sacrifiât", "forçât", "demandât", "montrât", "élevât", "assurât",
+  "avouât", "brisât",
 ]);
 const IMPERFECT_SUBJ_3PL = new Set([
-  "fussent", "fusent", "eussent", "pussent", "rencontrassent", "adressassent", "offrissent",
-  "assurassent", "attestassent", "découvrissent", "existassent", "figurassent", "occupassent",
-  "permissent", "prissent", "restassent", "sortissent", "tombassent", "veillassent",
+  "fussent", "fusent", "eussent", "pussent", "dussent", "fissent", "rencontrassent",
+  "adressassent", "offrissent", "assurassent", "attestassent", "découvrissent", "existassent",
+  "figurassent", "occupassent", "permissent", "prissent", "restassent", "sortissent",
+  "tombassent", "veillassent", "donnassent",
 ]);
 
 /** Section-marker Roman numerals tagged NUM by UDPipe (kept readable without requiring a dictionary entry). */
@@ -217,7 +311,7 @@ const ROMAN_SECTION_NUMS = new Set(["I", "II", "III"]);
 
 export function normalizeLemma(lemma: string, form: string): string {
   const lower = form.toLowerCase();
-  // 1864 Durand edition prints "fusent comptés" (I.2.3) and "les disposions" (II.7.11).
+  // 1864 Durand edition prints "fusent comptés" (I.2.3), "les disposions" (II.7.11), and "elel a fait" (IV.10.14).
   if (lower === "fusent") return "être";
   if (lower === "bût") return "boire";
   if (lower === "impiété") return "impiété";
@@ -235,17 +329,24 @@ export function repairWord(word: Token): Repaired {
   if (lower === "impiété") return { lemma, morph: "NOUN Gender=Fem|Number=Sing" };
   if (word.lemma === "êtare") return { lemma: "état", morph: "NOUN Gender=Masc|Number=Sing" };
   if (word.lemma === "mundu") return { lemma: "mundus", morph: "NOUN Number=Sing" };
+  if (word.form === "Lar") return { lemma: "Lare", morph: "NOUN Gender=Masc|Number=Sing" };
   if (lower === "fata") return { lemma: "fata", morph: "NOUN Number=Plur" };
   if (word.form === "Abantes") return { lemma: "Abantes", morph: "PROPN Number=Plur" };
   if (word.form === "Dis" || LATIN_TOKENS.has(lower)) return { lemma: word.form, morph: "X Foreign=Yes" };
   if (word.lemma === "croistre") return { lemma: "croire", morph: "VERB Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin" };
   if (word.lemma === "éparser") return { lemma: "épars", morph: "ADJ Gender=Fem|Number=Plur" };
+  if (word.lemma === "dévoluer") return { lemma: "dévolu", morph: "ADJ Gender=Fem|Number=Sing" };
+  if (word.lemma === "irréfléchir") return { lemma: "irréfléchi", morph: "ADJ Gender=Fem|Number=Sing" };
+  if (word.lemma === "effréner") return { lemma: "effréné", morph: "ADJ Gender=Masc|Number=Sing" };
   if (word.lemma === "és-tu") return { lemma: "être", morph: "AUX Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin" };
   if (word.lemma === "cherche-leur") return { lemma: "chercher", morph: "VERB Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin" };
   if (word.lemma === "suis-nous") return { lemma: "suivre", morph: "VERB Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin" };
   if (word.lemma === "prends-nousr") return { lemma: "prendre", morph: "VERB Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin" };
   if (lower === "fuie" || lower === "croie") {
     return { lemma, morph: "VERB Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin" };
+  }
+  if (lower === "fussions") {
+    return { lemma: "être", morph: "AUX Mood=Sub|Number=Plur|Person=1|Tense=Imp|VerbForm=Fin" };
   }
   if (word.upos === "NUM" && ROMAN_SECTION_NUMS.has(word.form)) return { lemma: word.form, morph: "NUM NumForm=Roman|NumType=Ord" };
   if (IMPERFECT_SUBJ_3SG.has(lower)) {

@@ -15,7 +15,7 @@ await buildUdpipeReader({
   glossary: GLOSSARY,
   minCoverage: 0.99,
   repair: repairWord,
-  // Prefer modern Wiktionary headwords (complètement, privilège, poète) over alt-of stubs for 1864 spellings.
-  lookupKeys: (key, native) => [...(native ? [modernKey(key)] : []), key].filter((k) => k !== undefined),
+  // Prefer modern headwords (complètement, privilège, stratège, poète) for both Wiktionary and the corpus glossary.
+  lookupKeys: (key) => [modernKey(key), key].filter((k) => k !== undefined),
   works: fustelWorks,
 });
