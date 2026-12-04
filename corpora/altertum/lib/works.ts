@@ -1,8 +1,8 @@
-// The rows of the scholarship texts (Mommsen, Rohde), from the German source TSVs (data/de/<work>.tsv: one record per row,
-// cut at the printed page breaks): each record is checked character for character against its UDPipe 2 CoNLL-U
-// (data/conllu/), paired with the English of the same record (data/en/<work>.tsv), and given the author's footnotes
-// (data/notes/<work>.tsv) in German and English. English rows mark a footnote's place with {<page>-<n>}, which becomes
-// the printed note number in superscript.
+// The rows of the scholarship texts (Mommsen, Rohde, Usener), from the German source TSVs (data/de/<work>.tsv: one
+// record per row, cut at the printed page breaks): each record is checked character for character against its UDPipe 2
+// CoNLL-U (data/conllu/), paired with the English of the same record (data/en/<work>.tsv), and given the author's
+// footnotes (data/notes/<work>.tsv) in German and English. English rows mark a footnote's place with {<page>-<n>}, which
+// becomes the printed note number in superscript.
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { GERMAN } from "../../../packs/deu/build/reader";
@@ -13,13 +13,16 @@ import { parseSourceTsv, parseTsvMap } from "../../../scripts/core/source-tsv";
 import type { Row, SourceUnit, TextUnit, Work } from "../../../scripts/core/types";
 import type { Words } from "../../../scripts/core/udpipe-reader";
 import { DATA } from "../fetch";
+import { site } from "../site";
 import { WORK_SLUGS } from "../sources";
 
 const SUPERSCRIPT = "⁰¹²³⁴⁵⁶⁷⁸⁹";
 const superscript = (n: string): string => [...n].map((d) => SUPERSCRIPT[Number(d)]).join("");
-/** A footnote's id: the 1887 page and the note's number on it, e.g. "4-1". */
+/** A footnote's id: the printed page and the note's number as printed, e.g. "4-1" (Usener numbers through a section). */
 const NOTE_ID = /^(\d+)-(\d+)$/u;
 const NOTE_MARK = /\{(\d+-\d+)\}/gu;
+/** Collections whose German prints a note's number bare ("62 Für die belege"), not as "1)". */
+const BARE_NOTE_NUMBERS: Readonly<Record<string, true>> = { usener: true };
 
 /** A work's footnotes: id → [German, English]. */
 function readNotes(slug: string): Map<string, [string, string]> {
@@ -39,6 +42,7 @@ export async function altertumWorks(words: Words): Promise<Work[]> {
   const works: Work[] = [];
   for (const slug of WORK_SLUGS) {
     const label = `data/de/${slug}.tsv`;
+    const bareNumbers = BARE_NOTE_NUMBERS[site.works.find((w) => w.slug === slug)!.collection] === true;
     const source = parseSourceTsv(await Bun.file(join(DATA, "de", `${slug}.tsv`)).text(), label);
     const conllu = new Map(parseConlluUnit(await Bun.file(join(DATA, "conllu", `${slug}.conllu`)).text(), slug, GERMAN.model).map((p) => [p.par, p]));
     if (conllu.size !== source.paragraphs.length) {
@@ -80,7 +84,7 @@ export async function altertumWorks(words: Words): Promise<Work[]> {
         if (usedNotes.has(nid)) throw new Error(`${slug}: note ${nid} attached twice`);
         usedNotes.add(nid);
         const n = NOTE_ID.exec(nid)![2]!;
-        workNotes[nid] = `<p lang="de">${n}) ${esc(note[0])}</p><p>${superscript(n)} ${esc(note[1])}</p>`;
+        workNotes[nid] = `<p lang="de">${bareNumbers ? n : `${n})`} ${esc(note[0])}</p><p>${superscript(n)} ${esc(note[1])}</p>`;
       }
 
       const de: SourceUnit = { key: `de-${id}`, kind: "prose", lines: [words.pieces(par.sentences, table)] };

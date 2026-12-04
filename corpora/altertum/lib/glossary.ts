@@ -1,7 +1,8 @@
 // The reader's glossary: Mommsen's constitutional vocabulary in the sense the Staatsrecht gives it, German terms in his
 // 1887 spelling and the Latin he writes as Latin (keyed by the form UDPipe leaves as its lemma; lib/lemmas.ts maps
 // inflected Latin to these heads), then Rohde's terms for the novel and its forerunners and the scholars, works and
-// names he cites. The English column of the reader renders the German terms as data/terms/<collection>.tsv fixes them.
+// names he cites, then Usener's terms, the abbreviations of his citations, and the gods, heroes, places and scholars he
+// names. The English column of the reader renders the German terms as data/terms/<collection>.tsv fixes them.
 import type { GlossaryItem } from "../../../scripts/core/glossary";
 
 export const GLOSSARY: readonly GlossaryItem[] = [
@@ -2653,11 +2654,2453 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Melite",
     pos: "proper noun",
-    gloss: "Melite, the Ephesian widow in Achilles Tatius’ novel",
+    gloss: "Melite, the Ephesian widow in Achilles Tatius’ novel; in Usener, Melite is also an Athenian deme, the western suburb of Athens where the temple of the goddess lay",
   },
   {
     head: "Thersander",
     pos: "proper noun",
     gloss: "Thersander, Melite’s husband in Achilles Tatius’ novel",
+  },
+  // Usener's terms
+  {
+    head: "Göttername",
+    pos: "noun",
+    gloss: "name of a god; in Usener’s title (Götternamen) the divine name taken as the starting point for the study of how the Greek, Roman and Lithuanian gods’ concepts came to be",
+  },
+  {
+    head: "Gottesname",
+    pos: "noun",
+    gloss: "name of a god, divine name; Usener treats it as a word with a history, which was once an ordinary appellative before it became proper",
+  },
+  {
+    head: "Gottesbegriff",
+    pos: "noun",
+    gloss: "concept of god: for Usener the mental image a people forms of a god, which comes before the personal figure and is carried by the name",
+  },
+  {
+    head: "Götterbegriff",
+    pos: "noun",
+    gloss: "concept of the gods, the plural of Gottesbegriff: the notions of divinity that precede the individual god-figures",
+  },
+  {
+    head: "Göttergestalt",
+    pos: "noun",
+    gloss: "divine figure, form of a god: the personal, imagined shape a god takes once the concept has been personified",
+  },
+  {
+    head: "Gottesgestalt",
+    pos: "noun",
+    gloss: "form or figure of a god, the personal shape a divine concept assumes",
+  },
+  {
+    head: "Heldengestalt",
+    pos: "noun",
+    gloss: "hero figure: the personal figure of a hero in legend",
+  },
+  {
+    head: "Heldenmutter",
+    pos: "noun",
+    gloss: "mother of heroes, an epithet for a goddess (Aditi in the Rigveda is called so)",
+  },
+  {
+    head: "Göttermutter",
+    pos: "noun",
+    gloss: "mother of the gods, a goddess conceived as mother of a divine family",
+  },
+  {
+    head: "Götterpaar",
+    pos: "noun",
+    gloss: "divine couple, a god and his female counterpart formed from his name",
+  },
+  {
+    head: "Götterstrom",
+    pos: "noun",
+    gloss: "river of the gods, a river conceived as divine (Usener’s example is the Nile)",
+  },
+  {
+    head: "Götterland",
+    pos: "noun",
+    gloss: "land of the gods",
+  },
+  {
+    head: "Wassergott",
+    pos: "noun",
+    gloss: "water god",
+  },
+  {
+    head: "Himmelsgott",
+    pos: "noun",
+    gloss: "sky god, the god of the bright sky, whom Usener derives from the root div-/dju- (Zeus, Dius, Jupiter)",
+  },
+  {
+    head: "Lichtgott",
+    pos: "noun",
+    gloss: "god of light",
+  },
+  {
+    head: "Weidegott",
+    pos: "noun",
+    gloss: "god of pasture",
+  },
+  {
+    head: "Meergott",
+    pos: "noun",
+    gloss: "sea god",
+  },
+  {
+    head: "Frühlingsgott",
+    pos: "noun",
+    gloss: "spring god",
+  },
+  {
+    head: "Lustrationsgott",
+    pos: "noun",
+    gloss: "god of lustration, a Roman god of purification (Februus)",
+  },
+  {
+    head: "Mondgöttin",
+    pos: "noun",
+    gloss: "moon goddess",
+  },
+  {
+    head: "Kindergöttin",
+    pos: "noun",
+    gloss: "goddess of children",
+  },
+  {
+    head: "Entbindungsgöttin",
+    pos: "noun",
+    gloss: "goddess of childbirth",
+  },
+  {
+    head: "Herdgöttin",
+    pos: "noun",
+    gloss: "goddess of the hearth",
+  },
+  {
+    head: "Gnadengötter",
+    pos: "noun, plural",
+    gloss: "gods of grace, the Charites as divinities of favour",
+  },
+  {
+    head: "Sondergott",
+    pos: "noun",
+    gloss: "special god: for Usener, a god who is the divine power of a single thing or activity and has no other function (Sondergötter, in Langer’s rendering ‘special gods’), the second stage of his development after the momentary god",
+  },
+  {
+    head: "Augenblicksgott",
+    pos: "noun",
+    gloss: "momentary god: Usener’s name for the earliest kind of divine concept, a god born of a single moment’s experience and gone with it (‘momentary god’)",
+  },
+  {
+    head: "Allerleuchter",
+    pos: "noun",
+    gloss: "all-illuminator: Usener’s rendering of names formed from παν- ‘all’ and a root meaning ‘shine’, such as Πασιφάη, Πάνδιος and Πάνδημος",
+  },
+  {
+    head: "Allseher",
+    pos: "noun",
+    gloss: "all-seer: epithet of Zeus as πανόπτης, ‘who sees everything’",
+  },
+  {
+    head: "Himmelswasser",
+    pos: "noun, plural",
+    gloss: "waters of heaven, the rain-waters",
+  },
+  {
+    head: "Gemeinbesitz",
+    pos: "noun",
+    gloss: "common possession; the shared inheritance of a language family or people",
+  },
+  {
+    head: "Gemeingriechisch",
+    pos: "adjective",
+    gloss: "common-Greek, belonging to all Greek dialects and not to one",
+  },
+  {
+    head: "Gesammtbezeichnung",
+    pos: "noun",
+    gloss: "collective designation, a name covering a whole group",
+  },
+  {
+    head: "Begrifflich",
+    pos: "adjective",
+    gloss: "conceptual, relating to a concept; Usener’s begriffliche Wucherung, ‘conceptual proliferation’, is set against formale Wucherung, ‘formal proliferation’",
+  },
+  {
+    head: "Begriffsbildung",
+    pos: "noun",
+    gloss: "concept formation: the formation of religious concepts, as in the subtitle of Götternamen, Versuch einer Lehre von der religiösen Begriffsbildung",
+  },
+  {
+    head: "Begriffssphäre",
+    pos: "noun",
+    gloss: "sphere of a concept",
+  },
+  {
+    head: "Zeitbegriff",
+    pos: "noun",
+    gloss: "concept of time",
+  },
+  {
+    head: "Pluralbegriff",
+    pos: "noun",
+    gloss: "concept of plurality",
+  },
+  {
+    head: "Wucherung",
+    pos: "noun",
+    gloss: "proliferation (formale/begriffliche Wucherung: formal/conceptual proliferation): Usener’s name for the spreading of divine names and figures out of one root by new forms or new concepts",
+  },
+  {
+    head: "Suffixwucherung",
+    pos: "noun",
+    gloss: "proliferation of suffixes, the growth of divine names by successive suffix-additions",
+  },
+  {
+    head: "Beseelung",
+    pos: "noun",
+    gloss: "animation: the endowing of a thing or force with a soul; Usener equates it with personification",
+  },
+  {
+    head: "Verbildlichung",
+    pos: "noun",
+    gloss: "visualization, giving a concept a pictorial form",
+  },
+  {
+    head: "Namensform",
+    pos: "noun",
+    gloss: "name form, the shape in which a name occurs",
+  },
+  {
+    head: "Namenbildung",
+    pos: "noun",
+    gloss: "name formation, the making of a name from a word",
+  },
+  {
+    head: "Namengebung",
+    pos: "noun",
+    gloss: "name-giving, naming",
+  },
+  {
+    head: "Wortprägung",
+    pos: "noun",
+    gloss: "coinage of a word",
+  },
+  {
+    head: "Wortschöpfung",
+    pos: "noun",
+    gloss: "creation of a word",
+  },
+  {
+    head: "Wortverdrehung",
+    pos: "noun",
+    gloss: "distortion of a word",
+  },
+  {
+    head: "Wortspielerei",
+    pos: "noun",
+    gloss: "wordplay, punning",
+  },
+  {
+    head: "Parallelbildung",
+    pos: "noun",
+    gloss: "parallel formation, a second word formed alongside the first in the same way",
+  },
+  {
+    head: "Mythenbildung",
+    pos: "noun",
+    gloss: "myth formation, the making of myths",
+  },
+  {
+    head: "Mythenforschung",
+    pos: "noun",
+    gloss: "study of myths",
+  },
+  {
+    head: "Mythendeutung",
+    pos: "noun",
+    gloss: "interpretation of myths",
+  },
+  {
+    head: "Mythenschatz",
+    pos: "noun",
+    gloss: "treasury of myths",
+  },
+  {
+    head: "Cultusname",
+    pos: "noun",
+    gloss: "cult name, a name by which a god is worshipped in a particular cult",
+  },
+  {
+    head: "Cultussitz",
+    pos: "noun",
+    gloss: "seat of a cult",
+  },
+  {
+    head: "Cultuslied",
+    pos: "noun",
+    gloss: "cult song, a song sung in worship",
+  },
+  {
+    head: "Vocalsteigerung",
+    pos: "noun",
+    gloss: "vowel gradation, ablaut: lengthening or strengthening of the root vowel",
+  },
+  {
+    head: "Vocalismus",
+    pos: "noun",
+    gloss: "vocalism, the system of vowels in a word or language",
+  },
+  {
+    head: "Lautcomplex",
+    pos: "noun",
+    gloss: "sound complex, a cluster of sounds",
+  },
+  {
+    head: "Lautaffection",
+    pos: "noun",
+    gloss: "sound modification, assimilation or colouring of a sound",
+  },
+  {
+    head: "Lautgeschichtlich",
+    pos: "adjective",
+    gloss: "relating to the history of sounds",
+  },
+  {
+    head: "Suffixbildung",
+    pos: "noun",
+    gloss: "suffix formation, a word made by adding a suffix",
+  },
+  {
+    head: "Suffixerweiterung",
+    pos: "noun",
+    gloss: "suffix extension, a suffix enlarged by a further suffix",
+  },
+  {
+    head: "Suffixform",
+    pos: "noun",
+    gloss: "suffix form",
+  },
+  {
+    head: "Doppelsuffix",
+    pos: "noun",
+    gloss: "double suffix",
+  },
+  {
+    head: "Doppelconsonanz",
+    pos: "noun",
+    gloss: "double consonant",
+  },
+  {
+    head: "Verbalwurzel",
+    pos: "noun",
+    gloss: "verbal root, the root of a verb",
+  },
+  {
+    head: "Verbalstamm",
+    pos: "noun",
+    gloss: "verbal stem",
+  },
+  {
+    head: "Verbalform",
+    pos: "noun",
+    gloss: "verbal form",
+  },
+  {
+    head: "Nominalform",
+    pos: "noun",
+    gloss: "nominal form",
+  },
+  {
+    head: "Femininform",
+    pos: "noun",
+    gloss: "feminine form",
+  },
+  {
+    head: "Wurzelform",
+    pos: "noun",
+    gloss: "root form",
+  },
+  {
+    head: "Pronominalstamm",
+    pos: "noun",
+    gloss: "pronominal stem",
+  },
+  {
+    head: "Compositionselement",
+    pos: "noun",
+    gloss: "element of a compound",
+  },
+  {
+    head: "Flexiv",
+    pos: "noun",
+    gloss: "inflectional ending",
+  },
+  {
+    head: "Instrumentalis",
+    pos: "noun",
+    gloss: "instrumental case",
+  },
+  {
+    head: "Genetiv",
+    pos: "noun",
+    gloss: "genitive",
+  },
+  {
+    head: "Paragoge",
+    pos: "noun",
+    gloss: "paragoge, the addition of a sound at the end of a word",
+  },
+  {
+    head: "Synkopieren",
+    pos: "verb",
+    gloss: "to syncopate, to drop a vowel inside a word",
+  },
+  {
+    head: "Vocalisieren",
+    pos: "verb",
+    gloss: "to vocalize, to turn into a vowel",
+  },
+  {
+    head: "Sibilant",
+    pos: "noun",
+    gloss: "sibilant, a hissing sound (s)",
+  },
+  {
+    head: "Anlautend",
+    pos: "adjective",
+    gloss: "initial, word-initial (of a sound)",
+  },
+  {
+    head: "Mittelsilbe",
+    pos: "noun",
+    gloss: "middle syllable",
+  },
+  {
+    head: "Redeform",
+    pos: "noun",
+    gloss: "form of speech",
+  },
+  {
+    head: "Formelement",
+    pos: "noun",
+    gloss: "formal element",
+  },
+  {
+    head: "Formwechsel",
+    pos: "noun",
+    gloss: "change of form",
+  },
+  {
+    head: "Formgebend",
+    pos: "adjective",
+    gloss: "form-giving",
+  },
+  {
+    head: "Formenreichthum",
+    pos: "noun",
+    gloss: "wealth of forms",
+  },
+  {
+    head: "Verschleifung",
+    pos: "noun",
+    gloss: "slurring, the running together of sounds",
+  },
+  {
+    head: "Appellativisch",
+    pos: "adjective",
+    gloss: "appellative: used as a common noun and not a proper name (Usener’s Appellativa are the common nouns from which divine names grew)",
+  },
+  {
+    head: "Adjectivum",
+    pos: "noun",
+    gloss: "adjective (Latin, as a grammatical term)",
+  },
+  {
+    head: "Adjectiva",
+    pos: "noun, plural",
+    gloss: "adjectives (Latin, as a grammatical term)",
+  },
+  {
+    head: "Adverbium",
+    pos: "noun",
+    gloss: "adverb (Latin, as a grammatical term)",
+  },
+  {
+    head: "Praefix",
+    pos: "noun",
+    gloss: "prefix",
+  },
+  {
+    head: "Praeposition",
+    pos: "noun",
+    gloss: "preposition",
+  },
+  {
+    head: "Präeposition",
+    pos: "noun",
+    gloss: "preposition",
+  },
+  {
+    head: "Praedicat",
+    pos: "noun",
+    gloss: "predicate",
+  },
+  {
+    head: "Praedicativ",
+    pos: "adjective",
+    gloss: "predicative",
+  },
+  {
+    head: "Comparativisch",
+    pos: "adjective",
+    gloss: "comparative in force",
+  },
+  {
+    head: "Motion",
+    pos: "noun",
+    gloss: "motion: in grammar, the forming of a feminine (or masculine) counterpart of a noun or name",
+  },
+  {
+    head: "Sprachforschung",
+    pos: "noun",
+    gloss: "linguistic research, the study of language",
+  },
+  {
+    head: "Sprachgeschichte",
+    pos: "noun",
+    gloss: "history of language",
+  },
+  {
+    head: "Sprachentwicklung",
+    pos: "noun",
+    gloss: "development of language",
+  },
+  {
+    head: "Sprachgebilde",
+    pos: "noun",
+    gloss: "linguistic formation",
+  },
+  {
+    head: "Sprachgeist",
+    pos: "noun",
+    gloss: "spirit of the language, genius of a language",
+  },
+  {
+    head: "Sprachschatz",
+    pos: "noun",
+    gloss: "vocabulary, treasury of language",
+  },
+  {
+    head: "Religionsgeschichte",
+    pos: "noun",
+    gloss: "history of religion",
+  },
+  {
+    head: "Religionsentwicklung",
+    pos: "noun",
+    gloss: "development of religion",
+  },
+  {
+    head: "Religionsphilosophie",
+    pos: "noun",
+    gloss: "philosophy of religion",
+  },
+  {
+    head: "Religionsstufe",
+    pos: "noun",
+    gloss: "stage of religion",
+  },
+  {
+    head: "Volksreligion",
+    pos: "noun",
+    gloss: "popular religion",
+  },
+  {
+    head: "Volksbeschluss",
+    pos: "noun",
+    gloss: "decree of the people",
+  },
+  {
+    head: "Vorstellungswelt",
+    pos: "noun",
+    gloss: "world of ideas",
+  },
+  {
+    head: "Vorstellungskreis",
+    pos: "noun",
+    gloss: "circle of ideas",
+  },
+  {
+    head: "Vorstellungsform",
+    pos: "noun",
+    gloss: "form of a concept or notion",
+  },
+  {
+    head: "Glaubensvorstellung",
+    pos: "noun",
+    gloss: "religious belief, notion of faith",
+  },
+  {
+    head: "Göttervorstellung",
+    pos: "noun",
+    gloss: "conception of gods",
+  },
+  {
+    head: "Kronosvorstellung",
+    pos: "noun",
+    gloss: "the notion of Kronos",
+  },
+  {
+    head: "Sagenkreis",
+    pos: "noun",
+    gloss: "cycle of legends",
+  },
+  {
+    head: "Localsage",
+    pos: "noun",
+    gloss: "local legend",
+  },
+  {
+    head: "Herculessage",
+    pos: "noun",
+    gloss: "the legend of Hercules",
+  },
+  {
+    head: "Apaturiensage",
+    pos: "noun",
+    gloss: "the legend of the Attic festival of the Apaturia, whose hero Melanthos defeated the Boeotian king Xanthos",
+  },
+  {
+    head: "Nelidensage",
+    pos: "noun",
+    gloss: "legend of the Neleids",
+  },
+  {
+    head: "Talossage",
+    pos: "noun",
+    gloss: "legend of Talos",
+  },
+  {
+    head: "Völkerfamilie",
+    pos: "noun",
+    gloss: "family of peoples",
+  },
+  {
+    head: "Völkergruppe",
+    pos: "noun",
+    gloss: "group of peoples",
+  },
+  {
+    head: "Frauenname",
+    pos: "noun",
+    gloss: "woman’s name",
+  },
+  {
+    head: "Heroenname",
+    pos: "noun",
+    gloss: "hero’s name",
+  },
+  {
+    head: "Heldenname",
+    pos: "noun",
+    gloss: "hero’s name",
+  },
+  {
+    head: "Monatsname",
+    pos: "noun",
+    gloss: "name of a month",
+  },
+  {
+    head: "Stadtname",
+    pos: "noun",
+    gloss: "name of a town",
+  },
+  {
+    head: "Gentilname",
+    pos: "noun",
+    gloss: "Roman family name, the nomen gentile",
+  },
+  {
+    head: "Zeusname",
+    pos: "noun",
+    gloss: "name of Zeus",
+  },
+  {
+    head: "Doppelname",
+    pos: "noun",
+    gloss: "double name",
+  },
+  {
+    head: "Triebkraft",
+    pos: "noun",
+    gloss: "driving force",
+  },
+  {
+    head: "Bildungstrieb",
+    pos: "noun",
+    gloss: "formative impulse, the drive that shapes language and myth",
+  },
+  {
+    head: "Bildsamkeit",
+    pos: "noun",
+    gloss: "plasticity, capacity to be moulded",
+  },
+  {
+    head: "Anknüpfung",
+    pos: "noun",
+    gloss: "connection, the point at which one thing attaches to another",
+  },
+  {
+    head: "Vorbestimmend",
+    pos: "adjective",
+    gloss: "predetermining",
+  },
+  {
+    head: "Naturgemäss",
+    pos: "adjective",
+    gloss: "natural, in accordance with nature",
+  },
+  {
+    head: "Litterärisch",
+    pos: "adjective",
+    gloss: "literary",
+  },
+  {
+    head: "Vordem",
+    pos: "adverb",
+    gloss: "formerly, before this",
+  },
+  {
+    head: "Nachsprechen",
+    pos: "verb",
+    gloss: "to repeat after someone, to echo",
+  },
+  {
+    head: "Schnitzbild",
+    pos: "noun",
+    gloss: "carved image, a wooden cult statue",
+  },
+  {
+    head: "Beischrift",
+    pos: "noun",
+    gloss: "inscription or caption attached to a picture or object",
+  },
+  {
+    head: "Weihinschrift",
+    pos: "noun",
+    gloss: "dedicatory inscription",
+  },
+  {
+    head: "Weihung",
+    pos: "noun",
+    gloss: "dedication",
+  },
+  {
+    head: "Votivrelief",
+    pos: "noun",
+    gloss: "votive relief",
+  },
+  {
+    head: "Fischerinnung",
+    pos: "noun",
+    gloss: "fishermen’s guild",
+  },
+  {
+    head: "Opferkalender",
+    pos: "noun",
+    gloss: "sacrificial calendar",
+  },
+  {
+    head: "Schaltmonat",
+    pos: "noun",
+    gloss: "intercalary month",
+  },
+  {
+    head: "Ehebund",
+    pos: "noun",
+    gloss: "marriage bond",
+  },
+  {
+    head: "Bundesschwur",
+    pos: "noun",
+    gloss: "oath of alliance",
+  },
+  {
+    head: "Gründungslegende",
+    pos: "noun",
+    gloss: "foundation legend",
+  },
+  {
+    head: "Pflanzstadt",
+    pos: "noun",
+    gloss: "colony, a city founded from a mother city",
+  },
+  {
+    head: "Colonisation",
+    pos: "noun",
+    gloss: "colonization",
+  },
+  {
+    head: "Ahnfrau",
+    pos: "noun",
+    gloss: "female ancestor",
+  },
+  {
+    head: "Herrscherpaar",
+    pos: "noun",
+    gloss: "ruling couple",
+  },
+  {
+    head: "Zwillingspaar",
+    pos: "noun",
+    gloss: "pair of twins",
+  },
+  {
+    head: "Chorführer",
+    pos: "noun",
+    gloss: "leader of the chorus",
+  },
+  {
+    head: "Chorführerin",
+    pos: "noun",
+    gloss: "female leader of the chorus",
+  },
+  {
+    head: "Winkelpriester",
+    pos: "noun",
+    gloss: "itinerant priest, a priest of low standing",
+  },
+  {
+    head: "Rathsschreiber",
+    pos: "noun",
+    gloss: "secretary of the council",
+  },
+  {
+    head: "Hilfsarbeit",
+    pos: "noun",
+    gloss: "auxiliary work",
+  },
+  {
+    head: "Ausarbeitung",
+    pos: "noun",
+    gloss: "elaboration",
+  },
+  {
+    head: "Auskunftsmittel",
+    pos: "noun",
+    gloss: "expedient, a means of getting out of a difficulty",
+  },
+  {
+    head: "Verweisung",
+    pos: "noun",
+    gloss: "reference, cross-reference",
+  },
+  {
+    head: "Himmelsgewölbe",
+    pos: "noun",
+    gloss: "vault of heaven",
+  },
+  {
+    head: "Weltachse",
+    pos: "noun",
+    gloss: "axis of the world",
+  },
+  {
+    head: "Frühlingsanfang",
+    pos: "noun",
+    gloss: "beginning of spring",
+  },
+  {
+    head: "Wintersanfang",
+    pos: "noun",
+    gloss: "beginning of winter",
+  },
+  {
+    head: "Sonnenlauf",
+    pos: "noun",
+    gloss: "course of the sun",
+  },
+  {
+    head: "Regengestirn",
+    pos: "noun",
+    gloss: "rain-star, a constellation bringing rain",
+  },
+  {
+    head: "Wasserfluth",
+    pos: "noun",
+    gloss: "flood of water",
+  },
+  {
+    head: "Altarfeuer",
+    pos: "noun",
+    gloss: "altar fire",
+  },
+  {
+    head: "Tempelraum",
+    pos: "noun",
+    gloss: "temple room",
+  },
+  {
+    head: "Erdhügel",
+    pos: "noun",
+    gloss: "mound of earth",
+  },
+  {
+    head: "Berghöhe",
+    pos: "noun",
+    gloss: "mountain height",
+  },
+  {
+    head: "Feldfrucht",
+    pos: "noun",
+    gloss: "crop of the field",
+  },
+  {
+    head: "Baumfrucht",
+    pos: "noun",
+    gloss: "tree fruit",
+  },
+  {
+    head: "Erntefest",
+    pos: "noun",
+    gloss: "harvest festival",
+  },
+  {
+    head: "Samenkorn",
+    pos: "noun",
+    gloss: "seed grain",
+  },
+  {
+    head: "Fischernetz",
+    pos: "noun",
+    gloss: "fishing net",
+  },
+  {
+    head: "Heroldstab",
+    pos: "noun",
+    gloss: "herald’s staff",
+  },
+  {
+    head: "Sphendone",
+    pos: "noun",
+    gloss: "sling-shaped headband, a woman’s headdress",
+  },
+  {
+    head: "Doppelchiton",
+    pos: "noun",
+    gloss: "double chiton",
+  },
+  {
+    head: "Amphora",
+    pos: "noun",
+    gloss: "amphora",
+  },
+  {
+    head: "Statuette",
+    pos: "noun",
+    gloss: "statuette",
+  },
+  {
+    head: "Kindheitsstufe",
+    pos: "noun",
+    gloss: "stage of childhood",
+  },
+  {
+    head: "Sonderdasein",
+    pos: "noun",
+    gloss: "separate existence",
+  },
+  {
+    head: "Sonderentwicklung",
+    pos: "noun",
+    gloss: "separate development",
+  },
+  {
+    head: "Einzelwesen",
+    pos: "noun",
+    gloss: "individual being",
+  },
+  {
+    head: "Einzelgemeinde",
+    pos: "noun",
+    gloss: "individual community",
+  },
+  {
+    head: "Geistesspur",
+    pos: "noun",
+    gloss: "trace of the mind",
+  },
+  {
+    head: "Aussenerscheinung",
+    pos: "noun",
+    gloss: "outward appearance",
+  },
+  {
+    head: "Sinneserfahrung",
+    pos: "noun",
+    gloss: "sense experience",
+  },
+  {
+    head: "Unmittelbarkeit",
+    pos: "noun",
+    gloss: "immediacy",
+  },
+  {
+    head: "Lebendigkeit",
+    pos: "noun",
+    gloss: "vitality",
+  },
+  {
+    head: "Lebensfrage",
+    pos: "noun",
+    gloss: "vital question",
+  },
+  {
+    head: "Grundfrage",
+    pos: "noun",
+    gloss: "fundamental question",
+  },
+  {
+    head: "Grundzug",
+    pos: "noun",
+    gloss: "basic feature",
+  },
+  {
+    head: "Grundmauer",
+    pos: "noun",
+    gloss: "foundation wall",
+  },
+  {
+    head: "Verjüngung",
+    pos: "noun",
+    gloss: "rejuvenation",
+  },
+  {
+    head: "Vermengung",
+    pos: "noun",
+    gloss: "mixing",
+  },
+  {
+    head: "Einerleiheit",
+    pos: "noun",
+    gloss: "sameness, identity",
+  },
+  {
+    head: "Posteriorität",
+    pos: "noun",
+    gloss: "posteriority",
+  },
+  {
+    head: "Hervorbildung",
+    pos: "noun",
+    gloss: "development, bringing forth",
+  },
+  {
+    head: "Zeugungskraft",
+    pos: "noun",
+    gloss: "power of generation",
+  },
+  {
+    head: "Erregungskraft",
+    pos: "noun",
+    gloss: "stimulating force",
+  },
+  {
+    head: "Explication",
+    pos: "noun",
+    gloss: "explanation",
+  },
+  {
+    head: "Protection",
+    pos: "noun",
+    gloss: "protection",
+  },
+  {
+    head: "Incubation",
+    pos: "noun",
+    gloss: "incubation, sleeping in a temple to receive a dream",
+  },
+  {
+    head: "Traumoffenbarung",
+    pos: "noun",
+    gloss: "revelation in a dream",
+  },
+  {
+    head: "Betheuerungsformel",
+    pos: "noun",
+    gloss: "formula of asseveration, oath formula",
+  },
+  {
+    head: "Datierungsformel",
+    pos: "noun",
+    gloss: "dating formula",
+  },
+  {
+    head: "Kunstpoesie",
+    pos: "noun",
+    gloss: "art poetry, literary poetry as against folk poetry",
+  },
+  {
+    head: "Schultradition",
+    pos: "noun",
+    gloss: "school tradition",
+  },
+  {
+    head: "Periegetenweisheit",
+    pos: "noun",
+    gloss: "lore of the periegetes, the local guidebook authors",
+  },
+  {
+    head: "Wunderbuch",
+    pos: "noun",
+    gloss: "book of wonders",
+  },
+  {
+    head: "Schutzschrift",
+    pos: "noun",
+    gloss: "apology, a written defence",
+  },
+  {
+    head: "Knabenliebe",
+    pos: "noun",
+    gloss: "love of boys",
+  },
+  {
+    head: "Volksfreund",
+    pos: "noun",
+    gloss: "friend of the people",
+  },
+  {
+    head: "Auguralvogel",
+    pos: "noun",
+    gloss: "augural bird, a bird observed for omens",
+  },
+  {
+    head: "Vestalin",
+    pos: "noun",
+    gloss: "Vestal virgin",
+  },
+  {
+    head: "Allgemeingiltig",
+    pos: "adjective",
+    gloss: "generally valid",
+  },
+  {
+    head: "Vollgiltig",
+    pos: "adjective",
+    gloss: "fully valid",
+  },
+  {
+    head: "Euhemeristisch",
+    pos: "adjective",
+    gloss: "euhemeristic: in the manner of Euhemerus, who explained gods as deified men",
+  },
+  {
+    head: "Anapaestisch",
+    pos: "adjective",
+    gloss: "anapaestic",
+  },
+  {
+    head: "Anapaest",
+    pos: "noun",
+    gloss: "anapaest, a metrical foot",
+  },
+  {
+    head: "Bacchius",
+    pos: "noun",
+    gloss: "bacchius, a metrical foot",
+  },
+  {
+    head: "Parodisch",
+    pos: "adjective",
+    gloss: "parodic",
+  },
+  {
+    head: "Graecistisch",
+    pos: "adjective",
+    gloss: "of Greek studies",
+  },
+  {
+    head: "Delphisch",
+    pos: "adjective",
+    gloss: "Delphic, of Delphi",
+  },
+  {
+    head: "Boeotisch",
+    pos: "adjective",
+    gloss: "Boeotian",
+  },
+  {
+    head: "Boiotisch",
+    pos: "adjective",
+    gloss: "Boeotian",
+  },
+  {
+    head: "Thessalisch",
+    pos: "adjective",
+    gloss: "Thessalian",
+  },
+  {
+    head: "Nordgriechisch",
+    pos: "adjective",
+    gloss: "North Greek",
+  },
+  {
+    head: "Argivisch",
+    pos: "adjective",
+    gloss: "Argive, of Argos",
+  },
+  {
+    head: "Phokisch",
+    pos: "adjective",
+    gloss: "Phocian",
+  },
+  {
+    head: "Elisch",
+    pos: "adjective",
+    gloss: "Elean, of Elis",
+  },
+  {
+    head: "Arkadisch",
+    pos: "adjective",
+    gloss: "Arcadian",
+  },
+  {
+    head: "Megarisch",
+    pos: "adjective",
+    gloss: "Megarian",
+  },
+  {
+    head: "Pylisch",
+    pos: "adjective",
+    gloss: "Pylian, of Pylos",
+  },
+  {
+    head: "Mysisch",
+    pos: "adjective",
+    gloss: "Mysian",
+  },
+  {
+    head: "Kyprisch",
+    pos: "adjective",
+    gloss: "Cypriot",
+  },
+  {
+    head: "Kyrenaeisch",
+    pos: "adjective",
+    gloss: "Cyrenaean",
+  },
+  {
+    head: "Phoenikisch",
+    pos: "adjective",
+    gloss: "Phoenician",
+  },
+  {
+    head: "Platäisch",
+    pos: "adjective",
+    gloss: "of Plataea",
+  },
+  {
+    head: "Orphisch",
+    pos: "adjective",
+    gloss: "Orphic",
+  },
+  {
+    head: "Samnitisch",
+    pos: "adjective",
+    gloss: "Samnite",
+  },
+  {
+    head: "Voritalisch",
+    pos: "adjective",
+    gloss: "pre-Italic",
+  },
+  {
+    head: "Tartessisch",
+    pos: "adjective",
+    gloss: "Tartessian",
+  },
+  {
+    head: "Gottesdienstlich",
+    pos: "adjective",
+    gloss: "relating to divine service",
+  },
+  {
+    head: "Altheimisch",
+    pos: "adjective",
+    gloss: "ancient native",
+  },
+  {
+    head: "Stammverwandt",
+    pos: "adjective",
+    gloss: "related by descent",
+  },
+  {
+    head: "Nächstverwandt",
+    pos: "adjective",
+    gloss: "most closely related",
+  },
+  {
+    head: "Grundverschieden",
+    pos: "adjective",
+    gloss: "fundamentally different",
+  },
+  {
+    head: "Gleichbenannt",
+    pos: "adjective",
+    gloss: "bearing the same name",
+  },
+  {
+    head: "Weittragend",
+    pos: "adjective",
+    gloss: "far-reaching",
+  },
+  {
+    head: "Wesenlos",
+    pos: "adjective",
+    gloss: "without substance",
+  },
+  {
+    head: "Schönblickend",
+    pos: "adjective",
+    gloss: "fair-looking",
+  },
+  {
+    head: "Schiffreich",
+    pos: "adjective",
+    gloss: "rich in ships",
+  },
+  {
+    head: "Langgeschwänzt",
+    pos: "adjective",
+    gloss: "long-tailed",
+  },
+  {
+    head: "Halspeinlich",
+    pos: "adjective",
+    gloss: "involving a capital charge",
+  },
+  {
+    head: "Rothfigurig",
+    pos: "adjective",
+    gloss: "red-figured (of vase painting)",
+  },
+  {
+    head: "Unliebsam",
+    pos: "adjective",
+    gloss: "unwelcome",
+  },
+  {
+    head: "Ungeläufig",
+    pos: "adjective",
+    gloss: "unfamiliar",
+  },
+  {
+    head: "Füglich",
+    pos: "adverb",
+    gloss: "reasonably, properly",
+  },
+  {
+    head: "Einigemale",
+    pos: "adverb",
+    gloss: "several times",
+  },
+  {
+    head: "Allzusammen",
+    pos: "adverb",
+    gloss: "all together",
+  },
+  {
+    head: "Ebendaraus",
+    pos: "adverb",
+    gloss: "from that very thing",
+  },
+  {
+    head: "Unvermerkt",
+    pos: "adjective",
+    gloss: "unnoticed",
+  },
+  {
+    head: "Verhältnissmässig",
+    pos: "adjective",
+    gloss: "relative, proportionate",
+  },
+  {
+    head: "Vermuthungsweise",
+    pos: "adverb",
+    gloss: "by way of conjecture",
+  },
+  {
+    head: "Irgendwelcher",
+    pos: "pronoun",
+    gloss: "any, any kind of",
+  },
+  {
+    head: "Stammlande",
+    pos: "noun",
+    gloss: "ancestral land",
+  },
+  {
+    head: "Heimathsinsel",
+    pos: "noun",
+    gloss: "home island",
+  },
+  {
+    head: "Streiflicht",
+    pos: "noun",
+    gloss: "sidelight",
+  },
+  {
+    head: "Samnit",
+    pos: "noun",
+    gloss: "Samnite",
+  },
+  {
+    head: "p.",
+    pos: "abbreviation",
+    gloss: "page (Latin pagina), in citations such as ‘Mommsen CIL I p. 409’",
+  },
+  {
+    head: "zb",
+    pos: "abbreviation",
+    gloss: "zum Beispiel, ‘for example’ (written zb. in Usener)",
+  },
+  {
+    head: "ua",
+    pos: "abbreviation",
+    gloss: "unter anderem or und andere, ‘among others, and others’ (written ua.)",
+  },
+  {
+    head: "usw",
+    pos: "abbreviation",
+    gloss: "und so weiter, ‘and so on’ (written usw.)",
+  },
+  {
+    head: "usf",
+    pos: "abbreviation",
+    gloss: "und so fort, ‘and so on’",
+  },
+  {
+    head: "vgl",
+    pos: "abbreviation",
+    gloss: "vergleiche, ‘compare’ (written vgl.)",
+  },
+  {
+    head: "wz",
+    pos: "abbreviation",
+    gloss: "Wurzel, ‘root’, the Indo-European word-root (written wz.)",
+  },
+  {
+    head: "fem",
+    pos: "abbreviation",
+    gloss: "Femininum, ‘feminine’ (written fem.)",
+  },
+  {
+    head: "dor",
+    pos: "abbreviation",
+    gloss: "dorisch, ‘Doric’, of the Doric dialect (written dor.)",
+  },
+  {
+    head: "griech",
+    pos: "abbreviation",
+    gloss: "griechisch, ‘Greek’ (written griech.)",
+  },
+  {
+    head: "gr",
+    pos: "abbreviation",
+    gloss: "griechisch, ‘Greek’ (written gr.)",
+  },
+  {
+    head: "lat",
+    pos: "abbreviation",
+    gloss: "lateinisch, ‘Latin’ (written lat.)",
+  },
+  {
+    head: "nhd",
+    pos: "abbreviation",
+    gloss: "neuhochdeutsch, ‘modern High German’",
+  },
+  {
+    head: "mhd",
+    pos: "abbreviation",
+    gloss: "mittelhochdeutsch, ‘Middle High German’",
+  },
+  {
+    head: "ahd",
+    pos: "abbreviation",
+    gloss: "althochdeutsch, ‘Old High German’",
+  },
+  {
+    head: "sskr",
+    pos: "abbreviation",
+    gloss: "Sanskrit",
+  },
+  {
+    head: "lit",
+    pos: "abbreviation",
+    gloss: "litauisch, ‘Lithuanian’",
+  },
+  {
+    head: "dh",
+    pos: "abbreviation",
+    gloss: "das heisst, ‘that is, i.e.’ (written dh.)",
+  },
+  {
+    head: "gen",
+    pos: "abbreviation",
+    gloss: "Genetiv, ‘genitive’ (written gen.)",
+  },
+  {
+    head: "abschn",
+    pos: "abbreviation",
+    gloss: "Abschnitt, ‘section’ (written abschn.)",
+  },
+  {
+    head: "jahrh",
+    pos: "abbreviation",
+    gloss: "Jahrhundert, ‘century’ (written jahrh.)",
+  },
+  {
+    head: "schol",
+    pos: "abbreviation",
+    gloss: "Scholion or Scholien, ‘scholia’, the ancient commentary notes in the margins of manuscripts (written schol.)",
+  },
+  {
+    head: "fr",
+    pos: "abbreviation",
+    gloss: "Fragment, ‘fragment’, in citations of fragmentary authors (written fr.)",
+  },
+  {
+    head: "f.",
+    pos: "abbreviation",
+    gloss: "folgende (Seite), ‘and the following (page)’",
+  },
+  {
+    head: "ff",
+    pos: "abbreviation",
+    gloss: "folgende (Seiten), ‘and the following (pages)’",
+  },
+  {
+    head: "s.",
+    pos: "abbreviation",
+    gloss: "siehe or Seite, ‘see’ or ‘page’",
+  },
+  {
+    head: "Serv.",
+    pos: "abbreviation",
+    gloss: "Servius, the Latin commentator on Virgil",
+  },
+  {
+    head: "Theokr.",
+    pos: "abbreviation",
+    gloss: "Theokritos, Theocritus",
+  },
+  {
+    head: "Arist",
+    pos: "abbreviation",
+    gloss: "Aristoteles, Aristotle, or Aristophanes",
+  },
+  {
+    head: "mythogr",
+    pos: "abbreviation",
+    gloss: "mythographus, in citations of the Vatican Mythographers",
+  },
+  {
+    head: "evangel",
+    pos: "abbreviation",
+    gloss: "evangelisch, ‘Protestant’ (written evangel.)",
+  },
+  {
+    head: "sam",
+    pos: "word root",
+    gloss: "Sanskrit preposition and prefix sam- ‘together, all together’, akin to Greek ἅμα; Usener traces to it the ἐν of Greek ἔνδιος and related names",
+  },
+  {
+    head: "sem",
+    pos: "word root",
+    gloss: "Latin sem- ‘one’ (semel, simul, similis), the Latin form of the root sam-",
+  },
+  {
+    head: "svar",
+    pos: "word root",
+    gloss: "Sanskrit root svar ‘to shine’ (swar, ‘sun, sky’), the source of Greek Σείριος and the sun-goddess Sūryā",
+  },
+  {
+    head: "div",
+    pos: "word root",
+    gloss: "Sanskrit root div ‘to shine’ (also dju), the root of the names Zeus, Dius and Iuppiter, with the sense ‘sky, day’",
+  },
+  {
+    head: "ush",
+    pos: "word root",
+    gloss: "Sanskrit root ush ‘to burn, shine’ (the dawn, Uṣas)",
+  },
+  {
+    head: "II",
+    pos: "numeral",
+    gloss: "Roman numeral 2, used in citations as volume, book or section number (II p. 38)",
+  },
+  {
+    head: "III",
+    pos: "numeral",
+    gloss: "Roman numeral 3, used in citations as volume, book or section number",
+  },
+  {
+    head: "IV",
+    pos: "numeral",
+    gloss: "Roman numeral 4, used in citations as volume, book or section number",
+  },
+  {
+    head: "VIII",
+    pos: "numeral",
+    gloss: "Roman numeral 8, used in citations as volume, book or section number",
+  },
+  {
+    head: "IX",
+    pos: "numeral",
+    gloss: "Roman numeral 9, used in citations as volume, book or section number",
+  },
+  {
+    head: "XII",
+    pos: "numeral",
+    gloss: "Roman numeral 12, used in citations as volume, book or section number",
+  },
+  // Gods, heroes, places and scholars Usener names
+  {
+    head: "Artemis",
+    pos: "proper noun",
+    gloss: "Artemis, Greek goddess of the hunt, wild nature and childbirth, sister of Apollo",
+  },
+  {
+    head: "Apollon",
+    pos: "proper noun",
+    gloss: "Apollo, the Greek god of Delphi, of light, music and healing, brother of Artemis",
+  },
+  {
+    head: "Hekate",
+    pos: "proper noun",
+    gloss: "Hecate, the Greek goddess of crossroads, night and magic, often joined with Artemis and the moon",
+  },
+  {
+    head: "Dionysos",
+    pos: "proper noun",
+    gloss: "Dionysus, the Greek god of wine and ecstasy",
+  },
+  {
+    head: "Selene",
+    pos: "proper noun",
+    gloss: "Selene, the Greek goddess of the moon, daughter of Hyperion and sister of Helios",
+  },
+  {
+    head: "Helios",
+    pos: "proper noun",
+    gloss: "Helios, the Greek sun god, son of Hyperion and brother of Selene",
+  },
+  {
+    head: "Hyperion",
+    pos: "proper noun",
+    gloss: "Hyperion, the Titan father of Helios, Selene and Eos; Usener derives the name from an older Ὕπερος ‘the one above’, extended as Latin superus was to superior",
+  },
+  {
+    head: "Zeus",
+    pos: "proper noun",
+    gloss: "Zeus, the chief Greek god, god of the bright sky; for Usener the name goes back to the root div-/dju- ‘to shine’ and is cognate with Latin Iuppiter, Dius and Vedic Dyaus",
+  },
+  {
+    head: "Hera",
+    pos: "proper noun",
+    gloss: "Hera, Greek goddess, wife of Zeus",
+  },
+  {
+    head: "Athena",
+    pos: "proper noun",
+    gloss: "Athena, Greek goddess of wisdom and handicraft, patron of Athens",
+  },
+  {
+    head: "Poseidon",
+    pos: "proper noun",
+    gloss: "Poseidon, Greek god of the sea and of earthquakes, brother of Zeus",
+  },
+  {
+    head: "Prometheus",
+    pos: "proper noun",
+    gloss: "Prometheus, the Titan who stole fire for humankind",
+  },
+  {
+    head: "Demeter",
+    pos: "proper noun",
+    gloss: "Demeter, Greek goddess of grain and the harvest, mother of Persephone",
+  },
+  {
+    head: "Kronos",
+    pos: "proper noun",
+    gloss: "Cronus, the Titan father of Zeus; for Usener once an independent god, ‘the one who ripens and completes’, whose name lived on in Κρονίων and Κρονίδης",
+  },
+  {
+    head: "Pandion",
+    pos: "proper noun",
+    gloss: "Pandion, a legendary king of Athens and eponym of the Pandionis tribe; for Usener a later form of Πάνδιος, a name of the god of light",
+  },
+  {
+    head: "Pandia",
+    pos: "proper noun",
+    gloss: "Pandia, an Athenian festival of Zeus, and a name of the moon goddess, daughter of Zeus and Selene in the Homeric hymn",
+  },
+  {
+    head: "Pasiphae",
+    pos: "proper noun",
+    gloss: "Pasiphae, daughter of Helios and wife of Minos; worshipped as a goddess at Thalamai in Laconia, where Pausanias took her for the moon goddess, and a name of Aphrodite in Lydus",
+  },
+  {
+    head: "Thalamai",
+    pos: "proper noun",
+    gloss: "Thalamai, a town in Laconia with an oracle of Pasiphae",
+  },
+  {
+    head: "Kallisto",
+    pos: "proper noun",
+    gloss: "Callisto, the Arcadian nymph loved by Zeus and turned into a bear; Artemis bore the epithet Καλλίστη",
+  },
+  {
+    head: "Elektryone",
+    pos: "proper noun",
+    gloss: "Electryone, a daughter of Helios in Greek legend; Usener connects the name with ἠλέκτωρ, ‘the shining one’, the sun",
+  },
+  {
+    head: "Semele",
+    pos: "proper noun",
+    gloss: "Semele, daughter of Cadmus and mother of Dionysus by Zeus",
+  },
+  {
+    head: "Hyes",
+    pos: "proper noun",
+    gloss: "Hyes (Ὕης), an old name of Dionysus (and also of Zeus as rain-giver), from which Usener derives the Hyades",
+  },
+  {
+    head: "Hyaden",
+    pos: "proper noun, plural",
+    gloss: "the Hyades, a group of stars in the head of Taurus and nymphs who nursed the infant Dionysus; Usener derives Ὑάς not from ὕειν ‘to rain’, as popular etymology did, but from Ὕης, an old god’s name later taken now for Dionysus, now for Zeus Ombrios",
+  },
+  {
+    head: "Sabazios",
+    pos: "proper noun",
+    gloss: "Sabazius, a Thracian and Phrygian god identified by the Greeks with Dionysus or Zeus",
+  },
+  {
+    head: "Men",
+    pos: "proper noun",
+    gloss: "Men, a Phrygian moon god",
+  },
+  {
+    head: "Atlas",
+    pos: "proper noun",
+    gloss: "Atlas, the Titan who holds up the sky; also the father of the Pleiades",
+  },
+  {
+    head: "Perseus",
+    pos: "proper noun",
+    gloss: "Perseus, Greek hero, slayer of the Gorgon Medusa",
+  },
+  {
+    head: "Herakles",
+    pos: "proper noun",
+    gloss: "Heracles, the Greek hero of the Twelve Labours",
+  },
+  {
+    head: "Theseus",
+    pos: "proper noun",
+    gloss: "Theseus, Athenian hero, slayer of the Minotaur",
+  },
+  {
+    head: "Achilleus",
+    pos: "proper noun",
+    gloss: "Achilles, the Greek hero of the Iliad",
+  },
+  {
+    head: "Patroklie",
+    pos: "proper noun",
+    gloss: "the Patrocleia, the part of the Iliad (books 16–18) that tells of Patroclus’ fighting and death",
+  },
+  {
+    head: "Alkimedon",
+    pos: "proper noun",
+    gloss: "Alcimedon, a Myrmidon, Achilles’s and Patroclus’s charioteer in the Iliad",
+  },
+  {
+    head: "Periphas",
+    pos: "proper noun",
+    gloss: "Periphas, a herald of Anchises, whose shape Apollo takes in Iliad 17",
+  },
+  {
+    head: "Aleos",
+    pos: "proper noun",
+    gloss: "Aleus, mythical king of Arcadia, founder of Tegea and father of Auge, whose name Usener connects with Athena Alea",
+  },
+  {
+    head: "Atalante",
+    pos: "proper noun",
+    gloss: "Atalanta, a hunter in Greek legend, daughter of Iasus or of Schoeneus",
+  },
+  {
+    head: "Aigeus",
+    pos: "proper noun",
+    gloss: "Aegeus, legendary king of Athens, father of Theseus",
+  },
+  {
+    head: "Neleus",
+    pos: "proper noun",
+    gloss: "Neleus, the legendary king of Pylos and father of Nestor; ancestor of the Neleids, whose descendants Melanthus and Codrus reached Athens",
+  },
+  {
+    head: "Melanthus",
+    pos: "proper noun",
+    gloss: "Melanthus, a Neleid king of Athens, father of Codrus",
+  },
+  {
+    head: "Kodros",
+    pos: "proper noun",
+    gloss: "Codrus, last legendary king of Athens, son of Melanthus",
+  },
+  {
+    head: "Peisistratiden",
+    pos: "proper noun, plural",
+    gloss: "the Pisistratids, the family of the Athenian tyrant Pisistratus, who claimed Neleid descent",
+  },
+  {
+    head: "Elis",
+    pos: "proper noun",
+    gloss: "Elis, region of the western Peloponnese containing Olympia",
+  },
+  {
+    head: "Argos",
+    pos: "proper noun",
+    gloss: "Argos, ancient city of the Argolid in the Peloponnese",
+  },
+  {
+    head: "Pylos",
+    pos: "proper noun",
+    gloss: "Pylos, Nestor’s town in the western Peloponnese",
+  },
+  {
+    head: "Messenien",
+    pos: "proper noun",
+    gloss: "Messenia, a region of the south-west Peloponnese",
+  },
+  {
+    head: "Megara",
+    pos: "proper noun",
+    gloss: "Megara, a Greek city on the Isthmus of Corinth",
+  },
+  {
+    head: "Delphi",
+    pos: "proper noun",
+    gloss: "Delphi, the sanctuary of Apollo and its oracle in Phocis",
+  },
+  {
+    head: "Olympia",
+    pos: "proper noun",
+    gloss: "Olympia, the sanctuary of Zeus in Elis",
+  },
+  {
+    head: "Rhodos",
+    pos: "proper noun",
+    gloss: "Rhodes, the Dodecanese island whose Kronos festival Usener cites",
+  },
+  {
+    head: "Kreta",
+    pos: "proper noun",
+    gloss: "Crete, the Aegean island",
+  },
+  {
+    head: "Thera",
+    pos: "proper noun",
+    gloss: "Thera (Santorini), an island of the Cyclades",
+  },
+  {
+    head: "Seriphos",
+    pos: "proper noun",
+    gloss: "Seriphos, an island of the Cyclades",
+  },
+  {
+    head: "Kalauria",
+    pos: "proper noun",
+    gloss: "Calauria (Poros), island off Troezen with a sanctuary of Poseidon; earlier named Eirene in the legend of Hyperboreans",
+  },
+  {
+    head: "Kerameikos",
+    pos: "proper noun",
+    gloss: "the Kerameikos, the potters’ quarter and cemetery of Athens",
+  },
+  {
+    head: "Massalia",
+    pos: "proper noun",
+    gloss: "Massalia (Marseilles), Greek colony of the Phocaeans in Gaul",
+  },
+  {
+    head: "Pergamon",
+    pos: "proper noun",
+    gloss: "Pergamon, Hellenistic city in Asia Minor",
+  },
+  {
+    head: "Kition",
+    pos: "proper noun",
+    gloss: "Kition, a Phoenician-Greek city on Cyprus",
+  },
+  {
+    head: "Kyrene",
+    pos: "proper noun",
+    gloss: "Cyrene, Greek colony in Libya",
+  },
+  {
+    head: "Sipylos",
+    pos: "proper noun",
+    gloss: "Sipylus, a mountain of Lydia, the home of Niobe",
+  },
+  {
+    head: "Niobe",
+    pos: "proper noun",
+    gloss: "Niobe, who lost her children to Apollo and Artemis and was turned into stone on Mount Sipylus",
+  },
+  {
+    head: "Oichalia",
+    pos: "proper noun",
+    gloss: "Oechalia, a legendary city, home of King Eurytus",
+  },
+  {
+    head: "Eurytos",
+    pos: "proper noun",
+    gloss: "Eurytus, king of Oechalia, father of Iole",
+  },
+  {
+    head: "Phrygien",
+    pos: "proper noun",
+    gloss: "Phrygia, the region of Anatolia",
+  },
+  {
+    head: "Kleinasien",
+    pos: "proper noun",
+    gloss: "Asia Minor, Anatolia",
+  },
+  {
+    head: "Sicilien",
+    pos: "proper noun",
+    gloss: "Sicily",
+  },
+  {
+    head: "Neilos",
+    pos: "proper noun",
+    gloss: "the Nile, which Usener treats as a river of the gods",
+  },
+  {
+    head: "Acheloos",
+    pos: "proper noun",
+    gloss: "Achelous, the river god, in Greek legend father of the Sirens",
+  },
+  {
+    head: "Olymp",
+    pos: "proper noun",
+    gloss: "Olympus, the mountain home of the Greek gods",
+  },
+  {
+    head: "Endymion",
+    pos: "proper noun",
+    gloss: "Endymion, the shepherd loved by Selene and put into eternal sleep",
+  },
+  {
+    head: "Hore",
+    pos: "proper noun",
+    gloss: "Hora, one of the Horai, goddesses of the seasons",
+  },
+  {
+    head: "Korybanten",
+    pos: "proper noun, plural",
+    gloss: "the Corybantes, ecstatic attendants of the Great Mother, often confused with the Curetes and Cabiri",
+  },
+  {
+    head: "Dioskur",
+    pos: "proper noun",
+    gloss: "Dioscurus, one of the Dioscuri, Castor and Polydeuces, the twin sons of Zeus",
+  },
+  {
+    head: "Argonauten",
+    pos: "proper noun, plural",
+    gloss: "the Argonauts, the heroes who sailed with Jason on the Argo",
+  },
+  {
+    head: "Orphiker",
+    pos: "proper noun, plural",
+    gloss: "the Orphics, followers of the Orphic mysteries",
+  },
+  {
+    head: "Nereide",
+    pos: "proper noun",
+    gloss: "a Nereid, one of the sea-nymphs, daughters of Nereus",
+  },
+  {
+    head: "Kentaure",
+    pos: "proper noun",
+    gloss: "Centaur, a half-human, half-horse creature",
+  },
+  {
+    head: "Phaethon",
+    pos: "proper noun",
+    gloss: "Phaethon, the son of Helios who drove his father’s chariot",
+  },
+  {
+    head: "Kirke",
+    pos: "proper noun",
+    gloss: "Circe, the enchantress daughter of Helios in the Odyssey",
+  },
+  {
+    head: "Theogonie",
+    pos: "noun",
+    gloss: "the Theogony, Hesiod’s poem on the birth and genealogy of the gods; Usener quotes it by verse number and treats the Titan genealogy as free poetic invention",
+  },
+  {
+    head: "Ilias",
+    pos: "proper noun",
+    gloss: "the Iliad, Homer’s epic of the Trojan war",
+  },
+  {
+    head: "Odyssee",
+    pos: "proper noun",
+    gloss: "the Odyssey, Homer’s epic of Odysseus’s return",
+  },
+  {
+    head: "Homer",
+    pos: "proper noun",
+    gloss: "Homer, the early Greek epic poet, author of the Iliad and the Odyssey",
+  },
+  {
+    head: "Hesiodos",
+    pos: "proper noun",
+    gloss: "Hesiod, the early Greek poet of the Theogony and Works and Days",
+  },
+  {
+    head: "Pindar",
+    pos: "proper noun",
+    gloss: "Pindar, Theban lyric poet of the early fifth century BC; Ol. = his Olympian Odes",
+  },
+  {
+    head: "Aischylos",
+    pos: "proper noun",
+    gloss: "Aeschylus, the Athenian tragedian; Hiket. = his Suppliants, Eum. = his Eumenides",
+  },
+  {
+    head: "Euripides",
+    pos: "proper noun",
+    gloss: "Euripides, the Athenian tragedian",
+  },
+  {
+    head: "Sophokles",
+    pos: "proper noun",
+    gloss: "Sophocles, the Athenian tragedian",
+  },
+  {
+    head: "Aristophanes",
+    pos: "proper noun",
+    gloss: "Aristophanes, the Athenian comic poet",
+  },
+  {
+    head: "Simonides",
+    pos: "proper noun",
+    gloss: "Simonides of Ceos, Greek lyric poet",
+  },
+  {
+    head: "Alkman",
+    pos: "proper noun",
+    gloss: "Alcman, the Spartan choral lyric poet",
+  },
+  {
+    head: "Kallimachos",
+    pos: "proper noun",
+    gloss: "Callimachus, the Alexandrian poet and scholar",
+  },
+  {
+    head: "Apollonios",
+    pos: "proper noun",
+    gloss: "Apollonius of Rhodes, author of the Argonautica",
+  },
+  {
+    head: "Nonnos",
+    pos: "proper noun",
+    gloss: "Nonnus of Panopolis, author of the Dionysiaca (fifth century AD)",
+  },
+  {
+    head: "Theokritos",
+    pos: "proper noun",
+    gloss: "Theocritus, the Hellenistic pastoral poet",
+  },
+  {
+    head: "Nikander",
+    pos: "proper noun",
+    gloss: "Nicander of Colophon, Hellenistic didactic poet",
+  },
+  {
+    head: "Aratos",
+    pos: "proper noun",
+    gloss: "Aratus, author of the astronomical poem Phaenomena",
+  },
+  {
+    head: "Panyasis",
+    pos: "proper noun",
+    gloss: "Panyassis, the epic poet of Halicarnassus",
+  },
+  {
+    head: "Herodot",
+    pos: "proper noun",
+    gloss: "Herodotus, the Greek historian",
+  },
+  {
+    head: "Pausanias",
+    pos: "proper noun",
+    gloss: "Pausanias, the second-century AD periegete, author of the Description of Greece; also, in Plato’s Symposium, the speaker who defends boy-love",
+  },
+  {
+    head: "Hellanikos",
+    pos: "proper noun",
+    gloss: "Hellanicus of Lesbos, fifth-century Greek logographer",
+  },
+  {
+    head: "Pherekydes",
+    pos: "proper noun",
+    gloss: "Pherecydes, the mythographer of Athens",
+  },
+  {
+    head: "Apollodoros",
+    pos: "proper noun",
+    gloss: "Apollodorus, whose Library is the standard handbook of Greek myth",
+  },
+  {
+    head: "Hesychios",
+    pos: "proper noun",
+    gloss: "Hesychius of Alexandria, whose lexicon preserves many rare Greek words and glosses",
+  },
+  {
+    head: "Themistokles",
+    pos: "proper noun",
+    gloss: "Themistocles, Athenian statesman of the Persian Wars",
+  },
+  {
+    head: "Solon",
+    pos: "proper noun",
+    gloss: "Solon, Athenian lawgiver and poet",
+  },
+  {
+    head: "Lykurgos",
+    pos: "proper noun",
+    gloss: "Lycurgus, a legendary king of Arcadia",
+  },
+  {
+    head: "Minos",
+    pos: "proper noun",
+    gloss: "Minos, the legendary king of Crete",
+  },
+  {
+    head: "Ovidius",
+    pos: "proper noun",
+    gloss: "Ovid, the Roman poet",
+  },
+  {
+    head: "Martianus",
+    pos: "proper noun",
+    gloss: "Martianus Capella, the Latin encyclopaedist of the fifth century AD",
+  },
+  {
+    head: "Lactant",
+    pos: "proper noun",
+    gloss: "Lactantius, the Christian Latin writer",
+  },
+  {
+    head: "Maximus",
+    pos: "proper noun",
+    gloss: "Maximus, here Valerius Maximus or Maximus of Tyre",
+  },
+  {
+    head: "Lydus",
+    pos: "proper noun",
+    gloss: "Johannes Lydus, sixth-century AD Byzantine antiquarian",
+  },
+  {
+    head: "Lobeck",
+    pos: "proper noun",
+    gloss: "Christian August Lobeck (1781–1860), German classical philologist and author of Aglaophamus",
+  },
+  {
+    head: "Mommsen",
+    pos: "proper noun",
+    gloss: "Theodor Mommsen (1817–1903), German historian of Rome, whose Die unteritalischen Dialekte and Römische Chronologie Usener cites",
+  },
+  {
+    head: "Muir",
+    pos: "proper noun",
+    gloss: "John Muir, editor of the Original Sanskrit Texts",
+  },
+  {
+    head: "Iuppiter",
+    pos: "proper noun",
+    gloss: "Jupiter, the Roman sky god and chief god; Iu-piter, ‘sky father’, from the root dju-",
+  },
+  {
+    head: "Iuno",
+    pos: "proper noun",
+    gloss: "Juno, the Roman goddess, wife of Jupiter; her month is Iunius",
+  },
+  {
+    head: "Iuna",
+    pos: "proper noun",
+    gloss: "Iuna, the older form Usener infers from the month name Iunius and the clan name Iunia",
+  },
+  {
+    head: "Iovis",
+    pos: "proper noun",
+    gloss: "Iovis, the oblique-case form of Iuppiter",
+  },
+  {
+    head: "Ianus",
+    pos: "proper noun",
+    gloss: "Janus, the Roman god of gateways and beginnings",
+  },
+  {
+    head: "Tellus",
+    pos: "proper noun",
+    gloss: "Tellus, the Roman goddess of the earth",
+  },
+  {
+    head: "Maia",
+    pos: "proper noun",
+    gloss: "Maia, the Roman goddess of spring growth, after whom the month of May is named",
+  },
+  {
+    head: "Maius",
+    pos: "proper noun",
+    gloss: "Maius, a Roman god of spring, from whom the month of May is named",
+  },
+  {
+    head: "Pomona",
+    pos: "proper noun",
+    gloss: "Pomona, the Roman goddess of fruit trees; her priest was the flamen Pomonalis",
+  },
+  {
+    head: "Pomo",
+    pos: "proper noun",
+    gloss: "Pomo, the male form (genitive Pomonis) beside Pomona in Roman glossaries",
+  },
+  {
+    head: "Caca",
+    pos: "proper noun",
+    gloss: "Caca, a Roman goddess, sister of Cacus, honoured by the Vestals",
+  },
+  {
+    head: "Fabulinus",
+    pos: "proper noun",
+    gloss: "Fabulinus, a Roman god who taught the child to speak",
+  },
+  {
+    head: "Dius",
+    pos: "proper noun",
+    gloss: "Dius, a Latin name of the sky god (Dius Fidius, the god of oaths); Usener places it beside the Greek Δῖος",
+  },
+  {
+    head: "Agni",
+    pos: "proper noun",
+    gloss: "Agni, the Vedic god of fire",
+  },
+  {
+    head: "Indra",
+    pos: "proper noun",
+    gloss: "Indra, the Vedic king of the gods, god of thunder",
+  },
+  {
+    head: "Sarasvatī",
+    pos: "proper noun",
+    gloss: "Sarasvati, the Vedic river and goddess",
+  },
+  {
+    head: "Rigveda",
+    pos: "proper noun",
+    gloss: "the Rigveda, the oldest Sanskrit collection of hymns",
+  },
+  {
+    head: "Rik",
+    pos: "proper noun",
+    gloss: "Rik, short for Rigveda, whose hymns (ṛc) Usener cites for divine names",
+  },
+  {
+    head: "Rigv.",
+    pos: "abbreviation",
+    gloss: "Rigveda",
+  },
+  {
+    head: "Hiket",
+    pos: "abbreviation",
+    gloss: "Hiketiden, Aeschylus’s Suppliants (Usener cites it as Hiket.)",
+  },
+  {
+    head: "Eum",
+    pos: "abbreviation",
+    gloss: "Eumeniden, Aeschylus’s Eumenides",
+  },
+  {
+    head: "Eurip",
+    pos: "abbreviation",
+    gloss: "Euripides",
+  },
+  {
+    head: "Aisch",
+    pos: "abbreviation",
+    gloss: "Aischylos, Aeschylus",
+  },
+  {
+    head: "Ol",
+    pos: "abbreviation",
+    gloss: "Olympische Oden, Pindar’s Olympian Odes",
+  },
+  {
+    head: "Ol.",
+    pos: "abbreviation",
+    gloss: "Olympische Oden, Pindar’s Olympian Odes",
+  },
+  {
+    head: "Paus",
+    pos: "abbreviation",
+    gloss: "Pausanias",
+  },
+  {
+    head: "Hom",
+    pos: "abbreviation",
+    gloss: "Homer or Homerisch",
+  },
+  {
+    head: "Cap",
+    pos: "abbreviation",
+    gloss: "Capella, Martianus Capella",
+  },
+  {
+    head: "Aristarch",
+    pos: "proper noun",
+    gloss: "Aristarchus of Samothrace, the Alexandrian scholar of Homer",
+  },
+  {
+    head: "Aristarche",
+    pos: "proper noun, plural",
+    gloss: "the Aristarcheans, followers of Aristarchus’s Homeric criticism",
+  },
+  {
+    head: "Alexandriner",
+    pos: "proper noun",
+    gloss: "Alexandrian, a scholar or poet of Hellenistic Alexandria",
+  },
+  {
+    head: "Attiker",
+    pos: "proper noun",
+    gloss: "Attic, an inhabitant of Attica",
+  },
+  {
+    head: "Athener",
+    pos: "proper noun",
+    gloss: "an Athenian",
+  },
+  {
+    head: "Athen",
+    pos: "proper noun",
+    gloss: "Athens",
+  },
+  {
+    head: "Dorier",
+    pos: "proper noun",
+    gloss: "Dorian, a member of the Doric Greek people",
+  },
+  {
+    head: "Elaphebolion",
+    pos: "proper noun",
+    gloss: "Elaphebolion, an Athenian month (March–April)",
+  },
+  {
+    head: "Munichion",
+    pos: "proper noun",
+    gloss: "Munichion, an Athenian month (April–May)",
+  },
+  {
+    head: "Posideon",
+    pos: "proper noun",
+    gloss: "Posideon, an Athenian month (December–January)",
+  },
+  {
+    head: "Kronoshügel",
+    pos: "noun",
+    gloss: "Kronos Hill, the hill of Cronus at Olympia",
+  },
+  {
+    head: "Kronosfest",
+    pos: "noun",
+    gloss: "the Kronia, the festival of Cronus, held in Athens and Rhodes",
+  },
+  {
+    head: "Kronosmonat",
+    pos: "noun",
+    gloss: "Kronion, the month of Cronus in some Greek calendars",
+  },
+  {
+    head: "Delier",
+    pos: "proper noun",
+    gloss: "Delian, a person from Delos",
+  },
+  {
+    head: "Delphier",
+    pos: "proper noun",
+    gloss: "Delphian, a person from Delphi",
+  },
+  {
+    head: "Eleer",
+    pos: "proper noun",
+    gloss: "Elean, a person from Elis",
+  },
+  {
+    head: "Ionier",
+    pos: "proper noun",
+    gloss: "Ionian, a member of the Ionic Greek people",
+  },
+  {
+    head: "Phrygier",
+    pos: "proper noun",
+    gloss: "Phrygian",
+  },
+  {
+    head: "Arkadier",
+    pos: "proper noun",
+    gloss: "Arcadian",
+  },
+  {
+    head: "Trozenier",
+    pos: "proper noun",
+    gloss: "person from Troezen",
+  },
+  {
+    head: "Phokäer",
+    pos: "proper noun",
+    gloss: "Phocaean, a person from Phocaea, founder of Massalia",
+  },
+  {
+    head: "Samier",
+    pos: "proper noun",
+    gloss: "person from Samos",
+  },
+  {
+    head: "Osker",
+    pos: "proper noun",
+    gloss: "Oscan, a member of the Oscan-speaking peoples of central Italy",
+  },
+  {
+    head: "Sabiner",
+    pos: "proper noun",
+    gloss: "Sabine, a member of the Sabine people of central Italy",
+  },
+  {
+    head: "Sabus",
+    pos: "proper noun",
+    gloss: "Sabus, the legendary eponym of the Sabines",
   },
 ];
