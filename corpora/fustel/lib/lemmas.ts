@@ -253,6 +253,35 @@ const LEMMA_REPAIRS: Readonly<Record<string, string>> = {
   répandir: "répandre",
   vainquir: "vaincre",
   fir: "faire",
+  précédérer: "précéder",
+  élevâer: "élever",
+  écrivir: "écrire",
+  ensuire: "ensuivre",
+  "dut-onr": "devoir",
+  réfléchisser: "réfléchir",
+  reçusser: "recevoir",
+  rejettr: "rejeter",
+  essaer: "essayer",
+  fuyer: "fuir",
+  démenter: "démentir",
+  appartener: "appartenir",
+  isre: "isoler",
+  Sabines: "sabin",
+  souter: "soutenir",
+  travaillasser: "travailler",
+  accueiller: "accueillir",
+  voicir: "voici",
+  aperçurer: "apercevoir",
+  retirâer: "retirer",
+  avertisser: "avertir",
+  habitâer: "habiter",
+  cessâtir: "cesser",
+  vouoir: "vouer",
+  instruiser: "instruire",
+  "rois-pontife": "roi-pontife",
+  "prêtres-fondateur": "prêtre-fondateur",
+  abaître: "abaisser",
+  dépendître: "dépendre",
 };
 
 /** 1864 spelling → modern Wiktionary headword (folded keys). */
@@ -281,15 +310,17 @@ const LATIN_TOKENS = new Set([
   "manesque", "dii", "quisque", "gignere", "genitor", "genus", "prœnomen",
   "dum", "conderet", "aut", "multa", "considere", "sedem", "patriis",
   "obstant", "tantæ", "inveniunt", "spondeo", "pro", "aris", "removisse", "deos",
-  "exstitit", "incipiunt", "per", "rege",
+  "exstitit", "incipiunt", "per", "rege", "suo",
 ]);
 
 /** Unambiguous 3rd-person imperfect subjunctive forms that UD_French-GSD (trained on journalism) mislabels. */
 const IMPERFECT_SUBJ_3SG = new Set([
-  "fût", "eût", "pût", "dût", "bût", "sût", "vînt", "devînt", "tînt", "appartînt", "entretînt",
+  "fût", "eût", "pût", "dût", "bût", "sût", "fallût", "vécût", "vînt", "devînt", "tînt",
+  "appartînt", "entretînt", "soutînt",
   "fît", "mît", "commît", "transmît", "prît", "crût", "parût", "disparût", "voulût",
-  "reçût", "conçût", "répondît", "prétendît", "perdît", "étendît", "réunît", "unît", "suffît",
-  "jouît", "sentît", "choisît", "produisît", "nuisît", "ralentît", "accomplît", "éteignît", "permît",
+  "reçût", "conçût", "répondît", "prétendît", "perdît", "étendît", "dépendît", "réunît", "unît",
+  "suffît", "jouît", "sentît", "choisît", "produisît", "nuisît", "ralentît", "accomplît",
+  "éteignît", "permît",
   "mangeât", "passât", "participât", "restât", "trouvât", "touchât", "séparât", "laissât",
   "préférât", "existât", "conférât", "commandât", "osât", "arrivât", "portât", "payât",
   "arrêtât", "continuât", "adoptât", "adressât", "allât", "avisât", "changeât", "confirmât",
@@ -297,13 +328,13 @@ const IMPERFECT_SUBJ_3SG = new Set([
   "représentât", "succédât", "usât", "veillât", "votât",
   "abusât", "éprouvât", "dérivât", "partageât", "donnât", "fondât", "ramenât", "attachât",
   "convoquât", "différât", "sacrifiât", "forçât", "demandât", "montrât", "élevât", "assurât",
-  "avouât", "brisât",
+  "avouât", "brisât", "rejetât", "essayât", "isolât", "tombât", "retirât", "habitât", "cessât",
 ]);
 const IMPERFECT_SUBJ_3PL = new Set([
-  "fussent", "fusent", "eussent", "pussent", "dussent", "fissent", "rencontrassent",
-  "adressassent", "offrissent", "assurassent", "attestassent", "découvrissent", "existassent",
-  "figurassent", "occupassent", "permissent", "prissent", "restassent", "sortissent",
-  "tombassent", "veillassent", "donnassent",
+  "fussent", "fusent", "eussent", "pussent", "dussent", "fissent", "reçussent", "allassent",
+  "rencontrassent", "adressassent", "offrissent", "assurassent", "attestassent", "découvrissent",
+  "existassent", "figurassent", "occupassent", "permissent", "prissent", "restassent",
+  "sortissent", "tombassent", "veillassent", "donnassent", "travaillassent",
 ]);
 
 /** Section-marker Roman numerals tagged NUM by UDPipe (kept readable without requiring a dictionary entry). */
@@ -332,6 +363,8 @@ export function repairWord(word: Token): Repaired {
   if (word.form === "Lar") return { lemma: "Lare", morph: "NOUN Gender=Masc|Number=Sing" };
   if (lower === "fata") return { lemma: "fata", morph: "NOUN Number=Plur" };
   if (word.form === "Abantes") return { lemma: "Abantes", morph: "PROPN Number=Plur" };
+  if (word.form === "Opunte") return { lemma: "Opunte", morph: "PROPN" };
+  if (word.lemma === "voicir") return { lemma: "voici", morph: "ADP" };
   if (word.form === "Dis" || LATIN_TOKENS.has(lower)) return { lemma: word.form, morph: "X Foreign=Yes" };
   if (word.lemma === "croistre") return { lemma: "croire", morph: "VERB Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin" };
   if (word.lemma === "éparser") return { lemma: "épars", morph: "ADJ Gender=Fem|Number=Plur" };

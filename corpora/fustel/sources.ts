@@ -56,6 +56,9 @@ export const WORK_SLUGS = [
   "book4-ch11",
   "book4-ch12",
   "book4-ch13",
+  "book5-ch1",
+  "book5-ch2",
+  "book5-ch3",
 ] as const;
 
 export type WorkSlug = (typeof WORK_SLUGS)[number];
@@ -107,6 +110,9 @@ export const WIKISOURCE_REVIDS: Readonly<Record<WorkSlug, { page: string; revid:
   "book4-ch11": { page: "La_Cité_antique,_1864/Livre_IV/Chapitre_XI", revid: 10403308, pages: "pp. 429–439" },
   "book4-ch12": { page: "La_Cité_antique,_1864/Livre_IV/Chapitre_XII", revid: 10411234, pages: "pp. 439–449" },
   "book4-ch13": { page: "La_Cité_antique,_1864/Livre_IV/Chapitre_XIII", revid: 10432857, pages: "pp. 449–460" },
+  "book5-ch1": { page: "La_Cité_antique,_1864/Livre_V/Chapitre_I", revid: 10508382, pages: "pp. 461–473" },
+  "book5-ch2": { page: "La_Cité_antique,_1864/Livre_V/Chapitre_II", revid: 10515884, pages: "pp. 473–511" },
+  "book5-ch3": { page: "La_Cité_antique,_1864/Livre_V/Chapitre_III", revid: 10516348, pages: "pp. 512–522" },
 };
 
 /** Vendored French source TSVs → SHA-256. */
@@ -156,6 +162,9 @@ export const SOURCE_SHA: Readonly<Record<WorkSlug, string>> = {
   "book4-ch11": "1730c1f13449d3ca2373e4b58cc4028a0dc8ea8e168f487ffeae69fa7bde15cd",
   "book4-ch12": "0b24158c9b94193a7b8f18cc044965146ce8aa8247d45643130c83b1db43f345",
   "book4-ch13": "96d5e0f60b76a74fea69ca02c8d82e46b07d321b4f11e3d6cc2706cfc6eb19c3",
+  "book5-ch1": "fdb7d3012320e1e72b1116707bd15eb07464f900e6467a15bfc570ab25bea710",
+  "book5-ch2": "e595a6caaeedb85e279c48d9e51decfc2d4fccfd5a3ef871f11d51a68d5a8cc7",
+  "book5-ch3": "1aea726282fb2cafd45b6d7ea86c172358b85ce527d123c3d70c91c3d8abb015",
 };
 
 /** Vendored CoNLL-U files → SHA-256. */
@@ -205,4 +214,7 @@ export const CONLLU_SHA: Readonly<Record<WorkSlug, string>> = {
   "book4-ch11": "e9aaf9a4562d49b4a16c14036e28368679d60219f23b89136f6313aef4910c65",
   "book4-ch12": "bca698b0b53300b96fc25eca7102957b47a0025c7c5914d662b4f0adbbee99ed",
   "book4-ch13": "849811a3848b9a3dafcaadfdc40cd169c88732af5e6204f0aa7d791feeb13c98",
+  "book5-ch1": "29642b47d3879ffad841da4803d0e2a7d5298a3ea4fbb5e41703e0f7dfced94b",
+  "book5-ch2": "4fd124cb42816f72d73ec8e5e2ef6ba9af78d9fb309f3c6dd149705cbd31ad74",
+  "book5-ch3": "4c780ffef17a59ca8ebdad18896f95850e0c3feb28ded0408d94addc7acf621b",
 };

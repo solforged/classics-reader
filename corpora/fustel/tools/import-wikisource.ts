@@ -334,6 +334,31 @@ const CHAPTERS: readonly ChapterSpec[] = [
     headFr: "Chapitre XIII — Révolutions de Sparte",
     headEn: "Chapter XIII — Revolutions of Sparta",
   },
+  {
+    slug: "book5-ch1",
+    page: "La Cité antique, 1864/Livre V/Chapitre I",
+    headFr: "Chapitre I — Nouvelles croyances ; la philosophie change les règles de la politique",
+    headEn: "Chapter I — New Beliefs: Philosophy Changes the Rules of Politics",
+  },
+  {
+    slug: "book5-ch2",
+    page: "La Cité antique, 1864/Livre V/Chapitre II",
+    headFr: "Chapitre II — La conquête romaine",
+    headEn: "Chapter II — The Roman Conquest",
+    subheads: {
+      "1": ["1° Quelques mots sur les origines et la population de Rome", "1. A Few Words on the Origins and Population of Rome"],
+      "2": ["2° Premiers agrandissements de Rome (753–350 avant Jésus-Christ)", "2. First Expansions of Rome (753–350 BCE)"],
+      "3": ["3° Comment Rome a acquis l’empire (350–140 avant Jésus-Christ)", "3. How Rome Acquired Empire (350–140 BCE)"],
+      "4": ["4° Rome détruit partout le régime municipal", "4. Rome Destroys the Municipal Regime Everywhere"],
+      "5": ["5° Les peuples soumis entrent successivement dans la cité romaine", "5. The Conquered Peoples Successively Enter the Roman City"],
+    },
+  },
+  {
+    slug: "book5-ch3",
+    page: "La Cité antique, 1864/Livre V/Chapitre III",
+    headFr: "Chapitre III — Le christianisme change les conditions du gouvernement",
+    headEn: "Chapter III — Christianity Changes the Conditions of Government",
+  },
 ];
 
 const DATA = join(import.meta.dir, "..", "data");
@@ -399,7 +424,11 @@ for (const ch of selected) {
       seenRefs.push(m[1]!);
       $(sup).remove();
     });
-    const text = cleanSpaces($el.text());
+    let text = cleanSpaces($el.text());
+    // Wikisource level-3 proofread dropped "ruine" across the p. 472/473 page break of V.1.24.
+    if (ch.slug === "book5-ch1") {
+      text = text.replace("tendaient comme elles à la du vieux régime municipal", "tendaient comme elles à la ruine du vieux régime municipal");
+    }
     if (!text) return;
     par++;
     lines.push(refs.length ? `P\t${par}\t${text}\t${refs.join(",")}` : `P\t${par}\t${text}`);
