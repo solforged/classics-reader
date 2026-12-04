@@ -1,4 +1,4 @@
-// Browser-safe Wire v2 columnar pack container (`CRPK`), compact lossless paradigm codec,
+// Browser-safe columnar wire pack container (`CRPK`), compact lossless paradigm codec,
 // and local SQLite hydrators shared by the pack builder (scripts/core/pack.ts) and the PWA worker (app/src/db.worker.ts).
 // Zero Node/Bun dependencies.
 import type { Analysis } from "../../scripts/core/types";
@@ -14,6 +14,7 @@ import {
   encodeTokenStream,
   LANG_DB_SCHEMA,
   PACK_SCHEMA_VERSION,
+  type TokenSpan,
   pushVarint,
   readVarint,
   rowSearchSourceFromSpans,
@@ -28,16 +29,20 @@ import type { Paradigm } from "./paradigm";
 const textEncoder = new TextEncoder();
 const textDecoder = new TextDecoder();
 
-/** 4-byte ASCII magic header ("CRPK") for Wire v2 columnar packs. */
+/** 4-byte ASCII magic header ("CRPK") for columnar wire packs. */
 export const WIRE_MAGIC = new Uint8Array([0x43, 0x52, 0x50, 0x4b]);
-export const WIRE_VERSION = 2;
 export const WIRE_KIND_CORPUS = 1;
 export const WIRE_KIND_LANG = 2;
+/**
+ * Container version per kind. Corpus v3 dropped `row_lens` (terminated text streams, self-delimiting
+ * token streams) and predicts token analyses from their surface form; language packs are unchanged at v2.
+ */
+const WIRE_VERSION_BY_KIND: Readonly<Record<number, number>> = { [WIRE_KIND_CORPUS]: 3, [WIRE_KIND_LANG]: 2 };
 
 const SRC_TO_CODE: Readonly<Record<Analysis[2], number>> = { e: 0, a: 1, w: 2, n: 3 };
 const CODE_TO_SRC: readonly Analysis[2][] = ["e", "a", "w", "n"];
 
-/** Returns true when `bytes` begins with a `CRPK` Wire v2 header. */
+/** Returns true when `bytes` begins with a `CRPK` header. */
 export function isWirePack(bytes: Uint8Array): boolean {
   return bytes.length >= 6
     && bytes[0] === WIRE_MAGIC[0]
@@ -62,7 +67,9 @@ export interface DecodedWireContainer {
 
 /** Encodes named raw byte sections into a self-describing `CRPK` binary container (for outer zstd compression). */
 export function encodeWireContainer(kind: number, sections: readonly WireSection[]): Uint8Array {
-  const header: number[] = [...WIRE_MAGIC, WIRE_VERSION, kind];
+  const version = WIRE_VERSION_BY_KIND[kind];
+  if (version === undefined) throw new Error(`Unknown wire pack kind ${kind}`);
+  const header: number[] = [...WIRE_MAGIC, version, kind];
   pushVarint(header, sections.length);
   const encodedNames = sections.map((s) => textEncoder.encode(s.name));
   let total = header.length;
@@ -100,8 +107,11 @@ export function encodeWireContainer(kind: number, sections: readonly WireSection
 export function decodeWireContainer(bytes: Uint8Array): DecodedWireContainer {
   if (!isWirePack(bytes)) throw new Error("Invalid wire pack magic (expected CRPK)");
   const version = bytes[4]!;
-  if (version !== WIRE_VERSION) throw new Error(`Unsupported wire pack version ${version} (expected ${WIRE_VERSION})`);
   const kind = bytes[5]!;
+  const expected = WIRE_VERSION_BY_KIND[kind];
+  if (version !== expected) {
+    throw new Error(`Unsupported wire pack version ${version} for kind ${kind} (expected ${expected ?? "a known kind"})`);
+  }
   let [count, pos] = readVarint(bytes, 6);
   const sections = new Map<string, Uint8Array>();
   for (let i = 0; i < count; i++) {
@@ -336,7 +346,7 @@ export interface CorpusWireRow {
   trText: string | null;
   layoutJson: string | null;
   trLayoutJson: string | null;
-  tokBlob: Uint8Array;
+  tokens: readonly TokenSpan[];
 }
 
 export interface CorpusWireInput {
@@ -355,7 +365,132 @@ export interface CorpusWireInput {
   corpusPara?: ReadonlyMap<string, Paradigm[]>;
 }
 
-/** Encodes a corpus's irreducible data as a columnar `CRPK` v2 wire payload (ready for outer `zstd`). */
+/** Terminates each cite / source / translation in its stream; 0xFF never occurs in UTF-8. */
+const TEXT_END = 0xff;
+/** Stands in for a null translation in `tr_text` (0xFE never occurs in UTF-8 either). */
+const TEXT_NULL = 0xfe;
+/** Wire token tag meaning "the analyses predicted for this surface form, flags 0". */
+const TAG_PREDICTED = 0;
+
+/** A form's analysis list joins the prediction table once it occurs this often (of 2, 3 and 5, 3 packed smallest). */
+const MIN_PREDICTION_COUNT = 3;
+
+/**
+ * Picks each surface form's most frequent analysis list (flags 0), for forms where that list occurs at least
+ * `MIN_PREDICTION_COUNT` times. Forms are sorted by code point so the table compresses well and encodes deterministically.
+ */
+function buildTokenPredictions(rows: readonly CorpusWireRow[]): [form: string, analyses: readonly number[]][] {
+  const listCounts = new Map<string, Map<string, { analyses: readonly number[]; count: number }>>();
+  for (const r of rows) {
+    for (const tok of r.tokens) {
+      if (tok.flags !== 0 || tok.length === 0) continue;
+      const form = r.srcText.slice(tok.start, tok.start + tok.length);
+      if (form.includes("\n")) continue;
+      let lists = listCounts.get(form);
+      if (!lists) listCounts.set(form, lists = new Map());
+      const key = tok.analyses.join(",");
+      const hit = lists.get(key);
+      if (hit) hit.count++;
+      else lists.set(key, { analyses: tok.analyses, count: 1 });
+    }
+  }
+  const out: [string, readonly number[]][] = [];
+  for (const [form, lists] of listCounts) {
+    let best: { analyses: readonly number[]; count: number } | undefined;
+    for (const l of lists.values()) if (!best || l.count > best.count) best = l;
+    if (best!.count >= MIN_PREDICTION_COUNT) out.push([form, best!.analyses]);
+  }
+  return out.sort(([a], [b]) => compareCodePoints(a, b));
+}
+
+function sameIds(a: readonly number[], b: readonly number[]): boolean {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+  return true;
+}
+
+/**
+ * Wire token stream for one row (self-delimiting): count, then per token deltaStart, length, tag.
+ * tag 0 = predicted analyses of the surface form; otherwise identical to `encodeTokenStream`'s tags.
+ */
+function pushWireTokens(
+  out: number[],
+  srcText: string,
+  tokens: readonly TokenSpan[],
+  predicted: ReadonlyMap<string, readonly number[]>,
+): void {
+  pushVarint(out, tokens.length);
+  let prevEnd = 0;
+  for (const tok of tokens) {
+    if (tok.start < prevEnd) throw new RangeError(`overlapping token at ${tok.start} < ${prevEnd}`);
+    pushVarint(out, tok.start - prevEnd);
+    pushVarint(out, tok.length);
+    const guess = tok.flags === 0 ? predicted.get(srcText.slice(tok.start, tok.start + tok.length)) : undefined;
+    if (guess && sameIds(guess, tok.analyses)) {
+      out.push(TAG_PREDICTED);
+    } else if (tok.flags === 0 && tok.analyses.length === 1) {
+      pushVarint(out, tok.analyses[0]! * 2);
+    } else {
+      pushVarint(out, tok.flags * 2 + 1);
+      pushVarint(out, tok.analyses.length);
+      for (const id of tok.analyses) pushVarint(out, id);
+    }
+    prevEnd = tok.start + tok.length;
+  }
+}
+
+function readWireTokens(
+  buf: Uint8Array,
+  pos: number,
+  srcText: string,
+  predicted: ReadonlyMap<string, readonly number[]>,
+): [tokens: TokenSpan[], next: number] {
+  let count: number;
+  [count, pos] = readVarint(buf, pos);
+  const tokens: TokenSpan[] = new Array(count);
+  let prevEnd = 0;
+  for (let i = 0; i < count; i++) {
+    let delta: number;
+    let length: number;
+    let tag: number;
+    [delta, pos] = readVarint(buf, pos);
+    [length, pos] = readVarint(buf, pos);
+    [tag, pos] = readVarint(buf, pos);
+    const start = prevEnd + delta;
+    let flags = 0;
+    let analyses: number[];
+    if (tag === TAG_PREDICTED) {
+      const guess = predicted.get(srcText.slice(start, start + length));
+      if (!guess) throw new Error(`No predicted analyses for token at ${start}`);
+      analyses = guess.slice();
+    } else if (tag % 2 === 0) {
+      analyses = [tag / 2];
+    } else {
+      flags = (tag - 1) / 2;
+      let k: number;
+      [k, pos] = readVarint(buf, pos);
+      analyses = new Array(k);
+      for (let j = 0; j < k; j++) [analyses[j], pos] = readVarint(buf, pos);
+    }
+    tokens[i] = { start, length, analyses, flags };
+    prevEnd = start + length;
+  }
+  return [tokens, pos];
+}
+
+function pushTerminated(chunks: Uint8Array[], text: string): void {
+  chunks.push(textEncoder.encode(text), TERMINATOR);
+}
+const TERMINATOR = Uint8Array.of(TEXT_END);
+const NULL_MARK = Uint8Array.of(TEXT_NULL);
+
+function readTerminated(buf: Uint8Array, pos: number): [text: string, next: number] {
+  const end = buf.indexOf(TEXT_END, pos);
+  if (end < 0) throw new RangeError("unterminated wire text");
+  return [textDecoder.decode(buf.subarray(pos, end)), end + 1];
+}
+
+/** Encodes a corpus's irreducible data as a columnar `CRPK` v3 wire payload (ready for outer `zstd`). */
 export function encodeCorpusWirePack(input: CorpusWireInput): Uint8Array {
   const { meta, works, morphs, lemmas, analyses, rows, notes, corpusDict, corpusPara } = input;
 
@@ -375,14 +510,22 @@ export function encodeCorpusWirePack(input: CorpusWireInput): Uint8Array {
   }
   const analysesBuf = concatBytes(analysisChunks);
 
-  // Columnar row streams: pure UTF-8 bytes with binary length arrays (sentinel-free & 100% lossless)
+  // Columnar row streams: UTF-8 text terminated by 0xFF (null translations as a lone 0xFE), and
+  // self-delimiting token streams whose analyses are predicted from the surface form where possible.
+  const predictions = buildTokenPredictions(rows);
+  const predicted = new Map(predictions);
+  const predictionBytes: number[] = [];
+  pushVarint(predictionBytes, predictions.length);
+  for (const [, ids] of predictions) {
+    pushVarint(predictionBytes, ids.length);
+    for (const id of ids) pushVarint(predictionBytes, id);
+  }
+
   const workRowCounts = new Array<number>(works.length).fill(0);
   const citeChunks: Uint8Array[] = [];
   const srcChunks: Uint8Array[] = [];
   const trChunks: Uint8Array[] = [];
-  const tokChunks: Uint8Array[] = [];
-  const rowLens: number[] = [];
-  pushVarint(rowLens, rows.length);
+  const tokBytes: number[] = [];
   const contBits = new Uint8Array(Math.ceil(rows.length / 8));
   const sparseLayouts: [delta: number, json: string][] = [];
   const sparseTrLayouts: [delta: number, json: string][] = [];
@@ -392,17 +535,11 @@ export function encodeCorpusWirePack(input: CorpusWireInput): Uint8Array {
   for (let i = 0; i < rows.length; i++) {
     const r = rows[i]!;
     workRowCounts[r.workId - 1]!++;
-    const citeB = textEncoder.encode(r.cite);
-    const srcB = textEncoder.encode(r.srcText);
-    const trB = r.trText !== null ? textEncoder.encode(r.trText) : null;
-    citeChunks.push(citeB);
-    srcChunks.push(srcB);
-    if (trB) trChunks.push(trB);
-    tokChunks.push(r.tokBlob);
-    pushVarint(rowLens, citeB.byteLength);
-    pushVarint(rowLens, srcB.byteLength);
-    pushVarint(rowLens, trB !== null ? trB.byteLength + 1 : 0);
-    pushVarint(rowLens, r.tokBlob.byteLength);
+    pushTerminated(citeChunks, r.cite);
+    pushTerminated(srcChunks, r.srcText);
+    if (r.trText === null) trChunks.push(NULL_MARK);
+    else pushTerminated(trChunks, r.trText);
+    pushWireTokens(tokBytes, r.srcText, r.tokens, predicted);
     if (r.continues) contBits[i >> 3]! |= 1 << (i & 7);
     if (r.layoutJson !== null) {
       sparseLayouts.push([i - prevLayoutIdx, r.layoutJson]);
@@ -428,12 +565,13 @@ export function encodeCorpusWirePack(input: CorpusWireInput): Uint8Array {
         trLayouts: sparseTrLayouts,
       })),
     },
-    { name: "row_lens", body: Uint8Array.from(rowLens) },
     { name: "continues", body: contBits },
     { name: "cites", body: concatBytes(citeChunks) },
     { name: "src_text", body: concatBytes(srcChunks) },
     { name: "tr_text", body: concatBytes(trChunks) },
-    { name: "tok_blobs", body: concatBytes(tokChunks) },
+    { name: "tok_forms", body: textEncoder.encode(predictions.map(([form]) => form).join("\n")) },
+    { name: "tok_predictions", body: Uint8Array.from(predictionBytes) },
+    { name: "tok_blobs", body: Uint8Array.from(tokBytes) },
   ];
 
   if (notes.length) {
@@ -515,8 +653,7 @@ interface DecodedCorpusWire {
   aSrc: string[];
   aSeg: (string | null)[];
   rowCount: number;
-  rowLensBuf: Uint8Array;
-  rowLensStart: number;
+  predicted: Map<string, number[]>;
   contBits: Uint8Array;
   citesBuf: Uint8Array;
   srcBuf: Uint8Array;
@@ -586,8 +723,21 @@ function decodeCorpusWire(wireBytes: Uint8Array): DecodedCorpusWire {
     trLayoutMap.set(accIdx, json);
   }
 
-  const rowLensBuf = req("row_lens");
-  const [rowCount, rowLensStart] = readVarint(rowLensBuf, 0);
+  const predBuf = req("tok_predictions");
+  let [predCount, pPos] = readVarint(predBuf, 0);
+  const forms = predCount ? textDecoder.decode(req("tok_forms")).split("\n") : [];
+  if (forms.length !== predCount) throw new Error(`tok_forms has ${forms.length} forms, expected ${predCount}`);
+  const predicted = new Map<string, number[]>();
+  for (const form of forms) {
+    let k: number;
+    [k, pPos] = readVarint(predBuf, pPos);
+    const ids: number[] = new Array(k);
+    for (let j = 0; j < k; j++) [ids[j], pPos] = readVarint(predBuf, pPos);
+    predicted.set(form, ids);
+  }
+
+  let rowCount = 0;
+  for (const n of rowsMeta.workRowCounts) rowCount += n;
   return {
     meta,
     works,
@@ -604,8 +754,7 @@ function decodeCorpusWire(wireBytes: Uint8Array): DecodedCorpusWire {
     aSrc,
     aSeg,
     rowCount,
-    rowLensBuf,
-    rowLensStart,
+    predicted,
     contBits: req("continues"),
     citesBuf: req("cites"),
     srcBuf: req("src_text"),
@@ -666,8 +815,7 @@ function streamRowsIntoDb(
   resolveConcordanceLemmaId: (lemma: string, localMatchingAids: readonly number[]) => number,
   onLemmaHit: (globalLemmaId: number) => void,
 ): { totalTokens: number; totalPostings: number; postingsByKey: Map<string, { lemmaId: number; workId: number; list: Posting[] }> } {
-  const { rowCount, rowLensBuf, contBits, citesBuf, srcBuf, trBuf, tokBuf, rowsMeta, layoutMap, trLayoutMap, aLemmaId, aSrc, aSeg } = wire;
-  let lPos = wire.rowLensStart;
+  const { rowCount, predicted, contBits, citesBuf, srcBuf, trBuf, tokBuf, rowsMeta, layoutMap, trLayoutMap, aLemmaId, aSrc, aSeg } = wire;
   let citePos = 0;
   let srcPos = 0;
   let trPos = 0;
@@ -681,27 +829,15 @@ function streamRowsIntoDb(
   const postingsByKey = new Map<string, { lemmaId: number; workId: number; list: Posting[] }>();
 
   for (let i = 0; i < rowCount; i++) {
-    let citeLen: number;
-    let srcLen: number;
-    let trLenPlusOne: number;
-    let tokLen: number;
-    [citeLen, lPos] = readVarint(rowLensBuf, lPos);
-    [srcLen, lPos] = readVarint(rowLensBuf, lPos);
-    [trLenPlusOne, lPos] = readVarint(rowLensBuf, lPos);
-    [tokLen, lPos] = readVarint(rowLensBuf, lPos);
-
-    const cite = textDecoder.decode(citesBuf.subarray(citePos, citePos + citeLen));
-    citePos += citeLen;
-    const srcText = textDecoder.decode(srcBuf.subarray(srcPos, srcPos + srcLen));
-    srcPos += srcLen;
+    let cite: string;
+    let srcText: string;
     let trText: string | null = null;
-    if (trLenPlusOne > 0) {
-      const trLen = trLenPlusOne - 1;
-      trText = textDecoder.decode(trBuf.subarray(trPos, trPos + trLen));
-      trPos += trLen;
-    }
-    const rawTokBlob = tokBuf.subarray(tokPos, tokPos + tokLen);
-    tokPos += tokLen;
+    [cite, citePos] = readTerminated(citesBuf, citePos);
+    [srcText, srcPos] = readTerminated(srcBuf, srcPos);
+    if (trBuf[trPos] === TEXT_NULL) trPos++;
+    else [trText, trPos] = readTerminated(trBuf, trPos);
+    let tokens: TokenSpan[];
+    [tokens, tokPos] = readWireTokens(tokBuf, tokPos, srcText, predicted);
 
     const rowId = rowIdOffset + i + 1;
     const workId = workIdOffset + workIdx + 1;
@@ -716,7 +852,6 @@ function streamRowsIntoDb(
     const layoutJson = layoutMap.get(i) ?? null;
     const trLayoutJson = trLayoutMap.get(i) ?? null;
 
-    const tokens = decodeTokenStream(rawTokBlob);
     totalTokens += tokens.length;
 
     const rowLemmaIds = new Set<number>();
@@ -776,14 +911,13 @@ function streamRowsIntoDb(
       insertFts.run(rowId, ftsSrc, ftsTr);
     }
 
-    let storedTokBlob = rawTokBlob;
     if (analysisIdMap) {
       for (let t = 0; t < tokens.length; t++) {
         const aids = tokens[t]!.analyses;
         for (let j = 0; j < aids.length; j++) aids[j] = analysisIdMap[aids[j]!]!;
       }
-      storedTokBlob = encodeTokenStream(tokens);
     }
+    const storedTokBlob = encodeTokenStream(tokens);
 
     const lemmasBlob = encodeIdList([...rowLemmaIds].sort((a, b) => a - b));
     insertRow.run(rowId, workId, ord, cite, continues, srcText, trText, layoutJson, trLayoutJson, storedTokBlob, lemmasBlob);
@@ -869,7 +1003,7 @@ function mergeCompactCorpusParas(
 }
 
 /**
- * Hydrates a local SQLite corpus DB from an uncompressed `CRPK` v2 wire payload, rebuilding
+ * Hydrates a local SQLite corpus DB from an uncompressed `CRPK` v3 wire payload, rebuilding
  * `lemmas.count`, `lemmas.fold`, `lemmas.search_key`, `rows.lemmas_blob`, `lemma_postings`,
  * `rows_fts` (`columnsize=0`), `dict_blocks`, `para_blocks`, and indexes locally.
  */
@@ -1177,7 +1311,7 @@ function readInstalledCollections(db: PackSqlQueryTarget): Record<string, string
 }
 
 /**
- * Ingests (installs or replaces) a single collection `CRPK` v2 wire pack inside a reader's local
+ * Ingests (installs or replaces) a single collection `CRPK` v3 wire pack inside a reader's local
  * SQLite DB (`corpus-<reader>.db`). If the DB is empty, hydrates it fresh; otherwise atomically
  * replaces any prior copy of that collection and merges morphs, lemmas, analyses, rows, FTS5,
  * postings, notes, and `dict_blocks`/`para_blocks`.

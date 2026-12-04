@@ -41,6 +41,7 @@ import {
   decodeCompactParadigmList,
   decodeWireContainer,
   encodeCompactParadigms,
+  encodeCorpusWirePack,
   encodeWireContainer,
   hydrateCorpusPack,
   hydrateLangPack,
@@ -949,7 +950,7 @@ describe("buildCorpusPack, buildLangPack, and ATTACH queries", () => {
     expect(rowSearchSourceFromSpans(enc.text, enc.tokens, aSrc, aSeg, san.searchKey, san.searchContext))
       .toBe(rowSearchSource(sanRow, ["san"], sanAnalyses, san.searchKey, san.searchContext));
 
-    // 4. End-to-end Wire v2 encode -> zstd -> hydrateCorpusPack / hydrateLangPack round-trip
+    // 4. End-to-end corpus/lang wire encode -> zstd -> hydrateCorpusPack / hydrateLangPack round-trip
     const dir = await makeTmp();
     const site: ReaderSite = {
       id: "wire-lat", name: "Wire Lat", shortName: "WLat",
@@ -1021,6 +1022,59 @@ describe("buildCorpusPack, buildLangPack, and ATTACH queries", () => {
     const pMap = inflateBlock<CompactParadigm[]>(pBlock.body);
     expect(decodeCompactParadigmList(pMap["abnuo"]!, keys)).toEqual(paraMap.get("abnuo")!);
     langDb.close();
+  });
+
+  test("corpus wire rows round-trip exactly through predicted analyses and terminated text streams", async () => {
+    const tok = (start: number, length: number, analyses: number[], flags = 0): TokenSpan => ({ start, length, analyses, flags });
+    const rows: { workId: number; cite: string; srcText: string; trText: string | null; tokens: TokenSpan[] }[] = [
+      { workId: 1, cite: "1.1", srcText: "amat amat amat", trText: "Loves.", tokens: [tok(0, 4, [1]), tok(5, 4, [1]), tok(10, 4, [1])] },
+      // Same surface with a different analysis than the predicted one, and a multi-analysis token.
+      { workId: 1, cite: "1.2", srcText: "amat puer", trText: "", tokens: [tok(0, 4, [2]), tok(5, 4, [3, 4])] },
+      // Flagged token on a predicted surface must keep its flags; repeated multi-analysis list is predicted.
+      { workId: 1, cite: "§3", srcText: "puer puer amat", trText: null, tokens: [tok(0, 4, [3, 4]), tok(5, 4, [3, 4]), tok(10, 4, [1], 1)] },
+      { workId: 2, cite: "", srcText: "", trText: null, tokens: [] },
+      // Unanalysed tokens predicted as an empty list; zero-length token never predicted.
+      {
+        workId: 2, cite: "4", srcText: "x x x\x1ey", trText: "ἀγαθός\x1dsecond",
+        tokens: [tok(0, 1, []), tok(2, 1, []), tok(4, 1, []), tok(6, 0, [2]), tok(6, 1, [200])],
+      },
+    ];
+    const workMeta = (slug: string): PackedWorkMeta => ({
+      slug, abbr: slug, title: slug, english: slug, summary: "", collection: "c", group: "G",
+      levels: [{ name: "Sec" }], sources: { la: "" },
+    });
+    const wire = encodeCorpusWirePack({
+      meta: {
+        readerId: "wire-rt", packId: "lat", langCode: "lat", langName: "Latin",
+        site: {
+          id: "wire-rt", name: "", shortName: "", eyebrow: "", lede: "", credits: "", corpus: "",
+          searchHint: "", searchPlaceholder: "", countNote: "",
+          sides: [{ id: "la", role: "source", label: "Latin" }], collections: [], groups: [], sourceNotes: {},
+        },
+      },
+      works: [workMeta("a"), workMeta("b")],
+      morphs: ["VERB", "NOUN"],
+      lemmas: [["amo", "", "", 1, ""], ["puer", "", "", 2, ""]],
+      analyses: Array.from({ length: 200 }, (_, i) => ({ lemmaId: (i % 2) + 1, morphId: (i % 2) + 1, src: "e" as const, seg: null })),
+      rows: rows.map((r) => ({ ...r, continues: 0, layoutJson: null, trLayoutJson: null })),
+      notes: [],
+    });
+    const forms = decodeWireContainer(wire).sections.get("tok_forms")!;
+    expect(new TextDecoder().decode(forms)).toBe("amat\npuer\nx");
+
+    const db = new Database(":memory:");
+    await hydrateCorpusPack(bunSqlTarget(db), wire, { fold: lat.fold, searchKey: lat.searchKey }, (raw) => deflateRawSync(raw));
+    const stored = db.query<{ work_id: number; cite: string; src_text: string; tr_text: string | null; tok_blob: Uint8Array }, []>(
+      "SELECT work_id, cite, src_text, tr_text, tok_blob FROM rows ORDER BY id",
+    ).all();
+    expect(stored.map((r) => ({ ...r, tok_blob: [...r.tok_blob] }))).toEqual(rows.map((r) => ({
+      work_id: r.workId,
+      cite: r.cite,
+      src_text: r.srcText,
+      tr_text: r.trText,
+      tok_blob: [...encodeTokenStream(r.tokens)],
+    })));
+    db.close();
   });
 
   test("findBlockKey matches SQLite BINARY block lookup across BMP and supplementary planes", () => {

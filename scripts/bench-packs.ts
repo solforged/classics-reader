@@ -1,5 +1,5 @@
 // Repeatable pack size, hydration-speed, and lossless-parity benchmark harness.
-// Measures Wire v2 `.pack.zst` download size (MB & B/tok), hydrated local SQLite size (OPFS),
+// Measures wire `.pack.zst` download size (MB & B/tok), hydrated local SQLite size (OPFS),
 // hydration latency (ms), and lossless equivalence against any existing v1 `.db` / `.db.zst` baseline.
 //
 // Usage:

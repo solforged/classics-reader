@@ -1,5 +1,5 @@
 // Deploys the offline-first Glossa reader entirely to Cloudflare:
-// 1. Builds zstd Wire v2 packs (dist/packs/) and syncs them incrementally to Cloudflare R2 (packs.solforged.io).
+// 1. Builds zstd wire packs (dist/packs/) and syncs them incrementally to Cloudflare R2 (packs.solforged.io).
 // 2. Builds the PWA shell (dist/app/) pointed at PACKS_URL, stages Cloudflare Pages `_headers`, and deploys to Pages.
 //
 // Usage:

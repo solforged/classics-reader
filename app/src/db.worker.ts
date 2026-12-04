@@ -429,7 +429,7 @@ async function storePackBytes(file: string, bytes: Uint8Array): Promise<number> 
   return bytes.byteLength;
 }
 
-/** Hydrates a `CRPK` Wire v2 pack directly into a local OPFS (or in-memory) SQLite DB and returns its byte size. */
+/** Hydrates a `CRPK` wire pack directly into a local OPFS (or in-memory) SQLite DB and returns its byte size. */
 async function hydrateWirePackToStorage(
   file: string,
   kind: "corpus" | "lang",

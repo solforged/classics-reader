@@ -1,4 +1,4 @@
-// Builds offline-first Wire v2 columnar packs (`.pack.zst`) and hydrated local SQLite packs from reader data:
+// Builds offline-first columnar wire packs (`.pack.zst`) and hydrated local SQLite packs from reader data:
 //   corpus-<id>.pack.zst   irreducible columnar wire pack hydrated into local OPFS `corpus-<id>.db` on install
 //   lang-<pack>.pack.zst   single-stream dictionaries & compact paradigms hydrated into local OPFS `lang-<pack>.db`
 //   catalog.json           manifest of every language and corpus pack (hashes, sizes, works and citation abbreviations)
@@ -568,7 +568,7 @@ interface LemmaEntry {
   count: number;
 }
 
-/** Builds a lossless columnar `CRPK` v2 wire payload for one corpus, verifying posting counts against `lexicon.json`. */
+/** Builds a lossless columnar `CRPK` v3 wire payload for one corpus, verifying posting counts against `lexicon.json`. */
 export function buildCorpusWirePack(input: CorpusWireBuildInput): {
   wireBytes: Uint8Array;
   stats: Omit<CorpusPackStats, "dictBlocks" | "bytes"> & { wireBytes: number };
@@ -806,7 +806,7 @@ export function buildCorpusWirePack(input: CorpusWireBuildInput): {
         trText: encodedTr.trText,
         layoutJson: encodedSrc.layoutJson,
         trLayoutJson: encodedTr.trLayoutJson,
-        tokBlob: encodedSrc.tokBlob,
+        tokens: encodedSrc.tokens,
       });
     }
 
@@ -906,7 +906,7 @@ export function buildCorpusWirePack(input: CorpusWireBuildInput): {
   };
 }
 
-/** Builds a self-contained `corpus-<id>.db` SQLite pack by encoding Wire v2 and hydrating it locally. */
+/** Builds a self-contained `corpus-<id>.db` SQLite pack by encoding the corpus wire pack and hydrating it locally. */
 export async function buildCorpusPack(input: CorpusPackInput): Promise<CorpusPackStats> {
   const { pack, outPath, includeFts = true, targetBlockBytes = 65_536 } = input;
   const { wireBytes } = buildCorpusWirePack(input);
@@ -1028,7 +1028,7 @@ const sha256Hex = (data: Uint8Array): string => {
 
 /**
  * Writes `<stem>.<hash12>.pack.zst` (or `<stem>.pack.zst` when `contentAddressed` is false) at zstd level 19
- * from an uncompressed `CRPK` v2 wire payload and returns exact sizes & digests.
+ * from an uncompressed `CRPK` wire payload and returns exact sizes & digests.
  */
 export async function writeWirePackFile(
   wireBytes: Uint8Array,

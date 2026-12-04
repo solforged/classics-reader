@@ -1,4 +1,4 @@
-// Publishes content-addressed Wire v2 packs (dist/packs/) to Cloudflare R2 (or any S3-compatible object store).
+// Publishes content-addressed wire packs (dist/packs/) to Cloudflare R2 (or any S3-compatible object store).
 // Unchanged `<name>.<hash>.pack.zst` files are skipped, missing packs upload in parallel with immutable caching,
 // and `catalog.json` uploads LAST with `must-revalidate` so clients never observe a partial deploy.
 //
