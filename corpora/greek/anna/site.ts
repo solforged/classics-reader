@@ -18,6 +18,7 @@ export const anna: Collection = {
     sourceNotes: {
       e: `<span class="badge" title="Tagged by UDPipe 2 and Morpheus; checked by hand only where doubtful">machine-tagged</span>`,
     },
+    group: "History & Biography",
   },
   groups: [GROUP],
   credits: "Anna Komnene: August Reifferscheid’s Teubner text (1884), from First1KGreek, " +

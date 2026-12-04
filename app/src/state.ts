@@ -85,6 +85,18 @@ export function findCollectionForWork(reader: CatalogReader | undefined, workSlu
   return reader?.collections?.find((c) => c.works.some((w) => w.slug === workSlug));
 }
 
+/** A reader in more collections than this opens on an index of them, and each has a page of its own. */
+const MAX_COLLECTIONS_ON_ONE_PAGE = 5;
+
+export function hasCollectionPages(reader: CatalogReader | undefined): boolean {
+  return (reader?.collections?.length ?? 0) > MAX_COLLECTIONS_ON_ONE_PAGE;
+}
+
+/** A collection's own page: its contents, downloads and progress. */
+export function collectionHash(readerId: string, collectionId: string): string {
+  return `#/${encodeURIComponent(readerId)}/${encodeURIComponent(collectionId)}`;
+}
+
 export function isWorkInstalled(readerId: string, workSlug: string): boolean {
   if (!isReaderInstalled(readerId)) return false;
   const reader = findCatalogReader(readerId);

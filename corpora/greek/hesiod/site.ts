@@ -15,6 +15,7 @@ export const hesiod: Collection = {
       credit: "Hugh G. Evelyn-White’s note to his translation (Loeb Classical Library, 1914), via the Perseus Digital Library.",
       introLabel: "About this poem",
     },
+    group: "Epic & Lyric",
   },
   groups: [GROUP],
   credits: "Hesiod: Hugh G. Evelyn-White’s Loeb Greek and English (1914), public domain, via the Perseus Digital Library; " +

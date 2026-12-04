@@ -17,10 +17,12 @@ import type { InstallProgress, ProgressRecord, ReaderHomeData, WorkCoverageStats
 import { esc, escInlineHtml, formatBytes } from "../render";
 import {
   appState,
+  collectionHash,
   collectionUpdateBytes,
   findCatalogReader,
   findCollectionForWork,
   go,
+  hasCollectionPages,
   installCollectionPack,
   installReaderPack,
   isCollectionInstalled,
@@ -450,9 +452,10 @@ export function renderNeedsDownload(host: ViewHost, readerId: string, targetHash
   return () => cleanup();
 }
 
-/** Table of contents for a reader, matching the Library 2-zone editorial desk.
- *  Supports collection-split readers both before and after individual collections are installed. */
-export async function renderReaderContents(host: ViewHost, readerId: string): Promise<() => void> {
+/** Table of contents for a reader, matching the Library 2-zone editorial desk: all its works, an index of its
+ *  collections when it has many, or one collection's page (`collectionId`). Supports collection-split readers both
+ *  before and after individual collections are installed. */
+export async function renderReaderContents(host: ViewHost, readerId: string, collectionId?: string): Promise<() => void> {
   const { root } = host;
   const packId = packIdForReader(readerId);
   const catalogReader = findCatalogReader(readerId);
@@ -498,6 +501,8 @@ export async function renderReaderContents(host: ViewHost, readerId: string): Pr
     id: string;
     title: string;
     intro?: string;
+    subtitle?: string;
+    group?: string;
     catalogCol?: CatalogCollection;
     installed: boolean;
     works: DisplayWork[];
@@ -512,6 +517,8 @@ export async function renderReaderContents(host: ViewHost, readerId: string): Pr
         id: col.id,
         title: siteCol?.title ?? col.title,
         intro: siteCol?.intro,
+        subtitle: siteCol?.subtitle ?? col.subtitle,
+        group: col.group ?? siteCol?.group,
         catalogCol: col,
         installed: colInstalled,
         works: col.works.map((w) => {
@@ -536,6 +543,8 @@ export async function renderReaderContents(host: ViewHost, readerId: string): Pr
         id: col.id,
         title: col.title,
         intro: col.intro,
+        subtitle: col.subtitle,
+        group: col.group,
         installed: true,
         works: (home?.works ?? [])
           .filter((w) => w.meta.collection === col.id)
@@ -555,14 +564,23 @@ export async function renderReaderContents(host: ViewHost, readerId: string): Pr
   }
 
   const isSplit = Boolean(catalogReader?.collections?.length);
+  // A collection's page shows that collection; a reader in many opens on an index of them instead of all their works.
+  const page = collectionId ? sections.find((s) => s.id === collectionId) : undefined;
+  const isIndex = !page && hasCollectionPages(catalogReader);
+  const pageSlugs = page ? new Set(page.works.map((w) => w.slug)) : undefined;
+  const onPage = (slug: string) => !pageSlugs || pageSlugs.has(slug);
+  /** Collections under their index headings, in the order the headings first come; one untitled run if none has one. */
+  const indexGroups: [string, DisplayCollection[]][] = sections.every((s) => s.group)
+    ? [...Map.groupBy(sections, (s) => s.group!)]
+    : [["", sections]];
   const installedSections = sections.filter((s) => s.installed);
   const recentWorks = (home?.works ?? [])
-    .filter((w) => w.progress)
+    .filter((w) => w.progress && onPage(w.slug))
     .sort((a, b) => b.progress!.updatedAt - a.progress!.updatedAt)
     .slice(0, 3);
 
   // Begin past front matter: at the first work with words to click.
-  const installedWorks = installedSections.flatMap((s) => s.works);
+  const installedWorks = (page ? [page] : sections).filter((s) => s.installed).flatMap((s) => s.works);
   const firstInstalledWork = installedWorks.find((w) => w.hasWordHelp) ?? installedWorks[0];
   const readingItems = recentWorks.length
     ? recentWorks.map((w) => ({
@@ -589,8 +607,21 @@ export async function renderReaderContents(host: ViewHost, readerId: string): Pr
       </section>`
     : "";
 
-  const collectionsNavHtml = sections.length > 1
-    ? `<section class="lib-aside-block">
+  let collectionsNavHtml = "";
+  if (page) {
+    collectionsNavHtml = `<section class="lib-aside-block toc-siblings">
+        <h2 class="lib-kicker">Collections</h2>
+        <ul class="toc-nav">
+          ${indexGroups.flatMap(([, cols]) => cols).map((sec) => `<li>
+            <a class="toc-nav-btn" href="${collectionHash(readerId, sec.id)}"${sec === page ? ' aria-current="page"' : ""}>
+              <span>${esc(sec.title)}</span>
+              <span class="ui-sans muted num">${sec.installed ? `${savedLabel()} · ` : ""}${sec.works.length}</span>
+            </a>
+          </li>`).join("")}
+        </ul>
+      </section>`;
+  } else if (!isIndex && sections.length > 1) {
+    collectionsNavHtml = `<section class="lib-aside-block">
         <h2 class="lib-kicker">Collections</h2>
         <ul class="toc-nav">
           ${sections.map((sec) => `<li>
@@ -600,14 +631,15 @@ export async function renderReaderContents(host: ViewHost, readerId: string): Pr
             </button>
           </li>`).join("")}
         </ul>
-      </section>`
-    : "";
+      </section>`;
+  }
 
-  const bookmarksAsideHtml = home?.bookmarks.length
+  const bookmarks = (home?.bookmarks ?? []).filter((b) => onPage(b.workSlug));
+  const bookmarksAsideHtml = bookmarks.length
     ? `<section class="lib-aside-block">
         <h2 class="lib-kicker">Bookmarks</h2>
         <ul class="ribbon-list">
-          ${home.bookmarks.slice(0, 8).map((b) => {
+          ${bookmarks.slice(0, 8).map((b) => {
             const w = homeWorkBySlug.get(b.workSlug);
             const title = w ? compactWorkTitle(w.meta.title, w.meta.english) : b.workSlug;
             return `<li><a class="ribbon-link" href="#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(b.workSlug)}?cite=${encodeURIComponent(b.cite)}">
@@ -621,7 +653,7 @@ export async function renderReaderContents(host: ViewHost, readerId: string): Pr
 
   const remainingAllBytes = catalogReader && isSplit ? remainingCollectionsWireBytes(catalogReader) : 0;
   const readerUpdate = catalogReader && installed ? readerUpdateBytes(catalogReader) : 0;
-  const bulkActionsHtml = isSplit && (remainingAllBytes > 0 || readerUpdate > 0)
+  const bulkActionsHtml = isSplit && !page && (remainingAllBytes > 0 || readerUpdate > 0)
     ? `<section class="lib-aside-block">
         <h2 class="lib-kicker">Offline packs</h2>
         <div class="toc-bulk-actions">
@@ -667,12 +699,48 @@ export async function renderReaderContents(host: ViewHost, readerId: string): Pr
   // Phones start with groups closed but the ones being read, so a long collection opens as its list of headings.
   const groupsOpen = !matchMedia("(max-width: 900px)").matches;
 
-  const multiCol = sections.length > 1;
+  const multiCol = !page && sections.length > 1;
   const isManuscriptReader = hasManuscript(readerId);
   const unitLabel = manuscriptUnitLabel(readerId);
-  const contentsMainHtml = sections.map((sec) => {
+  const countLabel = (n: number) => `${n.toLocaleString("en")} ${unitLabel}${n === 1 ? "" : "s"}`;
+  const totalWorksCount = sections.reduce((n, s) => n + s.works.length, 0);
+  const totalLemmasCount = home?.vocab.totalLemmas ?? catalogReader?.lemmas ?? 0;
+
+  /** An index card: the collection, its size and what of it is on the device; its page has the rest. */
+  const renderCollectionCard = (sec: DisplayCollection): string => {
+    const col = sec.catalogCol;
+    const update = sec.installed && col && catalogReader ? collectionUpdateBytes(catalogReader, col) : 0;
+    const state = update
+      ? `<span class="cat-state">Update available</span>`
+      : sec.works.some((w) => w.progress)
+        ? `<span class="cat-state">Reading</span>`
+        : sec.installed
+          ? `<span class="cat-state">${savedLabel()}</span>`
+          : col && catalogReader
+            ? `<span title="Download size">${formatBytes(collectionWireSizeBytes(catalogReader, col))} download</span>`
+            : "";
+    const sub = sec.subtitle || sec.works.slice(0, 2).map((w) => compactWorkTitle(w.title, w.english)).join(", ");
+    return `<li class="cat-item"><a class="cat-row" href="${collectionHash(readerId, sec.id)}">
+      <span class="cat-head">
+        <span class="cat-lang">${countLabel(sec.works.length)}</span>
+        <span class="cat-right">${state}</span>
+      </span>
+      <span class="cat-title">${esc(sec.title)}</span>
+      ${sub ? `<span class="cat-eyebrow" title="${esc(sub)}"><bdi>${esc(sub)}</bdi></span>` : ""}
+    </a></li>`;
+  };
+  const renderIndex = () => `<header class="lib-main-head">
+      <h2>Contents</h2>
+      <span class="ui-sans muted">${sections.length} collections · ${countLabel(totalWorksCount)}</span>
+    </header>
+    ${indexGroups.map(([title, cols]) => `<div class="cat-shelf">
+      ${title ? `<header class="cat-shelf-head"><h3>${esc(title)}</h3></header>` : ""}
+      <ul class="cat-grid">${cols.map(renderCollectionCard).join("")}</ul>
+    </div>`).join("")}`;
+
+  const contentsMainHtml = isIndex ? renderIndex() : (page ? [page] : sections).map((sec) => {
     const sectionAttr = manuscriptSectionAttr(readerId, sec.id);
-    const workCountLabel = `${sec.works.length} ${unitLabel}${sec.works.length === 1 ? "" : "s"}`;
+    const workCountLabel = countLabel(sec.works.length);
     let colControlsHtml = `<span class="ui-sans muted">${workCountLabel}</span>`;
     if (isSplit && sec.catalogCol && catalogReader) {
       const colUpdate = sec.installed ? collectionUpdateBytes(catalogReader, sec.catalogCol) : 0;
@@ -706,7 +774,7 @@ export async function renderReaderContents(host: ViewHost, readerId: string): Pr
     const bodyHtml = groups.length
       ? collectionPlate + groups.map(({ id, title, spec, works }) => {
         const gAttr = spec?.section ? manuscriptSectionAttr(readerId, sec.id, spec.section) : "";
-        const gCount = `${works.length} ${unitLabel}${works.length === 1 ? "" : "s"}`;
+        const gCount = countLabel(works.length);
         const gPlate = spec?.plate
           ? renderPlateBanner(readerId, spec.plate, spec.section ?? sec.id, undefined, true)
           : "";
@@ -736,11 +804,10 @@ export async function renderReaderContents(host: ViewHost, readerId: string): Pr
     </section>`;
   }).join("");
 
-  const totalWorksCount = sections.reduce((n, s) => n + s.works.length, 0);
-  const totalLemmasCount = home?.vocab.totalLemmas ?? catalogReader?.lemmas ?? 0;
-
   host.commit(`${renderTopbar({
-    crumbs: [...libraryCrumbs(), { label: readerShortName }],
+    crumbs: page
+      ? [...libraryCrumbs(), { label: readerShortName, href: `#/${encodeURIComponent(readerId)}` }, { label: page.title }]
+      : [...libraryCrumbs(), { label: readerShortName }],
     readerId,
     hideReaderNav: !home,
     pack,
@@ -748,10 +815,14 @@ export async function renderReaderContents(host: ViewHost, readerId: string): Pr
   <div class="lib-shell is-reader">
     <aside class="lib-aside">
       <header class="lib-aside-block">
-        ${readerLangName !== readerName ? `<p class="lib-kicker">${esc(readerLangName)}</p>` : ""}
-        <h1 class="reader-aside-title">${esc(readerName)}</h1>
-        ${readerEyebrow ? `<p class="reader-aside-eyebrow">${esc(readerEyebrow)}</p>` : ""}
-        ${readerLede ? `<p class="reader-aside-lede">${escInlineHtml(readerLede)}</p>` : ""}
+        ${page
+          ? `<p class="lib-kicker"><a href="#/${encodeURIComponent(readerId)}">${esc(readerName)}</a></p>
+            <h1 class="reader-aside-title">${esc(page.title)}</h1>
+            ${page.subtitle ? `<p class="reader-aside-eyebrow">${esc(page.subtitle)}</p>` : ""}`
+          : `${readerLangName !== readerName ? `<p class="lib-kicker">${esc(readerLangName)}</p>` : ""}
+            <h1 class="reader-aside-title">${esc(readerName)}</h1>
+            ${readerEyebrow ? `<p class="reader-aside-eyebrow">${esc(readerEyebrow)}</p>` : ""}
+            ${readerLede ? `<p class="reader-aside-lede">${escInlineHtml(readerLede)}</p>` : ""}`}
       </header>
 
       ${readingBlockHtml}
@@ -762,7 +833,7 @@ export async function renderReaderContents(host: ViewHost, readerId: string): Pr
       <section class="lib-aside-block">
         <h2 class="lib-kicker">Edition</h2>
         <div class="lib-stats">
-          ${isSplit
+          ${isSplit && !page
             ? `<div class="lib-stats-row">
                 <span>${savedLabel()}</span>
                 <span class="num">${installedSections.length} of ${sections.length} collections</span>
@@ -770,11 +841,11 @@ export async function renderReaderContents(host: ViewHost, readerId: string): Pr
             : ""}
           <div class="lib-stats-row">
             <span>Works</span>
-            <span class="num">${totalWorksCount.toLocaleString("en")}</span>
+            <span class="num">${(page?.works.length ?? totalWorksCount).toLocaleString("en")}</span>
           </div>
           <div class="lib-stats-row">
             <span>Lemmas</span>
-            <span class="num">${totalLemmasCount.toLocaleString("en")}</span>
+            <span class="num">${(page ? page.catalogCol?.lemmas ?? 0 : totalLemmasCount).toLocaleString("en")}</span>
           </div>
           ${hasVocabProgress && home
             ? `<div class="lib-stats-row">
@@ -791,7 +862,7 @@ export async function renderReaderContents(host: ViewHost, readerId: string): Pr
     </main>
   </div>`);
 
-  document.title = `${readerName} · Glossa`;
+  document.title = page ? `${page.title} · ${readerShortName}` : `${readerName} · Glossa`;
   const paletteWorks = (catalogReader?.works ?? home?.works.map((w) => ({
     slug: w.slug,
     abbr: w.meta.abbr,

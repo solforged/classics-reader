@@ -11,6 +11,7 @@ export const hymns: Collection = {
     title: "Homeric Hymns",
     subtitle: "Ὁμηρικοὶ ὕμνοι · Εἰς Δημήτραν · Εἰς Ἑρμῆν · Εἰς Ἀφροδίτην",
     notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
+    group: "Epic & Lyric",
   },
   groups: GROUPS,
   credits: "Homeric Hymns: Hugh G. Evelyn-White’s text (Loeb, 1914), public domain, as the Perseus Digital Library gives " +

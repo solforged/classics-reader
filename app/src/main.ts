@@ -1,6 +1,6 @@
 // Offline-first Glossa v2 entry point & hash router.
 import "./app.css";
-import { MOVED } from "../../src/sites/registry";
+import { MOVED, READER_VIEWS } from "../../src/sites/registry";
 import { db } from "./db.client";
 import { applyManuscriptAttrs, clearManuscriptAttrs, ensureManuscriptCss } from "./manuscript";
 import { esc } from "./render";
@@ -9,6 +9,7 @@ import {
   loadCatalog,
   findCatalogReader,
   findCollectionForWork,
+  hasCollectionPages,
   isReaderInstalled,
   isWorkInstalled,
   syncInstalled,
@@ -55,7 +56,7 @@ async function renderRoute(): Promise<void> {
   activeCleanup = null;
 
   const { path, params } = parseHash();
-  const segs = path.split("/").filter(Boolean).map(decodeURIComponent);
+  let segs = path.split("/").filter(Boolean).map(decodeURIComponent);
   let committed = false;
   /** The outgoing view stays untouched until a view commits its markup; a superseded route never does. */
   const hostFor = (manuscript?: ManuscriptSpec): ViewHost => ({
@@ -88,25 +89,33 @@ async function renderRoute(): Promise<void> {
     }
     let readerId = segs[0]!;
     if (Object.hasOwn(MOVED, readerId)) {
-      readerId = MOVED[readerId]!.reader;
+      const moved = MOVED[readerId]!;
+      readerId = moved.reader;
+      // The old reader's own address opens the page of the collection it became, where the new reader has them.
+      const rest = segs.length > 1 || !hasCollectionPages(findCatalogReader(readerId)) ? segs.slice(1) : [moved.collection];
+      segs = [readerId, ...rest];
       const qs = params.toString();
-      const nextHash = `#/${[readerId, ...segs.slice(1)].map(encodeURIComponent).join("/")}${qs ? `?${qs}` : ""}`;
-      history.replaceState(null, "", nextHash);
+      history.replaceState(null, "", `#/${segs.map(encodeURIComponent).join("/")}${qs ? `?${qs}` : ""}`);
     }
 
     const catReader = findCatalogReader(readerId);
     const isSplit = Boolean(catReader?.collections?.length);
     const indexMs: ManuscriptSpec = { readerId, collectionId: "index" };
+    // A collection's page, #/<reader>/<collection>: a view of the same name would win, but none shares one.
+    const collectionId = segs.length === 2 && !READER_VIEWS.includes(segs[1]!) && catReader?.collections?.some((c) => c.id === segs[1])
+      ? segs[1]
+      : undefined;
 
-    // Reader contents (#/<reader>) opens directly for collection-split readers even before downloading any part.
-    if (segs.length === 1) {
+    // Reader contents (#/<reader>) and collection pages open directly for collection-split readers even before
+    // downloading any part.
+    if (segs.length === 1 || collectionId) {
       if (!isReaderInstalled(readerId) && !isSplit) {
         finish(await renderAutoInstall(hostFor(), readerId, location.hash));
         return;
       }
       await ensureManuscriptCss(readerId);
       if (seq !== routeSeq) return;
-      finish(await renderReaderContents(hostFor(indexMs), readerId));
+      finish(await renderReaderContents(hostFor(collectionId ? { readerId, collectionId } : indexMs), readerId, collectionId));
       return;
     }
 

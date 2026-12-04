@@ -171,6 +171,7 @@ for (const id of targets) {
           id: col.id,
           title: col.title,
           ...(col.subtitle ? { subtitle: col.subtitle } : {}),
+          ...(col.group ? { group: col.group } : {}),
           rows: built.stats.rows,
           tokens: built.stats.tokens,
           lemmas: built.stats.lemmas,

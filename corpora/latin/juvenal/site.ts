@@ -10,6 +10,7 @@ export const juvenal: Collection = {
     title: "Juvenal",
     subtitle: "D. Iunius Iuvenalis · Satire 10",
     notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
+    group: "Poetry",
   },
   credits: "Juvenal: G. G. Ramsay’s Latin (Loeb, 1918), public domain, via the Perseus Digital Library; " +
     "the English is the reader’s own AI-assisted draft, awaiting review.",

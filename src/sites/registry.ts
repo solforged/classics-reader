@@ -87,6 +87,12 @@ export const READERS = {
 export type ReaderId = keyof typeof READERS;
 
 /**
+ * Views of a reader by their route segment, #/<reader>/<view> (app/src/main.ts). #/<reader>/<collection> opens a
+ * collection's page, so no collection id may be one of these.
+ */
+export const READER_VIEWS: readonly string[] = ["read", "lexicon", "lemma", "search", "study", "words", "forms"];
+
+/**
  * Readers that became a collection of another: the app sends their old #/<id>/ addresses to the new reader
  * (app/src/main.ts) and moves their saved data and installed packs over (app/src/db.worker.ts).
  */

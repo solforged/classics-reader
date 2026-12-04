@@ -10,6 +10,7 @@ export const lucretius: Collection = {
     title: "Lucretius",
     subtitle: "T. Lucretius Carus · De rerum natura",
     notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
+    group: "Poetry",
   },
   credits: "Lucretius: the Latin text of book 1 that Perseus catalogues with W. E. Leonard’s translation (1916), public domain; " +
     "the English is the reader’s own AI-assisted draft, awaiting review.",

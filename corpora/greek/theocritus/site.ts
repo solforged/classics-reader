@@ -11,6 +11,7 @@ export const theocritus: Collection = {
     title: "Theocritus",
     subtitle: "Θεόκριτος · Εἰδύλλια · Idylls",
     notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
+    group: "Epic & Lyric",
   },
   groups: GROUPS,
   credits: "Theocritus: R. J. Cholmeley’s text of the Idylls (1901), public domain, as the Perseus Digital Library gives it, " +

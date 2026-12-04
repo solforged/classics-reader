@@ -1004,8 +1004,10 @@ mark { background: var(--hit); color: inherit; padding: 0 1px; }
   text-align: left;
   font-size: 0.94rem;
   color: inherit;
+  text-decoration: none;
 }
-.toc-nav-btn:hover { color: var(--accent); }
+.toc-nav-btn:hover,
+.toc-nav-btn[aria-current="page"] { color: var(--accent); }
 
 .toc-section { scroll-margin-top: calc(var(--topbar-h) + 1.2rem); }
 .toc-section + .toc-section { margin-top: 2.2rem; }
@@ -2518,6 +2520,8 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
   .lib-home .lib-aside-block { order: 2; margin-bottom: 0; }
   .lib-home .lib-reading { order: 0; }
   .lib-home .lib-aside-block:last-child { border-top: 1px solid var(--border); padding-top: 1.4rem; }
+  /* A collection's page leads with its own contents; its crumb goes back to the index of the others. */
+  .toc-siblings { display: none; }
 }
 
 @media (max-width: 760px) {

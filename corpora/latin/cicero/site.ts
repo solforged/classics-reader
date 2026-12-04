@@ -42,6 +42,7 @@ export const cicero: Collection = {
         "reader’s own draft translation, AI-assisted and not yet reviewed).",
       introLabel: "Introduction",
     },
+    group: "Prose",
   },
   credits: "Cicero: A. C. Clark’s Latin (1908, 1911), C. D. Yonge’s English (1856), and W. A. Falconer’s Latin and English " +
     "(1923); the English of the Pro Archia is the reader’s own AI-assisted draft, awaiting review.",

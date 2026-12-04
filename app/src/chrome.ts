@@ -6,7 +6,9 @@ import { activeDisplayScript, setDisplayScript } from "./packs";
 import { esc, formatBytes } from "./render";
 import {
   appState,
+  collectionHash,
   go,
+  hasCollectionPages,
   isCollectionInstalled,
   isReaderInstalled,
   readerEntryHash,
@@ -640,6 +642,17 @@ export function openCommandPalette(): void {
         hint: w.english || w.abbr,
         run: () => go(`#/${readerHash}/read/${encodeURIComponent(w.slug)}`),
       })), tokens.length ? 8 : 6, false);
+    }
+
+    // Collections that have pages of their own, by title or subtitle: "plutarch", "Πλούταρχος", "seneca".
+    if (appState.catalog && tokens.length) {
+      add("Collections", appState.catalog.readers.filter(hasCollectionPages).flatMap((r) => r.collections!
+        .filter((c) => matches(c.title, c.subtitle ?? ""))
+        .map((c) => ({
+          title: c.title,
+          hint: `${r.shortName}${isCollectionInstalled(r.id, c.id) ? ` · ${savedLabel()}` : ""}`,
+          run: () => go(collectionHash(r.id, c.id)),
+        }))), 6, false);
     }
 
     // Other readers: when typing, or on the Library where there is no reader to start from. Collection titles name

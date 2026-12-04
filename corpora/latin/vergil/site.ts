@@ -42,6 +42,7 @@ export const vergil: Collection = {
     title: "Vergil",
     subtitle: "P. Vergilius Maro · Eclogues · Georgics · Aeneid",
     notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
+    group: "Poetry",
   },
   credits: "Vergil: J. B. Greenough’s Latin (1881) and Theodore C. Williams’s English of the Aeneid (1910); the English " +
     "of the Eclogues and Georgics is the reader’s own AI-assisted draft, awaiting review.",

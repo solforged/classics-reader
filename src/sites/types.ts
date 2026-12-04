@@ -68,6 +68,11 @@ export interface CollectionInfo {
   notes?: NotesInfo;
   /** Badge (HTML) after the lemma of an analysis for this collection, overriding ReaderSite.sourceNotes. */
   sourceNotes?: Readonly<Record<string, string>>;
+  /**
+   * Heading this collection sits under on the reader's index of collections, e.g. "Drama". A reader's collections all
+   * name one or none do.
+   */
+  group?: string;
 }
 
 /** How a translation's notes and work introductions are labelled. */

@@ -11,6 +11,7 @@ export const sophocles: Collection = {
     title: "Sophocles",
     subtitle: "Σοφοκλῆς · Τραχίνιαι · Αἴας · Ἠλέκτρα · Ἀντιγόνη · Οἰδίπους Τύραννος · Φιλοκτήτης · Οἰδίπους ἐπὶ Κολωνῷ",
     notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
+    group: "Drama",
   },
   groups: GROUPS,
   credits: "Sophocles: the Greek texts of the Women of Trachis, the Ajax, the Electra, the Antigone, the Philoctetes and the two Oedipus plays as the Perseus Digital Library gives it (Francis Storr’s Loeb, 1912, " +

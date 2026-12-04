@@ -30,6 +30,7 @@ export const thucydides: Collection = {
     title: "Thucydides",
     subtitle: "Θουκυδίδης · Ἱστορίαι · the Peloponnesian War",
     notes: { credit: "Richard Crawley’s note to his translation (1874), via the Perseus Digital Library.", introLabel: "About this book" },
+    group: "History & Biography",
   },
   groups: ["The Peloponnesian War"],
   credits: "Thucydides: Henry Stuart Jones’s Oxford text (1910) and Richard Crawley’s translation (1874), public domain, via the " +

@@ -86,6 +86,7 @@ export const xenophon: Collection = {
     title: "Xenophon",
     subtitle: "Ξενοφῶν · Ἑλληνικά · Κύρου Ἀνάβασις · the Hellenica and the Anabasis",
     notes: { credit: "Carleton L. Brownson’s note to his translation (Loeb Classical Library, 1918–1922), via the Perseus Digital Library.", introLabel: "About this book" },
+    group: "History & Biography",
   },
   groups: WORKS.map((work) => work.title),
   credits: "Xenophon: E. C. Marchant’s Oxford text (1900–1904) and Carleton L. Brownson’s Loeb translation (1918–1922), " +

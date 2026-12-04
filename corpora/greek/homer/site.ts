@@ -29,7 +29,7 @@ const book = (poem: "Iliad" | "Odyssey", book: number, english: string, summary:
 });
 
 export const homer: Collection = {
-  info: { id: "homer", title: "Homer", subtitle: "Ὅμηρος · Iliad and Odyssey" },
+  info: { id: "homer", title: "Homer", subtitle: "Ὅμηρος · Iliad and Odyssey", group: "Epic & Lyric" },
   groups: ["Iliad", "Odyssey"],
   credits: "Homer: Monro and Allen’s Oxford text of the Iliad (1920) and A. T. Murray’s Loeb text of the Odyssey (1919), " +
     "with Murray’s Loeb translation (1924, 1919), public domain, via the Perseus Digital Library; annotation from the " +

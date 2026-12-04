@@ -188,6 +188,7 @@ export const aristotle: Collection = {
       credit: "Translator’s note: Loeb Classical Library via Perseus (Rackham, Tredennick, Freese, Fyfe, Armstrong) and Frederic G. Kenyon (1921, via English Wikisource) in the Constitution of the Athenians.",
       introLabel: "About this book",
     },
+    group: "Philosophy",
   },
   groups: GROUPS,
   credits: "Aristotle: Greek texts from the Perseus Digital Library (Ross’s Politics, Metaphysics and Rhetoric, Kenyon’s " +

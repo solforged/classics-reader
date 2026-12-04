@@ -47,6 +47,7 @@ export const epictetus: Collection = {
     sourceNotes: {
       e: `<span class="badge" title="Tagged automatically by GLAUx 2.1 and not checked word by word">machine-tagged</span>`,
     },
+    group: "Philosophy",
   },
   groups: GROUPS,
   credits: "Epictetus: Heinrich Schenkl’s Teubner text (1916) and George Long’s translation (1877), public domain, via " +

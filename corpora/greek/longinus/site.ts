@@ -11,6 +11,7 @@ export const longinus: Collection = {
     title: "Longinus",
     subtitle: "Λογγῖνος · Περὶ ὕψους · On the Sublime",
     notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
+    group: "Oratory, Criticism & Satire",
   },
   groups: GROUPS,
   credits: "Longinus: W. Rhys Roberts’s text (Cambridge, 1907), public domain, as tokenized and annotated by GLAUx 2.1 " +

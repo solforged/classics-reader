@@ -11,6 +11,7 @@ export const plato: Collection = {
     title: "Plato",
     subtitle: "Πλάτων · Εὐθύφρων · Ἀπολογία Σωκράτους · Κρίτων · Ἴων",
     notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
+    group: "Philosophy",
   },
   groups: GROUPS,
   credits: "Plato: John Burnet’s Oxford text (1900–1907), public domain, as tokenized and annotated by GLAUx 2.1 " +
