@@ -8,17 +8,13 @@ import { esc, formSearchExamples, grammarInventoryGroups, renderVocabStatusBar }
 import { appState, isCollectionInstalled, libraryCrumbs, packIdForReader, toast } from "../state";
 import { buildFtsQuery, highlightSnippet, nextVocabStatus, VOCAB_KNOWN, VOCAB_LABELS, VOCAB_NEW, type VocabStatus } from "../study";
 import { partialCoverageHtml, wirePartialCoverage } from "./library";
+import type { ViewHost } from "../view-host";
 
-export async function renderLexicon(root: HTMLElement, readerId: string, initialQuery = ""): Promise<() => void> {
+export async function renderLexicon(host: ViewHost, readerId: string, initialQuery = ""): Promise<() => void> {
+  const { root } = host;
   const packId = packIdForReader(readerId);
   const home = await db.call("getReaderHome", { readerId, packId });
   const pack = await loadLanguagePack(packId || home.langCode);
-
-  document.title = `Lexicon · ${home.site.shortName}`;
-  appState.paletteContext = {
-    readerId,
-    works: home.works.map((w) => ({ slug: w.slug, abbr: w.meta.abbr, title: w.meta.title, english: w.meta.english, levels: w.meta.levels })),
-  };
 
   let query = initialQuery;
   let sort: "freq" | "alpha" = "freq";
@@ -26,7 +22,7 @@ export async function renderLexicon(root: HTMLElement, readerId: string, initial
   let offset = 0;
   const pageSize = 80;
 
-  root.innerHTML = `${renderTopbar({
+  host.commit(`${renderTopbar({
     crumbs: [
       ...libraryCrumbs(),
       { label: home.site.shortName, href: home.works.length > 1 ? `#/${encodeURIComponent(readerId)}` : `#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(home.works[0]!.slug)}` },
@@ -63,7 +59,13 @@ export async function renderLexicon(root: HTMLElement, readerId: string, initial
       <button class="text-action" type="button" id="lex-mark-page" hidden></button>
     </div>
     <div id="lex-body"></div>
-  </main>`;
+  </main>`);
+
+  document.title = `Lexicon · ${home.site.shortName}`;
+  appState.paletteContext = {
+    readerId,
+    works: home.works.map((w) => ({ slug: w.slug, abbr: w.meta.abbr, title: w.meta.title, english: w.meta.english, levels: w.meta.levels })),
+  };
 
   const bodyEl = document.getElementById("lex-body")!;
   const summaryEl = document.getElementById("lex-summary")!;
@@ -214,16 +216,14 @@ export async function renderLexicon(root: HTMLElement, readerId: string, initial
   };
 }
 
-export async function renderLemmaDetail(root: HTMLElement, readerId: string, lemmaId: number): Promise<() => void> {
+export async function renderLemmaDetail(host: ViewHost, readerId: string, lemmaId: number): Promise<() => void> {
+  const { root } = host;
   const packId = packIdForReader(readerId);
   let concOffset = 0;
   const concLimit = 60;
   const data = await db.call("getLemmaDetail", { readerId, packId, lemmaId, concOffset, concLimit });
   const pack = await loadLanguagePack(packId || data.langCode);
   const morphLabel = pack.describeMorph(data.lemma.morph);
-
-  document.title = `${data.lemma.lemma} · ${data.site.shortName}`;
-  appState.paletteContext = { readerId };
 
   const partsMap = new Map(Object.entries(data.partDicts).map(([k, v]) => [k, v ?? undefined]));
   const dictHtml = dictionaryHtmlFor(pack, data.dict ?? undefined, {
@@ -246,7 +246,7 @@ export async function renderLemmaDetail(root: HTMLElement, readerId: string, lem
     ? `<p class="folio-meta">${data.byWork.map((w) => `${esc(w.title)} (${w.count})`).join(" · ")}</p>`
     : "";
 
-  root.innerHTML = `${renderTopbar({
+  host.commit(`${renderTopbar({
     crumbs: [
       ...libraryCrumbs(),
       { label: data.site.shortName, href: `#/${encodeURIComponent(readerId)}` },
@@ -276,7 +276,10 @@ export async function renderLemmaDetail(root: HTMLElement, readerId: string, lem
       <p class="lang-heading">Concordance (${data.totalPostings.toLocaleString("en")})</p>
       <div id="conc-wrap"></div>
     </section>
-  </main>`;
+  </main>`);
+
+  document.title = `${data.lemma.lemma} · ${data.site.shortName}`;
+  appState.paletteContext = { readerId };
 
   const concWrap = document.getElementById("conc-wrap")!;
   const renderConcordance = (hits: typeof data.concordance, total: number) => {
@@ -327,7 +330,8 @@ export async function renderLemmaDetail(root: HTMLElement, readerId: string, lem
   return wireTopbar({ readerId, pack, onScriptChange: () => applyDisplayScript(root, readerId, pack) });
 }
 
-export async function renderSearch(root: HTMLElement, readerId: string, initialQuery = ""): Promise<() => void> {
+export async function renderSearch(host: ViewHost, readerId: string, initialQuery = ""): Promise<() => void> {
+  const { root } = host;
   const packId = packIdForReader(readerId);
   const [home, inventory] = await Promise.all([
     db.call("getReaderHome", { readerId, packId }),
@@ -337,17 +341,11 @@ export async function renderSearch(root: HTMLElement, readerId: string, initialQ
   // Readers without morphology (no grammar to choose) get no forms link.
   const formExamples = formSearchExamples(grammarInventoryGroups(inventory, pack));
 
-  document.title = `Search · ${home.site.shortName}`;
-  appState.paletteContext = {
-    readerId,
-    works: home.works.map((w) => ({ slug: w.slug, abbr: w.meta.abbr, title: w.meta.title, english: w.meta.english, levels: w.meta.levels })),
-  };
-
   let rawQuery = initialQuery;
   let sideFilter: "all" | "src" | "tr" = "all";
   let collection = "all";
 
-  root.innerHTML = `${renderTopbar({
+  host.commit(`${renderTopbar({
     crumbs: [
       ...libraryCrumbs(),
       { label: home.site.shortName, href: home.works.length > 1 ? `#/${encodeURIComponent(readerId)}` : `#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(home.works[0]!.slug)}` },
@@ -387,7 +385,13 @@ export async function renderSearch(root: HTMLElement, readerId: string, initialQ
       <span id="sr-count" class="num"></span>
     </div>
     <div id="sr-results"></div>
-  </main>`;
+  </main>`);
+
+  document.title = `Search · ${home.site.shortName}`;
+  appState.paletteContext = {
+    readerId,
+    works: home.works.map((w) => ({ slug: w.slug, abbr: w.meta.abbr, title: w.meta.title, english: w.meta.english, levels: w.meta.levels })),
+  };
 
   const inputEl = document.getElementById("sr-q") as HTMLInputElement;
   const countEl = document.getElementById("sr-count")!;
