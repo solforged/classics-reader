@@ -92,12 +92,26 @@ describe("fustel corpus integrity", () => {
       lemma: "Dis",
       morph: "X Foreign=Yes",
     });
+    expect(repairWord({ form: "fussions", lemma: "fussion", upos: "AUX", morph: "AUX Mood=Ind|Number=Plur|Person=1|Tense=Imp|VerbForm=Fin" })).toEqual({
+      lemma: "être",
+      morph: "AUX Mood=Sub|Number=Plur|Person=1|Tense=Imp|VerbForm=Fin",
+    });
+    expect(repairWord({ form: "appartînt", lemma: "apparter", upos: "VERB", morph: "VERB Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin" })).toEqual({
+      lemma: "appartenir",
+      morph: "VERB Mood=Sub|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin",
+    });
+    expect(repairWord({ form: "elel", lemma: "elel", upos: "PRON", morph: "PRON Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs" })).toEqual({
+      lemma: "elle",
+      morph: "PRON Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs",
+    });
     expect(modernKey("complétement")).toBe("complètement");
+    expect(modernKey("avénement")).toBe("avènement");
     expect(modernKey("privilége")).toBe("privilège");
     expect(modernKey("cortége")).toBe("cortège");
     expect(modernKey("sacrilége")).toBe("sacrilège");
     expect(modernKey("collége")).toBe("collège");
     expect(modernKey("chorége")).toBe("chorège");
+    expect(modernKey("stratége")).toBe("stratège");
     expect(modernKey("siége")).toBe("siège");
     expect(modernKey("emblême")).toBe("emblème");
     expect(modernKey("poëte")).toBe("poète");

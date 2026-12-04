@@ -1,6 +1,6 @@
 // Fustel de Coulanges, La Cité antique (1864): Introduction, Book I (Croyances antiques, Chapters I–IV), Book II
-// (La Famille, Chapters I–X), and Book III (La Cité, Chapters I–XVII) in the original 1864 French beside a new English
-// translation, with Fustel's classical footnotes in French and English.
+// (La Famille, Chapters I–X), Book III (La Cité, Chapters I–XVII), and Book IV (Les Révolutions, Chapters I–XIII) in
+// the original 1864 French beside a new English translation, with Fustel's classical footnotes in French and English.
 import type { ReaderSite, WorkInfo } from "../../src/sites/types";
 
 const BY_SA = '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>';
@@ -16,6 +16,7 @@ const INTRO_GROUP = "Introduction";
 const BOOK_ONE_GROUP = "Livre I · Croyances antiques";
 const BOOK_TWO_GROUP = "Livre II · La Famille";
 const BOOK_THREE_GROUP = "Livre III · La Cité";
+const BOOK_FOUR_GROUP = "Livre IV · Les Révolutions";
 
 const chapter = (
   work: Pick<WorkInfo, "slug" | "abbr" | "title" | "english" | "summary" | "group">,
@@ -35,8 +36,8 @@ export const site: ReaderSite = {
   lede: "Numa Denis Fustel de Coulanges’s <i>La Cité antique</i> (1864), the landmark French study tracing Greek and " +
     "Roman family, property, law, and civic life back to the earliest cult of the dead and the sacred hearth-fire, in " +
     "the 1864 first edition beside a new English translation with Fustel’s footnotes. Opening with the Introduction and " +
-    "Books I–III (<i>Croyances antiques</i>, <i>La Famille</i>, and <i>La Cité</i>). Click any French word for its " +
-    "lemma, grammar, Wiktionary entry, and glossary notes.",
+    "Books I–IV (<i>Croyances antiques</i>, <i>La Famille</i>, <i>La Cité</i>, and <i>Les Révolutions</i>). Click any " +
+    "French word for its lemma, grammar, Wiktionary entry, and glossary notes.",
   credits: `French text: ${EDITION}, from the validated French Wikisource edition (` +
     `<a href="https://fr.wikisource.org/wiki/La_Cit%C3%A9_antique,_1864">La Cité antique, 1864</a>, proofread against ` +
     "the 1864 Durand page scans; public domain). Lemmas and morphology: " +
@@ -65,9 +66,10 @@ export const site: ReaderSite = {
       "Working from Greek, Latin, and Vedic rites and formulas, Fustel reconstructs an archaic religion of dead " +
       "ancestors and the domestic hearth-fire, and derives from it the ancient family, private property, the city, " +
       "and the revolutions that dissolved them. Included here are the Introduction, Book I (<i>Croyances antiques</i>, " +
-      "Chapters I–IV), Book II (<i>La Famille</i>, Chapters I–X), and Book III (<i>La Cité</i>, Chapters I–XVII).",
+      "Chapters I–IV), Book II (<i>La Famille</i>, Chapters I–X), Book III (<i>La Cité</i>, Chapters I–XVII), and " +
+      "Book IV (<i>Les Révolutions</i>, Chapters I–XIII).",
   }],
-  groups: [INTRO_GROUP, BOOK_ONE_GROUP, BOOK_TWO_GROUP, BOOK_THREE_GROUP],
+  groups: [INTRO_GROUP, BOOK_ONE_GROUP, BOOK_TWO_GROUP, BOOK_THREE_GROUP, BOOK_FOUR_GROUP],
   works: [
     chapter({
       slug: "introduction",
@@ -387,6 +389,126 @@ export const site: ReaderSite = {
         "property, education, dress, and conscience—having political rights in the assembly was never individual " +
         "liberty as moderns understand it.",
     }, "pp. 281–287"),
+    chapter({
+      slug: "book4-ch1",
+      abbr: "CA 4.1",
+      title: "Livre IV, Chapitre I — Patriciens et clients",
+      english: "Book IV, Chapter I — Patricians and Clients",
+      group: BOOK_FOUR_GROUP,
+      summary: "How the earliest city was a confederation of patrician gentes, with hereditary clients attached to " +
+        "each noble house in a bond of religious dependence, protection, and servitude.",
+    }, "pp. 291–297"),
+    chapter({
+      slug: "book4-ch2",
+      abbr: "CA 4.2",
+      title: "Livre IV, Chapitre II — Les plébéiens",
+      english: "Book IV, Chapter II — The Plebeians",
+      group: BOOK_FOUR_GROUP,
+      summary: "Distinguishing the plebs from the clients: the growing urban mass of newcomers, refugees, and " +
+        "conquered neighbors living outside the sacred walls with neither hearth, gens, marriage rites, nor civic law.",
+    }, "pp. 297–304"),
+    chapter({
+      slug: "book4-ch3",
+      abbr: "CA 4.3",
+      title: "Livre IV, Chapitre III — Première révolution",
+      english: "Book IV, Chapter III — First Revolution",
+      group: BOOK_FOUR_GROUP,
+      summary: "The first political revolution across Greece and Italy: how the patrician aristocracy stripped kings " +
+        "of political power while leaving them their priestly title—traced in turn at Sparta, Athens, and Rome.",
+    }, "pp. 304–320"),
+    chapter({
+      slug: "book4-ch4",
+      abbr: "CA 4.4",
+      title: "Livre IV, Chapitre IV — L’aristocratie gouverne les cités",
+      english: "Book IV, Chapter IV — The Aristocracy Governs the Cities",
+      group: BOOK_FOUR_GROUP,
+      summary: "With royalty reduced to a priesthood, the hereditary eupatrids and patricians ruled unchallenged, " +
+        "resting their monopoly of magistracy, law, and citizenship on birth and custody of the sacred rites.",
+    }, "pp. 320–325"),
+    chapter({
+      slug: "book4-ch5",
+      abbr: "CA 4.5",
+      title: "Livre IV, Chapitre V — Changements dans la constitution de la famille",
+      english: "Book IV, Chapter V — Changes in the Constitution of the Family",
+      group: BOOK_FOUR_GROUP,
+      summary: "The second revolution begins inside the household: primogeniture fades, younger branches claim " +
+        "equal inheritance and their own hearths, and the ancient indivisible gens breaks apart.",
+    }, "pp. 325–331"),
+    chapter({
+      slug: "book4-ch6",
+      abbr: "CA 4.6",
+      title: "Livre IV, Chapitre VI — Les clients s’affranchissent",
+      english: "Book IV, Chapter VI — The Clients Free Themselves",
+      group: BOOK_FOUR_GROUP,
+      summary: "How hereditary clients broke free from patrician tutelage and won ownership of the soil they " +
+        "tilled—abruptly at Athens through Solon’s seisachtheia, and gradually at Rome as clients merged into the plebs.",
+    }, "pp. 331–349"),
+    chapter({
+      slug: "book4-ch7",
+      abbr: "CA 4.7",
+      title: "Livre IV, Chapitre VII — La plèbe entre dans la cité",
+      english: "Book IV, Chapter VII — The Plebs Enters the City",
+      group: BOOK_FOUR_GROUP,
+      summary: "The third great revolution: how the excluded plebs won admission to civic worship, tribes, " +
+        "magistracies, and marriage—through the tyrants and Cleisthenes at Athens, and from Servius Tullius and the " +
+        "tribunes of the plebs to full equality at Rome.",
+    }, "pp. 349–399"),
+    chapter({
+      slug: "book4-ch8",
+      abbr: "CA 4.8",
+      title: "Livre IV, Chapitre VIII — Changements dans le droit privé",
+      english: "Book IV, Chapter VIII — Changes in Private Law: Twelve Tables and Solon",
+      group: BOOK_FOUR_GROUP,
+      summary: "As the plebs entered the city, secret religious custom gave way to published codes: the Twelve " +
+        "Tables at Rome and the laws of Solon at Athens softened patria potestas, opened wills and sale of land, and " +
+        "grounded law in equity.",
+    }, "pp. 399–413"),
+    chapter({
+      slug: "book4-ch9",
+      abbr: "CA 4.9",
+      title: "Livre IV, Chapitre IX — Nouveau principe de gouvernement",
+      english: "Book IV, Chapter IX — A New Principle of Government: Public Interest and Suffrage",
+      group: BOOK_FOUR_GROUP,
+      summary: "Once hereditary religion ceased to rule the city, public interest and the vote of the majority " +
+        "replaced sacred tradition—turning law from an immutable revelation into a human creation open to debate.",
+    }, "pp. 413–420"),
+    chapter({
+      slug: "book4-ch10",
+      abbr: "CA 4.10",
+      title: "Livre IV, Chapitre X — Une aristocratie de richesse ; établissement de la démocratie",
+      english: "Book IV, Chapter X — Aristocracy of Wealth and Rise of Democracy",
+      group: BOOK_FOUR_GROUP,
+      summary: "How an oligarchy of wealth briefly replaced the old aristocracy of birth, and how commerce, " +
+        "movable property, and the poor’s claim to equal political rights pushed the cities toward democracy.",
+    }, "pp. 420–429"),
+    chapter({
+      slug: "book4-ch11",
+      abbr: "CA 4.11",
+      title: "Livre IV, Chapitre XI — Règles du gouvernement démocratique",
+      english: "Book IV, Chapter XI — Rules of Democratic Government: Athens",
+      group: BOOK_FOUR_GROUP,
+      summary: "The demanding machinery of Athenian democracy—magistrates audited daily, assembly, council, courts, " +
+        "and pay for civic attendance—requiring citizens to devote their whole lives to public affairs.",
+    }, "pp. 429–439"),
+    chapter({
+      slug: "book4-ch12",
+      abbr: "CA 4.12",
+      title: "Livre IV, Chapitre XII — Riches et pauvres ; la démocratie périt",
+      english: "Book IV, Chapter XII — Rich and Poor; Democracy Perishes; Popular Tyrants",
+      group: BOOK_FOUR_GROUP,
+      summary: "With the old religious restraint gone, Greek cities tore themselves apart in class war between rich " +
+        "and poor—debt cancellations, confiscations, proscriptions, and the rise of demagogic tyrants.",
+    }, "pp. 439–449"),
+    chapter({
+      slug: "book4-ch13",
+      abbr: "CA 4.13",
+      title: "Livre IV, Chapitre XIII — Révolutions de Sparte",
+      english: "Book IV, Chapter XIII — Revolutions of Sparta",
+      group: BOOK_FOUR_GROUP,
+      summary: "How even conservative Sparta passed through the same social breakdown—shrinking to a tiny oligarchy " +
+        "of rich citizens amid disfranchised equals and helots, culminating in the desperate revolutions of Agis, " +
+        "Cleomenes, and Nabis.",
+    }, "pp. 449–460"),
   ],
   sourceNotes: {
     e: `<span class="badge" title="Tagged by UDPipe 2 (french-gsd-ud-2.17-251125) and not checked word by word">machine-tagged</span>`,

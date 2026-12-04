@@ -533,4 +533,239 @@ export const GLOSSARY: readonly GlossaryItem[] = [
     pos: "adjective",
     gloss: "Caudine: of Caudium in Samnium, site of the Caudine Forks (fourches caudines) where a Roman army was trapped in 321 BCE",
   },
+  {
+    head: "plèbe",
+    pos: "noun",
+    gloss: "the plebs (Latin plebs): in Fustel’s analysis, the urban lower multitude living outside the archaic gentes and civic religion—distinct from hereditary clients—who fought across centuries to enter the city",
+  },
+  {
+    head: "patriciat",
+    pos: "noun",
+    gloss: "the patriciate: the hereditary aristocracy of Rome’s ancient gentes, holding exclusive custody of the civic auspices, priesthoods, and archaic law before the plebeian revolutions",
+  },
+  {
+    head: "patres",
+    pos: "noun",
+    gloss: "(Latin) patres (“fathers”): the heads of the ancient Roman gentes who composed the primitive Senate and held sovereign religious and legal authority",
+  },
+  {
+    head: "patricius",
+    pos: "noun",
+    gloss: "(Latin) patricius (“descended from a pater”): a Roman patrician—originally one who could name a lawful father possessing a domestic hearth and gens",
+  },
+  {
+    head: "reges",
+    pos: "noun",
+    gloss: "(Latin) reges (“kings”): title given by Roman clients to the heads of the patrician gentes, corresponding to Greek ἄνακτες and βασιλεῖς",
+  },
+  {
+    head: "rex",
+    pos: "noun",
+    gloss: "(Latin) rex (“king”): in early Rome, both the priest-king of the city and the respectful title by which clients addressed their patrician patron",
+  },
+  {
+    head: "populus",
+    pos: "noun",
+    gloss: "(Latin) populus: in archaic Roman usage, the organized body of patrician citizens and their clients assembled in curiae—sharply distinguished from the plebs",
+  },
+  {
+    head: "imperium",
+    pos: "noun",
+    gloss: "(Latin) imperium: the supreme political, judicial, and military command conferred by a solemn lex curiata and auspices upon Roman kings and higher magistrates",
+  },
+  {
+    head: "mos",
+    pos: "noun",
+    gloss: "(Latin) mos (“ancestral custom”): sacred unwritten tradition transmitted with religion, contrasted by Fustel with written, humanly voted statute law (lex)",
+  },
+  {
+    head: "ager",
+    pos: "noun",
+    gloss: "(Latin) ager (ager romanus): the consecrated landed territory of early Rome partitioned among the patrician tribes, curiae, and gentes",
+  },
+  {
+    head: "clientèle",
+    pos: "noun",
+    gloss: "clientage (Latin clientela): the hereditary bond of religious dependence, labor, and protection attaching subordinate households to a patrician patron",
+  },
+  {
+    head: "villicus",
+    pos: "noun",
+    gloss: "(Latin) vilicus / villicus: a client or estate steward farming a patrician’s land—tending a domestic Lar familiaris on behalf of his master rather than owning the soil",
+  },
+  {
+    head: "celeres",
+    pos: "noun",
+    gloss: "(Latin) celeres (“the swift ones”): the early patrician cavalry guard traditionally instituted by Romulus",
+  },
+  {
+    head: "centurie",
+    pos: "noun",
+    gloss: "century (Latin centuria): one of the military and voting divisions of Rome’s timocratic order (traditionally attributed to Servius Tullius), ranked by wealth rather than birth",
+  },
+  {
+    head: "curiate",
+    pos: "adjective",
+    gloss: "curiate (Latin curiatus): organized by curiae—of the oldest patrician Roman assembly (comices curiates / comitia curiata)",
+  },
+  {
+    head: "centuriate",
+    pos: "adjective",
+    gloss: "centuriate (Latin centuriatus): organized by wealth-graded military centuries—of the Roman assembly (comices centuriates) that first brought plebeians into the citizen body",
+  },
+  {
+    head: "tribun",
+    pos: "noun",
+    gloss: "tribune (Latin tribunus): especially a tribune of the plebs (tribunus plebis), the sacrosanct plebeian officer armed with veto power (intercessio) to shield plebeians from patrician magistrates",
+  },
+  {
+    head: "tribunat",
+    pos: "noun",
+    gloss: "the tribunate (Latin tribunatus): the inviolable plebeian magistracy created on the Sacred Mount, which grew from a shield of asylum into the engine of Roman plebeian equality",
+  },
+  {
+    head: "sacrosaint",
+    pos: "adjective",
+    gloss: "sacrosanct (Latin sacrosanctus): consecrated by solemn oath and religious curse (lex sacrata), rendering the person of a plebeian tribune inviolable",
+  },
+  {
+    head: "plébiscite",
+    pos: "noun",
+    gloss: "plebiscite (Latin plebiscitum): a decree voted by the plebs in its own tribal assembly, initially binding on plebeians alone before winning the force of law for the whole city",
+  },
+  {
+    head: "sénatus-consulte",
+    pos: "noun",
+    gloss: "senatus consultum (Latin): a formal decree of the Roman Senate, originally contrasted with the plebiscites voted by the plebs",
+  },
+  {
+    head: "décemvir",
+    pos: "noun",
+    gloss: "decemvir (Latin decemvir): one of the ten Roman commissioners appointed to draft and publish the written code of the Twelve Tables",
+  },
+  {
+    head: "magistrat-prêtre",
+    pos: "noun",
+    gloss: "priest-magistrate: Fustel’s term for the archaic civic official whose political authority rested on auspices, sacred insignia, and priestly rites",
+  },
+  {
+    head: "guerrier-prêtre",
+    pos: "noun",
+    gloss: "warrior-priest: Fustel’s characterization of the archaic hereditary nobles who combined priestly mastery of family cults with military command",
+  },
+  {
+    head: "toute-puissance",
+    pos: "noun",
+    gloss: "omnipotence, absolute power (19th-century hyphenated spelling of toute puissance)",
+  },
+  {
+    head: "dème",
+    pos: "noun",
+    gloss: "deme (Greek δῆμος): a local Attic township and civic unit instituted by Cleisthenes to replace the old blood-based phratries and admit newcomers into Athenian citizenship",
+  },
+  {
+    head: "gennète",
+    pos: "noun",
+    gloss: "gennetes (Greek γεννήτης): a member of an ancient Attic genos (clan), corresponding to the Roman gentilis",
+  },
+  {
+    head: "pélate",
+    pos: "noun",
+    gloss: "pelates (Greek πελάτης): an archaic Attic or Ionian dependant/client attached to a noble house, corresponding to the Roman cliens",
+  },
+  {
+    head: "pédiéen",
+    pos: "noun",
+    gloss: "Pedieis / men of the Plain (Greek Πεδιεῖς): the aristocratic faction of the fertile Attic plain around Athens where eupatrid landlords held sway",
+  },
+  {
+    head: "diacrien",
+    pos: "noun",
+    gloss: "Diacrii / men of the Hills (Greek Διάκριοι): the poorer Attic hill-folk who backed Pisistratus against the eupatrid landlords of the Plain",
+  },
+  {
+    head: "paralien",
+    pos: "noun",
+    gloss: "Paralii / men of the Coast (Greek Πάραλοι): the maritime and commercial faction of the Attic shore positioned between the Plain and the Hills",
+  },
+  {
+    head: "stratège",
+    pos: "noun",
+    gloss: "strategos (Greek στρατηγός; spelled stratége in the 1864 edition): one of the ten elected Athenian generals who became the real political leaders of democratic Athens",
+  },
+  {
+    head: "polémarque",
+    pos: "noun",
+    gloss: "polemarch (Greek πολέμαρχος): the third of Athens’s nine archons, originally military commander and later judge in cases involving resident foreigners",
+  },
+  {
+    head: "thesmothète",
+    pos: "noun",
+    gloss: "thesmothete (Greek θεσμοθέτης): one of the six junior Athenian archons charged with keeping legal records and presiding over the law courts",
+  },
+  {
+    head: "astynome",
+    pos: "noun",
+    gloss: "astynomos (Greek ἀστυνόμος): one of the ten Athenian civic officials charged with policing and maintaining the streets and order of the town",
+  },
+  {
+    head: "athlothète",
+    pos: "noun",
+    gloss: "athlothete (Greek ἀθλοθέτης): an Athenian official appointed to organize and superintend the sacred civic games and Panathenaic festivals",
+  },
+  {
+    head: "sitophylaque",
+    pos: "noun",
+    gloss: "sitophylax (Greek σιτοφύλαξ): one of the Athenian grain-wardens overseeing the sale, price, and fair weight of corn and bread",
+  },
+  {
+    head: "proèdre",
+    pos: "noun",
+    gloss: "proedros (Greek πρόεδρος): one of the nine presiding officers chosen by lot from the non-prytanizing tribes to chair sessions of the Athenian Assembly and Council",
+  },
+  {
+    head: "héliaste",
+    pos: "noun",
+    gloss: "heliast (Greek ἡλιαστής): a sworn citizen-juror serving in Athens’s popular law courts (the Heliaea)",
+  },
+  {
+    head: "triobole",
+    pos: "noun",
+    gloss: "triobol (Greek τριώβολον): a three-obol coin—the modest daily attendance pay granted to Athenian citizens for serving in the assembly and popular courts",
+  },
+  {
+    head: "hilote",
+    pos: "noun",
+    gloss: "helot (Greek εἵλως): a state-bound agricultural serf of Laconia and Messenia who tilled the soil for Spartan citizens",
+  },
+  {
+    head: "périèque",
+    pos: "noun",
+    gloss: "perioikos (Greek περίοικος, “dweller around”): a free inhabitant of the subject towns surrounding Sparta, liable to military service but excluded from Spartan political rights",
+  },
+  {
+    head: "laconien",
+    pos: "noun",
+    gloss: "Laconian: an inhabitant of Laconia outside the privileged body of full Spartiate citizens (often denoting the perioikoi)",
+  },
+  {
+    head: "néodamode",
+    pos: "noun",
+    gloss: "neodamodes (Greek νεοδαμώδης, “newly enrolled in the demos”): a Spartan helot emancipated for military service, freed without gaining full Spartiate citizenship",
+  },
+  {
+    head: "mothace",
+    pos: "noun",
+    gloss: "mothax (Greek μόθαξ, plural mothaces): in Sparta, a son of a degraded citizen or helot mother reared alongside Spartiate youths in the public training",
+  },
+  {
+    head: "épeunacte",
+    pos: "noun",
+    gloss: "epeunactos (Greek ἐπεύνακτος, plural epeunactae): in Sparta, a helot admitted to marriage and military ranks to replenish Spartan losses in war",
+  },
+  {
+    head: "çoudra",
+    pos: "noun",
+    gloss: "śūdra (Sanskrit; 19th-century French transliteration çoudra): the fourth and lowest varna in Hindu law, barred from Vedic rites—cited by Fustel as a parallel to the archaic Roman plebs",
+  },
 ];

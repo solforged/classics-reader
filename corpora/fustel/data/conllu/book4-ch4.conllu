@@ -1,0 +1,2249 @@
+# generator = UDPipe 2, https://lindat.mff.cuni.cz/services/udpipe
+# udpipe_model = french-gsd-ud-2.17-251125
+# udpipe_model_licence = CC BY-NC-SA
+# unit = book4-ch4
+# par = 1
+# sent_id = book4-ch4-p1-s1
+# text = La même révolution, sous des formes légèrement variées, s’était accomplie à Athènes, à Sparte, à Rome, dans toutes les cités enfin dont l’histoire nous est connue.
+1	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	même	même	ADJ	_	Number=Sing	_	_	_	_
+3	révolution	révolution	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	sous	sous	ADP	_	_	_	_	_	_
+6-7	des	_	_	_	_	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+8	formes	forme	NOUN	_	Number=Plur	_	_	_	_
+9	légèrement	légèrement	ADV	_	_	_	_	_	_
+10	variées	varié	ADJ	_	Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+13	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+14	accomplie	accomplir	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+15	à	à	ADP	_	_	_	_	_	_
+16	Athènes	Athènes	PROPN	_	_	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	à	à	ADP	_	_	_	_	_	_
+19	Sparte	Sparte	PROPN	_	_	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	à	à	ADP	_	_	_	_	_	_
+22	Rome	Rome	PROPN	_	_	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	dans	dans	ADP	_	_	_	_	_	_
+25	toutes	tout	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+26	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+27	cités	cité	NOUN	_	Number=Plur	_	_	_	_
+28	enfin	enfin	ADV	_	_	_	_	_	_
+29	dont	dont	PRON	_	PronType=Rel	_	_	_	_
+30	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+31	histoire	histoire	NOUN	_	Number=Sing	_	_	_	_
+32	nous	nous	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+33	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+34	connue	connaître	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+35	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 1
+# sent_id = book4-ch4-p1-s2
+# text = Partout elle avait été l’œuvre de l’aristocratie, partout elle eut pour effet de supprimer la royauté politique en laissant subsister la royauté religieuse.
+1	Partout	partout	ADV	_	_	_	_	_	_
+2	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	avait	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	été	être	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+5	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+6	œuvre	œuvre	NOUN	_	Number=Sing	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+9	aristocratie	aristocratie	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	partout	partout	ADV	_	_	_	_	_	_
+12	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+13	eut	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+14	pour	pour	ADP	_	_	_	_	_	_
+15	effet	effet	NOUN	_	Number=Sing	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	supprimer	supprimer	VERB	_	VerbForm=Inf	_	_	_	_
+18	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+19	royauté	royauté	NOUN	_	Number=Sing	_	_	_	_
+20	politique	politique	ADJ	_	Number=Sing	_	_	_	_
+21	en	en	ADP	_	_	_	_	_	_
+22	laissant	laisser	VERB	_	VerbForm=Part	_	_	_	_
+23	subsister	subsister	VERB	_	VerbForm=Inf	_	_	_	_
+24	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+25	royauté	royauté	NOUN	_	Number=Sing	_	_	_	_
+26	religieuse	religieux	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 1
+# sent_id = book4-ch4-p1-s3
+# text = À partir de cette époque et pendant une période dont la durée fut fort inégale pour les différentes villes, le gouvernement de la cité appartint à l’aristocratie.
+1	À	à	ADP	_	ExtPos=ADV	_	_	_	_
+2	partir	partir	VERB	_	VerbForm=Inf	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+5	époque	époque	NOUN	_	Number=Sing	_	_	_	_
+6	et	et	CCONJ	_	_	_	_	_	_
+7	pendant	pendant	ADP	_	_	_	_	_	_
+8	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	période	période	NOUN	_	Number=Sing	_	_	_	_
+10	dont	dont	PRON	_	PronType=Rel	_	_	_	_
+11	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+12	durée	durée	NOUN	_	Number=Sing	_	_	_	_
+13	fut	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+14	fort	fort	ADV	_	_	_	_	_	_
+15	inégale	inégal	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+16	pour	pour	ADP	_	_	_	_	_	_
+17	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+18	différentes	différent	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+19	villes	ville	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+22	gouvernement	gouvernement	NOUN	_	Number=Sing	_	_	_	_
+23	de	de	ADP	_	_	_	_	_	_
+24	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+25	cité	cité	NOUN	_	Number=Sing	_	_	_	_
+26	appartint	appartenir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+27	à	à	ADP	_	_	_	_	_	_
+28	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+29	aristocratie	aristocratie	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = book4-ch4
+# par = 2
+# sent_id = book4-ch4-p2-s1
+# text = Cette aristocratie était fondée sur la naissance et sur la religion à la fois.
+1	Cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+2	aristocratie	aristocratie	NOUN	_	Number=Sing	_	_	_	_
+3	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	fondée	fonder	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+5	sur	sur	ADP	_	_	_	_	_	_
+6	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	naissance	naissance	NOUN	_	Number=Sing	_	_	_	_
+8	et	et	CCONJ	_	_	_	_	_	_
+9	sur	sur	ADP	_	_	_	_	_	_
+10	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	religion	religion	NOUN	_	Number=Sing	_	_	_	_
+12	à	à	ADP	_	ExtPos=ADV	_	_	_	_
+13	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	fois	fois	NOUN	_	_	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 2
+# sent_id = book4-ch4-p2-s2
+# text = Elle avait son principe dans la constitution religieuse des familles.
+1	Elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+4	principe	principe	NOUN	_	Number=Sing	_	_	_	_
+5	dans	dans	ADP	_	_	_	_	_	_
+6	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	constitution	constitution	NOUN	_	Number=Sing	_	_	_	_
+8	religieuse	religieux	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+9-10	des	_	_	_	_	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	familles	famille	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 2
+# sent_id = book4-ch4-p2-s3
+# text = La source d’où elle dérivait, c’étaient ces mêmes règles que nous avons observées plus haut dans le culte domestique et dans le droit privé, c’est-à-dire la loi d’hérédité du foyer, le privilége de l’aîné, le droit de dire la prière attaché à la naissance.
+1	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	source	source	NOUN	_	Number=Sing	_	_	_	_
+3	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+4	où	où	PRON	_	PronType=Rel	_	_	_	_
+5	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+6	dérivait	dériver	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+9	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+10	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+11	mêmes	même	ADJ	_	Number=Plur	_	_	_	_
+12	règles	règle	NOUN	_	Number=Plur	_	_	_	_
+13	que	que	PRON	_	PronType=Rel	_	_	_	_
+14	nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+15	avons	avoir	AUX	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+16	observées	observer	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	_
+17	plus	plus	ADV	_	_	_	_	_	_
+18	haut	haut	ADV	_	_	_	_	_	_
+19	dans	dans	ADP	_	_	_	_	_	_
+20	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+21	culte	culte	NOUN	_	Number=Sing	_	_	_	_
+22	domestique	domestique	ADJ	_	Number=Sing	_	_	_	_
+23	et	et	CCONJ	_	_	_	_	_	_
+24	dans	dans	ADP	_	_	_	_	_	_
+25	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+26	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+27	privé	privé	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	_	_	_	_	_	_
+29	c’est-à-dire	c'est-à-dire	CCONJ	_	_	_	_	_	_
+30	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+31	loi	loi	NOUN	_	Number=Sing	_	_	_	_
+32	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+33	hérédité	hérédité	NOUN	_	Number=Sing	_	_	_	_
+34-35	du	_	_	_	_	_	_	_	_
+34	de	de	ADP	_	_	_	_	_	_
+35	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+36	foyer	foyer	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+37	,	,	PUNCT	_	_	_	_	_	_
+38	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+39	privilége	privilége	NOUN	_	Number=Sing	_	_	_	_
+40	de	de	ADP	_	_	_	_	_	_
+41	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+42	aîné	aîné	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+43	,	,	PUNCT	_	_	_	_	_	_
+44	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+45	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+46	de	de	ADP	_	_	_	_	_	_
+47	dire	dire	VERB	_	VerbForm=Inf	_	_	_	_
+48	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+49	prière	prière	NOUN	_	Number=Sing	_	_	_	_
+50	attaché	attacher	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+51	à	à	ADP	_	_	_	_	_	_
+52	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+53	naissance	naissance	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+54	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 2
+# sent_id = book4-ch4-p2-s4
+# text = La religion héréditaire était le titre de cette aristocratie à la domination absolue.
+1	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	religion	religion	NOUN	_	Number=Sing	_	_	_	_
+3	héréditaire	héréditaire	ADJ	_	Number=Sing	_	_	_	_
+4	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	titre	titre	NOUN	_	Number=Sing	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+9	aristocratie	aristocratie	NOUN	_	Number=Sing	_	_	_	_
+10	à	à	ADP	_	_	_	_	_	_
+11	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+12	domination	domination	NOUN	_	Number=Sing	_	_	_	_
+13	absolue	absolu	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 2
+# sent_id = book4-ch4-p2-s5
+# text = Elle lui donnait des droits qui paraissaient sacrés.
+1	Elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	lui	lui	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	donnait	donner	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4-5	des	_	_	_	_	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	droits	droit	NOUN	_	Number=Plur	_	_	_	_
+7	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+8	paraissaient	paraître	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+9	sacrés	sacré	ADJ	_	Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 2
+# sent_id = book4-ch4-p2-s6
+# text = D’après les vieilles croyances, celui-là seul pouvait être propriétaire du sol, qui avait un culte domestique ;
+1	D’	de	ADP	_	ExtPos=ADP	_	_	_	SpaceAfter=No
+2	après	après	ADP	_	_	_	_	_	_
+3	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+4	vieilles	vieux	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+5	croyances	croyance	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	celui-là	celui-là	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+8	seul	seul	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+9	pouvait	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+10	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+11	propriétaire	propriétaire	NOUN	_	Number=Sing	_	_	_	_
+12-13	du	_	_	_	_	_	_	_	_
+12	de	de	ADP	_	_	_	_	_	_
+13	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+14	sol	sol	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+17	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+18	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+19	culte	culte	NOUN	_	Number=Sing	_	_	_	_
+20	domestique	domestique	ADJ	_	Number=Sing	_	_	_	_
+21	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 2
+# sent_id = book4-ch4-p2-s7
+# text = celui-là seul était membre de la cité, qui avait en lui le caractère religieux qui faisait le citoyen ;
+1	celui-là	celui-là	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+2	seul	seul	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+3	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	membre	membre	NOUN	_	Number=Sing	_	_	_	_
+5	de	de	ADP	_	_	_	_	_	_
+6	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	cité	cité	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+10	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+11	en	en	ADP	_	_	_	_	_	_
+12	lui	lui	PRON	_	Emph=Yes|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+13	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+14	caractère	caractère	NOUN	_	Number=Sing	_	_	_	_
+15	religieux	religieux	ADJ	_	Gender=Masc	_	_	_	_
+16	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+17	faisait	faire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+18	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+19	citoyen	citoyen	NOUN	_	Number=Sing	_	_	_	_
+20	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 2
+# sent_id = book4-ch4-p2-s8
+# text = celui-là seul pouvait être prêtre, qui descendait d’une famille ayant un culte ; celui-là seul pouvait être magistrat, qui avait le droit d’accomplir les sacrifices.
+1	celui-là	celui-là	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+2	seul	seul	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+3	pouvait	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+5	prêtre	prêtre	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+8	descendait	descendre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+9	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+10	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	famille	famille	NOUN	_	Number=Sing	_	_	_	_
+12	ayant	avoir	VERB	_	VerbForm=Part	_	_	_	_
+13	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+14	culte	culte	NOUN	_	Number=Sing	_	_	_	_
+15	;	;	PUNCT	_	_	_	_	_	_
+16	celui-là	celui-là	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+17	seul	seul	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+18	pouvait	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+19	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+20	magistrat	magistrat	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+23	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+24	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+25	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+26	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+27	accomplir	accomplir	VERB	_	VerbForm=Inf	_	_	_	_
+28	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+29	sacrifices	sacrifice	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 2
+# sent_id = book4-ch4-p2-s9
+# text = L’homme qui n’avait pas de culte héréditaire devait être le client d’un autre homme, ou s’il ne s’y résignait pas, devait rester en dehors de toute société.
+1	L’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+2	homme	homme	NOUN	_	Number=Sing	_	_	_	_
+3	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+4	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+5	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+6	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+7	de	un	DET	_	Definite=Ind|Number=Sing|PronType=Art	_	_	_	_
+8	culte	culte	NOUN	_	Number=Sing	_	_	_	_
+9	héréditaire	héréditaire	ADJ	_	Number=Sing	_	_	_	_
+10	devait	devoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+11	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+12	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	client	client	NOUN	_	Number=Sing	_	_	_	_
+14	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+15	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+16	autre	autre	ADJ	_	Number=Sing	_	_	_	_
+17	homme	homme	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	ou	ou	CCONJ	_	_	_	_	_	_
+20	s’	si	SCONJ	_	_	_	_	_	SpaceAfter=No
+21	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+22	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+23	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+24	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+25	résignait	résigner	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+26	pas	pas	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	_	_	_	_	_	_
+28	devait	devoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+29	rester	rester	VERB	_	VerbForm=Inf	_	_	_	_
+30	en	en	ADP	_	_	_	_	_	_
+31	dehors	dehors	NOUN	_	_	_	_	_	_
+32	de	de	ADP	_	_	_	_	_	_
+33	toute	tout	DET	_	Gender=Fem|Number=Sing|PronType=Ind	_	_	_	_
+34	société	société	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+35	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 2
+# sent_id = book4-ch4-p2-s10
+# text = Pendant de longues générations, il ne vint pas à l’esprit des hommes que cette inégalité fût injuste.
+1	Pendant	pendant	ADP	_	_	_	_	_	_
+2	de	un	DET	_	Definite=Ind|Number=Plur|PronType=Art	_	_	_	_
+3	longues	long	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+4	générations	génération	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+7	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+8	vint	venir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+9	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+10	à	à	ADP	_	_	_	_	_	_
+11	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+12	esprit	esprit	NOUN	_	Number=Sing	_	_	_	_
+13-14	des	_	_	_	_	_	_	_	_
+13	de	de	ADP	_	_	_	_	_	_
+14	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+15	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+16	que	que	SCONJ	_	_	_	_	_	_
+17	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+18	inégalité	inégalité	NOUN	_	Number=Sing	_	_	_	_
+19	fût	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+20	injuste	injuste	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 2
+# sent_id = book4-ch4-p2-s11
+# text = On n’eut pas la pensée de constituer la société humaine d’après d’autres règles.
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+3	eut	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+4	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+5	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+6	pensée	pensée	NOUN	_	Number=Sing	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	constituer	constituer	VERB	_	VerbForm=Inf	_	_	_	_
+9	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+10	société	société	NOUN	_	Number=Sing	_	_	_	_
+11	humaine	humain	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+12	d’	de	ADP	_	ExtPos=ADP	_	_	_	SpaceAfter=No
+13	après	après	ADP	_	_	_	_	_	_
+14	d’	un	DET	_	Definite=Ind|Number=Plur|PronType=Art	_	_	_	SpaceAfter=No
+15	autres	autre	ADJ	_	Number=Plur	_	_	_	_
+16	règles	règle	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = book4-ch4
+# par = 3
+# sent_id = book4-ch4-p3-s1
+# text = À Athènes, depuis la mort de Codrus jusqu’à Solon, toute autorité fut aux mains des eupatrides.
+1	À	à	ADP	_	_	_	_	_	_
+2	Athènes	Athènes	PROPN	_	_	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	depuis	depuis	ADP	_	_	_	_	_	_
+5	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+6	mort	mort	NOUN	_	Number=Sing	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	Codrus	Codrus	PROPN	_	_	_	_	_	_
+9	jusqu’	jusque	ADP	_	_	_	_	_	SpaceAfter=No
+10	à	à	ADP	_	_	_	_	_	_
+11	Solon	Solon	PROPN	_	_	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	toute	tout	DET	_	Gender=Fem|Number=Sing|PronType=Ind	_	_	_	_
+14	autorité	autorité	NOUN	_	Number=Sing	_	_	_	_
+15	fut	être	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+16-17	aux	_	_	_	_	_	_	_	_
+16	à	à	ADP	_	_	_	_	_	_
+17	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+18	mains	main	NOUN	_	Number=Plur	_	_	_	_
+19-20	des	_	_	_	_	_	_	_	_
+19	de	de	ADP	_	_	_	_	_	_
+20	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+21	eupatrides	eupatride	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 3
+# sent_id = book4-ch4-p3-s2
+# text = Ils étaient seuls prêtres et seuls archontes.
+1	Ils	eux	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	seuls	seul	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+4	prêtres	prêtre	NOUN	_	Number=Plur	_	_	_	_
+5	et	et	CCONJ	_	_	_	_	_	_
+6	seuls	seul	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+7	archontes	archonte	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+8	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 3
+# sent_id = book4-ch4-p3-s3
+# text = Seuls ils rendaient la justice et connaissaient les lois, qui n’étaient pas écrites et dont ils se transmettaient de père en fils les formules sacrées.
+1	Seuls	seul	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+2	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+3	rendaient	rendre	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	justice	justice	NOUN	_	Number=Sing	_	_	_	_
+6	et	et	CCONJ	_	_	_	_	_	_
+7	connaissaient	connaître	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+8	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	lois	loi	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+12	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+13	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+14	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+15	écrites	écrire	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+16	et	et	CCONJ	_	_	_	_	_	_
+17	dont	dont	PRON	_	PronType=Rel	_	_	_	_
+18	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+19	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+20	transmettaient	transmetter	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+21	de	de	ADP	_	_	_	_	_	_
+22	père	père	NOUN	_	Number=Sing	_	_	_	_
+23	en	en	ADP	_	_	_	_	_	_
+24	fils	fils	NOUN	_	_	_	_	_	_
+25	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+26	formules	formule	NOUN	_	Number=Plur	_	_	_	_
+27	sacrées	sacré	ADJ	_	Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+28	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = book4-ch4
+# par = 4
+# sent_id = book4-ch4-p4-s1
+# text = Ces familles gardaient autant qu’il leur était possible les anciennes formes du régime patriarcal.
+1	Ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+2	familles	famille	NOUN	_	Number=Plur	_	_	_	_
+3	gardaient	garder	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	autant	autant	ADV	_	_	_	_	_	_
+5	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+6	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+7	leur	eux	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+8	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+9	possible	possible	ADJ	_	Number=Sing	_	_	_	_
+10	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	anciennes	ancien	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+12	formes	forme	NOUN	_	Number=Plur	_	_	_	_
+13-14	du	_	_	_	_	_	_	_	_
+13	de	de	ADP	_	_	_	_	_	_
+14	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+15	régime	régime	NOUN	_	Number=Sing	_	_	_	_
+16	patriarcal	patriarcal	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 4
+# sent_id = book4-ch4-p4-s2
+# text = Elles ne vivaient pas réunies dans la ville.
+1	Elles	eux	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+3	vivaient	vivre	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+5	réunies	réunir	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+6	dans	dans	ADP	_	_	_	_	_	_
+7	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	ville	ville	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+9	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 4
+# sent_id = book4-ch4-p4-s3
+# text = Elles continuaient à vivre dans les divers cantons de l’Attique, chacune sur son vaste domaine, entourée de ses nombreux serviteurs, gouvernée par son chef eupatride et pratiquant dans une indépendance absolue son culte héréditaire.
+1	Elles	eux	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	continuaient	continuer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	à	à	ADP	_	_	_	_	_	_
+4	vivre	vivre	VERB	_	VerbForm=Inf	_	_	_	_
+5	dans	dans	ADP	_	_	_	_	_	_
+6	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	divers	divers	ADJ	_	Gender=Masc	_	_	_	_
+8	cantons	canton	NOUN	_	Number=Plur	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+11	Attique	Attique	PROPN	_	Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	chacune	chacun	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+14	sur	sur	ADP	_	_	_	_	_	_
+15	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+16	vaste	vaste	ADJ	_	Number=Sing	_	_	_	_
+17	domaine	domaine	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	entourée	entourer	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+20	de	de	ADP	_	_	_	_	_	_
+21	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+22	nombreux	nombreux	ADJ	_	Gender=Masc	_	_	_	_
+23	serviteurs	serviteur	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	_	_	_	_	_	_
+25	gouvernée	gouverner	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+26	par	par	ADP	_	_	_	_	_	_
+27	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+28	chef	chef	NOUN	_	Number=Sing	_	_	_	_
+29	eupatride	eupatride	ADJ	_	Number=Sing	_	_	_	_
+30	et	et	CCONJ	_	_	_	_	_	_
+31	pratiquant	pratiquer	VERB	_	VerbForm=Part	_	_	_	_
+32	dans	dans	ADP	_	_	_	_	_	_
+33	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+34	indépendance	indépendance	NOUN	_	Number=Sing	_	_	_	_
+35	absolue	absolu	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+36	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+37	culte	culte	NOUN	_	Number=Sing	_	_	_	_
+38	héréditaire	héréditaire	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+39	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 4
+# sent_id = book4-ch4-p4-s4
+# text = La cité athénienne ne fut pendant quatre siècles que la confédération de ces puissants chefs de famille qui s’assemblaient à certains jours pour la célébration du culte central ou pour la poursuite des intérêts communs.
+1	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	cité	cité	NOUN	_	Number=Sing	_	_	_	_
+3	athénienne	athénien	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+4	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+5	fut	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+6	pendant	pendant	ADP	_	_	_	_	_	_
+7	quatre	quatre	NUM	_	_	_	_	_	_
+8	siècles	siècle	NOUN	_	Number=Plur	_	_	_	_
+9	que	que	ADV	_	Polarity=Neg	_	_	_	_
+10	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	confédération	confédération	NOUN	_	Number=Sing	_	_	_	_
+12	de	de	ADP	_	_	_	_	_	_
+13	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+14	puissants	puissant	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+15	chefs	chef	NOUN	_	Number=Plur	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	famille	famille	NOUN	_	Number=Sing	_	_	_	_
+18	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+19	s’	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+20	assemblaient	assembler	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+21	à	à	ADP	_	_	_	_	_	_
+22	certains	certain	DET	_	Gender=Masc|Number=Plur|PronType=Ind	_	_	_	_
+23	jours	jour	NOUN	_	Number=Plur	_	_	_	_
+24	pour	pour	ADP	_	_	_	_	_	_
+25	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+26	célébration	célébration	NOUN	_	Number=Sing	_	_	_	_
+27-28	du	_	_	_	_	_	_	_	_
+27	de	de	ADP	_	_	_	_	_	_
+28	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+29	culte	culte	NOUN	_	Number=Sing	_	_	_	_
+30	central	central	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+31	ou	ou	CCONJ	_	_	_	_	_	_
+32	pour	pour	ADP	_	_	_	_	_	_
+33	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+34	poursuite	poursuite	NOUN	_	Number=Sing	_	_	_	_
+35-36	des	_	_	_	_	_	_	_	_
+35	de	de	ADP	_	_	_	_	_	_
+36	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+37	intérêts	intérêt	NOUN	_	Number=Plur	_	_	_	_
+38	communs	commun	ADJ	_	Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+39	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = book4-ch4
+# par = 5
+# sent_id = book4-ch4-p5-s1
+# text = On a souvent remarqué combien l’histoire est muette sur cette longue période de l’existence d’Athènes et en général de l’existence des cités grecques.
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	souvent	souvent	ADV	_	_	_	_	_	_
+4	remarqué	remarquer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+5	combien	combien	ADV	_	PronType=Int	_	_	_	_
+6	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+7	histoire	histoire	NOUN	_	Number=Sing	_	_	_	_
+8	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	muette	muet	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+10	sur	sur	ADP	_	_	_	_	_	_
+11	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+12	longue	long	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+13	période	période	NOUN	_	Number=Sing	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+16	existence	existence	NOUN	_	Number=Sing	_	_	_	_
+17	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+18	Athènes	Athènes	PROPN	_	_	_	_	_	_
+19	et	et	CCONJ	_	_	_	_	_	_
+20	en	en	ADP	_	ExtPos=ADV	_	_	_	_
+21	général	général	NOUN	_	Number=Sing	_	_	_	_
+22	de	de	ADP	_	_	_	_	_	_
+23	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+24	existence	existence	NOUN	_	Number=Sing	_	_	_	_
+25-26	des	_	_	_	_	_	_	_	_
+25	de	de	ADP	_	_	_	_	_	_
+26	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+27	cités	cité	NOUN	_	Number=Plur	_	_	_	_
+28	grecques	grec	ADJ	_	Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+29	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 5
+# sent_id = book4-ch4-p5-s2
+# text = On s’est étonné qu’ayant gardé le souvenir de beaucoup d’événements du temps des anciens rois, elle n’en ait enregistré presque aucun du temps des gouvernements aristocratiques.
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+3	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	étonné	étonner	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+5	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+6	ayant	avoir	AUX	_	VerbForm=Part	_	_	_	_
+7	gardé	garder	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+8	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	souvenir	souvenir	NOUN	_	Number=Sing	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	beaucoup	beaucoup	ADV	_	ExtPos=PRON	_	_	_	_
+12	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+13	événements	événement	NOUN	_	Number=Plur	_	_	_	_
+14-15	du	_	_	_	_	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+16	temps	temps	NOUN	_	_	_	_	_	_
+17-18	des	_	_	_	_	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+19	anciens	ancien	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+20	rois	roi	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+23	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+24	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+25	ait	avoir	AUX	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+26	enregistré	enregistrer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+27	presque	presque	ADV	_	_	_	_	_	_
+28	aucun	aucun	PRON	_	Gender=Masc|Number=Sing|PronType=Neg	_	_	_	_
+29-30	du	_	_	_	_	_	_	_	_
+29	de	de	ADP	_	_	_	_	_	_
+30	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+31	temps	temps	NOUN	_	_	_	_	_	_
+32-33	des	_	_	_	_	_	_	_	_
+32	de	de	ADP	_	_	_	_	_	_
+33	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+34	gouvernements	gouvernement	NOUN	_	Number=Plur	_	_	_	_
+35	aristocratiques	aristocratique	ADJ	_	Number=Plur	_	_	_	SpaceAfter=No
+36	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 5
+# sent_id = book4-ch4-p5-s3
+# text = C’est sans doute qu’il se produisit alors très-peu d’actes qui eussent un intérêt général.
+1	C’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+2	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	sans	sans	ADP	_	ExtPos=ADV	_	_	_	_
+4	doute	doute	NOUN	_	Number=Sing	_	_	_	_
+5	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+6	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+7	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+8	produisit	produire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+9	alors	alors	ADV	_	_	_	_	_	_
+10	très-peu	très-peu	ADV	_	ExtPos=PRON	_	_	_	_
+11	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+12	actes	acte	NOUN	_	Number=Plur	_	_	_	_
+13	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+14	eussent	avoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+16	intérêt	intérêt	NOUN	_	Number=Sing	_	_	_	_
+17	général	général	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 5
+# sent_id = book4-ch4-p5-s4
+# text = Le retour au régime patriarcal avait suspendu presque partout la vie nationale.
+1	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	retour	retour	NOUN	_	Number=Sing	_	_	_	_
+3-4	au	_	_	_	_	_	_	_	_
+3	à	à	ADP	_	_	_	_	_	_
+4	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	régime	régime	NOUN	_	Number=Sing	_	_	_	_
+6	patriarcal	patriarcal	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+7	avait	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+8	suspendu	suspendre	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+9	presque	presque	ADV	_	_	_	_	_	_
+10	partout	partout	ADV	_	_	_	_	_	_
+11	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+12	vie	vie	NOUN	_	Number=Sing	_	_	_	_
+13	nationale	national	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 5
+# sent_id = book4-ch4-p5-s5
+# text = Les hommes vivaient séparés et avaient peu d’intérêts communs.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+3	vivaient	vivre	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	séparés	séparé	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+5	et	et	CCONJ	_	_	_	_	_	_
+6	avaient	avoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+7	peu	peu	ADV	_	ExtPos=PRON	_	_	_	_
+8	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+9	intérêts	intérêt	NOUN	_	Number=Plur	_	_	_	_
+10	communs	commun	ADJ	_	Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 5
+# sent_id = book4-ch4-p5-s6
+# text = L’horizon de chacun était le petit groupe et la petite bourgade où il vivait à titre d’eupatride ou à titre de serviteur.
+1	L’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+2	horizon	horizon	NOUN	_	Number=Sing	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	chacun	chacun	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+5	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+6	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	petit	petit	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+8	groupe	groupe	NOUN	_	Number=Sing	_	_	_	_
+9	et	et	CCONJ	_	_	_	_	_	_
+10	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	petite	petit	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+12	bourgade	bourgade	NOUN	_	Number=Sing	_	_	_	_
+13	où	où	PRON	_	PronType=Rel	_	_	_	_
+14	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+15	vivait	vivre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+16	à	à	ADP	_	_	_	_	_	_
+17	titre	titre	NOUN	_	Number=Sing	_	_	_	_
+18	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+19	eupatride	eupatride	NOUN	_	Number=Sing	_	_	_	_
+20	ou	ou	CCONJ	_	_	_	_	_	_
+21	à	à	ADP	_	_	_	_	_	_
+22	titre	titre	NOUN	_	Number=Sing	_	_	_	_
+23	de	de	ADP	_	_	_	_	_	_
+24	serviteur	serviteur	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = book4-ch4
+# par = 6
+# sent_id = book4-ch4-p6-s1
+# text = À Rome aussi chacune des familles patriciennes vivait sur son domaine, entourée de ses clients.
+1	À	à	ADP	_	_	_	_	_	_
+2	Rome	Rome	PROPN	_	_	_	_	_	_
+3	aussi	aussi	ADV	_	_	_	_	_	_
+4	chacune	chacun	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+5-6	des	_	_	_	_	_	_	_	_
+5	de	de	ADP	_	_	_	_	_	_
+6	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	familles	famille	NOUN	_	Number=Plur	_	_	_	_
+8	patriciennes	patricien	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+9	vivait	vivre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+10	sur	sur	ADP	_	_	_	_	_	_
+11	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+12	domaine	domaine	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	entourée	entourer	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+15	de	de	ADP	_	_	_	_	_	_
+16	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+17	clients	client	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 6
+# sent_id = book4-ch4-p6-s2
+# text = On venait à la ville pour les fêtes du culte public ou pour les assemblées.
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	venait	venir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	à	à	ADP	_	_	_	_	_	_
+4	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	ville	ville	NOUN	_	Number=Sing	_	_	_	_
+6	pour	pour	ADP	_	_	_	_	_	_
+7	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+8	fêtes	fête	NOUN	_	Number=Plur	_	_	_	_
+9-10	du	_	_	_	_	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+11	culte	culte	NOUN	_	Number=Sing	_	_	_	_
+12	public	public	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+13	ou	ou	CCONJ	_	_	_	_	_	_
+14	pour	pour	ADP	_	_	_	_	_	_
+15	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+16	assemblées	assemblée	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 6
+# sent_id = book4-ch4-p6-s3
+# text = Pendant les années qui suivirent l’expulsion des rois, le pouvoir de l’aristocratie fut absolu.
+1	Pendant	pendant	ADP	_	_	_	_	_	_
+2	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	années	année	NOUN	_	Number=Plur	_	_	_	_
+4	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+5	suivirent	suivre	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+6	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+7	expulsion	expulsion	NOUN	_	Number=Sing	_	_	_	_
+8-9	des	_	_	_	_	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	rois	roi	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	pouvoir	pouvoir	NOUN	_	Number=Sing	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+16	aristocratie	aristocratie	NOUN	_	Number=Sing	_	_	_	_
+17	fut	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+18	absolu	absolu	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 6
+# sent_id = book4-ch4-p6-s4
+# text = Nul autre que le patricien ne pouvait remplir les fonctions sacerdotales dans la cité ;
+1	Nul	nul	DET	_	Gender=Masc|Number=Sing|PronType=Neg	_	_	_	_
+2	autre	autre	ADJ	_	Number=Sing|Person=3|PronType=Ind	_	_	_	_
+3	que	que	SCONJ	_	_	_	_	_	_
+4	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	patricien	patricien	NOUN	_	Number=Sing	_	_	_	_
+6	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+7	pouvait	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+8	remplir	remplir	VERB	_	VerbForm=Inf	_	_	_	_
+9	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	fonctions	fonction	NOUN	_	Number=Plur	_	_	_	_
+11	sacerdotales	sacerdotal	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+12	dans	dans	ADP	_	_	_	_	_	_
+13	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	cité	cité	NOUN	_	Number=Sing	_	_	_	_
+15	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 6
+# sent_id = book4-ch4-p6-s5
+# text = c’était dans la caste sacrée qu’il fallait choisir exclusivement les vestales, les pontifes, les saliens, les flamines, les augures.
+1	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+2	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	dans	dans	ADP	_	_	_	_	_	_
+4	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	caste	caste	NOUN	_	Number=Sing	_	_	_	_
+6	sacrée	sacré	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+7	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+8	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+9	fallait	falloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+10	choisir	choisir	VERB	_	VerbForm=Inf	_	_	_	_
+11	exclusivement	exclusivement	ADV	_	_	_	_	_	_
+12	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+13	vestales	vestale	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+16	pontifes	pontife	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+19	saliens	salien	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+22	flamines	flamine	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+25	augures	augure	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 6
+# sent_id = book4-ch4-p6-s6
+# text = Les seuls patriciens pouvaient être consuls ; seuls ils composaient le Sénat.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	seuls	seul	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+3	patriciens	patricien	NOUN	_	Number=Plur	_	_	_	_
+4	pouvaient	pouvoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+6	consuls	consul	NOUN	_	Number=Plur	_	_	_	_
+7	;	;	PUNCT	_	_	_	_	_	_
+8	seuls	seul	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+9	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+10	composaient	composer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+11	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+12	Sénat	sénat	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 6
+# sent_id = book4-ch4-p6-s7
+# text = Si l’on ne supprima pas l’assemblée par centuries, où les plébéiens avaient accès, on regarda du moins l’assemblée par curies comme la seule qui fût légitime et sainte.
+1	Si	si	SCONJ	_	_	_	_	_	_
+2	l’on	on	PRON	_	Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+3	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+4	supprima	supprimer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+5	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+6	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+7	assemblée	assemblée	NOUN	_	Number=Sing	_	_	_	_
+8	par	par	ADP	_	_	_	_	_	_
+9	centuries	centurie	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	où	où	PRON	_	PronType=Rel	_	_	_	_
+12	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+13	plébéiens	plébéien	NOUN	_	Number=Plur	_	_	_	_
+14	avaient	avoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+15	accès	accès	NOUN	_	_	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+18	regarda	regarder	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+19-20	du	_	_	_	_	_	_	_	_
+19	de	de	ADP	_	ExtPos=ADV	_	_	_	_
+20	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+21	moins	moins	ADV	_	_	_	_	_	_
+22	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+23	assemblée	assemblée	NOUN	_	Number=Sing	_	_	_	_
+24	par	par	ADP	_	_	_	_	_	_
+25	curies	curie	NOUN	_	Number=Plur	_	_	_	_
+26	comme	comme	ADP	_	_	_	_	_	_
+27	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+28	seule	seul	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+29	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+30	fût	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+31	légitime	légitime	ADJ	_	Number=Sing	_	_	_	_
+32	et	et	CCONJ	_	_	_	_	_	_
+33	sainte	saint	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+34	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 6
+# sent_id = book4-ch4-p6-s8
+# text = Les centuries avaient en apparence l’élection des consuls ; mais nous avons vu qu’elles ne pouvaient voter que sur les noms que les patriciens leur présentaient, et d’ailleurs leurs décisions étaient soumises à la triple ratification du Sénat, des curies, et des augures.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	centuries	centurie	NOUN	_	Number=Plur	_	_	_	_
+3	avaient	avoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	en	en	ADP	_	_	_	_	_	_
+5	apparence	apparence	NOUN	_	Number=Sing	_	_	_	_
+6	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+7	élection	élection	NOUN	_	Number=Sing	_	_	_	_
+8-9	des	_	_	_	_	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	consuls	consul	NOUN	_	Number=Plur	_	_	_	_
+11	;	;	PUNCT	_	_	_	_	_	_
+12	mais	mais	CCONJ	_	_	_	_	_	_
+13	nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+14	avons	avoir	AUX	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	vu	voir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+16	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+17	elles	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+18	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+19	pouvaient	pouvoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+20	voter	voter	VERB	_	VerbForm=Inf	_	_	_	_
+21	que	que	ADV	_	Polarity=Neg	_	_	_	_
+22	sur	sur	ADP	_	_	_	_	_	_
+23	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+24	noms	nom	NOUN	_	Number=Plur	_	_	_	_
+25	que	que	PRON	_	PronType=Rel	_	_	_	_
+26	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+27	patriciens	patricien	NOUN	_	Number=Plur	_	_	_	_
+28	leur	eux	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+29	présentaient	présenter	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	_	_	_	_	_	_
+31	et	et	CCONJ	_	_	_	_	_	_
+32	d’	de	ADP	_	ExtPos=ADV	_	_	_	SpaceAfter=No
+33	ailleurs	ailleurs	ADV	_	_	_	_	_	_
+34	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+35	décisions	décision	NOUN	_	Number=Plur	_	_	_	_
+36	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+37	soumises	soumettre	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+38	à	à	ADP	_	_	_	_	_	_
+39	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+40	triple	triple	ADJ	_	Number=Sing	_	_	_	_
+41	ratification	ratification	NOUN	_	Number=Sing	_	_	_	_
+42-43	du	_	_	_	_	_	_	_	_
+42	de	de	ADP	_	_	_	_	_	_
+43	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+44	Sénat	sénat	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+45	,	,	PUNCT	_	_	_	_	_	_
+46-47	des	_	_	_	_	_	_	_	_
+46	de	de	ADP	_	_	_	_	_	_
+47	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+48	curies	curie	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+49	,	,	PUNCT	_	_	_	_	_	_
+50	et	et	CCONJ	_	_	_	_	_	_
+51-52	des	_	_	_	_	_	_	_	_
+51	de	de	ADP	_	_	_	_	_	_
+52	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+53	augures	augure	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+54	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 6
+# sent_id = book4-ch4-p6-s9
+# text = Les seuls patriciens rendaient la justice et connaissaient les formules de la loi.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	seuls	seul	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+3	patriciens	patricien	NOUN	_	Number=Plur	_	_	_	_
+4	rendaient	rendre	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+6	justice	justice	NOUN	_	Number=Sing	_	_	_	_
+7	et	et	CCONJ	_	_	_	_	_	_
+8	connaissaient	connaître	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+9	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	formules	formule	NOUN	_	Number=Plur	_	_	_	_
+11	de	de	ADP	_	_	_	_	_	_
+12	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	loi	loi	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = book4-ch4
+# par = 7
+# sent_id = book4-ch4-p7-s1
+# text = Ce régime politique n’a duré à Rome qu’un petit nombre d’années.
+1	Ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+2	régime	régime	NOUN	_	Number=Sing	_	_	_	_
+3	politique	politique	ADJ	_	Number=Sing	_	_	_	_
+4	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+5	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	duré	durer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+7	à	à	ADP	_	_	_	_	_	_
+8	Rome	Rome	PROPN	_	_	_	_	_	_
+9	qu’	que	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+10	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+11	petit	petit	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+12	nombre	nombre	NOUN	_	Number=Sing	_	_	_	_
+13	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+14	années	année	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 7
+# sent_id = book4-ch4-p7-s2
+# text = En Grèce, au contraire, il y eut un long âge où l’aristocratie fut maîtresse.
+1	En	en	ADP	_	_	_	_	_	_
+2	Grèce	Grèce	PROPN	_	_	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4-5	au	_	_	_	_	_	_	_	_
+4	à	à	ADP	_	ExtPos=ADV	_	_	_	_
+5	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	contraire	contraire	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+9	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+10	eut	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+11	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+12	long	long	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+13	âge	âge	NOUN	_	Number=Sing	_	_	_	_
+14	où	où	PRON	_	PronType=Rel	_	_	_	_
+15	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+16	aristocratie	aristocratie	NOUN	_	Number=Sing	_	_	_	_
+17	fut	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+18	maîtresse	maître	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 7
+# sent_id = book4-ch4-p7-s3
+# text = L’Odyssée nous présente un tableau fidèle de cet état social dans la partie occidentale de la Grèce.
+1	L’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+2	Odyssée	odyssée	NOUN	_	Number=Sing	_	_	_	_
+3	nous	nous	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+4	présente	présenter	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	tableau	tableau	NOUN	_	Number=Sing	_	_	_	_
+7	fidèle	fidèle	ADJ	_	Number=Sing	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	cet	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+10	état	état	NOUN	_	Number=Sing	_	_	_	_
+11	social	social	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+12	dans	dans	ADP	_	_	_	_	_	_
+13	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	partie	partie	NOUN	_	Number=Sing	_	_	_	_
+15	occidentale	occidental	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+18	Grèce	Grèce	PROPN	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 7
+# sent_id = book4-ch4-p7-s4
+# text = Nous y voyons en effet un régime patriarcal fort analogue à celui que nous avons remarqué dans l’Attique.
+1	Nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+3	voyons	voir	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	en	en	ADP	_	ExtPos=ADV	_	_	_	_
+5	effet	effet	NOUN	_	Number=Sing	_	_	_	_
+6	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	régime	régime	NOUN	_	Number=Sing	_	_	_	_
+8	patriarcal	patriarcal	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+9	fort	fort	ADV	_	_	_	_	_	_
+10	analogue	analogue	ADJ	_	Number=Sing	_	_	_	_
+11	à	à	ADP	_	_	_	_	_	_
+12	celui	celui	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+13	que	que	PRON	_	PronType=Rel	_	_	_	_
+14	nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+15	avons	avoir	AUX	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+16	remarqué	remarquer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+17	dans	dans	ADP	_	_	_	_	_	_
+18	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+19	Attique	Attique	PROPN	_	Number=Sing	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 7
+# sent_id = book4-ch4-p7-s5
+# text = Quelques grandes et riches familles se partagent le pays ;
+1	Quelques	quelque	DET	_	Number=Plur|PronType=Ind	_	_	_	_
+2	grandes	grand	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+3	et	et	CCONJ	_	_	_	_	_	_
+4	riches	riche	ADJ	_	Number=Plur	_	_	_	_
+5	familles	famille	NOUN	_	Number=Plur	_	_	_	_
+6	se	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+7	partagent	partager	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	pays	pays	NOUN	_	_	_	_	_	_
+10	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 7
+# sent_id = book4-ch4-p7-s6
+# text = de nombreux serviteurs cultivent le sol ou soignent les troupeaux ;
+1	de	un	DET	_	Definite=Ind|Number=Plur|PronType=Art	_	_	_	_
+2	nombreux	nombreux	ADJ	_	Gender=Masc	_	_	_	_
+3	serviteurs	serviteur	NOUN	_	Number=Plur	_	_	_	_
+4	cultivent	cultiver	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	sol	sol	NOUN	_	Number=Sing	_	_	_	_
+7	ou	ou	CCONJ	_	_	_	_	_	_
+8	soignent	soigner	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	troupeaux	troupeau	NOUN	_	Number=Plur	_	_	_	_
+11	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 7
+# sent_id = book4-ch4-p7-s7
+# text = la vie est simple ;
+1	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	vie	vie	NOUN	_	Number=Sing	_	_	_	_
+3	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	simple	simple	ADJ	_	Number=Sing	_	_	_	_
+5	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 7
+# sent_id = book4-ch4-p7-s8
+# text = une même table réunit le chef et les serviteurs.
+1	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	même	même	ADJ	_	Number=Sing	_	_	_	_
+3	table	table	NOUN	_	Number=Sing	_	_	_	_
+4	réunit	réunir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	chef	chef	NOUN	_	Number=Sing	_	_	_	_
+7	et	et	CCONJ	_	_	_	_	_	_
+8	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	serviteurs	serviteur	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 7
+# sent_id = book4-ch4-p7-s9
+# text = Ces chefs sont appelés d’un nom qui devint dans d’autres sociétés un titre pompeux, ἄνακτες, βασιλεῖς.
+1	Ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+2	chefs	chef	NOUN	_	Number=Plur	_	_	_	_
+3	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	appelés	appeler	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+5	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+6	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	nom	nom	NOUN	_	Number=Sing	_	_	_	_
+8	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+9	devint	devenir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+10	dans	dans	ADP	_	_	_	_	_	_
+11	d’	un	DET	_	Definite=Ind|Number=Plur|PronType=Art	_	_	_	SpaceAfter=No
+12	autres	autre	ADJ	_	Number=Plur	_	_	_	_
+13	sociétés	société	NOUN	_	Number=Plur	_	_	_	_
+14	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+15	titre	titre	NOUN	_	Number=Sing	_	_	_	_
+16	pompeux	pompeux	ADJ	_	Gender=Masc	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	ἄνακτες	ἄνακτες	X	_	Foreign=Yes	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	βασιλεῖς	βασιλεῖς	X	_	Foreign=Yes	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 7
+# sent_id = book4-ch4-p7-s10
+# text = C’est ainsi que les Athéniens de l’époque primitive appelaient βασιλεὺς le chef du γένος et que les clients de Rome gardèrent l’usage d’appeler rex le chef de la gens.
+1	C’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+2	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	ainsi	ainsi	ADV	_	_	_	_	_	_
+4	que	que	SCONJ	_	_	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	Athéniens	athénien	NOUN	_	Number=Plur	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+9	époque	époque	NOUN	_	Number=Sing	_	_	_	_
+10	primitive	primitif	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+11	appelaient	appeler	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+12	βασιλεὺς	βασιλεὺς	X	_	_	_	_	_	_
+13	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+14	chef	chef	NOUN	_	Number=Sing	_	_	_	_
+15-16	du	_	_	_	_	_	_	_	_
+15	de	de	ADP	_	_	_	_	_	_
+16	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+17	γένος	γένος	NOUN	_	Number=Sing	_	_	_	_
+18	et	et	CCONJ	_	_	_	_	_	_
+19	que	que	SCONJ	_	_	_	_	_	_
+20	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+21	clients	client	NOUN	_	Number=Plur	_	_	_	_
+22	de	de	ADP	_	_	_	_	_	_
+23	Rome	Rome	PROPN	_	_	_	_	_	_
+24	gardèrent	garder	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+25	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+26	usage	usage	NOUN	_	Number=Sing	_	_	_	_
+27	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+28	appeler	appeler	VERB	_	VerbForm=Inf	_	_	_	_
+29	rex	rex	NOUN	_	_	_	_	_	_
+30	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+31	chef	chef	NOUN	_	Number=Sing	_	_	_	_
+32	de	de	ADP	_	_	_	_	_	_
+33	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+34	gens	gens	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+35	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 7
+# sent_id = book4-ch4-p7-s11
+# text = Ces chefs de famille ont un caractère sacré ; le poëte les appelle les rois divins.
+1	Ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+2	chefs	chef	NOUN	_	Number=Plur	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	famille	famille	NOUN	_	Number=Sing	_	_	_	_
+5	ont	avoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	caractère	caractère	NOUN	_	Number=Sing	_	_	_	_
+8	sacré	sacré	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+9	;	;	PUNCT	_	_	_	_	_	_
+10	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+11	poëte	poëte	NOUN	_	Number=Sing	_	_	_	_
+12	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+13	appelle	appeler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+15	rois	roi	NOUN	_	Number=Plur	_	_	_	_
+16	divins	divin	ADJ	_	Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 7
+# sent_id = book4-ch4-p7-s12
+# text = Ithaque est bien petite ;
+1	Ithaque	Ithaque	PROPN	_	_	_	_	_	_
+2	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	bien	bien	ADV	_	_	_	_	_	_
+4	petite	petit	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+5	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 7
+# sent_id = book4-ch4-p7-s13
+# text = elle renferme pourtant un grand nombre de ces rois.
+1	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	renferme	renfermer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	pourtant	pourtant	ADV	_	_	_	_	_	_
+4	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	grand	grand	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+6	nombre	nombre	NOUN	_	Number=Sing	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+9	rois	roi	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 7
+# sent_id = book4-ch4-p7-s14
+# text = Parmi eux il y a à la vérité un roi suprême ; mais il n’a guère d’importance et ne paraît pas avoir d’autre prérogative que celle de présider le conseil des chefs.
+1	Parmi	parmi	ADP	_	_	_	_	_	_
+2	eux	eux	PRON	_	Emph=Yes|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+3	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+4	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+5	a	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	à	à	ADP	_	_	_	_	_	_
+7	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	vérité	vérité	NOUN	_	Number=Sing	_	_	_	_
+9	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	roi	roi	NOUN	_	Number=Sing	_	_	_	_
+11	suprême	suprême	ADJ	_	Number=Sing	_	_	_	_
+12	;	;	PUNCT	_	_	_	_	_	_
+13	mais	mais	CCONJ	_	_	_	_	_	_
+14	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+15	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+16	a	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	guère	guère	ADV	_	Polarity=Neg	_	_	_	_
+18	d’	un	DET	_	Definite=Ind|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+19	importance	importance	NOUN	_	Number=Sing	_	_	_	_
+20	et	et	CCONJ	_	_	_	_	_	_
+21	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+22	paraît	paraître	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+23	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+24	avoir	avoir	VERB	_	VerbForm=Inf	_	_	_	_
+25	d’	un	DET	_	Definite=Ind|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+26	autre	autre	ADJ	_	Number=Sing	_	_	_	_
+27	prérogative	prérogative	NOUN	_	Number=Sing	_	_	_	_
+28	que	que	SCONJ	_	_	_	_	_	_
+29	celle	celui	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+30	de	de	ADP	_	_	_	_	_	_
+31	présider	présider	VERB	_	VerbForm=Inf	_	_	_	_
+32	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+33	conseil	conseil	NOUN	_	Number=Sing	_	_	_	_
+34-35	des	_	_	_	_	_	_	_	_
+34	de	de	ADP	_	_	_	_	_	_
+35	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+36	chefs	chef	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+37	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 7
+# sent_id = book4-ch4-p7-s15
+# text = Télémaque, tout fils de roi qu’il est, est fort peu considéré, et il ne sera roi que si on veut bien l’élire.
+1	Télémaque	Télémaque	PROPN	_	_	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	tout	tout	DET	_	Gender=Masc|Number=Sing|PronType=Ind	_	_	_	_
+4	fils	fils	NOUN	_	_	_	_	_	_
+5	de	de	ADP	_	_	_	_	_	_
+6	roi	roi	NOUN	_	Number=Sing	_	_	_	_
+7	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+8	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+9	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	fort	fort	ADV	_	_	_	_	_	_
+13	peu	peu	ADV	_	_	_	_	_	_
+14	considéré	considérer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	et	et	CCONJ	_	_	_	_	_	_
+17	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+18	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+19	sera	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin	_	_	_	_
+20	roi	roi	NOUN	_	Number=Sing	_	_	_	_
+21	que	que	ADV	_	Polarity=Neg	_	_	_	_
+22	si	si	SCONJ	_	_	_	_	_	_
+23	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+24	veut	vouloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+25	bien	bien	ADV	_	_	_	_	_	_
+26	l’	lui	PRON	_	Case=Acc|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+27	élire	élire	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+28	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 7
+# sent_id = book4-ch4-p7-s16
+# text = Ulysse rentrant dans sa patrie ne paraît pas avoir d’autres sujets que les serviteurs qui lui appartiennent en propre ; quand il a tué quelques-uns des chefs, les serviteurs de ceux-ci prennent les armes et soutiennent une lutte que le poëte ne songe pas à trouver blâmable.
+1	Ulysse	Ulysse	PROPN	_	_	_	_	_	_
+2	rentrant	rentrer	VERB	_	VerbForm=Part	_	_	_	_
+3	dans	dans	ADP	_	_	_	_	_	_
+4	sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+5	patrie	patrie	NOUN	_	Number=Sing	_	_	_	_
+6	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+7	paraît	paraître	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+9	avoir	avoir	VERB	_	VerbForm=Inf	_	_	_	_
+10	d’	un	DET	_	Definite=Ind|Number=Plur|PronType=Art	_	_	_	SpaceAfter=No
+11	autres	autre	ADJ	_	Number=Plur	_	_	_	_
+12	sujets	sujet	NOUN	_	Number=Plur	_	_	_	_
+13	que	que	SCONJ	_	_	_	_	_	_
+14	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+15	serviteurs	serviteur	NOUN	_	Number=Plur	_	_	_	_
+16	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+17	lui	lui	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+18	appartiennent	appartenir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+19	en	en	ADP	_	_	_	_	_	_
+20	propre	propre	ADJ	_	Number=Sing	_	_	_	_
+21	;	;	PUNCT	_	_	_	_	_	_
+22	quand	quand	SCONJ	_	_	_	_	_	_
+23	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+24	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+25	tué	tuer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+26	quelques-uns	quelqu'un	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Ind	_	_	_	_
+27-28	des	_	_	_	_	_	_	_	_
+27	de	de	ADP	_	_	_	_	_	_
+28	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+29	chefs	chef	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	_	_	_	_	_	_
+31	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+32	serviteurs	serviteur	NOUN	_	Number=Plur	_	_	_	_
+33	de	de	ADP	_	_	_	_	_	_
+34	ceux-ci	celui-ci	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Dem	_	_	_	_
+35	prennent	prendre	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+36	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+37	armes	arme	NOUN	_	Number=Plur	_	_	_	_
+38	et	et	CCONJ	_	_	_	_	_	_
+39	soutiennent	soutenir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+40	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+41	lutte	lutte	NOUN	_	Number=Sing	_	_	_	_
+42	que	que	PRON	_	PronType=Rel	_	_	_	_
+43	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+44	poëte	poëte	NOUN	_	Number=Sing	_	_	_	_
+45	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+46	songe	songer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+47	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+48	à	à	ADP	_	_	_	_	_	_
+49	trouver	trouver	VERB	_	VerbForm=Inf	_	_	_	_
+50	blâmable	blâmable	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+51	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 7
+# sent_id = book4-ch4-p7-s17
+# text = Chez les Phéaciens, Alcinoos a l’autorité suprême ; mais nous le voyons se rendre dans la réunion des chefs, et l’on peut remarquer que ce n’est pas lui qui a convoqué le conseil, mais que c’est le conseil qui a mandé le roi.
+1	Chez	chez	ADP	_	_	_	_	_	_
+2	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	Phéaciens	Phéaciens	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	Alcinoos	Alcinoos	PROPN	_	_	_	_	_	_
+6	a	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+8	autorité	autorité	NOUN	_	Number=Sing	_	_	_	_
+9	suprême	suprême	ADJ	_	Number=Sing	_	_	_	_
+10	;	;	PUNCT	_	_	_	_	_	_
+11	mais	mais	CCONJ	_	_	_	_	_	_
+12	nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+13	le	lui	PRON	_	Case=Acc|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+14	voyons	voir	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+16	rendre	rendre	VERB	_	VerbForm=Inf	_	_	_	_
+17	dans	dans	ADP	_	_	_	_	_	_
+18	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+19	réunion	réunion	NOUN	_	Number=Sing	_	_	_	_
+20-21	des	_	_	_	_	_	_	_	_
+20	de	de	ADP	_	_	_	_	_	_
+21	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+22	chefs	chef	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	et	et	CCONJ	_	_	_	_	_	_
+25	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+26	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+27	peut	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+28	remarquer	remarquer	VERB	_	VerbForm=Inf	_	_	_	_
+29	que	que	SCONJ	_	_	_	_	_	_
+30	ce	ce	PRON	_	Gender=Masc|Person=3|PronType=Dem	_	_	_	_
+31	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+32	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+33	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+34	lui	lui	PRON	_	Emph=Yes|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+35	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+36	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+37	convoqué	convoquer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+38	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+39	conseil	conseil	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+40	,	,	PUNCT	_	_	_	_	_	_
+41	mais	mais	CCONJ	_	_	_	_	_	_
+42	que	que	SCONJ	_	_	_	_	_	_
+43	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+44	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+45	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+46	conseil	conseil	NOUN	_	Number=Sing	_	_	_	_
+47	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+48	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+49	mandé	mander	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+50	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+51	roi	roi	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+52	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 7
+# sent_id = book4-ch4-p7-s18
+# text = Le poëte décrit une assemblée de la cité phéacienne ;
+1	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	poëte	poëte	NOUN	_	Number=Sing	_	_	_	_
+3	décrit	décrire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	assemblée	assemblée	NOUN	_	Number=Sing	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	cité	cité	NOUN	_	Number=Sing	_	_	_	_
+9	phéacienne	phéacien	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+10	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 7
+# sent_id = book4-ch4-p7-s19
+# text = il s’en faut de beaucoup que ce soit une réunion de la multitude ;
+1	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+3	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+4	faut	falloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	de	de	ADP	_	_	_	_	_	_
+6	beaucoup	beaucoup	ADV	_	_	_	_	_	_
+7	que	que	SCONJ	_	_	_	_	_	_
+8	ce	ce	PRON	_	Gender=Masc|Person=3|PronType=Dem	_	_	_	_
+9	soit	être	AUX	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	réunion	réunion	NOUN	_	Number=Sing	_	_	_	_
+12	de	de	ADP	_	_	_	_	_	_
+13	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	multitude	multitude	NOUN	_	Number=Sing	_	_	_	_
+15	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 7
+# sent_id = book4-ch4-p7-s20
+# text = les chefs seuls, individuellement convoqués par un héraut, comme à Rome pour les comitia calata, se sont réunis ;
+1	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	chefs	chef	NOUN	_	Number=Plur	_	_	_	_
+3	seuls	seul	ADJ	_	Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	individuellement	individuellement	ADV	_	_	_	_	_	_
+6	convoqués	convoquer	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+7	par	par	ADP	_	_	_	_	_	_
+8	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	héraut	héraut	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	comme	comme	SCONJ	_	_	_	_	_	_
+12	à	à	ADP	_	_	_	_	_	_
+13	Rome	Rome	PROPN	_	_	_	_	_	_
+14	pour	pour	ADP	_	_	_	_	_	_
+15	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+16	comitia	comitia	X	_	Foreign=Yes	_	_	_	_
+17	calata	calata	X	_	Foreign=Yes	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	se	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+20	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+21	réunis	réunir	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	_
+22	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 7
+# sent_id = book4-ch4-p7-s21
+# text = ils sont assis sur des siéges de pierre ;
+1	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	assis	asseoir	VERB	_	Gender=Masc|VerbForm=Part|Voice=Pass	_	_	_	_
+4	sur	sur	ADP	_	_	_	_	_	_
+5-6	des	_	_	_	_	_	_	_	_
+5	de	de	ADP	_	_	_	_	_	_
+6	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	siéges	siége	NOUN	_	Number=Plur	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	pierre	pierre	NOUN	_	Number=Sing	_	_	_	_
+10	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 7
+# sent_id = book4-ch4-p7-s22
+# text = le roi prend la parole et il qualifie ses auditeurs du nom de rois porteurs de sceptres.
+1	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	roi	roi	NOUN	_	Number=Sing	_	_	_	_
+3	prend	prendre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	parole	parole	NOUN	_	Number=Sing	_	_	_	_
+6	et	et	CCONJ	_	_	_	_	_	_
+7	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+8	qualifie	qualifier	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+10	auditeurs	auditeur	NOUN	_	Number=Plur	_	_	_	_
+11-12	du	_	_	_	_	_	_	_	_
+11	de	de	ADP	_	_	_	_	_	_
+12	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	nom	nom	NOUN	_	Number=Sing	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	rois	roi	NOUN	_	Number=Plur	_	_	_	_
+16	porteurs	porteur	NOUN	_	Number=Plur	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	sceptres	sceptre	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = book4-ch4
+# par = 8
+# sent_id = book4-ch4-p8-s1
+# text = Dans la ville d’Hésiode, dans la pierreuse Ascra, nous trouvons une classe d’hommes que le poëte appelle les chefs ou les rois, βασιλεῖς ;
+1	Dans	dans	ADP	_	_	_	_	_	_
+2	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+3	ville	ville	NOUN	_	Number=Sing	_	_	_	_
+4	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+5	Hésiode	Hésiode	PROPN	_	_	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	dans	dans	ADP	_	_	_	_	_	_
+8	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	pierreuse	pierreux	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+10	Ascra	Ascra	PROPN	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+13	trouvons	trouver	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+15	classe	classe	NOUN	_	Number=Sing	_	_	_	_
+16	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+17	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+18	que	que	PRON	_	PronType=Rel	_	_	_	_
+19	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+20	poëte	poëte	NOUN	_	Number=Sing	_	_	_	_
+21	appelle	appeler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+22	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+23	chefs	chef	NOUN	_	Number=Plur	_	_	_	_
+24	ou	ou	CCONJ	_	_	_	_	_	_
+25	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+26	rois	roi	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	_	_	_	_	_	_
+28	βασιλεῖς	βασιλεῖς	X	_	ExtPos=PROPN	_	_	_	_
+29	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 8
+# sent_id = book4-ch4-p8-s2
+# text = ce sont eux qui rendent la justice au peuple.
+1	ce	ce	PRON	_	Gender=Masc|Person=3|PronType=Dem	_	_	_	_
+2	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	eux	eux	PRON	_	Emph=Yes|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+4	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+5	rendent	rendre	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	justice	justice	NOUN	_	Number=Sing	_	_	_	_
+8-9	au	_	_	_	_	_	_	_	_
+8	à	à	ADP	_	_	_	_	_	_
+9	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	peuple	peuple	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 8
+# sent_id = book4-ch4-p8-s3
+# text = Pindare nous montre aussi une classe de chefs chez les Cadméens ;
+1	Pindare	Pindare	PROPN	_	_	_	_	_	_
+2	nous	nous	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+3	montre	montrer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	aussi	aussi	ADV	_	_	_	_	_	_
+5	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+6	classe	classe	NOUN	_	Number=Sing	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	chefs	chef	NOUN	_	Number=Plur	_	_	_	_
+9	chez	chez	ADP	_	_	_	_	_	_
+10	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	Cadméens	Cadméens	PROPN	_	Number=Plur	_	_	_	_
+12	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 8
+# sent_id = book4-ch4-p8-s4
+# text = à Thèbes, il vante la race sacrée des Spartes, à laquelle Épaminondas rattacha plus tard sa naissance.
+1	à	à	ADP	_	_	_	_	_	_
+2	Thèbes	Thèbes	PROPN	_	_	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+5	vante	vanter	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	race	race	NOUN	_	Number=Sing	_	_	_	_
+8	sacrée	sacré	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+9-10	des	_	_	_	_	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	Spartes	Spartes	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	à	à	ADP	_	_	_	_	_	_
+14	laquelle	lequel	PRON	_	Gender=Fem|Number=Sing|PronType=Rel	_	_	_	_
+15	Épaminondas	Épaminondas	PROPN	_	_	_	_	_	_
+16	rattacha	rattacher	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+17	plus	plus	ADV	_	_	_	_	_	_
+18	tard	tard	ADV	_	_	_	_	_	_
+19	sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+20	naissance	naissance	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 8
+# sent_id = book4-ch4-p8-s5
+# text = On ne peut guère lire Pindare sans être frappé de l’esprit aristocratique qui règne encore dans la société grecque au temps des guerres médiques ; et l’on devine par là combien cette aristocratie fut puissante un siècle ou deux plus tôt.
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+3	peut	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	guère	guère	ADV	_	Polarity=Neg	_	_	_	_
+5	lire	lire	VERB	_	VerbForm=Inf	_	_	_	_
+6	Pindare	Pindare	PROPN	_	_	_	_	_	_
+7	sans	sans	ADP	_	_	_	_	_	_
+8	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+9	frappé	frapper	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+12	esprit	esprit	NOUN	_	Number=Sing	_	_	_	_
+13	aristocratique	aristocratique	ADJ	_	Number=Sing	_	_	_	_
+14	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+15	règne	régner	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+16	encore	encore	ADV	_	_	_	_	_	_
+17	dans	dans	ADP	_	_	_	_	_	_
+18	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+19	société	société	NOUN	_	Number=Sing	_	_	_	_
+20	grecque	grec	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+21-22	au	_	_	_	_	_	_	_	_
+21	à	à	ADP	_	_	_	_	_	_
+22	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+23	temps	temps	NOUN	_	_	_	_	_	_
+24-25	des	_	_	_	_	_	_	_	_
+24	de	de	ADP	_	_	_	_	_	_
+25	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+26	guerres	guerre	NOUN	_	Number=Plur	_	_	_	_
+27	médiques	médique	ADJ	_	Number=Plur	_	_	_	_
+28	;	;	PUNCT	_	_	_	_	_	_
+29	et	et	CCONJ	_	_	_	_	_	_
+30	l’on	on	PRON	_	Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+31	devine	deviner	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+32	par	par	ADP	_	_	_	_	_	_
+33	là	là	ADV	_	_	_	_	_	_
+34	combien	combien	ADV	_	PronType=Int	_	_	_	_
+35	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+36	aristocratie	aristocratie	NOUN	_	Number=Sing	_	_	_	_
+37	fut	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+38	puissante	puissant	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+39	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+40	siècle	siècle	NOUN	_	Number=Sing	_	_	_	_
+41	ou	ou	CCONJ	_	_	_	_	_	_
+42	deux	deux	NUM	_	_	_	_	_	_
+43	plus	plus	ADV	_	_	_	_	_	_
+44	tôt	tôt	ADV	_	_	_	_	_	SpaceAfter=No
+45	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 8
+# sent_id = book4-ch4-p8-s6
+# text = Car ce que le poëte vante le plus dans ses héros c’est leur famille, et nous devons supposer que cette sorte d’éloge avait alors un grand prix et que la naissance semblait encore le bien suprême.
+1	Car	car	CCONJ	_	_	_	_	_	_
+2	ce	ce	PRON	_	Gender=Masc|Person=3|PronType=Dem	_	_	_	_
+3	que	que	PRON	_	PronType=Rel	_	_	_	_
+4	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	poëte	poëte	NOUN	_	Number=Sing	_	_	_	_
+6	vante	vanter	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	le	le	DET	_	Definite=Def|ExtPos=ADV|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	plus	plus	ADV	_	_	_	_	_	_
+9	dans	dans	ADP	_	_	_	_	_	_
+10	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+11	héros	héros	NOUN	_	Number=Plur	_	_	_	_
+12	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+13	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+15	famille	famille	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	et	et	CCONJ	_	_	_	_	_	_
+18	nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+19	devons	devoir	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+20	supposer	supposer	VERB	_	VerbForm=Inf	_	_	_	_
+21	que	que	SCONJ	_	_	_	_	_	_
+22	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+23	sorte	sorte	NOUN	_	Number=Sing	_	_	_	_
+24	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+25	éloge	éloge	NOUN	_	Number=Sing	_	_	_	_
+26	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+27	alors	alors	ADV	_	_	_	_	_	_
+28	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+29	grand	grand	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+30	prix	prix	NOUN	_	_	_	_	_	_
+31	et	et	CCONJ	_	_	_	_	_	_
+32	que	que	SCONJ	_	_	_	_	_	_
+33	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+34	naissance	naissance	NOUN	_	Number=Sing	_	_	_	_
+35	semblait	sembler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+36	encore	encore	ADV	_	_	_	_	_	_
+37	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+38	bien	bien	NOUN	_	Number=Sing	_	_	_	_
+39	suprême	suprême	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+40	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 8
+# sent_id = book4-ch4-p8-s7
+# text = Pindare nous montre les grandes familles qui brillaient alors dans chaque cité ; dans la seule cité d’Égine il nomme les Midylides, les Théandrides, les Euxénides, les Blepsiades, les Chariades, les Balychides.
+1	Pindare	Pindare	PROPN	_	_	_	_	_	_
+2	nous	nous	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+3	montre	montrer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	grandes	grand	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+6	familles	famille	NOUN	_	Number=Plur	_	_	_	_
+7	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+8	brillaient	briller	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+9	alors	alors	ADV	_	_	_	_	_	_
+10	dans	dans	ADP	_	_	_	_	_	_
+11	chaque	chaque	DET	_	Number=Sing|PronType=Ind	_	_	_	_
+12	cité	cité	NOUN	_	Number=Sing	_	_	_	_
+13	;	;	PUNCT	_	_	_	_	_	_
+14	dans	dans	ADP	_	_	_	_	_	_
+15	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+16	seule	seul	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+17	cité	cité	NOUN	_	Number=Sing	_	_	_	_
+18	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+19	Égine	Égine	PROPN	_	_	_	_	_	_
+20	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+21	nomme	nommer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+22	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+23	Midylides	Midylides	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	_	_	_	_	_	_
+25	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+26	Théandrides	Théandrides	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	_	_	_	_	_	_
+28	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+29	Euxénides	Euxénides	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	_	_	_	_	_	_
+31	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+32	Blepsiades	Blepsiades	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+33	,	,	PUNCT	_	_	_	_	_	_
+34	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+35	Chariades	Chariades	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+36	,	,	PUNCT	_	_	_	_	_	_
+37	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+38	Balychides	Balychides	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+39	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 8
+# sent_id = book4-ch4-p8-s8
+# text = À Syracuse il vante la famille sacerdotale des Jamides, à Agrigente celle des Emménides, et ainsi dans toutes les villes dont il a occasion de parler.
+1	À	à	ADP	_	_	_	_	_	_
+2	Syracuse	Syracuse	PROPN	_	_	_	_	_	_
+3	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+4	vante	vanter	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+6	famille	famille	NOUN	_	Number=Sing	_	_	_	_
+7	sacerdotale	sacerdotal	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+8-9	des	_	_	_	_	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	Jamides	Jamides	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	à	à	ADP	_	_	_	_	_	_
+13	Agrigente	Agrigente	PROPN	_	_	_	_	_	_
+14	celle	celui	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+15-16	des	_	_	_	_	_	_	_	_
+15	de	de	ADP	_	_	_	_	_	_
+16	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+17	Emménides	Emménides	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	et	et	CCONJ	_	_	_	_	_	_
+20	ainsi	ainsi	ADV	_	_	_	_	_	_
+21	dans	dans	ADP	_	_	_	_	_	_
+22	toutes	tout	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+23	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+24	villes	ville	NOUN	_	Number=Plur	_	_	_	_
+25	dont	dont	PRON	_	PronType=Rel	_	_	_	_
+26	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+27	a	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+28	occasion	occasion	NOUN	_	Number=Sing	_	_	_	_
+29	de	de	ADP	_	_	_	_	_	_
+30	parler	parler	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+31	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = book4-ch4
+# par = 9
+# sent_id = book4-ch4-p9-s1
+# text = À Épidaure, le corps tout entier des citoyens, c’est-à-dire de ceux qui avaient des droits politiques, ne se composa longtemps que de 180 membres ; tout le reste « était en dehors de la cité.
+1	À	à	ADP	_	_	_	_	_	_
+2	Épidaure	Épidaure	PROPN	_	_	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	corps	corps	NOUN	_	_	_	_	_	_
+6	tout	tout	ADV	_	_	_	_	_	_
+7	entier	entier	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+8-9	des	_	_	_	_	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	citoyens	citoyen	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	c’est-à-dire	c'est-à-dire	CCONJ	_	_	_	_	_	_
+13	de	de	ADP	_	_	_	_	_	_
+14	ceux	celui	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Dem	_	_	_	_
+15	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+16	avaient	avoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+17-18	des	_	_	_	_	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+19	droits	droit	NOUN	_	Number=Plur	_	_	_	_
+20	politiques	politique	ADJ	_	Number=Plur	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+23	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+24	composa	composer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+25	longtemps	longtemps	ADV	_	_	_	_	_	_
+26	que	que	ADV	_	Polarity=Neg	_	_	_	_
+27	de	de	ADP	_	_	_	_	_	_
+28	180	180	NUM	_	_	_	_	_	_
+29	membres	membre	NOUN	_	Number=Plur	_	_	_	_
+30	;	;	PUNCT	_	_	_	_	_	_
+31	tout	tout	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+32	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+33	reste	reste	NOUN	_	Number=Sing	_	_	_	_
+34	«	«	PUNCT	_	_	_	_	_	_
+35	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+36	en	en	ADP	_	_	_	_	_	_
+37	dehors	dehors	NOUN	_	_	_	_	_	_
+38	de	de	ADP	_	_	_	_	_	_
+39	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+40	cité	cité	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+41	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 9
+# sent_id = book4-ch4-p9-s2
+# text = » Les vrais citoyens étaient moins nombreux encore à Héraclée, où les cadets des grandes familles n’avaient pas de droits politiques.
+1	»	»	PUNCT	_	_	_	_	_	_
+2	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	vrais	vrai	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+4	citoyens	citoyen	NOUN	_	Number=Plur	_	_	_	_
+5	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+6	moins	moins	ADV	_	_	_	_	_	_
+7	nombreux	nombreux	ADJ	_	Gender=Masc	_	_	_	_
+8	encore	encore	ADV	_	_	_	_	_	_
+9	à	à	ADP	_	_	_	_	_	_
+10	Héraclée	Héraclée	PROPN	_	_	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	où	où	PRON	_	PronType=Rel	_	_	_	_
+13	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+14	cadets	cadet	NOUN	_	Number=Plur	_	_	_	_
+15-16	des	_	_	_	_	_	_	_	_
+15	de	de	ADP	_	_	_	_	_	_
+16	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+17	grandes	grand	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+18	familles	famille	NOUN	_	Number=Plur	_	_	_	_
+19	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+20	avaient	avoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+21	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+22	de	un	DET	_	Definite=Ind|Number=Plur|PronType=Art	_	_	_	_
+23	droits	droit	NOUN	_	Number=Plur	_	_	_	_
+24	politiques	politique	ADJ	_	Number=Plur	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 9
+# sent_id = book4-ch4-p9-s3
+# text = Il en fut longtemps de même à Cnide, à Istros, à Marseille.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+3	fut	être	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+4	longtemps	longtemps	ADV	_	_	_	_	_	_
+5	de	de	ADP	_	ExtPos=ADV	_	_	_	_
+6	même	même	ADV	_	_	_	_	_	_
+7	à	à	ADP	_	_	_	_	_	_
+8	Cnide	Cnide	PROPN	_	_	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	à	à	ADP	_	_	_	_	_	_
+11	Istros	Istros	PROPN	_	_	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	à	à	ADP	_	_	_	_	_	_
+14	Marseille	Marseille	PROPN	_	_	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = book4-ch4
+# par = 10
+# sent_id = book4-ch4-p10-s1
+# text = À Théra, tout le pouvoir était aux mains de quelques familles qui étaient réputées sacrées.
+1	À	à	ADP	_	_	_	_	_	_
+2	Théra	Théra	PROPN	_	_	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	tout	tout	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+5	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	pouvoir	pouvoir	NOUN	_	Number=Sing	_	_	_	_
+7	était	être	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+8-9	aux	_	_	_	_	_	_	_	_
+8	à	à	ADP	_	_	_	_	_	_
+9	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	mains	main	NOUN	_	Number=Plur	_	_	_	_
+11	de	de	ADP	_	_	_	_	_	_
+12	quelques	quelque	DET	_	Number=Plur|PronType=Ind	_	_	_	_
+13	familles	famille	NOUN	_	Number=Plur	_	_	_	_
+14	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+15	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+16	réputées	réputer	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+17	sacrées	sacré	ADJ	_	Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 10
+# sent_id = book4-ch4-p10-s2
+# text = Il en était ainsi à Apollonie.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+3	était	être	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	ainsi	ainsi	ADV	_	_	_	_	_	_
+5	à	à	ADP	_	_	_	_	_	_
+6	Apollonie	Apollonie	PROPN	_	_	_	_	_	SpaceAfter=No
+7	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 10
+# sent_id = book4-ch4-p10-s3
+# text = À Érythres il existait une classe aristocratique que l’on nommait les Basilides.
+1	À	à	ADP	_	_	_	_	_	_
+2	Érythres	Érythres	PROPN	_	_	_	_	_	_
+3	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+4	existait	exister	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+6	classe	classe	NOUN	_	Number=Sing	_	_	_	_
+7	aristocratique	aristocratique	ADJ	_	Number=Sing	_	_	_	_
+8	que	que	PRON	_	PronType=Rel	_	_	_	_
+9	l’on	on	PRON	_	Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+10	nommait	nommer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+11	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	Basilides	Basilides	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 10
+# sent_id = book4-ch4-p10-s4
+# text = Dans les villes d’Eubée la classe maîtresse s’appelait les Chevaliers.
+1	Dans	dans	ADP	_	_	_	_	_	_
+2	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	villes	ville	NOUN	_	Number=Plur	_	_	_	_
+4	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+5	Eubée	Eubée	PROPN	_	_	_	_	_	_
+6	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	classe	classe	NOUN	_	Number=Sing	_	_	_	_
+8	maîtresse	maître	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+9	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+10	appelait	appeler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+11	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	Chevaliers	chevalier	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 10
+# sent_id = book4-ch4-p10-s5
+# text = On peut remarquer à ce sujet que chez les anciens, comme au moyen âge, c’était un privilége de combattre à cheval.
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	peut	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	remarquer	remarquer	VERB	_	VerbForm=Inf	_	_	_	_
+4	à	à	ADP	_	_	_	_	_	_
+5	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+6	sujet	sujet	NOUN	_	Number=Sing	_	_	_	_
+7	que	que	SCONJ	_	_	_	_	_	_
+8	chez	chez	ADP	_	_	_	_	_	_
+9	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	anciens	ancien	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	comme	comme	CCONJ	_	_	_	_	_	_
+13-14	au	_	_	_	_	_	_	_	_
+13	à	à	ADP	_	_	_	_	_	_
+14	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+15	moyen	moyen	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+16	âge	âge	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+19	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+20	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+21	privilége	privilége	NOUN	_	Number=Sing	_	_	_	_
+22	de	de	ADP	_	_	_	_	_	_
+23	combattre	combattre	VERB	_	VerbForm=Inf	_	_	_	_
+24	à	à	ADP	_	_	_	_	_	_
+25	cheval	cheval	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = book4-ch4
+# par = 11
+# sent_id = book4-ch4-p11-s1
+# text = La monarchie n’existait déjà plus à Corinthe lorsqu’une colonie en partit pour fonder Syracuse.
+1	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	monarchie	monarchie	NOUN	_	Number=Sing	_	_	_	_
+3	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+4	existait	exister	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	déjà	déjà	ADV	_	_	_	_	_	_
+6	plus	plus	ADV	_	Polarity=Neg	_	_	_	_
+7	à	à	ADP	_	_	_	_	_	_
+8	Corinthe	Corinthe	PROPN	_	_	_	_	_	_
+9	lorsqu’	lorsque	SCONJ	_	_	_	_	_	SpaceAfter=No
+10	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	colonie	colonie	NOUN	_	Number=Sing	_	_	_	_
+12	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+13	partit	partir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+14	pour	pour	ADP	_	_	_	_	_	_
+15	fonder	fonder	VERB	_	VerbForm=Inf	_	_	_	_
+16	Syracuse	Syracuse	PROPN	_	_	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 11
+# sent_id = book4-ch4-p11-s2
+# text = Aussi la cité nouvelle ne connut-elle pas la royauté et fut-elle gouvernée tout d’abord par une aristocratie.
+1	Aussi	aussi	ADV	_	_	_	_	_	_
+2	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+3	cité	cité	NOUN	_	Number=Sing	_	_	_	_
+4	nouvelle	nouveau	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+5	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+6	connut-elle	connut-eller	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+8	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	royauté	royauté	NOUN	_	Number=Sing	_	_	_	_
+10	et	et	CCONJ	_	_	_	_	_	_
+11	fut	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+12	-elle	lui	PRON	_	Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+13	gouvernée	gouverner	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+14	tout	tout	ADV	_	_	_	_	_	_
+15	d’	de	ADP	_	ExtPos=ADV	_	_	_	SpaceAfter=No
+16	abord	abord	NOUN	_	Number=Sing	_	_	_	_
+17	par	par	ADP	_	_	_	_	_	_
+18	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+19	aristocratie	aristocratie	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 11
+# sent_id = book4-ch4-p11-s3
+# text = On appelait cette classe les Géomores, c’est-à-dire les propriétaires.
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	appelait	appeler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+4	classe	classe	NOUN	_	Number=Sing	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	Géomores	Géomores	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	c’est-à-dire	c'est-à-dire	CCONJ	_	_	_	_	_	_
+9	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	propriétaires	propriétaire	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 11
+# sent_id = book4-ch4-p11-s4
+# text = Elle se composait des familles qui, le jour de la fondation, s’étaient distribué avec tous les rites ordinaires les parts sacrées du territoire.
+1	Elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+3	composait	composer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4-5	des	_	_	_	_	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	familles	famille	NOUN	_	Number=Plur	_	_	_	_
+7	qui	qui	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	jour	jour	NOUN	_	Number=Sing	_	_	_	_
+11	de	de	ADP	_	_	_	_	_	_
+12	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	fondation	fondation	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	s’	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+16	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+17	distribué	distribuer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+18	avec	avec	ADP	_	_	_	_	_	_
+19	tous	tout	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+20	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+21	rites	rite	NOUN	_	Number=Plur	_	_	_	_
+22	ordinaires	ordinaire	ADJ	_	Number=Plur	_	_	_	_
+23	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+24	parts	part	NOUN	_	Number=Plur	_	_	_	_
+25	sacrées	sacré	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+26-27	du	_	_	_	_	_	_	_	_
+26	de	de	ADP	_	_	_	_	_	_
+27	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+28	territoire	territoire	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+29	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 11
+# sent_id = book4-ch4-p11-s5
+# text = Cette aristocratie resta pendant plusieurs générations maîtresse absolue du gouvernement, et elle conserva son titre de propriétaires, ce qui semble indiquer que les classes inférieures n’avaient pas le droit de propriété sur le sol.
+1	Cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+2	aristocratie	aristocratie	NOUN	_	Number=Sing	_	_	_	_
+3	resta	rester	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+4	pendant	pendant	ADP	_	_	_	_	_	_
+5	plusieurs	plusieurs	DET	_	Number=Plur|PronType=Ind	_	_	_	_
+6	générations	génération	NOUN	_	Number=Plur	_	_	_	_
+7	maîtresse	maître	NOUN	_	Number=Sing	_	_	_	_
+8	absolue	absolu	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+9-10	du	_	_	_	_	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+11	gouvernement	gouvernement	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	et	et	CCONJ	_	_	_	_	_	_
+14	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+15	conserva	conserver	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+16	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+17	titre	titre	NOUN	_	Number=Sing	_	_	_	_
+18	de	de	ADP	_	_	_	_	_	_
+19	propriétaires	propriétaire	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	ce	ce	PRON	_	Gender=Masc|Person=3|PronType=Dem	_	_	_	_
+22	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+23	semble	sembler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+24	indiquer	indiquer	VERB	_	VerbForm=Inf	_	_	_	_
+25	que	que	SCONJ	_	_	_	_	_	_
+26	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+27	classes	classe	NOUN	_	Number=Plur	_	_	_	_
+28	inférieures	inférieur	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+29	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+30	avaient	avoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+31	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+32	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+33	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+34	de	de	ADP	_	_	_	_	_	_
+35	propriété	propriété	NOUN	_	Number=Sing	_	_	_	_
+36	sur	sur	ADP	_	_	_	_	_	_
+37	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+38	sol	sol	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+39	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book4-ch4
+# par = 11
+# sent_id = book4-ch4-p11-s6
+# text = Une aristocratie semblable fut longtemps maîtresse à Milet et à Samos.
+1	Une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	aristocratie	aristocratie	NOUN	_	Number=Sing	_	_	_	_
+3	semblable	semblable	ADJ	_	Number=Sing	_	_	_	_
+4	fut	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+5	longtemps	longtemps	ADV	_	_	_	_	_	_
+6	maîtresse	maître	NOUN	_	Number=Sing	_	_	_	_
+7	à	à	ADP	_	_	_	_	_	_
+8	Milet	Milet	PROPN	_	_	_	_	_	_
+9	et	et	CCONJ	_	_	_	_	_	_
+10	à	à	ADP	_	_	_	_	_	_
+11	Samos	Samos	PROPN	_	_	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
