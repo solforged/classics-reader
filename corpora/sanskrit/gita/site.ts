@@ -48,6 +48,7 @@ export const gita: Collection = {
     id: "gita",
     title: "Bhagavadgītā",
     subtitle: "Mahābhārata, Bhīṣmaparvan",
+    group: "Epic",
     sourceNotes: {
       a: `<span class="badge" title="Not annotated here; DCS annotates this written form this way elsewhere in the Gītā">candidate</span>`,
     },

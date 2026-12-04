@@ -125,6 +125,7 @@ export const upanishads: Collection = {
     id: "upanishads",
     title: "Upaniṣads",
     subtitle: "Kena · Kaṭha · Muṇḍaka · Chāndogya",
+    group: "Veda & Upaniṣad",
     intro: "Four Principal Upaniṣads—Kena, Kaṭha, Muṇḍaka, and the complete eight-Prapāṭhaka Chāndogya—in Sanskrit beside Friedrich Max Müller’s Oxford translations and scholarly footnotes. " +
       "Click any Sanskrit word for its sandhi breakdown, lemma, grammar, and dictionary entries, or jump by citation (e.g. Kena 1.1, Kaṭha 1.3.3, Muṇḍ 3.1.1, ChU 6.8.7).",
     notes: {
