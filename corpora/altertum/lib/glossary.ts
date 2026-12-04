@@ -17019,4 +17019,2314 @@ export const GLOSSARY: readonly GlossaryItem[] = [
     pos: "noun",
     gloss: "high mountains",
   },
+  {
+    head: "Opis",
+    pos: "proper noun",
+    gloss: "Opis, city on the Tigris near the later Seleucia, where in 324 BC Alexander quelled the mutiny of the Macedonian veterans",
+  },
+  {
+    head: "Oreiten",
+    pos: "proper noun, plural",
+    gloss: "the Oreitae, people of the coast and hills west of the Indus delta (Las Bela), subdued by Leonnatus in 325 BC before Alexander’s march through Gedrosia",
+  },
+  {
+    head: "Archias",
+    pos: "proper noun",
+    gloss: "Archias of Pella, trierarch in Nearchus’ fleet (325 BC), who explored the Persian Gulf as far as the islands of Icarus and Tylos",
+  },
+  {
+    head: "Areiopag",
+    pos: "proper noun",
+    gloss: "the Areopagus, the ancient council of Athens, which in 324 BC investigated those bribed with Harpalus’ money",
+  },
+  {
+    head: "Peithagoras",
+    pos: "proper noun",
+    gloss: "Peithagoras (Pythagoras) of Amphipolis, seer who read the omens in Babylon for Hephaestion and Alexander (323 BC)",
+  },
+  {
+    head: "Philokles",
+    pos: "proper noun",
+    gloss: "Philocles, Athenian general in command of the Piraeus harbour guard when Harpalus arrived (324 BC); later condemned for taking his bribes",
+  },
+  {
+    head: "Kalanos",
+    pos: "proper noun",
+    gloss: "Calanus, Indian ascetic (gymnosophist) in Alexander’s following, who burned himself on a pyre in Persia in 324 BC",
+  },
+  {
+    head: "Pythionike",
+    pos: "proper noun",
+    gloss: "Pythionice, Athenian courtesan, mistress of Harpalus (d. c. 325 BC), for whom he raised a costly tomb at Athens",
+  },
+  {
+    head: "Eulaios",
+    pos: "proper noun",
+    gloss: "the Eulaeus (modern Karun), river of Susiana by Susa, up which Nearchus’ fleet sailed in 324 BC",
+  },
+  {
+    head: "Apollophanes",
+    pos: "proper noun",
+    gloss: "Apollophanes, Alexander’s satrap over the Arabitae and Gedrosians, deposed after the Oreitae were subdued (325 BC)",
+  },
+  {
+    head: "Herakon",
+    pos: "proper noun",
+    gloss: "Heracon, Macedonian officer who led the mercenary cavalry with Craterus’ veterans homeward from Opis (324 BC)",
+  },
+  {
+    head: "Pallakopas",
+    pos: "proper noun",
+    gloss: "the Pallacopas, canal west of the Euphrates that drained its floodwater; Alexander explored and had it improved in 323 BC",
+  },
+  {
+    head: "Sibyrtios",
+    pos: "proper noun",
+    gloss: "Sibyrtius, Macedonian satrap of Carmania from 325/4 BC, later of Arachosia",
+  },
+  {
+    head: "Arianas",
+    pos: "proper noun",
+    gloss: "Ariana, the Greek name of the eastern Iranian highland; in Droysen the region of Aria, Drangiana and neighbours",
+  },
+  {
+    head: "Medios",
+    pos: "proper noun",
+    gloss: "Medius of Larissa, Thessalian companion of Alexander, at whose banquet the king drank before his final illness (323 BC)",
+  },
+  {
+    head: "Daisios",
+    pos: "proper noun",
+    gloss: "Daisios, Macedonian month (May–June), in which Alexander fell ill in 323 BC",
+  },
+  {
+    head: "Heroldsruf",
+    pos: "noun",
+    gloss: "herald’s call, proclamation by a herald",
+  },
+  {
+    head: "Thoas",
+    pos: "proper noun",
+    gloss: "Thoas, Macedonian officer who succeeded Apollophanes as satrap in Carmania (324 BC)",
+  },
+  {
+    head: "Aspastes",
+    pos: "proper noun",
+    gloss: "Aspastes, satrap of Carmania, deposed by Alexander on his return in 325/4 BC",
+  },
+  {
+    head: "Kassandros",
+    pos: "proper noun",
+    gloss: "Cassander (c. 355–297 BC), son of Antipater, sent to Babylon in 323 BC to answer charges against his father; later king of Macedonia",
+  },
+  {
+    head: "Orxines",
+    pos: "proper noun",
+    gloss: "Orxines, Persian noble who made himself satrap of Persis in 324 BC; put to death on Bagoas’ accusation",
+  },
+  {
+    head: "Paraitakenen",
+    pos: "proper noun, plural",
+    gloss: "the Paraetaceni, a people and satrapy in the hills of Media and Persia, whose satrap Oxathres was punished in 324 BC",
+  },
+  {
+    head: "Pytheas",
+    pos: "proper noun",
+    gloss: "Pytheas, Athenian orator who opposed granting Alexander divine honours and accused the recipients of Harpalus’ money (324 BC)",
+  },
+  {
+    head: "Baryaxes",
+    pos: "proper noun",
+    gloss: "Baryaxes, Median who assumed the tiara and the title King of the Medes and Persians; executed in 324 BC",
+  },
+  {
+    head: "Bel",
+    pos: "proper noun",
+    gloss: "Bel (Marduk), chief god of Babylon, whose temple Alexander meant to restore",
+  },
+  {
+    head: "Ekklesia",
+    pos: "noun",
+    gloss: "ekklesia, the sovereign popular assembly of Athens",
+  },
+  {
+    head: "Glykera",
+    pos: "proper noun",
+    gloss: "Glycera, Athenian courtesan, Harpalus’ second mistress after Pythionice (324 BC)",
+  },
+  {
+    head: "Gorgos",
+    pos: "proper noun",
+    gloss: "Gorgus of Iasos, Alexander’s armourer (Waffenmeister), who crowned the king with a golden wreath in 324 BC",
+  },
+  {
+    head: "Ikaros",
+    pos: "proper noun",
+    gloss: "Icarus, the mythical flier; the island (Failaka) in the Persian Gulf that Alexander named after him",
+  },
+  {
+    head: "Kallines",
+    pos: "proper noun",
+    gloss: "Callines, aged cavalry officer (hipparch) who spoke for the Macedonians at Opis (324 BC)",
+  },
+  {
+    head: "Kelat",
+    pos: "proper noun",
+    gloss: "Kalat, upland plateau of Baluchistan beyond the border mountains of Gedrosia",
+  },
+  {
+    head: "Mallerstadt",
+    pos: "proper noun",
+    gloss: "the city of the Malli (Mallians), where Alexander was gravely wounded in 326 BC",
+  },
+  {
+    head: "Pellaier",
+    pos: "proper noun",
+    gloss: "man of Pella, the Macedonian capital",
+  },
+  {
+    head: "Pura",
+    pos: "proper noun",
+    gloss: "Pura, chief place of Gedrosia, reached by Alexander after the desert march (325 BC)",
+  },
+  {
+    head: "Sarapis",
+    pos: "proper noun",
+    gloss: "Sarapis (Serapis), the Greek-Egyptian god; his temple in Babylon was consulted over Alexander’s illness in 323 BC",
+  },
+  {
+    head: "Tomeros",
+    pos: "proper noun",
+    gloss: "the Tomerus, river on the Gedrosian coast where Leonnatus defeated the Oreitae (325 BC)",
+  },
+  {
+    head: "Hystaspes",
+    pos: "proper noun",
+    gloss: "Hystaspes, Persian noble name (father of Darius I); a Bactrian Hystaspes served Alexander",
+  },
+  {
+    head: "Apollodor",
+    pos: "proper noun",
+    gloss: "Apollodorus of Amphipolis, Macedonian officer, Alexander’s governor of Babylon, brother of the seer Peithagoras (323 BC)",
+  },
+  {
+    head: "Aristogeiton",
+    pos: "proper noun",
+    gloss: "Aristogeiton, Athenian orator and demagogue, acquitted in the Harpalus affair (324 BC)",
+  },
+  {
+    head: "Dionysios",
+    pos: "proper noun",
+    gloss: "Dionysius of Messene, man found sitting on Alexander’s throne in Babylon in 323 BC, who said the god Sarapis had set him there",
+  },
+  {
+    head: "Kleomenes",
+    pos: "proper noun",
+    gloss: "Cleomenes of Naucratis, Alexander’s financial governor of Egypt and Arabia (d. 322 BC), notorious for grain profiteering",
+  },
+  {
+    head: "Naukratis",
+    pos: "proper noun",
+    gloss: "Naucratis, Greek trading city in the Nile delta",
+  },
+  {
+    head: "Amastris",
+    pos: "proper noun",
+    gloss: "Amastris, Persian noblewoman, niece of Darius III, married to Craterus at the Susa weddings (324 BC)",
+  },
+  {
+    head: "Androsthenes",
+    pos: "proper noun",
+    gloss: "Androsthenes of Thasos, captain who explored the Persian Gulf (Bahrain) for Alexander in 324–323 BC",
+  },
+  {
+    head: "Deinokrates",
+    pos: "proper noun",
+    gloss: "Dinocrates of Rhodes, architect of Alexandria; planned to carve Mount Athos into a statue of Alexander and designed Hephaestion’s pyre",
+  },
+  {
+    head: "Eresos",
+    pos: "proper noun",
+    gloss: "Eresus, city on Lesbos, to which Alexander ordered the return of exiles in 324 BC",
+  },
+  {
+    head: "Jasos",
+    pos: "proper noun",
+    gloss: "Iasus, Greek city on the coast of Caria, home of the armourer Gorgus",
+  },
+  {
+    head: "Kalymna",
+    pos: "proper noun",
+    gloss: "Calymna, island off Caria in the Aegean",
+  },
+  {
+    head: "Kios",
+    pos: "proper noun",
+    gloss: "Cius, Greek city on the Propontis in Bithynia",
+  },
+  {
+    head: "Kyme",
+    pos: "proper noun",
+    gloss: "Cumae, oldest Greek colony in Italy, near Naples",
+  },
+  {
+    head: "Mylasa",
+    pos: "proper noun",
+    gloss: "Mylasa, city of Caria in Asia Minor",
+  },
+  {
+    head: "Onesikritos",
+    pos: "proper noun",
+    gloss: "Onesicritus of Astypalaea, helmsman of Alexander’s ship, historian of his campaigns and a follower of Diogenes",
+  },
+  {
+    head: "Ordanes",
+    pos: "proper noun",
+    gloss: "Ordanes, Persian who stirred revolt in Ariana against Alexander (325/4 BC)",
+  },
+  {
+    head: "Phrasaortes",
+    pos: "proper noun",
+    gloss: "Phrasaortes, satrap of Persis appointed by Alexander in 330 BC; died before the king returned in 324 BC",
+  },
+  {
+    head: "Thibron",
+    pos: "proper noun",
+    gloss: "Thibron, Spartan who murdered Harpalus in Crete (323 BC)",
+  },
+  {
+    head: "Timotheos",
+    pos: "proper noun",
+    gloss: "Timotheus, Athenian general (c. 415–354 BC), who took Samos in 365 BC",
+  },
+  {
+    head: "Tlepolemos",
+    pos: "proper noun",
+    gloss: "Tlepolemus, Macedonian officer, satrap of Carmania after Sibyrtius, then of Persis",
+  },
+  {
+    head: "Zagrosgebirge",
+    pos: "proper noun",
+    gloss: "the Zagros mountains, the range between Mesopotamia and the Iranian plateau",
+  },
+  {
+    head: "Zagrospässen",
+    pos: "noun, plural",
+    gloss: "the passes of the Zagros between Mesopotamia and Media",
+  },
+  {
+    head: "Abdallah",
+    pos: "proper noun",
+    gloss: "Abdallah, Arab caliph’s name; Droysen cites the Caliph’s ban on invading the Gedrosian desert",
+  },
+  {
+    head: "Achaimenidenreich",
+    pos: "noun",
+    gloss: "the Achaemenid Empire, the Persian empire that Alexander conquered",
+  },
+  {
+    head: "Agen",
+    pos: "proper noun",
+    gloss: "Agen, satyr play attributed to Python of Byzantium, mocking Harpalus’ flight (324 BC)",
+  },
+  {
+    head: "Aithioper",
+    pos: "proper noun, plural",
+    gloss: "the Ethiopians, who sent envoys to Alexander in Babylon",
+  },
+  {
+    head: "Amadas",
+    pos: "proper noun",
+    gloss: "Amadas, Macedonian cavalry officer who returned with Craterus’ veterans in 324 BC",
+  },
+  {
+    head: "Amphipolite",
+    pos: "noun",
+    gloss: "man of Amphipolis, the Macedonian city on the Strymon",
+  },
+  {
+    head: "Anamis",
+    pos: "proper noun",
+    gloss: "the Anamis (Minab), river of Harmozia on the Carmanian coast, where Nearchus met Alexander (325 BC)",
+  },
+  {
+    head: "Anamisstromes",
+    pos: "noun",
+    gloss: "of the Anamis river",
+  },
+  {
+    head: "Anytis",
+    pos: "proper noun",
+    gloss: "Anaitis (Anahita), Persian goddess of waters and fertility; her temple at Babylon is described by Droysen",
+  },
+  {
+    head: "Apulier",
+    pos: "proper noun, plural",
+    gloss: "the Apulians, people of south-east Italy",
+  },
+  {
+    head: "Araberland",
+    pos: "noun",
+    gloss: "Arabia, the land of the Arabs",
+  },
+  {
+    head: "Arbiosmündung",
+    pos: "noun",
+    gloss: "the mouth of the Arbius, river of the Arabitae in Gedrosia",
+  },
+  {
+    head: "Arbiosstromes",
+    pos: "noun",
+    gloss: "of the Arbius river",
+  },
+  {
+    head: "Arbitenlande",
+    pos: "noun",
+    gloss: "land of the Arabitae, west of the Indus",
+  },
+  {
+    head: "Aristonus",
+    pos: "proper noun",
+    gloss: "Aristonous of Pella, Alexander’s bodyguard, crowned for valour at Opis (324 BC)",
+  },
+  {
+    head: "Artakama",
+    pos: "proper noun",
+    gloss: "Artacama, daughter of Artabazus, given to Ptolemy at the Susa weddings (324 BC)",
+  },
+  {
+    head: "Artobares",
+    pos: "proper noun",
+    gloss: "Artobares, one of the Persians (brother of Mithrocaeus) admitted to Alexander’s cavalry agema (324 BC)",
+  },
+  {
+    head: "Artonis",
+    pos: "proper noun",
+    gloss: "Artonis, daughter of Artabazus, given to Eumenes at the Susa weddings (324 BC)",
+  },
+  {
+    head: "Athos",
+    pos: "proper noun",
+    gloss: "Mount Athos, peninsula of Chalcidice; Dinocrates proposed to carve it into a statue of Alexander",
+  },
+  {
+    head: "Bageia",
+    pos: "proper noun",
+    gloss: "Bageia, headland on the Carmanian coast passed by Nearchus’ fleet (325 BC)",
+  },
+  {
+    head: "Bagistane",
+    pos: "proper noun",
+    gloss: "Bagistana (Behistun), mountain pass with sacred spring on the road to Ecbatana",
+  },
+  {
+    head: "Bakchis",
+    pos: "proper noun",
+    gloss: "Bacchis, Greek flute-girl and courtesan",
+  },
+  {
+    head: "Blaundos",
+    pos: "proper noun",
+    gloss: "Blaundus, city in Phrygia in Asia Minor, where Macedonians were settled",
+  },
+  {
+    head: "Capua",
+    pos: "proper noun",
+    gloss: "Capua, city of Campania in Italy",
+  },
+  {
+    head: "Daunier",
+    pos: "proper noun, plural",
+    gloss: "the Daunians, people of Apulia in south-east Italy",
+  },
+  {
+    head: "Dekastateros",
+    pos: "noun",
+    gloss: "Dekastateros: Droysen’s term for the veteran Macedonian in the third rank of the reformed Persian-Macedonian phalanx file (324 BC); the pay-rank name is uncertain",
+  },
+  {
+    head: "Dokimeion",
+    pos: "proper noun",
+    gloss: "Docimeum, city of Phrygia in Asia Minor, where Macedonians were settled",
+  },
+  {
+    head: "Drypetis",
+    pos: "proper noun",
+    gloss: "Drypetis, daughter of Darius III, married to Hephaestion at the Susa weddings (324 BC)",
+  },
+  {
+    head: "Elaia",
+    pos: "proper noun",
+    gloss: "Elaea, Greek port city in Aeolis on the coast of Asia Minor",
+  },
+  {
+    head: "Eordaia",
+    pos: "proper noun",
+    gloss: "Eordaea, Macedonian region west of Pella; Eordaian",
+  },
+  {
+    head: "Eudemos",
+    pos: "proper noun",
+    gloss: "Eudemus, Macedonian officer commanding the Thracians in India, who took over the satrapy with Taxiles (324 BC)",
+  },
+  {
+    head: "Gergethos",
+    pos: "proper noun",
+    gloss: "Gergithus, small town in the Troad",
+  },
+  {
+    head: "Gerra",
+    pos: "proper noun",
+    gloss: "Gerrha, trading city on the Arabian coast of the Persian Gulf",
+  },
+  {
+    head: "Harmozia",
+    pos: "proper noun",
+    gloss: "Harmozia, fertile coast of Carmania at the Strait of Hormuz where Nearchus landed (325 BC)",
+  },
+  {
+    head: "Heliaia",
+    pos: "proper noun",
+    gloss: "the Heliaea, the great popular law court of Athens",
+  },
+  {
+    head: "Heroonpolis",
+    pos: "proper noun",
+    gloss: "Heroonpolis, port at the head of the Gulf of Suez (Red Sea)",
+  },
+  {
+    head: "Hieron",
+    pos: "proper noun",
+    gloss: "Hieron of Soloi, helmsman ordered by Alexander to sail round Arabia (324 BC)",
+  },
+  {
+    head: "Himeraios",
+    pos: "proper noun",
+    gloss: "Himeraeus, Athenian prosecutor in the Harpalus trials (324 BC)",
+  },
+  {
+    head: "Histanes",
+    pos: "proper noun",
+    gloss: "Histanes, brother of Roxane, admitted to Alexander’s cavalry agema (324 BC)",
+  },
+  {
+    head: "Holwan",
+    pos: "proper noun",
+    gloss: "Holwan, modern place on the site of Celonae at the foot of the Zagros",
+  },
+  {
+    head: "Hydarnes",
+    pos: "proper noun",
+    gloss: "Hydarnes, son of the satrap Mazaeus, admitted to Alexander’s cavalry agema (324 BC)",
+  },
+  {
+    head: "Hydrakes",
+    pos: "proper noun",
+    gloss: "Hydraces, native of the Carmanian coast who guided Nearchus’ fleet (325 BC)",
+  },
+  {
+    head: "Hyraotes",
+    pos: "proper noun",
+    gloss: "the Hydraotes (Ravi), river of the Punjab",
+  },
+  {
+    head: "Ichthyophage",
+    pos: "noun",
+    gloss: "Fish-eater, member of the Ichthyophagi, the coastal tribes of Gedrosia and Carmania who lived on fish",
+  },
+  {
+    head: "Iskander",
+    pos: "proper noun",
+    gloss: "Iskander, the Eastern form of the name Alexander",
+  },
+  {
+    head: "Islam",
+    pos: "proper noun",
+    gloss: "Islam, the religion of Muhammad",
+  },
+  {
+    head: "Karrai",
+    pos: "proper noun",
+    gloss: "Karrai, a village on Alexander’s march from Opis to Sambata in 324 BC (Diod. XVII. 110); not Carrhae in Mesopotamia",
+  },
+  {
+    head: "Kausia",
+    pos: "noun",
+    gloss: "kausia, the broad Macedonian felt hat, worn by Alexander",
+  },
+  {
+    head: "Kelonai",
+    pos: "proper noun",
+    gloss: "Celonae (Holwan), city of Media at the foot of the Zagros pass",
+  },
+  {
+    head: "Kleon",
+    pos: "proper noun",
+    gloss: "Cleon, Athenian demagogue (d. 422 BC)",
+  },
+  {
+    head: "Kokala",
+    pos: "proper noun",
+    gloss: "Cocala, place on the Gedrosian coast where Nearchus’ fleet rested",
+  },
+  {
+    head: "Komana",
+    pos: "proper noun",
+    gloss: "Comana, temple state of Cappadocia (and Pontus), dedicated to Ma-Bellona",
+  },
+  {
+    head: "Kopaissee",
+    pos: "proper noun",
+    gloss: "Lake Copais in Boeotia, whose drainage channels Alexander had cleared",
+  },
+  {
+    head: "Kophenflusse",
+    pos: "noun",
+    gloss: "the river Cophen (Kabul river)",
+  },
+  {
+    head: "Krotoniaten",
+    pos: "proper noun, plural",
+    gloss: "people of Croton, Greek city in southern Italy",
+  },
+  {
+    head: "Messene",
+    pos: "proper noun",
+    gloss: "Messene, city of the Peloponnese",
+  },
+  {
+    head: "Mikkalos",
+    pos: "proper noun",
+    gloss: "Miccalus of Clazomenae, sent to Phoenicia in 324 BC to hire ships and crews",
+  },
+  {
+    head: "Mithrokaios",
+    pos: "proper noun",
+    gloss: "Mithrocaeus, one of the Persians admitted to Alexander’s cavalry agema (324 BC)",
+  },
+  {
+    head: "Mnesaichmos",
+    pos: "proper noun",
+    gloss: "Mnesaechmus, Athenian prosecutor in the Harpalus trials (324 BC)",
+  },
+  {
+    head: "Munychia",
+    pos: "proper noun",
+    gloss: "Munychia, hill and harbour of the Piraeus at Athens",
+  },
+  {
+    head: "Neapolis",
+    pos: "proper noun",
+    gloss: "Neapolis (Naples), Greek city on the Campanian coast",
+  },
+  {
+    head: "Nordafrika",
+    pos: "proper noun",
+    gloss: "North Africa, the coast with the Punic colonies",
+  },
+  {
+    head: "Oreitenlande",
+    pos: "noun",
+    gloss: "the land of the Oreitae",
+  },
+  {
+    head: "Oreitis",
+    pos: "proper noun",
+    gloss: "Oreitis, land of the Oreitae west of the Indus",
+  },
+  {
+    head: "Osthanes",
+    pos: "proper noun",
+    gloss: "Ostanes, Persian Magian in Alexander’s company",
+  },
+  {
+    head: "Palaiopolis",
+    pos: "proper noun",
+    gloss: "Palaeopolis, old town of Naples",
+  },
+  {
+    head: "Phradasmanes",
+    pos: "proper noun",
+    gloss: "Phradasmenes, son of Phrataphernes of Parthia, admitted to Alexander’s cavalry agema (324 BC)",
+  },
+  {
+    head: "Pisaios",
+    pos: "proper noun",
+    gloss: "Pisaeus, bodyguard or marshal honoured by Alexander; identity uncertain",
+  },
+  {
+    head: "Python",
+    pos: "proper noun",
+    gloss: "Python of Byzantium, writer of the satyr play Agen on Harpalus’ flight",
+  },
+  {
+    head: "Pästum",
+    pos: "proper noun",
+    gloss: "Paestum, Greek city (Poseidonia) in Lucania",
+  },
+  {
+    head: "Rambakia",
+    pos: "proper noun",
+    gloss: "Rhambacia, largest village of the Oreitae, later the site of Hephaestion’s city foundation",
+  },
+  {
+    head: "Rossos",
+    pos: "proper noun",
+    gloss: "Rhossus, Syrian coastal town",
+  },
+  {
+    head: "Roxanes",
+    pos: "proper noun",
+    gloss: "Roxane, Bactrian wife of Alexander",
+  },
+  {
+    head: "Sambata",
+    pos: "proper noun",
+    gloss: "Sambata, place on the road from Opis to Ecbatana",
+  },
+  {
+    head: "Scheidegebirges",
+    pos: "noun",
+    gloss: "of the dividing mountains between India and Iran",
+  },
+  {
+    head: "Sittakene",
+    pos: "proper noun",
+    gloss: "Sittacene, district of Mesopotamia near Opis",
+  },
+  {
+    head: "Sphines",
+    pos: "proper noun",
+    gloss: "Sphines, native name of the Indian ascetic Calanus",
+  },
+  {
+    head: "Stratokles",
+    pos: "proper noun",
+    gloss: "Stratocles, Athenian prosecutor in the Harpalus trials (324 BC)",
+  },
+  {
+    head: "Tauriskon",
+    pos: "proper noun",
+    gloss: "Tauriscus, accomplice of Harpalus’ first flight (333 BC)",
+  },
+  {
+    head: "Tylos",
+    pos: "proper noun",
+    gloss: "Tylos (Bahrain), island in the Persian Gulf",
+  },
+  {
+    head: "Uragos",
+    pos: "noun",
+    gloss: "uragos, the rear-rank officer of a Macedonian file",
+  },
+  {
+    head: "Mesaichmos",
+    pos: "proper noun",
+    gloss: "Menesaechmus: Droysen’s Mesaichmos, Athenian politician who ousted Lycurgus’ party in 326 BC",
+  },
+  {
+    head: "Kameele",
+    pos: "noun, plural",
+    gloss: "camels (Droysen spells Kameel)",
+  },
+  {
+    head: "Klippenzug",
+    pos: "noun",
+    gloss: "chain of crags, rocky ridge",
+  },
+  {
+    head: "Zurückführung",
+    pos: "noun",
+    gloss: "leading back, restoration",
+  },
+  {
+    head: "gedrosisch",
+    pos: "adjective",
+    gloss: "Gedrosian, of Gedrosia (Baluchistan)",
+  },
+  {
+    head: "landein",
+    pos: "adverb",
+    gloss: "inland",
+  },
+  {
+    head: "Opferschau",
+    pos: "noun",
+    gloss: "inspection of sacrificial victims, divination from entrails",
+  },
+  {
+    head: "nysäisch",
+    pos: "adjective",
+    gloss: "Nysaean, of Nysa: the Nysaean horses of the Median plain",
+  },
+  {
+    head: "Dionysien",
+    pos: "noun, plural",
+    gloss: "the Dionysia, festivals of Dionysus, great in Athens in spring",
+  },
+  {
+    head: "Hochzeitfeier",
+    pos: "noun",
+    gloss: "wedding feast",
+  },
+  {
+    head: "Völkerleben",
+    pos: "noun",
+    gloss: "the life of nations",
+  },
+  {
+    head: "Gedrosier",
+    pos: "noun, plural",
+    gloss: "the Gedrosians, inhabitants of Gedrosia (Baluchistan)",
+  },
+  {
+    head: "Kleinodie",
+    pos: "noun",
+    gloss: "jewel, treasure",
+  },
+  {
+    head: "Schatzamt",
+    pos: "noun",
+    gloss: "treasury (office); the post of Harpalus",
+  },
+  {
+    head: "Einfahrt",
+    pos: "noun",
+    gloss: "entrance, passage into a gulf",
+  },
+  {
+    head: "Gerath",
+    pos: "noun",
+    gloss: "equipment, utensils (Droysen’s spelling of Gerät)",
+  },
+  {
+    head: "Kossaier",
+    pos: "noun, plural",
+    gloss: "the Cossaeans, robber tribe of the Zagros mountains, subdued by Alexander in 324 BC",
+  },
+  {
+    head: "Lukaner",
+    pos: "noun, plural",
+    gloss: "the Lucanians, Italic people of southern Italy",
+  },
+  {
+    head: "harpalisch",
+    pos: "adjective",
+    gloss: "of Harpalus (as in harpalische Processe, the trials over his bribes at Athens, 324 BC)",
+  },
+  {
+    head: "karmanisch",
+    pos: "adjective",
+    gloss: "Carmanian, of Carmania",
+  },
+  {
+    head: "Brettier",
+    pos: "noun, plural",
+    gloss: "the Bruttians, Italic people of Calabria",
+  },
+  {
+    head: "Maitresse",
+    pos: "noun",
+    gloss: "mistress, concubine",
+  },
+  {
+    head: "Ichthyophagen",
+    pos: "noun, plural",
+    gloss: "the Ichthyophagi, fish-eating tribes",
+  },
+  {
+    head: "Hyrkaner",
+    pos: "noun, plural",
+    gloss: "the Hyrcanians, people on the south-east shore of the Caspian",
+  },
+  {
+    head: "Hyrkanier",
+    pos: "noun, plural",
+    gloss: "the Hyrcanians, people on the south-east shore of the Caspian",
+  },
+  {
+    head: "Chorasmier",
+    pos: "noun, plural",
+    gloss: "the Chorasmians, people of Khorezm on the Oxus",
+  },
+  {
+    head: "Chorasmierkönig",
+    pos: "noun",
+    gloss: "king of the Chorasmians, who offered Alexander alliance",
+  },
+  {
+    head: "Drangianer",
+    pos: "noun, plural",
+    gloss: "the Drangianians, people of Drangiana (Sistan)",
+  },
+  {
+    head: "Iberier",
+    pos: "noun, plural",
+    gloss: "the Iberians, people of the Caucasus (Georgia) or of Spain",
+  },
+  {
+    head: "Iranier",
+    pos: "noun, plural",
+    gloss: "the Iranians",
+  },
+  {
+    head: "Epeiroten",
+    pos: "noun, plural",
+    gloss: "the Epirotes, inhabitants of Epirus",
+  },
+  {
+    head: "Epeirotenkönig",
+    pos: "noun",
+    gloss: "king of the Epirotes (Alexander of Epirus, d. 331 BC)",
+  },
+  {
+    head: "Ainianen",
+    pos: "noun, plural",
+    gloss: "the Aenianes, people of the upper Spercheios in Thessaly",
+  },
+  {
+    head: "Antiat",
+    pos: "noun",
+    gloss: "man of Antium, Latin coastal city of Latium",
+  },
+  {
+    head: "Arbite",
+    pos: "noun",
+    gloss: "an Arabites, member of the people of the Arbius river in Gedrosia",
+  },
+  {
+    head: "Arbiten",
+    pos: "noun, plural",
+    gloss: "the Arabitae, people west of the Indus",
+  },
+  {
+    head: "Beltempel",
+    pos: "noun",
+    gloss: "temple of Bel at Babylon (Esagila)",
+  },
+  {
+    head: "Belthurm",
+    pos: "noun",
+    gloss: "tower of Bel, the great ziggurat of Babylon",
+  },
+  {
+    head: "Chiliarche",
+    pos: "noun",
+    gloss: "chiliarch, commander of a thousand",
+  },
+  {
+    head: "Pentakosiarchen",
+    pos: "noun, plural",
+    gloss: "pentacosiarchs, commanders of five hundred",
+  },
+  {
+    head: "Dekadarch",
+    pos: "noun",
+    gloss: "decadarch, commander of a file of ten",
+  },
+  {
+    head: "Epibat",
+    pos: "noun",
+    gloss: "epibates, marine fighting aboard a warship",
+  },
+  {
+    head: "Archigrammateus",
+    pos: "noun",
+    gloss: "chief secretary (Greek title)",
+  },
+  {
+    head: "Architheorie",
+    pos: "noun",
+    gloss: "official delegation of state envoys (theoroi) to a festival",
+  },
+  {
+    head: "Theore",
+    pos: "noun",
+    gloss: "theoros, sacred envoy sent to a Panhellenic festival",
+  },
+  {
+    head: "Theorikenkasse",
+    pos: "noun",
+    gloss: "the Theoric fund at Athens, paying for festival shows",
+  },
+  {
+    head: "Penteren",
+    pos: "noun, plural",
+    gloss: "quinqueremes, ships with five banks of oars",
+  },
+  {
+    head: "Tetreren",
+    pos: "noun, plural",
+    gloss: "quadriremes, ships with four banks of oars",
+  },
+  {
+    head: "Nauarchen",
+    pos: "noun, plural",
+    gloss: "nauarchs, fleet commanders",
+  },
+  {
+    head: "Triarier",
+    pos: "noun, plural",
+    gloss: "triarii, veteran Roman heavy infantry of the third line",
+  },
+  {
+    head: "Silberschildner",
+    pos: "noun, plural",
+    gloss: "Silver Shields, Macedonian elite infantry (Argyraspids), after their silver-plated shields",
+  },
+  {
+    head: "Manipularordnung",
+    pos: "noun",
+    gloss: "manipular order, the Roman army arrangement in maniples",
+  },
+  {
+    head: "Doppelsöldner",
+    pos: "noun",
+    gloss: "double-pay soldier, mercenary receiving twofold pay",
+  },
+  {
+    head: "Rhapsoden",
+    pos: "noun, plural",
+    gloss: "rhapsodes, reciters of epic poems",
+  },
+  {
+    head: "Flötenbläserin",
+    pos: "noun",
+    gloss: "flute-girl",
+  },
+  {
+    head: "Kunstreiter",
+    pos: "noun",
+    gloss: "circus rider",
+  },
+  {
+    head: "Waffenmeister",
+    pos: "noun",
+    gloss: "master of arms, armourer",
+  },
+  {
+    head: "Grossschatzmeister",
+    pos: "noun",
+    gloss: "chief treasurer, Harpalus’ office",
+  },
+  {
+    head: "Grossmeister",
+    pos: "noun",
+    gloss: "grand master",
+  },
+  {
+    head: "Satyrspiel",
+    pos: "noun",
+    gloss: "satyr play, the comic afterpiece of a Greek tragic trilogy",
+  },
+  {
+    head: "Gewalthaber",
+    pos: "noun",
+    gloss: "holder of power, ruler",
+  },
+  {
+    head: "Selbstherrscher",
+    pos: "noun",
+    gloss: "autocrat",
+  },
+  {
+    head: "Schutzflehende",
+    pos: "noun",
+    gloss: "suppliant",
+  },
+  {
+    head: "Zeichendeuter",
+    pos: "noun",
+    gloss: "interpreter of signs, soothsayer",
+  },
+  {
+    head: "Zeichendeutung",
+    pos: "noun",
+    gloss: "divination",
+  },
+  {
+    head: "Geheimlehre",
+    pos: "noun",
+    gloss: "secret doctrine, esoteric teaching",
+  },
+  {
+    head: "Göttermischung",
+    pos: "noun",
+    gloss: "syncretism, mixing of gods",
+  },
+  {
+    head: "Theokrasie",
+    pos: "noun",
+    gloss: "theocrasy, the fusing of gods",
+  },
+  {
+    head: "Anthropomorphismus",
+    pos: "noun",
+    gloss: "anthropomorphism",
+  },
+  {
+    head: "anthropomorphistisch",
+    pos: "adjective",
+    gloss: "anthropomorphic",
+  },
+  {
+    head: "Entgötterung",
+    pos: "noun",
+    gloss: "loss of divinity, disenchantment",
+  },
+  {
+    head: "Vergötterung",
+    pos: "noun",
+    gloss: "deification",
+  },
+  {
+    head: "Parsenlehre",
+    pos: "noun",
+    gloss: "Parsi (Zoroastrian) doctrine",
+  },
+  {
+    head: "Molochsopfer",
+    pos: "noun",
+    gloss: "sacrifice to Moloch, child-sacrifice",
+  },
+  {
+    head: "Todtenfeier",
+    pos: "noun",
+    gloss: "funeral rites for the dead",
+  },
+  {
+    head: "Todtenopfer",
+    pos: "noun",
+    gloss: "funeral sacrifice",
+  },
+  {
+    head: "Todtenweihe",
+    pos: "noun",
+    gloss: "consecration for the dead",
+  },
+  {
+    head: "Trauerzug",
+    pos: "noun",
+    gloss: "funeral procession",
+  },
+  {
+    head: "Trauerchöre",
+    pos: "noun, plural",
+    gloss: "funeral choruses",
+  },
+  {
+    head: "Sterbelager",
+    pos: "noun",
+    gloss: "death-bed",
+  },
+  {
+    head: "Hungertode",
+    pos: "noun",
+    gloss: "death by starvation",
+  },
+  {
+    head: "Ackerloos",
+    pos: "noun",
+    gloss: "plot of arable land, allotment (Los in 1877 spelling)",
+  },
+  {
+    head: "Opfermahl",
+    pos: "noun",
+    gloss: "sacrificial meal",
+  },
+  {
+    head: "Opferthier",
+    pos: "noun",
+    gloss: "sacrificial animal",
+  },
+  {
+    head: "Opferstiere",
+    pos: "noun, plural",
+    gloss: "sacrificial bulls",
+  },
+  {
+    head: "Morgenopfer",
+    pos: "noun",
+    gloss: "morning sacrifice",
+  },
+  {
+    head: "Morgenländer",
+    pos: "noun",
+    gloss: "Oriental",
+  },
+  {
+    head: "Handelsstrasse",
+    pos: "noun",
+    gloss: "trade road",
+  },
+  {
+    head: "Seestrasse",
+    pos: "noun",
+    gloss: "sea route",
+  },
+  {
+    head: "Passwege",
+    pos: "noun, plural",
+    gloss: "mountain pass roads",
+  },
+  {
+    head: "Zickzackpässe",
+    pos: "noun, plural",
+    gloss: "zigzag passes",
+  },
+  {
+    head: "Karavanenzug",
+    pos: "noun",
+    gloss: "caravan",
+  },
+  {
+    head: "Stapelplatz",
+    pos: "noun",
+    gloss: "staple, depot for goods",
+  },
+  {
+    head: "Handelsmacht",
+    pos: "noun",
+    gloss: "commercial power",
+  },
+  {
+    head: "Handelsverbindung",
+    pos: "noun",
+    gloss: "trade connection",
+  },
+  {
+    head: "Ausfuhrzoll",
+    pos: "noun",
+    gloss: "export duty",
+  },
+  {
+    head: "Steuerkataster",
+    pos: "noun",
+    gloss: "tax register",
+  },
+  {
+    head: "Tributerhebung",
+    pos: "noun",
+    gloss: "levying of tribute",
+  },
+  {
+    head: "Naturallieferung",
+    pos: "noun",
+    gloss: "delivery in kind",
+  },
+  {
+    head: "Naturalleistung",
+    pos: "noun",
+    gloss: "payment in kind",
+  },
+  {
+    head: "Naturalwirthschaft",
+    pos: "noun",
+    gloss: "barter economy",
+  },
+  {
+    head: "Tempelstaat",
+    pos: "noun",
+    gloss: "temple state, state ruled by a temple priesthood",
+  },
+  {
+    head: "Tempelgut",
+    pos: "noun",
+    gloss: "temple estate",
+  },
+  {
+    head: "Reichssystem",
+    pos: "noun",
+    gloss: "imperial system",
+  },
+  {
+    head: "Abgabensystem",
+    pos: "noun",
+    gloss: "tax system",
+  },
+  {
+    head: "Religionssystem",
+    pos: "noun",
+    gloss: "religious system",
+  },
+  {
+    head: "Canalsystems",
+    pos: "noun",
+    gloss: "of the canal system",
+  },
+  {
+    head: "Hafenbassins",
+    pos: "noun",
+    gloss: "of the harbour basin",
+  },
+  {
+    head: "Schiffsbauholz",
+    pos: "noun",
+    gloss: "shipbuilding timber",
+  },
+  {
+    head: "Schiffsheer",
+    pos: "noun",
+    gloss: "fleet and army aboard ship, naval force",
+  },
+  {
+    head: "Schiffszimmerleute",
+    pos: "noun, plural",
+    gloss: "shipwrights",
+  },
+  {
+    head: "Schlangenidolen",
+    pos: "noun, plural",
+    gloss: "snake idols",
+  },
+  {
+    head: "Werbeplatz",
+    pos: "noun",
+    gloss: "recruiting ground",
+  },
+  {
+    head: "Heerversammlung",
+    pos: "noun",
+    gloss: "army assembly",
+  },
+  {
+    head: "Hülfskorps",
+    pos: "noun",
+    gloss: "auxiliary corps",
+  },
+  {
+    head: "Kriegsoperation",
+    pos: "noun",
+    gloss: "military operation",
+  },
+  {
+    head: "Truppenabtheilung",
+    pos: "noun",
+    gloss: "detachment of troops",
+  },
+  {
+    head: "Soldatenaufruhr",
+    pos: "noun",
+    gloss: "soldiers’ mutiny",
+  },
+  {
+    head: "Söldnerhaufen",
+    pos: "noun",
+    gloss: "mercenary band",
+  },
+  {
+    head: "Barbarenheer",
+    pos: "noun",
+    gloss: "barbarian army",
+  },
+  {
+    head: "Leichenspiel",
+    pos: "noun",
+    gloss: "funeral games",
+  },
+  {
+    head: "Diadochenkämpfe",
+    pos: "noun, plural",
+    gloss: "the Diadochi wars, the struggles of Alexander’s successors",
+  },
+  {
+    head: "Samnitenkrieg",
+    pos: "noun",
+    gloss: "the Samnite War (Rome against the Samnites, from 343 BC)",
+  },
+  {
+    head: "Donaufeldzuges",
+    pos: "noun",
+    gloss: "of the Danube campaign",
+  },
+  {
+    head: "Skythenfeldzug",
+    pos: "noun",
+    gloss: "Scythian campaign",
+  },
+  {
+    head: "Kriegsfahrt",
+    pos: "noun",
+    gloss: "military expedition",
+  },
+  {
+    head: "Tagesmärschen",
+    pos: "noun, plural",
+    gloss: "day’s marches",
+  },
+  {
+    head: "Nachtmärsch",
+    pos: "noun",
+    gloss: "night march",
+  },
+  {
+    head: "Rossheerde",
+    pos: "noun",
+    gloss: "herd of horses",
+  },
+  {
+    head: "Katapultenpfeil",
+    pos: "noun",
+    gloss: "catapult bolt",
+  },
+  {
+    head: "Streitäxt",
+    pos: "noun",
+    gloss: "battle-axe",
+  },
+  {
+    head: "Giftpfeil",
+    pos: "noun",
+    gloss: "poisoned arrow",
+  },
+  {
+    head: "Wurfriemen",
+    pos: "noun",
+    gloss: "throwing thong (amentum)",
+  },
+  {
+    head: "Gewaltstoss",
+    pos: "noun",
+    gloss: "violent blow",
+  },
+  {
+    head: "Fernangriff",
+    pos: "noun",
+    gloss: "attack from a distance",
+  },
+  {
+    head: "Tirailleurgefecht",
+    pos: "noun",
+    gloss: "skirmish",
+  },
+  {
+    head: "Handelsstadt",
+    pos: "noun",
+    gloss: "trading city",
+  },
+  {
+    head: "Handelsleute",
+    pos: "noun, plural",
+    gloss: "merchants",
+  },
+  {
+    head: "Emporie",
+    pos: "noun",
+    gloss: "emporium, trading post",
+  },
+  {
+    head: "Hafenwache",
+    pos: "noun",
+    gloss: "harbour guard",
+  },
+  {
+    head: "Heimathstadt",
+    pos: "noun",
+    gloss: "home town",
+  },
+  {
+    head: "Küstensaum",
+    pos: "noun",
+    gloss: "edge of the coast",
+  },
+  {
+    head: "Sandküste",
+    pos: "noun",
+    gloss: "sandy coast",
+  },
+  {
+    head: "Sandstrecke",
+    pos: "noun",
+    gloss: "stretch of sand",
+  },
+  {
+    head: "Sandgegend",
+    pos: "noun",
+    gloss: "sandy region",
+  },
+  {
+    head: "Stromland",
+    pos: "noun",
+    gloss: "riverland",
+  },
+  {
+    head: "Strommündungen",
+    pos: "noun, plural",
+    gloss: "river mouths",
+  },
+  {
+    head: "Euphratmündung",
+    pos: "noun",
+    gloss: "mouth of the Euphrates",
+  },
+  {
+    head: "Tigrismündung",
+    pos: "noun",
+    gloss: "mouth of the Tigris",
+  },
+  {
+    head: "Tigrismündungen",
+    pos: "noun, plural",
+    gloss: "mouths of the Tigris",
+  },
+  {
+    head: "Perlenriff",
+    pos: "noun",
+    gloss: "pearl reef",
+  },
+  {
+    head: "Fischerhütte",
+    pos: "noun",
+    gloss: "fisherman’s hut",
+  },
+  {
+    head: "Fischerdorfe",
+    pos: "noun",
+    gloss: "fishing village",
+  },
+  {
+    head: "Fischmehl",
+    pos: "noun",
+    gloss: "fish meal",
+  },
+  {
+    head: "Fischgraten",
+    pos: "noun",
+    gloss: "fishbones",
+  },
+  {
+    head: "Strandbewohner",
+    pos: "noun",
+    gloss: "beach dweller",
+  },
+  {
+    head: "Strandgegend",
+    pos: "noun",
+    gloss: "coastal region",
+  },
+  {
+    head: "Seemuschel",
+    pos: "noun",
+    gloss: "sea shell",
+  },
+  {
+    head: "Ostwelt",
+    pos: "noun",
+    gloss: "the eastern world",
+  },
+  {
+    head: "Westprovinzen",
+    pos: "noun, plural",
+    gloss: "western provinces",
+  },
+  {
+    head: "Nordspitzen",
+    pos: "noun, plural",
+    gloss: "northern tips",
+  },
+  {
+    head: "Ländermassen",
+    pos: "noun, plural",
+    gloss: "land masses",
+  },
+  {
+    head: "Gangeslande",
+    pos: "noun",
+    gloss: "land of the Ganges",
+  },
+  {
+    head: "Induslandschaft",
+    pos: "noun",
+    gloss: "Indus region",
+  },
+  {
+    head: "Deltalande",
+    pos: "noun",
+    gloss: "delta lands",
+  },
+  {
+    head: "Bergwüste",
+    pos: "noun",
+    gloss: "mountain desert",
+  },
+  {
+    head: "Bergsteppe",
+    pos: "noun",
+    gloss: "mountain steppe",
+  },
+  {
+    head: "Berggegend",
+    pos: "noun",
+    gloss: "mountainous region",
+  },
+  {
+    head: "Gebirgslande",
+    pos: "noun",
+    gloss: "mountain land",
+  },
+  {
+    head: "Grenzgebirge",
+    pos: "noun",
+    gloss: "border mountains",
+  },
+  {
+    head: "Gränzgebirge",
+    pos: "noun",
+    gloss: "border mountains",
+  },
+  {
+    head: "Felsenbau",
+    pos: "noun",
+    gloss: "rock construction",
+  },
+  {
+    head: "Felsenmassen",
+    pos: "noun, plural",
+    gloss: "masses of rock",
+  },
+  {
+    head: "Felsgehänge",
+    pos: "noun",
+    gloss: "rock slope",
+  },
+  {
+    head: "Tafelland",
+    pos: "noun",
+    gloss: "plateau",
+  },
+  {
+    head: "Thallandschaft",
+    pos: "noun",
+    gloss: "valley landscape",
+  },
+  {
+    head: "Palmengruppe",
+    pos: "noun",
+    gloss: "group of palms",
+  },
+  {
+    head: "Palmhaine",
+    pos: "noun, plural",
+    gloss: "palm groves",
+  },
+  {
+    head: "Myrrhenbüsche",
+    pos: "noun, plural",
+    gloss: "myrrh bushes",
+  },
+  {
+    head: "Weihrauchtragender",
+    pos: "adjective",
+    gloss: "incense-bearing",
+  },
+  {
+    head: "Schlingwurzel",
+    pos: "noun",
+    gloss: "creeping root",
+  },
+  {
+    head: "Dorngebüsch",
+    pos: "noun",
+    gloss: "thorn bush",
+  },
+  {
+    head: "Bröckchen",
+    pos: "noun",
+    gloss: "crumb",
+  },
+  {
+    head: "Wallfischrippen",
+    pos: "noun, plural",
+    gloss: "whale ribs",
+  },
+  {
+    head: "Schlosshofe",
+    pos: "noun",
+    gloss: "palace courtyard",
+  },
+  {
+    head: "Königsgrab",
+    pos: "noun",
+    gloss: "royal tomb",
+  },
+  {
+    head: "Königsgrabe",
+    pos: "noun",
+    gloss: "royal tomb",
+  },
+  {
+    head: "Königshofe",
+    pos: "noun",
+    gloss: "royal court",
+  },
+  {
+    head: "Königsmacht",
+    pos: "noun",
+    gloss: "royal power",
+  },
+  {
+    head: "Steinthür",
+    pos: "noun",
+    gloss: "stone door",
+  },
+  {
+    head: "Männersaale",
+    pos: "noun",
+    gloss: "men’s hall",
+  },
+  {
+    head: "Frauenhaus",
+    pos: "noun",
+    gloss: "women’s quarters",
+  },
+  {
+    head: "Prachtbau",
+    pos: "noun",
+    gloss: "magnificent building",
+  },
+  {
+    head: "Prachtgebäude",
+    pos: "noun",
+    gloss: "splendid building",
+  },
+  {
+    head: "Bauunternehmung",
+    pos: "noun",
+    gloss: "building project",
+  },
+  {
+    head: "Wasserbrunne",
+    pos: "noun",
+    gloss: "well",
+  },
+  {
+    head: "Wasserbau",
+    pos: "noun",
+    gloss: "hydraulic engineering",
+  },
+  {
+    head: "Deicharbeit",
+    pos: "noun",
+    gloss: "dike work",
+  },
+  {
+    head: "Dammbau",
+    pos: "noun",
+    gloss: "dam building",
+  },
+  {
+    head: "Flussdamm",
+    pos: "noun",
+    gloss: "river embankment",
+  },
+  {
+    head: "Durchstechung",
+    pos: "noun",
+    gloss: "cutting through, canal cut",
+  },
+  {
+    head: "Abzugsgräben",
+    pos: "noun, plural",
+    gloss: "drainage ditches",
+  },
+  {
+    head: "Ruhebett",
+    pos: "noun",
+    gloss: "couch",
+  },
+  {
+    head: "Ruhebette",
+    pos: "noun",
+    gloss: "couch",
+  },
+  {
+    head: "Silberplatte",
+    pos: "noun",
+    gloss: "silver plate",
+  },
+  {
+    head: "Mischkrug",
+    pos: "noun",
+    gloss: "mixing bowl (krater)",
+  },
+  {
+    head: "Purpurstoff",
+    pos: "noun",
+    gloss: "purple fabric",
+  },
+  {
+    head: "Lehrschrift",
+    pos: "noun",
+    gloss: "treatise",
+  },
+  {
+    head: "Abendtafel",
+    pos: "noun",
+    gloss: "dinner",
+  },
+  {
+    head: "Abschiedsmahle",
+    pos: "noun",
+    gloss: "farewell meal",
+  },
+  {
+    head: "Abschiedsgruss",
+    pos: "noun",
+    gloss: "farewell greeting",
+  },
+  {
+    head: "Festaufzug",
+    pos: "noun",
+    gloss: "festal procession",
+  },
+  {
+    head: "Festchör",
+    pos: "noun",
+    gloss: "festival chorus",
+  },
+  {
+    head: "Festgeschenk",
+    pos: "noun",
+    gloss: "festival gift",
+  },
+  {
+    head: "Festschmauserei",
+    pos: "noun",
+    gloss: "banqueting",
+  },
+  {
+    head: "Sirenenbild",
+    pos: "noun",
+    gloss: "siren statue",
+  },
+  {
+    head: "Bildhauerwerk",
+    pos: "noun",
+    gloss: "sculpture",
+  },
+  {
+    head: "Mährchen",
+    pos: "noun",
+    gloss: "fairy tale",
+  },
+  {
+    head: "Mährchenhafte",
+    pos: "noun",
+    gloss: "fabulous thing",
+  },
+  {
+    head: "Hochzeitsgeschenk",
+    pos: "noun",
+    gloss: "wedding gift",
+  },
+  {
+    head: "Fürstentöchter",
+    pos: "noun, plural",
+    gloss: "princesses",
+  },
+  {
+    head: "Gewährsmänner",
+    pos: "noun, plural",
+    gloss: "authorities, sources",
+  },
+  {
+    head: "Heerdienst",
+    pos: "noun",
+    gloss: "military service",
+  },
+  {
+    head: "Gemeininteresse",
+    pos: "noun",
+    gloss: "common interest",
+  },
+  {
+    head: "Weltbildung",
+    pos: "noun",
+    gloss: "formation of the world",
+  },
+  {
+    head: "Welteinheit",
+    pos: "noun",
+    gloss: "world unity",
+  },
+  {
+    head: "Völkermischung",
+    pos: "noun",
+    gloss: "mixture of peoples",
+  },
+  {
+    head: "Völkerstämme",
+    pos: "noun, plural",
+    gloss: "tribes",
+  },
+  {
+    head: "Nachbarvölker",
+    pos: "noun, plural",
+    gloss: "neighbouring peoples",
+  },
+  {
+    head: "Staatsordnung",
+    pos: "noun",
+    gloss: "constitution",
+  },
+  {
+    head: "Gesammtmacht",
+    pos: "noun",
+    gloss: "total power",
+  },
+  {
+    head: "Machtmittel",
+    pos: "noun",
+    gloss: "means of power",
+  },
+  {
+    head: "Riesenmacht",
+    pos: "noun",
+    gloss: "giant power",
+  },
+  {
+    head: "Riesenstadt",
+    pos: "noun",
+    gloss: "giant city",
+  },
+  {
+    head: "Riesentrümmer",
+    pos: "noun, plural",
+    gloss: "giant ruins",
+  },
+  {
+    head: "Waffensiege",
+    pos: "noun, plural",
+    gloss: "victories in arms",
+  },
+  {
+    head: "Waffenprobe",
+    pos: "noun",
+    gloss: "trial of arms",
+  },
+  {
+    head: "Waffenglanze",
+    pos: "noun",
+    gloss: "splendour of arms",
+  },
+  {
+    head: "Siegesgewalt",
+    pos: "noun",
+    gloss: "power of victory",
+  },
+  {
+    head: "Friedensarbeit",
+    pos: "noun",
+    gloss: "work of peace",
+  },
+  {
+    head: "Friedenspolitik",
+    pos: "noun",
+    gloss: "peace policy",
+  },
+  {
+    head: "Kriegsfürst",
+    pos: "noun",
+    gloss: "warlord",
+  },
+  {
+    head: "Kriegsjahr",
+    pos: "noun",
+    gloss: "year of war",
+  },
+  {
+    head: "Perserthum",
+    pos: "noun",
+    gloss: "Persian nature, the Persian people",
+  },
+  {
+    head: "Gedankenwelt",
+    pos: "noun",
+    gloss: "world of thought",
+  },
+  {
+    head: "Gedankenblitze",
+    pos: "noun, plural",
+    gloss: "flashes of thought",
+  },
+  {
+    head: "Lebensregel",
+    pos: "noun",
+    gloss: "rule of life",
+  },
+  {
+    head: "Sohnespflicht",
+    pos: "noun",
+    gloss: "duty of a son",
+  },
+  {
+    head: "Pflichteifer",
+    pos: "noun",
+    gloss: "zeal for duty",
+  },
+  {
+    head: "Widersetzlichkeit",
+    pos: "noun",
+    gloss: "insubordination",
+  },
+  {
+    head: "Gewaltthätigkeit",
+    pos: "noun",
+    gloss: "violence",
+  },
+  {
+    head: "Gränzstreitigkeit",
+    pos: "noun",
+    gloss: "border dispute",
+  },
+  {
+    head: "Räuberstämme",
+    pos: "noun, plural",
+    gloss: "robber tribes",
+  },
+  {
+    head: "Schatzräuber",
+    pos: "noun",
+    gloss: "treasure robber",
+  },
+  {
+    head: "Schatzgewölbe",
+    pos: "noun",
+    gloss: "treasure vault",
+  },
+  {
+    head: "Souveränetät",
+    pos: "noun",
+    gloss: "sovereignty",
+  },
+  {
+    head: "Superstition",
+    pos: "noun",
+    gloss: "superstition",
+  },
+  {
+    head: "Sclavenassecuranz",
+    pos: "noun",
+    gloss: "slave insurance",
+  },
+  {
+    head: "Geschworenen",
+    pos: "noun, plural",
+    gloss: "jurors",
+  },
+  {
+    head: "Todesurtheils",
+    pos: "noun",
+    gloss: "of the death sentence",
+  },
+  {
+    head: "Straflosigkeit",
+    pos: "noun",
+    gloss: "impunity",
+  },
+  {
+    head: "Begnadigungsrecht",
+    pos: "noun",
+    gloss: "right of pardon",
+  },
+  {
+    head: "Geldspende",
+    pos: "noun",
+    gloss: "money gift",
+  },
+  {
+    head: "Getreidespende",
+    pos: "noun",
+    gloss: "grain distribution",
+  },
+  {
+    head: "Getreidezufuhr",
+    pos: "noun",
+    gloss: "grain supply",
+  },
+  {
+    head: "Getraide",
+    pos: "noun",
+    gloss: "grain (1877 spelling of Getreide)",
+  },
+  {
+    head: "Getraidefelder",
+    pos: "noun, plural",
+    gloss: "grainfields",
+  },
+  {
+    head: "Hafenstelle",
+    pos: "noun",
+    gloss: "harbour site",
+  },
+  {
+    head: "Landungsplatz",
+    pos: "noun",
+    gloss: "landing place",
+  },
+  {
+    head: "Raststelle",
+    pos: "noun",
+    gloss: "resting place",
+  },
+  {
+    head: "Baustelle",
+    pos: "noun",
+    gloss: "building site",
+  },
+  {
+    head: "Orakelstätte",
+    pos: "noun",
+    gloss: "oracle site",
+  },
+  {
+    head: "Schutzflehenden",
+    pos: "noun, plural",
+    gloss: "suppliants",
+  },
+  {
+    head: "Ausgediente",
+    pos: "noun",
+    gloss: "discharged veterans",
+  },
+  {
+    head: "Heimkehrende",
+    pos: "noun",
+    gloss: "returning soldiers",
+  },
+  {
+    head: "Heimgekehrten",
+    pos: "noun, plural",
+    gloss: "those returned home",
+  },
+  {
+    head: "Umstehende",
+    pos: "noun",
+    gloss: "bystander",
+  },
+  {
+    head: "Bestochene",
+    pos: "noun",
+    gloss: "bribed person",
+  },
+  {
+    head: "Ausgewiesene",
+    pos: "noun",
+    gloss: "exiles, those banished",
+  },
+  {
+    head: "Bundesfreund",
+    pos: "noun",
+    gloss: "ally",
+  },
+  {
+    head: "Fluchabwehrer",
+    pos: "noun",
+    gloss: "averter of evil (Apollo as ἀποτρόπαιος)",
+  },
+  {
+    head: "Erderschütterer",
+    pos: "noun",
+    gloss: "earth-shaker (Poseidon)",
+  },
+  {
+    head: "Ueberirdischen",
+    pos: "noun, plural",
+    gloss: "the heavenly ones",
+  },
+  {
+    head: "Hinsiechen",
+    pos: "noun",
+    gloss: "wasting away",
+  },
+  {
+    head: "Hinsterben",
+    pos: "noun",
+    gloss: "dying off",
+  },
+  {
+    head: "Unsegen",
+    pos: "noun",
+    gloss: "curse",
+  },
+  {
+    head: "Zurücksendung",
+    pos: "noun",
+    gloss: "sending back",
+  },
+  {
+    head: "Rangstufe",
+    pos: "noun",
+    gloss: "rank",
+  },
+  {
+    head: "Officierstellen",
+    pos: "noun, plural",
+    gloss: "officers’ posts",
+  },
+  {
+    head: "Einrangiren",
+    pos: "noun",
+    gloss: "enrolment",
+  },
+  {
+    head: "Dotirung",
+    pos: "noun",
+    gloss: "endowment",
+  },
+  {
+    head: "Zugänglichkeit",
+    pos: "noun",
+    gloss: "accessibility",
+  },
+  {
+    head: "Verwendbarkeit",
+    pos: "noun",
+    gloss: "usability",
+  },
+  {
+    head: "Schroffheit",
+    pos: "noun",
+    gloss: "steepness, abruptness",
+  },
+  {
+    head: "Furchtbarkeit",
+    pos: "noun",
+    gloss: "terribleness",
+  },
+  {
+    head: "Armseligkeit",
+    pos: "noun",
+    gloss: "wretchedness",
+  },
+  {
+    head: "Alltäglichkeit",
+    pos: "noun",
+    gloss: "commonplaceness",
+  },
+  {
+    head: "Geschlossenheit",
+    pos: "noun",
+    gloss: "unity",
+  },
+  {
+    head: "Haltlosigkeit",
+    pos: "noun",
+    gloss: "instability",
+  },
+  {
+    head: "Kränklichkeit",
+    pos: "noun",
+    gloss: "sickliness",
+  },
+  {
+    head: "Niedergeschlagenheit",
+    pos: "noun",
+    gloss: "dejection",
+  },
+  {
+    head: "Verlorenheit",
+    pos: "noun",
+    gloss: "forlornness",
+  },
+  {
+    head: "Verstocktheit",
+    pos: "noun",
+    gloss: "obduracy",
+  },
+  {
+    head: "Verständigkeit",
+    pos: "noun",
+    gloss: "reasonableness",
+  },
+  {
+    head: "Uneinigkeit",
+    pos: "noun",
+    gloss: "disunity",
+  },
+  {
+    head: "Entkräftung",
+    pos: "noun",
+    gloss: "exhaustion",
+  },
+  {
+    head: "Versumpfung",
+    pos: "noun",
+    gloss: "turning to swamp",
+  },
+  {
+    head: "Verhaft",
+    pos: "noun",
+    gloss: "custody",
+  },
+  {
+    head: "Vielgeschäftigkeit",
+    pos: "noun",
+    gloss: "busy-ness",
+  },
+  {
+    head: "Strebsamkeit",
+    pos: "noun",
+    gloss: "ambition, zeal",
+  },
+  {
+    head: "Besorglichkeit",
+    pos: "noun",
+    gloss: "apprehension",
+  },
+  {
+    head: "Bekümmerniss",
+    pos: "noun",
+    gloss: "distress",
+  },
+  {
+    head: "Wunderzeit",
+    pos: "noun",
+    gloss: "age of wonders",
+  },
+  {
+    head: "Zuständlichkeit",
+    pos: "noun",
+    gloss: "state of affairs",
+  },
+  {
+    head: "Endlichkeit",
+    pos: "noun",
+    gloss: "finitude",
+  },
+  {
+    head: "Ixionsrausch",
+    pos: "noun",
+    gloss: "Ixion’s intoxication",
+  },
+  {
+    head: "Sommergluth",
+    pos: "noun",
+    gloss: "summer heat",
+  },
+  {
+    head: "Gluthluft",
+    pos: "noun",
+    gloss: "burning air",
+  },
+  {
+    head: "Tropenwärme",
+    pos: "noun",
+    gloss: "tropical heat",
+  },
+  {
+    head: "Winterkalt",
+    pos: "adjective",
+    gloss: "wintry cold",
+  },
+  {
+    head: "Fieberschauer",
+    pos: "noun",
+    gloss: "fever shiver",
+  },
+  {
+    head: "Mückenschwärmen",
+    pos: "noun, plural",
+    gloss: "swarms of mosquitoes",
+  },
 ];

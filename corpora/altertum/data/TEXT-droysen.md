@@ -6,13 +6,11 @@ half-volumes: Internet Archive item [`bub_gb_o8I_AQAAIAAJ`](https://archive.org/
 is in the public domain.
 
 Included: from the first half-volume the preface (pp. IX–X), Book One (pp. 1–147) and Book Two (pp. 149–400); from the
-second, Book Three (pp. 1–210). Each half-volume is paginated from 1, so a row's id is a page of its own half-volume,
-which the citation names: *Hell.² I.1* or *Hell.² I.2*.
+second, Book Three (pp. 1–210) and Book Four (pp. 211–340). Each half-volume is paginated from 1, so a row's id is a
+page of its own half-volume, which the citation names: *Hell.² I.1* or *Hell.² I.2*.
 
-1. Page images: `https://archive.org/download/bub_gb_o8I_AQAAIAAJ/page/n<leaf>.jpg` (2500 wide). In the first
-   half-volume printed page *p* is leaf *p* + 13 through p. 149 and leaf *p* + 12 from p. 151 (the blank p. 150 was not
-   scanned); the preface is leaves 12–13. In the second, page *p* is leaf *p* + 417. The book is set in Fraktur, its
-   citations in roman type.
+1. Page images: `https://archive.org/download/bub_gb_o8I_AQAAIAAJ/page/n<leaf>.jpg` (2500 wide), set in Fraktur with
+   citations in roman type. The leaf of each page is given below.
 2. Three witnesses for each page: Tesseract 5 with the Fraktur model `frak2021` (UB Mannheim) on this copy and on the
    University of Michigan copy [`bub_gb_t404AAAAMAAJ`](https://archive.org/details/bub_gb_t404AAAAMAAJ), and, for the
    main text only, the modernized reprint of 1952/53 on [zeno.org](http://www.zeno.org/Geschichte/M/Droysen,+Johann+Gustav/Geschichte+des+Hellenismus),
@@ -21,6 +19,10 @@ which the citation names: *Hell.² I.1* or *Hell.² I.2*.
    Greek were read off the image.
 4. The result was compared word by word with both OCRs and, folded to modern spelling, with the reprint. Every word
    where it differs from two OCRs that agree, and every passage the reprint has and it lacks, was checked on the image.
+
+In the first half-volume page *p* is leaf *p* + 13 to p. 149 and *p* + 12 from p. 151; the preface is leaves 12–13. In
+the second half-volume *p* is leaf *p* + 417 to p. 211 and *p* + 416 from p. 213. The blank pp. 150 and II 212 were not
+scanned.
 
 The text keeps the 1877 spelling and punctuation (*Theil*, *Königthum*, *Gränze*, *Aegypten*, *misehrt*), joining only
 words hyphenated at line ends. Long s is written s. The Fraktur letter that serves for both I and J is written J before
@@ -31,8 +33,8 @@ sign for *etc.* is ꝛc. Letter-spaced emphasis is not marked. Greek elision is 
 
 - The title pages, the tables of contents (pp. VII–VIII of each half-volume) with the first one's correction to the
   running heads of pp. 53–56, the printer’s imprint on p. 400, running heads, page numbers and signatures.
-- The title pages of Book One (p. 1), Book Two (p. 149) and Book Three (p. 1 of the second half-volume), given as the
-  headings *Erstes Buch*, *Zweites Buch* and *Drittes Buch*.
+- The title pages of the four books (Book One p. 1, Book Two p. 149; Book Three p. 1 and Book Four p. 211 of the second
+  half-volume), given as the headings *Erstes Buch* to *Viertes Buch*.
 - The footnote markers in the German: each footnote is attached to the row that carries its marker, and the English
   marks its place. A note that runs over a page is joined into one. On p. 11 of the second half-volume one note is
   marked twice (⁵ after *Paßgegend* and after *Befehl*); it is attached at *Befehl*.
@@ -114,3 +116,17 @@ Pages of the second half-volume are marked II.
 | II 196 n. 3 | *ein Combination* | *eine* |
 | II 202 | *Hinsich*; *Zeitt* | *Hinsicht*; *Zeit* |
 | II 209 | *Unternehmnng* | *Unternehmung* |
+| II 239 | *Harpolos* | *Harpalos* |
+| II 253 | *Reitern. so wie* | *Reitern, so wie* |
+| II 261 | *zwischen sich und ihm Könige* | *ihrem* |
+| II 267 n. 2 | *λευκοπάροφός*; *ὁλοπύρφορος* | *λευκοπάρυφός*; *ὁλοπόρφυρος* |
+| II 271 n. 1 | *Aechin.* | *Aeschin.* |
+| II 272 | *den Anderern* | *Anderen* |
+| II 278 | *nnd* | *und* |
+| II 287 n. 1 | *καί πεισθήσονται* | *καὶ* |
+| II 289 n. 1 | *βελτίον* | *βέλτιον* |
+| II 298 | *Indusmündnngen* | *Indusmündungen* |
+| II 307 | *makedodonischer* | *makedonischer* |
+| II 322 | *Damals, heißt, es, kam* | *heißt es,* |
+| II 325 | *Tapsakos*; *zusammengefugt*; *keine anderen Bäumen* | *Thapsakos*; *zusammengefügt*; *Bäume* |
+| II 339 | *hervorgebrachte* | *hervorbrachte* |
