@@ -93,6 +93,7 @@ export const rigveda: Collection = {
     id: "rigveda",
     title: "Ṛgveda",
     subtitle: "Ṛgvedasaṃhitā · Ten Maṇḍalas · 1,028 hymns",
+    group: "Veda & Upaniṣad",
     intro: "The complete Ṛgvedasaṃhitā across all ten Maṇḍalas (1,028 hymns, 10,552 stanzas) in Sanskrit alongside Ralph T. H. Griffith’s English translation. " +
       "Click any Sanskrit word for its sandhi breakdown, lemma, Vedic grammar, and dictionary entry, or jump directly by citation (e.g. RV 1.1.1, RV 10.129.1).",
     sourceNotes: {
