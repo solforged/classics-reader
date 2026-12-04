@@ -1,4 +1,4 @@
-// Packages built readers from generated/<id>/ into offline-first Wire v2 packs under dist/packs/:
+// Packages built readers from generated/<id>/ into offline-first wire packs under dist/packs/:
 //   dist/packs/corpus-<id>.<hash>.pack.zst          single-collection corpus wire pack
 //   dist/packs/corpus-<id>-<col>.<hash>.pack.zst    per-collection wire pack for multi-collection readers
 //   dist/packs/lang-<pack>.<hash>.pack.zst          corpus-independent shared language dictionaries & canonical paradigms
