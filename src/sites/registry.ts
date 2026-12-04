@@ -65,8 +65,7 @@ export const READERS = {
   chinese: { pack: "lzh", shelf: "chinese" },
   shahnameh: { pack: "fas", shelf: "persian-arabic" },
   muqaddimah: { pack: "ara", shelf: "persian-arabic" },
-  dante: { pack: "ita", shelf: "romance" },
-  machiavelli: { pack: "ita", shelf: "romance" },
+  italian: { pack: "ita", shelf: "romance" },
   spanish: { pack: "osp", shelf: "romance" },
   // The Bible: the originals, then the translations in the order they were made.
   tanakh: { pack: "hbo", shelf: "bible" },
@@ -113,6 +112,8 @@ export const MOVED: Readonly<Record<string, { reader: ReaderId; collection: stri
   tkachev: { reader: "russian-radicals", collection: "tkachev" },
   septuagint: { reader: "greek-bible", collection: "septuagint" },
   greeknt: { reader: "greek-bible", collection: "new-testament" },
+  dante: { reader: "italian", collection: "dante" },
+  machiavelli: { reader: "italian", collection: "machiavelli" },
 };
 
 /** The reader READER names (default "edda"); throws on an unknown id. */

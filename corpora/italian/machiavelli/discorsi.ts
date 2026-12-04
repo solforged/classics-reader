@@ -2,14 +2,14 @@
 // Review-unit boundaries never become reader divisions: chapters and paragraphs come from the ODT manifest.
 // Thomson's checked beads name the stable Italian sentence ids, not review units or token indices, so annotation
 // review can change lemmas, features and segmentation without changing either the text or its alignment.
-import { AnalysisTable } from "../../scripts/core/analyses";
-import type { Row, SourceUnit, TextUnit, Work } from "../../scripts/core/types";
+import { AnalysisTable } from "../../../scripts/core/analyses";
+import type { Row, SourceUnit, TextUnit, Work } from "../../../scripts/core/types";
 import { DISCORSI_UNITS } from "./discorsi-sources";
 import { cover, englishBlocks, parseBeads, parseSegments, placeEnglish, type SentRow } from "./lib/align";
 import type { Annotator } from "./lib/annotate";
 import { parseUnit, type Sentence } from "./lib/conllu";
 import { getDiscorsiText, readDiscorsi } from "./lib/discorsi-text";
-import { esc } from "../../scripts/core/html";
+import { esc } from "../../../scripts/core/html";
 
 const ID = /^(?:disc-[0-3]-\d+-\d+-\d+|E[1-3]-\d+-\d+-\d+)$/u;
 

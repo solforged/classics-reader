@@ -165,7 +165,7 @@ describe("cross-reader catalog citations", () => {
     expect(resolveWork("Iliad 1.1", allWorks)).toMatchObject({ work: { reader: "greek", slug: "iliad-1" }, cite: "1.1" });
     expect(resolveWork("Genesis 1:1", allWorks)).toMatchObject({ work: { slug: "genesis" }, cite: "1.1" });
     expect(resolveWork("Beowulf 26", allWorks)).toMatchObject({ work: { reader: "oldenglish", slug: "beowulf" }, cite: "26" });
-    expect(resolveWork("Inferno 1.1", allWorks)).toMatchObject({ work: { reader: "dante", slug: "inferno-1" }, cite: "1.1" });
+    expect(resolveWork("Inferno 1.1", allWorks)).toMatchObject({ work: { reader: "italian", slug: "inferno-1" }, cite: "1.1" });
     expect(resolveWork("Hávamál 1", allWorks)).toMatchObject({ work: { reader: "edda", slug: "havamal" }, cite: "1" });
   });
 });

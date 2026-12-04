@@ -1,21 +1,21 @@
 import { describe, expect, test } from "bun:test";
-import { formatCite, resolveCite } from "../../src/lib/cite";
-import { site } from "./site";
+import { formatCite, resolveCite } from "../../../src/lib/cite";
+import { machiavelli } from "./site";
 import { parseUnit } from "./lib/conllu";
 import { placeEnglish, type Bead } from "./lib/align";
 
 describe("Discorsi citations", () => {
   test("round-trips the book, chapter and paragraph without repeating the book", () => {
-    const work = site.works.find((work) => work.slug === "discorsi-1")!;
+    const work = machiavelli.works.find((work) => work.slug === "discorsi-1")!;
     expect(formatCite(work, "1.11.3")).toBe("Disc. 1.11.3");
-    expect(resolveCite("Disc. 1.11.3", site.works)).toEqual({ work, cite: "1.11.3" });
-    expect(resolveCite("Disc. 1.11", site.works)).toEqual({ work, cite: "1.11" });
+    expect(resolveCite("Disc. 1.11.3", machiavelli.works)).toEqual({ work, cite: "1.11.3" });
+    expect(resolveCite("Disc. 1.11", machiavelli.works)).toEqual({ work, cite: "1.11" });
     expect(work.levels.findIndex((level) => level.list)).toBe(1);
   });
   test("round-trips the dedication as book zero without a spurious chapter level", () => {
-    const work = site.works.find((work) => work.slug === "discorsi-dedication")!;
+    const work = machiavelli.works.find((work) => work.slug === "discorsi-dedication")!;
     expect(formatCite(work, "1")).toBe("Disc. 0.1");
-    expect(resolveCite("Disc. 0.1", site.works)).toEqual({ work, cite: "1" });
+    expect(resolveCite("Disc. 0.1", machiavelli.works)).toEqual({ work, cite: "1" });
   });
 });
 

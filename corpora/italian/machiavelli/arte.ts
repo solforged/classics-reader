@@ -15,18 +15,18 @@
 // the Italian's label; Farneworth prints the labels only in part. His footnotes are translator's notes on the
 // clause they follow. An Italian sentence he leaves out is noted on the English side (ARTE_OMISSIONS).
 import { join } from "node:path";
-import { AnalysisTable } from "../../scripts/core/analyses";
-import type { Row, SourceUnit, TextUnit, Work } from "../../scripts/core/types";
+import { AnalysisTable } from "../../../scripts/core/analyses";
+import type { Row, SourceUnit, TextUnit, Work } from "../../../scripts/core/types";
 import { ARTE_OMISSIONS, ARTE_SPANNING_BEADS, ARTE_TEXT_FIXES } from "./alignment";
-import { readCached } from "./fetch";
+import { cached } from "../common";
 import { ARTE_DATA, cover, englishBlocks, parseBeads, parseSegments, placeEnglish, type Bead, type SentRow } from "./lib/align";
 import type { Annotator } from "./lib/annotate";
 import { parseUnit, type Sentence } from "./lib/conllu";
 import { parseArteText, SPEAKERS, type ArteBook } from "./lib/liberliber";
-import { readPinned, sha256 } from "../../scripts/core/pins";
+import { readPinned, sha256 } from "../../../scripts/core/pins";
 import { titleCase } from "./lib/title";
 import { ARTE_BOOKS, ARTE_SHA, ARTE_UNITS, bookNumber, bookOf, DERIVED, LIBERLIBER, type ArteUnit } from "./sources";
-import { esc } from "../../scripts/core/html";
+import { esc } from "../../../scripts/core/html";
 
 /** The Italian ids are the annotation's sent_ids ("1-1-2-16", "p-1-14"); the English are Farneworth's clause ids ("E1-3-21", "Ep-1-1"). */
 const ARTE_ID = /^(?:E[p1-7]-\d+-\d+|(?:p|[1-7]-[1-4])-\d+-\d+)$/u;
@@ -84,7 +84,7 @@ export async function buildArte(an: Annotator): Promise<Work> {
   const workNotes: Record<string, string> = {};
 
   // 1. The text: Liber Liber's file, fixed, as paragraphs.
-  const download = await readCached(DERIVED.arteText);
+  const download = await cached("machiavelli", DERIVED.arteText);
   const downloadSha = sha256(download);
   if (downloadSha !== LIBERLIBER.textSha) throw new Error(`Liber Liber text: SHA-256 ${downloadSha}, pin ${LIBERLIBER.textSha}`);
   const text = parseArteText(download, ARTE_TEXT_FIXES, an.used);

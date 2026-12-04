@@ -27,17 +27,17 @@
 import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { DOMParser, type Document, type Element, type Node } from "@xmldom/xmldom";
-import { ROOT } from "../../../scripts/core/outputs";
-import { zipMember } from "../../../scripts/core/zip";
+import { CACHE } from "../../common";
+import { zipMember } from "../../../../scripts/core/zip";
 import { DISCORSI_CACHE, DISCORSI_SECTIONS, DISCORSI_SHA, DISCORSI_SOURCE, DISCORSI_UNITS, type DiscorsiFix, type DiscorsiKind } from "../discorsi-sources";
 import { DATA } from "./align";
-import { readPinned, sha256 } from "../../../scripts/core/pins";
+import { readPinned, sha256 } from "../../../../scripts/core/pins";
 
 /** The vendored files, <kind>/<name>.<extension>. */
 export const DISCORSI_DATA = join(DATA, "discorsi");
 
-/** The ODT, where fetch.ts keeps it (its CACHE). */
-const ODT = join(ROOT, ".cache", "sources", "machiavelli", DISCORSI_CACHE.odt);
+/** The ODT, where fetch.ts keeps it. */
+const ODT = join(CACHE, "machiavelli", DISCORSI_CACHE.odt);
 
 export type DiscorsiBook = "0" | "1" | "2" | "3";
 
@@ -583,7 +583,7 @@ async function checkUnitTexts(manifest: Manifest, records: readonly DiscorsiPara
  */
 export async function getDiscorsiText(): Promise<DiscorsiParagraph[]> {
   const file = Bun.file(ODT);
-  if (!await file.exists()) throw new Error(`${ODT} is missing: run READER=machiavelli bun run fetch`);
+  if (!await file.exists()) throw new Error(`${ODT} is missing: run READER=italian bun run fetch`);
   const odt = await file.bytes();
   const actual = sha256(odt);
   if (actual !== DISCORSI_SOURCE.odt.sha) throw new Error(`${ODT}: SHA-256 ${actual}, pin ${DISCORSI_SOURCE.odt.sha}`);

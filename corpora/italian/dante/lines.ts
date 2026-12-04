@@ -10,8 +10,8 @@
 // there: no space before closing punctuation or after an opening mark, and none after an elided word ending in a
 // consonant and an apostrophe (ch’i’, l’altre), except the apocopated ver’ and ’nver’. Quotation marks: the Inferno
 // writes them as curly quotes; the Purgatorio and Paradiso as straight ' and ", which open and close in turn.
-import type { Cantica, Sentence, Surface } from "../../packs/ita/build/conllu";
-import { looseKey } from "../../packs/ita/spelling";
+import type { Cantica, Sentence, Surface } from "../../../packs/ita/build/conllu";
+import { looseKey } from "../../../packs/ita/spelling";
 import { MARKS, PLACEMENTS, VERSE_FIXES } from "./alignment";
 import { matchKeys } from "./lib/diff";
 import type { GutenbergCanto } from "./lib/gutenberg";

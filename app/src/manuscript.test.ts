@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { hasManuscript, manuscriptUnitLabel } from "./manuscript";
+import { ensureManuscriptCss, hasCollectionEditions, hasManuscript, manuscriptGroupsForCollection, manuscriptSectionAttr, manuscriptUnitLabel } from "./manuscript";
 import { renderHistoricalFigureHtml } from "./manuscript/helpers";
 import type { HistoricalFigureSpec } from "./manuscript/types";
 import { escInlineHtml } from "./render";
@@ -7,16 +7,19 @@ import { escInlineHtml } from "./render";
 describe("manuscript edition registry metadata", () => {
   test("recognizes all fourteen styled editions with their units", () => {
     for (const id of [
-      "dante", "machiavelli", "edda", "muqaddimah", "greek", "latin",
+      "edda", "muqaddimah", "greek", "latin",
       "rigveda", "gita", "upanishads", "vulgate", "tanakh",
       "greek-bible", "gothic", "slavonic",
     ]) {
       expect(hasManuscript(id)).toBe(true);
+      expect(hasCollectionEditions(id)).toBe(false);
     }
+    expect(hasManuscript("italian", "dante")).toBe(true);
+    expect(hasManuscript("italian", "machiavelli")).toBe(true);
     expect(hasManuscript("french-history")).toBe(false);
     expect(hasManuscript(undefined)).toBe(false);
-    expect(manuscriptUnitLabel("dante")).toBe("canto");
-    expect(manuscriptUnitLabel("machiavelli")).toBe("work");
+    expect(manuscriptUnitLabel("italian", "dante")).toBe("canto");
+    expect(manuscriptUnitLabel("italian", "machiavelli")).toBe("work");
     expect(manuscriptUnitLabel("edda")).toBe("text");
     expect(manuscriptUnitLabel("muqaddimah")).toBe("section");
     expect(manuscriptUnitLabel("greek")).toBe("work");
@@ -27,6 +30,30 @@ describe("manuscript edition registry metadata", () => {
     expect(manuscriptUnitLabel("gothic")).toBe("book");
     expect(manuscriptUnitLabel("slavonic")).toBe("gospel");
     expect(manuscriptUnitLabel("french-history")).toBe("work");
+  });
+});
+
+describe("a reader whose collections wear different editions", () => {
+  test("Italian resolves each collection's edition, none on its own page, and gives its collections pages", async () => {
+    expect(hasCollectionEditions("italian")).toBe(true);
+    expect(hasManuscript("italian")).toBe(false);
+    expect(hasManuscript("italian", "index")).toBe(false);
+    expect(hasManuscript("italian", "inferno")).toBe(false);
+    expect(manuscriptUnitLabel("italian")).toBe("work");
+    expect(ensureManuscriptCss("italian")).toBeNull();
+    expect(ensureManuscriptCss("italian", "index")).toBeNull();
+
+    await ensureManuscriptCss("italian", "dante");
+    await ensureManuscriptCss("italian", "machiavelli");
+    // Each collection reads its own edition, loaded once, and the reader's page none.
+    expect(manuscriptSectionAttr("italian", "dante")).toBe(' data-cantica="index"');
+    expect(manuscriptSectionAttr("italian", "machiavelli")).toBe(' data-realm="index"');
+    expect(manuscriptSectionAttr("italian", "dante", "inferno")).toBe(' data-cantica="inferno"');
+    expect(manuscriptSectionAttr("italian", "machiavelli", "arte")).toBe(' data-realm="arte"');
+    expect(manuscriptSectionAttr("italian", "index")).toBe("");
+    expect(manuscriptGroupsForCollection("italian", "dante")?.map((g) => g.id)).toEqual(["inferno", "purgatorio", "paradiso"]);
+    expect(manuscriptGroupsForCollection("italian", "machiavelli")?.map((g) => g.id)).toEqual(["principe", "arte", "discorsi"]);
+    expect(manuscriptGroupsForCollection("italian", "index")).toBeUndefined();
   });
 });
 
@@ -82,12 +109,12 @@ describe("expandable historical figure renderer", () => {
 describe("edition section, plate, and historical figure resolvers", () => {
   test("Dante resolves 13 narrative woodcuts, sub-cantica realms, and Botticelli Map of Hell", async () => {
     const { danteEdition } = await import("./manuscript/dante");
-    expect(danteEdition.resolveSection("inferno", "inferno-1")).toBe("inferno");
-    expect(danteEdition.resolveSection("inferno", "inferno-34")).toBe("cocytus");
-    expect(danteEdition.resolveSection("purgatorio", "purgatorio-5")).toBe("purgatorio");
-    expect(danteEdition.resolveSection("purgatorio", "purgatorio-30")).toBe("eden");
-    expect(danteEdition.resolveSection("paradiso", "paradiso-10")).toBe("paradiso");
-    expect(danteEdition.resolveSection("paradiso", "paradiso-33")).toBe("empyrean");
+    expect(danteEdition.resolveSection("dante", "inferno-1")).toBe("inferno");
+    expect(danteEdition.resolveSection("dante", "inferno-34")).toBe("cocytus");
+    expect(danteEdition.resolveSection("dante", "purgatorio-5")).toBe("purgatorio");
+    expect(danteEdition.resolveSection("dante", "purgatorio-30")).toBe("eden");
+    expect(danteEdition.resolveSection("dante", "paradiso-10")).toBe("paradiso");
+    expect(danteEdition.resolveSection("dante", "paradiso-33")).toBe("empyrean");
 
     // Distinct plates across all 13 narrative zones
     const seen = new Set(
@@ -95,7 +122,7 @@ describe("edition section, plate, and historical figure resolvers", () => {
         "inferno-1", "inferno-5", "inferno-10", "inferno-26", "inferno-34",
         "purgatorio-1", "purgatorio-9", "purgatorio-27", "purgatorio-30",
         "paradiso-1", "paradiso-18", "paradiso-21", "paradiso-33",
-      ].map((slug) => danteEdition.plateForWork(slug.split("-")[0], slug)?.rubric),
+      ].map((slug) => danteEdition.plateForWork("dante", slug)?.rubric),
     );
     expect(seen.size).toBe(13);
 
@@ -103,13 +130,20 @@ describe("edition section, plate, and historical figure resolvers", () => {
     expect(figs11).toHaveLength(1);
     expect(figs11[0]?.cite).toBe("11.16");
     expect(figs11[0]?.kind).toBe("color");
+
+    const cantiche = danteEdition.groupsForCollection?.("dante") ?? [];
+    expect(cantiche.map((g) => [g.id, g.section, g.title])).toEqual([
+      ["inferno", "inferno", "Inferno"], ["purgatorio", "purgatorio", "Purgatorio"], ["paradiso", "paradiso", "Paradiso"],
+    ]);
+    expect(cantiche.map((g) => g.match("purgatorio-12"))).toEqual([false, true, false]);
+    expect(cantiche[2]?.plate?.rubric).toBe("Cantica Terza · Paradiso");
   });
 
   test("Machiavelli resolves civic realms, five Cinquecento plates, and five Arte diagrams", async () => {
     const { machiavelliEdition } = await import("./manuscript/machiavelli");
     expect(machiavelliEdition.resolveSection("machiavelli", "principe")).toBe("principe");
     expect(machiavelliEdition.resolveSection("machiavelli", "arte-della-guerra")).toBe("arte");
-    expect(machiavelliEdition.resolveSection("discorsi", "discorsi-2")).toBe("discorsi");
+    expect(machiavelliEdition.resolveSection("machiavelli", "discorsi-2")).toBe("discorsi");
 
     const plates = new Set(
       ["principe", "arte-della-guerra", "discorsi-1", "discorsi-2", "discorsi-3"]
@@ -122,8 +156,11 @@ describe("edition section, plate, and historical figure resolvers", () => {
     expect(figs.every((f) => f.inColophon && f.kind === "monochrome")).toBe(true);
 
     const groups = machiavelliEdition.groupsForCollection?.("machiavelli") ?? [];
-    expect(groups.map((g) => g.id)).toEqual(["principe", "arte"]);
+    expect(groups.map((g) => g.id)).toEqual(["principe", "arte", "discorsi"]);
     expect(groups[1]?.plate?.rubric).toContain("Orti Oricellari");
+    expect(groups[2]?.plate?.blurb).toContain("<i>Discorsi sopra la prima deca di Tito Livio</i>");
+    expect(["principe", "arte-della-guerra", "discorsi-dedication", "discorsi-1", "discorsi-3"]
+      .map((slug) => groups.find((g) => g.match(slug))?.id)).toEqual(["principe", "arte", "discorsi", "discorsi", "discorsi"]);
   });
 
   test("Eddas resolve Nordic realms, seven woodcut clusters, and Ramsund + SÁM 66 figures", async () => {

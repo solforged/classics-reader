@@ -14,7 +14,7 @@
 // NO_TOYNBEE with the reason: a word the treebank tags as a name that Toynbee has no entry for, or an entry the OCR
 // lost. The two tables are exclusive, and the build throws on an entry of either that matches nothing.
 
-import type { ToynbeeEntry } from "../../packs/ita/build/toynbee";
+import type { ToynbeeEntry } from "../../../packs/ita/build/toynbee";
 
 /** Treebank PROPN lemma -> Toynbee headword(s) (with homograph number as "Alpe 2"), for lemmas whose Toynbee headword is spelt otherwise. */
 export const TOYNBEE_HEADS: Readonly<Record<string, readonly string[]>> = {

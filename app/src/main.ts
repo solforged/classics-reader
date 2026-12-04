@@ -113,7 +113,7 @@ async function renderRoute(): Promise<void> {
         finish(await renderAutoInstall(hostFor(), readerId, location.hash));
         return;
       }
-      await ensureManuscriptCss(readerId);
+      await ensureManuscriptCss(readerId, collectionId);
       if (seq !== routeSeq) return;
       finish(await renderReaderContents(hostFor(collectionId ? { readerId, collectionId } : indexMs), readerId, collectionId));
       return;
@@ -126,12 +126,12 @@ async function renderRoute(): Promise<void> {
         finish(await renderAutoInstall(hostFor(), readerId, location.hash, workSlug));
         return;
       }
+      const initialCol = findCollectionForWork(catReader, workSlug)?.id;
       const [, { renderWorkView }] = await Promise.all([
-        ensureManuscriptCss(readerId),
+        ensureManuscriptCss(readerId, initialCol),
         import("./views/reader"),
       ]);
       if (seq !== routeSeq) return;
-      const initialCol = findCollectionForWork(catReader, workSlug)?.id;
       const host = hostFor({ readerId, collectionId: initialCol, workSlug });
       finish(await renderWorkView(host, readerId, workSlug, params.get("cite") ?? undefined, params.get("w") ?? undefined));
       return;
@@ -148,7 +148,7 @@ async function renderRoute(): Promise<void> {
       return;
     }
 
-    await ensureManuscriptCss(readerId);
+    await ensureManuscriptCss(readerId, indexMs.collectionId);
     if (seq !== routeSeq) return;
     const host = hostFor(indexMs);
 

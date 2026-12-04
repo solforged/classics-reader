@@ -122,7 +122,7 @@ let storageMode: "opfs" | "memory" = "memory";
 let storageReason: "locked" | "unsupported" | undefined;
 let userDb!: Database;
 
-/** Open pack handles keyed by filename (e.g. "corpus-machiavelli.db", "lang-ita.db"). */
+/** Open pack handles keyed by filename (e.g. "corpus-italian.db", "lang-ita.db"). */
 const openPacks = new Map<string, Database>();
 /** In-memory pack bytes (used only when OPFS is unavailable). */
 const memoryPackBytes = new Map<string, Uint8Array>();

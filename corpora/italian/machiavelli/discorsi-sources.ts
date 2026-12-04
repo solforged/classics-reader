@@ -40,7 +40,7 @@ export const DISCORSI_SOURCE = {
   },
 } as const;
 
-/** The downloads, as fetch.ts keeps them under .cache/sources/machiavelli. */
+/** The downloads, as fetch.ts keeps them under .cache/sources/italian/machiavelli. */
 export const DISCORSI_CACHE = {
   odt: "liberliber-discorsi.odt",
   thomson: "thomson.txt",

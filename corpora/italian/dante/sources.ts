@@ -1,5 +1,5 @@
-// Pinned sources for the Commedia edition. Every download is checked against its SHA-256; fetch.ts keeps what the build
-// reads under .cache/sources/dante.
+// Pinned sources for the Commedia collection. Every download is checked against its SHA-256; fetch.ts keeps what the
+// build reads under .cache/sources/italian/dante.
 //
 // UD_Italian-Old (Universal Dependencies v2.18, commit below), CC BY-SA 4.0: the whole Commedia in Petrocchi's text
 // (1966–67, revised 1994) as the DanteSearch corpus gives it, with lemma, UPOS, features and dependency relations
@@ -15,10 +15,6 @@
 //
 // Project Gutenberg regenerates its cache/epub files now and then, so the hashes pin the copies this build was checked
 // against, and the fetch stops when a file has changed.
-//
-// Wiktionary's Italian entries (CC BY-SA 4.0 and GFDL) as extracted by Wiktextract and published by kaikki.org. The
-// dump is regenerated weekly at a fixed URL (and the post-processed file is to be withdrawn), so the reader uses the
-// Internet Archive's capture of 2025-06-21, which does not change.
 //
 // Paget Toynbee, A Concise Dictionary of Proper Names and Notable Matters in the Works of Dante (1914), public
 // domain, as the Internet Archive's OCR text of the University of California copy.
@@ -61,12 +57,7 @@ export const MIRRORS: Readonly<Record<string, readonly string[]>> = {
   "toynbee.txt": ["https://ia800706.us.archive.org/14/items/concisedictionar00toynrich/concisedictionar00toynrich_djvu.txt"],
 };
 
-export const KAIKKI: readonly [url: string, sha: string] = [
-  "https://web.archive.org/web/20250621125649id_/https://kaikki.org/dictionary/Italian/kaikki.org-dictionary-Italian.jsonl",
-  "f89847fdfa315aa414580be949e2c0c10c77281b3d2c17f66c5e64bacbf69dbf",
-];
-
-/** What fetch.ts derives from downloads, under .cache/sources/dante. */
+/** What fetch.ts derives from downloads, under .cache/sources/italian/dante. */
 export const DERIVED = {
   /** The treebank's three files, sentences in reading order (Inferno, Purgatorio, Paradiso, each by number). */
   treebank: "commedia.conllu",

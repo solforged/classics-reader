@@ -5,7 +5,7 @@
 // Usage:
 //   bun scripts/bench-packs.ts                     benchmark representative set (greek, vulgate, tanakh, latin, muqaddimah)
 //   bun scripts/bench-packs.ts --all               benchmark every reader built under generated/
-//   bun scripts/bench-packs.ts greek machiavelli   benchmark named readers
+//   bun scripts/bench-packs.ts greek italian       benchmark named readers
 //   bun scripts/bench-packs.ts --level 22          test another zstd compression level (default: 19)
 import { Database } from "bun:sqlite";
 import { existsSync } from "node:fs";

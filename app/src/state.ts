@@ -2,6 +2,7 @@
 import type { CatalogCollection, CatalogReader, PackCatalog } from "../../src/lib/pack-codec";
 import { READERS, type ReaderId } from "../../src/sites/registry";
 import { db } from "./db.client";
+import { hasCollectionEditions } from "./manuscript";
 import type { BootInfo, InstallProgress, InstalledPackRecord } from "./protocol";
 
 export const PACKS_BASE = (import.meta.env.VITE_PACKS_URL as string | undefined) ?? "/packs";
@@ -85,11 +86,15 @@ export function findCollectionForWork(reader: CatalogReader | undefined, workSlu
   return reader?.collections?.find((c) => c.works.some((w) => w.slug === workSlug));
 }
 
-/** A reader in more collections than this opens on an index of them, and each has a page of its own. */
+/**
+ * A reader in more collections than this opens on an index of them, and each has a page of its own; so does a reader
+ * whose collections wear editions of their own (one page wears one).
+ */
 const MAX_COLLECTIONS_ON_ONE_PAGE = 5;
 
 export function hasCollectionPages(reader: CatalogReader | undefined): boolean {
-  return (reader?.collections?.length ?? 0) > MAX_COLLECTIONS_ON_ONE_PAGE;
+  const count = reader?.collections?.length ?? 0;
+  return count > MAX_COLLECTIONS_ON_ONE_PAGE || (count > 0 && hasCollectionEditions(reader?.id));
 }
 
 /** A collection's own page: its contents, downloads and progress. */

@@ -17,29 +17,30 @@ import { esc } from "../render";
 import { decorateOpeningInitial } from "./helpers";
 import type { EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
-const COLLECTION_PLATES: Readonly<Record<"inferno" | "purgatorio" | "paradiso", PlateSpec>> = {
+/** The cantiche's plates: the headings of the collection's three groups, and the plates of the cantos that open each. */
+const CANTICA_PLATES: Readonly<Record<"inferno" | "purgatorio" | "paradiso", PlateSpec>> = {
   inferno: {
     src: infernoWoodcut,
     alt: "Venetian-style woodcut of Dante at the edge of the dark forest facing the leopard, lion, and she-wolf before the flaming gate",
     rubric: "Cantica Prima · Inferno",
-    blurb: "Dante, lost in a dark wood in the spring of 1300, is led by Virgil down through the nine circles of Hell to frozen Cocytus at the earth’s center.",
+    blurb: "Dante, lost in a dark wood in the spring of 1300, is led by Virgil down through the nine circles of Hell, where the damned suffer according to their sins, to Lucifer at the centre of the earth.",
   },
   purgatorio: {
     src: purgatorioWoodcut,
     alt: "Venetian-style woodcut of the seven-terraced mountain of Purgatory rising from the sea beneath four bright stars",
     rubric: "Cantica Seconda · Purgatorio",
-    blurb: "Virgil and Dante ascend the seven-terraced mountain of Purgatory from the shore of reeds to the Earthly Paradise, where Beatrice awaits.",
+    blurb: "Virgil and Dante climb the mountain of Purgatory, where souls are cleansed of the seven deadly sins terrace by terrace, to the Earthly Paradise at its summit; there Virgil leaves Dante to Beatrice.",
   },
   paradiso: {
     src: paradisoWoodcut,
     alt: "Venetian-style woodcut of the concentric celestial spheres encircling the radiant mystic white rose",
     rubric: "Cantica Terza · Paradiso",
-    blurb: "Beatrice guides Dante through the nine concentric heavens of the planets and fixed stars to the Empyrean and the Mystic White Rose.",
+    blurb: "Beatrice leads Dante up through the nine heavens of the planets, the fixed stars and the Primum Mobile to the Empyrean, where Saint Bernard prays to the Virgin for his vision of God.",
   },
 };
 
 const WORK_PLATES = {
-  infSelva: COLLECTION_PLATES.inferno,
+  infSelva: CANTICA_PLATES.inferno,
   infUpper: {
     src: infUpper,
     alt: "Venetian-style woodcut of Dante and Virgil watching Charon ferry souls across the Acheron toward the seven-walled castle of Limbo beneath swirling winds",
@@ -60,7 +61,7 @@ const WORK_PLATES = {
     alt: "Venetian-style woodcut of Dante and Virgil approaching the fractured ice of frozen Lake Cocytus ringed by towering cliffs around six-winged Lucifer",
     rubric: "Inferno XXXI–XXXIV · Frozen Cocytus",
   },
-  purgShore: COLLECTION_PLATES.purgatorio,
+  purgShore: CANTICA_PLATES.purgatorio,
   purgGate: {
     src: purgGate,
     alt: "Venetian-style woodcut of Dante and Virgil climbing three marble steps toward the Gate of Purgatory guarded by a winged angel with two crossed keys",
@@ -91,7 +92,7 @@ const WORK_PLATES = {
     alt: "Venetian-style woodcut of the golden celestial ladder of Saturn ascending through scalloped clouds and nine fiery angelic rings toward a blazing star",
     rubric: "Paradiso XXI–XXIX · Ladder of Saturn & Fixed Stars",
   },
-  parRose: COLLECTION_PLATES.paradiso,
+  parRose: CANTICA_PLATES.paradiso,
 } as const satisfies Record<string, PlateSpec>;
 
 const BOTTICELLI_HELL_BASE: Omit<HistoricalFigureSpec, "workSlug" | "cite"> = {
@@ -106,23 +107,22 @@ const BOTTICELLI_HELL_BASE: Omit<HistoricalFigureSpec, "workSlug" | "cite"> = {
   kind: "color",
 };
 
-function parseCanto(col?: string, slug?: string): { cantica: "inferno" | "purgatorio" | "paradiso" | "index"; canto: number } {
+function parseCanto(slug?: string): { cantica: "inferno" | "purgatorio" | "paradiso" | "index"; canto: number } {
   const m = /^(inferno|purgatorio|paradiso)-(\d+)$/.exec(slug ?? "");
   if (m) return { cantica: m[1] as "inferno" | "purgatorio" | "paradiso", canto: Number(m[2]) };
-  if (col === "inferno" || col === "purgatorio" || col === "paradiso") return { cantica: col, canto: 0 };
   return { cantica: "index", canto: 0 };
 }
 
-function resolveDanteSection(col?: string, slug?: string): string {
-  const { cantica, canto } = parseCanto(col, slug);
+function resolveDanteSection(_col?: string, slug?: string): string {
+  const { cantica, canto } = parseCanto(slug);
   if (cantica === "inferno" && canto >= 31) return "cocytus";
   if (cantica === "purgatorio" && canto >= 28) return "eden";
   if (cantica === "paradiso" && canto >= 30) return "empyrean";
   return cantica;
 }
 
-function dantePlateForWork(col?: string, slug?: string): PlateSpec | undefined {
-  const { cantica, canto } = parseCanto(col, slug);
+function dantePlateForWork(_col?: string, slug?: string): PlateSpec | undefined {
+  const { cantica, canto } = parseCanto(slug);
   if (cantica === "inferno") {
     if (canto <= 3) return WORK_PLATES.infSelva;
     if (canto <= 8) return WORK_PLATES.infUpper;
@@ -199,6 +199,8 @@ const FILIGREE_SVG = '<svg class="ms-only ms-init-filigree" viewBox="0 0 18 80" 
   + '<circle cx="9" cy="64" r="1.15" fill="currentColor" opacity="0.44"/>'
   + "</svg>";
 
+const CANTICHE = [["inferno", "Inferno"], ["purgatorio", "Purgatorio"], ["paradiso", "Paradiso"]] as const;
+
 let cssPromise: Promise<unknown> | undefined;
 
 export const danteEdition: EditionVisuals = {
@@ -207,7 +209,17 @@ export const danteEdition: EditionVisuals = {
   loadCss: () => (cssPromise ??= import("../manuscript.css")),
   resolveSection: resolveDanteSection,
   plateForWork: dantePlateForWork,
-  plateForCollection: (col) => (col === "inferno" || col === "purgatorio" || col === "paradiso" ? COLLECTION_PLATES[col] : undefined),
+  // The cantiche's plates head the collection's groups.
+  plateForCollection: () => undefined,
+  groupsForCollection: (col) => (col === "dante"
+    ? CANTICHE.map(([cantica, title]) => ({
+        id: cantica,
+        title,
+        section: cantica,
+        match: (slug: string) => slug.startsWith(`${cantica}-`),
+        plate: CANTICA_PLATES[cantica],
+      }))
+    : undefined),
   figuresForWork: (slug) => {
     if (slug === "inferno-11") return [{ ...BOTTICELLI_HELL_BASE, workSlug: slug, cite: "11.16" }];
     if (slug === "inferno-1") return [{ ...BOTTICELLI_HELL_BASE, workSlug: slug }];

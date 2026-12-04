@@ -1,7 +1,7 @@
 // The two Project Gutenberg texts: the Italian (#1012), whose lines place the words the treebank leaves without one,
 // and Longfellow's translation (#1004). Both print a canto as tercets separated by blank lines, ending in a single
 // line. Strict: a canto heading out of order, or a line outside a canto, throws.
-import type { Cantica } from "../../../packs/ita/build/conllu";
+import type { Cantica } from "../../../../packs/ita/build/conllu";
 
 export const CANTICHE: readonly Cantica[] = ["inferno", "purgatorio", "paradiso"];
 export const CANTOS: Readonly<Record<Cantica, number>> = { inferno: 34, purgatorio: 33, paradiso: 33 };
