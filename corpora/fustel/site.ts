@@ -1,6 +1,6 @@
-// Fustel de Coulanges, La Cité antique (1864): Introduction, Book I (Croyances antiques, Chapters I–IV), Book II
-// (La Famille, Chapters I–X), Book III (La Cité, Chapters I–XVII), and Book IV (Les Révolutions, Chapters I–XIII) in
-// the original 1864 French beside a new English translation, with Fustel's classical footnotes in French and English.
+// Fustel de Coulanges, La Cité antique (1864): the complete work—Introduction and Books I–V (Croyances antiques,
+// La Famille, La Cité, Les Révolutions, and Le Régime municipal disparaît)—in the original 1864 French beside a new
+// English translation, with Fustel's classical footnotes in French and English.
 import type { ReaderSite, WorkInfo } from "../../src/sites/types";
 
 const BY_SA = '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>';
@@ -17,6 +17,7 @@ const BOOK_ONE_GROUP = "Livre I · Croyances antiques";
 const BOOK_TWO_GROUP = "Livre II · La Famille";
 const BOOK_THREE_GROUP = "Livre III · La Cité";
 const BOOK_FOUR_GROUP = "Livre IV · Les Révolutions";
+const BOOK_FIVE_GROUP = "Livre V · Le Régime municipal disparaît";
 
 const chapter = (
   work: Pick<WorkInfo, "slug" | "abbr" | "title" | "english" | "summary" | "group">,
@@ -35,9 +36,10 @@ export const site: ReaderSite = {
   eyebrow: "Numa Denis Fustel de Coulanges · La Cité antique (1864)",
   lede: "Numa Denis Fustel de Coulanges’s <i>La Cité antique</i> (1864), the landmark French study tracing Greek and " +
     "Roman family, property, law, and civic life back to the earliest cult of the dead and the sacred hearth-fire, in " +
-    "the 1864 first edition beside a new English translation with Fustel’s footnotes. Opening with the Introduction and " +
-    "Books I–IV (<i>Croyances antiques</i>, <i>La Famille</i>, <i>La Cité</i>, and <i>Les Révolutions</i>). Click any " +
-    "French word for its lemma, grammar, Wiktionary entry, and glossary notes.",
+    "the 1864 first edition beside a new English translation with Fustel’s footnotes. Complete across the Introduction " +
+    "and Books I–V (<i>Croyances antiques</i>, <i>La Famille</i>, <i>La Cité</i>, <i>Les Révolutions</i>, and " +
+    "<i>Le Régime municipal disparaît</i>). Click any French word for its lemma, grammar, Wiktionary entry, and " +
+    "glossary notes.",
   credits: `French text: ${EDITION}, from the validated French Wikisource edition (` +
     `<a href="https://fr.wikisource.org/wiki/La_Cit%C3%A9_antique,_1864">La Cité antique, 1864</a>, proofread against ` +
     "the 1864 Durand page scans; public domain). Lemmas and morphology: " +
@@ -65,11 +67,10 @@ export const site: ReaderSite = {
       "argued that modern readers chronically misread Greece and Rome by projecting modern politics onto them. " +
       "Working from Greek, Latin, and Vedic rites and formulas, Fustel reconstructs an archaic religion of dead " +
       "ancestors and the domestic hearth-fire, and derives from it the ancient family, private property, the city, " +
-      "and the revolutions that dissolved them. Included here are the Introduction, Book I (<i>Croyances antiques</i>, " +
-      "Chapters I–IV), Book II (<i>La Famille</i>, Chapters I–X), Book III (<i>La Cité</i>, Chapters I–XVII), and " +
-      "Book IV (<i>Les Révolutions</i>, Chapters I–XIII).",
+      "and the revolutions that dissolved them. Presented complete here across the Introduction and all five books " +
+      "(48 chapters, 1864 Durand first edition).",
   }],
-  groups: [INTRO_GROUP, BOOK_ONE_GROUP, BOOK_TWO_GROUP, BOOK_THREE_GROUP, BOOK_FOUR_GROUP],
+  groups: [INTRO_GROUP, BOOK_ONE_GROUP, BOOK_TWO_GROUP, BOOK_THREE_GROUP, BOOK_FOUR_GROUP, BOOK_FIVE_GROUP],
   works: [
     chapter({
       slug: "introduction",
@@ -509,6 +510,36 @@ export const site: ReaderSite = {
         "of rich citizens amid disfranchised equals and helots, culminating in the desperate revolutions of Agis, " +
         "Cleomenes, and Nabis.",
     }, "pp. 449–460"),
+    chapter({
+      slug: "book5-ch1",
+      abbr: "CA 5.1",
+      title: "Livre V, Chapitre I — Nouvelles croyances ; la philosophie change les règles de la politique",
+      english: "Book V, Chapter I — New Beliefs: Philosophy Changes the Rules of Politics",
+      group: BOOK_FIVE_GROUP,
+      summary: "How Greek philosophy—from Anaxagoras and the Sophists through Socrates, Plato, Aristotle, and the " +
+        "Stoics—undermined local civic religion, replacing the narrow city-gods with universal reason, human " +
+        "fellowship, and a duty above the city.",
+    }, "pp. 461–473"),
+    chapter({
+      slug: "book5-ch2",
+      abbr: "CA 5.2",
+      title: "Livre V, Chapitre II — La conquête romaine",
+      english: "Book V, Chapter II — The Roman Conquest",
+      group: BOOK_FIVE_GROUP,
+      summary: "How Rome—itself born from a fusion of peoples and skilled at absorbing aristocracies across Italy " +
+        "and Greece—built a Mediterranean empire, extinguished the old municipal sovereignty everywhere, and " +
+        "gradually extended Roman citizenship to the whole world.",
+    }, "pp. 473–511"),
+    chapter({
+      slug: "book5-ch3",
+      abbr: "CA 5.3",
+      title: "Livre V, Chapitre III — Le christianisme change les conditions du gouvernement",
+      english: "Book V, Chapter III — Christianity Changes the Conditions of Government",
+      group: BOOK_FIVE_GROUP,
+      summary: "Fustel’s closing synthesis: by preaching one universal God and rendering unto Caesar only what is " +
+        "Caesar’s, Christianity severed religion from the State, ended the ancient omnipotence of the city, and " +
+        "opened the era of individual conscience and modern liberty.",
+    }, "pp. 512–522"),
   ],
   sourceNotes: {
     e: `<span class="badge" title="Tagged by UDPipe 2 (french-gsd-ud-2.17-251125) and not checked word by word">machine-tagged</span>`,

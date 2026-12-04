@@ -104,6 +104,14 @@ describe("fustel corpus integrity", () => {
       lemma: "elle",
       morph: "PRON Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs",
     });
+    expect(repairWord({ form: "soutînt", lemma: "souter", upos: "VERB", morph: "VERB Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin" })).toEqual({
+      lemma: "soutenir",
+      morph: "VERB Mood=Sub|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin",
+    });
+    expect(repairWord({ form: "dépendît", lemma: "dépendître", upos: "VERB", morph: "VERB Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin" })).toEqual({
+      lemma: "dépendre",
+      morph: "VERB Mood=Sub|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin",
+    });
     expect(modernKey("complétement")).toBe("complètement");
     expect(modernKey("avénement")).toBe("avènement");
     expect(modernKey("privilége")).toBe("privilège");

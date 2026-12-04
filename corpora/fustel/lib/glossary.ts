@@ -768,4 +768,69 @@ export const GLOSSARY: readonly GlossaryItem[] = [
     pos: "noun",
     gloss: "śūdra (Sanskrit; 19th-century French transliteration çoudra): the fourth and lowest varna in Hindu law, barred from Vedic rites—cited by Fustel as a parallel to the archaic Roman plebs",
   },
+  {
+    head: "connubium",
+    pos: "noun",
+    gloss: "(Roman law) connubium: the legal and religious right of lawful intermarriage between citizens of two orders or cities, transmitting civic status and patrimony to children",
+  },
+  {
+    head: "augurat",
+    pos: "noun",
+    gloss: "augurate: the Roman priestly college and sacred art of taking auspices from birds and celestial signs",
+  },
+  {
+    head: "prêtre-fondateur",
+    pos: "noun",
+    gloss: "priest-founder: the sacred founder of a city (such as Aeneas or Romulus) whose religious office the Roman emperors later sought to reclaim",
+  },
+  {
+    head: "roi-pontife",
+    pos: "noun",
+    gloss: "priest-king / king-pontiff: the archaic union of royal sovereignty and supreme priesthood revived by the Roman emperors",
+  },
+  {
+    head: "sabellien",
+    pos: "adjective",
+    gloss: "Sabellian: of the ancient Oscan-Umbrian peoples of central and southern Italy (Sabines, Samnites, Marsi, Picentes, etc.)",
+  },
+  {
+    head: "dédition",
+    pos: "noun",
+    gloss: "deditio (Latin): unconditional surrender in ancient international law, by which a conquered city delivered its land, walls, laws, temples, and gods wholly into Rome’s hands",
+  },
+  {
+    head: "præfectus",
+    pos: "noun",
+    gloss: "(Latin) praefectus (“prefect”): a Roman official sent to govern and maintain order in a conquered town stripped of its municipal autonomy",
+  },
+  {
+    head: "fœderati",
+    pos: "noun",
+    gloss: "(Latin) foederati (“treaty-allies”): conquered or allied cities bound to Rome by a formal foedus, retaining local laws while yielding foreign policy and military aid",
+  },
+  {
+    head: "socii",
+    pos: "noun",
+    gloss: "(Latin) socii (“allies”): the Italian and provincial communities linked to Rome in subordinate alliance before the extension of Roman citizenship",
+  },
+  {
+    head: "peregrini",
+    pos: "noun",
+    gloss: "(Roman law) peregrini (“foreigners”): free subjects of the Roman Empire who did not yet hold Roman citizenship and therefore stood outside the Roman jus civile",
+  },
+  {
+    head: "hostis",
+    pos: "noun",
+    gloss: "(Latin) hostis: in archaic Roman law, both “stranger” and “enemy”—any outsider standing beyond the city’s religion, protection, and legal rights",
+  },
+  {
+    head: "civitas",
+    pos: "noun",
+    gloss: "(Latin) civitas: the Roman city and citizenship—originally a closed religious association of families, gradually widened until it embraced the whole Mediterranean world",
+  },
+  {
+    head: "municipe",
+    pos: "noun",
+    gloss: "municipium (Latin): a town incorporated into the Roman civic body—initially enjoying civil rights without the vote, and eventually holding full Roman citizenship",
+  },
 ];
