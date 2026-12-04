@@ -4,7 +4,6 @@ import { formatCite } from "../../../src/lib/cite";
 import { renderTopbar, syncReadingBar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
 import {
-  applyManuscriptAttrs,
   decorateManuscriptText,
   hasManuscript,
   renderColophonFigures,
@@ -13,6 +12,7 @@ import {
   renderManuscriptDivider,
   wireManuscriptInteractions,
 } from "../manuscript";
+import type { ViewHost } from "../view-host";
 import { activeDisplayScript, applyDisplayScript, loadLanguagePack, readOriginalText } from "../packs";
 import type { AnalysisSummary, CardKind, SectionVocab } from "../protocol";
 import {
@@ -50,12 +50,13 @@ import {
 const CHUNK_SIZE = 45;
 
 export async function renderWorkView(
-  root: HTMLElement,
+  host: ViewHost,
   readerId: string,
   slug: string,
   targetCite?: string,
   targetWord?: string,
 ): Promise<() => void> {
+  const { root } = host;
   const packId = packIdForReader(readerId);
   const [meta, inventory] = await Promise.all([
     db.call("getWorkMeta", { readerId, packId, slug }),
@@ -63,9 +64,7 @@ export async function renderWorkView(
   ]);
   const pack = await loadLanguagePack(packId || meta.langCode);
 
-  document.title = `${meta.work.title} · ${meta.site.shortName}`;
   const isManuscriptReader = hasManuscript(readerId);
-  applyManuscriptAttrs(readerId, meta.work.collection, slug);
 
   const activeSideIds = meta.activeSideIds;
   const hasTranslation = activeSideIds.length > 1;
@@ -81,12 +80,15 @@ export async function renderWorkView(
   let outlineOpen = hasOutline ? getOutlineOpen() : false;
   let scholiaOpen = false;
 
+  /** Body classes of the page: set with the markup on commit, then toggled as the reader changes layout or Marks. */
+  const bodyFlags = (): Record<string, boolean> => ({
+    "mode-veil": hasTranslation && readingMode === "veil",
+    "mode-source": !hasTranslation || readingMode === "source",
+    "marks-on": marksOn,
+  });
   const syncBodyClasses = () => {
-    document.body.classList.toggle("mode-veil", hasTranslation && readingMode === "veil");
-    document.body.classList.toggle("mode-source", !hasTranslation || readingMode === "source");
-    document.body.classList.toggle("marks-on", marksOn);
+    for (const [name, on] of Object.entries(bodyFlags())) document.body.classList.toggle(name, on);
   };
-  syncBodyClasses();
 
   // Resolve starting row window only when an explicit targetCite is requested.
   let initialCite = targetCite;
@@ -168,7 +170,7 @@ export async function renderWorkView(
   const titleLangAttr = /[\u0590-\u06FF]/u.test(meta.work.title) ? ` lang="${esc(pack.code)}" dir="auto"` : "";
   const colophonFiguresHtml = isManuscriptReader ? renderColophonFigures(readerId, slug) : "";
 
-  root.innerHTML = `${renderTopbar({
+  host.commit(`${renderTopbar({
     crumbs,
     readerId,
     pack,
@@ -230,7 +232,11 @@ export async function renderWorkView(
       </div>
       <div class="scholia-body" id="sc-body"></div>
     </aside>
-  </div>`;
+  </div>`, {
+    manuscript: { readerId, collectionId: meta.work.collection, workSlug: slug },
+    bodyClass: Object.entries(bodyFlags()).filter(([, on]) => on).map(([name]) => name).join(" "),
+  });
+  document.title = `${meta.work.title} · ${meta.site.shortName}`;
 
   const deskEl = document.getElementById("reading-desk")!;
   const textEl = document.getElementById("text-container")!;

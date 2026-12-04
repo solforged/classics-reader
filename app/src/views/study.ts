@@ -23,25 +23,21 @@ import {
   type ReviewRating,
 } from "../study";
 import { partialCoverageHtml, wirePartialCoverage } from "./library";
+import type { ViewHost } from "../view-host";
 
 type StudyTab = "passages" | "parsing" | "paradigms" | "review";
 
 export async function renderStudyRoom(
-  root: HTMLElement,
+  host: ViewHost,
   readerId: string,
   initialTab?: string,
   initialGrammar: readonly string[] = [],
 ): Promise<() => void> {
+  const { root } = host;
   const packId = packIdForReader(readerId);
   const home = await db.call("getReaderHome", { readerId, packId });
   const pack = await loadLanguagePack(packId || home.langCode);
   const hasParadigms = Boolean(pack.tables);
-
-  document.title = `Study · ${home.site.shortName}`;
-  appState.paletteContext = {
-    readerId,
-    works: home.works.map((w) => ({ slug: w.slug, abbr: w.meta.abbr, title: w.meta.title, english: w.meta.english, levels: w.meta.levels })),
-  };
 
   const validTabs: StudyTab[] = hasParadigms
     ? ["passages", "parsing", "paradigms", "review"]
@@ -56,7 +52,7 @@ export async function renderStudyRoom(
     review: "Review",
   };
 
-  root.innerHTML = `${renderTopbar({
+  host.commit(`${renderTopbar({
     crumbs: [
       ...libraryCrumbs(),
       { label: home.site.shortName, href: home.works.length > 1 ? `#/${encodeURIComponent(readerId)}` : `#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(home.works[0]!.slug)}` },
@@ -76,7 +72,13 @@ export async function renderStudyRoom(
       ${validTabs.map((t) => `<button class="tab-btn" type="button" role="tab" data-tab="${t}" aria-selected="${t === activeTab}">${tabLabel[t]}</button>`).join("")}
     </div>
     <div id="study-pane"></div>
-  </main>`;
+  </main>`);
+
+  document.title = `Study · ${home.site.shortName}`;
+  appState.paletteContext = {
+    readerId,
+    works: home.works.map((w) => ({ slug: w.slug, abbr: w.meta.abbr, title: w.meta.title, english: w.meta.english, levels: w.meta.levels })),
+  };
 
   const pane = document.getElementById("study-pane")!;
   const unwireBar = wireTopbar({
@@ -820,10 +822,10 @@ async function renderReviewPane(pane: HTMLElement, options: { lang?: string }): 
   return () => document.removeEventListener("keydown", onKey);
 }
 
-export async function renderGlobalReview(root: HTMLElement): Promise<() => void> {
+export async function renderGlobalReview(host: ViewHost): Promise<() => void> {
   document.title = "Review · Glossa";
   appState.paletteContext = {};
-  root.innerHTML = `${renderTopbar({
+  host.commit(`${renderTopbar({
     crumbs: [...libraryCrumbs(), { label: "Review" }],
     activeNav: "review",
   })}
@@ -833,7 +835,7 @@ export async function renderGlobalReview(root: HTMLElement): Promise<() => void>
       <p class="folio-meta">Contextual spaced-repetition cards across your installed texts</p>
     </header>
     <div id="global-review-pane"></div>
-  </main>`;
+  </main>`);
 
   const unwireBar = wireTopbar({});
   const unwirePane = await renderReviewPane(document.getElementById("global-review-pane")!, {});

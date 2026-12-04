@@ -35,6 +35,7 @@ import {
   savedLabel,
   toast,
 } from "../state";
+import type { ViewHost } from "../view-host";
 
 function langWireNeeded(packId: string): number {
   const lang = appState.catalog?.languages[packId];
@@ -145,7 +146,8 @@ export function wirePartialCoverage(root: HTMLElement, readerId: string): void {
   });
 }
 
-export async function renderLibrary(root: HTMLElement, initialSection: string | null): Promise<() => void> {
+export async function renderLibrary(host: ViewHost, initialSection: string | null): Promise<() => void> {
+  const { root } = host;
   document.title = "Glossa";
   appState.paletteContext = {};
 
@@ -281,7 +283,7 @@ export async function renderLibrary(root: HTMLElement, initialSection: string | 
       </nav>`
     : "";
 
-  root.innerHTML = `${renderTopbar({
+  host.commit(`${renderTopbar({
     crumbs: [{ label: "Glossa" }],
   })}
   <div class="lib-shell lib-home">
@@ -318,7 +320,7 @@ export async function renderLibrary(root: HTMLElement, initialSection: string | 
       ${sectionTabsHtml}
       ${catalogueBody}
     </main>
-  </div>`;
+  </div>`);
 
   const unwireBar = wireTopbar({});
   document.getElementById("cat-storage")?.addEventListener("click", () => openStorageModal());
@@ -374,19 +376,19 @@ export async function renderLibrary(root: HTMLElement, initialSection: string | 
 
 /** Seamless auto-install screen when opening a deep link to an uncached reader or collection work. */
 export async function renderAutoInstall(
-  root: HTMLElement,
+  host: ViewHost,
   readerId: string,
   targetHash: string,
   workSlug?: string,
 ): Promise<() => void> {
   const reader = findCatalogReader(readerId);
   if (!reader) {
-    root.innerHTML = `${renderTopbar({ crumbs: [...libraryCrumbs(), { label: readerId }] })}
+    host.commit(`${renderTopbar({ crumbs: [...libraryCrumbs(), { label: readerId }] })}
       <main class="folio">
         <div class="folio-head"><h1>Text unavailable</h1></div>
         <p class="muted">“${esc(readerId)}” is not installed locally and could not be found in the catalogue.</p>
         <p><a href="#/">Return to catalogue</a></p>
-      </main>`;
+      </main>`);
     return wireTopbar({});
   }
 
@@ -394,7 +396,7 @@ export async function renderAutoInstall(
   const heading = targetCol ? `${reader.shortName} · ${targetCol.title}` : reader.name;
   const downloadBytes = targetCol ? collectionWireSizeBytes(reader, targetCol) : wireSizeBytes(reader);
 
-  root.innerHTML = `${renderTopbar({ crumbs: [...libraryCrumbs(), { label: reader.shortName }] })}
+  host.commit(`${renderTopbar({ crumbs: [...libraryCrumbs(), { label: reader.shortName }] })}
     <main class="folio">
       <div class="folio-head">
         <h1>${esc(heading)}</h1>
@@ -402,7 +404,7 @@ export async function renderAutoInstall(
       </div>
       <div class="cat-dl-bar"><span class="cat-dl-fill" id="auto-dl-fill" style="width:0%"></span></div>
       <p class="cat-dl-label" id="auto-dl-label">Connecting…</p>
-    </main>`;
+    </main>`);
   const unwire = wireTopbar({});
 
   const fill = document.getElementById("auto-dl-fill");
@@ -429,39 +431,40 @@ export async function renderAutoInstall(
  * Lexicon, search or study asked for (a shared link, a bookmark) before any of a split reader's collections is on the
  * device: offers the whole reader, then opens what was asked for.
  */
-export function renderNeedsDownload(root: HTMLElement, readerId: string, targetHash: string, view: string): () => void {
+export function renderNeedsDownload(host: ViewHost, readerId: string, targetHash: string, view: string): () => void {
   const reader = findCatalogReader(readerId)!;
   const contents = `#/${encodeURIComponent(readerId)}`;
-  root.innerHTML = `${renderTopbar({ crumbs: [...libraryCrumbs(), { label: reader.shortName, href: contents }, { label: view }] })}
+  host.commit(`${renderTopbar({ crumbs: [...libraryCrumbs(), { label: reader.shortName, href: contents }, { label: view }] })}
     <main class="folio">
       <div class="folio-head"><h1>${esc(view)} · ${esc(reader.shortName)}</h1></div>
       <p>${esc(view)} works on the texts on this device, and none of ${esc(reader.shortName)}’s collections is downloaded yet.</p>
       <p><button class="rule-btn" type="button" id="needs-dl">Download all · ${formatBytes(wireSizeBytes(reader))}</button>
         <a class="muted" href="${contents}">or choose a collection</a></p>
-    </main>`;
+    </main>`);
   let cleanup = wireTopbar({});
   document.getElementById("needs-dl")?.addEventListener("click", () => {
     cleanup();
     cleanup = () => {};
-    void renderAutoInstall(root, readerId, targetHash).then((unwire) => { cleanup = unwire; });
+    void renderAutoInstall(host, readerId, targetHash).then((unwire) => { cleanup = unwire; });
   });
   return () => cleanup();
 }
 
 /** Table of contents for a reader, matching the Library 2-zone editorial desk.
  *  Supports collection-split readers both before and after individual collections are installed. */
-export async function renderReaderContents(root: HTMLElement, readerId: string): Promise<() => void> {
+export async function renderReaderContents(host: ViewHost, readerId: string): Promise<() => void> {
+  const { root } = host;
   const packId = packIdForReader(readerId);
   const catalogReader = findCatalogReader(readerId);
   const installed = isReaderInstalled(readerId);
   const home: ReaderHomeData | null = installed ? await db.call("getReaderHome", { readerId, packId }) : null;
   if (!home && !catalogReader) {
-    root.innerHTML = `${renderTopbar({ crumbs: [...libraryCrumbs(), { label: readerId }] })}
+    host.commit(`${renderTopbar({ crumbs: [...libraryCrumbs(), { label: readerId }] })}
       <main class="folio">
         <div class="folio-head"><h1>Text unavailable</h1></div>
         <p class="muted">“${esc(readerId)}” is not installed locally and could not be found in the catalogue.</p>
         <p><a href="#/">Return to catalogue</a></p>
-      </main>`;
+      </main>`);
     return wireTopbar({});
   }
 
@@ -479,22 +482,6 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
   const readerLangName = home?.langName ?? catalogReader!.language;
   const readerEyebrow = home?.site.eyebrow ?? catalogReader!.eyebrow;
   const readerLede = home?.site.lede ?? "";
-
-  document.title = `${readerName} · Glossa`;
-  const paletteWorks = (catalogReader?.works ?? home?.works.map((w) => ({
-    slug: w.slug,
-    abbr: w.meta.abbr,
-    title: w.meta.title,
-    english: w.meta.english,
-    levels: w.meta.levels,
-  })) ?? []).map((w) => ({
-    slug: w.slug,
-    abbr: w.abbr,
-    title: w.title,
-    english: w.english,
-    levels: w.levels,
-  }));
-  appState.paletteContext = { readerId, works: paletteWorks };
 
   interface DisplayWork {
     slug: string;
@@ -752,7 +739,7 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
   const totalWorksCount = sections.reduce((n, s) => n + s.works.length, 0);
   const totalLemmasCount = home?.vocab.totalLemmas ?? catalogReader?.lemmas ?? 0;
 
-  root.innerHTML = `${renderTopbar({
+  host.commit(`${renderTopbar({
     crumbs: [...libraryCrumbs(), { label: readerShortName }],
     readerId,
     hideReaderNav: !home,
@@ -802,7 +789,23 @@ export async function renderReaderContents(root: HTMLElement, readerId: string):
     <main class="lib-main">
       ${contentsMainHtml}
     </main>
-  </div>`;
+  </div>`);
+
+  document.title = `${readerName} · Glossa`;
+  const paletteWorks = (catalogReader?.works ?? home?.works.map((w) => ({
+    slug: w.slug,
+    abbr: w.meta.abbr,
+    title: w.meta.title,
+    english: w.meta.english,
+    levels: w.meta.levels,
+  })) ?? []).map((w) => ({
+    slug: w.slug,
+    abbr: w.abbr,
+    title: w.title,
+    english: w.english,
+    levels: w.levels,
+  }));
+  appState.paletteContext = { readerId, works: paletteWorks };
 
   // Collection anchor smooth scroll (without altering hash router)
   root.querySelectorAll<HTMLButtonElement>("[data-scroll-col]").forEach((btn) => {

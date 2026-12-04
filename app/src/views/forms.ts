@@ -8,6 +8,7 @@ import type { FormSearchResponse } from "../protocol";
 import { esc, grammarChipTitle, grammarInventoryGroups } from "../render";
 import { appState, libraryCrumbs, packIdForReader } from "../state";
 import { grammarDimension, grammarFeatureLabel, nextVocabStatus, VOCAB_NEW, type VocabStatus } from "../study";
+import type { ViewHost } from "../view-host";
 
 const PAGE_SIZE = 50;
 const CLASS_UPOS: Readonly<Record<string, string[]>> = {
@@ -18,7 +19,8 @@ const CLASS_UPOS: Readonly<Record<string, string[]>> = {
 };
 type WordStatusFilter = "any" | "new" | "learning" | "known";
 
-export async function renderForms(root: HTMLElement, readerId: string, params: URLSearchParams): Promise<() => void> {
+export async function renderForms(host: ViewHost, readerId: string, params: URLSearchParams): Promise<() => void> {
+  const { root } = host;
   const packId = packIdForReader(readerId);
   const [home, inventory] = await Promise.all([
     db.call("getReaderHome", { readerId, packId }),
@@ -38,10 +40,7 @@ export async function renderForms(root: HTMLElement, readerId: string, params: U
   let offset = 0;
   let seq = 0;
 
-  document.title = `Forms · ${home.site.shortName}`;
-  appState.paletteContext = { readerId };
-
-  root.innerHTML = `${renderTopbar({
+  host.commit(`${renderTopbar({
     crumbs: [
       ...libraryCrumbs(),
       { label: home.site.shortName, href: `#/${encodeURIComponent(readerId)}` },
@@ -90,7 +89,10 @@ export async function renderForms(root: HTMLElement, readerId: string, params: U
     </div>
     <div class="fm-actions" id="fm-actions"></div>
     <div id="fm-results"></div>
-  </main>`;
+  </main>`);
+
+  document.title = `Forms · ${home.site.shortName}`;
+  appState.paletteContext = { readerId };
 
   (document.getElementById("fm-class") as HTMLSelectElement).value = classFilter;
   (document.getElementById("fm-words") as HTMLSelectElement).value = wordStatus;

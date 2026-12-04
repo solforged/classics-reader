@@ -19,6 +19,7 @@ import {
   VOCAB_NEW,
   type VocabStatus,
 } from "../study";
+import type { ViewHost } from "../view-host";
 
 const CLASS_UPOS: Readonly<Record<string, readonly string[]>> = {
   verb: ["VERB", "AUX"],
@@ -38,15 +39,13 @@ function downloadCsv(name: string, rows: string[][]): void {
   URL.revokeObjectURL(url);
 }
 
-export async function renderMyWords(root: HTMLElement, readerId: string): Promise<() => void> {
+export async function renderMyWords(host: ViewHost, readerId: string): Promise<() => void> {
+  const { root } = host;
   const packId = packIdForReader(readerId);
   const data = await db.call("getMyWords", { readerId });
   const pack = await loadLanguagePack(packId || data.langCode);
   const featureLabel = (key: string) => grammarFeatureLabel(key, (m) => pack.describeMorph(m)) || key;
   const dirAttr = data.langDir ? ` dir="${data.langDir}"` : "";
-
-  document.title = `My words · ${data.site.shortName}`;
-  appState.paletteContext = { readerId };
 
   let statusFilter: "learning" | "known" | "looked" | "all" = data.words.some((w) => w.status === VOCAB_LEARNING) ? "learning" : "all";
   let workFilter = "";
@@ -55,7 +54,7 @@ export async function renderMyWords(root: HTMLElement, readerId: string): Promis
   let query = "";
   let wordsShown = PAGE_SIZE;
 
-  root.innerHTML = `${renderTopbar({
+  host.commit(`${renderTopbar({
     crumbs: [
       ...libraryCrumbs(),
       { label: data.site.shortName, href: `#/${encodeURIComponent(readerId)}` },
@@ -112,7 +111,10 @@ export async function renderMyWords(root: HTMLElement, readerId: string): Promis
       <p class="lang-heading">Review cards <span class="faint" id="mw-cards-count"></span></p>
       <div id="mw-cards"></div>
     </section>
-  </main>`;
+  </main>`);
+
+  document.title = `My words · ${data.site.shortName}`;
+  appState.paletteContext = { readerId };
 
   const summaryEl = document.getElementById("mw-summary")!;
   const grammarEl = document.getElementById("mw-grammar")!;

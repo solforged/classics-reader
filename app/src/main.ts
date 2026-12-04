@@ -13,6 +13,7 @@ import {
   isWorkInstalled,
   syncInstalled,
 } from "./state";
+import { type CommitOptions, type ManuscriptSpec, StaleRoute, type ViewHost } from "./view-host";
 import { renderAutoInstall, renderLibrary, renderNeedsDownload, renderReaderContents } from "./views/library";
 
 /** The reader views that need its texts on the device, by route segment. */
@@ -35,19 +36,40 @@ function parseHash(): { path: string; params: URLSearchParams } {
   return { path, params };
 }
 
-async function renderRoute(): Promise<void> {
-  const seq = ++routeSeq;
-  activeCleanup?.();
-  activeCleanup = null;
-  document.body.className = "";
-  clearManuscriptAttrs();
-
-  const { path, params } = parseHash();
+/** Puts `html` on screen in one synchronous step: new markup, body classes, manuscript attributes and scroll. */
+function swapIn(path: string, html: string, options: CommitOptions): void {
+  const ms = options.manuscript;
+  document.body.className = options.bodyClass ?? "";
+  if (ms) applyManuscriptAttrs(ms.readerId, ms.collectionId, ms.workSlug);
+  else clearManuscriptAttrs();
+  root.innerHTML = html;
   if (path !== renderedPath) {
     renderedPath = path;
     window.scrollTo(0, 0);
   }
+}
+
+async function renderRoute(): Promise<void> {
+  const seq = ++routeSeq;
+  activeCleanup?.();
+  activeCleanup = null;
+
+  const { path, params } = parseHash();
   const segs = path.split("/").filter(Boolean).map(decodeURIComponent);
+  let committed = false;
+  /** The outgoing view stays untouched until a view commits its markup; a superseded route never does. */
+  const hostFor = (manuscript?: ManuscriptSpec): ViewHost => ({
+    root,
+    commit(html, options = {}) {
+      if (seq !== routeSeq) throw new StaleRoute();
+      if (committed) {
+        root.innerHTML = html;
+        return;
+      }
+      committed = true;
+      swapIn(path, html, { ...options, manuscript: options.manuscript ?? manuscript });
+    },
+  });
   const finish = (cleanup: (() => void) | null) => {
     if (seq !== routeSeq) cleanup?.();
     else activeCleanup = cleanup;
@@ -55,13 +77,13 @@ async function renderRoute(): Promise<void> {
 
   try {
     if (!segs.length) {
-      finish(await renderLibrary(root, params.get("section")));
+      finish(await renderLibrary(hostFor(), params.get("section")));
       return;
     }
     if (segs[0] === "review") {
       const { renderGlobalReview } = await import("./views/study");
       if (seq !== routeSeq) return;
-      finish(await renderGlobalReview(root));
+      finish(await renderGlobalReview(hostFor()));
       return;
     }
     let readerId = segs[0]!;
@@ -74,17 +96,17 @@ async function renderRoute(): Promise<void> {
 
     const catReader = findCatalogReader(readerId);
     const isSplit = Boolean(catReader?.collections?.length);
+    const indexMs: ManuscriptSpec = { readerId, collectionId: "index" };
 
     // Reader contents (#/<reader>) opens directly for collection-split readers even before downloading any part.
     if (segs.length === 1) {
       if (!isReaderInstalled(readerId) && !isSplit) {
-        finish(await renderAutoInstall(root, readerId, location.hash));
+        finish(await renderAutoInstall(hostFor(), readerId, location.hash));
         return;
       }
       await ensureManuscriptCss(readerId);
       if (seq !== routeSeq) return;
-      applyManuscriptAttrs(readerId, "index");
-      finish(await renderReaderContents(root, readerId));
+      finish(await renderReaderContents(hostFor(indexMs), readerId));
       return;
     }
 
@@ -92,7 +114,7 @@ async function renderRoute(): Promise<void> {
     if (segs[1] === "read" && segs[2]) {
       const workSlug = segs[2];
       if (!isWorkInstalled(readerId, workSlug)) {
-        finish(await renderAutoInstall(root, readerId, location.hash, workSlug));
+        finish(await renderAutoInstall(hostFor(), readerId, location.hash, workSlug));
         return;
       }
       const [, { renderWorkView }] = await Promise.all([
@@ -101,8 +123,8 @@ async function renderRoute(): Promise<void> {
       ]);
       if (seq !== routeSeq) return;
       const initialCol = findCollectionForWork(catReader, workSlug)?.id;
-      applyManuscriptAttrs(readerId, initialCol, workSlug);
-      finish(await renderWorkView(root, readerId, workSlug, params.get("cite") ?? undefined, params.get("w") ?? undefined));
+      const host = hostFor({ readerId, collectionId: initialCol, workSlug });
+      finish(await renderWorkView(host, readerId, workSlug, params.get("cite") ?? undefined, params.get("w") ?? undefined));
       return;
     }
 
@@ -110,61 +132,61 @@ async function renderRoute(): Promise<void> {
     if (!isReaderInstalled(readerId)) {
       if (isSplit) {
         const view = REFERENCE_VIEWS[segs[1]!] ?? "Lexicon";
-        finish(renderNeedsDownload(root, readerId, location.hash, view));
+        finish(renderNeedsDownload(hostFor(), readerId, location.hash, view));
         return;
       }
-      finish(await renderAutoInstall(root, readerId, location.hash));
+      finish(await renderAutoInstall(hostFor(), readerId, location.hash));
       return;
     }
 
     await ensureManuscriptCss(readerId);
     if (seq !== routeSeq) return;
-    applyManuscriptAttrs(readerId, "index");
+    const host = hostFor(indexMs);
 
     if (segs[1] === "lexicon") {
       const { renderLexicon } = await import("./views/reference");
       if (seq !== routeSeq) return;
-      finish(await renderLexicon(root, readerId, params.get("q") ?? ""));
+      finish(await renderLexicon(host, readerId, params.get("q") ?? ""));
       return;
     }
     if (segs[1] === "lemma" && segs[2]) {
       const { renderLemmaDetail } = await import("./views/reference");
       if (seq !== routeSeq) return;
-      finish(await renderLemmaDetail(root, readerId, Number(segs[2])));
+      finish(await renderLemmaDetail(host, readerId, Number(segs[2])));
       return;
     }
     if (segs[1] === "search") {
       const { renderSearch } = await import("./views/reference");
       if (seq !== routeSeq) return;
-      finish(await renderSearch(root, readerId, params.get("q") ?? ""));
+      finish(await renderSearch(host, readerId, params.get("q") ?? ""));
       return;
     }
     if (segs[1] === "study") {
       const { renderStudyRoom } = await import("./views/study");
       if (seq !== routeSeq) return;
-      finish(await renderStudyRoom(root, readerId, params.get("tab") ?? undefined, params.getAll("g")));
+      finish(await renderStudyRoom(host, readerId, params.get("tab") ?? undefined, params.getAll("g")));
       return;
     }
     if (segs[1] === "words") {
       const { renderMyWords } = await import("./views/words");
       if (seq !== routeSeq) return;
-      finish(await renderMyWords(root, readerId));
+      finish(await renderMyWords(host, readerId));
       return;
     }
     if (segs[1] === "forms") {
       const { renderForms } = await import("./views/forms");
       if (seq !== routeSeq) return;
-      finish(await renderForms(root, readerId, params));
+      finish(await renderForms(host, readerId, params));
       return;
     }
-    finish(await renderLibrary(root, null));
+    finish(await renderLibrary(host, null));
   } catch (err) {
     if (seq !== routeSeq) return;
-    root.innerHTML = `<main class="folio">
+    swapIn(path, `<main class="folio">
       <div class="folio-head"><h1>Unable to open view</h1></div>
       <p class="muted">${esc(err instanceof Error ? err.message : String(err))}</p>
       <p><a href="#/">Return to catalogue</a></p>
-    </main>`;
+    </main>`, {});
   }
 }
 
