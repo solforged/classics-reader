@@ -1,4 +1,5 @@
 // Library catalogue (2-zone editorial desk with seamless on-click install) and multi-work Reader Contents view.
+import { formatCite, type CiteWork } from "../../../src/lib/cite";
 import type { CatalogCollection, CatalogReader, CatalogShelf } from "../../../src/lib/pack-codec";
 import { openStorageModal, renderTopbar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
@@ -87,9 +88,12 @@ function byIndexHeading<T extends { group?: string }>(cols: readonly T[]): [stri
   return cols.every((c) => c.group) ? [...Map.groupBy(cols, (c) => c.group!)] : [["", [...cols]]];
 }
 
-/** Where Continue reading resumes: "Start" while the reader has not got past the first row (a title row's "t"). */
-const resumeLabel = (p: Pick<ProgressRecord, "lastCite" | "furthestOrd">): string =>
-  p.furthestOrd > 0 ? p.lastCite : "Start";
+/**
+ * Where Continue reading resumes, cited as its work cites it ("Vsp 11", "Aen. 1.742"); "Start" while the reader has not
+ * got past the first row (a title row's "t"). Without the work (gone from the catalogue) the bare cite is all there is.
+ */
+const resumeLabel = (p: Pick<ProgressRecord, "lastCite" | "furthestOrd">, work: CiteWork | undefined): string =>
+  p.furthestOrd > 0 ? (work ? formatCite(work, p.lastCite) : p.lastCite) : "Start";
 
 /** The download bar under a catalogue card, shown, and the progress callback that fills it. */
 function cardProgress(slot: HTMLElement | null): (p: InstallProgress) => void {
@@ -181,7 +185,7 @@ export async function renderLibrary(host: ViewHost, initialSection: string | nul
               <span class="ribbon-title">${esc(title)}</span>
               ${cat ? `<span class="ribbon-sub">${esc(cat.language)}</span>` : ""}
             </span>
-            <span class="ribbon-cite">${esc(resumeLabel(p))} →</span>
+            <span class="ribbon-cite">${esc(resumeLabel(p, w))} →</span>
           </a></li>`;
         }).join("")}
       </ul>`
@@ -596,7 +600,7 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
     ? recentWorks.map((w) => ({
       title: compactWorkTitle(w.meta.title, w.meta.english),
       href: `#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(w.slug)}?cite=${encodeURIComponent(w.progress!.lastCite)}`,
-      right: `${resumeLabel(w.progress!)} →`,
+      right: `${resumeLabel(w.progress!, { slug: w.slug, abbr: w.meta.abbr, levels: w.meta.levels })} →`,
     }))
     : (firstInstalledWork
       ? [{
@@ -654,7 +658,7 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
             const title = w ? compactWorkTitle(w.meta.title, w.meta.english) : b.workSlug;
             return `<li><a class="ribbon-link" href="#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(b.workSlug)}?cite=${encodeURIComponent(b.cite)}">
               <span class="ribbon-title">${esc(title)}</span>
-              <span class="ribbon-cite">${esc(b.cite)} →</span>
+              <span class="ribbon-cite">${esc(w ? formatCite({ slug: w.slug, abbr: w.meta.abbr, levels: w.meta.levels }, b.cite) : b.cite)} →</span>
             </a></li>`;
           }).join("")}
         </ul>
