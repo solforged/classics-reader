@@ -33,6 +33,7 @@ import { Wiktionary } from "../../../scripts/core/wiktionary";
 import { clementineRows, JOINED, PARTIAL, RENUMBER } from "../alignment";
 import { BOOKS } from "../books";
 import { CACHE, CLEMENTINE_DATA, WIKTIONARY } from "../fetch";
+import { kaikkiDump } from "../../../scripts/core/fetch";
 import { lemmaOf, lemmaSpellings, RULES } from "../latin";
 import { formatClementine, type ClementineVerse } from "../lib/clementine";
 import { parseVpl } from "../lib/vpl";
@@ -114,7 +115,7 @@ interface WiktionaryLinks {
 async function wiktionaryLinks(keys: ReadonlySet<string>): Promise<WiktionaryLinks> {
   const links: WiktionaryLinks = { words: new Set(), lemmas: new Map(), alt: new Map(), form: new Map() };
   const plain = (word: string) => word.normalize("NFD").replace(/\p{M}/gu, "").normalize("NFC");
-  for await (const entry of scanKaikki<KaikkiEntry>(join(CACHE, "kaikki.jsonl"), "Latin", fold, keys)) {
+  for await (const entry of scanKaikki<KaikkiEntry>(kaikkiDump("Latin"), "Latin", fold, keys)) {
     const key = fold(entry.word);
     links.words.add(key);
     for (const sense of entry.senses ?? []) {

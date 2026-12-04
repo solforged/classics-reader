@@ -80,6 +80,13 @@ export interface PinnedSources {
 
 export const cacheDir = (reader: string): string => join(ROOT, ".cache", "sources", reader);
 
+/**
+ * Where kaikki.org's dump of a language's entries is kept (.cache/sources/kaikki/latin.jsonl): one copy per language,
+ * whichever readers rewrite their extracts from it. Not pinned: kaikki republishes the dumps weekly.
+ */
+export const kaikkiDump = (language: string): string =>
+  join(ROOT, ".cache", "sources", "kaikki", `${language.toLowerCase().replaceAll(" ", "-")}.jsonl`);
+
 /** Where Project Gutenberg's files also are while its main site is down (gutenberg.pglaf.org keeps the old layout). */
 export function gutenbergMirrors(url: string): string[] {
   const old = /^https:\/\/www\.gutenberg\.org\/files\/(\d+)\/(.*)$/u.exec(url);
@@ -280,11 +287,9 @@ export interface WiktionaryExtract {
   path: string;
   /** Its pinned SHA-256. */
   sha: string;
-  /** kaikki.org's dump of the language, and the language's name in it ("Gothic"). */
+  /** kaikki.org's dump of the language, and the language's name in it ("Gothic"), which also names its cache file. */
   url: string;
   language: string;
-  /** The dump's name in the reader's cache, for a reader that keeps extracts of two languages (default kaikki.jsonl). */
-  dump?: string;
   fold: (word: string) => string;
   /** The keys (fold) of the words to keep: the text's lemmas. */
   keys: () => Promise<ReadonlySet<string>>;
@@ -301,9 +306,9 @@ interface RawEntry {
 }
 
 /**
- * With `rewrite`, streams kaikki's current dump into the cache (it is not pinned: kaikki republishes it weekly) and
- * rewrites the extract from it: the entries of words whose word folds to a lemma of the text, with the fields
- * scripts/core/wiktionary.ts reads. Otherwise checks the extract against its pin.
+ * With `rewrite`, streams kaikki's current dump into the cache (`kaikkiDump`) and rewrites the extract from it: the
+ * entries of words whose word folds to a lemma of the text, with the fields scripts/core/wiktionary.ts reads.
+ * Otherwise checks the extract against its pin.
  */
 export async function keepWiktionary(extract: WiktionaryExtract, rewrite: boolean, force: boolean): Promise<void> {
   const name = extract.path.slice(ROOT.length + 1);
@@ -313,10 +318,10 @@ export async function keepWiktionary(extract: WiktionaryExtract, rewrite: boolea
     console.log(`checked ${name}`);
     return;
   }
-  const dump = join(cacheDir(extract.reader), extract.dump ?? "kaikki.jsonl");
+  const dump = kaikkiDump(extract.language);
   if (force || !await exists(dump)) {
     const size = await downloadToFile(dump, extract.url, { reader: extract.reader });
-    console.log(`fetched ${extract.reader}/${extract.dump ?? "kaikki.jsonl"} (${size.toLocaleString()} bytes)`);
+    console.log(`fetched ${dump.slice(ROOT.length + 1)} (${size.toLocaleString()} bytes)`);
   }
   const entries: RawEntry[] = [];
   for await (const raw of scanKaikki<RawEntry>(dump, extract.language, extract.fold, await extract.keys())) {

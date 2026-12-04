@@ -31,8 +31,7 @@ if (import.meta.main) {
     keys: async () => new Set((await tags()).map((part) => pack.fold(spelling(part.lemma, part.morph.split(" ")[0]!)))),
   }, kaikki, force);
   await keepWiktionary({
-    reader: "spanish", path: WIKTIONARY_ES, sha: WIKTIONARY_ES_SHA, url: KAIKKI_ES_URL, language: "Spanish",
-    dump: "kaikki-es.jsonl", fold: pack.fold,
+    reader: "spanish", path: WIKTIONARY_ES, sha: WIKTIONARY_ES_SHA, url: KAIKKI_ES_URL, language: "Spanish", fold: pack.fold,
     keys: async () => new Set((await tags()).map((part) => pack.fold(part.modern))),
   }, kaikki, force);
 }
