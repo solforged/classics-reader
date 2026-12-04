@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { loadLanguagePack } from "../../app/src/packs";
-import { pack } from "../../packs/fra";
+import { GLOSSARY_ID, pack } from "../../packs/fra";
 import { AnalysisTable } from "../../scripts/core/analyses";
 import { dict, glosses, pieces } from "./words";
 
@@ -13,7 +13,7 @@ test("loads French by id and BCP 47 code and keeps search looser than lookup", a
   expect(pack.fold("côte")).not.toBe(pack.fold("cote"));
   expect(pack.searchKey("MŒURS D’ÉPOQUE")).toBe("moeurs d'epoque");
   expect(glosses.get(pack.fold("MŒURS"))).toBe("customs, ways of life");
-  const dictionary = pack.dictionaries[0]!;
+  const dictionary = pack.dictionaries.find((d) => d.id === GLOSSARY_ID)!;
   expect(dict.get(pack.fold("S'APPROPRIER"))?.entries[dictionary.id]?.[0]?.head).toBe("s’approprier");
 });
 
