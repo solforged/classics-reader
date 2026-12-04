@@ -20,11 +20,12 @@ function walkRelativeFiles(root: string, rel = ""): string[] {
 }
 
 /** Excluded from eager SW install precache (still served & cached on first use via SW cache-first `/assets/`).
- *  Drops unused sqlite-wasm worker stubs and rare/corpus-specific font subsets from first-visit install. */
+ *  Drops unused sqlite-wasm worker stubs, rare/corpus-specific font subsets, and the fontsource EB Garamond
+ *  Latin subset, which the local Latin/Cyrillic faces declared after it in app.css always shadow. */
 const SKIP_PRECACHE_RE = new RegExp([
   "(?:^|/)sqlite3-(?:worker1|opfs-async-proxy)-",
   "(?:^|/)(?:im-fell-english|uncial-antiqua|tiro-devanagari-sanskrit|amiri|reem-kufi|cinzel|Junicode|Monomakh-Regular|NotoSansGothic)-",
-  "(?:^|/)eb-garamond-(?:latin-ext|greek|greek-ext|cyrillic|cyrillic-ext|vietnamese)-",
+  "(?:^|/)eb-garamond-(?:latin|latin-ext|greek|greek-ext|cyrillic|cyrillic-ext|vietnamese)-",
 ].join("|"), "i");
 
 /** Stamps a build-unique CACHE_NAME and precache asset list into dist/app/sw.js so offline relaunch
