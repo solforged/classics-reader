@@ -168,4 +168,149 @@ export const GLOSSARY: readonly GlossaryItem[] = [
     pos: "noun",
     gloss: "Plataeans: the inhabitants of Plataea in Boeotia, site of the decisive 479 BCE Greek victory over the Persians",
   },
+  {
+    head: "confarreatio",
+    pos: "noun",
+    gloss: "(Roman law) confarreatio: the oldest patrician form of Roman marriage, sealed by sharing a sacred spelt cake (far) before the hearth and the pontiffs",
+  },
+  {
+    head: "diffarreatio",
+    pos: "noun",
+    gloss: "(Roman law) diffarreatio: the solemn counter-ceremony that dissolved a marriage contracted by confarreatio, reversing its sacred rite",
+  },
+  {
+    head: "coemptio",
+    pos: "noun",
+    gloss: "(Roman law) coemptio: marriage by symbolic purchase before witnesses and a scale-holder (libripens), transferring the wife into the husband’s manus",
+  },
+  {
+    head: "usus",
+    pos: "noun",
+    gloss: "(Roman law) usus: acquisition of marital authority (manus) or ownership through uninterrupted possession for a year",
+  },
+  {
+    head: "manus",
+    pos: "noun",
+    gloss: "(Roman law) manus (“hand”): the legal and religious power a husband held over a wife who had passed out of her father’s hearth and into his family",
+  },
+  {
+    head: "pater",
+    pos: "noun",
+    gloss: "(Latin) pater: for Fustel, originally a title of religious dignity and authority (“lord, priest of the hearth”) rather than merely biological fatherhood",
+  },
+  {
+    head: "materfamilias",
+    pos: "noun",
+    gloss: "(Latin) materfamilias: the lawfully wedded wife initiated into the husband’s domestic cult, sharing with the paterfamilias in the rites of the hearth",
+  },
+  {
+    head: "familia",
+    pos: "noun",
+    gloss: "(Latin) familia: in Roman usage, the entire household—persons, hearth, tomb, slaves, clients, and estate—united under a single paterfamilias",
+  },
+  {
+    head: "cognatio",
+    pos: "noun",
+    gloss: "(Roman law) cognatio: kinship by blood alone (through either men or women), which archaic law did not recognize as legal kinship apart from agnation",
+  },
+  {
+    head: "patruus",
+    pos: "noun",
+    gloss: "(Latin) patruus: paternal uncle (father’s brother), an agnate standing in the same domestic cult, sharply distinguished in Roman law from the maternal uncle (avunculus)",
+  },
+  {
+    head: "spurius",
+    pos: "adjective",
+    gloss: "(Roman law) spurius: an illegitimate child born outside religious marriage, who had no legal father, no hearth, and no place in the paternal line",
+  },
+  {
+    head: "concubinat",
+    pos: "noun",
+    gloss: "concubinage: a lasting union without religious marriage rites, giving the woman no share in the domestic cult and her children no agnatic standing",
+  },
+  {
+    head: "gentilis",
+    pos: "noun",
+    gloss: "(Roman law) gentilis (plural gentiles): a member of the same gens, sharing its name, common ancestral sacrifices (sacra), tomb, and right of inheritance",
+  },
+  {
+    head: "gentiles",
+    pos: "noun",
+    gloss: "(Roman law) gentiles: fellow members of a Roman gens, eligible to inherit in default of closer agnates",
+  },
+  {
+    head: "sacra",
+    pos: "noun",
+    gloss: "(Latin) sacra (sacra privata / gentilicia): the hereditary religious rites and ancestral sacrifices attached to a family or gens and transmitted with its estate",
+  },
+  {
+    head: "sacer",
+    pos: "adjective",
+    gloss: "(Roman law) sacer (“devoted to the gods, accursed”): the archaic sanction (sacer esto) placing a grave offender outside human protection and forfeit to the gods",
+  },
+  {
+    head: "consortes",
+    pos: "noun",
+    gloss: "(Roman law) consortes (“co-sharers of the lot”): brothers who kept their father’s estate undivided in common after his death",
+  },
+  {
+    head: "libripens",
+    pos: "noun",
+    gloss: "(Roman law) libripens: the scale-holder who weighed the bronze in solemn Roman transactions per aes et libram (mancipation, coemptio, early wills)",
+  },
+  {
+    head: "Institutes",
+    pos: "noun",
+    gloss: "Institutes (Institutiones): the elementary Roman legal textbooks of Gaius (2nd century CE) and Emperor Justinian (533 CE)",
+  },
+  {
+    head: "sapinda",
+    pos: "noun",
+    gloss: "(Sanskrit, Hindu law) sapiṇḍa: kin within three generations who offer the funerary rice-ball (piṇḍa) to the same ancestors—Fustel’s Indian parallel to Roman agnates",
+  },
+  {
+    head: "samanodaca",
+    pos: "noun",
+    gloss: "(Sanskrit, Hindu law) samānodaka: remoter patrilineal kin united by the common offering of water (udaka) to distant ancestors, analogous to Roman gentiles",
+  },
+  {
+    head: "foyer-maître",
+    pos: "noun",
+    gloss: "master-hearth: Fustel’s rendering of Greek ἑστία δέσποινα (and Latin Lar pater), the domestic hearth revered as sovereign lord of the house",
+  },
+  {
+    head: "mitoyenneté",
+    pos: "noun",
+    gloss: "party-wall co-ownership: shared ownership of a boundary wall between neighbors—strictly forbidden in antiquity by the sacred boundary strip separating every house",
+  },
+  {
+    head: "cousin-germain",
+    pos: "noun",
+    gloss: "first cousin (19th-century hyphenated spelling of cousin germain)",
+  },
+  {
+    head: "sabin",
+    pos: "adjective",
+    gloss: "Sabine: of the Sabines, an ancient Italic people closely linked with early Rome",
+  },
+  {
+    head: "Scipions",
+    pos: "noun",
+    gloss: "the Scipios (Cornelii Scipiones): the famous patrician branch of the gens Cornelia used by Fustel in II.5 to illustrate Roman agnation",
+  },
+  {
+    head: "I",
+    pos: "numeral",
+    gloss: "Roman numeral I (first numbered division)",
+  },
+  {
+    head: "II",
+    pos: "numeral",
+    gloss: "Roman numeral II (second numbered division)",
+  },
+  {
+    head: "III",
+    pos: "numeral",
+    gloss: "Roman numeral III (third numbered division)",
+  },
 ];

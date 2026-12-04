@@ -56,8 +56,27 @@ describe("fustel corpus integrity", () => {
       lemma: "impiété",
       morph: "NOUN Gender=Fem|Number=Sing",
     });
+    expect(repairWord({ form: "bût", lemma: "être", upos: "VERB", morph: "VERB Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin" })).toEqual({
+      lemma: "boire",
+      morph: "VERB Mood=Sub|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin",
+    });
+    expect(repairWord({ form: "vînt", lemma: "uînt", upos: "VERB", morph: "VERB Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin" })).toEqual({
+      lemma: "venir",
+      morph: "VERB Mood=Sub|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin",
+    });
+    expect(repairWord({ form: "très-clairement", lemma: "très-clairement", upos: "ADV", morph: "ADV" })).toEqual({
+      lemma: "clairement",
+      morph: "ADV",
+    });
+    expect(repairWord({ form: "état", lemma: "êtare", upos: "AUX", morph: "AUX" })).toEqual({
+      lemma: "état",
+      morph: "NOUN Gender=Masc|Number=Sing",
+    });
     expect(modernKey("complétement")).toBe("complètement");
     expect(modernKey("privilége")).toBe("privilège");
+    expect(modernKey("cortége")).toBe("cortège");
+    expect(modernKey("sacrilége")).toBe("sacrilège");
+    expect(modernKey("emblême")).toBe("emblème");
     expect(modernKey("poëte")).toBe("poète");
   });
 });
