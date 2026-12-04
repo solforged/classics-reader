@@ -1,5 +1,5 @@
 // Builds a reader of prose that UDPipe 2 tagged, vendored as CoNLL-U (scripts/core/conllu.ts): the Russian readers
-// (Bogdanov, Mikhailovsky, Tkachev, Klyuchevsky) and the German ones (Conservative Revolution, scholarship, Faust). Each
+// (Russian Radical Thought, Klyuchevsky) and the German ones (Conservative Revolution, scholarship, Faust). Each
 // reader's build gives it the rows of its works (from its own source format, matched against the CoNLL-U) and the
 // places where UDPipe's lemmas or its own spelling need repair. This builder shows each word through the language's
 // pack, collects the lemmas, looks them up in the language's Wiktionary extract and the reader's glossary, checks that
@@ -40,7 +40,7 @@ export interface UdpipeReader {
   glossary: readonly GlossaryItem[];
   /** Minimum share of common words (not names or foreign words) with a dictionary entry. */
   minCoverage: number;
-  /** Repairs UDPipe's lemma and morphology of a word; the lemma is shown as given. */
+  /** Repairs UDPipe's lemma and morphology of a word; the lemma is shown as given. `Words.repairing` gives a collection its own. */
   repair?: (word: Token) => Repaired;
   /**
    * The folded keys to look a lemma up under in Wiktionary, in order: the lemma's own, then its older or poetic
@@ -57,6 +57,11 @@ export interface Words {
   surface(surface: Surface, table: AnalysisTable): Piece;
   /** A paragraph's pieces: its sentences, a space between them and between tokens that are not joined. */
   pieces(sentences: readonly Sentence[], table: AnalysisTable): Piece[];
+  /**
+   * Words that repair with `repair` instead of the reader's, for the works of one collection of a reader whose
+   * collections need different repairs. They note their lemmas in the same table as these.
+   */
+  repairing(repair: (word: Token) => Repaired): Words;
 }
 
 /** The text pieces of a row with neighbouring plain strings joined. */
@@ -113,45 +118,48 @@ export async function buildUdpipeReader(reader: UdpipeReader): Promise<void> {
   const isForeign = (lemma: string, upos: string, feats: ReturnType<typeof parseMorph>["feats"]): boolean =>
     upos === "X" || Boolean(feats.Foreign?.includes("Yes")) || !letters.test(lemma);
 
-  const surface = (surf: Surface, table: AnalysisTable): Piece => {
-    if (!surf.words.length) return surf.form;
-    const isMulti = surf.words.length > 1;
-    const ids = surf.words.map((w) => {
-      const { lemma, morph } = reader.repair?.(w) ?? w;
-      if (!labelled.has(morph)) {
-        pack.describeMorph(morph); // Fails fast on any unlabelled UD feature or value.
-        labelled.add(morph);
+  const wordsRepairedBy = (repair: UdpipeReader["repair"]): Words => {
+    const surface = (surf: Surface, table: AnalysisTable): Piece => {
+      if (!surf.words.length) return surf.form;
+      const isMulti = surf.words.length > 1;
+      const ids = surf.words.map((w) => {
+        const { lemma, morph } = repair?.(w) ?? w;
+        if (!labelled.has(morph)) {
+          pack.describeMorph(morph); // Fails fast on any unlabelled UD feature or value.
+          labelled.add(morph);
+        }
+        const key = pack.fold(lemma);
+        const { upos, feats } = parseMorph(morph);
+        const name = upos === "PROPN";
+        const foreign = isForeign(lemma, upos, feats);
+        const cur = lemmas.get(key);
+        if (cur) {
+          cur.tokens++;
+          cur.name &&= name;
+          cur.foreign &&= foreign;
+        } else {
+          lemmas.set(key, { lemma, name, foreign, tokens: 1 });
+        }
+        return table.add(isMulti ? [lemma, morph, "e", w.form] : [lemma, morph, "e"]);
+      });
+      return [surf.form, ids];
+    };
+    const pieces = (sentences: readonly Sentence[], table: AnalysisTable): Piece[] => {
+      const out: Piece[] = [];
+      for (let s = 0; s < sentences.length; s++) {
+        if (s > 0) out.push(" ");
+        const surfaces = sentences[s]!.surfaces;
+        for (let i = 0; i < surfaces.length; i++) {
+          out.push(surface(surfaces[i]!, table));
+          if (i < surfaces.length - 1 && surfaces[i]!.spaceAfter) out.push(" ");
+        }
       }
-      const key = pack.fold(lemma);
-      const { upos, feats } = parseMorph(morph);
-      const name = upos === "PROPN";
-      const foreign = isForeign(lemma, upos, feats);
-      const cur = lemmas.get(key);
-      if (cur) {
-        cur.tokens++;
-        cur.name &&= name;
-        cur.foreign &&= foreign;
-      } else {
-        lemmas.set(key, { lemma, name, foreign, tokens: 1 });
-      }
-      return table.add(isMulti ? [lemma, morph, "e", w.form] : [lemma, morph, "e"]);
-    });
-    return [surf.form, ids];
-  };
-  const pieces = (sentences: readonly Sentence[], table: AnalysisTable): Piece[] => {
-    const out: Piece[] = [];
-    for (let s = 0; s < sentences.length; s++) {
-      if (s > 0) out.push(" ");
-      const surfaces = sentences[s]!.surfaces;
-      for (let i = 0; i < surfaces.length; i++) {
-        out.push(surface(surfaces[i]!, table));
-        if (i < surfaces.length - 1 && surfaces[i]!.spaceAfter) out.push(" ");
-      }
-    }
-    return mergeStrings(out);
+      return mergeStrings(out);
+    };
+    return { surface, pieces, repairing: wordsRepairedBy };
   };
 
-  const works = await reader.works({ surface, pieces });
+  const works = await reader.works(wordsRepairedBy(reader.repair));
 
   const records = new Map<string, DictHit>();
   const coverage = { wikt: 0, glossary: 0, none: 0 };
