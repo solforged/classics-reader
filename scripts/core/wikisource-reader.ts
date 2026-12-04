@@ -1,8 +1,10 @@
-// A reader of Russian prose from pinned Wikisource pages, one page per work: Tkachev's articles and Klyuchevsky's
-// lectures, whose corpus.ts give this their works, pinned data and glossary, and whose fetch.ts, tools/tag.ts and build.ts
-// call fetchWikisourceReader, tagWikisourceReader and buildWikisourceReader.
+// A reader of Russian prose from pinned Wikisource pages, one page per work: Klyuchevsky's lectures, whose corpus.ts
+// gives this its works, pinned data and glossary, and whose fetch.ts, tools/tag.ts and build.ts call
+// fetchWikisourceReader, tagWikisourceReader and buildWikisourceReader. A collection of a larger reader (Tkachev's
+// articles in corpora/russian-radicals) gives its corpus.ts the same works and pinned data without a glossary, and the
+// reader's build.ts, fetch.ts and tools/tag.ts call wikisourceWorks, checkWikisource, wikisourceKeys and tagWikisourceReader.
 //
-// Per reader, under corpora/<id>/data/:
+// Per reader or collection, under its directory's data/:
 //   conllu/<slug>.conllu  UDPipe 2 tagging of the work's paragraphs (tools/tag.ts), pinned in sources.ts
 //   en/<slug>.tsv         the English: headings keyed h1, h2, … and rows keyed by their number in the work
 //   notes.tsv             `<slug>:fn<k>`, the author's k-th footnote in the work, in English; `<slug>:<row>`, a
@@ -13,12 +15,13 @@
 // for slips the text shows) and site.ts; run tools/tag.ts <slug> and pin the CoNLL-U; write en/<slug>.tsv and any
 // notes; run `fetch.ts --kaikki` and pin the new extract (packs/rus/build/wiktionary.ts); then build. The build names
 // whatever is missing.
-import { join } from "node:path";
+import { join, relative } from "node:path";
 import type { ReaderSite } from "../../src/sites/types";
 import { chunkSection } from "./chunks";
 import { cacheDir, fetchPinned } from "./fetch";
 import type { GlossaryItem } from "./glossary";
 import { esc } from "./html";
+import { ROOT } from "./outputs";
 import { readPinned } from "./pins";
 import { parseTsvMap } from "./source-tsv";
 import type { Row, SourceUnit, TextUnit, Work } from "./types";
@@ -35,41 +38,49 @@ export interface WikisourceWork {
   fixes?: readonly (readonly [string, string])[];
 }
 
-export interface WikisourceReader {
-  site: ReaderSite;
+/** A set of works from Wikisource pages: a whole reader, or a collection of one. */
+export interface WikisourceCollection {
+  /** The reader's id, and the works its site lists, which must include these. */
+  site: Pick<ReaderSite, "id" | "works">;
+  /** The collection's id when the reader has several: its pages are cached under <collection>/ . */
+  collection?: string;
   language: UdpipeLanguage;
-  /** The reader's corpus directory (corpora/<id>). */
+  /** The corpus directory of the reader or collection. */
   dir: string;
   works: readonly WikisourceWork[];
   /** Cache path → [URL, SHA-256]. */
   sources: Readonly<Record<string, readonly [string, string]>>;
   /** Work slug → SHA-256 of data/conllu/<slug>.conllu. */
   conllu: Readonly<Record<string, string>>;
-  glossary: readonly GlossaryItem[];
   /** UDPipe lemma → the lemma meant, where the tagger lemmatizes a word wrongly. */
   lemmaAliases?: Readonly<Record<string, string>>;
-  /** Minimum share of common words (not names or foreign words) with a dictionary entry. */
-  minCoverage: number;
   /** Notes HTML for the author's footnotes and the translator's, by kind. */
   noteHtml?: (en: string, kind: "author" | "translator") => string;
 }
 
+export interface WikisourceReader extends WikisourceCollection {
+  site: ReaderSite;
+  glossary: readonly GlossaryItem[];
+  /** Minimum share of common words (not names or foreign words) with a dictionary entry. */
+  minCoverage: number;
+}
+
 /** A work's page from the cache, checked against its pin and parsed. */
-async function loadWork(reader: WikisourceReader, work: WikisourceWork): Promise<WikiText> {
+async function loadWork(reader: WikisourceCollection, work: WikisourceWork): Promise<WikiText> {
   const pin = reader.sources[work.source];
   if (!pin) throw new Error(`${work.slug}: no pinned source ${work.source}`);
-  const raw = await readPinned(join(cacheDir(reader.site.id), work.source), pin[1], work.source);
+  const raw = await readPinned(join(cacheDir(reader.site.id), reader.collection ?? "", work.source), pin[1], work.source);
   return parseWikisource(raw, work.fixes);
 }
 
-function loadConllu(reader: WikisourceReader, slug: string) {
+function loadConllu(reader: WikisourceCollection, slug: string) {
   const sha = reader.conllu[slug];
   if (!sha) throw new Error(`${slug}: no pinned CoNLL-U (tag it with tools/tag.ts)`);
   return readConllu(reader.language, slug, join(reader.dir, "data", "conllu", `${slug}.conllu`), sha);
 }
 
 /** The folded lemmas of the reader's works and of its lemma aliases: what it needs of Wiktionary. */
-export async function wikisourceKeys(reader: WikisourceReader): Promise<Set<string>> {
+export async function wikisourceKeys(reader: WikisourceCollection): Promise<Set<string>> {
   const { fold } = reader.language.pack;
   const units = reader.works.map(({ slug }) => [slug, join(reader.dir, "data", "conllu", `${slug}.conllu`), reader.conllu[slug]] as const);
   const keys = await conlluKeys(reader.language, units, (w) => [fold(w.lemma)]);
@@ -77,20 +88,25 @@ export async function wikisourceKeys(reader: WikisourceReader): Promise<Set<stri
   return keys;
 }
 
+/** Checks the cached pages and the vendored CoNLL-U of the works against their pins. */
+export async function checkWikisource(reader: WikisourceCollection): Promise<void> {
+  for (const work of reader.works) {
+    await loadWork(reader, work);
+    await loadConllu(reader, work.slug);
+    console.log(`checked ${relative(ROOT, join(reader.dir, "data", "conllu", `${work.slug}.conllu`))}`);
+  }
+}
+
 /** fetch.ts: downloads the pinned pages and checks the vendored data; `--kaikki` rewrites the Wiktionary extract. */
 export async function fetchWikisourceReader(reader: WikisourceReader, argv: readonly string[]): Promise<void> {
   const force = argv.includes("--force");
   await fetchPinned({ reader: reader.site.id, sources: reader.sources }, force);
-  for (const work of reader.works) {
-    await loadWork(reader, work);
-    await loadConllu(reader, work.slug);
-    console.log(`checked corpora/${reader.site.id}/data/conllu/${work.slug}.conllu`);
-  }
+  await checkWikisource(reader);
   await reader.language.keepExtract(argv.includes("--kaikki"), force);
 }
 
 /** tools/tag.ts: tags the named works (all, without names) and writes their CoNLL-U for pinning. */
-export async function tagWikisourceReader(reader: WikisourceReader, slugs: readonly string[]): Promise<void> {
+export async function tagWikisourceReader(reader: WikisourceCollection, slugs: readonly string[]): Promise<void> {
   const chosen = slugs.length ? slugs : reader.works.map((w) => w.slug);
   for (const slug of chosen) {
     const work = reader.works.find((w) => w.slug === slug);
@@ -102,18 +118,19 @@ export async function tagWikisourceReader(reader: WikisourceReader, slugs: reado
 
 /** build.ts: writes generated/<id>/. */
 export async function buildWikisourceReader(reader: WikisourceReader): Promise<void> {
-  const aliases = reader.lemmaAliases ?? {};
   await buildUdpipeReader({
     site: reader.site,
     language: reader.language,
     glossary: reader.glossary,
     minCoverage: reader.minCoverage,
-    repair: ({ lemma, morph }) => ({ lemma: aliases[lemma] ?? lemma, morph }),
     works: (words) => wikisourceWorks(reader, words),
   });
 }
 
-async function wikisourceWorks(reader: WikisourceReader, words: Words): Promise<Work[]> {
+/** The works, their words repaired by the reader's lemma aliases. */
+export async function wikisourceWorks(reader: WikisourceCollection, allWords: Words): Promise<Work[]> {
+  const aliases = reader.lemmaAliases ?? {};
+  const words = allWords.repairing(({ lemma, morph }) => ({ lemma: aliases[lemma] ?? lemma, morph }));
   const data = join(reader.dir, "data");
   const noteHtml = reader.noteHtml ?? ((en: string) => `<p>${esc(en)}</p>`);
   const notes = parseTsvMap(await Bun.file(join(data, "notes.tsv")).text(), "data/notes.tsv");

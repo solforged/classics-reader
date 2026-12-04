@@ -1,0 +1,131 @@
+// Pinned sources for the Bogdanov collection. Each file is checked against its SHA-256 on fetch and build.
+//
+// Russian text: A. A. Bogdanov, Эмпириомонизм. Статьи по философии (Books I–III, 1904–1906), V. N. Sadovsky's
+// Respublika edition (Moscow, 2003), distributed as structured FictionBook XML (FB2) by RoyalLib.
+//
+// Tektology: A. A. Bogdanov, Тектология. Всеобщая организационная наука, the third edition as reprinted in two books by
+// Ekonomika (Moscow, 1989), one FB2 per book from RoyalLib.
+//
+// Lemmas and morphology: UDPipe 2 (russian-syntagrus-ud-2.17-251125, CC BY-NC-SA 4.0), vendored per section under
+// data/conllu/ (Empiriomonism) and data/tektology/conllu/ (Tektology), pinned by SHA-256 below.
+//
+// Dictionary: Wiktionary's Russian entries (CC BY-SA 4.0 / GFDL) extracted from kaikki.org into
+// packs/rus/data/wiktionary.jsonl (`READER=<id> bun run fetch --kaikki` regenerates it from the current dump).
+
+import { join } from "node:path";
+import { collectionCache } from "../common";
+
+/** The collection's cache directory and the vendored data of Empiriomonism. */
+export const CACHE = collectionCache("bogdanov");
+export const DATA = join(import.meta.dir, "data");
+
+/** Cache path → [URL, SHA-256]. */
+export const SOURCES: Readonly<Record<string, readonly [string, string]>> = {
+  "empiriomonizm.fb2.zip": [
+    "https://royallib.com/get/fb2/bogdanov_aleksandr/empiriomonizm.zip",
+    "3f669a1774ccfa0c8949012754be103b103997572ad5a9e2464c66356d2e1962",
+  ],
+  "tektologiya-1.fb2.zip": [
+    "https://royallib.com/get/fb2/bogdanov_aleksandr/tektologiya_vseobshchaya_organizatsionnaya_nauka.zip",
+    "07054fdd60c3430501fdebc24928e4e7315e07b8481718201253f5408869aa01",
+  ],
+  "tektologiya-2.fb2.zip": [
+    "https://royallib.com/get/fb2/bogdanov_aleksandr/tektologiya_vseobshchaya_organizatsionnaya_nauka_kniga_2.zip",
+    "bd670fbb7bcbf8381439907c325381070e4032f3f878873737c0142c044e1b0f",
+  ],
+};
+
+/**
+ * Wayback Machine copies of the RoyalLib downloads, byte for byte the pinned files: RoyalLib answers scripted downloads
+ * with a browser check page once a client has made a few requests. Book 2 of Tektology has no snapshot yet.
+ */
+export const MIRRORS: Readonly<Record<string, readonly string[]>> = {
+  "empiriomonizm.fb2.zip": [
+    "https://web.archive.org/web/20150604032608id_/http://royallib.com/get/fb2/bogdanov_aleksandr/empiriomonizm.zip",
+  ],
+  "tektologiya-1.fb2.zip": [
+    "https://web.archive.org/web/20220401050751id_/https://royallib.com/get/fb2/bogdanov_aleksandr/tektologiya_vseobshchaya_organizatsionnaya_nauka.zip",
+  ],
+};
+
+/** Vendored CoNLL-U section files → SHA-256. */
+export const CONLLU_SHA: Readonly<Record<string, string>> = {
+  "1-1-intro": "50c237f956b54dbc35bfeca194d77e8b1a527bfcdc37a4beb23a7eea19a5d942",
+  "1-1-s1": "84ad2bb89b2351577501be36f2599d2075081157b01dd1f0c54a50f9368b5160",
+};
+
+/**
+ * Vendored CoNLL-U of Tektology's parts (data/tektology/conllu/, units "t<key>-<part>": "t3-1", "ta1-1", "tp1-1") →
+ * SHA-256.
+ */
+export const TEKTOLOGY_CONLLU_SHA: Readonly<Record<string, string>> = {
+  "tp1-1": "3d9849029317300a66831e256b91f3de882d9779b98173b600c42eba0fd266f4",
+  "tp2-1": "82710db09550ef37fe67ed973bb120914d8a809ca3c693abc09b6bba33568559",
+  "tp3-1": "2bcd2c8c26cc01d60ca1d25d35e13700e905023d528bf0ec9fd6968cc22ac195",
+  "tp4-1": "07bbd78fff524e7cd00a593ab9999291be4d273fb85483b8b0f81220b89742de",
+  "tp5-1": "62b456be5d53baf5c30adad0d0bacdc027556084f6a36a92883b4853f483cd38",
+  "tp6-1": "9ab522b4e79d5e273e32d37d691949adde8925641e992446120bd85d69e43578",
+  "t1-1": "b090c010ff566098b8d3db12196db3afd6ed25978fbfa8e5ea3651b200e6d848",
+  "t1-2": "6bf3c90eb3046c75c4adb4ec24cbd4fcfe704797576e2537fdb44dc1740df559",
+  "t1-3": "dd0709a9d9bc674a7bcaaf418994ffce837cf257c4bd6cc10b31db4cfe0e15f6",
+  "t1-4": "f833ffeb0c8d7aa6d2fe1310a65d57970b639692c9200092f0b22fbf7f52625a",
+  "t2-1": "5a367446e695d340fce97077791a3fbbb9ba6608fa21be8ff86d4beb57d874d7",
+  "t2-2": "dc9bd4eaa46ece90885456fa599b2bf596ea19ca7f773738b0986d29d05c6352",
+  "t2-3": "b093d3688de32b577425c2990f81fc8b43cc181d7061abef1758488c5f6f672f",
+  "t2-4": "90d39511719e05f363c8ca65ec147cd1525fc3451346712a0d577fdb9186f955",
+  "t2-5": "e28b68c08b54d6c5737317c55815358dab877932af0a4fc746a8fd493aa4bcd9",
+  "t3-1": "91f469a413bf3bf5b69cd0420a2d3c4916f226b73cd87b1cf3dc947a4273f09f",
+  "t3-2": "a9908c6e3aef42a5ab38d7abcd78e099da93f42c6ec72ef3e72310be364de734",
+  "t3-3": "c8a8f7b488ef9a7b52d16d12e37174b17c6f808018ac499d8105024afcef58d8",
+  "t3-4": "ff6af1ef380536564ab0c1fc88d2a45fa858ca17b42c3baf7fd160ff6f0e32f3",
+  "t3-5": "25291aec32d6e24bde3ea9a3d614e6e2d3b2529b81321f4767d2c7adb31b2fc6",
+  "t3-6": "9aaef6eb478756ad25559a62b48b522539ec81cb9054995db902c246b0921d32",
+  "t3-7": "d16fe7468095260c069564e14147a7e67772df94d26850f63e36dc96615e5782",
+  "t3-8": "d68cc20a0ff6bd93f8758abba776a9e22dab18105b87408aeec36049b9ed1e7f",
+  "t3-9": "3d722de18a3519fd15417cf82e0c08f88793c13a4d3e651c2bc2c51c5e90f02d",
+  "t3-10": "d99425d37abdcd590d3213198ffc9d8a6cfb5a21fa0e3f2b3295948eca68a246",
+  "t3-11": "754164e64e52008828ad1ff442d5c78448d7995cc28c0230c56143332f754aa0",
+  "t3-12": "70593cc7bba1ba8f7faeb31b3ce5cdd6ca88a908aaa56591c813935aecf1506a",
+  "t4-1": "2aeaeb984ad1f04a6b4915ff8e5c296a5cc2369e96838817166844272725d733",
+  "t4-2": "0e37e3851eaeae6eed573fbe5724df08ea4e6013b2dc78137e3edb6dce5a1613",
+  "t4-3": "08e3a273b9ef95c55e22a778106a759fd29b24fecb7198de5f09102be9b93980",
+  "t4-4": "16f0b1de9d57dbe94fb41d322562e2a4d8e202486198056f706fced74a9e3756",
+  "t4-5": "af747d72050a29f78a9c57c9c9ebd82676ad3e0acf58fd624127e04282e8b9bf",
+  "ta1-1": "87d45182c411679cdcd59a93292e031caafaaa3580b8850dbd0b81103fd6ab67",
+  "ta2-1": "7bcb43d96985021629f65032aba696fd80856399ad597f2fb7b0ec9ebeb3101e",
+  "ta3-1": "964592392bafcf6eafc82dea3f6797a1ec14b034fee369742c165394f1d7c5b1",
+  "ta4-1": "9022d10d7f36cfaa8669382895be3201d6b27c271da735a462b0932c2865aa12",
+  "t5-1": "c793e9b692934bf5153406bd7571339d009e589ad578e26b8062ac02337bfd22",
+  "t5-2": "0139fc67f1fc13762b512fc8286bbe1711f2647d97621dae2bd9f0cd7b0e0801",
+  "t5-3": "1bf7786c3d5fdee3990890248af7fa40d0d2e41ad78804e36dee799bce4fda58",
+  "t5-4": "d4d5bf12bbc359edc46f3fcc47bbba52d0a78c6506279a7a398d359088422ce3",
+  "t5-5": "8910cd326fd9b1e82f8d9c339f54f6f46d8df5d64af50a5bb724cd4d5308ad65",
+  "t5-6": "40bf59c2841a67135887fc06adf365f9cc6e77ebc15b5c3fa47ef0f22eb9a96b",
+  "t5-7": "dd9f49a02d622d877cad50ce2c194632abebf595539a5076f98c58e7a744f2db",
+  "t6-1": "056be407ba53ceece9260796f72322f95309a39c65340c9466d0e4451d91dacb",
+  "t6-2": "8c6fd476cc108f81fff63dd50cf420fbc7267127585fc5df57b5fb00856c7ed0",
+  "t6-3": "f9373fd2bbc158096a52170164cf74ded7bfc92131463fce934a130882c10501",
+  "t6-4": "f94668b85087706438ecca7ca2ac025a3de20b5331466f80a61c5d3a1387d17d",
+  "t6-5": "c5a47005e6f84f63f9c13be480573b79887c3852ee1ed4b3fd0f74f2c04f026c",
+  "t6-6": "774417a73e505c5a76121a2178238f5dee9f8662a5b4e77fa510356486c4842d",
+  "t7-1": "e06a8fd8f1a0715ce42b9e135c22dfcbc2e64a22a212d9d3994516b069bdbcca",
+  "t7-2": "7b7a4c8f0810d7c349b8677e7d5788b2dfcf225e3f1d9ffb552d40187b9405df",
+  "t7-3": "ceab8105f179cc5357415ced761c7fa0fcdecc200e5941a62aa2c7b9ada74f69",
+  "t7-4": "0368bc9c09bd49ee5a9f94d7c13f2ad900fc0f4918f52808cd01c23e2c37c730",
+  "t7-5": "ce8ee65b25570794c619d1231d1c8ea767aeb03bdb60cc9ad064d146a0439100",
+  "t7-6": "7edd4030370ccedecde2086f736cb49c770605bf59d9da31e85f6203f7561b9d",
+  "tp7-1": "7db7267a0e47b28678d2adf16e6a043bfc0ac8271da0d02e8d16be169c4ef8e4",
+  "t8-1": "3285937342cf668761f8b94623044c04246106d917e18f378b6d463dcbb969dd",
+  "t8-2": "877cc9b8a648719bb062108ff01de3338a27cfbb5c0922008bce14699aef2b23",
+  "t8-3": "dd1081001472197117ee35e24a8580c072fea1401243f41af4cd83cea4a1d1ac",
+  "t8-4": "c399eff8a675ba696ef6745a2b4f56aa243e0b71159bcf284331fa8c6f948965",
+  "t8-5": "a41cf027183381b92b65ac14c330a29ab70d6c659a1f3164e763c603e95f9d15",
+  "t8-6": "547f1be80a4522eda21ee0bc46c1133542e9a695534d0bbf338abde68e8f1241",
+  "t8-7": "46fec27f33a855c7a37c55c9cc2c2b1fbd73cdb24735e521d08220c6ee94adb0",
+  "t9-1": "c50419104cdbb502127419c6abbf790e1cb2b193624c6178ad741a16dbb14193",
+  "t9-2": "955f94555922b3e9549a7efb930d5ed21755dfac50331de9a4415073dd3e7d87",
+  "t9-3": "77eb7670fbe2d1cc098288eab3c1a2dc6a5b6073baecd58e9cfdc551e71eba8e",
+  "t9-4": "83f504d0646295139e0945cfb5bee379688f87f43dc2ce40b2f01698f082cd7e",
+  "ta5-1": "0c0570920fb60c92bf677724e5dd29a9b0df4c478488fbd779ab3a62eff0738c",
+  "tm-1": "f3755a5ff894fdb2b4e3283e482e296dd3310584ed6222a348cfb08968762a15",
+};

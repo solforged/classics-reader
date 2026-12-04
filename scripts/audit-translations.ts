@@ -21,14 +21,14 @@
 //   bun run audit:translations --strict-cache     # fail instead of skipping when an upstream cache file is absent
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { load } from "cheerio";
 import { ARTE_BOOKS, ARTE_WIKISOURCE, PRINCE_UNITS } from "../corpora/machiavelli/sources";
 import { DISCORSI_SECTIONS } from "../corpora/machiavelli/discorsi-sources";
 import { loadUnits, readEnglish, readNotes } from "../corpora/muqaddimah/lib/units";
-import { missingTerms } from "../corpora/bogdanov/lib/termbase";
-import { CONLLU_SHA as BOGDANOV_CONLLU, TEKTOLOGY_CONLLU_SHA } from "../corpora/bogdanov/sources";
-import { TEKTOLOGY_WORKS } from "../corpora/bogdanov/tektology";
+import { missingTerms } from "../corpora/russian-radicals/bogdanov/lib/termbase";
+import { CONLLU_SHA as BOGDANOV_CONLLU, TEKTOLOGY_CONLLU_SHA } from "../corpora/russian-radicals/bogdanov/sources";
+import { TEKTOLOGY_WORKS } from "../corpora/russian-radicals/bogdanov/tektology";
 import { WORK_SLUGS as ALTERTUM_SLUGS } from "../corpora/altertum/sources";
 import { extractEndnotes } from "../corpora/french-history/endnotes";
 import { htmlFile as frenchHtmlFile, tomeNumbers as FRENCH_TOMES } from "../corpora/french-history/sources";
@@ -761,7 +761,7 @@ async function auditMuqaddimah(): Promise<CheckResult> {
   };
 }
 
-const BOGDANOV_DATA = join(ROOT, "corpora", "bogdanov", "data");
+const BOGDANOV_DATA = join(ROOT, "corpora", "russian-radicals", "bogdanov", "data");
 
 /** The hedge markers in `en` that the Russian `ru` does not license (так называемый is a literal “so-called”). */
 export const bogdanovHedges = (ru: string, en: string): string[] => unlicensedHedges(en, ru, "ru");
@@ -912,11 +912,12 @@ function listUnits(dir: string, ext: string): string[] {
     .sort();
 }
 
-function auditChunkedRussian(id: string, name: string, allowNonRowKeys?: RegExp): CheckResult {
-  const dir = join(ROOT, "corpora", id, "data");
+/** `path` is the corpus directory under corpora/, e.g. "klyuchevsky" or "russian-radicals/tkachev"; its last part labels the messages. */
+function auditChunkedRussian(path: string, name: string, allowNonRowKeys?: RegExp): CheckResult {
+  const dir = join(ROOT, "corpora", path, "data");
   return auditRussianCorpus({
     name,
-    label: id,
+    label: basename(path),
     chunked: true,
     extraKeyRe: /^h\d+$/u,
     units: listUnits(join(dir, "conllu"), ".conllu").map((unit) => ({ unit, dir })),
@@ -1379,8 +1380,8 @@ export async function runAudit(opts: { fetchWikisource?: boolean; strictCache?: 
     await auditArte(Boolean(opts.fetchWikisource), Boolean(opts.strictCache)),
     await auditMuqaddimah(),
     auditBogdanov(),
-    auditChunkedRussian("mikhailovsky", "Mikhailovsky (AI-assisted English + notes)"),
-    auditChunkedRussian("tkachev", "Tkachev (AI-assisted English + notes)", /^[a-z0-9-]+:fn\d+$/u),
+    auditChunkedRussian("russian-radicals/mikhailovsky", "Mikhailovsky (AI-assisted English + notes)"),
+    auditChunkedRussian("russian-radicals/tkachev", "Tkachev (AI-assisted English + notes)", /^[a-z0-9-]+:fn\d+$/u),
     auditChunkedRussian("klyuchevsky", "Klyuchevsky (AI-assisted English + notes)"),
     auditGermanCorpus({
       id: "gcr",

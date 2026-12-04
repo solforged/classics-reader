@@ -78,9 +78,7 @@ export const READERS = {
   "french-history": { pack: "fra", shelf: "history" },
   klyuchevsky: { pack: "rus", shelf: "history" },
   altertum: { pack: "deu", shelf: "scholarship" },
-  bogdanov: { pack: "rus", shelf: "left" },
-  mikhailovsky: { pack: "rus", shelf: "left" },
-  tkachev: { pack: "rus", shelf: "left" },
+  "russian-radicals": { pack: "rus", shelf: "left" },
   gcr: { pack: "deu", shelf: "conservative-revolution" },
 } as const satisfies Readonly<Record<string, { pack: string; shelf: ShelfId }>>;
 
@@ -110,6 +108,9 @@ export const MOVED: Readonly<Record<string, { reader: ReaderId; collection: stri
   zhuangzi: { reader: "chinese", collection: "zhuangzi" },
   hanfeizi: { reader: "chinese", collection: "hanfeizi" },
   zhanguoce: { reader: "chinese", collection: "zhanguoce" },
+  bogdanov: { reader: "russian-radicals", collection: "bogdanov" },
+  mikhailovsky: { reader: "russian-radicals", collection: "mikhailovsky" },
+  tkachev: { reader: "russian-radicals", collection: "tkachev" },
 };
 
 /** The reader READER names (default "edda"); throws on an unknown id. */
