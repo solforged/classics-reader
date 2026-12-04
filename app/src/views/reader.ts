@@ -288,6 +288,7 @@ export async function renderWorkView(
 
   const openScholia = () => {
     scholiaOpen = true;
+    deskEl.classList.toggle("is-rtl", textEl.dir === "rtl");
     deskEl.classList.add("has-scholia");
   };
 
@@ -399,9 +400,10 @@ export async function renderWorkView(
     }
   };
 
-  /** On narrow screens the word panel is a bottom sheet: a word it would cover scrolls into the text left above it. */
+  const sheetMq = window.matchMedia("(max-width: 1119px)");
+  /** Below 1120px the word panel is a bottom sheet: a word it would cover scrolls into the text left above it. Wider, the panel docks beside the text and covers nothing that matters. */
   const keepAboveSheet = (el: HTMLElement) => {
-    if (getComputedStyle(scholiaEl).position !== "fixed") return;
+    if (!sheetMq.matches) return;
     const sheetTop = scholiaEl.getBoundingClientRect().top;
     const topbar = document.querySelector<HTMLElement>(".topbar")?.getBoundingClientRect().bottom ?? 0;
     const word = el.getBoundingClientRect();
