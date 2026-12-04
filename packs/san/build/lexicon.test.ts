@@ -75,12 +75,12 @@ tioned in the Rigveda.<sup>2</sup>
       },
       {
         morph: "NOUN Case=Acc|Gender=Masc|Number=Sing",
-        citeHref: (w, c) => `#/rigveda/read/${w}?cite=${c}`,
+        citeHref: (w, c, r) => `#/${r}/read/${w}?cite=${c}`,
       },
     );
     // Names open at top even though DCS tags Agni as NOUN (anyPos: true), with live RV 1.1 link.
     expect(html).toContain("<h4>Vedic & Epic Names</h4>");
-    expect(html).toContain('href="#/rigveda/read/mandala-1?cite=1.1"');
+    expect(html).toContain('href="#/sanskrit/read/mandala-1?cite=1.1"');
     // DCS open, Macdonell & VEI neatly collapsed below.
     expect(html).toContain("<h4>DCS dictionary</h4>");
     expect(html).toContain('<details class="dict-collapsed"><summary>Macdonell (1893)</summary>');

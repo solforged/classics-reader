@@ -1,4 +1,4 @@
-import type { TextUnit } from "../../../scripts/core/types";
+import type { TextUnit } from "../../../../scripts/core/types";
 import { CHAPTERS } from "../sources";
 
 const ORDINALS = [

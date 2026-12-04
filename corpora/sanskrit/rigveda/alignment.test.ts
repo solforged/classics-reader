@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { iastToDevanagari } from "../../packs/san/script";
+import { iastToDevanagari } from "../../../packs/san/script";
 import { alignRigvedaHymn, normalizeAufrecht, parseAddressees, repairDcsForm } from "./alignment";
 
 describe("Rigveda Aufrecht normalization and Devanagari conversion", () => {

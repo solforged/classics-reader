@@ -2,8 +2,8 @@
 // - Pairs Sanskrit Wikisource sandhied verses with DCS CoNLL-U morphology via packs/san/build/align.ts.
 // - Extracts Kaṭha Upaniṣad directly from DCS's native sandhied MWT sentences with exact verse counters.
 // - Crosswalks documented numbering discrepancies between Sanskrit Wikisource, DCS, and Max Müller's SBE.
-import { alignSanskritSection, type AlignedSurfaceToken, type SectionAlignmentStats } from "../../packs/san/build/align";
-import { parseConllu } from "../../packs/san/build/conllu";
+import { alignSanskritSection, type AlignedSurfaceToken, type SectionAlignmentStats } from "../../../packs/san/build/align";
+import { parseConllu } from "../../../packs/san/build/conllu";
 import type { SanskritVerse } from "./lib/sanskrit";
 import type { SbeVerse } from "./lib/sbe";
 

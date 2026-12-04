@@ -1,6 +1,6 @@
-import { devanagariToIast } from "../../packs/san/script";
+import { devanagariToIast } from "../../../packs/san/script";
 import type { BesantSanskritUnit } from "./lib/besant-sanskrit";
-import type { DcsSentence, DcsToken } from "../../packs/san/build/conllu";
+import type { DcsSentence, DcsToken } from "../../../packs/san/build/conllu";
 
 interface SourceVerse {
   heads: readonly DcsSentence[];

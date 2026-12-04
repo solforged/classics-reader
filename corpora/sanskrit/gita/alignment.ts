@@ -1,4 +1,4 @@
-import { parseConllu, type DcsSentence, type DcsSourceSentence, type DcsToken } from "../../packs/san/build/conllu";
+import { parseConllu, type DcsSentence, type DcsSourceSentence, type DcsToken } from "../../../packs/san/build/conllu";
 
 export const DCS_VERSE_COUNTS: readonly number[] = [
   47, 72, 43, 42, 29, 47, 30, 28, 34, 42, 55, 20, 34, 27, 20, 24, 28, 78,

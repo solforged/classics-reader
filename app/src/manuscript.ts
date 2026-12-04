@@ -46,17 +46,21 @@ const READER_META: Readonly<Record<string, ReaderEntryMeta>> = {
     unitLabel: "work",
     load: async () => (await import("./manuscript/latin")).latinEdition,
   },
-  rigveda: {
-    unitLabel: "book",
-    load: async () => (await import("./manuscript/sanskrit")).sanskritEditions.rigveda,
-  },
-  gita: {
-    unitLabel: "chapter",
-    load: async () => (await import("./manuscript/sanskrit")).sanskritEditions.gita,
-  },
-  upanishads: {
-    unitLabel: "text",
-    load: async () => (await import("./manuscript/sanskrit")).sanskritEditions.upanishads,
+  sanskrit: {
+    collections: {
+      rigveda: {
+        unitLabel: "book",
+        load: async () => (await import("./manuscript/sanskrit")).sanskritEditions.rigveda,
+      },
+      upanishads: {
+        unitLabel: "text",
+        load: async () => (await import("./manuscript/sanskrit")).sanskritEditions.upanishads,
+      },
+      gita: {
+        unitLabel: "chapter",
+        load: async () => (await import("./manuscript/sanskrit")).sanskritEditions.gita,
+      },
+    },
   },
   vulgate: {
     unitLabel: "book",

@@ -1,28 +1,31 @@
 // Builds the Sanskrit reader into generated/sanskrit/. Run `READER=sanskrit bun run fetch` first.
 //
-// Each work is one DCS file: its sentences are the half-verses, cited by verse (sent_counter) and half
+// The Ṛgveda, the Upaniṣads and the Bhagavadgītā build their works (<collection>/build.ts), each under its own annotation
+// and its own candidate analyses; this file builds the classical collections' works, then gives the reader one dictionary
+// record for each lemma, one concordance and one lexicon (common.ts).
+//
+// A classical work is one DCS file: its sentences are the half-verses, cited by verse (sent_counter) and half
 // (sent_subcounter), and their written tokens are the text, each with DCS's analysis of the words it joins. Each row
 // runs from the verse its heading names in the reader's own English (<collection>/<work>.en.md) to the next heading's;
-// a verse is a stanza of its half-verses, closed by | and ||. Lemmas look up the DCS dictionary, Macdonell and the
-// names index, as the Bhagavadgītā's do (corpora/gita/build.ts).
+// a verse is a stanza of its half-verses, closed by | and ||.
 import { join } from "node:path";
 import { pack as sanskrit } from "../../packs/san";
 import { parseConllu, type DcsToken } from "../../packs/san/build/conllu";
-import { dictionaryArticle, parseDictionary, type DictionaryRow } from "../../packs/san/build/dictionary";
-import { macdonellArticle, parseMacdonell } from "../../packs/san/build/macdonell";
+import type { DictionaryRow } from "../../packs/san/build/dictionary";
 import { dcsMorph } from "../../packs/san/build/morph";
-import { sanskritNameArticles } from "../../packs/san/build/names";
-import { SAN_CACHE } from "../../packs/san/build/sources";
 import { AnalysisTable } from "../../scripts/core/analyses";
 import { Concordance, Outputs, statsLine } from "../../scripts/core/outputs";
 import { parseTranslation } from "../../scripts/core/translation";
 import type { Piece, Row, SourceUnit, TextUnit, Work } from "../../scripts/core/types";
-import type { Article, DictHit } from "../../src/lib/dict";
-import { site } from "./site";
+import { type CollectionBuild, lookUp, readDictionaries } from "./common";
+import { build as buildGita } from "./gita/build";
+import { build as buildRigveda } from "./rigveda/build";
+import { build as buildUpanishads } from "./upanishads/build";
+import { CLASSICAL_WORKS, site } from "./site";
 import { CACHE, DCS_FILES, dcsFile } from "./sources";
 
-const dictionary = parseDictionary(await Bun.file(join(CACHE, "dictionary.csv")).text());
-const macdonell = parseMacdonell(await Bun.file(join(SAN_CACHE, "md.txt")).text());
+const dictionaries = await readDictionaries();
+const dictionary = dictionaries.dcs;
 const lemmaRows = new Map<string, Map<string, DictionaryRow>>();
 const labelled = new Set<string>();
 const counts = { words: 0, multiword: 0 };
@@ -111,7 +114,7 @@ function repairForms(source: string): string {
 
 const works: Work[] = [];
 const summaries: string[] = [];
-for (const info of site.works) {
+for (const info of CLASSICAL_WORKS) {
   const source = DCS_FILES[info.slug];
   if (!source) throw new Error(`${info.slug}: no DCS file in sources.ts`);
   const idOf = (verse: number): string => (source.part ? `${source.part}.${verse}` : String(verse));
@@ -171,36 +174,35 @@ for (const info of site.works) {
 const unrepaired = Object.keys(FORM_REPAIRS).filter((key) => !repaired.has(key));
 if (unrepaired.length) throw new Error(`FORM_REPAIRS not used: ${unrepaired.join(", ")}`);
 
-const records = new Map<string, DictHit>();
-const glosses = new Map<string, string>();
-for (const [key, matches] of lemmaRows) {
-  const entries: Record<string, Article[]> = {};
-  const dcsArticles = [...matches.values()].flatMap((row) => {
-    const article = dictionaryArticle(row);
-    if (!article) return [];
-    if (!glosses.has(key)) glosses.set(key, row.meanings.join("; "));
-    return [article];
-  });
-  if (dcsArticles.length) entries.dcs = dcsArticles;
-  const md = macdonell.get(key);
-  const mdArticle = md ? macdonellArticle(md) : undefined;
-  if (mdArticle) entries.macdonell = [mdArticle];
-  const names = sanskritNameArticles(key);
-  if (names?.length) entries.names = names;
-  if (Object.keys(entries).length) records.set(key, { entries });
-}
+const classical: CollectionBuild = {
+  works,
+  lemmaRows,
+  summary: [
+    ...summaries,
+    `DCS: ${counts.words} grammatical words, ${counts.multiword} multiword tokens; labelled morphologies: ${labelled.size}`,
+  ],
+};
+// The order a lemma's dictionary rows are taken in: the Vedic texts, the Bhagavadgītā, then the classical works.
+const builds = [await buildRigveda(dictionaries), await buildUpanishads(dictionaries), await buildGita(dictionaries), classical];
+// The works go to the outputs and the concordance in the site's order, which decides the grammar the lexicon lists first.
+const order = new Map(site.works.map((work, i) => [work.slug, i]));
+const all = builds.flatMap((build) => build.works).sort((a, b) => (order.get(a.slug) ?? Infinity) - (order.get(b.slug) ?? Infinity));
+if (site.works.map((work) => work.slug).join() !== all.map((work) => work.slug).join()) throw new Error("The site lists other works than those built");
+const { records, glosses, counts: found } = lookUp(dictionaries, builds);
 
 const outputs = new Outputs(site.id);
 await outputs.reset();
 const concordance = new Concordance(site.sides);
 const stats: string[] = [];
-for (const work of works) {
+for (const work of all) {
   await outputs.writeWork(work);
   stats.push(statsLine(work.slug, work.rows.length, concordance.addWork(work.slug, work.rows, work.analyses)));
 }
 await outputs.writeShards("lex", records);
 await concordance.write(outputs, (lemma) => glosses.get(sanskrit.fold(lemma)) ?? "");
-console.log(summaries.join("\n"));
+for (const [id, build] of [["rigveda", builds[0]!], ["upanishads", builds[1]!], ["gita", builds[2]!], ["classical", classical]] as const) {
+  for (const line of build.summary) console.log(`${id}: ${line}`);
+}
 console.log(stats.join("\n"));
-console.log(`DCS: ${counts.words} grammatical words, ${counts.multiword} multiword tokens; labelled morphologies: ${labelled.size}`);
-console.log(`lemmas: ${lemmaRows.size}, with a dictionary entry: ${records.size}; concordance lemmas: ${concordance.size}`);
+console.log(`lemmas: ${new Set(builds.flatMap((build) => [...build.lemmaRows.keys()])).size}, with a dictionary entry: ${records.size} ` +
+  `(Macdonell: ${found.macdonell}, VEI: ${found.vei}, names: ${found.names}); concordance lemmas: ${concordance.size}`);

@@ -3,7 +3,7 @@
 Given a generated work and a labelled source line, does the word card’s analysis agree with the label? This pilot checks 136 written words in six passage stretches. The labels in [pilot.json](pilot.json) were drafted by an AI from the displayed text **without seeing the generated analyses**. They have not been adjudicated by language experts. The passages already supply annotations to the build: this tests the resulting reader, not a trained parser on unseen text.
 
 ```sh
-for reader in aeneid gita muqaddimah; do
+for reader in latin sanskrit muqaddimah; do
   READER=$reader bun run fetch && READER=$reader bun run data || exit 1
 done
 bun scripts/eval-parser.ts eval/parser/pilot.json
@@ -17,7 +17,7 @@ Use `--generated PATH` for a different output directory. The scorer exits nonzer
 | Printed source and annotation | Written words with all first-choice lemmas correct, in order | First-choice lemma, by grammatical word | POS | Requested features |
 |---|---:|---:|---:|---:|
 | [Greenough / LASLA](../../corpora/latin/vergil/sources.ts), *Aeneid* 1.1–4 and 1.8–11 | 52/53 | 56/57 | 48/52 | 118/143 |
-| [Besant / DCS](../../corpora/gita/sources.ts), *Gītā* 1.1–2 and 2.22–23 | 43/46 | 57/60 | 40/47 | 119/129 |
+| [Besant / DCS](../../corpora/sanskrit/gita/sources.ts), *Gītā* 1.1–2 and 2.22–23 | 43/46 | 57/60 | 40/47 | 119/129 |
 | [OpenITI Shaḥāda/Zakkār / project CoNLL-U](../../corpora/muqaddimah/sources.ts), *Muqaddima*, preface §3 and start of §5 | 27/37 | 39/49 | 34/42 | 56/89 |
 
 These are agreement counts from freshly generated works, not accuracy estimates. Every written word had the expected **number** of parts, including 28 split words. POS and features use one candidate: the first with an accepted lemma. A feature with several possible values gets credit if it includes the expected value. Missing features and abstentions remain in the denominator.

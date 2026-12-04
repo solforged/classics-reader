@@ -1,6 +1,7 @@
-// Pinned sources of the Sanskrit reader: each work's DCS file (text and annotation) and the DCS dictionary, from one
-// commit of the Digital Corpus of Sanskrit (Oliver Hellwig, CC BY 4.0). The English of every work is the reader's own
-// (<collection>/<work>.en.md). The CDSL dictionaries are shared with the other Sanskrit readers (packs/san/build/sources.ts).
+// Pinned sources of the Sanskrit reader and its classical collections: each work's DCS file (text and annotation) and the
+// DCS dictionary, from one commit of the Digital Corpus of Sanskrit (Oliver Hellwig, CC BY 4.0), which the Ṛgveda, the
+// Upaniṣads and the Bhagavadgītā pin too (<collection>/sources.ts). The English of every classical work is the reader's own
+// (<collection>/<work>.en.md). The CDSL dictionaries are kept with the language pack (packs/san/build/sources.ts).
 import { join } from "node:path";
 import { ROOT } from "../../scripts/core/outputs";
 
