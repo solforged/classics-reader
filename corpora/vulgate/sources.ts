@@ -18,8 +18,9 @@
 // pinned here.
 //
 // The Old Testament's alignment with the Septuagint (tools/septuagint.ts), made once from lxx-morph's analysis of
-// Rahlfs's Septuagint (Seth Kushniryk, CC BY 4.0) as the Septuagint edition corrects it, with the glosses of its Greek
-// lemmas from the Middle Liddell (CC BY-SA 4.0) and the LSJ: kept gzipped in data/septuagint.json.gz, pinned here.
+// Rahlfs's Septuagint (Seth Kushniryk, CC BY 4.0) as the Greek Bible reader's Septuagint corrects it, with the glosses
+// of its Greek lemmas from the Middle Liddell (CC BY-SA 4.0) and the LSJ: kept gzipped in data/septuagint.json.gz,
+// pinned here.
 //
 // The Old Testament's alignment with the Hebrew (tools/hebrew.ts), made once from the Westminster Leningrad Codex
 // (public domain) with the Open Scriptures Hebrew Bible's lemmas (CC BY 4.0), as the Hebrew Bible edition reads them, and the

@@ -5,11 +5,11 @@ import type { HistoricalFigureSpec } from "./manuscript/types";
 import { escInlineHtml } from "./render";
 
 describe("manuscript edition registry metadata", () => {
-  test("recognizes all fifteen styled editions with their units", () => {
+  test("recognizes all fourteen styled editions with their units", () => {
     for (const id of [
       "dante", "machiavelli", "edda", "muqaddimah", "greek", "latin",
       "rigveda", "gita", "upanishads", "vulgate", "tanakh",
-      "septuagint", "greeknt", "gothic", "slavonic",
+      "greek-bible", "gothic", "slavonic",
     ]) {
       expect(hasManuscript(id)).toBe(true);
     }
@@ -23,8 +23,7 @@ describe("manuscript edition registry metadata", () => {
     expect(manuscriptUnitLabel("latin")).toBe("work");
     expect(manuscriptUnitLabel("vulgate")).toBe("book");
     expect(manuscriptUnitLabel("tanakh")).toBe("book");
-    expect(manuscriptUnitLabel("septuagint")).toBe("book");
-    expect(manuscriptUnitLabel("greeknt")).toBe("book");
+    expect(manuscriptUnitLabel("greek-bible")).toBe("book");
     expect(manuscriptUnitLabel("gothic")).toBe("book");
     expect(manuscriptUnitLabel("slavonic")).toBe("gospel");
     expect(manuscriptUnitLabel("french-history")).toBe("work");
@@ -302,40 +301,57 @@ describe("edition section, plate, and historical figure resolvers", () => {
     expect(tanakhEdition.figuresForWork?.("isaiah")[0]?.inColophon).toBe(true);
   });
 
-  test("Septuagint resolves 4 realms, 4 plates, canonical groups, and Vienna Genesis + Vaticanus figures", async () => {
-    const { septuagintEdition } = await import("./manuscript/septuagint");
-    expect(septuagintEdition.resolveSection("septuagint", "genesis")).toBe("law");
-    expect(septuagintEdition.resolveSection("septuagint", "joshua-alexandrinus")).toBe("histories");
-    expect(septuagintEdition.resolveSection("septuagint", "odes")).toBe("wisdom");
-    expect(septuagintEdition.resolveSection("septuagint", "daniel-theodotion")).toBe("prophets");
+  test("Greek Bible resolves 7 realms, 7 plates, both Testaments' groups, and 5 manuscript figures", async () => {
+    const { greekBibleEdition } = await import("./manuscript/greek-bible");
+    expect(greekBibleEdition.theme).toBe("greek-bible");
+    const realm = (collection: string, slug: string) => greekBibleEdition.resolveSection(collection, slug);
+    expect(realm("septuagint", "genesis")).toBe("law");
+    expect(realm("septuagint", "joshua-alexandrinus")).toBe("histories");
+    expect(realm("septuagint", "odes")).toBe("wisdom");
+    expect(realm("septuagint", "daniel-theodotion")).toBe("prophets");
+    expect(realm("new-testament", "john")).toBe("gospels");
+    expect(realm("new-testament", "romans")).toBe("epistles");
+    expect(realm("new-testament", "revelation")).toBe("revelation");
+    // A book's realm follows from its slug alone; a collection's page from its id; the contents page is the Law's.
+    expect(realm("", "jude")).toBe("epistles");
+    expect(realm("septuagint", "septuagint")).toBe("law");
+    expect(realm("new-testament", "new-testament")).toBe("gospels");
+    expect(greekBibleEdition.resolveSection("index")).toBe("law");
+    expect(greekBibleEdition.resolveSection()).toBe("law");
 
     const plates = new Set(
-      ["genesis", "1-maccabees", "psalms", "isaiah"].map((slug) => septuagintEdition.plateForWork("septuagint", slug)?.rubric),
+      ["genesis", "1-maccabees", "psalms", "isaiah", "matthew", "romans", "revelation"]
+        .map((slug) => greekBibleEdition.plateForWork("", slug)?.rubric),
     );
-    expect(plates.size).toBe(4);
-    expect(septuagintEdition.groupsForCollection?.("septuagint")?.map((g) => g.id)).toEqual([
+    expect(plates.size).toBe(7);
+    expect(greekBibleEdition.plateForCollection("septuagint")?.rubric).toBe(greekBibleEdition.plateForWork("septuagint", "genesis")?.rubric);
+    expect(greekBibleEdition.plateForCollection("new-testament")?.rubric).toBe(greekBibleEdition.plateForWork("new-testament", "matthew")?.rubric);
+    expect(greekBibleEdition.groupsForCollection?.("septuagint")?.map((g) => g.id)).toEqual([
       "law", "histories", "wisdom", "prophets",
     ]);
-    expect(septuagintEdition.figuresForWork?.("genesis")[0]?.cite).toBe("24.15");
-    expect(septuagintEdition.figuresForWork?.("joshua")[0]?.inColophon).toBe(true);
-  });
-
-  test("Greek NT resolves 3 realms, 3 plates, 4 canonical groups, and Sinaiticus + Alexandrinus figures", async () => {
-    const { greekntEdition } = await import("./manuscript/greeknt");
-    expect(greekntEdition.resolveSection("new-testament", "john")).toBe("gospels");
-    expect(greekntEdition.resolveSection("new-testament", "romans")).toBe("epistles");
-    expect(greekntEdition.resolveSection("new-testament", "revelation")).toBe("revelation");
-
-    const plates = new Set(
-      ["matthew", "romans", "revelation"].map((slug) => greekntEdition.plateForWork("new-testament", slug)?.rubric),
-    );
-    expect(plates.size).toBe(3);
-    expect(greekntEdition.groupsForCollection?.("new-testament")?.map((g) => g.id)).toEqual([
+    expect(greekBibleEdition.groupsForCollection?.("new-testament")?.map((g) => g.id)).toEqual([
       "gospels-acts", "paul", "general", "revelation",
     ]);
-    expect(greekntEdition.figuresForWork?.("matthew")[0]?.cite).toBe("6.9");
-    expect(greekntEdition.figuresForWork?.("luke")[0]?.inColophon).toBe(true);
-    expect(greekntEdition.figuresForWork?.("1-john")[0]?.inColophon).toBe(true);
+    expect(greekBibleEdition.groupsForCollection?.("vulgate")).toBeUndefined();
+
+    expect(greekBibleEdition.figuresForWork?.("genesis")[0]?.cite).toBe("24.15");
+    expect(greekBibleEdition.figuresForWork?.("joshua")[0]?.inColophon).toBe(true);
+    expect(greekBibleEdition.figuresForWork?.("matthew")[0]?.cite).toBe("6.9");
+    expect(greekBibleEdition.figuresForWork?.("luke")[0]?.inColophon).toBe(true);
+    expect(greekBibleEdition.figuresForWork?.("1-john")[0]?.inColophon).toBe(true);
+  });
+
+  test("Greek Bible dividers give each realm its own centre, and the tailpiece carries both Testaments' marks", async () => {
+    const { greekBibleEdition } = await import("./manuscript/greek-bible");
+    const dividers = new Set(
+      ["law", "histories", "wisdom", "prophets", "gospels", "epistles", "revelation"].map((section) => greekBibleEdition.renderDivider(section)),
+    );
+    expect(dividers.size).toBe(4);
+    expect(greekBibleEdition.renderDivider("law")).toBe(greekBibleEdition.renderDivider("wisdom"));
+    expect(greekBibleEdition.renderDivider("gospels")).toBe(greekBibleEdition.renderDivider("epistles"));
+    expect(greekBibleEdition.renderTailpiece("Genesis")).toContain("ms-tail-lxx");
+    expect(greekBibleEdition.renderTailpiece("Genesis")).toContain("ms-tail-nt");
+    expect(greekBibleEdition.renderTailpiece("Genesis")).toContain("ΤΕΛΟΣ · Genesis");
   });
 
   test("Gothic Bible resolves Codex Argenteus & Ambrosian Palimpsest realms, Ravenna plates, and 2 Uppsala folios", async () => {

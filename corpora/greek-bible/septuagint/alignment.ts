@@ -1,6 +1,6 @@
-// How the reader's three sources meet (corpora/septuagint/build.ts): lxx-morph's verses and analysed words, the words
-// Wikisource prints (lib/align.ts) and Brenton's verses (lib/brenton.ts). The build stops if a verse is out of place,
-// if the page and lxx-morph differ where no entry below lists it, or if an entry goes unused.
+// How the Septuagint's three sources meet (corpora/greek-bible/septuagint/build.ts): lxx-morph's verses and analysed
+// words, the words Wikisource prints (lib/align.ts) and Brenton's verses (lib/brenton.ts). The build stops if a verse is
+// out of place, if the page and lxx-morph differ where no entry below lists it, or if an entry goes unused.
 import type { Difference } from "./lib/align";
 
 /** Verses lxx-morph numbers in order that Rahlfs prints elsewhere, by file: [moved, printed after]. */

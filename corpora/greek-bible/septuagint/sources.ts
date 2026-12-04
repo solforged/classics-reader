@@ -1,4 +1,5 @@
-// Pinned sources for the Septuagint edition. Each file is checked against its SHA-256 after download.
+// Pinned sources for the Septuagint, a collection of the Greek Bible reader. Each file is checked against its SHA-256
+// after download.
 //
 // lxx-morph (Seth Kushniryk, OpenScriptorium; CC BY 4.0): Rahlfs's Septuagint (1935) word by word, each word with its
 // lemma, part of speech and parsing, a JSON file per book, at a pinned commit.

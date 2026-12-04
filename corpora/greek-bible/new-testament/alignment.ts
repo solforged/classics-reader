@@ -1,6 +1,6 @@
-// How Tischendorf's verses meet the King James Version's rows (corpora/greeknt/build.ts). Rows are the King James
-// verses, so that a citation names the same verse here as in the other Bible readers. The build stops if a verse is out
-// of place, or if any exception below goes unused.
+// How Tischendorf's verses meet the King James Version's rows (corpora/greek-bible/new-testament/build.ts). Rows are the
+// King James verses, so that a citation names the same verse here as in the other Bible readers. The build stops if a
+// verse is out of place, or if any exception below goes unused.
 //
 // - RENUMBER: Tischendorf's verse → the King James row it stands in. He divides John 1:38 in two, so his 1:39 ends the
 //   King James 1:38 and his 1:40–52 are its 1:39–51; his 2 Corinthians 13:13 is its 13:14, his 3 John 15 the end of its

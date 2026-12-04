@@ -1,8 +1,8 @@
 // Aligns the Clementine Old Testament (data/clementine/) with the Septuagint word by word (align.ts), for the word
 // panel: the Greek word of the parallel verse that each Latin word stands for, with its gloss. Writes
-// data/septuagint.json.gz, which sources.ts pins (SEPTUAGINT_SHA) and build.ts reads. Run `READER=septuagint bun run
-// fetch` first: the Greek is lxx-morph's analysis of Rahlfs's Septuagint with the Septuagint edition's corrections
-// (corpora/septuagint/), and the glosses are the Septuagint edition's, from the Middle Liddell and the LSJ.
+// data/septuagint.json.gz, which sources.ts pins (SEPTUAGINT_SHA) and build.ts reads. Run `READER=greek-bible bun run
+// fetch` first: the Greek is lxx-morph's analysis of Rahlfs's Septuagint with the Greek Bible reader's corrections
+// (corpora/greek-bible/septuagint/), and the glosses are that edition's, from the Middle Liddell and the LSJ.
 // Usage: bun corpora/vulgate/tools/septuagint.ts
 //
 // Jerome translated most of the Old Testament from the Hebrew, so the Latin does not translate the Greek: the two
@@ -13,19 +13,19 @@ import { join } from "node:path";
 import { lookUpLemmas } from "../../../packs/grc/build/lookup";
 import { lxxHeadwords } from "../../../packs/grc/build/lxxmorph";
 import { GRC_CACHE, LSJ_PARTS, lsjFile } from "../../../packs/grc/build/sources";
-import { MOVES, UNPRINTED } from "../../septuagint/alignment";
-import { fixWord } from "../../septuagint/annotation";
-import { CACHE as LXX_CACHE } from "../../septuagint/fetch";
-import { readLxxMorph } from "../../septuagint/lib/lxxmorph";
-import { lxxMorphFile } from "../../septuagint/sources";
+import { cached } from "../../greek-bible/common";
+import { MOVES, UNPRINTED } from "../../greek-bible/septuagint/alignment";
+import { fixWord } from "../../greek-bible/septuagint/annotation";
+import { readLxxMorph } from "../../greek-bible/septuagint/lib/lxxmorph";
+import { lxxMorphFile } from "../../greek-bible/septuagint/sources";
 import { BOOKS, OLD_TESTAMENT } from "../books";
 import { SEPTUAGINT } from "../fetch";
 import { align, latinVerses, writeAlignment, type ParallelVerse } from "./align";
 
 /**
- * The Greek of each book of the Old Testament: lxx-morph's files (corpora/septuagint/books.ts), each with the Greek
+ * The Greek of each book of the Old Testament: lxx-morph's files (corpora/greek-bible/septuagint/books.ts), each with the Greek
  * chapters taken (all by default) and what to add to their numbers for the Latin's. Joshua and Judges are Codex
- * Vaticanus's text, as in the Septuagint edition; Tobit the longer text of Codex Sinaiticus, nearer the Vulgate's;
+ * Vaticanus's text, as in the Greek Bible reader's Septuagint; Tobit the longer text of Codex Sinaiticus, nearer the Vulgate's;
  * Daniel, Susanna and Bel Theodotion's, which the Vulgate's additions translate. Esdras and Nehemias are 2 Esdras,
  * and Baruch 6 is the Letter of Jeremiah.
  */
@@ -85,11 +85,12 @@ const oldTestament = BOOKS.filter((book) => (OLD_TESTAMENT as readonly string[])
 const missing = oldTestament.filter((book) => !GREEK[book.code]);
 if (missing.length) throw new Error(`No Greek for ${missing.map((book) => book.code).join(", ")}`);
 
+const septuagint = cached("septuagint");
 const greek = new Map<string, ParallelVerse[]>();
 for (const book of oldTestament) {
   const verses: ParallelVerse[] = [];
   for (const { file, chapters, offset = 0 } of GREEK[book.code]!) {
-    for (const verse of readLxxMorph(await Bun.file(join(LXX_CACHE, lxxMorphFile(file))).text(), file, MOVES[file] ?? [])) {
+    for (const verse of readLxxMorph(await septuagint(lxxMorphFile(file)), file, MOVES[file] ?? [])) {
       const [chapter, number] = verse.ref.split(":") as [string, string];
       if (chapters && (Number(chapter) < chapters[0] || Number(chapter) > chapters[1])) continue;
       const unprinted = UNPRINTED[`${file} ${verse.ref}`];

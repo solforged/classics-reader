@@ -10,8 +10,7 @@ export type ManuscriptTheme =
   | "latin"
   | "vulgate"
   | "tanakh"
-  | "septuagint"
-  | "greeknt"
+  | "greek-bible"
   | "gothic"
   | "slavonic";
 
