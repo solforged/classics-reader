@@ -70,8 +70,7 @@ export const READERS = {
   spanish: { pack: "osp", shelf: "romance" },
   // The Bible: the originals, then the translations in the order they were made.
   tanakh: { pack: "hbo", shelf: "bible" },
-  greeknt: { pack: "grc", shelf: "bible" },
-  septuagint: { pack: "grc", shelf: "bible" },
+  "greek-bible": { pack: "grc", shelf: "bible" },
   gothic: { pack: "got", shelf: "bible" },
   vulgate: { pack: "lat", shelf: "bible" },
   slavonic: { pack: "chu", shelf: "bible" },
@@ -111,6 +110,8 @@ export const MOVED: Readonly<Record<string, { reader: ReaderId; collection: stri
   bogdanov: { reader: "russian-radicals", collection: "bogdanov" },
   mikhailovsky: { reader: "russian-radicals", collection: "mikhailovsky" },
   tkachev: { reader: "russian-radicals", collection: "tkachev" },
+  septuagint: { reader: "greek-bible", collection: "septuagint" },
+  greeknt: { reader: "greek-bible", collection: "new-testament" },
 };
 
 /** The reader READER names (default "edda"); throws on an unknown id. */

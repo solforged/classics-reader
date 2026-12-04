@@ -1,5 +1,5 @@
-// Repairs to lxx-morph's analyses, and the lemmas no dictionary lists (corpora/septuagint/build.ts). The build stops
-// if a repair goes unused.
+// Repairs to lxx-morph's analyses, and the lemmas no dictionary lists (corpora/greek-bible/septuagint/build.ts). The
+// build stops if a repair goes unused.
 import type { LxxWord } from "./lib/lxxmorph";
 
 /** Analyses lxx-morph gets wrong, by "file chapter:verse surface" → the fields that replace its own. */

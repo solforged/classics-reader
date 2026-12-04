@@ -1,4 +1,5 @@
-// Pinned sources for the Greek New Testament edition. Each file is checked against its SHA-256 after download.
+// Pinned sources for the Greek New Testament, a collection of the Greek Bible reader. Each file is checked against its
+// SHA-256 after download.
 //
 // Tischendorf's eighth edition with morphology, Strong's numbers and lemmas (Ulrik Sandborg-Petersen, version 2.8,
 // 2019; public domain by its README), in MorphGNT's release repository: the word-per-line text in Unicode, a file per
@@ -7,7 +8,7 @@
 //
 // The Middle Liddell and the LSJ are the Ancient Greek readers' shared pins (packs/grc/build/sources.ts), fetched into
 // their cache.
-import { MIRRORS as SLAVONIC_MIRRORS, SOURCES as SLAVONIC } from "../slavonic/sources";
+import { MIRRORS as SLAVONIC_MIRRORS, SOURCES as SLAVONIC } from "../../slavonic/sources";
 import { BOOKS } from "./books";
 
 export const TISCHENDORF_COMMIT = "795f2f4f9fe7cb98bf8736b0c5cb59c43aa9c32e";

@@ -3,7 +3,7 @@
 // where a paragraph begins, C where a chapter does, . for none), the word as Tischendorf printed it (the ketiv) and as
 // the editor corrects it (the qere), with its punctuation, Robinson's tag of the qere, its Strong's number, and two
 // lemmas, Strong's and Friberg's, between " ! ".
-import type { Piece } from "../../../scripts/core/types";
+import type { Piece } from "../../../../scripts/core/types";
 import { LEMMAS, TWICE } from "../annotation";
 
 export interface TischWord {

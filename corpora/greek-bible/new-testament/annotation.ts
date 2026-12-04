@@ -1,4 +1,4 @@
-// Repairs to the Tischendorf edition's lemmas, and the lemmas no dictionary lists (corpora/greeknt/build.ts).
+// Repairs to the Tischendorf edition's lemmas, and the lemmas no dictionary lists (corpora/greek-bible/new-testament/build.ts).
 
 /** Friberg's lemmas as the edition gives them → the lemma the reader shows. */
 export const LEMMAS: Readonly<Record<string, string>> = {
