@@ -1,5 +1,7 @@
 // Extracts the 100%-validated 1864 Durand edition of Fustel de Coulanges's La Cité antique from French Wikisource
-// into data/fr/<slug>.tsv (scripts/core/source-tsv.ts) and prints the chapter footnotes and page spans for review.
+// into data/fr/<slug>.tsv (scripts/core/source-tsv.ts) and stages French footnotes + anchor contexts for translation.
+// Usage: bun corpora/fustel/tools/import-wikisource.ts [slug ...]
+import { existsSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { load } from "cheerio";
@@ -10,6 +12,7 @@ interface ChapterSpec {
   page: string;
   headFr: string;
   headEn: string;
+  subheads?: Readonly<Record<string, readonly [fr: string, en: string]>>;
 }
 
 const CHAPTERS: readonly ChapterSpec[] = [
@@ -43,24 +46,123 @@ const CHAPTERS: readonly ChapterSpec[] = [
     headFr: "Chapitre IV — La religion domestique",
     headEn: "Chapter IV — The Domestic Religion",
   },
+  {
+    slug: "book2-ch1",
+    page: "La Cité antique, 1864/Livre II/Chapitre I",
+    headFr: "Chapitre I — La religion a été le principe constitutif de la famille ancienne",
+    headEn: "Chapter I — Religion Was the Constituent Principle of the Ancient Family",
+  },
+  {
+    slug: "book2-ch2",
+    page: "La Cité antique, 1864/Livre II/Chapitre II",
+    headFr: "Chapitre II — Le mariage",
+    headEn: "Chapter II — Marriage",
+  },
+  {
+    slug: "book2-ch3",
+    page: "La Cité antique, 1864/Livre II/Chapitre III",
+    headFr: "Chapitre III — De la continuité de la famille ; célibat interdit ; divorce en cas de stérilité ; inégalité entre le fils et la fille",
+    headEn: "Chapter III — Continuity of the Family; Celibacy Forbidden; Divorce for Sterility; Inequality Between Son and Daughter",
+  },
+  {
+    slug: "book2-ch4",
+    page: "La Cité antique, 1864/Livre II/Chapitre IV",
+    headFr: "Chapitre IV — De l’adoption et de l’émancipation",
+    headEn: "Chapter IV — Adoption and Emancipation",
+  },
+  {
+    slug: "book2-ch5",
+    page: "La Cité antique, 1864/Livre II/Chapitre V",
+    headFr: "Chapitre V — De la parenté. De ce que les Romains appelaient agnation",
+    headEn: "Chapter V — Kinship: What the Romans Called Agnation",
+  },
+  {
+    slug: "book2-ch6",
+    page: "La Cité antique, 1864/Livre II/Chapitre VI",
+    headFr: "Chapitre VI — Le droit de propriété",
+    headEn: "Chapter VI — The Right of Property",
+  },
+  {
+    slug: "book2-ch7",
+    page: "La Cité antique, 1864/Livre II/Chapitre VII",
+    headFr: "Chapitre VII — Le droit de succession",
+    headEn: "Chapter VII — The Right of Succession",
+    subheads: {
+      "1": ["1° Nature et principe du droit de succession chez les anciens", "1. Nature and Principle of the Right of Succession Among the Ancients"],
+      "2": ["2° Le fils hérite, non la fille", "2. The Son Inherits, Not the Daughter"],
+      "3": ["3° De la succession collatérale", "3. On Collateral Succession"],
+      "4": ["4° Effets de l’émancipation et de l’adoption", "4. Effects of Emancipation and Adoption"],
+      "5": ["5° Le testament n’était pas connu à l’origine", "5. The Will Was Originally Unknown"],
+      "6": ["6° Le droit d’aînesse", "6. Primogeniture"],
+    },
+  },
+  {
+    slug: "book2-ch8",
+    page: "La Cité antique, 1864/Livre II/Chapitre VIII",
+    headFr: "Chapitre VIII — L’autorité dans la famille",
+    headEn: "Chapter VIII — Authority in the Family",
+    subheads: {
+      "1": ["1° Principe et nature de la puissance paternelle chez les anciens", "1. Principle and Nature of Paternal Power Among the Ancients"],
+      "2": ["2° Énumération des droits qui composaient la puissance paternelle", "2. Enumeration of the Rights Comprising Paternal Power"],
+    },
+  },
+  {
+    slug: "book2-ch9",
+    page: "La Cité antique, 1864/Livre II/Chapitre IX",
+    headFr: "Chapitre IX — La morale de la famille",
+    headEn: "Chapter IX — Family Morality",
+  },
+  {
+    slug: "book2-ch10",
+    page: "La Cité antique, 1864/Livre II/Chapitre X",
+    headFr: "Chapitre X — La gens à Rome et en Grèce",
+    headEn: "Chapter X — The Gens at Rome and in Greece",
+    subheads: {
+      "1": ["1° Ce que les écrivains anciens nous font connaître de la gens", "1. What the Ancient Writers Tell Us About the Gens"],
+      "2": ["2° Examen de quelques opinions qui ont été émises pour expliquer la gens romaine", "2. Examination of Some Opinions Put Forward to Explain the Roman Gens"],
+      "3": ["3° La gens est la famille ayant encore son organisation primitive et son unité", "3. The Gens Is the Family Still Retaining Its Primitive Organization and Unity"],
+      "4": ["4° La famille (gens) a été d’abord la seule forme de société", "4. The Family (Gens) Was at First the Only Form of Society"],
+    },
+  },
 ];
 
 const DATA = join(import.meta.dir, "..", "data");
+const CACHE = join(import.meta.dir, "..", "..", "..", ".cache", "sources", "fustel");
 const cleanSpaces = (text: string): string =>
   text.replace(/[\u00a0\u2007\u2009\u202f]/gu, " ").replace(/\s+/gu, " ").trim();
 
 await mkdir(join(DATA, "fr"), { recursive: true });
 await mkdir(join(DATA, "notes"), { recursive: true });
+await mkdir(CACHE, { recursive: true });
 
-for (const ch of CHAPTERS) {
-  const url = `https://fr.wikisource.org/w/api.php?action=parse&page=${encodeURIComponent(ch.page)}&prop=text|revid&disablelimitreport=1&format=json`;
-  const resp = await fetch(url, { headers: { "User-Agent": "ClassicsReader/1.0 (fustel; build-time import)" } });
-  if (!resp.ok) throw new Error(`${ch.page}: HTTP ${resp.status}`);
-  const json = (await resp.json()) as { parse: { revid: number; text: { "*": string } } };
+const filter = new Set(process.argv.slice(2));
+const selected = filter.size ? CHAPTERS.filter((c) => filter.has(c.slug)) : CHAPTERS;
+
+for (const ch of selected) {
+  const cachePath = join(CACHE, `${ch.slug}.json`);
+  let rawJson: string;
+  if (existsSync(cachePath)) {
+    rawJson = await Bun.file(cachePath).text();
+  } else {
+    const url = `https://fr.wikisource.org/w/api.php?action=parse&page=${encodeURIComponent(ch.page)}&prop=text|revid&disablelimitreport=1&format=json`;
+    let resp: Response;
+    for (let attempt = 1; ; attempt++) {
+      await Bun.sleep(500);
+      resp = await fetch(url, { headers: { "User-Agent": "ClassicsReader/1.0 (fustel; build-time import)" } });
+      if (resp.ok) break;
+      if (attempt >= 5) throw new Error(`${ch.page}: HTTP ${resp.status}`);
+      await Bun.sleep(attempt * 2000);
+    }
+    rawJson = await resp.text();
+    await Bun.write(cachePath, rawJson);
+  }
+  const json = JSON.parse(rawJson) as { parse: { revid: number; text: { "*": string } } };
   const html = json.parse.text["*"];
   const $ = load(html);
 
-  const pageSpan = $("#ws-data .ws-pages").text().trim();
+  const pageNums = [...$(".prp-pages-output .pagenum")].map((e) => $(e).attr("id")).filter(Boolean);
+  const pageSpan = pageNums.length ? `${pageNums[0]}–${pageNums.at(-1)}` : $("#ws-data .ws-pages").text().trim();
+
   const rawNotes = new Map<string, string>();
   $("ol.references li").each((i, el) => {
     const id = String(i + 1);
@@ -72,10 +174,34 @@ for (const ch of CHAPTERS) {
   out.find(".ws-noexport, style, .pagenum, hr").remove();
   const lines: string[] = [`H\th-1\t${ch.headFr}\t${ch.headEn}`];
   const seenRefs: string[] = [];
+  const anchors: string[] = [];
   let par = 0;
+  let sub = 0;
 
-  out.find("p").each((_, el) => {
+  out.children().each((_, el) => {
+    const tag = el.tagName;
+    if (tag === "h5") {
+      const txt = cleanSpaces($(el).text());
+      const m = /^(\d+)/u.exec(txt);
+      const spec = m && ch.subheads?.[m[1]!];
+      if (!spec) throw new Error(`${ch.slug}: unmapped <h5> ${JSON.stringify(txt)}`);
+      sub++;
+      lines.push(`H\th-${sub + 1}\t${spec[0]}\t${spec[1]}`);
+      return;
+    }
+    if (tag === "table") {
+      const rows = $(el).find("tr").toArray()
+        .map((tr) => $(tr).find("td").toArray().map((td) => cleanSpaces($(td).text())).filter(Boolean).join(" ; "))
+        .filter(Boolean);
+      if (rows.length) {
+        par++;
+        lines.push(`P\t${par}\t${rows.join(" — ")}`);
+      }
+      return;
+    }
+    if (tag !== "p") return;
     const $el = $(el).clone();
+    const rawWithRefs = cleanSpaces($el.text());
     const refs: string[] = [];
     $el.find("sup.reference").each((__, sup) => {
       const m = /\[(\d+)\]/u.exec($(sup).text());
@@ -88,6 +214,12 @@ for (const ch of CHAPTERS) {
     if (!text) return;
     par++;
     lines.push(refs.length ? `P\t${par}\t${text}\t${refs.join(",")}` : `P\t${par}\t${text}`);
+    for (const m of rawWithRefs.matchAll(/\[(\d+)\]/gu)) {
+      const idx = m.index!;
+      const before = rawWithRefs.slice(Math.max(0, idx - 60), idx);
+      const after = rawWithRefs.slice(idx + m[0].length, idx + m[0].length + 25);
+      anchors.push(`p${par} [${m[1]}]: …${before}<<${m[1]}>>${after}…`);
+    }
   });
 
   if (seenRefs.length !== rawNotes.size) {
@@ -104,9 +236,10 @@ for (const ch of CHAPTERS) {
   await Bun.write(frPath, frTsv);
 
   if (rawNotes.size > 0) {
-    const noteLines = [...rawNotes.entries()].map(([id, fr]) => `${id}\t${fr}\tTODO`);
-    await Bun.write(join(DATA, "notes", `${ch.slug}.fr.tsv`), noteLines.join("\n") + "\n");
+    const noteLines = [...rawNotes.entries()].map(([id, fr]) => `${id}\t${fr}`);
+    await Bun.write(join(CACHE, `${ch.slug}.notes-fr.tsv`), noteLines.join("\n") + "\n");
+    await Bun.write(join(CACHE, `${ch.slug}.anchors.txt`), anchors.join("\n") + "\n");
   }
 
-  console.log(`${ch.slug}: revid=${json.parse.revid}, pp. ${pageSpan}, ${par} pars, ${rawNotes.size} notes, SHA=${sha256(frTsv)}`);
+  console.log(`${ch.slug}: revid=${json.parse.revid}, pp. ${pageSpan}, ${par} pars, ${sub} subheads, ${rawNotes.size} notes, SHA=${sha256(frTsv)}`);
 }
