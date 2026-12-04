@@ -313,7 +313,10 @@ for (const [packId, bundle] of langBundles) {
 
   langJobs.push(
     limitCompress(async () => {
-      const wire = await writeWirePackFile(built.wireBytes, `lang-${packId}.db`, outDir);
+      // Ultra level 22 trims grc and lat 3–4% but the smaller packs under 0.5%; keeping those at 19 keeps their
+      // content-addressed names, so installed copies aren't re-downloaded for nothing.
+      const level = built.wireBytes.byteLength >= 32 * 1024 * 1024 ? 22 : 19;
+      const wire = await writeWirePackFile(built.wireBytes, `lang-${packId}.db`, outDir, { level });
       console.log(
         `lang-${packId.padEnd(15)} ${fmtMB(wire.bytes)} raw  ${fmtMB(wire.zstBytes)} zst`
         + `${dbBytes !== undefined ? `  ${fmtMB(dbBytes)} db` : ""}`
