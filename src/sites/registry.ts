@@ -27,7 +27,7 @@ export const SECTIONS = [
     subtitle: "History, scholarship and political thought of the nineteenth and twentieth centuries",
     shelves: [
       { id: "history", title: "History", subtitle: "Historical writing in its original languages" },
-      { id: "scholarship", title: "Classical Scholarship", subtitle: "Nineteenth-century German scholarship on the ancient world" },
+      { id: "scholarship", title: "Classical Scholarship", subtitle: "Nineteenth-century scholarship on the ancient world" },
       {
         id: "left",
         title: "Marx & the Radical Left",
@@ -77,6 +77,7 @@ export const READERS = {
   "french-history": { pack: "fra", shelf: "history" },
   klyuchevsky: { pack: "rus", shelf: "history" },
   altertum: { pack: "deu", shelf: "scholarship" },
+  fustel: { pack: "fra", shelf: "scholarship" },
   "russian-radicals": { pack: "rus", shelf: "left" },
   gcr: { pack: "deu", shelf: "conservative-revolution" },
 } as const satisfies Readonly<Record<string, { pack: string; shelf: ShelfId }>>;
