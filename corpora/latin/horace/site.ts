@@ -128,6 +128,7 @@ export const horace: Collection = {
     title: "Horace",
     subtitle: "Q. Horatius Flaccus · Odes · Ars Poetica",
     notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
+    group: "Poetry",
   },
   credits: "Horace: Paul Shorey and Gordon J. Laing’s Latin (1919) and John Conington’s English (1882) of the Odes; the " +
     "Latin of the Ars Poetica as the Perseus Digital Library gives it, with the reader’s own AI-assisted English, awaiting review.",

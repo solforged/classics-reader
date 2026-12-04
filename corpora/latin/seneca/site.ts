@@ -269,6 +269,7 @@ export const seneca: Collection = {
       credit: "Gummere’s note to his translation (Loeb, 1917–1925), via English Wikisource.",
       introLabel: "Introduction",
     },
+    group: "Prose",
   },
   credits: "Seneca: Richard M. Gummere’s Latin and English of the letters to Lucilius (Loeb, 1917–1925), the Latin via " +
     "the Perseus Digital Library and the English via English Wikisource.",

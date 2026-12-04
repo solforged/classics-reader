@@ -82,6 +82,7 @@ export const pindar: Collection = {
     sourceNotes: {
       e: `<span class="badge" title="Tagged automatically by GLAUx 2.1 and not checked word by word">machine-tagged</span>`,
     },
+    group: "Epic & Lyric",
   },
   groups: GROUPS,
   credits: "Pindar: Sir John Sandys’s Loeb text (1915), public domain, via the Perseus Digital Library; annotation from " +

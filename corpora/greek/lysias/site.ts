@@ -11,6 +11,7 @@ export const lysias: Collection = {
     title: "Lysias",
     subtitle: "Λυσίας · Ὑπὲρ τοῦ Ἐρατοσθένους φόνου",
     notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
+    group: "Oratory, Criticism & Satire",
   },
   groups: GROUPS,
   credits: "Lysias: W. R. M. Lamb’s text (Loeb, 1930) as the Perseus Digital Library gives it, tokenized and annotated by " +

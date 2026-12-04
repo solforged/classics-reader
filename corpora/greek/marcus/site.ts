@@ -60,6 +60,7 @@ export const marcus: Collection = {
     sourceNotes: {
       e: `<span class="badge" title="Tagged automatically by GLAUx 2.1 and not checked word by word">machine-tagged</span>`,
     },
+    group: "Philosophy",
   },
   groups: GROUPS,
   credits: "Marcus Aurelius: Jan Hendrik Leopold’s Teubner text (1908), public domain, via the Perseus Digital " +

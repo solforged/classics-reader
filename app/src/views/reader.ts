@@ -26,9 +26,12 @@ import {
 } from "../render";
 import {
   appState,
+  collectionHash,
+  findCatalogReader,
   getMarksEnabled,
   getOutlineOpen,
   getReadingMode,
+  hasCollectionPages,
   libraryCrumbs,
   packIdForReader,
   setMarksEnabled,
@@ -159,10 +162,15 @@ export async function renderWorkView(
     ? `<details class="work-intro"><summary>${esc(notes?.introLabel ?? "Introduction")}</summary>${meta.work.intro.map((p) => `<p>${p}</p>`).join("")}</details>`
     : "";
 
+  // Where a reader's collections have pages, the work sits under its collection's: Ancient Greek › Plutarch › Theseus.
+  const collectionCrumb = collection && hasCollectionPages(findCatalogReader(readerId))
+    ? [{ label: collection.title, href: collectionHash(readerId, collection.id) }]
+    : [];
   const crumbs = meta.works.length > 1 || meta.site.collections.length > 1
     ? [
       ...libraryCrumbs(),
       { label: meta.site.shortName, href: `#/${encodeURIComponent(readerId)}` },
+      ...collectionCrumb,
       { label: meta.work.title },
     ]
     : [...libraryCrumbs(), { label: meta.work.title }];

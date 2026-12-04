@@ -10,6 +10,7 @@ export const propertius: Collection = {
     title: "Propertius",
     subtitle: "Sex. Propertius · Elegiae · Book 1",
     notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
+    group: "Poetry",
   },
   credits: "Propertius: Lucian Mueller’s Latin (Teubner, 1898), public domain, via the Perseus Digital Library; " +
     "the English is the reader’s own AI-assisted draft, awaiting review.",

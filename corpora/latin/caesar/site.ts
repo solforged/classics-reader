@@ -10,6 +10,7 @@ export const caesar: Collection = {
     title: "Caesar",
     subtitle: "C. Iulius Caesar · De bello Gallico",
     notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
+    group: "Prose",
   },
   credits: "Caesar: T. Rice Holmes’s Latin (1914), public domain, via the Perseus Digital Library; " +
     "the English is the reader’s own AI-assisted draft, awaiting review.",

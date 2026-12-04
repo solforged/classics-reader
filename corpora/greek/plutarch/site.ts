@@ -525,6 +525,7 @@ export const plutarch: Collection = {
     title: "Plutarch",
     subtitle: "Πλούταρχος · Βίοι Παράλληλοι · the Parallel Lives",
     notes: { credit: "Bernadotte Perrin’s note to his translation (Loeb Classical Library, 1914–1926), via the Perseus Digital Library.", introLabel: "About this life" },
+    group: "History & Biography",
   },
   groups: PAIRS.map((pair) => pair.group),
   credits: "Plutarch: Bernadotte Perrin’s Loeb text and translation of the Lives (1914–1926), public domain, via the " +

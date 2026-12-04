@@ -328,6 +328,8 @@ export interface CatalogCollection extends CompressedPackInfo {
   id: string;
   title: string;
   subtitle?: string;
+  /** Heading on the reader's index of collections: CollectionInfo.group. */
+  group?: string;
   rows: number;
   tokens: number;
   lemmas: number;

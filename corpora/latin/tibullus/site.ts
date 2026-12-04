@@ -10,6 +10,7 @@ export const tibullus: Collection = {
     title: "Tibullus",
     subtitle: "Albius Tibullus · Elegiae · Books 1–3",
     notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
+    group: "Poetry",
   },
   credits: "Tibullus: J. P. Postgate’s Latin (Oxford, 1905), public domain, via the Perseus Digital Library; " +
     "the English is the reader’s own AI-assisted draft, awaiting review.",

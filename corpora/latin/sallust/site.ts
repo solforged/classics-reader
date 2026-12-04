@@ -10,6 +10,7 @@ export const sallust: Collection = {
     title: "Sallust",
     subtitle: "C. Sallustius Crispus · Bellum Catilinae",
     notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
+    group: "Prose",
   },
   credits: "Sallust: Axel W. Ahlberg’s Latin (1919), public domain, via the Perseus Digital Library; " +
     "the English is the reader’s own AI-assisted draft, awaiting review.",

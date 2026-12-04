@@ -34,7 +34,7 @@ const paragraph = { name: "Paragraph" };
 const chapter = { name: "Chapter", list: true, opening: true };
 
 export const aquinas: Collection = {
-  info: { id: collection, title: "Thomas Aquinas", subtitle: "Thomas de Aquino" },
+  info: { id: collection, title: "Thomas Aquinas", subtitle: "Thomas de Aquino", group: "Late Antique & Medieval" },
   groups: [THEOLOGY, GENTILES, SHORT],
   credits: "Aquinas: texts chiefly from the Dominican House of Studies mirror; " +
     'Latin annotation from the Index Thomisticus Treebank (<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>).',

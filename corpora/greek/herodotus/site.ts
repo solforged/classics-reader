@@ -33,6 +33,7 @@ export const herodotus: Collection = {
     title: "Herodotus",
     subtitle: "Ἡρόδοτος · Ἱστορίαι · the Histories",
     notes: { credit: "A. D. Godley’s note to his translation (Loeb Classical Library, 1920–1925), via the Perseus Digital Library.", introLabel: "About this book" },
+    group: "History & Biography",
   },
   groups: ["Histories"],
   credits: "Herodotus: A. D. Godley’s Loeb text and translation (1920–1925), public domain, via the Perseus Digital Library; " +

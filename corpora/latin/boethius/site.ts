@@ -26,7 +26,7 @@ const book = (n: number, english: string, summary: string): WorkInfo => ({
 });
 
 export const boethius: Collection = {
-  info: { id: "boethius", title: "Boethius", subtitle: "Anicius Manlius Severinus Boethius · Philosophiae Consolatio" },
+  info: { id: "boethius", title: "Boethius", subtitle: "Anicius Manlius Severinus Boethius · Philosophiae Consolatio", group: "Late Antique & Medieval" },
   groups: [GROUP],
   credits: "Boethius: E. K. Rand’s Latin and the English of “I. T.” (1609) as H. F. Stewart revised it, from their " +
     "Loeb edition (1918), public domain, via Project Gutenberg; annotation by UDPipe 2 (model trained on LASLA by " +

@@ -10,6 +10,7 @@ export const euripides: Collection = {
     title: "Euripides",
     subtitle: "Εὐριπίδης · Μήδεια · Ἱππόλυτος · Τρῳάδες · Βάκχαι",
     notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
+    group: "Drama",
   },
   groups: GROUPS,
   credits: "Euripides: the Greek texts of the Medea, the Hippolytus, the Trojan Women and the Bacchae as the Perseus Digital Library gives it (Gilbert Murray’s Oxford text, " +

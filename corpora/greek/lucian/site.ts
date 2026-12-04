@@ -11,6 +11,7 @@ export const lucian: Collection = {
     title: "Lucian",
     subtitle: "Λουκιανός · Ἀληθῆ διηγήματα · True Histories",
     notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
+    group: "Oratory, Criticism & Satire",
   },
   groups: GROUPS,
   credits: "Lucian: A. M. Harmon’s text (Loeb, 1913), public domain, as tokenized and annotated by GLAUx 2.1 " +

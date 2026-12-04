@@ -11,6 +11,7 @@ export const aeschylus: Collection = {
     title: "Aeschylus",
     subtitle: "Αἰσχύλος · Πέρσαι · Ὀρέστεια · Προμηθεὺς Δεσμώτης",
     notes: { credit: "Translator’s note to the reader’s own draft translation (AI-assisted, not yet reviewed).", introLabel: "About this translation" },
+    group: "Drama",
   },
   groups: GROUPS,
   credits: "Aeschylus: the Greek text of the Persians, the Oresteia and the Prometheus Bound as the Perseus Digital Library gives it (Herbert Weir Smyth’s Loeb, " +
