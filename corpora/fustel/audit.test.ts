@@ -72,11 +72,37 @@ describe("fustel corpus integrity", () => {
       lemma: "état",
       morph: "NOUN Gender=Masc|Number=Sing",
     });
+    expect(repairWord({ form: "fît", lemma: "fîre", upos: "AUX", morph: "AUX Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin" })).toEqual({
+      lemma: "faire",
+      morph: "AUX Mood=Sub|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin",
+    });
+    expect(repairWord({ form: "crut", lemma: "croistre", upos: "VERB", morph: "VERB Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin" })).toEqual({
+      lemma: "croire",
+      morph: "VERB Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin",
+    });
+    expect(repairWord({ form: "suis-nous", lemma: "suis-nous", upos: "PRON", morph: "PRON Number=Plur" })).toEqual({
+      lemma: "suivre",
+      morph: "VERB Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin",
+    });
+    expect(repairWord({ form: "mundus", lemma: "mundu", upos: "X", morph: "X" })).toEqual({
+      lemma: "mundus",
+      morph: "NOUN Number=Sing",
+    });
+    expect(repairWord({ form: "Dis", lemma: "dire", upos: "VERB", morph: "VERB" })).toEqual({
+      lemma: "Dis",
+      morph: "X Foreign=Yes",
+    });
     expect(modernKey("complétement")).toBe("complètement");
     expect(modernKey("privilége")).toBe("privilège");
     expect(modernKey("cortége")).toBe("cortège");
     expect(modernKey("sacrilége")).toBe("sacrilège");
+    expect(modernKey("collége")).toBe("collège");
+    expect(modernKey("chorége")).toBe("chorège");
+    expect(modernKey("siége")).toBe("siège");
     expect(modernKey("emblême")).toBe("emblème");
     expect(modernKey("poëte")).toBe("poète");
+    expect(modernKey("poëme")).toBe("poème");
+    expect(modernKey("rhythme")).toBe("rythme");
+    expect(modernKey("rhythmer")).toBe("rythmer");
   });
 });
