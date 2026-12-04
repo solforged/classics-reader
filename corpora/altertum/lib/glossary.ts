@@ -2,8 +2,9 @@
 // 1887 spelling and the Latin he writes as Latin (keyed by the form UDPipe leaves as its lemma; lib/lemmas.ts maps
 // inflected Latin to these heads), then Rohde's terms for the novel and its forerunners and the scholars, works and
 // names he cites, then Usener's terms, the abbreviations of his citations, and the gods, heroes, places and scholars he
-// names, then Droysen's Greek world (peoples, places, persons and terms of the Hellenismus, Book 1). The English
-// column of the reader renders the German terms as data/terms/<collection>.tsv fixes them.
+// names, with the Lithuanian, Latvian and Old Prussian gods of his §7 and the Latin of his quotations, then Droysen's
+// Greek world (peoples, places, persons and terms of the Hellenismus, Book 1). The English column of the reader
+// renders the German terms as data/terms/<collection>.tsv fixes them.
 import type { GlossaryItem } from "../../../scripts/core/glossary";
 
 export const GLOSSARY: readonly GlossaryItem[] = [
@@ -5103,6 +5104,6664 @@ export const GLOSSARY: readonly GlossaryItem[] = [
     head: "Sabus",
     pos: "proper noun",
     gloss: "Sabus, the legendary eponym of the Sabines",
+  },
+  // Usener §§6–8: Lithuanian, Latvian and Old Prussian gods and words
+  {
+    head: "dë̃vas",
+    pos: "noun",
+    gloss: "Lithuanian word: god; Usener writes it after a genitive, as in ‘Ganỹklos dë̃vas’, ‘god of the pasture’, and supplies it after Audros, ‘god of the storm-flood’",
+  },
+  {
+    head: "baubis",
+    pos: "proper noun",
+    gloss: "Lithuanian god of cattle: Baúbis, ‘bellower’, the ‘cow and ox god’, still invoked in the first half of the 17th century (Praetorius)",
+  },
+  {
+    head: "birbullis",
+    pos: "proper noun",
+    gloss: "Lithuanian god of bees: in Praetorius ‘Bicziu birbullis’, ‘bee god’, beside plain Birbullis; birbulis is ‘hummer’, an agent noun of bir̃bti, ‘to hum’",
+  },
+  {
+    head: "Barzdùkai",
+    pos: "proper noun",
+    gloss: "Lithuanian plural: ‘bearded’ thumblings that bestow blessing and live in the earth under the elder; a table is laid for them in the barn (Praetorius); from barzdà, ‘beard’, so ‘little bearded men’",
+  },
+  {
+    head: "ėratìnis",
+    pos: "proper noun",
+    gloss: "Lithuanian god of lambs (Praetorius): a noun made from an adjective in -ìnis marking belonging, from ėráitis, diminutive of ė́ras, ‘lamb’",
+  },
+  {
+    head: "auszrà",
+    pos: "proper noun",
+    gloss: "Lithuanian: auszrà, ‘dawn’; Usener identifies it with the ‘Ausca’ of Lasicius, the goddess ‘of the rays of the sun’",
+  },
+  {
+    head: "Bangputỹs",
+    pos: "proper noun",
+    gloss: "Lithuanian god, literally ‘wave-blower’ (bangà, ‘wave’, puczù, ‘to blow’), also called Bangũ dëváitis, ‘wave god’; Praetorius makes him a god of water, and elsewhere a god of storm to whom a spoon is stolen and burned",
+  },
+  {
+    head: "Dimstipatis",
+    pos: "proper noun",
+    gloss: "Lithuanian god, ‘lord of the house’ (dimstis, ‘house, yard’); Rostowski, in Brückner, has him as the Lar, lord of smoke and hearth, to whom a pair of fowls is offered",
+  },
+  {
+    head: "Aspelenie",
+    pos: "proper noun",
+    gloss: "Lithuanian goddess in Lasicius, ‘Aspelenie (dea) angularis’, goddess of the corner; Usener gives Mannhardt’s fuller reading Aż(u)pelene, ‘she who lives behind the hearth’, guardian of the corner between hearth and wall",
+  },
+  {
+    head: "Budintaia",
+    pos: "proper noun",
+    gloss: "Lithuanian goddess in Lasicius, ‘Budintaia hominem dormientem excitat’, who wakes a sleeping person; Praetorius has Budintojis, ‘the waker’",
+  },
+  {
+    head: "Drebkulỹs",
+    pos: "proper noun",
+    gloss: "Lithuanian god: in Praetorius the servant of Pykallis, to whom the power to shake the earth is ascribed and who is invoked when an earthquake is noticed in a great storm; drebù drebė́ti, ‘to tremble’, and kuliù, ‘to thresh’, give ‘one who threshes so that it trembles’",
+  },
+  {
+    head: "eżerìnis",
+    pos: "proper noun",
+    gloss: "Lithuanian god of lakes (‘Ezernim lacuum deum’ in Lasicius); an adjective of éżeras, ‘pond, lake’; Usener counts the lake Eżerìnis among the deified features of the earth",
+  },
+  {
+    head: "Auszweitis",
+    pos: "proper noun",
+    gloss: "Lithuanian god in Praetorius, ‘a god of the sick and the healthy’ (Bretkius has Auszweikus), derived by him from sweikas, ‘healthy’; Usener says nothing can be done with this",
+  },
+  {
+    head: "Ausschauts",
+    pos: "proper noun",
+    gloss: "Name of a god in the Prussian Kirchenagende of 1530 (Ag), equated there with Aesculapius; Malecki has Auscautum, ‘god of health and sickness’",
+  },
+  {
+    head: "Auszrìnė",
+    pos: "proper noun",
+    gloss: "Lithuanian word: the morning star, from auszrà, ‘dawn’ (Schleicher)",
+  },
+  {
+    head: "Blizgulis",
+    pos: "proper noun",
+    gloss: "Lithuanian god of snow (Brodowski, via Schleicher); from blizgù blizgė́ti, ‘to flicker’: blizgulỹs or blizgùlis, ‘a glinting thing, flitter’, or an agent noun, ‘the sparkler, flickerer’",
+  },
+  {
+    head: "blizgė́ti",
+    pos: "verb",
+    gloss: "Lithuanian verb: blizgù blizgė́ti, ‘to flicker’",
+  },
+  {
+    head: "Birzulis",
+    pos: "proper noun",
+    gloss: "Lithuanian god ‘of birches, birch foliage and birch water’ (Lasicius, Praetorius); a diminutive of bérżas, ‘birch’; whether the root vowel is ir or er (berżùlis) cannot be decided",
+  },
+  {
+    head: "bësùks",
+    pos: "noun",
+    gloss: "Lithuanian: a devil, the bësùks, which Usener says is nothing but bësas, ‘the evil one’",
+  },
+  {
+    head: "birb",
+    pos: "word root",
+    gloss: "Lithuanian root birb-, ‘to hum, buzz’, as in bir̃bti and the bee god names Birbulis and Birbius",
+  },
+  {
+    head: "Aitvars",
+    pos: "proper noun",
+    gloss: "Lithuanian: Áitvaras, áitvars, ‘incubus qui post sepes habitat’ in Lasicius; in Praetorius an elf, a flying dragon with a fiery head, among the Nadrauians also a man with huge hands and feet; a living folk belief, to whom the first of cooked or roasted food must be given",
+  },
+  {
+    head: "dẽrintojis",
+    pos: "noun",
+    gloss: "Lithuanian word: ‘conciliator’; the reading Brückner reports as proposed behind Lasicius’ ‘Derfintos pacem conciliat’, whose name is corrupt, as the un-Lithuanian f shows",
+  },
+  {
+    head: "Drebinù",
+    pos: "verb",
+    gloss: "Lithuanian verb form drebinù; Usener says the name Drebkulỹs comes from drebù drebė́ti, ‘to tremble’, not from drebinù",
+  },
+  {
+    head: "ambraju",
+    pos: "verb",
+    gloss: "Lithuanian: ambraju, ‘I lure’, from which Praetorius derives Iszwambraitis (wiszta, ‘hen’); Usener says no such verb occurs in the dictionaries",
+  },
+  {
+    head: "auksztėjas",
+    pos: "noun",
+    gloss: "Lithuanian word: auksztėjas, ‘the highest’; Usener reads Lasicius’ ‘Auxtheias Vissagistis deus omnipotens atque summus’ as this plus vis(sa)galįsis (?), ‘the almighty’, evidently a translation of Christian expressions",
+  },
+  {
+    head: "ainjo",
+    pos: "word root",
+    gloss: "Lithuanian suffix -ainjo-, ‘provided with’, as in Lasicius’ ‘Ratainicza equorum deus’, from rãtas, ‘wheel’",
+  },
+  {
+    head: "apmaines",
+    pos: "noun",
+    gloss: "Lithuanian: ‘exchangers’, a name of the Laumės, female night spirits who carry off children and leave changelings in their place",
+  },
+  {
+    head: "auka",
+    pos: "noun",
+    gloss: "Latvian: auka, ‘storm’; H. Wissendorff finds it again in the first part of Occopirnus",
+  },
+  {
+    head: "Dársa",
+    pos: "proper noun",
+    gloss: "Latvian goddess of the garden: ‘Dárſa mâte’, ‘garden mother’, invoked by women and housewives, and by those working in the garden (Einhorn)",
+  },
+  {
+    head: "Bittes",
+    pos: "proper noun",
+    gloss: "Latvian goddess of bees: ‘Bittes mâte’ (Mannhardt)",
+  },
+  {
+    head: "dzert",
+    pos: "verb",
+    gloss: "Latvian verb: dzert, ‘to drink, carouse’; kāzas dzert, ‘to celebrate a wedding’, bēres dzert, ‘to hold a funeral feast’",
+  },
+  {
+    head: "deiw",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Brodowski’s ‘Pestis dea: Giltine deiwes’, deiwes is to be emended to deivė, ‘goddess’",
+  },
+  {
+    head: "barstukken",
+    pos: "proper noun",
+    gloss: "Lithuanian name in Praetorius’ spelling: the word he gives for the Bezdùkai (‘gods that live under the elder’), by his account corrupted from it",
+  },
+  {
+    head: "bhendh",
+    pos: "word root",
+    gloss: "Indo-European root bhendh-, ‘to bind’ (Gothic bindan, Greek πενθερός), to which Usener refers Lithuanian beñdras, ‘partner’",
+  },
+  {
+    head: "Natrimpe",
+    pos: "proper noun",
+    gloss: "Prussian: a name that stands in the Collatio episcopi Warmiensis of 1418 (Königsberg archive), which says that the heathen served ‘Patollum, Natrimpe and other shameful phantoms’; Voigt had read Pacullum Patrimpe",
+  },
+  {
+    head: "Jauczu",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Jauczu baubis, the ‘cow and ox god’, whose name Usener explains as ‘ox-bellower’ (jáutis ox, baubiù bellow); still invoked in the first half of the 17th century according to Praetorius",
+  },
+  {
+    head: "Medeinis",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Lasicius, with Ragaina, a god of the woods (‘Modeina et Ragaina siluestres sunt dii’)",
+  },
+  {
+    head: "Kurche",
+    pos: "proper noun",
+    gloss: "Prussian: the idol that, by the plain words of a document of 1249, was made once a year from the last ears of the harvest and worshipped as a god; Simon Grunau has Curcho as god of food and drink",
+  },
+  {
+    head: "Gurcho",
+    pos: "proper noun",
+    gloss: "Prussian god of the blessing of grain according to Praetorius (also Gurklius in Bretkun); Praetorius derives the name from gurklo ‘throat’",
+  },
+  {
+    head: "Kruminie",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Stryikowski, ‘Kruminie pradziu warpu, the bush woman’; Usener reads Krumìnė, the bush goddess of the beginnings of the ears, from krúmas ‘bush’",
+  },
+  {
+    head: "Kupole",
+    pos: "proper noun",
+    gloss: "Lithuanian and Prussian: bush of St John’s wort picked on Midsummer day and set on a pole, to whose spirit the householder prays for a good hay harvest",
+  },
+  {
+    head: "Laima",
+    pos: "proper noun",
+    gloss: "Lithuanian goddess of luck, called on at childbirth; Praetorius calls her ‘a heaven goddess’",
+  },
+  {
+    head: "Laumẽ",
+    pos: "proper noun",
+    gloss: "Lithuanian: Laumė, a being of folk belief on whose evening one must not spin or work; the thunderbolt is ‘the Laume’s teat’ and the rainbow ‘the Laume’s girdle’; she also appears as a water nymph",
+  },
+  {
+    head: "Lyginczus",
+    pos: "proper noun",
+    gloss: "Lithuanian god in Praetorius, the ‘leveller’ (lýginti ‘make equal’), who establishes right and concord, god of law",
+  },
+  {
+    head: "Mėletėlė",
+    pos: "proper noun",
+    gloss: "Lithuanian: Praetorius’ Meletelle, ‘the colour god’ invoked over the dye herbs so that they dye the smocks, properly the goddess of the blue colour; Mannhardt took it for ‘woad-aunt’ from mėlė ‘blue colour’",
+  },
+  {
+    head: "mėlės",
+    pos: "noun",
+    gloss: "Lithuanian word: plural of mėlė ‘blue colour’, dyer’s woad, the plant used for blue dye",
+  },
+  {
+    head: "Gardoaeten",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Malecki (and Lasicius), ‘Gardoaeten deum nautarum’, god of sailors; Praetorius gives Gardoytis, better Gardoutis, to whom fishermen prayed",
+  },
+  {
+    head: "Giltinẽ",
+    pos: "proper noun",
+    gloss: "Lithuanian goddess of death in Praetorius, still alive in popular consciousness and used for a sudden death",
+  },
+  {
+    head: "Kaukuczus",
+    pos: "proper noun",
+    gloss: "Lithuanian: a form in Praetorius which Usener says can only be an accusative plural, of the diminutive Kaukùczei, little Kaukai, thumb-sized beings with a red spot on the head",
+  },
+  {
+    head: "Laũkpatis",
+    pos: "proper noun",
+    gloss: "Lithuanian: ‘lord of the fields’; Lasicius says those about to plough or sow supplicate ‘Laukpatimo’",
+  },
+  {
+    head: "Gyrstys",
+    pos: "proper noun",
+    gloss: "Lithuanian: Praetorius’ spelling of Girýstis, the forest god, Silvanus, from gìrė ‘forest’",
+  },
+  {
+    head: "Kerpėczus",
+    pos: "proper noun",
+    gloss: "Lithuanian: Usener’s reading of the name of the god to whom, in Lasicius, those who gather moss in the forests sacrifice; from kérpė ‘lichen, tree moss’",
+  },
+  {
+    head: "osztėjà",
+    pos: "proper noun",
+    gloss: "Lithuanian: Lasicius’ Austheia, ‘the hummer’ (feminine), goddess of bees invoked especially at swarming; Usener derives it from õszti ‘hum’",
+  },
+  {
+    head: "Kaŕa",
+    pos: "proper noun",
+    gloss: "Latvian: in Kaŕa mâte, the ‘war goddess’ (Mannhardt’s Kurra mâte)",
+  },
+  {
+    head: "Laukamaat",
+    pos: "proper noun",
+    gloss: "Latvian: Lauka mâte, field goddess, whom people call on, according to Einhorn, when they go out into the fields",
+  },
+  {
+    head: "Lopemaat",
+    pos: "proper noun",
+    gloss: "Latvian: Lůpa mâte, cattle goddess (from lůps ‘livestock’), whom the Catholic Latvians confused with the Virgin Mary",
+  },
+  {
+    head: "meschemat",
+    pos: "proper noun",
+    gloss: "Latvian: Meschamaat (Meſcha mâte), goddess of the woods, called on by hunters and sportsmen who go into the forest, according to Einhorn",
+  },
+  {
+    head: "Ligo",
+    pos: "proper noun",
+    gloss: "Latvian: līgo, the refrain of the Midsummer songs sung on the evening before St John’s day; some have seen a goddess in it, but Wolter showed it was meant as an imperative call to the sun, from līgot ‘swing’",
+  },
+  {
+    head: "līgot",
+    pos: "verb",
+    gloss: "Latvian: ‘swing’ (to rock oneself); Lithuanian lingůti",
+  },
+  {
+    head: "lingůti.",
+    pos: "verb",
+    gloss: "Lithuanian: lingůti, ‘to swing’; compared with Latvian līgot",
+  },
+  {
+    head: "mâte",
+    pos: "noun",
+    gloss: "Latvian: māte, ‘mother’, as in Lauka mâte, Lůpa mâte, Meſcha mâte",
+  },
+  {
+    head: "mâmulite",
+    pos: "noun",
+    gloss: "Latvian: ‘little mother’ (diminutive of mâte), as in Szedu-mâmulite ‘flower-mother’, surname of Semes mâte, who in laments is called on as the one who closes the grave",
+  },
+  {
+    head: "kungs",
+    pos: "noun",
+    gloss: "Latvian: ‘lord, master’, as in mâjas kungs ‘lord of the homestead’",
+  },
+  {
+    head: "leetuwens",
+    pos: "noun",
+    gloss: "Latvian: ‘nightmare’ (the mare, an incubus); Ullmann’s Lettish lexicon gives leetõns and leetuwens in this sense, the first a contraction of the second",
+  },
+  {
+    head: "kálvis",
+    pos: "noun",
+    gloss: "Lithuanian word: ‘smith’; its diminutive is kalváitis",
+  },
+  {
+    head: "kalváitis",
+    pos: "noun",
+    gloss: "Lithuanian word: diminutive of kálvis ‘smith’; cited for the sun-forging god Teljawelik, whose name Usener says remains dark",
+  },
+  {
+    head: "kuliù",
+    pos: "verb",
+    gloss: "Lithuanian word: ‘I thresh’ (in the name of the earthquake god, ‘one who strikes so that it quakes’)",
+  },
+  {
+    head: "geliù",
+    pos: "verb",
+    gloss: "Lithuanian word: ‘I sting’, from which Usener takes the name Giltinė",
+  },
+  {
+    head: "javìnis",
+    pos: "adjective",
+    gloss: "Lithuanian word: adjective of javas ‘grain-corn’, whose feminine substantivized is Javìnė, goddess of grain",
+  },
+  {
+    head: "ìma",
+    pos: "verb",
+    gloss: "Lithuanian: in the curse ìma jį Magilos, which means as much as ‘the devils shall take him’",
+  },
+  {
+    head: "kopa",
+    pos: "verb",
+    gloss: "Lithuanian: in Praetorius’ ‘isz marios kopa’, meaning ‘they rise out of the sea’ (isz marios = from the sea)",
+  },
+  {
+    head: "izo",
+    pos: "adverb",
+    gloss: "Early modern German in an old report Usener quotes on a holy oak: ‘now’ (modern jetzt); izo recht fort = ‘even now’",
+  },
+  {
+    head: "jaugien",
+    pos: "noun",
+    gloss: "Lithuanian (Praetorius’ spelling of a plural): ‘barns’, in ‘jaugien or barns’, where the grain is threshed",
+  },
+  {
+    head: "gluckis",
+    pos: "noun",
+    gloss: "Simon Grunau’s spelling: ‘luck’ (Glück), in ‘a god of gluckis in battles and other matters’",
+  },
+  {
+    head: "giret",
+    pos: "verb",
+    gloss: "Praetorius’ spelling: ferments, as in ‘when the beer ferments well’",
+  },
+  {
+    head: "Nadrauer",
+    pos: "proper noun",
+    gloss: "the Nadrovians, a Prussian people of Nadrovia; Praetorius says they worship Gurcho, or Padrymbo, under the name Gabjauja",
+  },
+  {
+    head: "Littawe",
+    pos: "proper noun",
+    gloss: "a Lithuanian: older German spelling (plural Littawen), in a source Usener quotes",
+  },
+  {
+    head: "Kurschat",
+    pos: "proper noun",
+    gloss: "Friedrich Kurschat, compiler of a Lithuanian–German dictionary (Litauisch-deutsches Wörterbuch) that Usener cites",
+  },
+  {
+    head: "Mannhardt",
+    pos: "proper noun",
+    gloss: "Wilhelm Mannhardt (1831–1880), German mythologist and folklorist; he edited Lasicius, De diis Samagitarum (Riga 1868) and wrote on Baltic folk belief",
+  },
+  {
+    head: "Mh",
+    pos: "abbreviation",
+    gloss: "Usener’s siglum for W. Mannhardt’s edition of Lasicius, De diis Samagitarum (Riga 1868), cited by the pages of the Magazin der lettisch-litterärischen Gesellschaft",
+  },
+  {
+    head: "Hockerlande",
+    pos: "proper noun",
+    gloss: "place in the Prussian passage Usener quotes about the ‘holy stone’ on which fishermen burned their first fish for Curcho",
+  },
+  {
+    head: "Heiligenwald",
+    pos: "proper noun",
+    gloss: "‘Holy Wood’: a grove on the Samogitian border, in Praetorius, where nothing may be cut in honour of Puscaitis",
+  },
+  {
+    head: "żvaigżdùkas",
+    pos: "proper noun",
+    gloss: "Lithuanian god of the stars: the Kirchenagende of 1530 equates Suaixtix with Sol, Brodowski has ‘star god Zwaigzdunk’s’, Praetorius ‘Szweigsdukks’, whom he calls a god of the fixed stars; Usener takes the word for a diminutive of żvaigżdě ‘star’",
+  },
+  {
+    head: "Srutis",
+    pos: "proper noun",
+    gloss: "Lithuanian god in Lasicius, named with Miechutele as one of the ‘colorum dii’ whom people invoke in the woods when seeking colours to dye wool; Praetorius calls him god of the green colour; Usener queries a link to srutà ‘liquid manure’",
+  },
+  {
+    head: "Púkys",
+    pos: "proper noun",
+    gloss: "Lithuanian god of wealth, ‘a true θεὸς κτήσιος’, imagined as a dragon- or basilisk-like being; Usener calls Spirùks, ‘ghost’, a synonym",
+  },
+  {
+    head: "Raugupatis",
+    pos: "proper noun",
+    gloss: "Lithuanian god in Praetorius, ‘the god who helps the fermentation, when the beer ferments well’; Usener names him as the god invoked in brewing beer",
+  },
+  {
+    head: "Szwaybrotto",
+    pos: "proper noun",
+    gloss: "Old Prussian ‘god’ in Simon Grunau, his fifth god (also Iszwambrato), the king Widowuto said to have been deified after death; Usener, following Mannhardt, takes it to be nothing but swais brati ‘his brother’ and regards the whole as Grunau’s swindle",
+  },
+  {
+    head: "ywas",
+    pos: "noun",
+    gloss: "Old Prussian: Praetorius’ word for the great owl (Latin bubo), which the Prussians held sacred; Usener connects the divinity of the uhu (eagle-owl) with relics of our own superstition",
+  },
+  {
+    head: "Patollum",
+    pos: "proper noun",
+    gloss: "Old Prussian idol, named in the charter of 1418 (‘colentes Patollum, Natrimpe’); Usener says the reading is Patollum, not Pacullum as Voigt read; Simon Grunau puts Patollo first in his triad of gods and calls him a ‘god of the dead’",
+  },
+  {
+    head: "Patollen",
+    pos: "proper noun",
+    gloss: "place near Domnau in East Prussia where an Augustinian monastery stood from about 1385 (now Gr. Waldeck); Archivrath Joachim recalls it for the name Patollum, as Usener reports",
+  },
+  {
+    head: "Patrimpe",
+    pos: "proper noun",
+    gloss: "Old Prussian: the form Voigt read in the charter of 1418 (‘Pacullum Patrimpe’), where Usener says the text has Natrimpe",
+  },
+  {
+    head: "Pargnus",
+    pos: "proper noun",
+    gloss: "name for which Usener’s entry only refers the reader to Perkunas, the Lithuanian thunder god",
+  },
+  {
+    head: "Perun",
+    pos: "proper noun",
+    gloss: "Slavic thunder god, named by Usener as the Slavic counterpart of the Lithuanian Perkúnas, beside Indian Parjányas and Old Norse Fjǫrgynn",
+  },
+  {
+    head: "Pardů́tojis",
+    pos: "proper noun",
+    gloss: "Lithuanian god of merchants, an agent noun from pardũti ‘to sell’; Praetorius has Perdoytus, whose etymology he gives as perdout",
+  },
+  {
+    head: "Rugczus",
+    pos: "proper noun",
+    gloss: "Lithuanian god of sour foods in Stryikowski (transmitted as Ruguczis); Usener explains ‘the sourer’, to rúkstu rúgau rúkti ‘to ferment, turn sour’",
+  },
+  {
+    head: "Smik",
+    pos: "proper noun",
+    gloss: "Lithuanian god in Lasicius (‘Smik Smik Perleuenu’), worshipped by those about to plough, to whom the first furrow of the field belongs; Usener compares the snake-charming formulas with smikszt",
+  },
+  {
+    head: "szmýkszen",
+    pos: "word root",
+    gloss: "Lithuanian interjection szmýkszt, which Usener (quoting Bezzenberger) says depicts a gliding and is used of the gliding of a snake",
+  },
+  {
+    head: "szeriñczius",
+    pos: "proper noun",
+    gloss: "Lithuanian god of herdsmen who feed the cattle (Praetorius: Szericzius; Lasicius: Siriczus); Usener explains ‘feeder’, to szeriù szérti ‘to feed’",
+  },
+  {
+    head: "Tratitas",
+    pos: "proper noun",
+    gloss: "Lithuanian god in Lasicius (‘Tratitas kirbixtu’): ‘deaster est qui scintillas tugurii rescindit’, he who cuts off the sparks of the hut; Usener traces it back to trotytojis kibirkszczũ, ‘harmer, destroyer of the sparks’",
+  },
+  {
+    head: "tartojis",
+    pos: "proper noun",
+    gloss: "Lithuanian god in Praetorius (‘Tartois Kibirksztû’), ‘a god who withstands fire’; Usener explains tartojis kibirkszczũ as ‘charmer of the sparks’, from tariù tar̃ti ‘to say’",
+  },
+  {
+    head: "żẽmėpatis",
+    pos: "proper noun",
+    gloss: "Lithuanian ‘earth-lord’ (fem. Żẽmpati ‘earth-lady’); in Praetorius, god of the building and dwelling place, honoured by the householder at the shortest day; Usener counts it, beside Żemyna, among the younger formations in -patis",
+  },
+  {
+    head: "Szemepacz",
+    pos: "proper noun",
+    gloss: "Lithuanian: a form of Żẽmėpatis, Szemepacz(i)us in Bretkun, cited by Usener from Bezzenberger",
+  },
+  {
+    head: "Zemepatys",
+    pos: "proper noun",
+    gloss: "Lithuanian: a form of Żẽmėpatis; Brodowski’s ‘Zemepatys the god of the winds’ Usener calls wrong; the catechism of 1547 has Semepates, worshipped for the cattle",
+  },
+  {
+    head: "Zemopacios",
+    pos: "proper noun",
+    gloss: "Lithuanian: plural form of Żẽmėpatis in Lasicius (‘permultos Zemopacios ie. terrestres ii uenerantur’), the very many ‘earthly ones’ whom they revere",
+  },
+  {
+    head: "żẽmė",
+    pos: "noun",
+    gloss: "Lithuanian word: żẽmė ‘earth’",
+  },
+  {
+    head: "żamaitenland",
+    pos: "proper noun",
+    gloss: "Żamaitenland, Samogitia, the Lithuanian lowland whose conditions the ‘revisor’ examined between 1568 and 1572 and where Stryikowski was canon",
+  },
+  {
+    head: "Zamaiten",
+    pos: "proper noun",
+    gloss: "Samogitians, the Lithuanian-speaking people of Samogitia, whom Usener says held longest to the old religion",
+  },
+  {
+    head: "zamaitisch",
+    pos: "adjective",
+    gloss: "Samogitian, of the Samogitians (Żamaiten)",
+  },
+  {
+    head: "Zalavonier",
+    pos: "proper noun",
+    gloss: "a people named by Praetorius with the Samogitians as still holding the juniper (Kaddig) sacred",
+  },
+  {
+    head: "Ratainicza",
+    pos: "proper noun",
+    gloss: "Lithuanian god of horses in Lasicius (‘Ratainicza equorum deus’); Usener explains it from rãtas ‘wheel’ with the suffix -ainjo-, ‘provided with wheels’",
+  },
+  {
+    head: "patis",
+    pos: "noun",
+    gloss: "Lithuanian word: patis ‘lord’, the second part of names such as Raugupatis, Żẽmėpatis and Dimstipatis; Usener explains Raugupatis as ráugo patis ‘lord of the sourdough’",
+  },
+  {
+    head: "sutveriù",
+    pos: "verb",
+    gloss: "Lithuanian word: sutveriù ‘to create’; Usener says it is borrowed from Polish",
+  },
+  {
+    head: "szermùksznė",
+    pos: "noun",
+    gloss: "Lithuanian word: szermùksznė ‘rowan, mountain ash’, also szermùkszlė; Usener says it too was thought animate and divine, citing Rostowski’s ‘Szermuksznis siue sorbus’",
+  },
+  {
+    head: "sárgas",
+    pos: "noun",
+    gloss: "Lithuanian word: sárgas ‘watcher, guard’, from sérgmi ‘to guard’, in Laũko sárgas ‘guardian of the fields’",
+  },
+  {
+    head: "Siliniczus",
+    pos: "proper noun",
+    gloss: "Lithuanian god in Lasicius, the helper of Kierpiczus, god of the moss growing in the woods, to whom moss-gatherers sacrifice; Usener suggests perhaps szilyninczus, to szilynas, which according to Kurschat’s dictionary denotes a heather-covered tract around Memel",
+  },
+  {
+    head: "perẽjas",
+    pos: "proper noun",
+    gloss: "Lithuanian god ‘the brooder’ of poultry; Lasicius has ‘Pesseias’ lying hidden behind the hearth among new-born young of every kind; Usener suggests perhaps perẽjas, from periù perė́ti ‘to brood’",
+  },
+  {
+    head: "żëdeklėlė",
+    pos: "proper noun",
+    gloss: "Lithuanian goddess of blossom (‘the blooming one’); Żëdeklė is the original form, ‘she who blooms’, agent noun from żýdziu żyděti ‘to bloom’, in the dainos Żëdeklėlė; Brodowski’s ziedkele is a corruption",
+  },
+  {
+    head: "żýdu",
+    pos: "verb",
+    gloss: "Lithuanian word: żýdu, ‘I bloom’, the verb under Usener’s suggested Żydżus ‘bloomer’",
+  },
+  {
+    head: "żëdżus",
+    pos: "proper noun",
+    gloss: "Lithuanian: one of Usener’s suggestions for the god of the noble family Michelouiciana in Lasicius, ‘shaper’, to żëdzu ‘I form’, or else Żydżus ‘bloomer’",
+  },
+  {
+    head: "żëdzu",
+    pos: "verb",
+    gloss: "Lithuanian word: żëdzu ‘I form’, under Usener’s suggested Żëdżus ‘shaper’",
+  },
+  {
+    head: "żelu",
+    pos: "verb",
+    gloss: "Lithuanian word: żelù ‘to grow green’; Praetorius derives the god Żelus from żelu ‘I grow green’, and Usener says it can be an East Lithuanian present participle, ‘the one growing green’",
+  },
+  {
+    head: "pradziu",
+    pos: "noun",
+    gloss: "Lithuanian word: pradżũ, ‘of the beginnings’, in Stryikowski’s ‘Kruminie pradziu warpu’, which Usener, as Mannhardt had already seen, reads Krumìnė pradżũ varpũ, ‘the bush-goddess of the beginnings of the ears of grain’",
+  },
+  {
+    head: "warpu",
+    pos: "noun",
+    gloss: "Lithuanian word: varpũ ‘of the ears of grain’, in Stryikowski’s ‘Kruminie pradziu warpu’",
+  },
+  {
+    head: "Wisztambraitis",
+    pos: "proper noun",
+    gloss: "Lithuanian: Praetorius’ ‘more correct’ form of Iszwambraitis, derived by him from wiszta ‘hen’ and ambraju ‘I lure’; Usener calls the derivation arbitrary",
+  },
+  {
+    head: "vam̃bras",
+    pos: "noun",
+    gloss: "Lithuanian word: vam̃bras ‘thick muzzle’; Usener says it might lie in Iszwambraitis, as might vam̃bryti ‘to keep on yapping’",
+  },
+  {
+    head: "Szlotrazis",
+    pos: "proper noun",
+    gloss: "Lithuanian god in Lasicius, in Praetorius (Szlotrazys) the god who handles the leafy brooms used in the bath; Usener takes it as szlů́trażis ‘broom stump’",
+  },
+  {
+    head: "szlů́trażis",
+    pos: "noun",
+    gloss: "Lithuanian word: szlů́trażis ‘broom stump’, Usener’s explanation of Szlotrazis",
+  },
+  {
+    head: "Vetuszis",
+    pos: "proper noun",
+    gloss: "Lithuanian god in Lasicius (‘Vetustis (deus peculiaris agri) Retowskii’); Usener, after Mannhardt: Vetuszis ‘the old one’",
+  },
+  {
+    head: "Wurszkaitus",
+    pos: "proper noun",
+    gloss: "Lithuanian ‘god’ of milk dishes in Praetorius, to whom cakes baked over linden-wood fire were offered; Usener says Simon Grunau made him from the wurschaiten, sacrificial priests, and that the god is to be struck out",
+  },
+  {
+    head: "Zemelukis",
+    pos: "proper noun",
+    gloss: "Lithuanian god in Praetorius, made equal to Żeminele; Usener’s entry sends the reader to Zemeluks",
+  },
+  {
+    head: "Zemelukitis",
+    pos: "proper noun",
+    gloss: "Lithuanian god in Praetorius; Usener’s entry sends the reader to Żemyna",
+  },
+  {
+    head: "Zemeluksztis",
+    pos: "proper noun",
+    gloss: "Lithuanian god named among the earth gods in Praetorius, who gives Zemeluks as ‘lord or god of the earth and of those who are buried in the earth’, with fem. Zamoluksei; Usener suggests a double diminutive of żẽmė ‘earth’",
+  },
+  {
+    head: "Puscaito",
+    pos: "proper noun",
+    gloss: "Old Prussian or Lithuanian god in Praetorius, to whose honour nothing may be felled in a small grove (Heiligenwald) on the Samogitian border; Usener reads Puszáitis, from puszìs ‘pine’ with the suffix -áitis",
+  },
+  {
+    head: "Pilwittus",
+    pos: "proper noun",
+    gloss: "Prussian-Lithuanian god of riches: Malecki has ‘Piluitum deum diuitiarum’, the Kirchenagende Piluuytus equated with Ceres, Praetorius Pilwittus and the Pilwitten; Usener takes Pilwit as a borrowing from West Slavic and compares German pilwiz, bilwiz",
+  },
+  {
+    head: "Semesmâte",
+    pos: "proper noun",
+    gloss: "Latvian goddess name Semes mâte; Usener, from Mannhardt, gives Szedu-mâmulite ‘little flower mother’ (Sîdu m.) as her epithet and compares Lithuanian Żëdeklė",
+  },
+  {
+    head: "Wel’a",
+    pos: "proper noun",
+    gloss: "Latvian: Wel’a, genitive singular in Wella mâte ‘goddess of the souls, of the departed’ (Mannhardt), which Usener reads as Wel’a m.; he compares Lithuanian ‘Vielona’",
+  },
+  {
+    head: "Autrimpus",
+    pos: "proper noun",
+    gloss: "Prussian-Lithuanian god: Praetorius, after the Kirchenagende of 1530 (which equates Autrimpus with Neptune), derives the name like Padrymbe and calls him god of moisture; Malecki has ‘Antrimpum deum maris’, god of the sea; Usener finds the forms uncertain and suspects Antrimpus and Autrimpus are corrupted from Natrimpus",
+  },
+  {
+    head: "Dvargantis",
+    pos: "proper noun",
+    gloss: "Lithuanian god, guardian of the farmstead: Lasicius has Dwargonth, Praetorius Dworgautis, ‘who guards the farmstead and yards’, also called Gaddinautis; the name is explained from dvãras, ‘yard, farmstead’, and ganýti, ‘to guard’",
+  },
+  {
+    head: "dvãras",
+    pos: "noun",
+    gloss: "Lithuanian word: yard, farmstead, the first part of the god name Dvargantis",
+  },
+  {
+    head: "deiváitis",
+    pos: "noun",
+    gloss: "Lithuanian word: diminutive of ‘god’ (Usener: ‘little god’; feminine deivàitė), used by Praetorius to designate Perkuns; so Lasicius’ Devǫitis, the special god of a region, was meant; the feminine plural deiváitės are spring and river nymphs (Brodowski)",
+  },
+  {
+    head: "Deivės",
+    pos: "noun, plural",
+    gloss: "Lithuanian: deivės, singular deivė̃, originally ‘goddesses’, then ‘ghosts’",
+  },
+  {
+    head: "dëváitė",
+    pos: "noun",
+    gloss: "Lithuanian: feminine of dëváitis, ‘little goddess’; Usener takes the plague goddess Diedeweytte to be this, or perhaps dìdė dëváitė, ‘the great goddess’",
+  },
+  {
+    head: "Diedeweytte",
+    pos: "proper noun",
+    gloss: "Lithuanian goddess whose anger was given as the cause of the plague that raged in 1571 among the fishermen of the Curonian Lagoon, according to an official report of the Königsberg archive; Usener takes the name to be dëváitė or perhaps dìdė dëváitė, ‘the great goddess’",
+  },
+  {
+    head: "Bezdùkai",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Praetorius ‘the gods who live under the elder’, from which the word barstukken is said to be corrupted, and whom he also counts among the forest gods; Usener suspects the word is only Praetorius’ guess for barzdùkai, or else the bësùks is meant, which is nothing but bësas, ‘the evil one’",
+  },
+  {
+    head: "Bardczukkai",
+    pos: "proper noun",
+    gloss: "Lithuanian: Praetorius names the Bardczukkai among the gods of luck; Usener compares Bezdùkai and Putscaetum",
+  },
+  {
+    head: "barzdukones",
+    pos: "noun",
+    gloss: "Lithuanian: special sorcerers who, according to Praetorius, know how to ‘conjure’ the Barzdùkai, the little bearded men, to stay in this or that place",
+  },
+  {
+    head: "barzdà",
+    pos: "noun",
+    gloss: "Lithuanian word: beard, from which Usener derives the Barzdùkai, the ‘little bearded men’",
+  },
+  {
+    head: "barstaú",
+    pos: "verb",
+    gloss: "Lithuanian: ‘to pour, scatter grain’, from which Schleicher derived the Barzdùkai; Usener rejects this derivation and takes the name from barzdà, ‘beard’",
+  },
+  {
+    head: "Bildùkai",
+    pos: "proper noun",
+    gloss: "Lithuanian: poltergeists, singular bildùkas or bildżùkas, ‘the noise-maker’, from bildù bildė́ti, ‘to make a banging noise’",
+  },
+  {
+    head: "bildù",
+    pos: "verb",
+    gloss: "Lithuanian: bildù bildė́ti, ‘to bang, make a rumbling noise’, the verb behind the Bildùkai, the ‘noise-makers’ or poltergeists",
+  },
+  {
+    head: "Biczbirbins",
+    pos: "proper noun",
+    gloss: "Lithuanian ‘bee god’ in Praetorius, named among the cattle gods and the house gods; Mannhardt reads Biczu birbius, from bìtė, ‘bee’, and bir̃bti, ‘to hum’; Usener finds bir̃bti, ‘to hum’, unmistakable in the second part, but biczbirbius or biczu birbius, ‘hummer of the bees’, is a combination that is not Lithuanian and cannot be justified linguistically",
+  },
+  {
+    head: "birbius",
+    pos: "proper noun",
+    gloss: "Lithuanian: ‘hummer’, a god of bees (Usener groups Birbulis and Birbius ‘with the bees’); Mannhardt’s reading Biczu birbius is from bìtė, ‘bee’, and bir̃bti, ‘to hum’",
+  },
+  {
+    head: "birbiks",
+    pos: "proper noun",
+    gloss: "Lithuanian: Musiũ birbiks, in Brodowski (through Schleicher) ‘Beelzebub Mussu birbiks’, the ‘fly-hummer’, from musẽ, ‘fly’, and birbiù, ‘to hum’; Usener finds the combination of ideas un-Lithuanian and says one could think of a learned rendering of Beelzebub, did the recurrence of such combinations not favour the solution he indicates under Jauczu baubis",
+  },
+  {
+    head: "bir̃bti",
+    pos: "verb",
+    gloss: "Lithuanian verb: to hum, buzz; the source of the god names Birbulis, Birbius and Birbiks (birbiù, ‘I hum’)",
+  },
+  {
+    head: "Bobelis",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Brodowski (through Schleicher) ‘Bibcziu Bobelis’, ‘garden god’, which Schleicher did not clarify; Usener notes bobelis recalls Babilos and Bubilos and asks whether bob-, bab-, bub- are mere errors for birb-, with an agent noun Birbelis, ‘hummer’, beside Birbulis",
+  },
+  {
+    head: "Babilos",
+    pos: "proper noun",
+    gloss: "Lithuanian god in Lasicius, ‘Babilos apum (deus)’, god of bees, whom the Russians call Zosim; Stryikowski has Bubilos as god of honey, Martini Babilas; Usener suggests bob-, bab-, bub- may be a mere error for birb-",
+  },
+  {
+    head: "bérżas",
+    pos: "noun",
+    gloss: "Lithuanian word: birch, the base of the god name Birzulis",
+  },
+  {
+    head: "birżẽlis",
+    pos: "noun",
+    gloss: "Lithuanian: a derivative of bérżas, ‘birch’, with ir in the root, cited with bir̃żlis by Usener in discussing the vowel of Birzulis",
+  },
+  {
+    head: "Bentis",
+    pos: "proper noun",
+    gloss: "Lithuanian god in Lasicius who ‘brings it about that two or more set out on a journey together’; Usener connects it with beñdras, ‘partner’, and the root bhendh of Gothic bindan, and suggests an agent noun *bindis, ‘the binder, connector’; he elsewhere writes Bindis (handed down as Bentis)",
+  },
+  {
+    head: "Bezlea",
+    pos: "proper noun",
+    gloss: "Lithuanian goddess in Lasicius, ‘Bezlea dea uespertina’, goddess of the evening; Brückner, following Bender and Mannhardt, suspects a miswriting of b for kr and compares Latvian krêsla, krêsls, krêsliba, ‘evening twilight’",
+  },
+  {
+    head: "Breksta",
+    pos: "proper noun",
+    gloss: "Lithuanian goddess in Lasicius, ‘Breksta (dea) tenebrarum’, goddess of darkness; presumably brė́kszta, third person singular, ‘day breaks, it dawns’ (Brückner)",
+  },
+  {
+    head: "bùdinu",
+    pos: "verb",
+    gloss: "Lithuanian: bùdinu, the base of the agent nouns Budintaia and Budintojis, ‘the waker’",
+  },
+  {
+    head: "Czużė",
+    pos: "proper noun",
+    gloss: "Lithuanian ‘travel god’ in Brodowski (through Schleicher); Schleicher recognised it as a Slavic loanword, compare Russian čužoj, ‘foreign’",
+  },
+  {
+    head: "Datanus",
+    pos: "proper noun",
+    gloss: "Lithuanian god in Lasicius, ‘Datanus donator est bonorum seu largitor’, giver of goods; from the root dō, Lithuanian dũti, ‘to give’, but the suffix forming the stem is obscure",
+  },
+  {
+    head: "Derfintos",
+    pos: "proper noun",
+    gloss: "Lithuanian god in Lasicius, ‘Derfintos pacem conciliat’, who brings about peace; Brückner says the name is corrupt, as the un-Lithuanian f shows, and that one has suspected dẽrintojis, ‘conciliator’, behind it",
+  },
+  {
+    head: "Dugnai",
+    pos: "proper noun",
+    gloss: "Lithuanian goddess in Lasicius, ‘Dugnai dea praeest farinae subactae’, who presides over kneaded flour; Usener asks whether it can be connected with dùgnas, ‘bottom of a vessel or river’",
+  },
+  {
+    head: "dùgnas",
+    pos: "noun",
+    gloss: "Lithuanian word: bottom of a vessel or river; Usener asks whether the goddess Dugnai is connected with it, and names a Dùgnas among those invoked in making bread",
+  },
+  {
+    head: "Dzidzis",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Stryikowski ‘Dzidzis Lado, the great god’ (compare dìdis, ‘great’), to whom they celebrate summer festivals; Usener adds in brackets that Lado comes from Slavic Lada, which is not a goddess but a refrain in songs",
+  },
+  {
+    head: "Dìdis",
+    pos: "adjective",
+    gloss: "Lithuanian word: dìdis, ‘great’, compared with Dzidzis in Stryikowski’s ‘Dzidzis Lado, the great god’",
+  },
+  {
+    head: "ė́ras",
+    pos: "noun",
+    gloss: "Lithuanian word: lamb, the base of the diminutive ėráitis",
+  },
+  {
+    head: "ėráitis",
+    pos: "noun",
+    gloss: "Lithuanian word: diminutive of ė́ras, ‘lamb’, dialectally pronounced ėrátis, the base of the god name Ėratìnis; with Karváitė, diminutive of kárvė, ‘cow’, it underlies the Lasicius form Kurvvaiczin Eraiczin",
+  },
+  {
+    head: "Eraiczin",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Lasicius ‘Kurvvaiczin Eraiczin agnellorum est deus’, god of lambs; Usener thinks it should simply be written Karvaicziu ėraicziu, genitive plural of Karváitė ėráitis, diminutives of kárvė, ‘cow’, and ė́ras, ‘lamb’",
+  },
+  {
+    head: "Ezagulis",
+    pos: "proper noun",
+    gloss: "Lithuanian god in Lasicius, whom people call at the festival of sausages, Skierstuwes: ‘come with the dead, to eat sausages with us’; Usener reads eżagulys, ‘the one lying on the field boundary’, and says Lasicius makes him identical with Vielona, god of souls",
+  },
+  {
+    head: "eżę",
+    pos: "noun",
+    gloss: "Lithuanian word: field boundary, as in the snake-charming formula smikszt per eżę, ‘through the field boundary, agri liram’",
+  },
+  {
+    head: "elkas",
+    pos: "noun",
+    gloss: "Lithuanian word: sacred grove (Bezzenberger), compared with Latvian elks, ‘idol’, in discussing Algis",
+  },
+  {
+    head: "Algis",
+    pos: "proper noun",
+    gloss: "Lithuanian god in Lasicius, ‘Algis angelus est summorum deorum’, the messenger of the highest gods; Usener takes it to be Latvian elks, ‘idol’ (e and a often alternate at the start of Lithuanian words), and compares lit. elkas, ‘sacred grove’",
+  },
+  {
+    head: "Akmo",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Rostowski (in Brückner) ‘Akmo saxum grandius’, a larger rock; Rostowski describes stones worshipped as gods, which are evidence of a stone cult",
+  },
+  {
+    head: "akmũ",
+    pos: "noun",
+    gloss: "Lithuanian word: akmũ means ‘stone’",
+  },
+  {
+    head: "Alabathis",
+    pos: "proper noun",
+    gloss: "Lithuanian god in Lasicius, ‘Alabathis quem linum pexuri in auxilium uocant’, whom those about to comb flax call on for help",
+  },
+  {
+    head: "Andaj",
+    pos: "proper noun",
+    gloss: "Name of a god in a 13th-century chronicle (Brückner), with the variants N’naděj and Andij (Russian chronicle); as Wolter conjectures, from ange-dëwe, ‘divine adder’",
+  },
+  {
+    head: "Apidome",
+    pos: "proper noun",
+    gloss: "Lithuanian god in Lasicius, ‘Apidome mutati domicilii deus’, god of a change of dwelling; Mannhardt takes it as apeidama, ‘she who goes about’, from apeimi, ‘to go about’, which Usener calls inadmissible; perhaps api-dėmė, ‘surroundings’, from api-dėti, ‘to surround’",
+  },
+  {
+    head: "Apeimi",
+    pos: "verb",
+    gloss: "Lithuanian: apeimi, ‘to go about’, from which Mannhardt takes apeidama in Apidome",
+  },
+  {
+    head: "api-dėti",
+    pos: "verb",
+    gloss: "Lithuanian: api-dėti, ‘to surround’, from which Usener tentatively derives api-dėmė, ‘surroundings’, for the god name Apidome",
+  },
+  {
+    head: "áudra",
+    pos: "noun",
+    gloss: "Lithuanian word: storm wind, storm-flood",
+  },
+  {
+    head: "Audros",
+    pos: "proper noun",
+    gloss: "Lithuanian god of the storm-flood and whirlwind (Lasicius); the genitive singular of áudra, so presumably dë̃vas is to be supplied",
+  },
+  {
+    head: "Atlaibos",
+    pos: "proper noun",
+    gloss: "Lithuanian: a name only mentioned by Lasicius (L 49)",
+  },
+  {
+    head: "Austheia",
+    pos: "proper noun",
+    gloss: "Lithuanian goddess in Lasicius, ‘the hummer’ (feminine), goddess of bees, called on especially when they swarm; the name is osztėjà, from õszti, ‘to hum’",
+  },
+  {
+    head: "Áużůlas",
+    pos: "noun",
+    gloss: "Lithuanian word: oak, personified in songs together with klewẽlis, the maple; the oak was sacred to Perkuns and also itself worshipped as divine: according to Rostowski men sacrificed a hen to an oak, women to a linden tree, ‘for crops and the safety of the household as if to gods’",
+  },
+  {
+    head: "bangà",
+    pos: "noun",
+    gloss: "Lithuanian word: wave (bangũ is its genitive plural, as in Bangũ dëváitis, ‘wave god’)",
+  },
+  {
+    head: "Bardoayts",
+    pos: "proper noun",
+    gloss: "Name in the Prussian Kirchenagende, equated there with Castor and Pollux; Usener places it under Gardoaeten, the god of sailors (Praetorius Gardoytis, ‘better Gardoutis’, whom fishermen invoked for luck in fishing), and compares Perdoytus",
+  },
+  {
+    head: "Borsskayto",
+    pos: "proper noun",
+    gloss: "Prussian: in Simon Grunau the deified priest Brutteno is called ‘Wurschayto abir Borsskayto’; Usener says Grunau invented a god Wurschayto or Borsskayto out of the wurschaiten, the sacrificial priests",
+  },
+  {
+    head: "Brutteno",
+    pos: "proper noun",
+    gloss: "Prussian: in Simon Grunau the priest Brutteno, who with King Widowuto forms a pair of brothers modelled on Moses and Aaron, both deified after their death; Usener speaks of a swindle of Grunau’s",
+  },
+  {
+    head: "Budraicis",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Lasicius the Budraici, ‘that is blacksmiths’, among whom the pig god Krukis is religiously worshipped",
+  },
+  {
+    head: "Ceroklis",
+    pos: "proper noun",
+    gloss: "Lithuanian god of hospitality, to whom Rostowski (in Brückner) says the foolish common people offered the first mouthfuls of all food and the first draughts of drink; Brückner suspects a derivation from dzert (Lithuanian gérti), ‘to drink’; Usener says Ceroklis helps one to entertain a guest so heartily that guest and host sink under the table",
+  },
+  {
+    head: "Diwerix",
+    pos: "proper noun",
+    gloss: "Name of a god handed down without any indication of its meaning in the 13th-century chronicle (Brückner), also Diwirix; in itself it could mean dëverìkas, ‘little brother-in-law’, from dëverìs",
+  },
+  {
+    head: "dëverìkas",
+    pos: "noun",
+    gloss: "Lithuanian word: ‘little brother-in-law’ (from dëverìs), which Usener says Diwerix could mean",
+  },
+  {
+    head: "dëverìs",
+    pos: "noun",
+    gloss: "Lithuanian word: brother-in-law, the base of dëverìkas",
+  },
+  {
+    head: "dukrýtės",
+    pos: "noun, plural",
+    gloss: "Lithuanian word: little daughters, as in Sáulės dukrýtės, ‘the daughters of the sun’, which are the stars",
+  },
+  {
+    head: "Däckla",
+    pos: "proper noun",
+    gloss: "Latvian goddess in Einhorn: she rocked children to sleep when they were born, for that was her office, to rock and tend the little children; Usener thinks of the root dė-, ‘to suckle’, so dêkla would be ‘the nurse’",
+  },
+  {
+    head: "darga",
+    pos: "adjective",
+    gloss: "Latvian: darga, ‘dear’, in the prayer of Latvian Catholics to Mary, ‘o Maringa darga, o lopu matiet baggata’, ‘O dear Mary, O rich mother of the cattle’",
+  },
+  {
+    head: "dainos",
+    pos: "noun, plural",
+    gloss: "Lithuanian: dainos, the folk songs; Usener cites Rhesa’s Dainos for common sayings such as ‘Perkúnas griáuja’ (Perkúnas thunders) and the form Zëdeklėlė in the dainos",
+  },
+  {
+    head: "beřti",
+    pos: "verb",
+    gloss: "Lithuanian verb: beřti, ‘to scatter, strew’ (beriù, ‘I strew’), the second part of Żemberỹs, ‘the earth-strewer’",
+  },
+  {
+    head: "drebė́ti",
+    pos: "verb",
+    gloss: "Lithuanian verb: to tremble, shake (drebù drebė́ti), in Drebkulỹs",
+  },
+  {
+    head: "*GARDINÁITIS",
+    pos: "proper noun",
+    gloss: "Lithuanian: a reconstructed god name, ‘keeper of house and yard’, inferred by Mannhardt from Gaddinautis (Praetorius) and Lasicius’ ‘Gardunithis custos agnellorum recens editorum’; uncertain, but if right a diminutive of gardìnis, the adjective of gar̃das, ‘fold, pen’, used as a noun",
+  },
+  {
+    head: "brati",
+    pos: "noun",
+    gloss: "Old Prussian: brati, ‘brother’, in swais brati, ‘his brother’, Mannhardt’s reading of Grunau’s Szwaybrotto",
+  },
+  {
+    head: "Gyvãtė",
+    pos: "noun",
+    gloss: "Lithuanian: ‘snake’, the house snake kept and fed as a household god; Lasicius has ‘Giuoitos’, black, fat, four-footed (?) snakes kept like household gods; in Russian Lithuania gyvata (Brückner), derived from gỹvas ‘living’",
+  },
+  {
+    head: "gỹvas",
+    pos: "adjective",
+    gloss: "Lithuanian word: ‘living’, the base from which gyvãtė ‘snake’ is derived",
+  },
+  {
+    head: "Girýstis",
+    pos: "proper noun",
+    gloss: "Lithuanian forest god, Silvanus (Girristis in Brodowski, Girstis in Praetorius); from gìrė ‘forest’, the formation matching modern ones in -ýksztis, ‘the one who is in the forest’; Mielcke’s spelling Girýstis is the more correct",
+  },
+  {
+    head: "gìrė",
+    pos: "noun",
+    gloss: "Lithuanian word: ‘forest’, the base of the god name Girýstis",
+  },
+  {
+    head: "Gondu",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Lasicius, a being whom the girls adore and invoke when the young men bring the bride to the bridegroom (‘puellae quoque quendam Gondu adorant et inuocant’); Usener finds Bezzenberger’s view, that it is the opposite of nẽganda, more likely than Brückner’s",
+  },
+  {
+    head: "nẽganda",
+    pos: "noun",
+    gloss: "Lithuanian word: ‘misfortune, ill luck’ according to Nesselmann, ‘terror’ according to Kurschat; Bezzenberger takes Gondu to be its opposite",
+  },
+  {
+    head: "Krukis",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Lasicius, ‘Krukis suum est deus’, the god of swine, religiously worshipped by the Budraici, i.e. the smiths; compare Kiaũliu krùkė",
+  },
+  {
+    head: "Kiaũliu",
+    pos: "proper noun",
+    gloss: "Lithuanian: Kiaũliu krùkė, ‘the pig god’ in Praetorius, i.e. ‘pig snout’; compare Krukis and Jauczu baubis",
+  },
+  {
+    head: "krùkė",
+    pos: "noun",
+    gloss: "Lithuanian: the second word of Kiaũliu krùkė, ‘the pig god’, which the German glosses ‘pig snout’",
+  },
+  {
+    head: "Keliũ",
+    pos: "proper noun",
+    gloss: "Lithuanian: Keliũ dë̃vas, in Stryikowski ‘Kelu diewos’, the travel god; keliũ is the genitive plural of kẽlias ‘way’, so ‘god of the ways’",
+  },
+  {
+    head: "kẽlias",
+    pos: "noun",
+    gloss: "Lithuanian word: ‘way, road’, the base of Keliũ dë̃vas and Kelukis",
+  },
+  {
+    head: "Kelukis",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Praetorius 33 ‘Kellukis, who has regard for the roads’, a diminutive of kẽlias ‘way’; Usener asks whether Kelukas is to be read",
+  },
+  {
+    head: "Kaukai",
+    pos: "proper noun",
+    gloss: "Lithuanian: plural, bearded thumb-sized house goblins with a red patch ‘like a little cap’ on the head, who dwell in barns, storehouses and dwelling houses as luck-bringers and must be given a taste of every dish if one wants to keep them (Lasicius, Praetorius); diminutives Kaukýczei and Kaukùczei",
+  },
+  {
+    head: "Kaukuczones",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Praetorius 47, special sorcerers who knew how to bind the Kaukai by spell to particular places and stood in great esteem",
+  },
+  {
+    head: "Kołki",
+    pos: "proper noun",
+    gloss: "Russian: a word that Brückner (Archiv 14, 187) compares with the Kaukai, together with Kołtki",
+  },
+  {
+    head: "Kołtki",
+    pos: "proper noun",
+    gloss: "Russian: a word that Brückner (Archiv 14, 187) compares with the Kaukai, together with Kołki",
+  },
+  {
+    head: "klewẽlis",
+    pos: "proper noun",
+    gloss: "Lithuanian: diminutive of klẽvas ‘maple’; the maple is personified in songs and treated as a deity (Mh 137)",
+  },
+  {
+    head: "klẽvas",
+    pos: "noun",
+    gloss: "Lithuanian word: ‘maple’, the base of klewẽlis",
+  },
+  {
+    head: "Gaddinautis",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Praetorius 33 another name of Dworgautis, who guards the farmstead and the yard (see Dvargantis)",
+  },
+  {
+    head: "Karvaitis",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Praetorius 33 ‘a god of the calves’; a derivation from kárvė ‘cow’ denoting descent or origin, or a diminutive",
+  },
+  {
+    head: "Karváitė",
+    pos: "proper noun",
+    gloss: "Lithuanian: diminutive of kárvė ‘cow’; with ėráitis (diminutive of ė́ras ‘lamb’) it underlies Lasicius’ ‘Kurvvaiczin Eraiczin agnellorum est deus’, which Usener takes to be simply Karvaicziu ėraicziu",
+  },
+  {
+    head: "kárvė",
+    pos: "noun",
+    gloss: "Lithuanian word: ‘cow’",
+  },
+  {
+    head: "Kurvaiczin",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Lasicius 47 ‘Kurvvaiczin Eraiczin agnellorum est deus’, a god of lambs; probably to be written Karvaicziu ėraicziu",
+  },
+  {
+    head: "Gabjauja",
+    pos: "proper noun",
+    gloss: "Lithuanian (Nadrauen): in Praetorius ‘god [rather goddess] of the barns’, still worshipped in Nadrauen in the 17th century; ‘diuitiarum (dea)’ in Brodowski; masculine Gabjaujis ‘deus horreorum’ in Schultz; according to Schleicher the name comes from gabenù ‘fetch, bring’ and gabanà ‘a load’ with an unclear suffix",
+  },
+  {
+    head: "Gabjaugais",
+    pos: "proper noun",
+    gloss: "Lithuanian: the name of the sacrificial feast that the male members of the household hold for Gabjauja after all the grain has been threshed in the barns, at which a cock is slaughtered (Praetorius 64 f.)",
+  },
+  {
+    head: "gabenù",
+    pos: "verb",
+    gloss: "Lithuanian verb: ‘I fetch, I bring’, from which Schleicher derives Gabjauja",
+  },
+  {
+    head: "gabanà",
+    pos: "noun",
+    gloss: "Lithuanian word: ‘a load, an armful’, from which Schleicher derives Gabjauja",
+  },
+  {
+    head: "jáuja",
+    pos: "noun",
+    gloss: "Lithuanian word: the ‘flax-breaking room’; in Samogitia also a barn with an oven in which the grain is dried in the straw",
+  },
+  {
+    head: "Ganỹklos",
+    pos: "proper noun",
+    gloss: "Lithuanian: Ganỹklos dë̃vas (transmitted goniglis), the god of the pasture, in Stryikowski; ganỹklos is the genitive singular of ganyklà ‘pasture’",
+  },
+  {
+    head: "ganyklà",
+    pos: "noun",
+    gloss: "Lithuanian word: ‘pasture’, the base of Ganỹklos dë̃vas",
+  },
+  {
+    head: "ganýti",
+    pos: "verb",
+    gloss: "Lithuanian verb: ‘to guard’, from which Dvargantis is derived",
+  },
+  {
+    head: "Gardunithis",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Lasicius 47 ‘Gardunithis custos agnellorum recens editorum’, keeper of newly born lambs; see Gardináitis",
+  },
+  {
+    head: "Gardináitis",
+    pos: "proper noun",
+    gloss: "Lithuanian: ‘keeper of house and farm’, a form inferred by Mannhardt from Gaddinautis and Lasicius’ Gardunithis; uncertain, but if right a diminutive of gardìnis",
+  },
+  {
+    head: "gardìnis",
+    pos: "adjective",
+    gloss: "Lithuanian: substantivized adjective of gar̃das ‘fold, pen’, the base of the name Gardináitis",
+  },
+  {
+    head: "gar̃das",
+    pos: "noun",
+    gloss: "Lithuanian word: ‘fold, pen’ for livestock, the base of gardìnis and Gardináitis",
+  },
+  {
+    head: "Gardoytis",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Praetorius 28 ‘Gardoytis, better Gardoutis’, to whom in his youth he heard fishermen pray for luck in fishing, in the preparation (salting and drying) and in the sale of fish; Ag has Bardoayts, equated with Castor and Pollux",
+  },
+  {
+    head: "Gotui",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Praetorius 68 ‘guarding goddess of the young cattle’; perhaps directly the same word as gů́tas ‘herd’",
+  },
+  {
+    head: "Gothai",
+    pos: "proper noun",
+    gloss: "Lithuanian: Gotha (with the variants Gothai and Gothia), in Praetorius 32 the ‘goddess of increase [of the cattle], to whom the firstlings of the cattle are slaughtered’, still worshipped at the end of the 17th century; not to be separated from Gotui",
+  },
+  {
+    head: "gů́tas",
+    pos: "noun",
+    gloss: "Lithuanian word: ‘herd’; gů́ta is a herd of small cattle",
+  },
+  {
+    head: "gelbỹs",
+    pos: "proper noun",
+    gloss: "Lithuanian: ‘helper’, from gélbu gélbėti ‘to help’; gelbỹs dë̃vas, the ‘helping god’, stands by every person as protective spirit (Stryikowski’s ‘Gulbi dewos’)",
+  },
+  {
+    head: "gélbu",
+    pos: "verb",
+    gloss: "Lithuanian verb: ‘I help’; infinitive gélbėti, the base of gelbỹs ‘helper’",
+  },
+  {
+    head: "gélbėti",
+    pos: "verb",
+    gloss: "Lithuanian verb: ‘to help’, the base of gelbỹs ‘helper’",
+  },
+  {
+    head: "Gulbi",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Stryikowski ‘Gulbi dewos’, the protective spirit of every single person; presumably gelbỹs dë̃vas, the ‘helping god’",
+  },
+  {
+    head: "Iszwambraitis",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Praetorius 26, ‘Iszwambraitis, more correctly Wisztambraitis’, from wiszta ‘hen’ and ambraju ‘I lure’; Usener calls the interpretation arbitrary and thinks Praetorius adapted a swindle of Simon Grunau",
+  },
+  {
+    head: "Iszwambrato",
+    pos: "proper noun",
+    gloss: "Prussian: the form in which Simon Grunau’s fifth god is named (also Szwaybrotto), which according to Mannhardt is nothing but swais brati ‘his brother’",
+  },
+  {
+    head: "Iwullis",
+    pos: "proper noun",
+    gloss: "Lithuanian: named by Praetorius 17 among the forest gods; probably jëvùlis, a masculinized diminutive of jëvà ‘bird cherry’",
+  },
+  {
+    head: "jëvùlis",
+    pos: "proper noun",
+    gloss: "Lithuanian: diminutive of jëvà ‘bird cherry’; the name Iwullis is probably this word, masculinized",
+  },
+  {
+    head: "jëvà",
+    pos: "noun",
+    gloss: "Lithuanian word: ‘bird cherry’",
+  },
+  {
+    head: "Jagaubis",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Brodowski the fire god, glossed ugnis szventa ‘holy fire’; no etymology has been found",
+  },
+  {
+    head: "Javìnė",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Brodowski ‘goddess of grain, Jawinne’; the substantivized feminine of the adjective javìnis, from javas ‘grain kernel’",
+  },
+  {
+    head: "Javas",
+    pos: "noun",
+    gloss: "Lithuanian word: ‘grain kernel’; javaĩ is ‘grain’; the base of Javìnė",
+  },
+  {
+    head: "kadagỹs",
+    pos: "noun",
+    gloss: "Lithuanian word: ‘juniper’ (German wacholder), explaining Praetorius’ Kaddig",
+  },
+  {
+    head: "Kirbixtu",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Lasicius 49 ‘Tratitas kirbixtu deaster est qui scintillas tugurii rescindit’; Usener takes tratitas to go back to trotytojis kib., ‘harmer, destroyer of the sparks’",
+  },
+  {
+    head: "Kibirksztû",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Praetorius 32 ‘Tartois Kibirksztû, properly a charmer of sparks, a god who resists fire’",
+  },
+  {
+    head: "kibirkszczũ",
+    pos: "noun",
+    gloss: "Lithuanian: ‘sparks’, in tartojis kibirkszczũ, the ‘charmer of the sparks’",
+  },
+  {
+    head: "kérpė",
+    pos: "noun",
+    gloss: "Lithuanian word: ‘lichen’ (German Flechtenmoos), the base of Kerpėczus",
+  },
+  {
+    head: "Kirnis",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Lasicius 47 the god who looks after the cherry trees of a stronghold by a lake, appeased with slaughtered cocks thrown among them and lit candles stuck in them; the special protective god of a district (‘agri Plotelscii’)",
+  },
+  {
+    head: "Klamais",
+    pos: "proper noun",
+    gloss: "Lithuanian: a god name that Lasicius 49 only mentions (Mh 137)",
+  },
+  {
+    head: "Kremata",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Lasicius 47 ‘Kremata porcorum et suum est deus’, god of pigs and swine, for whom fires are lit and beer is poured over them",
+  },
+  {
+    head: "Kriksthos",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Lasicius 48 ‘Kriksthos cruces in tumulis sepultorum custodit’, who guards the crosses on the burial mounds; krìksztas ‘grave cross’",
+  },
+  {
+    head: "krìksztas",
+    pos: "noun",
+    gloss: "Lithuanian word: ‘grave cross’, personified as a god in Christian times (Krìksztas)",
+  },
+  {
+    head: "Krumìnė",
+    pos: "proper noun",
+    gloss: "Lithuanian: Krumìnė (dëváitė) pradżũ varpũ, the ‘bush goddess of the beginnings of the ears’, feminine of krumìnis; the reading of Stryikowski’s Kruminie, as Mannhardt had already seen",
+  },
+  {
+    head: "krumìnis",
+    pos: "adjective",
+    gloss: "Lithuanian: adjective of krúmas ‘bush, shrub’, whence the feminine Krumìnė",
+  },
+  {
+    head: "krúmas",
+    pos: "noun",
+    gloss: "Lithuanian word: ‘bush, shrub’, the base of Krumìnė",
+  },
+  {
+    head: "Krûmu",
+    pos: "proper noun",
+    gloss: "Latvian: in Krûmu mâte, ‘bush goddess’ (Mannhardt)",
+  },
+  {
+    head: "Kurkelauk",
+    pos: "proper noun",
+    gloss: "Prussian place name that, with Kurkelauk, Gurkelauken, Kurkosadel, Kurkenfeld and the villages Korkaw, Kurkau and Kurkowchen, bears witness to the wide spread of the Kurche cult (Voigt)",
+  },
+  {
+    head: "Gurkelauken",
+    pos: "proper noun",
+    gloss: "Prussian place name that, with Kurkelauk, Gurkelauken, Kurkosadel, Kurkenfeld and the villages Korkaw, Kurkau and Kurkowchen, bears witness to the wide spread of the Kurche cult (Voigt)",
+  },
+  {
+    head: "Kurkosadel",
+    pos: "proper noun",
+    gloss: "Prussian place name that, with Kurkelauk, Gurkelauken, Kurkosadel, Kurkenfeld and the villages Korkaw, Kurkau and Kurkowchen, bears witness to the wide spread of the Kurche cult (Voigt)",
+  },
+  {
+    head: "Kurkenfeld",
+    pos: "proper noun",
+    gloss: "Prussian place name that, with Kurkelauk, Gurkelauken, Kurkosadel, Kurkenfeld and the villages Korkaw, Kurkau and Kurkowchen, bears witness to the wide spread of the Kurche cult (Voigt)",
+  },
+  {
+    head: "Korkaw",
+    pos: "proper noun",
+    gloss: "Prussian village whose name, with Kurkelauk, Gurkelauken, Kurkosadel and Kurkenfeld, bears witness to the wide spread of the Kurche cult (Voigt)",
+  },
+  {
+    head: "Kurkau",
+    pos: "proper noun",
+    gloss: "Prussian village whose name, with Kurkelauk, Gurkelauken, Kurkosadel and Kurkenfeld, bears witness to the wide spread of the Kurche cult (Voigt)",
+  },
+  {
+    head: "Kurkowchen",
+    pos: "proper noun",
+    gloss: "Prussian village whose name, with Kurkelauk, Gurkelauken, Kurkosadel and Kurkenfeld, bears witness to the wide spread of the Kurche cult (Voigt)",
+  },
+  {
+    head: "Laimẽlė",
+    pos: "proper noun",
+    gloss: "Lithuanian: diminutive of Láima, the goddess of luck (Leumele in Praetorius 31, 26), the ‘goddess of birth’ invoked at delivery",
+  },
+  {
+    head: "Lauka",
+    pos: "proper noun",
+    gloss: "Latvian: in Lauka mâte, goddess of the fields; Usener compares Lithuanian Laúkpatis",
+  },
+  {
+    head: "Lasdona",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Lasicius 48 ‘Lasdona auellanarum (deus)’, the god of hazelnuts; from lazdà ‘hazel rod’, either feminine lazdona or masculine lazdonas",
+  },
+  {
+    head: "lazdà",
+    pos: "noun",
+    gloss: "Lithuanian word: ‘hazel rod’, the base of Lasdona",
+  },
+  {
+    head: "Laukosargas",
+    pos: "proper noun",
+    gloss: "Lithuanian: in the catechism of 1547 ‘quibusdam ob rem frumentariam Laucosargus colitur’; Lauko sargas, the ‘watcher, guardian’ of the field (sárgas, from sérgmi ‘to guard’; laũko genitive of the field)",
+  },
+  {
+    head: "laũko",
+    pos: "noun",
+    gloss: "Lithuanian: genitive of the word for ‘field’, in Lauko sargas, ‘guardian of the field’",
+  },
+  {
+    head: "jů́sta",
+    pos: "noun",
+    gloss: "Lithuanian word: ‘girdle’; Laumẽs jů́sta, ‘the Laume’s girdle’, is the rainbow",
+  },
+  {
+    head: "Ligiczus",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Lasicius 47 the god thought to be author and preserver of concord among people; Praetorius has Lygiejus, ‘a god of concord and of right’; probably lyginczus, the ‘leveller’",
+  },
+  {
+    head: "lýginti",
+    pos: "verb",
+    gloss: "Lithuanian verb: ‘to make equal’, presumably the base of Ligiczus, the ‘leveller’",
+  },
+  {
+    head: "Lituwanis",
+    pos: "proper noun",
+    gloss: "Lithuanian: the god of rain in Stryikowski, i.e. lytuvonis, the ‘rain-maker’, from lytùs ‘rain’, formed like karionis ‘warrior’ from kãrias ‘war’",
+  },
+  {
+    head: "lytùs",
+    pos: "noun",
+    gloss: "Lithuanian word: ‘rain’, the base of Lituwanis",
+  },
+  {
+    head: "karionis",
+    pos: "noun",
+    gloss: "Lithuanian word: ‘warrior’, from kãrias ‘war’",
+  },
+  {
+    head: "Kãrias",
+    pos: "noun",
+    gloss: "Lithuanian word: ‘war’",
+  },
+  {
+    head: "Luibegeldas",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Lasicius 49 the goddesses whom people address with the words ‘Vos deae transmisistis ad nos omnia semina silignea in putamine glandis’; Usener marks the name with a question mark",
+  },
+  {
+    head: "Magila",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Praetorius 31 f. Magyla, servant of the death goddess Giltinė, ‘as it were the one who stabs or torments someone, the execution’; probably from the Slavic word for grave mound, Russian mogila",
+  },
+  {
+    head: "mogila",
+    pos: "noun",
+    gloss: "Russian word: ‘grave, grave mound’, from which Lithuanian Magila probably comes",
+  },
+  {
+    head: "Markopeti",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Praetorius 31 ‘Mar-kopeti and Mar-kopoli (others read Kaupolei)’, gods of the lords and distinguished people, said to rise out of the sea; also named among the luck gods; the name remains obscure",
+  },
+  {
+    head: "marios",
+    pos: "noun",
+    gloss: "Prussian-Lithuanian: ‘sea’ in Praetorius’ derivation of Marakopullei (‘isz marios kopa’, rise out of the sea)",
+  },
+  {
+    head: "Mějdějn",
+    pos: "proper noun",
+    gloss: "Lithuanian: a god name, a form of Medeinis, mentioned as a hare god in a chronicle of the 13th century (in Brückner)",
+  },
+  {
+    head: "hasengott",
+    pos: "noun",
+    gloss: "German: ‘hare god’, a god of hares",
+  },
+  {
+    head: "mẽdis",
+    pos: "noun",
+    gloss: "Lithuanian word: originally ‘forest’, now ‘tree’; the base of Medeinis, ‘woodman’",
+  },
+  {
+    head: "meschons",
+    pos: "noun",
+    gloss: "Latvian: meschons or meschans, ‘forest devil’, from meschs ‘forest’",
+  },
+  {
+    head: "Mescha",
+    pos: "proper noun",
+    gloss: "Latvian: in Meſcha mâte, the forest goddess, whom the Latvian hunter invokes",
+  },
+  {
+    head: "Mė́nů",
+    pos: "proper noun",
+    gloss: "Lithuanian: ‘moon’ (also Mėnesė̃lis); in old Prussian territory the new moon is still greeted with a solemn bow",
+  },
+  {
+    head: "Musiũ",
+    pos: "proper noun",
+    gloss: "Lithuanian: Musiũ birbiks, in Brodowski ‘Beelzebub Mussu birbiks’, the ‘fly buzzer’, from musẽ ‘fly’ and birbiù ‘to hum’",
+  },
+  {
+    head: "Namiszki",
+    pos: "proper noun",
+    gloss: "Lithuanian: namiszki dievai, collectively ‘house gods’ (Praetorius 26), ‘those in the house’, from nãmas ‘house’",
+  },
+  {
+    head: "nãmas",
+    pos: "noun",
+    gloss: "Lithuanian word: ‘house’ (East Lithuanian numas), the base of Namiszki",
+  },
+  {
+    head: "Numeias",
+    pos: "proper noun",
+    gloss: "Latin transcription in Lasicius 49: ‘Numeias uocant domesticos (deos), ut est Ublanicza deus’, the household gods",
+  },
+  {
+    head: "numiejis",
+    pos: "proper noun",
+    gloss: "Lithuanian: the form attested by Leskien (Bild. d. nom. 342) behind Lasicius’ Numeias, ‘domestic gods’, from numas ‘house’",
+  },
+  {
+    head: "Occopirnus",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Lasicius’ source M, ‘Occopirnum deum caeli et terrae’ invoked at the harvest sacrifice; Occopirmus in Ag, equated with Saturnus; Praetorius derives it perhaps from oukis ‘house’ and pieriu ‘I keep’, i.e. ‘house keeper’; wholly enigmatic",
+  },
+  {
+    head: "Oukis",
+    pos: "noun",
+    gloss: "Lithuanian word: ‘house’, in Praetorius’ derivation of Occopirnus",
+  },
+  {
+    head: "Orthus",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Lasicius 47 ‘Orthus lacus est piscosus, quem colunt’, a lake rich in fish that they worship",
+  },
+  {
+    head: "õszti",
+    pos: "verb",
+    gloss: "Lithuanian verb: ‘to hum, to buzz’, from which osztėjà (Austheia, the bee goddess) is derived",
+  },
+  {
+    head: "Gabie",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Lasicius 51 invoked when the grain kernels not yet fully ripened on the stalk are dried at the fire; Usener marks the name with a question mark",
+  },
+  {
+    head: "Gabwartus",
+    pos: "proper noun",
+    gloss: "Lithuanian: ‘Gabwartus and Gabartus’ (Gabartai in Praetorius 26), called a god of blessing by Praetorius 30, ‘fire watcher’ according to Mannhardt, whose remarks and supposed root gab ‘burn’ Usener calls incorrect",
+  },
+  {
+    head: "Guboi",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Lasicius 48 ‘Guboi ac Twerticos (peculiares dei agri) Sarakowskii’, special gods of the field of the Sarakowski",
+  },
+  {
+    head: "gurklo",
+    pos: "noun",
+    gloss: "Prussian word: ‘throat’, from which Praetorius derives the name Gurcho",
+  },
+  {
+    head: "Kaukarius",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Brodowski ‘mountain god’, from kaukarà ‘mountain, hill’, properly ‘the one belonging to the mountain’; Praetorius names Kaukarei among the house gods, probably confusing them with the Kaukýczei, with whom Kaukarius has nothing to do",
+  },
+  {
+    head: "kaukarà",
+    pos: "noun",
+    gloss: "Lithuanian word: ‘mountain, hill’, the base of Kaukarius",
+  },
+  {
+    head: "Lado",
+    pos: "proper noun",
+    gloss: "Slavic: in Stryikowski ‘Dzidzis Lado, the great god, to whom they hold summer feasts’; Lado comes from Slavic Lada",
+  },
+  {
+    head: "Lada",
+    pos: "proper noun",
+    gloss: "Slavic: according to Krek and Brückner not a goddess, as was formerly assumed, but a refrain in songs; the source of Lado",
+  },
+  {
+    head: "mâjas",
+    pos: "noun",
+    gloss: "Latvian word: ‘homestead’, in Mâjas kungs, ‘lord of the homestead’, the protective god of the farmstead",
+  },
+  {
+    head: "Kapu",
+    pos: "proper noun",
+    gloss: "Latvian: in Kapu mâte, ‘grave goddess’, invoked together with Wella mâte like Semmes mâte (Mannhardt)",
+  },
+  {
+    head: "Jâńa",
+    pos: "proper noun",
+    gloss: "Latvian: in Jâńa mâte, the personification of St John’s day (Mannhardt)",
+  },
+  {
+    head: "Jurasmaat",
+    pos: "proper noun",
+    gloss: "Latvian: ‘sea goddess’ (Jûras mâte), invoked by the fishermen (Einhorn 618, 584)",
+  },
+  {
+    head: "Kurra",
+    pos: "proper noun",
+    gloss: "Latvian: in Kurra mâte, ‘war goddess’ (Mannhardt), that is Kaŕa mâte",
+  },
+  {
+    head: "Leeton",
+    pos: "proper noun",
+    gloss: "Latvian: in Einhorn 644, the nightmare that rides horses so that they become weak and tired; Ullmann’s Latvian dictionary gives leetõns and leetuwens ‘nightmare’, and Usener explains leetons as a contraction of leetuwens",
+  },
+  {
+    head: "Lůpa",
+    pos: "proper noun",
+    gloss: "Latvian: in Lůpa mâte, ‘cattle goddess’, from lůps ‘livestock’; the Lopemaat of Einhorn",
+  },
+  {
+    head: "lůps",
+    pos: "noun",
+    gloss: "Latvian word: ‘livestock’ (hausvieh), the base of Lůpa mâte",
+  },
+  {
+    head: "Maringa",
+    pos: "proper noun",
+    gloss: "Latvian: ‘Mary’, in the prayer ‘o Maringa darga, o lopu matiet baggata’, ‘o dear Mary, o rich mother of the cattle’, in which the Catholic Latvians mixed the Virgin with Lopemaat (Einhorn 617)",
+  },
+  {
+    head: "Mâŕas",
+    pos: "proper noun",
+    gloss: "Latvian: in Mâŕas mâte, the personification of St Mary’s day",
+  },
+  {
+    head: "Moschel",
+    pos: "proper noun",
+    gloss: "Latvian: in a missionary report ‘Moschel uaccarum (deum uocant)’, the cow god (Mh 166)",
+  },
+  {
+    head: "griáuja",
+    pos: "verb",
+    gloss: "Lithuanian verb form: ‘thunders’, in the saying Perkúnas griáuja, ‘Perkúnas thunders’ (Rhesa)",
+  },
+  {
+    head: "Matergabia",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Lasicius 49 the goddess to whom a woman offers the first cake taken from the kneading trough, marked with the finger and baked in the oven, which afterwards only the head of the household or his wife eats; a hearth deity, marked with a question mark by Usener",
+  },
+  {
+    head: "gauti",
+    pos: "verb",
+    gloss: "Lithuanian verb: ‘to get, to receive’, from which Praetorius derives the second part of Waisgautis; Usener finds the stem formation unclear if it belongs to gáuti",
+  },
+  {
+    head: "gérti",
+    pos: "verb",
+    gloss: "Lithuanian verb: ‘to carouse’ (zechen); Brückner derives Ceroklis from dzert, Lithuanian gérti",
+  },
+  {
+    head: "naděj",
+    pos: "noun",
+    gloss: "Slavic: the form in N’naděj, a variant of the god name Andaj in a chronicle of the 13th century (Brückner)",
+  },
+  {
+    head: "Ilgi",
+    pos: "proper noun",
+    gloss: "Lithuanian: the name of the great sacrifice offered to Żemininkas on All Souls’ Day (2 November), described by Lasicius",
+  },
+  {
+    head: "kublanicza",
+    pos: "proper noun",
+    gloss: "Lithuanian: Mannhardt’s conjecture for Lasicius’ Ublanicza, i.e. kublaniczos dë̃vas, ‘god of the vessel chamber’",
+  },
+  {
+    head: "Perkúnas",
+    pos: "proper noun",
+    gloss: "Lithuanian thunder god: the catechism of 1547 has ‘sunt qui Percuno uota faciant’, Malecki ‘Pargnum deum tonitruum ac tempestatum’, and Lasicius says the farmer addresses the thunder god bareheaded when it thunders; Rostowski says a perpetual fire was kept for him in the woods, and the oak was holy to him; Usener calls the figure ancient (Indic Parjányas, Old Norse Fjǫrgynn, Slavic Perun) and hence simply ‘the god’ (dë̃vas or deiváitis), the one real god of popular belief; in Latvian songs he woos the Sun’s daughter",
+  },
+  {
+    head: "Perkuna",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Lasicius ‘Perkuna tete’, mother of lightning and thunder, who takes the tired, dusty Sun into her bath and sends her out washed and bright the next day",
+  },
+  {
+    head: "Perkune",
+    pos: "proper noun",
+    gloss: "Prussian: a lake ‘Perkune dictus’ in a charter of 1374 (Voigt), given by Usener among the place-name evidence for the worship of Perkúnas",
+  },
+  {
+    head: "Perkuiken",
+    pos: "proper noun",
+    gloss: "Prussian village name, cited by Usener as testimony to the widespread worship of Perkúnas (Perkuiken, that is Perkunsdorf, Perkunischken, Perkunlauken)",
+  },
+  {
+    head: "Pikùlas",
+    pos: "proper noun",
+    gloss: "Lithuanian and Prussian god; the Prussian Agenda of 1530 explains Pikuls (Pikullos, Pecols) by Pluto; Usener reads the name as ‘the evil one’ (pìktas), and says that in Prussian pikulls is ‘devil’ and ‘hell’; for the Lithuanians of the 17th century he stood close to Perkúnas (Praetorius), because, in Usener’s view, Perkúnas as the one real god of popular belief had to become the evil one, Satan himself, after the introduction of Christianity",
+  },
+  {
+    head: "pìktas",
+    pos: "adjective",
+    gloss: "Lithuanian word: evil; Usener takes Pikùlas to mean ‘the evil one’ from it",
+  },
+  {
+    head: "pikulls",
+    pos: "noun",
+    gloss: "Old Prussian word: devil (cf. Praetorius) and hell, compared by Usener with Pikùlas",
+  },
+  {
+    head: "peklo",
+    pos: "noun",
+    gloss: "Slavic word: hell; Usener thinks Prussian pikulls may be borrowed from it",
+  },
+  {
+    head: "Pocols",
+    pos: "proper noun",
+    gloss: "Old Prussian god named in the Agenda of 1530 as Pocols; the Agenda equates Pecols with Pluto and Pocols with the Furies",
+  },
+  {
+    head: "Pocclum",
+    pos: "proper noun",
+    gloss: "Old Prussian: in Malecki ‘Pocclum deum inferni ac tenebrarum’, god of the underworld and of darkness; Usener thinks Pocclus is a corruption of Pikùlas, like much in Malecki",
+  },
+  {
+    head: "Poccollus",
+    pos: "proper noun",
+    gloss: "Old Prussian: in Malecki ‘Poccollum deum aeriorum spirituum’, god of the airy spirits; Usener says Poccollus or Pakollus is secured by many place names such as Pokolln or Pakuln, Pachollen, Pokellen, Pakullen",
+  },
+  {
+    head: "Potrympus",
+    pos: "proper noun",
+    gloss: "Old Prussian god of rivers and springs (Malecki: ‘Potrympum deum fluuiorum ac fontium’), invoked in wax-pouring divination; Praetorius derives Patrymbus from the word padrymbu, spring, and says snakes were sacred to him; Usener sees in him the god of moisture and of reviving vegetation, second of Simon Grunau’s Prussian triad, whose second half of the name remains dark",
+  },
+  {
+    head: "Padrymbo",
+    pos: "proper noun",
+    gloss: "Prussian: Praetorius says the Nadrauers venerate Gurcho or Padrymbo under the name Gabjauja",
+  },
+  {
+    head: "padrymbu",
+    pos: "noun",
+    gloss: "Prussian word that Praetorius says is used of the season of the year when the earth opens and takes up moisture, and so becomes green and fruitful; he derives Patrymbus from it",
+  },
+  {
+    head: "Potrimpen",
+    pos: "proper noun",
+    gloss: "Place near Heydekrug in which, Usener reports on Archivrath Joachim’s communication, the memory of the god Potrympus is still alive",
+  },
+  {
+    head: "Potrempchen",
+    pos: "proper noun",
+    gloss: "Place near Insterburg in which, Usener reports on Archivrath Joachim’s communication, the memory of the god Potrympus is still alive",
+  },
+  {
+    head: "Pergubrius",
+    pos: "proper noun",
+    gloss: "Prussian: Praetorius calls him a god of field work, and Malecki gives ‘Pergrubrium deum ueris’, a god of spring, with the sacrifice made to him on St George’s day (23 April); Usener calls the word dark",
+  },
+  {
+    head: "perguberu",
+    pos: "verb",
+    gloss: "Prussian word that Praetorius says means ‘to want to work through’, from which he explains the name Pergubrius",
+  },
+  {
+    head: "Pizius",
+    pos: "proper noun",
+    gloss: "Lithuanian god: in Lasicius the young men sacrifice to him when they bring home the bride; Usener derives the name from pisù, pìsti, as agent noun, ‘fututor’, and rejects the idea that Lasicius made it up, pointing to analogies even in classical antiquity",
+  },
+  {
+    head: "pesnis",
+    pos: "noun",
+    gloss: "Latin form given by Usener as the older form from which penis comes (Greek πέος from *πέσος), in explaining the name Pizius",
+  },
+  {
+    head: "Polengabia",
+    pos: "proper noun",
+    gloss: "Lithuanian goddess: in Lasicius ‘Polengabia diua est, cui foci lucentis administratio creditur’, the goddess entrusted with the care of the burning hearth; Usener seeks in the first part pelẽnė, ‘hearth’",
+  },
+  {
+    head: "pelẽnė",
+    pos: "noun",
+    gloss: "Lithuanian word: hearth, fireplace; in Aspelenie and Polengabia",
+  },
+  {
+    head: "Ponyke",
+    pos: "proper noun",
+    gloss: "Prussian-Lithuanian name under which fire was worshipped (Praetorius: ‘szwenta ponyke’, the holy mistress); women invoked her when banking the fire in the evening, and the bride at her farewell addresses the ‘holy little fire’; Usener says it is ponìkė, ‘mistress’",
+  },
+  {
+    head: "szventa",
+    pos: "adjective",
+    gloss: "Lithuanian word: holy, as in Ugnìs szventà, ‘holy fire’, and szventa Ponyke, ‘the holy mistress’",
+  },
+  {
+    head: "ugnis",
+    pos: "noun",
+    gloss: "Lithuanian word: fire; Ugnìs szventà, ‘holy fire’, is the hearth fire, holy to the Lithuanians as to the Greeks and Italians",
+  },
+  {
+    head: "Ugguns",
+    pos: "proper noun",
+    gloss: "Latvian: Ugguns mâte, fire goddess (Mannhardt)",
+  },
+  {
+    head: "Prigirstitis",
+    pos: "proper noun",
+    gloss: "Lithuanian god: in Lasicius he is thought to hear murmuring, so people are told to murmur low lest he hear a shout; Usener explains the name from prigirdżù, ‘to be able to hear’, and reads Prigirstis, an abstract in -ti- meaning ‘the ability to hear’, which he counts among the few spiritual notions deified",
+  },
+  {
+    head: "prigirdżù",
+    pos: "verb",
+    gloss: "Lithuanian word: to be able to hear, to have hearing; Usener derives Prigirstitis from it",
+  },
+  {
+    head: "Prakórimas",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Stryikowski ‘Prokorimos’, god of honey-gathering; Usener reads it as Prakórimas, ‘breaking out of the honey’",
+  },
+  {
+    head: "Puszáitis",
+    pos: "proper noun",
+    gloss: "Lithuanian god of sacred trees and groves, who is believed to dwell under the elder tree; Malecki has ‘Putscaetum’, Praetorius lists him among the earth gods and says no tree may be cut in a wood on the Samogitian border in honour of Puscaito; Usener reads the name as from puszìs, ‘spruce’, with the suffix -áitis",
+  },
+  {
+    head: "Parstukai",
+    pos: "proper noun",
+    gloss: "Lithuanian: in the Lithuanian-Polish intermedium published by Brückner (A 13, 212 ff.) they are in the retinue of Puschaytis; Malecki has the Barstuccae (see Barzdùkai)",
+  },
+  {
+    head: "pūsczià",
+    pos: "noun",
+    gloss: "Lithuanian word: wasteland; Praetorius wrongly ties the name Puszáitis to it",
+  },
+  {
+    head: "puczù",
+    pos: "verb",
+    gloss: "Lithuanian word: to blow, as in Bangputỹs, ‘wave-blower’",
+  },
+  {
+    head: "putis",
+    pos: "noun",
+    gloss: "Lithuanian word: little chicken; Usener says it is foreign to Lithuanian",
+  },
+  {
+    head: "Swieczpuńcscynnis",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Stryikowski ‘Swieczpuńcscynnis dewos’, god of the poultry of house and field; the form szvents Puczinis, from putis, ‘chicken’, was conjectured, but Usener says putis is foreign to Lithuanian and suggests szveñts pauksztìnis dë̃vas instead",
+  },
+  {
+    head: "pauksztìnis",
+    pos: "adjective",
+    gloss: "Lithuanian word: of birds, adjective to paũksztis, ‘bird’; Usener’s conjecture for Stryikowski’s Swieczpuńcscynnis",
+  },
+  {
+    head: "paũksztis",
+    pos: "noun",
+    gloss: "Lithuanian word: bird",
+  },
+  {
+    head: "Pesseias",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Lasicius ‘Pesseias inter pullos omnis generis recens natos post focum latet’, one who lurks behind the hearth among newly hatched chicks of every kind; Usener thinks perhaps perẽjas, ‘the brooder’",
+  },
+  {
+    head: "Pilwitus",
+    pos: "proper noun",
+    gloss: "Lithuanian and Prussian god of riches: Malecki’s ‘Piluitum deum diuitiarum’, Piluuytus in the Agenda, there equated with Ceres; Praetorius says the Pilwitten were like the Kaukuczus; Usener thinks the name, like German pilwiz and bilwiz, is probably a West Slavic borrowing, since a Lithuanian formation from pìlnas, ‘full’, would be pilnintas, ‘the very full’",
+  },
+  {
+    head: "pìlnas",
+    pos: "adjective",
+    gloss: "Lithuanian word: full; Usener says a Lithuanian formation from it would be pilnintas, ‘the very full’, and therefore regards Pilwit as a West Slavic borrowing",
+  },
+  {
+    head: "pardũti",
+    pos: "verb",
+    gloss: "Lithuanian word: to sell; Pardů́tojis is its agent noun",
+  },
+  {
+    head: "Perdoytus",
+    pos: "proper noun",
+    gloss: "Prussian god: Praetorius calls him god of merchants, from ‘perdout’, to sell; Usener reads Pardů́tojis, the agent noun of pardũti, and asks whether Perdoytus and his meaning were made up by Praetorius for the sake of the etymology",
+  },
+  {
+    head: "Skalsà",
+    pos: "proper noun",
+    gloss: "Lithuanian goddess of sufficient blessing (Praetorius), ‘as it were Cornucopiae’ (so Brodowski, in Schleicher); loaves are baked in her honour from the first threshed grain and part is kept in the storeroom; Usener says it is the plain common word for ‘abundance’, the Lithuanian Εὐπορία, Annona",
+  },
+  {
+    head: "smikszen",
+    pos: "interjection",
+    gloss: "Lithuanian: smikszt, in the formulas used in snake charming (‘smikszt per eżę’, through the field-baulk); Usener quotes Bezzenberger that it is the present interjection szmýkszt, which pictures a gliding and is also used of the gliding of a snake",
+  },
+  {
+    head: "Sutvaras",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Stryikowski ‘Sotwaros’, god of every kind of cattle; Usener rejects Mannhardt’s reading as sùtvaras, ‘creator’, since such agent nouns are not usual, and asks whether the name belongs instead to tveriù, ‘to fence in’, tvorà, ‘fence’",
+  },
+  {
+    head: "tveriù",
+    pos: "verb",
+    gloss: "Lithuanian word: to fence in; cf. tvorà, ‘fence’; Usener asks whether Sutvaras belongs to it",
+  },
+  {
+    head: "Szeimės",
+    pos: "proper noun",
+    gloss: "Lithuanian: Szeimės dë̃vas, ‘god of the household’ (Stryikowski’s ‘Seimi dewos’), under whom the house servants stand",
+  },
+  {
+    head: "szeimė",
+    pos: "noun",
+    gloss: "Lithuanian word: household; the base word of today’s szeimýna, ‘house servants’",
+  },
+  {
+    head: "Szericzius",
+    pos: "proper noun",
+    gloss: "Lithuanian: ‘god of the herdsmen who feed the cattle’ (Praetorius); Lasicius has Siriczus; Usener reads szeriñczius, ‘feeder’, from szeriù szérti, ‘to feed’",
+  },
+  {
+    head: "szeriù",
+    pos: "verb",
+    gloss: "Lithuanian word: to feed; Szericzius is the ‘feeder’",
+  },
+  {
+    head: "Tawal",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Lasicius ‘Tawals deus auctor facultatum’, god of talents and abilities; Usener asks whether the name belongs to gãtãvas, ‘ready’",
+  },
+  {
+    head: "Tartois",
+    pos: "proper noun",
+    gloss: "Lithuanian: Praetorius’ ‘Tartois Kibirksztû’, properly a charmer of the sparks, a god who resists fire; Usener reads tartojis kibirkszczũ, ‘speaker over the sparks’, and says Lasicius’ ‘Tratitas kirbixtu’ goes back to trotytojis, ‘harmer, destroyer of the sparks’",
+  },
+  {
+    head: "tariù",
+    pos: "verb",
+    gloss: "Lithuanian word: to say; Tartojis is a ‘speaker’ from it",
+  },
+  {
+    head: "trõtyju",
+    pos: "verb",
+    gloss: "Lithuanian word: to harm in body and life; Usener derives Lasicius’ Tratitas from trotytojis, ‘destroyer of the sparks’",
+  },
+  {
+    head: "Tiklys",
+    pos: "proper noun",
+    gloss: "Lithuanian: ‘a god Tiklis’ whom people honour that the grain may prosper (Praetorius, Lasicius); Usener takes it as agent noun to tinkù tìkti, ‘to be fit’, użtìkti, ‘to thrive’, so ‘he who lets it thrive’",
+  },
+  {
+    head: "Teljawelik",
+    pos: "proper noun",
+    gloss: "Lithuanian: in the Russian version of Malalas of 1261 (Wolter), ‘he who forged the sun for him (Perkun?), as it shines on earth, and who set the sun in the sky’; Teljawelja in another redaction (Brückner); Usener says how the name is to be explained remains dark",
+  },
+  {
+    head: "Upìnis",
+    pos: "proper noun",
+    gloss: "Lithuanian: Upìnis dë̃vas, ‘god who has the rivers under his power’ (Stryikowski’s ‘Upinnis dewos’), adjective to ùpė, ‘river’",
+  },
+  {
+    head: "Waisgautis",
+    pos: "proper noun",
+    gloss: "Lithuanian god of fruitfulness, honoured by men and women with a slaughtered lamb or cock (Praetorius); Lasicius has Waizganthos with a detailed description of the offering at the beginning of November for the blessing of the flax crop; Usener finds vaisà, ‘fruitfulness’, in the first part, while the second is unclear",
+  },
+  {
+    head: "Warpulis",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Lasicius ‘Warpulis sonitum ante et post tonitru in aere facit’, a god who makes the noise in the air before and after thunder; Usener takes it as diminutive of var̃pas, ‘bell’",
+  },
+  {
+    head: "varszkė̃",
+    pos: "noun",
+    gloss: "Lithuanian word: sour or thick milk; Usener derives Warszkaitis from it",
+  },
+  {
+    head: "Wurszkaitis",
+    pos: "proper noun",
+    gloss: "Lithuanian: Praetorius’ ‘god of milk dishes’, for whom cakes were baked only over a linden-wood fire (after Bretkius); Usener says the god must be read Warszkaitis, from varszkė̃, ‘sour milk’, but that Praetorius and Bretkun depend on Simon Grunau, so the god is to be struck out",
+  },
+  {
+    head: "Wurschayto",
+    pos: "proper noun",
+    gloss: "Prussian: Simon Grunau’s invented god ‘Wurschayto abir Borsskayto’, the deified priest Brutteno, made, says Usener, out of the wurschaiten, the sacrificial priests (Perlbach on Grunau 1, 79)",
+  },
+  {
+    head: "Widowuto",
+    pos: "proper noun",
+    gloss: "Prussian: the king whom Simon Grunau, after the pattern of Moses and Aaron, sets with the priest Brutteno at the start of his history, both to be deified after death; Widowuto becomes Szwaybrotto, which Mannhardt reads as swais brati, ‘his brother’",
+  },
+  {
+    head: "swais",
+    pos: "adjective",
+    gloss: "Prussian word: his; swais brati is ‘his brother’, which Mannhardt (in Perlbach) sees in Grunau’s Szwaybrotto",
+  },
+  {
+    head: "Zallus",
+    pos: "proper noun",
+    gloss: "Lithuanian: ‘a god of feud’ (Praetorius), unexplained in spite of Mannhardt; Usener compares Salaus and asks whether Praetorius misunderstood żala",
+  },
+  {
+    head: "żala",
+    pos: "noun",
+    gloss: "Nadravian word, according to Praetorius: feud, quarrel; the dictionaries give only ‘harm, grief’, and Usener asks whether Praetorius confused it with żalnà, ‘soldiery’, żalnė̃rius, ‘soldier’",
+  },
+  {
+    head: "Salaus",
+    pos: "proper noun",
+    gloss: "Lithuanian: only named by Lasicius; Mannhardt tentatively links it with Zallus, which is just as obscure",
+  },
+  {
+    head: "Zella",
+    pos: "proper noun",
+    gloss: "Latvian: Zella mâte, goddess of ways and of travelling (Mannhardt)",
+  },
+  {
+    head: "Zerůklis",
+    pos: "proper noun",
+    gloss: "Latvian: ‘he in whom hope is placed’, invoked for the thriving of the crop and the cattle (Mannhardt 165); a mission report has ‘Cereklicing’, god of fields and grain, which Mannhardt reads as Zerůklischinsch, a diminutive; Usener compares Ceroklis",
+  },
+  {
+    head: "Zemeluks",
+    pos: "proper noun",
+    gloss: "Lithuanian: Praetorius’ ‘Ziameluks’, lord or god of the earth and of those buried in it, also Zemeluksztis among the earth gods; with the feminine dative ‘Zamoluksei’, earth goddess, whom the dead must serve; Usener takes the name as a double diminutive of żẽmė, ‘earth’",
+  },
+  {
+    head: "żemininkas",
+    pos: "proper noun",
+    gloss: "Lithuanian: Stryikowski’s ‘Zemiennik’, earth god, and in Lasicius the god to whom the great offering at All Souls’ Day (2 November), called Ilgi, is made; Usener says it may also be żeminìkas, ‘he who is connected with the earth’",
+  },
+  {
+    head: "żemyna",
+    pos: "proper noun",
+    gloss: "Lithuanian: ‘terrestris (dea)’ in Lasicius, the earth goddess, with the diminutive Żemynėlė; Praetorius calls her Żempatis’ sister; her idea and cult widened to that of a goddess of blessing for field and house; the żemynelauti offering to her precedes the drinking at all sacrificial feasts, and she is offered to at baptism and in the cult of the dead",
+  },
+  {
+    head: "żemynelauti",
+    pos: "verb",
+    gloss: "Lithuanian word: the offering to Żemyna that at all sacrificial feasts comes before the drinking (Praetorius)",
+  },
+  {
+    head: "Żemberỹs",
+    pos: "proper noun",
+    gloss: "Lithuanian: ‘earth-strewer’, Brodowski’s ‘Pluto Sambarys’, from żẽmė, ‘earth’, and beriù, beřti, ‘to strew’; the god called on at ploughing and sowing",
+  },
+  {
+    head: "żẽmas",
+    pos: "adjective",
+    gloss: "Lithuanian word: low",
+  },
+  {
+    head: "żemáitis",
+    pos: "noun",
+    gloss: "Lithuanian word: Samogitian, ‘lowlander’, from żẽmas, ‘low’, with the suffix -áitis for descent or origin",
+  },
+  {
+    head: "żemonys",
+    pos: "noun",
+    gloss: "Lithuanian word: farmer, countryman; Usener reads Simonaitem as żemonaitis, a diminutive of it",
+  },
+  {
+    head: "Simonaitem",
+    pos: "proper noun",
+    gloss: "Lithuanian name in the Latin accusative: in Lasicius ‘Simonaitem (gens nobilis) Mikutiana (peculiarem deum colit)’, the god peculiar to a noble family; Usener reads żemonaitis, a diminutive of żemonys, ‘countryman’, or a mark of origin",
+  },
+  {
+    head: "Sidzium",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Lasicius ‘Sidzium Michelouiciana (gens nobilis ut deum peculiarem colit)’, a noble family’s god; Usener suggests Żydżus, ‘the bloomer’, or Żëdżus, ‘former’",
+  },
+  {
+    head: "Żëdeklė",
+    pos: "proper noun",
+    gloss: "Lithuanian goddess: in the dainos Zëdeklėlė, ‘the blooming one’, goddess of blossom, nomen agentis to żýdziu żyděti, ‘to bloom’, in its vowels leaning on żẽdas, ‘blossom’; Brodowski’s ziedkele is a corruption of it",
+  },
+  {
+    head: "żýdziu",
+    pos: "verb",
+    gloss: "Lithuanian word: to bloom (żýdziu żyděti), from which Żëdeklė, ‘the blooming one’, comes",
+  },
+  {
+    head: "żẽdas",
+    pos: "noun",
+    gloss: "Lithuanian word: blossom, on which the vowel of Żëdeklė leans",
+  },
+  {
+    head: "żelus",
+    pos: "proper noun",
+    gloss: "Lithuanian: ‘Źelus’, honoured that the grass may grow well (Praetorius); Usener takes it as the East Lithuanian participle of żelù, ‘to grow green’, so ‘the greening one’; the god who lets the meadows grow green",
+  },
+  {
+    head: "żaliukěli",
+    pos: "noun",
+    gloss: "Lithuanian word: ‘little greens’, a diminutive in which the suffixes stand in the reverse order to those in Zemeluks",
+  },
+  {
+    head: "Żevoruna",
+    pos: "proper noun",
+    gloss: "Lithuanian: ‘the bitch’, named as a Lithuanian goddess in the Russian version of Malalas (Wolter); Wolter’s uncertain guesses link it to Żvėrìnė, the evening star, or to Żiůruna from żioróti, ‘to shine’",
+  },
+  {
+    head: "Żvėrìnė",
+    pos: "proper noun",
+    gloss: "Lithuanian: the evening star (after Nesselmann, because the wolf goes out at its appearance), to which Wolter says Żvoruna ‘strikingly’ recalls",
+  },
+  {
+    head: "żioróti",
+    pos: "verb",
+    gloss: "Lithuanian word: to shine radiantly, from which Wolter would derive Żiůruna",
+  },
+  {
+    head: "Saulẽlė",
+    pos: "proper noun",
+    gloss: "Lithuanian: ‘sun’, diminutives (Saulẽlė, Saulùżė, Saulỹtė) of sáulė, ‘sun’",
+  },
+  {
+    head: "sáulės",
+    pos: "noun",
+    gloss: "Lithuanian: genitive of sáulė, ‘sun’; Sáulės dukrýtės, ‘the daughters of the sun’, are the stars",
+  },
+  {
+    head: "Wakarinė",
+    pos: "proper noun",
+    gloss: "Lithuanian: the evening star, from vãkaras, ‘evening’",
+  },
+  {
+    head: "vãkaras",
+    pos: "noun",
+    gloss: "Lithuanian word: evening; Wakarinė is the evening star, and Laumiũ vákars is the ‘Laume evening’ (Thursday evening)",
+  },
+  {
+    head: "Vielona",
+    pos: "proper noun",
+    gloss: "Lithuanian god of souls: in Lasicius ‘Vielona deus animarum’, to whom an offering is made when the dead are fed, with fried cakes cut a little at four opposite places, called ‘Vielonia pemixlos’, cakes pleasing to Vėlonis; Lasicius shows him to be the same as Ezagulis; Usener derives him from vė̃lės, hence Vėlonis, compare Latvian Wella mâte",
+  },
+  {
+    head: "Vė̃lės",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Samogitia the ghostly figures of the dead, also any ghostly beings like the laũmės; at Pilkallen it was said that vė̃lės come to exchange the child while the woman in childbed sleeps without light (Kurschat, Brückner); Usener leaves open whether they have one origin with the South Slavic Wilen",
+  },
+  {
+    head: "Wile",
+    pos: "proper noun",
+    gloss: "South Slavic Wilen, the nymphs of forests, mountains and lakes; Usener leaves open whether they are of one origin with the ghostly Lithuanian Vẽlės",
+  },
+  {
+    head: "Wella",
+    pos: "proper noun",
+    gloss: "Latvian: Wella mâte, goddess of the souls, of the departed (Mannhardt), invoked with Kapu mâte; Usener compares Lithuanian Vielona",
+  },
+  {
+    head: "Pilkall",
+    pos: "proper noun",
+    gloss: "Place called Pilkallen, where it was said that vė̃lės come to exchange the child while the woman in childbed sleeps without light (Kurschat, Brückner)",
+  },
+  {
+    head: "Vetustis",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Lasicius ‘Vetustis (deus peculiaris agri) Retowskii’, the special god of the Retowski field; Mannhardt takes it as Vetuszis, ‘the old one’",
+  },
+  {
+    head: "Retowskii",
+    pos: "proper noun",
+    gloss: "Latin genitive of Retowski: in Lasicius ‘Vetustis (deus peculiaris agri) Retowskii’, Vetustis is the special god of the Retowski field",
+  },
+  {
+    head: "Vilkas",
+    pos: "noun",
+    gloss: "Lithuanian word: wolf; the Latvians offered a goat to the wolves at a crossroads in December, at about Christmas, so that it would not harm their cattle (Einhorn)",
+  },
+  {
+    head: "Valgìnas",
+    pos: "proper noun",
+    gloss: "Lithuanian god who sees to the feeding of the livestock, ‘the feeder’; Usener lists Valgina among adjectival formations that denote belonging",
+  },
+  {
+    head: "valginu",
+    pos: "verb",
+    gloss: "Lithuanian word: to give to eat, to feed; Nesselmann lists it but Kurschat (under walgydinù) denies it, and Usener says Mannhardt’s ‘feeder’ for Walgina is false",
+  },
+  {
+    head: "Szlotrazys",
+    pos: "proper noun",
+    gloss: "Lithuanian: Praetorius’ ‘god who handles the besoms while they still keep their perfect leaves’, used in the bath, with Lasicius’ Szlotrazis; Usener reads szlů́trażis, ‘besom stump’, and notes that whipping with a leafy birch rod belongs to the bath, which was highly valued",
+  },
+  {
+    head: "Szulinỹs",
+    pos: "proper noun",
+    gloss: "Lithuanian: ‘he who presides over the well’ (Praetorius’ ‘Szullinnis’), in whose care the well was placed; szulinỹs is the common word for ‘well’",
+  },
+  {
+    head: "szermùkszl",
+    pos: "noun",
+    gloss: "Lithuanian word: rowan (szermùksznė, szermùkszlė), which, Usener says with Rostowski’s ‘Szermuksznis siue sorbus’, was thought of as animate and divine",
+  },
+  {
+    head: "Szilyniczus",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Lasicius ‘Siliniczus’, helper of Kierpiczus and ‘god of the moss growing in the forests’; Usener suggests szilyninczus, from szilynas",
+  },
+  {
+    head: "szilynas",
+    pos: "noun",
+    gloss: "Lithuanian word: according to Kurschat’s dictionary, near Memel a stretch of heather land",
+  },
+  {
+    head: "Spirùks",
+    pos: "proper noun",
+    gloss: "Lithuanian: ghost, synonym of Púkys (Bezzenberger); Usener says it is perhaps an agent noun to spìrti, ‘to kick out, strike with the foot’",
+  },
+  {
+    head: "spìrti",
+    pos: "verb",
+    gloss: "Lithuanian word: to kick out, strike with the foot; Spirùks is perhaps an agent noun of it",
+  },
+  {
+    head: "Rumbůta",
+    pos: "proper noun",
+    gloss: "Lithuanian: a tree grown together from two trunks, which was held especially holy (Praetorius); Usener thinks it probably related to rémbiu rémbėti, ‘to be sluggish’; the holy place in Nadrauen, Romove (Rummove in a charter of 1325, Rumbow 1349), was named after such an oak",
+  },
+  {
+    head: "rémbėti",
+    pos: "verb",
+    gloss: "Lithuanian word: to be sluggish, of plants ‘not to grow properly’; Usener relates Rumbůta to it",
+  },
+  {
+    head: "Ragaina",
+    pos: "proper noun",
+    gloss: "Lithuanian forest god: in Lasicius ‘Modeina et Ragaina siluestres sunt dii’; Usener reads rãgana, ‘witch’, and says Rãgana seems to represent the shudder of forest solitude",
+  },
+  {
+    head: "rãgana",
+    pos: "noun",
+    gloss: "Lithuanian word: witch; Usener reads Lasicius’ Ragaina as this, ‘the witch’, the figure for the shudder of forest solitude",
+  },
+  {
+    head: "rãtas",
+    pos: "noun",
+    gloss: "Lithuanian word: wheel; Usener explains Lasicius’ Ratainicza, god of horses, from it with the suffix -ainjo-, ‘furnished with wheels’",
+  },
+  {
+    head: "Rekicziouum",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Lasicius a god whom the noble families Schemietiana and Kiesgaliana worship as their special god, ‘Rekicziouum (gentes nobiles) Schemietiana et Kiesgaliana (ut deum peculiarem colunt)’",
+  },
+  {
+    head: "Schemietiana",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Lasicius a noble family (with Kiesgaliana) that worships a special god of its own",
+  },
+  {
+    head: "Sgrunau’",
+    pos: "proper noun",
+    gloss: "Simon Grunau, author of a Prussian chronicle written in the Polish party interest 1517 to 1521, whose mask Toeppen tore off; Usener says his swindles did much mischief with Romove",
+  },
+  {
+    head: "Skierstuwes",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Lasicius ‘Skierstuwes festum est farciminum’, a festival of sausages, at which Ezagulis is called to come with the dead and eat the sausages",
+  },
+  {
+    head: "Ublanicza",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Lasicius ‘deus, cui curae est omnis supplex’, god who cares for every suppliant, one of the household gods (Numeias); Mannhardt conjectures kublanicza, ‘god of the vessel chamber’; Usener lists him with a query as created for the helper-seeker, like Zeus ἱκέσιος",
+  },
+  {
+    head: "Wėjopatis",
+    pos: "proper noun",
+    gloss: "Lithuanian god, ‘lord of the wind’ (Praetorius); compare Audros, Bangputỹs; the Latvian counterpart is Wêja mâte",
+  },
+  {
+    head: "Wêja",
+    pos: "proper noun",
+    gloss: "Latvian: Wêja mâte, ‘wind-mother’ (Einhorn’s ‘Wejamaat’), the Latvian counterpart of Lithuanian Wėjopatis",
+  },
+  {
+    head: "Semmes",
+    pos: "proper noun",
+    gloss: "Latvian: Semmes mâte, earth goddess (compare Lithuanian Żemyna), known only from folk songs, once as Szedu-mâmulite, otherwise invoked as closer of the grave in laments (Mannhardt)",
+  },
+  {
+    head: "Szedu",
+    pos: "proper noun",
+    gloss: "Latvian: Szedu-mâmulite, ‘little flower mother’ (Sîdu mâmulite, ‘blossom mother’), an epithet of Semesmâte (Mannhardt); compare Lithuanian Zëdeklė",
+  },
+  {
+    head: "Plukka",
+    pos: "proper noun",
+    gloss: "Latvian: Plukka mâte, flower goddess (Mannhardt); Usener asks whether it belongs to puķķe, ‘flower’, or to plûkát, ‘to pick’",
+  },
+  {
+    head: "Swétas",
+    pos: "proper noun",
+    gloss: "Latvian: Swétas meitas, ‘holy girls’, the Latvians’ beings of the underworld (Mannhardt)",
+  },
+  {
+    head: "Úden",
+    pos: "proper noun",
+    gloss: "Latvian: Údens mâte, water goddess (Mannhardt)",
+  },
+  {
+    head: "Usching",
+    pos: "proper noun",
+    gloss: "Latvian-region god: a mission report of the early 17th century on the district of Dünaburg and Rositen has ‘Usching equorum deum uocant’, god of horses; Wissendorff tries to show him a god of light (Uhsin or Uhshin)",
+  },
+  {
+    head: "Rositen",
+    pos: "proper noun",
+    gloss: "Place named with Dünaburg in a mission report of the early 17th century that records the god Usching",
+  },
+  {
+    head: "Twerticos",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Lasicius ‘Twerticos (deus peculiaris agri) Sarakowskii’, a special god of the Sarakowski field, named with Guboi",
+  },
+  {
+    head: "sérgmi",
+    pos: "verb",
+    gloss: "Lithuanian word: to guard, protect; sárgas, ‘guard’, belongs to it",
+  },
+  {
+    head: "sweikas",
+    pos: "adjective",
+    gloss: "Lithuanian word: healthy (sweikata, ‘health’), from which Praetorius derives Auszweitis; Usener says nothing can be done with that",
+  },
+  {
+    head: "Vissagistis",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Lasicius ‘Auxtheias Vissagistis deus omnipotens atque summus’, ‘the highest almighty’; Usener says it is plainly nothing but a translation of Christian expressions",
+  },
+  {
+    head: "ýksztis",
+    pos: "noun",
+    gloss: "Lithuanian suffix: Girýstis matches present-day formations in -ýksztis, ‘he who is in the forest’",
+  },
+  {
+    head: "pápas",
+    pos: "noun",
+    gloss: "Lithuanian word: teat; Laumẽs pápas, ‘the Laume’s teat’, is the thunderbolt",
+  },
+  {
+    head: "piriu",
+    pos: "verb",
+    gloss: "Prussian-Lithuanian word given by Praetorius for Occopirnus: ‘I guard, preserve, provide’; Usener calls the name altogether riddling",
+  },
+  {
+    head: "zaltones",
+    pos: "noun",
+    gloss: "Word in Praetorius for the special conjurers who watched the snakes held sacred to Potrympus",
+  },
+  {
+    head: "Perleuenu",
+    pos: "proper noun",
+    gloss: "Lithuanian: in Lasicius ‘Smik Smik Perleuenu’, a god whom the Lithuanians venerate when about to plough in spring; the first furrow made with the plough is his, and whoever drew it may not cross it all year, or he would have the god hostile; Praetorius has snake-charm formulas with smikszt, the present-day interjection szmýkszt, which pictures a gliding",
+  },
+  {
+    head: "Priparszas",
+    pos: "proper noun",
+    gloss: "Lithuanian pig god (Narbutt); Lasicius has ‘Priparscis augere nefrendes existimatur’, taken to promote the growth of piglets that have stopped suckling; Usener derives the name from pri, ‘at’, and par̃szas, ‘piglet’",
+  },
+  {
+    head: "par̃szas",
+    pos: "noun",
+    gloss: "Lithuanian word: piglet (in Samogitian, pig); Priparszas is ‘at the piglet’",
+  },
+  // Usener §§6–8: Latin of his quotations
+  {
+    head: "et",
+    pos: "conjunction",
+    gloss: "Latin: and",
+  },
+  {
+    head: "deus",
+    pos: "noun",
+    gloss: "Latin: god (accusative deum)",
+  },
+  {
+    head: "dea",
+    pos: "noun",
+    gloss: "Latin: goddess",
+  },
+  {
+    head: "est",
+    pos: "verb",
+    gloss: "Latin: is (esse, ‘to be’; fuit, ‘was’; erant, ‘they were’)",
+  },
+  {
+    head: "ad",
+    pos: "preposition",
+    gloss: "Latin: to, towards, at",
+  },
+  {
+    head: "cui",
+    pos: "pronoun",
+    gloss: "Latin: to whom, to which (dative of qui)",
+  },
+  {
+    head: "de",
+    pos: "preposition",
+    gloss: "Latin: from, down from, about",
+  },
+  {
+    head: "cum",
+    pos: "preposition",
+    gloss: "Latin: with; as a conjunction, when, since",
+  },
+  {
+    head: "deinde",
+    pos: "adverb",
+    gloss: "Latin: then, thereafter",
+  },
+  {
+    head: "etiam",
+    pos: "adverb",
+    gloss: "Latin: also, even, still",
+  },
+  {
+    head: "autem",
+    pos: "conjunction",
+    gloss: "Latin: but, however, moreover",
+  },
+  {
+    head: "ea",
+    pos: "pronoun",
+    gloss: "Latin: she, it, that (feminine singular or neuter plural of is)",
+  },
+  {
+    head: "alioquin",
+    pos: "adverb",
+    gloss: "Latin: otherwise, in other respects",
+  },
+  {
+    head: "colo",
+    pos: "verb",
+    gloss: "Latin: to till, cultivate; to worship, honour (colunt, ‘they worship’; colebant, ‘they used to worship’)",
+  },
+  {
+    head: "celebro",
+    pos: "verb",
+    gloss: "Latin: to celebrate, frequent, honour",
+  },
+  {
+    head: "cognomino",
+    pos: "verb",
+    gloss: "Latin: to give a surname to, to call by name",
+  },
+  {
+    head: "equus",
+    pos: "noun",
+    gloss: "Latin: horse (genitive plural equorum, ‘of horses’)",
+  },
+  {
+    head: "frumentum",
+    pos: "noun",
+    gloss: "Latin: grain, corn (genitive plural frumentorum)",
+  },
+  {
+    head: "do",
+    pos: "verb",
+    gloss: "Latin: to give (dedit, ‘he gave’; dari, ‘to be given’)",
+  },
+  {
+    head: "facio",
+    pos: "verb",
+    gloss: "Latin: to make, do (fecit, ‘he made’; facit, ‘he makes’; faciunt, ‘they make’)",
+  },
+  {
+    head: "alo",
+    pos: "verb",
+    gloss: "Latin: to nourish, feed, keep up (alunt, ‘they keep up’)",
+  },
+  {
+    head: "appello",
+    pos: "verb",
+    gloss: "Latin: to address, call by name (appellant, ‘they call’; appellabat, ‘he called’)",
+  },
+  {
+    head: "aio",
+    pos: "verb",
+    gloss: "Latin: to say (aiebant, ‘they said’)",
+  },
+  {
+    head: "cibus",
+    pos: "noun",
+    gloss: "Latin: food (accusative cibum)",
+  },
+  {
+    head: "curo",
+    pos: "verb",
+    gloss: "Latin: to care for, take charge of (curat, ‘he cares for’)",
+  },
+  {
+    head: "accendo",
+    pos: "verb",
+    gloss: "Latin: to kindle, light (accensos, ‘kindled’)",
+  },
+  {
+    head: "custodio",
+    pos: "verb",
+    gloss: "Latin: to guard, protect (custodit, ‘he guards’)",
+  },
+  {
+    head: "adfero",
+    pos: "verb",
+    gloss: "Latin: to bring to, offer (adfert, ‘he brings’)",
+  },
+  {
+    head: "domesticus",
+    pos: "adjective",
+    gloss: "Latin: of the house, domestic (domestici, ‘domestic ones’)",
+  },
+  {
+    head: "ceterus",
+    pos: "adjective",
+    gloss: "Latin: the rest, remaining (ceteri, ‘the others’)",
+  },
+  {
+    head: "expello",
+    pos: "verb",
+    gloss: "Latin: to drive out, expel (expulsi, ‘driven out’; expellende, ‘to be driven out’)",
+  },
+  {
+    head: "existimo",
+    pos: "verb",
+    gloss: "Latin: to judge, think, believe (existimatur, ‘it is thought’)",
+  },
+  {
+    head: "excipio",
+    pos: "verb",
+    gloss: "Latin: to take out, receive, take up (excipit, ‘he receives’)",
+  },
+  {
+    head: "emitto",
+    pos: "verb",
+    gloss: "Latin: to send out, let go (emittit, ‘he sends out’)",
+  },
+  {
+    head: "clamo",
+    pos: "verb",
+    gloss: "Latin: to cry out, call (clamantem, ‘crying out’)",
+  },
+  {
+    head: "efficio",
+    pos: "verb",
+    gloss: "Latin: to bring about, effect (efficiat, ‘let him bring about’)",
+  },
+  {
+    head: "capio",
+    pos: "verb",
+    gloss: "Latin: to take, seize (captum, ‘taken’)",
+  },
+  {
+    head: "dignus",
+    pos: "adjective",
+    gloss: "Latin: worthy (dignum, ‘worthy’, neuter)",
+  },
+  {
+    head: "annuus",
+    pos: "adjective",
+    gloss: "Latin: of a year, yearly, annual (annuos, accusative plural)",
+  },
+  {
+    head: "duco",
+    pos: "verb",
+    gloss: "Latin: to lead, draw, take (duxit, ‘he led’)",
+  },
+  {
+    head: "deficio",
+    pos: "verb",
+    gloss: "Latin: to fail, be wanting (deficeret, ‘it should fail’)",
+  },
+  {
+    head: "consulo",
+    pos: "verb",
+    gloss: "Latin: to consult, ask advice of (consulebant, ‘they consulted’)",
+  },
+  {
+    head: "accedo",
+    pos: "verb",
+    gloss: "Latin: to approach, come to (accedebant, ‘they approached’)",
+  },
+  {
+    head: "calefacio",
+    pos: "verb",
+    gloss: "Latin: to make warm, heat (calefaceret, ‘it should warm’)",
+  },
+  {
+    head: "coniecto",
+    pos: "verb",
+    gloss: "Latin: to throw together, cast (coniectabant, ‘they threw’)",
+  },
+  {
+    head: "aspergo",
+    pos: "verb",
+    gloss: "Latin: to sprinkle (aspergebant, ‘they sprinkled’)",
+  },
+  {
+    head: "excito",
+    pos: "verb",
+    gloss: "Latin: to rouse, wake up (excitat, ‘he wakes’)",
+  },
+  {
+    head: "exoro",
+    pos: "verb",
+    gloss: "Latin: to win over, propitiate by entreaty (exoratus, ‘prevailed upon’)",
+  },
+  {
+    head: "fortuno",
+    pos: "verb",
+    gloss: "Latin: to make prosperous, bless (fortunaret, ‘he should bless’)",
+  },
+  {
+    head: "fessus",
+    pos: "adjective",
+    gloss: "Latin: tired, weary (fessum, accusative)",
+  },
+  {
+    head: "epulum",
+    pos: "noun",
+    gloss: "Latin: banquet, feast",
+  },
+  {
+    head: "adiutor",
+    pos: "noun",
+    gloss: "Latin: helper, assistant",
+  },
+  {
+    head: "conciliator",
+    pos: "noun",
+    gloss: "Latin: one who reconciles or brings together, peacemaker",
+  },
+  {
+    head: "credo",
+    pos: "verb",
+    gloss: "Latin: to believe, entrust (creditur, ‘it is entrusted’)",
+  },
+  {
+    head: "cultus",
+    pos: "noun",
+    gloss: "Latin: cultivation, worship, cult",
+  },
+  {
+    head: "alius",
+    pos: "adjective",
+    gloss: "Latin: other, another (alie, here for aliae, feminine plural)",
+  },
+  {
+    head: "frixus",
+    pos: "adjective",
+    gloss: "Latin: fried (frixae, feminine plural)",
+  },
+  {
+    head: "figo",
+    pos: "verb",
+    gloss: "Latin: to fix, fasten (figunt, ‘they fasten’)",
+  },
+  {
+    head: "demon",
+    pos: "noun",
+    gloss: "Latin: spirit, demon (ablative plural demonibus)",
+  },
+  {
+    head: "diuum",
+    pos: "noun",
+    gloss: "Latin: of the gods (genitive plural of divus, older spelling diuum)",
+  },
+  {
+    head: "agentis",
+    pos: "noun",
+    gloss: "Latin: of the doer (genitive of agens); in nomen agentis, a noun naming the doer of an action",
+  },
+  {
+    head: "Conuector",
+    pos: "noun",
+    gloss: "Latin: Conuector, the carrier-in, the deity of the bringing in of the grain, one of the Roman gods of the stages of farm work that Usener lists",
+  },
+  {
+    head: "hic",
+    pos: "pronoun",
+    gloss: "Latin: this (huic dative, hunc, hanc, hoc, hos accusative or other forms)",
+  },
+  {
+    head: "ille",
+    pos: "pronoun",
+    gloss: "Latin: that, he (illi dative or nominative plural)",
+  },
+  {
+    head: "omnis",
+    pos: "adjective",
+    gloss: "Latin: all, every (omnes nominative plural)",
+  },
+  {
+    head: "maturus",
+    pos: "adjective",
+    gloss: "Latin: ripe, mature (maturae feminine plural)",
+  },
+  {
+    head: "ops",
+    pos: "noun",
+    gloss: "Latin: help, aid, power (opem accusative)",
+  },
+  {
+    head: "messis",
+    pos: "noun",
+    gloss: "Latin: harvest, reaping (messem accusative)",
+  },
+  {
+    head: "lux",
+    pos: "noun",
+    gloss: "Latin: light (lucem accusative)",
+  },
+  {
+    head: "materia",
+    pos: "noun",
+    gloss: "Latin: matter, material, timber (materiam accusative)",
+  },
+  {
+    head: "mensis",
+    pos: "noun",
+    gloss: "Latin: month (mensibus ablative plural)",
+  },
+  {
+    head: "mater",
+    pos: "noun",
+    gloss: "Latin: mother",
+  },
+  {
+    head: "hortus",
+    pos: "noun",
+    gloss: "Latin: garden (hortorum genitive plural)",
+  },
+  {
+    head: "mortalis",
+    pos: "adjective",
+    gloss: "Latin: mortal (mortales nominative plural)",
+  },
+  {
+    head: "morior",
+    pos: "verb",
+    gloss: "Latin: to die (moriturum, future participle: about to die)",
+  },
+  {
+    head: "habeo",
+    pos: "verb",
+    gloss: "Latin: to have, hold (habent, habuit, haberet)",
+  },
+  {
+    head: "habito",
+    pos: "verb",
+    gloss: "Latin: to dwell, inhabit (habitabat, he dwelt)",
+  },
+  {
+    head: "lateo",
+    pos: "verb",
+    gloss: "Latin: to lie hidden (latet, it lies hidden)",
+  },
+  {
+    head: "licet",
+    pos: "verb",
+    gloss: "Latin: it is permitted; also ‘although, even if’",
+  },
+  {
+    head: "nutrio",
+    pos: "verb",
+    gloss: "Latin: to nourish, rear (nutriunt, they rear)",
+  },
+  {
+    head: "ministro",
+    pos: "verb",
+    gloss: "Latin: to serve, attend (ministrabant, they served)",
+  },
+  {
+    head: "nomino",
+    pos: "verb",
+    gloss: "Latin: to name (nominantur, they are named)",
+  },
+  {
+    head: "iubeo",
+    pos: "verb",
+    gloss: "Latin: to order, bid (iubent, they order)",
+  },
+  {
+    head: "iniicio",
+    pos: "verb",
+    gloss: "Latin: to throw in, put in (inicio, iniciunt)",
+  },
+  {
+    head: "interrogo",
+    pos: "verb",
+    gloss: "Latin: to ask, question (interrogati, those asked)",
+  },
+  {
+    head: "lito",
+    pos: "verb",
+    gloss: "Latin: to sacrifice with favourable omens (litabatur, it was sacrificed auspiciously)",
+  },
+  {
+    head: "ostendo",
+    pos: "verb",
+    gloss: "Latin: to show, display (ostentasset, he had shown)",
+  },
+  {
+    head: "oppono",
+    pos: "verb",
+    gloss: "Latin: to set against, oppose (oppositis, set against)",
+  },
+  {
+    head: "ignis",
+    pos: "noun",
+    gloss: "Latin: fire (ignem accusative)",
+  },
+  {
+    head: "infensus",
+    pos: "adjective",
+    gloss: "Latin: hostile, angry (infensum accusative)",
+  },
+  {
+    head: "intermedium",
+    pos: "noun",
+    gloss: "Latin: intermediate space, interval",
+  },
+  {
+    head: "instrumentum",
+    pos: "noun",
+    gloss: "Latin: tool, instrument",
+  },
+  {
+    head: "indigitamenta",
+    pos: "noun, plural",
+    gloss: "Latin: the lists of invocations of Roman gods (indigitamenta), the sacral name-lists of pontifical books",
+  },
+  {
+    head: "haud",
+    pos: "adverb",
+    gloss: "Latin: not, by no means",
+  },
+  {
+    head: "iam",
+    pos: "adverb",
+    gloss: "Latin: already, now",
+  },
+  {
+    head: "olim",
+    pos: "adverb",
+    gloss: "Latin: once, formerly",
+  },
+  {
+    head: "inde",
+    pos: "adverb",
+    gloss: "Latin: from there, thence",
+  },
+  {
+    head: "itaque",
+    pos: "conjunction",
+    gloss: "Latin: and so, therefore",
+  },
+  {
+    head: "igitur",
+    pos: "conjunction",
+    gloss: "Latin: therefore, then",
+  },
+  {
+    head: "pluribus",
+    pos: "adjective",
+    gloss: "Latin: more, very many (dative and ablative plural of plures)",
+  },
+  {
+    head: "ueruactum",
+    pos: "noun",
+    gloss: "Latin: fallow field; Usener gives it with ‘the first ploughing of the fallow field’, the work of the god Veruactor",
+  },
+  {
+    head: "sarire",
+    pos: "verb",
+    gloss: "Latin: to weed, to hoe; Usener glosses it ‘weeding’ or clearing out the weeds with the hoe",
+  },
+  {
+    head: "qui",
+    pos: "pronoun",
+    gloss: "Latin: who, which, that (relative pronoun); quem, quae, quos, quo are cases of it",
+  },
+  {
+    head: "quicunque",
+    pos: "pronoun",
+    gloss: "Latin: whoever, whatever",
+  },
+  {
+    head: "quis",
+    pos: "pronoun",
+    gloss: "Latin: who? what? (interrogative pronoun); quid ‘what’",
+  },
+  {
+    head: "quam",
+    pos: "adverb",
+    gloss: "Latin: how, than, as",
+  },
+  {
+    head: "solum",
+    pos: "adverb",
+    gloss: "Latin: only, alone",
+  },
+  {
+    head: "ueneratio",
+    pos: "noun",
+    gloss: "Latin: veneration, worship",
+  },
+  {
+    head: "praeest",
+    pos: "verb",
+    gloss: "Latin: he presides over, is in charge of (praesum)",
+  },
+  {
+    head: "sacrificium",
+    pos: "noun",
+    gloss: "Latin: sacrifice",
+  },
+  {
+    head: "religiose",
+    pos: "adverb",
+    gloss: "Latin: devoutly, scrupulously",
+  },
+  {
+    head: "quando",
+    pos: "adverb",
+    gloss: "Latin: when",
+  },
+  {
+    head: "postridie",
+    pos: "adverb",
+    gloss: "Latin: on the next day",
+  },
+  {
+    head: "primo",
+    pos: "adverb",
+    gloss: "Latin: first, at first",
+  },
+  {
+    head: "piscosus",
+    pos: "adjective",
+    gloss: "Latin: full of fish",
+  },
+  {
+    head: "passim",
+    pos: "adverb",
+    gloss: "Latin: here and there, everywhere, throughout",
+  },
+  {
+    head: "scilicet",
+    pos: "adverb",
+    gloss: "Latin: that is to say, namely",
+  },
+  {
+    head: "rex",
+    pos: "noun",
+    gloss: "Latin: king",
+  },
+  {
+    head: "paullulum",
+    pos: "adverb",
+    gloss: "Latin: a little, a very little",
+  },
+  {
+    head: "praeeo",
+    pos: "verb",
+    gloss: "Latin: to go before; of the pontifex, to recite the formula first for the priest to repeat (praeibat ‘he dictated’)",
+  },
+  {
+    head: "sum",
+    pos: "verb",
+    gloss: "Latin: to be (sunt ‘they are’)",
+  },
+  {
+    head: "sui",
+    pos: "pronoun",
+    gloss: "Latin: reflexive pronoun, of himself, herself, themselves (dative sibi ‘for himself’)",
+  },
+  {
+    head: "suus",
+    pos: "adjective",
+    gloss: "Latin: his own, her own, their own",
+  },
+  {
+    head: "uoco",
+    pos: "verb",
+    gloss: "Latin: to call, to name (uocant ‘they call’)",
+  },
+  {
+    head: "sol",
+    pos: "noun",
+    gloss: "Latin: sun (accusative solem)",
+  },
+  {
+    head: "peculiaris",
+    pos: "adjective",
+    gloss: "Latin: one’s own, particular, special (deus peculiaris ‘a special god’)",
+  },
+  {
+    head: "ueneror",
+    pos: "verb",
+    gloss: "Latin: to revere, to worship (uenerantur ‘they worship’)",
+  },
+  {
+    head: "perpetuus",
+    pos: "adjective",
+    gloss: "Latin: continuous, lasting, perpetual",
+  },
+  {
+    head: "sacerdos",
+    pos: "noun",
+    gloss: "Latin: priest",
+  },
+  {
+    head: "pecus",
+    pos: "noun",
+    gloss: "Latin: cattle, livestock (genitive plural pecorum)",
+  },
+  {
+    head: "uacca",
+    pos: "noun",
+    gloss: "Latin: cow (genitive plural uaccarum)",
+  },
+  {
+    head: "sacrifico",
+    pos: "verb",
+    gloss: "Latin: to sacrifice (sacrificant ‘they sacrifice’)",
+  },
+  {
+    head: "placo",
+    pos: "verb",
+    gloss: "Latin: to appease, to propitiate (placandi ‘of appeasing’)",
+  },
+  {
+    head: "similiter",
+    pos: "adverb",
+    gloss: "Latin: in the same way, likewise",
+  },
+  {
+    head: "seges",
+    pos: "noun",
+    gloss: "Latin: cornfield, standing crop (plural segetes)",
+  },
+  {
+    head: "rusticus",
+    pos: "noun",
+    gloss: "Latin: countryman, peasant (plural rustici)",
+  },
+  {
+    head: "uolo",
+    pos: "verb",
+    gloss: "Latin: to wish, to want (uolunt ‘they wish’)",
+  },
+  {
+    head: "posterus",
+    pos: "adjective",
+    gloss: "Latin: following, next (postera die ‘on the next day’)",
+  },
+  {
+    head: "puluerulentus",
+    pos: "adjective",
+    gloss: "Latin: dusty",
+  },
+  {
+    head: "seruio",
+    pos: "verb",
+    gloss: "Latin: to serve (seruientes ‘serving’)",
+  },
+  {
+    head: "superstitiosus",
+    pos: "adjective",
+    gloss: "Latin: superstitious",
+  },
+  {
+    head: "ut",
+    pos: "conjunction",
+    gloss: "Latin: that, so that, as, when (utque is ut with the enclitic -que ‘and’)",
+  },
+  {
+    head: "respondeo",
+    pos: "verb",
+    gloss: "Latin: to answer (responderunt ‘they answered’)",
+  },
+  {
+    head: "recludo",
+    pos: "verb",
+    gloss: "Latin: to open; in later Latin to shut up, to confine (reclusisset ‘he had shut up’)",
+  },
+  {
+    head: "fero",
+    pos: "verb",
+    gloss: "Latin: to bear, to bring, to carry (tulisse, perfect infinitive)",
+  },
+  {
+    head: "restituo",
+    pos: "verb",
+    gloss: "Latin: to restore, to set up again (restituisse, perfect infinitive)",
+  },
+  {
+    head: "recipio",
+    pos: "verb",
+    gloss: "Latin: to take back, to receive (recepissent ‘they had received’)",
+  },
+  {
+    head: "tingo",
+    pos: "verb",
+    gloss: "Latin: to dye, to tinge (tingendam ‘to be dyed’)",
+  },
+  {
+    head: "quaero",
+    pos: "verb",
+    gloss: "Latin: to seek (quaerentes ‘seeking’)",
+  },
+  {
+    head: "portendo",
+    pos: "verb",
+    gloss: "Latin: to foretell, to portend",
+  },
+  {
+    head: "suadeo",
+    pos: "verb",
+    gloss: "Latin: to advise, to urge",
+  },
+  {
+    head: "soleo",
+    pos: "verb",
+    gloss: "Latin: to be accustomed (solent ‘they are accustomed’)",
+  },
+  {
+    head: "permultus",
+    pos: "adjective",
+    gloss: "Latin: very many (accusative plural permultos)",
+  },
+  {
+    head: "terrestris",
+    pos: "adjective",
+    gloss: "Latin: of the earth, earthly (plural terrestres, Lasicius’ gloss on Zemopacios)",
+  },
+  {
+    head: "praedictus",
+    pos: "adjective",
+    gloss: "Latin: aforesaid, mentioned before (predicte is the spelling of praedictae)",
+  },
+  {
+    head: "pater",
+    pos: "noun",
+    gloss: "Latin: father (pater familias ‘head of the household’)",
+  },
+  {
+    head: "ager",
+    pos: "noun",
+    gloss: "Latin: field, land (genitive agri), as in ‘agri Plotelscii’ and ‘agri liram’",
+  },
+  {
+    head: "agnellus",
+    pos: "noun",
+    gloss: "Latin: little lamb (genitive plural agnellorum), as in ‘agnellorum est deus’",
+  },
+  {
+    head: "amicus",
+    pos: "noun",
+    gloss: "Latin: friend (plural amici)",
+  },
+  {
+    head: "angelus",
+    pos: "noun",
+    gloss: "Latin: messenger, angel, as in ‘angelus est summorum deorum’",
+  },
+  {
+    head: "angularis",
+    pos: "adjective",
+    gloss: "Latin: of the corner (‘Aspelenie (dea) angularis’)",
+  },
+  {
+    head: "antiquus",
+    pos: "adjective",
+    gloss: "Latin: old, ancient (feminine antiquae), as in Monumenta Livoniae antiquae",
+  },
+  {
+    head: "apum",
+    pos: "noun",
+    gloss: "Latin: of bees, genitive plural of apis, as in ‘Babilos apum (deus)’",
+  },
+  {
+    head: "auellana",
+    pos: "noun",
+    gloss: "Latin: hazelnut (genitive plural auellanarum), as in ‘Lasdona auellanarum (deus)’",
+  },
+  {
+    head: "augeo",
+    pos: "verb",
+    gloss: "Latin: to increase, make grow (infinitive augere)",
+  },
+  {
+    head: "bubo",
+    pos: "noun",
+    gloss: "Latin: great owl, eagle owl (plural bubones); Praetorius calls the large owls the Prussians held sacred ywas in Prussian and bubones in Latin",
+  },
+  {
+    head: "canonicus",
+    pos: "noun",
+    gloss: "Latin: canon; Usener calls Stryikowski a canonicus in the Żamaitenland",
+  },
+  {
+    head: "cereus",
+    pos: "noun",
+    gloss: "Latin: wax candle (accusative plural cereos, with -que, ‘and’: cereosque, ‘and wax candles’)",
+  },
+  {
+    head: "color",
+    pos: "noun",
+    gloss: "Latin: colour (genitive plural colorum), as in ‘colorum dii sunt’, gods of the colours for dyeing wool",
+  },
+  {
+    head: "dico",
+    pos: "verb",
+    gloss: "Latin: to say, call; dictus, ‘called’, as in ‘locus quidam dictus Romow’",
+  },
+  {
+    head: "diuinus",
+    pos: "adjective",
+    gloss: "Latin: divine (genitive plural feminine diuinarum), as in Varro’s Antiquitates rerum diuinarum",
+  },
+  {
+    head: "diuitiae",
+    pos: "noun, plural",
+    gloss: "Latin: riches (genitive diuitiarum), as in ‘diuitiarum (dea)’ and ‘deum diuitiarum’",
+  },
+  {
+    head: "donator",
+    pos: "noun",
+    gloss: "Latin: giver, as in ‘donator est bonorum’",
+  },
+  {
+    head: "festum",
+    pos: "noun",
+    gloss: "Latin: festival, feast, as in ‘Skierstuwes festum est farciminum’",
+  },
+  {
+    head: "Aesculapius",
+    pos: "proper noun",
+    gloss: "Latin name of the Greek god of healing, with whom the Prussian Kirchenagende of 1530 equates Ausschauts",
+  },
+  {
+    head: "Castor",
+    pos: "proper noun",
+    gloss: "Latin: Castor, who with Pollux is equated with Bardoayts in the Prussian Kirchenagende of 1530",
+  },
+  {
+    head: "Ceres",
+    pos: "proper noun",
+    gloss: "Ceres, Roman goddess of grain and of growth; at the field sacrifice the flamen invoked her with Tellus before the twelve special gods, and the Prussian church agenda of 1530 equates Piluuytus with her",
+  },
+  {
+    head: "Cornucopiae",
+    pos: "noun",
+    gloss: "Latin: the horn of plenty (cornucopia); Brodowski calls Skalsà, goddess of sufficient blessing, ‘as it were Cornucopiae’",
+  },
+  {
+    head: "Deliciae",
+    pos: "noun, plural",
+    gloss: "Latin: delights; in Usener the short title of Matthaeus Praetorius’ Deliciae Prussicae (Preussische Schaubühne), cited as P",
+  },
+  {
+    head: "Furiae",
+    pos: "proper noun",
+    gloss: "Latin: the Furies, with whom the Prussian Kirchenagende equates Pocols (Pecols is equated with Pluto)",
+  },
+  {
+    head: "lacus",
+    pos: "noun",
+    gloss: "Latin: lake; ‘Orthus lacus est piscosus’, Orthus is a lake rich in fish",
+  },
+  {
+    head: "lira",
+    pos: "noun",
+    gloss: "Latin: furrow; in ploughing the furrows (lirae) are drawn and the ridges (porcae) thrown up",
+  },
+  {
+    head: "muscus",
+    pos: "noun",
+    gloss: "Latin: moss; ‘musci in siluis nascentis’, of moss growing in the woods (Lasicius 47)",
+  },
+  {
+    head: "nauta",
+    pos: "noun",
+    gloss: "Latin: sailor; ‘deum nautarum’, a god of the sailors (Malecki on Gardoaeten)",
+  },
+  {
+    head: "nobilis",
+    pos: "adjective",
+    gloss: "Latin: noble; ‘gens nobilis’, a noble family, plural ‘gentes nobiles’ (Lasicius 47)",
+  },
+  {
+    head: "indigitare",
+    pos: "verb",
+    gloss: "Latin verb: to invoke the gods in the prescribed formulas of the indigitamenta; the priest or magistrate who ‘indigitabat’ had to perform the invocation",
+  },
+  {
+    head: "huiusque",
+    pos: "pronoun",
+    gloss: "Latin: ‘and of this’ (huius with -que), in Lasicius 47 ‘Kierpiczus huiusque adiutor Siliniczus’",
+  },
+  {
+    head: "grandius",
+    pos: "adjective",
+    gloss: "Latin: bigger, larger (comparative), in Rostowski’s ‘Akmo saxum grandius’, ‘akmo, a larger stone’",
+  },
+  {
+    head: "noctu",
+    pos: "adverb",
+    gloss: "Latin: by night",
+  },
+  {
+    head: "nefrendes",
+    pos: "noun",
+    gloss: "Latin: in Varro’s usage, suckling pigs that have stopped sucking, as Lasicius understands them (‘Priparscis augere nefrendes existimatur’)",
+  },
+  {
+    head: "Livonicarum",
+    pos: "adjective",
+    gloss: "Latin: of Livonia (genitive plural), in Scriptores rerum Livonicarum, the collection of the chief chronicles of Livonia, Estonia and Courland",
+  },
+  {
+    head: "Livoniae",
+    pos: "proper noun",
+    gloss: "Latin: of Livonia (Livland), in Monumenta Livoniae antiquae, the work in which Hiärn’s report on the house-snake cult appears",
+  },
+  {
+    head: "Monumenta",
+    pos: "noun",
+    gloss: "Latin: ‘monuments’, in Monumenta Livoniae antiquae, in which Hiärn’s report on the house-snake cult appears",
+  },
+  {
+    head: "Lar",
+    pos: "proper noun",
+    gloss: "Latin: Lar, the Roman household god; in Rostowski ‘Larem pagani Dimstipam… fumi focique dominum colebant’, the pagans worshipped Dimstipatis as Lar, lord of smoke and hearth",
+  },
+  {
+    head: "Neptunus",
+    pos: "proper noun",
+    gloss: "Latin: Neptune, the Roman god; in the Kirchenagende Autrimpus is equated with Neptunus",
+  },
+  {
+    head: "Lethowini",
+    pos: "proper noun",
+    gloss: "Latin: the Lithuanians, in Peter von Dusburg’s account of the Criwe at Romow: ‘not only the aforesaid peoples, but also the Lethowini and other nations of the land of Livonia’ were governed at his nod",
+  },
+  {
+    head: "Kiesgaliana",
+    pos: "proper noun",
+    gloss: "Latin: in Lasicius 47 one of the noble clans (‘gentes nobiles’) that worship Rekicziouum as their own special god",
+  },
+  {
+    head: "Michelouiciana",
+    pos: "proper noun",
+    gloss: "Latin: in Lasicius 47, the noble clan (‘gens nobilis’) that worships Sidzium as its own special god",
+  },
+  {
+    head: "Mikutiana",
+    pos: "proper noun",
+    gloss: "Latin: in Lasicius 47, the noble clan that worships Simonaitem as its own special god",
+  },
+  {
+    head: "res",
+    pos: "Latin noun",
+    gloss: "Latin: thing, matter; genitive plural rerum, as in Antiquitates rerum diuinarum and Scriptores rerum Livonicarum",
+  },
+  {
+    head: "tenebrae",
+    pos: "Latin noun",
+    gloss: "Latin: darkness, plural only; genitive plural tenebrarum, as in Lasicius’ ‘Breksta (dea) tenebrarum’, goddess of darkness",
+  },
+  {
+    head: "templum",
+    pos: "Latin noun",
+    gloss: "Latin: temple; genitive templi, as in ‘sacerdotes templi’, the priests of the temple, in Jerome of Prague’s account",
+  },
+  {
+    head: "uinculum",
+    pos: "Latin noun",
+    gloss: "Latin: chain, fetter; ablative plural uinculis, as in ‘Petrus in uinculis’, Peter in chains",
+  },
+  {
+    head: "sepultus",
+    pos: "Latin adjective",
+    gloss: "Latin: buried; genitive plural sepultorum, ‘of the buried’, as in ‘cruces in tumulis sepultorum’",
+  },
+  {
+    head: "uespertinus",
+    pos: "Latin adjective",
+    gloss: "Latin: of the evening; feminine uespertina, as in Lasicius’ ‘Bezlea dea uespertina’",
+  },
+  {
+    head: "saxum",
+    pos: "Latin noun",
+    gloss: "Latin: stone, rock, as in Rostowski’s ‘Akmo saxum grandius’, a rather large stone",
+  },
+  {
+    head: "supplex",
+    pos: "Latin adjective",
+    gloss: "Latin: suppliant, one who asks for help, as in ‘omnis supplex’",
+  },
+  {
+    head: "supellex",
+    pos: "Latin noun",
+    gloss: "Latin: household goods, furniture; Usener says Mannhardt’s kublanicza would require supplex to be changed to supellex",
+  },
+  {
+    head: "penus",
+    pos: "Latin noun",
+    gloss: "Latin: provisions, store of food, as in Plautus’ ‘annuos penus’ (Pseudolus 178)",
+  },
+  {
+    head: "podagra",
+    pos: "Latin noun",
+    gloss: "Latin: gout in the foot, which Trophimus heals (with chiragra, gout in the hand)",
+  },
+  {
+    head: "propter",
+    pos: "preposition",
+    gloss: "Latin: on account of, as in the 1547 catechism’s ‘propter (rem) pecuariam Semepates colitur’",
+  },
+  {
+    head: "pari",
+    pos: "Latin noun",
+    gloss: "Latin: ablative of par, pair, as in Rostowski’s ‘huic oblato gallinaceorum pari litabatur’, an offering of a pair of fowls was made to him",
+  },
+  {
+    head: "uisum",
+    pos: "Latin adjective",
+    gloss: "Latin: seen, as in Jerome of Prague’s report that the sun had not been seen for several months (‘non fuisse uisum solem’)",
+  },
+  {
+    head: "Scriptores",
+    pos: "Latin noun",
+    gloss: "Latin: writers, authors; in Scriptores rerum Livonicarum and Scriptores rerum Prussicarum, the source collections cited by Usener",
+  },
+  {
+    head: "Prussicae",
+    pos: "Latin adjective",
+    gloss: "Latin: Prussian, as in Praetorius’ Deliciae Prussicae, ‘Prussian delights’, or Preussische schaubühne",
+  },
+  {
+    head: "Pestis",
+    pos: "Latin noun",
+    gloss: "Latin: plague; in Brodowski’s ‘Pestis dea: Giltine deiwes’ the word glosses the goddess of death Giltinė",
+  },
+  {
+    head: "Russi",
+    pos: "Latin noun",
+    gloss: "Latin: the Russians; in Lasicius ‘hunc Russi Zosim cognominant’, the Russians call him Zosim",
+  },
+  {
+    head: "terre",
+    pos: "Latin noun",
+    gloss: "Latin: medieval spelling of terrae, of the land; ‘terre pruwsie’, of the land of Prussia, in the Collatio episcopi Warmiensis of 1418",
+  },
+  {
+    head: "pruwsie",
+    pos: "Latin noun",
+    gloss: "Latin: Prussiae, of Prussia, in the Collatio episcopi Warmiensis of 1418, ‘terre pruwsie’",
+  },
+  {
+    head: "Sarakowskii",
+    pos: "proper noun",
+    gloss: "Latin genitive: in Lasicius ‘agri Sarakowskii’, the district of which Guboi and Twerticos are the special gods",
+  },
+  // Usener §§6–8: German words, sigla, abbreviations, scholars, places and saints
+  {
+    head: "Brückner",
+    pos: "proper noun",
+    gloss: "Aleksander Brückner (1856–1939), Polish Slavist; Usener cites his articles in the Archiv für slavische Philologie (A 9, A 13)",
+  },
+  {
+    head: "d.",
+    pos: "abbreviation",
+    gloss: "Abbreviation of der, ‘the’, in titles such as ‘Bild. d. nom.’ (Bildung der Nomina), and of dei in ‘c. d.’ (Augustine, De civitate dei)",
+  },
+  {
+    head: "anm",
+    pos: "abbreviation",
+    gloss: "Abbreviation of Anmerkung, ‘note’, a footnote or remark",
+  },
+  {
+    head: "demin",
+    pos: "abbreviation",
+    gloss: "Abbreviation of deminutivum, ‘diminutive’",
+  },
+  {
+    head: "deminutiv",
+    pos: "noun",
+    gloss: "Diminutive: a word form that expresses smallness or affection",
+  },
+  {
+    head: "Altpreuss",
+    pos: "abbreviation",
+    gloss: "Abbreviation of Altpreussische Monatsschrift, the periodical Usener cites for reports on Prussian and Lithuanian customs",
+  },
+  {
+    head: "Beitr",
+    pos: "abbreviation",
+    gloss: "Abbreviation of Beiträge, ‘contributions’; here Bezzenberger’s Beiträge zur Kunde der indogermanischen Sprachen",
+  },
+  {
+    head: "bd",
+    pos: "abbreviation",
+    gloss: "Abbreviation of Band, ‘volume’",
+  },
+  {
+    head: "ebd",
+    pos: "abbreviation",
+    gloss: "Abbreviation of ebenda, ‘in the same place’",
+  },
+  {
+    head: "adj",
+    pos: "abbreviation",
+    gloss: "Abbreviation of Adjektiv, ‘adjective’",
+  },
+  {
+    head: "bezw",
+    pos: "abbreviation",
+    gloss: "Abbreviation of beziehungsweise, ‘respectively, or rather’",
+  },
+  {
+    head: "chron",
+    pos: "abbreviation",
+    gloss: "Abbreviation of Chronik, ‘chronicle’ or chronicon",
+  },
+  {
+    head: "Einl",
+    pos: "abbreviation",
+    gloss: "Abbreviation of Einleitung, ‘introduction’, as in Krek, Einleitung in die slavische Litteraturgeschichte",
+  },
+  {
+    head: "Cod.",
+    pos: "abbreviation",
+    gloss: "Abbreviation of Codex, ‘manuscript book’, as in Codex diplomaticus Prussicus",
+  },
+  {
+    head: "bed",
+    pos: "abbreviation",
+    gloss: "Abbreviation of Bedeutung, ‘meaning’",
+  },
+  {
+    head: "ap",
+    pos: "abbreviation",
+    gloss: "Abbreviation of apostolus, ‘apostle’, in the list of saints (ap. Andreas, ap. Paulus)",
+  },
+  {
+    head: "febr",
+    pos: "abbreviation",
+    gloss: "Abbreviation of februarius, ‘February’, in the feast days of the saints (Agatha, 5 febr.)",
+  },
+  {
+    head: "dec.",
+    pos: "abbreviation",
+    gloss: "Abbreviation of December, ‘December’, as in the feast of Barbara (4 dec.) and the decree of 6 dec. 1578",
+  },
+  {
+    head: "arch",
+    pos: "abbreviation",
+    gloss: "Abbreviation of archangelus, ‘archangel’, in the list of saints (arch. Michael, arch. Raphael)",
+  },
+  {
+    head: "Del",
+    pos: "proper noun",
+    gloss: "Saint Del (Deicolus, 18 January), who heals cramps in the list of saints",
+  },
+  {
+    head: "Diario",
+    pos: "proper noun",
+    gloss: "Italian: diary; the Diario Romano per l’anno del signore 1894, a Roman calendar of feasts of obligation and devotion, which Usener cites",
+  },
+  {
+    head: "aussm",
+    pos: "abbreviation",
+    gloss: "Contraction of aus dem, ‘out of the’, in Praetorius’ spelling (aussm meer, ‘out of the sea’)",
+  },
+  {
+    head: "blüthenm",
+    pos: "abbreviation",
+    gloss: "Abbreviation of blüthenmütterchen, ‘little flower-mother’ (Mannhardt’s Sîdu m.)",
+  },
+  {
+    head: "Bisserkeim",
+    pos: "proper noun",
+    gloss: "Place named with Gumbinnen in Praetorius (‘Gumbinen or Bisserkeim’), not far from which a stone in a spruce copse was held sacred",
+  },
+  {
+    head: "archivrath",
+    pos: "noun",
+    gloss: "Archive councillor (Archivrat), a title of an official keeping an archive",
+  },
+  {
+    head: "Begrenztheit",
+    pos: "noun",
+    gloss: "Limitedness, narrow boundedness",
+  },
+  {
+    head: "Bewahrung",
+    pos: "noun",
+    gloss: "Preservation, safekeeping",
+  },
+  {
+    head: "blüthenkolben",
+    pos: "noun",
+    gloss: "Flower spike, the cob-like flowering head of a plant (old spelling Blüthenkolben)",
+  },
+  {
+    head: "begriffserneuerung",
+    pos: "noun",
+    gloss: "Renewal of a concept",
+  },
+  {
+    head: "erfahrungsmäßig",
+    pos: "adjective",
+    gloss: "According to experience, empirical",
+  },
+  {
+    head: "Cultushandlung",
+    pos: "noun",
+    gloss: "Cult act, ritual action",
+  },
+  {
+    head: "Ackerbestellung",
+    pos: "noun",
+    gloss: "Tilling of the field, cultivation of the land",
+  },
+  {
+    head: "Brachfeld",
+    pos: "noun",
+    gloss: "Fallow field",
+  },
+  {
+    head: "Durchpflügung",
+    pos: "noun",
+    gloss: "Ploughing through, a ploughing of the field",
+  },
+  {
+    head: "ackerbeet",
+    pos: "noun",
+    gloss: "Plot or bed of arable land",
+  },
+  {
+    head: "einsäen",
+    pos: "verb",
+    gloss: "To sow in, to sow (seed) into the ground",
+  },
+  {
+    head: "ausräuten",
+    pos: "verb",
+    gloss: "To root out, clear (here the weeds), old spelling akin to ausreuten",
+  },
+  {
+    head: "Aufspeicherung",
+    pos: "noun",
+    gloss: "Storing up, laying in store",
+  },
+  {
+    head: "ausdreschen",
+    pos: "verb",
+    gloss: "To thresh out",
+  },
+  {
+    head: "Aufspriessen",
+    pos: "noun",
+    gloss: "Sprouting up, shooting up",
+  },
+  {
+    head: "Baumzucht",
+    pos: "noun",
+    gloss: "Tree growing, cultivation of trees",
+  },
+  {
+    head: "bienenstand",
+    pos: "noun",
+    gloss: "Apiary, place where bee hives stand",
+  },
+  {
+    head: "Einzelbegriff",
+    pos: "noun",
+    gloss: "Single concept, individual notion",
+  },
+  {
+    head: "dämonenartig",
+    pos: "adjective",
+    gloss: "Demon-like, resembling demons",
+  },
+  {
+    head: "Ersatzgott",
+    pos: "noun",
+    gloss: "Substitute god, a god put in the place of another",
+  },
+  {
+    head: "angestammt",
+    pos: "adjective",
+    gloss: "Inherited from one’s ancestors, ancestral",
+  },
+  {
+    head: "bildungsweise",
+    pos: "noun",
+    gloss: "Manner of formation",
+  },
+  {
+    head: "feuerherd",
+    pos: "noun",
+    gloss: "Hearth, fireplace",
+  },
+  {
+    head: "bienengöttin",
+    pos: "noun",
+    gloss: "Bee goddess",
+  },
+  {
+    head: "bienengott",
+    pos: "noun",
+    gloss: "Bee god",
+  },
+  {
+    head: "flimmerer",
+    pos: "noun",
+    gloss: "One who flickers, a flickerer (the ‘flickerer’ is Usener’s rendering of Blizgulis)",
+  },
+  {
+    head: "Bereitung",
+    pos: "noun",
+    gloss: "Preparation, making",
+  },
+  {
+    head: "buschfrau",
+    pos: "noun",
+    gloss: "Bush woman, a woman of the thicket (Stryikowski’s ‘Kruminie pradziu warpu the bush woman’)",
+  },
+  {
+    head: "Buschgöttin",
+    pos: "noun",
+    gloss: "Bush goddess, goddess of the thicket (Usener’s rendering of Krumìnė)",
+  },
+  {
+    head: "flurenherr",
+    pos: "noun",
+    gloss: "Lord of the fields (rendering of Laũkpatis)",
+  },
+  {
+    head: "Feldarbeit",
+    pos: "noun",
+    gloss: "Field work, work on the land",
+  },
+  {
+    head: "erdgott",
+    pos: "noun",
+    gloss: "Earth god",
+  },
+  {
+    head: "bildner",
+    pos: "noun",
+    gloss: "Former, shaper, creator",
+  },
+  {
+    head: "fütterer",
+    pos: "noun",
+    gloss: "Feeder, one who gives fodder (szeriñczius, ‘feeder’, god of herders)",
+  },
+  {
+    head: "belaubt",
+    pos: "adjective",
+    gloss: "Leafy, covered with leaves",
+  },
+  {
+    head: "besprecher",
+    pos: "noun",
+    gloss: "One who casts a charm or spell, a charmer",
+  },
+  {
+    head: "erdbestreuer",
+    pos: "noun",
+    gloss: "One who strews earth",
+  },
+  {
+    head: "Erdgöttin",
+    pos: "noun",
+    gloss: "Earth goddess",
+  },
+  {
+    head: "erdherr",
+    pos: "noun",
+    gloss: "Lord of the earth (rendering of Żẽmėpatis)",
+  },
+  {
+    head: "einwiegen",
+    pos: "verb",
+    gloss: "To rock to sleep, to lull a child in its cradle",
+  },
+  {
+    head: "Bekehrungseifer",
+    pos: "noun",
+    gloss: "Zeal for conversion",
+  },
+  {
+    head: "bekehrer",
+    pos: "noun",
+    gloss: "Converter, one who converts others",
+  },
+  {
+    head: "dergestalt",
+    pos: "adverb",
+    gloss: "In such a way, in such a manner (dergestalt dass, ‘so that’)",
+  },
+  {
+    head: "Compilation",
+    pos: "noun",
+    gloss: "Compilation, a work put together from other sources",
+  },
+  {
+    head: "dreiheit",
+    pos: "noun",
+    gloss: "Triad, set of three",
+  },
+  {
+    head: "fragesteller",
+    pos: "noun",
+    gloss: "One who asks a question, questioner",
+  },
+  {
+    head: "fichtenwäldchen",
+    pos: "noun",
+    gloss: "Little spruce wood, a copse of spruce",
+  },
+  {
+    head: "Feuerbereitung",
+    pos: "noun",
+    gloss: "Making of fire",
+  },
+  {
+    head: "Feuererzeugung",
+    pos: "noun",
+    gloss: "Production of fire",
+  },
+  {
+    head: "ästig",
+    pos: "adjective",
+    gloss: "Knotty, branchy, having many boughs",
+  },
+  {
+    head: "eingewachsen",
+    pos: "adjective",
+    gloss: "Grown into, grown fast (an ingrown bough)",
+  },
+  {
+    head: "festiglich",
+    pos: "adverb",
+    gloss: "Firmly, steadfastly (old spelling)",
+  },
+  {
+    head: "bebinden",
+    pos: "verb",
+    gloss: "To tie around, to bind about (bebunden, ‘hung about’)",
+  },
+  {
+    head: "bartmännlein",
+    pos: "noun",
+    gloss: "Little bearded man (rendering of Barzdùkai)",
+  },
+  {
+    head: "erdleut",
+    pos: "noun",
+    gloss: "Earth people, earth folk (Praetorius’ term for the Bezdùkai, who live under the elder)",
+  },
+  {
+    head: "birkenwassers",
+    pos: "noun",
+    gloss: "Of birch water, the sap of the birch",
+  },
+  {
+    head: "funkler",
+    pos: "noun",
+    gloss: "One who sparkles, a sparkler (Usener’s rendering of Blizgulis)",
+  },
+  {
+    head: "aufwecker",
+    pos: "noun",
+    gloss: "One who wakes, waker (rendering of Budintojis)",
+  },
+  {
+    head: "Flussnymphe",
+    pos: "noun",
+    gloss: "River nymph",
+  },
+  {
+    head: "fruchtkörner",
+    pos: "noun",
+    gloss: "Grains of fruit, ripening grain",
+  },
+  {
+    head: "armvoll",
+    pos: "noun",
+    gloss: "Armful",
+  },
+  {
+    head: "flachsbrechstube",
+    pos: "noun",
+    gloss: "Room where flax is broken (Lithuanian jáuja)",
+  },
+  {
+    head: "Feuerwächter",
+    pos: "noun",
+    gloss: "Fire keeper, watcher of the fire",
+  },
+  {
+    head: "feuergott",
+    pos: "noun",
+    gloss: "Fire god",
+  },
+  {
+    head: "berggott",
+    pos: "noun",
+    gloss: "Mountain god (rendering of Kaukarius)",
+  },
+  {
+    head: "feldculte",
+    pos: "noun",
+    gloss: "Field cults, cults of the fields",
+  },
+  {
+    head: "frauengestalt",
+    pos: "noun",
+    gloss: "Woman’s form, female figure",
+  },
+  {
+    head: "farbengott",
+    pos: "noun",
+    gloss: "God of colours, dye god",
+  },
+  {
+    head: "farbenkräuter",
+    pos: "noun",
+    gloss: "Dye herbs, plants used for colouring",
+  },
+  {
+    head: "blaufärben",
+    pos: "verb",
+    gloss: "To dye blue",
+  },
+  {
+    head: "fliegensummer",
+    pos: "noun",
+    gloss: "Fly-buzzer, humming fly (rendering of Musiũ birbiks)",
+  },
+  {
+    head: "Bibelübersetzung",
+    pos: "noun",
+    gloss: "Translation of the Bible",
+  },
+  {
+    head: "foliant",
+    pos: "noun",
+    gloss: "Large folio volume",
+  },
+  {
+    head: "ernteopfer",
+    pos: "noun",
+    gloss: "Harvest offering, sacrifice at the harvest",
+  },
+  {
+    head: "ermländisch",
+    pos: "adjective",
+    gloss: "Of Ermland (Warmia), the region of the bishopric of Ermland",
+  },
+  {
+    head: "Augustinerkloster",
+    pos: "noun",
+    gloss: "Augustinian monastery",
+  },
+  {
+    head: "feuererzeuger",
+    pos: "noun",
+    gloss: "Fire maker, one who produces fire",
+  },
+  {
+    head: "altnord",
+    pos: "abbreviation",
+    gloss: "Abbreviation of altnordisch, ‘Old Norse’",
+  },
+  {
+    head: "dorfname",
+    pos: "noun",
+    gloss: "Name of a village",
+  },
+  {
+    head: "beschwörer",
+    pos: "noun",
+    gloss: "One who conjures or exorcises, conjurer",
+  },
+  {
+    head: "basiliskenartiges",
+    pos: "adjective",
+    gloss: "Basilisk-like, resembling a basilisk",
+  },
+  {
+    head: "Dorfschaft",
+    pos: "noun",
+    gloss: "Village community, the people of a village",
+  },
+  {
+    head: "blüher",
+    pos: "noun",
+    gloss: "One who blossoms, bloomer",
+  },
+  {
+    head: "ausgiebigkeit",
+    pos: "noun",
+    gloss: "Abundance, productiveness",
+  },
+  {
+    head: "Ackerrain",
+    pos: "noun",
+    gloss: "Balk, strip of land at the edge of a field",
+  },
+  {
+    head: "besenstumpf",
+    pos: "noun",
+    gloss: "Stump of a broom",
+  },
+  {
+    head: "Birkenruthe",
+    pos: "noun",
+    gloss: "Birch rod, switch of birch",
+  },
+  {
+    head: "badequast",
+    pos: "noun",
+    gloss: "Bath whisk, bundle of twigs used in the bath",
+  },
+  {
+    head: "badstube",
+    pos: "noun",
+    gloss: "Bath house, steam bath room",
+  },
+  {
+    head: "feldgeflügel",
+    pos: "noun",
+    gloss: "Field fowl, game birds of the field",
+  },
+  {
+    head: "flachsbaus",
+    pos: "noun",
+    gloss: "Growing of flax (Flachsbau, in Lasicius’ report on the autumn offering)",
+  },
+  {
+    head: "ernährerin",
+    pos: "noun",
+    gloss: "Female nourisher, she who feeds",
+  },
+  {
+    head: "doppelbildung",
+    pos: "noun",
+    gloss: "Double formation, a word formed twice over",
+  },
+  {
+    head: "erdichten",
+    pos: "verb",
+    gloss: "To invent, make up, fabricate",
+  },
+  {
+    head: "blumenheberin",
+    pos: "noun",
+    gloss: "She who lifts the flowers (Schleicher’s rendering of Żëdeklėlė, which Usener rejects)",
+  },
+  {
+    head: "blüherin",
+    pos: "noun",
+    gloss: "She who blooms, ‘the blossomer’",
+  },
+  {
+    head: "Freudensprung",
+    pos: "noun",
+    gloss: "Leap for joy",
+  },
+  {
+    head: "donnergott",
+    pos: "noun",
+    gloss: "Thunder god",
+  },
+  {
+    head: "Erwecker",
+    pos: "noun",
+    gloss: "Awakener, one who wakes",
+  },
+  {
+    head: "ausscheller",
+    pos: "noun",
+    gloss: "Town crier, one who proclaims by bell",
+  },
+  {
+    head: "erdmännlein",
+    pos: "noun",
+    gloss: "Little earth man, earth manikin",
+  },
+  {
+    head: "bartmännchen",
+    pos: "noun",
+    gloss: "Little bearded man",
+  },
+  {
+    head: "drachenartig",
+    pos: "adjective",
+    gloss: "Dragon-like, resembling a dragon",
+  },
+  {
+    head: "behüter",
+    pos: "noun",
+    gloss: "Guardian, one who protects",
+  },
+  {
+    head: "federvieh",
+    pos: "noun",
+    gloss: "Poultry, domestic fowl",
+  },
+  {
+    head: "brüter",
+    pos: "noun",
+    gloss: "Brooder, one who sits on eggs (rendering of Perẽjas)",
+  },
+  {
+    head: "flurbehüter",
+    pos: "noun",
+    gloss: "Guardian of the fields",
+  },
+  {
+    head: "flachshecheln",
+    pos: "verb",
+    gloss: "To hackle flax, to comb out flax fibre",
+  },
+  {
+    head: "einwurzeln",
+    pos: "verb",
+    gloss: "To take root, root firmly (eingewurzelt, ‘deeply rooted’)",
+  },
+  {
+    head: "birkenzweigen",
+    pos: "noun",
+    gloss: "Birch twigs, branches of birch (dative plural)",
+  },
+  {
+    head: "bezeichnungsweise",
+    pos: "noun",
+    gloss: "Manner of naming, way of designating",
+  },
+  {
+    head: "augenleiden",
+    pos: "noun",
+    gloss: "Eye complaint, disease of the eyes",
+  },
+  {
+    head: "Einzelbedürfnis",
+    pos: "noun",
+    gloss: "Individual need, particular want",
+  },
+  {
+    head: "anzustrebend",
+    pos: "adjective",
+    gloss: "To be striven for, to be aimed at",
+  },
+  {
+    head: "feigwarzen",
+    pos: "noun",
+    gloss: "Fig warts, a kind of wart",
+  },
+  {
+    head: "denkmünz",
+    pos: "noun",
+    gloss: "Commemorative coin, medal",
+  },
+  {
+    head: "Behexung",
+    pos: "noun",
+    gloss: "Bewitching, hexing",
+  },
+  {
+    head: "augenweh",
+    pos: "noun",
+    gloss: "Eye pain, ache in the eyes",
+  },
+  {
+    head: "blutschwären",
+    pos: "noun",
+    gloss: "Blood boils, boils",
+  },
+  {
+    head: "blutgeschwüre",
+    pos: "noun",
+    gloss: "Blood ulcers, boils",
+  },
+  {
+    head: "definierbar",
+    pos: "adjective",
+    gloss: "Definable, able to be defined",
+  },
+  {
+    head: "Insitor",
+    pos: "proper noun",
+    gloss: "Latin name: god invoked for the sowing of the seed",
+  },
+  {
+    head: "Obarator",
+    pos: "proper noun",
+    gloss: "Latin name: god invoked for ploughing over the field after sowing",
+  },
+  {
+    head: "Occator",
+    pos: "proper noun",
+    gloss: "Latin name: god invoked for harrowing the field",
+  },
+  {
+    head: "Inporcitor",
+    pos: "proper noun",
+    gloss: "Latin name: god invoked for the third, final ploughing that throws up the ridges (porcae)",
+  },
+  {
+    head: "Messor",
+    pos: "proper noun",
+    gloss: "Latin name: god invoked for the work of the reapers",
+  },
+  {
+    head: "Messia",
+    pos: "proper noun",
+    gloss: "Latin name: goddess set beside the Messor; Tertullian (de spect. 8) names her with Tutulina among gods whose images stood in the circus",
+  },
+  {
+    head: "Nodutis",
+    pos: "proper noun",
+    gloss: "Latin name: with Nodotus, the deity of the knotting of the stalks",
+  },
+  {
+    head: "jh",
+    pos: "abbreviation",
+    gloss: "abbreviation of Jahrhundert, ‘century’ (XVII jh. = 17th century)",
+  },
+  {
+    head: "lett",
+    pos: "abbreviation",
+    gloss: "abbreviation of lettisch, ‘Latvian’",
+  },
+  {
+    head: "Gesch",
+    pos: "abbreviation",
+    gloss: "abbreviation of Geschichte, ‘history’, as in Voigt, Gesch. Preussens",
+  },
+  {
+    head: "monatsschr",
+    pos: "abbreviation",
+    gloss: "abbreviation of Monatsschrift, ‘monthly journal’, in Altpreussische Monatsschrift",
+  },
+  {
+    head: "ostlit",
+    pos: "abbreviation",
+    gloss: "abbreviation of ostlitauisch, ‘East Lithuanian’",
+  },
+  {
+    head: "ie",
+    pos: "abbreviation",
+    gloss: "abbreviation ‘ie.’ for ‘that is’ (id est), as in ‘ie. out of the sea’",
+  },
+  {
+    head: "i.",
+    pos: "abbreviation",
+    gloss: "abbreviation: ‘d. i.’ = das ist, ‘that is’; ‘i. e.’ = id est",
+  },
+  {
+    head: "herausg",
+    pos: "abbreviation",
+    gloss: "abbreviation of herausgegeben, ‘edited’",
+  },
+  {
+    head: "gen.",
+    pos: "abbreviation",
+    gloss: "abbreviation of Genitiv, ‘genitive’ (gen. sg., gen. plur.)",
+  },
+  {
+    head: "Mythol",
+    pos: "abbreviation",
+    gloss: "abbreviation of Mythologische, ‘mythological’, in Mannhardt’s Mythologische Forschungen, and of Mythologie, ‘mythology’, in Grimm’s Deutsche Mythologie",
+  },
+  {
+    head: "litteraturgesch",
+    pos: "abbreviation",
+    gloss: "abbreviation of Litteraturgeschichte, ‘history of literature’, in Krek’s Einleitung in die slavische Litteraturgeschichte",
+  },
+  {
+    head: "nov",
+    pos: "abbreviation",
+    gloss: "abbreviation of novembris or November, ‘November’ (2 nov. = All Souls’ day)",
+  },
+  {
+    head: "N.",
+    pos: "abbreviation",
+    gloss: "abbreviation: ‘N.’ in ‘N. Preuss. provinzialbl.’ stands for Neue (Neue Preussische Provinzialblätter); ‘n.’ in citations stands for a note or number",
+  },
+  {
+    head: "gedd",
+    pos: "abbreviation",
+    gloss: "abbreviation, probably of Gedichte, ‘poems’, in the reference to Rückert’s poems",
+  },
+  {
+    head: "Innocentes",
+    pos: "proper noun",
+    gloss: "Latin: the Holy Innocents, the children killed by Herod’s order, a day in the calendar of saints",
+  },
+  {
+    head: "hex",
+    pos: "noun",
+    gloss: "‘witch’ (Hexe), as in rãgana ‘witch’",
+  },
+  {
+    head: "grübelns",
+    pos: "noun",
+    gloss: "genitive of Grübeln: brooding, speculative pondering",
+  },
+  {
+    head: "gebetformeln",
+    pos: "noun",
+    gloss: "plural of Gebetformel: prayer formulas",
+  },
+  {
+    head: "Lateinervolk",
+    pos: "noun",
+    gloss: "the Latin people, the Romans as a people",
+  },
+  {
+    head: "Gelehrtensprache",
+    pos: "noun",
+    gloss: "scholars’ language, the learned idiom",
+  },
+  {
+    head: "Knotenbildung",
+    pos: "noun",
+    gloss: "formation of knots (of the nodes of the stalks)",
+  },
+  {
+    head: "hauptbalken",
+    pos: "noun",
+    gloss: "main beam, the chief beam of a stable",
+  },
+  {
+    head: "glaubensbilder",
+    pos: "noun",
+    gloss: "images of belief, religious conceptions (plural)",
+  },
+  {
+    head: "götterglauben",
+    pos: "noun",
+    gloss: "belief in gods",
+  },
+  {
+    head: "gleichmacher",
+    pos: "noun",
+    gloss: "leveller, one who makes things equal (the meaning of the god’s name Lyginczus)",
+  },
+  {
+    head: "missionsbericht",
+    pos: "noun",
+    gloss: "missionary report",
+  },
+  {
+    head: "Missionsthätigkeit",
+    pos: "noun",
+    gloss: "missionary activity (older spelling)",
+  },
+  {
+    head: "kirchenagende",
+    pos: "noun",
+    gloss: "church agenda: the liturgical order of a church (the Prussian Kirchenagende of 1530)",
+  },
+  {
+    head: "glücksgöttern",
+    pos: "noun",
+    gloss: "gods of luck, deities of fortune (dative plural)",
+  },
+  {
+    head: "gespenstig",
+    pos: "adjective",
+    gloss: "ghostly, spectral",
+  },
+  {
+    head: "Mystification",
+    pos: "noun",
+    gloss: "mystification, a hoax or deception",
+  },
+  {
+    head: "hilfesuchend",
+    pos: "adjective",
+    gloss: "seeking help",
+  },
+  {
+    head: "Landtagsschluss",
+    pos: "noun",
+    gloss: "conclusion of a diet (Landtag)",
+  },
+  {
+    head: "kriegsnoth",
+    pos: "noun",
+    gloss: "distress of war",
+  },
+  {
+    head: "Geschichtsforschung",
+    pos: "noun",
+    gloss: "historical research",
+  },
+  {
+    head: "geschichtsdenkmale",
+    pos: "noun",
+    gloss: "historical monuments (plural)",
+  },
+  {
+    head: "malzdarren",
+    pos: "noun",
+    gloss: "malt-kiln, in which malt is dried",
+  },
+  {
+    head: "Herabkunft",
+    pos: "noun",
+    gloss: "descent, coming down (as in Kuhn’s Herabkunft des Feuers)",
+  },
+  {
+    head: "ochsengott",
+    pos: "noun",
+    gloss: "ox god, god of oxen",
+  },
+  {
+    head: "gartengott",
+    pos: "noun",
+    gloss: "garden god",
+  },
+  {
+    head: "jungviehs",
+    pos: "noun",
+    gloss: "genitive of Jungvieh: young cattle",
+  },
+  {
+    head: "getreidesegens",
+    pos: "noun",
+    gloss: "blessing of the grain, the grain harvest’s increase",
+  },
+  {
+    head: "ochsenbrüller",
+    pos: "noun",
+    gloss: "ox-bellower, the meaning Usener gives for the name Jauczu baubis",
+  },
+  {
+    head: "grabkreuz",
+    pos: "noun",
+    gloss: "cross on a grave",
+  },
+  {
+    head: "kornhalmen",
+    pos: "noun",
+    gloss: "stalks of grain (dative plural)",
+  },
+  {
+    head: "iglich",
+    pos: "adjective",
+    gloss: "each, every (older spelling of jeglicher)",
+  },
+  {
+    head: "Himmelsgöttin",
+    pos: "noun",
+    gloss: "heaven goddess, goddess of the sky",
+  },
+  {
+    head: "kindbetterin",
+    pos: "noun",
+    gloss: "woman in childbed",
+  },
+  {
+    head: "insonderheit",
+    pos: "adverb",
+    gloss: "in particular, especially",
+  },
+  {
+    head: "marginnen",
+    pos: "noun",
+    gloss: "Prussian dialect word, glossed in Usener’s quotation as ‘smocks’ (a dyed garment)",
+  },
+  {
+    head: "hausbewahrer",
+    pos: "noun",
+    gloss: "house keeper, the preserver of a house (the meaning Usener draws from Praetorius’ derivation of the god’s name Occopirnus)",
+  },
+  {
+    head: "götterdreiheit",
+    pos: "noun",
+    gloss: "triad of gods, trinity of gods",
+  },
+  {
+    head: "Honigbruch",
+    pos: "noun",
+    gloss: "breaking out of honey, honey harvest (Prokorimos, god of the honey-break)",
+  },
+  {
+    head: "Heimführung",
+    pos: "noun",
+    gloss: "bringing home, the taking home of the bride",
+  },
+  {
+    head: "lustralgottes",
+    pos: "noun",
+    gloss: "genitive of ‘lustral god’: the god of purification, Apollo of the laurel twig",
+  },
+  {
+    head: "Getreideschüttung",
+    pos: "noun",
+    gloss: "grain store, the place where grain is poured and kept",
+  },
+  {
+    head: "getreydigt",
+    pos: "noun",
+    gloss: "old form of Getreide, grain, crops, as in ‘that their crops may turn out well’",
+  },
+  {
+    head: "gefässkammer",
+    pos: "noun",
+    gloss: "vessel room, storeroom for utensils",
+  },
+  {
+    head: "gespensterhaften",
+    pos: "adjective",
+    gloss: "ghostly, spectre-like",
+  },
+  {
+    head: "milchspeisen",
+    pos: "noun",
+    gloss: "dishes made of milk (plural)",
+  },
+  {
+    head: "lindenholzfeuer",
+    pos: "noun",
+    gloss: "fire of linden wood",
+  },
+  {
+    head: "opferpriestern",
+    pos: "noun",
+    gloss: "sacrificial priests (dative plural)",
+  },
+  {
+    head: "grünchen",
+    pos: "adjective",
+    gloss: "little green (a diminutive of grün, as in Lithuanian żaliukěli ‘little green’)",
+  },
+  {
+    head: "gartengöttin",
+    pos: "noun",
+    gloss: "garden goddess",
+  },
+  {
+    head: "Meeresgöttin",
+    pos: "noun",
+    gloss: "sea goddess",
+  },
+  {
+    head: "Grabesgöttin",
+    pos: "noun",
+    gloss: "goddess of the grave",
+  },
+  {
+    head: "Kriegsgöttin",
+    pos: "noun",
+    gloss: "war goddess",
+  },
+  {
+    head: "imperativisch",
+    pos: "adjective",
+    gloss: "imperative, in the form of a command",
+  },
+  {
+    head: "hausvieh",
+    pos: "noun",
+    gloss: "domestic animals, livestock",
+  },
+  {
+    head: "Hofstätte",
+    pos: "noun",
+    gloss: "homestead, farmstead (the site of a farm)",
+  },
+  {
+    head: "Landbesitz",
+    pos: "noun",
+    gloss: "landed property",
+  },
+  {
+    head: "Marientags",
+    pos: "noun",
+    gloss: "Mary’s day, a feast of the Virgin Mary",
+  },
+  {
+    head: "Lebensgebiet",
+    pos: "noun",
+    gloss: "sphere of life",
+  },
+  {
+    head: "Gottesvorstellung",
+    pos: "noun",
+    gloss: "idea of God, conception of the deity",
+  },
+  {
+    head: "Lichterscheinung",
+    pos: "noun",
+    gloss: "luminous phenomenon, appearance of light",
+  },
+  {
+    head: "Heiligung",
+    pos: "noun",
+    gloss: "sanctification, making holy",
+  },
+  {
+    head: "getreidegöttin",
+    pos: "noun",
+    gloss: "grain goddess, goddess of the grain",
+  },
+  {
+    head: "Grenzbeschreibung",
+    pos: "noun",
+    gloss: "description of boundaries",
+  },
+  {
+    head: "Jauchegöttin",
+    pos: "noun",
+    gloss: "liquid-manure goddess (Srutis, invoked for the green colour)",
+  },
+  {
+    head: "heilgott",
+    pos: "noun",
+    gloss: "healing god, god of cures",
+  },
+  {
+    head: "halsleiden",
+    pos: "noun",
+    gloss: "throat complaint, a disease of the neck or throat",
+  },
+  {
+    head: "gebetformularen",
+    pos: "noun",
+    gloss: "prayer formulas (dative plural)",
+  },
+  {
+    head: "Heiligenname",
+    pos: "noun",
+    gloss: "name of a saint",
+  },
+  {
+    head: "indigitamentengötter",
+    pos: "noun",
+    gloss: "gods of the indigitamenta, the deities of the Roman lists of invocations",
+  },
+  {
+    head: "gewissensskrupel",
+    pos: "noun",
+    gloss: "scruple of conscience",
+  },
+  {
+    head: "landvolk",
+    pos: "noun",
+    gloss: "country people, rural folk",
+  },
+  {
+    head: "getreidebrand",
+    pos: "noun",
+    gloss: "blight of the grain, smut",
+  },
+  {
+    head: "gliedersteifheit",
+    pos: "noun",
+    gloss: "stiffness of the limbs",
+  },
+  {
+    head: "Heiligenverehrung",
+    pos: "noun",
+    gloss: "veneration of saints",
+  },
+  {
+    head: "kehlsucht",
+    pos: "noun",
+    gloss: "throat disease, quinsy (the French étranguillon)",
+  },
+  {
+    head: "leibschneiden",
+    pos: "noun",
+    gloss: "colic, cutting pains in the belly",
+  },
+  {
+    head: "nachtfrost",
+    pos: "noun",
+    gloss: "night frost",
+  },
+  {
+    head: "heidekrautfläch",
+    pos: "noun",
+    gloss: "heather-covered area (Heidekrautfläche)",
+  },
+  {
+    head: "Religiosität",
+    pos: "noun",
+    gloss: "religiosity, piety",
+  },
+  {
+    head: "Subruncinator",
+    pos: "proper noun",
+    gloss: "Roman god of weeding: among the twelve gods the flamen invokes in Fabius Pictor’s list (as Usener reports it), the one for pulling out the weeds; Usener adds ‘or Subruncator?’",
+  },
+  {
+    head: "volksbewusstsein",
+    pos: "noun",
+    gloss: "popular consciousness: what a whole people knows and feels",
+  },
+  {
+    head: "tummelplatz",
+    pos: "noun",
+    gloss: "playground, arena: a place of busy activity",
+  },
+  {
+    head: "Weltbauer",
+    pos: "noun",
+    gloss: "world-builder, builder of the world",
+  },
+  {
+    head: "unangerufen",
+    pos: "adjective",
+    gloss: "uninvoked, not called upon",
+  },
+  {
+    head: "vorzeichnen",
+    pos: "verb",
+    gloss: "to sketch out beforehand, prefigure",
+  },
+  {
+    head: "vorstellungsgebilde",
+    pos: "noun",
+    gloss: "image formed in the mind, mental construct",
+  },
+  {
+    head: "Veruactor",
+    pos: "proper noun",
+    gloss: "Roman god invoked for the first ploughing of the fallow field (ueruactum), first of the twelve gods the flamen calls on besides Tellus and Ceres, in Fabius Pictor’s list as Usener reports it",
+  },
+  {
+    head: "Reparator",
+    pos: "proper noun",
+    gloss: "Roman god invoked for the second ploughing of the field, second of the twelve gods the flamen calls on in Fabius Pictor’s list",
+  },
+  {
+    head: "zweitmalig",
+    pos: "adjective",
+    gloss: "done a second time, repeated",
+  },
+  {
+    head: "Pflügung",
+    pos: "noun",
+    gloss: "ploughing",
+  },
+  {
+    head: "Überpflügung",
+    pos: "noun",
+    gloss: "ploughing over, ploughing again after the sowing (Usener’s sense for the god Obarator)",
+  },
+  {
+    head: "Saritor",
+    pos: "proper noun",
+    gloss: "Roman god invoked for hoeing the weeds (sarire), one of the twelve in Fabius Pictor’s list as Usener reports it",
+  },
+  {
+    head: "Promitor",
+    pos: "proper noun",
+    gloss: "Roman god invoked for taking the grain out of the granary and barn, last of the twelve in Fabius Pictor’s list",
+  },
+  {
+    head: "Sator",
+    pos: "proper noun",
+    gloss: "Roman god of sowing, named by Usener beside Insitor (Latin sator ‘sower’)",
+  },
+  {
+    head: "Puta",
+    pos: "proper noun",
+    gloss: "Roman goddess who, in Usener’s account of the sphere of tree-growing, sees to the removal of the luxuriant shoots",
+  },
+  {
+    head: "Persephone",
+    pos: "proper noun",
+    gloss: "Greek goddess, daughter of Demeter, queen of the dead; the Greek figure with whom Usener says the Roman Proserpina could merge",
+  },
+  {
+    head: "Sitzbild",
+    pos: "noun",
+    gloss: "seated statue, image of a seated figure",
+  },
+  {
+    head: "volksleben",
+    pos: "noun",
+    gloss: "popular life, the life of the common people",
+  },
+  {
+    head: "starrheit",
+    pos: "noun",
+    gloss: "rigidity, stiffness",
+  },
+  {
+    head: "unstreitig",
+    pos: "adjective",
+    gloss: "indisputable, beyond dispute",
+  },
+  {
+    head: "verstandesmässig",
+    pos: "adjective",
+    gloss: "by the understanding, rational",
+  },
+  {
+    head: "Sl",
+    pos: "abbreviation",
+    gloss: "Usener’s siglum for Schleicher’s Lituanica, in the Vienna Sitzungsberichte 1853, vol. XI, 76 ff.; the page numbers of the offprint are added in parentheses",
+  },
+  {
+    head: "Srl",
+    pos: "abbreviation",
+    gloss: "Usener’s siglum for Scriptores rerum Livonicarum, a collection of the chief chronicles and historical sources of Livonia, Estonia and Courland, in exact reprints of the best editions; vol. II, Riga and Leipzig 1848",
+  },
+  {
+    head: "Preuss",
+    pos: "abbreviation",
+    gloss: "Preussisch, Prussian; in Usener’s citations ‘N. Preuss. provinzialbl.’ is the periodical Neue Preussische Provinzialblätter",
+  },
+  {
+    head: "ztschr",
+    pos: "abbreviation",
+    gloss: "Zeitschrift, a journal: Usener cites the Zeitschrift für Ethnologie and Kuhn’s Zeitschrift für vergleichende Sprachforschung",
+  },
+  {
+    head: "Zeitschr",
+    pos: "abbreviation",
+    gloss: "Zeitschrift, a journal: Usener cites Mannhardt’s essay in the Zeitschrift für Ethnologie",
+  },
+  {
+    head: "XVII",
+    pos: "numeral",
+    gloss: "Roman numeral 17, as in ‘XVII jh.’, the seventeenth century",
+  },
+  {
+    head: "XIII",
+    pos: "numeral",
+    gloss: "Roman numeral 13, as in ‘XIII jh.’, the thirteenth century",
+  },
+  {
+    head: "XVI",
+    pos: "numeral",
+    gloss: "Roman numeral 16, as in ‘XVI jh.’, the sixteenth century",
+  },
+  {
+    head: "provinzialbl",
+    pos: "abbreviation",
+    gloss: "Provinzialblätter, ‘provincial papers’: in Usener’s citations the Neue Preussische Provinzialblätter, a periodical of Prussian regional history",
+  },
+  {
+    head: "pl.",
+    pos: "abbreviation",
+    gloss: "plural",
+  },
+  {
+    head: "sing.",
+    pos: "abbreviation",
+    gloss: "singular",
+  },
+  {
+    head: "sg.",
+    pos: "abbreviation",
+    gloss: "singular",
+  },
+  {
+    head: "Pr.",
+    pos: "abbreviation",
+    gloss: "Preussisch, Prussian, as in the Neue Preussische Provinzialblätter, Lucas David’s Preussische Chronik and the place name Pr. Eylau",
+  },
+  {
+    head: "slavisch",
+    pos: "adjective",
+    gloss: "Slavic",
+  },
+  {
+    head: "slav",
+    pos: "abbreviation",
+    gloss: "slavisch, Slavic",
+  },
+  {
+    head: "westslavisch",
+    pos: "adjective",
+    gloss: "West Slavic",
+  },
+  {
+    head: "südslavisch",
+    pos: "adjective",
+    gloss: "South Slavic",
+  },
+  {
+    head: "Südslaven",
+    pos: "noun",
+    gloss: "South Slavs",
+  },
+  {
+    head: "poln",
+    pos: "abbreviation",
+    gloss: "polnisch, Polish",
+  },
+  {
+    head: "żam",
+    pos: "abbreviation",
+    gloss: "żamaitisch, Samogitian, as in ‘żam. schwein’, the Samogitian word for pig",
+  },
+  {
+    head: "schr",
+    pos: "abbreviation",
+    gloss: "schrift: in ‘Altpreuss. monatsschr.’, the Altpreussische Monatsschrift, a periodical",
+  },
+  {
+    head: "Sitzungsberr",
+    pos: "abbreviation",
+    gloss: "Sitzungsberichte, proceedings of an academy: Usener cites those of the Vienna academy (Schleicher) and of the Berlin academy (Weinhold)",
+  },
+  {
+    head: "Sitzungsbericht",
+    pos: "noun",
+    gloss: "proceedings, report of a session of an academy",
+  },
+  {
+    head: "weibl",
+    pos: "abbreviation",
+    gloss: "weiblich, feminine",
+  },
+  {
+    head: "südl",
+    pos: "abbreviation",
+    gloss: "südlich, southern",
+  },
+  {
+    head: "urspr",
+    pos: "abbreviation",
+    gloss: "ursprünglich, original, originally",
+  },
+  {
+    head: "praes",
+    pos: "abbreviation",
+    gloss: "praesens, present tense",
+  },
+  {
+    head: "rer",
+    pos: "abbreviation",
+    gloss: "rerum, genitive plural of Latin res: in Scriptores rerum Prussicarum, the collection of sources for Prussian history",
+  },
+  {
+    head: "sept",
+    pos: "abbreviation",
+    gloss: "September, as in ‘27 sept.’",
+  },
+  {
+    head: "tis",
+    pos: "word root",
+    gloss: "Lithuanian noun suffix -tis; Usener says the second part of Waisgautis, if it belongs to gáuti ‘to get’, would require assuming ‘an abstract noun in -tis’",
+  },
+  {
+    head: "Töppen",
+    pos: "proper noun",
+    gloss: "Max Toeppen, historian of Prussia: Usener says he tore the mask from Simon Grunau’s Prussian chronicle, and cites his article in the Neue Preussische Provinzialblätter 1846 on the oak cult",
+  },
+  {
+    head: "säurer",
+    pos: "noun",
+    gloss: "‘the sourer’, one who makes things sour; Usener’s explanation of the god Rugczus, god of sour foods, from rúkstu ‘to ferment, turn sour’",
+  },
+  {
+    head: "volksüberlieferungen",
+    pos: "noun",
+    gloss: "popular traditions, the traditions of the common people",
+  },
+  {
+    head: "Volksvorstellung",
+    pos: "noun",
+    gloss: "popular conception, idea held among the people",
+  },
+  {
+    head: "steincultus",
+    pos: "noun",
+    gloss: "stone worship, cult of stones",
+  },
+  {
+    head: "summerin",
+    pos: "noun",
+    gloss: "she who hums, the hummer (feminine): Usener’s German rendering of Lasicius’ Austheia (Osztėjà), the goddess of bees invoked at the swarming",
+  },
+  {
+    head: "umb",
+    pos: "preposition",
+    gloss: "um, around, about; old spelling of um in the older German sources Usener quotes (an official report of 1657; Einhorn on the Letts)",
+  },
+  {
+    head: "wellenbläser",
+    pos: "noun",
+    gloss: "wave-blower, one who blows up the waves",
+  },
+  {
+    head: "Wurzelsilbe",
+    pos: "noun",
+    gloss: "root syllable",
+  },
+  {
+    head: "schneegott",
+    pos: "noun",
+    gloss: "snow god",
+  },
+  {
+    head: "unlitauisch",
+    pos: "adjective",
+    gloss: "not Lithuanian, un-Lithuanian",
+  },
+  {
+    head: "segensgott",
+    pos: "noun",
+    gloss: "god of blessing, god who gives increase",
+  },
+  {
+    head: "substantiviert",
+    pos: "adjective",
+    gloss: "made into a noun, turned into a substantive",
+  },
+  {
+    head: "schutzgeist",
+    pos: "noun",
+    gloss: "guardian spirit",
+  },
+  {
+    head: "schweinegott",
+    pos: "noun",
+    gloss: "pig god, god of swine",
+  },
+  {
+    head: "Stammbildung",
+    pos: "noun",
+    gloss: "stem formation",
+  },
+  {
+    head: "sterngott",
+    pos: "noun",
+    gloss: "star god",
+  },
+  {
+    head: "unerklärt",
+    pos: "adjective",
+    gloss: "unexplained",
+  },
+  {
+    head: "völkerstamms",
+    pos: "noun",
+    gloss: "tribe, stock of peoples",
+  },
+  {
+    head: "waidelotten",
+    pos: "noun",
+    gloss: "Waidelotte, a pagan Prussian priest: Usener says that as late as 1520, in a time of great distress of war, a waidelotte performed a bull sacrifice in full publicity",
+  },
+  {
+    head: "stieropfer",
+    pos: "noun",
+    gloss: "bull sacrifice",
+  },
+  {
+    head: "sendschreiben",
+    pos: "noun",
+    gloss: "open letter, epistle (Usener: Jan Malecki’s short letter to Georg Sabinus, first printed 1551)",
+  },
+  {
+    head: "revisor",
+    pos: "noun",
+    gloss: "inspector, one who audits conditions",
+  },
+  {
+    head: "Parteiinteresse",
+    pos: "noun",
+    gloss: "partisan interest, self-interest of a party",
+  },
+  {
+    head: "Preussenbischof",
+    pos: "noun",
+    gloss: "bishop of Prussia: Usener says the chronicle of Christian, the first bishop of Prussia, is an invention",
+  },
+  {
+    head: "Todesjahr",
+    pos: "noun",
+    gloss: "year of death",
+  },
+  {
+    head: "quellenmässig",
+    pos: "adjective",
+    gloss: "based on the sources",
+  },
+  {
+    head: "separatabdruck",
+    pos: "noun",
+    gloss: "offprint, separately printed copy of an article",
+  },
+  {
+    head: "Seitenzahl",
+    pos: "noun",
+    gloss: "page number",
+  },
+  {
+    head: "sonderdruck",
+    pos: "noun",
+    gloss: "offprint",
+  },
+  {
+    head: "umhergehn",
+    pos: "verb",
+    gloss: "to walk about (umhergehen)",
+  },
+  {
+    head: "weiberschleyer",
+    pos: "noun",
+    gloss: "women’s veil (older spelling of Weiberschleier)",
+  },
+  {
+    head: "wellengott",
+    pos: "noun",
+    gloss: "wave god",
+  },
+  {
+    head: "verbinder",
+    pos: "noun",
+    gloss: "one who joins or binds, connector",
+  },
+  {
+    head: "tiefstufe",
+    pos: "noun",
+    gloss: "low grade, reduced grade of a vowel in Indo-European ablaut",
+  },
+  {
+    head: "Vocalfärbung",
+    pos: "noun",
+    gloss: "vowel colouring, change of vowel quality",
+  },
+  {
+    head: "stammbildend",
+    pos: "adjective",
+    gloss: "stem-forming",
+  },
+  {
+    head: "wege.",
+    pos: "noun",
+    gloss: "ways, roads (plural of Weg); Usener explains Keliũ dë̃vas as ‘god of the ways’, keliũ being the genitive plural of kẽlias ‘way’",
+  },
+  {
+    head: "thorwege",
+    pos: "noun",
+    gloss: "gateway (older spelling of Torweg)",
+  },
+  {
+    head: "pusch",
+    pos: "noun",
+    gloss: "bush, bunch: Praetorius’ word for the bunch of St John’s wort set on a long pole, ‘this bush they also call kupole’",
+  },
+  {
+    head: "tauffeier",
+    pos: "noun",
+    gloss: "baptismal celebration",
+  },
+  {
+    head: "verwechslerinnen",
+    pos: "noun",
+    gloss: "women who confuse one thing with another",
+  },
+  {
+    head: "plattlich",
+    pos: "adjective",
+    gloss: "somewhat flat (Praetorius: the Laumes’ hands and feet turn out ‘somewhat flat’)",
+  },
+  {
+    head: "regengott",
+    pos: "noun",
+    gloss: "rain god",
+  },
+  {
+    head: "waldfrau",
+    pos: "noun",
+    gloss: "forest woman, woodland spirit",
+  },
+  {
+    head: "Verneigung",
+    pos: "noun",
+    gloss: "bow, reverence",
+  },
+  {
+    head: "todtin",
+    pos: "noun",
+    gloss: "the dead (older spelling of Toten): Grunau calls Patollo a ‘god of the dead’",
+  },
+  {
+    head: "Regenbeschwörung",
+    pos: "noun",
+    gloss: "rain conjuring, charm to make it rain",
+  },
+  {
+    head: "provincialstatuten",
+    pos: "noun",
+    gloss: "provincial statutes, laws of a province",
+  },
+  {
+    head: "vorjahrszeit",
+    pos: "noun",
+    gloss: "season of the preceding year",
+  },
+  {
+    head: "Schulzenstab",
+    pos: "noun",
+    gloss: "village mayor’s staff, as a message sent from neighbour to neighbour",
+  },
+  {
+    head: "Schlangenbeschwörungen",
+    pos: "noun",
+    gloss: "snake charming, snake charms",
+  },
+  {
+    head: "zauberbesen",
+    pos: "noun",
+    gloss: "magic broom",
+  },
+  {
+    head: "schädiger",
+    pos: "noun",
+    gloss: "one who harms",
+  },
+  {
+    head: "wohlgefällig",
+    pos: "adjective",
+    gloss: "pleasing, agreeable",
+  },
+  {
+    head: "wohnstätte",
+    pos: "noun",
+    gloss: "dwelling place",
+  },
+  {
+    head: "Segensgottheit",
+    pos: "noun",
+    gloss: "deity of blessing, god who gives increase",
+  },
+  {
+    head: "sterngöttin",
+    pos: "noun",
+    gloss: "star goddess",
+  },
+  {
+    head: "regierer",
+    pos: "noun",
+    gloss: "ruler, governor",
+  },
+  {
+    head: "superintendent",
+    pos: "noun",
+    gloss: "superintendent, a Protestant church official overseeing a district",
+  },
+  {
+    head: "trauermahlzeit",
+    pos: "noun",
+    gloss: "funeral meal",
+  },
+  {
+    head: "säugerin",
+    pos: "noun",
+    gloss: "she who suckles, wet nurse",
+  },
+  {
+    head: "todtenbein",
+    pos: "noun",
+    gloss: "bone of a dead person (older spelling of Totenbein)",
+  },
+  {
+    head: "sonnwendtags",
+    pos: "noun",
+    gloss: "on the day of the solstice",
+  },
+  {
+    head: "waldgöttin",
+    pos: "noun",
+    gloss: "forest goddess",
+  },
+  {
+    head: "wiltschützen",
+    pos: "noun",
+    gloss: "game hunters, ‘wild shooters’, who invoke the forest goddess Meschamaat before going into the woods (quoted from Usener’s source E)",
+  },
+  {
+    head: "windmutter",
+    pos: "noun",
+    gloss: "wind mother",
+  },
+  {
+    head: "sonnenschmid",
+    pos: "noun",
+    gloss: "sun smith",
+  },
+  {
+    head: "zwerghaft",
+    pos: "adjective",
+    gloss: "dwarf-like, dwarfish",
+  },
+  {
+    head: "Viehgattung",
+    pos: "noun",
+    gloss: "kind of cattle",
+  },
+  {
+    head: "Stammgott",
+    pos: "noun",
+    gloss: "tribal god",
+  },
+  {
+    head: "thiercultus",
+    pos: "noun",
+    gloss: "animal worship",
+  },
+  {
+    head: "segensgeist",
+    pos: "noun",
+    gloss: "spirit of blessing",
+  },
+  {
+    head: "speiseopfer",
+    pos: "noun",
+    gloss: "food offering",
+  },
+  {
+    head: "todesvogel",
+    pos: "noun",
+    gloss: "bird of death",
+  },
+  {
+    head: "Verwandlungsform",
+    pos: "noun",
+    gloss: "form of transformation",
+  },
+  {
+    head: "Viehstand",
+    pos: "noun",
+    gloss: "livestock, stock of cattle",
+  },
+  {
+    head: "Vogesen",
+    pos: "proper noun",
+    gloss: "the Vosges, mountain range in eastern France",
+  },
+  {
+    head: "Praetorius",
+    pos: "proper noun",
+    gloss: "Matthäus Prätorius (about 1635 to 1707), author of the Deliciae Prussicae, Usener’s siglum P",
+  },
+  {
+    head: "vorüberziehen",
+    pos: "verb",
+    gloss: "to pass by",
+  },
+  {
+    head: "wirkungsgebiet",
+    pos: "noun",
+    gloss: "field of activity, sphere of operation",
+  },
+  {
+    head: "vorarbeiten",
+    pos: "noun",
+    gloss: "preliminary work, groundwork",
+  },
+  {
+    head: "schulterschmerzen",
+    pos: "noun",
+    gloss: "shoulder pains",
+  },
+  {
+    head: "sturmesnoth",
+    pos: "noun",
+    gloss: "peril of a storm",
+  },
+  {
+    head: "Wundarzt",
+    pos: "noun",
+    gloss: "surgeon",
+  },
+  {
+    head: "Theatiner",
+    pos: "noun",
+    gloss: "Theatine, member of a Roman Catholic order of clerks regular founded in the sixteenth century; Usener names Andreas the Theatiner",
+  },
+  {
+    head: "Schlagfluss",
+    pos: "noun",
+    gloss: "stroke, apoplexy",
+  },
+  {
+    head: "steinleiden",
+    pos: "noun",
+    gloss: "stone disease, the pain of kidney or bladder stones",
+  },
+  {
+    head: "Schutzgottheit",
+    pos: "noun",
+    gloss: "protective deity, tutelary god",
+  },
+  {
+    head: "Götterwelt",
+    pos: "noun",
+    gloss: "world of the gods, the gods as a whole",
+  },
+  {
+    head: "Verehrungsweise",
+    pos: "noun",
+    gloss: "manner of worship",
+  },
+  {
+    head: "Wurschaite",
+    pos: "noun",
+    gloss: "Wurschaite, a pagan Prussian sacrificial priest, as Usener says after Perlbach’s edition of Simon Grunau",
+  },
+  {
+    head: "Waldgott",
+    pos: "noun",
+    gloss: "forest god",
+  },
+  {
+    head: "Sonderabdruck",
+    pos: "noun",
+    gloss: "offprint, separate printing of an article",
+  },
+  {
+    head: "Wiederabdruck",
+    pos: "noun",
+    gloss: "reprint",
+  },
+  {
+    head: "Viehgott",
+    pos: "noun",
+    gloss: "cattle god, god of livestock",
+  },
+  {
+    head: "Schwägerchen",
+    pos: "noun",
+    gloss: "little brother-in-law (Usener’s gloss on dëverìkas, from dëverìs)",
+  },
+  {
+    head: "Schweineschnauze",
+    pos: "noun",
+    gloss: "pig’s snout",
+  },
+  {
+    head: "Wassernymphe",
+    pos: "noun",
+    gloss: "water nymph",
+  },
+  {
+    head: "Staatsarchiv",
+    pos: "noun",
+    gloss: "state archive",
+  },
+  {
+    head: "Sonnenmythos",
+    pos: "noun",
+    gloss: "sun myth",
+  },
+  {
+    head: "Verszeile",
+    pos: "noun",
+    gloss: "line of verse",
+  },
+  {
+    head: "Windherr",
+    pos: "noun",
+    gloss: "wind lord, lord of the winds",
+  },
+  {
+    head: "Wegegott",
+    pos: "noun",
+    gloss: "god of the roads",
+  },
+  {
+    head: "Bubona",
+    pos: "proper noun",
+    gloss: "Roman goddess: Usener assumes of Bubona the same as of Epona, that in every stable a niche in the main beam bore her little seated image",
+  },
+  {
+    head: "Epona",
+    pos: "proper noun",
+    gloss: "Roman goddess worshipped throughout Italy: in all stables a niche was made in the main beam that carried the little seated image of the goddess",
+  },
+  {
+    head: "besem",
+    pos: "noun",
+    gloss: "Old German form of Besen, ‘brooms’: Praetorius’ god Szlotrazys is the one ‘who handles the besem’, which still keep their full leaves and are used in the bath",
+  },
+  {
+    head: "Brodowski",
+    pos: "proper noun",
+    gloss: "A source Usener cites, through Schleicher’s Lituanica (Sl), for Lithuanian god names such as Blizgulis, ‘snow god’, Czużė, ‘travel god’, and Javìnė",
+  },
+  {
+    head: "Bezzenberger",
+    pos: "proper noun",
+    gloss: "A. Bezzenberger, scholar of Lithuanian whom Usener cites for his Lithuanian studies (Lit. forsch., Beiträge) and who reprinted 16th-century Lithuanian and Latvian prints (Göttingen 1874); Usener counts him among the few who treated the god names scientifically",
+  },
+  {
+    head: "Benfeys",
+    pos: "proper noun",
+    gloss: "Benfey’s journal Orient und Occident, cited for an article by Bühler in the comparison of the thunder god (Indian Parjányas, Old Norse Fjǫrgynn, Slavic Perun)",
+  },
+  {
+    head: "Bretkun",
+    pos: "proper noun",
+    gloss: "A source whom Usener cites for variant forms of god names (Gurklius for Gurcho, Auszweikus for Auszweitis; Praetorius also has the form Bretkius)",
+  },
+  {
+    head: "Dusburg",
+    pos: "proper noun",
+    gloss: "Peter von Dusburg, who published the first Prussian chronicle in 1326; he names no gods but gives a short, apt description of the Old Prussian religion, which Usener calls the only real source on Romove",
+  },
+  {
+    head: "Ambrosch",
+    pos: "proper noun",
+    gloss: "A scholar of Roman religion: Usener says the material on the Roman gods of single acts is so excellently collected and sifted by Ambrosch and Preller that it suffices to illustrate the known facts by one example",
+  },
+  {
+    head: "Antiquitat",
+    pos: "proper noun",
+    gloss: "Varro’s Antiquitates rerum diuinarum, ‘Antiquities of divine things’: its book XIV used the lists of Roman gods for every occasion, and the Latin church fathers used the compilation for their polemic against paganism",
+  },
+  {
+    head: "fluropfer",
+    pos: "noun",
+    gloss: "German: field sacrifice, at which, according to Fabius Pictor, the flamen had to invoke Tellus, Ceres and twelve gods",
+  },
+  {
+    head: "Fabius",
+    pos: "proper noun",
+    gloss: "Fabius Pictor, early Roman writer, on whose statement the flamen at the field sacrifice had to invoke Tellus, Ceres and twelve gods of single acts of the farmer",
+  },
+  {
+    head: "Fabricius",
+    pos: "proper noun",
+    gloss: "Writer (1611) who describes an old sacrifice to Perkuns for conjuring rain that lasted until his time (Scriptores rerum Livonicarum 2, 441)",
+  },
+  {
+    head: "Bielenstein",
+    pos: "proper noun",
+    gloss: "A. Bielenstein, who added supplements to Mannhardt’s edition of Lasicius, De diis Samagitarum (Riga 1868)",
+  },
+  {
+    head: "Ehst",
+    pos: "proper noun",
+    gloss: "Ehst-, old spelling of Estonian: in ‘Liv-, Ehst- und Kurland’ (Livonia, Estonia and Courland) in the title of the Scriptores rerum Livonicarum (Srl)",
+  },
+  {
+    head: "alf",
+    pos: "noun",
+    gloss: "Praetorius’ word for the Áitvaras: an elf, a flying dragon with a fiery head",
+  },
+  {
+    head: "Babrios",
+    pos: "proper noun",
+    gloss: "Babrius, Greek fable writer, cited by Usener (fable 48) for the heaps of stones in honour of Hermes that recall Rostowski’s description of stone worship",
+  },
+  {
+    head: "Bojargallen",
+    pos: "proper noun",
+    gloss: "Place in Prussia: in an official report of 1657 a holy oak stood between Bojargallen and Rudschen, to which Lithuanians made pilgrimages for evil eyes, lame limbs and similar ills",
+  },
+  {
+    head: "Domnau",
+    pos: "proper noun",
+    gloss: "Place in Prussia: near Domnau lay Patollen (Potollen), where the Augustinian monastery of the Holy Trinity was founded about 1385 by the bishop of Ermland",
+  },
+  {
+    head: "Dünaburg",
+    pos: "proper noun",
+    gloss: "Dünaburg (Daugavpils): a mission report of the early 17th century concerned the region around Dünaburg and Rositen, where Usching was called a god of horses",
+  },
+  {
+    head: "Eylau",
+    pos: "proper noun",
+    gloss: "Eylau (Pr. Eylau), a place in old Prussian territory where, Usener learned by chance, the new moon is still greeted by a solemn bow",
+  },
+  {
+    head: "Fjǫrgynn",
+    pos: "proper noun",
+    gloss: "Old Norse Fjǫrgynn, named by Usener with Indian Parjányas and Slavic Perun as the ancient god figure that corresponds to the Lithuanian Perkúnas",
+  },
+  {
+    head: "Brahmaṇaspati",
+    pos: "proper noun",
+    gloss: "Sanskrit Brahmaṇaspati, named with Prajāpati and others as later products of reflection, formed with -pati, ‘lord’",
+  },
+  {
+    head: "Benderschen",
+    pos: "adjective",
+    gloss: "Bender’s (adjective): of Jos. Bender, whose reading patollum Natrimpe of the 1418 document the archivist Joachim confirmed as ‘unquestionable’",
+  },
+  {
+    head: "EWolter",
+    pos: "proper noun",
+    gloss: "E. Wolter, whose article in the Archiv für slavische Philologie 7 showed that līgo was an imperative call to the sun, which leaps for joy on the morning of the solstice",
+  },
+  {
+    head: "Christag",
+    pos: "noun",
+    gloss: "Old spelling of Christtag, ‘Christmas’: Einhorn says the Letts sacrificed a goat to the wolves in December, ‘about our Christag’",
+  },
+  {
+    head: "Allerseelentag",
+    pos: "noun",
+    gloss: "German: All Souls’ Day (2 November), when the great sacrifice called Ilgi was made to Żemininkas",
+  },
+  {
+    head: "Erdherrin",
+    pos: "noun",
+    gloss: "German: ‘mistress of the earth’, Usener’s rendering of the feminine Żẽmpati",
+  },
+  {
+    head: "feldgöttinen",
+    pos: "noun",
+    gloss: "German: field goddesses (feldgöttin), as Laukamaat (Lauka mâte) is called",
+  },
+  {
+    head: "blumengöttin",
+    pos: "noun",
+    gloss: "German: flower goddess, as Plukka mâte is called",
+  },
+  {
+    head: "blumenmütterchen",
+    pos: "noun",
+    gloss: "German: ‘little flower mother’, the meaning of Szedu-mâmulite, a name of Semes mâte",
+  },
+  {
+    head: "Feuergöttin",
+    pos: "noun",
+    gloss: "German: fire goddess, as Ugguns mâte is called",
+  },
+  {
+    head: "fichtenmann",
+    pos: "noun",
+    gloss: "German: ‘fir-tree man’, Usener’s rendering of Puszáitis, a protecting god of sacred groves and trees",
+  },
+  {
+    head: "Akad",
+    pos: "abbreviation",
+    gloss: "Abbreviation of Akademie, ‘academy’, as in Sitzungsberichte der Berliner Akademie",
+  },
+  {
+    head: "Berl",
+    pos: "abbreviation",
+    gloss: "Abbreviation of Berliner, ‘of Berlin’, in Sitzungsberr. d. Berl. akad.; Usener cites Weinhold there",
+  },
+  {
+    head: "apr",
+    pos: "abbreviation",
+    gloss: "Abbreviation of April, as in St George’s day (23 apr.)",
+  },
+  {
+    head: "femin",
+    pos: "abbreviation",
+    gloss: "Abbreviation of femininum, ‘feminine’",
+  },
+  {
+    head: "abir",
+    pos: "conjunction",
+    gloss: "In Simon Grunau’s ‘Wurschayto abir Borsskayto’, the name under which the priest Brutteno is deified, the word joining the two names; an old form of German aber, here ‘or’",
+  },
+  {
+    head: "čužoj",
+    pos: "adjective",
+    gloss: "Russian: čužoj, ‘foreign, strange’, to which Schleicher compared the Slavic loanword Czużė",
+  },
+  {
+    head: "Boué",
+    pos: "proper noun",
+    gloss: "A. L. Boué (de Villiers), author of La Normandie superstitieuse (Paris–Rouen, 1869 or 70?), from which Usener takes saints of Norman folk belief; he says Boué reports such things ‘with frivolous pleasure’",
+  },
+  {
+    head: "chiragra",
+    pos: "noun",
+    gloss: "Gout of the hand (Greek-Latin chiragra): Trophimus heals podagra and chiragra",
+  },
+  {
+    head: "Frémi",
+    pos: "proper noun",
+    gloss: "Christian saint of Normandy folk belief: St Firminus split into several functions, among them s. Frémi le piquant, le mordant, l’engelé, le frémillant or frétillant (the stinging, biting, frostbitten, quivering or wriggling)",
+  },
+  {
+    head: "Firminus",
+    pos: "proper noun",
+    gloss: "Christian saint, Firminus: in Normandy the people split him into several functions, s. Frémi le piquant, le mordant, l’engelé, le frémillant or frétillant, and s. Accroupi",
+  },
+  {
+    head: "Accroupi",
+    pos: "proper noun",
+    gloss: "Christian saint of Normandy folk belief, one of the figures into which the people split St Firminus: s. Accroupi heals haemorrhoids",
+  },
+  {
+    head: "Antonius",
+    pos: "proper noun",
+    gloss: "Antonius, Roman name (Anthony): in Rohde the novelist Antonius Diogenes; in Usener’s lists of saints St Anthony, protector of cattle and above all of pigs, invoked against sores and St Anthony’s fire, and Anthony of Padua, who helps find lost things",
+  },
+  {
+    head: "Augustinus",
+    pos: "proper noun",
+    gloss: "Augustine of Hippo, Church Father and saint; in Usener’s lists of saints named in the litanies, and in the Vosges invoked against warts",
+  },
+  {
+    head: "Barnabas",
+    pos: "proper noun",
+    gloss: "Christian saint, apostle Barnabas: in the Vosges (11 June) he is invoked in storms",
+  },
+  {
+    head: "Benedictus",
+    pos: "proper noun",
+    gloss: "Christian saint, Benedict: in the Vosges (21 March) his medals protect against bewitchment and the devil’s influence, but this is now out of use",
+  },
+  {
+    head: "Fabianus",
+    pos: "proper noun",
+    gloss: "Christian saint, Fabian: in the Vosges (28 June) he protects from the snares of sorcerers and evil spirits",
+  },
+  {
+    head: "Cosmas",
+    pos: "proper noun",
+    gloss: "Christian saint, with Damianus patron saint of physicians (Lasicius); in the Vosges (27 Sept) patron of doctors and surgeons, healing chiefly dislocations and broken bones",
+  },
+  {
+    head: "Damianus",
+    pos: "proper noun",
+    gloss: "Christian saint, with Cosmas patron saint of physicians (Lasicius); in the Vosges (27 Sept) patron of doctors and surgeons, healing chiefly dislocations and broken bones",
+  },
+  {
+    head: "Blasius",
+    pos: "proper noun",
+    gloss: "Christian saint, Blasius: helps against throat ailments (Lasicius, Roman calendar, 3 Feb); in the Vosges also against the inflammatory effects of poison, la puce maligne, rabies and plague, and protects cattle, especially from throat-sickness (l’étranguillon)",
+  },
+  {
+    head: "Ambrosius",
+    pos: "proper noun",
+    gloss: "Ambrose of Milan, Church Father and saint, named in the litanies of the Roman Church",
+  },
+  {
+    head: "Anastasia",
+    pos: "proper noun",
+    gloss: "Christian saint, Anastasia, named in Usener’s list of saints invoked in the litanies of the Roman Church",
+  },
+  {
+    head: "Bartholomaeus",
+    pos: "proper noun",
+    gloss: "Christian saint, the apostle Bartholomew, named in Usener’s list of saints invoked in the litanies of the Roman Church",
+  },
+  {
+    head: "Bernardus",
+    pos: "proper noun",
+    gloss: "Christian saint, Bernard, named in Usener’s list of saints invoked in the litanies of the Roman Church",
+  },
+  {
+    head: "Caecilia",
+    pos: "proper noun",
+    gloss: "Christian saint, Cecilia, named in Usener’s list of saints invoked in the litanies of the Roman Church",
+  },
+  {
+    head: "Afra",
+    pos: "proper noun",
+    gloss: "Christian saint, Afra: in Lasicius she looks after prostitutes",
+  },
+  {
+    head: "Crispinus",
+    pos: "proper noun",
+    gloss: "Christian saint, Crispin: patron of cobblers (Lasicius)",
+  },
+  {
+    head: "Erasmus",
+    pos: "proper noun",
+    gloss: "Christian saint, Erasmus: helps against bellyache (Lasicius)",
+  },
+  {
+    head: "Eulogius",
+    pos: "proper noun",
+    gloss: "Christian saint, Eulogius: patron of smiths and protector of horses (Lasicius)",
+  },
+  {
+    head: "Eustachius",
+    pos: "proper noun",
+    gloss: "Christian saint, Eustace: patron of hunters (Lasicius)",
+  },
+  {
+    head: "Florianus",
+    pos: "proper noun",
+    gloss: "Christian saint, Florian: helps in a fire (Lasicius)",
+  },
+  {
+    head: "Abdon",
+    pos: "proper noun",
+    gloss: "Christian saint, Abdon (30 July): drives away fleas in the Vosges",
+  },
+  {
+    head: "Anianus",
+    pos: "proper noun",
+    gloss: "Christian saint, Anianus (17 Nov): helps against scabs in the Vosges",
+  },
+  {
+    head: "Deicolus",
+    pos: "proper noun",
+    gloss: "Christian saint, Deicolus, called Del in the Vosges (18 Jan): heals cramps",
+  },
+  {
+    head: "Eligius",
+    pos: "proper noun",
+    gloss: "Christian saint, Eligius (1 Dec): patron of farriers, heals horses in the Vosges",
+  },
+  {
+    head: "Eutropius",
+    pos: "proper noun",
+    gloss: "Christian saint, Eutropius (30 April): heals dropsy in the Vosges",
+  },
+  {
+    head: "Florentius",
+    pos: "proper noun",
+    gloss: "Christian saint, Florentius (31 Aug): helps against stomach cramps and colic in the Vosges",
+  },
+  {
+    head: "Bonosa",
+    pos: "proper noun",
+    gloss: "Christian saint, Bonosa (15 July): in the Roman calendar helps against smallpox",
+  },
+  {
+    head: "Emigdius",
+    pos: "proper noun",
+    gloss: "Christian saint, Emigdius (9 Aug): in the Roman calendar protects against earthquakes",
+  },
+  {
+    head: "Leskien",
+    pos: "proper noun",
+    gloss: "Leskien: scholar whose book ‘Bildung der nomina’ (formation of nouns) Usener cites for Lithuanian word formation",
+  },
+  {
+    head: "Grunau",
+    pos: "proper noun",
+    gloss: "Simon Grunau, author of a Prussian chronicle written 1517 to 1521 in Polish party interest, whose mask M. Toeppen tore off; Usener counts it among the forgeries and notes that he invented gods such as Wurschayto and Szwaybrotto",
+  },
+  {
+    head: "Malecki",
+    pos: "proper noun",
+    gloss: "Jan Malecki (Meletius or Menecius), pastor in Lyck from 1537 to at least 1567, whose short letter to Georg Sabinus was first printed in 1551; Usener’s siglum M cites him in Scriptores rerum Livonicarum II 389 f. and in Lasicius p. 53 f.",
+  },
+  {
+    head: "Laskowski",
+    pos: "proper noun",
+    gloss: "Jakob Laskowski, a Polish nobleman who between 1568 and 1572 inspected the conditions in the Żamaitenland as ‘revisor’ and later, at Lasicki’s wish, wrote up his notes on the gods there; the richest reports come from him; Usener’s siglum L",
+  },
+  {
+    head: "L’s",
+    pos: "abbreviation",
+    gloss: "Usener’s siglum L in the possessive: Laskowski’s report in Lasicius, De diis Samagitarum",
+  },
+  {
+    head: "Lasicius",
+    pos: "proper noun",
+    gloss: "Jan Lasicki, the Polish statesman who went over to the Reformed church, whose De diis Samagitarum libellus (first print Basel 1615) contains Laskowski’s report on the Żamaiten gods; in §8 Usener summarizes its list of the saints invoked by the Catholic people",
+  },
+  {
+    head: "Guagnini",
+    pos: "proper noun",
+    gloss: "Guagnini: the ‘literary freebooter’ through whom Lasicki could use some of Stryikowski",
+  },
+  {
+    head: "Lyck",
+    pos: "proper noun",
+    gloss: "Lyck: the town where Jan Malecki was pastor from 1537 to at least 1567",
+  },
+  {
+    head: "Mitau",
+    pos: "proper noun",
+    gloss: "Mitau: the town where Paul Einhorn was pastor and superintendent in the first half of the 17th century",
+  },
+  {
+    head: "Gumbinen",
+    pos: "proper noun",
+    gloss: "Gumbinen: a Prussian place near which, with Bisserkeim, a rather high stone in a pine wood was held holy, and money, clothes and wool were offered on it (Praetorius)",
+  },
+  {
+    head: "Heydekrug",
+    pos: "proper noun",
+    gloss: "Heydekrug: a Prussian place near which the village name Potrimpen keeps the memory of the god Potrimpus alive",
+  },
+  {
+    head: "Insterburg",
+    pos: "proper noun",
+    gloss: "Insterburg: a Prussian place near which the village name Potrempchen keeps the memory of the god Potrimpus alive",
+  },
+  {
+    head: "Nadrauen",
+    pos: "proper noun",
+    gloss: "Nadrauen (Nadrowia): the Old Prussian region in which Gabjauja was still worshipped in the 17th century, and in which Peter von Dusburg places Romow",
+  },
+  {
+    head: "Nesselmann",
+    pos: "proper noun",
+    gloss: "Nesselmann: scholar cited by Usener for the meanings of Lithuanian words, for instance nẽganda and valginu",
+  },
+  {
+    head: "Mielcke",
+    pos: "proper noun",
+    gloss: "Mielcke: a source whose spellings of Lithuanian god names Usener cites, for instance Girýstis, Melletėlė and Żembarys",
+  },
+  {
+    head: "JVoigt",
+    pos: "proper noun",
+    gloss: "Joh. Voigt, author of the Geschichte Preussens; in the Collatio of 1418 he read ‘Pacullum Patrimpe’, but the correct reading is Patollum Natrimpe",
+  },
+  {
+    head: "Jagić",
+    pos: "proper noun",
+    gloss: "V. Jagić, editor of the Archiv für slavische philologie (Berlin, 1876 ff.), which Usener cites as A",
+  },
+  {
+    head: "Krek",
+    pos: "proper noun",
+    gloss: "Krek: scholar whose Einleitung in die slavische Litteraturgeschichte Usener cites for Lada being a refrain in songs",
+  },
+  {
+    head: "Narbutt",
+    pos: "proper noun",
+    gloss: "Narbutt: author of a Mitologia Litewska, which Usener leaves out of account",
+  },
+  {
+    head: "JGrimm",
+    pos: "proper noun",
+    gloss: "J. Grimm: Jacob Grimm, whose Kleinere Schriften Usener cites on the antiquity of the god Perkuns",
+  },
+  {
+    head: "HWIssendorff",
+    pos: "proper noun",
+    gloss: "H. Wissendorff, who wrote on Latvian mythology in the Revue des traditions populaires (1892, 1893); he tries to show Usching a light god",
+  },
+  {
+    head: "Hiärn",
+    pos: "proper noun",
+    gloss: "Hiärn: author cited for the cult of the house snake in the Monumenta Livoniae antiquae 1, 37",
+  },
+  {
+    head: "Malalas",
+    pos: "proper noun",
+    gloss: "Malalas: the chronicle of Malalas, cited in its Russian adaptation of 1261 (Wolter) for the Lithuanian god names Teljawelik and Żevoruna",
+  },
+  {
+    head: "Lituanica",
+    pos: "proper noun",
+    gloss: "Lituanica: Schleicher’s work in the Wiener sitzungsberichte 1853, vol. XI, 76 ff., cited as Sl",
+  },
+  {
+    head: "Ioh",
+    pos: "abbreviation",
+    gloss: "Ioh.: abbreviation of Iohannes, as in ‘Ioh. Lasicii Poloni de diis Samagitarum libellus’",
+  },
+  {
+    head: "Math",
+    pos: "abbreviation",
+    gloss: "Math.: abbreviated first name of Stryikowski, ‘Math. Stryikowski’, canonicus in the Żamaitenland, whose Polish chronicle appeared in 1582",
+  },
+  {
+    head: "Liv",
+    pos: "abbreviation",
+    gloss: "Liv.: abbreviation of Livland (Livonia), as in the title Scriptores rerum Livonicarum, which collects chronicles from ‘Liv-, Ehst- und Kurland’ (Livonia, Estonia and Courland)",
+  },
+  {
+    head: "Leipz",
+    pos: "abbreviation",
+    gloss: "Leipz.: abbreviation of Leipzig, in ‘Riga u. Leipz. 1848’, the place of publication of Scriptores rerum Livonicarum II",
+  },
+  {
+    head: "Indogerm",
+    pos: "abbreviation",
+    gloss: "Indogerm.: abbreviation of Indogermanische, as in Hirt, Indogerm. forsch. (Indogermanische Forschungen) 1, 480 f.",
+  },
+  {
+    head: "königsb",
+    pos: "abbreviation",
+    gloss: "königsb.: abbreviation of königsberger, ‘of Königsberg’, as in ‘königsb. archivs’, the Königsberg archive",
+  },
+  {
+    head: "Lit.-d.",
+    pos: "abbreviation",
+    gloss: "Lit.-d.: abbreviation of litauisch-deutsch, as in Kurschat’s Lit.-d. wtb., the Lithuanian–German dictionary",
+  },
+  {
+    head: "livländisch",
+    pos: "adjective",
+    gloss: "German: Livonian, of Livland",
+  },
+  {
+    head: "gottchen",
+    pos: "noun",
+    gloss: "German: ‘little god’; the Lithuanian diminutive deiváitis, ‘little god’, served to denote Perkuns",
+  },
+  {
+    head: "haselruthe",
+    pos: "noun",
+    gloss: "German: hazel rod",
+  },
+  {
+    head: "gartenmutter",
+    pos: "noun",
+    gloss: "German: ‘garden mother’, the Latvian garden goddess Dárſa mâte (‘Daarsa maat, garden mother’)",
+  },
+  {
+    head: "Georgstage",
+    pos: "noun",
+    gloss: "German: St George’s day (23 April), on which the sacrifice to Pergubrius is offered",
+  },
+  {
+    head: "getrayds",
+    pos: "noun",
+    gloss: "German (old spelling): grain, as in Brodowski’s ‘Zemes pati, goddess of grain’",
+  },
+  {
+    head: "Laumeabend",
+    pos: "noun",
+    gloss: "German: ‘Laume evening’, Thursday evening, Laumiũ vákars, when the Laumės appear and one must not spin or work",
+  },
+  {
+    head: "liebesgram",
+    pos: "noun",
+    gloss: "German: lovesickness; St Sabina heals all pains, especially lovesickness",
+  },
+  {
+    head: "Nodotus",
+    pos: "proper noun",
+    gloss: "Roman god (indigitamenta) of the formation of knots on the stalks of grain, with Nodutis",
+  },
+  {
+    head: "Hostilina",
+    pos: "proper noun",
+    gloss: "Roman god (indigitamenta) of the even growth of the ears",
+  },
+  {
+    head: "Lactans",
+    pos: "proper noun",
+    gloss: "Roman god (indigitamenta) of the formation of the grains while they are still milky (lactescentia frumenta), also called Lacturnus",
+  },
+  {
+    head: "Mellonia",
+    pos: "proper noun",
+    gloss: "Roman goddess (indigitamenta) of honey and the beehive",
+  },
+  {
+    head: "Numa",
+    pos: "proper noun",
+    gloss: "Numa, the early Roman king, since whom, according to Pliny, nat. hist. 18, 8, Seia and Segetia were worshipped",
+  },
+  {
+    head: "Grassmann",
+    pos: "proper noun",
+    gloss: "Grassmann: scholar who took the Roman indigitamenta gods for feeble afterbirths of a folk religion stunted in its development",
+  },
+  {
+    head: "Iohannes",
+    pos: "proper noun",
+    gloss: "John: St John the Baptist or St John the Evangelist; in Usener’s lists of saints the Evangelist protects against poisoning, the Baptist (24 June) heals eye ailments and guards the herds, and John and Paul protect the seed",
+  },
+  {
+    head: "Laurentius",
+    pos: "proper noun",
+    gloss: "Christian saint Lawrence, who helps against shoulder pains (Lasicius) and heals burns (Vosges, 10 August)",
+  },
+  {
+    head: "Matthaeus",
+    pos: "proper noun",
+    gloss: "Christian saint Matthew the apostle; also the first name of Matthaeus Praetorius (lived about 1635 to 1707), author of the Deliciae Prussicae",
+  },
+  {
+    head: "Gregorius",
+    pos: "proper noun",
+    gloss: "Christian saint Gregory, patron saint of the pupils (Lasicius)",
+  },
+  {
+    head: "Martinus",
+    pos: "proper noun",
+    gloss: "Christian saint Martin, who preserves from want and poverty (Lasicius)",
+  },
+  {
+    head: "Gervasius",
+    pos: "proper noun",
+    gloss: "Christian martyr Gervasius, named with Protasius among the saints invoked in the litanies of the Roman Church",
+  },
+  {
+    head: "Ioseph",
+    pos: "proper noun",
+    gloss: "Christian saint Joseph, named among the saints invoked in the litanies of the Roman Church",
+  },
+  {
+    head: "Languit",
+    pos: "proper noun",
+    gloss: "In the Vosges, a popular ‘saint’ placed beside St Vitus, together with Mort",
+  },
+  {
+    head: "Mort",
+    pos: "proper noun",
+    gloss: "In the Vosges, a popular ‘saint’ placed beside St Vitus, together with Languit",
+  },
+  {
+    head: "Gallus",
+    pos: "proper noun",
+    gloss: "Gallus, Latin name: in Rohde the elegiac poet Cornelius Gallus; in Lasicius’ list of saints St Gall, who protects the geese",
+  },
+  {
+    head: "Georgius",
+    pos: "proper noun",
+    gloss: "Christian saint George, invoked to protect the cattle at the first driving out (Praetorius)",
+  },
+  {
+    head: "Gertrudis",
+    pos: "proper noun",
+    gloss: "Christian saint Gertrude, who drives the mice from the distaff (Lasicius)",
+  },
+  {
+    head: "Goar",
+    pos: "proper noun",
+    gloss: "Christian saint Goar, patron of the potters (Lasicius)",
+  },
+  {
+    head: "Gutmannus",
+    pos: "proper noun",
+    gloss: "Christian saint Gutmannus, of the tailors (Lasicius)",
+  },
+  {
+    head: "Ita",
+    pos: "proper noun",
+    gloss: "Christian saint Ita, who helps against headache (Lasicius)",
+  },
+  {
+    head: "Jodocus",
+    pos: "proper noun",
+    gloss: "Christian saint Jodocus, who helps against grain blight (Lasicius)",
+  },
+  {
+    head: "Margarita",
+    pos: "proper noun",
+    gloss: "Christian saint Margaret, who helps in childbirth (Lasicius)",
+  },
+  {
+    head: "Otilia",
+    pos: "proper noun",
+    gloss: "Christian saint Odilia, who helps with eye ailments (Lasicius)",
+  },
+  {
+    head: "Hilarius",
+    pos: "proper noun",
+    gloss: "Christian saint Hilary (14 January), who protects the cattle and keeps them from contagion (Vosges)",
+  },
+  {
+    head: "Hubertus",
+    pos: "proper noun",
+    gloss: "Christian saint Hubert (3 November), patron of the hunters, who heals the bite of mad dogs (Vosges)",
+  },
+  {
+    head: "Idoux",
+    pos: "proper noun",
+    gloss: "Christian saint Hildulfus (3 September), in popular speech Idoux, patron of fools and idiots (Vosges)",
+  },
+  {
+    head: "Ivo",
+    pos: "proper noun",
+    gloss: "Christian saint Ivo (19 May), patron of the advocates (Vosges)",
+  },
+  {
+    head: "Lambertus",
+    pos: "proper noun",
+    gloss: "Christian saint Lambert (17 September), who prevents the frost from harming the millet (Vosges)",
+  },
+  {
+    head: "liens",
+    pos: "noun",
+    gloss: "French: ‘bonds’, in Pierre-ès-liens, Petrus in uinculis (1 August), who spellbinds the thieves and forces them to return the stolen goods (Vosges)",
+  },
+  {
+    head: "Guérin",
+    pos: "proper noun",
+    gloss: "Quirinus in popular speech (4 June), Christian saint who protects the herds from contagious diseases and heals rabies (Vosges)",
+  },
+  {
+    head: "Golbert",
+    pos: "proper noun",
+    gloss: "Valbertus in popular speech (2 May), Christian saint who heals a kind of gout and swellings (Vosges)",
+  },
+  {
+    head: "Liborius",
+    pos: "proper noun",
+    gloss: "Christian saint Liborius (23 July), who relieves stone ailments (Roman church calendar)",
+  },
+  {
+    head: "Maurus",
+    pos: "proper noun",
+    gloss: "Christian saint Maurus (15 January), who heals hip pain and rheumatism (Roman church calendar)",
+  },
+  {
+    head: "Plotelscii",
+    pos: "proper noun",
+    gloss: "Latin genitive: in Lasicius ‘agri Plotelscii’, the district of which Kirnis is the special protecting god",
+  },
+  {
+    head: "Pollux",
+    pos: "proper noun",
+    gloss: "Pollux, one of the divine twins Castor and Pollux, with whom the Prussian Agenda of 1530 equates Bardoayts",
+  },
+  {
+    head: "Saturnus",
+    pos: "proper noun",
+    gloss: "Saturn, the Roman god, whom the Prussian Agenda of 1530 equates with Occopirmus",
+  },
+  {
+    head: "Silvanus",
+    pos: "proper noun",
+    gloss: "Silvanus, the Roman god of woods; Usener gives Girýstis, the Lithuanian forest god, as Silvanus",
+  },
+  {
+    head: "Stryikowski",
+    pos: "proper noun",
+    gloss: "Math. Stryikowski, a canon in Żamaitenland, whose Polish chronicle appeared in 1582; Usener cites it for many Lithuanian god names, by the pages of Mannhardt’s edition (Mh 106)",
+  },
+  {
+    head: "Rostowski",
+    pos: "proper noun",
+    gloss: "The Jesuit Rostowski, who has from the acts of his order reports on Lithuanian cults (oak and linden offerings, the Lar Dimstipa, the sacred fire of Perkuns); Usener cites him through Brückner (A 9, 33. 35)",
+  },
+  {
+    head: "Veckenstedt",
+    pos: "proper noun",
+    gloss: "Edmund Veckenstedt, editor of Die Mythen, Sagen und Legenden der Żamaiten (2 vols., Heidelberg 1883); Usener notes that he learned how hard it is to get reliable reports of folk tradition from half-educated informants, and cites Bezzenberger’s explanations printed in the book (2, 241. 254)",
+  },
+  {
+    head: "Wolter",
+    pos: "proper noun",
+    gloss: "E. Wolter, whose articles in the Archiv für slavische Philologie Usener cites for the Russian Malalas version with Lithuanian gods (A 9, 638) and for the Latvian līgo call to the sun (A 7, 629 ff.)",
+  },
+  {
+    head: "Schleicher",
+    pos: "proper noun",
+    gloss: "Schleicher, whom Usener names among those who treated Lithuanian god names scientifically and with deeper knowledge of the language; his Berichte aus Litauen (Sb) and Lituanica (Sl) appeared in the Vienna Sitzungsberichte",
+  },
+  {
+    head: "Pierson",
+    pos: "proper noun",
+    gloss: "W. Pierson, who made the extract from Praetorius’ manuscript, Deliciae Prussicae oder Preussische schaubühne (Berlin 1871), that Usener cites as P",
+  },
+  {
+    head: "Perlbach",
+    pos: "proper noun",
+    gloss: "Perlbach, who with others edited Simon Grunau’s Preussische Chronik (Leipzig 1876 ff.); Usener cites his notes to Grunau",
+  },
+  {
+    head: "Schwenck",
+    pos: "proper noun",
+    gloss: "Schwenck, named by Usener with Töppen and Bender among those who discussed the Lithuanian god names mostly in a dilettantish way",
+  },
+  {
+    head: "Solmsen",
+    pos: "proper noun",
+    gloss: "Felix Solmsen, Usener’s colleague, who readily gave him linguistic help for his Lithuanian list",
+  },
+  {
+    head: "Rhesa",
+    pos: "proper noun",
+    gloss: "Rhesa, whose edition of the Dainos (p. 316) Usener cites for popular sayings such as ‘Perkúnas griáuja’, Perkúnas thunders",
+  },
+  {
+    head: "Weinhold",
+    pos: "proper noun",
+    gloss: "Weinhold, whose paper in the Sitzungsberichte of the Berlin Academy 1891, p. 549, Usener cites for the kriwũlė, the crooked staff with which a village is summoned",
+  },
+  {
+    head: "Rückert",
+    pos: "proper noun",
+    gloss: "Rückert, whose Gedichte (book III, section 7) have ‘mother sun’ speak to her escaped children, the seven planets",
+  },
+  {
+    head: "Wissendorff",
+    pos: "proper noun",
+    gloss: "H. Wissendorff, who in the Revue des traditions populaires 1893 finds Latvian auka ‘storm’ in the first element of the god name Occopirmus",
+  },
+  {
+    head: "Ullmann",
+    pos: "proper noun",
+    gloss: "Ullmann, compiler of a Latvian lexicon, which Usener cites for leetõns and leetuwens, ‘nightmare demon’",
+  },
+  {
+    head: "Sauvé",
+    pos: "proper noun",
+    gloss: "L. F. Sauvé, author of Le folk-lore des Hautes-Vosges (Paris 1889), the source of Usener’s list of saints in the French Vosges",
+  },
+  {
+    head: "Preller",
+    pos: "proper noun",
+    gloss: "Ludwig Preller, German classical scholar, author of the Römische Mythologie (revised by H. Jordan) that Usener cites",
+  },
+  {
+    head: "Pictor",
+    pos: "proper noun",
+    gloss: "Fabius Pictor, on whose authority twelve gods besides Tellus and Ceres were to be invoked by the flamen at the field sacrifice",
+  },
+  {
+    head: "Varro",
+    pos: "proper noun",
+    gloss: "Marcus Terentius Varro, Roman scholar, whose Antiquitates rerum diuinarum drew on the pontifical indigitamenta",
+  },
+  {
+    head: "varronisch",
+    pos: "adjective",
+    gloss: "German: Varronian, from Varro; ‘die Varronische überlieferung’ is the tradition through Varro that supplements the list of gods",
+  },
+  {
+    head: "Polentz",
+    pos: "proper noun",
+    gloss: "Georg Polentz, one of the two bishops who in the preface to the Prussian Kirchenagende of 1530 name gods compared with Roman ones",
+  },
+  {
+    head: "Speratus",
+    pos: "proper noun",
+    gloss: "Paulus Speratus, one of the two bishops who in the preface to the Prussian church agenda (order of service) of 1530 name gods compared with Roman ones",
+  },
+  {
+    head: "Sabinus",
+    pos: "proper noun",
+    gloss: "Georg Sabinus, to whom Malecki’s short letter, first printed in 1551, is addressed",
+  },
+  {
+    head: "Sim",
+    pos: "abbreviation",
+    gloss: "Abbreviation of Simon, in ‘Sim. Grunau’, Simon Grunau",
+  },
+  {
+    head: "Scrr.",
+    pos: "abbreviation",
+    gloss: "Abbreviation of Scriptores (‘writers’), as in Scrr. rer. Pruss., the Scriptores rerum Prussicarum",
+  },
+  {
+    head: "Pruss",
+    pos: "abbreviation",
+    gloss: "Abbreviation of Prussicarum, ‘Prussian’, in Scrr. rer. Pruss., Scriptores rerum Prussicarum",
+  },
+  {
+    head: "Pyth.",
+    pos: "abbreviation",
+    gloss: "Abbreviation of Pindar’s Pythian Odes, which Usener cites (Pyth. 4, 213) for πότνια ὀξυτάτων βελέων",
+  },
+  {
+    head: "Thuk.",
+    pos: "abbreviation",
+    gloss: "Abbreviation of Thukydides (Thucydides), cited (1, 136) for the suppliant who puts himself under the protection of the gods of the hearth",
+  },
+  {
+    head: "Pseud",
+    pos: "abbreviation",
+    gloss: "Abbreviation of Pseudolus, the comedy of Plautus, cited (178, 190) for ‘annuos penus’ and ‘frumentum’",
+  },
+  {
+    head: "Plautus",
+    pos: "proper noun",
+    gloss: "Plautus, Roman comic poet",
+  },
+  {
+    head: "Parjányas",
+    pos: "proper noun",
+    gloss: "Indic name of the thunder god, which Usener sets beside Old Norse Fjǫrgynn and Slavic Perun as kin of Perkúnas",
+  },
+  {
+    head: "Prajāpati",
+    pos: "proper noun",
+    gloss: "Sanskrit divine name, which Usener names with Brahmaṇaspati as a late product of reflection, like the Lithuanian compounds in -patis",
+  },
+  {
+    head: "Rigaer",
+    pos: "adjective",
+    gloss: "German: of Riga; the Riga provincial statutes of 1428 attest the Latvian worship of the thunder god (‘a tonitruo quod deum suum appellant’)",
+  },
+  {
+    head: "Rudschen",
+    pos: "proper noun",
+    gloss: "Place named in an official report of 1657 about a holy oak ‘between Bojargallen and Rudschen’, to which Lithuanians made pilgrimages",
+  },
+  {
+    head: "Zosim",
+    pos: "proper noun",
+    gloss: "Name by which, according to Lasicius, the Russians call the bee god Babilos",
+  },
+  {
+    head: "Wehlau",
+    pos: "proper noun",
+    gloss: "Place near which, according to the archivist Dr. Joachim (quoted by Usener), lies the village Podollen",
+  },
+  {
+    head: "Podollen",
+    pos: "proper noun",
+    gloss: "Village near Wehlau, cited by Usener beside the place name Patollen, Potollen near Domnau, in connection with the god Patollum",
+  },
+  {
+    head: "Samogitien",
+    pos: "proper noun",
+    gloss: "German name of Samogitia, the Lithuanian lowland of the Żamaiten (Usener’s ‘Samogitien’), where the vė̃lės are ghostly figures of the dead",
+  },
+  {
+    head: "żamaitenlands",
+    pos: "proper noun",
+    gloss: "Genitive of Żamaitenland, Samogitia (Usener’s spelling), whose conditions Laskowski examined as ‘revisor’ between 1568 and 1572",
+  },
+  {
+    head: "sturmwind",
+    pos: "noun",
+    gloss: "German: storm wind; áudra is ‘storm wind, storm flood’",
+  },
+  {
+    head: "reisegott",
+    pos: "noun",
+    gloss: "German: god of travel, as Brodowski’s Czużė is called",
+  },
+  {
+    head: "todesgöttin",
+    pos: "noun",
+    gloss: "German: goddess of death, as Giltinė is called",
+  },
+  {
+    head: "viehgöttin",
+    pos: "noun",
+    gloss: "German: cattle goddess, as Lůpa mâte, the Latvian ‘Lopemaat’, is called",
+  },
+  {
+    head: "waldkulte",
+    pos: "noun",
+    gloss: "German: forest cults; ‘Feld- u. waldkulte’ is cited after Mh 163 for the grove consecrated to Mâjas kungs",
+  },
+  {
+    head: "taufact",
+    pos: "noun",
+    gloss: "German: baptism, the act of baptism (modern Taufakt), at which Żemyna is offered to (Praetorius)",
+  },
+  {
+    head: "todtencult",
+    pos: "noun",
+    gloss: "German: cult of the dead (modern Totenkult), in which Żemyna is offered to (Praetorius)",
+  },
+  {
+    head: "stäupung",
+    pos: "noun",
+    gloss: "German: flogging, whipping; in the bath, with a leafy birch rod",
+  },
+  {
+    head: "provinzialblätter",
+    pos: "noun",
+    gloss: "German: provincial papers; ‘N. Preuss. provinzialblätter’ is the Neue Preussische Provinzialblätter, cited (1846) for the official report on the plague goddess Diedeweytte",
+  },
+  {
+    head: "Padua",
+    pos: "proper noun",
+    gloss: "Italian city: Antonius von Padua (13 June) helps find lost things again (Vosges, after Sauvé)",
+  },
+  {
+    head: "Vallombrosa",
+    pos: "proper noun",
+    gloss: "Vallombrosa: Torellus, ‘hermit of Vallombrosa’ (16 March), protects women in childbirth (Roman calendar)",
+  },
+  {
+    head: "Romanum",
+    pos: "adjective",
+    gloss: "Latin: Roman; in ‘Martyrologium Romanum’, the Roman martyrology, to which Usener cannot trace the Norman saint Pâti",
+  },
+  {
+    head: "Sebastianus",
+    pos: "proper noun",
+    gloss: "Christian saint: in Lasicius drives away the plague; in the Vosges (20 Jan) patron of marksmen and protector of cattle, hardly named now; in the Roman calendar (20 Jan) protects against the plague",
+  },
+  {
+    head: "Vincentius",
+    pos: "proper noun",
+    gloss: "Christian saint: in Lasicius brings back what is lost; also in the litany list of saints",
+  },
+  {
+    head: "Urbanus",
+    pos: "proper noun",
+    gloss: "Christian saint: in Lasicius cares for wine; in the Vosges (25 May) protects against hoarfrost and night frost, his name now almost forgotten",
+  },
+  {
+    head: "Valentinus",
+    pos: "proper noun",
+    gloss: "Christian saint: in Lasicius heals epilepsy; in the Vosges (14 Feb) the saint of lovers",
+  },
+  {
+    head: "Protasius",
+    pos: "proper noun",
+    gloss: "Christian saint: martyr named with Gervasius in the litany list of saints",
+  },
+  {
+    head: "Thaddaeus",
+    pos: "proper noun",
+    gloss: "Christian saint: apostle in the litany list of saints",
+  },
+  {
+    head: "Vit",
+    pos: "proper noun",
+    gloss: "Christian saint: Vitus, to whom in the Vosges people have set Languit and Mort at his side",
+  },
+  {
+    head: "Pâti",
+    pos: "proper noun",
+    gloss: "Christian saint of Normandy: s. Pâti heals rheumatism; Usener cannot trace him to a saint of the Martyrologium Romanum",
+  },
+  {
+    head: "Pelagius",
+    pos: "proper noun",
+    gloss: "Christian saint: in Lasicius protects the cattle",
+  },
+  {
+    head: "Petronella",
+    pos: "proper noun",
+    gloss: "Christian saint: in Lasicius helps against fever",
+  },
+  {
+    head: "Romanus",
+    pos: "proper noun",
+    gloss: "Christian saint: in Lasicius heals the possessed",
+  },
+  {
+    head: "Vendelinus",
+    pos: "proper noun",
+    gloss: "Christian saint: in Lasicius cares for the sheep",
+  },
+  {
+    head: "Prix",
+    pos: "proper noun",
+    gloss: "Christian saint: in the Vosges s. Prix (24 Jan) is, like Lambertus, favourable to millet",
+  },
+  {
+    head: "Theobald",
+    pos: "proper noun",
+    gloss: "Christian saint: in the Vosges Theobald (Thibaud, 1 July) heals ‘the rose’, an ailment",
+  },
+  {
+    head: "Valbertus",
+    pos: "proper noun",
+    gloss: "Christian saint: in the Vosges Valbertus (called Golbert, 2 May) heals a kind of gout and swellings",
+  },
+  {
+    head: "Romana",
+    pos: "proper noun",
+    gloss: "Christian saint: Francisca Romana (9 March) heals inflammations of the breast (Roman calendar)",
+  },
+  {
+    head: "Piccolomini",
+    pos: "proper noun",
+    gloss: "Christian saint: Joachim Piccolomini (16 April) stills cramps (Roman calendar)",
+  },
+  {
+    head: "Torellus",
+    pos: "proper noun",
+    gloss: "Christian saint: Torellus, hermit of Vallombrosa (16 March), protects women in childbirth (Roman calendar)",
+  },
+  {
+    head: "Trophimus",
+    pos: "proper noun",
+    gloss: "Christian saint: Trophimus (29 Dec) heals podagra and chiragra (Roman calendar)",
+  },
+  {
+    head: "Quirinus",
+    pos: "proper noun",
+    gloss: "Christian saint: in the Vosges Quirinus (in popular speech Guérin, 4 June) protects the herds from infectious diseases and heals rabies",
+  },
+  {
+    head: "Proserpina",
+    pos: "proper noun",
+    gloss: "Roman goddess (indigitamenta) of the germination and breaking forth of the seed; Usener says she must have been more than a shadowy name in older times if she could fuse with Greek Persephone",
+  },
+  {
+    head: "Seia",
+    pos: "proper noun",
+    gloss: "Roman goddess (indigitamenta) of the sown grain under the earth; Pliny names her with Segetia among the gods honoured since Numa whose images stood in the circus",
+  },
+  {
+    head: "Segetia",
+    pos: "proper noun",
+    gloss: "Roman goddess (indigitamenta), named by Pliny with Seia among the gods honoured since Numa whose images stood in the circus; a coin of Salonina shows her standing in a temple",
+  },
+  {
+    head: "Segesta",
+    pos: "proper noun",
+    gloss: "Roman goddess (indigitamenta) of the growth of the seed",
+  },
+  {
+    head: "Volutina",
+    pos: "proper noun",
+    gloss: "Roman goddess (indigitamenta) of the development of the still closed flower spikes of the grain",
+  },
+  {
+    head: "Patelena",
+    pos: "proper noun",
+    gloss: "Roman goddess (indigitamenta) of the opening of the flower spikes and the sprouting of the ear",
+  },
+  {
+    head: "Pomonus",
+    pos: "proper noun",
+    gloss: "Roman god (indigitamenta) of tree culture, with Pomona, who had a sanctuary near Rome and a special flamen",
+  },
+  {
+    head: "Runcina",
+    pos: "proper noun",
+    gloss: "Roman goddess (indigitamenta), named beside the Subruncinator, the god of the grubbing out of weeds",
+  },
+  {
+    head: "Sterculinius",
+    pos: "proper noun",
+    gloss: "Roman god (indigitamenta) of the manuring of the field (Servius: ‘a stercoratione Sterculinius’), also called Sterces, Stercutus, Sterculus or Sterculius",
+  },
+  {
+    head: "Terensis",
+    pos: "proper noun",
+    gloss: "Roman goddess (indigitamenta) of the threshing on the threshing floor, perhaps once paired with a god Terentius; Arnobius has an old corruption ‘noduterensis’ from Nodutus Terensis (Usener’s note)",
+  },
+  {
+    head: "Tutulina",
+    pos: "proper noun",
+    gloss: "Roman goddess (indigitamenta) of the keeping of the stored grain, also Tutilina; Tertullian names Tutulina with Messia as an addition to the gods in the circus",
+  },
+  {
+    head: "Salonina",
+    pos: "proper noun",
+    gloss: "Salonina, on whose coin Segetia is shown standing in a temple",
+  },
+  {
+    head: "porcae",
+    pos: "noun, plural",
+    gloss: "Latin: field ridges, the raised beds of the ploughed field, thrown up at the third and final ploughing, when the furrows (lirae) are drawn",
+  },
+  {
+    head: "Potollen",
+    pos: "proper noun",
+    gloss: "Place name Patollen, Potollen near Domnau, where an Augustinian monastery of the Holy Trinity, founded by the Bishop of Ermland about 1385, once stood; the name occurs until 1465 and the place is now called Gr. Waldeck; Archivrath Joachim recalls it for the god Patollum",
+  },
+  {
+    head: "Wassergöttin",
+    pos: "noun",
+    gloss: "German: water goddess, as Údens mâte is called",
+  },
+  {
+    head: "Silvius",
+    pos: "proper noun",
+    gloss: "Aeneas Silvius, who at Basel had Jerome of Prague tell him of the Lithuanian pagans in his Historia de Europa (c. XXVI); he reports the serpent cult",
   },
   // Droysen's Greek world: peoples, places, persons and terms
   {

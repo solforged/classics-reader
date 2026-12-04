@@ -1,7 +1,7 @@
 // German scholarship on antiquity: founding works of nineteenth-century classical scholarship in German beside new
 // English translations. Its collections are Theodor Mommsen's Römisches Staatsrecht (3rd ed., 1887), from the prefaces
 // through the opening chapters of Die Magistratur, Erwin Rohde's Der griechische Roman und seine Vorläufer (1876), its
-// preface, introduction and four parts, Hermann Usener's Götternamen (1896), its preface and first five sections, and
+// preface, introduction and four parts, Hermann Usener's Götternamen (1896), its preface and first eight sections, and
 // Johann Gustav Droysen's Geschichte des Hellenismus (2nd ed., 1877), from the preface through the first two books of
 // the Geschichte Alexanders des Großen.
 import type { ReaderSite, WorkInfo } from "../../src/sites/types";
@@ -155,8 +155,10 @@ export const site: ReaderSite = {
         "<i>Götternamen</i> (1896) asks how peoples came to have gods with names of their own, and finds the answer " +
         "in language: the gods of a single moment and the special gods of a single activity came before the personal " +
         "gods, and a god’s name became a proper name once its meaning was no longer understood. The book has no English " +
-        "translation. Included here are the preface and the first five sections: word and concept, and how the names of " +
-        "gods multiply by formal and conceptual proliferation and by renewal of the concept.",
+        "translation. Included here are the preface and the first eight sections: word and concept; how the names of " +
+        "gods multiply by formal and conceptual proliferation and by renewal of the concept; names of gods whose meaning " +
+        "is still transparent, the special gods of the Roman indigitamenta; the Lithuanian gods, with Usener’s " +
+        "alphabetical list of them; and the Christian saints of popular belief.",
       notes: {
         credit: "Usener’s footnote, in his German and in English.",
         introLabel: "About this text",
@@ -562,6 +564,28 @@ export const site: ReaderSite = {
       summary: "Section 5: a concept that has faded in an old name is renewed in a new one of the same meaning: the " +
         "‘all-illuminator’, the ‘all-seer’, names in παν-, Sanskrit sam- and Greek ἐν (Ἔνδιος), homonyms and synonyms.",
     }, "pp. 56–73"),
+    usenerSection({
+      slug: "goetternamen-durchsichtige-goetternamen",
+      title: "Begrifflich durchsichtige götternamen",
+      english: "Conceptually Transparent Names of Gods",
+      summary: "Section 6: names of gods whose meaning was still understood, the special gods each assigned to a single " +
+        "act, and the indigitamenta of Roman religion, which list them by the stages of ploughing, sowing and birth.",
+    }, "pp. 73–79"),
+    usenerSection({
+      slug: "goetternamen-litauische-goetter",
+      title: "Litauische götter",
+      english: "Lithuanian Gods",
+      summary: "Section 7: the history and sources of the old Lithuanian religion, Usener’s alphabetical list of the " +
+        "Lithuanian gods and of the Latvian ones, what kind of gods they were, a survey of them, and how their names " +
+        "are formed.",
+    }, "pp. 79–115"),
+    usenerSection({
+      slug: "goetternamen-heilige",
+      title: "Die christlichen heiligen des volksglaubens",
+      english: "The Christian Saints of Popular Belief",
+      summary: "Section 8: how the saints of the Catholic litanies took the place of the old special gods, each called " +
+        "on against one ill or for one task, with an alphabetical list of saints and their patronages.",
+    }, "pp. 116–122"),
     {
       slug: "hellenismus-vorwort",
       abbr: "Hell.² I Vorw.",
