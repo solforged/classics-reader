@@ -205,24 +205,39 @@ function emitProgress(progress: InstallProgress): void {
   self.postMessage({ event: "progress", progress } satisfies RpcResponse);
 }
 
+/**
+ * Pipes bytes through a (de)compression stream by writing them straight to it, where a `Blob` source would copy them
+ * first. A failure errors the readable side, which `arrayBuffer()` rethrows; the writer's copy of it is dropped.
+ */
+async function transformBytes(bytes: Uint8Array, stream: CompressionStream | DecompressionStream): Promise<Uint8Array> {
+  const writer = stream.writable.getWriter();
+  writer.write(bytes as Uint8Array<ArrayBuffer>).then(() => writer.close()).catch(() => {});
+  return new Uint8Array(await new Response(stream.readable).arrayBuffer());
+}
+
+// Compression streams settle on microtasks, so a hydration would otherwise hold the worker's task queue for its whole
+// run and stall the next pack's download (installPacks) until it ends. A MessageChannel round trip yields one task
+// without setTimeout's nested-timer clamp.
+const yieldChannel = new MessageChannel();
+const yieldWaiters: (() => void)[] = [];
+yieldChannel.port1.onmessage = () => yieldWaiters.shift()?.();
+
+/** Compresses one dictionary/paradigm block during an install, first letting queued tasks (download reads) run. */
 async function deflateRaw(raw: Uint8Array): Promise<Uint8Array> {
-  const copy = new Uint8Array(raw);
-  const stream = new Blob([copy]).stream().pipeThrough(new CompressionStream("deflate-raw"));
-  return new Uint8Array(await new Response(stream).arrayBuffer());
+  const { promise, resolve } = Promise.withResolvers<void>();
+  yieldWaiters.push(resolve);
+  yieldChannel.port2.postMessage(null);
+  await promise;
+  return transformBytes(raw, new CompressionStream("deflate-raw"));
 }
 
 async function inflateRaw(compressed: Uint8Array): Promise<Uint8Array> {
-  const copy = new Uint8Array(compressed);
-  const stream = new Blob([copy]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
-  return new Uint8Array(await new Response(stream).arrayBuffer());
+  return transformBytes(compressed, new DecompressionStream("deflate-raw"));
 }
 
 async function sha256Hex(data: Uint8Array): Promise<string | null> {
   if (!globalThis.crypto?.subtle) return null;
-  const buf = data.buffer instanceof ArrayBuffer && data.byteOffset === 0 && data.byteLength === data.buffer.byteLength
-    ? data.buffer
-    : new Uint8Array(data).buffer;
-  const digest = await crypto.subtle.digest("SHA-256", buf);
+  const digest = await crypto.subtle.digest("SHA-256", data as Uint8Array<ArrayBuffer>);
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
@@ -875,39 +890,39 @@ class PackHttpError extends Error {
   }
 }
 
-function fetchWithProgress(url: string, file: string, expectedTotal: number): Promise<Uint8Array> {
-  return fetch(url).then(async (res) => {
-    if (!res.ok) throw new PackHttpError(res.status, url);
-    const total = Number(res.headers.get("content-length")) || expectedTotal;
-    if (!res.body) {
-      const buf = new Uint8Array(await res.arrayBuffer());
-      emitProgress({ file, phase: "download", loaded: buf.byteLength, total: buf.byteLength });
-      return buf;
+/** Reads a response straight into a buffer sized from the catalog, growing it only if the server sends more. */
+async function fetchWithProgress(url: string, file: string, expectedTotal: number, signal: AbortSignal): Promise<Uint8Array> {
+  const res = await fetch(url, { signal });
+  if (!res.ok) throw new PackHttpError(res.status, url);
+  const total = expectedTotal || Number(res.headers.get("content-length")) || 0;
+  if (!res.body) {
+    const buf = new Uint8Array(await res.arrayBuffer());
+    emitProgress({ file, phase: "download", loaded: buf.byteLength, total: buf.byteLength });
+    return buf;
+  }
+  const reader = res.body.getReader();
+  let out = new Uint8Array(total);
+  let loaded = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (loaded + value.byteLength > out.byteLength) {
+      const grown = new Uint8Array(Math.max(out.byteLength * 2, loaded + value.byteLength));
+      grown.set(out.subarray(0, loaded));
+      out = grown;
     }
-    const reader = res.body.getReader();
-    const chunks: Uint8Array[] = [];
-    let loaded = 0;
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      chunks.push(value);
-      loaded += value.byteLength;
-      emitProgress({ file, phase: "download", loaded, total });
-    }
-    const out = new Uint8Array(loaded);
-    let offset = 0;
-    for (const c of chunks) {
-      out.set(c, offset);
-      offset += c.byteLength;
-    }
-    return out;
-  });
+    out.set(value, loaded);
+    loaded += value.byteLength;
+    emitProgress({ file, phase: "download", loaded, total });
+  }
+  return loaded === out.byteLength ? out : out.subarray(0, loaded);
 }
 
 async function downloadPackBytes(
   info: CompressedPackInfo,
   packsBaseUrl: string,
   progressLabel: string,
+  signal: AbortSignal,
 ): Promise<Uint8Array> {
   const base = packsBaseUrl.replace(/\/?$/, "/");
   const zstHash = info.zstSha256?.slice(0, 12) ?? "";
@@ -917,12 +932,12 @@ async function downloadPackBytes(
   let rawBytes: Uint8Array;
   let zstBytes: Uint8Array | null = null;
   try {
-    zstBytes = await fetchWithProgress(`${base}${info.zstFile}${zstQuery}`, progressLabel, info.zstBytes);
+    zstBytes = await fetchWithProgress(`${base}${info.zstFile}${zstQuery}`, progressLabel, info.zstBytes, signal);
   } catch (err) {
     // Only fall back to uncompressed .db when the host specifically lacks .zst (404/405/501);
     // surface network errors and 5xx directly instead of masking them with a second 404.
     if (info.file && err instanceof PackHttpError && (err.status === 404 || err.status === 405 || err.status === 501)) {
-      rawBytes = await fetchWithProgress(`${base}${info.file}${rawQuery}`, progressLabel, info.bytes);
+      rawBytes = await fetchWithProgress(`${base}${info.file}${rawQuery}`, progressLabel, info.bytes, signal);
     } else {
       throw err;
     }
@@ -959,42 +974,79 @@ async function downloadPackBytes(
   return rawBytes!;
 }
 
-async function downloadAndInstallOne(
+/** One pack to install: its download, and the step that writes the downloaded wire bytes to storage. */
+interface PackStep {
+  download: (signal: AbortSignal) => Promise<Uint8Array>;
+  install: (wireBytes: Uint8Array) => Promise<void>;
+}
+
+/**
+ * Installs packs in order, downloading the next one while the current one is written to storage (one ahead, so at
+ * most two packs' bytes are held at once). The first failure cancels the download still in flight.
+ */
+async function installPacks(steps: readonly (PackStep | null)[]): Promise<void> {
+  const todo = steps.filter((s): s is PackStep => s !== null);
+  const abort = new AbortController();
+  const start = (step: PackStep | undefined): Promise<Uint8Array> | undefined => {
+    const pending = step?.download(abort.signal);
+    // Awaited in order below; until then, a failed prefetch must not surface as an unhandled rejection.
+    pending?.catch(() => {});
+    return pending;
+  };
+  try {
+    let next = start(todo[0]);
+    for (let i = 0; i < todo.length; i++) {
+      const wireBytes = await next!;
+      next = start(todo[i + 1]);
+      await todo[i]!.install(wireBytes);
+    }
+  } catch (err) {
+    abort.abort();
+    throw err;
+  }
+}
+
+/** Installs a standalone lang or corpus pack; null (after reporting it done) when the installed copy is current. */
+function packStep(
   kind: "corpus" | "lang",
   packId: string,
   info: CompressedPackInfo,
   packsBaseUrl: string,
   langCode?: string,
-): Promise<void> {
+): PackStep | null {
   const existing = queryOne<{ sha256: string }>(userDb, "SELECT sha256 FROM installed_packs WHERE file = ?", [info.file]);
   if (existing?.sha256 === info.sha256 && hasPackFile(info.file)) {
     emitProgress({ file: info.file, phase: "done", loaded: info.bytes, total: info.bytes });
-    return;
+    return null;
   }
-
-  const rawBytes = await downloadPackBytes(info, packsBaseUrl, info.file);
-  emitProgress({ file: info.file, phase: "import", loaded: rawBytes.byteLength, total: rawBytes.byteLength });
-  const installedBytes = await runExclusive(async () => {
-    const dbBytes = isWirePack(rawBytes)
-      ? await hydrateWirePackToStorage(info.file, kind, rawBytes, langCode)
-      : await storePackBytes(info.file, rawBytes);
-    execSql(
-      userDb,
-      "INSERT INTO installed_packs (file, kind, pack_id, sha256, bytes, installed_at) VALUES (?, ?, ?, ?, ?, ?) "
-      + "ON CONFLICT(file) DO UPDATE SET sha256 = excluded.sha256, bytes = excluded.bytes, installed_at = excluded.installed_at",
-      [info.file, kind, packId, info.sha256, dbBytes, Date.now()],
-    );
-    return dbBytes;
-  });
-  emitProgress({ file: info.file, phase: "done", loaded: installedBytes, total: installedBytes });
+  return {
+    download: (signal) => downloadPackBytes(info, packsBaseUrl, info.file, signal),
+    async install(rawBytes) {
+      emitProgress({ file: info.file, phase: "import", loaded: rawBytes.byteLength, total: rawBytes.byteLength });
+      const installedBytes = await runExclusive(async () => {
+        const dbBytes = isWirePack(rawBytes)
+          ? await hydrateWirePackToStorage(info.file, kind, rawBytes, langCode)
+          : await storePackBytes(info.file, rawBytes);
+        execSql(
+          userDb,
+          "INSERT INTO installed_packs (file, kind, pack_id, sha256, bytes, installed_at) VALUES (?, ?, ?, ?, ?, ?) "
+          + "ON CONFLICT(file) DO UPDATE SET sha256 = excluded.sha256, bytes = excluded.bytes, installed_at = excluded.installed_at",
+          [info.file, kind, packId, info.sha256, dbBytes, Date.now()],
+        );
+        return dbBytes;
+      });
+      emitProgress({ file: info.file, phase: "done", loaded: installedBytes, total: installedBytes });
+    },
+  };
 }
 
-async function downloadAndIngestCollection(
+/** Ingests one collection into its reader's corpus DB; null (after reporting it done) when that version is installed. */
+function collectionStep(
   readerId: string,
   collection: CatalogCollection,
   packsBaseUrl: string,
   langCode: string,
-): Promise<void> {
+): PackStep | null {
   const corpusFile = `corpus-${readerId}.db`;
   const progressLabel = collection.title || `${readerId}/${collection.id}`;
   if (hasPackFile(corpusFile)) {
@@ -1003,47 +1055,51 @@ async function downloadAndIngestCollection(
       const installedCols = rawCols ? (JSON.parse(rawCols) as Record<string, string>) : null;
       if (installedCols && installedCols[collection.id] === collection.sha256) {
         emitProgress({ file: progressLabel, phase: "done", loaded: collection.bytes, total: collection.bytes });
-        return;
+        return null;
       }
     } catch {
       // Proceed with ingest if metadata cannot be read.
     }
   }
 
-  const rawBytes = await downloadPackBytes(collection, packsBaseUrl, progressLabel);
-  emitProgress({ file: progressLabel, phase: "import", loaded: rawBytes.byteLength, total: rawBytes.byteLength });
-  const installedBytes = await runExclusive(async () => {
-    const db = await ensureWritableCorpusDb(corpusFile);
-    invalidatePackCache(corpusFile);
-    try {
-      const { installedCollections } = await ingestCorpusCollection(
-        wasmSqlTarget(db),
-        rawBytes,
-        collection.sha256,
-        spellingForLang(langCode),
-        deflateRaw,
-        inflateRaw,
-        { includeFts: true },
-      );
-      invalidatePackCache(corpusFile);
-      const dbBytes = dbByteSize(db);
-      const aggSha = Object.entries(installedCollections).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
-        .map(([k, v]) => `${k}:${v}`).join(",");
-      execSql(
-        userDb,
-        "INSERT INTO installed_packs (file, kind, pack_id, sha256, bytes, installed_at) VALUES (?, 'corpus', ?, ?, ?, ?) "
-        + "ON CONFLICT(file) DO UPDATE SET sha256 = excluded.sha256, bytes = excluded.bytes, installed_at = excluded.installed_at",
-        [corpusFile, readerId, aggSha, dbBytes, Date.now()],
-      );
-      return dbBytes;
-    } catch (err) {
-      // If initial creation failed before tables existed, remove the empty OPFS file cleanly.
-      const hasMeta = queryOne<{ name: string }>(db, "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'meta'");
-      if (!hasMeta) removePackFile(corpusFile);
-      throw err;
-    }
-  });
-  emitProgress({ file: progressLabel, phase: "done", loaded: installedBytes, total: installedBytes });
+  return {
+    download: (signal) => downloadPackBytes(collection, packsBaseUrl, progressLabel, signal),
+    async install(rawBytes) {
+      emitProgress({ file: progressLabel, phase: "import", loaded: rawBytes.byteLength, total: rawBytes.byteLength });
+      const installedBytes = await runExclusive(async () => {
+        const db = await ensureWritableCorpusDb(corpusFile);
+        invalidatePackCache(corpusFile);
+        try {
+          const { installedCollections } = await ingestCorpusCollection(
+            wasmSqlTarget(db),
+            rawBytes,
+            collection.sha256,
+            spellingForLang(langCode),
+            deflateRaw,
+            inflateRaw,
+            { includeFts: true },
+          );
+          invalidatePackCache(corpusFile);
+          const dbBytes = dbByteSize(db);
+          const aggSha = Object.entries(installedCollections).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+            .map(([k, v]) => `${k}:${v}`).join(",");
+          execSql(
+            userDb,
+            "INSERT INTO installed_packs (file, kind, pack_id, sha256, bytes, installed_at) VALUES (?, 'corpus', ?, ?, ?, ?) "
+            + "ON CONFLICT(file) DO UPDATE SET sha256 = excluded.sha256, bytes = excluded.bytes, installed_at = excluded.installed_at",
+            [corpusFile, readerId, aggSha, dbBytes, Date.now()],
+          );
+          return dbBytes;
+        } catch (err) {
+          // If initial creation failed before tables existed, remove the empty OPFS file cleanly.
+          const hasMeta = queryOne<{ name: string }>(db, "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'meta'");
+          if (!hasMeta) removePackFile(corpusFile);
+          throw err;
+        }
+      });
+      emitProgress({ file: progressLabel, phase: "done", loaded: installedBytes, total: installedBytes });
+    },
+  };
 }
 
 function cleanupMovedStandalonePacks(readerId: string): void {
@@ -1206,7 +1262,7 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
   },
 
   async installReader({ reader, language, packsBaseUrl, onlyInstalled }): Promise<InstalledPackRecord[]> {
-    await downloadAndInstallOne("lang", language.id, language, packsBaseUrl, language.code);
+    const steps = [packStep("lang", language.id, language, packsBaseUrl, language.code)];
     if (reader.collections?.length) {
       let installedCols: Record<string, string> | null = null;
       const corpusFile = `corpus-${reader.id}.db`;
@@ -1220,11 +1276,12 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
       }
       for (const col of reader.collections) {
         if (onlyInstalled && installedCols && !Object.hasOwn(installedCols, col.id)) continue;
-        await downloadAndIngestCollection(reader.id, col, packsBaseUrl, language.code);
+        steps.push(collectionStep(reader.id, col, packsBaseUrl, language.code));
       }
     } else {
-      await downloadAndInstallOne("corpus", reader.id, reader, packsBaseUrl, language.code);
+      steps.push(packStep("corpus", reader.id, reader, packsBaseUrl, language.code));
     }
+    await installPacks(steps);
     return runExclusive(() => {
       cleanupMovedStandalonePacks(reader.id);
       return listInstalledPacks();
@@ -1232,8 +1289,10 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
   },
 
   async installCollection({ readerId, collection, language, packsBaseUrl }): Promise<InstalledPackRecord[]> {
-    await downloadAndInstallOne("lang", language.id, language, packsBaseUrl, language.code);
-    await downloadAndIngestCollection(readerId, collection, packsBaseUrl, language.code);
+    await installPacks([
+      packStep("lang", language.id, language, packsBaseUrl, language.code),
+      collectionStep(readerId, collection, packsBaseUrl, language.code),
+    ]);
     return runExclusive(() => {
       cleanupMovedStandalonePacks(readerId);
       return listInstalledPacks();
