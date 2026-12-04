@@ -171,3 +171,7 @@ p. 360; the others were found in proofreading.
 # Usener, *Götternamen* (1896)
 
 How Usener's text was made, what is left out and the misprints corrected: [TEXT-usener.md](TEXT-usener.md).
+
+# Droysen, *Geschichte des Hellenismus* I (1877)
+
+How Droysen's text was made, what is left out and the misprints corrected: [TEXT-droysen.md](TEXT-droysen.md).

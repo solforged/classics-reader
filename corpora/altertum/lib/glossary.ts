@@ -2,7 +2,8 @@
 // 1887 spelling and the Latin he writes as Latin (keyed by the form UDPipe leaves as its lemma; lib/lemmas.ts maps
 // inflected Latin to these heads), then Rohde's terms for the novel and its forerunners and the scholars, works and
 // names he cites, then Usener's terms, the abbreviations of his citations, and the gods, heroes, places and scholars he
-// names. The English column of the reader renders the German terms as data/terms/<collection>.tsv fixes them.
+// names, then Droysen's Greek world (peoples, places, persons and terms of the Hellenismus, Book 1). The English
+// column of the reader renders the German terms as data/terms/<collection>.tsv fixes them.
 import type { GlossaryItem } from "../../../scripts/core/glossary";
 
 export const GLOSSARY: readonly GlossaryItem[] = [
@@ -2494,7 +2495,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Kleopatra",
     pos: "proper noun",
-    gloss: "Cleopatra",
+    gloss: "Cleopatra: in Droysen Philip II’s last wife, niece of Attalus (m. 337 BC), and Alexander’s sister, wife of Alexander of Epirus; ambiguous, read by context",
   },
   {
     head: "Eros",
@@ -4471,7 +4472,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Elis",
     pos: "proper noun",
-    gloss: "Elis, region of the western Peloponnese containing Olympia",
+    gloss: "Argos, ancient city of the Argolid in the Peloponnese; in Droysen also the legendary home of the Macedonian royal house, and Argos in Orestis",
   },
   {
     head: "Argos",
@@ -4481,7 +4482,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Pylos",
     pos: "proper noun",
-    gloss: "Pylos, Nestor’s town in the western Peloponnese",
+    gloss: "Messenia, the south-west Peloponnese, freed from Sparta by Epaminondas in 369 BC",
   },
   {
     head: "Messenien",
@@ -4501,7 +4502,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Olympia",
     pos: "proper noun",
-    gloss: "Olympia, the sanctuary of Zeus in Elis",
+    gloss: "Rhodes, the Dodecanese island off Caria, whose Kronos festival Usener cites",
   },
   {
     head: "Rhodos",
@@ -4571,7 +4572,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Eurytos",
     pos: "proper noun",
-    gloss: "Eurytus, king of Oechalia, father of Iole",
+    gloss: "Phrygia, the region of Anatolia; under the Persians a satrapy, split into Greater and Hellespontine Phrygia",
   },
   {
     head: "Phrygien",
@@ -4581,7 +4582,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Kleinasien",
     pos: "proper noun",
-    gloss: "Asia Minor, Anatolia",
+    gloss: "Sicily, the island with its many Greek cities, Syracuse foremost",
   },
   {
     head: "Sicilien",
@@ -4676,7 +4677,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Hesiodos",
     pos: "proper noun",
-    gloss: "Hesiod, the early Greek poet of the Theogony and Works and Days",
+    gloss: "Pindar, Theban lyric poet of the early fifth century BC; Ol. = his Olympian Odes. Alexander spared his house when Thebes fell",
   },
   {
     head: "Pindar",
@@ -4751,7 +4752,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Herodot",
     pos: "proper noun",
-    gloss: "Herodotus, the Greek historian",
+    gloss: "Pausanias, the second-century AD periegete, author of the Description of Greece; in Plato’s Symposium, the speaker who defends boy-love; in Droysen also a Macedonian king (r. c. 393 BC) and Philip’s assassin (336 BC), a young noble of Orestis",
   },
   {
     head: "Pausanias",
@@ -4786,7 +4787,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Solon",
     pos: "proper noun",
-    gloss: "Solon, Athenian lawgiver and poet",
+    gloss: "Lycurgus: a legendary king of Arcadia; in Droysen, the Athenian statesman and orator (c. 390–324 BC), Demosthenes’ ally against Macedon",
   },
   {
     head: "Lykurgos",
@@ -5001,7 +5002,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Athener",
     pos: "proper noun",
-    gloss: "an Athenian",
+    gloss: "Athens, the leading city of Attica and head of the Greek maritime league",
   },
   {
     head: "Athen",
@@ -5102,5 +5103,1951 @@ export const GLOSSARY: readonly GlossaryItem[] = [
     head: "Sabus",
     pos: "proper noun",
     gloss: "Sabus, the legendary eponym of the Sabines",
+  },
+  // Droysen's Greek world: peoples, places, persons and terms
+  {
+    head: "Abziehende",
+    pos: "noun, plural",
+    gloss: "the departing, those marching off (a substantivized participle)",
+  },
+  {
+    head: "Achilles",
+    pos: "proper noun",
+    gloss: "Achilles, hero of the Iliad, the ancestor and model Alexander measured himself against",
+  },
+  {
+    head: "Aeropos",
+    pos: "proper noun",
+    gloss: "Aeropus: Aeropus II, king of Macedonia c. 398–394 BC, father of Pausanias; also the Lyncestian Aeropus, father of the princes Alexander, Heromenes and Arrhabaeus (ambiguous; read by context)",
+  },
+  {
+    head: "Agamemnon",
+    pos: "proper noun",
+    gloss: "Agamemnon, king of Mycenae and leader of the Greeks against Troy; the model for the Panhellenic crusade against Asia",
+  },
+  {
+    head: "Agesilaos",
+    pos: "proper noun",
+    gloss: "Agesilaus II, king of Sparta (c. 444–360 BC), Sparta’s leading commander in Asia Minor and Greece, who in old age served the Egyptian king Tachos",
+  },
+  {
+    head: "Agrianer",
+    pos: "noun, plural",
+    gloss: "the Agrianians, a Paeonian people of the upper Strymon valley, famed as Alexander’s javelin-men",
+  },
+  {
+    head: "Aigai",
+    pos: "proper noun",
+    gloss: "Aegae, the old royal seat and burial place of the Macedonian kings (modern Vergina), which Droysen identifies with Edessa",
+  },
+  {
+    head: "aigaiisch",
+    pos: "adjective",
+    gloss: "Aegean, of the Aegean Sea",
+  },
+  {
+    head: "Aitoler",
+    pos: "noun, plural",
+    gloss: "the Aetolians, the people of Aetolia in central Greece, northwest of the Corinthian Gulf",
+  },
+  {
+    head: "Akragas",
+    pos: "proper noun",
+    gloss: "Acragas (Agrigentum), the Greek city on the south coast of Sicily",
+  },
+  {
+    head: "Akrokorinth",
+    pos: "proper noun",
+    gloss: "Acrocorinth, the fortified citadel hill above Corinth",
+  },
+  {
+    head: "Alexandros",
+    pos: "proper noun",
+    gloss: "Alexander (Droysen’s Greek spelling): chiefly Alexander the Great (356–323 BC), but also Alexander I Philhellene (r. c. 498–454 BC), Alexander II of Macedon (d. 368 BC), Alexander of Pherae (tyrant murdered 358 BC) and the Lyncestian Alexander; ambiguous, read by context",
+  },
+  {
+    head: "Alketas",
+    pos: "proper noun",
+    gloss: "Alcetas, a son of Amyntas III and elder brother of Philip II, pushed aside by him",
+  },
+  {
+    head: "allezeit",
+    pos: "adverb",
+    gloss: "at all times, always",
+  },
+  {
+    head: "Ambrakiot",
+    pos: "noun",
+    gloss: "an Ambraciot, a citizen of Ambracia, the Corinthian colony in Epirus",
+  },
+  {
+    head: "Amphiktyon",
+    pos: "noun",
+    gloss: "Amphictyon, a member of the Amphictyony, the league of Greek peoples around the sanctuaries of Delphi and Anthela; the Amphictyonic Council",
+  },
+  {
+    head: "amphiktyonisch",
+    pos: "adjective",
+    gloss: "Amphictyonic, of the Amphictyony, the league of peoples administering Delphi",
+  },
+  {
+    head: "Amphipolis",
+    pos: "proper noun",
+    gloss: "Amphipolis, the Athenian colony on the lower Strymon, an object of Athens’ ambition and taken by Philip II in 357 BC",
+  },
+  {
+    head: "Amphissa",
+    pos: "proper noun",
+    gloss: "Amphissa, the Locrian town near Delphi, whose cultivation of sacred land brought on the Sacred War of 339–338 BC",
+  },
+  {
+    head: "Amyntas",
+    pos: "proper noun",
+    gloss: "Amyntas: Amyntas III (r. c. 393–370 BC), Philip II’s father, and others of the name in the book, among them Amyntas the Little (usurper), Amyntas son of Perdiccas III and Amyntas son of Arrhabaeus; ambiguous, read by context",
+  },
+  {
+    head: "Antalkidas",
+    pos: "proper noun",
+    gloss: "Antalcidas, the Spartan envoy who negotiated the King’s Peace with Persia in 386 BC",
+  },
+  {
+    head: "antalkidisch",
+    pos: "adjective",
+    gloss: "of Antalcidas: the Antalcidean peace, the King’s Peace of 386 BC",
+  },
+  {
+    head: "Antipas",
+    pos: "proper noun",
+    gloss: "Antipas, the Macedonian by-form of the name Antipater, as in Antipater the son of Iollas",
+  },
+  {
+    head: "Antipatros",
+    pos: "proper noun",
+    gloss: "Antipater (c. 397–319 BC), Philip II’s general and diplomat, whom Alexander left as regent of Macedonia",
+  },
+  {
+    head: "Apennin",
+    pos: "proper noun",
+    gloss: "the Apennines, the mountain range of Italy",
+  },
+  {
+    head: "Apis",
+    pos: "proper noun",
+    gloss: "Apis, the sacred bull of Memphis worshipped in Egypt",
+  },
+  {
+    head: "Apollonia",
+    pos: "proper noun",
+    gloss: "Apollonia, the Corinthian–Corcyrean colony on the Illyrian coast (in Albania)",
+  },
+  {
+    head: "Apsos",
+    pos: "proper noun",
+    gloss: "the Apsus, a river of Illyria (the modern Seman in Albania)",
+  },
+  {
+    head: "Archelaos",
+    pos: "proper noun",
+    gloss: "Archelaus I, king of Macedonia (r. 413–399 BC), who moved the capital to Pella and opened the court to Greek culture",
+  },
+  {
+    head: "Archidamos",
+    pos: "proper noun",
+    gloss: "Archidamus III, king of Sparta (r. 360–338 BC), who brought help to the Phocians in the Sacred War and fell in Italy at Manduria",
+  },
+  {
+    head: "Argaios",
+    pos: "proper noun",
+    gloss: "Argaeus, pretender to the Macedonian throne c. 393–392 BC, whom Droysen leaves of uncertain descent",
+  },
+  {
+    head: "Arginusen",
+    pos: "proper noun",
+    gloss: "the Arginusae islands off Lesbos, scene of Athens’ last great naval victory in 406 BC",
+  },
+  {
+    head: "Arhiman",
+    pos: "proper noun",
+    gloss: "Ahriman, in the Persian religion the evil spirit of darkness, opponent of Ormuzd",
+  },
+  {
+    head: "Arkader",
+    pos: "noun, plural",
+    gloss: "the Arcadians, the people of Arcadia in the central Peloponnese",
+  },
+  {
+    head: "Arrhabaios",
+    pos: "proper noun",
+    gloss: "Arrhabaeus, the Lyncestian prince who rose against Archelaus and his descendants; also his namesake sons in the book",
+  },
+  {
+    head: "Arrhidaios",
+    pos: "proper noun",
+    gloss: "Arrhidaeus: the younger brother of Alexander I Philhellene, who received the principality of Elymiotis, and also Philip II’s feeble-minded son, later Philip III Arrhidaeus; read by context",
+  },
+  {
+    head: "Arsames",
+    pos: "proper noun",
+    gloss: "Arsames, a son of Darius II and brother of Artaxerxes II",
+  },
+  {
+    head: "Arses",
+    pos: "proper noun",
+    gloss: "Arses, youngest son of Artaxerxes III, set on the Persian throne by Bagoas in 338 BC and murdered in 336",
+  },
+  {
+    head: "Artabazos",
+    pos: "proper noun",
+    gloss: "Artabazus, Persian satrap of Hellespontine Phrygia who revolted c. 356 BC and fled to Philip’s court",
+  },
+  {
+    head: "Artaxerxes",
+    pos: "proper noun",
+    gloss: "Artaxerxes: Artaxerxes II (r. 404–359 BC) and Artaxerxes III Ochus (r. 359–338 BC), kings of Persia; ambiguous, read by the ordinal Droysen gives",
+  },
+  {
+    head: "Atarneus",
+    pos: "proper noun",
+    gloss: "Atarneus, a town on the Aeolian coast opposite Lesbos, the seat of Hermias, Aristotle’s friend",
+  },
+  {
+    head: "Ateas",
+    pos: "proper noun",
+    gloss: "Ateas, king of the Scythians in the Dobruja, whom Philip defeated c. 339 BC",
+  },
+  {
+    head: "Attalos",
+    pos: "proper noun",
+    gloss: "Attalus, Macedonian general and uncle of Philip’s last wife Cleopatra, sent ahead to Asia in 336 BC and killed there on Alexander’s order",
+  },
+  {
+    head: "Aulis",
+    pos: "proper noun",
+    gloss: "Aulis, the harbour in Boeotia where the Greek fleet gathered before sailing for Troy",
+  },
+  {
+    head: "ausgelebt",
+    pos: "adjective",
+    gloss: "spent, lived out, exhausted",
+  },
+  {
+    head: "Ausgetriebene",
+    pos: "noun, plural",
+    gloss: "those driven out, the expelled",
+  },
+  {
+    head: "Ausgezogene",
+    pos: "noun, plural",
+    gloss: "those who have marched out, the emigrants",
+  },
+  {
+    head: "Aussenwerk",
+    pos: "noun",
+    gloss: "outwork, an outlying fortification",
+  },
+  {
+    head: "Autariaten",
+    pos: "noun, plural",
+    gloss: "the Autariatae, an Illyrian people in the valleys of the Morava",
+  },
+  {
+    head: "Axios",
+    pos: "proper noun",
+    gloss: "the Axius (modern Vardar), the great river of Macedonia flowing to the Thermaic Gulf",
+  },
+  {
+    head: "Bagoas",
+    pos: "proper noun",
+    gloss: "Bagoas, the Persian eunuch and vizier who poisoned Artaxerxes III (338 BC), made Arses king and then killed him",
+  },
+  {
+    head: "Bauernvolk",
+    pos: "noun",
+    gloss: "a peasant people, a nation of farmers",
+  },
+  {
+    head: "Beilager",
+    pos: "noun",
+    gloss: "the wedding night, the consummation of a marriage; the wedding",
+  },
+  {
+    head: "Besitzende",
+    pos: "noun, plural",
+    gloss: "the propertied, those who possess land",
+  },
+  {
+    head: "Bisthanes",
+    pos: "proper noun",
+    gloss: "Bisthanes, the one son of Artaxerxes III to escape Bagoas’ massacre",
+  },
+  {
+    head: "Bogenschütze",
+    pos: "noun",
+    gloss: "archer, bowman",
+  },
+  {
+    head: "Boiotarche",
+    pos: "noun",
+    gloss: "a Boeotarch, one of the chief magistrates and generals of the Boeotian League",
+  },
+  {
+    head: "Boiotien",
+    pos: "proper noun",
+    gloss: "Boeotia, the region of central Greece around Thebes",
+  },
+  {
+    head: "Bosporos",
+    pos: "proper noun",
+    gloss: "the Bosporus, the strait between the Black Sea and the Propontis",
+  },
+  {
+    head: "Bundeshülfe",
+    pos: "noun",
+    gloss: "help from allies, the aid owed to a federation",
+  },
+  {
+    head: "Bundesvertrag",
+    pos: "noun",
+    gloss: "treaty of alliance, federal compact",
+  },
+  {
+    head: "Chaironeia",
+    pos: "proper noun",
+    gloss: "Chaeronea, the Boeotian town where Philip defeated Athens and Thebes in 338 BC",
+  },
+  {
+    head: "Chalkidike",
+    pos: "proper noun",
+    gloss: "Chalcidice, the three-pronged peninsula of the northern Aegean, with Olynthus at its head",
+  },
+  {
+    head: "chalkidisch",
+    pos: "adjective",
+    gloss: "Chalcidian, of Chalcis or the Chalcidian League of Olynthus",
+  },
+  {
+    head: "Chares",
+    pos: "proper noun",
+    gloss: "Chares, Athenian general of the mid-fourth century (d. after 337 BC), a mercenary captain whom Demosthenes attacks",
+  },
+  {
+    head: "Charidemos",
+    pos: "proper noun",
+    gloss: "Charidemus of Oreus, a soldier of fortune in Athenian and Persian service, bitter foe of Macedon",
+  },
+  {
+    head: "Chersones",
+    pos: "proper noun",
+    gloss: "the Thracian Chersonese, the Gallipoli peninsula on the Hellespont, Athens’ corn-route holding",
+  },
+  {
+    head: "Chios",
+    pos: "proper noun",
+    gloss: "Chios, the large island off the Ionian coast, member of the Second Athenian League",
+  },
+  {
+    head: "Delos",
+    pos: "proper noun",
+    gloss: "Delos, the island sanctuary of Apollo in the Cyclades and treasury of the Delian League",
+  },
+  {
+    head: "Demades",
+    pos: "proper noun",
+    gloss: "Demades, the Athenian orator and statesman who supported peace with Philip after Chaeronea",
+  },
+  {
+    head: "Demaratos",
+    pos: "proper noun",
+    gloss: "Demaratus of Corinth, friend of Philip and companion of Timoleon in Sicily",
+  },
+  {
+    head: "Demosthenes",
+    pos: "proper noun",
+    gloss: "Demosthenes (384–322 BC), the Athenian orator who led the resistance to Philip",
+  },
+  {
+    head: "Derbheit",
+    pos: "noun",
+    gloss: "coarseness, roughness, bluntness",
+  },
+  {
+    head: "Derdas",
+    pos: "proper noun",
+    gloss: "Derdas, prince of Elimeia in Upper Macedonia: Derdas I, who murdered Amyntas the Little in 391 BC, and a later namesake whose brothers Machatas and Harpalos were at Philip’s court",
+  },
+  {
+    head: "Devol",
+    pos: "proper noun",
+    gloss: "the Devol, an Illyrian river in Albania identified with the upper Apsus",
+  },
+  {
+    head: "Dion",
+    pos: "proper noun",
+    gloss: "Dion of Syracuse, the pupil of Plato and brother-in-law of Dionysius I, who overthrew the younger Dionysius in 357 BC",
+  },
+  {
+    head: "Dionys",
+    pos: "proper noun",
+    gloss: "Dionysius: Dionysius I (c. 430–367 BC), tyrant of Syracuse, and his son Dionysius II; ambiguous, read by context",
+  },
+  {
+    head: "Dodona",
+    pos: "proper noun",
+    gloss: "Dodona, the oracle of Zeus in Epirus",
+  },
+  {
+    head: "Donauinsel",
+    pos: "noun",
+    gloss: "an island in the Danube, in this book Peuce at the mouth of the river",
+  },
+  {
+    head: "Donaumündung",
+    pos: "noun",
+    gloss: "mouth of the Danube",
+  },
+  {
+    head: "Dorer",
+    pos: "noun, plural",
+    gloss: "the Dorians, the Greek stock settled in the Peloponnese and Crete, ruling in Sparta",
+  },
+  {
+    head: "Dschemschid",
+    pos: "proper noun",
+    gloss: "Jamshid, the legendary king of ancient Iran, hero of the Persian epic",
+  },
+  {
+    head: "Dynast",
+    pos: "noun",
+    gloss: "a dynast, a petty prince or local ruler",
+  },
+  {
+    head: "Edelknabe",
+    pos: "noun",
+    gloss: "a page, a noble youth serving at the king’s court (the Macedonian royal pages)",
+  },
+  {
+    head: "Edessa",
+    pos: "proper noun",
+    gloss: "Edessa, the Macedonian town at the Voda waterfall, which Droysen equates with Aegae, the old royal seat",
+  },
+  {
+    head: "Eilmarsch",
+    pos: "noun",
+    gloss: "forced march, rapid march",
+  },
+  {
+    head: "Elateia",
+    pos: "proper noun",
+    gloss: "Elatea, the principal town of Phocis in the Cephissus valley, seized by Philip in 339 BC",
+  },
+  {
+    head: "Eleier",
+    pos: "noun, plural",
+    gloss: "the Eleans, the people of Elis, who ran the Olympic Games",
+  },
+  {
+    head: "Elymiotis",
+    pos: "proper noun",
+    gloss: "Elymiotis (Elimeia), the canton of Upper Macedonia on the upper Haliacmon",
+  },
+  {
+    head: "Empörer",
+    pos: "noun",
+    gloss: "a rebel, insurgent; in this book chiefly Artabazus and the Egyptian rebels",
+  },
+  {
+    head: "Epameinondas",
+    pos: "proper noun",
+    gloss: "Epaminondas (d. 362 BC), the Theban general who broke Spartan power at Leuctra and Mantinea",
+  },
+  {
+    head: "Epeiros",
+    pos: "proper noun",
+    gloss: "Epirus, the mountainous country of northwestern Greece, home of the Molossians and of Alexander’s mother",
+  },
+  {
+    head: "Ephesos",
+    pos: "proper noun",
+    gloss: "Ephesus, the Ionian city of Asia Minor with the temple of Artemis",
+  },
+  {
+    head: "Ephialtes",
+    pos: "proper noun",
+    gloss: "Ephialtes, an Athenian orator and anti-Macedonian whose surrender Alexander demanded in 335 BC",
+  },
+  {
+    head: "Epidauros",
+    pos: "proper noun",
+    gloss: "Epidaurus, the city of the Argolid on the Saronic Gulf",
+  },
+  {
+    head: "Eretria",
+    pos: "proper noun",
+    gloss: "Eretria, the city of Euboea that sided with Athens against Persia",
+  },
+  {
+    head: "Erigon",
+    pos: "proper noun",
+    gloss: "the Erigon (modern Crna), a river of Upper Macedonia flowing into the Axius",
+  },
+  {
+    head: "Erigyios",
+    pos: "proper noun",
+    gloss: "Erigyius of Mytilene, Alexander’s friend, banished by Philip with Ptolemy and Harpalus",
+  },
+  {
+    head: "Erschlaffung",
+    pos: "noun",
+    gloss: "slackening, loss of vigour",
+  },
+  {
+    head: "Euagoras",
+    pos: "proper noun",
+    gloss: "Evagoras I, king of Salamis in Cyprus (d. 374/3 BC), promoter of Greek culture there",
+  },
+  {
+    head: "Euboia",
+    pos: "proper noun",
+    gloss: "Euboea, the long island off the east coast of central Greece",
+  },
+  {
+    head: "Eurotas",
+    pos: "proper noun",
+    gloss: "the Eurotas, the river of Laconia on which Sparta lies",
+  },
+  {
+    head: "Eurydike",
+    pos: "proper noun",
+    gloss: "Eurydice, wife of Amyntas III and mother of Perdiccas III and Philip II; also a later namesake at Philip’s court (ambiguous)",
+  },
+  {
+    head: "Feridun",
+    pos: "proper noun",
+    gloss: "Feridun (Faridun), a hero-king of the Persian epic, conqueror of Zohak",
+  },
+  {
+    head: "Flussgebiet",
+    pos: "noun",
+    gloss: "river basin, the region drained by a river",
+  },
+  {
+    head: "Flüchtlingswesen",
+    pos: "noun",
+    gloss: "the matter of exiles, the business of refugees",
+  },
+  {
+    head: "Fruchtebene",
+    pos: "noun",
+    gloss: "fertile plain",
+  },
+  {
+    head: "Fürstengeschlecht",
+    pos: "noun",
+    gloss: "princely house, ruling family",
+  },
+  {
+    head: "Gebirg",
+    pos: "noun",
+    gloss: "mountains, a mountain range (poetic Gebirge)",
+  },
+  {
+    head: "Geistesarmuth",
+    pos: "noun",
+    gloss: "poverty of intellect, dullness",
+  },
+  {
+    head: "Geschehene",
+    pos: "noun",
+    gloss: "what has happened, the past",
+  },
+  {
+    head: "gewaffnet",
+    pos: "adjective",
+    gloss: "armed",
+  },
+  {
+    head: "Glaukias",
+    pos: "proper noun",
+    gloss: "Glaucias, prince of the Taulantians in Illyria, ally of Cleitus against Alexander in 335 BC",
+  },
+  {
+    head: "Griechenstadt",
+    pos: "noun",
+    gloss: "a Greek city",
+  },
+  {
+    head: "Griechenwelt",
+    pos: "noun",
+    gloss: "the Greek world",
+  },
+  {
+    head: "Großkönig",
+    pos: "noun",
+    gloss: "the Great King, the king of Persia as the Greeks called him",
+  },
+  {
+    head: "Gustasp",
+    pos: "proper noun",
+    gloss: "Gushtasp (Vishtaspa), the patron of Zarathustra in Iranian tradition",
+  },
+  {
+    head: "Gährung",
+    pos: "noun",
+    gloss: "fermentation, ferment; here political unrest",
+  },
+  {
+    head: "Gütertheilung",
+    pos: "noun",
+    gloss: "division of property, redistribution of land (a demand of the revolutionaries)",
+  },
+  {
+    head: "Haimos",
+    pos: "proper noun",
+    gloss: "Haemus, the Balkan mountains",
+  },
+  {
+    head: "Haliakmon",
+    pos: "proper noun",
+    gloss: "the Haliacmon (modern Aliakmon), a river of Macedonia flowing to the Thermaic Gulf",
+  },
+  {
+    head: "Halys",
+    pos: "proper noun",
+    gloss: "the Halys (modern Kızılırmak), the river of Asia Minor, boundary of the old Lydian kingdom",
+  },
+  {
+    head: "Harmost",
+    pos: "noun",
+    gloss: "a Spartan harmost, a military governor placed in subject cities",
+  },
+  {
+    head: "Harpalos",
+    pos: "proper noun",
+    gloss: "Harpalus, a Macedonian friend of Alexander (later his treasurer) banished by Philip; and Derdas’ brother Harpalus at Philip’s court",
+  },
+  {
+    head: "Hauptmacht",
+    pos: "noun",
+    gloss: "main force, chief power",
+  },
+  {
+    head: "Hauptpass",
+    pos: "noun",
+    gloss: "main pass, principal mountain road",
+  },
+  {
+    head: "Hebros",
+    pos: "proper noun",
+    gloss: "the Hebrus (modern Maritsa), the chief river of Thrace",
+  },
+  {
+    head: "Heerde",
+    pos: "noun",
+    gloss: "hearth (Herde in Droysen’s spelling of Herd); the homestead",
+  },
+  {
+    head: "Heeresfolge",
+    pos: "noun",
+    gloss: "military service, the duty to follow the army",
+  },
+  {
+    head: "Heeresmacht",
+    pos: "noun",
+    gloss: "military power, army strength",
+  },
+  {
+    head: "Heereszug",
+    pos: "noun",
+    gloss: "military expedition, campaign",
+  },
+  {
+    head: "Heerwesen",
+    pos: "noun",
+    gloss: "military system, the army",
+  },
+  {
+    head: "heimathlich",
+    pos: "adjective",
+    gloss: "of one’s homeland, native",
+  },
+  {
+    head: "heimführen",
+    pos: "verb",
+    gloss: "to bring home, to lead home (a bride)",
+  },
+  {
+    head: "Hekataios",
+    pos: "proper noun",
+    gloss: "Hecataeus of Cardia, one of Philip’s Friends sent ahead to Asia in 336 BC",
+  },
+  {
+    head: "Hellas",
+    pos: "proper noun",
+    gloss: "Hellas, Greece, the whole Greek-speaking world",
+  },
+  {
+    head: "Hellenenstädte",
+    pos: "noun, plural",
+    gloss: "Greek cities, the cities of the Hellenes",
+  },
+  {
+    head: "Hellenismus",
+    pos: "noun",
+    gloss: "Hellenism: Droysen’s own name for the age of Greek civilization spread over the Orient from Alexander on, the subject of his history",
+  },
+  {
+    head: "Hellespont",
+    pos: "proper noun",
+    gloss: "the Hellespont, the Dardanelles strait between Europe and Asia",
+  },
+  {
+    head: "Herakleia",
+    pos: "proper noun",
+    gloss: "Heraclea Pontica, the Megarian colony on the Black Sea coast (modern Karadeniz Ereğli), seat of philosophizing tyrants",
+  },
+  {
+    head: "Herakleiden",
+    pos: "noun, plural",
+    gloss: "the Heraclids, descendants of Heracles; the Dorian kings and the Argive royal house of Macedonia",
+  },
+  {
+    head: "Heromenes",
+    pos: "proper noun",
+    gloss: "Heromenes, a Lyncestian prince, son of Aeropus and brother of Alexander the Lyncestian",
+  },
+  {
+    head: "Herrenstaat",
+    pos: "noun",
+    gloss: "a state of lords, an aristocratic state",
+  },
+  {
+    head: "Herrenstand",
+    pos: "noun",
+    gloss: "the ruling estate, the nobility",
+  },
+  {
+    head: "Herrenthum",
+    pos: "noun",
+    gloss: "lordship, rule by an aristocracy of masters",
+  },
+  {
+    head: "Hetairen",
+    pos: "noun, plural",
+    gloss: "the Companions, the Macedonian king’s noble horsemen and intimates",
+  },
+  {
+    head: "Himera",
+    pos: "proper noun",
+    gloss: "the Himera, river of Sicily, where Gelon beat the Carthaginians in 480 BC",
+  },
+  {
+    head: "hinabführen",
+    pos: "verb",
+    gloss: "to lead down",
+  },
+  {
+    head: "hinausführen",
+    pos: "verb",
+    gloss: "to carry out, to bring to a conclusion",
+  },
+  {
+    head: "Homeriden",
+    pos: "noun, plural",
+    gloss: "the Homerids, the guild of singers on Chios claiming descent from Homer",
+  },
+  {
+    head: "Hoplit",
+    pos: "noun",
+    gloss: "a hoplite, a heavily armed Greek foot-soldier",
+  },
+  {
+    head: "Hypaspisten",
+    pos: "noun, plural",
+    gloss: "the hypaspists, the Macedonian king’s shield-bearing guard infantry",
+  },
+  {
+    head: "Ile",
+    pos: "noun",
+    gloss: "ile, a squadron of Macedonian cavalry (Droysen writes Ilen of the Ritterschaft)",
+  },
+  {
+    head: "Illyrier",
+    pos: "noun, plural",
+    gloss: "the Illyrians, the peoples of the western Balkans on the Adriatic and the Macedonian frontier",
+  },
+  {
+    head: "Imbros",
+    pos: "proper noun",
+    gloss: "Imbros, the island off the Chersonese, ceded to Athens by the King’s Peace",
+  },
+  {
+    head: "Indus",
+    pos: "proper noun",
+    gloss: "the Indus, the river of India",
+  },
+  {
+    head: "Iphikrates",
+    pos: "proper noun",
+    gloss: "Iphicrates, Athenian general and peltast commander (d. c. 353 BC), father-in-law of Cotys",
+  },
+  {
+    head: "Isokrates",
+    pos: "proper noun",
+    gloss: "Isocrates (436–338 BC), the Athenian rhetorician who urged Philip to lead a Greek war on Persia",
+  },
+  {
+    head: "Isthmos",
+    pos: "proper noun",
+    gloss: "the Isthmus of Corinth, where the congress of Greek states met under Philip’s hegemony",
+  },
+  {
+    head: "Jason",
+    pos: "proper noun",
+    gloss: "Jason of Pherae, tagus of Thessaly (d. 370 BC), who nearly united northern Greece",
+  },
+  {
+    head: "Jaxartes",
+    pos: "proper noun",
+    gloss: "the Jaxartes (Syr Darya), the river of Central Asia marking the farthest frontier of Alexander’s eastern march",
+  },
+  {
+    head: "Jollas",
+    pos: "proper noun",
+    gloss: "Iollas, a noble Macedonian at Pella, ancestor of the house of Antipater",
+  },
+  {
+    head: "Jonien",
+    pos: "proper noun",
+    gloss: "Ionia, the Greek coast of western Asia Minor and its islands",
+  },
+  {
+    head: "Jonier",
+    pos: "noun, plural",
+    gloss: "the Ionians, Greeks of Ionia and of Athens",
+  },
+  {
+    head: "Kadmeia",
+    pos: "proper noun",
+    gloss: "the Cadmea, the citadel of Thebes, held by a Spartan garrison 382–379 BC and a Macedonian one later",
+  },
+  {
+    head: "Kadusier",
+    pos: "noun, plural",
+    gloss: "the Cadusians, a people south of the Caspian Sea, subject to Persia",
+  },
+  {
+    head: "Kambyses",
+    pos: "proper noun",
+    gloss: "Cambyses II, king of Persia (r. 530–522 BC), conqueror of Egypt",
+  },
+  {
+    head: "Karanos",
+    pos: "proper noun",
+    gloss: "Caranus: the title (‘lord’) that Cyrus the Younger bore as commander of the satrapies of Asia Minor, in Droysen’s account",
+  },
+  {
+    head: "Kardia",
+    pos: "proper noun",
+    gloss: "Cardia, the Athenian-allied town on the Thracian Chersonese",
+  },
+  {
+    head: "Kephissos",
+    pos: "proper noun",
+    gloss: "the Cephissus, river of Phocis and Boeotia",
+  },
+  {
+    head: "Kersobleptes",
+    pos: "proper noun",
+    gloss: "Cersobleptes, king of the Odrysian Thracians (r. c. 359–341 BC), whom Philip subdued",
+  },
+  {
+    head: "Kleinleben",
+    pos: "noun",
+    gloss: "petty life, a narrow existence",
+  },
+  {
+    head: "Kleitos",
+    pos: "proper noun",
+    gloss: "Cleitus, king of the Illyrian Dardanians, who fought Alexander at Pelion in 335 BC",
+  },
+  {
+    head: "Kleruche",
+    pos: "noun",
+    gloss: "a cleruch, an Athenian citizen settled on conquered land while keeping his citizenship",
+  },
+  {
+    head: "Kodomannos",
+    pos: "proper noun",
+    gloss: "Codomannus, the personal name of Darius III before his accession in 336 BC",
+  },
+  {
+    head: "Konon",
+    pos: "proper noun",
+    gloss: "Conon, Athenian admiral who commanded the Persian fleet and rebuilt Athens’ walls",
+  },
+  {
+    head: "Korinther",
+    pos: "noun, plural",
+    gloss: "the Corinthians, the citizens of Corinth",
+  },
+  {
+    head: "korinthisch",
+    pos: "adjective",
+    gloss: "Corinthian, of Corinth: the Corinthian League, Philip’s federation of 337 BC",
+  },
+  {
+    head: "Koroneia",
+    pos: "proper noun",
+    gloss: "Coronea, a Boeotian town",
+  },
+  {
+    head: "Kriegsgeselle",
+    pos: "noun",
+    gloss: "comrade in arms",
+  },
+  {
+    head: "Kriegsvolk",
+    pos: "noun",
+    gloss: "soldiery, men of war",
+  },
+  {
+    head: "Ktesias",
+    pos: "proper noun",
+    gloss: "Ctesias of Cnidus, the Greek physician at the Persian court and writer on Persia",
+  },
+  {
+    head: "Kunaxa",
+    pos: "proper noun",
+    gloss: "Cunaxa, where Cyrus the Younger fell in 401 BC",
+  },
+  {
+    head: "Kynna",
+    pos: "proper noun",
+    gloss: "Cynnane (Cynna), a daughter of Philip II by an Illyrian mother, married to Amyntas, Perdiccas’ son",
+  },
+  {
+    head: "Kypros",
+    pos: "proper noun",
+    gloss: "Cyprus, the island in the eastern Mediterranean",
+  },
+  {
+    head: "Kyros",
+    pos: "proper noun",
+    gloss: "Cyrus: Cyrus the Great, the founder of the Persian empire (d. 530 BC), and Cyrus the Younger, who fell at Cunaxa in 401 BC; ambiguous, read by context",
+  },
+  {
+    head: "Kythera",
+    pos: "proper noun",
+    gloss: "Cythera, the island off southern Laconia",
+  },
+  {
+    head: "Königshaus",
+    pos: "noun",
+    gloss: "royal house, royal family",
+  },
+  {
+    head: "Küstenebene",
+    pos: "noun",
+    gloss: "coastal plain",
+  },
+  {
+    head: "Küstenstadt",
+    pos: "noun",
+    gloss: "coastal town",
+  },
+  {
+    head: "Lakonien",
+    pos: "proper noun",
+    gloss: "Laconia, the Spartan territory in the southern Peloponnese",
+  },
+  {
+    head: "Lakrates",
+    pos: "proper noun",
+    gloss: "Lacrates, a Theban captain sent with 1000 mercenaries to Artaxerxes III against Egypt (343 BC)",
+  },
+  {
+    head: "Landmacht",
+    pos: "noun",
+    gloss: "land power, military force on land",
+  },
+  {
+    head: "Langaros",
+    pos: "proper noun",
+    gloss: "Langarus, prince of the Agrianes and Alexander’s ally in the Illyrian and Thracian campaigns",
+  },
+  {
+    head: "Laomedon",
+    pos: "proper noun",
+    gloss: "Laomedon of Mytilene, brother of Erigyius, Alexander’s friend banished by Philip",
+  },
+  {
+    head: "Leichenfeier",
+    pos: "noun",
+    gloss: "funeral, funeral rites",
+  },
+  {
+    head: "Lemnos",
+    pos: "proper noun",
+    gloss: "Lemnos, the Aegean island ceded to Athens by the King’s Peace",
+  },
+  {
+    head: "Lesbos",
+    pos: "proper noun",
+    gloss: "Lesbos, the large island off the Aeolian coast",
+  },
+  {
+    head: "Leuktra",
+    pos: "proper noun",
+    gloss: "Leuctra, the Boeotian village where Epaminondas beat Sparta in 371 BC",
+  },
+  {
+    head: "Lokrer",
+    pos: "noun, plural",
+    gloss: "the Locrians, the Greek peoples of Locris in central Greece",
+  },
+  {
+    head: "lychnitisch",
+    pos: "adjective",
+    gloss: "of Lake Lychnitis (Ohrid), the Illyrian-Macedonian border lake",
+  },
+  {
+    head: "Lydien",
+    pos: "proper noun",
+    gloss: "Lydia, the kingdom and Persian satrapy of western Asia Minor, capital Sardis",
+  },
+  {
+    head: "Lyginos",
+    pos: "proper noun",
+    gloss: "the Lyginus, a river between Haemus and the Danube in the Triballian country",
+  },
+  {
+    head: "Lynkestier",
+    pos: "noun, plural",
+    gloss: "the Lyncestians, the people of Lyncestis in Upper Macedonia",
+  },
+  {
+    head: "Lynkestis",
+    pos: "proper noun",
+    gloss: "Lyncestis, the canton of Upper Macedonia around Lake Lychnitis",
+  },
+  {
+    head: "lynkestisch",
+    pos: "adjective",
+    gloss: "Lyncestian, of Lyncestis",
+  },
+  {
+    head: "Lysandros",
+    pos: "proper noun",
+    gloss: "Lysander, the Spartan admiral who destroyed the Athenian fleet at Aegospotami and the walls of Athens in 404 BC",
+  },
+  {
+    head: "Machatas",
+    pos: "proper noun",
+    gloss: "Machatas, brother of Derdas and a noble at Philip’s court",
+  },
+  {
+    head: "Machtbildung",
+    pos: "noun",
+    gloss: "the formation of power, state-building",
+  },
+  {
+    head: "Machtelement",
+    pos: "noun",
+    gloss: "element of power",
+  },
+  {
+    head: "Maider",
+    pos: "noun, plural",
+    gloss: "the Maedi, a Thracian people on the upper Strymon, whom Alexander subdued in 340 BC",
+  },
+  {
+    head: "Makedone",
+    pos: "noun",
+    gloss: "a Macedonian (plural Makedonen, the Macedonians), as against the Greeks",
+  },
+  {
+    head: "Malier",
+    pos: "noun, plural",
+    gloss: "the Malians, the Greek people of the Spercheius valley near Thermopylae",
+  },
+  {
+    head: "Mantineia",
+    pos: "proper noun",
+    gloss: "Mantinea, the Arcadian city where Epaminondas won and fell in 362 BC",
+  },
+  {
+    head: "Marathonkämpfer",
+    pos: "noun",
+    gloss: "a fighter of Marathon, a veteran of the great victory over the Persians in 490 BC",
+  },
+  {
+    head: "Maussollos",
+    pos: "proper noun",
+    gloss: "Mausolus, satrap of Caria (d. 353 BC), whose tomb gave the mausoleum its name",
+  },
+  {
+    head: "Meder",
+    pos: "noun, plural",
+    gloss: "the Medes",
+  },
+  {
+    head: "Megalopolis",
+    pos: "proper noun",
+    gloss: "Megalopolis, the Arcadian federal capital founded by Epaminondas in 371 BC",
+  },
+  {
+    head: "Memnon",
+    pos: "proper noun",
+    gloss: "Memnon of Rhodes, Greek mercenary general in Persian service, brother of Mentor and Artabazus’ brother-in-law",
+  },
+  {
+    head: "Memphis",
+    pos: "proper noun",
+    gloss: "Memphis, the old capital of Egypt on the Nile",
+  },
+  {
+    head: "Menschenalter",
+    pos: "noun",
+    gloss: "a generation, the span of a human lifetime",
+  },
+  {
+    head: "Messenier",
+    pos: "noun, plural",
+    gloss: "the Messenians, the people of Messenia in the southwestern Peloponnese",
+  },
+  {
+    head: "misehrt",
+    pos: "adjective",
+    gloss: "dishonoured, disgraced: Droysen’s spelling of mißehrt",
+  },
+  {
+    head: "mislingen",
+    pos: "verb",
+    gloss: "to fail, to miscarry",
+  },
+  {
+    head: "Mistrauen",
+    pos: "noun",
+    gloss: "mistrust, distrust",
+  },
+  {
+    head: "Molosser",
+    pos: "noun, plural",
+    gloss: "the Molossians, the leading tribe of Epirus, ruled by Alexander’s mother’s house",
+  },
+  {
+    head: "Morawa",
+    pos: "proper noun",
+    gloss: "the Morava, the river of Serbia and Bulgaria in the Autariatae’s country",
+  },
+  {
+    head: "Mykale",
+    pos: "proper noun",
+    gloss: "Mycale, the Ionian promontory where the Greeks defeated the Persians in 479 BC",
+  },
+  {
+    head: "nachmals",
+    pos: "adverb",
+    gloss: "afterwards, later",
+  },
+  {
+    head: "nachrücken",
+    pos: "verb",
+    gloss: "to move up after, to follow",
+  },
+  {
+    head: "Naxos",
+    pos: "proper noun",
+    gloss: "Naxos, the Cycladic island",
+  },
+  {
+    head: "Nektanebos",
+    pos: "proper noun",
+    gloss: "Nectanebo II, last native pharaoh of Egypt (r. 360–343 BC), overthrown by Artaxerxes III",
+  },
+  {
+    head: "Neoptolemos",
+    pos: "proper noun",
+    gloss: "Neoptolemus, a son of Arrhabaeus, brought up at Philip’s court",
+  },
+  {
+    head: "Nessosthal",
+    pos: "proper noun",
+    gloss: "the valley of the Nessus (Nestos), the river of Thrace",
+  },
+  {
+    head: "Nikaia",
+    pos: "proper noun",
+    gloss: "Nicaea, the fortress at the eastern end of the pass of Thermopylae",
+  },
+  {
+    head: "Nikanor",
+    pos: "proper noun",
+    gloss: "Nicanor, son of Parmenion, Macedonian general",
+  },
+  {
+    head: "Nikostratos",
+    pos: "proper noun",
+    gloss: "Nicostratus, the Argive commander sent with 3000 men to the Persian king against Egypt",
+  },
+  {
+    head: "Nordufer",
+    pos: "noun",
+    gloss: "north bank, northern shore",
+  },
+  {
+    head: "nächstgesessen",
+    pos: "adjective",
+    gloss: "nearest neighbouring, dwelling nearest",
+  },
+  {
+    head: "Ochos",
+    pos: "proper noun",
+    gloss: "Ochus, personal name of Artaxerxes III (r. 359–338 BC), the Persian king who reconquered Egypt",
+  },
+  {
+    head: "Odryser",
+    pos: "noun, plural",
+    gloss: "the Odrysians, the Thracian people with its kingdom between Haemus and the Hebrus",
+  },
+  {
+    head: "odrysisch",
+    pos: "adjective",
+    gloss: "Odrysian, of the Thracian kingdom of the Odrysae",
+  },
+  {
+    head: "Olympias",
+    pos: "proper noun",
+    gloss: "Olympias, Philip’s Epirote wife and Alexander’s mother",
+  },
+  {
+    head: "Olynth",
+    pos: "proper noun",
+    gloss: "Olynthus, the leading city of the Chalcidian League, destroyed by Philip in 348 BC",
+  },
+  {
+    head: "Olynthier",
+    pos: "noun, plural",
+    gloss: "the Olynthians, the citizens of Olynthus",
+  },
+  {
+    head: "Onchestos",
+    pos: "proper noun",
+    gloss: "Onchestus, a Boeotian town on Lake Copais",
+  },
+  {
+    head: "Orbelos",
+    pos: "proper noun",
+    gloss: "the Orbelus (Belasica) mountains, boundary between Macedonia-Paeonia and Thrace",
+  },
+  {
+    head: "Orchomenier",
+    pos: "noun, plural",
+    gloss: "the Orchomenians, people of Boeotian Orchomenus",
+  },
+  {
+    head: "Orchomenos",
+    pos: "proper noun",
+    gloss: "Orchomenus, the old Boeotian city, rival of Thebes",
+  },
+  {
+    head: "Orestis",
+    pos: "proper noun",
+    gloss: "Orestis, the canton of Upper Macedonia at the source of the Haliacmon",
+  },
+  {
+    head: "Ormuzd",
+    pos: "proper noun",
+    gloss: "Ormuzd (Ahura Mazda), the god of light in the Persian religion",
+  },
+  {
+    head: "Oropos",
+    pos: "proper noun",
+    gloss: "Oropus, a border town between Attica and Boeotia",
+  },
+  {
+    head: "Orpheus",
+    pos: "proper noun",
+    gloss: "Orpheus, the legendary Thracian singer",
+  },
+  {
+    head: "Ossa",
+    pos: "proper noun",
+    gloss: "Mount Ossa in Thessaly",
+  },
+  {
+    head: "Paionen",
+    pos: "noun, plural",
+    gloss: "the Paeonians, the Thracian-related people of the upper Axius and Strymon",
+  },
+  {
+    head: "Paionien",
+    pos: "proper noun",
+    gloss: "Paeonia, the Paeonians’ land in northern Macedonia",
+  },
+  {
+    head: "Pammenes",
+    pos: "proper noun",
+    gloss: "Pammenes, Theban general who took 5000 men to Artabazus in 353 BC",
+  },
+  {
+    head: "Pangaion",
+    pos: "proper noun",
+    gloss: "Mount Pangaeum, the gold-bearing mountain near Amphipolis, which Philip took",
+  },
+  {
+    head: "Parition",
+    pos: "noun",
+    gloss: "obedience, compliance (Latin parere); the Phocians were to be forced into submission",
+  },
+  {
+    head: "Parmenion",
+    pos: "proper noun",
+    gloss: "Parmenion (c. 400–330 BC), Philip’s and Alexander’s chief general",
+  },
+  {
+    head: "Particularismus",
+    pos: "noun",
+    gloss: "particularism, the tendency of separate states or peoples to insist on their independence",
+  },
+  {
+    head: "particularistisch",
+    pos: "adjective",
+    gloss: "particularist",
+  },
+  {
+    head: "Patroklos",
+    pos: "proper noun",
+    gloss: "Patroclus, Achilles’ friend in the Iliad",
+  },
+  {
+    head: "Pelasgos",
+    pos: "proper noun",
+    gloss: "Pelasgus, the legendary king of Argos from whom the Pelasgians took their name",
+  },
+  {
+    head: "Pelion",
+    pos: "proper noun",
+    gloss: "Pelium, the Illyrian fortress at the western pass of Macedonia, taken by Alexander in 335 BC",
+  },
+  {
+    head: "Pella",
+    pos: "proper noun",
+    gloss: "Pella, the capital of Macedonia from Archelaus on",
+  },
+  {
+    head: "Pelopidas",
+    pos: "proper noun",
+    gloss: "Pelopidas, the Theban general (d. 364 BC), who freed the Cadmea and led against Thessaly and Macedon",
+  },
+  {
+    head: "Peloponnesier",
+    pos: "noun, plural",
+    gloss: "the Peloponnesians",
+  },
+  {
+    head: "Pelusion",
+    pos: "proper noun",
+    gloss: "Pelusium, the Egyptian border fortress on the Nile’s eastern mouth",
+  },
+  {
+    head: "Peneios",
+    pos: "proper noun",
+    gloss: "the Peneius, the river of Thessaly",
+  },
+  {
+    head: "perikleisch",
+    pos: "adjective",
+    gloss: "of Pericles, Periclean",
+  },
+  {
+    head: "Perinth",
+    pos: "proper noun",
+    gloss: "Perinthus, the Greek city on the Propontis besieged by Philip in 340 BC",
+  },
+  {
+    head: "Perserkrieg",
+    pos: "noun",
+    gloss: "a Persian war, the wars of the Greeks against Persia",
+  },
+  {
+    head: "Perserkönig",
+    pos: "noun",
+    gloss: "the Persian king",
+  },
+  {
+    head: "Persermacht",
+    pos: "noun",
+    gloss: "Persian power",
+  },
+  {
+    head: "Perserreich",
+    pos: "noun",
+    gloss: "the Persian empire",
+  },
+  {
+    head: "Perservolk",
+    pos: "noun",
+    gloss: "the Persian people",
+  },
+  {
+    head: "Phalange",
+    pos: "noun",
+    gloss: "phalanx, the close order of the Macedonian infantry",
+  },
+  {
+    head: "Pharnabazos",
+    pos: "proper noun",
+    gloss: "Pharnabazus, Persian satrap of Hellespontine Phrygia c. 413–370 BC",
+  },
+  {
+    head: "Pherai",
+    pos: "proper noun",
+    gloss: "Pherae, the Thessalian city of the tyrants Jason and Alexander",
+  },
+  {
+    head: "Philhellenen",
+    pos: "noun, plural",
+    gloss: "Philhellenes, friends of the Greeks",
+  },
+  {
+    head: "Philippos",
+    pos: "proper noun",
+    gloss: "Philip (Droysen’s Greek spelling): Philip II of Macedon, and also his brother and others; ambiguous",
+  },
+  {
+    head: "Philophron",
+    pos: "proper noun",
+    gloss: "Philophron, the Greek commander of the Persian border fortress Pelusium",
+  },
+  {
+    head: "Philotas",
+    pos: "proper noun",
+    gloss: "Philotas, son of Parmenion, Alexander’s cavalry commander",
+  },
+  {
+    head: "phoinikisch",
+    pos: "adjective",
+    gloss: "Phoenician",
+  },
+  {
+    head: "Phokier",
+    pos: "noun, plural",
+    gloss: "the Phocians, people of Phocis, who seized Delphi in the Third Sacred War",
+  },
+  {
+    head: "Phokion",
+    pos: "proper noun",
+    gloss: "Phocion, Athenian general and statesman (c. 402–318 BC)",
+  },
+  {
+    head: "Phokis",
+    pos: "proper noun",
+    gloss: "Phocis, the region of central Greece with Delphi",
+  },
+  {
+    head: "Pindos",
+    pos: "proper noun",
+    gloss: "the Pindus, the mountain range between Epirus and Thessaly",
+  },
+  {
+    head: "Plataiai",
+    pos: "proper noun",
+    gloss: "Plataea, the Boeotian city, scene of the Greek victory in 479 BC",
+  },
+  {
+    head: "Plataier",
+    pos: "noun, plural",
+    gloss: "the Plataeans",
+  },
+  {
+    head: "Pleurias",
+    pos: "proper noun",
+    gloss: "Pleurias, Illyrian prince whom Philip defeated c. 358 BC",
+  },
+  {
+    head: "pontisch",
+    pos: "adjective",
+    gloss: "Pontic, of the Black Sea",
+  },
+  {
+    head: "Propontis",
+    pos: "proper noun",
+    gloss: "the Propontis, the Sea of Marmara",
+  },
+  {
+    head: "Ptolemaios",
+    pos: "proper noun",
+    gloss: "Ptolemy: son of Lagus, later king of Egypt, Alexander’s friend; and Ptolemy of Alorus, regent of Macedonia",
+  },
+  {
+    head: "Punier",
+    pos: "noun, plural",
+    gloss: "the Phoenicians of Carthage, the Carthaginians",
+  },
+  {
+    head: "Raschheit",
+    pos: "noun",
+    gloss: "swiftness",
+  },
+  {
+    head: "Reichsheer",
+    pos: "noun",
+    gloss: "imperial army",
+  },
+  {
+    head: "Reichsverweser",
+    pos: "noun",
+    gloss: "regent, imperial administrator",
+  },
+  {
+    head: "Rhodope",
+    pos: "proper noun",
+    gloss: "the Rhodope mountains of Thrace",
+  },
+  {
+    head: "Samos",
+    pos: "proper noun",
+    gloss: "Samos, the Ionian island",
+  },
+  {
+    head: "Sardes",
+    pos: "proper noun",
+    gloss: "Sardis, the capital of Lydia and the seat of the Persian satrap",
+  },
+  {
+    head: "Satrapie",
+    pos: "noun",
+    gloss: "a satrapy, a Persian province",
+  },
+  {
+    head: "Schwerbewaffnete",
+    pos: "noun, plural",
+    gloss: "the heavily armed, the hoplites",
+  },
+  {
+    head: "Seebund",
+    pos: "noun",
+    gloss: "a naval league, the maritime confederacy of Athens",
+  },
+  {
+    head: "Seeherrschaft",
+    pos: "noun",
+    gloss: "command of the sea, naval supremacy",
+  },
+  {
+    head: "sicilisch",
+    pos: "adjective",
+    gloss: "Sicilian",
+  },
+  {
+    head: "Sidon",
+    pos: "proper noun",
+    gloss: "Sidon, the Phoenician city",
+  },
+  {
+    head: "Sidonier",
+    pos: "noun, plural",
+    gloss: "the Sidonians",
+  },
+  {
+    head: "Sirrhas",
+    pos: "proper noun",
+    gloss: "Sirrhas, the Elymiote prince allied with Arrhabaeus",
+  },
+  {
+    head: "Skardos",
+    pos: "proper noun",
+    gloss: "the Scardus, the mountain range between Illyria and Macedonia",
+  },
+  {
+    head: "Skyros",
+    pos: "proper noun",
+    gloss: "Scyros, the Aegean island ceded to Athens by the King’s Peace",
+  },
+  {
+    head: "Skythen",
+    pos: "noun, plural",
+    gloss: "the Scythians",
+  },
+  {
+    head: "Soldtruppe",
+    pos: "noun",
+    gloss: "a mercenary corps",
+  },
+  {
+    head: "Spartaner",
+    pos: "noun, plural",
+    gloss: "the Spartans, the citizens of Sparta",
+  },
+  {
+    head: "Spartanerkönig",
+    pos: "noun",
+    gloss: "a Spartan king",
+  },
+  {
+    head: "Spartanerstadt",
+    pos: "noun",
+    gloss: "the Spartan city",
+  },
+  {
+    head: "Staatenleben",
+    pos: "noun",
+    gloss: "the life of states, international life",
+  },
+  {
+    head: "Staatsleben",
+    pos: "noun",
+    gloss: "political life",
+  },
+  {
+    head: "Stratege",
+    pos: "noun",
+    gloss: "a strategos, a general; the Athenian board of ten generals",
+  },
+  {
+    head: "Strymon",
+    pos: "proper noun",
+    gloss: "the Strymon, the river of Thrace and Macedonia",
+  },
+  {
+    head: "Subsidien",
+    pos: "noun, plural",
+    gloss: "subsidies, money payments by one power to another",
+  },
+  {
+    head: "Susa",
+    pos: "proper noun",
+    gloss: "Susa, the Persian capital in Elam",
+  },
+  {
+    head: "Sybaris",
+    pos: "proper noun",
+    gloss: "Sybaris, the Greek city of southern Italy, destroyed by Croton in 510 BC",
+  },
+  {
+    head: "Syrakus",
+    pos: "proper noun",
+    gloss: "Syracuse, the leading Greek city of Sicily",
+  },
+  {
+    head: "Syrmos",
+    pos: "proper noun",
+    gloss: "Syrmus, king of the Triballians, defeated by Alexander in 335 BC",
+  },
+  {
+    head: "Syrte",
+    pos: "proper noun",
+    gloss: "the Syrtes, the gulfs on the North African coast",
+  },
+  {
+    head: "Söldnerthum",
+    pos: "noun",
+    gloss: "the mercenary system, mercenaryism",
+  },
+  {
+    head: "Tainaron",
+    pos: "proper noun",
+    gloss: "Taenarum, the southern cape of the Peloponnese",
+  },
+  {
+    head: "Tamos",
+    pos: "proper noun",
+    gloss: "Tamos, an Egyptian admiral in Persian service",
+  },
+  {
+    head: "Tarentiner",
+    pos: "noun, plural",
+    gloss: "the Tarentines, people of Tarentum",
+  },
+  {
+    head: "Taulantiner",
+    pos: "noun, plural",
+    gloss: "the Taulantians, an Illyrian people on the Adriatic coast",
+  },
+  {
+    head: "Tauros",
+    pos: "proper noun",
+    gloss: "the Taurus mountains of southern Asia Minor",
+  },
+  {
+    head: "Tempelland",
+    pos: "noun",
+    gloss: "temple land, land belonging to a sanctuary",
+  },
+  {
+    head: "Tempelräuber",
+    pos: "noun",
+    gloss: "a temple robber, a looter of sanctuary treasures",
+  },
+  {
+    head: "Tenedos",
+    pos: "proper noun",
+    gloss: "Tenedos, the island off the Troad",
+  },
+  {
+    head: "Tennes",
+    pos: "proper noun",
+    gloss: "Tennes, king of Sidon who revolted against Persia c. 351 BC",
+  },
+  {
+    head: "Teres",
+    pos: "proper noun",
+    gloss: "Teres, the founder of the Odrysian kingdom of Thrace",
+  },
+  {
+    head: "Thebaner",
+    pos: "noun, plural",
+    gloss: "the Thebans",
+  },
+  {
+    head: "Theilfürstenthum",
+    pos: "noun",
+    gloss: "a partial principality, a petty principality",
+  },
+  {
+    head: "Thespiai",
+    pos: "proper noun",
+    gloss: "Thespiae, a Boeotian city",
+  },
+  {
+    head: "Thespier",
+    pos: "noun, plural",
+    gloss: "the Thespians",
+  },
+  {
+    head: "Thessaler",
+    pos: "noun, plural",
+    gloss: "the Thessalians",
+  },
+  {
+    head: "Thessalien",
+    pos: "proper noun",
+    gloss: "Thessaly",
+  },
+  {
+    head: "Thessalos",
+    pos: "proper noun",
+    gloss: "Thessalus, the actor who served as Alexander’s go-between with Pixodarus",
+  },
+  {
+    head: "Thrakerkönig",
+    pos: "noun",
+    gloss: "a Thracian king",
+  },
+  {
+    head: "Thronerbe",
+    pos: "noun",
+    gloss: "heir to the throne",
+  },
+  {
+    head: "Timoleon",
+    pos: "proper noun",
+    gloss: "Timoleon of Corinth, the liberator of Sicily",
+  },
+  {
+    head: "Tissaphernes",
+    pos: "proper noun",
+    gloss: "Tissaphernes, Persian satrap in Sardis",
+  },
+  {
+    head: "Triballer",
+    pos: "noun, plural",
+    gloss: "the Triballians, the Thracian-Illyrian people between Haemus and the Danube",
+  },
+  {
+    head: "Triballerfürst",
+    pos: "noun",
+    gloss: "the Triballian prince",
+  },
+  {
+    head: "Turanier",
+    pos: "noun, plural",
+    gloss: "the Turanians, the nomadic enemies of the Iranians in Persian legend",
+  },
+  {
+    head: "Tyrannis",
+    pos: "noun",
+    gloss: "tyranny, rule by a tyrant",
+  },
+  {
+    head: "Umwallung",
+    pos: "noun",
+    gloss: "enclosure by a wall",
+  },
+  {
+    head: "ungeeint",
+    pos: "adjective",
+    gloss: "not united, disunited",
+  },
+  {
+    head: "Unterhandlung",
+    pos: "noun",
+    gloss: "negotiation",
+  },
+  {
+    head: "Usurpation",
+    pos: "noun",
+    gloss: "usurpation",
+  },
+  {
+    head: "verknechtet",
+    pos: "adjective",
+    gloss: "enslaved",
+  },
+  {
+    head: "Verschanzung",
+    pos: "noun",
+    gloss: "an entrenchment",
+  },
+  {
+    head: "Vliess",
+    pos: "noun",
+    gloss: "the Golden Fleece",
+  },
+  {
+    head: "vollauf",
+    pos: "adverb",
+    gloss: "fully, amply",
+  },
+  {
+    head: "vorauf",
+    pos: "adverb",
+    gloss: "ahead, in front",
+  },
+  {
+    head: "vorausgesandt",
+    pos: "adjective",
+    gloss: "sent ahead",
+  },
+  {
+    head: "Willkühr",
+    pos: "noun",
+    gloss: "arbitrariness, arbitrary will",
+  },
+  {
+    head: "willkührlich",
+    pos: "adjective",
+    gloss: "arbitrary",
+  },
+  {
+    head: "Wurfgeschütz",
+    pos: "noun",
+    gloss: "a missile engine, catapult",
+  },
+  {
+    head: "Xerxes",
+    pos: "proper noun",
+    gloss: "Xerxes I, king of Persia (r. 486–465 BC)",
+  },
+  {
+    head: "Zarathustra",
+    pos: "proper noun",
+    gloss: "Zarathustra (Zoroaster), the prophet of the Persian religion",
+  },
+  {
+    head: "Zerrüttung",
+    pos: "noun",
+    gloss: "disruption, breakdown",
+  },
+  {
+    head: "zurückwerfen",
+    pos: "verb",
+    gloss: "to throw back, to repel",
+  },
+  {
+    head: "Perdikkas",
+    pos: "proper noun",
+    gloss: "Perdiccas: name of Macedonian kings in this book, chiefly Perdiccas II (d. c. 413 BC) and Perdiccas III (d. 359 BC), Philip II’s elder brother",
+  },
+  {
+    head: "Philipp",
+    pos: "proper noun",
+    gloss: "Philip II of Macedon (r. 359–336 BC), Alexander’s father, who made Macedonia master of Greece",
+  },
+  {
+    head: "Dareios",
+    pos: "proper noun",
+    gloss: "Darius: Darius I (r. 522–486 BC) and Darius II (r. 423–404 BC), Persian kings; Darius III Codomannus (r. 336–330 BC) comes later; read the ordinal",
+  },
+  {
+    head: "Platon",
+    pos: "proper noun",
+    gloss: "Plato (c. 428–348 BC), the Athenian philosopher and his school, the Academy",
+  },
+  {
+    head: "Aristoteles",
+    pos: "proper noun",
+    gloss: "Aristotle (384–322 BC), the philosopher from Stagira, Alexander’s tutor",
+  },
+  {
+    head: "Makedonien",
+    pos: "proper noun",
+    gloss: "Macedonia, the kingdom north of Thessaly ruled by the house of the Argeadae",
+  },
+  {
+    head: "Illyrien",
+    pos: "proper noun",
+    gloss: "Illyria, the mountainous country of the western Balkans between the Adriatic and Macedonia",
+  },
+  {
+    head: "Thrakien",
+    pos: "proper noun",
+    gloss: "Thrace, the country east of Macedonia between the Aegean, the Black Sea and the Danube",
+  },
+  {
+    head: "Kilikien",
+    pos: "proper noun",
+    gloss: "Cilicia, the Persian satrapy in southeastern Asia Minor",
+  },
+  {
+    head: "Arkadien",
+    pos: "proper noun",
+    gloss: "Arcadia, the mountain country of the central Peloponnese",
+  },
+  {
+    head: "Thermopylen",
+    pos: "proper noun",
+    gloss: "Thermopylae, the pass between Thessaly and Locris, the gateway to southern Greece",
+  },
+  {
+    head: "Attika",
+    pos: "proper noun",
+    gloss: "Attica, the territory of Athens",
+  },
+  {
+    head: "Byzanz",
+    pos: "proper noun",
+    gloss: "Byzantium, the Megarian city on the Bosporus, besieged by Philip in 340 BC",
+  },
+  {
+    head: "Peloponnes",
+    pos: "proper noun",
+    gloss: "the Peloponnese, the southern peninsula of Greece",
+  },
+  {
+    head: "Aegypten",
+    pos: "proper noun",
+    gloss: "Egypt, the Nile kingdom, a Persian satrapy until 404, independent 404–343 BC and then Persian again",
+  },
+  {
+    head: "Theben",
+    pos: "proper noun",
+    gloss: "Thebes, the principal city of Boeotia, which Alexander destroyed in 335 BC",
+  },
+  {
+    head: "Korinth",
+    pos: "proper noun",
+    gloss: "Corinth, the Greek city on the Isthmus, seat of the League of Corinth",
+  },
+  {
+    head: "Donau",
+    pos: "proper noun",
+    gloss: "the Danube, the great river of the north, called by the Greeks the Istros",
+  },
+  {
+    head: "Satrap",
+    pos: "noun",
+    gloss: "a satrap, a Persian provincial governor",
   },
 ];

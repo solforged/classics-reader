@@ -1,0 +1,74 @@
+# Termbase for the English of Droysen's Geschichte des Hellenismus: one fixed rendering per German term or name whose
+# English could otherwise drift. Columns: German lemma (as UDPipe gives it) <TAB> English rendering(s), "|" between
+# allowed variants <TAB> note. Droysen writes Greek names in their Greek form (Ptolemaios, Phoinikien, Chaironeia); the
+# English gives the usual English form (Ptolemy, Phoenicia, Chaeronea). The audit (corpora/altertum/audit.test.ts) checks
+# that wherever a German term occurs in a paragraph, one of its renderings occurs in the English of that paragraph.
+Hellenismus	Hellenism	the name Droysen gave the age after Alexander
+Königthum	kingship|monarchy|king|kings|royal	the institution; "monarchy" where Droysen sets it against republics
+Großkönig	Great King	the Persian king
+Satrap	satrap|satraps
+Hetairen	Companions	the Macedonian king's noble horsemen and intimates
+Phalanx	phalanx
+Söldner	mercenary|mercenaries
+Hellene	Hellene|Hellenes|Greek|Greeks
+Hellenen	Hellenes|Greeks|Greek
+Athen	Athens|Athenian|Athenians|Athen.	"Athen." in the notes cites Athenaeus and stays as printed
+Theben	Thebes|Theban|Thebans
+Philipp	Philip
+Philippos	Philip
+Alexandros	Alexander
+Makedonien	Macedonia|Macedonian|Macedonians|Makedonien	"Makedonien" as a German book title (Abel) stays as printed
+Aegypten	Egypt|Egyptian
+Dareios	Darius
+Korinth	Corinth|Corinthian
+Perdikkas	Perdiccas
+Kyros	Cyrus
+Thessalien	Thessaly|Thessalian|Thessalians
+Kleinasien	Asia Minor
+Kadmeia	Cadmea
+Peloponnes	Peloponnese|Peloponnesian|Peloponnesians
+Sicilien	Sicily|Sicilian
+Byzanz	Byzantium
+Chaironeia	Chaeronea
+Agesilaos	Agesilaus
+Donau	Danube
+Kypros	Cyprus|Cypriot|Cypriots
+Antipatros	Antipater
+Ochos	Ochus
+Boiotien	Boeotia|Boeotian|Boeotians
+Olynth	Olynthus|Olynth.	"Olynth." in the notes cites Demosthenes' Olynthiacs and stays as printed
+Ptolemaios	Ptolemy
+Syrakus	Syracuse
+Lysandros	Lysander
+Artabazos	Artabazus
+Epeiros	Epirus
+Pherai	Pherae
+Thrakien	Thrace|Thracian|Thracians
+Charidemos	Charidemus
+Archelaos	Archelaus
+Aeropos	Aeropus
+Kleitos	Cleitus
+Platon	Plato
+Perinth	Perinthus
+Aristoteles	Aristotle
+Euboia	Euboea|Euboean|Euboeans
+Attika	Attica
+Kilikien	Cilicia
+Chalkidike	Chalcidice
+Hebros	Hebrus
+Epameinondas	Epaminondas
+Illyrien	Illyria|Illyrian|Illyrians
+Lynkestier	Lyncestian|Lyncestians|Lyncestis
+Kleopatra	Cleopatra
+Rhodos	Rhodes|Rhodian|Rhodians
+Arkadien	Arcadia|Arcadian|Arcadians
+Sardes	Sardis
+Themistokles	Themistocles
+Mantineia	Mantinea
+Pharnabazos	Pharnabazus
+Messenien	Messenia|Messenian|Messenians
+Jonien	Ionia|Ionian|Ionians
+Arrhabaios	Arrhabaeus
+Plataiai	Plataea
+Thermopylen	Thermopylae
+Phrygien	Phrygia|Phrygian
