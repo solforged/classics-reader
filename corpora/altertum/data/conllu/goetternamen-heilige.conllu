@@ -1,0 +1,3280 @@
+# generator = UDPipe 2, https://lindat.mff.cuni.cz/services/udpipe
+# udpipe_model = german-gsd-ud-2.17-251125
+# udpipe_model_licence = CC BY-NC-SA
+# unit = goetternamen-heilige
+# par = 1
+# sent_id = goetternamen-heilige-p1-s1
+# text = Es ist wichtig festzustellen, dass diese ursprüngliche form religiöser begriffsbildung auch im Christenthum von neuem durchbricht.
+1	Es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	wichtig	wichtig	ADJ	ADJD	Degree=Pos	_	_	_	_
+4	festzustellen	feststellen	VERB	VVIZU	VerbForm=Inf	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	dass	dass	SCONJ	KOUS	_	_	_	_	_
+7	diese	dieser	DET	PDAT	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+8	ursprüngliche	ursprünglich	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+9	form	Form	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+10	religiöser	religiös	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+11	begriffsbildung	Begriffsbildung	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+12	auch	auch	ADV	ADV	_	_	_	_	_
+13-14	im	_	_	_	_	_	_	_	_
+13	in	in	ADP	APPR	_	_	_	_	_
+14	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+15	Christenthum	Christenthum	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+16	von	von	ADP	APPR	_	_	_	_	_
+17	neuem	neu	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+18	durchbricht	durchbrechen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 1
+# sent_id = goetternamen-heilige-p1-s2
+# text = Wir können uns die wahrheit nicht klar genug machen, dass das heidenthum für die massen, die sich zum glauben an den gekreuzigten bekannten, nur in der form, nicht im wesen sich änderte;
+1	Wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	können	können	AUX	VMFIN	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	uns	wir	PRON	PRF	Case=Dat|Number=Plur|Person=1|PronType=Prs|Reflex=Yes	_	_	_	_
+4	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	wahrheit	Wahrheit	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+6	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+7	klar	klar	ADJ	ADJD	Degree=Pos	_	_	_	_
+8	genug	genug	ADV	ADV	PronType=Ind	_	_	_	_
+9	machen	machen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	$,	_	_	_	_	_
+11	dass	dass	SCONJ	KOUS	_	_	_	_	_
+12	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+13	heidenthum	Heidenthum	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+14	für	für	ADP	APPR	_	_	_	_	_
+15	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+16	massen	massen	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	$,	_	_	_	_	_
+18	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+19	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+20-21	zum	_	_	_	_	_	_	_	_
+20	zu	zu	ADP	APPR	_	_	_	_	_
+21	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+22	glauben	glauben	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+23	an	an	ADP	APPR	_	_	_	_	_
+24	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+25	gekreuzigten	gekreuzigt	ADJ	ADJA	Case=Dat|Number=Plur	_	_	_	_
+26	bekannten	bekennen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	$,	_	_	_	_	_
+28	nur	nur	ADV	ADV	_	_	_	_	_
+29	in	in	ADP	APPR	_	_	_	_	_
+30	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+31	form	Form	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	$,	_	_	_	_	_
+33	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+34-35	im	_	_	_	_	_	_	_	_
+34	in	in	ADP	APPR	_	_	_	_	_
+35	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+36	wesen	wesen	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+37	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+38	änderte	ändern	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+39	;	;	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 1
+# sent_id = goetternamen-heilige-p1-s3
+# text = dass die antriebe des religiösen bedürfnisses auch unter veränderten verhältnissen die gleichen bleiben und sich entsprechenden ausdruck schaffen mussten.
+1	dass	dass	SCONJ	KOUS	_	_	_	_	_
+2	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	antriebe	Antrieb	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+4	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+5	religiösen	religiös	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+6	bedürfnisses	bedürfnisses	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+7	auch	auch	ADV	ADV	_	_	_	_	_
+8	unter	unter	ADP	APPR	_	_	_	_	_
+9	veränderten	verändert	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Neut|Number=Plur	_	_	_	_
+10	verhältnissen	Verhältnis	NOUN	NN	Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+11	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	gleichen	gleich	NOUN	ADJA	Case=Acc|Number=Plur	_	_	_	_
+13	bleiben	bleiben	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	und	und	CCONJ	KON	_	_	_	_	_
+15	sich	sich	PRON	PRF	Case=Dat|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+16	entsprechenden	entsprechend	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+17	ausdruck	Ausdruck	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+18	schaffen	schaffen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+19	mussten	müssen	AUX	VMFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 1
+# sent_id = goetternamen-heilige-p1-s4
+# text = Die langen listen der heiligen, die in den litaneien der katholischen kirche angerufen werden, konnten nicht blosse namen bleiben.
+1	Die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	langen	lang	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+3	listen	Liste	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+4	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	heiligen	Heilige	NOUN	NN	Case=Gen|Number=Plur	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	$,	_	_	_	_	_
+7	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+8	in	in	ADP	APPR	_	_	_	_	_
+9	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	litaneien	litaneien	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+11	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+12	katholischen	katholisch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+13	kirche	Kirche	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+14	angerufen	anrufen	VERB	VVPP	VerbForm=Part	_	_	_	_
+15	werden	werden	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	$,	_	_	_	_	_
+17	konnten	können	AUX	VMFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+18	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+19	blosse	bloß	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+20	namen	Name	NOUN	NN	VerbForm=Inf	_	_	_	_
+21	bleiben	bleiben	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 1
+# sent_id = goetternamen-heilige-p1-s5
+# text = Gerade so wie ehemals in den gebetformularen der pontifices die ganze reihe der göttlichen einzelbegriffe, in welche sich die dem göttlichen schutz empfohlene handlung zerlegen liess, vor den betenden vorüberzog, so suchte man nun in jenen heiligen die vertreter aller der einzelbedürfnisse, welche den gläubigen zum gebete trieben.
+1	Gerade	gerade	ADV	ADV	_	_	_	_	_
+2	so	so	ADV	ADV	_	_	_	_	_
+3	wie	wie	SCONJ	KOUS	_	_	_	_	_
+4	ehemals	ehemals	ADV	ADV	_	_	_	_	_
+5	in	in	ADP	APPR	_	_	_	_	_
+6	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	gebetformularen	gebetformularen	NOUN	NN	Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+8	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	pontifices	pontifices	PROPN	NE	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+10	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	ganze	ganz	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+12	reihe	Reihe	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+13	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	göttlichen	göttlich	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+15	einzelbegriffe	einzelbegriffe	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	$,	_	_	_	_	_
+17	in	in	ADP	APPR	_	_	_	_	_
+18	welche	welcher	DET	PRELS	Case=Dat|Gender=Masc|Number=Sing|PronType=Int,Rel	_	_	_	_
+19	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+20	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+21	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+22	göttlichen	göttlich	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+23	schutz	schutz	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+24	empfohlene	empfohlen	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+25	handlung	Handlung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+26	zerlegen	zerlegen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+27	liess	lassen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	$,	_	_	_	_	_
+29	vor	vor	ADP	APPR	_	_	_	_	_
+30	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+31	betenden	betenden	NOUN	NN	Case=Dat|Number=Plur	_	_	_	_
+32	vorüberzog	vorüberziehen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+33	,	,	PUNCT	$,	_	_	_	_	_
+34	so	so	ADV	ADV	_	_	_	_	_
+35	suchte	suchen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+36	man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+37	nun	nun	ADV	ADV	_	_	_	_	_
+38	in	in	ADP	APPR	_	_	_	_	_
+39	jenen	jener	DET	PDAT	Case=Dat|Gender=Masc|Number=Plur|PronType=Dem	_	_	_	_
+40	heiligen	Heilige	NOUN	NN	Case=Dat|Number=Plur	_	_	_	_
+41	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+42	vertreter	vertreter	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+43	aller	alle	DET	PIS	Case=Gen|Gender=Masc|Number=Plur|PronType=Tot	_	_	_	_
+44	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+45	einzelbedürfnisse	Einzelbedürfnis	NOUN	NN	Case=Gen|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+46	,	,	PUNCT	$,	_	_	_	_	_
+47	welche	welcher	DET	PRELS	Case=Nom|Number=Plur|PronType=Int,Rel	_	_	_	_
+48	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+49	gläubigen	gläubig	NOUN	NN	Case=Dat|Number=Plur	_	_	_	_
+50-51	zum	_	_	_	_	_	_	_	_
+50	zu	zu	ADP	APPR	_	_	_	_	_
+51	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+52	gebete	Gebete	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+53	trieben	treiben	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+54	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 1
+# sent_id = goetternamen-heilige-p1-s6
+# text = Die gegebenen heiligennamen ersparten die neubildung begrifflicher ausdrücke, man brauchte nur die fortlebenden begriffe, sei es nach dem wink, den sagen und bilder der kirche gaben, sei es willkürlich auf die einzelnen heiligen zu übertragen.
+1	Die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	gegebenen	gegeben	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+3	heiligennamen	Heiligenname	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+4	ersparten	ersparen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+5	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+6	neubildung	Neubildung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+7	begrifflicher	begrifflich	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+8	ausdrücke	Ausdruck	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	$,	_	_	_	_	_
+10	man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+11	brauchte	brauchen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+12	nur	nur	ADV	ADV	_	_	_	_	_
+13	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+14	fortlebenden	fortlebend	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+15	begriffe	begriffe	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	$,	_	_	_	_	_
+17	sei	sein	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+18	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+19	nach	nach	ADP	APPR	_	_	_	_	_
+20	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+21	wink	wink	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	$,	_	_	_	_	_
+23	den	der	PRON	PRELS	Case=Acc|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+24	sagen	sagen	NOUN	VVFIN	VerbForm=Inf	_	_	_	_
+25	und	und	CCONJ	KON	_	_	_	_	_
+26	bilder	Bild	NOUN	NN	Case=Nom|Gender=Neut|Number=Plur	_	_	_	_
+27	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+28	kirche	Kirche	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+29	gaben	geben	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	$,	_	_	_	_	_
+31	sei	sein	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+32	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+33	willkürlich	willkürlich	ADJ	ADJD	Degree=Pos	_	_	_	_
+34	auf	auf	ADP	APPR	_	_	_	_	_
+35	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+36	einzelnen	einzeln	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+37	heiligen	Heilige	NOUN	NN	Case=Acc|Number=Plur	_	_	_	_
+38	zu	zu	PART	PTKZU	_	_	_	_	_
+39	übertragen	übertragen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+40	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 2
+# sent_id = goetternamen-heilige-p2-s1
+# text = In der that ist ein grosser theil der christlichen heiligen in die stelle alter indigitamentengötter eingetreten;
+1	In	in	ADP	APPR	_	_	_	_	_
+2	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+3	that	that	PROPN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+4	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+6	grosser	gross	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+7	theil	theil	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+8	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	christlichen	christlich	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+10	heiligen	Heilige	NOUN	NN	Case=Gen|Number=Plur	_	_	_	_
+11	in	in	ADP	APPR	_	_	_	_	_
+12	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	stelle	stellen	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+14	alter	alt	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+15	indigitamentengötter	indigitamentengötter	ADJ	ADJD	Degree=Pos	_	_	_	_
+16	eingetreten	eintreten	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+17	;	;	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 2
+# sent_id = goetternamen-heilige-p2-s2
+# text = sie haben wie diese meist ihr eng abgegrenztes wirkungsgebiet.
+1	sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	haben	haben	VERB	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	wie	wie	ADP	KOKOM	_	_	_	_	_
+4	diese	dieser	DET	PDS	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+5	meist	meist	ADV	ADV	_	_	_	_	_
+6	ihr	ihr	DET	PPOSAT	Case=Acc|Gender=Neut|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+7	eng	eng	ADJ	ADJD	Degree=Pos	_	_	_	_
+8	abgegrenztes	abgegrenzt	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+9	wirkungsgebiet	wirkungsgebiet	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 2
+# sent_id = goetternamen-heilige-p2-s3
+# text = Und in erster linie sind es immer die in den litaneien der römischen kirche namentlich aufgeführten heiligen, von denen wir eine solche umwerthung im glauben des volks erwarten dürfen.
+1	Und	und	CCONJ	KON	_	_	_	_	_
+2	in	in	ADP	APPR	_	_	_	_	_
+3	erster	erst	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing|NumType=Ord	_	_	_	_
+4	linie	linie	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+5	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+7	immer	immer	ADV	ADV	_	_	_	_	_
+8	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	in	in	ADP	APPR	_	_	_	_	_
+10	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	litaneien	Litanei	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+12	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	römischen	römisch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+14	kirche	Kirche	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+15	namentlich	namentlich	ADJ	ADJD	Degree=Pos	_	_	_	_
+16	aufgeführten	aufgeführt	ADJ	ADJA	Case=Dat|Degree=Pos|Number=Plur	_	_	_	_
+17	heiligen	Heilige	NOUN	NN	Case=Dat|Number=Plur	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	$,	_	_	_	_	_
+19	von	von	ADP	APPR	_	_	_	_	_
+20	denen	der	PRON	PRELS	Case=Dat|Number=Plur|PronType=Dem,Rel	_	_	_	_
+21	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+22	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+23	solche	solcher	DET	PIAT	Case=Acc|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+24	umwerthung	Umwerthung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+25-26	im	_	_	_	_	_	_	_	_
+25	in	in	ADP	APPR	_	_	_	_	_
+26	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+27	glauben	Glaube	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+28	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+29	volks	volks	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+30	erwarten	erwarten	VERB	VVINF	VerbForm=Inf	_	_	_	_
+31	dürfen	dürfen	AUX	VMFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+32	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 2
+# sent_id = goetternamen-heilige-p2-s4
+# text = Ich will dieselben zu bequemerer übersicht in alphabetischer liste zusammenstellen:
+1	Ich	ich	PRON	PPER	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+2	will	wollen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	dieselben	derselbe	DET	PDS	Case=Acc|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+4	zu	zu	ADV	PTKA	_	_	_	_	_
+5	bequemerer	bequemerer	ADJ	ADJA	Case=Dat|Degree=Cmp|Gender=Fem|Number=Sing	_	_	_	_
+6	übersicht	übersicht	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+7	in	in	ADP	APPR	_	_	_	_	_
+8	alphabetischer	alphabetisch	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+9	liste	Liste	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+10	zusammenstellen	zusammenstellen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+11	:	:	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 3
+# sent_id = goetternamen-heilige-p3-s1
+# text = s.
+1	s	s	X	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+2	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 3
+# sent_id = goetternamen-heilige-p3-s2
+# text = Agatha s. Agnes s. Ambrosius s. Anastasia ap.
+1	Agatha	Agatha	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	s	s	X	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+3	.	.	PUNCT	$.	_	_	_	_	_
+4	Agnes	Agnes	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+5	s	s	X	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+6	.	.	PUNCT	$.	_	_	_	_	_
+7	Ambrosius	Ambrosius	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+8	s	s	X	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+9	.	.	PUNCT	$.	_	_	_	_	_
+10	Anastasia	Anastasia	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+11	ap	ap	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 3
+# sent_id = goetternamen-heilige-p3-s3
+# text = Andreas s. Antonius s. Augustinus ap.
+1	Andreas	Andreas	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	s	s	X	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+3	.	.	PUNCT	$.	_	_	_	_	_
+4	Antonius	Antonius	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+5	s	s	X	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+6	.	.	PUNCT	$.	_	_	_	_	_
+7	Augustinus	Augustinus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+8	ap	ap	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+9	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 3
+# sent_id = goetternamen-heilige-p3-s4
+# text = Barnabas ap.
+1	Barnabas	Barnabas	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	ap	ap	X	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+3	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 3
+# sent_id = goetternamen-heilige-p3-s5
+# text = Bartholomaeus s. Benedictus s. Bernardus s. Caecilia s. Catharina m. Cosmas et Damianus s.
+1	Bartholomaeus	Bartholomaeus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	s	s	X	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+3	.	.	PUNCT	$.	_	_	_	_	_
+4	Benedictus	Benedictus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+5	s	s	X	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+6	.	.	PUNCT	$.	_	_	_	_	_
+7	Bernardus	Bernardus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+8	s	s	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+9	.	.	PUNCT	$.	_	_	_	_	_
+10	Caecilia	Caecilia	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+11	s	s	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	$.	_	_	_	_	_
+13	Catharina	Catharina	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+14	m	m	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	$.	_	_	_	_	_
+16	Cosmas	Cosmas	PROPN	NE	Foreign=Yes	_	_	_	_
+17	et	et	CCONJ	NE	Foreign=Yes	_	_	_	_
+18	Damianus	Damianus	PROPN	NE	Foreign=Yes	_	_	_	_
+19	s	s	X	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 3
+# sent_id = goetternamen-heilige-p3-s6
+# text = Dominicus m. Fabianus s. Franciscus arch.
+1	Dominicus	Dominicus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	m	m	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+3	.	.	PUNCT	$.	_	_	_	_	_
+4	Fabianus	Fabianus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+5	s	s	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+6	.	.	PUNCT	$.	_	_	_	_	_
+7	Franciscus	Franciscus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+8	arch	arch	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+9	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 3
+# sent_id = goetternamen-heilige-p3-s7
+# text = Gabriel m. Gervasius et Protasius s. Gregorius
+1	Gabriel	Gabriel	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	m	m	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+3	.	.	PUNCT	$.	_	_	_	_	_
+4	Gervasius	Gervasius	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+5	et	et	CCONJ	KON	Foreign=Yes	_	_	_	_
+6	Protasius	Protasius	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+7	s	s	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+8	.	.	PUNCT	$.	_	_	_	_	_
+9	Gregorius	Gregorius	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 4
+# sent_id = goetternamen-heilige-p4-s1
+# text = s.
+1	s	s	X	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+2	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 4
+# sent_id = goetternamen-heilige-p4-s2
+# text = Hieronymus die beiden ap.
+1	Hieronymus	Hieronymus	NOUN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	beiden	beide	DET	PIAT	Case=Nom|Number=Plur|NumType=Card|PronType=Tot	_	_	_	_
+4	ap	ap	X	NN	Abbr=Yes	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 4
+# sent_id = goetternamen-heilige-p4-s3
+# text = Jacobus mm.
+1	Jacobus	Jacobus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	mm	mm	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+3	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 4
+# sent_id = goetternamen-heilige-p4-s4
+# text = Innocentes Iohannes Baptista ap.
+1	Innocentes	Innocentes	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+2	Iohannes	Iohannes	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	Baptista	Baptista	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	ap	ap	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 4
+# sent_id = goetternamen-heilige-p4-s5
+# text = Iohannes s. Iohannes et Paulus s. Ioseph m. Laurentius ev. Lucas s. Lucia ev.
+1	Iohannes	Iohannes	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	s	s	X	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+3	.	.	PUNCT	$.	_	_	_	_	_
+4	Iohannes	Iohannes	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+5	et	et	CCONJ	NE	Foreign=Yes	_	_	_	_
+6	Paulus	Paulus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+7	s	s	X	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+8	.	.	PUNCT	$.	_	_	_	_	_
+9	Ioseph	Ioseph	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+10	m	m	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	$.	_	_	_	_	_
+12	Laurentius	Laurentius	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+13	ev	ev	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	$.	_	_	_	_	_
+15	Lucas	Lucas	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+16	s.	s.	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+17	Lucia	Lucia	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+18	ev	ev	X	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 4
+# sent_id = goetternamen-heilige-p4-s6
+# text = Marcus s. Maria Magdalena s. Martinus ap.
+1	Marcus	Marcus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	s	s	X	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+3	.	.	PUNCT	$.	_	_	_	_	_
+4	Maria	Maria	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+5	Magdalena	Magdalena	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+6	s	s	X	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+7	.	.	PUNCT	$.	_	_	_	_	_
+8	Martinus	Martinus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+9	ap	ap	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 4
+# sent_id = goetternamen-heilige-p4-s7
+# text = Matthaeus ap.
+1	Matthaeus	Matthaeus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	ap	ap	X	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+3	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 4
+# sent_id = goetternamen-heilige-p4-s8
+# text = Matthias arch. Michael s. Nicolaus ap.
+1	Matthias	Matthias	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	arch	arch	X	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+3	.	.	PUNCT	$.	_	_	_	_	_
+4	Michael	Michael	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+5	s	s	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+6	.	.	PUNCT	$.	_	_	_	_	_
+7	Nicolaus	Nicolaus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+8	ap	ap	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+9	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 4
+# sent_id = goetternamen-heilige-p4-s9
+# text = Paulus — Petrus — Philippus arch. Raphael m. Sebastianus s. Silvester ap.
+1	Paulus	Paulus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	—	—	PUNCT	$(	_	_	_	_	_
+3	Petrus	Petrus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	—	—	PUNCT	NE	_	_	_	_	_
+5	Philippus	Philippus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+6	arch	arch	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+7	.	.	PUNCT	$.	_	_	_	_	_
+8	Raphael	Raphael	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+9	m	m	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	$.	_	_	_	_	_
+11	Sebastianus	Sebastianus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+12	s	s	X	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	$.	_	_	_	_	_
+14	Silvester	Silvester	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+15	ap	ap	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 4
+# sent_id = goetternamen-heilige-p4-s10
+# text = Simon m. Stephanus ap.
+1	Simon	Simon	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	m	m	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+3	.	.	PUNCT	$.	_	_	_	_	_
+4	Stephanus	Stephanus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+5	ap	ap	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+6	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 4
+# sent_id = goetternamen-heilige-p4-s11
+# text = Thaddaeus ap.
+1	Thaddaeus	Thaddaeus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	ap	ap	X	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+3	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 4
+# sent_id = goetternamen-heilige-p4-s12
+# text = Thomas m. Vincentius
+1	Thomas	Thomas	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	m	m	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+3	.	.	PUNCT	$.	_	_	_	_	_
+4	Vincentius	Vincentius	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 5
+# sent_id = goetternamen-heilige-p5-s1
+# text = Mit dieser liste war dem bedürfniss des volks noch keineswegs genüge gethan.
+1	Mit	mit	ADP	APPR	_	_	_	_	_
+2	dieser	dieser	DET	PDAT	Case=Dat|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+3	liste	Liste	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+4	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+5	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+6	bedürfniss	bedürfniss	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+7	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+8	volks	volks	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+9	noch	noch	ADV	ADV	_	_	_	_	_
+10	keineswegs	keineswegs	ADV	ADV	_	_	_	_	_
+11	genüge	genüg	ADJ	ADV	Degree=Pos	_	_	_	_
+12	gethan	gethan	ADJ	VVPP	Degree=Pos|VerbForm=Part	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 5
+# sent_id = goetternamen-heilige-p5-s2
+# text = Es traten dazu die zahlreichen, einzelnen landschaften oder orten eigenthümlichen heiligen, die natürlich in ihrem besonderen bezirke auch besondere wichtigkeit haben mussten.
+1	Es	es	PRON	PPER	Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	traten	treten	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+3	dazu	dazu	ADV	PAV	PronType=Dem	_	_	_	_
+4	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	zahlreichen	zahlreich	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	$,	_	_	_	_	_
+7	einzelnen	einzeln	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+8	landschaften	landschaft	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+9	oder	oder	CCONJ	KON	_	_	_	_	_
+10	orten	orten	ADV	ADV	_	_	_	_	_
+11	eigenthümlichen	eigenthümlich	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+12	heiligen	Heilige	NOUN	NN	Case=Dat|Number=Plur	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	$,	_	_	_	_	_
+14	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+15	natürlich	natürlich	ADJ	ADV	Degree=Pos	_	_	_	_
+16	in	in	ADP	APPR	_	_	_	_	_
+17	ihrem	ihr	DET	PPOSAT	Case=Dat|Gender=Masc|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+18	besonderen	besonder	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+19	bezirke	Bezirk	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+20	auch	auch	ADV	ADV	_	_	_	_	_
+21	besondere	besonder	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+22	wichtigkeit	Wichtigkeit	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+23	haben	haben	VERB	VAINF	VerbForm=Inf	_	_	_	_
+24	mussten	müssen	AUX	VMFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 5
+# sent_id = goetternamen-heilige-p5-s3
+# text = Gar nicht selten hat auch das volk ohne gewissensskrupel sich selbst heilige nach seinem herzen geschaffen.
+1	Gar	gar	ADV	ADV	_	_	_	_	_
+2	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+3	selten	selten	ADJ	ADJD	Degree=Pos	_	_	_	_
+4	hat	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	auch	auch	ADV	ADV	_	_	_	_	_
+6	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+7	volk	volk	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+8	ohne	ohne	ADP	APPR	_	_	_	_	_
+9	gewissensskrupel	gewissensskrupel	NOUN	ADJA	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+10	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+11	selbst	selbst	ADV	ADV	_	_	_	_	_
+12	heilige	heilig	ADJ	ADJA	Degree=Pos	_	_	_	_
+13	nach	nach	ADP	APPR	_	_	_	_	_
+14	seinem	sein	DET	PPOSAT	Case=Dat|Gender=Neut|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+15	herzen	Herz	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+16	geschaffen	schaffen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 5
+# sent_id = goetternamen-heilige-p5-s4
+# text = In den Vogesen hat man dem h. Vitus (s. Vit) einen Languit und Mort zur seite gestellt.
+1	In	in	ADP	APPR	_	_	_	_	_
+2	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	Vogesen	Vogese	PROPN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+4	hat	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+6	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	h	h	PROPN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+8	.	.	PUNCT	$.	_	_	_	_	_
+9	Vitus	Vitus	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+10	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+11	s	s	X	NN	Case=Nom|Number=Sing	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	$.	_	_	_	_	_
+13	Vit	Vit	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+14	)	)	PUNCT	$(	_	_	_	_	_
+15	einen	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+16	Languit	Languit	PROPN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+17	und	und	CCONJ	KON	_	_	_	_	_
+18	Mort	Mort	PROPN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+19-20	zur	_	_	_	_	_	_	_	_
+19	zu	zu	ADP	APPR	_	_	_	_	_
+20	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+21	seite	seite	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+22	gestellt	stellen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 5
+# sent_id = goetternamen-heilige-p5-s5
+# text = In der Normandie hat man den h. Firminus in mehrere functionen gespalten: s. Frémi le piquant, le mordant, l’engelé, le frémillant oder frétillant und s. Accroupi (er heilt die haemorroïden);
+1	In	in	ADP	APPR	_	_	_	_	_
+2	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+3	Normandie	Normandie	PROPN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+4	hat	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+6	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	h	h	PROPN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+8	.	.	PUNCT	$.	_	_	_	_	_
+9	Firminus	Firminus	PROPN	NE	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+10	in	in	ADP	APPR	_	_	_	_	_
+11	mehrere	mehr	DET	PIAT	Case=Acc|Degree=Cmp|Gender=Fem|Number=Plur|PronType=Ind	_	_	_	_
+12	functionen	Function	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+13	gespalten	spalten	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+14	:	:	PUNCT	$.	_	_	_	_	_
+15	s.	s.	PROPN	ADV	Foreign=Yes	_	_	_	_
+16	Frémi	Frémi	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+17	le	le	PROPN	NE	Foreign=Yes	_	_	_	_
+18	piquant	piquant	PROPN	FM	Foreign=Yes	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	$,	_	_	_	_	_
+20	le	le	PROPN	NE	Foreign=Yes	_	_	_	_
+21	mordant	mordant	PROPN	FM	Foreign=Yes	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	$,	_	_	_	_	_
+23	l’	l’	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+24	engelé	engelé	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	$,	_	_	_	_	_
+26	le	le	PROPN	NE	Foreign=Yes	_	_	_	_
+27	frémillant	frémillant	PROPN	VVFIN	Foreign=Yes	_	_	_	_
+28	oder	oder	CCONJ	KON	_	_	_	_	_
+29	frétillant	frétillant	PROPN	NE	Foreign=Yes	_	_	_	_
+30	und	und	CCONJ	KON	_	_	_	_	_
+31	s	s	PROPN	NE	Case=Nom|Number=Sing	_	_	_	SpaceAfter=No
+32	.	.	PUNCT	$.	_	_	_	_	_
+33	Accroupi	Accroupi	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+34	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+35	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+36	heilt	heilen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+37	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+38	haemorroïden	Haemorroïden	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+39	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+40	;	;	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 5
+# sent_id = goetternamen-heilige-p5-s6
+# text = auch den dortigen s. Pâti, der rheumatismus heilt, vermag ich nicht auf einen heiligen des Martyrologium Romanum zurückzuführen.
+1	auch	auch	ADV	ADV	_	_	_	_	_
+2	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+3	dortigen	dortig	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+4	s	s	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	_
+6	Pâti	Pâti	PROPN	NE	Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	$,	_	_	_	_	_
+8	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+9	rheumatismus	rheumatismus	ADV	ADJD	_	_	_	_	_
+10	heilt	heilen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	vermag	vermag	VERB	VVFIN	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+13	ich	ich	PRON	PPER	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+14	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+15	auf	auf	ADP	APPR	_	_	_	_	_
+16	einen	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+17	heiligen	Heilige	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+18	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+19	Martyrologium	Martyrologium	PROPN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+20	Romanum	Romanum	PROPN	NE	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+21	zurückzuführen	zurückführen	VERB	VVIZU	VerbForm=Inf	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 6
+# sent_id = goetternamen-heilige-p6-s1
+# text = In rein katholischen landschaften, wo das landvolk bis in unsere tage bei der alten einfalt erhalten blieb, wird es noch heute einem mit dem volk vertrauten nicht schwer fallen die alten überlieferungen von den heiligen zu sammeln.
+1	In	in	ADP	APPR	_	_	_	_	_
+2	rein	rein	ADJ	ADV	Degree=Pos	_	_	_	_
+3	katholischen	katholisch	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+4	landschaften	Landschaft	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	wo	wo	ADV	PWAV	PronType=Int	_	_	_	_
+7	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+8	landvolk	landvolk	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+9	bis	bis	ADP	APPR	_	_	_	_	_
+10	in	in	ADP	APPR	_	_	_	_	_
+11	unsere	unser	DET	PPOSAT	Case=Acc|Gender=Fem|Number=Sing|Number[psor]=Plur|Person=1|Poss=Yes|PronType=Prs	_	_	_	_
+12	tage	tagen	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+13	bei	bei	ADP	APPR	_	_	_	_	_
+14	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+15	alten	alt	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+16	einfalt	einfalt	ADJ	ADJD	Degree=Pos	_	_	_	_
+17	erhalten	erhalten	ADJ	VVINF	Degree=Pos|VerbForm=Inf	_	_	_	_
+18	blieb	bleiben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	$,	_	_	_	_	_
+20	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+21	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+22	noch	noch	ADV	ADV	_	_	_	_	_
+23	heute	heute	ADV	ADV	_	_	_	_	_
+24	einem	ein	DET	PIS	Case=Dat|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+25	mit	mit	ADP	APPR	_	_	_	_	_
+26	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+27	volk	volk	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+28	vertrauten	vertraut	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+29	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+30	schwer	schwer	ADJ	ADJD	Degree=Pos	_	_	_	_
+31	fallen	fallen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+32	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+33	alten	alt	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+34	überlieferungen	Überlieferung	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+35	von	von	ADP	APPR	_	_	_	_	_
+36	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+37	heiligen	Heilige	NOUN	NN	Case=Dat|Number=Plur	_	_	_	_
+38	zu	zu	PART	PTKZU	_	_	_	_	_
+39	sammeln	sammeln	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+40	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 6
+# sent_id = goetternamen-heilige-p6-s2
+# text = Das wäre eine sehr lohnende aufgabe, die wenige sich gestellt haben.
+1	Das	der	PRON	PDS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+2	wäre	sein	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+3	eine	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+4	sehr	sehr	ADV	ADV	_	_	_	_	_
+5	lohnende	lohnend	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+6	aufgabe	aufgaben	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	$,	_	_	_	_	_
+8	die	der	PRON	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+9	wenige	wenig	DET	PIS	Case=Nom|Number=Plur|PronType=Ind	_	_	_	_
+10	sich	sich	PRON	PRF	Case=Dat|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+11	gestellt	stellen	VERB	VVPP	VerbForm=Part	_	_	_	_
+12	haben	haben	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 6
+# sent_id = goetternamen-heilige-p6-s3
+# text = Die zeit drängt.
+1	Die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	zeit	zeit	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+3	drängt	drängen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+4	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 6
+# sent_id = goetternamen-heilige-p6-s4
+# text = Die letzten jahrzehnte haben überall grossen umschwung herbeigeführt und vieles alte ganz zurücktreten lassen; schon heute wird man sich an alte mütterchen wenden müssen.
+1	Die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	letzten	letzt	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Plur	_	_	_	_
+3	jahrzehnte	Jahrzehnt	NOUN	NN	Case=Nom|Gender=Neut|Number=Plur	_	_	_	_
+4	haben	haben	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	überall	überall	ADV	ADV	_	_	_	_	_
+6	grossen	groß	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+7	umschwung	Umschwung	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+8	herbeigeführt	herbeiführen	VERB	VVPP	VerbForm=Part	_	_	_	_
+9	und	und	CCONJ	KON	_	_	_	_	_
+10	vieles	viel	DET	PIAT	Case=Acc|Gender=Neut|Number=Sing|PronType=Ind	_	_	_	_
+11	alte	alt	NOUN	ADJA	Case=Acc|Number=Plur	_	_	_	_
+12	ganz	ganz	ADV	ADV	_	_	_	_	_
+13	zurücktreten	zurücktreten	VERB	VVINF	VerbForm=Inf	_	_	_	_
+14	lassen	lassen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+15	;	;	PUNCT	$.	_	_	_	_	_
+16	schon	schon	ADV	ADV	_	_	_	_	_
+17	heute	heute	ADV	ADV	_	_	_	_	_
+18	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+19	man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+20	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+21	an	an	ADP	APPR	_	_	_	_	_
+22	alte	alt	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+23	mütterchen	mütterchen	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+24	wenden	wenden	VERB	VVINF	VerbForm=Inf	_	_	_	_
+25	müssen	müssen	AUX	VMINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 7
+# sent_id = goetternamen-heilige-p7-s1
+# text = Es wäre zu wünschen, dass von einer anzahl verschiedenartiger landschaften recht genaue, die mündliche überlieferung durch die schriftliche ergänzende übersichten vorlägen, um eine volle anschauung von dieser merkwürdigen rückbildung zu gewinnen.
+1	Es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	wäre	sein	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+3	zu	zu	PART	PTKZU	_	_	_	_	_
+4	wünschen	wünschen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	dass	dass	SCONJ	KOUS	_	_	_	_	_
+7	von	von	ADP	APPR	_	_	_	_	_
+8	einer	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+9	anzahl	anzahl	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+10	verschiedenartiger	verschiedenartiger	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+11	landschaften	Landschaft	NOUN	NN	Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+12	recht	recht	ADV	ADV	_	_	_	_	_
+13	genaue	genau	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	$,	_	_	_	_	_
+15	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+16	mündliche	mündlich	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+17	überlieferung	Überlieferung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+18	durch	durch	ADP	APPR	_	_	_	_	_
+19	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+20	schriftliche	schriftlich	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+21	ergänzende	ergänzend	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+22	übersichten	übersichten	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+23	vorlägen	Vorlag	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	$,	_	_	_	_	_
+25	um	um	ADP	KOUI	_	_	_	_	_
+26	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+27	volle	voll	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+28	anschauung	Anschauung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+29	von	von	ADP	APPR	_	_	_	_	_
+30	dieser	dieser	DET	PDAT	Case=Dat|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+31	merkwürdigen	merkwürdig	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+32	rückbildung	Rückbildung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+33	zu	zu	PART	PTKZU	_	_	_	_	_
+34	gewinnen	gewinnen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+35	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 7
+# sent_id = goetternamen-heilige-p7-s2
+# text = Nach der jetzigen lage der vorarbeiten muss ich mich auf einige proben beschränken, für welche ich die anzustrebende vollständigkeit nicht zu verbürgen vermag.
+1	Nach	nach	ADP	APPR	_	_	_	_	_
+2	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+3	jetzigen	jetzig	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+4	lage	Lage	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+5	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	vorarbeiten	vorarbeiten	NOUN	NN	Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+7	muss	müssen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	ich	ich	PRON	PPER	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+9	mich	ich	PRON	PRF	Case=Acc|Number=Sing|Person=1|PronType=Prs|Reflex=Yes	_	_	_	_
+10	auf	auf	ADP	APPR	_	_	_	_	_
+11	einige	einige	DET	PIAT	Case=Acc|Gender=Fem|Number=Plur|PronType=Ind	_	_	_	_
+12	proben	Probe	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+13	beschränken	beschränken	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	$,	_	_	_	_	_
+15	für	für	ADP	APPR	_	_	_	_	_
+16	welche	welcher	DET	PRELS	Case=Acc|Number=Plur|PronType=Int,Rel	_	_	_	_
+17	ich	ich	PRON	PPER	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+18	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+19	anzustrebende	anzustrebend	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+20	vollständigkeit	Vollständigkeit	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+21	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+22	zu	zu	PART	PTKZU	_	_	_	_	_
+23	verbürgen	verbürgen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+24	vermag	vermag	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 8
+# sent_id = goetternamen-heilige-p8-s1
+# text = Lasicius hat dem bericht über die reste des heidenthums bei den Żamaiten auch eine aufzählung der damals vom katholischen volke angerufenen heiligen hinzugefügt.
+1	Lasicius	Lasicius	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	hat	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+4	bericht	Bericht	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+5	über	über	ADP	APPR	_	_	_	_	_
+6	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	reste	Rest	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+8	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+9	heidenthums	heidenthums	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+10	bei	bei	ADP	APPR	_	_	_	_	_
+11	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	Żamaiten	żamaiten	PROPN	NN	Case=Dat|Number=Plur	_	_	_	_
+13	auch	auch	ADV	ADV	_	_	_	_	_
+14	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+15	aufzählung	Aufzählung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+16	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+17	damals	damals	ADV	ADV	_	_	_	_	_
+18-19	vom	_	_	_	_	_	_	_	_
+18	von	von	ADP	APPR	_	_	_	_	_
+19	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+20	katholischen	katholisch	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+21	volke	volk	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+22	angerufenen	angerufen	ADJ	ADJA	Case=Dat|Degree=Pos|Number=Plur	_	_	_	_
+23	heiligen	Heilige	NOUN	NN	Case=Gen|Number=Plur	_	_	_	_
+24	hinzugefügt	hinzufügen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 8
+# sent_id = goetternamen-heilige-p8-s2
+# text = Sie erhebt nicht den anspruch auf vollständigkeit, aber ist schon wegen ihres alters werthvoll.
+1	Sie	sie	PRON	PPER	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	erhebt	erheben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+4	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	anspruch	Anspruch	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+6	auf	auf	ADP	APPR	_	_	_	_	_
+7	vollständigkeit	vollständigkeit	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	$,	_	_	_	_	_
+9	aber	aber	CCONJ	KON	_	_	_	_	_
+10	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	schon	schon	ADV	ADV	_	_	_	_	_
+12	wegen	wegen	ADP	APPR	_	_	_	_	_
+13	ihres	ihr	DET	PPOSAT	Case=Gen|Gender=Neut|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+14	alters	Alter	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+15	werthvoll	werthvoll	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 8
+# sent_id = goetternamen-heilige-p8-s3
+# text = Leider gilt sie nicht den Litauern, bei denen die alten götter und die christlichen heiligen sich geradezu ineinander geschoben haben müssen; noch am ende des XVII jh. konnte Praetorius beobachten, dass alte litauische götter ‘von einigen wo nicht als götter, doch als engel oder heilige angerufen wurden’.
+1	Leider	leider	ADV	ADV	_	_	_	_	_
+2	gilt	gelten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	sie	sie	PRON	PPER	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+4	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+5	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	Litauern	Litauer	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	$,	_	_	_	_	_
+8	bei	bei	ADP	APPR	_	_	_	_	_
+9	denen	der	PRON	PRELS	Case=Dat|Number=Plur|PronType=Dem,Rel	_	_	_	_
+10	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	alten	alt	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+12	götter	Gott	NOUN	NN	Case=Nom|Gender=Neut|Number=Plur	_	_	_	_
+13	und	und	CCONJ	KON	_	_	_	_	_
+14	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+15	christlichen	christlich	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+16	heiligen	Heilige	NOUN	NN	Case=Nom|Number=Plur	_	_	_	_
+17	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+18	geradezu	geradezu	ADV	ADV	_	_	_	_	_
+19	ineinander	ineinander	ADV	ADV	_	_	_	_	_
+20	geschoben	schieben	VERB	VVPP	VerbForm=Part	_	_	_	_
+21	haben	haben	AUX	VAINF	VerbForm=Inf	_	_	_	_
+22	müssen	müssen	AUX	VMFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+23	;	;	PUNCT	$.	_	_	_	_	_
+24	noch	noch	ADV	ADV	_	_	_	_	_
+25-26	am	_	_	_	_	_	_	_	_
+25	an	an	ADP	APPR	_	_	_	_	_
+26	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+27	ende	Ende	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+28	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+29	XVII	XVII	NUM	CARD	NumType=Card	_	_	_	_
+30	jh	jh	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+31	.	.	PUNCT	$.	_	_	_	_	_
+32	konnte	können	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+33	Praetorius	Praetorius	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+34	beobachten	beobachten	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+35	,	,	PUNCT	$,	_	_	_	_	_
+36	dass	dass	SCONJ	KOUS	_	_	_	_	_
+37	alte	alt	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+38	litauische	litauisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Plur	_	_	_	_
+39	götter	Gott	NOUN	NN	Case=Nom|Gender=Neut|Number=Plur	_	_	_	_
+40	‘	‘	PUNCT	$(	_	_	_	_	SpaceAfter=No
+41	von	von	ADP	APPR	_	_	_	_	_
+42	einigen	einige	DET	PIS	Case=Dat|Number=Plur|PronType=Ind	_	_	_	_
+43	wo	wo	ADV	PWAV	PronType=Int	_	_	_	_
+44	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+45	als	als	ADP	KOKOM	_	_	_	_	_
+46	götter	Gott	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+47	,	,	PUNCT	$,	_	_	_	_	_
+48	doch	doch	CCONJ	KON	_	_	_	_	_
+49	als	als	ADP	KOKOM	_	_	_	_	_
+50	engel	Engel	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+51	oder	oder	CCONJ	KON	_	_	_	_	_
+52	heilige	heilig	NOUN	ADJA	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+53	angerufen	anrufen	VERB	VVPP	VerbForm=Part	_	_	_	_
+54	wurden	werden	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	_	_	_	SpaceAfter=No
+55	’	’	PUNCT	$(	_	_	_	_	SpaceAfter=No
+56	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 8
+# sent_id = goetternamen-heilige-p8-s4
+# text = Ich fasse die angaben des Lasicius alphabetisch kurz zusammen.
+1	Ich	ich	PRON	PPER	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+2	fasse	fassen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+4	angaben	Angabe	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+5	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	Lasicius	Lasicius	PROPN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+7	alphabetisch	alphabetisch	ADJ	ADJD	Degree=Pos	_	_	_	_
+8	kurz	kurz	ADJ	ADJD	Degree=Pos	_	_	_	_
+9	zusammen	zusammen	ADV	PTKVZ	_	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 9
+# sent_id = goetternamen-heilige-p9-s1
+# text = s.
+1	s	s	X	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+2	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 9
+# sent_id = goetternamen-heilige-p9-s2
+# text = Afra sorgt für die huren
+1	Afra	Afra	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	sorgt	sorgen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	für	für	ADP	APPR	_	_	_	_	_
+4	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	huren	Hur	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 10
+# sent_id = goetternamen-heilige-p10-s1
+# text = Agatha für das herdfeuer
+1	Agatha	Agatha	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	für	für	ADP	APPR	_	_	_	_	_
+3	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+4	herdfeuer	herdfeuer	NOUN	ADJA	Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 11
+# sent_id = goetternamen-heilige-p11-s1
+# text = Andreas zeigt den mädchen den zukünftigen bräutigam
+1	Andreas	Andreas	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	zeigt	zeigen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+4	mädchen	Mädchen	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+5	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	zukünftigen	zukünftig	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+7	bräutigam	bräutigam	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 12
+# sent_id = goetternamen-heilige-p12-s1
+# text = Antonius sorgt für die schweine
+1	Antonius	Antonius	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	sorgt	sorgen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	für	für	ADP	APPR	_	_	_	_	_
+4	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	schweine	schwein	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 13
+# sent_id = goetternamen-heilige-p13-s1
+# text = Apollonia heilt das zahnweh
+1	Apollonia	Apollonia	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	heilt	heilen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	das	der	PRON	PDS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+4	zahnweh	zahnweh	ADV	ADV	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 14
+# sent_id = goetternamen-heilige-p14-s1
+# text = Barbara schützt vor tod im krieg
+1	Barbara	Barbara	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	schützt	schützen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	vor	vor	ADP	APPR	_	_	_	_	_
+4	tod	tod	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+5-6	im	_	_	_	_	_	_	_	_
+5	in	in	ADP	APPR	_	_	_	_	_
+6	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	krieg	Krieg	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 15
+# sent_id = goetternamen-heilige-p15-s1
+# text = Blasius hilft gegen halsleiden
+1	Blasius	Blasius	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	hilft	helfen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	gegen	gegen	ADP	APPR	_	_	_	_	_
+4	halsleiden	halsleiden	NOUN	VVINF	Case=Acc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 16
+# sent_id = goetternamen-heilige-p16-s1
+# text = Catharina sorgt für die kinder in der schule
+1	Catharina	Catharina	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	sorgt	sorgen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	für	für	ADP	APPR	_	_	_	_	_
+4	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	kinder	Kind	NOUN	NN	Case=Acc|Gender=Neut|Number=Plur	_	_	_	_
+6	in	in	ADP	APPR	_	_	_	_	_
+7	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	schule	schule	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 17
+# sent_id = goetternamen-heilige-p17-s1
+# text = Cosmas und Damianus schutzpatrone der ärzte
+1	Cosmas	Cosmas	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	und	und	CCONJ	KON	_	_	_	_	_
+3	Damianus	Damianus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	schutzpatrone	schutzpatrone	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+5	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	ärzte	ärzt	ADJ	ADJA	Case=Gen|Number=Plur	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 18
+# sent_id = goetternamen-heilige-p18-s1
+# text = Crispinus ist patron der schuster
+1	Crispinus	Crispinus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	patron	patron	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	schuster	schuster	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 19
+# sent_id = goetternamen-heilige-p19-s1
+# text = Erasmus hilft gegen leibweh
+1	Erasmus	Erasmus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	hilft	helfen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	gegen	gegen	ADP	APPR	_	_	_	_	_
+4	leibweh	leibweh	ADJ	ADJD	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 20
+# sent_id = goetternamen-heilige-p20-s1
+# text = Eulogius ist patron der schmiede und schützt die pferde
+1	Eulogius	Eulogius	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	patron	patron	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	schmiede	schmiede	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+6	und	und	CCONJ	KON	_	_	_	_	_
+7	schützt	schützen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	pferde	Pferd	NOUN	ADJA	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 21
+# sent_id = goetternamen-heilige-p21-s1
+# text = Eustachius ist patron der jäger
+1	Eustachius	Eustachius	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	patron	patron	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	jäger	jäger	ADJ	ADJD	Degree=Cmp	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 22
+# sent_id = goetternamen-heilige-p22-s1
+# text = Florianus hilft bei feuersbrunst
+1	Florianus	Florianus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	hilft	helfen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	bei	bei	ADP	APPR	_	_	_	_	_
+4	feuersbrunst	feuersbrunst	ADJ	ADJD	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 23
+# sent_id = goetternamen-heilige-p23-s1
+# text = Gallus beschützt die gänse
+1	Gallus	Gallus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	beschützt	beschützen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+4	gänse	Gans	NOUN	ADJA	Case=Acc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 24
+# sent_id = goetternamen-heilige-p24-s1
+# text = [Georgius zum schutz des viehs beim ersten austrieb angerufen: Praetorius s. 56 f.]
+1	[	[	PUNCT	$(	_	_	_	_	SpaceAfter=No
+2	Georgius	Georgius	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3-4	zum	_	_	_	_	_	_	_	_
+3	zu	zu	ADP	APPR	_	_	_	_	_
+4	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	schutz	Schutz	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+6	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+7	viehs	viehs	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+8-9	beim	_	_	_	_	_	_	_	_
+8	bei	bei	ADP	APPR	_	_	_	_	_
+9	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	ersten	erst	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing|NumType=Ord	_	_	_	_
+11	austrieb	austreiben	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+12	angerufen	anrufen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+13	:	:	PUNCT	$.	_	_	_	_	_
+14	Praetorius	Praetorius	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+15	s.	s.	X	ADV	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+16	56	56	NUM	CARD	NumType=Card	_	_	_	_
+17	f.	f.	X	NN	_	_	_	_	SpaceAfter=No
+18	]	]	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 25
+# sent_id = goetternamen-heilige-p25-s1
+# text = Gertrudis treibt die mäuse vom rocken
+1	Gertrudis	Gertrudis	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	treibt	treiben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+4	mäuse	Maus	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+5-6	vom	_	_	_	_	_	_	_	_
+5	von	von	ADP	APPR	_	_	_	_	_
+6	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	rocken	rocken	ADJ	ADJA	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 26
+# sent_id = goetternamen-heilige-p26-s1
+# text = Goar ist patron der töpfer
+1	Goar	Goar	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	patron	patron	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	töpfer	töpfer	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 27
+# sent_id = goetternamen-heilige-p27-s1
+# text = Gregorius ist schutzheiliger der schüler
+1	Gregorius	Gregorius	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	schutzheiliger	schutzheiliger	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	schüler	schül	ADJ	ADJD	Degree=Cmp	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 28
+# sent_id = goetternamen-heilige-p28-s1
+# text = Gutmannus der schneider
+1	Gutmannus	Gutmannus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+3	schneider	schneider	ADJ	ADJD	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 29
+# sent_id = goetternamen-heilige-p29-s1
+# text = Ita hilft gegen kopfweh
+1	Ita	Ita	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	hilft	helfen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	gegen	gegen	ADP	APPR	_	_	_	_	_
+4	kopfweh	kopfweh	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 30
+# sent_id = goetternamen-heilige-p30-s1
+# text = Jodocus hilft gegen getreidebrand
+1	Jodocus	Jodocus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	hilft	helfen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	gegen	gegen	ADP	APPR	_	_	_	_	_
+4	getreidebrand	getreidebrand	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 31
+# sent_id = goetternamen-heilige-p31-s1
+# text = Johannes der evangelist schützt vor vergiftung
+1	Johannes	Johannes	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+3	evangelist	Evangelist	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	schützt	schützen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	vor	vor	ADP	APPR	_	_	_	_	_
+6	vergiftung	Vergiftung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 32
+# sent_id = goetternamen-heilige-p32-s1
+# text = Johannes und Paulus schützen die saat vor schaden
+1	Johannes	Johannes	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	und	und	CCONJ	KON	_	_	_	_	_
+3	Paulus	Paulus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	schützen	schützen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+6	saat	Saat	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+7	vor	vor	ADP	APPR	_	_	_	_	_
+8	schaden	schaden	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 33
+# sent_id = goetternamen-heilige-p33-s1
+# text = K s. C
+1	K	K	X	NE	_	_	_	_	_
+2	s	s	X	NE	Case=Nom|Number=Sing	_	_	_	SpaceAfter=No
+3	.	.	PUNCT	$.	_	_	_	_	_
+4	C	C	PROPN	NE	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 34
+# sent_id = goetternamen-heilige-p34-s1
+# text = Laurentius hilft gegen schulterschmerzen
+1	Laurentius	Laurentius	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	hilft	helfen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	gegen	gegen	ADP	APPR	_	_	_	_	_
+4	schulterschmerzen	schulterschmerzen	ADJ	ADJA	VerbForm=Inf	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 35
+# sent_id = goetternamen-heilige-p35-s1
+# text = Leonhard löst die fesseln der gebundenen
+1	Leonhard	Leonhard	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	löst	lösen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+4	fesseln	fesseln	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+5	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	gebundenen	gebunden	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 36
+# sent_id = goetternamen-heilige-p36-s1
+# text = Lucas ist patron der maler
+1	Lucas	Lucas	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	patron	patron	ADJ	ADJD	Degree=Pos	_	_	_	_
+4	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	maler	mal	ADJ	ADJD	Degree=Cmp	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 37
+# sent_id = goetternamen-heilige-p37-s1
+# text = Magdalena sorgt für die huren
+1	Magdalena	Magdalena	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	sorgt	sorgen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	für	für	ADP	APPR	_	_	_	_	_
+4	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	huren	Hur	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 38
+# sent_id = goetternamen-heilige-p38-s1
+# text = Magnus wehrt den heuschrecken
+1	Magnus	Magnus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	wehrt	wehren	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+4	heuschrecken	heuschreck	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 39
+# sent_id = goetternamen-heilige-p39-s1
+# text = Marcus schützt vor plötzlichem tod
+1	Marcus	Marcus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	schützt	schützen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	vor	vor	ADP	APPR	_	_	_	_	_
+4	plötzlichem	plötzlich	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+5	tod	tod	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 40
+# sent_id = goetternamen-heilige-p40-s1
+# text = Margarita hilft bei der entbindung
+1	Margarita	Margarita	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	hilft	helfen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	bei	bei	ADP	APPR	_	_	_	_	_
+4	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	entbindung	Entbindung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 41
+# sent_id = goetternamen-heilige-p41-s1
+# text = Maria die mutter gottes wird zum schutz im kampf und bei unwetter angerufen
+1	Maria	Maria	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+3	mutter	mutt	NOUN	ADJA	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+4	gottes	gott	PROPN	ADV	_	_	_	_	_
+5	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+6-7	zum	_	_	_	_	_	_	_	_
+6	zu	zu	ADP	APPR	_	_	_	_	_
+7	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	schutz	Schutz	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+9-10	im	_	_	_	_	_	_	_	_
+9	in	in	ADP	APPR	_	_	_	_	_
+10	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+11	kampf	Kampf	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+12	und	und	CCONJ	KON	_	_	_	_	_
+13	bei	bei	ADP	APPR	_	_	_	_	_
+14	unwetter	unwetter	ADJ	ADJD	Degree=Pos	_	_	_	_
+15	angerufen	anrufen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 42
+# sent_id = goetternamen-heilige-p42-s1
+# text = Martinus bewahrt vor noth und armuth
+1	Martinus	Martinus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	bewahrt	bewahren	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	vor	vor	ADP	APPR	_	_	_	_	_
+4	noth	noth	NOUN	ADV	_	_	_	_	_
+5	und	und	CCONJ	KON	_	_	_	_	_
+6	armuth	armuth	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 43
+# sent_id = goetternamen-heilige-p43-s1
+# text = Nicolaus rettet die schiffer aus sturmesnoth, beschützt auch die herden
+1	Nicolaus	Nicolaus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	rettet	retten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+4	schiffer	schiff	NOUN	ADJD	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+5	aus	aus	ADP	APPR	_	_	_	_	_
+6	sturmesnoth	sturmesnoth	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	$,	_	_	_	_	_
+8	beschützt	beschützen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	auch	auch	ADV	ADV	_	_	_	_	_
+10	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	herden	herden	ADV	ADV	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 44
+# sent_id = goetternamen-heilige-p44-s1
+# text = Otilia hilft bei augenleiden
+1	Otilia	Otilia	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	hilft	helfen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	bei	bei	ADP	APPR	_	_	_	_	_
+4	augenleiden	augenleiden	ADJ	VVINF	Case=Dat|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 45
+# sent_id = goetternamen-heilige-p45-s1
+# text = Pelagius beschützt das rindvieh
+1	Pelagius	Pelagius	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	beschützt	beschützen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+4	rindvieh	rindvieh	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 46
+# sent_id = goetternamen-heilige-p46-s1
+# text = Petronella hilft gegen fieber
+1	Petronella	Petronella	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	hilft	helfen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	gegen	gegen	ADP	APPR	_	_	_	_	_
+4	fieber	fieber	ADJ	ADJD	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 47
+# sent_id = goetternamen-heilige-p47-s1
+# text = Rochus heilt die syphilis
+1	Rochus	Rochus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	heilt	heilen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+4	syphilis	syphilis	ADJ	ADJD	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 48
+# sent_id = goetternamen-heilige-p48-s1
+# text = Romanus heilt besessene
+1	Romanus	Romanus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	heilt	heilt	ADV	ADJD	_	_	_	_	_
+3	besessene	besessen	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 49
+# sent_id = goetternamen-heilige-p49-s1
+# text = Sebastianus vertreibt die pest
+1	Sebastianus	Sebastianus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	vertreibt	vertreiben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+4	pest	pest	ADV	ADV	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 50
+# sent_id = goetternamen-heilige-p50-s1
+# text = Susanna bewahrt vor schande
+1	Susanna	Susanna	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	bewahrt	bewahren	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	vor	vor	ADP	APPR	_	_	_	_	_
+4	schande	schande	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 51
+# sent_id = goetternamen-heilige-p51-s1
+# text = Urbanus sorgt für den wein
+1	Urbanus	Urbanus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	sorgt	sorgen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	für	für	ADP	APPR	_	_	_	_	_
+4	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	wein	wein	NOUN	PTKVZ	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 52
+# sent_id = goetternamen-heilige-p52-s1
+# text = Valentinus heilt die epilepsie
+1	Valentinus	Valentinus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	heilt	heilen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+4	epilepsie	epilepsie	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 53
+# sent_id = goetternamen-heilige-p53-s1
+# text = Vendelinus sorgt für die schafe
+1	Vendelinus	Vendelinus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	sorgt	sorgen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	für	für	ADP	APPR	_	_	_	_	_
+4	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	schafe	schaf	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 54
+# sent_id = goetternamen-heilige-p54-s1
+# text = Vincentius bringt verlorenes zurück
+1	Vincentius	Vincentius	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	bringt	bringen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	verlorenes	verlorenes	NOUN	ADJA	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+4	zurück	zurück	ADV	PTKVZ	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 55
+# sent_id = goetternamen-heilige-p55-s1
+# text = Wolfgang heilt gliedersteifheit.
+1	Wolfgang	Wolfgang	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	heilt	heilen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	gliedersteifheit	gliedersteifheit	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+4	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 56
+# sent_id = goetternamen-heilige-p56-s1
+# text = Reichhaltig und sorgfältig sind die in Sauvé’s anm.
+1	Reichhaltig	reichhaltig	ADJ	ADJD	Degree=Pos	_	_	_	_
+2	und	und	CCONJ	KON	_	_	_	_	_
+3	sorgfältig	sorgfältig	ADJ	ADJD	Degree=Pos	_	_	_	_
+4	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	die	der	PRON	PDS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+6	in	in	ADP	APPR	_	_	_	_	_
+7	Sauvé’s	Sauvé’s	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+8	anm	anm	X	NE	_	_	_	_	SpaceAfter=No
+9	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 56
+# sent_id = goetternamen-heilige-p56-s2
+# text = 1 angeführtem buch zerstreuten angaben über den volksglauben der französischen Vogesen.
+1	1	1	NUM	CARD	NumType=Card	_	_	_	_
+2	angeführtem	angeführt	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+3	buch	buch	NOUN	ADV	_	_	_	_	_
+4	zerstreuten	zerstreut	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+5	angaben	Angabe	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+6	über	über	ADP	APPR	_	_	_	_	_
+7	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	volksglauben	Volksglaube	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+9	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	französischen	französisch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+11	Vogesen	Vogese	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 56
+# sent_id = goetternamen-heilige-p56-s3
+# text = Sie scheinen mir geeignet um wenigstens für eine landschaft ein ungefähres bild der heiligenverehrung zu geben, und mögen darum in alphabetischem auszug hier folgen:
+1	Sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	scheinen	scheinen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	mir	ich	PRON	PPER	Case=Dat|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+4	geeignet	geeignet	ADJ	ADJD	Degree=Pos	_	_	_	_
+5	um	um	ADP	KOUI	_	_	_	_	_
+6	wenigstens	wenigstens	ADV	ADV	_	_	_	_	_
+7	für	für	ADP	APPR	_	_	_	_	_
+8	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+9	landschaft	Landschaft	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+10	ein	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+11	ungefähres	ungefähr	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+12	bild	Bild	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+13	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	heiligenverehrung	Heiligenverehrung	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+15	zu	zu	PART	PTKZU	_	_	_	_	_
+16	geben	geben	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	$,	_	_	_	_	_
+18	und	und	CCONJ	KON	_	_	_	_	_
+19	mögen	mögen	AUX	VMFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+20	darum	darum	ADV	PAV	PronType=Dem	_	_	_	_
+21	in	in	ADP	APPR	_	_	_	_	_
+22	alphabetischem	alphabetisch	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+23	auszug	ausg	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+24	hier	hier	ADV	ADV	_	_	_	_	_
+25	folgen	folgen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+26	:	:	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 57
+# sent_id = goetternamen-heilige-p57-s1
+# text = Der h. Abdon (30 juli) vertreibt die flöhe (Sauvé p. 199)
+1	Der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	h	h	PROPN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+3	.	.	PUNCT	$.	_	_	_	_	_
+4	Abdon	Abdon	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+5	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+6	30	30	NUM	CARD	NumType=Card	_	_	_	_
+7	juli	juli	PROPN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+8	)	)	PUNCT	$(	_	_	_	_	_
+9	vertreibt	vertreiben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	flöhe	Flöhe	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+12	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+13	Sauvé	Sauvé	PROPN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+14	p.	p.	X	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+15	199	199	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+16	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 58
+# sent_id = goetternamen-heilige-p58-s1
+# text = Agatha (5 febr.) heilt leiden des mutterleibs (34 f.)
+1	Agatha	Agatha	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	5	5	NUM	CARD	NumType=Card	_	_	_	_
+4	febr	febr	NOUN	NN	_	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+7	heilt	heilen	ADJ	ADJD	Degree=Pos	_	_	_	_
+8	leiden	leiden	NOUN	VVFIN	_	_	_	_	_
+9	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	mutterleibs	mutterleibs	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+11	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+12	34	34	NUM	CARD	NumType=Card	_	_	_	_
+13	f.	f.	X	NN	_	_	_	_	SpaceAfter=No
+14	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 59
+# sent_id = goetternamen-heilige-p59-s1
+# text = Andreas (30 nov.) offenbart den mädchen den zukünftigen mann (351 ff.)
+1	Andreas	Andreas	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	30	30	NUM	CARD	NumType=Card	_	_	_	_
+4	nov	nov	NOUN	NN	_	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+7	offenbart	offenbaren	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	mädchen	mädchen	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+10	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+11	zukünftigen	zukünftig	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+12	mann	Mann	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+13	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+14	351	351	NUM	CARD	NumType=Card	_	_	_	_
+15	ff.	ff.	X	NN	_	_	_	_	SpaceAfter=No
+16	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 60
+# sent_id = goetternamen-heilige-p60-s1
+# text = Anianus (17 nov.) hilft gegen den grind (349 f.)
+1	Anianus	Anianus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	17	17	NUM	CARD	NumType=Card	_	_	_	_
+4	nov	nov	PROPN	NN	Case=Nom|Number=Sing	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+7	hilft	helfen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	gegen	gegen	ADP	APPR	_	_	_	_	_
+9	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	grind	Grind	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+11	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+12	349	349	NUM	CARD	NumType=Card	_	_	_	_
+13	f.	f.	X	NN	_	_	_	_	SpaceAfter=No
+14	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 61
+# sent_id = goetternamen-heilige-p61-s1
+# text = Antonius (17 jan.) beschützt das vieh, besonders die schweine;
+1	Antonius	Antonius	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	17	17	NUM	CARD	NumType=Card	_	_	_	_
+4	jan	jan	PROPN	NN	Case=Nom|Number=Sing	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+7	beschützt	beschützen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+9	vieh	vieh	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	$,	_	_	_	_	_
+11	besonders	besonders	ADV	ADV	_	_	_	_	_
+12	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	schweine	schwein	NOUN	ADJA	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+14	;	;	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 61
+# sent_id = goetternamen-heilige-p61-s2
+# text = hilft gegen schwären und le feu de s. Antoine (21)
+1	hilft	helfen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+2	gegen	gegen	ADP	APPR	_	_	_	_	_
+3	schwären	schwären	NOUN	VVINF	VerbForm=Inf	_	_	_	_
+4	und	und	CCONJ	KON	_	_	_	_	_
+5	le	le	PROPN	NE	Foreign=Yes	_	_	_	_
+6	feu	feu	PROPN	FM	Foreign=Yes	_	_	_	_
+7	de	de	PROPN	NE	Foreign=Yes	_	_	_	_
+8	s	s	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+9	.	.	PUNCT	$.	_	_	_	_	_
+10	Antoine	Antoine	PROPN	NE	Foreign=Yes	_	_	_	_
+11	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+12	21	21	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+13	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 62
+# sent_id = goetternamen-heilige-p62-s1
+# text = Antonius von Padua (13 juni) hilft verlorenes wieder finden (167)
+1	Antonius	Antonius	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	von	von	ADP	APPR	_	_	_	_	_
+3	Padua	Padua	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+4	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+5	13	13	NUM	CARD	NumType=Card	_	_	_	_
+6	juni	Juni	NOUN	NN	_	_	_	_	SpaceAfter=No
+7	)	)	PUNCT	$(	_	_	_	_	_
+8	hilft	helfen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	verlorenes	verlorenes	NOUN	ADJA	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+10	wieder	wieder	ADV	ADV	_	_	_	_	_
+11	finden	finden	VERB	VVINF	VerbForm=Inf	_	_	_	_
+12	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+13	167	167	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+14	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 63
+# sent_id = goetternamen-heilige-p63-s1
+# text = Apollonia (9 febr.) heilt zahnweh (35)
+1	Apollonia	Apollonia	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	9	9	NUM	CARD	NumType=Card	_	_	_	_
+4	febr	febr	NOUN	NN	_	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+7	heilt	heilen	ADJ	ADJD	Degree=Pos	_	_	_	_
+8	zahnweh	zahnweh	ADV	ADJD	_	_	_	_	_
+9	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+10	35	35	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+11	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 64
+# sent_id = goetternamen-heilige-p64-s1
+# text = Augustinus (28 aug.)
+1	Augustinus	Augustinus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	28	28	NUM	CARD	NumType=Card	_	_	_	_
+4	aug	aug	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 64
+# sent_id = goetternamen-heilige-p64-s2
+# text = vertreibt warzen und feigwarzen (244 f.)
+1	vertreibt	vertreiben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+2	warzen	warzen	NOUN	VVINF	VerbForm=Inf	_	_	_	_
+3	und	und	CCONJ	KON	_	_	_	_	_
+4	feigwarzen	feigwarzen	NOUN	VVINF	VerbForm=Inf	_	_	_	_
+5	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+6	244	244	NUM	CARD	NumType=Card	_	_	_	_
+7	f.	f.	X	NN	_	_	_	_	SpaceAfter=No
+8	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 65
+# sent_id = goetternamen-heilige-p65-s1
+# text = Barbara (4 dec.) hilft beim gewitter (356 f.)
+1	Barbara	Barbara	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	4	4	NUM	CARD	NumType=Card	_	_	_	_
+4	dec.	dec.	NOUN	NN	Case=Nom|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+5	)	)	PUNCT	$(	_	_	_	_	_
+6	hilft	helfen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7-8	beim	_	_	_	_	_	_	_	_
+7	bei	bei	ADP	APPR	_	_	_	_	_
+8	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	gewitter	gewitter	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+10	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+11	356	356	NUM	CARD	NumType=Card	_	_	_	_
+12	f.	f.	X	NN	_	_	_	_	SpaceAfter=No
+13	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 66
+# sent_id = goetternamen-heilige-p66-s1
+# text = Barnabas (11 juni) wird beim sturm angerufen (166)
+1	Barnabas	Barnabas	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	11	11	NUM	CARD	NumType=Card	_	_	_	_
+4	juni	Juni	PROPN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+5	)	)	PUNCT	$(	_	_	_	_	_
+6	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+7-8	beim	_	_	_	_	_	_	_	_
+7	bei	bei	ADP	APPR	_	_	_	_	_
+8	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	sturm	Sturm	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+10	angerufen	anrufen	VERB	VVPP	VerbForm=Part	_	_	_	_
+11	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+12	166	166	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+13	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 67
+# sent_id = goetternamen-heilige-p67-s1
+# text = Benedictus (21 märz) schützt durch seine denkmünzen vor behexung und einfluss des teufels (104): jetzt ausser übung
+1	Benedictus	Benedictus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	21	21	NUM	CARD	NumType=Card	_	_	_	_
+4	märz	märz	PROPN	NN	_	_	_	_	SpaceAfter=No
+5	)	)	PUNCT	$(	_	_	_	_	_
+6	schützt	schützen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	durch	durch	ADP	APPR	_	_	_	_	_
+8	seine	sein	DET	PPOSAT	Case=Acc|Gender=Fem|Gender[psor]=Masc,Neut|Number=Plur|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+9	denkmünzen	denkmünz	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+10	vor	vor	ADP	APPR	_	_	_	_	_
+11	behexung	Behexung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+12	und	und	CCONJ	KON	_	_	_	_	_
+13	einfluss	Einfluss	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+14	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+15	teufels	teufels	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+16	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+17	104	104	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+18	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+19	:	:	PUNCT	$.	_	_	_	_	_
+20	jetzt	jetzt	ADV	ADV	_	_	_	_	_
+21	ausser	ausser	ADV	ADV	_	_	_	_	_
+22	übung	übung	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 68
+# sent_id = goetternamen-heilige-p68-s1
+# text = Blasius (3 febr.)
+1	Blasius	Blasius	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	3	3	NUM	CARD	NumType=Card	_	_	_	_
+4	febr	febr	PROPN	NN	_	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 68
+# sent_id = goetternamen-heilige-p68-s2
+# text = hilft gegen entzündliche wirkungen von gift, gegen la puce maligne, tollwuth und pest; er schützt auch das vieh, namentlich vor kehlsucht, l’étranguillon (34)
+1	hilft	helfen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+2	gegen	gegen	ADP	APPR	_	_	_	_	_
+3	entzündliche	entzündlich	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+4	wirkungen	Wirkung	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+5	von	von	ADP	APPR	_	_	_	_	_
+6	gift	geften	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	$,	_	_	_	_	_
+8	gegen	gegen	ADP	APPR	_	_	_	_	_
+9	la	la	PROPN	FM	Foreign=Yes	_	_	_	_
+10	puce	puce	PROPN	FM	Foreign=Yes	_	_	_	_
+11	maligne	maligne	NOUN	FM	Foreign=Yes	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	$,	_	_	_	_	_
+13	tollwuth	tollwuth	NOUN	NE	Foreign=Yes	_	_	_	_
+14	und	und	CCONJ	KON	_	_	_	_	_
+15	pest	pest	NOUN	NE	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+16	;	;	PUNCT	$.	_	_	_	_	_
+17	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+18	schützt	schützen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+19	auch	auch	ADV	ADV	_	_	_	_	_
+20	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+21	vieh	vieh	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	$,	_	_	_	_	_
+23	namentlich	namentlich	ADJ	ADJD	Degree=Pos	_	_	_	_
+24	vor	vor	ADP	APPR	_	_	_	_	_
+25	kehlsucht	kehlsucht	ADJ	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	$,	_	_	_	_	_
+27	l’	l’	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+28	étranguillon	étranguillon	PROPN	NE	Foreign=Yes	_	_	_	_
+29	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+30	34	34	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+31	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 69
+# sent_id = goetternamen-heilige-p69-s1
+# text = Catharina (25 nov.) verhilft den mädchen zu männern (351)
+1	Catharina	Catharina	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	25	25	NUM	CARD	NumType=Card	_	_	_	_
+4	nov	nov	NOUN	NN	Case=Nom|Number=Sing	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+7	verhilft	verhelfen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	mädchen	mädchen	NOUN	NN	Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+10	zu	zu	ADP	APPR	_	_	_	_	_
+11	männern	männern	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+12	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+13	351	351	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+14	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 70
+# sent_id = goetternamen-heilige-p70-s1
+# text = Clara (12 aug.) heilt augenweh (216)
+1	Clara	Clara	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	12	12	NUM	CARD	NumType=Card	_	_	_	_
+4	aug	aug	NOUN	NN	Case=Nom|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+7	heilt	heilen	ADJ	ADJD	Degree=Pos	_	_	_	_
+8	augenweh	augenweh	ADJ	ADJD	_	_	_	_	_
+9	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+10	216	216	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+11	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 71
+# sent_id = goetternamen-heilige-p71-s1
+# text = Cosmas und Damianus (27 sept.), schutzpatrone der ärzte und wundärzte, heilen vorzugsweise verrenkungen und knochenbrüche (266)
+1	Cosmas	Cosmas	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	und	und	CCONJ	KON	_	_	_	_	_
+3	Damianus	Damianus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+5	27	27	NUM	CARD	NumType=Card	_	_	_	_
+6	sept	sept	NOUN	ADJD	_	_	_	_	SpaceAfter=No
+7	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+8	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	$,	_	_	_	_	_
+10	schutzpatrone	schutzpatrone	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+11	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	ärzte	ärzt	NOUN	ADJA	Case=Gen|Number=Plur	_	_	_	_
+13	und	und	CCONJ	KON	_	_	_	_	_
+14	wundärzte	Wundarzt	NOUN	ADJA	Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	$,	_	_	_	_	_
+16	heilen	heilen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	vorzugsweise	vorzugsweise	ADV	ADV	_	_	_	_	_
+18	verrenkungen	Verrenkung	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+19	und	und	CCONJ	KON	_	_	_	_	_
+20	knochenbrüche	Knochenbruch	NOUN	ADJA	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+21	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+22	266	266	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+23	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 72
+# sent_id = goetternamen-heilige-p72-s1
+# text = Del (Deicolus 18 jan.) heilt krämpfe (22)
+1	Del	Del	NOUN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	Deicolus	Deicolus	PROPN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	18	18	NUM	CARD	NumType=Card	_	_	_	_
+5	jan	jan	NOUN	NN	_	_	_	_	SpaceAfter=No
+6	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+7	)	)	PUNCT	$(	_	_	_	_	_
+8	heilt	heilen	ADV	ADV	Degree=Pos	_	_	_	_
+9	krämpfe	Krampf	ADJ	ADJD	Degree=Pos	_	_	_	_
+10	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+11	22	22	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+12	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 73
+# sent_id = goetternamen-heilige-p73-s1
+# text = Eligius (1 dec.) schutzpatron der hufschmiede heilt die pferde (355)
+1	Eligius	Eligius	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	1	1	NUM	CARD	NumType=Card	_	_	_	_
+4	dec.	dec.	NOUN	NN	Case=Nom|Number=Sing	_	_	_	SpaceAfter=No
+5	)	)	PUNCT	$(	_	_	_	_	_
+6	schutzpatron	schutzpatron	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+7	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	hufschmiede	Hufschmied	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+9	heilt	heilen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	pferde	Pferd	NOUN	NN	Case=Acc|Gender=Neut|Number=Plur	_	_	_	_
+12	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+13	355	355	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+14	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 74
+# sent_id = goetternamen-heilige-p74-s1
+# text = Eutropius (30 apr.) heilt die wassersucht (129)
+1	Eutropius	Eutropius	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	30	30	NUM	CARD	NumType=Card	_	_	_	_
+4	apr	apr	X	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+7	heilt	heilen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	wassersucht	wassersucht	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+10	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+11	129	129	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+12	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 75
+# sent_id = goetternamen-heilige-p75-s1
+# text = Fabianus (28 juni) bewahrt vor den schlingen der zauberer und bösen geister (192)
+1	Fabianus	Fabianus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	28	28	NUM	CARD	NumType=Card	_	_	_	_
+4	juni	Juni	PROPN	NN	_	_	_	_	SpaceAfter=No
+5	)	)	PUNCT	$(	_	_	_	_	_
+6	bewahrt	bewahren	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	vor	vor	ADP	APPR	_	_	_	_	_
+8	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	schlingen	schling	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+10	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	zauberer	zauber	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+12	und	und	CCONJ	KON	_	_	_	_	_
+13	bösen	bös	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+14	geister	geister	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+15	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+16	192	192	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+17	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 76
+# sent_id = goetternamen-heilige-p76-s1
+# text = Florentius (31 aug.)
+1	Florentius	Florentius	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	31	31	NUM	CARD	NumType=Card	_	_	_	_
+4	aug	aug	X	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 76
+# sent_id = goetternamen-heilige-p76-s2
+# text = hilft gegen leibschneiden und kolik (247)
+1	hilft	helfen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+2	gegen	gegen	ADP	APPR	_	_	_	_	_
+3	leibschneiden	leibschneiden	NOUN	VVINF	VerbForm=Inf	_	_	_	_
+4	und	und	CCONJ	KON	_	_	_	_	_
+5	kolik	kolik	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+6	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+7	247	247	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+8	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 77
+# sent_id = goetternamen-heilige-p77-s1
+# text = Genoveva (3 jan.) hält die wölfe von den herden ab (15)
+1	Genoveva	Genoveva	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	3	3	NUM	CARD	NumType=Card	_	_	_	_
+4	jan	jan	NOUN	NN	Case=Nom|Number=Sing	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+7	hält	halten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	wölfe	Walf	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+10	von	von	ADP	APPR	_	_	_	_	_
+11	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	herden	herden	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+13	ab	ab	ADP	PTKVZ	_	_	_	_	_
+14	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+15	15	15	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+16	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 78
+# sent_id = goetternamen-heilige-p78-s1
+# text = Georg (23 apr.) schutzpatron des soldaten, hilft gegen die furcht;
+1	Georg	Georg	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	23	23	NUM	CARD	NumType=Card	_	_	_	_
+4	apr	apr	X	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+7	schutzpatron	schutzpatron	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+8	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	soldaten	Soldat	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	$,	_	_	_	_	_
+11	hilft	helfen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	gegen	gegen	ADP	APPR	_	_	_	_	_
+13	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	furcht	Furcht	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+15	;	;	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 78
+# sent_id = goetternamen-heilige-p78-s2
+# text = schliesst den raubthieren den rachen und hindert sie den herden zu schaden (127)
+1	schliesst	schließen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+2	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	raubthieren	raubthieren	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+4	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	rachen	rachen	NOUN	VVINF	VerbForm=Inf	_	_	_	_
+6	und	und	CCONJ	KON	_	_	_	_	_
+7	hindert	hindern	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	sie	sie	PRON	PPER	Case=Acc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+9	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	herden	herden	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+11	zu	zu	PART	PTKZU	_	_	_	_	_
+12	schaden	schaden	VERB	VVINF	VerbForm=Inf	_	_	_	_
+13	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+14	127	127	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+15	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 79
+# sent_id = goetternamen-heilige-p79-s1
+# text = Helena (18 aug.)
+1	Helena	Helena	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	18	18	NUM	CARD	NumType=Card	_	_	_	_
+4	aug	aug	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 79
+# sent_id = goetternamen-heilige-p79-s2
+# text = stillt das blut und heilt wunden (229 f.)
+1	stillt	stillen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+2	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+3	blut	blut	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+4	und	und	CCONJ	KON	_	_	_	_	_
+5	heilt	heilen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	wunden	Wunde	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+7	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+8	229	229	NUM	CARD	NumType=Card	_	_	_	_
+9	f.	f.	X	NN	_	_	_	_	SpaceAfter=No
+10	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 80
+# sent_id = goetternamen-heilige-p80-s1
+# text = Hilarius (14 jan.) beschützt das vieh und bewahrt es vor ansteckung (18)
+1	Hilarius	Hilarius	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	14	14	NUM	CARD	NumType=Card	_	_	_	_
+4	jan	jan	PROPN	NN	Case=Nom|Number=Sing	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+7	beschützt	beschützen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+9	vieh	vieh	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+10	und	und	CCONJ	KON	_	_	_	_	_
+11	bewahrt	bewahren	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	es	es	PRON	PPER	Case=Acc|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+13	vor	vor	ADP	APPR	_	_	_	_	_
+14	ansteckung	Ansteckung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+15	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+16	18	18	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+17	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 81
+# sent_id = goetternamen-heilige-p81-s1
+# text = Hubertus (3 nov.) schutzpatron der jäger heilt den biss toller hunde (344)
+1	Hubertus	Hubertus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	3	3	NUM	CARD	NumType=Card	_	_	_	_
+4	nov	nov	NOUN	NN	Case=Nom|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+7	schutzpatron	schutzpatron	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+8	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	jäger	Jäger	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+10	heilt	heilen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+12	biss	Biss	PROPN	NN	_	_	_	_	_
+13	toller	toll	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+14	hunde	Hund	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+15	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+16	344	344	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+17	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 82
+# sent_id = goetternamen-heilige-p82-s1
+# text = Idoux (Hildulfus 3 sept.)
+1	Idoux	Idoux	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	Hildulfus	Hildulfus	PROPN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	3	3	PROPN	CARD	NumType=Card	_	_	_	_
+5	sept	sept	PROPN	NN	Mood=Ind|Number=Sing|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+6	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+7	)	)	PUNCT	$(	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 82
+# sent_id = goetternamen-heilige-p82-s2
+# text = schutzpatron der narren und idioten (250 f.)
+1	schutzpatron	schutzpatron	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	narren	narr	NOUN	NN	Case=Gen|Number=Plur	_	_	_	_
+4	und	und	CCONJ	KON	_	_	_	_	_
+5	idioten	idioten	NOUN	NN	Case=Gen|Number=Plur	_	_	_	_
+6	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+7	250	250	NUM	CARD	NumType=Card	_	_	_	_
+8	f.	f.	X	NN	_	_	_	_	SpaceAfter=No
+9	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 83
+# sent_id = goetternamen-heilige-p83-s1
+# text = Ivo (19 mai) schutzpatron der sachwalter (147)
+1	Ivo	Ivo	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	19	19	NUM	CARD	NumType=Card	_	_	_	_
+4	mai	mai	NOUN	NN	Case=Nom|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+5	)	)	PUNCT	$(	_	_	_	_	_
+6	schutzpatron	schutzpatron	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+7	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+8	sachwalter	sachwalt	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+9	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+10	147	147	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+11	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 84
+# sent_id = goetternamen-heilige-p84-s1
+# text = Jakob (25 juli) wacht über die apfelbäume und bringt gute obsternte (auch auf die ‘erdäpfel’ übertragen) (198)
+1	Jakob	Jakob	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	25	25	NUM	CARD	NumType=Card	_	_	_	_
+4	juli	juli	PROPN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+5	)	)	PUNCT	$(	_	_	_	_	_
+6	wacht	wachen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	über	über	ADP	APPR	_	_	_	_	_
+8	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	apfelbäume	Apfelbaum	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+10	und	und	CCONJ	KON	_	_	_	_	_
+11	bringt	bringen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	gute	gut	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+13	obsternte	obsternen	NOUN	ADJA	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+14	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+15	auch	auch	ADV	ADV	_	_	_	_	_
+16	auf	auf	ADP	APPR	_	_	_	_	_
+17	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+18	‘	‘	PUNCT	$(	_	_	_	_	SpaceAfter=No
+19	erdäpfel	erdäpfel	NOUN	ADJA	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+20	’	’	PUNCT	$(	_	_	_	_	_
+21	übertragen	übertragen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+22	)	)	PUNCT	$(	_	_	_	_	_
+23	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+24	198	198	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+25	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 85
+# sent_id = goetternamen-heilige-p85-s1
+# text = Johannes der täufer (24 juni) heilt augenleiden und blutschwären (188 f.), hütet und vertheidigt die herden (190)
+1	Johannes	Johannes	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+3	täufer	täufer	PROPN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+5	24	24	NUM	CARD	NumType=Card	_	_	_	_
+6	juni	Juni	PROPN	NN	_	_	_	_	SpaceAfter=No
+7	)	)	PUNCT	$(	_	_	_	_	_
+8	heilt	heilen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	augenleiden	augenleiden	NOUN	ADJD	VerbForm=Inf	_	_	_	_
+10	und	und	CCONJ	KON	_	_	_	_	_
+11	blutschwären	blutschwären	ADJ	ADJD	VerbForm=Inf	_	_	_	_
+12	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+13	188	188	NUM	CARD	NumType=Card	_	_	_	_
+14	f	f	NOUN	XY	_	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+16	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	$,	_	_	_	_	_
+18	hütet	hüten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+19	und	und	CCONJ	KON	_	_	_	_	_
+20	vertheidigt	vertheidigen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+21	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+22	herden	herden	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+23	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+24	190	190	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+25	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 86
+# sent_id = goetternamen-heilige-p86-s1
+# text = Joseph (19 märz) ist schutzpatron der schreiner und zimmerleute, und stiftet gute ehen (80)
+1	Joseph	Joseph	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	19	19	NUM	CARD	NumType=Card	_	_	_	_
+4	märz	märz	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+5	)	)	PUNCT	$(	_	_	_	_	_
+6	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	schutzpatron	schutzpatron	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+8	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	schreiner	schreiner	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+10	und	und	CCONJ	KON	_	_	_	_	_
+11	zimmerleute	zimmerleute	NOUN	NN	Case=Gen|Number=Plur	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	$,	_	_	_	_	_
+13	und	und	CCONJ	KON	_	_	_	_	_
+14	stiftet	stiften	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	gute	gut	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+16	ehen	ehen	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+17	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+18	80	80	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+19	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 87
+# sent_id = goetternamen-heilige-p87-s1
+# text = K s. C
+1	K	K	X	NE	_	_	_	_	_
+2	s	s	X	NE	Case=Nom|Number=Sing	_	_	_	SpaceAfter=No
+3	.	.	PUNCT	$.	_	_	_	_	_
+4	C	C	PROPN	NE	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 88
+# sent_id = goetternamen-heilige-p88-s1
+# text = Lambertus (17 sept.)
+1	Lambertus	Lambertus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	17	17	NUM	CARD	NumType=Card	_	_	_	_
+4	sept	sept	NOUN	ADJD	_	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 88
+# sent_id = goetternamen-heilige-p88-s2
+# text = verhindert, dass der frost der hirse schaden bringt (264);
+1	verhindert	verhindern	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	$,	_	_	_	_	_
+3	dass	dass	SCONJ	KOUS	_	_	_	_	_
+4	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	frost	frost	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+6	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	hirse	Hirse	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+8	schaden	schaden	ADJ	ADJD	Degree=Pos	_	_	_	_
+9	bringt	bringen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+11	264	264	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+12	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+13	;	;	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 88
+# sent_id = goetternamen-heilige-p88-s3
+# text = auch s. Prix (24 jan.) ist der hirse günstig (23)
+1	auch	auch	ADV	ADV	_	_	_	_	_
+2	s.	s.	X	NE	_	_	_	_	_
+3	Prix	Prix	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+5	24	24	NUM	CARD	NumType=Card	_	_	_	_
+6	jan	jan	NOUN	NN	Case=Nom|Number=Sing	_	_	_	SpaceAfter=No
+7	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+8	)	)	PUNCT	$(	_	_	_	_	_
+9	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+11	hirse	hirsen	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+12	günstig	günstig	ADJ	ADJD	Degree=Pos	_	_	_	_
+13	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+14	23	23	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+15	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 89
+# sent_id = goetternamen-heilige-p89-s1
+# text = Laurentius (10 aug.) heilt die brandwunden (214)
+1	Laurentius	Laurentius	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	10	10	NUM	CARD	NumType=Card	_	_	_	_
+4	aug	aug	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+7	heilt	heilen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	brandwunden	brandwinden	NOUN	ADJA	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+10	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+11	214	214	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+12	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 90
+# sent_id = goetternamen-heilige-p90-s1
+# text = Lucas (18 oct.) heilt blutgeschwüre und das sogenannte heilige feuer (290 f.)
+1	Lucas	Lucas	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	18	18	NUM	CARD	NumType=Card	_	_	_	_
+4	oct	oct	NOUN	NN	Foreign=Yes	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+7	heilt	heilen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	blutgeschwüre	blutgeschwüre	ADJ	ADJD	Degree=Pos	_	_	_	_
+9	und	und	CCONJ	KON	_	_	_	_	_
+10	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+11	sogenannte	sogenannt	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+12	heilige	heilig	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+13	feuer	feuer	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+14	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+15	290	290	NUM	CARD	NumType=Card	_	_	_	_
+16	f.	f.	X	NN	_	_	_	_	SpaceAfter=No
+17	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 91
+# sent_id = goetternamen-heilige-p91-s1
+# text = Marcus (25 apr.): man lässt an seinem tage das salz weihen, das man dem vieh vor dem ersten austreiben auf die weide ins futter streut (129)
+1	Marcus	Marcus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	25	25	NUM	CARD	NumType=Card	_	_	_	_
+4	apr	apr	X	NN	Foreign=Yes	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+7	:	:	PUNCT	$.	_	_	_	_	_
+8	man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+9	lässt	lassen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	an	an	ADP	APPR	_	_	_	_	_
+11	seinem	sein	DET	PPOSAT	Case=Dat|Gender=Masc|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+12	tage	tagen	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+13	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+14	salz	Salz	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+15	weihen	weihen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	$,	_	_	_	_	_
+17	das	der	PRON	PRELS	Case=Acc|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+18	man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+19	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+20	vieh	vieh	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+21	vor	vor	ADP	APPR	_	_	_	_	_
+22	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+23	ersten	erst	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing|NumType=Ord	_	_	_	_
+24	austreiben	austreiben	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+25	auf	auf	ADP	APPR	_	_	_	_	_
+26	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+27	weide	weide	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+28-29	ins	_	_	_	_	_	_	_	_
+28	in	in	ADP	APPR	_	_	_	_	_
+29	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+30	futter	futter	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+31	streut	streuen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+32	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+33	129	129	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+34	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 92
+# sent_id = goetternamen-heilige-p92-s1
+# text = Maria die mutter gottes wird vorzugsweise bei leiden von frauen und kindern angerufen (216)
+1	Maria	Maria	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+3	mutter	Mutter	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+4	gottes	gott	PROPN	NE	_	_	_	_	_
+5	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+6	vorzugsweise	vorzugsweise	ADV	ADV	_	_	_	_	_
+7	bei	bei	ADP	APPR	_	_	_	_	_
+8	leiden	leiden	NOUN	ADV	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+9	von	von	ADP	APPR	_	_	_	_	_
+10	frauen	frau	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+11	und	und	CCONJ	KON	_	_	_	_	_
+12	kindern	Kind	NOUN	NN	Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+13	angerufen	anrufen	VERB	VVPP	VerbForm=Part	_	_	_	_
+14	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+15	216	216	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+16	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 93
+# sent_id = goetternamen-heilige-p93-s1
+# text = Michael (29 sept.)
+1	Michael	Michael	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	29	29	NUM	CARD	NumType=Card	_	_	_	_
+4	sept	sept	PROPN	ADJD	Mood=Ind|Number=Sing|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 93
+# sent_id = goetternamen-heilige-p93-s2
+# text = bewahrt vor dem biss gefährlicher thiere (274)
+1	bewahrt	bewahren	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+2	vor	vor	ADP	APPR	_	_	_	_	_
+3	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+4	biss	Biss	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+5	gefährlicher	gefährlich	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+6	thiere	Thier	NOUN	ADJA	Case=Gen|Gender=Neut|Number=Plur	_	_	_	_
+7	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+8	274	274	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+9	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 94
+# sent_id = goetternamen-heilige-p94-s1
+# text = Petrus (29 juni) ist patron der fischer und beschützer der bienen (193)
+1	Petrus	Petrus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	29	29	NUM	CARD	NumType=Card	_	_	_	_
+4	juni	Juni	PROPN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+5	)	)	PUNCT	$(	_	_	_	_	_
+6	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	patron	patron	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+8	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	fischer	fisch	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+10	und	und	CCONJ	KON	_	_	_	_	_
+11	beschützer	beschützer	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+12	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+13	bienen	bienen	NOUN	NN	Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+14	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+15	193	193	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+16	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 95
+# sent_id = goetternamen-heilige-p95-s1
+# text = Petrus in uinculis (s. Pierre-ès-liens 1 aug.) bannt die diebe und nöthigt sie das gestohlene zurückzugeben (208 f.)
+1	Petrus	Petrus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	in	in	ADP	APPR	_	_	_	_	_
+3	uinculis	uinculis	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+4	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+5	s.	s.	PROPN	NN	Foreign=Yes	_	_	_	_
+6	Pierre	Pierre	PROPN	NN	Foreign=Yes	_	_	_	SpaceAfter=No
+7	-	-	PUNCT	$(	_	_	_	_	SpaceAfter=No
+8	ès	ès	PROPN	NN	Foreign=Yes	_	_	_	SpaceAfter=No
+9	-	-	PUNCT	$(	_	_	_	_	SpaceAfter=No
+10	liens	liens	PROPN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+11	1	1	NUM	CARD	NumType=Card	_	_	_	_
+12	aug	aug	PROPN	NN	_	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+14	)	)	PUNCT	$(	_	_	_	_	_
+15	bannt	bannen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+16	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+17	diebe	dieben	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+18	und	und	CCONJ	KON	_	_	_	_	_
+19	nöthigt	nöthigen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+20	sie	sie	PRON	PPER	Case=Acc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+21	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+22	gestohlene	gestohlen	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+23	zurückzugeben	zurückgeben	VERB	VVIZU	VerbForm=Inf	_	_	_	_
+24	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+25	208	208	NUM	CARD	NumType=Card	_	_	_	_
+26	f.	f.	X	NN	_	_	_	_	SpaceAfter=No
+27	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 96
+# sent_id = goetternamen-heilige-p96-s1
+# text = Quirinus (im volksmund Guérin, 4 juni) schützt die herden vor ansteckenden krankheiten und heilt die tollwuth (162)
+1	Quirinus	Quirinus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3-4	im	_	_	_	_	_	_	_	_
+3	in	in	ADP	APPR	_	_	_	_	_
+4	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	volksmund	volksmund	ADJ	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+6	Guérin	Guérin	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	$,	_	_	_	_	_
+8	4	4	NUM	CARD	NumType=Card	_	_	_	_
+9	juni	Juni	PROPN	NN	_	_	_	_	SpaceAfter=No
+10	)	)	PUNCT	$(	_	_	_	_	_
+11	schützt	schützen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+13	herden	herden	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+14	vor	vor	ADP	APPR	_	_	_	_	_
+15	ansteckenden	ansteckend	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+16	krankheiten	Krankheit	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+17	und	und	CCONJ	KON	_	_	_	_	_
+18	heilt	heilen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+19	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+20	tollwuth	tollwuth	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+21	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+22	162	162	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+23	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 97
+# sent_id = goetternamen-heilige-p97-s1
+# text = Rochus (17 aug.)
+1	Rochus	Rochus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	17	17	NUM	CARD	NumType=Card	_	_	_	_
+4	aug	aug	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 97
+# sent_id = goetternamen-heilige-p97-s2
+# text = hilft gegen alle ansteckende krankheiten, zumal die pest (228)
+1	hilft	helfen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+2	gegen	gegen	ADP	APPR	_	_	_	_	_
+3	alle	alle	DET	PIAT	Case=Acc|Gender=Fem|Number=Plur|PronType=Tot	_	_	_	_
+4	ansteckende	ansteckend	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+5	krankheiten	Krankheit	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	$,	_	_	_	_	_
+7	zumal	zumal	SCONJ	KOUS	_	_	_	_	_
+8	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	pest	pest	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+10	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+11	228	228	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+12	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 98
+# sent_id = goetternamen-heilige-p98-s1
+# text = Sabina (29 aug.) heilt alle schmerzen, namentlich liebesgram (246)
+1	Sabina	Sabina	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	29	29	NUM	CARD	NumType=Card	_	_	_	_
+4	aug	aug	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+7	heilt	heilen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	alle	alle	DET	PIAT	Case=Acc|Gender=Fem|Number=Plur|PronType=Tot	_	_	_	_
+9	schmerzen	schmerzen	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	$,	_	_	_	_	_
+11	namentlich	namentlich	ADJ	ADJD	Degree=Pos	_	_	_	_
+12	liebesgram	liebesgram	PROPN	ADJD	_	_	_	_	_
+13	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+14	246	246	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+15	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 99
+# sent_id = goetternamen-heilige-p99-s1
+# text = Sebastianus (20 jan.), patron der schützen, ist auch ein beschützer des viehs;
+1	Sebastianus	Sebastianus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	20	20	NUM	CARD	NumType=Card	_	_	_	_
+4	jan	jan	PROPN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	$,	_	_	_	_	_
+8	patron	patron	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+9	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	schützen	schützen	NOUN	NN	Case=Gen|Number=Plur	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+13	auch	auch	ADV	ADV	_	_	_	_	_
+14	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+15	beschützer	beschützer	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+16	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+17	viehs	viehs	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+18	;	;	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 99
+# sent_id = goetternamen-heilige-p99-s2
+# text = er wird jetzt kaum mehr genannt (22 f.)
+1	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+3	jetzt	jetzt	ADV	ADV	_	_	_	_	_
+4	kaum	kaum	ADV	ADV	_	_	_	_	_
+5	mehr	mehr	ADV	ADV	_	_	_	_	_
+6	genannt	nennen	VERB	VVPP	VerbForm=Part	_	_	_	_
+7	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+8	22	22	NUM	CARD	NumType=Card	_	_	_	_
+9	f.	f.	X	NN	_	_	_	_	SpaceAfter=No
+10	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 100
+# sent_id = goetternamen-heilige-p100-s1
+# text = Simon (28 oct.) wird gegen le mal des fonds, eine nicht recht definierbare krankheit angerufen (291 f.)
+1	Simon	Simon	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	28	28	NUM	CARD	NumType=Card	_	_	_	_
+4	oct	oct	PROPN	NN	Foreign=Yes	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+7	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+8	gegen	gegen	ADP	APPR	_	_	_	_	_
+9	le	le	PROPN	NE	Foreign=Yes	_	_	_	_
+10	mal	mal	PROPN	FM	Foreign=Yes	_	_	_	_
+11	des	des	PROPN	ART	Foreign=Yes	_	_	_	_
+12	fonds	fonds	PROPN	FM	Foreign=Yes	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	$,	_	_	_	_	_
+14	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+15	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+16	recht	recht	ADJ	ADJD	Degree=Pos	_	_	_	_
+17	definierbare	definierbar	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+18	krankheit	krankheit	NOUN	ADJD	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+19	angerufen	anrufen	VERB	VVPP	VerbForm=Part	_	_	_	_
+20	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+21	291	291	NUM	CARD	NumType=Card	_	_	_	_
+22	f.	f.	X	NN	_	_	_	_	SpaceAfter=No
+23	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 101
+# sent_id = goetternamen-heilige-p101-s1
+# text = Theobald (Thibaud 1 juli) heilt die rose (194)
+1	Theobald	Theobald	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	Thibaud	Thibaud	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	1	1	NUM	CARD	NumType=Card	_	_	_	_
+5	juli	juli	PROPN	NN	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+7	heilt	heilen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	rose	Rose	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+10	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+11	194	194	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+12	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 102
+# sent_id = goetternamen-heilige-p102-s1
+# text = Urbanus (25 mai) schützt vor reif und nachtfrost;
+1	Urbanus	Urbanus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	25	25	NUM	CARD	NumType=Card	_	_	_	_
+4	mai	mai	PROPN	NN	_	_	_	_	SpaceAfter=No
+5	)	)	PUNCT	$(	_	_	_	_	_
+6	schützt	schützen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	vor	vor	ADP	APPR	_	_	_	_	_
+8	reif	reif	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+9	und	und	CCONJ	KON	_	_	_	_	_
+10	nachtfrost	nachtfrost	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+11	;	;	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 102
+# sent_id = goetternamen-heilige-p102-s2
+# text = sein name ist aber jetzt fast vergessen (148 f.)
+1	sein	sein	DET	PPOSAT	Case=Nom|Gender=Masc|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+2	name	Name	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	aber	aber	ADV	ADV	_	_	_	_	_
+5	jetzt	jetzt	ADV	ADV	_	_	_	_	_
+6	fast	fast	ADV	ADV	_	_	_	_	_
+7	vergessen	vergessen	VERB	VVPP	VerbForm=Part	_	_	_	_
+8	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+9	148	148	NUM	CARD	NumType=Card	_	_	_	_
+10	f.	f.	X	NN	_	_	_	_	SpaceAfter=No
+11	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 103
+# sent_id = goetternamen-heilige-p103-s1
+# text = Valbertus (Golbert genannt, 2 mai) heilt eine art gicht und geschwülste (141)
+1	Valbertus	Valbertus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	Golbert	Golbert	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	genannt	nennen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	2	2	NUM	CARD	NumType=Card	_	_	_	_
+7	mai	mai	PROPN	NN	_	_	_	_	SpaceAfter=No
+8	)	)	PUNCT	$(	_	_	_	_	_
+9	heilt	heilen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	eine	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+11	art	art	ADJ	ADJD	Degree=Pos	_	_	_	_
+12	gicht	gicht	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+13	und	und	CCONJ	KON	_	_	_	_	_
+14	geschwülste	geschwül	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+15	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+16	141	141	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+17	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 104
+# sent_id = goetternamen-heilige-p104-s1
+# text = Valentinus (14 febr.) ist der heilige der verliebten (42 f.).
+1	Valentinus	Valentinus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	14	14	NUM	CARD	NumType=Card	_	_	_	_
+4	febr	febr	NOUN	NN	_	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+7	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	heilige	heilig	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+10	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	verliebten	verliebt	NOUN	ADJA	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+12	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+13	42	42	NUM	CARD	NumType=Card	_	_	_	_
+14	f.	f.	X	NN	_	_	_	_	SpaceAfter=No
+15	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 105
+# sent_id = goetternamen-heilige-p105-s1
+# text = Andere sammler von gebräuchen und aberglauben beschränken sich darauf, das auffallende und seltsame mitzutheilen.
+1	Andere	anderer	DET	ADJA	Case=Nom|Gender=Masc|Number=Plur|PronType=Ind	_	_	_	_
+2	sammler	Sammler	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+3	von	von	ADP	APPR	_	_	_	_	_
+4	gebräuchen	Gebrauch	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+5	und	und	CCONJ	KON	_	_	_	_	_
+6	aberglauben	aberglauben	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+7	beschränken	beschränken	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+9	darauf	darauf	ADV	PAV	PronType=Dem	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	$,	_	_	_	_	_
+11	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+12	auffallende	auffallend	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+13	und	und	CCONJ	KON	_	_	_	_	_
+14	seltsame	seltsam	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+15	mitzutheilen	mittheilen	VERB	VVIZU	VerbForm=Inf	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 105
+# sent_id = goetternamen-heilige-p105-s2
+# text = Namentlich Boué (anm. 2) hat dergleichen nicht ohne frivoles behagen aus der Normandie mitgetheilt.
+1	Namentlich	namentlich	ADJ	ADJD	Degree=Pos	_	_	_	_
+2	Boué	Boué	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+4	anm.	anm.	X	ADV	_	_	_	_	_
+5	2	2	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+7	hat	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	dergleichen	dergleiche	DET	ADV	PronType=Dem	_	_	_	_
+9	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+10	ohne	ohne	ADP	APPR	_	_	_	_	_
+11	frivoles	frivol	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+12	behagen	behagen	NOUN	VVINF	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+13	aus	aus	ADP	APPR	_	_	_	_	_
+14	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+15	Normandie	Normandie	PROPN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+16	mitgetheilt	mittheilen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 105
+# sent_id = goetternamen-heilige-p105-s3
+# text = Einen überblick über diese seite der religiösen vorstellungen gewinnt man daraus nicht.
+1	Einen	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+2	überblick	überblicken	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+3	über	über	ADP	APPR	_	_	_	_	_
+4	diese	dieser	DET	PDAT	Case=Acc|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+5	seite	Seite	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+6	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	religiösen	religiös	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+8	vorstellungen	Vorstellung	NOUN	NN	Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+9	gewinnt	gewinnen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+11	daraus	daraus	ADV	PAV	PronType=Dem	_	_	_	_
+12	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 105
+# sent_id = goetternamen-heilige-p105-s4
+# text = Aber aus einer anderen quelle, aus dem unter den augen der curie und con privilegio pontificio erscheinenden römischen kirchenkalender, will ich trotz ihrer zufälligen natur und unvollständigkeit doch die hierhergehörigen notizen zum schluss zusammenstellen:
+1	Aber	aber	CCONJ	KON	_	_	_	_	_
+2	aus	aus	ADP	APPR	_	_	_	_	_
+3	einer	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+4	anderen	anderer	DET	ADJA	Case=Dat|Gender=Fem|Number=Sing|PronType=Ind	_	_	_	_
+5	quelle	Quelle	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	$,	_	_	_	_	_
+7	aus	aus	ADP	APPR	_	_	_	_	_
+8	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+9	unter	unter	ADP	APPR	_	_	_	_	_
+10	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	augen	Auge	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+12	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	curie	curie	PROPN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+14	und	und	CCONJ	KON	_	_	_	_	_
+15	con	con	PROPN	APPR	Foreign=Yes	_	_	_	_
+16	privilegio	privilegio	PROPN	NE	Foreign=Yes	_	_	_	_
+17	pontificio	pontificio	PROPN	NE	Foreign=Yes	_	_	_	_
+18	erscheinenden	erscheinend	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+19	römischen	römisch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+20	kirchenkalender	kirchenkalender	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	$,	_	_	_	_	_
+22	will	wollen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+23	ich	ich	PRON	PPER	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+24	trotz	trotz	ADP	APPR	_	_	_	_	_
+25	ihrer	ihr	DET	PPOSAT	Case=Gen|Gender=Fem|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+26	zufälligen	zufällig	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+27	natur	Natur	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+28	und	und	CCONJ	KON	_	_	_	_	_
+29	unvollständigkeit	unvollständigkeit	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+30	doch	doch	ADV	ADV	_	_	_	_	_
+31	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+32	hierhergehörigen	hierhergehörig	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+33	notizen	Notiz	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+34-35	zum	_	_	_	_	_	_	_	_
+34	zu	zu	ADP	APPR	_	_	_	_	_
+35	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+36	schluss	Schluss	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+37	zusammenstellen	zusammenstellen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+38	:	:	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 106
+# sent_id = goetternamen-heilige-p106-s1
+# text = Agatha (4 febr.)
+1	Agatha	Agatha	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	4	4	NUM	CARD	NumType=Card	_	_	_	_
+4	febr	febr	PROPN	NN	_	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 106
+# sent_id = goetternamen-heilige-p106-s2
+# text = hilft gegen leibweh
+1	hilft	helfen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+2	gegen	gegen	ADP	APPR	_	_	_	_	_
+3	leibweh	leibweh	ADJ	NE	Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 107
+# sent_id = goetternamen-heilige-p107-s1
+# text = Andreas der Theatiner (10 nov.) bewahrt vor schlagfluss
+1	Andreas	Andreas	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+3	Theatiner	Theatiner	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+5	10	10	NUM	CARD	NumType=Card	_	_	_	_
+6	nov	nov	X	NN	_	_	_	_	SpaceAfter=No
+7	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+8	)	)	PUNCT	$(	_	_	_	_	_
+9	bewahrt	bewahren	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	vor	vor	ADP	APPR	_	_	_	_	_
+11	schlagfluss	Schlagfluss	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 108
+# sent_id = goetternamen-heilige-p108-s1
+# text = Anna (26 juli) steht den frauen bei der entbindung bei
+1	Anna	Anna	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	26	26	NUM	CARD	NumType=Card	_	_	_	_
+4	juli	juli	PROPN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+5	)	)	PUNCT	$(	_	_	_	_	_
+6	steht	stehen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+8	frauen	Frau	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+9	bei	bei	ADP	APPR	_	_	_	_	_
+10	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	entbindung	Entbindung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+12	bei	bei	ADP	PTKVZ	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 109
+# sent_id = goetternamen-heilige-p109-s1
+# text = Antonius (17 jan.) hilft bei feuersbrunst und sturz
+1	Antonius	Antonius	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	17	17	NUM	CARD	NumType=Card	_	_	_	_
+4	jan	jan	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+7	hilft	helfen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	bei	bei	ADP	APPR	_	_	_	_	_
+9	feuersbrunst	feuersbrunst	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+10	und	und	CCONJ	KON	_	_	_	_	_
+11	sturz	sturz	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 110
+# sent_id = goetternamen-heilige-p110-s1
+# text = Apollonia (9 febr.) heilt zahnschmerzen
+1	Apollonia	Apollonia	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	9	9	NUM	CARD	NumType=Card	_	_	_	_
+4	febr	febr	NOUN	NN	_	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+7	heilt	heilt	ADV	ADJD	Degree=Pos	_	_	_	_
+8	zahnschmerzen	zahnschmerzen	ADJ	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 111
+# sent_id = goetternamen-heilige-p111-s1
+# text = Blasius (3 febr.)
+1	Blasius	Blasius	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	3	3	NUM	CARD	NumType=Card	_	_	_	_
+4	febr	febr	PROPN	NN	_	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 111
+# sent_id = goetternamen-heilige-p111-s2
+# text = heilt halsleiden
+1	heilt	heilt	ADV	ADV	_	_	_	_	_
+2	halsleiden	halsleiden	ADJ	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 112
+# sent_id = goetternamen-heilige-p112-s1
+# text = Bonosa (15 juli) hilft gegen die blattern
+1	Bonosa	Bonosa	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	15	15	NUM	CARD	NumType=Card	_	_	_	_
+4	juli	juli	PROPN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+5	)	)	PUNCT	$(	_	_	_	_	_
+6	hilft	helfen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	gegen	gegen	ADP	APPR	_	_	_	_	_
+8	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	blattern	blattern	NOUN	ADJA	Case=Acc|Number=Plur	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 113
+# sent_id = goetternamen-heilige-p113-s1
+# text = Emigdius (9 aug.)
+1	Emigdius	Emigdius	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	9	9	NUM	CARD	NumType=Card	_	_	_	_
+4	aug	aug	X	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 113
+# sent_id = goetternamen-heilige-p113-s2
+# text = schützt vor erdbeben
+1	schützt	schützen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+2	vor	vor	ADP	APPR	_	_	_	_	_
+3	erdbeben	erdbeben	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 114
+# sent_id = goetternamen-heilige-p114-s1
+# text = Francisca Romana (9 märz) heilt entzündungen der brust
+1	Francisca	Francisca	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	Romana	Romana	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+3	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+4	9	9	NUM	CARD	NumType=Card	_	_	_	_
+5	märz	märz	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+7	heilt	heilen	ADJ	ADJD	Degree=Pos	_	_	_	_
+8	entzündungen	Entzündung	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+9	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+10	brust	brust	ADJ	ADJA	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 115
+# sent_id = goetternamen-heilige-p115-s1
+# text = Irene (5 apr.)
+1	Irene	Irene	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	5	5	NUM	CARD	NumType=Card	_	_	_	_
+4	apr	apr	X	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 115
+# sent_id = goetternamen-heilige-p115-s2
+# text = hilft gegen blitzschlag und gewitter
+1	hilft	helfen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+2	gegen	gegen	ADP	APPR	_	_	_	_	_
+3	blitzschlag	blitzschlag	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+4	und	und	CCONJ	KON	_	_	_	_	_
+5	gewitter	gewitter	ADJ	ADJA	Degree=Pos	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 116
+# sent_id = goetternamen-heilige-p116-s1
+# text = Joachim Piccolomini (16 apr.)
+1	Joachim	Joachim	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	Piccolomini	Piccolomini	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+4	16	16	NUM	CARD	NumType=Card	_	_	_	_
+5	apr	apr	X	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+6	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+7	)	)	PUNCT	$(	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 116
+# sent_id = goetternamen-heilige-p116-s2
+# text = stillt krämpfe
+1	stillt	stillt	ADJ	ADJD	Degree=Pos	_	_	_	_
+2	krämpfe	krämpfen	ADJ	VVFIN	Degree=Pos	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 117
+# sent_id = goetternamen-heilige-p117-s1
+# text = Liborius (23 juli) lindert steinleiden
+1	Liborius	Liborius	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	23	23	NUM	CARD	NumType=Card	_	_	_	_
+4	juli	juli	PROPN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+5	)	)	PUNCT	$(	_	_	_	_	_
+6	lindert	lindern	ADJ	ADJD	Degree=Pos	_	_	_	_
+7	steinleiden	steinleiden	ADJ	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 118
+# sent_id = goetternamen-heilige-p118-s1
+# text = Lucia (13 dec.) heilt augenleiden
+1	Lucia	Lucia	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	13	13	NUM	CARD	NumType=Card	_	_	_	_
+4	dec.	dec.	NOUN	NN	Case=Nom|Number=Sing	_	_	_	SpaceAfter=No
+5	)	)	PUNCT	$(	_	_	_	_	_
+6	heilt	heilt	ADJ	ADJD	Degree=Pos	_	_	_	_
+7	augenleiden	augenleiden	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 119
+# sent_id = goetternamen-heilige-p119-s1
+# text = Maria da Cervellione genannt Maria del sussidio (21 mai) beschützt die seefahrer
+1	Maria	Maria	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	da	da	PROPN	NE	Foreign=Yes	_	_	_	_
+3	Cervellione	Cervellione	PROPN	NE	Foreign=Yes	_	_	_	_
+4	genannt	nennen	VERB	VVPP	VerbForm=Part	_	_	_	_
+5	Maria	Maria	PROPN	NE	Foreign=Yes	_	_	_	_
+6	del	del	PROPN	NE	Foreign=Yes	_	_	_	_
+7	sussidio	sussidio	PROPN	NE	Foreign=Yes	_	_	_	_
+8	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+9	21	21	NUM	CARD	NumType=Card	_	_	_	_
+10	mai	mai	NOUN	NN	_	_	_	_	SpaceAfter=No
+11	)	)	PUNCT	$(	_	_	_	_	_
+12	beschützt	beschützen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+13	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+14	seefahrer	Seefahrer	ADJ	ADJA	Case=Acc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 120
+# sent_id = goetternamen-heilige-p120-s1
+# text = Martha (29 juli) schützt bei epidemien
+1	Martha	Martha	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	29	29	NUM	CARD	NumType=Card	_	_	_	_
+4	juli	juli	PROPN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+5	)	)	PUNCT	$(	_	_	_	_	_
+6	schützt	schützen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	bei	bei	ADP	APPR	_	_	_	_	_
+8	epidemien	epidemi	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 121
+# sent_id = goetternamen-heilige-p121-s1
+# text = Maurus (15 jan.) heilt hüftweh und rheumatismus
+1	Maurus	Maurus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	15	15	NUM	CARD	NumType=Card	_	_	_	_
+4	jan	jan	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+7	heilt	heilen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	hüftweh	hüftweh	ADJ	ADJD	Degree=Pos	_	_	_	_
+9	und	und	CCONJ	KON	_	_	_	_	_
+10	rheumatismus	rheumatismus	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 122
+# sent_id = goetternamen-heilige-p122-s1
+# text = Rochus (16 aug.)
+1	Rochus	Rochus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	16	16	NUM	CARD	NumType=Card	_	_	_	_
+4	aug	aug	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+
+# unit = goetternamen-heilige
+# par = 122
+# sent_id = goetternamen-heilige-p122-s2
+# text = schützt vor der pest
+1	schützt	schützen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+2	vor	vor	ADP	APPR	_	_	_	_	_
+3	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+4	pest	pest	NOUN	NN	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 123
+# sent_id = goetternamen-heilige-p123-s1
+# text = Sebastianus (20 jan.) desgleichen
+1	Sebastianus	Sebastianus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	20	20	NUM	CARD	NumType=Card	_	_	_	_
+4	jan	jan	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+7	desgleichen	desgleichen	ADV	PAV	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 124
+# sent_id = goetternamen-heilige-p124-s1
+# text = Silvia (5 nov.) heilt krämpfe
+1	Silvia	Silvia	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	5	5	NUM	CARD	NumType=Card	_	_	_	_
+4	nov	nov	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+6	)	)	PUNCT	$(	_	_	_	_	_
+7	heilt	heilt	ADV	ADV	_	_	_	_	_
+8	krämpfe	krämpf	ADJ	ADJA	Degree=Pos	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 125
+# sent_id = goetternamen-heilige-p125-s1
+# text = Torellus eremit von Vallombrosa (16 märz) beschützt die frauen bei der entbindung
+1	Torellus	Torellus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	eremit	eremit	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	von	von	ADP	APPR	_	_	_	_	_
+4	Vallombrosa	Vallombrosa	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+5	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+6	16	16	NUM	CARD	NumType=Card	_	_	_	_
+7	märz	märz	PROPN	NN	_	_	_	_	SpaceAfter=No
+8	)	)	PUNCT	$(	_	_	_	_	_
+9	beschützt	beschützen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	frauen	Frau	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+12	bei	bei	ADP	APPR	_	_	_	_	_
+13	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	entbindung	Entbindung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 126
+# sent_id = goetternamen-heilige-p126-s1
+# text = Trophimus (29 dec.) heilt podagra und chiragra.
+1	Trophimus	Trophimus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	29	29	NUM	CARD	NumType=Card	_	_	_	_
+4	dec.	dec.	NOUN	NN	Case=Nom|Number=Sing	_	_	_	SpaceAfter=No
+5	)	)	PUNCT	$(	_	_	_	_	_
+6	heilt	heilen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	podagra	podagra	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+8	und	und	CCONJ	KON	_	_	_	_	_
+9	chiragra	chiragra	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-heilige
+# par = 127
+# sent_id = goetternamen-heilige-p127-s1
+# text = Dies wenige, was ich im Diario gelegentlich bemerkt finde, reicht wenigstens dazu vollständig aus, um den irrthum abzuwehren, als sei es nicht die kirche, sondern nur das niedere, ungebildete volk, was so heidnisch von den heiligen denke.
+1	Dies	dieser	DET	PDAT	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+2	wenige	wenig	DET	PIS	Case=Nom|Number=Plur|PronType=Ind	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	$,	_	_	_	_	_
+4	was	was	PRON	PWS	Case=Acc|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+5	ich	ich	PRON	PPER	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+6-7	im	_	_	_	_	_	_	_	_
+6	in	in	ADP	APPR	_	_	_	_	_
+7	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+8	Diario	Diario	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+9	gelegentlich	gelegentlich	ADJ	ADJD	Degree=Pos	_	_	_	_
+10	bemerkt	bemerken	VERB	VVPP	VerbForm=Part	_	_	_	_
+11	finde	finden	VERB	VVFIN	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	$,	_	_	_	_	_
+13	reicht	reichen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	wenigstens	wenigstens	ADV	ADV	_	_	_	_	_
+15	dazu	dazu	ADV	PAV	PronType=Dem	_	_	_	_
+16	vollständig	vollständig	ADJ	ADJD	Degree=Pos	_	_	_	_
+17	aus	aus	ADP	PTKVZ	_	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	$,	_	_	_	_	_
+19	um	um	ADP	KOUI	_	_	_	_	_
+20	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+21	irrthum	irrthum	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+22	abzuwehren	abwehren	VERB	VVIZU	VerbForm=Inf	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	$,	_	_	_	_	_
+24	als	als	SCONJ	KOKOM	_	_	_	_	_
+25	sei	sein	VERB	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+26	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+27	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+28	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+29	kirche	Kirche	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	$,	_	_	_	_	_
+31	sondern	sondern	CCONJ	KON	_	_	_	_	_
+32	nur	nur	ADV	ADV	_	_	_	_	_
+33	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+34	niedere	nieder	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+35	,	,	PUNCT	$,	_	_	_	_	_
+36	ungebildete	ungebildet	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+37	volk	volk	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+38	,	,	PUNCT	$,	_	_	_	_	_
+39	was	was	PRON	PRELS	Case=Nom|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+40	so	so	ADV	ADV	_	_	_	_	_
+41	heidnisch	heidnisch	ADJ	ADJD	Degree=Pos	_	_	_	_
+42	von	von	ADP	APPR	_	_	_	_	_
+43	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+44	heiligen	Heilige	NOUN	NN	Case=Dat|Number=Plur	_	_	_	_
+45	denke	denken	VERB	VVFIN	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+46	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
