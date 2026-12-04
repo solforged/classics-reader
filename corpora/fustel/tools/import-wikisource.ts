@@ -124,6 +124,122 @@ const CHAPTERS: readonly ChapterSpec[] = [
       "4": ["4° La famille (gens) a été d’abord la seule forme de société", "4. The Family (Gens) Was at First the Only Form of Society"],
     },
   },
+  {
+    slug: "book3-ch1",
+    page: "La Cité antique, 1864/Livre III/Chapitre I",
+    headFr: "Chapitre I — La phratrie et la curie ; la tribu",
+    headEn: "Chapter I — The Phratry and the Curia; the Tribe",
+  },
+  {
+    slug: "book3-ch2",
+    page: "La Cité antique, 1864/Livre III/Chapitre II",
+    headFr: "Chapitre II — Nouvelles croyances religieuses",
+    headEn: "Chapter II — New Religious Beliefs",
+    subheads: {
+      "1": ["1° Les dieux de la nature physique", "1. The Gods of Physical Nature"],
+      "2": ["2° Rapport de cette religion avec le développement de la société humaine", "2. Relation of This Religion to the Development of Human Society"],
+    },
+  },
+  {
+    slug: "book3-ch3",
+    page: "La Cité antique, 1864/Livre III/Chapitre III",
+    headFr: "Chapitre III — La cité se forme",
+    headEn: "Chapter III — The City Is Formed",
+  },
+  {
+    slug: "book3-ch4",
+    page: "La Cité antique, 1864/Livre III/Chapitre IV",
+    headFr: "Chapitre IV — La ville",
+    headEn: "Chapter IV — The Town",
+  },
+  {
+    slug: "book3-ch5",
+    page: "La Cité antique, 1864/Livre III/Chapitre V",
+    headFr: "Chapitre V — Le culte du fondateur ; la légende d’Énée",
+    headEn: "Chapter V — Worship of the Founder; the Legend of Aeneas",
+  },
+  {
+    slug: "book3-ch6",
+    page: "La Cité antique, 1864/Livre III/Chapitre VI",
+    headFr: "Chapitre VI — Les dieux de la cité",
+    headEn: "Chapter VI — The Gods of the City",
+  },
+  {
+    slug: "book3-ch7",
+    page: "La Cité antique, 1864/Livre III/Chapitre VII",
+    headFr: "Chapitre VII — La religion de la cité",
+    headEn: "Chapter VII — The Religion of the City",
+    subheads: {
+      "1": ["1° Les repas publics", "1. The Public Meals"],
+      "2": ["2° Les fêtes et le calendrier", "2. The Festivals and the Calendar"],
+      "3": ["3° Le cens", "3. The Census"],
+      "4": ["4° La religion dans l’assemblée, au Sénat, au tribunal, à l’armée ; le triomphe", "4. Religion in the Assembly, the Senate, the Tribunal, and the Army; the Triumph"],
+    },
+  },
+  {
+    slug: "book3-ch8",
+    page: "La Cité antique, 1864/Livre III/Chapitre VIII",
+    headFr: "Chapitre VIII — Les rituels et les annales",
+    headEn: "Chapter VIII — The Rituals and the Annals",
+  },
+  {
+    slug: "book3-ch9",
+    page: "La Cité antique, 1864/Livre III/Chapitre IX",
+    headFr: "Chapitre IX — Gouvernement de la cité. Le roi",
+    headEn: "Chapter IX — Government of the City: The King",
+    subheads: {
+      "1": ["1° Autorité religieuse du roi", "1. Religious Authority of the King"],
+      "2": ["2° Autorité politique du roi", "2. Political Authority of the King"],
+    },
+  },
+  {
+    slug: "book3-ch10",
+    page: "La Cité antique, 1864/Livre III/Chapitre X",
+    headFr: "Chapitre X — Le magistrat",
+    headEn: "Chapter X — The Magistrate",
+  },
+  {
+    slug: "book3-ch11",
+    page: "La Cité antique, 1864/Livre III/Chapitre XI",
+    headFr: "Chapitre XI — La loi",
+    headEn: "Chapter XI — The Law",
+  },
+  {
+    slug: "book3-ch12",
+    page: "La Cité antique, 1864/Livre III/Chapitre XII",
+    headFr: "Chapitre XII — Le citoyen et l’étranger",
+    headEn: "Chapter XII — The Citizen and the Stranger",
+  },
+  {
+    slug: "book3-ch13",
+    page: "La Cité antique, 1864/Livre III/Chapitre XIII",
+    headFr: "Chapitre XIII — Le patriotisme. L’exil",
+    headEn: "Chapter XIII — Patriotism and Exile",
+  },
+  {
+    slug: "book3-ch14",
+    page: "La Cité antique, 1864/Livre III/Chapitre XIV",
+    headFr: "Chapitre XIV — De l’esprit municipal",
+    headEn: "Chapter XIV — The Municipal Spirit",
+  },
+  {
+    slug: "book3-ch15",
+    page: "La Cité antique, 1864/Livre III/Chapitre XV",
+    headFr: "Chapitre XV — Le droit des gens ; la guerre ; le traité de paix ; l’alliance des dieux",
+    headEn: "Chapter XV — Relations Between Cities; War; the Treaty of Peace; the Alliance of the Gods",
+  },
+  {
+    slug: "book3-ch16",
+    page: "La Cité antique, 1864/Livre III/Chapitre XVI",
+    headFr: "Chapitre XVI — Le Romain ; l’Athénien",
+    headEn: "Chapter XVI — The Roman and the Athenian",
+  },
+  {
+    slug: "book3-ch17",
+    page: "La Cité antique, 1864/Livre III/Chapitre XVII",
+    headFr: "Chapitre XVII — Les anciens ignoraient la liberté",
+    headEn: "Chapter XVII — The Ancients Knew Nothing of Individual Liberty",
+  },
 ];
 
 const DATA = join(import.meta.dir, "..", "data");
@@ -178,6 +294,29 @@ for (const ch of selected) {
   let par = 0;
   let sub = 0;
 
+  const pushParagraph = ($el: ReturnType<typeof $>, isPoem = false) => {
+    if (isPoem) $el.find("br").replaceWith(" / ");
+    const rawWithRefs = cleanSpaces($el.text());
+    const refs: string[] = [];
+    $el.find("sup.reference").each((__, sup) => {
+      const m = /\[(\d+)\]/u.exec($(sup).text());
+      if (!m) throw new Error(`${ch.slug}: unexpected sup.reference ${$(sup).text()}`);
+      refs.push(m[1]!);
+      seenRefs.push(m[1]!);
+      $(sup).remove();
+    });
+    const text = cleanSpaces($el.text());
+    if (!text) return;
+    par++;
+    lines.push(refs.length ? `P\t${par}\t${text}\t${refs.join(",")}` : `P\t${par}\t${text}`);
+    for (const m of rawWithRefs.matchAll(/\[(\d+)\]/gu)) {
+      const idx = m.index!;
+      const before = rawWithRefs.slice(Math.max(0, idx - 60), idx);
+      const after = rawWithRefs.slice(idx + m[0].length, idx + m[0].length + 25);
+      anchors.push(`p${par} [${m[1]}]: …${before}<<${m[1]}>>${after}…`);
+    }
+  };
+
   out.children().each((_, el) => {
     const tag = el.tagName;
     if (tag === "h5") {
@@ -199,27 +338,16 @@ for (const ch of selected) {
       }
       return;
     }
-    if (tag !== "p") return;
-    const $el = $(el).clone();
-    const rawWithRefs = cleanSpaces($el.text());
-    const refs: string[] = [];
-    $el.find("sup.reference").each((__, sup) => {
-      const m = /\[(\d+)\]/u.exec($(sup).text());
-      if (!m) throw new Error(`${ch.slug}: unexpected sup.reference ${$(sup).text()}`);
-      refs.push(m[1]!);
-      seenRefs.push(m[1]!);
-      $(sup).remove();
-    });
-    const text = cleanSpaces($el.text());
-    if (!text) return;
-    par++;
-    lines.push(refs.length ? `P\t${par}\t${text}\t${refs.join(",")}` : `P\t${par}\t${text}`);
-    for (const m of rawWithRefs.matchAll(/\[(\d+)\]/gu)) {
-      const idx = m.index!;
-      const before = rawWithRefs.slice(Math.max(0, idx - 60), idx);
-      const after = rawWithRefs.slice(idx + m[0].length, idx + m[0].length + 25);
-      anchors.push(`p${par} [${m[1]}]: …${before}<<${m[1]}>>${after}…`);
+    if (tag === "div") {
+      if ($(el).hasClass("alinea")) {
+        pushParagraph($(el).clone(), false);
+      } else if ($(el).find(".poem").length) {
+        pushParagraph($(el).find(".poem").first().clone(), true);
+      }
+      return;
     }
+    if (tag !== "p") return;
+    pushParagraph($(el).clone(), false);
   });
 
   if (seenRefs.length !== rawNotes.size) {

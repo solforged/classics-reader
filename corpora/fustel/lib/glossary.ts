@@ -313,4 +313,224 @@ export const GLOSSARY: readonly GlossaryItem[] = [
     pos: "numeral",
     gloss: "Roman numeral III (third numbered division)",
   },
+  {
+    head: "paterfamilias",
+    pos: "noun",
+    gloss: "(Latin) paterfamilias: the head of a Roman familia, priest of its domestic hearth, judge of its members, and sole legal owner of its estate",
+  },
+  {
+    head: "phratrie",
+    pos: "noun",
+    gloss: "phratry (Greek φρατρία): an intermediate religious association of ancient Greek families united around a common hearth, tutelary god, and shared sacred meals",
+  },
+  {
+    head: "curie",
+    pos: "noun",
+    gloss: "curia (Latin curia): the Roman counterpart to the Greek phratry—a confederation of gentes with its own hearth, sacred banquets, and priestly chief (curio)",
+  },
+  {
+    head: "curion",
+    pos: "noun",
+    gloss: "curio (Latin curio): the religious chief and priest of a Roman curia, presiding over its common hearth and sacrifices",
+  },
+  {
+    head: "phratriarque",
+    pos: "noun",
+    gloss: "phratriarch (Greek φρατρίαρχος): the religious chief of a Greek phratry, corresponding to the Roman curio",
+  },
+  {
+    head: "prytanée",
+    pos: "noun",
+    gloss: "prytaneum (Greek πρυτανεῖον): the civic hall containing the city’s eternal public hearth-fire, where magistrates and honored citizens partook of the sacred meals",
+  },
+  {
+    head: "prytane",
+    pos: "noun",
+    gloss: "prytanis (Greek πρύτανις): a magistrate charged with guarding the city’s public hearth in the prytaneum and presiding over its civic sacrifices",
+  },
+  {
+    head: "mundus",
+    pos: "noun",
+    gloss: "(Latin) mundus: the sacred circular pit dug at the founding of an Italic city into which each founder cast a clod of ancestral earth—linking the new city to the Manes",
+  },
+  {
+    head: "pomœrium",
+    pos: "noun",
+    gloss: "(Latin) pomerium: the inviolable consecrated boundary strip traced around a city’s sacred furrow, which no plow might cross and no building encroach upon",
+  },
+  {
+    head: "portae",
+    pos: "noun",
+    gloss: "(Latin) portae (“gates”): the consecrated intervals where the city’s founder lifted and carried (portare) the plowshare over the sacred furrow to allow passage in and out",
+  },
+  {
+    head: "fata",
+    pos: "noun",
+    gloss: "(Latin) fata (“the things spoken”): the revealed decrees of the gods and destiny—in Fustel’s reading of the Aeneid, the divine command guiding Aeneas to establish a new city for Troy’s Penates",
+  },
+  {
+    head: "poliade",
+    pos: "adjective",
+    gloss: "Polias / civic-guardian (Greek πολιάς): protecting the polis—epithet of a city’s exclusive tutelary deity (such as Athena Polias at Athens)",
+  },
+  {
+    head: "facchini",
+    pos: "noun",
+    gloss: "(Italian) porters, stevedores: cited by Fustel for local Italian rivalry over patron Madonnas as a modern echo of ancient cities’ jealous devotion to their own gods",
+  },
+  {
+    head: "epulones",
+    pos: "noun",
+    gloss: "(Latin) epulones: the Roman priestly college delegated by the pontiffs to organize and preside over the city’s sacred public banquets (epula)",
+  },
+  {
+    head: "calatio",
+    pos: "noun",
+    gloss: "(Latin) calatio (“calling, proclamation”): the pontiff’s monthly summons of the Roman people to the Capitol to announce the new moon and sacred feast days—whence “calends”",
+  },
+  {
+    head: "suovetaurile",
+    pos: "noun",
+    gloss: "suovetaurilia (Latin): the solemn Roman purification sacrifice of a pig (sus), sheep (ovis), and bull (taurus) led three times around the assembled citizens or estate",
+  },
+  {
+    head: "lustre",
+    pos: "noun",
+    gloss: "lustrum (Latin): the solemn five-year purification ceremony (lustratio) concluding the Roman census, cleansing the citizen body before the gods",
+  },
+  {
+    head: "comices",
+    pos: "noun",
+    gloss: "comitia (Latin): the formal civic assemblies of the Roman people, convened under religious auspices and broken off immediately if an ill omen appeared",
+  },
+  {
+    head: "auspice",
+    pos: "noun",
+    gloss: "auspice (Latin auspicium): divination from the flight or feeding of birds and other heavenly signs, indispensable before any Roman civic, electoral, or military act",
+  },
+  {
+    head: "pullaire",
+    pos: "noun",
+    gloss: "pullarius (Latin): the Roman augural attendant who kept the sacred chickens (pulli) on campaign and observed whether they ate eagerly for favorable auspices",
+  },
+  {
+    head: "fécial",
+    pos: "noun",
+    gloss: "fetial (Latin fetialis, plural féciaux): member of the Italian priestly college presiding over the sacred formulas of embassies, treaties, and declarations of war",
+  },
+  {
+    head: "spendophore",
+    pos: "noun",
+    gloss: "spondophoros (Greek σπονδοφόρος, “libation-bearer”): the Greek sacred herald who poured libations to seal truces and treaties, corresponding to the Roman fetials",
+  },
+  {
+    head: "porte-libation",
+    pos: "noun",
+    gloss: "libation-bearer: Fustel’s literal French rendering of Greek spondophoros (spendophore)",
+  },
+  {
+    head: "porte-foyer",
+    pos: "noun",
+    gloss: "hearth-bearer: Fustel’s rendering of the Spartan pyrphoros (πυρφόρος), the priest who carried live fire from the city’s public hearth ahead of the marching army",
+  },
+  {
+    head: "roi-prêtre",
+    pos: "noun",
+    gloss: "priest-king: the archaic Greek or Italian monarch whose political and military authority grew directly out of his custody of the city’s sacred hearth",
+  },
+  {
+    head: "lucumon",
+    pos: "noun",
+    gloss: "lucumo (Etruscan / Latin): an Etruscan priest-king combining sacerdotal, judicial, and military authority",
+  },
+  {
+    head: "demi-religieux",
+    pos: "adjective",
+    gloss: "half-religious, partly sacerdotal (of archaic civic kingship)",
+  },
+  {
+    head: "demi-politique",
+    pos: "adjective",
+    gloss: "half-political, partly civil (of archaic civic kingship)",
+  },
+  {
+    head: "arvale",
+    pos: "adjective",
+    gloss: "Arval (Latin Fratres Arvales): of the ancient Roman priestly brotherhood of the fields who tended boundary rites and judged rural land disputes",
+  },
+  {
+    head: "sloca",
+    pos: "noun",
+    gloss: "śloka (Sanskrit): a metrical two-line verse—the rhythmic form of the Laws of Manu, which Fustel compares to archaic Greek and Roman legal maxims",
+  },
+  {
+    head: "mancipatio",
+    pos: "noun",
+    gloss: "(Roman law) mancipatio: solemn transfer of property by grasping the object in hand before witnesses and a scale-holder (libripens)",
+  },
+  {
+    head: "harmoste",
+    pos: "noun",
+    gloss: "harmost (Greek ἁρμοστής): a Spartan military governor garrisoned in a subject city—never admitted as a local citizen or magistrate",
+  },
+  {
+    head: "lectisternium",
+    pos: "noun",
+    gloss: "(Latin) lectisternium: a Roman propitiatory banquet at which images of the gods were reclined on couches (lecti) before tables of offerings",
+  },
+  {
+    head: "paludamentum",
+    pos: "noun",
+    gloss: "(Latin) paludamentum: the scarlet military cloak donned by a Roman commander after taking solemn auspices on the Capitol before setting out to war",
+  },
+  {
+    head: "hestiateur",
+    pos: "noun",
+    gloss: "hestiator (Greek ἑστιάτωρ): in Athens, a wealthy citizen assigned the public liturgy of hosting the sacred banquet of his tribe",
+  },
+  {
+    head: "chorège",
+    pos: "noun",
+    gloss: "choregus (Greek χορηγός; spelled chorége in the 1864 edition): in Athens, a wealthy citizen appointed to fund and train a chorus for the civic religious festivals",
+  },
+  {
+    head: "messénien",
+    pos: "adjective",
+    gloss: "Messenian: of Messenia, the region of the southwestern Peloponnese restored as a city by Epaminondas",
+  },
+  {
+    head: "salaminien",
+    pos: "adjective",
+    gloss: "Salaminian: of the island of Salamis off the coast of Attica",
+  },
+  {
+    head: "œnotrien",
+    pos: "adjective",
+    gloss: "Oenotrian: of the Oenotrians, an ancient Italic people of southern Italy",
+  },
+  {
+    head: "samnite",
+    pos: "adjective",
+    gloss: "Samnite: of the Samnites, an ancient Oscan-speaking confederation of south-central Italy",
+  },
+  {
+    head: "véien",
+    pos: "adjective",
+    gloss: "Veientine: of Veii, the powerful Etruscan city north of Rome besieged and taken by Camillus in 396 BCE",
+  },
+  {
+    head: "albain",
+    pos: "adjective",
+    gloss: "Alban: of Alba Longa and the Alban Lake in Latium",
+  },
+  {
+    head: "pontin",
+    pos: "adjective",
+    gloss: "Pontine: of the Pontine plain (later Pontine Marshes) south of Rome, formerly the territory of the Volsci",
+  },
+  {
+    head: "caudin",
+    pos: "adjective",
+    gloss: "Caudine: of Caudium in Samnium, site of the Caudine Forks (fourches caudines) where a Roman army was trapped in 321 BCE",
+  },
 ];

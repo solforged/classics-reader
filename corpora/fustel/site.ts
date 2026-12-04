@@ -1,6 +1,6 @@
-// Fustel de Coulanges, La Cité antique (1864): Introduction, Book I (Croyances antiques, Chapters I–IV), and Book II
-// (La Famille, Chapters I–X) in the original 1864 French beside a new English translation, with Fustel's classical
-// footnotes in French and English.
+// Fustel de Coulanges, La Cité antique (1864): Introduction, Book I (Croyances antiques, Chapters I–IV), Book II
+// (La Famille, Chapters I–X), and Book III (La Cité, Chapters I–XVII) in the original 1864 French beside a new English
+// translation, with Fustel's classical footnotes in French and English.
 import type { ReaderSite, WorkInfo } from "../../src/sites/types";
 
 const BY_SA = '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>';
@@ -15,6 +15,7 @@ const ENGLISH_EDITION = "A new English translation drafted for this reader direc
 const INTRO_GROUP = "Introduction";
 const BOOK_ONE_GROUP = "Livre I · Croyances antiques";
 const BOOK_TWO_GROUP = "Livre II · La Famille";
+const BOOK_THREE_GROUP = "Livre III · La Cité";
 
 const chapter = (
   work: Pick<WorkInfo, "slug" | "abbr" | "title" | "english" | "summary" | "group">,
@@ -33,9 +34,9 @@ export const site: ReaderSite = {
   eyebrow: "Numa Denis Fustel de Coulanges · La Cité antique (1864)",
   lede: "Numa Denis Fustel de Coulanges’s <i>La Cité antique</i> (1864), the landmark French study tracing Greek and " +
     "Roman family, property, law, and civic life back to the earliest cult of the dead and the sacred hearth-fire, in " +
-    "the 1864 first edition beside a new English translation with Fustel’s footnotes. Opening with the Introduction, " +
-    "Book I (<i>Croyances antiques</i>), and Book II (<i>La Famille</i>). Click any French word for its lemma, " +
-    "grammar, Wiktionary entry, and glossary notes.",
+    "the 1864 first edition beside a new English translation with Fustel’s footnotes. Opening with the Introduction and " +
+    "Books I–III (<i>Croyances antiques</i>, <i>La Famille</i>, and <i>La Cité</i>). Click any French word for its " +
+    "lemma, grammar, Wiktionary entry, and glossary notes.",
   credits: `French text: ${EDITION}, from the validated French Wikisource edition (` +
     `<a href="https://fr.wikisource.org/wiki/La_Cit%C3%A9_antique,_1864">La Cité antique, 1864</a>, proofread against ` +
     "the 1864 Durand page scans; public domain). Lemmas and morphology: " +
@@ -47,7 +48,7 @@ export const site: ReaderSite = {
   searchHint: "Accents, capitals, and ligatures are optional: <i>cite</i> finds <i>cité</i>, <i>ame</i> finds " +
     "<i>âme</i>, <i>moeurs</i> finds <i>mœurs</i>. The text keeps 1864 spellings (<i>complétement</i>, <i>privilége</i>, " +
     "<i>poëte</i>).",
-  searchPlaceholder: "e.g. foyer, mânes, propriété, agnation, gens",
+  searchPlaceholder: "e.g. foyer, mânes, propriété, cité, liberté",
   countNote: "Counts use UDPipe 2’s French GSD lemmas, repaired for 1864 spellings and tagger slips. Contractions " +
     "(<i>du</i> = <i>de</i> + <i>le</i>, <i>aux</i> = <i>à</i> + <i>les</i>) count once for each word. Glosses come " +
     "from the corpus glossary and Wiktionary’s French entries.",
@@ -64,9 +65,9 @@ export const site: ReaderSite = {
       "Working from Greek, Latin, and Vedic rites and formulas, Fustel reconstructs an archaic religion of dead " +
       "ancestors and the domestic hearth-fire, and derives from it the ancient family, private property, the city, " +
       "and the revolutions that dissolved them. Included here are the Introduction, Book I (<i>Croyances antiques</i>, " +
-      "Chapters I–IV), and Book II (<i>La Famille</i>, Chapters I–X).",
+      "Chapters I–IV), Book II (<i>La Famille</i>, Chapters I–X), and Book III (<i>La Cité</i>, Chapters I–XVII).",
   }],
-  groups: [INTRO_GROUP, BOOK_ONE_GROUP, BOOK_TWO_GROUP],
+  groups: [INTRO_GROUP, BOOK_ONE_GROUP, BOOK_TWO_GROUP, BOOK_THREE_GROUP],
   works: [
     chapter({
       slug: "introduction",
@@ -218,6 +219,174 @@ export const site: ReaderSite = {
         "primitive extended family holding its common name, ancestor, cult, clients, and judicial unity—the original " +
         "self-governing society before the city existed.",
     }, "pp. 121–142"),
+    chapter({
+      slug: "book3-ch1",
+      abbr: "CA 3.1",
+      title: "Livre III, Chapitre I — La phratrie et la curie ; la tribu",
+      english: "Book III, Chapter I — The Phratry and the Curia; the Tribe",
+      group: BOOK_THREE_GROUP,
+      summary: "How independent families first united into phratries (curiae at Rome) and tribes: each wider group " +
+        "mirrored the family, adopting a higher shared god, a common altar, sacred banquets, and its own priest-chief " +
+        "while leaving every domestic cult intact.",
+    }, "pp. 143–148"),
+    chapter({
+      slug: "book3-ch2",
+      abbr: "CA 3.2",
+      title: "Livre III, Chapitre II — Nouvelles croyances religieuses",
+      english: "Book III, Chapter II — New Religious Beliefs",
+      group: BOOK_THREE_GROUP,
+      summary: "Alongside the domestic gods, men deified the great forces of physical nature—sky, sun, earth, sea—" +
+        "and because these wider gods could be worshiped by many families together, they made larger human societies " +
+        "possible.",
+    }, "pp. 147–156"),
+    chapter({
+      slug: "book3-ch3",
+      abbr: "CA 3.3",
+      title: "Livre III, Chapitre III — La cité se forme",
+      english: "Book III, Chapter III — The City Is Formed",
+      group: BOOK_THREE_GROUP,
+      summary: "How tribes confederated into the city (polis / civitas): a compact of autonomous religious groups " +
+        "around a new common hearth—the Greek prytaneum and Roman public Vesta—leaving the cults of tribe, phratry, " +
+        "and family nested inside it.",
+    }, "pp. 156–166"),
+    chapter({
+      slug: "book3-ch4",
+      abbr: "CA 3.4",
+      title: "Livre III, Chapitre IV — La ville",
+      english: "Book III, Chapter IV — The Town",
+      group: BOOK_THREE_GROUP,
+      summary: "Distinguishing the city (the religious-political association) from the town (its physical sanctuary): " +
+        "the sacred founding ritual of Rome—auspices, mundus, bronze plowshare, sacred furrow, and inviolable " +
+        "pomerium—marking the town as a temple.",
+    }, "pp. 166–177"),
+    chapter({
+      slug: "book3-ch5",
+      abbr: "CA 3.5",
+      title: "Livre III, Chapitre V — Le culte du fondateur ; la légende d’Énée",
+      english: "Book III, Chapter V — Worship of the Founder; the Legend of Aeneas",
+      group: BOOK_THREE_GROUP,
+      summary: "Every city revered its founder as a hero and tutelary god beneath its hearth, and Vergil’s Aeneid " +
+        "is read as the supreme sacred poem of city-founding—not a romance of passion, but the priestly transport of " +
+        "Troy’s Penates to Italy.",
+    }, "pp. 177–182"),
+    chapter({
+      slug: "book3-ch6",
+      abbr: "CA 3.6",
+      title: "Livre III, Chapitre VI — Les dieux de la cité",
+      english: "Book III, Chapter VI — The Gods of the City",
+      group: BOOK_THREE_GROUP,
+      summary: "Even Olympic gods became fiercely local, jealously protecting one city alone: Athena of Athens, Juno " +
+        "of Veii, the secret tutelary name of Rome, the fear of evocatio, and the exclusion of strangers from civic " +
+        "temples.",
+    }, "pp. 182–193"),
+    chapter({
+      slug: "book3-ch7",
+      abbr: "CA 3.7",
+      title: "Livre III, Chapitre VII — La religion de la cité",
+      english: "Book III, Chapter VII — The Religion of the City",
+      group: BOOK_THREE_GROUP,
+      summary: "Every act of civic life was a religious rite: the public meals in the prytaneum, the sacred calendar " +
+        "of festivals, the purificatory census and lustrum, and the auspices governing assembly, Senate, law-court, " +
+        "army, and triumph.",
+    }, "pp. 194–210"),
+    chapter({
+      slug: "book3-ch8",
+      abbr: "CA 3.8",
+      title: "Livre III, Chapitre VIII — Les rituels et les annales",
+      english: "Book III, Chapter VIII — The Rituals and the Annals",
+      group: BOOK_THREE_GROUP,
+      summary: "Why ancient religion was a religion of exact formulas rather than creeds: the priestly ritual books, " +
+        "the fear of a single slip in prayer, and how the pontiffs’ liturgical records grew into the earliest annals " +
+        "of Rome and Greece.",
+    }, "pp. 210–219"),
+    chapter({
+      slug: "book3-ch9",
+      abbr: "CA 3.9",
+      title: "Livre III, Chapitre IX — Gouvernement de la cité. Le roi",
+      english: "Book III, Chapter IX — Government of the City: The King",
+      group: BOOK_THREE_GROUP,
+      summary: "The earliest king was first and foremost the high priest of the public hearth—inheriting the sacral " +
+        "character of the paterfamilias—and drew his military command and judicial power from his priesthood.",
+    }, "pp. 219–227"),
+    chapter({
+      slug: "book3-ch10",
+      abbr: "CA 3.10",
+      title: "Livre III, Chapitre X — Le magistrat",
+      english: "Book III, Chapter X — The Magistrate",
+      group: BOOK_THREE_GROUP,
+      summary: "When republics replaced kings, the magistrate remained half-priest: chosen under auspices or by sacred " +
+        "lot, invested with imperium by religious ceremony, and crowned with wreaths as the custodian of the city’s " +
+        "worship.",
+    }, "pp. 228–236"),
+    chapter({
+      slug: "book3-ch11",
+      abbr: "CA 3.11",
+      title: "Livre III, Chapitre XI — La loi",
+      english: "Book III, Chapter XI — The Law",
+      group: BOOK_THREE_GROUP,
+      summary: "Ancient law was not voted by human majorities but revealed as part of religion: chanted in sacred " +
+        "verse, carved in immutable formulas, binding only on fellow worshipers, and guarded by priests and the " +
+        "early patriciate.",
+    }, "pp. 236–246"),
+    chapter({
+      slug: "book3-ch12",
+      abbr: "CA 3.12",
+      title: "Livre III, Chapitre XII — Le citoyen et l’étranger",
+      english: "Book III, Chapter XII — The Citizen and the Stranger",
+      group: BOOK_THREE_GROUP,
+      summary: "Citizenship was defined by participation in the city’s sacrifices: the outsider (hostis / xenos), " +
+        "barred from the civic gods, had no legal marriage, no right to own land, no standing in court, and no " +
+        "protection unless represented by a patron.",
+    }, "pp. 246–251"),
+    chapter({
+      slug: "book3-ch13",
+      abbr: "CA 3.13",
+      title: "Livre III, Chapitre XIII — Le patriotisme. L’exil",
+      english: "Book III, Chapter XIII — Patriotism and Exile",
+      group: BOOK_THREE_GROUP,
+      summary: "Why ancient patriotism was a burning religious devotion to the sacred soil of hearths and tombs, and " +
+        "why exile—interdiction of fire and water—was equivalent to excommunication and civic death.",
+    }, "pp. 251–255"),
+    chapter({
+      slug: "book3-ch14",
+      abbr: "CA 3.14",
+      title: "Livre III, Chapitre XIV — De l’esprit municipal",
+      english: "Book III, Chapter XIV — The Municipal Spirit",
+      group: BOOK_THREE_GROUP,
+      summary: "Because every city had its own exclusive gods, calendar, weights, and laws, two cities could never " +
+        "merge into a single state, and Greek and Italian antiquity remained fiercely splintered into independent " +
+        "municipalities.",
+    }, "pp. 255–261"),
+    chapter({
+      slug: "book3-ch15",
+      abbr: "CA 3.15",
+      title: "Livre III, Chapitre XV — Le droit des gens ; la guerre ; le traité de paix ; l’alliance des dieux",
+      english: "Book III, Chapter XV — Relations Between Cities; War; Peace; Alliance of the Gods",
+      group: BOOK_THREE_GROUP,
+      summary: "Why ancient warfare was a pitiless war of rival gods conducted under fetial rites, how treaties " +
+        "required religious libations and shared sacrifices, and how amphictyonies and leagues were built as sacred " +
+        "associations.",
+    }, "pp. 261–268"),
+    chapter({
+      slug: "book3-ch16",
+      abbr: "CA 3.16",
+      title: "Livre III, Chapitre XVI — Le Romain ; l’Athénien",
+      english: "Book III, Chapter XVI — The Roman and the Athenian",
+      group: BOOK_THREE_GROUP,
+      summary: "Portraits of Roman gravitas and Athenian religiosity: how ritual scruple permeated Roman politics, " +
+        "war, and law, and how even the lively, skeptical Athens of Pericles remained saturated with ancestral rites " +
+        "and impiety trials.",
+    }, "pp. 269–281"),
+    chapter({
+      slug: "book3-ch17",
+      abbr: "CA 3.17",
+      title: "Livre III, Chapitre XVII — Les anciens ignoraient la liberté",
+      english: "Book III, Chapter XVII — The Ancients Knew Nothing of Individual Liberty",
+      group: BOOK_THREE_GROUP,
+      summary: "Fustel’s celebrated climax of Book III: in the ancient city, the State was absolute master of body, " +
+        "property, education, dress, and conscience—having political rights in the assembly was never individual " +
+        "liberty as moderns understand it.",
+    }, "pp. 281–287"),
   ],
   sourceNotes: {
     e: `<span class="badge" title="Tagged by UDPipe 2 (french-gsd-ud-2.17-251125) and not checked word by word">machine-tagged</span>`,
