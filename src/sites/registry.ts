@@ -58,9 +58,6 @@ export const READERS = {
   oldenglish: { pack: "ang", shelf: "germanic" },
   nibelungen: { pack: "gmh", shelf: "germanic" },
   german: { pack: "deu", shelf: "germanic" },
-  rigveda: { pack: "san", shelf: "indian" },
-  upanishads: { pack: "san", shelf: "indian" },
-  gita: { pack: "san", shelf: "indian" },
   sanskrit: { pack: "san", shelf: "indian" },
   chinese: { pack: "lzh", shelf: "chinese" },
   shahnameh: { pack: "fas", shelf: "persian-arabic" },
@@ -114,6 +111,9 @@ export const MOVED: Readonly<Record<string, { reader: ReaderId; collection: stri
   greeknt: { reader: "greek-bible", collection: "new-testament" },
   dante: { reader: "italian", collection: "dante" },
   machiavelli: { reader: "italian", collection: "machiavelli" },
+  rigveda: { reader: "sanskrit", collection: "rigveda" },
+  upanishads: { reader: "sanskrit", collection: "upanishads" },
+  gita: { reader: "sanskrit", collection: "gita" },
 };
 
 /** The reader READER names (default "edda"); throws on an unknown id. */

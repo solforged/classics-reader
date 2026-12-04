@@ -1,6 +1,6 @@
 // Canonical Aufrecht (VedaWeb) normalization and stanza-local DCS alignment for the Rigveda.
-import { alignSanskritSection, type AlignedSurfaceToken, type SectionAlignmentStats } from "../../packs/san/build/align";
-import { parseConllu } from "../../packs/san/build/conllu";
+import { alignSanskritSection, type AlignedSurfaceToken, type SectionAlignmentStats } from "../../../packs/san/build/align";
+import { parseConllu } from "../../../packs/san/build/conllu";
 
 export interface AufrechtStanza {
   stanza: number;

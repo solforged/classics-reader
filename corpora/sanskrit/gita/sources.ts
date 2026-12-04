@@ -1,6 +1,10 @@
-// DCS text, annotation and dictionary: Oliver Hellwig, CC BY 4.0.
-// Filenames were resolved from the recursive Git tree at this exact commit.
-export const DCS_COMMIT = "8aeed5a1343d0e48b64eb32af8c00e8c6eb29359";
+// Pinned sources of the Bhagavadgītā collection, under .cache/sources/sanskrit/gita/.
+// DCS text and annotation: Oliver Hellwig, CC BY 4.0. Filenames were resolved from the recursive Git tree at the
+// reader's DCS commit (corpora/sanskrit/sources.ts).
+import { join } from "node:path";
+import { CACHE as READER_CACHE, DCS_COMMIT } from "../sources";
+
+export const CACHE = join(READER_CACHE, "gita");
 
 // Annie Besant, fourth edition (1922), public domain. Each discourse and every
 // Page: transclusion is pinned independently. Page numbers are DjVu scan numbers.
@@ -216,7 +220,6 @@ const raw = (title: string, oldid: number) =>
 const dcs = `https://raw.githubusercontent.com/OliverHellwig/sanskrit/${DCS_COMMIT}`;
 
 export const SOURCES: Readonly<Record<string, string>> = {
-  "dictionary.csv": `${dcs}/dcs/data/conllu/lookup/dictionary.csv`,
   // The parallel parsed witness retains 2.21a, absent from the base chapter file.
   // Its sentence/token exceptions are documented in alignment.ts.
   "chapter-2-parsed.conllu": `${dcs}/${CHAPTERS[1]!.dcsFile.split("/").map(encodeURIComponent).join("/")}_parsed`,

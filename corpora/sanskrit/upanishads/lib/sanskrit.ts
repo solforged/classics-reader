@@ -1,7 +1,7 @@
 // Parser for Sanskrit Wikisource Upaniṣads (Kena, Muṇḍaka, Chāndogya Prapāṭhakas I–VIII).
 // Cleans MediaWiki markup, converts canonical sandhied Devanagari to stored IAST via packs/san/script.ts
 // (which round-trips cleanly back to Devanagari in the reader), and segments by division & verse number.
-import { devanagariToIast } from "../../../packs/san/script";
+import { devanagariToIast } from "../../../../packs/san/script";
 
 export interface SanskritVerse {
   /** Canonical division key: e.g. "1" (Kena), "1.1" (Muṇḍaka), "1.1" (Chāndogya Prapāṭhaka.Khaṇḍa). */

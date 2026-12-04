@@ -1,15 +1,11 @@
-// Fetches pinned DCS CoNLL-U files, SBE Page: wikitexts (batched by revid), Sanskrit Wikisource pages,
-// and shared Cologne Sanskrit dictionaries into .cache/sources/upanishads/.
+// Downloads the Upaniṣads' pinned Wikisource revisions into .cache/sources/sanskrit/upanishads/.
 import { exists, mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { fetchSanDictionaries } from "../../packs/san/build/sources";
-import { cacheDir, download, fetchPinned } from "../../scripts/core/fetch";
-import { DCS_DICTIONARY_URL, DCS_FILES, dcsRawUrl, SA_WIKISOURCE_PAGES, SBE_PAGES } from "./sources";
-
-export const CACHE = cacheDir("upanishads");
+import { download } from "../../../../scripts/core/fetch";
+import { CACHE } from "../sources";
 
 /** Fetches pinned MediaWiki revision contents in batches of up to 45 revids per API request. */
-async function fetchWikisourceBatch(
+export async function fetchWikisourceBatch(
   host: "en.wikisource.org" | "sa.wikisource.org",
   items: readonly { revid: number; local: string }[],
   force: boolean,
@@ -25,7 +21,7 @@ async function fetchWikisourceBatch(
     const slice = missing.slice(i, i + 45);
     const revids = slice.map((s) => s.revid).join("|");
     const url = `https://${host}/w/api.php?action=query&prop=revisions&revids=${revids}&rvprop=ids|content&rvslots=main&format=json`;
-    const bytes = await download(url, { reader: "upanishads", spacing: { [host]: 600 } });
+    const bytes = await download(url, { reader: "sanskrit", spacing: { [host]: 600 } });
     const data = JSON.parse(new TextDecoder().decode(bytes)) as {
       query?: { pages?: Record<string, { revisions?: { revid: number; slots?: { main?: { "*": string } } }[] }> };
     };
@@ -46,18 +42,4 @@ async function fetchWikisourceBatch(
     }
   }
   return fetched;
-}
-
-if (import.meta.main) {
-  const force = process.argv.includes("--force");
-  await fetchSanDictionaries(force);
-  await fetchPinned({
-    reader: "upanishads",
-    sources: { "dictionary.csv": DCS_DICTIONARY_URL, ...Object.fromEntries(DCS_FILES.map(({ local, path }) => [local, dcsRawUrl(path)])) },
-    concurrency: 10,
-  }, force);
-  const sbeFetched = await fetchWikisourceBatch("en.wikisource.org", SBE_PAGES, force);
-  console.log(`sbe: ${SBE_PAGES.length} pages (${sbeFetched} fetched, ${SBE_PAGES.length - sbeFetched} cached)`);
-  const saFetched = await fetchWikisourceBatch("sa.wikisource.org", SA_WIKISOURCE_PAGES, force);
-  console.log(`sa.ws: ${SA_WIKISOURCE_PAGES.length} pages (${saFetched} fetched, ${SA_WIKISOURCE_PAGES.length - saFetched} cached)`);
 }

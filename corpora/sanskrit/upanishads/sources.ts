@@ -1,4 +1,4 @@
-// Source pins for the Principal Upaniṣads reader (Kena, Kaṭha, Muṇḍaka, Chāndogya).
+// Pinned sources of the Upaniṣads collection (Kena, Kaṭha, Muṇḍaka, Chāndogya), under .cache/sources/sanskrit/upanishads/.
 // - DCS CoNLL-U morphology & dictionary: Oliver Hellwig (OliverHellwig/sanskrit), CC BY 4.0.
 // - English translation & scholarly footnotes: Friedrich Max Müller, The Upanishads (Sacred Books of the East,
 //   Vols. 1 & 15, Oxford, 1879/1884), public domain, DjVu-proofread on English Wikisource (pinned by Page: revid).
@@ -7,8 +7,9 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { CACHE as READER_CACHE, DCS_COMMIT } from "../sources";
 
-export const DCS_COMMIT = "8aeed5a1343d0e48b64eb32af8c00e8c6eb29359";
+export const CACHE = join(READER_CACHE, "upanishads");
 
 export type UpanishadKey = "kena" | "katha" | "mundaka" | "chandogya";
 
@@ -75,8 +76,9 @@ export const SA_WIKISOURCE_PAGES: readonly SaWikisourcePin[] = [
 
 export const DCS_RAW = `https://raw.githubusercontent.com/OliverHellwig/sanskrit/${DCS_COMMIT}`;
 
-export const DCS_DICTIONARY_URL = `${DCS_RAW}/dcs/data/conllu/lookup/dictionary.csv`;
-
 export function dcsRawUrl(repoPath: string): string {
   return `${DCS_RAW}/${repoPath.split("/").map(encodeURIComponent).join("/")}`;
 }
+
+/** Cache path → URL of the DCS files; the Wikisource pages are fetched by revision (lib/wikisource.ts). */
+export const SOURCES: Readonly<Record<string, string>> = Object.fromEntries(DCS_FILES.map(({ local, path }) => [local, dcsRawUrl(path)]));

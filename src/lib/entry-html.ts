@@ -134,15 +134,15 @@ function linkCitations(html: string, citeHref: (workSlug: string, cite: string, 
       })
       .replace(RIGVEDA_CITE, (match, mandala: string, hymn: string, stanza?: string) => {
         const cite = `${hymn}.${stanza ?? "1"}`;
-        return `<a class="cite-ref" href="${esc(citeHref(`mandala-${mandala}`, cite, "rigveda"))}">${match}</a>`;
+        return `<a class="cite-ref" href="${esc(citeHref(`mandala-${mandala}`, cite, "sanskrit"))}">${match}</a>`;
       })
       .replace(GITA_CITE, (match, chapter: string, verse: string) =>
-        `<a class="cite-ref" href="${esc(citeHref(`bhagavad-gita-${chapter}`, verse, "gita"))}">${match}</a>`)
+        `<a class="cite-ref" href="${esc(citeHref(`bhagavad-gita-${chapter}`, verse, "sanskrit"))}">${match}</a>`)
       .replace(UPANISHAD_CITE, (match, abbr: string, a: string, b: string, c?: string) => {
-        if (abbr === "Kena") return `<a class="cite-ref" href="${esc(citeHref("kena", `${a}.${b}`, "upanishads"))}">${match}</a>`;
-        if (abbr === "Kaṭha") return `<a class="cite-ref" href="${esc(citeHref("katha", `${a}.${b}.${c ?? "1"}`, "upanishads"))}">${match}</a>`;
-        if (abbr === "Muṇḍ") return `<a class="cite-ref" href="${esc(citeHref("mundaka", `${a}.${b}.${c ?? "1"}`, "upanishads"))}">${match}</a>`;
-        return `<a class="cite-ref" href="${esc(citeHref(`chandogya-${a}`, `${b}.${c ?? "1"}`, "upanishads"))}">${match}</a>`;
+        if (abbr === "Kena") return `<a class="cite-ref" href="${esc(citeHref("kena", `${a}.${b}`, "sanskrit"))}">${match}</a>`;
+        if (abbr === "Kaṭha") return `<a class="cite-ref" href="${esc(citeHref("katha", `${a}.${b}.${c ?? "1"}`, "sanskrit"))}">${match}</a>`;
+        if (abbr === "Muṇḍ") return `<a class="cite-ref" href="${esc(citeHref("mundaka", `${a}.${b}.${c ?? "1"}`, "sanskrit"))}">${match}</a>`;
+        return `<a class="cite-ref" href="${esc(citeHref(`chandogya-${a}`, `${b}.${c ?? "1"}`, "sanskrit"))}">${match}</a>`;
       });
   }).join("");
 }

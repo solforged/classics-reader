@@ -1,4 +1,4 @@
-// Pinned sources for the Rigveda reader.
+// Pinned sources of the Rigveda collection, under .cache/sources/sanskrit/rigveda/.
 //
 // 1. Morphological annotation, lemmas & English dictionary:
 //    Oliver Hellwig, Digital Corpus of Sanskrit (DCS, 2010–2024), CC BY 4.0.
@@ -11,8 +11,9 @@
 //    - rigveda/translations/eng/griffith.csv (Griffith 1896): VedaWeb encoding CC BY-NC-SA 4.0
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { CACHE as READER_CACHE, DCS_COMMIT } from "../sources";
 
-export const DCS_COMMIT = "8aeed5a1343d0e48b64eb32af8c00e8c6eb29359";
+export const CACHE = join(READER_CACHE, "rigveda");
 export const VEDAWEB_COMMIT = "d3eb8af7324338161520d2d35eae8f7e985a19a5";
 
 export interface DcsHymnPin {
@@ -50,7 +51,6 @@ export const DCS_HYMNS: readonly DcsHymnPin[] = HYMNS_TSV
   });
 
 export const CORE_SOURCES: Readonly<Record<string, string>> = {
-  "dictionary.csv": `${DCS_BASE}/dcs/data/conllu/lookup/dictionary.csv`,
   "vedaweb/aufrecht.csv": `${VEDAWEB_BASE}/versions/aufrecht.csv`,
   "vedaweb/griffith.csv": `${VEDAWEB_BASE}/translations/eng/griffith.csv`,
   "vedaweb/addressees.json": `${VEDAWEB_BASE}/info/addressees.json`,

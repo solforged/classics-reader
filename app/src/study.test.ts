@@ -444,14 +444,14 @@ describe("web shell pure HTML renderers", () => {
   test("renderWordPanelBody renders Sanskrit sandhi strip, IAST transliteration, and lang-tagged dictionary headwords", () => {
     const sanSite: PackedSiteMeta = {
       ...site,
-      id: "rigveda",
+      id: "sanskrit",
       sides: [
         { id: "sa", role: "source", label: "Sanskrit" },
         { id: "en", role: "translation", label: "English", lang: "en" },
       ],
     };
     const html = renderWordPanelBody({
-      readerId: "rigveda",
+      readerId: "sanskrit",
       workSlug: "mandala-1",
       cite: "1.1",
       tokIdx: 6,

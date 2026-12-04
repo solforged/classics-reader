@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { ensureManuscriptCss, hasCollectionEditions, hasManuscript, manuscriptGroupsForCollection, manuscriptSectionAttr, manuscriptUnitLabel } from "./manuscript";
+import { site as sanskritSite } from "../../corpora/sanskrit/site";
 import { renderHistoricalFigureHtml } from "./manuscript/helpers";
 import type { HistoricalFigureSpec } from "./manuscript/types";
 import { escInlineHtml } from "./render";
@@ -8,7 +9,7 @@ describe("manuscript edition registry metadata", () => {
   test("recognizes all fourteen styled editions with their units", () => {
     for (const id of [
       "edda", "muqaddimah", "greek", "latin",
-      "rigveda", "gita", "upanishads", "vulgate", "tanakh",
+      "vulgate", "tanakh",
       "greek-bible", "gothic", "slavonic",
     ]) {
       expect(hasManuscript(id)).toBe(true);
@@ -54,6 +55,52 @@ describe("a reader whose collections wear different editions", () => {
     expect(manuscriptGroupsForCollection("italian", "dante")?.map((g) => g.id)).toEqual(["inferno", "purgatorio", "paradiso"]);
     expect(manuscriptGroupsForCollection("italian", "machiavelli")?.map((g) => g.id)).toEqual(["principe", "arte", "discorsi"]);
     expect(manuscriptGroupsForCollection("italian", "index")).toBeUndefined();
+  });
+});
+
+describe("the Sanskrit reader's collections", () => {
+  test("the Ṛgveda, the Upaniṣads and the Bhagavadgītā wear editions of their own, the classical collections none", async () => {
+    expect(hasCollectionEditions("sanskrit")).toBe(true);
+    expect(hasManuscript("sanskrit")).toBe(false);
+    expect(sanskritSite.collections.filter((c) => hasManuscript("sanskrit", c.id)).map((c) => c.id)).toEqual(["rigveda", "upanishads", "gita"]);
+    expect(manuscriptUnitLabel("sanskrit", "rigveda")).toBe("book");
+    expect(manuscriptUnitLabel("sanskrit", "upanishads")).toBe("text");
+    expect(manuscriptUnitLabel("sanskrit", "gita")).toBe("chapter");
+    expect(manuscriptUnitLabel("sanskrit", "vyasa")).toBe("work");
+
+    await Promise.all(["rigveda", "upanishads", "gita"].map((id) => ensureManuscriptCss("sanskrit", id)));
+    // A collection's page is neutral; each work, and each group of the Ṛgveda's and Upaniṣads' pages, has its own realm.
+    const { sanskritEditions } = await import("./manuscript/sanskrit");
+    expect(manuscriptSectionAttr("sanskrit", "gita")).toBe(' data-realm="index"');
+    expect(manuscriptSectionAttr("sanskrit", "rigveda")).toBe(' data-realm="index"');
+    expect(sanskritEditions.gita.resolveSection("gita", "bhagavad-gita-9")).toBe("vishvarupa");
+    expect(sanskritEditions.rigveda.resolveSection("rigveda", "mandala-8")).toBe("agni");
+    expect(sanskritEditions.rigveda.resolveSection("rigveda", "mandala-10")).toBe("dawn");
+    expect(sanskritEditions.upanishads.resolveSection("upanishads", "mundaka")).toBe("dawn");
+    expect(sanskritEditions.upanishads.resolveSection("upanishads", "chandogya-3")).toBe("soma");
+    expect(manuscriptSectionAttr("sanskrit", "vyasa")).toBe("");
+
+    const rigveda = manuscriptGroupsForCollection("sanskrit", "rigveda") ?? [];
+    expect(rigveda.map((g) => [g.id, g.section, g.plate?.rubric.split(" · ")[1]])).toEqual([
+      ["mandala-1", "agni", "Agni & the Sacred Fire"], ["family-books", "indra", "The Family Books (Maṇḍalas II–VII)"],
+      ["mandala-8", "agni", undefined], ["mandala-9", "soma", "Maṇḍala IX"], ["mandala-10", "dawn", "Maṇḍala X"],
+    ]);
+    const works = sanskritSite.works.filter((w) => w.collection === "rigveda").map((w) => w.slug);
+    expect(rigveda.map((g) => works.filter(g.match).join())).toEqual(
+      ["mandala-1", "mandala-2,mandala-3,mandala-4,mandala-5,mandala-6,mandala-7", "mandala-8", "mandala-9", "mandala-10"]);
+    // The Family Books' plate speaks of all six.
+    expect(rigveda[1]?.plate?.blurb).toContain("six priestly lineages");
+
+    const upanishads = manuscriptGroupsForCollection("sanskrit", "upanishads") ?? [];
+    expect(upanishads.map((g) => [g.id, g.section])).toEqual([["verse-upanishads", "agni"], ["chandogya", "soma"]]);
+    expect(["kena", "katha", "mundaka", "chandogya-1", "chandogya-8"].map((slug) => upanishads.find((g) => g.match(slug))?.id))
+      .toEqual(["verse-upanishads", "verse-upanishads", "verse-upanishads", "chandogya", "chandogya"]);
+
+    // The Gītā's page has the one banner, and its chapters the groups its works name.
+    expect(manuscriptGroupsForCollection("sanskrit", "gita")).toBeUndefined();
+    expect(sanskritEditions.gita.plateForCollection("gita")?.rubric).toBe("Mahābhārata · Bhīṣmaparvan");
+    expect(sanskritEditions.gita.plateForWork("gita", "bhagavad-gita-13")?.rubric).toBe("Chapters 13–18 · Field, Qualities & Renunciation");
+    expect(manuscriptGroupsForCollection("sanskrit", "vyasa")).toBeUndefined();
   });
 });
 

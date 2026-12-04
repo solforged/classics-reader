@@ -1,4 +1,4 @@
-import type { TextUnit, SourceUnit, Row } from "../../scripts/core/types";
+import type { TextUnit, SourceUnit, Row } from "../../../scripts/core/types";
 
 // Besant Discourse 13 opens with Arjuna's question, "Matter and Spirit, also the Field and the Knower of the
 // Field ...", numbered (1). DCS chapter 13 instead begins "idaṃ śarīraṃ kaunteya", Besant's numbered (2).

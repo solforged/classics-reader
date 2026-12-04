@@ -1,7 +1,8 @@
 // Principal Upaniṣads: Kena, Kaṭha, Muṇḍaka, and the complete eight-Prapāṭhaka Chāndogya Upaniṣad
 // in Sanskrit (annotated with Oliver Hellwig's DCS) beside Friedrich Max Müller's English translation
-// and scholarly footnotes (Sacred Books of the East, Vols. 1 & 15, Oxford, 1879/1884).
-import type { CollectionInfo, ReaderSite, WorkInfo } from "../../src/sites/types";
+// and scholarly footnotes (Sacred Books of the East, Vols. 1 & 15, Oxford, 1879/1884). A collection of the Sanskrit
+// reader (corpora/sanskrit/site.ts); the verse Upaniṣads and the Chāndogya are its home-page groups.
+import type { Collection, WorkInfo } from "../../../src/sites/types";
 
 interface PrapathakaSpec {
   number: number;
@@ -72,7 +73,7 @@ const VERSE_WORKS: readonly WorkInfo[] = [
     title: "Kena Upaniṣad",
     english: "By Whom Directed? · Sāmaveda (Talavakāra)",
     abbr: "Kena",
-    collection: "verse-upanishads",
+    collection: "upanishads",
     group: "Verse Upaniṣads",
     summary: "Four terse khaṇḍas (35 verses) asking what impels mind, breath, speech, eye, and ear—followed by the parable of Agni, Vāyu, and Indra encountering Brahman as a mysterious Yakṣa revealed by Umā Haimavatī.",
     levels: [{ name: "Khaṇḍa", list: true, opening: true }, { name: "Verse" }],
@@ -83,7 +84,7 @@ const VERSE_WORKS: readonly WorkInfo[] = [
     title: "Kaṭha Upaniṣad",
     english: "Naciketas & Death · Kṛṣṇa Yajurveda",
     abbr: "Kaṭha",
-    collection: "verse-upanishads",
+    collection: "upanishads",
     group: "Verse Upaniṣads",
     summary: "Two adhyāyas in six vallīs (119 verses): young Naciketas waits three nights in the house of Death (Yama), wins three boons, refuses wealth for the mystery beyond death, and hears the parables of the Chariot of the Self (1.3) and the inverted Aśvattha tree (2.3).",
     levels: [{ name: "Adhyāya" }, { name: "Vallī", list: true }, { name: "Verse" }],
@@ -94,7 +95,7 @@ const VERSE_WORKS: readonly WorkInfo[] = [
     title: "Muṇḍaka Upaniṣad",
     english: "Higher & Lower Knowledge · Atharvaveda",
     abbr: "Muṇḍ",
-    collection: "verse-upanishads",
+    collection: "upanishads",
     group: "Verse Upaniṣads",
     summary: "Three muṇḍakas in six khaṇḍas (64 verses): Śaunaka asks Aṅgiras what, once known, makes all known—answering with the spider and its web (1.1), sparks from fire (2.1), the bow of Oṃ (2.2), Two Birds on One Tree (3.1.1), and ‘Truth alone triumphs’ (3.1.6).",
     levels: [{ name: "Muṇḍaka" }, { name: "Khaṇḍa", list: true }, { name: "Verse" }],
@@ -107,60 +108,36 @@ const CHANDOGYA_WORKS: readonly WorkInfo[] = CHANDOGYA_PRAPATHAKAS.map((p) => ({
   title: `Chāndogya · Prapāṭhaka ${p.roman}`,
   english: p.english,
   abbr: `ChU ${p.number}`,
-  collection: "chandogya",
+  collection: "upanishads",
   group: "Chāndogya Upaniṣad",
   summary: p.summary,
   levels: [{ name: "Khaṇḍa", list: true, opening: true }, { name: "Section" }],
   sources: { sa: SA_WIKI_SOURCE, en: SBE1_SOURCE },
 }));
 
-const collections: readonly CollectionInfo[] = [
-  {
-    id: "verse-upanishads",
-    title: "Verse Upaniṣads",
-    subtitle: "Kena, Kaṭha & Muṇḍaka (218 verses)",
-    intro: "Three concise, luminous Upaniṣads—Kena, Kaṭha, and Muṇḍaka—tracing the inquiry from Vedic ritual into the imperishable Self, paired with Friedrich Max Müller’s Oxford translations and footnotes.",
-  },
-  {
-    id: "chandogya",
-    title: "Chāndogya Upaniṣad",
-    subtitle: "Eight Prapāṭhakas · 154 Khaṇḍas",
-    intro: "One of the two great early prose Upaniṣads (Sāmaveda), complete across all eight Prapāṭhakas—from meditation on Oṃ and Śāṇḍilya’s Vidyā to Satyakāma Jābāla, Uddālaka Āruṇi’s ‘Tat tvam asi’, and Indra’s study with Prajāpati.",
-  },
-];
+const GROUPS = ["Verse Upaniṣads", "Chāndogya Upaniṣad"] as const;
 
 const CC_BY = `<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>`;
 const CC_BY_SA = `<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>`;
 
-export const site: ReaderSite = {
-  id: "upanishads",
-  name: "Principal Upaniṣads",
-  shortName: "Upaniṣads",
-  eyebrow: "Kena · Kaṭha · Muṇḍaka · Chāndogya",
-  lede: "Four Principal Upaniṣads—Kena, Kaṭha, Muṇḍaka, and the complete eight-Prapāṭhaka Chāndogya—in Sanskrit beside Friedrich Max Müller’s Oxford translations and scholarly footnotes. " +
-    "Click any Sanskrit word for its sandhi breakdown, lemma, grammar, and dictionary entries, or jump by citation (e.g. Kena 1.1, Kaṭha 1.3.3, Muṇḍ 3.1.1, ChU 6.8.7).",
-  credits:
-    `Sanskrit morphology, lemmatization, Kaṭha text, and primary dictionary: Oliver Hellwig, Digital Corpus of Sanskrit (2010–2024), ${CC_BY}. ` +
-    `Additional dictionary: Arthur Anthony Macdonell, <i>A Practical Sanskrit Dictionary</i> (1893), public domain text via Cologne Digital Sanskrit Dictionaries (${CC_BY_SA}). ` +
+export const upanishads: Collection = {
+  info: {
+    id: "upanishads",
+    title: "Upaniṣads",
+    subtitle: "Kena · Kaṭha · Muṇḍaka · Chāndogya",
+    intro: "Four Principal Upaniṣads—Kena, Kaṭha, Muṇḍaka, and the complete eight-Prapāṭhaka Chāndogya—in Sanskrit beside Friedrich Max Müller’s Oxford translations and scholarly footnotes. " +
+      "Click any Sanskrit word for its sandhi breakdown, lemma, grammar, and dictionary entries, or jump by citation (e.g. Kena 1.1, Kaṭha 1.3.3, Muṇḍ 3.1.1, ChU 6.8.7).",
+    notes: {
+      credit: "Friedrich Max Müller, Sacred Books of the East (1879/1884)",
+      introLabel: "Introduction",
+    },
+    sourceNotes: {
+      a: `<span class="badge" title="Not annotated here; DCS annotates this written form this way elsewhere in the Upaniṣads">candidate</span>`,
+    },
+  },
+  groups: GROUPS,
+  credits: `Kaṭha text: Digital Corpus of Sanskrit (${CC_BY}). ` +
     `Sandhied Devanagari editions of Kena, Muṇḍaka, and Chāndogya: Sanskrit Wikisource (${CC_BY_SA}). ` +
     `English translation and scholarly footnotes: Friedrich Max Müller, <i>The Upanishads</i> (<i>Sacred Books of the East</i>, Vols. 1 &amp; 15, Oxford, 1879/1884, public domain), DjVu-proofread on English Wikisource.`,
-  corpus: "the Principal Upaniṣads",
-  searchHint: "IAST diacritics are optional: <i>atman</i> finds <i>ātman</i>, <i>brahman</i> finds <i>brahman</i>, <i>naciketas</i> finds <i>naciketas</i>. " +
-    "Devanagari works too: <i lang=\"sa-Deva\">आत्मन्</i> finds <i>ātman</i>. Words joined by sandhi can be searched separately.",
-  searchPlaceholder: "e.g. आत्मन्, brahman, naciketas, tat tvam asi",
-  countNote: "Counts use DCS annotation (native in Kaṭha; aligned onto sandhied Sanskrit in Kena, Muṇḍaka, and Chāndogya). Each written token counts once for each grammatical word it contains, including words joined by sandhi or in compounds.",
-  sides: [
-    { id: "sa", role: "source", label: "Sanskrit" },
-    { id: "en", role: "translation", label: "English", lang: "en" },
-  ],
-  notes: {
-    credit: "Friedrich Max Müller, Sacred Books of the East (1879/1884)",
-    introLabel: "Introduction",
-  },
-  collections,
-  groups: collections.map((c) => c.title),
   works: [...VERSE_WORKS, ...CHANDOGYA_WORKS],
-  sourceNotes: {
-    a: `<span class="badge" title="Not annotated here; DCS annotates this written form this way elsewhere in the Upaniṣads">candidate</span>`,
-  },
 };

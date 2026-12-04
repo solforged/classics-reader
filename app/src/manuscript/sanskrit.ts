@@ -1,4 +1,5 @@
-// Indic tāḍapatra palm-leaf & classical woodblock plates for Rigveda, Bhagavadgītā, and Principal Upaniṣads.
+// Indic tāḍapatra palm-leaf & classical woodblock plates for the Sanskrit reader's collections: the Ṛgveda, the
+// Bhagavadgītā, and the Principal Upaniṣads.
 import gitaAshvattha from "../assets/manuscript/gita-ashvattha.webp?url";
 import gitaKurukshetra from "../assets/manuscript/gita-kurukshetra.webp?url";
 import gitaVishvarupa from "../assets/manuscript/gita-vishvarupa.webp?url";
@@ -12,30 +13,39 @@ import upMundaka from "../assets/manuscript/up-mundaka.webp?url";
 import { esc } from "../render";
 import type { EditionVisuals, PlateSpec } from "./types";
 
+/**
+ * What each plate says where it heads a group of a collection's page (inline HTML): of the Maṇḍala or the Upaniṣads
+ * it opens, and the Family Books' plate of all six of them. Each work's own summary stands on its row.
+ */
+const BLURBS = {
+  agni: "Opens with Madhucchandas’s invocation of Agni (1.1) and gathers cycles by Gotama, Kutsa, Kakṣīvat, Agastya, and Dīrghatamas—including Indra’s slaying of Vṛtra (1.32), the Dawn hymns to Uṣas (1.113), and the cosmic riddle hymn Asya Vāmasya (1.164).",
+  indra: "The oldest core of the Rigveda, preserved by six priestly lineages—Gṛtsamada, Viśvāmitra, Vāmadeva, Atri, Bharadvāja, and Vasiṣṭha—from the Gāyatrī (3.62.10) to Varuṇa’s prayers (7.86).",
+  soma: "Dedicated wholly to Soma Pavamāna—the sacred plant pressed on stones and clarifying in radiant streams through the sheep’s-wool filter into the wooden vats of the sacrifice.",
+  dawn: "The youngest and most diverse Maṇḍala: dialogues (Yama and Yamī 10.10, Purūravas and Urvaśī 10.95), the Gambler’s Lament (10.34), wedding and funeral hymns (10.14–18, 10.85), Puruṣasūkta (10.90), Hiraṇyagarbha (10.121), Vāc (10.125), and the Creation Hymn Nāsadīya (10.129).",
+  katha: "Three concise, luminous Upaniṣads—Kena, Kaṭha, and Muṇḍaka—tracing the inquiry from Vedic ritual into the imperishable Self, paired with Friedrich Max Müller’s Oxford translations and footnotes.",
+  chandogya: "One of the two great early prose Upaniṣads (Sāmaveda), complete across all eight Prapāṭhakas—from meditation on Oṃ and Śāṇḍilya’s Vidyā to Satyakāma Jābāla, Uddālaka Āruṇi’s ‘Tat tvam asi’, and Indra’s study with Prajāpati.",
+} as const;
+
 const RV_PLATES: Readonly<Record<"agni" | "indra" | "soma" | "dawn", PlateSpec>> = {
   agni: {
     src: rvAgni,
     alt: "Monochrome Indian woodblock engraving of a tiered Vedic brick fire altar with rising sacred flames, ritual ladles, and lotus buds under a crescent moon",
     rubric: "Ṛgveda · Agni & the Sacred Fire",
-    blurb: "Opens with Madhucchandas’s invocation of Agni (1.1), the Indra–Vṛtra battle (1.32), the Dawn hymns to Uṣas (1.113), and Dīrghatamas’s cosmic riddle hymn (1.164).",
   },
   indra: {
     src: rvIndra,
     alt: "Monochrome Indian woodblock engraving of Indra's radiant diamond vajra above parted mountain peaks and flowing Vedic rivers entering lotus waves",
     rubric: "Ṛgveda · The Family Books (Maṇḍalas II–VII)",
-    blurb: "The oldest core of the Rigveda, preserved by six priestly lineages—Gṛtsamada, Viśvāmitra, Vāmadeva, Atri, Bharadvāja, and Vasiṣṭha—from the Gāyatrī (3.62.10) to Varuṇa’s prayers (7.86).",
   },
   soma: {
     src: rvSoma,
     alt: "Monochrome Indian woodblock engraving of mountain Soma stalks and pressing stones pouring a braided stream into a carved lotus vat beneath moon and stars",
     rubric: "Ṛgveda · Maṇḍala IX · Soma Pavamāna",
-    blurb: "One hundred and fourteen hymns consecrated wholly to Soma Pavamāna, pressed on stones and clarifying through the woollen filter into the wooden vats of the sacrifice.",
   },
   dawn: {
     src: rvDawn,
     alt: "Monochrome Indian woodblock engraving of a twelve-spoked solar wheel rising over primordial cosmic waters and blooming lotuses",
     rubric: "Ṛgveda · Maṇḍala X · Dawn & Cosmogony",
-    blurb: "The later hymns of dialogue, lyric, and cosmological speculation—Yama and Yamī (10.10), the Gambler’s Lament (10.34), Puruṣasūkta (10.90), and Nāsadīya (10.129).",
   },
 };
 
@@ -63,7 +73,6 @@ const UPANISHAD_PLATES: Readonly<Record<"katha" | "mundaka" | "chandogya", Plate
     src: upKatha,
     alt: "Monochrome Indian woodblock engraving of a tiered Vedic brick fire altar with three calm flames on a pillared terrace beside a spoked chariot wheel under Himalayan ridges and a crescent moon",
     rubric: "Verse Upaniṣads · Kena, Kaṭha & Muṇḍaka",
-    blurb: "Three concise verse Upaniṣads—from Kena’s inquiry into what impels the mind, to Naciketas before Yama in the Kaṭha, and the two birds on one tree in the Muṇḍaka.",
     frame: "unframed",
   },
   mundaka: {
@@ -76,20 +85,19 @@ const UPANISHAD_PLATES: Readonly<Record<"katha" | "mundaka" | "chandogya", Plate
     src: upChandogya,
     alt: "Monochrome Indian woodblock engraving of an ancient banyan tree with aerial roots on a riverbank, a split fig on a lotus leaf revealing tiny seeds, and winding rivers flowing into ocean waves",
     rubric: "Sāmaveda · Chāndogya Upaniṣad (Prapāṭhakas I–VIII)",
-    blurb: "Complete across all eight Prapāṭhakas: Oṃ and the Udgītha, Śāṇḍilya’s Vidyā, Satyakāma Jābāla, Uddālaka Āruṇi’s ‘Tat tvam asi’, and Indra with Prajāpati.",
     frame: "unframed",
   },
 };
 
-function upanishadRealm(col?: string, slug?: string): "agni" | "dawn" | "soma" | "index" {
-  if (col === "chandogya" || slug?.startsWith("chandogya-")) return "soma";
+function upanishadRealm(slug?: string): "agni" | "dawn" | "soma" | "index" {
+  if (slug?.startsWith("chandogya-")) return "soma";
   if (slug === "kena" || slug === "mundaka") return "dawn";
-  if (col === "verse-upanishads" || slug === "katha") return "agni";
+  if (slug === "katha") return "agni";
   return "index";
 }
 
-function rigvedaRealm(id?: string): "agni" | "indra" | "soma" | "dawn" | "index" {
-  const m = /^mandala-(\d+)$/.exec(id ?? "");
+function rigvedaRealm(slug?: string): "agni" | "indra" | "soma" | "dawn" | "index" {
+  const m = /^mandala-(\d+)$/.exec(slug ?? "");
   if (!m) return "index";
   const n = Number(m[1]);
   if (n === 1 || n === 8) return "agni";
@@ -148,23 +156,31 @@ function renderSanskritTailpiece(workTitle: string): string {
 let cssPromise: Promise<unknown> | undefined;
 const loadSanskritCss = () => (cssPromise ??= import("../manuscript-sanskrit.css"));
 
+/** The edition of each collection, by collection id. */
 export const sanskritEditions: Readonly<Record<"rigveda" | "gita" | "upanishads", EditionVisuals>> = {
   rigveda: {
     theme: "sanskrit",
     sectionAttr: "realm",
     loadCss: loadSanskritCss,
-    resolveSection: (col, slug) => rigvedaRealm(col ?? slug),
-    plateForWork: (col, slug) => {
-      const key = rigvedaRealm(col ?? slug);
+    resolveSection: (_col, slug) => rigvedaRealm(slug),
+    plateForWork: (_col, slug) => {
+      const key = rigvedaRealm(slug);
       return key === "index" ? undefined : RV_PLATES[key];
     },
-    plateForCollection: (col) => {
-      if (col === "mandala-1") return RV_PLATES.agni;
-      if (col === "mandala-2") return RV_PLATES.indra;
-      if (col === "mandala-9") return RV_PLATES.soma;
-      if (col === "mandala-10") return RV_PLATES.dawn;
-      return undefined;
-    },
+    // The plates head the collection's groups; their blurbs are the Maṇḍalas' intros.
+    plateForCollection: () => undefined,
+    groupsForCollection: (col) => (col === "rigveda"
+      ? [
+          { id: "mandala-1", title: "Maṇḍala I", section: "agni", plate: { ...RV_PLATES.agni, blurb: BLURBS.agni }, match: (slug: string) => slug === "mandala-1" },
+          {
+            id: "family-books", title: "Maṇḍalas II–VII", section: "indra", plate: { ...RV_PLATES.indra, blurb: BLURBS.indra },
+            match: (slug: string) => /^mandala-[2-7]$/.test(slug),
+          },
+          { id: "mandala-8", title: "Maṇḍala VIII", section: "agni", match: (slug: string) => slug === "mandala-8" },
+          { id: "mandala-9", title: "Maṇḍala IX", section: "soma", plate: { ...RV_PLATES.soma, blurb: BLURBS.soma }, match: (slug: string) => slug === "mandala-9" },
+          { id: "mandala-10", title: "Maṇḍala X", section: "dawn", plate: { ...RV_PLATES.dawn, blurb: BLURBS.dawn }, match: (slug: string) => slug === "mandala-10" },
+        ]
+      : undefined),
     renderDivider: renderSanskritDivider,
     renderTailpiece: renderSanskritTailpiece,
   },
@@ -177,7 +193,7 @@ export const sanskritEditions: Readonly<Record<"rigveda" | "gita" | "upanishads"
       const key = gitaRealm(slug);
       return key === "index" ? undefined : GITA_PLATES[key];
     },
-    plateForCollection: (col) => (col === "bhagavadgita" ? { ...GITA_PLATES.kurukshetra, rubric: "Mahābhārata · Bhīṣmaparvan" } : undefined),
+    plateForCollection: (col) => (col === "gita" ? { ...GITA_PLATES.kurukshetra, rubric: "Mahābhārata · Bhīṣmaparvan" } : undefined),
     renderDivider: renderSanskritDivider,
     renderTailpiece: renderSanskritTailpiece,
   },
@@ -185,18 +201,27 @@ export const sanskritEditions: Readonly<Record<"rigveda" | "gita" | "upanishads"
     theme: "sanskrit",
     sectionAttr: "realm",
     loadCss: loadSanskritCss,
-    resolveSection: (col, slug) => upanishadRealm(col, slug),
-    plateForWork: (col, slug) => {
-      if (col === "chandogya" || slug?.startsWith("chandogya-")) return UPANISHAD_PLATES.chandogya;
+    resolveSection: (_col, slug) => upanishadRealm(slug),
+    plateForWork: (_col, slug) => {
+      if (slug?.startsWith("chandogya-")) return UPANISHAD_PLATES.chandogya;
       if (slug === "kena" || slug === "mundaka") return UPANISHAD_PLATES.mundaka;
       if (slug === "katha") return UPANISHAD_PLATES.katha;
       return undefined;
     },
-    plateForCollection: (col) => {
-      if (col === "verse-upanishads") return UPANISHAD_PLATES.katha;
-      if (col === "chandogya") return UPANISHAD_PLATES.chandogya;
-      return undefined;
-    },
+    // The plates head the collection's two groups; their blurbs are the two groups' intros.
+    plateForCollection: () => undefined,
+    groupsForCollection: (col) => (col === "upanishads"
+      ? [
+          {
+            id: "verse-upanishads", title: "Verse Upaniṣads", section: "agni", plate: { ...UPANISHAD_PLATES.katha, blurb: BLURBS.katha },
+            match: (slug: string) => !slug.startsWith("chandogya-"),
+          },
+          {
+            id: "chandogya", title: "Chāndogya Upaniṣad", section: "soma", plate: { ...UPANISHAD_PLATES.chandogya, blurb: BLURBS.chandogya },
+            match: (slug: string) => slug.startsWith("chandogya-"),
+          },
+        ]
+      : undefined),
     renderDivider: renderSanskritDivider,
     renderTailpiece: renderSanskritTailpiece,
   },

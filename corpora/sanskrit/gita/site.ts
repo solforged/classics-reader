@@ -1,5 +1,6 @@
-// Bhagavadgītā: all eighteen Bhagavadgītā chapters in Sanskrit (DCS) with Annie Besant's English.
-import type { ReaderSite } from "../../src/sites/types";
+// Bhagavadgītā: all eighteen Bhagavadgītā chapters in Sanskrit (DCS) with Annie Besant's English. A collection of the
+// Sanskrit reader (corpora/sanskrit/site.ts); its home-page groups are the chapters as three sets of six.
+import type { Collection } from "../../../src/sites/types";
 
 const GROUPS = ["Chapters 1–6", "Chapters 7–12", "Chapters 13–18"] as const;
 const DISCOURSES: readonly (readonly [string, string])[] = [
@@ -42,39 +43,28 @@ const DISCOURSES: readonly (readonly [string, string])[] = [
     "Krishna brings together teachings on action, renunciation, duty and devotion. Arjuna resolves to act, and Sanjaya concludes the dialogue."],
 ];
 
-export const site: ReaderSite = {
-  id: "gita",
-  name: "Bhagavadgītā",
-  shortName: "Gītā",
-  eyebrow: "Bhagavadgītā · Eighteen chapters",
-  lede: "The Bhagavadgītā in Sanskrit with a facing English translation, across all eighteen chapters. " +
-    "Click any Sanskrit word for its lemma, grammar and dictionary entry, including the words joined by sandhi or in compounds.",
-  credits: "Sanskrit annotation, chapters 3–18 text and primary dictionary: Oliver Hellwig, Digital Corpus of Sanskrit (2010–2024), " +
+export const gita: Collection = {
+  info: {
+    id: "gita",
+    title: "Bhagavadgītā",
+    subtitle: "Mahābhārata, Bhīṣmaparvan",
+    sourceNotes: {
+      a: `<span class="badge" title="Not annotated here; DCS annotates this written form this way elsewhere in the Gītā">candidate</span>`,
+    },
+  },
+  groups: GROUPS,
+  credits: "Chapters 3–18 Sanskrit text: Oliver Hellwig, Digital Corpus of Sanskrit (2010–2024), " +
     '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. ' +
-    "Additional dictionary: Arthur Anthony Macdonell, <i>A Practical Sanskrit Dictionary</i> (1893), public domain via Cologne Digital Sanskrit Dictionaries, " +
-    '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. ' +
     "DCS morphology has been adapted for this reader, and three lemmas with damaged encoding are repaired. " +
     "English and chapters 1–2 Sanskrit: Annie Besant, The Bhagavad-Gita, fourth edition (1922), public domain, via Wikisource. " +
     "The English wording is retained; translator’s footnotes are omitted.",
-  corpus: "the Gītā",
-  searchHint: "IAST diacritics are optional: <i>sraddha</i> finds <i>śraddhā</i>, <i>samnyasya</i> finds " +
-    "<i>saṃnyasya</i>. Devanagari works too: <i lang=\"sa-Deva\">श्रद्धा</i> finds <i>śraddhā</i>. Anusvāra and " +
-    "class nasals match each other: <i>saṃjaya</i> finds <i>sañjaya</i>. Words joined by sandhi can be searched " +
-    "separately: <i>\"parayā upetāḥ\"</i> finds <i>parayopetāste</i>, <i>manah</i> finds <i>mano</i>.",
-  searchPlaceholder: "e.g. arjuna, धर्म, devotion",
-  countNote: "Counts use DCS annotation. Each written token counts once for each lemma it contains, including " +
-    "words joined by sandhi or in compounds. Forms DCS leaves unannotated count as probable when all their candidate " +
-    "analyses agree on one lemma. Glosses come from the DCS dictionary (Oliver Hellwig, CC BY 4.0).",
-  sides: [{ id: "sa", role: "source", label: "Sanskrit" }, { id: "en", role: "translation", label: "English", lang: "en" }],
-  collections: [{ id: "bhagavadgita", title: "Mahābhārata, Bhīṣmaparvan" }],
-  groups: GROUPS,
   works: DISCOURSES.map(([english, summary], index) => ({
     slug: `bhagavad-gita-${index + 1}`,
     abbr: `BhG ${index + 1}`,
     title: `Bhagavadgītā, chapter ${index + 1}`,
     english,
     summary,
-    collection: "bhagavadgita",
+    collection: "gita",
     group: GROUPS[Math.floor(index / 6)]!,
     levels: [{ name: "Verse" }],
     sources: {
@@ -82,7 +72,4 @@ export const site: ReaderSite = {
       en: "Annie Besant (4th ed., 1922)",
     },
   })),
-  sourceNotes: {
-    a: `<span class="badge" title="Not annotated here; DCS annotates this written form this way elsewhere in the Gītā">candidate</span>`,
-  },
 };
