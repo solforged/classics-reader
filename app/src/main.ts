@@ -91,8 +91,10 @@ async function renderRoute(): Promise<void> {
     if (Object.hasOwn(MOVED, readerId)) {
       const moved = MOVED[readerId]!;
       readerId = moved.reader;
-      // The old reader's own address opens the page of the collection it became, where the new reader has them.
-      const rest = segs.length > 1 || !hasCollectionPages(findCatalogReader(readerId)) ? segs.slice(1) : [moved.collection];
+      // The old reader's own address, and those of the collections it had (#/rigveda/mandala-3), open the page of the
+      // collection it became, where the new reader has them.
+      const own = segs.length === 1 || (segs.length === 2 && !READER_VIEWS.includes(segs[1]!));
+      const rest = !own ? segs.slice(1) : hasCollectionPages(findCatalogReader(readerId)) ? [moved.collection] : [];
       segs = [readerId, ...rest];
       const qs = params.toString();
       history.replaceState(null, "", `#/${segs.map(encodeURIComponent).join("/")}${qs ? `?${qs}` : ""}`);
