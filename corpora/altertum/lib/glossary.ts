@@ -15914,4 +15914,1109 @@ export const GLOSSARY: readonly GlossaryItem[] = [
     pos: "noun",
     gloss: "palm tree",
   },
+  {
+    head: "Poros",
+    pos: "proper noun",
+    gloss: "Porus, Indian king between the Hydaspes and the Acesines, defeated by Alexander in 326 BC",
+  },
+  {
+    head: "Spitamenes",
+    pos: "proper noun",
+    gloss: "Spitamenes, Sogdian noble who betrayed Bessus and then led the Sogdian–Bactrian revolt against Alexander until killed by his own allies (328 BC)",
+  },
+  {
+    head: "Hydaspes",
+    pos: "proper noun",
+    gloss: "the Hydaspes (Jhelum), westernmost river of the Punjab, where Alexander defeated Porus in 326 BC",
+  },
+  {
+    head: "Akesines",
+    pos: "proper noun",
+    gloss: "the Acesines (Chenab), river of the Punjab joined by the Hydaspes and the Hyarotes",
+  },
+  {
+    head: "Sogdiana",
+    pos: "proper noun",
+    gloss: "Sogdiana, the land of Central Asia between the Oxus and the Jaxartes, with Maracanda as its capital",
+  },
+  {
+    head: "Oxos",
+    pos: "proper noun",
+    gloss: "the Oxus (Amu Darya), the great river of Central Asia, boundary between Bactria and Sogdiana",
+  },
+  {
+    head: "Abisares",
+    pos: "proper noun",
+    gloss: "Abisares, Indian king of the Kashmir hills, ally of Porus who submitted to Alexander",
+  },
+  {
+    head: "Marakanda",
+    pos: "proper noun",
+    gloss: "Maracanda (modern Samarkand), capital of Sogdiana",
+  },
+  {
+    head: "Taxila",
+    pos: "proper noun",
+    gloss: "Taxila, the great city of the Indus country west of the Hydaspes, whose king Taxiles welcomed Alexander",
+  },
+  {
+    head: "Pattala",
+    pos: "proper noun",
+    gloss: "Pattala, city at the head of the Indus delta, where Alexander built a harbour and dockyards",
+  },
+  {
+    head: "Taxiles",
+    pos: "proper noun",
+    gloss: "Taxiles, the title and name of the king of Taxila, Alexander’s first Indian ally",
+  },
+  {
+    head: "Kophen",
+    pos: "proper noun",
+    gloss: "the Cophen (Kabul river), tributary of the Indus, flowing through the land of the Paropamisadae",
+  },
+  {
+    head: "Baktra",
+    pos: "proper noun",
+    gloss: "Bactra (modern Balkh), capital of Bactria",
+  },
+  {
+    head: "Kaschmir",
+    pos: "proper noun",
+    gloss: "Kashmir, the mountain valley of the upper Hydaspes, north of the Punjab",
+  },
+  {
+    head: "Hyarotes",
+    pos: "proper noun",
+    gloss: "the Hydraotes (Ravi), the easternmost river crossed before the Hyphasis; the Mallian country lay beyond it",
+  },
+  {
+    head: "Oxyartes",
+    pos: "proper noun",
+    gloss: "Oxyartes, Bactrian noble and father of Roxane, who surrendered to Alexander and was made satrap of the Paropamisus",
+  },
+  {
+    head: "Leonnatos",
+    pos: "proper noun",
+    gloss: "Leonnatus, Macedonian of royal descent, one of Alexander’s Bodyguards, wounded in the Mallian campaign",
+  },
+  {
+    head: "Tanais",
+    pos: "proper noun",
+    gloss: "the Tanais, Greek name of the Jaxartes (Syr Darya), the northern frontier of Alexander’s empire",
+  },
+  {
+    head: "Peithon",
+    pos: "proper noun",
+    gloss: "Peithon, son of Agenor, Macedonian officer and later satrap of Sind; also Peithon son of Crateuas, Bodyguard; ambiguous",
+  },
+  {
+    head: "Zariaspa",
+    pos: "proper noun",
+    gloss: "Zariaspa, Bactrian city where Alexander wintered and held court (329–328 BC)",
+  },
+  {
+    head: "Kaukasos",
+    pos: "proper noun",
+    gloss: "the Caucasus, the name Alexander’s men gave to the Hindu Kush",
+  },
+  {
+    head: "Musikanos",
+    pos: "proper noun",
+    gloss: "Musicanus, Indian king on the lower Indus who rebelled and was crushed by Alexander",
+  },
+  {
+    head: "Nautaka",
+    pos: "proper noun",
+    gloss: "Nautaca (modern Karshi), Sogdian town where Alexander wintered in 329/328 BC",
+  },
+  {
+    head: "Choaspes",
+    pos: "proper noun",
+    gloss: "the Choaspes (Kunar river), tributary of the Cophen in the land of the Aspasians",
+  },
+  {
+    head: "Aornos",
+    pos: "proper noun",
+    gloss: "Aornus, the great rock fortress in the Indus hills, stormed by Alexander in 327/326 BC",
+  },
+  {
+    head: "Fünfstromland",
+    pos: "proper noun",
+    gloss: "the Five-River Land, the Punjab",
+  },
+  {
+    head: "Gandaritis",
+    pos: "proper noun",
+    gloss: "Gandaritis, the land of the Gandaridae east of the Acesines",
+  },
+  {
+    head: "Guraios",
+    pos: "proper noun",
+    gloss: "the Guraeus (Panjkora), a river of the Assacenian hill country",
+  },
+  {
+    head: "Kebalinos",
+    pos: "proper noun",
+    gloss: "Cebalinus, brother of Nicomachus, who revealed the conspiracy of Dimnus (330 BC)",
+  },
+  {
+    head: "Oxydraker",
+    pos: "proper noun",
+    gloss: "the Oxydracae, independent Indian people of the Punjab, allies and neighbours of the Malli",
+  },
+  {
+    head: "Areier",
+    pos: "proper noun",
+    gloss: "the Areians, inhabitants of Areia (Aria)",
+  },
+  {
+    head: "Arigaion",
+    pos: "proper noun",
+    gloss: "Arigaeum, town of the Indian hill country in the valley of the Guraeus",
+  },
+  {
+    head: "Bazira",
+    pos: "proper noun",
+    gloss: "Bazira, fortified town of the Swat valley, taken by Alexander in 327 BC",
+  },
+  {
+    head: "Dataphernes",
+    pos: "proper noun",
+    gloss: "Dataphernes, Persian noble who seized Bessus with Spitamenes and handed him to Alexander",
+  },
+  {
+    head: "Katanes",
+    pos: "proper noun",
+    gloss: "Catanes, Bactrian chief who joined Spitamenes’ revolt and fell to Craterus (328 BC)",
+  },
+  {
+    head: "Ora",
+    pos: "proper noun",
+    gloss: "Ora, fortified town of the Swat hills taken by Alexander in 327 BC",
+  },
+  {
+    head: "Paropamisade",
+    pos: "noun, plural",
+    gloss: "the Paropamisadae, the Indian people of the Hindu Kush foothills and the Kabul valley",
+  },
+  {
+    head: "Demetrios",
+    pos: "proper noun",
+    gloss: "Demetrius, Alexander’s Bodyguard, suspected in the Philotas affair (330 BC)",
+  },
+  {
+    head: "Peukestas",
+    pos: "proper noun",
+    gloss: "Peucestas, Macedonian who saved Alexander’s life among the Malli and became his Bodyguard and satrap of Persis",
+  },
+  {
+    head: "Chodjend",
+    pos: "proper noun",
+    gloss: "Khojend, town on the Jaxartes where Alexander founded Alexandria Eschate",
+  },
+  {
+    head: "Dimnos",
+    pos: "proper noun",
+    gloss: "Dimnus, Macedonian of Chalaestra who plotted against Alexander at Phrada (330 BC)",
+  },
+  {
+    head: "Hermolaos",
+    pos: "proper noun",
+    gloss: "Hermolaus, son of Sopolis, leader of the conspiracy of the royal pages (327 BC)",
+  },
+  {
+    head: "Hyarotesmündung",
+    pos: "noun",
+    gloss: "the mouth of the Hydraotes, where it joins the Acesines",
+  },
+  {
+    head: "Kyropolis",
+    pos: "proper noun",
+    gloss: "Cyropolis, the last city of the Persian Empire on the Jaxartes, stormed by Alexander in 329 BC",
+  },
+  {
+    head: "Massaga",
+    pos: "proper noun",
+    gloss: "Massaga, chief town of the Assacenians in the Swat valley, stormed by Alexander in 327 BC",
+  },
+  {
+    head: "Paropamisos",
+    pos: "proper noun",
+    gloss: "the Paropamisus, the Hindu Kush range and its country, west of the Kabul valley",
+  },
+  {
+    head: "Sangala",
+    pos: "proper noun",
+    gloss: "Sangala, fortified capital of the Cathaeans, destroyed by Alexander in 326 BC",
+  },
+  {
+    head: "Sopeithes",
+    pos: "proper noun",
+    gloss: "Sopeithes, Indian king near the Hyphasis sources, in whose land lay salt mountains",
+  },
+  {
+    head: "Spitakes",
+    pos: "proper noun",
+    gloss: "Spitaces, Indian chieftain, kinsman and ally of Porus",
+  },
+  {
+    head: "Lysimachos",
+    pos: "proper noun",
+    gloss: "Lysimachus, Alexander’s Bodyguard, later king of Thrace",
+  },
+  {
+    head: "Abreas",
+    pos: "proper noun",
+    gloss: "Abreas, veteran Macedonian officer who stormed the Mallian citadel with Alexander",
+  },
+  {
+    head: "Anderab",
+    pos: "proper noun",
+    gloss: "Anderab, village and valley on the Hindu Kush road to Bactria",
+  },
+  {
+    head: "Aspasier",
+    pos: "noun, plural",
+    gloss: "the Aspasians, Indian hill people of the Kunar valley, defeated by Alexander (327 BC)",
+  },
+  {
+    head: "Astes",
+    pos: "proper noun",
+    gloss: "Astes (Hastin), prince of Peucela, who fell defending his city against Alexander",
+  },
+  {
+    head: "Ferghana",
+    pos: "proper noun",
+    gloss: "Ferghana, the fertile upper valley of the Jaxartes",
+  },
+  {
+    head: "Indusdelta",
+    pos: "noun",
+    gloss: "the delta of the Indus",
+  },
+  {
+    head: "Peukela",
+    pos: "proper noun",
+    gloss: "Peucela (Pushkalavati), city of the Gandhara plain, whose prince Astes opposed Alexander",
+  },
+  {
+    head: "Phegeus",
+    pos: "proper noun",
+    gloss: "Phegeus (Phegelas), Indian prince beyond the Hydraotes who submitted to Alexander",
+  },
+  {
+    head: "Samarkand",
+    pos: "proper noun",
+    gloss: "Samarkand, the ancient Maracanda, capital of Sogdiana",
+  },
+  {
+    head: "Stasanor",
+    pos: "proper noun",
+    gloss: "Stasanor of Soli, sent by Alexander to arrest Arsames and govern Areia and Drangiana",
+  },
+  {
+    head: "Polysperchon",
+    pos: "proper noun",
+    gloss: "Polyperchon, Macedonian phalanx commander left in Bactria and later regent",
+  },
+  {
+    head: "Sisimithres",
+    pos: "proper noun",
+    gloss: "Sisimithres, Bactrian lord whose rock fortress Alexander took in 327 BC",
+  },
+  {
+    head: "Gorgias",
+    pos: "proper noun",
+    gloss: "Gorgias, Macedonian phalanx commander left in Bactria",
+  },
+  {
+    head: "Eumenes",
+    pos: "proper noun",
+    gloss: "Eumenes of Cardia, Alexander’s chief secretary, later one of the Diadochi",
+  },
+  {
+    head: "Agalassa",
+    pos: "proper noun",
+    gloss: "Agalassa, town of the Agalassians on the Acesines, taken by Alexander",
+  },
+  {
+    head: "Anaxarchos",
+    pos: "proper noun",
+    gloss: "Anaxarchus of Abdera, philosopher and court flatterer of Alexander, defender of the proskynesis",
+  },
+  {
+    head: "Andaka",
+    pos: "proper noun",
+    gloss: "Andaca, town in the Swat region that surrendered to Alexander",
+  },
+  {
+    head: "Ariaspen",
+    pos: "proper noun",
+    gloss: "the Ariaspae, peaceful agricultural people of Drangiana, called Euergetae by the Greeks",
+  },
+  {
+    head: "Aristobulos",
+    pos: "proper noun",
+    gloss: "Aristobulus of Cassandreia, who served Alexander as engineer and wrote a history of his campaigns",
+  },
+  {
+    head: "Assakenerland",
+    pos: "noun",
+    gloss: "the land of the Assacenians",
+  },
+  {
+    head: "Assakenos",
+    pos: "proper noun",
+    gloss: "Assacanus, king of the Assacenians, who fell at Massaga",
+  },
+  {
+    head: "Indusland",
+    pos: "noun",
+    gloss: "the Indus country, the land on the Indus",
+  },
+  {
+    head: "Kabul",
+    pos: "proper noun",
+    gloss: "Kabul, the valley and city at the foot of the Hindu Kush",
+  },
+  {
+    head: "Metron",
+    pos: "proper noun",
+    gloss: "Metron, one of the royal pages, to whom Epimenes revealed the plot",
+  },
+  {
+    head: "Nikomachos",
+    pos: "proper noun",
+    gloss: "Nicomachus, lover of Dimnus, who betrayed his plot to Alexander (330 BC)",
+  },
+  {
+    head: "Pandjab",
+    pos: "proper noun",
+    gloss: "the Punjab, the land of the five rivers",
+  },
+  {
+    head: "Paurava",
+    pos: "noun",
+    gloss: "Pauravas, the Sanskrit name of Porus’ people and dynasty",
+  },
+  {
+    head: "Pharasmanes",
+    pos: "proper noun",
+    gloss: "Pharasmanes, king of the Chorasmians, who visited Alexander at Zariaspa",
+  },
+  {
+    head: "Polytimetos",
+    pos: "proper noun",
+    gloss: "the Polytimetus (Zarafshan), river of Sogdiana flowing past Samarkand",
+  },
+  {
+    head: "Prophthasia",
+    pos: "proper noun",
+    gloss: "Prophthasia, capital of the Drangians (Zaranger)",
+  },
+  {
+    head: "Sambos",
+    pos: "proper noun",
+    gloss: "Sambus, Indian prince in the mountains west of the Indus, made satrap by Alexander",
+  },
+  {
+    head: "Sostratos",
+    pos: "proper noun",
+    gloss: "Sostratus, page of Alexander and friend of Hermolaus in the conspiracy of the pages",
+  },
+  {
+    head: "Suastos",
+    pos: "proper noun",
+    gloss: "the Suastus (Swat), river of the Assacenian country",
+  },
+  {
+    head: "Tyriaspes",
+    pos: "proper noun",
+    gloss: "Tyriaspes, satrap of the Paropamisadae who was removed for misgovernment",
+  },
+  {
+    head: "Charikles",
+    pos: "proper noun",
+    gloss: "Charicles, son of Menander and friend of Epimenes, one of the royal pages",
+  },
+  {
+    head: "Hipparch",
+    pos: "noun",
+    gloss: "hipparch, commander of cavalry (a Hipparchy)",
+  },
+  {
+    head: "Nysa",
+    pos: "proper noun",
+    gloss: "Nysa, mountain city in the Indus country whose people claimed Dionysus as founder",
+  },
+  {
+    head: "Lagos",
+    pos: "proper noun",
+    gloss: "Lagus, father of Ptolemy, so Ptolemy ‘son of Lagus’",
+  },
+  {
+    head: "Paraitakene",
+    pos: "proper noun",
+    gloss: "Paraetacene, mountainous district of Bactria–Sogdiana, where Catanes and Austanes fell",
+  },
+  {
+    head: "Polemon",
+    pos: "proper noun",
+    gloss: "Polemon, youngest son of the Tymphaean Andromenes, who fled when his friend Philotas was arrested (330 BC)",
+  },
+  {
+    head: "Adrapsa",
+    pos: "proper noun",
+    gloss: "Adrapsa (Drapsaca), first Bactrian city reached by Alexander after crossing the Hindu Kush",
+  },
+  {
+    head: "Akuphis",
+    pos: "proper noun",
+    gloss: "Acuphis, noble envoy of the Nysaeans to Alexander",
+  },
+  {
+    head: "Anaxippos",
+    pos: "proper noun",
+    gloss: "Anaxippus, Companion cavalry officer left to garrison a town in Bactria",
+  },
+  {
+    head: "Antigenes",
+    pos: "proper noun",
+    gloss: "Antigenes, commander of the Silver Shields (Hypaspists) at the Hydaspes",
+  },
+  {
+    head: "Arattas",
+    pos: "noun, plural",
+    gloss: "the Arattas, the ‘kingless’ free peoples of the Punjab",
+  },
+  {
+    head: "Artakoana",
+    pos: "proper noun",
+    gloss: "Artacoana, capital of Areia",
+  },
+  {
+    head: "Athenodoros",
+    pos: "proper noun",
+    gloss: "Athenodorus, leader of a Greek mercenary revolt in Bactria",
+  },
+  {
+    head: "Austanes",
+    pos: "proper noun",
+    gloss: "Austanes, Bactrian chief and ally of Spitamenes, captured in 328 BC",
+  },
+  {
+    head: "Barzanes",
+    pos: "proper noun",
+    gloss: "Barzanes, Persian sent by Bessus to raise Parthia",
+  },
+  {
+    head: "Bhukor",
+    pos: "proper noun",
+    gloss: "Bhakkar, on the Indus in Sind",
+  },
+  {
+    head: "Bukephala",
+    pos: "proper noun",
+    gloss: "Bucephala, city Alexander founded on the Hydaspes in memory of his horse Bucephalas",
+  },
+  {
+    head: "Derbent",
+    pos: "proper noun",
+    gloss: "Derbent, mountain pass and river on the Bactria–Sogdiana road",
+  },
+  {
+    head: "Duab",
+    pos: "noun",
+    gloss: "doab, the land between two rivers",
+  },
+  {
+    head: "Dyrta",
+    pos: "proper noun",
+    gloss: "Dyrta, mountain fortress in the Indus hills",
+  },
+  {
+    head: "Embolima",
+    pos: "proper noun",
+    gloss: "Embolima, town on the Indus above the mouth of the Cophen",
+  },
+  {
+    head: "Epimenes",
+    pos: "proper noun",
+    gloss: "Epimenes, one of the royal pages, who betrayed the plot against Alexander",
+  },
+  {
+    head: "Epokillos",
+    pos: "proper noun",
+    gloss: "Epocillus, Macedonian officer who brought reinforcements to Alexander",
+  },
+  {
+    head: "Euaspla",
+    pos: "proper noun",
+    gloss: "the Euaspla, river of the Indian hill country",
+  },
+  {
+    head: "Guraier",
+    pos: "noun, plural",
+    gloss: "the Guraeans, the Indian hill people of the Guraeus valley",
+  },
+  {
+    head: "Hindukusch",
+    pos: "proper noun",
+    gloss: "the Hindu Kush, the great mountain range north of Kabul",
+  },
+  {
+    head: "Hyderabad",
+    pos: "proper noun",
+    gloss: "Hyderabad, city in Sind near the head of the Indus delta",
+  },
+  {
+    head: "Indusarm",
+    pos: "noun",
+    gloss: "a branch of the Indus",
+  },
+  {
+    head: "Karatübe",
+    pos: "proper noun",
+    gloss: "Karatube, pass between Samarkand and Karshi",
+  },
+  {
+    head: "Karschi",
+    pos: "proper noun",
+    gloss: "Karshi, the ancient Nautaca",
+  },
+  {
+    head: "Kaschka",
+    pos: "proper noun",
+    gloss: "the Kashka (Kashka Darya), river of the Karshi region",
+  },
+  {
+    head: "Kitharöde",
+    pos: "noun",
+    gloss: "a kitharode, singer to the lyre",
+  },
+  {
+    head: "Kophenfluss",
+    pos: "proper noun",
+    gloss: "the Cophen river (Kabul river)",
+  },
+  {
+    head: "Margiana",
+    pos: "proper noun",
+    gloss: "Margiana, oasis land of Central Asia around the Margus river",
+  },
+  {
+    head: "Meroes",
+    pos: "proper noun",
+    gloss: "Meroes, Indian prince, once a friend of Porus, whom Alexander sent as an envoy",
+  },
+  {
+    head: "Möris",
+    pos: "proper noun",
+    gloss: "Moeris, prince of Pattala, last independent ruler of the Indus country",
+  },
+  {
+    head: "Neiloxenos",
+    pos: "proper noun",
+    gloss: "Neiloxenus, Companion appointed episcopos in a conquered Indian province",
+  },
+  {
+    head: "Nordmark",
+    pos: "noun",
+    gloss: "the northern march, the northern frontier region",
+  },
+  {
+    head: "Oropios",
+    pos: "proper noun",
+    gloss: "Oropius, said to have been given the Sogdian kingship in 323 BC",
+  },
+  {
+    head: "Pandjkora",
+    pos: "proper noun",
+    gloss: "the Panjkora, river of Dir, the ancient Guraeus",
+  },
+  {
+    head: "Pandschnad",
+    pos: "proper noun",
+    gloss: "the Panjnad, the united river of the Punjab’s five rivers",
+  },
+  {
+    head: "Peukolaos",
+    pos: "proper noun",
+    gloss: "Peucolaus, Macedonian officer left in Sogdiana with 3,000 men",
+  },
+  {
+    head: "Pharnuches",
+    pos: "proper noun",
+    gloss: "Pharnuches, Lycian interpreter whose force was destroyed by Spitamenes at the Polytimetus",
+  },
+  {
+    head: "Polydamas",
+    pos: "proper noun",
+    gloss: "Polydamas, Companion sent to Ecbatana with orders to kill Parmenion",
+  },
+  {
+    head: "Praistier",
+    pos: "noun, plural",
+    gloss: "the Prasii, the powerful people of the Ganges country",
+  },
+  {
+    head: "Proexes",
+    pos: "proper noun",
+    gloss: "Proexes, Persian made satrap by Alexander",
+  },
+  {
+    head: "Sangaios",
+    pos: "proper noun",
+    gloss: "Sangaeus, exile from Taxila who joined Alexander",
+  },
+  {
+    head: "Schehrisebz",
+    pos: "proper noun",
+    gloss: "Shahrisabz, town in the Kashka valley",
+  },
+  {
+    head: "Sejestan",
+    pos: "proper noun",
+    gloss: "Seistan, the country around the Helmand lake, ancient Drangiana",
+  },
+  {
+    head: "Siber",
+    pos: "noun, plural",
+    gloss: "the Sibae, warlike people between the Acesines and the Hydraotes",
+  },
+  {
+    head: "Sindh",
+    pos: "proper noun",
+    gloss: "Sind, the lower Indus country",
+  },
+  {
+    head: "Sisikottos",
+    pos: "proper noun",
+    gloss: "Sisicottus, Indian noble who joined Bessus and later Alexander",
+  },
+  {
+    head: "Sogdianerland",
+    pos: "noun",
+    gloss: "the land of the Sogdians",
+  },
+  {
+    head: "Susia",
+    pos: "proper noun",
+    gloss: "Susia, town of Areia on the border of the province",
+  },
+  {
+    head: "Tauron",
+    pos: "proper noun",
+    gloss: "Tauron, Macedonian commander of the light-armed troops at the Hydaspes",
+  },
+  {
+    head: "Tymphaier",
+    pos: "noun, plural",
+    gloss: "the Tymphaeans, people of Tymphaea in Epirus",
+  },
+  {
+    head: "Roxane",
+    pos: "proper noun",
+    gloss: "Roxane, Bactrian princess whom Alexander married in 327 BC, mother of Alexander IV",
+  },
+  {
+    head: "Pisidien",
+    pos: "proper noun",
+    gloss: "Pisidia, mountainous region of Asia Minor north of Pamphylia",
+  },
+  {
+    head: "Karien",
+    pos: "proper noun",
+    gloss: "Caria, region of south-western Asia Minor",
+  },
+  {
+    head: "Kappadokien",
+    pos: "proper noun",
+    gloss: "Cappadocia, inland region of eastern Asia Minor",
+  },
+  {
+    head: "Euphrat",
+    pos: "proper noun",
+    gloss: "the Euphrates, river of Mesopotamia",
+  },
+  {
+    head: "Gedrosien",
+    pos: "proper noun",
+    gloss: "Gedrosia, desert coast of south-eastern Iran",
+  },
+  {
+    head: "Indien",
+    pos: "proper noun",
+    gloss: "India, the land of the Indus and beyond",
+  },
+  {
+    head: "Hyphasis",
+    pos: "proper noun",
+    gloss: "the Hyphasis (Beas), the easternmost river of Alexander’s march, where the army refused to go on",
+  },
+  {
+    head: "Maller",
+    pos: "noun, plural",
+    gloss: "the Malli, Indian people on the Hydraotes and Acesines, subdued by Alexander in 325 BC",
+  },
+  {
+    head: "Gangesland",
+    pos: "noun",
+    gloss: "the Ganges country, the realm east of the Hyphasis",
+  },
+  {
+    head: "Massageten",
+    pos: "noun, plural",
+    gloss: "the Massagetae, nomadic people of the steppe beyond the Jaxartes",
+  },
+  {
+    head: "Assakener",
+    pos: "noun, plural",
+    gloss: "the Assacenians, Indian hill people of the Swat valley",
+  },
+  {
+    head: "Kathaier",
+    pos: "noun, plural",
+    gloss: "the Cathaeans, warlike Indian people between the Hydraotes and the Hyphasis, with the capital Sangala",
+  },
+  {
+    head: "Chorienes",
+    pos: "proper noun",
+    gloss: "Chorienes, Sogdian lord whose rock fortress Alexander besieged",
+  },
+  {
+    head: "Hipparchie",
+    pos: "noun",
+    gloss: "hipparchy, a cavalry division of two lochoi, Droysen’s rendering of the Companion cavalry unit",
+  },
+  {
+    head: "Proskynesis",
+    pos: "noun",
+    gloss: "proskynesis, the Persian act of prostration before the king, which Alexander tried to introduce",
+  },
+  {
+    head: "Stromflotte",
+    pos: "noun",
+    gloss: "river fleet, the fleet built for the descent of the Hydaspes",
+  },
+  {
+    head: "Stromufer",
+    pos: "noun",
+    gloss: "riverbank",
+  },
+  {
+    head: "Felsenburg",
+    pos: "noun",
+    gloss: "rock fortress, citadel on a crag",
+  },
+  {
+    head: "Indusmündung",
+    pos: "noun",
+    gloss: "the mouth of the Indus",
+  },
+  {
+    head: "Schiffswerft",
+    pos: "noun",
+    gloss: "shipyard, dockyard",
+  },
+  {
+    head: "Sogdfluss",
+    pos: "proper noun",
+    gloss: "the Sogdian river, the Polytimetus (Zarafshan)",
+  },
+  {
+    head: "Strommündung",
+    pos: "noun",
+    gloss: "the mouth of a river",
+  },
+  {
+    head: "Ufergegend",
+    pos: "noun",
+    gloss: "riverside country",
+  },
+  {
+    head: "Heerfahrt",
+    pos: "noun",
+    gloss: "military expedition, campaign",
+  },
+  {
+    head: "Lagide",
+    pos: "noun",
+    gloss: "a Lagid, a descendant of Lagus, especially Ptolemy and his dynasty",
+  },
+  {
+    head: "Winterrast",
+    pos: "noun",
+    gloss: "winter rest, winter quarters",
+  },
+  {
+    head: "Trierarch",
+    pos: "noun",
+    gloss: "trierarch, commander of a trireme",
+  },
+  {
+    head: "Königsmörder",
+    pos: "noun",
+    gloss: "king-slayer, regicide",
+  },
+  {
+    head: "sogdianisch",
+    pos: "adjective",
+    gloss: "Sogdian, of Sogdiana",
+  },
+  {
+    head: "arianisch",
+    pos: "adjective",
+    gloss: "Arian, of Aria",
+  },
+  {
+    head: "oceanisch",
+    pos: "adjective",
+    gloss: "oceanic, of the Ocean",
+  },
+  {
+    head: "baktrianisch",
+    pos: "adjective",
+    gloss: "Bactrian",
+  },
+  {
+    head: "mallisch",
+    pos: "adjective",
+    gloss: "of the Malli",
+  },
+  {
+    head: "oxianisch",
+    pos: "adjective",
+    gloss: "Oxian, of the Oxus country",
+  },
+  {
+    head: "sogdisch",
+    pos: "adjective",
+    gloss: "Sogdian",
+  },
+  {
+    head: "daisch",
+    pos: "adjective",
+    gloss: "of the Dahae",
+  },
+  {
+    head: "arachosisch",
+    pos: "adjective",
+    gloss: "of Arachosia",
+  },
+  {
+    head: "transoxianisch",
+    pos: "adjective",
+    gloss: "transoxanian, beyond the Oxus",
+  },
+  {
+    head: "Arachosier",
+    pos: "noun",
+    gloss: "an Arachosian, a person from Arachosia",
+  },
+  {
+    head: "Zaranger",
+    pos: "noun, plural",
+    gloss: "the Zarangians (Drangians), people of Drangiana",
+  },
+  {
+    head: "Saken",
+    pos: "noun, plural",
+    gloss: "the Sacae, nomads of Central Asia",
+  },
+  {
+    head: "Kardianer",
+    pos: "noun, plural",
+    gloss: "the Cardians, people of Cardia in the Thracian Chersonese",
+  },
+  {
+    head: "Kerkur",
+    pos: "noun",
+    gloss: "kerkouros, a light fast ship type",
+  },
+  {
+    head: "Glause",
+    pos: "noun, plural",
+    gloss: "the Glausae (Glauganicae), Indian tribe on the Hydaspes",
+  },
+  {
+    head: "Kriegselephanten",
+    pos: "noun",
+    gloss: "war elephants",
+  },
+  {
+    head: "Kriegswagen",
+    pos: "noun",
+    gloss: "war chariot",
+  },
+  {
+    head: "Nachbarfürst",
+    pos: "noun",
+    gloss: "neighbouring prince",
+  },
+  {
+    head: "Gaufürst",
+    pos: "noun",
+    gloss: "district prince, chief of a canton",
+  },
+  {
+    head: "Gebirgswall",
+    pos: "noun",
+    gloss: "mountain rampart, a mountain chain as a barrier",
+  },
+  {
+    head: "fruchtreich",
+    pos: "adjective",
+    gloss: "fruitful, rich in produce",
+  },
+  {
+    head: "Hofsitte",
+    pos: "noun",
+    gloss: "court custom, court etiquette",
+  },
+  {
+    head: "Thalland",
+    pos: "noun",
+    gloss: "valley land, land of valleys",
+  },
+  {
+    head: "Westwelt",
+    pos: "noun",
+    gloss: "the western world, the West",
+  },
+  {
+    head: "Ceremoniel",
+    pos: "noun",
+    gloss: "ceremonial, court ceremony",
+  },
+  {
+    head: "Pfahlwerk",
+    pos: "noun",
+    gloss: "palisade, stockade",
+  },
+  {
+    head: "Postenlinie",
+    pos: "noun",
+    gloss: "line of outposts",
+  },
+  {
+    head: "Rastzeit",
+    pos: "noun",
+    gloss: "time of rest",
+  },
+  {
+    head: "Ruderschlag",
+    pos: "noun",
+    gloss: "stroke of the oar",
+  },
+  {
+    head: "Stromfahrt",
+    pos: "noun",
+    gloss: "voyage on a river",
+  },
+  {
+    head: "Südarmee",
+    pos: "noun",
+    gloss: "the southern army",
+  },
+  {
+    head: "Indusbrücke",
+    pos: "noun",
+    gloss: "bridge over the Indus",
+  },
+  {
+    head: "Hochkette",
+    pos: "noun",
+    gloss: "high mountain chain",
+  },
+  {
+    head: "Königslose",
+    pos: "noun",
+    gloss: "king-less one, member of a people without kings",
+  },
+  {
+    head: "Halbtriere",
+    pos: "noun",
+    gloss: "hemiolia, a light warship of about one and a half banks of oars",
+  },
+  {
+    head: "Dreißigruderer",
+    pos: "noun",
+    gloss: "triacontor, a thirty-oared ship",
+  },
+  {
+    head: "Völkergrenze",
+    pos: "noun",
+    gloss: "boundary between peoples",
+  },
+  {
+    head: "Belagerungsarbeit",
+    pos: "noun",
+    gloss: "siege work",
+  },
+  {
+    head: "Feldarmee",
+    pos: "noun",
+    gloss: "field army",
+  },
+  {
+    head: "Gewaltrecht",
+    pos: "noun",
+    gloss: "right of force, might as right",
+  },
+  {
+    head: "Sturmzeug",
+    pos: "noun",
+    gloss: "assault equipment",
+  },
+  {
+    head: "Weltverkehr",
+    pos: "noun",
+    gloss: "world traffic, world trade",
+  },
+  {
+    head: "Absendung",
+    pos: "noun",
+    gloss: "sending off, dispatch",
+  },
+  {
+    head: "Akesinesmündung",
+    pos: "noun",
+    gloss: "the mouth of the Acesines, where it joins the Indus",
+  },
+  {
+    head: "Schiffsleute",
+    pos: "noun, plural",
+    gloss: "ship’s crews, sailors",
+  },
+  {
+    head: "Fußsteig",
+    pos: "noun",
+    gloss: "footpath",
+  },
+  {
+    head: "unterminiren",
+    pos: "verb",
+    gloss: "to undermine",
+  },
+  {
+    head: "verschilden",
+    pos: "verb",
+    gloss: "to cover with shields (verschildet, shielded over)",
+  },
+  {
+    head: "Misvergnügte",
+    pos: "noun",
+    gloss: "the discontented (Droysen’s Mis- for Miss-)",
+  },
+  {
+    head: "Bergzug",
+    pos: "noun",
+    gloss: "mountain range",
+  },
+  {
+    head: "Hochgebirge",
+    pos: "noun",
+    gloss: "high mountains",
+  },
 ];
