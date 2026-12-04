@@ -82,6 +82,11 @@ function seriesTitles(titles: readonly string[]): readonly string[] {
   return cut < 3 ? titles : titles.map((t) => t.slice(cut));
 }
 
+/** Collections under their index headings, in the order the headings first come; one untitled run if none has one. */
+function byIndexHeading<T extends { group?: string }>(cols: readonly T[]): [string, T[]][] {
+  return cols.every((c) => c.group) ? [...Map.groupBy(cols, (c) => c.group!)] : [["", [...cols]]];
+}
+
 /** Where Continue reading resumes: "Start" while the reader has not got past the first row (a title row's "t"). */
 const resumeLabel = (p: Pick<ProgressRecord, "lastCite" | "furthestOrd">): string =>
   p.furthestOrd > 0 ? p.lastCite : "Start";
@@ -210,18 +215,26 @@ export async function renderLibrary(host: ViewHost, initialSection: string | nul
       rightMeta = installed ? `<span class="cat-state">${savedLabel()}</span>` : `<span title="Download size">${formatBytes(wireSizeBytes(r))} download</span>`;
     }
 
+    // A reader whose collections are authors filed under headings (Greek, Latin) names them all on its card, each
+    // linked to the author's page, in place of the one-line eyebrow that cut most of them off.
+    const authors = hasCollectionPages(r) && cols!.every((c) => c.group) ? byIndexHeading(cols!).flatMap(([, c]) => c) : undefined;
     const eyebrow = r.eyebrow || r.works.slice(0, 2).map((w) => compactWorkTitle(w.title, w.english)).join(", ");
     const inner = `<span class="cat-head">
         <span class="cat-lang">${esc(r.language)}</span>
         <span class="cat-right">${rightMeta}</span>
       </span>
       <span class="cat-title">${esc(r.name)}</span>
-      <span class="cat-eyebrow" title="${esc(eyebrow)}"><bdi>${esc(eyebrow)}</bdi></span>`;
+      ${authors ? "" : `<span class="cat-eyebrow" title="${esc(eyebrow)}"><bdi>${esc(eyebrow)}</bdi></span>`}`;
+    // The no-break space keeps each dot on the line of the name before it, so no line starts with one.
+    const authorsHtml = authors
+      ? `<p class="cat-authors">${authors.map((c) => `<a href="${collectionHash(r.id, c.id)}">${esc(c.title)}</a>`).join("&nbsp;· ")}</p>`
+      : "";
 
     // Split readers open directly to their collection table of contents without downloading everything up front.
     return installed || isSplit
       ? `<li class="cat-item">
           <a class="cat-row" href="${isSplit ? `#/${encodeURIComponent(r.id)}` : readerEntryHash(r)}">${inner}</a>
+          ${authorsHtml}
           ${update ? `<button class="text-action cat-update" type="button" data-update="${esc(r.id)}">Update · ${formatBytes(update)}</button>
           ${dlSlot(r.id)}` : ""}
         </li>`
@@ -569,10 +582,7 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
   const isIndex = !page && hasCollectionPages(catalogReader);
   const pageSlugs = page ? new Set(page.works.map((w) => w.slug)) : undefined;
   const onPage = (slug: string) => !pageSlugs || pageSlugs.has(slug);
-  /** Collections under their index headings, in the order the headings first come; one untitled run if none has one. */
-  const indexGroups: [string, DisplayCollection[]][] = sections.every((s) => s.group)
-    ? [...Map.groupBy(sections, (s) => s.group!)]
-    : [["", sections]];
+  const indexGroups = byIndexHeading(sections);
   const installedSections = sections.filter((s) => s.installed);
   const recentWorks = (home?.works ?? [])
     .filter((w) => w.progress && onPage(w.slug))
