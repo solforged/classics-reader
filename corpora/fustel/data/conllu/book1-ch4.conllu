@@ -1,0 +1,2734 @@
+# generator = UDPipe 2, https://lindat.mff.cuni.cz/services/udpipe
+# udpipe_model = french-gsd-ud-2.17-251125
+# udpipe_model_licence = CC BY-NC-SA
+# unit = book1-ch4
+# par = 1
+# sent_id = book1-ch4-p1-s1
+# text = Il ne faut pas se représenter cette antique religion comme celles qui ont été fondées plus tard dans l’humanité plus avancée.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+3	faut	falloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+5	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+6	représenter	représenter	VERB	_	VerbForm=Inf	_	_	_	_
+7	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+8	antique	antique	ADJ	_	Number=Sing	_	_	_	_
+9	religion	religion	NOUN	_	Number=Sing	_	_	_	_
+10	comme	comme	ADP	_	_	_	_	_	_
+11	celles	celui	PRON	_	Gender=Fem|Number=Plur|Person=3|PronType=Dem	_	_	_	_
+12	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+13	ont	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	été	être	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+15	fondées	fonder	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+16	plus	plus	ADV	_	_	_	_	_	_
+17	tard	tard	ADV	_	_	_	_	_	_
+18	dans	dans	ADP	_	_	_	_	_	_
+19	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+20	humanité	humanité	NOUN	_	Number=Sing	_	_	_	_
+21	plus	plus	ADV	_	_	_	_	_	_
+22	avancée	avancé	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 1
+# sent_id = book1-ch4-p1-s2
+# text = Depuis un assez grand nombre de siècles, le genre humain n’admet plus une doctrine religieuse qu’à deux conditions : l’une est qu’elle lui annonce un dieu unique ;
+1	Depuis	depuis	ADP	_	_	_	_	_	_
+2	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+3	assez	assez	ADV	_	_	_	_	_	_
+4	grand	grand	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+5	nombre	nombre	NOUN	_	Number=Sing	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	siècles	siècle	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	genre	genre	NOUN	_	Number=Sing	_	_	_	_
+11	humain	humain	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+12	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+13	admet	admettre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	plus	plus	ADV	_	Polarity=Neg	_	_	_	_
+15	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+16	doctrine	doctrine	NOUN	_	Number=Sing	_	_	_	_
+17	religieuse	religieux	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+18	qu’	que	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+19	à	à	ADP	_	_	_	_	_	_
+20	deux	deux	NUM	_	_	_	_	_	_
+21	conditions	condition	NOUN	_	Number=Plur	_	_	_	_
+22	:	:	PUNCT	_	_	_	_	_	_
+23	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+24	une	un	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+25	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+26	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+27	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+28	lui	lui	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+29	annonce	annoncer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+30	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+31	dieu	dieu	NOUN	_	Number=Sing	_	_	_	_
+32	unique	unique	ADJ	_	Number=Sing	_	_	_	_
+33	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 1
+# sent_id = book1-ch4-p1-s3
+# text = l’autre est qu’elle s’adresse à tous les hommes et soit accessible à tous, sans repousser systématiquement aucune classe ni aucune race.
+1	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+2	autre	autre	PRON	_	Number=Sing|Person=3|PronType=Ind	_	_	_	_
+3	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+5	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+6	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+7	adresse	adresser	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	à	à	ADP	_	_	_	_	_	_
+9	tous	tout	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+10	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+12	et	et	CCONJ	_	_	_	_	_	_
+13	soit	être	AUX	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	accessible	accessible	ADJ	_	Number=Sing	_	_	_	_
+15	à	à	ADP	_	_	_	_	_	_
+16	tous	tout	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Ind	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	sans	sans	ADP	_	_	_	_	_	_
+19	repousser	repousser	VERB	_	VerbForm=Inf	_	_	_	_
+20	systématiquement	systématiquement	ADV	_	_	_	_	_	_
+21	aucune	aucun	DET	_	Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+22	classe	classe	NOUN	_	Number=Sing	_	_	_	_
+23	ni	ni	CCONJ	_	_	_	_	_	_
+24	aucune	aucun	DET	_	Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+25	race	race	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 1
+# sent_id = book1-ch4-p1-s4
+# text = Mais cette religion des premiers temps ne remplissait aucune de ces deux conditions.
+1	Mais	mais	CCONJ	_	_	_	_	_	_
+2	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+3	religion	religion	NOUN	_	Number=Sing	_	_	_	_
+4-5	des	_	_	_	_	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	premiers	premier	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+7	temps	temps	NOUN	_	_	_	_	_	_
+8	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+9	remplissait	remplir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+10	aucune	aucun	PRON	_	Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+11	de	de	ADP	_	_	_	_	_	_
+12	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+13	deux	deux	NUM	_	_	_	_	_	_
+14	conditions	condition	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 1
+# sent_id = book1-ch4-p1-s5
+# text = Non-seulement elle n’offrait pas à l’adoration des hommes un dieu unique, mais encore ses dieux n’acceptaient pas l’adoration de tous les hommes.
+1	Non-seulement	non-seulement	ADV	_	_	_	_	_	_
+2	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+4	offrait	offrir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+6	à	à	ADP	_	_	_	_	_	_
+7	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+8	adoration	adoration	NOUN	_	Number=Sing	_	_	_	_
+9-10	des	_	_	_	_	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+12	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	dieu	dieu	NOUN	_	Number=Sing	_	_	_	_
+14	unique	unique	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	mais	mais	CCONJ	_	_	_	_	_	_
+17	encore	encore	ADV	_	_	_	_	_	_
+18	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+19	dieux	dieu	NOUN	_	Number=Plur	_	_	_	_
+20	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+21	acceptaient	accepter	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+22	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+23	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+24	adoration	adoration	NOUN	_	Number=Sing	_	_	_	_
+25	de	de	ADP	_	_	_	_	_	_
+26	tous	tout	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+27	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+28	hommes	homme	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+29	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 1
+# sent_id = book1-ch4-p1-s6
+# text = Ils ne se présentaient pas comme étant les dieux du genre humain.
+1	Ils	eux	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+3	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+4	présentaient	présenter	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+6	comme	comme	SCONJ	_	_	_	_	_	_
+7	étant	être	AUX	_	VerbForm=Part	_	_	_	_
+8	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	dieux	dieu	NOUN	_	Number=Plur	_	_	_	_
+10-11	du	_	_	_	_	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+12	genre	genre	NOUN	_	Number=Sing	_	_	_	_
+13	humain	humain	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 1
+# sent_id = book1-ch4-p1-s7
+# text = Ils ne ressemblaient même pas à Brahma, qui était au moins le dieu de toute une grande caste, ni à Zeus Panhellénien, qui était celui de toute une nation.
+1	Ils	eux	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+3	ressemblaient	ressembler	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	même	même	ADV	_	_	_	_	_	_
+5	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+6	à	à	ADP	_	_	_	_	_	_
+7	Brahma	Brahma	PROPN	_	_	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+10	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+11-12	au	_	_	_	_	_	_	_	_
+11	à	à	ADP	_	ExtPos=ADV	_	_	_	_
+12	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	moins	moins	ADV	_	_	_	_	_	_
+14	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+15	dieu	dieu	NOUN	_	Number=Sing	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	toute	tout	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+18	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+19	grande	grand	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+20	caste	caste	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	ni	ni	CCONJ	_	_	_	_	_	_
+23	à	à	ADP	_	_	_	_	_	_
+24	Zeus	Zeus	PROPN	_	_	_	_	_	_
+25	Panhellénien	Panhellénien	PROPN	_	_	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	_	_	_	_	_	_
+27	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+28	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+29	celui	celui	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+30	de	de	ADP	_	_	_	_	_	_
+31	toute	tout	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+32	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+33	nation	nation	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+34	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 1
+# sent_id = book1-ch4-p1-s8
+# text = Dans cette religion primitive chaque dieu ne pouvait être adoré que par une famille.
+1	Dans	dans	ADP	_	_	_	_	_	_
+2	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+3	religion	religion	NOUN	_	Number=Sing	_	_	_	_
+4	primitive	primitif	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+5	chaque	chaque	DET	_	Number=Sing|PronType=Ind	_	_	_	_
+6	dieu	dieu	NOUN	_	Number=Sing	_	_	_	_
+7	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+8	pouvait	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+9	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+10	adoré	adorer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+11	que	que	ADV	_	Polarity=Neg	_	_	_	_
+12	par	par	ADP	_	_	_	_	_	_
+13	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	famille	famille	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 1
+# sent_id = book1-ch4-p1-s9
+# text = La religion était purement domestique.
+1	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	religion	religion	NOUN	_	Number=Sing	_	_	_	_
+3	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	purement	purement	ADV	_	_	_	_	_	_
+5	domestique	domestique	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+6	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = book1-ch4
+# par = 2
+# sent_id = book1-ch4-p2-s1
+# text = Il faut éclaircir ce point important ; car on ne comprendrait pas sans cela la relation très-étroite qu’il y a entre ces vieilles croyances et la constitution de la famille grecque et romaine.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	faut	falloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	éclaircir	éclaircir	VERB	_	VerbForm=Inf	_	_	_	_
+4	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+5	point	point	NOUN	_	Number=Sing	_	_	_	_
+6	important	important	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+7	;	;	PUNCT	_	_	_	_	_	_
+8	car	car	CCONJ	_	_	_	_	_	_
+9	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+10	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+11	comprendrait	comprendre	VERB	_	Mood=Cnd|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+13	sans	sans	ADP	_	_	_	_	_	_
+14	cela	cela	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+15	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+16	relation	relation	NOUN	_	Number=Sing	_	_	_	_
+17	très-étroite	très-étroit	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+18	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+19	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+20	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+21	a	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+22	entre	entre	ADP	_	_	_	_	_	_
+23	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+24	vieilles	vieux	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+25	croyances	croyance	NOUN	_	Number=Plur	_	_	_	_
+26	et	et	CCONJ	_	_	_	_	_	_
+27	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+28	constitution	constitution	NOUN	_	Number=Sing	_	_	_	_
+29	de	de	ADP	_	_	_	_	_	_
+30	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+31	famille	famille	NOUN	_	Number=Sing	_	_	_	_
+32	grecque	grec	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+33	et	et	CCONJ	_	_	_	_	_	_
+34	romaine	romain	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+35	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = book1-ch4
+# par = 3
+# sent_id = book1-ch4-p3-s1
+# text = Le culte des morts ne ressemblait en aucune manière à celui que les chrétiens ont pour les saints.
+1	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	culte	culte	NOUN	_	Number=Sing	_	_	_	_
+3-4	des	_	_	_	_	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	morts	mort	NOUN	_	Number=Plur	_	_	_	_
+6	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+7	ressemblait	ressembler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+8	en	en	ADP	_	_	_	_	_	_
+9	aucune	aucun	DET	_	Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+10	manière	manière	NOUN	_	Number=Sing	_	_	_	_
+11	à	à	ADP	_	_	_	_	_	_
+12	celui	celui	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+13	que	que	PRON	_	PronType=Rel	_	_	_	_
+14	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+15	chrétiens	chrétien	NOUN	_	Number=Plur	_	_	_	_
+16	ont	avoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	pour	pour	ADP	_	_	_	_	_	_
+18	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+19	saints	saint	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 3
+# sent_id = book1-ch4-p3-s2
+# text = Une des premières règles de ce culte était qu’il ne pouvait être rendu par chaque famille qu’aux morts qui lui appartenaient par le sang.
+1	Une	un	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2-3	des	_	_	_	_	_	_	_	_
+2	de	de	ADP	_	_	_	_	_	_
+3	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+4	premières	premier	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+5	règles	règle	NOUN	_	Number=Plur	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+8	culte	culte	NOUN	_	Number=Sing	_	_	_	_
+9	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+10	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+11	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+12	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+13	pouvait	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+14	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+15	rendu	rendre	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+16	par	par	ADP	_	_	_	_	_	_
+17	chaque	chaque	DET	_	Number=Sing|PronType=Ind	_	_	_	_
+18	famille	famille	NOUN	_	Number=Sing	_	_	_	_
+19	qu’	que	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+20-21	aux	_	_	_	_	_	_	_	_
+20	à	à	ADP	_	_	_	_	_	_
+21	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+22	morts	mort	NOUN	_	Number=Plur	_	_	_	_
+23	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+24	lui	lui	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+25	appartenaient	appartenir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+26	par	par	ADP	_	_	_	_	_	_
+27	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+28	sang	sang	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+29	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 3
+# sent_id = book1-ch4-p3-s3
+# text = Les funérailles ne pouvaient être religieusement accomplies que par le parent le plus proche.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	funérailles	funéraille	NOUN	_	Number=Plur	_	_	_	_
+3	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+4	pouvaient	pouvoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+6	religieusement	religieusement	ADV	_	_	_	_	_	_
+7	accomplies	accomplir	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+8	que	que	ADV	_	Polarity=Neg	_	_	_	_
+9	par	par	ADP	_	_	_	_	_	_
+10	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+11	parent	parent	NOUN	_	Number=Sing	_	_	_	_
+12	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	plus	plus	ADV	_	_	_	_	_	_
+14	proche	proche	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 3
+# sent_id = book1-ch4-p3-s4
+# text = Quant au repas funèbre qui se renouvelait ensuite à des époques déterminées, la famille seule avait le droit d’y assister, et tout étranger en était sévèrement exclu.
+1	Quant	quant	ADV	_	ExtPos=ADP	_	_	_	_
+2-3	au	_	_	_	_	_	_	_	_
+2	à	à	ADP	_	_	_	_	_	_
+3	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+4	repas	repas	NOUN	_	_	_	_	_	_
+5	funèbre	funèbre	ADJ	_	Number=Sing	_	_	_	_
+6	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+7	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+8	renouvelait	renouveler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+9	ensuite	ensuite	ADV	_	_	_	_	_	_
+10	à	à	ADP	_	_	_	_	_	_
+11-12	des	_	_	_	_	_	_	_	_
+11	de	de	ADP	_	_	_	_	_	_
+12	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+13	époques	époque	NOUN	_	Number=Plur	_	_	_	_
+14	déterminées	déterminer	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+17	famille	famille	NOUN	_	Number=Sing	_	_	_	_
+18	seule	seul	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+19	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+20	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+21	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+22	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+23	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+24	assister	assister	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	et	et	CCONJ	_	_	_	_	_	_
+27	tout	tout	DET	_	Gender=Masc|Number=Sing|PronType=Ind	_	_	_	_
+28	étranger	étranger	NOUN	_	Number=Sing	_	_	_	_
+29	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+30	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+31	sévèrement	sévèrement	ADV	_	_	_	_	_	_
+32	exclu	exclure	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+33	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 3
+# sent_id = book1-ch4-p3-s5
+# text = On croyait que le mort n’acceptait l’offrande que de la main des siens ;
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	croyait	croire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	que	que	SCONJ	_	_	_	_	_	_
+4	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	mort	mort	NOUN	_	Number=Sing	_	_	_	_
+6	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+7	acceptait	accepter	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+8	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+9	offrande	offrande	NOUN	_	Number=Sing	_	_	_	_
+10	que	que	ADV	_	Polarity=Neg	_	_	_	_
+11	de	de	ADP	_	_	_	_	_	_
+12	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	main	main	NOUN	_	Number=Sing	_	_	_	_
+14-15	des	_	_	_	_	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+16	siens	sien	PRON	_	Gender=Masc|Number=Plur	_	_	_	_
+17	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 3
+# sent_id = book1-ch4-p3-s6
+# text = il ne voulait de culte que de ses descendants.
+1	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+3	voulait	vouloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	de	un	DET	_	Definite=Ind|Number=Sing|PronType=Art	_	_	_	_
+5	culte	culte	NOUN	_	Number=Sing	_	_	_	_
+6	que	que	ADV	_	Polarity=Neg	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+9	descendants	descendant	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 3
+# sent_id = book1-ch4-p3-s7
+# text = La présence d’un homme qui n’était pas de la famille, troublait le repos des mânes.
+1	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	présence	présence	NOUN	_	Number=Sing	_	_	_	_
+3	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+4	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	homme	homme	NOUN	_	Number=Sing	_	_	_	_
+6	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+7	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+8	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+9	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+12	famille	famille	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	troublait	troubler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+15	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+16	repos	repos	NOUN	_	_	_	_	_	_
+17-18	des	_	_	_	_	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+19	mânes	mâne	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 3
+# sent_id = book1-ch4-p3-s8
+# text = Aussi la loi interdisait-elle à l’étranger d’approcher d’un tombeau.
+1	Aussi	aussi	ADV	_	_	_	_	_	_
+2	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+3	loi	loi	NOUN	_	Number=Sing	_	_	_	_
+4	interdisait	interdire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+5	-elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+6	à	à	ADP	_	_	_	_	_	_
+7	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+8	étranger	étranger	NOUN	_	Number=Sing	_	_	_	_
+9	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+10	approcher	approcher	VERB	_	VerbForm=Inf	_	_	_	_
+11	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+12	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	tombeau	tombeau	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 3
+# sent_id = book1-ch4-p3-s9
+# text = Toucher du pied, même par mégarde, une sépulture, était un acte impie, pour lequel il fallait apaiser le mort et se purifier soi-même.
+1	Toucher	toucher	VERB	_	VerbForm=Inf	_	_	_	_
+2-3	du	_	_	_	_	_	_	_	_
+2	de	de	ADP	_	_	_	_	_	_
+3	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+4	pied	pied	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	même	même	ADV	_	_	_	_	_	_
+7	par	par	ADP	_	_	_	_	_	_
+8	mégarde	mégarde	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	sépulture	sépulture	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+14	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+15	acte	acte	NOUN	_	Number=Sing	_	_	_	_
+16	impie	impie	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	pour	pour	ADP	_	_	_	_	_	_
+19	lequel	lequel	PRON	_	Gender=Masc|Number=Sing|PronType=Rel	_	_	_	_
+20	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+21	fallait	falloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+22	apaiser	apaiser	VERB	_	VerbForm=Inf	_	_	_	_
+23	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+24	mort	mort	NOUN	_	Number=Sing	_	_	_	_
+25	et	et	CCONJ	_	_	_	_	_	_
+26	se	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+27	purifier	purifier	VERB	_	VerbForm=Inf	_	_	_	_
+28	soi-même	soi-même	PRON	_	Emph=Yes|Gender=Masc|Number=Sing|Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+29	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 3
+# sent_id = book1-ch4-p3-s10
+# text = Le mot par lequel les anciens désignaient le culte des morts est significatif ; les Grecs disaient πατριάζειν (πατὴρ), les Latins disaient parentare.
+1	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	mot	mot	NOUN	_	Number=Sing	_	_	_	_
+3	par	par	ADP	_	_	_	_	_	_
+4	lequel	lequel	PRON	_	Gender=Masc|Number=Sing|PronType=Rel	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	anciens	ancien	NOUN	_	Number=Plur	_	_	_	_
+7	désignaient	désigner	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+8	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	culte	culte	NOUN	_	Number=Sing	_	_	_	_
+10-11	des	_	_	_	_	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	morts	mort	NOUN	_	Number=Plur	_	_	_	_
+13	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	significatif	significatif	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+15	;	;	PUNCT	_	_	_	_	_	_
+16	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+17	Grecs	grec	NOUN	_	Number=Plur	_	_	_	_
+18	disaient	dire	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+19	πατριάζειν	πατριάζειν	X	_	_	_	_	_	_
+20	(	(	PUNCT	_	_	_	_	_	SpaceAfter=No
+21	πατὴρ	πατὴρ	X	_	_	_	_	_	SpaceAfter=No
+22	)	)	PUNCT	_	_	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+25	Latins	latin	NOUN	_	Number=Plur	_	_	_	_
+26	disaient	dire	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+27	parentare	parentare	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+28	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 3
+# sent_id = book1-ch4-p3-s11
+# text = C’est que la prière et l’offrande n’étaient adressées par chacun qu’à ses pères.
+1	C’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+2	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	que	que	SCONJ	_	_	_	_	_	_
+4	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	prière	prière	NOUN	_	Number=Sing	_	_	_	_
+6	et	et	CCONJ	_	_	_	_	_	_
+7	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+8	offrande	offrande	NOUN	_	Number=Sing	_	_	_	_
+9	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+10	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+11	adressées	adresser	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+12	par	par	ADP	_	_	_	_	_	_
+13	chacun	chacun	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+14	qu’	que	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+15	à	à	ADP	_	_	_	_	_	_
+16	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+17	pères	père	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 3
+# sent_id = book1-ch4-p3-s12
+# text = Le culte des morts était uniquement le culte des ancêtres.
+1	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	culte	culte	NOUN	_	Number=Sing	_	_	_	_
+3-4	des	_	_	_	_	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	morts	mort	NOUN	_	Number=Plur	_	_	_	_
+6	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+7	uniquement	uniquement	ADV	_	_	_	_	_	_
+8	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	culte	culte	NOUN	_	Number=Sing	_	_	_	_
+10-11	des	_	_	_	_	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	ancêtres	ancêtre	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 3
+# sent_id = book1-ch4-p3-s13
+# text = Lucien, tout en se moquant des opinions du vulgaire, nous les explique nettement quand il dit : « Le mort qui n’a pas laissé de fils ne reçoit pas d’offrandes, et il est exposé à une faim perpétuelle.
+1	Lucien	Lucien	PROPN	_	_	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	tout	tout	ADV	_	_	_	_	_	_
+4	en	en	ADP	_	_	_	_	_	_
+5	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+6	moquant	moquer	VERB	_	VerbForm=Part	_	_	_	_
+7-8	des	_	_	_	_	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	opinions	opinion	NOUN	_	Number=Plur	_	_	_	_
+10-11	du	_	_	_	_	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+12	vulgaire	vulgaire	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	nous	nous	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+15	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+16	explique	expliquer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	nettement	nettement	ADV	_	_	_	_	_	_
+18	quand	quand	SCONJ	_	_	_	_	_	_
+19	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+20	dit	dire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+21	:	:	PUNCT	_	_	_	_	_	_
+22	«	«	PUNCT	_	_	_	_	_	_
+23	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+24	mort	mort	NOUN	_	Number=Sing	_	_	_	_
+25	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+26	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+27	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+28	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+29	laissé	laisser	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+30	de	un	DET	_	Definite=Ind|Number=Sing|PronType=Art	_	_	_	_
+31	fils	fils	NOUN	_	_	_	_	_	_
+32	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+33	reçoit	recevoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+34	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+35	d’	un	DET	_	Definite=Ind|Number=Plur|PronType=Art	_	_	_	SpaceAfter=No
+36	offrandes	offrande	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+37	,	,	PUNCT	_	_	_	_	_	_
+38	et	et	CCONJ	_	_	_	_	_	_
+39	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+40	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+41	exposé	exposer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+42	à	à	ADP	_	_	_	_	_	_
+43	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+44	faim	faim	NOUN	_	Number=Sing	_	_	_	_
+45	perpétuelle	perpétuel	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+46	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 3
+# sent_id = book1-ch4-p3-s14
+# text = »
+1	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = book1-ch4
+# par = 4
+# sent_id = book1-ch4-p4-s1
+# text = Dans l’Inde comme en Grèce, l’offrande ne pouvait être faite à un mort que par ceux qui descendaient de lui.
+1	Dans	dans	ADP	_	_	_	_	_	_
+2	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+3	Inde	Inde	PROPN	_	Number=Sing	_	_	_	_
+4	comme	comme	CCONJ	_	_	_	_	_	_
+5	en	en	ADP	_	_	_	_	_	_
+6	Grèce	Grèce	PROPN	_	_	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+9	offrande	offrande	NOUN	_	Number=Sing	_	_	_	_
+10	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+11	pouvait	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+12	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+13	faite	faire	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+14	à	à	ADP	_	_	_	_	_	_
+15	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+16	mort	mort	NOUN	_	Number=Sing	_	_	_	_
+17	que	que	ADV	_	Polarity=Neg	_	_	_	_
+18	par	par	ADP	_	_	_	_	_	_
+19	ceux	celui	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Dem	_	_	_	_
+20	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+21	descendaient	descendre	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+22	de	de	ADP	_	_	_	_	_	_
+23	lui	lui	PRON	_	Emph=Yes|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 4
+# sent_id = book1-ch4-p4-s2
+# text = La loi des Hindous, comme la loi athénienne, défendaient d’admettre un étranger, fût-ce un ami, au repas funèbre.
+1	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	loi	loi	NOUN	_	Number=Sing	_	_	_	_
+3-4	des	_	_	_	_	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	Hindous	Hindous	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	comme	comme	ADP	_	_	_	_	_	_
+8	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	loi	loi	NOUN	_	Number=Sing	_	_	_	_
+10	athénienne	athénien	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	défendaient	défendre	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+13	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+14	admettre	admettre	VERB	_	VerbForm=Inf	_	_	_	_
+15	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+16	étranger	étranger	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	fût	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+19	-ce	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+20	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+21	ami	ami	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23-24	au	_	_	_	_	_	_	_	_
+23	à	à	ADP	_	_	_	_	_	_
+24	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+25	repas	repas	NOUN	_	_	_	_	_	_
+26	funèbre	funèbre	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 4
+# sent_id = book1-ch4-p4-s3
+# text = Il était si nécessaire que ces repas fussent offerts par les descendants du mort, et non par d’autres, que l’on supposait que les mânes, dans leur séjour, prononçaient souvent ce vœu : « Puisse-t-il naître successivement de notre lignée des fils qui nous offrent dans toute la suite des temps le riz bouilli dans du lait, le miel, et le beurre clarifié.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	si	si	ADV	_	_	_	_	_	_
+4	nécessaire	nécessaire	ADJ	_	Number=Sing	_	_	_	_
+5	que	que	SCONJ	_	_	_	_	_	_
+6	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+7	repas	repas	NOUN	_	_	_	_	_	_
+8	fussent	être	AUX	_	Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	offerts	offrir	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+10	par	par	ADP	_	_	_	_	_	_
+11	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	descendants	descendant	NOUN	_	Number=Plur	_	_	_	_
+13-14	du	_	_	_	_	_	_	_	_
+13	de	de	ADP	_	_	_	_	_	_
+14	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+15	mort	mort	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	et	et	CCONJ	_	_	_	_	_	_
+18	non	non	ADV	_	Polarity=Neg	_	_	_	_
+19	par	par	ADP	_	_	_	_	_	_
+20	d’	un	DET	_	Definite=Ind|PronType=Art	_	_	_	SpaceAfter=No
+21	autres	autre	PRON	_	Number=Plur|Person=3|PronType=Ind	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	que	que	SCONJ	_	_	_	_	_	_
+24	l’on	on	PRON	_	Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+25	supposait	supposer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+26	que	que	SCONJ	_	_	_	_	_	_
+27	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+28	mânes	mâne	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	_	_	_	_	_	_
+30	dans	dans	ADP	_	_	_	_	_	_
+31	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+32	séjour	séjour	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+33	,	,	PUNCT	_	_	_	_	_	_
+34	prononçaient	prononçer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+35	souvent	souvent	ADV	_	_	_	_	_	_
+36	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+37	vœu	vœu	NOUN	_	Number=Sing	_	_	_	_
+38	:	:	PUNCT	_	_	_	_	_	_
+39	«	«	PUNCT	_	_	_	_	_	_
+40	Puisse	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+41	-t-il	lui	PRON	_	Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+42	naître	naître	VERB	_	VerbForm=Inf	_	_	_	_
+43	successivement	successivement	ADV	_	_	_	_	_	_
+44	de	de	ADP	_	_	_	_	_	_
+45	notre	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	_
+46	lignée	lignée	NOUN	_	Number=Sing	_	_	_	_
+47-48	des	_	_	_	_	_	_	_	_
+47	de	de	ADP	_	_	_	_	_	_
+48	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+49	fils	fils	NOUN	_	_	_	_	_	_
+50	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+51	nous	nous	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+52	offrent	offrir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+53	dans	dans	ADP	_	_	_	_	_	_
+54	toute	tout	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+55	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+56	suite	suite	NOUN	_	Number=Sing	_	_	_	_
+57-58	des	_	_	_	_	_	_	_	_
+57	de	de	ADP	_	_	_	_	_	_
+58	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+59	temps	temps	NOUN	_	_	_	_	_	_
+60	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+61	riz	riz	NOUN	_	_	_	_	_	_
+62	bouilli	bouillir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+63	dans	dans	ADP	_	_	_	_	_	_
+64-65	du	_	_	_	_	_	_	_	_
+64	de	de	ADP	_	ExtPos=DET	_	_	_	_
+65	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+66	lait	lait	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+67	,	,	PUNCT	_	_	_	_	_	_
+68	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+69	miel	miel	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+70	,	,	PUNCT	_	_	_	_	_	_
+71	et	et	CCONJ	_	_	_	_	_	_
+72	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+73	beurre	beurre	NOUN	_	Number=Sing	_	_	_	_
+74	clarifié	clarifier	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+75	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 4
+# sent_id = book1-ch4-p4-s4
+# text = »
+1	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = book1-ch4
+# par = 5
+# sent_id = book1-ch4-p5-s1
+# text = Il suivait de là qu’en Grèce et à Rome comme dans l’Inde, le fils avait le devoir de faire les libations et les sacrifices aux mânes de son père et de tous ses aïeux.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	suivait	suivre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	là	là	ADV	_	_	_	_	_	_
+5	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+6	en	en	ADP	_	_	_	_	_	_
+7	Grèce	Grèce	PROPN	_	_	_	_	_	_
+8	et	et	CCONJ	_	_	_	_	_	_
+9	à	à	ADP	_	_	_	_	_	_
+10	Rome	Rome	PROPN	_	_	_	_	_	_
+11	comme	comme	SCONJ	_	_	_	_	_	_
+12	dans	dans	ADP	_	_	_	_	_	_
+13	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+14	Inde	Inde	PROPN	_	Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+17	fils	fils	NOUN	_	_	_	_	_	_
+18	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+19	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+20	devoir	devoir	NOUN	_	Number=Sing	_	_	_	_
+21	de	de	ADP	_	_	_	_	_	_
+22	faire	faire	VERB	_	VerbForm=Inf	_	_	_	_
+23	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+24	libations	libation	NOUN	_	Number=Plur	_	_	_	_
+25	et	et	CCONJ	_	_	_	_	_	_
+26	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+27	sacrifices	sacrifice	NOUN	_	Number=Plur	_	_	_	_
+28-29	aux	_	_	_	_	_	_	_	_
+28	à	à	ADP	_	_	_	_	_	_
+29	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+30	mânes	mâne	NOUN	_	Number=Plur	_	_	_	_
+31	de	de	ADP	_	_	_	_	_	_
+32	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+33	père	père	NOUN	_	Number=Sing	_	_	_	_
+34	et	et	CCONJ	_	_	_	_	_	_
+35	de	de	ADP	_	_	_	_	_	_
+36	tous	tout	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+37	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+38	aïeux	aïeux	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+39	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 5
+# sent_id = book1-ch4-p5-s2
+# text = Manquer à ce devoir était l’impiété la plus grave qu’on pût commettre, puisque l’interruption de ce culte faisait déchoir les morts et anéantissait leur bonheur.
+1	Manquer	manquer	VERB	_	VerbForm=Inf	_	_	_	_
+2	à	à	ADP	_	_	_	_	_	_
+3	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+4	devoir	devoir	NOUN	_	Number=Sing	_	_	_	_
+5	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+6	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+7	impiété	impiété	NOUN	_	Number=Sing	_	_	_	_
+8	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	plus	plus	ADV	_	_	_	_	_	_
+10	grave	grave	ADJ	_	Number=Sing	_	_	_	_
+11	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+12	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+13	pût	poûvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+14	commettre	commettre	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	puisque	puisque	SCONJ	_	_	_	_	_	_
+17	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+18	interruption	interruption	NOUN	_	Number=Sing	_	_	_	_
+19	de	de	ADP	_	_	_	_	_	_
+20	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+21	culte	culte	NOUN	_	Number=Sing	_	_	_	_
+22	faisait	faire	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+23	déchoir	déchoir	VERB	_	VerbForm=Inf	_	_	_	_
+24	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+25	morts	mort	NOUN	_	Number=Plur	_	_	_	_
+26	et	et	CCONJ	_	_	_	_	_	_
+27	anéantissait	anéantir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+28	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+29	bonheur	bonheur	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 5
+# sent_id = book1-ch4-p5-s3
+# text = Cette négligence n’était pas moins qu’un véritable parricide multiplié autant de fois qu’il y avait d’ancêtres dans la famille.
+1	Cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+2	négligence	négligence	NOUN	_	Number=Sing	_	_	_	_
+3	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+4	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+6	moins	moins	ADV	_	_	_	_	_	_
+7	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+8	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	véritable	véritable	ADJ	_	Number=Sing	_	_	_	_
+10	parricide	parricide	NOUN	_	Number=Sing	_	_	_	_
+11	multiplié	multiplier	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+12	autant	autant	ADV	_	ExtPos=PRON	_	_	_	_
+13	de	de	ADP	_	_	_	_	_	_
+14	fois	fois	NOUN	_	_	_	_	_	_
+15	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+16	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+17	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+18	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+19	d’	un	DET	_	Definite=Ind|Number=Plur|PronType=Art	_	_	_	SpaceAfter=No
+20	ancêtres	ancêtre	NOUN	_	Number=Plur	_	_	_	_
+21	dans	dans	ADP	_	_	_	_	_	_
+22	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+23	famille	famille	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = book1-ch4
+# par = 6
+# sent_id = book1-ch4-p6-s1
+# text = Si au contraire les sacrifices étaient toujours accomplis suivant les rites, si les aliments étaient portés sur le tombeau aux jours fixés, alors l’ancêtre devenait un dieu protecteur.
+1	Si	si	SCONJ	_	_	_	_	_	_
+2-3	au	_	_	_	_	_	_	_	_
+2	à	à	ADP	_	ExtPos=ADV	_	_	_	_
+3	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+4	contraire	contraire	NOUN	_	Number=Sing	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	sacrifices	sacrifice	NOUN	_	Number=Plur	_	_	_	_
+7	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+8	toujours	toujours	ADV	_	_	_	_	_	_
+9	accomplis	accomplir	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+10	suivant	suivant	ADP	_	_	_	_	_	_
+11	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	rites	rite	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	si	si	SCONJ	_	_	_	_	_	_
+15	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+16	aliments	aliment	NOUN	_	Number=Plur	_	_	_	_
+17	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+18	portés	porter	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+19	sur	sur	ADP	_	_	_	_	_	_
+20	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+21	tombeau	tombeau	NOUN	_	Number=Sing	_	_	_	_
+22-23	aux	_	_	_	_	_	_	_	_
+22	à	à	ADP	_	_	_	_	_	_
+23	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+24	jours	jour	NOUN	_	Number=Plur	_	_	_	_
+25	fixés	fixer	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	_	_	_	_	_	_
+27	alors	alors	ADV	_	_	_	_	_	_
+28	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+29	ancêtre	ancêtre	NOUN	_	Number=Sing	_	_	_	_
+30	devenait	devenir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+31	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+32	dieu	dieu	NOUN	_	Number=Sing	_	_	_	_
+33	protecteur	protecteur	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+34	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 6
+# sent_id = book1-ch4-p6-s2
+# text = Hostile à tous ceux qui ne descendaient pas de lui, les repoussant de son tombeau, les frappant de maladie s’ils approchaient, pour les siens il était bon et secourable.
+1	Hostile	hostile	ADJ	_	Number=Sing	_	_	_	_
+2	à	à	ADP	_	_	_	_	_	_
+3	tous	tout	ADJ	_	Gender=Masc|Number=Plur|PronType=Ind	_	_	_	_
+4	ceux	celui	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Dem	_	_	_	_
+5	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+6	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+7	descendaient	descendre	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+8	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	lui	lui	PRON	_	Emph=Yes|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+13	repoussant	repousser	VERB	_	VerbForm=Part	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+16	tombeau	tombeau	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+19	frappant	frapper	VERB	_	VerbForm=Part	_	_	_	_
+20	de	de	ADP	_	_	_	_	_	_
+21	maladie	maladie	NOUN	_	Number=Sing	_	_	_	_
+22	s’	si	SCONJ	_	_	_	_	_	SpaceAfter=No
+23	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+24	approchaient	approcher	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	pour	pour	ADP	_	_	_	_	_	_
+27	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+28	siens	sien	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+29	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+30	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+31	bon	bon	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+32	et	et	CCONJ	_	_	_	_	_	_
+33	secourable	secourable	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+34	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = book1-ch4
+# par = 7
+# sent_id = book1-ch4-p7-s1
+# text = Il y avait un échange perpétuel de bons offices entre les vivants et les morts de chaque famille.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+3	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	échange	échange	NOUN	_	Number=Sing	_	_	_	_
+6	perpétuel	perpétuel	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	bons	bon	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+9	offices	office	NOUN	_	Number=Plur	_	_	_	_
+10	entre	entre	ADP	_	_	_	_	_	_
+11	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	vivants	vivant	NOUN	_	Number=Plur	_	_	_	_
+13	et	et	CCONJ	_	_	_	_	_	_
+14	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+15	morts	mort	NOUN	_	Number=Plur	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	chaque	chaque	DET	_	Number=Sing|PronType=Ind	_	_	_	_
+18	famille	famille	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 7
+# sent_id = book1-ch4-p7-s2
+# text = L’ancêtre recevait de ses descendants la série des repas funèbres, c’est-à-dire les seules jouissances qu’il pût avoir dans sa seconde vie.
+1	L’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+2	ancêtre	ancêtre	NOUN	_	Number=Sing	_	_	_	_
+3	recevait	recevoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+6	descendants	descendant	NOUN	_	Number=Plur	_	_	_	_
+7	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	série	série	NOUN	_	Number=Sing	_	_	_	_
+9-10	des	_	_	_	_	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	repas	repas	NOUN	_	_	_	_	_	_
+12	funèbres	funèbre	ADJ	_	Number=Plur	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	c’est-à-dire	c'est-à-dire	CCONJ	_	_	_	_	_	_
+15	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+16	seules	seul	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+17	jouissances	jouissance	NOUN	_	Number=Plur	_	_	_	_
+18	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+19	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+20	pût	poûvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+21	avoir	avoir	VERB	_	VerbForm=Inf	_	_	_	_
+22	dans	dans	ADP	_	_	_	_	_	_
+23	sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+24	seconde	second	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+25	vie	vie	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 7
+# sent_id = book1-ch4-p7-s3
+# text = Le descendant recevait de l’ancêtre l’aide et la force dont il avait besoin dans celle-ci.
+1	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	descendant	descendant	NOUN	_	Number=Sing	_	_	_	_
+3	recevait	recevoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+6	ancêtre	ancêtre	NOUN	_	Number=Sing	_	_	_	_
+7	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+8	aide	aide	NOUN	_	Number=Sing	_	_	_	_
+9	et	et	CCONJ	_	_	_	_	_	_
+10	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	force	force	NOUN	_	Number=Sing	_	_	_	_
+12	dont	dont	PRON	_	PronType=Rel	_	_	_	_
+13	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+14	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+15	besoin	besoin	NOUN	_	Number=Sing	_	_	_	_
+16	dans	dans	ADP	_	_	_	_	_	_
+17	celle-ci	celui-ci	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 7
+# sent_id = book1-ch4-p7-s4
+# text = Le vivant ne pouvait se passer du mort, ni le mort du vivant.
+1	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	vivant	vivant	NOUN	_	Number=Sing	_	_	_	_
+3	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+4	pouvait	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+6	passer	passer	VERB	_	VerbForm=Inf	_	_	_	_
+7-8	du	_	_	_	_	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	mort	mort	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	ni	ni	CCONJ	_	_	_	_	_	_
+12	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	mort	mort	NOUN	_	Number=Sing	_	_	_	_
+14-15	du	_	_	_	_	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+16	vivant	vivant	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 7
+# sent_id = book1-ch4-p7-s5
+# text = Par là un lien puissant s’établissait entre toutes les générations d’une même famille et en faisait un corps éternellement inséparable.
+1	Par	par	ADP	_	_	_	_	_	_
+2	là	là	ADV	_	_	_	_	_	_
+3	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+4	lien	lien	NOUN	_	Number=Sing	_	_	_	_
+5	puissant	puissant	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+6	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+7	établissait	établir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+8	entre	entre	ADP	_	_	_	_	_	_
+9	toutes	tout	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+10	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	générations	génération	NOUN	_	Number=Plur	_	_	_	_
+12	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+13	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	même	même	ADJ	_	Number=Sing	_	_	_	_
+15	famille	famille	NOUN	_	Number=Sing	_	_	_	_
+16	et	et	CCONJ	_	_	_	_	_	_
+17	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+18	faisait	faire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+19	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+20	corps	corps	NOUN	_	_	_	_	_	_
+21	éternellement	éternellement	ADV	_	_	_	_	_	_
+22	inséparable	inséparable	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = book1-ch4
+# par = 8
+# sent_id = book1-ch4-p8-s1
+# text = Chaque famille avait son tombeau, où ses morts venaient reposer l’un après l’autre, toujours ensemble.
+1	Chaque	chaque	DET	_	Number=Sing|PronType=Ind	_	_	_	_
+2	famille	famille	NOUN	_	Number=Sing	_	_	_	_
+3	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+5	tombeau	tombeau	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	où	où	PRON	_	PronType=Rel	_	_	_	_
+8	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+9	morts	mort	NOUN	_	Number=Plur	_	_	_	_
+10	venaient	venir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+11	reposer	reposer	VERB	_	VerbForm=Inf	_	_	_	_
+12	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+13	un	un	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+14	après	après	ADP	_	_	_	_	_	_
+15	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+16	autre	autre	PRON	_	Number=Sing|Person=3|PronType=Ind	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	toujours	toujours	ADV	_	_	_	_	_	_
+19	ensemble	ensemble	ADV	_	_	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 8
+# sent_id = book1-ch4-p8-s2
+# text = Ce tombeau était ordinairement voisin de la maison, non loin de la porte, « afin, dit un ancien, que les fils, en entrant ou en sortant de leur demeure, rencontrassent chaque fois leurs pères, et chaque fois leur adressassent une invocation.
+1	Ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+2	tombeau	tombeau	NOUN	_	Number=Sing	_	_	_	_
+3	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	ordinairement	ordinairement	ADV	_	_	_	_	_	_
+5	voisin	voisin	NOUN	_	Number=Sing	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	maison	maison	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	non	non	ADV	_	Polarity=Neg	_	_	_	_
+11	loin	loin	ADV	_	_	_	_	_	_
+12	de	de	ADP	_	_	_	_	_	_
+13	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	porte	porte	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	«	«	PUNCT	_	_	_	_	_	_
+17	afin	afin	ADV	_	_	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	dit	dire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+20	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+21	ancien	ancien	NOUN	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	que	que	SCONJ	_	_	_	_	_	_
+24	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+25	fils	fils	NOUN	_	_	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	_	_	_	_	_	_
+27	en	en	ADP	_	_	_	_	_	_
+28	entrant	entrer	VERB	_	VerbForm=Part	_	_	_	_
+29	ou	ou	CCONJ	_	_	_	_	_	_
+30	en	en	ADP	_	_	_	_	_	_
+31	sortant	sortir	VERB	_	VerbForm=Part	_	_	_	_
+32	de	de	ADP	_	_	_	_	_	_
+33	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+34	demeure	demeure	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+35	,	,	PUNCT	_	_	_	_	_	_
+36	rencontrassent	rencontrer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+37	chaque	chaque	DET	_	Number=Sing|PronType=Ind	_	_	_	_
+38	fois	fois	NOUN	_	_	_	_	_	_
+39	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+40	pères	père	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+41	,	,	PUNCT	_	_	_	_	_	_
+42	et	et	CCONJ	_	_	_	_	_	_
+43	chaque	chaque	DET	_	Number=Sing|PronType=Ind	_	_	_	_
+44	fois	fois	NOUN	_	_	_	_	_	_
+45	leur	eux	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+46	adressassent	adresser	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+47	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+48	invocation	invocation	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+49	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 8
+# sent_id = book1-ch4-p8-s3
+# text = » Ainsi l’ancêtre restait au milieu des siens ; invisible, mais toujours présent, il continuait à faire partie de la famille et à en être le père.
+1	»	»	PUNCT	_	_	_	_	_	_
+2	Ainsi	ainsi	ADV	_	_	_	_	_	_
+3	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+4	ancêtre	ancêtre	NOUN	_	Number=Sing	_	_	_	_
+5	restait	rester	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+6-7	au	_	_	_	_	_	_	_	_
+6	à	à	ADP	_	_	_	_	_	_
+7	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	milieu	milieu	NOUN	_	Number=Sing	_	_	_	_
+9-10	des	_	_	_	_	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	siens	sien	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+12	;	;	PUNCT	_	_	_	_	_	_
+13	invisible	invisible	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	mais	mais	CCONJ	_	_	_	_	_	_
+16	toujours	toujours	ADV	_	_	_	_	_	_
+17	présent	présent	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+20	continuait	continuer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+21	à	à	ADP	_	_	_	_	_	_
+22	faire	faire	VERB	_	VerbForm=Inf	_	_	_	_
+23	partie	partie	NOUN	_	Number=Sing	_	_	_	_
+24	de	de	ADP	_	_	_	_	_	_
+25	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+26	famille	famille	NOUN	_	Number=Sing	_	_	_	_
+27	et	et	CCONJ	_	_	_	_	_	_
+28	à	à	ADP	_	_	_	_	_	_
+29	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+30	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+31	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+32	père	père	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+33	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 8
+# sent_id = book1-ch4-p8-s4
+# text = Lui immortel, lui heureux, lui divin, il s’intéressait à ce qu’il avait laissé de mortel sur la terre ; il en savait les besoins, il en soutenait la faiblesse.
+1	Lui	lui	PRON	_	Emph=Yes|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	immortel	immortel	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	lui	lui	PRON	_	Emph=Yes|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+5	heureux	heureux	ADJ	_	Gender=Masc	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	lui	lui	PRON	_	Emph=Yes|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+8	divin	divin	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+11	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+12	intéressait	intéresser	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+13	à	à	ADP	_	_	_	_	_	_
+14	ce	ce	PRON	_	Gender=Masc|Person=3|PronType=Dem	_	_	_	_
+15	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+16	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+17	avait	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+18	laissé	laisser	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+19	de	de	ADP	_	_	_	_	_	_
+20	mortel	mortel	NOUN	_	Gender=Masc|Number=Sing	_	_	_	_
+21	sur	sur	ADP	_	_	_	_	_	_
+22	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+23	terre	terre	NOUN	_	Number=Sing	_	_	_	_
+24	;	;	PUNCT	_	_	_	_	_	_
+25	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+26	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+27	savait	savoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+28	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+29	besoins	besoin	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	_	_	_	_	_	_
+31	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+32	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+33	soutenait	soutenir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+34	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+35	faiblesse	faiblesse	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+36	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 8
+# sent_id = book1-ch4-p8-s5
+# text = Et celui qui vivait encore, qui travaillait, qui, selon l’expression antique, ne s’était pas encore acquitté de l’existence, celui-là avait près de lui ses guides et ses appuis ;
+1	Et	et	CCONJ	_	_	_	_	_	_
+2	celui	celui	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+3	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+4	vivait	vivre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	encore	encore	ADV	_	_	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+8	travaillait	travailler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	qui	qui	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	selon	selon	ADP	_	_	_	_	_	_
+13	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+14	expression	expression	NOUN	_	Number=Sing	_	_	_	_
+15	antique	antique	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+18	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+19	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+20	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+21	encore	encore	ADV	_	_	_	_	_	_
+22	acquitté	acquitter	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+23	de	de	ADP	_	_	_	_	_	_
+24	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+25	existence	existence	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	_	_	_	_	_	_
+27	celui-là	celui-là	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+28	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+29	près	près	ADV	_	_	_	_	_	_
+30	de	de	ADP	_	_	_	_	_	_
+31	lui	lui	PRON	_	Emph=Yes|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+32	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+33	guides	guide	NOUN	_	Number=Plur	_	_	_	_
+34	et	et	CCONJ	_	_	_	_	_	_
+35	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+36	appuis	appui	NOUN	_	Number=Plur	_	_	_	_
+37	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 8
+# sent_id = book1-ch4-p8-s6
+# text = c’étaient ses pères.
+1	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+2	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+4	pères	père	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 8
+# sent_id = book1-ch4-p8-s7
+# text = Au milieu des difficultés, il invoquait leur antique sagesse ; dans le chagrin il leur demandait une consolation, dans le danger un soutien, après une faute son pardon.
+1-2	Au	_	_	_	_	_	_	_	_
+1	À	à	ADP	_	_	_	_	_	_
+2	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+3	milieu	milieu	NOUN	_	Number=Sing	_	_	_	_
+4-5	des	_	_	_	_	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	difficultés	difficulté	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+9	invoquait	invoquer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+10	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+11	antique	antique	ADJ	_	Number=Sing	_	_	_	_
+12	sagesse	sagesse	NOUN	_	Number=Sing	_	_	_	_
+13	;	;	PUNCT	_	_	_	_	_	_
+14	dans	dans	ADP	_	_	_	_	_	_
+15	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+16	chagrin	chagrin	NOUN	_	Number=Sing	_	_	_	_
+17	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+18	leur	eux	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+19	demandait	demander	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+20	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+21	consolation	consolation	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	dans	dans	ADP	_	_	_	_	_	_
+24	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+25	danger	danger	NOUN	_	Number=Sing	_	_	_	_
+26	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+27	soutien	soutien	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	_	_	_	_	_	_
+29	après	après	ADP	_	_	_	_	_	_
+30	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+31	faute	faute	NOUN	_	Number=Sing	_	_	_	_
+32	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+33	pardon	pardon	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+34	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = book1-ch4
+# par = 9
+# sent_id = book1-ch4-p9-s1
+# text = Assurément nous avons beaucoup de peine aujourd’hui à comprendre que l’homme pût adorer son père ou son ancêtre.
+1	Assurément	assurément	ADV	_	_	_	_	_	_
+2	nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+3	avons	avoir	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	beaucoup	beaucoup	ADV	_	ExtPos=PRON	_	_	_	_
+5	de	de	ADP	_	_	_	_	_	_
+6	peine	peine	NOUN	_	Number=Sing	_	_	_	_
+7	aujourd’hui	aujourd'hui	ADV	_	_	_	_	_	_
+8	à	à	ADP	_	_	_	_	_	_
+9	comprendre	comprendre	VERB	_	VerbForm=Inf	_	_	_	_
+10	que	que	SCONJ	_	_	_	_	_	_
+11	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+12	homme	homme	NOUN	_	Number=Sing	_	_	_	_
+13	pût	poûvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+14	adorer	adorer	VERB	_	VerbForm=Inf	_	_	_	_
+15	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+16	père	père	NOUN	_	Number=Sing	_	_	_	_
+17	ou	ou	CCONJ	_	_	_	_	_	_
+18	son	son	DET	_	Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+19	ancêtre	ancêtre	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 9
+# sent_id = book1-ch4-p9-s2
+# text = Faire de l’homme un dieu nous semble le contre-pied de la religion.
+1	Faire	faire	VERB	_	VerbForm=Inf	_	_	_	_
+2	de	de	ADP	_	_	_	_	_	_
+3	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+4	homme	homme	NOUN	_	Number=Sing	_	_	_	_
+5	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	dieu	dieu	NOUN	_	Number=Sing	_	_	_	_
+7	nous	nous	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+8	semble	sembler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	contre-pied	contre-pied	NOUN	_	Number=Sing	_	_	_	_
+11	de	de	ADP	_	_	_	_	_	_
+12	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	religion	religion	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 9
+# sent_id = book1-ch4-p9-s3
+# text = Il nous est presque aussi difficile de comprendre les vieilles croyances de ces hommes qu’il l’eût été à eux d’imaginer les nôtres.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	nous	nous	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+3	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	presque	presque	ADV	_	_	_	_	_	_
+5	aussi	aussi	ADV	_	_	_	_	_	_
+6	difficile	difficile	ADJ	_	Number=Sing	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	comprendre	comprendre	VERB	_	VerbForm=Inf	_	_	_	_
+9	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	vieilles	vieux	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+11	croyances	croyance	NOUN	_	Number=Plur	_	_	_	_
+12	de	de	ADP	_	_	_	_	_	_
+13	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+14	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+15	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+16	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+17	l’	lui	PRON	_	Case=Acc|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+18	eût	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+19	été	être	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+20	à	à	ADP	_	_	_	_	_	_
+21	eux	eux	PRON	_	Emph=Yes|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+22	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+23	imaginer	imaginer	VERB	_	VerbForm=Inf	_	_	_	_
+24	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+25	nôtres	nôtre	ADJ	_	Number=Plur	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 9
+# sent_id = book1-ch4-p9-s4
+# text = Mais songeons que les anciens n’avaient pas l’idée de la création.
+1	Mais	mais	CCONJ	_	_	_	_	_	_
+2	songeons	songer	VERB	_	Mood=Imp|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	que	que	SCONJ	_	_	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	anciens	ancien	NOUN	_	Number=Plur	_	_	_	_
+6	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+7	avaient	avoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+8	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+9	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+10	idée	idée	NOUN	_	Number=Sing	_	_	_	_
+11	de	de	ADP	_	_	_	_	_	_
+12	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	création	création	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 9
+# sent_id = book1-ch4-p9-s5
+# text = Dès lors le mystère de la génération était pour eux ce que le mystère de la création peut être pour nous.
+1	Dès	dès	ADP	_	ExtPos=ADV	_	_	_	_
+2	lors	lors	ADV	_	_	_	_	_	_
+3	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+4	mystère	mystère	NOUN	_	Number=Sing	_	_	_	_
+5	de	de	ADP	_	_	_	_	_	_
+6	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	génération	génération	NOUN	_	Number=Sing	_	_	_	_
+8	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+9	pour	pour	ADP	_	_	_	_	_	_
+10	eux	eux	PRON	_	Emph=Yes|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+11	ce	ce	PRON	_	Gender=Masc|Person=3|PronType=Dem	_	_	_	_
+12	que	que	PRON	_	PronType=Rel	_	_	_	_
+13	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+14	mystère	mystère	NOUN	_	Number=Sing	_	_	_	_
+15	de	de	ADP	_	_	_	_	_	_
+16	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+17	création	création	NOUN	_	Number=Sing	_	_	_	_
+18	peut	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+19	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+20	pour	pour	ADP	_	_	_	_	_	_
+21	nous	nous	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 9
+# sent_id = book1-ch4-p9-s6
+# text = Le générateur leur paraissait un être divin, et ils adoraient leur ancêtre.
+1	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	générateur	générateur	NOUN	_	Number=Sing	_	_	_	_
+3	leur	eux	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+4	paraissait	paraître	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	être	être	NOUN	_	Number=Sing	_	_	_	_
+7	divin	divin	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	et	et	CCONJ	_	_	_	_	_	_
+10	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+11	adoraient	adorer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+12	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+13	ancêtre	ancêtre	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 9
+# sent_id = book1-ch4-p9-s7
+# text = Il faut que ce sentiment ait été bien naturel et bien puissant, car il apparaît comme principe d’une religion à l’origine de presque toutes les sociétés humaines ;
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	faut	falloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	que	que	SCONJ	_	_	_	_	_	_
+4	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+5	sentiment	sentiment	NOUN	_	Number=Sing	_	_	_	_
+6	ait	avoir	AUX	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	été	être	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+8	bien	bien	ADV	_	_	_	_	_	_
+9	naturel	naturel	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+10	et	et	CCONJ	_	_	_	_	_	_
+11	bien	bien	ADV	_	_	_	_	_	_
+12	puissant	puissant	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	car	car	CCONJ	_	_	_	_	_	_
+15	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+16	apparaît	apparaître	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	comme	comme	ADP	_	_	_	_	_	_
+18	principe	principe	NOUN	_	Number=Sing	_	_	_	_
+19	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+20	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+21	religion	religion	NOUN	_	Number=Sing	_	_	_	_
+22	à	à	ADP	_	_	_	_	_	_
+23	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+24	origine	origine	NOUN	_	Number=Sing	_	_	_	_
+25	de	de	ADP	_	_	_	_	_	_
+26	presque	presque	ADV	_	_	_	_	_	_
+27	toutes	tout	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+28	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+29	sociétés	société	NOUN	_	Number=Plur	_	_	_	_
+30	humaines	humain	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+31	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 9
+# sent_id = book1-ch4-p9-s8
+# text = on le trouve chez les Chinois comme chez les anciens Gètes et les Scythes, chez les peuplades de l’Afrique comme chez celles du Nouveau Monde.
+1	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	le	lui	PRON	_	Case=Acc|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	trouve	trouver	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	chez	chez	ADP	_	_	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	Chinois	chinois	NOUN	_	Number=Plur	_	_	_	_
+7	comme	comme	SCONJ	_	_	_	_	_	_
+8	chez	chez	ADP	_	_	_	_	_	_
+9	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	anciens	ancien	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+11	Gètes	Gètes	PROPN	_	Number=Plur	_	_	_	_
+12	et	et	CCONJ	_	_	_	_	_	_
+13	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+14	Scythes	Scythes	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	chez	chez	ADP	_	_	_	_	_	_
+17	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+18	peuplades	peuplade	NOUN	_	Number=Plur	_	_	_	_
+19	de	de	ADP	_	_	_	_	_	_
+20	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+21	Afrique	Afrique	PROPN	_	Number=Sing	_	_	_	_
+22	comme	comme	SCONJ	_	_	_	_	_	_
+23	chez	chez	ADP	_	_	_	_	_	_
+24	celles	celui	PRON	_	Gender=Fem|Number=Plur|Person=3|PronType=Dem	_	_	_	_
+25-26	du	_	_	_	_	_	_	_	_
+25	de	de	ADP	_	_	_	_	_	_
+26	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+27	Nouveau	nouveau	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+28	Monde	monde	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+29	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = book1-ch4
+# par = 10
+# sent_id = book1-ch4-p10-s1
+# text = Le feu sacré, qui était associé si étroitement au culte des morts, avait aussi pour caractère essentiel d’appartenir en propre à chaque famille.
+1	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	feu	feu	NOUN	_	Number=Sing	_	_	_	_
+3	sacré	sacré	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+6	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+7	associé	associer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+8	si	si	ADV	_	_	_	_	_	_
+9	étroitement	étroitement	ADV	_	_	_	_	_	_
+10-11	au	_	_	_	_	_	_	_	_
+10	à	à	ADP	_	_	_	_	_	_
+11	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+12	culte	culte	NOUN	_	Number=Sing	_	_	_	_
+13-14	des	_	_	_	_	_	_	_	_
+13	de	de	ADP	_	_	_	_	_	_
+14	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+15	morts	mort	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+18	aussi	aussi	ADV	_	_	_	_	_	_
+19	pour	pour	ADP	_	_	_	_	_	_
+20	caractère	caractère	NOUN	_	Number=Sing	_	_	_	_
+21	essentiel	essentiel	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+22	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+23	appartenir	appartenir	VERB	_	VerbForm=Inf	_	_	_	_
+24	en	en	ADP	_	_	_	_	_	_
+25	propre	propre	ADJ	_	Number=Sing	_	_	_	_
+26	à	à	ADP	_	_	_	_	_	_
+27	chaque	chaque	DET	_	Number=Sing|PronType=Ind	_	_	_	_
+28	famille	famille	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+29	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 10
+# sent_id = book1-ch4-p10-s2
+# text = Il représentait les ancêtres ;
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	représentait	représenter	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+4	ancêtres	ancêtre	NOUN	_	Number=Plur	_	_	_	_
+5	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 10
+# sent_id = book1-ch4-p10-s3
+# text = il était la providence d’une famille, et n’avait rien de commun avec le feu de la famille voisine qui était une autre providence.
+1	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+4	providence	providence	NOUN	_	Number=Sing	_	_	_	_
+5	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+6	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	famille	famille	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	et	et	CCONJ	_	_	_	_	_	_
+10	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+11	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+12	rien	rien	PRON	_	Gender=Masc|Number=Sing|PronType=Neg	_	_	_	_
+13	de	de	ADP	_	_	_	_	_	_
+14	commun	commun	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+15	avec	avec	ADP	_	_	_	_	_	_
+16	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+17	feu	feu	NOUN	_	Number=Sing	_	_	_	_
+18	de	de	ADP	_	_	_	_	_	_
+19	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+20	famille	famille	NOUN	_	Number=Sing	_	_	_	_
+21	voisine	voisin	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+22	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+23	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+24	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+25	autre	autre	ADJ	_	Number=Sing	_	_	_	_
+26	providence	providence	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 10
+# sent_id = book1-ch4-p10-s4
+# text = Chaque foyer protégeait les siens et repoussait l’étranger.
+1	Chaque	chaque	DET	_	Number=Sing|PronType=Ind	_	_	_	_
+2	foyer	foyer	NOUN	_	Number=Sing	_	_	_	_
+3	protégeait	protéger	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	siens	sien	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+6	et	et	CCONJ	_	_	_	_	_	_
+7	repoussait	repousser	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+8	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+9	étranger	étranger	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = book1-ch4
+# par = 11
+# sent_id = book1-ch4-p11-s1
+# text = Toute cette religion était renfermée dans l’enceinte de chaque maison.
+1	Toute	tout	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+2	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+3	religion	religion	NOUN	_	Number=Sing	_	_	_	_
+4	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	renfermée	renfermer	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+6	dans	dans	ADP	_	_	_	_	_	_
+7	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+8	enceinte	enceinte	NOUN	_	Number=Sing	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	chaque	chaque	DET	_	Number=Sing|PronType=Ind	_	_	_	_
+11	maison	maison	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 11
+# sent_id = book1-ch4-p11-s2
+# text = Le culte n’en était pas public.
+1	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	culte	culte	NOUN	_	Number=Sing	_	_	_	_
+3	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+4	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+5	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+6	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+7	public	public	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+8	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 11
+# sent_id = book1-ch4-p11-s3
+# text = Toutes les cérémonies au contraire en étaient tenues fort secrètes.
+1	Toutes	tout	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+2	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	cérémonies	cérémonie	NOUN	_	Number=Plur	_	_	_	_
+4-5	au	_	_	_	_	_	_	_	_
+4	à	à	ADP	_	ExtPos=ADV	_	_	_	_
+5	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	contraire	contraire	NOUN	_	Number=Sing	_	_	_	_
+7	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+8	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+9	tenues	tenir	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+10	fort	fort	ADV	_	_	_	_	_	_
+11	secrètes	secret	ADJ	_	Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 11
+# sent_id = book1-ch4-p11-s4
+# text = Accomplies au milieu de la famille seule, elles étaient cachées à l’étranger.
+1	Accomplies	accomplir	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+2-3	au	_	_	_	_	_	_	_	_
+2	à	à	ADP	_	_	_	_	_	_
+3	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+4	milieu	milieu	NOUN	_	Number=Sing	_	_	_	_
+5	de	de	ADP	_	_	_	_	_	_
+6	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	famille	famille	NOUN	_	Number=Sing	_	_	_	_
+8	seule	seul	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	elles	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+11	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+12	cachées	cacher	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+13	à	à	ADP	_	_	_	_	_	_
+14	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+15	étranger	étranger	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 11
+# sent_id = book1-ch4-p11-s5
+# text = Le foyer n’était jamais placé ni hors de la maison ni même près de la porte extérieure, où on l’aurait trop bien vu.
+1	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	foyer	foyer	NOUN	_	Number=Sing	_	_	_	_
+3	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+4	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	jamais	jamais	ADV	_	Polarity=Neg	_	_	_	_
+6	placé	placer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+7	ni	ni	CCONJ	_	_	_	_	_	_
+8	hors	hors	ADV	_	_	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	maison	maison	NOUN	_	Number=Sing	_	_	_	_
+12	ni	ni	CCONJ	_	_	_	_	_	_
+13	même	même	ADV	_	_	_	_	_	_
+14	près	près	ADV	_	_	_	_	_	_
+15	de	de	ADP	_	_	_	_	_	_
+16	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+17	porte	porte	NOUN	_	Number=Sing	_	_	_	_
+18	extérieure	extérieur	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	où	où	PRON	_	PronType=Rel	_	_	_	_
+21	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+22	l’	lui	PRON	_	Case=Acc|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+23	aurait	avoir	AUX	_	Mood=Cnd|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+24	trop	trop	ADV	_	_	_	_	_	_
+25	bien	bien	ADV	_	_	_	_	_	_
+26	vu	voir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 11
+# sent_id = book1-ch4-p11-s6
+# text = Les Grecs le plaçaient toujours dans une enceinte, ἕρκος, qui le protégeait contre le contact et même le regard des profanes.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	Grecs	grec	NOUN	_	Number=Plur	_	_	_	_
+3	le	lui	PRON	_	Case=Acc|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+4	plaçaient	plaçer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	toujours	toujours	ADV	_	_	_	_	_	_
+6	dans	dans	ADP	_	_	_	_	_	_
+7	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	enceinte	enceinte	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	ἕρκος	ἕρκος	PROPN	_	_	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+13	le	lui	PRON	_	Case=Acc|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+14	protégeait	protéger	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+15	contre	contre	ADP	_	_	_	_	_	_
+16	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+17	contact	contact	NOUN	_	Number=Sing	_	_	_	_
+18	et	et	CCONJ	_	_	_	_	_	_
+19	même	même	ADV	_	_	_	_	_	_
+20	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+21	regard	regard	NOUN	_	Number=Sing	_	_	_	_
+22-23	des	_	_	_	_	_	_	_	_
+22	de	de	ADP	_	_	_	_	_	_
+23	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+24	profanes	profane	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 11
+# sent_id = book1-ch4-p11-s7
+# text = Les Romains le cachaient au milieu de leur maison.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	Romains	romain	NOUN	_	Number=Plur	_	_	_	_
+3	le	lui	PRON	_	Case=Acc|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+4	cachaient	cacher	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5-6	au	_	_	_	_	_	_	_	_
+5	à	à	ADP	_	_	_	_	_	_
+6	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	milieu	milieu	NOUN	_	Number=Sing	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+10	maison	maison	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 11
+# sent_id = book1-ch4-p11-s8
+# text = Tous ces dieux, foyer, Lares, Mânes, on les appelait les dieux cachés, θεοὶ μύχιοι, ou les dieux de l’intérieur, dii Penates.
+1	Tous	tout	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+2	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+3	dieux	dieu	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	foyer	foyer	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	Lares	Lares	PROPN	_	_	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	Mânes	Mânes	PROPN	_	_	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+12	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+13	appelait	appeler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+14	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+15	dieux	dieu	NOUN	_	Number=Plur	_	_	_	_
+16	cachés	caché	ADJ	_	Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	θεοὶ	θεοὶ	X	_	Foreign=Yes	_	_	_	_
+19	μύχιοι	μύχιοι	X	_	Foreign=Yes	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	ou	ou	CCONJ	_	_	_	_	_	_
+22	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+23	dieux	dieu	NOUN	_	Number=Plur	_	_	_	_
+24	de	de	ADP	_	_	_	_	_	_
+25	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+26	intérieur	intérieur	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	_	_	_	_	_	_
+28	dii	dii	VERB	_	_	_	_	_	_
+29	Penates	Penates	PROPN	_	_	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 11
+# sent_id = book1-ch4-p11-s9
+# text = Pour tous les actes de cette religion il fallait le secret ; sacrificia occulta, dit Cicéron ; qu’une cérémonie fut aperçue par un étranger, elle était troublée, souillée, funestée par ce seul regard.
+1	Pour	pour	ADP	_	_	_	_	_	_
+2	tous	tout	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+3	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+4	actes	acte	NOUN	_	Number=Plur	_	_	_	_
+5	de	de	ADP	_	_	_	_	_	_
+6	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+7	religion	religion	NOUN	_	Number=Sing	_	_	_	_
+8	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+9	fallait	falloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+10	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+11	secret	secret	NOUN	_	Number=Sing	_	_	_	_
+12	;	;	PUNCT	_	_	_	_	_	_
+13	sacrificia	sacrificia	X	_	Foreign=Yes	_	_	_	_
+14	occulta	occulta	X	_	Foreign=Yes	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	dit	dire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	Cicéron	Cicéron	PROPN	_	_	_	_	_	_
+18	;	;	PUNCT	_	_	_	_	_	_
+19	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+20	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+21	cérémonie	cérémonie	NOUN	_	Number=Sing	_	_	_	_
+22	fut	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+23	aperçue	apercevoir	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+24	par	par	ADP	_	_	_	_	_	_
+25	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+26	étranger	étranger	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	_	_	_	_	_	_
+28	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+29	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+30	troublée	troubler	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+31	,	,	PUNCT	_	_	_	_	_	_
+32	souillée	souiller	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+33	,	,	PUNCT	_	_	_	_	_	_
+34	funestée	funester	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+35	par	par	ADP	_	_	_	_	_	_
+36	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+37	seul	seul	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+38	regard	regard	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+39	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = book1-ch4
+# par = 12
+# sent_id = book1-ch4-p12-s1
+# text = Pour cette religion domestique, il n’y avait ni règles uniformes, ni rituel commun.
+1	Pour	pour	ADP	_	_	_	_	_	_
+2	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+3	religion	religion	NOUN	_	Number=Sing	_	_	_	_
+4	domestique	domestique	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+7	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+8	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+9	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+10	ni	ni	CCONJ	_	_	_	_	_	_
+11	règles	règle	NOUN	_	Number=Plur	_	_	_	_
+12	uniformes	uniforme	ADJ	_	Number=Plur	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	ni	ni	CCONJ	_	_	_	_	_	_
+15	rituel	rituel	NOUN	_	Number=Sing	_	_	_	_
+16	commun	commun	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 12
+# sent_id = book1-ch4-p12-s2
+# text = Chaque famille avait l’indépendance la plus complète.
+1	Chaque	chaque	DET	_	Number=Sing|PronType=Ind	_	_	_	_
+2	famille	famille	NOUN	_	Number=Sing	_	_	_	_
+3	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+5	indépendance	indépendance	NOUN	_	Number=Sing	_	_	_	_
+6	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	plus	plus	ADV	_	_	_	_	_	_
+8	complète	complet	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+9	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 12
+# sent_id = book1-ch4-p12-s3
+# text = Nulle puissance extérieure n’avait le droit de régler son culte ou sa croyance.
+1	Nulle	nul	DET	_	Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+2	puissance	puissance	NOUN	_	Number=Sing	_	_	_	_
+3	extérieure	extérieur	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+4	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+5	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+6	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	régler	régler	VERB	_	VerbForm=Inf	_	_	_	_
+10	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+11	culte	culte	NOUN	_	Number=Sing	_	_	_	_
+12	ou	ou	CCONJ	_	_	_	_	_	_
+13	sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+14	croyance	croyance	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 12
+# sent_id = book1-ch4-p12-s4
+# text = Il n’y avait pas d’autre prêtre que le père ; comme prêtre, il ne connaissait aucune hiérarchie.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+3	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+4	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+6	d’	un	DET	_	Definite=Ind|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+7	autre	autre	ADJ	_	Number=Sing	_	_	_	_
+8	prêtre	prêtre	NOUN	_	Number=Sing	_	_	_	_
+9	que	que	SCONJ	_	_	_	_	_	_
+10	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+11	père	père	NOUN	_	Number=Sing	_	_	_	_
+12	;	;	PUNCT	_	_	_	_	_	_
+13	comme	comme	ADP	_	_	_	_	_	_
+14	prêtre	prêtre	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+17	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+18	connaissait	connaître	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+19	aucune	aucun	DET	_	Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+20	hiérarchie	hiérarchie	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 12
+# sent_id = book1-ch4-p12-s5
+# text = Le pontife de Rome ou l’archonte d’Athènes pouvait bien s’assurer que le père de famille accomplissait tous ses rites religieux, mais il n’avait pas le droit de lui commander la moindre modification.
+1	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	pontife	pontife	NOUN	_	Number=Sing	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	Rome	Rome	PROPN	_	_	_	_	_	_
+5	ou	ou	CCONJ	_	_	_	_	_	_
+6	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+7	archonte	archonte	NOUN	_	Number=Sing	_	_	_	_
+8	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+9	Athènes	Athènes	PROPN	_	_	_	_	_	_
+10	pouvait	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+11	bien	bien	ADV	_	_	_	_	_	_
+12	s’	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+13	assurer	assurer	VERB	_	VerbForm=Inf	_	_	_	_
+14	que	que	SCONJ	_	_	_	_	_	_
+15	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+16	père	père	NOUN	_	Number=Sing	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	famille	famille	NOUN	_	Number=Sing	_	_	_	_
+19	accomplissait	accomplir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+20	tous	tout	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+21	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+22	rites	rite	NOUN	_	Number=Plur	_	_	_	_
+23	religieux	religieux	ADJ	_	Gender=Masc	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	_	_	_	_	_	_
+25	mais	mais	CCONJ	_	_	_	_	_	_
+26	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+27	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+28	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+29	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+30	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+31	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+32	de	de	ADP	_	_	_	_	_	_
+33	lui	lui	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+34	commander	commander	VERB	_	VerbForm=Inf	_	_	_	_
+35	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+36	moindre	moindre	ADJ	_	Number=Sing	_	_	_	_
+37	modification	modification	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+38	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 12
+# sent_id = book1-ch4-p12-s6
+# text = Suo quisque ritu sacrificia faciat, telle était la règle absolue.
+1	Suo	suo	PROPN	_	_	_	_	_	_
+2	quisque	quisque	SCONJ	_	_	_	_	_	_
+3	ritu	ritu	X	_	Foreign=Yes	_	_	_	_
+4	sacrificia	sacrificia	X	_	Foreign=Yes	_	_	_	_
+5	faciat	faciat	X	_	Foreign=Yes	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	telle	tel	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+8	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+9	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+10	règle	règle	NOUN	_	Number=Sing	_	_	_	_
+11	absolue	absolu	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 12
+# sent_id = book1-ch4-p12-s7
+# text = Chaque famille avait ses cérémonies qui lui étaient propres, ses fêtes particulières, ses formules de prière et ses hymnes.
+1	Chaque	chaque	DET	_	Number=Sing|PronType=Ind	_	_	_	_
+2	famille	famille	NOUN	_	Number=Sing	_	_	_	_
+3	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+5	cérémonies	cérémonie	NOUN	_	Number=Plur	_	_	_	_
+6	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+7	lui	lui	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+8	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+9	propres	propre	ADJ	_	Number=Plur	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+12	fêtes	fête	NOUN	_	Number=Plur	_	_	_	_
+13	particulières	particulier	ADJ	_	Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+16	formules	formule	NOUN	_	Number=Plur	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	prière	prière	NOUN	_	Number=Sing	_	_	_	_
+19	et	et	CCONJ	_	_	_	_	_	_
+20	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+21	hymnes	hymne	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 12
+# sent_id = book1-ch4-p12-s8
+# text = Le père, seul interprète et seul pontife de sa religion, avait seul le pouvoir de l’enseigner, et ne pouvait l’enseigner qu’à son fils.
+1	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	père	père	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	seul	seul	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+5	interprète	interprète	NOUN	_	Number=Sing	_	_	_	_
+6	et	et	CCONJ	_	_	_	_	_	_
+7	seul	seul	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+8	pontife	pontife	NOUN	_	Number=Sing	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+11	religion	religion	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+14	seul	seul	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+15	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+16	pouvoir	pouvoir	NOUN	_	Number=Sing	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	l’	lui	PRON	_	Case=Acc|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+19	enseigner	enseigner	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	et	et	CCONJ	_	_	_	_	_	_
+22	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+23	pouvait	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+24	l’	lui	PRON	_	Case=Acc|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+25	enseigner	enseigner	VERB	_	VerbForm=Inf	_	_	_	_
+26	qu’	que	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+27	à	à	ADP	_	_	_	_	_	_
+28	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+29	fils	fils	NOUN	_	_	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 12
+# sent_id = book1-ch4-p12-s9
+# text = Les rites, les termes de la prière, les chants, qui faisaient partie essentielle de cette religion domestique, étaient un patrimoine, une propriété sacrée, que la famille ne partageait avec personne et qu’il était même interdit de révéler aux étrangers.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	rites	rite	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	termes	terme	NOUN	_	Number=Plur	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	prière	prière	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	chants	chant	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+14	faisaient	faire	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+15	partie	partie	NOUN	_	Number=Sing	_	_	_	_
+16	essentielle	essentiel	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+19	religion	religion	NOUN	_	Number=Sing	_	_	_	_
+20	domestique	domestique	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+23	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+24	patrimoine	patrimoine	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+27	propriété	propriété	NOUN	_	Number=Sing	_	_	_	_
+28	sacrée	sacré	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	_	_	_	_	_	_
+30	que	que	PRON	_	PronType=Rel	_	_	_	_
+31	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+32	famille	famille	NOUN	_	Number=Sing	_	_	_	_
+33	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+34	partageait	partager	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+35	avec	avec	ADP	_	_	_	_	_	_
+36	personne	personne	PRON	_	Gender=Masc|Number=Sing|PronType=Neg	_	_	_	_
+37	et	et	CCONJ	_	_	_	_	_	_
+38	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+39	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+40	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+41	même	même	ADV	_	_	_	_	_	_
+42	interdit	interdit	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+43	de	de	ADP	_	_	_	_	_	_
+44	révéler	révéler	VERB	_	VerbForm=Inf	_	_	_	_
+45-46	aux	_	_	_	_	_	_	_	_
+45	à	à	ADP	_	_	_	_	_	_
+46	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+47	étrangers	étranger	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+48	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 12
+# sent_id = book1-ch4-p12-s10
+# text = Il en était ainsi dans l’Inde : « Je suis fort contre mes ennemis, dit le brahmane, des chants que je tiens de ma famille et que mon père m’a transmis.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+3	était	être	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	ainsi	ainsi	ADV	_	_	_	_	_	_
+5	dans	dans	ADP	_	_	_	_	_	_
+6	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+7	Inde	Inde	PROPN	_	Number=Sing	_	_	_	_
+8	:	:	PUNCT	_	_	_	_	_	_
+9	«	«	PUNCT	_	_	_	_	_	_
+10	Je	moi	PRON	_	Case=Nom|Emph=No|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+11	suis	être	AUX	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	fort	fort	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+13	contre	contre	ADP	_	_	_	_	_	_
+14	mes	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	_
+15	ennemis	ennemi	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	dit	dire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+18	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+19	brahmane	brahmane	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21-22	des	_	_	_	_	_	_	_	_
+21	de	de	ADP	_	_	_	_	_	_
+22	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+23	chants	chant	NOUN	_	Number=Plur	_	_	_	_
+24	que	que	PRON	_	PronType=Rel	_	_	_	_
+25	je	moi	PRON	_	Case=Nom|Emph=No|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+26	tiens	tenir	VERB	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+27	de	de	ADP	_	_	_	_	_	_
+28	ma	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	_
+29	famille	famille	NOUN	_	Number=Sing	_	_	_	_
+30	et	et	CCONJ	_	_	_	_	_	_
+31	que	que	PRON	_	PronType=Rel	_	_	_	_
+32	mon	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	_
+33	père	père	NOUN	_	Number=Sing	_	_	_	_
+34	m’	moi	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=1|PronType=Prs	_	_	_	SpaceAfter=No
+35	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+36	transmis	transmettre	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+37	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 12
+# sent_id = book1-ch4-p12-s11
+# text = »
+1	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = book1-ch4
+# par = 13
+# sent_id = book1-ch4-p13-s1
+# text = Ainsi la religion ne résidait pas dans les temples, mais dans la maison ; chacun avait ses dieux ; chaque dieu ne protégeait qu’une famille et n’était dieu que dans une maison.
+1	Ainsi	ainsi	ADV	_	_	_	_	_	_
+2	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+3	religion	religion	NOUN	_	Number=Sing	_	_	_	_
+4	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+5	résidait	résider	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+6	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+7	dans	dans	ADP	_	_	_	_	_	_
+8	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	temples	temple	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	mais	mais	CCONJ	_	_	_	_	_	_
+12	dans	dans	ADP	_	_	_	_	_	_
+13	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	maison	maison	NOUN	_	Number=Sing	_	_	_	_
+15	;	;	PUNCT	_	_	_	_	_	_
+16	chacun	chacun	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+17	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+18	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+19	dieux	dieu	NOUN	_	Number=Plur	_	_	_	_
+20	;	;	PUNCT	_	_	_	_	_	_
+21	chaque	chaque	DET	_	Number=Sing|PronType=Ind	_	_	_	_
+22	dieu	dieu	NOUN	_	Number=Sing	_	_	_	_
+23	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+24	protégeait	protéger	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+25	qu’	que	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+26	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+27	famille	famille	NOUN	_	Number=Sing	_	_	_	_
+28	et	et	CCONJ	_	_	_	_	_	_
+29	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+30	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+31	dieu	dieu	NOUN	_	Number=Sing	_	_	_	_
+32	que	que	ADV	_	Polarity=Neg	_	_	_	_
+33	dans	dans	ADP	_	_	_	_	_	_
+34	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+35	maison	maison	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+36	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 13
+# sent_id = book1-ch4-p13-s2
+# text = On ne peut pas raisonnablement supposer qu’une religion de ce caractère ait été révélée aux hommes par l’imagination puissante de l’un d’entre eux ou qu’elle leur ait été enseignée par une caste de prêtres.
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+3	peut	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+5	raisonnablement	raisonnablement	ADV	_	_	_	_	_	_
+6	supposer	supposer	VERB	_	VerbForm=Inf	_	_	_	_
+7	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+8	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	religion	religion	NOUN	_	Number=Sing	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+12	caractère	caractère	NOUN	_	Number=Sing	_	_	_	_
+13	ait	avoir	AUX	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	été	être	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+15	révélée	révéler	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+16-17	aux	_	_	_	_	_	_	_	_
+16	à	à	ADP	_	_	_	_	_	_
+17	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+18	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+19	par	par	ADP	_	_	_	_	_	_
+20	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+21	imagination	imagination	NOUN	_	Number=Sing	_	_	_	_
+22	puissante	puissant	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+23	de	de	ADP	_	_	_	_	_	_
+24	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+25	un	un	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+26	d’	de	ADP	_	ExtPos=ADP	_	_	_	SpaceAfter=No
+27	entre	entre	ADP	_	_	_	_	_	_
+28	eux	eux	PRON	_	Emph=Yes|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+29	ou	ou	CCONJ	_	_	_	_	_	_
+30	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+31	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+32	leur	eux	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+33	ait	avoir	AUX	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+34	été	être	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+35	enseignée	enseigner	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+36	par	par	ADP	_	_	_	_	_	_
+37	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+38	caste	caste	NOUN	_	Number=Sing	_	_	_	_
+39	de	de	ADP	_	_	_	_	_	_
+40	prêtres	prêtre	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+41	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 13
+# sent_id = book1-ch4-p13-s3
+# text = Elle est née spontanément dans l’esprit humain ; son berceau a été la famille ; chaque famille s’est fait ses dieux.
+1	Elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	née	naître	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+4	spontanément	spontanément	ADV	_	_	_	_	_	_
+5	dans	dans	ADP	_	_	_	_	_	_
+6	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+7	esprit	esprit	NOUN	_	Number=Sing	_	_	_	_
+8	humain	humain	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+9	;	;	PUNCT	_	_	_	_	_	_
+10	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+11	berceau	berceau	NOUN	_	Number=Sing	_	_	_	_
+12	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+13	été	être	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+14	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+15	famille	famille	NOUN	_	Number=Sing	_	_	_	_
+16	;	;	PUNCT	_	_	_	_	_	_
+17	chaque	chaque	DET	_	Number=Sing|PronType=Ind	_	_	_	_
+18	famille	famille	NOUN	_	Number=Sing	_	_	_	_
+19	s’	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+20	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+21	fait	faire	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+22	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+23	dieux	dieu	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = book1-ch4
+# par = 14
+# sent_id = book1-ch4-p14-s1
+# text = Cette religion ne pouvait se propager que par la génération.
+1	Cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+2	religion	religion	NOUN	_	Number=Sing	_	_	_	_
+3	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+4	pouvait	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+6	propager	propager	VERB	_	VerbForm=Inf	_	_	_	_
+7	que	que	ADV	_	Polarity=Neg	_	_	_	_
+8	par	par	ADP	_	_	_	_	_	_
+9	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+10	génération	génération	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 14
+# sent_id = book1-ch4-p14-s2
+# text = Le père, en donnant la vie à son fils, lui donnait en même temps sa croyance, son culte, le droit d’entretenir le foyer, d’offrir le repas funèbre, de prononcer les formules de prière.
+1	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	père	père	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	en	en	ADP	_	_	_	_	_	_
+5	donnant	donner	VERB	_	VerbForm=Part	_	_	_	_
+6	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	vie	vie	NOUN	_	Number=Sing	_	_	_	_
+8	à	à	ADP	_	_	_	_	_	_
+9	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+10	fils	fils	NOUN	_	_	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	lui	lui	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+13	donnait	donner	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+14	en	en	ADP	_	_	_	_	_	_
+15	même	même	ADJ	_	Number=Sing	_	_	_	_
+16	temps	temps	NOUN	_	_	_	_	_	_
+17	sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+18	croyance	croyance	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+21	culte	culte	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+24	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+25	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+26	entretenir	entretenir	VERB	_	VerbForm=Inf	_	_	_	_
+27	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+28	foyer	foyer	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	_	_	_	_	_	_
+30	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+31	offrir	offrir	VERB	_	VerbForm=Inf	_	_	_	_
+32	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+33	repas	repas	NOUN	_	_	_	_	_	_
+34	funèbre	funèbre	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+35	,	,	PUNCT	_	_	_	_	_	_
+36	de	de	ADP	_	_	_	_	_	_
+37	prononcer	prononcer	VERB	_	VerbForm=Inf	_	_	_	_
+38	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+39	formules	formule	NOUN	_	Number=Plur	_	_	_	_
+40	de	de	ADP	_	_	_	_	_	_
+41	prière	prière	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+42	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 14
+# sent_id = book1-ch4-p14-s3
+# text = La génération établissait un lien mystérieux entre l’enfant qui naissait à la vie et tous les dieux de la famille.
+1	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	génération	génération	NOUN	_	Number=Sing	_	_	_	_
+3	établissait	établir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	lien	lien	NOUN	_	Number=Sing	_	_	_	_
+6	mystérieux	mystérieux	ADJ	_	Gender=Masc	_	_	_	_
+7	entre	entre	ADP	_	_	_	_	_	_
+8	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+9	enfant	enfant	NOUN	_	Number=Sing	_	_	_	_
+10	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+11	naissait	naître	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+12	à	à	ADP	_	_	_	_	_	_
+13	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	vie	vie	NOUN	_	Number=Sing	_	_	_	_
+15	et	et	CCONJ	_	_	_	_	_	_
+16	tous	tout	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+17	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+18	dieux	dieu	NOUN	_	Number=Plur	_	_	_	_
+19	de	de	ADP	_	_	_	_	_	_
+20	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+21	famille	famille	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 14
+# sent_id = book1-ch4-p14-s4
+# text = Ces dieux étaient sa famille même, θεοὶ ἐγγενεῖς ;
+1	Ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+2	dieux	dieu	NOUN	_	Number=Plur	_	_	_	_
+3	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+5	famille	famille	NOUN	_	Number=Sing	_	_	_	_
+6	même	même	ADV	_	_	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	θεοὶ	θεοὶ	X	_	Foreign=Yes	_	_	_	_
+9	ἐγγενεῖς	ἐγγενεῖς	X	_	Foreign=Yes	_	_	_	_
+10	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 14
+# sent_id = book1-ch4-p14-s5
+# text = c’était son sang, θεοὶ σύναιμοι.
+1	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+2	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+4	sang	sang	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	θεοὶ	θεοὶ	X	_	Foreign=Yes	_	_	_	_
+7	σύναιμοι	σύναιμοι	X	_	Foreign=Yes	_	_	_	SpaceAfter=No
+8	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 14
+# sent_id = book1-ch4-p14-s6
+# text = L’enfant apportait donc en naissant le droit de les adorer et de leur offrir les sacrifices ; comme aussi, plus tard, quand la mort l’aurait divinisé lui-même, il devait être compté à son tour parmi ces dieux de la famille.
+1	L’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+2	enfant	enfant	NOUN	_	Number=Sing	_	_	_	_
+3	apportait	apporter	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	donc	donc	ADV	_	_	_	_	_	_
+5	en	en	ADP	_	_	_	_	_	_
+6	naissant	naître	VERB	_	VerbForm=Part	_	_	_	_
+7	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+11	adorer	adorer	VERB	_	VerbForm=Inf	_	_	_	_
+12	et	et	CCONJ	_	_	_	_	_	_
+13	de	de	ADP	_	_	_	_	_	_
+14	leur	eux	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+15	offrir	offrir	VERB	_	VerbForm=Inf	_	_	_	_
+16	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+17	sacrifices	sacrifice	NOUN	_	Number=Plur	_	_	_	_
+18	;	;	PUNCT	_	_	_	_	_	_
+19	comme	comme	SCONJ	_	_	_	_	_	_
+20	aussi	aussi	ADV	_	_	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	plus	plus	ADV	_	_	_	_	_	_
+23	tard	tard	ADV	_	_	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	_	_	_	_	_	_
+25	quand	quand	SCONJ	_	_	_	_	_	_
+26	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+27	mort	mort	NOUN	_	Number=Sing	_	_	_	_
+28	l’	lui	PRON	_	Case=Acc|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+29	aurait	avoir	AUX	_	Mood=Cnd|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+30	divinisé	diviniser	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+31	lui-même	lui-même	PRON	_	Emph=Yes|Gender=Masc|Number=Sing|Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	_	_	_	_	_	_
+33	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+34	devait	devoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+35	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+36	compté	compter	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+37	à	à	ADP	_	_	_	_	_	_
+38	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+39	tour	tour	NOUN	_	Number=Sing	_	_	_	_
+40	parmi	parmi	ADP	_	_	_	_	_	_
+41	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+42	dieux	dieu	NOUN	_	Number=Plur	_	_	_	_
+43	de	de	ADP	_	_	_	_	_	_
+44	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+45	famille	famille	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+46	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = book1-ch4
+# par = 15
+# sent_id = book1-ch4-p15-s1
+# text = Mais il faut remarquer cette particularité que la religion domestique ne se propageait que de mâle en mâle.
+1	Mais	mais	CCONJ	_	_	_	_	_	_
+2	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	faut	falloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	remarquer	remarquer	VERB	_	VerbForm=Inf	_	_	_	_
+5	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+6	particularité	particularité	NOUN	_	Number=Sing	_	_	_	_
+7	que	que	SCONJ	_	_	_	_	_	_
+8	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	religion	religion	NOUN	_	Number=Sing	_	_	_	_
+10	domestique	domestique	ADJ	_	Number=Sing	_	_	_	_
+11	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+12	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+13	propageait	propager	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+14	que	que	ADV	_	Polarity=Neg	_	_	_	_
+15	de	de	ADP	_	_	_	_	_	_
+16	mâle	mâle	NOUN	_	Number=Sing	_	_	_	_
+17	en	en	ADP	_	_	_	_	_	_
+18	mâle	mâle	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 15
+# sent_id = book1-ch4-p15-s2
+# text = Cela tenait sans nul doute à l’idée que les hommes se faisaient de la génération.
+1	Cela	cela	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+2	tenait	tenir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	sans	sans	ADP	_	_	_	_	_	_
+4	nul	nul	DET	_	Gender=Masc|Number=Sing|PronType=Neg	_	_	_	_
+5	doute	doute	NOUN	_	Number=Sing	_	_	_	_
+6	à	à	ADP	_	_	_	_	_	_
+7	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+8	idée	idée	NOUN	_	Number=Sing	_	_	_	_
+9	que	que	SCONJ	_	_	_	_	_	_
+10	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+12	se	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+13	faisaient	faire	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+16	génération	génération	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 15
+# sent_id = book1-ch4-p15-s3
+# text = La croyance des âges primitifs, telle qu’on la trouve dans les Védas et qu’on en voit des vestiges dans tout le droit grec et romain, fut que le pouvoir reproducteur résidait exclusivement dans le père.
+1	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	croyance	croyance	NOUN	_	Number=Sing	_	_	_	_
+3-4	des	_	_	_	_	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	âges	âge	NOUN	_	Number=Plur	_	_	_	_
+6	primitifs	primitif	ADJ	_	Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	telle	tel	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+9	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+10	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+11	la	lui	PRON	_	Case=Acc|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+12	trouve	trouver	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+13	dans	dans	ADP	_	_	_	_	_	_
+14	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+15	Védas	Védas	PROPN	_	Number=Plur	_	_	_	_
+16	et	et	CCONJ	_	_	_	_	_	_
+17	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+18	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+19	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+20	voit	voir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+21-22	des	_	_	_	_	_	_	_	_
+21	de	de	ADP	_	_	_	_	_	_
+22	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+23	vestiges	vestige	NOUN	_	Number=Plur	_	_	_	_
+24	dans	dans	ADP	_	_	_	_	_	_
+25	tout	tout	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+26	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+27	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+28	grec	grec	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+29	et	et	CCONJ	_	_	_	_	_	_
+30	romain	romain	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+31	,	,	PUNCT	_	_	_	_	_	_
+32	fut	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+33	que	que	SCONJ	_	_	_	_	_	_
+34	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+35	pouvoir	pouvoir	NOUN	_	Number=Sing	_	_	_	_
+36	reproducteur	reproducteur	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+37	résidait	résider	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+38	exclusivement	exclusivement	ADV	_	_	_	_	_	_
+39	dans	dans	ADP	_	_	_	_	_	_
+40	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+41	père	père	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+42	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 15
+# sent_id = book1-ch4-p15-s4
+# text = Le père seul possédait le principe mystérieux de l’être et transmettait l’étincelle de vie.
+1	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	père	père	NOUN	_	Number=Sing	_	_	_	_
+3	seul	seul	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+4	possédait	posséder	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	principe	principe	NOUN	_	Number=Sing	_	_	_	_
+7	mystérieux	mystérieux	ADJ	_	Gender=Masc	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+10	être	être	NOUN	_	Number=Sing	_	_	_	_
+11	et	et	CCONJ	_	_	_	_	_	_
+12	transmettait	transmettre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+13	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+14	étincelle	étincelle	NOUN	_	Number=Sing	_	_	_	_
+15	de	de	ADP	_	_	_	_	_	_
+16	vie	vie	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 15
+# sent_id = book1-ch4-p15-s5
+# text = Il est résulté de cette vieille opinion qu’il fut de règle que le culte domestique passât toujours de mâle en mâle, que la femme n’y participât que par l’intermédiaire de son père ou de son mari, enfin qu’après la mort la femme n’eût pas la même part que l’homme au culte et aux cérémonies du repas funèbre.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	résulté	résulter	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+6	vieille	vieux	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+7	opinion	opinion	NOUN	_	Number=Sing	_	_	_	_
+8	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+9	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+10	fut	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+11	de	de	ADP	_	_	_	_	_	_
+12	règle	règle	NOUN	_	Number=Sing	_	_	_	_
+13	que	que	SCONJ	_	_	_	_	_	_
+14	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+15	culte	culte	NOUN	_	Number=Sing	_	_	_	_
+16	domestique	domestique	ADJ	_	Number=Sing	_	_	_	_
+17	passât	passâr	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+18	toujours	toujours	ADV	_	_	_	_	_	_
+19	de	de	ADP	_	_	_	_	_	_
+20	mâle	mâle	NOUN	_	Number=Sing	_	_	_	_
+21	en	en	ADP	_	_	_	_	_	_
+22	mâle	mâle	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	que	que	SCONJ	_	_	_	_	_	_
+25	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+26	femme	femme	NOUN	_	Number=Sing	_	_	_	_
+27	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+28	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+29	participât	participâer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+30	que	que	ADV	_	Polarity=Neg	_	_	_	_
+31	par	par	ADP	_	_	_	_	_	_
+32	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+33	intermédiaire	intermédiaire	NOUN	_	Number=Sing	_	_	_	_
+34	de	de	ADP	_	_	_	_	_	_
+35	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+36	père	père	NOUN	_	Number=Sing	_	_	_	_
+37	ou	ou	CCONJ	_	_	_	_	_	_
+38	de	de	ADP	_	_	_	_	_	_
+39	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+40	mari	mari	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+41	,	,	PUNCT	_	_	_	_	_	_
+42	enfin	enfin	ADV	_	ExtPos=SCONJ	_	_	_	_
+43	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+44	après	après	ADP	_	_	_	_	_	_
+45	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+46	mort	mort	NOUN	_	Number=Sing	_	_	_	_
+47	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+48	femme	femme	NOUN	_	Number=Sing	_	_	_	_
+49	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+50	eût	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+51	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+52	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+53	même	même	ADJ	_	Number=Sing	_	_	_	_
+54	part	part	NOUN	_	Number=Sing	_	_	_	_
+55	que	que	SCONJ	_	_	_	_	_	_
+56	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+57	homme	homme	NOUN	_	Number=Sing	_	_	_	_
+58-59	au	_	_	_	_	_	_	_	_
+58	à	à	ADP	_	_	_	_	_	_
+59	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+60	culte	culte	NOUN	_	Number=Sing	_	_	_	_
+61	et	et	CCONJ	_	_	_	_	_	_
+62-63	aux	_	_	_	_	_	_	_	_
+62	à	à	ADP	_	_	_	_	_	_
+63	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+64	cérémonies	cérémonie	NOUN	_	Number=Plur	_	_	_	_
+65-66	du	_	_	_	_	_	_	_	_
+65	de	de	ADP	_	_	_	_	_	_
+66	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+67	repas	repas	NOUN	_	_	_	_	_	_
+68	funèbre	funèbre	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+69	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = book1-ch4
+# par = 15
+# sent_id = book1-ch4-p15-s6
+# text = Il en est résulté encore d’autres conséquences très-graves dans le droit privé et dans la constitution de la famille.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+3	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	résulté	résulter	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+5	encore	encore	ADV	_	_	_	_	_	_
+6	d’	un	DET	_	Definite=Ind|Number=Plur|PronType=Art	_	_	_	SpaceAfter=No
+7	autres	autre	ADJ	_	Number=Plur	_	_	_	_
+8	conséquences	conséquence	NOUN	_	Number=Plur	_	_	_	_
+9	très-graves	très-grave	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+10	dans	dans	ADP	_	_	_	_	_	_
+11	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+12	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+13	privé	privé	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+14	et	et	CCONJ	_	_	_	_	_	_
+15	dans	dans	ADP	_	_	_	_	_	_
+16	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+17	constitution	constitution	NOUN	_	Number=Sing	_	_	_	_
+18	de	de	ADP	_	_	_	_	_	_
+19	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+20	famille	famille	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No

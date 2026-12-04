@@ -1,0 +1,63 @@
+import { describe, expect, test } from "bun:test";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { FRENCH } from "../../packs/fra/build/reader";
+import { parseConlluUnit } from "../../scripts/core/conllu";
+import { parseSourceTsv, parseTsvMap } from "../../scripts/core/source-tsv";
+import { modernKey, repairWord } from "./lib/lemmas";
+import { WORK_SLUGS } from "./sources";
+
+const DATA = join(import.meta.dir, "data");
+
+describe("fustel corpus integrity", () => {
+  test("every chapter aligns French TSV, CoNLL-U, English TSV, and bilingual footnotes", () => {
+    for (const slug of WORK_SLUGS) {
+      const source = parseSourceTsv(readFileSync(join(DATA, "fr", `${slug}.tsv`), "utf8"), `data/fr/${slug}.tsv`);
+      const conllu = parseConlluUnit(readFileSync(join(DATA, "conllu", `${slug}.conllu`), "utf8"), slug, FRENCH.model);
+      const english = parseTsvMap(readFileSync(join(DATA, "en", `${slug}.tsv`), "utf8"), `data/en/${slug}.tsv`);
+
+      expect(conllu).toHaveLength(source.paragraphs.length);
+      expect(english.size).toBe(source.paragraphs.length);
+
+      const notesPath = join(DATA, "notes", `${slug}.tsv`);
+      const notes = existsSync(notesPath)
+        ? parseTsvMap(readFileSync(notesPath, "utf8"), `data/notes/${slug}.tsv`)
+        : new Map<string, string>();
+      const seenNotes: string[] = [];
+
+      for (const [i, rec] of source.paragraphs.entries()) {
+        expect(conllu[i]!.text).toBe(rec.text);
+        const en = english.get(String(rec.par))!;
+        expect(en).toBeTruthy();
+        const marked = [...en.matchAll(/\{(\d+)\}/gu)].map((m) => m[1]!);
+        expect(marked).toEqual(rec.noteIds);
+        for (const nid of rec.noteIds) {
+          const val = notes.get(nid);
+          expect(val).toBeTruthy();
+          const parts = val!.split("\t");
+          expect(parts).toHaveLength(2);
+          seenNotes.push(nid);
+        }
+      }
+      expect(seenNotes).toHaveLength(notes.size);
+    }
+  });
+
+  test("repairs 19th-century literary forms and maps 1864 spellings to modern keys", () => {
+    expect(repairWord({ form: "pût", lemma: "poûvoir", upos: "VERB", morph: "VERB Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin" })).toEqual({
+      lemma: "pouvoir",
+      morph: "VERB Mood=Sub|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin",
+    });
+    expect(repairWord({ form: "fusent", lemma: "êentre", upos: "AUX", morph: "AUX Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin" })).toEqual({
+      lemma: "être",
+      morph: "AUX Mood=Sub|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin",
+    });
+    expect(repairWord({ form: "impiété", lemma: "impiéter", upos: "VERB", morph: "VERB VerbForm=Part" })).toEqual({
+      lemma: "impiété",
+      morph: "NOUN Gender=Fem|Number=Sing",
+    });
+    expect(modernKey("complétement")).toBe("complètement");
+    expect(modernKey("privilége")).toBe("privilège");
+    expect(modernKey("poëte")).toBe("poète");
+  });
+});
