@@ -1391,7 +1391,7 @@ export async function runAudit(opts: { fetchWikisource?: boolean; strictCache?: 
     }),
     auditGermanCorpus({
       id: "altertum",
-      name: "Mommsen and Rohde (AI-assisted English + footnotes)",
+      name: "German Scholarship on Antiquity (AI-assisted English + footnotes)",
       minRatioWords: 12,
       slugs: ALTERTUM_SLUGS,
       perWorkNotes: true,

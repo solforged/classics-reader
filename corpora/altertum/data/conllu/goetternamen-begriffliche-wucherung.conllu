@@ -1,0 +1,2955 @@
+# generator = UDPipe 2, https://lindat.mff.cuni.cz/services/udpipe
+# udpipe_model = german-gsd-ud-2.17-251125
+# udpipe_model_licence = CC BY-NC-SA
+# unit = goetternamen-begriffliche-wucherung
+# par = 1
+# sent_id = goetternamen-begriffliche-wucherung-p1-s1
+# text = Die oben behandelte erscheinung hat uns in die geheimnissvolle werkstätte der sprache geführt, wo der sprachliche stoff und der begriffbildende geist durch einen act, der jeder scheidung des beiderseitigen antheils spottet, worte und begriffliche formen erzeugen.
+1	Die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	oben	oben	ADV	ADV	_	_	_	_	_
+3	behandelte	behandelt	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+4	erscheinung	Erscheinung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+5	hat	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	uns	wir	PRON	PPER	Case=Dat|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+7	in	in	ADP	APPR	_	_	_	_	_
+8	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	geheimnissvolle	geheimnissvoll	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+10	werkstätte	Werkstatt	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+11	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+12	sprache	Sprache	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+13	geführt	führen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	$,	_	_	_	_	_
+15	wo	wo	ADV	PWAV	PronType=Int	_	_	_	_
+16	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+17	sprachliche	sprachlich	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+18	stoff	Stoff	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+19	und	und	CCONJ	KON	_	_	_	_	_
+20	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+21	begriffbildende	begriffbildend	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+22	geist	geist	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+23	durch	durch	ADP	APPR	_	_	_	_	_
+24	einen	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+25	act	act	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	$,	_	_	_	_	_
+27	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+28	jeder	jeder	DET	PIAT	Case=Dat|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+29	scheidung	Scheidung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+30	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+31	beiderseitigen	beiderseitig	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+32	antheils	antheils	ADV	ADV	_	_	_	_	_
+33	spottet	spotten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+34	,	,	PUNCT	$,	_	_	_	_	_
+35	worte	wort	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Plur	_	_	_	_
+36	und	und	CCONJ	KON	_	_	_	_	_
+37	begriffliche	begrifflich	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+38	formen	Form	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+39	erzeugen	erzeugen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+40	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 1
+# sent_id = goetternamen-begriffliche-wucherung-p1-s2
+# text = Niemand vermag hier zu bestimmen, ob mehr die in der sprachlichen materie waltende analogie oder eine norm der vorstellung das formgebende, schöpferische princip war.
+1	Niemand	niemand	PRON	PIS	Case=Nom|Number=Sing|PronType=Neg	_	_	_	_
+2	vermag	vermag	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+3	hier	hier	ADV	ADV	_	_	_	_	_
+4	zu	zu	PART	PTKZU	_	_	_	_	_
+5	bestimmen	bestimmen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	$,	_	_	_	_	_
+7	ob	ob	SCONJ	KOUS	_	_	_	_	_
+8	mehr	mehr	ADV	ADV	Degree=Cmp|PronType=Ind	_	_	_	_
+9	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+10	in	in	ADP	APPR	_	_	_	_	_
+11	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+12	sprachlichen	sprachlich	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+13	materie	materie	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+14	waltende	waltend	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+15	analogie	Analogie	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+16	oder	oder	CCONJ	KON	_	_	_	_	_
+17	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+18	norm	Norm	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+19	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+20	vorstellung	Vorstellung	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+21	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+22	formgebende	formgebend	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	$,	_	_	_	_	_
+24	schöpferische	schöpferisch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+25	princip	princip	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+26	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 1
+# sent_id = goetternamen-begriffliche-wucherung-p1-s3
+# text = Der begriffsbildung selbst treten wir einen schritt näher, wenn wir die erscheinung beobachten, die wir als begriffliche wucherung der wortbildung oder als variation des begriffs bezeichnen dürfen.
+1	Der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	begriffsbildung	Begriffsbildung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+3	selbst	selbst	ADV	ADV	_	_	_	_	_
+4	treten	treten	VERB	VVFIN	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+6	einen	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+7	schritt	schritt	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+8	näher	nah	ADJ	ADJD	Degree=Cmp	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	$,	_	_	_	_	_
+10	wenn	wenn	SCONJ	KOUS	_	_	_	_	_
+11	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+12	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	erscheinung	Erscheinung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+14	beobachten	beobachten	VERB	VVFIN	VerbForm=Inf	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	$,	_	_	_	_	_
+16	die	der	PRON	PRELS	Case=Acc|Number=Plur|PronType=Dem,Rel	_	_	_	_
+17	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+18	als	als	ADP	KOKOM	_	_	_	_	_
+19	begriffliche	begrifflich	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+20	wucherung	Wucherung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+21	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+22	wortbildung	Wortbildung	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+23	oder	oder	CCONJ	KON	_	_	_	_	_
+24	als	als	ADP	KOKOM	_	_	_	_	_
+25	variation	Variation	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+26	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+27	begriffs	Begriff	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+28	bezeichnen	bezeichnen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+29	dürfen	dürfen	AUX	VMFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 1
+# sent_id = goetternamen-begriffliche-wucherung-p1-s4
+# text = Wichtigere begriffe werden leicht in der weise fortgebildet, dass sie durch zusammensetzung mit einem anderen wortstamm eine besondere wendung oder färbung erhalten ohne dadurch den maassgebenden einfluss auf die bedeutung einzubüssen;
+1	Wichtigere	wichtig	ADJ	ADJA	Case=Nom|Degree=Cmp|Gender=Masc|Number=Plur	_	_	_	_
+2	begriffe	Begriff	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+3	werden	werden	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+4	leicht	leicht	ADJ	ADJD	Degree=Pos	_	_	_	_
+5	in	in	ADP	APPR	_	_	_	_	_
+6	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	weise	weis	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+8	fortgebildet	forebilden	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	$,	_	_	_	_	_
+10	dass	dass	SCONJ	KOUS	_	_	_	_	_
+11	sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+12	durch	durch	ADP	APPR	_	_	_	_	_
+13	zusammensetzung	Zusammensetzung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+14	mit	mit	ADP	APPR	_	_	_	_	_
+15	einem	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+16	anderen	anderer	DET	ADJA	Case=Dat|Gender=Masc|Number=Sing|PronType=Ind	_	_	_	_
+17	wortstamm	Wortstamm	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+18	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+19	besondere	besonder	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+20	wendung	Wendung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+21	oder	oder	CCONJ	KON	_	_	_	_	_
+22	färbung	Färbung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+23	erhalten	erhalten	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+24	ohne	ohne	ADP	KOUI	_	_	_	_	_
+25	dadurch	dadurch	ADV	PAV	PronType=Dem	_	_	_	_
+26	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+27	maassgebenden	maassgebend	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+28	einfluss	Einfluss	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+29	auf	auf	ADP	APPR	_	_	_	_	_
+30	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+31	bedeutung	Bedeutung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+32	einzubüssen	Einzubuss	VERB	VVIZU	VerbForm=Inf	_	_	_	SpaceAfter=No
+33	;	;	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 1
+# sent_id = goetternamen-begriffliche-wucherung-p1-s5
+# text = das hinzutretende wort scheint in solchen fällen vielmehr die stelle eines determinierenden elements zu versehn, als die des entscheidenden begriffs.
+1	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+2	hinzutretende	hinzutretend	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+3	wort	wort	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+4	scheint	scheinen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	in	in	ADP	APPR	_	_	_	_	_
+6	solchen	solcher	DET	PIAT	Case=Dat|Gender=Masc|Number=Plur|PronType=Dem	_	_	_	_
+7	fällen	Fall	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+8	vielmehr	vielmehr	ADV	ADV	_	_	_	_	_
+9	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+10	stelle	Stelle	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+11	eines	ein	DET	ART	Case=Gen|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+12	determinierenden	determinierend	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+13	elements	Element	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+14	zu	zu	PART	PTKZU	_	_	_	_	_
+15	versehn	versehn	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	$,	_	_	_	_	_
+17	als	als	ADP	KOKOM	_	_	_	_	_
+18	die	der	PRON	PDS	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+19	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+20	entscheidenden	entscheidend	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+21	begriffs	Begriff	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 1
+# sent_id = goetternamen-begriffliche-wucherung-p1-s6
+# text = So berührt sich diese erscheinung sehr nahe mit dem rein sprachlichen vorgang der suffixwucherung.
+1	So	so	ADV	ADV	_	_	_	_	_
+2	berührt	berühren	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+4	diese	dieser	DET	PDAT	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+5	erscheinung	Erscheinung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+6	sehr	sehr	ADV	ADV	_	_	_	_	_
+7	nahe	nahe	ADJ	ADJD	Degree=Pos	_	_	_	_
+8	mit	mit	ADP	APPR	_	_	_	_	_
+9	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	rein	rein	ADJ	ADV	Degree=Pos	_	_	_	_
+11	sprachlichen	sprachlich	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+12	vorgang	Vorgang	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+13	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	suffixwucherung	Suffixwucherung	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 1
+# sent_id = goetternamen-begriffliche-wucherung-p1-s7
+# text = Die grenzen zwischen suffix und compositionselement verlaufen zuweilen fast unmerklich in einander.
+1	Die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	grenzen	Grenze	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+3	zwischen	zwischen	ADP	APPR	_	_	_	_	_
+4	suffix	suffix	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+5	und	und	CCONJ	KON	_	_	_	_	_
+6	compositionselement	compositionselement	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+7	verlaufen	verlaufen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	zuweilen	zuweilen	ADV	ADV	_	_	_	_	_
+9	fast	fast	ADV	ADV	_	_	_	_	_
+10	unmerklich	unmerklich	ADJ	ADJD	Degree=Pos	_	_	_	_
+11	in	in	ADP	APPR	_	_	_	_	_
+12	einander	einander	ADV	ADV	_	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 1
+# sent_id = goetternamen-begriffliche-wucherung-p1-s8
+# text = In einem worte wie ἀλλόκοτος oder νεόκοτος (Aisch.
+1	In	in	ADP	APPR	_	_	_	_	_
+2	einem	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+3	worte	Wort	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+4	wie	wie	ADP	KOKOM	_	_	_	_	_
+5	ἀ	ἀ	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+6	λλόκοτος	λλόκοτος	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+7	oder	oder	CCONJ	KON	_	_	_	_	_
+8	νεόκοτος	Νεόκοτος	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+9	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+10	Aisch	Aisch	ADJ	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 1
+# sent_id = goetternamen-begriffliche-wucherung-p1-s9
+# text = Pers.
+1	Pers	Pers	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+2	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 1
+# sent_id = goetternamen-begriffliche-wucherung-p1-s10
+# text = 256 Sieben 804) haben die Attiker sicher nicht eine zusammensetzung sondern eine ableitung von ἄλλος und νέος empfunden.
+1	256	256	NUM	CARD	NumType=Card	_	_	_	_
+2	Sieben	sieben	X	NN	_	_	_	_	_
+3	804	804	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+4	)	)	PUNCT	$(	_	_	_	_	_
+5	haben	haben	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	Attiker	Attiker	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+8	sicher	sicher	ADJ	ADV	Degree=Pos	_	_	_	_
+9	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+10	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+11	zusammensetzung	Zusammensetzung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+12	sondern	sondern	CCONJ	KON	_	_	_	_	_
+13	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+14	ableitung	Ableitung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+15	von	von	ADP	APPR	_	_	_	_	_
+16	ἄ	ἄ	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+17	λλος	λλος	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+18	und	und	CCONJ	KON	_	_	_	_	_
+19	νέος	νέος	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+20	empfunden	empfinden	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 2
+# sent_id = goetternamen-begriffliche-wucherung-p2-s1
+# text = Die dichterische sprache hat das bedürfniss und die neigung, abgegriffene und ausgeweitete begriffe umzuprägen und zu erneuen.
+1	Die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	dichterische	dichterisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+3	sprache	Sprache	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+4	hat	haben	VERB	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+6	bedürfniss	bedürfniss	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+7	und	und	CCONJ	KON	_	_	_	_	_
+8	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	neigung	Neigung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	$,	_	_	_	_	_
+11	abgegriffene	abgegriffen	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+12	und	und	CCONJ	KON	_	_	_	_	_
+13	ausgeweitete	ausgeweitet	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+14	begriffe	begriffe	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+15	umzuprägen	umprägen	VERB	VVIZU	VerbForm=Inf	_	_	_	_
+16	und	und	CCONJ	KON	_	_	_	_	_
+17	zu	zu	PART	PTKZU	_	_	_	_	_
+18	erneuen	erneuen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 2
+# sent_id = goetternamen-begriffliche-wucherung-p2-s2
+# text = Den griechischen dichtern bietet dazu die variation nicht nur der form sondern auch des begriffs ein bequemes mittel.
+1	Den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	griechischen	griechisch	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+3	dichtern	Dicht	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+4	bietet	bieten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	dazu	dazu	ADV	PAV	PronType=Dem	_	_	_	_
+6	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	variation	Variation	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+8	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+9	nur	nur	ADV	ADV	_	_	_	_	_
+10	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	form	Form	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+12	sondern	sondern	CCONJ	KON	_	_	_	_	_
+13	auch	auch	ADV	ADV	_	_	_	_	_
+14	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+15	begriffs	Begriff	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+16	ein	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+17	bequemes	bequem	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+18	mittel	Mittel	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 2
+# sent_id = goetternamen-begriffliche-wucherung-p2-s3
+# text = Besonders der höhere stil der lyrik und der tragödie bildet massenhaft zusammensetzungen zu dem zweck, einem alltäglichen worte durch den begrifflichen zuwachs nur gleichsam eine neue seite abzugewinnen.
+1	Besonders	besonders	ADV	ADV	_	_	_	_	_
+2	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+3	höhere	hoch	ADJ	ADJA	Case=Nom|Degree=Cmp|Gender=Masc|Number=Sing	_	_	_	_
+4	stil	stil	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+5	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+6	lyrik	lyrik	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+7	und	und	CCONJ	KON	_	_	_	_	_
+8	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	tragödie	Tragödie	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+10	bildet	bilden	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	massenhaft	massenhaft	ADJ	ADJD	Degree=Pos	_	_	_	_
+12	zusammensetzungen	Zusammensetzung	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+13	zu	zu	ADP	APPR	_	_	_	_	_
+14	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+15	zweck	zweck	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	$,	_	_	_	_	_
+17	einem	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+18	alltäglichen	alltäglich	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+19	worte	Wort	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+20	durch	durch	ADP	APPR	_	_	_	_	_
+21	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+22	begrifflichen	begrifflich	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+23	zuwachs	zuwachs	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+24	nur	nur	ADV	ADV	_	_	_	_	_
+25	gleichsam	gleichsam	ADV	ADV	_	_	_	_	_
+26	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+27	neue	neu	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+28	seite	Seite	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+29	abzugewinnen	abgewinnen	VERB	VVIZU	VerbForm=Inf	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 2
+# sent_id = goetternamen-begriffliche-wucherung-p2-s4
+# text = Indem das hinzugenommene compositionselement sich enge an den maassgebenden begriff des satzes anschliesst, wird dem hörer der genuss einer dem bedürfniss des augenblicks entsprungenen neubildung gewährt und zugleich dem grundbegriff seine volle bedeutung gewahrt.
+1	Indem	indem	SCONJ	KOUS	_	_	_	_	_
+2	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+3	hinzugenommene	hinzugenommen	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+4	compositionselement	Compositionselement	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+5	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+6	enge	eng	ADJ	ADJD	Degree=Pos	_	_	_	_
+7	an	an	ADP	APPR	_	_	_	_	_
+8	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	maassgebenden	maassgebend	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+10	begriff	begreifen	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+11	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+12	satzes	Satz	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+13	anschliesst	anschliessen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	$,	_	_	_	_	_
+15	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+16	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+17	hörer	Hörer	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+18	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+19	genuss	Genuss	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+20	einer	ein	DET	ART	Case=Gen|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+21	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+22	bedürfniss	bedürfniss	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+23	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+24	augenblicks	augenblicks	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+25	entsprungenen	entsprungen	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+26	neubildung	Neubildung	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+27	gewährt	gewähren	VERB	VVPP	VerbForm=Part	_	_	_	_
+28	und	und	CCONJ	KON	_	_	_	_	_
+29	zugleich	zugleich	ADV	ADV	_	_	_	_	_
+30	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+31	grundbegriff	grundbegriff	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+32	seine	sein	DET	PPOSAT	Case=Acc|Gender=Fem|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+33	volle	voll	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+34	bedeutung	Bedeutung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+35	gewahrt	wahren	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+36	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 3
+# sent_id = goetternamen-begriffliche-wucherung-p3-s1
+# text = So wird das einfache νέος ersetzt durch νεοχμός und νεόκοτος, worte die noch als ableitungen erscheinen mussten, aber je nach dem zusammenhange, in den der begriff ‘neu, jung’ eintritt, auch durch νεόγονος νεογνός, νέορτος νεοθαλής νεοτρεφής; νύκτιος und νύχιος finden ersatz in νύκτερος νυκτερινός νυκτέλιος, aber auch in νυκτηρεφής νυκτίβρομος νυκτιδρόμος νυκτιπόλος νυκτίπλαγκτος νυκτιφαής νυκτιφανής νυκτίφαντος νυκτερωπός; μέλας durch μελάγχιμος μελαγχίτων μελαμβαθής μελαμφαής μελαναυγής μελανόχρως.
+1	So	so	ADV	ADV	_	_	_	_	_
+2	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+3	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+4	einfache	einfach	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+5	νέος	Νέος	PROPN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+6	ersetzt	ersetzen	VERB	VVPP	VerbForm=Part	_	_	_	_
+7	durch	durch	ADP	APPR	_	_	_	_	_
+8	νεοχμός	νεοχμός	PROPN	NE	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+9	und	und	CCONJ	KON	_	_	_	_	_
+10	νεόκοτος	νεόκοτος	NOUN	NE	Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	worte	worte	ADV	NN	Case=Nom|Gender=Neut|Number=Plur	_	_	_	_
+13	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+14	noch	noch	ADV	ADV	_	_	_	_	_
+15	als	als	ADP	KOKOM	_	_	_	_	_
+16	ableitungen	Ableitung	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+17	erscheinen	erscheinen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+18	mussten	müssen	AUX	VMFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	$,	_	_	_	_	_
+20	aber	aber	CCONJ	KON	_	_	_	_	_
+21	je	je	ADV	ADV	_	_	_	_	_
+22	nach	nach	ADP	APPR	_	_	_	_	_
+23	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+24	zusammenhange	zusammenhange	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	$,	_	_	_	_	_
+26	in	in	ADP	APPR	_	_	_	_	_
+27	den	der	PRON	PRELS	Case=Acc|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+28	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+29	begriff	begreifen	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+30	‘	‘	PROPN	ADV	_	_	_	_	SpaceAfter=No
+31	neu	neu	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	$,	_	_	_	_	_
+33	jung	jung	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+34	’	’	PUNCT	XY	_	_	_	_	_
+35	eintritt	eintreten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+36	,	,	PUNCT	$,	_	_	_	_	_
+37	auch	auch	ADV	ADV	_	_	_	_	_
+38	durch	durch	ADP	APPR	_	_	_	_	_
+39	νεόγονος	Νεόγονος	PROPN	NE	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+40	νεογνός	νεογνός	PROPN	NE	Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+41	,	,	PUNCT	$,	_	_	_	_	_
+42	νέορτος	νέορτος	PROPN	NE	Foreign=Yes	_	_	_	_
+43	νεοθαλής	νεοθαλής	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+44	νεοτρεφής	νεοτρεφής	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+45	;	;	PUNCT	$.	_	_	_	_	_
+46	νύκτιος	Νύκτιος	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+47	und	und	CCONJ	KON	_	_	_	_	_
+48	νύχιος	Νύχιος	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+49	finden	finden	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+50	ersatz	Ersatz	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+51	in	in	ADP	APPR	_	_	_	_	_
+52	νύκτερος	νύκτερος	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+53	νυκτερινός	νυκτερινός	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+54	νυκτέλιος	νυκτέλιος	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+55	,	,	PUNCT	$,	_	_	_	_	_
+56	aber	aber	CCONJ	KON	_	_	_	_	_
+57	auch	auch	ADV	ADV	_	_	_	_	_
+58	in	in	ADP	APPR	_	_	_	_	_
+59	νυκτηρεφής	νυκτηρεφής	PROPN	NE	Foreign=Yes	_	_	_	_
+60	νυκτίβρομος	νυκτίβρομος	PROPN	NE	Foreign=Yes	_	_	_	_
+61	νυκτιδρόμος	νυκτιδρόμος	PROPN	NE	Foreign=Yes	_	_	_	_
+62	νυκτι	νυκτι	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+63	π	π	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+64	όλος	όλος	PROPN	FM	Foreign=Yes	_	_	_	_
+65	νυκτί	νυκτί	PROPN	FM	Foreign=Yes	_	_	_	SpaceAfter=No
+66	π	π	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+67	λαγκτος	λαγκτος	PROPN	NE	Foreign=Yes	_	_	_	_
+68	νυκτιφαής	νυκτιφαής	PROPN	FM	Foreign=Yes	_	_	_	_
+69	νυκτιφανής	νυκτιφανής	PROPN	FM	Foreign=Yes	_	_	_	_
+70	νυκτίφαντος	νυκτίφαντος	PROPN	FM	Foreign=Yes	_	_	_	_
+71	νυκτερω	νυκτερω	PROPN	FM	Foreign=Yes	_	_	_	SpaceAfter=No
+72	πός	πός	PROPN	FM	Foreign=Yes	_	_	_	SpaceAfter=No
+73	;	;	PUNCT	$.	_	_	_	_	_
+74	μέλας	μέλας	PROPN	FM	Foreign=Yes	_	_	_	_
+75	durch	durch	ADP	APPR	_	_	_	_	_
+76	με	με	PROPN	FM	Foreign=Yes	_	_	_	SpaceAfter=No
+77	λάγχιμος	λάγχιμος	PROPN	FM	Foreign=Yes	_	_	_	_
+78	μελαγχίτων	μελαγχίτων	PROPN	FM	Foreign=Yes	_	_	_	_
+79	μελαμβαθής	μελαμβαθής	PROPN	FM	Foreign=Yes	_	_	_	_
+80	μελαμφαής	μελαμφαής	PROPN	FM	Foreign=Yes	_	_	_	_
+81	μελαναυγής	μελαναυγής	PROPN	FM	Foreign=Yes	_	_	_	_
+82	μελανόχρως	μελανόχρως	PROPN	FM	Foreign=Yes	_	_	_	SpaceAfter=No
+83	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 3
+# sent_id = goetternamen-begriffliche-wucherung-p3-s2
+# text = Namentlich Aischylos ist gross in dieser kunst der variation, deren kein höherer flug der dichtung entbehren kann.
+1	Namentlich	namentlich	ADJ	ADJD	Degree=Pos	_	_	_	_
+2	Aischylos	Aischylos	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	gross	groß	ADJ	ADJD	Degree=Pos	_	_	_	_
+5	in	in	ADP	APPR	_	_	_	_	_
+6	dieser	dieser	DET	PDAT	Case=Dat|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+7	kunst	Kunst	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+8	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	variation	Variation	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	$,	_	_	_	_	_
+11	deren	der	PRON	PRELAT	Case=Gen|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+12	kein	kein	DET	PIAT	Case=Nom|Gender=Masc|Number=Sing|PronType=Neg	_	_	_	_
+13	höherer	hoch	ADJ	ADJA	Case=Nom|Degree=Cmp|Gender=Masc|Number=Sing	_	_	_	_
+14	flug	flagen	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+15	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+16	dichtung	Dichtung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+17	entbehren	entbehren	VERB	VVINF	VerbForm=Inf	_	_	_	_
+18	kann	können	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 3
+# sent_id = goetternamen-begriffliche-wucherung-p3-s3
+# text = Jedes blatt seiner tragödien liefert anschauliche belege.
+1	Jedes	jeder	DET	PIAT	Case=Nom|Gender=Neut|Number=Sing|PronType=Tot	_	_	_	_
+2	blatt	blatt	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+3	seiner	sein	DET	PPOSAT	Case=Gen|Gender=Fem|Gender[psor]=Masc,Neut|Number=Plur|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+4	tragödien	Tragödie	NOUN	NN	Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+5	liefert	liefern	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	anschauliche	anschaulich	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+7	belege	Beleg	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+8	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 3
+# sent_id = goetternamen-begriffliche-wucherung-p3-s4
+# text = Schlagen wir die Perser auf, da lesen wir v. 12 ἰσχὺς Ἀσιατογενής statt Ἀσιάς 93 δολόμητιν ἀπάταν θεοῦ st.
+1	Schlagen	Schlage	VERB	VVFIN	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+2	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+3	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+4	Perser	Perser	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+5	auf	auf	ADP	PTKVZ	_	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	$,	_	_	_	_	_
+7	da	da	ADV	ADV	_	_	_	_	_
+8	lesen	lesen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+10	v.	von	X	APPR	_	_	_	_	_
+11	12	12	NUM	CARD	NumType=Card	_	_	_	_
+12	ἰσχὺς	ἰσχὺς	PROPN	NN	Foreign=Yes	_	_	_	_
+13	Ἀσιατογενής	ἀσιατογενής	PROPN	NE	Foreign=Yes	_	_	_	_
+14	statt	statt	ADP	APPR	_	_	_	_	_
+15	Ἀσιάς	ἀσιάς	PROPN	NE	Foreign=Yes	_	_	_	_
+16	93	93	PROPN	CARD	NumType=Card	_	_	_	_
+17	δολόμητιν	δολόμητιν	PROPN	FM	Foreign=Yes	_	_	_	_
+18	ἀ	ἀ	PROPN	FM	Foreign=Yes	_	_	_	SpaceAfter=No
+19	π	π	PROPN	FM	Foreign=Yes	_	_	_	SpaceAfter=No
+20	άταν	άταν	PROPN	FM	Foreign=Yes	_	_	_	_
+21	θεοῦ	θεοῦ	PROPN	FM	Foreign=Yes	_	_	_	_
+22	st	st	X	FM	Foreign=Yes	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 3
+# sent_id = goetternamen-begriffliche-wucherung-p3-s5
+# text = δόλιον 114 μελαγχίτων φρήν 139 λείπεται μονόζυξ mit oxymoron st. μόνη 142 φροντίδα βαθύβουλον st. βαθεῖαν 159 χρυσεοστόλμους δόμους st.
+1	δόλιον	Δόλιον	PROPN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	114	114	NUM	CARD	NumType=Card	_	_	_	_
+3	μελαγχίτων	μελαγχίτων	PROPN	NN	Foreign=Yes	_	_	_	_
+4	φρήν	φρήν	PROPN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+5	139	139	NUM	CARD	NumType=Card	_	_	_	_
+6	λεί	λεί	PROPN	NN	Foreign=Yes	_	_	_	SpaceAfter=No
+7	πεται	πεται	PROPN	FM	Foreign=Yes	_	_	_	_
+8	μονόζυξ	μονόζυξ	PROPN	FM	Foreign=Yes	_	_	_	_
+9	mit	mit	ADP	APPR	_	_	_	_	_
+10	oxymoron	oxymoron	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+11	st	st	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	$.	_	_	_	_	_
+13	μόνη	μόνη	PROPN	NN	Foreign=Yes	_	_	_	_
+14	142	142	NUM	CARD	NumType=Card	_	_	_	_
+15	φροντίδα	φροντίδα	PROPN	NN	Foreign=Yes	_	_	_	_
+16	βαθύβουλον	βαθύβουλον	PROPN	FM	Foreign=Yes	_	_	_	_
+17	st.	st.	PROPN	FM	Foreign=Yes	_	_	_	_
+18	βαθεῖαν	βαθεῖαν	PROPN	FM	Foreign=Yes	_	_	_	_
+19	159	159	NUM	CARD	NumType=Card	_	_	_	_
+20	χρυσεοστόλμους	χρυσεοστόλμους	PROPN	FM	Foreign=Yes	_	_	_	_
+21	δόμους	δόμους	PROPN	FM	Foreign=Yes	_	_	_	_
+22	st	st	X	FM	Foreign=Yes	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 3
+# sent_id = goetternamen-begriffliche-wucherung-p3-s6
+# text = χρυσοῦς 256 κακὰ νεόκοτα 301 νυκτὸς ἐκ μελαγχίμου 367 πόρους ἁλιρρόθους 415 ἐμβόλοις χαλκοστόμοις 432 πλῆθος τοσουτάριθμον 501 κρυσταλλοπῆγα διὰ (l. δὴ) πόρον 543 εὐνὰς ἁβροχίτωνας 633 πολεμοφθόροις ἄταις 818 τριτοσπόρῳ γενεᾷ usw.
+1	χρυσοῦς	χρυσοῦς	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	256	256	NUM	CARD	NumType=Card	_	_	_	_
+3	κακὰ	κακὰ	PROPN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	νεόκοτα	νεόκοτα	PROPN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+5	301	301	NUM	CARD	NumType=Card	_	_	_	_
+6	νυκτὸς	νυκτὸς	PROPN	NN	Foreign=Yes	_	_	_	_
+7	ἐκ	ἐκ	PROPN	NN	Foreign=Yes	_	_	_	_
+8	μελαγχίμου	μελαγχίμου	PROPN	NN	Foreign=Yes	_	_	_	_
+9	367	367	PROPN	CARD	NumType=Card	_	_	_	_
+10	π	π	PROPN	NN	Foreign=Yes	_	_	_	SpaceAfter=No
+11	όρους	όρους	PROPN	FM	Foreign=Yes	_	_	_	_
+12	ἁλιρρόθους	ἁλιρρόθους	PROPN	NN	Foreign=Yes	_	_	_	_
+13	415	415	PROPN	CARD	NumType=Card	_	_	_	_
+14	ἐμβόλοις	ἐμβόλοις	PROPN	NN	Foreign=Yes	_	_	_	_
+15	χαλκοστόμοις	χαλκοστόμοις	PROPN	NN	Foreign=Yes	_	_	_	_
+16	432	432	PROPN	CARD	NumType=Card	_	_	_	_
+17	π	π	PROPN	NN	Foreign=Yes	_	_	_	SpaceAfter=No
+18	λῆθος	λῆθος	PROPN	NN	Foreign=Yes	_	_	_	_
+19	τοσουτάριθμον	τοσουτάριθμον	PROPN	NN	Foreign=Yes	_	_	_	_
+20	501	501	NUM	CARD	NumType=Card	_	_	_	_
+21	κρυσταλλοπ	κρυσταλλοπ	PROPN	NN	Foreign=Yes	_	_	_	SpaceAfter=No
+22	ῆγα	ῆγα	PROPN	FM	Foreign=Yes	_	_	_	_
+23	διὰ	διὰ	PROPN	NE	Foreign=Yes	_	_	_	_
+24	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+25	l.	l.	X	NE	Foreign=Yes	_	_	_	_
+26	δὴ	δὴ	PROPN	NE	_	_	_	_	SpaceAfter=No
+27	)	)	PUNCT	$(	_	_	_	_	_
+28	π	π	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+29	όρον	όρον	PROPN	FM	Foreign=Yes	_	_	_	_
+30	543	543	NUM	CARD	NumType=Card	_	_	_	_
+31	εὐνὰς	εὐνὰς	PROPN	NN	Foreign=Yes	_	_	_	_
+32	ἁβροχίτω	ἁβροχίτω	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+33	νας	νας	PROPN	NE	Foreign=Yes	_	_	_	_
+34	633	633	PROPN	CARD	NumType=Card	_	_	_	_
+35	πολεμοφθόροις	πολεμοφθόροις	PROPN	NN	Foreign=Yes	_	_	_	_
+36	ἄταις	ἄταις	PROPN	NE	Foreign=Yes	_	_	_	_
+37	818	818	NUM	CARD	NumType=Card	_	_	_	_
+38	τριτοσπόρῳ	τριτοσπόρῳ	PROPN	FM	Foreign=Yes	_	_	_	_
+39	γενεᾷ	γενεᾷ	PROPN	FM	Foreign=Yes	_	_	_	_
+40	usw	usw	X	NE	Case=Nom|Number=Sing	_	_	_	SpaceAfter=No
+41	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 4
+# sent_id = goetternamen-begriffliche-wucherung-p4-s1
+# text = Besondere mittel der dichterischen sprache gibt es, abgesehen vom verse, nicht.
+1	Besondere	besonder	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Plur	_	_	_	_
+2	mittel	mittel	NOUN	NN	_	_	_	_	_
+3	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+4	dichterischen	dichterisch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+5	sprache	Sprache	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+6	gibt	geben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	$,	_	_	_	_	_
+9	abgesehen	abgesehen	VERB	VVPP	VerbForm=Part	_	_	_	_
+10-11	vom	_	_	_	_	_	_	_	_
+10	von	von	ADP	APPR	_	_	_	_	_
+11	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+12	verse	versen	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	$,	_	_	_	_	_
+14	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 4
+# sent_id = goetternamen-begriffliche-wucherung-p4-s2
+# text = Der dichter ist nur in höherem maasse als andere ein echter begnadeter sohn seines volkes, der mit feinem ohr die weisen der heimischen denkart und rede erlauscht und, indem er sie vertieft und verschönert erklingen lässt, dem hörer ans herz greift.
+1	Der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	dichter	dicht	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	nur	nur	ADV	ADV	_	_	_	_	_
+5	in	in	ADP	APPR	_	_	_	_	_
+6	höherem	hoch	ADJ	ADJA	Case=Dat|Degree=Cmp|Gender=Neut|Number=Sing	_	_	_	_
+7	maasse	maasse	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+8	als	als	ADP	KOKOM	_	_	_	_	_
+9	andere	anderer	DET	PIS	Case=Nom|Number=Plur|PronType=Ind	_	_	_	_
+10	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+11	echter	echt	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+12	begnadeter	begnadet	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+13	sohn	Sohn	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+14	seines	sein	DET	PPOSAT	Case=Gen|Gender=Neut|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+15	volkes	Volk	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	$,	_	_	_	_	_
+17	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+18	mit	mit	ADP	APPR	_	_	_	_	_
+19	feinem	fein	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+20	ohr	ohr	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+21	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+22	weisen	weise	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+23	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+24	heimischen	heimisch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+25	denkart	denkaren	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+26	und	und	CCONJ	KON	_	_	_	_	_
+27	rede	rede	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+28	erlauscht	erlauschen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+29	und	und	CCONJ	KON	_	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	$,	_	_	_	_	_
+31	indem	indem	SCONJ	KOUS	_	_	_	_	_
+32	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+33	sie	sie	PRON	PPER	Case=Acc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+34	vertieft	vertieft	VERB	ADJD	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+35	und	und	CCONJ	KON	_	_	_	_	_
+36	verschönert	verschönern	ADJ	ADJD	Degree=Pos	_	_	_	_
+37	erklingen	erklingen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+38	lässt	lassen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+39	,	,	PUNCT	$,	_	_	_	_	_
+40	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+41	hörer	Hörer	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+42-43	ans	_	_	_	_	_	_	_	_
+42	an	an	ADP	APPR	_	_	_	_	_
+43	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+44	herz	Herz	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+45	greift	greifen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+46	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 4
+# sent_id = goetternamen-begriffliche-wucherung-p4-s3
+# text = Auch in dem vorliegenden falle dürfen wir gewiss sein eine redeform, die nur der höheren dichtkunst eigen scheint, von dem volke vorgebildet zu sehn.
+1	Auch	auch	ADV	ADV	_	_	_	_	_
+2	in	in	ADP	APPR	_	_	_	_	_
+3	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+4	vorliegenden	vorliegend	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+5	falle	fallen	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+6	dürfen	dürfen	AUX	VMFIN	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+8	gewiss	Gewiss	ADJ	ADJD	Degree=Pos	_	_	_	_
+9	sein	sein	AUX	VAINF	VerbForm=Inf	_	_	_	_
+10	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+11	redeform	Redeform	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	$,	_	_	_	_	_
+13	die	der	PRON	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+14	nur	nur	ADV	ADV	_	_	_	_	_
+15	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+16	höheren	hoch	ADJ	ADJA	Case=Dat|Degree=Cmp|Gender=Fem|Number=Sing	_	_	_	_
+17	dichtkunst	Dichtkunst	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+18	eigen	eigen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+19	scheint	scheinen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	$,	_	_	_	_	_
+21	von	von	ADP	APPR	_	_	_	_	_
+22	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+23	volke	volk	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+24	vorgebildet	vorbilden	VERB	VVPP	VerbForm=Part	_	_	_	_
+25	zu	zu	PART	PTKZU	_	_	_	_	_
+26	sehn	sehn	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 4
+# sent_id = goetternamen-begriffliche-wucherung-p4-s4
+# text = Die sprache des cultus erbringt den beweis.
+1	Die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	sprache	Sprache	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+3	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+4	cultus	cultus	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+5	erbringt	erbringen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	beweis	beweis	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+8	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 5
+# sent_id = goetternamen-begriffliche-wucherung-p5-s1
+# text = Jedem leser bekannt und keines wortes bedürftig ist der fortschritt von Ἑκάτη zu Ἑκαέργη, von Ἕκατος, das im epos nicht nur beiname sondern auch name des Apollon (so Α 385 Υ 71) ist, zu Ἑκάεργος Ἑκηβόλος Ἑκατηβόλος Ἑκατηβελέτης.
+1	Jedem	jeder	DET	PIAT	Case=Dat|Gender=Masc|Number=Sing|PronType=Tot	_	_	_	_
+2	leser	leser	NOUN	ADJD	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+3	bekannt	bekannt	ADJ	ADJD	Degree=Pos	_	_	_	_
+4	und	und	CCONJ	KON	_	_	_	_	_
+5	keines	kein	DET	PIAT	Case=Nom|Gender=Neut|Number=Sing|PronType=Tot	_	_	_	_
+6	wortes	Wort	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+7	bedürftig	bedürftig	ADJ	ADJD	Degree=Pos	_	_	_	_
+8	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	fortschritt	Fortschritt	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+11	von	von	ADP	APPR	_	_	_	_	_
+12	Ἑκάτη	ἑκάτη	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+13	zu	zu	ADP	APPR	_	_	_	_	_
+14	Ἑκαέργη	ἑκαέργη	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	$,	_	_	_	_	_
+16	von	von	ADP	APPR	_	_	_	_	_
+17	Ἕκατος	ἕκατος	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	$,	_	_	_	_	_
+19	das	der	PRON	PRELS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+20-21	im	_	_	_	_	_	_	_	_
+20	in	in	ADP	APPR	_	_	_	_	_
+21	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+22	epos	epos	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+23	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+24	nur	nur	ADV	ADV	_	_	_	_	_
+25	beiname	beiname	NOUN	ADJA	_	_	_	_	_
+26	sondern	sondern	CCONJ	KON	_	_	_	_	_
+27	auch	auch	ADV	ADV	_	_	_	_	_
+28	name	name	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+29	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+30	Apollon	Apollon	PROPN	NE	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+31	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+32	so	so	ADV	ADV	_	_	_	_	_
+33	Α	α	X	XY	_	_	_	_	_
+34	385	385	NUM	CARD	NumType=Card	_	_	_	_
+35	Υ	υ	X	XY	_	_	_	_	_
+36	71	71	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+37	)	)	PUNCT	$(	_	_	_	_	_
+38	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+39	,	,	PUNCT	$,	_	_	_	_	_
+40	zu	zu	ADP	APPR	_	_	_	_	_
+41	Ἑκάεργος	ἑκάεργος	PROPN	NE	Foreign=Yes	_	_	_	_
+42	Ἑκηβόλος	ἑκηβόλος	PROPN	NE	Foreign=Yes	_	_	_	_
+43	Ἑκατηβόλος	ἑκατηβόλος	PROPN	NE	Foreign=Yes	_	_	_	_
+44	Ἑκατηβελέτης	ἑκατηβελέτης	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+45	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 5
+# sent_id = goetternamen-begriffliche-wucherung-p5-s2
+# text = Der gott der lichten höhe, Ζεὺς ἥμενος ὕψι (Υ 155), ὕψι περ ἐν νεφέεσσι καθήμενος (π 264), ὑψόθ’ ἐών (Κ 16), ist nicht nur Ζεὺς ὕπατος seit Homer, auch im cultus, sondern auch schlechthin Ὕπατος, mindestens in Boiotien, wo der eigenname Ὑπατόδωρος gebräuchlich war;
+1	Der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	gott	Gott	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+4	lichten	licht	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+5	höhe	ocö	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	$,	_	_	_	_	_
+7	Ζεὺς	ζεὺς	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+8	ἥμενος	ἥμενος	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+9	ὕψι	ὕψι	PROPN	NE	Foreign=Yes	_	_	_	_
+10	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+11	Υ	υ	X	XY	_	_	_	_	_
+12	155	155	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+13	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	$,	_	_	_	_	_
+15	ὕψι	ὕψι	PROPN	NE	Foreign=Yes	_	_	_	_
+16	περ	περ	PROPN	NE	Foreign=Yes	_	_	_	_
+17	ἐν	ἐν	PROPN	NE	Foreign=Yes	_	_	_	_
+18	νεφέεσσι	νεφέεσσι	PROPN	NE	Foreign=Yes	_	_	_	_
+19	καθήμενος	καθήμενος	PROPN	NE	Foreign=Yes	_	_	_	_
+20	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+21	π	π	X	XY	_	_	_	_	_
+22	264	264	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+23	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	$,	_	_	_	_	_
+25	ὑψόθ	ὑψόθ	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+26	’	’	PROPN	NE	_	_	_	_	_
+27	ἐών	ἐών	PROPN	NE	Foreign=Yes	_	_	_	_
+28	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+29	Κ	κ	X	XY	_	_	_	_	_
+30	16	16	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+31	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	$,	_	_	_	_	_
+33	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+34	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+35	nur	nur	ADV	ADV	_	_	_	_	_
+36	Ζεὺς	ζεὺς	PROPN	NE	Foreign=Yes	_	_	_	_
+37	ὕπ	ὕπ	X	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+38	ατος	ατος	PROPN	NE	Foreign=Yes	_	_	_	_
+39	seit	seit	ADP	APPR	_	_	_	_	_
+40	Homer	Homer	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+41	,	,	PUNCT	$,	_	_	_	_	_
+42	auch	auch	ADV	ADV	_	_	_	_	_
+43-44	im	_	_	_	_	_	_	_	_
+43	in	in	ADP	APPR	_	_	_	_	_
+44	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+45	cultus	cultus	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+46	,	,	PUNCT	$,	_	_	_	_	_
+47	sondern	sondern	CCONJ	KON	_	_	_	_	_
+48	auch	auch	ADV	ADV	_	_	_	_	_
+49	schlechthin	schlechthin	ADJ	ADJD	Degree=Pos	_	_	_	_
+50	Ὕπ	ὕπ	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+51	ατος	ατος	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+52	,	,	PUNCT	$,	_	_	_	_	_
+53	mindestens	mindestens	ADV	ADV	_	_	_	_	_
+54	in	in	ADP	APPR	_	_	_	_	_
+55	Boiotien	Boiotien	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+56	,	,	PUNCT	$,	_	_	_	_	_
+57	wo	wo	ADV	PWAV	PronType=Int	_	_	_	_
+58	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+59	eigenname	eigennam	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+60	Ὑπατόδωρος	ὑπατόδωρος	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+61	gebräuchlich	gebräuchlich	ADJ	ADJD	Degree=Pos	_	_	_	_
+62	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+63	;	;	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 5
+# sent_id = goetternamen-begriffliche-wucherung-p5-s3
+# text = der in Theben altheimische cultusname ὕψιστος wird seit Pindar allmählich immer allgemeiner.
+1	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	in	in	ADP	APPR	_	_	_	_	_
+3	Theben	Theben	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+4	altheimische	altheimisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+5	cultusname	cultusname	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+6	ὕψιστος	ὕψιστος	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+7	wird	werden	VERB	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	seit	seit	ADP	APPR	_	_	_	_	_
+9	Pindar	Pindar	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+10	allmählich	allmählich	ADJ	ADJD	Degree=Pos	_	_	_	_
+11	immer	immer	ADV	ADV	_	_	_	_	_
+12	allgemeiner	allgemein	ADJ	ADJD	Degree=Cmp	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 6
+# sent_id = goetternamen-begriffliche-wucherung-p6-s1
+# text = Aber schon im epos (Α 354 usf.)
+1	Aber	aber	CCONJ	KON	_	_	_	_	_
+2	schon	schon	ADV	ADV	_	_	_	_	_
+3-4	im	_	_	_	_	_	_	_	_
+3	in	in	ADP	APPR	_	_	_	_	_
+4	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+5	epos	epos	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+6	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+7	Α	α	X	XY	_	_	_	_	_
+8	354	354	NUM	CARD	NumType=Card	_	_	_	_
+9	usf	usf	X	NE	_	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+11	)	)	PUNCT	$(	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 6
+# sent_id = goetternamen-begriffliche-wucherung-p6-s2
+# text = ist Ζεὺς ὑψιβρεμέτης feste formel, und nicht minder Z. ὑψίζυγος zb.
+1	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+2	Ζεὺς	ζεὺς	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	ὑψιβρεμέτης	ὑψιβρεμέτης	ADJ	ADJD	Degree=Pos	_	_	_	_
+4	feste	fest	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+5	formel	formel	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	$,	_	_	_	_	_
+7	und	und	CCONJ	KON	_	_	_	_	_
+8	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+9	minder	minder	ADV	ADV	_	_	_	_	_
+10	Z.	Z.	X	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+11	ὑψίζυγος	ὑψίζυγος	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+12	zb	zb	X	NE	Case=Nom|Number=Sing	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 6
+# sent_id = goetternamen-begriffliche-wucherung-p6-s3
+# text = Δ 166 Ζεὺς.. Κρονίδης ὑψίζυγος αἰθέρι ναίων; ὑψιμέδων fügt die Hesiodische theogonie 529 hinzu, ὑψινεφής Pindar Ol. 5, 17;
+1	Δ	δ	PROPN	NE	_	_	_	_	_
+2	166	166	NUM	CARD	NumType=Card	_	_	_	_
+3	Ζεὺς	ζεὺς	PROPN	NN	_	_	_	_	SpaceAfter=No
+4	..	..	PUNCT	$(	_	_	_	_	_
+5	Κρονίδης	κρονίδης	PROPN	NE	Foreign=Yes	_	_	_	_
+6	ὑψίζυγος	ὑψίζυγος	PROPN	FM	Foreign=Yes	_	_	_	_
+7	αἰθέρι	αἰθέρι	PROPN	NE	Foreign=Yes	_	_	_	_
+8	ναίων	ναίων	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+9	;	;	PUNCT	$.	_	_	_	_	_
+10	ὑψιμέδ	ὑψιμέδ	PROPN	FM	Foreign=Yes	_	_	_	SpaceAfter=No
+11	ων	ων	PROPN	NE	Foreign=Yes	_	_	_	_
+12	fügt	fügen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+13	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	Hesiodische	hesiodisch	PROPN	ADJA	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+15	theogonie	Theogonie	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+16	529	529	NUM	CARD	NumType=Card	_	_	_	_
+17	hinzu	hinzu	ADV	PTKVZ	_	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	$,	_	_	_	_	_
+19	ὑψινεφής	ὑψινεφής	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+20	Pindar	Pindar	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+21	Ol	Ol	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	$.	_	_	_	_	_
+23	5	5	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	$,	_	_	_	_	_
+25	17	17	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+26	;	;	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 6
+# sent_id = goetternamen-begriffliche-wucherung-p6-s4
+# text = ὑψικέραυνος kennen wir durch Hesychios und die Sibyllinischen orakel.
+1	ὑψικέραυνος	ὑψικέραυνος	ADJ	ADJD	_	_	_	_	_
+2	kennen	kennen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+4	durch	durch	ADP	APPR	_	_	_	_	_
+5	Hesychios	Hesychios	PROPN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+6	und	und	CCONJ	KON	_	_	_	_	_
+7	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+8	Sibyllinischen	Sibyllinischen	PROPN	ADJA	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+9	orakel	orakel	PROPN	NN	Case=Acc|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 6
+# sent_id = goetternamen-begriffliche-wucherung-p6-s5
+# text = Das alles sind blosse wandelungen des begriffes ‘gott in der höhe’.
+1	Das	der	PRON	PDS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+2	alles	alle	DET	PIS	Case=Nom|Gender=Neut|Number=Sing|PronType=Tot	_	_	_	_
+3	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	blosse	bloß	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+5	wandelungen	Wandelung	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+6	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	begriffes	Begriff	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+8	‘	‘	PUNCT	$(	_	_	_	_	SpaceAfter=No
+9	gott	gott	NOUN	ADJD	_	_	_	_	_
+10	in	in	ADP	APPR	_	_	_	_	_
+11	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+12	höhe	höh	NOUN	ADJA	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+13	’	’	PUNCT	$(	_	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 6
+# sent_id = goetternamen-begriffliche-wucherung-p6-s6
+# text = Man stellt unwillkürlich dazu die in eigennamen erhaltenen spuren, wie Ὑψαῖος Ὑψεύς (so heisst der Lapithenkönig und vater der Kyrene und Themisto), Ὕψιμος Ὑψίων (platäischer heros nach Plut.
+1	Man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+2	stellt	stellen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	unwillkürlich	unwillkürlich	ADJ	ADJD	Degree=Pos	_	_	_	_
+4	dazu	dazu	ADV	PAV	PronType=Dem	_	_	_	_
+5	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	in	in	ADP	APPR	_	_	_	_	_
+7	eigennamen	eigennam	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+8	erhaltenen	erhalten	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+9	spuren	Spur	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	$,	_	_	_	_	_
+11	wie	wie	ADP	KOKOM	_	_	_	_	_
+12	Ὑψαῖος	ὑψαῖος	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+13	Ὑψεύς	ὑψεύς	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+14	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+15	so	so	ADV	ADV	_	_	_	_	_
+16	heisst	heißen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+18	Lapithenkönig	Lapithenkönig	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+19	und	und	CCONJ	KON	_	_	_	_	_
+20	vater	Vater	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+21	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+22	Kyrene	Kyrene	PROPN	NE	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+23	und	und	CCONJ	KON	_	_	_	_	_
+24	Themisto	Themisto	PROPN	NE	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+25	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	$,	_	_	_	_	_
+27	Ὕψιμος	Ὕψιμος	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+28	Ὑψίων	ὑψίων	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+29	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+30	platäischer	platäisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+31	heros	heros	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+32	nach	nach	ADP	APPR	_	_	_	_	_
+33	Plut	Plut	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+34	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 6
+# sent_id = goetternamen-begriffliche-wucherung-p6-s7
+# text = Arist.
+1	Arist	Arist	NOUN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+2	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 6
+# sent_id = goetternamen-begriffliche-wucherung-p6-s8
+# text = 11) und Ὑψοῦς, so Ὑψικράτης Ὑψικρέων Ὑψιμέδων Ὑψικλῆς Ὑψοκλέης (Delos).
+1	11	11	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+2	)	)	PUNCT	$(	_	_	_	_	_
+3	und	und	CCONJ	KON	_	_	_	_	_
+4	Ὑψοῦς	ὑψοῦς	NOUN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	so	so	ADV	ADV	_	_	_	_	_
+7	Ὑψικράτης	ὑψικράτης	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+8	Ὑψικρέων	ὑψικρέων	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+9	Ὑψιμέδων	ὑψιμέδων	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+10	Ὑψικλῆς	ὑψικλῆς	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+11	Ὑψοκλέης	ὑψοκλέης	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+12	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+13	Delos	Delos	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+14	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 6
+# sent_id = goetternamen-begriffliche-wucherung-p6-s9
+# text = Dergleichen wiederholt sich allenthaben bei den beinamen des Zeus.
+1	Dergleichen	dergleichen	ADV	ADV	_	_	_	_	_
+2	wiederholt	wiederholen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+4	allenthaben	allenthaben	PROPN	ADJD	_	_	_	_	_
+5	bei	bei	ADP	APPR	_	_	_	_	_
+6	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	beinamen	Beiname	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+8	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	Zeus	Zeus	PROPN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 6
+# sent_id = goetternamen-begriffliche-wucherung-p6-s10
+# text = Er ist νικαῖος νικάτωρ und νικηφόρος, τροπαῖος und τροπαιοῦχος, κεραύνιος κεραύνειος und κεραυνοβόλος κεραυνοῦχος κεραυνοβρόντης, ἑρκεῖος und μεσέρκειος (schol. BL zu Π 231) usf.
+1	Er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	νικαῖος	νικαῖος	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	νικάτωρ	νικάτωρ	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+5	und	und	CCONJ	KON	_	_	_	_	_
+6	νικηφόρος	νικηφόρος	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	$,	_	_	_	_	_
+8	τροπ	τροπ	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+9	αῖος	αῖος	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+10	und	und	CCONJ	KON	_	_	_	_	_
+11	τροπ	τροπ	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+12	αιοῦχος	αιοῦχος	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	$,	_	_	_	_	_
+14	κεραύνιος	Κεραύνιος	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+15	κεραύνειος	κεραύνειος	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+16	und	und	CCONJ	KON	_	_	_	_	_
+17	κεραυνοβόλος	κεραυνοβόλος	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+18	κεραυνοῦχος	κεραυνοῦχος	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+19	κεραυνοβρόντης	κεραυνοβρόντης	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	$,	_	_	_	_	_
+21	ἑρκεῖος	ἑρκεῖος	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+22	und	und	CCONJ	KON	_	_	_	_	_
+23	μεσέρκειος	μεσέρκειος	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+24	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+25	schol.	schol.	ADJ	ADJD	Degree=Pos	_	_	_	_
+26	BL	BL	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+27	zu	zu	ADP	APPR	_	_	_	_	_
+28	Π	π	X	XY	_	_	_	_	_
+29	231	231	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+30	)	)	PUNCT	$(	_	_	_	_	_
+31	usf	usf	X	NE	_	_	_	_	SpaceAfter=No
+32	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 7
+# sent_id = goetternamen-begriffliche-wucherung-p7-s1
+# text = Bei den blossen epitheta brauchen wir nicht stehen zu bleiben.
+1	Bei	bei	ADP	APPR	_	_	_	_	_
+2	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	blossen	bloss	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Neut|Number=Plur	_	_	_	_
+4	epitheta	epitheta	NOUN	NN	Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+5	brauchen	brauchen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+7	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+8	stehen	stehen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+9	zu	zu	PART	PTKZU	_	_	_	_	_
+10	bleiben	bleiben	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 7
+# sent_id = goetternamen-begriffliche-wucherung-p7-s2
+# text = Auf dem wege zur Akademie beachtet Pausanias (I 29, 2) im Kerameikos ein heiligthum der Artemis, worin sich schnitzbilder der Ἀρίστη und Καλλίστη befanden.
+1	Auf	auf	ADP	APPR	_	_	_	_	_
+2	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+3	wege	Weg	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+4-5	zur	_	_	_	_	_	_	_	_
+4	zu	zu	ADP	APPR	_	_	_	_	_
+5	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+6	Akademie	Akademie	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+7	beachtet	beachten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	Pausanias	Pausanias	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+9	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+10	I	I	X	XY	_	_	_	_	_
+11	29	29	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	$,	_	_	_	_	_
+13	2	2	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+14	)	)	PUNCT	$(	_	_	_	_	_
+15-16	im	_	_	_	_	_	_	_	_
+15	in	in	ADP	APPR	_	_	_	_	_
+16	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+17	Kerameikos	Kerameikos	PROPN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+18	ein	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+19	heiligthum	heiligthum	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+20	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+21	Artemis	Artemis	PROPN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	$,	_	_	_	_	_
+23	worin	worin	ADV	PWAV	PronType=Int	_	_	_	_
+24	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+25	schnitzbilder	schnitzbilder	NOUN	NN	Case=Nom|Gender=Neut|Number=Plur	_	_	_	_
+26	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+27	Ἀρίστη	ἀρίστη	PROPN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+28	und	und	CCONJ	KON	_	_	_	_	_
+29	Καλλίστη	καλλίστη	PROPN	NN	_	_	_	_	_
+30	befanden	befinden	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+31	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 7
+# sent_id = goetternamen-begriffliche-wucherung-p7-s3
+# text = Er hält diese bezeichnungen unter verweisung auf hymnen des Pamphos (s. s. 53) für ‘beinamen’ der Artemis.
+1	Er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	hält	halten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	diese	dieser	DET	PDAT	Case=Acc|Gender=Fem|Number=Plur|PronType=Dem	_	_	_	_
+4	bezeichnungen	Bezeichnung	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+5	unter	unter	ADP	APPR	_	_	_	_	_
+6	verweisung	Verweisung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+7	auf	auf	ADP	APPR	_	_	_	_	_
+8	hymnen	hymnen	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+9	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	Pamphos	Pamphos	PROPN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+11	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+12	s.	s.	X	ADV	_	_	_	_	_
+13	s.	s.	X	ADV	_	_	_	_	_
+14	53	53	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+15	)	)	PUNCT	$(	_	_	_	_	_
+16	für	für	ADP	APPR	_	_	_	_	_
+17	‘	‘	PUNCT	$(	_	_	_	_	SpaceAfter=No
+18	beinamen	beinamen	NOUN	ADJA	_	_	_	_	SpaceAfter=No
+19	’	’	X	$(	_	_	_	_	_
+20	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+21	Artemis	Artemis	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 7
+# sent_id = goetternamen-begriffliche-wucherung-p7-s4
+# text = Aber so gewiss die vorstellungen jener beiden göttlichen wesen in naher beziehung zu Artemis stehn mussten, wesensgleich konnten beide nicht sein: nicht éin bild ‘der besten und schönsten’, sondern bilder, eines der ‘besten’, ein anderes der ‘schönsten’ standen in dem heiligen raum.
+1	Aber	aber	CCONJ	KON	_	_	_	_	_
+2	so	so	ADV	ADV	_	_	_	_	_
+3	gewiss	gewiß	ADV	ADV	_	_	_	_	_
+4	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	vorstellungen	Vorstellung	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+6	jener	jener	DET	PDAT	Case=Gen|Gender=Masc|Number=Plur|PronType=Dem	_	_	_	_
+7	beiden	beide	DET	PIAT	Case=Gen|Gender=Masc|Number=Plur|NumType=Card|PronType=Tot	_	_	_	_
+8	göttlichen	göttlich	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+9	wesen	wesen	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+10	in	in	ADP	APPR	_	_	_	_	_
+11	naher	nah	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+12	beziehung	Beziehung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+13	zu	zu	ADP	APPR	_	_	_	_	_
+14	Artemis	Artemis	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+15	stehn	stehn	VERB	VVINF	VerbForm=Inf	_	_	_	_
+16	mussten	müssen	AUX	VMFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	$,	_	_	_	_	_
+18	wesensgleich	wesensgleich	ADJ	ADJD	Degree=Pos	_	_	_	_
+19	konnten	können	AUX	VMFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+20	beide	beide	DET	PIS	Case=Nom|Number=Plur|NumType=Card|PronType=Tot	_	_	_	_
+21	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+22	sein	sein	AUX	VAINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+23	:	:	PUNCT	$.	_	_	_	_	_
+24	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+25	éin	éin	DET	ART	Case=Nom|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+26	bild	Bild	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+27	‘	‘	PUNCT	$(	_	_	_	_	SpaceAfter=No
+28	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+29	besten	gut	ADJ	ADJA	Case=Gen|Degree=Sup|Gender=Fem|Number=Sing	_	_	_	_
+30	und	und	CCONJ	KON	_	_	_	_	_
+31	schönsten	schön	ADJ	ADJA	Case=Gen|Degree=Sup|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+32	’	’	NOUN	NN	_	_	_	_	SpaceAfter=No
+33	,	,	PUNCT	$,	_	_	_	_	_
+34	sondern	sondern	CCONJ	KON	_	_	_	_	_
+35	bilder	Bild	NOUN	NN	Case=Nom|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+36	,	,	PUNCT	$,	_	_	_	_	_
+37	eines	ein	DET	PIS	Case=Nom|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+38	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+39	‘	‘	PUNCT	$(	_	_	_	_	SpaceAfter=No
+40	besten	gut	ADJ	ADJA	Case=Gen|Degree=Sup|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+41	’	’	NOUN	XY	_	_	_	_	SpaceAfter=No
+42	,	,	PUNCT	$,	_	_	_	_	_
+43	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+44	anderes	anderer	DET	PIS	Case=Nom|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+45	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+46	‘	‘	PUNCT	$(	_	_	_	_	SpaceAfter=No
+47	schönsten	schön	ADJ	ADJA	Case=Gen|Degree=Sup|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+48	’	’	NOUN	$(	_	_	_	_	_
+49	standen	stehen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+50	in	in	ADP	APPR	_	_	_	_	_
+51	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+52	heiligen	heilig	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+53	raum	raum	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+54	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 7
+# sent_id = goetternamen-begriffliche-wucherung-p7-s5
+# text = Und so finden wir Ἀρίστη Ἀρίστα Ἀριστώ zu Athen und anderwärts als frauennamen.
+1	Und	und	CCONJ	KON	_	_	_	_	_
+2	so	so	ADV	ADV	_	_	_	_	_
+3	finden	finden	VERB	VVFIN	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+5	Ἀρίστη	ἀρίστη	PROPN	NE	Foreign=Yes	_	_	_	_
+6	Ἀρίστα	ἀρίστα	PROPN	NE	Foreign=Yes	_	_	_	_
+7	Ἀριστώ	ἀριστώ	NOUN	NE	Foreign=Yes	_	_	_	_
+8	zu	zu	ADP	APPR	_	_	_	_	_
+9	Athen	Athen	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+10	und	und	CCONJ	KON	_	_	_	_	_
+11	anderwärts	anderwärts	ADV	ADV	_	_	_	_	_
+12	als	als	ADP	KOKOM	_	_	_	_	_
+13	frauennamen	Frauenname	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 7
+# sent_id = goetternamen-begriffliche-wucherung-p7-s6
+# text = Nach dem sieg bei Salamis soll Themistokles einen tempel der Artemis gegründet und die göttin Ἀριστοβούλη genannt haben.
+1	Nach	nach	ADP	APPR	_	_	_	_	_
+2	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+3	sieg	Sieg	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+4	bei	bei	ADP	APPR	_	_	_	_	_
+5	Salamis	Salamis	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+6	soll	sollen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	Themistokles	Themistokles	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+8	einen	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+9	tempel	Tempel	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+10	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	Artemis	Artemis	PROPN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+12	gegründet	gründen	VERB	VVPP	VerbForm=Part	_	_	_	_
+13	und	und	CCONJ	KON	_	_	_	_	_
+14	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+15	göttin	göttin	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+16	Ἀριστοβούλη	ἀριστοβούλη	PROPN	ADJD	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+17	genannt	nennen	VERB	VVPP	VerbForm=Part	_	_	_	_
+18	haben	haben	AUX	VAINF	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 8
+# sent_id = goetternamen-begriffliche-wucherung-p8-s1
+# text = Der tempel lag in Melite, der westlichen vorstadt Athens, und zwar an der wüsten stätte, wo noch in der kaiserzeit und länger hin die leichen der hingerichteten und die werkzeuge der selbstmörder hingeworfen wurden.
+1	Der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	tempel	Tempel	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	lag	liegen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+4	in	in	ADP	APPR	_	_	_	_	_
+5	Melite	Melite	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	$,	_	_	_	_	_
+7	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	westlichen	westlich	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+9	vorstadt	Vorstadt	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+10	Athens	Athen	PROPN	NE	Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	und	und	CCONJ	KON	_	_	_	_	_
+13	zwar	zwar	ADV	ADV	_	_	_	_	_
+14	an	an	ADP	APPR	_	_	_	_	_
+15	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+16	wüsten	wüst	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+17	stätte	Statt	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	$,	_	_	_	_	_
+19	wo	wo	ADV	PWAV	PronType=Int	_	_	_	_
+20	noch	noch	ADV	ADV	_	_	_	_	_
+21	in	in	ADP	APPR	_	_	_	_	_
+22	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+23	kaiserzeit	Kaiserzeit	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+24	und	und	CCONJ	KON	_	_	_	_	_
+25	länger	lang	ADJ	ADJD	Degree=Cmp	_	_	_	_
+26	hin	hin	ADV	ADV	_	_	_	_	_
+27	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+28	leichen	leich	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+29	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+30	hingerichteten	hingerichtet	ADJ	ADJA	Case=Gen|Number=Plur	_	_	_	_
+31	und	und	CCONJ	KON	_	_	_	_	_
+32	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+33	werkzeuge	Werkzeug	NOUN	NN	Case=Nom|Gender=Neut|Number=Plur	_	_	_	_
+34	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+35	selbstmörder	selbstmörder	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+36	hingeworfen	hinwerfen	VERB	VVPP	VerbForm=Part	_	_	_	_
+37	wurden	werden	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	_	_	_	SpaceAfter=No
+38	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 8
+# sent_id = goetternamen-begriffliche-wucherung-p8-s2
+# text = Eine idealisierte statuette des Themistokles befand sich im heiligthum: das ist das thatsächliche, woraus die periegetenweisheit Plutarchs herausgesponnen ist, dass Themistokles den namen gewählt habe um seine politischen rathschläge zu verherrlichen, zum grossen verdruss der Athener.
+1	Eine	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+2	idealisierte	idealisiert	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+3	statuette	Statuette	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+4	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	Themistokles	Themistokles	PROPN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+6	befand	befinden	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+7	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+8-9	im	_	_	_	_	_	_	_	_
+8	in	in	ADP	APPR	_	_	_	_	_
+9	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+10	heiligthum	heiligthum	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+11	:	:	PUNCT	$.	_	_	_	_	_
+12	das	der	PRON	PDS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+13	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	das	der	PRON	ART	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+15	thatsächliche	thatsächlich	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	$,	_	_	_	_	_
+17	woraus	woraus	ADV	PWAV	PronType=Int	_	_	_	_
+18	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+19	periegetenweisheit	periegetenweisheit	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+20	Plutarchs	Plutarchs	PROPN	NE	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+21	herausgesponnen	herausgesponnen	VERB	VVPP	VerbForm=Part	_	_	_	_
+22	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	$,	_	_	_	_	_
+24	dass	dass	SCONJ	KOUS	_	_	_	_	_
+25	Themistokles	Themistokles	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+26	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+27	namen	Name	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+28	gewählt	wählen	VERB	VVPP	VerbForm=Part	_	_	_	_
+29	habe	haben	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+30	um	um	ADP	KOUI	_	_	_	_	_
+31	seine	sein	DET	PPOSAT	Case=Acc|Gender=Masc|Gender[psor]=Masc,Neut|Number=Plur|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+32	politischen	politisch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+33	rathschläge	Rathschlag	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+34	zu	zu	PART	PTKZU	_	_	_	_	_
+35	verherrlichen	verherrlichen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+36	,	,	PUNCT	$,	_	_	_	_	_
+37-38	zum	_	_	_	_	_	_	_	_
+37	zu	zu	ADP	APPR	_	_	_	_	_
+38	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+39	grossen	groß	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+40	verdruss	Verdruss	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+41	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+42	Athener	Athener	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+43	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 8
+# sent_id = goetternamen-begriffliche-wucherung-p8-s3
+# text = Schon Mercklin und Wachsmuth haben darauf hingewiesen, dass zu Rhodos die hinrichtung des verbrechers, der am Kronosfest dem gotte geopfert wurde, vor dem thore der stadt (natürlich dem westlichen) ‘angesichts des standbilds der Aristobule’ stattfand.
+1	Schon	schon	ADV	ADV	_	_	_	_	_
+2	Mercklin	Mercklin	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	und	und	CCONJ	KON	_	_	_	_	_
+4	Wachsmuth	Wachsmuth	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+5	haben	haben	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	darauf	darauf	ADV	PAV	PronType=Dem	_	_	_	_
+7	hingewiesen	hinweisen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	$,	_	_	_	_	_
+9	dass	dass	SCONJ	KOUS	_	_	_	_	_
+10	zu	zu	ADP	APPR	_	_	_	_	_
+11	Rhodos	Rhodos	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+12	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	hinrichtung	Hinrichtung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+14	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+15	verbrechers	Verbrecher	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	$,	_	_	_	_	_
+17	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+18-19	am	_	_	_	_	_	_	_	_
+18	an	an	ADP	APPR	_	_	_	_	_
+19	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+20	Kronosfest	Kronosfest	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+21	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+22	gotte	Gott	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+23	geopfert	opfern	VERB	VVPP	VerbForm=Part	_	_	_	_
+24	wurde	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	$,	_	_	_	_	_
+26	vor	vor	ADP	APPR	_	_	_	_	_
+27	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+28	thore	Thore	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+29	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+30	stadt	Stadt	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+31	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+32	natürlich	natürlich	ADJ	ADV	Degree=Pos	_	_	_	_
+33	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+34	westlichen	westlich	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+35	)	)	PUNCT	$(	_	_	_	_	_
+36	‘	‘	PUNCT	$(	_	_	_	_	SpaceAfter=No
+37	angesichts	angesichts	ADP	APPR	_	_	_	_	_
+38	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+39	standbilds	Standbild	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+40	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+41	Aristobule	Aristobule	PROPN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+42	’	’	PUNCT	$(	_	_	_	_	_
+43	stattfand	stattfinden	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+44	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 8
+# sent_id = goetternamen-begriffliche-wucherung-p8-s4
+# text = Als Aristobule war also Artemis eine göttin des halspeinlichen gerichts, des ‘besten rathschlusses’, in dem falle der ultima ratio.
+1	Als	als	ADP	KOKOM	_	_	_	_	_
+2	Aristobule	Aristobule	PROPN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+3	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+4	also	also	ADV	ADV	_	_	_	_	_
+5	Artemis	Artemis	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+6	eine	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+7	göttin	göttin	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+8	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+9	halspeinlichen	halspeinlich	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+10	gerichts	Gericht	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	‘	‘	PUNCT	$(	_	_	_	_	SpaceAfter=No
+14	besten	gut	ADJ	ADJA	Case=Gen|Degree=Sup|Gender=Neut|Number=Sing	_	_	_	_
+15	rathschlusses	Rathschluss	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+16	’	’	PUNCT	$(	_	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	$,	_	_	_	_	_
+18	in	in	ADP	APPR	_	_	_	_	_
+19	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+20	falle	fallen	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+21	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+22	ultima	ultima	PROPN	FM	Foreign=Yes	_	_	_	_
+23	ratio	ratio	PROPN	FM	Foreign=Yes	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 8
+# sent_id = goetternamen-begriffliche-wucherung-p8-s5
+# text = Nichts nöthigt diese vorstellung darum weil sie an orten auftritt, wo phoenikischer einfluss sonst bemerkbar ist, für eine fremdländische entlehnung zu halten.
+1	Nichts	nichts	PRON	PIS	Gender=Neut|Number=Sing|PronType=Neg	_	_	_	_
+2	nöthigt	nöthigen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	diese	dieser	DET	PDAT	Case=Acc|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+4	vorstellung	Vorstellung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+5	darum	darum	ADV	PAV	PronType=Dem	_	_	_	_
+6	weil	weil	SCONJ	KOUS	_	_	_	_	_
+7	sie	sie	PRON	PPER	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+8	an	an	ADP	APPR	_	_	_	_	_
+9	orten	Ort	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+10	auftritt	auftreten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	wo	wo	ADV	PWAV	PronType=Int	_	_	_	_
+13	phoenikischer	phoenikisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+14	einfluss	Einfluss	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+15	sonst	sonst	ADV	ADV	_	_	_	_	_
+16	bemerkbar	bemerkbar	ADJ	ADJD	Degree=Pos	_	_	_	_
+17	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	$,	_	_	_	_	_
+19	für	für	ADP	APPR	_	_	_	_	_
+20	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+21	fremdländische	fremdländisch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+22	entlehnung	Entlehnung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+23	zu	zu	PART	PTKZU	_	_	_	_	_
+24	halten	halten	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 8
+# sent_id = goetternamen-begriffliche-wucherung-p8-s6
+# text = Aber sicher ist, dass tempel und name älter waren als Themistokles.
+1	Aber	aber	CCONJ	KON	_	_	_	_	_
+2	sicher	sicher	ADJ	ADJD	Degree=Pos	_	_	_	_
+3	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	$,	_	_	_	_	_
+5	dass	dass	SCONJ	KOUS	_	_	_	_	_
+6	tempel	Tempel	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+7	und	und	CCONJ	KON	_	_	_	_	_
+8	name	name	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+9	älter	alt	ADJ	ADJD	Degree=Cmp	_	_	_	_
+10	waren	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+11	als	als	ADP	KOKOM	_	_	_	_	_
+12	Themistokles	Themistokles	PROPN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 9
+# sent_id = goetternamen-begriffliche-wucherung-p9-s1
+# text = Noch in einem zweiten falle gestatten zwei weit auseinander liegende thatsachen sicheren schluss auf eine ursprünglich verbreitetere vorstellung und ihr alter.
+1	Noch	noch	ADV	ADV	_	_	_	_	_
+2	in	in	ADP	APPR	_	_	_	_	_
+3	einem	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+4	zweiten	zweit	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing|NumType=Ord	_	_	_	_
+5	falle	fallen	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+6	gestatten	gestatten	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+7	zwei	zwei	NUM	CARD	NumType=Card	_	_	_	_
+8	weit	weit	ADJ	ADJD	Degree=Pos	_	_	_	_
+9	auseinander	auseinander	ADV	ADV	_	_	_	_	_
+10	liegende	liegend	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+11	thatsachen	thatsachen	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+12	sicheren	sicher	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+13	schluss	Schluss	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+14	auf	auf	ADP	APPR	_	_	_	_	_
+15	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+16	ursprünglich	ursprünglich	ADJ	ADJD	Degree=Pos	_	_	_	_
+17	verbreitetere	verbreitet	ADJ	ADJA	Case=Acc|Degree=Cmp|Gender=Fem|Number=Sing	_	_	_	_
+18	vorstellung	Vorstellung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+19	und	und	CCONJ	KON	_	_	_	_	_
+20	ihr	ihr	DET	PPOSAT	Case=Acc|Gender=Neut|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+21	alter	Alter	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 9
+# sent_id = goetternamen-begriffliche-wucherung-p9-s2
+# text = Aristarche heisst die vornehme frau aus Ephesos, der im traume die heimische Artemis erschien und befahl, den aus dem geknechteten vaterland abziehenden Phokäern in den westen zu folgen.
+1	Aristarche	Aristarche	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	heisst	heißen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+4	vornehme	vornehm	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+5	frau	Frau	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+6	aus	aus	ADP	APPR	_	_	_	_	_
+7	Ephesos	Ephesos	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	$,	_	_	_	_	_
+9	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+10-11	im	_	_	_	_	_	_	_	_
+10	in	in	ADP	APPR	_	_	_	_	_
+11	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+12	traume	traumen	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+13	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	heimische	heimisch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+15	Artemis	Artemis	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+16	erschien	erscheinen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+17	und	und	CCONJ	KON	_	_	_	_	_
+18	befahl	befehlen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	$,	_	_	_	_	_
+20	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+21	aus	aus	ADP	APPR	_	_	_	_	_
+22	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+23	geknechteten	geknechtet	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+24	vaterland	vaterland	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+25	abziehenden	abziehend	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+26	Phokäern	Phokäer	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+27	in	in	ADP	APPR	_	_	_	_	_
+28	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+29	westen	west	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+30	zu	zu	PART	PTKZU	_	_	_	_	_
+31	folgen	folgen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+32	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 9
+# sent_id = goetternamen-begriffliche-wucherung-p9-s3
+# text = Massalia wird gegründet, und der Artemis ein tempel errichtet, der auch in keiner massaliotischen pflanzstadt fehlen darf;
+1	Massalia	Massalia	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+2	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+3	gegründet	gründen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	$,	_	_	_	_	_
+5	und	und	CCONJ	KON	_	_	_	_	_
+6	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	Artemis	Artemis	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+8	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+9	tempel	Tempel	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+10	errichtet	errichten	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+13	auch	auch	ADV	ADV	_	_	_	_	_
+14	in	in	ADP	APPR	_	_	_	_	_
+15	keiner	kein	DET	PIAT	Case=Dat|Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+16	massaliotischen	massaliotischen	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+17	pflanzstadt	Pflanzstadt	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+18	fehlen	fehlen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+19	darf	dürfen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+20	;	;	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 9
+# sent_id = goetternamen-begriffliche-wucherung-p9-s4
+# text = Aristarche aber wird die erste priesterin der göttin zu Massalia.
+1	Aristarche	Aristarche	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	aber	aber	ADV	ADV	_	_	_	_	_
+3	wird	werden	VERB	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	erste	erst	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing|NumType=Ord	_	_	_	_
+6	priesterin	priesterin	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+7	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	göttin	göttin	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+9	zu	zu	ADP	APPR	_	_	_	_	_
+10	Massalia	Massalia	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 10
+# sent_id = goetternamen-begriffliche-wucherung-p10-s1
+# text = Die heldin dieser gründungslegende würde einen für uns bedeutungslosen namen führen, wenn wir nicht zufällig erführen, dass das heiligthum der Artemis Episkopos zu Elis Ἀριστάρχειον genannt wurde: das kann nichts anderes heissen, als dass der alte name der göttin Ἀριστάρχη gewesen war.
+1	Die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	heldin	Heldin	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+3	dieser	dieser	DET	PDAT	Case=Gen|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+4	gründungslegende	Gründungslegende	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+5	würde	werden	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+6	einen	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+7	für	für	ADP	APPR	_	_	_	_	_
+8	uns	wir	PRON	PPER	Case=Dat|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+9	bedeutungslosen	bedeutungslos	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+10	namen	Name	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+11	führen	führen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	$,	_	_	_	_	_
+13	wenn	wenn	SCONJ	KOUS	_	_	_	_	_
+14	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+15	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+16	zufällig	zufällig	ADJ	ADJD	Degree=Pos	_	_	_	_
+17	erführen	erführen	VERB	VVFIN	VerbForm=Inf	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	$,	_	_	_	_	_
+19	dass	dass	SCONJ	KOUS	_	_	_	_	_
+20	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+21	heiligthum	heiligthum	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+22	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+23	Artemis	Artemis	PROPN	NE	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+24	Episkopos	Episkopos	PROPN	NE	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+25	zu	zu	ADP	APPR	_	_	_	_	_
+26	Elis	Elis	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+27	Ἀριστάρχειον	ἀριστάρχειον	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+28	genannt	nennen	VERB	VVPP	VerbForm=Part	_	_	_	_
+29	wurde	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	_	_	_	SpaceAfter=No
+30	:	:	PUNCT	$.	_	_	_	_	_
+31	das	der	PRON	PDS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+32	kann	können	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+33	nichts	nichts	PRON	PIS	Gender=Neut|Number=Sing|PronType=Neg	_	_	_	_
+34	anderes	anderer	DET	PIS	Case=Acc|Gender=Neut|Number=Sing|PronType=Ind	_	_	_	_
+35	heissen	heissen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+36	,	,	PUNCT	$,	_	_	_	_	_
+37	als	als	CCONJ	KOUS	_	_	_	_	_
+38	dass	dass	SCONJ	KOUS	_	_	_	_	_
+39	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+40	alte	alt	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+41	name	Name	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+42	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+43	göttin	göttin	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+44	Ἀριστάρχη	ἀριστάρχη	PROPN	NE	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+45	gewesen	sein	AUX	VAPP	VerbForm=Part	_	_	_	_
+46	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+47	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 10
+# sent_id = goetternamen-begriffliche-wucherung-p10-s2
+# text = Das gleiche gilt nun für Phokaia und Massalia: dort hatte sich die alte benennung, als sie im gebrauche zurücktrat, umgesetzt in die sagenhafte gestalt einer ersten priesterin.
+1	Das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+2	gleiche	gleich	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+3	gilt	gelten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	nun	nun	ADV	ADV	_	_	_	_	_
+5	für	für	ADP	APPR	_	_	_	_	_
+6	Phokaia	Phokaia	PROPN	NE	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+7	und	und	CCONJ	KON	_	_	_	_	_
+8	Massalia	Massalia	PROPN	NE	Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+9	:	:	PUNCT	$.	_	_	_	_	_
+10	dort	dort	ADV	ADV	_	_	_	_	_
+11	hatte	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+12	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+13	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	alte	alt	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+15	benennung	Benennung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	$,	_	_	_	_	_
+17	als	als	SCONJ	KOUS	_	_	_	_	_
+18	sie	sie	PRON	PPER	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+19-20	im	_	_	_	_	_	_	_	_
+19	in	in	ADP	APPR	_	_	_	_	_
+20	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+21	gebrauche	gebrauch	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+22	zurücktrat	zurücktreten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	$,	_	_	_	_	_
+24	umgesetzt	umsetzen	VERB	VVPP	VerbForm=Part	_	_	_	_
+25	in	in	ADP	APPR	_	_	_	_	_
+26	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+27	sagenhafte	sagenhaft	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+28	gestalt	stalen	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+29	einer	ein	DET	ART	Case=Gen|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+30	ersten	erst	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing|NumType=Ord	_	_	_	_
+31	priesterin	priesterin	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+32	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 10
+# sent_id = goetternamen-begriffliche-wucherung-p10-s3
+# text = Ἀριστάρχη ist noch deutlicher als Ἀριστοβούλη fortbildung von Ἀρίστη.
+1	Ἀριστάρχη	ἀριστάρχη	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	noch	noch	ADV	ADV	_	_	_	_	_
+4	deutlicher	deutlich	ADJ	ADJD	Degree=Cmp	_	_	_	_
+5	als	als	ADP	KOKOM	_	_	_	_	_
+6	Ἀριστοβούλη	ἀριστοβούλη	ADJ	ADJA	Degree=Pos	_	_	_	_
+7	fortbildung	fortbildung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+8	von	von	ADP	APPR	_	_	_	_	_
+9	Ἀρίστη	ἀρίστη	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 11
+# sent_id = goetternamen-begriffliche-wucherung-p11-s1
+# text = Den Römern ist Juppiter optimus maximus.
+1	Den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	Römern	Römer	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+3	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	Juppiter	Juppiter	PROPN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+5	optimus	optimus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+6	maximus	maximus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+7	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 11
+# sent_id = goetternamen-begriffliche-wucherung-p11-s2
+# text = Auch im griechischen epos ist Zeus ‘der beste der götter’ und kurzweg ‘der beste’.
+1	Auch	auch	ADV	ADV	_	_	_	_	_
+2-3	im	_	_	_	_	_	_	_	_
+2	in	in	ADP	APPR	_	_	_	_	_
+3	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+4	griechischen	griechisch	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+5	epos	epos	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+6	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	Zeus	Zeus	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+8	‘	‘	PUNCT	$(	_	_	_	_	SpaceAfter=No
+9	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	beste	gut	NOUN	ADJA	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+11	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	götter	Gott	ADJ	ADJA	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+13	’	’	NOUN	XY	_	_	_	_	_
+14	und	und	CCONJ	KON	_	_	_	_	_
+15	kurzweg	kurzweg	ADJ	ADV	Degree=Pos	_	_	_	_
+16	‘	‘	PUNCT	$(	_	_	_	_	SpaceAfter=No
+17	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+18	beste	gut	ADJ	ADJA	Case=Nom|Degree=Sup|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+19	’	’	NOUN	ADJD	_	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 11
+# sent_id = goetternamen-begriffliche-wucherung-p11-s3
+# text = Aber bei den lyrikern Simonides und Bakchylides führte er den von ἄριστος weiter gebildeten beinamen Ἀρίσταρχος.
+1	Aber	aber	CCONJ	KON	_	_	_	_	_
+2	bei	bei	ADP	APPR	_	_	_	_	_
+3	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+4	lyrikern	Lyriker	NOUN	ADJA	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+5	Simonides	Simonides	PROPN	NE	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+6	und	und	CCONJ	KON	_	_	_	_	_
+7	Bakchylides	Bakchylides	PROPN	NE	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+8	führte	führen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+9	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+10	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	von	von	ADP	APPR	_	_	_	_	_
+12	ἄριστος	ἄριστος	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+13	weiter	weit	ADJ	ADV	Degree=Cmp	_	_	_	_
+14	gebildeten	gebildet	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+15	beinamen	beinam	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+16	Ἀρίσταρχος	ἀρίσταρχος	PROPN	NE	Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 11
+# sent_id = goetternamen-begriffliche-wucherung-p11-s4
+# text = Es war ein seltsamer missgriff Meinekes, wenn er diese benennung zu den fällen der wortspielerei rechnete, die darin besteht einen festen und geläufigen eigennamen adjectivisch zu verwenden.
+1	Es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+3	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+4	seltsamer	seltsam	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+5	missgriff	missgreifen	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+6	Meinekes	Meinekes	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	$,	_	_	_	_	_
+8	wenn	wenn	SCONJ	KOUS	_	_	_	_	_
+9	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+10	diese	dieser	DET	PDAT	Case=Acc|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+11	benennung	Benennung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+12	zu	zu	ADP	APPR	_	_	_	_	_
+13	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+14	fällen	Fall	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+15	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+16	wortspielerei	Wortspielerei	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+17	rechnete	rechnen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	$,	_	_	_	_	_
+19	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+20	darin	darin	ADV	PAV	PronType=Dem	_	_	_	_
+21	besteht	bestehen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+22	einen	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+23	festen	fest	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+24	und	und	CCONJ	KON	_	_	_	_	_
+25	geläufigen	geläufig	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+26	eigennamen	Eigenname	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+27	adjectivisch	adjectivisch	ADJ	ADJD	Degree=Pos	_	_	_	_
+28	zu	zu	PART	PTKZU	_	_	_	_	_
+29	verwenden	verwenden	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 11
+# sent_id = goetternamen-begriffliche-wucherung-p11-s5
+# text = Woher stammte denn der eigenname?
+1	Woher	woher	ADV	PWAV	PronType=Int	_	_	_	_
+2	stammte	stammen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+3	denn	denn	ADV	ADV	_	_	_	_	_
+4	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	eigenname	Eigenname	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+6	?	?	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 11
+# sent_id = goetternamen-begriffliche-wucherung-p11-s6
+# text = Keos, die heimathsinsel jener beiden dichter, ist der anerkannte cultussitz des Ἀρισταῖος, des alterthümlichen feld- und weidegottes, den allein schon sein verhältniss zur bienenzucht dem Zeus nahe stellen würde: Pindar lässt ihn zwar sohn des Apollon und der Kyrene sein, aber ‘Gaia und die Horen nehmen den säugling auf ihre knie, träufeln ihm nektar und ambrosia auf die lippen, und schaffen ihn so zu einem unsterblichen Zeus und reinen Apollon’ (Pyth. 9, 62 f.).
+1	Keos	Keos	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	$,	_	_	_	_	_
+3	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+4	heimathsinsel	heimathsinsel	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+5	jener	jener	DET	PDAT	Case=Gen|Gender=Masc|Number=Plur|PronType=Dem	_	_	_	_
+6	beiden	beide	DET	PIAT	Case=Gen|Gender=Masc|Number=Plur|NumType=Card|PronType=Tot	_	_	_	_
+7	dichter	dicht	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	$,	_	_	_	_	_
+9	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+11	anerkannte	anerkannt	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+12	cultussitz	Cultussitz	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+13	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+14	Ἀρισταῖος	ἀρισταῖος	PROPN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	$,	_	_	_	_	_
+16	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+17	alterthümlichen	alterthümlich	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+18	feld	feld	NOUN	TRUNC	_	_	_	_	SpaceAfter=No
+19	-	-	PUNCT	$(	_	_	_	_	_
+20	und	und	CCONJ	KON	_	_	_	_	_
+21	weidegottes	weidegottes	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	$,	_	_	_	_	_
+23	den	der	PRON	PRELS	Case=Acc|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+24	allein	allein	ADV	ADV	_	_	_	_	_
+25	schon	schon	ADV	ADV	_	_	_	_	_
+26	sein	sein	DET	PPOSAT	Case=Acc|Gender=Neut|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+27	verhältniss	verhältniss	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+28-29	zur	_	_	_	_	_	_	_	_
+28	zu	zu	ADP	APPR	_	_	_	_	_
+29	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+30	bienenzucht	bienenzucht	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+31	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+32	Zeus	Zeus	PROPN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+33	nahe	nahe	ADJ	ADJD	Degree=Pos	_	_	_	_
+34	stellen	stellen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+35	würde	werden	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+36	:	:	PUNCT	$.	_	_	_	_	_
+37	Pindar	Pindar	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+38	lässt	lassen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+39	ihn	er	PRON	PPER	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+40	zwar	zwar	ADV	ADV	_	_	_	_	_
+41	sohn	sohn	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+42	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+43	Apollon	Apollon	PROPN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+44	und	und	CCONJ	KON	_	_	_	_	_
+45	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+46	Kyrene	Kyrene	PROPN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+47	sein	sein	AUX	VAINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+48	,	,	PUNCT	$,	_	_	_	_	_
+49	aber	aber	CCONJ	KON	_	_	_	_	_
+50	‘	‘	PUNCT	$(	_	_	_	_	SpaceAfter=No
+51	Gaia	Gaia	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+52	und	und	CCONJ	KON	_	_	_	_	_
+53	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+54	Horen	Hore	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+55	nehmen	nehmen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+56	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+57	säugling	säugling	ADJ	ADJD	Degree=Pos	_	_	_	_
+58	auf	auf	ADP	APPR	_	_	_	_	_
+59	ihre	ihr	DET	PPOSAT	Case=Acc|Gender=Fem|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+60	knie	knie	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+61	,	,	PUNCT	$,	_	_	_	_	_
+62	träufeln	träufeln	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+63	ihm	er	PRON	PPER	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+64	nektar	nektar	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+65	und	und	CCONJ	KON	_	_	_	_	_
+66	ambrosia	ambrosia	PROPN	NE	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+67	auf	auf	ADP	APPR	_	_	_	_	_
+68	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+69	lippen	Lippe	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+70	,	,	PUNCT	$,	_	_	_	_	_
+71	und	und	CCONJ	KON	_	_	_	_	_
+72	schaffen	schaffen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+73	ihn	er	PRON	PPER	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+74	so	so	ADV	ADV	_	_	_	_	_
+75	zu	zu	ADP	APPR	_	_	_	_	_
+76	einem	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+77	unsterblichen	unsterblich	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+78	Zeus	Zeus	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+79	und	und	CCONJ	KON	_	_	_	_	_
+80	reinen	rein	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+81	Apollon	Apollon	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+82	’	’	PUNCT	$(	_	_	_	_	_
+83	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+84	Pyth.	Pyth.	PROPN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+85	9	9	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+86	,	,	PUNCT	$,	_	_	_	_	_
+87	62	62	NUM	CARD	NumType=Card	_	_	_	_
+88	f.	f.	X	NN	_	_	_	_	SpaceAfter=No
+89	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+90	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 12
+# sent_id = goetternamen-begriffliche-wucherung-p12-s1
+# text = Den Aristarchos haben jene ionischen lyriker dem heimischen cultus entlehnt, eine fortbildung des ἄριστος und Ἀρισταῖος.
+1	Den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	Aristarchos	Aristarchos	PROPN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+3	haben	haben	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	jene	jener	DET	PDAT	Case=Nom|Gender=Masc|Number=Plur|PronType=Dem	_	_	_	_
+5	ionischen	ionischen	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+6	lyriker	lyrik	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+7	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	heimischen	heimisch	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+9	cultus	cultus	PROPN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+10	entlehnt	entlehnen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	eine	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+13	fortbildung	Fortbildung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+14	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+15	ἄριστος	ἄριστος	PROPN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+16	und	und	CCONJ	KON	_	_	_	_	_
+17	Ἀρισταῖος	ἀρισταῖος	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+18	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 12
+# sent_id = goetternamen-begriffliche-wucherung-p12-s2
+# text = Und ferner, Pindar redete den Zeus an Δωδωναῖε μεγάσθενες, ἀριστότεχνα πάτερ (fr. 57 Bergk).
+1	Und	und	CCONJ	KON	_	_	_	_	_
+2	ferner	fern	ADV	ADV	_	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	$,	_	_	_	_	_
+4	Pindar	Pindar	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+5	redete	reden	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+6	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	Zeus	Zeus	PROPN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+8	an	an	ADP	APPR	_	_	_	_	_
+9	Δω	δω	X	FM	Foreign=Yes	_	_	_	SpaceAfter=No
+10	δω	δω	X	FM	Foreign=Yes	_	_	_	SpaceAfter=No
+11	ναῖε	ναῖε	PROPN	FM	Foreign=Yes	_	_	_	_
+12	μεγάσθενες	μεγάσθενες	PROPN	FM	Foreign=Yes	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	$,	_	_	_	_	_
+14	ἀριστότεχνα	ἀριστότεχνα	PROPN	FM	Foreign=Yes	_	_	_	_
+15	π	π	PROPN	FM	Foreign=Yes	_	_	_	SpaceAfter=No
+16	άτερ	άτερ	PROPN	FM	Foreign=Yes	_	_	_	_
+17	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+18	fr.	fr.	ADJ	ADJA	Degree=Pos	_	_	_	_
+19	57	57	NUM	CARD	NumType=Card	_	_	_	_
+20	Bergk	Bergk	PROPN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+21	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 12
+# sent_id = goetternamen-begriffliche-wucherung-p12-s3
+# text = Man ist unwillkürlich versucht, wie Ἀριστέας Ἀριστίας Ἀριστεύς Ἀρίστων Ἀριστίων, so Ἀριστόβουλος Ἀριστόδικος Ἀριστόδωρος Ἀριστοκράτης Ἀριστοκρέων Ἀριστόκριτος Ἀριστόμαχος Ἀριστομέδων Ἀριστομένης Ἀριστομήδης Ἀριστόνικος Ἀριστόνους Ἀριστοτέλης Ἀριστότιμος Ἀριστοφάνης Ἀριστοφῶν nicht anders zu beurtheilen als Ἀρίσταρχος, weibl.
+1	Man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+2	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	unwillkürlich	unwillkürlich	ADJ	ADJD	Degree=Pos	_	_	_	_
+4	versucht	versuchen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	wie	wie	ADP	KOKOM	_	_	_	_	_
+7	Ἀριστέας	ἀριστέας	PROPN	FM	Foreign=Yes	_	_	_	_
+8	Ἀριστίας	ἀριστίας	PROPN	FM	Foreign=Yes	_	_	_	_
+9	Ἀριστεύς	ἀριστεύς	PROPN	FM	Foreign=Yes	_	_	_	_
+10	Ἀρίστ	ἀρίστ	PROPN	FM	Foreign=Yes	_	_	_	SpaceAfter=No
+11	ων	ων	PROPN	FM	Foreign=Yes	_	_	_	_
+12	Ἀριστίων	ἀριστίων	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	$,	_	_	_	_	_
+14	so	so	ADV	ADV	_	_	_	_	_
+15	Ἀριστόβουλος	ἀριστόβουλος	PROPN	FM	Foreign=Yes	_	_	_	_
+16	Ἀριστόδικος	ἀριστόδικος	PROPN	FM	Foreign=Yes	_	_	_	_
+17	Ἀριστόδωρος	ἀριστόδωρος	PROPN	FM	Foreign=Yes	_	_	_	_
+18	Ἀριστοκράτης	ἀριστοκράτης	PROPN	FM	Foreign=Yes	_	_	_	_
+19	Ἀριστοκρέ	ἀριστοκρέ	PROPN	FM	Foreign=Yes	_	_	_	SpaceAfter=No
+20	ων	ων	PROPN	FM	Foreign=Yes	_	_	_	_
+21	Ἀριστόκριτος	ἀριστόκριτος	PROPN	FM	Foreign=Yes	_	_	_	_
+22	Ἀριστόμαχος	ἀριστόμαχος	PROPN	FM	Foreign=Yes	_	_	_	_
+23	Ἀριστομέδ	ἀριστομέδ	PROPN	FM	Foreign=Yes	_	_	_	SpaceAfter=No
+24	ων	ων	PROPN	FM	Foreign=Yes	_	_	_	_
+25	Ἀριστομένης	ἀριστομένης	PROPN	FM	Foreign=Yes	_	_	_	_
+26	Ἀριστομήδης	ἀριστομήδης	PROPN	FM	Foreign=Yes	_	_	_	_
+27	Ἀριστόνικος	ἀριστόνικος	PROPN	FM	Foreign=Yes	_	_	_	_
+28	Ἀριστόνους	ἀριστόνους	PROPN	FM	Foreign=Yes	_	_	_	_
+29	Ἀριστοτέλης	ἀριστοτέλης	PROPN	FM	Foreign=Yes	_	_	_	_
+30	Ἀριστότιμος	ἀριστότιμος	PROPN	FM	Foreign=Yes	_	_	_	_
+31	Ἀριστοφάνης	ἀριστοφάνης	PROPN	FM	Foreign=Yes	_	_	_	_
+32	Ἀριστοφ	ἀριστοφ	PROPN	FM	Foreign=Yes	_	_	_	SpaceAfter=No
+33	ῶν	ῶν	PROPN	NE	Foreign=Yes	_	_	_	_
+34	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+35	anders	anders	ADV	ADV	_	_	_	_	_
+36	zu	zu	PART	PTKZU	_	_	_	_	_
+37	beurtheilen	beurtheilen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+38	als	als	ADP	KOKOM	_	_	_	_	_
+39	Ἀρίσταρχος	ἀρίσταρχος	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+40	,	,	PUNCT	$,	_	_	_	_	_
+41	weibl	weibl	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+42	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 12
+# sent_id = goetternamen-begriffliche-wucherung-p12-s4
+# text = Ἀριστάρχη Ἀριστοβούλη: ihre begriffsbildung wird am einfachsten verständlich, wenn sie ursprünglich zur bezeichnung des höchsten himmelsgottes geschaffen waren.
+1	Ἀριστάρχη	ἀριστάρχη	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	Ἀριστοβού	ἀριστοβού	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+3	λη	λη	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+4	:	:	PUNCT	$.	_	_	_	_	_
+5	ihre	ihr	DET	PPOSAT	Case=Nom|Gender=Fem|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+6	begriffsbildung	Begriffsbildung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+7	wird	werden	VERB	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8-9	am	_	_	_	_	_	_	_	_
+8	an	an	ADP	APPR	_	_	_	_	_
+9	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+10	einfachsten	einfach	ADJ	ADJA	Case=Dat|Degree=Sup|Gender=Neut|Number=Sing	_	_	_	_
+11	verständlich	verständlich	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	$,	_	_	_	_	_
+13	wenn	wenn	SCONJ	KOUS	_	_	_	_	_
+14	sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+15	ursprünglich	ursprünglich	ADJ	ADJD	Degree=Pos	_	_	_	_
+16-17	zur	_	_	_	_	_	_	_	_
+16	zu	zu	ADP	APPR	_	_	_	_	_
+17	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+18	bezeichnung	Bezeichnung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+19	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+20	höchsten	hoch	ADJ	ADJA	Case=Gen|Degree=Sup|Gender=Neut|Number=Sing	_	_	_	_
+21	himmelsgottes	himmelsgottes	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+22	geschaffen	schaffen	VERB	VVPP	VerbForm=Part	_	_	_	_
+23	waren	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 13
+# sent_id = goetternamen-begriffliche-wucherung-p13-s1
+# text = Neben der ‘besten’ hatte ‘die schönste’, Καλλίστη, im Artemisheiligthum des Kerameikos ein schnitzbild.
+1	Neben	neben	ADP	APPR	_	_	_	_	_
+2	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+3	‘	‘	PUNCT	$(	_	_	_	_	SpaceAfter=No
+4	besten	gut	ADJ	ADJA	Case=Dat|Degree=Sup|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+5	’	’	NOUN	NN	_	_	_	_	_
+6	hatte	haben	VERB	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+7	‘	‘	PROPN	PPER	_	_	_	_	SpaceAfter=No
+8	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	schönste	schön	ADJ	ADJA	Case=Acc|Degree=Sup|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+10	’	’	PROPN	NE	_	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	Κα	κα	PROPN	NE	Case=Nom|Number=Sing	_	_	_	SpaceAfter=No
+13	λλίστη	λλίστη	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	$,	_	_	_	_	_
+15-16	im	_	_	_	_	_	_	_	_
+15	in	in	ADP	APPR	_	_	_	_	_
+16	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+17	Artemisheiligthum	Artemisheiligthum	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+18	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+19	Kerameikos	Kerameikos	PROPN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+20	ein	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+21	schnitzbild	Schnitzbild	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 13
+# sent_id = goetternamen-begriffliche-wucherung-p13-s2
+# text = Pausanias (VIII 35, 8) weiss dass Pamphos zuerst in seinen hymnen die Artemis mit diesem namen bezeichnet hatte, und vermuthet, dass diese benennung den Arkadiern entlehnt sei: unweit Trikolonoi in Arkadien befand sich ein baumbestandener erdhügel, der als grabmal der Kallisto galt, auf der höhe stand ein heiligthum der Artemis Καλλίστη.
+1	Pausanias	Pausanias	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+2	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+3	VIII	VIII	NUM	CARD	NumType=Card	_	_	_	_
+4	35	35	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	8	8	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+7	)	)	PUNCT	$(	_	_	_	_	_
+8	weiss	wissen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	dass	dass	SCONJ	KOUS	_	_	_	_	_
+10	Pamphos	Pamphos	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+11	zuerst	zuerst	ADV	ADV	_	_	_	_	_
+12	in	in	ADP	APPR	_	_	_	_	_
+13	seinen	sein	DET	PPOSAT	Case=Dat|Gender=Masc|Gender[psor]=Masc,Neut|Number=Plur|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+14	hymnen	hymnen	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+15	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+16	Artemis	Artemis	PROPN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+17	mit	mit	ADP	APPR	_	_	_	_	_
+18	diesem	dieser	DET	PDAT	Case=Dat|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+19	namen	Name	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+20	bezeichnet	bezeichnen	VERB	VVPP	VerbForm=Part	_	_	_	_
+21	hatte	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	$,	_	_	_	_	_
+23	und	und	CCONJ	KON	_	_	_	_	_
+24	vermuthet	vermuthen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	$,	_	_	_	_	_
+26	dass	dass	SCONJ	KOUS	_	_	_	_	_
+27	diese	dieser	DET	PDAT	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+28	benennung	Benennung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+29	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+30	Arkadiern	Arkadiern	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+31	entlehnt	entlehnen	VERB	VVPP	VerbForm=Part	_	_	_	_
+32	sei	sein	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+33	:	:	PUNCT	$.	_	_	_	_	_
+34	unweit	unweit	ADJ	ADJD	Degree=Pos	_	_	_	_
+35	Trikolonoi	Trikolonoi	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+36	in	in	ADP	APPR	_	_	_	_	_
+37	Arkadien	Arkadien	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+38	befand	befinden	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+39	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+40	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+41	baumbestandener	baumbestandener	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+42	erdhügel	Erdhügel	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+43	,	,	PUNCT	$,	_	_	_	_	_
+44	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+45	als	als	ADP	KOKOM	_	_	_	_	_
+46	grabmal	grabmal	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+47	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+48	Kallisto	Kallisto	PROPN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+49	galt	gelten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+50	,	,	PUNCT	$,	_	_	_	_	_
+51	auf	auf	ADP	APPR	_	_	_	_	_
+52	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+53	höhe	ocö	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+54	stand	stehen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+55	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+56	heiligthum	heiligthum	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+57	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+58	Artemis	Artemis	PROPN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+59	Καλλίστη	καλλίστη	PROPN	NE	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+60	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 13
+# sent_id = goetternamen-begriffliche-wucherung-p13-s3
+# text = Dadurch ist freilich festgestellt, dass die arkadische heroine Kallisto, die jagdgenossin der Artemis und mutter des Arkas, keine andere war als diese göttin Kalliste.
+1	Dadurch	dadurch	ADV	PAV	PronType=Dem	_	_	_	_
+2	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	freilich	freilich	ADJ	ADV	Degree=Pos	_	_	_	_
+4	festgestellt	feststellen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	dass	dass	SCONJ	KOUS	_	_	_	_	_
+7	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	arkadische	arkadisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+9	heroine	heroin	NOUN	ADJA	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+10	Kallisto	Kallisto	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	jagdgenossin	Jagdgenossin	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+14	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+15	Artemis	Artemis	PROPN	NE	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+16	und	und	CCONJ	KON	_	_	_	_	_
+17	mutter	mutt	NOUN	NN	_	_	_	_	_
+18	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+19	Arkas	Arkas	PROPN	NE	Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	$,	_	_	_	_	_
+21	keine	kein	DET	PIAT	Case=Nom|Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+22	andere	anderer	DET	PIS	Case=Nom|Number=Plur|PronType=Ind	_	_	_	_
+23	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+24	als	als	ADP	KOKOM	_	_	_	_	_
+25	diese	dieser	DET	PDAT	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+26	göttin	göttin	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+27	Kalliste	Kalliste	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+28	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 13
+# sent_id = goetternamen-begriffliche-wucherung-p13-s4
+# text = Ob sie richtiger als Artemis oder als Hekate bezeichnet wurde, ist eine müssige frage;
+1	Ob	ob	SCONJ	KOUS	_	_	_	_	_
+2	sie	sie	PRON	PPER	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	richtiger	richtig	ADJ	ADJD	Degree=Cmp	_	_	_	_
+4	als	als	ADP	KOKOM	_	_	_	_	_
+5	Artemis	Artemis	PROPN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+6	oder	oder	CCONJ	KON	_	_	_	_	_
+7	als	als	ADP	KOKOM	_	_	_	_	_
+8	Hekate	Hekate	PROPN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+9	bezeichnet	bezeichnen	VERB	VVPP	VerbForm=Part	_	_	_	_
+10	wurde	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+13	eine	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+14	müssige	müssig	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+15	frage	frage	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+16	;	;	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 13
+# sent_id = goetternamen-begriffliche-wucherung-p13-s5
+# text = sie war beides und keines von beiden, eine besondere gestaltung der mondgöttin.
+1	sie	sie	PRON	PPER	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+3	beides	beide	DET	PIS	Case=Nom|Gender=Neut|Number=Sing|PronType=Tot	_	_	_	_
+4	und	und	CCONJ	KON	_	_	_	_	_
+5	keines	kein	DET	PIS	Case=Nom|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+6	von	von	ADP	APPR	_	_	_	_	_
+7	beiden	beide	DET	PIS	Case=Dat|Number=Plur|NumType=Card|PronType=Tot	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	$,	_	_	_	_	_
+9	eine	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+10	besondere	besonder	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+11	gestaltung	Gestaltung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+12	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	mondgöttin	mondgöttin	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 13
+# sent_id = goetternamen-begriffliche-wucherung-p13-s6
+# text = Damit ist nicht ausgeschlossen, dass Καλλίστη mit Artemis als epitheton vereinigt wurde: das geschieht auf einer weihung von Beroia in Syrien CIG 4445 Ἀρτέμιδι Καλίστη.
+1	Damit	damit	ADV	PAV	PronType=Dem	_	_	_	_
+2	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+4	ausgeschlossen	ausschließen	ADJ	VVPP	Degree=Pos|VerbForm=Part	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	dass	dass	SCONJ	KOUS	_	_	_	_	_
+7	Καλλίστη	καλλίστη	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+8	mit	mit	ADP	APPR	_	_	_	_	_
+9	Artemis	Artemis	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+10	als	als	ADP	KOKOM	_	_	_	_	_
+11	epitheton	epitheton	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+12	vereinigt	vereinigen	VERB	VVPP	VerbForm=Part	_	_	_	_
+13	wurde	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	_	_	_	SpaceAfter=No
+14	:	:	PUNCT	$.	_	_	_	_	_
+15	das	der	PRON	PDS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+16	geschieht	geschehen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	auf	auf	ADP	APPR	_	_	_	_	_
+18	einer	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+19	weihung	Weihung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+20	von	von	ADP	APPR	_	_	_	_	_
+21	Beroia	Beroia	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+22	in	in	ADP	APPR	_	_	_	_	_
+23	Syrien	Syrien	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+24	CIG	CIG	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+25	4445	4445	PROPN	CARD	NumType=Card	_	_	_	_
+26	Ἀρτέμιδι	ἀρτέμιδι	PROPN	NE	Foreign=Yes	_	_	_	_
+27	Καλίστη	καλίστη	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+28	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 14
+# sent_id = goetternamen-begriffliche-wucherung-p14-s1
+# text = Aber der begriff war ursprünglich selbständig gedacht: das beweist die Kallisto der Arkadier und die häufige verwendung von Καλλίστη Καλλίστιον und noch mehr Καλλιστώ als frauenname.
+1	Aber	aber	CCONJ	KON	_	_	_	_	_
+2	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+3	begriff	begreifen	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+5	ursprünglich	ursprünglich	ADJ	ADJD	Degree=Pos	_	_	_	_
+6	selbständig	selbständig	ADJ	ADJD	Degree=Pos	_	_	_	_
+7	gedacht	denken	ADJ	VVPP	Degree=Pos|VerbForm=Part	_	_	_	SpaceAfter=No
+8	:	:	PUNCT	$.	_	_	_	_	_
+9	das	der	PRON	PDS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+10	beweist	beweisen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+12	Kallisto	Kallisto	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+13	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+14	Arkadier	Arkadier	PROPN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+15	und	und	CCONJ	KON	_	_	_	_	_
+16	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+17	häufige	häufig	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+18	verwendung	Verwendung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+19	von	von	ADP	APPR	_	_	_	_	_
+20	Κα	κα	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+21	λλίστη	λλίστη	PROPN	NE	Foreign=Yes	_	_	_	_
+22	Κα	κα	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+23	λλίστιον	λλίστιον	PROPN	NE	Foreign=Yes	_	_	_	_
+24	und	und	CCONJ	KON	_	_	_	_	_
+25	noch	noch	ADV	ADV	_	_	_	_	_
+26	mehr	mehr	ADV	ADV	PronType=Ind	_	_	_	_
+27	Κα	κα	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+28	λλιστ	λλιστ	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+29	ώ	ώ	PROPN	NE	_	_	_	_	_
+30	als	als	ADP	KOKOM	_	_	_	_	_
+31	frauenname	frauenname	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+32	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 14
+# sent_id = goetternamen-begriffliche-wucherung-p14-s2
+# text = Die vorstellung selbst wird in anderem zusammenhang deutlich werden.
+1	Die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	vorstellung	Vorstellung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+3	selbst	selbst	ADV	ADV	_	_	_	_	_
+4	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+5	in	in	ADP	APPR	_	_	_	_	_
+6	anderem	anderer	DET	ADJA	Case=Dat|Gender=Neut|Number=Sing|PronType=Ind	_	_	_	_
+7	zusammenhang	zusammenhingen	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+8	deutlich	deutlich	ADJ	ADJD	Degree=Pos	_	_	_	_
+9	werden	werden	VERB	VAINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 14
+# sent_id = goetternamen-begriffliche-wucherung-p14-s3
+# text = Hier handelt es sich um die geschichte der wortprägung.
+1	Hier	hier	ADV	ADV	_	_	_	_	_
+2	handelt	handeln	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+4	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+5	um	um	ADP	APPR	_	_	_	_	_
+6	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	geschichte	Geschichte	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+8	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	wortprägung	Wortprägung	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 14
+# sent_id = goetternamen-begriffliche-wucherung-p14-s4
+# text = Es lässt sich noch die einfachste form Καλή nachweisen: unweit Megara gab es einen ort, der Καλῆς δρόμος hiess, man versteht das in erinnerung an den Ἀχίλλειος δρόμος und die Talossage.
+1	Es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	lässt	lassen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+4	noch	noch	ADV	ADV	_	_	_	_	_
+5	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+6	einfachste	einfach	ADJ	ADJA	Case=Nom|Degree=Sup|Gender=Fem|Number=Sing	_	_	_	_
+7	form	Form	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+8	Καλή	καλή	PROPN	NE	Case=Nom|Number=Sing	_	_	_	_
+9	nachweisen	nachweisen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+10	:	:	PUNCT	$.	_	_	_	_	_
+11	unweit	unweit	ADJ	ADJD	Degree=Pos	_	_	_	_
+12	Megara	Megara	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+13	gab	geben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+14	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+15	einen	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+16	ort	Ort	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	$,	_	_	_	_	_
+18	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+19	Καλῆς	καλῆς	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+20	δρόμος	δρόμος	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+21	hiess	heißen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	$,	_	_	_	_	_
+23	man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+24	versteht	verstehen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+25	das	der	PRON	PDS	Case=Acc|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+26	in	in	ADP	APPR	_	_	_	_	_
+27	erinnerung	Erinnerung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+28	an	an	ADP	APPR	_	_	_	_	_
+29	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+30	Ἀχί	ἀχί	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+31	λλειος	λλειος	PROPN	NE	Foreign=Yes	_	_	_	_
+32	δρόμος	δρόμος	PROPN	NE	Foreign=Yes	_	_	_	_
+33	und	und	CCONJ	KON	_	_	_	_	_
+34	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+35	Talossage	Talossage	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+36	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 14
+# sent_id = goetternamen-begriffliche-wucherung-p14-s5
+# text = Eine alexandrinische weihinschrift der Ptolemäerzeit gilt Θεᾶ Καλῆ.
+1	Eine	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+2	alexandrinische	alexandrinisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+3	weihinschrift	Weihinschrift	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+4	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	Ptolemäerzeit	Ptolemäerzeit	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+6	gilt	gelten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	Θεᾶ	θεᾶ	PROPN	NE	Foreign=Yes	_	_	_	_
+8	Καλῆ	καλῆ	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+9	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 14
+# sent_id = goetternamen-begriffliche-wucherung-p14-s6
+# text = Davon sind also weiterbildungen einerseits Καλλίστη und Καλλιστώ, anderseits das bei Aristophanes und Platon nachgewiesene Καλλόνη.
+1	Davon	davon	ADV	PAV	PronType=Dem	_	_	_	_
+2	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	also	also	ADV	ADV	_	_	_	_	_
+4	weiterbildungen	Weiterbildung	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+5	einerseits	einerseits	ADV	ADV	_	_	_	_	_
+6	Καλλίστη	καλλίστη	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+7	und	und	CCONJ	KON	_	_	_	_	_
+8	Κα	κα	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+9	λλιστ	λλιστ	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+10	ώ	ώ	PROPN	NE	_	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	anderseits	anderseits	ADV	ADV	_	_	_	_	_
+13	das	der	PRON	PDS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+14	bei	bei	ADP	APPR	_	_	_	_	_
+15	Aristophanes	Aristophanes	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+16	und	und	CCONJ	KON	_	_	_	_	_
+17	Platon	Platon	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+18	nachgewiesene	nachgewiesen	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+19	Καλλόνη	καλλόνη	PROPN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 14
+# sent_id = goetternamen-begriffliche-wucherung-p14-s7
+# text = Auch begriffliche variation ist dazu getreten.
+1	Auch	auch	ADV	ADV	_	_	_	_	_
+2	begriffliche	begrifflich	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+3	variation	Variation	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+4	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	dazu	dazu	ADV	PAV	PronType=Dem	_	_	_	_
+6	getreten	treten	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+7	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 14
+# sent_id = goetternamen-begriffliche-wucherung-p14-s8
+# text = Die erste priesterin der Hera war nach argivischer sage Καλλιθόη Καλλίθυια Καλλιθύεσσα Καλλιθέα: denn alle diese formen sind bezeugt.
+1	Die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	erste	erst	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing|NumType=Ord	_	_	_	_
+3	priesterin	priesterin	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+4	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	Hera	Hera	PROPN	NE	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+6	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+7	nach	nach	ADP	APPR	_	_	_	_	_
+8	argivischer	argivisch	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+9	sage	Sage	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+10	Κα	κα	PROPN	NN	Foreign=Yes	_	_	_	SpaceAfter=No
+11	λλιθόη	λλιθόη	PROPN	NE	Foreign=Yes	_	_	_	_
+12	Κα	κα	PROPN	FM	Foreign=Yes	_	_	_	SpaceAfter=No
+13	λλίθυια	λλίθυια	PROPN	FM	Foreign=Yes	_	_	_	_
+14	Κα	κα	PROPN	FM	Foreign=Yes	_	_	_	SpaceAfter=No
+15	λλιθύεσσα	λλιθύεσσα	PROPN	FM	Foreign=Yes	_	_	_	_
+16	Κα	κα	PROPN	FM	Foreign=Yes	_	_	_	SpaceAfter=No
+17	λλιθέα	λλιθέα	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+18	:	:	PUNCT	$.	_	_	_	_	_
+19	denn	denn	SCONJ	KON	_	_	_	_	_
+20	alle	alle	DET	PIAT	Case=Nom|Number=Plur|PronType=Tot	_	_	_	_
+21	diese	dieser	DET	PDAT	Case=Nom|Gender=Fem|Number=Plur|PronType=Dem	_	_	_	_
+22	formen	Form	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+23	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+24	bezeugt	bezeugen	ADJ	VVPP	Degree=Pos|VerbForm=Part	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 14
+# sent_id = goetternamen-begriffliche-wucherung-p14-s9
+# text = Sie wurde mit der Io identificiert, wie das fragment eines epikers (anm. 19) Ἰὼ Καλλιθύεσσα und andeutungen des Aischylos zeigen.
+1	Sie	sie	PRON	PPER	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	wurde	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Pass	_	_	_	_
+3	mit	mit	ADP	APPR	_	_	_	_	_
+4	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	Io	Io	PROPN	NE	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+6	identificiert	identificieren	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	$,	_	_	_	_	_
+8	wie	wie	SCONJ	KOUS	_	_	_	_	_
+9	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+10	fragment	Fragment	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+11	eines	ein	DET	ART	Case=Gen|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+12	epikers	Epiker	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+13	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+14	anm.	anm.	ADV	ADJA	_	_	_	_	_
+15	19	19	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+16	)	)	PUNCT	$(	_	_	_	_	_
+17	Ἰὼ	ἰὼ	PROPN	NE	Foreign=Yes	_	_	_	_
+18	Κα	κα	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+19	λλιθύεσσα	λλιθύεσσα	PROPN	NE	Foreign=Yes	_	_	_	_
+20	und	und	CCONJ	KON	_	_	_	_	_
+21	andeutungen	Andeutung	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+22	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+23	Aischylos	Aischylos	PROPN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+24	zeigen	zeigen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 15
+# sent_id = goetternamen-begriffliche-wucherung-p15-s1
+# text = Wir wissen von der Aristarche her, wie wir diese ‘erste priesterin’ der Hera zu nehmen haben: der durch Hera verdrängte alte name der argivischen mondgöttin verschob sich zu dem einer priesterin.
+1	Wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	wissen	wissen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	von	von	ADP	APPR	_	_	_	_	_
+4	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	Aristarche	Aristarche	PROPN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+6	her	her	ADV	PTKVZ	_	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	$,	_	_	_	_	_
+8	wie	wie	ADV	KOUS	_	_	_	_	_
+9	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+10	diese	dieser	DET	PDAT	Case=Acc|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+11	‘	‘	PUNCT	$(	_	_	_	_	SpaceAfter=No
+12	erste	erst	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing|NumType=Ord	_	_	_	_
+13	priesterin	priesterin	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+14	’	’	PUNCT	$(	_	_	_	_	_
+15	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+16	Hera	Hera	PROPN	NE	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+17	zu	zu	PART	PTKZU	_	_	_	_	_
+18	nehmen	nehmen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+19	haben	haben	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+20	:	:	PUNCT	$.	_	_	_	_	_
+21	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+22	durch	durch	ADP	APPR	_	_	_	_	_
+23	Hera	Hera	PROPN	NE	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+24	verdrängte	verdrängt	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+25	alte	alt	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+26	name	Name	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+27	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+28	argivischen	argivisch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+29	mondgöttin	mondgöttin	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+30	verschob	verscheben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+31	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+32	zu	zu	ADP	APPR	_	_	_	_	_
+33	dem	der	PRON	PDS	Case=Dat|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+34	einer	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+35	priesterin	priesterin	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+36	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 15
+# sent_id = goetternamen-begriffliche-wucherung-p15-s2
+# text = Auch Καλλιόπη die ‘schönblickende’ stehe ich nicht an unter den gleichen gesichtspunkt zu stellen; sie ist bekannt als Muse, der sänger wie Linos, Orpheus, Homeros zu söhnen gegeben werden, aber sie gebiert auch dem Zeus die samothrakischen Korybanten und ihr übergang zur Muse und sängermutter erhält einen überzeugenden beleg durch die attische sage, dass Selene selbst dem Eumolpos den sänger Musaios geboren habe.
+1	Auch	auch	ADV	ADV	_	_	_	_	_
+2	Κα	κα	PROPN	NE	_	_	_	_	SpaceAfter=No
+3	λλιόπη	λλιόπη	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+4	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	‘	‘	PUNCT	$(	_	_	_	_	SpaceAfter=No
+6	schönblickende	schönblickend	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+7	’	’	PUNCT	$(	_	_	_	_	_
+8	stehe	stehen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	ich	ich	PRON	PPER	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+10	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+11	an	an	ADP	PTKVZ	_	_	_	_	_
+12	unter	unter	ADP	APPR	_	_	_	_	_
+13	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+14	gleichen	gleich	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+15	gesichtspunkt	sichtspunken	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+16	zu	zu	PART	PTKZU	_	_	_	_	_
+17	stellen	stellen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+18	;	;	PUNCT	$.	_	_	_	_	_
+19	sie	sie	PRON	PPER	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+20	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+21	bekannt	bekannt	ADJ	ADJD	Degree=Pos	_	_	_	_
+22	als	als	ADP	KOKOM	_	_	_	_	_
+23	Muse	Muse	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	$,	_	_	_	_	_
+25	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+26	sänger	sänger	NOUN	ADJD	_	_	_	_	_
+27	wie	wie	ADP	KOKOM	_	_	_	_	_
+28	Linos	Linos	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	$,	_	_	_	_	_
+30	Orpheus	Orpheus	PROPN	NE	Case=Nom|Number=Sing	_	_	_	SpaceAfter=No
+31	,	,	PUNCT	$,	_	_	_	_	_
+32	Homeros	Homeros	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+33	zu	zu	ADP	APPR	_	_	_	_	_
+34	söhnen	söhnen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+35	gegeben	geben	VERB	VVPP	VerbForm=Part	_	_	_	_
+36	werden	werden	AUX	VAFIN	VerbForm=Inf|Voice=Pass	_	_	_	SpaceAfter=No
+37	,	,	PUNCT	$,	_	_	_	_	_
+38	aber	aber	CCONJ	KON	_	_	_	_	_
+39	sie	sie	PRON	PPER	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+40	gebiert	gebären	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+41	auch	auch	ADV	ADV	_	_	_	_	_
+42	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+43	Zeus	Zeus	PROPN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+44	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+45	samothrakischen	samothrakischen	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+46	Korybanten	Korybanten	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+47	und	und	CCONJ	KON	_	_	_	_	_
+48	ihr	ihr	DET	PPOSAT	Case=Nom|Gender=Masc|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+49	übergang	übergingen	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+50-51	zur	_	_	_	_	_	_	_	_
+50	zu	zu	ADP	APPR	_	_	_	_	_
+51	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+52	Muse	Muse	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+53	und	und	CCONJ	KON	_	_	_	_	_
+54	sängermutter	sängermutter	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+55	erhält	erhalten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+56	einen	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+57	überzeugenden	überzeugend	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+58	beleg	Beleg	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+59	durch	durch	ADP	APPR	_	_	_	_	_
+60	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+61	attische	attisch	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+62	sage	Sage	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+63	,	,	PUNCT	$,	_	_	_	_	_
+64	dass	dass	SCONJ	KOUS	_	_	_	_	_
+65	Selene	Selene	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+66	selbst	selbst	ADV	ADV	_	_	_	_	_
+67	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+68	Eumolpos	Eumolpos	PROPN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+69	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+70	sänger	Sänger	NOUN	ADJA	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+71	Musaios	Musaios	PROPN	NE	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+72	geboren	gebären	VERB	VVPP	VerbForm=Part	_	_	_	_
+73	habe	haben	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+74	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 16
+# sent_id = goetternamen-begriffliche-wucherung-p16-s1
+# text = Ein in der that merkwürdiger fall aus dem bereich der heroensage hat schon die gelehrten des alterthums beschäftigt.
+1	Ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+2	in	in	ADP	APPR	_	_	_	_	_
+3	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+4	that	that	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+5	merkwürdiger	merkwürdig	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+6	fall	fall	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+7	aus	aus	ADP	APPR	_	_	_	_	_
+8	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	bereich	Bereich	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+10	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	heroensage	heroensage	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+12	hat	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+13	schon	schon	ADV	ADV	_	_	_	_	_
+14	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+15	gelehrten	gelehrt	NOUN	NN	Case=Acc|Number=Plur	_	_	_	_
+16	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+17	alterthums	alterthums	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+18	beschäftigt	beschäftigen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 16
+# sent_id = goetternamen-begriffliche-wucherung-p16-s2
+# text = In der Patroklie treten Alkimedon des Laërkes sohn und Automedon als dem Patroklos und Achilleus besonders nahe verbundene genossen hervor: dem Achilleus, wie er zum kampf sich rüstet, schirren Αὐτομέδων τε καὶ Ἄλκιμος (Τ 392) die rosse, und Ω 574 heisst es von ihnen ἥρως Αὐτομέδων ἠδ’ Ἄλκιμος, οὕς ῥα μάλιστα τῖ’ Ἀχιλεὺς ἑτάρων μετὰ Πάτροκλόν γε θανόντα.
+1	In	in	ADP	APPR	_	_	_	_	_
+2	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+3	Patroklie	Patroklie	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+4	treten	treten	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	Alkimedon	Alkimedon	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+6	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	Laërkes	Laërkes	PROPN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+8	sohn	sohn	NOUN	NE	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+9	und	und	CCONJ	KON	_	_	_	_	_
+10	Automedon	Automedon	PROPN	NE	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+11	als	als	ADP	KOKOM	_	_	_	_	_
+12	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	Patroklos	Patroklos	PROPN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+14	und	und	CCONJ	KON	_	_	_	_	_
+15	Achilleus	Achilleus	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+16	besonders	besonders	ADV	ADV	_	_	_	_	_
+17	nahe	nahe	ADJ	ADJD	Degree=Pos	_	_	_	_
+18	verbundene	verbunden	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+19	genossen	genießen	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+20	hervor	hervor	ADV	PTKVZ	_	_	_	_	SpaceAfter=No
+21	:	:	PUNCT	$.	_	_	_	_	_
+22	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+23	Achilleus	Achilleus	PROPN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	$,	_	_	_	_	_
+25	wie	wie	SCONJ	KOUS	_	_	_	_	_
+26	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+27-28	zum	_	_	_	_	_	_	_	_
+27	zu	zu	ADP	APPR	_	_	_	_	_
+28	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+29	kampf	Kampf	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+30	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+31	rüstet	rüsten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	$,	_	_	_	_	_
+33	schirren	schirren	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+34	Αὐτομέδων	αὐτομέδων	PROPN	NE	Foreign=Yes	_	_	_	_
+35	τε	τε	X	NE	Foreign=Yes	_	_	_	_
+36	καὶ	καὶ	CCONJ	NE	Foreign=Yes	_	_	_	_
+37	Ἄλκιμος	ἄλκιμος	NOUN	NE	Foreign=Yes	_	_	_	_
+38	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+39	Τ	τ	X	XY	_	_	_	_	_
+40	392	392	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+41	)	)	PUNCT	$(	_	_	_	_	_
+42	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+43	rosse	Ross	NOUN	ADJA	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+44	,	,	PUNCT	$,	_	_	_	_	_
+45	und	und	CCONJ	KON	_	_	_	_	_
+46	Ω	ω	ADP	ADV	_	_	_	_	_
+47	574	574	NUM	CARD	NumType=Card	_	_	_	_
+48	heisst	heißen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+49	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+50	von	von	ADP	APPR	_	_	_	_	_
+51	ihnen	sie	PRON	PPER	Case=Dat|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+52	ἥρως	ἥρως	PROPN	NE	Foreign=Yes	_	_	_	_
+53	Αὐτομέδων	αὐτομέδων	PROPN	NE	Foreign=Yes	_	_	_	_
+54	ἠδ	ἠδ	X	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+55	’	’	X	NE	Foreign=Yes	_	_	_	_
+56	Ἄλκιμος	ἄλκιμος	NOUN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+57	,	,	PUNCT	$,	_	_	_	_	_
+58	οὕς	οὕς	X	FM	Foreign=Yes	_	_	_	_
+59	ῥα	ῥα	X	FM	Foreign=Yes	_	_	_	_
+60	μάλιστα	μάλιστα	X	FM	Foreign=Yes	_	_	_	_
+61	τῖ	τῖ	X	FM	Foreign=Yes	_	_	_	SpaceAfter=No
+62	’	’	X	FM	Foreign=Yes	_	_	_	_
+63	Ἀχιλεὺς	ἀχιλεὺς	X	FM	Foreign=Yes	_	_	_	_
+64	ἑτάρων	ἑτάρων	X	FM	Foreign=Yes	_	_	_	_
+65	μετὰ	μετὰ	X	FM	Foreign=Yes	_	_	_	_
+66	Πάτροκλόν	πάτροκλόν	X	FM	Foreign=Yes	_	_	_	_
+67	γε	γε	X	FM	Foreign=Yes	_	_	_	_
+68	θανόντα	θανόντα	X	FM	Foreign=Yes	_	_	_	SpaceAfter=No
+69	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 16
+# sent_id = goetternamen-begriffliche-wucherung-p16-s3
+# text = Dass Alkimos und Alkimedon im epos dieselbe persönlichkeit bezeichnen, kann nicht zweifelhaft sein und ist nie bezweifelt worden.
+1	Dass	daß	SCONJ	KOUS	_	_	_	_	_
+2	Alkimos	Alkimos	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	und	und	CCONJ	KON	_	_	_	_	_
+4	Alkimedon	Alkimedon	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+5-6	im	_	_	_	_	_	_	_	_
+5	in	in	ADP	APPR	_	_	_	_	_
+6	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+7	epos	epos	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+8	dieselbe	derselbe	DET	PDAT	Case=Acc|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+9	persönlichkeit	Persönlichkeit	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+10	bezeichnen	bezeichnen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	kann	können	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+13	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+14	zweifelhaft	zweifelhaft	ADJ	ADJD	Degree=Pos	_	_	_	_
+15	sein	sein	AUX	VAINF	VerbForm=Inf	_	_	_	_
+16	und	und	CCONJ	KON	_	_	_	_	_
+17	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+18	nie	nie	ADV	ADV	_	_	_	_	_
+19	bezweifelt	bezweifeln	VERB	VVPP	VerbForm=Part	_	_	_	_
+20	worden	werden	AUX	VAPP	VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 16
+# sent_id = goetternamen-begriffliche-wucherung-p16-s4
+# text = Aber wie verhalten sich die beiden worte zu einander?
+1	Aber	aber	CCONJ	KON	_	_	_	_	_
+2	wie	wie	ADV	PWAV	PronType=Int	_	_	_	_
+3	verhalten	verhalten	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+5	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	beiden	beide	DET	PIAT	Case=Nom|Gender=Masc|Number=Plur|NumType=Card|PronType=Tot	_	_	_	_
+7	worte	Wort	NOUN	NN	Case=Nom|Gender=Neut|Number=Plur	_	_	_	_
+8	zu	zu	ADP	APPR	_	_	_	_	_
+9	einander	einander	PRON	ADV	_	_	_	_	SpaceAfter=No
+10	?	?	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 16
+# sent_id = goetternamen-begriffliche-wucherung-p16-s5
+# text = Aristarch, in mechanischer auffassung der sprache befangen, lehrte, die dreisilbige form sei eine verkürzung der viersilbigen, und das ist natürlich nachgesprochen worden.
+1	Aristarch	Aristarch	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	$,	_	_	_	_	_
+3	in	in	ADP	APPR	_	_	_	_	_
+4	mechanischer	mechanisch	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+5	auffassung	Auffassung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+6	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	sprache	Sprache	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+8	befangen	befangen	VERB	VVFIN	VerbForm=Part	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	$,	_	_	_	_	_
+10	lehrte	lehren	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	dreisilbige	dreisilbig	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+14	form	form	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+15	sei	sein	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+16	eine	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+17	verkürzung	Verkürzung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+18	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+19	viersilbigen	viersilbigen	NOUN	ADJA	Case=Gen|Number=Plur	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	$,	_	_	_	_	_
+21	und	und	CCONJ	KON	_	_	_	_	_
+22	das	der	PRON	PDS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+23	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+24	natürlich	natürlich	ADJ	ADV	Degree=Pos	_	_	_	_
+25	nachgesprochen	chgesprochen	VERB	VVPP	VerbForm=Part	_	_	_	_
+26	worden	werden	AUX	VAPP	VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 16
+# sent_id = goetternamen-begriffliche-wucherung-p16-s6
+# text = Vielleicht wird uns auch noch einmal gesagt, dass schon darum, weil die Patroklie älter sei als die Achilleis, Ἄλκιμος sich als die jüngere form erweise.
+1	Vielleicht	vielleicht	ADV	ADV	_	_	_	_	_
+2	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+3	uns	wir	PRON	PPER	Case=Dat|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+4	auch	auch	ADV	ADV	_	_	_	_	_
+5	noch	noch	ADV	ADV	_	_	_	_	_
+6	einmal	einmal	ADV	ADV	_	_	_	_	_
+7	gesagt	sagen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	$,	_	_	_	_	_
+9	dass	dass	SCONJ	KOUS	_	_	_	_	_
+10	schon	schon	ADV	ADV	_	_	_	_	_
+11	darum	darum	ADV	PAV	PronType=Dem	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	$,	_	_	_	_	_
+13	weil	weil	SCONJ	KOUS	_	_	_	_	_
+14	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+15	Patroklie	Patroklie	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+16	älter	alt	ADJ	ADJD	Degree=Cmp	_	_	_	_
+17	sei	sein	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+18	als	als	ADP	KOKOM	_	_	_	_	_
+19	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+20	Achilleis	Achilleis	PROPN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	$,	_	_	_	_	_
+22	Ἄλκιμος	ἄλκιμος	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+23	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+24	als	als	ADP	KOKOM	_	_	_	_	_
+25	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+26	jüngere	jung	ADJ	ADJA	Case=Nom|Degree=Cmp|Gender=Fem|Number=Sing	_	_	_	_
+27	form	Form	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+28	erweise	erweisen	VERB	VVFIN	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+29	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 16
+# sent_id = goetternamen-begriffliche-wucherung-p16-s7
+# text = Wir wollen die dinge nicht auf den kopf stellen.
+1	Wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	wollen	wollen	AUX	VMFIN	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+4	dinge	Ding	NOUN	NN	Case=Acc|Gender=Neut|Number=Plur	_	_	_	_
+5	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+6	auf	auf	ADP	APPR	_	_	_	_	_
+7	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	kopf	Kopf	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+9	stellen	stellen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 16
+# sent_id = goetternamen-begriffliche-wucherung-p16-s8
+# text = Die ältere form ist Ἄλκιμος, wie sie die einfachere ist;
+1	Die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	ältere	alt	ADJ	ADJA	Case=Nom|Degree=Cmp|Gender=Fem|Number=Sing	_	_	_	_
+3	form	Form	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+4	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	Ἄλκιμος	ἄλκιμος	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	$,	_	_	_	_	_
+7	wie	wie	SCONJ	KOUS	_	_	_	_	_
+8	sie	sie	PRON	PPER	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+9	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+10	einfachere	einfach	ADJ	ADJA	Case=Nom|Degree=Cmp|Gender=Fem|Number=Sing	_	_	_	_
+11	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+12	;	;	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 16
+# sent_id = goetternamen-begriffliche-wucherung-p16-s9
+# text = aber weil dies wort zugleich ein geläufiges adjectiv ist und sich zum eigennamen weniger zu eignen schien, hat der dichter der Patroklie den begriff zu variieren beliebt und, indem er auf den stamm ἀλκ- zurückgieng, nach dem muster von Αὐτομέδων ua.
+1	aber	aber	CCONJ	KON	_	_	_	_	_
+2	weil	weil	SCONJ	KOUS	_	_	_	_	_
+3	dies	dieser	DET	PDAT	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+4	wort	Wort	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+5	zugleich	zugleich	ADV	ADV	_	_	_	_	_
+6	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+7	geläufiges	geläufig	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+8	adjectiv	adjectiv	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+9	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	und	und	CCONJ	KON	_	_	_	_	_
+11	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+12-13	zum	_	_	_	_	_	_	_	_
+12	zu	zu	ADP	APPR	_	_	_	_	_
+13	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+14	eigennamen	eigennam	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+15	weniger	weniger	ADV	ADV	Degree=Cmp	_	_	_	_
+16	zu	zu	PART	PTKZU	_	_	_	_	_
+17	eignen	eignen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+18	schien	scheinen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	$,	_	_	_	_	_
+20	hat	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+21	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+22	dichter	dicht	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+23	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+24	Patroklie	Patroklie	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+25	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+26	begriff	begreifen	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+27	zu	zu	PART	PTKZU	_	_	_	_	_
+28	variieren	variieren	VERB	VVINF	VerbForm=Inf	_	_	_	_
+29	beliebt	belieben	VERB	ADJD	_	_	_	_	_
+30	und	und	CCONJ	KON	_	_	_	_	SpaceAfter=No
+31	,	,	PUNCT	$,	_	_	_	_	_
+32	indem	indem	SCONJ	KOUS	_	_	_	_	_
+33	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+34	auf	auf	ADP	APPR	_	_	_	_	_
+35	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+36	stamm	Stamm	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+37	ἀ	ἀ	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+38	λκ-	λκ-	PROPN	NE	_	_	_	_	_
+39	zurückgieng	zurückgieegen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+40	,	,	PUNCT	$,	_	_	_	_	_
+41	nach	nach	ADP	APPR	_	_	_	_	_
+42	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+43	muster	Muster	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+44	von	von	ADP	APPR	_	_	_	_	_
+45	Αὐτομέδων	αὐτομέδων	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+46	ua	ua	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+47	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 16
+# sent_id = goetternamen-begriffliche-wucherung-p16-s10
+# text = durch zusammensetzung sein Ἀλκιμέδων gebildet.
+1	durch	durch	ADP	APPR	_	_	_	_	_
+2	zusammensetzung	Zusammensetzung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+3	sein	sein	AUX	PPOSAT	VerbForm=Inf	_	_	_	_
+4	Ἀλκιμέδων	ἀλκιμέδων	PROPN	NE	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+5	gebildet	bilden	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+6	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 17
+# sent_id = goetternamen-begriffliche-wucherung-p17-s1
+# text = Aber dass der dichter diese variation wagen durfte ohne zu besorgen, dass er seine hörer verwirren werde, das stellt uns die grosse beweglichkeit der griechischen sprache auf das anschaulichste vor augen und drückt unseren vorangegangenen betrachtungen das siegel auf.
+1	Aber	aber	CCONJ	KON	_	_	_	_	_
+2	dass	dass	SCONJ	KOUS	_	_	_	_	_
+3	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+4	dichter	dicht	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+5	diese	dieser	DET	PDAT	Case=Acc|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+6	variation	Variation	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+7	wagen	wagen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+8	durfte	dürfen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+9	ohne	ohne	ADP	KOUI	_	_	_	_	_
+10	zu	zu	PART	PTKZU	_	_	_	_	_
+11	besorgen	besorgen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	$,	_	_	_	_	_
+13	dass	dass	SCONJ	KOUS	_	_	_	_	_
+14	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+15	seine	sein	DET	PPOSAT	Case=Acc|Gender=Masc|Gender[psor]=Masc,Neut|Number=Plur|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+16	hörer	hocr	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+17	verwirren	verwirren	VERB	VVINF	VerbForm=Inf	_	_	_	_
+18	werde	werden	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	$,	_	_	_	_	_
+20	das	der	PRON	PDS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+21	stellt	stellen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+22	uns	wir	PRON	PPER	Case=Dat|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+23	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+24	grosse	groß	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+25	beweglichkeit	Beweglichkeit	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+26	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+27	griechischen	griechisch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+28	sprache	Sprache	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+29	auf	auf	ADP	APPR	_	_	_	_	_
+30	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+31	anschaulichste	anschaulich	NOUN	ADJA	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+32	vor	vor	ADP	APPR	_	_	_	_	_
+33	augen	augen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+34	und	und	CCONJ	KON	_	_	_	_	_
+35	drückt	drücken	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+36	unseren	unser	DET	PPOSAT	Case=Dat|Gender=Fem|Number=Plur|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+37	vorangegangenen	vorangegangen	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+38	betrachtungen	Betrachtung	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+39	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+40	siegel	Siegel	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+41	auf	auf	ADP	PTKVZ	_	_	_	_	SpaceAfter=No
+42	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-begriffliche-wucherung
+# par = 17
+# sent_id = goetternamen-begriffliche-wucherung-p17-s2
+# text = Wer weiterer belege bedarf, sei auf die sammlungen älterer gelehrter verwiesen, die freilich, unter verschiedenem gesichtspunkt angelegt, sehr der sichtung bedürfen.
+1	Wer	wer	PRON	PWS	Case=Nom|Number=Sing|PronType=Int,Rel	_	_	_	_
+2	weiterer	weit	ADJ	ADJA	Case=Gen|Degree=Cmp|Gender=Masc|Number=Plur	_	_	_	_
+3	belege	Beleg	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+4	bedarf	bedarf	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	sei	sein	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	auf	auf	ADP	APPR	_	_	_	_	_
+8	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	sammlungen	Sammlung	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+10	älterer	alt	ADJ	ADJA	Case=Gen|Degree=Cmp|Gender=Neut|Number=Plur	_	_	_	_
+11	gelehrter	gelehrter	NOUN	NN	Case=Gen|Gender=Neut|Number=Plur	_	_	_	_
+12	verwiesen	verweisen	ADJ	VVPP	Degree=Pos|VerbForm=Part	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	$,	_	_	_	_	_
+14	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+15	freilich	freilich	ADJ	ADV	Degree=Pos	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	$,	_	_	_	_	_
+17	unter	unter	ADP	APPR	_	_	_	_	_
+18	verschiedenem	verschieden	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+19	gesichtspunkt	sichtspunken	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+20	angelegt	anlegen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	$,	_	_	_	_	_
+22	sehr	sehr	ADV	ADV	_	_	_	_	_
+23	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+24	sichtung	Sichtung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+25	bedürfen	bedürfen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No

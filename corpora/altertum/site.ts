@@ -1,7 +1,7 @@
-// Mommsen and Rohde: the founding works of nineteenth-century classical scholarship in German beside new English
-// translations. Its collections are Theodor Mommsen's Römisches Staatsrecht (3rd ed., 1887), from the prefaces through
-// the opening chapters of Die Magistratur, and Erwin Rohde's Der griechische Roman und seine Vorläufer (1876), its
-// preface, introduction and four parts.
+// German scholarship on antiquity: founding works of nineteenth-century classical scholarship in German beside new
+// English translations. Its collections are Theodor Mommsen's Römisches Staatsrecht (3rd ed., 1887), from the prefaces
+// through the opening chapters of Die Magistratur, Erwin Rohde's Der griechische Roman und seine Vorläufer (1876), its
+// preface, introduction and four parts, and Hermann Usener's Götternamen (1896), its preface and first five sections.
 import type { ReaderSite, WorkInfo } from "../../src/sites/types";
 
 const BY_SA = '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>';
@@ -13,12 +13,17 @@ const EROTIK_GROUP = "I. Die erotische Erzählung der hellenistischen Dichter";
 const UTOPIEN_GROUP = "II. Ethnographische Utopien, Fabeln und Romane";
 const SOPHISTIK_GROUP = "III. Die griechische Sophistik der Kaiserzeit";
 const ROMANE_GROUP = "IV. Die einzelnen sophistischen Liebesromane";
+const USENER_GROUP = "Götternamen";
 const EDITION = "Theodor Mommsen, Römisches Staatsrecht, Bd. 1 (3rd ed., Leipzig: S. Hirzel, 1887)";
 const ROHDE_EDITION = "Erwin Rohde, Der griechische Roman und seine Vorläufer (Leipzig: Breitkopf und Härtel, 1876)";
 const MORPH_NOTE = "Morphology: UDPipe 2 (german-gsd-ud-2.17-251125), machine-tagged.";
 const ENGLISH_EDITION = "A new English translation drafted for this reader directly from the German, with Mommsen’s " +
   "footnotes in German and English. It is not a published translation.";
 const ROHDE_ENGLISH = "A new English translation drafted for this reader directly from the German, with Rohde’s " +
+  "footnotes in German and English. It is not a published translation.";
+const USENER_EDITION = "Hermann Usener, Götternamen: Versuch einer Lehre von der religiösen Begriffsbildung (Bonn: " +
+  "Friedrich Cohen, 1896)";
+const USENER_ENGLISH = "A new English translation drafted for this reader directly from the German, with Usener’s " +
   "footnotes in German and English. It is not a published translation.";
 
 /** A section of the Staatsrecht: rows are cut at the 1887 page breaks and cited page.part (StR I³ 4.1). */
@@ -41,28 +46,43 @@ const romanSection = (work: Pick<WorkInfo, "slug" | "title" | "english" | "summa
   sources: { de: `${ROHDE_EDITION}, ${pages}. ${MORPH_NOTE}`, en: ROHDE_ENGLISH },
 });
 
+/** A section of Götternamen: rows are cut at the 1896 page breaks and cited page.part (Götternamen 11.2). */
+const usenerSection = (work: Pick<WorkInfo, "slug" | "title" | "english" | "summary">, pages: string): WorkInfo => ({
+  ...work,
+  abbr: "Götternamen",
+  collection: "usener",
+  group: USENER_GROUP,
+  levels: [{ name: "Page" }, { name: "Part" }],
+  paragraphMarks: true,
+  sources: { de: `${USENER_EDITION}, ${pages}. ${MORPH_NOTE}`, en: USENER_ENGLISH },
+});
+
 export const site: ReaderSite = {
   id: "altertum",
-  name: "Mommsen and Rohde",
-  shortName: "Mommsen & Rohde",
-  eyebrow: "Römisches Staatsrecht · Der griechische Roman",
-  lede: "The founding works of nineteenth-century classical scholarship in their original German beside new English " +
+  name: "German Scholarship on Antiquity",
+  shortName: "German Scholarship",
+  eyebrow: "Römisches Staatsrecht · Der griechische Roman · Götternamen",
+  lede: "Founding works of nineteenth-century classical scholarship in their original German beside new English " +
     "translations: Theodor Mommsen’s <i>Römisches Staatsrecht</i>, the systematic account of the Roman constitution " +
-    "that still underlies its study, in the third edition of 1887, and Erwin Rohde’s <i>Der griechische Roman und " +
-    "seine Vorläufer</i> (1876), the first history of the ancient Greek novel. Click any German word for its lemma, " +
-    "grammar, Wiktionary entry, and, for the authors’ terms and the names they cite, a glossary. Rows follow the " +
-    "printed pages, so a row’s number cites the page as scholars do.",
+    "that still underlies its study, in the third edition of 1887, Erwin Rohde’s <i>Der griechische Roman und " +
+    "seine Vorläufer</i> (1876), the first history of the ancient Greek novel, and Hermann Usener’s " +
+    "<i>Götternamen</i> (1896), which seeks in the names of gods how the idea of a god was formed. Click any German " +
+    "word for its lemma, grammar, Wiktionary entry, and, for the authors’ terms and the names they cite, a glossary. " +
+    "Rows follow the printed pages, so a row’s number cites the page as scholars do.",
   credits: `German text: ${EDITION}, transcribed from the University of Michigan copy scanned by Google ` +
-    `(Internet Archive), and ${ROHDE_EDITION}, transcribed from a copy scanned by Google (Internet Archive); both ` +
-    "checked against the page images. Lemmas and morphology: " +
+    `(Internet Archive), ${ROHDE_EDITION}, transcribed from a copy scanned by Google (Internet Archive), and ` +
+    `${USENER_EDITION}, transcribed from the Harvard copy scanned by Google (Internet Archive); all checked against ` +
+    "the page images. Lemmas and morphology: " +
     `<a href="https://lindat.mff.cuni.cz/services/udpipe/">UDPipe 2</a> (<code>german-gsd-ud-2.17-251125</code>, ${BY_NC_SA}). ` +
     `Dictionary: Wiktionary’s German entries via <a href="https://kaikki.org/">kaikki.org</a> (${BY_SA} and GFDL), ` +
-    "with a glossary of Roman constitutional terms and of Rohde’s literary terms and names. English: a new " +
-    "translation drafted for this reader directly from the German; not a published translation.",
+    "with a glossary of Roman constitutional terms, of Rohde’s literary terms and names, and of Usener’s terms and " +
+    "the gods he names. English: a new translation drafted for this reader directly from the German; not a published " +
+    "translation.",
   corpus: "the scholarship texts",
   searchHint: "Umlauts, capitals, and <i>ß</i>/<i>ss</i> are optional: <i>romisch</i> finds <i>römisch</i>. The " +
-    "spelling is that of 1876 and 1887: search <i>Theil</i>, <i>Litteratur</i>, <i>Competenz</i>.",
-  searchPlaceholder: "e.g. Imperium, Collegialität, Novelle, Liebe",
+    "spelling is that of 1876, 1887 and 1896: search <i>Theil</i>, <i>Litteratur</i>, <i>Competenz</i>. Usener writes " +
+    "nouns in lower case; search finds them either way.",
+  searchPlaceholder: "e.g. Imperium, Collegialität, Novelle, Göttername",
   countNote: "Counts use UDPipe 2’s German GSD lemmas, repaired where it misreads the older spelling. " +
     "Preposition-article contractions (<i>im</i> = <i>in</i> + <i>dem</i>) count once for each word. Glosses come from " +
     "the reader’s glossary and Wiktionary’s German entries.",
@@ -101,8 +121,23 @@ export const site: ReaderSite = {
         introLabel: "About this text",
       },
     },
+    {
+      id: "usener",
+      title: "Hermann Usener",
+      subtitle: "Hermann Usener (1834–1905)",
+      intro: "Classical philologist at Bonn, editor of Epicurus, and a founder of the comparative study of religion. " +
+        "<i>Götternamen</i> (1896) asks how peoples came to have gods with names of their own, and finds the answer " +
+        "in language: the gods of a single moment and the special gods of a single activity came before the personal " +
+        "gods, and a god’s name became a proper name once its meaning was no longer understood. The book has no English " +
+        "translation. Included here are the preface and the first five sections: word and concept, and how the names of " +
+        "gods multiply by formal and conceptual proliferation and by renewal of the concept.",
+      notes: {
+        credit: "Usener’s footnote, in his German and in English.",
+        introLabel: "About this text",
+      },
+    },
   ],
-  groups: [STAATSRECHT_GROUP, ROMAN_GROUP, EROTIK_GROUP, UTOPIEN_GROUP, SOPHISTIK_GROUP, ROMANE_GROUP],
+  groups: [STAATSRECHT_GROUP, ROMAN_GROUP, EROTIK_GROUP, UTOPIEN_GROUP, SOPHISTIK_GROUP, ROMANE_GROUP, USENER_GROUP],
   works: [
     {
       slug: "staatsrecht-vorwort",
@@ -430,6 +465,56 @@ export const site: ReaderSite = {
         "in Western romance, and Boccaccio’s Cimone and Efigenia, which ends the book.",
       group: ROMANE_GROUP,
     }, "pp. 521–542"),
+    {
+      slug: "goetternamen-vorwort",
+      abbr: "Götternamen Vorw.",
+      title: "Götternamen — Vorwort",
+      english: "The Names of the Gods — Preface",
+      summary: "Usener’s preface of November 1895: mythology as hitherto practised only gathers material; its task as a " +
+        "science is a theory of the forms of religious ideas, beginning with religious concept formation, the part " +
+        "this book attempts.",
+      collection: "usener",
+      group: USENER_GROUP,
+      levels: [{ name: "Paragraph" }],
+      sources: { de: `${USENER_EDITION}, pp. V–VII. ${MORPH_NOTE}`, en: USENER_ENGLISH },
+    },
+    usenerSection({
+      slug: "goetternamen-wort-und-begriff",
+      title: "Wort und begriff",
+      english: "Word and Concept",
+      summary: "Section 1, after the book’s motto: a thing’s name settles out of the impressions it makes, so the words " +
+        "of a language are the only record of how its concepts were formed, and the names of gods the only record of " +
+        "how the ideas of gods were.",
+    }, "pp. 2–5"),
+    usenerSection({
+      slug: "goetternamen-formale-wucherung",
+      title: "Formale wucherung",
+      english: "Formal Proliferation",
+      summary: "Section 2: how suffixes multiply one stem into parallel names of the same meaning, in Latin and Greek " +
+        "names of gods (Πέρσης, Νηλεύς, Ἀχιλλεύς, Ἠλέκτωρ, the patronymics, Ὑπερίων, Κρονίων), and what follows for " +
+        "figures of myth that a change of form split in two.",
+    }, "pp. 6–29"),
+    usenerSection({
+      slug: "goetternamen-weibliche-goetternamen",
+      title: "Bildung weiblicher götternamen",
+      english: "Formation of Feminine Names of Gods",
+      summary: "Section 3: feminine names of gods formed beside masculine ones in the Rigveda, in Latin and in Greek " +
+        "(Ἀταλάντη, Δίκτη and Δίκτυννα, Θυιάς and Θυώνη, Σάβαι and Ὕας).",
+    }, "pp. 29–47"),
+    usenerSection({
+      slug: "goetternamen-begriffliche-wucherung",
+      title: "Begriffliche wucherung",
+      english: "Conceptual Proliferation",
+      summary: "Section 4: a concept multiplied by synonyms in the language of poetry and in mythological names: " +
+        "Ἀρίστη, Καλλίστη, Ἄλκιμος and Ἀλκιμέδων.",
+    }, "pp. 48–56"),
+    usenerSection({
+      slug: "goetternamen-erneuerung",
+      title: "Erneuerung des begriffs",
+      english: "Renewal of the Concept",
+      summary: "Section 5: a concept that has faded in an old name is renewed in a new one of the same meaning: the " +
+        "‘all-illuminator’, the ‘all-seer’, names in παν-, Sanskrit sam- and Greek ἐν (Ἔνδιος), homonyms and synonyms.",
+    }, "pp. 56–73"),
   ],
   sourceNotes: {},
   notes: {

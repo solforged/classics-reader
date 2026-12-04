@@ -1,4 +1,5 @@
-// Builds the scholarship texts (Mommsen, Rohde) into generated/altertum/. Run `READER=altertum bun run fetch` first.
+// Builds the scholarship texts (Mommsen, Rohde, Usener) into generated/altertum/. Run `READER=altertum bun run fetch`
+// first.
 //
 // Reads the German source TSVs against their UDPipe 2 CoNLL-U and the English (lib/works.ts), and looks up every lemma
 // in Wiktionary's German extract, in the authors' spelling and the modern one, and the reader's glossary

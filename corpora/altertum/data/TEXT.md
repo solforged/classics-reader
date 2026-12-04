@@ -167,3 +167,7 @@ p. 360; the others were found in proofreading.
 | 470 † | *antretender* | *eintretender* |
 | 515 † | *Zustände sind* | *Zustände ist* |
 | 539 | *spätgriechisher* | *spätgriechischer* |
+
+# Usener, *Götternamen* (1896)
+
+How Usener's text was made, what is left out and the misprints corrected: [TEXT-usener.md](TEXT-usener.md).
