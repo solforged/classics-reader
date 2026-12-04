@@ -2,7 +2,7 @@
 // English translations. Its collections are Theodor Mommsen's Römisches Staatsrecht (3rd ed., 1887), from the prefaces
 // through the opening chapters of Die Magistratur, Erwin Rohde's Der griechische Roman und seine Vorläufer (1876), its
 // preface, introduction and four parts, Hermann Usener's Götternamen (1896), its preface and first eight sections, and
-// Johann Gustav Droysen's Geschichte des Hellenismus (2nd ed., 1877), from the preface through the first two books of
+// Johann Gustav Droysen's Geschichte des Hellenismus (2nd ed., 1877), from the preface through the first three books of
 // the Geschichte Alexanders des Großen.
 import type { ReaderSite, WorkInfo } from "../../src/sites/types";
 
@@ -19,6 +19,7 @@ const USENER_GROUP = "Götternamen";
 const HELLENISMUS_GROUP = "Geschichte des Hellenismus";
 const ALEXANDER_1_GROUP = "I. Geschichte Alexanders des Großen, Erstes Buch";
 const ALEXANDER_2_GROUP = "I. Geschichte Alexanders des Großen, Zweites Buch";
+const ALEXANDER_3_GROUP = "I. Geschichte Alexanders des Großen, Drittes Buch";
 const EDITION = "Theodor Mommsen, Römisches Staatsrecht, Bd. 1 (3rd ed., Leipzig: S. Hirzel, 1887)";
 const ROHDE_EDITION = "Erwin Rohde, Der griechische Roman und seine Vorläufer (Leipzig: Breitkopf und Härtel, 1876)";
 const MORPH_NOTE = "Morphology: UDPipe 2 (german-gsd-ud-2.17-251125), machine-tagged.";
@@ -30,8 +31,8 @@ const USENER_EDITION = "Hermann Usener, Götternamen: Versuch einer Lehre von de
   "Friedrich Cohen, 1896)";
 const USENER_ENGLISH = "A new English translation drafted for this reader directly from the German, with Usener’s " +
   "footnotes in German and English. It is not a published translation.";
-const DROYSEN_EDITION = "Johann Gustav Droysen, Geschichte des Hellenismus, Theil 1: Geschichte Alexanders des Großen, " +
-  "Halbband 1 (2nd ed., Gotha: F. A. Perthes, 1877)";
+const DROYSEN_EDITION = "Johann Gustav Droysen, Geschichte des Hellenismus, Theil 1: Geschichte Alexanders des Großen " +
+  "(2nd ed., Gotha: F. A. Perthes, 1877)";
 const DROYSEN_ENGLISH = "A new English translation drafted for this reader directly from the German, with Droysen’s " +
   "footnotes in German and English. Names take their usual English forms (Ptolemy, Seleucus, Phoenicia), where " +
   "Droysen writes the Greek ones (Ptolemaios, Seleukos, Phoinikien). It is not a published translation.";
@@ -69,15 +70,19 @@ const usenerSection = (work: Pick<WorkInfo, "slug" | "title" | "english" | "summ
 
 /**
  * A chapter of the Geschichte des Hellenismus: rows are cut at the 1877 page breaks and cited page.part; the abbreviation
- * names the volume and half-volume, each paginated from 1 (Hell.² I.1 4.1).
+ * names the volume and half-volume, each paginated from 1 (Hell.² I.1 4.1, Hell.² I.2 3.1).
  */
-const hellenismusChapter = (work: Pick<WorkInfo, "slug" | "title" | "english" | "summary" | "group">, pages: string): WorkInfo => ({
+const hellenismusChapter = (
+  work: Pick<WorkInfo, "slug" | "title" | "english" | "summary" | "group">,
+  pages: string,
+  half: 1 | 2 = 1,
+): WorkInfo => ({
   ...work,
-  abbr: "Hell.² I.1",
+  abbr: `Hell.² I.${half}`,
   collection: "droysen",
   levels: [{ name: "Page" }, { name: "Part" }],
   paragraphMarks: true,
-  sources: { de: `${DROYSEN_EDITION}, ${pages}. ${MORPH_NOTE}`, en: DROYSEN_ENGLISH },
+  sources: { de: `${DROYSEN_EDITION}, Halbband ${half}, ${pages}. ${MORPH_NOTE}`, en: DROYSEN_ENGLISH },
 });
 
 export const site: ReaderSite = {
@@ -172,11 +177,13 @@ export const site: ReaderSite = {
         "Aristophanes. His <i>Geschichte des Hellenismus</i> (1836–1843, revised 1877–1878) made the centuries " +
         "between Alexander and Rome a period of their own, the age in which Greek culture spread over the East and " +
         "mixed with it, and gave it the name it still has. The work has never been translated into English as a " +
-        "whole. Included here, from the second edition, are the preface and the first two books of the " +
+        "whole. Included here, from the second edition, are the preface and the first three books of the " +
         "<i>Geschichte Alexanders des Großen</i>: the task of the history and the course of Greek development to " +
         "Philip II, the Macedonian land, people and kingship and Alexander’s youth to his father’s murder, the " +
-        "first years of his reign to the destruction of Thebes, and the conquest of the Persian empire from the " +
-        "crossing into Asia through the Granicus, Issus and Gaugamela to the death of Darius.",
+        "first years of his reign to the destruction of Thebes, the conquest of the Persian empire from the " +
+        "crossing into Asia through the Granicus, Issus and Gaugamela to the death of Darius, and the campaigns in " +
+        "the East, from the pursuit of Bessus through Bactria and Sogdiana and the Indian war to the voyage down the " +
+        "Indus to the Ocean.",
       notes: {
         credit: "Droysen’s footnote, in his German and in English.",
         introLabel: "About this text",
@@ -185,7 +192,7 @@ export const site: ReaderSite = {
   ],
   groups: [
     STAATSRECHT_GROUP, ROMAN_GROUP, EROTIK_GROUP, UTOPIEN_GROUP, SOPHISTIK_GROUP, ROMANE_GROUP, USENER_GROUP,
-    HELLENISMUS_GROUP, ALEXANDER_1_GROUP, ALEXANDER_2_GROUP,
+    HELLENISMUS_GROUP, ALEXANDER_1_GROUP, ALEXANDER_2_GROUP, ALEXANDER_3_GROUP,
   ],
   works: [
     {
@@ -597,7 +604,7 @@ export const site: ReaderSite = {
       collection: "droysen",
       group: HELLENISMUS_GROUP,
       levels: [{ name: "Paragraph" }],
-      sources: { de: `${DROYSEN_EDITION}, pp. IX–X. ${MORPH_NOTE}`, en: DROYSEN_ENGLISH },
+      sources: { de: `${DROYSEN_EDITION}, Halbband 1, pp. IX–X. ${MORPH_NOTE}`, en: DROYSEN_ENGLISH },
     },
     hellenismusChapter({
       slug: "hellenismus-aufgabe",
@@ -662,6 +669,43 @@ export const site: ReaderSite = {
         "defeat and the pacification of Greece.",
       group: ALEXANDER_2_GROUP,
     }, "pp. 367–400"),
+    hellenismusChapter({
+      slug: "hellenismus-bessos",
+      title: "Verfolgung des Bessos — Die entdeckte Verschwörung",
+      english: "The Pursuit of Bessus — The Conspiracy Discovered",
+      summary: "Book Three, chapter 1: the pursuit of Bessus and the rising in Areia; the army’s march south through " +
+        "Areia, Drangiana and Arachosia to the southern slope of the Indian Caucasus; Alexander’s idea and Aristotle’s " +
+        "theory; the conspiracy discovered, and the new organisation of the army.",
+      group: ALEXANDER_3_GROUP,
+    }, "pp. 1–32", 2),
+    hellenismusChapter({
+      slug: "hellenismus-sogdiana",
+      title: "Alexander nach Baktra — Empörung in Sogdiana",
+      english: "Alexander to Bactra — The Revolt in Sogdiana",
+      summary: "Book Three, chapter 2: Alexander to Bactra; the pursuit of Bessus and his surrender; the march against " +
+        "the Scythians on the Jaxartes; the revolts in Sogdiana and their subjection; the winter quarters in Zariaspa " +
+        "and Nautaca; the murder of Cleitus; the barons’ strongholds; the marriage with Roxane; the conspiracy of the " +
+        "pages and the punishment of Callisthenes.",
+      group: ALEXANDER_3_GROUP,
+    }, "pp. 33–94", 2),
+    hellenismusChapter({
+      slug: "hellenismus-hydaspes",
+      title: "Das indische Land — Schlacht am Hydaspes",
+      english: "The Land of India — The Battle of the Hydaspes",
+      summary: "Book Three, chapter 3: the land of India; the fighting west of the Indus and its crossing; the march " +
+        "to the Hydaspes and the prince of Taxila; the war against King Porus and the battle of the Hydaspes; the " +
+        "fighting against the free tribes; the army at the Hyphasis, and the turn back.",
+      group: ALEXANDER_3_GROUP,
+    }, "pp. 95–165", 2),
+    hellenismusChapter({
+      slug: "hellenismus-indus",
+      title: "Die Rückkehr — Der Kampf gegen die Maller",
+      english: "The Return — The Fight against the Malli",
+      summary: "Book Three, chapter 4: the return; the fleet on the Acesines; the fight against the Malli and " +
+        "Alexander’s mortal danger; the fighting on the lower Indus and Craterus’ departure; the fighting in the Indus " +
+        "delta, Alexander’s voyage into the Ocean, and his departure from India.",
+      group: ALEXANDER_3_GROUP,
+    }, "pp. 166–210", 2),
   ],
   sourceNotes: {},
   notes: {

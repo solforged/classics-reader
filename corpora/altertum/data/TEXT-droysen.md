@@ -1,16 +1,18 @@
 # How Droysen’s *Geschichte des Hellenismus* was made
 
 Johann Gustav Droysen, *Geschichte des Hellenismus*, Theil 1: *Geschichte Alexanders des Großen*, second edition
-(Gotha: Friedrich Andreas Perthes, 1877), first half-volume, from the University of California copy that Google
-scanned: Internet Archive item [`bub_gb_o8I_AQAAIAAJ`](https://archive.org/details/bub_gb_o8I_AQAAIAAJ). The book is in
-the public domain.
+(Gotha: Friedrich Andreas Perthes, 1877), from the University of California copy that Google scanned, which binds both
+half-volumes: Internet Archive item [`bub_gb_o8I_AQAAIAAJ`](https://archive.org/details/bub_gb_o8I_AQAAIAAJ). The book
+is in the public domain.
 
-Included: the preface (pp. IX–X), Book One (pp. 1–147) and Book Two (pp. 149–400), the whole first half-volume. Each
-half-volume is paginated from 1, so a row's id is a page of the first half-volume.
+Included: from the first half-volume the preface (pp. IX–X), Book One (pp. 1–147) and Book Two (pp. 149–400); from the
+second, Book Three (pp. 1–210). Each half-volume is paginated from 1, so a row's id is a page of its own half-volume,
+which the citation names: *Hell.² I.1* or *Hell.² I.2*.
 
-1. Page images: `https://archive.org/download/bub_gb_o8I_AQAAIAAJ/page/n<leaf>.jpg` (2500 wide). Printed page *p* is
-   leaf *p* + 13 through p. 149 and leaf *p* + 12 from p. 151 (the blank p. 150 was not scanned); the preface is leaves
-   12–13. The book is set in Fraktur, its citations in roman type.
+1. Page images: `https://archive.org/download/bub_gb_o8I_AQAAIAAJ/page/n<leaf>.jpg` (2500 wide). In the first
+   half-volume printed page *p* is leaf *p* + 13 through p. 149 and leaf *p* + 12 from p. 151 (the blank p. 150 was not
+   scanned); the preface is leaves 12–13. In the second, page *p* is leaf *p* + 417. The book is set in Fraktur, its
+   citations in roman type.
 2. Three witnesses for each page: Tesseract 5 with the Fraktur model `frak2021` (UB Mannheim) on this copy and on the
    University of Michigan copy [`bub_gb_t404AAAAMAAJ`](https://archive.org/details/bub_gb_t404AAAAMAAJ), and, for the
    main text only, the modernized reprint of 1952/53 on [zeno.org](http://www.zeno.org/Geschichte/M/Droysen,+Johann+Gustav/Geschichte+des+Hellenismus),
@@ -22,18 +24,22 @@ half-volume is paginated from 1, so a row's id is a page of the first half-volum
 
 The text keeps the 1877 spelling and punctuation (*Theil*, *Königthum*, *Gränze*, *Aegypten*, *misehrt*), joining only
 words hyphenated at line ends. Long s is written s. The Fraktur letter that serves for both I and J is written J before
-a vowel (*Jonien*, *Jason*) and I before a consonant (*Illyrier*, *Iran*). The raised *o* of *n⁰* is º. Letter-spaced
-emphasis is not marked. Greek elision is ’, the raised stop · (U+00B7).
+a vowel (*Jonien*, *Jason*) and I before a consonant (*Illyrier*, *Iran*). The raised *o* of *n⁰* is º, the Fraktur
+sign for *etc.* is ꝛc. Letter-spaced emphasis is not marked. Greek elision is ’, the raised stop · (U+00B7).
 
 ## What is left out
 
-- The title pages, the table of contents (pp. VII–VIII) with its correction to the running heads of pp. 53–56, the
-  title pages of Book One (p. 1) and Book Two (p. 149), given as the headings *Erstes Buch* and *Zweites Buch*, the
-  printer’s imprint on p. 400, running heads, page numbers and signatures.
+- The title pages, the tables of contents (pp. VII–VIII of each half-volume) with the first one's correction to the
+  running heads of pp. 53–56, the printer’s imprint on p. 400, running heads, page numbers and signatures.
+- The title pages of Book One (p. 1), Book Two (p. 149) and Book Three (p. 1 of the second half-volume), given as the
+  headings *Erstes Buch*, *Zweites Buch* and *Drittes Buch*.
 - The footnote markers in the German: each footnote is attached to the row that carries its marker, and the English
-  marks its place. A note that runs over a page is joined into one.
+  marks its place. A note that runs over a page is joined into one. On p. 11 of the second half-volume one note is
+  marked twice (⁵ after *Paßgegend* and after *Befehl*); it is attached at *Befehl*.
 
 ## Misprints corrected
+
+Pages of the second half-volume are marked II.
 
 | Page | Print | Text |
 | --- | --- | --- |
@@ -83,3 +89,28 @@ emphasis is not marked. Greek elision is ’, the raised stop · (U+00B7).
 | 395 n. 1 | *ἔναχχος* | *ἔναγχος* |
 | 396 | *bedentende* | *bedeutende* |
 | 399 n. 2 | *ἀναπεμπεσθαι* | *ἀναπέμπεσθαι* |
+| II 10 | *Sejestaus* | *Sejestans* |
+| II 24 | *Außerungen* | *Aeußerungen* |
+| II 27 | *Akrhidaios* | *Arrhidaios* |
+| II 36 n. 2 (on p. 37) | *συνακουλοιθούντων* | *συνακολουθούντων* |
+| II 77 n. 3 | *Belegenheit* | *Gelegenheit* |
+| II 81 n. 1 | *au dem Strom* | *an* |
+| II 83 n. 1 | *ἀπόσταπις* | *ἀπόστασις* |
+| II 90 | *Kuust* | *Kunst* |
+| II 97 n. 3 | *ἔμποσθεν* | *ἔμπροσθεν* |
+| II 99 n. 2 | *Arrian. IV. 304* | *IV. 30. 4* |
+| II 101 n. 1 | *Unteruehmungen* | *Unternehmungen* |
+| II 106 n. 2 | *Cunnigham* | *Cunningham* |
+| II 114 n. 1 | *Arrian. IV. 286* | *IV. 28. 6* |
+| II 123 | *Srom* | *Strom* |
+| II 128 n. 1 | *Diod. XV. 87* | *XVII. 87* |
+| II 132 | *Gewittter* | *Gewitter* |
+| II 138 n. 1 | *ἐπὶ τὸ δέξιον* | *δεξιόν* |
+| II 171 n. 1 | *ἀφρόκτων* | *ἀφράκτων* |
+| II 176 n. 3 (on p. 177) | *Steph. Byz. 5. v.* | *s. v.* |
+| II 181 | *unzingelt* | *umzingelt* |
+| II 182 n. 1 (on p. 183) | *Plau* | *Plan* |
+| II 192 | *Einflüsterungeu* | *Einflüsterungen* |
+| II 196 n. 3 | *ein Combination* | *eine* |
+| II 202 | *Hinsich*; *Zeitt* | *Hinsicht*; *Zeit* |
+| II 209 | *Unternehmnng* | *Unternehmung* |
