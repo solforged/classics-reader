@@ -16,14 +16,21 @@ export interface TagParagraph {
   text: string;
 }
 
-/** One paragraph's CoNLL-U as the service returns it, with the quotes the model cannot read restored. */
+/** One paragraph's CoNLL-U as the service returns it, with quotes (and apostrophes) the model cannot read restored. */
 async function tagParagraph(text: string, model: UdpipeModel): Promise<string> {
-  // Capture every quote in order, pass ASCII " to UDPipe, then restore the exact originals.
+  // Capture every typographic quote (and apostrophe, when configured) in order, pass ASCII to UDPipe, then restore.
   const quotes: string[] = [];
-  const normalized = text.replace(model.quotes, (q) => {
+  let normalized = text.replace(model.quotes, (q) => {
     quotes.push(q);
     return '"';
   });
+  const apostrophes: string[] = [];
+  if (model.apostrophes) {
+    normalized = normalized.replace(model.apostrophes, (a) => {
+      apostrophes.push(a);
+      return "'";
+    });
+  }
   const body = new URLSearchParams({ model: model.name, tokenizer: "", tagger: "", data: normalized });
   let failure: unknown;
   for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
@@ -31,29 +38,49 @@ async function tagParagraph(text: string, model: UdpipeModel): Promise<string> {
       const response = await fetch(API, { method: "POST", body });
       if (!response.ok) throw new Error(`UDPipe HTTP ${response.status}: ${await response.text()}`);
       const json = (await response.json()) as { result: string };
-      if (!quotes.length) return json.result;
+      if (!quotes.length && !apostrophes.length) return json.result;
 
       const out: string[] = [];
       let textQuote = 0;
       let tokenQuote = 0;
+      let textApos = 0;
+      let tokenApos = 0;
+      let rangeEnd = 0;
       for (const line of json.result.split("\n")) {
         if (line.startsWith("# text = ")) {
-          out.push("# text = " + line.slice("# text = ".length).replaceAll('"', () => quotes[textQuote++]!));
+          let s = line.slice("# text = ".length);
+          if (quotes.length) s = s.replaceAll('"', () => quotes[textQuote++]!);
+          if (apostrophes.length) s = s.replaceAll("'", () => apostrophes[textApos++]!);
+          out.push("# text = " + s);
         } else if (!line || line.startsWith("#")) {
+          if (!line) rangeEnd = 0;
           out.push(line);
         } else {
           const cols = line.split("\t");
-          if (cols[1]!.includes('"')) {
-            const first = tokenQuote;
-            cols[1] = cols[1]!.replaceAll('"', () => quotes[tokenQuote++]!);
-            let lemmaQuote = first;
-            cols[2] = cols[2]!.replaceAll('"', () => quotes[lemmaQuote++]!);
+          const id = cols[0]!;
+          const isRange = id.includes("-");
+          const inRange = !isRange && !id.includes(".") && Number(id) <= rangeEnd;
+          if (isRange) rangeEnd = Number(id.split("-")[1]!);
+          if (!inRange) {
+            if (quotes.length && cols[1]!.includes('"')) {
+              const first = tokenQuote;
+              cols[1] = cols[1]!.replaceAll('"', () => quotes[tokenQuote++]!);
+              let lemmaQuote = first;
+              cols[2] = cols[2]!.replaceAll('"', () => quotes[lemmaQuote++]!);
+            }
+            if (apostrophes.length && cols[1]!.includes("'")) {
+              // Restore typographic apostrophes in surface forms only; lemmas keep ASCII ' to match Wiktionary.
+              cols[1] = cols[1]!.replaceAll("'", () => apostrophes[tokenApos++]!);
+            }
           }
           out.push(cols.join("\t"));
         }
       }
       if (textQuote !== quotes.length || tokenQuote !== quotes.length) {
         throw new Error(`Quote restore mismatch: expected ${quotes.length}, text=${textQuote}, tokens=${tokenQuote}`);
+      }
+      if (textApos !== apostrophes.length || tokenApos !== apostrophes.length) {
+        throw new Error(`Apostrophe restore mismatch: expected ${apostrophes.length}, text=${textApos}, tokens=${tokenApos}`);
       }
       return out.join("\n");
     } catch (error) {
@@ -178,10 +205,10 @@ export async function tagToFile(
   console.log(`wrote ${relative(ROOT, path)} (${paragraphs.length} pars, ${sentences} sentences) SHA-256 ${sha256(conllu)}`);
 }
 
-/** Tags <dataDir>/de/<unit>.tsv (source TSV, scripts/core/source-tsv.ts) for each unit into <dataDir>/conllu/<unit>.conllu. */
-export async function tagSourceTsvs(dataDir: string, units: readonly string[], model: UdpipeModel): Promise<void> {
+/** Tags <dataDir>/<lang>/<unit>.tsv (source TSV, scripts/core/source-tsv.ts) for each unit into <dataDir>/conllu/<unit>.conllu. */
+export async function tagSourceTsvs(dataDir: string, units: readonly string[], model: UdpipeModel, lang = "de"): Promise<void> {
   for (const unit of units) {
-    const source = parseSourceTsv(await Bun.file(join(dataDir, "de", `${unit}.tsv`)).text(), `data/de/${unit}.tsv`);
+    const source = parseSourceTsv(await Bun.file(join(dataDir, lang, `${unit}.tsv`)).text(), `data/${lang}/${unit}.tsv`);
     await tagToFile(join(dataDir, "conllu", `${unit}.conllu`), unit, source.paragraphs.map((p) => ({ n: p.par, text: p.text })), model);
   }
 }

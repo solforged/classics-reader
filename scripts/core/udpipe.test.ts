@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import { UDPIPE } from "../../packs/deu/build/udpipe";
+import { UDPIPE as FRA } from "../../packs/fra/build/udpipe";
 import { parseConlluUnit } from "./conllu";
 import { tagParagraphs } from "./udpipe";
 
@@ -67,6 +68,34 @@ describe("tagParagraphs", () => {
     expect(sentences).toBe(1);
     expect(conllu.split("\n").filter((line) => line && !line.startsWith("#")).map((line) => line.split("\t")[0]))
       .toEqual(["1", "2", "3", "4", "5"]);
+  });
+
+  test("tags French typographic apostrophes and quotes as ASCII and restores them in text and forms", async () => {
+    const sent = serve([
+      "# generator = UDPipe 2, https://lindat.mff.cuni.cz/services/udpipe",
+      "# udpipe_model = french-gsd-ud-2.17-251125",
+      "# text = \"L'homme d'aujourd'hui du foyer.\"",
+      row(1, '"', '"', "PUNCT", "SpaceAfter=No"),
+      row(2, "L'", "le", "DET", "SpaceAfter=No"),
+      row(3, "homme", "homme", "NOUN"),
+      row(4, "d'", "de", "ADP", "SpaceAfter=No"),
+      row(5, "aujourd'hui", "aujourd'hui", "ADV"),
+      "6-7\tdu\t_\t_\t_\t_\t_\t_\t_\t_",
+      row(6, "de", "de", "ADP"),
+      row(7, "le", "le", "DET"),
+      row(8, "foyer", "foyer", "NOUN", "SpaceAfter=No"),
+      row(9, ".", ".", "PUNCT", "SpaceAfter=No"),
+      row(10, '"', '"', "PUNCT", "SpacesAfter=\\n"),
+      "",
+    ].join("\n"));
+    const { conllu } = await tagParagraphs("u", [{ n: 1, text: "«L’homme d’aujourd’hui du foyer.»" }], FRA);
+    expect(sent).toEqual(['"L\'homme d\'aujourd\'hui du foyer."']);
+    expect(conllu).toContain("# text = «L’homme d’aujourd’hui du foyer.»");
+    expect(conllu).toContain("2\tL’\tle\tDET");
+    expect(conllu).toContain("5\taujourd’hui\taujourd'hui\tADV");
+    const parsed = parseConlluUnit(conllu, "u", FRA);
+    expect(parsed[0]!.text).toBe("«L’homme d’aujourd’hui du foyer.»");
+    expect(parsed[0]!.sentences[0]!.surfaces[5]!.words.map((w) => [w.form, w.lemma])).toEqual([["de", "de"], ["le", "le"]]);
   });
 
   test("stops when the tagged text does not rebuild the paragraph", async () => {

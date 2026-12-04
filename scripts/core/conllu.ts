@@ -43,6 +43,11 @@ export interface UdpipeModel {
    * (SynTagRus was trained with ASCII quotes, GSD handles them cleanly, and neither reads typographic ones).
    */
   quotes: RegExp;
+  /**
+   * Apostrophes the model cannot segment in typographic form (UD_French-GSD splits ASCII l'homme and qu'il cleanly
+   * but glues curly l’homme and qu’il into one token): sent as ASCII ' and restored in `# text` and token forms.
+   */
+  apostrophes?: RegExp;
   morph: MorphNormalizer;
 }
 
