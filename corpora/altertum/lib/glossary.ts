@@ -4407,7 +4407,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Herakles",
     pos: "proper noun",
-    gloss: "Heracles, the Greek hero of the Twelve Labours",
+    gloss: "Heracles, the Greek hero of the Twelve Labours; in Droysen also the Tyrian Heracles, Melqart, god of Tyre",
   },
   {
     head: "Theseus",
@@ -7049,5 +7049,2210 @@ export const GLOSSARY: readonly GlossaryItem[] = [
     head: "Satrap",
     pos: "noun",
     gloss: "a satrap, a Persian provincial governor",
+  },
+  {
+    head: "Abulites",
+    pos: "proper noun",
+    gloss: "Abulites, Persian satrap of Susiana, who surrendered Susa to Alexander (331 BC); his son Oxathres led the Susians at Gaugamela",
+  },
+  {
+    head: "Abydos",
+    pos: "proper noun",
+    gloss: "Abydos, Greek city on the Asian shore of the Hellespont, Alexander’s crossing point and a Macedonian bridgehead",
+  },
+  {
+    head: "Achaimeniden",
+    pos: "proper noun, plural",
+    gloss: "the Achaemenids, the Persian royal house descended from Achaemenes, to which Cyrus and Darius belonged",
+  },
+  {
+    head: "Ada",
+    pos: "proper noun",
+    gloss: "Ada, Carian princess, sister of Mausolus and Pixodarus, who ruled Caria, was driven out to Alinda and was adopted by Alexander as ‘mother’",
+  },
+  {
+    head: "Adrasteia",
+    pos: "proper noun",
+    gloss: "Adrasteia, the plain and town in the Troad near the mouth of the Granicus",
+  },
+  {
+    head: "Agathon",
+    pos: "proper noun",
+    gloss: "Agathon: son of Thyrimmas, commander of the Odrysian Thracian cavalry; Droysen also makes the Agathon left to hold the citadel of Babylon (331 BC) Parmenion’s brother; ambiguous, read by context",
+  },
+  {
+    head: "Agema",
+    pos: "noun",
+    gloss: "agema, the royal guard: the first taxis of the Hypaspists, and likewise the royal ile of the Companion cavalry",
+  },
+  {
+    head: "Agis",
+    pos: "proper noun",
+    gloss: "Agis III, king of Sparta (r. 338–331 BC), who led the Greek rising against Macedon and fell at Megalopolis",
+  },
+  {
+    head: "Ake",
+    pos: "proper noun",
+    gloss: "Acre (Ake, later Ptolemais), Phoenician coastal city that closes the entrance to Palestinian Syria",
+  },
+  {
+    head: "Aelteste",
+    pos: "noun",
+    gloss: "elder, the eldest; the elders, the notables (Aeltesten)",
+  },
+  {
+    head: "Aegypter",
+    pos: "noun",
+    gloss: "an Egyptian; the Egyptians",
+  },
+  {
+    head: "Aiolis",
+    pos: "proper noun",
+    gloss: "Aeolis, the Aeolian Greek coast of north-western Asia Minor",
+  },
+  {
+    head: "Aischines",
+    pos: "proper noun",
+    gloss: "Aeschines, Athenian orator (c. 390–c. 322 BC), the Macedonian party’s leader and Demosthenes’ rival",
+  },
+  {
+    head: "Alexanderdrachme",
+    pos: "noun",
+    gloss: "the Alexander drachma, the silver unit of account that Alexander made the standard currency of his whole empire",
+  },
+  {
+    head: "Alexandreia",
+    pos: "proper noun",
+    gloss: "Alexandria, the city in Egypt that Alexander founded on the coast opposite Pharos (331 BC); also the name of later Alexander foundations",
+  },
+  {
+    head: "Alinda",
+    pos: "proper noun",
+    gloss: "Alinda, mountain fortress in Caria, the last refuge of the dispossessed queen Ada",
+  },
+  {
+    head: "Alkimachos",
+    pos: "proper noun",
+    gloss: "Alcimachus, brother of Lysimachus, sent by Alexander to the Aeolian and Ionian cities to abolish oligarchies (334 BC)",
+  },
+  {
+    head: "Alttyros",
+    pos: "proper noun",
+    gloss: "Old Tyre, the settlement on the mainland opposite the island city, with its temple of Heracles",
+  },
+  {
+    head: "Ammonion",
+    pos: "proper noun",
+    gloss: "the Ammonion, the temple and oracle of Zeus Ammon in the Siwa oasis, which Alexander visited (331 BC)",
+  },
+  {
+    head: "Amminapes",
+    pos: "proper noun",
+    gloss: "Amminapes, Egyptian-Persian official whom Alexander kept in honour with Mazaces after Tyre and Gaza",
+  },
+  {
+    head: "Amphoteros",
+    pos: "proper noun",
+    gloss: "Amphoterus, Macedonian commander, brother of Craterus, who led the fleet in the Aegean against Persian-held islands (333–332 BC)",
+  },
+  {
+    head: "Anchiale",
+    pos: "proper noun",
+    gloss: "Anchiale, a city of Cilicia near Tarsus, said to have been founded by Sardanapalus",
+  },
+  {
+    head: "Andromachos",
+    pos: "proper noun",
+    gloss: "Andromachus: Cyprian admiral who blockaded the northern harbour of Tyre; Droysen also names a Macedonian officer who governed Syria and was killed by the Samaritans (331 BC); ambiguous, read by context",
+  },
+  {
+    head: "Andromenes",
+    pos: "proper noun",
+    gloss: "Andromenes, a Macedonian of Stymphaea, father of the phalanx commanders Amyntas, Simmias and Polemon",
+  },
+  {
+    head: "Andronikos",
+    pos: "proper noun",
+    gloss: "Andronicus, a Macedonian noble, brother-in-law of Cleitus the Black, sent with Artabazus to Darius’ Greek mercenaries",
+  },
+  {
+    head: "Antigonos",
+    pos: "proper noun",
+    gloss: "Antigonus Monophthalmus (‘the One-Eyed’), Alexander’s satrap of Phrygia and later one of the Successors and a king",
+  },
+  {
+    head: "Antiochos",
+    pos: "proper noun",
+    gloss: "Antiochus, a Macedonian noble, father of Amyntas and Heraclides, the cavalry officers who left Pella after Philip’s death",
+  },
+  {
+    head: "Apollonides",
+    pos: "proper noun",
+    gloss: "Apollonides, head of the oligarchy of Chios, overthrown when Alexander’s fleet arrived (332 BC)",
+  },
+  {
+    head: "Arachosien",
+    pos: "proper noun",
+    gloss: "Arachosia, the Persian province in the east of Iran (around Kandahar)",
+  },
+  {
+    head: "Arados",
+    pos: "proper noun",
+    gloss: "Aradus (Arvad), Phoenician island city whose king and fleet came over to Alexander (332 BC)",
+  },
+  {
+    head: "Aretas",
+    pos: "proper noun",
+    gloss: "Aretas, commander of the Sarissophoroi, the last cavalry in Alexander’s second line at Gaugamela",
+  },
+  {
+    head: "Areia",
+    pos: "proper noun",
+    gloss: "Aria (Areia), the Persian province in the east of Iran, with Satibarzanes as satrap",
+  },
+  {
+    head: "Ariana",
+    pos: "proper noun",
+    gloss: "Ariana, the Iranian lands east of the Persian desert, the home of Aryan peoples",
+  },
+  {
+    head: "Araxes",
+    pos: "proper noun",
+    gloss: "the Araxes (Pulwar), river of Persis on the way to Persepolis",
+  },
+  {
+    head: "Aristandros",
+    pos: "proper noun",
+    gloss: "Aristander of Telmessus, Alexander’s seer, who interpreted his omens",
+  },
+  {
+    head: "Aristomenes",
+    pos: "proper noun",
+    gloss: "Aristomenes, Persian officer sent by the Persian admirals with a squadron into the Hellespont (333 BC)",
+  },
+  {
+    head: "Ariston",
+    pos: "proper noun",
+    gloss: "Ariston, a Paeonian prince, commander of the Paeonian cavalry in Alexander’s army",
+  },
+  {
+    head: "Aristonikos",
+    pos: "proper noun",
+    gloss: "Aristonicus, tyrant of Methymna on Lesbos, driven out in 333–332 BC",
+  },
+  {
+    head: "Ariobarzanes",
+    pos: "proper noun",
+    gloss: "Ariobarzanes, Persian satrap of Persis, who held the Persian Gates against Alexander (330 BC); also a son of Artabazus",
+  },
+  {
+    head: "Arkonnesos",
+    pos: "proper noun",
+    gloss: "Arconnesus, an island off Halicarnassus where the Persians held out",
+  },
+  {
+    head: "Arrian",
+    pos: "proper noun",
+    gloss: "Arrian (Flavius Arrianus), second-century AD Greek historian, whose Anabasis is the best source on Alexander",
+  },
+  {
+    head: "Arsites",
+    pos: "proper noun",
+    gloss: "Arsites, Persian hyparch of Hellespontine Phrygia, who fought at the Granicus and later killed himself",
+  },
+  {
+    head: "Artabelos",
+    pos: "proper noun",
+    gloss: "Artabelus, son of Mazaeus, who fled with Darius to Ecbatana",
+  },
+  {
+    head: "Asandros",
+    pos: "proper noun",
+    gloss: "Asander, Parmenion’s brother, made satrap of Lydia (334 BC)",
+  },
+  {
+    head: "Asklepiodoros",
+    pos: "proper noun",
+    gloss: "Asclepiodorus, Macedonian officer who commanded Thracian horsemen and was set over the tribute of Babylon (331 BC)",
+  },
+  {
+    head: "Aspendos",
+    pos: "proper noun",
+    gloss: "Aspendus, Greek city of Pamphylia on the Eurymedon, which submitted to Alexander (334 BC)",
+  },
+  {
+    head: "Atizyes",
+    pos: "proper noun",
+    gloss: "Atizyes, Persian satrap of Greater Phrygia, who fell at Issus",
+  },
+  {
+    head: "Atropates",
+    pos: "proper noun",
+    gloss: "Atropates, Persian satrap of Media, who led the Medes at Gaugamela and later served Alexander",
+  },
+  {
+    head: "Autophradates",
+    pos: "proper noun",
+    gloss: "Autophradates, Persian satrap of Lydia and admiral of the Great King’s Aegean fleet with Pharnabazus",
+  },
+  {
+    head: "Azemilkos",
+    pos: "proper noun",
+    gloss: "Azemilcus (Azemilchus), king of Tyre, who was away with the Persian fleet when Alexander besieged the city",
+  },
+  {
+    head: "Babehan",
+    pos: "proper noun",
+    gloss: "Babehan (modern Behbahan), a town on the high road from the Uxian passes into Persis",
+  },
+  {
+    head: "Bagisthanes",
+    pos: "proper noun",
+    gloss: "Bagistanes of Babylon, a Persian noble who fled with Darius from Arbela",
+  },
+  {
+    head: "Balakros",
+    pos: "proper noun",
+    gloss: "Balacrus, Macedonian officer, in command of the allied light troops and later satrap of Cilicia",
+  },
+  {
+    head: "Barsaentes",
+    pos: "proper noun",
+    gloss: "Barsaentes, Persian satrap of Arachosia and Drangiana, a conspirator in Darius’ murder",
+  },
+  {
+    head: "Bessos",
+    pos: "proper noun",
+    gloss: "Bessus, satrap of Bactria, who seized and killed Darius (330 BC) and took the royal title",
+  },
+  {
+    head: "Blachfeld",
+    pos: "noun",
+    gloss: "open plain, flat level country",
+  },
+  {
+    head: "Bottiaia",
+    pos: "proper noun",
+    gloss: "Bottiaea, the Macedonian coastal region on the Thermaic Gulf; the ile of Heraclides was named after it",
+  },
+  {
+    head: "Bumodos",
+    pos: "proper noun",
+    gloss: "the Bumodus, a river near Gaugamela",
+  },
+  {
+    head: "Byblos",
+    pos: "proper noun",
+    gloss: "Byblus (Gebal), Phoenician coastal city, which went over to Alexander (332 BC)",
+  },
+  {
+    head: "Curtius",
+    pos: "proper noun",
+    gloss: "Quintus Curtius Rufus, Roman historian of Alexander (first century AD)",
+  },
+  {
+    head: "Daer",
+    pos: "noun, plural",
+    gloss: "the Dahae, nomads of the Aral Sea steppe, who sent horsemen to Darius",
+  },
+  {
+    head: "Damaskos",
+    pos: "proper noun",
+    gloss: "Damascus, Syrian city to which Darius sent his treasure and baggage, captured by Parmenion (333 BC)",
+  },
+  {
+    head: "Daskylion",
+    pos: "proper noun",
+    gloss: "Dascylium, the seat of the Persian satrap of Hellespontine Phrygia",
+  },
+  {
+    head: "Datames",
+    pos: "proper noun",
+    gloss: "Datames, Persian officer sent with ten triremes to the Cyclades (333 BC)",
+  },
+  {
+    head: "December",
+    pos: "noun",
+    gloss: "December (Dezember)",
+  },
+  {
+    head: "Drangiana",
+    pos: "proper noun",
+    gloss: "Drangiana, the Persian province in the east of Iran (Seistan)",
+  },
+  {
+    head: "Ekbatana",
+    pos: "proper noun",
+    gloss: "Ecbatana, the capital of Media and summer residence of the Persian kings",
+  },
+  {
+    head: "Enylos",
+    pos: "proper noun",
+    gloss: "Enylus, king of Byblus, who led its ships with the Persian fleet",
+  },
+  {
+    head: "Erdrückens",
+    pos: "noun",
+    gloss: "Erdrücken (‘earth-ridge’), the ridge of land on which Gaza was built",
+  },
+  {
+    head: "Fahiyan",
+    pos: "proper noun",
+    gloss: "Fahiyan, a plain on the Persian highway between the Uxian passes and Persepolis",
+  },
+  {
+    head: "Fahrstraße",
+    pos: "noun",
+    gloss: "a carriage road, a made road for vehicles",
+  },
+  {
+    head: "Gaugamela",
+    pos: "proper noun",
+    gloss: "Gaugamela, village in Assyria near the Bumodus, where Alexander defeated Darius (331 BC)",
+  },
+  {
+    head: "Gerostratos",
+    pos: "proper noun",
+    gloss: "Gerostratus, king of Aradus, who led its ships with the Persian fleet",
+  },
+  {
+    head: "Glaukippos",
+    pos: "proper noun",
+    gloss: "Glaucippus, a notable Milesian who offered Alexander the surrender of Miletus (334 BC)",
+  },
+  {
+    head: "Gordion",
+    pos: "proper noun",
+    gloss: "Gordium, the old Phrygian capital on the Sangarius, with its Gordian knot",
+  },
+  {
+    head: "Grossphrygien",
+    pos: "proper noun",
+    gloss: "Greater Phrygia, the inland Phrygian satrapy of the Persian empire",
+  },
+  {
+    head: "Hegelochos",
+    pos: "proper noun",
+    gloss: "Hegelochus, Macedonian officer, commander of Alexander’s fleet in the Aegean and a cavalry leader at Gaugamela",
+  },
+  {
+    head: "Hekatompylos",
+    pos: "proper noun",
+    gloss: "Hecatompylus (‘hundred gates’), the capital of Parthia on the road east of the Caspian Gates",
+  },
+  {
+    head: "Hephaistion",
+    pos: "proper noun",
+    gloss: "Hephaestion, son of Amyntor, Alexander’s closest friend and a Companion",
+  },
+  {
+    head: "Herakleides",
+    pos: "proper noun",
+    gloss: "Heraclides: Macedonian cavalry officer, son of Antiochus, who led the ile of Bottiaea; ambiguous, read by context",
+  },
+  {
+    head: "Herakleion",
+    pos: "proper noun",
+    gloss: "the Heracleion, the temple of Heracles (Melqart) at Tyre",
+  },
+  {
+    head: "Herakleitos",
+    pos: "proper noun",
+    gloss: "Heraclitus, early Greek philosopher of Ephesus",
+  },
+  {
+    head: "Hyparch",
+    pos: "noun",
+    gloss: "hyparch, a subordinate governor or sub-satrap under a Persian satrap",
+  },
+  {
+    head: "Hypereides",
+    pos: "proper noun",
+    gloss: "Hypereides, Athenian orator and opponent of Macedon (389–322 BC)",
+  },
+  {
+    head: "Hyrkanien",
+    pos: "proper noun",
+    gloss: "Hyrcania, the Persian province south-east of the Caspian Sea",
+  },
+  {
+    head: "Ilion",
+    pos: "proper noun",
+    gloss: "Ilium (Ilion), the town on the site of Troy",
+  },
+  {
+    head: "Issos",
+    pos: "proper noun",
+    gloss: "Issus, city on the Cilician Gulf near which Alexander defeated Darius (333 BC)",
+  },
+  {
+    head: "Kalas",
+    pos: "proper noun",
+    gloss: "Calas, son of Harpalus, commander of the Thessalian cavalry and later satrap of Hellespontine Phrygia",
+  },
+  {
+    head: "Kallisthenes",
+    pos: "proper noun",
+    gloss: "Callisthenes of Olynthus, nephew of Aristotle and court historian of Alexander",
+  },
+  {
+    head: "Kalchedon",
+    pos: "proper noun",
+    gloss: "Chalcedon, Greek city on the Bosporus (an envoy came from it to Darius)",
+  },
+  {
+    head: "Kaunos",
+    pos: "proper noun",
+    gloss: "Caunus, Carian port on the coast opposite Rhodes",
+  },
+  {
+    head: "Kelah",
+    pos: "proper noun",
+    gloss: "Kelah (‘castle’), part of the name Kelah-i-Sefid, a rock fortress in Persis blocking a valley",
+  },
+  {
+    head: "Kelainai",
+    pos: "proper noun",
+    gloss: "Celaenae, old city of Phrygia at the source of the Maeander, where Xerxes had built a stronghold",
+  },
+  {
+    head: "Klazomenai",
+    pos: "proper noun",
+    gloss: "Clazomenae, an Ionian Greek city on the Gulf of Smyrna",
+  },
+  {
+    head: "Kleandros",
+    pos: "proper noun",
+    gloss: "Cleander, Macedonian officer who led the veteran mercenaries; also the officer sent to Arabia; ambiguous, read by context",
+  },
+  {
+    head: "Klearchos",
+    pos: "proper noun",
+    gloss: "Clearchus, Macedonian commander of the archers",
+  },
+  {
+    head: "Koinos",
+    pos: "proper noun",
+    gloss: "Coenus, son of Polemocrates, Macedonian general commanding a phalanx taxis",
+  },
+  {
+    head: "Koilesyrien",
+    pos: "proper noun",
+    gloss: "Coele-Syria (‘Hollow Syria’), the Syrian lands behind Phoenicia",
+  },
+  {
+    head: "Koiranos",
+    pos: "proper noun",
+    gloss: "Coeranus of Beroea, Alexander’s paymaster of the Phoenician and Syrian lands (333 BC)",
+  },
+  {
+    head: "Krateros",
+    pos: "proper noun",
+    gloss: "Craterus, Macedonian general commanding a phalanx taxis, Alexander’s trusted lieutenant",
+  },
+  {
+    head: "Kroisos",
+    pos: "proper noun",
+    gloss: "Croesus, last king of Lydia, famous for his wealth",
+  },
+  {
+    head: "Lampsakos",
+    pos: "proper noun",
+    gloss: "Lampsacus, Greek city on the Hellespont, spared by Alexander after intercession by Anaximenes",
+  },
+  {
+    head: "Lykien",
+    pos: "proper noun",
+    gloss: "Lycia, the mountainous coastal region of south-western Asia Minor",
+  },
+  {
+    head: "Lykos",
+    pos: "proper noun",
+    gloss: "the Lycus (Greater Zab), river of Assyria east of Nineveh",
+  },
+  {
+    head: "Magnesia",
+    pos: "proper noun",
+    gloss: "Magnesia on the Maeander, the city in northern Caria that surrendered to Alexander (334 BC)",
+  },
+  {
+    head: "Maiandros",
+    pos: "proper noun",
+    gloss: "the Maeander, the winding river of Caria and Ionia",
+  },
+  {
+    head: "Mallos",
+    pos: "proper noun",
+    gloss: "Mallus, city on the plain of Cilicia, where Alexander learnt of Darius’ approach",
+  },
+  {
+    head: "Maroneia",
+    pos: "proper noun",
+    gloss: "Maronea, Greek coastal city in Thrace",
+  },
+  {
+    head: "Mazaios",
+    pos: "proper noun",
+    gloss: "Mazaeus, Persian satrap of Syria and commander at Gaugamela, who surrendered Babylon and was kept as its satrap",
+  },
+  {
+    head: "Mazakes",
+    pos: "proper noun",
+    gloss: "Mazaces, Persian satrap of Egypt, who surrendered Memphis to Alexander (332 BC)",
+  },
+  {
+    head: "Meleagros",
+    pos: "proper noun",
+    gloss: "Meleager, Macedonian general commanding a phalanx taxis",
+  },
+  {
+    head: "Menandros",
+    pos: "proper noun",
+    gloss: "Menander, one of the Companions, general of the mercenaries and later satrap of Lydia",
+  },
+  {
+    head: "Menes",
+    pos: "proper noun",
+    gloss: "Menes of Pella, whom Alexander set over Syria, Phoenicia and Cilicia (331 BC)",
+  },
+  {
+    head: "Menidas",
+    pos: "proper noun",
+    gloss: "Menidas, Macedonian officer commanding Greek mercenary horse",
+  },
+  {
+    head: "Menon",
+    pos: "proper noun",
+    gloss: "Menon, made satrap of Coele-Syria by Alexander (332 BC)",
+  },
+  {
+    head: "Methymna",
+    pos: "proper noun",
+    gloss: "Methymna, city on Lesbos",
+  },
+  {
+    head: "Milyas",
+    pos: "proper noun",
+    gloss: "Milyas, the mountain district between Lycia and Phrygia",
+  },
+  {
+    head: "Mitylene",
+    pos: "proper noun",
+    gloss: "Mytilene, chief city of Lesbos, which joined the Macedonian League",
+  },
+  {
+    head: "Mithrines",
+    pos: "proper noun",
+    gloss: "Mithrenes, Persian commander of the citadel of Sardis, who surrendered it to Alexander (334 BC)",
+  },
+  {
+    head: "Mithrobuzanes",
+    pos: "proper noun",
+    gloss: "Mithrobuzanes, Persian hyparch of Cappadocia, killed at the Granicus",
+  },
+  {
+    head: "Myndos",
+    pos: "proper noun",
+    gloss: "Myndus, Carian city west of Halicarnassus",
+  },
+  {
+    head: "Myriandros",
+    pos: "proper noun",
+    gloss: "Myriandrus, Syrian port on the Gulf of Issus, where Alexander halted before the battle of Issus",
+  },
+  {
+    head: "Nabarzanes",
+    pos: "proper noun",
+    gloss: "Nabarzanes, Darius’ chiliarch, who took part in the conspiracy against him (330 BC)",
+  },
+  {
+    head: "Nearchos",
+    pos: "proper noun",
+    gloss: "Nearchus, Cretan-born friend of Alexander, satrap of Lycia and Pamphylia and later the admiral of the Indian voyage",
+  },
+  {
+    head: "Ninive",
+    pos: "proper noun",
+    gloss: "Nineveh, the old Assyrian capital, on the Tigris",
+  },
+  {
+    head: "Nilarm",
+    pos: "noun",
+    gloss: "an arm of the Nile (the Pelusiac arm)",
+  },
+  {
+    head: "Omares",
+    pos: "proper noun",
+    gloss: "Omares, Persian commander at the Granicus",
+  },
+  {
+    head: "Oxathres",
+    pos: "proper noun",
+    gloss: "Oxathres, brother of Darius III, who commanded the royal guard at Gaugamela",
+  },
+  {
+    head: "Othontopates",
+    pos: "proper noun",
+    gloss: "Othontopates (Orontobates), Persian commander of Halicarnassus and satrap of Caria",
+  },
+  {
+    head: "Pamphylien",
+    pos: "proper noun",
+    gloss: "Pamphylia, the coastal region of south-western Asia Minor between Lycia and Cilicia",
+  },
+  {
+    head: "Parthien",
+    pos: "proper noun",
+    gloss: "Parthia, the Persian province south-east of the Caspian Sea",
+  },
+  {
+    head: "Pasargadai",
+    pos: "proper noun",
+    gloss: "Pasargadae, the old Persian capital and burial place of Cyrus",
+  },
+  {
+    head: "Pasitigris",
+    pos: "proper noun",
+    gloss: "the Pasitigris, river of Susiana flowing into the Persian Gulf",
+  },
+  {
+    head: "Perge",
+    pos: "proper noun",
+    gloss: "Perge, city of Pamphylia",
+  },
+  {
+    head: "Perrhaiber",
+    pos: "noun, plural",
+    gloss: "the Perrhaebians, a people of northern Thessaly",
+  },
+  {
+    head: "Persepolis",
+    pos: "proper noun",
+    gloss: "Persepolis, the royal city of the Persian kings in Persis, taken and burned by Alexander (330 BC)",
+  },
+  {
+    head: "Persis",
+    pos: "proper noun",
+    gloss: "Persis, Persia proper, the home province of the Persian kings (Fars)",
+  },
+  {
+    head: "Perserheer",
+    pos: "noun",
+    gloss: "the Persian army",
+  },
+  {
+    head: "Phaselis",
+    pos: "proper noun",
+    gloss: "Phaselis, Greek city on the coast of Lycia",
+  },
+  {
+    head: "Philoxenos",
+    pos: "proper noun",
+    gloss: "Philoxenus, Alexander’s tax-collector for the satrapies west of the Taurus",
+  },
+  {
+    head: "Phoinikien",
+    pos: "proper noun",
+    gloss: "Phoenicia, the Levantine coast of the Phoenician cities Tyre, Sidon, Aradus and Byblus",
+  },
+  {
+    head: "Phrataphernes",
+    pos: "proper noun",
+    gloss: "Phrataphernes, Persian satrap of Parthia and Hyrcania, who led Parthians at Gaugamela and surrendered to Alexander",
+  },
+  {
+    head: "Phthatempel",
+    pos: "noun",
+    gloss: "the temple of Ptah (Phtha) at Memphis",
+  },
+  {
+    head: "Pinaros",
+    pos: "proper noun",
+    gloss: "the Pinarus, river in Cilicia on which the battle of Issus was fought (333 BC)",
+  },
+  {
+    head: "Pisider",
+    pos: "noun, plural",
+    gloss: "the Pisidians, a mountain people of southern Asia Minor",
+  },
+  {
+    head: "Pitane",
+    pos: "proper noun",
+    gloss: "Pitane, Aeolian city on the coast of Mysia",
+  },
+  {
+    head: "Pixodaros",
+    pos: "proper noun",
+    gloss: "Pixodarus, brother of Ada, who drove her out and ruled Caria (340–335 BC)",
+  },
+  {
+    head: "Pnytagoras",
+    pos: "proper noun",
+    gloss: "Pnytagoras, king of Salamis in Cyprus, whose ships joined Alexander at Tyre",
+  },
+  {
+    head: "Protesilaos",
+    pos: "proper noun",
+    gloss: "Protesilaus, the first Greek to fall at Troy, whose tomb was on the Thracian Chersonese",
+  },
+  {
+    head: "Proteas",
+    pos: "proper noun",
+    gloss: "Proteas, Macedonian naval commander under Antipater, who watched the Persian squadron at Siphnos (333 BC)",
+  },
+  {
+    head: "Ragai",
+    pos: "proper noun",
+    gloss: "Rhagae, city of Media near modern Tehran, at the entrance to the Caspian Gates",
+  },
+  {
+    head: "Rheomithres",
+    pos: "proper noun",
+    gloss: "Rheomithres, Persian noble and commander at the Granicus, killed at Issus",
+  },
+  {
+    head: "Rhebulas",
+    pos: "proper noun",
+    gloss: "Rhebulas, a Thracian prince named on an Attic inscription",
+  },
+  {
+    head: "Rhoisakes",
+    pos: "proper noun",
+    gloss: "Rhoesaces, Persian noble who nearly killed Alexander at the Granicus",
+  },
+  {
+    head: "Rhoiteion",
+    pos: "proper noun",
+    gloss: "Rhoeteum, coastal town of the Troad",
+  },
+  {
+    head: "Sabakes",
+    pos: "proper noun",
+    gloss: "Sabaces, Persian satrap of Egypt, who fell at Issus",
+  },
+  {
+    head: "Sagalassos",
+    pos: "proper noun",
+    gloss: "Sagalassus, city of Pisidia, stormed by Alexander (334 BC)",
+  },
+  {
+    head: "Salmakis",
+    pos: "proper noun",
+    gloss: "the Salmacis, the citadel of Halicarnassus, held by the Persians after the city fell",
+  },
+  {
+    head: "Sangarios",
+    pos: "proper noun",
+    gloss: "the Sangarius, river of Phrygia flowing to the Black Sea",
+  },
+  {
+    head: "Sardanapal",
+    pos: "proper noun",
+    gloss: "Sardanapalus, legendary king of Assyria",
+  },
+  {
+    head: "Sardeis",
+    pos: "proper noun",
+    gloss: "Sardis, old Lydian capital and Persian satrapal seat, surrendered to Alexander (334 BC)",
+  },
+  {
+    head: "Satibarzanes",
+    pos: "proper noun",
+    gloss: "Satibarzanes, Persian satrap of Aria, who surrendered to Alexander and later revolted",
+  },
+  {
+    head: "Sefid",
+    pos: "proper noun",
+    gloss: "Sefid (‘white’), in the name Kelah-i-Sefid, a rock fortress in Persis",
+  },
+  {
+    head: "Seleukos",
+    pos: "proper noun",
+    gloss: "Seleucus, one of the Companions and later founder of the Seleucid dynasty",
+  },
+  {
+    head: "Semiramis",
+    pos: "proper noun",
+    gloss: "Semiramis, the legendary Assyrian queen",
+  },
+  {
+    head: "Seuthes",
+    pos: "proper noun",
+    gloss: "Seuthes, Thracian prince of the Odrysians",
+  },
+  {
+    head: "Shiras",
+    pos: "proper noun",
+    gloss: "Shiraz, the city in Persis, on the road to Persepolis",
+  },
+  {
+    head: "Side",
+    pos: "proper noun",
+    gloss: "Side, city of Pamphylia",
+  },
+  {
+    head: "Sigeion",
+    pos: "proper noun",
+    gloss: "Sigeum, Greek city at the mouth of the Scamander in the Troad, held by the Athenian Chares",
+  },
+  {
+    head: "Simmias",
+    pos: "proper noun",
+    gloss: "Simmias, son of Andromenes, Macedonian phalanx commander",
+  },
+  {
+    head: "Sinope",
+    pos: "proper noun",
+    gloss: "Sinope, Greek city on the Black Sea (an envoy came from it to Darius)",
+  },
+  {
+    head: "Siphnos",
+    pos: "proper noun",
+    gloss: "Siphnos, island of the Cyclades",
+  },
+  {
+    head: "Sisygambis",
+    pos: "proper noun",
+    gloss: "Sisygambis, Darius’ mother, taken prisoner by Alexander after Issus",
+  },
+  {
+    head: "Sitalkes",
+    pos: "proper noun",
+    gloss: "Sitalces, commander of Thracian javelin-men in Alexander’s army",
+  },
+  {
+    head: "Smerdes",
+    pos: "proper noun",
+    gloss: "Smerdes, the Magian impostor who posed as Cyrus’ son Smerdis and was killed by Darius I",
+  },
+  {
+    head: "Sochoi",
+    pos: "proper noun",
+    gloss: "Sochi, Syrian town two days east of the Amanic Gates, where Darius camped before Issus",
+  },
+  {
+    head: "Somatophylax",
+    pos: "noun",
+    gloss: "somatophylax, one of the seven royal bodyguards at Alexander’s court",
+  },
+  {
+    head: "Sopolis",
+    pos: "proper noun",
+    gloss: "Sopolis, Macedonian cavalry officer, whose ile was named after Amphipolis",
+  },
+  {
+    head: "Soloi",
+    pos: "proper noun",
+    gloss: "Soli, Greek city of Cilicia",
+  },
+  {
+    head: "Spithridates",
+    pos: "proper noun",
+    gloss: "Spithridates, Persian satrap of Lydia and Ionia, who fell at the Granicus",
+  },
+  {
+    head: "Stateira",
+    pos: "proper noun",
+    gloss: "Stateira, wife of Darius III, taken prisoner after Issus",
+  },
+  {
+    head: "Syrphax",
+    pos: "proper noun",
+    gloss: "Syrphax, Persian-backed ruler of Ephesus before Alexander",
+  },
+  {
+    head: "Tapurien",
+    pos: "proper noun",
+    gloss: "Tapuria, the mountain region south of the Caspian Sea",
+  },
+  {
+    head: "Tarsos",
+    pos: "proper noun",
+    gloss: "Tarsus, the chief city of Cilicia",
+  },
+  {
+    head: "Thara",
+    pos: "proper noun",
+    gloss: "Thara, a place in northern Iran on the pursuit of Darius (Droysen’s name)",
+  },
+  {
+    head: "Thapsakos",
+    pos: "proper noun",
+    gloss: "Thapsacus, the crossing of the Euphrates",
+  },
+  {
+    head: "Theodektes",
+    pos: "proper noun",
+    gloss: "Theodectes of Phaselis, Athenian tragic poet and orator (d. 334 BC)",
+  },
+  {
+    head: "Thymondas",
+    pos: "proper noun",
+    gloss: "Thymondas, son of Mentor, commander of Greek mercenaries under Darius",
+  },
+  {
+    head: "Troas",
+    pos: "proper noun",
+    gloss: "the Troad, the north-western corner of Asia Minor around Troy",
+  },
+  {
+    head: "Turan",
+    pos: "proper noun",
+    gloss: "Turan, the Iranian name for the lands beyond the Oxus, home of the horse nomads",
+  },
+  {
+    head: "Tymphaia",
+    pos: "proper noun",
+    gloss: "Tymphaea, an Upper Macedonian canton west of Macedonia",
+  },
+  {
+    head: "Tyros",
+    pos: "proper noun",
+    gloss: "Tyre, the Phoenician island city, besieged and taken by Alexander (332 BC)",
+  },
+  {
+    head: "Uxier",
+    pos: "noun, plural",
+    gloss: "the Uxians, mountain people on the borders of Susiana and Persis",
+  },
+  {
+    head: "Xanthos",
+    pos: "proper noun",
+    gloss: "Xanthus, city of Lycia",
+  },
+  {
+    head: "Zadrakarta",
+    pos: "proper noun",
+    gloss: "Zadracarta, a chief town of Hyrcania",
+  },
+  {
+    head: "Zeleia",
+    pos: "proper noun",
+    gloss: "Zeleia, city in the Troad, where the Persians assembled before the Granicus",
+  },
+  {
+    head: "Zopyrion",
+    pos: "proper noun",
+    gloss: "Zopyrion, Alexander’s governor of Thrace, who fell in a campaign against the Scythians",
+  },
+  {
+    head: "Perserflotte",
+    pos: "noun",
+    gloss: "the Persian fleet",
+  },
+  {
+    head: "Schlachtlinie",
+    pos: "noun",
+    gloss: "line of battle, the battle order of an army",
+  },
+  {
+    head: "Sarissophoren",
+    pos: "noun, plural",
+    gloss: "the sarissophoroi, Macedonian lancers armed with the long sarissa, a light cavalry corps",
+  },
+  {
+    head: "tyrisch",
+    pos: "adjective",
+    gloss: "Tyrian, of Tyre",
+  },
+  {
+    head: "Synedrion",
+    pos: "noun",
+    gloss: "synedrion, the council of the allied Greek states, as at the League of Corinth",
+  },
+  {
+    head: "Seits",
+    pos: "adverb",
+    gloss: "on one’s part, for one’s part (ihrer Seits, ‘for their part’; Droysen’s old form of seitens)",
+  },
+  {
+    head: "Fliehende",
+    pos: "noun, plural",
+    gloss: "the fleeing, those in flight (a substantivized participle)",
+  },
+  {
+    head: "medisch",
+    pos: "adjective",
+    gloss: "Median, of Media",
+  },
+  {
+    head: "Sensenwage",
+    pos: "noun",
+    gloss: "scythed chariot, war chariot with scythes fixed to the axles",
+  },
+  {
+    head: "lykisch",
+    pos: "adjective",
+    gloss: "Lycian, of Lycia",
+  },
+  {
+    head: "Phoiniker",
+    pos: "noun",
+    gloss: "a Phoenician; the Phoenicians",
+  },
+  {
+    head: "hyrkanisch",
+    pos: "adjective",
+    gloss: "Hyrcanian, of Hyrcania",
+  },
+  {
+    head: "Baktrier",
+    pos: "noun",
+    gloss: "a Bactrian; the Bactrians",
+  },
+  {
+    head: "Besitznahme",
+    pos: "noun",
+    gloss: "taking possession, occupation",
+  },
+  {
+    head: "Cavalerie",
+    pos: "noun",
+    gloss: "cavalry",
+  },
+  {
+    head: "Rhede",
+    pos: "noun",
+    gloss: "roads, roadstead: the sheltered anchorage off a harbour",
+  },
+  {
+    head: "Tapurier",
+    pos: "noun",
+    gloss: "a Tapurian; the Tapurians, a people south of the Caspian",
+  },
+  {
+    head: "amanisch",
+    pos: "adjective",
+    gloss: "Amanic, of the Amanus mountains in Cilicia",
+  },
+  {
+    head: "Bundesgenossenschaft",
+    pos: "noun",
+    gloss: "alliance, confederacy",
+  },
+  {
+    head: "Milesier",
+    pos: "noun",
+    gloss: "a Milesian; the Milesians, people of Miletus",
+  },
+  {
+    head: "pamphylisch",
+    pos: "adjective",
+    gloss: "Pamphylian, of Pamphylia",
+  },
+  {
+    head: "Inselstadt",
+    pos: "noun",
+    gloss: "island city, the island-city of Tyre",
+  },
+  {
+    head: "Karavane",
+    pos: "noun",
+    gloss: "caravan",
+  },
+  {
+    head: "Königsstadt",
+    pos: "noun",
+    gloss: "royal city, a city under a king",
+  },
+  {
+    head: "Nordhafen",
+    pos: "noun",
+    gloss: "the northern harbour (of Tyre, the Sidonian harbour)",
+  },
+  {
+    head: "Reitermasse",
+    pos: "noun",
+    gloss: "mass of cavalry, great body of horsemen",
+  },
+  {
+    head: "pisidisch",
+    pos: "adjective",
+    gloss: "Pisidian, of Pisidia",
+  },
+  {
+    head: "susianisch",
+    pos: "adjective",
+    gloss: "Susian, of Susiana",
+  },
+  {
+    head: "Heerstraße",
+    pos: "noun",
+    gloss: "military road, highway",
+  },
+  {
+    head: "Kriegsleute",
+    pos: "noun, plural",
+    gloss: "soldiers, fighting men",
+  },
+  {
+    head: "Seeschlacht",
+    pos: "noun",
+    gloss: "sea battle, naval battle",
+  },
+  {
+    head: "landeinwärts",
+    pos: "adverb",
+    gloss: "inland, inward from the coast",
+  },
+  {
+    head: "Brander",
+    pos: "noun",
+    gloss: "fire ship",
+  },
+  {
+    head: "Fallbrücke",
+    pos: "noun",
+    gloss: "drawbridge, boarding gangway let down from a ship",
+  },
+  {
+    head: "Feldgeräth",
+    pos: "noun",
+    gloss: "field equipment, camp gear",
+  },
+  {
+    head: "Fünfruderer",
+    pos: "noun",
+    gloss: "quinquereme, ship with five banks of oars",
+  },
+  {
+    head: "Hoflager",
+    pos: "noun",
+    gloss: "court camp, the court’s travelling quarters",
+  },
+  {
+    head: "Kardaker",
+    pos: "noun",
+    gloss: "the Cardaces, Persian light or mercenary infantry",
+  },
+  {
+    head: "Kyprier",
+    pos: "noun",
+    gloss: "a Cypriot; the Cypriots",
+  },
+  {
+    head: "Mardier",
+    pos: "noun",
+    gloss: "the Mardians, a mountain people of Persia and archers in the Persian army",
+  },
+  {
+    head: "Maschinenschiff",
+    pos: "noun",
+    gloss: "siege-engine ship, a vessel carrying siege machines",
+  },
+  {
+    head: "Occupation",
+    pos: "noun",
+    gloss: "occupation, taking possession of a country",
+  },
+  {
+    head: "Phaseliten",
+    pos: "noun, plural",
+    gloss: "the people of Phaselis, the Phaselites",
+  },
+  {
+    head: "Plänkeler",
+    pos: "noun",
+    gloss: "skirmisher",
+  },
+  {
+    head: "Silberwährung",
+    pos: "noun",
+    gloss: "silver standard, silver currency",
+  },
+  {
+    head: "Susianer",
+    pos: "noun",
+    gloss: "a Susian; the Susians",
+  },
+  {
+    head: "heranrücken",
+    pos: "verb",
+    gloss: "to march up, to advance toward",
+  },
+  {
+    head: "tapurisch",
+    pos: "adjective",
+    gloss: "Tapurian, of the Tapurians",
+  },
+  {
+    head: "hinreichen",
+    pos: "verb",
+    gloss: "to extend as far as; to suffice",
+  },
+  {
+    head: "Akontist",
+    pos: "noun",
+    gloss: "akontist, a javelin-thrower",
+  },
+  {
+    head: "Leichtbewaffnete",
+    pos: "noun, plural",
+    gloss: "the light-armed, light infantry (substantivized adjective)",
+  },
+  {
+    head: "Mitteltreffen",
+    pos: "noun",
+    gloss: "the centre of the line of battle",
+  },
+  {
+    head: "Peltast",
+    pos: "noun",
+    gloss: "peltast, a light-armed soldier with the small shield",
+  },
+  {
+    head: "Seestadt",
+    pos: "noun",
+    gloss: "seaport, maritime city",
+  },
+  {
+    head: "keinesweges",
+    pos: "adverb",
+    gloss: "by no means, not at all",
+  },
+  {
+    head: "mistrauisch",
+    pos: "adjective",
+    gloss: "distrustful, suspicious",
+  },
+  {
+    head: "sidonisch",
+    pos: "adjective",
+    gloss: "Sidonian, of Sidon",
+  },
+  {
+    head: "vertragsmäßig",
+    pos: "adjective",
+    gloss: "by treaty, in accordance with a contract",
+  },
+  {
+    head: "Achaimenidenmacht",
+    pos: "noun",
+    gloss: "the power of the Achaemenids, the Persian monarchy",
+  },
+  {
+    head: "Alexandermünze",
+    pos: "noun",
+    gloss: "Alexander coin, a coin of Alexander’s standard type",
+  },
+  {
+    head: "Aspendier",
+    pos: "noun",
+    gloss: "a man of Aspendus; the Aspendians",
+  },
+  {
+    head: "Baktrianer",
+    pos: "noun",
+    gloss: "a Bactrian; the Bactrians",
+  },
+  {
+    head: "Befreier",
+    pos: "noun",
+    gloss: "liberator, deliverer",
+  },
+  {
+    head: "Bundestruppe",
+    pos: "noun",
+    gloss: "allied troop, contingent from the allies",
+  },
+  {
+    head: "Chiliarch",
+    pos: "noun",
+    gloss: "chiliarch, commander of a thousand; the Persian chief minister of the court, and a Macedonian commander of the royal hypaspists",
+  },
+  {
+    head: "Doppelwährung",
+    pos: "noun",
+    gloss: "double standard, bimetallic currency (gold and silver)",
+  },
+  {
+    head: "Ilarch",
+    pos: "noun",
+    gloss: "ilarch, the commander of an ile (squadron) of cavalry",
+  },
+  {
+    head: "Kampflust",
+    pos: "noun",
+    gloss: "eagerness to fight, love of battle",
+  },
+  {
+    head: "Kriegskasse",
+    pos: "noun",
+    gloss: "war chest, military treasury",
+  },
+  {
+    head: "Küstenland",
+    pos: "noun",
+    gloss: "coastal land, littoral country",
+  },
+  {
+    head: "Küstenstrich",
+    pos: "noun",
+    gloss: "strip of coast, coastal tract",
+  },
+  {
+    head: "Machtbereich",
+    pos: "noun",
+    gloss: "sphere of power, area under one’s dominion",
+  },
+  {
+    head: "Münzordnung",
+    pos: "noun",
+    gloss: "coinage regulation, monetary system",
+  },
+  {
+    head: "Oligarch",
+    pos: "noun",
+    gloss: "oligarch, member of the ruling few",
+  },
+  {
+    head: "Pharaonenzeit",
+    pos: "noun",
+    gloss: "the age of the pharaohs",
+  },
+  {
+    head: "Randgebirge",
+    pos: "noun",
+    gloss: "border mountains, the mountain rim of a plateau",
+  },
+  {
+    head: "Rednerbühne",
+    pos: "noun",
+    gloss: "speaker’s platform, tribune",
+  },
+  {
+    head: "Reitergefecht",
+    pos: "noun",
+    gloss: "cavalry engagement",
+  },
+  {
+    head: "Samaritaner",
+    pos: "noun",
+    gloss: "a Samaritan; the Samaritans",
+  },
+  {
+    head: "Schlachtwagen",
+    pos: "noun",
+    gloss: "battle chariot",
+  },
+  {
+    head: "Seeseite",
+    pos: "noun",
+    gloss: "seaward side",
+  },
+  {
+    head: "Strandpass",
+    pos: "noun",
+    gloss: "coastal pass, a narrow way between mountain and sea",
+  },
+  {
+    head: "Völkerheer",
+    pos: "noun",
+    gloss: "army of many peoples, host of nations",
+  },
+  {
+    head: "Wachtfeuer",
+    pos: "noun",
+    gloss: "watch-fire, camp-fire",
+  },
+  {
+    head: "Waffenplatz",
+    pos: "noun",
+    gloss: "place of arms, military base or assembly point",
+  },
+  {
+    head: "einreihen",
+    pos: "verb",
+    gloss: "to fit in, to enrol into the ranks",
+  },
+  {
+    head: "Landheer",
+    pos: "noun",
+    gloss: "land army, army on land (as against the fleet)",
+  },
+  {
+    head: "Politie",
+    pos: "noun",
+    gloss: "polity, constitution; a self-governing city-state",
+  },
+  {
+    head: "Bergfestung",
+    pos: "noun",
+    gloss: "mountain fortress",
+  },
+  {
+    head: "Bergvolk",
+    pos: "noun",
+    gloss: "mountain people",
+  },
+  {
+    head: "Bundesverfassung",
+    pos: "noun",
+    gloss: "federal constitution, constitution of a league",
+  },
+  {
+    head: "Chiliarchie",
+    pos: "noun",
+    gloss: "chiliarchy, a unit of a thousand men; the office of chiliarch",
+  },
+  {
+    head: "Erkundigung",
+    pos: "noun",
+    gloss: "inquiry, reconnaissance",
+  },
+  {
+    head: "Felsmasse",
+    pos: "noun",
+    gloss: "mass of rock",
+  },
+  {
+    head: "Gebirgsland",
+    pos: "noun",
+    gloss: "mountain country",
+  },
+  {
+    head: "Heraklestempel",
+    pos: "noun",
+    gloss: "temple of Heracles",
+  },
+  {
+    head: "Königsburg",
+    pos: "noun",
+    gloss: "royal castle, the king’s citadel",
+  },
+  {
+    head: "Küstenlandschaft",
+    pos: "noun",
+    gloss: "coastal region",
+  },
+  {
+    head: "Landfrieden",
+    pos: "noun",
+    gloss: "public peace, peace of the realm",
+  },
+  {
+    head: "Landseite",
+    pos: "noun",
+    gloss: "land side, the side facing the mainland",
+  },
+  {
+    head: "Peripherie",
+    pos: "noun",
+    gloss: "periphery, circumference",
+  },
+  {
+    head: "Reiterschar",
+    pos: "noun",
+    gloss: "band of horsemen, troop of cavalry",
+  },
+  {
+    head: "Schilderhebung",
+    pos: "noun",
+    gloss: "rising, uprising (lit. raising on the shield)",
+  },
+  {
+    head: "Schlachtruf",
+    pos: "noun",
+    gloss: "battle cry",
+  },
+  {
+    head: "Spannkraft",
+    pos: "noun",
+    gloss: "elasticity, vigour, resilience",
+  },
+  {
+    head: "Söldnerschar",
+    pos: "noun",
+    gloss: "band of mercenaries",
+  },
+  {
+    head: "Verschworene",
+    pos: "noun, plural",
+    gloss: "the conspirators, those sworn together (substantivized participle)",
+  },
+  {
+    head: "Vorberg",
+    pos: "noun",
+    gloss: "foothill, outlying height",
+  },
+  {
+    head: "Gutheißung",
+    pos: "noun",
+    gloss: "approval, sanction",
+  },
+  {
+    head: "aufreizen",
+    pos: "verb",
+    gloss: "to incite, to stir up",
+  },
+  {
+    head: "eilends",
+    pos: "adverb",
+    gloss: "hastily, in haste",
+  },
+  {
+    head: "gymnisch",
+    pos: "adjective",
+    gloss: "gymnic, of athletic contests",
+  },
+  {
+    head: "hinübergehen",
+    pos: "verb",
+    gloss: "to cross over, to go across",
+  },
+  {
+    head: "salaminisch",
+    pos: "adjective",
+    gloss: "of Salamis, Salaminian",
+  },
+  {
+    head: "staunenswürdig",
+    pos: "adjective",
+    gloss: "astonishing, wonderful",
+  },
+  {
+    head: "Araberstamm",
+    pos: "noun",
+    gloss: "Arab tribe",
+  },
+  {
+    head: "Bemannung",
+    pos: "noun",
+    gloss: "crew, manning (of a ship)",
+  },
+  {
+    head: "Bergkette",
+    pos: "noun",
+    gloss: "mountain chain, range",
+  },
+  {
+    head: "Berguxier",
+    pos: "noun, plural",
+    gloss: "the mountain Uxians, the Uxians of the highlands",
+  },
+  {
+    head: "Besitzergreifung",
+    pos: "noun",
+    gloss: "taking possession, seizure",
+  },
+  {
+    head: "Besitzung",
+    pos: "noun",
+    gloss: "possession, estate, dominion",
+  },
+  {
+    head: "Blockade",
+    pos: "noun",
+    gloss: "blockade",
+  },
+  {
+    head: "Brustharnisch",
+    pos: "noun",
+    gloss: "breastplate, cuirass",
+  },
+  {
+    head: "Circumvallation",
+    pos: "noun",
+    gloss: "circumvallation, a wall of investment around a besieged city",
+  },
+  {
+    head: "Ehrendekret",
+    pos: "noun",
+    gloss: "honorary decree",
+  },
+  {
+    head: "Ehrenkranz",
+    pos: "noun",
+    gloss: "honorary crown, wreath of honour",
+  },
+  {
+    head: "Fackellauf",
+    pos: "noun",
+    gloss: "torch race",
+  },
+  {
+    head: "Feldwache",
+    pos: "noun",
+    gloss: "outpost, picket",
+  },
+  {
+    head: "Felseneiland",
+    pos: "noun",
+    gloss: "rocky islet",
+  },
+  {
+    head: "Felsenwand",
+    pos: "noun",
+    gloss: "rock wall, cliff face",
+  },
+  {
+    head: "Finanzverwaltung",
+    pos: "noun",
+    gloss: "financial administration",
+  },
+  {
+    head: "Flankendeckung",
+    pos: "noun",
+    gloss: "flank guard, protection of the flank",
+  },
+  {
+    head: "Gebirgslandschaft",
+    pos: "noun",
+    gloss: "mountain region",
+  },
+  {
+    head: "Gegenwehr",
+    pos: "noun",
+    gloss: "defence, resistance",
+  },
+  {
+    head: "Genialität",
+    pos: "noun",
+    gloss: "genius, creative brilliance",
+  },
+  {
+    head: "Geworbene",
+    pos: "noun, plural",
+    gloss: "the hired, mercenaries, those recruited (substantivized participle)",
+  },
+  {
+    head: "Goldwährung",
+    pos: "noun",
+    gloss: "gold standard, gold currency",
+  },
+  {
+    head: "Gotteslehre",
+    pos: "noun",
+    gloss: "theology, doctrine of God",
+  },
+  {
+    head: "Grenzfestung",
+    pos: "noun",
+    gloss: "border fortress",
+  },
+  {
+    head: "Hafeninsel",
+    pos: "noun",
+    gloss: "harbour island, island in a harbour",
+  },
+  {
+    head: "Hauptangriff",
+    pos: "noun",
+    gloss: "main attack",
+  },
+  {
+    head: "Hauptmasse",
+    pos: "noun",
+    gloss: "main body",
+  },
+  {
+    head: "Heeresabtheilung",
+    pos: "noun",
+    gloss: "army division, detachment of an army",
+  },
+  {
+    head: "Heeresmasse",
+    pos: "noun",
+    gloss: "mass of an army, the army’s great body",
+  },
+  {
+    head: "Heerweg",
+    pos: "noun",
+    gloss: "military road",
+  },
+  {
+    head: "Heraklesopfer",
+    pos: "noun",
+    gloss: "sacrifice to Heracles",
+  },
+  {
+    head: "Kauffahrtei",
+    pos: "noun",
+    gloss: "merchant shipping, the merchant fleet",
+  },
+  {
+    head: "Kriegsbaumeister",
+    pos: "noun",
+    gloss: "military engineer, siege-engineer",
+  },
+  {
+    head: "Kriegsplan",
+    pos: "noun",
+    gloss: "plan of war, campaign plan",
+  },
+  {
+    head: "Königspalast",
+    pos: "noun",
+    gloss: "royal palace",
+  },
+  {
+    head: "Landenge",
+    pos: "noun",
+    gloss: "isthmus, neck of land",
+  },
+  {
+    head: "Landesart",
+    pos: "noun",
+    gloss: "nature of the country; native custom",
+  },
+  {
+    head: "Lastschiff",
+    pos: "noun",
+    gloss: "cargo ship, transport",
+  },
+  {
+    head: "Lyder",
+    pos: "noun",
+    gloss: "a Lydian; the Lydians",
+  },
+  {
+    head: "Länderstrecke",
+    pos: "noun",
+    gloss: "stretch of country, tract of land",
+  },
+  {
+    head: "Löhnung",
+    pos: "noun",
+    gloss: "pay, soldier’s wages",
+  },
+  {
+    head: "Marschkolonne",
+    pos: "noun",
+    gloss: "marching column",
+  },
+  {
+    head: "Mauerbrecher",
+    pos: "noun",
+    gloss: "battering ram",
+  },
+  {
+    head: "Meerbucht",
+    pos: "noun",
+    gloss: "bay, gulf",
+  },
+  {
+    head: "Münzrecht",
+    pos: "noun",
+    gloss: "right of coinage",
+  },
+  {
+    head: "Münzsystem",
+    pos: "noun",
+    gloss: "monetary system",
+  },
+  {
+    head: "Nauarch",
+    pos: "noun",
+    gloss: "nauarch, admiral, commander of a fleet",
+  },
+  {
+    head: "Nilland",
+    pos: "noun",
+    gloss: "the land of the Nile, Egypt",
+  },
+  {
+    head: "Nomarch",
+    pos: "noun",
+    gloss: "nomarch, governor of a nome (province) in Egypt",
+  },
+  {
+    head: "Nordabhang",
+    pos: "noun",
+    gloss: "northern slope",
+  },
+  {
+    head: "Oberherrlichkeit",
+    pos: "noun",
+    gloss: "suzerainty, overlordship",
+  },
+  {
+    head: "Paßgegend",
+    pos: "noun",
+    gloss: "pass country, region of mountain passes",
+  },
+  {
+    head: "Pezetair",
+    pos: "noun",
+    gloss: "pezetairos, ‘foot-companion’, a Macedonian heavy infantryman of the phalanx",
+  },
+  {
+    head: "Pfeilschußweite",
+    pos: "noun",
+    gloss: "arrow-shot range, bowshot",
+  },
+  {
+    head: "Phalangit",
+    pos: "noun",
+    gloss: "phalangite, a soldier of the phalanx",
+  },
+  {
+    head: "Reichsaufgebot",
+    pos: "noun",
+    gloss: "imperial levy, the call-up of the whole empire",
+  },
+  {
+    head: "Reichsstadt",
+    pos: "noun",
+    gloss: "city of the realm, royal city under the empire",
+  },
+  {
+    head: "Reiterhaufen",
+    pos: "noun",
+    gloss: "troop of horsemen",
+  },
+  {
+    head: "Reitervolk",
+    pos: "noun",
+    gloss: "nation of horsemen, nomad cavalry people",
+  },
+  {
+    head: "Sakasener",
+    pos: "noun, plural",
+    gloss: "the Sacesinians, a people of the Caucasus region in Darius’ army",
+  },
+  {
+    head: "Schiffshaus",
+    pos: "noun",
+    gloss: "ship shed, boat house for housing triremes",
+  },
+  {
+    head: "Schiffsvolk",
+    pos: "noun",
+    gloss: "ship’s company, sailors and crews",
+  },
+  {
+    head: "Schirmdach",
+    pos: "noun",
+    gloss: "protective roof, penthouse covering for besiegers",
+  },
+  {
+    head: "Schirmwand",
+    pos: "noun",
+    gloss: "screen wall, protective wall",
+  },
+  {
+    head: "Schlachtgesang",
+    pos: "noun",
+    gloss: "battle song, paean",
+  },
+  {
+    head: "Schlachthaufen",
+    pos: "noun",
+    gloss: "battle formation, mass of fighters",
+  },
+  {
+    head: "Seegefecht",
+    pos: "noun",
+    gloss: "naval engagement",
+  },
+  {
+    head: "Siegespreis",
+    pos: "noun",
+    gloss: "prize of victory",
+  },
+  {
+    head: "Silbergeld",
+    pos: "noun",
+    gloss: "silver money, silver coinage",
+  },
+  {
+    head: "Sogdianer",
+    pos: "noun",
+    gloss: "a Sogdian; the Sogdians",
+  },
+  {
+    head: "Solier",
+    pos: "noun",
+    gloss: "a man of Soli; the Solians",
+  },
+  {
+    head: "Sperrkette",
+    pos: "noun",
+    gloss: "boom, chain stretched to block a harbour",
+  },
+  {
+    head: "Statthalterschaft",
+    pos: "noun",
+    gloss: "governorship, satrapy",
+  },
+  {
+    head: "Strandebene",
+    pos: "noun",
+    gloss: "coastal plain",
+  },
+  {
+    head: "Streitmacht",
+    pos: "noun",
+    gloss: "military force, army",
+  },
+  {
+    head: "Sturmblock",
+    pos: "noun",
+    gloss: "assault block, a heavy block used in storming works",
+  },
+  {
+    head: "Sturmleiter",
+    pos: "noun",
+    gloss: "scaling ladder",
+  },
+  {
+    head: "Söldnerreiter",
+    pos: "noun",
+    gloss: "mercenary horseman",
+  },
+  {
+    head: "Südabhang",
+    pos: "noun",
+    gloss: "southern slope",
+  },
+  {
+    head: "Südhafen",
+    pos: "noun",
+    gloss: "the southern harbour (of Tyre, the Egyptian harbour)",
+  },
+  {
+    head: "Südufer",
+    pos: "noun",
+    gloss: "southern shore",
+  },
+  {
+    head: "Tagereise",
+    pos: "noun",
+    gloss: "day’s journey, a day’s march",
+  },
+  {
+    head: "Taxiarch",
+    pos: "noun",
+    gloss: "taxiarch, commander of a taxis",
+  },
+  {
+    head: "Train",
+    pos: "noun",
+    gloss: "train, baggage train, the army’s transport column",
+  },
+  {
+    head: "Triere",
+    pos: "noun",
+    gloss: "trireme, a Greek warship with three banks of oars",
+  },
+  {
+    head: "Truppenmacht",
+    pos: "noun",
+    gloss: "military strength, body of troops",
+  },
+  {
+    head: "Truppenzahl",
+    pos: "noun",
+    gloss: "number of troops",
+  },
+  {
+    head: "Vorhöhe",
+    pos: "noun",
+    gloss: "foothill, advanced height",
+  },
+  {
+    head: "Wurflanze",
+    pos: "noun",
+    gloss: "throwing spear, javelin",
+  },
+  {
+    head: "achilleisch",
+    pos: "adjective",
+    gloss: "of Achilles, Achillean",
+  },
+  {
+    head: "akarnanisch",
+    pos: "adjective",
+    gloss: "Acarnanian, of Acarnania",
+  },
+  {
+    head: "aufschütten",
+    pos: "verb",
+    gloss: "to heap up, to throw up (a mound or mole)",
+  },
+  {
+    head: "durchhauen",
+    pos: "verb",
+    gloss: "to cut through, to hew a way through",
+  },
+  {
+    head: "durchreißen",
+    pos: "verb",
+    gloss: "to tear through, to break through",
+  },
+  {
+    head: "epeirotisch",
+    pos: "adjective",
+    gloss: "Epirote, of Epirus",
+  },
+  {
+    head: "landflüchtig",
+    pos: "adjective",
+    gloss: "a fugitive from the country, exiled",
+  },
+  {
+    head: "occupiren",
+    pos: "verb",
+    gloss: "to occupy, to take possession of",
+  },
+  {
+    head: "palästinisch",
+    pos: "adjective",
+    gloss: "of Palestine, Palestinian",
+  },
+  {
+    head: "turanisch",
+    pos: "adjective",
+    gloss: "Turanian, of Turan",
+  },
+  {
+    head: "vorschicken",
+    pos: "verb",
+    gloss: "to send forward, to send ahead",
+  },
+  {
+    head: "zusammenfinden",
+    pos: "verb",
+    gloss: "to come together, to meet",
+  },
+  {
+    head: "kappadokisch",
+    pos: "adjective",
+    gloss: "Cappadocian, of Cappadocia",
+  },
+  {
+    head: "paionisch",
+    pos: "adjective",
+    gloss: "Paeonian, of Paeonia",
+  },
+  {
+    head: "Gebirgsweg",
+    pos: "noun",
+    gloss: "mountain road",
+  },
+  {
+    head: "hundertsechszig",
+    pos: "numeral",
+    gloss: "one hundred and sixty",
+  },
+  {
+    head: "Fürbitte",
+    pos: "noun",
+    gloss: "intercession, plea on another’s behalf",
+  },
+  {
+    head: "Molosserkönig",
+    pos: "noun",
+    gloss: "king of the Molossians, the king of Epirus",
+  },
+  {
+    head: "Paioner",
+    pos: "noun, plural",
+    gloss: "the Paeonians, a people of the upper Strymon and Axius valleys",
+  },
+  {
+    head: "Tagemarsch",
+    pos: "noun",
+    gloss: "day’s march",
+  },
+  {
+    head: "Küstenvolk",
+    pos: "noun",
+    gloss: "coastal people, people of the coast",
+  },
+  {
+    head: "Reiterschwarm",
+    pos: "noun",
+    gloss: "swarm of horsemen, band of light cavalry",
+  },
+  {
+    head: "Strapaze",
+    pos: "noun",
+    gloss: "hardship, strain, exertion",
+  },
+  {
+    head: "entspinnen",
+    pos: "verb",
+    gloss: "to develop, to arise (of a fight or conversation)",
+  },
+  {
+    head: "umgrenzen",
+    pos: "verb",
+    gloss: "to enclose, to bound",
+  },
+  {
+    head: "widerraten",
+    pos: "verb",
+    gloss: "to advise against, to dissuade",
+  },
+  {
+    head: "Halikarnaß",
+    pos: "proper noun",
+    gloss: "Halicarnassus, the Carian port and seat of the Persian satrap Othontopates (Orontobates), stormed by Alexander (334 BC)",
+  },
+  {
+    head: "Granikos",
+    pos: "proper noun",
+    gloss: "Granicus, river in the Troad where Alexander won his first battle against the Persians (334 BC)",
+  },
+  {
+    head: "Baktrien",
+    pos: "proper noun",
+    gloss: "Bactria, the Persian province between the Hindu Kush and the Oxus, held by Bessus",
+  },
+  {
+    head: "Arbela",
+    pos: "proper noun",
+    gloss: "Arbela, Assyrian town east of the Tigris, which gave its name to the battle of Gaugamela (331 BC)",
+  },
+  {
+    head: "Khorassan",
+    pos: "proper noun",
+    gloss: "Khorassan, the north-eastern Iranian region south-east of the Caspian, the country of the Persian-Parthian horsemen",
+  },
+  {
+    head: "Paphlagonien",
+    pos: "proper noun",
+    gloss: "Paphlagonia, the Black Sea coastal region of northern Asia Minor",
+  },
+  {
+    head: "Sestos",
+    pos: "proper noun",
+    gloss: "Sestos, Greek city on the Thracian Chersonese, on the European shore of the Hellespont",
+  },
+  {
+    head: "Termessos",
+    pos: "proper noun",
+    gloss: "Termessus, Pisidian mountain city",
+  },
+  {
+    head: "Tralleis",
+    pos: "proper noun",
+    gloss: "Tralles, city of Caria on the Maeander, which surrendered to Alexander (334 BC)",
+  },
+  {
+    head: "Karmanien",
+    pos: "proper noun",
+    gloss: "Carmania, the Persian province on the Persian Gulf, east of Persis",
+  },
+  {
+    head: "Mareotis",
+    pos: "proper noun",
+    gloss: "Lake Mareotis, the lagoon south of Alexandria, separated from the sea by a narrow strip of land",
+  },
+  {
+    head: "hinabziehen",
+    pos: "verb",
+    gloss: "to march down, to move down (from the heights)",
+  },
+  {
+    head: "nordostwärts",
+    pos: "adverb",
+    gloss: "north-eastward, toward the north-east",
+  },
+  {
+    head: "Palme",
+    pos: "noun",
+    gloss: "palm tree",
   },
 ];

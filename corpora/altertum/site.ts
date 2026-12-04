@@ -2,8 +2,8 @@
 // English translations. Its collections are Theodor Mommsen's Römisches Staatsrecht (3rd ed., 1887), from the prefaces
 // through the opening chapters of Die Magistratur, Erwin Rohde's Der griechische Roman und seine Vorläufer (1876), its
 // preface, introduction and four parts, Hermann Usener's Götternamen (1896), its preface and first five sections, and
-// Johann Gustav Droysen's Geschichte des Hellenismus (2nd ed., 1877), from the preface through the first book of the
-// Geschichte Alexanders des Großen.
+// Johann Gustav Droysen's Geschichte des Hellenismus (2nd ed., 1877), from the preface through the first two books of
+// the Geschichte Alexanders des Großen.
 import type { ReaderSite, WorkInfo } from "../../src/sites/types";
 
 const BY_SA = '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>';
@@ -18,6 +18,7 @@ const ROMANE_GROUP = "IV. Die einzelnen sophistischen Liebesromane";
 const USENER_GROUP = "Götternamen";
 const HELLENISMUS_GROUP = "Geschichte des Hellenismus";
 const ALEXANDER_1_GROUP = "I. Geschichte Alexanders des Großen, Erstes Buch";
+const ALEXANDER_2_GROUP = "I. Geschichte Alexanders des Großen, Zweites Buch";
 const EDITION = "Theodor Mommsen, Römisches Staatsrecht, Bd. 1 (3rd ed., Leipzig: S. Hirzel, 1887)";
 const ROHDE_EDITION = "Erwin Rohde, Der griechische Roman und seine Vorläufer (Leipzig: Breitkopf und Härtel, 1876)";
 const MORPH_NOTE = "Morphology: UDPipe 2 (german-gsd-ud-2.17-251125), machine-tagged.";
@@ -169,10 +170,11 @@ export const site: ReaderSite = {
         "Aristophanes. His <i>Geschichte des Hellenismus</i> (1836–1843, revised 1877–1878) made the centuries " +
         "between Alexander and Rome a period of their own, the age in which Greek culture spread over the East and " +
         "mixed with it, and gave it the name it still has. The work has never been translated into English as a " +
-        "whole. Included here, from the second edition, are the preface and the first book of the " +
+        "whole. Included here, from the second edition, are the preface and the first two books of the " +
         "<i>Geschichte Alexanders des Großen</i>: the task of the history and the course of Greek development to " +
-        "Philip II, the Macedonian land, people and kingship and Alexander’s youth to his father’s murder, and the " +
-        "first years of his reign, from the dangers at its outset to the destruction of Thebes.",
+        "Philip II, the Macedonian land, people and kingship and Alexander’s youth to his father’s murder, the " +
+        "first years of his reign to the destruction of Thebes, and the conquest of the Persian empire from the " +
+        "crossing into Asia through the Granicus, Issus and Gaugamela to the death of Darius.",
       notes: {
         credit: "Droysen’s footnote, in his German and in English.",
         introLabel: "About this text",
@@ -181,7 +183,7 @@ export const site: ReaderSite = {
   ],
   groups: [
     STAATSRECHT_GROUP, ROMAN_GROUP, EROTIK_GROUP, UTOPIEN_GROUP, SOPHISTIK_GROUP, ROMANE_GROUP, USENER_GROUP,
-    HELLENISMUS_GROUP, ALEXANDER_1_GROUP,
+    HELLENISMUS_GROUP, ALEXANDER_1_GROUP, ALEXANDER_2_GROUP,
   ],
   works: [
     {
@@ -599,6 +601,43 @@ export const site: ReaderSite = {
         "the Illyrians; the second march into Greece, the destruction of Thebes, and the league renewed again.",
       group: ALEXANDER_1_GROUP,
     }, "pp. 103–147"),
+    hellenismusChapter({
+      slug: "hellenismus-granikos",
+      title: "Die Vorbereitungen zum Kriege — Schlacht am Granikos",
+      english: "The Preparations for War — The Battle of the Granicus",
+      summary: "Book Two, chapter 1: the preparations for the war, the coinage, the king’s relations to the league and " +
+        "the army; the crossing into Asia and the battle of the Granicus; the occupation of the west coast of Asia " +
+        "Minor, the conquest of Halicarnassus, the march through Lycia, Pamphylia and Pisidia, and the organisation of " +
+        "the new territories.",
+      group: ALEXANDER_2_GROUP,
+    }, "pp. 149–236"),
+    hellenismusChapter({
+      slug: "hellenismus-issos",
+      title: "Persische Rüstungen — Schlacht bei Issos",
+      english: "Persian Armaments — The Battle of Issus",
+      summary: "Book Two, chapter 2: the Persian armaments, Memnon’s fleet and the Greeks; Alexander’s march over the " +
+        "Taurus and the occupation of Cilicia; the battle of Issus and the manifesto; the stir in Greece; the siege of " +
+        "Tyre, the capture of Gaza and the occupation of Egypt.",
+      group: ALEXANDER_2_GROUP,
+    }, "pp. 237–307"),
+    hellenismusChapter({
+      slug: "hellenismus-gaugamela",
+      title: "Die persischen Rüstungen — Schlacht bei Gaugamela",
+      english: "The Persian Armaments — The Battle of Gaugamela",
+      summary: "Book Two, chapter 3: the Persian armaments; Alexander’s march through Syria, over the Euphrates and to " +
+        "the Tigris; the battle of Gaugamela; the march to Babylon, the occupation of Susa, the march into Persis and " +
+        "the burning of Persepolis.",
+      group: ALEXANDER_2_GROUP,
+    }, "pp. 308–366"),
+    hellenismusChapter({
+      slug: "hellenismus-dareios",
+      title: "Aufbruch aus Persepolis — Dareios Rückzug aus Ekbatana",
+      english: "The Departure from Persepolis — Darius’ Retreat from Ecbatana",
+      summary: "Book Two, chapter 4: the departure from Persepolis; Darius’ retreat from Ecbatana and his murder; " +
+        "Alexander in Parthia and Hyrcania; Zopyrion’s expedition, the Thracian revolt and Agis’ rising in Greece, its " +
+        "defeat and the pacification of Greece.",
+      group: ALEXANDER_2_GROUP,
+    }, "pp. 367–400"),
   ],
   sourceNotes: {},
   notes: {

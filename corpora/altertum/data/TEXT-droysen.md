@@ -3,11 +3,14 @@
 Johann Gustav Droysen, *Geschichte des Hellenismus*, Theil 1: *Geschichte Alexanders des Großen*, second edition
 (Gotha: Friedrich Andreas Perthes, 1877), first half-volume, from the University of California copy that Google
 scanned: Internet Archive item [`bub_gb_o8I_AQAAIAAJ`](https://archive.org/details/bub_gb_o8I_AQAAIAAJ). The book is in
-the public domain. Each half-volume is paginated from 1, so a row's id is a page of the first half-volume. Included so
-far: the preface (pp. IX–X) and Book One (pp. 1–147).
+the public domain.
+
+Included: the preface (pp. IX–X), Book One (pp. 1–147) and Book Two (pp. 149–400), the whole first half-volume. Each
+half-volume is paginated from 1, so a row's id is a page of the first half-volume.
 
 1. Page images: `https://archive.org/download/bub_gb_o8I_AQAAIAAJ/page/n<leaf>.jpg` (2500 wide). Printed page *p* is
-   leaf *p* + 13; the preface is leaves 12–13. The book is set in Fraktur, its citations in roman type.
+   leaf *p* + 13 through p. 149 and leaf *p* + 12 from p. 151 (the blank p. 150 was not scanned); the preface is leaves
+   12–13. The book is set in Fraktur, its citations in roman type.
 2. Three witnesses for each page: Tesseract 5 with the Fraktur model `frak2021` (UB Mannheim) on this copy and on the
    University of Michigan copy [`bub_gb_t404AAAAMAAJ`](https://archive.org/details/bub_gb_t404AAAAMAAJ), and, for the
    main text only, the modernized reprint of 1952/53 on [zeno.org](http://www.zeno.org/Geschichte/M/Droysen,+Johann+Gustav/Geschichte+des+Hellenismus),
@@ -25,7 +28,8 @@ emphasis is not marked. Greek elision is ’, the raised stop · (U+00B7).
 ## What is left out
 
 - The title pages, the table of contents (pp. VII–VIII) with its correction to the running heads of pp. 53–56, the
-  title page of Book One (p. 1, given as the heading *Erstes Buch*), running heads, page numbers and signatures.
+  title pages of Book One (p. 1) and Book Two (p. 149), given as the headings *Erstes Buch* and *Zweites Buch*, the
+  printer’s imprint on p. 400, running heads, page numbers and signatures.
 - The footnote markers in the German: each footnote is attached to the row that carries its marker, and the English
   marks its place. A note that runs over a page is joined into one.
 
@@ -51,3 +55,31 @@ emphasis is not marked. Greek elision is ’, the raised stop · (U+00B7).
 | 141 n. 1 | *Plut. Alex. II* | *11* |
 | 142 | *Helleuen* | *Hellenen* |
 | 143 | *zn*; *Bestürzuug* | *zu*; *Bestürzung* |
+| 163 n. 1 | *von- Korinth* | *von Korinth* |
+| 165 n. 2 (on p. 166) | *Sölduer* | *Söldner* |
+| 169 n. 3 (on p. 170) | *Arrian. V. 14 1*; *I. 14. 2..* | *14. 1*; *2.* |
+| 177 n. 4 (on p. 178) | *οτι* | *ὅτι* |
+| 181 | *mochten Die* | *mochten. Die* |
+| 187 n. 1 | *Sohu* | *Sohn* |
+| 198 n. 2 | *τοὶς πολίταις* | *τοῖς* |
+| 203 | *der großen persische Flotte* | *persischen* |
+| 211 n. 3 | *letzgenannten* | *letztgenannten* |
+| 221 | *inmittten* | *inmitten* |
+| 224 | *mährcheuhaften* | *mährchenhaften* |
+| 229 n. 1 | *Xenoph. Arab.* | *Anab.* |
+| 246 n. 1 | *Mithritades* | *Mithridates* |
+| 252 | *jünst* | *jüngst* |
+| 278 n. 1 | *ἀποδεικνύνει* | *ἀποδεικνύει* |
+| 298 | *herabzuzukommen* | *herabzukommen* |
+| 306 | *Aegpptens* | *Aegyptens* |
+| 328 n. 2 | *zum 21 Sept.* | *21.* |
+| 338 | *Sarrisophoren* | *Sarissophoren* |
+| 338 n. 1 | *welches, Schwert* | *welches Schwert* |
+| 345 | *hisher* | *bisher* |
+| 349 n. 3 | *Bobylon* | *Babylon* |
+| 350 n. 1 | *Τραλλεεῖς* | *Τραλλεῖς* |
+| 352 n. 2 | *Kenneir*; *wich* | *Kinneir*; *which* |
+| 381 | *Tleopolemos* | *Tlepolemos* |
+| 395 n. 1 | *ἔναχχος* | *ἔναγχος* |
+| 396 | *bedentende* | *bedeutende* |
+| 399 n. 2 | *ἀναπεμπεσθαι* | *ἀναπέμπεσθαι* |
