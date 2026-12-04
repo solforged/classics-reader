@@ -1,0 +1,418 @@
+# generator = UDPipe 2, https://lindat.mff.cuni.cz/services/udpipe
+# udpipe_model = german-gsd-ud-2.17-251125
+# udpipe_model_licence = CC BY-NC-SA
+# unit = hellenismus-vorwort
+# par = 1
+# sent_id = hellenismus-vorwort-p1-s1
+# text = Der neuen Ausgabe der Geschichte Alexanders und der des Hellenismus darf ich nicht unterlassen, einige Bemerkungen voraus zu senden.
+1	Der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	neuen	neu	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+3	Ausgabe	Ausgabe	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+4	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	Geschichte	Geschichte	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+6	Alexanders	Alexander	PROPN	NE	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+7	und	und	CCONJ	KON	_	_	_	_	_
+8	der	der	PRON	PDS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+9	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	Hellenismus	Hellenismus	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+11	darf	dürfen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	ich	ich	PRON	PPER	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+13	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+14	unterlassen	unterlassen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	$,	_	_	_	_	_
+16	einige	einige	DET	PIAT	Case=Acc|Gender=Fem|Number=Plur|PronType=Ind	_	_	_	_
+17	Bemerkungen	Bemerkung	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+18	voraus	voraus	ADV	ADV	_	_	_	_	_
+19	zu	zu	PART	PTKZU	_	_	_	_	_
+20	senden	senden	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = hellenismus-vorwort
+# par = 2
+# sent_id = hellenismus-vorwort-p2-s1
+# text = Sie ist nicht die bloße Wiederholung der früheren, noch will sie eine neue Arbeit sein oder die frühere in dem weiten Umfang, den die Vorrede der Diadochen 1836 bezeichnet hatte, zu Ende führen.
+1	Sie	sie	PRON	PPER	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+4	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	bloße	bloß	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+6	Wiederholung	Wiederholung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+7	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	früheren	früh	ADJ	ADJA	Case=Gen|Degree=Cmp|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	$,	_	_	_	_	_
+10	noch	noch	CCONJ	ADV	_	_	_	_	_
+11	will	wollen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	sie	sie	PRON	PPER	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+13	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+14	neue	neu	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+15	Arbeit	Arbeit	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+16	sein	sein	AUX	VAINF	VerbForm=Inf	_	_	_	_
+17	oder	oder	CCONJ	KON	_	_	_	_	_
+18	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+19	frühere	früh	ADJ	ADJA	Case=Nom|Degree=Cmp|Gender=Fem|Number=Sing	_	_	_	_
+20	in	in	ADP	APPR	_	_	_	_	_
+21	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+22	weiten	weit	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+23	Umfang	Umfang	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	$,	_	_	_	_	_
+25	den	der	PRON	PRELS	Case=Acc|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+26	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+27	Vorrede	Vorrede	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+28	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+29	Diadochen	Diadochen	NOUN	NN	Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+30	1836	1836	NUM	CARD	NumType=Card	_	_	_	_
+31	bezeichnet	bezeichnen	VERB	VVPP	VerbForm=Part	_	_	_	_
+32	hatte	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+33	,	,	PUNCT	$,	_	_	_	_	_
+34	zu	zu	ADP	APPR	_	_	_	_	_
+35	Ende	Ende	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+36	führen	führen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+37	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = hellenismus-vorwort
+# par = 2
+# sent_id = hellenismus-vorwort-p2-s2
+# text = Ich würde mir nicht mehr so, wie ich damals gethan, die Aufgabe stellen, noch weniger sie in der Weise, wie ich damals für möglich hielt, zu lösen versuchen.
+1	Ich	ich	PRON	PPER	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+2	würde	werden	AUX	VAFIN	Mood=Sub|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	_	_	_	_
+3	mir	ich	PRON	PRF	Case=Dat|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+4	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+5	mehr	mehr	ADV	ADV	_	_	_	_	_
+6	so	so	ADV	ADV	_	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	$,	_	_	_	_	_
+8	wie	wie	SCONJ	KOUS	_	_	_	_	_
+9	ich	ich	PRON	PPER	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+10	damals	damals	ADV	ADV	_	_	_	_	_
+11	gethan	gethan	VERB	VVFIN	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	$,	_	_	_	_	_
+13	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	Aufgabe	Aufgabe	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+15	stellen	stellen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	$,	_	_	_	_	_
+17	noch	noch	CCONJ	KON	_	_	_	_	_
+18	weniger	weniger	ADV	ADV	_	_	_	_	_
+19	sie	sie	PRON	PPER	Case=Acc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+20	in	in	ADP	APPR	_	_	_	_	_
+21	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+22	Weise	Weise	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	$,	_	_	_	_	_
+24	wie	wie	SCONJ	KOUS	_	_	_	_	_
+25	ich	ich	PRON	PPER	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+26	damals	damals	ADV	ADV	_	_	_	_	_
+27	für	für	ADP	APPR	_	_	_	_	_
+28	möglich	möglich	ADJ	ADJD	Degree=Pos	_	_	_	_
+29	hielt	halten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	$,	_	_	_	_	_
+31	zu	zu	PART	PTKZU	_	_	_	_	_
+32	lösen	lösen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+33	versuchen	versuchen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+34	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = hellenismus-vorwort
+# par = 2
+# sent_id = hellenismus-vorwort-p2-s3
+# text = Aber der Gedanke, den ich darzulegen versuchen wollte, scheint mir noch heute richtig und sachgemäß; die frühere Darstellung, so weit es mir möglich war, berichtigend und ergänzend habe ich denselben bestimmter auszuprägen und sicherer zu begründen versucht.
+1	Aber	aber	CCONJ	KON	_	_	_	_	_
+2	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+3	Gedanke	Gedanke	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	$,	_	_	_	_	_
+5	den	der	PRON	PRELS	Case=Acc|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+6	ich	ich	PRON	PPER	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+7	darzulegen	darzulegen	VERB	VVIZU	VerbForm=Inf	_	_	_	_
+8	versuchen	versuchen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+9	wollte	wollen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	$,	_	_	_	_	_
+11	scheint	scheinen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	mir	ich	PRON	PPER	Case=Dat|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+13	noch	noch	ADV	ADV	_	_	_	_	_
+14	heute	heute	ADV	ADV	_	_	_	_	_
+15	richtig	richtig	ADJ	ADJD	Degree=Pos	_	_	_	_
+16	und	und	CCONJ	KON	_	_	_	_	_
+17	sachgemäß	sachgemäß	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+18	;	;	PUNCT	$.	_	_	_	_	_
+19	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+20	frühere	früh	ADJ	ADJA	Case=Nom|Degree=Cmp|Gender=Fem|Number=Sing	_	_	_	_
+21	Darstellung	Darstellung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	$,	_	_	_	_	_
+23	so	so	ADV	ADV	_	_	_	_	_
+24	weit	weit	ADJ	ADJD	Degree=Pos	_	_	_	_
+25	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+26	mir	ich	PRON	PPER	Case=Dat|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+27	möglich	möglich	ADJ	ADJD	Degree=Pos	_	_	_	_
+28	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	$,	_	_	_	_	_
+30	berichtigend	berichtigend	ADJ	ADJD	Degree=Pos	_	_	_	_
+31	und	und	CCONJ	KON	_	_	_	_	_
+32	ergänzend	ergänzend	ADJ	ADJD	Degree=Pos	_	_	_	_
+33	habe	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+34	ich	ich	PRON	PPER	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+35	denselben	derselbe	DET	PDS	Case=Acc|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+36	bestimmter	bestimmt	ADJ	ADJD	Degree=Cmp	_	_	_	_
+37	auszuprägen	ausprägen	VERB	VVIZU	VerbForm=Inf	_	_	_	_
+38	und	und	CCONJ	KON	_	_	_	_	_
+39	sicherer	sicher	ADJ	ADJD	Degree=Cmp	_	_	_	_
+40	zu	zu	PART	PTKZU	_	_	_	_	_
+41	begründen	begründen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+42	versucht	versuchen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+43	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = hellenismus-vorwort
+# par = 3
+# sent_id = hellenismus-vorwort-p3-s1
+# text = Freilich das Bedenkliche und in gewissem Sinne Trügerische, das die erzählende Form der Darlegung so unzulänglich überlieferter Ereignisse hat, vermochte die neue Bearbeitung nicht zu beseitigen, wenn sie nicht diese Form selbst aufgeben wollte.
+1	Freilich	freilich	ADJ	ADV	_	_	_	_	_
+2	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+3	Bedenkliche	Bedenkliche	ADJ	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+4	und	und	CCONJ	KON	_	_	_	_	_
+5	in	in	ADP	APPR	_	_	_	_	_
+6	gewissem	gewiß	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+7	Sinne	Sinn	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+8	Trügerische	Trügerische	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	$,	_	_	_	_	_
+10	das	der	PRON	PRELS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+11	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+12	erzählende	erzählend	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+13	Form	Form	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+14	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+15	Darlegung	Darlegung	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+16	so	so	ADV	ADV	_	_	_	_	_
+17	unzulänglich	unzulänglich	ADJ	ADJD	Degree=Pos	_	_	_	_
+18	überlieferter	überliefert	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Plur	_	_	_	_
+19	Ereignisse	Ereignis	NOUN	NN	Case=Gen|Gender=Neut|Number=Plur	_	_	_	_
+20	hat	haben	VERB	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	$,	_	_	_	_	_
+22	vermochte	vermochte	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+23	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+24	neue	neu	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+25	Bearbeitung	Bearbeitung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+26	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+27	zu	zu	PART	PTKZU	_	_	_	_	_
+28	beseitigen	beseitigen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	$,	_	_	_	_	_
+30	wenn	wenn	SCONJ	KOUS	_	_	_	_	_
+31	sie	sie	PRON	PPER	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+32	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+33	diese	dieser	DET	PDAT	Case=Acc|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+34	Form	Form	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+35	selbst	selbst	ADV	ADV	_	_	_	_	_
+36	aufgeben	aufgeben	VERB	VVINF	VerbForm=Inf	_	_	_	_
+37	wollte	wollen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+38	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = hellenismus-vorwort
+# par = 3
+# sent_id = hellenismus-vorwort-p3-s2
+# text = Es mußte genügen, theils in den Anmerkungen das Maaß der Sicherheit und Zulänglichkeit der Ueberlieferungen anzudeuten, theils in besonderer Ausführung einzelner wichtiger Punkte festzustellen, wie weit mit dem historischen Material, das uns noch vorliegt, zu kommen ist.
+1	Es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	mußte	müssen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+3	genügen	genügen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	$,	_	_	_	_	_
+5	theils	theils	ADV	ADV	_	_	_	_	_
+6	in	in	ADP	APPR	_	_	_	_	_
+7	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+8	Anmerkungen	Anmerkung	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+9	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+10	Maaß	Maass	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+11	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+12	Sicherheit	Sicherheit	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+13	und	und	CCONJ	KON	_	_	_	_	_
+14	Zulänglichkeit	Zulänglichkeit	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+15	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+16	Ueberlieferungen	Ueberlieferung	NOUN	NN	Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+17	anzudeuten	andeuten	VERB	VVIZU	VerbForm=Inf	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	$,	_	_	_	_	_
+19	theils	theils	ADV	ADV	_	_	_	_	_
+20	in	in	ADP	APPR	_	_	_	_	_
+21	besonderer	besonder	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+22	Ausführung	Ausführung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+23	einzelner	einzeln	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+24	wichtiger	wichtig	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+25	Punkte	Punkt	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+26	festzustellen	feststellen	VERB	VVIZU	VerbForm=Inf	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	$,	_	_	_	_	_
+28	wie	wie	ADV	PWAV	PronType=Int	_	_	_	_
+29	weit	weit	ADJ	ADJD	Degree=Pos	_	_	_	_
+30	mit	mit	ADP	APPR	_	_	_	_	_
+31	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+32	historischen	historisch	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+33	Material	Material	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+34	,	,	PUNCT	$,	_	_	_	_	_
+35	das	der	PRON	PRELS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+36	uns	wir	PRON	PPER	Case=Dat|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+37	noch	noch	ADV	ADV	_	_	_	_	_
+38	vorliegt	vorliegen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+39	,	,	PUNCT	$,	_	_	_	_	_
+40	zu	zu	PART	PTKZU	_	_	_	_	_
+41	kommen	kommen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+42	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+43	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = hellenismus-vorwort
+# par = 3
+# sent_id = hellenismus-vorwort-p3-s3
+# text = Die Beilagen geben einige solche Untersuchungen, andere habe ich anderweitig veröffentlicht.
+1	Die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	Beilagen	Beilage	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+3	geben	geben	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	einige	einige	DET	PIS	Case=Nom|Number=Plur|PronType=Ind	_	_	_	_
+5	solche	solcher	DET	PIAT	Case=Acc|Gender=Fem|Number=Plur|PronType=Dem	_	_	_	_
+6	Untersuchungen	Untersuchung	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	$,	_	_	_	_	_
+8	andere	anderer	DET	PIS	Case=Nom|Number=Plur|PronType=Ind	_	_	_	_
+9	habe	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	ich	ich	PRON	PPER	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+11	anderweitig	anderweitig	ADJ	ADJD	Degree=Pos	_	_	_	_
+12	veröffentlicht	veröffentlichen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = hellenismus-vorwort
+# par = 4
+# sent_id = hellenismus-vorwort-p4-s1
+# text = Es wird keiner Rechtfertigung bedürfen, daß ich jetzt dem Gesammtwerk die Bezeichnung gegeben habe, die früher erst mit der Geschichte der „Folgeherrscher“ eintrat.
+1	Es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	keiner	kein	DET	PIAT	Case=Dat|Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+4	Rechtfertigung	Rechtfertigung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+5	bedürfen	bedürfen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	$,	_	_	_	_	_
+7	daß	daß	SCONJ	KOUS	_	_	_	_	_
+8	ich	ich	PRON	PPER	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+9	jetzt	jetzt	ADV	ADV	_	_	_	_	_
+10	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+11	Gesammtwerk	Gesammtwerk	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+12	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	Bezeichnung	Bezeichnung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+14	gegeben	geben	VERB	VVPP	VerbForm=Part	_	_	_	_
+15	habe	haben	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	$,	_	_	_	_	_
+17	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+18	früher	früher	ADJ	ADV	Degree=Cmp	_	_	_	_
+19	erst	erst	ADV	ADV	_	_	_	_	_
+20	mit	mit	ADP	APPR	_	_	_	_	_
+21	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+22	Geschichte	Geschichte	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+23	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+24	„	„	PUNCT	$(	_	_	_	_	SpaceAfter=No
+25	Folgeherrscher	Folgeherrscher	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+26	“	“	PUNCT	$(	_	_	_	_	_
+27	eintrat	eintreten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+28	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = hellenismus-vorwort
+# par = 4
+# sent_id = hellenismus-vorwort-p4-s2
+# text = Die Namen selbst zu erläutern wiederhole ich eine Stelle aus der Vorrede von 1836.
+1	Die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	Namen	Name	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+3	selbst	selbst	ADV	ADV	_	_	_	_	_
+4	zu	zu	PART	PTKZU	_	_	_	_	_
+5	erläutern	erläutern	VERB	VVINF	VerbForm=Inf	_	_	_	_
+6	wiederhole	wiederholen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	ich	ich	PRON	PPER	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+8	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+9	Stelle	Stelle	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+10	aus	aus	ADP	APPR	_	_	_	_	_
+11	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+12	Vorrede	Vorrede	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+13	von	von	ADP	APPR	_	_	_	_	_
+14	1836	1836	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = hellenismus-vorwort
+# par = 4
+# sent_id = hellenismus-vorwort-p4-s3
+# text = „Die Wissenschaft hat sich erlauben dürfen, der einzig ähnlichen Erscheinung, der der Vermischung des germanischen und römischen Wesens einen Namen zu geben, welcher zunächst nur der Sprache dieser sogenannten romanischen Völker zukam; und eben so ist es aus dem Alterthum überliefert, die Sprache jener westöstlichen Völkermischung mit dem Namen der hellenistischen zu bezeichnen.“
+1	„	„	PUNCT	$(	_	_	_	_	SpaceAfter=No
+2	Die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+3	Wissenschaft	Wissenschaft	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+4	hat	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+6	erlauben	erlauben	VERB	VVINF	VerbForm=Inf	_	_	_	_
+7	dürfen	dürfen	AUX	VMINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	$,	_	_	_	_	_
+9	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+10	einzig	einzig	ADJ	ADJD	Degree=Pos	_	_	_	_
+11	ähnlichen	ähnlich	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+12	Erscheinung	Erscheinung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	$,	_	_	_	_	_
+14	der	der	PRON	PRELS	Case=Dat|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+15	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+16	Vermischung	Vermischung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+17	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+18	germanischen	germanisch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+19	und	und	CCONJ	KON	_	_	_	_	_
+20	römischen	römisch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+21	Wesens	Wesen	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+22	einen	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+23	Namen	Name	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+24	zu	zu	PART	PTKZU	_	_	_	_	_
+25	geben	geben	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	$,	_	_	_	_	_
+27	welcher	welcher	DET	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Int,Rel	_	_	_	_
+28	zunächst	zunächst	ADV	ADV	_	_	_	_	_
+29	nur	nur	ADV	ADV	_	_	_	_	_
+30	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+31	Sprache	Sprache	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+32	dieser	dieser	DET	PDAT	Case=Gen|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+33	sogenannten	sogenannt	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Plur	_	_	_	_
+34	romanischen	romanisch	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Plur	_	_	_	_
+35	Völker	Volk	NOUN	NN	Case=Gen|Gender=Neut|Number=Plur	_	_	_	_
+36	zukam	zukommen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+37	;	;	PUNCT	$.	_	_	_	_	_
+38	und	und	CCONJ	KON	_	_	_	_	_
+39	eben	eben	ADV	ADV	_	_	_	_	_
+40	so	so	ADV	ADV	_	_	_	_	_
+41	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+42	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+43	aus	aus	ADP	APPR	_	_	_	_	_
+44	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+45	Alterthum	Alterthum	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+46	überliefert	überliefern	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+47	,	,	PUNCT	$,	_	_	_	_	_
+48	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+49	Sprache	Sprache	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+50	jener	jener	DET	PDAT	Case=Gen|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+51	westöstlichen	westöstlich	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+52	Völkermischung	Völkermischung	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+53	mit	mit	ADP	APPR	_	_	_	_	_
+54	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+55	Namen	Name	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+56	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+57	hellenistischen	hellenistisch	ADJ	ADJA	Case=Gen|Number=Plur	_	_	_	_
+58	zu	zu	PART	PTKZU	_	_	_	_	_
+59	bezeichnen	bezeichnen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+60	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+61	“	“	PUNCT	$(	_	_	_	_	SpaceAfter=No
+
+# unit = hellenismus-vorwort
+# par = 5
+# sent_id = hellenismus-vorwort-p5-s1
+# text = Berlin, 1.
+1	Berlin	Berlin	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	$,	_	_	_	_	_
+3	1	1	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+4	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = hellenismus-vorwort
+# par = 5
+# sent_id = hellenismus-vorwort-p5-s2
+# text = Mai 1877.
+1	Mai	Mai	PROPN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	1877	1877	NUM	CARD	NumType=Card	_	_	_	SpaceAfter=No
+3	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = hellenismus-vorwort
+# par = 5
+# sent_id = hellenismus-vorwort-p5-s3
+# text = Joh. Gust.
+1	Joh	Joh	NOUN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+2	.	.	PUNCT	$.	_	_	_	_	_
+3	Gust	Gust	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+4	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = hellenismus-vorwort
+# par = 5
+# sent_id = hellenismus-vorwort-p5-s4
+# text = Droysen.
+1	Droysen	Droysen	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+2	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No

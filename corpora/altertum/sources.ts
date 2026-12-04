@@ -1,10 +1,12 @@
-// Sources for the scholarship texts: Mommsen's Staatsrecht, Rohde's Der griechische Roman and Usener's Götternamen.
+// Sources for the scholarship texts: Mommsen's Staatsrecht, Rohde's Der griechische Roman, Usener's Götternamen and
+// Droysen's Geschichte des Hellenismus.
 //
 // German text: Theodor Mommsen, Römisches Staatsrecht, Bd. 1 (3rd ed., Leipzig: S. Hirzel, 1887), Erwin Rohde, Der
-// griechische Roman und seine Vorläufer (Leipzig: Breitkopf und Härtel, 1876), and Hermann Usener, Götternamen (Bonn:
-// Friedrich Cohen, 1896), each transcribed from a Google scan on the Internet Archive (SCANS below) and checked against
-// its page images (data/TEXT.md, data/TEXT-usener.md), vendored as page-cut paragraph TSVs under data/de/. The build
-// checks each against the CoNLL-U that UDPipe 2 made of it (data/conllu/, `bun corpora/altertum/tools/tag.ts`)
+// griechische Roman und seine Vorläufer (Leipzig: Breitkopf und Härtel, 1876), Hermann Usener, Götternamen (Bonn:
+// Friedrich Cohen, 1896), and Johann Gustav Droysen, Geschichte des Hellenismus, Theil 1 (2nd ed., Gotha: F. A. Perthes,
+// 1877), each transcribed from a Google scan on the Internet Archive (SCANS below) and checked against its page images
+// (data/TEXT.md, data/TEXT-usener.md, data/TEXT-droysen.md), vendored as page-cut paragraph TSVs under data/de/. The
+// build checks each against the CoNLL-U that UDPipe 2 made of it (data/conllu/, `bun corpora/altertum/tools/tag.ts`)
 // character for character.
 //
 // Dictionary: Wiktionary's German entries (CC BY-SA 4.0 / GFDL) extracted from kaikki.org into
@@ -16,6 +18,7 @@ export const SCANS = {
   mommsen: { item: "handbuchderrmis06wissgoog", url: "https://archive.org/details/handbuchderrmis06wissgoog" },
   rohde: { item: "bub_gb_Z8PDE6tgCX0C", url: "https://archive.org/details/bub_gb_Z8PDE6tgCX0C" },
   usener: { item: "gtternamenversu01usengoog", url: "https://archive.org/details/gtternamenversu01usengoog" },
+  droysen: { item: "bub_gb_o8I_AQAAIAAJ", url: "https://archive.org/details/bub_gb_o8I_AQAAIAAJ" },
 } as const;
 
 export const WORK_SLUGS = [
@@ -61,6 +64,10 @@ export const WORK_SLUGS = [
   "goetternamen-weibliche-goetternamen",
   "goetternamen-begriffliche-wucherung",
   "goetternamen-erneuerung",
+  "hellenismus-vorwort",
+  "hellenismus-aufgabe",
+  "hellenismus-makedonien",
+  "hellenismus-gefahren",
 ] as const;
 
 export type WorkSlug = (typeof WORK_SLUGS)[number];

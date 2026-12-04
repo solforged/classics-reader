@@ -1,7 +1,9 @@
 // German scholarship on antiquity: founding works of nineteenth-century classical scholarship in German beside new
 // English translations. Its collections are Theodor Mommsen's Römisches Staatsrecht (3rd ed., 1887), from the prefaces
 // through the opening chapters of Die Magistratur, Erwin Rohde's Der griechische Roman und seine Vorläufer (1876), its
-// preface, introduction and four parts, and Hermann Usener's Götternamen (1896), its preface and first five sections.
+// preface, introduction and four parts, Hermann Usener's Götternamen (1896), its preface and first five sections, and
+// Johann Gustav Droysen's Geschichte des Hellenismus (2nd ed., 1877), from the preface through the first book of the
+// Geschichte Alexanders des Großen.
 import type { ReaderSite, WorkInfo } from "../../src/sites/types";
 
 const BY_SA = '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>';
@@ -14,6 +16,8 @@ const UTOPIEN_GROUP = "II. Ethnographische Utopien, Fabeln und Romane";
 const SOPHISTIK_GROUP = "III. Die griechische Sophistik der Kaiserzeit";
 const ROMANE_GROUP = "IV. Die einzelnen sophistischen Liebesromane";
 const USENER_GROUP = "Götternamen";
+const HELLENISMUS_GROUP = "Geschichte des Hellenismus";
+const ALEXANDER_1_GROUP = "I. Geschichte Alexanders des Großen, Erstes Buch";
 const EDITION = "Theodor Mommsen, Römisches Staatsrecht, Bd. 1 (3rd ed., Leipzig: S. Hirzel, 1887)";
 const ROHDE_EDITION = "Erwin Rohde, Der griechische Roman und seine Vorläufer (Leipzig: Breitkopf und Härtel, 1876)";
 const MORPH_NOTE = "Morphology: UDPipe 2 (german-gsd-ud-2.17-251125), machine-tagged.";
@@ -25,6 +29,11 @@ const USENER_EDITION = "Hermann Usener, Götternamen: Versuch einer Lehre von de
   "Friedrich Cohen, 1896)";
 const USENER_ENGLISH = "A new English translation drafted for this reader directly from the German, with Usener’s " +
   "footnotes in German and English. It is not a published translation.";
+const DROYSEN_EDITION = "Johann Gustav Droysen, Geschichte des Hellenismus, Theil 1: Geschichte Alexanders des Großen, " +
+  "Halbband 1 (2nd ed., Gotha: F. A. Perthes, 1877)";
+const DROYSEN_ENGLISH = "A new English translation drafted for this reader directly from the German, with Droysen’s " +
+  "footnotes in German and English. Names take their usual English forms (Ptolemy, Seleucus, Phoenicia), where " +
+  "Droysen writes the Greek ones (Ptolemaios, Seleukos, Phoinikien). It is not a published translation.";
 
 /** A section of the Staatsrecht: rows are cut at the 1887 page breaks and cited page.part (StR I³ 4.1). */
 const section = (work: Pick<WorkInfo, "slug" | "abbr" | "title" | "english" | "summary">, pages: string): WorkInfo => ({
@@ -57,32 +66,48 @@ const usenerSection = (work: Pick<WorkInfo, "slug" | "title" | "english" | "summ
   sources: { de: `${USENER_EDITION}, ${pages}. ${MORPH_NOTE}`, en: USENER_ENGLISH },
 });
 
+/**
+ * A chapter of the Geschichte des Hellenismus: rows are cut at the 1877 page breaks and cited page.part; the abbreviation
+ * names the volume and half-volume, each paginated from 1 (Hell.² I.1 4.1).
+ */
+const hellenismusChapter = (work: Pick<WorkInfo, "slug" | "title" | "english" | "summary" | "group">, pages: string): WorkInfo => ({
+  ...work,
+  abbr: "Hell.² I.1",
+  collection: "droysen",
+  levels: [{ name: "Page" }, { name: "Part" }],
+  paragraphMarks: true,
+  sources: { de: `${DROYSEN_EDITION}, ${pages}. ${MORPH_NOTE}`, en: DROYSEN_ENGLISH },
+});
+
 export const site: ReaderSite = {
   id: "altertum",
   name: "German Scholarship on Antiquity",
   shortName: "German Scholarship",
-  eyebrow: "Römisches Staatsrecht · Der griechische Roman · Götternamen",
+  eyebrow: "Römisches Staatsrecht · Der griechische Roman · Götternamen · Geschichte des Hellenismus",
   lede: "Founding works of nineteenth-century classical scholarship in their original German beside new English " +
     "translations: Theodor Mommsen’s <i>Römisches Staatsrecht</i>, the systematic account of the Roman constitution " +
     "that still underlies its study, in the third edition of 1887, Erwin Rohde’s <i>Der griechische Roman und " +
-    "seine Vorläufer</i> (1876), the first history of the ancient Greek novel, and Hermann Usener’s " +
-    "<i>Götternamen</i> (1896), which seeks in the names of gods how the idea of a god was formed. Click any German " +
-    "word for its lemma, grammar, Wiktionary entry, and, for the authors’ terms and the names they cite, a glossary. " +
-    "Rows follow the printed pages, so a row’s number cites the page as scholars do.",
+    "seine Vorläufer</i> (1876), the first history of the ancient Greek novel, Hermann Usener’s " +
+    "<i>Götternamen</i> (1896), which seeks in the names of gods how the idea of a god was formed, and Johann Gustav " +
+    "Droysen’s <i>Geschichte des Hellenismus</i>, the history of Alexander and his successors that gave the " +
+    "Hellenistic age its name, in the second edition of 1877. Click any German word for its lemma, grammar, " +
+    "Wiktionary entry, and, for the authors’ terms and the names they cite, a glossary. Rows follow the printed " +
+    "pages, so a row’s number cites the page as scholars do.",
   credits: `German text: ${EDITION}, transcribed from the University of Michigan copy scanned by Google ` +
-    `(Internet Archive), ${ROHDE_EDITION}, transcribed from a copy scanned by Google (Internet Archive), and ` +
-    `${USENER_EDITION}, transcribed from the Harvard copy scanned by Google (Internet Archive); all checked against ` +
-    "the page images. Lemmas and morphology: " +
+    `(Internet Archive), ${ROHDE_EDITION}, transcribed from a copy scanned by Google (Internet Archive), ` +
+    `${USENER_EDITION}, transcribed from the Harvard copy scanned by Google (Internet Archive), and ` +
+    `${DROYSEN_EDITION}, transcribed from the University of California copy scanned by Google (Internet Archive); ` +
+    "all checked against the page images. Lemmas and morphology: " +
     `<a href="https://lindat.mff.cuni.cz/services/udpipe/">UDPipe 2</a> (<code>german-gsd-ud-2.17-251125</code>, ${BY_NC_SA}). ` +
     `Dictionary: Wiktionary’s German entries via <a href="https://kaikki.org/">kaikki.org</a> (${BY_SA} and GFDL), ` +
-    "with a glossary of Roman constitutional terms, of Rohde’s literary terms and names, and of Usener’s terms and " +
-    "the gods he names. English: a new translation drafted for this reader directly from the German; not a published " +
-    "translation.",
+    "with a glossary of Roman constitutional terms, of Rohde’s literary terms and names, of Usener’s terms and " +
+    "the gods he names, and of the peoples, places and persons of Droysen’s history. English: a new translation " +
+    "drafted for this reader directly from the German; not a published translation.",
   corpus: "the scholarship texts",
   searchHint: "Umlauts, capitals, and <i>ß</i>/<i>ss</i> are optional: <i>romisch</i> finds <i>römisch</i>. The " +
-    "spelling is that of 1876, 1887 and 1896: search <i>Theil</i>, <i>Litteratur</i>, <i>Competenz</i>. Usener writes " +
-    "nouns in lower case; search finds them either way.",
-  searchPlaceholder: "e.g. Imperium, Collegialität, Novelle, Göttername",
+    "spelling is that of 1876, 1877, 1887 and 1896: search <i>Theil</i>, <i>Litteratur</i>, <i>Competenz</i>, " +
+    "<i>Königthum</i>. Usener writes nouns in lower case; search finds them either way.",
+  searchPlaceholder: "e.g. Imperium, Collegialität, Novelle, Göttername, Königthum",
   countNote: "Counts use UDPipe 2’s German GSD lemmas, repaired where it misreads the older spelling. " +
     "Preposition-article contractions (<i>im</i> = <i>in</i> + <i>dem</i>) count once for each word. Glosses come from " +
     "the reader’s glossary and Wiktionary’s German entries.",
@@ -136,8 +161,28 @@ export const site: ReaderSite = {
         introLabel: "About this text",
       },
     },
+    {
+      id: "droysen",
+      title: "Johann Gustav Droysen",
+      subtitle: "Johann Gustav Droysen (1808–1884)",
+      intro: "Historian of Prussia and theorist of historical method (<i>Historik</i>), translator of Aeschylus and " +
+        "Aristophanes. His <i>Geschichte des Hellenismus</i> (1836–1843, revised 1877–1878) made the centuries " +
+        "between Alexander and Rome a period of their own, the age in which Greek culture spread over the East and " +
+        "mixed with it, and gave it the name it still has. The work has never been translated into English as a " +
+        "whole. Included here, from the second edition, are the preface and the first book of the " +
+        "<i>Geschichte Alexanders des Großen</i>: the task of the history and the course of Greek development to " +
+        "Philip II, the Macedonian land, people and kingship and Alexander’s youth to his father’s murder, and the " +
+        "first years of his reign, from the dangers at its outset to the destruction of Thebes.",
+      notes: {
+        credit: "Droysen’s footnote, in his German and in English.",
+        introLabel: "About this text",
+      },
+    },
   ],
-  groups: [STAATSRECHT_GROUP, ROMAN_GROUP, EROTIK_GROUP, UTOPIEN_GROUP, SOPHISTIK_GROUP, ROMANE_GROUP, USENER_GROUP],
+  groups: [
+    STAATSRECHT_GROUP, ROMAN_GROUP, EROTIK_GROUP, UTOPIEN_GROUP, SOPHISTIK_GROUP, ROMANE_GROUP, USENER_GROUP,
+    HELLENISMUS_GROUP, ALEXANDER_1_GROUP,
+  ],
   works: [
     {
       slug: "staatsrecht-vorwort",
@@ -515,6 +560,45 @@ export const site: ReaderSite = {
       summary: "Section 5: a concept that has faded in an old name is renewed in a new one of the same meaning: the " +
         "‘all-illuminator’, the ‘all-seer’, names in παν-, Sanskrit sam- and Greek ἐν (Ἔνδιος), homonyms and synonyms.",
     }, "pp. 56–73"),
+    {
+      slug: "hellenismus-vorwort",
+      abbr: "Hell.² I Vorw.",
+      title: "Geschichte des Hellenismus — Vorwort",
+      english: "History of Hellenism — Preface",
+      summary: "Droysen’s preface of May 1877 to the new edition: neither a reprint nor the larger work the preface " +
+        "of 1836 had promised, but the old idea set out more precisely; the notes and appendices weigh the evidence " +
+        "the narrative cannot; and why the whole now bears the name Hellenism.",
+      collection: "droysen",
+      group: HELLENISMUS_GROUP,
+      levels: [{ name: "Paragraph" }],
+      sources: { de: `${DROYSEN_EDITION}, pp. IX–X. ${MORPH_NOTE}`, en: DROYSEN_ENGLISH },
+    },
+    hellenismusChapter({
+      slug: "hellenismus-aufgabe",
+      title: "Die Aufgabe — Der Gang der griechischen Entwickelung",
+      english: "The Task — The Course of Greek Development",
+      summary: "Book One, chapter 1: Alexander as the end of one epoch and the beginning of another; the course of " +
+        "Greek history from the heroic age through the Persian Wars, Athens and Sparta to the fourth century; " +
+        "Philip II’s policy and the Corinthian League of 338; and the Persian empire down to Darius III.",
+      group: ALEXANDER_1_GROUP,
+    }, "pp. 1–66"),
+    hellenismusChapter({
+      slug: "hellenismus-makedonien",
+      title: "Das makedonische Land, Volk, Königthum",
+      english: "The Macedonian Land, People and Kingship",
+      summary: "Book One, chapter 2: the Macedonian land, people and kingship; Philip II’s policy at home, the nobility " +
+        "and the court; Olympias and Alexander’s youth; the rift in the royal house over Attalus; and Philip’s murder.",
+      group: ALEXANDER_1_GROUP,
+    }, "pp. 67–102"),
+    hellenismusChapter({
+      slug: "hellenismus-gefahren",
+      title: "Gefahren von Außen — Der Zug nach Griechenland 336",
+      english: "Dangers from Without — The March into Greece, 336",
+      summary: "Book One, chapter 3: the dangers at Alexander’s accession; his march into Greece in 336 and the renewal " +
+        "of the Corinthian League; the end of Attalus; the campaign against the Thracians, to the Danube and against " +
+        "the Illyrians; the second march into Greece, the destruction of Thebes, and the league renewed again.",
+      group: ALEXANDER_1_GROUP,
+    }, "pp. 103–147"),
   ],
   sourceNotes: {},
   notes: {
