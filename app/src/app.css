@@ -934,6 +934,22 @@ mark { background: var(--hit); color: inherit; padding: 0 1px; }
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* A card's authors, each a link to its page: the whole list, wrapping, under the card's own link. */
+.cat-authors {
+  margin: 0.1rem 0 0;
+  font-size: 0.88rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.cat-authors a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 0.18em;
+  transition: color 120ms;
+}
+.cat-authors a:hover { color: var(--accent); text-decoration-color: currentColor; }
 .cat-right {
   flex: none;
   text-align: right;
