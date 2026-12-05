@@ -29,6 +29,8 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   // Let binary pack downloads stream straight from network without filling CacheStorage.
   if (url.pathname.endsWith(".db") || url.pathname.endsWith(".zst")) return;
+  // Account and sync responses are per learner and must be current; Pages Functions serve them from the site root.
+  if (url.pathname.startsWith("/api/")) return;
 
   // Network-first for catalog.json and navigation HTML so updates land cleanly while staying offline-capable.
   if (url.pathname.endsWith("catalog.json") || req.mode === "navigate") {
