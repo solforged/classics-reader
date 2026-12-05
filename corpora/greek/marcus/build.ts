@@ -8,7 +8,7 @@ import { marcus } from "./site";
 import { FILES } from "./sources";
 
 const MARCUS: ProseCollection = {
-  id: "marcus", translator: "Long", noteKey: "lo", annotation: ANNOTATION, parseEnglish: parseLong,
+  id: "marcus", translator: "Long", noteKey: "lo", annotation: ANNOTATION, parseEnglish: ([json], book, what) => parseLong(json!, book, what),
   works: marcus.works.map((info) => ({ info, files: FILES, book: info.slug.split("-")[1]! })),
 };
 

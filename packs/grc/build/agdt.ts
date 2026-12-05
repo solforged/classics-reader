@@ -112,6 +112,8 @@ const PRONOUN_TYPE: Readonly<Record<string, string>> = {
   "ἐμός": "Prs", "σός": "Prs", "ἡμέτερος": "Prs", "ὑμέτερος": "Prs", "σφέτερος": "Prs",
   // GLAUx (Theocritus): the Doric demonstrative τῆνος, and the relative ὅκα ("when") tagged as a pronoun
   "τῆνος": "Dem", "ὅκα": "Rel",
+  // GLAUx (Diodorus)
+  "ὁπηλίκος": "Rel",
 };
 /** Subordinating conjunctions; any conjunction AGDT attaches as AuxC is one too. */
 const SUBORDINATORS: Readonly<Record<string, true>> = Object.fromEntries([

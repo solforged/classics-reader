@@ -91,12 +91,12 @@ function withoutNotes(el: Node): string {
  * Every section of a work (a book, or an edition without books), in order, read by `read`, which fills a section's
  * blocks from one of its elements. A chapter the edition divides no further (a translation's) is one section, "1". A
  * book the edition divides into sections without chapters (Niese's Josephus) is cited by book and section: it is read
- * as one chapter, numbered as the book.
+ * as one chapter, numbered as the book. A book's table of contents (Vogel's Diodorus, chapter "arg") is left out.
  */
 function sections<T>(work: Element, what: string,
   read: (el: Element, out: Section<T>, where: string) => void): Section<T>[] {
   const out: Section<T>[] = [];
-  const chapters = divs(work, "chapter");
+  const chapters = divs(work, "chapter").filter((chapter) => chapter.getAttribute("n") !== "arg");
   for (const chapter of chapters.length || !divs(work, "section").length ? chapters : [work]) {
     const c = (chapter.getAttribute("n") ?? "").toLowerCase();
     if (!/^\d+[a-z]?$/u.test(c)) throw new Error(`${what}: chapter "${c}"`);

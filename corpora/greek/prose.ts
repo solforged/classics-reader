@@ -54,8 +54,11 @@ export interface ProseAnnotation {
 /** A work of a prose collection: what the site lists, and where its text lies. */
 export interface ProseWork {
   info: WorkInfo;
-  /** Cache files: the Greek, the English, GLAUx. Several works may share them. */
-  files: { greek: string; english: string; glaux: string };
+  /**
+   * Cache files: the Greek, the English (or the pages of one translation, in order: Oldfather's Diodorus), GLAUx.
+   * Several works may share them.
+   */
+  files: { greek: string; english: string | readonly string[]; glaux: string };
   /**
    * The book of the Greek and English files that holds the work (<div subtype="book">, by its n): Herodotus's "1",
    * Plutarch's "Agis". None when the files hold this work alone. A work cited by book, chapter and section (three
@@ -79,8 +82,11 @@ export interface ProseCollection {
   translator: string;
   /** Key prefix of the translator's notes, e.g. "go". */
   noteKey: string;
-  /** Reads the English file of a work's book; by default Perseus's TEI (lib/prose.ts parseEnglish). */
-  parseEnglish?: (text: string, book: string | undefined, what: string) => Section<string>[];
+  /**
+   * Reads the English of a work's book from the texts of its English files, in order; by default Perseus's TEI, one
+   * file (lib/prose.ts parseEnglish).
+   */
+  parseEnglish?: (texts: readonly string[], book: string | undefined, what: string) => Section<string>[];
   /** The works, in the order the collection's site lists them. */
   works: readonly ProseWork[];
   annotation: ProseAnnotation;
@@ -141,7 +147,10 @@ export async function buildProse(collection: ProseCollection): Promise<Collectio
     if (byBook && book === undefined) throw new Error(`${info.slug}: cited by ${levels === 3 ? "book" : "section"}, but names no book`);
     const kept = excerpts && excerpted(edition.map((section) => rowId(section.chapter, section.section)), excerpts, info.slug);
     const greek = kept ? edition.filter((section) => kept.has(rowId(section.chapter, section.section))) : edition;
-    const translation = (collection.parseEnglish ?? parseEnglish)(await read(files.english), book, `${info.abbr} (English)`);
+    const texts = await Promise.all([files.english].flat().map(read));
+    const translation = collection.parseEnglish
+      ? collection.parseEnglish(texts, book, `${info.abbr} (English)`)
+      : parseEnglish(texts.join(""), book, `${info.abbr} (English)`);
     const english = pairEnglish(kept ? translation.filter((section) => kept.has(rowId(section.chapter, section.section))) : translation,
       greek, (s) => citeOf(rowId(s.chapter, s.section)), annotation, used);
     const tokens = (await tokensOf(files.glaux)).filter((token) => {

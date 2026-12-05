@@ -7,6 +7,8 @@ import { SOURCES as ANNA } from "./anna/sources";
 import * as aristotle from "./aristotle/build";
 import { SOURCES as ARISTOTLE } from "./aristotle/sources";
 import type { CollectionBuild } from "./common";
+import * as diodorus from "./diodorus/build";
+import { SOURCES as DIODORUS } from "./diodorus/sources";
 import * as epictetus from "./epictetus/build";
 import { SOURCES as EPICTETUS } from "./epictetus/sources";
 import * as euripides from "./euripides/build";
@@ -69,6 +71,7 @@ export const COLLECTIONS: readonly CollectionSource[] = [
   { id: "plato", sources: PLATO, lemmas: plato.lemmas, build: plato.build },
   { id: "aristotle", sources: ARISTOTLE, lemmas: aristotle.lemmas, build: aristotle.build },
   { id: "theocritus", sources: THEOCRITUS, lemmas: theocritus.lemmas, build: theocritus.build },
+  { id: "diodorus", sources: DIODORUS, lemmas: diodorus.lemmas, build: diodorus.build },
   { id: "josephus", sources: JOSEPHUS, lemmas: josephus.lemmas, build: josephus.build },
   { id: "plutarch", sources: PLUTARCH, lemmas: plutarch.lemmas, build: plutarch.build },
   { id: "epictetus", sources: EPICTETUS, lemmas: epictetus.lemmas, build: epictetus.build },

@@ -17,7 +17,7 @@ Each work is a new collection under `corpora/greek/`, in the *History & Biograph
 | Order | Work | Greek | English | GLAUx | Size |
 |---|---|---|---|---|---|
 | 1 | Josephus, *Against Apion* I, with Manetho on the Hyksos and the Exodus (I.73–105, 227–287) | Niese (1889), `tlg0526.tlg003.perseus-grc2` | Whiston, `perseus-eng2` | `0526-003`, tagger only | done: all of Book I, 11,735 words in 320 sections |
-| 2 | Diodorus I.10–98: Egypt | Vogel (Teubner, 1888), `tlg0060.tlg001.perseus-grc5` (Books 1–5) | Oldfather, Loeb vol. I (1933), on [LacusCurtius](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/1A*.html), pages `1A`–`1D` | `0060-001` | 32,016 words; all of Book I is 34,984 (723 sections; GLAUx has 722) |
+| 2 | Diodorus I.10–98: Egypt | Vogel (Teubner, 1888), `tlg0060.tlg001.perseus-grc5` (Books 1–5) | Oldfather, Loeb vol. I (1933), on [LacusCurtius](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/1A*.html), pages `1A`–`1D` | `0060-001` | done: 28,629 words in 665 sections |
 | 3 | Plutarch, *On Isis and Osiris* | Bernardakis (1889), `tlg0007.tlg089.perseus-grc2` | Babbitt, Loeb (1936), `perseus-eng3` | `0007-089`, tagger only | 18,149 words in 80 sections |
 | 4 | Strabo XVII.1: Alexandria and the Nile | Meineke (1877), `tlg0099.tlg001.perseus-grc2` | Hamilton and Falconer (1854–1857), `perseus-eng4` | `0099-001` | 14,068 words; all of Book XVII is 21,827 |
 | 5 | Philo, *Against Flaccus*: Alexandria in 38 CE | Cohn and Reiter, First1KGreek `tlg0018.tlg030.1st1K-grc1` | Yonge (1854–1855), `1st1K-eng1` | `0018-030`, tagger only | 18,783 words |
@@ -30,11 +30,13 @@ Whiston's English comes in 35 blocks, each under the Niese section where his cha
 
 Book II stays in the backlog. Its sections 51–113 survive only in an old Latin translation, which Perseus prints in place of the Greek.
 
-### Diodorus
+### Diodorus: done
 
-Perseus has no English for Books 1–5. Oldfather's pages carry `chapter.section` anchors (`NAME="2.4"`) that match the Greek. They are public domain under LacusCurtius's one-asterisk rule, and need a `parseEnglish` for the HTML (`ProseCollection.parseEnglish`).
+Chapters 10–98 of Book I are in the reader as `corpora/greek/diodorus`. Chapters 1–9, the general preface, are left out with `ProseWork.excerpts`.
 
-Oldfather printed his own text on Vogel's basis, so check section boundaries where the two differ. Chapters 1–9 are the general preface. A prose work can now print only part of its book (`ProseWork.excerpts`), so chapters 10–98 alone need no new code.
+Perseus has no English for Books 1–5, so the English is Oldfather's, from the four LacusCurtius pages. A work's English may now span several files, which the collection's `parseEnglish` receives in order (`diodorus/oldfather.ts`). Oldfather's `chapter.section` anchors match Vogel's sections one for one from 1.2 on; his notes become the translator's notes, and Thayer's own notes are dropped.
+
+Vogel's table of contents (chapter `arg`) is skipped. The Perseus text needed five small repairs (stray bars, a line-end hyphen, two run-together words, a misprint), and GLAUx a dozen lemma fixes.
 
 ### Plutarch and Strabo
 
