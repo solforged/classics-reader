@@ -12,6 +12,7 @@ import {
   hasCollectionPages,
   isReaderInstalled,
   isWorkInstalled,
+  requestPersistentStorage,
   syncInstalled,
 } from "./state";
 import { type CommitOptions, type ManuscriptSpec, StaleRoute, type ViewHost } from "./view-host";
@@ -217,6 +218,8 @@ async function main(): Promise<void> {
   const [boot] = await Promise.all([db.call("boot"), cached ? null : appState.catalogSettled]);
   appState.bootInfo = boot;
   syncInstalled(boot.installed);
+  // Returning readers already keep texts and learner data here; new ones are asked when they first download.
+  if (boot.installed.length) requestPersistentStorage();
 
   window.addEventListener("hashchange", () => void renderRoute());
   await renderRoute();

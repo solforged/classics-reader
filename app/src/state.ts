@@ -55,6 +55,15 @@ export function savedLabel(): "Offline" | "Downloaded" {
   return appState.bootInfo?.storageMode === "memory" ? "Downloaded" : "Offline";
 }
 
+/**
+ * Asks the browser to exempt OPFS (packs and user.db) from eviction. Chromium and Safari decide silently;
+ * Firefox asks once and remembers the answer.
+ */
+export function requestPersistentStorage(): void {
+  if (appState.bootInfo.storageMode !== "opfs") return;
+  void navigator.storage.persisted().then((persisted) => persisted || navigator.storage.persist());
+}
+
 export function isCollectionInstalled(readerId: string, collectionId: string): boolean {
   const rec = getInstalledPack(`corpus-${readerId}.db`);
   if (!rec) return false;
@@ -226,6 +235,7 @@ export async function installReaderPack(
       ...(options?.onlyInstalled ? { onlyInstalled: true } : {}),
     });
     syncInstalled(installed);
+    requestPersistentStorage();
     return true;
   } catch (err) {
     toast(`Download failed: ${err instanceof Error ? err.message : String(err)}`);
@@ -255,6 +265,7 @@ export async function installCollectionPack(
       packsBaseUrl: PACKS_BASE,
     });
     syncInstalled(installed);
+    requestPersistentStorage();
     return true;
   } catch (err) {
     toast(`Download failed: ${err instanceof Error ? err.message : String(err)}`);
