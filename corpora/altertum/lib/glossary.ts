@@ -23483,6 +23483,11 @@ export const GLOSSARY: readonly GlossaryItem[] = [
     gloss: "Aristobulus of Cassandreia, who served Alexander as engineer and wrote a history of his campaigns",
   },
   {
+    head: "Aristobul",
+    pos: "proper noun",
+    gloss: "Aristobulus of Cassandreia (short form in Droysen’s citations of his fragments), Alexander’s engineer and historian",
+  },
+  {
     head: "Assakenerland",
     pos: "noun",
     gloss: "the land of the Assacenians",
@@ -26551,5 +26556,1890 @@ export const GLOSSARY: readonly GlossaryItem[] = [
     head: "Mückenschwärmen",
     pos: "noun, plural",
     gloss: "swarms of mosquitoes",
+  },
+  {
+    head: "Kleitarchos",
+    pos: "proper noun",
+    gloss: "Cleitarchus of Alexandria (fl. c. 310–290 BC), son of the historian Dinon, whose lively, rhetorical history of Alexander became the core of the ‘vulgate’ tradition (Diodorus XVII, Curtius, Justin)",
+  },
+  {
+    head: "Ideler",
+    pos: "proper noun",
+    gloss: "Christian Ludwig Ideler (1766–1846), Berlin astronomer and chronologist, author of the Handbuch der mathematischen und technischen Chronologie, whose calendar tables Droysen relies on",
+  },
+  {
+    head: "Antikles",
+    pos: "proper noun",
+    gloss: "Antikles (Anticlides) of Athens, Hellenistic writer of Nostoi and a work on Alexander, cited by Plutarch and Athenaeus; here the source for the date of Alexander’s death",
+  },
+  {
+    head: "Dios",
+    pos: "proper noun",
+    gloss: "Dios, the first month of the Macedonian calendar (autumn, c. October–November), the Macedonian counterpart of Attic Pyanopsion or Boedromion",
+  },
+  {
+    head: "Hegesias",
+    pos: "proper noun",
+    gloss: "Hegesias of Magnesia (3rd c. BC), Asianic orator and historian of Alexander, known for his mannered, rhythmical style; here taken as an early source for Alexander’s chronology",
+  },
+  {
+    head: "Eusebios",
+    pos: "proper noun",
+    gloss: "Eusebius of Caesarea (c. 260–340 AD), church historian and chronographer; his Chronicle (preserved in Armenian and in Jerome’s Latin) transmits king-lists and Olympiad dates drawn from Hellenistic authors",
+  },
+  {
+    head: "Archippos",
+    pos: "proper noun",
+    gloss: "Archippus, Athenian archon of 321/0 BC, the year after Alexander’s death",
+  },
+  {
+    head: "Aristophon",
+    pos: "proper noun",
+    gloss: "Aristophon, Athenian archon of 330/29 BC (Olympiad 112,3), the year of Gaugamela’s aftermath and Darius’ death",
+  },
+  {
+    head: "Curt",
+    pos: "abbreviation",
+    gloss: "Curtius, i.e. Quintus Curtius Rufus, Roman author of the Historiae Alexandri Magni (1st c. AD)",
+  },
+  {
+    head: "Strabo",
+    pos: "proper noun",
+    gloss: "Strabo (c. 64 BC–c. 24 AD), geographer of Amaseia, author of the Geography, cited for Alexander’s campaigns and for earlier historians",
+  },
+  {
+    head: "Kephisodoros",
+    pos: "proper noun",
+    gloss: "Kephisodoros, Athenian archon of 323/2 BC (Olympiad 114,2), the year of Alexander’s death",
+  },
+  {
+    head: "Pleiaden",
+    pos: "proper noun, plural",
+    gloss: "the Pleiades, the star cluster whose heliacal rising and setting marked the sailing and farming seasons and so helped fix dates in the ancient calendar",
+  },
+  {
+    head: "Pseudo",
+    pos: "word",
+    gloss: "pseudo-, ‘false’, the prefix of spurious authors’ names (Pseudo-Kallisthenes, author of the Alexander Romance)",
+  },
+  {
+    head: "Poteidaia",
+    pos: "proper noun",
+    gloss: "Potidaea, Corinthian colony on Pallene (Chalkidike), taken by Philip II in 356 BC, the day the news came of the birth of Alexander",
+  },
+  {
+    head: "Timokleia",
+    pos: "proper noun",
+    gloss: "Timoclea, noble Theban woman who, after the sack of Thebes in 335 BC, killed a Thracian officer and was spared by Alexander (Plutarch)",
+  },
+  {
+    head: "Chremes",
+    pos: "proper noun",
+    gloss: "Chremes, Athenian archon of 326/5 BC (Olympiad 113,3)",
+  },
+  {
+    head: "Macedones",
+    pos: "proper noun, plural",
+    gloss: "Latin: the Macedonians",
+  },
+  {
+    head: "Neaichmos",
+    pos: "proper noun",
+    gloss: "Neaichmos, Athenian archon of 320/19 BC (Olympiad 114,4)",
+  },
+  {
+    head: "Plin",
+    pos: "abbreviation",
+    gloss: "Pliny, i.e. Pliny the Elder (23/4–79 AD), author of the Natural History, cited for Alexander’s expeditions and distances",
+  },
+  {
+    head: "regni",
+    pos: "noun",
+    gloss: "Latin: of the kingdom, of rule (genitive of regnum)",
+  },
+  {
+    head: "Theopomp",
+    pos: "proper noun",
+    gloss: "Theopompus of Chios (b. c. 378 BC), historian of Philip II (Philippica) and the Hellenica; Droysen’s source for Greek and Macedonian affairs of the mid-4th century",
+  },
+  {
+    head: "Aelian",
+    pos: "proper noun",
+    gloss: "Claudius Aelianus (c. 175–235 AD), Roman writer in Greek, author of the Varia Historia, cited for anecdotes about Alexander",
+  },
+  {
+    head: "Anaximenes",
+    pos: "proper noun",
+    gloss: "Anaximenes of Lampsacus (c. 380–320 BC), rhetorician and historian, teacher of Alexander and author of Hellenica and Philippica; also credited with the Rhetoric to Alexander",
+  },
+  {
+    head: "Antipater",
+    pos: "proper noun",
+    gloss: "Antipater (c. 397–319 BC), Macedonian general, Philip’s and Alexander’s regent in Macedonia; the Latin form of Antipatros",
+  },
+  {
+    head: "Eratosthenes",
+    pos: "proper noun",
+    gloss: "Eratosthenes of Cyrene (c. 276–194 BC), librarian at Alexandria, mathematician, geographer and founder of scientific chronology (Chronographiai, Olympionikai), source of dated king-lists",
+  },
+  {
+    head: "Kallippos",
+    pos: "proper noun",
+    gloss: "Callippus of Cyzicus (b. c. 370 BC), astronomer who improved Meton’s 19-year cycle by a 76-year cycle (Callippic cycle, from 330 BC)",
+  },
+  {
+    head: "Plut",
+    pos: "abbreviation",
+    gloss: "Plutarch, i.e. Plutarch of Chaeronea (c. 46–120 AD), author of the Life of Alexander and the Moralia",
+  },
+  {
+    head: "annum",
+    pos: "noun",
+    gloss: "Latin: year (accusative of annus)",
+  },
+  {
+    head: "Acad",
+    pos: "abbreviation",
+    gloss: "Academy, abbreviation in citations (Abhandlungen der Akademie; Berlin Academy)",
+  },
+  {
+    head: "Artemisios",
+    pos: "proper noun",
+    gloss: "Artemisios, the Macedonian month corresponding to Attic Munychion–Thargelion (spring); in Macedonian reckoning the ninth or tenth month of the year",
+  },
+  {
+    head: "Asiae",
+    pos: "proper noun",
+    gloss: "Latin: of Asia",
+  },
+  {
+    head: "Asianis",
+    pos: "proper noun, plural",
+    gloss: "Latin: the Asians, to the inhabitants of Asia (ablative/dative of Asiani)",
+  },
+  {
+    head: "Euainetos",
+    pos: "proper noun",
+    gloss: "Euainetos, Athenian archon of 335/4 BC (Olympiad 111,2), the year of Philip’s murder’s aftermath and the destruction of Thebes",
+  },
+  {
+    head: "Europae",
+    pos: "proper noun",
+    gloss: "Latin: of Europe",
+  },
+  {
+    head: "Euthykritos",
+    pos: "proper noun",
+    gloss: "Euthykritos, Athenian archon (c. 328/7 BC, Olympiad 113,1)",
+  },
+  {
+    head: "Hieromnemon",
+    pos: "noun",
+    gloss: "hieromnemon, delegate sent by a member state to the Amphictyonic Council at Delphi, who prepared its business; also used as a dating formula in Delphic inscriptions",
+  },
+  {
+    head: "Hieronymos",
+    pos: "proper noun",
+    gloss: "Hieronymus of Cardia (c. 364–260 BC), soldier and historian of the Diadochi, source of Diodorus XVIII–XX and Plutarch’s Eumenes and Demetrius",
+  },
+  {
+    head: "Iunio",
+    pos: "proper noun",
+    gloss: "Latin: in June (ablative of Iunius)",
+  },
+  {
+    head: "Kephisophon",
+    pos: "proper noun",
+    gloss: "Kephisophon, Athenian archon of 329/8 BC (Olympiad 112,4)",
+  },
+  {
+    head: "Ktesikles",
+    pos: "proper noun",
+    gloss: "Ktesikles, Athenian archon of 334/3 BC (Olympiad 111,3)",
+  },
+  {
+    head: "Livius",
+    pos: "proper noun",
+    gloss: "Titus Livius, Livy (59 BC–17 AD), Roman historian whose digression on Alexander (IX 17–19) is cited",
+  },
+  {
+    head: "Nora",
+    pos: "proper noun",
+    gloss: "Nora, fortress in Cappadocia where Eumenes held out in 320–319 BC against Antigonus",
+  },
+  {
+    head: "Sosikles",
+    pos: "proper noun",
+    gloss: "Sosikles, Athenian archon of 340/39 BC (Olympiad 110,1)",
+  },
+  {
+    head: "ejus",
+    pos: "pronoun",
+    gloss: "Latin: of him, of her, of it (genitive of is, ‘eius’)",
+  },
+  {
+    head: "eorum",
+    pos: "pronoun",
+    gloss: "Latin: of them (genitive plural of is)",
+  },
+  {
+    head: "memoriae",
+    pos: "noun",
+    gloss: "Latin: of memory, of recollection; of the record (genitive/dative of memoria)",
+  },
+  {
+    head: "mense",
+    pos: "noun",
+    gloss: "Latin: in the month (ablative of mensis)",
+  },
+  {
+    head: "nonum",
+    pos: "numeral",
+    gloss: "Latin: ninth (accusative of nonus)",
+  },
+  {
+    head: "octavum",
+    pos: "numeral",
+    gloss: "Latin: eighth (accusative of octavus)",
+  },
+  {
+    head: "vigesimum",
+    pos: "numeral",
+    gloss: "Latin: twentieth (accusative of vicesimus)",
+  },
+  {
+    head: "Aithiopien",
+    pos: "proper noun",
+    gloss: "Ethiopia, the land of the Aithiopes, south of Egypt; in Greek geography the extremity of the inhabited world",
+  },
+  {
+    head: "Istros",
+    pos: "proper noun",
+    gloss: "Istros, Callimachean pupil and Atthidographer from Cyrene (3rd c. BC), author of historical works on Attica and Egypt",
+  },
+  {
+    head: "Phalereer",
+    pos: "proper noun",
+    gloss: "Phalerian, citizen of the Attic deme Phaleron; here Demetrius of Phaleron (c. 350–280 BC), Peripatetic statesman and writer",
+  },
+  {
+    head: "Polyaen",
+    pos: "abbreviation",
+    gloss: "Polyaenus, Macedonian rhetor (2nd c. AD), author of the Strategemata, a collection of military stratagems",
+  },
+  {
+    head: "Strabos",
+    pos: "proper noun",
+    gloss: "Strabo’s (genitive), see Strabo",
+  },
+  {
+    head: "ante",
+    pos: "preposition",
+    gloss: "Latin: before",
+  },
+  {
+    head: "suo",
+    pos: "pronoun",
+    gloss: "Latin: his own, its own (ablative/dative of suus)",
+  },
+  {
+    head: "suos",
+    pos: "pronoun",
+    gloss: "Latin: his own, their own (accusative plural of suus)",
+  },
+  {
+    head: "Alexandri",
+    pos: "proper noun",
+    gloss: "Latin: of Alexander (genitive)",
+  },
+  {
+    head: "Alexandrum",
+    pos: "proper noun",
+    gloss: "Latin: Alexander (accusative)",
+  },
+  {
+    head: "Anaxikrates",
+    pos: "proper noun",
+    gloss: "Anaxikrates, Athenian archon of 307/6 BC (Olympiad 118,2)",
+  },
+  {
+    head: "Charinos",
+    pos: "proper noun",
+    gloss: "Charinos, Athenian archon of 308/7 BC (Olympiad 117,4)",
+  },
+  {
+    head: "Cincius",
+    pos: "proper noun",
+    gloss: "Lucius Cincius Alimentus, Roman annalist (late 3rd c. BC) and praetor 210 BC, early Roman historian; also the antiquarian Cincius",
+  },
+  {
+    head: "Demokleides",
+    pos: "proper noun",
+    gloss: "Demokleides, Athenian archon of 305/4 BC (Olympiad 119,1)",
+  },
+  {
+    head: "Diog",
+    pos: "abbreviation",
+    gloss: "Diogenes Laertius, author of the Lives of the Philosophers (3rd c. AD), in citations",
+  },
+  {
+    head: "Duris",
+    pos: "proper noun",
+    gloss: "Duris of Samos (c. 340–c. 270 BC), historian and tyrant of Samos, pupil of Theophrastus; author of a Macedonian history and a life of Agathocles, a source Droysen weighs against Kleitarchos",
+  },
+  {
+    head: "Epiri",
+    pos: "proper noun",
+    gloss: "Latin: of Epirus",
+  },
+  {
+    head: "Euxenippos",
+    pos: "proper noun",
+    gloss: "Euxenippus, Athenian orator tried in 324 BC (speech of Hypereides); here also a name in the archon lists",
+  },
+  {
+    head: "Graecos",
+    pos: "proper noun, plural",
+    gloss: "Latin: the Greeks (accusative)",
+  },
+  {
+    head: "Hesych.",
+    pos: "abbreviation",
+    gloss: "Hesychius of Alexandria, 5th–6th-c. AD lexicographer, whose glossary preserves rare words and month names",
+  },
+  {
+    head: "Illyrios",
+    pos: "proper noun",
+    gloss: "Latin/Greek: the Illyrian, Illyrians (accusative)",
+  },
+  {
+    head: "Ipsos",
+    pos: "proper noun",
+    gloss: "Ipsus, Phrygian town where Antigonus Monophthalmus was defeated and killed by Seleucus and Lysimachus in 301 BC",
+  },
+  {
+    head: "Koroibos",
+    pos: "proper noun",
+    gloss: "Koroibos of Elis, first Olympic victor recorded (776 BC), the traditional starting-point of Olympiad reckoning",
+  },
+  {
+    head: "Leostratos",
+    pos: "proper noun",
+    gloss: "Leostratos, Athenian archon of 303/2 BC (Olympiad 118,4)",
+  },
+  {
+    head: "Meton",
+    pos: "proper noun",
+    gloss: "Meton of Athens (fl. 432 BC), astronomer who introduced the 19-year luni-solar cycle (Metonic cycle) into the Athenian calendar",
+  },
+  {
+    head: "Mommsens",
+    pos: "proper noun",
+    gloss: "Mommsen’s (genitive), see Mommsen; Theodor Mommsen’s Chronologie (1858) treated the Attic and Macedonian calendars",
+  },
+  {
+    head: "Niketes",
+    pos: "proper noun",
+    gloss: "Niketes, Athenian archon of 332/1 BC (Olympiad 112,1)",
+  },
+  {
+    head: "Nikodoros",
+    pos: "proper noun",
+    gloss: "Nikodoros, Athenian archon of 314/3 BC (Olympiad 117,2)",
+  },
+  {
+    head: "Nikokrates",
+    pos: "proper noun",
+    gloss: "Nikokrates, Athenian archon of 333/2 BC (Olympiad 111,4)",
+  },
+  {
+    head: "Onesikrit",
+    pos: "proper noun",
+    gloss: "Onesikritos of Astypalaia (4th c. BC), Cynic philosopher, pilot of Alexander’s fleet and author of a romanticizing life of Alexander",
+  },
+  {
+    head: "Patrokles",
+    pos: "proper noun",
+    gloss: "Patrokles, Macedonian general and geographer (fl. 312–281 BC), admiral of Seleucus and Antiochus, explorer of the Caspian Sea",
+  },
+  {
+    head: "Pherekles",
+    pos: "proper noun",
+    gloss: "Pherekles, Athenian archon of 304/3 BC (Olympiad 119,1)",
+  },
+  {
+    head: "Philippo",
+    pos: "proper noun",
+    gloss: "Latin: to Philip (ablative/dative of Philippus)",
+  },
+  {
+    head: "Phrynichos",
+    pos: "proper noun",
+    gloss: "Phrynichos, Athenian archon of 337/6 BC (Olympiad 110,4), the year of the League of Corinth",
+  },
+  {
+    head: "Polykleitos",
+    pos: "proper noun",
+    gloss: "Polykleitos of Larissa (4th c. BC), historian of Alexander, whose lost work is cited by Strabo and Athenaeus",
+  },
+  {
+    head: "Polyän",
+    pos: "proper noun",
+    gloss: "Polyaenus, author of the Strategemata (2nd c. AD), cited for stratagems of Alexander",
+  },
+  {
+    head: "Poseideon",
+    pos: "proper noun",
+    gloss: "Poseideon, sixth month of the Attic calendar (c. December–January); in Macedonian reckoning the month of Dios",
+  },
+  {
+    head: "Pythodelos",
+    pos: "proper noun",
+    gloss: "Pythodelos, Athenian archon of 336/5 BC (Olympiad 111,1), the year of Philip’s death and Alexander’s accession",
+  },
+  {
+    head: "Quinctilian",
+    pos: "proper noun",
+    gloss: "Quintilian, Marcus Fabius Quintilianus (c. 35–100 AD), Roman rhetorician, author of the Institutio oratoria, cited for Alexander anecdotes",
+  },
+  {
+    head: "Regis",
+    pos: "noun",
+    gloss: "Latin: of the king (genitive of rex)",
+  },
+  {
+    head: "Stilpon",
+    pos: "proper noun",
+    gloss: "Stilpon of Megara (c. 360–280 BC), Megarian philosopher, teacher of Zeno of Citium",
+  },
+  {
+    head: "Theophrastos",
+    pos: "proper noun",
+    gloss: "Theophrastus of Eresos (c. 371–287 BC), successor of Aristotle at the Lyceum, who dealt with weather signs, plants and calendar matters",
+  },
+  {
+    head: "Thracas",
+    pos: "proper noun, plural",
+    gloss: "Latin: the Thracians (accusative)",
+  },
+  {
+    head: "Triparadeisos",
+    pos: "proper noun",
+    gloss: "Triparadeisus, Syrian place where the generals divided the satrapies afresh in 321 BC after Perdiccas’ death",
+  },
+  {
+    head: "Trogus",
+    pos: "proper noun",
+    gloss: "Pompeius Trogus, Roman historian (1st c. BC), author of the Historiae Philippicae, the lost world history epitomized by Justin",
+  },
+  {
+    head: "Valerius",
+    pos: "proper noun",
+    gloss: "Valerius, Roman name; here Valerius Maximus (1st c. AD), compiler of memorable deeds and sayings, or Valerius Antias, annalist",
+  },
+  {
+    head: "accepi",
+    pos: "verb",
+    gloss: "Latin: I have received, I have learned (perfect of accipere)",
+  },
+  {
+    head: "aetatis",
+    pos: "noun",
+    gloss: "Latin: of the age, of life (genitive of aetas)",
+  },
+  {
+    head: "bellorum",
+    pos: "noun",
+    gloss: "Latin: of wars (genitive plural of bellum)",
+  },
+  {
+    head: "enim",
+    pos: "conjunction",
+    gloss: "Latin: for, indeed",
+  },
+  {
+    head: "eo",
+    pos: "pronoun",
+    gloss: "Latin: to that place, thither; by that",
+  },
+  {
+    head: "fides",
+    pos: "noun",
+    gloss: "Latin: faith, trust, credibility; here reliability of a source",
+  },
+  {
+    head: "fore",
+    pos: "verb",
+    gloss: "Latin: that (something) will be (future infinitive of esse)",
+  },
+  {
+    head: "gloriae",
+    pos: "noun",
+    gloss: "Latin: of glory, to glory (genitive/dative of gloria)",
+  },
+  {
+    head: "mei",
+    pos: "pronoun",
+    gloss: "Latin: of me; my (genitive plural of meus)",
+  },
+  {
+    head: "modo",
+    pos: "adverb",
+    gloss: "Latin: only, just now; (by) a measure",
+  },
+  {
+    head: "nitentes",
+    pos: "verb",
+    gloss: "Latin: striving, supporting themselves (participle of niti)",
+  },
+  {
+    head: "nostra",
+    pos: "pronoun",
+    gloss: "Latin: our (neuter plural of noster)",
+  },
+  {
+    head: "proditum",
+    pos: "verb",
+    gloss: "Latin: handed down, recorded (participle of prodere)",
+  },
+  {
+    head: "regionis",
+    pos: "noun",
+    gloss: "Latin: of the region (genitive of regio)",
+  },
+  {
+    head: "scriptoribus",
+    pos: "noun, plural",
+    gloss: "Latin: to or by the writers, authors (dative/ablative of scriptor)",
+  },
+  {
+    head: "septimo",
+    pos: "numeral",
+    gloss: "Latin: seventh (ablative/dative of septimus)",
+  },
+  {
+    head: "summa",
+    pos: "noun",
+    gloss: "Latin: the sum, the total; highest",
+  },
+  {
+    head: "tunc",
+    pos: "adverb",
+    gloss: "Latin: then, at that time",
+  },
+  {
+    head: "utriusque",
+    pos: "pronoun",
+    gloss: "Latin: of each of the two, of both",
+  },
+  {
+    head: "victae",
+    pos: "verb",
+    gloss: "Latin: of the conquered (feminine, genitive/dative of victus)",
+  },
+  {
+    head: "victor",
+    pos: "noun",
+    gloss: "Latin: victor, conqueror",
+  },
+  {
+    head: "Zariadres",
+    pos: "proper noun",
+    gloss: "Zariadres, Armenian prince in the romance of Zariadres and Odatis, told by Chares of Mytilene, Alexander’s court chamberlain",
+  },
+  {
+    head: "Odatis",
+    pos: "proper noun",
+    gloss: "Odatis, daughter of a Caspian or Bactrian king, heroine of the love story of Zariadres and Odatis told by Chares",
+  },
+  {
+    head: "Pythia",
+    pos: "proper noun",
+    gloss: "the Pythia, priestess of Apollo at Delphi who delivered oracles",
+  },
+  {
+    head: "Sikyon",
+    pos: "proper noun",
+    gloss: "Sicyon, Peloponnesian city near Corinth, home of the painter Apelles and the sculptor Lysippus",
+  },
+  {
+    head: "Ariarathes",
+    pos: "proper noun",
+    gloss: "Ariarathes, name of the kings of Cappadocia; Ariarathes I held the kingdom against Perdiccas, who defeated and crucified him in 322 BC",
+  },
+  {
+    head: "Didymos",
+    pos: "proper noun",
+    gloss: "Didymus of Alexandria (1st c. BC), Alexandrian grammarian, ‘Chalkenteros’, whose commentaries are a source for Demosthenes’ scholia and for chronological notes",
+  },
+  {
+    head: "Indos",
+    pos: "proper noun",
+    gloss: "Latin/Greek: the Indians; the river Indus (accusative)",
+  },
+  {
+    head: "Isaurier",
+    pos: "proper noun, plural",
+    gloss: "Isaurians, mountain people of southern Asia Minor, unconquered by the Macedonians",
+  },
+  {
+    head: "Kleinphrygien",
+    pos: "proper noun",
+    gloss: "Lesser Phrygia, the Hellespontine province of Phrygia, Alexander’s first satrapy in Asia",
+  },
+  {
+    head: "Nikias",
+    pos: "proper noun",
+    gloss: "Nicias, Athenian general (d. 413 BC); also a name in the archon lists",
+  },
+  {
+    head: "Ovids",
+    pos: "proper noun",
+    gloss: "Ovid’s (genitive), see Ovid; Publius Ovidius Naso (43 BC–17 AD), Roman poet, cited for the Metamorphoses and Fasti",
+  },
+  {
+    head: "Ptolemaeus",
+    pos: "proper noun",
+    gloss: "Latin: Ptolemy; here Claudius Ptolemaeus (2nd c. AD), astronomer, author of the Almagest, whose Canon of Kings transmits the Hellenistic regnal years",
+  },
+  {
+    head: "custos",
+    pos: "noun",
+    gloss: "Latin: guard, keeper",
+  },
+  {
+    head: "solis",
+    pos: "noun",
+    gloss: "Latin: of the sun (genitive of sol)",
+  },
+  {
+    head: "suis",
+    pos: "pronoun",
+    gloss: "Latin: to his own (dative/ablative plural of suus)",
+  },
+  {
+    head: "terminos",
+    pos: "noun, plural",
+    gloss: "Latin: boundaries, limits (accusative plural of terminus)",
+  },
+  {
+    head: "vitae",
+    pos: "noun",
+    gloss: "Latin: of life (genitive of vita)",
+  },
+  {
+    head: "Aegypto",
+    pos: "proper noun",
+    gloss: "Latin: in Egypt (ablative)",
+  },
+  {
+    head: "Aegyptum",
+    pos: "proper noun",
+    gloss: "Latin: Egypt (accusative)",
+  },
+  {
+    head: "Aeschin",
+    pos: "abbreviation",
+    gloss: "Aeschines (c. 390–315 BC), Athenian orator, rival of Demosthenes",
+  },
+  {
+    head: "Agrammes",
+    pos: "proper noun",
+    gloss: "Agrammes, last Nanda king of Magadha on the Ganges, whose army of 200,000 foot and 80,000 horse deterred the Macedonians at the Hyphasis (Curtius, Diodorus)",
+  },
+  {
+    head: "Aiakides",
+    pos: "proper noun",
+    gloss: "Aeacides, descendant of Aeacus; here Pyrrhus of Epirus, or the Molossian royal house claiming Achilles’ descent",
+  },
+  {
+    head: "Akrotatos",
+    pos: "proper noun",
+    gloss: "Akrotatos, Spartan prince, son of Areus I, killed 265 BC; name common in the Spartan royal house",
+  },
+  {
+    head: "Alexandriae",
+    pos: "proper noun",
+    gloss: "Latin: of Alexandria (genitive/locative)",
+  },
+  {
+    head: "Alexandriam",
+    pos: "proper noun",
+    gloss: "Latin: Alexandria (accusative)",
+  },
+  {
+    head: "Alexandro",
+    pos: "proper noun",
+    gloss: "Latin: to Alexander (dative/ablative)",
+  },
+  {
+    head: "Alexandrumque",
+    pos: "proper noun",
+    gloss: "Latin: and Alexander (accusative)",
+  },
+  {
+    head: "Almagest",
+    pos: "proper noun",
+    gloss: "the Almagest, Ptolemy’s astronomical handbook (2nd c. AD, Arabic title), including the Canon of Kings for Babylonian and Egyptian chronology",
+  },
+  {
+    head: "Amazonen",
+    pos: "proper noun, plural",
+    gloss: "Amazons, the legendary warrior women; Alexander’s ‘meeting’ with their queen Thalestris was told by Kleitarchos and disputed by Arrian",
+  },
+  {
+    head: "Ammone",
+    pos: "proper noun",
+    gloss: "Latin: from or in Ammon (ablative of Ammon, the Libyan oasis god, whom Alexander consulted in 331 BC)",
+  },
+  {
+    head: "Antandros",
+    pos: "proper noun",
+    gloss: "Antandrus, town on the Gulf of Adramyttium in the Troad, with a harbour used by the Persian fleet",
+  },
+  {
+    head: "Antipatri",
+    pos: "proper noun",
+    gloss: "Latin: of Antipater (genitive)",
+  },
+  {
+    head: "Apellaios",
+    pos: "proper noun",
+    gloss: "Apellaios, a Macedonian month, the Doric Apellaios (c. November–December), month of Delphic Apollo festivals",
+  },
+  {
+    head: "Arachosiens",
+    pos: "proper noun",
+    gloss: "Arachosia, the Persian satrapy around Kandahar in eastern Iran, between Drangiane and the Indus",
+  },
+  {
+    head: "Aristob",
+    pos: "abbreviation",
+    gloss: "Aristobulus of Cassandreia (c. 375–after 301 BC), who joined Alexander’s campaign and wrote a history of it, one of Arrian’s main sources",
+  },
+  {
+    head: "Aristotelem",
+    pos: "proper noun",
+    gloss: "Latin: Aristotle (accusative)",
+  },
+  {
+    head: "Artemision",
+    pos: "proper noun",
+    gloss: "Artemision, a month in some Greek calendars (Artemisios), also the temple of Artemis at Ephesus and the cape in Euboea",
+  },
+  {
+    head: "Asiam",
+    pos: "proper noun",
+    gloss: "Latin: Asia (accusative)",
+  },
+  {
+    head: "Athmoneer",
+    pos: "proper noun",
+    gloss: "Athmoneus, citizen of the Attic deme Athmonon (Athmonia)",
+  },
+  {
+    head: "Attalier",
+    pos: "proper noun",
+    gloss: "Attalids, the dynasty of Pergamon (Attalus I–III), here Attalus’ followers",
+  },
+  {
+    head: "Audynaios",
+    pos: "proper noun",
+    gloss: "Audynaios, the Macedonian month corresponding to Attic Poseideon–Gamelion (c. December–January)",
+  },
+  {
+    head: "Babylona",
+    pos: "proper noun",
+    gloss: "Latin: Babylon (accusative)",
+  },
+  {
+    head: "Bactra",
+    pos: "proper noun",
+    gloss: "Latin: Bactra, capital of Bactria (modern Balkh), where Alexander wintered in 329/8 BC",
+  },
+  {
+    head: "Baeton",
+    pos: "proper noun",
+    gloss: "Baiton, the surveyor (bematist) of Alexander, who measured the marches of the army; author of the Stathmoi",
+  },
+  {
+    head: "Bentleys",
+    pos: "proper noun",
+    gloss: "Bentley’s (genitive); Richard Bentley (1662–1742), English classical scholar, author of the Dissertation on the Epistles of Phalaris",
+  },
+  {
+    head: "Bolanpässe",
+    pos: "noun",
+    gloss: "the Bolan Pass, mountain pass in Baluchistan through which Alexander’s army may have marched",
+  },
+  {
+    head: "Camillus",
+    pos: "proper noun",
+    gloss: "Marcus Furius Camillus, Roman dictator (c. 446–365 BC), who took Veii, then ‘second founder of Rome’",
+  },
+  {
+    head: "Canon",
+    pos: "noun",
+    gloss: "canon, list; here Ptolemy’s royal canon of kings, a list of kings’ regnal years used by chronologers",
+  },
+  {
+    head: "Chairondas",
+    pos: "proper noun",
+    gloss: "Chairondas, Athenian archon of 338/7 BC (Olympiad 110,3), the year of Chaeronea",
+  },
+  {
+    head: "Choirilos",
+    pos: "proper noun",
+    gloss: "Choerilus of Iasus, epic poet in Alexander’s train, whom Alexander is said to have paid by the line",
+  },
+  {
+    head: "Clitarchi",
+    pos: "proper noun",
+    gloss: "Latin: of Cleitarchus (genitive)",
+  },
+  {
+    head: "Clitarchus",
+    pos: "proper noun",
+    gloss: "Latin: Cleitarchus, see Kleitarchos",
+  },
+  {
+    head: "Columella",
+    pos: "proper noun",
+    gloss: "Lucius Iunius Moderatus Columella (1st c. AD), Roman author of De re rustica, whose farm calendar gives the dates of risings and settings of stars",
+  },
+  {
+    head: "Columellas",
+    pos: "proper noun",
+    gloss: "Columella’s (genitive), see Columella",
+  },
+  {
+    head: "Conze",
+    pos: "proper noun",
+    gloss: "Alexander Conze (1831–1914), German archaeologist, a correspondent in Droysen’s circle",
+  },
+  {
+    head: "Cratero",
+    pos: "proper noun",
+    gloss: "Latin: to Craterus (dative of Craterus, Alexander’s general)",
+  },
+  {
+    head: "Deinarchos",
+    pos: "proper noun",
+    gloss: "Deinarchos (c. 361–291 BC), Athenian orator of the anti-Macedonian group and logographer, active after 323 BC",
+  },
+  {
+    head: "Deinon",
+    pos: "proper noun",
+    gloss: "Dinon of Colophon (4th c. BC), Persian historian (Persica), father of Cleitarchus",
+  },
+  {
+    head: "Dinarch",
+    pos: "proper noun",
+    gloss: "Dinarchus, see Deinarchos",
+  },
+  {
+    head: "Diodorus",
+    pos: "proper noun",
+    gloss: "Latin: Diodorus Siculus (1st c. BC), universal historian, author of the Bibliotheke, whose Book 17 is Droysen’s chief continuous account of Alexander",
+  },
+  {
+    head: "Diodotos",
+    pos: "proper noun",
+    gloss: "Diodotos, Greek governor of Bactria who founded the Graeco-Bactrian kingdom (c. 250 BC)",
+  },
+  {
+    head: "Diognetus",
+    pos: "proper noun",
+    gloss: "Diognetus, Alexander’s surveyor (bematist) who measured the army’s marches",
+  },
+  {
+    head: "Dodonaei",
+    pos: "proper noun",
+    gloss: "Latin: of Dodona, the Dodonaean (genitive); Dodona is the oracle of Zeus in Epirus",
+  },
+  {
+    head: "Doson",
+    pos: "proper noun",
+    gloss: "Antigonus Doson, king of Macedonia (r. 229–221 BC), regent for Philip V",
+  },
+  {
+    head: "Dystros",
+    pos: "proper noun",
+    gloss: "Dystros, the Macedonian month corresponding to Attic Anthesterion–Elaphebolion (c. February–March)",
+  },
+  {
+    head: "Eukleides",
+    pos: "proper noun",
+    gloss: "Eukleides, Athenian archon of 403/2 BC (Olympiad 94,2), whose year marks the restoration of democracy and the adoption of the Ionic alphabet",
+  },
+  {
+    head: "Eus",
+    pos: "abbreviation",
+    gloss: "Eusebius, in citations of his Chronicle",
+  },
+  {
+    head: "Eutrop",
+    pos: "abbreviation",
+    gloss: "Eutropius, 4th-c. AD Roman historian, author of the Breviarium",
+  },
+  {
+    head: "Fasten",
+    pos: "noun, plural",
+    gloss: "fasti, the lists of consuls or magistrates by year; here the Roman consular lists and Attic archon lists used as the frame for dating",
+  },
+  {
+    head: "Frontin",
+    pos: "abbreviation",
+    gloss: "Frontinus, Sextus Julius Frontinus (c. 35–103 AD), Roman author of the Strategemata",
+  },
+  {
+    head: "Furius",
+    pos: "proper noun",
+    gloss: "Furius, Roman name, as in Furius Camillus",
+  },
+  {
+    head: "Gale",
+    pos: "proper noun",
+    gloss: "Galen, the physician from Pergamon (129–c. 216 AD), here cited for the date of Alexander’s death by fever; a truncated stem of Galen",
+  },
+  {
+    head: "Gallis",
+    pos: "proper noun, plural",
+    gloss: "Latin: to or by the Gauls",
+  },
+  {
+    head: "Gangariden",
+    pos: "proper noun, plural",
+    gloss: "Gangaridae, Indian people on the lower Ganges, whom Alexander’s soldiers heard of at the Hyphasis (Diodorus, Curtius)",
+  },
+  {
+    head: "Glossem",
+    pos: "noun",
+    gloss: "gloss, an explanatory note that has crept into the text of an ancient author",
+  },
+  {
+    head: "Graeciam",
+    pos: "proper noun",
+    gloss: "Latin: Greece (accusative)",
+  },
+  {
+    head: "Grammateus",
+    pos: "noun",
+    gloss: "grammateus, scribe, secretary; the Athenian secretary of the Council by whom a decree is dated",
+  },
+  {
+    head: "Harpokration",
+    pos: "proper noun",
+    gloss: "Harpocration of Alexandria (2nd c. AD), lexicographer of the Attic orators, whose lexicon preserves dates and names",
+  },
+  {
+    head: "Herculem",
+    pos: "proper noun",
+    gloss: "Latin: Hercules (accusative), i.e. Heracles",
+  },
+  {
+    head: "Illyrico",
+    pos: "proper noun",
+    gloss: "Latin: in Illyricum (ablative), the Roman province of Illyria",
+  },
+  {
+    head: "Illyriorum",
+    pos: "proper noun",
+    gloss: "Latin: of the Illyrians (genitive plural)",
+  },
+  {
+    head: "Italiam",
+    pos: "proper noun",
+    gloss: "Latin: Italy (accusative)",
+  },
+  {
+    head: "Itin",
+    pos: "abbreviation",
+    gloss: "Itinerarium Alexandri, the late-antique Latin Itinerary of Alexander, a short account of the campaigns",
+  },
+  {
+    head: "Jahrb",
+    pos: "abbreviation",
+    gloss: "Jahrbücher, ‘yearbooks’, abbreviation in citations of journals (Jahrbücher für Philologie, Bonner Jahrbücher)",
+  },
+  {
+    head: "Japygien",
+    pos: "proper noun",
+    gloss: "Iapygia, the south-eastern part of Italy (Apulia)",
+  },
+  {
+    head: "Jovis",
+    pos: "proper noun",
+    gloss: "Latin: of Jupiter (genitive of Iuppiter)",
+  },
+  {
+    head: "Kassandreia",
+    pos: "proper noun",
+    gloss: "Cassandreia, city founded on the Pallene peninsula in 316 BC by Cassander, on the site of Potidaea",
+  },
+  {
+    head: "Kyrenaika",
+    pos: "proper noun",
+    gloss: "Cyrenaica, the region of Libya around Cyrene",
+  },
+  {
+    head: "Lateinische",
+    pos: "adjective",
+    gloss: "Latin (the language or its writers)",
+  },
+  {
+    head: "Leosthenes",
+    pos: "proper noun",
+    gloss: "Leosthenes, Athenian general who led the Greek forces in the Lamian War (323–322 BC), and was killed at Lamia",
+  },
+  {
+    head: "Lucano",
+    pos: "proper noun",
+    gloss: "Latin: Lucan (ablative), Marcus Annaeus Lucanus (39–65 AD), poet of the Pharsalia, with its judgements on Alexander",
+  },
+  {
+    head: "Macedoniae",
+    pos: "proper noun",
+    gloss: "Latin: of Macedonia (genitive)",
+  },
+  {
+    head: "Macedonum",
+    pos: "proper noun, plural",
+    gloss: "Latin: of the Macedonians (genitive plural)",
+  },
+  {
+    head: "Maenius",
+    pos: "proper noun",
+    gloss: "Gaius Maenius, Roman consul 338 BC, conqueror of Latium; in the Latin Alexander synchronisms",
+  },
+  {
+    head: "Magni",
+    pos: "adjective",
+    gloss: "Latin: of the great (genitive of magnus; ‘Magni’ in Alexander Magnus)",
+  },
+  {
+    head: "Marsyas",
+    pos: "proper noun",
+    gloss: "Marsyas of Pella (c. 330–250 BC), Macedonian historian, half-brother of Antigonus, author of a Macedonian history (Makedonika) and a life of Alexander’s youth",
+  },
+  {
+    head: "Mesopotamiae",
+    pos: "proper noun",
+    gloss: "Latin: of Mesopotamia (genitive)",
+  },
+  {
+    head: "Monsoon",
+    pos: "noun",
+    gloss: "monsoon, the seasonal wind of the Indian Ocean; in Droysen’s discussion of the Indus fleet’s sailing in 325 BC",
+  },
+  {
+    head: "Niebuhr",
+    pos: "proper noun",
+    gloss: "Barthold Georg Niebuhr (1776–1831), historian of Rome, founder of critical source-based historiography, whose Roman History was the model for Droysen’s source criticism",
+  },
+  {
+    head: "Octobris",
+    pos: "proper noun",
+    gloss: "Latin: of October (genitive of October)",
+  },
+  {
+    head: "Olympiaden",
+    pos: "proper noun, plural",
+    gloss: "Olympiads, the four-year periods between Olympic Games, reckoned from the games of 776 BC, the standard Greek chronological unit",
+  },
+  {
+    head: "Ophelas",
+    pos: "proper noun",
+    gloss: "Ophelas of Olynthus or Pella, Macedonian officer, governor of Cyrene (322–309 BC)",
+  },
+  {
+    head: "Orientis",
+    pos: "proper noun",
+    gloss: "Latin: of the East, of the Orient (genitive of oriens)",
+  },
+  {
+    head: "Panemos",
+    pos: "proper noun",
+    gloss: "Panemos, a summer month of the Macedonian calendar; which Attic month it matched is the question of Droysen’s Appendix I",
+  },
+  {
+    head: "Patmos",
+    pos: "proper noun",
+    gloss: "Patmos, island of the Sporades; here as part of an ancient list of places",
+  },
+  {
+    head: "Patrem",
+    pos: "noun",
+    gloss: "Latin: father (accusative of pater)",
+  },
+  {
+    head: "Perdikkaner",
+    pos: "proper noun, plural",
+    gloss: "Perdiccans, the followers of Perdiccas, Alexander’s regent and chiliarch, in the struggles after 323 BC",
+  },
+  {
+    head: "Peritios",
+    pos: "proper noun",
+    gloss: "Peritios, the Macedonian month corresponding to Attic Gamelion–Anthesterion (c. January–February)",
+  },
+  {
+    head: "Persarum",
+    pos: "proper noun, plural",
+    gloss: "Latin: of the Persians (genitive plural)",
+  },
+  {
+    head: "Persicam",
+    pos: "adjective",
+    gloss: "Latin: Persian (accusative singular feminine of Persicus)",
+  },
+  {
+    head: "Phalaris",
+    pos: "proper noun",
+    gloss: "Phalaris, tyrant of Akragas in Sicily (6th c. BC), notorious for the brazen bull; the spurious Epistles of Phalaris were exposed by Richard Bentley in 1699",
+  },
+  {
+    head: "Photios",
+    pos: "proper noun",
+    gloss: "Photius, Patriarch of Constantinople (c. 810–893), whose Bibliotheca summarizes lost works and whose Lexicon preserves rare words",
+  },
+  {
+    head: "Poloponnes",
+    pos: "proper noun",
+    gloss: "the Peloponnese, the southern peninsula of Greece; a misprint of Peloponnes",
+  },
+  {
+    head: "Polykritos",
+    pos: "proper noun",
+    gloss: "Polykritos of Mende (4th c. BC), physician and historian, who wrote on Alexander’s wounds",
+  },
+  {
+    head: "Pompejus",
+    pos: "proper noun",
+    gloss: "Pompey the Great (106–48 BC), Roman general, whose eastern campaigns echoed Alexander’s",
+  },
+  {
+    head: "Prasier",
+    pos: "proper noun, plural",
+    gloss: "Prasii, the people of the Ganges valley with capital Palibothra, to whom Alexander’s soldiers refused to advance in 326 BC",
+  },
+  {
+    head: "Prytaneion",
+    pos: "noun",
+    gloss: "prytaneion, the city hall of a Greek town with the common hearth, where the prytaneis dined; the seat of the prytany",
+  },
+  {
+    head: "Pyrrh.",
+    pos: "abbreviation",
+    gloss: "Pyrrhus, King of Epirus (319–272 BC), or the Plutarch Life of Pyrrhus",
+  },
+  {
+    head: "Pyrrhos",
+    pos: "proper noun",
+    gloss: "Pyrrhus, king of Epirus (319–272 BC), kinsman of Alexander, who invaded Italy and Sicily",
+  },
+  {
+    head: "Rerum",
+    pos: "noun, plural",
+    gloss: "Latin: of things (genitive plural of res), as in rerum gestarum",
+  },
+  {
+    head: "Scaliger",
+    pos: "proper noun",
+    gloss: "Joseph Justus Scaliger (1540–1609), French-Dutch scholar, founder of scientific chronology (De emendatione temporum, Thesaurus temporum)",
+  },
+  {
+    head: "Seleuc.",
+    pos: "abbreviation",
+    gloss: "Seleucus, in Droysen’s citations of the Seleucid era and its dates",
+  },
+  {
+    head: "Sept.",
+    pos: "abbreviation",
+    gloss: "September, in citations of dates",
+  },
+  {
+    head: "Sikeliot",
+    pos: "proper noun",
+    gloss: "Sikeliote, a Greek of Sicily (Sikelia)",
+  },
+  {
+    head: "Solons",
+    pos: "proper noun",
+    gloss: "Solon’s (genitive); Solon, Athenian lawgiver (c. 640–560 BC), to whom the calendar of intercalated months was ascribed",
+  },
+  {
+    head: "Spengel",
+    pos: "proper noun",
+    gloss: "Leonhard von Spengel (1803–1880), Munich philologist, editor of the Rhetores Graeci and the Rhetoric to Alexander, a correspondent cited by Droysen",
+  },
+  {
+    head: "Stob",
+    pos: "abbreviation",
+    gloss: "Stobaeus, Ioannes Stobaios (5th c. AD), anthologist whose Florilegium preserves fragments",
+  },
+  {
+    head: "Stoic.",
+    pos: "abbreviation",
+    gloss: "Stoics, the Stoic school or Plutarch’s De Stoicorum repugnantiis",
+  },
+  {
+    head: "Suid",
+    pos: "abbreviation",
+    gloss: "Suidas, the Byzantine encyclopaedic lexicon of the 10th c., source for names and dates",
+  },
+  {
+    head: "Synkellos",
+    pos: "proper noun",
+    gloss: "George Synkellos (fl. c. 800), Byzantine chronographer, who preserves Eusebius’ Chronicle and Africanus’ chronology",
+  },
+  {
+    head: "Tacitus",
+    pos: "proper noun",
+    gloss: "Cornelius Tacitus (c. 56–120 AD), Roman historian",
+  },
+  {
+    head: "Thebe",
+    pos: "proper noun",
+    gloss: "Thebes (Thebe); here the Greek city of Boeotia, destroyed by Alexander in 335 BC",
+  },
+  {
+    head: "Theopomps",
+    pos: "proper noun",
+    gloss: "Theopompus’ (genitive), see Theopomp",
+  },
+  {
+    head: "Theopompus",
+    pos: "proper noun",
+    gloss: "Latin: Theopompus of Chios, see Theopomp",
+  },
+  {
+    head: "Timaios",
+    pos: "proper noun",
+    gloss: "Timaeus of Tauromenium (c. 350–260 BC), Sicilian historian, author of a history of the West and inventor of the Olympiad reckoning as a general chronological system",
+  },
+  {
+    head: "Vellejus",
+    pos: "proper noun",
+    gloss: "Velleius Paterculus (c. 20 BC–30 AD), Roman historian, author of a compendium of Roman history",
+  },
+  {
+    head: "Westermann",
+    pos: "proper noun",
+    gloss: "Anton Westermann (1806–1869), Leipzig philologist, editor of the Greek biographers, whose edition of Plutarch’s Lives Droysen uses",
+  },
+  {
+    head: "Xanthikos",
+    pos: "proper noun",
+    gloss: "Xanthikos, the Macedonian month corresponding to Attic Elaphebolion (c. March–April), also the month of the Army’s purification (Lustration)",
+  },
+  {
+    head: "Zacher",
+    pos: "proper noun",
+    gloss: "Julius Zacher (1816–1887), Halle philologist, editor of Pseudo-Kallisthenes",
+  },
+  {
+    head: "Archont",
+    pos: "noun",
+    gloss: "archon, the chief magistrate of Athens after whom the year was named; the list of archons is the basis of Attic dating",
+  },
+  {
+    head: "Archonten",
+    pos: "noun, plural",
+    gloss: "archons, the nine chief magistrates of Athens",
+  },
+  {
+    head: "Archontenjahr",
+    pos: "noun",
+    gloss: "archon year, the Attic civil year named after its eponymous archon",
+  },
+  {
+    head: "Tabelle",
+    pos: "noun",
+    gloss: "table, list of dates",
+  },
+  {
+    head: "kleitarchisch",
+    pos: "adjective",
+    gloss: "of Kleitarchos, Kleitarchean (the vulgate tradition)",
+  },
+  {
+    head: "Hekatombaion",
+    pos: "proper noun",
+    gloss: "Hekatombaion, the first month of the Attic year (c. July–August), in which the new archon entered office",
+  },
+  {
+    head: "Hecatombaion",
+    pos: "proper noun",
+    gloss: "Hecatombaion, Droysen’s alternative spelling of Hekatombaion, the first Attic month",
+  },
+  {
+    head: "kallippischen",
+    pos: "adjective",
+    gloss: "of Callippus, Callippic (the 76-year cycle)",
+  },
+  {
+    head: "kallippisch",
+    pos: "adjective",
+    gloss: "of Callippus, Callippic",
+  },
+  {
+    head: "kallippischer",
+    pos: "adjective",
+    gloss: "of Callippus, Callippic",
+  },
+  {
+    head: "Gemeinjahr",
+    pos: "noun",
+    gloss: "common year of twelve months in the lunisolar calendar, as against the leap year (Schaltjahr) with an added month",
+  },
+  {
+    head: "Gemeinjahre",
+    pos: "noun, plural",
+    gloss: "common years of twelve months, as against leap years",
+  },
+  {
+    head: "Schaltjahr",
+    pos: "noun",
+    gloss: "leap year of thirteen months, with an intercalary month",
+  },
+  {
+    head: "Schaltcyclus",
+    pos: "noun",
+    gloss: "intercalation cycle, the system of inserting leap months (e.g. Metonic, Callippic)",
+  },
+  {
+    head: "Schaltcyklus",
+    pos: "noun",
+    gloss: "intercalation cycle, the system of inserting leap months",
+  },
+  {
+    head: "Schaltsystem",
+    pos: "noun",
+    gloss: "system of intercalation",
+  },
+  {
+    head: "Munychion",
+    pos: "proper noun",
+    gloss: "Munychion, tenth month of the Attic calendar (c. April–May)",
+  },
+  {
+    head: "Pyanopsion",
+    pos: "proper noun",
+    gloss: "Pyanopsion, fourth month of the Attic calendar (c. October–November), the month of the festival of Pyanopsia",
+  },
+  {
+    head: "Anthesterion",
+    pos: "proper noun",
+    gloss: "Anthesterion, eighth month of the Attic calendar (c. February–March), the month of the festival of Anthesteria",
+  },
+  {
+    head: "Maimakterion",
+    pos: "proper noun",
+    gloss: "Maimakterion, fifth month of the Attic calendar (c. November–December)",
+  },
+  {
+    head: "Gamelion",
+    pos: "proper noun",
+    gloss: "Gamelion, seventh month of the Attic calendar (c. January–February)",
+  },
+  {
+    head: "Thargelion",
+    pos: "proper noun",
+    gloss: "Thargelion, eleventh month of the Attic calendar (c. May–June), the day of Alexander’s birth in some traditions and of his death in Kleitarchos’ Ephemerides",
+  },
+  {
+    head: "Hegemon",
+    pos: "noun",
+    gloss: "hegemon, leader; here the title of the Macedonian king as leader of the Greek League of Corinth (337 BC)",
+  },
+  {
+    head: "Anführung",
+    pos: "noun",
+    gloss: "citation, quotation of a source",
+  },
+  {
+    head: "Aechtheit",
+    pos: "noun",
+    gloss: "authenticity, genuineness (1877 spelling, now Echtheit)",
+  },
+  {
+    head: "Aechtes",
+    pos: "adjective",
+    gloss: "genuine, authentic (1877 spelling)",
+  },
+  {
+    head: "Alexandergeschichte",
+    pos: "noun",
+    gloss: "history of Alexander",
+  },
+  {
+    head: "Alexandergeschichten",
+    pos: "noun, plural",
+    gloss: "histories of Alexander",
+  },
+  {
+    head: "Alexandersgeschichte",
+    pos: "noun",
+    gloss: "history of Alexander",
+  },
+  {
+    head: "Alexanderroman",
+    pos: "noun",
+    gloss: "Alexander Romance, the fabulous legendary biography of Alexander ascribed to Pseudo-Kallisthenes",
+  },
+  {
+    head: "Alexandersage",
+    pos: "noun",
+    gloss: "Alexander legend",
+  },
+  {
+    head: "Amazonengeschichte",
+    pos: "noun",
+    gloss: "story of the Amazons (Alexander and the Amazon queen)",
+  },
+  {
+    head: "Actenstück",
+    pos: "noun",
+    gloss: "official document, record (1877 spelling, now Aktenstück)",
+  },
+  {
+    head: "Brahmanenstadt",
+    pos: "noun",
+    gloss: "city of the Brahmans, the Indian town taken by Alexander",
+  },
+  {
+    head: "Commandirenden",
+    pos: "noun",
+    gloss: "commanding officers (1877 spelling)",
+  },
+  {
+    head: "Combattant",
+    pos: "noun",
+    gloss: "combatant, fighter (1877 spelling)",
+  },
+  {
+    head: "Controle",
+    pos: "noun",
+    gloss: "check, control, verification (1877 spelling of Kontrolle)",
+  },
+  {
+    head: "Diadochengeschichte",
+    pos: "noun",
+    gloss: "history of the Diadochi, Alexander’s successors",
+  },
+  {
+    head: "Doppelangabe",
+    pos: "noun",
+    gloss: "double statement, a datum given twice",
+  },
+  {
+    head: "Eponymenreihe",
+    pos: "noun",
+    gloss: "series of eponymous magistrates, e.g. the Athenian archons",
+  },
+  {
+    head: "Geschichtschreiber",
+    pos: "noun",
+    gloss: "historian (1877 spelling, now Geschichtsschreiber)",
+  },
+  {
+    head: "Gleichartigkeit",
+    pos: "noun",
+    gloss: "uniformity, sameness in kind",
+  },
+  {
+    head: "Hauptquartier",
+    pos: "noun",
+    gloss: "headquarters",
+  },
+  {
+    head: "Heimziehen",
+    pos: "verb",
+    gloss: "to march home",
+  },
+  {
+    head: "Hochsommer",
+    pos: "noun",
+    gloss: "high summer, midsummer",
+  },
+  {
+    head: "Jahresanfangs",
+    pos: "noun",
+    gloss: "of the beginning of the year (genitive)",
+  },
+  {
+    head: "Latiner",
+    pos: "proper noun, plural",
+    gloss: "Latins, the inhabitants of Latium",
+  },
+  {
+    head: "Literatenhaft",
+    pos: "adjective",
+    gloss: "literary-man-like, in the style of the professional writers",
+  },
+  {
+    head: "Metalleute",
+    pos: "noun, plural",
+    gloss: "metal workers; the people who work in the mines",
+  },
+  {
+    head: "Mithandelnd",
+    pos: "adjective",
+    gloss: "co-acting, taking part",
+  },
+  {
+    head: "Mondfinsterniss",
+    pos: "noun",
+    gloss: "lunar eclipse (1877 spelling)",
+  },
+  {
+    head: "Olympionik",
+    pos: "noun",
+    gloss: "Olympic victor, winner at the Olympic Games, whose list served as the basis for Hellenistic chronology",
+  },
+  {
+    head: "Quellenkritik",
+    pos: "noun",
+    gloss: "source criticism, the critical evaluation of the sources of a historical account",
+  },
+  {
+    head: "Regierungsanfang",
+    pos: "noun",
+    gloss: "beginning of a reign",
+  },
+  {
+    head: "Rechnungsweise",
+    pos: "noun",
+    gloss: "manner of reckoning, method of calculation",
+  },
+  {
+    head: "Spätaufgang",
+    pos: "noun",
+    gloss: "late rising (of a star), the evening rising of a star used as a calendar sign",
+  },
+  {
+    head: "Staatsvertrag",
+    pos: "noun",
+    gloss: "state treaty",
+  },
+  {
+    head: "Synchronismus",
+    pos: "noun",
+    gloss: "synchronism, the setting of events of one chronology against those of another",
+  },
+  {
+    head: "Tabellenwerk",
+    pos: "noun",
+    gloss: "work of tables, a chronological reference work",
+  },
+  {
+    head: "Vorlage",
+    pos: "noun",
+    gloss: "source, exemplar, the model text a later author follows",
+  },
+  {
+    head: "Zeitangabe",
+    pos: "noun",
+    gloss: "date, statement of time",
+  },
+  {
+    head: "Zuschrift",
+    pos: "noun",
+    gloss: "letter, dedication, written message",
+  },
+  {
+    head: "archivalisch",
+    pos: "adjective",
+    gloss: "archival, from the archives",
+  },
+  {
+    head: "detaillirt",
+    pos: "adjective",
+    gloss: "detailed (1877 spelling)",
+  },
+  {
+    head: "componirt",
+    pos: "verb",
+    gloss: "composed (1877 spelling of komponiert)",
+  },
+  {
+    head: "Confusion",
+    pos: "noun",
+    gloss: "confusion (1877 spelling)",
+  },
+  {
+    head: "Entsprechende",
+    pos: "noun",
+    gloss: "the corresponding (thing)",
+  },
+  {
+    head: "Fehlt",
+    pos: "verb",
+    gloss: "is lacking",
+  },
+  {
+    head: "fünftletzt",
+    pos: "adjective",
+    gloss: "fifth from last",
+  },
+  {
+    head: "nächstvorhergehend",
+    pos: "adjective",
+    gloss: "immediately preceding",
+  },
+  {
+    head: "nächstfolgend",
+    pos: "adjective",
+    gloss: "immediately following",
+  },
+  {
+    head: "obenhin",
+    pos: "adverb",
+    gloss: "superficially, casually",
+  },
+  {
+    head: "phrasenhaft",
+    pos: "adjective",
+    gloss: "phrase-mongering, empty of content",
+  },
+  {
+    head: "seleukidisch",
+    pos: "adjective",
+    gloss: "Seleucid, of the Seleucid dynasty or era",
+  },
+  {
+    head: "unächt",
+    pos: "adjective",
+    gloss: "spurious, not genuine (1877 spelling, now unecht)",
+  },
+  {
+    head: "verlesen",
+    pos: "verb",
+    gloss: "to misread",
+  },
+  {
+    head: "nachziehen",
+    pos: "verb",
+    gloss: "to follow, to follow after",
+  },
+  {
+    head: "Nauarche",
+    pos: "noun",
+    gloss: "nauarch, admiral of a fleet; here Nearchus",
+  },
+  {
+    head: "Hülfstruppe",
+    pos: "noun",
+    gloss: "auxiliary troop (1877 spelling)",
+  },
+  {
+    head: "Gegenbild",
+    pos: "noun",
+    gloss: "counterpart, counter-image",
+  },
+  {
+    head: "Heerlager",
+    pos: "noun",
+    gloss: "army camp",
+  },
+  {
+    head: "Winterquartier",
+    pos: "noun",
+    gloss: "winter quarters",
+  },
+  {
+    head: "Gesammtstimmung",
+    pos: "noun",
+    gloss: "general mood (1877 spelling)",
+  },
+  {
+    head: "Entdeckungsfahrt",
+    pos: "noun",
+    gloss: "voyage of discovery, such as Nearchus’ voyage",
+  },
+  {
+    head: "Indusflotte",
+    pos: "noun",
+    gloss: "the fleet on the Indus, built by Alexander in 326/5 BC",
+  },
+  {
+    head: "Geschichtswerk",
+    pos: "noun",
+    gloss: "historical work",
+  },
+  {
+    head: "Alexandersgeschichten",
+    pos: "noun, plural",
+    gloss: "histories of Alexander",
+  },
+  {
+    head: "Hofjournal",
+    pos: "noun",
+    gloss: "court journal, the royal Ephemerides",
+  },
+  {
+    head: "Hofjournals",
+    pos: "noun",
+    gloss: "of the court journal",
+  },
+  {
+    head: "Schiffsjournal",
+    pos: "noun",
+    gloss: "ship’s log, as kept by Nearchus on the voyage from the Indus",
+  },
+  {
+    head: "Geschäftsjournal",
+    pos: "noun",
+    gloss: "official journal, record of business",
+  },
+  {
+    head: "Satrapenhof",
+    pos: "noun",
+    gloss: "satrap’s court",
+  },
+  {
+    head: "Kyrosgrabes",
+    pos: "noun",
+    gloss: "of the tomb of Cyrus, which Alexander visited at Pasargadae",
+  },
+  {
+    head: "Consularfasten",
+    pos: "noun, plural",
+    gloss: "consular fasti, the lists of Roman consuls by year",
+  },
+  {
+    head: "Consularangabe",
+    pos: "noun",
+    gloss: "consular date, dating by Roman consuls",
+  },
+  {
+    head: "Consulname",
+    pos: "noun",
+    gloss: "name of a consul",
+  },
+  {
+    head: "Consulpaare",
+    pos: "noun, plural",
+    gloss: "pairs of consuls",
+  },
+  {
+    head: "Samnitenkriege",
+    pos: "noun, plural",
+    gloss: "Samnite Wars, Rome’s wars against the Samnites (343–290 BC), dated against Alexander’s reign",
+  },
+  {
+    head: "Atthidenschreiber",
+    pos: "noun",
+    gloss: "Atthidographer, the writer of an Atthis, a local history of Athens",
+  },
+  {
+    head: "Bematisten",
+    pos: "noun, plural",
+    gloss: "bematists, the army surveyors who measured Alexander’s marches by paces (bema)",
+  },
+  {
+    head: "Kopaissees",
+    pos: "noun",
+    gloss: "of Lake Copais, in Boeotia",
+  },
+  {
+    head: "Kranzrede",
+    pos: "noun",
+    gloss: "the oration On the Crown (Demosthenes, 330 BC)",
+  },
+  {
+    head: "Passatwinde",
+    pos: "noun, plural",
+    gloss: "trade winds, the steady winds of the tropics",
+  },
+  {
+    head: "Passate",
+    pos: "noun, plural",
+    gloss: "trade winds",
+  },
+  {
+    head: "Nilquelle",
+    pos: "noun",
+    gloss: "source of the Nile, which Alexander thought to have found in the Indus",
+  },
+  {
+    head: "Landesgeschichte",
+    pos: "noun",
+    gloss: "regional history, history of a land",
+  },
+  {
+    head: "Reichseinheit",
+    pos: "noun",
+    gloss: "unity of the empire",
+  },
+  {
+    head: "Königsverzeichnis",
+    pos: "noun",
+    gloss: "king-list, a list of kings by regnal year",
+  },
+  {
+    head: "Tempeldekrete",
+    pos: "noun, plural",
+    gloss: "temple decrees",
+  },
+  {
+    head: "Leichenbegängnis",
+    pos: "noun",
+    gloss: "funeral procession; the funeral of Alexander",
+  },
+  {
+    head: "Pharaonengeschichte",
+    pos: "noun",
+    gloss: "history of the Pharaohs",
+  },
+  {
+    head: "Romanhaften",
+    pos: "adjective",
+    gloss: "romance-like, novelistic",
+  },
+  {
+    head: "Vulgata",
+    pos: "proper noun",
+    gloss: "the vulgate, the common tradition on Alexander (Kleitarchos, Diodorus, Curtius, Justin) as against Arrian’s tradition (Ptolemy and Aristobulus)",
+  },
+  {
+    head: "Pragmatismus",
+    pos: "noun",
+    gloss: "pragmatism, in Droysen’s sense the working-out of motives and connections of events in historiography",
+  },
+  {
+    head: "Gorpiaios",
+    pos: "proper noun",
+    gloss: "Gorpiaios, the Macedonian month corresponding to Attic Metageitnion–Boedromion (c. August–September)",
+  },
+  {
+    head: "Hyperberetaios",
+    pos: "proper noun",
+    gloss: "Hyperberetaios, the last month of the Macedonian year (c. September–October), before Dios",
+  },
+  {
+    head: "Metageitnion",
+    pos: "proper noun",
+    gloss: "Metageitnion, second month of the Attic calendar (c. July–August)",
+  },
+  {
+    head: "Ephemeriden",
+    pos: "noun, plural",
+    gloss: "ephemerides: the royal day-books of Alexander’s court (Basilikai Ephemerides), said to record the course of his last illness",
+  },
+  {
+    head: "Latinerkrieg",
+    pos: "noun",
+    gloss: "Latin War, Rome’s war against the Latins (340–338 BC)",
+  },
+  {
+    head: "Pandosia",
+    pos: "proper noun",
+    gloss: "Pandosia, town in southern Italy near Cosenza, where the Molossian king Alexander of Epirus was killed in 331 BC",
+  },
+  {
+    head: "Olympien",
+    pos: "proper noun, plural",
+    gloss: "the Olympic Games; Zeus’ sanctuary at Olympia",
   },
 ];
