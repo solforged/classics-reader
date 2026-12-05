@@ -45,6 +45,14 @@ test("parseGreek handles subchapter divs, <pb/> between subchapters, and U+1FBF 
   ]);
 });
 
+test("parseGreek numbers the sections of a book without chapters as the book's, past Whiston's milestones", () => {
+  const secs = parseGreek(`<TEI><text><body><div type="edition"><div subtype="book" n="1"><head>λόγος α.</head>
+    <milestone unit="Whiston_section" n="14"/><div subtype="section" n="73"><p>Ἄρξομαι δὲ πρῶτον.</p></div>
+    <div subtype="section" n="74"><p>οὗτος δὴ τοίνυν.</p></div>
+  </div></div></body></text></TEI>`, "1", "Ap. 1");
+  expect(secs.map((s) => [`${s.chapter}.${s.section}`, s.heading])).toEqual([["1.73", "λόγος α."], ["1.74", undefined]]);
+});
+
 test("parseEnglishBekker formats virtue tables (<list rend='row'>) and notes across Bekker pages", () => {
   const pages = parseEnglishBekker(`<TEI><text><body><div type="translation"><div subtype="book" n="2">
     <div subtype="section" n="3"><p rend="align(indent)"><milestone unit="section" n="1220b"/>Table:

@@ -59,10 +59,17 @@ export interface ProseWork {
   /**
    * The book of the Greek and English files that holds the work (<div subtype="book">, by its n): Herodotus's "1",
    * Plutarch's "Agis". None when the files hold this work alone. A work cited by book, chapter and section (three
-   * citation levels) opens its row ids with the book, and takes GLAUx's tokens of that book alone; so does a book of a
-   * single chapter cited by section alone (Arrian's preface to Epictetus), whose row ids are its sections.
+   * citation levels) opens its row ids with the book, and takes GLAUx's tokens of that book alone; so does a book that
+   * the edition divides into sections without chapters, cited by book and section (Josephus's: lib/prose.ts numbers
+   * its chapter as the book), and a book of a single chapter cited by section alone (Arrian's preface to Epictetus),
+   * whose row ids are its sections.
    */
   book?: string;
+  /**
+   * The passages of the book that the work prints, when it prints only some: the row ids of each passage's first and
+   * last sections ("1.73", "1.105"). The English and GLAUx's tokens of the other sections are left out.
+   */
+  excerpts?: readonly (readonly [string, string])[];
 }
 
 export interface ProseCollection {
@@ -123,19 +130,23 @@ export async function buildProse(collection: ProseCollection): Promise<Collectio
   const lemmaTokens = new Map<string, number>();
   const works: Work[] = [];
 
-  for (const { info, files, book } of collection.works) {
+  for (const { info, files, book, excerpts } of collection.works) {
     const levels = info.levels.length;
-    const byBook = levels !== 2;
-    if (byBook && book === undefined) throw new Error(`${info.slug}: cited by ${levels === 3 ? "book" : "section"}, but names no book`);
     /** A section's row id: book (when cited by book), chapter and section; or the section alone. */
     const rowId = (chapter: string, section: string): string =>
       (levels === 3 ? `${book}.${chapter}.${section}` : levels === 2 ? `${chapter}.${section}` : section);
     const citeOf = (id: string): string => formatCite(info, id);
-    const greek = parseGreek(await read(files.greek), book, `${info.abbr} (Greek)`);
-    const english = pairEnglish((collection.parseEnglish ?? parseEnglish)(await read(files.english), book, `${info.abbr} (English)`), greek,
-      (s) => citeOf(rowId(s.chapter, s.section)), annotation, used);
+    const edition = parseGreek(await read(files.greek), book, `${info.abbr} (Greek)`);
+    const byBook = levels !== 2 || (book !== undefined && edition.every((section) => section.chapter === book));
+    if (byBook && book === undefined) throw new Error(`${info.slug}: cited by ${levels === 3 ? "book" : "section"}, but names no book`);
+    const kept = excerpts && excerpted(edition.map((section) => rowId(section.chapter, section.section)), excerpts, info.slug);
+    const greek = kept ? edition.filter((section) => kept.has(rowId(section.chapter, section.section))) : edition;
+    const translation = (collection.parseEnglish ?? parseEnglish)(await read(files.english), book, `${info.abbr} (English)`);
+    const english = pairEnglish(kept ? translation.filter((section) => kept.has(rowId(section.chapter, section.section))) : translation,
+      greek, (s) => citeOf(rowId(s.chapter, s.section)), annotation, used);
     const tokens = (await tokensOf(files.glaux)).filter((token) => {
       if (byBook && !token.line.startsWith(`${book}.`)) return false;
+      if (kept && !kept.has(token.line)) return false; // GLAUx cites a section as its row id
       const skip = [citeOf(token.line), citeOf(token.line.slice(0, token.line.lastIndexOf(".")))].find((at) => at in SKIPPED);
       if (skip) used.skipped.add(skip);
       return !skip;
@@ -303,6 +314,18 @@ export const garbled = (token: AgdtWord): boolean => /^\p{Lu}/u.test(token.form)
 
 /** True when the token has no usable lemma or part of speech. */
 export const untagged = (token: AgdtWord): boolean => !token.lemma || token.postag[0] === "-" || token.postag[0] === "x";
+
+/** The row ids of the sections in the excerpts, each a passage from its first section to its last, in the edition's order. */
+function excerpted(ids: readonly string[], excerpts: readonly (readonly [string, string])[], what: string): Set<string> {
+  const kept = new Set<string>();
+  for (const [first, last] of excerpts) {
+    const from = ids.indexOf(first);
+    const to = ids.indexOf(last);
+    if (from < 0 || to < from) throw new Error(`${what}: no passage ${first}–${last} in the edition`);
+    for (const id of ids.slice(from, to + 1)) kept.add(id);
+  }
+  return kept;
+}
 
 /**
  * The English sections in the Greek's order: the same chapters and sections, numbered alike but for those listed in

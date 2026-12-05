@@ -89,12 +89,15 @@ function withoutNotes(el: Node): string {
 
 /**
  * Every section of a work (a book, or an edition without books), in order, read by `read`, which fills a section's
- * blocks from one of its elements. A chapter the edition divides no further (a translation's) is one section, "1".
+ * blocks from one of its elements. A chapter the edition divides no further (a translation's) is one section, "1". A
+ * book the edition divides into sections without chapters (Niese's Josephus) is cited by book and section: it is read
+ * as one chapter, numbered as the book.
  */
 function sections<T>(work: Element, what: string,
   read: (el: Element, out: Section<T>, where: string) => void): Section<T>[] {
   const out: Section<T>[] = [];
-  for (const chapter of divs(work, "chapter")) {
+  const chapters = divs(work, "chapter");
+  for (const chapter of chapters.length || !divs(work, "section").length ? chapters : [work]) {
     const c = (chapter.getAttribute("n") ?? "").toLowerCase();
     if (!/^\d+[a-z]?$/u.test(c)) throw new Error(`${what}: chapter "${c}"`);
     const heads = children(chapter).filter(isElement).filter((child) => child.localName === "head");
@@ -108,7 +111,8 @@ function sections<T>(work: Element, what: string,
       out.push(section);
     }
     for (const child of out.length > first ? [] : children(chapter).filter(isElement)) {
-      // Crawley's paragraph marks between chapters, and the chapter's title, read above.
+      // Crawley's paragraph marks between chapters, Whiston's chapters between Josephus's sections, and the chapter's
+      // title, read above.
       if (child.localName === "milestone" || child.localName === "head" || child.localName === "pb") continue;
       // A division inside a chapter is a section, whatever its subtype: Perseus calls four of a comparison's chapters.
       if (child.localName !== "div" || !["section", "chapter", "subchapter"].includes(subtype(child))) {
@@ -596,6 +600,7 @@ function walkEnglish(root: Element, marks: (el: Element) => Marks, where: string
         quoted--;
         return;
       case "name":
+      case "mentioned":
       case "placeName":
       case "persName":
       case "surname":
