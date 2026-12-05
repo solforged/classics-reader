@@ -22,10 +22,13 @@ export const josephus: Collection = {
     slug: "against-apion-1",
     abbr: "Joseph. Ap. 1",
     title: "Against Apion 1",
-    english: "Manetho on the Hyksos and the lepers",
-    summary: "The two passages Josephus quotes from the Egyptian priest Manetho’s history of Egypt: the shepherd kings, the " +
-      "Hyksos, who seized Egypt, ruled it from Avaris and were driven out to Judaea (1.73–105); and the lepers of King " +
-      "Amenophis, led by the priest Osarsiph, whom Manetho makes Moses, and Josephus’s refutation (1.227–287).",
+    english: "The antiquity of the Jews",
+    summary: "Josephus answers those who doubt that the Jews are an ancient people because the Greek historians pass " +
+      "them over. The Greeks’ records are late and contradictory, the Jews’ ancient and few (1.1–72). The records of Egypt, " +
+      "Tyre and Babylon bear him out: Manetho on the shepherd kings, the annals of Tyre, Berossus (1.73–160). Greek writers " +
+      "did name the Jews, from Pythagoras and Herodotus to Hecataeus (1.161–218). Last he refutes the Egyptian slanders: " +
+      "Manetho’s lepers led by the priest Osarsiph, whom Manetho makes the Jews and Moses, and the tales of Chaeremon and " +
+      "Lysimachus (1.219–320).",
     collection: "josephus",
     group: GROUP,
     levels: [{ name: "Book" }, { name: "Section" }],

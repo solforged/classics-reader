@@ -16,24 +16,25 @@ Each work is a new collection under `corpora/greek/`, in the *History & Biograph
 
 | Order | Work | Greek | English | GLAUx | Size |
 |---|---|---|---|---|---|
-| 1 | Josephus, *Against Apion* I.73–105 and 227–287: Manetho on the Hyksos and the Exodus | Niese (1889), `tlg0526.tlg003.perseus-grc2` | Whiston, `perseus-eng2` | `0526-003`, tagger only | about 3,900 words; all of Book I is 13,133 |
+| 1 | Josephus, *Against Apion* I, with Manetho on the Hyksos and the Exodus (I.73–105, 227–287) | Niese (1889), `tlg0526.tlg003.perseus-grc2` | Whiston, `perseus-eng2` | `0526-003`, tagger only | done: all of Book I, 11,735 words in 320 sections |
 | 2 | Diodorus I.10–98: Egypt | Vogel (Teubner, 1888), `tlg0060.tlg001.perseus-grc5` (Books 1–5) | Oldfather, Loeb vol. I (1933), on [LacusCurtius](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/1A*.html), pages `1A`–`1D` | `0060-001` | 32,016 words; all of Book I is 34,984 (723 sections; GLAUx has 722) |
 | 3 | Plutarch, *On Isis and Osiris* | Bernardakis (1889), `tlg0007.tlg089.perseus-grc2` | Babbitt, Loeb (1936), `perseus-eng3` | `0007-089`, tagger only | 18,149 words in 80 sections |
 | 4 | Strabo XVII.1: Alexandria and the Nile | Meineke (1877), `tlg0099.tlg001.perseus-grc2` | Hamilton and Falconer (1854–1857), `perseus-eng4` | `0099-001` | 14,068 words; all of Book XVII is 21,827 |
 | 5 | Philo, *Against Flaccus*: Alexandria in 38 CE | Cohn and Reiter, First1KGreek `tlg0018.tlg030.1st1K-grc1` | Yonge (1854–1855), `1st1K-eng1` | `0018-030`, tagger only | 18,783 words |
 
-### Josephus
+### Josephus: done
 
-- Whiston's English comes in 35 blocks for Book I. Each is keyed to the Niese section where it begins (`<div subtype="section" n="73">`, with `Whiston_section` milestones). The Greek has 320 sections.
-- The excerpts begin and end on block boundaries: 73, 93, 103 (to 105) and 227, 251, 254, 267, 278, 279 (to 287). Within the blocks, each Greek section needs an `ENGLISH_SPLITS` entry: about 95 hand-placed cuts.
-- `ProseWork` takes a whole book, and `SKIPPED` drops only GLAUx's tokens, not the Greek. The excerpts need a section range on the work in `prose.ts`.
-- *First decision:* the Manetho excerpts alone, or all of Book I, Josephus's case for Jewish antiquity against the Egyptian and Greek writers. Start with the excerpts.
+Book I is in the reader as `corpora/greek/josephus`. Niese's books have sections but no chapters, so the prose builder now reads such a book as one chapter numbered as the book.
+
+Whiston's English comes in 35 blocks, each under the Niese section where his chapter begins. Every other section opens at a hand-placed `ENGLISH_SPLITS` cut. Manetho's Egyptian words and the compound numerals are glossed in `NO_ENTRY`.
+
+Book II stays in the backlog. Its sections 51–113 survive only in an old Latin translation, which Perseus prints in place of the Greek.
 
 ### Diodorus
 
 Perseus has no English for Books 1–5. Oldfather's pages carry `chapter.section` anchors (`NAME="2.4"`) that match the Greek. They are public domain under LacusCurtius's one-asterisk rule, and need a `parseEnglish` for the HTML (`ProseCollection.parseEnglish`).
 
-Oldfather printed his own text on Vogel's basis, so check section boundaries where the two differ. Chapters 1–9 are the general preface; include them if the whole book is wanted.
+Oldfather printed his own text on Vogel's basis, so check section boundaries where the two differ. Chapters 1–9 are the general preface. A prose work can now print only part of its book (`ProseWork.excerpts`), so chapters 10–98 alone need no new code.
 
 ### Plutarch and Strabo
 
