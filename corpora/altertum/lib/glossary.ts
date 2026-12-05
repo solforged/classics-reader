@@ -4848,7 +4848,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Iuno",
     pos: "proper noun",
-    gloss: "Juno, the Roman goddess, wife of Jupiter; her month is Iunius",
+    gloss: "Juno, the Roman goddess, wife of Jupiter; her month is Iunius; also each woman’s guardian spirit, as the genius is a man’s (plural Iunones)",
   },
   {
     head: "Iuna",
@@ -18967,6 +18967,11 @@ export const GLOSSARY: readonly GlossaryItem[] = [
     gloss: "of purification: the first part of a compound left open, as in reinigungs- und sühnopfer, ‘purificatory and expiatory sacrifices’",
   },
   {
+    head: "geburts",
+    pos: "noun",
+    gloss: "of birth: the first part of a compound left open, as in geburts- und sterbetage, ‘birthdays and death days’",
+  },
+  {
     head: "Wolfstöter",
     pos: "noun",
     gloss: "wolf-killer (Greek Λυκοκτόνος), as Apollon is called (old spelling wolfstödter)",
@@ -18985,6 +18990,3169 @@ export const GLOSSARY: readonly GlossaryItem[] = [
     head: "Entzweiung",
     pos: "noun",
     gloss: "division, estrangement, discord",
+  },
+  // Usener §§15–20: gods, persons and places
+  {
+    head: "Vergilius",
+    pos: "proper noun",
+    gloss: "Vergil (Publius Vergilius Maro), Roman poet, author of the Aeneid and Georgics",
+  },
+  {
+    head: "Kallaïken",
+    pos: "proper noun",
+    gloss: "the Kallaiki (Callaeci), a people of north-western Iberia; Strabon, after Poseidonios, reports that some call them ‘godless’",
+  },
+  {
+    head: "Pelasger",
+    pos: "proper noun",
+    gloss: "the Pelasgians, in Herodotus the pre-Greek original population of Hellas, who sacrificed to unnamed gods according to the priestesses of Dodona",
+  },
+  {
+    head: "Iulos",
+    pos: "proper noun",
+    gloss: "god addressed in the refrain of an old Greek harvest song (οὖλος ἴουλος); the song was named after him, as the German passage reports on Apollodoros’ testimony",
+  },
+  {
+    head: "Pietas",
+    pos: "proper noun",
+    gloss: "Roman personified virtue Pietas (‘dutiful devotion’), one of the qualities of the emperor honoured as a divine being in the imperial cult",
+  },
+  {
+    head: "Uranos",
+    pos: "proper noun",
+    gloss: "Greek sky god Ouranos, paired with Gaia; Usener notes that he found no place among the Olympians and was pushed off to the Titans; called Akmonides by Antimachos and Kallimachos",
+  },
+  {
+    head: "Appuleius",
+    pos: "proper noun",
+    gloss: "Latin gentile name, frequent on inscriptions of southern Italy; also the spelling of Apuleius, author of the Metamorphoses",
+  },
+  {
+    head: "Priepus",
+    pos: "proper noun",
+    gloss: "inscriptional form of the name of Priapos, who is called ‘all-god’ in the dedication Pantheus Priepus (CIL III 1139)",
+  },
+  {
+    head: "Kommagene",
+    pos: "proper noun",
+    gloss: "Kommagene, the Hellenistic kingdom in south-eastern Asia Minor, whose king Antiochos set up the inscription at Nemrud Dagh",
+  },
+  {
+    head: "Aigospotamoi",
+    pos: "proper noun",
+    gloss: "Aigospotamoi, a place in the Thracian Chersonese where a meteoric stone fell in 405 BC",
+  },
+  {
+    head: "Alkestis",
+    pos: "proper noun",
+    gloss: "Alkestis (Alcestis), the heroine of Euripides’ play, who died in place of her husband Admetos; Euripides uses the word daimon of the grief at her death",
+  },
+  {
+    head: "Oidipus",
+    pos: "proper noun",
+    gloss: "Oidipus (Oedipus), the legendary king of Thebes; his descendants are declared unfit to rule in Euripides’ Phoenissae",
+  },
+  {
+    head: "Kyklops",
+    pos: "proper noun",
+    gloss: "the Kyklops (Cyclops), the one-eyed giant; Euripides’ Kyklops declares his belly his supreme god",
+  },
+  {
+    head: "Enhodia",
+    pos: "proper noun",
+    gloss: "Greek goddess Enodia (Enhodia), ‘she of the road’, named among the gods who might be behind a seizure, with Poseidon, Apollon Nomios, Ares and Hekate",
+  },
+  {
+    head: "Tibullus",
+    pos: "proper noun",
+    gloss: "Tibullus, Roman elegiac poet (cited at IV 13, 2)",
+  },
+  {
+    head: "Aequitas",
+    pos: "proper noun",
+    gloss: "Roman personified virtue Aequitas (‘fairness’), one of the imperial qualities honoured as divine beings",
+  },
+  {
+    head: "Tranquillitas",
+    pos: "proper noun",
+    gloss: "Roman personified virtue Tranquillitas (‘calm’), one of the imperial qualities honoured as divine beings",
+  },
+  {
+    head: "Pudicitia",
+    pos: "proper noun",
+    gloss: "Roman personified virtue Pudicitia (‘chastity’), among the qualities honoured as divine beings, here in Pudicitia Augustae",
+  },
+  {
+    head: "Gloria",
+    pos: "proper noun",
+    gloss: "Roman personified Gloria (‘glory’), one of the abstract divine beings of the imperial cult",
+  },
+  {
+    head: "Apelles",
+    pos: "proper noun",
+    gloss: "Greek personal name Apelles (also the name of the famous painter); Usener cites it, as very common in its various forms, among personal names built on Apell-, the old form of the god-name Apollon",
+  },
+  {
+    head: "Apello",
+    pos: "proper noun",
+    gloss: "early Latin form of the name Apollo, the form in which, as the German passage argues, the Romans first took over the god",
+  },
+  {
+    head: "Idalion",
+    pos: "proper noun",
+    gloss: "Idalion, a city of Cyprus, known for its bronze tablet with an inscription in the Cypriot dialect",
+  },
+  {
+    head: "Appollonius",
+    pos: "proper noun",
+    gloss: "spelling of the personal name Apollonius with double p, found in isolated Roman inscriptions of southern Italy",
+  },
+  {
+    head: "Appellasius",
+    pos: "proper noun",
+    gloss: "Latin gentile name on a stone from Aquinum, cited as the basic form of the Greek Apellaios with the full ending -asios",
+  },
+  {
+    head: "Messaperlande",
+    pos: "proper noun",
+    gloss: "the land of the Messapians in south-eastern Italy, called Apulia (Apuli, the people)",
+  },
+  {
+    head: "Pellonia",
+    pos: "proper noun",
+    gloss: "Roman goddess (indigitamenta) who ward off an enemy attack",
+  },
+  {
+    head: "Vesta",
+    pos: "proper noun",
+    gloss: "Roman goddess of the hearth, of the house and of the community, the counterpart of Greek Hestia",
+  },
+  {
+    head: "Teutates",
+    pos: "proper noun",
+    gloss: "Celtic god Teutates, named with Taranis and Hesus as a god of the Celts",
+  },
+  {
+    head: "Zio",
+    pos: "proper noun",
+    gloss: "Old High German god Zio (Tiu), named with Wuotan and Donar among the gods of the Germans",
+  },
+  {
+    head: "Saramā",
+    pos: "proper noun",
+    gloss: "Vedic Saramā, the divine bitch (‘god’s hound’), mother of Sārameyas",
+  },
+  {
+    head: "Eugène",
+    pos: "proper noun",
+    gloss: "Eugène Burnouf (1801–1852), French Orientalist and pioneer of Avestan and Sanskrit studies",
+  },
+  {
+    head: "Tutĭnus",
+    pos: "proper noun",
+    gloss: "Roman protective god Tutinus (also Tutanus), joined with Mutinus as Mutinus Tutinus to stress the protection given by the fascinum",
+  },
+  {
+    head: "Adonis",
+    pos: "proper noun",
+    gloss: "Adonis, the beloved of Aphrodite; the German passage compares Phaon, called her favourite as well",
+  },
+  {
+    head: "Pyrgopolinices",
+    pos: "proper noun",
+    gloss: "Pyrgopolinices (‘wall-breaker of cities’), the boastful soldier of Plautus’ Miles gloriosus",
+  },
+  {
+    head: "Tibios",
+    pos: "proper noun",
+    gloss: "Bithynian name of Tiphys, the helmsman of the Argo, who was feared there as a nightmare spirit",
+  },
+  {
+    head: "Enyalios",
+    pos: "proper noun",
+    gloss: "Greek war god Enyalios, who at Lakedaimon was formerly called Theritas and received sacrifices in the Phoibaion",
+  },
+  {
+    head: "Kolophoniers",
+    pos: "proper noun",
+    gloss: "the man of Kolophon, i.e. Xenophanes of Kolophon, the philosopher whose verse names the god ‘all eye, all ear, all thought’",
+  },
+  {
+    head: "Lucius",
+    pos: "proper noun",
+    gloss: "Lucius, a Roman first name; in Usener the hero of Apuleius’ Metamorphoses, who prays to Isis in book XI",
+  },
+  {
+    head: "Hippolytos",
+    pos: "proper noun",
+    gloss: "Hippolytos, early Christian writer, whose work (5, 9) preserves a hymn fragment to Attis",
+  },
+  {
+    head: "Hadrian",
+    pos: "proper noun",
+    gloss: "Hadrian, Roman emperor (117–138 AD); Serapis appears on Alexandrian coins from his time",
+  },
+  {
+    head: "Panteus",
+    pos: "proper noun",
+    gloss: "Latin spelling of Greek Pantheos, ‘all-god’; the liber glossarum defines it as a god who has in himself all meanings, as it were the god of all",
+  },
+  {
+    head: "Moire",
+    pos: "proper noun",
+    gloss: "Moira (plural Moiren), the Greek Fates, imagined as giving gifts at a birth",
+  },
+  {
+    head: "Chersonesiten",
+    pos: "proper noun",
+    gloss: "the inhabitants of the Chersonese, who worshipped the meteoric stone of Aigospotamoi as divine for centuries",
+  },
+  {
+    head: "Sicilier",
+    pos: "proper noun",
+    gloss: "the Sicilians, who in a list of the names of the one goddess call her Persephone",
+  },
+  {
+    head: "Serapis",
+    pos: "proper noun",
+    gloss: "Serapis, Graeco-Egyptian god uniting Zeus, Pluton, Dionysos and Osiris; the model of religious syncretism",
+  },
+  {
+    head: "Augustus",
+    pos: "proper noun",
+    gloss: "Augustus, the first Roman emperor (27 BC–14 AD), and the title of the emperors after him (genitive Augusti, genitive plural Augustorum); the qualities of the emperor are made divine in forms such as Pietas Augusti",
+  },
+  {
+    head: "Pantheus",
+    pos: "proper noun",
+    gloss: "Latin: ‘all-god’, an epithet attached in inscriptions to Priapos (Pantheus Priepus, CIL III 1139), Iuppiter and Silvanus",
+  },
+  {
+    head: "Catullus",
+    pos: "proper noun",
+    gloss: "Catullus, Roman poet; cited in Usener for the use of soles ‘suns’ for days (8, 3; 5, 4)",
+  },
+  {
+    head: "Sappho",
+    pos: "proper noun",
+    gloss: "Sappho, Greek lyric poet of Lesbos; later poetry told of her love for Phaon",
+  },
+  {
+    head: "Diokaisareia",
+    pos: "proper noun",
+    gloss: "Diokaisareia, city in Cilicia, whose bronze coins of Julia Domna and the younger Philippus show a thunderbolt on a throne; also a city of the same name in Galilee",
+  },
+  {
+    head: "Orestes",
+    pos: "proper noun",
+    gloss: "Orestes, son of Agamemnon, the mother-killer of Greek tragedy",
+  },
+  {
+    head: "Alexikakos",
+    pos: "proper noun",
+    gloss: "Greek: ‘averter of evil’, epithet of Apollon, worshipped at Athens with a statue before the temple of Apollon Patroos",
+  },
+  {
+    head: "Faunus",
+    pos: "proper noun",
+    gloss: "Faunus, old Latin god, with whom Usener compares Greek Phaon; the name is formed from fau-, with fauonius",
+  },
+  {
+    head: "Mithras",
+    pos: "proper noun",
+    gloss: "Mithras, Iranian god of light, worshipped in the Roman empire; in the Nemrud-Dagh inscription of Antiochos of Kommagene, Apollon Mithras Helios",
+  },
+  {
+    head: "Thoer",
+    pos: "proper noun",
+    gloss: "Thoer, the people of Mount Athos, in Theophrastos’ story swallowed by the earth for their godlessness",
+  },
+  {
+    head: "Dryoper",
+    pos: "proper noun",
+    gloss: "the Dryopes, a rough mountain people of northern Greece, named with the Athamanes and Aithikes",
+  },
+  {
+    head: "Hymenaios",
+    pos: "proper noun",
+    gloss: "Hymenaios, Greek wedding god, the adjectival extension of Hymen, known to the Greeks from the refrain of wedding songs",
+  },
+  {
+    head: "Tutinus",
+    pos: "proper noun",
+    gloss: "Tutinus (also Tutanus), Roman god of the fascinum, joined with Mutinus as Mutinus Tutinus",
+  },
+  {
+    head: "Taranis",
+    pos: "proper noun",
+    gloss: "Taranis, Celtic god named with Teutates and Hesus",
+  },
+  {
+    head: "Oiantheia",
+    pos: "proper noun",
+    gloss: "Oiantheia, city of the Ozolian Locrians, one of the places that have the month Apellaios",
+  },
+  {
+    head: "Aquinum",
+    pos: "proper noun",
+    gloss: "Aquinum, town in Latium; a stone found there gives the family name Appellasius",
+  },
+  {
+    head: "Apulia",
+    pos: "proper noun",
+    gloss: "Apulia, region of south-eastern Italy; Apuli, its people",
+  },
+  {
+    head: "Parthenopaios",
+    pos: "proper noun",
+    gloss: "Parthenopaios, son of Atalante, one of the Seven against Thebes, who swears by his spear in Aischylos",
+  },
+  {
+    head: "Seleukeia",
+    pos: "proper noun",
+    gloss: "Seleukeia in Pieria, city founded by Seleukos Nikator, where he established a cult",
+  },
+  {
+    head: "Epikur",
+    pos: "proper noun",
+    gloss: "Epikur, the Greek philosopher Epicurus, who allowed that the sun might be new each day",
+  },
+  {
+    head: "Nisus",
+    pos: "proper noun",
+    gloss: "Nisus, companion of Euryalus in Vergil’s Aeneid (9, 184)",
+  },
+  {
+    head: "Teukros",
+    pos: "proper noun",
+    gloss: "Teukros, the Greek archer of the Iliad, whose bowstring Zeus breaks",
+  },
+  {
+    head: "Eteokles",
+    pos: "proper noun",
+    gloss: "Eteokles, son of Oidipus, who falls with his brother Polyneikes in Aischylos’ Seven against Thebes",
+  },
+  {
+    head: "Aigisthos",
+    pos: "proper noun",
+    gloss: "Aigisthos, murderer of Agamemnon; Aischylos’ Orestes calls his house possessed by a daimon (Choephoroi 566)",
+  },
+  {
+    head: "Nomios",
+    pos: "proper noun",
+    gloss: "Nomios, epithet of Apollon (Apollon Nomios), as pastoral god",
+  },
+  {
+    head: "Februus",
+    pos: "proper noun",
+    gloss: "Februus, Roman god of purification (lustration)",
+  },
+  {
+    head: "Theritas",
+    pos: "proper noun",
+    gloss: "Theritas, the earlier name of Enyalios, to whom sacrifice was offered in the cult Usener mentions",
+  },
+  {
+    head: "Nemrud",
+    pos: "proper noun",
+    gloss: "Nemrud-Dagh, mountain in Kommagene where King Antiochos set up his inscription naming Zeus Ahuramazda, Apollon Mithras Helios and others",
+  },
+  {
+    head: "Diktynna",
+    pos: "proper noun",
+    gloss: "Diktynna, Cretan goddess, identified by the Cretans with Artemis",
+  },
+  {
+    head: "Attis",
+    pos: "proper noun",
+    gloss: "Attis, Phrygian god, the beloved of the Great Mother; a hymn fragment to him is preserved by Hippolytos",
+  },
+  {
+    head: "Agrippa",
+    pos: "proper noun",
+    gloss: "Agrippa, Roman statesman, founder of the Pantheon in Rome",
+  },
+  {
+    head: "Antisthenes",
+    pos: "proper noun",
+    gloss: "Antisthenes, Greek philosopher, follower of Sokrates; Usener says he had scented τὸ πᾶν (‘the all’) in the god Pan",
+  },
+  {
+    head: "Horatius",
+    pos: "proper noun",
+    gloss: "Horatius, in Usener the Roman poet Horace, cited for the word mūto and for the Carmen saeculare",
+  },
+  {
+    head: "Varuṇa",
+    pos: "proper noun",
+    gloss: "Varuṇa, Indian (Vedic) god of heaven; Usener sets him against the Greek Uranos",
+  },
+  {
+    head: "Eleusinier",
+    pos: "proper noun",
+    gloss: "the Eleusinians, people of Eleusis, who call the great goddess Demeter",
+  },
+  {
+    head: "Fortuna",
+    pos: "proper noun",
+    gloss: "Fortuna, the Roman goddess of fortune and luck, matched with the Greek Tyche; in Usener, named among the imperial coin deities (Fortuna Aug.), for a single occasion as Fortuna redux for a safe return, and as the goddess of luck who in the imperial age leans toward monotheism",
+  },
+  {
+    head: "Xenophanes",
+    pos: "proper noun",
+    gloss: "Xenophanes of Kolophon, Greek poet and philosopher; in Usener, the first to break with polytheism and demand a single deity",
+  },
+  {
+    head: "Keraunos",
+    pos: "proper noun",
+    gloss: "Greek κεραυνός, the thunderbolt; in Usener, worshipped by the Macedonians as a god in itself, without visible link to Zeus, as shown by its use as a surname of Seleukos III and of a Ptolemaios and by the cults of Seleukeia in Pieria and Diokaisareia in Kilikia",
+  },
+  {
+    head: "Pantheos",
+    pos: "proper noun",
+    gloss: "Greek ‘all-god’; in Usener, the idea of ‘all gods’ condensed into one ‘all-god’, though the Greek month names Pantheon and Pantheios presuppose only a festival of all gods, not a god Pantheos",
+  },
+  {
+    head: "Salus",
+    pos: "proper noun",
+    gloss: "Salus, the Roman goddess of health, safety and welfare; in Usener, one of the imperial blessings honoured on the coins (Salus Aug.)",
+  },
+  {
+    head: "Apotropaios",
+    pos: "proper noun",
+    gloss: "Greek ‘averter of evil’, epithet of Apollon; in Usener, a Dodona oracle bids the Athenians sacrifice a bull to Apollon Apotropaios, and the cry ‘Apollon apotropaie’ (‘help, god’) was common",
+  },
+  {
+    head: "Sārameyas",
+    pos: "proper noun",
+    gloss: "Sanskrit Sārameya, son of Saramā, the bitch of the gods; in Usener, the Indian counterpart that matches Greek Hermeias most exactly in sound, yet is almost without substance even in the Rigveda",
+  },
+  {
+    head: "Aithiker",
+    pos: "proper noun",
+    gloss: "the Aithikes, a rough mountain people of northern Greece; in Usener, named with the Dryopes and Athamanes as tribes that remained in a primitive state until the fifth century BC",
+  },
+  {
+    head: "ialemos",
+    pos: "noun",
+    gloss: "Greek ialemos, a lament or dirge; in Usener, named like the paian after the god invoked in its refrain",
+  },
+  {
+    head: "Kadmos",
+    pos: "proper noun",
+    gloss: "Kadmos (Cadmus), the legendary founder of Thebes in Boiotia; ‘Kadmos’ city’ is Thebes",
+  },
+  {
+    head: "Nikator",
+    pos: "proper noun",
+    gloss: "Greek ‘Victor’, surname of Seleukos I, who as founder of Seleukeia in Pieria established the cult of the thunderbolt Keraunos there",
+  },
+  {
+    head: "Kapaneus",
+    pos: "proper noun",
+    gloss: "Kapaneus, one of the Seven against Thebes; in Usener, struck by lightning, he alone was set apart from the common pyre of the fallen heroes in Euripides",
+  },
+  {
+    head: "Menippos",
+    pos: "proper noun",
+    gloss: "Menippos of Gadara, Cynic satirist, model of Varro’s satires; in Usener, the idea of three hundred beheaded Jupiters in a Varronian satura was taken from him",
+  },
+  {
+    head: "Euryale",
+    pos: "proper noun",
+    gloss: "Euryalus, the young companion of Nisus in Vergil’s Aeneid (Euryale is the vocative); Nisus asks him whether the gods put their ardour into men’s minds or whether each man’s fierce desire becomes his god",
+  },
+  {
+    head: "Tydiden",
+    pos: "proper noun",
+    gloss: "the son of Tydeus, that is Diomedes (Greek Tydeides); in Usener, Hektor boasts he will never yield before the Tydiden",
+  },
+  {
+    head: "Polyneikes",
+    pos: "proper noun",
+    gloss: "Polyneikes, son of Oidipous and brother of Eteokles; in Usener, he and Eteokles fell, according to Aischylos, ‘possessed by a god’ (daimonontes) in blind folly",
+  },
+  {
+    head: "Theognis",
+    pos: "proper noun",
+    gloss: "Theognis of Megara, Greek elegiac poet; in Usener, cited for the thought that a daimon falls to a man at birth, which was already complete in the time of the Orphics, Theognis and Pindaros",
+  },
+  {
+    head: "Andronicus",
+    pos: "proper noun",
+    gloss: "in Usener, Livius Andronicus, the earliest Roman poet, from whom he runs the line of early Latin literature to Ennius and Catullus",
+  },
+  {
+    head: "Hesus",
+    pos: "proper noun",
+    gloss: "Hesus (Esus), a Celtic god; in Usener, named with Teutates and Taranis as one of the personal gods of the Celts",
+  },
+  {
+    head: "Thrinakia",
+    pos: "proper noun",
+    gloss: "Thrinakia, the island where Helios keeps his herd of cattle in the Odyssey",
+  },
+  {
+    head: "Chaleion",
+    pos: "proper noun",
+    gloss: "Chaleion, a city of the Lokrians; in Usener, one of the places, with Oiantheia, where the month name Apellaios is found",
+  },
+  {
+    head: "Apulu",
+    pos: "proper noun",
+    gloss: "Etruscan name of Apollon, more commonly Aplu (also Aplun); in Usener, formed like the Thessalian Ἄπλουν from a Greek Ἄπ(ο)λων",
+  },
+  {
+    head: "Apuli",
+    pos: "proper noun",
+    gloss: "the Apuli, the people of Apulia in south-eastern Italy; in Usener, Apulia and Apuli were names used by the first Greek settlers in the Messapian land, a use of the god’s name",
+  },
+  {
+    head: "Patroos",
+    pos: "proper noun",
+    gloss: "Greek ‘of the fathers’, epithet of Apollon; in Usener, the temple of Apollon Patroos stood at the market of Athens, and before it the statue of Apollon Alexikakos by Kalamis",
+  },
+  {
+    head: "Gaia",
+    pos: "proper noun",
+    gloss: "Gaia (Ge), the Greek goddess Earth, also the ordinary Greek word for ‘earth’; in Usener, art shows her begging for rain without rising above the girdle",
+  },
+  {
+    head: "Mutunus",
+    pos: "proper noun",
+    gloss: "Mutunus or Mutinus, Roman protective god of male generative power, joined with Tutanus as Mutinus Tutinus; in Usener, brides sat on his lap to win fertility",
+  },
+  {
+    head: "Mytilene",
+    pos: "proper noun",
+    gloss: "Mytilene, the chief city of the island of Lesbos; in Usener, named after Mytōn, a son of Poseidon, as Lesbian tradition told",
+  },
+  {
+    head: "Anauros",
+    pos: "proper noun",
+    gloss: "the Anauros, a river of Thessaly, which Iason crossed carrying Hera disguised as an old woman",
+  },
+  {
+    head: "Tiphys",
+    pos: "proper noun",
+    gloss: "Tiphys, the helmsman of the Argo; in Usener, a figure of Bithynian belief (there Tibios) feared as an alp (nightmare demon)",
+  },
+  {
+    head: "Therapnai",
+    pos: "proper noun",
+    gloss: "Therapnai (Therapne), a place in Lakedaimon near Sparta; in Usener, near it lay the Phoibaion, a sanctuary where sacrifice was made to Enyalios, formerly Theritas, not to Apollon",
+  },
+  {
+    head: "Panathenäen",
+    pos: "proper noun",
+    gloss: "the Panathenaia, the great festival of Athena at Athens",
+  },
+  {
+    head: "Tibur",
+    pos: "proper noun",
+    gloss: "Tibur (modern Tivoli), a town of Latium; in Usener, an inscription from Tibur (CIL XIV 3565) honours Priapos as all-powerful",
+  },
+  {
+    head: "Ahuramazda",
+    pos: "proper noun",
+    gloss: "Ahuramazda, the supreme god of the Persians; in Usener, King Antiochos of Kommagene’s inscription from the Nemrud-Dagh joins Zeus with Ahuramazda",
+  },
+  {
+    head: "Enyo",
+    pos: "proper noun",
+    gloss: "Enyo, Greek goddess of war, equated with the Roman Bellona; in Usener, one of the names under which the one goddess is worshipped, in the passage in which she names herself queen Isis",
+  },
+  {
+    head: "Ausonius",
+    pos: "proper noun",
+    gloss: "Ausonius, Latin poet of the fourth century AD, from Bordeaux; in Usener, his epigram (30) treats Dionysos, like Helios in Nonnos and Attis in a hymn fragment, as the all-embracing deity whose other names are local designations",
+  },
+  {
+    head: "Altis",
+    pos: "proper noun",
+    gloss: "the Altis, the sacred grove of Zeus at Olympia; in Usener, it had ‘altars of all gods’ according to Pausanias",
+  },
+  {
+    head: "Clodius",
+    pos: "proper noun",
+    gloss: "Publius Clodius, son of Marcus, Roman moneyer whose gold coins of 38 BC, in Usener, show a god with the attributes of Zeus, Helios, Hermes, Ares, Nike and Tyche",
+  },
+  {
+    head: "Puteoli",
+    pos: "proper noun",
+    gloss: "Puteoli (modern Pozzuoli), a port city on the Bay of Naples; in Usener, a dedication from Puteoli names a signum pantheum",
+  },
+  {
+    head: "Onomakritos",
+    pos: "proper noun",
+    gloss: "Onomakritos, Athenian oracle-collector and religious poet of the later sixth century BC, linked with Orphic mysticism; in Usener, the mysticism of Onomakritos and his circle could renew whole cults",
+  },
+  {
+    head: "Niken",
+    pos: "noun",
+    gloss: "the Nikai (Niken), plural of Nike, the Greek goddess of victory; in Usener, a multitude of Nikai on the balustrade of the Athenian Nike temple",
+  },
+  {
+    head: "Eiresione",
+    pos: "proper noun",
+    gloss: "Greek: the eiresione, an olive branch bound with white and purple woollen threads and hung with fruits and cups of honey, oil and wine, carried in procession at Athens in the month Pyanopsion (a harvest festival) and set up at the entrance of the Apollo temple and at the houses; the song sung with it addresses it as a person (‘Eiresione comes’)",
+  },
+  {
+    head: "Nemesianus",
+    pos: "proper noun",
+    gloss: "Roman poet of the late third century AD, author of the Eclogues and the Cynegetica (a hunting poem); cited in Usener for soles ‘suns’ used with a number for days (ecl. 2, 25)",
+  },
+  {
+    head: "Menander",
+    pos: "proper noun",
+    gloss: "Menander, Athenian poet of the New Comedy (c. 342–290 BC); cited in Usener for sayings on the daimon that attends each man and on gods as personified things",
+  },
+  {
+    head: "Poseidonios",
+    pos: "proper noun",
+    gloss: "Poseidonios, Greek Stoic philosopher and historian (c. 135–51 BC); Strabon reports his account of the Celtic peoples ‘after Poseidonios’",
+  },
+  {
+    head: "Mutinus",
+    pos: "proper noun",
+    gloss: "Roman protective god of the fascinum (the emblem of male power), also called Mutunus; later joined in one concept with Tutanus as Mutinus Tutinus; brides sat on his lap to obtain fertility",
+  },
+  {
+    head: "Fulgerator",
+    pos: "proper noun",
+    gloss: "Latin: ‘lightning-sender’ (from fulgur ‘lightning’), epithet of Iuppiter; Augustus dedicated a temple to Iuppiter Fulgerator at the approach to the Capitol in 22 BC and gave the god a bell as the attribute of a guardian of Iuppiter Capitolinus",
+  },
+  {
+    head: "Tutānus",
+    pos: "proper noun",
+    gloss: "Roman protective god, also Tutinus; in Usener joined with Mutinus (Mutinus Tutinus) to bring out the protection given by the fascinum",
+  },
+  {
+    head: "Runcinator",
+    pos: "proper noun",
+    gloss: "Roman god of weeding (from Latin runcare ‘to weed’), named in Usener beside Occator as a god who makes the harrowing or the weeding out of weeds prosper",
+  },
+  {
+    head: "Auerruncus",
+    pos: "proper noun",
+    gloss: "Roman god who averts misfortune; Varro derives the name from auertere ‘to turn away’ and says he is the god to whom people pray to avert dangers",
+  },
+  {
+    head: "Alastor",
+    pos: "proper noun",
+    gloss: "Greek Alastor, avenging spirit; in Usener a daimon ‘whose calling is not to forget’, named with the avenging Erinys",
+  },
+  {
+    head: "Teiresias",
+    pos: "proper noun",
+    gloss: "Teiresias, the blind seer of Thebes; in Euripides’ Phoinissai (888) he declares the descendants of Oidipus unfit to rule, as possessed by a daimon",
+  },
+  {
+    head: "Ate",
+    pos: "proper noun",
+    gloss: "Ate (Ἄτη), the Greek personified Delusion or Ruin; Homer gives this shadowy abstract figure flesh and blood in Iliad 19, 91 ff. and 126 ff",
+  },
+  {
+    head: "Lygdamus",
+    pos: "proper noun",
+    gloss: "Lygdamus, Roman elegiac poet whose poems stand in the collection of Tibullus (book 3); cited in Usener for a wife’s own Venus (6, 47)",
+  },
+  {
+    head: "Polyphron",
+    pos: "proper noun",
+    gloss: "Polyphron, uncle of Alexander, tyrant of Pherai in Thessaly; Alexander killed him with a lance, which he afterwards dedicated in a temple and worshipped under the name Tychon",
+  },
+  {
+    head: "Christophoros",
+    pos: "proper noun",
+    gloss: "Christian saint, Saint Christopher (‘Christ-bearer’), who in legend carried the child Jesus across a river by night",
+  },
+  {
+    head: "Argo",
+    pos: "proper noun",
+    gloss: "the Argo, the ship of Iason and the Argonauts; its steersman was Tiphys",
+  },
+  {
+    head: "Artagnes",
+    pos: "proper noun",
+    gloss: "Iranian god, equated in the inscription of King Antiochos of Kommagene at Nemrud Dagh with Herakles and Ares",
+  },
+  {
+    head: "Bellona",
+    pos: "proper noun",
+    gloss: "Bellona, the Roman goddess of war, given in Usener as the Latin counterpart of the Greek Enyo",
+  },
+  {
+    head: "Phoibaion",
+    pos: "proper noun",
+    gloss: "the Phoibaion, a sanctuary near Therapnai in Lakedaimon that bore this name although sacrifice was made there not to Apollon but to Enyalios, formerly Theritas",
+  },
+  {
+    head: "Bulis",
+    pos: "proper noun",
+    gloss: "Bulis, a town in Phokis, where ‘the greatest’ (Μέγιστος) god was worshipped without further name",
+  },
+  {
+    head: "Tegea",
+    pos: "proper noun",
+    gloss: "Tegea, a city of Arkadia in the Peloponnese; W. Vischer found there a marble block combining six herms with the inscription ‘to all gods’",
+  },
+  {
+    head: "Lamia",
+    pos: "proper noun",
+    gloss: "Lamia, a town in Thessaly, one of the places where the month name Ἀπελλαῖος is found",
+  },
+  {
+    head: "Tamassos",
+    pos: "proper noun",
+    gloss: "Tamassos, a city on Cyprus; an inscription there in the local script has a dedication to Ἀπείλων (Apollon)",
+  },
+  {
+    head: "Messana",
+    pos: "proper noun",
+    gloss: "Messana (Messina), city in Sicily; the Mamertine inscription found there (Ἀππελλουνηι σακορο) gives the Oscan form Appellun",
+  },
+  {
+    head: "Aplun",
+    pos: "proper noun",
+    gloss: "Etruscan form of the name Apollon (Apulu, more commonly Aplu, also Aplun with the ending kept)",
+  },
+  {
+    head: "Appellun",
+    pos: "proper noun",
+    gloss: "Oscan form of the name Apollon, attested by the Mamertine inscription of Messana; Usener takes it to show that the Oscans got the name from the coastal Greeks with doubled p",
+  },
+  {
+    head: "Kalamis",
+    pos: "proper noun",
+    gloss: "Kalamis, Greek sculptor of the fifth century BC; in Usener the maker of the statue of Apollon Alexikakos at Athens",
+  },
+  {
+    head: "Persius",
+    pos: "proper noun",
+    gloss: "Persius, Roman satirist of the first century AD; cited in Usener for the di depellentes (5, 167) and for soles ‘suns’ (5, 41)",
+  },
+  {
+    head: "Hermeias",
+    pos: "proper noun",
+    gloss: "Greek form of the name Hermes; in Usener it seems to correspond in sound exactly to the Indian Sārameyas, son of Saramā",
+  },
+  {
+    head: "Soman",
+    pos: "proper noun",
+    gloss: "Vedic by-form of the name of the god Soma, which in Usener allows a certain connection with the Greek Ὑμήν (Hymen)",
+  },
+  {
+    head: "Lucilius",
+    pos: "proper noun",
+    gloss: "Lucilius, Roman satirist (second century BC); he and Horace kept the old word mutto or muto, the emblem of male power",
+  },
+  {
+    head: "Roccapia",
+    pos: "proper noun",
+    gloss: "Roccapia, a village in the Abruzzi (Italy) where, in Usener’s account, a harvest custom with a straw man is still kept",
+  },
+  {
+    head: "Wuotan",
+    pos: "proper noun",
+    gloss: "Wuotan, the Germanic god (Old Norse Odinn), named in Usener among the personal gods of the Germans beside Donar and Zio",
+  },
+  {
+    head: "Dagh",
+    pos: "proper noun",
+    gloss: "Turkish dağ ‘mountain’, as in Nemrud Dagh, the mountain in Kommagene (south-eastern Asia Minor) with the inscription of King Antiochos",
+  },
+  {
+    head: "Panthea",
+    pos: "proper noun",
+    gloss: "In Usener, Latin feminine of Pantheus, the ‘all-goddess’ meant to unite all gods (CIL VIII 9018); elsewhere a Greek woman’s name, e.g. Pantheia in Xenophon’s Cyropaedia",
+  },
+  // Usener §§15–20: Latin and other non-German words
+  {
+    head: "natalis",
+    pos: "noun",
+    gloss: "Latin: ‘of birth’, as a noun ‘birthday’; for Usener Natalis, the god of the birthday, grew out of the chief feast of the Genius",
+  },
+  {
+    head: "pellere",
+    pos: "verb",
+    gloss: "Latin: to push, drive away, drive off",
+  },
+  {
+    head: "occidere",
+    pos: "verb",
+    gloss: "Latin: to fall, set (of the sun), die; used of the sun in soles occidere",
+  },
+  {
+    head: "quă",
+    pos: "adverb",
+    gloss: "Latin: a form of quam (‘as’) in quă-seí, which becomes quási",
+  },
+  {
+    head: "dier",
+    pos: "word root",
+    gloss: "Latin dine: di (‘gods’) with the question particle -ne, in Vergil’s dine hunc ardorem mentibus addunt (Aen. 9, 184), ‘do the gods put this ardour into minds?’",
+  },
+  {
+    head: "fingebant",
+    pos: "verb",
+    gloss: "Latin: they shaped, imagined (imperfect of fingere); fingebant simul credebantque: ‘they imagined and believed at once’",
+  },
+  {
+    head: "genio",
+    pos: "noun",
+    gloss: "Latin: dative or ablative of genius, the guardian spirit of a man; genio indulgere means ‘to indulge oneself, to treat oneself well’",
+  },
+  {
+    head: "aeternus",
+    pos: "adjective",
+    gloss: "Latin: eternal (dative Aeterno)",
+  },
+  {
+    head: "imperator",
+    pos: "noun",
+    gloss: "Latin: commander, emperor (genitive imperatoris)",
+  },
+  {
+    head: "trecenti",
+    pos: "numeral",
+    gloss: "Latin: three hundred; trecenti Ioues sine capitibus, ‘three hundred Jupiters without heads’",
+  },
+  {
+    head: "bidental",
+    pos: "noun",
+    gloss: "Latin: a spot struck by lightning, enclosed and consecrated",
+  },
+  {
+    head: "fascinum",
+    pos: "noun",
+    gloss: "Latin: the phallus, or a phallic amulet, as protection against the evil eye; for Usener its protective power is deified in Mutinus Tutinus",
+  },
+  {
+    head: "mutto",
+    pos: "noun",
+    gloss: "Latin: an old word for the male member, found in Lucilius and Horace (derivative mutonium, amulet)",
+  },
+  {
+    head: "Fáu",
+    pos: "word root",
+    gloss: "Latin stem fau- (in fauonius); the accented form Fáu-ōnus is reconstructed, with Greek Φάων as the counterpart",
+  },
+  {
+    head: "hînaht",
+    pos: "adverb",
+    gloss: "Middle High German hînaht, ‘tonight’ (modern heinacht, heint), from hia naht",
+  },
+  {
+    head: "tágu",
+    pos: "noun",
+    gloss: "Old German instrumental of ‘day’, in hiu tágu, the original of Old High German hiutu, modern heute",
+  },
+  {
+    head: "jâru",
+    pos: "noun",
+    gloss: "Old German instrumental of ‘year’, in hiu jâru, the original of Old High German hiuro, modern heuer",
+  },
+  {
+    head: "ros",
+    pos: "noun",
+    gloss: "Middle High German ros, ‘horse’ (modern Ross), the noblest word of its group of horse names",
+  },
+  {
+    head: "Pax",
+    pos: "proper noun",
+    gloss: "Latin: peace; personified as a goddess, Pax (aeterna) among the blessings of the emperor’s rule",
+  },
+  {
+    head: "Iustitia",
+    pos: "proper noun",
+    gloss: "Latin: justice; one of the personified imperial virtues",
+  },
+  {
+    head: "Magnificentia",
+    pos: "proper noun",
+    gloss: "Latin: magnificence; one of the personified imperial virtues",
+  },
+  {
+    head: "Securitas",
+    pos: "proper noun",
+    gloss: "Latin: security, freedom from care; personified as a goddess",
+  },
+  {
+    head: "Aeternitati",
+    pos: "proper noun",
+    gloss: "Latin: to Eternity (dative of Aeternitas), in the dedication ‘Aeternitati’",
+  },
+  {
+    head: "Augustae",
+    pos: "proper noun",
+    gloss: "Latin: of the empress (genitive or dative of Augusta), as in Pudicitia Augustae",
+  },
+  {
+    head: "principis",
+    pos: "noun",
+    gloss: "Latin: of the princeps, the emperor (genitive of princeps)",
+  },
+  {
+    head: "signum",
+    pos: "noun",
+    gloss: "Latin: sign, image, statue; signum pantheum is an all-god image",
+  },
+  {
+    head: "puteal",
+    pos: "noun",
+    gloss: "Latin: well-curb; the enclosure round a place struck by lightning",
+  },
+  {
+    head: "Traiectus",
+    pos: "noun",
+    gloss: "Latin: crossing; Traiectus Aug., the emperor’s sea voyage",
+  },
+  {
+    head: "ardorem",
+    pos: "noun",
+    gloss: "Latin: ardour, passion (accusative of ardor), in Vergil’s dine hunc ardorem mentibus addunt",
+  },
+  {
+    head: "redir",
+    pos: "verb",
+    gloss: "Latin: redire, to go back, return",
+  },
+  {
+    head: "simul",
+    pos: "adverb",
+    gloss: "Latin: at the same time, together",
+  },
+  {
+    head: "liquidae",
+    pos: "adjective",
+    gloss: "Latin: liquid, fluid; the liquidae are the consonants l and r",
+  },
+  {
+    head: "quási",
+    pos: "conjunction",
+    gloss: "Latin: quasi, as if, as it were",
+  },
+  {
+    head: "mūto",
+    pos: "noun",
+    gloss: "Latin: mūto or mutto, an old word preserved in Lucilius and Horatius, from which mut(t)onium ‘amulet’ derives; the god Mutinus is named from it",
+  },
+  {
+    head: "ōnus",
+    pos: "noun",
+    gloss: "Latin ending -ōnus, as in Fau-ōnus",
+  },
+  {
+    head: "su",
+    pos: "word root",
+    gloss: "Indo-European root su, ‘to beget’; Usener derives Hymen and Soma(n), the ‘begetter’, from it, of the same stem as Greek υἱός and German sohn ‘son’",
+  },
+  {
+    head: "dyu",
+    pos: "word root",
+    gloss: "Indo-European root dyu, from which Zeus and related names derive; in Indian it is still a living word",
+  },
+  {
+    head: "varpũ",
+    pos: "noun",
+    gloss: "Lithuanian: in the name Krumìnė pradżũ varpũ, which Usener renders as the bush-woman of the first sheaf",
+  },
+  {
+    head: "hôdigo",
+    pos: "adverb",
+    gloss: "Old Saxon: today, from hiu tágu; the same word as Old High German hiutu and modern German heute",
+  },
+  {
+    head: "hiuro",
+    pos: "adverb",
+    gloss: "Old High German: this year, from hiu jâru; modern German heuer",
+  },
+  {
+    head: "pferit",
+    pos: "noun",
+    gloss: "Middle High German: horse, from medieval Latin parafredus; modern German Pferd",
+  },
+  {
+    head: "kypr",
+    pos: "adjective",
+    gloss: "Cypriot (dialect), as in Cypriot αἶλος for common Greek ἄλλος",
+  },
+  {
+    head: "kalathos",
+    pos: "noun",
+    gloss: "Greek: basket; the basket-shaped headdress of Serapis",
+  },
+  {
+    head: "Tropaion",
+    pos: "noun",
+    gloss: "Greek: trophy, the monument of a victory, set up on the battlefield",
+  },
+  {
+    head: "conseruator",
+    pos: "noun",
+    gloss: "Latin: preserver, saviour (conservator), as in Iuppiter conseruator Augusti",
+  },
+  {
+    head: "Aduentus",
+    pos: "noun",
+    gloss: "Latin: arrival (adventus); on imperial coins Aduentus Aug., the emperor’s arrival, beside Profectio ‘departure’ and Reditus ‘return’",
+  },
+  {
+    head: "Clementia",
+    pos: "noun",
+    gloss: "Latin: clemency, mildness; one of the imperial qualities honoured on the coinage",
+  },
+  {
+    head: "Munificentia",
+    pos: "noun",
+    gloss: "Latin: munificence, generosity; one of the imperial qualities honoured on the coinage",
+  },
+  {
+    head: "Hilaritas",
+    pos: "noun",
+    gloss: "Latin: cheerfulness, good humour; the emperor’s good mood honoured on the coinage",
+  },
+  {
+    head: "Abundantia",
+    pos: "noun",
+    gloss: "Latin: abundance, plenty; one of the imperial blessings honoured on the coinage",
+  },
+  {
+    head: "pantheum",
+    pos: "adjective",
+    gloss: "Latin: of all the gods (neuter of pantheus); signum pantheum is a figure that unites the attributes of many gods, as on a dedication from Puteoli",
+  },
+  {
+    head: "properare",
+    pos: "verb",
+    gloss: "Latin: to hasten (properent, ‘they hasten’, said of Vergil’s soles hiberni)",
+  },
+  {
+    head: "possum",
+    pos: "verb",
+    gloss: "Latin: to be able, can (possunt, ‘they can’)",
+  },
+  {
+    head: "mens",
+    pos: "noun",
+    gloss: "Latin: mind, intellect, spirit (mentibus, ‘in the minds’)",
+  },
+  {
+    head: "elogium",
+    pos: "noun",
+    gloss: "Latin: short inscription, epitaph; Usener sets it beside Greek ἐλεγεῖον as an example of e shifting to o beside l and r",
+  },
+  {
+    head: "salio",
+    pos: "verb",
+    gloss: "Latin: I leap (salire), which Usener sets beside Greek ἅλλομαι",
+  },
+  {
+    head: "Mile",
+    pos: "noun",
+    gloss: "Latin miles, ‘soldier’, in the title of Plautus’ comedy Miles gloriosus, ‘the braggart soldier’",
+  },
+  {
+    head: "saeculare",
+    pos: "adjective",
+    gloss: "Latin: of the age (neuter of saecularis); Horace’s carmen saeculare is his hymn for the Secular Games",
+  },
+  {
+    head: "hiutu",
+    pos: "adverb",
+    gloss: "Old High German: today (modern heute), which Usener derives from an earlier hiu tagu",
+  },
+  {
+    head: "hros",
+    pos: "noun",
+    gloss: "Old High German: horse (Middle High German ros, modern Ross)",
+  },
+  {
+    head: "dyāus",
+    pos: "noun",
+    gloss: "Sanskrit: sky, day, and also the god Dyaus (sky-father)",
+  },
+  {
+    head: "sunus",
+    pos: "noun",
+    gloss: "Gothic: son, which Usener sets beside Greek υἱός and German Sohn as from the root su",
+  },
+  {
+    head: "sūryāsūktam",
+    pos: "proper noun",
+    gloss: "Sanskrit: the Sūryā hymn of the Rigveda, from which the Indians take the consecrating verses for the acts of marriage; it tells how the god Soma brought Sūryā home",
+  },
+  {
+    head: "ian.",
+    pos: "abbreviation",
+    gloss: "abbreviation of Latin Ianuarias, ‘of January’, in the date VIII kal. ian. (25 December)",
+  },
+  {
+    head: "redux",
+    pos: "adjective",
+    gloss: "Latin: bringing back, returning (Fortuna redux, Neptunus redux of the emperor, for a happy return home)",
+  },
+  {
+    head: "seín",
+    pos: "conjunction",
+    gloss: "Old Latin seí, the older form of sī ‘if’ (as in quàm seí, which became quási)",
+  },
+  {
+    head: "femina",
+    pos: "noun",
+    gloss: "Latin: woman, female (in the Nemesianus line, of a female hound)",
+  },
+  {
+    head: "Profectio",
+    pos: "noun",
+    gloss: "Latin: setting out, departure (for the journey: Profectio Aug.)",
+  },
+  {
+    head: "Reditus",
+    pos: "noun",
+    gloss: "Latin: return, coming home (Reditus Aug.)",
+  },
+  {
+    head: "fulguritum",
+    pos: "noun",
+    gloss: "Latin: a place struck by lightning, which counted as sacred (also bidental, puteal)",
+  },
+  {
+    head: "satura",
+    pos: "noun",
+    gloss: "Latin: satire, a mixed poem; Usener cites a Varronian satura on three hundred headless Iuppiters",
+  },
+  {
+    head: "trini",
+    pos: "numeral",
+    gloss: "Latin: three each, three (trini soles ‘three suns’, i.e. three days)",
+  },
+  {
+    head: "comes",
+    pos: "noun",
+    gloss: "Latin: companion, attendant (Sol Inuictus comes Augusti)",
+  },
+  {
+    head: "Indulgentia",
+    pos: "noun",
+    gloss: "Latin: kindness, indulgence, a quality of the emperor honoured as a personified concept",
+  },
+  {
+    head: "Laetitia",
+    pos: "noun",
+    gloss: "Latin: joy, gladness (the good humour of the emperor, honoured as a personified concept)",
+  },
+  {
+    head: "pereo",
+    pos: "verb",
+    gloss: "Latin: to perish, pass away (perfect perierunt)",
+  },
+  {
+    head: "addo",
+    pos: "verb",
+    gloss: "Latin: to add, to put to (addunt ‘they add’)",
+  },
+  {
+    head: "ho",
+    pos: "word root",
+    gloss: "Latin ho-, the first part of hodie ‘today’ (from hod-die; hòd-díe becomes ho-díe and then hódie)",
+  },
+  {
+    head: "sĭquidem",
+    pos: "conjunction",
+    gloss: "Latin: if indeed, since (from seì quídem, with the first vowel shortened)",
+  },
+  {
+    head: "hĭquidem",
+    pos: "adverb",
+    gloss: "Latin: this indeed (from hic quidem, with the first vowel shortened, in Plautus)",
+  },
+  {
+    head: "gloriosus",
+    pos: "adjective",
+    gloss: "Latin: boastful, glorious (Plautus’ Miles gloriosus, the ‘Braggart Soldier’)",
+  },
+  {
+    head: "diuus",
+    pos: "adjective",
+    gloss: "Latin: divine; as a noun a god or deified person (dative diuo)",
+  },
+  {
+    head: "numen",
+    pos: "noun",
+    gloss: "Latin: divine will, divine power, a god (genitive numinis)",
+  },
+  {
+    head: "hiuto",
+    pos: "adverb",
+    gloss: "Old High German: today (hiutu or hiuto, later hiute, modern heute), from original hiu tágu",
+  },
+  {
+    head: "varanas",
+    pos: "noun",
+    gloss: "reconstructed original form, ‘the (that which) encompasses’, behind the god-name Uranos (and Varuṇa), before it became a god-concept",
+  },
+  {
+    head: "Rhetra",
+    pos: "noun",
+    gloss: "Greek ῥήτρα: ordinance, law; in Usener the law inscription of the Eleans",
+  },
+  {
+    head: "Daimonion",
+    pos: "noun",
+    gloss: "Greek δαιμόνιον: divine thing, spirit; the daimonion of Sokrates is his inner warning voice, which only ever dissuaded him",
+  },
+  {
+    head: "Pelop",
+    pos: "abbreviation",
+    gloss: "Pelop.: Plutarch’s Life of Pelopidas, cited by chapter",
+  },
+  // Usener §§15–20: German words, abbreviations and scholars
+  {
+    head: "Einzelerscheinung",
+    pos: "noun",
+    gloss: "single phenomenon, individual manifestation",
+  },
+  {
+    head: "Sonderbezeichnung",
+    pos: "noun",
+    gloss: "special designation, a separate name for a particular thing",
+  },
+  {
+    head: "götterlos",
+    pos: "adjective",
+    gloss: "godless, without gods",
+  },
+  {
+    head: "Korndämon",
+    pos: "noun",
+    gloss: "grain demon, the spirit imagined to live in the last sheaf",
+  },
+  {
+    head: "vorausliegen",
+    pos: "verb",
+    gloss: "to lie ahead, to precede (in time or logic)",
+  },
+  {
+    head: "dächsin",
+    pos: "noun",
+    gloss: "female badger (sow badger)",
+  },
+  {
+    head: "begriffswelt",
+    pos: "noun",
+    gloss: "world of concepts, the whole realm of human ideas",
+  },
+  {
+    head: "Hochzeitslied",
+    pos: "noun",
+    gloss: "wedding song (the Greek hymenaios)",
+  },
+  {
+    head: "Endziel",
+    pos: "noun",
+    gloss: "final goal, ultimate aim",
+  },
+  {
+    head: "tiefliegend",
+    pos: "adjective",
+    gloss: "deep-lying, deeply rooted",
+  },
+  {
+    head: "Völkertrennung",
+    pos: "noun",
+    gloss: "separation of the peoples (after the Tower of Babel)",
+  },
+  {
+    head: "herabgleien",
+    pos: "verb",
+    gloss: "to slide down, glide down (herabgleite: ‘slides down’)",
+  },
+  {
+    head: "machtfüll",
+    pos: "noun",
+    gloss: "fullness of power (machtfülle)",
+  },
+  {
+    head: "allsammt",
+    pos: "adverb",
+    gloss: "all together, one and all",
+  },
+  {
+    head: "überhand",
+    pos: "adverb",
+    gloss: "überhand nehmen: to gain the upper hand, to spread",
+  },
+  {
+    head: "unhellenisch",
+    pos: "adjective",
+    gloss: "un-Greek, non-Hellenic",
+  },
+  {
+    head: "machtkreis",
+    pos: "noun",
+    gloss: "sphere of power, domain of a god",
+  },
+  {
+    head: "landleut",
+    pos: "noun",
+    gloss: "country people, the rural folk (landleuten, dative plural)",
+  },
+  {
+    head: "aufpflanzen",
+    pos: "verb",
+    gloss: "to set up, plant (upright)",
+  },
+  {
+    head: "Erntelied",
+    pos: "noun",
+    gloss: "harvest song",
+  },
+  {
+    head: "Ährenbüschel",
+    pos: "noun",
+    gloss: "bunch of ears of grain",
+  },
+  {
+    head: "Hopser",
+    pos: "noun",
+    gloss: "hopping dance, a skipping peasant dance",
+  },
+  {
+    head: "herunterholen",
+    pos: "verb",
+    gloss: "to fetch down, bring down (heruntergeholt: ‘fetched down’)",
+  },
+  {
+    head: "einhergetragen",
+    pos: "verb",
+    gloss: "carried along (past participle of einhertragen, ‘to carry along in a procession’)",
+  },
+  {
+    head: "aufstecken",
+    pos: "verb",
+    gloss: "to stick up, put up (aufgesteckt: ‘put up’)",
+  },
+  {
+    head: "ungemischt",
+    pos: "adjective",
+    gloss: "unmixed; of wine, undiluted",
+  },
+  {
+    head: "backtrog",
+    pos: "noun",
+    gloss: "baking trough, kneading trough",
+  },
+  {
+    head: "ornamentiert",
+    pos: "adjective",
+    gloss: "ornamented, decorated",
+  },
+  {
+    head: "rücklehne",
+    pos: "noun",
+    gloss: "back rest of a chair or throne",
+  },
+  {
+    head: "götterglaubens",
+    pos: "noun",
+    gloss: "of the belief in gods (genitive of Götterglaube)",
+  },
+  {
+    head: "beschleichen",
+    pos: "verb",
+    gloss: "to steal upon, come over (beschleicht: ‘steals upon’)",
+  },
+  {
+    head: "zeitworen",
+    pos: "noun",
+    gloss: "verb (grammatical term; zeitwort)",
+  },
+  {
+    head: "blutsaugend",
+    pos: "adjective",
+    gloss: "blood-sucking",
+  },
+  {
+    head: "Bildungsstand",
+    pos: "noun",
+    gloss: "level of education",
+  },
+  {
+    head: "berührungspunkten",
+    pos: "noun",
+    gloss: "points of contact (dative plural of Berührungspunkt)",
+  },
+  {
+    head: "abmahnend",
+    pos: "adjective",
+    gloss: "warning against, dissuading",
+  },
+  {
+    head: "sternglauben",
+    pos: "noun",
+    gloss: "belief in the stars, astrology",
+  },
+  {
+    head: "Schlachtensieg",
+    pos: "noun",
+    gloss: "victory in battle (schlachtensiegs: genitive)",
+  },
+  {
+    head: "geradeso",
+    pos: "adverb",
+    gloss: "just so, in exactly the same way",
+  },
+  {
+    head: "angieng",
+    pos: "verb",
+    gloss: "concerned (old spelling of anging, preterite of angehen: to concern)",
+  },
+  {
+    head: "seereis",
+    pos: "noun",
+    gloss: "sea voyage (seereise)",
+  },
+  {
+    head: "augenblicksgottheiten",
+    pos: "noun",
+    gloss: "momentary deities, the gods of a single moment (plural of Augenblicksgottheit)",
+  },
+  {
+    head: "mäherin",
+    pos: "noun",
+    gloss: "reaper (woman), as the Greek epithet Amaia is explained",
+  },
+  {
+    head: "hineinragen",
+    pos: "verb",
+    gloss: "to reach into, project into",
+  },
+  {
+    head: "geschweig",
+    pos: "verb",
+    gloss: "geschweigen: to say nothing of, let alone (um der Italiker zu geschweigen: ‘not to mention the Italians’)",
+  },
+  {
+    head: "begriffskreis",
+    pos: "noun",
+    gloss: "circle of concepts, range of a notion",
+  },
+  {
+    head: "Praesensform",
+    pos: "noun",
+    gloss: "present-tense form",
+  },
+  {
+    head: "halbvers",
+    pos: "noun",
+    gloss: "half-verse, hemistich",
+  },
+  {
+    head: "Unentschiedenheit",
+    pos: "noun",
+    gloss: "indecision, undecidedness",
+  },
+  {
+    head: "geschlechtsnamen",
+    pos: "noun",
+    gloss: "gentile name, family name (dative singular of Geschlechtsname)",
+  },
+  {
+    head: "feindesangriff",
+    pos: "noun",
+    gloss: "enemy attack",
+  },
+  {
+    head: "proklisis",
+    pos: "noun",
+    gloss: "proclisis, the leaning of a word on the word that follows",
+  },
+  {
+    head: "worttheil",
+    pos: "noun",
+    gloss: "part of a word, word element",
+  },
+  {
+    head: "Zurückziehung",
+    pos: "noun",
+    gloss: "drawing back, retraction (of the accent)",
+  },
+  {
+    head: "suffixvocals",
+    pos: "noun",
+    gloss: "of the suffix vowel (genitive of Suffixvokal)",
+  },
+  {
+    head: "unkörperlich",
+    pos: "adjective",
+    gloss: "incorporeal, without a body",
+  },
+  {
+    head: "verbalformen",
+    pos: "noun",
+    gloss: "verb forms",
+  },
+  {
+    head: "Berufszweig",
+    pos: "noun",
+    gloss: "branch of an occupation, trade (plural berufszweige)",
+  },
+  {
+    head: "kücker",
+    pos: "noun",
+    gloss: "hunter’s word for the eyes of the hare",
+  },
+  {
+    head: "gefäng",
+    pos: "noun",
+    gloss: "hunter’s word for the fangs of the lynx",
+  },
+  {
+    head: "Rosenstock",
+    pos: "noun",
+    gloss: "pedicle of an antler, the base from which the stag’s antlers grow",
+  },
+  {
+    head: "Hinterlauf",
+    pos: "noun",
+    gloss: "hind leg of a hare or deer (plural hinterläufe)",
+  },
+  {
+    head: "standart",
+    pos: "noun",
+    gloss: "hunter’s word for the tail of fox, wolf and dog (standarte)",
+  },
+  {
+    head: "bärzeit",
+    pos: "noun",
+    gloss: "rutting season of the bear",
+  },
+  {
+    head: "welfen",
+    pos: "verb",
+    gloss: "hunter’s word for the bringing forth of young by the she-wolf and the bitch",
+  },
+  {
+    head: "waidmannssprach",
+    pos: "noun",
+    gloss: "huntsman’s language, the special vocabulary of hunters (waidmannssprache)",
+  },
+  {
+    head: "brummelochs",
+    pos: "noun",
+    gloss: "dialect word for the bull, used in central Germany",
+  },
+  {
+    head: "pferdewesen",
+    pos: "noun",
+    gloss: "horse-creature, a being of the horse kind",
+  },
+  {
+    head: "mutterschwein",
+    pos: "noun",
+    gloss: "brood sow, the female domestic pig",
+  },
+  {
+    head: "lûppe",
+    pos: "noun",
+    gloss: "variant form of luppe, a hunter’s word for the female hound (the Silesian form is lupe)",
+  },
+  {
+    head: "ohrlappen",
+    pos: "noun",
+    gloss: "ear lobes, flaps of the ear",
+  },
+  {
+    head: "Schulbildung",
+    pos: "noun",
+    gloss: "schooling, school education",
+  },
+  {
+    head: "artbegriffs",
+    pos: "noun",
+    gloss: "of the species concept (genitive of Artbegriff)",
+  },
+  {
+    head: "zatze",
+    pos: "noun",
+    gloss: "hunter’s word for the female hound, listed with luppe, tache and zaupe",
+  },
+  {
+    head: "mitforsch",
+    pos: "noun",
+    gloss: "fellow researcher (mitforscher)",
+  },
+  {
+    head: "gattungsbegriffen",
+    pos: "noun",
+    gloss: "generic concepts, class concepts (dative plural of Gattungsbegriff)",
+  },
+  {
+    head: "inhaltreicher",
+    pos: "adjective",
+    gloss: "rich in content, full of substance (inflected form of inhaltreich)",
+  },
+  {
+    head: "perikopen",
+    pos: "noun",
+    gloss: "pericopes, passages taken from a text for reading or recitation",
+  },
+  {
+    head: "hinüberfahren",
+    pos: "verb",
+    gloss: "to cross over, convey across (to the other side)",
+  },
+  {
+    head: "leukadisch",
+    pos: "adjective",
+    gloss: "of Leukas, Leukadian; the Leukadian rock is the cliff from which Sappho is said to have leapt",
+  },
+  {
+    head: "lebensnerv",
+    pos: "noun",
+    gloss: "vital nerve, the vital core of something",
+  },
+  {
+    head: "Windischmann",
+    pos: "proper noun",
+    gloss: "scholar cited as having already connected Vedic Soman with Greek Hymen",
+  },
+  {
+    head: "jochung",
+    pos: "noun",
+    gloss: "yoking, joining (as of the marriage), a title of Hera as Zygia",
+  },
+  {
+    head: "goldgeschmückt",
+    pos: "adjective",
+    gloss: "adorned with gold",
+  },
+  {
+    head: "lichtcultus",
+    pos: "noun",
+    gloss: "cult of light, worship of the rising sun with song and dance",
+  },
+  {
+    head: "erhabner",
+    pos: "adjective",
+    gloss: "more exalted, loftier (erhaben)",
+  },
+  {
+    head: "geheimcult",
+    pos: "noun",
+    gloss: "secret cult, mystery cult (geheimculten: dative plural)",
+  },
+  {
+    head: "aufschwingen",
+    pos: "verb",
+    gloss: "to soar up, rise (aufschwingt: ‘soars up’)",
+  },
+  {
+    head: "Glaubensmischung",
+    pos: "noun",
+    gloss: "mixing of beliefs, religious syncretism",
+  },
+  {
+    head: "reichsgott",
+    pos: "noun",
+    gloss: "imperial god, the god of the empire",
+  },
+  {
+    head: "Einheitsgottheit",
+    pos: "noun",
+    gloss: "single deity, the one god in whom all gods are united",
+  },
+  {
+    head: "Einheitsform",
+    pos: "noun",
+    gloss: "singular form, the singular (as opposed to the plural form)",
+  },
+  {
+    head: "cultusbegriff",
+    pos: "noun",
+    gloss: "concept of a cult, the notion under which a cult is practised",
+  },
+  {
+    head: "Bocksfuss",
+    pos: "noun",
+    gloss: "goat-foot, i.e. the goat-footed one (said of Pan)",
+  },
+  {
+    head: "gestautes",
+    pos: "adjective",
+    gloss: "dammed up (gestautes Wasser: dammed-up water)",
+  },
+  {
+    head: "Wvischer",
+    pos: "proper noun",
+    gloss: "W. Vischer, who found at Tegea a marble block with six herms, inscribed ‘to all gods’",
+  },
+  {
+    head: "Cange",
+    pos: "proper noun",
+    gloss: "du Cange, the compiler of the glossary of medieval Latin cited by Usener for the later use of soles",
+  },
+  {
+    head: "fast.",
+    pos: "abbreviation",
+    gloss: "Fasti, Ovid’s poem on the Roman calendar (as cited ‘fast. 2, 35’)",
+  },
+  {
+    head: "O.",
+    pos: "abbreviation",
+    gloss: "Optimus, in Iuppiter O. M. (Optimus Maximus)",
+  },
+  {
+    head: "Aen",
+    pos: "abbreviation",
+    gloss: "Aeneis, Vergil’s Aeneid",
+  },
+  {
+    head: "Herod.",
+    pos: "abbreviation",
+    gloss: "Herodotus; also the pseudo-Herodotean Life of Homer ([Herod.] v. Hom.); when cited by volume and page of Lentz (L.), the grammarian Herodian",
+  },
+  {
+    head: "Phoin",
+    pos: "abbreviation",
+    gloss: "Euripides’ Phoinissai (Phoenician Women)",
+  },
+  {
+    head: "Hel",
+    pos: "abbreviation",
+    gloss: "Euripides’ Helena",
+  },
+  {
+    head: "cyneg",
+    pos: "abbreviation",
+    gloss: "Cynegetica, Nemesianus’ poem on hunting",
+  },
+  {
+    head: "carm",
+    pos: "abbreviation",
+    gloss: "Carmen, as in Horace’s Carmen saeculare",
+  },
+  {
+    head: "Bernays",
+    pos: "proper noun",
+    gloss: "Jacob Bernays, German classical philologist, editor of Theophrastos’ work on piety",
+  },
+  {
+    head: "Burnouf",
+    pos: "proper noun",
+    gloss: "Eugène Burnouf, French orientalist who showed that mythical figures of the Zend-Avesta match gods of the Rigveda in name and original meaning",
+  },
+  {
+    head: "Stoa",
+    pos: "proper noun",
+    gloss: "the Stoa, the Stoic school of philosophy",
+  },
+  {
+    head: "Plautinischen",
+    pos: "adjective",
+    gloss: "Plautine, of Plautus, as in the Plautine Miles gloriosus",
+  },
+  {
+    head: "obliquen",
+    pos: "adjective",
+    gloss: "oblique; the oblique cases are all cases except the nominative",
+  },
+  {
+    head: "hervorwachsen",
+    pos: "verb",
+    gloss: "to grow forth, grow out of",
+  },
+  {
+    head: "dodonäisch",
+    pos: "adjective",
+    gloss: "of Dodona, Dodonaean; the Dodonaean oracle",
+  },
+  {
+    head: "Meteorstein",
+    pos: "noun",
+    gloss: "meteorite, a stone fallen from the sky",
+  },
+  {
+    head: "sprachgeschichtlich",
+    pos: "adjective",
+    gloss: "relating to the history of language",
+  },
+  {
+    head: "artbegriff",
+    pos: "noun",
+    gloss: "concept of a species or kind",
+  },
+  {
+    head: "forscherlebens",
+    pos: "noun",
+    gloss: "a researcher’s life (genitive of Forscherleben)",
+  },
+  {
+    head: "göttergebild",
+    pos: "noun",
+    gloss: "image of a god, divine figure",
+  },
+  {
+    head: "beobachtungsreihen",
+    pos: "noun",
+    gloss: "series of observations",
+  },
+  {
+    head: "beschlichen",
+    pos: "verb",
+    gloss: "stolen over, crept over (past participle of beschleichen); said of a feeling",
+  },
+  {
+    head: "Nachtfeier",
+    pos: "noun",
+    gloss: "night festival, a celebration held at night",
+  },
+  {
+    head: "umwohnend",
+    pos: "adjective",
+    gloss: "neighbouring, living around",
+  },
+  {
+    head: "thurmbau",
+    pos: "noun",
+    gloss: "building of a tower, as in the Tower of Babel",
+  },
+  {
+    head: "hereinspielen",
+    pos: "verb",
+    gloss: "to come into play, to intrude",
+  },
+  {
+    head: "gepflückten",
+    pos: "adjective",
+    gloss: "picked, plucked",
+  },
+  {
+    head: "Denkvorgang",
+    pos: "noun",
+    gloss: "thought process, process of thinking",
+  },
+  {
+    head: "Schnitterlied",
+    pos: "noun",
+    gloss: "reapers’ song, harvest song",
+  },
+  {
+    head: "winterfrucht",
+    pos: "noun",
+    gloss: "winter grain, crop sown in autumn",
+  },
+  {
+    head: "niederzulegen",
+    pos: "verb",
+    gloss: "to lay low, cut down (here: the ears of grain at harvest)",
+  },
+  {
+    head: "küchenhalle",
+    pos: "noun",
+    gloss: "kitchen hall, the hall in a farmhouse where the fire is",
+  },
+  {
+    head: "umbunden",
+    pos: "adjective",
+    gloss: "bound round, wrapped (past participle of umbinden)",
+  },
+  {
+    head: "segenverheissend",
+    pos: "adjective",
+    gloss: "promising blessing",
+  },
+  {
+    head: "segenswünschen",
+    pos: "noun",
+    gloss: "blessings, good wishes",
+  },
+  {
+    head: "Fetischdienst",
+    pos: "noun",
+    gloss: "fetish worship, worship of objects",
+  },
+  {
+    head: "herabgrücken",
+    pos: "verb",
+    gloss: "pressed down, lowered (herabgedrückt, past participle of herabdrücken)",
+  },
+  {
+    head: "Bronzemünzen",
+    pos: "noun",
+    gloss: "bronze coins",
+  },
+  {
+    head: "Klostergebäudes",
+    pos: "noun",
+    gloss: "monastery building (genitive of Klostergebäude)",
+  },
+  {
+    head: "mondlauf",
+    pos: "noun",
+    gloss: "course of the moon, a lunar month",
+  },
+  {
+    head: "zehnmonatlich",
+    pos: "adjective",
+    gloss: "of ten months, ten-month",
+  },
+  {
+    head: "sterbetag",
+    pos: "noun",
+    gloss: "day of death",
+  },
+  {
+    head: "Verhöhnung",
+    pos: "noun",
+    gloss: "mockery, derision",
+  },
+  {
+    head: "gehöhnen",
+    pos: "verb",
+    gloss: "mocked, taunted (gehöhnt, past participle of höhnen)",
+  },
+  {
+    head: "bescholtenheien",
+    pos: "noun",
+    gloss: "disrepute, bad reputation (Bescholtenheit)",
+  },
+  {
+    head: "fluchgöttinnen",
+    pos: "noun",
+    gloss: "curse goddesses, goddesses of cursing",
+  },
+  {
+    head: "ungrund",
+    pos: "noun",
+    gloss: "groundlessness, baselessness",
+  },
+  {
+    head: "kindsbein",
+    pos: "noun",
+    gloss: "child’s legs; von kindsbeinen an means from childhood on",
+  },
+  {
+    head: "Bilderschatz",
+    pos: "noun",
+    gloss: "stock of images, treasury of figures",
+  },
+  {
+    head: "Hauptfeier",
+    pos: "noun",
+    gloss: "main celebration",
+  },
+  {
+    head: "Niketempel",
+    pos: "noun",
+    gloss: "temple of Nike, the temple of Athena Nike at Athens",
+  },
+  {
+    head: "siechthums",
+    pos: "noun",
+    gloss: "of sickness, decline (genitive of old spelling Siechthum, Siechtum)",
+  },
+  {
+    head: "Lebenswendung",
+    pos: "noun",
+    gloss: "turn of life, turning point in life",
+  },
+  {
+    head: "garbenbringerin",
+    pos: "noun",
+    gloss: "sheaf-bearer (feminine), the meaning of Greek Ἀμαλλοφόρος",
+  },
+  {
+    head: "denkvermögens",
+    pos: "noun",
+    gloss: "of the faculty of thought (genitive of Denkvermögen)",
+  },
+  {
+    head: "denkvermögen",
+    pos: "noun",
+    gloss: "faculty of thought, intellect",
+  },
+  {
+    head: "Traumgott",
+    pos: "noun",
+    gloss: "dream god, the god of dreams",
+  },
+  {
+    head: "hausfriedens",
+    pos: "noun",
+    gloss: "of the peace of the house (genitive of Hausfrieden)",
+  },
+  {
+    head: "volgärgriechisch",
+    pos: "noun",
+    gloss: "vulgar Greek, the popular spoken Greek of later times",
+  },
+  {
+    head: "Unursprünglichkeit",
+    pos: "noun",
+    gloss: "not being original, secondary character",
+  },
+  {
+    head: "Schssssformel",
+    pos: "noun",
+    gloss: "closing formula, final formula",
+  },
+  {
+    head: "Apolloncult",
+    pos: "noun",
+    gloss: "cult of Apollon",
+  },
+  {
+    head: "zurückgeschoben",
+    pos: "adjective",
+    gloss: "pushed back, shifted back (said of the accent)",
+  },
+  {
+    head: "hinwegtreibend",
+    pos: "adjective",
+    gloss: "driving away",
+  },
+  {
+    head: "unerweitert",
+    pos: "adjective",
+    gloss: "unextended, without an added suffix",
+  },
+  {
+    head: "beziehungsworte",
+    pos: "noun",
+    gloss: "words of relation, particles that relate words to each other",
+  },
+  {
+    head: "proklitischen",
+    pos: "adjective",
+    gloss: "proclitic: leaning on the following word",
+  },
+  {
+    head: "heinen",
+    pos: "noun",
+    gloss: "heint, dialect: tonight, from hia naht",
+  },
+  {
+    head: "Begriffsdoppelung",
+    pos: "noun",
+    gloss: "doubling of a concept, saying one idea twice",
+  },
+  {
+    head: "schmerzgefühl",
+    pos: "noun",
+    gloss: "feeling of pain",
+  },
+  {
+    head: "bergleut",
+    pos: "noun",
+    gloss: "miners, mine workers",
+  },
+  {
+    head: "gebrech",
+    pos: "noun",
+    gloss: "hunting term: the snout of the wild boar",
+  },
+  {
+    head: "waidmesser",
+    pos: "noun",
+    gloss: "hunting term: the tongue of the red deer",
+  },
+  {
+    head: "augsprosse",
+    pos: "noun",
+    gloss: "hunting term: brow tine, the first tine of an antler",
+  },
+  {
+    head: "sprüng",
+    pos: "noun",
+    gloss: "hunting term: the hind legs of the hare",
+  },
+  {
+    head: "feisen",
+    pos: "noun",
+    gloss: "hunting term: feist, the fat of the deer",
+  },
+  {
+    head: "beschälen",
+    pos: "verb",
+    gloss: "hunting and stud term: to cover, said of a stallion mounting a mare",
+  },
+  {
+    head: "schweisen",
+    pos: "verb",
+    gloss: "hunting term: schweisst, bleeds, said of a deer",
+  },
+  {
+    head: "werthabstufungen",
+    pos: "noun",
+    gloss: "gradations of value",
+  },
+  {
+    head: "streitrießen",
+    pos: "noun",
+    gloss: "war horse (Streitross)",
+  },
+  {
+    head: "ranz",
+    pos: "noun",
+    gloss: "ranze: a name for the domestic sow",
+  },
+  {
+    head: "waldwiese",
+    pos: "noun",
+    gloss: "forest meadow, glade",
+  },
+  {
+    head: "Gehöröffnung",
+    pos: "noun",
+    gloss: "ear opening, the opening of the ear",
+  },
+  {
+    head: "Sonderausdruck",
+    pos: "noun",
+    gloss: "special expression, separate term",
+  },
+  {
+    head: "Farblosigkeit",
+    pos: "noun",
+    gloss: "colourlessness, lack of distinctive colour",
+  },
+  {
+    head: "Lautgebilde",
+    pos: "noun",
+    gloss: "sound form, word as formed of sounds",
+  },
+  {
+    head: "zaupe",
+    pos: "noun",
+    gloss: "hunting term for a female hunting dog, with luppe, tache, zatze",
+  },
+  {
+    head: "artbezeichnend",
+    pos: "adjective",
+    gloss: "denoting the species",
+  },
+  {
+    head: "botendienst",
+    pos: "noun",
+    gloss: "service as messenger, messenger’s duty",
+  },
+  {
+    head: "getreulich",
+    pos: "adverb",
+    gloss: "faithfully, loyally",
+  },
+  {
+    head: "männerkleidern",
+    pos: "noun",
+    gloss: "men’s clothes",
+  },
+  {
+    head: "wunderstück",
+    pos: "noun",
+    gloss: "marvel, wonder; here in the phrase ‘a marvel of a woman’, said of Sappho",
+  },
+  {
+    head: "weithinschauenden",
+    pos: "adjective",
+    gloss: "far-seeing, looking far out",
+  },
+  {
+    head: "neeschaffen",
+    pos: "verb",
+    gloss: "newly created (neugeschaffen)",
+  },
+  {
+    head: "anthropomorphischer",
+    pos: "adjective",
+    gloss: "anthropomorphic, in human form",
+  },
+  {
+    head: "cultusformen",
+    pos: "noun",
+    gloss: "forms of cult, cult practices",
+  },
+  {
+    head: "mäusevertreiber",
+    pos: "noun",
+    gloss: "mouse-expeller, driver away of mice (said of Apollon Smintheus)",
+  },
+  {
+    head: "bogenberühmt",
+    pos: "adjective",
+    gloss: "famed for the bow",
+  },
+  {
+    head: "vielnamig",
+    pos: "adjective",
+    gloss: "many-named, with many names",
+  },
+  {
+    head: "Entwicklungsgang",
+    pos: "noun",
+    gloss: "course of development",
+  },
+  {
+    head: "anknüpfungspunkt",
+    pos: "noun",
+    gloss: "point of connection, starting point",
+  },
+  {
+    head: "hendekasyllabischen",
+    pos: "adjective",
+    gloss: "hendecasyllabic: of eleven syllables",
+  },
+  {
+    head: "allgemeinbegriffen",
+    pos: "noun",
+    gloss: "general concepts",
+  },
+  {
+    head: "allerletzt",
+    pos: "adjective",
+    gloss: "very last, final",
+  },
+  {
+    head: "Siegeskranz",
+    pos: "noun",
+    gloss: "victor’s wreath, garland of victory",
+  },
+  {
+    head: "Naturnothwendigkeit",
+    pos: "noun",
+    gloss: "natural necessity, necessity of nature",
+  },
+  {
+    head: "aufdrücken",
+    pos: "verb",
+    gloss: "to press upon, stamp upon",
+  },
+  {
+    head: "luser",
+    pos: "noun",
+    gloss: "hunters’ word for the ears of noble game, with lauscher",
+  },
+  {
+    head: "erse",
+    pos: "noun",
+    gloss: "dialect word for horse (ross), also in g(e)reis-erse",
+  },
+  {
+    head: "Choeph.",
+    pos: "abbreviation",
+    gloss: "Choephoren (Choephoroi), the tragedy of Aischylos, the second play of the Oresteia",
+  },
+  {
+    head: "Androm",
+    pos: "abbreviation",
+    gloss: "Andromache, the tragedy of Euripides",
+  },
+  {
+    head: "ml",
+    pos: "abbreviation",
+    gloss: "abbreviation of mittellateinisch, Medieval Latin",
+  },
+  {
+    head: "CFHermann",
+    pos: "proper noun",
+    gloss: "Karl Friedrich Hermann, German classical scholar, whose well-known collection of Greek month names Usener cites",
+  },
+  {
+    head: "Gutschmid",
+    pos: "proper noun",
+    gloss: "Alfred von Gutschmid (1831–1887), German historian of the ancient world, whom Usener cites as having already sensed the historical core of Herodotus’ account of Greek religious history",
+  },
+  {
+    head: "Zendavesta",
+    pos: "proper noun",
+    gloss: "the Zend-Avesta, the sacred scripture of the Zoroastrians; in Usener, Eugène Burnouf showed that mythical figures of the Zendavesta agree in form and original meaning with gods of the Rigveda",
+  },
+  {
+    head: "edelwild",
+    pos: "noun",
+    gloss: "noble game, the hunters’ name for the larger deer; Usener lists its words for the ears (luser, lauscher) and the eyes (lichter, spiegel, leuchter)",
+  },
+  {
+    head: "Augenblicksbegriff",
+    pos: "noun",
+    gloss: "momentary concept: a notion formed from the experience of a single moment, which Usener also calls an Einzelbegriff (single concept)",
+  },
+  {
+    head: "Einzelmensch",
+    pos: "noun",
+    gloss: "individual human being, the single person",
+  },
+  {
+    head: "Lautbestand",
+    pos: "noun",
+    gloss: "the sounds a word consists of, its phonetic make-up",
+  },
+  {
+    head: "Abwehrer",
+    pos: "noun",
+    gloss: "averter, one who wards off (evil); in Usener, the god who drives off the demon of disease, the divine ‘physician’, is subordinated to the old ‘Averter’",
+  },
+  {
+    head: "Vielnamigkeit",
+    pos: "noun",
+    gloss: "having many names (Greek polyonymia); in Usener, a requirement and precondition of a higher personal god",
+  },
+  {
+    head: "Götterlehre",
+    pos: "noun",
+    gloss: "doctrine of the gods, the study of a religion’s gods; in Usener, ‘Griechische Götterlehre’ is the work F. G. Welcker had in view as the aim of his research life",
+  },
+  {
+    head: "unentwickelt",
+    pos: "adjective",
+    gloss: "undeveloped",
+  },
+  {
+    head: "Cultusform",
+    pos: "noun",
+    gloss: "form of cult, a cult practice",
+  },
+  {
+    head: "Hauptgott",
+    pos: "noun",
+    gloss: "chief god, principal god",
+  },
+  {
+    head: "weiterbauen",
+    pos: "verb",
+    gloss: "to go on building, build further",
+  },
+  {
+    head: "Grenznachbar",
+    pos: "noun",
+    gloss: "neighbour across a border",
+  },
+  {
+    head: "Bergstamm",
+    pos: "noun",
+    gloss: "mountain tribe",
+  },
+  {
+    head: "Erntebrauch",
+    pos: "noun",
+    gloss: "harvest custom",
+  },
+  {
+    head: "Vollziehung",
+    pos: "noun",
+    gloss: "carrying out, performance",
+  },
+  {
+    head: "umwinden",
+    pos: "verb",
+    gloss: "to wind round, wreathe",
+  },
+  {
+    head: "Versinnbildlichung",
+    pos: "noun",
+    gloss: "symbolization, representation by a symbol",
+  },
+  {
+    head: "Feldsegen",
+    pos: "noun",
+    gloss: "blessing of the fields, abundance of the crops",
+  },
+  {
+    head: "Erntebeginn",
+    pos: "noun",
+    gloss: "start of the harvest",
+  },
+  {
+    head: "halloh",
+    pos: "noun",
+    gloss: "hullo, a general shout",
+  },
+  {
+    head: "Flurbegang",
+    pos: "noun",
+    gloss: "procession round the fields",
+  },
+  {
+    head: "Absingung",
+    pos: "noun",
+    gloss: "singing through, chanting (of verses)",
+  },
+  {
+    head: "ausplündern",
+    pos: "verb",
+    gloss: "to plunder, sack",
+  },
+  {
+    head: "ungesucht",
+    pos: "adjective",
+    gloss: "unsought, offering itself without searching",
+  },
+  {
+    head: "perspectivisch",
+    pos: "adjective",
+    gloss: "in perspective (older spelling of perspektivisch)",
+  },
+  {
+    head: "unbetretbar",
+    pos: "adjective",
+    gloss: "not to be entered, impossible to tread on",
+  },
+  {
+    head: "Nephritbeil",
+    pos: "noun",
+    gloss: "nephrite axe, a Stone Age axe-head of nephrite",
+  },
+  {
+    head: "Mondgott",
+    pos: "noun",
+    gloss: "moon god",
+  },
+  {
+    head: "Zahlangabe",
+    pos: "noun",
+    gloss: "statement of a number",
+  },
+  {
+    head: "Geburtssage",
+    pos: "noun",
+    gloss: "birth legend, tale of a birth",
+  },
+  {
+    head: "nennbar",
+    pos: "adjective",
+    gloss: "nameable, that can be named",
+  },
+  {
+    head: "Entwicklungsstufe",
+    pos: "noun",
+    gloss: "stage of development",
+  },
+  {
+    head: "schuldbelastet",
+    pos: "adjective",
+    gloss: "burdened with guilt",
+  },
+  {
+    head: "Dämonenglaube",
+    pos: "noun",
+    gloss: "belief in demons",
+  },
+  {
+    head: "Hochzeitnacht",
+    pos: "noun",
+    gloss: "wedding night (older spelling of Hochzeitsnacht)",
+  },
+  {
+    head: "einwohnend",
+    pos: "adjective",
+    gloss: "dwelling within, indwelling",
+  },
+  {
+    head: "Eintagsseele",
+    pos: "noun",
+    gloss: "soul of a single day, ephemeral soul (in Usener’s quotation of Plato, Republic X)",
+  },
+  {
+    head: "Vielheitsbegriff",
+    pos: "noun",
+    gloss: "concept of plurality, a notion of a multitude",
+  },
+  {
+    head: "Zählkunst",
+    pos: "noun",
+    gloss: "art of counting",
+  },
+  {
+    head: "Entwicklungsreihe",
+    pos: "noun",
+    gloss: "line of development, developmental series",
+  },
+  {
+    head: "ausjäten",
+    pos: "verb",
+    gloss: "to weed out",
+  },
+  {
+    head: "Lautgeschichte",
+    pos: "noun",
+    gloss: "history of sounds, the sound history of a word",
+  },
+  {
+    head: "epichorisch",
+    pos: "adjective",
+    gloss: "epichoric: native to a country, local",
+  },
+  {
+    head: "Mamertinerinschrift",
+    pos: "noun",
+    gloss: "the inscription of the Mamertines at Messana (Messina); in Usener, it has the Oscan dative (Ἀ)ππελλουνηι ‘to Apollon’ with doubled p",
+  },
+  {
+    head: "Lautform",
+    pos: "noun",
+    gloss: "sound form of a word",
+  },
+  {
+    head: "Factitivum",
+    pos: "noun",
+    gloss: "factitive, a verb form meaning ‘to make something so’; in Usener, πελ-ϳω is the factitive of the intransitive πέλειν",
+  },
+  {
+    head: "Anschlussbedürfnis",
+    pos: "noun",
+    gloss: "need for connection or attachment; in Usener, a cause, with the stronger stress, of the loss of word-endings",
+  },
+  {
+    head: "Worteinheit",
+    pos: "noun",
+    gloss: "unity of a word, the single word that a fusion of two words forms",
+  },
+  {
+    head: "forttreibend",
+    pos: "adjective",
+    gloss: "driving away",
+  },
+  {
+    head: "Werthabstufung",
+    pos: "noun",
+    gloss: "gradation of value, difference of rank",
+  },
+  {
+    head: "umhegend",
+    pos: "adjective",
+    gloss: "enclosing, fencing round",
+  },
+  {
+    head: "Flüssigkeitsbewegung",
+    pos: "noun",
+    gloss: "movement of a liquid",
+  },
+  {
+    head: "Behang",
+    pos: "noun",
+    gloss: "hunters’ word for a hound’s hanging ears",
+  },
+  {
+    head: "Gebräch",
+    pos: "noun",
+    gloss: "hunters’ word (also gebrech) for the snout of the wild boar",
+  },
+  {
+    head: "Waidlöffel",
+    pos: "noun",
+    gloss: "hunters’ word for the tongue of noble game, with waidmesser, graser and lecker",
+  },
+  {
+    head: "Eissprosse",
+    pos: "noun",
+    gloss: "a tine of a stag’s antler, named in Usener’s list of antler parts after the augsprosse",
+  },
+  {
+    head: "läufisch",
+    pos: "adjective",
+    gloss: "hunters’ word (also läufig) for a bitch in heat",
+  },
+  {
+    head: "Zuchthengst",
+    pos: "noun",
+    gloss: "stud stallion, breeding stallion (hence called beschäler, from beschälen, to have a mare covered)",
+  },
+  {
+    head: "Waldbaum",
+    pos: "noun",
+    gloss: "forest tree",
+  },
+  {
+    head: "Ansehung",
+    pos: "noun",
+    gloss: "regard, consideration (‘without regard to’ sex)",
+  },
+  {
+    head: "leene",
+    pos: "noun",
+    gloss: "hunters’ word (also lehne) for the female wild boar",
+  },
+  {
+    head: "Leithund",
+    pos: "noun",
+    gloss: "leading hound, a hunting dog that leads on the scent; named in Usener’s list of hunters’ words for the bitch",
+  },
+  {
+    head: "Benennungsweise",
+    pos: "noun",
+    gloss: "way of naming",
+  },
+  {
+    head: "Gesichtsfeld",
+    pos: "noun",
+    gloss: "field of vision",
+  },
+  {
+    head: "Nebenvorstellung",
+    pos: "noun",
+    gloss: "secondary idea, accompanying notion",
+  },
+  {
+    head: "Lebenssphäre",
+    pos: "noun",
+    gloss: "sphere of life",
+  },
+  {
+    head: "Gemüthseindruck",
+    pos: "noun",
+    gloss: "emotional impression, impression on the mind (older spelling of Gemütseindruck)",
+  },
+  {
+    head: "Batz",
+    pos: "noun",
+    gloss: "hunters’ word bätze (also betze, petze) for a bitch, the first in Usener’s list of such words",
+  },
+  {
+    head: "Gewaltsamkeit",
+    pos: "noun",
+    gloss: "violence, forcefulness, arbitrary force",
+  },
+  {
+    head: "Indogermane",
+    pos: "noun",
+    gloss: "Indo-European, member of the Indo-Germanic peoples (older German name)",
+  },
+  {
+    head: "hymenäen",
+    pos: "noun",
+    gloss: "hymenaeal songs: wedding songs, which Usener says were named after the cry that regularly returns at the end of them",
+  },
+  {
+    head: "Vortonsilbe",
+    pos: "noun",
+    gloss: "syllable before the stress, pretonic syllable",
+  },
+  {
+    head: "Salbenfläschchen",
+    pos: "noun",
+    gloss: "little flask of ointment",
+  },
+  {
+    head: "Leiblichkeit",
+    pos: "noun",
+    gloss: "bodiliness, corporeality",
+  },
+  {
+    head: "herabrufen",
+    pos: "verb",
+    gloss: "to call down",
+  },
+  {
+    head: "Übelabwender",
+    pos: "noun",
+    gloss: "averter of evil",
+  },
+  {
+    head: "Musenkunst",
+    pos: "noun",
+    gloss: "art of the Muses, poetry and music",
+  },
+  {
+    head: "Machtvollkommenheit",
+    pos: "noun",
+    gloss: "plenitude of power, full authority",
+  },
+  {
+    head: "Menschengestalt",
+    pos: "noun",
+    gloss: "human form",
+  },
+  {
+    head: "Glaubenswechsel",
+    pos: "noun",
+    gloss: "change of faith",
+  },
+  {
+    head: "Glücksgöttin",
+    pos: "noun",
+    gloss: "goddess of fortune",
+  },
+  {
+    head: "Durchgangsstufe",
+    pos: "noun",
+    gloss: "transitional stage",
+  },
+  {
+    head: "Weltschöpfer",
+    pos: "noun",
+    gloss: "creator of the world",
+  },
+  {
+    head: "vielartig",
+    pos: "adjective",
+    gloss: "of many kinds, manifold",
+  },
+  {
+    head: "Hymnenbruchstück",
+    pos: "noun",
+    gloss: "fragment of a hymn",
+  },
+  {
+    head: "allerheiligst",
+    pos: "adjective",
+    gloss: "most holy of all",
+  },
+  {
+    head: "Marmorblock",
+    pos: "noun",
+    gloss: "block of marble",
+  },
+  {
+    head: "Allgottheit",
+    pos: "noun",
+    gloss: "all-deity, a god who embraces all gods",
+  },
+  {
+    head: "Bluttaufe",
+    pos: "noun",
+    gloss: "baptism of blood, suffering and death for the faith",
+  },
+  {
+    head: "Einzelvorstellung",
+    pos: "noun",
+    gloss: "single idea: an idea of one individual thing, before it is generalised into a species or class concept",
+  },
+  {
+    head: "allgott",
+    pos: "noun",
+    gloss: "all-god: a god of everything, a god who embraces all gods",
+  },
+  {
+    head: "allgöttin",
+    pos: "noun",
+    gloss: "all-goddess: a goddess of everything, who embraces the other goddesses",
+  },
+  {
+    head: "Culturentwicklung",
+    pos: "noun",
+    gloss: "cultural development (old spelling of Kulturentwicklung)",
+  },
+  {
+    head: "Machtstellung",
+    pos: "noun",
+    gloss: "position of power",
+  },
+  {
+    head: "Götterhündin",
+    pos: "noun",
+    gloss: "the dog of the gods, a bitch belonging to the gods (said of Saramā in Indian myth)",
+  },
+  {
+    head: "brunften",
+    pos: "verb",
+    gloss: "hunters’ word: to be in rut (of deer, roe and wild sows)",
+  },
+  {
+    head: "erkenntnisslehre",
+    pos: "noun",
+    gloss: "theory of knowledge, epistemology",
+  },
+  {
+    head: "Kunstdenkmal",
+    pos: "noun",
+    gloss: "monument of art, work of ancient art",
+  },
+  {
+    head: "ungeschult",
+    pos: "adjective",
+    gloss: "untrained, uneducated",
+  },
+  {
+    head: "culturstufe",
+    pos: "noun",
+    gloss: "stage of culture (old spelling of Kulturstufe)",
+  },
+  {
+    head: "kindheitlich",
+    pos: "adjective",
+    gloss: "of childhood, childlike",
+  },
+  {
+    head: "vollmondzeit",
+    pos: "noun",
+    gloss: "time of the full moon",
+  },
+  {
+    head: "Thrakerstamm",
+    pos: "noun",
+    gloss: "Thracian tribe",
+  },
+  {
+    head: "Christenverfolgung",
+    pos: "noun",
+    gloss: "persecution of Christians",
+  },
+  {
+    head: "engbegrenzt",
+    pos: "adjective",
+    gloss: "narrowly limited",
+  },
+  {
+    head: "Kraftwirkung",
+    pos: "noun",
+    gloss: "effect of a power or force",
+  },
+  {
+    head: "fruchtbestanden",
+    pos: "adjective",
+    gloss: "stocked with crops, bearing crops",
+  },
+  {
+    head: "garbenbuschfrau",
+    pos: "noun",
+    gloss: "‘sheaf bush-woman’: in this passage the first sheaf, bound from the first swath mown at the start of the harvest and brought into the owner’s house; each community had its own, a new one for each harvest",
+  },
+  {
+    head: "thorweg",
+    pos: "noun",
+    gloss: "gateway (old spelling of Torweg)",
+  },
+  {
+    head: "reduplicationssilbe",
+    pos: "noun",
+    gloss: "reduplication syllable: the syllable repeated at the beginning of a word (as in ἴουλος beside οὖλος)",
+  },
+  {
+    head: "Ährenkranz",
+    pos: "noun",
+    gloss: "wreath of ears of grain",
+  },
+  {
+    head: "Eichenkranz",
+    pos: "noun",
+    gloss: "wreath of oak leaves",
+  },
+  {
+    head: "Kornsack",
+    pos: "noun",
+    gloss: "sack of grain",
+  },
+  {
+    head: "Gartensegen",
+    pos: "noun",
+    gloss: "blessing of the garden: the yield and prosperity of the garden",
+  },
+  {
+    head: "Apollontempel",
+    pos: "noun",
+    gloss: "temple of Apollon",
+  },
+  {
+    head: "Wollbinde",
+    pos: "noun",
+    gloss: "woollen fillet, a band of wool",
+  },
+  {
+    head: "seleukeïsch",
+    pos: "adjective",
+    gloss: "of Seleukeia (here the coins of Seleukeia in Pieria)",
+  },
+  {
+    head: "Thronsessel",
+    pos: "noun",
+    gloss: "throne seat, a chair with a back",
+  },
+  {
+    head: "niedergehen",
+    pos: "verb",
+    gloss: "to come down, to fall (here of a meteorite)",
+  },
+  {
+    head: "steinbeil",
+    pos: "noun",
+    gloss: "stone axe",
+  },
+  {
+    head: "einzelgott",
+    pos: "noun",
+    gloss: "single god: a god of a single occasion or thing, as against a god of a class",
+  },
+  {
+    head: "Einzelgeltung",
+    pos: "noun",
+    gloss: "individual standing: validity of a single thing taken by itself",
+  },
+  {
+    head: "unhomerisch",
+    pos: "adjective",
+    gloss: "un-Homeric, not in the manner of Homer",
+  },
+  {
+    head: "Glückslage",
+    pos: "noun",
+    gloss: "situation of good fortune",
+  },
+  {
+    head: "Geistesstörung",
+    pos: "noun",
+    gloss: "mental disturbance, derangement",
+  },
+  {
+    head: "Entwicklungslinie",
+    pos: "noun",
+    gloss: "line of development",
+  },
+  {
+    head: "Wettläufer",
+    pos: "noun",
+    gloss: "runner in a race",
+  },
+  {
+    head: "Antoninenzeit",
+    pos: "noun",
+    gloss: "the age of the Antonine emperors (second century AD)",
+  },
+  {
+    head: "zeitgeschmack",
+    pos: "noun",
+    gloss: "taste of the time, fashion of the age",
+  },
+  {
+    head: "Johannisbaum",
+    pos: "noun",
+    gloss: "St John’s tree: the tree or pole festively decked at the midsummer (St John’s) custom, which Usener, like the harvest sheaf, calls a fetish",
+  },
+  {
+    head: "schatzhaus",
+    pos: "noun",
+    gloss: "treasure house (Zeus’ treasure house: the pyre of Kapaneus, struck by lightning, in Euripides)",
+  },
+  {
+    head: "euripideisch",
+    pos: "adjective",
+    gloss: "of Euripides, Euripidean",
+  },
+  {
+    head: "Volksseele",
+    pos: "noun",
+    gloss: "soul of a people, the collective mind of a people",
+  },
+  {
+    head: "Begriffsgestalt",
+    pos: "noun",
+    gloss: "concept figure: a figure that is only a personified concept",
+  },
+  {
+    head: "Participialbildung",
+    pos: "noun",
+    gloss: "participle formation: a word formed as a participle (as ἀπολλύων)",
+  },
+  {
+    head: "altionisch",
+    pos: "adjective",
+    gloss: "Old Ionic, of the early Ionic dialect",
+  },
+  {
+    head: "bronzetafel",
+    pos: "noun",
+    gloss: "bronze tablet",
+  },
+  {
+    head: "fortdauernd",
+    pos: "adjective",
+    gloss: "continuing, lasting",
+  },
+  {
+    head: "indigitamentengöttin",
+    pos: "noun",
+    gloss: "goddess of the Roman indigitamenta (the lists of invoked gods of particular functions)",
+  },
+  {
+    head: "Lautänderung",
+    pos: "noun",
+    gloss: "sound change",
+  },
+  {
+    head: "Verflüchtigung",
+    pos: "noun",
+    gloss: "volatilisation, fading away (here of the sounds of a word)",
+  },
+  {
+    head: "Sonderbenennung",
+    pos: "noun",
+    gloss: "special designation, a separate name for each particular case",
+  },
+  {
+    head: "Schmerzensäusserung",
+    pos: "noun",
+    gloss: "expression of pain",
+  },
+  {
+    head: "gefräss",
+    pos: "noun",
+    gloss: "hunters’ word for the mouth (snout) of wild boars, beside gebrech and frass",
+  },
+  {
+    head: "branten",
+    pos: "noun",
+    gloss: "hunters’ word for the paws of the bear, beside tatzen",
+  },
+  {
+    head: "rollzeit",
+    pos: "noun",
+    gloss: "hunters’ word: the rutting time of wild sows, beside rauschzeit",
+  },
+  {
+    head: "Beschäler",
+    pos: "noun",
+    gloss: "stud stallion, the stallion that covers mares",
+  },
+  {
+    head: "watz",
+    pos: "noun",
+    gloss: "a word for the male domestic pig, boar (Usener lists it beside the ordinary word for ‘boar’)",
+  },
+  {
+    head: "debe",
+    pos: "noun",
+    gloss: "hunters’ word for a bitch (compare Dutch teve, Danish teeve)",
+  },
+  {
+    head: "unübersehbarkeit",
+    pos: "noun",
+    gloss: "the quality of being beyond survey: immeasurable multitude",
+  },
+  {
+    head: "Einzelwahrnehmung",
+    pos: "noun",
+    gloss: "single perception: the perception of one individual thing",
+  },
+  {
+    head: "Anschaulichkeit",
+    pos: "noun",
+    gloss: "vividness, the quality of being concrete to the senses",
+  },
+  {
+    head: "vergleichungspunkt",
+    pos: "noun",
+    gloss: "point of comparison",
+  },
+  {
+    head: "Eheschluss",
+    pos: "noun",
+    gloss: "conclusion of a marriage",
+  },
+  {
+    head: "hendekasyllaben",
+    pos: "noun",
+    gloss: "hendecasyllables: verses of eleven syllables",
+  },
+  {
+    head: "Jesusknäblein",
+    pos: "noun",
+    gloss: "the little child Jesus",
+  },
+  {
+    head: "Mauernbrecher",
+    pos: "noun",
+    gloss: "wall-breaker (the meaning of Pyrgopolinices, the braggart’s name in Plautus’ Miles gloriosus)",
+  },
+  {
+    head: "bespringer",
+    pos: "noun",
+    gloss: "one who covers, a mounter (in Usener the meaning of Latin inuus, a name of Faunus)",
+  },
+  {
+    head: "entwicklungsgeschichte",
+    pos: "noun",
+    gloss: "history of development",
+  },
+  {
+    head: "Persönlichkeitsbezeichnung",
+    pos: "noun",
+    gloss: "designation of a person, a name that marks a personality",
+  },
+  {
+    head: "Sühnung",
+    pos: "noun",
+    gloss: "atonement, expiation",
+  },
+  {
+    head: "goldbehangen",
+    pos: "adjective",
+    gloss: "hung with gold",
+  },
+  {
+    head: "leierspiel",
+    pos: "noun",
+    gloss: "lyre-playing",
+  },
+  {
+    head: "Fortwirkung",
+    pos: "noun",
+    gloss: "continued effect",
+  },
+  {
+    head: "vernunfterkenntniss",
+    pos: "noun",
+    gloss: "knowledge by reason (old spelling of Vernunfterkenntnis)",
+  },
+  {
+    head: "Weltgebäude",
+    pos: "noun",
+    gloss: "the structure of the world, the universe",
+  },
+  {
+    head: "knidisch",
+    pos: "adjective",
+    gloss: "of Knidos, Cnidian",
+  },
+  {
+    head: "Cultusgottheit",
+    pos: "noun",
+    gloss: "cult deity: a god worshipped in cult",
+  },
+  {
+    head: "Mehrheitsform",
+    pos: "noun",
+    gloss: "plural form: the form of a plurality",
+  },
+  {
+    head: "einheitsgott",
+    pos: "noun",
+    gloss: "god of unity: a single god in whom the unity of the divine is found",
+  },
+  {
+    head: "einheitsglaube",
+    pos: "noun",
+    gloss: "faith in unity: monotheistic belief",
+  },
+  {
+    head: "Dümmler",
+    pos: "proper noun",
+    gloss: "Ferdinand Dümmler, German classical scholar (1859–1896), cited in Usener for an observation on Xenophanes’ verse on the god",
+  },
+  {
+    head: "Sallet",
+    pos: "proper noun",
+    gloss: "Alfred von Sallet, German numismatist, cited in Usener for reading a coin type as a representation of the Pantheos",
+  },
+  {
+    head: "Agam",
+    pos: "abbreviation",
+    gloss: "abbreviation for Agamemnon, the tragedy of Aischylos (Agam. 1080 f.)",
+  },
+  {
+    head: "näml",
+    pos: "abbreviation",
+    gloss: "abbreviation of nämlich: namely, that is to say",
+  },
+  {
+    head: "Ritualbuch",
+    pos: "noun",
+    gloss: "ritual book, a book of liturgical formulas",
+  },
+  {
+    head: "Sprachmittel",
+    pos: "noun",
+    gloss: "means of language, linguistic resource",
   },
   // Droysen's Greek world: peoples, places, persons and terms
   {

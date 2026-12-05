@@ -1,7 +1,7 @@
 // German scholarship on antiquity: founding works of nineteenth-century classical scholarship in German beside new
 // English translations. Its collections are Theodor Mommsen's Römisches Staatsrecht (3rd ed., 1887), from the prefaces
 // through the opening chapters of Die Magistratur, Erwin Rohde's Der griechische Roman und seine Vorläufer (1876), its
-// preface, introduction and four parts, Hermann Usener's Götternamen (1896), its preface and first fourteen sections, and
+// preface, introduction and four parts, Hermann Usener's Götternamen (1896), its preface and first twenty sections, and
 // Johann Gustav Droysen's Geschichte des Hellenismus (2nd ed., 1877), from the preface through the four books and the
 // two appendices of the Geschichte Alexanders des Großen.
 import type { ReaderSite, WorkInfo } from "../../src/sites/types";
@@ -17,6 +17,8 @@ const SOPHISTIK_GROUP = "III. Die griechische Sophistik der Kaiserzeit";
 const ROMANE_GROUP = "IV. Die einzelnen sophistischen Liebesromane";
 const USENER_GROUP = "Götternamen";
 const USENER_GREEK_GROUP = "Griechische sondergötter";
+/** Sections 15–22 have no heading of the book's own; the library lists them after the Greek special gods. */
+const USENER_LATE_GROUP = "Götternamen, §§15–22";
 const HELLENISMUS_GROUP = "Geschichte des Hellenismus";
 const ALEXANDER_1_GROUP = "I. Geschichte Alexanders des Großen, Erstes Buch";
 const ALEXANDER_2_GROUP = "I. Geschichte Alexanders des Großen, Zweites Buch";
@@ -170,12 +172,14 @@ export const site: ReaderSite = {
         "<i>Götternamen</i> (1896) asks how peoples came to have gods with names of their own, and finds the answer " +
         "in language: the gods of a single moment and the special gods of a single activity came before the personal " +
         "gods, and a god’s name became a proper name once its meaning was no longer understood. The book has no English " +
-        "translation. Included here are the preface and the first fourteen sections: word and concept; how the names " +
+        "translation. Included here are the preface and the first twenty sections: word and concept; how the names " +
         "of gods multiply by formal and conceptual proliferation and by renewal of the concept; names of gods whose " +
         "meaning is still transparent, the special gods of the Roman indigitamenta; the Lithuanian gods, with Usener’s " +
-        "alphabetical list of them; the Christian saints of popular belief; and the six sections on Greek special " +
-        "gods: the Attic gods of birth and growth, the divine physician, the gods who preserve the city, the light of " +
-        "the sky, epithets of the gods taken from special gods, and daemons and heroes as former special gods.",
+        "alphabetical list of them; the Christian saints of popular belief; the six sections on Greek special gods: " +
+        "the Attic gods of birth and growth, the divine physician, the gods who preserve the city, the light of the " +
+        "sky, epithets of the gods taken from special gods, and daemons and heroes as former special gods; and the six " +
+        "sections of Usener’s theory: a survey, momentary gods, the origin of personal gods, the facts of language that " +
+        "confirm it, the conclusions against comparative mythology, and the elaboration of personal gods.",
       notes: {
         credit: "Usener’s footnote, in his German and in English.",
         introLabel: "About this text",
@@ -206,7 +210,7 @@ export const site: ReaderSite = {
   ],
   groups: [
     STAATSRECHT_GROUP, ROMAN_GROUP, EROTIK_GROUP, UTOPIEN_GROUP, SOPHISTIK_GROUP, ROMANE_GROUP, USENER_GROUP,
-    USENER_GREEK_GROUP, HELLENISMUS_GROUP, ALEXANDER_1_GROUP, ALEXANDER_2_GROUP, ALEXANDER_3_GROUP,
+    USENER_GREEK_GROUP, USENER_LATE_GROUP, HELLENISMUS_GROUP, ALEXANDER_1_GROUP, ALEXANDER_2_GROUP, ALEXANDER_3_GROUP,
     ALEXANDER_4_GROUP, ALEXANDER_BEILAGEN_GROUP,
   ],
   works: [
@@ -653,6 +657,52 @@ export const site: ReaderSite = {
         "mill, of growth, of success, of averting evil and of keeping watch, Hesychos and Euphemos, gods of news and " +
         "messages, and how widely such figures spread.",
     }, "pp. 247–273", USENER_GREEK_GROUP),
+    usenerSection({
+      slug: "goetternamen-umblick",
+      title: "Umblick",
+      english: "Survey",
+      summary: "Section 15: Welcker’s and Schelling’s views of how polytheism relates to monotheism, the nature of the " +
+        "original concepts of gods, and the historical testimony: the Iberians, a Thracian tribe on Athos, the " +
+        "‘godless’ (ἄθεοι), and Herodotos on the origin of Greek religion.",
+    }, "pp. 273–279", USENER_LATE_GROUP),
+    usenerSection({
+      slug: "goetternamen-augenblicksgoetter",
+      title: "Augenblicksgötter",
+      english: "Momentary Gods",
+      summary: "Section 16: momentary gods among the Lithuanians and in harvest customs, the Eiresione, the spear, " +
+        "Keraunos, moon and sun, momentary feelings, the daemon, the genius, Iunones and Veneres, Eileithyia, and the " +
+        "deified concepts of the Roman imperial age.",
+    }, "pp. 279–301", USENER_LATE_GROUP),
+    usenerSection({
+      slug: "goetternamen-persoenliche-goetter",
+      title: "Entstehung persönlicher götter",
+      english: "The Origin of Personal Gods",
+      summary: "Section 17: the stages before personal gods, Apollon and how his name became a proper name, the renewal " +
+        "of the concept, and what follows from it.",
+    }, "pp. 301–317", USENER_LATE_GROUP),
+    usenerSection({
+      slug: "goetternamen-sprachgeschichte",
+      title: "Thatsachen der sprachgeschichte",
+      english: "Facts from the History of Language",
+      summary: "Section 18: facts of language that confirm the theory: the language of hunters, and how specific and " +
+        "generic concepts arise.",
+    }, "pp. 317–323", USENER_LATE_GROUP),
+    usenerSection({
+      slug: "goetternamen-folgerungen",
+      title: "Folgerungen",
+      english: "Conclusions",
+      summary: "Section 19: conclusions against comparative mythology: parallels between Indians and Greeks, " +
+        "Graeco-Italic parallels, Mutinus and Μυτίων, Faunus and Θαύων, and the result for method.",
+    }, "pp. 323–330", USENER_LATE_GROUP),
+    usenerSection({
+      slug: "goetternamen-ausgestaltung",
+      title: "Ausgestaltung persönlicher götter",
+      english: "The Elaboration of Personal Gods",
+      summary: "Section 20: how personal gods take shape through myth and by drawing in neighbouring concepts (Apollon), " +
+        "polyonymy, the subordination of concepts still transparent, the monotheistic heightening of personal gods, " +
+        "syncretism, general concepts of god, the gathering of ‘all the gods’ into one concept, and the goal of " +
+        "polytheistic religious development.",
+    }, "pp. 330–349", USENER_LATE_GROUP),
     {
       slug: "hellenismus-vorwort",
       abbr: "Hell.² I Vorw.",
