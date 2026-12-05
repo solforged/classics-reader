@@ -745,10 +745,10 @@ function loadUserVocabMap(langCode: string): Map<string, VocabStateRecord> {
   return map;
 }
 
-/** Grammar feature key -> status for the features a learner tracks in this language. */
+/** Grammar feature key -> status for the features a learner tracks in this language (status-0 rows record a reset). */
 function loadGrammarStatuses(langCode: string): Record<string, VocabStatus> {
   const out: Record<string, VocabStatus> = {};
-  for (const r of queryRows<{ feat: string; status: number }>(userDb, "SELECT feat, status FROM grammar WHERE lang = ?", [langCode])) {
+  for (const r of queryRows<{ feat: string; status: number }>(userDb, "SELECT feat, status FROM grammar WHERE lang = ? AND status <> 0", [langCode])) {
     out[r.feat] = r.status as VocabStatus;
   }
   return out;
@@ -857,11 +857,8 @@ function getLemmaCards(lang: string, lemma: string, homograph: string): SavedCar
   ).map(cardRecord);
 }
 
+/** Upserts even New, so a reset keeps the time it happened and can win over an older status from another device. */
 function writeGrammarStatus(lang: string, feat: string, status: VocabStatus): void {
-  if (status === VOCAB_NEW) {
-    execSql(userDb, "DELETE FROM grammar WHERE lang = ? AND feat = ?", [lang, feat]);
-    return;
-  }
   execSql(
     userDb,
     "INSERT INTO grammar (lang, feat, status, updated_at) VALUES (?, ?, ?, ?) "
@@ -2115,11 +2112,13 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
   },
 
   setVocabStatus({ lang, lemma, homograph, status }): VocabStateRecord {
+    const now = Date.now();
     execSql(
       userDb,
-      "INSERT INTO vocab (lang, lemma, homograph, status, lookups, updated_at) VALUES (?, ?, ?, ?, 0, ?) "
-      + "ON CONFLICT(lang, lemma, homograph) DO UPDATE SET status = excluded.status, updated_at = excluded.updated_at",
-      [lang, lemma, homograph, status, Date.now()],
+      "INSERT INTO vocab (lang, lemma, homograph, status, lookups, updated_at, status_at) VALUES (?, ?, ?, ?, 0, ?, ?) "
+      + "ON CONFLICT(lang, lemma, homograph) DO UPDATE SET status = excluded.status, updated_at = excluded.updated_at, "
+      + "status_at = excluded.status_at",
+      [lang, lemma, homograph, status, now, now],
     );
     return getVocabState(lang, lemma, homograph);
   },
@@ -2196,9 +2195,10 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
         const l = lemmaById.get(ch.lemmaId)!;
         execSql(
           userDb,
-          "INSERT INTO vocab (lang, lemma, homograph, status, lookups, updated_at) VALUES (?, ?, ?, ?, 0, ?) "
-          + "ON CONFLICT(lang, lemma, homograph) DO UPDATE SET status = excluded.status, updated_at = excluded.updated_at",
-          [langCode, l.lemma, l.homograph, ch.status, now],
+          "INSERT INTO vocab (lang, lemma, homograph, status, lookups, updated_at, status_at) VALUES (?, ?, ?, ?, 0, ?, ?) "
+          + "ON CONFLICT(lang, lemma, homograph) DO UPDATE SET status = excluded.status, updated_at = excluded.updated_at, "
+          + "status_at = excluded.status_at",
+          [langCode, l.lemma, l.homograph, ch.status, now, now],
         );
       }
       userDb.exec("COMMIT");
@@ -2244,10 +2244,10 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     if (kind === "word") {
       execSql(
         userDb,
-        "INSERT INTO vocab (lang, lemma, homograph, status, lookups, updated_at) VALUES (?, ?, ?, 1, 0, ?) "
+        "INSERT INTO vocab (lang, lemma, homograph, status, lookups, updated_at, status_at) VALUES (?, ?, ?, 1, 0, ?, ?) "
         + "ON CONFLICT(lang, lemma, homograph) DO UPDATE SET status = CASE WHEN status = 0 THEN 1 ELSE status END, "
-        + "updated_at = excluded.updated_at",
-        [lang, lemma, homograph, now],
+        + "status_at = CASE WHEN status = 0 THEN excluded.status_at ELSE status_at END, updated_at = excluded.updated_at",
+        [lang, lemma, homograph, now, now],
       );
     }
     // Avoid duplicating the exact same passage token card of this kind.
@@ -2512,7 +2512,7 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
       words,
       grammar: queryRows<{ feat: string; status: number; updated_at: number }>(
         userDb,
-        "SELECT feat, status, updated_at FROM grammar WHERE lang = ? ORDER BY updated_at DESC",
+        "SELECT feat, status, updated_at FROM grammar WHERE lang = ? AND status <> 0 ORDER BY updated_at DESC",
         [langCode],
       ).map((g) => ({ feat: g.feat, status: g.status as VocabStatus, updatedAt: g.updated_at })),
       cards,
@@ -2668,9 +2668,10 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
       if (nextVocabStatus !== prevVocab.status) {
         execSql(
           userDb,
-          "INSERT INTO vocab (lang, lemma, homograph, status, lookups, updated_at) VALUES (?, ?, ?, ?, 0, ?) "
-          + "ON CONFLICT(lang, lemma, homograph) DO UPDATE SET status = excluded.status, updated_at = excluded.updated_at",
-          [card.lang, card.lemma, card.homograph, nextVocabStatus, now],
+          "INSERT INTO vocab (lang, lemma, homograph, status, lookups, updated_at, status_at) VALUES (?, ?, ?, ?, 0, ?, ?) "
+          + "ON CONFLICT(lang, lemma, homograph) DO UPDATE SET status = excluded.status, updated_at = excluded.updated_at, "
+          + "status_at = excluded.status_at",
+          [card.lang, card.lemma, card.homograph, nextVocabStatus, now, now],
         );
       }
     }

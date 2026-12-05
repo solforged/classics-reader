@@ -140,6 +140,8 @@ CREATE TABLE IF NOT EXISTS vocab (
   stability REAL,
   difficulty REAL,
   updated_at INTEGER NOT NULL,
+  -- When the learner (or a review) last chose status; NULL while only lookups touched the row. Sync merges status by it.
+  status_at INTEGER,
   PRIMARY KEY (lang, lemma, homograph)
 ) WITHOUT ROWID;
 
@@ -163,6 +165,7 @@ CREATE TABLE IF NOT EXISTS cards (
 );
 CREATE INDEX IF NOT EXISTS idx_cards_lemma ON cards(lang, lemma, homograph);
 
+-- A reset to New stays as a status-0 row, so its updated_at can win over an older status from another device.
 CREATE TABLE IF NOT EXISTS grammar (
   lang TEXT NOT NULL,
   feat TEXT NOT NULL,
@@ -251,8 +254,8 @@ export function migrateMovedCorpora(
 /**
  * Applies `USER_DB_SCHEMA`, idempotently migrates legacy `user.db` databases whose `cards` table
  * predates per-card FSRS columns (`due_at`, `stability`, `difficulty`, `reviewed_at`) or card kinds
- * (`kind`, word or form), folds the retired Familiar word status (2) into Known (3), and optionally
- * migrates `corpus_id` references for moved readers.
+ * (`kind`, word or form), adds `vocab.status_at`, folds the retired Familiar word status (2) into Known (3),
+ * and optionally migrates `corpus_id` references for moved readers.
  */
 export function ensureUserDbSchema(
   adapter: UserDbSqlAdapter,
@@ -276,6 +279,12 @@ export function ensureUserDbSchema(
       + "THEN (SELECT v.updated_at FROM vocab v WHERE v.lang = cards.lang AND v.lemma = cards.lemma AND v.homograph = cards.homograph) ELSE NULL END "
       + "WHERE due_at IS NULL",
     );
+  }
+  if (!adapter.tableColumns("vocab").includes("status_at")) {
+    adapter.exec("ALTER TABLE vocab ADD COLUMN status_at INTEGER");
+    // updated_at is the best surviving guess, late when lookups followed the choice. A status-0 row without lookups
+    // was written only by choosing New; one with lookups may never have had a status chosen, so it stays unset.
+    adapter.exec("UPDATE vocab SET status_at = updated_at WHERE status <> 0 OR lookups = 0");
   }
   adapter.exec("UPDATE vocab SET status = 3 WHERE status = 2");
   if (moved) migrateMovedCorpora(adapter, moved);

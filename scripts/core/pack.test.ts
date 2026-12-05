@@ -682,7 +682,7 @@ describe("buildCorpusPack, buildLangPack, and ATTACH queries", () => {
     ).rejects.toThrow(/counted 1 postings, expected 99/);
   });
 
-  test("ensureUserDbSchema idempotently migrates legacy cards tables and backfills FSRS schedules", () => {
+  test("ensureUserDbSchema idempotently migrates legacy cards tables, backfills FSRS schedules and vocab status times", () => {
     const db = new Database(":memory:");
     // Simulate a legacy user.db created before cards gained per-card due_at / stability / difficulty / reviewed_at.
     db.exec(`
@@ -714,6 +714,8 @@ describe("buildCorpusPack, buildLangPack, and ATTACH queries", () => {
     `);
     db.run("INSERT INTO vocab VALUES ('it', 'arrecare', '', 1, 2, 20000, 3.0, 5.0, 15000)");
     db.run("INSERT INTO vocab VALUES ('it', 'vedere', '', 3, 1, NULL, NULL, NULL, 16000)");
+    db.run("INSERT INTO vocab VALUES ('it', 'dire', '', 0, 0, NULL, NULL, NULL, 17000)");
+    db.run("INSERT INTO vocab VALUES ('it', 'essere', '', 0, 4, NULL, NULL, NULL, 18000)");
     db.run("INSERT INTO cards VALUES (1, 'it', 'arrecare', '', 'machiavelli', 'discorsi-1', '1.0.1', 3, 'VERB', NULL, 10000)");
     db.run("INSERT INTO cards VALUES (2, 'it', 'vedere', '', 'machiavelli', 'discorsi-1', '1.0.2', 7, 'VERB VerbForm=Conv', NULL, 12000)");
 
@@ -730,12 +732,24 @@ describe("buildCorpusPack, buildLangPack, and ATTACH queries", () => {
       { id: 1, due_at: 20000, stability: 3, difficulty: 5, reviewed_at: 15000 },
       { id: 2, due_at: 12000, stability: null, difficulty: null, reviewed_at: null },
     ]);
+    // A chosen status (including New without lookups) takes updated_at; a row only looked up has none.
+    const statusTimes = () => db.query<{ lemma: string; status_at: number | null }, []>(
+      "SELECT lemma, status_at FROM vocab ORDER BY lemma",
+    ).all();
+    expect(statusTimes()).toEqual([
+      { lemma: "arrecare", status_at: 15000 },
+      { lemma: "dire", status_at: 17000 },
+      { lemma: "essere", status_at: null },
+      { lemma: "vedere", status_at: 16000 },
+    ]);
 
     // Subsequent per-card updates must not be clobbered by re-running ensureUserDbSchema on next boot.
     db.run("UPDATE cards SET due_at = 99999, stability = 7, difficulty = 3.5, reviewed_at = 50000 WHERE id = 2");
+    db.run("UPDATE vocab SET status_at = 60000 WHERE lemma = 'essere'");
     ensureUserDbSchema(adapter);
     const after = db.query<{ due_at: number; stability: number }, []>("SELECT due_at, stability FROM cards WHERE id = 2").get()!;
     expect(after).toEqual({ due_at: 99999, stability: 7 });
+    expect(statusTimes()[2]).toEqual({ lemma: "essere", status_at: 60000 });
     db.close();
   });
 
