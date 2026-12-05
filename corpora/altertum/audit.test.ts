@@ -58,7 +58,7 @@ describe.each(WORK_SLUGS.map((slug) => [slug]))("%s", (slug) => {
   test("every row's and footnote's English is of a plausible length", () => {
     const off = source.paragraphs.flatMap((p) => {
       const de = words(p.text);
-      const en = words((english.get(String(p.par)) ?? "").replace(/\{\d+-\d+\}/gu, ""));
+      const en = words((english.get(String(p.par)) ?? "").replace(/\{\d+-(?:\d+|\*)\}/gu, ""));
       // Short rows (a dateline, a sentence across a page break) vary too much to judge.
       return de >= 12 && (en < 0.9 * de || en > 2 * de) ? [`${p.rowId}: ${de} German words, ${en} English`] : [];
     });

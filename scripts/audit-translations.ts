@@ -973,8 +973,8 @@ function auditGermanCorpus(spec: GermanCorpusSpec): CheckResult {
       }
       rows++;
       unitLines.push(en);
-      for (const m of en.matchAll(/\{(\d+-\d+)\}/gu)) proseMarkers.add(m[1]!);
-      const enClean = en.replace(/\{\d+-\d+\}/gu, "");
+      for (const m of en.matchAll(/\{(\d+-(?:\d+|\*))\}/gu)) proseMarkers.add(m[1]!);
+      const enClean = en.replace(/\{\d+-(?:\d+|\*)\}/gu, "");
       const dw = alphaWords(p.text);
       const ew = alphaWords(enClean);
       deWords += dw;

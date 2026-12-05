@@ -17,10 +17,13 @@ import { site } from "../site";
 import { WORK_SLUGS } from "../sources";
 
 const SUPERSCRIPT = "⁰¹²³⁴⁵⁶⁷⁸⁹";
-const superscript = (n: string): string => [...n].map((d) => SUPERSCRIPT[Number(d)]).join("");
-/** A footnote's id: the printed page and the note's number as printed, e.g. "4-1" (Usener numbers through a section). */
-const NOTE_ID = /^(\d+)-(\d+)$/u;
-const NOTE_MARK = /\{(\d+-\d+)\}/gu;
+const superscript = (n: string): string => [...n].map((d) => SUPERSCRIPT[Number(d)] ?? d).join("");
+/**
+ * A footnote's id: the printed page and the note's number as printed, e.g. "4-1" (Usener numbers through a section), or
+ * "*" for a note printed with an asterisk ("288-*").
+ */
+const NOTE_ID = /^(\d+)-(\d+|\*)$/u;
+const NOTE_MARK = /\{(\d+-(?:\d+|\*))\}/gu;
 /** Collections whose German prints a note's number bare ("62 Für die belege"), not as "1)". */
 const BARE_NOTE_NUMBERS: Readonly<Record<string, true>> = { usener: true };
 

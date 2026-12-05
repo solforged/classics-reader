@@ -1,0 +1,2706 @@
+# generator = UDPipe 2, https://lindat.mff.cuni.cz/services/udpipe
+# udpipe_model = german-gsd-ud-2.17-251125
+# udpipe_model_licence = CC BY-NC-SA
+# unit = goetternamen-sprachgeschichte
+# par = 1
+# sent_id = goetternamen-sprachgeschichte-p1-s1
+# text = Die vorgetragenen lehren stehen in schroffem gegensatz zu den bisher üblichen vorstellungen von mythologie und werden hartem widerspruch begegnen.
+1	Die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	vorgetragenen	vorgetragen	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+3	lehren	Lehre	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+4	stehen	stehen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	in	in	ADP	APPR	_	_	_	_	_
+6	schroffem	schroffem	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+7	gegensatz	Gegensatz	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+8	zu	zu	ADP	APPR	_	_	_	_	_
+9	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	bisher	bisher	ADV	ADV	_	_	_	_	_
+11	üblichen	üblich	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+12	vorstellungen	Vorstellung	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+13	von	von	ADP	APPR	_	_	_	_	_
+14	mythologie	mythologie	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+15	und	und	CCONJ	KON	_	_	_	_	_
+16	werden	werden	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+17	hartem	hart	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+18	widerspruch	widerspruch	ADJ	ADJD	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+19	begegnen	begegnen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 1
+# sent_id = goetternamen-sprachgeschichte-p1-s2
+# text = Das ist zu natürlich als dass es mich wundern oder gar schmerzen könnte.
+1	Das	der	PRON	PDS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+2	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	zu	zu	ADV	PTKA	_	_	_	_	_
+4	natürlich	natürlich	ADJ	ADJD	Degree=Pos	_	_	_	_
+5	als	als	CCONJ	KOKOM	_	_	_	_	_
+6	dass	dass	SCONJ	KOUS	_	_	_	_	_
+7	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+8	mich	ich	PRON	PPER	Case=Acc|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+9	wundern	wundern	VERB	VVINF	VerbForm=Inf	_	_	_	_
+10	oder	oder	CCONJ	KON	_	_	_	_	_
+11	gar	gar	ADV	ADV	_	_	_	_	_
+12	schmerzen	schmerzen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+13	könnte	können	AUX	VMFIN	Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 1
+# sent_id = goetternamen-sprachgeschichte-p1-s3
+# text = Die herrschenden anschauungen von göttern und ihren attributen sind noch dieselben wie die des alterthums: das denkende alterthum aber konnte nur von den thatsachen des fertigen polytheismus ausgehn, nicht mit den jenseits liegenden ursprünglichen vorstellungen rechnen.
+1	Die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	herrschenden	herrschend	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+3	anschauungen	Anschauung	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+4	von	von	ADP	APPR	_	_	_	_	_
+5	göttern	Gott	NOUN	NN	Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+6	und	und	CCONJ	KON	_	_	_	_	_
+7	ihren	ihr	DET	PPOSAT	Case=Dat|Gender=Fem|Number=Plur|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+8	attributen	Attribut	NOUN	NN	Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+9	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	noch	noch	ADV	ADV	_	_	_	_	_
+11	dieselben	derselbe	DET	PDS	Case=Nom|Number=Plur|PronType=Dem	_	_	_	_
+12	wie	wie	ADP	KOKOM	_	_	_	_	_
+13	die	der	PRON	PDS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+14	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+15	alterthums	alterthums	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+16	:	:	PUNCT	$.	_	_	_	_	_
+17	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+18	denkende	denkend	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+19	alterthum	Alterthum	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+20	aber	aber	ADV	ADV	_	_	_	_	_
+21	konnte	können	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+22	nur	nur	ADV	ADV	_	_	_	_	_
+23	von	von	ADP	APPR	_	_	_	_	_
+24	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+25	thatsachen	thatsachen	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+26	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+27	fertigen	fertig	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+28	polytheismus	polytheismus	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+29	ausgehn	ausgehn	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	$,	_	_	_	_	_
+31	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+32	mit	mit	ADP	APPR	_	_	_	_	_
+33	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+34	jenseits	jenseits	ADV	ADV	_	_	_	_	_
+35	liegenden	liegend	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+36	ursprünglichen	ursprünglich	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+37	vorstellungen	Vorstellung	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+38	rechnen	rechnen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+39	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 1
+# sent_id = goetternamen-sprachgeschichte-p1-s4
+# text = Um weiter zu sehen muss man höher steigen; und wer erkenntniss sucht, darf sich nicht den führern anvertrauen, die was sie berichten, nur meinen aber nicht wissen können.
+1	Um	um	ADP	KOUI	_	_	_	_	_
+2	weiter	weit	ADV	ADV	_	_	_	_	_
+3	zu	zu	PART	PTKZU	_	_	_	_	_
+4	sehen	sehen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+5	muss	müssen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+7	höher	hoch	ADJ	ADJD	Degree=Cmp	_	_	_	_
+8	steigen	steigen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+9	;	;	PUNCT	$.	_	_	_	_	_
+10	und	und	CCONJ	KON	_	_	_	_	_
+11	wer	wer	PRON	PWS	Case=Nom|Number=Sing|PronType=Int,Rel	_	_	_	_
+12	erkenntniss	Erkenntniss	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+13	sucht	suchen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	$,	_	_	_	_	_
+15	darf	dürfen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+16	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+17	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+18	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+19	führern	Führer	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+20	anvertrauen	anvertrauen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	$,	_	_	_	_	_
+22	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+23	was	was	PRON	PWS	Case=Acc|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+24	sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+25	berichten	berichten	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	$,	_	_	_	_	_
+27	nur	nur	ADV	ADV	_	_	_	_	_
+28	meinen	mein	DET	PPER	Case=Acc|Gender=Masc|Number=Sing|Number[psor]=Sing|Person=1|Poss=Yes|PronType=Prs	_	_	_	_
+29	aber	aber	ADV	ADV	_	_	_	_	_
+30	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+31	wissen	wissen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+32	können	können	AUX	VMFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+33	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 1
+# sent_id = goetternamen-sprachgeschichte-p1-s5
+# text = Ob es richtig und überzeugend ist, was ich gelehrt, dafür liegt die entscheidung in den thatsachen der sprachgeschichte.
+1	Ob	ob	SCONJ	KOUS	_	_	_	_	_
+2	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	richtig	richtig	ADJ	ADJD	Degree=Pos	_	_	_	_
+4	und	und	CCONJ	KON	_	_	_	_	_
+5	überzeugend	überzeugend	ADJ	ADJD	Degree=Pos	_	_	_	_
+6	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	$,	_	_	_	_	_
+8	was	was	PRON	PWS	Case=Acc|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+9	ich	ich	PRON	PPER	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+10	gelehrt	lehren	VERB	VVFIN	VerbForm=Part	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	dafür	dafür	ADV	PAV	PronType=Dem	_	_	_	_
+13	liegt	liegen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+15	entscheidung	Entscheidung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+16	in	in	ADP	APPR	_	_	_	_	_
+17	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+18	thatsachen	thatsachen	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+19	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+20	sprachgeschichte	sprachgeschichte	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 1
+# sent_id = goetternamen-sprachgeschichte-p1-s6
+# text = Die religiösen begriffe sind ein bestandtheil der menschlichen begriffswelt;
+1	Die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	religiösen	religiös	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+3	begriffe	begriffe	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+4	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+6	bestandtheil	bestandtheil	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+7	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	menschlichen	menschlich	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+9	begriffswelt	begriffswelt	NOUN	ADJD	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+10	;	;	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 1
+# sent_id = goetternamen-sprachgeschichte-p1-s7
+# text = für den theil kann es kein anderes gesetz geben als für das ganze.
+1	für	für	ADP	APPR	_	_	_	_	_
+2	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+3	theil	theil	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+4	kann	können	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+6	kein	kein	DET	PIAT	Case=Acc|Gender=Neut|Number=Sing|PronType=Neg	_	_	_	_
+7	anderes	anderer	DET	ADJA	Case=Acc|Gender=Neut|Number=Sing|PronType=Ind	_	_	_	_
+8	gesetz	Gesetz	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+9	geben	geben	VERB	VVINF	VerbForm=Inf	_	_	_	_
+10	als	als	CCONJ	KOKOM	_	_	_	_	_
+11	für	für	ADP	APPR	_	_	_	_	_
+12	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+13	ganze	ganz	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 1
+# sent_id = goetternamen-sprachgeschichte-p1-s8
+# text = Nur eine solche lehre von der religiösen begriffsbildung kann anspruch auf richtigkeit erheben, die sich in voller übereinstimmung mit den allgemeinen gesetzen des begriffs- und wortschatzes befindet und dem allgemeinen sich als eine besondere anwendung ungezwungen einordnet.
+1	Nur	nur	ADV	ADV	_	_	_	_	_
+2	eine	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+3	solche	solcher	DET	PIAT	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+4	lehre	Lehre	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+5	von	von	ADP	APPR	_	_	_	_	_
+6	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	religiösen	religiös	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+8	begriffsbildung	Begriffsbildung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+9	kann	können	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	anspruch	anspruch	ADJ	ADJD	Degree=Pos	_	_	_	_
+11	auf	auf	ADP	APPR	_	_	_	_	_
+12	richtigkeit	richtigkeit	ADJ	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+13	erheben	erheben	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	$,	_	_	_	_	_
+15	die	der	PRON	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+16	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+17	in	in	ADP	APPR	_	_	_	_	_
+18	voller	voll	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+19	übereinstimmung	Übereinstimmung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+20	mit	mit	ADP	APPR	_	_	_	_	_
+21	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+22	allgemeinen	allgemein	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Neut|Number=Plur	_	_	_	_
+23	gesetzen	Gesetz	NOUN	NN	Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+24	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+25	begriffs	begriffs	NOUN	TRUNC	_	_	_	_	SpaceAfter=No
+26	-	-	PUNCT	$(	_	_	_	_	_
+27	und	und	CCONJ	KON	_	_	_	_	_
+28	wortschatzes	wortschatzes	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+29	befindet	befinden	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+30	und	und	CCONJ	KON	_	_	_	_	_
+31	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+32	allgemeinen	allgemein	NOUN	ADJA	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+33	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+34	als	als	ADP	KOKOM	_	_	_	_	_
+35	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+36	besondere	besonder	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+37	anwendung	Anwendung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+38	ungezwungen	ungezwungen	ADJ	ADJD	Degree=Pos	_	_	_	_
+39	einordnet	einordnen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+40	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 1
+# sent_id = goetternamen-sprachgeschichte-p1-s9
+# text = Dass dies hier der fall ist, darf ich nicht unterlassen kurz zu zeigen.
+1	Dass	daß	SCONJ	KOUS	_	_	_	_	_
+2	dies	dieser	DET	PDS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+3	hier	hier	ADV	ADV	_	_	_	_	_
+4	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	fall	fall	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+6	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	$,	_	_	_	_	_
+8	darf	dürfen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	ich	ich	PRON	PPER	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+10	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+11	unterlassen	unterlassen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+12	kurz	kurz	ADJ	ADJD	Degree=Pos	_	_	_	_
+13	zu	zu	PART	PTKZU	_	_	_	_	_
+14	zeigen	zeigen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-sprachgeschichte
+# par = 2
+# sent_id = goetternamen-sprachgeschichte-p2-s1
+# text = Sämmtliche worte, sowohl nomina wie verba, welche einen allgemeingültigen begriff bezeichnen, sind stets ursprünglich nur einzelne unter vielen, welche zwar der gleichen begriffssphäre angehören, aber nicht den begriff als solchen, sondern nur bestimmte, den sinnen auffallende erscheinungsformen desselben ausdrücken.
+1	Sämmtliche	sämmtlich	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Plur	_	_	_	_
+2	worte	Wort	NOUN	NN	Case=Nom|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	$,	_	_	_	_	_
+4	sowohl	sowohl	CCONJ	KON	_	_	_	_	_
+5	nomina	nomina	NOUN	NE	Case=Nom|Number=Sing	_	_	_	_
+6	wie	wie	CCONJ	KOKOM	_	_	_	_	_
+7	verba	verba	PROPN	NE	Case=Nom|Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	$,	_	_	_	_	_
+9	welche	welcher	DET	PRELS	Case=Nom|Number=Plur|PronType=Int,Rel	_	_	_	_
+10	einen	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+11	allgemeingültigen	allgemeingültig	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+12	begriff	begreifen	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+13	bezeichnen	bezeichnen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	$,	_	_	_	_	_
+15	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+16	stets	stets	ADV	ADV	_	_	_	_	_
+17	ursprünglich	ursprünglich	ADJ	ADJD	Degree=Pos	_	_	_	_
+18	nur	nur	ADV	ADV	_	_	_	_	_
+19	einzelne	einzeln	ADJ	ADJA	Degree=Pos	_	_	_	_
+20	unter	unter	ADP	APPR	_	_	_	_	_
+21	vielen	viel	DET	PIS	Case=Dat|Number=Plur|PronType=Ind	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	$,	_	_	_	_	_
+23	welche	welcher	DET	PRELS	Case=Nom|Number=Plur|PronType=Int,Rel	_	_	_	_
+24	zwar	zwar	ADV	ADV	_	_	_	_	_
+25	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+26	gleichen	gleich	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+27	begriffssphäre	begriffssphär	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+28	angehören	angehören	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	$,	_	_	_	_	_
+30	aber	aber	CCONJ	KON	_	_	_	_	_
+31	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+32	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+33	begriff	begreifen	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+34	als	als	ADP	KOKOM	_	_	_	_	_
+35	solchen	solcher	DET	PIS	Case=Acc|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+36	,	,	PUNCT	$,	_	_	_	_	_
+37	sondern	sondern	CCONJ	KON	_	_	_	_	_
+38	nur	nur	ADV	ADV	_	_	_	_	_
+39	bestimmte	bestimmt	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+40	,	,	PUNCT	$,	_	_	_	_	_
+41	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+42	sinnen	sinnen	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+43	auffallende	auffallend	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+44	erscheinungsformen	Erscheinungsform	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+45	desselben	derselbe	DET	PDS	Case=Acc|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+46	ausdrücken	ausdrücken	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+47	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-sprachgeschichte
+# par = 3
+# sent_id = goetternamen-sprachgeschichte-p3-s1
+# text = Noch heute bewahrt unsere abgeschliffene und vergeistigte sprache viele reihen solcher sonderbenennungen.
+1	Noch	noch	ADV	ADV	_	_	_	_	_
+2	heute	heute	ADV	ADV	_	_	_	_	_
+3	bewahrt	bewahren	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	unsere	unser	DET	PPOSAT	Case=Nom|Gender=Fem|Number=Sing|Number[psor]=Plur|Person=1|Poss=Yes|PronType=Prs	_	_	_	_
+5	abgeschliffene	abgeschliffen	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+6	und	und	CCONJ	KON	_	_	_	_	_
+7	vergeistigte	vergeistigt	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+8	sprache	Sprache	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+9	viele	viel	DET	PIAT	Case=Acc|Gender=Fem|Number=Plur|PronType=Ind	_	_	_	_
+10	reihen	Reihe	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+11	solcher	solcher	DET	PIAT	Case=Gen|Gender=Fem|Number=Plur|PronType=Dem	_	_	_	_
+12	sonderbenennungen	Sonderbenennung	NOUN	NN	Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 3
+# sent_id = goetternamen-sprachgeschichte-p3-s2
+# text = Um die bewegung einer flüssigkeit auszudrücken stehn uns die worte fliessen strömen laufen rinnen rieseln tröpfeln sickern quellen sprudeln usw.
+1	Um	um	ADP	KOUI	_	_	_	_	_
+2	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+3	bewegung	Bewegung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+4	einer	ein	DET	ART	Case=Gen|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+5	flüssigkeit	Flüssigkeit	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+6	auszudrücken	ausdrücken	VERB	VVIZU	VerbForm=Inf	_	_	_	_
+7	stehn	stehn	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	uns	wir	PRON	PPER	Case=Dat|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+9	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	worte	Wort	NOUN	NN	Case=Nom|Gender=Neut|Number=Plur	_	_	_	_
+11	fliessen	fliessen	ADJ	VVINF	VerbForm=Inf	_	_	_	_
+12	strömen	strömen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+13	laufen	laufen	ADJ	VVFIN	_	_	_	_	_
+14	rinnen	rinnen	ADJ	VVINF	Mood=Ind|Number=Plur|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	rieseln	Riesel	ADJ	VVINF	VerbForm=Inf	_	_	_	_
+16	tröpfeln	tröpfeln	NOUN	VVINF	VerbForm=Inf	_	_	_	_
+17	sickern	sickern	ADJ	VVFIN	Degree=Pos	_	_	_	_
+18	quellen	quellen	NOUN	VVINF	Mood=Ind|Number=Plur|Tense=Pres|VerbForm=Fin	_	_	_	_
+19	sprudeln	sprudeln	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+20	usw	usw	X	NE	_	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 3
+# sent_id = goetternamen-sprachgeschichte-p3-s3
+# text = zu gebote;
+1	zu	zu	ADP	PTKA	_	_	_	_	_
+2	gebote	gebot	VERB	ADJA	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+3	;	;	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 3
+# sent_id = goetternamen-sprachgeschichte-p3-s4
+# text = für die äusserung von schmerzgefühl weinen heulen greinen flennen plärren schreien kreischen wimmern jammern klagen usw.: alle diese worte erregen in uns zwar die vorstellung einer flüssigkeitsbewegung, einer schmerzensäusserung, aber mit besonderen, meist klar empfundenen modificationen;
+1	für	für	ADP	APPR	_	_	_	_	_
+2	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+3	äusserung	äusserung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+4	von	von	ADP	APPR	_	_	_	_	_
+5	schmerzgefühl	schmerzgefühl	ADJ	ADJD	Degree=Pos	_	_	_	_
+6	weinen	wein	VERB	VVINF	VerbForm=Inf	_	_	_	_
+7	heulen	heulen	ADJ	VVINF	VerbForm=Inf	_	_	_	_
+8	greinen	grein	ADJ	VVINF	VerbForm=Inf	_	_	_	_
+9	flennen	flennen	ADJ	VVINF	VerbForm=Inf	_	_	_	_
+10	plärren	plärren	ADJ	VVINF	VerbForm=Inf	_	_	_	_
+11	schreien	schreien	ADJ	VVINF	VerbForm=Inf	_	_	_	_
+12	kreischen	kreischen	ADJ	VVINF	VerbForm=Inf	_	_	_	_
+13	wimmern	wimmern	ADJ	VVINF	VerbForm=Inf	_	_	_	_
+14	jammern	jammern	ADJ	VVINF	VerbForm=Inf	_	_	_	_
+15	klagen	klagen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+16	usw	usw	X	NE	_	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+18	:	:	PUNCT	$.	_	_	_	_	_
+19	alle	alle	DET	PIAT	Case=Nom|Number=Plur|PronType=Tot	_	_	_	_
+20	diese	dieser	DET	PDAT	Case=Nom|Gender=Neut|Number=Plur|PronType=Dem	_	_	_	_
+21	worte	Wort	NOUN	NN	Case=Nom|Gender=Neut|Number=Plur	_	_	_	_
+22	erregen	erregen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+23	in	in	ADP	APPR	_	_	_	_	_
+24	uns	wir	PRON	PPER	Case=Dat|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+25	zwar	zwar	ADV	ADV	_	_	_	_	_
+26	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+27	vorstellung	Vorstellung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+28	einer	ein	DET	ART	Case=Gen|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+29	flüssigkeitsbewegung	Flüssigkeitsbewegung	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	$,	_	_	_	_	_
+31	einer	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+32	schmerzensäusserung	Schmerzensäusserung	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+33	,	,	PUNCT	$,	_	_	_	_	_
+34	aber	aber	CCONJ	KON	_	_	_	_	_
+35	mit	mit	ADP	APPR	_	_	_	_	_
+36	besonderen	besonder	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+37	,	,	PUNCT	$,	_	_	_	_	_
+38	meist	meist	ADV	ADV	_	_	_	_	_
+39	klar	klar	ADJ	ADJD	Degree=Pos	_	_	_	_
+40	empfundenen	empfunden	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+41	modificationen	Modification	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+42	;	;	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 3
+# sent_id = goetternamen-sprachgeschichte-p3-s5
+# text = selbst das allgemeinste wort der ersten reihe, fliessen, vermag nicht alle übrigen zu decken.
+1	selbst	selbst	ADV	ADV	_	_	_	_	_
+2	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+3	allgemeinste	allgemeinst	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+4	wort	Wort	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+5	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+6	ersten	erst	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing|NumType=Ord	_	_	_	_
+7	reihe	Reihe	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	$,	_	_	_	_	_
+9	fliessen	fliessen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	$,	_	_	_	_	_
+11	vermag	vermag	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+12	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+13	alle	alle	DET	PIAT	Case=Acc|Gender=Fem|Number=Plur|PronType=Tot	_	_	_	_
+14	übrigen	übrig	NOUN	NN	Case=Acc|Number=Plur	_	_	_	_
+15	zu	zu	PART	PTKZU	_	_	_	_	_
+16	decken	decken	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 3
+# sent_id = goetternamen-sprachgeschichte-p3-s6
+# text = Reicher als die litteratursprache ist die sprache der einzelnen berufszweige und gewerbe.
+1	Reicher	Reicher	NOUN	ADV	_	_	_	_	_
+2	als	als	ADP	KOKOM	_	_	_	_	_
+3	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+4	litteratursprache	Litteratursprache	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+5	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	sprache	Sprache	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+8	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	einzelnen	einzeln	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+10	berufszweige	Berufszweig	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+11	und	und	CCONJ	KON	_	_	_	_	_
+12	gewerbe	gewerbe	NOUN	NN	Case=Gen|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 3
+# sent_id = goetternamen-sprachgeschichte-p3-s7
+# text = Jeder in früherer zeit abgeschlossene beruf hat einen gewissen wortschatz für sich, in welchem ältere ausdrucksweise treuer gewahrt ist.
+1	Jeder	jeder	DET	PIAT	Case=Nom|Gender=Masc|Number=Sing|PronType=Tot	_	_	_	_
+2	in	in	ADP	APPR	_	_	_	_	_
+3	früherer	früh	ADJ	ADJA	Case=Dat|Degree=Cmp|Gender=Fem|Number=Sing	_	_	_	_
+4	zeit	zeit	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+5	abgeschlossene	abgeschlossen	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+6	beruf	Beruf	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+7	hat	haben	VERB	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	einen	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+9	gewissen	gewiß	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+10	wortschatz	Wortschatz	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+11	für	für	ADP	APPR	_	_	_	_	_
+12	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	$,	_	_	_	_	_
+14	in	in	ADP	APPR	_	_	_	_	_
+15	welchem	welcher	DET	PRELS	Case=Dat|Gender=Masc|Number=Sing|PronType=Int,Rel	_	_	_	_
+16	ältere	alt	ADJ	ADJA	Case=Nom|Degree=Cmp|Gender=Fem|Number=Sing	_	_	_	_
+17	ausdrucksweise	ausdrucksweise	NOUN	ADV	_	_	_	_	_
+18	treuer	treuer	ADJ	ADJD	Degree=Pos	_	_	_	_
+19	gewahrt	wahren	VERB	VVPP	VerbForm=Part	_	_	_	_
+20	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 3
+# sent_id = goetternamen-sprachgeschichte-p3-s8
+# text = Was zb. ort eigentlich bedeutet, kann man heute nur noch beim schuster, vielleicht auch bei bergleuten hören.
+1	Was	was	PRON	PWS	Case=Nom|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+2	zb	zb	ADP	APPR	_	_	_	_	SpaceAfter=No
+3	.	.	PUNCT	$.	_	_	_	_	_
+4	ort	ort	NOUN	NN	_	_	_	_	_
+5	eigentlich	eigentlich	ADJ	ADV	Degree=Pos	_	_	_	_
+6	bedeutet	bedeuten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	$,	_	_	_	_	_
+8	kann	können	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+10	heute	heute	ADV	ADV	_	_	_	_	_
+11	nur	nur	ADV	ADV	_	_	_	_	_
+12	noch	noch	ADV	ADV	_	_	_	_	_
+13-14	beim	_	_	_	_	_	_	_	_
+13	bei	bei	ADP	APPR	_	_	_	_	_
+14	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+15	schuster	schuster	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	$,	_	_	_	_	_
+17	vielleicht	vielleicht	ADV	ADV	_	_	_	_	_
+18	auch	auch	ADV	ADV	_	_	_	_	_
+19	bei	bei	ADP	APPR	_	_	_	_	_
+20	bergleuten	bergleut	NOUN	VVINF	Case=Dat|Number=Plur	_	_	_	_
+21	hören	hören	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 3
+# sent_id = goetternamen-sprachgeschichte-p3-s9
+# text = Auch für den vorgang, den wir uns zu vergegenwärtigen suchen, finden wir in der sprache der einzelnen berufe die anschaulichsten belege.
+1	Auch	auch	ADV	ADV	_	_	_	_	_
+2	für	für	ADP	APPR	_	_	_	_	_
+3	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+4	vorgang	vorgingen	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	den	der	PRON	PRELS	Case=Acc|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+7	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+8	uns	wir	PRON	PRF	Case=Acc|Number=Plur|Person=1|PronType=Prs|Reflex=Yes	_	_	_	_
+9	zu	zu	PART	PTKZU	_	_	_	_	_
+10	vergegenwärtigen	vergegenwärtigen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+11	suchen	suchen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	$,	_	_	_	_	_
+13	finden	finden	VERB	VVFIN	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+15	in	in	ADP	APPR	_	_	_	_	_
+16	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+17	sprache	Sprache	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+18	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+19	einzelnen	einzeln	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+20	berufe	berufe	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+21	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+22	anschaulichsten	anschaulich	ADJ	ADJA	Case=Acc|Degree=Sup|Gender=Masc|Number=Plur	_	_	_	_
+23	belege	Beleg	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 3
+# sent_id = goetternamen-sprachgeschichte-p3-s10
+# text = Ich wähle dazu die sprache unserer jäger.
+1	Ich	ich	PRON	PPER	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+2	wähle	wählen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	dazu	dazu	ADV	PAV	PronType=Dem	_	_	_	_
+4	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	sprache	Sprache	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+6	unserer	unser	DET	PPOSAT	Case=Gen|Gender=Masc|Gender[psor]=Masc,Neut|Number=Plur|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+7	jäger	Jäger	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+8	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-sprachgeschichte
+# par = 4
+# sent_id = goetternamen-sprachgeschichte-p4-s1
+# text = Für den jäger hat der hase nicht ohren sondern löffel, das wildschwein gehör, das edelwild luser oder lauscher, schüsseln, gehör, der hund behang, in einzelnen racen lappen, aber der spitz ohren.
+1	Für	für	ADP	APPR	_	_	_	_	_
+2	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+3	jäger	Jäger	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+4	hat	haben	VERB	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	hase	hase	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+7	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+8	ohren	ohren	NOUN	NN	_	_	_	_	_
+9	sondern	sondern	CCONJ	KON	_	_	_	_	_
+10	löffel	löffel	NOUN	ADJD	_	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	das	der	PRON	ART	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+13	wildschwein	wildschwein	NOUN	ADJD	_	_	_	_	_
+14	gehör	gehör	VERB	ADJD	_	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	$,	_	_	_	_	_
+16	das	der	PRON	ART	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+17	edelwild	edelwild	NOUN	ADJD	_	_	_	_	_
+18	luser	luser	NOUN	ADJD	_	_	_	_	_
+19	oder	oder	CCONJ	KON	_	_	_	_	_
+20	lauscher	lauscher	NOUN	ADJD	_	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	$,	_	_	_	_	_
+22	schüsseln	schüsseln	NOUN	VVFIN	VerbForm=Inf	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	$,	_	_	_	_	_
+24	gehör	gehör	NOUN	ADJD	_	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	$,	_	_	_	_	_
+26	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+27	hund	hund	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+28	behang	behang	VERB	VVFIN	_	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	$,	_	_	_	_	_
+30	in	in	ADP	APPR	_	_	_	_	_
+31	einzelnen	einzeln	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+32	racen	racen	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+33	lappen	lappen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+34	,	,	PUNCT	$,	_	_	_	_	_
+35	aber	aber	CCONJ	KON	_	_	_	_	_
+36	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+37	spitz	spitz	NOUN	ADJD	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+38	ohren	ohren	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+39	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 4
+# sent_id = goetternamen-sprachgeschichte-p4-s2
+# text = Nicht augen sondern lichter, seher oder kücker hat der hase, gesicht der hund; lichter, spiegel, leuchter das edelwild.
+1	Nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+2	augen	augen	VERB	VVFIN	VerbForm=Inf	_	_	_	_
+3	sondern	sondern	CCONJ	KON	_	_	_	_	_
+4	lichter	licht	ADJ	ADJD	Degree=Cmp	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	seher	seher	NOUN	ADJD	_	_	_	_	_
+7	oder	oder	CCONJ	KON	_	_	_	_	_
+8	kücker	kücker	ADJ	ADJD	Degree=Pos	_	_	_	_
+9	hat	haben	VERB	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+11	hase	hase	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	$,	_	_	_	_	_
+13	gesicht	sichen	NOUN	VVFIN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+14	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+15	hund	hund	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+16	;	;	PUNCT	$.	_	_	_	_	_
+17	lichter	licht	ADJ	ADJD	Degree=Cmp	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	$,	_	_	_	_	_
+19	spiegel	spiegel	NOUN	ADJD	_	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	$,	_	_	_	_	_
+21	leuchter	leuchter	ADJ	ADJD	Degree=Pos	_	_	_	_
+22	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+23	edelwild	edelwild	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 4
+# sent_id = goetternamen-sprachgeschichte-p4-s3
+# text = Statt des mauls eignet den sauen gebrech (gebräch), auch frass, gefräss, dem hochwild und dem hasen geäse, dem hund gebiss, aber auch maul.
+1	Statt	statt	ADP	APPR	_	_	_	_	_
+2	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+3	mauls	mauls	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+4	eignet	eignen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	sauen	sauen	NOUN	ADJA	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+7	gebrech	gebrech	NOUN	ADJD	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+8	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+9	gebräch	gebräch	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+10	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	auch	auch	ADV	ADV	_	_	_	_	_
+13	frass	frass	NOUN	ADJD	_	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	$,	_	_	_	_	_
+15	gefräss	gefräss	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	$,	_	_	_	_	_
+17	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+18	hochwild	Hochwild	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+19	und	und	CCONJ	KON	_	_	_	_	_
+20	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+21	hasen	hasen	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+22	geäse	geäse	NOUN	VVFIN	_	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	$,	_	_	_	_	_
+24	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+25	hund	hund	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+26	gebiss	Gebiss	NOUN	ADJD	_	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	$,	_	_	_	_	_
+28	aber	aber	CCONJ	KON	_	_	_	_	_
+29	auch	auch	ADV	ADV	_	_	_	_	_
+30	maul	maul	NOUN	NE	_	_	_	_	SpaceAfter=No
+31	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 4
+# sent_id = goetternamen-sprachgeschichte-p4-s4
+# text = Im maule führt statt der zähne fuchs wolf und hund ein gebiss und fänge, der luchs ein gefäng, das schwarzwild hauer oder gewehre, das hochwild am oberkiefer die zwei haken;
+1-2	Im	_	_	_	_	_	_	_	_
+1	In	in	ADP	APPR	_	_	_	_	_
+2	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+3	maule	Maul	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+4	führt	führen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	statt	statt	ADP	APPR	_	_	_	_	_
+6	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	zähne	zähne	NOUN	ADJA	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+8	fuchs	fachsen	NOUN	ADV	_	_	_	_	_
+9	wolf	wolf	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+10	und	und	CCONJ	KON	_	_	_	_	_
+11	hund	hund	NOUN	NN	_	_	_	_	_
+12	ein	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+13	gebiss	Gebiss	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+14	und	und	CCONJ	KON	_	_	_	_	_
+15	fänge	fängen	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	$,	_	_	_	_	_
+17	der	der	PRON	ART	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+18	luchs	luchs	NOUN	ADV	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+19	ein	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+20	gefäng	gefäng	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	$,	_	_	_	_	_
+22	das	der	PRON	PRELS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+23	schwarzwild	schwarzwild	NOUN	ADJD	_	_	_	_	_
+24	hauer	Hauer	NOUN	NN	_	_	_	_	_
+25	oder	oder	CCONJ	KON	_	_	_	_	_
+26	gewehre	gewehre	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	$,	_	_	_	_	_
+28	das	der	PRON	ART	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+29	hochwild	hochwild	NOUN	ADJD	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+30-31	am	_	_	_	_	_	_	_	_
+30	an	an	ADP	APPR	_	_	_	_	_
+31	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+32	oberkiefer	oberkiefer	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+33	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+34	zwei	zwei	NUM	CARD	NumType=Card	_	_	_	_
+35	haken	haken	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+36	;	;	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 4
+# sent_id = goetternamen-sprachgeschichte-p4-s5
+# text = statt der zunge der hund den lecker, das edelwild waidmesser, waidlöffel, graser, lecker.
+1	statt	statt	ADP	APPR	_	_	_	_	_
+2	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+3	zunge	zunge	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+4	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	hund	hund	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+6	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	lecker	lecker	NOUN	ADJD	Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	$,	_	_	_	_	_
+9	das	der	PRON	ART	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+10	edelwild	edelwild	NOUN	ADJD	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+11	waidmesser	waidmesser	NOUN	ADJD	Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	$,	_	_	_	_	_
+13	waidlöffel	waidlöffel	NOUN	ADJD	_	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	$,	_	_	_	_	_
+15	graser	graser	NOUN	ADJD	_	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	$,	_	_	_	_	_
+17	lecker	lecker	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+18	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-sprachgeschichte
+# par = 5
+# sent_id = goetternamen-sprachgeschichte-p5-s1
+# text = Auf dem kopfe führt der rothhirsch geweih, das reh gehörn, damhirsch und elch schaufeln;
+1	Auf	auf	ADP	APPR	_	_	_	_	_
+2	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+3	kopfe	kopfen	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+4	führt	führen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	rothhirsch	rothhirsch	ADJ	ADJD	Degree=Pos	_	_	_	_
+7	geweih	geweih	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	$,	_	_	_	_	_
+9	das	der	PRON	PRELS	Case=Acc|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+10	reh	reh	NOUN	ADJD	_	_	_	_	_
+11	gehörn	gehörn	NOUN	VVFIN	_	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	$,	_	_	_	_	_
+13	damhirsch	damhirsch	NOUN	ADJD	_	_	_	_	_
+14	und	und	CCONJ	KON	_	_	_	_	_
+15	elch	elch	NOUN	NE	_	_	_	_	_
+16	schaufeln	schaufeln	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+17	;	;	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 5
+# sent_id = goetternamen-sprachgeschichte-p5-s2
+# text = als theile werden unterschieden rosenstock (der untersatz), die augsprosse, dann eissprosse und enden, kronen;
+1	als	als	ADP	KOKOM	_	_	_	_	_
+2	theile	theilen	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+3	werden	werden	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+4	unterschieden	unterscheiden	VERB	ADJD	VerbForm=Part	_	_	_	_
+5	rosenstock	Rosenstock	NOUN	NE	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+6	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+7	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	untersatz	untersatz	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+9	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	$,	_	_	_	_	_
+11	die	der	PRON	ART	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+12	augsprosse	augsprosse	NOUN	ADJA	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	$,	_	_	_	_	_
+14	dann	dann	ADV	ADV	_	_	_	_	_
+15	eissprosse	eissprosse	NOUN	ADJD	_	_	_	_	_
+16	und	und	CCONJ	KON	_	_	_	_	_
+17	enden	enden	NOUN	VVFIN	VerbForm=Inf	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	$,	_	_	_	_	_
+19	kronen	Krone	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+20	;	;	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 5
+# sent_id = goetternamen-sprachgeschichte-p5-s3
+# text = das geweih wächst jährlich unter einem bast.
+1	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+2	geweih	geweih	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+3	wächst	wachsen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	jährlich	jährlich	ADJ	ADJD	Degree=Pos	_	_	_	_
+5	unter	unter	ADP	APPR	_	_	_	_	_
+6	einem	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+7	bast	bast	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+8	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 5
+# sent_id = goetternamen-sprachgeschichte-p5-s4
+# text = Statt des fells tragen hase biber und fuchs den balg, bär und hirsch haut, der dachs schwarte.
+1	Statt	statt	ADP	APPR	_	_	_	_	_
+2	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+3	fells	Fell	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+4	tragen	tragen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	hase	hase	NOUN	ADV	_	_	_	_	_
+6	biber	biber	NOUN	ADV	_	_	_	_	_
+7	und	und	CCONJ	KON	_	_	_	_	_
+8	fuchs	fachsen	NOUN	NE	_	_	_	_	_
+9	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	balg	balgen	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	bär	bär	NOUN	NN	_	_	_	_	_
+13	und	und	CCONJ	KON	_	_	_	_	_
+14	hirsch	hirsch	NOUN	ADJD	_	_	_	_	_
+15	haut	haut	ADV	PTKVZ	_	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	$,	_	_	_	_	_
+17	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+18	dachs	dachs	NOUN	ADV	_	_	_	_	_
+19	schwarte	schwaren	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 5
+# sent_id = goetternamen-sprachgeschichte-p5-s5
+# text = Der hase hat läufe mit nägeln, die hinterläufe heissen auch sprünge; roth- und schwarzwild hat läufe, die unteren klauen heissen schalen, die hintere zehe des hochwilds geäfter; hund und fuchs haben läufe mit klauen, der bär tatzen oder branten, der luchs waffen oder krallen.
+1	Der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	hase	hase	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	hat	haben	VERB	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	läufe	Lauf	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+5	mit	mit	ADP	APPR	_	_	_	_	_
+6	nägeln	nägeln	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	$,	_	_	_	_	_
+8	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	hinterläufe	Hinterlauf	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+10	heissen	heissen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	auch	auch	ADV	ADV	_	_	_	_	_
+12	sprünge	sprüng	ADJ	ADJA	Degree=Pos	_	_	_	SpaceAfter=No
+13	;	;	PUNCT	$.	_	_	_	_	_
+14	roth	roth	NOUN	TRUNC	_	_	_	_	SpaceAfter=No
+15	-	-	PUNCT	$(	_	_	_	_	_
+16	und	und	CCONJ	KON	_	_	_	_	_
+17	schwarzwild	schwarzwild	NOUN	ADJD	_	_	_	_	_
+18	hat	haben	VERB	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+19	läufe	Lauf	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	$,	_	_	_	_	_
+21	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+22	unteren	unter	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+23	klauen	klauen	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+24	heissen	heissen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+25	schalen	schalen	NOUN	VVFIN	VerbForm=Inf	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	$,	_	_	_	_	_
+27	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+28	hintere	hinter	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+29	zehe	Zehe	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+30	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+31	hochwilds	hochwilds	NOUN	ADV	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+32	geäfter	geäft	ADJ	ADJD	Degree=Cmp	_	_	_	SpaceAfter=No
+33	;	;	PUNCT	$.	_	_	_	_	_
+34	hund	hund	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+35	und	und	CCONJ	KON	_	_	_	_	_
+36	fuchs	fachsen	NOUN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+37	haben	haben	VERB	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+38	läufe	Lauf	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+39	mit	mit	ADP	APPR	_	_	_	_	_
+40	klauen	klauen	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+41	,	,	PUNCT	$,	_	_	_	_	_
+42	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+43	bär	bär	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+44	tatzen	tatzen	VERB	VVINF	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+45	oder	oder	CCONJ	KON	_	_	_	_	_
+46	branten	branten	NOUN	VVINF	Mood=Ind|Number=Plur|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+47	,	,	PUNCT	$,	_	_	_	_	_
+48	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+49	luchs	luchs	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+50	waffen	waffen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+51	oder	oder	CCONJ	KON	_	_	_	_	_
+52	krallen	krallen	NOUN	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+53	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 5
+# sent_id = goetternamen-sprachgeschichte-p5-s6
+# text = Der schwanz heisst bei dem dachs ruthe, bei fuchs wolf und hund standarte oder ruthe.
+1	Der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	schwanz	Schwanz	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	heisst	heißen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	bei	bei	ADP	APPR	_	_	_	_	_
+5	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	dachs	dachs	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+7	ruthe	ruthe	ADJ	ADJD	Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	$,	_	_	_	_	_
+9	bei	bei	ADP	APPR	_	_	_	_	_
+10	fuchs	fuchs	NOUN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+11	wolf	wolf	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+12	und	und	CCONJ	KON	_	_	_	_	_
+13	hund	hund	ADV	ADV	_	_	_	_	_
+14	standarte	standart	NOUN	ADJA	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+15	oder	oder	CCONJ	KON	_	_	_	_	_
+16	ruthe	ruthe	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 5
+# sent_id = goetternamen-sprachgeschichte-p5-s7
+# text = Der dachs und der alte hase setzen fett an, das wildschwein weiss, der hirsch das feist.
+1	Der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	dachs	dachs	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	und	und	CCONJ	KON	_	_	_	_	_
+4	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	alte	alt	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+6	hase	hase	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+7	setzen	setzen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	fett	fett	ADJ	ADJD	Degree=Pos	_	_	_	_
+9	an	an	ADP	PTKVZ	_	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	$,	_	_	_	_	_
+11	das	der	PRON	ART	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+12	wildschwein	wildschwein	NOUN	ADJD	_	_	_	_	_
+13	weiss	wissen	VERB	VVFIN	_	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	$,	_	_	_	_	_
+15	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+16	hirsch	hirsch	NOUN	ADJD	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+17	das	der	PRON	PDS	Case=Acc|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+18	feist	feisen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 5
+# sent_id = goetternamen-sprachgeschichte-p5-s8
+# text = Hirsch und reh brunften, die hündin ist läufig (läufisch) oder hitzig, die sauen brunften oder rauschen, man spricht bei ihnen von der rausch- oder rollzeit; der bär rollt (hier spricht man auch von bärzeit), dachs biber wolf marder und iltis ranzen.
+1	Hirsch	Hirsch	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	und	und	CCONJ	KON	_	_	_	_	_
+3	reh	reh	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	brunften	brunften	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	hündin	hündin	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+8	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	läufig	läufig	ADJ	ADJD	Degree=Pos	_	_	_	_
+10	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+11	läufisch	läufisch	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+12	)	)	PUNCT	$(	_	_	_	_	_
+13	oder	oder	CCONJ	KON	_	_	_	_	_
+14	hitzig	hitzig	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	$,	_	_	_	_	_
+16	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+17	sauen	sauen	NOUN	ADJD	Mood=Ind|Number=Plur|Tense=Pres|VerbForm=Fin	_	_	_	_
+18	brunften	brunften	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+19	oder	oder	CCONJ	KON	_	_	_	_	_
+20	rauschen	rauschen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	$,	_	_	_	_	_
+22	man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+23	spricht	sprechen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+24	bei	bei	ADP	APPR	_	_	_	_	_
+25	ihnen	sie	PRON	PPER	Case=Dat|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+26	von	von	ADP	APPR	_	_	_	_	_
+27	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+28	rausch	rausch	NOUN	TRUNC	_	_	_	_	SpaceAfter=No
+29	-	-	PUNCT	$(	_	_	_	_	_
+30	oder	oder	CCONJ	KON	_	_	_	_	_
+31	rollzeit	rollzeit	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+32	;	;	PUNCT	$.	_	_	_	_	_
+33	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+34	bär	bär	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+35	rollt	rollen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+36	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+37	hier	hier	ADV	ADV	_	_	_	_	_
+38	spricht	sprechen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+39	man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+40	auch	auch	ADV	ADV	_	_	_	_	_
+41	von	von	ADP	APPR	_	_	_	_	_
+42	bärzeit	bärzeit	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+43	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+44	,	,	PUNCT	$,	_	_	_	_	_
+45	dachs	dachs	PROPN	NE	_	_	_	_	_
+46	biber	biber	PROPN	NE	_	_	_	_	_
+47	wolf	wolf	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+48	marder	marder	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+49	und	und	CCONJ	KON	_	_	_	_	_
+50	iltis	iltis	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+51	ranzen	ranzen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+52	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 5
+# sent_id = goetternamen-sprachgeschichte-p5-s9
+# text = Auch für begattung und gebären wechseln die ausdrücke.
+1	Auch	auch	ADV	ADV	_	_	_	_	_
+2	für	für	ADP	APPR	_	_	_	_	_
+3	begattung	Begattung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+4	und	und	CCONJ	KON	_	_	_	_	_
+5	gebären	gebären	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+6	wechseln	wechseln	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+8	ausdrücke	Ausdruck	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+9	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 5
+# sent_id = goetternamen-sprachgeschichte-p5-s10
+# text = Der hase rammelt (der männliche hase heisst darum rammler), hirsch und rehbock beschlagen, biber wolf usw.
+1	Der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	hase	hase	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	rammelt	rammeln	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+5	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	männliche	männlich	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+7	hase	hase	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+8	heisst	heißen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	darum	darum	ADV	PAV	PronType=Dem	_	_	_	_
+10	rammler	Rammler	ADJ	ADJD	_	_	_	_	SpaceAfter=No
+11	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	$,	_	_	_	_	_
+13	hirsch	hirsch	NOUN	ADJD	_	_	_	_	_
+14	und	und	CCONJ	KON	_	_	_	_	_
+15	rehbock	rehbock	NOUN	ADJD	_	_	_	_	_
+16	beschlagen	beschlagen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	$,	_	_	_	_	_
+18	biber	biber	PROPN	NE	_	_	_	_	_
+19	wolf	wolf	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+20	usw	usw	X	NE	_	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 5
+# sent_id = goetternamen-sprachgeschichte-p5-s11
+# text = ranzen, der hengst deckt, bedeckt die stute (diese bedecken lassen heisst sie beschälen, daher der zuchthengst beschäler), der ochse bespringt die kuh, der hund belegt die hündin, er hängt.
+1	ranzen	ranzen	NOUN	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	$,	_	_	_	_	_
+3	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+4	hengst	hengst	NOUN	ADJD	_	_	_	_	_
+5	deckt	decken	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	$,	_	_	_	_	_
+7	bedeckt	bedecken	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	stute	stute	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+10	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+11	diese	dieser	DET	PDS	Case=Acc|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+12	bedecken	bedecken	VERB	VVINF	VerbForm=Inf	_	_	_	_
+13	lassen	lassen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+14	heisst	heißen	AUX	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	sie	sie	PRON	PPER	Case=Acc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+16	beschälen	beschälen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	$,	_	_	_	_	_
+18	daher	daher	ADV	PAV	PronType=Dem	_	_	_	_
+19	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+20	zuchthengst	zuchthengst	ADV	ADV	_	_	_	_	_
+21	beschäler	Beschal	ADJ	ADJD	Degree=Cmp	_	_	_	SpaceAfter=No
+22	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	$,	_	_	_	_	_
+24	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+25	ochse	ochse	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+26	bespringt	bespringen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+27	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+28	kuh	Kuh	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	$,	_	_	_	_	_
+30	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+31	hund	hund	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+32	belegt	belegen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+33	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+34	hündin	Hündin	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+35	,	,	PUNCT	$,	_	_	_	_	_
+36	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+37	hängt	hängen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+38	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 5
+# sent_id = goetternamen-sprachgeschichte-p5-s12
+# text = Die dächsin ist nicht trächtig, sondern geht dick.
+1	Die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	dächsin	dächsin	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+3	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+5	trächtig	trächtig	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	$,	_	_	_	_	_
+7	sondern	sondern	CCONJ	KON	_	_	_	_	_
+8	geht	gehen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	dick	dick	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 5
+# sent_id = goetternamen-sprachgeschichte-p5-s13
+# text = Hündin bärin dächsin ua. werfen, biber bringen ihre jungen; häsin reh und hirschkuh setzen sie; die bache frischt, daher das junge frischling; wölfin und hündin welfen.
+1	Hündin	Hündin	NOUN	NN	_	_	_	_	_
+2	bärin	bärin	NOUN	VVFIN	_	_	_	_	_
+3	dächsin	dächsin	PROPN	ADV	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+4	ua	ua	ADV	NE	_	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	$.	_	_	_	_	_
+6	werfen	werfen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	$,	_	_	_	_	_
+8	biber	biber	NOUN	ADV	_	_	_	_	_
+9	bringen	bringen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	ihre	ihr	DET	PPOSAT	Case=Acc|Gender=Fem|Number=Plur|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+11	jungen	Junge	NOUN	NN	Case=Nom|Number=Plur	_	_	_	SpaceAfter=No
+12	;	;	PUNCT	$.	_	_	_	_	_
+13	häsin	häsin	ADV	ADJD	_	_	_	_	_
+14	reh	reh	PROPN	NE	_	_	_	_	_
+15	und	und	CCONJ	KON	_	_	_	_	_
+16	hirschkuh	hirschkuh	PROPN	ADJD	_	_	_	_	_
+17	setzen	setzen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+18	sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+19	;	;	PUNCT	$.	_	_	_	_	_
+20	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+21	bache	bachen	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+22	frischt	frischen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	$,	_	_	_	_	_
+24	daher	daher	ADV	PAV	PronType=Dem	_	_	_	_
+25	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+26	junge	jung	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+27	frischling	frischling	NOUN	ADJD	Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+28	;	;	PUNCT	$.	_	_	_	_	_
+29	wölfin	wölfin	NOUN	NN	_	_	_	_	_
+30	und	und	CCONJ	KON	_	_	_	_	_
+31	hündin	hündin	NOUN	NN	_	_	_	_	_
+32	welfen	welfen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+33	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 5
+# sent_id = goetternamen-sprachgeschichte-p5-s14
+# text = Der mensch blutet, der hirsch schweist.
+1	Der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	mensch	mensch	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	blutet	bluten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	$,	_	_	_	_	_
+5	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+6	hirsch	hirsch	NOUN	ADJD	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+7	schweist	schweisen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+8	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 5
+# sent_id = goetternamen-sprachgeschichte-p5-s15
+# text = Bei der jagd wird das thier gestreckt und auf dasselbe ein bruch (von einem benachbarten waldbaum abgebrochener zweig) gelegt, dann wird es aufgebrochen (der hase aber ausgeworfen);
+1	Bei	bei	ADP	APPR	_	_	_	_	_
+2	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+3	jagd	Jagd	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+4	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+5	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+6	thier	thier	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+7	gestreckt	strecken	VERB	VVPP	VerbForm=Part	_	_	_	_
+8	und	und	CCONJ	KON	_	_	_	_	_
+9	auf	auf	ADP	APPR	_	_	_	_	_
+10	dasselbe	dasselb	DET	PDS	Case=Acc|Number=Plur|PronType=Dem	_	_	_	_
+11	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+12	bruch	bruch	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+13	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+14	von	von	ADP	APPR	_	_	_	_	_
+15	einem	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+16	benachbarten	benachbart	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+17	waldbaum	waldbaum	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+18	abgebrochener	abgebrochen	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+19	zweig	zweig	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+20	)	)	PUNCT	$(	_	_	_	_	_
+21	gelegt	legen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	$,	_	_	_	_	_
+23	dann	dann	ADV	ADV	_	_	_	_	_
+24	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+25	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+26	aufgebrochen	aufbrechen	VERB	VVPP	VerbForm=Part	_	_	_	_
+27	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+28	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+29	hase	hase	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+30	aber	aber	ADV	ADV	_	_	_	_	_
+31	ausgeworfen	auswerfen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+32	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+33	;	;	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 5
+# sent_id = goetternamen-sprachgeschichte-p5-s16
+# text = leber und lunge, auch wohl das herz, fallen dem glücklichen jäger zu und heissen das geräusch; magen und gedärm werden aufbruch genannt, bei dem hasen sämmtliche eingeweide das gescheide.
+1	leber	leber	NOUN	ADJD	_	_	_	_	_
+2	und	und	CCONJ	KON	_	_	_	_	_
+3	lunge	lung	NOUN	ADJD	_	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	$,	_	_	_	_	_
+5	auch	auch	ADV	ADV	_	_	_	_	_
+6	wohl	wohl	ADV	ADV	_	_	_	_	_
+7	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+8	herz	herz	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	$,	_	_	_	_	_
+10	fallen	fallen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+12	glücklichen	glücklich	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+13	jäger	Jäger	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+14	zu	zu	ADP	PTKVZ	_	_	_	_	_
+15	und	und	CCONJ	KON	_	_	_	_	_
+16	heissen	heissen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+18	geräusch	geräusch	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+19	;	;	PUNCT	$.	_	_	_	_	_
+20	magen	magen	NOUN	ADJD	_	_	_	_	_
+21	und	und	CCONJ	KON	_	_	_	_	_
+22	gedärm	gedärm	NOUN	ADJD	_	_	_	_	_
+23	werden	werden	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+24	aufbruch	aufbruch	ADJ	ADJD	Degree=Pos	_	_	_	_
+25	genannt	nennen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	$,	_	_	_	_	_
+27	bei	bei	ADP	APPR	_	_	_	_	_
+28	dem	der	PRON	PRELS	Case=Dat|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+29	hasen	hasen	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+30	sämmtliche	sämmtlich	DET	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+31	eingeweide	eingeweide	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+32	das	der	PRON	PDS	Case=Acc|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+33	gescheide	gescheiden	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+34	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-sprachgeschichte
+# par = 6
+# sent_id = goetternamen-sprachgeschichte-p6-s1
+# text = Es lässt sich denken, dass vor 300 jahren die waidmannssprache noch weit reicher an solchen sonderbezeichnungen war.
+1	Es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	lässt	lassen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+4	denken	denken	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	dass	dass	SCONJ	KOUS	_	_	_	_	_
+7	vor	vor	ADP	APPR	_	_	_	_	_
+8	300	300	NUM	CARD	NumType=Card	_	_	_	_
+9	jahren	Jahr	NOUN	NN	Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+10	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	waidmannssprache	waidmannssprach	NOUN	ADJA	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+12	noch	noch	ADV	ADV	_	_	_	_	_
+13	weit	weit	ADJ	ADJD	Degree=Pos	_	_	_	_
+14	reicher	reich	ADJ	ADJD	Degree=Cmp	_	_	_	_
+15	an	an	ADP	APPR	_	_	_	_	_
+16	solchen	solcher	DET	PIAT	Case=Dat|Gender=Fem|Number=Plur|PronType=Dem	_	_	_	_
+17	sonderbezeichnungen	Sonderbezeichnung	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+18	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-sprachgeschichte
+# par = 7
+# sent_id = goetternamen-sprachgeschichte-p7-s1
+# text = In die heutige wenigstens dringen unaufhaltsam die gattungsbegriffe der gewöhnlichen rede ein, und vielfach lässt sich verallgemeinerung der älteren sonderbezeichnungen wahrnehmen.
+1	In	in	ADP	APPR	_	_	_	_	_
+2	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+3	heutige	heutig	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+4	wenigstens	wenigstens	ADV	ADV	_	_	_	_	_
+5	dringen	dringen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	unaufhaltsam	unaufhaltsam	ADJ	ADJD	Degree=Pos	_	_	_	_
+7	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+8	gattungsbegriffe	gattungsbegriffe	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+9	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+10	gewöhnlichen	gewöhnlich	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+11	rede	Rede	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+12	ein	ein	ADV	PTKVZ	_	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	$,	_	_	_	_	_
+14	und	und	CCONJ	KON	_	_	_	_	_
+15	vielfach	vielfach	ADJ	ADJD	Degree=Pos	_	_	_	_
+16	lässt	lassen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+18	verallgemeinerung	verallgemeinerung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+19	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+20	älteren	alt	ADJ	ADJA	Case=Gen|Degree=Cmp|Gender=Fem|Number=Plur	_	_	_	_
+21	sonderbezeichnungen	Sonderbezeichnung	NOUN	NN	Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+22	wahrnehmen	wahrnehmen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 7
+# sent_id = goetternamen-sprachgeschichte-p7-s2
+# text = Während nur die stute beschält wird, sind bedecken belegen bespringen ziemlich allgemeingültige ausdrücke für die begattung von vierfüsslern geworden.
+1	Während	während	SCONJ	KOUS	_	_	_	_	_
+2	nur	nur	ADV	ADV	_	_	_	_	_
+3	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+4	stute	stute	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+5	beschält	beschalten	VERB	VVPP	VerbForm=Part	_	_	_	_
+6	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	$,	_	_	_	_	_
+8	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	bedecken	bedecken	ADJ	ADJD	Degree=Pos	_	_	_	_
+10	belegen	belegen	ADJ	VVINF	VerbForm=Inf	_	_	_	_
+11	bespringen	bespringen	NOUN	VVFIN	Mood=Ind|Number=Plur|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	ziemlich	ziemlich	ADV	ADV	_	_	_	_	_
+13	allgemeingültige	allgemeingültig	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+14	ausdrücke	Ausdruck	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+15	für	für	ADP	APPR	_	_	_	_	_
+16	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+17	begattung	Begattung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+18	von	von	ADP	APPR	_	_	_	_	_
+19	vierfüsslern	vierfüsslern	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+20	geworden	werden	VERB	VAPP	VerbForm=Part	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-sprachgeschichte
+# par = 8
+# sent_id = goetternamen-sprachgeschichte-p8-s1
+# text = Während die mehrzahl der thiere ohne ansehung des geschlechts mit éinem ausdruck benannt wird, weisen diejenigen, welche dem menschen wichtiger sind, eine reichere nomenclatur auf.
+1	Während	während	SCONJ	KOUS	_	_	_	_	_
+2	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+3	mehrzahl	Mehrzahl	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+4	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	thiere	Thier	NOUN	NN	Case=Gen|Gender=Neut|Number=Plur	_	_	_	_
+6	ohne	ohne	ADP	APPR	_	_	_	_	_
+7	ansehung	Ansehung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+8	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+9	geschlechts	geschlechts	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+10	mit	mit	ADP	APPR	_	_	_	_	_
+11	éinem	éin	DET	ART	Case=Dat|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+12	ausdruck	Ausdruck	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+13	benannt	benennen	VERB	VVPP	VerbForm=Part	_	_	_	_
+14	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	$,	_	_	_	_	_
+16	weisen	weisen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	diejenigen	derjenige	DET	PDS	Case=Nom|Number=Plur|PronType=Dem	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	$,	_	_	_	_	_
+19	welche	welcher	DET	PRELS	Case=Nom|Number=Plur|PronType=Int,Rel	_	_	_	_
+20	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+21	menschen	Mensch	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+22	wichtiger	wichtig	ADJ	ADJD	Degree=Cmp	_	_	_	_
+23	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	$,	_	_	_	_	_
+25	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+26	reichere	reich	ADJ	ADJA	Case=Acc|Degree=Cmp|Gender=Fem|Number=Sing	_	_	_	_
+27	nomenclatur	Nomenclatur	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+28	auf	auf	ADP	PTKVZ	_	_	_	_	SpaceAfter=No
+29	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 8
+# sent_id = goetternamen-sprachgeschichte-p8-s2
+# text = Das rind oder rindvieh wird unterschieden als ochs oder stier, farren, bullen (im mittleren Deutschland auch brummelochs genannt), als kuh, als ferse und kalb.
+1	Das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+2	rind	Rind	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+3	oder	oder	CCONJ	KON	_	_	_	_	_
+4	rindvieh	rindvieh	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+5	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+6	unterschieden	unterscheiden	VERB	VVPP	VerbForm=Part	_	_	_	_
+7	als	als	ADP	KOKOM	_	_	_	_	_
+8	ochs	ochs	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+9	oder	oder	CCONJ	KON	_	_	_	_	_
+10	stier	stier	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	farren	farren	NOUN	VVFIN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	$,	_	_	_	_	_
+14	bullen	bullen	NOUN	VVINF	VerbForm=Inf	_	_	_	_
+15	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+16-17	im	_	_	_	_	_	_	_	_
+16	in	in	ADP	APPR	_	_	_	_	_
+17	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+18	mittleren	mittler	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+19	Deutschland	Deutschland	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+20	auch	auch	ADV	ADV	_	_	_	_	_
+21	brummelochs	brummelochs	ADJ	ADJD	Degree=Pos	_	_	_	_
+22	genannt	nennen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+23	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	$,	_	_	_	_	_
+25	als	als	ADP	KOKOM	_	_	_	_	_
+26	kuh	kuh	NOUN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	$,	_	_	_	_	_
+28	als	als	ADP	KOKOM	_	_	_	_	_
+29	ferse	fersen	NOUN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+30	und	und	CCONJ	KON	_	_	_	_	_
+31	kalb	kalb	NOUN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+32	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 8
+# sent_id = goetternamen-sprachgeschichte-p8-s3
+# text = Neben hengst stute fohlen oder füllen gebrauchen wir allgemeine bezeichnungen mit werthabstufungen: ross ahd.
+1	Neben	neben	ADP	APPR	_	_	_	_	_
+2	hengst	hengst	ADJ	ADJD	_	_	_	_	_
+3	stute	stute	NOUN	ADJD	_	_	_	_	_
+4	fohlen	fohlen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+5	oder	oder	CCONJ	KON	_	_	_	_	_
+6	füllen	füllen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+7	gebrauchen	gebrauchen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+9	allgemeine	allgemein	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+10	bezeichnungen	Bezeichnung	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+11	mit	mit	ADP	APPR	_	_	_	_	_
+12	werthabstufungen	werthabstufungen	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+13	:	:	PUNCT	$.	_	_	_	_	_
+14	ross	Ross	PROPN	ADJD	Foreign=Yes	_	_	_	_
+15	ahd	ahd	X	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 8
+# sent_id = goetternamen-sprachgeschichte-p8-s4
+# text = hros mhd.
+1	hros	hros	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	mhd	mhd	X	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+3	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 8
+# sent_id = goetternamen-sprachgeschichte-p8-s5
+# text = ros dialektisch erse und g(e)reis-erse, pferd mhd. pferit pfärt aus ml. parafredus, gaul von ml. cauallus, klepper, mähre mhd. march mark (schindmähre): der abschätzigste ausdruck für ein pferdewesen hat einmal die edelste gattung, das streitross bezeichnet;
+1	ros	ros	PROPN	ADJD	_	_	_	_	_
+2	dialektisch	dialektisch	ADJ	ADJD	Degree=Pos	_	_	_	_
+3	erse	erse	NOUN	NE	_	_	_	_	_
+4	und	und	CCONJ	KON	_	_	_	_	_
+5	g	g	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+6	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+7	e)	e)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+8	reis	reis	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+9	-	-	PUNCT	$(	_	_	_	_	SpaceAfter=No
+10	erse	erse	NOUN	NE	_	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	pferd	pferd	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+13	mhd	mhd	X	NE	_	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	$.	_	_	_	_	_
+15	pferit	pferit	PROPN	ADJD	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+16	pfärt	pfären	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	aus	aus	ADP	APPR	_	_	_	_	_
+18	ml	ml	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	$.	_	_	_	_	_
+20	parafredus	parafredus	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	$,	_	_	_	_	_
+22	gaul	gaul	NOUN	ADJD	_	_	_	_	_
+23	von	von	ADP	APPR	_	_	_	_	_
+24	ml	ml	PROPN	NE	Case=Dat|Number=Sing	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	$.	_	_	_	_	_
+26	cauallus	cauallus	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	$,	_	_	_	_	_
+28	klepper	klepper	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	$,	_	_	_	_	_
+30	mähre	mähre	PROPN	NE	Foreign=Yes	_	_	_	_
+31	mhd	mhd	X	NE	Case=Nom|Number=Sing	_	_	_	SpaceAfter=No
+32	.	.	PUNCT	$.	_	_	_	_	_
+33	march	march	PROPN	NE	Foreign=Yes	_	_	_	_
+34	mark	mark	PROPN	NE	Foreign=Yes	_	_	_	_
+35	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+36	schindmähre	schindmähre	NOUN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+37	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+38	:	:	PUNCT	$.	_	_	_	_	_
+39	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+40	abschätzigste	abschätzig	ADJ	ADJA	Case=Nom|Degree=Sup|Gender=Masc|Number=Sing	_	_	_	_
+41	ausdruck	Ausdruck	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+42	für	für	ADP	APPR	_	_	_	_	_
+43	ein	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+44	pferdewesen	pferdewesen	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+45	hat	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+46	einmal	einmal	ADV	ADV	_	_	_	_	_
+47	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+48	edelste	edelst	ADJ	ADJA	Case=Nom|Degree=Sup|Gender=Fem|Number=Sing	_	_	_	_
+49	gattung	Gattung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+50	,	,	PUNCT	$,	_	_	_	_	_
+51	das	der	PRON	PDS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+52	streitross	streitrießen	NOUN	ADJD	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+53	bezeichnet	bezeichnen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+54	;	;	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 8
+# sent_id = goetternamen-sprachgeschichte-p8-s6
+# text = nach der farbe rappe fuchs schimmel.
+1	nach	nach	ADP	APPR	_	_	_	_	_
+2	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+3	farbe	farb	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+4	rappe	rappen	VERB	VVFIN	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	fuchs	fachsen	ADV	ADV	_	_	_	_	_
+6	schimmel	schimmel	NOUN	ADJD	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+7	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 8
+# sent_id = goetternamen-sprachgeschichte-p8-s7
+# text = Das männliche wildschwein heisst schwein keiler bacher, das weibliche bache sau leene oder lehne, das junge frischling;
+1	Das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+2	männliche	männlich	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+3	wildschwein	wildschwein	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+4	heisst	heißen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	schwein	schwein	ADJ	ADJD	Degree=Pos	_	_	_	_
+6	keiler	keil	ADJ	ADJA	Degree=Cmp	_	_	_	_
+7	bacher	bacher	NOUN	NN	_	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	$,	_	_	_	_	_
+9	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+10	weibliche	weiblich	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+11	bache	bachen	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+12	sau	sau	ADV	ADJD	_	_	_	_	_
+13	leene	leene	NOUN	VVFIN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+14	oder	oder	CCONJ	KON	_	_	_	_	_
+15	lehne	lehne	NOUN	VVFIN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	$,	_	_	_	_	_
+17	das	der	PRON	ART	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+18	junge	jung	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+19	frischling	frischling	NOUN	ADJD	Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+20	;	;	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 8
+# sent_id = goetternamen-sprachgeschichte-p8-s8
+# text = das zahme männlich eber und watz, weiblich mutterschwein, ranze;
+1	das	der	PRON	PDS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+2	zahme	zahmen	VERB	VVFIN	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	männlich	männlich	ADJ	ADJD	Degree=Pos	_	_	_	_
+4	eber	eber	NOUN	ADJD	_	_	_	_	_
+5	und	und	CCONJ	KON	_	_	_	_	_
+6	watz	watz	NOUN	ADJD	_	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	$,	_	_	_	_	_
+8	weiblich	weiblich	ADJ	ADJD	Degree=Pos	_	_	_	_
+9	mutterschwein	mutterschwein	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	$,	_	_	_	_	_
+11	ranze	ranz	ADJ	NE	Degree=Pos	_	_	_	SpaceAfter=No
+12	;	;	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 8
+# sent_id = goetternamen-sprachgeschichte-p8-s9
+# text = das junge ferkel und bis zur entwöhnung spanferkel.
+1	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+2	junge	jung	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+3	ferkel	ferkel	NOUN	ADJD	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+4	und	und	CCONJ	KON	_	_	_	_	_
+5	bis	bis	ADP	APPR	_	_	_	_	_
+6-7	zur	_	_	_	_	_	_	_	_
+6	zu	zu	ADP	APPR	_	_	_	_	_
+7	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	entwöhnung	Entwöhnung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+9	spanferkel	spanferkel	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 8
+# sent_id = goetternamen-sprachgeschichte-p8-s10
+# text = Besonders zahlreich sind die waidmännischen benennungen für die hündin: bätze (betze, petze), debe (nl. teve tiffe dän. teeve), döle (thöle, dele däle, auch von einfältigen frauenzimmern gesagt), heele hehle älter haila he(i)la als leithund, luppe (lûppe schlesisch lupe), tache, zatze, zaupe;
+1	Besonders	besonders	ADV	ADV	_	_	_	_	_
+2	zahlreich	zahlreich	ADJ	ADJD	Degree=Pos	_	_	_	_
+3	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	waidmännischen	waidmännisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+6	benennungen	Benennung	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+7	für	für	ADP	APPR	_	_	_	_	_
+8	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	hündin	Hündin	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+10	:	:	PUNCT	$.	_	_	_	_	_
+11	bätze	Batz	PROPN	ADJA	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+12	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+13	betze	betzen	NOUN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	$,	_	_	_	_	_
+15	petze	petze	NOUN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+16	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	$,	_	_	_	_	_
+18	debe	debe	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+19	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+20	nl.	nl.	ADJ	ADJD	Degree=Pos	_	_	_	_
+21	teve	teve	PROPN	FM	Foreign=Yes	_	_	_	_
+22	tiffe	tiffe	PROPN	FM	Foreign=Yes	_	_	_	_
+23	dän	dän	PROPN	FM	Foreign=Yes	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	$.	_	_	_	_	_
+25	teeve	teeve	PROPN	FM	Foreign=Yes	_	_	_	SpaceAfter=No
+26	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	$,	_	_	_	_	_
+28	döle	döle	PROPN	NE	Foreign=Yes	_	_	_	_
+29	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+30	thöle	thölen	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+31	,	,	PUNCT	$,	_	_	_	_	_
+32	dele	dele	PROPN	FM	Foreign=Yes	_	_	_	_
+33	däle	däle	PROPN	VVFIN	Foreign=Yes	_	_	_	SpaceAfter=No
+34	,	,	PUNCT	$,	_	_	_	_	_
+35	auch	auch	ADV	ADV	_	_	_	_	_
+36	von	von	ADP	APPR	_	_	_	_	_
+37	einfältigen	einfältig	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Neut|Number=Plur	_	_	_	_
+38	frauenzimmern	frauenzimmern	NOUN	NN	Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+39	gesagt	sagen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+40	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+41	,	,	PUNCT	$,	_	_	_	_	_
+42	heele	heelen	PROPN	NE	Foreign=Yes	_	_	_	_
+43	hehle	hehlen	ADV	ADV	_	_	_	_	_
+44	älter	alt	ADJ	ADJD	Degree=Cmp	_	_	_	_
+45	haila	haila	PROPN	NE	Foreign=Yes	_	_	_	_
+46	he	he	DET	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+47	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+48	i)	i)	X	NE	_	_	_	_	SpaceAfter=No
+49	la	la	X	NE	Foreign=Yes	_	_	_	_
+50	als	als	ADP	KOKOM	_	_	_	_	_
+51	leithund	leithund	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+52	,	,	PUNCT	$,	_	_	_	_	_
+53	luppe	luppe	NOUN	NE	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+54	(	(	PUNCT	$(	_	_	_	_	SpaceAfter=No
+55	lûppe	lûppe	ADJ	ADJD	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+56	schlesisch	schlesisch	ADJ	ADJD	Degree=Pos	_	_	_	_
+57	lupe	lupe	NOUN	NN	Foreign=Yes	_	_	_	SpaceAfter=No
+58	)	)	PUNCT	$(	_	_	_	_	SpaceAfter=No
+59	,	,	PUNCT	$,	_	_	_	_	_
+60	tache	tache	PROPN	NE	Foreign=Yes	_	_	_	SpaceAfter=No
+61	,	,	PUNCT	$,	_	_	_	_	_
+62	zatze	zatze	PROPN	NE	Case=Nom|Number=Sing	_	_	_	SpaceAfter=No
+63	,	,	PUNCT	$,	_	_	_	_	_
+64	zaupe	zaupe	PROPN	NE	Case=Nom|Number=Sing	_	_	_	SpaceAfter=No
+65	;	;	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 8
+# sent_id = goetternamen-sprachgeschichte-p8-s11
+# text = sie sind zum theil dem benehmen und charakter der weiblichen hunde entnommen.
+1	sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3-4	zum	_	_	_	_	_	_	_	_
+3	zu	zu	ADP	APPR	_	_	_	_	_
+4	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	theil	theil	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+6	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	benehmen	benehmen	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+8	und	und	CCONJ	KON	_	_	_	_	_
+9	charakter	Charakter	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+10	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	weiblichen	weiblich	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+12	hunde	Hund	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+13	entnommen	entnehmen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-sprachgeschichte
+# par = 9
+# sent_id = goetternamen-sprachgeschichte-p9-s1
+# text = Diese grosse mannichfaltigkeit von sonderbegriffen erklärt sich daraus, dass überall die am meisten sinnfällige eigenschaft der äusseren erscheinung, oft mittels bildlicher übertragung einer auffallenden ähnlichkeit, anstoss und inhalt der benennung war.
+1	Diese	dieser	DET	PDAT	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+2	grosse	groß	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+3	mannichfaltigkeit	mannichfaltigkeit	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+4	von	von	ADP	APPR	_	_	_	_	_
+5	sonderbegriffen	sonderbegriffen	NOUN	ADJD	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+6	erklärt	erklären	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+8	daraus	daraus	ADV	PAV	PronType=Dem	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	$,	_	_	_	_	_
+10	dass	dass	SCONJ	KOUS	_	_	_	_	_
+11	überall	überall	ADV	ADV	_	_	_	_	_
+12	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13-14	am	_	_	_	_	_	_	_	_
+13	an	an	ADP	APPR	_	_	_	_	_
+14	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+15	meisten	meist	DET	PIS	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+16	sinnfällige	sinnfällig	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+17	eigenschaft	Eigenschaft	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+18	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+19	äusseren	äusser	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+20	erscheinung	Erscheinung	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	$,	_	_	_	_	_
+22	oft	oft	ADV	ADV	_	_	_	_	_
+23	mittels	mittels	ADP	APPR	_	_	_	_	_
+24	bildlicher	bildlich	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+25	übertragung	Übertragung	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+26	einer	ein	DET	ART	Case=Gen|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+27	auffallenden	auffallend	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+28	ähnlichkeit	Ähnlichkeit	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	$,	_	_	_	_	_
+30	anstoss	Anstoss	ADJ	ADJD	Degree=Pos	_	_	_	_
+31	und	und	CCONJ	KON	_	_	_	_	_
+32	inhalt	inhalt	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+33	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+34	benennung	Benennung	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+35	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+36	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-sprachgeschichte
+# par = 10
+# sent_id = goetternamen-sprachgeschichte-p10-s1
+# text = Wer hirsch und reh auf der waldwiese beobachtet hat, weiss warum ihre ohren luser oder lauscher heissen;
+1	Wer	wer	PRON	PWS	Case=Nom|Number=Sing|PronType=Int,Rel	_	_	_	_
+2	hirsch	hirsch	NOUN	NN	_	_	_	_	_
+3	und	und	CCONJ	KON	_	_	_	_	_
+4	reh	reh	NOUN	NN	_	_	_	_	_
+5	auf	auf	ADP	APPR	_	_	_	_	_
+6	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	waldwiese	waldwiese	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+8	beobachtet	beobachten	VERB	VVPP	VerbForm=Part	_	_	_	_
+9	hat	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	$,	_	_	_	_	_
+11	weiss	wissen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	warum	warum	ADV	PWAV	PronType=Int	_	_	_	_
+13	ihre	ihr	DET	PPOSAT	Case=Acc|Gender=Fem|Number=Plur|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+14	ohren	Ohr	NOUN	NN	Case=Acc|Gender=Neut|Number=Plur	_	_	_	_
+15	luser	luser	ADJ	ADJD	Degree=Pos	_	_	_	_
+16	oder	oder	CCONJ	KON	_	_	_	_	_
+17	lauscher	lauscher	ADJ	ADJD	Degree=Cmp	_	_	_	_
+18	heissen	heissen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+19	;	;	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 10
+# sent_id = goetternamen-sprachgeschichte-p10-s2
+# text = der anblick des hasen macht unmittelbar verständlich, wesshalb man seine ohren löffel benannt hat.
+1	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	anblick	Anblick	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+4	hasen	hasen	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+5	macht	machen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	unmittelbar	unmittelbar	ADJ	ADJD	Degree=Pos	_	_	_	_
+7	verständlich	verständlich	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	$,	_	_	_	_	_
+9	wesshalb	wesshalb	ADV	PWAV	PronType=Int	_	_	_	_
+10	man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+11	seine	sein	DET	PPOSAT	Case=Acc|Gender=Fem|Gender[psor]=Masc,Neut|Number=Plur|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+12	ohren	Ohr	NOUN	NN	Case=Acc|Gender=Neut|Number=Plur	_	_	_	_
+13	löffel	löffel	ADJ	ADJD	Degree=Pos	_	_	_	_
+14	benannt	benennen	VERB	VVPP	VerbForm=Part	_	_	_	_
+15	hat	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 10
+# sent_id = goetternamen-sprachgeschichte-p10-s3
+# text = Aber die voraussetzung dieser benennungsweise ist der mangel eines gattungsbegriffs.
+1	Aber	aber	CCONJ	KON	_	_	_	_	_
+2	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+3	voraussetzung	Voraussetzung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+4	dieser	dieser	DET	PDAT	Case=Gen|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+5	benennungsweise	benennungsweise	ADV	ADV	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+6	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	mangel	mangen	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+9	eines	ein	DET	ART	Case=Gen|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+10	gattungsbegriffs	gattungsbegriffs	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 10
+# sent_id = goetternamen-sprachgeschichte-p10-s4
+# text = Jahrtausende hat der mensch dazu gebraucht, in der menge der verschiedenartigen einzelerscheinungen das gleichartige, das sich gleich bleibende wesen zu erfassen und die unübersehbarkeit des einzelnen zum gattungsbegriff zusammenzufassen.
+1	Jahrtausende	Jahrtausend	NOUN	NN	Case=Acc|Gender=Neut|Number=Plur	_	_	_	_
+2	hat	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+4	mensch	mensch	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+5	dazu	dazu	ADV	PAV	PronType=Dem	_	_	_	_
+6	gebraucht	gebrauchen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	$,	_	_	_	_	_
+8	in	in	ADP	APPR	_	_	_	_	_
+9	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+10	menge	meng	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+11	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	verschiedenartigen	verschiedenartigen	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+13	einzelerscheinungen	Einzelerscheinung	NOUN	NN	Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+14	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+15	gleichartige	gleichartig	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	$,	_	_	_	_	_
+17	das	der	PRON	PDS	Case=Acc|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+18	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+19	gleich	gleich	ADJ	ADJD	Degree=Pos	_	_	_	_
+20	bleibende	bleibend	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+21	wesen	wesen	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+22	zu	zu	PART	PTKZU	_	_	_	_	_
+23	erfassen	erfassen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+24	und	und	CCONJ	KON	_	_	_	_	_
+25	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+26	unübersehbarkeit	unübersehbarkeit	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+27	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+28	einzelnen	einzeln	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+29-30	zum	_	_	_	_	_	_	_	_
+29	zu	zu	ADP	APPR	_	_	_	_	_
+30	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+31	gattungsbegriff	gattungsbegriff	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+32	zusammenzufassen	zusammenfassen	VERB	VVIZU	VerbForm=Inf	_	_	_	SpaceAfter=No
+33	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 10
+# sent_id = goetternamen-sprachgeschichte-p10-s5
+# text = Wie viele abstufungen liegen zwischen den ohrlappen des elephanten und der gehöröffnung des vogels.
+1	Wie	wie	ADV	KOKOM	_	_	_	_	_
+2	viele	viel	DET	PIAT	Case=Nom|Gender=Fem|Number=Plur|PronType=Ind	_	_	_	_
+3	abstufungen	Abstufung	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+4	liegen	liegen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	zwischen	zwischen	ADP	APPR	_	_	_	_	_
+6	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	ohrlappen	ohrlappen	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+8	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	elephanten	elephant	NOUN	ADJA	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+10	und	und	CCONJ	KON	_	_	_	_	_
+11	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+12	gehöröffnung	Gehöröffnung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+13	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+14	vogels	Vogel	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 10
+# sent_id = goetternamen-sprachgeschichte-p10-s6
+# text = Für alle, natürlich nur soweit sie in sein gesichtsfeld traten und seine empfindung stärker berührten, hat der mensch ursprünglich ausdrücke geschaffen, die eben den eindruck wiedergeben, welchen das einzelne auf seine sinne machte.
+1	Für	für	ADP	APPR	_	_	_	_	_
+2	alle	alle	DET	PIS	Case=Acc|Number=Plur|PronType=Tot	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	$,	_	_	_	_	_
+4	natürlich	natürlich	ADV	ADV	_	_	_	_	_
+5	nur	nur	ADV	ADV	_	_	_	_	_
+6	soweit	soweit	SCONJ	KOUS	_	_	_	_	_
+7	sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+8	in	in	ADP	APPR	_	_	_	_	_
+9	sein	sein	DET	PPOSAT	Case=Acc|Gender=Neut|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+10	gesichtsfeld	Gesichtsfeld	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+11	traten	treten	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+12	und	und	CCONJ	KON	_	_	_	_	_
+13	seine	sein	DET	PPOSAT	Case=Acc|Gender=Fem|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+14	empfindung	Empfindung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+15	stärker	stark	ADJ	ADJD	Degree=Cmp	_	_	_	_
+16	berührten	berühren	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	$,	_	_	_	_	_
+18	hat	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+19	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+20	mensch	mensch	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+21	ursprünglich	ursprünglich	ADJ	ADJD	Degree=Pos	_	_	_	_
+22	ausdrücke	Ausdruck	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+23	geschaffen	schaffen	VERB	VVPP	VerbForm=Part	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	$,	_	_	_	_	_
+25	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+26	eben	eben	ADV	ADV	_	_	_	_	_
+27	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+28	eindruck	eindruck	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+29	wiedergeben	wiedergeben	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	$,	_	_	_	_	_
+31	welchen	welcher	DET	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Int,Rel	_	_	_	_
+32	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+33	einzelne	einzeln	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+34	auf	auf	ADP	APPR	_	_	_	_	_
+35	seine	sein	DET	PPOSAT	Case=Acc|Gender=Masc|Gender[psor]=Masc,Neut|Number=Plur|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+36	sinne	Sinn	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+37	machte	machen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+38	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 10
+# sent_id = goetternamen-sprachgeschichte-p10-s7
+# text = Unsere philosophen in ihrer göttlichen erhabenheit über das geschichtliche behandeln die begriffsbildung und die zusammenfassung des einzelnen zu art und gattung als selbstverständlichen und nothwendigen vorgang des menschlichen geistes.
+1	Unsere	unser	DET	PPOSAT	Case=Nom|Gender=Fem|Number=Sing|Number[psor]=Plur|Person=1|Poss=Yes|PronType=Prs	_	_	_	_
+2	philosophen	Philosoph	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+3	in	in	ADP	APPR	_	_	_	_	_
+4	ihrer	ihr	DET	PPOSAT	Case=Dat|Gender=Fem|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+5	göttlichen	göttlich	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+6	erhabenheit	Erhabenheit	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+7	über	über	ADP	APPR	_	_	_	_	_
+8	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+9	geschichtliche	geschichtlich	NOUN	ADJA	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+10	behandeln	behandeln	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+12	begriffsbildung	Begriffsbildung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+13	und	und	CCONJ	KON	_	_	_	_	_
+14	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+15	zusammenfassung	Zusammenfassung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+16	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+17	einzelnen	einzeln	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+18	zu	zu	ADP	APPR	_	_	_	_	_
+19	art	art	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+20	und	und	CCONJ	KON	_	_	_	_	_
+21	gattung	gattung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+22	als	als	ADP	KOKOM	_	_	_	_	_
+23	selbstverständlichen	selbstverständlichen	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+24	und	und	CCONJ	KON	_	_	_	_	_
+25	nothwendigen	nothwendig	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+26	vorgang	vorgingen	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+27	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+28	menschlichen	menschlich	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+29	geistes	Geist	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 10
+# sent_id = goetternamen-sprachgeschichte-p10-s8
+# text = Sie übersehen, dass jenseits der herrschaft der für uns geltenden logik und erkenntnisslehre es lange abschnitte der entwicklung gegeben hat, worin der menschliche geist sich langsamen schrittes zum begreifen und denken hindurch arbeitete und unter wesentlich verschiedenem gesetz des vorstellens und sprechens stand.
+1	Sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	übersehen	übersehen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	$,	_	_	_	_	_
+4	dass	dass	SCONJ	KOUS	_	_	_	_	_
+5	jenseits	jenseits	ADP	APPR	_	_	_	_	_
+6	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	herrschaft	Herrschaft	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+8	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	für	für	ADP	APPR	_	_	_	_	_
+10	uns	wir	PRON	PPER	Case=Dat|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+11	geltenden	geltend	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+12	logik	logik	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+13	und	und	CCONJ	KON	_	_	_	_	_
+14	erkenntnisslehre	erkenntnisslehre	NOUN	ADJA	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+15	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+16	lange	lang	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+17	abschnitte	Abschnitt	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+18	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+19	entwicklung	Entwicklung	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+20	gegeben	geben	VERB	VVPP	VerbForm=Part	_	_	_	_
+21	hat	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	$,	_	_	_	_	_
+23	worin	worin	ADV	PWAV	PronType=Int	_	_	_	_
+24	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+25	menschliche	menschlich	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+26	geist	geist	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+27	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+28	langsamen	langsam	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+29	schrittes	Schritt	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+30-31	zum	_	_	_	_	_	_	_	_
+30	zu	zu	ADP	APPR	_	_	_	_	_
+31	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+32	begreifen	begreifen	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+33	und	und	CCONJ	KON	_	_	_	_	_
+34	denken	denken	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+35	hindurch	hindurch	ADV	ADV	_	_	_	_	_
+36	arbeitete	arbeiten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+37	und	und	CCONJ	KON	_	_	_	_	_
+38	unter	unter	ADP	APPR	_	_	_	_	_
+39	wesentlich	wesentlich	ADJ	ADJD	Degree=Pos	_	_	_	_
+40	verschiedenem	verschieden	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+41	gesetz	Gesetz	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+42	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+43	vorstellens	vorstellens	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+44	und	und	CCONJ	KON	_	_	_	_	_
+45	sprechens	Sprechen	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+46	stand	stehen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+47	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 10
+# sent_id = goetternamen-sprachgeschichte-p10-s9
+# text = Unsere erkenntnisslehre wird so lange des nöthigen unterbaus entbehren, bis sprachwissenschaft und mythologie die vorgänge des unwillkürlichen und unbewussten vorstellens aufgehellt haben.
+1	Unsere	unser	DET	PPOSAT	Case=Nom|Gender=Fem|Number=Sing|Number[psor]=Plur|Person=1|Poss=Yes|PronType=Prs	_	_	_	_
+2	erkenntnisslehre	Erkenntnisslehre	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+3	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+4	so	so	ADV	ADV	_	_	_	_	_
+5	lange	lange	ADV	ADV	_	_	_	_	_
+6	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	nöthigen	nöthig	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+8	unterbaus	Unterbau	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+9	entbehren	entbehren	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	$,	_	_	_	_	_
+11	bis	bis	SCONJ	KOUS	_	_	_	_	_
+12	sprachwissenschaft	Sprachwissenschaft	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+13	und	und	CCONJ	KON	_	_	_	_	_
+14	mythologie	mythologie	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+15	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+16	vorgänge	Vorgang	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+17	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+18	unwillkürlichen	unwillkürlich	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+19	und	und	CCONJ	KON	_	_	_	_	_
+20	unbewussten	unbewußt	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+21	vorstellens	vorstellens	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+22	aufgehellt	aufhellen	VERB	VVPP	VerbForm=Part	_	_	_	_
+23	haben	haben	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 10
+# sent_id = goetternamen-sprachgeschichte-p10-s10
+# text = Der sprung von den einzelwahrnehmungen zum gattungsbegriff ist weit grösser, als wir mit unserer schulbildung und einer sprache, die für uns denkt, zu ahnen vermögen.
+1	Der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	sprung	Sprung	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+3	von	von	ADP	APPR	_	_	_	_	_
+4	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	einzelwahrnehmungen	Einzelwahrnehmung	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+6-7	zum	_	_	_	_	_	_	_	_
+6	zu	zu	ADP	APPR	_	_	_	_	_
+7	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	gattungsbegriff	gattungsbegriff	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+9	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	weit	weit	ADJ	ADJD	Degree=Pos	_	_	_	_
+11	grösser	goß	ADJ	ADJD	Degree=Cmp	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	$,	_	_	_	_	_
+13	als	als	SCONJ	KOUS	_	_	_	_	_
+14	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+15	mit	mit	ADP	APPR	_	_	_	_	_
+16	unserer	unser	DET	PPOSAT	Case=Dat|Gender=Fem|Number=Sing|Number[psor]=Plur|Person=1|Poss=Yes|PronType=Prs	_	_	_	_
+17	schulbildung	Schulbildung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+18	und	und	CCONJ	KON	_	_	_	_	_
+19	einer	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+20	sprache	Sprache	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	$,	_	_	_	_	_
+22	die	der	PRON	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+23	für	für	ADP	APPR	_	_	_	_	_
+24	uns	wir	PRON	PPER	Case=Acc|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+25	denkt	denken	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	$,	_	_	_	_	_
+27	zu	zu	PART	PTKZU	_	_	_	_	_
+28	ahnen	ahnen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+29	vermögen	vermögen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 10
+# sent_id = goetternamen-sprachgeschichte-p10-s11
+# text = Er ist so gross, dass ich es nicht auszudenken vermag, wann und wie der mensch ihn hätte ausführen können, wenn nicht die sprache selbst, dem menschen unbewusst, den vorgang vorbereitet und herbeigeführt hätte.
+1	Er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	so	so	ADV	ADV	_	_	_	_	_
+4	gross	groß	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	dass	dass	SCONJ	KOUS	_	_	_	_	_
+7	ich	ich	PRON	PPER	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+8	es	es	PRON	PPER	Case=Acc|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+9	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+10	auszudenken	ausdenken	VERB	VVIZU	VerbForm=Inf	_	_	_	_
+11	vermag	vermag	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	$,	_	_	_	_	_
+13	wann	wann	ADV	PWAV	PronType=Int	_	_	_	_
+14	und	und	CCONJ	KON	_	_	_	_	_
+15	wie	wie	ADV	KOUS	_	_	_	_	_
+16	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+17	mensch	mensch	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+18	ihn	er	PRON	PPER	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+19	hätte	haben	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+20	ausführen	ausführen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+21	können	können	AUX	VMINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	$,	_	_	_	_	_
+23	wenn	wenn	SCONJ	KOUS	_	_	_	_	_
+24	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+25	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+26	sprache	Sprache	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+27	selbst	selbst	ADV	ADV	_	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	$,	_	_	_	_	_
+29	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+30	menschen	mensch	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+31	unbewusst	unbewußt	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	$,	_	_	_	_	_
+33	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+34	vorgang	vorgang	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+35	vorbereitet	vorbereiten	VERB	VVPP	VerbForm=Part	_	_	_	_
+36	und	und	CCONJ	KON	_	_	_	_	_
+37	herbeigeführt	herbeiführen	VERB	VVPP	VerbForm=Part	_	_	_	_
+38	hätte	haben	AUX	VAFIN	Mood=Sub|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+39	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 10
+# sent_id = goetternamen-sprachgeschichte-p10-s12
+# text = Die sprache ist es, welche aus der masse gleichwerthiger sonderausdrücke allmählich éinen hervorwachsen lässt, der seinen bereich über mehr und mehr fälle ausdehnt, bis er zuletzt geeignet ist alle zu umfassen und zum gattungsbegriff werden kann.
+1	Die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	sprache	Sprache	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+3	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	welche	welcher	DET	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Int,Rel	_	_	_	_
+7	aus	aus	ADP	APPR	_	_	_	_	_
+8	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	masse	massen	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+10	gleichwerthiger	gleichwerthig	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+11	sonderausdrücke	Sonderausdruck	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+12	allmählich	allmählich	ADJ	ADJD	Degree=Pos	_	_	_	_
+13	éinen	éin	DET	PIS	Case=Acc|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+14	hervorwachsen	hervorwachsen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+15	lässt	lassen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	$,	_	_	_	_	_
+17	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+18	seinen	sein	DET	PPOSAT	Case=Acc|Gender=Masc|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+19	bereich	Bereich	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+20	über	über	ADP	APPR	_	_	_	_	_
+21	mehr	mehr	ADV	ADV	_	_	_	_	_
+22	und	und	CCONJ	KON	_	_	_	_	_
+23	mehr	mehr	DET	PIAT	Degree=Cmp|PronType=Ind	_	_	_	_
+24	fälle	Fall	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+25	ausdehnt	ausdehnen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	$,	_	_	_	_	_
+27	bis	bis	SCONJ	KOUS	_	_	_	_	_
+28	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+29	zuletzt	zuletzt	ADV	ADV	_	_	_	_	_
+30	geeignet	geeignet	ADJ	ADJD	Degree=Pos	_	_	_	_
+31	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+32	alle	alle	DET	PIS	Case=Nom|Number=Plur|PronType=Tot	_	_	_	_
+33	zu	zu	PART	PTKZU	_	_	_	_	_
+34	umfassen	umfassen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+35	und	und	CCONJ	KON	_	_	_	_	_
+36-37	zum	_	_	_	_	_	_	_	_
+36	zu	zu	ADP	APPR	_	_	_	_	_
+37	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+38	gattungsbegriff	gattungsbegriff	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+39	werden	werden	VERB	VAINF	VerbForm=Inf	_	_	_	_
+40	kann	können	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+41	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 10
+# sent_id = goetternamen-sprachgeschichte-p10-s13
+# text = Schon die proben der jägersprache lassen bei einzelnen worten wie zb.
+1	Schon	schon	ADV	ADV	_	_	_	_	_
+2	die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	proben	Probe	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+4	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	jägersprache	Jägersprache	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+6	lassen	lassen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	bei	bei	ADP	APPR	_	_	_	_	_
+8	einzelnen	einzeln	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+9	worten	Wort	NOUN	NN	Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+10	wie	wie	ADP	KOKOM	_	_	_	_	_
+11	zb	zb	X	ADV	_	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 10
+# sent_id = goetternamen-sprachgeschichte-p10-s14
+# text = werfen die neigung zur ausdehnung ihrer geltung erkennen;
+1	werfen	werfen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+2	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+3	neigung	Neigung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+4-5	zur	_	_	_	_	_	_	_	_
+4	zu	zu	ADP	APPR	_	_	_	_	_
+5	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+6	ausdehnung	Ausdehnung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+7	ihrer	ihr	DET	PPOSAT	Case=Gen|Gender=Fem|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+8	geltung	Geltung	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+9	erkennen	erkennen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+10	;	;	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 10
+# sent_id = goetternamen-sprachgeschichte-p10-s15
+# text = noch mehr tritt das hervor, wenn man die am ende des vorigen jahrhunderts üblichen ausdrücke mit den heutigen vergleicht: augen und ohren sind bereits vielfach neben den früheren sonderbezeichnungen zulässig.
+1	noch	noch	ADV	ADV	_	_	_	_	_
+2	mehr	mehr	ADV	ADV	_	_	_	_	_
+3	tritt	treten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	das	der	PRON	PDS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem,Rel	_	_	_	_
+5	hervor	hervor	ADV	PTKVZ	_	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	$,	_	_	_	_	_
+7	wenn	wenn	SCONJ	KOUS	_	_	_	_	_
+8	man	man	PRON	PIS	Case=Nom|Number=Sing|PronType=Ind	_	_	_	_
+9	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10-11	am	_	_	_	_	_	_	_	_
+10	an	an	ADP	APPR	_	_	_	_	_
+11	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+12	ende	Ende	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+13	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+14	vorigen	vorig	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+15	jahrhunderts	Jahrhundert	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+16	üblichen	üblich	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+17	ausdrücke	Ausdruck	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+18	mit	mit	ADP	APPR	_	_	_	_	_
+19	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+20	heutigen	heutig	ADJ	ADJA	Case=Dat|Number=Plur	_	_	_	_
+21	vergleicht	vergleichen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+22	:	:	PUNCT	$.	_	_	_	_	_
+23	augen	augen	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+24	und	und	CCONJ	KON	_	_	_	_	_
+25	ohren	ohren	NOUN	NN	Case=Nom|Gender=Neut|Number=Plur	_	_	_	_
+26	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+27	bereits	bereits	ADV	ADV	_	_	_	_	_
+28	vielfach	vielfach	ADJ	ADJD	Degree=Pos	_	_	_	_
+29	neben	neben	ADP	APPR	_	_	_	_	_
+30	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+31	früheren	früh	ADJ	ADJA	Case=Dat|Degree=Cmp|Gender=Fem|Number=Plur	_	_	_	_
+32	sonderbezeichnungen	Sonderbezeichnung	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+33	zulässig	zulässig	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+34	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-sprachgeschichte
+# par = 11
+# sent_id = goetternamen-sprachgeschichte-p11-s1
+# text = Aber so lange als die sinnliche vorstellung, welche zu der benennung geführt hatte, durchsichtig bleibt und empfunden wird, kann die einzelbenennung trotz ihres allmählich ausgedehnten gebrauchs nicht allgemeingültig werden.
+1	Aber	aber	CCONJ	KON	_	_	_	_	_
+2	so	so	ADV	ADV	_	_	_	_	_
+3	lange	lange	ADV	ADV	_	_	_	_	_
+4	als	als	SCONJ	KOUS	_	_	_	_	_
+5	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+6	sinnliche	sinnlich	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+7	vorstellung	Vorstellung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	$,	_	_	_	_	_
+9	welche	welcher	DET	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Int,Rel	_	_	_	_
+10	zu	zu	ADP	APPR	_	_	_	_	_
+11	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+12	benennung	Benennung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+13	geführt	führen	VERB	VVPP	VerbForm=Part	_	_	_	_
+14	hatte	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	$,	_	_	_	_	_
+16	durchsichtig	durchsichtig	ADJ	ADJD	Degree=Pos	_	_	_	_
+17	bleibt	bleiben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+18	und	und	CCONJ	KON	_	_	_	_	_
+19	empfunden	empfinden	VERB	VVPP	VerbForm=Part	_	_	_	_
+20	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	$,	_	_	_	_	_
+22	kann	können	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+23	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+24	einzelbenennung	Einzelbenennung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+25	trotz	trotz	ADP	APPR	_	_	_	_	_
+26	ihres	ihr	DET	PPOSAT	Case=Gen|Gender=Masc|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+27	allmählich	allmählich	ADJ	ADJD	Degree=Pos	_	_	_	_
+28	ausgedehnten	ausgedehnt	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+29	gebrauchs	Gebrauch	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+30	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+31	allgemeingültig	allgemeingültig	ADJ	ADJD	Degree=Pos	_	_	_	_
+32	werden	werden	VERB	VAINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+33	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 11
+# sent_id = goetternamen-sprachgeschichte-p11-s2
+# text = Die sinnliche nebenvorstellung verbietet die anwendung des worts auf anders geartete einzelerscheinungen: so vielfach auch der ausdruck werfen verwendet wird, für die häsin, die ihre jungen setzt, ist er unzulässig.
+1	Die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	sinnliche	sinnlich	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+3	nebenvorstellung	Nebenvorstellung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+4	verbietet	verbieten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+6	anwendung	Anwendung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+7	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+8	worts	Wort	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+9	auf	auf	ADP	APPR	_	_	_	_	_
+10	anders	anders	ADV	ADV	_	_	_	_	_
+11	geartete	geartet	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+12	einzelerscheinungen	Einzelerscheinung	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+13	:	:	PUNCT	$.	_	_	_	_	_
+14	so	so	ADV	ADV	_	_	_	_	_
+15	vielfach	vielfach	ADJ	ADJD	Degree=Pos	_	_	_	_
+16	auch	auch	ADV	ADV	_	_	_	_	_
+17	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+18	ausdruck	Ausdruck	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+19	werfen	werfen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+20	verwendet	verwenden	VERB	VVPP	VerbForm=Part	_	_	_	_
+21	wird	werden	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	$,	_	_	_	_	_
+23	für	für	ADP	APPR	_	_	_	_	_
+24	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+25	häsin	Häsin	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	$,	_	_	_	_	_
+27	die	der	PRON	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem,Rel	_	_	_	_
+28	ihre	ihr	DET	PPOSAT	Case=Acc|Gender=Masc|Number=Plur|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+29	jungen	Junge	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+30	setzt	setzen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+31	,	,	PUNCT	$,	_	_	_	_	_
+32	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+33	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+34	unzulässig	unzulässig	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+35	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 11
+# sent_id = goetternamen-sprachgeschichte-p11-s3
+# text = Erst wenn der ausdruck farblos geworden dh.
+1	Erst	erst	ADV	ADV	_	_	_	_	_
+2	wenn	wenn	SCONJ	KOUS	_	_	_	_	_
+3	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+4	ausdruck	ausdruck	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+5	farblos	farblos	ADJ	ADJD	Degree=Pos	_	_	_	_
+6	geworden	werden	VERB	VAPP	VerbForm=Part	_	_	_	_
+7	dh	dh	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+8	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 11
+# sent_id = goetternamen-sprachgeschichte-p11-s4
+# text = der sinnlichen vorstellung, welche ihm die ursprüngliche bildung eingeprägt oder der sprachgebrauch geliehen hatte, entkleidet ist, besitzt er die voraussetzungen zu allgemeiner gültigkeit.
+1	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	sinnlichen	sinnlich	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+3	vorstellung	Vorstellung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	$,	_	_	_	_	_
+5	welche	welcher	DET	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Int,Rel	_	_	_	_
+6	ihm	er	PRON	PPER	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+7	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	ursprüngliche	ursprünglich	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+9	bildung	Bildung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+10	eingeprägt	einprägen	VERB	VVPP	VerbForm=Part	_	_	_	_
+11	oder	oder	CCONJ	KON	_	_	_	_	_
+12	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	sprachgebrauch	sprachgebrauch	NOUN	ADJD	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+14	geliehen	leihen	VERB	VVPP	VerbForm=Part	_	_	_	_
+15	hatte	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	$,	_	_	_	_	_
+17	entkleidet	entkleiden	VERB	VVPP	VerbForm=Part	_	_	_	_
+18	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	$,	_	_	_	_	_
+20	besitzt	besitzen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+21	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+22	die	der	DET	ART	Case=Acc|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+23	voraussetzungen	Voraussetzung	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+24	zu	zu	ADP	APPR	_	_	_	_	_
+25	allgemeiner	allgemein	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+26	gültigkeit	gültigkeit	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 11
+# sent_id = goetternamen-sprachgeschichte-p11-s5
+# text = Unter den vielen ausdrücken, über welche noch die heutige sprache verfügt, ist es ein verstümmeltes lehnwort aus dem mittellateinischen, pferd, was allein zur bezeichnung des artbegriffs dient.
+1	Unter	unter	ADP	APPR	_	_	_	_	_
+2	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	vielen	viel	DET	PIAT	Case=Dat|Gender=Masc|Number=Plur|PronType=Ind	_	_	_	_
+4	ausdrücken	Ausdruck	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	über	über	ADP	APPR	_	_	_	_	_
+7	welche	welcher	DET	PRELS	Case=Acc|Number=Plur|PronType=Int,Rel	_	_	_	_
+8	noch	noch	ADV	ADV	_	_	_	_	_
+9	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+10	heutige	heutig	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+11	sprache	Sprache	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+12	verfügt	verfügen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	$,	_	_	_	_	_
+14	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+16	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+17	verstümmeltes	verstümmelt	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+18	lehnwort	lehnwort	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+19	aus	aus	ADP	APPR	_	_	_	_	_
+20	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+21	mittellateinischen	mittellateinischen	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	$,	_	_	_	_	_
+23	pferd	Pferd	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	$,	_	_	_	_	_
+25	was	was	PRON	PRELS	Case=Nom|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+26	allein	allein	ADV	ADV	_	_	_	_	_
+27-28	zur	_	_	_	_	_	_	_	_
+27	zu	zu	ADP	APPR	_	_	_	_	_
+28	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+29	bezeichnung	Bezeichnung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+30	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+31	artbegriffs	artbegriffs	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+32	dient	dienen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+33	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 11
+# sent_id = goetternamen-sprachgeschichte-p11-s6
+# text = Alle heimischen worte, deren doch die überwiegende mehrzahl ist, können diese farblosigkeit erst dadurch erlangen, dass lautliche veränderung oder der untergang des wortstamms die ursprüngliche bedeutung zurücktreten und in vergessenheit gerathen lässt.
+1	Alle	alle	DET	PIAT	Case=Nom|Gender=Masc|Number=Plur|PronType=Tot	_	_	_	_
+2	heimischen	heimisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Plur	_	_	_	_
+3	worte	Wort	NOUN	NN	Case=Nom|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	$,	_	_	_	_	_
+5	deren	der	PRON	PRELAT	Case=Gen|Number=Plur|PronType=Dem,Rel	_	_	_	_
+6	doch	doch	ADV	ADV	_	_	_	_	_
+7	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	überwiegende	überwiegend	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+9	mehrzahl	Mehrzahl	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+10	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	können	können	AUX	VMFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+13	diese	dieser	DET	PDAT	Case=Acc|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+14	farblosigkeit	Farblosigkeit	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+15	erst	erst	ADV	ADV	_	_	_	_	_
+16	dadurch	dadurch	ADV	PAV	PronType=Dem	_	_	_	_
+17	erlangen	erlangen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	$,	_	_	_	_	_
+19	dass	dass	SCONJ	KOUS	_	_	_	_	_
+20	lautliche	lautlich	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+21	veränderung	Veränderung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+22	oder	oder	CCONJ	KON	_	_	_	_	_
+23	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+24	untergang	Untergang	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+25	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+26	wortstamms	wortstamms	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+27	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+28	ursprüngliche	ursprünglich	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+29	bedeutung	Bedeutung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+30	zurücktreten	zurücktreten	VERB	VVFIN	VerbForm=Inf	_	_	_	_
+31	und	und	CCONJ	KON	_	_	_	_	_
+32	in	in	ADP	APPR	_	_	_	_	_
+33	vergessenheit	vergessenheit	ADJ	ADJD	Degree=Pos	_	_	_	_
+34	gerathen	gerathen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+35	lässt	lassen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+36	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-sprachgeschichte
+# par = 12
+# sent_id = goetternamen-sprachgeschichte-p12-s1
+# text = So gilt denn nicht blos für die flexion, sondern auch für begriffsbildung und wortschatz der bekannte satz, dass der materielle reichthum der sprache eine erscheinung geistiger armuth ist.
+1	So	so	ADV	ADV	_	_	_	_	_
+2	gilt	gelten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	denn	denn	ADV	ADV	_	_	_	_	_
+4	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+5	blos	blos	ADV	ADV	_	_	_	_	_
+6	für	für	ADP	APPR	_	_	_	_	_
+7	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	flexion	Flexion	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	$,	_	_	_	_	_
+10	sondern	sondern	CCONJ	KON	_	_	_	_	_
+11	auch	auch	ADV	ADV	_	_	_	_	_
+12	für	für	ADP	APPR	_	_	_	_	_
+13	begriffsbildung	Begriffsbildung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+14	und	und	CCONJ	KON	_	_	_	_	_
+15	wortschatz	wortschatz	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+16	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+17	bekannte	bekannt	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+18	satz	Satz	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	$,	_	_	_	_	_
+20	dass	dass	SCONJ	KOUS	_	_	_	_	_
+21	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+22	materielle	materiell	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+23	reichthum	Reichthum	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+24	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+25	sprache	Sprache	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+26	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+27	erscheinung	Erscheinung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+28	geistiger	geistig	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+29	armuth	armuth	ADJ	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+30	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+31	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 12
+# sent_id = goetternamen-sprachgeschichte-p12-s2
+# text = Mit den geistigen fortschritten, die auf dem wege von den sinnlich lebendigen sonderbezeichnungen zur ausbildung der art- und gattungsbegriffe liegen, muss die verkürzung und vereinfachung des sprachschatzes unaufhaltsam zunehmen.
+1	Mit	mit	ADP	APPR	_	_	_	_	_
+2	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	geistigen	geistig	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+4	fortschritten	Fortschritt	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	die	der	PRON	PRELS	Case=Nom|Number=Plur|PronType=Dem,Rel	_	_	_	_
+7	auf	auf	ADP	APPR	_	_	_	_	_
+8	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	wege	Weg	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+10	von	von	ADP	APPR	_	_	_	_	_
+11	den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	sinnlich	sinnlich	ADJ	ADJD	Degree=Pos	_	_	_	_
+13	lebendigen	lebendig	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+14	sonderbezeichnungen	Sonderbezeichnung	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+15-16	zur	_	_	_	_	_	_	_	_
+15	zu	zu	ADP	APPR	_	_	_	_	_
+16	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+17	ausbildung	Ausbildung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+18	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+19	art	art	NOUN	TRUNC	_	_	_	_	SpaceAfter=No
+20	-	-	PUNCT	$(	_	_	_	_	_
+21	und	und	CCONJ	KON	_	_	_	_	_
+22	gattungsbegriffe	gattungsbegriffe	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	_	_	_	_
+23	liegen	liegen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	$,	_	_	_	_	_
+25	muss	müssen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+26	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+27	verkürzung	Verkürzung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+28	und	und	CCONJ	KON	_	_	_	_	_
+29	vereinfachung	Vereinfachung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+30	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+31	sprachschatzes	Sprachschatz	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+32	unaufhaltsam	unaufhaltsam	ADJ	ADJD	Degree=Pos	_	_	_	_
+33	zunehmen	zunehmen	VERB	VVINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+34	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 12
+# sent_id = goetternamen-sprachgeschichte-p12-s3
+# text = Die überschüssig gewordenen worte verfallen allmählich der vergessenheit, sofern sie nicht in einzelnen lebenssphären erhalten bleiben.
+1	Die	der	DET	ART	Case=Nom|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	überschüssig	überschüssig	ADJ	ADJD	Degree=Pos	_	_	_	_
+3	gewordenen	worden	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Neut|Number=Plur	_	_	_	_
+4	worte	Wort	NOUN	NN	Case=Nom|Gender=Neut|Number=Plur	_	_	_	_
+5	verfallen	verfallen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	allmählich	allmählich	ADJ	ADJD	Degree=Pos	_	_	_	_
+7	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	vergessenheit	Vergessenheit	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	$,	_	_	_	_	_
+10	sofern	sofern	SCONJ	KOUS	_	_	_	_	_
+11	sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+12	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+13	in	in	ADP	APPR	_	_	_	_	_
+14	einzelnen	einzeln	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+15	lebenssphären	lebenssphären	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+16	erhalten	erhalten	ADJ	VVINF	Degree=Pos|VerbForm=Inf	_	_	_	_
+17	bleiben	bleiben	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+18	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 12
+# sent_id = goetternamen-sprachgeschichte-p12-s4
+# text = Aber so lange sie im sprachbewusstsein nicht ausgelöscht sind, gewähren sie der dichtung, welche nicht bloss an sich der neigung zu sinnfälliger ausdrucksweise folgt, sondern auch, um die sprache dem gesetze des verses anzuschmiegen, einer grösseren auswahl synonymer worte bedarf, ein unschätzbares mittel zur belebung und anschaulichkeit des gedankens.
+1	Aber	aber	CCONJ	KON	_	_	_	_	_
+2	so	so	ADV	ADV	_	_	_	_	_
+3	lange	lange	ADV	KOUS	_	_	_	_	_
+4	sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+5-6	im	_	_	_	_	_	_	_	_
+5	in	in	ADP	APPR	_	_	_	_	_
+6	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+7	sprachbewusstsein	sprachbewusstsein	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+8	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+9	ausgelöscht	auslöschen	VERB	VVPP	VerbForm=Part	_	_	_	_
+10	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	$,	_	_	_	_	_
+12	gewähren	gewähren	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+13	sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+14	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+15	dichtung	Dichtung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	$,	_	_	_	_	_
+17	welche	welcher	DET	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Int,Rel	_	_	_	_
+18	nicht	nicht	PART	PTKNEG	Polarity=Neg	_	_	_	_
+19	bloss	bloss	ADJ	ADJD	Degree=Pos	_	_	_	_
+20	an	an	ADP	APPR	_	_	_	_	_
+21	sich	sich	PRON	PRF	Case=Dat|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+22	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+23	neigung	Neigung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+24	zu	zu	ADP	APPR	_	_	_	_	_
+25	sinnfälliger	sinnfällig	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+26	ausdrucksweise	ausdrucksweise	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+27	folgt	folgen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	$,	_	_	_	_	_
+29	sondern	sondern	CCONJ	KON	_	_	_	_	_
+30	auch	auch	ADV	ADV	_	_	_	_	SpaceAfter=No
+31	,	,	PUNCT	$,	_	_	_	_	_
+32	um	um	ADP	KOUI	_	_	_	_	_
+33	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+34	sprache	Sprache	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+35	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+36	gesetze	Gesetz	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+37	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+38	verses	verses	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+39	anzuschmiegen	anschmiegen	VERB	VVIZU	VerbForm=Inf	_	_	_	SpaceAfter=No
+40	,	,	PUNCT	$,	_	_	_	_	_
+41	einer	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Fem|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+42	grösseren	gröoß	ADJ	ADJA	Case=Dat|Degree=Cmp|Gender=Fem|Number=Sing	_	_	_	_
+43	auswahl	Auswahl	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+44	synonymer	synonym	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+45	worte	Wort	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+46	bedarf	bedarf	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+47	,	,	PUNCT	$,	_	_	_	_	_
+48	ein	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+49	unschätzbares	unschätzbar	ADJ	ADJA	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+50	mittel	Mittel	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+51-52	zur	_	_	_	_	_	_	_	_
+51	zu	zu	ADP	APPR	_	_	_	_	_
+52	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+53	belebung	Belebung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+54	und	und	CCONJ	KON	_	_	_	_	_
+55	anschaulichkeit	Anschaulichkeit	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+56	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+57	gedankens	gedankens	NOUN	ADJA	Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+58	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
+
+# unit = goetternamen-sprachgeschichte
+# par = 13
+# sent_id = goetternamen-sprachgeschichte-p13-s1
+# text = Den sprachforschern sind diese beobachtungen längst geläufig.
+1	Den	der	DET	ART	Case=Dat|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	sprachforschern	sprachforschern	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+3	sind	sein	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	diese	dieser	DET	PDAT	Case=Nom|Gender=Fem|Number=Plur|PronType=Dem	_	_	_	_
+5	beobachtungen	Beobachtung	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+6	längst	längst	ADV	ADV	_	_	_	_	_
+7	geläufig	geläufig	ADJ	ADJD	Degree=Pos	_	_	_	SpaceAfter=No
+8	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 13
+# sent_id = goetternamen-sprachgeschichte-p13-s2
+# text = Für uns wiederholt sich darin lediglich was wir an dem einen gebiet der religiösen begriffsbildung zur genüge wahrgenommen haben.
+1	Für	für	ADP	APPR	_	_	_	_	_
+2	uns	wir	PRON	PPER	Case=Dat|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+3	wiederholt	wiederholen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+5	darin	darin	ADV	PAV	PronType=Dem	_	_	_	_
+6	lediglich	lediglich	ADV	ADV	_	_	_	_	_
+7	was	was	PRON	PWS	Case=Acc|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+8	wir	wir	PRON	PPER	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+9	an	an	ADP	APPR	_	_	_	_	_
+10	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	_	_	_	_
+11	einen	ein	DET	PIS	Case=Dat|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+12	gebiet	Gebiet	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+13	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	religiösen	religiös	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+15	begriffsbildung	Begriffsbildung	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+16-17	zur	_	_	_	_	_	_	_	_
+16	zu	zu	ADP	APPR	_	_	_	_	_
+17	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+18	genüge	genüg	NOUN	NN	_	_	_	_	_
+19	wahrgenommen	wahrnehmen	VERB	VVPP	VerbForm=Part	_	_	_	_
+20	haben	haben	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 13
+# sent_id = goetternamen-sprachgeschichte-p13-s3
+# text = Die gesammte menschliche begriffsbildung, wie sie sich im sprachschatze darstellt, gehorcht demselben gesetz.
+1	Die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	gesammte	gesammt	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+3	menschliche	menschlich	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+4	begriffsbildung	Begriffsbildung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	$,	_	_	_	_	_
+6	wie	wie	SCONJ	KOUS	_	_	_	_	_
+7	sie	sie	PRON	PPER	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+8	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+9-10	im	_	_	_	_	_	_	_	_
+9	in	in	ADP	APPR	_	_	_	_	_
+10	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+11	sprachschatze	sprachschatze	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+12	darstellt	darstellen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	$,	_	_	_	_	_
+14	gehorcht	hercht	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	demselben	derselbe	DET	PDAT	Case=Dat|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+16	gesetz	Gesetz	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 13
+# sent_id = goetternamen-sprachgeschichte-p13-s4
+# text = Der einzelne und augenblickliche sinneseindruck, wenn er lebhaft genug war, strahlt zurück in einem lautgebilde der sprache, und dies wird, wenn der eindruck sich öfter wiederholt, zum ausdruck der regelmässigen einzelerscheinung;
+1	Der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	einzelne	einzeln	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+3	und	und	CCONJ	KON	_	_	_	_	_
+4	augenblickliche	augenblicklich	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+5	sinneseindruck	sinneseindruck	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	$,	_	_	_	_	_
+7	wenn	wenn	SCONJ	KOUS	_	_	_	_	_
+8	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+9	lebhaft	lebhaft	ADJ	ADJD	Degree=Pos	_	_	_	_
+10	genug	genug	ADV	ADV	PronType=Ind	_	_	_	_
+11	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	$,	_	_	_	_	_
+13	strahlt	strahlen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	zurück	zurück	ADV	PTKVZ	_	_	_	_	_
+15	in	in	ADP	APPR	_	_	_	_	_
+16	einem	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Neut|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+17	lautgebilde	Lautgebilde	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+18	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+19	sprache	Sprache	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	$,	_	_	_	_	_
+21	und	und	CCONJ	KON	_	_	_	_	_
+22	dies	dieser	DET	PDS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+23	wird	werden	VERB	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	$,	_	_	_	_	_
+25	wenn	wenn	SCONJ	KOUS	_	_	_	_	_
+26	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+27	eindruck	eindruck	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+28	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+29	öfter	öfter	ADJ	ADJD	Degree=Cmp	_	_	_	_
+30	wiederholt	wiederholen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+31	,	,	PUNCT	$,	_	_	_	_	_
+32-33	zum	_	_	_	_	_	_	_	_
+32	zu	zu	ADP	APPR	_	_	_	_	_
+33	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+34	ausdruck	Ausdruck	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+35	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+36	regelmässigen	regelmässig	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+37	einzelerscheinung	Einzelerscheinung	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+38	;	;	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 13
+# sent_id = goetternamen-sprachgeschichte-p13-s5
+# text = zu einem art- und gattungsbegriff aber tritt die menge dieser sonderbegriffe erst zusammen, wenn die sprache auf äusserlichem wege einen derselben dazu befähigt hat.
+1	zu	zu	ADP	APPR	_	_	_	_	_
+2	einem	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+3	art	art	NOUN	TRUNC	_	_	_	_	SpaceAfter=No
+4	-	-	PUNCT	$(	_	_	_	_	_
+5	und	und	CCONJ	KON	_	_	_	_	_
+6	gattungsbegriff	gattungsbegriff	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+7	aber	aber	ADV	ADV	_	_	_	_	_
+8	tritt	treten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+10	menge	meng	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+11	dieser	dieser	DET	PDAT	Case=Gen|Gender=Masc|Number=Plur|PronType=Dem	_	_	_	_
+12	sonderbegriffe	Sonderbegriff	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+13	erst	erst	ADV	ADV	_	_	_	_	_
+14	zusammen	zusammen	ADV	PTKVZ	_	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	$,	_	_	_	_	_
+16	wenn	wenn	SCONJ	KOUS	_	_	_	_	_
+17	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+18	sprache	Sprache	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+19	auf	auf	ADP	APPR	_	_	_	_	_
+20	äusserlichem	äusserlich	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+21	wege	Weg	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+22	einen	ein	DET	PIS	Case=Acc|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+23	derselben	derselbe	DET	PDS	Case=Acc|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+24	dazu	dazu	ADV	PAV	PronType=Dem	_	_	_	_
+25	befähigt	befähigen	VERB	VVPP	VerbForm=Part	_	_	_	_
+26	hat	haben	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 13
+# sent_id = goetternamen-sprachgeschichte-p13-s6
+# text = Auch der sondergott muss erst einmal als augenblicksgott empfunden worden sein, ehe die regelmässige wiederholung des gemüthseindrucks ihm dauer verleiht;
+1	Auch	auch	ADV	ADV	_	_	_	_	_
+2	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+3	sondergott	sondergott	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	muss	müssen	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	erst	erst	ADV	ADV	_	_	_	_	_
+6	einmal	einmal	ADV	ADV	_	_	_	_	_
+7	als	als	ADP	KOKOM	_	_	_	_	_
+8	augenblicksgott	augenblicksgott	ADJ	ADJD	Degree=Pos	_	_	_	_
+9	empfunden	empfinden	VERB	VVPP	VerbForm=Part	_	_	_	_
+10	worden	werden	AUX	VAPP	VerbForm=Part|Voice=Pass	_	_	_	_
+11	sein	sein	AUX	VAINF	VerbForm=Inf	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	$,	_	_	_	_	_
+13	ehe	ehe	SCONJ	KOUS	_	_	_	_	_
+14	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+15	regelmässige	regelmäßig	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+16	wiederholung	Wiederholung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+17	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+18	gemüthseindrucks	gemüthseindrucks	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+19	ihm	er	PRON	PPER	Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+20	dauer	dauer	ADV	ADV	_	_	_	_	_
+21	verleiht	verleihen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+22	;	;	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 13
+# sent_id = goetternamen-sprachgeschichte-p13-s7
+# text = aus der masse der sondergötter aber erheben sich persönliche götter umfassenderen machtbereichs erst wenn die alte begriffsbildung zum eigennamen erstarrt und ein fester kern geworden ist, um den sich mythische vorstellungen schlingen lassen.
+1	aus	aus	ADP	APPR	_	_	_	_	_
+2	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+3	masse	Masse	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+4	der	der	DET	ART	Case=Gen|Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	sondergötter	sondergötter	ADJ	ADJA	Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+6	aber	aber	ADV	ADV	_	_	_	_	_
+7	erheben	erheben	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+9	persönliche	persönlich	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Plur	_	_	_	_
+10	götter	Gott	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+11	umfassenderen	umfassend	ADJ	ADJA	Case=Acc|Degree=Cmp|Gender=Masc|Number=Sing	_	_	_	_
+12	machtbereichs	Machtbereich	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+13	erst	erst	ADV	ADV	_	_	_	_	_
+14	wenn	wenn	SCONJ	KOUS	_	_	_	_	_
+15	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+16	alte	alt	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+17	begriffsbildung	Begriffsbildung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+18-19	zum	_	_	_	_	_	_	_	_
+18	zu	zu	ADP	APPR	_	_	_	_	_
+19	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+20	eigennamen	eigennam	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	_	_	_	_
+21	erstarrt	erstarren	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+22	und	und	CCONJ	KON	_	_	_	_	_
+23	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Masc|Number=Sing|NumType=Card|PronType=Art	_	_	_	_
+24	fester	fest	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+25	kern	kern	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+26	geworden	werden	VERB	VAPP	VerbForm=Part	_	_	_	_
+27	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	$,	_	_	_	_	_
+29	um	um	ADP	KOUI	_	_	_	_	_
+30	den	der	PRON	PRELS	Case=Acc|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+31	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+32	mythische	mythisch	ADJ	ADJA	Case=Nom|Degree=Pos|Gender=Fem|Number=Plur	_	_	_	_
+33	vorstellungen	Vorstellung	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	_	_	_	_
+34	schlingen	schlingen	VERB	VVINF	VerbForm=Inf	_	_	_	_
+35	lassen	lassen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+36	.	.	PUNCT	$.	_	_	_	_	_
+
+# unit = goetternamen-sprachgeschichte
+# par = 13
+# sent_id = goetternamen-sprachgeschichte-p13-s8
+# text = Der mythologe, der diesen hergang verkennt, setzt sich in widerspruch mit elementaren gesetzen des menschlichen geistes.
+1	Der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	mythologe	mytholog	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	$,	_	_	_	_	_
+4	der	der	PRON	PRELS	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem,Rel	_	_	_	_
+5	diesen	dieser	DET	PDAT	Case=Acc|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+6	hergang	hergang	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+7	verkennt	verkennen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	$,	_	_	_	_	_
+9	setzt	setzen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	sich	sich	PRON	PRF	Case=Acc|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+11	in	in	ADP	APPR	_	_	_	_	_
+12	widerspruch	widerspruch	ADJ	NN	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+13	mit	mit	ADP	APPR	_	_	_	_	_
+14	elementaren	elementar	ADJ	ADJA	Case=Dat|Degree=Pos|Gender=Neut|Number=Plur	_	_	_	_
+15	gesetzen	Gesetz	NOUN	NN	Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+16	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+17	menschlichen	menschlich	ADJ	ADJA	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+18	geistes	Geist	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	$.	_	_	_	_	SpaceAfter=No
