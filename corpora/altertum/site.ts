@@ -2,8 +2,8 @@
 // English translations. Its collections are Theodor Mommsen's Römisches Staatsrecht (3rd ed., 1887), from the prefaces
 // through the opening chapters of Die Magistratur, Erwin Rohde's Der griechische Roman und seine Vorläufer (1876), its
 // preface, introduction and four parts, Hermann Usener's Götternamen (1896), its preface and first fourteen sections, and
-// Johann Gustav Droysen's Geschichte des Hellenismus (2nd ed., 1877), from the preface through the four books of the
-// Geschichte Alexanders des Großen.
+// Johann Gustav Droysen's Geschichte des Hellenismus (2nd ed., 1877), from the preface through the four books and the
+// two appendices of the Geschichte Alexanders des Großen.
 import type { ReaderSite, WorkInfo } from "../../src/sites/types";
 
 const BY_SA = '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>';
@@ -22,6 +22,7 @@ const ALEXANDER_1_GROUP = "I. Geschichte Alexanders des Großen, Erstes Buch";
 const ALEXANDER_2_GROUP = "I. Geschichte Alexanders des Großen, Zweites Buch";
 const ALEXANDER_3_GROUP = "I. Geschichte Alexanders des Großen, Drittes Buch";
 const ALEXANDER_4_GROUP = "I. Geschichte Alexanders des Großen, Viertes Buch";
+const ALEXANDER_BEILAGEN_GROUP = "I. Geschichte Alexanders des Großen, Beilagen";
 const EDITION = "Theodor Mommsen, Römisches Staatsrecht, Bd. 1 (3rd ed., Leipzig: S. Hirzel, 1887)";
 const ROHDE_EDITION = "Erwin Rohde, Der griechische Roman und seine Vorläufer (Leipzig: Breitkopf und Härtel, 1876)";
 const MORPH_NOTE = "Morphology: UDPipe 2 (german-gsd-ud-2.17-251125), machine-tagged.";
@@ -188,14 +189,15 @@ export const site: ReaderSite = {
         "Aristophanes. His <i>Geschichte des Hellenismus</i> (1836–1843, revised 1877–1878) made the centuries " +
         "between Alexander and Rome a period of their own, the age in which Greek culture spread over the East and " +
         "mixed with it, and gave it the name it still has. The work has never been translated into English as a " +
-        "whole. Included here, from the second edition, are the preface and the four books of the " +
+        "whole. Included here, from the second edition, are the preface, the four books and the two appendices of the " +
         "<i>Geschichte Alexanders des Großen</i>: the task of the history and the course of Greek development to " +
         "Philip II, the Macedonian land, people and kingship and Alexander’s youth to his father’s murder, the " +
         "first years of his reign to the destruction of Thebes, the conquest of the Persian empire from the " +
         "crossing into Asia through the Granicus, Issus and Gaugamela to the death of Darius, the campaigns in " +
         "the East, from the pursuit of Bessus through Bactria and Sogdiana and the Indian war to the voyage down the " +
         "Indus to the Ocean, and the last years, from the march through the Gedrosian desert and the weddings at " +
-        "Susa through the mutiny at Opis and Alexander’s policy for the empire to his death in Babylon.",
+        "Susa through the mutiny at Opis and Alexander’s policy for the empire to his death in Babylon. The " +
+        "appendices treat the chronology of Alexander’s death and of Diodorus, and the sources for his history.",
       notes: {
         credit: "Droysen’s footnote, in his German and in English.",
         introLabel: "About this text",
@@ -205,7 +207,7 @@ export const site: ReaderSite = {
   groups: [
     STAATSRECHT_GROUP, ROMAN_GROUP, EROTIK_GROUP, UTOPIEN_GROUP, SOPHISTIK_GROUP, ROMANE_GROUP, USENER_GROUP,
     USENER_GREEK_GROUP, HELLENISMUS_GROUP, ALEXANDER_1_GROUP, ALEXANDER_2_GROUP, ALEXANDER_3_GROUP,
-    ALEXANDER_4_GROUP,
+    ALEXANDER_4_GROUP, ALEXANDER_BEILAGEN_GROUP,
   ],
   works: [
     {
@@ -792,6 +794,25 @@ export const site: ReaderSite = {
         "plans; Alexander’s illness and death.",
       group: ALEXANDER_4_GROUP,
     }, "pp. 306–340", 2),
+    hellenismusChapter({
+      slug: "hellenismus-chronologie",
+      title: "Beilage I: Die Chronologie des Todes Alexanders",
+      english: "Appendix I: The Chronology of Alexander’s Death",
+      summary: "Appendix I: the Attic and the Macedonian calendar in the dates of Alexander’s history; Plutarch’s " +
+        "equations of the months; the dates of Nearchus’ voyage and of Alexander’s death; then the chronology of " +
+        "Diodorus, his archon years set against the Attic ones in tables, and the confusion it brings into his " +
+        "account of Alexander and the Successors.",
+      group: ALEXANDER_BEILAGEN_GROUP,
+    }, "pp. 341–374", 2),
+    hellenismusChapter({
+      slug: "hellenismus-materialien",
+      title: "Beilage II: Die Materialien zur Geschichte Alexanders",
+      english: "Appendix II: The Materials for the History of Alexander",
+      summary: "Appendix II: the ancient accounts of Alexander that survive and the sources behind them; the " +
+        "earliest writers on Alexander, from the court journals and Callisthenes to Ptolemy, Aristobulus and " +
+        "Clitarchus; the documents, letters and speeches handed down, and how far they can be trusted.",
+      group: ALEXANDER_BEILAGEN_GROUP,
+    }, "pp. 375–420", 2),
   ],
   sourceNotes: {},
   notes: {

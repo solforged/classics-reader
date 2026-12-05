@@ -6,8 +6,8 @@ half-volumes: Internet Archive item [`bub_gb_o8I_AQAAIAAJ`](https://archive.org/
 is in the public domain.
 
 Included: from the first half-volume the preface (pp. IX–X), Book One (pp. 1–147) and Book Two (pp. 149–400); from the
-second, Book Three (pp. 1–210) and Book Four (pp. 211–340). Each half-volume is paginated from 1, so a row's id is a
-page of its own half-volume, which the citation names: *Hell.² I.1* or *Hell.² I.2*.
+second, Book Three (pp. 1–210), Book Four (pp. 211–340) and the two *Beilagen* (pp. 341–420). Each half-volume is
+paginated from 1, so a row's id is a page of its own half-volume, which the citation names: *Hell.² I.1* or *Hell.² I.2*.
 
 1. Page images: `https://archive.org/download/bub_gb_o8I_AQAAIAAJ/page/n<leaf>.jpg` (2500 wide), set in Fraktur with
    citations in roman type. The leaf of each page is given below.
@@ -21,8 +21,10 @@ page of its own half-volume, which the citation names: *Hell.² I.1* or *Hell.²
    where it differs from two OCRs that agree, and every passage the reprint has and it lacks, was checked on the image.
 
 In the first half-volume page *p* is leaf *p* + 13 to p. 149 and *p* + 12 from p. 151; the preface is leaves 12–13. In
-the second half-volume *p* is leaf *p* + 417 to p. 211 and *p* + 416 from p. 213. The blank pp. 150 and II 212 were not
-scanned.
+the second *p* is leaf *p* + 417 to p. 211, *p* + 416 to p. 340 and *p* + 418 from p. 341. Blank pages were not scanned.
+
+The zeno.org reprint lacks the *Beilagen*: their pages were checked against the OCRs only. Their tables and lists are
+given one printed line per row; on II p. 408 the columns of Diodorus and Curtius follow one another.
 
 The text keeps the 1877 spelling and punctuation (*Theil*, *Königthum*, *Gränze*, *Aegypten*, *misehrt*), joining only
 words hyphenated at line ends. Long s is written s. The Fraktur letter that serves for both I and J is written J before
@@ -32,9 +34,10 @@ sign for *etc.* is ꝛc. Letter-spaced emphasis is not marked. Greek elision is 
 ## What is left out
 
 - The title pages, the tables of contents (pp. VII–VIII of each half-volume) with the first one's correction to the
-  running heads of pp. 53–56, the printer’s imprint on p. 400, running heads, page numbers and signatures.
+  running heads of pp. 53–56, the printers' imprints on p. 400 and II p. 420, running heads, page numbers and
+  signatures.
 - The title pages of the four books (Book One p. 1, Book Two p. 149; Book Three p. 1 and Book Four p. 211 of the second
-  half-volume), given as the headings *Erstes Buch* to *Viertes Buch*.
+  half-volume) and of the *Beilagen* (II p. 341), given as headings.
 - The footnote markers in the German: each footnote is attached to the row that carries its marker, and the English
   marks its place. A note that runs over a page is joined into one. On p. 11 of the second half-volume one note is
   marked twice (⁵ after *Paßgegend* and after *Befehl*); it is attached at *Befehl*.
@@ -130,3 +133,18 @@ Pages of the second half-volume are marked II.
 | II 322 | *Damals, heißt, es, kam* | *heißt es,* |
 | II 325 | *Tapsakos*; *zusammengefugt*; *keine anderen Bäumen* | *Thapsakos*; *zusammengefügt*; *Bäume* |
 | II 339 | *hervorgebrachte* | *hervorbrachte* |
+| II 344 | *μην\`ς* | *μηνὸς* |
+| II 355 | *τοὶς στρατιώτας* | *τοὺς* |
+| II 362 | *Arrian. III. 22 2* | *22. 2* |
+| II 366 | *τ̀ συνεχὲς* | *τὸ* |
+| II 368 | *Demogenes Ol. 116. 4.* | *115. 4.* |
+| II 370 | *κατὶ μέρος ῥ πρὸ ταίτης* | *κατὰ μέρος ἡ πρὸ ταύτης* |
+| II 372 | *τὶ σημεῖα* | *τὰ* |
+| II 374 | *δείτερον* | *δεύτερον* |
+| II 379 | *Araximenes* | *Anaximenes* |
+| II 379 n. 1 | *konute* | *konnte* |
+| II 383 | *τοῖ γαζοφύλακος* | *τοῦ* |
+| II 388 | *παρὶ τῷ* | *παρὰ* |
+| II 391 | *ominati ese*; *τ\`ν Πτολεμαῖον* | *esse*; *τὸν* |
+| II 399 | *Ἀλεξάνδρος* | *Ἀλέξανδρος* |
+| II 416 | *τοὺς αὐτοὶς*; *οἰκοι* | *αὐτοὺς*; *οἴκοι* |
