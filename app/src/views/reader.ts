@@ -197,7 +197,7 @@ export async function renderWorkView(
             <h1${titleLangAttr}>${esc(meta.work.title)}</h1>
             ${meta.work.english && meta.work.english !== meta.work.title ? `<p class="english">${esc(meta.work.english)}</p>` : ""}
             ${meta.work.summary ? `<p class="summary">${esc(meta.work.summary)}</p>` : ""}
-            ${sourcesHtml ? `<details class="work-sources"><summary>Text &amp; translation</summary><dl>${sourcesHtml}</dl></details>` : ""}
+            ${sourcesHtml ? `<details class="work-sources"><summary>Text sources</summary><dl>${sourcesHtml}</dl></details>` : ""}
             ${introHtml}
           </div>
           ${isManuscriptReader ? renderColophonPlate(readerId, meta.work.collection, slug) : ""}

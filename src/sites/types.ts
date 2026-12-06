@@ -14,7 +14,7 @@ export interface CitationLevel {
   example?: string;
 }
 
-/** One column of the reader: a source text in the site's language or a translation. */
+/** One column of the reader: an annotated source or a plain facing text (translation or parallel witness). */
 export interface SideSpec {
   /** Key under Row.sides and WorkInfo.sources, and the column's view value, e.g. "non", "en". */
   id: string;
@@ -24,6 +24,8 @@ export interface SideSpec {
   label: string;
   /** BCP 47 tag of a translation side, e.g. "en"; source sides use the pack's code. */
   lang?: string;
+  /** Base direction of the facing text; English and other unmarked facing texts read left to right. */
+  dir?: "rtl" | "ltr";
 }
 
 export interface WorkInfo {

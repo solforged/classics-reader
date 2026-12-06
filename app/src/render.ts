@@ -199,7 +199,8 @@ export function renderRowHtml(
       const trIdx = trSides.findIndex((s) => s.id === side.id);
       const units = row.translationSides[trIdx] ?? [];
       const trLabeled = units.filter((u) => u.kind === "stanza" && u.label).length;
-      const dirAttr = pack.dir ? ' dir="ltr"' : "";
+      const dir = side.dir ?? (pack.dir ? "ltr" : undefined);
+      const dirAttr = dir ? ` dir="${dir}"` : "";
       const langAttr = side.lang ? ` lang="${esc(side.lang)}"` : "";
       const inner = units.map((u) => renderTextUnit(u, row.cite, trLabeled, sourceHead?.label)).join("");
       cols.push(`<div class="col translation" data-side="${esc(side.id)}"${langAttr}${dirAttr}>${inner}</div>`);

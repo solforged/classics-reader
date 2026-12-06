@@ -756,7 +756,7 @@ function loadGrammarStatuses(langCode: string): Record<string, VocabStatus> {
 
 function firstTranslationText(trText: string | null): string | null {
   if (!trText) return null;
-  return trText.split(SIDE_SEP)[0]!.replaceAll(UNIT_SEP, " ").replace(/\n+/g, " ").trim();
+  return trText.split(SIDE_SEP).find(Boolean)?.replaceAll(UNIT_SEP, " ").replace(/\n+/g, " ").trim() ?? null;
 }
 
 async function lookupPartDicts(

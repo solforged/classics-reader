@@ -24,6 +24,8 @@ For **Classical Chinese**, use `READER=chinese`: the *Analects*, the *Great Lear
 
 For **The Alchemist’s Bookshelf**, use `READER=latin`; see the [guide](docs/candidates/alchemists-bookshelf.md).
 
+For **House of Wisdom**, choose *Arabic* (`READER=wisdom-arabic`) for Ḥunayn on Galen, the Medina pact and al-Kindī’s address *On First Philosophy*, or *Persian* (`READER=wisdom-persian`) for Bayhaqī on Ḥasanak and Ibn Sīnā’s introduction to logic. Both include al-Bīrūnī’s *Tafhīm* with Arabic and Persian side by side; choose the reader for the language whose words you want to look up. Each question’s note gives separate draft English translations. The [reading guide](docs/candidates/house-of-wisdom.md) gives starting citations and sources.
+
 For **Old English**, use `READER=oldenglish`. Read [*Apollonius of Tyre*](https://reader.solforged.io/#/oldenglish/read/apollonius-of-tyre) alongside Benjamin Thorpe’s translation (1834) and [*The Gospel of Mark*](https://reader.solforged.io/#/oldenglish/read/mark) alongside the King James Version (1611). Both translations are in the public domain; the ISWOC prose texts and annotations are CC BY-NC-SA 4.0. Every reading in both prose works has a dictionary entry, including each part of a joined form, the embedded Latin words in *Apollonius of Tyre* and foreign expressions in Mark.
 
 Read [**Beowulf**](https://reader.solforged.io/#/oldenglish/read/beowulf) in Benjamin Slade’s edition and facing translation (2002–2022; CC BY 4.0 for those texts). Every word has a contextual lemma, grammatical analysis and dictionary entry. Start with [Scyld’s ship burial, lines 26–52](https://reader.solforged.io/#/oldenglish/read/beowulf?cite=26).

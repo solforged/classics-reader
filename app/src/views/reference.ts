@@ -369,7 +369,7 @@ export async function renderSearch(host: ViewHost, readerId: string, initialQuer
         <select id="sr-side">
           <option value="all">Both columns</option>
           <option value="src">${esc(home.langName)} only</option>
-          <option value="tr">Translation only</option>
+          <option value="tr">Facing text only</option>
         </select>
       </label>
       ${home.site.collections.length > 1

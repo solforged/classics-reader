@@ -62,6 +62,8 @@ export const READERS = {
   chinese: { pack: "lzh", shelf: "chinese" },
   shahnameh: { pack: "fas", shelf: "persian-arabic" },
   muqaddimah: { pack: "ara", shelf: "persian-arabic" },
+  "wisdom-arabic": { pack: "ara", shelf: "persian-arabic" },
+  "wisdom-persian": { pack: "fas", shelf: "persian-arabic" },
   italian: { pack: "ita", shelf: "romance" },
   spanish: { pack: "osp", shelf: "romance" },
   // The Bible: the originals, then the translations in the order they were made.

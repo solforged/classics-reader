@@ -214,7 +214,7 @@ input, select { font: inherit; color: inherit; }
   text-transform: none;
   hyphens: manual;
 }
-.col.source[lang="ar"], .col.source[lang="fa"] { font-size: 1.4em; line-height: 2.1; }
+.col[lang="ar"], .col[lang="fa"] { font-size: 1.4em; line-height: 2.1; }
 .lane-raw { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.84em; color: var(--muted); }
 
 mark { background: var(--hit); color: inherit; padding: 0 1px; }
