@@ -230,6 +230,15 @@ export const site: ReaderSite = {
         "the lebbakh tree, the balsam of ʿAyn Shams, the sycomore fig, bananas, sugar cane and many more.",
       group: IFADA_BOOK_ONE,
     },
+    {
+      slug: "ifada-1-3",
+      abbr: "Ifāda 1.3",
+      title: "الفصل الثالث فيما تختص به من الحيوان",
+      english: "Book One, Chapter 3: The Animals of Egypt",
+      summary: "The hatching of chickens in dung-heated ovens, the cattle, asses and horses of Egypt, the crocodile, " +
+        "the hippopotamus, the skink and the Nile’s fishes.",
+      group: IFADA_BOOK_ONE,
+    },
   ].map((work) => ({
     ...work,
     collection: "ifada",
