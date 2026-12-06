@@ -212,6 +212,15 @@ export const site: ReaderSite = {
         "he had seen for himself; its dedication to the caliph al-Nāṣir li-Dīn Allāh; and the table of its two books.",
       group: IFADA_PREFACE,
     },
+    {
+      slug: "ifada-1-1",
+      abbr: "Ifāda 1.1",
+      title: "الفصل الأول في خواص مصر العامة لها",
+      english: "Book One, Chapter 1: The Properties of Egypt in General",
+      summary: "Egypt as a valley between two ranges of hills, watered by a river that rises in summer and brings no " +
+        "rain; its air, soil and seasons, and what they do to the bodies and humours of its people.",
+      group: IFADA_BOOK_ONE,
+    },
   ].map((work) => ({
     ...work,
     collection: "ifada",
