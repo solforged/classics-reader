@@ -249,6 +249,15 @@ export const site: ReaderSite = {
         "and the column of the pillars; ancient tombs, mummies and the treasure-hunters who rob them.",
       group: IFADA_BOOK_ONE,
     },
+    {
+      slug: "ifada-1-5",
+      abbr: "Ifāda 1.5",
+      title: "الفصل الخامس فيما شوهد بها من غرائب الأبنية والسفن",
+      english: "Book One, Chapter 5: Remarkable Buildings and Boats",
+      summary: "Egyptian houses, their wind-catchers and upper floors, the bathhouses and markets of Cairo, and the " +
+        "shapes and building of the boats on the Nile.",
+      group: IFADA_BOOK_ONE,
+    },
   ].map((work) => ({
     ...work,
     collection: "ifada",
