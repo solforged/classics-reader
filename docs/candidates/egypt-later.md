@@ -4,18 +4,20 @@
 
 ## Wave 2 · Arabic, beside the *Muqaddimah*
 
-These are new collections of the `muqaddimah` reader (pack `ara`). The reader keeps its id and is now titled as an Arabic shelf, “Ibn Khaldūn and ʿAbd al-Laṭīf”. Morphology comes from the *Muqaddimah*'s CAMeL Tools pipeline (`tools/annotate.py`), checked by hand word by word; the English is new.
+These are new collections of the `muqaddimah` reader (pack `ara`). The reader keeps its id and is now titled as an Arabic shelf, “Ibn Khaldūn, ʿAbd al-Laṭīf, Ibn ʿAbd al-Ḥakam”. Morphology comes from the *Muqaddimah*'s CAMeL Tools pipeline (`tools/annotate.py`), checked by hand word by word; the English is new.
 
 | Order | Work | Arabic | English | Size |
 |---|---|---|---|---|
 | 1 | **Done.** ʿAbd al-Laṭīf al-Baghdādī, *Kitāb al-Ifāda wa-l-iʿtibār* (c. 1204): Egypt's plants, animals and monuments, and the famine of 1200–1202, seen at first hand | Library of Arabic Literature edition, OpenITI `0650AH`, `0629CabdLatifBaghdadi.IfadaWaIctibar.LAL2021040601-ara2`, with numbered paragraphs | new, checked against de Sacy's French (1810). Mackintosh-Smith's *A Physician on the Nile* (NYU Press, 2021) is in copyright | 19,121 words |
-| 2 | Ibn ʿAbd al-Ḥakam, *Futūḥ Miṣr* (9th c.) | OpenITI `0275AH`, `0257IbnCabdHakam.FutuhMisr.Shamela0011404-ara1` (primary, cleaned) | new | about 92,500 words in all |
+| 2 | **First slice done.** Ibn ʿAbd al-Ḥakam, *Futūḥ Miṣr* (9th c.), from the preface to the end of the conquest | Cairo edition of 1995 after Torrey (1922), OpenITI `0275AH`, `0257IbnCabdHakam.FutuhMisr.Shamela0011404-ara1` | new, reviewed against the Arabic only: no free translation of these chapters was found | 26,261 words of about 92,500 |
 
 **How the Ifāda was built.** The whole book is in the reader, one row per numbered section of the edition, so Ifāda 1.4.58 is the edition's [1.4.58]. `corpora/muqaddimah/lib/lal.ts` reads the OpenITI file. The shelf's tools take a text id (`sources.ts` `TEXTS`), and each text keeps its data under `data/<text>/`; the Wiktionary extract is shared.
 
-**Futūḥ Miṣr:** the first slice runs from the author's preface to *ذكر فتح مصر*. It covers Egypt before Islam as the Arabic tradition told it: the Copts, Joseph and the Fayyum, Queen Dalūka and the temples, Nebuchadnezzar, the Romans and Persians, Alexandria. Then come the Prophet's letter to the Muqawqis and ʿAmr's conquest.
+**How the Futūḥ was built.** The reader has the book's first 24 sections (*dhikr*): Egypt before Islam as the Arabic tradition told it, the Prophet's letter to al-Muqawqis, ʿAmr's conquest, and the reports on whether Egypt was taken by treaty or by force. A section is a work and a row is a paragraph of the edition, mostly one report with its chain of transmitters; long paragraphs are cut into rows.
 
-The topography of Fustat (*al-khiṭaṭ*) and the later governors are a second slice. Before tagging, identify which printing the Shamela file reproduces (Torrey, 1922, or a later Cairo edition).
+`corpora/muqaddimah/lib/futuh.ts` reads the OpenITI file, which reproduces the Cairo edition of 1995 (Maktabat al-Thaqāfa al-Dīniyya). That edition builds on Torrey's of 1922.
+
+The topography of al-Fusṭāṭ (*al-khiṭaṭ*) and the later governors and judges are a second slice, from *ذكر الخطط* on.
 
 ## Wave 3 · Eduard Meyer, in the Altertum reader
 
