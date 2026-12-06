@@ -4,14 +4,14 @@
 
 ## Wave 2 · Arabic, beside the *Muqaddimah*
 
-These would be new collections of the `muqaddimah` reader (pack `ara`), whose site already lists collections. Morphology comes from the *Muqaddimah*'s CAMeL Tools pipeline (`tools/annotate.py`), checked by hand; the English is new.
-
-*First decision:* keep the reader id `muqaddimah`, or rename it for a wider Arabic shelf and redirect old addresses through `MOVED`.
+These are new collections of the `muqaddimah` reader (pack `ara`). The reader keeps its id and is now titled as an Arabic shelf, “Ibn Khaldūn and ʿAbd al-Laṭīf”. Morphology comes from the *Muqaddimah*'s CAMeL Tools pipeline (`tools/annotate.py`), checked by hand word by word; the English is new.
 
 | Order | Work | Arabic | English | Size |
 |---|---|---|---|---|
-| 1 | ʿAbd al-Laṭīf al-Baghdādī, *Kitāb al-Ifāda wa-l-iʿtibār* (c. 1204): Egypt's plants, animals and monuments, and the famine of 1200–1202, seen at first hand | Library of Arabic Literature edition, OpenITI `0650AH`, `0629CabdLatifBaghdadi.IfadaWaIctibar.LAL2021040601-ara2`, with numbered paragraphs | new; check against de Sacy's French (1810). Mackintosh-Smith's *A Physician on the Nile* (NYU Press, 2021) is in copyright | about 19,500 words |
+| 1 | **Done.** ʿAbd al-Laṭīf al-Baghdādī, *Kitāb al-Ifāda wa-l-iʿtibār* (c. 1204): Egypt's plants, animals and monuments, and the famine of 1200–1202, seen at first hand | Library of Arabic Literature edition, OpenITI `0650AH`, `0629CabdLatifBaghdadi.IfadaWaIctibar.LAL2021040601-ara2`, with numbered paragraphs | new, checked against de Sacy's French (1810). Mackintosh-Smith's *A Physician on the Nile* (NYU Press, 2021) is in copyright | 19,121 words |
 | 2 | Ibn ʿAbd al-Ḥakam, *Futūḥ Miṣr* (9th c.) | OpenITI `0275AH`, `0257IbnCabdHakam.FutuhMisr.Shamela0011404-ara1` (primary, cleaned) | new | about 92,500 words in all |
+
+**How the Ifāda was built.** The whole book is in the reader, one row per numbered section of the edition, so Ifāda 1.4.58 is the edition's [1.4.58]. `corpora/muqaddimah/lib/lal.ts` reads the OpenITI file. The shelf's tools take a text id (`sources.ts` `TEXTS`), and each text keeps its data under `data/<text>/`; the Wiktionary extract is shared.
 
 **Futūḥ Miṣr:** the first slice runs from the author's preface to *ذكر فتح مصر*. It covers Egypt before Islam as the Arabic tradition told it: the Copts, Joseph and the Fayyum, Queen Dalūka and the temples, Nebuchadnezzar, the Romans and Persians, Alexandria. Then come the Prophet's letter to the Muqawqis and ʿAmr's conquest.
 
