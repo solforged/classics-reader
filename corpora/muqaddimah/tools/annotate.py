@@ -84,7 +84,14 @@ ENC_LEMMA = {
 }
 ENC_LETTERS = {"3ms": 1, "3fs": 2, "3d": 3, "3mp": 2, "3fp": 2, "2ms": 1, "2fs": 1, "2d": 3, "2mp": 2, "2fp": 2, "1p": 2}
 ENC_PERSON = re.compile(r"^(\d)([mf]?)([sdp])$")
-ENC_SPECIAL = {"mA_rel": ("مَا", 2), "man_rel": ("مَنْ", 2), "mA_sub": ("مَا", 2)}
+# CAMeL's enclitic particles: lemma, letters written, default UPOS, features. ألّا is أن + لا, فيم is في + م(ا).
+ENC_SPECIAL = {
+    "mA_rel": ("مَا", 2, "SCONJ", {"PronType": "Rel"}),
+    "man_rel": ("مَنْ", 2, "PRON", {"PronType": "Rel"}),
+    "mA_sub": ("مَا", 2, "SCONJ", {}),
+    "lA_neg": ("لَا", 2, "PART", {"Polarity": "Neg"}),
+    "ma_interrog": ("مَا", 1, "PRON", {"PronType": "Int"}),
+}
 
 FLAGS = (
     "guessed",       # a word the database lacks that patches.py does not complete: CAMeL's guess is kept
@@ -184,7 +191,8 @@ def stem_feats(a, upos):
 def enclitic(a):
     """(lemma, feats) of the enclitic pronoun or relative particle."""
     if a["enc0"] in ENC_SPECIAL:
-        return ENC_SPECIAL[a["enc0"]][0], ({} if a["enc0"] == "mA_sub" else {"PronType": "Rel"})
+        lemma, _, _, feats = ENC_SPECIAL[a["enc0"]]
+        return lemma, dict(feats)
     code, kind = a["enc0"].rsplit("_", 1)
     match = ENC_PERSON.match(code)
     if not match or code not in ENC_LEMMA or kind not in ("poss", "pron", "dobj"):
@@ -354,7 +362,7 @@ def convert_token(token, sid, ctx):
             words.append(apply_fixes(word, sid, ctx))
         else:
             lemma, feats = enclitic(a)
-            default = "SCONJ" if a["enc0"] in ENC_SPECIAL and a["enc0"] != "man_rel" else "PRON"
+            default = ENC_SPECIAL[a["enc0"]][2] if a["enc0"] in ENC_SPECIAL else "PRON"
             words.append(Word(written, lemma, upos or default, feats, diac=plain_alif(piece)))
     for word in words:
         if word.unsure:

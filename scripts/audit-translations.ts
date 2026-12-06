@@ -703,7 +703,10 @@ export function verifyMuqaddimahNoteQuotes(
   return errors;
 }
 
-/** Audit the Arabic shelf's AI-assisted English & translator's notes, text by text (the Muqaddimah, the Ifāda). */
+/** The audit's name for each text of the Arabic shelf. */
+const ARABIC_TEXT_LABELS: Readonly<Record<(typeof TEXT_IDS)[number], string>> = { muqaddimah: "Muqaddimah", ifada: "Ifāda", futuh: "Futūḥ" };
+
+/** Audit the Arabic shelf's AI-assisted English & translator's notes, text by text. */
 async function auditMuqaddimah(): Promise<CheckResult> {
   const errors: string[] = [];
   let rows = 0;
@@ -712,7 +715,7 @@ async function auditMuqaddimah(): Promise<CheckResult> {
   let totalEnWords = 0;
 
   for (const text of TEXT_IDS) {
-    const label = text === "muqaddimah" ? "Muqaddimah" : "Ifāda";
+    const label = ARABIC_TEXT_LABELS[text];
     const unitsFile = await loadUnits(text);
     const arabicByPid = new Map<string, string>();
     const englishByPid = new Map<string, string>();
@@ -759,7 +762,7 @@ async function auditMuqaddimah(): Promise<CheckResult> {
   }
 
   return {
-    name: "Arabic shelf: Muqaddimah, Ifāda (AI-assisted English + notes)",
+    name: `Arabic shelf: ${TEXT_IDS.map((text) => ARABIC_TEXT_LABELS[text]).join(", ")} (AI-assisted English + notes)`,
     status: errors.length ? "fail" : "pass",
     detail: `${rows} rows (ar=${totalArWords.toLocaleString("en")}w, en=${totalEnWords.toLocaleString("en")}w, en/ar=${(totalEnWords / totalArWords).toFixed(2)}), ${noteCount} notes verified`,
     errors,

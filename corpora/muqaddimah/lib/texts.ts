@@ -5,6 +5,7 @@ import { cacheDir } from "../../../scripts/core/fetch";
 import { readPinned } from "../../../scripts/core/pins";
 import { TEXTS, type TextId } from "../sources";
 import { FIRST_LINE, LAST_LINE, parseOpenITI, type OitiWork } from "./openiti";
+import { FUTUH_LINES, parseFutuh } from "./futuh";
 import { parseLAL } from "./lal";
 
 /** .cache/sources/muqaddimah: what fetch.ts downloads and unpacks. */
@@ -17,9 +18,10 @@ export const DATA = join(import.meta.dir, "..", "data");
 export const textData = (text: TextId): string => join(DATA, text);
 
 /** The lines of the OpenITI file a text's works come from, where they are part of a larger file (units.json `lines`). */
-export const EXTENT: Readonly<Record<TextId, [number, number] | undefined>> = {
+export const EXTENT: Readonly<Record<TextId, readonly [number, number] | undefined>> = {
   muqaddimah: [FIRST_LINE, LAST_LINE],
   ifada: undefined,
+  futuh: FUTUH_LINES,
 };
 
 /** A text's works and rows, from its OpenITI file. */
@@ -29,6 +31,8 @@ export function parseText(text: TextId, markdown: string): OitiWork[] {
       return parseOpenITI(markdown);
     case "ifada":
       return parseLAL(markdown);
+    case "futuh":
+      return parseFutuh(markdown);
   }
 }
 

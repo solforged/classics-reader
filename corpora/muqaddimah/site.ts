@@ -1,9 +1,10 @@
-// The Arabic shelf (reader `muqaddimah`): two works of history and observation in Arabic, from OpenITI texts, with CAMeL
-// Tools' lemma, root and morphology, beside a new English translation, one row per Arabic paragraph or section. The
-// opening of Ibn Khaldūn's Muqaddima (the author's preface, the Introduction, the preface to Book One and the six
-// prefatory discussions of its first chapter), from Khalīl Shaḥāda's edition; and ʿAbd al-Laṭīf al-Baghdādī's Kitāb
-// al-Ifāda wa-l-iʿtibār, his account of Egypt in 1200–1202, whole, from Tim Mackintosh-Smith's edition. The Arabic reads
-// right to left (LanguagePack.dir), with the English in the left column, as in the Hebrew Bible edition.
+// The Arabic shelf (reader `muqaddimah`): three works of history and observation in Arabic, from OpenITI texts, with
+// CAMeL Tools' lemma, root and morphology, beside a new English translation, one row per Arabic paragraph or section.
+// The opening of Ibn Khaldūn's Muqaddima (the author's preface, the Introduction, the preface to Book One and the six
+// prefatory discussions of its first chapter), from Khalīl Shaḥāda's edition; ʿAbd al-Laṭīf al-Baghdādī's Kitāb
+// al-Ifāda wa-l-iʿtibār, his account of Egypt in 1200–1202, whole, from Tim Mackintosh-Smith's edition; and the first
+// part of Ibn ʿAbd al-Ḥakam's Futūḥ Miṣr, Egypt before Islam and its conquest, from the Cairo edition of 1995. The
+// Arabic reads right to left (LanguagePack.dir), with the English in the left column, as in the Hebrew Bible edition.
 //
 // Rows and outline. In the Muqaddimah a row is a paragraph of the edition, a verse passage or a heading (the work's
 // title and the sub-headings inside it), numbered in order within its work: Muq. Pr. 3 is the third row of the author's
@@ -13,12 +14,14 @@
 // text, a paragraph by its opening words (the CitationLevel's `list` with `opening`, which Genesis uses for chapters
 // that have no heading text). The outline's numbers are then the citations. In the Ifāda a row is a numbered section
 // of the edition, and its number is the row's: Ifāda 1.4.58 is the edition's [1.4.58] and the 58th row of chapter 1.4.
+// In the Futūḥ a work is one of the book's sections (dhikr) and a row one of its paragraphs, mostly a single report
+// with its chain of transmitters; a long paragraph is cut as the Muqaddimah's are.
 //
 // Citations. An abbreviation that carries its outer divisions is how the six discussions are cited: "Muq. 1.2" is
 // Book One's chapter 1, discussion 2, and src/lib/cite.ts continues it with a dot: Muq. 1.2.14 is that discussion's
 // fourteenth row. Muq. 1.0 is the Book One preface (which ends with the heading of chapter 1), Muq. Pr. the author's
 // preface and Muq. In. the Introduction; those two take a space, as Vsp 45 does. The Ifāda's chapters are cited by the
-// edition's numbers (Ifāda 2.2, its preface Ifāda 0).
+// edition's numbers (Ifāda 2.2, its preface Ifāda 0), and the Futūḥ's sections by their order (Futūḥ 22.14).
 import type { ReaderSite } from "../../src/sites/types";
 import { REVIEW_STATUS } from "./sources";
 
@@ -43,17 +46,26 @@ const IFADA_ARABIC = "Tim Mackintosh-Smith’s edition for the Library of Arabic
   `from the unique manuscript, quite possibly in the author’s hand (Bodleian Library, Arabic 960, Pococke 230), in the OpenITI text (CC BY-NC-SA 4.0). Morphology: CAMeL Tools 1.6.0, ${tagging}.`;
 const IFADA_ENGLISH = "A new translation made for this reader from the Arabic with AI assistance, reviewed by a second reader against the Arabic " +
   "and checked against Silvestre de Sacy’s French (Relation de l’Égypte, 1810). It is not a published translation.";
+const FUTUH_MERITS = "Preface and the Merits of Egypt";
+const FUTUH_BEFORE_ISLAM = "Egypt before Islam";
+const FUTUH_CONQUEST = "The Conquest";
+const FUTUH_ARABIC = "The Cairo edition (Maktabat al-Thaqāfa al-Dīniyya, 1995), which builds on Charles C. Torrey’s (Yale, 1922), " +
+  `in the OpenITI text from al-Maktaba al-Shāmila (CC BY-NC-SA 4.0). Morphology: CAMeL Tools 1.6.0, ${tagging}.`;
+const FUTUH_ENGLISH = "A new translation made for this reader from the Arabic with AI assistance, reviewed by a second reader against the Arabic. " +
+  "No earlier translation of these chapters was used. It is not a published translation.";
 
 export const site: ReaderSite = {
   id: "muqaddimah",
-  name: "Arabic: Ibn Khaldūn and ʿAbd al-Laṭīf",
+  name: "Arabic: Ibn Khaldūn, ʿAbd al-Laṭīf, Ibn ʿAbd al-Ḥakam",
   shortName: "Arabic",
-  eyebrow: "Ibn Khaldūn · ʿAbd al-Laṭīf al-Baghdādī",
-  lede: "Two Arabic works of history and observation, paragraph by paragraph, with a new English translation beside the " +
+  eyebrow: "Ibn Khaldūn · ʿAbd al-Laṭīf al-Baghdādī · Ibn ʿAbd al-Ḥakam",
+  lede: "Three Arabic works of history and observation, paragraph by paragraph, with a new English translation beside the " +
     "Arabic: the opening of Ibn Khaldūn’s <i>Muqaddimah</i> (1377), the author’s preface, the Introduction on the science " +
-    "of history, the preface to Book One and its six prefatory discussions; and the whole of ʿAbd al-Laṭīf al-Baghdādī’s " +
+    "of history, the preface to Book One and its six prefatory discussions; the whole of ʿAbd al-Laṭīf al-Baghdādī’s " +
     "<i>Kitāb al-Ifāda wa-l-iʿtibār</i> (1204), a physician’s account of Egypt’s plants, animals, monuments, buildings " +
-    "and foods, of the Nile, and of the famine and plague of 1200–1202. Click any Arabic word for its vocalized form, " +
+    "and foods, of the Nile, and of the famine and plague of 1200–1202; and the first part of Ibn ʿAbd al-Ḥakam’s " +
+    "<i>Futūḥ Miṣr</i> (9th century), Egypt before Islam and the Arab conquest, told in reports with their chains of " +
+    "transmitters. Click any Arabic word for its vocalized form, " +
     `lemma, root and grammar and the entries of Lane’s Lexicon and Wiktionary. The grammar is from CAMeL Tools, ${tagging}.`,
   credits: "Arabic text of the <i>Muqaddimah</i>: Khalīl Shaḥāda’s edition, revised by Suhayl Zakkār (Dār al-Fikr, Beirut, 1988), as typed for " +
     '<a href="https://shamela.ws/book/12320">al-Maktaba al-Shāmila</a> and published by the ' +
@@ -61,16 +73,20 @@ export const site: ReaderSite = {
     `<a href="https://doi.org/10.5281/zenodo.17767721">doi:10.5281/zenodo.17767721</a>), ${BY_NC_SA}. Arabic text of the ` +
     "<i>Ifāda</i>: Tim Mackintosh-Smith’s edition (Library of Arabic Literature, New York University Press, 2021) from the " +
     "unique manuscript, quite possibly in the author’s hand (Bodleian Library, Arabic 960, Pococke 230), as converted by the OpenITI project " +
-    `(<a href="https://github.com/OpenITI/0650AH">OpenITI/0650AH</a>), ${BY_NC_SA}. The reader’s Arabic ` +
+    `(<a href="https://github.com/OpenITI/0650AH">OpenITI/0650AH</a>), ${BY_NC_SA}. Arabic text of the <i>Futūḥ Miṣr</i>: the ` +
+    "Cairo edition (Maktabat al-Thaqāfa al-Dīniyya, 1415/1995), which builds on Charles C. Torrey’s (Yale University Press, 1922), " +
+    '<a href="https://shamela.ws/book/11404">al-Maktaba al-Shāmila</a>’s text as converted by the OpenITI project ' +
+    `(<a href="https://github.com/OpenITI/0275AH">OpenITI/0275AH</a>), ${BY_NC_SA}. The reader’s Arabic ` +
     "data is for non-commercial use only. Lemmas, roots and morphology: " +
     '<a href="https://github.com/CAMeL-Lab/camel_tools">CAMeL Tools</a> 1.6.0 (MIT), its BERT disambiguator over the ' +
     `calima-msa-r13 database (GPL-2), ${tagging}. Dictionaries: Lane’s <i>Arabic–English Lexicon</i>, ` +
     "“Text provided by Perseus Digital Library, with funding from The U.S. Department of Education and The Max Planck " +
     'Society”, as amended by <a href="https://github.com/laneslexicon/lexicon_xml">laneslexicon</a>; Wiktionary (via ' +
     `kaikki.org), ${BY_SA} and the GNU Free Documentation License. English: new translations made for this reader ` +
-    "from the Arabic with AI assistance and reviewed by a second reader against the Arabic; the <i>Muqaddimah</i> checked against de Slane’s French (1863–68), " +
+    "from the Arabic with AI assistance and reviewed by a second reader against the Arabic; the <i>Muqaddimah</i> also checked against de Slane’s French (1863–68), " +
     "consulted in the Classiques des sciences sociales transcription (Université du Québec à Chicoutimi), and the <i>Ifāda</i> " +
-    "against Silvestre de Sacy’s French (1810), consulted in the Internet Archive’s scan; neither is reproduced, and neither English is a published translation.",
+    "against Silvestre de Sacy’s French (1810), consulted in the Internet Archive’s scan; neither French translation is reproduced. " +
+    "None of the English is a published translation.",
   corpus: "the Arabic shelf",
   searchHint: `Vowel marks and tatweel in a query are ignored (the text itself has none): ${arabic("العَصَبِيَّة")} finds ` +
     `${arabic("العصبية")}. Hamza seats fold together (${arabic("أ إ آ")} = ${arabic("ا")}), and ${arabic("ى")} = ${arabic("ي")}, ` +
@@ -104,8 +120,20 @@ export const site: ReaderSite = {
       "and animals, the pyramids, the Sphinx and the ruins of Memphis (with a dissection of the skeletons of the famine " +
       "dead that corrected Galen), its houses, boats and foods; in its second the Nile and its rise, and a year-by-year " +
       "chronicle of 1200–1202. This reader gives the whole book, section by section.",
+  }, {
+    id: "futuh",
+    title: "The Conquest of Egypt",
+    subtitle: "Futūḥ Miṣr · Ibn ʿAbd al-Ḥakam",
+    intro: "Ibn ʿAbd al-Ḥakam (d. 871), of a family of Mālikī jurists in al-Fusṭāṭ, compiled the oldest surviving history " +
+      "of Islamic Egypt from the reports of the city’s own transmitters (Ibn Lahīʿa, al-Layth ibn Saʿd, Yazīd ibn Abī " +
+      "Ḥabīb and others), each with its chain. This reader gives the book’s first part: Egypt’s merits and its past " +
+      "before Islam as the Arabic tradition told it (the Copts, Abraham and Hagar, Joseph and the Fayyum, the Exodus, " +
+      "Queen Dalūka and her wall, Nebuchadnezzar, the Romans and the Persians, Alexandria), then the Prophet’s letter to " +
+      "al-Muqawqis, ʿAmr ibn al-ʿĀṣ’s conquest of 639–642, and the reports on whether Egypt was taken by treaty or by " +
+      "force. The topography of al-Fusṭāṭ and the later chapters are not included.",
   }],
-  groups: [PREFACE_AND_INTRODUCTION, CHAPTER_ONE, IFADA_PREFACE, IFADA_BOOK_ONE, IFADA_BOOK_TWO],
+  groups: [PREFACE_AND_INTRODUCTION, CHAPTER_ONE, IFADA_PREFACE, IFADA_BOOK_ONE, IFADA_BOOK_TWO, FUTUH_MERITS, FUTUH_BEFORE_ISLAM,
+    FUTUH_CONQUEST],
   works: [...[
     {
       slug: "preface",
@@ -300,6 +328,231 @@ export const site: ReaderSite = {
     // The edition's numbered sections, listed in the outline by their opening words: Ifāda 1.4.58 is [1.4.58].
     levels: [{ name: "Section", list: true, opening: true }],
     sources: { ar: IFADA_ARABIC, en: IFADA_ENGLISH },
+  })), ...[
+    {
+      slug: "futuh-1",
+      abbr: "Futūḥ 1",
+      title: "مقدمة ابن عبد الحكم",
+      english: "Ibn ʿAbd al-Ḥakam’s Preface",
+      summary: "The chain by which the book came down from its author to al-Silafī in Alexandria, and a report that " +
+        "the world was made in the shape of a bird, its peoples the head, wings and tail.",
+      group: FUTUH_MERITS,
+    },
+    {
+      slug: "futuh-2",
+      abbr: "Futūḥ 2",
+      title: "ذكر وصية رسول الله صلى الله عليه وسلم بالقبط",
+      english: "The Prophet’s Charge Concerning the Copts",
+      summary: "The Prophet’s sayings that the Copts be treated well, for the Arabs are bound to them by kinship and " +
+        "marriage: Hagar, mother of Ishmael, and Māriya, mother of the Prophet’s son Ibrāhīm, were Copts.",
+      group: FUTUH_MERITS,
+    },
+    {
+      slug: "futuh-3",
+      abbr: "Futūḥ 3",
+      title: "ذكر بعض فضائل مصر",
+      english: "Some of the Merits of Egypt",
+      summary: "The nobility of the Copts and the sorcerers who believed with Moses; Egypt as a likeness of Paradise, " +
+        "its gardens along the Nile under Pharaoh; and the canals dug by Joseph and by Hāmān.",
+      group: FUTUH_MERITS,
+    },
+    {
+      slug: "futuh-4",
+      abbr: "Futūḥ 4",
+      title: "ذكر نزول القبط بمصر وسكناهم بها",
+      english: "How the Copts Came to Egypt and Settled There",
+      summary: "Noah’s blessing and curse on his sons, and Miṣr son of Bayṣar son of Ham, for whom Noah prayed; how " +
+        "Bayṣar’s line settled Egypt, and Miṣr’s sons Qifṭ, Ashmin, Atrīb and Ṣā, who gave towns their names.",
+      group: FUTUH_BEFORE_ISLAM,
+    },
+    {
+      slug: "futuh-5",
+      abbr: "Futūḥ 5",
+      title: "ذكر دخول إبراهيم مصر",
+      english: "Abraham Comes to Egypt",
+      summary: "Abraham and Sarah at the court of the king of Egypt, whose hand withered when he reached for her; the " +
+        "gift of Hagar; and the ages and burials of Sarah and Hagar.",
+      group: FUTUH_BEFORE_ISLAM,
+    },
+    {
+      slug: "futuh-6",
+      abbr: "Futūḥ 6",
+      title: "ذكر ظفر العمالقة بمصر وأمر يوسف",
+      english: "The Amalekites Win Egypt, and the Story of Joseph",
+      summary: "The Amalekite kings who took Egypt, among them al-Rayyān ibn al-Walīd, the king of Joseph’s story; " +
+        "Joseph brought from prison and set over the land, and the years of hunger.",
+      group: FUTUH_BEFORE_ISLAM,
+    },
+    {
+      slug: "futuh-7",
+      abbr: "Futūḥ 7",
+      title: "ذكر استنباط الفيوم",
+      english: "The Making of the Fayyum",
+      summary: "How Joseph drained the marsh of the Fayyum and made it farmland in a thousand days, by canals and " +
+        "sluices, in two versions; and the first Nilometer, which he set up at Memphis.",
+      group: FUTUH_BEFORE_ISLAM,
+    },
+    {
+      slug: "futuh-8",
+      abbr: "Futūḥ 8",
+      title: "ذكر دخول أهل يوسف مصر ووفاة يعقوب ودفنه",
+      english: "Joseph’s Family Comes to Egypt; the Death and Burial of Jacob",
+      summary: "Jacob and his sons come to Egypt in al-Rayyān’s time; Jacob before Pharaoh; his death, embalming and " +
+        "burial at Hebron.",
+      group: FUTUH_BEFORE_ISLAM,
+    },
+    {
+      slug: "futuh-9",
+      abbr: "Futūḥ 9",
+      title: "ذكر وفاة يوسف",
+      english: "The Death of Joseph",
+      summary: "The kings after al-Rayyān, and Joseph’s burial in the Nile, his coffin moved from bank to bank " +
+        "because each side prospered while it lay there.",
+      group: FUTUH_BEFORE_ISLAM,
+    },
+    {
+      slug: "futuh-10",
+      abbr: "Futūḥ 10",
+      title: "ذكر ملوك مصر بعد زمان يوسف",
+      english: "The Kings of Egypt after Joseph’s Time",
+      summary: "The enslavement of the Children of Israel, and the reports on Moses’ Pharaoh: his origin and name, his " +
+        "four hundred years, his court, and Hāmān’s tower.",
+      group: FUTUH_BEFORE_ISLAM,
+    },
+    {
+      slug: "futuh-11",
+      abbr: "Futūḥ 11",
+      title: "ذكر حمل عظام يوسف إلى الشام",
+      english: "Joseph’s Bones Are Carried to Syria",
+      summary: "How Moses found Joseph’s grave, shown him by an old woman of the Children of Israel, and carried his " +
+        "bones out of Egypt as Joseph had charged.",
+      group: FUTUH_BEFORE_ISLAM,
+    },
+    {
+      slug: "futuh-12",
+      abbr: "Futūḥ 12",
+      title: "ذكر خروج بنى إسرائيل من مصر",
+      english: "The Children of Israel Leave Egypt",
+      summary: "The Exodus: Pharaoh’s pursuit, the dry road through the sea and its glosses, the drowning of Pharaoh " +
+        "and his host, and Og, whom Moses killed.",
+      group: FUTUH_BEFORE_ISLAM,
+    },
+    {
+      slug: "futuh-13",
+      abbr: "Futūḥ 13",
+      title: "ذكر الملكة دلوكة",
+      english: "Queen Dalūka",
+      summary: "With its men drowned with Pharaoh, Egypt makes the noblewoman Dalūka queen, and she rings the country " +
+        "with a wall, the Old Woman’s Wall.",
+      group: FUTUH_BEFORE_ISLAM,
+    },
+    {
+      slug: "futuh-14",
+      abbr: "Futūḥ 14",
+      title: "ذكر عمل البرابى",
+      english: "The Making of the Temples",
+      summary: "The sorceress Tadūra builds a temple at Memphis whose carved figures undo any army that comes " +
+        "against Egypt.",
+      group: FUTUH_BEFORE_ISLAM,
+    },
+    {
+      slug: "futuh-15",
+      abbr: "Futūḥ 15",
+      title: "ذكر ملوك مصر بعد العجوز دلوكة",
+      english: "The Kings of Egypt after the Old Woman Dalūka",
+      summary: "The line of kings after Dalūka, and the tale of the treasure a king of Egypt took from Jerusalem " +
+        "after Solomon’s death.",
+      group: FUTUH_BEFORE_ISLAM,
+    },
+    {
+      slug: "futuh-16",
+      abbr: "Futūḥ 16",
+      title: "ذكر دخول بخت نصر مصر",
+      english: "Nebuchadnezzar Enters Egypt",
+      summary: "Nebuchadnezzar demands the Israelites who fled to Egypt, invades, kills and lays the land waste; and " +
+        "later reports of Egypt’s old land rents and of digging for Pharaoh’s treasure.",
+      group: FUTUH_BEFORE_ISLAM,
+    },
+    {
+      slug: "futuh-17",
+      abbr: "Futūḥ 17",
+      title: "ذكر ظهور الروم وفارس على مصر",
+      english: "The Romans and the Persians Master Egypt",
+      summary: "Egypt pays tribute to the Romans, then falls to the Persians, who begin the fortress of Bāb al-Yūn; " +
+        "the Prophet’s Companions and the Qurʾān on the Roman defeat.",
+      group: FUTUH_BEFORE_ISLAM,
+    },
+    {
+      slug: "futuh-18",
+      abbr: "Futūḥ 18",
+      title: "ذكر انكشاف فارس عن الروم",
+      english: "The Persians Fall Back before the Romans",
+      summary: "Khosrow’s orders to kill his general Shahrbarāz, and Shahrbarāz’s secret meeting with Heraclius that " +
+        "turned the Persians back.",
+      group: FUTUH_BEFORE_ISLAM,
+    },
+    {
+      slug: "futuh-19",
+      abbr: "Futūḥ 19",
+      title: "ذكر بناء الاسكندرية",
+      english: "The Building of Alexandria",
+      summary: "Who built Alexandria: Alexander, called Dhū l-Qarnayn, or Shaddād ibn ʿĀd; the lighthouse, the " +
+        "white city of marble, its fortresses and districts; the pyramids; and the Qurʾān’s mentions of Egypt.",
+      group: FUTUH_BEFORE_ISLAM,
+    },
+    {
+      slug: "futuh-20",
+      abbr: "Futūḥ 20",
+      title: "ذكر كتاب رسول الله صلى الله عليه واله إلى المقوقس",
+      english: "The Prophet’s Letter to al-Muqawqis",
+      summary: "Ḥāṭib ibn Abī Baltaʿa carries the Prophet’s letter to al-Muqawqis, ruler of Egypt, who answers " +
+        "courteously and sends gifts: Māriya and her sister Sīrīn, the mule Duldul, the donkey Yaʿfūr, honey and cloth.",
+      group: FUTUH_CONQUEST,
+    },
+    {
+      slug: "futuh-21",
+      abbr: "Futūḥ 21",
+      title: "ذكر سبب دخول عمرو بن العاص مصر",
+      english: "Why ʿAmr ibn al-ʿĀṣ Entered Egypt",
+      summary: "ʿAmr ibn al-ʿĀṣ, as a merchant before Islam, saves a deacon of Alexandria and visits the city as his " +
+        "guest, where a ball tossed at a festival falls into his sleeve, the sign of a future ruler.",
+      group: FUTUH_CONQUEST,
+    },
+    {
+      slug: "futuh-22",
+      abbr: "Futūḥ 22",
+      title: "ذكر فتح مصر",
+      english: "The Conquest of Egypt",
+      summary: "ʿAmr’s march from Syria with ʿUmar’s leave, the fights at al-Faramā and Bilbays, the siege of the " +
+        "fortress of Babylon and al-Zubayr’s reinforcements, ʿUbāda ibn al-Ṣāmit before al-Muqawqis, the treaty, the " +
+        "siege and fall of Alexandria, and the captives of the villages that fought.",
+      group: FUTUH_CONQUEST,
+    },
+    {
+      slug: "futuh-23",
+      abbr: "Futūḥ 23",
+      title: "ذكر من قال إن مصر فتحت بصلح",
+      english: "Those Who Say Egypt Was Taken by Treaty",
+      summary: "The reports that Egypt was taken by treaty, on terms of tribute and land tax, with Alexandria the " +
+        "exception, and what that meant for the Copts’ land.",
+      group: FUTUH_CONQUEST,
+    },
+    {
+      slug: "futuh-24",
+      abbr: "Futūḥ 24",
+      title: "ذكر من قال فتحت مصر عنوة",
+      english: "Those Who Say Egypt Was Taken by Force",
+      summary: "The reports that Egypt was taken by force, without pact, and ʿUmar’s refusal to divide it among the " +
+        "conquerors; and the view that it was taken partly by treaty and partly by force.",
+      group: FUTUH_CONQUEST,
+    },
+  ].map((work) => ({
+    ...work,
+    collection: "futuh",
+    // A section's paragraphs, listed by their opening words; a paragraph cut in pieces opens with ¶ only once.
+    levels: [{ name: "Paragraph", list: true, opening: true }],
+    sources: { ar: FUTUH_ARABIC, en: FUTUH_ENGLISH },
+    paragraphMarks: true as const,
   }))],
   sourceNotes: {},
   notes: {
