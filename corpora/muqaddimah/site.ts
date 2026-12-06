@@ -267,6 +267,15 @@ export const site: ReaderSite = {
         "fish) and the field mice that the people of the countryside eat.",
       group: IFADA_BOOK_ONE,
     },
+    {
+      slug: "ifada-2-1",
+      abbr: "Ifāda 2.1",
+      title: "الفصل الأول في النيل وكيفية زياداته وإعطاء علل ذلك وقوانينه",
+      english: "Book Two, Chapter 1: The Nile and Its Rise",
+      summary: "When and why the Nile rises, the rains of the south that feed it, the Nilometer and the cubits of a " +
+        "sufficient flood, and the rules for forecasting the rise from the records of past years.",
+      group: IFADA_BOOK_TWO,
+    },
   ].map((work) => ({
     ...work,
     collection: "ifada",
