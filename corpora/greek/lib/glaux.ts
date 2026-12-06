@@ -24,12 +24,15 @@ export const crasis = (token: GlauxWord): boolean => token.form.endsWith("-");
 
 const MAX_TOKENS = 5;
 
-/** What the build knows of the differences between the printed words and GLAUx's tokens (annotation.ts). */
+/**
+ * What the build knows of the differences between the printed words and GLAUx's tokens (annotation.ts). A word's
+ * callbacks also take its index in the printed words, for differences that name one of several such words.
+ */
 export interface Differences {
   /** A printed word that GLAUx spells otherwise, which takes that one token. */
-  variant: (at: string, surface: string, token: GlauxWord) => boolean;
+  variant: (at: string, surface: string, token: GlauxWord, w: number) => boolean;
   /** A token for a printed word that GLAUx leaves out. */
-  missing?: (at: string, surface: string) => GlauxWord | undefined;
+  missing?: (at: string, surface: string, w: number) => GlauxWord | undefined;
   /** A token that stands for no printed word. */
   extra?: (token: GlauxWord) => boolean;
 }
@@ -43,16 +46,17 @@ export interface Differences {
 export function align(words: readonly { surface: string; at: string; deleted?: boolean; supplied?: boolean }[], tokens: readonly GlauxWord[],
   { variant, missing, extra }: Differences): AlignedWord[] {
   const real = tokens.filter((token) => /\p{L}/u.test(token.form) && !extra?.(token));
-  /** The run of tokens from `from` that spells the word, as [tokens, next], or undefined. */
-  const spell = ({ surface, at }: { surface: string; at: string }, from: number): [GlauxWord[], number] | undefined => {
+  /** The run of tokens from `from` that spells the `w`th word, as [tokens, next], or undefined. */
+  const spell = (w: number, from: number): [GlauxWord[], number] | undefined => {
+    const { surface, at } = words[w]!;
     const want = skeleton(surface);
     let spelled = "";
     for (let length = 1; length <= MAX_TOKENS && from + length <= real.length; length++) {
       spelled += spelling(real[from + length - 1]!);
       if (spelled === want) return [real.slice(from, from + length), from + length];
     }
-    if (real[from] && variant(at, surface, real[from]!)) return [[real[from]!], from + 1];
-    const added = missing?.(at, surface);
+    if (real[from] && variant(at, surface, real[from]!, w)) return [[real[from]!], from + 1];
+    const added = missing?.(at, surface, w);
     return added ? [[added], from] : undefined;
   };
   const aligned: AlignedWord[] = [];
@@ -66,7 +70,7 @@ export function align(words: readonly { surface: string; at: string; deleted?: b
       const run: AlignedWord[] = [];
       let at = next;
       for (let d = w; d <= end; d++) {
-        const found = spell(words[d]!, at);
+        const found = spell(d, at);
         if (!found) break;
         run.push({ surface: words[d]!.surface, tokens: found[0] });
         at = found[1];
@@ -77,9 +81,9 @@ export function align(words: readonly { surface: string; at: string; deleted?: b
       w = end;
       continue;
     }
-    const found = spell(word, next);
+    const found = spell(w, next);
     const next1 = words[w + 1];
-    if (!found && word.supplied && (!next1 || spell(next1, next))) {
+    if (!found && word.supplied && (!next1 || spell(w + 1, next))) {
       aligned.push({ surface: word.surface, tokens: [] });
       continue;
     }

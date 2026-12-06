@@ -12,7 +12,7 @@ import { esc } from "../../../scripts/core/html";
 export type Block<T> = { kind: "prose"; text: T } | { kind: "verse"; lines: T[] };
 
 export interface Section<T> {
-  /** The chapter's number, with a lowercase letter where the edition divides one ("121a"). */
+  /** The chapter's number, with a lowercase letter where the edition divides one ("121a"); "" in an edition of sections alone. */
   chapter: string;
   /** The section's number as the edition gives it ("0" or "pr" for Herodotus's preface). */
   section: string;
@@ -91,15 +91,18 @@ function withoutNotes(el: Node): string {
  * Every section of a work (a book, or an edition without books), in order, read by `read`, which fills a section's
  * blocks from one of its elements. A chapter the edition divides no further (a translation's) is one section, "1". A
  * book the edition divides into sections without chapters (Niese's Josephus) is cited by book and section: it is read
- * as one chapter, numbered as the book. A book's table of contents (Vogel's Diodorus, chapter "arg") is left out.
+ * as one chapter, numbered as the book. An edition divided into sections alone (Bernardakis's On Isis and Osiris) is
+ * cited by section: its sections belong to no chapter (""). A book's table of contents (Vogel's Diodorus, chapter
+ * "arg") is left out.
  */
 function sections<T>(work: Element, what: string,
   read: (el: Element, out: Section<T>, where: string) => void): Section<T>[] {
   const out: Section<T>[] = [];
   const chapters = divs(work, "chapter").filter((chapter) => chapter.getAttribute("n") !== "arg");
   for (const chapter of chapters.length || !divs(work, "section").length ? chapters : [work]) {
-    const c = (chapter.getAttribute("n") ?? "").toLowerCase();
-    if (!/^\d+[a-z]?$/u.test(c)) throw new Error(`${what}: chapter "${c}"`);
+    const whole = chapter === work && /^(edition|translation)$/u.test(work.getAttribute("type") ?? "");
+    const c = whole ? "" : (chapter.getAttribute("n") ?? "").toLowerCase();
+    if (!whole && !/^\d+[a-z]?$/u.test(c)) throw new Error(`${what}: chapter "${c}"`);
     const heads = children(chapter).filter(isElement).filter((child) => child.localName === "head");
     const heading = heads.length ? collapse(heads.map(withoutNotes).join(" ")) : undefined;
     const first = out.length;
@@ -119,7 +122,7 @@ function sections<T>(work: Element, what: string,
         throw new Error(`${what} ${c}: unexpected ${child.localName}`);
       }
       const section: Section<T> = { chapter: c, section: child.getAttribute("n") ?? "", paragraph: false, blocks: [], notes: [] };
-      read(child, section, `${what} ${c}.${section.section}`);
+      read(child, section, `${what} ${c ? `${c}.` : ""}${section.section}`);
       out.push(section);
     }
     if (heading && out[first]) out[first]!.heading = heading;
@@ -241,6 +244,7 @@ function walkGreek(root: Element, where: string, out: Section<Span[]>[],
       case "q":
       case "choice":
       case "corr":
+      case "term": // a foreign word glossed in the text: Plutarch's Egyptian ος, "many"
         return children(node).forEach((c) => walk(c, kind));
       case "add":
         return children(node).forEach((c) => walk(c, kind === "text" ? "supplied" : kind));
