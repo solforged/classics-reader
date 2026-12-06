@@ -276,6 +276,15 @@ export const site: ReaderSite = {
         "sufficient flood, and the rules for forecasting the rise from the records of past years.",
       group: IFADA_BOOK_TWO,
     },
+    {
+      slug: "ifada-2-2",
+      abbr: "Ifāda 2.2",
+      title: "الفصل الثاني في حوادث سنة سبع وتسعين وخمس مائة",
+      english: "Book Two, Chapter 2: The Events of the Year 597",
+      summary: "The year that began in October 1200 with a failed flood: dearth, flight from the countryside, plague, " +
+        "the eating of the dead and of children, and the counts of the dead that the author kept.",
+      group: IFADA_BOOK_TWO,
+    },
   ].map((work) => ({
     ...work,
     collection: "ifada",
