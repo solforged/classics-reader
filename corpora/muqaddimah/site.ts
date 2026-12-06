@@ -239,6 +239,16 @@ export const site: ReaderSite = {
         "the hippopotamus, the skink and the Nile’s fishes.",
       group: IFADA_BOOK_ONE,
     },
+    {
+      slug: "ifada-1-4",
+      abbr: "Ifāda 1.4",
+      title: "الفصل الرابع في اقتصاص ما شوهد من آثارها القديمة",
+      english: "Book One, Chapter 4: The Ancient Monuments",
+      summary: "The pyramids of Giza, their stones, measurements and inscriptions, and the sultan’s attempt to pull one " +
+        "down; the Sphinx and the art of its face; the ruins of Memphis and the green chapel; the temples of Alexandria " +
+        "and the column of the pillars; ancient tombs, mummies and the treasure-hunters who rob them.",
+      group: IFADA_BOOK_ONE,
+    },
   ].map((work) => ({
     ...work,
     collection: "ifada",
