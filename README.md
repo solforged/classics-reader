@@ -37,3 +37,5 @@ Each edition’s credits are in its `corpora/<id>/site.ts` (`credits`) and its p
 Production deploys publish packs to R2 and the app to Cloudflare Pages. The catalog is built from locally generated data, so generate data for every reader you want to publish. Use `--no-pack` to reuse a complete `dist/packs/` instead. Before uploading anything, the publisher compares against the catalog in the target R2 bucket and refuses to drop existing readers or works. Use `--allow-catalog-removals` only for intentional removals.
 
 Set the [Cloudflare and R2 credentials](scripts/deploy-cloudflare.ts) and run `bun run deploy:cloudflare`. Use `bun run deploy:cloudflare --stage-only` to build into `dist/cloudflare/` without credentials or uploads, or `--preview` with Pages credentials to deploy a preview without touching R2.
+
+Deploys also need the [sync database](docs/sync.md).

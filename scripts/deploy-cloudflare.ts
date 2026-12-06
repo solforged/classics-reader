@@ -1,6 +1,7 @@
 // Deploys the offline-first Glossa reader entirely to Cloudflare:
 // 1. Builds zstd wire packs (dist/packs/) and syncs them incrementally to Cloudflare R2 (packs.solforged.io).
-// 2. Builds the PWA shell (dist/app/) pointed at PACKS_URL, stages Cloudflare Pages `_headers`, and deploys to Pages.
+// 2. Builds the PWA shell (dist/app/) pointed at PACKS_URL, stages Cloudflare Pages `_headers`, applies the sync
+//    database's D1 migrations (server/migrations/), and deploys the shell with its Functions (functions/) to Pages.
 //
 // Usage:
 //   bun run deploy:cloudflare              pack, publish packs to R2, build shell, deploy to Cloudflare Pages (prod)
@@ -12,7 +13,7 @@
 //   bun run deploy:cloudflare --allow-catalog-removals   allow intentional removal of live readers or works
 //
 // Environment:
-//   CLOUDFLARE_API_TOKEN  Cloudflare API token with Account -> Cloudflare Pages: Edit
+//   CLOUDFLARE_API_TOKEN  Cloudflare API token with Account -> Cloudflare Pages: Edit and D1: Edit
 //   CLOUDFLARE_ACCOUNT_ID Cloudflare account ID (falls back to R2_ACCOUNT_ID)
 //   CF_PAGES_PROJECT      Cloudflare Pages project name (default: "classics-reader")
 //   PACKS_URL             public R2 base URL (default: "https://packs.solforged.io/")
@@ -39,6 +40,11 @@ const allowCatalogRemovals = args.has("--allow-catalog-removals");
 const project = process.env.CF_PAGES_PROJECT ?? "classics-reader";
 const packsUrl = process.env.PACKS_URL ?? "https://packs.solforged.io/";
 const accountId = (process.env.CLOUDFLARE_ACCOUNT_ID ?? process.env.R2_ACCOUNT_ID ?? "").trim();
+
+// Pages binds the sync D1 named in wrangler.toml; fail before uploading packs while it still names the local one.
+if (!stageOnly && /^database_id = "local-only"$/m.test(await Bun.file(join(ROOT, "wrangler.toml")).text())) {
+  throw new Error("Create the sync database first: see docs/sync.md (wrangler.toml still has database_id = \"local-only\").");
+}
 
 const HEADERS_FILE = [
   "/assets/*",
@@ -113,6 +119,13 @@ if (stageOnly) process.exit(0);
 const apiToken = (process.env.CLOUDFLARE_API_TOKEN ?? process.env.CF_API_TOKEN ?? "").trim();
 if (!apiToken || !accountId) {
   throw new Error("CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (or R2_ACCOUNT_ID) are required to deploy to Cloudflare Pages.");
+}
+
+if (!preview) {
+  await run(["bunx", "--bun", "wrangler", "d1", "migrations", "apply", "classics-reader-sync", "--remote"], {
+    CLOUDFLARE_API_TOKEN: apiToken,
+    CLOUDFLARE_ACCOUNT_ID: accountId,
+  });
 }
 
 const wranglerCmd = [
