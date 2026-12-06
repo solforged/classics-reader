@@ -11,7 +11,7 @@ import { AnalysisTable } from "../../../scripts/core/analyses";
 import type { Piece, Row, SourceUnit, TextUnit, Work } from "../../../scripts/core/types";
 import { cached, type CollectionBuild } from "../common";
 import { editConsolation, type EditedSection } from "./edition";
-import { readConllu, type Sentence, type Token } from "./lib/conllu";
+import { readConllu, type Sentence, type Token } from "../lib/conllu";
 import { boethius } from "./site";
 import { ANNOTATION_SHA, GUTENBERG } from "./sources";
 

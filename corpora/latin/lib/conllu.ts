@@ -1,8 +1,7 @@
-// Reads the Consolation's CoNLL-U (data/conllu/): LASLA's columns and conventions, with punctuation and the Greek
-// words as tokens of their own so that the tokens rebuild each sentence's text. A paragraph opens with "# newpar";
-// a range row joins a written token's words (querimoniamque = querimoniam + que); MISC holds SpaceAfter=No and
-// LASLA's homograph number (LASLAVariant).
-import type { LaslaWord } from "../../../../packs/lat/build/lasla";
+// Reviewed Latin CoNLL-U. Punctuation is a token so the parser can reconstruct and check every printed passage.
+// "# newpar" starts a paragraph; a range row joins a written token’s words (querimoniamque = querimoniam + que).
+// MISC holds SpaceAfter=No and, where known, LASLA’s homograph number (LASLAVariant).
+import type { LaslaWord } from "../../../packs/lat/build/lasla";
 
 export interface Token {
   form: string;
