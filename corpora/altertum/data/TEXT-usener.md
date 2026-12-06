@@ -3,7 +3,7 @@
 Hermann Usener, *Götternamen: Versuch einer Lehre von der religiösen Begriffsbildung* (Bonn: Friedrich Cohen, 1896),
 the first edition, from the Harvard copy that Google scanned: Internet Archive item
 [`gtternamenversu01usengoog`](https://archive.org/details/gtternamenversu01usengoog). The book is in the public domain.
-So far the text covers the preface (pp. V–VII), the motto (p. 2) and sections 1–20 (pp. 3–349). [TEXT.md](TEXT.md)
+The text covers the whole book: the preface (pp. V–VII), the motto (p. 2) and sections 1–22 (pp. 3–375). [TEXT.md](TEXT.md)
 describes the reader's other texts.
 
 1. Page images: `https://archive.org/download/gtternamenversu01usengoog/page/n<leaf>.jpg` (3104 × 4996). Printed page
@@ -27,8 +27,8 @@ describes the reader's other texts.
    *uo*, *ż* for *ž*). Where the printer spells a name differently in two places, both spellings are kept.
 9. A row is the part of a paragraph on one page, cited page.part. A sentence running over a page break stays on the
    page it begins on.
-10. Each entry of the alphabetical lists (the Lithuanian and Latvian gods, pp. 85–109; the saints, pp. 118–121) is a
-    paragraph of its own. Two-column pages are read left column first.
+10. Each entry of the lists (the Lithuanian and Latvian gods, pp. 85–109; the saints, pp. 118–121; the elements of
+    Greek names, pp. 352–354) is a paragraph of its own. Two-column pages are read left column first.
 11. Usener numbers his footnotes through each section. A note's id is its page and its number there (`*` for the
     asterisk note on p. 288); a note that runs onto the next page is joined to its beginning.
 12. Sections 8–12 print no heading; theirs take the wording of the table of contents, which also sets the group heading
@@ -86,3 +86,9 @@ describes the reader's other texts.
 | 326 | *υίός* (no breathing) | *υἱός* |
 | 332 | *‘reine‘* (an opening quote closing the quotation) | *‘reine’* |
 | 345 n. 34 | *us.* | *usw.* |
+| 352 | *anweudung* (a turned n) | *anwendung* |
+| 352 | *Ἀσληπιάδης* | *Ἀσκληπιάδης* |
+| 353 | *Διονυσόδοτυς* | *Διονυσόδοτος* |
+| 356 | *Das der vorname Mamercus … abgeleitet ist* | *Dass der vorname …* |
+| 368 | *uud* (a turned n) | *und* |
+| 369 | *unterorduung* (a turned n) | *unterordnung* |

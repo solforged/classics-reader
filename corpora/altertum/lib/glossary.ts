@@ -16709,7 +16709,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Cultusgott",
     pos: "noun",
-    gloss: "cult god: a god formed out of the ritual itself, embodying an act or requirement of worship (here Hesychos, who brings the holy silence at sacrifice)",
+    gloss: "cult god: a god who receives worship in a cult; also a god formed out of the ritual itself, embodying an act or requirement of worship (Hesychos, who brings the holy silence at sacrifice)",
   },
   {
     head: "Cultusgenossenschaft",
@@ -31609,5 +31609,1453 @@ export const GLOSSARY: readonly GlossaryItem[] = [
     head: "Olympien",
     pos: "proper noun, plural",
     gloss: "the Olympic Games; Zeus’ sanctuary at Olympia",
+  },
+  // Usener §§21–22: gods, persons and places
+  {
+    head: "Platäer",
+    pos: "proper noun",
+    gloss: "a Plataean, citizen of Plataia in Boeotia; Usener cites the Plataean Hipparmodoros in Lysias",
+  },
+  {
+    head: "Liber",
+    pos: "proper noun",
+    gloss: "Liber (Liber Pater), Roman god of wine and growth, partner of Libera, identified with Dionysos; from him Usener derives the family name Liberius (Latin liber also means ‘book’)",
+  },
+  {
+    head: "Nerio",
+    pos: "proper noun",
+    gloss: "Nerio, old Roman and Sabine goddess (‘strength’), consort of Mars; Usener derives the family names Nerius, Neratius and Neronius from her",
+  },
+  {
+    head: "Kodridengeschlecht",
+    pos: "noun",
+    gloss: "the clan of the Kodrids, descendants of the Athenian king Kodros; Usener cites the Kodrid twin brothers Phobos and Blepsos",
+  },
+  {
+    head: "Odessos",
+    pos: "proper noun",
+    gloss: "Odessos, Greek colony on the Thracian coast of the Black Sea (modern Varna), whose inscriptions Usener cites for theophoric names",
+  },
+  {
+    head: "Stageira",
+    pos: "proper noun",
+    gloss: "Stageira, town in Chalkidike, birthplace of Aristotle, whose family of Asklepiadai traced itself to Machaon",
+  },
+  {
+    head: "Mamers",
+    pos: "proper noun",
+    gloss: "Mamers, the Oscan name of Mars, from which the Roman first name Mamercus and the family name Mamercius derive",
+  },
+  {
+    head: "Polyxenos",
+    pos: "proper noun",
+    gloss: "Polyxenos, ‘host of many’, a name of Hades; also the Elean king with whom the Teleboans hid the cattle stolen from Elektryon",
+  },
+  {
+    head: "Luctus",
+    pos: "proper noun",
+    gloss: "Luctus, Latin ‘Grief, Mourning’ personified, among the shades at the entrance of the underworld in Vergil (Aeneid VI) and Seneca",
+  },
+  {
+    head: "Euporia",
+    pos: "proper noun",
+    gloss: "Euporia, Greek ‘plenty, abundance’ as a deity, known as an epithet of Artemis on Rhodes and of Belela at the Peiraieus",
+  },
+  {
+    head: "Alkibiades",
+    pos: "proper noun",
+    gloss: "Alkibiades, Athenian statesman and general; Thukydides (VIII 6) notes that his family’s name came from Spartan guest-friends",
+  },
+  {
+    head: "Triphis",
+    pos: "proper noun",
+    gloss: "Triphis, an Egyptian goddess, worshipped at Athribis; the Greek name Triphiodoros means ‘gift of Triphis’",
+  },
+  {
+    head: "Amphios",
+    pos: "proper noun",
+    gloss: "Amphios or Amphis, a Greek god who in Usener’s view grew into Amphion and Amphiaraos and lived on in Boeotian cult, as names such as Amphikles show",
+  },
+  {
+    head: "Lysios",
+    pos: "proper noun",
+    gloss: "Lysios, ‘the releaser’, known as an epithet of Dionysos; Usener infers an independent cult of him from names such as Lysagoras",
+  },
+  {
+    head: "Nikomedeia",
+    pos: "proper noun",
+    gloss: "Nikomedeia, chief city of Bithynia on the Sea of Marmara (modern İzmit)",
+  },
+  {
+    head: "Manius",
+    pos: "proper noun",
+    gloss: "Manius, a Roman first name, which Varro connected with birth in the morning (mane) and Usener derives from a god",
+  },
+  {
+    head: "Festus",
+    pos: "proper noun",
+    gloss: "Sextus Pompeius Festus, Roman grammarian (2nd century AD), whose lexicon epitomises Verrius Flaccus; he linked the Aurelii with the sun (ausel)",
+  },
+  {
+    head: "Larentia",
+    pos: "proper noun",
+    gloss: "Acca Larentia, Roman goddess honoured at the Larentalia, in legend the nurse of Romulus and Remus",
+  },
+  {
+    head: "Accauus",
+    pos: "proper noun",
+    gloss: "Accavus, a Roman family name that Usener tentatively derives from Acca Larentia",
+  },
+  {
+    head: "Annaeus",
+    pos: "proper noun",
+    gloss: "Annaeus, a Roman family name (that of the Senecas), cited by Usener beside Annius, Annavus and Annaus as a parallel formation",
+  },
+  {
+    head: "Aius",
+    pos: "proper noun",
+    gloss: "Aius Locutius, the ‘speaking voice’ honoured as a Roman god after it warned of the Gauls’ approach",
+  },
+  {
+    head: "Aiedius",
+    pos: "proper noun",
+    gloss: "Aiedius, a Roman family name that Usener derives from Aius Locutius",
+  },
+  {
+    head: "Cerrinius",
+    pos: "proper noun",
+    gloss: "Cerrinius, a Roman (Oscan) family name that Usener derives from the old Italic creator god Cerus",
+  },
+  {
+    head: "Fidius",
+    pos: "proper noun",
+    gloss: "Dius Fidius, Roman god of good faith and oaths, identified with Semo Sancus (Umbrian Fisus)",
+  },
+  {
+    head: "Fistius",
+    pos: "proper noun",
+    gloss: "Fistius, a Roman family name that Usener derives from Fisus or Fidius",
+  },
+  {
+    head: "Herennius",
+    pos: "proper noun",
+    gloss: "Herennius, a Roman (Oscan) family name that Usener derives from the Oscan goddess Herentatis, equated with Venus",
+  },
+  {
+    head: "Lartius",
+    pos: "proper noun",
+    gloss: "Lartius, a Roman family name that Usener derives from the Lar",
+  },
+  {
+    head: "Laronius",
+    pos: "proper noun",
+    gloss: "Laronius, a Roman family name that Usener derives from the Lar",
+  },
+  {
+    head: "Mares",
+    pos: "proper noun",
+    gloss: "Mares, in Italian legend (Aelian) the first of the Ausonians, half man and half horse; Usener derives Marius and Marullus from him",
+  },
+  {
+    head: "Neratius",
+    pos: "proper noun",
+    gloss: "Neratius, a Roman family name that Usener derives from the goddess Nerio",
+  },
+  {
+    head: "Opsius",
+    pos: "proper noun",
+    gloss: "Opsius, a Roman family name that Usener derives from the goddess Ops",
+  },
+  {
+    head: "Vacuna",
+    pos: "proper noun",
+    gloss: "Vacuna, a Sabine goddess, from whom Usener derives the family names Voconius and Vocullius",
+  },
+  {
+    head: "Venerius",
+    pos: "proper noun",
+    gloss: "Venerius, a Roman name derived from Venus",
+  },
+  {
+    head: "Vesunius",
+    pos: "proper noun",
+    gloss: "Vesunius, a Roman family name derived from the Umbrian goddess Vesuna",
+  },
+  {
+    head: "Vestia",
+    pos: "proper noun",
+    gloss: "Vestia, a Latin woman’s first name, derived from Vesta",
+  },
+  {
+    head: "Vitellius",
+    pos: "proper noun",
+    gloss: "Vitellius, a Roman family name that Usener derives from the goddess Vitula or Vitellia",
+  },
+  {
+    head: "Alfius",
+    pos: "proper noun",
+    gloss: "Alfius, a Roman family name that Usener, after A. Kuhn’s comparison of elves with the Vedic Ṛbhus, connects with elf-like beings",
+  },
+  {
+    head: "Alfenius",
+    pos: "proper noun",
+    gloss: "Alfenius, a Roman family name that Usener, after A. Kuhn’s comparison of elves with the Vedic Ṛbhus, connects with elf-like beings",
+  },
+  {
+    head: "Fonteius",
+    pos: "proper noun",
+    gloss: "Fonteius, a Roman family name derived from a sacred spring (fons)",
+  },
+  {
+    head: "Ceruii",
+    pos: "proper noun",
+    gloss: "the Cervii, a Roman family named after the sacred animal cervus, ‘stag’",
+  },
+  {
+    head: "Suillii",
+    pos: "proper noun",
+    gloss: "the Suillii, a Roman family named after the sacred animal sus, ‘swine’",
+  },
+  {
+    head: "Vlpii",
+    pos: "proper noun",
+    gloss: "the Ulpii, a Roman family (that of Trajan), whose name J. Grimm derived from lupus, ‘wolf’",
+  },
+  {
+    head: "Brauron",
+    pos: "proper noun",
+    gloss: "Brauron, place in eastern Attica with a sanctuary of Artemis, whose consecrated girls were called Arktoi, ‘bears’",
+  },
+  {
+    head: "Olbe",
+    pos: "proper noun",
+    gloss: "Olbe (Olba), city of Cilicia with a sanctuary of Zeus, said to have been founded by Aias son of Teukros; its priests were mostly named Teukros or Aias",
+  },
+  {
+    head: "Ithyphallos",
+    pos: "proper noun",
+    gloss: "Ithyphallos, the phallic daimon after whom an Athenian brotherhood called itself Ithyphalloi (Demosthenes 54)",
+  },
+  {
+    head: "Hirpini",
+    pos: "proper noun",
+    gloss: "the Hirpini, a Samnite people whose name antiquity derived from the sacred hirpus (Usener: he-goat, not wolf)",
+  },
+  {
+    head: "Lysandria",
+    pos: "proper noun",
+    gloss: "Lysandria, the name the Samians gave their festival of Hera (Heraia) in honour of Lysander (Plutarch, Lysander 18)",
+  },
+  {
+    head: "Metrodoros",
+    pos: "proper noun",
+    gloss: "Metrodoros, ‘gift of the Mother (of the gods)’, a Greek personal name",
+  },
+  {
+    head: "Tichiussa",
+    pos: "proper noun",
+    gloss: "Teichiussa, a small town in the territory of Miletus in Ionia",
+  },
+  {
+    head: "Peleus",
+    pos: "proper noun",
+    gloss: "Peleus, Greek hero, father of Achilles, whose wedding with Thetis the gods attended",
+  },
+  {
+    head: "Hemere",
+    pos: "proper noun",
+    gloss: "Hemera, ‘Day’ personified, among the early abstractions of Hesiod’s Theogony",
+  },
+  {
+    head: "Claudius",
+    pos: "proper noun",
+    gloss: "Claudius, a Roman family name; here the poet Claudius Claudianus (about 400 AD), born in Alexandria",
+  },
+  {
+    head: "Gades",
+    pos: "proper noun",
+    gloss: "Gades, Phoenician city in southern Spain (modern Cádiz), which had an altar to Old Age",
+  },
+  {
+    head: "Philodemos",
+    pos: "proper noun",
+    gloss: "Philodemos of Gadara, Epicurean philosopher (1st century BC), whose work On Piety survives in Herculaneum papyri",
+  },
+  {
+    head: "Thanatos",
+    pos: "proper noun",
+    gloss: "Thanatos, Greek Death personified, a male god",
+  },
+  {
+    head: "Perenna",
+    pos: "proper noun",
+    gloss: "Anna Perenna, Roman goddess of the circling year, whose festival fell on the Ides of March",
+  },
+  {
+    head: "Belela",
+    pos: "proper noun",
+    gloss: "Belela, a goddess of a Syrian cult at the Peiraieus, worshipped as Belela Euporia",
+  },
+  {
+    head: "Ardea",
+    pos: "proper noun",
+    gloss: "Ardea, ancient town of the Rutuli in Latium, where the birth goddess Natio was worshipped",
+  },
+  {
+    head: "Vegetius",
+    pos: "proper noun",
+    gloss: "Vegetius, late Roman writer on warfare (Epitoma rei militaris), cited for words such as caesa and subsessa",
+  },
+  {
+    head: "Sallustius",
+    pos: "proper noun",
+    gloss: "Sallustius: Sallust (Gaius Sallustius Crispus), Roman historian; also the 4th-century Neoplatonist author of the booklet On the Gods and the World",
+  },
+  {
+    head: "Senectus",
+    pos: "proper noun",
+    gloss: "Latin: Old Age personified, among the figures at the entrance of the underworld in the Aeneid (VI 274 ff.) and in Seneca’s Hercules; the Greek Geras of the Theogony",
+  },
+  {
+    head: "Fames",
+    pos: "proper noun",
+    gloss: "Latin: Hunger personified, feminine in Latin (Greek Limos is masculine), one of the figures at the entrance of the underworld in the Aeneid (VI 276)",
+  },
+  {
+    head: "Metus",
+    pos: "proper noun",
+    gloss: "Latin: Fear personified, one of the figures at the entrance of the underworld in the Aeneid and in Seneca’s Hercules",
+  },
+  {
+    head: "Egestas",
+    pos: "proper noun",
+    gloss: "Latin: Want, Poverty personified, one of the figures at the entrance of the underworld in the Aeneid (VI 276)",
+  },
+  {
+    head: "Pauor",
+    pos: "proper noun",
+    gloss: "Latin (Pavor): Fright, Panic personified, named with Metus in Seneca’s Hercules",
+  },
+  {
+    head: "Mors",
+    pos: "proper noun",
+    gloss: "Latin: Death personified, feminine in Latin as against the masculine Greek Thanatos",
+  },
+  {
+    head: "Bakchos",
+    pos: "proper noun",
+    gloss: "Bakchos (Bacchus), name of Dionysos; his servants are called Bakchoi and Bakchai",
+  },
+  {
+    head: "Aglaos",
+    pos: "proper noun",
+    gloss: "Greek ‘the bright one’, a male god beside Aglaïa, otherwise unknown, inferred by Usener from personal names such as Aglaodoros and Aglaonikos",
+  },
+  {
+    head: "Statorius",
+    pos: "proper noun",
+    gloss: "Latin gentile name, derived by Usener from Iuppiter Stator",
+  },
+  {
+    head: "Stator",
+    pos: "proper noun",
+    gloss: "Latin ‘the stayer’, epithet of Iuppiter (Iuppiter Stator), from whom Usener derives the gentile name Statorius",
+  },
+  {
+    head: "Teleboer",
+    pos: "proper noun, plural",
+    gloss: "the Teleboans, people of the Taphian islands off Akarnania, who carried off the cattle of Elektryon and left them with the Elean king Polyxenos",
+  },
+  {
+    head: "Lakonier",
+    pos: "proper noun",
+    gloss: "Laconian, a man of Laconia (Sparta); here the Spartan in Aristophanes’ Lysistrata",
+  },
+  {
+    head: "Selinuntier",
+    pos: "proper noun, plural",
+    gloss: "the Selinuntians, people of Selinus in Sicily, whose old inscription of vows made before a war names Phobos first after Zeus",
+  },
+  {
+    head: "Abai",
+    pos: "proper noun",
+    gloss: "Abai, town in Phokis with a renowned temple and oracle of Apollon Abaios",
+  },
+  {
+    head: "Orthanes",
+    pos: "proper noun",
+    gloss: "Orthanes, an Attic ithyphallic daimon of the Priapos kind, named by Usener with Dionysos Orthos",
+  },
+  {
+    head: "Romodorus",
+    pos: "proper noun",
+    gloss: "Romodorus, ‘gift of Roma’, the name of the consul of AD 403 (otherwise known only in corrupt form) as a city-Roman inscription gives it; evidence of the Greek cult of dea Roma",
+  },
+  {
+    head: "Lucceius",
+    pos: "proper noun",
+    gloss: "Latin gentile name, cited beside the praenomen Lucius, which also served as a family name",
+  },
+  {
+    head: "Iunii",
+    pos: "proper noun, plural",
+    gloss: "the Iunii, Roman gens, taken by Usener as servants of Iuna (Juno)",
+  },
+  {
+    head: "Accius",
+    pos: "proper noun",
+    gloss: "Latin gentile name, derived by Usener from Acca Larentia",
+  },
+  {
+    head: "Accaus",
+    pos: "proper noun",
+    gloss: "Latin gentile name, perhaps derived from Acca Larentia (formed like Annaus)",
+  },
+  {
+    head: "Annauus",
+    pos: "proper noun",
+    gloss: "Latin gentile name (Annavus), a form beside Annius, Annaeus and Annaus, cited as the model for Accauus",
+  },
+  {
+    head: "Locutius",
+    pos: "proper noun",
+    gloss: "Latin ‘the speaker’, in Aius Locutius, the divine voice that warned Rome of the coming of the Gauls; Usener derives from it the gentile names Aiadius, Aiedius, Aianius",
+  },
+  {
+    head: "Aianius",
+    pos: "proper noun",
+    gloss: "Latin gentile name, derived by Usener from Aius Locutius",
+  },
+  {
+    head: "Feronia",
+    pos: "proper noun",
+    gloss: "Feronia, Italic goddess with sanctuaries at Lucus Feroniae and Tarracina; source of the gentile name Feronius",
+  },
+  {
+    head: "Fisus",
+    pos: "proper noun",
+    gloss: "Fisus, Umbrian god of the Iguvine Tables (Fisus or Fisovius Sancius), akin to Dius Fidius; source of the gentile names Fisius and Fistius",
+  },
+  {
+    head: "Florius",
+    pos: "proper noun",
+    gloss: "Latin gentile name, derived by Usener from the goddess Flora",
+  },
+  {
+    head: "Herennuleius",
+    pos: "proper noun",
+    gloss: "Latin gentile name, derived with Herennius from the Oscan goddess Herentatis",
+  },
+  {
+    head: "Lartidius",
+    pos: "proper noun",
+    gloss: "Latin gentile name, derived by Usener from Lar",
+  },
+  {
+    head: "Liberius",
+    pos: "proper noun",
+    gloss: "Latin gentile name, derived by Usener from the god Liber",
+  },
+  {
+    head: "Marullus",
+    pos: "proper noun",
+    gloss: "Roman name, derived by Usener with Marius from the Samnite horse-man Mares",
+  },
+  {
+    head: "Neronius",
+    pos: "proper noun",
+    gloss: "Latin gentile name, derived by Usener from the goddess Nerio",
+  },
+  {
+    head: "Voconius",
+    pos: "proper noun",
+    gloss: "Latin gentile name, derived by Usener from the Sabine goddess Vacuna",
+  },
+  {
+    head: "Vesuna",
+    pos: "proper noun",
+    gloss: "Vesuna, Umbrian and Marsian goddess named in the Iguvine Tables; source of the gentile names Vesonius and Vesunius",
+  },
+  {
+    head: "Vestinius",
+    pos: "proper noun",
+    gloss: "Latin gentile name, derived by Usener from Vesta",
+  },
+  {
+    head: "Vitula",
+    pos: "proper noun",
+    gloss: "Vitula, Roman goddess of rejoicing and victory; with Vitellia the source of the gentile name Vitellius",
+  },
+  {
+    head: "Saturnius",
+    pos: "proper noun",
+    gloss: "Latin gentile name, plainly derived from Saturnus",
+  },
+  {
+    head: "Alfidius",
+    pos: "proper noun",
+    gloss: "Latin gentile name, set with Alfius, Alfenus and Alfenius beside Kuhn’s comparison of the elves with the Vedic Ṛbhus",
+  },
+  {
+    head: "Fulmonius",
+    pos: "proper noun",
+    gloss: "Latin gentile name, named after the lightning (fulmen)",
+  },
+  {
+    head: "Porcii",
+    pos: "proper noun, plural",
+    gloss: "the Porcii, Roman gens, named after the pig (porcus) as a sacred animal",
+  },
+  {
+    head: "Suellii",
+    pos: "proper noun, plural",
+    gloss: "the Suellii, Roman gens, named like the Suillii after the swine (sus) as a sacred animal",
+  },
+  {
+    head: "Kybebe",
+    pos: "proper noun",
+    gloss: "Kybebe, Phrygian and Lydian name of the Mother of the Gods (Kybele); one possessed by her was called kybebos",
+  },
+  {
+    head: "Sabini",
+    pos: "proper noun, plural",
+    gloss: "Latin: the Sabines, an Italic people whose name Usener derives from a god (with Samnites)",
+  },
+  {
+    head: "Apollo",
+    pos: "proper noun",
+    gloss: "Latin form of Apollon, to whom Usener relates the name of the Apuli",
+  },
+  {
+    head: "Picentes",
+    pos: "proper noun, plural",
+    gloss: "Latin: the Picentes, people of Picenum, whose name antiquity derived from the prophetic woodpecker (picus)",
+  },
+  {
+    head: "Lysander",
+    pos: "proper noun",
+    gloss: "Lysander (Lysandros), the Spartan admiral, in whose honour Samos renamed its Heraia the Lysandreia (Plutarch, Lys. 18)",
+  },
+  {
+    head: "Gorgo",
+    pos: "proper noun",
+    gloss: "the Gorgon, whose face with its wild glare was on the shield of Agamemnon, flanked by Deimos and Phobos (Iliad XI 36 f.)",
+  },
+  {
+    head: "Thetis",
+    pos: "proper noun",
+    gloss: "Thetis, sea goddess, mother of Achilles, whose wedding with Peleus is cited",
+  },
+  {
+    head: "Hyginus",
+    pos: "proper noun",
+    gloss: "Hyginus, Latin mythographer, author of the Fabulae, cited with Cicero for the later genealogy of the abstract gods",
+  },
+  {
+    head: "Claudianus",
+    pos: "proper noun",
+    gloss: "Claudius Claudianus, Latin poet born at Alexandria (about AD 400), chief Latin exponent of personified abstractions",
+  },
+  {
+    head: "Blepsos",
+    pos: "proper noun",
+    gloss: "Blepsos, ‘sight’, one of the twin brothers of the Kodrid house, with Phobos, in an Ionian legend of Phokaia",
+  },
+  {
+    head: "Eueteria",
+    pos: "proper noun",
+    gloss: "Eueteria, ‘good season, plenty’, deified; her temple with Kore on the Isthmus suggests an epithet of Demeter",
+  },
+  {
+    head: "Tyndaris",
+    pos: "proper noun",
+    gloss: "Tyndaris, Greek city on the north coast of Sicily, where Artemis Eupraxia was worshipped (IGSI 375)",
+  },
+  {
+    head: "Cyprianus",
+    pos: "proper noun",
+    gloss: "Cyprian, bishop of Carthage (3rd century AD), who writes remissa peccatorum for the forgiveness of sins",
+  },
+  {
+    head: "Phobos",
+    pos: "proper noun",
+    gloss: "Phobos, ‘Fear, Rout’, son and companion of Ares in the Iliad; in Usener, the chief example of an abstract that was first a god, to whom Alexander still sacrificed on the night before Arbela",
+  },
+  {
+    head: "Deimos",
+    pos: "proper noun",
+    gloss: "Deimos, ‘Terror’, son and companion of Ares, paired with Phobos in the Iliad",
+  },
+  {
+    head: "Kydoimos",
+    pos: "proper noun",
+    gloss: "Kydoimos, ‘Din of Battle’ personified, beside Eris and Ker on the shield of Achilleus (Iliad 18, 535)",
+  },
+  {
+    head: "Nyx",
+    pos: "proper noun",
+    gloss: "Nyx, Night, a primeval goddess of Hesiod’s Theogony and mother of many personified abstractions",
+  },
+  {
+    head: "Typhon",
+    pos: "proper noun",
+    gloss: "Typhon, the monstrous adversary of Zeus; in Nonnos, Zeus sets Deimos and Phobos against him",
+  },
+  {
+    head: "Morta",
+    pos: "proper noun",
+    gloss: "Morta, an Old Latin goddess of death or fate (one of the Parcae in Livius Andronicus); Usener cites her beside Mors as the Roman, feminine counterpart of Thanatos",
+  },
+  {
+    head: "Pudor",
+    pos: "proper noun",
+    gloss: "Latin: Shame personified, one of the figures at the gate of the underworld in Seneca’s Hercules (689 ff.)",
+  },
+  {
+    head: "Dolor",
+    pos: "proper noun",
+    gloss: "Latin: Pain or Grief personified, one of the figures at the gate of the underworld in Seneca’s Hercules (689 ff.)",
+  },
+  {
+    head: "Perfica",
+    pos: "proper noun",
+    gloss: "Perfica, a Roman goddess of the Indigitamenta, ‘she who brings to completion’; Usener compares Aphrodite Praxis of Megara",
+  },
+  {
+    head: "Orthos",
+    pos: "proper noun",
+    gloss: "Orthos, ‘the Upright’, a Greek god known also as an epithet (Dionysos Orthos); in Usener, his wide independent cult is shown by the personal name Orthagoras",
+  },
+  {
+    head: "Dexios",
+    pos: "proper noun",
+    gloss: "Dexios, a Greek god-name; in Usener, his independent cult, like that of Lysios, is shown by personal names such as Dexagoras",
+  },
+  {
+    head: "Lampsake",
+    pos: "proper noun",
+    gloss: "Lampsake, eponymous heroine of Lampsakos on the Hellespont, worshipped there as a goddess",
+  },
+  {
+    head: "Arkas",
+    pos: "proper noun",
+    gloss: "Arkas, son of Zeus and Kallisto, eponymous hero of the Arcadians, shown on the coins of Pheneos",
+  },
+  {
+    head: "Elektryon",
+    pos: "proper noun",
+    gloss: "Elektryon, son of Perseus, king of Mykenai and father of Alkmene, whose cattle the Teleboans carried off",
+  },
+  {
+    head: "Aias",
+    pos: "proper noun",
+    gloss: "Aias, a Greek hero’s name; here Aias son of Teukros, reputed founder of Olbe in Kilikia, whose priests of Zeus mostly bore the names Teukros or Aias",
+  },
+  {
+    head: "Leukippiden",
+    pos: "proper noun",
+    gloss: "the Leukippides, Phoibe and Hilaeira, daughters of Leukippos, carried off by the Dioskuroi; at Sparta the maidens who served them were also called Leukippides (Paus. III 16, 1)",
+  },
+  {
+    head: "Cheironiden",
+    pos: "proper noun",
+    gloss: "the Cheironidai, a family at Demetrias by Mount Pelion named after the centaur Cheiron, as the Asklepiads were after Asklepios",
+  },
+  {
+    head: "Chrysaoreus",
+    pos: "proper noun",
+    gloss: "Chrysaoreus, ‘of the golden sword’, epithet of Zeus in Karia; the Karians of his cult community called themselves Chrysaoreis (Strabon XIV p. 660)",
+  },
+  {
+    head: "Heraios",
+    pos: "proper noun",
+    gloss: "Heraios, a Greek month named after Hera; in Bithynia, Byzantion and Delphi the month of the festival of the dead",
+  },
+  {
+    head: "Lysistratos",
+    pos: "proper noun",
+    gloss: "Lysistratos, ‘disbander of armies’, a Greek personal name; in Usener, the source of the name of Aristophanes’ Lysistrata, invoked in the play (1105) as if the name or epithet of a god",
+  },
+  {
+    head: "Bakchylides",
+    pos: "proper noun",
+    gloss: "Bacchylides of Keos, Greek lyric poet of the fifth century BC",
+  },
+  {
+    head: "Seneca",
+    pos: "proper noun",
+    gloss: "Lucius Annaeus Seneca, Roman philosopher and tragedian; Usener cites the personified figures in his Hercules (689 ff.)",
+  },
+  {
+    head: "Silius",
+    pos: "proper noun",
+    gloss: "Silius Italicus, Roman epic poet, author of the Punica",
+  },
+  {
+    head: "Megaris",
+    pos: "proper noun",
+    gloss: "Megaris, the territory of Megara between Attica and the Isthmus",
+  },
+  {
+    head: "Chalkis",
+    pos: "proper noun",
+    gloss: "Chalkis, the chief city of Euboia",
+  },
+  {
+    head: "Samnites",
+    pos: "proper noun",
+    gloss: "Latin: the Samnites, the Oscan people of the southern Apennines; Usener groups the name with Sabini as a people’s name of religious origin",
+  },
+  {
+    head: "Hirpi",
+    pos: "proper noun",
+    gloss: "Latin: the Hirpi (Sorani), the priestly brotherhood of Mount Soracte; in Usener, like the Hirpini named after the sacred hirpus, which he takes for the he-goat, not the wolf",
+  },
+  {
+    head: "Herentatis",
+    pos: "proper noun",
+    gloss: "Oscan: the goddess Herentas, the Oscan counterpart of Venus; in Usener, the source of the Roman gentile names Herennius and Herennuleius",
+  },
+  {
+    head: "Vediouis",
+    pos: "proper noun",
+    gloss: "Latin: Vediovis (Veiovis), an old Roman god; in Usener, the source of the gentile name Ve(i)dius",
+  },
+  {
+    head: "Cerus",
+    pos: "proper noun",
+    gloss: "Latin: Cerus, an Old Latin god, ‘the creator’ (Cerus manus in the Salian hymn); in Usener, the source of the gentile name Cerrinius",
+  },
+  {
+    head: "Acca",
+    pos: "proper noun",
+    gloss: "Latin: Acca Larentia, Roman goddess honoured at the Larentalia, in legend the foster-mother of Romulus and Remus; in Usener, the source of the gentile names Accius and Acculeius",
+  },
+  {
+    head: "Vitellia",
+    pos: "proper noun",
+    gloss: "Latin: Vitellia (also Vitula), an old Italic goddess from whom, according to Suetonius, the Vitellii descended; in Usener, the source of the gentile name Vitellius",
+  },
+  {
+    head: "Mamercus",
+    pos: "proper noun",
+    gloss: "Mamercus, a Roman first name (praenomen) derived from Mamers, the Oscan Mars",
+  },
+  {
+    head: "Mamercius",
+    pos: "proper noun",
+    gloss: "Mamercius, a Roman gentile name derived from Mamers, the Oscan Mars",
+  },
+  {
+    head: "Aurelii",
+    pos: "proper noun",
+    gloss: "the Aurelii, a Roman gens, connected already by Festus with the sun god (Sabine ausel ‘sun’)",
+  },
+  {
+    head: "Aquilii",
+    pos: "proper noun",
+    gloss: "the Aquilii, a Roman gens; in Usener, named after a sacred animal, the eagle (aquila)",
+  },
+  {
+    head: "Sueii",
+    pos: "proper noun",
+    gloss: "the Sueii, a Roman gens; in Usener, named after a sacred animal, the pig (sus)",
+  },
+  {
+    head: "Vrsii",
+    pos: "proper noun",
+    gloss: "the Ursii (Usener’s spelling Vrsii), a Roman gens; in Usener, named after a sacred animal, the bear (ursus)",
+  },
+  {
+    head: "Acculeius",
+    pos: "proper noun",
+    gloss: "Acculeius, a Roman gentile name derived by Usener from Acca Larentia",
+  },
+  {
+    head: "Annius",
+    pos: "proper noun",
+    gloss: "Annius, a Roman gentile name; Usener cites the series Annius, Annaeus, Annauus, Annaus as a parallel to Accius … Accaus",
+  },
+  {
+    head: "Annaus",
+    pos: "proper noun",
+    gloss: "Annaus, a Roman gentile name, a by-form in the series Annius, Annaeus, Annauus that Usener cites as a parallel to Accaus",
+  },
+  {
+    head: "Aiadius",
+    pos: "proper noun",
+    gloss: "Aiadius, a Roman gentile name derived by Usener from the god Aius Locutius",
+  },
+  {
+    head: "Feronius",
+    pos: "proper noun",
+    gloss: "Feronius, a Roman gentile name derived from the goddess Feronia",
+  },
+  {
+    head: "Fisius",
+    pos: "proper noun",
+    gloss: "Fisius, a Roman gentile name derived from the god Fidius or Fisus (Semo Sancus Dius Fidius)",
+  },
+  {
+    head: "Larcius",
+    pos: "proper noun",
+    gloss: "Larcius, a Roman gentile name derived by Usener from Lar",
+  },
+  {
+    head: "Lartienus",
+    pos: "proper noun",
+    gloss: "Lartienus, a Roman gentile name derived by Usener from Lar",
+  },
+  {
+    head: "Nerius",
+    pos: "proper noun",
+    gloss: "Nerius, a Roman gentile name derived from Nerio, the consort of Mars",
+  },
+  {
+    head: "Opisius",
+    pos: "proper noun",
+    gloss: "Opisius, a Roman gentile name derived from the goddess Ops",
+  },
+  {
+    head: "Terminia",
+    pos: "proper noun",
+    gloss: "Terminia, a Roman gentile name (feminine) derived from the god Terminus",
+  },
+  {
+    head: "Vocullius",
+    pos: "proper noun",
+    gloss: "Vocullius, a Roman gentile name derived by Usener from the Sabine goddess Vacuna",
+  },
+  {
+    head: "Vesonius",
+    pos: "proper noun",
+    gloss: "Vesonius, a Roman gentile name derived from the Italic goddess Vesuna",
+  },
+  {
+    head: "Vestorius",
+    pos: "proper noun",
+    gloss: "Vestorius, a Roman gentile name derived from the goddess Vesta",
+  },
+  {
+    head: "Siluanius",
+    pos: "proper noun",
+    gloss: "Silvanius (Usener’s spelling Siluanius), a Roman gentile name derived from the god Silvanus",
+  },
+  {
+    head: "Alfenus",
+    pos: "proper noun",
+    gloss: "Alfenus, a Roman gentile name; Usener traces it, with Alfius, Alfidius and Alfenius, to elf-like beings, after Adalbert Kuhn’s comparison of the elves with the Vedic Ṛbhus",
+  },
+  {
+    head: "Ṛbhu",
+    pos: "proper noun",
+    gloss: "Sanskrit: the Ṛbhus, the semi-divine artisans of the Rigveda, whom Adalbert Kuhn compared with the elves",
+  },
+  {
+    head: "Tanagräer",
+    pos: "proper noun",
+    gloss: "a Tanagraean, a man of Tanagra in Boiotia",
+  },
+  // Usener §§21–22: Latin and other non-German words
+  {
+    head: "collectio",
+    pos: "Latin noun",
+    gloss: "Latin: a gathering, collection; in the Gallican liturgy the collect, the prayer of the congregation",
+  },
+  {
+    head: "cenatio",
+    pos: "Latin noun",
+    gloss: "Latin: dining room",
+  },
+  {
+    head: "caesa",
+    pos: "Latin noun",
+    gloss: "Late Latin: a cut, blow (Vegetius)",
+  },
+  {
+    head: "subsessa",
+    pos: "Latin noun",
+    gloss: "Late Latin: an ambush (Vegetius)",
+  },
+  {
+    head: "ascensio",
+    pos: "Latin noun",
+    gloss: "Latin: an ascent; in church Latin the Ascension of Christ",
+  },
+  {
+    head: "suprad",
+    pos: "Latin adverb",
+    gloss: "Old Latin ablative form of supra, ‘above’",
+  },
+  {
+    head: "ead",
+    pos: "Latin adverb",
+    gloss: "Old Latin ablative ead (classical ea), ‘by that way, there’",
+  },
+  {
+    head: "senecta",
+    pos: "Latin noun",
+    gloss: "Latin: old age, an older popular word beside senectus",
+  },
+  {
+    head: "serus",
+    pos: "Latin adjective",
+    gloss: "Latin: late, tardy; in Seneca’s ‘Pudor serus’, belated Shame",
+  },
+  {
+    head: "Curae",
+    pos: "Latin noun",
+    gloss: "Latin: cares, anxieties (plural of cura), personified among the shades at the entrance of the underworld in Vergil’s Aeneid",
+  },
+  {
+    head: "Bella",
+    pos: "Latin noun",
+    gloss: "Latin: wars (plural of bellum), personified among the shades of the underworld in Seneca’s Hercules",
+  },
+  {
+    head: "prigione",
+    pos: "Italian noun",
+    gloss: "Italian: prison; in older Italian also ‘prisoner’, from Latin prehensio",
+  },
+  {
+    head: "ausel",
+    pos: "Latin noun",
+    gloss: "Old Italic (Sabine) word for the sun, from which Festus derived the name of the Aurelii",
+  },
+  {
+    head: "natio",
+    pos: "Latin noun",
+    gloss: "birth; in Varro’s time still the country word for the birth or litter of animals; later nation, people",
+  },
+  {
+    head: "lupus",
+    pos: "Latin noun",
+    gloss: "wolf; from it, after Jacob Grimm, the name of the Ulpii",
+  },
+  {
+    head: "uenatio",
+    pos: "Latin noun",
+    gloss: "hunting; also the game taken, the bag",
+  },
+  {
+    head: "prehensio",
+    pos: "Latin noun",
+    gloss: "seizing, arrest; the source of Italian prigione ‘prisoner’",
+  },
+  {
+    head: "vendita",
+    pos: "Italian noun",
+    gloss: "Italian: sale",
+  },
+  {
+    head: "faustus",
+    pos: "Latin adjective",
+    gloss: "Latin: auspicious, lucky; fausta nomina, names of good omen (Tacitus, Histories 4, 53)",
+  },
+  {
+    head: "collecta",
+    pos: "Latin noun",
+    gloss: "Latin: a collection, a contribution (so already in Cicero, for collectio); in the Roman liturgy, the collect, the congregational prayer",
+  },
+  {
+    head: "mansio",
+    pos: "Latin noun",
+    gloss: "Latin: a staying; a place of staying, lodging, post-station (Greek σταθμός)",
+  },
+  {
+    head: "defensa",
+    pos: "Latin noun",
+    gloss: "Late Latin: defence (Vegetius), a feminine participle used as a noun, whence French défense",
+  },
+  {
+    head: "tonsio",
+    pos: "Latin noun",
+    gloss: "Latin: shearing; Usener derives Italian il tosone ‘fleece’ from it",
+  },
+  {
+    head: "deductio",
+    pos: "Latin noun",
+    gloss: "Latin: a leading away or escorting; for it Cicero already uses deducta",
+  },
+  {
+    head: "peccatum",
+    pos: "Latin noun",
+    gloss: "Latin: sin, fault; remissa peccatorum, the remission of sins (Cyprian)",
+  },
+  {
+    head: "senectis",
+    pos: "Latin adjective",
+    gloss: "Latin: aged, old, ablative plural of the adjective senectus -a -um (membris senectis, Lucretius 3, 772)",
+  },
+  {
+    head: "exstrad",
+    pos: "Latin adverb",
+    gloss: "Old Latin: outside, beyond (classical extra), an ablative form with final -d, as in the Senatus consultum de Bacchanalibus",
+  },
+  {
+    head: "Morte",
+    pos: "Italian noun",
+    gloss: "Italian: death; Usener cites the Sicilian oath ‘santa Morte’, holy Death",
+  },
+  // Usener §§21–22: German words, abbreviations and scholars
+  {
+    head: "religionsgeschichtlich",
+    pos: "adjective",
+    gloss: "relating to the history of religion(s)",
+  },
+  {
+    head: "Männername",
+    pos: "noun",
+    gloss: "man’s name, male personal name",
+  },
+  {
+    head: "männl",
+    pos: "abbreviation",
+    gloss: "Abbreviation of männlich, ‘masculine’ (grammatical gender)",
+  },
+  {
+    head: "erbgesessen",
+    pos: "adjective",
+    gloss: "long-established, settled on its land by inheritance (of a family)",
+  },
+  {
+    head: "Deminutivform",
+    pos: "noun",
+    gloss: "diminutive form",
+  },
+  {
+    head: "Orakelsitz",
+    pos: "noun",
+    gloss: "seat of an oracle",
+  },
+  {
+    head: "Geschlechtsname",
+    pos: "noun",
+    gloss: "family or clan name (a Roman gentile name)",
+  },
+  {
+    head: "Blitzstrahl",
+    pos: "noun",
+    gloss: "flash of lightning, thunderbolt",
+  },
+  {
+    head: "Cultusgemeinde",
+    pos: "noun",
+    gloss: "cult community, the body of a god’s worshippers",
+  },
+  {
+    head: "ital",
+    pos: "abbreviation",
+    gloss: "Abbreviation of italisch, ‘Italic’, as in ‘ital. Sabini Samnites’",
+  },
+  {
+    head: "hochangesehen",
+    pos: "adjective",
+    gloss: "highly esteemed, of great repute",
+  },
+  {
+    head: "Lys.",
+    pos: "abbreviation",
+    gloss: "Abbreviation of Lysandros, Plutarch’s Life of Lysander",
+  },
+  {
+    head: "Hes",
+    pos: "abbreviation",
+    gloss: "Abbreviation of Hesiod (Hes. Werke: the Works and Days); in a gloss citation also of Hesychius",
+  },
+  {
+    head: "Titelheldin",
+    pos: "noun",
+    gloss: "title heroine, the heroine who gives a play its name",
+  },
+  {
+    head: "Krafterhalter",
+    pos: "noun",
+    gloss: "preserver of strength, Usener’s rendering of the god behind the name Sosthenes",
+  },
+  {
+    head: "Menschenname",
+    pos: "noun",
+    gloss: "human name, name of a person",
+  },
+  {
+    head: "Familiencultus",
+    pos: "noun",
+    gloss: "family cult, the worship of gods within a family",
+  },
+  {
+    head: "Namenliste",
+    pos: "noun",
+    gloss: "list of names",
+  },
+  {
+    head: "Mythograph",
+    pos: "noun",
+    gloss: "mythographer, ancient compiler of myths",
+  },
+  {
+    head: "Schlachtopfer",
+    pos: "noun",
+    gloss: "sacrificial victim, slaughtered offering",
+  },
+  {
+    head: "Haarlocke",
+    pos: "noun",
+    gloss: "lock of hair",
+  },
+  {
+    head: "Jahressegen",
+    pos: "noun",
+    gloss: "the year’s blessing, a year of plenty",
+  },
+  {
+    head: "Freiheitstaumel",
+    pos: "noun",
+    gloss: "intoxication of freedom",
+  },
+  {
+    head: "Corrector",
+    pos: "noun",
+    gloss: "corrector, one who emends a text",
+  },
+  {
+    head: "Satyrdrama",
+    pos: "noun",
+    gloss: "satyr play",
+  },
+  {
+    head: "Bildungsform",
+    pos: "noun",
+    gloss: "formation, type of (word) formation",
+  },
+  {
+    head: "Eingangsgebet",
+    pos: "noun",
+    gloss: "opening prayer of a service (introit)",
+  },
+  {
+    head: "Scheucher",
+    pos: "noun",
+    gloss: "scarer, one who puts to flight; Usener’s rendering of Phobos as a personal being",
+  },
+  {
+    head: "Rossegott",
+    pos: "noun",
+    gloss: "horse god; Usener’s term for Poseidon Hippios",
+  },
+  {
+    head: "mithridatisch",
+    pos: "adjective",
+    gloss: "Mithridatic, of the age of Mithridates VI Eupator of Pontos",
+  },
+  {
+    head: "glückverheissend",
+    pos: "adjective",
+    gloss: "auspicious, of good omen",
+  },
+  {
+    head: "Asklepiadengeschlecht",
+    pos: "noun",
+    gloss: "the family of the Asklepiads; that of Stageira, from which Aristotle came, traced itself to Machaon",
+  },
+  {
+    head: "letzlich",
+    pos: "adverb",
+    gloss: "ultimately, in the end (older form of letztlich)",
+  },
+  {
+    head: "Rosseschirrer",
+    pos: "noun",
+    gloss: "harnesser of horses, Usener’s rendering of the god name Hipparmos",
+  },
+  {
+    head: "stadtrömisch",
+    pos: "adjective",
+    gloss: "of the city of Rome",
+  },
+  {
+    head: "Rossmensch",
+    pos: "noun",
+    gloss: "horse-man, a being half man and half horse (a centaur), Usener’s term for the Samnite Mares",
+  },
+  {
+    head: "Trephoniosdienst",
+    pos: "noun",
+    gloss: "the cult of Trephonios (Trophonios) at Lebadeia",
+  },
+  {
+    head: "Werwolfsage",
+    pos: "noun",
+    gloss: "werewolf legend",
+  },
+  {
+    head: "Volksname",
+    pos: "noun",
+    gloss: "name of a people, ethnic name",
+  },
+  {
+    head: "Heilungswunder",
+    pos: "noun",
+    gloss: "miracle of healing",
+  },
+  {
+    head: "Namenverbindung",
+    pos: "noun",
+    gloss: "combination of names, here a personal name with the father’s name",
+  },
+  {
+    head: "Durchforschung",
+    pos: "noun",
+    gloss: "thorough investigation, exploration",
+  },
+  {
+    head: "Entscheidungstag",
+    pos: "noun",
+    gloss: "day of decision, the day of the decisive battle (here Arbela)",
+  },
+  {
+    head: "Schreckbild",
+    pos: "noun",
+    gloss: "terrifying apparition, phantom of terror",
+  },
+  {
+    head: "Hautgeld",
+    pos: "noun",
+    gloss: "hide money: the proceeds from the sale of the skins of sacrificial victims (Greek dermatikon)",
+  },
+  {
+    head: "Überrederin",
+    pos: "noun",
+    gloss: "persuader (female), Usener’s rendering of Peitho",
+  },
+  {
+    head: "Parze",
+    pos: "noun",
+    gloss: "Parca, one of the Fates (Moirai); here Lachesis",
+  },
+  {
+    head: "Wender",
+    pos: "noun",
+    gloss: "turner, that which turns, Usener’s literal sense of Greek tropos ‘oar-thong’",
+  },
+  {
+    head: "Verbaladjectiv",
+    pos: "noun",
+    gloss: "verbal adjective (as Greek forms in -tos)",
+  },
+  {
+    head: "Speisezimmer",
+    pos: "noun",
+    gloss: "dining room (rendering Latin cenatio)",
+  },
+  {
+    head: "Participialstamm",
+    pos: "noun",
+    gloss: "participial stem",
+  },
+  {
+    head: "Sündenvergebung",
+    pos: "noun",
+    gloss: "forgiveness of sins",
+  },
+  {
+    head: "Gemeindegebet",
+    pos: "noun",
+    gloss: "congregational prayer (Latin collecta, collectio)",
+  },
+  {
+    head: "Stellbauer",
+    pos: "noun",
+    gloss: "trap cage, a set trap for catching birds (Bauer ‘cage’), Usener’s rendering of Greek pēktē",
+  },
+  {
+    head: "Adverbialbildung",
+    pos: "noun",
+    gloss: "adverbial formation",
+  },
+  {
+    head: "Eleerkönig",
+    pos: "noun",
+    gloss: "king of the Eleans (here Polyxenos)",
+  },
+  {
+    head: "capitolinisch",
+    pos: "adjective",
+    gloss: "Capitoline, of the Capitol at Rome (here the temple of Iuppiter rebuilt from AD 70)",
+  },
+  {
+    head: "neronisch",
+    pos: "adjective",
+    gloss: "Neronian, of the time of Nero",
+  },
+  {
+    head: "neutr",
+    pos: "abbreviation",
+    gloss: "neutr.: neuter (neutrum)",
+  },
+  {
+    head: "LeBas",
+    pos: "abbreviation",
+    gloss: "LeBas-Wadd.: Le Bas and Waddington, Voyage archéologique en Grèce et en Asie Mineure, inscriptions",
+  },
+  {
+    head: "Thukyd",
+    pos: "abbreviation",
+    gloss: "Thukyd.: Thukydides (Thucydides), the Athenian historian",
+  },
+  {
+    head: "Dittenb",
+    pos: "abbreviation",
+    gloss: "Dittenb.: Wilhelm Dittenberger, Sylloge inscriptionum Graecarum",
+  },
+  {
+    head: "Monn",
+    pos: "abbreviation",
+    gloss: "Monn. gr.: Imhoof-Blumer, Monnaies grecques",
+  },
+  {
+    head: "Lucr",
+    pos: "abbreviation",
+    gloss: "Lucr.: Lucretius, Roman poet, author of De rerum natura",
+  },
+  {
+    head: "Perrot",
+    pos: "proper noun",
+    gloss: "Georges Perrot, French archaeologist, cited for the Exploration archéologique de la Galatie et de la Bithynie",
+  },
+  {
+    head: "GHermann",
+    pos: "proper noun",
+    gloss: "G. Hermann: Gottfried Hermann, classical philologist, who showed an adjectival use of Greek harmonia",
+  },
+  {
+    head: "AKuhn",
+    pos: "proper noun",
+    gloss: "A. Kuhn: Adalbert Kuhn, comparative mythologist, who connected the elves with the Vedic Ṛbhus (Zeitschr. f. vergl. Sprachf. 4, 109 f.)",
+  },
+  {
+    head: "Familiengott",
+    pos: "noun",
+    gloss: "family god, the god of a family or clan",
+  },
+  {
+    head: "Ableitungssuffix",
+    pos: "noun",
+    gloss: "derivational suffix",
+  },
+  {
+    head: "Messenierin",
+    pos: "noun",
+    gloss: "a Messenian woman, a woman of Messenia",
+  },
+  {
+    head: "Väterglaube",
+    pos: "noun",
+    gloss: "the faith of the fathers, ancestral religion",
+  },
+  {
+    head: "Myste",
+    pos: "noun",
+    gloss: "mystes, an initiate of the mysteries",
+  },
+  {
+    head: "Völkerstamm",
+    pos: "noun",
+    gloss: "tribe, ethnic stock, branch of a people",
+  },
+  {
+    head: "Rennfest",
+    pos: "noun",
+    gloss: "festival with races, especially horse races",
+  },
+  {
+    head: "Anschauungsform",
+    pos: "noun",
+    gloss: "form of conception, a form under which something is envisaged; in Usener, a form under which a god is conceived (Agesilaos, Lysandros and Polyxenos as forms of Hades)",
+  },
+  {
+    head: "heranholen",
+    pos: "verb",
+    gloss: "to fetch, bring up, call in",
+  },
+  {
+    head: "Verpachtung",
+    pos: "noun",
+    gloss: "leasing out, letting on lease (here of priesthoods)",
+  },
+  {
+    head: "mutherzig",
+    pos: "adjective",
+    gloss: "courageous, stout-hearted",
+  },
+  {
+    head: "Kopfende",
+    pos: "noun",
+    gloss: "head end (of a bed)",
+  },
+  {
+    head: "Ehrendecret",
+    pos: "noun",
+    gloss: "honorary decree (Usener’s spelling of Ehrendekret)",
+  },
+  {
+    head: "Ursprünglichkeit",
+    pos: "noun",
+    gloss: "originality in the sense of being original or primary, primordial character",
+  },
+  {
+    head: "Freiheitsgöttin",
+    pos: "noun",
+    gloss: "goddess of freedom",
+  },
+  {
+    head: "Geburtsgöttin",
+    pos: "noun",
+    gloss: "goddess of birth",
+  },
+  {
+    head: "Sacramentarium",
+    pos: "noun",
+    gloss: "sacramentary, a liturgical book of the prayers said by the priest at Mass",
+  },
+  {
+    head: "gallicanisch",
+    pos: "adjective",
+    gloss: "Gallican, of the old church of Gaul and its liturgy",
+  },
+  {
+    head: "Vogelfang",
+    pos: "noun",
+    gloss: "bird-catching, fowling",
+  },
+  {
+    head: "Inschr.",
+    pos: "abbreviation",
+    gloss: "Inschriften, inscriptions: Inschr. von Perg. = Die Inschriften von Pergamon (ed. Max Fränkel, Altertümer von Pergamon VIII)",
+  },
+  {
+    head: "Syll",
+    pos: "abbreviation",
+    gloss: "Sylloge: Dittenb. Syll. = Wilhelm Dittenberger, Sylloge inscriptionum Graecarum",
+  },
+  {
+    head: "Wadd",
+    pos: "abbreviation",
+    gloss: "Waddington: LeBas-Wadd. = Philippe Le Bas and William Henry Waddington, Voyage archéologique en Grèce et en Asie Mineure, inscriptions",
+  },
+  {
+    head: "Expl",
+    pos: "abbreviation",
+    gloss: "Exploration: Perrot Expl. arch. de Galatie = Georges Perrot (with Guillaume and Delbet), Exploration archéologique de la Galatie et de la Bithynie",
+  },
+  {
+    head: "unterit",
+    pos: "abbreviation",
+    gloss: "unteritalisch, of southern Italy: Mommsen unterit. dial. = Theodor Mommsen, Die unteritalischen Dialekte (1850)",
+  },
+  {
+    head: "osk",
+    pos: "abbreviation",
+    gloss: "oskisch, Oscan",
   },
 ];

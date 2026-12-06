@@ -1,7 +1,7 @@
 // German scholarship on antiquity: founding works of nineteenth-century classical scholarship in German beside new
 // English translations. Its collections are Theodor Mommsen's Römisches Staatsrecht (3rd ed., 1887), from the prefaces
 // through the opening chapters of Die Magistratur, Erwin Rohde's Der griechische Roman und seine Vorläufer (1876), its
-// preface, introduction and four parts, Hermann Usener's Götternamen (1896), its preface and first twenty sections, and
+// preface, introduction and four parts, Hermann Usener's Götternamen (1896), its preface and all twenty-two sections, and
 // Johann Gustav Droysen's Geschichte des Hellenismus (2nd ed., 1877), from the preface through the four books and the
 // two appendices of the Geschichte Alexanders des Großen.
 import type { ReaderSite, WorkInfo } from "../../src/sites/types";
@@ -172,14 +172,15 @@ export const site: ReaderSite = {
         "<i>Götternamen</i> (1896) asks how peoples came to have gods with names of their own, and finds the answer " +
         "in language: the gods of a single moment and the special gods of a single activity came before the personal " +
         "gods, and a god’s name became a proper name once its meaning was no longer understood. The book has no English " +
-        "translation. Included here are the preface and the first twenty sections: word and concept; how the names " +
+        "translation. Included here is the whole book, its preface and twenty-two sections: word and concept; how the names " +
         "of gods multiply by formal and conceptual proliferation and by renewal of the concept; names of gods whose " +
         "meaning is still transparent, the special gods of the Roman indigitamenta; the Lithuanian gods, with Usener’s " +
         "alphabetical list of them; the Christian saints of popular belief; the six sections on Greek special gods: " +
         "the Attic gods of birth and growth, the divine physician, the gods who preserve the city, the light of the " +
-        "sky, epithets of the gods taken from special gods, and daemons and heroes as former special gods; and the six " +
+        "sky, epithets of the gods taken from special gods, and daemons and heroes as former special gods; and the eight " +
         "sections of Usener’s theory: a survey, momentary gods, the origin of personal gods, the facts of language that " +
-        "confirm it, the conclusions against comparative mythology, and the elaboration of personal gods.",
+        "confirm it, the conclusions against comparative mythology, the elaboration of personal gods, the names of " +
+        "gods in human proper names, and abstract concepts of god.",
       notes: {
         credit: "Usener’s footnote, in his German and in English.",
         introLabel: "About this text",
@@ -703,6 +704,24 @@ export const site: ReaderSite = {
         "syncretism, general concepts of god, the gathering of ‘all the gods’ into one concept, and the goal of " +
         "polytheistic religious development.",
     }, "pp. 330–349", USENER_LATE_GROUP),
+    usenerSection({
+      slug: "goetternamen-eigennamen",
+      title: "Menschliche eigennamen",
+      english: "Human Proper Names",
+      summary: "Section 21: names of gods in the proper names of men: Klearchos’ division of Greek names into " +
+        "theophoric and godless, names taken from cults, names formed from names of gods by suffix, the compound " +
+        "elements of such names (-αγορας, -δικος … -φιλος), Roman names, names of gods borne by men, names taken " +
+        "from former special gods, and the names of a family as evidence of its cult.",
+    }, "pp. 349–364", USENER_LATE_GROUP),
+    usenerSection({
+      slug: "goetternamen-abstracte-begriffe",
+      title: "Abstracte gottesbegriffe",
+      english: "Abstract Concepts of God",
+      summary: "Section 22: abstract concepts personified and worshipped as gods, Δημοκρατία, Εὐτυχία, Ὑγίεια and " +
+        "their kin, their subordination to personal gods, their origin in adjectives, the word formation of " +
+        "abstract nouns in Greek and Latin, and in closing animation, or personification, as the root of symbol " +
+        "and myth.",
+    }, "pp. 364–375", USENER_LATE_GROUP),
     {
       slug: "hellenismus-vorwort",
       abbr: "Hell.² I Vorw.",

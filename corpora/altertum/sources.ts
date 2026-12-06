@@ -79,6 +79,8 @@ export const WORK_SLUGS = [
   "goetternamen-sprachgeschichte",
   "goetternamen-folgerungen",
   "goetternamen-ausgestaltung",
+  "goetternamen-eigennamen",
+  "goetternamen-abstracte-begriffe",
   "hellenismus-vorwort",
   "hellenismus-aufgabe",
   "hellenismus-makedonien",
