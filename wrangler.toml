@@ -1,0 +1,10 @@
+name = "classics-reader"
+pages_build_output_dir = "dist/cloudflare"
+compatibility_date = "2026-12-01"
+
+# Word and grammar statuses synced under a sync key (functions/api/, server/sync.ts).
+[[d1_databases]]
+binding = "SYNC_DB"
+database_name = "classics-reader-sync"
+database_id = "local-only"
+migrations_dir = "server/migrations"
