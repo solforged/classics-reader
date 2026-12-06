@@ -85,7 +85,7 @@ export const REVIEW_STATUS: "machine-tagged" | "reviewed" = "reviewed";
 /** Each text's review units, in reading order (data/<text>/units.json). */
 export const UNITS: Readonly<Record<TextId, readonly string[]>> = {
   "muqaddimah": ["preface", "introduction-1", "introduction-2", "book-one", "discussion-1", "discussion-2-1", "discussion-2-2", "discussion-2-3", "discussion-3", "discussion-4", "discussion-5", "discussion-6-1", "discussion-6-2", "discussion-6-3"],
-  "ifada": ["ifada-preface", "ifada-1-1"],
+  "ifada": ["ifada-preface", "ifada-1-1", "ifada-1-2"],
 };
 
 /** SHA-256 of data/<text>/conllu/<unit>.conllu, by "<text>/<unit>". */
@@ -106,14 +106,15 @@ export const CONLLU_SHA: Readonly<Record<string, string>> = {
   "muqaddimah/discussion-6-3": "da71728b1f4b168494d9e059e3ce884ca7d1692eebbaff0715892b819379f439",
   "ifada/ifada-preface": "f074d32d6239730e0a4a6c1eba96f61bc5841b61920823c7a2742b5161f5cf6f",
   "ifada/ifada-1-1": "bef5521d013cab120b0302a6655c0a0427b77540c826cb420c7378f3fd14d750",
+  "ifada/ifada-1-2": "694eec352b6c19826a9b7673d07e5e1ef693ecff249650bb3aa9c47fcd7dc60e",
 };
 
 /** SHA-256 of data/<text>/units.json. */
 export const UNITS_SHA: Readonly<Record<TextId, string>> = {
   "muqaddimah": "64d3a7c196812597463b5ae7d7513cacc66a6a2d0ae675cdd072e0e819f3e1b7",
-  "ifada": "27f9de9e3bdb31ec9cb3cf15159e55c929d8611087e607f7c719cb9acfc52dc4",
+  "ifada": "1659b0b62f9f3d7b30de86ee7b2b20d38e1ef99ef73a8539756b016184244f3d",
 };
 
 /** SHA-256 of data/wiktionary.json. */
-export const WIKTIONARY_SHA = "dd1fd9ccc32d809f5bdaa00695907e58a8d6a720c425ec3f4b6ac246705ea583";
+export const WIKTIONARY_SHA = "f8ac498d1217348c60cec1de9359f636635d2ca5842b9aff9d7c1f1c0bacba2a";
 // <pins:end>

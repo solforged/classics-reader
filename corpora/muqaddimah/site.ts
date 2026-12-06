@@ -221,6 +221,15 @@ export const site: ReaderSite = {
         "rain; its air, soil and seasons, and what they do to the bodies and humours of its people.",
       group: IFADA_BOOK_ONE,
     },
+    {
+      slug: "ifada-1-2",
+      abbr: "Ifāda 1.2",
+      title: "الفصل الثاني فيما تختص به من النبات",
+      english: "Book One, Chapter 2: The Plants of Egypt",
+      summary: "The plants peculiar to Egypt, described by a physician who checks the herbalists: okra, colocasia, " +
+        "the lebbakh tree, the balsam of ʿAyn Shams, the sycomore fig, bananas, sugar cane and many more.",
+      group: IFADA_BOOK_ONE,
+    },
   ].map((work) => ({
     ...work,
     collection: "ifada",
