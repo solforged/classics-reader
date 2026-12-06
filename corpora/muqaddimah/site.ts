@@ -285,6 +285,15 @@ export const site: ReaderSite = {
         "the eating of the dead and of children, and the counts of the dead that the author kept.",
       group: IFADA_BOOK_TWO,
     },
+    {
+      slug: "ifada-2-3",
+      abbr: "Ifāda 2.3",
+      title: "الفصل الثالث في حوادث سنة ثمان وتسعين وخمس مائة",
+      english: "Book Two, Chapter 3: The Events of the Year 598",
+      summary: "The second year of the famine, 1201–1202: the depopulated land, the sale of the free, the earthquake " +
+        "of May 1202 felt from Egypt to Syria, and the flood that at last returned.",
+      group: IFADA_BOOK_TWO,
+    },
   ].map((work) => ({
     ...work,
     collection: "ifada",
