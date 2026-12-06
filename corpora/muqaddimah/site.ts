@@ -1,20 +1,24 @@
-// Ibn Khaldūn, Muqaddimah: the opening of Ibn Khaldūn's Muqaddima (the author's preface, the Introduction, the preface to
-// Book One and the six prefatory discussions of its first chapter) in Arabic, from the OpenITI text of Khalīl Shaḥāda's
-// edition with CAMeL Tools' lemma, root and morphology, beside a new English translation, one row per Arabic paragraph.
-// The Arabic reads right to left (LanguagePack.dir), with the English in the left column, as in the Hebrew Bible edition.
+// The Arabic shelf (reader `muqaddimah`): two works of history and observation in Arabic, from OpenITI texts, with CAMeL
+// Tools' lemma, root and morphology, beside a new English translation, one row per Arabic paragraph or section. The
+// opening of Ibn Khaldūn's Muqaddima (the author's preface, the Introduction, the preface to Book One and the six
+// prefatory discussions of its first chapter), from Khalīl Shaḥāda's edition; and ʿAbd al-Laṭīf al-Baghdādī's Kitāb
+// al-Ifāda wa-l-iʿtibār, his account of Egypt in 1200–1202, whole, from Tim Mackintosh-Smith's edition. The Arabic reads
+// right to left (LanguagePack.dir), with the English in the left column, as in the Hebrew Bible edition.
 //
-// Rows and outline. A row is a paragraph of the edition, a verse passage or a heading (the work's title and the
-// sub-headings inside it), numbered in order within its work: Muq. Pr. 3 is the third row of the author's preface. A
-// paragraph of more than 250 words is cut at sentence ends into several rows; `paragraphMarks` makes the page open each
-// row that begins a paragraph of the edition with ¶, and the rows cut from it carry on without. The edition's headings
-// have no numbers of their own and a work has only a handful, so the outline lists every row: a heading by its text,
-// a paragraph by its opening words (the CitationLevel's `list` with `opening`, which Genesis uses for chapters that
-// have no heading text). The outline's numbers are then the citations.
+// Rows and outline. In the Muqaddimah a row is a paragraph of the edition, a verse passage or a heading (the work's
+// title and the sub-headings inside it), numbered in order within its work: Muq. Pr. 3 is the third row of the author's
+// preface. A paragraph of more than 250 words is cut at sentence ends into several rows; `paragraphMarks` makes the page
+// open each row that begins a paragraph of the edition with ¶, and the rows cut from it carry on without. The edition's
+// headings have no numbers of their own and a work has only a handful, so the outline lists every row: a heading by its
+// text, a paragraph by its opening words (the CitationLevel's `list` with `opening`, which Genesis uses for chapters
+// that have no heading text). The outline's numbers are then the citations. In the Ifāda a row is a numbered section
+// of the edition, and its number is the row's: Ifāda 1.4.58 is the edition's [1.4.58] and the 58th row of chapter 1.4.
 //
 // Citations. An abbreviation that carries its outer divisions is how the six discussions are cited: "Muq. 1.2" is
 // Book One's chapter 1, discussion 2, and src/lib/cite.ts continues it with a dot: Muq. 1.2.14 is that discussion's
 // fourteenth row. Muq. 1.0 is the Book One preface (which ends with the heading of chapter 1), Muq. Pr. the author's
-// preface and Muq. In. the Introduction; those two take a space, as Vsp 45 does.
+// preface and Muq. In. the Introduction; those two take a space, as Vsp 45 does. The Ifāda's chapters are cited by the
+// edition's numbers (Ifāda 2.2, its preface Ifāda 0).
 import type { ReaderSite } from "../../src/sites/types";
 import { REVIEW_STATUS } from "./sources";
 
@@ -27,34 +31,47 @@ const tagging = reviewed ? "machine-tagged, then reviewed word by word" : "machi
 
 const PREFACE_AND_INTRODUCTION = "Preface and Introduction";
 const CHAPTER_ONE = "Book One, Chapter 1";
+const IFADA_PREFACE = "The Author’s Preface";
+const IFADA_BOOK_ONE = "Book One: Egypt Observed";
+const IFADA_BOOK_TWO = "Book Two: The Nile and the Famine";
 
 const ARABIC_EDITION = "Khalīl Shaḥāda’s edition, revised by Suhayl Zakkār (Beirut, 1988), in the OpenITI text from " +
   `al-Maktaba al-Shāmila (CC BY-NC-SA 4.0). Morphology: CAMeL Tools 1.6.0, ${tagging}.`;
 const ENGLISH_EDITION = "A new translation made for this reader from the Arabic with AI assistance, reviewed by a second reader against the Arabic " +
   "and checked against William MacGuckin de Slane’s French (Les Prolégomènes d’Ibn Khaldoun, 1863–68). It is not a published translation.";
+const IFADA_ARABIC = "Tim Mackintosh-Smith’s edition for the Library of Arabic Literature (New York University Press, 2021), " +
+  `from the unique manuscript, quite possibly in the author’s hand (Bodleian Library, Arabic 960, Pococke 230), in the OpenITI text (CC BY-NC-SA 4.0). Morphology: CAMeL Tools 1.6.0, ${tagging}.`;
+const IFADA_ENGLISH = "A new translation made for this reader from the Arabic with AI assistance, reviewed by a second reader against the Arabic " +
+  "and checked against Silvestre de Sacy’s French (Relation de l’Égypte, 1810). It is not a published translation.";
 
 export const site: ReaderSite = {
   id: "muqaddimah",
-  name: "Ibn Khaldūn, Muqaddimah",
-  shortName: "Ibn Khaldūn",
-  eyebrow: "Ibn Khaldūn · al-Muqaddima",
-  lede: "The opening of Ibn Khaldūn’s <i>Muqaddimah</i> (1377): the author’s preface, the Introduction on the science of " +
-    "history, the preface to Book One and its six prefatory discussions, paragraph by paragraph, with a new English " +
-    "translation beside the Arabic. Click any Arabic word for its vocalized form, lemma, root and grammar and the " +
-    `entries of Lane’s Lexicon and Wiktionary. The grammar is from CAMeL Tools, ${tagging}.`,
-  credits: "Arabic text: Khalīl Shaḥāda’s edition, revised by Suhayl Zakkār (Dār al-Fikr, Beirut, 1988), as typed for " +
+  name: "Arabic: Ibn Khaldūn and ʿAbd al-Laṭīf",
+  shortName: "Arabic",
+  eyebrow: "Ibn Khaldūn · ʿAbd al-Laṭīf al-Baghdādī",
+  lede: "Two Arabic works of history and observation, paragraph by paragraph, with a new English translation beside the " +
+    "Arabic: the opening of Ibn Khaldūn’s <i>Muqaddimah</i> (1377), the author’s preface, the Introduction on the science " +
+    "of history, the preface to Book One and its six prefatory discussions; and the whole of ʿAbd al-Laṭīf al-Baghdādī’s " +
+    "<i>Kitāb al-Ifāda wa-l-iʿtibār</i> (1204), a physician’s account of Egypt’s plants, animals, monuments, buildings " +
+    "and foods, of the Nile, and of the famine and plague of 1200–1202. Click any Arabic word for its vocalized form, " +
+    `lemma, root and grammar and the entries of Lane’s Lexicon and Wiktionary. The grammar is from CAMeL Tools, ${tagging}.`,
+  credits: "Arabic text of the <i>Muqaddimah</i>: Khalīl Shaḥāda’s edition, revised by Suhayl Zakkār (Dār al-Fikr, Beirut, 1988), as typed for " +
     '<a href="https://shamela.ws/book/12320">al-Maktaba al-Shāmila</a> and published by the ' +
     '<a href="https://openiti.org/">OpenITI</a> project (release 2025.1.9, ' +
-    `<a href="https://doi.org/10.5281/zenodo.17767721">doi:10.5281/zenodo.17767721</a>), ${BY_NC_SA}: the reader’s Arabic ` +
+    `<a href="https://doi.org/10.5281/zenodo.17767721">doi:10.5281/zenodo.17767721</a>), ${BY_NC_SA}. Arabic text of the ` +
+    "<i>Ifāda</i>: Tim Mackintosh-Smith’s edition (Library of Arabic Literature, New York University Press, 2021) from the " +
+    "unique manuscript, quite possibly in the author’s hand (Bodleian Library, Arabic 960, Pococke 230), as converted by the OpenITI project " +
+    `(<a href="https://github.com/OpenITI/0650AH">OpenITI/0650AH</a>), ${BY_NC_SA}. The reader’s Arabic ` +
     "data is for non-commercial use only. Lemmas, roots and morphology: " +
     '<a href="https://github.com/CAMeL-Lab/camel_tools">CAMeL Tools</a> 1.6.0 (MIT), its BERT disambiguator over the ' +
     `calima-msa-r13 database (GPL-2), ${tagging}. Dictionaries: Lane’s <i>Arabic–English Lexicon</i>, ` +
     "“Text provided by Perseus Digital Library, with funding from The U.S. Department of Education and The Max Planck " +
     'Society”, as amended by <a href="https://github.com/laneslexicon/lexicon_xml">laneslexicon</a>; Wiktionary (via ' +
-    `kaikki.org), ${BY_SA} and the GNU Free Documentation License. English: a new translation made for this reader ` +
-    "from the Arabic with AI assistance, reviewed by a second reader against the Arabic, and checked against de Slane’s French (1863–68), " +
-    "consulted in the Classiques des sciences sociales transcription (Université du Québec à Chicoutimi) and not reproduced; not a published translation.",
-  corpus: "the Muqaddimah",
+    `kaikki.org), ${BY_SA} and the GNU Free Documentation License. English: new translations made for this reader ` +
+    "from the Arabic with AI assistance and reviewed by a second reader against the Arabic; the <i>Muqaddimah</i> checked against de Slane’s French (1863–68), " +
+    "consulted in the Classiques des sciences sociales transcription (Université du Québec à Chicoutimi), and the <i>Ifāda</i> " +
+    "against Silvestre de Sacy’s French (1810), consulted in the Internet Archive’s scan; neither is reproduced, and neither English is a published translation.",
+  corpus: "the Arabic shelf",
   searchHint: `Vowel marks and tatweel in a query are ignored (the text itself has none): ${arabic("العَصَبِيَّة")} finds ` +
     `${arabic("العصبية")}. Hamza seats fold together (${arabic("أ إ آ")} = ${arabic("ا")}), and ${arabic("ى")} = ${arabic("ي")}, ` +
     `${arabic("ة")} = ${arabic("ه")}: ${arabic("عصبيه")} finds ${arabic("العصبية")} too. A query matches inside a written ` +
@@ -77,9 +94,19 @@ export const site: ReaderSite = {
       "foundations of a new science of human civilization (<i>ʿilm al-ʿumrān</i>) in the first book. This reader " +
       "covers the preface, the Introduction, the preface to Book One and the six prefatory discussions that open " +
       "its first chapter.",
+  }, {
+    id: "ifada",
+    title: "The Account of Egypt",
+    subtitle: "Kitāb al-Ifāda wa-l-iʿtibār · ʿAbd al-Laṭīf al-Baghdādī",
+    intro: "ʿAbd al-Laṭīf al-Baghdādī (1162–1231), physician, philosopher and grammarian, lived in Cairo through the " +
+      "low Niles of 1200 and 1201 and the famine, plague and earthquake that followed. In 1204 he made this short book " +
+      "out of a longer history of Egypt, keeping only what he had seen himself: in its first book the country, its plants " +
+      "and animals, the pyramids, the Sphinx and the ruins of Memphis (with a dissection of the skeletons of the famine " +
+      "dead that corrected Galen), its houses, boats and foods; in its second the Nile and its rise, and a year-by-year " +
+      "chronicle of 1200–1202. This reader gives the whole book, section by section.",
   }],
-  groups: [PREFACE_AND_INTRODUCTION, CHAPTER_ONE],
-  works: [
+  groups: [PREFACE_AND_INTRODUCTION, CHAPTER_ONE, IFADA_PREFACE, IFADA_BOOK_ONE, IFADA_BOOK_TWO],
+  works: [...[
     {
       slug: "preface",
       abbr: "Muq. Pr.",
@@ -175,7 +202,23 @@ export const site: ReaderSite = {
     levels: [{ name: "Paragraph", list: true, opening: true }],
     sources: { ar: ARABIC_EDITION, en: ENGLISH_EDITION },
     paragraphMarks: true as const,
-  })),
+  })), ...[
+    {
+      slug: "ifada-preface",
+      abbr: "Ifāda 0",
+      title: "مقدمة المؤلف",
+      english: "The Author’s Preface",
+      summary: "The title and the author’s name; why he drew this book out of his longer history of Egypt, keeping what " +
+        "he had seen for himself; its dedication to the caliph al-Nāṣir li-Dīn Allāh; and the table of its two books.",
+      group: IFADA_PREFACE,
+    },
+  ].map((work) => ({
+    ...work,
+    collection: "ifada",
+    // The edition's numbered sections, listed in the outline by their opening words: Ifāda 1.4.58 is [1.4.58].
+    levels: [{ name: "Section", list: true, opening: true }],
+    sources: { ar: IFADA_ARABIC, en: IFADA_ENGLISH },
+  }))],
   sourceNotes: {},
   notes: {
     credit: "Written for this reader’s new English translation, which is not a published one.",
