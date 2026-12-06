@@ -1,14 +1,17 @@
-// Pinned sources of Plutarch's Lives in the Ancient Greek reader. Each file is checked against its SHA-256 after
-// download.
+// Pinned sources of Plutarch in the Ancient Greek reader: the Lives and, from the Moralia, On Isis and Osiris. Each
+// file is checked against its SHA-256 after download.
 //
 // Perseus canonical-greekLit (CC BY-SA 4.0): the Greek of Bernadotte Perrin's Loeb, Plutarch's Lives (1914–1926;
 // public domain), and Perrin's English of the same volumes, one file of each for every life and comparison
-// (tlg0007.tlg001–066). Agis and Cleomenes share a file, as do Tiberius and Caius Gracchus, a book for each life.
+// (tlg0007.tlg001–066). Agis and Cleomenes share a file, as do Tiberius and Caius Gracchus, a book for each life. On
+// Isis and Osiris (tlg089): the Greek of Gregorios Bernardakis's Teubner Moralia, vol. 2 (1889; public domain), and
+// Frank Cole Babbitt's English, Moralia, vol. 5 (Loeb Classical Library, 1936; public domain, its copyright not
+// renewed), with his introduction and notes.
 //
 // GLAUx v2.1 (Alek Keersmaekers, KU Leuven; Zenodo 10.5281/zenodo.17295426, CC BY-SA 4.0): lemma, part-of-speech tag
-// and syntax for every word of the same Perseus text, one file per life or comparison (0007-001 to 0007-066, with
-// 051a–b and 052a–b for the four lives of the shared files). About one sentence in twenty is annotated by hand (GLAUx
-// marks them "manual"), the rest by its tagger.
+// and syntax for every word of the same Perseus text, one file per work (0007-001 to 0007-066, with 051a–b and 052a–b
+// for the four lives of the shared files, and 0007-089). In the Lives about one sentence in twenty is annotated by hand
+// (GLAUx marks them "manual"), the rest by its tagger; On Isis and Osiris by the tagger alone.
 export const PERSEUS_COMMIT = "6d5136fa5a7b50578a054e2217be0cab6badc935";
 export const GLAUX_COMMIT = "be838c1ac152a0a8380ffbb0844504d7d253c1d6"; // tag v2.1
 
@@ -83,7 +86,11 @@ const TEXTS: Readonly<Record<string, readonly [greek: string, greekSha: string, 
   "064": ["grc2", "8d1c346c3da9d9297e461d6454a998732a177de3b1748090e3016756c670c59b", "eng2", "ad2cdf01ca07ee9858967f69d33916bda4da7f4996e709b4627e5c28ac88c82e"],
   "065": ["grc2", "46f5cec7dfca2086ecb8cb87a369230519cbc4baf439369b02c4a4ad96b6629e", "eng2", "a5c5977101c2599277be1c701a6a59c9a63d659a077dc2e00e257e1fa115f2c8"],
   "066": ["grc2", "552b6e4bcc1d8602696c3643825f5894830d3d75f4769c1f458c52061d28ab5e", "eng2", "1354837da93a0770d5853303f2d5a675a50965920e64bff0df487770cd97007b"],
+  "089": ["grc2", "af290ca4200598056330c3ad53e268b6a37bfd1843ceeb07dab93e6ab41b427e", "eng3", "85b43a58cdf2e7d6ff253cb206d820db960e0ad31f29676f69f8883d4e88bbe9"],
 };
+
+/** The translator of each work's English, the name of its cache file: Perrin's, but for the Moralia. */
+const TRANSLATORS: Readonly<Record<string, string>> = { "089": "babbitt" };
 
 /** Each GLAUx file (0007-…): its SHA-256. */
 const ANNOTATIONS: Readonly<Record<string, string>> = {
@@ -155,11 +162,12 @@ const ANNOTATIONS: Readonly<Record<string, string>> = {
   "064": "22250ca6e3f7b0e6795497d5ee1e827045b85dde4a91eaf6828e8e1550f3285d",
   "065": "87d201087aa3411c63ac722d14c2d9a9b199e1a26e7831763a6307a7caa3706b",
   "066": "2aa9154e41e8968947139311bc7025e110486b2633c12bfb8c24a5c1c1f7c5f2",
+  "089": "4caa19b81b6a4ca59d1684e76fbe40a26cd7ad58b6fb7e96a81f8bd83a228901",
 };
 
 /** A work's cache files: its Perseus work's Greek and English (by TLG number), and its GLAUx file. */
 export const filesOf = (tlg: string, glaux: string) =>
-  ({ greek: `${tlg}/greek.xml`, english: `${tlg}/perrin.xml`, glaux: `glaux/${glaux}.xml` }) as const;
+  ({ greek: `${tlg}/greek.xml`, english: `${tlg}/${TRANSLATORS[tlg] ?? "perrin"}.xml`, glaux: `glaux/${glaux}.xml` }) as const;
 
 /** Cache path → [URL, SHA-256]. */
 export const SOURCES: Readonly<Record<string, readonly [string, string]>> = Object.fromEntries([

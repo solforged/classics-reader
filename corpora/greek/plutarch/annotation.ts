@@ -1,5 +1,6 @@
 // Where the Perseus texts of Plutarch's Lives or GLAUx's annotation of them need repair (corpora/greek/prose.ts
-// ProseAnnotation). Every entry is keyed by section ("Plut. Thes. 1.1") and the build throws on one it does not use, and
+// ProseAnnotation); On Isis and Osiris, whose GLAUx annotates another edition, has its own (isis.ts), merged here.
+// Every entry is keyed by section ("Plut. Thes. 1.1") and the build throws on one it does not use, and
 // on a token with no lemma or tag that is not listed here. GLAUx annotates an older state of the same Perseus files, so
 // where the two differ either Perseus has since made a slip (TEXT_FIXES, checked against GLAUx and Perrin's English)
 // or GLAUx's copy had one (VARIANTS); where GLAUx's slip made it read another word, its annotation is repaired
@@ -8,6 +9,7 @@
 // analysis is given here). Where a page break fell, Perseus also prints words in pieces, stray letters, and words run
 // together; GLAUx annotates the pieces as words of their own, and the joined word takes the analysis given here.
 import type { Patch, ProseAnnotation } from "../prose";
+import { ISIS } from "./isis";
 
 /**
  * Words GLAUx leaves without an analysis (a page break fell in them) or analyses wrongly, and words it annotates in
@@ -1085,18 +1087,23 @@ const NO_ENTRY: Readonly<Record<string, string>> = {
 };
 
 export const ANNOTATION: ProseAnnotation = {
-  TEXT_FIXES: Object.fromEntries([...new Set([...Object.keys(TEXT_FIXES), ...Object.keys(RUN_TOGETHER)])].map((at) => [at, [
-    ...TEXT_FIXES[at] ?? [],
-    ...(RUN_TOGETHER[at] ?? []).map((words) => [words.replace(" ", ""), words] as const),
-  ]])),
-  VARIANTS: Object.fromEntries(Object.entries(MISREAD).map(([key, [form]]) => [key, form])),
+  TEXT_FIXES: {
+    ...Object.fromEntries([...new Set([...Object.keys(TEXT_FIXES), ...Object.keys(RUN_TOGETHER)])].map((at) => [at, [
+      ...TEXT_FIXES[at] ?? [],
+      ...(RUN_TOGETHER[at] ?? []).map((words) => [words.replace(" ", ""), words] as const),
+    ]])),
+    ...ISIS.TEXT_FIXES,
+  },
+  VARIANTS: { ...Object.fromEntries(Object.entries(MISREAD).map(([key, [form]]) => [key, form])), ...ISIS.VARIANTS },
   TAG_PATCHES: {
     ...Object.fromEntries(Object.entries(ANALYSES).map(([key, patch]) => [key, [patch]])),
     ...Object.fromEntries(Object.entries(MISREAD).flatMap(([key, [, patch]]) => (patch ? [[key, [patch]]] : []))),
+    ...ISIS.TAG_PATCHES,
   },
-  LEMMA_FIXES,
-  NO_ENTRY,
+  LEMMA_FIXES: { ...LEMMA_FIXES, ...ISIS.LEMMA_FIXES },
+  NO_ENTRY: { ...NO_ENTRY, ...ISIS.NO_ENTRY },
   MISSING: {
+    ...ISIS.MISSING,
     "Plut. Pub. 11.3 τέλη": { lemma: "τέλος", postag: "n-p---na-" }, // GLAUx joins τὰ τέλη (MISREAD)
     "Plut. Cim. 4.2 ὓλῃ": { lemma: "ὕλη", postag: "n-s---fd-" }, // ἐν τῇ Σκαπτῇ ὕλῃ
     "Plut. Cim. 5.4 τὰς": { lemma: "ὁ", postag: "l-p---fa-" },
@@ -1142,6 +1149,7 @@ export const ANNOTATION: ProseAnnotation = {
     "Plut. Art. 13.4 ι": "a stray letter",
     "Plut. Galb. 21.1 χ": "a stray letter",
     "Plut. Oth. 14.2 ι": "a stray letter",
+    ...ISIS.EXTRA,
   },
   SECTION_NUMBERS: {
     "Plut. Sol. 11.1": "11",

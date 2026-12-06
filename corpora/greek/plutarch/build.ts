@@ -1,17 +1,17 @@
-// Builds Plutarch's lives for the Ancient Greek reader (corpora/greek/build.ts) as prose (corpora/greek/prose.ts): one
-// work per life or comparison, each from its own Perseus and GLAUx files.
+// Builds Plutarch for the Ancient Greek reader (corpora/greek/build.ts) as prose (corpora/greek/prose.ts): one work
+// per life, comparison or essay of the Moralia, each from its own Perseus and GLAUx files.
 import { buildProse, proseLemmas, type ProseCollection } from "../prose";
 import { ANNOTATION } from "./annotation";
-import { LIVES, plutarch } from "./site";
+import { plutarch, WORKS } from "./site";
 import { filesOf } from "./sources";
 
-const LIVES_BUILD: ProseCollection = {
-  id: "plutarch", translator: "Perrin", noteKey: "pe", annotation: ANNOTATION,
+const PLUTARCH: ProseCollection = {
+  id: "plutarch", translator: "Perrin and Babbitt", noteKey: "pe", annotation: ANNOTATION,
   works: plutarch.works.map((info, i) => {
-    const { tlg, book, glaux = tlg } = LIVES[i]!;
+    const { tlg, book, glaux = tlg } = WORKS[i]!;
     return { info, files: filesOf(tlg, glaux), book };
   }),
 };
 
-export const lemmas = (): Promise<Set<string>> => proseLemmas(LIVES_BUILD);
-export const build = () => buildProse(LIVES_BUILD);
+export const lemmas = (): Promise<Set<string>> => proseLemmas(PLUTARCH);
+export const build = () => buildProse(PLUTARCH);

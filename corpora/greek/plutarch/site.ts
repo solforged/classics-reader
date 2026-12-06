@@ -1,11 +1,12 @@
 // Plutarch: the Parallel Lives, every pair with its comparison where one survives, and the four lives without a pair,
 // in Greek (Bernadotte Perrin's Loeb text as Perseus gives it, with GLAUx's annotation of the same words) and Perrin's
-// English, one section per row. A collection of the Ancient Greek reader (corpora/greek/site.ts).
-import type { Collection, WorkInfo } from "../../../src/sites/types";
+// English, one section per row; and from the Moralia, On Isis and Osiris, in Bernardakis's Greek and Babbitt's English,
+// one chapter per row. A collection of the Ancient Greek reader (corpora/greek/site.ts).
+import type { CitationLevel, Collection, WorkInfo } from "../../../src/sites/types";
 
-/** A life or a comparison, and where Perseus and GLAUx keep it. */
-export interface Life {
-  /** Perseus's work, tlg0007.tlg…: one life or comparison, or two lives in books (Agis and Cleomenes). */
+/** A life, a comparison or an essay, and where Perseus and GLAUx keep it. */
+export interface PlutarchWork {
+  /** Perseus's work, tlg0007.tlg…: one life, comparison or essay, or two lives in books (Agis and Cleomenes). */
   tlg: string;
   /** The book of the Perseus work that holds the life ("Agis"), when the work holds two. */
   book?: string;
@@ -22,7 +23,7 @@ export interface Life {
 const VOLUMES: Readonly<Record<number, number>> = { 1: 1914, 2: 1914, 3: 1916, 4: 1916, 5: 1917, 6: 1918, 7: 1919, 8: 1919, 9: 1920, 10: 1921, 11: 1926 };
 
 /** The pairs in the order of the manuscripts and of Perseus's numbering, each with its Loeb volume. */
-const PAIRS: readonly { group: string; volume: number; lives: readonly Life[] }[] = [
+const PAIRS: readonly { group: string; volume: number; lives: readonly PlutarchWork[] }[] = [
   {
     group: "Theseus and Romulus", volume: 1, lives: [
       {
@@ -516,32 +517,51 @@ const PAIRS: readonly { group: string; volume: number; lives: readonly Life[] }[
   },
 ];
 
-/** Every life and comparison in order. */
-export const LIVES: readonly Life[] = PAIRS.flatMap((pair) => pair.lives);
+/** From the Moralia: Bernardakis's Teubner text (1889) and Babbitt's Loeb English (vol. 5, 1936), cited by chapter. */
+const MORALIA: readonly PlutarchWork[] = [
+  {
+    tlg: "089", slug: "plutarch-isis-and-osiris", abbr: "Plut. De Is. et Os.", title: "On Isis and Osiris",
+    english: "The myth of Osiris and its meaning",
+    summary: "Plutarch writes for Clea, a priestess at Delphi: why the Egyptian priests keep their rules of purity, and " +
+      "how their wisdom speaks in riddles (1–11). The myth: Osiris’s reign, his murder by Typhon, Isis’s search and " +
+      "Horus’s revenge (12–20). Its readings: as the deeds of kings or of demigods, as the Nile and the sea, the sun and " +
+      "the moon (21–44); and best, as the strife of a good power and an evil that the Persians and Plato also teach, " +
+      "Isis being the nature that receives the good (45–64). Last, against making the gods crops and seasons, why the " +
+      "Egyptians worship animals, and the robes of Isis and Osiris and the incense kyphi (65–80).",
+  },
+];
+
+/** Every work in order: the lives and comparisons, then the Moralia. */
+export const WORKS: readonly PlutarchWork[] = [...PAIRS.flatMap((pair) => pair.lives), ...MORALIA];
+
+const info = ({ slug, abbr, title, english, summary }: PlutarchWork, group: string, levels: readonly CitationLevel[],
+  sources: WorkInfo["sources"]): WorkInfo => ({ slug, abbr, title, english, summary, collection: "plutarch", group, levels, sources });
 
 export const plutarch: Collection = {
   info: {
     id: "plutarch",
     title: "Plutarch",
-    subtitle: "Πλούταρχος · Βίοι Παράλληλοι · the Parallel Lives",
-    notes: { credit: "Bernadotte Perrin’s note to his translation (Loeb Classical Library, 1914–1926), via the Perseus Digital Library.", introLabel: "About this life" },
+    subtitle: "Πλούταρχος · Βίοι Παράλληλοι · Περὶ Ἴσιδος καὶ Ὀσίριδος · the Parallel Lives and On Isis and Osiris",
+    notes: {
+      credit: "The translator’s note (Loeb Classical Library): Bernadotte Perrin’s to the Lives (1914–1926), Frank Cole " +
+        "Babbitt’s to On Isis and Osiris (1936); via the Perseus Digital Library.",
+      introLabel: "Introduction",
+    },
     group: "History & Biography",
   },
-  groups: PAIRS.map((pair) => pair.group),
-  credits: "Plutarch: Bernadotte Perrin’s Loeb text and translation of the Lives (1914–1926), public domain, via the " +
-    'Perseus Digital Library; annotation from GLAUx 2.1, partly by hand, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.',
-  works: PAIRS.flatMap(({ group, volume, lives }) => lives.map(({ slug, abbr, title, english, summary }): WorkInfo => ({
-    slug,
-    abbr,
-    title,
-    english,
-    summary,
-    collection: "plutarch",
-    group,
-    levels: [{ name: "Chapter", list: true, opening: true }, { name: "Section" }],
-    sources: {
-      grc: `Bernadotte Perrin, Loeb Classical Library, vol. ${volume} (${VOLUMES[volume]}); annotation: GLAUx 2.1, partly by hand (CC BY-SA 4.0)`,
-      en: `Bernadotte Perrin, Loeb Classical Library, vol. ${volume} (${VOLUMES[volume]})`,
-    },
-  }))),
+  groups: [...PAIRS.map((pair) => pair.group), "Moralia"],
+  credits: "Plutarch: Bernadotte Perrin’s Loeb text and translation of the Lives (1914–1926), and Gregorios Bernardakis’s " +
+    "text (1889) and Frank Cole Babbitt’s Loeb translation (1936) of On Isis and Osiris, public domain, via the Perseus " +
+    'Digital Library; annotation from GLAUx 2.1, partly by hand for the Lives, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.',
+  works: [
+    ...PAIRS.flatMap(({ group, volume, lives }) => lives.map((life) => info(life, group,
+      [{ name: "Chapter", list: true, opening: true }, { name: "Section" }], {
+        grc: `Bernadotte Perrin, Loeb Classical Library, vol. ${volume} (${VOLUMES[volume]}); annotation: GLAUx 2.1, partly by hand (CC BY-SA 4.0)`,
+        en: `Bernadotte Perrin, Loeb Classical Library, vol. ${volume} (${VOLUMES[volume]})`,
+      }))),
+    ...MORALIA.map((essay) => info(essay, "Moralia", [{ name: "Chapter", list: true, opening: true }], {
+      grc: "Gregorios Bernardakis, Moralia, vol. 2 (Teubner, 1889); annotation: GLAUx 2.1, automatic, repaired by hand where its text differs (CC BY-SA 4.0)",
+      en: "Frank Cole Babbitt, Loeb Classical Library, Moralia, vol. 5 (1936)",
+    })),
+  ],
 };
