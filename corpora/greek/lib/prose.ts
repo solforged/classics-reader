@@ -165,11 +165,12 @@ function walkGreek(root: Element, where: string, out: Section<Span[]>[],
   /**
    * Reads an element's children; verse in it, its lines broken by <lb/>, becomes lines: Schenkl's Epictetus begins
    * each line with one, after the prose that leads into the quotation; Leopold's Marcus breaks the lines with them,
-   * and what comes before the first is the first line.
+   * and what comes before the first is the first line. A numbered <lb n="5"/> marks a line of the printed page in prose
+   * (First1KGreek's Philo), and is no break.
    */
   const lines = (el: Node, kind: SpanKind): void => {
     const parts = children(el);
-    const breaks = parts.flatMap((c, i) => (isElement(c) && c.localName === "lb" ? [i] : []));
+    const breaks = parts.flatMap((c, i) => (isElement(c) && c.localName === "lb" && !c.hasAttribute("n") ? [i] : []));
     if (!breaks.length) return parts.forEach((c) => walk(c, kind));
     const before = parts.slice(0, breaks[0]);
     if (before.some((c) => /\S/u.test(c.textContent ?? ""))) blocks.line(() => before.forEach((c) => walk(c, kind)));
@@ -277,6 +278,7 @@ function walkGreek(root: Element, where: string, out: Section<Span[]>[],
         return;
       }
       case "pb":
+      case "lb": // a line of the printed page (First1KGreek's Philo), in a paragraph or after it
       case "label": // the numbers of sections printed as one, "(25, 26)" (Schenkl's Epictetus 2.13.25)
       case "head":
         return;
