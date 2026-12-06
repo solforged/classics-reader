@@ -258,6 +258,15 @@ export const site: ReaderSite = {
         "shapes and building of the boats on the Nile.",
       group: IFADA_BOOK_ONE,
     },
+    {
+      slug: "ifada-1-6",
+      abbr: "Ifāda 1.6",
+      title: "الفصل السادس في غرائب أطعمتها",
+      english: "Book One, Chapter 6: Remarkable Foods",
+      summary: "The sweets and dishes of Egypt (nīda made from sprouted wheat, sugar confections, salted and pickled " +
+        "fish) and the field mice that the people of the countryside eat.",
+      group: IFADA_BOOK_ONE,
+    },
   ].map((work) => ({
     ...work,
     collection: "ifada",
