@@ -19,7 +19,7 @@ Each work is a collection under `corpora/greek/`, or joins its author's, in the 
 | 1 | Josephus, *Against Apion* I, with Manetho on the Hyksos and the Exodus (I.73–105, 227–287) | Niese (1889), `tlg0526.tlg003.perseus-grc2` | Whiston, `perseus-eng2` | `0526-003`, tagger only | done: all of Book I, 11,735 words in 320 sections |
 | 2 | Diodorus I.10–98: Egypt | Vogel (Teubner, 1888), `tlg0060.tlg001.perseus-grc5` (Books 1–5) | Oldfather, Loeb vol. I (1933), on [LacusCurtius](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/1A*.html), pages `1A`–`1D` | `0060-001` | done: 28,629 words in 665 sections |
 | 3 | Plutarch, *On Isis and Osiris* | Bernardakis (1889), `tlg0007.tlg089.perseus-grc2` | Babbitt, Loeb (1936), `perseus-eng3` | `0007-089`, tagger only, of another edition | done: 15,858 words in 80 chapters |
-| 4 | Strabo XVII.1: Alexandria and the Nile | Meineke (1877), `tlg0099.tlg001.perseus-grc2` | Hamilton and Falconer (1854–1857), `perseus-eng4` | `0099-001` | 14,068 words; all of Book XVII is 21,827 |
+| 4 | Strabo XVII.1: Alexandria and the Nile | Meineke (1877), `tlg0099.tlg001.perseus-grc2` | Hamilton and Falconer (1854–1857), `perseus-eng4` | `0099-001` | done: 12,340 words in 54 sections; all of Book XVII is 21,827 |
 | 5 | Philo, *Against Flaccus*: Alexandria in 38 CE | Cohn and Reiter, First1KGreek `tlg0018.tlg030.1st1K-grc1` | Yonge (1854–1855), `1st1K-eng1` | `0018-030`, tagger only, of a Greek Wikisource text: compare it with Cohn and Reiter first | 18,783 words |
 
 ### Josephus: done
@@ -46,6 +46,8 @@ GLAUx's `0007-089` does not annotate the Perseus text, but a copy on the Greek W
 
 Every difference is repaired by hand in `plutarch/isis.ts`: about 200 printed words that GLAUx's text spells or reads otherwise, about 200 that it lacks, and about 190 of its tokens that Bernardakis does not print. Since a chapter holds about 200 words, a repair can name the nth of several like words (`"13 τῶν#2"`).
 
-### Strabo
+### Strabo: done
 
-Jones's Strabo (`perseus-eng3`) ends at Book XIV, so Book XVII takes Hamilton and Falconer. Their section numbers run parallel to Meineke's; check each chapter's opening. GLAUx's `0099-001` is Perseus's text, as for the other works.
+Chapter 1 of Book XVII is in the reader as `corpora/greek/strabo`, cut from the whole *Geography* with `ProseWork.excerpts`. Jones's Strabo (`perseus-eng3`) ends at Book XIV, so the English is Hamilton and Falconer's. Their 54 sections pair one for one with Meineke's; at three of them (17.1.1, 2 and 5) a linking sentence sits in the section before or after.
+
+Their book summary (chapter `argument`) is skipped, like Vogel's, and the tables of figures in their notes print as tables. GLAUx's `0099-001` is Perseus's text, so every word aligned. The Perseus text needed a dozen small repairs: capitals printed as a breathing before a small letter, asterisks where GLAUx's copy prints a crux, and a word broken in two. GLAUx needed about a dozen lemma fixes.

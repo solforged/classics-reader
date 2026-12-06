@@ -92,13 +92,13 @@ function withoutNotes(el: Node): string {
  * blocks from one of its elements. A chapter the edition divides no further (a translation's) is one section, "1". A
  * book the edition divides into sections without chapters (Niese's Josephus) is cited by book and section: it is read
  * as one chapter, numbered as the book. An edition divided into sections alone (Bernardakis's On Isis and Osiris) is
- * cited by section: its sections belong to no chapter (""). A book's table of contents (Vogel's Diodorus, chapter
- * "arg") is left out.
+ * cited by section: its sections belong to no chapter (""). A book's table of contents or summary (Vogel's Diodorus,
+ * chapter "arg"; Hamilton and Falconer's Strabo, "argument") is left out.
  */
 function sections<T>(work: Element, what: string,
   read: (el: Element, out: Section<T>, where: string) => void): Section<T>[] {
   const out: Section<T>[] = [];
-  const chapters = divs(work, "chapter").filter((chapter) => chapter.getAttribute("n") !== "arg");
+  const chapters = divs(work, "chapter").filter((chapter) => !/^arg(ument)?$/u.test(chapter.getAttribute("n") ?? ""));
   for (const chapter of chapters.length || !divs(work, "section").length ? chapters : [work]) {
     const whole = chapter === work && /^(edition|translation)$/u.test(work.getAttribute("type") ?? "");
     const c = whole ? "" : (chapter.getAttribute("n") ?? "").toLowerCase();
@@ -486,6 +486,18 @@ function walkEnglish(root: Element, marks: (el: Element) => Marks, where: string
         return "";
       case "p": // a note of several paragraphs (Long's)
         return `<p>${inner()}</p>`;
+      case "list": { // a table of figures (Hamilton and Falconer's): rows of cells, the first row its header
+        const items = children(node).filter(isElement).filter((c) => c.localName === "item");
+        const rend = node.getAttribute("rend");
+        if (rend === "table") return `<table>${items.map(html).join("")}</table>`;
+        if (rend !== "row") throw new Error(`${where}: list "${rend}" in a note`);
+        const cell = node.getAttribute("type") === "header" ? "th" : "td";
+        return `<tr>${items.map((item) => `<${cell}>${html(item)}</${cell}>`).join("")}</tr>`;
+      }
+      case "item":
+        return inner();
+      case "seg":
+        return node.getAttribute("rend") === "super" ? `<sup>${inner()}</sup>` : inner();
       case "q": {
         const { open, close, continued } = marks(node);
         return `${continued ? "" : open}${inner()}${close}`;

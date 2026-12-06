@@ -1944,6 +1944,9 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
 .dict-via { color: var(--muted); font-size: 0.82em; }
 .compound-part { color: var(--muted); font-size: 0.9em; overflow-wrap: anywhere; }
 .wp-note { line-height: 1.55; }
+.wp-note table { border-collapse: collapse; margin: 0.4rem 0; font-variant-numeric: tabular-nums; }
+.wp-note th, .wp-note td { padding: 0 0.8rem 0 0; text-align: left; vertical-align: top; }
+.wp-note th { color: var(--muted); font-weight: normal; }
 .wp-empty { color: var(--muted); font-style: italic; }
 .prep-summary { color: var(--muted); font-size: 0.88rem; margin: 0 0 0.8rem; }
 .prep-actions {
