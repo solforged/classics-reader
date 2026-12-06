@@ -26,6 +26,8 @@ import { load } from "cheerio";
 import { ARTE_BOOKS, ARTE_WIKISOURCE, PRINCE_UNITS } from "../corpora/italian/machiavelli/sources";
 import { DISCORSI_SECTIONS } from "../corpora/italian/machiavelli/discorsi-sources";
 import { loadUnits, readEnglish, readNotes } from "../corpora/muqaddimah/lib/units";
+import { textData } from "../corpora/muqaddimah/lib/texts";
+import { TEXT_IDS } from "../corpora/muqaddimah/sources";
 import { missingTerms } from "../corpora/russian-radicals/bogdanov/lib/termbase";
 import { CONLLU_SHA as BOGDANOV_CONLLU, TEKTOLOGY_CONLLU_SHA } from "../corpora/russian-radicals/bogdanov/sources";
 import { TEKTOLOGY_WORKS } from "../corpora/russian-radicals/bogdanov/tektology";
@@ -62,7 +64,6 @@ export interface WordDiff {
 
 const MACH_DATA = join(ROOT, "corpora", "italian", "machiavelli", "data");
 const MACH_CACHE = join(ROOT, ".cache", "sources", "italian", "machiavelli");
-const MUQ_DATA = join(ROOT, "corpora", "muqaddimah", "data");
 const FARNEWORTH_CACHE = join(MACH_CACHE, "farneworth-wikisource.json");
 
 /** Normalize punctuation/typography and split into lowercase alphanumeric/apostrophe word tokens. */
@@ -702,61 +703,65 @@ export function verifyMuqaddimahNoteQuotes(
   return errors;
 }
 
-/** Audit Muqaddimah AI-assisted English & translator's notes. */
+/** Audit the Arabic shelf's AI-assisted English & translator's notes, text by text (the Muqaddimah, the Ifāda). */
 async function auditMuqaddimah(): Promise<CheckResult> {
   const errors: string[] = [];
-  const unitsFile = await loadUnits();
-  const arabicByPid = new Map<string, string>();
-  const englishByPid = new Map<string, string>();
-
+  let rows = 0;
+  let noteCount = 0;
   let totalArWords = 0;
   let totalEnWords = 0;
 
-  for (const unit of unitsFile.units) {
-    const conllu = readFileSync(join(MUQ_DATA, "conllu", `${unit.id}.conllu`), "utf-8");
-    for (const [pid, text] of readMuqaddimahConlluArabic(conllu)) arabicByPid.set(pid, text);
-    const english = await readEnglish(unit);
-    const unitLines: string[] = [];
-    for (const [pid, text] of english) {
-      englishByPid.set(pid, text);
-      unitLines.push(text);
-      const ar = arabicByPid.get(pid) ?? "";
-      const aw = ar.split(/\s+/u).filter(Boolean).length;
-      const ew = text.split(/\s+/u).filter(Boolean).length;
-      totalArWords += aw;
-      totalEnWords += ew;
-      if (aw >= 25) {
-        const ratio = ew / aw;
-        if (ratio < 1.15 || ratio > 2.4) {
-          errors.push(`Muqaddimah ${pid}: word-ratio outlier en/ar=${ratio.toFixed(2)} (ar=${aw}, en=${ew})`);
+  for (const text of TEXT_IDS) {
+    const label = text === "muqaddimah" ? "Muqaddimah" : "Ifāda";
+    const unitsFile = await loadUnits(text);
+    const arabicByPid = new Map<string, string>();
+    const englishByPid = new Map<string, string>();
+    for (const unit of unitsFile.units) {
+      const conllu = readFileSync(join(textData(text), "conllu", `${unit.id}.conllu`), "utf-8");
+      for (const [pid, arabic] of readMuqaddimahConlluArabic(conllu)) arabicByPid.set(pid, arabic);
+      const english = await readEnglish(text, unit);
+      const unitLines: string[] = [];
+      for (const [pid, en] of english) {
+        englishByPid.set(pid, en);
+        unitLines.push(en);
+        const ar = arabicByPid.get(pid) ?? "";
+        const aw = ar.split(/\s+/u).filter(Boolean).length;
+        const ew = en.split(/\s+/u).filter(Boolean).length;
+        totalArWords += aw;
+        totalEnWords += ew;
+        if (aw >= 25) {
+          const ratio = ew / aw;
+          if (ratio < 1.15 || ratio > 2.4) {
+            errors.push(`${label} ${pid}: word-ratio outlier en/ar=${ratio.toFixed(2)} (ar=${aw}, en=${ew})`);
+          }
+        }
+        if (/\p{Script=Arabic}/u.test(en)) errors.push(`${label} ${pid}: Arabic script left in the English`);
+        checkProsePunctuation(`${label} ${pid}`, en, errors);
+        for (const m of unlicensedHedges(en, ar, "ar")) {
+          errors.push(`${label} ${pid}: suspicious hedge/modernism marker "${m}"`);
         }
       }
-      if (/\p{Script=Arabic}/u.test(text)) errors.push(`Muqaddimah ${pid}: Arabic script left in the English`);
-      checkProsePunctuation(`Muqaddimah ${pid}`, text, errors);
-      for (const m of unlicensedHedges(text, ar, "ar")) {
-        errors.push(`Muqaddimah ${pid}: suspicious hedge/modernism marker "${m}"`);
-      }
+      const qErr = checkDoubleQuotes(unitLines);
+      if (qErr) errors.push(`${label} ${unit.id}: ${qErr}`);
     }
-    const qErr = checkDoubleQuotes(unitLines);
-    if (qErr) errors.push(`Muqaddimah ${unit.id}: ${qErr}`);
-  }
 
-  const notes = await readNotes(new Set(englishByPid.keys()));
-  let noteCount = 0;
-  for (const [pid, list] of notes) {
-    noteCount += list.length;
-    for (const note of list) {
-      for (const m of unlicensedHedges(note, undefined, "ar")) {
-        errors.push(`Muqaddimah note ${pid}: suspicious hedge/modernism marker "${m}"`);
+    const notes = await readNotes(text, new Set(englishByPid.keys()));
+    for (const [pid, list] of notes) {
+      noteCount += list.length;
+      for (const note of list) {
+        for (const m of unlicensedHedges(note, undefined, "ar")) {
+          errors.push(`${label} note ${pid}: suspicious hedge/modernism marker "${m}"`);
+        }
       }
     }
+    errors.push(...verifyMuqaddimahNoteQuotes(notes, arabicByPid));
+    rows += englishByPid.size;
   }
-  errors.push(...verifyMuqaddimahNoteQuotes(notes, arabicByPid));
 
   return {
-    name: "Muqaddimah (AI-assisted English + notes)",
+    name: "Arabic shelf: Muqaddimah, Ifāda (AI-assisted English + notes)",
     status: errors.length ? "fail" : "pass",
-    detail: `${englishByPid.size} rows (ar=${totalArWords.toLocaleString("en")}w, en=${totalEnWords.toLocaleString("en")}w, en/ar=${(totalEnWords / totalArWords).toFixed(2)}), ${noteCount} notes verified`,
+    detail: `${rows} rows (ar=${totalArWords.toLocaleString("en")}w, en=${totalEnWords.toLocaleString("en")}w, en/ar=${(totalEnWords / totalArWords).toFixed(2)}), ${noteCount} notes verified`,
     errors,
   };
 }

@@ -1,12 +1,16 @@
-// Builds the Muqaddimah edition into generated/muqaddimah/. Run `READER=muqaddimah bun run fetch` first.
+// Builds the Arabic shelf (reader `muqaddimah`) into generated/muqaddimah/. Run `READER=muqaddimah bun run fetch` first.
 //
-// Nine works (the author's preface, the Introduction, the Book One preface and the six prefatory discussions), one row
-// per row of lib/openiti.ts: a paragraph of the edition (a long one cut at sentence ends into rows of at most about 250
-// words), a verse passage (a stanza, one line per verse line) or a heading. A row cut from the paragraph before it is
-// marked `continues`, which the page shows by opening only the other rows with ¶ (WorkInfo.paragraphMarks). The Arabic is
-// derived from the pinned OpenITI download (lib/openiti.ts) and must equal, character for character, the text the
-// CoNLL-U tags (paragraph by paragraph, verse line by verse line); the CoNLL-U, units.json and the Wiktionary extract
-// are vendored and pinned by hash, so a reviewed replacement is a copy into data/ and an update of the pins.
+// Each text of sources.ts TEXTS gives works, and a work one row per row of its parser (lib/texts.ts). The Muqaddimah's
+// nine works (the author's preface, the Introduction, the Book One preface and the six prefatory discussions) have one
+// row per row of lib/openiti.ts: a paragraph of the edition (a long one cut at sentence ends into rows of at most about
+// 250 words), a verse passage (a stanza, one line per verse line) or a heading. A row cut from the paragraph before it is
+// marked `continues`, which the page shows by opening only the other rows with ¶ (WorkInfo.paragraphMarks). The Ifāda's
+// (lib/lal.ts) are the edition's numbered sections: prose, a list (a stanza of lines without hemistichs) or prose that
+// ends in verse (a prose unit, then a stanza). The Arabic is derived from the pinned OpenITI download and must equal,
+// character for character, the text the CoNLL-U tags (paragraph by paragraph, verse line by verse line); the CoNLL-U,
+// units.json and the Wiktionary extract are vendored and pinned by hash, so a reviewed replacement is a copy into data/
+// and an update of the pins. A text's units.json may list only some of its works, in order (a text lands chapter by
+// chapter); the site lists exactly the works of every units.json.
 //
 // The words. A written word is one piece with one analysis per syntactic word of its clitic cluster, as the Hebrew Bible
 // edition gives a Hebrew word one analysis per morpheme; every analysis shows the word's own vocalized form (the edition
@@ -14,11 +18,11 @@
 // lemma is looked up in Lane's Lexicon (by root) and Wiktionary (packs/ara/build/lexicon.ts); the build fails if too few
 // words have an entry, and if an exception table of the Arabic pack went unused.
 //
-// The English is data/en/<unit>.tsv, one line per row of the unit, which the build requires: a missing, extra, repeated
-// or misplaced row stops it. A verse row's English separates its lines with " / " and must have as many as the Arabic.
-// A verse row's Arabic is marked `hemistichs`: each line holds two hemistichs, which the page sets apart. Translator's
-// notes are the optional data/notes.tsv (lib/units.ts readNotes): each line is a note on a row's English, shown as an
-// `n` marker; a row it names must exist.
+// The English is data/<text>/en/<unit>.tsv, one line per row of the unit, which the build requires: a missing, extra,
+// repeated or misplaced row stops it. A row with verse lines separates them in its English with " / " and must have as
+// many as the Arabic (after the prose, for a prose row that ends in verse). Verse lines that hold two hemistichs are
+// marked `hemistichs`, which the page sets apart. Translator's notes are the optional data/<text>/notes.tsv (lib/units.ts
+// readNotes): each line is a note on a row's English, shown as an `n` marker; a row it names must exist.
 import { join } from "node:path";
 import { LANE_ROOT_NOTE, loadAraLexicon } from "../../packs/ara/build/lexicon";
 import { fold } from "../../packs/ara/spelling";
@@ -27,14 +31,14 @@ import { Concordance, Outputs, statsLine } from "../../scripts/core/outputs";
 import type { Row, SourceUnit, TextUnit, Work } from "../../scripts/core/types";
 import type { Article, DictHit } from "../../src/lib/dict";
 import { parseMorph } from "../../src/lib/morph";
-import { CACHE } from "./fetch";
 import { Annotator, type Occurrence } from "./lib/annotate";
 import { parseUnit } from "./lib/conllu";
-import { countWords, parseOpenITI, type OitiRow } from "./lib/openiti";
+import { countWords, type OitiRow, type OitiWork } from "./lib/openiti";
 import { readPinned } from "../../scripts/core/pins";
-import { DATA, loadUnits, noteHtml, readEnglish, readNotes, type UnitInfo } from "./lib/units";
+import { CACHE, DATA, readText, textData } from "./lib/texts";
+import { loadUnits, noteHtml, readEnglish, readNotes, type UnitInfo, type UnitsFile } from "./lib/units";
 import { site } from "./site";
-import { CONLLU_SHA, DERIVED, OPENITI, WIKTIONARY_SHA } from "./sources";
+import { CONLLU_SHA, DERIVED, TEXT_IDS, WIKTIONARY_SHA, type TextId } from "./sources";
 
 /**
  * Share of each work's words, names, foreign words and numerals in digits apart, whose lemma must have an entry in Lane
@@ -44,17 +48,29 @@ import { CONLLU_SHA, DERIVED, OPENITI, WIKTIONARY_SHA } from "./sources";
  */
 const MIN_COVERAGE = 0.9;
 
-const units = await loadUnits();
-const rowNotes = await readNotes(new Set(units.units.flatMap((unit) => unit.pids)));
-const openiti = parseOpenITI(await readPinned(join(CACHE, DERIVED.openiti), OPENITI.sha256, "the OpenITI download"));
+interface TextData {
+  id: TextId;
+  units: UnitsFile;
+  notes: Map<string, string[]>;
+  works: OitiWork[];
+}
 
-if (openiti.map((work) => work.slug).join() !== units.works.map((work) => work.slug).join()) {
-  throw new Error("units.json lists other works than lib/openiti.ts finds in the download");
+const texts: TextData[] = [];
+for (const id of TEXT_IDS) {
+  const units = await loadUnits(id);
+  const works = await readText(id);
+  const slugs = works.map((work) => work.slug);
+  const listed = units.works.map((work) => slugs.indexOf(work.slug));
+  if (listed.some((at, i) => at < 0 || (i > 0 && at <= listed[i - 1]!))) {
+    throw new Error(`data/${id}/units.json lists works that the download does not have, in this order: ${units.works.map((work) => work.slug).join(" ")}`);
+  }
+  texts.push({ id, units, notes: await readNotes(id, new Set(units.units.flatMap((unit) => unit.pids))), works });
 }
-if (site.works.map((work) => work.slug).join() !== units.works.map((work) => work.slug).join()) {
-  throw new Error("The site lists other works than units.json");
+const listedWorks = texts.flatMap((text) => text.units.works);
+if (site.works.map((work) => work.slug).join() !== listedWorks.map((work) => work.slug).join()) {
+  throw new Error("The site lists other works than the texts' units.json");
 }
-for (const [index, work] of units.works.entries()) {
+for (const [index, work] of listedWorks.entries()) {
   if (site.works[index]!.english.replaceAll("’", "'") !== work.title_en) {
     throw new Error(`${work.slug}: the site's English title "${site.works[index]!.english}" is not units.json's "${work.title_en}"`);
   }
@@ -65,16 +81,21 @@ await readPinned(wiktionary, WIKTIONARY_SHA, "data/wiktionary.json");
 const lexicon = await loadAraLexicon({ laneDir: join(CACHE, DERIVED.lane), wiktionary });
 const an = new Annotator(lexicon);
 
-const rowsOf = new Map<string, OitiRow>(openiti.flatMap((work) => work.rows.map((row) => [row.pid, row] as const)));
+const rowsOf = new Map<string, OitiRow>(texts.flatMap((text) => text.works.flatMap((work) => work.rows.map((row) => [row.pid, row] as const))));
 
-/** The English of a row as units: one line, or a verse row's lines. */
+/** Verse lines that are each two hemistichs, " ... " apart (not the lines of a list). */
+const hemistichs = (lines: readonly string[]): boolean => lines.every((line) => line.includes(" ... "));
+
+/**
+ * The English of a row, split at " / ": one line for prose or a heading, a line per verse line of a verse row, and the
+ * prose and then a line per verse line for a prose row that ends in verse.
+ */
 function englishLines(row: OitiRow, text: string): string[] {
   const lines = text.split(" / ");
-  if (row.kind !== "verse") {
-    if (lines.length > 1) throw new Error(`${row.pid}: the English has " / " verse separators, but the row is ${row.kind === "head" ? "a heading" : "prose"}`);
-    return lines;
+  const expected = row.kind === "verse" ? row.lines!.length : 1 + (row.lines?.length ?? 0);
+  if (lines.length !== expected) {
+    throw new Error(`${row.pid}: the English has ${lines.length} parts apart by " / ", the ${row.kind} row ${expected}`);
   }
-  if (lines.length !== row.lines!.length) throw new Error(`${row.pid}: ${row.lines!.length} Arabic verse lines, ${lines.length} in the English`);
   return lines;
 }
 
@@ -82,9 +103,10 @@ function englishLines(row: OitiRow, text: string): string[] {
  * One unit's rows: the Arabic with its analyses, beside the English. Checks the CoNLL-U against the download. The
  * translator's notes of its rows are added to `workNotes`, keyed "<pid>-n<k>" for the row's k-th note.
  */
-async function buildUnit(unit: UnitInfo, table: AnalysisTable, workNotes: Record<string, string>): Promise<Row[]> {
+async function buildUnit(text: TextData, unit: UnitInfo, table: AnalysisTable, workNotes: Record<string, string>): Promise<Row[]> {
+  const name = `data/${text.id}/conllu/${unit.id}.conllu`;
   const paragraphs = parseUnit(
-    await readPinned(join(DATA, "conllu", `${unit.id}.conllu`), CONLLU_SHA[unit.id], `data/conllu/${unit.id}.conllu`),
+    await readPinned(join(textData(text.id), "conllu", `${unit.id}.conllu`), CONLLU_SHA[`${text.id}/${unit.id}`]!, name),
     unit.id,
   );
   let at = 0;
@@ -93,7 +115,7 @@ async function buildUnit(unit: UnitInfo, table: AnalysisTable, workNotes: Record
     throw new Error(`${unit.id}: the CoNLL-U has ${paragraphs.length} paragraphs and units.json ${unit.pids.length}; they differ at ` +
       `${paragraphs[at]?.pid ?? "its end"} (CoNLL-U) and ${unit.pids[at] ?? "its end"} (units.json)`);
   }
-  const english = await readEnglish(unit);
+  const english = await readEnglish(text.id, unit);
   const continues = new Set(unit.continues);
   let words = 0;
   const rows = paragraphs.map((paragraph): Row => {
@@ -110,45 +132,57 @@ async function buildUnit(unit: UnitInfo, table: AnalysisTable, workNotes: Record
     }
     words += countWords(row.text);
     const key = String(row.n);
-    const text = english.get(row.pid)!;
-    const noteKeys = (rowNotes.get(row.pid) ?? []).map((note, index) => {
+    const noteKeys = (text.notes.get(row.pid) ?? []).map((note, index) => {
       const noteKey = `${row.pid}-n${index + 1}`;
       workNotes[noteKey] = `<p>${noteHtml(note)}</p>`;
       return noteKey;
     });
     const noted = noteKeys.length ? { notes: noteKeys } : {};
-    if (row.kind === "verse") {
-      if (paragraph.sentences.length !== row.lines!.length) throw new Error(`${row.pid}: ${paragraph.sentences.length} sentences for ${row.lines!.length} verse lines`);
-      paragraph.sentences.forEach((sentence, i) => {
+    const verseLines = (sentences: typeof paragraph.sentences): SourceUnit["lines"] => {
+      sentences.forEach((sentence, i) => {
         if (sentence.text !== row.lines![i]) throw new Error(`${sentence.id}: the CoNLL-U verse line is not the download's`);
       });
+      return sentences.map((sentence) => an.pieces([sentence], table));
+    };
+    const parts = englishLines(row, english.get(row.pid)!);
+    if (row.kind === "verse") {
+      if (paragraph.sentences.length !== row.lines!.length) throw new Error(`${row.pid}: ${paragraph.sentences.length} sentences for ${row.lines!.length} verse lines`);
       const arabic: SourceUnit = {
-        key: `ar-${key}`, kind: "stanza", hemistichs: true, lines: paragraph.sentences.map((sentence) => an.pieces([sentence], table)),
+        key: `ar-${key}`, kind: "stanza", ...(hemistichs(row.lines!) ? { hemistichs: true } : {}), lines: verseLines(paragraph.sentences),
       };
-      const translation: TextUnit = { key: `en-${key}`, kind: "stanza", stichic: true, lines: englishLines(row, text), ...noted };
+      const translation: TextUnit = { key: `en-${key}`, kind: "stanza", stichic: true, lines: parts, ...noted };
       return { id: key, sides: { ar: [arabic], en: [translation] } };
     }
     const kind = row.kind === "head" ? "head" : "prose";
-    const arabic: SourceUnit = { key: `ar-${key}`, kind, lines: [an.pieces(paragraph.sentences, table)] };
-    const translation: TextUnit = { key: `en-${key}`, kind, lines: englishLines(row, text), ...noted };
-    return { id: key, ...(row.continues ? { continues: true as const } : {}), sides: { ar: [arabic], en: [translation] } };
+    const verse = row.lines ?? [];
+    const proseSentences = paragraph.sentences.slice(0, paragraph.sentences.length - verse.length);
+    if (!proseSentences.length) throw new Error(`${row.pid}: ${paragraph.sentences.length} sentences, ${verse.length} of them verse lines and none prose`);
+    const arabic: SourceUnit[] = [{ key: `ar-${key}`, kind, lines: [an.pieces(proseSentences, table)] }];
+    const translation: TextUnit[] = [{ key: `en-${key}`, kind, lines: parts.slice(0, 1), ...noted }];
+    if (verse.length) {
+      arabic.push({ key: `ar-${key}-verse`, kind: "stanza", ...(hemistichs(verse) ? { hemistichs: true } : {}), lines: verseLines(paragraph.sentences.slice(proseSentences.length)) });
+      translation.push({ key: `en-${key}-verse`, kind: "stanza", stichic: true, lines: parts.slice(1) });
+    }
+    return { id: key, ...(row.continues ? { continues: true as const } : {}), sides: { ar: arabic, en: translation } };
   });
   if (words !== unit.words) throw new Error(`${unit.id}: ${words} words in the rows, units.json says ${unit.words}`);
   return rows;
 }
 
 const works: Work[] = [];
-for (const info of units.works) {
-  const source = openiti.find((work) => work.slug === info.slug)!;
-  an.begin(info.slug);
-  const table = new AnalysisTable();
-  const rows: Row[] = [];
-  const workNotes: Record<string, string> = {};
-  for (const id of info.units) rows.push(...await buildUnit(units.units.find((unit) => unit.id === id)!, table, workNotes));
-  if (rows.map((row) => row.id).join() !== source.rows.map((row) => String(row.n)).join()) {
-    throw new Error(`${info.slug}: the units' rows are not the download's rows of the work`);
+for (const text of texts) {
+  for (const info of text.units.works) {
+    const source = text.works.find((work) => work.slug === info.slug)!;
+    an.begin(info.slug);
+    const table = new AnalysisTable();
+    const rows: Row[] = [];
+    const workNotes: Record<string, string> = {};
+    for (const id of info.units) rows.push(...await buildUnit(text, text.units.units.find((unit) => unit.id === id)!, table, workNotes));
+    if (rows.map((row) => row.id).join() !== source.rows.map((row) => String(row.n)).join()) {
+      throw new Error(`${info.slug}: the units' rows are not the download's rows of the work`);
+    }
+    works.push({ slug: info.slug, rows, analyses: table.list, notes: workNotes });
   }
-  works.push({ slug: info.slug, rows, analyses: table.list, notes: workNotes });
 }
 
 // ---------------------------------------------------------------- dictionary records and glosses
@@ -228,5 +262,5 @@ for (const [slug, tally] of an.tallies) {
 }
 const allRows = works.flatMap((work) => work.rows);
 console.log(`rows: ${allRows.length} (${allRows.filter((row) => row.continues).length} carrying on the paragraph before); ` +
-  `translator's notes: ${[...rowNotes.values()].reduce((sum, list) => sum + list.length, 0)}; lemmas ${byLemma.size} (${withRoot} with a root); ` +
+  `translator's notes: ${texts.reduce((sum, text) => sum + [...text.notes.values()].reduce((count, list) => count + list.length, 0), 0)}; lemmas ${byLemma.size} (${withRoot} with a root); ` +
   `dictionary records: ${records.size} (${[...records.values()].filter((hit) => hit.notes).length} with Lane's root articles only); concordance lemmas: ${concordance.size}`);

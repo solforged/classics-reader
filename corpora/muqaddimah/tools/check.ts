@@ -1,7 +1,8 @@
-// Checks data/conllu against the OpenITI paragraphs and data/units.json, without any pin: run it after annotate.py
-// and before tools/pins.ts. It throws on the first group of differences it lists.
+// Checks each text's data/<text>/conllu against its parsed download (lib/texts.ts) and data/<text>/units.json, without
+// the pins of units.json and the CoNLL-U: run it after annotate.py and before tools/pins.ts. It throws on the first group
+// of differences it lists.
 //
-//   bun corpora/muqaddimah/tools/check.ts [--source FILE]
+//   bun corpora/muqaddimah/tools/check.ts
 //
 //   - every unit of units.json has a CoNLL-U file whose `# newpar id` lines are exactly the unit's pids, in order;
 //   - the `# text` lines of a row, joined by a space, are the row's text (verse rows: the lines joined by a space);
@@ -9,11 +10,9 @@
 //   - every syntactic word has a UPOS and a LEMMA, and FEATS keys and values are within the agreed inventory
 //     (packs/ara describeMorph throws on anything else); multiword-token lines carry only the surface form.
 import { join } from "node:path";
-import { ROOT } from "../../../scripts/core/outputs";
-import { countWords, parseOpenITI } from "../lib/openiti";
-import { DERIVED } from "../sources";
-
-const DATA = join(import.meta.dir, "..", "data");
+import { countWords, type OitiRow } from "../lib/openiti";
+import { readText, textData } from "../lib/texts";
+import { TEXT_IDS, type TextId } from "../sources";
 
 const FEATS: Record<string, string[]> = {
   Aspect: ["Perf", "Imp"], Case: ["Nom", "Acc", "Gen"], Definite: ["Def", "Ind", "Cons"], Gender: ["Masc", "Fem"],
@@ -22,19 +21,22 @@ const FEATS: Record<string, string[]> = {
 };
 const UPOS = new Set(["ADJ", "ADP", "ADV", "AUX", "CCONJ", "DET", "INTJ", "NOUN", "NUM", "PART", "PRON", "PROPN", "PUNCT", "SCONJ", "SYM", "VERB", "X"]);
 
-const at = process.argv.indexOf("--source");
-const source = at > 0 ? process.argv[at + 1]! : join(ROOT, ".cache", "sources", "muqaddimah", DERIVED.openiti);
-const works = parseOpenITI(await Bun.file(source).text());
-const rows = new Map(works.flatMap((work) => work.rows).map((row) => [row.pid, row]));
-const units: { id: string; pids: string[]; words: number }[] = JSON.parse(await Bun.file(join(DATA, "units.json")).text()).units;
+interface UnitEntry { id: string; pids: string[]; words: number }
 
 const problems: string[] = [];
 let tokens = 0;
-for (const unit of units) {
-  const where = `${unit.id}.conllu`;
+const rows = new Map<string, OitiRow>();
+const units: (UnitEntry & { text: TextId })[] = [];
+for (const text of TEXT_IDS) {
+  for (const row of (await readText(text)).flatMap((work) => work.rows)) rows.set(row.pid, row);
+  const listed: UnitEntry[] = JSON.parse(await Bun.file(join(textData(text), "units.json")).text()).units;
+  units.push(...listed.map((unit) => ({ ...unit, text })));
+}
+for (const { text, ...unit } of units) {
+  const where = `${text}/conllu/${unit.id}.conllu`;
   const pars = new Map<string, string[]>();
   let current: string[] | undefined;
-  const lines = (await Bun.file(join(DATA, "conllu", where)).text()).split("\n");
+  const lines = (await Bun.file(join(textData(text), "conllu", `${unit.id}.conllu`)).text()).split("\n");
   for (const [index, line] of lines.entries()) {
     const here = `${where}:${index + 1}`;
     if (line.startsWith("# newpar id = ")) {

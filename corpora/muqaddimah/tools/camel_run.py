@@ -1,8 +1,7 @@
-"""Stage 1 of the Muqaddimah annotation: sentences, tokens and CAMeL Tools' analysis of each token.
+"""Stage 1 of the Arabic shelf's annotation: sentences, tokens and CAMeL Tools' analysis of each token.
 
-    CAMELTOOLS_DATA=/tmp/muq-research/annotation/camel_data \\
-      /tmp/muq-research/annotation/venv-camel/bin/python corpora/muqaddimah/tools/camel_run.py \\
-      --rows /tmp/muq-build/rows.json --raw /tmp/muq-build/camel-raw.json
+    CAMELTOOLS_DATA=.cache/camel/data .cache/camel/venv/bin/python corpora/muqaddimah/tools/camel_run.py \\
+      --rows /tmp/muq-build/<text>-rows.json --raw /tmp/muq-build/<text>-raw.json
 
 reads the rows tools/units.ts wrote, cuts each row into sentences, tokenizes them, and disambiguates every sentence with
 CAMeL Tools 1.6.0's BERT-unfactored MSA model over calima-msa-r13. It writes the raw analyses (the fields tools/annotate.py
@@ -31,7 +30,7 @@ import re
 import sys
 from pathlib import Path
 
-os.environ.setdefault("CAMELTOOLS_DATA", "/tmp/muq-research/annotation/camel_data")
+os.environ.setdefault("CAMELTOOLS_DATA", ".cache/camel/data")
 
 TERMINATOR = re.compile(r"[.؟!:][»)\]]*$")
 CLOSERS_ONLY = re.compile(r"^[»)\]]+[.؟!:]*$")
@@ -60,12 +59,23 @@ def cap_sentence(chunks):
 
 
 def split_sentences(row):
-    """The sentences of a row as lists of chunks."""
+    """The sentences of a row as lists of chunks: a prose row that ends in verse lines has one sentence per line after
+    its prose sentences."""
     if row["kind"] == "head":
         return [row["text"].split(" ")]
+    lines = row.get("lines") or []
     if row["kind"] == "verse":
-        return [line.split(" ") for line in row["lines"]]
-    chunks = row["text"].split(" ")
+        return [line.split(" ") for line in lines]
+    verse = " ".join(lines)
+    prose = row["text"][:-len(verse) - 1] if lines else row["text"]
+    if lines and prose + " " + verse != row["text"]:
+        raise SystemExit(f"{row['pid']}: the row's text does not end in its verse lines")
+    return split_prose(prose) + [line.split(" ") for line in lines]
+
+
+def split_prose(text):
+    """The sentences of a run of prose as lists of chunks."""
+    chunks = text.split(" ")
     sentences, current = [], []
     for i, chunk in enumerate(chunks):
         current.append(chunk)
@@ -141,7 +151,7 @@ def main():
                 })
             rows_out.append({"pid": row["pid"], "kind": row["kind"], "sentences": sentences_out})
             rows_done += 1
-        out["units"].append({"id": unit["id"], "rows": rows_out})
+        out["units"].append({"text": unit["text"], "id": unit["id"], "rows": rows_out})
         print(unit["id"], "done", file=sys.stderr, flush=True)
     json.dump(out, open(args.raw, "w", encoding="utf-8"), ensure_ascii=False)
     print("rows", rows_done)

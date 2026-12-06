@@ -48,14 +48,17 @@ export interface OitiRow {
   /** `<work slug>.<n>`. */
   pid: string;
   work: string;
-  /** 1-based position among the work's rows, headings included. */
+  /** 1-based position among the work's rows, headings included; in the Ifāda (lib/lal.ts), the edition's section number, which is the same. */
   n: number;
   kind: RowKind;
   /** A heading's level: the number of bars (1 to 4) in the source. Heads only. */
   level?: number;
   /** The row's text. A verse row's text is its lines joined by a space. */
   text: string;
-  /** A verse row's lines, each "hemistich ... hemistich". Verse only. */
+  /**
+   * A verse row's lines, each "hemistich ... hemistich", or the lines of a list without hemistichs (the Ifāda's table
+   * of contents). A prose row that ends in verse (Ifāda 1.4.58) has its verse lines here too: they end its text.
+   */
   lines?: string[];
   /** First and last line of the file the row comes from (1-based); the rows cut from one paragraph share them. */
   source: [number, number];

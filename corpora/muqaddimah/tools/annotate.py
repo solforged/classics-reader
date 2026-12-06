@@ -1,15 +1,19 @@
-"""Stage 2 of the Muqaddimah annotation: CAMeL Tools' analyses to Universal Dependencies CoNLL-U.
+"""Stage 2 of the Arabic shelf's annotation: CAMeL Tools' analyses to Universal Dependencies CoNLL-U.
 
-Rerunning the annotation from scratch (only stage 1 needs the model):
+Rerunning the annotation from scratch (only stage 1 needs the model), for every text of sources.ts TEXTS:
 
-    bun corpora/muqaddimah/tools/units.ts --source <openiti file> --rows /tmp/muq-build/rows.json
-    CAMELTOOLS_DATA=/tmp/muq-research/annotation/camel_data \\
-      /tmp/muq-research/annotation/venv-camel/bin/python corpora/muqaddimah/tools/camel_run.py \\
-      --rows /tmp/muq-build/rows.json --raw /tmp/muq-build/camel-raw.json
-    python3 corpora/muqaddimah/tools/annotate.py --raw /tmp/muq-build/camel-raw.json \\
-      --out corpora/muqaddimah/data/conllu --report /tmp/muq-build/annotation-report.json
+    bun corpora/muqaddimah/tools/units.ts --text <text> --rows /tmp/muq-build/<text>-rows.json
+    CAMELTOOLS_DATA=.cache/camel/data .cache/camel/venv/bin/python corpora/muqaddimah/tools/camel_run.py \\
+      --rows /tmp/muq-build/<text>-rows.json --raw /tmp/muq-build/<text>-raw.json
+    python3 corpora/muqaddimah/tools/annotate.py --raw /tmp/muq-build/muqaddimah-raw.json \\
+      --raw /tmp/muq-build/ifada-raw.json --out /tmp/muq-build/conllu --report /tmp/muq-build/annotation-report.json
+    cp /tmp/muq-build/conllu/<text>/<unit>.conllu corpora/muqaddimah/data/<text>/conllu/   # the units to replace
     bun corpora/muqaddimah/tools/check.ts        # paragraph text = # text, units.json = conllu
     bun corpora/muqaddimah/tools/pins.ts         # re-pin every vendored file in sources.ts
+
+annotate.py takes the raw analyses of every text at once: the patch tables are shared, and an entry no text uses stops
+it. It writes <out>/<text>/<unit>.conllu; the files in data/ are reviewed by hand, so only new or re-reviewed units are
+copied in.
 
 (camel_run.py needs CAMeL Tools 1.6.0 and its data: `camel_data -i defaults`, which has the MSA BERT model and
 calima-msa-r13.)
@@ -80,7 +84,7 @@ ENC_LEMMA = {
 }
 ENC_LETTERS = {"3ms": 1, "3fs": 2, "3d": 3, "3mp": 2, "3fp": 2, "2ms": 1, "2fs": 1, "2d": 3, "2mp": 2, "2fp": 2, "1p": 2}
 ENC_PERSON = re.compile(r"^(\d)([mf]?)([sdp])$")
-ENC_SPECIAL = {"mA_rel": ("مَا", 2), "man_rel": ("مَنْ", 2)}
+ENC_SPECIAL = {"mA_rel": ("مَا", 2), "man_rel": ("مَنْ", 2), "mA_sub": ("مَا", 2)}
 
 FLAGS = (
     "guessed",       # a word the database lacks that patches.py does not complete: CAMeL's guess is kept
@@ -180,7 +184,7 @@ def stem_feats(a, upos):
 def enclitic(a):
     """(lemma, feats) of the enclitic pronoun or relative particle."""
     if a["enc0"] in ENC_SPECIAL:
-        return ENC_SPECIAL[a["enc0"]][0], {"PronType": "Rel"}
+        return ENC_SPECIAL[a["enc0"]][0], ({} if a["enc0"] == "mA_sub" else {"PronType": "Rel"})
     code, kind = a["enc0"].rsplit("_", 1)
     match = ENC_PERSON.match(code)
     if not match or code not in ENC_LEMMA or kind not in ("poss", "pron", "dobj"):
@@ -505,17 +509,16 @@ def check_word(word, sid):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--raw", default="/tmp/muq-build/camel-raw.json")
+    ap.add_argument("--raw", action="append", required=True, help="camel_run.py output; once per text")
     ap.add_argument("--out", required=True)
     ap.add_argument("--report", default="/tmp/muq-build/annotation-report.json")
     args = ap.parse_args()
 
-    raw = json.load(open(args.raw, encoding="utf-8"))
+    units = [unit for path in args.raw for unit in json.load(open(path, encoding="utf-8"))["units"]]
     ctx = Context()
-    os.makedirs(args.out, exist_ok=True)
     totals = collections.Counter()
     upos_counts = collections.Counter()
-    for unit in raw["units"]:
+    for unit in units:
         out = []
         for row in unit["rows"]:
             out.append(f"# newpar id = {row['pid']}")
@@ -538,7 +541,8 @@ def main():
                 out.extend(body)
                 out.append("")
                 totals["sentences"] += 1
-        with open(os.path.join(args.out, f"{unit['id']}.conllu"), "w", encoding="utf-8") as handle:
+        os.makedirs(os.path.join(args.out, unit["text"]), exist_ok=True)
+        with open(os.path.join(args.out, unit["text"], f"{unit['id']}.conllu"), "w", encoding="utf-8") as handle:
             handle.write("\n".join(out) + "\n")
 
     unused = patches.unused(ctx.used)

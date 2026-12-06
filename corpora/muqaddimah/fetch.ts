@@ -1,8 +1,8 @@
 // Downloads the pinned sources (sources.ts), checks every download's SHA-256 and leaves what the build reads in
-// .cache/sources/muqaddimah: the OpenITI file and Lane's Lexicon unpacked. The CoNLL-U, units.json and the Wiktionary
-// extract are checked into data/ and are not fetched; this script only checks them against their pins.
+// .cache/sources/muqaddimah: each text's OpenITI file and Lane's Lexicon unpacked. The CoNLL-U, units.json and the
+// Wiktionary extract are checked into data/ and are not fetched; this script only checks them against their pins.
 //
-//   bun corpora/muqaddimah/fetch.ts              OpenITI and Lane (what a build needs)
+//   bun corpora/muqaddimah/fetch.ts              the OpenITI files and Lane (what a build needs)
 //   bun corpora/muqaddimah/fetch.ts --force      fetch again what is cached
 //   bun corpora/muqaddimah/fetch.ts --kaikki     also the 868 MB kaikki.org dump, and re-derive data/wiktionary.json from it
 //
@@ -11,17 +11,12 @@
 // copy against the pin instead of downloading it.
 import { copyFile, exists, mkdir, rm } from "node:fs/promises";
 import { join } from "node:path";
-import { cacheDir, download, downloadToFile, verifyFile } from "../../scripts/core/fetch";
+import { download, downloadToFile, verifyFile } from "../../scripts/core/fetch";
 import { ROOT } from "../../scripts/core/outputs";
 import { sha256 } from "../../scripts/core/pins";
-import { CONLLU_SHA, DERIVED, KAIKKI, LANE, OPENITI, UNITS, UNITS_SHA, WIKTIONARY_SHA } from "./sources";
+import { CACHE, DATA, textData } from "./lib/texts";
+import { CONLLU_SHA, DERIVED, KAIKKI, LANE, TEXT_IDS, TEXTS, UNITS, UNITS_SHA, WIKTIONARY_SHA, type TextId } from "./sources";
 import { deriveWiktionary } from "./tools/extract";
-
-export const CACHE = cacheDir("muqaddimah");
-export const DATA = join(ROOT, "corpora", "muqaddimah", "data");
-
-/** A file fetch.ts left in the cache. */
-export const readCached = (rel: string): Promise<string> => Bun.file(join(CACHE, rel)).text();
 
 async function cached(rel: string): Promise<boolean> {
   const hit = await exists(join(CACHE, rel));
@@ -29,11 +24,12 @@ async function cached(rel: string): Promise<boolean> {
   return hit;
 }
 
-async function fetchOpenITI(): Promise<void> {
-  const bytes = await download(OPENITI.url, { reader: "muqaddimah", sha: OPENITI.sha256 });
-  if (bytes.length !== OPENITI.bytes) throw new Error(`${OPENITI.url}: ${bytes.length} bytes, expected ${OPENITI.bytes}`);
-  await Bun.write(join(CACHE, DERIVED.openiti), bytes);
-  console.log(`fetched muqaddimah/${DERIVED.openiti} (${bytes.length.toLocaleString()} bytes)`);
+async function fetchText(text: TextId): Promise<void> {
+  const { url, sha256: sha, bytes: size, file } = TEXTS[text];
+  const bytes = await download(url, { reader: "muqaddimah", sha });
+  if (bytes.length !== size) throw new Error(`${url}: ${bytes.length} bytes, expected ${size}`);
+  await Bun.write(join(CACHE, file), bytes);
+  console.log(`fetched muqaddimah/${file} (${bytes.length.toLocaleString()} bytes)`);
 }
 
 /** The tarball, checked against its pin, unpacked without its top directory. */
@@ -53,9 +49,11 @@ async function fetchLane(): Promise<void> {
 /** The vendored files against their pins. */
 export async function checkVendored(): Promise<void> {
   const files: [string, string][] = [
-    [join(DATA, "units.json"), UNITS_SHA],
     [join(DATA, "wiktionary.json"), WIKTIONARY_SHA],
-    ...UNITS.map((unit): [string, string] => [join(DATA, "conllu", `${unit}.conllu`), CONLLU_SHA[unit]!]),
+    ...TEXT_IDS.flatMap((text): [string, string][] => [
+      [join(textData(text), "units.json"), UNITS_SHA[text]],
+      ...UNITS[text].map((unit): [string, string] => [join(textData(text), "conllu", `${unit}.conllu`), CONLLU_SHA[`${text}/${unit}`]!]),
+    ]),
   ];
   for (const [path, sha] of files) {
     const actual = sha256(await Bun.file(path).bytes());
@@ -84,7 +82,7 @@ async function fetchKaikki(force: boolean): Promise<void> {
 if (import.meta.main) {
   const force = process.argv.includes("--force");
   await mkdir(CACHE, { recursive: true });
-  if (force || !await cached(DERIVED.openiti)) await fetchOpenITI();
+  for (const text of TEXT_IDS) if (force || !await cached(TEXTS[text].file)) await fetchText(text);
   if (force || !await cached(DERIVED.lane)) await fetchLane();
   await checkVendored();
   if (process.argv.includes("--kaikki")) await fetchKaikki(force);

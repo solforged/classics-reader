@@ -1,13 +1,13 @@
-// data/units.json, the English files and the translator's notes. units.json lists the review units (the CoNLL-U files,
-// each a run of whole rows within one work), the rows (paragraph ids, "<work slug>.<n>") of every unit, which rows are
-// headings and which carry on the edition paragraph of the row before. The English is data/en/<unit>.tsv: one line per
-// row of the unit, "<pid>\t<English>", in the order of the Arabic. Both are checked against their pins or against each
-// other, so a row cannot be missing or repeated on either side. data/notes.tsv, if there is one, holds the notes.
+// A text's data/<text>/units.json, English files and translator's notes. units.json lists the review units (the CoNLL-U
+// files, each a run of whole rows within one work), the rows (paragraph ids, "<work slug>.<n>") of every unit, which rows
+// are headings and which carry on the edition paragraph of the row before. The English is data/<text>/en/<unit>.tsv: one
+// line per row of the unit, "<pid>\t<English>", in the order of the Arabic. Both are checked against their pins or
+// against each other, so a row cannot be missing or repeated on either side. data/<text>/notes.tsv, if there is one,
+// holds the notes.
 import { join } from "node:path";
-import { OPENITI, UNITS, UNITS_SHA, type MuqUnit } from "../sources";
+import { TEXTS, UNITS, UNITS_SHA, type TextId } from "../sources";
 import { readPinned } from "../../../scripts/core/pins";
-
-export const DATA = join(import.meta.dir, "..", "data");
+import { EXTENT, textData } from "./texts";
 
 export interface UnitsWork {
   slug: string;
@@ -18,8 +18,8 @@ export interface UnitsWork {
 }
 
 export interface UnitInfo {
-  /** One of sources.ts's UNITS: loadUnits() checks the file's ids against them. */
-  id: MuqUnit;
+  /** One of the text's UNITS in sources.ts: loadUnits() checks the file's ids against them. */
+  id: string;
   work: string;
   /** The unit's rows, in reading order. */
   pids: string[];
@@ -32,18 +32,19 @@ export interface UnitInfo {
 }
 
 export interface UnitsFile {
-  source: { url: string; sha256: string; lines: [number, number] };
+  /** The download, and the lines of it the text comes from where it is part of a larger file (lib/texts.ts EXTENT). */
+  source: { url: string; sha256: string; lines?: [number, number] };
   works: UnitsWork[];
   units: UnitInfo[];
 }
 
 /** units.json, after its bytes are checked against the pin and its lists against each other and against sources.ts. */
-export async function loadUnits(): Promise<UnitsFile> {
-  const file = JSON.parse(await readPinned(join(DATA, "units.json"), UNITS_SHA, "data/units.json")) as UnitsFile;
-  if (file.source.url !== OPENITI.url || file.source.sha256 !== OPENITI.sha256) throw new Error("units.json names another source than sources.ts");
-  if (file.source.lines.join() !== "39,3204") throw new Error(`units.json covers lines ${file.source.lines.join("–")}, not 39–3204`);
+export async function loadUnits(text: TextId): Promise<UnitsFile> {
+  const file: UnitsFile = JSON.parse(await readPinned(join(textData(text), "units.json"), UNITS_SHA[text], `data/${text}/units.json`));
+  if (file.source.url !== TEXTS[text].url || file.source.sha256 !== TEXTS[text].sha256) throw new Error(`data/${text}/units.json names another source than sources.ts`);
+  if (file.source.lines?.join() !== EXTENT[text]?.join()) throw new Error(`data/${text}/units.json covers lines ${file.source.lines?.join("–") ?? "(all)"}, not ${EXTENT[text]?.join("–") ?? "the whole file"}`);
   const ids = file.units.map((unit) => unit.id);
-  if (ids.join() !== UNITS.join()) throw new Error(`units.json lists the units ${ids.join(" ")}; sources.ts pins ${UNITS.join(" ")}`);
+  if (ids.join() !== UNITS[text].join()) throw new Error(`data/${text}/units.json lists the units ${ids.join(" ")}; sources.ts pins ${UNITS[text].join(" ")}`);
   const claimed = new Set<string>();
   for (const work of file.works) {
     for (const id of work.units) {
@@ -74,49 +75,50 @@ export async function loadUnits(): Promise<UnitsFile> {
  * The English of one unit: pid → text. The file must have exactly the unit's rows, in order, each with some English;
  * verse lines of a row are separated by " / " (the build splits them).
  */
-export async function readEnglish(unit: UnitInfo): Promise<Map<string, string>> {
-  const path = join(DATA, "en", `${unit.id}.tsv`);
-  if (!(await Bun.file(path).exists())) throw new Error(`data/en/${unit.id}.tsv is missing: the unit has no translation yet`);
+export async function readEnglish(text: TextId, unit: UnitInfo): Promise<Map<string, string>> {
+  const name = `data/${text}/en/${unit.id}.tsv`;
+  const path = join(textData(text), "en", `${unit.id}.tsv`);
+  if (!(await Bun.file(path).exists())) throw new Error(`${name} is missing: the unit has no translation yet`);
   const lines = (await Bun.file(path).text()).replace(/\n$/u, "").split("\n");
   const english = new Map<string, string>();
   for (const [index, line] of lines.entries()) {
     const cols = line.split("\t");
-    const where = `data/en/${unit.id}.tsv:${index + 1}`;
+    const where = `${name}:${index + 1}`;
     if (cols.length !== 2) throw new Error(`${where}: expected "<pid>\\t<English>", got ${cols.length} columns`);
-    const [pid, text] = [cols[0]!, cols[1]!.trim()];
-    if (!text) throw new Error(`${where}: ${pid} has no English`);
+    const [pid, english_] = [cols[0]!, cols[1]!.trim()];
+    if (!english_) throw new Error(`${where}: ${pid} has no English`);
     if (english.has(pid)) throw new Error(`${where}: ${pid} appears twice`);
-    english.set(pid, text);
+    english.set(pid, english_);
   }
   const missing = unit.pids.filter((pid) => !english.has(pid));
-  if (missing.length) throw new Error(`data/en/${unit.id}.tsv lacks ${missing.length} rows: ${missing.slice(0, 8).join(", ")}${missing.length > 8 ? ", …" : ""}`);
+  if (missing.length) throw new Error(`${name} lacks ${missing.length} rows: ${missing.slice(0, 8).join(", ")}${missing.length > 8 ? ", …" : ""}`);
   const extra = [...english.keys()].filter((pid) => !unit.pids.includes(pid));
-  if (extra.length) throw new Error(`data/en/${unit.id}.tsv has rows the unit lacks: ${extra.slice(0, 8).join(", ")}`);
+  if (extra.length) throw new Error(`${name} has rows the unit lacks: ${extra.slice(0, 8).join(", ")}`);
   const order = [...english.keys()].findIndex((pid, i) => pid !== unit.pids[i]);
-  if (order >= 0) throw new Error(`data/en/${unit.id}.tsv: row ${[...english.keys()][order]} stands where ${unit.pids[order]} belongs`);
+  if (order >= 0) throw new Error(`${name}: row ${[...english.keys()][order]} stands where ${unit.pids[order]} belongs`);
   return english;
 }
 
 /**
- * data/notes.tsv: the translator's notes, "<pid>\t<note text>" per line, as many lines to a row as it has notes (they
- * stand in this order). The file may be absent or empty. A line that names a row the reader does not have, or has no
- * note text, stops the build.
+ * data/<text>/notes.tsv: the translator's notes, "<pid>\t<note text>" per line, as many lines to a row as it has notes
+ * (they stand in this order). The file may be absent or empty. A line that names a row the text does not have, or has
+ * no note text, stops the build.
  */
-export async function readNotes(pids: ReadonlySet<string>): Promise<Map<string, string[]>> {
-  const file = Bun.file(join(DATA, "notes.tsv"));
+export async function readNotes(text: TextId, pids: ReadonlySet<string>): Promise<Map<string, string[]>> {
+  const file = Bun.file(join(textData(text), "notes.tsv"));
   const notes = new Map<string, string[]>();
   if (!(await file.exists())) return notes;
   for (const [index, line] of (await file.text()).split("\n").entries()) {
     if (!line.trim()) continue;
-    const where = `data/notes.tsv:${index + 1}`;
+    const where = `data/${text}/notes.tsv:${index + 1}`;
     const cols = line.split("\t");
     if (cols.length !== 2) throw new Error(`${where}: expected "<pid>\\t<note>", got ${cols.length} columns`);
-    const [pid, text] = [cols[0]!.trim(), cols[1]!.trim()];
-    if (!pids.has(pid)) throw new Error(`${where}: ${JSON.stringify(pid)} is not a row of the reader`);
-    if (!text) throw new Error(`${where}: ${pid} has no note text`);
+    const [pid, note] = [cols[0]!.trim(), cols[1]!.trim()];
+    if (!pids.has(pid)) throw new Error(`${where}: ${JSON.stringify(pid)} is not a row of ${text}`);
+    if (!note) throw new Error(`${where}: ${pid} has no note text`);
     const list = notes.get(pid);
-    if (list) list.push(text);
-    else notes.set(pid, [text]);
+    if (list) list.push(note);
+    else notes.set(pid, [note]);
   }
   return notes;
 }
