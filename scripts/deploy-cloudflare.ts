@@ -122,14 +122,14 @@ if (!apiToken || !accountId) {
 }
 
 if (!preview) {
-  await run(["bunx", "--bun", "wrangler", "d1", "migrations", "apply", "classics-reader-sync", "--remote"], {
+  await run(["wrangler", "d1", "migrations", "apply", "classics-reader-sync", "--remote"], {
     CLOUDFLARE_API_TOKEN: apiToken,
     CLOUDFLARE_ACCOUNT_ID: accountId,
   });
 }
 
 const wranglerCmd = [
-  "bunx", "--bun", "wrangler", "pages", "deploy", stageDir,
+  "wrangler", "pages", "deploy", stageDir,
   "--project-name", project,
   "--branch", preview ? "preview" : "main",
   "--commit-dirty=true",

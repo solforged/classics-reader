@@ -6,17 +6,17 @@ Read the Eddas, Homer, the Bhagavadgītā, and more in the original language alo
 
 ## Run locally
 
-With [Bun](https://bun.sh/), build the Eddas and serve the app:
+Enter the Nix dev shell (`direnv allow`, or `nix develop`), then build the Eddas and serve the app:
 
 ```sh
-bun install
+bun install --frozen-lockfile
 bun run fetch
 bun run data
 bun run pack
 bun run dev
 ```
 
-`fetch` and `data` act on one [reader](src/sites/registry.ts), the Eddas unless `READER` names another (e.g. `export READER=greek`); `pack` packs every reader whose data is built, and `dev` serves the app with those packs.
+`fetch` and `data` act on one [reader](src/sites/registry.ts), the Eddas unless `READER` names another (e.g. `export READER=greek`); `pack` packs every reader whose data is built, and `dev` serves the app with those packs. Run `bun run typecheck` and `bun run test` to check types and tests.
 
 For **Michelet, Histoire de France**, use `READER=french-history`. Volumes I–XII (1876–1877) are complete in French beside an AI-assisted English draft, with all their notes. Word help covers selected words in twelve opening paragraphs of volume I. The [Michelet reading and editorial guide](corpora/french-history/README.md) identifies the edition, gives starting citations and describes what still needs review.
 
@@ -40,6 +40,21 @@ Each edition’s credits are in its `corpora/<id>/site.ts` (`credits`) and its p
 
 Production deploys publish packs to R2 and the app to Cloudflare Pages. The catalog is built from locally generated data, so generate data for every reader you want to publish. Use `--no-pack` to reuse a complete `dist/packs/` instead. Before uploading anything, the publisher compares against the catalog in the target R2 bucket and refuses to drop existing readers or works. Use `--allow-catalog-removals` only for intentional removals.
 
-Set the [Cloudflare and R2 credentials](scripts/deploy-cloudflare.ts) and run `bun run deploy:cloudflare`. Use `bun run deploy:cloudflare --stage-only` to build into `dist/cloudflare/` without credentials or uploads, or `--preview` with Pages credentials to deploy a preview without touching R2.
+In the dev shell, `deploy` loads credentials from [Proton Pass](https://proton.me/pass) via `pass-cli` (masking secrets in output). Sign in once with `pass-cli login`, then create the gitignored `.env.production` with `pass://` references to your vault items:
+
+```sh
+CLOUDFLARE_API_TOKEN=pass://<vault>/<item>/<field>
+CLOUDFLARE_ACCOUNT_ID=pass://<vault>/<item>/<field>
+R2_ACCESS_KEY_ID=pass://<vault>/<item>/<field>
+R2_SECRET_ACCESS_KEY=pass://<vault>/<item>/<field>
+```
+
+Then deploy (any flags, such as `--no-pack` or `--preview`, pass through to `deploy:cloudflare`):
+
+```sh
+deploy
+```
+
+If [credentials](scripts/deploy-cloudflare.ts) are already supplied by your environment, run `bun run deploy:cloudflare` directly. Use `bun run deploy:cloudflare --stage-only` to build into `dist/cloudflare/` without credentials or uploads, or `--preview` with Pages credentials to deploy a preview without touching R2.
 
 Deploys also need the [sync database](docs/sync.md).
