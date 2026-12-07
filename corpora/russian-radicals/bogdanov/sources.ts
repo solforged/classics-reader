@@ -52,6 +52,14 @@ export const MIRRORS: Readonly<Record<string, readonly string[]>> = {
 export const CONLLU_SHA: Readonly<Record<string, string>> = {
   "1-1-intro": "50c237f956b54dbc35bfeca194d77e8b1a527bfcdc37a4beb23a7eea19a5d942",
   "1-1-s1": "84ad2bb89b2351577501be36f2599d2075081157b01dd1f0c54a50f9368b5160",
+  "1-1-s2": "267e226899abbdb95a1490caac2a9cde74f875e84a0fa1e24fb1df227fde667c",
+  "1-1-s3": "1d28f97e64b46b3e04259f49432a1df1f7f21e5a6a89664c212969cb6d1cde14",
+  "1-1-s4": "428e30407799f7ca5e7ea26740c9086bbce6665b526e8f986db81b4d275d7ef7",
+  "1-1-s5": "6b2855321e56af35b5d5d5bf5c05b28e8389cfecc0a3a18f4a5b2eaee38fe7b7",
+  "1-1-s6": "8c58ce85f6c584a22f17515d1accb9eafd50e25f994dbc607b410c7570650f2a",
+  "1-1-s7": "90a8d1d31b5deba841c7ff57a6a955b5c0d622bf4f1cc2c1739b6593b26e93aa",
+  "1-1-s8": "6982d9f7b6fa5509c696874807d3263cec81cd45a9fbafddbcba9e696851ddad",
+  "1-1-end": "ab28d322b7e119c5490d725badf95eea15c9f13e3393e8e0e0883cfa66150a65",
 };
 
 /**

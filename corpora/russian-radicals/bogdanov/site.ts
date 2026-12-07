@@ -18,8 +18,9 @@ const TEKT_BOOK_TWO = "Tektology, Book 2";
 
 const RUSSIAN_EDITION = "A. A. Bogdanov, Эмпириомонизм. Статьи по философии (1904–1906), text of V. N. Sadovsky’s " +
   "Respublika edition (Moscow, 2003). Morphology: UDPipe 2 (russian-syntagrus-ud-2.17-251125), machine-tagged.";
-const ENGLISH_EDITION = "A new paragraph-aligned English translation drafted for this reader directly from the Russian " +
-  "text, with Bogdanov’s original footnotes rendered in English. It is not a published translation.";
+const ENGLISH_EDITION = "A new paragraph-aligned English translation, AI-assisted and drafted for this reader directly " +
+  "from the Russian, with Bogdanov’s own footnotes; Bogdanov’s terms follow the renderings of David G. Rowley’s " +
+  "translation (Brill, 2019) where they are known (see Sources). It is not a published translation.";
 const TEKT_RUSSIAN = "A. A. Bogdanov, Тектология. Всеобщая организационная наука, the third edition as reprinted by " +
   "Ekonomika (Moscow, 1989), with a few transcription errors corrected. Morphology: UDPipe 2 " +
   "(russian-syntagrus-ud-2.17-251125), machine-tagged.";
@@ -52,10 +53,14 @@ export const bogdanov: Collection = {
       slug: "ideal-poznaniya",
       abbr: "Emp. 1.1",
       title: "Идеал познания",
-      english: "The Ideal of Cognition (Intro & § I)",
-      summary: "Why an age of criticism must culminate in positive, unified creative forms of thought, followed by " +
-        "Bogdanov’s exposition of Mach and Avenarius’s empiriocriticism: cognition as social adaptation, the " +
-        "elements of experience, physical vs. psychical series, and the analysis of emotion, will, and the “I”.",
+      english: "The Ideal of Cognition",
+      summary: "Why an age of criticism must culminate in positive, unifying forms of thought, followed by Bogdanov’s " +
+        "exposition of Mach and Avenarius’s empiriocriticism: cognition as social adaptation, the elements of " +
+        "experience, the physical and psychical series. The duality of the two series is no ultimate dualism: physical " +
+        "experience is socially organized experience, its universal significance the coordination of many people’s " +
+        "experiences, while the psychical is experience organized individually. From psychophysical parallelism " +
+        "Bogdanov arrives at the scheme of empiriomonism, a cognition that harmonizes experience, and sets this ideal " +
+        "beside the organizing ideal of the practical life of labor.",
       collection: "bogdanov",
       group: BOOK_ONE,
       levels: [{ name: "Paragraph", list: true, opening: true }],
@@ -392,6 +397,5 @@ export const bogdanov: Collection = {
   credits: "Bogdanov’s <i>Empiriomonism</i> and <i>Tektology</i>. Russian texts: A. A. Bogdanov, <i>Эмпириомонизм. Статьи по " +
     "философии</i> (Books I–III, 1904–1906), V. N. Sadovsky’s Respublika edition (Moscow, 2003), and <i>Тектология. " +
     "Всеобщая организационная наука</i>, the third edition as reprinted by Ekonomika (Moscow, 1989), both via RoyalLib " +
-    "FB2. English: new translations drafted for this reader from the Russian, Tektology’s AI-assisted; not published " +
-    "translations.",
+    "FB2. English: new AI-assisted translations drafted for this reader from the Russian; not published translations.",
 };
