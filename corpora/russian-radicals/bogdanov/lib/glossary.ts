@@ -34,7 +34,7 @@ const ITEMS: readonly GlossaryItem[] = [
   {
     head: "жизнера́зность",
     pos: "noun",
-    gloss: "vital-difference (calque of Avenarius’s Vitaldifferenz): a disturbance of dynamic equilibrium in the central nervous system driving adaptation",
+    gloss: "vital-differential (calque of Avenarius’s Vitaldifferenz): a disturbance of dynamic equilibrium in the central nervous system driving adaptation",
   },
   {
     head: "жизнеравнове́сие",
@@ -79,7 +79,7 @@ const ITEMS: readonly GlossaryItem[] = [
   {
     head: "жизнера́зностный",
     pos: "adjective",
-    gloss: "relating to vital-difference (Vitaldifferenz)",
+    gloss: "vital-differential (adjective): relating to Avenarius’s Vitaldifferenz",
   },
   {
     head: "некрити́ческий",

@@ -28,7 +28,8 @@ import { DISCORSI_SECTIONS } from "../corpora/italian/machiavelli/discorsi-sourc
 import { loadUnits, readEnglish, readNotes } from "../corpora/muqaddimah/lib/units";
 import { textData } from "../corpora/muqaddimah/lib/texts";
 import { TEXT_IDS } from "../corpora/muqaddimah/sources";
-import { missingTerms } from "../corpora/russian-radicals/bogdanov/lib/termbase";
+import { EMPIRIOMONISM_WORKS } from "../corpora/russian-radicals/bogdanov/empiriomonism";
+import { missingTerms, type TermScope } from "../corpora/russian-radicals/bogdanov/lib/termbase";
 import { CONLLU_SHA as BOGDANOV_CONLLU, TEKTOLOGY_CONLLU_SHA } from "../corpora/russian-radicals/bogdanov/sources";
 import { TEKTOLOGY_WORKS } from "../corpora/russian-radicals/bogdanov/tektology";
 import { WORK_SLUGS as ALTERTUM_SLUGS } from "../corpora/altertum/sources";
@@ -777,11 +778,11 @@ export const bogdanovHedges = (ru: string, en: string): string[] => unlicensedHe
 interface RussianCorpusSpec {
   name: string;
   label: string;
-  units: readonly { unit: string; dir: string; slug?: string }[];
+  /** Each unit's directory, its work's slug, and the term base scope its paragraphs are checked against, if any. */
+  units: readonly { unit: string; dir: string; slug?: string; terms?: TermScope }[];
   chunked: boolean;
   extraKeyRe?: RegExp;
   noteFiles: readonly { path: string; allowNonRowKeys?: RegExp; allowSoCalled?: boolean }[];
-  checkTermbase?: boolean;
 }
 
 /** Shared offline audit for Russian CoNLL-U AI-translated corpora (Bogdanov, Mikhailovsky, Tkachev, Klyuchevsky). */
@@ -795,7 +796,7 @@ function auditRussianCorpus(spec: RussianCorpusSpec): CheckResult {
   const validRowKeys = new Set<string>();
   const ruBySlugRow = new Map<string, string>();
 
-  for (const { unit, dir, slug } of spec.units) {
+  for (const { unit, dir, slug, terms } of spec.units) {
     const conlluText = readFileSync(join(dir, "conllu", `${unit}.conllu`), "utf-8");
     const ruPars = spec.chunked
       ? new Map(chunkSection(parseConlluUnit(conlluText, unit, RUSSIAN)).map((c) => [c.id, c.text]))
@@ -842,9 +843,9 @@ function auditRussianCorpus(spec: RussianCorpusSpec): CheckResult {
       for (const m of unlicensedHedges(text, ru, "ru")) {
         errors.push(`${where}: suspicious hedge/modernism marker "${m}"`);
       }
-      if (spec.checkTermbase && slug) {
+      if (terms && slug) {
         termChecks++;
-        for (const t of missingTerms(ru, text, `${slug}:${key}`)) {
+        for (const t of missingTerms(terms, ru, text, `${slug}:${key}`)) {
           errors.push(`${where}: "${t.ru.source}" should be rendered “${t.rendering}”`);
         }
       }
@@ -880,7 +881,7 @@ function auditRussianCorpus(spec: RussianCorpusSpec): CheckResult {
   }
 
   const extras: string[] = [];
-  if (termChecks) extras.push(`${termChecks} Tektology term-base rows`);
+  if (termChecks) extras.push(`${termChecks} term-base rows`);
   if (noteCount) extras.push(`${noteCount} notes`);
   return {
     name: spec.name,
@@ -893,17 +894,22 @@ function auditRussianCorpus(spec: RussianCorpusSpec): CheckResult {
 /** Audit the Bogdanov edition's English against the vendored Russian CoNLL-U. */
 export function auditBogdanov(): CheckResult {
   return auditRussianCorpus({
-    name: "Bogdanov (AI-assisted English, notes & Tektology term base)",
+    name: "Bogdanov (AI-assisted English, notes & term base)",
     label: "Bogdanov",
     chunked: false,
     extraKeyRe: /^[hf]\d+$/u,
-    checkTermbase: true,
     units: [
-      ...Object.keys(BOGDANOV_CONLLU).map((unit) => ({ unit, dir: BOGDANOV_DATA, slug: undefined })),
+      ...Object.keys(BOGDANOV_CONLLU).map((unit) => ({
+        unit,
+        dir: BOGDANOV_DATA,
+        slug: EMPIRIOMONISM_WORKS.find((w) => unit.startsWith(`${w.key}-`))?.slug,
+        terms: "empiriomonism" as const,
+      })),
       ...Object.keys(TEKTOLOGY_CONLLU_SHA).map((unit) => ({
         unit,
         dir: join(BOGDANOV_DATA, "tektology"),
         slug: TEKTOLOGY_WORKS.find((w) => unit.startsWith(`t${w.key}-`))?.slug,
+        terms: "tektology" as const,
       })),
     ],
     noteFiles: [

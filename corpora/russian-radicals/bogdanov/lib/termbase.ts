@@ -1,11 +1,21 @@
-// The locked English renderings of Tektology's terms, fixed for the whole work before its chapters are drafted. Where
-// they exist, the renderings follow the two English translations the secondary literature cites: Peter Dudley's
-// edition of Book 1 (Centre for Systems Studies, Hull, 1996), and George Gorelik's abridged *Essays in Tektology*
-// (Intersystems, 1980; 2nd ed. 1984), which reaches the Book 2 concepts. Where they differ, the choice is noted.
+// The locked English renderings of Bogdanov's terms, fixed for a whole work before its chapters are drafted.
 //
-// scripts/audit-translations.ts reads the table: a Tektology paragraph whose Russian matches `ru` must have English
-// that matches `en`, unless the paragraph is listed in `except` (with the reason in a comment). Terms with a `glossary`
-// entry also appear in the word panel (lib/glossary.ts), and every term is listed on the Sources page.
+// Tektology: where they exist, the renderings follow the two English translations the secondary literature cites:
+// Peter Dudley's edition of Book 1 (Centre for Systems Studies, Hull, 1996), and George Gorelik's abridged *Essays in
+// Tektology* (Intersystems, 1980; 2nd ed. 1984), which reaches the Book 2 concepts. Where they differ, the choice is
+// noted.
+//
+// Empiriomonism: where they can be checked, the renderings follow David G. Rowley's complete English translation
+// (*Empiriomonism: Essays in Philosophy, Books 1–3*, Brill, 2019), whose chapter and part titles name the book's main
+// terms (“The Realm of Experiences”, “Psychical Selection”, “Two Theories of the Vital-Differential”). The terms
+// Bogdanov carries over into Tektology (selection, equilibrium, assimilation, organizedness) keep Tektology's renderings.
+//
+// scripts/audit-translations.ts reads the table: a paragraph of a work in the term's scope whose Russian matches `ru`
+// must have English that matches `en`, unless the paragraph is listed in `except` (with the reason in a comment). Terms
+// with a `glossary` entry also appear in the word panel (lib/glossary.ts), and every term is listed on the Sources page.
+
+/** The works a term governs. */
+export type TermScope = "tektology" | "empiriomonism";
 
 export interface Term {
   /** The term as the Sources page lists it. */
@@ -16,13 +26,18 @@ export interface Term {
   en: RegExp;
   /** The rendering as the Sources page lists it. */
   rendering: string;
-  /** "Dudley", "Gorelik", "both", or "this reader" for a term neither translation renders. */
-  source: "Dudley" | "Gorelik" | "both" | "this reader";
+  /**
+   * Tektology: "Dudley", "Gorelik", "both" (the two agree), or "this reader" for a term neither translation renders.
+   * Empiriomonism: "Rowley", or "this reader" where his rendering is not known.
+   */
+  source: "Dudley" | "Gorelik" | "both" | "Rowley" | "this reader";
+  /** The works the term governs: Tektology unless it says otherwise. */
+  scope?: "empiriomonism" | "both";
   /** Why the rendering was chosen, where the translations disagree or the word also has an ordinary sense. */
   note?: string;
   /** A word-panel entry for a single-word coinage: stressed headword, part of speech, gloss. */
   glossary?: { head: string; pos: string; gloss: string };
-  /** Paragraphs ("tektology-1:42") whose English may render the term otherwise. */
+  /** Paragraphs ("tektology-1:42", "ideal-poznaniya:12") whose English may render the term otherwise. */
   except?: readonly string[];
 }
 
@@ -57,7 +72,7 @@ export const TERMS: readonly Term[] = [
     term: "организационный опыт", rendering: "organizational experience", source: "both",
   },
   {
-    ru: /(?<!\p{L})организованност/iu, en: /organizedness/i, term: "организованность", rendering: "organizedness", source: "Dudley",
+    ru: /(?<!\p{L})организованност/iu, en: /organizedness/i, term: "организованность", rendering: "organizedness", source: "Dudley", scope: "both",
     glossary: { head: "организо́ванность", pos: "noun", gloss: "organizedness: the degree to which a whole is more than the sum of its parts (Bogdanov’s measure of organization)" },
   },
   {
@@ -65,7 +80,7 @@ export const TERMS: readonly Term[] = [
     glossary: { head: "дезорганизо́ванность", pos: "noun", gloss: "disorganizedness: the state of a whole that is less than the sum of its parts" },
   },
   {
-    ru: /(?<!\p{L})комплекс/iu, en: /complex/i, term: "комплекс", rendering: "complex", source: "both",
+    ru: /(?<!\p{L})комплекс/iu, en: /complex/i, term: "комплекс", rendering: "complex", source: "both", scope: "both",
     glossary: { head: "ко́мплекс", pos: "noun", gloss: "complex (in Tektology): any organized whole or combination of elements, activities and resistances" },
   },
   {
@@ -121,27 +136,27 @@ export const TERMS: readonly Term[] = [
     term: "регулирующий механизм", rendering: "regulative mechanism", source: "Dudley",
   },
   {
-    ru: /(?<!\p{L})подбор/iu, en: /select/i, term: "подбор", rendering: "selection", source: "both",
+    ru: /(?<!\p{L})подбор/iu, en: /select/i, term: "подбор", rendering: "selection", source: "both", scope: "both",
     glossary: { head: "подбо́р", pos: "noun", gloss: "selection (in Tektology): the regulative mechanism by which an environment preserves or destroys forms; positive selection increases a complex’s activities, negative selection reduces them" },
   },
   {
-    ru: /(?<!\p{L})консервативн\p{L}* подбор/iu, en: /conservative selection/i, term: "консервативный подбор", rendering: "conservative selection", source: "both",
+    ru: /(?<!\p{L})консервативн\p{L}* подбор/iu, en: /conservative selection/i, term: "консервативный подбор", rendering: "conservative selection", source: "both", scope: "both",
   },
   {
-    ru: /(?<!\p{L})прогрессивн\p{L}* подбор/iu, en: /progressive selection/i, term: "прогрессивный подбор", rendering: "progressive selection", source: "both",
+    ru: /(?<!\p{L})прогрессивн\p{L}* подбор/iu, en: /progressive selection/i, term: "прогрессивный подбор", rendering: "progressive selection", source: "both", scope: "both",
   },
   {
-    ru: /(?<!\p{L})положительн\p{L}* подбор/iu, en: /positive selection/i, term: "положительный подбор", rendering: "positive selection", source: "both",
+    ru: /(?<!\p{L})положительн\p{L}* подбор/iu, en: /positive selection/i, term: "положительный подбор", rendering: "positive selection", source: "both", scope: "both",
   },
   {
-    ru: /(?<!\p{L})отрицательн\p{L}* подбор/iu, en: /negative selection/i, term: "отрицательный подбор", rendering: "negative selection", source: "both",
+    ru: /(?<!\p{L})отрицательн\p{L}* подбор/iu, en: /negative selection/i, term: "отрицательный подбор", rendering: "negative selection", source: "both", scope: "both",
   },
   {
-    ru: /(?<!\p{L})равновеси/iu, en: /equilibri/i, term: "равновесие", rendering: "equilibrium", source: "both",
+    ru: /(?<!\p{L})равновеси/iu, en: /equilibri/i, term: "равновесие", rendering: "equilibrium", source: "both", scope: "both",
     note: "Never “balance”, which would hide the physical model.",
   },
   {
-    ru: /(?<!\p{L})подвижн\p{L}* равновеси/iu, en: /dynamic equilibri/i, term: "подвижное равновесие", rendering: "dynamic equilibrium", source: "both",
+    ru: /(?<!\p{L})подвижн\p{L}* равновеси/iu, en: /dynamic equilibri/i, term: "подвижное равновесие", rendering: "dynamic equilibrium", source: "both", scope: "both",
   },
   {
     // The noun only: «системное равновесие» is "systemic equilibrium".
@@ -172,11 +187,11 @@ export const TERMS: readonly Term[] = [
   },
   {
     ru: /(?<!\p{L})дезассимил/iu, en: /disassimilat/i, term: "дезассимиляция", rendering: "disassimilation", source: "Gorelik",
-    note: "Dudley has “de-assimilation”.",
+    note: "Dudley has “de-assimilation”.", scope: "both",
     glossary: { head: "дезассимиля́ция", pos: "noun", gloss: "disassimilation: the loss of activities by a complex to its environment, the opposite of assimilation" },
   },
   {
-    ru: /(?<!\p{L})ассимил/iu, en: /assimilat/i, term: "ассимиляция", rendering: "assimilation", source: "both",
+    ru: /(?<!\p{L})ассимил/iu, en: /assimilat/i, term: "ассимиляция", rendering: "assimilation", source: "both", scope: "both",
   },
   {
     ru: /(?<!\p{L})кризис/iu, en: /cris[ie]s/i, term: "кризис", rendering: "crisis", source: "both",
@@ -242,9 +257,119 @@ export const TERMS: readonly Term[] = [
     note: "Bogdanov’s scornful coinage for argument without the methods of the sciences it judges.",
     glossary: { head: "рассужда́тельство", pos: "noun", gloss: "armchair reasoning: Bogdanov’s scornful word for verbal argument without the methods of the sciences it judges" },
   },
+  // Empiriomonism.
+  {
+    ru: /(?<!\p{L})эмпириомони/iu, en: /empiriomoni/i, term: "эмпириомонизм", rendering: "empiriomonism", source: "Rowley", scope: "empiriomonism",
+  },
+  {
+    ru: /(?<!\p{L})эмпириокрити/iu, en: /empiriocriti/i, term: "эмпириокритицизм", rendering: "empiriocriticism", source: "Rowley",
+    scope: "empiriomonism",
+  },
+  {
+    ru: /(?<!\p{L})монизм|(?<!\p{L})монистич/iu, en: /monis/i, term: "монизм, монистический", rendering: "monism, monist", source: "Rowley",
+    scope: "empiriomonism", note: "Rowley’s “The Monist Conception of Life”; “monistic” is the same choice.",
+  },
+  {
+    ru: /(?<!\p{L})энергетик/iu, en: /energetic/i, term: "энергетика", rendering: "energetics", source: "Rowley", scope: "empiriomonism",
+  },
+  {
+    ru: /(?<!\p{L})психоэнергетик/iu, en: /psychoenergetic/i, term: "психоэнергетика", rendering: "psychoenergetics", source: "Rowley",
+    scope: "empiriomonism",
+  },
+  {
+    ru: /(?<!\p{L})переживани/iu, en: /experienc/i, term: "переживание", rendering: "experience", source: "Rowley", scope: "empiriomonism",
+    note: "Rowley’s “The Realm of Experiences”. Опыт is “experience” too: Bogdanov’s переживания are the units of which experience consists.",
+  },
+  {
+    ru: /(?<!\p{L})непосредственн\p{L}* переживани/iu, en: /immediate experienc/i, term: "непосредственное переживание",
+    rendering: "immediate experience", source: "this reader", scope: "empiriomonism",
+  },
+  {
+    ru: /(?<!\p{L})пол(?:е|я|ю|ем|ях|ям|ями)? переживани/iu, en: /fields? of experienc/i, term: "поле переживаний",
+    rendering: "field of experiences", source: "this reader", scope: "empiriomonism",
+  },
+  {
+    ru: /(?<!\p{L})социально[- ]организованн/iu, en: /socially[- ]organi[sz]ed/i, term: "социально-организованный (опыт)",
+    rendering: "socially organized (experience)", source: "this reader", scope: "empiriomonism",
+    note: "The phrase as English translations of Lenin’s Materialism and Empirio-criticism quote it.",
+  },
+  {
+    ru: /(?<!\p{L})индивидуально[- ]организованн/iu, en: /individually[- ]organi[sz]ed/i, term: "индивидуально-организованный (опыт)",
+    rendering: "individually organized (experience)", source: "this reader", scope: "empiriomonism",
+  },
+  {
+    ru: /(?<!\p{L})коллективно[- ]организованн/iu, en: /collectively[- ]organi[sz]ed/i, term: "коллективно-организованный (опыт)",
+    rendering: "collectively organized (experience)", source: "this reader", scope: "empiriomonism",
+  },
+  {
+    ru: /(?<!\p{L})подстановк/iu, en: /substitut/i, term: "подстановка", rendering: "substitution", source: "Rowley", scope: "empiriomonism",
+    note: "As in Rowley’s translation of The Philosophy of Living Experience (2016), where it heads a section.",
+  },
+  {
+    ru: /(?<!\p{L})всеобщ\p{L}* подстановк/iu, en: /universal substitution/i, term: "всеобщая подстановка", rendering: "universal substitution",
+    source: "this reader", scope: "empiriomonism",
+  },
+  {
+    ru: /(?<!\p{L})жизнеразност/iu, en: /vital-differential/i, term: "жизнеразность", rendering: "vital-differential", source: "Rowley",
+    scope: "empiriomonism",
+    note: "Avenarius’s Vitaldifferenz; Rowley’s “Two Theories of the Vital-Differential”, a noun, with the plural “vital-differentials”.",
+  },
+  {
+    ru: /(?<!\p{L})аффекционал/iu, en: /affectional/i, term: "аффекционал", rendering: "affectional", source: "this reader",
+    scope: "empiriomonism", note: "Avenarius’s Affektional, the coloring of pleasure and pain: a noun (“the affectional”) and an adjective.",
+    glossary: { head: "аффекциона́л", pos: "noun", gloss: "the affectional: Avenarius’s term (Affektional) for the coloring of pleasure and pain that accompanies experience" },
+  },
+  {
+    ru: /(?<!\p{L})[Сс]истем\p{L}* «?[СC]»?(?!\p{L})/u, en: /[Ss]ystems? C\b/, term: "система С", rendering: "system C", source: "this reader",
+    scope: "empiriomonism", note: "Avenarius’s System C, the central nervous system as the bearer of experience.",
+  },
+  {
+    ru: /(?<!\p{L})психическ\p{L}* подбор/iu, en: /psychical selection/i, term: "психический подбор", rendering: "psychical selection",
+    source: "Rowley", scope: "empiriomonism",
+  },
+  {
+    ru: /(?<!\p{L})общественн\p{L}* подбор/iu, en: /social selection/i, term: "общественный подбор", rendering: "social selection",
+    source: "Rowley", scope: "empiriomonism",
+  },
+  {
+    ru: /(?<!\p{L})вещ\p{L}* в себе/iu, en: /things?-in-(?:itself|themselves)/i, term: "вещь в себе", rendering: "thing-in-itself",
+    source: "Rowley", scope: "empiriomonism",
+  },
+  {
+    ru: /(?<!\p{L})психическ\p{L}* ряд/iu, en: /psychical series/i, term: "психический ряд", rendering: "psychical series", source: "this reader",
+    scope: "empiriomonism",
+  },
+  {
+    ru: /(?<!\p{L})физическ\p{L}* ряд/iu, en: /physical series/i, term: "физический ряд", rendering: "physical series", source: "this reader",
+    scope: "empiriomonism",
+  },
+  {
+    ru: /(?<!\p{L})познани|(?<!\p{L})познавательн/iu, en: /cogni/i, term: "познание, познавательный", rendering: "cognition, cognitive",
+    source: "Rowley", scope: "empiriomonism", note: "Rowley’s “The Ideal of Cognition”; never “knowledge”, which is знание.",
+  },
+  {
+    ru: /(?<!\p{L})приспособлен/iu, en: /adapt/i, term: "приспособление", rendering: "adaptation", source: "this reader", scope: "empiriomonism",
+  },
+  {
+    ru: /(?<!\p{L})интроекц/iu, en: /introject/i, term: "интроекция", rendering: "introjection", source: "this reader", scope: "empiriomonism",
+  },
+  {
+    ru: /(?<!\p{L})параллелизм/iu, en: /parallelism/i, term: "параллелизм", rendering: "parallelism", source: "this reader", scope: "empiriomonism",
+  },
+  {
+    ru: /(?<!\p{L})психофизическ/iu, en: /psychophysical/i, term: "психофизический", rendering: "psychophysical", source: "this reader",
+    scope: "empiriomonism",
+  },
+  {
+    ru: /(?<!\p{L})иннерваци/iu, en: /innervat/i, term: "иннервация", rendering: "innervation", source: "this reader", scope: "empiriomonism",
+  },
+  {
+    ru: /(?<!\p{L})интерференц/iu, en: /interfer/i, term: "интерференция", rendering: "interference", source: "this reader", scope: "empiriomonism",
+  },
 ];
 
-/** The terms whose Russian occurs in `ru` and whose locked rendering the English `en` lacks. */
-export function missingTerms(ru: string, en: string, where?: string): Term[] {
-  return TERMS.filter((t) => t.ru.test(ru) && !t.en.test(en) && !(where && t.except?.includes(where)));
+/** The terms of `scope` whose Russian occurs in `ru` and whose locked rendering the English `en` lacks. */
+export function missingTerms(scope: TermScope, ru: string, en: string, where?: string): Term[] {
+  return TERMS.filter((t) => (t.scope === "both" || (t.scope ?? "tektology") === scope) && t.ru.test(ru) && !t.en.test(en) &&
+    !(where && t.except?.includes(where)));
 }
