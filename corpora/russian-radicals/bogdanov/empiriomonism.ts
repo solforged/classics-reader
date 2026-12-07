@@ -34,14 +34,67 @@ export const EMPIRIOMONISM_WORKS: readonly EmpiriomonismWork[] = [
 ];
 
 /**
+ * The 2003 editors' footnotes among Bogdanov's, left out: each translates a foreign phrase of the text («An sich (нем.) —
+ * в себе»). Bogdanov's notes into which the editors inserted a page reference («наст. изд. … — Ред.») are his, and the
+ * English points to the essay in this reader instead.
+ */
+export const EDITORIAL_NOTES: ReadonlySet<string> = new Set(["n_59", "n_89", "n_112", "n_114", "n_127"]);
+
+/**
  * A tagging unit: one section of an essay. "1-1-intro" = Book I, Essay 1, before § I; "1-1-s3" = its § III;
  * "1-1-end" = its closing "* * *"; in an essay divided into parts the part's id comes first: "1-2-a-s1", "2-2-a1-s2".
  */
 export const unitId = (work: EmpiriomonismWork, section: Fb2Section): string =>
   `${work.key}-${section.key.replace(/(^|-)(\d+)$/u, "$1s$2")}`;
 
-/** Transcription errors in the FB2, corrected before tagging: [paragraph, wrong, right], `wrong` occurring once. */
-const FIXES: Readonly<Record<string, readonly (readonly [number, string, string])[]>> = {};
+/**
+ * Transcription errors in the FB2, corrected before tagging: [paragraph, wrong, right], `wrong` occurring once. They are
+ * a Latin letter inside a Russian word, a stray hard sign, words broken at the old line ends, a German word without its
+ * umlaut, misread case endings, a dropped hyphen and a stray comma: slips that leave the printed text ungrammatical.
+ * Where an emendation would change a word's meaning, the Russian stays as printed and a translator's note
+ * (data/notes.tsv, "<slug>:<paragraph>") explains the reading the English follows.
+ */
+const FIXES: Readonly<Record<string, readonly (readonly [number, string, string])[]>> = {
+  "ideal-poznaniya": [
+    [35, "Dualitat", "Dualität"],
+    // A Latin «e» in Hering's name.
+    [47, "Гeринга", "Геринга"],
+    [98, "«объективного» и «субъективному»", "«объективного» к «субъективному»"],
+    [98, "формы „объективного“, опыта", "формы „объективного“ опыта"],
+    [102, "на идеи параллелизма", "на идее параллелизма"],
+    [107, "зрительно тактильный", "зрительно-тактильный"],
+  ],
+  "zhizn-i-psikhika": [
+    [18, "жизне-разностью", "жизнеразностью"],
+    [34, "guand moi est bete", "quand moi est bête"],
+    // Avenarius in German, which the FB2 prints without umlauts and with misread letters.
+    [61, "Ernahrung", "Ernährung"],
+    [71, "erhaltungsfreunliche", "erhaltungsfreundliche"],
+    [71, "den Anderangen, die", "den Änderungen, die"],
+    [71, "ausgeseszt", "ausgesetzt"],
+    [71, "typischen Anderangen", "typischen Änderungen"],
+    [71, "aufdrangen", "aufdrängen"],
+    [72, "annaherend", "annähernd"],
+    [73, "zunachst", "zunächst"],
+    [73, "bie Anderangen", "die Änderungen"],
+    [73, "Behauptungen, dieses Systems", "Behauptungen dieses Systems"],
+    [78, "angenommen wird, mit demselben", "angenommen wird — mit demselben"],
+    [78, "wenn fur", "wenn für"],
+    [78, "verlangte denkbar grosste", "verlangte denkbar grösste"],
+    [78, "der denkbar grosste vitale", "der denkbar grösste vitale"],
+    [78, "grossten", "grössten"],
+    [83, "gunstiger", "günstiger"],
+    [83, "Bedingunden fur", "Bedingungen für"],
+    [87, "Ernahrung", "Ernährung"],
+    [165, "согласования восприятии и представлении", "согласования восприятий и представлений"],
+  ],
+  "universum": [
+    [27, "жизне-разность", "жизнеразность"],
+    [45, "жизнеразностъ", "жизнеразность"],
+  ],
+  "dve-teorii-zhizneraznosti": [[57, "жиз-неразность", "жизнеразность"]],
+  "predislovie": [[130, "кан-тианизм", "кантианизм"]],
+};
 
 let xml: Promise<string> | undefined;
 

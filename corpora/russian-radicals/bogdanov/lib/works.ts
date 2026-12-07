@@ -12,7 +12,7 @@ import type { Row, SourceUnit, TextUnit, Work } from "../../../../scripts/core/t
 import { AnalysisTable } from "../../../../scripts/core/analyses";
 import type { Words } from "../../../../scripts/core/udpipe-reader";
 import { CONLLU_SHA, DATA, TEKTOLOGY_CONLLU_SHA } from "../sources";
-import { EMPIRIOMONISM_WORKS, loadEssay, unitId as essayUnitId } from "../empiriomonism";
+import { EDITORIAL_NOTES, EMPIRIOMONISM_WORKS, loadEssay, unitId as essayUnitId } from "../empiriomonism";
 import { isEditorialNote, loadChapter, TEKTOLOGY_DATA, TEKTOLOGY_WORKS, unitId } from "../tektology";
 
 export async function bogdanovWorks(words: Words): Promise<Work[]> {
@@ -81,6 +81,7 @@ export async function bogdanovWorks(words: Words): Promise<Work[]> {
         const noteKeys: string[] = [];
         for (const nid of fbPar.noteIds) {
           if (!essay.notes.has(nid)) throw new Error(`${unit} par ${fbPar.n}: missing FB2 note ${nid}`);
+          if (EDITORIAL_NOTES.has(nid)) continue;
           const enNote = noteTranslations.get(nid);
           if (!enNote) throw new Error(`${unit} par ${fbPar.n}: missing English note for ${nid} in data/notes.tsv`);
           usedNotes.add(nid);
