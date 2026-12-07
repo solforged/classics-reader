@@ -67,6 +67,24 @@ export const bogdanov: Collection = {
       sources: { ru: RUSSIAN_EDITION, en: ENGLISH_EDITION },
     },
     {
+      slug: "zhizn-i-psikhika",
+      abbr: "Emp. 1.2",
+      title: "Жизнь и психика",
+      english: "Life and the Psyche",
+      summary: "The empiriomonism of physiological and psychical life, in three parts. “The Realm of Experiences” " +
+        "shows that experiences reach far beyond the utterances and motor reactions through which they appear, and " +
+        "reads split and alternating personalities as groupings of experience cut off from the principal system. " +
+        "“Psychoenergetics” recasts Avenarius’s vital-differential biologically, as a disturbance of the equilibrium " +
+        "between assimilation and expenditure of energy, ties pleasure and pain to positive and negative " +
+        "vital-differentials, and derives the Weber–Fechner law from the loss of energy in its transmission. " +
+        "“The Monist Conception of Life” concludes that there is no vital-differential without its experience: " +
+        "physiological life is the reflection of immediate experiences in socially organized experience.",
+      collection: "bogdanov",
+      group: BOOK_ONE,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: { ru: RUSSIAN_EDITION, en: ENGLISH_EDITION },
+    },
+    {
       slug: "tektology-preface-1",
       abbr: "Tekt. Pref. 1",
       title: "От автора",
