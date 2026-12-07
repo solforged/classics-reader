@@ -51,8 +51,14 @@ export interface Fb2Paragraph {
 }
 
 export interface Fb2Section {
-  /** Section key within the essay: "intro", "1", "2", ..., or "end" (for "* * *"). */
+  /**
+   * Section key within the essay: "intro" for the text before the first numeral, "1", "2", … for the Roman numerals, or
+   * "end" (for "* * *"). In an essay divided into parts, the part's id and a hyphen come first: "a-1" (А, § I),
+   * "a1-2" (А.1, § II), "1-intro" (part 1, before any numeral).
+   */
   key: string;
+  /** The titles of the parts this section opens, outermost first ("А. Основы метода", "1. Схема психоэнергетики"). */
+  parts: string[];
   /** Section heading as printed (e.g. "I", or undefined for the opening intro). */
   heading?: string;
   paragraphs: Fb2Paragraph[];
@@ -66,9 +72,16 @@ export interface Fb2Essay {
 }
 
 const ROMAN_TO_KEY: Readonly<Record<string, string>> = {
-  I: "1", II: "2", III: "3", IV: "4", V: "5", VI: "6", VII: "7", VIII: "8", IX: "9", X: "10",
+  I: "1", II: "2", III: "3", IV: "4", V: "5", VI: "6", VII: "7", VIII: "8", IX: "9", X: "10", XI: "11", XII: "12",
   "* * *": "end",
 };
+
+/** A part's id from its title's mark: "А. …" → "a", "2. …" → "2". The marks А, В, С are Cyrillic letters for A, B, C. */
+function partId(essay: string, title: string): string {
+  const mark = /^([АВСABC\d])\.\s/u.exec(title)?.[1];
+  if (!mark) throw new Error(`${essay}: part title "${title}" has no mark А., В., С. or a number`);
+  return ({ А: "a", A: "a", В: "b", B: "b", С: "c", C: "c" } as Record<string, string>)[mark] ?? mark;
+}
 
 /**
  * Minor typographical cleanups on the FB2 transcription (Respublika 2003 editorial commentary asterisks after words and
@@ -202,7 +215,14 @@ function findSection(el: Element, match: (title: string) => boolean): Element | 
   return undefined;
 }
 
-/** Extracts a named essay (e.g. "Идеал познания") and the document's footnote map from FB2 XML. */
+/**
+ * Extracts a named essay (e.g. "Идеал познания") and the document's footnote map from FB2 XML. Paragraphs are numbered
+ * through the whole essay. An essay may be divided into parts (titled subsections, "А. Область переживаний"), and parts
+ * into parts; a part's title opens its first section, and an untitled subsection (the essay's opening) is read as if
+ * its text stood in the essay. A parenthesized subtitle before any text is the essay's subtitle. Each paragraph of a
+ * block quotation (<cite>) is a paragraph of its own. Elements the reader cannot show, a numeral without text, a part
+ * without text or an essay without any throw.
+ */
 export function parseFb2Essay(xml: string, essayTitle: string): Fb2Essay {
   const { main, notes } = readDocument(xml);
   const essayEl = findSection(main, (title) => title === essayTitle);
@@ -210,32 +230,69 @@ export function parseFb2Essay(xml: string, essayTitle: string): Fb2Essay {
 
   let subtitle: string | undefined;
   const sections: Fb2Section[] = [];
-  let current: Fb2Section = { key: "intro", paragraphs: [] };
+  /** The titles of the parts entered since the last section opened. */
+  let parts: string[] = [];
   let n = 0;
 
-  for (const child of childElements(essayEl)) {
-    const tag = localName(child);
-    if (tag === "title") continue;
-    if (tag === "subtitle") {
-      const text = plainText(child);
-      if (!subtitle && n === 0 && text.startsWith("(") && text.endsWith(")")) {
-        subtitle = text.slice(1, -1);
-        continue;
+  const walk = (el: Element, path: string) => {
+    let current: Fb2Section | undefined;
+    const close = () => {
+      if (!current) return;
+      if (!current.paragraphs.length) throw new Error(`${essayTitle}: section ${current.key} has no text`);
+      sections.push(current);
+      current = undefined;
+    };
+    const open = (key: string, heading?: string) => {
+      close();
+      current = { key: path ? `${path}-${key}` : key, parts, ...(heading ? { heading } : {}), paragraphs: [] };
+      parts = [];
+    };
+    const paragraph = (p: Element) => {
+      const { text, noteIds } = collectParagraph(p);
+      if (!text) return;
+      if (!current) open("intro");
+      current!.paragraphs.push({ n: ++n, text, noteIds });
+    };
+    for (const child of childElements(el)) {
+      const tag = localName(child);
+      if (tag === "title" || tag === "empty-line") continue;
+      if (tag === "section") {
+        close();
+        const title = titleOf(child);
+        if (!title) {
+          walk(child, path);
+          continue;
+        }
+        const text = plainText(title);
+        parts.push(text);
+        walk(child, path + partId(essayTitle, text));
+      } else if (tag === "subtitle") {
+        const text = plainText(child);
+        if (!subtitle && n === 0 && !parts.length && text.startsWith("(") && text.endsWith(")")) {
+          subtitle = text.slice(1, -1);
+          continue;
+        }
+        const key = ROMAN_TO_KEY[text];
+        if (!key) throw new Error(`${essayTitle}: unexpected subtitle "${text}"`);
+        open(key, text);
+      } else if (tag === "p") {
+        paragraph(child);
+      } else if (tag === "cite") {
+        for (const p of childElements(child)) {
+          if (localName(p) !== "p") throw new Error(`${essayTitle}: unsupported <${localName(p)}> in a quotation`);
+          paragraph(p);
+        }
+      } else {
+        throw new Error(`${essayTitle}: unsupported <${tag}> in the text`);
       }
-      const key = ROMAN_TO_KEY[text];
-      if (!key) throw new Error(`${essayTitle}: unexpected subtitle "${text}"`);
-      if (current.paragraphs.length) sections.push(current);
-      current = { key, heading: text, paragraphs: [] };
-      continue;
     }
-    if (tag === "p") {
-      const { text, noteIds } = collectParagraph(child);
-      if (!text) continue;
-      n++;
-      current.paragraphs.push({ n, text, noteIds });
-    }
-  }
-  if (current.paragraphs.length) sections.push(current);
+    close();
+  };
+  walk(essayEl, "");
+  if (parts.length) throw new Error(`${essayTitle}: part titles without text: ${parts.join(", ")}`);
+  if (!sections.length) throw new Error(`${essayTitle}: no text`);
+  const keys = sections.map((s) => s.key);
+  if (new Set(keys).size !== keys.length) throw new Error(`${essayTitle}: repeated section keys in ${keys.join(", ")}`);
   return { title: essayTitle, subtitle, sections, notes };
 }
 

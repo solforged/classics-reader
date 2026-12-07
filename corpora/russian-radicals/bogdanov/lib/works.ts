@@ -11,80 +11,92 @@ import { parseTsvMap } from "../../../../scripts/core/source-tsv";
 import type { Row, SourceUnit, TextUnit, Work } from "../../../../scripts/core/types";
 import { AnalysisTable } from "../../../../scripts/core/analyses";
 import type { Words } from "../../../../scripts/core/udpipe-reader";
-import { CACHE, CONLLU_SHA, DATA, SOURCES, TEKTOLOGY_CONLLU_SHA } from "../sources";
+import { CONLLU_SHA, DATA, TEKTOLOGY_CONLLU_SHA } from "../sources";
+import { EMPIRIOMONISM_WORKS, loadEssay, unitId as essayUnitId } from "../empiriomonism";
 import { isEditorialNote, loadChapter, TEKTOLOGY_DATA, TEKTOLOGY_WORKS, unitId } from "../tektology";
-import { parseFb2Essay, readFb2Zip } from "./fb2";
-
-interface UnitPlan {
-  unit: string;
-  sectionKey: string;
-  headingEn?: string;
-}
-
-const WORK_PLANS: readonly { slug: string; essay: string; units: readonly UnitPlan[] }[] = [
-  {
-    slug: "ideal-poznaniya",
-    essay: "Идеал познания",
-    units: [
-      { unit: "1-1-intro", sectionKey: "intro" },
-      { unit: "1-1-s1", sectionKey: "1", headingEn: "I" },
-    ],
-  },
-];
 
 export async function bogdanovWorks(words: Words): Promise<Work[]> {
-  const xml = await readFb2Zip(join(CACHE, "empiriomonizm.fb2.zip"), SOURCES["empiriomonizm.fb2.zip"]![1], "empiriomonizm.fb2.zip");
   const noteTranslations = parseTsvMap(await Bun.file(join(DATA, "notes.tsv")).text(), "data/notes.tsv");
   const usedNotes = new Set<string>();
 
+  // Empiriomonism: one work per essay, built from its first section to the last one with pinned CoNLL-U, so that an
+  // essay can be added section by section. A section's English TSV keys the titles of the parts it opens h1, h2, … and
+  // its paragraphs by their number in the essay; its Roman numeral heading stands in both columns as printed.
   const works: Work[] = [];
-  for (const plan of WORK_PLANS) {
-    const essay = parseFb2Essay(xml, plan.essay);
+  for (const work of EMPIRIOMONISM_WORKS) {
+    const essay = await loadEssay(work);
+    const units = essay.sections.map((section) => ({ section, unit: essayUnitId(work, section) }));
+    const unpinned = units.findIndex(({ unit }) => !CONLLU_SHA[unit]);
+    const built = unpinned < 0 ? units : units.slice(0, unpinned);
+    const stray = units.slice(built.length).find(({ unit }) => CONLLU_SHA[unit]);
+    if (stray) throw new Error(`${stray.unit}: pinned, but an earlier section of ${work.slug} is not`);
+    if (!built.length) continue;
     const table = new AnalysisTable();
     const rows: Row[] = [];
     const workNotes: Record<string, string> = {};
 
-    for (const u of plan.units) {
-      const section = essay.sections.find((s) => s.key === u.sectionKey);
-      if (!section) throw new Error(`${plan.essay}: missing FB2 section "${u.sectionKey}"`);
-      const conlluText = await readPinned(join(DATA, "conllu", `${u.unit}.conllu`), CONLLU_SHA[u.unit]!, `data/conllu/${u.unit}.conllu`);
-      const conlluPars = parseConlluUnit(conlluText, u.unit, RUSSIAN.model);
+    for (const { section, unit } of built) {
+      const conlluText = await readPinned(join(DATA, "conllu", `${unit}.conllu`), CONLLU_SHA[unit]!, `data/conllu/${unit}.conllu`);
+      const conlluPars = parseConlluUnit(conlluText, unit, RUSSIAN.model);
       if (conlluPars.length !== section.paragraphs.length) {
-        throw new Error(`${u.unit}: CoNLL-U has ${conlluPars.length} paragraphs, FB2 has ${section.paragraphs.length}`);
+        throw new Error(`${unit}: CoNLL-U has ${conlluPars.length} paragraphs, FB2 has ${section.paragraphs.length}`);
       }
-      const enMap = parseTsvMap(await Bun.file(join(DATA, "en", `${u.unit}.tsv`)).text(), `data/en/${u.unit}.tsv`);
-      if (enMap.size !== section.paragraphs.length) {
-        throw new Error(`${u.unit}: English TSV has ${enMap.size} paragraphs, FB2 has ${section.paragraphs.length}`);
-      }
+      const enLabel = `data/en/${unit}.tsv`;
+      const enMap = parseTsvMap(await Bun.file(join(DATA, "en", `${unit}.tsv`)).text(), enLabel);
+      const expected = new Set<string>();
 
+      section.parts.forEach((title, i) => {
+        const key = `h${i + 1}`;
+        expected.add(key);
+        const en = enMap.get(key);
+        if (!en) throw new Error(`${enLabel}: missing heading ${key} ("${title}")`);
+        const id = `h-${section.key}-${i + 1}`;
+        rows.push({
+          id,
+          sides: {
+            ru: [{ key: `ru-${id}`, kind: "head", lines: [[title]] } satisfies SourceUnit],
+            en: [{ key: `en-${id}`, kind: "head", lines: [en] } satisfies TextUnit],
+          },
+        });
+      });
       if (section.heading) {
-        const hid = `s-${u.sectionKey}`;
+        const hid = `s-${section.key}`;
         const ruHead: SourceUnit = { key: `ru-${hid}`, kind: "head", lines: [[section.heading]] };
-        const enHead: TextUnit = { key: `en-${hid}`, kind: "head", lines: [u.headingEn ?? section.heading] };
+        const enHead: TextUnit = { key: `en-${hid}`, kind: "head", lines: [section.heading] };
         rows.push({ id: hid, sides: { ru: [ruHead], en: [enHead] } });
       }
 
       for (let i = 0; i < section.paragraphs.length; i++) {
         const fbPar = section.paragraphs[i]!;
         const cPar = conlluPars[i]!;
-        if (fbPar.n !== cPar.par) throw new Error(`${u.unit}: paragraph number mismatch FB2 ${fbPar.n} vs CoNLL-U ${cPar.par}`);
+        if (fbPar.n !== cPar.par) throw new Error(`${unit}: paragraph number mismatch FB2 ${fbPar.n} vs CoNLL-U ${cPar.par}`);
         if (fbPar.text !== cPar.text) {
-          throw new Error(`${u.unit} par ${fbPar.n}: CoNLL-U text differs from FB2`);
+          throw new Error(`${unit} par ${fbPar.n}: CoNLL-U text differs from FB2`);
         }
-        const enText = enMap.get(String(fbPar.n));
-        if (!enText) throw new Error(`${u.unit}: missing English translation for paragraph ${fbPar.n}`);
+        const id = String(fbPar.n);
+        expected.add(id);
+        const enText = enMap.get(id);
+        if (!enText) throw new Error(`${enLabel}: missing English translation for paragraph ${fbPar.n}`);
 
         const noteKeys: string[] = [];
         for (const nid of fbPar.noteIds) {
-          if (!essay.notes.has(nid)) throw new Error(`${u.unit} par ${fbPar.n}: missing FB2 note ${nid}`);
+          if (!essay.notes.has(nid)) throw new Error(`${unit} par ${fbPar.n}: missing FB2 note ${nid}`);
           const enNote = noteTranslations.get(nid);
-          if (!enNote) throw new Error(`${u.unit} par ${fbPar.n}: missing English note for ${nid} in data/notes.tsv`);
+          if (!enNote) throw new Error(`${unit} par ${fbPar.n}: missing English note for ${nid} in data/notes.tsv`);
           usedNotes.add(nid);
           workNotes[nid] = `<p>${esc(enNote)}</p>`;
           noteKeys.push(nid);
         }
+        // A translator's note, keyed "<slug>:<paragraph>" in data/notes.tsv (an emendation, for instance).
+        const trKey = `${work.slug}:${fbPar.n}`;
+        const trNote = noteTranslations.get(trKey);
+        if (trNote) {
+          const nid = `tr-${work.slug}-${fbPar.n}`;
+          usedNotes.add(trKey);
+          workNotes[nid] = `<p>${esc(trNote)}</p>`;
+          noteKeys.push(nid);
+        }
 
-        const id = String(fbPar.n);
         const ru: SourceUnit = { key: `ru-${id}`, kind: "prose", lines: [words.pieces(cPar.sentences, table)] };
         const en: TextUnit = {
           key: `en-${id}`,
@@ -94,9 +106,11 @@ export async function bogdanovWorks(words: Words): Promise<Work[]> {
         };
         rows.push({ id, sides: { ru: [ru], en: [en] } });
       }
+      const extra = [...enMap.keys()].filter((k) => !expected.has(k));
+      if (extra.length) throw new Error(`${enLabel}: keys not in the section: ${extra.join(", ")}`);
     }
 
-    works.push({ slug: plan.slug, rows, analyses: table.list, notes: workNotes });
+    works.push({ slug: work.slug, rows, analyses: table.list, notes: workNotes });
   }
 
   const unusedNotes = [...noteTranslations.keys()].filter((k) => !usedNotes.has(k));

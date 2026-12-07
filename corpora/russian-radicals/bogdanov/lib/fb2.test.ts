@@ -38,7 +38,36 @@ describe("Bogdanov FB2 parser", () => {
     expect(essay.notes.get("n_1")).toBe("Термин принадлежит Авенариусу.");
   });
 
-  const tektology = (inner: string, title = "<p>Глава 3. Основные</p><p>механизмы</p>") => `<?xml version="1.0" encoding="utf-8"?>
+  const book = (essay: string) => `<?xml version="1.0" encoding="utf-8"?>
+<FictionBook xmlns="http://www.gribuser.ru/xml/fictionbook/2.0" xmlns:l="http://www.w3.org/1999/xlink">
+  <body><section><title><p>Книга вторая</p></title><section><title><p>Подбор</p></title>${essay}</section></section></body>
+</FictionBook>`;
+
+  test("numbers paragraphs through an essay's parts, each part's title opening its first section", () => {
+    const essay = parseFb2Essay(book(`
+      <section><subtitle>(Эмпириомонизм в учении о психике)</subtitle></section>
+      <section><title><p>А. Основы метода</p></title>
+        <section><title><p>1. Схема</p></title><subtitle>I</subtitle><p>Первый.</p><subtitle>XI</subtitle><p>Второй.</p></section>
+      </section>
+      <section><title><p>В. Применения</p></title><p>Третий.</p>
+        <cite><p>«Zitat.»</p><p>Fortsetzung.</p></cite><subtitle>* * *</subtitle><p>Шестой.</p></section>`), "Подбор");
+    expect(essay.subtitle).toBe("Эмпириомонизм в учении о психике");
+    expect(essay.sections.map((s) => [s.key, s.parts, s.heading, s.paragraphs.map((p) => p.n)])).toEqual([
+      ["a1-1", ["А. Основы метода", "1. Схема"], "I", [1]],
+      ["a1-11", [], "XI", [2]],
+      ["b-intro", ["В. Применения"], undefined, [3, 4, 5]],
+      ["b-end", [], "* * *", [6]],
+    ]);
+  });
+
+  test("refuses an essay, part or numeral without text, and elements it cannot show", () => {
+    expect(() => parseFb2Essay(book("<section><title><p>А. Пусто</p></title></section>"), "Подбор")).toThrow("part titles without text");
+    expect(() => parseFb2Essay(book("<p>Текст.</p><subtitle>II</subtitle>"), "Подбор")).toThrow("section 2 has no text");
+    expect(() => parseFb2Essay(book("<p>Текст.</p><poem><stanza><v>Стих</v></stanza></poem>"), "Подбор")).toThrow("unsupported <poem>");
+    expect(() => parseFb2Essay(book("<section><title><p>Без метки</p></title><p>Текст.</p></section>"), "Подбор")).toThrow("has no mark");
+  });
+
+  const tektology = (inner: string, title ="<p>Глава 3. Основные</p><p>механизмы</p>") => `<?xml version="1.0" encoding="utf-8"?>
 <FictionBook xmlns="http://www.gribuser.ru/xml/fictionbook/2.0" xmlns:l="http://www.w3.org/1999/xlink">
   <body>
     <section><title><p>Том 1</p></title>

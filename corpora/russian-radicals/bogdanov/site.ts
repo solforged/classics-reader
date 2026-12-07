@@ -11,6 +11,8 @@
 import type { Collection } from "../../../src/sites/types";
 
 const BOOK_ONE = "Empiriomonism, Book I (1904)";
+const BOOK_TWO = "Empiriomonism, Book II (1905)";
+const BOOK_THREE = "Empiriomonism, Book III (1906)";
 const TEKT_BOOK_ONE = "Tektology, Book 1";
 const TEKT_BOOK_TWO = "Tektology, Book 2";
 
@@ -44,7 +46,7 @@ export const bogdanov: Collection = {
       introLabel: "About this text",
     },
   },
-  groups: [BOOK_ONE, TEKT_BOOK_ONE, TEKT_BOOK_TWO],
+  groups: [BOOK_ONE, BOOK_TWO, BOOK_THREE, TEKT_BOOK_ONE, TEKT_BOOK_TWO],
   works: [
     {
       slug: "ideal-poznaniya",
