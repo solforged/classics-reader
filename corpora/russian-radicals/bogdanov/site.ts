@@ -117,6 +117,23 @@ export const bogdanov: Collection = {
       sources: { ru: RUSSIAN_EDITION, en: ENGLISH_EDITION },
     },
     {
+      slug: "veshch-v-sebe",
+      abbr: "Emp. 2.1",
+      title: "«Вещь в себе» с точки зрения эмпириомонизма",
+      english: "The “Thing-in-Itself” from the Perspective of Empiriomonism",
+      summary: "A historical philosophy cannot simply refute an error; it must show what the error meant in its time. " +
+        "Bogdanov follows the “thing-in-itself” from animism, where it began as the substitution of a soul under the " +
+        "things of experience, to Kant, who emptied it. Its living core is substitution: the cognizer substitutes " +
+        "other people’s experiences under their utterances, and science substitutes physical processes under " +
+        "phenomena and the psychical under the physiological. Empiriomonism carries substitution through monistically, " +
+        "down to the immediate complexes under inorganic processes, and passes a just sentence on the old " +
+        "“thing-in-itself”.",
+      collection: "bogdanov",
+      group: BOOK_TWO,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: { ru: RUSSIAN_EDITION, en: ENGLISH_EDITION },
+    },
+    {
       slug: "tektology-preface-1",
       abbr: "Tekt. Pref. 1",
       title: "От автора",

@@ -92,6 +92,7 @@ const FIXES: Readonly<Record<string, readonly (readonly [number, string, string]
     [27, "жизне-разность", "жизнеразность"],
     [45, "жизнеразностъ", "жизнеразность"],
   ],
+  "veshch-v-sebe": [[96, "г. е.", "т. е."]],
   "dve-teorii-zhizneraznosti": [[57, "жиз-неразность", "жизнеразность"]],
   "predislovie": [[130, "кан-тианизм", "кантианизм"]],
 };
