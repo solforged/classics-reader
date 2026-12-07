@@ -85,6 +85,23 @@ export const bogdanov: Collection = {
       sources: { ru: RUSSIAN_EDITION, en: ENGLISH_EDITION },
     },
     {
+      slug: "universum",
+      abbr: "Emp. 1.3",
+      title: "Universum",
+      english: "Universum",
+      summary: "The empiriomonism of the separate and the continuous. If associative coordinations can be “reflected” " +
+        "in one another, why are fields of experience, separate “I”s, cut off from each other? Bogdanov answers with " +
+        "the interference of experiences: opposed vital-differentials annihilate each other, leaving a break between " +
+        "fields of consciousness, as split consciousness, hypnosis and suggestion show. The “physical” environment " +
+        "of life is the reflection, in the socially organized experience of living beings, of an immediate " +
+        "environment of unorganized complexes, through which living beings reach one another by an indirect chain. " +
+        "The essay ends on world progress as the growth of organization in a continuous universum.",
+      collection: "bogdanov",
+      group: BOOK_ONE,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: { ru: RUSSIAN_EDITION, en: ENGLISH_EDITION },
+    },
+    {
       slug: "zaklyuchenie",
       abbr: "Emp. 1 Concl.",
       title: "Заключение",
