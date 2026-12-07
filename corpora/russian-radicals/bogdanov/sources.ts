@@ -71,6 +71,7 @@ export const CONLLU_SHA: Readonly<Record<string, string>> = {
   "1-2-c-s1": "db7f6c91d3e6bcb6f2027ed3ee38c1000055a23f46e389299479cffa18352b06",
   "1-2-c-s2": "4a4f1e57233e8256f0ad3f584e0e52929134e15beb0cfb9c495735560ecdcabb",
   "1-2-c-s3": "be74858b0a88179b57efa73ff4a28defe532840b0c98b07d6823fa883de30d16",
+  "1-c-intro": "7f1e70108ccb9b96a9314b2d58a3321caceee3a8c48e56b573452b2bdc3e2113",
 };
 
 /**

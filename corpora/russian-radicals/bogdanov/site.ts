@@ -85,6 +85,21 @@ export const bogdanov: Collection = {
       sources: { ru: RUSSIAN_EDITION, en: ENGLISH_EDITION },
     },
     {
+      slug: "zaklyuchenie",
+      abbr: "Emp. 1 Concl.",
+      title: "Заключение",
+      english: "Conclusion to Book One",
+      summary: "Bogdanov sums up Book One: its three essays reduce to one task, to bring the breaks in experience under " +
+        "the principle of continuity. The break between spirit and matter becomes the difference between experience " +
+        "organized individually and socially; the break between consciousness and physiology, a relation of the " +
+        "reflected to its reflection; the break between the individual and the universal, the interference of " +
+        "immediate experiences.",
+      collection: "bogdanov",
+      group: BOOK_ONE,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: { ru: RUSSIAN_EDITION, en: ENGLISH_EDITION },
+    },
+    {
       slug: "tektology-preface-1",
       abbr: "Tekt. Pref. 1",
       title: "От автора",
