@@ -352,8 +352,9 @@ export const TERMS: readonly Term[] = [
   {
     ru: /(?<!\p{L})приспособлен/iu, en: /adapt/i, term: "приспособление", rendering: "adaptation", source: "this reader", scope: "empiriomonism",
     note: "Where the word means a device, the paragraph is exempted.",
-    // Emp. 1.3.55: «оптические приспособления», optical devices.
-    except: ["universum:55"],
+    // Emp. 1.3.55: «оптические приспособления», optical devices; Emp. 3.2.87: «кухонных приспособлений», kitchen devices;
+    // Emp. 3.2.111: a box «с приспособлениями» for breathing, devices.
+    except: ["universum:55", "istoricheskii-monizm:87", "istoricheskii-monizm:111"],
   },
   {
     ru: /(?<!\p{L})интроекц/iu, en: /introject/i, term: "интроекция", rendering: "introjection", source: "this reader", scope: "empiriomonism",

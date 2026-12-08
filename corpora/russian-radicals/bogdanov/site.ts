@@ -201,6 +201,24 @@ export const bogdanov: Collection = {
       sources: { ru: RUSSIAN_EDITION, en: ENGLISH_EDITION },
     },
     {
+      slug: "istoricheskii-monizm",
+      abbr: "Emp. 3.2",
+      title: "Исторический монизм",
+      english: "Historical Monism",
+      summary: "Social selection applied to history, in two parts. “Main Lines of Development” treats society as one " +
+        "living whole: the technical process, its immediate struggle with nature, is the basic domain of social life, " +
+        "and ideology, the many-storied superstructure of organizing forms, the derivative one; development runs " +
+        "from technology upward through the lower forms of ideology to the higher, which grow more conservative the " +
+        "higher they stand. “Classes and Groups” follows how specialization splits society into social groups and " +
+        "the separation of the organizational and executive functions into classes, each with its own ideology, " +
+        "through slaveholding, feudal and capitalist society, where social fetishism grows as the organizer class " +
+        "withdraws from production.",
+      collection: "bogdanov",
+      group: BOOK_THREE,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: { ru: RUSSIAN_EDITION, en: ENGLISH_EDITION },
+    },
+    {
       slug: "tektology-preface-1",
       abbr: "Tekt. Pref. 1",
       title: "От автора",
