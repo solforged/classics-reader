@@ -185,6 +185,22 @@ export const bogdanov: Collection = {
       sources: { ru: RUSSIAN_EDITION, en: ENGLISH_EDITION },
     },
     {
+      slug: "obshchestvennyi-podbor",
+      abbr: "Emp. 3.1",
+      title: "Общественный подбор",
+      english: "Social Selection",
+      summary: "The foundations of the method of Book III. Social selection is not the Darwinist sociologists’ struggle " +
+        "of individuals: society is a living system, and its forms, technical and ideological, are preserved or " +
+        "eliminated by their connection with the whole, as they raise or lower its energy. Social selection is the " +
+        "social form of causality and works through the ordinary physiological and psychical processes. Positive " +
+        "selection widens the field of life and multiplies its contradictions, negative selection narrows it and " +
+        "removes them; Bogdanov follows both through the petty bourgeoisie, the rentier and English trade unionism.",
+      collection: "bogdanov",
+      group: BOOK_THREE,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: { ru: RUSSIAN_EDITION, en: ENGLISH_EDITION },
+    },
+    {
       slug: "tektology-preface-1",
       abbr: "Tekt. Pref. 1",
       title: "От автора",

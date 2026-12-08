@@ -279,6 +279,8 @@ export const TERMS: readonly Term[] = [
   {
     ru: /(?<!\p{L})переживани/iu, en: /experienc/i, term: "переживание", rendering: "experience", source: "Rowley", scope: "empiriomonism",
     note: "Rowley’s “The Realm of Experiences”. Опыт is “experience” too: Bogdanov’s переживания are the units of which experience consists.",
+    // Emp. 3.1.4: «путем переживания или ранней гибели», survival (outliving).
+    except: ["obshchestvennyi-podbor:4"],
   },
   {
     ru: /(?<!\p{L})непосредственн\p{L}* переживани/iu, en: /immediate experienc/i, term: "непосредственное переживание",
