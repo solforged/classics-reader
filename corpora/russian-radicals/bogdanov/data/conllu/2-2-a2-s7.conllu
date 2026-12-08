@@ -1,0 +1,507 @@
+# generator = UDPipe 2, https://lindat.mff.cuni.cz/services/udpipe
+# udpipe_model = russian-syntagrus-ud-2.17-251125
+# udpipe_model_licence = CC BY-NC-SA
+# unit = 2-2-a2-s7
+# par = 42
+# sent_id = 2-2-a2-s7-p42-s1
+# text = Применяемый нами термин «психический подбор» сам по себе может вызвать некоторое недоумение, особенно со стороны читателя-биолога.
+1	Применяемый	применять	VERB	_	Aspect=Imp|Case=Nom|Gender=Masc|Number=Sing|Tense=Pres|VerbForm=Part|Voice=Pass	_	_	_	_
+2	нами	мы	PRON	_	Case=Ins|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+3	термин	термин	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+5	психический	психический	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+6	подбор	подбор	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+7	»	»	PUNCT	_	_	_	_	_	_
+8	сам	сам	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Emp	_	_	_	_
+9	по	по	ADP	_	_	_	_	_	_
+10	себе	себя	PRON	_	Case=Dat|PronType=Prs|Reflex=Yes	_	_	_	_
+11	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+12	вызвать	вызвать	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+13	некоторое	некоторый	DET	_	Case=Acc|Gender=Neut|Number=Sing|PronType=Ind	_	_	_	_
+14	недоумение	недоумение	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	особенно	особенно	ADV	_	Degree=Pos	_	_	_	_
+17	со	со	ADP	_	ExtPos=ADP	_	_	_	_
+18	стороны	сторона	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+19	читателя	читатель	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+20	-	-	PUNCT	_	_	_	_	_	SpaceAfter=No
+21	биолога	биолог	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = 2-2-a2-s7
+# par = 42
+# sent_id = 2-2-a2-s7-p42-s2
+# text = Термин этот указывает на то, что психический подбор есть некоторый частный вид того всеобщего подбора жизненных форм, который обозначают обыкновенно как подбор «естественный».
+1	Термин	термин	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	этот	этот	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+3	указывает	указывать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+4	на	на	ADP	_	_	_	_	_	_
+5	то	то	PRON	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	что	что	SCONJ	_	_	_	_	_	_
+8	психический	психический	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+9	подбор	подбор	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+10	есть	быть	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+11	некоторый	некоторый	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Ind	_	_	_	_
+12	частный	частный	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+13	вид	вид	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+14	того	тот	DET	_	Case=Gen|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+15	всеобщего	всеобщий	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+16	подбора	подбор	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+17	жизненных	жизненный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+18	форм	форма	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	который	который	DET	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing|PronType=Rel	_	_	_	_
+21	обозначают	обозначать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+22	обыкновенно	обыкновенно	ADV	_	Degree=Pos	_	_	_	_
+23	как	как	SCONJ	_	_	_	_	_	_
+24	подбор	подбор	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+25	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+26	естественный	естественный	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+27	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+28	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = 2-2-a2-s7
+# par = 42
+# sent_id = 2-2-a2-s7-p42-s3
+# text = А между тем способ действий психического подбора, по-видимому, совершенно своеобразен и не похож на способ действия подбора естественного: факторы одного — простое повышение и понижение энергии психической системы, воспринимаемое как удовольствие и страдание, факторы другого — размножение и смерть особей, воспринимаемые как объективные явления.
+1	А	а	CCONJ	_	_	_	_	_	_
+2	между	между	ADP	_	_	_	_	_	_
+3	тем	то	PRON	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+4	способ	способ	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+5	действий	действие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	_
+6	психического	психический	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+7	подбора	подбор	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	по-видимому	по-видимому	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	совершенно	совершенно	ADV	_	Degree=Pos	_	_	_	_
+12	своеобразен	своеобразный	ADJ	_	Degree=Pos|Gender=Masc|Number=Sing|Variant=Short	_	_	_	_
+13	и	и	CCONJ	_	_	_	_	_	_
+14	не	не	PART	_	Polarity=Neg	_	_	_	_
+15	похож	похожий	ADJ	_	Degree=Pos|Gender=Masc|Number=Sing|Variant=Short	_	_	_	_
+16	на	на	ADP	_	_	_	_	_	_
+17	способ	способ	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+18	действия	действие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+19	подбора	подбор	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+20	естественного	естественный	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+21	:	:	PUNCT	_	_	_	_	_	_
+22	факторы	фактор	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+23	одного	один	NUM	_	Case=Gen|Gender=Masc|Number=Sing|NumForm=Word|NumType=Card	_	_	_	_
+24	—	—	PUNCT	_	_	_	_	_	_
+25	простое	простой	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+26	повышение	повышение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+27	и	и	CCONJ	_	_	_	_	_	_
+28	понижение	понижение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+29	энергии	энергия	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+30	психической	психический	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+31	системы	система	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	_	_	_	_	_	_
+33	воспринимаемое	воспринимать	VERB	_	Aspect=Imp|Case=Nom|Gender=Neut|Number=Sing|Tense=Pres|VerbForm=Part|Voice=Pass	_	_	_	_
+34	как	как	SCONJ	_	_	_	_	_	_
+35	удовольствие	удовольствие	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+36	и	и	CCONJ	_	_	_	_	_	_
+37	страдание	страдание	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+38	,	,	PUNCT	_	_	_	_	_	_
+39	факторы	фактор	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+40	другого	другой	DET	_	Case=Gen|Gender=Masc|Number=Sing|PronType=Tot	_	_	_	_
+41	—	—	PUNCT	_	_	_	_	_	_
+42	размножение	размножение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+43	и	и	CCONJ	_	_	_	_	_	_
+44	смерть	смерть	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+45	особей	особь	NOUN	_	Animacy=Anim|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+46	,	,	PUNCT	_	_	_	_	_	_
+47	воспринимаемые	воспринимать	VERB	_	Aspect=Imp|Case=Nom|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Pass	_	_	_	_
+48	как	как	SCONJ	_	_	_	_	_	_
+49	объективные	объективный	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	_	_	_	_
+50	явления	явление	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+51	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = 2-2-a2-s7
+# par = 42
+# sent_id = 2-2-a2-s7-p42-s4
+# text = Что здесь общего и правильно ли подчинять одно другому как вид — роду?
+1	Что	что	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+2	здесь	здесь	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+3	общего	общий	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+4	и	и	CCONJ	_	_	_	_	_	_
+5	правильно	правильный	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	_
+6	ли	ли	PART	_	_	_	_	_	_
+7	подчинять	подчинять	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+8	одно	один	DET	_	Case=Acc|Gender=Neut|Number=Sing|PronType=Ind	_	_	_	_
+9	другому	другой	DET	_	Case=Dat|Gender=Masc|Number=Sing|PronType=Tot	_	_	_	_
+10	как	как	SCONJ	_	_	_	_	_	_
+11	вид	вид	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+12	—	—	PUNCT	_	_	_	_	_	_
+13	роду	род	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+14	?	?	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = 2-2-a2-s7
+# par = 43
+# sent_id = 2-2-a2-s7-p43-s1
+# text = Прежде всего, различие способа восприятия не может иметь принципиального значения для метода познания.
+1	Прежде	прежде	ADP	_	ExtPos=ADV	_	_	_	_
+2	всего	всё	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing|PronType=Tot	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	различие	различие	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+5	способа	способ	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+6	восприятия	восприятие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+7	не	не	PART	_	Polarity=Neg	_	_	_	_
+8	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+9	иметь	иметь	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+10	принципиального	принципиальный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+11	значения	значение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+12	для	для	ADP	_	_	_	_	_	_
+13	метода	метод	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+14	познания	познание	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = 2-2-a2-s7
+# par = 43
+# sent_id = 2-2-a2-s7-p43-s2
+# text = То, что «субъективно» существует как удовольствие и страдание, то выступает «объективно», как физиологическое изменение — в смысле развития или деградации системы; и то, что воспринимается «объективно», как смерть или размножение, то протекает «субъективно» в виде исчезновения прежних рядов непосредственных переживаний или возникновения новых.
+1	То	то	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	что	что	SCONJ	_	_	_	_	_	_
+4	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+5	субъективно	субъективно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+6	»	»	PUNCT	_	_	_	_	_	_
+7	существует	существовать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+8	как	как	SCONJ	_	_	_	_	_	_
+9	удовольствие	удовольствие	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+10	и	и	CCONJ	_	_	_	_	_	_
+11	страдание	страдание	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	то	то	SCONJ	_	_	_	_	_	_
+14	выступает	выступать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+15	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+16	объективно	объективно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+17	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	как	как	SCONJ	_	_	_	_	_	_
+20	физиологическое	физиологический	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+21	изменение	изменение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+22	—	—	PUNCT	_	_	_	_	_	_
+23	в	в	ADP	_	_	_	_	_	_
+24	смысле	смысл	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+25	развития	развитие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+26	или	или	CCONJ	_	_	_	_	_	_
+27	деградации	деградация	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+28	системы	система	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+29	;	;	PUNCT	_	_	_	_	_	_
+30	и	и	CCONJ	_	_	_	_	_	_
+31	то	то	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	_	_	_	_	_	_
+33	что	что	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Int,Rel	_	_	_	_
+34	воспринимается	воспринимать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+35	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+36	объективно	объективно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+37	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+38	,	,	PUNCT	_	_	_	_	_	_
+39	как	как	SCONJ	_	_	_	_	_	_
+40	смерть	смерть	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+41	или	или	CCONJ	_	_	_	_	_	_
+42	размножение	размножение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+43	,	,	PUNCT	_	_	_	_	_	_
+44	то	то	SCONJ	_	_	_	_	_	_
+45	протекает	протекать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+46	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+47	субъективно	субъективно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+48	»	»	PUNCT	_	_	_	_	_	_
+49	в	в	ADP	_	ExtPos=ADP	_	_	_	_
+50	виде	вид	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+51	исчезновения	исчезновение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+52	прежних	прежний	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+53	рядов	ряд	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+54	непосредственных	непосредственный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+55	переживаний	переживание	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	_
+56	или	или	CCONJ	_	_	_	_	_	_
+57	возникновения	возникновение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+58	новых	новый	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	SpaceAfter=No
+59	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = 2-2-a2-s7
+# par = 43
+# sent_id = 2-2-a2-s7-p43-s3
+# text = Разница только в том, что в одном случае материал для исследования легче и полнее дается одним типом восприятия, в другом случае — другим; а это для вопроса не существенно.
+1	Разница	разница	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	только	только	PART	_	_	_	_	_	_
+3	в	в	ADP	_	_	_	_	_	_
+4	том	то	PRON	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	что	что	SCONJ	_	_	_	_	_	_
+7	в	в	ADP	_	_	_	_	_	_
+8	одном	один	DET	_	Case=Loc|Gender=Masc|Number=Sing|PronType=Ind	_	_	_	_
+9	случае	случай	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+10	материал	материал	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+11	для	для	ADP	_	_	_	_	_	_
+12	исследования	исследование	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+13	легче	легкий	ADJ	_	Degree=Cmp	_	_	_	_
+14	и	и	CCONJ	_	_	_	_	_	_
+15	полнее	полно	ADV	_	Degree=Cmp	_	_	_	_
+16	дается	давать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	_	_	_	_
+17	одним	один	DET	_	Case=Ins|Gender=Masc|Number=Sing|PronType=Ind	_	_	_	_
+18	типом	тип	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	_
+19	восприятия	восприятие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	в	в	ADP	_	_	_	_	_	_
+22	другом	другой	DET	_	Case=Loc|Gender=Masc|Number=Sing|PronType=Tot	_	_	_	_
+23	случае	случай	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+24	—	—	PUNCT	_	_	_	_	_	_
+25	другим	другой	DET	_	Case=Ins|Gender=Masc|Number=Sing|PronType=Tot	_	_	_	SpaceAfter=No
+26	;	;	PUNCT	_	_	_	_	_	_
+27	а	а	CCONJ	_	_	_	_	_	_
+28	это	это	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+29	для	для	ADP	_	_	_	_	_	_
+30	вопроса	вопрос	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+31	не	не	PART	_	Polarity=Neg	_	_	_	_
+32	существенно	существенный	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	SpaceAfter=No
+33	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = 2-2-a2-s7
+# par = 44
+# sent_id = 2-2-a2-s7-p44-s1
+# text = Далее, ошибочно было бы сводить весь процесс «естественного подбора» к одним моментам смерти и размножения.
+1	Далее	далее	ADV	_	Degree=Cmp	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	ошибочно	ошибочный	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	_
+4	было	быть	AUX	_	Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+5	бы	бы	AUX	_	Mood=Cnd	_	_	_	_
+6	сводить	сводить	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+7	весь	весь	DET	_	Case=Acc|Gender=Masc|Number=Sing|PronType=Tot	_	_	_	_
+8	процесс	процесс	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+9	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+10	естественного	естественный	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+11	подбора	подбор	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+12	»	»	PUNCT	_	_	_	_	_	_
+13	к	к	ADP	_	_	_	_	_	_
+14	одним	один	NUM	_	Case=Ins|Gender=Masc|Number=Sing|NumForm=Word|NumType=Card	_	_	_	_
+15	моментам	момент	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+16	смерти	смерть	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+17	и	и	CCONJ	_	_	_	_	_	_
+18	размножения	размножение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = 2-2-a2-s7
+# par = 44
+# sent_id = 2-2-a2-s7-p44-s2
+# text = Идея подбора выражает непрерывное соотношение между данною формой жизни и ее средою: отрицательный естественный подбор только завершается смертью, т. е. разрушением жизненной координации, а до этого момента он выражается именно в понижении энергии данной формы, в отнятии этой энергии средою; точно так же и положительный подбор не сводится к сохранению и размножению формы, а к непрерывному равновесию или возрастанию ее энергии за счет среды, к процессам, которые в сохранении и размножении только обнаруживаются наиболее наглядно.
+1	Идея	идея	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+2	подбора	подбор	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+3	выражает	выражать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+4	непрерывное	непрерывный	ADJ	_	Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+5	соотношение	соотношение	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+6	между	между	ADP	_	_	_	_	_	_
+7	данною	данный	ADJ	_	Case=Ins|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+8	формой	форма	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+9	жизни	жизнь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+10	и	и	CCONJ	_	_	_	_	_	_
+11	ее	ее	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+12	средою	среда	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+13	:	:	PUNCT	_	_	_	_	_	_
+14	отрицательный	отрицательный	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+15	естественный	естественный	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+16	подбор	подбор	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+17	только	только	PART	_	_	_	_	_	_
+18	завершается	завершаться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+19	смертью	смерть	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	т.	то	PRON	_	Animacy=Inan|Case=Nom|ExtPos=CCONJ|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+22	е.	быть	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+23	разрушением	разрушение	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	_	_	_	_
+24	жизненной	жизненный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+25	координации	координация	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	_	_	_	_	_	_
+27	а	а	CCONJ	_	_	_	_	_	_
+28	до	до	ADP	_	_	_	_	_	_
+29	этого	этот	DET	_	Case=Gen|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+30	момента	момент	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+31	он	он	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+32	выражается	выражаться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+33	именно	именно	PART	_	_	_	_	_	_
+34	в	в	ADP	_	_	_	_	_	_
+35	понижении	понижение	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+36	энергии	энергия	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+37	данной	данный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+38	формы	форма	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+39	,	,	PUNCT	_	_	_	_	_	_
+40	в	в	ADP	_	_	_	_	_	_
+41	отнятии	отнятие	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+42	этой	этот	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+43	энергии	энергия	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+44	средою	среда	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+45	;	;	PUNCT	_	_	_	_	_	_
+46	точно	точно	ADV	_	Degree=Pos	_	_	_	_
+47	так	так	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+48	же	же	PART	_	_	_	_	_	_
+49	и	и	PART	_	_	_	_	_	_
+50	положительный	положительный	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+51	подбор	подбор	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+52	не	не	PART	_	Polarity=Neg	_	_	_	_
+53	сводится	сводиться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+54	к	к	ADP	_	_	_	_	_	_
+55	сохранению	сохранение	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+56	и	и	CCONJ	_	_	_	_	_	_
+57	размножению	размножение	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+58	формы	форма	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+59	,	,	PUNCT	_	_	_	_	_	_
+60	а	а	CCONJ	_	_	_	_	_	_
+61	к	к	ADP	_	_	_	_	_	_
+62	непрерывному	непрерывный	ADJ	_	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+63	равновесию	равновесие	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+64	или	или	CCONJ	_	_	_	_	_	_
+65	возрастанию	возрастание	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+66	ее	ее	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+67	энергии	энергия	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+68	за	за	ADP	_	ExtPos=ADP	_	_	_	_
+69	счет	счет	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+70	среды	среда	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+71	,	,	PUNCT	_	_	_	_	_	_
+72	к	к	ADP	_	_	_	_	_	_
+73	процессам	процесс	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+74	,	,	PUNCT	_	_	_	_	_	_
+75	которые	который	DET	_	Case=Nom|Number=Plur|PronType=Rel	_	_	_	_
+76	в	в	ADP	_	_	_	_	_	_
+77	сохранении	сохранение	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+78	и	и	CCONJ	_	_	_	_	_	_
+79	размножении	размножение	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+80	только	только	PART	_	_	_	_	_	_
+81	обнаруживаются	обнаруживаться	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+82	наиболее	наиболее	ADV	_	Degree=Sup|PronType=Tot	_	_	_	_
+83	наглядно	наглядно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+84	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = 2-2-a2-s7
+# par = 44
+# sent_id = 2-2-a2-s7-p44-s3
+# text = Те, например, «страдания», которые приходится переносить неприспособленному существу и которые, понижая его жизнеспособность, ускоряют его гибель, служат самым настоящим выражением «естественного подбора».
+1	Те	тот	DET	_	Case=Nom|Number=Plur|PronType=Dem	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	например	например	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+6	страдания	страдание	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+7	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	которые	который	DET	_	Animacy=Inan|Case=Acc|Number=Plur|PronType=Rel	_	_	_	_
+10	приходится	приходиться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+11	переносить	переносить	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+12	неприспособленному	неприспособленный	ADJ	_	Case=Dat|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+13	существу	существо	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+14	и	и	CCONJ	_	_	_	_	_	_
+15	которые	который	DET	_	Case=Nom|Number=Plur|PronType=Rel	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	понижая	понижать	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Act	_	_	_	_
+18	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+19	жизнеспособность	жизнеспособность	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	ускоряют	ускорять	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+22	его	его	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+23	гибель	гибель	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	_	_	_	_	_	_
+25	служат	служить	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+26	самым	самый	DET	_	Case=Ins|Gender=Neut|Number=Sing|PronType=Emp	_	_	_	_
+27	настоящим	настоящий	ADJ	_	Case=Ins|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+28	выражением	выражение	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	_	_	_	_
+29	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+30	естественного	естественный	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+31	подбора	подбор	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+32	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+33	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = 2-2-a2-s7
+# par = 45
+# sent_id = 2-2-a2-s7-p45-s1
+# text = Таким образом, нельзя установить никакого принципиального различия между «психическим» и «естественным» подбором, если тот и другой понимать не в грубо реалистическом смысле как самостоятельного «деятеля» жизни, а в том чуждом всякого олицетворения, строго методологическом смысле, в каком мы принимаем эти понятия.
+1	Таким	такой	DET	_	Case=Ins|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+2	образом	образ	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	нельзя	нельзя	VERB	_	Polarity=Neg	_	_	_	_
+5	установить	установить	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+6	никакого	никакой	DET	_	Case=Gen|Gender=Neut|Number=Sing|PronType=Neg	_	_	_	_
+7	принципиального	принципиальный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+8	различия	различие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+9	между	между	ADP	_	_	_	_	_	_
+10	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+11	психическим	психический	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+12	»	»	PUNCT	_	_	_	_	_	_
+13	и	и	CCONJ	_	_	_	_	_	_
+14	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+15	естественным	естественный	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+16	»	»	PUNCT	_	_	_	_	_	_
+17	подбором	подбор	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	если	если	SCONJ	_	_	_	_	_	_
+20	тот	тот	DET	_	Case=Acc|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+21	и	и	CCONJ	_	_	_	_	_	_
+22	другой	другой	DET	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing|PronType=Tot	_	_	_	_
+23	понимать	понимать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	_	_	_	_
+24	не	не	PART	_	Polarity=Neg	_	_	_	_
+25	в	в	ADP	_	_	_	_	_	_
+26	грубо	грубо	ADV	_	Degree=Pos	_	_	_	_
+27	реалистическом	реалистический	ADJ	_	Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+28	смысле	смысл	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+29	как	как	SCONJ	_	_	_	_	_	_
+30	самостоятельного	самостоятельный	ADJ	_	Animacy=Anim|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+31	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+32	деятеля	деятель	NOUN	_	Animacy=Anim|Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+33	»	»	PUNCT	_	_	_	_	_	_
+34	жизни	жизнь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+35	,	,	PUNCT	_	_	_	_	_	_
+36	а	а	CCONJ	_	_	_	_	_	_
+37	в	в	ADP	_	_	_	_	_	_
+38	том	тот	DET	_	Case=Loc|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+39	чуждом	чуждый	ADJ	_	Case=Loc|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+40	всякого	всякий	DET	_	Case=Gen|Gender=Neut|Number=Sing|PronType=Tot	_	_	_	_
+41	олицетворения	олицетворение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+42	,	,	PUNCT	_	_	_	_	_	_
+43	строго	строго	ADV	_	Degree=Pos	_	_	_	_
+44	методологическом	методологический	ADJ	_	Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+45	смысле	смысл	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+46	,	,	PUNCT	_	_	_	_	_	_
+47	в	в	ADP	_	_	_	_	_	_
+48	каком	какой	DET	_	Case=Loc|Gender=Masc|Number=Sing|PronType=Int,Rel	_	_	_	_
+49	мы	мы	PRON	_	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+50	принимаем	принимать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+51	эти	этот	DET	_	Case=Acc|Number=Plur|PronType=Dem	_	_	_	_
+52	понятия	понятие	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+53	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = 2-2-a2-s7
+# par = 46
+# sent_id = 2-2-a2-s7-p46-s1
+# text = Но психический подбор должен рассматриваться как частная форма «естественного» подбора, потому что первый относится только к ассоциативным координациям переживаний, второй же — ко всем явлениям жизни во всех формах.
+1	Но	но	CCONJ	_	_	_	_	_	_
+2	психический	психический	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+3	подбор	подбор	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+4	должен	должен	ADJ	_	Degree=Pos|Gender=Masc|Number=Sing|Variant=Short	_	_	_	_
+5	рассматриваться	рассматривать	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Pass	_	_	_	_
+6	как	как	SCONJ	_	_	_	_	_	_
+7	частная	частный	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+8	форма	форма	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+9	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+10	естественного	естественный	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+11	»	»	PUNCT	_	_	_	_	_	_
+12	подбора	подбор	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	потому	потому	ADV	_	Degree=Pos|ExtPos=SCONJ|PronType=Dem	_	_	_	_
+15	что	что	SCONJ	_	_	_	_	_	_
+16	первый	первый	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+17	относится	относиться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+18	только	только	PART	_	_	_	_	_	_
+19	к	к	ADP	_	_	_	_	_	_
+20	ассоциативным	ассоциативный	ADJ	_	Case=Dat|Degree=Pos|Number=Plur	_	_	_	_
+21	координациям	координация	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Plur	_	_	_	_
+22	переживаний	переживание	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	второй	второй	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+25	же	же	PART	_	_	_	_	_	_
+26	—	—	PUNCT	_	_	_	_	_	_
+27	ко	ко	ADP	_	_	_	_	_	_
+28	всем	весь	DET	_	Case=Dat|Number=Plur|PronType=Tot	_	_	_	_
+29	явлениям	явление	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Plur	_	_	_	_
+30	жизни	жизнь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+31	во	в	ADP	_	_	_	_	_	_
+32	всех	весь	DET	_	Case=Loc|Number=Plur|PronType=Tot	_	_	_	_
+33	формах	форма	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+34	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No

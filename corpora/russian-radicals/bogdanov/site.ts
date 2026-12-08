@@ -134,6 +134,24 @@ export const bogdanov: Collection = {
       sources: { ru: RUSSIAN_EDITION, en: ENGLISH_EDITION },
     },
     {
+      slug: "psikhicheskii-podbor",
+      abbr: "Emp. 2.2",
+      title: "Психический подбор",
+      english: "Psychical Selection",
+      summary: "Empiriomonism in the theory of the psyche. “Foundations of the Method” lays out three schemes: " +
+        "psychoenergetics, which makes pleasure and pain measures of the psychical system’s vital-differentials; " +
+        "psychical selection, by which a psychical complex that brings an increase of energy is fixed and one that " +
+        "brings a loss is pushed out; and associations, which selection forms and generalizes. “Applications of the " +
+        "Method” tests the scheme on types of psychical development, from the harmonious “Hellene” through the " +
+        "suffering “Hebrew” and Hamlet to the eclectic philistine, on punishment and reform as the influence of one " +
+        "psyche on another, and on labor, consciously purposive activity, as the field where selection works most " +
+        "plainly.",
+      collection: "bogdanov",
+      group: BOOK_TWO,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: { ru: RUSSIAN_EDITION, en: ENGLISH_EDITION },
+    },
+    {
       slug: "tektology-preface-1",
       abbr: "Tekt. Pref. 1",
       title: "От автора",

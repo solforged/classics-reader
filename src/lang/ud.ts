@@ -32,7 +32,7 @@ const VALUE: Labels = {
   NumForm: { Digit: "written in digits", Roman: "Roman numeral", Word: "" },
   PronType: {
     Prs: "personal", Dem: "demonstrative", Int: "interrogative", Ind: "indefinite", Tot: "universal", Neg: "negative",
-    Rel: "relative", Rcp: "reciprocal", Art: "article", Emp: "intensive",
+    Rel: "relative", Rcp: "reciprocal", Art: "article", Emp: "intensive", Exc: "exclamative",
   },
   // Shown in an article's word class: "definite article".
   Definite: { Def: "definite", Ind: "indefinite" },
