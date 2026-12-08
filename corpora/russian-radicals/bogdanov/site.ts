@@ -1,13 +1,13 @@
 // Bogdanov: Alexander Bogdanov's philosophical and organizational works in Russian beside new parallel
-// English translations: Empiriomonism (Books I–III, 1904–1906), beginning with Book I, Essay 1, and Tektology (the
-// third edition, 1925–1929), complete: Bogdanov's prefaces, Chapters I–IX and the appendices of both books, with his
-// 1918 essay on Marx, which the edition prints at the end of Book 2. A collection of the Russian Radical Thought
-// reader (corpora/russian-radicals/site.ts).
+// English translations, both complete: Empiriomonism (Books I–III, 1904–1906), the eleven essays with Book I's
+// conclusion and Book III's preface, and Tektology (the third edition, 1925–1929): Bogdanov's prefaces, Chapters I–IX
+// and the appendices of both books, with his 1918 essay on Marx, which the edition prints at the end of Book 2. A
+// collection of the Russian Radical Thought reader (corpora/russian-radicals/site.ts).
 //
-// Structure. Empiriomonism and Tektology's two books are separate home-page groups. Each Empiriomonism essay is one work,
-// cited Book.Essay.Paragraph ("Emp. 1.1.12" = Book I, Essay 1, Paragraph 12), with sections headed by their Roman
-// numerals. Each Tektology chapter is one work, cited Chapter.Paragraph ("Tekt. 1.42"), with its § and subsection
-// headings as heading rows.
+// Structure. Empiriomonism's three books and Tektology's two are separate home-page groups. Each Empiriomonism essay is
+// one work, cited Book.Essay.Paragraph ("Emp. 1.1.12" = Book I, Essay 1, Paragraph 12; "Emp. 1 Concl.", "Emp. 3
+// Pref."), with the titles of its parts and its Roman numerals as heading rows. Each Tektology chapter is one work, cited
+// Chapter.Paragraph ("Tekt. 1.42"), with its § and subsection headings as heading rows.
 import type { Collection } from "../../../src/sites/types";
 
 const BOOK_ONE = "Empiriomonism, Book I (1904)";
@@ -36,7 +36,9 @@ export const bogdanov: Collection = {
     intro: "Empiriomonism is Bogdanov’s three-book philosophical synthesis attempting to unify Ernst Mach and Richard " +
       "Avenarius’s empiriocriticism with Marx’s historical materialism into a single monistic theory of socially " +
       "organized experience—the treatise that sparked Lenin’s <i>Materialism and Empirio-criticism</i> and laid the " +
-      "groundwork for his later <i>Tektology</i>. " +
+      "groundwork for his later <i>Tektology</i>. The translation gives all three books, essay by essay, with " +
+      "Bogdanov’s footnotes, and keeps his terms in the renderings of David G. Rowley’s English edition where they " +
+      "are known. " +
       "Tektology is his “universal organizational science”: the claim that the same few organizational forms and " +
       "methods—conjugation, ingression, disingression, selection, dynamic equilibrium—run through nature, labor, " +
       "and thought alike, worked out decades before general systems theory and cybernetics. The translation follows " +

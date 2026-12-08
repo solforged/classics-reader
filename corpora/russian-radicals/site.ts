@@ -21,11 +21,10 @@ export const site: ReaderSite = {
     "Jacobin of Russian Populism, and his Geneva journal <i>Nabat</i> (<i>The Tocsin</i>), the programme and its first " +
     "articles of 1876; Nikolay Mikhailovsky’s complete 1882 study of mass psychology, imitation, and leadership, " +
     "<i>Heroes and the Crowd</i> (<i>Герои и толпа</i>, Sections I–X); and Alexander Bogdanov’s <i>Empiriomonism: " +
-    "Essays in Philosophy</i> (1904–1906), starting with the opening sections of Book I, Essay 1 (<i>The Ideal of " +
-    "Cognition</i>), and his <i>Tektology: Universal Organizational Science</i>, complete with Bogdanov’s prefaces and " +
-    "appendices. Tkachev’s and Mikhailovsky’s long paragraphs are cut at sentence boundaries into readable rows (¶ marks " +
-    "each original paragraph). Click any Russian word for its stressed headword, lemma, grammar, Wiktionary entry, and " +
-    "the authors’ terms.",
+    "Essays in Philosophy</i> (1904–1906), all three books, and his <i>Tektology: Universal Organizational " +
+    "Science</i>, complete with Bogdanov’s prefaces and appendices. Tkachev’s and Mikhailovsky’s long paragraphs " +
+    "are cut at sentence boundaries into readable rows (¶ marks each original paragraph). Click any Russian word for " +
+    "its stressed headword, lemma, grammar, Wiktionary entry, and the authors’ terms.",
   credits: `${COLLECTIONS.map((c) => c.credits).join(" ")} Lemmas and morphology: ` +
     `<a href="https://lindat.mff.cuni.cz/services/udpipe/">UDPipe 2</a> (<code>russian-syntagrus-ud-2.17-251125</code>, ${BY_NC_SA}). ` +
     `Dictionary: Wiktionary’s Russian entries via <a href="https://kaikki.org/">kaikki.org</a> (${BY_SA} and GFDL), ` +
