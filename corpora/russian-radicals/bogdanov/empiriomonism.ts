@@ -108,7 +108,11 @@ const FIXES: Readonly<Record<string, readonly (readonly [number, string, string]
     [227, "главой координации", "главной координации"],
     [233, "внесознатеяьные", "внесознательные"],
   ],
-  "dve-teorii-zhizneraznosti": [[57, "жиз-неразность", "жизнеразность"]],
+  "dve-teorii-zhizneraznosti": [
+    [23, "Arbeitsbedurfniss, Mehrarbeitsbedurfhiss", "Arbeitsbedürfniss, Mehrarbeitsbedürfniss"],
+    [55, "Авенариусуа", "Авенариуса"],
+    [57, "жиз-неразность", "жизнеразность"],
+  ],
   "predislovie": [[130, "кан-тианизм", "кантианизм"]],
 };
 

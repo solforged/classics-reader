@@ -152,6 +152,22 @@ export const bogdanov: Collection = {
       sources: { ru: RUSSIAN_EDITION, en: ENGLISH_EDITION },
     },
     {
+      slug: "dve-teorii-zhizneraznosti",
+      abbr: "Emp. 2.3",
+      title: "Две теории жизнеразности",
+      english: "Two Theories of the Vital-Differential",
+      summary: "Bogdanov’s psychoenergetics ties pleasure to a rise in the energy of the centers of consciousness and " +
+        "pain to its fall; if that is wrong, the theory of psychical selection falls with it. He therefore answers A. " +
+        "Lunacharsky, who defends against him Avenarius’s doctrine that pleasure goes with a diminution of the " +
+        "vital-differential. Taking Lunacharsky’s examples one by one, from a burned hand to the ascetic’s " +
+        "“over-accumulation” of energy, he argues that Avenarius’s scheme cannot account for them and that his own " +
+        "remains a necessary part of the empiriomonist worldview.",
+      collection: "bogdanov",
+      group: BOOK_TWO,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: { ru: RUSSIAN_EDITION, en: ENGLISH_EDITION },
+    },
+    {
       slug: "tektology-preface-1",
       abbr: "Tekt. Pref. 1",
       title: "От автора",
