@@ -168,6 +168,23 @@ export const bogdanov: Collection = {
       sources: { ru: RUSSIAN_EDITION, en: ENGLISH_EDITION },
     },
     {
+      slug: "predislovie",
+      abbr: "Emp. 3 Pref.",
+      title: "Предисловие",
+      english: "Preface to Book Three",
+      summary: "Bogdanov, writing in 1906 from the “Kresty” prison, completes the exposition of his worldview and " +
+        "tells how it took shape. “Three Materialisms” sets the materialism of the natural scientists he once held " +
+        "and Marx’s social materialism against the philosophical materialism of Comrade Beltov (Plekhanov), whose " +
+        "eternal truths and “things in themselves” he finds formally empty. “Energetics and Empiriocriticism” and " +
+        "“The Path of Empiriomonism” follow his way from Ostwald’s energetics through Mach and Avenarius to a monism " +
+        "of socially organized experience. “Regarding Eclecticism and Monism” rejects the charge of eclecticism and " +
+        "the confusion of empiriomonism with the school of Mach and Avenarius.",
+      collection: "bogdanov",
+      group: BOOK_THREE,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: { ru: RUSSIAN_EDITION, en: ENGLISH_EDITION },
+    },
+    {
       slug: "tektology-preface-1",
       abbr: "Tekt. Pref. 1",
       title: "От автора",

@@ -123,6 +123,12 @@ export const CONLLU_SHA: Readonly<Record<string, string>> = {
   "2-2-b-s9": "f5e3e74b0913eee8eb0f8146ed0af19fc686c8e440c7b3f70a384f7789bf46ae",
   "2-3-intro": "a82a5e2feecd24f7079aa8e4e5b6e11885c37af2ba9187cdf51a0bfb3384a2f1",
   "2-3-end": "adaa34fcb64670d9d086a7d60d6c8bac4078b69d30dfa065615818ae9184ee73",
+  "3-p-intro": "c590fa5a6ef019e5d472536b496fa1a7a62876958abacebd0b8b9b728d24c301",
+  "3-p-1-intro": "8125737e78c64b3530be00f51adde0fb4bb45afbf3c077f06103a4a3c5451fd7",
+  "3-p-2-intro": "01df3ad6aedd2471ba1d5895b315117a08fb51f994e4e2798e0ca10d5e68709f",
+  "3-p-3-intro": "4a89cba7bc8bdeff840ff34b00615116949ffe34d10aea15c77b0aa23abe9d70",
+  "3-p-4-intro": "7197de8e9ccdb97ecc3496ec8e6afe4ee3179675c5db11dbfc020eb1137a974c",
+  "3-p-4-end": "af75656ed7d477294d0dcfb5a31acc158f45a5ba07c55b560ef6717af5f1dd20",
 };
 
 /**

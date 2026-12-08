@@ -113,7 +113,20 @@ const FIXES: Readonly<Record<string, readonly (readonly [number, string, string]
     [55, "Авенариусуа", "Авенариуса"],
     [57, "жиз-неразность", "жизнеразность"],
   ],
-  "predislovie": [[130, "кан-тианизм", "кантианизм"]],
+  "predislovie": [
+    [11, "обьективно", "объективно"],
+    [12, "endgultige", "endgültige"],
+    [16, "leizter Instanz", "letzter Instanz"],
+    [24, "какой-то «Ubung»", "какой-то «Übung»"],
+    [24, "ламарксистская «Ubung»", "ламарксистская «Übung»"],
+    [62, "soidisant", "soi-disant"],
+    [118, "эмпиримонисты", "эмпириомонисты"],
+    [122, "эмпириокритичеекой", "эмпириокритической"],
+    // Conrad Schmidt, whom Plekhanov attacks in «Критика наших критиков».
+    [126, "Шладтом", "Шмидтом"],
+    [130, "кан-тианизм", "кантианизм"],
+    [134, "дискреционного властью", "дискреционною властью"],
+  ],
 };
 
 let xml: Promise<string> | undefined;
