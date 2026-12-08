@@ -1,0 +1,344 @@
+# generator = UDPipe 2, https://lindat.mff.cuni.cz/services/udpipe
+# udpipe_model = russian-syntagrus-ud-2.17-251125
+# udpipe_model_licence = CC BY-NC-SA
+# unit = 3-3-end
+# par = 36
+# sent_id = 3-3-end-p36-s1
+# text = На этом я заканчиваю свою попытку выполнить «самопознание» по отношению к своему мировоззрению.
+1	На	на	ADP	_	_	_	_	_	_
+2	этом	это	PRON	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+3	я	я	PRON	_	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+4	заканчиваю	заканчивать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+5	свою	свой	DET	_	Case=Acc|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+6	попытку	попытка	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+7	выполнить	выполнить	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+8	«	«	PUNCT	_	_	_	_	_	SpaceAfter=No
+9	самопознание	самопознание	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+10	»	»	PUNCT	_	_	_	_	_	_
+11	по	по	ADP	_	ExtPos=ADP	_	_	_	_
+12	отношению	отношение	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+13	к	к	ADP	_	_	_	_	_	_
+14	своему	свой	DET	_	Case=Dat|Gender=Neut|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+15	мировоззрению	мировоззрение	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = 3-3-end
+# par = 36
+# sent_id = 3-3-end-p36-s2
+# text = Мне пришлось пользоваться больше методом аналогий, чем сравнительно точным абстрактно-историческим методом, который я обрисовал в начале статьи.
+1	Мне	я	PRON	_	Case=Dat|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+2	пришлось	прийтись	VERB	_	Aspect=Perf|Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Mid	_	_	_	_
+3	пользоваться	пользоваться	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Mid	_	_	_	_
+4	больше	больше	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+5	методом	метод	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	_
+6	аналогий	аналогия	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	чем	чем	SCONJ	_	_	_	_	_	_
+9	сравнительно	сравнительно	ADV	_	Degree=Pos	_	_	_	_
+10	точным	точный	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+11	абстрактно	абстрактный	ADJ	_	Degree=Pos	_	_	_	SpaceAfter=No
+12	-	-	PUNCT	_	_	_	_	_	SpaceAfter=No
+13	историческим	исторический	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+14	методом	метод	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	который	который	DET	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing|PronType=Rel	_	_	_	_
+17	я	я	PRON	_	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+18	обрисовал	обрисовать	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+19	в	в	ADP	_	_	_	_	_	_
+20	начале	начало	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+21	статьи	статья	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = 3-3-end
+# par = 36
+# sent_id = 3-3-end-p36-s3
+# text = Это, конечно, придает всей попытке более гипотетический характер, но тогда же, в начале статьи, я указал те трудности исследования, которые делали это неизбежным.
+1	Это	это	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	конечно	конечно	ADV	_	Degree=Pos	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	придает	придавать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+6	всей	весь	DET	_	Case=Dat|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+7	попытке	попытка	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+8	более	более	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+9	гипотетический	гипотетический	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+10	характер	характер	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	но	но	CCONJ	_	_	_	_	_	_
+13	тогда	тогда	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+14	же	же	PART	_	_	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	в	в	ADP	_	_	_	_	_	_
+17	начале	начало	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+18	статьи	статья	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	я	я	PRON	_	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+21	указал	указать	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+22	те	тот	DET	_	Case=Acc|Number=Plur|PronType=Dem	_	_	_	_
+23	трудности	трудность	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+24	исследования	исследование	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	которые	который	DET	_	Case=Nom|Number=Plur|PronType=Rel	_	_	_	_
+27	делали	делать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+28	это	это	PRON	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+29	неизбежным	неизбежный	ADJ	_	Case=Ins|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = 3-3-end
+# par = 36
+# sent_id = 3-3-end-p36-s4
+# text = А если мой читатель даст себе труд пристально вглядеться в мою попытку, он в ее содержании найдет, может быть, больше непосредственной убедительности, чем мог бы дать сам по себе метод ее построения.
+1	А	а	CCONJ	_	_	_	_	_	_
+2	если	если	SCONJ	_	_	_	_	_	_
+3	мой	мой	DET	_	Case=Nom|Gender=Masc|Number=Sing|Poss=Yes|PronType=Prs	_	_	_	_
+4	читатель	читатель	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+5	даст	дать	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	_
+6	себе	себя	PRON	_	Case=Dat|PronType=Prs|Reflex=Yes	_	_	_	_
+7	труд	труд	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+8	пристально	пристально	ADV	_	Degree=Pos	_	_	_	_
+9	вглядеться	вглядеться	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Mid	_	_	_	_
+10	в	в	ADP	_	_	_	_	_	_
+11	мою	мой	DET	_	Case=Acc|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs	_	_	_	_
+12	попытку	попытка	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	он	он	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+15	в	в	ADP	_	_	_	_	_	_
+16	ее	ее	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+17	содержании	содержание	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	_	_	_	_
+18	найдет	найти	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+21	быть	быть	VERB	_	VerbForm=Inf|Voice=Act	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	больше	больше	ADV	_	Degree=Cmp|PronType=Tot	_	_	_	_
+24	непосредственной	непосредственный	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+25	убедительности	убедительность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	_	_	_	_	_	_
+27	чем	чем	SCONJ	_	_	_	_	_	_
+28	мог	мочь	VERB	_	Aspect=Imp|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+29	бы	бы	AUX	_	Mood=Cnd	_	_	_	_
+30	дать	дать	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	_	_	_	_
+31	сам	сам	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Emp	_	_	_	_
+32	по	по	ADP	_	_	_	_	_	_
+33	себе	себя	PRON	_	Case=Dat|PronType=Prs|Reflex=Yes	_	_	_	_
+34	метод	метод	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+35	ее	она	PRON	_	Case=Gen|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+36	построения	построение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+37	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = 3-3-end
+# par = 36
+# sent_id = 3-3-end-p36-s5
+# text = В историко-философских объяснениях идеологии благодаря сложности, но в то же время и близости их объекта к собственной организации познающего роль живой интуиции — по необходимости очень значительная — может практически оказываться и очень успешной по результатам, как не раз отмечали историки-материалисты.
+1	В	в	ADP	_	_	_	_	_	_
+2	историко	исторический	ADJ	_	Degree=Pos	_	_	_	SpaceAfter=No
+3	-	-	PUNCT	_	_	_	_	_	SpaceAfter=No
+4	философских	философский	ADJ	_	Case=Loc|Degree=Pos|Number=Plur	_	_	_	_
+5	объяснениях	объяснение	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Plur	_	_	_	_
+6	идеологии	идеология	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+7	благодаря	благодаря	ADP	_	_	_	_	_	_
+8	сложности	сложность	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	но	но	CCONJ	_	_	_	_	_	_
+11	в	в	ADP	_	_	_	_	_	_
+12	то	тот	DET	_	Case=Acc|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+13	же	же	PART	_	_	_	_	_	_
+14	время	время	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+15	и	и	PART	_	_	_	_	_	_
+16	близости	близость	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+17	их	их	DET	_	Poss=Yes|PronType=Prs	_	_	_	_
+18	объекта	объект	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+19	к	к	ADP	_	_	_	_	_	_
+20	собственной	собственный	ADJ	_	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+21	организации	организация	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+22	познающего	познать	VERB	_	Aspect=Imp|Case=Gen|Gender=Masc|Number=Sing|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+23	роль	роль	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	_	_	_	_
+24	живой	живой	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+25	интуиции	интуиция	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+26	—	—	PUNCT	_	_	_	_	_	_
+27	по	по	ADP	_	_	_	_	_	_
+28	необходимости	необходимость	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+29	очень	очень	ADV	_	Degree=Pos	_	_	_	_
+30	значительная	значительный	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+31	—	—	PUNCT	_	_	_	_	_	_
+32	может	мочь	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+33	практически	практически	ADV	_	Degree=Pos	_	_	_	_
+34	оказываться	оказываться	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Mid	_	_	_	_
+35	и	и	PART	_	_	_	_	_	_
+36	очень	очень	ADV	_	Degree=Pos	_	_	_	_
+37	успешной	успешный	ADJ	_	Case=Ins|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+38	по	по	ADP	_	_	_	_	_	_
+39	результатам	результат	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+40	,	,	PUNCT	_	_	_	_	_	_
+41	как	как	SCONJ	_	_	_	_	_	_
+42	не	не	PART	_	Polarity=Neg	_	_	_	_
+43	раз	раз	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+44	отмечали	отмечать	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+45	историки	историк	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+46	-	-	PUNCT	_	_	_	_	_	SpaceAfter=No
+47	материалисты	материалист	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+48	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = 3-3-end
+# par = 37
+# sent_id = 3-3-end-p37-s1
+# text = Мы пришли к такой характеристике намеченного философского мировоззрения: пролетарская по тенденциям, познавательная идеология технического процесса, в своей общей схеме воспроизводящая основные черты строения современного общества.
+1	Мы	мы	PRON	_	Case=Nom|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	пришли	прийти	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	_	_	_	_
+3	к	к	ADP	_	_	_	_	_	_
+4	такой	такой	DET	_	Case=Dat|Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+5	характеристике	характеристика	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	_	_	_	_
+6	намеченного	наметить	VERB	_	Aspect=Perf|Case=Gen|Gender=Neut|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	_	_	_	_
+7	философского	философский	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+8	мировоззрения	мировоззрение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+9	:	:	PUNCT	_	_	_	_	_	_
+10	пролетарская	пролетарский	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+11	по	по	ADP	_	_	_	_	_	_
+12	тенденциям	тенденция	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	познавательная	познавательный	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+15	идеология	идеология	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+16	технического	технический	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+17	процесса	процесс	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	в	в	ADP	_	_	_	_	_	_
+20	своей	свой	DET	_	Case=Loc|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+21	общей	общий	ADJ	_	Case=Loc|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+22	схеме	схема	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	_	_	_	_
+23	воспроизводящая	воспроизводить	VERB	_	Aspect=Imp|Case=Nom|Gender=Fem|Number=Sing|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+24	основные	основной	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+25	черты	черта	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+26	строения	строение	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+27	современного	современный	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+28	общества	общество	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+29	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = 3-3-end
+# par = 38
+# sent_id = 3-3-end-p38-s1
+# text = Все процессы жизни цикличны, и для развивающейся жизни конец одного цикла переходит в начало другого, высшего.
+1	Все	весь	DET	_	Case=Nom|Number=Plur|PronType=Tot	_	_	_	_
+2	процессы	процесс	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+3	жизни	жизнь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+4	цикличны	цикличный	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	и	и	CCONJ	_	_	_	_	_	_
+7	для	для	ADP	_	_	_	_	_	_
+8	развивающейся	развиваться	VERB	_	Aspect=Imp|Case=Gen|Gender=Fem|Number=Sing|Tense=Pres|VerbForm=Part|Voice=Mid	_	_	_	_
+9	жизни	жизнь	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+10	конец	конец	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+11	одного	один	DET	_	Case=Gen|Gender=Masc|Number=Sing|PronType=Ind	_	_	_	_
+12	цикла	цикл	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+13	переходит	переходить	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+14	в	в	ADP	_	_	_	_	_	_
+15	начало	начало	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+16	другого	другой	DET	_	Case=Gen|Gender=Masc|Number=Sing|PronType=Tot	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	высшего	высший	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = 3-3-end
+# par = 38
+# sent_id = 3-3-end-p38-s2
+# text = Циклично и познание, которое тоже есть один из жизненных процессов.
+1	Циклично	цикличный	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	_
+2	и	и	PART	_	_	_	_	_	_
+3	познание	познание	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	которое	который	DET	_	Case=Nom|Gender=Neut|Number=Sing|PronType=Rel	_	_	_	_
+6	тоже	тоже	PART	_	_	_	_	_	_
+7	есть	быть	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+8	один	один	NUM	_	Case=Nom|Gender=Masc|Number=Sing|NumForm=Word|NumType=Card	_	_	_	_
+9	из	из	ADP	_	_	_	_	_	_
+10	жизненных	жизненный	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	_	_	_	_
+11	процессов	процесс	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = 3-3-end
+# par = 38
+# sent_id = 3-3-end-p38-s3
+# text = И когда оно приходит к познанию самого познания, когда, пройдя через ряд объектов восходящей сложности, оно в конце этого ряда находит самого себя и таким путем возвращается к себе, — оно завершает тем самым один из циклов своего развития.
+1	И	и	CCONJ	_	_	_	_	_	_
+2	когда	когда	SCONJ	_	_	_	_	_	_
+3	оно	оно	PRON	_	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+4	приходит	приходить	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+5	к	к	ADP	_	_	_	_	_	_
+6	познанию	познание	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	_	_	_	_
+7	самого	сам	DET	_	Case=Gen|Gender=Neut|Number=Sing|PronType=Emp	_	_	_	_
+8	познания	познание	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	когда	когда	SCONJ	_	_	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	пройдя	пройти	VERB	_	Aspect=Perf|Tense=Past|VerbForm=Conv|Voice=Act	_	_	_	_
+13	через	через	ADP	_	_	_	_	_	_
+14	ряд	ряд	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+15	объектов	объект	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+16	восходящей	восходить	VERB	_	Aspect=Imp|Case=Gen|Gender=Fem|Number=Sing|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+17	сложности	сложность	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	оно	оно	PRON	_	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+20	в	в	ADP	_	_	_	_	_	_
+21	конце	конец	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	_	_	_	_
+22	этого	этот	DET	_	Case=Gen|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+23	ряда	ряд	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+24	находит	находить	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+25	самого	сам	DET	_	Animacy=Anim|Case=Acc|Gender=Masc|Number=Sing|PronType=Emp	_	_	_	_
+26	себя	себя	PRON	_	Case=Acc|PronType=Prs|Reflex=Yes	_	_	_	_
+27	и	и	CCONJ	_	_	_	_	_	_
+28	таким	такой	DET	_	Case=Ins|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+29	путем	путь	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	_	_	_	_
+30	возвращается	возвращаться	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	_	_	_	_
+31	к	к	ADP	_	_	_	_	_	_
+32	себе	себя	PRON	_	Case=Dat|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+33	,	,	PUNCT	_	_	_	_	_	_
+34	—	—	PUNCT	_	_	_	_	_	_
+35	оно	оно	PRON	_	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+36	завершает	завершать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+37	тем	то	PRON	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+38	самым	самый	DET	_	Case=Ins|Gender=Neut|Number=Sing|PronType=Emp	_	_	_	_
+39	один	один	NUM	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing|NumForm=Word|NumType=Card	_	_	_	_
+40	из	из	ADP	_	_	_	_	_	_
+41	циклов	цикл	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	_	_	_	_
+42	своего	свой	DET	_	Case=Gen|Gender=Neut|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+43	развития	развитие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+44	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = 3-3-end
+# par = 38
+# sent_id = 3-3-end-p38-s4
+# text = Это завершение есть в то же время высшая форма проверки; и если в ней оно находит себе подтверждение, то с тем большей уверенностью и ясностью начинает оно тогда новый цикл своего развития.
+1	Это	этот	DET	_	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+2	завершение	завершение	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	_	_	_	_
+3	есть	быть	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+4	в	в	ADP	_	_	_	_	_	_
+5	то	тот	DET	_	Case=Acc|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+6	же	же	PART	_	_	_	_	_	_
+7	время	время	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+8	высшая	высший	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+9	форма	форма	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	_	_	_	_
+10	проверки	проверка	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+11	;	;	PUNCT	_	_	_	_	_	_
+12	и	и	CCONJ	_	_	_	_	_	_
+13	если	если	SCONJ	_	_	_	_	_	_
+14	в	в	ADP	_	_	_	_	_	_
+15	ней	она	PRON	_	Case=Loc|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+16	оно	оно	PRON	_	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+17	находит	находить	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+18	себе	себя	PRON	_	Case=Dat|PronType=Prs|Reflex=Yes	_	_	_	_
+19	подтверждение	подтверждение	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	то	то	SCONJ	_	_	_	_	_	_
+22	с	с	ADP	_	_	_	_	_	_
+23	тем	то	PRON	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing|PronType=Dem	_	_	_	_
+24	большей	больший	ADJ	_	Case=Ins|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+25	уверенностью	уверенность	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+26	и	и	CCONJ	_	_	_	_	_	_
+27	ясностью	ясность	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+28	начинает	начинать	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	_	_	_	_
+29	оно	оно	PRON	_	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+30	тогда	тогда	ADV	_	Degree=Pos|PronType=Dem	_	_	_	_
+31	новый	новый	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+32	цикл	цикл	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+33	своего	свой	DET	_	Case=Gen|Gender=Neut|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+34	развития	развитие	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	_	_	_	SpaceAfter=No
+35	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No

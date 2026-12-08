@@ -113,6 +113,7 @@ const FIXES: Readonly<Record<string, readonly (readonly [number, string, string]
     [55, "Авенариусуа", "Авенариуса"],
     [57, "жиз-неразность", "жизнеразность"],
   ],
+  "samopoznanie-filosofii": [[18, "придется к самого", "придется с самого"]],
   "predislovie": [
     [11, "обьективно", "объективно"],
     [12, "endgultige", "endgültige"],

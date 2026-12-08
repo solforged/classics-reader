@@ -219,6 +219,22 @@ export const bogdanov: Collection = {
       sources: { ru: RUSSIAN_EDITION, en: ENGLISH_EDITION },
     },
     {
+      slug: "samopoznanie-filosofii",
+      abbr: "Emp. 3.3",
+      title: "Самопознание философии",
+      english: "The Self-Awareness of Philosophy",
+      summary: "Cognition, the last of the phenomena it studies, turns on itself: Bogdanov asks what social conditions " +
+        "empiriomonism expresses. His position is equally alien to materialism, which systematizes the natural " +
+        "sciences, the ideology of the productive forces, and to idealism; the dualist type of thinking itself springs " +
+        "from the labor dualism of organizational and executive functions. In class society every worldview is a " +
+        "class ideology. Empiriomonism’s doctrine of substitution, cleansed of authoritarian dualism and social " +
+        "fetishism, gives a picture of the world as one continuous universum.",
+      collection: "bogdanov",
+      group: BOOK_THREE,
+      levels: [{ name: "Paragraph", list: true, opening: true }],
+      sources: { ru: RUSSIAN_EDITION, en: ENGLISH_EDITION },
+    },
+    {
       slug: "tektology-preface-1",
       abbr: "Tekt. Pref. 1",
       title: "От автора",
