@@ -23,10 +23,45 @@ export const PRINCE_BEAD_OVERRIDES: Readonly<Record<string, string>> = {};
 
 /**
  * A chapter Ricci's 1909 translation does not finish. The note is shown on the first paragraph that has an
- * Italian sentence with no English. The 1921 reprint ends at the same sentence; Vincent's 1935 revision is not used.
+ * Italian sentence with no English. Chapter 13's omission is now supplied in data/en/13.txt (tracked in
+ * PRINCE_GUTENBERG_ERRATA and noted in PRINCE_NOTES).
  */
-export const PRINCE_OMISSIONS: Readonly<Record<string, string>> = {
-  "13": "Ricci’s translation (1909) omits the rest of this chapter.",
+export const PRINCE_OMISSIONS: Readonly<Record<string, string>> = {};
+
+export interface GutenbergErratum {
+  /** Exact substrings changed from PG #57037: [vendored, upstreamPg]. */
+  readonly replace?: readonly (readonly [vendored: string, upstream: string])[];
+  /** Exact suffix supplied beyond PG #57037 (stripped when checking verbatim against ricci.txt). */
+  readonly suppliedSuffix?: string;
+}
+
+/**
+ * Documented departures from Project Gutenberg #57037 (Ricci 1909) in data/en/<unit>.txt.
+ * Both buildPrince (assertFromGutenberg) and scripts/audit-translations.ts (auditPrince) reverse these exact
+ * errata before verifying the remaining text verbatim against ricci.txt.
+ */
+export const PRINCE_GUTENBERG_ERRATA: Readonly<Record<string, GutenbergErratum>> = {
+  "13": {
+    replace: [["Charles VII., father of King Louis XI.,", "Charles VIII., father of King Louis XL,"]],
+    suppliedSuffix:
+      " And let the example given suffice, for the kingdom of France would be unconquerable if the system of Charles had been enlarged or preserved. " +
+      "But the little prudence of men begins a thing which, having a good savour at the time, does not reveal the poison that lies beneath, as I said above of hectic fevers. " +
+      "Therefore, if he who is in a principality does not recognise evils until they arise, he is not truly wise; and this is given to few. " +
+      "And if one considers the first ruin of the Roman Empire, it will be found to have been solely beginning to hire the Goths; for from that beginning the forces of the Roman Empire began to be enervated, and all that virtue which was taken from it was given to them. " +
+      "I conclude, therefore, that without having forces of its own, no principality is secure; on the contrary, it is wholly dependent on fortune, having no virtue to defend it in adversity. " +
+      "And it has always been the opinion and judgment of wise men that nothing is so infirm and unstable as the reputation of power not founded upon its own forces. " +
+      "And your own forces are those which are composed of subjects, or of citizens, or of your dependants; all the rest are either mercenary or auxiliary. " +
+      "And the method of organising your own forces will be easy to find if the rules above named by me are considered, and if it be seen how Philip, father of Alexander the Great, and how many republics and princes have armed and organised themselves; to which regulations I wholly refer myself.",
+  },
+};
+
+/**
+ * Editorial notes on Il Principe, keyed by row id ("<chapter>.<paragraph>"). Attached to the last English
+ * block of that row; an unused entry stops the build.
+ */
+export const PRINCE_NOTES: Readonly<Record<string, string>> = {
+  "13.5": "Ricci’s 1909 edition omits the final eight sentences of this chapter (from “And let the example given suffice”); they are supplied here from the Italian. In paragraph 4, the Project Gutenberg OCR errors “Charles VIII.” and “Louis XL” are corrected to Charles VII and Louis XI.",
+  "15.2": "Ricci omits Machiavelli’s parenthetical gloss on Tuscan usage after “miserly”: “using a Tuscan term (for in our tongue ‘avaro’ also means one who desires to acquire by rapine, whereas we call ‘misero’ one who refrains too much from using what is his own).”",
 };
 
 // ---- Dell'arte della guerra -------------------------------------------------------------------------------------

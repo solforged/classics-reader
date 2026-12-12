@@ -102,7 +102,10 @@ const works: WorkInfo[] = [
     group: "Discorsi",
     // One paragraph, the letter, headed by its salutation: Disc. 0.1 (see the comment above).
     levels: [{ name: "Paragraph" }],
-    sources: DISCORSI_SOURCES,
+    sources: {
+      it: DISCORSI_SOURCES.it,
+      en: "None: Thomson (1883) omits the dedication",
+    },
   },
   ...DISCORSI_BOOKS.map(({ title, english, summary }, i): WorkInfo => ({
     slug: `discorsi-${i + 1}`,

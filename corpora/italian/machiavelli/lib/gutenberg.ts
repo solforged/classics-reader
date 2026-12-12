@@ -3,6 +3,32 @@
 // from the pinned file. Line ends are joined, a hyphen at a line end is dropped when the next line continues in
 // lower case, and underscore italics are ignored.
 
+import type { GutenbergErratum } from "../alignment";
+
+/** Reverse documented errata on a unit's vendored English lines so the remainder checks verbatim against PG #57037. */
+export function revertGutenbergErrata(
+  unit: string,
+  lines: readonly string[],
+  errata: Readonly<Record<string, GutenbergErratum>>,
+): string[] {
+  const entry = errata[unit];
+  if (!entry) return [...lines];
+  const out = [...lines];
+  for (const [vendored, upstream] of entry.replace ?? []) {
+    const idx = out.findIndex((line) => line.includes(vendored));
+    if (idx < 0) throw new Error(`Prince ${unit}: erratum replacement ${JSON.stringify(vendored)} not found in data/en/${unit}.txt`);
+    out[idx] = out[idx]!.replace(vendored, upstream);
+  }
+  if (entry.suppliedSuffix) {
+    const lastIdx = out.length - 1;
+    if (lastIdx < 0 || !out[lastIdx]!.endsWith(entry.suppliedSuffix)) {
+      throw new Error(`Prince ${unit}: erratum suppliedSuffix not found at end of data/en/${unit}.txt`);
+    }
+    out[lastIdx] = out[lastIdx]!.slice(0, -entry.suppliedSuffix.length);
+  }
+  return out;
+}
+
 /** The Prince, from the dedication through the last chapter, whitespace collapsed and italics unmarked. */
 export function princeText(gutenberg: string): string {
   const marker = "NICCOLÒ MACHIAVELLI";

@@ -8,12 +8,12 @@
 import { join } from "node:path";
 import { AnalysisTable } from "../../../scripts/core/analyses";
 import type { Row, SourceUnit, TextUnit, Work } from "../../../scripts/core/types";
-import { PRINCE_BEAD_OVERRIDES, PRINCE_OMISSIONS } from "./alignment";
+import { PRINCE_BEAD_OVERRIDES, PRINCE_GUTENBERG_ERRATA, PRINCE_NOTES, PRINCE_OMISSIONS } from "./alignment";
 import { cached } from "../common";
 import { alignPath, cover, DATA, parseBeads, parseSentences, placeEnglish, proseBlocks, type Bead } from "./lib/align";
 import type { Annotator } from "./lib/annotate";
 import { paragraphFile, parseUnit, type Sentence } from "./lib/conllu";
-import { assertFromGutenberg } from "./lib/gutenberg";
+import { assertFromGutenberg, revertGutenbergErrata } from "./lib/gutenberg";
 import { sha256 } from "../../../scripts/core/pins";
 import { titleCase } from "./lib/title";
 import { chapterOf, PRINCE_CONLLU_SHA, PRINCE_TEXT, PRINCE_UNITS, type PrinceUnit } from "./sources";
@@ -74,7 +74,7 @@ export async function buildPrince(an: Annotator): Promise<Work> {
     const italian = parseSentences(await Bun.file(join(DATA, "it-sent", `${unit}.tsv`)).text(), unit, "Italian");
     const english = parseSentences(await Bun.file(join(DATA, "en-sent", `${unit}.tsv`)).text(), unit, "English");
     const enLines = (await Bun.file(join(DATA, "en", `${unit}.txt`)).text()).replace(/\n$/u, "").split("\n");
-    gutenbergParagraphs.push(...enLines);
+    gutenbergParagraphs.push(...revertGutenbergErrata(unit, enLines, PRINCE_GUTENBERG_ERRATA));
     for (const [par, group] of byPar) {
       cover(group.map((sentence) => sentence.text).join(" "), italian.filter((row) => row.par === par).map((row) => row.text), `${unit} Italian ${par}`);
     }
@@ -127,7 +127,16 @@ export async function buildPrince(an: Annotator): Promise<Work> {
         if (last) last.notes = [key];
         else translation.push({ key: `en-${chapter}.${par}-note`, kind: "prose", lines: [], notes: [key] });
       }
-      rows.push({ id: `${chapter}.${par}`, sides: { it: sourceUnits, en: translation } });
+      const rowId = `${chapter}.${par}`;
+      if (rowId in PRINCE_NOTES) {
+        const key = `note-${rowId}`;
+        workNotes[key] = `<p>${esc(PRINCE_NOTES[rowId]!)}</p>`;
+        an.used.add(`PRINCE_NOTES ${rowId}`);
+        const last = translation.at(-1);
+        if (last) last.notes = [...last.notes ?? [], key];
+        else translation.push({ key: `en-${rowId}-note`, kind: "prose", lines: [], notes: [key] });
+      }
+      rows.push({ id: rowId, sides: { it: sourceUnits, en: translation } });
     }
   }
 
