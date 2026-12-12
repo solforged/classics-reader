@@ -1,15 +1,18 @@
 import { Database } from "bun:sqlite";
 import { afterAll, describe, expect, test } from "bun:test";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { deflateRawSync, inflateRawSync } from "node:zlib";
+import { paradigmHtml as angParadigmHtml } from "../../packs/ang/tables";
 import { pack as ara } from "../../packs/ara";
 import { pack as ita } from "../../packs/ita";
 import { pack as lat } from "../../packs/lat";
+import { paradigmHtml as latParadigmHtml } from "../../packs/lat/tables";
 import { pack as lzh } from "../../packs/lzh";
 import { pack as non } from "../../packs/non";
 import { pack as san } from "../../packs/san";
+import { loadBuiltWorks, parsePackArgs } from "../pack";
 import { buildFtsQuery } from "../../app/src/study";
 import type { DictHit } from "../../src/lib/dict";
 import {
@@ -323,15 +326,30 @@ describe("dictionary and paradigm splitting & merging", () => {
     expect(merged.get("amore")!.entries.wikt).toHaveLength(1);
   });
 
-  test("keeps both senses of a shared headword in either reader order", () => {
+  test("keeps both senses of a shared headword in deterministic order regardless of reader order", () => {
     const hit = (gloss: string) => new Map<string, DictHit>([["ordo", { entries: {
       latin: [{ head: "ordo", sections: [{ senses: [{ gloss }] }] }],
     } }]]);
+    const results: DictHit[] = [];
     for (const senses of [["rank", "order"], ["order", "rank"]]) {
       const merged = new Map<string, DictHit>();
       for (const gloss of [...senses, ...senses]) mergeDictRecords(merged, hit(gloss));
-      expect(merged.get("ordo")!.entries.latin!.map(a => a.sections[0]!.senses![0]!.gloss)).toEqual(senses);
+      results.push(merged.get("ordo")!);
+      expect(merged.get("ordo")!.entries.latin!.map(a => a.sections[0]!.senses![0]!.gloss)).toEqual(["order", "rank"]);
     }
+    expect(results[0]).toEqual(results[1]);
+
+    // Common lowercase headword always stays before capitalized proper noun regardless of merge order.
+    const common = new Map<string, DictHit>([["правда", { entries: { wikt: [{ head: "правда", sections: [{ senses: [{ gloss: "truth" }] }] }] } }]]);
+    const proper = new Map<string, DictHit>([["правда", { entries: { wikt: [{ head: "Правда", sections: [{ senses: [{ gloss: "Pravda" }] }] }] } }]]);
+    const ab = new Map<string, DictHit>();
+    mergeDictRecords(ab, common);
+    mergeDictRecords(ab, proper);
+    const ba = new Map<string, DictHit>();
+    mergeDictRecords(ba, proper);
+    mergeDictRecords(ba, common);
+    expect(ab.get("правда")!.entries.wikt!.map((a) => a.head)).toEqual(["правда", "Правда"]);
+    expect(ab.get("правда")).toEqual(ba.get("правда"));
   });
 
   test("merges paradigms losslessly across sources, extra cells, and variant forms in either order", () => {
@@ -366,6 +384,7 @@ describe("dictionary and paradigm splitting & merging", () => {
       source: "wiktionary",
     };
 
+    const mergedSnapshots: Record<string, Paradigm[]>[] = [];
     for (const [first, second] of [
       [
         new Map<string, Paradigm[]>([["patire", [wiktDante]], ["caesar", [edOnly]]]),
@@ -383,7 +402,7 @@ describe("dictionary and paradigm splitting & merging", () => {
       const patire = merged.get("patire")![0]!;
       expect(patire.attested["|inf"]!.patire).toBe(8);
       expect(patire.cells["|ppres"]).toEqual(["patente"]);
-      expect(new Set(patire.cells["|p"])).toEqual(new Set(["moto", "moti"]));
+      expect(patire.cells["|p"]).toEqual(["moti", "moto"]);
       expect(patire.label).toBe("3rd conjugation");
 
       const caesar = merged.get("caesar")![0]!;
@@ -392,7 +411,63 @@ describe("dictionary and paradigm splitting & merging", () => {
       expect(caesar.cells["Gen.Sing"]).toEqual(["Caesaris"]);
       expect(caesar.attested["Nom.Sing"]!.Caesar).toBe(2);
       expect(caesar.attested["Gen.Sing"]!.Caesaris).toBe(4);
+      mergedSnapshots.push(Object.fromEntries([...merged.entries()].sort()));
     }
+    expect(mergedSnapshots[0]).toEqual(mergedSnapshots[1]);
+  });
+
+  test("preserves primary-first paradigm form order and sorts attested forms by descending frequency", () => {
+    const wiktIl: Paradigm = {
+      lemma: "il",
+      kind: "det",
+      cells: { "|ms": ["il", "lo", "l'"], "|mp": ["i", "gli"] },
+      attested: { "|mp": { gli: 2, i: 10, li: 2 } },
+      source: "wiktionary",
+    };
+    // Single-reader pack must preserve primary-first form ordering (never sort ["i", "gli"] -> ["gli", "i"]).
+    const single = new Map<string, Paradigm[]>();
+    mergeParadigmRecords(single, new Map([["il", [wiktIl]]]));
+    expect(single.get("il")![0]!.cells["|ms"]).toEqual(["il", "lo", "l'"]);
+    expect(single.get("il")![0]!.cells["|mp"]).toEqual(["i", "gli"]);
+    expect(Object.keys(single.get("il")![0]!.attested["|mp"]!)).toEqual(["i", "gli", "li"]);
+
+    // Merging with an edition variant preserves Wiktionary's primary-first forms and appends extras sorted in either order.
+    const edIl: Paradigm = {
+      lemma: "il",
+      kind: "det",
+      cells: { "|mp": ["z-variant", "a-variant"] },
+      attested: { "|mp": { li: 5, gli: 5 } },
+      source: "edition",
+    };
+    const m1 = new Map<string, Paradigm[]>();
+    mergeParadigmRecords(m1, new Map([["il", [wiktIl]]]));
+    mergeParadigmRecords(m1, new Map([["il", [edIl]]]));
+    const m2 = new Map<string, Paradigm[]>();
+    mergeParadigmRecords(m2, new Map([["il", [edIl]]]));
+    mergeParadigmRecords(m2, new Map([["il", [wiktIl]]]));
+
+    expect(m1.get("il")).toEqual(m2.get("il"));
+    expect(m1.get("il")![0]!.cells["|mp"]).toEqual(["i", "gli", "a-variant", "z-variant"]);
+    expect(Object.keys(m1.get("il")![0]!.attested["|mp"]!)).toEqual(["i", "gli", "li"]);
+    expect(m1.get("il")![0]!.attested["|mp"]).toEqual({ i: 10, gli: 7, li: 7 });
+
+    // Same-tier merge where one reader has the richer list preserves its primary order in either merge order.
+    const wiktShort: Paradigm = {
+      lemma: "il",
+      kind: "det",
+      cells: { "|ms": ["lo", "el"] },
+      attested: {},
+      source: "wiktionary",
+    };
+    const p1 = new Map<string, Paradigm[]>();
+    mergeParadigmRecords(p1, new Map([["il", [wiktIl]]]));
+    mergeParadigmRecords(p1, new Map([["il", [wiktShort]]]));
+    const p2 = new Map<string, Paradigm[]>();
+    mergeParadigmRecords(p2, new Map([["il", [wiktShort]]]));
+    mergeParadigmRecords(p2, new Map([["il", [wiktIl]]]));
+
+    expect(p1.get("il")).toEqual(p2.get("il"));
+    expect(p1.get("il")![0]!.cells["|ms"]).toEqual(["il", "lo", "l'", "el"]);
   });
 });
 
@@ -1365,5 +1440,142 @@ describe("buildCorpusPack, buildLangPack, and ATTACH queries", () => {
     } finally {
       await rm(dir, { recursive: true, force: true });
     }
+  });
+
+  test("Concordance.write and sliceCollectionData sort homographs deterministically regardless of work order", async () => {
+    const dirA = await makeTmp();
+    const dirB = await makeTmp();
+    const sides = [{ id: "non", role: "source" as const, label: "Old Norse" }];
+    const wNoun: Work = {
+      slug: "w-noun",
+      rows: [{ id: "1", sides: { non: [{ key: "u1", kind: "prose", lines: [[["vit", [0]]]] }] } }],
+      analyses: [["vit", "NOUN", "e"]],
+      notes: {},
+    };
+    const wPron: Work = {
+      slug: "w-pron",
+      rows: [{ id: "1", sides: { non: [{ key: "u1", kind: "prose", lines: [[["vit", [0]]]] }] } }],
+      analyses: [["vit", "PRON", "e"]],
+      notes: {},
+    };
+    const glossFor = (_l: string, m: string) => (m === "NOUN" ? "wisdom" : "we two");
+    const classFor = (_l: string, m: string) => (m === "NOUN" ? "noun" : "pron");
+
+    const concA = new Concordance(sides);
+    concA.addWork(wNoun.slug, wNoun.rows, wNoun.analyses);
+    concA.addWork(wPron.slug, wPron.rows, wPron.analyses);
+    await concA.write({ data: dirA, public: dirA } as unknown as Outputs, glossFor, classFor);
+
+    const concB = new Concordance(sides);
+    concB.addWork(wPron.slug, wPron.rows, wPron.analyses);
+    concB.addWork(wNoun.slug, wNoun.rows, wNoun.analyses);
+    await concB.write({ data: dirB, public: dirB } as unknown as Outputs, glossFor, classFor);
+
+    const lexA = (await Bun.file(join(dirA, "lexicon.json")).json()) as LemmaStat[];
+    const lexB = (await Bun.file(join(dirB, "lexicon.json")).json()) as LemmaStat[];
+    expect(lexA).toEqual(lexB);
+    expect(lexA.map((l) => [l.classes, l.homograph ?? ""])).toEqual([
+      [["NOUN"], ""],
+      [["PRON"], "pron"],
+    ]);
+
+    // sliceCollectionData preserves homograph tie-breaker when counts tie across reversed inputs.
+    const site: ReaderSite = {
+      id: "hom-test", name: "H", shortName: "H", eyebrow: "", lede: "", credits: "", corpus: "",
+      searchHint: "", searchPlaceholder: "", countNote: "",
+      sides, collections: [{ id: "c", title: "C" }], groups: ["G"],
+      works: [
+        { slug: "w-noun", abbr: "N", title: "N", english: "N", summary: "", collection: "c", group: "G", levels: [{ name: "P" }], sources: { non: "" } },
+        { slug: "w-pron", abbr: "P", title: "P", english: "P", summary: "", collection: "c", group: "G", levels: [{ name: "P" }], sources: { non: "" } },
+      ],
+      sourceNotes: {},
+    };
+    const sliced1 = sliceCollectionData(site, non, [wNoun, wPron], lexA, new Map(), new Map());
+    const sliced2 = sliceCollectionData(site, non, [wNoun, wPron], [...lexA].reverse(), new Map(), new Map());
+    expect(sliced1.lexicon).toEqual(sliced2.lexicon);
+    expect(sliced1.lexicon.map((l) => l.homograph ?? "")).toEqual(["", "pron"]);
+  });
+
+  test("cleans up .tmp-* SQLite files on hydration error and leaves no .part files after atomic writes", async () => {
+    const dir = await makeTmp();
+    const outPath = join(dir, "fail-lang.db");
+    // targetBlockBytes <= 0 or invalid target path causes buildLangPack to fail inside hydration/rename; use bad outPath target (a directory)
+    const dirTarget = join(dir, "occupied.db");
+    await mkdir(dirTarget, { recursive: true });
+    await expect(
+      buildLangPack({
+        packId: "lat",
+        pack: lat,
+        dictRecords: new Map([["amo", { entries: { frieze: [{ head: "amō", sections: [{ senses: [{ gloss: "love" }] }] }] } }]]),
+        outPath: dirTarget,
+      }),
+    ).rejects.toThrow();
+    const leftovers = (await readdir(dir)).filter((name) => name.includes(".tmp-"));
+    expect(leftovers).toEqual([]);
+
+    // Atomic wire pack & catalog writes leave no .part files.
+    const wire = buildLangWirePack({ packId: "lat", pack: lat, dictRecords: new Map() }).wireBytes;
+    const info = await writeWirePackFile(wire, "lang-lat.db", dir);
+    const files = await readdir(dir);
+    expect(files).toContain(info.zstFile);
+    expect(files.some((name) => name.endsWith(".part"))).toBe(false);
+    expect(outPath).toBeTruthy();
+  });
+
+  test("parsePackArgs rejects unknown flags or valueless --out, and loadBuiltWorks fails on missing works unless --allow-partial", async () => {
+    expect(parsePackArgs(["--write-db", "--no-fts", "--allow-partial", "--out", "/tmp/p", "edda"], "/def")).toEqual({
+      writeDb: true,
+      includeFts: false,
+      allowPartial: true,
+      outDir: "/tmp/p",
+      requested: ["edda"],
+    });
+    for (const bad of [["--write_db"], ["--dry-run"], ["--out"], ["--out", "--write-db"], ["--out", "a", "--out", "b"]]) {
+      expect(() => parsePackArgs(bad, "/def")).toThrow();
+    }
+
+    const genDir = await makeTmp();
+    await mkdir(join(genDir, "data", "works"), { recursive: true });
+    const w1: Work = { slug: "w1", rows: [], analyses: [], notes: {} };
+    await Bun.write(join(genDir, "data", "works", "w1.json"), JSON.stringify(w1));
+    const site: ReaderSite = {
+      id: "partial-test", name: "P", shortName: "P", eyebrow: "", lede: "", credits: "", corpus: "",
+      searchHint: "", searchPlaceholder: "", countNote: "",
+      sides: [{ id: "la", role: "source", label: "Latin" }],
+      collections: [{ id: "c", title: "C" }], groups: ["G"],
+      works: [
+        { slug: "w1", abbr: "W1", title: "W1", english: "W1", summary: "", collection: "c", group: "G", levels: [{ name: "P" }], sources: { la: "" } },
+        { slug: "w2", abbr: "W2", title: "W2", english: "W2", summary: "", collection: "c", group: "G", levels: [{ name: "P" }], sources: { la: "" } },
+      ],
+      sourceNotes: {},
+    };
+    await expect(loadBuiltWorks("partial-test", site, genDir, false)).rejects.toThrow(/missing built work.*w2.*--allow-partial/);
+    const warnings: string[] = [];
+    const partial = await loadBuiltWorks("partial-test", site, genDir, true, (line) => warnings.push(line));
+    expect(partial.works.map((w) => w.slug)).toEqual(["w1"]);
+    expect(partial.activeSite.works.map((w) => w.slug)).toEqual(["w1"]);
+    expect(warnings).toHaveLength(1);
+  });
+
+  test("packs/{ang,lat}/tables.ts do not expand $ replacement patterns in the 'here' form note", () => {
+    const angPara: Paradigm = {
+      lemma: "cyning",
+      kind: "noun",
+      cells: { "|ns": ["cyning"] },
+      attested: {},
+      source: "wiktionary",
+    };
+    const angOut = angParadigmHtml(angPara, { id: "t1", highlight: ["|ns"], form: "$&" });
+    expect(angOut).toContain('<small class="para-here">here: <span lang="ang">$&amp;</span></small>');
+
+    const latPara: Paradigm = {
+      lemma: "rex",
+      kind: "noun",
+      cells: { "|ns": ["rēx"] },
+      attested: {},
+      source: "wiktionary",
+    };
+    const latOut = latParadigmHtml(latPara, { id: "t2", highlight: ["|ns"], form: "$'" });
+    expect(latOut).toContain('<small class="para-here">here: <span lang="la">$&#39;</span></small>');
   });
 });

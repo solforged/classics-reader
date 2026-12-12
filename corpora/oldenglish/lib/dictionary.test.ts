@@ -48,7 +48,7 @@ test("a sourced Bosworth–Toller variant adds real articles without replacing s
   const bt = new BtDictionary([{ id: "1", headword: "hran-rád", body: "<column><gramGrp><pos>noun</pos></gramGrp><def>ocean</def></column>" }]);
   const dict = addWorkDictionary("beowulf", poemWork(analyses), files, records, bt, noWikt);
   const hit = records.get("hronrad")!;
-  expect(hit.entries.bt?.map(({ head }) => head)).toEqual(["hronrād", "hranrād"]);
+  expect(hit.entries.bt?.map(({ head }) => head)).toEqual(["hranrād", "hronrād"]);
   expect(hit.entries.wikt?.[0]?.sections[0]?.senses?.[0]?.gloss).toBe("A variant spelling.");
   expect(hit.entries.beowulf).toEqual([{ head: "hronrād", works: ["beowulf"], sections: [
     { classes: ["NOUN"], senses: [{ gloss: "Sea or ocean &lt;figurative&gt;." }] },
@@ -249,8 +249,8 @@ test("the concordance keeps a poem-only homograph and prefers prose for a shared
     await concordance.write({ data: dir } as Outputs, glossFor, classFor);
     const lexicon = await Bun.file(join(dir, "lexicon.json")).json() as LemmaStat[];
     expect(lexicon.filter(({ lemma }) => lemma === "in").map(({ classes, gloss, works }) => ({ classes, gloss, works }))).toEqual([
-      { classes: ["ADV"], gloss: "Inward.", works: { mark: 1 } },
       { classes: ["ADP"], gloss: "Within.", works: { beowulf: 1 } },
+      { classes: ["ADV"], gloss: "Inward.", works: { mark: 1 } },
     ]);
     expect(lexicon.find(({ lemma }) => lemma === "tō")?.gloss).toBe("Toward");
   } finally {

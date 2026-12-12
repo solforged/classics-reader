@@ -86,8 +86,15 @@ function lineWords(work: WorkIndex, p: Passage): ObservedWord[] {
   const words: ObservedWord[] = [];
   for (const piece of line) {
     if (typeof piece === "string") continue; // spaces, punctuation, other non-clickable text
-    requireInput(Array.isArray(piece) && text(piece[0]) && Array.isArray(piece[1])
-      && (piece.length === 2 || (piece.length === 3 && index(piece[2]))), `invalid word piece at word ${words.length}`);
+    requireInput(
+      Array.isArray(piece) && text(piece[0]) && Array.isArray(piece[1])
+      && (
+        piece.length === 2
+        || (piece.length === 3 && index(piece[2]))
+        || (piece.length === 4 && (index(piece[2]) || piece[2] === null) && typeof piece[3] === "string")
+      ),
+      `invalid word piece at word ${words.length}`,
+    );
     const analyses = piece[1].map((id: unknown) => {
       const a = index(id) ? work.analyses[id] : undefined;
       requireInput(isAnalysis(a), `invalid analysis id or entry ${quote(id)} at word ${words.length}`);

@@ -137,7 +137,7 @@ export function paradigmHtml(paradigm: Paradigm, options: TableOptions): string 
   } else html = verb();
   if (!noted && firstCurrent) {
     const here = `<small class="para-here">here: <span lang="ang">${esc(written!)}</span></small>`;
-    html = html.replace(firstCurrent, firstCurrent + here);
+    html = html.replace(firstCurrent, () => firstCurrent + here);
   }
   const source = paradigm.source === "edition"
     ? `Forms attested in ${TEXT}; Wiktionary has no table for this word.`

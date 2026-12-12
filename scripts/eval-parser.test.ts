@@ -131,3 +131,28 @@ test("rejects broken fixture schema, missing option values, and missing or malfo
   await Bun.write(valid.path, "not JSON");
   expect(valid.run("fixture.json")).toMatchObject({ exitCode: 1, stdout: expect.stringContaining("input/coordinate error: 1") });
 });
+
+test("accepts 4-element WordPiece tuples with contextual glosses and rejects malformed 4-element tuples", async () => {
+  const built = work(
+    [[["hat", [0], 0, "holds"], " ", ["hat", [0], 1, "owes"]]],
+    [["haben", "VERB Number=Sing|Person=3", "e"]],
+  );
+  const { run } = await setup("generated", [{
+    ...passage,
+    words: [
+      { surface: "hat", parts: [{ lemmas: ["haben"], upos: "VERB" }] },
+      { surface: "hat", parts: [{ lemmas: ["haben"], upos: "VERB" }] },
+    ],
+  }], built);
+  const ok = run("fixture.json");
+  expect(ok.exitCode).toBe(0);
+  expect(ok.stdout).toContain("[la] passages aligned: 1/1");
+  expect(ok.stdout).toContain("Lemma first: 2/2; any: 2/2");
+
+  const badBuilt = work([[["hat", [0], 0, 123] as unknown as Piece]], [["haben", "VERB", "e"]]);
+  const bad = await setup("generated", [{ ...passage, words: [word("hat", "haben")] }], badBuilt);
+  expect(bad.run("fixture.json")).toMatchObject({
+    exitCode: 1,
+    stdout: expect.stringContaining("invalid word piece at word 0"),
+  });
+});

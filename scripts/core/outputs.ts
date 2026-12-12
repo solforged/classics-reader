@@ -134,7 +134,7 @@ export class Concordance {
   ): Promise<void> {
     const lexicon: LemmaStat[] = [];
     for (const [lemma, buckets] of this.lemmas) {
-      const groups = new Map<string, LemmaBucket & { classes: Set<string> }>();
+      const groups = new Map<string, LemmaBucket & { classes: Set<string>; morphCount: number }>();
       for (const bucket of buckets.values()) {
         const keys = new Set(bucket.morphs.map((morph) => classFor(lemma, morph)));
         // An unannotated reading must agree on the homograph, not merely its spelling.
@@ -142,19 +142,32 @@ export class Concordance {
         const key = [...keys][0]!;
         let group = groups.get(key);
         if (!group) {
-          group = { ...bucket, count: 0, works: {}, classes: new Set() };
+          group = { ...bucket, count: 0, works: {}, classes: new Set(), morphCount: bucket.count };
           groups.set(key, group);
+        } else if (
+          bucket.count > group.morphCount
+          || (bucket.count === group.morphCount && bucket.morph < group.morph)
+        ) {
+          group.morph = bucket.morph;
+          group.morphCount = bucket.count;
         }
         group.count += bucket.count;
         for (const [slug, count] of Object.entries(bucket.works)) group.works[slug] = (group.works[slug] ?? 0) + count;
         for (const morph of bucket.morphs) group.classes.add(parseMorph(morph).upos);
       }
+      const sortedGroups = [...groups.entries()].sort(
+        ([keyA, a], [keyB, b]) =>
+          b.count - a.count || (keyA < keyB ? -1 : keyA > keyB ? 1 : 0),
+      );
       let first = true;
-      for (const [key, group] of groups) {
+      for (const [key, group] of sortedGroups) {
+        const works = Object.fromEntries(
+          Object.entries(group.works).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)),
+        );
         lexicon.push({
           lemma, morph: group.morph,
-          ...(groups.size > 1 ? { classes: [...group.classes], ...(!first ? { homograph: key } : {}) } : {}),
-          count: group.count, works: group.works,
+          ...(sortedGroups.length > 1 ? { classes: [...group.classes].sort(), ...(!first ? { homograph: key } : {}) } : {}),
+          count: group.count, works,
           gloss: shortGloss(glossFor(lemma, group.morph)),
         });
         first = false;

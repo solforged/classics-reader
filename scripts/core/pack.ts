@@ -13,10 +13,11 @@ import { basename, dirname, join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { deflateRawSync, inflateRawSync } from "node:zlib";
 import type { LanguagePack } from "../../src/lang/types";
-import type { DictHit } from "../../src/lib/dict";
+import type { Article, DictHit } from "../../src/lib/dict";
 import { parseMorph } from "../../src/lib/morph";
 import { buildWorkOutline } from "../../src/lib/outline";
 import {
+  compareCodePoints,
   CORPUS_DB_SCHEMA,
   decodeCompressedBlock,
   encodeRowSource,
@@ -152,79 +153,210 @@ export function splitDictRecords(
   return { langRecords, corpusRecords };
 }
 
-/** Keep distinct articles under the same headword, including reader-specific senses and examples. */
+const INITIAL_CAPITAL = /^\p{Lu}/u;
+
+function stableJson(value: unknown): string {
+  if (value === null || typeof value !== "object") return JSON.stringify(value);
+  if (Array.isArray(value)) return `[${value.map(stableJson).join(",")}]`;
+  const rec = value as Record<string, unknown>;
+  const keys = Object.keys(rec).filter((k) => rec[k] !== undefined).sort(compareCodePoints);
+  return `{${keys.map((k) => `${JSON.stringify(k)}:${stableJson(rec[k])}`).join(",")}}`;
+}
+
+function compareArticles(a: Article, b: Article): number {
+  const capDiff = Number(INITIAL_CAPITAL.test(a.head)) - Number(INITIAL_CAPITAL.test(b.head));
+  if (capDiff !== 0) return capDiff;
+  return compareCodePoints(a.head, b.head) || compareCodePoints(stableJson(a), stableJson(b));
+}
+
+function sortedRecord<T>(rec: Readonly<Record<string, T>>): Record<string, T> {
+  const out: Record<string, T> = {};
+  for (const key of Object.keys(rec).sort(compareCodePoints)) out[key] = rec[key]!;
+  return out;
+}
+
+function pickMinStr(a: string | undefined, b: string | undefined): string | undefined {
+  if (!a) return b;
+  if (!b) return a;
+  return compareCodePoints(a, b) <= 0 ? a : b;
+}
+
+function pickMinParts(a: readonly string[] | undefined, b: readonly string[] | undefined): string[] | undefined {
+  if (!a?.length) return b?.length ? [...b] : undefined;
+  if (!b?.length) return [...a];
+  return compareCodePoints(a.join("\0"), b.join("\0")) <= 0 ? [...a] : [...b];
+}
+
+function dedupeSortArticles(articles: readonly Article[]): Article[] {
+  const unique: Article[] = [];
+  for (const article of articles) {
+    if (!unique.some((a) => a.head === article.head && isDeepStrictEqual(a, article))) unique.push(article);
+  }
+  return unique.sort(compareArticles);
+}
+
+function sortedAttestedCounts(counts: Readonly<Record<string, number>>): Record<string, number> {
+  const out: Record<string, number> = {};
+  const entries = Object.entries(counts).sort(
+    ([formA, countA], [formB, countB]) => countB - countA || compareCodePoints(formA, formB),
+  );
+  for (const [form, count] of entries) out[form] = count;
+  return out;
+}
+
+function mergeCellForms(
+  existingForms: readonly string[],
+  incomingForms: readonly string[],
+  preference: "existing" | "incoming" | "peer",
+): string[] {
+  const a = [...new Set(existingForms)];
+  const b = [...new Set(incomingForms)];
+  let base: string[];
+  let other: string[];
+  if (preference === "existing") {
+    base = a;
+    other = b;
+  } else if (preference === "incoming") {
+    base = b;
+    other = a;
+  } else if (a.length !== b.length) {
+    base = a.length > b.length ? a : b;
+    other = a.length > b.length ? b : a;
+  } else if (compareCodePoints(a.join("\0"), b.join("\0")) <= 0) {
+    base = a;
+    other = b;
+  } else {
+    base = b;
+    other = a;
+  }
+  const seen = new Set(base);
+  const extras = other.filter((form) => !seen.has(form)).sort(compareCodePoints);
+  return [...base, ...extras];
+}
+
+function normalizeParadigm(para: Paradigm): Paradigm {
+  const cells: Record<string, string[]> = {};
+  for (const cell of Object.keys(para.cells).sort(compareCodePoints)) {
+    // Preserve primary-first alternative form order (table renderers show the first two, cloze tests forms[0]).
+    cells[cell] = [...new Set(para.cells[cell]!)];
+  }
+  const attested: Record<string, Record<string, number>> = {};
+  for (const cell of Object.keys(para.attested).sort(compareCodePoints)) {
+    attested[cell] = sortedAttestedCounts(para.attested[cell]!);
+  }
+  return {
+    lemma: para.lemma,
+    kind: para.kind,
+    ...(para.label !== undefined ? { label: para.label } : {}),
+    cells,
+    attested,
+    source: para.source,
+    ...(para.note !== undefined ? { note: para.note } : {}),
+  };
+}
+
+/** Keep distinct articles under the same headword in deterministic order regardless of reader merge order. */
 export function mergeDictRecords(target: Map<string, DictHit>, incoming: ReadonlyMap<string, DictHit>): void {
-  for (const [key, hit] of incoming) {
+  const incomingEntries = [...incoming.entries()].sort(([a], [b]) => compareCodePoints(a, b));
+  for (const [key, hit] of incomingEntries) {
     const existing = target.get(key);
     if (!existing) {
+      const entries: DictHit["entries"] = {};
+      for (const dictId of Object.keys(hit.entries).sort(compareCodePoints)) {
+        entries[dictId] = dedupeSortArticles(hit.entries[dictId]!);
+      }
       target.set(key, {
-        entries: Object.fromEntries(Object.entries(hit.entries).map(([id, list]) => [id, [...list]])),
+        entries,
         ...(hit.via ? { via: hit.via } : {}),
         ...(hit.parts?.length ? { parts: [...hit.parts] } : {}),
         ...(hit.reading ? { reading: hit.reading } : {}),
-        ...(hit.notes ? { notes: { ...hit.notes } } : {}),
+        ...(hit.notes && Object.keys(hit.notes).length ? { notes: sortedRecord(hit.notes) } : {}),
       });
       continue;
     }
-    for (const [dictId, articles] of Object.entries(hit.entries)) {
-      const current = existing.entries[dictId];
-      if (!current) {
-        existing.entries[dictId] = [...articles];
-        continue;
-      }
-      for (const article of articles) {
-        if (!current.some((a) => a.head === article.head && isDeepStrictEqual(a, article))) current.push(article);
-      }
+    const mergedEntries: DictHit["entries"] = {};
+    const dictIds = [...new Set([...Object.keys(existing.entries), ...Object.keys(hit.entries)])].sort(compareCodePoints);
+    for (const dictId of dictIds) {
+      const combined = [...(existing.entries[dictId] ?? []), ...(hit.entries[dictId] ?? [])];
+      mergedEntries[dictId] = dedupeSortArticles(combined);
     }
-    if (!existing.via && hit.via) existing.via = hit.via;
-    if (!existing.parts && hit.parts?.length) existing.parts = [...hit.parts];
-    if (!existing.reading && hit.reading) existing.reading = hit.reading;
-    if (hit.notes) existing.notes = { ...hit.notes, ...existing.notes };
+    existing.entries = mergedEntries;
+
+    const via = pickMinStr(existing.via, hit.via);
+    if (via) existing.via = via;
+    const parts = pickMinParts(existing.parts, hit.parts);
+    if (parts) existing.parts = parts;
+    const reading = pickMinStr(existing.reading, hit.reading);
+    if (reading) existing.reading = reading;
+    if (existing.notes || hit.notes) {
+      const noteIds = [...new Set([...Object.keys(existing.notes ?? {}), ...Object.keys(hit.notes ?? {})])].sort(compareCodePoints);
+      const mergedNotes: Record<string, string> = {};
+      for (const id of noteIds) {
+        const val = pickMinStr(existing.notes?.[id], hit.notes?.[id]);
+        if (val !== undefined) mergedNotes[id] = val;
+      }
+      if (Object.keys(mergedNotes).length) existing.notes = mergedNotes;
+    }
   }
 }
 
 /**
  * Merges paradigm records from another reader of the same language: prefers non-edition sources
- * (e.g. Wiktionary) over attested-only edition tables, unions distinct cell forms across readers
- * so extra/variant cells survive regardless of merge order, and sums attested form counts.
+ * (e.g. Wiktionary) over attested-only edition tables, unions and sorts distinct cell forms across readers
+ * so extra/variant cells survive deterministically regardless of merge order, and sums attested form counts.
  */
 export function mergeParadigmRecords(target: Map<string, Paradigm[]>, incoming: ReadonlyMap<string, Paradigm[]>): void {
-  for (const [key, list] of incoming) {
-    const existing = target.get(key);
+  const incomingEntries = [...incoming.entries()].sort(([a], [b]) => compareCodePoints(a, b));
+  for (const [key, list] of incomingEntries) {
+    let existing = target.get(key);
     if (!existing) {
-      target.set(key, structuredClone(list));
+      existing = list.map(normalizeParadigm).sort((a, b) => compareCodePoints(a.lemma, b.lemma) || compareCodePoints(a.kind, b.kind));
+      target.set(key, existing);
       continue;
     }
     for (const para of list) {
       const match = existing.find((p) => p.lemma === para.lemma && p.kind === para.kind);
       if (!match) {
-        existing.push(structuredClone(para));
+        existing.push(normalizeParadigm(para));
         continue;
       }
       const promoteIncoming = match.source === "edition" && para.source !== "edition";
+      const keepExistingSource = match.source !== "edition" && para.source === "edition";
+      const cellPreference = promoteIncoming ? "incoming" : keepExistingSource ? "existing" : "peer";
+      const mergedCells: Record<string, string[]> = {};
+      const cellKeys = [...new Set([...Object.keys(match.cells), ...Object.keys(para.cells)])].sort(compareCodePoints);
+      for (const cell of cellKeys) {
+        mergedCells[cell] = mergeCellForms(match.cells[cell] ?? [], para.cells[cell] ?? [], cellPreference);
+      }
+      match.cells = mergedCells;
+
       if (promoteIncoming) {
-        const prevCells = match.cells;
-        match.cells = structuredClone(para.cells);
         match.source = para.source;
-        if (para.label) match.label = para.label;
-        if (para.note) match.note = para.note;
-        for (const [cell, forms] of Object.entries(prevCells)) {
-          const dst = (match.cells[cell] ??= []);
-          for (const form of forms) if (!dst.includes(form)) dst.push(form);
-        }
-      } else {
-        for (const [cell, forms] of Object.entries(para.cells)) {
-          const dst = (match.cells[cell] ??= []);
-          for (const form of forms) if (!dst.includes(form)) dst.push(form);
-        }
+        if (para.label !== undefined) match.label = para.label;
+        if (para.note !== undefined) match.note = para.note;
+      } else if (keepExistingSource) {
         if (!match.label && para.label) match.label = para.label;
         if (!match.note && para.note) match.note = para.note;
+      } else {
+        match.source = pickMinStr(match.source, para.source)!;
+        const label = pickMinStr(match.label, para.label);
+        if (label !== undefined) match.label = label;
+        const note = pickMinStr(match.note, para.note);
+        if (note !== undefined) match.note = note;
       }
-      for (const [cell, forms] of Object.entries(para.attested)) {
-        const dst = (match.attested[cell] ??= {});
-        for (const [form, count] of Object.entries(forms)) dst[form] = (dst[form] ?? 0) + count;
+
+      const mergedAttested: Record<string, Record<string, number>> = {};
+      const attCellKeys = [...new Set([...Object.keys(match.attested), ...Object.keys(para.attested)])].sort(compareCodePoints);
+      for (const cell of attCellKeys) {
+        const counts: Record<string, number> = { ...(match.attested[cell] ?? {}) };
+        for (const [form, count] of Object.entries(para.attested[cell] ?? {})) {
+          counts[form] = (counts[form] ?? 0) + count;
+        }
+        mergedAttested[cell] = sortedAttestedCounts(counts);
       }
+      match.attested = mergedAttested;
     }
+    existing.sort((a, b) => compareCodePoints(a.lemma, b.lemma) || compareCodePoints(a.kind, b.kind));
   }
 }
 
@@ -480,7 +612,12 @@ export function sliceCollectionData(
       slicedLex.push({ ...stat, count, works: subWorks });
     }
   }
-  slicedLex.sort((a, b) => b.count - a.count || (a.lemma < b.lemma ? -1 : a.lemma > b.lemma ? 1 : 0));
+  slicedLex.sort(
+    (a, b) =>
+      b.count - a.count
+      || (a.lemma < b.lemma ? -1 : a.lemma > b.lemma ? 1 : 0)
+      || ((a.homograph ?? "") < (b.homograph ?? "") ? -1 : (a.homograph ?? "") > (b.homograph ?? "") ? 1 : 0),
+  );
 
   const slicedDict = new Map<string, DictHit>();
   if (corpusDict.size) {
@@ -886,32 +1023,60 @@ export function buildCorpusWirePack(input: CorpusWireBuildInput): {
   };
 }
 
+async function writeFileAtomic(dest: string, data: Uint8Array | string): Promise<void> {
+  await mkdir(dirname(dest), { recursive: true });
+  const part = `${dest}.${process.pid}.${crypto.randomUUID()}.part`;
+  try {
+    await Bun.write(part, data);
+    await rename(part, dest);
+  } catch (error) {
+    await rm(part, { force: true });
+    throw error;
+  }
+}
+
+async function buildSqliteAtomic<T>(outPath: string, hydrate: (db: Database) => Promise<T>): Promise<T> {
+  await mkdir(dirname(outPath), { recursive: true });
+  const tmpPath = `${outPath}.tmp-${process.pid}-${Date.now()}-${crypto.randomUUID()}`;
+  await rm(tmpPath, { force: true });
+
+  try {
+    const db = new Database(tmpPath, { create: true });
+    let stats: T;
+    try {
+      stats = await hydrate(db);
+      db.run("VACUUM");
+      db.run("PRAGMA optimize");
+    } finally {
+      db.close();
+    }
+    await rename(tmpPath, outPath);
+    return stats;
+  } catch (error) {
+    await Promise.all([
+      rm(tmpPath, { force: true }),
+      rm(`${tmpPath}-wal`, { force: true }),
+      rm(`${tmpPath}-shm`, { force: true }),
+      rm(`${tmpPath}-journal`, { force: true }),
+    ]);
+    throw error;
+  }
+}
+
 /** Builds a self-contained `corpus-<id>.db` SQLite pack by encoding the corpus wire pack and hydrating it locally. */
 export async function buildCorpusPack(input: CorpusPackInput): Promise<CorpusPackStats> {
   const { pack, outPath, includeFts = true, targetBlockBytes = 65_536 } = input;
   const { wireBytes } = buildCorpusWirePack(input);
 
-  await mkdir(dirname(outPath), { recursive: true });
-  const tmpPath = `${outPath}.tmp-${process.pid}-${Date.now()}`;
-  await rm(tmpPath, { force: true });
-
-  const db = new Database(tmpPath, { create: true });
-  let stats: Awaited<ReturnType<typeof hydrateCorpusPack>>;
-  try {
-    stats = await hydrateCorpusPack(
+  const stats = await buildSqliteAtomic(outPath, (db) =>
+    hydrateCorpusPack(
       bunSqlTarget(db),
       wireBytes,
       { fold: pack.fold, searchKey: pack.searchKey, searchContext: pack.searchContext },
       deflateFast,
       { includeFts, targetBlockBytes },
-    );
-    db.run("VACUUM");
-    db.run("PRAGMA optimize");
-  } finally {
-    db.close();
-  }
-
-  await rename(tmpPath, outPath);
+    ),
+  );
   return { ...stats, bytes: Bun.file(outPath).size };
 }
 
@@ -979,21 +1144,9 @@ export async function buildLangPack(input: LangPackInput): Promise<LangPackStats
   const { outPath, targetBlockBytes } = input;
   const { wireBytes } = buildLangWirePack(input);
 
-  await mkdir(dirname(outPath), { recursive: true });
-  const tmpPath = `${outPath}.tmp-${process.pid}-${Date.now()}`;
-  await rm(tmpPath, { force: true });
-
-  const db = new Database(tmpPath, { create: true });
-  let stats: Awaited<ReturnType<typeof hydrateLangPack>>;
-  try {
-    stats = await hydrateLangPack(bunSqlTarget(db), wireBytes, deflateFast, { targetBlockBytes });
-    db.run("VACUUM");
-    db.run("PRAGMA optimize");
-  } finally {
-    db.close();
-  }
-
-  await rename(tmpPath, outPath);
+  const stats = await buildSqliteAtomic(outPath, (db) =>
+    hydrateLangPack(bunSqlTarget(db), wireBytes, deflateFast, { targetBlockBytes }),
+  );
   return { ...stats, bytes: Bun.file(outPath).size };
 }
 
@@ -1026,7 +1179,7 @@ export async function writeWirePackFile(
   const zstFile = contentAddressed ? `${stem}.${zstSha256.slice(0, 12)}.pack.zst` : `${stem}.pack.zst`;
   const targetPath = join(outDir, zstFile);
   if (!contentAddressed || !existsSync(targetPath) || Bun.file(targetPath).size !== compressed.byteLength) {
-    await Bun.write(targetPath, compressed);
+    await writeFileAtomic(targetPath, compressed);
   }
   return {
     file: dbFileName,
@@ -1043,7 +1196,7 @@ export async function compressPackFile(dbPath: string, level = 19): Promise<Comp
   const raw = new Uint8Array(await Bun.file(dbPath).arrayBuffer());
   const compressed = new Uint8Array(await Bun.zstdCompress(raw, { level }));
   const zstPath = `${dbPath}.zst`;
-  await Bun.write(zstPath, compressed);
+  await writeFileAtomic(zstPath, compressed);
   return {
     file: basename(dbPath),
     zstFile: basename(zstPath),
@@ -1086,7 +1239,7 @@ export async function writeSiteMetaFile(
   const siteFile = `site-${site.id}.${siteSha256.slice(0, 12)}.json`;
   const targetPath = join(outDir, siteFile);
   if (!existsSync(targetPath) || Bun.file(targetPath).size !== bytes.byteLength) {
-    await Bun.write(targetPath, bytes);
+    await writeFileAtomic(targetPath, bytes);
   }
   return { siteFile, siteSha256 };
 }
@@ -1102,6 +1255,6 @@ export async function writePackCatalog(packsDir: string, catalog: PackCatalog): 
       return rest;
     }),
   };
-  await Bun.write(path, JSON.stringify(compact) + "\n");
+  await writeFileAtomic(path, JSON.stringify(compact) + "\n");
   return path;
 }
