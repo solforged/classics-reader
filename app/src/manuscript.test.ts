@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { ensureManuscriptCss, hasCollectionEditions, hasManuscript, manuscriptGroupsForCollection, manuscriptSectionAttr, manuscriptUnitLabel } from "./manuscript";
+import { ensureManuscriptCss, hasCollectionEditions, hasManuscript, manuscriptGroupsForCollection, manuscriptOfflineAssets, manuscriptSectionAttr, manuscriptUnitLabel } from "./manuscript";
 import { site as sanskritSite } from "../../corpora/sanskrit/site";
 import { renderHistoricalFigureHtml } from "./manuscript/helpers";
 import type { HistoricalFigureSpec } from "./manuscript/types";
@@ -481,5 +481,19 @@ describe("edition section, plate, and historical figure resolvers", () => {
     expect(escInlineHtml('Ibn Khaldūn’s <i>Muqaddima</i> & <script>x</script>')).toBe(
       "Ibn Khaldūn’s <i>Muqaddima</i> &amp; &lt;script&gt;x&lt;/script&gt;",
     );
+  });
+
+  test("manuscriptOfflineAssets collects plate and figure URLs without loading edition CSS", async () => {
+    const dante = await manuscriptOfflineAssets("italian", [{ collectionId: "dante", slugs: ["inferno-1", "inferno-11", "paradiso-33"] }]);
+    // Includes cantica group plates, work plates, and Botticelli's Map of Hell figure.
+    expect(dante.length).toBeGreaterThanOrEqual(5);
+
+    const muq = await manuscriptOfflineAssets("arabic", [{ collectionId: "muqaddimah", slugs: ["preface", "discussion-2"] }]);
+    expect(muq.length).toBeGreaterThanOrEqual(3);
+    // Does not inject edition stylesheets or mark the edition CSS loaded.
+    expect(manuscriptSectionAttr("arabic", "muqaddimah")).toBe("");
+
+    const plain = await manuscriptOfflineAssets("french-history", [{ slugs: ["michelet-t1-l1-c1"] }]);
+    expect(plain).toEqual([]);
   });
 });

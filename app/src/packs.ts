@@ -1,6 +1,7 @@
 // Lazy code-split registry of all language packs + per-reader display script helper (e.g. Sanskrit Devanagari).
 import type { DisplayScript, LanguagePack } from "../../src/lang/types";
 import { resolvePackId, type PackId } from "../../src/sites/registry";
+import { readStorage, writeStorage } from "./state";
 
 type PackLoader = () => Promise<{ pack: LanguagePack }>;
 
@@ -52,7 +53,7 @@ const originals = new WeakMap<Text, string>();
 
 export function activeDisplayScript(readerId: string, pack: LanguagePack): DisplayScript | undefined {
   if (!pack.scripts?.length) return undefined;
-  const saved = localStorage.getItem(`${readerId}-script`) ?? localStorage.getItem(`script-${pack.code}`);
+  const saved = readStorage(`${readerId}-script`) ?? readStorage(`script-${pack.code}`);
   if (saved === BASE_SCRIPT) return undefined;
   if (saved) return pack.scripts.find((s) => s.id === saved);
   if (pack.defaultScript) return pack.scripts.find((s) => s.id === pack.defaultScript);
@@ -61,8 +62,8 @@ export function activeDisplayScript(readerId: string, pack: LanguagePack): Displ
 
 export function setDisplayScript(readerId: string, scriptId: string, pack?: LanguagePack): void {
   const value = scriptId || BASE_SCRIPT;
-  localStorage.setItem(`${readerId}-script`, value);
-  if (pack) localStorage.setItem(`script-${pack.code}`, value);
+  writeStorage(`${readerId}-script`, value);
+  if (pack) writeStorage(`script-${pack.code}`, value);
 }
 
 function collectTextNodes(el: Element): Text[] {

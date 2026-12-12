@@ -17,9 +17,11 @@ import {
   getTheme,
   go,
   hasCollectionPages,
+  isCatalogSchemaIncompatible,
   isCollectionInstalled,
   isReaderInstalled,
   readerEntryHash,
+  reloadAppShell,
   removeCollectionPack,
   requireStorage,
   savedLabel,
@@ -202,7 +204,7 @@ function storageBannerHtml(): string {
 
 /** Updates or removes the storage-status banner in place without re-rendering the active reading view. */
 export function syncStorageBanner(): void {
-  const existing = document.querySelector<HTMLElement>(".storage-banner");
+  const existing = document.querySelector<HTMLElement>(".storage-banner:not(.update-banner)");
   const html = storageBannerHtml();
   if (!html) {
     existing?.remove();
@@ -384,6 +386,12 @@ export function renderTopbar(options: TopbarOptions): string {
     : "";
 
   const storageBanner = storageBannerHtml();
+  const updateBanner = isCatalogSchemaIncompatible()
+    ? `<div class="storage-banner update-banner no-print" role="status">
+        <span>A newer Glossa update is available; reload before downloading new packs.</span>
+        <button class="text-action" type="button" id="tb-reload-shell">Reload to update</button>
+      </div>`
+    : "";
 
   const active = Boolean(reading?.marksOn);
   const search = `<button class="bar-btn bar-search" type="button" id="tb-palette" aria-label="Search or jump" aria-keyshortcuts="Control+K Meta+K" title="Search the text, jump to a passage or run a command (${paletteKey} or /)">
@@ -419,7 +427,7 @@ export function renderTopbar(options: TopbarOptions): string {
     </div>
     ${aaPop}
     ${navMenu}
-  </header>${storageBanner}`;
+  </header>${storageBanner}${updateBanner}`;
 }
 
 export function wireTopbar(options: {
@@ -504,6 +512,7 @@ export function wireTopbar(options: {
   window.addEventListener("resize", placePop);
 
   wireStorageBannerButton();
+  document.getElementById("tb-reload-shell")?.addEventListener("click", () => void reloadAppShell());
   document.getElementById("tb-palette")?.addEventListener("click", () => {
     closePop();
     openCommandPalette();

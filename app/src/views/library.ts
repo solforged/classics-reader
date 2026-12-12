@@ -29,10 +29,12 @@ import {
   downloadBytes,
   findCatalogReader,
   findCollectionForWork,
+  getInstalledPack,
   go,
   hasCollectionPages,
   installCollectionPack,
   installReaderPack,
+  isCatalogSchemaIncompatible,
   isCollectionInstalled,
   isReaderInstalled,
   isStorageLocked,
@@ -40,6 +42,7 @@ import {
   libraryCrumbs,
   packIdForReader,
   readerUpdateBytes,
+  reloadAppShell,
   removeCollectionPack,
   savedLabel,
   toast,
@@ -118,22 +121,92 @@ function wireShortIndex(root: HTMLElement): () => void {
 const resumeLabel = (p: Pick<ProgressRecord, "lastCite">, work: CiteWork | undefined): string =>
   p.lastCite === "t" ? "Start" : work ? formatCite(work, p.lastCite) : p.lastCite;
 
+function expectedPackCount(
+  reader: CatalogReader,
+  options?: { collection?: CatalogCollection; onlyInstalled?: boolean },
+): number {
+  const lang = appState.catalog?.languages[reader.pack];
+  const langRec = lang ? getInstalledPack(lang.file) : undefined;
+  const needLang = Boolean(lang && (!langRec || (lang.sha256 && langRec.sha256 !== lang.sha256)));
+  let corpusCount = 0;
+  if (options?.collection) {
+    corpusCount = 1;
+  } else if (reader.collections?.length) {
+    const rec = getInstalledPack(reader.file);
+    for (const col of reader.collections) {
+      const installed = isCollectionInstalled(reader.id, col.id);
+      const installedSha = rec?.collections?.[col.id];
+      const stale = Boolean(col.sha256 && installedSha !== col.sha256);
+      if (options?.onlyInstalled) {
+        if (installed && stale) corpusCount++;
+      } else if (!installed || stale) {
+        corpusCount++;
+      }
+    }
+  } else {
+    const rec = getInstalledPack(reader.file);
+    const corpusStale = !rec || !reader.sha256 || rec.sha256 !== reader.sha256;
+    if (!options?.onlyInstalled || corpusStale) corpusCount = 1;
+  }
+  return Math.max(1, (needLang ? 1 : 0) + corpusCount);
+}
+
+/** Shared monotonic progress handler supporting single- and multi-file ("Pack X of Y") installs. */
+function makeProgressHandler(
+  fill: HTMLElement | null | undefined,
+  label: HTMLElement | null | undefined,
+  totalPacks: number,
+  isActive: () => boolean = () => true,
+): (p: InstallProgress) => void {
+  const activeFiles = new Map<string, number>();
+  const doneFiles = new Set<string>();
+  let maxPct = 0;
+  return (p) => {
+    if (!isActive() || !fill || !label) return;
+    // Already-installed files emit a single `done` event immediately; ignore them so they never advance the bar.
+    if (p.phase === "done" && !activeFiles.has(p.file)) return;
+    if (p.phase !== "done" && !activeFiles.has(p.file)) {
+      activeFiles.set(p.file, activeFiles.size + 1);
+    }
+    if (p.phase === "done") {
+      doneFiles.add(p.file);
+    }
+    const fileIdx = activeFiles.get(p.file);
+    const total = Math.max(totalPacks, activeFiles.size);
+    const pct = p.total > 0 ? Math.min(100, Math.round((p.loaded / p.total) * 100)) : 0;
+    const phasePct = p.phase === "download"
+      ? Math.round(pct * 0.72)
+      : p.phase === "decompress" ? 80 : p.phase === "verify" ? 88 : p.phase === "import" ? 95 : 100;
+    const overallPct = total > 1
+      ? Math.min(100, Math.round(((doneFiles.size + (p.phase === "done" ? 0 : phasePct / 100)) / total) * 100))
+      : phasePct;
+    maxPct = Math.max(maxPct, overallPct);
+    fill.style.width = `${maxPct}%`;
+
+    const prefix = total > 1 && fileIdx ? `Pack ${fileIdx} of ${total} · ` : "";
+    label.textContent = p.phase === "download"
+      ? `${prefix}Downloading ${p.file} (${formatBytes(p.loaded)} / ${formatBytes(p.total)})`
+      : p.phase === "decompress" ? `${prefix}Decompressing ${p.file}…`
+        : p.phase === "verify" ? `${prefix}Verifying ${p.file}…`
+          : p.phase === "import" ? `${prefix}Saving to local storage…`
+            : total > 1 && doneFiles.size < total
+              ? `Pack ${doneFiles.size} of ${total} ready…`
+              : "Opening…";
+  };
+}
+
 /** The download bar under a catalogue card, shown, and the progress callback that fills it. */
-function cardProgress(slot: HTMLElement | null): (p: InstallProgress) => void {
+function cardProgress(
+  slot: HTMLElement | null,
+  totalPacks = 1,
+  isActive: () => boolean = () => true,
+): (p: InstallProgress) => void {
   const fill = slot?.querySelector<HTMLElement>(".cat-dl-fill");
   const label = slot?.querySelector<HTMLElement>(".cat-dl-label");
+  if (fill) fill.style.width = "0%";
+  if (label) label.textContent = "Preparing…";
   if (slot) slot.hidden = false;
-  return (p) => {
-    if (!fill || !label) return;
-    const pct = p.total > 0 ? Math.min(100, Math.round((p.loaded / p.total) * 100)) : 0;
-    fill.style.width = `${p.phase === "download" ? Math.round(pct * 0.72) : p.phase === "decompress" ? 80 : p.phase === "verify" ? 88 : p.phase === "import" ? 95 : 100}%`;
-    label.textContent = p.phase === "download"
-      ? `Downloading ${p.file} (${formatBytes(p.loaded)} / ${formatBytes(p.total)})`
-      : p.phase === "decompress" ? `Decompressing ${p.file}…`
-        : p.phase === "verify" ? `Verifying ${p.file}…`
-          : p.phase === "import" ? `Saving to local storage…`
-            : `Opening…`;
-  };
+  return makeProgressHandler(fill, label, totalPacks, isActive);
 }
 
 const dlSlot = (readerId: string) => `<div class="cat-dl-slot" data-dl-slot="${esc(readerId)}" hidden>
@@ -169,6 +242,8 @@ export function wirePartialCoverage(root: HTMLElement, readerId: string): void {
   const btn = root.querySelector<HTMLButtonElement>("#partial-install");
   const reader = findCatalogReader(readerId);
   if (!btn || !reader) return;
+  const startSeq = appState.routeSeq;
+  const stillHere = () => appState.routeSeq === startSeq && btn.isConnected;
   btn.addEventListener("click", async () => {
     if (appState.activeInstallReader) {
       toast("Another text is currently downloading…");
@@ -176,7 +251,10 @@ export function wirePartialCoverage(root: HTMLElement, readerId: string): void {
     }
     btn.disabled = true;
     const slot = root.querySelector<HTMLElement>('[data-dl-slot="__partial__"]');
-    if (await installReaderPack(reader, cardProgress(slot))) {
+    const totalPacks = expectedPackCount(reader);
+    const ok = await installReaderPack(reader, cardProgress(slot, totalPacks, stillHere));
+    if (!stillHere()) return;
+    if (ok) {
       void appState.renderRoute();
     } else {
       btn.disabled = false;
@@ -308,6 +386,9 @@ export async function renderLibrary(host: ViewHost, params = new URLSearchParams
     });
   });
 
+  let active = true;
+  const isActive = () => active;
+
   root.querySelectorAll<HTMLButtonElement>("[data-update]").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const reader = findCatalogReader(btn.dataset.update!);
@@ -318,7 +399,10 @@ export async function renderLibrary(host: ViewHost, params = new URLSearchParams
       }
       btn.disabled = true;
       const slot = btn.parentElement!.querySelector<HTMLElement>(".cat-dl-slot");
-      if (await installReaderPack(reader, cardProgress(slot), { onlyInstalled: true })) {
+      const totalPacks = expectedPackCount(reader, { onlyInstalled: true });
+      const ok = await installReaderPack(reader, cardProgress(slot, totalPacks, isActive), { onlyInstalled: true });
+      if (!active) return;
+      if (ok) {
         toast(`Updated ${reader.shortName}`);
         void appState.renderRoute();
       } else {
@@ -327,16 +411,20 @@ export async function renderLibrary(host: ViewHost, params = new URLSearchParams
       }
     });
   });
-  return wireTopbar({});
+  const unwireBar = wireTopbar({});
+  return () => {
+    active = false;
+    unwireBar();
+  };
 }
 
 /** Seamless auto-install screen when opening a deep link to an uncached reader or collection work. */
-export async function renderAutoInstall(
+export function renderAutoInstall(
   host: ViewHost,
   readerId: string,
   targetHash: string,
   workSlug?: string,
-): Promise<() => void> {
+): () => void {
   const reader = findCatalogReader(readerId);
   if (!reader) {
     host.commit(`${renderTopbar({ crumbs: [...libraryCrumbs(), { label: readerId }] })}
@@ -352,23 +440,31 @@ export async function renderAutoInstall(
   const heading = targetCol ? `${reader.shortName} · ${targetCol.title}` : reader.name;
 
   if (isStorageLocked()) {
-    if (await db.claimStorage()) return () => {};
-    host.commit(`${renderTopbar({ crumbs: [...libraryCrumbs(), { label: reader.shortName }] })}
-      <main class="folio">
-        <div class="folio-head">
-          <h1>${esc(heading)}</h1>
-          <p class="folio-sub">Offline storage is open in another tab or window.</p>
-        </div>
-        <p class="muted">Switch storage here before opening or downloading so this window can use your saved texts and keep your place.</p>
-        <p style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem 1.25rem;margin-top:1.1rem">
-          <button class="rule-btn primary" type="button" id="auto-claim-storage">Use storage here</button>
-          <a href="#/">Return to catalogue</a>
-        </p>
-      </main>`);
-    const unwire = wireTopbar({});
-    const claimBtn = document.getElementById("auto-claim-storage") as HTMLButtonElement | null;
-    claimBtn?.addEventListener("click", () => void claimStorageWithFeedback(claimBtn));
-    return unwire;
+    let waiting = true;
+    let unwireLocked = () => {};
+    // A successful takeover re-renders this route (main.ts handleStorageChange); otherwise offer it by hand.
+    void db.claimStorage().then((claimed) => {
+      if (!waiting || claimed) return;
+      host.commit(`${renderTopbar({ crumbs: [...libraryCrumbs(), { label: reader.shortName }] })}
+        <main class="folio">
+          <div class="folio-head">
+            <h1>${esc(heading)}</h1>
+            <p class="folio-sub">Offline storage is open in another tab or window.</p>
+          </div>
+          <p class="muted">Switch storage here before opening or downloading so this window can use your saved texts and keep your place.</p>
+          <p style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem 1.25rem;margin-top:1.1rem">
+            <button class="rule-btn primary" type="button" id="auto-claim-storage">Use storage here</button>
+            <a href="#/">Return to catalogue</a>
+          </p>
+        </main>`);
+      unwireLocked = wireTopbar({});
+      const claimBtn = document.getElementById("auto-claim-storage") as HTMLButtonElement | null;
+      claimBtn?.addEventListener("click", () => void claimStorageWithFeedback(claimBtn));
+    });
+    return () => {
+      waiting = false;
+      unwireLocked();
+    };
   }
 
   const bytes = downloadBytes(reader, targetCol);
@@ -381,27 +477,62 @@ export async function renderAutoInstall(
       </div>
       <div class="cat-dl-bar"><span class="cat-dl-fill" id="auto-dl-fill" style="width:0%"></span></div>
       <p class="cat-dl-label" id="auto-dl-label">Connecting…</p>
+      <p id="auto-dl-actions" hidden></p>
     </main>`);
   const unwire = wireTopbar({});
+  let active = true;
+  const isActive = () => active;
 
   const fill = document.getElementById("auto-dl-fill");
   const label = document.getElementById("auto-dl-label");
-  const onProgress = (p: InstallProgress) => {
-    if (!fill || !label) return;
-    const pct = p.total > 0 ? Math.min(100, Math.round((p.loaded / p.total) * 100)) : 0;
-    fill.style.width = `${p.phase === "download" ? Math.round(pct * 0.75) : p.phase === "import" ? 95 : 85}%`;
-    label.textContent = p.phase === "download"
-      ? `Downloading ${p.file} (${formatBytes(p.loaded)} / ${formatBytes(p.total)})`
-      : `Preparing ${p.file}…`;
+  const actions = document.getElementById("auto-dl-actions");
+
+  const showFailure = (message: string, mode: "retry" | "reload") => {
+    if (!active) return;
+    if (label) label.textContent = message;
+    if (!actions) return;
+    actions.hidden = false;
+    actions.innerHTML = mode === "reload"
+      ? `<button class="rule-btn" type="button" id="auto-dl-reload">Reload to update</button> <a class="muted" href="#/">Return to catalogue</a>`
+      : `<button class="rule-btn" type="button" id="auto-dl-retry">Retry</button> <a class="muted" href="#/">Return to catalogue</a>`;
+    actions.querySelector("#auto-dl-retry")?.addEventListener("click", () => void runInstall());
+    actions.querySelector("#auto-dl-reload")?.addEventListener("click", () => void reloadAppShell());
   };
 
-  const ok = targetCol
-    ? await installCollectionPack(reader, targetCol, onProgress)
-    : await installReaderPack(reader, onProgress);
+  const runInstall = async () => {
+    if (!active) return;
+    if (actions) actions.hidden = true;
+    if (fill) fill.style.width = "0%";
+    if (label) label.textContent = "Connecting…";
 
-  if (ok) go(targetHash);
-  else if (label) label.innerHTML = `Could not download pack. <a href="#/">Return to catalogue</a>`;
-  return unwire;
+    await appState.catalogSettled;
+    if (!active) return;
+    if (isCatalogSchemaIncompatible()) {
+      showFailure("A newer version of Glossa is required before downloading this pack.", "reload");
+      return;
+    }
+    if (appState.activeInstallReader) {
+      showFailure("Another text is currently downloading.", "retry");
+      return;
+    }
+
+    const totalPacks = expectedPackCount(reader, targetCol ? { collection: targetCol } : undefined);
+    const onProgress = makeProgressHandler(fill, label, totalPacks, isActive);
+    const ok = targetCol
+      ? await installCollectionPack(reader, targetCol, onProgress)
+      : await installReaderPack(reader, onProgress);
+
+    if (!active) return;
+    if (ok) go(targetHash);
+    else if (isCatalogSchemaIncompatible()) showFailure("A newer version of Glossa is required before downloading this pack.", "reload");
+    else showFailure("Could not download pack.", "retry");
+  };
+
+  void runInstall();
+  return () => {
+    active = false;
+    unwire();
+  };
 }
 
 /**
@@ -428,13 +559,17 @@ export function renderNeedsDownload(host: ViewHost, readerId: string, targetHash
       <p>${esc(view)} works on the texts on this device, and none of ${esc(reader.shortName)}’s collections is downloaded yet.</p>
       <p style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem 1.25rem;margin-top:1.1rem">${actionsHtml}</p>
     </main>`);
+  let unmounted = false;
   let cleanup = wireTopbar({ readerId });
   document.getElementById("needs-dl")?.addEventListener("click", () => {
+    if (unmounted) return;
     cleanup();
-    cleanup = () => {};
-    void renderAutoInstall(host, readerId, targetHash).then((unwire) => { cleanup = unwire; });
+    cleanup = renderAutoInstall(host, readerId, targetHash);
   });
-  return () => cleanup();
+  return () => {
+    unmounted = true;
+    cleanup();
+  };
 }
 
 /** Reader or collection contents, before and after individual collections are installed. */
@@ -1113,6 +1248,9 @@ export async function renderReaderContents(
     });
   }
 
+  let active = true;
+  const isActive = () => active;
+
   // Per-collection download, update, click-to-open, remove, and install-all handlers
   if (isSplit && catalogReader) {
     const colById = new Map(catalogReader.collections!.map((c) => [c.id, c]));
@@ -1125,7 +1263,9 @@ export async function renderReaderContents(
         return;
       }
       const slot = root.querySelector<HTMLElement>(`[data-dl-slot="${CSS.escape(colId)}"]`);
-      const ok = await installCollectionPack(catalogReader, col, cardProgress(slot));
+      const totalPacks = expectedPackCount(catalogReader, { collection: col });
+      const ok = await installCollectionPack(catalogReader, col, cardProgress(slot, totalPacks, isActive));
+      if (!active) return;
       if (ok) {
         if (openHref) go(openHref);
         else {
@@ -1141,7 +1281,7 @@ export async function renderReaderContents(
       btn.addEventListener("click", async () => {
         btn.disabled = true;
         await runColDownload(btn.dataset.colInstall!);
-        btn.disabled = false;
+        if (active) btn.disabled = false;
       });
     });
 
@@ -1158,6 +1298,7 @@ export async function renderReaderContents(
         const colId = btn.dataset.colRemove!;
         btn.disabled = true;
         const ok = await removeCollectionPack(readerId, colId, catalogReader.pack);
+        if (!active) return;
         if (ok) {
           toast(`Removed ${colById.get(colId)?.title ?? colId}`);
           void appState.renderRoute();
@@ -1175,7 +1316,9 @@ export async function renderReaderContents(
       }
       installAllBtn.disabled = true;
       const slot = root.querySelector<HTMLElement>('[data-dl-slot="__all__"]');
-      const ok = await installReaderPack(catalogReader, cardProgress(slot));
+      const totalPacks = expectedPackCount(catalogReader);
+      const ok = await installReaderPack(catalogReader, cardProgress(slot, totalPacks, isActive));
+      if (!active) return;
       if (ok) {
         toast(`Installed all of ${readerShortName}`);
         void appState.renderRoute();
@@ -1193,7 +1336,9 @@ export async function renderReaderContents(
       }
       updateInstBtn.disabled = true;
       const slot = root.querySelector<HTMLElement>('[data-dl-slot="__all__"]');
-      const ok = await installReaderPack(catalogReader, cardProgress(slot), { onlyInstalled: true });
+      const totalPacks = expectedPackCount(catalogReader, { onlyInstalled: true });
+      const ok = await installReaderPack(catalogReader, cardProgress(slot, totalPacks, isActive), { onlyInstalled: true });
+      if (!active) return;
       if (ok) {
         toast(`Updated installed collections`);
         void appState.renderRoute();
@@ -1213,6 +1358,7 @@ export async function renderReaderContents(
   });
   if (about) root.querySelector(".index-edition")?.scrollIntoView({ block: "start" });
   return () => {
+    active = false;
     unwireToc?.();
     unwireShortIndex?.();
     unwireTopbar();

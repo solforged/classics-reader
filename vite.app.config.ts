@@ -125,6 +125,6 @@ export default defineConfig({
   build: {
     outDir: resolve(import.meta.dirname, "dist", "app"),
     emptyOutDir: true,
-    target: "es2022",
+    target: "es2024",
   },
 });

@@ -151,7 +151,7 @@ export function collectionContents(readerId: string, collectionId: string): Coll
 }
 
 /** Lazy-loads manuscript-base.css, the tradition's stylesheet, and its edition visual module in parallel. */
-export function ensureManuscriptCss(readerId: string | undefined, collectionId?: string): Promise<unknown> | null {
+export function ensureManuscriptCss(readerId: string | undefined, collectionId?: string): Promise<EditionVisuals> | null {
   const meta = editionMeta(readerId, collectionId);
   if (!meta?.load) return null;
   const cached = loadedEditions.get(meta);
@@ -159,15 +159,51 @@ export function ensureManuscriptCss(readerId: string | undefined, collectionId?:
 
   let pending = loadingEditions.get(meta);
   if (!pending) {
-    baseCssPromise ??= import("./manuscript-base.css");
-    pending = Promise.all([baseCssPromise, meta.load()]).then(async ([, ed]) => {
-      await ed.loadCss();
-      loadedEditions.set(meta, ed);
-      return ed;
+    baseCssPromise ??= import("./manuscript-base.css").catch((err) => {
+      baseCssPromise = undefined;
+      throw err;
     });
+    pending = Promise.all([baseCssPromise, meta.load()])
+      .then(async ([, ed]) => {
+        await ed.loadCss();
+        loadedEditions.set(meta, ed);
+        loadingEditions.delete(meta);
+        return ed;
+      })
+      .catch((err) => {
+        loadingEditions.delete(meta);
+        throw err;
+      });
     loadingEditions.set(meta, pending);
   }
   return pending;
+}
+
+/** Collects manuscript plate and historical figure URLs a newly installed reader or collection needs offline. */
+export async function manuscriptOfflineAssets(
+  readerId: string,
+  targets: readonly { collectionId?: string; slugs: readonly string[] }[],
+): Promise<string[]> {
+  const urls = new Set<string>();
+  for (const target of targets) {
+    const meta = editionMeta(readerId, target.collectionId);
+    if (!meta?.load) continue;
+    const ed = loadedEditions.get(meta) ?? await meta.load();
+    const colKey = target.collectionId ?? readerId;
+    const colPlate = ed.plateForCollection(colKey);
+    if (colPlate?.src) urls.add(colPlate.src);
+    for (const g of ed.groupsForCollection?.(colKey) ?? []) {
+      if (g.plate?.src) urls.add(g.plate.src);
+    }
+    for (const slug of target.slugs) {
+      const p = ed.plateForWork(target.collectionId, slug);
+      if (p?.src) urls.add(p.src);
+      for (const fig of ed.figuresForWork?.(slug) ?? []) {
+        if (fig.src) urls.add(fig.src);
+      }
+    }
+  }
+  return [...urls];
 }
 
 export function manuscriptUnitLabel(readerId: string | undefined, collectionId?: string): string {

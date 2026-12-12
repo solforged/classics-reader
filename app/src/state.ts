@@ -1,9 +1,9 @@
 // Shared application state, preferences, catalog/pack management, and navigation helpers.
-import { hydrateCatalogWorks, type CatalogCollection, type CatalogReader, type PackCatalog } from "../../src/lib/pack-codec";
+import { hydrateCatalogWorks, PACK_SCHEMA_VERSION, type CatalogCollection, type CatalogReader, type PackCatalog } from "../../src/lib/pack-codec";
 import { READERS, type ReaderId } from "../../src/sites/registry";
 import { authorsFor, type Person } from "./authors";
 import { db } from "./db.client";
-import { hasCollectionEditions } from "./manuscript";
+import { hasCollectionEditions, manuscriptOfflineAssets } from "./manuscript";
 import type { BootInfo, InstallProgress, InstalledPackRecord } from "./protocol";
 
 export const PACKS_BASE = (import.meta.env.VITE_PACKS_URL as string | undefined) ?? "/packs";
@@ -12,6 +12,22 @@ export type ReadingMode = "parallel" | "veil" | "source";
 export type Theme = "light" | "sepia" | "dark";
 export type FontSize = "sm" | "md" | "lg" | "xl";
 export type LineHeight = "tight" | "normal" | "loose";
+
+export function readStorage(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+export function writeStorage(key: string, value: string): void {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Storage disabled or quota exceeded; keep in-memory state for this session.
+  }
+}
 
 export interface PaletteContext {
   readerId?: string;
@@ -35,6 +51,7 @@ export const appState = {
   installedSet: new Set<string>(),
   activeInstallReader: null as string | null,
   paletteContext: {} as PaletteContext,
+  routeSeq: 0,
   renderRoute: (() => {}) as () => Promise<void> | void,
 };
 
@@ -68,8 +85,10 @@ export function savedLabel(): "Offline" | "Downloaded" {
  * Firefox asks once and remembers the answer.
  */
 export function requestPersistentStorage(): void {
-  if (appState.bootInfo.storageMode !== "opfs") return;
-  void navigator.storage.persisted().then((persisted) => persisted || navigator.storage.persist());
+  if (appState.bootInfo?.storageMode !== "opfs") return;
+  const storage = navigator.storage;
+  if (!storage?.persisted || !storage?.persist) return;
+  void storage.persisted().then((persisted) => persisted || storage.persist()).catch(() => {});
 }
 
 export function isCollectionInstalled(readerId: string, collectionId: string): boolean {
@@ -189,6 +208,105 @@ export function packIdForReader(readerId: string): string {
 }
 
 const CATALOG_CACHE_KEY = "classics-catalog-cache";
+/** The service worker's stable cache for content-hashed lazy assets (app/public/sw.js `ASSETS_CACHE`). */
+const OFFLINE_ASSETS_CACHE = "classics-reader-assets-v1";
+
+function parseCatalog(text: string): PackCatalog | null {
+  try {
+    const data = JSON.parse(text) as unknown;
+    if (!data || typeof data !== "object") return null;
+    const c = data as Partial<PackCatalog>;
+    if (!Array.isArray(c.readers) || !c.languages || typeof c.languages !== "object") return null;
+    return hydrateCatalogWorks(c as PackCatalog);
+  } catch {
+    return null;
+  }
+}
+
+/** True when the catalogue advertises a newer pack schema than this app shell understands. */
+export function isCatalogSchemaIncompatible(catalog: PackCatalog | null = appState.catalog): boolean {
+  return Boolean(
+    catalog
+    && typeof catalog.schemaVersion === "number"
+    && catalog.schemaVersion > PACK_SCHEMA_VERSION,
+  );
+}
+
+/** Activates any waiting service worker and reloads the page to pick up a newer app shell. */
+export async function reloadAppShell(): Promise<void> {
+  try {
+    const reg = await navigator.serviceWorker?.getRegistration();
+    if (reg) {
+      await reg.update().catch(() => {});
+      const waiting = reg.waiting;
+      if (waiting) {
+        let reloaded = false;
+        const reload = () => {
+          if (reloaded) return;
+          reloaded = true;
+          location.reload();
+        };
+        navigator.serviceWorker.addEventListener("controllerchange", reload, { once: true });
+        waiting.postMessage({ type: "SKIP_WAITING" });
+        window.setTimeout(reload, 1200);
+        return;
+      }
+    }
+  } catch {
+    // Fall through to plain reload.
+  }
+  location.reload();
+}
+
+/**
+ * Warms CacheStorage with the manuscript plates and historical figures a newly installed reader or collection
+ * needs so opening it for the first time offline never hits a 503.
+ */
+async function warmOfflineAssets(
+  reader: CatalogReader,
+  options?: { collection?: CatalogCollection; onlyInstalled?: boolean },
+): Promise<void> {
+  if (typeof caches === "undefined" || typeof fetch === "undefined") return;
+  try {
+    const cols = options?.collection
+      ? [options.collection]
+      : options?.onlyInstalled && reader.collections?.length
+        ? reader.collections.filter((c) => isCollectionInstalled(reader.id, c.id))
+        : reader.collections;
+    const targets = cols?.length
+      ? cols.map((c) => ({ collectionId: c.id, slugs: c.works.map((w) => w.slug) }))
+      : [{ slugs: reader.works.map((w) => w.slug) }];
+    const assetUrls = await manuscriptOfflineAssets(reader.id, targets);
+    const urls = new Set<string>();
+    const base = typeof document !== "undefined" ? document.baseURI : location.href;
+    for (const u of assetUrls) {
+      try {
+        urls.add(new URL(u, base).href);
+      } catch {
+        // Ignore malformed asset URL.
+      }
+    }
+    if (!urls.size) return;
+
+    const cache = await caches.open(OFFLINE_ASSETS_CACHE);
+    const queue = [...urls];
+    const worker = async () => {
+      while (queue.length) {
+        const url = queue.shift()!;
+        try {
+          if (await caches.match(url)) continue;
+          const res = await fetch(url);
+          if (res.ok) await cache.put(url, res);
+        } catch {
+          // Best-effort warming; never fail a pack install on an optional offline asset.
+        }
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(4, queue.length) }, worker));
+  } catch {
+    // Best-effort warming.
+  }
+}
 
 /**
  * Returns the catalog saved by the last successful fetch (null if none) and a promise of the
@@ -196,29 +314,17 @@ const CATALOG_CACHE_KEY = "classics-catalog-cache";
  * so callers can paint from `cached` at once and adopt `fresh` only when it differs.
  */
 export function loadCatalog(): { cached: PackCatalog | null; fresh: Promise<PackCatalog | null> } {
-  let cachedText: string | null = null;
-  let cached: PackCatalog | null = null;
-  try {
-    const text = localStorage.getItem(CATALOG_CACHE_KEY);
-    if (text) {
-      cached = hydrateCatalogWorks(JSON.parse(text) as PackCatalog);
-      cachedText = text;
-    }
-  } catch {
-    cached = null;
-  }
+  const cachedText = readStorage(CATALOG_CACHE_KEY);
+  const cached = cachedText ? parseCatalog(cachedText) : null;
   const fresh = (async (): Promise<PackCatalog | null> => {
     try {
       const res = await fetch(`${PACKS_BASE.replace(/\/?$/, "/")}catalog.json`, { cache: "no-cache" });
       if (!res.ok) return null;
       const text = await res.text();
       if (text === cachedText) return null;
-      const data = hydrateCatalogWorks(JSON.parse(text) as PackCatalog);
-      try {
-        localStorage.setItem(CATALOG_CACHE_KEY, text);
-      } catch {
-        // Quota exceeded: still use the fresh catalog this session.
-      }
+      const data = parseCatalog(text);
+      if (!data) return null;
+      writeStorage(CATALOG_CACHE_KEY, text);
       return data;
     } catch {
       return null;
@@ -247,6 +353,14 @@ export async function requireStorage(
   return false;
 }
 
+function warnIncompatibleCatalog(): void {
+  toast("A newer version of Glossa is required for these packs. Reload to update.", {
+    actionLabel: "Reload",
+    onAction: () => void reloadAppShell(),
+    durationMs: 8000,
+  });
+}
+
 export async function installReaderPack(
   reader: CatalogReader,
   onProgress?: (p: InstallProgress) => void,
@@ -259,6 +373,11 @@ export async function installReaderPack(
   try {
     const current = await settledCatalogReader(reader.id);
     if (!current) return false;
+    if (isCatalogSchemaIncompatible()) {
+      warnIncompatibleCatalog();
+      return false;
+    }
+    const warm = warmOfflineAssets(current.reader, { onlyInstalled: options?.onlyInstalled });
     const installed = await db.call("installReader", {
       reader: current.reader,
       language: current.language,
@@ -267,6 +386,7 @@ export async function installReaderPack(
     });
     syncInstalled(installed);
     requestPersistentStorage();
+    await warm;
     return true;
   } catch (err) {
     toast(`Download failed: ${err instanceof Error ? err.message : String(err)}`);
@@ -290,6 +410,11 @@ export async function installCollectionPack(
     const current = await settledCatalogReader(reader.id);
     const currentCollection = current?.reader.collections?.find((c) => c.id === collection.id);
     if (!current || !currentCollection) return false;
+    if (isCatalogSchemaIncompatible()) {
+      warnIncompatibleCatalog();
+      return false;
+    }
+    const warm = warmOfflineAssets(current.reader, { collection: currentCollection });
     const installed = await db.call("installCollection", {
       readerId: reader.id,
       collection: currentCollection,
@@ -301,6 +426,7 @@ export async function installCollectionPack(
     });
     syncInstalled(installed);
     requestPersistentStorage();
+    await warm;
     return true;
   } catch (err) {
     toast(`Download failed: ${err instanceof Error ? err.message : String(err)}`);
@@ -452,7 +578,7 @@ export function syncThemeColor(): void {
 export function setTheme(theme: Theme): void {
   if (theme === "light") delete document.documentElement.dataset.theme;
   else document.documentElement.dataset.theme = theme;
-  localStorage.setItem("theme", theme);
+  writeStorage("theme", theme);
   syncThemeColor();
 }
 
@@ -468,7 +594,7 @@ export function getFontSize(): FontSize {
 export function setFontSize(size: FontSize): void {
   if (size === "md") delete document.documentElement.dataset.size;
   else document.documentElement.dataset.size = size;
-  localStorage.setItem("cr-font-size", size);
+  writeStorage("cr-font-size", size);
 }
 
 export function getLineHeight(): LineHeight {
@@ -479,25 +605,25 @@ export function getLineHeight(): LineHeight {
 export function setLineHeight(leading: LineHeight): void {
   if (leading === "normal") delete document.documentElement.dataset.leading;
   else document.documentElement.dataset.leading = leading;
-  localStorage.setItem("cr-line-height", leading);
+  writeStorage("cr-line-height", leading);
 }
 
 export function getReadingMode(): ReadingMode {
-  const saved = localStorage.getItem("cr-reading-mode");
+  const saved = readStorage("cr-reading-mode");
   if (saved === "veil" || saved === "source") return saved;
   return "parallel";
 }
 
 export function setReadingMode(mode: ReadingMode): void {
-  localStorage.setItem("cr-reading-mode", mode);
+  writeStorage("cr-reading-mode", mode);
 }
 
 export function getMarksEnabled(): boolean {
-  return localStorage.getItem("cr-marks") === "1";
+  return readStorage("cr-marks") === "1";
 }
 
 export function setMarksEnabled(on: boolean): void {
-  localStorage.setItem("cr-marks", on ? "1" : "0");
+  writeStorage("cr-marks", on ? "1" : "0");
 }
 
 /** Below this width the outline rail is an overlay drawer, not a docked column (app.css `max-width: 1119px`). */
@@ -506,7 +632,7 @@ const OVERLAY_RAIL = "(max-width: 1119px)";
 /** The stored preference is the docked rail's: the overlay drawer always starts closed, so it never covers the text on load. */
 export function getOutlineOpen(): boolean {
   if (window.matchMedia(OVERLAY_RAIL).matches) return false;
-  const stored = localStorage.getItem("cr-outline");
+  const stored = readStorage("cr-outline");
   if (stored === "0") return false;
   if (stored === "1") return true;
   return window.innerWidth >= 1280;
@@ -515,5 +641,5 @@ export function getOutlineOpen(): boolean {
 /** Opening or closing the overlay drawer leaves the docked rail's preference alone. */
 export function setOutlineOpen(open: boolean): void {
   if (window.matchMedia(OVERLAY_RAIL).matches) return;
-  localStorage.setItem("cr-outline", open ? "1" : "0");
+  writeStorage("cr-outline", open ? "1" : "0");
 }

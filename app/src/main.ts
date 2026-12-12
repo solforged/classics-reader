@@ -14,6 +14,7 @@ import {
   hasCollectionPages,
   isReaderInstalled,
   isWorkInstalled,
+  readStorage,
   requestPersistentStorage,
   syncInstalled,
   syncThemeColor,
@@ -59,6 +60,7 @@ function swapIn(path: string, html: string, options: CommitOptions, failed = fal
 
 async function renderRoute(): Promise<void> {
   const seq = ++routeSeq;
+  appState.routeSeq = seq;
   activeCleanup?.();
   activeCleanup = null;
 
@@ -121,7 +123,7 @@ async function renderRoute(): Promise<void> {
     // downloading any part.
     if (segs.length === 1 || collectionId) {
       if (!isReaderInstalled(readerId) && !isSplit) {
-        finish(await renderAutoInstall(hostFor(), readerId, location.hash));
+        finish(renderAutoInstall(hostFor(), readerId, location.hash));
         return;
       }
       await ensureManuscriptCss(readerId, collectionId);
@@ -136,7 +138,7 @@ async function renderRoute(): Promise<void> {
     if (segs[1] === "read" && segs[2]) {
       const workSlug = segs[2];
       if (!isWorkInstalled(readerId, workSlug)) {
-        finish(await renderAutoInstall(hostFor(), readerId, location.hash, workSlug));
+        finish(renderAutoInstall(hostFor(), readerId, location.hash, workSlug));
         return;
       }
       const initialCol = findCollectionForWork(catReader, workSlug)?.id;
@@ -157,7 +159,7 @@ async function renderRoute(): Promise<void> {
         finish(renderNeedsDownload(hostFor(), readerId, location.hash, view));
         return;
       }
-      finish(await renderAutoInstall(hostFor(), readerId, location.hash));
+      finish(renderAutoInstall(hostFor(), readerId, location.hash));
       return;
     }
 
@@ -281,7 +283,7 @@ async function main(): Promise<void> {
   syncThemeColor();
   wireLaunchQueue();
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
-    if (localStorage.getItem("theme")) return;
+    if (readStorage("theme")) return;
     if (e.matches) document.documentElement.dataset.theme = "dark";
     else delete document.documentElement.dataset.theme;
     syncThemeColor();
