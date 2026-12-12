@@ -55,11 +55,12 @@ describe("parseTranslation", () => {
     ]);
   });
 
-  test("does not open rows on malformed headings", () => {
-    const { intro, rows } = parseTranslation("# Title\n\n## 1\n\nBody.\n\n### Subheading\n\n## 2 extra", "work");
-    expect(intro).toEqual(["# Title"]);
-    expect(rows).toHaveLength(1);
-    expect(rows[0]!.id).toBe("1");
-    expect(rows[0]!.paragraphs).toEqual([{ text: "Body." }, { text: "### Subheading" }, { text: "## 2 extra" }]);
+  test("rejects malformed headings and empty note lines outside comments", () => {
+    expect(() => parseTranslation("# Title\n\n## 1\n\nBody.", "work")).toThrow('work:1: malformed heading "# Title"');
+    expect(() => parseTranslation("## 1\n\nBody.\n\n### Subheading", "work")).toThrow('work:5: malformed heading "### Subheading"');
+    expect(() => parseTranslation("## 1\n\nBody.\n\n## 2 extra", "work")).toThrow('work:5: malformed heading "## 2 extra"');
+    expect(() => parseTranslation("## 1\n\nBody.\n\n>", "work")).toThrow("work:5: empty note line");
+    const commented = parseTranslation("<!-- # Title\n>\n-->\n\n## 1\n\nBody.", "work");
+    expect(commented.rows).toEqual([{ id: "1", paragraphs: [{ text: "Body." }], notes: [] }]);
   });
 });

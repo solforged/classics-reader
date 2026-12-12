@@ -30,7 +30,17 @@ const html = (text: string): string =>
 export function parseTranslation(text: string, what: string): Translation {
   const out: Translation = { intro: [], rows: [] };
   const seen = new Set<string>();
-  for (const block of text.replace(/<!--[\s\S]*?-->/gu, "").split(/\n\s*\n/u)) {
+  const stripped = text.replace(/<!--[\s\S]*?-->/gu, "");
+  for (const [idx, line] of stripped.split("\n").entries()) {
+    const trimmed = line.trim();
+    if (trimmed.startsWith("#") && !/^## \S+$/u.test(trimmed)) {
+      throw new Error(`${what}:${idx + 1}: malformed heading ${JSON.stringify(trimmed)}`);
+    }
+    if (trimmed === ">") {
+      throw new Error(`${what}:${idx + 1}: empty note line`);
+    }
+  }
+  for (const block of stripped.split(/\n\s*\n/u)) {
     const lines = block.trim().split("\n").filter(Boolean);
     let rest = lines;
     const heading = lines[0]?.match(/^## (\S+)$/u);

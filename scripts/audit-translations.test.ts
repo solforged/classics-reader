@@ -4,12 +4,12 @@ import { join } from "node:path";
 import { tomeNumbers } from "../corpora/french-history/sources";
 import {
   alphaWords,
-  applyPrincePgErrata,
   auditFrenchHistory,
   auditMarkdownTranslation,
   auditZhanguoce,
   checkAlignmentItalianCoverage,
   checkDoubleQuotes,
+  checkEnglishText,
   findFrenchCitationAbbrev,
   findProsePunctuationIssues,
   firstWordDiff,
@@ -18,7 +18,6 @@ import {
   normalizeWords,
   readMuqaddimahConlluArabic,
   removeWordSubsequence,
-  replaceWordSubsequence,
   runAudit,
   stripFarneworthWikitext,
   unlicensedHedges,
@@ -46,15 +45,31 @@ describe("audit-translations helpers", () => {
     expect(removeWordSubsequence(tokens, ["missing"])).toBe(false);
   });
 
-  test("replaceWordSubsequence and applyPrincePgErrata normalize PG #57037 Ch. 13 OCR errata", () => {
-    const tokens = ["charles", "viii", "father", "of", "king", "louis", "xl", "liberated", "france"];
-    expect(applyPrincePgErrata(tokens)).toEqual([]);
-    expect(tokens).toEqual(["charles", "vii", "father", "of", "king", "louis", "xi", "liberated", "france"]);
-    expect(applyPrincePgErrata(["unrelated", "text"])).toHaveLength(1);
+  test("checkEnglishText aggregates ratio, script, punctuation, abbreviation, quote, and hedge checks", () => {
+    const errors: string[] = [];
+    checkEnglishText("row#1", "It's “delve t. IV عربي", errors, {
+      source: "un deux trois quatre cinq",
+      lang: "fr",
+      forbidScript: { re: /\p{Script=Arabic}/u, label: "Arabic" },
+      findAbbrev: findFrenchCitationAbbrev,
+      checkQuotes: true,
+      ratio: { minWords: 5, min: 1.5, max: 3.0 },
+    });
+    expect(errors.some((e) => e.includes("word-ratio outlier en/fr"))).toBe(true);
+    expect(errors.some((e) => e.includes("Arabic left in English"))).toBe(true);
+    expect(errors.some((e) => e.includes("straight ASCII apostrophe"))).toBe(true);
+    expect(errors.some((e) => e.includes('untranslated citation abbreviation "t. IV"'))).toBe(true);
+    expect(errors.some((e) => e.includes("unclosed “"))).toBe(true);
+    expect(errors.some((e) => e.includes('marker "delve"'))).toBe(true);
 
-    const sample = ["a", "b", "c"];
-    expect(replaceWordSubsequence(sample, ["b"], ["x", "y"])).toBe(true);
-    expect(sample).toEqual(["a", "x", "y", "c"]);
+    // Providing source for ratio without lang must not defeat allowSourceDependentHedges.
+    const ratioOnly: string[] = [];
+    checkEnglishText("row#2", "A so-called rule.", ratioOnly, {
+      source: "one two",
+      allowSourceDependentHedges: true,
+      ratio: { minWords: 25, min: 0.7, max: 2.5 },
+    });
+    expect(ratioOnly).toEqual([]);
   });
 
   test("stripFarneworthWikitext preserves 1775 {{SIC}} spellings, joins cross-page hws/hwe, and counts primary refs", () => {
@@ -199,15 +214,20 @@ describe("audit-translations helpers", () => {
     );
     expect(unclosedQuote.errors.some((e) => e.includes("unclosed “"))).toBe(true);
 
-    const malformedAndRefs = auditMarkdownTranslation(
-      "# Bad title\n\n## 1\n\nStraight 'apostrophe' and delve[1].\n\n> [2] Unused note.\n",
+    const malformed = auditMarkdownTranslation("# Bad title\n\n## 1\n\nClean.\n", "bad.en.md");
+    expect(malformed.errors.some((e) => e.includes("malformed heading"))).toBe(true);
+
+    const emptyNote = auditMarkdownTranslation("## 1\n\nClean.\n\n>\n", "bad.en.md");
+    expect(emptyNote.errors.some((e) => e.includes("empty note line"))).toBe(true);
+
+    const proseAndRefs = auditMarkdownTranslation(
+      "## 1\n\nStraight 'apostrophe' and delve[1].\n\n> [2] Unused note.\n",
       "bad.en.md",
     );
-    expect(malformedAndRefs.errors.some((e) => e.includes("malformed heading"))).toBe(true);
-    expect(malformedAndRefs.errors.some((e) => e.includes("straight ASCII apostrophe"))).toBe(true);
-    expect(malformedAndRefs.errors.some((e) => e.includes('marker "delve"'))).toBe(true);
-    expect(malformedAndRefs.errors.some((e) => e.includes("dangling note reference [1]"))).toBe(true);
-    expect(malformedAndRefs.errors.some((e) => e.includes("unused note definition [2]"))).toBe(true);
+    expect(proseAndRefs.errors.some((e) => e.includes("straight ASCII apostrophe"))).toBe(true);
+    expect(proseAndRefs.errors.some((e) => e.includes('marker "delve"'))).toBe(true);
+    expect(proseAndRefs.errors.some((e) => e.includes("dangling note reference [1]"))).toBe(true);
+    expect(proseAndRefs.errors.some((e) => e.includes("unused note definition [2]"))).toBe(true);
   });
 
   test("auditFrenchHistory and auditZhanguoce honor strictCache and never report unqualified pass when cache is absent", () => {
