@@ -17,7 +17,7 @@ import { esc } from "../render";
 import { decorateOpeningInitial, noDivider, renderExplicitHtml } from "./helpers";
 import type { EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
-const HISTORY_COLS = new Set(["herodotus", "thucydides", "xenophon", "plutarch"]);
+const HISTORY_COLS = new Set(["herodotus", "thucydides", "xenophon", "diodorus", "strabo", "philo", "josephus", "plutarch"]);
 const STOA_COLS = new Set(["plato", "aristotle", "epictetus", "marcus"]);
 
 const PLATES = {
@@ -149,6 +149,10 @@ function resolveGreekSection(col?: string, slug?: string): "archaic" | "history"
     || slug?.startsWith("thucydides")
     || slug?.startsWith("hellenica")
     || slug?.startsWith("anabasis")
+    || slug?.startsWith("library-")
+    || slug?.startsWith("geography-")
+    || slug?.startsWith("against-flaccus")
+    || slug?.startsWith("against-apion")
     || slug?.startsWith("plutarch")
   ) return "history";
   if (col && col !== "index") return "archaic";
@@ -176,7 +180,10 @@ let cssPromise: Promise<unknown> | undefined;
 export const greekEdition: EditionVisuals = {
   theme: "greek",
   sectionAttr: "realm",
-  loadCss: () => (cssPromise ??= import("../manuscript-greek.css")),
+  loadCss: () => (cssPromise ??= import("../manuscript-greek.css").catch((err) => {
+    cssPromise = undefined;
+    throw err;
+  })),
   resolveSection: resolveGreekSection,
   plateForWork: greekPlateForWork,
   plateForCollection: (col) => greekPlateForWork(col, col),

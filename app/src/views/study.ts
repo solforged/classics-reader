@@ -54,6 +54,19 @@ function translationAttrsForWork(home: ReaderHomeData | undefined, workSlug: str
   return `${lang ? ` lang="${esc(lang)}"` : ""}${rtl ? ' dir="rtl" style="font-style:normal"' : ""}`;
 }
 
+/** Suppresses study keyboard shortcuts while modals, topbar popovers, or active interactive controls hold focus. */
+function studyShortcutBlocked(e: KeyboardEvent): boolean {
+  if (e.metaKey || e.ctrlKey || e.altKey) return true;
+  if (document.getElementById("cr-palette-modal") || document.getElementById("cr-storage-modal")) return true;
+  if (document.querySelector(".tb-pop:not([hidden])")) return true;
+  const t = e.target;
+  if (!(t instanceof HTMLElement)) return false;
+  if (t.isContentEditable) return true;
+  if ((t instanceof HTMLButtonElement || t instanceof HTMLInputElement) && t.disabled) return false;
+  const tag = t.tagName;
+  return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "BUTTON" || tag === "A" || tag === "SUMMARY";
+}
+
 export async function renderStudyRoom(
   host: ViewHost,
   readerId: string,
@@ -62,13 +75,20 @@ export async function renderStudyRoom(
 ): Promise<() => void> {
   const { root } = host;
   const packId = packIdForReader(readerId);
-  const home = await db.call("getReaderHome", { readerId, packId });
+  const [home, inventory] = await Promise.all([
+    db.call("getReaderHome", { readerId, packId }),
+    db.call("getGrammarInventory", { readerId }),
+  ]);
   const pack = await loadLanguagePack(packId || home.langCode);
+  const hasParsing = inventory.length > 0;
   const hasParadigms = Boolean(pack.tables);
 
-  const validTabs: StudyTab[] = hasParadigms
-    ? ["passages", "parsing", "paradigms", "review"]
-    : ["passages", "parsing", "review"];
+  const validTabs: StudyTab[] = [
+    "passages",
+    ...(hasParsing ? (["parsing"] as const) : []),
+    ...(hasParadigms ? (["paradigms"] as const) : []),
+    "review",
+  ];
   let activeTab: StudyTab = validTabs.includes(initialTab as StudyTab) ? (initialTab as StudyTab) : "passages";
   let tabCleanup: (() => void) | null = null;
 
@@ -124,26 +144,29 @@ export async function renderStudyRoom(
 
   const switchTab = async (tab: StudyTab) => {
     const seq = ++tabSeq;
+    const isActive = () => !unmounted && seq === tabSeq;
     tabCleanup?.();
     tabCleanup = null;
     activeTab = tab;
     document.querySelectorAll<HTMLButtonElement>("#study-tabs [data-tab]").forEach((b) => {
       b.setAttribute("aria-selected", String(b.dataset.tab === tab));
     });
-    const newHash = `#/${encodeURIComponent(readerId)}/study?tab=${tab}`;
+    const qs = new URLSearchParams({ tab });
+    if (tab === "parsing") for (const g of initialGrammar) qs.append("g", g);
+    const newHash = `#/${encodeURIComponent(readerId)}/study?${qs}`;
     if (location.hash !== newHash) history.replaceState(null, "", newHash);
 
     let nextCleanup: (() => void) | null = null;
     if (tab === "passages") {
-      await renderPassagesTab(pane, readerId, packId, home, pack);
+      await renderPassagesTab(pane, readerId, packId, home, pack, isActive);
     } else if (tab === "parsing") {
-      nextCleanup = await renderParsingTab(pane, readerId, home, pack, initialGrammar);
+      nextCleanup = await renderParsingTab(pane, readerId, home, pack, initialGrammar, isActive);
     } else if (tab === "paradigms") {
-      nextCleanup = await renderParadigmsTab(pane, readerId, packId, pack);
+      nextCleanup = await renderParadigmsTab(pane, readerId, packId, pack, isActive);
     } else {
-      nextCleanup = await renderReviewPane(pane, { lang: home.langCode, home });
+      nextCleanup = await renderReviewPane(pane, { lang: home.langCode, home, isActive });
     }
-    if (unmounted || seq !== tabSeq) {
+    if (!isActive()) {
       nextCleanup?.();
       return;
     }
@@ -175,8 +198,10 @@ async function renderPassagesTab(
   packId: string,
   home: ReaderHomeData,
   pack: LanguagePack,
+  isActive: () => boolean,
 ): Promise<void> {
   const coverage = await db.call("getWorkCoverage", { readerId });
+  if (!isActive()) return;
   let selectedWork = "";
 
   const workCoverage = (c: (typeof coverage)[number], cite?: string) => {
@@ -244,7 +269,9 @@ async function renderPassagesTab(
   }, { once: true });
 
   const listEl = pane.querySelector<HTMLElement>("#ps-list")!;
+  let loadSeq = 0;
   const loadPassages = async () => {
+    const mySeq = ++loadSeq;
     listEl.innerHTML = `<p class="muted">Ranking passages…</p>`;
     const hits = await db.call("getStudyPassages", {
       readerId,
@@ -252,6 +279,7 @@ async function renderPassagesTab(
       workSlug: selectedWork || undefined,
       limit: 25,
     });
+    if (!isActive() || mySeq !== loadSeq) return;
     if (!hits.length) {
       listEl.innerHTML = `<p class="muted">No passages found.</p>`;
       return;
@@ -299,6 +327,7 @@ async function renderParsingTab(
   pack: LanguagePack,
   /** Features from a form search (`?g=`), drilled together. */
   searchedGrammar: readonly string[],
+  isActive: () => boolean,
 ): Promise<() => void> {
   let workSlug = "";
   let uposFilter = "";
@@ -306,6 +335,7 @@ async function renderParsingTab(
   /** "" any form, "@learning" every feature being learned, "@search" the searched features together, else one key. */
   let grammarFilter = searchedGrammar.length ? "@search" : "";
   const grammarStatuses = await db.call("getGrammarStatuses", { lang: home.langCode });
+  if (!isActive()) return () => {};
   const learningKeys = learningGrammarKeys(grammarStatuses);
   const trackedKeys = Object.keys(grammarStatuses)
     .sort((a, b) => Number(grammarStatuses[b] === VOCAB_LEARNING) - Number(grammarStatuses[a] === VOCAB_LEARNING));
@@ -445,7 +475,9 @@ async function renderParsingTab(
     renderCurrent();
   };
 
+  let loadSeq = 0;
   const loadSet = async () => {
+    const mySeq = ++loadSeq;
     stage.innerHTML = `<p class="muted">Preparing parsing set…</p>`;
     const raw = await db.call("getMorphDrills", {
       readerId,
@@ -458,6 +490,7 @@ async function renderParsingTab(
       grammarAll: grammarFilter === "@search",
       limit: 10,
     });
+    if (!isActive() || mySeq !== loadSeq) return;
     const labelOf = (ud: string) => pack.describeMorph(ud).form;
     items = [];
     for (const item of raw.items) {
@@ -497,8 +530,7 @@ async function renderParsingTab(
   pane.querySelector("#md-new")?.addEventListener("click", () => void loadSet());
 
   const onKey = (e: KeyboardEvent) => {
-    if (document.getElementById("cr-palette-modal") || document.getElementById("cr-storage-modal")) return;
-    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return;
+    if (studyShortcutBlocked(e)) return;
     if (!answered && e.key >= "1" && e.key <= "4") {
       const btn = stage.querySelector<HTMLButtonElement>(`#md-choices .choice-btn[data-ci="${Number(e.key) - 1}"]`);
       if (btn && !btn.disabled) {
@@ -523,6 +555,7 @@ async function renderParadigmsTab(
   readerId: string,
   packId: string,
   pack: LanguagePack,
+  isActive: () => boolean,
 ): Promise<() => void> {
   let vocabFocus: "all" | "learning" | "known" | "frequent" = "all";
   let kindFilter = "";
@@ -612,12 +645,13 @@ async function renderParadigmsTab(
           </ul>`}
       <div id="pd-fb"></div>`;
 
-    // Blank out the target cell in the rendered paradigm table until answered.
+    // Blank out the target cell in the rendered paradigm table until answered (clearing its hover title spoiler).
     const tableWrap = stage.querySelector<HTMLElement>("#pd-table-wrap")!;
-    const blankedCells: { el: HTMLElement; original: string }[] = [];
+    const blankedCells: { el: HTMLElement; original: string; title: string }[] = [];
     tableWrap.querySelectorAll<HTMLElement>(".para-cell.is-current").forEach((cellEl) => {
-      blankedCells.push({ el: cellEl, original: cellEl.innerHTML });
+      blankedCells.push({ el: cellEl, original: cellEl.innerHTML, title: cellEl.title });
       cellEl.classList.add("is-cloze-blank");
+      cellEl.removeAttribute("title");
       cellEl.innerHTML = "_____";
     });
 
@@ -629,6 +663,7 @@ async function renderParadigmsTab(
       for (const b of blankedCells) {
         b.el.classList.remove("is-cloze-blank");
         b.el.innerHTML = b.original;
+        if (b.title) b.el.title = b.title;
       }
       const fb = stage.querySelector<HTMLElement>("#pd-fb")!;
       fb.innerHTML = `<div class="wb-feedback">
@@ -639,6 +674,7 @@ async function renderParadigmsTab(
         <button class="rule-btn primary" type="button" id="pd-next">${idx + 1 < flatPrompts.length ? "Next →" : "Finish"}</button>
       </div>`;
       fb.querySelector("#pd-next")?.addEventListener("click", next);
+      applyDisplayScript(fb, readerId, pack);
     };
 
     const formEl = stage.querySelector<HTMLFormElement>("#pd-form");
@@ -668,6 +704,7 @@ async function renderParadigmsTab(
         revealResult(ok, form);
       });
     });
+    applyDisplayScript(stage, readerId, pack);
     if (!showChoices) inputEl?.focus();
   };
 
@@ -678,7 +715,9 @@ async function renderParadigmsTab(
     renderCurrent();
   };
 
+  let loadSeq = 0;
   const loadSet = async () => {
+    const mySeq = ++loadSeq;
     stage.innerHTML = `<p class="muted">Preparing inflection set…</p>`;
     drills = await db.call("getParadigmDrills", {
       readerId,
@@ -688,6 +727,7 @@ async function renderParadigmsTab(
       cellsPerParadigm: 2,
       limit: 6,
     });
+    if (!isActive() || mySeq !== loadSeq) return;
     flatPrompts = drills.flatMap((item) => item.targets.map((_, targetIdx) => ({ item, targetIdx })));
     idx = 0;
     score = 0;
@@ -707,7 +747,7 @@ async function renderParadigmsTab(
   pane.querySelector("#pd-new")?.addEventListener("click", () => void loadSet());
 
   const onKey = (e: KeyboardEvent) => {
-    if (document.getElementById("cr-palette-modal") || document.getElementById("cr-storage-modal")) return;
+    if (studyShortcutBlocked(e)) return;
     if (answered && e.key === "Enter") {
       e.preventDefault();
       next();
@@ -758,7 +798,11 @@ async function renderParadigmsTab(
 // ---------------------------------------------------------------------------------------------------------------
 // Tab 4 & Standalone Global Route: Contextual FSRS Review
 
-async function renderReviewPane(pane: HTMLElement, options: { lang?: string; home?: ReaderHomeData }): Promise<() => void> {
+async function renderReviewPane(
+  pane: HTMLElement,
+  options: { lang?: string; home?: ReaderHomeData; isActive?: () => boolean },
+): Promise<() => void> {
+  const isActive = options.isActive ?? (() => true);
   let queue: DueReviewItem[] = [];
   let totalSaved = 0;
   let practiceAll = false;
@@ -769,14 +813,17 @@ async function renderReviewPane(pane: HTMLElement, options: { lang?: string; hom
   let reviewedIds = new Set<number>();
   let renderSeq = 0;
   let unmounted = false;
+  /** True once the pane is torn down, its tab was switched away, or a newer render superseded `seq`. */
+  const stale = (seq: number) => unmounted || !isActive() || seq !== renderSeq;
 
   const notifyReviewUpdated = () => {
     window.dispatchEvent(new Event("glossa:review-updated"));
   };
 
   const loadQueue = async (includeAll: boolean) => {
+    const seq = ++renderSeq;
     const res = await db.call("getDueReviews", { lang: options.lang, limit: REVIEW_BATCH_LIMIT, includeAll });
-    if (unmounted) return;
+    if (stale(seq)) return;
     practiceAll = includeAll;
     queue = res.items;
     totalSaved = res.totalSaved;
@@ -806,7 +853,7 @@ async function renderReviewPane(pane: HTMLElement, options: { lang?: string; hom
       let remainingDue = 0;
       if (!practiceAll) {
         const check = await db.call("getDueReviews", { lang: options.lang, limit: 1, includeAll: false });
-        if (unmounted || seq !== renderSeq) return;
+        if (stale(seq)) return;
         remainingDue = check.dueCount;
         totalSaved = check.totalSaved;
       }
@@ -837,7 +884,7 @@ async function renderReviewPane(pane: HTMLElement, options: { lang?: string; hom
 
     const item = queue[idx]!;
     const pack = await loadLanguagePack(item.packId || item.langCode);
-    if (unmounted || seq !== renderSeq) return;
+    if (stale(seq)) return;
     const morphLabel = item.card.morphUd ? pack.describeMorph(item.card.morphUd) : null;
     const readHref = `#/${encodeURIComponent(item.card.corpusId)}/read/${encodeURIComponent(item.card.workSlug)}?cite=${encodeURIComponent(item.card.cite)}&w=${encodeURIComponent(item.excerpt.match)}`;
     const lemmaHtml = item.lemmaId !== null
@@ -937,6 +984,8 @@ async function renderReviewPane(pane: HTMLElement, options: { lang?: string; hom
         trExpanded = false;
         toast("Card removed");
         void renderCard();
+      } catch (err) {
+        toast(`Could not remove card: ${err instanceof Error ? err.message : String(err)}`);
       } finally {
         ratingInFlight = false;
       }
@@ -990,8 +1039,7 @@ async function renderReviewPane(pane: HTMLElement, options: { lang?: string; hom
   };
 
   const onKey = (e: KeyboardEvent) => {
-    if (document.getElementById("cr-palette-modal") || document.getElementById("cr-storage-modal")) return;
-    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+    if (studyShortcutBlocked(e)) return;
     if (!revealed && (e.key === " " || e.key === "Enter")) {
       const btn = pane.querySelector<HTMLButtonElement>("#rv-reveal");
       if (btn) {
@@ -1030,9 +1078,11 @@ export async function renderGlobalReview(host: ViewHost): Promise<() => void> {
     <div id="global-review-pane"></div>
   </main>`);
 
+  let unmounted = false;
   const unwireBar = wireTopbar({});
-  const unwirePane = await renderReviewPane(document.getElementById("global-review-pane")!, {});
+  const unwirePane = await renderReviewPane(document.getElementById("global-review-pane")!, { isActive: () => !unmounted });
   return () => {
+    unmounted = true;
     unwirePane();
     unwireBar();
   };

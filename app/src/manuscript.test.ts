@@ -267,6 +267,11 @@ describe("edition section, plate, and historical figure resolvers", () => {
     const { greekEdition } = await import("./manuscript/greek");
     expect(greekEdition.resolveSection("homer", "iliad-1")).toBe("archaic");
     expect(greekEdition.resolveSection("thucydides", "thucydides-1")).toBe("history");
+    expect(greekEdition.resolveSection("diodorus", "library-1")).toBe("history");
+    expect(greekEdition.resolveSection("strabo", "geography-17-1")).toBe("history");
+    expect(greekEdition.resolveSection("philo", "against-flaccus")).toBe("history");
+    expect(greekEdition.resolveSection("josephus", "against-apion-1")).toBe("history");
+    expect(greekEdition.resolveSection(undefined, "against-apion-1")).toBe("history");
     expect(greekEdition.resolveSection("aristotle", "politics-1")).toBe("stoa");
     expect(greekEdition.resolveSection("aristotle", "metaphysics-1")).toBe("stoa");
     expect(greekEdition.resolveSection("aristotle", "poetics")).toBe("stoa");
