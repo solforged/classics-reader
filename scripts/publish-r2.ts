@@ -19,6 +19,7 @@
 //   PACKS_URL             optional public base URL printed on completion
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { parseArgs } from "node:util";
 import type { CatalogReader, PackCatalog } from "../src/lib/pack-codec";
 import { retryAfterMs } from "./core/fetch";
 import { ROOT } from "./core/outputs";
@@ -380,50 +381,29 @@ export function r2ConfigFromEnv(env: Record<string, string | undefined> = proces
   return { bucket, endpoint, accessKeyId, secretAccessKey, prefix: env.R2_PREFIX?.trim() ?? "" };
 }
 
-export interface PublishR2CliOptions {
-  packsDir: string;
-  dryRun: boolean;
-  prune: boolean;
-  allowCatalogRemovals: boolean;
-}
-
 /** Parses `scripts/publish-r2.ts` CLI flags, failing fast on unknown flags or valueless `--dir`. */
-export function parsePublishR2Args(
-  argv: readonly string[],
-  defaultDir = join(ROOT, "dist", "packs"),
-): PublishR2CliOptions {
-  let dryRun = false;
-  let prune = false;
-  let allowCatalogRemovals = false;
-  let packsDir: string | undefined;
-
-  for (let i = 0; i < argv.length; i++) {
-    const arg = argv[i]!;
-    if (arg === "--dry-run") {
-      dryRun = true;
-    } else if (arg === "--prune") {
-      prune = true;
-    } else if (arg === "--allow-catalog-removals") {
-      allowCatalogRemovals = true;
-    } else if (arg === "--dir") {
-      if (packsDir !== undefined) throw new Error("Duplicate --dir flag.");
-      const value = argv[++i];
-      if (!value || value.startsWith("-")) {
-        throw new Error("--dir requires a directory path.");
-      }
-      packsDir = value;
-    } else {
-      throw new Error(
-        `Unknown argument "${arg}". Allowed flags: --dry-run, --prune, --dir <path>, --allow-catalog-removals`,
-      );
-    }
+export function parsePublishR2Args(argv: readonly string[], defaultDir = join(ROOT, "dist", "packs")) {
+  const { values } = parseArgs({
+    args: [...argv],
+    strict: true,
+    allowPositionals: false,
+    options: {
+      "dry-run": { type: "boolean", default: false },
+      prune: { type: "boolean", default: false },
+      "allow-catalog-removals": { type: "boolean", default: false },
+      dir: { type: "string", multiple: true },
+    },
+  });
+  if (values.dir && values.dir.length > 1) throw new Error("Duplicate --dir flag.");
+  const packsDir = values.dir?.[0];
+  if (packsDir !== undefined && (!packsDir || packsDir.startsWith("-"))) {
+    throw new Error("--dir requires a directory path.");
   }
-
   return {
     packsDir: packsDir ?? defaultDir,
-    dryRun,
-    prune,
-    allowCatalogRemovals,
+    dryRun: values["dry-run"],
+    prune: values.prune,
+    allowCatalogRemovals: values["allow-catalog-removals"],
   };
 }
 

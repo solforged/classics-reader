@@ -6,7 +6,7 @@ import { exists, mkdir, rename, rm } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { READERS } from "../../src/sites/registry";
 import { formatEntries, scanKaikki, sortEntries } from "./kaikki";
-import { ROOT } from "./outputs";
+import { ROOT, writeFileAtomic } from "./outputs";
 import { sha256 } from "./pins";
 import { zipMember } from "./zip";
 
@@ -125,8 +125,6 @@ export function retryAfterMs(header: string | null, defaultMs = 10_000, maxMs = 
   return fallback;
 }
 
-const partPath = (dest: string): string => `${dest}.${process.pid}.${crypto.randomUUID()}.part`;
-
 /** When the next request to a host may start. */
 const nextStart = new Map<string, number>();
 
@@ -224,7 +222,7 @@ export async function* stream(url: string, options: RequestOptions & { sha?: str
  * and does not match). Returns the size.
  */
 export async function downloadToFile(dest: string, url: string, options: RequestOptions & { sha?: string }): Promise<number> {
-  const part = partPath(dest);
+  const part = `${dest}.${process.pid}.${crypto.randomUUID()}.part`;
   await mkdir(dirname(dest), { recursive: true });
   const out = Bun.file(part).writer();
   let size = 0;
@@ -284,15 +282,7 @@ export async function fetchPinned(spec: PinnedSources, force: boolean): Promise<
       mirrors: typeof mirrors === "function" ? mirrors(url) : mirrors?.[rel],
       pinnedPart: spec.pinnedPart && ((part) => spec.pinnedPart!(rel, part)),
     }, archives);
-    await mkdir(dirname(dest), { recursive: true });
-    const part = partPath(dest);
-    try {
-      await Bun.write(part, bytes);
-      await rename(part, dest);
-    } catch (error) {
-      await rm(part, { force: true });
-      throw error;
-    }
+    await writeFileAtomic(dest, bytes);
     done.fetched++;
     if (!quiet) console.log(`fetched ${reader}/${rel} (${bytes.length.toLocaleString()} bytes)`);
   };

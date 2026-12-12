@@ -3,13 +3,26 @@
 //   data/lexicon.json        lemma frequencies
 //   public/lex/<shard>.json  dictionary records (src/lib/dict.ts)
 //   public/para/<shard>.json inflection tables (src/lib/paradigm.ts)
-import { mkdir, rm } from "node:fs/promises";
-import { join } from "node:path";
+import { mkdir, rename, rm } from "node:fs/promises";
+import { dirname, join } from "node:path";
 import { parseMorph } from "../../src/lib/morph";
 import type { SideSpec } from "../../src/sites/types";
 import { sourceUnits, type Analysis, type LemmaStat, type Row, type Work } from "./types";
 
 export const ROOT = join(import.meta.dir, "..", "..");
+
+/** Writes `data` to a sibling `.part` file and renames it into place so interrupted writes never leave partial files. */
+export async function writeFileAtomic(dest: string, data: Uint8Array | string): Promise<void> {
+  await mkdir(dirname(dest), { recursive: true });
+  const part = `${dest}.${process.pid}.${crypto.randomUUID()}.part`;
+  try {
+    await Bun.write(part, data);
+    await rename(part, dest);
+  } catch (error) {
+    await rm(part, { force: true });
+    throw error;
+  }
+}
 
 export class Outputs {
   private readonly root: string;

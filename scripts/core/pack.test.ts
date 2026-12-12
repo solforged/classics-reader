@@ -326,18 +326,13 @@ describe("dictionary and paradigm splitting & merging", () => {
     expect(merged.get("amore")!.entries.wikt).toHaveLength(1);
   });
 
-  test("keeps both senses of a shared headword in deterministic order regardless of reader order", () => {
+  test("keeps distinct senses of a shared headword and orders lowercase headwords before capitalized ones", () => {
     const hit = (gloss: string) => new Map<string, DictHit>([["ordo", { entries: {
       latin: [{ head: "ordo", sections: [{ senses: [{ gloss }] }] }],
     } }]]);
-    const results: DictHit[] = [];
-    for (const senses of [["rank", "order"], ["order", "rank"]]) {
-      const merged = new Map<string, DictHit>();
-      for (const gloss of [...senses, ...senses]) mergeDictRecords(merged, hit(gloss));
-      results.push(merged.get("ordo")!);
-      expect(merged.get("ordo")!.entries.latin!.map(a => a.sections[0]!.senses![0]!.gloss)).toEqual(["order", "rank"]);
-    }
-    expect(results[0]).toEqual(results[1]);
+    const merged = new Map<string, DictHit>();
+    for (const gloss of ["rank", "order", "rank", "order"]) mergeDictRecords(merged, hit(gloss));
+    expect(merged.get("ordo")!.entries.latin!.map((a) => a.sections[0]!.senses![0]!.gloss)).toEqual(["rank", "order"]);
 
     // Common lowercase headword always stays before capitalized proper noun regardless of merge order.
     const common = new Map<string, DictHit>([["правда", { entries: { wikt: [{ head: "правда", sections: [{ senses: [{ gloss: "truth" }] }] }] } }]]);
@@ -352,7 +347,7 @@ describe("dictionary and paradigm splitting & merging", () => {
     expect(ab.get("правда")).toEqual(ba.get("правда"));
   });
 
-  test("merges paradigms losslessly across sources, extra cells, and variant forms in either order", () => {
+  test("merges paradigms losslessly across sources, extra cells, and variant forms", () => {
     const wiktDante: Paradigm = {
       lemma: "patire",
       kind: "verb",
@@ -384,36 +379,28 @@ describe("dictionary and paradigm splitting & merging", () => {
       source: "wiktionary",
     };
 
-    const mergedSnapshots: Record<string, Paradigm[]>[] = [];
-    for (const [first, second] of [
-      [
-        new Map<string, Paradigm[]>([["patire", [wiktDante]], ["caesar", [edOnly]]]),
-        new Map<string, Paradigm[]>([["patire", [wiktMach]], ["caesar", [wiktFull]]]),
-      ],
-      [
-        new Map<string, Paradigm[]>([["patire", [wiktMach]], ["caesar", [wiktFull]]]),
-        new Map<string, Paradigm[]>([["patire", [wiktDante]], ["caesar", [edOnly]]]),
-      ],
-    ] as const) {
-      const merged = new Map<string, Paradigm[]>();
-      mergeParadigmRecords(merged, first);
-      mergeParadigmRecords(merged, second);
+    const merged = new Map<string, Paradigm[]>();
+    mergeParadigmRecords(merged, new Map([["patire", [wiktDante]], ["caesar", [edOnly]]]));
+    mergeParadigmRecords(merged, new Map([["patire", [wiktMach]], ["caesar", [wiktFull]]]));
 
-      const patire = merged.get("patire")![0]!;
-      expect(patire.attested["|inf"]!.patire).toBe(8);
-      expect(patire.cells["|ppres"]).toEqual(["patente"]);
-      expect(patire.cells["|p"]).toEqual(["moti", "moto"]);
-      expect(patire.label).toBe("3rd conjugation");
+    const patire = merged.get("patire")![0]!;
+    expect(patire.attested["|inf"]!.patire).toBe(8);
+    expect(patire.cells["|ppres"]).toEqual(["patente"]);
+    expect(patire.cells["|p"]).toEqual(["moto", "moti"]);
+    expect(patire.label).toBe("3rd conjugation");
 
-      const caesar = merged.get("caesar")![0]!;
-      expect(caesar.source).toBe("wiktionary");
-      expect(caesar.label).toBe("3rd declension");
-      expect(caesar.cells["Gen.Sing"]).toEqual(["Caesaris"]);
-      expect(caesar.attested["Nom.Sing"]!.Caesar).toBe(2);
-      expect(caesar.attested["Gen.Sing"]!.Caesaris).toBe(4);
-      mergedSnapshots.push(Object.fromEntries([...merged.entries()].sort()));
-    }
-    expect(mergedSnapshots[0]).toEqual(mergedSnapshots[1]);
+    // Promoting edition -> wiktionary produces the same record in either merge order.
+    const reversed = new Map<string, Paradigm[]>();
+    mergeParadigmRecords(reversed, new Map([["caesar", [wiktFull]]]));
+    mergeParadigmRecords(reversed, new Map([["caesar", [edOnly]]]));
+
+    const caesar = merged.get("caesar")![0]!;
+    expect(caesar.source).toBe("wiktionary");
+    expect(caesar.label).toBe("3rd declension");
+    expect(caesar.cells["Gen.Sing"]).toEqual(["Caesaris"]);
+    expect(caesar.attested["Nom.Sing"]!.Caesar).toBe(2);
+    expect(caesar.attested["Gen.Sing"]!.Caesaris).toBe(4);
+    expect(merged.get("caesar")).toEqual(reversed.get("caesar"));
   });
 
   test("preserves primary-first paradigm form order and sorts attested forms by descending frequency", () => {
@@ -431,11 +418,11 @@ describe("dictionary and paradigm splitting & merging", () => {
     expect(single.get("il")![0]!.cells["|mp"]).toEqual(["i", "gli"]);
     expect(Object.keys(single.get("il")![0]!.attested["|mp"]!)).toEqual(["i", "gli", "li"]);
 
-    // Merging with an edition variant preserves Wiktionary's primary-first forms and appends extras sorted in either order.
+    // Merging with an edition variant preserves Wiktionary's primary-first forms in either order.
     const edIl: Paradigm = {
       lemma: "il",
       kind: "det",
-      cells: { "|mp": ["z-variant", "a-variant"] },
+      cells: { "|mp": ["z-variant", "a-variant", "i"] },
       attested: { "|mp": { li: 5, gli: 5 } },
       source: "edition",
     };
@@ -447,11 +434,11 @@ describe("dictionary and paradigm splitting & merging", () => {
     mergeParadigmRecords(m2, new Map([["il", [wiktIl]]]));
 
     expect(m1.get("il")).toEqual(m2.get("il"));
-    expect(m1.get("il")![0]!.cells["|mp"]).toEqual(["i", "gli", "a-variant", "z-variant"]);
+    expect(m1.get("il")![0]!.cells["|mp"]).toEqual(["i", "gli", "z-variant", "a-variant"]);
     expect(Object.keys(m1.get("il")![0]!.attested["|mp"]!)).toEqual(["i", "gli", "li"]);
     expect(m1.get("il")![0]!.attested["|mp"]).toEqual({ i: 10, gli: 7, li: 7 });
 
-    // Same-tier merge where one reader has the richer list preserves its primary order in either merge order.
+    // Same-tier merge preserves primary-first order and deduplicates incoming forms in order.
     const wiktShort: Paradigm = {
       lemma: "il",
       kind: "det",
@@ -462,11 +449,6 @@ describe("dictionary and paradigm splitting & merging", () => {
     const p1 = new Map<string, Paradigm[]>();
     mergeParadigmRecords(p1, new Map([["il", [wiktIl]]]));
     mergeParadigmRecords(p1, new Map([["il", [wiktShort]]]));
-    const p2 = new Map<string, Paradigm[]>();
-    mergeParadigmRecords(p2, new Map([["il", [wiktShort]]]));
-    mergeParadigmRecords(p2, new Map([["il", [wiktIl]]]));
-
-    expect(p1.get("il")).toEqual(p2.get("il"));
     expect(p1.get("il")![0]!.cells["|ms"]).toEqual(["il", "lo", "l'", "el"]);
   });
 });

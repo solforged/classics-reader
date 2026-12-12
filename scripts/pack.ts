@@ -15,6 +15,7 @@ import { existsSync } from "node:fs";
 import { mkdir, readdir, rm } from "node:fs/promises";
 import { availableParallelism } from "node:os";
 import { join } from "node:path";
+import { parseArgs } from "node:util";
 import type { LanguagePack } from "../src/lang/types";
 import type { DictHit } from "../src/lib/dict";
 import { hydrateCatalogWorks, type PackCatalog } from "../src/lib/pack-codec";
@@ -67,53 +68,30 @@ const compressConcurrency = Math.max(
 );
 const limitCompress = createLimiter(compressConcurrency);
 
-export interface PackCliOptions {
-  writeDb: boolean;
-  includeFts: boolean;
-  allowPartial: boolean;
-  outDir: string;
-  requested: string[];
-}
-
 /** Parses `scripts/pack.ts` CLI flags, failing fast on unknown flags or valueless `--out`. */
-export function parsePackArgs(
-  argv: readonly string[],
-  defaultOutDir = join(ROOT, "dist", "packs"),
-): PackCliOptions {
-  let writeDb = false;
-  let includeFts = true;
-  let allowPartial = false;
-  let outDir: string | undefined;
-  const requested: string[] = [];
-
-  for (let i = 0; i < argv.length; i++) {
-    const arg = argv[i]!;
-    if (arg === "--write-db") {
-      writeDb = true;
-    } else if (arg === "--no-fts") {
-      includeFts = false;
-    } else if (arg === "--allow-partial") {
-      allowPartial = true;
-    } else if (arg === "--out") {
-      if (outDir !== undefined) throw new Error("Duplicate --out flag.");
-      const value = argv[++i];
-      if (!value || value.startsWith("-")) {
-        throw new Error("--out requires a directory path.");
-      }
-      outDir = value;
-    } else if (arg.startsWith("-")) {
-      throw new Error(`Unknown flag "${arg}". Allowed flags: --write-db, --no-fts, --allow-partial, --out <dir>`);
-    } else {
-      requested.push(arg);
-    }
+export function parsePackArgs(argv: readonly string[], defaultOutDir = join(ROOT, "dist", "packs")) {
+  const { values, positionals } = parseArgs({
+    args: [...argv],
+    strict: true,
+    allowPositionals: true,
+    options: {
+      "write-db": { type: "boolean", default: false },
+      "no-fts": { type: "boolean", default: false },
+      "allow-partial": { type: "boolean", default: false },
+      out: { type: "string", multiple: true },
+    },
+  });
+  if (values.out && values.out.length > 1) throw new Error("Duplicate --out flag.");
+  const outDir = values.out?.[0];
+  if (outDir !== undefined && (!outDir || outDir.startsWith("-"))) {
+    throw new Error("--out requires a directory path.");
   }
-
   return {
-    writeDb,
-    includeFts,
-    allowPartial,
+    writeDb: values["write-db"],
+    includeFts: !values["no-fts"],
+    allowPartial: values["allow-partial"],
     outDir: outDir ?? defaultOutDir,
-    requested,
+    requested: positionals,
   };
 }
 
@@ -170,7 +148,8 @@ async function runPack(argv: readonly string[]): Promise<void> {
         throw new Error(`unknown reader "${id}"; expected one of ${allIds.join(", ")}`);
       }
     }
-    targets = requested as ReaderId[];
+    const wanted = new Set(requested);
+    targets = allIds.filter((id) => wanted.has(id));
   } else {
     targets = allIds.filter((id) => existsSync(join(ROOT, "generated", id, "data", "lexicon.json")));
     if (!targets.length) {

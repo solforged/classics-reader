@@ -48,6 +48,7 @@ import {
 } from "../../src/lib/pack-wire";
 import type { Paradigm } from "../../src/lib/paradigm";
 import type { ReaderSite } from "../../src/sites/types";
+import { writeFileAtomic } from "./outputs";
 import { sourceUnits, textUnits, type Analysis, type LemmaStat, type Work } from "./types";
 
 export {
@@ -155,36 +156,15 @@ export function splitDictRecords(
 
 const INITIAL_CAPITAL = /^\p{Lu}/u;
 
-function stableJson(value: unknown): string {
-  if (value === null || typeof value !== "object") return JSON.stringify(value);
-  if (Array.isArray(value)) return `[${value.map(stableJson).join(",")}]`;
-  const rec = value as Record<string, unknown>;
-  const keys = Object.keys(rec).filter((k) => rec[k] !== undefined).sort(compareCodePoints);
-  return `{${keys.map((k) => `${JSON.stringify(k)}:${stableJson(rec[k])}`).join(",")}}`;
-}
-
 function compareArticles(a: Article, b: Article): number {
   const capDiff = Number(INITIAL_CAPITAL.test(a.head)) - Number(INITIAL_CAPITAL.test(b.head));
-  if (capDiff !== 0) return capDiff;
-  return compareCodePoints(a.head, b.head) || compareCodePoints(stableJson(a), stableJson(b));
+  return capDiff || compareCodePoints(a.head, b.head);
 }
 
 function sortedRecord<T>(rec: Readonly<Record<string, T>>): Record<string, T> {
   const out: Record<string, T> = {};
   for (const key of Object.keys(rec).sort(compareCodePoints)) out[key] = rec[key]!;
   return out;
-}
-
-function pickMinStr(a: string | undefined, b: string | undefined): string | undefined {
-  if (!a) return b;
-  if (!b) return a;
-  return compareCodePoints(a, b) <= 0 ? a : b;
-}
-
-function pickMinParts(a: readonly string[] | undefined, b: readonly string[] | undefined): string[] | undefined {
-  if (!a?.length) return b?.length ? [...b] : undefined;
-  if (!b?.length) return [...a];
-  return compareCodePoints(a.join("\0"), b.join("\0")) <= 0 ? [...a] : [...b];
 }
 
 function dedupeSortArticles(articles: readonly Article[]): Article[] {
@@ -202,36 +182,6 @@ function sortedAttestedCounts(counts: Readonly<Record<string, number>>): Record<
   );
   for (const [form, count] of entries) out[form] = count;
   return out;
-}
-
-function mergeCellForms(
-  existingForms: readonly string[],
-  incomingForms: readonly string[],
-  preference: "existing" | "incoming" | "peer",
-): string[] {
-  const a = [...new Set(existingForms)];
-  const b = [...new Set(incomingForms)];
-  let base: string[];
-  let other: string[];
-  if (preference === "existing") {
-    base = a;
-    other = b;
-  } else if (preference === "incoming") {
-    base = b;
-    other = a;
-  } else if (a.length !== b.length) {
-    base = a.length > b.length ? a : b;
-    other = a.length > b.length ? b : a;
-  } else if (compareCodePoints(a.join("\0"), b.join("\0")) <= 0) {
-    base = a;
-    other = b;
-  } else {
-    base = b;
-    other = a;
-  }
-  const seen = new Set(base);
-  const extras = other.filter((form) => !seen.has(form)).sort(compareCodePoints);
-  return [...base, ...extras];
 }
 
 function normalizeParadigm(para: Paradigm): Paradigm {
@@ -255,7 +205,7 @@ function normalizeParadigm(para: Paradigm): Paradigm {
   };
 }
 
-/** Keep distinct articles under the same headword in deterministic order regardless of reader merge order. */
+/** Keep distinct articles under the same headword with sorted keys and headwords. */
 export function mergeDictRecords(target: Map<string, DictHit>, incoming: ReadonlyMap<string, DictHit>): void {
   const incomingEntries = [...incoming.entries()].sort(([a], [b]) => compareCodePoints(a, b));
   for (const [key, hit] of incomingEntries) {
@@ -277,33 +227,23 @@ export function mergeDictRecords(target: Map<string, DictHit>, incoming: Readonl
     const mergedEntries: DictHit["entries"] = {};
     const dictIds = [...new Set([...Object.keys(existing.entries), ...Object.keys(hit.entries)])].sort(compareCodePoints);
     for (const dictId of dictIds) {
-      const combined = [...(existing.entries[dictId] ?? []), ...(hit.entries[dictId] ?? [])];
-      mergedEntries[dictId] = dedupeSortArticles(combined);
+      mergedEntries[dictId] = dedupeSortArticles([...(existing.entries[dictId] ?? []), ...(hit.entries[dictId] ?? [])]);
     }
     existing.entries = mergedEntries;
 
-    const via = pickMinStr(existing.via, hit.via);
-    if (via) existing.via = via;
-    const parts = pickMinParts(existing.parts, hit.parts);
-    if (parts) existing.parts = parts;
-    const reading = pickMinStr(existing.reading, hit.reading);
-    if (reading) existing.reading = reading;
-    if (existing.notes || hit.notes) {
-      const noteIds = [...new Set([...Object.keys(existing.notes ?? {}), ...Object.keys(hit.notes ?? {})])].sort(compareCodePoints);
-      const mergedNotes: Record<string, string> = {};
-      for (const id of noteIds) {
-        const val = pickMinStr(existing.notes?.[id], hit.notes?.[id]);
-        if (val !== undefined) mergedNotes[id] = val;
-      }
-      if (Object.keys(mergedNotes).length) existing.notes = mergedNotes;
+    if (!existing.via && hit.via) existing.via = hit.via;
+    if (!existing.parts?.length && hit.parts?.length) existing.parts = [...hit.parts];
+    if (!existing.reading && hit.reading) existing.reading = hit.reading;
+    if (hit.notes && Object.keys(hit.notes).length) {
+      existing.notes = sortedRecord({ ...hit.notes, ...existing.notes });
     }
   }
 }
 
 /**
  * Merges paradigm records from another reader of the same language: prefers non-edition sources
- * (e.g. Wiktionary) over attested-only edition tables, unions and sorts distinct cell forms across readers
- * so extra/variant cells survive deterministically regardless of merge order, and sums attested form counts.
+ * (e.g. Wiktionary) over attested-only edition tables, deduplicates cell forms in primary-first
+ * order across readers, and sums attested form counts sorted by descending frequency.
  */
 export function mergeParadigmRecords(target: Map<string, Paradigm[]>, incoming: ReadonlyMap<string, Paradigm[]>): void {
   const incomingEntries = [...incoming.entries()].sort(([a], [b]) => compareCodePoints(a, b));
@@ -321,12 +261,12 @@ export function mergeParadigmRecords(target: Map<string, Paradigm[]>, incoming: 
         continue;
       }
       const promoteIncoming = match.source === "edition" && para.source !== "edition";
-      const keepExistingSource = match.source !== "edition" && para.source === "edition";
-      const cellPreference = promoteIncoming ? "incoming" : keepExistingSource ? "existing" : "peer";
       const mergedCells: Record<string, string[]> = {};
       const cellKeys = [...new Set([...Object.keys(match.cells), ...Object.keys(para.cells)])].sort(compareCodePoints);
       for (const cell of cellKeys) {
-        mergedCells[cell] = mergeCellForms(match.cells[cell] ?? [], para.cells[cell] ?? [], cellPreference);
+        const base = promoteIncoming ? para.cells[cell] ?? [] : match.cells[cell] ?? [];
+        const extra = promoteIncoming ? match.cells[cell] ?? [] : para.cells[cell] ?? [];
+        mergedCells[cell] = [...new Set([...base, ...extra])];
       }
       match.cells = mergedCells;
 
@@ -334,15 +274,9 @@ export function mergeParadigmRecords(target: Map<string, Paradigm[]>, incoming: 
         match.source = para.source;
         if (para.label !== undefined) match.label = para.label;
         if (para.note !== undefined) match.note = para.note;
-      } else if (keepExistingSource) {
+      } else {
         if (!match.label && para.label) match.label = para.label;
         if (!match.note && para.note) match.note = para.note;
-      } else {
-        match.source = pickMinStr(match.source, para.source)!;
-        const label = pickMinStr(match.label, para.label);
-        if (label !== undefined) match.label = label;
-        const note = pickMinStr(match.note, para.note);
-        if (note !== undefined) match.note = note;
       }
 
       const mergedAttested: Record<string, Record<string, number>> = {};
@@ -1021,18 +955,6 @@ export function buildCorpusWirePack(input: CorpusWireBuildInput): {
       wireBytes: wireBytes.byteLength,
     },
   };
-}
-
-async function writeFileAtomic(dest: string, data: Uint8Array | string): Promise<void> {
-  await mkdir(dirname(dest), { recursive: true });
-  const part = `${dest}.${process.pid}.${crypto.randomUUID()}.part`;
-  try {
-    await Bun.write(part, data);
-    await rename(part, dest);
-  } catch (error) {
-    await rm(part, { force: true });
-    throw error;
-  }
 }
 
 async function buildSqliteAtomic<T>(outPath: string, hydrate: (db: Database) => Promise<T>): Promise<T> {

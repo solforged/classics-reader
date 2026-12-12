@@ -12,7 +12,7 @@
 import { copyFile, exists, mkdir, readdir, rename, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { download, downloadToFile, verifyFile } from "../../../scripts/core/fetch";
-import { ROOT } from "../../../scripts/core/outputs";
+import { ROOT, writeFileAtomic } from "../../../scripts/core/outputs";
 import { sha256 } from "../../../scripts/core/pins";
 import { CACHE, DATA, textData } from "./lib/texts";
 import { CONLLU_SHA, DERIVED, KAIKKI, LANE, TEXT_IDS, TEXTS, UNITS, UNITS_SHA, WIKTIONARY_SHA, type TextId } from "./sources";
@@ -37,50 +37,30 @@ async function fetchText(text: TextId): Promise<void> {
   const { url, sha256: sha, bytes: size, file } = TEXTS[text];
   const bytes = await download(url, { reader: "muqaddimah", sha });
   if (bytes.length !== size) throw new Error(`${url}: ${bytes.length} bytes, expected ${size}`);
-  const dest = join(CACHE, file);
-  const part = `${dest}.${process.pid}.${crypto.randomUUID()}.part`;
-  try {
-    await Bun.write(part, bytes);
-    await rename(part, dest);
-  } catch (error) {
-    await rm(part, { force: true });
-    throw error;
-  }
+  await writeFileAtomic(join(CACHE, file), bytes);
   console.log(`fetched muqaddimah/${file} (${bytes.length.toLocaleString()} bytes)`);
 }
 
-/** The tarball, checked against its pin, unpacked without its top directory into a temp dir and moved atomically. */
+/** The tarball, checked against its pin, unpacked into a temp dir, validated, and swapped into place. */
 async function fetchLane(): Promise<void> {
   const bytes = await download(LANE.url, { reader: "muqaddimah", sha: LANE.sha256 });
   const id = `${process.pid}-${crypto.randomUUID()}`;
   const tarball = join(CACHE, `lane.${id}.tar.gz`);
   const tmpDir = join(CACHE, `${DERIVED.lane}.tmp-${id}`);
-  const oldDir = join(CACHE, `${DERIVED.lane}.old-${id}`);
   const dir = join(CACHE, DERIVED.lane);
-  let movedOld = false;
   try {
     await Bun.write(tarball, bytes);
     await mkdir(tmpDir, { recursive: true });
     const untar = Bun.spawn(["tar", "-xzf", tarball, "--strip-components=1", "-C", tmpDir], { stdio: ["ignore", "inherit", "inherit"] });
     if ((await untar.exited) !== 0) throw new Error(`tar could not unpack ${tarball}`);
-    const entries = await readdir(tmpDir);
-    if (!entries.some((name) => name.endsWith(".xml"))) {
+    if (!(await readdir(tmpDir)).some((name) => name.endsWith(".xml"))) {
       throw new Error(`tar unpacked no XML files into ${tmpDir}`);
     }
-    if (await exists(dir)) {
-      await rename(dir, oldDir);
-      movedOld = true;
-    }
+    await rm(dir, { recursive: true, force: true });
     await rename(tmpDir, dir);
-    if (movedOld) await rm(oldDir, { recursive: true, force: true });
-  } catch (error) {
-    if (movedOld && !await exists(dir) && await exists(oldDir)) {
-      await rename(oldDir, dir).catch(() => {});
-    }
-    await rm(tmpDir, { recursive: true, force: true });
-    throw error;
   } finally {
     await rm(tarball, { force: true });
+    await rm(tmpDir, { recursive: true, force: true });
   }
   console.log(`fetched muqaddimah/${DERIVED.lane}/ (Lane's Lexicon, ${LANE.credit})`);
 }

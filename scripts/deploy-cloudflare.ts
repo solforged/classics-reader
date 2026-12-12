@@ -28,46 +28,69 @@
 import { existsSync } from "node:fs";
 import { cp, mkdir, readdir, rm } from "node:fs/promises";
 import { join } from "node:path";
+import { parseArgs } from "node:util";
 import { ROOT } from "./core/outputs";
-import { publishPacksToR2, r2ConfigFromEnv, type PublishR2Options, type PublishR2Result } from "./publish-r2";
-
-export interface DeployCliOptions {
-  skipPack: boolean;
-  skipBuild: boolean;
-  preview: boolean;
-  stageOnly: boolean;
-  pruneR2: boolean;
-  allowCatalogRemovals: boolean;
-}
-
-const DEPLOY_FLAGS = new Set([
-  "--no-pack",
-  "--no-build",
-  "--preview",
-  "--stage-only",
-  "--prune-r2",
-  "--allow-catalog-removals",
-]);
+import { publishPacksToR2, r2ConfigFromEnv } from "./publish-r2";
 
 /** Parses `scripts/deploy-cloudflare.ts` CLI flags, failing fast on unknown flags or stray arguments. */
-export function parseDeployArgs(argv: readonly string[]): DeployCliOptions {
-  for (const arg of argv) {
-    if (!DEPLOY_FLAGS.has(arg)) {
-      throw new Error(`Unknown argument "${arg}". Allowed flags: ${[...DEPLOY_FLAGS].join(", ")}`);
-    }
-  }
-  const args = new Set(argv);
+export function parseDeployArgs(argv: readonly string[]) {
+  const { values } = parseArgs({
+    args: [...argv],
+    strict: true,
+    allowPositionals: false,
+    options: {
+      "no-pack": { type: "boolean", default: false },
+      "no-build": { type: "boolean", default: false },
+      preview: { type: "boolean", default: false },
+      "stage-only": { type: "boolean", default: false },
+      "prune-r2": { type: "boolean", default: false },
+      "allow-catalog-removals": { type: "boolean", default: false },
+    },
+  });
   return {
-    skipPack: args.has("--no-pack"),
-    skipBuild: args.has("--no-build"),
-    preview: args.has("--preview"),
-    stageOnly: args.has("--stage-only"),
-    pruneR2: args.has("--prune-r2"),
-    allowCatalogRemovals: args.has("--allow-catalog-removals"),
+    skipPack: values["no-pack"],
+    skipBuild: values["no-build"],
+    preview: values.preview,
+    stageOnly: values["stage-only"],
+    pruneR2: values["prune-r2"],
+    allowCatalogRemovals: values["allow-catalog-removals"],
   };
 }
 
-export const HEADERS_FILE = [
+/** Validates Cloudflare credentials, live D1 config, and R2 settings before building or mutating R2. */
+export function resolveDeployConfig(
+  { preview, stageOnly }: { preview: boolean; stageOnly: boolean },
+  env: Record<string, string | undefined>,
+  wranglerToml: string,
+) {
+  const project = env.CF_PAGES_PROJECT?.trim() || "classics-reader";
+  const packsUrl = env.PACKS_URL?.trim() || "https://packs.solforged.io/";
+  const accountId = env.CLOUDFLARE_ACCOUNT_ID?.trim() || env.R2_ACCOUNT_ID?.trim() || "";
+  const apiToken = env.CLOUDFLARE_API_TOKEN?.trim() || env.CF_API_TOKEN?.trim() || "";
+
+  if (!stageOnly && (!apiToken || !accountId)) {
+    throw new Error("CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (or R2_ACCOUNT_ID) are required to deploy to Cloudflare Pages.");
+  }
+
+  let r2: ReturnType<typeof r2ConfigFromEnv> = null;
+  if (!preview && !stageOnly) {
+    if (/^database_id = "local-only"$/m.test(wranglerToml)) {
+      throw new Error('Create the sync database first: see docs/sync.md (wrangler.toml still has database_id = "local-only").');
+    }
+    r2 = r2ConfigFromEnv({
+      ...env,
+      R2_BUCKET: env.R2_BUCKET ?? "classics-reader-packs",
+      R2_ACCOUNT_ID: env.R2_ACCOUNT_ID?.trim() || accountId,
+    });
+    if (!r2) {
+      throw new Error("R2 credentials are required (R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_ACCOUNT_ID).");
+    }
+  }
+
+  return { project, packsUrl, accountId, apiToken, r2 };
+}
+
+const HEADERS_FILE = [
   "/assets/*",
   "  Cache-Control: public, max-age=31536000, immutable",
   "",
@@ -76,13 +99,13 @@ export const HEADERS_FILE = [
   "",
 ].join("\n");
 
-export interface DeployDeps {
-  root?: string;
-  env?: Record<string, string | undefined>;
-  execPath?: string;
-  run?: (command: string[], extraEnv?: Record<string, string>) => Promise<void>;
-  publishPacks?: (opts: PublishR2Options) => Promise<PublishR2Result>;
-  log?: (line: string) => void;
+async function run(command: string[], extraEnv?: Record<string, string>): Promise<void> {
+  const child = Bun.spawn(command, {
+    cwd: ROOT,
+    env: { ...process.env, ...extraEnv },
+    stdio: ["inherit", "inherit", "inherit"],
+  });
+  if ((await child.exited) !== 0) throw new Error(`${command.join(" ")} failed`);
 }
 
 async function dirSize(dir: string): Promise<{ files: number; bytes: number }> {
@@ -102,58 +125,20 @@ async function dirSize(dir: string): Promise<{ files: number; bytes: number }> {
   return { files, bytes };
 }
 
-export async function deployCloudflare(options: DeployCliOptions, deps: DeployDeps = {}): Promise<void> {
-  const { skipPack, skipBuild, preview, stageOnly, pruneR2, allowCatalogRemovals } = options;
-  const root = deps.root ?? ROOT;
-  const env = deps.env ?? process.env;
-  const execPath = deps.execPath ?? process.execPath;
-  const log = deps.log ?? console.log;
-  const publishPacks = deps.publishPacks ?? publishPacksToR2;
-  const run = deps.run ?? (async (command: string[], extraEnv?: Record<string, string>): Promise<void> => {
-    const child = Bun.spawn(command, {
-      cwd: root,
-      env: { ...env, ...extraEnv },
-      stdio: ["inherit", "inherit", "inherit"],
-    });
-    if ((await child.exited) !== 0) throw new Error(`${command.join(" ")} failed`);
-  });
-
-  const project = env.CF_PAGES_PROJECT?.trim() || "classics-reader";
-  const packsUrl = env.PACKS_URL?.trim() || "https://packs.solforged.io/";
-  const accountId = env.CLOUDFLARE_ACCOUNT_ID?.trim() || env.R2_ACCOUNT_ID?.trim() || "";
-  const apiToken = env.CLOUDFLARE_API_TOKEN?.trim() || env.CF_API_TOKEN?.trim() || "";
-
-  // Validate Cloudflare credentials, live D1 config, and R2 credentials BEFORE building or mutating R2.
-  if (!stageOnly) {
-    if (!apiToken || !accountId) {
-      throw new Error("CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (or R2_ACCOUNT_ID) are required to deploy to Cloudflare Pages.");
-    }
-  }
-
-  let r2: ReturnType<typeof r2ConfigFromEnv> = null;
-  if (!preview && !stageOnly) {
-    const wranglerToml = await Bun.file(join(root, "wrangler.toml")).text();
-    if (/^database_id = "local-only"$/m.test(wranglerToml)) {
-      throw new Error('Create the sync database first: see docs/sync.md (wrangler.toml still has database_id = "local-only").');
-    }
-    r2 = r2ConfigFromEnv({
-      ...env,
-      R2_BUCKET: env.R2_BUCKET ?? "classics-reader-packs",
-      R2_ACCOUNT_ID: env.R2_ACCOUNT_ID?.trim() || accountId,
-    });
-    if (!r2) {
-      throw new Error("R2 credentials are required (R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_ACCOUNT_ID).");
-    }
-  }
+if (import.meta.main) {
+  const options = parseDeployArgs(process.argv.slice(2));
+  const wranglerToml = !options.preview && !options.stageOnly
+    ? await Bun.file(join(ROOT, "wrangler.toml")).text()
+    : "";
+  const { project, packsUrl, accountId, apiToken, r2 } = resolveDeployConfig(options, process.env, wranglerToml);
 
   // Build and stage the app shell BEFORE mutating production R2 so build/stage failures leave R2 untouched.
-  if (!skipBuild) {
-    await run([execPath, "run", "build"], { APP_BASE: "/", VITE_PACKS_URL: packsUrl });
+  if (!options.skipBuild) {
+    await run([process.execPath, "run", "build"], { APP_BASE: "/", VITE_PACKS_URL: packsUrl });
   }
 
-  const appDir = join(root, "dist", "app");
-  const stageDir = join(root, "dist", "cloudflare");
-
+  const appDir = join(ROOT, "dist", "app");
+  const stageDir = join(ROOT, "dist", "cloudflare");
   if (!existsSync(join(appDir, "index.html"))) {
     throw new Error("dist/app/index.html not found; run `bun run build` first.");
   }
@@ -177,33 +162,26 @@ export async function deployCloudflare(options: DeployCliOptions, deps: DeployDe
   await Bun.write(join(stageDir, "_headers"), HEADERS_FILE);
 
   const staged = await dirSize(stageDir);
-  log(`staged dist/cloudflare/: ${staged.files} files, ${(staged.bytes / 1e6).toFixed(2)} MB (packs from ${packsUrl})`);
+  console.log(`staged dist/cloudflare/: ${staged.files} files, ${(staged.bytes / 1e6).toFixed(2)} MB (packs from ${packsUrl})`);
+  if (options.stageOnly) process.exit(0);
 
-  if (stageOnly) return;
-
-  if (!preview) {
-    if (!skipPack) await run([execPath, join(root, "scripts", "pack.ts")]);
-    await publishPacks({ packsDir: join(root, "dist", "packs"), ...r2!, prune: pruneR2, allowCatalogRemovals });
-    log(`published packs to Cloudflare R2 (${packsUrl})`);
-
-    await run(["wrangler", "d1", "migrations", "apply", "classics-reader-sync", "--remote"], {
-      CLOUDFLARE_API_TOKEN: apiToken,
-      CLOUDFLARE_ACCOUNT_ID: accountId,
+  const cfEnv = { CLOUDFLARE_API_TOKEN: apiToken, CLOUDFLARE_ACCOUNT_ID: accountId };
+  if (!options.preview) {
+    if (!options.skipPack) await run([process.execPath, join(ROOT, "scripts", "pack.ts")]);
+    await publishPacksToR2({
+      packsDir: join(ROOT, "dist", "packs"),
+      ...r2!,
+      prune: options.pruneR2,
+      allowCatalogRemovals: options.allowCatalogRemovals,
     });
+    console.log(`published packs to Cloudflare R2 (${packsUrl})`);
+    await run(["wrangler", "d1", "migrations", "apply", "classics-reader-sync", "--remote"], cfEnv);
   }
 
-  const wranglerCmd = [
+  await run([
     "wrangler", "pages", "deploy", stageDir,
     "--project-name", project,
-    "--branch", preview ? "preview" : "main",
+    "--branch", options.preview ? "preview" : "main",
     "--commit-dirty=true",
-  ];
-  await run(wranglerCmd, {
-    CLOUDFLARE_API_TOKEN: apiToken,
-    CLOUDFLARE_ACCOUNT_ID: accountId,
-  });
-}
-
-if (import.meta.main) {
-  await deployCloudflare(parseDeployArgs(process.argv.slice(2)));
+  ], cfEnv);
 }
