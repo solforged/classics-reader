@@ -20,11 +20,21 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import type { CatalogReader, PackCatalog } from "../src/lib/pack-codec";
+import { retryAfterMs } from "./core/fetch";
 import { ROOT } from "./core/outputs";
 import { sha256 } from "./core/pins";
 
 const PACK_CACHE_CONTROL = "public, max-age=31536000, immutable";
 const CATALOG_CACHE_CONTROL = "public, max-age=0, must-revalidate";
+const DEFAULT_PUT_TIMEOUT_MS = 120_000;
+const DEFAULT_PUT_ATTEMPTS = 3;
+const DEFAULT_RETRY_BACKOFF_MS = 500;
+
+/** Normalizes an R2 key prefix to `""` or `"path/"` (never `"/"` or leading slashes). */
+export function normalizeR2Prefix(raw = ""): string {
+  const trimmed = raw.trim().replace(/^\/+|\/+$/g, "");
+  return trimmed ? `${trimmed}/` : "";
+}
 
 /** Returns every `.pack.zst` / `.db.zst` pack file referenced by `catalog.json` (languages + monolithic & collection readers). */
 export function collectCatalogPackFiles(catalog: PackCatalog): string[] {
@@ -137,6 +147,9 @@ export interface PublishR2Options {
   prune?: boolean;
   allowCatalogRemovals?: boolean;
   concurrency?: number;
+  putTimeoutMs?: number;
+  putAttempts?: number;
+  retryBackoffMs?: number;
   log?: (line: string) => void;
 }
 
@@ -174,7 +187,7 @@ export async function publishPacksToR2(opts: PublishR2Options): Promise<PublishR
     }
   }
 
-  const prefix = (opts.prefix ?? "").replace(/^\/+/, "").replace(/\/?$/, (m) => (opts.prefix ? "/" : m));
+  const prefix = normalizeR2Prefix(opts.prefix);
   const keyOf = (name: string) => `${prefix}${name}`;
   const region = opts.region ?? "auto";
   const s3 = new Bun.S3Client({
@@ -201,9 +214,16 @@ export async function publishPacksToR2(opts: PublishR2Options): Promise<PublishR
   const catalogKey = keyOf("catalog.json");
   if (existingSizes.has(catalogKey)) {
     const live = (await s3.file(catalogKey).json()) as PackCatalog;
+    if (typeof live.schemaVersion === "number" && catalog.schemaVersion < live.schemaVersion) {
+      const message = `R2 catalog ${opts.bucket}/${catalogKey} would downgrade schemaVersion from ${live.schemaVersion} to ${catalog.schemaVersion}`;
+      if (!opts.allowCatalogRemovals) {
+        throw new Error(`${message}\nRefusing schemaVersion downgrade; pass --allow-catalog-removals if intentional.`);
+      }
+      log(`Warning: ${message}`);
+    }
     const nextReaders = new Map(catalog.readers.map((reader) => [reader.id, reader]));
     const removed: string[] = [];
-    for (const reader of live.readers) {
+    for (const reader of live.readers ?? []) {
       const next = nextReaders.get(reader.id);
       if (!next) {
         removed.push(`reader ${reader.id}`);
@@ -212,6 +232,11 @@ export async function publishPacksToR2(opts: PublishR2Options): Promise<PublishR
       const nextWorks = new Set(workSlugs(next));
       for (const slug of workSlugs(reader)) {
         if (!nextWorks.has(slug)) removed.push(`work ${reader.id}/${slug}`);
+      }
+    }
+    for (const langId of Object.keys(live.languages ?? {}).sort()) {
+      if (!Object.hasOwn(catalog.languages, langId)) {
+        removed.push(`language ${langId}`);
       }
     }
     if (removed.length) {
@@ -237,23 +262,50 @@ export async function publishPacksToR2(opts: PublishR2Options): Promise<PublishR
     }
   }
 
+  const putTimeoutMs = opts.putTimeoutMs ?? DEFAULT_PUT_TIMEOUT_MS;
+  const putAttempts = Math.max(1, opts.putAttempts ?? DEFAULT_PUT_ATTEMPTS);
+  const retryBackoffMs = opts.retryBackoffMs ?? DEFAULT_RETRY_BACKOFF_MS;
+
   const putObject = async (name: string, body: Uint8Array, contentType: string, cacheControl: string): Promise<void> => {
-    const { url, headers } = signS3Put({
-      endpoint: opts.endpoint,
-      bucket: opts.bucket,
-      key: keyOf(name),
-      body,
-      contentType,
-      cacheControl,
-      accessKeyId: opts.accessKeyId,
-      secretAccessKey: opts.secretAccessKey,
-      region,
-    });
-    const res = await fetch(url, { method: "PUT", headers, body: body as BodyInit });
-    if (!res.ok) {
+    let failure: unknown;
+    for (let attempt = 1; attempt <= putAttempts; attempt++) {
+      const { url, headers } = signS3Put({
+        endpoint: opts.endpoint,
+        bucket: opts.bucket,
+        key: keyOf(name),
+        body,
+        contentType,
+        cacheControl,
+        accessKeyId: opts.accessKeyId,
+        secretAccessKey: opts.secretAccessKey,
+        region,
+      });
+      let res: Response;
+      try {
+        res = await fetch(url, {
+          method: "PUT",
+          headers,
+          body: body as BodyInit,
+          signal: AbortSignal.timeout(putTimeoutMs),
+        });
+      } catch (error) {
+        failure = error;
+        if (attempt === putAttempts) throw error;
+        await Bun.sleep(retryBackoffMs * attempt);
+        continue;
+      }
+      if (res.ok) return;
       const detail = (await res.text().catch(() => "")).slice(0, 300);
-      throw new Error(`R2 PUT ${keyOf(name)} failed with HTTP ${res.status}${detail ? `: ${detail}` : ""}`);
+      const err = new Error(`R2 PUT ${keyOf(name)} failed with HTTP ${res.status}${detail ? `: ${detail}` : ""}`);
+      const retryable = res.status === 408 || res.status === 429 || res.status >= 500;
+      if (!retryable || attempt === putAttempts) throw err;
+      failure = err;
+      const delayMs = res.headers.has("retry-after")
+        ? retryAfterMs(res.headers.get("retry-after"), retryBackoffMs * attempt)
+        : retryBackoffMs * attempt;
+      await Bun.sleep(delayMs);
     }
+    throw failure;
   };
 
   // Upload new/missing packs in parallel before touching catalog.json.
@@ -328,13 +380,55 @@ export function r2ConfigFromEnv(env: Record<string, string | undefined> = proces
   return { bucket, endpoint, accessKeyId, secretAccessKey, prefix: env.R2_PREFIX?.trim() ?? "" };
 }
 
+export interface PublishR2CliOptions {
+  packsDir: string;
+  dryRun: boolean;
+  prune: boolean;
+  allowCatalogRemovals: boolean;
+}
+
+/** Parses `scripts/publish-r2.ts` CLI flags, failing fast on unknown flags or valueless `--dir`. */
+export function parsePublishR2Args(
+  argv: readonly string[],
+  defaultDir = join(ROOT, "dist", "packs"),
+): PublishR2CliOptions {
+  let dryRun = false;
+  let prune = false;
+  let allowCatalogRemovals = false;
+  let packsDir: string | undefined;
+
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i]!;
+    if (arg === "--dry-run") {
+      dryRun = true;
+    } else if (arg === "--prune") {
+      prune = true;
+    } else if (arg === "--allow-catalog-removals") {
+      allowCatalogRemovals = true;
+    } else if (arg === "--dir") {
+      if (packsDir !== undefined) throw new Error("Duplicate --dir flag.");
+      const value = argv[++i];
+      if (!value || value.startsWith("-")) {
+        throw new Error("--dir requires a directory path.");
+      }
+      packsDir = value;
+    } else {
+      throw new Error(
+        `Unknown argument "${arg}". Allowed flags: --dry-run, --prune, --dir <path>, --allow-catalog-removals`,
+      );
+    }
+  }
+
+  return {
+    packsDir: packsDir ?? defaultDir,
+    dryRun,
+    prune,
+    allowCatalogRemovals,
+  };
+}
+
 if (import.meta.main) {
-  const args = process.argv.slice(2);
-  const dryRun = args.includes("--dry-run");
-  const prune = args.includes("--prune");
-  const allowCatalogRemovals = args.includes("--allow-catalog-removals");
-  const dirIdx = args.indexOf("--dir");
-  const packsDir = dirIdx >= 0 && args[dirIdx + 1] ? args[dirIdx + 1]! : join(ROOT, "dist", "packs");
+  const { packsDir, dryRun, prune, allowCatalogRemovals } = parsePublishR2Args(process.argv.slice(2));
   const cfg = r2ConfigFromEnv();
   if (!cfg) {
     if (dryRun) {

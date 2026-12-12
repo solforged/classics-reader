@@ -3,7 +3,14 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { PackCatalog } from "../src/lib/pack-codec";
-import { collectCatalogPackFiles, publishPacksToR2, r2ConfigFromEnv, signS3Put } from "./publish-r2";
+import {
+  collectCatalogPackFiles,
+  normalizeR2Prefix,
+  parsePublishR2Args,
+  publishPacksToR2,
+  r2ConfigFromEnv,
+  signS3Put,
+} from "./publish-r2";
 
 const tempDirs: string[] = [];
 async function makeTmp(): Promise<string> {
@@ -284,6 +291,135 @@ describe("publish-r2 helpers and sync", () => {
       expect(deletedKeys).toEqual(["packs/corpus-edda-old.000000000000.pack.zst"]);
       expect(objects.has("packs/README.txt")).toBe(true);
       expect(objects.has("packs/sources/sha256/deadbeef.zst")).toBe(true);
+    } finally {
+      server.stop(true);
+    }
+  });
+
+  test("normalizeR2Prefix handles root slashes and parsePublishR2Args rejects unknown flags or valueless --dir", () => {
+    expect(normalizeR2Prefix()).toBe("");
+    expect(normalizeR2Prefix("")).toBe("");
+    expect(normalizeR2Prefix("/")).toBe("");
+    expect(normalizeR2Prefix("///")).toBe("");
+    expect(normalizeR2Prefix("packs")).toBe("packs/");
+    expect(normalizeR2Prefix("/v2/packs/")).toBe("v2/packs/");
+
+    expect(parsePublishR2Args(["--dry-run", "--prune", "--dir", "/tmp/packs"], "/default")).toEqual({
+      packsDir: "/tmp/packs",
+      dryRun: true,
+      prune: true,
+      allowCatalogRemovals: false,
+    });
+    for (const bad of [["--dryrun"], ["--dir"], ["--dir", "--prune"], ["--dir", ""], ["--dir", "a", "--dir", "b"], ["extra"]]) {
+      expect(() => parsePublishR2Args(bad, "/default")).toThrow();
+    }
+  });
+
+  test("R2 sync blocks removed languages and schemaVersion downgrades, normalizes prefix '/', and retries transient PUT failures", async () => {
+    const dir = await makeTmp();
+    const catalog: PackCatalog = {
+      ...SAMPLE_CATALOG,
+      readers: [SAMPLE_CATALOG.readers[1]!],
+    };
+    const langBytes = new Uint8Array([10, 20, 30, 40]);
+    const poeticBytes = new Uint8Array([1, 2, 3, 4, 5, 6]);
+    const proseBytes = new Uint8Array([7, 8, 9, 10, 11]);
+    await writeFile(join(dir, "lang-non.aaaaaaaaaaaa.pack.zst"), langBytes);
+    await writeFile(join(dir, "corpus-edda-poetic.111111111111.pack.zst"), poeticBytes);
+    await writeFile(join(dir, "corpus-edda-prose.222222222222.pack.zst"), proseBytes);
+    await writeFile(join(dir, "catalog.json"), JSON.stringify(catalog, null, 2));
+
+    const objects = new Map<string, Uint8Array>();
+    const putAttempts = new Map<string, number>();
+    let failFirstPut = false;
+    let slowPut = false;
+
+    const xmlEscape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const server = Bun.serve({
+      port: 0,
+      async fetch(req) {
+        const url = new URL(req.url);
+        const parts = url.pathname.replace(/^\/+/, "").split("/");
+        const bucket = parts[0]!;
+        const key = decodeURIComponent(parts.slice(1).join("/"));
+
+        if (req.method === "GET" && (!key || url.searchParams.has("list-type"))) {
+          const prefix = url.searchParams.get("prefix") ?? "";
+          const items = [...objects.entries()]
+            .filter(([k]) => k.startsWith(prefix))
+            .map(([k, v]) => `<Contents><Key>${xmlEscape(k)}</Key><Size>${v.byteLength}</Size></Contents>`)
+            .join("");
+          return new Response(
+            `<?xml version="1.0" encoding="UTF-8"?><ListBucketResult><Name>${xmlEscape(bucket)}</Name><IsTruncated>false</IsTruncated>${items}</ListBucketResult>`,
+            { headers: { "Content-Type": "application/xml" } },
+          );
+        }
+        if (req.method === "GET") {
+          const obj = objects.get(key);
+          return obj ? new Response(obj as BodyInit) : new Response(null, { status: 404 });
+        }
+        if (req.method === "PUT") {
+          const count = (putAttempts.get(key) ?? 0) + 1;
+          putAttempts.set(key, count);
+          if (slowPut) {
+            await Bun.sleep(150);
+            return new Response(null, { status: 200 });
+          }
+          if (failFirstPut && key === "catalog.json" && count === 1) {
+            return new Response("temporary outage", { status: 503 });
+          }
+          objects.set(key, new Uint8Array(await req.arrayBuffer()));
+          return new Response(null, { status: 200 });
+        }
+        return new Response("Unsupported", { status: 405 });
+      },
+    });
+
+    try {
+      const baseOpts = {
+        packsDir: dir,
+        bucket: "test-bucket",
+        endpoint: `http://127.0.0.1:${server.port}`,
+        accessKeyId: "AKIA_TEST",
+        secretAccessKey: "SECRET_TEST",
+        prefix: "/",
+        retryBackoffMs: 1,
+        log: () => {},
+      };
+
+      // 1. Live catalog with an extra language blocks upload unless overridden.
+      const liveWithExtraLang: PackCatalog = {
+        ...catalog,
+        languages: {
+          ...catalog.languages,
+          grc: { ...catalog.languages.non!, id: "grc", code: "grc", name: "Ancient Greek" },
+        },
+      };
+      objects.set("catalog.json", new TextEncoder().encode(JSON.stringify(liveWithExtraLang)));
+      await expect(publishPacksToR2(baseOpts)).rejects.toThrow(/language grc/);
+      expect(putAttempts.size).toBe(0);
+
+      // 2. Live catalog with higher schemaVersion blocks downgrade unless overridden.
+      const liveNewerSchema: PackCatalog = { ...catalog, schemaVersion: catalog.schemaVersion + 1 };
+      objects.set("catalog.json", new TextEncoder().encode(JSON.stringify(liveNewerSchema)));
+      await expect(publishPacksToR2(baseOpts)).rejects.toThrow(/downgrade schemaVersion from 3 to 2/);
+      expect(putAttempts.size).toBe(0);
+
+      // 3. Transient 503 on PUT is retried and succeeds with root prefix "/" normalized to "" (no leading slash).
+      objects.clear();
+      failFirstPut = true;
+      await publishPacksToR2(baseOpts);
+      expect(putAttempts.get("catalog.json")).toBe(2);
+      expect(objects.has("catalog.json")).toBe(true);
+      expect(objects.has("/catalog.json")).toBe(false);
+
+      // 4. Stalled PUT hits AbortSignal.timeout.
+      objects.clear();
+      failFirstPut = false;
+      slowPut = true;
+      await expect(
+        publishPacksToR2({ ...baseOpts, putTimeoutMs: 25, putAttempts: 1 }),
+      ).rejects.toThrow();
     } finally {
       server.stop(true);
     }
