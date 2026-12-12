@@ -108,7 +108,7 @@ export async function renderLexicon(host: ViewHost, readerId: string, initialQue
       return;
     }
 
-    bodyEl.innerHTML = `<table class="ruled-table">
+    bodyEl.innerHTML = `<div class="table-scroll"><table class="ruled-table">
       <thead>
         <tr>
           <th>Lemma</th>
@@ -134,7 +134,7 @@ export async function renderLexicon(host: ViewHost, readerId: string, initialQue
           </tr>`;
         }).join("")}
       </tbody>
-    </table>
+    </table></div>
     <div class="work-foot">
       <span>${offset > 0 ? `<button class="text-action" type="button" id="lex-prev">← Previous</button>` : ""}</span>
       <span class="ui-sans muted">${offset + 1}–${Math.min(offset + pageSize, page.filtered)} of ${page.filtered}</span>
@@ -308,6 +308,8 @@ export async function renderLemmaDetail(host: ViewHost, readerId: string, lemmaI
   appState.paletteContext = { readerId };
 
   const concWrap = document.getElementById("conc-wrap")!;
+  let concSeq = 0;
+  let unmounted = false;
   const renderConcordance = (hits: typeof data.concordance, total: number) => {
     concWrap.innerHTML = `<ul class="conc-list">
       ${hits.map((h) => {
@@ -328,16 +330,21 @@ export async function renderLemmaDetail(host: ViewHost, readerId: string, lemmaI
       : ""}`;
     applyDisplayScript(concWrap, readerId, pack);
 
-    concWrap.querySelector("#conc-prev")?.addEventListener("click", async () => {
-      concOffset = Math.max(0, concOffset - concLimit);
-      const next = await db.call("getLemmaDetail", { readerId, packId, lemmaId, concOffset, concLimit });
-      renderConcordance(next.concordance, next.totalPostings);
-    });
-    concWrap.querySelector("#conc-next")?.addEventListener("click", async () => {
-      concOffset += concLimit;
-      const next = await db.call("getLemmaDetail", { readerId, packId, lemmaId, concOffset, concLimit });
-      renderConcordance(next.concordance, next.totalPostings);
-    });
+    const loadPage = async (nextOffset: number) => {
+      const seq = ++concSeq;
+      try {
+        const next = await db.call("getLemmaDetail", { readerId, packId, lemmaId, concOffset: nextOffset, concLimit });
+        if (unmounted || seq !== concSeq) return;
+        concOffset = nextOffset;
+        renderConcordance(next.concordance, next.totalPostings);
+      } catch (err) {
+        if (!unmounted && seq === concSeq) {
+          toast(`Could not load concordance: ${err instanceof Error ? err.message : String(err)}`);
+        }
+      }
+    };
+    concWrap.querySelector("#conc-prev")?.addEventListener("click", () => void loadPage(Math.max(0, concOffset - concLimit)));
+    concWrap.querySelector("#conc-next")?.addEventListener("click", () => void loadPage(concOffset + concLimit));
   };
   renderConcordance(data.concordance, data.totalPostings);
   applyDisplayScript(root, readerId, pack);
@@ -347,13 +354,18 @@ export async function renderLemmaDetail(host: ViewHost, readerId: string, lemmaI
     if (!btn) return;
     const status = Number(btn.dataset.setStatus) as VocabStatus;
     await db.call("setVocabStatus", { lang: data.langCode, lemma: data.lemma.lemma, homograph: data.lemma.homograph, status });
+    if (unmounted) return;
     root.querySelectorAll<HTMLButtonElement>(".vocab-pills [data-set-status]").forEach((b) => {
       b.setAttribute("aria-pressed", String(Number(b.dataset.setStatus) === status));
     });
   });
 
   wirePartialCoverage(root, readerId);
-  return wireTopbar({ readerId, pack, onScriptChange: () => applyDisplayScript(root, readerId, pack) });
+  const unwire = wireTopbar({ readerId, pack, onScriptChange: () => applyDisplayScript(root, readerId, pack) });
+  return () => {
+    unmounted = true;
+    unwire();
+  };
 }
 
 export async function renderSearch(host: ViewHost, readerId: string, initialQuery = ""): Promise<() => void> {

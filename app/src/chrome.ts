@@ -1074,8 +1074,10 @@ export function openCommandPalette(): void {
 // ---------------------------------------------------------------------------------------------------------------
 // Offline Storage & user.db Backup Modal
 
+let closeActiveStorage: (() => void) | null = null;
+
 export function openStorageModal(): void {
-  document.getElementById("cr-storage-modal")?.remove();
+  closeActiveStorage?.();
   const backdrop = document.createElement("div");
   backdrop.id = "cr-storage-modal";
   backdrop.className = "modal-backdrop";
@@ -1092,7 +1094,7 @@ export function openStorageModal(): void {
         <button class="scholia-close" type="button" id="st-close" aria-label="Close">×</button>
       </div>
       <div class="modal-body">
-        <table class="ruled-table storage-table" aria-label="Installed texts and language packs">
+        <div class="table-scroll"><table class="ruled-table storage-table" aria-label="Installed texts and language packs">
           <thead>
             <tr>
               <th scope="row" title="Installed size, not compressed download size">${info.storageMode === "opfs" ? "On device" : "In memory"}</th>
@@ -1130,7 +1132,7 @@ export function openStorageModal(): void {
             </tr>` : ""}
             ${corpusPacks.length ? "" : `<tr><td colspan="3" class="muted">No texts cached locally yet. Open any text from the catalog to download it automatically.</td></tr>`}
           </tbody>
-        </table>
+        </table></div>
         <section class="storage-backup">
           <h3>Learner database</h3>
           <div class="ui-sans muted">Progress, bookmarks, vocabulary, cards</div>
@@ -1151,39 +1153,57 @@ export function openStorageModal(): void {
     backdrop.querySelector("#st-close")?.addEventListener("click", close);
     backdrop.querySelectorAll<HTMLButtonElement>("[data-rm-reader]").forEach((btn) => {
       btn.addEventListener("click", async () => {
-        const installed = await db.call("removeReader", {
-          readerId: btn.dataset.rmReader!,
-          packId: btn.dataset.rmPack ?? "",
-        });
-        syncInstalled(installed);
-        toast("Removed offline pack");
-        renderInner();
-        if (location.hash === "" || location.hash === "#/" || location.hash.startsWith("#/?") || location.hash.startsWith(`#/${encodeURIComponent(btn.dataset.rmReader!)}`)) {
-          void appState.renderRoute();
+        btn.disabled = true;
+        try {
+          const installed = await db.call("removeReader", {
+            readerId: btn.dataset.rmReader!,
+            packId: btn.dataset.rmPack ?? "",
+          });
+          syncInstalled(installed);
+          toast("Removed offline pack");
+          if (backdrop.isConnected) renderInner();
+          if (location.hash === "" || location.hash === "#/" || location.hash.startsWith("#/?") || location.hash.startsWith(`#/${encodeURIComponent(btn.dataset.rmReader!)}`)) {
+            void appState.renderRoute();
+          }
+        } catch (err) {
+          btn.disabled = false;
+          toast(`Remove failed: ${err instanceof Error ? err.message : String(err)}`);
         }
       });
     });
 
     backdrop.querySelectorAll<HTMLButtonElement>("[data-rm-col]").forEach((btn) => {
       btn.addEventListener("click", async () => {
+        btn.disabled = true;
         const ok = await removeCollectionPack(btn.dataset.rmColReader!, btn.dataset.rmCol!, btn.dataset.rmPack ?? "");
-        if (!ok) return;
+        if (!ok) {
+          btn.disabled = false;
+          return;
+        }
         toast("Removed collection");
-        renderInner();
+        if (backdrop.isConnected) renderInner();
         void appState.renderRoute();
       });
     });
 
-    backdrop.querySelector("#st-export")?.addEventListener("click", async () => {
-      const bytes = await db.call("exportUserDb");
-      const blob = new Blob([new Uint8Array(bytes)], { type: "application/x-sqlite3" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `glossa-user-${new Date().toISOString().slice(0, 10)}.db`;
-      a.click();
-      URL.revokeObjectURL(url);
-      toast("Exported user.db");
+    backdrop.querySelector<HTMLButtonElement>("#st-export")?.addEventListener("click", async (e) => {
+      const btn = e.currentTarget as HTMLButtonElement;
+      btn.disabled = true;
+      try {
+        const bytes = await db.call("exportUserDb");
+        const blob = new Blob([new Uint8Array(bytes)], { type: "application/x-sqlite3" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `glossa-user-${new Date().toISOString().slice(0, 10)}.db`;
+        a.click();
+        URL.revokeObjectURL(url);
+        toast("Exported user.db");
+      } catch (err) {
+        toast(`Export failed: ${err instanceof Error ? err.message : String(err)}`);
+      } finally {
+        btn.disabled = false;
+      }
     });
 
     const fileInput = backdrop.querySelector<HTMLInputElement>("#st-import-file");
@@ -1209,10 +1229,12 @@ export function openStorageModal(): void {
   };
 
   const close = () => {
+    if (closeActiveStorage === close) closeActiveStorage = null;
     document.removeEventListener("keydown", onKey);
     window.removeEventListener("hashchange", close);
     backdrop.remove();
   };
+  closeActiveStorage = close;
   const onKey = (e: KeyboardEvent) => {
     if (e.key === "Escape") close();
   };

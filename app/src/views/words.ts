@@ -201,7 +201,7 @@ export async function renderMyWords(host: ViewHost, readerId: string): Promise<(
       wordsEl.innerHTML = `<p class="muted">No words match. Words appear here once you mark them or look them up while reading.</p>`;
       return;
     }
-    wordsEl.innerHTML = `<table class="ruled-table">
+    wordsEl.innerHTML = `<div class="table-scroll"><table class="ruled-table">
       <thead><tr><th>Word</th><th class="lex-col-class">Class</th><th>Gloss</th><th class="num">In texts</th><th class="num">Looked up</th><th class="num">Status</th></tr></thead>
       <tbody>${rows.slice(0, wordsShown).map((w) => {
         const pos = pack.describeMorph(w.morph).pos;
@@ -214,7 +214,7 @@ export async function renderMyWords(host: ViewHost, readerId: string): Promise<(
           <td class="num"><button class="text-action${w.status === VOCAB_NEW ? " muted-action" : ""}" type="button" data-cycle-word="${w.lemmaId}" title="Click to cycle New, Learning, Known">${VOCAB_LABELS[w.status]}</button></td>
         </tr>`;
       }).join("")}</tbody>
-    </table>
+    </table></div>
     ${rows.length > wordsShown ? `<p><button class="text-action" type="button" id="mw-more">Show all ${rows.length.toLocaleString("en")}</button></p>` : ""}`;
     applyDisplayScript(wordsEl, readerId, pack);
   };

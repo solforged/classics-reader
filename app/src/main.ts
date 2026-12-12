@@ -65,7 +65,6 @@ async function renderRoute(): Promise<void> {
   activeCleanup = null;
 
   const { path, params } = parseHash();
-  let segs = path.split("/").filter(Boolean).map(decodeURIComponent);
   let committed = false;
   /** The outgoing view stays untouched until a view commits its markup; a superseded route never does. */
   const hostFor = (manuscript?: ManuscriptSpec): ViewHost => ({
@@ -86,6 +85,7 @@ async function renderRoute(): Promise<void> {
   };
 
   try {
+    let segs = path.split("/").filter(Boolean).map(decodeURIComponent);
     if (!segs.length) {
       finish(await renderLibrary(hostFor(), params));
       return;
@@ -174,9 +174,13 @@ async function renderRoute(): Promise<void> {
       return;
     }
     if (segs[1] === "lemma" && segs[2]) {
+      const lemmaId = Number(segs[2]);
+      if (!Number.isInteger(lemmaId) || lemmaId <= 0) {
+        throw new Error(`Invalid lemma ID “${segs[2]}”`);
+      }
       const { renderLemmaDetail } = await import("./views/reference");
       if (seq !== routeSeq) return;
-      finish(await renderLemmaDetail(host, readerId, Number(segs[2])));
+      finish(await renderLemmaDetail(host, readerId, lemmaId));
       return;
     }
     if (segs[1] === "search") {
@@ -203,7 +207,7 @@ async function renderRoute(): Promise<void> {
       finish(await renderForms(host, readerId, params));
       return;
     }
-    finish(await renderLibrary(host));
+    finish(await renderLibrary(hostFor()));
   } catch (err) {
     if (seq !== routeSeq) return;
     swapIn(path, `<main class="folio">
@@ -318,4 +322,13 @@ async function main(): Promise<void> {
   }
 }
 
-void main();
+void main().catch((err) => {
+  clearManuscriptAttrs();
+  document.body.className = "";
+  root.innerHTML = `<main class="folio">
+    <div class="folio-head"><h1>Unable to open Glossa</h1></div>
+    <p class="muted">${esc(err instanceof Error ? err.message : String(err))}</p>
+    <p><button class="rule-btn" type="button" id="boot-retry">Reload</button></p>
+  </main>`;
+  document.getElementById("boot-retry")?.addEventListener("click", () => location.reload());
+});

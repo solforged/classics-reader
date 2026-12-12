@@ -35,10 +35,13 @@ export async function renderForms(host: ViewHost, readerId: string, params: URLS
   const chosen = new Map<string, string>();
   for (const key of params.getAll("f")) if (inventory.includes(key)) chosen.set(grammarDimension(key), key);
   let workSlug = home.works.some((w) => w.slug === params.get("work")) ? params.get("work")! : "";
-  let classFilter = params.get("class") ?? "";
-  let wordStatus = (params.get("words") ?? "any") as WordStatusFilter;
+  const rawClass = params.get("class") ?? "";
+  let classFilter = Object.hasOwn(CLASS_UPOS, rawClass) ? rawClass : "";
+  const rawWords = params.get("words") ?? "any";
+  let wordStatus: WordStatusFilter = rawWords === "new" || rawWords === "learning" || rawWords === "known" ? rawWords : "any";
   let offset = 0;
   let seq = 0;
+  let unmounted = false;
 
   host.commit(`${renderTopbar({
     crumbs: [
@@ -145,7 +148,7 @@ export async function renderForms(host: ViewHost, readerId: string, params: URLS
       offset,
       limit: PAGE_SIZE,
     });
-    if (mySeq !== seq) return;
+    if (unmounted || mySeq !== seq) return;
     renderActions(res);
     if (!res.total) {
       resultsEl.innerHTML = `<p class="muted">No occurrences carry ${esc(feats.map(featureLabel).join(" + "))} in this selection.</p>`;
@@ -209,6 +212,7 @@ export async function renderForms(host: ViewHost, readerId: string, params: URLS
     const feat = chip.dataset.gfeat!;
     const status = nextVocabStatus(grammarStatuses[feat] ?? VOCAB_NEW);
     await db.call("setGrammarStatus", { lang: home.langCode, feat, status });
+    if (unmounted) return;
     if (status === VOCAB_NEW) delete grammarStatuses[feat];
     else grammarStatuses[feat] = status;
     chip.dataset.gstate = String(status);
@@ -217,5 +221,9 @@ export async function renderForms(host: ViewHost, readerId: string, params: URLS
   });
 
   await load();
-  return wireTopbar({ readerId, pack, onScriptChange: () => applyDisplayScript(root, readerId, pack) });
+  const unwire = wireTopbar({ readerId, pack, onScriptChange: () => applyDisplayScript(root, readerId, pack) });
+  return () => {
+    unmounted = true;
+    unwire();
+  };
 }

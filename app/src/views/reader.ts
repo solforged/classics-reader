@@ -129,6 +129,8 @@ export async function renderWorkView(
   let marksOn = getMarksEnabled();
   let outlineOpen = hasOutline ? getOutlineOpen() : false;
   let scholiaOpen = false;
+  /** What the open scholia panel shows, so a script toggle re-inspects only a looked-up word. */
+  let scholiaMode: "closed" | "word" | "note" | "prep" = "closed";
 
   /** Body classes of the page: set with the markup on commit, then toggled as the reader changes layout or Marks. */
   const bodyFlags = (): Record<string, boolean> => ({
@@ -482,6 +484,7 @@ export async function renderWorkView(
     if (scholiaOpen === open) return;
     const top = !sheetMq.matches && word?.isConnected ? word.getBoundingClientRect().top : undefined;
     scholiaOpen = open;
+    if (!open) scholiaMode = "closed";
     if (open) {
       if (outlineOpen && window.innerWidth < 1560) {
         setDeskOutline(false, false);
@@ -590,13 +593,18 @@ export async function renderWorkView(
     scholiaBack.hidden = true;
     scholiaBody.innerHTML = `<p class="wp-empty">Counting words…</p>`;
     setScholiaOpen(true);
+    scholiaMode = "prep";
     const vocab = await db.call("getSectionVocab", {
       readerId,
       slug,
       fromOrd: entry.ord,
       toOrd: next ? next.ord : Number.MAX_SAFE_INTEGER,
-    });
-    if (unmounted || seq !== lookupSeq) return;
+    }).catch((err: unknown) => (err instanceof Error ? err : new Error(String(err))));
+    if (unmounted || seq !== lookupSeq || scholiaMode !== "prep") return;
+    if (vocab instanceof Error) {
+      scholiaBody.innerHTML = `<p class="wp-empty">Unable to load section words: ${esc(vocab.message)}</p>`;
+      return;
+    }
     prepView = vocab;
     renderPrep(vocab);
   };
@@ -688,6 +696,7 @@ export async function renderWorkView(
     scholiaBody.innerHTML = `<p class="wp-empty">Looking up…</p>`;
     applyDisplayScript(scholiaEl, readerId, pack);
     setScholiaOpen(true, entry.el);
+    scholiaMode = "word";
     if (entry.el) keepAboveSheet(entry.el);
 
     const result = await db.call("lookupWord", {
@@ -698,8 +707,12 @@ export async function renderWorkView(
       tokIdx: entry.tokIdx,
       analysisIds: entry.analysisIds,
       recordLookup,
-    });
-    if (unmounted || seq !== lookupSeq || !scholiaOpen) return;
+    }).catch((err: unknown) => (err instanceof Error ? err : new Error(String(err))));
+    if (unmounted || seq !== lookupSeq || !scholiaOpen || scholiaMode !== "word") return;
+    if (result instanceof Error) {
+      scholiaBody.innerHTML = `<p class="wp-empty">Lookup failed: ${esc(result.message)}</p>`;
+      return;
+    }
 
     scholiaBody.innerHTML = renderWordPanelBody({
       readerId,
@@ -843,12 +856,16 @@ export async function renderWorkView(
 
   // Chunk loaders (prev / next)
   let loadingChunk = false;
+  /** Bumped when jumpToCite re-windows the text, so a chunk load already in flight is dropped instead of spliced in. */
+  let windowEpoch = 0;
   const loadMore = async (direction: "prev" | "next") => {
-    if (loadingChunk) return;
+    if (loadingChunk || unmounted) return;
     loadingChunk = true;
+    const epoch = windowEpoch;
     try {
       if (direction === "next" && loadedEnd < meta.rowCount) {
         const chunk = await db.call("getWorkRows", { readerId, slug, startOrd: loadedEnd, limit: CHUNK_SIZE });
+        if (unmounted || epoch !== windowEpoch) return;
         Object.assign(analysesCache, chunk.analyses);
         const frag = document.createElement("div");
         frag.innerHTML = chunk.rows.map((r) =>
@@ -866,6 +883,7 @@ export async function renderWorkView(
         const count = loadedStart - prevStart;
         const prevHeight = document.documentElement.scrollHeight;
         const chunk = await db.call("getWorkRows", { readerId, slug, startOrd: prevStart, limit: count });
+        if (unmounted || epoch !== windowEpoch) return;
         Object.assign(analysesCache, chunk.analyses);
         const frag = document.createElement("div");
         frag.innerHTML = chunk.rows.map((r) =>
@@ -879,6 +897,10 @@ export async function renderWorkView(
         loadedStart = prevStart;
         loadPrevBar.hidden = loadedStart === 0;
         window.scrollBy(0, document.documentElement.scrollHeight - prevHeight);
+      }
+    } catch (err) {
+      if (!unmounted && epoch === windowEpoch) {
+        toast(`Could not load passages: ${err instanceof Error ? err.message : String(err)}`);
       }
     } finally {
       loadingChunk = false;
@@ -931,9 +953,10 @@ export async function renderWorkView(
       return;
     }
     if (found.ord < loadedStart || found.ord >= loadedEnd) {
+      const epoch = ++windowEpoch;
       const winStart = Math.max(0, found.ord - 6);
       const chunk = await db.call("getWorkRows", { readerId, slug, startOrd: winStart, limit: CHUNK_SIZE });
-      if (unmounted || token !== reaimToken) return;
+      if (unmounted || token !== reaimToken || epoch !== windowEpoch) return;
       Object.assign(analysesCache, chunk.analyses);
       loadedStart = winStart;
       loadedEnd = winStart + chunk.rows.length;
@@ -1157,8 +1180,20 @@ export async function renderWorkView(
     if (noteBtn) {
       const seq = ++lookupSeq;
       const key = noteBtn.dataset.note!;
-      const html = await db.call("getNote", { readerId, workSlug: slug, key });
+      scholiaMode = "note";
+      const html = await db.call("getNote", { readerId, workSlug: slug, key })
+        .catch((err: unknown) => (err instanceof Error ? err : new Error(String(err))));
       if (unmounted || seq !== lookupSeq) return;
+      if (html instanceof Error) {
+        textEl.querySelector(".w.is-active")?.classList.remove("is-active");
+        scholiaTitle.textContent = "Translator’s note";
+        scholiaTitle.setAttribute("lang", "en");
+        scholiaTitle.removeAttribute("dir");
+        scholiaBack.hidden = true;
+        scholiaBody.innerHTML = `<p class="wp-empty">Unable to load note: ${esc(html.message)}</p>`;
+        setScholiaOpen(true);
+        return;
+      }
       const row = noteBtn.closest<HTMLElement>(".row")!;
       const cite = row.dataset.noteRange ?? row.dataset.cite!;
       const passage = cite === "t" ? meta.work.title
@@ -1424,7 +1459,13 @@ export async function renderWorkView(
       toggleMarks();
     } else if (e.key === "v" && !e.metaKey && !e.ctrlKey && !e.altKey && hasTranslation) {
       setDeskMode(readingMode === "veil" ? "parallel" : "veil");
-    } else if (e.key === " " && readingMode === "veil" && focusedRowEl && !target?.closest(".tb-pop, .passage-jump")) {
+    } else if (
+      e.key === " "
+      && !e.metaKey && !e.ctrlKey && !e.altKey
+      && readingMode === "veil"
+      && focusedRowEl
+      && !target?.closest("button, a[href], summary, [role='button'], [role='switch'], .tb-pop, .passage-jump")
+    ) {
       e.preventDefault();
       togglePeek(focusedRowEl);
     }
@@ -1456,7 +1497,7 @@ export async function renderWorkView(
     onScriptChange: () => {
       applyDisplayScript(root, readerId, pack);
       renumberSourceNotes(textEl);
-      if (currentWord) {
+      if (scholiaMode === "word" && currentWord) {
         void inspectWord(currentWord, false, false);
       }
     },
