@@ -193,9 +193,9 @@ The draft has not yet been checked by a reader of Greek. Corrections are welcome
 
 ## 333
 
-**Chorus.** Many are the wonders, and none is more wonderful than man. This creature crosses the grey sea in the winter south wind, passing under the surges that break all round him. He wears away Earth, the highest of the gods, the undying, the untiring, as the ploughs go back and forth year after year, turning the soil with the offspring of horses.
+**Chorus.** Many are the uncanny things, and nothing is more uncanny than man. This creature crosses the grey sea in the winter south wind, passing under the surges that break all round him. He wears away Earth, the highest of the gods, the undying, the untiring, as the ploughs go back and forth year after year, turning the soil with the offspring of horses.
 
-> The “first stasimon” (332 ff.) turns on the ambiguity of *deinos*, “wonderful” and “terrible”: the ode praises human ingenuity but ends by marking its moral limit. “Wonders” here keeps both senses open.
+> The “first stasimon” (332 ff.) turns on the range of *deinos*—at once “terrible”, “uncanny”, and “marvellously clever”: the ode celebrates human ingenuity yet ends by marking its moral limit. No single English word holds all of those senses; “uncanny” preserves the unease and awe that “wonderful” would smooth away.
 
 ## 343
 

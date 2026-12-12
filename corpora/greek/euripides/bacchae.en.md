@@ -35,7 +35,7 @@ The English is prose, faithful line by line in sense, and keeps the double meani
 
 ## 105
 
-**Chorus.** O Thebes, nurse of Semele, crown yourself with ivy; burst into bloom, burst into bloom with green bryony of fair fruit, and join in the Bacchic rite with branches of oak or fir; put on the fawnskins of dappled coats and adorn them with tufts of white wool—and treat the wanton fennel-wands as holy. Straightway the whole land will dance—whoever leads the revel-bands is Bromius—to the mountain, to the mountain, where the throng of women waits, goaded by Dionysus away from the looms and shuttles.
+**Chorus.** O Thebes, nurse of Semele, crown yourself with ivy; burst into bloom, burst into bloom with green bryony of fair fruit, and join in the Bacchic rite with branches of oak or fir; put on the fawnskins of dappled coats and adorn them with tufts of white wool—and treat the wanton fennel-wands as holy. At once the whole land will dance—whoever leads the revel-bands is Bromius—to the mountain, to the mountain, where the throng of women waits, goaded by Dionysus away from the looms and shuttles.
 
 ## 120
 
@@ -45,7 +45,7 @@ The English is prose, faithful line by line in sense, and keeps the double meani
 
 ## 135
 
-**Chorus.** He is sweet on the mountains, when he drops to the ground from the racing bands, wearing the holy fawnskin, hunting the blood of the slaughtered goat, a raw-eaten delight, rushing to the Phrygian, the Lydian mountains; and the leader is Bromius—Euoi! The ground flows with milk, flows with wine, flows with the nectar of bees. And the Bacchant, holding up the blazing flame of the pine-torch like the smoke of Syrian frankincense, darts from the fennel-wand, goading the wanderers on with running and dances, rousing them with shouts, and flinging his delicate locks into the upper air. And amid the cries he thunders out words like these:
+**Chorus.** He is sweet on the mountains, when he drops to the ground from the racing bands, wearing the holy fawnskin, hunting the blood of the slaughtered goat, the delight of eating raw flesh, rushing to the Phrygian, the Lydian mountains; and the leader is Bromius—Euoi! The ground flows with milk, flows with wine, flows with the nectar of bees. And the Bacchant, holding up the blazing flame of the pine-torch like the smoke of Syrian frankincense, darts from the fennel-wand, goading the wanderers on with running and dances, rousing them with shouts, and flinging his delicate locks into the upper air. And amid the cries he thunders out words like these:
 
 > “The Bacchant” (145) may be Dionysus himself or his leading votary; the Greek does not distinguish them.
 

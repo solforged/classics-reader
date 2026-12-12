@@ -57,7 +57,7 @@ The English is prose, faithful line by line in sense. The draft has not yet been
 
 ## 1.79
 
-**Thyrsis.** Begin, dear Muses, begin the herdsman’s song. The cowherds came, the shepherds came, the goatherds came; all asked what ailment he suffered. Priapus came and said: “Poor Daphnis, why do you waste away, while the maiden goes about on foot by every spring, through every grove—begin, dear Muses, begin the herdsman’s song—looking for you? Ah, you are a hopeless lover, far gone and helpless. You used to be called a cowherd, but now you look like a goatherd. The goatherd, when he sees the bleating nanny-goats being mounted, wastes away with his eyes, because he was not made a billy-goat himself.
+**Thyrsis.** Begin, dear Muses, begin the herdsman’s song. The cowherds came, the shepherds came, the goatherds came; all asked what ailment he suffered. Priapus came and said: “Poor Daphnis, why do you waste away, while the maiden goes about on foot by every spring, through every grove”—begin, dear Muses, begin the herdsman’s song—“looking for you? Ah, you are a hopeless lover, far gone and helpless. You used to be called a cowherd, but now you look like a goatherd. The goatherd, when he sees the bleating nanny-goats being mounted, wastes away with his eyes, because he was not made a billy-goat himself.”
 
 > Priapus is the rustic god of fertility. The refrain at 1.84 interrupts his sentence; his speech runs to 1.91.
 
@@ -71,39 +71,39 @@ The English is prose, faithful line by line in sense. The draft has not yet been
 
 ## 1.99
 
-**Thyrsis.** Begin, dear Muses, begin the herdsman’s song again. And Daphnis answered her in turn: “Cruel Cypris, Cypris deserving of wrath, Cypris hateful to mortals! Already you say that the sun has wholly set for me; but even in Hades Daphnis will be a bitter pain to Love.
+**Thyrsis.** Begin, dear Muses, begin the herdsman’s song again. And Daphnis answered her in turn: “Cruel Cypris, Cypris deserving of wrath, Cypris hateful to mortals! Already you say that the sun has wholly set for me; but even in Hades Daphnis will be a bitter pain to Love.”
 
 ## 1.104
 
-**Thyrsis.** Begin, dear Muses, begin the herdsman’s song again. “It is told how the herdsman had Cypris—go to Ida, go to Anchises. There are oaks there, and galingale grows. Begin, dear Muses, begin the herdsman’s song. Adonis too is in his bloom, since he also pastures flocks, and strikes down hares, and hunts all the wild beasts.
+**Thyrsis.** Begin, dear Muses, begin the herdsman’s song again. “It is told how the herdsman had Cypris—go to Ida, go to Anchises. There are oaks there, and galingale grows.” —Begin, dear Muses, begin the herdsman’s song.— “Adonis too is in his bloom, since he also pastures flocks, and strikes down hares, and hunts all the wild beasts.”
 
 > 1.105–106 are textually difficult; the sense is that Daphnis taunts Cypris by pointing her to her herdsman-lover Anchises on Mount Ida. Adonis, a hunter, was her other beloved. 1.109: not in this text.
 
 ## 1.111
 
-**Thyrsis.** Begin, dear Muses, begin the herdsman’s song. “Go again and stand near Diomedes, and say: ‘I have beaten Daphnis the cowherd, but fight me.’
+**Thyrsis.** Begin, dear Muses, begin the herdsman’s song. “Go again and stand near Diomedes, and say: ‘I have beaten Daphnis the cowherd, but fight me.’”
 
 > Diomedes, king of Argos, wounded Aphrodite at Troy (Iliad 5).
 
 ## 1.114
 
-**Thyrsis.** Begin, dear Muses, begin the herdsman’s song again. “O wolves, O jackals, O bears that lair in the mountains, farewell. I, Daphnis the herdsman, am no longer among you in the wood, no longer in the thickets or groves. Farewell, Arethusa, and you rivers that pour your fair water down the Thymbris.
+**Thyrsis.** Begin, dear Muses, begin the herdsman’s song again. “O wolves, O jackals, O bears that lair in the mountains, farewell. I, Daphnis the herdsman, am no longer among you in the wood, no longer in the thickets or groves. Farewell, Arethusa, and you rivers that pour your fair water down the Thymbris.”
 
 > Arethusa is a spring at Syracuse; the Thymbris is a Sicilian river.
 
 ## 1.119
 
-**Thyrsis.** Begin, dear Muses, begin the herdsman’s song again. “I am that Daphnis who pastured the cows here, that Daphnis who watered the bulls and calves here.
+**Thyrsis.** Begin, dear Muses, begin the herdsman’s song again. “I am that Daphnis who pastured the cows here, that Daphnis who watered the bulls and calves here.”
 
 ## 1.122
 
-**Thyrsis.** Begin, dear Muses, begin the herdsman’s song again. “O Pan, Pan, whether you are on the high mountains of Lycaeus, or range over great Maenalus, come now to the island of Sicily; leave Helice’s barrow and that steep tomb of Lycaon’s descendant, which even the blessed gods admire.
+**Thyrsis.** Begin, dear Muses, begin the herdsman’s song again. “O Pan, Pan, whether you are on the high mountains of Lycaeus, or range over great Maenalus, come now to the island of Sicily; leave Helice’s barrow and that steep tomb of Lycaon’s descendant, which even the blessed gods admire.”
 
 > Lycaeus and Maenalus are mountains of Arcadia, Pan’s home. Helice is Callisto, daughter of Lycaon, changed into the Great Bear; the “son of Lycaon” (Λυκαονίδαο) is read as her son Arcas, Lycaon’s grandson.
 
 ## 1.127
 
-**Thyrsis.** Cease, Muses, come, cease the herdsman’s song. “Come, lord, and take this fine sweet-breathing pipe fastened with wax, bound round at the lip; for I am already being dragged to Hades by love.
+**Thyrsis.** Cease, Muses, come, cease the herdsman’s song. “Come, lord, and take this fine sweet-breathing pipe fastened with wax, bound round at the lip; for I am already being dragged to Hades by love.”
 
 > The refrain changes here from “begin” to “cease”, as the song nears its end.
 

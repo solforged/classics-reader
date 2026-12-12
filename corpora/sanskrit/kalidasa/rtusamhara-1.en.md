@@ -13,7 +13,7 @@ The sun is fierce and the moon longed for; pools of water are ever broken by tho
 
 ## 1.2
 
-Nights whose dark blue lines of cloud are broken by the moon, here and there a house with wondrous fountain-machines, jewels of many kinds, and moist sandal paste become, in summer, my dear, things people resort to.
+Nights whose dark blue bands of cloud are broken by the moon, here and there a house with wondrous cooling fountains, jewels of every kind, and moist sandal paste—these, my dear, are what people seek in summer.
 
 > *Jalayantra*: a fountain or water-sprinkling device used to cool a house.
 

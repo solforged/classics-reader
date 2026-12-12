@@ -119,7 +119,7 @@ Rumour is not always wrong; sometimes it even chooses. As consul he betrothed hi
 
 I shall set out the position and peoples of Britain, already recorded by many writers, not to rival their care or talent, but because it was only then that the island was completely subdued. So what earlier authors, lacking certain knowledge, embellished with eloquence, will be handed down on the strength of the facts.
 
-Britain, the largest of the islands known to Roman knowledge, stretches in length and climate toward Germany on the east and Spain on the west; to the south it is even in sight of the Gauls. Its northern parts, with no land opposite, are beaten by a vast, open sea.
+Britain, the largest of the islands within Roman knowledge, stretches in length and climate toward Germany on the east and Spain on the west; to the south it is even in sight of the Gauls. Its northern parts, with no land opposite, are beaten by a vast, open sea.
 
 Livy among the ancients, Fabius Rusticus among recent writers, both most eloquent authors, likened the shape of the whole of Britain to an oblong dish or a double axe.
 

@@ -17,9 +17,9 @@ The draft has not yet been checked by a reader of Sanskrit. Corrections are welc
 
 ## 1.2
 
-The poet Jayadeva makes this poem, a prabandha filled with tales of the love-sports of glorious Vāsudeva — he whose mind’s dwelling is adorned by the deeds of the goddess of speech, and who is the emperor of bards at the feet of Padmāvatī.
+The poet Jayadeva—whose mind’s dwelling is painted with the deeds of the goddess of speech, and who is the sovereign minstrel attending Padmāvatī’s feet—composes this prabandha filled with tales of the love-play of glorious Vāsudeva.
 
-> Padmāvatī is traditionally his wife. Vāsudeva is a name of Kṛṣṇa. A prabandha is a connected poem composed of songs.
+> *Padmāvatīcaraṇacāraṇacakravartī* puns on *caraṇa* (“foot”, also “movement, dance”) and *cāraṇa* (“bard, minstrel”, also “one who sets in motion”): Jayadeva is both sovereign minstrel at the feet of his wife Padmāvatī (traditionally a dancer, whose dancing feet he guides) and devotee of Padmāvatī as the lotus-goddess Lakṣmī. Vāsudeva is a name of Kṛṣṇa. A prabandha is a connected poem composed of songs.
 
 ## 1.3
 
@@ -69,7 +69,7 @@ In your stride you trick Bali, wondrous dwarf, you who purify the people with th
 
 ## 1.11
 
-You bathe the world, its sin gone, in water that is the blood of the warrior class, and so quench the fire of worldly existence.
+You bathe the world, cleansed of sin, in a flood of warriors’ blood, and quench the fever of worldly existence.
 
 > Paraśurāma, of the Bhṛgu line, destroyed the kṣatriyas twenty-one times.
 
