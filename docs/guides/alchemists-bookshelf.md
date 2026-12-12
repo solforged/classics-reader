@@ -1,7 +1,5 @@
 # The Alchemist’s Bookshelf
 
-[Back to the candidate map](../reader-candidates.md)
-
 What might a Latin-reading practitioner around 1400 have kept beside a furnace? [Cambridge University Library, MS Add. 4087](https://medieval.lib.cam.ac.uk/catalogue/University%20Library/MS-ADD-04087) gives a sense of the company these books kept.
 
 This early fifteenth-century miscellany has a text attributed to Hermes on stars, herbs and stones (ff. 37r–38r), drawings of alchemical apparatus in the margins (ff. 56v–58v), and a tract on grafting trees and preserving wine (ff. 61r–71r). It is a model for the selection, not a claim that one owner had all six readings.

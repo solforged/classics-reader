@@ -1,7 +1,5 @@
 # House of Wisdom
 
-[Back to the candidate map](../reader-candidates.md)
-
 This is a shelf in the spirit of the translation movement, not a reconstruction of a Baghdad library. It places Arabic and Persian prose beside the *Muqaddimah* and the *Shahnameh*. The later historians are not witnesses to the founding of the House of Wisdom.
 
 ## Start here
@@ -15,12 +13,3 @@ This is a shelf in the spirit of the translation movement, not a reconstruction 
 - **Al-Ṭabarī, *History of the Prophets and Kings*: the Kūfans’ letters to al-Ḥusayn (Arabic).** Begin at `Ṭab. 351.1`, where al-Ṭabarī pivots from a short summary to Abū Mikhnaf’s fuller account, opening with Ibn Muṭīʿ’s warning against Kūfa (`351.2`). Read `352.2–353.6` for the three waves of Kūfan letters and al-Ḥusayn’s reply defining the imam, `354.5–355.2` for Muslim ibn ʿAqīl’s desert letters, and `355.4–355.6` for the Kūfa assembly closing on eyewitness Muḥammad ibn Bishr’s refusal to lie. Transmitter chains (*isnāds*) are preserved in full and each quoted letter sits on its own labeled row. Citations give the starting page in Muḥammad Abū l-Faḍl Ibrāhīm’s Dār al-Maʿārif edition, vol. V, pp. 351–355, then the reader’s passage number. [Arabic passage on Shamela](https://shamela.ws/book/9783/2811) · [OpenITI text (CC BY-NC-SA 4.0)](https://github.com/OpenITI/0325AH/blob/04a2bfdd5f4d6fcfcf5f3021fa0a937ebc67dbb4/data/0310Tabari/0310Tabari.Tarikh/0310Tabari.Tarikh.Shamela0009783BK1-ara1.mARkdown) · [Howard, vol. XIX, for comparison](https://archive.org/details/tabarivolume19).
 
 The English is a new AI-assisted draft in each case. The editions give selected words a contextual reading and gloss, not a full morphological analysis. Open **About this edition** in a work for its boundaries, witnesses and reuse terms.
-
-## What to translate next
-
-| Reading | First passage and editorial choice |
-|---|---|
-| **PERF 558 (Greek and Arabic, 22 AH / 643 CE)** | A receipt for sheep in Egypt: the Greek gives the total of 65 and the Arabic itemizes 50 and 15. Read each inscription as a record of the transaction, not as a literal translation of the other. Establish rights to the transcription separately from the photograph. [Papyrus and the two texts](https://www.islamic-awareness.org/history/islam/papyri/perf558). |
-| **Ibn al-Muqaffaʿ and Naṣrallāh Munshī, *Kalīla wa-Dimna* (Arabic and Persian)** | “The Ring-Dove”: the trapped birds lift the net together. Compare the counsel, the escape and the mouse’s response across two tellers. Choose one identified witness for each and align by episode; the Persian is a retelling. [Arabic edition](https://muse.jhu.edu/book/111050) · [Persian text](https://ganjoor.net/monshi/kelile-demni). |
-
-The links for future readings identify texts or editions to consult, not permission to redistribute a modern translation or transcription.
