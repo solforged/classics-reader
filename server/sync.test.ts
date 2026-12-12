@@ -66,14 +66,8 @@ const request = (
   });
 };
 
-async function push(
-  db: D1Database,
-  key: string,
-  body: object,
-  now = NOW,
-  maxPullRows?: number,
-): Promise<SyncResponse> {
-  const res = await sync(db, request("POST", key, JSON.stringify(body)), now, maxPullRows);
+async function push(db: D1Database, key: string, body: object, now = NOW): Promise<SyncResponse> {
+  const res = await sync(db, request("POST", key, JSON.stringify(body)), now);
   expect(res.status).toBe(200);
   return (await res.json()) as SyncResponse;
 }
@@ -165,32 +159,6 @@ describe("sync", () => {
     expect(streamed.status).toBe(413);
     expect(chunksPulled).toBe(5); // 4 × 256 KiB = 1 MiB, 5th chunk crosses limit and aborts
     expect(cancelled).toBe(true);
-  });
-
-  test("paginates large pulls across seq boundaries with hasMore without dropping or duplicating rows", async () => {
-    const { db, key } = await account();
-    await push(db, key, { since: 0, vocab: [word("w1", 1, 10), word("w2", 1, 10), word("w3", 1, 10)], grammar: [] });
-    await push(db, key, { since: 1, vocab: [word("w4", 3, 20), word("w5", 3, 20)], grammar: [{ lang: "grc", feat: "Case=Gen", status: 1, at: 20 }] });
-    await push(db, key, { since: 2, vocab: [word("w6", 1, 30)], grammar: [{ lang: "grc", feat: "Mood=Opt", status: 3, at: 30 }] });
-
-    const seenVocab: string[] = [];
-    const seenGrammar: string[] = [];
-    let since = 0;
-    let pages = 0;
-    while (true) {
-      pages++;
-      const page = await push(db, key, { since, vocab: [], grammar: [] }, NOW, 3);
-      seenVocab.push(...page.vocab.map((v) => v.lemma));
-      seenGrammar.push(...page.grammar.map((g) => g.feat));
-      since = page.cursor;
-      if (!page.hasMore) break;
-      expect(pages).toBeLessThan(10);
-    }
-
-    expect(pages).toBe(2);
-    expect(since).toBe(3);
-    expect(seenVocab).toEqual(["w1", "w2", "w3", "w4", "w5", "w6"]);
-    expect(seenGrammar).toEqual(["Case=Gen", "Mood=Opt"]);
   });
 
   test("accepts a key typed in lower case with dashes, and refuses unknown keys and malformed bodies", async () => {

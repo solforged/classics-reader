@@ -49,14 +49,10 @@ export interface SyncResponse {
   cursor: number;
   vocab: VocabChoice[];
   grammar: GrammarChoice[];
-  /** Present when more rows remain beyond the per-response cap; repeat the pull with `since: cursor`. */
-  hasMore?: true;
 }
 
 const MAX_BODY_BYTES = 1 << 20;
 const MAX_CHOICES = 5000;
-/** Per-table row cap on `POST /api/sync` pulls (always >= MAX_CHOICES so every single `seq` batch fits in one page). */
-export const MAX_PULL_ROWS = 10_000;
 
 const CROCKFORD = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 const KEY_BYTES = 16;
@@ -250,21 +246,8 @@ export async function deleteAccount(db: D1Database, request: Request): Promise<R
   return new Response(null, { status: 204 });
 }
 
-interface SeqVocabRow extends VocabChoice {
-  seq: number;
-}
-
-interface SeqGrammarRow extends GrammarChoice {
-  seq: number;
-}
-
-/** `POST /api/sync`: merges the device's choices and returns stored changes after its cursor, in one transaction. */
-export async function sync(
-  db: D1Database,
-  request: Request,
-  now: number,
-  maxPullRows = MAX_PULL_ROWS,
-): Promise<Response> {
+/** `POST /api/sync`: merges the device's choices and returns everything stored after its cursor, in one transaction. */
+export async function sync(db: D1Database, request: Request, now: number): Promise<Response> {
   if (!isJsonContentType(request)) return unsupportedMediaType();
   const accountId = await authenticate(db, request);
   if (accountId === null) return unauthorized();
@@ -280,78 +263,28 @@ export async function sync(
   const req = parseSyncRequest(body, now);
   if (typeof req === "string") return json({ error: req }, 400);
 
-  const limit = Math.max(1, maxPullRows);
-  const pullVocab = db
-    .prepare("SELECT lang, lemma, homograph, status, at, seq FROM vocab WHERE account_id = ? AND seq > ? ORDER BY seq, lang, lemma, homograph LIMIT ?")
-    .bind(accountId, req.since, limit + 1);
-  const pullGrammar = db
-    .prepare("SELECT lang, feat, status, at, seq FROM grammar WHERE account_id = ? AND seq > ? ORDER BY seq, lang, feat LIMIT ?")
-    .bind(accountId, req.since, limit + 1);
-
   const hasWrites = req.vocab.length > 0 || req.grammar.length > 0;
-  let accountSeq: number | undefined;
-  let rawVocab: SeqVocabRow[];
-  let rawGrammar: SeqGrammarRow[];
-
-  if (hasWrites) {
-    const stmts: D1PreparedStatement[] = [
+  // Read-only polls skip bumping accounts.seq and skip empty upserts.
+  const stmts: D1PreparedStatement[] = hasWrites
+    ? [
       db.prepare("UPDATE accounts SET seq = seq + 1, synced_at = ?2 WHERE id = ?1 RETURNING seq").bind(accountId, now),
-    ];
-    if (req.vocab.length > 0) stmts.push(db.prepare(UPSERT_VOCAB).bind(accountId, JSON.stringify(req.vocab)));
-    if (req.grammar.length > 0) stmts.push(db.prepare(UPSERT_GRAMMAR).bind(accountId, JSON.stringify(req.grammar)));
-    stmts.push(pullVocab, pullGrammar);
+      ...(req.vocab.length > 0 ? [db.prepare(UPSERT_VOCAB).bind(accountId, JSON.stringify(req.vocab))] : []),
+      ...(req.grammar.length > 0 ? [db.prepare(UPSERT_GRAMMAR).bind(accountId, JSON.stringify(req.grammar))] : []),
+    ]
+    : [db.prepare("SELECT seq FROM accounts WHERE id = ?").bind(accountId)];
+  stmts.push(
+    db.prepare("SELECT lang, lemma, homograph, status, at FROM vocab WHERE account_id = ? AND seq > ?").bind(accountId, req.since),
+    db.prepare("SELECT lang, feat, status, at FROM grammar WHERE account_id = ? AND seq > ?").bind(accountId, req.since),
+  );
 
-    const results = await db.batch(stmts);
-    accountSeq = (results[0]?.results[0] as { seq: number } | undefined)?.seq;
-    rawVocab = results.at(-2)!.results as unknown as SeqVocabRow[];
-    rawGrammar = results.at(-1)!.results as unknown as SeqGrammarRow[];
-  } else {
-    // Read-only poll: skip bumping accounts.seq and skip empty upserts.
-    const [acct, vocabRes, grammarRes] = await db.batch([
-      db.prepare("SELECT seq FROM accounts WHERE id = ?").bind(accountId),
-      pullVocab,
-      pullGrammar,
-    ]);
-    accountSeq = (acct?.results[0] as { seq: number } | undefined)?.seq;
-    rawVocab = vocabRes!.results as unknown as SeqVocabRow[];
-    rawGrammar = grammarRes!.results as unknown as SeqGrammarRow[];
-  }
-
+  const results = await db.batch(stmts);
+  const cursor = (results[0]?.results[0] as { seq: number } | undefined)?.seq;
   // Deleted between authenticating and this batch.
-  if (accountSeq === undefined) return unauthorized();
-
-  const vocabOverflow = rawVocab.length > limit;
-  const grammarOverflow = rawGrammar.length > limit;
-
-  let cursor = accountSeq;
-  let hasMore = false;
-  let pageVocab = rawVocab;
-  let pageGrammar = rawGrammar;
-
-  if (vocabOverflow || grammarOverflow) {
-    hasMore = true;
-    const cutSeq = Math.min(
-      vocabOverflow ? rawVocab[limit]!.seq : Infinity,
-      grammarOverflow ? rawGrammar[limit]!.seq : Infinity,
-    );
-    const beforeCutVocab = rawVocab.filter((row) => row.seq < cutSeq);
-    const beforeCutGrammar = rawGrammar.filter((row) => row.seq < cutSeq);
-    if (beforeCutVocab.length > 0 || beforeCutGrammar.length > 0) {
-      pageVocab = beforeCutVocab;
-      pageGrammar = beforeCutGrammar;
-      cursor = cutSeq - 1;
-    } else {
-      pageVocab = rawVocab.slice(0, limit);
-      pageGrammar = rawGrammar.slice(0, limit);
-      cursor = cutSeq;
-    }
-  }
-
+  if (cursor === undefined) return unauthorized();
   const response: SyncResponse = {
     cursor,
-    vocab: pageVocab.map(({ lang, lemma, homograph, status, at }) => ({ lang, lemma, homograph, status, at })),
-    grammar: pageGrammar.map(({ lang, feat, status, at }) => ({ lang, feat, status, at })),
-    ...(hasMore ? { hasMore: true as const } : {}),
+    vocab: results.at(-2)!.results as unknown as VocabChoice[],
+    grammar: results.at(-1)!.results as unknown as GrammarChoice[],
   };
   return json(response);
 }
