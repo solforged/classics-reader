@@ -1,15 +1,17 @@
 // Tests of the shared fetch against a local server: retries, mirrors, hash checks, rate limits, a cache that is verified,
 // and one archive downloaded once for all its members.
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { download, downloadToFile, fetchPinned, gutenbergMirrors, stream } from "./fetch";
+import { download, downloadToFile, fetchPinned, gutenbergMirrors, retryAfterMs, stream } from "./fetch";
+import { scanKaikki } from "./kaikki";
 import { sha256 } from "./pins";
+import { zipMember } from "./zip";
 
 const hits = new Map<string, number>();
-/** Handlers by path; each gets the number of this path's request, from 1. */
-const routes = new Map<string, (hit: number) => Response>();
+/** Routes may return a Response or a Promise<Response> (for timeout testing). */
+const routes = new Map<string, (hit: number) => Response | Promise<Response>>();
 let server: Bun.Server<undefined>;
 let dir: string;
 let base: string;
@@ -111,10 +113,29 @@ describe("download", () => {
     expect(new TextDecoder().decode(await download(primary, { ...fast, sha: sha256("new"), mirrors: [mirror] }))).toBe("new");
   });
 
-  test("waits out a rate limit as Retry-After says", async () => {
+  test("waits out a rate limit as Retry-After says, and caps unbounded Retry-After values", async () => {
     routes.set("/limited", (hit) => hit < 3 ? new Response("slow down", { status: 429, headers: { "Retry-After": "0" } }) : new Response("ok"));
     expect(new TextDecoder().decode(await download(`${base}/limited`, fast))).toBe("ok");
     expect(requests("/limited")).toBe(3);
+
+    expect(retryAfterMs("999999", 10_000, 60_000)).toBe(60_000);
+    expect(retryAfterMs("-5", 10_000, 60_000)).toBe(0);
+    expect(retryAfterMs("", 10_000, 60_000)).toBe(10_000);
+    expect(retryAfterMs(null, 10_000, 60_000)).toBe(10_000);
+
+    routes.set("/limited-huge", (hit) =>
+      hit === 1 ? new Response("slow down", { status: 429, headers: { "Retry-After": "86400" } }) : new Response("capped"),
+    );
+    expect(new TextDecoder().decode(await download(`${base}/limited-huge`, { ...fast, maxRetryAfterMs: 5 }))).toBe("capped");
+    expect(requests("/limited-huge")).toBe(2);
+  });
+
+  test("aborts stalled downloads via AbortSignal.timeout", async () => {
+    routes.set("/slow", async () => {
+      await Bun.sleep(150);
+      return new Response("too late");
+    });
+    await expect(download(`${base}/slow`, { ...fast, timeoutMs: 25 })).rejects.toThrow();
   });
 
   test("checks the pin against the member of a zip archive", async () => {
@@ -140,18 +161,19 @@ describe("stream", () => {
 });
 
 describe("fetchPinned", () => {
-  test("verifies cached files against their pins when asked, without a request", async () => {
+  test("verifies cached pinned files by default without a request, and allows opting out with verify: false", async () => {
     const url = serve("/pinned", "pinned text");
     const cache = join(dir, "verify");
     const spec = { dir: cache, sources: { "a/pinned.txt": [url, sha256("pinned text")] as const }, ...fast };
     await fetchPinned(spec, false);
     expect(requests("/pinned")).toBe(1);
-    await fetchPinned({ ...spec, verify: true }, false);
+    expect(await readdir(join(cache, "a"))).toEqual(["pinned.txt"]);
+    await fetchPinned(spec, false);
     expect(requests("/pinned")).toBe(1);
     await Bun.write(join(cache, "a/pinned.txt"), "tampered");
-    await fetchPinned(spec, false);
-    await expect(fetchPinned({ ...spec, verify: true }, false)).rejects.toThrow("SHA-256");
-    await fetchPinned({ ...spec, verify: true }, true);
+    await expect(fetchPinned(spec, false)).rejects.toThrow("SHA-256");
+    await fetchPinned({ ...spec, verify: false }, false);
+    await fetchPinned(spec, true);
     expect(await Bun.file(join(cache, "a/pinned.txt")).text()).toBe("pinned text");
   });
 
@@ -218,5 +240,49 @@ describe("gutenbergMirrors", () => {
       .toEqual(["https://gutenberg.pglaf.org/7/3/5/3/73533/73533-h/73533-h.htm"]);
     expect(gutenbergMirrors("https://www.gutenberg.org/cache/epub/1004/pg1004.txt")).toEqual(["https://gutenberg.pglaf.org/cache/epub/1004/pg1004.txt"]);
     expect(gutenbergMirrors("https://example.org/pg1004.txt")).toEqual([]);
+  });
+});
+
+describe("zipMember and scanKaikki safety", () => {
+  test("zipMember validates EOCD commentLength and rejects truncated or out-of-bounds entries", async () => {
+    // Valid zip with a trailing archive comment containing a fake EOCD signature (0x06054b50) whose commentLength does not match EOF.
+    const baseBytes = new Uint8Array(await zip({ "a.txt": "hello" }).arrayBuffer());
+    const comment = new Uint8Array([0x50, 0x4b, 0x05, 0x06, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x21]);
+    const withComment = new Uint8Array(baseBytes.length + comment.length);
+    withComment.set(baseBytes, 0);
+    withComment.set(comment, baseBytes.length);
+    new DataView(withComment.buffer).setUint16(baseBytes.length - 2, comment.length, true);
+    expect(new TextDecoder().decode(zipMember(withComment, "a.txt"))).toBe("hello");
+
+    // Truncated archive and out-of-bounds local payload throw clean errors instead of clamping silently.
+    expect(() => zipMember(new Uint8Array(10), "a.txt")).toThrow(/end-of-directory/);
+    const corruptSize = new Uint8Array(baseBytes);
+    const eocdAt = corruptSize.length - 22;
+    const cdAt = new DataView(corruptSize.buffer).getUint32(eocdAt + 16, true);
+    new DataView(corruptSize.buffer).setUint32(cdAt + 20, 99999, true); // packed > archive length
+    expect(() => zipMember(corruptSize, "a.txt")).toThrow(/extends past end/);
+  });
+
+  test("scanKaikki matches compact and reordered JSON lines and flushes trailing UTF-8", async () => {
+    const dumpPath = join(dir, "kaikki-test.jsonl");
+    const content = [
+      '{"lang":"Latin","pos":"verb","word":"amō"}',
+      '{"word": "βίος", "lang": "Ancient Greek"}',
+      '{"pos":"noun","translations":[{"lang":"Latin","word":"amō"}],"word":"love","lang":"English"}',
+      '{"word":"μῆνις","lang":"Ancient Greek"}',
+    ].join("\n"); // no trailing newline
+    await Bun.write(dumpPath, content);
+
+    const latHits: { word: string; lang: string }[] = [];
+    for await (const e of scanKaikki<{ word: string; lang: string }>(dumpPath, "Latin", (w) => w.toLowerCase(), new Set(["amō"]))) {
+      latHits.push(e);
+    }
+    expect(latHits).toEqual([{ lang: "Latin", pos: "verb", word: "amō" } as unknown as { word: string; lang: string }]);
+
+    const grcHits: { word: string; lang: string }[] = [];
+    for await (const e of scanKaikki<{ word: string; lang: string }>(dumpPath, "Ancient Greek", (w) => w, new Set(["μῆνις"]))) {
+      grcHits.push(e);
+    }
+    expect(grcHits).toEqual([{ word: "μῆνις", lang: "Ancient Greek" }]);
   });
 });

@@ -86,12 +86,12 @@ export async function readConllu(language: UdpipeLanguage, unit: string, path: s
 /** The folded keys of the words of CoNLL-U units, for the Wiktionary extract: what a reader's `keysOf` makes of each word. */
 export async function conlluKeys(
   language: UdpipeLanguage,
-  units: Iterable<readonly [unit: string, path: string, ...rest: unknown[]]>,
+  units: Iterable<readonly [unit: string, path: string, sha?: string]>,
   keysOf: (word: Token) => Iterable<string>,
 ): Promise<Set<string>> {
   const keys = new Set<string>();
-  for (const [unit, path] of units) {
-    for (const par of await readConllu(language, unit, path)) {
+  for (const [unit, path, sha] of units) {
+    for (const par of await readConllu(language, unit, path, sha)) {
       for (const sent of par.sentences) {
         for (const surf of sent.surfaces) for (const word of surf.words) for (const key of keysOf(word)) keys.add(key);
       }

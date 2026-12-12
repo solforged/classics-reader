@@ -37,6 +37,10 @@ export interface RequestOptions {
   backoffMs?: number;
   /** Host → least milliseconds between the starts of requests to it, for a host that limits its rate. */
   spacing?: Readonly<Record<string, number>>;
+  /** Per-request timeout in milliseconds (default 60s for buffered downloads, 30m for streams). */
+  timeoutMs?: number;
+  /** Upper bound in milliseconds on an HTTP 429 Retry-After pause (default 60s). */
+  maxRetryAfterMs?: number;
 }
 
 export interface DownloadOptions extends RequestOptions {
@@ -68,9 +72,12 @@ export interface PinnedSources {
   backoffMs?: number;
   /** Host → least milliseconds between requests to it, as in `RequestOptions`. */
   spacing?: Readonly<Record<string, number>>;
+  /** Per-request timeout and Retry-After cap in milliseconds, as in `RequestOptions`. */
+  timeoutMs?: number;
+  maxRetryAfterMs?: number;
   /** Downloads running at once (default 1). Above one, the log gives a summary instead of a line per file. */
   concurrency?: number;
-  /** Check each cached file against its pin, so that a file that has gone stale stops the fetch. */
+  /** Check each cached file against its pin, so that a file that has gone stale stops the fetch (default true). */
   verify?: boolean;
   /** A file the cache lacks is an error rather than a download. */
   offline?: boolean;
@@ -101,12 +108,33 @@ const userAgent = (reader: string) => `ClassicsReader/1.0 (${reader}; static par
 
 /** A rate-limited response is waited out this many times before it counts as the answer. */
 const RATE_LIMIT_RETRIES = 7;
+const DEFAULT_TIMEOUT_MS = 60_000;
+const STREAM_TIMEOUT_MS = 30 * 60_000;
+const MAX_RETRY_AFTER_MS = 60_000;
+
+/** Parses an HTTP `Retry-After` header (delta-seconds or HTTP-date) into milliseconds, bounded to `[0, maxMs]`. */
+export function retryAfterMs(header: string | null, defaultMs = 10_000, maxMs = MAX_RETRY_AFTER_MS): number {
+  const cap = Math.max(0, maxMs);
+  const fallback = Math.min(cap, Math.max(0, defaultMs));
+  const trimmed = header?.trim();
+  if (!trimmed) return fallback;
+  const seconds = Number(trimmed);
+  if (Number.isFinite(seconds)) return Math.min(cap, Math.max(0, Math.round(seconds * 1000)));
+  const at = Date.parse(trimmed);
+  if (Number.isFinite(at)) return Math.min(cap, Math.max(0, at - Date.now()));
+  return fallback;
+}
+
+const partPath = (dest: string): string => `${dest}.${process.pid}.${crypto.randomUUID()}.part`;
 
 /** When the next request to a host may start. */
 const nextStart = new Map<string, number>();
 
 /** One request, after the host's pause, with a rate limit (HTTP 429) waited out as the response's Retry-After says. */
-async function request(address: string, { reader, spacing }: RequestOptions): Promise<Response> {
+async function request(
+  address: string,
+  { reader, spacing, timeoutMs = DEFAULT_TIMEOUT_MS, maxRetryAfterMs = MAX_RETRY_AFTER_MS }: RequestOptions,
+): Promise<Response> {
   const host = new URL(address).host;
   for (let limited = 0; ; limited++) {
     const interval = spacing?.[host];
@@ -115,11 +143,13 @@ async function request(address: string, { reader, spacing }: RequestOptions): Pr
       nextStart.set(host, start + interval);
       if (start > Date.now()) await Bun.sleep(start - Date.now());
     }
-    const response = await fetch(address, { headers: { "User-Agent": userAgent(reader) } });
+    const response = await fetch(address, {
+      headers: { "User-Agent": userAgent(reader) },
+      signal: AbortSignal.timeout(timeoutMs),
+    });
     if (response.status !== 429 || limited === RATE_LIMIT_RETRIES) return response;
     await response.body?.cancel();
-    const seconds = Number(response.headers.get("retry-after") ?? 10);
-    await Bun.sleep(1000 * (Number.isFinite(seconds) ? seconds : 10));
+    await Bun.sleep(retryAfterMs(response.headers.get("retry-after"), 10_000, maxRetryAfterMs));
   }
 }
 
@@ -178,7 +208,7 @@ export const download = (url: string, options: DownloadOptions): Promise<Uint8Ar
 
 /** The chunks of a large download, hashed on the way: when `sha` is given the stream fails at its end if it does not match. */
 export async function* stream(url: string, options: RequestOptions & { sha?: string }): AsyncGenerator<Uint8Array> {
-  const response = await request(url, options);
+  const response = await request(url, { ...options, timeoutMs: options.timeoutMs ?? STREAM_TIMEOUT_MS });
   if (!response.ok || !response.body) throw new Error(`${url}: HTTP ${response.status}`);
   const hash = options.sha === undefined ? undefined : new Bun.CryptoHasher("sha256");
   for await (const chunk of response.body) {
@@ -194,7 +224,7 @@ export async function* stream(url: string, options: RequestOptions & { sha?: str
  * and does not match). Returns the size.
  */
 export async function downloadToFile(dest: string, url: string, options: RequestOptions & { sha?: string }): Promise<number> {
-  const part = `${dest}.${process.pid}.part`;
+  const part = partPath(dest);
   await mkdir(dirname(dest), { recursive: true });
   const out = Bun.file(part).writer();
   let size = 0;
@@ -236,7 +266,7 @@ export async function fetchPinned(spec: PinnedSources, force: boolean): Promise<
     const [url, sha, member] = typeof source === "string" ? ([source, undefined, undefined] as const) : source;
     const dest = join(dir, rel);
     if (!force && await exists(dest)) {
-      const checked = spec.verify && sha !== undefined;
+      const checked = (spec.verify ?? true) && sha !== undefined;
       if (checked) {
         const bytes = await Bun.file(dest).bytes();
         const actual = sha256(spec.pinnedPart ? spec.pinnedPart(rel, bytes) : bytes);
@@ -255,7 +285,14 @@ export async function fetchPinned(spec: PinnedSources, force: boolean): Promise<
       pinnedPart: spec.pinnedPart && ((part) => spec.pinnedPart!(rel, part)),
     }, archives);
     await mkdir(dirname(dest), { recursive: true });
-    await Bun.write(dest, bytes);
+    const part = partPath(dest);
+    try {
+      await Bun.write(part, bytes);
+      await rename(part, dest);
+    } catch (error) {
+      await rm(part, { force: true });
+      throw error;
+    }
     done.fetched++;
     if (!quiet) console.log(`fetched ${reader}/${rel} (${bytes.length.toLocaleString()} bytes)`);
   };

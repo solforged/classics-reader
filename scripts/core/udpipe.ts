@@ -4,12 +4,15 @@
 import { mkdir, rm } from "node:fs/promises";
 import { dirname, join, relative } from "node:path";
 import { parseConlluUnit, type UdpipeModel } from "./conllu";
+import { retryAfterMs } from "./fetch";
 import { ROOT } from "./outputs";
 import { sha256, SOURCE_ZSTD_LEVEL } from "./pins";
 import { parseSourceTsv } from "./source-tsv";
 
 const API = "https://lindat.mff.cuni.cz/services/udpipe/api/process";
 const ATTEMPTS = 5;
+const TIMEOUT_MS = 60_000;
+const MAX_RETRY_AFTER_MS = 60_000;
 
 export interface TagParagraph {
   n: number;
@@ -35,7 +38,12 @@ async function tagParagraph(text: string, model: UdpipeModel): Promise<string> {
   let failure: unknown;
   for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
     try {
-      const response = await fetch(API, { method: "POST", body });
+      const response = await fetch(API, { method: "POST", body, signal: AbortSignal.timeout(TIMEOUT_MS) });
+      if (response.status === 429 && attempt < ATTEMPTS) {
+        await response.body?.cancel();
+        await Bun.sleep(retryAfterMs(response.headers.get("retry-after"), attempt * 1500, MAX_RETRY_AFTER_MS));
+        continue;
+      }
       if (!response.ok) throw new Error(`UDPipe HTTP ${response.status}: ${await response.text()}`);
       const json = (await response.json()) as { result: string };
       if (!quotes.length && !apostrophes.length) return json.result;

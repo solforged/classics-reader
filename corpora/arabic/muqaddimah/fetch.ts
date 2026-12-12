@@ -9,7 +9,7 @@
 // kaikki.org has deprecated its Arabic file (no complete archived copy exists), so --kaikki can fail once the file is gone; a
 // build never needs it. If the dump is already in the cache (or MUQ_KAIKKI names a copy), --kaikki checks that
 // copy against the pin instead of downloading it.
-import { copyFile, exists, mkdir, rm } from "node:fs/promises";
+import { copyFile, exists, mkdir, readdir, rename, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { download, downloadToFile, verifyFile } from "../../../scripts/core/fetch";
 import { ROOT } from "../../../scripts/core/outputs";
@@ -24,25 +24,64 @@ async function cached(rel: string): Promise<boolean> {
   return hit;
 }
 
+async function cachedLane(): Promise<boolean> {
+  const dir = join(CACHE, DERIVED.lane);
+  if (!await exists(dir)) return false;
+  const entries = await readdir(dir).catch(() => []);
+  const hit = entries.some((name) => name.endsWith(".xml"));
+  if (hit) console.log(`cached  muqaddimah/${DERIVED.lane}`);
+  return hit;
+}
+
 async function fetchText(text: TextId): Promise<void> {
   const { url, sha256: sha, bytes: size, file } = TEXTS[text];
   const bytes = await download(url, { reader: "muqaddimah", sha });
   if (bytes.length !== size) throw new Error(`${url}: ${bytes.length} bytes, expected ${size}`);
-  await Bun.write(join(CACHE, file), bytes);
+  const dest = join(CACHE, file);
+  const part = `${dest}.${process.pid}.${crypto.randomUUID()}.part`;
+  try {
+    await Bun.write(part, bytes);
+    await rename(part, dest);
+  } catch (error) {
+    await rm(part, { force: true });
+    throw error;
+  }
   console.log(`fetched muqaddimah/${file} (${bytes.length.toLocaleString()} bytes)`);
 }
 
-/** The tarball, checked against its pin, unpacked without its top directory. */
+/** The tarball, checked against its pin, unpacked without its top directory into a temp dir and moved atomically. */
 async function fetchLane(): Promise<void> {
   const bytes = await download(LANE.url, { reader: "muqaddimah", sha: LANE.sha256 });
-  const tarball = join(CACHE, "lane.tar.gz");
-  await Bun.write(tarball, bytes);
+  const id = `${process.pid}-${crypto.randomUUID()}`;
+  const tarball = join(CACHE, `lane.${id}.tar.gz`);
+  const tmpDir = join(CACHE, `${DERIVED.lane}.tmp-${id}`);
+  const oldDir = join(CACHE, `${DERIVED.lane}.old-${id}`);
   const dir = join(CACHE, DERIVED.lane);
-  await rm(dir, { recursive: true, force: true });
-  await mkdir(dir, { recursive: true });
-  const untar = Bun.spawn(["tar", "-xzf", tarball, "--strip-components=1", "-C", dir], { stdio: ["ignore", "inherit", "inherit"] });
-  if ((await untar.exited) !== 0) throw new Error(`tar could not unpack ${tarball}`);
-  await rm(tarball);
+  let movedOld = false;
+  try {
+    await Bun.write(tarball, bytes);
+    await mkdir(tmpDir, { recursive: true });
+    const untar = Bun.spawn(["tar", "-xzf", tarball, "--strip-components=1", "-C", tmpDir], { stdio: ["ignore", "inherit", "inherit"] });
+    if ((await untar.exited) !== 0) throw new Error(`tar could not unpack ${tarball}`);
+    const entries = await readdir(tmpDir);
+    if (!entries.some((name) => name.endsWith(".xml"))) {
+      throw new Error(`tar unpacked no XML files into ${tmpDir}`);
+    }
+    if (await exists(dir)) {
+      await rename(dir, oldDir);
+      movedOld = true;
+    }
+    await rename(tmpDir, dir);
+    if (movedOld) await rm(oldDir, { recursive: true, force: true });
+  } catch (error) {
+    if (movedOld && !await exists(dir) && await exists(oldDir)) {
+      await rename(oldDir, dir).catch(() => {});
+    }
+    await rm(tmpDir, { recursive: true, force: true });
+    throw error;
+  } finally {
+    await rm(tarball, { force: true });
+  }
   console.log(`fetched muqaddimah/${DERIVED.lane}/ (Lane's Lexicon, ${LANE.credit})`);
 }
 
@@ -83,7 +122,7 @@ export async function fetchAll(argv: readonly string[]): Promise<void> {
   const force = argv.includes("--force");
   await mkdir(CACHE, { recursive: true });
   for (const text of TEXT_IDS) if (force || !await cached(TEXTS[text].file)) await fetchText(text);
-  if (force || !await cached(DERIVED.lane)) await fetchLane();
+  if (force || !await cachedLane()) await fetchLane();
   await checkVendored();
   if (argv.includes("--kaikki")) await fetchKaikki(force);
 }

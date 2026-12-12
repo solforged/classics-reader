@@ -9,14 +9,16 @@ import { COLLECTIONS } from "./collections";
 import { KYOTO_FILE } from "./common";
 import { SOURCES } from "./sources";
 
-const force = process.argv.includes("--force");
-const sources: Record<string, readonly [url: string, sha: string, member?: string]> = { ...SOURCES };
-for (const { id, sources: pins } of COLLECTIONS) {
-  for (const [rel, pin] of Object.entries(pins)) sources[join(id, rel)] = pin;
-}
-await fetchPinned({ reader: "chinese", sources, mirrors: gutenbergMirrors }, force);
-const extracts = COLLECTIONS.flatMap(({ id, kyoto }) => (kyoto ? [{ dest: join(id, KYOTO_FILE), ...kyoto }] : []));
-await fetchKyotoDocs("chinese", extracts, force);
-if (!process.argv.includes("--no-wiktionary")) {
-  await keepChineseWiktionary("chinese", process.argv.includes("--kaikki"), () => headwordsFromConllu(COLLECTIONS.flatMap((c) => c.conllu)));
+if (import.meta.main) {
+  const force = process.argv.includes("--force");
+  const sources: Record<string, readonly [url: string, sha: string, member?: string]> = { ...SOURCES };
+  for (const { id, sources: pins } of COLLECTIONS) {
+    for (const [rel, pin] of Object.entries(pins)) sources[join(id, rel)] = pin;
+  }
+  await fetchPinned({ reader: "chinese", sources, mirrors: gutenbergMirrors }, force);
+  const extracts = COLLECTIONS.flatMap(({ id, kyoto }) => (kyoto ? [{ dest: join(id, KYOTO_FILE), ...kyoto }] : []));
+  await fetchKyotoDocs("chinese", extracts, force);
+  if (!process.argv.includes("--no-wiktionary")) {
+    await keepChineseWiktionary("chinese", process.argv.includes("--kaikki"), () => headwordsFromConllu(COLLECTIONS.flatMap((c) => c.conllu)));
+  }
 }
