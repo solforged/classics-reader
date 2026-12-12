@@ -117,11 +117,12 @@ export function decodeWireContainer(bytes: Uint8Array): DecodedWireContainer {
   for (let i = 0; i < count; i++) {
     let nameLen: number;
     [nameLen, pos] = readVarint(bytes, pos);
+    if (nameLen > bytes.length - pos) throw new RangeError("Truncated wire section name");
     const name = textDecoder.decode(bytes.subarray(pos, pos + nameLen));
     pos += nameLen;
     let bodyLen: number;
     [bodyLen, pos] = readVarint(bytes, pos);
-    if (pos + bodyLen > bytes.length) throw new RangeError(`Truncated wire section "${name}"`);
+    if (bodyLen > bytes.length - pos) throw new RangeError(`Truncated wire section "${name}"`);
     sections.set(name, bytes.subarray(pos, pos + bodyLen));
     pos += bodyLen;
   }
@@ -267,9 +268,9 @@ export function mergeParadigmLists(
     const match = out.find((p) => p.lemma === cp.lemma && p.kind === cp.kind);
     if (match) {
       for (const [cell, forms] of Object.entries(cp.attested)) {
-        const dst = (match.attested[cell] ??= {});
+        const dst = Object.hasOwn(match.attested, cell) ? match.attested[cell]! : (match.attested[cell] = {});
         for (const [form, count] of Object.entries(forms)) {
-          dst[form] = (dst[form] ?? 0) + count;
+          dst[form] = (Object.hasOwn(dst, form) ? dst[form]! : 0) + count;
         }
       }
     } else if (cp.source === "edition" && Object.keys(cp.attested).length >= 2) {
@@ -701,8 +702,10 @@ function decodeCorpusWire(wireBytes: Uint8Array): DecodedCorpusWire {
     let segLen: number;
     [lid, aPos] = readVarint(analysesBuf, aPos);
     [mid, aPos] = readVarint(analysesBuf, aPos);
+    if (aPos >= analysesBuf.length) throw new RangeError("Truncated analyses section");
     const srcCode = analysesBuf[aPos++]!;
     [segLen, aPos] = readVarint(analysesBuf, aPos);
+    if (segLen > analysesBuf.length - aPos) throw new RangeError("Truncated analysis segment");
     aLemmaId[id] = lid;
     aMorphId[id] = mid;
     aSrc[id] = CODE_TO_SRC[srcCode]!;
@@ -992,8 +995,10 @@ function mergeCompactCorpusParas(
           if (!match.label && p.label) match.label = p.label;
           if (!match.note && p.note) match.note = p.note;
           for (const [cell, forms] of Object.entries(p.attested)) {
-            const dst = (match.attested[cell] ??= {});
-            for (const [form, count] of Object.entries(forms)) dst[form] = (dst[form] ?? 0) + count;
+            const dst = Object.hasOwn(match.attested, cell) ? match.attested[cell]! : (match.attested[cell] = {});
+            for (const [form, count] of Object.entries(forms)) {
+              dst[form] = (Object.hasOwn(dst, form) ? dst[form]! : 0) + count;
+            }
           }
         }
       }
@@ -1173,6 +1178,8 @@ export async function hydrateCorpusPack(
   db.exec("CREATE INDEX idx_rows_work_cite ON rows(work_id, cite)");
   db.exec("CREATE INDEX idx_lemmas_fold ON lemmas(fold)");
   db.exec("CREATE INDEX idx_lemmas_lemma ON lemmas(lemma, homograph)");
+  db.exec("PRAGMA journal_mode = DELETE");
+  db.exec("PRAGMA synchronous = NORMAL");
   db.exec("PRAGMA optimize");
 
   return {
@@ -1252,9 +1259,7 @@ async function prepareMergedExtras(
   decompressBlock: BlockDecompressor,
   targetBlockBytes: number,
 ): Promise<{
-  hasAnyDict: boolean;
   dictBlocks: { firstFold: string; body: Uint8Array }[];
-  hasAnyPara: boolean;
   paraKeysJson: string | null;
   paraBlocks: { firstFold: string; body: Uint8Array }[];
   extraDictBlob: Uint8Array | null;
@@ -1288,9 +1293,7 @@ async function prepareMergedExtras(
   ]);
 
   return {
-    hasAnyDict: dictLists.length > 0,
     dictBlocks,
-    hasAnyPara: paraTables.length > 0,
     paraKeysJson: mergedPara ? JSON.stringify(mergedPara.cellKeys) : null,
     paraBlocks,
     extraDictBlob,
@@ -1380,6 +1383,7 @@ export async function ingestCorpusCollection(
     "INSERT INTO lemmas (id, lemma, fold, search_key, homograph, classes, upos, morph_id, gloss, count) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0)",
   );
   const updateLemmaGloss = db.prepare("UPDATE lemmas SET gloss = ? WHERE id = ?");
+  const updateLemmaClasses = db.prepare("UPDATE lemmas SET classes = ? WHERE id = ?");
   const updateLemmaCount = db.prepare("UPDATE lemmas SET count = count + ? WHERE id = ?");
   const insertAnalysis = db.prepare("INSERT INTO analyses (id, lemma_id, morph_id, src, seg) VALUES (?, ?, ?, ?, ?)");
   const insertRow = db.prepare(
@@ -1427,14 +1431,14 @@ export async function ingestCorpusCollection(
     }
 
     // 2. Merge lemmas by stable (lemma, homograph) natural key
-    const lemmaByKey = new Map<string, { id: number; gloss: string }>();
+    const lemmaByKey = new Map<string, { id: number; gloss: string; classes: string[] }>();
     const lemmasByText = new Map<string, LemmaLookup[]>();
     let maxLemmaId = 0;
     for (const l of db.queryAll<{ id: number; lemma: string; homograph: string; classes: string; gloss: string }>(
       "SELECT id, lemma, homograph, classes, gloss FROM lemmas",
     )) {
-      lemmaByKey.set(`${l.lemma}\0${l.homograph}`, { id: l.id, gloss: l.gloss });
-      const classes = l.classes ? l.classes.split(",") : [];
+      const classes = l.classes ? l.classes.split(",").filter(Boolean) : [];
+      lemmaByKey.set(`${l.lemma}\0${l.homograph}`, { id: l.id, gloss: l.gloss, classes });
       const list = lemmasByText.get(l.lemma);
       if (list) list.push({ id: l.id, classes });
       else lemmasByText.set(l.lemma, [{ id: l.id, classes }]);
@@ -1453,23 +1457,33 @@ export async function ingestCorpusCollection(
           updateLemmaGloss.run(gloss, existing.id);
           existing.gloss = gloss;
         }
+        if (classesStr) {
+          let changed = false;
+          for (const cls of classesStr.split(",")) {
+            if (cls && !existing.classes.includes(cls)) {
+              existing.classes.push(cls);
+              changed = true;
+            }
+          }
+          if (changed) updateLemmaClasses.run(existing.classes.join(","), existing.id);
+        }
       } else {
         const gid = ++maxLemmaId;
         const globalMorphId = morphIdMap[localMorphId]!;
+        const classes = classesStr ? [...new Set(classesStr.split(",").filter(Boolean))] : [];
         insertLemma.run(
           gid,
           lemma,
           spelling.fold(lemma),
           spelling.searchKey(lemma),
           homograph,
-          classesStr,
+          classes.join(","),
           morphUposByGlobalId.get(globalMorphId)!,
           globalMorphId,
           gloss,
         );
         lemmaIdMap[i + 1] = gid;
-        lemmaByKey.set(key, { id: gid, gloss });
-        const classes = classesStr ? classesStr.split(",") : [];
+        lemmaByKey.set(key, { id: gid, gloss, classes });
         const list = lemmasByText.get(lemma);
         if (list) list.push({ id: gid, classes });
         else lemmasByText.set(lemma, [{ id: gid, classes }]);
@@ -1540,20 +1554,16 @@ export async function ingestCorpusCollection(
     delExtra.run(collectionId);
     if (prepared.extraDictBlob) insertExtra.run(collectionId, "dict", prepared.extraDictBlob);
     if (prepared.extraParaBlob) insertExtra.run(collectionId, "para", prepared.extraParaBlob);
-    if (prepared.hasAnyDict || corpusDictEntries.length) {
-      db.exec("DELETE FROM dict_blocks");
-      for (const b of prepared.dictBlocks) insertDictBlock.run(b.firstFold, b.body);
-    }
-    if (prepared.hasAnyPara || sortedPara.length) {
-      db.exec("DELETE FROM para_blocks");
-      for (const b of prepared.paraBlocks) insertParaBlock.run(b.firstFold, b.body);
-      if (prepared.paraKeysJson !== null) {
-        upsertMeta.run("para_codec", "compact-v1");
-        upsertMeta.run("para_cell_keys", prepared.paraKeysJson);
-      } else {
-        deleteMeta.run("para_codec");
-        deleteMeta.run("para_cell_keys");
-      }
+    db.exec("DELETE FROM dict_blocks");
+    for (const b of prepared.dictBlocks) insertDictBlock.run(b.firstFold, b.body);
+    db.exec("DELETE FROM para_blocks");
+    for (const b of prepared.paraBlocks) insertParaBlock.run(b.firstFold, b.body);
+    if (prepared.paraKeysJson !== null) {
+      upsertMeta.run("para_codec", "compact-v1");
+      upsertMeta.run("para_cell_keys", prepared.paraKeysJson);
+    } else {
+      deleteMeta.run("para_codec");
+      deleteMeta.run("para_cell_keys");
     }
     const prevSiteRow = db.queryAll<{ v: string }>("SELECT v FROM meta WHERE k = 'site_json'")[0];
     const prevSite = prevSiteRow ? (JSON.parse(prevSiteRow.v) as PackedSiteMeta) : null;
@@ -1588,6 +1598,7 @@ export async function ingestCorpusCollection(
     insertMorph.finalize?.();
     insertLemma.finalize?.();
     updateLemmaGloss.finalize?.();
+    updateLemmaClasses.finalize?.();
     updateLemmaCount.finalize?.();
     insertAnalysis.finalize?.();
     insertRow.finalize?.();
@@ -1829,6 +1840,8 @@ export async function hydrateLangPack(
     insertPara.finalize?.();
   }
 
+  db.exec("PRAGMA journal_mode = DELETE");
+  db.exec("PRAGMA synchronous = NORMAL");
   db.exec("PRAGMA optimize");
 
   return {

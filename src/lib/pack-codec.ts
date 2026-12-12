@@ -5,6 +5,30 @@ import type { CitationLevel, CollectionInfo, ReaderSite, SideSpec, WorkInfo } fr
 
 export const PACK_SCHEMA_VERSION = 2;
 
+/**
+ * Checks a pack DB's `meta.schema_version` against `PACK_SCHEMA_VERSION`, throwing an actionable
+ * error when a pack is missing metadata, outdated, or built for a newer app version.
+ */
+export function assertPackSchemaVersion(file: string, rawVersion: string | undefined): number {
+  if (rawVersion === undefined || !/^\d+$/.test(rawVersion)) {
+    throw new Error(
+      `Pack "${file}" is missing a valid schema version (expected v${PACK_SCHEMA_VERSION}); reinstall this pack or reload the app.`,
+    );
+  }
+  const version = Number(rawVersion);
+  if (version > PACK_SCHEMA_VERSION) {
+    throw new Error(
+      `Pack "${file}" uses schema v${version}, which is newer than this app (v${PACK_SCHEMA_VERSION}); reload the app to update.`,
+    );
+  }
+  if (version !== PACK_SCHEMA_VERSION) {
+    throw new Error(
+      `Pack "${file}" uses incompatible schema v${version} (expected v${PACK_SCHEMA_VERSION}); update or reinstall this pack.`,
+    );
+  }
+  return version;
+}
+
 /** SQLite DDL for a local corpus database (`corpus-<reader>.db`). */
 export const CORPUS_DB_SCHEMA = `
 CREATE TABLE meta (
@@ -263,30 +287,39 @@ export function ensureUserDbSchema(
 ): void {
   adapter.exec(USER_DB_SCHEMA);
   const cardCols = new Set(adapter.tableColumns("cards"));
+  const vocabCols = new Set(adapter.tableColumns("vocab"));
   const addedDueAt = !cardCols.has("due_at");
-  if (addedDueAt) adapter.exec("ALTER TABLE cards ADD COLUMN due_at INTEGER");
-  if (!cardCols.has("stability")) adapter.exec("ALTER TABLE cards ADD COLUMN stability REAL");
-  if (!cardCols.has("difficulty")) adapter.exec("ALTER TABLE cards ADD COLUMN difficulty REAL");
-  if (!cardCols.has("reviewed_at")) adapter.exec("ALTER TABLE cards ADD COLUMN reviewed_at INTEGER");
-  if (!cardCols.has("kind")) adapter.exec("ALTER TABLE cards ADD COLUMN kind TEXT NOT NULL DEFAULT 'word'");
-  if (addedDueAt) {
-    adapter.exec(
-      "UPDATE cards SET "
-      + "due_at = COALESCE((SELECT v.due_at FROM vocab v WHERE v.lang = cards.lang AND v.lemma = cards.lemma AND v.homograph = cards.homograph), cards.created_at), "
-      + "stability = (SELECT v.stability FROM vocab v WHERE v.lang = cards.lang AND v.lemma = cards.lemma AND v.homograph = cards.homograph), "
-      + "difficulty = (SELECT v.difficulty FROM vocab v WHERE v.lang = cards.lang AND v.lemma = cards.lemma AND v.homograph = cards.homograph), "
-      + "reviewed_at = CASE WHEN (SELECT v.stability FROM vocab v WHERE v.lang = cards.lang AND v.lemma = cards.lemma AND v.homograph = cards.homograph) IS NOT NULL "
-      + "THEN (SELECT v.updated_at FROM vocab v WHERE v.lang = cards.lang AND v.lemma = cards.lemma AND v.homograph = cards.homograph) ELSE NULL END "
-      + "WHERE due_at IS NULL",
-    );
+  const addedStatusAt = !vocabCols.has("status_at");
+  adapter.exec("BEGIN");
+  try {
+    if (addedDueAt) adapter.exec("ALTER TABLE cards ADD COLUMN due_at INTEGER");
+    if (!cardCols.has("stability")) adapter.exec("ALTER TABLE cards ADD COLUMN stability REAL");
+    if (!cardCols.has("difficulty")) adapter.exec("ALTER TABLE cards ADD COLUMN difficulty REAL");
+    if (!cardCols.has("reviewed_at")) adapter.exec("ALTER TABLE cards ADD COLUMN reviewed_at INTEGER");
+    if (!cardCols.has("kind")) adapter.exec("ALTER TABLE cards ADD COLUMN kind TEXT NOT NULL DEFAULT 'word'");
+    if (addedDueAt) {
+      adapter.exec(
+        "UPDATE cards SET "
+        + "due_at = COALESCE((SELECT v.due_at FROM vocab v WHERE v.lang = cards.lang AND v.lemma = cards.lemma AND v.homograph = cards.homograph), cards.created_at), "
+        + "stability = (SELECT v.stability FROM vocab v WHERE v.lang = cards.lang AND v.lemma = cards.lemma AND v.homograph = cards.homograph), "
+        + "difficulty = (SELECT v.difficulty FROM vocab v WHERE v.lang = cards.lang AND v.lemma = cards.lemma AND v.homograph = cards.homograph), "
+        + "reviewed_at = CASE WHEN (SELECT v.stability FROM vocab v WHERE v.lang = cards.lang AND v.lemma = cards.lemma AND v.homograph = cards.homograph) IS NOT NULL "
+        + "THEN (SELECT v.updated_at FROM vocab v WHERE v.lang = cards.lang AND v.lemma = cards.lemma AND v.homograph = cards.homograph) ELSE NULL END "
+        + "WHERE due_at IS NULL",
+      );
+    }
+    if (addedStatusAt) {
+      adapter.exec("ALTER TABLE vocab ADD COLUMN status_at INTEGER");
+      // updated_at is the best surviving guess, late when lookups followed the choice. A status-0 row without lookups
+      // was written only by choosing New; one with lookups may never have had a status chosen, so it stays unset.
+      adapter.exec("UPDATE vocab SET status_at = updated_at WHERE status <> 0 OR lookups = 0");
+    }
+    adapter.exec("UPDATE vocab SET status = 3 WHERE status = 2");
+    adapter.exec("COMMIT");
+  } catch (err) {
+    adapter.exec("ROLLBACK");
+    throw err;
   }
-  if (!adapter.tableColumns("vocab").includes("status_at")) {
-    adapter.exec("ALTER TABLE vocab ADD COLUMN status_at INTEGER");
-    // updated_at is the best surviving guess, late when lookups followed the choice. A status-0 row without lookups
-    // was written only by choosing New; one with lookups may never have had a status chosen, so it stays unset.
-    adapter.exec("UPDATE vocab SET status_at = updated_at WHERE status <> 0 OR lookups = 0");
-  }
-  adapter.exec("UPDATE vocab SET status = 3 WHERE status = 2");
   if (moved) migrateMovedCorpora(adapter, moved);
 }
 
@@ -465,8 +498,13 @@ export function findBlockKey(firstFolds: readonly string[], foldKey: string): st
 // ---------------------------------------------------------------------------------------------------------------
 // ULEB128 varints (safe up to Number.MAX_SAFE_INTEGER)
 
+/** Multiplier for the 8th varint byte (bit 49): safe 53-bit integers fit in at most 8 bytes with low <= 0x0f. */
+const MAX_VARINT_MUL = 2 ** 49;
+
 export function pushVarint(out: number[], value: number): void {
-  if (!Number.isInteger(value) || value < 0) throw new RangeError(`varint requires a non-negative integer, got ${value}`);
+  if (!Number.isSafeInteger(value) || value < 0) {
+    throw new RangeError(`varint requires a non-negative safe integer, got ${value}`);
+  }
   let n = value;
   while (n >= 0x80) {
     out.push((n % 0x80) | 0x80);
@@ -482,7 +520,11 @@ export function readVarint(data: Uint8Array, offset: number): [value: number, ne
   while (true) {
     if (pos >= data.length) throw new RangeError("truncated varint");
     const byte = data[pos++]!;
-    value += (byte & 0x7f) * mul;
+    const low = byte & 0x7f;
+    if (mul === MAX_VARINT_MUL && (low > 0x0f || (byte & 0x80) !== 0)) {
+      throw new RangeError("varint overflow");
+    }
+    value += low * mul;
     if ((byte & 0x80) === 0) return [value, pos];
     mul *= 128;
   }
