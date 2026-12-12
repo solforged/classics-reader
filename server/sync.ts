@@ -49,10 +49,14 @@ export interface SyncResponse {
   cursor: number;
   vocab: VocabChoice[];
   grammar: GrammarChoice[];
+  /** Present when more rows remain beyond the per-response cap; repeat the pull with `since: cursor`. */
+  hasMore?: true;
 }
 
-const MAX_BODY_CHARS = 1 << 20;
+const MAX_BODY_BYTES = 1 << 20;
 const MAX_CHOICES = 5000;
+/** Per-table row cap on `POST /api/sync` pulls (always >= MAX_CHOICES so every single `seq` batch fits in one page). */
+export const MAX_PULL_ROWS = 10_000;
 
 const CROCKFORD = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 const KEY_BYTES = 16;
@@ -160,6 +164,62 @@ function json(body: unknown, status = 200, headers: Record<string, string> = {})
 }
 
 const unauthorized = () => json({ error: "unknown sync key" }, 401, { "WWW-Authenticate": "Bearer" });
+const unsupportedMediaType = () => json({ error: "Content-Type must be application/json" }, 415);
+
+function isJsonContentType(request: Request): boolean {
+  const header = request.headers.get("Content-Type");
+  if (!header) return false;
+  return header.split(";", 1)[0]!.trim().toLowerCase() === "application/json";
+}
+
+type BodyReadResult =
+  | { ok: true; text: string }
+  | { ok: false; status: 400 | 413; error: string };
+
+async function readBoundedText(request: Request, maxBytes: number): Promise<BodyReadResult> {
+  const contentLength = request.headers.get("Content-Length");
+  if (contentLength !== null) {
+    const trimmed = contentLength.trim();
+    if (trimmed.length > 0) {
+      const declared = Number(trimmed);
+      if (Number.isFinite(declared) && declared > maxBytes) {
+        return { ok: false, status: 413, error: "sync body too large" };
+      }
+    }
+  }
+  if (!request.body) return { ok: true, text: "" };
+
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (!value || value.byteLength === 0) continue;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel().catch(() => {});
+        return { ok: false, status: 413, error: "sync body too large" };
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+
+  const combined = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    combined.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  try {
+    return { ok: true, text: new TextDecoder("utf-8", { fatal: true }).decode(combined) };
+  } catch {
+    return { ok: false, status: 400, error: "body must be valid UTF-8 JSON" };
+  }
+}
 
 /** The account a `Bearer <sync key>` header names, or null. */
 async function authenticate(db: D1Database, request: Request): Promise<number | null> {
@@ -171,7 +231,8 @@ async function authenticate(db: D1Database, request: Request): Promise<number | 
 }
 
 /** `POST /api/accounts`: a new account and its key, which the server cannot show again. */
-export async function createAccount(db: D1Database, now: number): Promise<Response> {
+export async function createAccount(db: D1Database, request: Request, now: number): Promise<Response> {
+  if (!isJsonContentType(request)) return unsupportedMediaType();
   const key = crypto.getRandomValues(new Uint8Array(KEY_BYTES));
   await db.prepare("INSERT INTO accounts (key_hash, created_at) VALUES (?, ?)").bind(await keyHash(key), now).run();
   return json({ key: encodeSyncKey(key) }, 201);
@@ -189,35 +250,108 @@ export async function deleteAccount(db: D1Database, request: Request): Promise<R
   return new Response(null, { status: 204 });
 }
 
-/** `POST /api/sync`: merges the device's choices and returns everything stored after its cursor, in one transaction. */
-export async function sync(db: D1Database, request: Request, now: number): Promise<Response> {
+interface SeqVocabRow extends VocabChoice {
+  seq: number;
+}
+
+interface SeqGrammarRow extends GrammarChoice {
+  seq: number;
+}
+
+/** `POST /api/sync`: merges the device's choices and returns stored changes after its cursor, in one transaction. */
+export async function sync(
+  db: D1Database,
+  request: Request,
+  now: number,
+  maxPullRows = MAX_PULL_ROWS,
+): Promise<Response> {
+  if (!isJsonContentType(request)) return unsupportedMediaType();
   const accountId = await authenticate(db, request);
   if (accountId === null) return unauthorized();
-  const text = await request.text();
-  if (text.length > MAX_BODY_CHARS) return json({ error: "sync body too large" }, 413);
+
+  const bodyRead = await readBoundedText(request, MAX_BODY_BYTES);
+  if (!bodyRead.ok) return json({ error: bodyRead.error }, bodyRead.status);
   let body: unknown;
   try {
-    body = JSON.parse(text);
+    body = JSON.parse(bodyRead.text);
   } catch {
     return json({ error: "body must be JSON" }, 400);
   }
   const req = parseSyncRequest(body, now);
   if (typeof req === "string") return json({ error: req }, 400);
 
-  const [bumped, , , vocab, grammar] = await db.batch([
-    db.prepare("UPDATE accounts SET seq = seq + 1, synced_at = ?2 WHERE id = ?1 RETURNING seq").bind(accountId, now),
-    db.prepare(UPSERT_VOCAB).bind(accountId, JSON.stringify(req.vocab)),
-    db.prepare(UPSERT_GRAMMAR).bind(accountId, JSON.stringify(req.grammar)),
-    db.prepare("SELECT lang, lemma, homograph, status, at FROM vocab WHERE account_id = ? AND seq > ?").bind(accountId, req.since),
-    db.prepare("SELECT lang, feat, status, at FROM grammar WHERE account_id = ? AND seq > ?").bind(accountId, req.since),
-  ]);
-  const cursor = (bumped?.results[0] as { seq: number } | undefined)?.seq;
+  const limit = Math.max(1, maxPullRows);
+  const pullVocab = db
+    .prepare("SELECT lang, lemma, homograph, status, at, seq FROM vocab WHERE account_id = ? AND seq > ? ORDER BY seq, lang, lemma, homograph LIMIT ?")
+    .bind(accountId, req.since, limit + 1);
+  const pullGrammar = db
+    .prepare("SELECT lang, feat, status, at, seq FROM grammar WHERE account_id = ? AND seq > ? ORDER BY seq, lang, feat LIMIT ?")
+    .bind(accountId, req.since, limit + 1);
+
+  const hasWrites = req.vocab.length > 0 || req.grammar.length > 0;
+  let accountSeq: number | undefined;
+  let rawVocab: SeqVocabRow[];
+  let rawGrammar: SeqGrammarRow[];
+
+  if (hasWrites) {
+    const stmts: D1PreparedStatement[] = [
+      db.prepare("UPDATE accounts SET seq = seq + 1, synced_at = ?2 WHERE id = ?1 RETURNING seq").bind(accountId, now),
+    ];
+    if (req.vocab.length > 0) stmts.push(db.prepare(UPSERT_VOCAB).bind(accountId, JSON.stringify(req.vocab)));
+    if (req.grammar.length > 0) stmts.push(db.prepare(UPSERT_GRAMMAR).bind(accountId, JSON.stringify(req.grammar)));
+    stmts.push(pullVocab, pullGrammar);
+
+    const results = await db.batch(stmts);
+    accountSeq = (results[0]?.results[0] as { seq: number } | undefined)?.seq;
+    rawVocab = results.at(-2)!.results as unknown as SeqVocabRow[];
+    rawGrammar = results.at(-1)!.results as unknown as SeqGrammarRow[];
+  } else {
+    // Read-only poll: skip bumping accounts.seq and skip empty upserts.
+    const [acct, vocabRes, grammarRes] = await db.batch([
+      db.prepare("SELECT seq FROM accounts WHERE id = ?").bind(accountId),
+      pullVocab,
+      pullGrammar,
+    ]);
+    accountSeq = (acct?.results[0] as { seq: number } | undefined)?.seq;
+    rawVocab = vocabRes!.results as unknown as SeqVocabRow[];
+    rawGrammar = grammarRes!.results as unknown as SeqGrammarRow[];
+  }
+
   // Deleted between authenticating and this batch.
-  if (cursor === undefined) return unauthorized();
+  if (accountSeq === undefined) return unauthorized();
+
+  const vocabOverflow = rawVocab.length > limit;
+  const grammarOverflow = rawGrammar.length > limit;
+
+  let cursor = accountSeq;
+  let hasMore = false;
+  let pageVocab = rawVocab;
+  let pageGrammar = rawGrammar;
+
+  if (vocabOverflow || grammarOverflow) {
+    hasMore = true;
+    const cutSeq = Math.min(
+      vocabOverflow ? rawVocab[limit]!.seq : Infinity,
+      grammarOverflow ? rawGrammar[limit]!.seq : Infinity,
+    );
+    const beforeCutVocab = rawVocab.filter((row) => row.seq < cutSeq);
+    const beforeCutGrammar = rawGrammar.filter((row) => row.seq < cutSeq);
+    if (beforeCutVocab.length > 0 || beforeCutGrammar.length > 0) {
+      pageVocab = beforeCutVocab;
+      pageGrammar = beforeCutGrammar;
+      cursor = cutSeq - 1;
+    } else {
+      pageVocab = rawVocab.slice(0, limit);
+      pageGrammar = rawGrammar.slice(0, limit);
+      cursor = cutSeq;
+    }
+  }
+
   const response: SyncResponse = {
     cursor,
-    vocab: vocab!.results as unknown as VocabChoice[],
-    grammar: grammar!.results as unknown as GrammarChoice[],
+    vocab: pageVocab.map(({ lang, lemma, homograph, status, at }) => ({ lang, lemma, homograph, status, at })),
+    grammar: pageGrammar.map(({ lang, feat, status, at }) => ({ lang, feat, status, at })),
+    ...(hasMore ? { hasMore: true as const } : {}),
   };
   return json(response);
 }
