@@ -295,6 +295,17 @@ function invalidatePackCache(file: string): void {
   }
 }
 
+function invalidateFormSearchCache(langCode?: string): void {
+  for (const ctx of corpusHandleCache.values()) {
+    if (!langCode || ctx.meta.lang_code === langCode) ctx.formSearch = null;
+  }
+}
+
+function ensureJournaled(db: Database): void {
+  db.exec("PRAGMA journal_mode = DELETE");
+  db.exec("PRAGMA synchronous = NORMAL");
+}
+
 function getPackDb(file: string): Database {
   const cached = openPacks.get(file);
   if (cached) return cached;
@@ -394,9 +405,11 @@ async function ensureWritableCorpusDb(file: string): Promise<Database> {
       openPacks.delete(file);
       const rw = openMemoryDbFromBytes(bytes, true);
       memoryPackBytes.delete(file);
+      ensureJournaled(rw);
       openPacks.set(file, rw);
       return rw;
     }
+    ensureJournaled(existing);
     return existing;
   }
   if (poolUtil) {
@@ -408,16 +421,19 @@ async function ensureWritableCorpusDb(file: string): Promise<Database> {
     }
     const db = new poolUtil.OpfsSAHPoolDb(`/${file}`);
     cachedOpfsFiles = null;
+    ensureJournaled(db);
     openPacks.set(file, db);
     return db;
   }
   if (memoryPackBytes.has(file)) {
     const rw = openMemoryDbFromBytes(memoryPackBytes.get(file)!, true);
     memoryPackBytes.delete(file);
+    ensureJournaled(rw);
     openPacks.set(file, rw);
     return rw;
   }
   const db = new sqlite3.oo1.DB(":memory:", "ct");
+  ensureJournaled(db);
   openPacks.set(file, db);
   return db;
 }
@@ -658,6 +674,7 @@ async function lookupBlockRecord<T>(file: string, table: "dict_blocks" | "para_b
     blockCache.set(cacheKey, entry);
   }
   const block = entry.block;
+  if (!Object.hasOwn(block, foldKey)) return null;
   const value = block[foldKey];
   if (value === undefined) return null;
   if (table === "para_blocks") {
@@ -697,7 +714,11 @@ function resolveLangFile(packId: string, langCode: string): string {
   const langs = queryRows<{ file: string }>(userDb, "SELECT file FROM installed_packs WHERE kind = 'lang'");
   for (const { file } of langs) {
     if (!hasPackFile(file)) continue;
-    if (getPackMeta(file).code === langCode) return file;
+    try {
+      if (getPackMeta(file).code === langCode) return file;
+    } catch {
+      // Ignore incompatible/unreadable unrelated language packs while searching for a match.
+    }
   }
   return `lang-${packId || langCode}.db`;
 }
@@ -1047,7 +1068,7 @@ function collectionStep(
     try {
       const rawCols = getPackMeta(corpusFile).installed_collections;
       const installedCols = rawCols ? (JSON.parse(rawCols) as Record<string, string>) : null;
-      if (installedCols && installedCols[collection.id] === collection.sha256) {
+      if (installedCols && Object.hasOwn(installedCols, collection.id) && installedCols[collection.id] === collection.sha256) {
         emitProgress({ file: progressLabel, phase: "done", loaded: collection.bytes, total: collection.bytes });
         return null;
       }
@@ -1085,9 +1106,10 @@ function collectionStep(
           );
           return dbBytes;
         } catch (err) {
-          // If initial creation failed before tables existed, remove the empty OPFS file cleanly.
+          // If initial creation failed before metadata was committed, remove the empty OPFS file cleanly.
           const hasMeta = queryOne<{ name: string }>(db, "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'meta'");
-          if (!hasMeta) removePackFile(corpusFile);
+          const hasMetaRow = hasMeta ? queryOne<{ n: number }>(db, "SELECT 1 AS n FROM meta LIMIT 1") : undefined;
+          if (!hasMetaRow) removePackFile(corpusFile);
           throw err;
         }
       });
@@ -1135,7 +1157,13 @@ function cleanupMovedStandalonePacks(readerId: string): void {
 function cleanupUnusedLangPack(packId: string): void {
   const langFile = `lang-${packId}.db`;
   if (!hasPackFile(langFile)) return;
-  const langCode = getPackMeta(langFile).code;
+  let langCode: string;
+  try {
+    langCode = getPackMeta(langFile).code ?? "";
+  } catch {
+    return;
+  }
+  if (!langCode) return;
   const remaining = listInstalledPacks();
   const langStillUsed = remaining.some((p) => {
     if (p.kind !== "corpus") return false;
@@ -2202,6 +2230,7 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
       + "status_at = excluded.status_at",
       [lang, lemma, homograph, status, now, now],
     );
+    invalidateFormSearchCache(lang);
     return getVocabState(lang, lemma, homograph);
   },
 
@@ -2288,6 +2317,7 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
       userDb.exec("ROLLBACK");
       throw err;
     }
+    invalidateFormSearchCache(langCode);
     return { changes };
   },
 
@@ -2331,6 +2361,7 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
         + "status_at = CASE WHEN status = 0 THEN excluded.status_at ELSE status_at END, updated_at = excluded.updated_at",
         [lang, lemma, homograph, now, now],
       );
+      invalidateFormSearchCache(lang);
     }
     // Avoid duplicating the exact same passage token card of this kind.
     let row = queryOne<CardRow>(
@@ -2755,6 +2786,7 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
           + "status_at = excluded.status_at",
           [card.lang, card.lemma, card.homograph, nextVocabStatus, now, now],
         );
+        invalidateFormSearchCache(card.lang);
       }
     }
     return { ...update, dueReviewCount: getDueReviewCount() };
@@ -3343,14 +3375,37 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     }
 
     // 2. Replace live user.db only after validation and reconciliation succeed.
-    closeUserDb();
     if (poolUtil) {
-      await poolUtil.importDb("/user.db", validatedBytes);
+      closeUserDb();
+      let prevBytes: Uint8Array | null = null;
+      try {
+        try {
+          prevBytes = poolUtil.exportFile("/user.db");
+        } catch {
+          prevBytes = null;
+        }
+        await poolUtil.importDb("/user.db", validatedBytes);
+      } catch (err) {
+        if (prevBytes) {
+          try {
+            await poolUtil.importDb("/user.db", prevBytes);
+          } catch {
+            // Best-effort restore of previous bytes before reopening.
+          }
+        }
+        cachedOpfsFiles = null;
+        userDb = new poolUtil.OpfsSAHPoolDb("/user.db");
+        initUserDbSchema(userDb);
+        throw err;
+      }
       cachedOpfsFiles = null;
       userDb = new poolUtil.OpfsSAHPoolDb("/user.db");
     } else {
-      userDb = openMemoryDbFromBytes(validatedBytes, true);
+      const next = openMemoryDbFromBytes(validatedBytes, true);
+      closeUserDb();
+      userDb = next;
     }
+    invalidateFormSearchCache();
     return buildBootInfo();
   },
 };

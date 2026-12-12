@@ -29,7 +29,8 @@ export type StorageChangeEvent =
 
 export interface WorkerLike {
   onMessage(listener: (data: RpcResponse) => void): void;
-  onError(listener: (message: string) => void): void;
+  /** `fatal` is a script error that leaves the worker unusable; otherwise a single message could not be delivered. */
+  onError(listener: (message: string, fatal: boolean) => void): void;
   postMessage(message: RpcRequest): void;
 }
 
@@ -66,7 +67,13 @@ function browserEnv(): DbClientEnv {
       const worker = new Worker(new URL("./db.worker.ts", import.meta.url), { type: "module" });
       return {
         onMessage: (fn) => { worker.onmessage = (event: MessageEvent<RpcResponse>) => fn(event.data); },
-        onError: (fn) => { worker.onerror = (event) => fn(event.message || "SQLite worker crashed"); },
+        onError: (fn) => {
+          worker.onerror = (event) => {
+            const detail = event.message || (event.error instanceof Error ? event.error.message : "");
+            fn(detail || "SQLite worker crashed", true);
+          };
+          worker.onmessageerror = () => fn("SQLite worker message could not be deserialized", false);
+        },
         postMessage: (msg) => worker.postMessage(msg),
       };
     },
@@ -115,6 +122,7 @@ export class ReaderDbClient {
   private pauseQueued = false;
   private pausing = false;
   private inFlightResume: Promise<boolean> | null = null;
+  private fatalError: Error | null = null;
 
   constructor(env: DbClientEnv = browserEnv()) {
     this.env = env;
@@ -122,6 +130,7 @@ export class ReaderDbClient {
     this.channel = env.createChannel(CHANNEL_NAME);
 
     this.worker.onMessage((msg) => {
+      if (!msg || typeof msg !== "object") return;
       if ("event" in msg) {
         for (const fn of this.progressListeners) fn(msg.progress);
         return;
@@ -132,11 +141,7 @@ export class ReaderDbClient {
       if (msg.ok) entry.resolve(msg.result);
       else entry.reject(new Error(msg.error));
     });
-    this.worker.onError((message) => {
-      const err = new Error(message || "SQLite worker crashed");
-      for (const entry of this.pending.values()) entry.reject(err);
-      this.pending.clear();
-    });
+    this.worker.onError((message, fatal) => this.failPending(new Error(message || "SQLite worker crashed"), fatal));
 
     if (this.channel) {
       this.channel.onMessage((data) => {
@@ -267,15 +272,28 @@ export class ReaderDbClient {
     for (const fn of this.storageListeners) fn(event);
   }
 
+  /** Rejects every in-flight RPC; after a fatal worker error, later calls reject with it too. */
+  private failPending(err: Error, fatal: boolean): void {
+    if (fatal && !this.fatalError) this.fatalError = err;
+    for (const entry of this.pending.values()) entry.reject(err);
+    this.pending.clear();
+  }
+
   private postRpc<K extends WorkerMethodName>(
     method: K,
     args: Parameters<WorkerMethods[K]>[0],
   ): Promise<ReturnType<WorkerMethods[K]>> {
+    if (this.fatalError) return Promise.reject(this.fatalError);
     const id = this.nextId++;
     return new Promise((resolve, reject) => {
       this.pending.set(id, { resolve: resolve as (v: unknown) => void, reject });
       const payload: RpcRequest<K> = { id, method, args };
-      this.worker.postMessage(payload);
+      try {
+        this.worker.postMessage(payload);
+      } catch (err) {
+        this.pending.delete(id);
+        reject(err instanceof Error ? err : new Error(String(err)));
+      }
     });
   }
 
