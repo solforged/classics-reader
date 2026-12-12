@@ -2,18 +2,29 @@
 // unaligned segments, LLM hedging markers, leaked source punctuation/abbreviations, and note-to-source consistency.
 //
 // Checks:
-//   1. Machiavelli — Il Principe (Ricci, PG #57037): en/ <-> en-sent/ <-> alignment/ + exact word-stream vs ricci.txt
-//   2. Machiavelli — Discorsi (Thomson, PG #10827): en/ <-> en-sent/ <-> alignment/ + exact word-stream & 17 footnotes vs thomson.txt
-//   3. Machiavelli — Arte della guerra (Farneworth, English Wikisource): en/ <-> en-sent/ <-> alignment/ + exact word-stream
-//      and SHA-256 verification of all 239 pinned Page: revisions when cached (or with --fetch-wikisource)
-//   4. Muqaddimah (AI-assisted English + notes): row completeness, en/ar ratios, stray Arabic, quotes, hedges, printed Arabic note quotes
+//   1. Machiavelli — Il Principe (Ricci, PG #57037): en/ <-> en-sent/ <-> alignment/ <-> it-sent/, 1-0 allowlist (0),
+//      Ch. 13 PG #57037 errata repair verification, and exact word-stream vs ricci.txt
+//   2. Machiavelli — Discorsi (Thomson, PG #10827): en/ <-> en-sent/ <-> alignment/ <-> conllu it_ids, 1-0 allowlist,
+//      and exact word-stream & 17 footnotes vs thomson.txt
+//   3. Machiavelli — Arte della guerra (Farneworth, English Wikisource): en/ <-> en-sent/ <-> alignment/ <-> conllu it_ids,
+//      1-0 allowlist (ARTE_OMISSIONS), exact word-stream, and SHA-256 verification of all 239 pinned Page: revisions
+//   4. Muqaddimah / Ifāda / Futūḥ (AI-assisted English + notes): row completeness, en/ar ratios, stray Arabic, quotes,
+//      punctuation, hedges, printed Arabic note quotes
 //   5. Russian AI corpora (Bogdanov, Mikhailovsky, Tkachev, Klyuchevsky): CoNLL-U alignment, en/ru ratios, stray Cyrillic,
-//      quotes, Russian-licensed hedges, notes integrity, and Tektology's locked term base
-//   6. German AI corpora (GCR, Altertum): de/en alignment, en/de ratios, quotes, German-licensed hedges, German citation
-//      abbreviations, footnote marker parity, and GCR printed-German note quotes
-//   7. Michelet (Histoire de France, Tomes I–XII): JSON schema, note-call integrity, guillemets, multi-paragraph quote
-//      balance, French citation abbreviations, anachronistic hedges, and cached HTML en/fr ratios + hedge licensing
-//   8. Classical Chinese AI corpora (Han Feizi, Daodejing, Zhuangzi, Zhanguoce): alignment, en/lzh ratios, stray Han chars, quotes, hedges, notes
+//      quotes, punctuation, Russian-licensed hedges, notes integrity, and Tektology's locked term base
+//   6. German AI corpora (GCR, Altertum): de/en alignment, en/de ratios (0.8 GCR, 0.9 Altertum), quotes, punctuation,
+//      German-licensed hedges, German citation abbreviations, per-paragraph & bidirectional footnote parity, GCR note quotes
+//   7. Michelet (Histoire de France, Tomes I–XII): JSON schema, note-call integrity, punctuation, multi-paragraph quote
+//      balance, French citation abbreviations, anachronistic hedges, and strict-cache-aware HTML en/fr ratios + hedge licensing
+//   8. Classical Chinese AI corpora (Han Feizi, Daodejing, Zhuangzi, Zhanguoce): alignment, en/lzh ratios, stray Han chars,
+//      quotes, punctuation, hedges, notes
+//   9. Fustel de Coulanges (La Cité antique, Histoire des institutions): fr/en alignment, en/fr ratios, headings,
+//      punctuation, French citation abbreviations, French-licensed hedges, quotes, and per-paragraph + bidirectional
+//      bilingual footnote parity
+//  10. Classical .en.md works (Greek, Latin, Sanskrit — 85 works): parseTranslation, heading & ref/note integrity,
+//      non-empty sections, quote balance, punctuation, hedges
+//  11. Wisdom Arabic, Wisdom Persian, Tafhīm, and Latin Alchemy JSON editions: JSON structure, row/CoNLL-U parity,
+//      non-empty English, script hygiene, ratios, quotes, punctuation, hedges
 //
 // Usage:
 //   bun run audit:translations                    # run all local + cached upstream checks
@@ -21,10 +32,11 @@
 //   bun run audit:translations --strict-cache     # fail instead of skipping when an upstream cache file is absent
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { basename, join } from "node:path";
+import { basename, join, relative } from "node:path";
 import { load } from "cheerio";
-import { ARTE_BOOKS, ARTE_WIKISOURCE, PRINCE_UNITS } from "../corpora/italian/machiavelli/sources";
-import { DISCORSI_SECTIONS } from "../corpora/italian/machiavelli/discorsi-sources";
+import { ARTE_OMISSIONS } from "../corpora/italian/machiavelli/alignment";
+import { ARTE_BOOKS, ARTE_UNITS, ARTE_WIKISOURCE, PRINCE_UNITS } from "../corpora/italian/machiavelli/sources";
+import { DISCORSI_SECTIONS, DISCORSI_UNITS } from "../corpora/italian/machiavelli/discorsi-sources";
 import { loadUnits, readEnglish, readNotes } from "../corpora/arabic/muqaddimah/lib/units";
 import { textData } from "../corpora/arabic/muqaddimah/lib/texts";
 import { TEXT_IDS } from "../corpora/arabic/muqaddimah/sources";
@@ -32,11 +44,14 @@ import { hasReadable, readTextSync } from "./core/pins";
 import { EMPIRIOMONISM_WORKS } from "../corpora/russian-radicals/bogdanov/empiriomonism";
 import { missingTerms, type TermScope } from "../corpora/russian-radicals/bogdanov/lib/termbase";
 import { CONLLU_SHA as BOGDANOV_CONLLU, TEKTOLOGY_CONLLU_SHA } from "../corpora/russian-radicals/bogdanov/sources";
-import { TEKTOLOGY_WORKS } from "../corpora/russian-radicals/bogdanov/tektology";
+import { EDITORIAL_NOTES, TEKTOLOGY_WORKS } from "../corpora/russian-radicals/bogdanov/tektology";
 import { WORK_SLUGS as ALTERTUM_SLUGS } from "../corpora/altertum/sources";
+import { NOTE_MARK as FUSTEL_NOTE_MARK } from "../corpora/french-scholarship/fustel/lib/works";
+import { WORK_SLUGS as FUSTEL_SLUGS } from "../corpora/french-scholarship/fustel/sources";
 import { extractEndnotes } from "../corpora/french-history/endnotes";
 import { htmlFile as frenchHtmlFile, tomeNumbers as FRENCH_TOMES } from "../corpora/french-history/sources";
 import { extractVolume, layouts as FRENCH_LAYOUTS } from "../corpora/french-history/volume";
+import { alchemy as LATIN_ALCHEMY } from "../corpora/latin/alchemy/site";
 import { UDPIPE as RUSSIAN } from "../packs/rus/build/udpipe";
 import { parseChapterConllu as parseClassicalChineseConllu } from "../packs/lzh/build/stanza";
 import { parseKyotoDocs } from "../packs/lzh/build/kyoto";
@@ -49,6 +64,7 @@ import { chunkSection } from "./core/chunks";
 import { parseConlluUnit } from "./core/conllu";
 import { ROOT } from "./core/outputs";
 import { parseSourceTsv, parseTsvMap } from "./core/source-tsv";
+import { parseTranslation } from "./core/translation";
 
 export interface CheckResult {
   name: string;
@@ -130,6 +146,100 @@ export function removeWordSubsequence(tokens: string[], needle: readonly string[
     }
   }
   return removed;
+}
+
+/** Replace the first exact contiguous word sequence; returns false if not found. */
+export function replaceWordSubsequence(
+  tokens: string[],
+  needle: readonly string[],
+  replacement: readonly string[],
+): boolean {
+  if (!needle.length) return true;
+  for (let i = 0; i <= tokens.length - needle.length; i++) {
+    let match = true;
+    for (let j = 0; j < needle.length; j++) {
+      if (tokens[i + j] !== needle[j]) {
+        match = false;
+        break;
+      }
+    }
+    if (match) {
+      tokens.splice(i, needle.length, ...replacement);
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * Verify that an alignment TSV covers every expected Italian sentence ID exactly once, and that every 1-0
+ * Italian-only bead (non-empty `it_ids`, empty `en_ids`) is explicitly allowlisted (and every allowlisted ID
+ * is actually a 1-0 bead).
+ */
+export function checkAlignmentItalianCoverage(opts: {
+  label: string;
+  expectedItIds: readonly string[];
+  alignRows: readonly string[][];
+  allowedOneZeroIds?: ReadonlySet<string>;
+}): string[] {
+  const errors: string[] = [];
+  const expectedSet = new Set(opts.expectedItIds);
+  const allowed = opts.allowedOneZeroIds ?? new Set<string>();
+  const seenIt = new Set<string>();
+  const actualOneZero = new Set<string>();
+
+  for (const row of opts.alignRows) {
+    const itIds = (row[1] ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+    const enIds = (row[2] ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+    const bead = (row[3] ?? "").trim();
+    for (const id of itIds) {
+      if (seenIt.has(id)) errors.push(`${opts.label}: duplicate Italian sentence id "${id}" in alignment`);
+      seenIt.add(id);
+      if (!expectedSet.has(id)) errors.push(`${opts.label}: alignment references unknown Italian sentence id "${id}"`);
+    }
+    if ((itIds.length > 0 && enIds.length === 0) || (itIds.length > 0 && bead.endsWith("-0"))) {
+      for (const id of itIds) {
+        actualOneZero.add(id);
+        if (!allowed.has(id)) {
+          errors.push(`${opts.label}: unexpected 1-0 Italian-only alignment bead for ${id}`);
+        }
+      }
+    }
+  }
+
+  const missingIt = opts.expectedItIds.filter((id) => !seenIt.has(id));
+  if (missingIt.length) {
+    errors.push(`${opts.label}: ${missingIt.length} Italian sentences missing from alignment (${missingIt.slice(0, 5).join(", ")})`);
+  }
+  const staleAllowed = [...allowed].filter((id) => !actualOneZero.has(id));
+  if (staleAllowed.length) {
+    errors.push(`${opts.label}: stale 1-0 allowlist entries not present as 1-0 (${staleAllowed.slice(0, 5).join(", ")})`);
+  }
+  return errors;
+}
+
+/** Known PG #57037 OCR errata in Ricci's Il Principe Ch. 13 intentionally repaired in our vendored English. */
+export const PRINCE_PG_OCR_FIXES: readonly { pg: readonly string[]; fixed: readonly string[] }[] = [
+  {
+    pg: ["charles", "viii", "father", "of", "king", "louis", "xl"],
+    fixed: ["charles", "vii", "father", "of", "king", "louis", "xi"],
+  },
+];
+
+/** Italian sentences omitted at the end of PG #57037's Ch. 13 and restored in our vendored English. */
+export const PRINCE_CH13_RESTORED_IT_IDS: ReadonlySet<string> = new Set([
+  "5.3", "5.4", "5.5", "5.6", "5.7", "5.8", "5.9", "5.10",
+]);
+
+/** Apply documented PG #57037 OCR errata fixes to the upstream word stream so the rest diffs verbatim. */
+export function applyPrincePgErrata(pgWords: string[]): string[] {
+  const errors: string[] = [];
+  for (const fix of PRINCE_PG_OCR_FIXES) {
+    if (!replaceWordSubsequence(pgWords, fix.pg, fix.fixed)) {
+      errors.push(`Prince PG #57037 errata target not found in ricci.txt: "${fix.pg.join(" ")}"`);
+    }
+  }
+  return errors;
 }
 
 const sha256Hex = (text: string): string => createHash("sha256").update(text, "utf-8").digest("hex");
@@ -250,12 +360,18 @@ function diffFarneworthBook(upstream: readonly string[], vendored: readonly stri
 function auditPrince(strictCache: boolean): CheckResult {
   const errors: string[] = [];
   const allVendored: string[] = [];
+  const allVendoredForPg: string[] = [];
 
   for (const unit of PRINCE_UNITS) {
     const enLines = readFileSync(join(MACH_DATA, "en", `${unit}.txt`), "utf-8")
       .split("\n")
       .map((l) => l.trim())
       .filter(Boolean);
+    const itRows = readFileSync(join(MACH_DATA, "it-sent", `${unit}.tsv`), "utf-8")
+      .split("\n")
+      .filter((l) => l.trim())
+      .slice(1)
+      .map((l) => l.split("\t"));
     const sentRows = readFileSync(join(MACH_DATA, "en-sent", `${unit}.tsv`), "utf-8")
       .split("\n")
       .filter((l) => l.trim())
@@ -281,17 +397,71 @@ function auditPrince(strictCache: boolean): CheckResult {
     const missing = sentRows.map((r) => `${r[0]}.${r[1]}`).filter((id) => !used.has(id));
     if (missing.length) errors.push(`Prince ${unit}: ${missing.length} en-sent clauses not referenced in alignment (${missing.slice(0, 5).join(", ")})`);
 
+    // Zero 1-0 Italian-only beads are allowed in Il Principe once Ch. 13's PG #57037 truncation (5.3–5.10) is repaired.
+    errors.push(
+      ...checkAlignmentItalianCoverage({
+        label: `Prince ${unit}`,
+        expectedItIds: itRows.map((r) => `${r[0]}.${r[1]}`),
+        alignRows,
+      }),
+    );
+
     allVendored.push(...enWords);
+
+    if (unit === "13") {
+      // Exclude English sentences aligned to the restored Ch. 13 tail (5.3–5.10) from the PG #57037 verbatim stream,
+      // and audit those restored sentences directly for completeness, prose hygiene, and en/it ratio.
+      const restoredEnIds = new Set<string>();
+      const itById = new Map(itRows.map((r) => [`${r[0]}.${r[1]}`, r[2] ?? ""]));
+      const enById = new Map(sentRows.map((r) => [`${r[0]}.${r[1]}`, r[2] ?? ""]));
+      let restoredItWords = 0;
+      let restoredEnWords = 0;
+      const restoredEnLines: string[] = [];
+
+      for (const row of alignRows) {
+        const itIds = (row[1] ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+        const enIds = (row[2] ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+        if (itIds.length && itIds.every((id) => PRINCE_CH13_RESTORED_IT_IDS.has(id))) {
+          for (const itId of itIds) restoredItWords += alphaWords(itById.get(itId) ?? "");
+          for (const enId of enIds) {
+            restoredEnIds.add(enId);
+            const text = enById.get(enId) ?? "";
+            if (!text.trim()) {
+              errors.push(`Prince 13 restored ${enId}: empty English`);
+              continue;
+            }
+            restoredEnWords += alphaWords(text);
+            restoredEnLines.push(text);
+            checkProsePunctuation(`Prince 13 restored ${enId}`, text, errors);
+            for (const m of unlicensedHedges(text)) {
+              errors.push(`Prince 13 restored ${enId}: suspicious hedge/modernism marker "${m}"`);
+            }
+          }
+        }
+      }
+      if (restoredEnLines.length) {
+        const qErr = checkDoubleQuotes(restoredEnLines);
+        if (qErr) errors.push(`Prince 13 restored: ${qErr}`);
+        if (restoredItWords >= 25 && (restoredEnWords / restoredItWords < 0.7 || restoredEnWords / restoredItWords > 1.6)) {
+          errors.push(`Prince 13 restored: word-ratio outlier en/it=${(restoredEnWords / restoredItWords).toFixed(2)} (it=${restoredItWords}, en=${restoredEnWords})`);
+        }
+      }
+      const pgSentRows = sentRows.filter((r) => !restoredEnIds.has(`${r[0]}.${r[1]}`));
+      allVendoredForPg.push(...normalizeWords(pgSentRows.map((r) => r[2] ?? "").join(" ")));
+    } else {
+      allVendoredForPg.push(...enWords);
+    }
   }
 
   const ricciPath = join(MACH_CACHE, "ricci.txt");
   if (!existsSync(ricciPath)) {
+    const internalNote = errors.length ? "internal check failed" : "internal OK";
     const status = errors.length || strictCache ? "fail" : "skip";
     if (strictCache) errors.push(`Missing upstream cache: ${ricciPath}`);
     return {
       name: "Machiavelli: Il Principe (Ricci)",
       status,
-      detail: `${allVendored.length.toLocaleString("en")} words internal OK; ricci.txt not cached`,
+      detail: `${allVendored.length.toLocaleString("en")} words ${internalNote}; 1/1 upstream cache skipped (ricci.txt absent — PG #57037 verbatim check unchecked)`,
       errors,
     };
   }
@@ -308,35 +478,74 @@ function auditPrince(strictCache: boolean): CheckResult {
     const ch1 = upWords.findIndex((_, i) => upWords[i] === "the" && upWords[i + 1] === "prince" && upWords[i + 2] === "chapter" && upWords[i + 3] === "i");
     if (ch1 >= 0) upWords.splice(ch1, 2);
     if (upWords.at(-2) === "the" && upWords.at(-1) === "end") upWords.splice(-2, 2);
-    const diff = firstWordDiff(upWords, allVendored);
+    errors.push(...applyPrincePgErrata(upWords));
+    const diff = firstWordDiff(upWords, allVendoredForPg);
     if (diff) errors.push(`Prince vs PG #57037 mismatch at word #${diff.index}: ${diff.context}`);
   }
 
   return {
     name: "Machiavelli: Il Principe (Ricci)",
     status: errors.length ? "fail" : "pass",
-    detail: `${allVendored.length.toLocaleString("en")} words verbatim vs PG #57037, 0 unaligned clauses`,
+    detail: `${allVendored.length.toLocaleString("en")} words verified vs PG #57037 (+ Ch. 13 repair), 0 unaligned clauses`,
     errors,
   };
 }
+
+/** Explicit allowlist for Thomson's single non-Dedication 1-0 omission in Discorsi (repeated Livy quote). */
+const DISCORSI_ALLOWED_ONE_ZERO: ReadonlySet<string> = new Set(["disc-3-10-2-13"]);
 
 /** Audit Machiavelli — Discorsi (Thomson, PG #10827). */
 function auditDiscorsi(strictCache: boolean): CheckResult {
   const errors: string[] = [];
   const allVendored: string[] = [];
 
+  // Index expected Italian sentence IDs from vendored CoNLL-U by section ("0-0", "1-0", "1-1", ...).
+  const itIdsBySection = new Map<string, string[]>();
+  for (const unit of DISCORSI_UNITS) {
+    const conllu = readTextSync(join(MACH_DATA, "discorsi", "conllu", `${unit}.conllu`));
+    for (const m of conllu.matchAll(/^# sent_id = (disc-(\d+-\d+)-\d+-\d+)$/gm)) {
+      const list = itIdsBySection.get(m[2]!) ?? [];
+      list.push(m[1]!);
+      itIdsBySection.set(m[2]!, list);
+    }
+  }
+
   for (const section of DISCORSI_SECTIONS) {
-    if (section === "0-0") continue; // Dedication has no English in Thomson.
+    const alignRows = readFileSync(join(MACH_DATA, "discorsi", "alignment", `${section}.tsv`), "utf-8")
+      .split("\n")
+      .filter((l) => l.trim())
+      .slice(1)
+      .map((l) => l.split("\t"));
+    const expectedItIds = itIdsBySection.get(section) ?? [];
+
+    if (section === "0-0") {
+      // Dedication has no English in Thomson; every Dedication sentence is allowlisted as 1-0.
+      errors.push(
+        ...checkAlignmentItalianCoverage({
+          label: `Discorsi ${section}`,
+          expectedItIds,
+          alignRows,
+          allowedOneZeroIds: new Set(expectedItIds),
+        }),
+      );
+      continue;
+    }
+
+    const sectionAllowed = new Set([...DISCORSI_ALLOWED_ONE_ZERO].filter((id) => id.startsWith(`disc-${section}-`)));
+    errors.push(
+      ...checkAlignmentItalianCoverage({
+        label: `Discorsi ${section}`,
+        expectedItIds,
+        alignRows,
+        allowedOneZeroIds: sectionAllowed,
+      }),
+    );
+
     const enLines = readFileSync(join(MACH_DATA, "discorsi", "en", `${section}.txt`), "utf-8")
       .split("\n")
       .map((l) => l.trim())
       .filter(Boolean);
     const sentRows = readFileSync(join(MACH_DATA, "discorsi", "en-sent", `${section}.tsv`), "utf-8")
-      .split("\n")
-      .filter((l) => l.trim())
-      .slice(1)
-      .map((l) => l.split("\t"));
-    const alignRows = readFileSync(join(MACH_DATA, "discorsi", "alignment", `${section}.tsv`), "utf-8")
       .split("\n")
       .filter((l) => l.trim())
       .slice(1)
@@ -368,12 +577,13 @@ function auditDiscorsi(strictCache: boolean): CheckResult {
 
   const thomsonPath = join(MACH_CACHE, "thomson.txt");
   if (!existsSync(thomsonPath)) {
+    const internalNote = errors.length ? "internal check failed" : "internal OK";
     const status = errors.length || strictCache ? "fail" : "skip";
     if (strictCache) errors.push(`Missing upstream cache: ${thomsonPath}`);
     return {
       name: "Machiavelli: Discorsi (Thomson)",
       status,
-      detail: `${allVendored.length.toLocaleString("en")} words internal OK; thomson.txt not cached`,
+      detail: `${allVendored.length.toLocaleString("en")} words ${internalNote}; 1/1 upstream cache skipped (thomson.txt absent — PG #10827 verbatim & footnote checks unchecked)`,
       errors,
     };
   }
@@ -478,12 +688,15 @@ async function auditArte(fetchWikisource: boolean, strictCache: boolean): Promis
 
     const used = new Set<string>();
     for (const unit of alignUnits[book] ?? []) {
-      const rows = readFileSync(join(MACH_DATA, "arte", "alignment", `${unit}.tsv`), "utf-8")
+      const alignRows = readFileSync(join(MACH_DATA, "arte", "alignment", `${unit}.tsv`), "utf-8")
         .split("\n")
         .filter((l) => l.trim())
-        .slice(1);
-      for (const line of rows) {
-        for (const tok of line.match(/[A-Za-z0-9._-]+/gu) ?? []) used.add(tok);
+        .slice(1)
+        .map((l) => l.split("\t"));
+      for (const row of alignRows) {
+        for (const col of row.slice(1)) {
+          for (const tok of col.match(/[A-Za-z0-9._-]+/gu) ?? []) used.add(tok);
+        }
       }
     }
     const missing = sentRows.map((r) => r[0]!).filter((id) => !used.has(id));
@@ -491,6 +704,36 @@ async function auditArte(fetchWikisource: boolean, strictCache: boolean): Promis
 
     vendoredByBook.set(book, allWords);
     totalWords += allWords.length;
+  }
+
+  // Verify Italian sentence coverage & documented Farneworth 1-0 omissions across all Arte units.
+  const arteAllowedByUnit = new Map<string, Set<string>>();
+  for (const id of Object.keys(ARTE_OMISSIONS)) {
+    const unit = ARTE_UNITS.find((u) => id.startsWith(`${u}-`));
+    if (!unit) {
+      errors.push(`Arte: ARTE_OMISSIONS entry "${id}" does not match any Arte unit`);
+      continue;
+    }
+    const set = arteAllowedByUnit.get(unit) ?? new Set<string>();
+    set.add(id);
+    arteAllowedByUnit.set(unit, set);
+  }
+  for (const unit of ARTE_UNITS) {
+    const conllu = readTextSync(join(MACH_DATA, "arte", "conllu", `${unit}.conllu`));
+    const expectedItIds = [...conllu.matchAll(/^# sent_id = (.+)$/gm)].map((m) => m[1]!.trim());
+    const alignRows = readFileSync(join(MACH_DATA, "arte", "alignment", `${unit}.tsv`), "utf-8")
+      .split("\n")
+      .filter((l) => l.trim())
+      .slice(1)
+      .map((l) => l.split("\t"));
+    errors.push(
+      ...checkAlignmentItalianCoverage({
+        label: `Arte ${unit}`,
+        expectedItIds,
+        alignRows,
+        allowedOneZeroIds: arteAllowedByUnit.get(unit),
+      }),
+    );
   }
 
   let fetched: Record<string, string> | null = null;
@@ -501,12 +744,13 @@ async function auditArte(fetchWikisource: boolean, strictCache: boolean): Promis
   }
 
   if (!fetched) {
+    const internalNote = errors.length ? "internal check failed" : "internal OK";
     const status = errors.length || strictCache ? "fail" : "skip";
     if (strictCache) errors.push(`Missing Wikisource cache: ${FARNEWORTH_CACHE} (run with --fetch-wikisource)`);
     return {
       name: "Machiavelli: Arte della guerra (Farneworth)",
       status,
-      detail: `${totalWords.toLocaleString("en")} words internal OK; Wikisource not cached (use --fetch-wikisource)`,
+      detail: `${totalWords.toLocaleString("en")} words ${internalNote}; 1/1 upstream cache skipped (Wikisource absent — verbatim & SHA checks unchecked; use --fetch-wikisource)`,
       errors,
     };
   }
@@ -642,11 +886,11 @@ export function checkDoubleQuotes(paragraphs: readonly string[]): string | null 
 }
 
 /** Untranslated German citation abbreviations leaked into English prose or footnotes. */
-export const GERMAN_ABBREV_RE = /(?<!\p{L})(?:S\.\s*\d|Bd\.\s*\d|Anm\.\s*\d|vgl\.\s|fg\.)/u;
+export const GERMAN_ABBREV_RE = /(?<!\p{L})(?:S\.\s*\d|Bd\.\s*\d|Anm\.\s*\d|vgl\.\s|fg\.|u\.\s*s\.\s*w\.)/u;
 
 /** Detect untranslated French citation abbreviations in English prose or endnotes (allowing Latin legal titulus). */
 export function findFrenchCitationAbbrev(text: string): string | null {
-  const direct = /(?<!\p{L})(?:[Éé]pist\.|(?:chap|liv)\.\s*(?:[IVXLCDM]+\b|\d+))/u.exec(text);
+  const direct = /(?<!\p{L})(?:[Éé]pist\.|(?:chap|liv)\.\s*(?:[IVXLCDM]+\b|\d+)|[Tt]omes?\s+(?:[IVXLCDM]+\b|\d+)|Éd\.|n°)/u.exec(text);
   if (direct) return direct[0];
   for (const m of text.matchAll(/(?<!\p{L})t\.\s*(?:[IVXLCDM]+\b|\d+)/gu)) {
     const start = m.index ?? 0;
@@ -657,9 +901,17 @@ export function findFrenchCitationAbbrev(text: string): string | null {
   return null;
 }
 
+/** Return punctuation hygiene errors (straight ASCII quotes/apostrophes, raw guillemets) in English prose/notes. */
+export function findProsePunctuationIssues(en: string): string[] {
+  const issues: string[] = [];
+  if (en.includes('"')) issues.push("straight ASCII double quote in English");
+  if (en.includes("'")) issues.push("straight ASCII apostrophe in English");
+  if (/[«»]/u.test(en)) issues.push("raw guillemet in English");
+  return issues;
+}
+
 function checkProsePunctuation(where: string, en: string, errors: string[]): void {
-  if (en.includes('"')) errors.push(`${where}: straight ASCII double quote in English`);
-  if (/[«»]/u.test(en)) errors.push(`${where}: raw guillemet in English`);
+  for (const issue of findProsePunctuationIssues(en)) errors.push(`${where}: ${issue}`);
 }
 
 /** Read raw Arabic text per row directly from data/conllu/<unit>.conllu (# newpar id + # text lines). */
@@ -754,6 +1006,7 @@ async function auditMuqaddimah(): Promise<CheckResult> {
     for (const [pid, list] of notes) {
       noteCount += list.length;
       for (const note of list) {
+        checkProsePunctuation(`${label} note ${pid}`, note, errors);
         for (const m of unlicensedHedges(note, undefined, "ar")) {
           errors.push(`${label} note ${pid}: suspicious hedge/modernism marker "${m}"`);
         }
@@ -776,6 +1029,12 @@ const BOGDANOV_DATA = join(ROOT, "corpora", "russian-radicals", "bogdanov", "dat
 /** The hedge markers in `en` that the Russian `ru` does not license (так называемый is a literal “so-called”). */
 export const bogdanovHedges = (ru: string, en: string): string[] => unlicensedHedges(en, ru, "ru");
 
+interface RussianNoteFileSpec {
+  path: string;
+  allowNonRowKeys?: RegExp | ((key: string, validRowKeys: ReadonlySet<string>) => boolean);
+  allowSoCalledKeys?: ReadonlySet<string>;
+}
+
 interface RussianCorpusSpec {
   name: string;
   label: string;
@@ -785,7 +1044,7 @@ interface RussianCorpusSpec {
   chunked: boolean;
   strictCache?: boolean;
   extraKeyRe?: RegExp;
-  noteFiles: readonly { path: string; allowNonRowKeys?: RegExp; allowSoCalled?: boolean }[];
+  noteFiles: readonly RussianNoteFileSpec[];
 }
 
 /** Shared offline audit for Russian CoNLL-U AI-translated corpora (Bogdanov, Mikhailovsky, Tkachev, Klyuchevsky). */
@@ -868,10 +1127,16 @@ function auditRussianCorpus(spec: RussianCorpusSpec): CheckResult {
       noteCount++;
       const where = `${spec.label} note ${key}`;
       if (!text.trim()) errors.push(`${where}: empty note`);
-      if (!validRowKeys.has(key) && !nf.allowNonRowKeys?.test(key)) {
+      const nonRowAllowed =
+        typeof nf.allowNonRowKeys === "function"
+          ? nf.allowNonRowKeys(key, validRowKeys)
+          : nf.allowNonRowKeys?.test(key) ?? false;
+      if (!validRowKeys.has(key) && !nonRowAllowed) {
         errors.push(`${where}: note key does not match any row`);
       }
-      for (const m of unlicensedHedges(text, undefined, "ru", { allowSourceDependentWithoutSource: nf.allowSoCalled })) {
+      for (const m of unlicensedHedges(text, undefined, "ru", {
+        allowSourceDependentWithoutSource: nf.allowSoCalledKeys?.has(key) ?? false,
+      })) {
         errors.push(`${where}: suspicious hedge/modernism marker "${m}"`);
       }
       const qErr = checkDoubleQuotes([text]);
@@ -898,6 +1163,21 @@ function auditRussianCorpus(spec: RussianCorpusSpec): CheckResult {
   };
 }
 
+const TEKTOLOGY_SLUGS: ReadonlySet<string> = new Set(TEKTOLOGY_WORKS.map((w) => w.slug));
+
+/** Validate a non-row note key in Tektology's notes.tsv: FB2 author footnotes (excluding editorial notes) or moved/added notes. */
+export function isValidTektologyNonRowNoteKey(key: string, validRowKeys: ReadonlySet<string>): boolean {
+  if (/^n_?[1-9]\d*$/u.test(key)) return !EDITORIAL_NOTES.has(key);
+  const m = /^(tektology-[a-z0-9-]+)-(par|note)([1-9]\d*)$/u.exec(key);
+  if (!m) return false;
+  const [, slug, kind, num] = m;
+  if (!TEKTOLOGY_SLUGS.has(slug!)) return false;
+  return kind === "par" || validRowKeys.has(`${slug}:${num}`);
+}
+
+/** Tektology footnotes whose Russian source literally prints «так называемый» (verified in FB2). */
+const TEKTOLOGY_SO_CALLED_NOTES: ReadonlySet<string> = new Set(["n11", "n67"]);
+
 /** Audit the Bogdanov edition's English against the vendored Russian CoNLL-U. */
 export function auditBogdanov(strictCache = false): CheckResult {
   return auditRussianCorpus({
@@ -922,8 +1202,12 @@ export function auditBogdanov(strictCache = false): CheckResult {
       })),
     ],
     noteFiles: [
-      { path: join(BOGDANOV_DATA, "notes.tsv"), allowNonRowKeys: /^(?:[a-z0-9-]+:\d+|n_?\d+|tektology-[a-z0-9-]+-(?:par|note)\d+)$/u, allowSoCalled: true },
-      { path: join(BOGDANOV_DATA, "tektology", "notes.tsv"), allowNonRowKeys: /^(?:[a-z0-9-]+:\d+|n_?\d+|tektology-[a-z0-9-]+-(?:par|note)\d+)$/u, allowSoCalled: true },
+      { path: join(BOGDANOV_DATA, "notes.tsv"), allowNonRowKeys: /^n_[1-9]\d*$/u },
+      {
+        path: join(BOGDANOV_DATA, "tektology", "notes.tsv"),
+        allowNonRowKeys: isValidTektologyNonRowNoteKey,
+        allowSoCalledKeys: TEKTOLOGY_SO_CALLED_NOTES,
+      },
     ],
   });
 }
@@ -952,10 +1236,17 @@ function auditChunkedRussian(path: string, name: string, strictCache = false, al
   });
 }
 
+/** Shared German en/de ratio bounds (reused by corpora/altertum/audit.test.ts so thresholds cannot drift). */
+export const GERMAN_MIN_RATIO = 0.8;
+export const ALTERTUM_MIN_RATIO = 0.9;
+export const ALTERTUM_MIN_RATIO_WORDS = 12;
+export const GERMAN_MAX_RATIO = 2.0;
+
 interface GermanCorpusSpec {
   id: string;
   name: string;
   minRatioWords: number;
+  minRatio?: number;
   slugs: readonly string[];
   perWorkNotes?: boolean;
 }
@@ -964,6 +1255,7 @@ interface GermanCorpusSpec {
 function auditGermanCorpus(spec: GermanCorpusSpec): CheckResult {
   const errors: string[] = [];
   const dataDir = join(ROOT, "corpora", spec.id, "data");
+  const minRatio = spec.minRatio ?? GERMAN_MIN_RATIO;
   let rows = 0;
   let deWords = 0;
   let enWords = 0;
@@ -1000,13 +1292,17 @@ function auditGermanCorpus(spec: GermanCorpusSpec): CheckResult {
       }
       rows++;
       unitLines.push(en);
-      for (const m of en.matchAll(/\{(\d+-(?:\d+|\*+))\}/gu)) proseMarkers.add(m[1]!);
+      const parMarkers = [...en.matchAll(/\{(\d+-(?:\d+|\*+))\}/gu)].map((m) => m[1]!);
+      for (const id of parMarkers) proseMarkers.add(id);
+      if (spec.perWorkNotes && (parMarkers.length !== p.noteIds.length || parMarkers.some((id, idx) => id !== p.noteIds[idx]))) {
+        errors.push(`${where}: English note markers {${parMarkers.join(",")}} != source noteIds [${p.noteIds.join(",")}]`);
+      }
       const enClean = en.replace(/\{\d+-(?:\d+|\*+)\}/gu, "");
       const dw = alphaWords(p.text);
       const ew = alphaWords(enClean);
       deWords += dw;
       enWords += ew;
-      if (dw >= spec.minRatioWords && (ew / dw < 0.8 || ew / dw > 2.0)) {
+      if (dw >= spec.minRatioWords && (ew / dw < minRatio || ew / dw > GERMAN_MAX_RATIO)) {
         errors.push(`${where}: word-ratio outlier en/de=${(ew / dw).toFixed(2)} (de=${dw}, en=${ew})`);
       }
       checkProsePunctuation(where, en, errors);
@@ -1034,7 +1330,7 @@ function auditGermanCorpus(spec: GermanCorpusSpec): CheckResult {
           }
           const dw = alphaWords(deFn);
           const ew = alphaWords(enFn);
-          if (dw >= spec.minRatioWords && (ew / dw < 0.8 || ew / dw > 2.0)) {
+          if (dw >= spec.minRatioWords && (ew / dw < minRatio || ew / dw > GERMAN_MAX_RATIO)) {
             errors.push(`${where}: word-ratio outlier en/de=${(ew / dw).toFixed(2)} (de=${dw}, en=${ew})`);
           }
           checkProsePunctuation(where, enFn, errors);
@@ -1058,6 +1354,9 @@ function auditGermanCorpus(spec: GermanCorpusSpec): CheckResult {
   const singleNotesPath = join(dataDir, "notes.tsv");
   if (!spec.perWorkNotes && existsSync(singleNotesPath)) {
     const notes = parseTsvMap(readFileSync(singleNotesPath, "utf-8"), `${spec.id} notes.tsv`);
+    for (const id of declaredNoteIds) {
+      if (!notes.has(id)) errors.push(`${spec.id}: declared noteId "${id}" missing from notes.tsv`);
+    }
     for (const [key, note] of notes) {
       noteCount++;
       const where = `${spec.id} note ${key}`;
@@ -1089,14 +1388,18 @@ function auditGermanCorpus(spec: GermanCorpusSpec): CheckResult {
 }
 
 /** Audit Michelet's Histoire de France (Tomes I–XII) offline + cache-aware French alignment checks. */
-function auditFrenchHistory(): CheckResult {
+export function auditFrenchHistory(
+  strictCache = false,
+  opts: { cacheDir?: string } = {},
+): CheckResult {
   const errors: string[] = [];
   const dataDir = join(ROOT, "corpora", "french-history", "data");
-  const cacheDir = join(ROOT, ".cache", "sources", "french-history");
+  const cacheDir = opts.cacheDir ?? join(ROOT, ".cache", "sources", "french-history");
   const files = readdirSync(dataDir).filter((f) => f.startsWith("michelet-") && f.endsWith(".json")).sort();
   let rows = 0;
   let notes = 0;
   let cachedTomes = 0;
+  const missingTomes: number[] = [];
 
   for (const tome of FRENCH_TOMES) {
     const prefix = `michelet-t${tome}-`;
@@ -1220,7 +1523,25 @@ function auditFrenchHistory(): CheckResult {
           errors.push(`Michelet t${tome} note ${n}: unlicensed hedge/modernism marker "${m}"`);
         }
       }
+    } else {
+      missingTomes.push(tome);
     }
+  }
+
+  if (missingTomes.length) {
+    const offlineErrors = errors.length;
+    if (strictCache) {
+      errors.push(
+        `Missing cached French HTML for ${missingTomes.length}/${FRENCH_TOMES.length} tomes (${missingTomes.map((t) => `t${t}`).join(", ")}) in ${cacheDir}`,
+      );
+    }
+    const offlineNote = offlineErrors ? "offline check failed" : "offline OK";
+    return {
+      name: "Michelet (Histoire de France, Tomes I–XII)",
+      status: errors.length ? "fail" : "skip",
+      detail: `${rows.toLocaleString("en")} rows, ${notes.toLocaleString("en")} endnotes ${offlineNote}; ${missingTomes.length}/${FRENCH_TOMES.length} tomes skipped (${cachedTomes}/${FRENCH_TOMES.length} cached French HTML checked — row-count, en/fr ratio & source-licensed hedge checks unchecked)`,
+      errors,
+    };
   }
 
   return {
@@ -1316,14 +1637,17 @@ function auditClassicalChineseCorpus(opts: {
 }
 
 /** Audit Zhanguoce (Kyoto UD + AI-assisted English & notes). */
-function auditZhanguoce(strictCache: boolean): CheckResult {
+export function auditZhanguoce(
+  strictCache = false,
+  opts: { kyotoPath?: string } = {},
+): CheckResult {
   const errors: string[] = [];
   const dataDir = join(ROOT, "corpora", "chinese", "zhanguoce", "data");
-  const kyotoPath = join(ROOT, ".cache", "sources", "chinese", "zhanguoce", "kyoto.conllu");
+  const kyotoPath = opts.kyotoPath ?? join(ROOT, ".cache", "sources", "chinese", "zhanguoce", "kyoto.conllu");
   const kyotoByDoc = existsSync(kyotoPath)
     ? new Map(parseKyotoDocs(readFileSync(kyotoPath, "utf-8")).map((d) => [d.id, d]))
     : null;
-  if (!kyotoByDoc && strictCache) errors.push("Zhanguoce: missing .cache/sources/chinese/zhanguoce/kyoto.conllu");
+  if (!kyotoByDoc && strictCache) errors.push(`Zhanguoce: missing ${kyotoPath}`);
 
   const validRows = new Set<string>();
   let totalRows = 0;
@@ -1391,43 +1715,616 @@ function auditZhanguoce(strictCache: boolean): CheckResult {
     }
   }
 
-  const ratioNote = totalHan ? ` (en_words/han=${(totalEnWords / totalHan).toFixed(2)})` : " (cached Kyoto absent)";
+  if (!kyotoByDoc) {
+    const offlineErrors = errors.length - (strictCache ? 1 : 0);
+    const offlineNote = offlineErrors > 0 ? "offline check failed" : "offline OK";
+    return {
+      name: "Zhanguoce (AI-assisted English + notes)",
+      status: errors.length ? "fail" : "skip",
+      detail: `${totalRows} rows (${ZHANGUOCE_STRATAGEMS.length} stratagems), ${totalNotes} notes ${offlineNote}; 1/1 Kyoto UD cache skipped (${ZHANGUOCE_STRATAGEMS.length} stratagems unchecked for row completeness & en_words/han ratios)`,
+      errors,
+    };
+  }
+
   return {
     name: "Zhanguoce (AI-assisted English + notes)",
     status: errors.length ? "fail" : "pass",
-    detail: `${totalRows} rows (${ZHANGUOCE_STRATAGEMS.length} stratagems), ${totalNotes} notes verified${ratioNote}`,
+    detail: `${totalRows} rows (${ZHANGUOCE_STRATAGEMS.length} stratagems), ${totalNotes} notes verified (en_words/han=${(totalEnWords / totalHan).toFixed(2)})`,
+    errors,
+  };
+}
+
+/** Audit Fustel de Coulanges — La Cité antique and the Histoire des institutions (AI-assisted English + bilingual footnotes). */
+export function auditFustel(): CheckResult {
+  const errors: string[] = [];
+  const dataDir = join(ROOT, "corpora", "french-scholarship", "fustel", "data");
+  let rows = 0;
+  let frWords = 0;
+  let enWords = 0;
+  let noteCount = 0;
+
+  for (const slug of FUSTEL_SLUGS) {
+    const src = parseSourceTsv(readFileSync(join(dataDir, "fr", `${slug}.tsv`), "utf-8"), `fustel fr/${slug}.tsv`);
+    const enMap = parseTsvMap(readFileSync(join(dataDir, "en", `${slug}.tsv`), "utf-8"), `fustel en/${slug}.tsv`);
+    const parKeys = new Set(src.paragraphs.map((p) => String(p.par)));
+    for (const k of enMap.keys()) {
+      if (!parKeys.has(k)) errors.push(`Fustel ${slug}: orphan English row ${k}`);
+    }
+    for (const rec of src.records) {
+      if (rec.kind === "head") {
+        const where = `Fustel ${slug} heading ${rec.id}`;
+        checkProsePunctuation(where, rec.en, errors);
+        const abbrev = findFrenchCitationAbbrev(rec.en);
+        if (abbrev) errors.push(`${where}: untranslated French abbreviation "${abbrev}"`);
+        for (const m of unlicensedHedges(rec.en, rec.de, "fr")) {
+          errors.push(`${where}: suspicious hedge/modernism marker "${m}"`);
+        }
+      }
+    }
+
+    const unitLines: string[] = [];
+    const proseMarkers = new Set<string>();
+    for (const p of src.paragraphs) {
+      const key = String(p.par);
+      const where = `Fustel ${slug}:${key}`;
+      const en = enMap.get(key);
+      if (!en?.trim()) {
+        errors.push(`${where}: missing or empty English`);
+        continue;
+      }
+      rows++;
+      unitLines.push(en);
+      const parMarkers = [...en.matchAll(FUSTEL_NOTE_MARK)].map((m) => m[1]!);
+      for (const id of parMarkers) proseMarkers.add(id);
+      if (parMarkers.length !== p.noteIds.length || parMarkers.some((id, idx) => id !== p.noteIds[idx])) {
+        errors.push(`${where}: English note markers {${parMarkers.join(",")}} != source noteIds [${p.noteIds.join(",")}]`);
+      }
+      const enClean = en.replace(FUSTEL_NOTE_MARK, "");
+      const fw = alphaWords(p.text);
+      const ew = alphaWords(enClean);
+      frWords += fw;
+      enWords += ew;
+      if (fw >= 25 && (ew / fw < 0.6 || ew / fw > 1.85)) {
+        errors.push(`${where}: word-ratio outlier en/fr=${(ew / fw).toFixed(2)} (fr=${fw}, en=${ew})`);
+      }
+      checkProsePunctuation(where, en, errors);
+      const abbrev = findFrenchCitationAbbrev(en);
+      if (abbrev) errors.push(`${where}: untranslated French abbreviation "${abbrev}"`);
+      for (const m of unlicensedHedges(en, p.text, "fr")) {
+        errors.push(`${where}: suspicious hedge/modernism marker "${m}"`);
+      }
+    }
+    const qErr = checkDoubleQuotes(unitLines);
+    if (qErr) errors.push(`Fustel ${slug}: ${qErr}`);
+
+    const notePath = join(dataDir, "notes", `${slug}.tsv`);
+    const fnKeys = new Set<string>();
+    if (existsSync(notePath)) {
+      const fnMap = parseTsvMap(readFileSync(notePath, "utf-8"), `fustel notes/${slug}.tsv`);
+      for (const [id, val] of fnMap) {
+        fnKeys.add(id);
+        noteCount++;
+        const cols = val.split("\t");
+        const where = `Fustel ${slug} note ${id}`;
+        if (cols.length !== 2) {
+          errors.push(`${where}: expected 2 columns (fr\\ten), got ${cols.length}`);
+          continue;
+        }
+        const [frFn = "", enFn = ""] = cols;
+        if (!enFn.trim()) {
+          errors.push(`${where}: empty English footnote`);
+          continue;
+        }
+        const fw = alphaWords(frFn);
+        const ew = alphaWords(enFn);
+        if (fw >= 25 && (ew / fw < 0.6 || ew / fw > 3.2)) {
+          errors.push(`${where}: word-ratio outlier en/fr=${(ew / fw).toFixed(2)} (fr=${fw}, en=${ew})`);
+        }
+        checkProsePunctuation(where, enFn, errors);
+        const abbrev = findFrenchCitationAbbrev(enFn);
+        if (abbrev) errors.push(`${where}: untranslated French abbreviation "${abbrev}"`);
+        for (const m of unlicensedHedges(enFn, frFn, "fr")) {
+          errors.push(`${where}: suspicious hedge/modernism marker "${m}"`);
+        }
+        const fqErr = checkDoubleQuotes([enFn]);
+        if (fqErr) errors.push(`${where}: ${fqErr}`);
+      }
+    }
+    for (const id of proseMarkers) {
+      if (!fnKeys.has(id)) errors.push(`Fustel ${slug}: prose marker {${id}} has no footnote`);
+    }
+    for (const id of fnKeys) {
+      if (!proseMarkers.has(id)) errors.push(`Fustel ${slug}: footnote ${id} has no prose marker`);
+    }
+  }
+
+  return {
+    name: "Fustel de Coulanges (La Cité antique & Histoire des institutions, AI-assisted English + footnotes)",
+    status: errors.length ? "fail" : "pass",
+    detail: `${rows} rows (${FUSTEL_SLUGS.length} works, fr=${frWords.toLocaleString("en")}w, en=${enWords.toLocaleString("en")}w, en/fr=${(enWords / frWords).toFixed(2)}), ${noteCount} notes verified`,
+    errors,
+  };
+}
+
+/** Audit a single `.en.md` translation file via `parseTranslation` plus heading, note-ref, quote, punctuation, and hedge checks. */
+export function auditMarkdownTranslation(
+  raw: string,
+  label: string,
+): { rows: number; notes: number; words: number; errors: string[] } {
+  const errors: string[] = [];
+  const stripped = raw.replace(/<!--[\s\S]*?-->/gu, "");
+  for (const [idx, line] of stripped.split("\n").entries()) {
+    const trimmed = line.trim();
+    if (trimmed.startsWith("#") && !/^## \S+$/u.test(trimmed)) {
+      errors.push(`${label}:${idx + 1}: malformed heading ${JSON.stringify(trimmed)}`);
+    }
+    if (trimmed === ">") {
+      errors.push(`${label}:${idx + 1}: empty note line`);
+    }
+  }
+
+  let parsed;
+  try {
+    parsed = parseTranslation(raw, label);
+  } catch (err) {
+    errors.push(err instanceof Error ? err.message : String(err));
+    return { rows: 0, notes: 0, words: 0, errors };
+  }
+
+  if (!parsed.rows.length) {
+    errors.push(`${label}: no translated sections`);
+    return { rows: 0, notes: 0, words: 0, errors };
+  }
+
+  for (const [i, intro] of parsed.intro.entries()) {
+    const where = `${label} intro[${i + 1}]`;
+    checkProsePunctuation(where, intro, errors);
+    const iqErr = checkDoubleQuotes([intro]);
+    if (iqErr) errors.push(`${where}: ${iqErr}`);
+    for (const m of unlicensedHedges(intro, undefined, undefined, { allowSourceDependentWithoutSource: true })) {
+      errors.push(`${where}: suspicious hedge/modernism marker "${m}"`);
+    }
+  }
+
+  const allParagraphs: string[] = [];
+  let noteCount = 0;
+  let words = 0;
+  for (const row of parsed.rows) {
+    const rowRefs = new Set<string>();
+    const rowNoteDefs = new Set<string>();
+    for (const p of row.paragraphs) {
+      const where = `${label} #${row.id}`;
+      if (!p.text.trim()) {
+        errors.push(`${where}: empty paragraph`);
+        continue;
+      }
+      allParagraphs.push(p.text);
+      words += alphaWords(p.text);
+      checkProsePunctuation(where, p.text, errors);
+      for (const m of unlicensedHedges(p.text, undefined, undefined, { allowSourceDependentWithoutSource: true })) {
+        errors.push(`${where}: suspicious hedge/modernism marker "${m}"`);
+      }
+      for (const rm of p.text.matchAll(/\[(\d+)\]/gu)) rowRefs.add(rm[1]!);
+    }
+    for (const [ni, note] of row.notes.entries()) {
+      noteCount++;
+      const where = `${label} #${row.id} note[${ni + 1}]`;
+      if (!note.trim()) {
+        errors.push(`${where}: empty note`);
+        continue;
+      }
+      const defMatch = /^\[(\d+)\]\s*/u.exec(note);
+      if (defMatch) rowNoteDefs.add(defMatch[1]!);
+      checkProsePunctuation(where, note, errors);
+      const nqErr = checkDoubleQuotes([note]);
+      if (nqErr) errors.push(`${where}: ${nqErr}`);
+      for (const m of unlicensedHedges(note, undefined, undefined, { allowSourceDependentWithoutSource: true })) {
+        errors.push(`${where}: suspicious hedge/modernism marker "${m}"`);
+      }
+    }
+    for (const n of rowRefs) {
+      if (!rowNoteDefs.has(n)) errors.push(`${label} #${row.id}: dangling note reference [${n}]`);
+    }
+    for (const n of rowNoteDefs) {
+      if (!rowRefs.has(n)) errors.push(`${label} #${row.id}: unused note definition [${n}]`);
+    }
+  }
+
+  const qErr = checkDoubleQuotes(allParagraphs);
+  if (qErr) errors.push(`${label}: ${qErr}`);
+  return { rows: parsed.rows.length, notes: noteCount, words, errors };
+}
+
+function walkEnMdFiles(dir: string, out: string[] = []): string[] {
+  for (const ent of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, ent.name);
+    if (ent.isDirectory()) walkEnMdFiles(full, out);
+    else if (ent.name.endsWith(".en.md")) out.push(full);
+  }
+  return out;
+}
+
+/** Audit all `.en.md` works across Greek, Latin, and Sanskrit corpora. */
+export function auditMarkdownTranslations(): CheckResult {
+  const errors: string[] = [];
+  const files = ["greek", "latin", "sanskrit"]
+    .flatMap((c) => walkEnMdFiles(join(ROOT, "corpora", c)))
+    .sort();
+  let totalRows = 0;
+  let totalNotes = 0;
+  let totalWords = 0;
+
+  if (!files.length) errors.push("No .en.md translation files found under corpora/{greek,latin,sanskrit}");
+  for (const file of files) {
+    const label = relative(ROOT, file);
+    const res = auditMarkdownTranslation(readFileSync(file, "utf-8"), label);
+    totalRows += res.rows;
+    totalNotes += res.notes;
+    totalWords += res.words;
+    errors.push(...res.errors);
+  }
+
+  return {
+    name: "Classical .en.md works (Greek, Latin, Sanskrit AI-assisted English + notes)",
+    status: errors.length ? "fail" : "pass",
+    detail: `${files.length} works, ${totalRows.toLocaleString("en")} rows (${totalWords.toLocaleString("en")}w), ${totalNotes.toLocaleString("en")} notes verified`,
+    errors,
+  };
+}
+
+interface WisdomRow {
+  id: string;
+  original?: string;
+  english: string;
+  kind?: string;
+}
+
+interface WisdomEditionJson {
+  source?: unknown;
+  links?: unknown;
+  rows?: unknown;
+  glossary?: unknown;
+}
+
+function validateGlossary(
+  where: string,
+  glossary: unknown,
+  errors: string[],
+): number {
+  if (!glossary || typeof glossary !== "object" || Array.isArray(glossary)) {
+    errors.push(`${where}: missing or malformed glossary object`);
+    return 0;
+  }
+  let count = 0;
+  for (const [surface, tuple] of Object.entries(glossary as Record<string, unknown>)) {
+    count++;
+    if (!Array.isArray(tuple) || tuple.length !== 3 || !tuple.every((x) => typeof x === "string" && x.trim().length > 0)) {
+      errors.push(`${where} glossary "${surface}": expected [lemma, morph, gloss] non-empty strings`);
+      continue;
+    }
+    const gloss = tuple[2] as string;
+    checkProsePunctuation(`${where} glossary "${surface}"`, gloss, errors);
+    const qErr = checkDoubleQuotes([gloss]);
+    if (qErr) errors.push(`${where} glossary "${surface}": ${qErr}`);
+  }
+  return count;
+}
+
+/** Audit a wisdom JSON corpus (`corpora/arabic/wisdom` or `corpora/persian/wisdom`). */
+function auditWisdomCorpus(id: "arabic/wisdom" | "persian/wisdom", name: string): CheckResult {
+  const errors: string[] = [];
+  const dataDir = join(ROOT, "corpora", id, "data");
+  const files = readdirSync(dataDir).filter((f) => f.endsWith(".json")).sort();
+  let totalRows = 0;
+  let totalWords = 0;
+  let totalGlossary = 0;
+
+  if (!files.length) errors.push(`${id}: no JSON files found in ${dataDir}`);
+  for (const file of files) {
+    const slug = file.slice(0, -5);
+    const label = `${id}/${slug}`;
+    let parsed: WisdomEditionJson;
+    try {
+      parsed = JSON.parse(readFileSync(join(dataDir, file), "utf-8")) as WisdomEditionJson;
+    } catch (err) {
+      errors.push(`${label}: invalid JSON (${err instanceof Error ? err.message : String(err)})`);
+      continue;
+    }
+    if (typeof parsed.source !== "string" || !parsed.source.trim()) errors.push(`${label}: missing source string`);
+    if (!Array.isArray(parsed.links) || !parsed.links.length) errors.push(`${label}: missing links array`);
+    totalGlossary += validateGlossary(label, parsed.glossary, errors);
+
+    if (!Array.isArray(parsed.rows) || !parsed.rows.length) {
+      errors.push(`${label}: missing or empty rows array`);
+      continue;
+    }
+
+    let prevSection = -1;
+    let prevUnit = 0;
+    const enLines: string[] = [];
+    for (const rawRow of parsed.rows as WisdomRow[]) {
+      const idStr = typeof rawRow?.id === "string" ? rawRow.id : "";
+      const where = `${label}#${idStr || "?"}`;
+      const match = /^(\d+)\.([1-9]\d*)$/u.exec(idStr);
+      if (!match) {
+        errors.push(`${where}: malformed row id`);
+      } else {
+        const s = Number(match[1]);
+        const u = Number(match[2]);
+        if (s < prevSection || u !== (s === prevSection ? prevUnit + 1 : 1)) {
+          errors.push(`${where}: out-of-sequence row id after ${prevSection}.${prevUnit}`);
+        }
+        prevSection = s;
+        prevUnit = u;
+      }
+      if (rawRow.original !== undefined && (typeof rawRow.original !== "string" || !rawRow.original.trim())) {
+        errors.push(`${where}: empty original text`);
+      }
+      if (typeof rawRow?.english !== "string" || !rawRow.english.trim()) {
+        errors.push(`${where}: missing or empty English`);
+        continue;
+      }
+      totalRows++;
+      const en = rawRow.english;
+      enLines.push(en);
+      const ew = alphaWords(en);
+      totalWords += ew;
+      if (typeof rawRow.original === "string") {
+        const sw = alphaWords(rawRow.original);
+        if (sw >= 25 && (ew / sw < 0.7 || ew / sw > 2.5)) {
+          errors.push(`${where}: word-ratio outlier en/src=${(ew / sw).toFixed(2)} (src=${sw}, en=${ew})`);
+        }
+      }
+      if (/\p{Script=Arabic}/u.test(en)) errors.push(`${where}: Arabic/Persian script left in English`);
+      checkProsePunctuation(where, en, errors);
+      for (const m of unlicensedHedges(en, undefined, undefined, { allowSourceDependentWithoutSource: true })) {
+        errors.push(`${where}: suspicious hedge/modernism marker "${m}"`);
+      }
+    }
+    const qErr = checkDoubleQuotes(enLines);
+    if (qErr) errors.push(`${label}: ${qErr}`);
+  }
+
+  return {
+    name,
+    status: errors.length ? "fail" : "pass",
+    detail: `${files.length} works, ${totalRows} rows (${totalWords.toLocaleString("en")}w), ${totalGlossary} glossary entries verified`,
+    errors,
+  };
+}
+
+interface TafhimQuestion {
+  topic: string;
+  question: string;
+  answer: string;
+  englishQuestion: string;
+  englishAnswer: string;
+}
+
+interface TafhimWitnessJson {
+  source?: unknown;
+  links?: unknown;
+  questions?: unknown;
+  glossary?: unknown;
+}
+
+/** Audit Tafhīm bilingual Arabic/Persian geometry Q&A JSON editions (`corpora/tafhim/data/{ar,fa}.json`). */
+export function auditTafhim(): CheckResult {
+  const errors: string[] = [];
+  const dataDir = join(ROOT, "corpora", "tafhim", "data");
+  const witnesses = new Map<string, TafhimQuestion[]>();
+  let totalWords = 0;
+  let totalGlossary = 0;
+
+  for (const lang of ["ar", "fa"] as const) {
+    const label = `tafhim/${lang}`;
+    let parsed: TafhimWitnessJson;
+    try {
+      parsed = JSON.parse(readFileSync(join(dataDir, `${lang}.json`), "utf-8")) as TafhimWitnessJson;
+    } catch (err) {
+      errors.push(`${label}: invalid JSON (${err instanceof Error ? err.message : String(err)})`);
+      continue;
+    }
+    if (typeof parsed.source !== "string" || !parsed.source.trim()) errors.push(`${label}: missing source string`);
+    if (!Array.isArray(parsed.links) || !parsed.links.length) errors.push(`${label}: missing links array`);
+    totalGlossary += validateGlossary(label, parsed.glossary, errors);
+
+    if (!Array.isArray(parsed.questions) || !parsed.questions.length) {
+      errors.push(`${label}: missing or empty questions array`);
+      continue;
+    }
+    const qs = parsed.questions as TafhimQuestion[];
+    witnesses.set(lang, qs);
+    const enLines: string[] = [];
+    for (const [i, q] of qs.entries()) {
+      const where = `${label}#${i + 1}(${q?.topic ?? "?"})`;
+      if (!q?.topic?.trim() || !q.question?.trim() || !q.answer?.trim() || !q.englishQuestion?.trim() || !q.englishAnswer?.trim()) {
+        errors.push(`${where}: incomplete question/answer fields`);
+        continue;
+      }
+      for (const [field, en, src] of [
+        ["englishQuestion", q.englishQuestion, q.question],
+        ["englishAnswer", q.englishAnswer, q.answer],
+      ] as const) {
+        const fWhere = `${where}.${field}`;
+        enLines.push(en);
+        const ew = alphaWords(en);
+        const sw = alphaWords(src);
+        totalWords += ew;
+        if (sw >= 25 && (ew / sw < 0.7 || ew / sw > 2.5)) {
+          errors.push(`${fWhere}: word-ratio outlier en/${lang}=${(ew / sw).toFixed(2)} (${lang}=${sw}, en=${ew})`);
+        }
+        if (/\p{Script=Arabic}/u.test(en)) errors.push(`${fWhere}: Arabic/Persian script left in English`);
+        checkProsePunctuation(fWhere, en, errors);
+        for (const m of unlicensedHedges(en, undefined, undefined, { allowSourceDependentWithoutSource: true })) {
+          errors.push(`${fWhere}: suspicious hedge/modernism marker "${m}"`);
+        }
+      }
+    }
+    const qErr = checkDoubleQuotes(enLines);
+    if (qErr) errors.push(`${label}: ${qErr}`);
+  }
+
+  const arQs = witnesses.get("ar");
+  const faQs = witnesses.get("fa");
+  if (arQs && faQs) {
+    if (arQs.length !== faQs.length) {
+      errors.push(`tafhim: Arabic (${arQs.length}) and Persian (${faQs.length}) question counts differ`);
+    } else {
+      for (let i = 0; i < arQs.length; i++) {
+        if (arQs[i]!.topic !== faQs[i]!.topic) {
+          errors.push(`tafhim #${i + 1}: topic mismatch ar="${arQs[i]!.topic}" vs fa="${faQs[i]!.topic}"`);
+        }
+      }
+    }
+  }
+
+  const qCount = arQs?.length ?? 0;
+  return {
+    name: "Tafhīm (Arabic & Persian geometry — AI-assisted English)",
+    status: errors.length ? "fail" : "pass",
+    detail: `2 witnesses, ${qCount} paired questions (${totalWords.toLocaleString("en")}w), ${totalGlossary} glossary entries verified`,
+    errors,
+  };
+}
+
+interface AlchemyPassage {
+  id: string;
+  en: string;
+  note?: string;
+  glosses?: Record<string, string>;
+}
+
+/** Audit Latin Alchemy JSON editions and CoNLL-U passage parity (`corpora/latin/alchemy/*.json`). */
+export function auditLatinAlchemy(): CheckResult {
+  const errors: string[] = [];
+  const dir = join(ROOT, "corpora", "latin", "alchemy");
+  const slugs = LATIN_ALCHEMY.works.map((w) => w.slug);
+  let totalRows = 0;
+  let totalNotes = 0;
+  let totalWords = 0;
+
+  for (const slug of slugs) {
+    const label = `latin/alchemy/${slug}`;
+    let passages: AlchemyPassage[];
+    try {
+      const raw = JSON.parse(readFileSync(join(dir, `${slug}.json`), "utf-8")) as unknown;
+      if (!Array.isArray(raw) || !raw.length) {
+        errors.push(`${label}: expected non-empty JSON array`);
+        continue;
+      }
+      passages = raw as AlchemyPassage[];
+    } catch (err) {
+      errors.push(`${label}: invalid JSON (${err instanceof Error ? err.message : String(err)})`);
+      continue;
+    }
+
+    const conllu = readTextSync(join(dir, `${slug}.conllu`));
+    const conlluIds = [...conllu.matchAll(/^# newpar id = (.+)$/gm)].map((m) => m[1]!.trim());
+    const jsonIds = passages.map((p) => p?.id ?? "");
+    if (conlluIds.length !== jsonIds.length || conlluIds.some((id, idx) => id !== jsonIds[idx])) {
+      errors.push(`${label}: JSON passage ids (${jsonIds.length}) do not match CoNLL-U # newpar ids (${conlluIds.length})`);
+    }
+
+    const seenIds = new Set<string>();
+    const enLines: string[] = [];
+    for (const p of passages) {
+      const where = `${label}#${p?.id || "?"}`;
+      if (!p?.id?.trim()) errors.push(`${where}: missing passage id`);
+      else if (seenIds.has(p.id)) errors.push(`${where}: duplicate passage id`);
+      else seenIds.add(p.id);
+
+      if (typeof p?.en !== "string" || !p.en.trim()) {
+        errors.push(`${where}: missing or empty English`);
+        continue;
+      }
+      totalRows++;
+      enLines.push(p.en);
+      totalWords += alphaWords(p.en);
+      checkProsePunctuation(where, p.en, errors);
+      for (const m of unlicensedHedges(p.en, undefined, undefined, { allowSourceDependentWithoutSource: true })) {
+        errors.push(`${where}: suspicious hedge/modernism marker "${m}"`);
+      }
+
+      if (p.note !== undefined) {
+        totalNotes++;
+        if (typeof p.note !== "string" || !p.note.trim()) {
+          errors.push(`${where} note: empty note`);
+        } else {
+          checkProsePunctuation(`${where} note`, p.note, errors);
+          const nqErr = checkDoubleQuotes([p.note]);
+          if (nqErr) errors.push(`${where} note: ${nqErr}`);
+          for (const m of unlicensedHedges(p.note, undefined, undefined, { allowSourceDependentWithoutSource: true })) {
+            errors.push(`${where} note: suspicious hedge/modernism marker "${m}"`);
+          }
+        }
+      }
+
+      if (p.glosses !== undefined) {
+        if (!p.glosses || typeof p.glosses !== "object" || Array.isArray(p.glosses)) {
+          errors.push(`${where}: malformed glosses object`);
+        } else {
+          for (const [lemma, gloss] of Object.entries(p.glosses)) {
+            if (typeof gloss !== "string" || !gloss.trim()) {
+              errors.push(`${where} gloss "${lemma}": empty gloss`);
+              continue;
+            }
+            checkProsePunctuation(`${where} gloss "${lemma}"`, gloss, errors);
+            const gqErr = checkDoubleQuotes([gloss]);
+            if (gqErr) errors.push(`${where} gloss "${lemma}": ${gqErr}`);
+          }
+        }
+      }
+    }
+    const qErr = checkDoubleQuotes(enLines);
+    if (qErr) errors.push(`${label}: ${qErr}`);
+  }
+
+  return {
+    name: "Latin Alchemy (Hermetic & alchemical anthology — English + notes)",
+    status: errors.length ? "fail" : "pass",
+    detail: `${slugs.length} works, ${totalRows} passages (${totalWords.toLocaleString("en")}w), ${totalNotes} notes verified`,
     errors,
   };
 }
 
 export async function runAudit(opts: { fetchWikisource?: boolean; strictCache?: boolean } = {}): Promise<CheckResult[]> {
+  const strict = Boolean(opts.strictCache);
   return [
-    auditPrince(Boolean(opts.strictCache)),
-    auditDiscorsi(Boolean(opts.strictCache)),
-    await auditArte(Boolean(opts.fetchWikisource), Boolean(opts.strictCache)),
+    auditPrince(strict),
+    auditDiscorsi(strict),
+    await auditArte(Boolean(opts.fetchWikisource), strict),
     await auditMuqaddimah(),
-    auditBogdanov(Boolean(opts.strictCache)),
-    auditChunkedRussian("russian-radicals/mikhailovsky", "Mikhailovsky (AI-assisted English + notes)", Boolean(opts.strictCache)),
-    auditChunkedRussian("russian-radicals/tkachev", "Tkachev (AI-assisted English + notes)", Boolean(opts.strictCache), /^[a-z0-9-]+:fn\d+$/u),
-    auditChunkedRussian("klyuchevsky", "Klyuchevsky (AI-assisted English + notes)", Boolean(opts.strictCache)),
+    auditBogdanov(strict),
+    auditChunkedRussian("russian-radicals/mikhailovsky", "Mikhailovsky (AI-assisted English + notes)", strict),
+    auditChunkedRussian("russian-radicals/tkachev", "Tkachev (AI-assisted English + notes)", strict, /^[a-z0-9-]+:fn\d+$/u),
+    auditChunkedRussian("klyuchevsky", "Klyuchevsky (AI-assisted English + notes)", strict),
     auditGermanCorpus({
       id: "gcr",
       name: "German Conservative Revolution (AI-assisted English + notes)",
       minRatioWords: 25,
+      minRatio: GERMAN_MIN_RATIO,
       slugs: listUnits(join(ROOT, "corpora", "gcr", "data", "de"), ".tsv"),
     }),
     auditGermanCorpus({
       id: "altertum",
       name: "German Scholarship on Antiquity (AI-assisted English + footnotes)",
-      minRatioWords: 12,
+      minRatioWords: ALTERTUM_MIN_RATIO_WORDS,
+      minRatio: ALTERTUM_MIN_RATIO,
       slugs: ALTERTUM_SLUGS,
       perWorkNotes: true,
     }),
-    auditFrenchHistory(),
+    auditFrenchHistory(strict),
+    auditFustel(),
     auditClassicalChineseCorpus({ id: "hanfeizi", label: "Han Feizi", slugs: HANFEIZI_CHAPTERS.map((c) => c.slug) }),
     auditClassicalChineseCorpus({ id: "daodejing", label: "Daodejing", slugs: DAODEJING_PARTS.map((p) => p.slug) }),
     auditClassicalChineseCorpus({ id: "zhuangzi", label: "Zhuangzi", slugs: ZHUANGZI_CHAPTERS.map((c) => c.slug) }),
-    auditZhanguoce(Boolean(opts.strictCache)),
+    auditZhanguoce(strict),
+    auditMarkdownTranslations(),
+    auditWisdomCorpus("arabic/wisdom", "Wisdom Arabic (Ḥunayn, Medina, al-Kindī, al-Ṭabarī — AI-assisted English)"),
+    auditWisdomCorpus("persian/wisdom", "Wisdom Persian (Bayhaqī Ḥasanak, Ibn Sīnā Dāneshnāma — AI-assisted English)"),
+    auditTafhim(),
+    auditLatinAlchemy(),
   ];
 }
 
@@ -1437,12 +2334,20 @@ if (import.meta.main) {
     fetchWikisource: args.has("--fetch-wikisource"),
     strictCache: args.has("--strict-cache"),
   });
-  let failed = false;
+  let passed = 0;
+  let skipped = 0;
+  let failedCount = 0;
   for (const r of results) {
     const tag = r.status === "pass" ? "PASS" : r.status === "skip" ? "SKIP" : "FAIL";
     console.log(`[${tag}] ${r.name}: ${r.detail}`);
     for (const err of r.errors) console.log(`  - ${err}`);
-    if (r.status === "fail") failed = true;
+    if (r.status === "pass") passed++;
+    else if (r.status === "skip") skipped++;
+    else failedCount++;
   }
-  if (failed) process.exit(1);
+  console.log(
+    `\nSummary: ${passed} passed, ${skipped} skipped/partial (missing upstream cache), ${failedCount} failed` +
+      (skipped ? " — run with --strict-cache to require upstream caches" : ""),
+  );
+  if (failedCount) process.exit(1);
 }

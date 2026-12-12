@@ -6,6 +6,12 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { pack } from "../../packs/deu";
 import { UDPIPE } from "../../packs/deu/build/udpipe";
+import {
+  alphaWords,
+  ALTERTUM_MIN_RATIO,
+  ALTERTUM_MIN_RATIO_WORDS,
+  GERMAN_MAX_RATIO,
+} from "../../scripts/audit-translations";
 import { parseConlluUnit, type Sentence } from "../../scripts/core/conllu";
 import { hasReadable, readTextSync } from "../../scripts/core/pins";
 import { parseSourceTsv, parseTsvMap } from "../../scripts/core/source-tsv";
@@ -17,7 +23,6 @@ import { WORK_SLUGS } from "./sources";
 const DATA = join(import.meta.dir, "data");
 const HAS_CONLLU = WORK_SLUGS.some((slug) => hasReadable(join(DATA, "conllu", `${slug}.conllu`)));
 const read = (...path: string[]) => readFileSync(join(DATA, ...path), "utf8");
-const words = (s: string) => s.split(/\s+/u).filter((w) => /\p{L}/u.test(w)).length;
 const escapeRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
 
 type Termbase = Map<string, { renderings: string[]; patterns: RegExp[] }>;
@@ -82,15 +87,19 @@ describe.each(WORK_SLUGS.map((slug) => [slug]))("%s", (slug) => {
 
   test("every row's and footnote's English is of a plausible length", () => {
     const off = source.paragraphs.flatMap((p) => {
-      const de = words(p.text);
-      const en = words((english.get(String(p.par)) ?? "").replace(/\{\d+-(?:\d+|\*+)\}/gu, ""));
+      const de = alphaWords(p.text);
+      const en = alphaWords((english.get(String(p.par)) ?? "").replace(/\{\d+-(?:\d+|\*+)\}/gu, ""));
       // Short rows (a dateline, a sentence across a page break) vary too much to judge.
-      return de >= 12 && (en < 0.9 * de || en > 2 * de) ? [`${p.rowId}: ${de} German words, ${en} English`] : [];
+      return de >= ALTERTUM_MIN_RATIO_WORDS && (en / de < ALTERTUM_MIN_RATIO || en / de > GERMAN_MAX_RATIO)
+        ? [`${p.rowId}: ${de} German words, ${en} English`]
+        : [];
     });
     for (const [id, deText, enText] of notes) {
-      const de = words(deText);
-      const en = words(enText);
-      if (de >= 12 && (en < 0.9 * de || en > 2 * de)) off.push(`note ${id}: ${de} German words, ${en} English`);
+      const de = alphaWords(deText);
+      const en = alphaWords(enText);
+      if (de >= ALTERTUM_MIN_RATIO_WORDS && (en / de < ALTERTUM_MIN_RATIO || en / de > GERMAN_MAX_RATIO)) {
+        off.push(`note ${id}: ${de} German words, ${en} English`);
+      }
     }
     expect(off).toEqual([]);
   });
