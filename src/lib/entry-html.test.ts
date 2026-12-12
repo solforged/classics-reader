@@ -8,6 +8,7 @@ import { pack as greek } from "../../packs/grc";
 import { pack as hebrew } from "../../packs/hbo";
 import { pack } from "../../packs/lat";
 import { pack as chinese } from "../../packs/lzh";
+import { pack as sanskrit } from "../../packs/san";
 import { briefGlossFor, dictionaryHtmlFor, isRtlLang } from "./entry-html";
 
 test("collapsed plain homograph summaries strip formatting, truncate, then escape text", () => {
@@ -104,6 +105,73 @@ test("unicameral proper nouns stay visible while bicameral lowercase entries rem
   expect(visible).toContain("יִשְׂרָאֵל");
   expect(visible).not.toContain("rose");
   expect(common).toContain("rose");
+});
+
+test("lowercase transliterated proper nouns stay visible in packs whose script has no case", () => {
+  const cases = [
+    { lang: gothic, dictId: "wikt", head: "𐌰𐌱𐍂𐌰𐌷𐌰𐌼", gloss: "Abraham" },
+    { lang: gothic, dictId: "wikt", head: "abraham", gloss: "Abraham (Streitberg)" },
+    { lang: sanskrit, dictId: "dcs", head: "rāma", gloss: "Rāma" },
+  ];
+  for (const { lang, dictId, head, gloss } of cases) {
+    const html = dictionaryHtmlFor(
+      lang,
+      { entries: { [dictId]: [{ head, sections: [{ senses: [{ gloss }] }] }] } },
+      { morph: "PROPN" },
+    );
+    expect(html).not.toContain('class="common-dictionary"');
+    expect(html).toContain(gloss);
+  }
+});
+
+test("names and compound parts carry lang where script conversion or a script font needs it", () => {
+  const names = dictionaryHtmlFor(sanskrit, {
+    entries: { names: [{ head: "rāma", sections: [{ senses: [{ gloss: "hero of the Rāmāyaṇa" }] }] }] },
+  });
+  expect(names).toContain('<p class="name-gloss"><b lang="sa-Latn">rāma</b>');
+
+  const lzhCompound = dictionaryHtmlFor(chinese, { entries: {}, parts: ["君", "子"] }, {
+    parts: new Map([
+      ["君", { entries: { wiktionary: [{ head: "君", sections: [{ senses: [{ gloss: "ruler" }] }] }] } }],
+      ["子", { entries: { wiktionary: [{ head: "子", sections: [{ senses: [{ gloss: "child; master" }] }] }] } }],
+    ]),
+  });
+  expect(lzhCompound).toContain('<b lang="lzh-Hant">君</b>');
+  expect(lzhCompound).toContain('<b lang="lzh-Hant">子</b>');
+
+  const oldEnglishNames = dictionaryHtmlFor(oldEnglish, {
+    entries: { beowulf: [{ head: "Scyld", sections: [{ senses: [{ gloss: "founder of the Danish line" }] }] }] },
+  }, { properNoun: true });
+  expect(oldEnglishNames).toContain('<p class="name-gloss"><b>Scyld</b>');
+});
+
+test("collapsed homograph summaries do not double-escape existing HTML entities", () => {
+  const html = dictionaryHtmlFor(pack, {
+    entries: {
+      frieze: [{
+        head: "test",
+        sections: [
+          { classes: ["NOUN"], senses: [{ gloss: "matching sense" }] },
+          { classes: ["VERB"], senses: [{ gloss: "<b>arms</b> &amp; &lt;armor&gt; &quot;iron&quot; &#39;s &mdash; war" }] },
+        ],
+      }],
+    },
+  }, { morph: "NOUN" });
+  expect(html.match(/<span class="homograph-gloss">(.*?)<\/span>/)?.[1])
+    .toBe("arms &amp; &lt;armor&gt; &quot;iron&quot; 's — war");
+
+  const textHtml = dictionaryHtmlFor(pack, {
+    entries: {
+      "lewis-short": [{
+        head: "test",
+        sections: [
+          { classes: ["NOUN"], text: "<b>n.</b> <i>a test</i>" },
+          { classes: ["VERB"], text: "<b>m.</b> &amp; <b>f.</b> &lt;arch.&gt; <i>to test</i>" },
+        ],
+      }],
+    },
+  }, { morph: "NOUN" });
+  expect(textHtml.match(/<summary data-entry-ui>(.*?)<\/summary>/)?.[1]).toContain("m. &amp; f. &lt;arch.&gt;");
 });
 
 test("headwords emit explicit lang and dir attributes including cross-script alignments", () => {
