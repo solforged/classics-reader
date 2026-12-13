@@ -4,8 +4,8 @@
 // kindi: Abū Rīda, Rasāʾil I (1950), pp. 97–105, transcribed from the AUB scan.
 // tabari: OpenITI Shamela0009783BK1-ara1.mARkdown, Dār al-Maʿārif V, pp. 351–355 (CC BY-NC-SA 4.0).
 export const PINS = {
-  hunayn: "4308bb95bb10fdbbd45210ae341a7741c476225c2c5ebe4c7eec08bcf7fdc2f1",
-  medina: "ed4e994919fc7c06ecc8a9a95e84c80890f9988668d6d3754c1010d4fdd6cc5b",
+  hunayn: "5e3b1511a0a45c2b910b1012d352b91ebf92fd504394c30820f8600120883921",
+  medina: "59204c518e74fc833cf4f1b11df44eb6d1d7b7dba6f955014d1e8570fa2ddf99",
   kindi: "49667abe59b95c21e490ed21f80d9f7f8d1f76f0ff100a6dbc4a7e5704f3e5de",
   tabari: "c455487054ba86ac8b0abe37777ce45fa2e061a9d009fb51f33912735f3ae06e",
 };

@@ -24,7 +24,7 @@ export const SOURCES: Readonly<Record<string, readonly [url: string, sha256: str
   ],
   "eae/menota-entities.txt": [
     "https://www.menota.org/menota-entities.txt",
-    "88187801d3fb7591401872f777f56ea9822abe847d268b8c9a921d022514f263",
+    "12e56c0474517d1bd650902fbb145671b743e02f39c30958311784a8ceabbf78",
   ],
   // Poetic Edda, Old Norse, poems outside Codex Regius: Sophus Bugge 1867 (transcription by Tor Gjerde)
   "bugge/vegtams.html": [
