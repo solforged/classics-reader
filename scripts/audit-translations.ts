@@ -600,7 +600,7 @@ export function unlicensedHedges(
       if (lang === "ru") {
         if (tok === "so-called" && /так называем|т\.\s*н\./iu.test(source)) continue;
       } else if (lang === "de") {
-        if (tok === "so-called" && /(?:sogenannt|so genannt|\bsog\.)/iu.test(source)) continue;
+        if (tok === "so-called" && /(?:sogenannt|so genannt|\bsog(?:en)?\.)/iu.test(source)) continue;
         if (tok === "problematic" && /problemat/iu.test(source)) continue;
         if (tok === "interplay" && /(?:zusammen(?:spiel|wirken)|kräftespiel|wechsel(?:spiel|wirkung)|spiel)/iu.test(source)) continue;
         if (tok === "tapestry" && /(?:gobelin|teppich|gewebe)/iu.test(source)) continue;
