@@ -58,6 +58,9 @@ const frontXIII = "Tome XIII · Pièces liminaires · Front matter";
 const chaptersXIII = "Tome XIII · Chapitres I–XXIV · 1598–1628";
 const notesXIII = "Tome XIII · Notes";
 const contentsXIII = "Tome XIII · Table des matières · Contents";
+const frontXIV = "Tome XIV · Pièces liminaires · Front matter";
+const chaptersXIV = "Tome XIV · Chapitres I–XXVI · 1618–1659";
+const contentsXIV = "Tome XIV · Table des matières · Contents";
 const roman: Record<Tome, string> = {
   1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII", 9: "IX", 10: "X",
   11: "XI", 12: "XII", 13: "XIII", 14: "XIV", 15: "XV", 16: "XVI", 17: "XVII", 18: "XVIII", 19: "XIX",
@@ -245,6 +248,33 @@ export const englishHeadings: Record<string, readonly string[]> = {
   "michelet-t13-c23": ["CHAPTER XXIII\nLEAGUE OF THE QUEENS AGAINST RICHELIEU—CHALAIS PLOT\n1626"],
   "michelet-t13-c24": ["CHAPTER XXIV\nTHE SIEGE OF LA ROCHELLE\n1627-1628"],
   "michelet-t13-appendix": ["NOTES"],
+  "michelet-t14-preface": ["HISTORY OF FRANCE", "PREFACE"],
+  "michelet-t14-c1": ["CHAPTER ONE", "THE THIRTY YEARS’ WAR.—THE MARKETS OF MEN.—LUCK OF THE DRAW\n1618"],
+  "michelet-t14-c2": ["CHAPTER II", "RICHELIEU’S SITUATION\n1629"],
+  "michelet-t14-c3": ["CHAPTER III", "FRANCE CANNOT SAVE MANTUA\n1629-1630"],
+  "michelet-t14-c4": ["CHAPTER IV"],
+  "michelet-t14-c5": ["CHAPTER V", "DAY OF THE DUPES.—RICHELIEU’S VICTORY OVER THE QUEENS AND MONSIEUR\nFrom November 1630 to July 1631"],
+  "michelet-t14-c6": ["CHAPTER VI"],
+  "michelet-t14-c7": ["CHAPTER VII", "HOW RICHELIEU PROFITED BY THE VICTORIES OF GUSTAVUS\n1632"],
+  "michelet-t14-c8": ["CHAPTER VIII", "RICHELIEU, CHIEF OF THE PROTESTANTS—HIS REVERSES—FRANCE INVADED\n1633-1636."],
+  "michelet-t14-c9": ["CHAPTER IX", "THE DIABOLICAL TRILOGY UNDER LOUIS XIII—THE NUNS OF LOUDUN\n1633-1634."],
+  "michelet-t14-c10": ["CHAPTER X", "THE CARMELITES—SUCCESS OF THE CID\n1636-1637"],
+  "michelet-t14-c11": ["CHAPTER XI", "DANGER OF THE QUEEN\nAugust 1637"],
+  "michelet-t14-c12": ["CHAPTER XII", "THE BIRTH OF LOUIS XIV\n1636-1637"],
+  "michelet-t14-c13": ["CHAPTER XIII"],
+  "michelet-t14-c14": ["CHAPTER XIV", "RICHELIEU RESTORED BY FOREIGN REVOLUTIONS—THE FAVOURITES, MAZARIN, CINQ-MARS\n1639-1641"],
+  "michelet-t14-c15": ["CHAPTER XV", "CONSPIRACY OF CINQ-MARS AND DE THOU\n1642"],
+  "michelet-t14-c16": ["CHAPTER XVI", "ISOLATION AND DEATH OF RICHELIEU—DEATH OF LOUIS XIII\n1642-1643"],
+  "michelet-t14-c17": ["CHAPTER XVII", "LOUIS XIV—ENGHIEN—BATTLE OF ROCROY\n1643"],
+  "michelet-t14-c18": ["CHAPTER XVIII", "THE ACCESSION OF MAZARIN\n1643"],
+  "michelet-t14-c19": ["CHAPTER XIX", "GLORY AND VICTORY—TREATY OF WESTPHALIA\n1643-1648"],
+  "michelet-t14-c20": ["CHAPTER XX", "JANSENISM—THE FRONDE\n1648"],
+  "michelet-t14-c21": ["CHAPTER XXI", "THE FIRST AGE OF THE FRONDE—THE BARRICADES—THE COURT, SUPPORTED BY THE FRONDE, IMPRISONS CONDÉ\n1648-1650"],
+  "michelet-t14-c22": ["CHAPTER XXII", "SECOND AGE OF THE FRONDE.—THE COURT, SUPPORTED BY THE FRONDE, DRIVES OUT CONDÉ\n1650-1651"],
+  "michelet-t14-c23": ["CHAPTER XXIII"],
+  "michelet-t14-c24": ["CHAPTER XXIV", "END OF THE FRONDE—THE TERRORISM OF CONDÉ—MASSACRE AT THE HÔTEL DE VILLE\n1652"],
+  "michelet-t14-c25": ["CHAPTER XXV", "TURENNE RESTORES MAZARIN.—REIGN OF MAZARIN\n1652-1657"],
+  "michelet-t14-c26": ["CHAPTER XXVI", "UNIVERSAL PEACE.—TRIUMPH AND DEATH OF MAZARIN\n1658-1659"],
 };
 
 type Division = Pick<WorkInfo, "slug" | "abbr" | "title" | "english" | "summary" | "group"> & {
@@ -1435,7 +1465,153 @@ const divisions: Readonly<Record<Tome, readonly Division[]>> = {
       summary: "The detailed contents of the volume, chapters I–XXIV and the four closing notes, in print order, with the original page references and the printer’s colophon. Each chapter is listed with its dated title and the successive headings of its argument.",
     },
   ],
-  14: [],
+  14: [
+    {
+      slug: "michelet-t14-front", abbr: "Mich. XIV Lim.", title: "Pièces liminaires", english: "Front Matter",
+      group: frontXIV, pages: "unnumbered front matter", level: "Row",
+      summary: "The title page of the fourteenth volume of this revised and enlarged 1876 edition, printed in 1877.",
+    },
+    {
+      slug: "michelet-t14-preface", abbr: "Mich. XIV Préf.", title: "Préface", english: "Preface",
+      group: frontXIV, pages: "pp. I–VI",
+      summary: "Michelet presents the two pure lights of the thirty hard years of this volume, Galileo and Gustavus Adolphus. He sets out what makes each a complete hero, the one in science and the other in war, and notes that great captains bowed to the Swede’s memory.",
+    },
+    {
+      slug: "michelet-t14-c1", abbr: "Mich. XIV.1", title: "La guerre de Trente ans — Les marchés d’hommes — La bonne aventure", english: "The Thirty Years’ War — The Markets of Men — Luck of the Draw",
+      group: chaptersXIV, pages: "chapitre I, pp. 1–12",
+      summary: "Michelet opens the Thirty Years’ War as a barbarous age ruled by the soldier, surveying the four markets where men sold themselves, above all Waldstein’s vast one in Germany. He makes gambling and the lottery the idol of the age, from Waldstein and Tilly to Richelieu’s own risky play.",
+    },
+    {
+      slug: "michelet-t14-c2", abbr: "Mich. XIV.2", title: "La situation de Richelieu", english: "Richelieu’s Situation",
+      group: chaptersXIV, pages: "chapitre II, pp. 13–27",
+      summary: "Michelet shows Richelieu after La Rochelle, sick, hated and short of money, ruling a sick king and planning a Gallican reform to give the State a share of the Church’s property. He traces the Jesuits’ and monks’ rallying to the cardinal, including Father Joseph’s spies and Campanella, and judges that France cannot save Mantua.",
+    },
+    {
+      slug: "michelet-t14-c3", abbr: "Mich. XIV.3", title: "La France ne peut sauver Mantoue", english: "France Cannot Save Mantua",
+      group: chaptersXIV, pages: "chapitre III, pp. 28–41",
+      summary: "Michelet follows the Mantuan succession crisis as Spain, the emperor and the two queens of France undermine Richelieu’s Italian campaigns, while Waldstein’s swollen armies press on. He ends with the imperial sack of Mantua in July 1630, a horror worked on a prostrate and plague-stricken people.",
+    },
+    {
+      slug: "michelet-t14-c4", abbr: "Mich. XIV.4", title: "Lutte de Richelieu contre les deux reines", english: "Struggle of Richelieu against the Two Queens",
+      group: chaptersXIV, pages: "chapitre IV, pp. 42–60",
+      summary: "With Louis XIII dying at Lyons, the two queens, Monsieur and the court plot to be rid of Richelieu, steered by the Fargis and the physician Vaultier. The king’s sudden recovery saves the minister, but Father Joseph’s treaty at Ratisbon and Mazarin’s theatrical ruse at Casal undo his Italian campaign.",
+    },
+    {
+      slug: "michelet-t14-c5", abbr: "Mich. XIV.5", title: "Journée des dupes — Victoire de Richelieu sur les reines et Monsieur", english: "Day of the Dupes — Richelieu’s Victory over the Queens and Monsieur",
+      group: chaptersXIV, pages: "chapitre V, pp. 61–77",
+      summary: "After the king’s recovery, Vaultier and the queens set the young Mademoiselle de Hautefort before Louis XIII, and Richelieu survives the Day of the Dupes. He then exposes the plot through Senelle’s seized letters, binds the king to himself with Father Joseph’s Capuchins, and drives Monsieur and the queen mother abroad.",
+    },
+    {
+      slug: "michelet-t14-c6", abbr: "Mich. XIV.6", title: "Gustave-Adolphe", english: "Gustavus Adolphus",
+      group: chaptersXIV, pages: "chapitre VI, pp. 78–94",
+      summary: "Surveying three barren years, Michelet finds an age without joy and sets against it two gay men, Galileo and Gustavus Adolphus, then portrays the Swedish king and his new infantry tactics. Gustavus crosses into Germany in 1630, signs Richelieu’s meagre subsidy treaty, and wins at Leipzig after Tilly’s sack of Magdeburg.",
+    },
+    {
+      slug: "michelet-t14-c7", abbr: "Mich. XIV.7", title: "Comment Richelieu profita des victoires de Gustave", english: "How Richelieu Profited by the Victories of Gustavus",
+      group: chaptersXIV, pages: "chapitre VII, pp. 95–114",
+      summary: "Richelieu hems in Gustavus Adolphus while he seizes Lorraine piece by piece, and crushes the plots of Gaston and Montmorency by sending Montmorency to the scaffold. Then, at Bordeaux, he falls gravely ill, while the queen’s court dances at La Rochelle until news comes that Gustavus is dead.",
+    },
+    {
+      slug: "michelet-t14-c8", abbr: "Mich. XIV.8", title: "Richelieu, chef des protestants — Ses revers — La France envahie", english: "Richelieu, Chief of the Protestants — His Reverses — France Invaded",
+      group: chaptersXIV, pages: "chapitre VIII, pp. 115–136",
+      summary: "Michelet mourns Gustavus Adolphus, judges Richelieu’s balance of power a blunder, and shows him driven to lead the Protestant cause and declare war on Spain. After a ridiculous first campaign, the invasion of 1636 brings the enemy to Corbie and within reach of Paris, until plunderers withdraw and the nation rescues the government.",
+    },
+    {
+      slug: "michelet-t14-c9", abbr: "Mich. XIV.9", title: "La trilogie diabolique sous Louis XIII — Les religieuses de Loudun", english: "The Diabolical Trilogy under Louis XIII — The Nuns of Loudun",
+      group: chaptersXIV, pages: "chapitre IX, pp. 137–159",
+      summary: "Michelet explains why Father Joseph’s hunt for a great heresy ends in silence, and how the cloister, the casuists and the Quietists made confessors masters of nuns. He then follows the Ursulines’ possession and the trial of Urbain Grandier, destroyed by jealous rivals, to his burning in 1634.",
+    },
+    {
+      slug: "michelet-t14-c10", abbr: "Mich. XIV.10", title: "Les Carmélites — Succès du Cid", english: "The Carmelites — Success of the Cid",
+      group: chaptersXIV, pages: "chapitre X, pp. 160–172",
+      summary: "The Carmelite convent in the rue Saint-Jacques is the centre of Spanish intrigue around the queen, while Richelieu tries to rule the world of letters. Corneille’s Cid, glorifying the duel and Spain, triumphs even at the cardinal’s own house, and Richelieu answers with the Academy, yet he is beaten by the public.",
+    },
+    {
+      slug: "michelet-t14-c11", abbr: "Mich. XIV.11", title: "Danger de la reine", english: "Danger of the Queen",
+      group: chaptersXIV, pages: "chapitre XI, pp. 173–179",
+      summary: "Anne of Austria, plump, credulous and in correspondence with Spain, is caught up in a court cabal to replace Mademoiselle de Hautefort by Lafayette in the king’s heart and to bring down Richelieu. When her letters are seized she humbles herself before the cardinal, and the cabal collapses in December.",
+    },
+    {
+      slug: "michelet-t14-c12", abbr: "Mich. XIV.12", title: "La naissance de Louis XIV", english: "The Birth of Louis XIV",
+      group: chaptersXIV, pages: "chapitre XII, pp. 180–189",
+      summary: "Michelet examines the obscure origins of the miraculous Dauphin, reckoning the conception to the night of 9 December 1637 after the queen’s humiliations and Lafayette’s plea to the king. The court embraces the miracle, Gaston is silenced, and the king shows only cold indifference at the birth.",
+    },
+    {
+      slug: "michelet-t14-c13", abbr: "Mich. XIV.13", title: "Misère — Révoltes — La question des biens du clergé", english: "Misery — Revolts — The Question of the Clergy’s Property",
+      group: chaptersXIV, pages: "chapitre XIII, pp. 190–202",
+      summary: "With the birth of an heir, Gaston loses the throne and Richelieu faces a Spanish regency, while Father Joseph dies and Mazarin rises. Michelet shows the kingdom sinking into tax misery and revolt, and Richelieu’s attack on the clergy’s wealth ending in a small payment.",
+    },
+    {
+      slug: "michelet-t14-c14", abbr: "Mich. XIV.14", title: "Richelieu relevé par les révolutions étrangères — Les favoris, Mazarin, Cinq-Mars", english: "Richelieu Restored by Foreign Revolutions — The Favourites, Mazarin, Cinq-Mars",
+      group: chaptersXIV, pages: "chapitre XIV, pp. 203–220",
+      summary: "Revolts in England, Catalonia and Portugal rescue Richelieu from failure, and he plants two new creatures at court: Mazarin, soon the queen’s lover, and the young Cinq-Mars, set to amuse the king. Michelet ridicules the king’s infatuation and follows the league of Soissons and Bouillon, ended by Soissons’s death.",
+    },
+    {
+      slug: "michelet-t14-c15", abbr: "Mich. XIV.15", title: "Conspiration de Cinq-Mars et de Thou", english: "Conspiracy of Cinq-Mars and de Thou",
+      group: chaptersXIV, pages: "chapitre XV, pp. 221–232",
+      summary: "With the king and the cardinal both dying, Gaston’s men, Bouillon, Cinq-Mars and the honest, lovelorn de Thou weave a plot with Spain, while the queen, probably advised by Mazarin, betrays it to Richelieu. Gaston buys his safety by confessing everything, and Cinq-Mars and de Thou die at Lyons.",
+    },
+    {
+      slug: "michelet-t14-c16", abbr: "Mich. XIV.16", title: "Isolement et mort de Richelieu — Mort de Louis XIII", english: "Isolation and Death of Richelieu — Death of Louis XIII",
+      group: chaptersXIV, pages: "chapitre XVI, pp. 233–245",
+      summary: "Dying at enmity with the king, Richelieu is served only by Chavigny, Dunoyer and the doubtful Mazarin, and humbles the sinister young Enghien, future Condé. Michelet weighs his character and legacy, then shows Louis XIII, who hated him, obeying him to the letter after his death yet losing the regency to the queen’s rising tide.",
+    },
+    {
+      slug: "michelet-t14-c17", abbr: "Mich. XIV.17", title: "Louis XIV — Enghien — Bataille de Rocroy", english: "Louis XIV — Enghien — Battle of Rocroy",
+      group: chaptersXIV, pages: "chapitre XVII, pp. 246–254",
+      summary: "Anne of Austria opens her regency amid popular adoration, and Michelet shows how the Condés turn Rocroy into the brilliant preface of the new reign. He tells the battle through Gassion and Sirot, whose steadiness, not Enghien’s alone, wins the day, and he praises the lasting strength of the French infantry.",
+    },
+    {
+      slug: "michelet-t14-c18", abbr: "Mich. XIV.18", title: "L’avénement de Mazarin", english: "The Accession of Mazarin",
+      group: chaptersXIV, pages: "chapitre XVIII, pp. 255–261",
+      summary: "Mazarin slips into power through the queen’s indolence and the Condés’ protection, ungrateful to every patron and rid of every rival. Michelet follows him as he sets aside Châteauneuf and Chavigny, makes an Italian comptroller of finances, and breaks the queen’s friends, Beaufort and the Importants, until he rules her like a husband.",
+    },
+    {
+      slug: "michelet-t14-c19", abbr: "Mich. XIV.19", title: "Gloire et victoire — Traité de Westphalie", english: "Glory and Victory — Treaty of Westphalia",
+      group: chaptersXIV, pages: "chapitre XIX, pp. 263–274",
+      summary: "Mazarin feeds France on yearly victories, Condé’s bloody summer battles at Fribourg, Nordlingen and Lens, while the finances are ruined. Michelet contrasts Condé with Mercy and Turenne, mocks Mazarin’s war on the pope and Condé’s failure at Lérida, notes the delays of the Westphalian peace, and shows Condé’s rage helping to bring on the Fronde.",
+    },
+    {
+      slug: "michelet-t14-c20", abbr: "Mich. XIV.20", title: "Le jansénisme — La Fronde", english: "Jansenism — The Fronde",
+      group: chaptersXIV, pages: "chapitre XX, pp. 275–284",
+      summary: "Michelet paints Mazarin’s France as a ruined palace, tells of the young king’s neglected education, then presents the Fronde as a moral revolution of honest men led by Broussel and the Parlement. He traces the rise of Port-Royal and the taxes on houses and provisions that drive the sovereign companies to unite.",
+    },
+    {
+      slug: "michelet-t14-c21", abbr: "Mich. XIV.21", title: "Le premier âge de la Fronde — Les barricades — La cour, appuyée sur la Fronde, emprisonne Condé", english: "The First Age of the Fronde — The Barricades — The Court, Supported by the Fronde, Imprisons Condé",
+      group: chaptersXIV, pages: "chapitre XXI, pp. 285–303",
+      summary: "Broussel’s arrest raises Paris, which throws up twelve hundred barricades while Retz schemes; the queen yields, then flees with the king and besieges the city, while the Parlement and the Hôtel de Ville dither. Michelet follows Condé’s insolence and Mazarin’s nieces until the queen, allied with the Fronde, has the three princes arrested.",
+    },
+    {
+      slug: "michelet-t14-c22", abbr: "Mich. XIV.22", title: "Second âge de la Fronde — La cour, appuyée par la Fronde, chasse Condé", english: "Second Age of the Fronde — The Court, Supported by the Fronde, Drives Out Condé",
+      group: chaptersXIV, pages: "chapitre XXII, pp. 304–316",
+      summary: "With Condé in prison, the women take over the war: Madame de Chevreuse, Madame de Longueville and Condé’s young wife, whom Lenet carries to Bordeaux. Mazarin flees Paris, the old and new Frondes join in a monstrous union, and Condé’s brutality splits them again, so the court, helped by the Fronde, drives Condé out and has Mazarin banished on paper.",
+    },
+    {
+      slug: "michelet-t14-c23", abbr: "Mich. XIV.23", title: "Fin de la Fronde — Combat du faubourg Saint-Antoine", english: "End of the Fronde — Battle of the Faubourg Saint-Antoine",
+      group: chaptersXIV, pages: "chapitre XXIII, pp. 317–331",
+      summary: "Michelet sets the jests of the Fronde beside the famine and rape that ravaged Champagne and Lorraine. Mazarin returns with an army, Mademoiselle de Montpensier dreams of marrying the boy king, and Condé, cornered at the faubourg Saint-Antoine, is saved when the Bastille fires its cannon.",
+    },
+    {
+      slug: "michelet-t14-c24", abbr: "Mich. XIV.24", title: "Fin de la Fronde — Le terrorisme de Condé — Massacre de l’Hôtel-de-Ville", english: "End of the Fronde — The Terrorism of Condé — Massacre at the Hôtel de Ville",
+      group: chaptersXIV, pages: "chapitre XXIV, pp. 332–347",
+      summary: "Condé enters Paris, and on 4 July his disguised soldiers butcher the Frondeur assembly at the Hôtel de Ville while he sits whistling; the horror turns the city against him and he leaves. Michelet then asks what the Fronde leaves behind: a free, mocking spirit that soon fades into Scarron’s laughter and the court’s ballets.",
+    },
+    {
+      slug: "michelet-t14-c25", abbr: "Mich. XIV.25", title: "Turenne relève Mazarin — Règne de Mazarin", english: "Turenne Restores Mazarin — Reign of Mazarin",
+      group: chaptersXIV, pages: "chapitre XXV, pp. 348–360",
+      summary: "Michelet credits Turenne’s firmness with bringing the court back to Paris in October 1652 and Mazarin soon after, and portrays him as a cold, thrifty, prosaic soldier whose art is technique without passion. He follows the campaigns against Condé and the Spaniards, and sets beside them the cannibal misery of the countryside.",
+    },
+    {
+      slug: "michelet-t14-c26", abbr: "Mich. XIV.26", title: "Paix universelle — Triomphe et mort de Mazarin", english: "Universal Peace — Triumph and Death of Mazarin",
+      group: chaptersXIV, pages: "chapitre XXVI, pp. 361–378",
+      summary: "Michelet exposes Mazarin as a gambler and speculator who sacrifices France to his nieces’ marriages, his fortune and a shabby diplomacy, from the Cromwell treaty to the Peace of the Pyrenees and his death in 1661. He closes on the hollow peace, the dancing beggars of Louis XIV’s France and the new French language, born of the Fronde, that dissolves everything.",
+    },
+    {
+      slug: "michelet-t14-contents", abbr: "Mich. XIV Table", title: "Table des matières", english: "Volume Contents",
+      group: contentsXIV, pages: "pp. 379 ff.", level: "Row",
+      summary: "The detailed contents of the volume, the preface and chapters I–XXVI, in print order, with the original page references. Each chapter is listed with its dated title and the successive headings of its argument, from the Thirty Years’ War to the new French language.",
+    },
+  ],
   15: [],
   16: [],
   17: [],
@@ -1457,7 +1633,7 @@ const collections = {
   11: { id: "tome-11", title: "Histoire de France · Tome XI", subtitle: "The Wars of Religion · complete" },
   12: { id: "tome-12", title: "Histoire de France · Tome XII", subtitle: "The League and Henry IV · complete" },
   13: { id: "tome-13", title: "Histoire de France · Tome XIII", subtitle: "Henry IV and Richelieu · complete" },
-  14: { id: "tome-14", title: "Histoire de France · Tome XIV", subtitle: "Richelieu and the Fronde" },
+  14: { id: "tome-14", title: "Histoire de France · Tome XIV", subtitle: "Richelieu and the Fronde · complete" },
   15: { id: "tome-15", title: "Histoire de France · Tome XV", subtitle: "Louis XIV and the Revocation of the Edict of Nantes" },
   16: { id: "tome-16", title: "Histoire de France · Tome XVI", subtitle: "Louis XIV and the Duke of Burgundy" },
   17: { id: "tome-17", title: "Histoire de France · Tome XVII", subtitle: "The Regency" },
@@ -1467,15 +1643,15 @@ const collections = {
 
 export const site: ReaderSite = {
   id: ID, name: "Michelet, Histoire de France", shortName: "Michelet",
-  eyebrow: "Jules Michelet · Histoire de France, tomes I–XIII",
-  lede: "Read the first thirteen volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
-  credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–XIII, A. Lacroix &amp; Cie, 1876–1877, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
+  eyebrow: "Jules Michelet · Histoire de France, tomes I–XIV",
+  lede: "Read the first fourteen volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
+  credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–XIV, A. Lacroix &amp; Cie, 1876–1877, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
   corpus: "Michelet’s Histoire de France", searchHint: "Search the drafted volumes in French or English. Accents are optional: try <i>eclair</i> for <i>éclair</i>.",
   searchPlaceholder: "e.g. Juillet, résurrection, Strabon",
   countNote: "The lexicon counts only selected French readings in the first nine paragraphs of the 1869 preface and the first three of Celts and Iberians. It is not a frequency list of the whole history.",
   sides: [{ id: "fr", role: "source", label: "French" }, { id: "en", role: "translation", label: "English", lang: "en" }],
   collections: tomeNumbers.filter(tome => divisions[tome].length).map(tome => collections[tome]),
-  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII, frontIII, bookIVcontinued, bookV, contentsIII, frontIV, bookVcontinued, bookVI, contentsIV, frontV, bookVIend, bookVII, bookVIII, contentsV, frontVI, bookIX, bookX, bookXI, contentsVI, frontVII, bookXIcontinued, bookXII, bookXIII, bookXIV, contentsVII, frontVIII, bookXV, bookXVI, bookXVII, contentsVIII, frontIX, introIX, bookIrenaissance, contentsIX, frontX, chaptersX, contentsX, frontXI, chaptersXI, contentsXI, frontXII, chaptersXII, endXII, contentsXII, frontXIII, chaptersXIII, notesXIII, contentsXIII],
+  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII, frontIII, bookIVcontinued, bookV, contentsIII, frontIV, bookVcontinued, bookVI, contentsIV, frontV, bookVIend, bookVII, bookVIII, contentsV, frontVI, bookIX, bookX, bookXI, contentsVI, frontVII, bookXIcontinued, bookXII, bookXIII, bookXIV, contentsVII, frontVIII, bookXV, bookXVI, bookXVII, contentsVIII, frontIX, introIX, bookIrenaissance, contentsIX, frontX, chaptersX, contentsX, frontXI, chaptersXI, contentsXI, frontXII, chaptersXII, endXII, contentsXII, frontXIII, chaptersXIII, notesXIII, contentsXIII, frontXIV, chaptersXIV, contentsXIV],
   works: tomeNumbers.flatMap(tome => divisions[tome].map(({ pages, level = "Paragraph", ...division }) => ({
     ...division, collection: collections[tome].id, levels: [{ name: level, list: true, opening: true }],
     sources: { fr: `${edition(tome)} ${roman[tome]}, ${pages}.`, en: english },
