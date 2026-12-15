@@ -3,8 +3,8 @@
 // inflected Latin to these heads), then Rohde's terms for the novel and its forerunners and the scholars, works and
 // names he cites, then Usener's terms, the abbreviations of his citations, and the gods, heroes, places and scholars he
 // names, with the Lithuanian, Latvian and Old Prussian gods of his §7 and the Latin of his quotations, then Droysen's
-// Greek world (peoples, places, persons and terms of the Hellenismus, Book 1). The English column of the reader
-// renders the German terms as data/terms/<collection>.tsv fixes them.
+// Greek world (peoples, places, persons and terms of the Hellenismus, from Alexander to the Diadochi). The English column
+// of the reader renders the German terms as data/terms/<collection>.tsv fixes them.
 import type { GlossaryItem } from "../../../scripts/core/glossary";
 
 export const GLOSSARY: readonly GlossaryItem[] = [
@@ -4408,7 +4408,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Herakles",
     pos: "proper noun",
-    gloss: "Heracles, the Greek hero of the Twelve Labours; in Droysen also the Tyrian Heracles, Melqart, god of Tyre",
+    gloss: "Heracles, the Greek hero of the Twelve Labours; in Droysen also the Tyrian Heracles, Melqart, god of Tyre, and Heracles, Alexander’s son by Barsine (c. 327–309 BC); read by context",
   },
   {
     head: "Theseus",
@@ -14297,7 +14297,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Theodoros",
     pos: "proper noun",
-    gloss: "Greek man who dedicated a lance-head to Basileus",
+    gloss: "Theodorus, Greek personal name: in Usener the man who dedicated a lance-head to Basileus; in Droysen the father of Archelaus, satrap of Mesopotamia",
   },
   {
     head: "Tilphosischen",
@@ -16003,8 +16003,8 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   },
   {
     head: "Archon",
-    pos: "noun",
-    gloss: "archon, Athenian chief magistrate, who gave his name to the year",
+    pos: "noun; proper noun",
+    gloss: "archon, Athenian chief magistrate, who gave his name to the year; in Droysen also Archon of Pella, son of Cleinias, satrap of Babylonia from 323 BC; read by context",
   },
   {
     head: "absegelnd",
@@ -18309,7 +18309,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Nikolaos",
     pos: "proper noun",
-    gloss: "Greek personal name (Nicholas); in Usener, St Nicholas, whose chapel on Thera preserves an ancient hero shrine",
+    gloss: "Greek personal name (Nicholas); in Usener, St Nicholas, whose chapel on Thera preserves an ancient hero shrine; in Droysen the father of Amyntas, satrap of Bactria",
   },
   {
     head: "Einsiedeln",
@@ -22273,7 +22273,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Antipatros",
     pos: "proper noun",
-    gloss: "Antipater (c. 397–319 BC), Philip II’s general and diplomat, whom Alexander left as regent of Macedonia",
+    gloss: "Antipater (c. 397–319 BC), Philip II’s general and diplomat, whom Alexander left as regent of Macedonia; after Alexander’s death strategus of Europe, and regent of the empire from 321 BC",
   },
   {
     head: "Apennin",
@@ -22298,7 +22298,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Archelaos",
     pos: "proper noun",
-    gloss: "Archelaus I, king of Macedonia (r. 413–399 BC), who moved the capital to Pella and opened the court to Greek culture",
+    gloss: "Archelaus I, king of Macedonia (r. 413–399 BC), who moved the capital to Pella and opened the court to Greek culture; also Archelaus son of Theodorus, strategus of Susiana from 330 and satrap of Mesopotamia from 323 BC; read by context",
   },
   {
     head: "Archidamos",
@@ -23318,7 +23318,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Neoptolemos",
     pos: "proper noun",
-    gloss: "Neoptolemus, a son of Arrhabaeus, brought up at Philip’s court",
+    gloss: "Neoptolemus: a son of Arrhabaeus, brought up at Philip’s court; the father of Meleager; and Alexander’s chief of the hypaspists, who claimed descent from the Aeacids and received Armenia in 323 BC; read by context",
   },
   {
     head: "Nessosthal",
@@ -23333,7 +23333,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Nikanor",
     pos: "proper noun",
-    gloss: "Nicanor, son of Parmenion, Macedonian general",
+    gloss: "Nicanor: son of Parmenion, Macedonian general; and the father of Balacrus, satrap of Cilicia; read by context",
   },
   {
     head: "Nikostratos",
@@ -23573,7 +23573,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Philotas",
     pos: "proper noun",
-    gloss: "Philotas, son of Parmenion, Alexander’s cavalry commander",
+    gloss: "Philotas: son of Parmenion, Alexander’s cavalry commander; and the taxiarch Philotas, satrap of Cilicia from 323 BC; read by context",
   },
   {
     head: "phoinikisch",
@@ -23628,7 +23628,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Ptolemaios",
     pos: "proper noun",
-    gloss: "Ptolemy: son of Lagus, later king of Egypt, Alexander’s friend; and Ptolemy of Alorus, regent of Macedonia",
+    gloss: "Ptolemy: son of Lagus, Alexander’s friend and Bodyguard, satrap of Egypt from 323 BC and later its king; and Ptolemy of Alorus, regent of Macedonia; read by context",
   },
   {
     head: "Punier",
@@ -24008,7 +24008,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Perdikkas",
     pos: "proper noun",
-    gloss: "Perdiccas: name of Macedonian kings in this book, chiefly Perdiccas II (d. c. 413 BC) and Perdiccas III (d. 359 BC), Philip II’s elder brother",
+    gloss: "Perdiccas: name of Macedonian kings, chiefly Perdiccas II (d. c. 413 BC) and Perdiccas III (d. 359 BC), Philip II’s elder brother; and Perdiccas son of Orontes, Alexander’s Bodyguard and chiliarch, regent of the empire from 323 BC until his murder in 320 BC; read by context",
   },
   {
     head: "Philipp",
@@ -24233,7 +24233,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Antiochos",
     pos: "proper noun",
-    gloss: "Antiochus, a Macedonian noble, father of Amyntas and Heraclides, the cavalry officers who left Pella after Philip’s death",
+    gloss: "Antiochus: a Macedonian noble, father of Amyntas and Heraclides, the cavalry officers who left Pella after Philip’s death; and the father of Seleucus; read by context",
   },
   {
     head: "Apollonides",
@@ -24318,7 +24318,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Asandros",
     pos: "proper noun",
-    gloss: "Asander, Parmenion’s brother, made satrap of Lydia (334 BC)",
+    gloss: "Asander: Parmenion’s brother, made satrap of Lydia (334 BC); and the Asander who held Caria from 323 BC; read by context",
   },
   {
     head: "Asklepiodoros",
@@ -24513,7 +24513,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Hyparch",
     pos: "noun",
-    gloss: "hyparch, a subordinate governor or sub-satrap under a Persian satrap",
+    gloss: "hyparch, a subordinate governor or sub-satrap under a Persian satrap; in 323 BC Meleager’s office as Perdiccas’ deputy",
   },
   {
     head: "Hypereides",
@@ -24598,7 +24598,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Krateros",
     pos: "proper noun",
-    gloss: "Craterus, Macedonian general commanding a phalanx taxis, Alexander’s trusted lieutenant",
+    gloss: "Craterus, Macedonian general commanding a phalanx taxis, Alexander’s trusted lieutenant; after Alexander’s death Prostates of the kingship and Antipater’s partner in Europe; fell against Eumenes in 321 BC",
   },
   {
     head: "Kroisos",
@@ -24653,7 +24653,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Meleagros",
     pos: "proper noun",
-    gloss: "Meleager, Macedonian general commanding a phalanx taxis",
+    gloss: "Meleager, son of Neoptolemus, Macedonian general commanding a phalanx taxis; in 323 BC leader of the infantry against the cavalry, then Perdiccas’ hyparch, put to death after the lustration of the army",
   },
   {
     head: "Menandros",
@@ -24918,7 +24918,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Seleukos",
     pos: "proper noun",
-    gloss: "Seleucus, one of the Companions and later founder of the Seleucid dynasty",
+    gloss: "Seleucus, son of Antiochus, one of the Companions and leader of the noble band, chiliarch from 323 BC and later founder of the Seleucid dynasty",
   },
   {
     head: "Semiramis",
@@ -25003,7 +25003,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Stateira",
     pos: "proper noun",
-    gloss: "Stateira, wife of Darius III, taken prisoner after Issus",
+    gloss: "Stateira: the wife of Darius III, taken prisoner after Issus; and their daughter Stateira, whom Alexander married at Susa in 324 BC; read by context",
   },
   {
     head: "Syrphax",
@@ -26388,7 +26388,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Leonnatos",
     pos: "proper noun",
-    gloss: "Leonnatus, Macedonian of royal descent, one of Alexander’s Bodyguards, wounded in the Mallian campaign",
+    gloss: "Leonnatus, Macedonian of royal descent, one of Alexander’s Bodyguards, wounded in the Mallian campaign; from 323 BC satrap of Hellespontine Phrygia; fell in the Lamian War (322 BC)",
   },
   {
     head: "Tanais",
@@ -26623,7 +26623,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Eumenes",
     pos: "proper noun",
-    gloss: "Eumenes of Cardia, Alexander’s chief secretary, later one of the Diadochi",
+    gloss: "Eumenes of Cardia, Alexander’s chief secretary, from 323 BC satrap of Cappadocia and Paphlagonia, one of the Diadochi",
   },
   {
     head: "Agalassa",
@@ -33057,5 +33057,301 @@ export const GLOSSARY: readonly GlossaryItem[] = [
     head: "osk",
     pos: "abbreviation",
     gloss: "oskisch, Oscan",
+  },
+  // Droysen's Geschichte der Diadochen: the persons, places and terms of the settlement at Babylon (323 BC)
+  {
+    head: "Barsine",
+    pos: "proper noun",
+    gloss: "Barsine, daughter of Artabazus and widow of Memnon of Rhodes, mother of Alexander’s son Heracles; she lived with him at Pergamon",
+  },
+  {
+    head: "Prostates",
+    pos: "noun",
+    gloss: "prostates (προστάτης), ‘guardian, protector’: the office over the kingship given to Craterus at Babylon in 323 BC, beside the regency of Perdiccas",
+  },
+  {
+    head: "Prostasie",
+    pos: "noun",
+    gloss: "prostasia (προστασία), the guardianship of the kingship: Craterus’ office in the settlement of Babylon",
+  },
+  {
+    head: "Hyparchie",
+    pos: "noun",
+    gloss: "hyparchy, the office of a hyparch: in 323 BC Meleager’s place as Perdiccas’ deputy",
+  },
+  {
+    head: "Argyraspiden",
+    pos: "proper noun",
+    gloss: "the Argyraspids (‘silver shields’), the veteran hypaspists of Alexander’s army, a corps that later swayed the Macedonian army",
+  },
+  {
+    head: "Lustration",
+    pos: "noun",
+    gloss: "lustration, the ritual purification of an army: at Babylon in 323 BC the army passed between the halves of a sacrificed dog, after which Perdiccas had Meleager’s followers seized",
+  },
+  {
+    head: "Edelschaar",
+    pos: "noun",
+    gloss: "Droysen’s ‘noble band’: the corps of young Macedonian nobles about the king, which Seleucus led and, from 323 BC, Cassander",
+  },
+  {
+    head: "Anciennetät",
+    pos: "noun",
+    gloss: "seniority (French ancienneté): rank by length of service",
+  },
+  {
+    head: "Insignie",
+    pos: "noun",
+    gloss: "insigne, mostly plural Insignien: the emblems of royal power (seal ring, diadem, robe, throne)",
+  },
+  {
+    head: "Geheimschreiber",
+    pos: "noun",
+    gloss: "private secretary; Eumenes’ office as Alexander’s chief secretary",
+  },
+  {
+    head: "Verweser",
+    pos: "noun",
+    gloss: "administrator, regent: one who governs in another’s name",
+  },
+  {
+    head: "Vezir",
+    pos: "noun",
+    gloss: "vizier, the chief minister of an Eastern ruler; Droysen’s comparison for the chiliarch",
+  },
+  {
+    head: "Majordomus",
+    pos: "noun",
+    gloss: "major-domo, mayor of the palace: the steward who rules in a weak king’s name; Droysen’s comparison for Perdiccas as chiliarch",
+  },
+  {
+    head: "Lochos",
+    pos: "noun",
+    gloss: "lochos (λόχος), a file or company of the Macedonian phalanx",
+  },
+  {
+    head: "Rottenführer",
+    pos: "noun",
+    gloss: "file-leader, the front man of a file (Rotte) of the phalanx",
+  },
+  {
+    head: "Rottirung",
+    pos: "noun",
+    gloss: "a banding together, a riotous gathering (from sich rottiren, to form a mob)",
+  },
+  {
+    head: "Höchstcommandirende",
+    pos: "noun",
+    gloss: "commander-in-chief; plural, the highest commanding officers",
+  },
+  {
+    head: "ritterschaftlich",
+    pos: "adjective",
+    gloss: "of the cavalry, Droysen’s Ritterschaft: belonging to the Macedonian noble horse",
+  },
+  {
+    head: "Niedermetzelung",
+    pos: "noun",
+    gloss: "massacre, slaughter",
+  },
+  {
+    head: "Euphratflotte",
+    pos: "noun",
+    gloss: "the Euphrates fleet, which Alexander built at Babylon for the voyage round Arabia",
+  },
+  {
+    head: "Westbassin",
+    pos: "noun",
+    gloss: "western basin (of the Mediterranean)",
+  },
+  {
+    head: "Umschiffung",
+    pos: "noun",
+    gloss: "circumnavigation, the voyage round a coast",
+  },
+  {
+    head: "Schiffsrüstung",
+    pos: "noun",
+    gloss: "the fitting out of ships, naval armament",
+  },
+  {
+    head: "Schiffsführer",
+    pos: "noun",
+    gloss: "ship’s master, pilot",
+  },
+  {
+    head: "Umrandung",
+    pos: "noun",
+    gloss: "border; of a sea, its surrounding coasts",
+  },
+  {
+    head: "hellenisiren",
+    pos: "verb",
+    gloss: "to Hellenise, to make Greek in language and culture (modern hellenisieren)",
+  },
+  {
+    head: "Hellenisirung",
+    pos: "noun",
+    gloss: "Hellenisation, the spread of Greek language and culture (modern Hellenisierung)",
+  },
+  {
+    head: "Wehklage",
+    pos: "noun",
+    gloss: "lamentation, wailing",
+  },
+  {
+    head: "Trauerkunde",
+    pos: "noun",
+    gloss: "news of a death, tidings of mourning",
+  },
+  {
+    head: "Rathlosigkeit",
+    pos: "noun",
+    gloss: "helplessness, perplexity (modern Ratlosigkeit)",
+  },
+  {
+    head: "Surrogat",
+    pos: "noun",
+    gloss: "substitute, makeshift",
+  },
+  {
+    head: "untersiegeln",
+    pos: "verb",
+    gloss: "to seal, to set one’s seal to (a document)",
+  },
+  {
+    head: "Baktrianerin",
+    pos: "noun",
+    gloss: "a Bactrian woman: Roxane",
+  },
+  {
+    head: "Satrapenwechsel",
+    pos: "noun",
+    gloss: "change of satraps, the reassignment of satrapies",
+  },
+  {
+    head: "Reichsgewalt",
+    pos: "noun",
+    gloss: "the power of the empire, the imperial authority",
+  },
+  {
+    head: "Reichsbehörde",
+    pos: "noun",
+    gloss: "an authority of the empire as a whole, as against a satrapy",
+  },
+  {
+    head: "Hofordnung",
+    pos: "noun",
+    gloss: "court order: the ranks and offices of the royal court",
+  },
+  {
+    head: "Mitylenaier",
+    pos: "noun",
+    gloss: "a Mytilenaean, a man of Mytilene on Lesbos",
+  },
+  {
+    head: "Pasas",
+    pos: "proper noun",
+    gloss: "Pasas, a Thessalian, sent with Amissus and Perilaus to the cavalry outside Babylon to make peace (323 BC)",
+  },
+  {
+    head: "Amissos",
+    pos: "proper noun",
+    gloss: "Amissus, an Arcadian, sent with Pasas and Perilaus to the cavalry outside Babylon to make peace (323 BC)",
+  },
+  {
+    head: "Perilaos",
+    pos: "proper noun",
+    gloss: "Perilaus, Macedonian sent from the infantry to the cavalry outside Babylon to negotiate (323 BC)",
+  },
+  {
+    head: "Larichos",
+    pos: "proper noun",
+    gloss: "Larichus of Amphipolis, father of Laomedon and Erigyius",
+  },
+  {
+    head: "Demarchos",
+    pos: "proper noun",
+    gloss: "Demarchus, Macedonian who held Hellespontine Phrygia after Calas, until 323 BC",
+  },
+  {
+    head: "Agenor",
+    pos: "proper noun",
+    gloss: "Agenor, Macedonian, father of Peithon, satrap of the lower Indus",
+  },
+  {
+    head: "Krateuas",
+    pos: "proper noun",
+    gloss: "Crateuas, Macedonian, father of Peithon the Bodyguard, satrap of Media from 323 BC",
+  },
+  {
+    head: "Elymiot",
+    pos: "noun",
+    gloss: "an Elimiot, a man of Elimea (Elimiotis), the canton of Upper Macedonia on the upper Haliacmon",
+  },
+  {
+    head: "Larandier",
+    pos: "proper noun",
+    gloss: "the Larandians, the people of Laranda on the edge of Isauria, in southern Asia Minor",
+  },
+  {
+    head: "Paphlagonen",
+    pos: "proper noun",
+    gloss: "the Paphlagonians, the people of Paphlagonia on the Black Sea coast of Asia Minor",
+  },
+  {
+    head: "Pontus",
+    pos: "proper noun",
+    gloss: "the Pontus, the Black Sea (Pontus Euxinus) and the lands on its shore",
+  },
+  {
+    head: "Trapezunt",
+    pos: "proper noun",
+    gloss: "Trapezus (Trebizond), Greek city on the south-eastern coast of the Black Sea, the eastern limit of Eumenes’ satrapy",
+  },
+  {
+    head: "Tartessos",
+    pos: "proper noun",
+    gloss: "Tartessus, the ancient trading land at the mouth of the Guadalquivir in south-western Spain, for the Greeks the far west",
+  },
+  {
+    head: "Lixos",
+    pos: "proper noun",
+    gloss: "Lixus, Phoenician trading town on the Atlantic coast of Mauretania (near Larache in Morocco)",
+  },
+  {
+    head: "Kleinmedien",
+    pos: "proper noun",
+    gloss: "Lesser Media, the north-western part of Media left to Atropates in 323 BC (Media Atropatene)",
+  },
+  {
+    head: "Großmedien",
+    pos: "proper noun",
+    gloss: "Greater Media, the main part of Media with Ecbatana, given to Peithon son of Crateuas in 323 BC",
+  },
+  {
+    head: "Atropatene",
+    pos: "proper noun",
+    gloss: "Atropatene (Media Atropatene), north-western Media, named after its satrap Atropates (modern Azerbaijan)",
+  },
+  {
+    head: "Susiana",
+    pos: "proper noun",
+    gloss: "Susiana, the satrapy of Susa (Elam), the lowland of Khuzestan",
+  },
+  {
+    head: "Tauropolos",
+    pos: "proper noun",
+    gloss: "Tauropolos, epithet of Artemis as worshipped at Amphipolis",
+  },
+  {
+    head: "Kyrrhos",
+    pos: "proper noun",
+    gloss: "Cyrrhus, Macedonian town west of Pella, with a temple of Athena",
+  },
+  {
+    head: "Delphoi",
+    pos: "proper noun",
+    gloss: "Delphi (Droysen’s Greek form), the oracle of Apollo in Phocis",
   },
 ];

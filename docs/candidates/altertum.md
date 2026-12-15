@@ -6,7 +6,7 @@ Nine works for the `altertum` reader (pack `deu`). Each would be made like the c
 
 | Order | Work | Type | Scans | English |
 |---|---|---|---|---|
-| 1 | **Started.** Droysen, *Geschichte des Hellenismus*, vols. II–III (1878) | Fraktur | California and Michigan copies, as for vol. I | none |
+| 1 | **Started: II.1 pp. 1–39 done.** Droysen, *Geschichte des Hellenismus*, vols. II–III (1878) | Fraktur | California and Michigan copies, as for vol. I | none |
 | 2 | Usener, *Das Weihnachtsfest* (1889) | roman, nouns in lower case | one Google scan | none |
 | 3 | The quarrel over *The Birth of Tragedy* (1872–73) | roman | DTA TEI, Munich and Google scans | Nietzsche: public domain; Wilamowitz: in copyright; Rohde: none found |
 | 4 | Eduard Meyer, *Caesars Monarchie und das Principat des Pompejus* (3rd ed., 1922) | roman | two Google scans | none |
@@ -19,6 +19,8 @@ Nine works for the `altertum` reader (pack `deu`). Each would be made like the c
 The order starts with shorter works that reuse settled conventions: Usener's lower-case nouns, Rohde's terms, Meyer's collection. The long systematic works come next. Wilamowitz is last: his volumes remain in US copyright until 1 January 2027 (vol. I) and 2028 (vol. II), and vol. II has no open scan.
 
 ## Droysen, *Geschichte des Hellenismus*, vols. II and III · started
+
+**Done:** Book One, chapter 1 (*Hell.² II.1* pp. 1–39), as `hellenismus-babylon`. **Next:** chapter 2, the Lamian War (pp. 40–88). The working directory is `.cache/sources/altertum/droysen-ii/`; its `TRANSCRIBE.md` and `TRANSLATE.md` brief the page and translation passes, `compare.py` checks the pages against the witnesses, and `assemble.py` and `merge.py` write the reader's data.
 
 **Text:** *Theil 2: Geschichte der Diadochen* and *Theil 3: Geschichte der Epigonen*, second edition (Gotha: F. A. Perthes, 1878). Each is in two half-volumes paginated from 1, cited like vol. I: *Hell.² II.1* and *Hell.² II.2*. Volume III reprints the preface of 1843, has three books and ends with the appendix *Ueber die hellenischen Städtegründungen* and Alfred Schulz's index. Volume I is complete in the reader (`hellenismus-*`), so these volumes continue the `droysen` collection, its termbase (`data/terms/droysen.tsv`) and its names glossary.
 
@@ -34,11 +36,11 @@ The order starts with shorter works that reuse settled conventions: Usener's low
 | II.2 | Four, 301–278 | 1 Demetrius in Greece and Macedonia (301–288); 2 Lysimachus, Seleucus, Ceraunus and the Celts (288–278) | 231–356 |
 | II.2 | Conclusion and appendix | *Schluß*; six inscriptions, from the return of the exiles to the archon year of Nicias | 357–399 |
 
-**First read:** II.1 pp. 3–39: Alexander's death, the generals' arrangement of the regency, the infantry proclaiming Arrhidaeus king against the cavalry, Meleager's death and the distribution of the satrapies.
+**First read:** II.1 pp. 3–39 (in the reader): Alexander's death, the generals' arrangement of the regency, the infantry proclaiming Arrhidaeus king against the cavalry, Meleager's death and the distribution of the satrapies.
 
 **English:** none. The only complete translation is Bouché-Leclercq's French (1883–85).
 
-**Build:** reuse `.cache/sources/altertum/droysen/` (`prep.py`, `assemble.py`, `TRANSCRIBE.md`, `TRANSLATE.md`) with new leaf offsets. Extend `hellenismusChapter` in `site.ts` to name the volume as well as the half-volume, and add the successors' names (Eumenes, Polyperchon, Lysimachus, Demetrius Poliorcetes) to the termbase.
+**Build:** as for vol. I, with Tesseract run through `pixi exec --spec tesseract` and the `frak2021` model in `~/.cache/tessdata`. `hellenismusChapter` in `site.ts` takes the half-volume as `"II.1"`. Each chapter adds its names to the termbase and the glossary; check the existing glosses of persons who return with a new office (Perdiccas, Craterus, Seleucus).
 
 ## Usener, *Das Weihnachtsfest*
 

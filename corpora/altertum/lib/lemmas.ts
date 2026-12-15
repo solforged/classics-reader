@@ -1,6 +1,6 @@
-// Repairs UDPipe 2 (german-gsd) lemmas on the 1876, 1877, 1887 and 1896 German of Rohde, Droysen, Mommsen and Usener:
-// stems it misreads in the older spelling (giebt, grösseren), inflected forms it leaves as lemmas, and Usener's lower-case
-// nouns it cuts short (stalen for gestalt), so every token reaches its dictionary headword.
+// Repairs UDPipe 2 (german-gsd) lemmas on the 1876, 1877–1878, 1887 and 1896 German of Rohde, Droysen, Mommsen and
+// Usener: stems it misreads in the older spelling (giebt, grösseren), inflected forms it leaves as lemmas, and Usener's
+// lower-case nouns it cuts short (stalen for gestalt), so every token reaches its dictionary headword.
 
 export const LEMMA_ALIASES: Readonly<Record<string, string>> = {
   äahen: "ächt",
@@ -2150,6 +2150,26 @@ export const LEMMA_ALIASES: Readonly<Record<string, string>> = {
   "fausta": "faustus",
   "peccatorum": "peccatum",
   "ṛbhu’s": "Ṛbhu",
+  // Droysen, Geschichte der Diadochen: comparatives, participles, plurals and ß that UDPipe leaves as lemmas or mangles
+  aält: "kalt",
+  Arges: "arg",
+  Entschliessung: "Entschließung",
+  entgegenzutreten: "entgegentreten",
+  Fürstengeschlechte: "Fürstengeschlecht",
+  Fussvölker: "Fußvolk",
+  Grossmedien: "Großmedien",
+  herbeiließen: "herbeilassen",
+  hervorgethan: "hervorthun",
+  hinausgeführt: "hinausführen",
+  hinausgeführten: "hinausführen",
+  Höchstcommandirenden: "Höchstcommandirende",
+  Mittelmeeres: "Mittelmeer",
+  Schlosshof: "Schloßhof",
+  staunenswürdiger: "staunenswürdig",
+  Südküsten: "Südküste",
+  versagendem: "versagen",
+  Zeitumstände: "Zeitumstand",
+  zerrießen: "zerreißen",
 };
 
 /** Lemmas UDPipe gets wrong only for one written form, keyed "form lemma". */
@@ -2167,6 +2187,7 @@ const FORM_ALIASES: Readonly<Record<string, string>> = {
   "erschrack erschricken": "erschrecken",
   "schalt schalen": "schelten",
   "schwamm schwemmen": "schwimmen",
+  "hellenisiren hellenisir": "hellenisiren",
 };
 
 export const normalizeLemma = (lemma: string, form?: string): string =>

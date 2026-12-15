@@ -172,6 +172,6 @@ p. 360; the others were found in proofreading.
 
 How Usener's text was made, what is left out and the misprints corrected: [TEXT-usener.md](TEXT-usener.md).
 
-# Droysen, *Geschichte des Hellenismus* I (1877)
+# Droysen, *Geschichte des Hellenismus* I–II (1877–1878)
 
 How Droysen's text was made, what is left out and the misprints corrected: [TEXT-droysen.md](TEXT-droysen.md).

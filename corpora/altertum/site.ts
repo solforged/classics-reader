@@ -2,8 +2,8 @@
 // English translations. Its collections are Theodor Mommsen's Römisches Staatsrecht (3rd ed., 1887), from the prefaces
 // through the opening chapters of Die Magistratur, Erwin Rohde's Der griechische Roman und seine Vorläufer (1876), its
 // preface, introduction and four parts, Hermann Usener's Götternamen (1896), its preface and all twenty-two sections, and
-// Johann Gustav Droysen's Geschichte des Hellenismus (2nd ed., 1877), from the preface through the four books and the
-// two appendices of the Geschichte Alexanders des Großen.
+// Johann Gustav Droysen's Geschichte des Hellenismus (2nd ed., 1877–1878), from the preface through the four books and
+// the two appendices of the Geschichte Alexanders des Großen, and the first chapter of the Geschichte der Diadochen.
 import type { ReaderSite, WorkInfo } from "../../src/sites/types";
 
 const BY_SA = '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>';
@@ -25,6 +25,7 @@ const ALEXANDER_2_GROUP = "I. Geschichte Alexanders des Großen, Zweites Buch";
 const ALEXANDER_3_GROUP = "I. Geschichte Alexanders des Großen, Drittes Buch";
 const ALEXANDER_4_GROUP = "I. Geschichte Alexanders des Großen, Viertes Buch";
 const ALEXANDER_BEILAGEN_GROUP = "I. Geschichte Alexanders des Großen, Beilagen";
+const DIADOCHEN_1_GROUP = "II. Geschichte der Diadochen, Erstes Buch";
 const EDITION = "Theodor Mommsen, Römisches Staatsrecht, Bd. 1 (3rd ed., Leipzig: S. Hirzel, 1887)";
 const ROHDE_EDITION = "Erwin Rohde, Der griechische Roman und seine Vorläufer (Leipzig: Breitkopf und Härtel, 1876)";
 const MORPH_NOTE = "Morphology: UDPipe 2 (german-gsd-ud-2.17-251125), machine-tagged.";
@@ -38,6 +39,8 @@ const USENER_ENGLISH = "A new English translation drafted for this reader direct
   "footnotes in German and English. It is not a published translation.";
 const DROYSEN_EDITION = "Johann Gustav Droysen, Geschichte des Hellenismus, Theil 1: Geschichte Alexanders des Großen " +
   "(2nd ed., Gotha: F. A. Perthes, 1877)";
+const DROYSEN_EDITION_II = "Johann Gustav Droysen, Geschichte des Hellenismus, Theil 2: Geschichte der Diadochen " +
+  "(2nd ed., Gotha: F. A. Perthes, 1878)";
 const DROYSEN_ENGLISH = "A new English translation drafted for this reader directly from the German, with Droysen’s " +
   "footnotes in German and English. Names take their usual English forms (Ptolemy, Seleucus, Phoenicia), where " +
   "Droysen writes the Greek ones (Ptolemaios, Seleukos, Phoinikien). It is not a published translation.";
@@ -80,22 +83,31 @@ const usenerSection = (
   sources: { de: `${USENER_EDITION}, ${pages}. ${MORPH_NOTE}`, en: USENER_ENGLISH },
 });
 
+/** A half-volume of the Geschichte des Hellenismus: volume (Theil) and half-volume (Halbband), each paginated from 1. */
+type HalfVolume = "I.1" | "I.2" | "II.1";
+
 /**
- * A chapter of the Geschichte des Hellenismus: rows are cut at the 1877 page breaks and cited page.part; the abbreviation
- * names the volume and half-volume, each paginated from 1 (Hell.² I.1 4.1, Hell.² I.2 3.1).
+ * A chapter of the Geschichte des Hellenismus: rows are cut at the 1877–1878 page breaks and cited page.part; the
+ * abbreviation names the volume and half-volume (Hell.² I.1 4.1, Hell.² I.2 3.1, Hell.² II.1 3.1).
  */
 const hellenismusChapter = (
   work: Pick<WorkInfo, "slug" | "title" | "english" | "summary" | "group">,
   pages: string,
-  half: 1 | 2 = 1,
-): WorkInfo => ({
-  ...work,
-  abbr: `Hell.² I.${half}`,
-  collection: "droysen",
-  levels: [{ name: "Page" }, { name: "Part" }],
-  paragraphMarks: true,
-  sources: { de: `${DROYSEN_EDITION}, Halbband ${half}, ${pages}. ${MORPH_NOTE}`, en: DROYSEN_ENGLISH },
-});
+  part: HalfVolume = "I.1",
+): WorkInfo => {
+  const [volume, half] = part.split(".");
+  return {
+    ...work,
+    abbr: `Hell.² ${part}`,
+    collection: "droysen",
+    levels: [{ name: "Page" }, { name: "Part" }],
+    paragraphMarks: true,
+    sources: {
+      de: `${volume === "II" ? DROYSEN_EDITION_II : DROYSEN_EDITION}, Halbband ${half}, ${pages}. ${MORPH_NOTE}`,
+      en: DROYSEN_ENGLISH,
+    },
+  };
+};
 
 export const site: ReaderSite = {
   id: "altertum",
@@ -108,13 +120,14 @@ export const site: ReaderSite = {
     "seine Vorläufer</i> (1876), the first history of the ancient Greek novel, Hermann Usener’s " +
     "<i>Götternamen</i> (1896), which seeks in the names of gods how the idea of a god was formed, and Johann Gustav " +
     "Droysen’s <i>Geschichte des Hellenismus</i>, the history of Alexander and his successors that gave the " +
-    "Hellenistic age its name, in the second edition of 1877. Click any German word for its lemma, grammar, " +
+    "Hellenistic age its name, in the second edition of 1877–1878. Click any German word for its lemma, grammar, " +
     "Wiktionary entry, and, for the authors’ terms and the names they cite, a glossary. Rows follow the printed " +
     "pages, so a row’s number cites the page as scholars do.",
   credits: `German text: ${EDITION}, transcribed from the University of Michigan copy scanned by Google ` +
     `(Internet Archive), ${ROHDE_EDITION}, transcribed from a copy scanned by Google (Internet Archive), ` +
     `${USENER_EDITION}, transcribed from the Harvard copy scanned by Google (Internet Archive), and ` +
-    `${DROYSEN_EDITION}, transcribed from the University of California copy scanned by Google (Internet Archive); ` +
+    `${DROYSEN_EDITION} and ${DROYSEN_EDITION_II}, each transcribed from the University of California copy scanned ` +
+    "by Google (Internet Archive); " +
     "all checked against the page images. Lemmas and morphology: " +
     `<a href="https://lindat.mff.cuni.cz/services/udpipe/">UDPipe 2</a> (<code>german-gsd-ud-2.17-251125</code>, ${BY_NC_SA}). ` +
     `Dictionary: Wiktionary’s German entries via <a href="https://kaikki.org/">kaikki.org</a> (${BY_SA} and GFDL), ` +
@@ -123,7 +136,7 @@ export const site: ReaderSite = {
     "drafted for this reader directly from the German; not a published translation.",
   corpus: "the scholarship texts",
   searchHint: "Umlauts, capitals, and <i>ß</i>/<i>ss</i> are optional: <i>romisch</i> finds <i>römisch</i>. The " +
-    "spelling is that of 1876, 1877, 1887 and 1896: search <i>Theil</i>, <i>Litteratur</i>, <i>Competenz</i>, " +
+    "spelling is that of 1876, 1877–1878, 1887 and 1896: search <i>Theil</i>, <i>Litteratur</i>, <i>Competenz</i>, " +
     "<i>Königthum</i>. Usener writes nouns in lower case; search finds them either way.",
   searchPlaceholder: "e.g. Imperium, Collegialität, Novelle, Göttername, Königthum",
   countNote: "Counts use UDPipe 2’s German GSD lemmas, repaired where it misreads the older spelling. " +
@@ -202,7 +215,10 @@ export const site: ReaderSite = {
         "the East, from the pursuit of Bessus through Bactria and Sogdiana and the Indian war to the voyage down the " +
         "Indus to the Ocean, and the last years, from the march through the Gedrosian desert and the weddings at " +
         "Susa through the mutiny at Opis and Alexander’s policy for the empire to his death in Babylon. The " +
-        "appendices treat the chronology of Alexander’s death and of Diodorus, and the sources for his history.",
+        "appendices treat the chronology of Alexander’s death and of Diodorus, and the sources for his history. " +
+        "From the second volume, the <i>Geschichte der Diadochen</i> (1878), follows the first chapter of Book " +
+        "One: Alexander’s death, the struggle between the cavalry and the infantry over the succession, and the " +
+        "distribution of the satrapies at Babylon.",
       notes: {
         credit: "Droysen’s footnote, in his German and in English.",
         introLabel: "About this text",
@@ -212,7 +228,7 @@ export const site: ReaderSite = {
   groups: [
     STAATSRECHT_GROUP, ROMAN_GROUP, EROTIK_GROUP, UTOPIEN_GROUP, SOPHISTIK_GROUP, ROMANE_GROUP, USENER_GROUP,
     USENER_GREEK_GROUP, USENER_LATE_GROUP, HELLENISMUS_GROUP, ALEXANDER_1_GROUP, ALEXANDER_2_GROUP, ALEXANDER_3_GROUP,
-    ALEXANDER_4_GROUP, ALEXANDER_BEILAGEN_GROUP,
+    ALEXANDER_4_GROUP, ALEXANDER_BEILAGEN_GROUP, DIADOCHEN_1_GROUP,
   ],
   works: [
     {
@@ -806,7 +822,7 @@ export const site: ReaderSite = {
         "Areia, Drangiana and Arachosia to the southern slope of the Indian Caucasus; Alexander’s idea and Aristotle’s " +
         "theory; the conspiracy discovered, and the new organisation of the army.",
       group: ALEXANDER_3_GROUP,
-    }, "pp. 1–32", 2),
+    }, "pp. 1–32", "I.2"),
     hellenismusChapter({
       slug: "hellenismus-sogdiana",
       title: "Alexander nach Baktra — Empörung in Sogdiana",
@@ -816,7 +832,7 @@ export const site: ReaderSite = {
         "and Nautaca; the murder of Cleitus; the barons’ strongholds; the marriage with Roxane; the conspiracy of the " +
         "pages and the punishment of Callisthenes.",
       group: ALEXANDER_3_GROUP,
-    }, "pp. 33–94", 2),
+    }, "pp. 33–94", "I.2"),
     hellenismusChapter({
       slug: "hellenismus-hydaspes",
       title: "Das indische Land — Schlacht am Hydaspes",
@@ -825,7 +841,7 @@ export const site: ReaderSite = {
         "to the Hydaspes and the prince of Taxila; the war against King Porus and the battle of the Hydaspes; the " +
         "fighting against the free tribes; the army at the Hyphasis, and the turn back.",
       group: ALEXANDER_3_GROUP,
-    }, "pp. 95–165", 2),
+    }, "pp. 95–165", "I.2"),
     hellenismusChapter({
       slug: "hellenismus-indus",
       title: "Die Rückkehr — Der Kampf gegen die Maller",
@@ -834,7 +850,7 @@ export const site: ReaderSite = {
         "Alexander’s mortal danger; the fighting on the lower Indus and Craterus’ departure; the fighting in the Indus " +
         "delta, Alexander’s voyage into the Ocean, and his departure from India.",
       group: ALEXANDER_3_GROUP,
-    }, "pp. 166–210", 2),
+    }, "pp. 166–210", "I.2"),
     hellenismusChapter({
       slug: "hellenismus-gedrosien",
       title: "Der Zug durch Gedrosien — Die Hochzeitfeier in Susa",
@@ -844,7 +860,7 @@ export const site: ReaderSite = {
         "disorder in the empire and the punishments; the return to Persia; the second flight of Harpalus; the " +
         "wedding feast at Susa; the new organisation of the army, and the departure for Opis.",
       group: ALEXANDER_4_GROUP,
-    }, "pp. 211–254", 2),
+    }, "pp. 211–254", "I.2"),
     hellenismusChapter({
       slug: "hellenismus-opis",
       title: "Der Soldatenaufruhr in Opis — Die Politik Alexanders",
@@ -853,7 +869,7 @@ export const site: ReaderSite = {
         "Greece and the breaking-up of the parties at Athens; the order for the return of the exiles; Harpalus’ " +
         "intrigues at Athens and the Harpalus trial; Alexander’s internal policy and its effects.",
       group: ALEXANDER_4_GROUP,
-    }, "pp. 255–305", 2),
+    }, "pp. 255–305", "I.2"),
     hellenismusChapter({
       slug: "hellenismus-tod",
       title: "Hephaistions Tod — Alexanders Tod",
@@ -862,7 +878,7 @@ export const site: ReaderSite = {
         "Cossaeans; the return to Babylon and the embassies; expeditions into the southern sea, armaments and new " +
         "plans; Alexander’s illness and death.",
       group: ALEXANDER_4_GROUP,
-    }, "pp. 306–340", 2),
+    }, "pp. 306–340", "I.2"),
     hellenismusChapter({
       slug: "hellenismus-chronologie",
       title: "Beilage I: Die Chronologie des Todes Alexanders",
@@ -872,7 +888,7 @@ export const site: ReaderSite = {
         "Diodorus, his archon years set against the Attic ones in tables, and the confusion it brings into his " +
         "account of Alexander and the Successors.",
       group: ALEXANDER_BEILAGEN_GROUP,
-    }, "pp. 341–374", 2),
+    }, "pp. 341–374", "I.2"),
     hellenismusChapter({
       slug: "hellenismus-materialien",
       title: "Beilage II: Die Materialien zur Geschichte Alexanders",
@@ -881,7 +897,16 @@ export const site: ReaderSite = {
         "earliest writers on Alexander, from the court journals and Callisthenes to Ptolemy, Aristobulus and " +
         "Clitarchus; the documents, letters and speeches handed down, and how far they can be trusted.",
       group: ALEXANDER_BEILAGEN_GROUP,
-    }, "pp. 375–420", 2),
+    }, "pp. 375–420", "I.2"),
+    hellenismusChapter({
+      slug: "hellenismus-babylon",
+      title: "Alexanders Tod — Vertheilung der Satrapien",
+      english: "Alexander’s Death — The Distribution of the Satrapies",
+      summary: "Volume II, Book One, chapter 1: Alexander’s death; the generals’ arrangement of the regency; " +
+        "Arrhidaeus proclaimed king by the infantry; the struggle between the cavalry and the infantry and the " +
+        "agreement between them; the lustration of the army and Meleager’s death; the distribution of the satrapies.",
+      group: DIADOCHEN_1_GROUP,
+    }, "pp. 1–39", "II.1"),
   ],
   sourceNotes: {},
   notes: {

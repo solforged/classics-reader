@@ -148,3 +148,45 @@ Pages of the second half-volume are marked II.
 | II 391 | *ominati ese*; *τ\`ν Πτολεμαῖον* | *esse*; *τὸν* |
 | II 399 | *Ἀλεξάνδρος* | *Ἀλέξανδρος* |
 | II 416 | *τοὺς αὐτοὶς*; *οἰκοι* | *αὐτοὺς*; *οἴκοι* |
+
+# Theil 2: *Geschichte der Diadochen*
+
+Johann Gustav Droysen, *Geschichte des Hellenismus*, Theil 2: *Geschichte der Diadochen*, second edition (Gotha:
+Friedrich Andreas Perthes, 1878), from the University of California copy that Google scanned, which binds both
+half-volumes: Internet Archive item [`bub_gb_McM_AQAAIAAJ`](https://archive.org/details/bub_gb_McM_AQAAIAAJ). The book
+is in the public domain. It is cited *Hell.² II.1* and *Hell.² II.2* by half-volume, each paginated from 1.
+
+Included so far: from the first half-volume, Book One, chapter 1 (pp. 1–39): Alexander's death and the settlement at
+Babylon.
+
+The pages were made as those of Theil 1 were: each was transcribed from its image, starting from Tesseract 5
+(`frak2021`) on this copy, with Tesseract on the University of Michigan copy
+[`bub_gb_e444AAAAMAAJ`](https://archive.org/details/bub_gb_e444AAAAMAAJ) as the second witness and the zeno.org reprint
+as the third for the main text. Every word where the transcription differs from two OCRs that agree was checked on the
+image, and the reprint, folded to modern spelling, has no passage the transcription lacks.
+
+In the first half-volume page *p* is leaf *p* + 10 of this copy (from p. 3) and *p* + 9 of the Michigan copy. Book One's
+title page (p. 1) is leaf 12 of this copy; p. 2 is blank and was not scanned.
+
+Left out, as in Theil 1: the title pages and table of contents, running heads (which carry the year and Olympiad on odd
+pages), page numbers and signatures, and the footnote markers in the German. The title page of Book One (p. 1) is given
+as a heading. Two notes have no marker of their own in print. On p. 15 note 3, on Perdikkas' character and descent, is
+printed without a marker in both copies; it is attached at *Persönlichkeit*. On p. 36 the marker ³ is printed twice
+(after *eingesetzt hatte* and after *Phalangen*) for one note on the Argyraspids; it is attached at *Phalangen*.
+
+The Hebrew of two coin legends (pp. 7, 28: אלכסנדר, ברס, אריורת) is given in Hebrew letters as printed.
+
+Misprints corrected in Theil 2:
+
+| Page | Print | Text |
+| --- | --- | --- |
+| II.1 7 | *mit dem Tode das Königs* | *des* |
+| II.1 8 | *dem Spiel der Zufalls* | *des* |
+| II.1 23 n. 2 | *Diod. XIII. 4* | *XVIII. 4* |
+| II.1 24 n. 3 | *ethnograpisch* | *ethnographisch* |
+| II.1 25 | *nnd* | *und* |
+| II.1 28 n. 1 | *κεκυριευκιὸς* | *κεκυριευκὼς* |
+| II.1 30 n. 1 | *Triarchen* | *Trierarchen* |
+| II.1 33 n. 1 | *τὸν Ἰνδον* | *Ἰνδὸν* |
+| II.1 33 n. 2 | *Diod. XIII. 3* | *XVIII. 3* |
+| II.1 36 n. 3 | *hervortreteude* | *hervortretende* |
