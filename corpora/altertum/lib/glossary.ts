@@ -23128,7 +23128,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Laomedon",
     pos: "proper noun",
-    gloss: "Laomedon of Mytilene, brother of Erigyius, Alexander’s friend banished by Philip",
+    gloss: "Laomedon of Mytilene (settled at Amphipolis), brother of Erigyius, Alexander’s friend banished by Philip; satrap of Syria from 323 BC, driven out by Ptolemy (320 BC)",
   },
   {
     head: "Leichenfeier",
@@ -23333,7 +23333,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Nikanor",
     pos: "proper noun",
-    gloss: "Nicanor: son of Parmenion, Macedonian general; and the father of Balacrus, satrap of Cilicia; read by context",
+    gloss: "Nicanor: son of Parmenion, Macedonian general; the father of Balacrus, satrap of Cilicia; Nicanor, made satrap of Cappadocia at Triparadeisus (321 BC); and Ptolemy’s general Nicanor, who took Syria (320 BC); read by context",
   },
   {
     head: "Nikostratos",
@@ -24238,7 +24238,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Apollonides",
     pos: "proper noun",
-    gloss: "Apollonides, head of the oligarchy of Chios, overthrown when Alexander’s fleet arrived (332 BC)",
+    gloss: "Apollonides: head of the oligarchy of Chios, overthrown when Alexander’s fleet arrived (332 BC); and Eumenes’ cavalry commander, who went over to Antigonus in battle (320 BC); read by context",
   },
   {
     head: "Arachosien",
@@ -24798,7 +24798,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Philoxenos",
     pos: "proper noun",
-    gloss: "Philoxenus, Alexander’s tax-collector for the satrapies west of the Taurus",
+    gloss: "Philoxenus, Alexander’s tax-collector for the satrapies west of the Taurus; satrap of Cilicia, confirmed at Triparadeisus (321 BC)",
   },
   {
     head: "Phoinikien",
@@ -27513,7 +27513,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Kassandros",
     pos: "proper noun",
-    gloss: "Cassander (c. 355–297 BC), son of Antipater, sent to Babylon in 323 BC to answer charges against his father; later king of Macedonia",
+    gloss: "Cassander (c. 355–297 BC), son of Antipater, sent to Babylon in 323 BC to answer charges against his father; chiliarch beside Antigonus from 321 BC; later king of Macedonia",
   },
   {
     head: "Orxines",
@@ -33860,5 +33860,116 @@ export const GLOSSARY: readonly GlossaryItem[] = [
     head: "Cantonirung",
     pos: "noun",
     gloss: "cantonment, quartering of troops",
+  },
+  // Droysen, Geschichte der Diadochen, chapter 4: Triparadeisus to Antipater's death
+  {
+    head: "Amphimachos",
+    pos: "proper noun",
+    gloss: "Amphimachus, made satrap of Mesopotamia and Arbelitis at Triparadeisus (321 BC); called the king’s brother",
+  },
+  {
+    head: "Stasandros",
+    pos: "proper noun",
+    gloss: "Stasander of Cyprus, made satrap of Areia and Drangiana at Triparadeisus (321 BC)",
+  },
+  {
+    head: "Arbelitis",
+    pos: "proper noun",
+    gloss: "Arbelitis, the district of Arbela east of the Tigris",
+  },
+  {
+    head: "Dokimos",
+    pos: "proper noun",
+    gloss: "Docimus, Perdiccan general, captured with Attalus and Polemon by Antigonus in Pisidia (320 BC)",
+  },
+  {
+    head: "Aristodemos",
+    pos: "proper noun",
+    gloss: "Aristodemus of Miletus, Antigonus’ friend and agent, who brought him the news of Antipater’s death",
+  },
+  {
+    head: "Menyllos",
+    pos: "proper noun",
+    gloss: "Menyllus, commander of the Macedonian garrison in Munychia after the Lamian War, Phocion’s friend",
+  },
+  {
+    head: "Demeas",
+    pos: "proper noun",
+    gloss: "Demeas, Demades’ son, killed with him by Cassander in Macedonia (319 BC)",
+  },
+  {
+    head: "Kretopolis",
+    pos: "proper noun",
+    gloss: "Cretopolis, town in the pass between Pisidia and Pamphylia, where Antigonus defeated Alcetas (320 BC)",
+  },
+  {
+    head: "Ikonion",
+    pos: "proper noun",
+    gloss: "Iconium (Konya), town of Lycaonia",
+  },
+  {
+    head: "Palaistina",
+    pos: "proper noun",
+    gloss: "Palestine",
+  },
+  {
+    head: "Lykaonen",
+    pos: "proper noun, plural",
+    gloss: "the Lycaonians, the people of Lycaonia in central Asia Minor",
+  },
+  {
+    head: "Pamphyler",
+    pos: "proper noun",
+    gloss: "a Pamphylian; plural, the Pamphylians",
+  },
+  {
+    head: "Pharsaler",
+    pos: "proper noun",
+    gloss: "a man of Pharsalus in Thessaly; der Pharsaler Menon, Menon of Pharsalus",
+  },
+  {
+    head: "Pisidier",
+    pos: "proper noun",
+    gloss: "a Pisidian; plural, the Pisidians, the mountain people of Pisidia",
+  },
+  {
+    head: "perdikkanisch",
+    pos: "adjective",
+    gloss: "Perdiccan, of Perdiccas’ party",
+  },
+  {
+    head: "aiolisch",
+    pos: "adjective",
+    gloss: "Aeolian, of Aeolis on the north-west coast of Asia Minor",
+  },
+  {
+    head: "orkynisch",
+    pos: "adjective",
+    gloss: "Orcynian: die orkynische Landschaft, the Orcynian district in western Cappadocia, where Antigonus defeated Eumenes (320 BC)",
+  },
+  {
+    head: "chimairisch",
+    pos: "adjective",
+    gloss: "chimerical, illusory (from the Chimaera)",
+  },
+  {
+    head: "Phrurarch",
+    pos: "noun",
+    gloss: "phrurarch, the commander of a garrison",
+  },
+  {
+    head: "Reiterobrister",
+    pos: "noun",
+    gloss: "cavalry colonel, commander of horse",
+  },
+  {
+    head: "Reichsverwesung",
+    pos: "noun",
+    gloss: "regency, the office of the regent of the empire",
+  },
+  {
+    head: "Contribution",
+    pos: "noun",
+    gloss: "contribution, a levy of money imposed on a city or country",
   },
 ];

@@ -156,8 +156,9 @@ Friedrich Andreas Perthes, 1878), from the University of California copy that Go
 half-volumes: Internet Archive item [`bub_gb_McM_AQAAIAAJ`](https://archive.org/details/bub_gb_McM_AQAAIAAJ). The book
 is in the public domain. It is cited *Hell.² II.1* and *Hell.² II.2* by half-volume, each paginated from 1.
 
-Included so far: from the first half-volume, Book One, chapters 1–3 (pp. 1–139): Alexander's death and the settlement at
-Babylon, the Lamian War, and Perdiccas' regency to his death in Egypt.
+Included so far: from the first half-volume, the whole of Book One (pp. 1–178): Alexander's death and the settlement at
+Babylon, the Lamian War, Perdiccas' regency to his death in Egypt, and Antipater's regency from Triparadeisus to his
+death.
 
 The pages were made as those of Theil 1 were: each was transcribed from its image, starting from Tesseract 5
 (`frak2021`) on this copy, with Tesseract on the University of Michigan copy
@@ -175,7 +176,7 @@ as a heading. A chapter opens with its title, the years it covers (*323 — 322.
 heading. Two notes have no marker of their own in print. On p. 15 note 3, on Perdikkas' character and descent, is
 printed without a marker in both copies; it is attached at *Persönlichkeit*. On p. 36 the marker ³ is printed twice
 (after *eingesetzt hatte* and after *Phalangen*) for one note on the Argyraspids; it is attached at *Phalangen*. On
-pp. 73 and 74 the page's only note is printed ¹) but its marker in the text ³) and ²); both are taken as ¹.
+pp. 73, 74 and 162 the page's only note is printed ¹) but its marker in the text ³), ²) and ²); all are taken as ¹.
 
 The Hebrew of two coin legends (pp. 7, 28: אלכסנדר, ברס, אריורת) is given in Hebrew letters as printed.
 
@@ -208,3 +209,8 @@ Misprints corrected in Theil 2:
 | II.1 119 | *bebreit* | *bereit* |
 | II.1 120 | *glückliches Erfolges* | *glücklichen* |
 | II.1 137 | *anszahlen* | *auszahlen* |
+| II.1 143 | *zerspitterte* | *zersplitterte* |
+| II.1 151 n. 2 | *von Sardeis den Menandros hinaufziehend* | *Maiandros* |
+| II.1 158 n. 2 | *mit mit Worten* | *mit Worten* |
+| II.1 159 | *sein Herr war* | *Heer* |
+| II.1 173 | *Bedeudung* | *Bedeutung* |

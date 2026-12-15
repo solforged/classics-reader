@@ -216,13 +216,15 @@ export const site: ReaderSite = {
         "Indus to the Ocean, and the last years, from the march through the Gedrosian desert and the weddings at " +
         "Susa through the mutiny at Opis and Alexander’s policy for the empire to his death in Babylon. The " +
         "appendices treat the chronology of Alexander’s death and of Diodorus, and the sources for his history. " +
-        "From the second volume, the <i>Geschichte der Diadochen</i> (1878), follow the first three chapters of " +
-        "Book One: Alexander’s death, the struggle between the cavalry and the infantry over the succession, and " +
-        "the distribution of the satrapies at Babylon; the Lamian War, from the rising of the Greeks after " +
-        "Alexander’s death through the siege of Lamia and the battle of Crannon to the capitulation of Athens and " +
-        "Demosthenes’ death; and Perdiccas’ regency, from his campaigns in Cappadocia and Pisidia and Craterus’ " +
-        "death in battle against Eumenes to the failed invasion of Egypt, Perdiccas’ murder and Antipater’s " +
-        "election as regent.",
+        "From the second volume, the <i>Geschichte der Diadochen</i> (1878), follows the whole of Book One: " +
+        "Alexander’s death, the struggle between the cavalry and the infantry over the succession, and the " +
+        "distribution of the satrapies at Babylon; the Lamian War, from the rising of the Greeks after Alexander’s " +
+        "death through the siege of Lamia and the battle of Crannon to the capitulation of Athens and Demosthenes’ " +
+        "death; Perdiccas’ regency, from his campaigns in Cappadocia and Pisidia and Craterus’ death in battle " +
+        "against Eumenes to the failed invasion of Egypt, Perdiccas’ murder and Antipater’s election as regent; " +
+        "and Antipater’s regency, from the new partition of the satrapies at Triparadeisus through Antigonus’ war " +
+        "against Eumenes and the Perdiccans in Asia Minor and the affairs of Athens under Phocion and Demades to " +
+        "Antipater’s death.",
       notes: {
         credit: "Droysen’s footnote, in his German and in English.",
         introLabel: "About this text",
@@ -935,6 +937,18 @@ export const site: ReaderSite = {
         "judgement on the Perdiccans, Eurydice’s intrigues, the rebellion of the army, and Antipater made regent.",
       group: DIADOCHEN_1_GROUP,
     }, "pp. 89–139", "II.1"),
+    hellenismusChapter({
+      slug: "hellenismus-triparadeisos",
+      title: "Die Theilung von Triparadeisos — Antipatros Tod",
+      english: "The Partition of Triparadeisus — Antipater’s Death",
+      summary: "Volume II, Book One, chapter 4: a retrospect on the empire since Alexander’s death; the partition of " +
+        "the satrapies at Triparadeisus; the Aetolians against Polysperchon; the Perdiccans in Asia Minor and " +
+        "Antipater’s return through it; Eumenes in his winter quarters; Antipater’s crossing to Europe and " +
+        "Antigonus as strategus in Asia Minor; Eumenes’ retreat and his siege in Nora; Ptolemy occupies " +
+        "Phoenicia; Antigonus against Alcetas and Attalus, and master of Asia Minor; Greek affairs under Phocion " +
+        "and Demades; Demades’ death and Antipater’s death.",
+      group: DIADOCHEN_1_GROUP,
+    }, "pp. 140–178", "II.1"),
   ],
   sourceNotes: {},
   notes: {
