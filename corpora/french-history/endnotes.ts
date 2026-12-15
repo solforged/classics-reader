@@ -62,8 +62,9 @@ function tableBlock(table: Element, context: string): string {
 
 /**
  * Read a legacy transcription's endnotes: body paragraphs from note 1 to the end, each opening with
- * an anchor and a "Note N:" label, some closing with a "(retour)" or "(Retour au texte)" link.
- * Neither is printed text.
+ * an anchor and a bold "Note N:" label, some closing with a "(retour)", "(Retour au texte)",
+ * "[Retour au texte]" or "[Retour au texte principal.]" link. Neither is printed text, nor are the
+ * transcriber's notes (NT-1, NT-2) that follow tome XVII's.
  */
 function legacyEndnotes($: CheerioAPI, prefix: NotePrefix, tails: Readonly<Record<string, string>> = {}): Map<string, string[]> {
   const body = $("body")[0]!;
@@ -73,6 +74,7 @@ function legacyEndnotes($: CheerioAPI, prefix: NotePrefix, tails: Readonly<Recor
   const notes = new Map<string, string[]>();
   let blocks: string[] | undefined;
   let n = "";
+  let transcriber: string | undefined;
   if (start < 0) throw new Error("No endnotes found");
   for (const block of significant(body.children).slice(start)) {
     if (block.type === "tag" && block.name === "pre" && block === body.children.findLast(c => c.type === "tag")) break;
@@ -85,10 +87,19 @@ function legacyEndnotes($: CheerioAPI, prefix: NotePrefix, tails: Readonly<Recor
     if ($(block).is(opening)) {
       const [anchor, label] = children;
       const id = anchor?.type === "tag" ? anchor.attribs.id : undefined;
-      n = new RegExp(`^${prefix}([1-9]\\d*)$`, "u").exec(id ?? "")?.[1] ?? "";
+      transcriber = new RegExp(`^${prefix}(NT-[1-9]\\d*)$`, "u").exec(id ?? "")?.[1];
+      n = transcriber ?? new RegExp(`^${prefix}([1-9]\\d*)$`, "u").exec(id ?? "")?.[1] ?? "";
+      // Tomes XVIII and XIX set the label in <strong>.
       if (!n || anchor?.type !== "tag" || anchor.attribs.name !== id || significant(anchor.children).length ||
-          label?.type !== "tag" || label.name !== "b" || prose($(label).text()) !== `Note ${n}:`) {
+          label?.type !== "tag" || !["b", "strong"].includes(label.name) || prose($(label).text()) !== `Note ${n}:`) {
         throw new Error(`Endnote after ${notes.size}: malformed anchor or label`);
+      }
+      if (transcriber) {
+        const links = $(block).find(`a[href^="#${prefix}tag"]`).toArray();
+        if (links.length !== 1 || $(links[0]!).attr("href") !== `#${prefix}tag${transcriber}`) throw new Error(`Transcriber's note ${transcriber}: invalid backlink`);
+        markers.delete(anchor);
+        markers.delete(links[0]!);
+        continue;
       }
       if (notes.has(n)) throw new Error(`Duplicate endnote ${n}`);
       markers.delete(anchor);
@@ -96,13 +107,16 @@ function legacyEndnotes($: CheerioAPI, prefix: NotePrefix, tails: Readonly<Recor
       notes.set(n, blocks);
       children = children.slice(2);
     }
+    if (transcriber) throw new Error(`Transcriber's note ${transcriber}: unexpected continuation`);
     if (!blocks) throw new Error("Stray block before first endnote");
     // The backlink closes the note's last block, sometimes inside a closing span.
     const links = $(block).find(`a[href^="#${prefix}tag"]`).toArray();
     const back = links[0];
     if (back) {
       if (links.length > 1 || block.name !== "p" || $(back).attr("href") !== `#${prefix}tag${n}` ||
-          blockText(children).replace(/\s*\((?:retour|Retour au texte)\)$/u, "") !== blockText(children, back)) throw new Error(`Endnote ${n}: invalid backlink`);
+          blockText(children).replace(/\s*(?:\((?:retour|Retour au texte)\)|\[Retour au texte(?: principal\.)?\])$/u, "") !== blockText(children, back)) {
+        throw new Error(`Endnote ${n}: invalid backlink`);
+      }
       markers.delete(back);
     }
     const texts = block.name === "p" ? [blockText(children, back)]

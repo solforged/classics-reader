@@ -25,3 +25,17 @@ Tome X, the *Réformation*, has a preface (1855), a *Note de la méthode* and ch
 Tome XI, the *Guerres de religion*, has an untitled preface (1856), which ends with a note on its sources, and chapters I–XXVI (1547–1572), not grouped into books, from Henry II to the Saint Bartholomew’s Day massacre. It prints no notes; Michelet gives them at the end of tome XII. [Its review record](REVIEW-tome-11.md) lists the doubtful readings.
 
 Tome XII, *La Ligue et Henri IV*, has chapters I–XXV (1573–1598), not grouped into books, from the aftermath of the massacre to the Edict of Nantes, a conclusion on the history of the sixteenth century, and Michelet’s *Notes des guerres de religion*, his notes to tome XI. Four chapter rubrics and the notes’ title carry note calls, so they stay numbered rows. [Its review record](REVIEW-tome-12.md) lists what its transcription changed.
+
+Tome XIII, *Henri IV et Richelieu*, has chapters I–XXIV (1598–1628), not grouped into books, from the court’s league against Gabrielle d’Estrées to the siege of La Rochelle, with four chapters (XVI–XIX) on morals and witchcraft; then Michelet’s *Notes*, in four parts, and the contents. [Its review record](REVIEW-tome-13.md) lists what its transcription changed.
+
+Tome XIV, *Richelieu et la Fronde*, has a preface on Galileo and Gustavus Adolphus and chapters I–XXVI (1618–1659), not grouped into books, from the Thirty Years’ War to the death of Mazarin. Four chapter rubrics (IV, VI, XIII and XXIII) carry note calls, so they stay numbered rows. [Its review record](REVIEW-tome-14.md) lists what its transcription changed.
+
+Tome XV, *Louis XIV et la révocation de l’édit de Nantes*, has a preface on method and criticism, chapters I–XXVIII (1661–1690), not grouped into books, from Fouquet and Colbert to the Palatinate and the Cévennes, and Michelet’s *Notes et éclaircissements*, in four parts. It prints no numbered notes. [Its review record](REVIEW-tome-15.md) lists what its transcription changed.
+
+Tome XVI, *Louis XIV et le duc de Bourgogne*, has chapters I–XX (1689–1715), not grouped into books, from the fall of Louvois to the death of Louis XIV and the Regency, and Michelet’s *Notes*, in eight parts. [Its review record](REVIEW-tome-16.md) lists what its transcription changed.
+
+Tome XVII, *La Régence*, has a preface in two sections and chapters I–XXV (1715–1723), not grouped into books, from the first months of the Regency through Law’s System and the plague of Marseille to the *Lettres persanes*. Three chapter rubrics (I, XXIV and XXV) carry note calls, so they stay numbered rows. [Its review record](REVIEW-tome-17.md) lists what its transcription changed.
+
+Tome XVIII, *Louis XV*, has a preface on its sources and chapters I–XX and a last chapter, *Credo du XVIIIe siècle* (1724–1757), not grouped into books, from Fleury to Rossbach. [Its review record](REVIEW-tome-18.md) lists what its transcription changed.
+
+Tome XIX, *Louis XV et Louis XVI*, the last, has a preface (1867) that declares the history finished and chapters I–XXII and a last chapter (1758–1789), not grouped into books, from the fall of Bernis to the elections of 1789. [Its review record](REVIEW-tome-19.md) lists what its transcription changed.

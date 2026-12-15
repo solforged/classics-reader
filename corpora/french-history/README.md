@@ -16,6 +16,13 @@ Jules Michelet, *Histoire de France*, nouvelle édition, revue et augmentée (Pa
 | X | [#42141](https://www.gutenberg.org/files/42141/42141-h/42141-h.htm) | 25 divisions, 1,843 rows | 31 | complete |
 | XI | [#42744](https://www.gutenberg.org/files/42744/42744-h/42744-h.htm) | 29 divisions, 1,766 rows | 0 | complete |
 | XII | [#39335](https://www.gutenberg.org/files/39335/39335-h/39335-h.htm) | 29 divisions, 1,625 rows | 15 | complete |
+| XIII | [#39876](https://www.gutenberg.org/files/39876/39876-h/39876-h.htm) | 27 divisions, 1,531 rows | 5 | none yet |
+| XIV | [#30602](https://www.gutenberg.org/files/30602/30602-h/30602-h.htm) | 29 divisions, 1,379 rows | 31 | none yet |
+| XV | [#39877](https://www.gutenberg.org/files/39877/39877-h/39877-h.htm) | 32 divisions, 1,195 rows | 0 | none yet |
+| XVI | [#40189](https://www.gutenberg.org/files/40189/40189-h/40189-h.htm) | 23 divisions, 1,158 rows | 4 | none yet |
+| XVII | [#29332](https://www.gutenberg.org/files/29332/29332-h/29332-h.htm) | 28 divisions, 1,371 rows | 10 | none yet |
+| XVIII | [#26859](https://www.gutenberg.org/files/26859/26859-h/26859-h.htm) | 24 divisions, 1,452 rows | 45 | none yet |
+| XIX | [#24490](https://www.gutenberg.org/files/24490/24490-h/24490-h.htm) | 26 divisions, 1,646 rows | 22 | none yet |
 
 The HTML files match the SHA-256 hashes in [sources.ts](sources.ts). We have not collated them against images of the printings.
 

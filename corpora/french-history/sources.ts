@@ -15,6 +15,13 @@ export const TOMES = {
   10: { ebook: "42141", sha: "5576820866073635d7e2f4f8adf8fd17ee4b9c70a7b525d5da3ead2b7e3f3c75", mirror: "4/2/1/4/42141" },
   11: { ebook: "42744", sha: "fefefb45ef068d37eb6f0d9d73859d8da79b01353dca5ada2d2f3aba2cdf31bf", mirror: "4/2/7/4/42744" },
   12: { ebook: "39335", sha: "77a568a2f9fe95127fdcce646dbf480c08a271649462105df57766d98e637d2f", mirror: "3/9/3/3/39335" },
+  13: { ebook: "39876", sha: "a98300c0e88953a4462fa3c840cc5f65311d6897328ccaf32b2455250eb9a645", mirror: "3/9/8/7/39876" },
+  14: { ebook: "30602", sha: "3c724fcd4fc90a5b6bb7ad5ab505a72f61adcf6cef868576b500da150f3e2abf", mirror: "3/0/6/0/30602" },
+  15: { ebook: "39877", sha: "871c48932d390f21103eed216598886c5b90eb2576c7dfb2c5f754c269be0fdb", mirror: "3/9/8/7/39877" },
+  16: { ebook: "40189", sha: "f924db021e68bf46f21d05524e1d97445f638a93c7fdadc3502257d6ed8a2412", mirror: "4/0/1/8/40189" },
+  17: { ebook: "29332", sha: "f8628459173b135b0848fa2f80beee015bd4b6eb861918a705b99cc89e1fdd31", mirror: "2/9/3/3/29332" },
+  18: { ebook: "26859", sha: "9b4cae44ae1ec7309c8e73d0832cfc8796deec63eacc808a6cc595009dd9cc99", mirror: "2/6/8/5/26859" },
+  19: { ebook: "24490", sha: "462d9756cf5f022fc6540ae1de64737c7a1a3922943cc41f5bb00839b085ec5f", mirror: "2/4/4/9/24490" },
 } as const;
 export type Tome = keyof typeof TOMES;
 export const tomeNumbers = Object.keys(TOMES).map(Number) as Tome[];

@@ -154,3 +154,19 @@ test("reads a note without a call only where the layout expects one (tome XII, n
   expect(() => extract(bare)).toThrow("Endnote 8: invalid backlink");
   expect(() => tomeXII(bare.replace("<b>8</b>", "<b>9</b>"))).toThrow("Endnote 8: invalid backlink");
 });
+
+// Tomes XIV and XVII–XIX (2007–2009): bracketed backlinks, <strong> labels in XVIII and XIX, and
+// two transcriber's notes after tome XVII's.
+const legacyLate = (tome: 17 | 18, html: string) => extractEndnotes(load(`<p>Texte<a id="footnotetag1" name="footnotetag1"></a><a href="#footnote1">[1]</a>.</p>
+  ${html}<pre>End of Project Gutenberg's Histoire de France</pre>`), tome);
+const noteLate = (label: string, n: string, back: string) =>
+  `<p class="p4"><a id="footnote${n}" name="footnote${n}"></a> <${label}>Note ${n}:</${label}> Une note.<a href="#footnotetag${n}"><span class="small">[${back}]</span></a></p>`;
+
+test("reads the later legacy notes' bracketed backlinks and strong labels, without the transcriber's notes", () => {
+  expect([...legacyLate(18, noteLate("strong", "1", "Retour au texte"))]).toEqual([["1", ["Une note."]]]);
+  const notes = noteLate("b", "1", "Retour au texte principal.") + noteLate("b", "NT-1", "Retour au texte principal.");
+  expect([...legacyLate(17, notes)]).toEqual([["1", ["Une note."]]]);
+  expect(() => legacyLate(17, `${notes}<p>Une suite.</p>`)).toThrow("Transcriber's note NT-1: unexpected continuation");
+  expect(() => legacyLate(17, notes.replace('href="#footnotetagNT-1"', 'href="#footnotetag1"'))).toThrow("Transcriber's note NT-1: invalid backlink");
+  expect(() => legacyLate(18, noteLate("strong", "1", "Retour"))).toThrow("Endnote 1: invalid backlink");
+});

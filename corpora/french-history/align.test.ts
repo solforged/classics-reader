@@ -143,6 +143,12 @@ test("reads tome III's note-call anchors under their own prefix", () => {
   expect(() => extractNoteCalls(load(html.replace(">[1]<", ">[2]<")), "note")).toThrow("Malformed French note call");
 });
 
+test("leaves out tome XVII's calls to the transcriber's notes", () => {
+  const nt = '<a id="footnotetagNT-1" name="footnotetagNT-1"></a><a href="#footnoteNT-1"><span>[NT-1]</span></a>';
+  expect(extractNoteCalls(load(`${callsHtml}<p>Une date${nt}.</p>`))).toEqual(["5", "6", "139"]);
+  expect(() => extractNoteCalls(load(`${callsHtml}<p>Une date<a href="#footnoteNT-1">[NT-1]</a>.</p>`))).toThrow("Malformed transcriber's note call");
+});
+
 test("shows a note without a call after its division's first row", () => {
   const notes = new Map([...frenchNotes, ["8", [": Sans appel."]]]);
   const english = JSON.stringify({ ...englishNotes, "8": [": Uncalled."] });

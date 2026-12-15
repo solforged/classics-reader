@@ -54,7 +54,10 @@ const frontXII = "Tome XII · Pièces liminaires · Front matter";
 const chaptersXII = "Tome XII · Chapitres I–XXV · 1573–1598";
 const endXII = "Tome XII · Conclusion et notes";
 const contentsXII = "Tome XII · Table des matières · Contents";
-const roman: Record<Tome, string> = { 1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII", 9: "IX", 10: "X", 11: "XI", 12: "XII" };
+const roman: Record<Tome, string> = {
+  1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII", 9: "IX", 10: "X",
+  11: "XI", 12: "XII", 13: "XIII", 14: "XIV", 15: "XV", 16: "XVI", 17: "XVII", 18: "XVIII", 19: "XIX",
+};
 // Tomes XII–XVIII of the edition are dated 1877 on their title pages.
 const edition = (tome: Tome) => `Jules Michelet, Histoire de France, nouvelle édition, revue et augmentée (Paris: Librairie internationale, A. Lacroix & Cie, ${tome >= 12 && tome <= 18 ? 1877 : 1876}), tome`;
 const english = "AI-assisted English draft made from the facing French for this reader; awaiting independent human review.";
@@ -1266,6 +1269,13 @@ const divisions: Readonly<Record<Tome, readonly Division[]>> = {
       summary: "The detailed contents of the volume, chapters I–XXV, the conclusion and the notes to the Wars of Religion, in print order, with the original page references and the printer’s colophon.",
     },
   ],
+  13: [],
+  14: [],
+  15: [],
+  16: [],
+  17: [],
+  18: [],
+  19: [],
 };
 
 const collections = {
@@ -1281,6 +1291,13 @@ const collections = {
   10: { id: "tome-10", title: "Histoire de France · Tome X", subtitle: "The Reformation · complete" },
   11: { id: "tome-11", title: "Histoire de France · Tome XI", subtitle: "The Wars of Religion · complete" },
   12: { id: "tome-12", title: "Histoire de France · Tome XII", subtitle: "The League and Henry IV · complete" },
+  13: { id: "tome-13", title: "Histoire de France · Tome XIII", subtitle: "Henry IV and Richelieu" },
+  14: { id: "tome-14", title: "Histoire de France · Tome XIV", subtitle: "Richelieu and the Fronde" },
+  15: { id: "tome-15", title: "Histoire de France · Tome XV", subtitle: "Louis XIV and the Revocation of the Edict of Nantes" },
+  16: { id: "tome-16", title: "Histoire de France · Tome XVI", subtitle: "Louis XIV and the Duke of Burgundy" },
+  17: { id: "tome-17", title: "Histoire de France · Tome XVII", subtitle: "The Regency" },
+  18: { id: "tome-18", title: "Histoire de France · Tome XVIII", subtitle: "Louis XV" },
+  19: { id: "tome-19", title: "Histoire de France · Tome XIX", subtitle: "Louis XV and Louis XVI" },
 } as const satisfies Record<Tome, { id: string; title: string; subtitle: string }>;
 
 export const site: ReaderSite = {

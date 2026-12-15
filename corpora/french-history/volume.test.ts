@@ -396,3 +396,38 @@ test("reads tome XII's license blocks and leaves out its closing notes and trans
   expect(rows.get("michelet-t12-contents")).toEqual(["RUBRIQUE 28", "Division 28."]);
   expect(() => extractVolume(load(tomeXII.replace("<h2>Notes</h2>", "")), 12)).toThrow("expected the terminal Notes block");
 });
+
+// Tome XVII (2009) has license blocks worded "Project Gutenberg's", a transcriber's note in a div,
+// bracketed links back to the contents, and calls to two transcriber's notes after Michelet's.
+const callXVII = (n: string) => `<a id="footnotetag${n}" name="footnotetag${n}"></a><a href="#footnote${n}" title="Go to footnote ${n}"><span class="smaller">[${n}]</span></a>`;
+const tamXVII = '<a href="#tam"><span class="small">[Retour à la Table des Matières]</span></a>';
+const chaptersXVII = layouts[17].sections.slice(2, -1).map(([slug, selector], i) => {
+  const n = /#page(\d+)/u.exec(selector!)![1]!;
+  const blocks = layouts[17].headings[slug]!.map(h => h.replaceAll("\n", "<br>"));
+  const head = i ? `<h3>${page(n)} ${blocks[0]}</h3>${blocks[1] ? `<h4>${blocks[1]}</h4>` : ""}`
+    : `<h1>${page(n)} ${blocks[0]}</h1><h3>${blocks[1]}</h3><h4>TROIS MOIS${callXVII("1")}<br> 1715</h4>`;
+  return `${head}<p>Chapitre ${i + 1}.${i ? "" : callXVII("NT-1")}${tamXVII}</p>`;
+}).join("\n");
+const tomeXVII = `<pre>Release Date: June 2009 [EBook #29332]
+*** START OF THIS PROJECT GUTENBERG EBOOK HISTOIRE DE FRANCE 1715-1723 ***</pre>
+<div class="tn"><p>Notes au lecteur de ce fichier digital:</p><p>Les notes marquées "NT" ont été ajoutées par le transcripteur.</p></div>
+<h1>HISTOIRE DE FRANCE</h1><h3>TOME DIX-SEPTIÈME</h3>
+<h1>HISTOIRE DE FRANCE</h1><h2>${page("i")} PRÉFACE</h2><h4>§ 1<sup>er</sup>.</h4><p>La Régence.</p>
+${chaptersXVII}
+<p class="center p4">FIN DU TOME DIX-SEPTIÈME</p>
+<h2>${page("397")} TABLE DES MATIÈRES</h2>
+<div class="index"><ul class="none"><li>Préface I</li></ul></div>
+<p class="p4"><a id="footnote1" name="footnote1"></a> <b>Note 1:</b> Une note.<a href="#footnotetag1"><span class="small">[Retour au texte principal.]</span></a></p>
+<p class="p4"><a id="footnoteNT-1" name="footnoteNT-1"></a> <b>Note NT-1:</b> Une date corrigée.<a href="#footnotetagNT-1"><span class="small">[Retour au texte principal.]</span></a></p>
+<pre>End of Project Gutenberg's Histoire de France 1715-1723, by Jules Michelet</pre>`;
+
+test("reads tome XVII without its transcriber's notes, their calls or its contents links", () => {
+  const rows = new Map(extractVolume(load(tomeXVII), 17).map(section => [section.slug, section.rows.map(row => row.fr)]));
+  expect(rows.get("michelet-t17-front")).toEqual(["HISTOIRE DE FRANCE", "TOME DIX-SEPTIÈME"]);
+  expect(rows.get("michelet-t17-preface")).toEqual(["§ 1er.", "La Régence."]);
+  expect(rows.get("michelet-t17-c1")).toEqual(["TROIS MOIS[1]\n1715", "Chapitre 1."]);
+  expect(rows.get("michelet-t17-c25")).toEqual(["Chapitre 25.", "FIN DU TOME DIX-SEPTIÈME"]);
+  expect(rows.get("michelet-t17-contents")).toEqual(["TABLE DES MATIÈRES", "Préface I"]);
+  expect(() => extractVolume(load(tomeXVII.replace("Notes au lecteur", "Note au lecteur")), 17)).toThrow("missing transcriber's note");
+  expect(() => extractVolume(load(tomeXVII.replace("[Retour à la Table des Matières]", "[Retour]")), 17)).toThrow("unexpected contents link");
+});

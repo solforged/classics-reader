@@ -3,7 +3,7 @@ import { AnalysisTable } from "../../scripts/core/analyses";
 import type { SourceUnit, TextUnit, Work } from "../../scripts/core/types";
 import { renderNote } from "./note-html";
 import type { Tome } from "./sources";
-import type { extractVolume } from "./volume";
+import { isTranscriberNoteCall, type extractVolume } from "./volume";
 import { pieces } from "./words";
 import { esc } from "../../scripts/core/html";
 
@@ -37,8 +37,16 @@ export function extractNoteCalls($: CheerioAPI, prefix: "footnote" | "note" = "f
     const href = $(link).attr("href")!;
     const label = $(link).text().trim();
     if (href === "#footnote139" && label === "1") continue;
-    const n = new RegExp(`^#${prefix}([1-9]\\d*)$`, "u").exec(href)?.[1];
     const marker = $(link).prev("a");
+    // Tome XVII calls two transcriber's notes; they are not printed text.
+    if (isTranscriberNoteCall(link)) {
+      const tag = `footnotetag${href.slice("#footnote".length)}`;
+      if (marker.attr("id") !== tag || marker.attr("name") !== tag || !markers.delete(marker[0]!)) {
+        throw new Error(`Malformed transcriber's note call: ${href}`);
+      }
+      continue;
+    }
+    const n = new RegExp(`^#${prefix}([1-9]\\d*)$`, "u").exec(href)?.[1];
     const name = marker.attr("name");
     if (!n || label !== `[${n}]` || (marker.attr("id") ?? name) !== `${prefix}tag${n}` ||
         (name !== undefined && name !== `${prefix}tag${n}`) || !markers.delete(marker[0]!)) {
