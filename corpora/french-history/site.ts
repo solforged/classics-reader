@@ -65,6 +65,10 @@ const frontXV = "Tome XV · Pièces liminaires · Front matter";
 const chaptersXV = "Tome XV · Chapitres I–XXVIII · 1661–1690";
 const notesXV = "Tome XV · Notes et éclaircissements";
 const contentsXV = "Tome XV · Table des matières · Contents";
+const frontXVI = "Tome XVI · Pièces liminaires · Front matter";
+const chaptersXVI = "Tome XVI · Chapitres I–XX · 1689–1715";
+const notesXVI = "Tome XVI · Notes";
+const contentsXVI = "Tome XVI · Table des matières · Contents";
 const roman: Record<Tome, string> = {
   1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII", 9: "IX", 10: "X",
   11: "XI", 12: "XII", 13: "XIII", 14: "XIV", 15: "XV", 16: "XVI", 17: "XVII", 18: "XVIII", 19: "XIX",
@@ -309,6 +313,27 @@ export const englishHeadings: Record<string, readonly string[]> = {
   "michelet-t15-c27": ["CHAPTER XXVII\nREVOLUTION IN ENGLAND\n1688"],
   "michelet-t15-c28": ["CHAPTER XXVIII\nESTHER—THE PALATINATE—THE CÉVENNES—APPEAL TO THE ESTATES GENERAL\n1689-1690"],
   "michelet-t15-appendix": ["NOTES AND SUPPLEMENTS"],
+  "michelet-t16-c1": ["HISTORY\nOF FRANCE", "CHAPTER ONE\nFALL OF LOUVOIS—COURT OF SAINT-GERMAIN\n1689"],
+  "michelet-t16-c2": ["CHAPTER II\nFALL OF LOUVOIS—SAINT-CYR\n1689"],
+  "michelet-t16-c3": ["CHAPTER III\nMADAME GUYON\n1689-1690"],
+  "michelet-t16-c4": ["CHAPTER IV\nMADAME DE LA MAISONFORT—ATHALIE—DEATH OF LOUVOIS\n1690-1691"],
+  "michelet-t16-c5": ["CHAPTER V\nTHE DISASTER OF LA HOGUE\n1692"],
+  "michelet-t16-c6": ["CHAPTER VI\nSTEINKERQUE—SAINT-CYR BECOMES A MONASTERY\n1692-1696"],
+  "michelet-t16-c7": ["CHAPTER VII\nNEERWINDE—COLLAPSE—PEACE OF RYSWICK\n1693-1698"],
+  "michelet-t16-c8": ["CHAPTER VIII\nMISERY—DISSOLUTION—LIBERTINES—QUIETISTS—RISE OF THE SACRED HEART\n1696-1700"],
+  "michelet-t16-c9": ["CHAPTER IX\nOPENING OF THE SPANISH SUCCESSION\n1700-1704"],
+  "michelet-t16-c10": ["CHAPTER X\nWAR OF THE SPANISH SUCCESSION\n1702-1704"],
+  "michelet-t16-c11": ["CHAPTER XI\nVENDÔME—VILLARS\n1702-1704"],
+  "michelet-t16-c12": ["CHAPTER XII\nTHE CÉVENNES\n1702-1704"],
+  "michelet-t16-c13": ["CHAPTER XIII\nGOVERNMENT OF THE LADIES—DEFEATS AT BLENHEIM, RAMILLIES, TURIN\n1704-1706"],
+  "michelet-t16-c14": ["CHAPTER XIV\nGOVERNMENT OF THE SAINTS—THE HIDDEN MINISTRY\nTHE DUKE OF BURGUNDY\n1707-1708"],
+  "michelet-t16-c15": ["CHAPTER XV\nCONTINUATION OF THE GOVERNMENT OF THE SAINTS—THE YEAR 1709\n1708-1709"],
+  "michelet-t16-c16": ["CHAPTER XVI\nQUEEN ANNE AND SARAH MARLBOROUGH—MALPLAQUET\n1709-1710"],
+  "michelet-t16-c17": ["CHAPTER XVII\nRUIN OF THE NOBILITY—RUIN OF THE CLERGY—DEATH OF THE DUKE OF BURGUNDY\n1710-1712"],
+  "michelet-t16-c18": ["CHAPTER XVIII\nTHE DUKE OF ORLÉANS—END OF THE REIGN\n1712-1715"],
+  "michelet-t16-c19": ["CHAPTER XIX\nLAST YEAR OF THE KING\n1715"],
+  "michelet-t16-c20": ["CHAPTER XX\nDEATH OF THE KING—REGENCY\nAugust 1715"],
+  "michelet-t16-appendix": ["NOTES"],
 };
 
 type Division = Pick<WorkInfo, "slug" | "abbr" | "title" | "english" | "summary" | "group"> & {
@@ -1808,7 +1833,123 @@ const divisions: Readonly<Record<Tome, readonly Division[]>> = {
       summary: "The detailed contents of the volume, the preface, chapters I–XXVIII and the four notes, in print order, with the original page references and the printer’s colophon. Each chapter is listed by its full rubric, with its dates where printed and the page on which it begins.",
     },
   ],
-  16: [],
+  16: [
+    {
+      slug: "michelet-t16-front", abbr: "Mich. XVI Lim.", title: "Pièces liminaires", english: "Front Matter",
+      group: frontXVI, pages: "unnumbered front matter", level: "Row",
+      summary: "The title page of the sixteenth volume of this revised and enlarged 1876 edition, printed in 1877.",
+    },
+    {
+      slug: "michelet-t16-c1", abbr: "Mich. XVI.1", title: "Chute de Louvois — Cour de Saint-Germain", english: "Fall of Louvois — Court of Saint-Germain",
+      group: chaptersXVI, pages: "chapitre I, pp. 1–10",
+      summary: "With James II at Saint-Germain, Louvois, blamed for the disaster, is hated by the king and undermined by Madame de Maintenon. Michelet surveys the ruinous growth of Versailles and Marly and the devout exiled court, whose queen allies herself with Maintenon against the minister.",
+    },
+    {
+      slug: "michelet-t16-c2", abbr: "Mich. XVI.2", title: "Chute de Louvois — Saint-Cyr", english: "Fall of Louvois — Saint-Cyr",
+      group: chaptersXVI, pages: "chapitre II, pp. 11–22",
+      summary: "Michelet traces Saint-Cyr from Madame de Maintenon’s early care of the royal children to the school for poor noble girls and the staging of Racine’s Esther. Behind the play’s fashion and fervour, it becomes a weapon against Louvois, yet when James II sails from Brest only Louvois has everything ready.",
+    },
+    {
+      slug: "michelet-t16-c3", abbr: "Mich. XVI.3", title: "Madame Guyon", english: "Madame Guyon",
+      group: chaptersXVI, pages: "chapitre III, pp. 23–36",
+      summary: "Madame de Maintenon and a circle of pious dukes and duchesses work to make the king devout, but Michelet finds the court faded and awaiting a young soul. He tells the unhappy childhood, mystic raptures and wanderings of Madame Guyon, and her arrival at Saint-Cyr and meeting with Fénelon.",
+    },
+    {
+      slug: "michelet-t16-c4", abbr: "Mich. XVI.4", title: "Madame de la Maisonfort — Athalie — Mort de Louvois", english: "Madame de La Maisonfort — Athalie — Death of Louvois",
+      group: chaptersXVI, pages: "chapitre IV, pp. 37–61",
+      summary: "Half drawn into the mysticism of Madame Guyon and the duchesses, Madame de Maintenon tightens her hold on the sensitive La Maisonfort at Saint-Cyr and has her steered to Fénelon, while Seignelay rages over the navy and Racine’s Athalie voices the court’s hopes. Louvois triumphs at Mons, takes up the Grandval plot against William and dies, leaving the king alone with the secrets of government.",
+    },
+    {
+      slug: "michelet-t16-c5", abbr: "Mich. XVI.5", title: "Le désastre de la Hogue", english: "The Disaster of La Hogue",
+      group: chaptersXVI, pages: "chapitre V, pp. 62–82",
+      summary: "With Louvois dead, Louis XIV governs alone, and Pontchartrain’s bureaux starve and muddle the fleet while the court dreams of an easy English landing. Tourville, ordered to fight at all costs against a vastly superior force, loses his ships at La Hogue, an episode Michelet judges as fateful as the Armada.",
+    },
+    {
+      slug: "michelet-t16-c6", abbr: "Mich. XVI.6", title: "Steinkerque — Saint-Cyr devient un monastère", english: "Steinkerque — Saint-Cyr Becomes a Monastery",
+      group: chaptersXVI, pages: "chapitre VI, pp. 83–96",
+      summary: "After the battle of Steinkerque sets a fashion at court, the war languishes and Versailles grows sombre. Madame de Maintenon, aided by Godet and a compliant Fénelon, breaks the resistance of La Maisonfort and forces the ladies of Saint-Cyr into the cloister, ending the age of Esther.",
+    },
+    {
+      slug: "michelet-t16-c7", abbr: "Mich. XVI.7", title: "Neerwinde — Affaissement — Paix de Ryswick", english: "Neerwinde — Collapse — Peace of Ryswick",
+      group: chaptersXVI, pages: "chapitre VII, pp. 97–116",
+      summary: "The war grows crueller: Heidelberg is sacked, Neerwinde is won at heavy cost, and Jean Bart and the privateers ravage Dutch commerce. William takes Namur, England rallies to him after the failed assassination plot, and exhausted France must recognize him and sign the peace of Ryswick.",
+    },
+    {
+      slug: "michelet-t16-c8", abbr: "Mich. XVI.8", title: "Misère — Dissolution — Libertins — Quiétistes — Essor du Sacré-Cœur", english: "Misery — Dissolution — Libertines — Quietists — Rise of the Sacred Heart",
+      group: chaptersXVI, pages: "chapitre VIII, pp. 117–141",
+      summary: "Michelet salutes Boisguilbert as the first voice of the Revolution, bolder than Vauban or Fénelon, then paints a court and a Church sunk in dissolution under an ageing Louis XIV. He follows the Quietist quarrel of Bossuet, Fénelon and Madame Guyon to its end and shows the carnal devotion of the Sacred Heart taking its place.",
+    },
+    {
+      slug: "michelet-t16-c9", abbr: "Mich. XVI.9", title: "Ouverture de la succession d’Espagne", english: "Opening of the Spanish Succession",
+      group: chaptersXVI, pages: "chapitre IX, pp. 142–160",
+      summary: "Michelet shows dying Spain, bewitched by her own theology and tormented by the Inquisition, while the French and Austrian parties fight over the childless Charles II’s deathbed. He then follows Louis XIV’s fatal acceptance of the will, Madame de Maintenon’s surrender, and the blunders that bring England and Holland into the war.",
+    },
+    {
+      slug: "michelet-t16-c10", abbr: "Mich. XVI.10", title: "Guerre de la succession d’Espagne", english: "War of the Spanish Succession",
+      group: chaptersXVI, pages: "chapitre X, pp. 161–174",
+      summary: "Michelet sets Marlborough and Prince Eugène against the feeble generals of Chamillart, and watches Villeroi captured at Cremona. At Madrid the child queen from Savoy and Madame des Ursins rule the pitiable Philip V, and Michelet denies that Spain rose again under the Bourbons.",
+    },
+    {
+      slug: "michelet-t16-c11", abbr: "Mich. XVI.11", title: "Vendôme — Villars", english: "Vendôme — Villars",
+      group: chaptersXVI, pages: "chapitre XI, pp. 175–186",
+      summary: "Michelet shows women steering the war through court favour and the constant shuffling of Louis XIV’s generals, then contrasts Vendôme, the sleepy and corpulent grand seigneur, with the boastful, energetic Villars. Villars crosses the Rhine, wins Friedlingen, marches on Bavaria and wins at Hochstedt before being sent to the Cévennes.",
+    },
+    {
+      slug: "michelet-t16-c12", abbr: "Mich. XVI.12", title: "Les Cévennes", english: "The Cévennes",
+      group: chaptersXVI, pages: "chapitre XII, pp. 187–206",
+      summary: "Michelet traces the Camisard rising to the persecution of Languedoc and the prophesying children. He follows Laporte, Séguier, Roland and Cavalier, the failure of English aid, and Basville’s destruction of villages, until Villars buys Cavalier with a false peace and leaves Roland to die.",
+    },
+    {
+      slug: "michelet-t16-c13", abbr: "Mich. XVI.13", title: "Gouvernement des dames — Défaites de Blenheim, Ramillies, Turin", english: "Government of the Ladies — Defeats at Blenheim, Ramillies, Turin",
+      group: chaptersXVI, pages: "chapitre XIII, pp. 207–227",
+      summary: "Michelet traces the disasters of Blenheim, Ramillies and Turin to the bedchamber of Madame de Maintenon and to the young duchess of Burgundy, whose Italian pranks and intrigues he portrays. Court favourites like Villeroi and La Feuillade command the armies, and Versailles’s timid orders hand victory to Marlborough and Eugène.",
+    },
+    {
+      slug: "michelet-t16-c14", abbr: "Mich. XVI.14", title: "Gouvernement des saints — Le ministère occulte — Le duc de Bourgogne", english: "Government of the Saints — The Hidden Ministry — The Duke of Burgundy",
+      group: chaptersXVI, pages: "chapitre XIV, pp. 228–251",
+      summary: "Humbled after Blenheim, Louis XIV leans on the devout circle of Beauvilliers and Chevreuse, Fénelon’s friends, who form a hidden ministry and favour the Jesuits. Michelet portrays Fénelon’s pupil, the duke of Burgundy, whose scruples and incapacity, given command in Flanders, bring defeat at Oudenarde and the loss of Lille.",
+    },
+    {
+      slug: "michelet-t16-c15", abbr: "Mich. XVI.15", title: "Suite du gouvernement des saints — L’année 1709", english: "Continuation of the Government of the Saints — The Year 1709",
+      group: chaptersXVI, pages: "chapitre XV, pp. 252–270",
+      summary: "As the terrible winter of 1709 strikes a people already stripped by Desmarets’s finance, Louis XIV humbles himself before Heinsius, Eugène and Marlborough. Michelet shows the devout cabal of Beauvilliers, Chevreuse and Fénelon placing Father Tellier at the king’s ear, and treating the war as a matter of theology.",
+    },
+    {
+      slug: "michelet-t16-c16", abbr: "Mich. XVI.16", title: "La reine Anne et Sarah Marlborough — Malplaquet", english: "Queen Anne and Sarah Marlborough — Malplaquet",
+      group: chaptersXVI, pages: "chapitre XVI, pp. 271–294",
+      summary: "While France starves in silence and her soldiers make the allies pay dearly at Malplaquet, Michelet shows Queen Anne, a weak and pitying woman, enslaved by Sarah Marlborough. The Dutch humiliation of France’s envoys at Gertruydemberg stirs English opinion, and the Tories, aided by Sacheverell, free the queen and make the peace.",
+    },
+    {
+      slug: "michelet-t16-c17", abbr: "Mich. XVI.17", title: "Ruine de la noblesse — Ruine du clergé — Mort du duc de Bourgogne", english: "Ruin of the Nobility — Ruin of the Clergy — Death of the Duke of Burgundy",
+      group: chaptersXVI, pages: "chapitre XVII, pp. 295–308",
+      summary: "The Tenth lays bare the ruin of the nobility, while the destruction of Port-Royal and the bull Unigenitus, pressed by Tellier and Fénelon, dishonour the clergy. Michelet judges the dead duke of Burgundy with tenderness yet doubts his legend, and sees the king’s ordinance against dying Protestants as the duke’s funeral rite.",
+    },
+    {
+      slug: "michelet-t16-c18", abbr: "Mich. XVI.18", title: "Le duc d’Orléans — Fin du règne", english: "The Duke of Orléans — End of the Reign",
+      group: chaptersXVI, pages: "chapitre XVIII, pp. 309–328",
+      summary: "Michelet draws the Regent as a gifted, weak and libertine child of the new century, slandered after the duke of Burgundy’s death, and traces the duchess of Berry’s disorders. Denain and the Peace of Utrecht bring relief, and the bull Unigenitus, with Tellier’s follies, kills the old regime’s religion in laughter.",
+    },
+    {
+      slug: "michelet-t16-c19", abbr: "Mich. XVI.19", title: "Dernière année du roi", english: "Last Year of the King",
+      group: chaptersXVI, pages: "chapitre XIX, pp. 329–347",
+      summary: "Michelet describes the dying reign: Louis XIV, wearied and driven by Madame de Maintenon and Father Tellier, persecutes the Jansenists for the Bull Unigenitus, while Fénelon writes and schemes from Cambrai. As the king declines, the Jesuits and the duke of Maine prepare a will to seize the Regency, and d’Aguesseau defeats the king’s last attempt to bend the Parlement.",
+    },
+    {
+      slug: "michelet-t16-c20", abbr: "Mich. XVI.20", title: "Mort du roi — Régence", english: "Death of the King — Regency",
+      group: chaptersXVI, pages: "chapitre XX, pp. 348–369",
+      summary: "Weighing the accounts of Saint-Simon, Dangeau and Lémontey, Michelet narrates Louis XIV’s last days: the codicil, the deathbed deceptions practised on Orléans, and the parade of the troops that shows the duke of Maine’s cowardice. At the Parlement, Orléans breaks the will, becomes Regent and frees the Jansenists.",
+    },
+    {
+      slug: "michelet-t16-appendix", abbr: "Mich. XVI Notes", title: "Notes", english: "Notes",
+      group: notesXVI, pages: "pp. 371–388",
+      summary: "Michelet frames the volume as the dissolution that follows the mutilation of the Revocation, then appends seven notes on the king’s health, the two periods of the reign, 1709, Saint-Simon and Voltaire, the navy, and the corruption of the clergy. A closing note judges Louis XIV’s reign and its collapse in 1715.",
+    },
+    {
+      slug: "michelet-t16-contents", abbr: "Mich. XVI Table", title: "Table des matières", english: "Volume Contents",
+      group: contentsXVI, pages: "pp. 389 ff.", level: "Row",
+      summary: "The detailed contents of the volume, chapters I–XX and the closing notes, in print order, with the original page references and the printer’s colophon. Each chapter is listed with its dated title and the successive headings of its argument, and the notes with their own headings.",
+    },
+  ],
   17: [],
   18: [],
   19: [],
@@ -1830,7 +1971,7 @@ const collections = {
   13: { id: "tome-13", title: "Histoire de France · Tome XIII", subtitle: "Henry IV and Richelieu · complete" },
   14: { id: "tome-14", title: "Histoire de France · Tome XIV", subtitle: "Richelieu and the Fronde · complete" },
   15: { id: "tome-15", title: "Histoire de France · Tome XV", subtitle: "Louis XIV and the Revocation of the Edict of Nantes · complete" },
-  16: { id: "tome-16", title: "Histoire de France · Tome XVI", subtitle: "Louis XIV and the Duke of Burgundy" },
+  16: { id: "tome-16", title: "Histoire de France · Tome XVI", subtitle: "Louis XIV and the Duke of Burgundy · complete" },
   17: { id: "tome-17", title: "Histoire de France · Tome XVII", subtitle: "The Regency" },
   18: { id: "tome-18", title: "Histoire de France · Tome XVIII", subtitle: "Louis XV" },
   19: { id: "tome-19", title: "Histoire de France · Tome XIX", subtitle: "Louis XV and Louis XVI" },
@@ -1838,15 +1979,15 @@ const collections = {
 
 export const site: ReaderSite = {
   id: ID, name: "Michelet, Histoire de France", shortName: "Michelet",
-  eyebrow: "Jules Michelet · Histoire de France, tomes I–XV",
-  lede: "Read the first fifteen volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
-  credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–XV, A. Lacroix &amp; Cie, 1876–1877, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
+  eyebrow: "Jules Michelet · Histoire de France, tomes I–XVI",
+  lede: "Read the first sixteen volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
+  credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–XVI, A. Lacroix &amp; Cie, 1876–1877, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
   corpus: "Michelet’s Histoire de France", searchHint: "Search the drafted volumes in French or English. Accents are optional: try <i>eclair</i> for <i>éclair</i>.",
   searchPlaceholder: "e.g. Juillet, résurrection, Strabon",
   countNote: "The lexicon counts only selected French readings in the first nine paragraphs of the 1869 preface and the first three of Celts and Iberians. It is not a frequency list of the whole history.",
   sides: [{ id: "fr", role: "source", label: "French" }, { id: "en", role: "translation", label: "English", lang: "en" }],
   collections: tomeNumbers.filter(tome => divisions[tome].length).map(tome => collections[tome]),
-  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII, frontIII, bookIVcontinued, bookV, contentsIII, frontIV, bookVcontinued, bookVI, contentsIV, frontV, bookVIend, bookVII, bookVIII, contentsV, frontVI, bookIX, bookX, bookXI, contentsVI, frontVII, bookXIcontinued, bookXII, bookXIII, bookXIV, contentsVII, frontVIII, bookXV, bookXVI, bookXVII, contentsVIII, frontIX, introIX, bookIrenaissance, contentsIX, frontX, chaptersX, contentsX, frontXI, chaptersXI, contentsXI, frontXII, chaptersXII, endXII, contentsXII, frontXIII, chaptersXIII, notesXIII, contentsXIII, frontXIV, chaptersXIV, contentsXIV, frontXV, chaptersXV, notesXV, contentsXV],
+  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII, frontIII, bookIVcontinued, bookV, contentsIII, frontIV, bookVcontinued, bookVI, contentsIV, frontV, bookVIend, bookVII, bookVIII, contentsV, frontVI, bookIX, bookX, bookXI, contentsVI, frontVII, bookXIcontinued, bookXII, bookXIII, bookXIV, contentsVII, frontVIII, bookXV, bookXVI, bookXVII, contentsVIII, frontIX, introIX, bookIrenaissance, contentsIX, frontX, chaptersX, contentsX, frontXI, chaptersXI, contentsXI, frontXII, chaptersXII, endXII, contentsXII, frontXIII, chaptersXIII, notesXIII, contentsXIII, frontXIV, chaptersXIV, contentsXIV, frontXV, chaptersXV, notesXV, contentsXV, frontXVI, chaptersXVI, notesXVI, contentsXVI],
   works: tomeNumbers.flatMap(tome => divisions[tome].map(({ pages, level = "Paragraph", ...division }) => ({
     ...division, collection: collections[tome].id, levels: [{ name: level, list: true, opening: true }],
     sources: { fr: `${edition(tome)} ${roman[tome]}, ${pages}.`, en: english },
