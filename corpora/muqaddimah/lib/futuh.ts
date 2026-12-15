@@ -1,6 +1,8 @@
 // Reads the first part of the OpenITI file of Ibn ʿAbd al-Ḥakam's Futūḥ Miṣr (sources.ts TEXTS.futuh) into works and
-// rows, as lib/openiti.ts reads the Muqaddimah's: from the author's preface to the end of the conquest of Egypt, the
-// twenty-four sections (dhikr) before the topography of al-Fusṭāṭ (ذكر الخطط), which is where the reader stops.
+// rows, as lib/openiti.ts reads the Muqaddimah's: from the author's preface through the conquest of Egypt, the
+// topography of al-Fusṭāṭ and the government of the conquered land, to the digging of the Commander of the Faithful's
+// canal, the forty sections (dhikr) before the conquest of the Fayyum (ذكر فتح الفيوم), which is where the parser stops.
+// data/futuh/units.json lists the sections the reader has published so far (tools/units.ts --works).
 //
 // The file is the edition of Maktabat al-Thaqāfa al-Dīniyya (Cairo, 1415/1995), typed for al-Maktaba al-Shāmila
 // #11404 and carried into OpenITI as mARkdown. Its editor builds on Torrey's edition (Yale, 1922), whose manuscripts he
@@ -52,13 +54,29 @@ export const FUTUH_WORKS: readonly { slug: string; heading: string; titleEn: str
   { slug: "futuh-22", heading: "ذكر فتح مصر", titleEn: "The Conquest of Egypt" },
   { slug: "futuh-23", heading: "ذكر من قال إن مصر فتحت بصلح", titleEn: "Those Who Say Egypt Was Taken by Treaty" },
   { slug: "futuh-24", heading: "ذكر من قال فتحت مصر عنوة", titleEn: "Those Who Say Egypt Was Taken by Force" },
+  { slug: "futuh-25", heading: "ذكر الخطط", titleEn: "The Laying Out of al-Fusṭāṭ" },
+  { slug: "futuh-26", heading: "ذكر من اختط حول المسجد الجامع مع عمرو بن العاص", titleEn: "Those Who Marked Out Plots around the Congregational Mosque with ʿAmr ibn al-ʿĀṣ" },
+  { slug: "futuh-27", heading: "خطط الجيزة", titleEn: "The Plots of Giza" },
+  { slug: "futuh-28", heading: "ذكر أخائذ الإسكندرية", titleEn: "The Houses Taken at Alexandria" },
+  { slug: "futuh-29", heading: "الزيادة فى المسجد الجامع", titleEn: "The Enlargement of the Congregational Mosque" },
+  { slug: "futuh-30", heading: "ذكر القطائع", titleEn: "The Land Grants" },
+  { slug: "futuh-31", heading: "خروج عمرو إلى الريف", titleEn: "ʿAmr Goes Out to the Countryside" },
+  { slug: "futuh-32", heading: "ذكر مرتبع الجند", titleEn: "The Army's Spring Pastures" },
+  { slug: "futuh-33", heading: "ذكر خيل مصر", titleEn: "The Horses of Egypt" },
+  { slug: "futuh-34", heading: "ذكر مقاسمة عمر بن الخطاب العمال", titleEn: "ʿUmar ibn al-Khaṭṭāb Takes Half of His Governors' Wealth" },
+  { slug: "futuh-35", heading: "ذكر النيل", titleEn: "The Nile" },
+  { slug: "futuh-36", heading: "ذكر الجزية", titleEn: "The Poll Tax" },
+  { slug: "futuh-37", heading: "ذكر المقطم", titleEn: "Al-Muqaṭṭam" },
+  { slug: "futuh-38", heading: "ذكر استبطاء عمر بن الخطاب عمرو بن العاص فى الخراج", titleEn: "ʿUmar ibn al-Khaṭṭāb Finds ʿAmr ibn al-ʿĀṣ Slow with the Land Tax" },
+  { slug: "futuh-39", heading: "ذكر نهي الجند عن الزرع", titleEn: "The Army Forbidden to Farm" },
+  { slug: "futuh-40", heading: "ذكر حفر خليج أمير المؤمنين", titleEn: "The Digging of the Canal of the Commander of the Faithful" },
 ];
 
-/** The heading after the last section the reader covers. */
-const STOP = "ذكر الخطط";
+/** The heading after the last section the parser reads. */
+const STOP = "ذكر فتح الفيوم";
 
 /** The lines of the file the sections run over: the preface's heading to the line before STOP. */
-export const FUTUH_LINES: readonly [number, number] = [39, 2286];
+export const FUTUH_LINES: readonly [number, number] = [39, 4186];
 
 const HEADER_END = "#META#Header#End#";
 const HEADING = /^### \| (.+)$/u;

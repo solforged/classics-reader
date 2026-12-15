@@ -92,7 +92,7 @@ export const REVIEW_STATUS: "machine-tagged" | "reviewed" = "reviewed";
 export const UNITS: Readonly<Record<TextId, readonly string[]>> = {
   "muqaddimah": ["preface", "introduction-1", "introduction-2", "book-one", "discussion-1", "discussion-2-1", "discussion-2-2", "discussion-2-3", "discussion-3", "discussion-4", "discussion-5", "discussion-6-1", "discussion-6-2", "discussion-6-3"],
   "ifada": ["ifada-preface", "ifada-1-1", "ifada-1-2", "ifada-1-3", "ifada-1-4-1", "ifada-1-4-2", "ifada-1-5", "ifada-1-6", "ifada-2-1", "ifada-2-2", "ifada-2-3"],
-  "futuh": ["futuh-1", "futuh-2", "futuh-3", "futuh-4", "futuh-5", "futuh-6", "futuh-7", "futuh-8", "futuh-9", "futuh-10", "futuh-11", "futuh-12", "futuh-13", "futuh-14", "futuh-15", "futuh-16", "futuh-17", "futuh-18", "futuh-19", "futuh-20", "futuh-21", "futuh-22-1", "futuh-22-2", "futuh-23", "futuh-24"],
+  "futuh": ["futuh-1", "futuh-2", "futuh-3", "futuh-4", "futuh-5", "futuh-6", "futuh-7", "futuh-8", "futuh-9", "futuh-10", "futuh-11", "futuh-12", "futuh-13", "futuh-14", "futuh-15", "futuh-16", "futuh-17", "futuh-18", "futuh-19", "futuh-20", "futuh-21", "futuh-22-1", "futuh-22-2", "futuh-23", "futuh-24", "futuh-35"],
 };
 
 /** SHA-256 of data/<text>/conllu/<unit>.conllu, by "<text>/<unit>". */
@@ -147,15 +147,16 @@ export const CONLLU_SHA: Readonly<Record<string, string>> = {
   "futuh/futuh-22-2": "da5a9eda3c8ae6be1c3f8958d76beff5b0b666e16dea4192a7cc5bee72099118",
   "futuh/futuh-23": "5e8b4b2f770f2b65b38dd4a87fde825b099145337cfaf17a14ffc06625e82b84",
   "futuh/futuh-24": "bd429921c6db5e6012da0b4eb9f4d369ecc8839bc4fd74d7d23f6fe4a15fe444",
+  "futuh/futuh-35": "0c9db2267e7976d1715bcf1a29d6ba9ddcd7d0990d437868a1d848d33882056a",
 };
 
 /** SHA-256 of data/<text>/units.json. */
 export const UNITS_SHA: Readonly<Record<TextId, string>> = {
   "muqaddimah": "64d3a7c196812597463b5ae7d7513cacc66a6a2d0ae675cdd072e0e819f3e1b7",
   "ifada": "d1d50288fdf14eab8104463505eaaeb11a47cdb6fa49f9935ae82caeb7a3fe23",
-  "futuh": "280d4516734c940ff55e9a8cc1d110eea0a5f2118fdeb721d74d4199968cbc3c",
+  "futuh": "8cd3572bdcbb5cfbac7df987b16f6148887f095d3e626d6dd59eb840cbedd2bf",
 };
 
 /** SHA-256 of data/wiktionary.json. */
-export const WIKTIONARY_SHA = "d5f5332a88935e66735a6f49d2a86594bf4f80c26d325c45e08874ff25bdd263";
+export const WIKTIONARY_SHA = "98bdd25b44429b535efb07c8c2dcb78cfb3a65252cff2a9b15b8cb24cc4a6e52";
 // <pins:end>

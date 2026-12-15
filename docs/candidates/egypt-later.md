@@ -9,15 +9,15 @@ These are new collections of the `muqaddimah` reader (pack `ara`). The reader ke
 | Order | Work | Arabic | English | Size |
 |---|---|---|---|---|
 | 1 | **Done.** ʿAbd al-Laṭīf al-Baghdādī, *Kitāb al-Ifāda wa-l-iʿtibār* (c. 1204): Egypt's plants, animals and monuments, and the famine of 1200–1202, seen at first hand | Library of Arabic Literature edition, OpenITI `0650AH`, `0629CabdLatifBaghdadi.IfadaWaIctibar.LAL2021040601-ara2`, with numbered paragraphs | new, checked against de Sacy's French (1810). Mackintosh-Smith's *A Physician on the Nile* (NYU Press, 2021) is in copyright | 19,121 words |
-| 2 | **First slice done.** Ibn ʿAbd al-Ḥakam, *Futūḥ Miṣr* (9th c.), from the preface to the end of the conquest | Cairo edition of 1995 after Torrey (1922), OpenITI `0275AH`, `0257IbnCabdHakam.FutuhMisr.Shamela0011404-ara1` | new, reviewed against the Arabic only: no free translation of these chapters was found | 26,261 words of about 92,500 |
+| 2 | **First slice done; second begun.** Ibn ʿAbd al-Ḥakam, *Futūḥ Miṣr* (9th c.), from the preface to the end of the conquest, and the chapter on the Nile | Cairo edition of 1995 after Torrey (1922), OpenITI `0275AH`, `0257IbnCabdHakam.FutuhMisr.Shamela0011404-ara1` | new, reviewed against the Arabic only: no free translation of these chapters was found | 26,843 words of about 92,500 |
 
 **How the Ifāda was built.** The whole book is in the reader, one row per numbered section of the edition, so Ifāda 1.4.58 is the edition's [1.4.58]. `corpora/muqaddimah/lib/lal.ts` reads the OpenITI file. The shelf's tools take a text id (`sources.ts` `TEXTS`), and each text keeps its data under `data/<text>/`; the Wiktionary extract is shared.
 
-**How the Futūḥ was built.** The reader has the book's first 24 sections (*dhikr*): Egypt before Islam as the Arabic tradition told it, the Prophet's letter to al-Muqawqis, ʿAmr's conquest, and the reports on whether Egypt was taken by treaty or by force. A section is a work and a row is a paragraph of the edition, mostly one report with its chain of transmitters; long paragraphs are cut into rows.
+**How the Futūḥ was built.** The reader has the book's first 24 sections (*dhikr*): Egypt before Islam as the Arabic tradition told it, the Prophet's letter to al-Muqawqis, ʿAmr's conquest, and the reports on whether Egypt was taken by treaty or by force. It also has §35, on the Nile, with ʿUmar's letter to the river. A section is a work and a row is a paragraph of the edition, mostly one report with its chain of transmitters; long paragraphs are cut into rows. A section keeps its number in the book, so Futūḥ 35 is the thirty-fifth section even though §§25–34 are not in the reader yet.
 
 `corpora/muqaddimah/lib/futuh.ts` reads the OpenITI file, which reproduces the Cairo edition of 1995 (Maktabat al-Thaqāfa al-Dīniyya). That edition builds on Torrey's of 1922.
 
-The topography of al-Fusṭāṭ (*al-khiṭaṭ*) and the later governors and judges are a second slice, from *ذكر الخطط* on.
+The second slice is the government of Egypt under ʿAmr, §§31–40, from his spring camps in the countryside to the canal dug to Medina; it begins with the Nile. The topography of al-Fusṭāṭ (*al-khiṭaṭ*, §§25–30) and the later governors and judges come after it.
 
 ## Wave 3 · Eduard Meyer, in the Altertum reader
 

@@ -3,8 +3,9 @@
 // The opening of Ibn Khaldūn's Muqaddima (the author's preface, the Introduction, the preface to Book One and the six
 // prefatory discussions of its first chapter), from Khalīl Shaḥāda's edition; ʿAbd al-Laṭīf al-Baghdādī's Kitāb
 // al-Ifāda wa-l-iʿtibār, his account of Egypt in 1200–1202, whole, from Tim Mackintosh-Smith's edition; and the first
-// part of Ibn ʿAbd al-Ḥakam's Futūḥ Miṣr, Egypt before Islam and its conquest, from the Cairo edition of 1995. The
-// Arabic reads right to left (LanguagePack.dir), with the English in the left column, as in the Hebrew Bible edition.
+// part of Ibn ʿAbd al-Ḥakam's Futūḥ Miṣr, Egypt before Islam and its conquest, with chapters on its government under
+// ʿAmr ibn al-ʿĀṣ, from the Cairo edition of 1995. The Arabic reads right to left (LanguagePack.dir), with the English
+// in the left column, as in the Hebrew Bible edition.
 //
 // Rows and outline. In the Muqaddimah a row is a paragraph of the edition, a verse passage or a heading (the work's
 // title and the sub-headings inside it), numbered in order within its work: Muq. Pr. 3 is the third row of the author's
@@ -15,7 +16,8 @@
 // that have no heading text). The outline's numbers are then the citations. In the Ifāda a row is a numbered section
 // of the edition, and its number is the row's: Ifāda 1.4.58 is the edition's [1.4.58] and the 58th row of chapter 1.4.
 // In the Futūḥ a work is one of the book's sections (dhikr) and a row one of its paragraphs, mostly a single report
-// with its chain of transmitters; a long paragraph is cut as the Muqaddimah's are.
+// with its chain of transmitters; a long paragraph is cut as the Muqaddimah's are. A section keeps its number in the
+// book (lib/futuh.ts FUTUH_WORKS), so Futūḥ 35 is the thirty-fifth section even while §§25–30 are not in the reader.
 //
 // Citations. An abbreviation that carries its outer divisions is how the six discussions are cited: "Muq. 1.2" is
 // Book One's chapter 1, discussion 2, and src/lib/cite.ts continues it with a dot: Muq. 1.2.14 is that discussion's
@@ -49,6 +51,7 @@ const IFADA_ENGLISH = "A new translation made for this reader from the Arabic wi
 const FUTUH_MERITS = "Preface and the Merits of Egypt";
 const FUTUH_BEFORE_ISLAM = "Egypt before Islam";
 const FUTUH_CONQUEST = "The Conquest";
+const FUTUH_GOVERNMENT = "Egypt under ʿAmr";
 const FUTUH_ARABIC = "The Cairo edition (Maktabat al-Thaqāfa al-Dīniyya, 1995), which builds on Charles C. Torrey’s (Yale, 1922), " +
   `in the OpenITI text from al-Maktaba al-Shāmila (CC BY-NC-SA 4.0). Morphology: CAMeL Tools 1.6.0, ${tagging}.`;
 const FUTUH_ENGLISH = "A new translation made for this reader from the Arabic with AI assistance, reviewed by a second reader against the Arabic. " +
@@ -64,8 +67,8 @@ export const site: ReaderSite = {
     "of history, the preface to Book One and its six prefatory discussions; the whole of ʿAbd al-Laṭīf al-Baghdādī’s " +
     "<i>Kitāb al-Ifāda wa-l-iʿtibār</i> (1204), a physician’s account of Egypt’s plants, animals, monuments, buildings " +
     "and foods, of the Nile, and of the famine and plague of 1200–1202; and the first part of Ibn ʿAbd al-Ḥakam’s " +
-    "<i>Futūḥ Miṣr</i> (9th century), Egypt before Islam and the Arab conquest, told in reports with their chains of " +
-    "transmitters. Click any Arabic word for its vocalized form, " +
+    "<i>Futūḥ Miṣr</i> (9th century), Egypt before Islam, the Arab conquest and the Nile under its new rulers, told in " +
+    "reports with their chains of transmitters. Click any Arabic word for its vocalized form, " +
     `lemma, root and grammar and the entries of Lane’s Lexicon and Wiktionary. The grammar is from CAMeL Tools, ${tagging}.`,
   credits: "Arabic text of the <i>Muqaddimah</i>: Khalīl Shaḥāda’s edition, revised by Suhayl Zakkār (Dār al-Fikr, Beirut, 1988), as typed for " +
     '<a href="https://shamela.ws/book/12320">al-Maktaba al-Shāmila</a> and published by the ' +
@@ -130,10 +133,11 @@ export const site: ReaderSite = {
       "before Islam as the Arabic tradition told it (the Copts, Abraham and Hagar, Joseph and the Fayyum, the Exodus, " +
       "Queen Dalūka and her wall, Nebuchadnezzar, the Romans and the Persians, Alexandria), then the Prophet’s letter to " +
       "al-Muqawqis, ʿAmr ibn al-ʿĀṣ’s conquest of 639–642, and the reports on whether Egypt was taken by treaty or by " +
-      "force. The topography of al-Fusṭāṭ and the later chapters are not included.",
+      "force. From the chapters on how ʿAmr governed the conquered land it gives the Nile, with ʿUmar’s letter to the " +
+      "river. The topography of al-Fusṭāṭ and the other later chapters are not included.",
   }],
   groups: [PREFACE_AND_INTRODUCTION, CHAPTER_ONE, IFADA_PREFACE, IFADA_BOOK_ONE, IFADA_BOOK_TWO, FUTUH_MERITS, FUTUH_BEFORE_ISLAM,
-    FUTUH_CONQUEST],
+    FUTUH_CONQUEST, FUTUH_GOVERNMENT],
   works: [...[
     {
       slug: "preface",
@@ -545,6 +549,16 @@ export const site: ReaderSite = {
       summary: "The reports that Egypt was taken by force, without pact, and ʿUmar’s refusal to divide it among the " +
         "conquerors; and the view that it was taken partly by treaty and partly by force.",
       group: FUTUH_CONQUEST,
+    },
+    {
+      slug: "futuh-35",
+      abbr: "Futūḥ 35",
+      title: "ذكر النيل",
+      english: "The Nile",
+      summary: "Reports that the Nile is a river of Paradise, and the Egyptians’ yearly sacrifice of a maiden to make it " +
+        "flow: ʿAmr refuses, and ʿUmar’s letter to the Nile brings it to sixteen cubits on the night before the Feast " +
+        "of the Cross.",
+      group: FUTUH_GOVERNMENT,
     },
   ].map((work) => ({
     ...work,
