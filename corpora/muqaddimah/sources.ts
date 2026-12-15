@@ -92,7 +92,7 @@ export const REVIEW_STATUS: "machine-tagged" | "reviewed" = "reviewed";
 export const UNITS: Readonly<Record<TextId, readonly string[]>> = {
   "muqaddimah": ["preface", "introduction-1", "introduction-2", "book-one", "discussion-1", "discussion-2-1", "discussion-2-2", "discussion-2-3", "discussion-3", "discussion-4", "discussion-5", "discussion-6-1", "discussion-6-2", "discussion-6-3"],
   "ifada": ["ifada-preface", "ifada-1-1", "ifada-1-2", "ifada-1-3", "ifada-1-4-1", "ifada-1-4-2", "ifada-1-5", "ifada-1-6", "ifada-2-1", "ifada-2-2", "ifada-2-3"],
-  "futuh": ["futuh-1", "futuh-2", "futuh-3", "futuh-4", "futuh-5", "futuh-6", "futuh-7", "futuh-8", "futuh-9", "futuh-10", "futuh-11", "futuh-12", "futuh-13", "futuh-14", "futuh-15", "futuh-16", "futuh-17", "futuh-18", "futuh-19", "futuh-20", "futuh-21", "futuh-22-1", "futuh-22-2", "futuh-23", "futuh-24", "futuh-31", "futuh-32", "futuh-33", "futuh-34", "futuh-35", "futuh-36", "futuh-37", "futuh-38", "futuh-39", "futuh-40"],
+  "futuh": ["futuh-1", "futuh-2", "futuh-3", "futuh-4", "futuh-5", "futuh-6", "futuh-7", "futuh-8", "futuh-9", "futuh-10", "futuh-11", "futuh-12", "futuh-13", "futuh-14", "futuh-15", "futuh-16", "futuh-17", "futuh-18", "futuh-19", "futuh-20", "futuh-21", "futuh-22-1", "futuh-22-2", "futuh-23", "futuh-24", "futuh-25", "futuh-26-1", "futuh-26-2", "futuh-27", "futuh-28", "futuh-29", "futuh-30", "futuh-31", "futuh-32", "futuh-33", "futuh-34", "futuh-35", "futuh-36", "futuh-37", "futuh-38", "futuh-39", "futuh-40"],
 };
 
 /** SHA-256 of data/<text>/conllu/<unit>.conllu, by "<text>/<unit>". */
@@ -118,7 +118,7 @@ export const CONLLU_SHA: Readonly<Record<string, string>> = {
   "ifada/ifada-1-4-1": "0489e372643e0141d5d0d3b1cd734b5ba85856342087e54c2a70e99ac77f1b81",
   "ifada/ifada-1-4-2": "b3abeb4810bb0fbddb4981cf936b6233839755f2d11d9083e66a47e4df454d23",
   "ifada/ifada-1-5": "7f08ec1ccf83d4ae31b2798446b0849264930af27fe09354fd23226b74ec61d0",
-  "ifada/ifada-1-6": "4f9e56956d44f6c9648c6317786b52224bc2686a6badcc24e832ec2377f0dc20",
+  "ifada/ifada-1-6": "6e88665cd6b18ee88284b1aade605aa1eecae2dc8fd2c45c84d618e9aa7b42d2",
   "ifada/ifada-2-1": "b5bd6403ff0597ceb1198af3c7a34b48a49bdc6906fb77669b5cd5fd2938d342",
   "ifada/ifada-2-2": "5c774fdd558da188cb4cc9263acdae86ea5f3c406813a3185b3178b0d8bbe1c8",
   "ifada/ifada-2-3": "b4025b6928e5e45f89a667331b1d469bb3786b25b522b1d2c8d44d9419eec159",
@@ -133,20 +133,27 @@ export const CONLLU_SHA: Readonly<Record<string, string>> = {
   "futuh/futuh-9": "2977422e341662ab6b71b6f375f33ad9b1fad1da7376071919f3958192442deb",
   "futuh/futuh-10": "e5c2a27271825585f2c45d79c58c63434f3485ce97cbc91cc637cd92c96c601a",
   "futuh/futuh-11": "c3f33df2803c199ee7998059a2ac172f382afee773d757de36721bed68a2efb7",
-  "futuh/futuh-12": "6fd15799b7970bbc480feb3c4c0bc4c53a8ee639df21a44ad3a19af7bfc9e1bf",
+  "futuh/futuh-12": "c623ecd1aed82df69068331f4d771966d4f3b249506f8dacedeb095a65224ef3",
   "futuh/futuh-13": "6ab3877fe88535f24b0bfb43e80299e28f6122830f634668c050480f630e2aa9",
   "futuh/futuh-14": "3db84f210f817ec08ce48bd53962f57ed8b41d0f5b92936e1971b2935c6be854",
   "futuh/futuh-15": "efd12540980a5b39f3178f61f1b668244b9531a0fefffbcc98565e235fc76bc5",
   "futuh/futuh-16": "a69a295c7232e0fc4d17346f02e2a5b9036797689c3f22e8410d131ad81d5e24",
   "futuh/futuh-17": "864fd11ef2ff9d0dd1ff3de6d1fd32158267f2136f83f6191ad5fd3e2ecc85ff",
-  "futuh/futuh-18": "483e172a38c9c487a28af2b82ce66a6be522c5579651c2d6cf501f87f4b7bd31",
+  "futuh/futuh-18": "16ae1878fedfa8c9cc471eb3239df6918e4f911b0da3996b4b89022dd925c080",
   "futuh/futuh-19": "e5c9a307644e2fe7889c4fd4a55f1afe83ee85c3c13c1a0565057e0866fa20c6",
-  "futuh/futuh-20": "b3e8b101520b8aa44fe2d87e944c327269ab4aee466da9ee1a2f2eed31515ee5",
+  "futuh/futuh-20": "488a08b7135f5b097c5a3118fc9be63f5b3647d92d22bc1935ec84d24fcb2a99",
   "futuh/futuh-21": "e48a2f4c06ed1caca5728d0f2bc068c1f999916d1d2a683e815413755cf82022",
   "futuh/futuh-22-1": "ee61bf11f831c1cd13dfd10c393637558d59df21a61eadf455cff2130dbbd262",
-  "futuh/futuh-22-2": "41291fb60fb2b378dbc7475da0541f4ff017e41580bc114a108e7eb6338dce04",
+  "futuh/futuh-22-2": "9bb6cfc0fafb087f2de0137adda7d46e1c609e642276fe885be63055233b997c",
   "futuh/futuh-23": "dd71d4a01b1f47f9bcc4aaa336b4713441c6dc945df94e72c1b4a51edc3d53ff",
   "futuh/futuh-24": "bd429921c6db5e6012da0b4eb9f4d369ecc8839bc4fd74d7d23f6fe4a15fe444",
+  "futuh/futuh-25": "71047ad51451149d8989dfeb8085f51f8db21981c47ae0b12bc8be288b0d2430",
+  "futuh/futuh-26-1": "d59113148c41bc0c8e7d0c4bbaa9aa3f23ee05e97107ab86939fc1f5e1781d37",
+  "futuh/futuh-26-2": "fe2a28bf69dcb79c5031a1503824fb93353d325f4ccce847e5df07228d908ddf",
+  "futuh/futuh-27": "f17673e205629797887cfa7fb506784fbfdc79cba2cf40ab334f9da2645d7e10",
+  "futuh/futuh-28": "6544bc06f8931e521bfe26b3087b33299461c85faf67d5b9c344017f0d2409c4",
+  "futuh/futuh-29": "57a2bf63cd149b20f5fd5c06562c1a143e365debbf5a068977915628af19b61c",
+  "futuh/futuh-30": "de0e3d41ce2e95142f899c432cf9607c2ba30461f259e81805f7e7d517cb3d54",
   "futuh/futuh-31": "f419696832029604527455c25b6e0654019aab6687e8c63c91069a9e2bc7537b",
   "futuh/futuh-32": "080c6cef6d4480e262e311caa16b252e179779f754951337394de0822ee13fc0",
   "futuh/futuh-33": "e2641eb9ba33e6840e56d8547063cc55c95f4443b8f8060b78c2a8474ac6101c",
@@ -163,9 +170,9 @@ export const CONLLU_SHA: Readonly<Record<string, string>> = {
 export const UNITS_SHA: Readonly<Record<TextId, string>> = {
   "muqaddimah": "64d3a7c196812597463b5ae7d7513cacc66a6a2d0ae675cdd072e0e819f3e1b7",
   "ifada": "d1d50288fdf14eab8104463505eaaeb11a47cdb6fa49f9935ae82caeb7a3fe23",
-  "futuh": "b79275f8980a7e26892cc3f8926eec5509b8d9913ee9d90943db14868bd7d769",
+  "futuh": "ca1dedade23752327194259416d01df54cdb1598722769f65705e0a264eecd67",
 };
 
 /** SHA-256 of data/wiktionary.json. */
-export const WIKTIONARY_SHA = "fad862662500fb1ddd99b00cea30565c736caaeb2b16783bcb1d84fde20de7bc";
+export const WIKTIONARY_SHA = "135ebeb1b7d6b34dc8bb83fa2be70be706761ae804458ee2be6cb8ba989d05a0";
 // <pins:end>

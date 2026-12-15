@@ -3,8 +3,8 @@
 // The opening of Ibn Khaldūn's Muqaddima (the author's preface, the Introduction, the preface to Book One and the six
 // prefatory discussions of its first chapter), from Khalīl Shaḥāda's edition; ʿAbd al-Laṭīf al-Baghdādī's Kitāb
 // al-Ifāda wa-l-iʿtibār, his account of Egypt in 1200–1202, whole, from Tim Mackintosh-Smith's edition; and the first
-// part of Ibn ʿAbd al-Ḥakam's Futūḥ Miṣr, Egypt before Islam and its conquest, with chapters on its government under
-// ʿAmr ibn al-ʿĀṣ, from the Cairo edition of 1995. The Arabic reads right to left (LanguagePack.dir), with the English
+// part of Ibn ʿAbd al-Ḥakam's Futūḥ Miṣr, Egypt before Islam, its conquest, the topography of al-Fusṭāṭ, and its
+// government under ʿAmr ibn al-ʿĀṣ, from the Cairo edition of 1995. The Arabic reads right to left (LanguagePack.dir), with the English
 // in the left column, as in the Hebrew Bible edition.
 //
 // Rows and outline. In the Muqaddimah a row is a paragraph of the edition, a verse passage or a heading (the work's
@@ -17,7 +17,7 @@
 // of the edition, and its number is the row's: Ifāda 1.4.58 is the edition's [1.4.58] and the 58th row of chapter 1.4.
 // In the Futūḥ a work is one of the book's sections (dhikr) and a row one of its paragraphs, mostly a single report
 // with its chain of transmitters; a long paragraph is cut as the Muqaddimah's are. A section keeps its number in the
-// book (lib/futuh.ts FUTUH_WORKS), so Futūḥ 35 is the thirty-fifth section even while §§25–30 are not in the reader.
+// book (lib/futuh.ts FUTUH_WORKS), from the preface (Futūḥ 1) through the digging of the canal (Futūḥ 40).
 //
 // Citations. An abbreviation that carries its outer divisions is how the six discussions are cited: "Muq. 1.2" is
 // Book One's chapter 1, discussion 2, and src/lib/cite.ts continues it with a dot: Muq. 1.2.14 is that discussion's
@@ -51,6 +51,7 @@ const IFADA_ENGLISH = "A new translation made for this reader from the Arabic wi
 const FUTUH_MERITS = "Preface and the Merits of Egypt";
 const FUTUH_BEFORE_ISLAM = "Egypt before Islam";
 const FUTUH_CONQUEST = "The Conquest";
+const FUTUH_FUSTAT = "Al-Fusṭāṭ and Its Plots";
 const FUTUH_GOVERNMENT = "Egypt under ʿAmr";
 const FUTUH_ARABIC = "The Cairo edition (Maktabat al-Thaqāfa al-Dīniyya, 1995), which builds on Charles C. Torrey’s (Yale, 1922), " +
   `in the OpenITI text from al-Maktaba al-Shāmila (CC BY-NC-SA 4.0). Morphology: CAMeL Tools 1.6.0, ${tagging}.`;
@@ -67,7 +68,7 @@ export const site: ReaderSite = {
     "of history, the preface to Book One and its six prefatory discussions; the whole of ʿAbd al-Laṭīf al-Baghdādī’s " +
     "<i>Kitāb al-Ifāda wa-l-iʿtibār</i> (1204), a physician’s account of Egypt’s plants, animals, monuments, buildings " +
     "and foods, of the Nile, and of the famine and plague of 1200–1202; and the first part of Ibn ʿAbd al-Ḥakam’s " +
-    "<i>Futūḥ Miṣr</i> (9th century), Egypt before Islam, the Arab conquest and ʿAmr’s government of the land, told " +
+    "<i>Futūḥ Miṣr</i> (9th century), Egypt before Islam, the Arab conquest, the laying out of al-Fusṭāṭ and ʿAmr’s government of the land, told " +
     "in reports with their chains of transmitters. Click any Arabic word for its vocalized form, " +
     `lemma, root and grammar and the entries of Lane’s Lexicon and Wiktionary. The grammar is from CAMeL Tools, ${tagging}.`,
   credits: "Arabic text of the <i>Muqaddimah</i>: Khalīl Shaḥāda’s edition, revised by Suhayl Zakkār (Dār al-Fikr, Beirut, 1988), as typed for " +
@@ -133,14 +134,16 @@ export const site: ReaderSite = {
       "before Islam as the Arabic tradition told it (the Copts, Abraham and Hagar, Joseph and the Fayyum, the Exodus, " +
       "Queen Dalūka and her wall, Nebuchadnezzar, the Romans and the Persians, Alexandria), then the Prophet’s letter to " +
       "al-Muqawqis, ʿAmr ibn al-ʿĀṣ’s conquest of 639–642, and the reports on whether Egypt was taken by treaty or by " +
-      "force. Then come the chapters on how ʿAmr governed the conquered land: the army’s spring camps in the " +
-      "countryside and its pastures, the horses of Egypt, ʿUmar’s taking half of his governors’ wealth, the Nile and " +
-      "ʿUmar’s letter to it, the poll tax, al-Muqaṭṭam and its cemetery, ʿUmar’s letters on the slow land tax, the ban " +
-      "on soldiers farming, and the canal dug to carry Egypt’s grain to Medina in the year of famine. The topography of " +
-      "al-Fusṭāṭ, which comes between the conquest and these chapters, and the book’s later parts are not included.",
+      "force. Next comes the topography of al-Fusṭāṭ: why ʿAmr settled there instead of Alexandria, the congregational " +
+      "mosque and its enlargements, the plots marked out around it by the tribes and Companions, the plots of Giza, " +
+      "the houses taken at Alexandria, and the later land grants. Then come the chapters on how ʿAmr governed the " +
+      "conquered land: the army’s spring camps in the countryside and its pastures, the horses of Egypt, ʿUmar’s " +
+      "taking half of his governors’ wealth, the Nile and ʿUmar’s letter to it, the poll tax, al-Muqaṭṭam and its " +
+      "cemetery, ʿUmar’s letters on the slow land tax, the ban on soldiers farming, and the canal dug to carry Egypt’s " +
+      "grain to Medina in the year of famine. The book’s later parts are not included.",
   }],
   groups: [PREFACE_AND_INTRODUCTION, CHAPTER_ONE, IFADA_PREFACE, IFADA_BOOK_ONE, IFADA_BOOK_TWO, FUTUH_MERITS, FUTUH_BEFORE_ISLAM,
-    FUTUH_CONQUEST, FUTUH_GOVERNMENT],
+    FUTUH_CONQUEST, FUTUH_FUSTAT, FUTUH_GOVERNMENT],
   works: [...[
     {
       slug: "preface",
@@ -552,6 +555,67 @@ export const site: ReaderSite = {
       summary: "The reports that Egypt was taken by force, without pact, and ʿUmar’s refusal to divide it among the " +
         "conquerors; and the view that it was taken partly by treaty and partly by force.",
       group: FUTUH_CONQUEST,
+    },
+    {
+      slug: "futuh-25",
+      abbr: "Futūḥ 25",
+      title: "ذكر الخطط",
+      english: "The Laying Out of al-Fusṭāṭ",
+      summary: "ʿUmar forbids ʿAmr to settle at Alexandria with water between them, and al-Fusṭāṭ is named for ʿAmr’s " +
+        "tent, where a dove nested; then the mosque and its minbar, the house ʿUmar refuses, the Companions of the " +
+        "conquest, and ʿAmr’s own plots.",
+      group: FUTUH_FUSTAT,
+    },
+    {
+      slug: "futuh-26",
+      abbr: "Futūḥ 26",
+      title: "ذكر من اختط حول المسجد الجامع مع عمرو بن العاص",
+      english: "Those Who Marked Out Plots around the Congregational Mosque with ʿAmr ibn al-ʿĀṣ",
+      summary: "The tribes, Companions and clans who marked out al-Fusṭāṭ’s quarters—the Banner around the mosque, " +
+        "Balī, al-Azd, Lakhm, Ghāfiq, al-Ṣadif, Ḥaḍramawt, Tujīb, Khawlān, Madhḥij, Ḥimyar and al-Maʿāfir—with their " +
+        "houses, lanes and later owners, Muʿāwiya’s register, Khārija’s murder, ʿAbd al-ʿAzīz’s codex, and traditions of " +
+        "their notables.",
+      group: FUTUH_FUSTAT,
+    },
+    {
+      slug: "futuh-27",
+      abbr: "Futūḥ 27",
+      title: "خطط الجيزة",
+      english: "The Plots of Giza",
+      summary: "Hamdān, Yāfiʿ and their allies settle at Giza and refuse to leave, so ʿUmar tells ʿAmr to build them " +
+        "a fortress there; then the Romans (al-Ḥamrāʾ) and the Persians who came with ʿAmr settle at opposite ends of " +
+        "al-Fusṭāṭ.",
+      group: FUTUH_FUSTAT,
+    },
+    {
+      slug: "futuh-28",
+      abbr: "Futūḥ 28",
+      title: "ذكر أخائذ الإسكندرية",
+      english: "The Houses Taken at Alexandria",
+      summary: "Alexandria had no plots, only houses taken by whoever occupied them: the first settlers’ lodgings, " +
+        "ʿAmr’s rotation of a quarter of his army on frontier guard, and his planted-spear rule for houses held only " +
+        "during that guard, never rented, sold or inherited.",
+      group: FUTUH_FUSTAT,
+    },
+    {
+      slug: "futuh-29",
+      abbr: "Futūḥ 29",
+      title: "الزيادة فى المسجد الجامع",
+      english: "The Enlargement of the Congregational Mosque",
+      summary: "The enlargements and rebuildings of the congregational mosque by Maslama, ʿAbd al-ʿAzīz, Qurra, " +
+        "Mūsā ibn ʿĪsā and ʿAbd Allāh ibn Ṭāhir, with Maslama’s minarets, al-Walīd’s mosque-building order, the first " +
+        "mosque and the first church of al-Fusṭāṭ.",
+      group: FUTUH_FUSTAT,
+    },
+    {
+      slug: "futuh-30",
+      abbr: "Futūḥ 30",
+      title: "ذكر القطائع",
+      english: "The Land Grants",
+      summary: "How Muʿāwiya, ʿAbd al-ʿAzīz and later rulers bought and granted the open ground between the plots, " +
+        "the river and the fortress, with the houses, baths and market halls built there; and ʿUmar’s grant of Munyat " +
+        "al-Aṣbagh to Ibn Sandar, a slave the Prophet freed.",
+      group: FUTUH_FUSTAT,
     },
     {
       slug: "futuh-31",
