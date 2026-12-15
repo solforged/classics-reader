@@ -1,8 +1,28 @@
 // Glossary of Fustel de Coulanges's central religious, legal, and institutional terms and 19th-century usage in
-// La Cité antique (1864) and the Histoire des institutions politiques (La Gaule romaine, 1891).
+// La Cité antique (1864) and the Histoire des institutions politiques (La Gaule romaine, L’Invasion germanique, 1891).
 import type { GlossaryItem } from "../../../scripts/core/glossary";
 
 export const GLOSSARY: readonly GlossaryItem[] = [
+  {
+    head: "Goth",
+    pos: "noun",
+    gloss: "Goth: a member of the Germanic people (Visigoths in the west, Ostrogoths in the east) who crossed the Danube in 376 and later settled in Gaul, Spain and Italy",
+  },
+  {
+    head: "Alaman",
+    pos: "noun",
+    gloss: "Alaman (Latin Alamanni): a member of the Germanic confederation on the upper Rhine that raided Gaul from the third century and was defeated by Clovis",
+  },
+  {
+    head: "lète",
+    pos: "noun",
+    gloss: "laetus (plural laeti): a barbarian settled with his family on Roman land under the later Empire, bound to cultivate it and to serve in the army",
+  },
+  {
+    head: "chérusque",
+    pos: "adjective",
+    gloss: "Cheruscan: of the Cherusci, the Germanic people of Arminius who destroyed Varus' legions in A.D. 9",
+  },
   {
     head: "cité",
     pos: "noun",

@@ -7,6 +7,7 @@ Camille Jullian after Fustel’s death in 1889. The volumes are in the public do
 | Tome | Title | Printing | Scan transcribed (copy A) | Second copy (B) |
 | --- | --- | --- | --- | --- |
 | I | *La Gaule romaine* | Paris: Hachette, 1891 | [`histoiredesinsti01fustuoft`](https://archive.org/details/histoiredesinsti01fustuoft) (University of Toronto) | [`histoiredesinst13coulgoog`](https://archive.org/details/histoiredesinst13coulgoog) (New York Public Library) |
+| II | *L’Invasion germanique et la fin de l’Empire* | Paris: Hachette, 1891 | [`histoiredesinsti02fustuoft`](https://archive.org/details/histoiredesinsti02fustuoft) (University of Toronto) | [`histoiredesinst11coulgoog`](https://archive.org/details/histoiredesinst11coulgoog) (New York Public Library) |
 
 ## Method
 
@@ -32,7 +33,8 @@ and inside « »). Italics and letter-spacing are not marked. Superscript letter
 ## What is left out
 
 - The half-titles and title pages, the list of the author’s works, the table of contents, running heads, page
-  numbers and printer’s signatures; the volume title on tome I p. 1 (*La Gaule romaine*).
+  numbers and printer’s signatures; the volume title on the first page of the text (*La Gaule romaine*, *L’Invasion
+  germanique et la fin de l’Empire*).
 - The blank p. 140 of tome I.
 - The footnote markers in the French: each footnote is attached to its row, and the English marks its place.
 
@@ -40,6 +42,8 @@ and inside « »). Italics and letter-spacing are not marked. Superscript letter
 
 Broken or misprinted letters and accents were corrected where the intended word is certain; everything else is
 given as printed. Notes are marked n.
+
+### Tome I
 
 | Page | Print | Text |
 | --- | --- | --- |
@@ -89,3 +93,62 @@ given as printed. Notes are marked n.
 | 312 n. 1 | *pedanci* | *pedanei* |
 | 313 n. 1 | *le droit, e e’était* | *et c’était* |
 | 320 | *Ainsi il eut appel* | *il y eut* |
+
+### Tome II
+
+| Page | Print | Text |
+| --- | --- | --- |
+| xi | *hypohèses* | *hypothèses* |
+| 29 n. 2 | *mème* | *même* |
+| 32 | *fontion* | *fonction* |
+| 38 n. 1 | *qui antum* | *qui tantum* |
+| 39 n. | *populatien* | *population* |
+| 40 n. 1 | *décurions à le même* | *décurions a le même* |
+| 44 | *impòts* | *impôts* |
+| 51 n., n. 1 | *cadrastral*, *sùrs* | *cadastral*, *sûrs* |
+| 65 | *exerca*, *nolable* | *exerça*, *notable* |
+| 84 n. 5 | *njuria* | *injuria* |
+| 94 n. 2 | *L’Allem* | *L’Alleu* |
+| 104 n. 3 | *usta* | *justa* |
+| 127 n. 1 | *mème* | *même* |
+| 128 | *mème* | *même* |
+| 131 n. 5 | *literorum* | *liberorum* |
+| 134 | *mème* | *même* |
+| 136 n. 1 | *p. 119.[* | *p. 119.]* |
+| 138 n. 1 | *fùt* | *fût* |
+| 140 | *mèmes* | *mêmes* |
+| 142 n. 4 | *mème* | *même* |
+| 145 n. 1 | *elles-mèmes* | *elles-mêmes* |
+| 147 n. 3 | *libertin* | *libertini* |
+| 149 | *mème* | *même* |
+| 152 | *assez élevé* | *assez élevée* |
+| 158 | *trouva-t-il* | *trouvât-il* |
+| 175 n. 2 | *filu* | *filii* |
+| 179 n. 2 | *eùt* | *eût* |
+| 205 n. | *corum* | *eorum* |
+| 232 n. | *arbitratı* | *arbitrati* |
+| 235 | *le cité jamais* | *le cite jamais* |
+| 255 | *li fait* | *il fait* |
+| 256 n. 3 | *nunquam n civitate* | *nunquam in civitate* |
+| 278 n. 1 | *Ita amen* | *Ita tamen* |
+| 279 | *exagérés* | *exagérées* |
+| 282 n. 1 | *mèmes* | *mêmes* |
+| 283 n. 1 | *mèmes* | *mêmes* |
+| 284 | *Tacile* | *Tacite* |
+| 297 | *l’ètre* | *l’être* |
+| 298 n. 3 | *es Attuarii* | *les Attuarii* |
+| 301 | *plutòt*, *momont* | *plutôt*, *moment* |
+| 322 n. 1 | *Germanic* | *Germanie* |
+| 349 n. 3 | *inmiltunt* | *inmittunt* |
+| 395 n. 4 | *conmilitonumque* | *commilitonumque* |
+| 400 n. 1 | *s’arrète* | *s’arrête* |
+| 415 n. 4 | *Cunclus* | *Cunctus* |
+| 416 n. 2 | *mêmé* | *même* |
+| 426 n. 1 | *pulsatus ul relicta* | *pulsatus ut relicta* |
+| 427 n. 1 | *oporlere*, *sallem* | *oportere*, *saltem* |
+| 429 n. 3 | *gelicis* | *geticis* |
+| 459 n. | *cût* | *eût* |
+| 463 | *l descendait* | *il descendait* |
+| 476 n. 1, n. 3 | *empèchèrent*, *prilia* | *empêchèrent*, *prælia* |
+| 506 | *ètre*, *revètir* | *être*, *revêtir* |
+| 532 n. 1 | *Quant on lit* | *Quand on lit* |

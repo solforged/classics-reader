@@ -1,0 +1,2367 @@
+# generator = UDPipe 2, https://lindat.mff.cuni.cz/services/udpipe
+# udpipe_model = french-gsd-ud-2.17-251125
+# udpipe_model_licence = CC BY-NC-SA
+# unit = invasion-1-8
+# par = 1
+# sent_id = invasion-1-8-p1-s1
+# text = Il y a au Code Théodosien une loi qui indique comment on doit faire la description cadastrale d’un domaine.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+3	a	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4-5	au	_	_	_	_	_	_	_	_
+4	à	à	ADP	_	_	_	_	_	_
+5	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	Code	code	NOUN	_	Number=Sing	_	_	_	_
+7	Théodosien	Théodosien	PROPN	_	Gender=Masc|Number=Sing	_	_	_	_
+8	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	loi	loi	NOUN	_	Number=Sing	_	_	_	_
+10	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+11	indique	indiquer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	comment	comment	ADV	_	PronType=Int	_	_	_	_
+13	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+14	doit	devoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	faire	faire	VERB	_	VerbForm=Inf	_	_	_	_
+16	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+17	description	description	NOUN	_	Number=Sing	_	_	_	_
+18	cadastrale	cadastral	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+19	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+20	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+21	domaine	domaine	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-1-8
+# par = 2
+# sent_id = invasion-1-8-p2-s1
+# text = « On devra compter, dit le législateur, d’une part le nombre des esclaves, de l’autre le nombre des paysans domiciliés et celui des colons.
+1	«	«	PUNCT	_	_	_	_	_	_
+2	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+3	devra	devoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin	_	_	_	_
+4	compter	compter	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	dit	dire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	législateur	législateur	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+11	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+12	part	part	NOUN	_	Number=Sing	_	_	_	_
+13	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+14	nombre	nombre	NOUN	_	Number=Sing	_	_	_	_
+15-16	des	_	_	_	_	_	_	_	_
+15	de	de	ADP	_	_	_	_	_	_
+16	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+17	esclaves	esclave	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	de	de	ADP	_	_	_	_	_	_
+20	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+21	autre	autre	PRON	_	Number=Sing|Person=3|PronType=Ind	_	_	_	_
+22	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+23	nombre	nombre	NOUN	_	Number=Sing	_	_	_	_
+24-25	des	_	_	_	_	_	_	_	_
+24	de	de	ADP	_	_	_	_	_	_
+25	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+26	paysans	paysan	NOUN	_	Number=Plur	_	_	_	_
+27	domiciliés	domicilier	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+28	et	et	CCONJ	_	_	_	_	_	_
+29	celui	celui	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+30-31	des	_	_	_	_	_	_	_	_
+30	de	de	ADP	_	_	_	_	_	_
+31	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+32	colons	colon	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+33	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 2
+# sent_id = invasion-1-8-p2-s2
+# text = »
+1	»	»	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 2
+# sent_id = invasion-1-8-p2-s3
+# text = Cette loi nous montre que les grands propriétaires du IVe siècle avaient ordinairement fait deux parts de leurs terres : ils exploitaient l’une directement par le travail de leurs esclaves ;
+1	Cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+2	loi	loi	NOUN	_	Number=Sing	_	_	_	_
+3	nous	nous	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+4	montre	montrer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	que	que	SCONJ	_	_	_	_	_	_
+6	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	grands	grand	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+8	propriétaires	propriétaire	NOUN	_	Number=Plur	_	_	_	_
+9-10	du	_	_	_	_	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+11	IVe	IVe	ADJ	_	Gender=Masc|Number=Sing|NumType=Ord	_	_	_	_
+12	siècle	siècle	NOUN	_	Number=Sing	_	_	_	_
+13	avaient	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+14	ordinairement	ordinairement	ADV	_	_	_	_	_	_
+15	fait	faire	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+16	deux	deux	NUM	_	_	_	_	_	_
+17	parts	part	NOUN	_	Number=Plur	_	_	_	_
+18	de	de	ADP	_	_	_	_	_	_
+19	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+20	terres	terre	NOUN	_	Number=Plur	_	_	_	_
+21	:	:	PUNCT	_	_	_	_	_	_
+22	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+23	exploitaient	exploiter	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+24	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+25	une	un	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+26	directement	directement	ADV	_	_	_	_	_	_
+27	par	par	ADP	_	_	_	_	_	_
+28	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+29	travail	travail	NOUN	_	Number=Sing	_	_	_	_
+30	de	de	ADP	_	_	_	_	_	_
+31	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+32	esclaves	esclave	NOUN	_	Number=Plur	_	_	_	_
+33	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 2
+# sent_id = invasion-1-8-p2-s4
+# text = ils avaient divisé l’autre en petits lots sur chacun desquels vivait une famille de paysans ayant une habitation particulière (casa) et une culture à soi (colonia).
+1	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	avaient	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	divisé	diviser	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+4	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+5	autre	autre	PRON	_	Number=Sing|Person=3|PronType=Ind	_	_	_	_
+6	en	en	ADP	_	_	_	_	_	_
+7	petits	petit	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+8	lots	lot	NOUN	_	Number=Plur	_	_	_	_
+9	sur	sur	ADP	_	_	_	_	_	_
+10	chacun	chacun	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+11	desquels	de.lequel	PRON	_	Gender=Masc|Number=Plur|PronType=Rel	_	_	_	_
+12	vivait	vivre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+13	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	famille	famille	NOUN	_	Number=Sing	_	_	_	_
+15	de	de	ADP	_	_	_	_	_	_
+16	paysans	paysan	NOUN	_	Number=Plur	_	_	_	_
+17	ayant	avoir	VERB	_	VerbForm=Part	_	_	_	_
+18	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+19	habitation	habitation	NOUN	_	Number=Sing	_	_	_	_
+20	particulière	particulier	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+21	(	(	PUNCT	_	_	_	_	_	SpaceAfter=No
+22	casa	casa	X	_	Foreign=Yes	_	_	_	SpaceAfter=No
+23	)	)	PUNCT	_	_	_	_	_	_
+24	et	et	CCONJ	_	_	_	_	_	_
+25	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+26	culture	culture	NOUN	_	Number=Sing	_	_	_	_
+27	à	à	ADP	_	_	_	_	_	_
+28	soi	soi	PRON	_	Emph=Yes|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+29	(	(	PUNCT	_	_	_	_	_	SpaceAfter=No
+30	colonia	colonia	X	_	_	_	_	_	SpaceAfter=No
+31	)	)	PUNCT	_	_	_	_	_	SpaceAfter=No
+32	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 2
+# sent_id = invasion-1-8-p2-s5
+# text = Cette nouvelle classe de population rurale mérite d’être examinée de près ; car telle elle était au temps de l’Empire romain, telle elle sera dans la plus grande partie du moyen âge.
+1	Cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+2	nouvelle	nouveau	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+3	classe	classe	NOUN	_	Number=Sing	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	population	population	NOUN	_	Number=Sing	_	_	_	_
+6	rurale	rural	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+7	mérite	mériter	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+9	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+10	examinée	examiner	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+11	de	de	ADP	_	_	_	_	_	_
+12	près	près	ADV	_	_	_	_	_	_
+13	;	;	PUNCT	_	_	_	_	_	_
+14	car	car	CCONJ	_	_	_	_	_	_
+15	telle	tel	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+16	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+17	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+18-19	au	_	_	_	_	_	_	_	_
+18	à	à	ADP	_	_	_	_	_	_
+19	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+20	temps	temps	NOUN	_	_	_	_	_	_
+21	de	de	ADP	_	_	_	_	_	_
+22	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+23	Empire	empire	NOUN	_	Number=Sing	_	_	_	_
+24	romain	romain	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	telle	tel	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+27	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+28	sera	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin	_	_	_	_
+29	dans	dans	ADP	_	_	_	_	_	_
+30	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+31	plus	plus	ADV	_	_	_	_	_	_
+32	grande	grand	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+33	partie	partie	NOUN	_	Number=Sing	_	_	_	_
+34-35	du	_	_	_	_	_	_	_	_
+34	de	de	ADP	_	_	_	_	_	_
+35	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+36	moyen	moyen	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+37	âge	âge	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+38	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-1-8
+# par = 3
+# sent_id = invasion-1-8-p3-s1
+# text = Cette classe, qui n’apparaît dans les textes de lois qu’aux derniers siècles de l’Empire, mais qui était peut-être beaucoup plus ancienne, comprenait des éléments très divers.
+1	Cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+2	classe	classe	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+5	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+6	apparaît	apparaître	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	dans	dans	ADP	_	_	_	_	_	_
+8	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	textes	texte	NOUN	_	Number=Plur	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	lois	loi	NOUN	_	Number=Plur	_	_	_	_
+12	qu’	que	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+13-14	aux	_	_	_	_	_	_	_	_
+13	à	à	ADP	_	_	_	_	_	_
+14	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+15	derniers	dernier	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+16	siècles	siècle	NOUN	_	Number=Plur	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+19	Empire	empire	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	mais	mais	CCONJ	_	_	_	_	_	_
+22	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+23	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+24	peut-être	peut-être	ADV	_	_	_	_	_	_
+25	beaucoup	beaucoup	ADV	_	_	_	_	_	_
+26	plus	plus	ADV	_	_	_	_	_	_
+27	ancienne	ancien	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	_	_	_	_	_	_
+29	comprenait	comprendre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+30-31	des	_	_	_	_	_	_	_	_
+30	de	de	ADP	_	_	_	_	_	_
+31	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+32	éléments	élément	NOUN	_	Number=Plur	_	_	_	_
+33	très	très	ADV	_	_	_	_	_	_
+34	divers	divers	ADJ	_	Gender=Masc	_	_	_	SpaceAfter=No
+35	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 3
+# sent_id = invasion-1-8-p3-s2
+# text = On y distinguait :
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+3	distinguait	distinguer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	:	:	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-1-8
+# par = 4
+# sent_id = invasion-1-8-p4-s1
+# text = 1° Les hommes que les lois romaines appelaient censiti et adscriptitii.
+1	1	1	NUM	_	_	_	_	_	SpaceAfter=No
+2	°	°	SYM	_	ExtPos=NOUN|Number=Plur	_	_	_	_
+3	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+4	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+5	que	que	PRON	_	PronType=Rel	_	_	_	_
+6	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	lois	loi	NOUN	_	Number=Plur	_	_	_	_
+8	romaines	romain	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+9	appelaient	appeler	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+10	censiti	censiti	X	_	Foreign=Yes	_	_	_	_
+11	et	et	CCONJ	_	_	_	_	_	_
+12	adscriptitii	adscriptitii	X	_	Foreign=Yes	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 4
+# sent_id = invasion-1-8-p4-s2
+# text = Ils étaient encore très rapprochés de la condition servile et n’étaient même légalement que des esclaves ; seulement leur inscription sur les registres du cens comme faisant partie du domaine les rendait désormais inséparables de la terre ;
+1	Ils	eux	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	encore	encore	ADV	_	_	_	_	_	_
+4	très	très	ADV	_	_	_	_	_	_
+5	rapprochés	rapprocher	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	condition	condition	NOUN	_	Number=Sing	_	_	_	_
+9	servile	servil	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+10	et	et	CCONJ	_	_	_	_	_	_
+11	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+12	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+13	même	même	ADV	_	_	_	_	_	_
+14	légalement	légalement	ADV	_	_	_	_	_	_
+15	que	que	ADV	_	Polarity=Neg	_	_	_	_
+16-17	des	_	_	_	_	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+18	esclaves	esclave	NOUN	_	Number=Plur	_	_	_	_
+19	;	;	PUNCT	_	_	_	_	_	_
+20	seulement	seulement	ADV	_	_	_	_	_	_
+21	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+22	inscription	inscription	NOUN	_	Number=Sing	_	_	_	_
+23	sur	sur	ADP	_	_	_	_	_	_
+24	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+25	registres	registre	NOUN	_	Number=Plur	_	_	_	_
+26-27	du	_	_	_	_	_	_	_	_
+26	de	de	ADP	_	_	_	_	_	_
+27	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+28	cens	cens	NOUN	_	_	_	_	_	_
+29	comme	comme	SCONJ	_	_	_	_	_	_
+30	faisant	faire	VERB	_	VerbForm=Part	_	_	_	_
+31	partie	partie	NOUN	_	Number=Sing	_	_	_	_
+32-33	du	_	_	_	_	_	_	_	_
+32	de	de	ADP	_	_	_	_	_	_
+33	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+34	domaine	domaine	NOUN	_	Number=Sing	_	_	_	_
+35	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+36	rendait	rendre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+37	désormais	désormais	ADV	_	_	_	_	_	_
+38	inséparables	inséparable	ADJ	_	Number=Plur	_	_	_	_
+39	de	de	ADP	_	_	_	_	_	_
+40	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+41	terre	terre	NOUN	_	Number=Sing	_	_	_	_
+42	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 4
+# sent_id = invasion-1-8-p4-s3
+# text = ils y vivaient de père en fils.
+1	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+3	vivaient	vivre	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	père	père	NOUN	_	Number=Sing	_	_	_	_
+6	en	en	ADP	_	_	_	_	_	_
+7	fils	fils	NOUN	_	_	_	_	_	SpaceAfter=No
+8	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-1-8
+# par = 5
+# sent_id = invasion-1-8-p5-s1
+# text = 2° Les affranchis.
+1	2°	2°	NUM	_	_	_	_	_	_
+2	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	affranchis	affranchi	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+4	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 5
+# sent_id = invasion-1-8-p5-s2
+# text = C’étaient d’anciens esclaves qui, en vertu de l’acte même d’affranchissement, avaient le droit et le devoir de cultiver un lot de terre dont ils partageaient les profits avec l’ancien maître.
+1	C’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+2	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	d’	un	DET	_	Definite=Ind|Number=Plur|PronType=Art	_	_	_	SpaceAfter=No
+4	anciens	ancien	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+5	esclaves	esclave	NOUN	_	Number=Plur	_	_	_	_
+6	qui	qui	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	en	en	ADP	_	_	_	_	_	_
+9	vertu	vertu	NOUN	_	Number=Sing	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+12	acte	acte	NOUN	_	Number=Sing	_	_	_	_
+13	même	même	ADV	_	_	_	_	_	_
+14	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+15	affranchissement	affranchissement	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	avaient	avoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+18	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+19	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+20	et	et	CCONJ	_	_	_	_	_	_
+21	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+22	devoir	devoir	NOUN	_	Number=Sing	_	_	_	_
+23	de	de	ADP	_	_	_	_	_	_
+24	cultiver	cultiver	VERB	_	VerbForm=Inf	_	_	_	_
+25	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+26	lot	lot	NOUN	_	Number=Sing	_	_	_	_
+27	de	de	ADP	_	_	_	_	_	_
+28	terre	terre	NOUN	_	Number=Sing	_	_	_	_
+29	dont	dont	PRON	_	PronType=Rel	_	_	_	_
+30	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+31	partageaient	partager	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+32	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+33	profits	profit	NOUN	_	Number=Plur	_	_	_	_
+34	avec	avec	ADP	_	_	_	_	_	_
+35	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+36	ancien	ancien	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+37	maître	maître	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+38	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-1-8
+# par = 6
+# sent_id = invasion-1-8-p6-s1
+# text = A leur mort, s’ils laissaient des enfants, il était naturel et presque inévitable que ceux-ci vécussent sur la même terre et qu’ils en eussent la jouissance aux mêmes conditions.
+1	A	à	ADP	_	_	_	_	_	_
+2	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+3	mort	mort	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	s’	si	SCONJ	_	_	_	_	_	SpaceAfter=No
+6	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+7	laissaient	laisser	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+8-9	des	_	_	_	_	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	enfants	enfant	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+13	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+14	naturel	naturel	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+15	et	et	CCONJ	_	_	_	_	_	_
+16	presque	presque	ADV	_	_	_	_	_	_
+17	inévitable	inévitable	ADJ	_	Number=Sing	_	_	_	_
+18	que	que	SCONJ	_	_	_	_	_	_
+19	ceux-ci	celui-ci	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Dem	_	_	_	_
+20	vécussent	vécusser	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+21	sur	sur	ADP	_	_	_	_	_	_
+22	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+23	même	même	ADJ	_	Number=Sing	_	_	_	_
+24	terre	terre	NOUN	_	Number=Sing	_	_	_	_
+25	et	et	CCONJ	_	_	_	_	_	_
+26	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+27	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+28	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+29	eussent	avoir	VERB	_	Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+30	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+31	jouissance	jouissance	NOUN	_	Number=Sing	_	_	_	_
+32-33	aux	_	_	_	_	_	_	_	_
+32	à	à	ADP	_	_	_	_	_	_
+33	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+34	mêmes	même	ADJ	_	Number=Plur	_	_	_	_
+35	conditions	condition	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+36	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 6
+# sent_id = invasion-1-8-p6-s2
+# text = Ainsi, de génération en génération, les fils se succédaient sur ce champ, le labouraient, récoltaient les fruits, et payaient une redevance aux fils de l’ancien maître vis-à-vis desquels ils étaient héréditairement dans la situation d’affranchis.
+1	Ainsi	ainsi	ADV	_	_	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	génération	génération	NOUN	_	Number=Sing	_	_	_	_
+5	en	en	ADP	_	_	_	_	_	_
+6	génération	génération	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	fils	fils	NOUN	_	_	_	_	_	_
+10	se	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+11	succédaient	succéder	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+12	sur	sur	ADP	_	_	_	_	_	_
+13	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+14	champ	champ	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	le	lui	PRON	_	Case=Acc|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+17	labouraient	labourer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	récoltaient	récolter	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+20	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+21	fruits	fruit	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	et	et	CCONJ	_	_	_	_	_	_
+24	payaient	payer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+25	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+26	redevance	redevance	NOUN	_	Number=Sing	_	_	_	_
+27-28	aux	_	_	_	_	_	_	_	_
+27	à	à	ADP	_	_	_	_	_	_
+28	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+29	fils	fils	NOUN	_	_	_	_	_	_
+30	de	de	ADP	_	_	_	_	_	_
+31	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+32	ancien	ancien	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+33	maître	maître	NOUN	_	Number=Sing	_	_	_	_
+34	vis-à-vis	vis-à-vis	ADV	_	_	_	_	_	_
+35	desquels	de.lequel	PRON	_	Gender=Masc|Number=Plur|PronType=Rel	_	_	_	_
+36	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+37	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+38	héréditairement	héréditairement	ADV	_	_	_	_	_	_
+39	dans	dans	ADP	_	_	_	_	_	_
+40	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+41	situation	situation	NOUN	_	Number=Sing	_	_	_	_
+42	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+43	affranchis	affranchi	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+44	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-1-8
+# par = 7
+# sent_id = invasion-1-8-p7-s1
+# text = 3° Les inquilini.
+1	3°	3°	NUM	_	_	_	_	_	_
+2	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	inquilini	inquilini	NOUN	_	Number=Sing|Typo=Yes	_	_	_	SpaceAfter=No
+4	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 7
+# sent_id = invasion-1-8-p7-s2
+# text = C’étaient des hommes qui n’avaient jamais été esclaves, mais qui, ne possédant pas de terre, étaient venus s’établir sur le domaine d’autrui et y avaient obtenu une sorte de location pour laquelle ils devaient payer une redevance annuelle.
+1	C’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+2	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3-4	des	_	_	_	_	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+6	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+7	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+8	avaient	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+9	jamais	jamais	ADV	_	Polarity=Neg	_	_	_	_
+10	été	être	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+11	esclaves	esclave	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	mais	mais	CCONJ	_	_	_	_	_	_
+14	qui	qui	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+17	possédant	posséder	VERB	_	VerbForm=Part	_	_	_	_
+18	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+19	de	un	DET	_	Definite=Ind|Number=Sing|PronType=Art	_	_	_	_
+20	terre	terre	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+23	venus	venir	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	_
+24	s’	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+25	établir	établir	VERB	_	VerbForm=Inf	_	_	_	_
+26	sur	sur	ADP	_	_	_	_	_	_
+27	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+28	domaine	domaine	NOUN	_	Number=Sing	_	_	_	_
+29	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+30	autrui	autrui	PRON	_	Number=Sing|Person=3|PronType=Ind	_	_	_	_
+31	et	et	CCONJ	_	_	_	_	_	_
+32	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+33	avaient	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+34	obtenu	obtenir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+35	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+36	sorte	sorte	NOUN	_	Number=Sing	_	_	_	_
+37	de	de	ADP	_	_	_	_	_	_
+38	location	location	NOUN	_	Number=Sing	_	_	_	_
+39	pour	pour	ADP	_	_	_	_	_	_
+40	laquelle	lequel	PRON	_	Gender=Fem|Number=Sing|PronType=Rel	_	_	_	_
+41	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+42	devaient	devoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+43	payer	payer	VERB	_	VerbForm=Inf	_	_	_	_
+44	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+45	redevance	redevance	NOUN	_	Number=Sing	_	_	_	_
+46	annuelle	annuel	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+47	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-1-8
+# par = 8
+# sent_id = invasion-1-8-p8-s1
+# text = 4° Les anciens coloni.
+1	4	4	NUM	_	_	_	_	_	SpaceAfter=No
+2	°	°	SYM	_	ExtPos=NOUN|Number=Plur	_	_	_	_
+3	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+4	anciens	ancien	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+5	coloni	coloni	NOUN	_	Number=Sing|Typo=Yes	_	_	_	SpaceAfter=No
+6	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 8
+# sent_id = invasion-1-8-p8-s2
+# text = Ce terme avait désigné, à l’origine, des fermiers libres.
+1	Ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+2	terme	terme	NOUN	_	Number=Sing	_	_	_	_
+3	avait	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	désigné	désigner	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	à	à	ADP	_	_	_	_	_	_
+7	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+8	origine	origine	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10-11	des	_	_	_	_	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	fermiers	fermier	NOUN	_	Number=Plur	_	_	_	_
+13	libres	libre	ADJ	_	Number=Plur	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 8
+# sent_id = invasion-1-8-p8-s3
+# text = Il était souvent arrivé que le fermage passât du père au fils et restât dans la même famille pendant une suite de générations.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	souvent	souvent	ADV	_	_	_	_	_	_
+4	arrivé	arriver	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+5	que	que	SCONJ	_	_	_	_	_	_
+6	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	fermage	fermage	NOUN	_	Number=Sing	_	_	_	_
+8	passât	passâr	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+9-10	du	_	_	_	_	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+11	père	père	NOUN	_	Number=Sing	_	_	_	_
+12-13	au	_	_	_	_	_	_	_	_
+12	à	à	ADP	_	_	_	_	_	_
+13	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+14	fils	fils	NOUN	_	_	_	_	_	_
+15	et	et	CCONJ	_	_	_	_	_	_
+16	restât	restâtir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+17	dans	dans	ADP	_	_	_	_	_	_
+18	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+19	même	même	ADJ	_	Number=Sing	_	_	_	_
+20	famille	famille	NOUN	_	Number=Sing	_	_	_	_
+21	pendant	pendant	ADP	_	_	_	_	_	_
+22	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+23	suite	suite	NOUN	_	Number=Sing	_	_	_	_
+24	de	de	ADP	_	_	_	_	_	_
+25	générations	génération	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 8
+# sent_id = invasion-1-8-p8-s4
+# text = Les anciens professaient que les meilleurs fermiers étaient ceux qui étaient nés sur le domaine et qui y étaient comme incorporés.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	anciens	ancien	NOUN	_	Number=Plur	_	_	_	_
+3	professaient	professer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	que	que	SCONJ	_	_	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	meilleurs	meilleur	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+7	fermiers	fermier	NOUN	_	Number=Plur	_	_	_	_
+8	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+9	ceux	celui	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Dem	_	_	_	_
+10	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+11	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+12	nés	naître	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	_
+13	sur	sur	ADP	_	_	_	_	_	_
+14	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+15	domaine	domaine	NOUN	_	Number=Sing	_	_	_	_
+16	et	et	CCONJ	_	_	_	_	_	_
+17	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+18	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+19	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+20	comme	comme	SCONJ	_	_	_	_	_	_
+21	incorporés	incorporer	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 8
+# sent_id = invasion-1-8-p8-s5
+# text = L’intérêt égal du fermier et du propriétaire les tenait unis ; aussi vit-on prévaloir l’usage des baux indéfinis et perpétuels ou de l’emphytéose.
+1	L’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+2	intérêt	intérêt	NOUN	_	Number=Sing	_	_	_	_
+3	égal	égal	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+4-5	du	_	_	_	_	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	fermier	fermier	NOUN	_	Number=Sing	_	_	_	_
+7	et	et	CCONJ	_	_	_	_	_	_
+8-9	du	_	_	_	_	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	propriétaire	propriétaire	NOUN	_	Number=Sing	_	_	_	_
+11	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+12	tenait	tenir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+13	unis	uni	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+14	;	;	PUNCT	_	_	_	_	_	_
+15	aussi	aussi	ADV	_	_	_	_	_	_
+16	vit	vivre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+17	-on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+18	prévaloir	prévaloir	VERB	_	VerbForm=Inf	_	_	_	_
+19	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+20	usage	usage	NOUN	_	Number=Sing	_	_	_	_
+21-22	des	_	_	_	_	_	_	_	_
+21	de	de	ADP	_	_	_	_	_	_
+22	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+23	baux	baux	NOUN	_	Number=Plur	_	_	_	_
+24	indéfinis	indéfini	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+25	et	et	CCONJ	_	_	_	_	_	_
+26	perpétuels	perpétuel	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+27	ou	ou	CCONJ	_	_	_	_	_	_
+28	de	de	ADP	_	ExtPos=DET	_	_	_	_
+29	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+30	emphytéose	emphytéose	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+31	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 8
+# sent_id = invasion-1-8-p8-s6
+# text = Un trait caractéristique de cette époque est que l’usage du bail temporaire alla peu à peu disparaissant.
+1	Un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	trait	trait	NOUN	_	Number=Sing	_	_	_	_
+3	caractéristique	caractéristique	ADJ	_	Number=Sing	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+6	époque	époque	NOUN	_	Number=Sing	_	_	_	_
+7	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	que	que	SCONJ	_	_	_	_	_	_
+9	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+10	usage	usage	NOUN	_	Number=Sing	_	_	_	_
+11-12	du	_	_	_	_	_	_	_	_
+11	de	de	ADP	_	_	_	_	_	_
+12	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	bail	bail	NOUN	_	Number=Sing	_	_	_	_
+14	temporaire	temporaire	ADJ	_	Number=Sing	_	_	_	_
+15	alla	aller	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+16	peu	peu	ADV	_	ExtPos=ADV	_	_	_	_
+17	à	à	ADP	_	_	_	_	_	_
+18	peu	peu	ADV	_	_	_	_	_	_
+19	disparaissant	disparaissant	VERB	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 8
+# sent_id = invasion-1-8-p8-s7
+# text = Les mœurs d’abord, les lois ensuite, le réprouvèrent.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	mœurs	mœur	NOUN	_	Number=Plur	_	_	_	_
+3	d’	de	ADP	_	ExtPos=ADV	_	_	_	SpaceAfter=No
+4	abord	abord	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	lois	loi	NOUN	_	Number=Plur	_	_	_	_
+8	ensuite	ensuite	ADV	_	_	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	le	lui	PRON	_	Case=Acc|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+11	réprouvèrent	réprouver	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 8
+# sent_id = invasion-1-8-p8-s8
+# text = On jugea sans doute, ainsi que le dit le législateur, que l’état de colon perpétuel était conforme en même temps à l’intérêt du propriétaire et à celui du cultivateur.
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	jugea	juger	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+3	sans	sans	ADP	_	ExtPos=ADV	_	_	_	_
+4	doute	doute	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	ainsi	ainsi	ADV	_	ExtPos=SCONJ	_	_	_	_
+7	que	que	SCONJ	_	_	_	_	_	_
+8	le	lui	PRON	_	Case=Acc|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+9	dit	dire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+11	législateur	législateur	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	que	que	SCONJ	_	_	_	_	_	_
+14	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+15	état	état	NOUN	_	Number=Sing	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	colon	colon	NOUN	_	Number=Sing	_	_	_	_
+18	perpétuel	perpétuel	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+19	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+20	conforme	conforme	ADJ	_	Number=Sing	_	_	_	_
+21	en	en	ADP	_	_	_	_	_	_
+22	même	même	ADJ	_	Number=Sing	_	_	_	_
+23	temps	temps	NOUN	_	_	_	_	_	_
+24	à	à	ADP	_	_	_	_	_	_
+25	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+26	intérêt	intérêt	NOUN	_	Number=Sing	_	_	_	_
+27-28	du	_	_	_	_	_	_	_	_
+27	de	de	ADP	_	_	_	_	_	_
+28	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+29	propriétaire	propriétaire	NOUN	_	Number=Sing	_	_	_	_
+30	et	et	CCONJ	_	_	_	_	_	_
+31	à	à	ADP	_	_	_	_	_	_
+32	celui	celui	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+33-34	du	_	_	_	_	_	_	_	_
+33	de	de	ADP	_	_	_	_	_	_
+34	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+35	cultivateur	cultivateur	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+36	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-1-8
+# par = 9
+# sent_id = invasion-1-8-p9-s1
+# text = 5°
+1	5	5	NUM	_	_	_	_	_	SpaceAfter=No
+2	°	°	SYM	_	ExtPos=NOUN|Number=Plur	_	_	_	_
+
+# unit = invasion-1-8
+# par = 9
+# sent_id = invasion-1-8-p9-s2
+# text = Il y avait encore une catégorie de colons qui avaient été autrefois propriétaires de leur petit champ et qui l’avaient vendu au grand propriétaire, leur voisin, pour un prix très faible, mais à la condition d’en être toujours de père en fils les fermiers.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+3	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	encore	encore	ADV	_	_	_	_	_	_
+5	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+6	catégorie	catégorie	NOUN	_	Number=Sing	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	colons	colon	NOUN	_	Number=Plur	_	_	_	_
+9	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+10	avaient	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+11	été	être	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+12	autrefois	autrefois	ADV	_	_	_	_	_	_
+13	propriétaires	propriétaire	NOUN	_	Number=Plur	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+16	petit	petit	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+17	champ	champ	NOUN	_	Number=Sing	_	_	_	_
+18	et	et	CCONJ	_	_	_	_	_	_
+19	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+20	l’	lui	PRON	_	Case=Acc|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+21	avaient	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+22	vendu	vendre	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+23-24	au	_	_	_	_	_	_	_	_
+23	à	à	ADP	_	_	_	_	_	_
+24	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+25	grand	grand	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+26	propriétaire	propriétaire	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	_	_	_	_	_	_
+28	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+29	voisin	voisin	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	_	_	_	_	_	_
+31	pour	pour	ADP	_	_	_	_	_	_
+32	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+33	prix	prix	NOUN	_	_	_	_	_	_
+34	très	très	ADV	_	_	_	_	_	_
+35	faible	faible	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+36	,	,	PUNCT	_	_	_	_	_	_
+37	mais	mais	CCONJ	_	_	_	_	_	_
+38	à	à	ADP	_	_	_	_	_	_
+39	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+40	condition	condition	NOUN	_	Number=Sing	_	_	_	_
+41	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+42	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+43	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+44	toujours	toujours	ADV	_	_	_	_	_	_
+45	de	de	ADP	_	_	_	_	_	_
+46	père	père	NOUN	_	Number=Sing	_	_	_	_
+47	en	en	ADP	_	_	_	_	_	_
+48	fils	fils	NOUN	_	_	_	_	_	_
+49	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+50	fermiers	fermier	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+51	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-1-8
+# par = 10
+# sent_id = invasion-1-8-p10-s1
+# text = 6°
+1	6°	6°	NUM	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 10
+# sent_id = invasion-1-8-p10-s2
+# text = Il y avait enfin des barbares de naissance.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+3	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	enfin	enfin	ADV	_	_	_	_	_	_
+5-6	des	_	_	_	_	_	_	_	_
+5	de	de	ADP	_	_	_	_	_	_
+6	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	barbares	barbare	NOUN	_	Number=Plur	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	naissance	naissance	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 10
+# sent_id = invasion-1-8-p10-s3
+# text = Pendant des guerres qui durèrent quatre siècles, il est avéré que l’Empire fit plus de captifs en Germanie que les Germains n’en firent dans l’Empire.
+1	Pendant	pendant	ADP	_	_	_	_	_	_
+2-3	des	_	_	_	_	_	_	_	_
+2	de	de	ADP	_	_	_	_	_	_
+3	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+4	guerres	guerre	NOUN	_	Number=Plur	_	_	_	_
+5	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+6	durèrent	durer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+7	quatre	quatre	NUM	_	_	_	_	_	_
+8	siècles	siècle	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+11	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	avéré	avérer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+13	que	que	SCONJ	_	_	_	_	_	_
+14	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+15	Empire	empire	NOUN	_	Number=Sing	_	_	_	_
+16	fit	faire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+17	plus	plus	ADV	_	ExtPos=PRON	_	_	_	_
+18	de	de	ADP	_	_	_	_	_	_
+19	captifs	captif	NOUN	_	Number=Plur	_	_	_	_
+20	en	en	ADP	_	_	_	_	_	_
+21	Germanie	Germanie	PROPN	_	_	_	_	_	_
+22	que	que	SCONJ	_	_	_	_	_	_
+23	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+24	Germains	germain	NOUN	_	Number=Plur	_	_	_	_
+25	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+26	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+27	firent	faire	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+28	dans	dans	ADP	_	_	_	_	_	_
+29	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+30	Empire	empire	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+31	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 10
+# sent_id = invasion-1-8-p10-s4
+# text = Ces captifs, qu’on amenait quelquefois par tribus entières, étaient répartis dans les provinces qui avaient besoin de bras ;
+1	Ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+2	captifs	captif	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+5	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+6	amenait	amener	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+7	quelquefois	quelquefois	ADV	_	_	_	_	_	_
+8	par	par	ADP	_	_	_	_	_	_
+9	tribus	tribu	NOUN	_	Number=Plur	_	_	_	_
+10	entières	entier	ADJ	_	Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+13	répartis	répartir	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+14	dans	dans	ADP	_	_	_	_	_	_
+15	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+16	provinces	province	NOUN	_	Number=Plur	_	_	_	_
+17	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+18	avaient	avoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+19	besoin	besoin	NOUN	_	Number=Sing	_	_	_	_
+20	de	de	ADP	_	_	_	_	_	_
+21	bras	bras	NOUN	_	_	_	_	_	_
+22	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 10
+# sent_id = invasion-1-8-p10-s5
+# text = on les distribuait aux propriétaires du sol, non à titre d’esclaves, mais à titre de colons.
+1	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+3	distribuait	distribuer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4-5	aux	_	_	_	_	_	_	_	_
+4	à	à	ADP	_	_	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	propriétaires	propriétaire	NOUN	_	Number=Plur	_	_	_	_
+7-8	du	_	_	_	_	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	sol	sol	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	non	non	ADV	_	Polarity=Neg	_	_	_	_
+12	à	à	ADP	_	_	_	_	_	_
+13	titre	titre	NOUN	_	Number=Sing	_	_	_	_
+14	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+15	esclaves	esclave	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	mais	mais	CCONJ	_	_	_	_	_	_
+18	à	à	ADP	_	_	_	_	_	_
+19	titre	titre	NOUN	_	Number=Sing	_	_	_	_
+20	de	de	ADP	_	_	_	_	_	_
+21	colons	colon	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 10
+# sent_id = invasion-1-8-p10-s6
+# text = Chacun d’eux était assigné à un champ, et il était inscrit sur les registres de l’État comme attaché à ce champ pour toujours.
+1	Chacun	chacun	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+3	eux	eux	PRON	_	Emph=Yes|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+4	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	assigné	assigner	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+6	à	à	ADP	_	_	_	_	_	_
+7	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	champ	champ	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	et	et	CCONJ	_	_	_	_	_	_
+11	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+12	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+13	inscrit	inscrire	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+14	sur	sur	ADP	_	_	_	_	_	_
+15	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+16	registres	registre	NOUN	_	Number=Plur	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+19	État	État	NOUN	_	Number=Sing	_	_	_	_
+20	comme	comme	SCONJ	_	_	_	_	_	_
+21	attaché	attacher	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+22	à	à	ADP	_	_	_	_	_	_
+23	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+24	champ	champ	NOUN	_	Number=Sing	_	_	_	_
+25	pour	pour	ADP	_	ExtPos=ADV	_	_	_	_
+26	toujours	toujours	ADV	_	_	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-1-8
+# par = 11
+# sent_id = invasion-1-8-p11-s1
+# text = Quelque diverse que fût l’origine de tous ces hommes dont nous venons de distinguer les catégories, leur situation légale était à peu près la même.
+1	Quelque	quelque	DET	_	Number=Sing|PronType=Ind	_	_	_	_
+2	diverse	diverse	ADJ	_	Number=Sing	_	_	_	_
+3	que	que	SCONJ	_	_	_	_	_	_
+4	fût	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+5	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+6	origine	origine	NOUN	_	Number=Sing	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	tous	tout	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+9	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+10	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+11	dont	dont	PRON	_	PronType=Rel	_	_	_	_
+12	nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+13	venons	venir	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	distinguer	distinguer	VERB	_	VerbForm=Inf	_	_	_	_
+16	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+17	catégories	catégorie	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+20	situation	situation	NOUN	_	Number=Sing	_	_	_	_
+21	légale	légal	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+22	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+23	à	à	ADP	_	ExtPos=ADV	_	_	_	_
+24	peu	peu	ADV	_	_	_	_	_	_
+25	près	près	ADV	_	_	_	_	_	_
+26	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+27	même	même	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+28	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 11
+# sent_id = invasion-1-8-p11-s2
+# text = Nous pouvons, laissant de côté les différences légères qui les séparaient, les ranger dans une même classe et les appeler tous du même nom de colons.
+1	Nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	pouvons	pouvoir	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	laissant	laisser	VERB	_	VerbForm=Part	_	_	_	_
+5	de	de	ADP	_	_	_	_	_	_
+6	côté	côté	NOUN	_	Number=Sing	_	_	_	_
+7	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+8	différences	différence	NOUN	_	Number=Plur	_	_	_	_
+9	légères	léger	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+10	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+11	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+12	séparaient	séparer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+15	ranger	ranger	VERB	_	VerbForm=Inf	_	_	_	_
+16	dans	dans	ADP	_	_	_	_	_	_
+17	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+18	même	même	ADJ	_	Number=Sing	_	_	_	_
+19	classe	classe	NOUN	_	Number=Sing	_	_	_	_
+20	et	et	CCONJ	_	_	_	_	_	_
+21	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+22	appeler	appeler	VERB	_	VerbForm=Inf	_	_	_	_
+23	tous	tout	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Ind	_	_	_	_
+24-25	du	_	_	_	_	_	_	_	_
+24	de	de	ADP	_	_	_	_	_	_
+25	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+26	même	même	ADJ	_	Number=Sing	_	_	_	_
+27	nom	nom	NOUN	_	Number=Sing	_	_	_	_
+28	de	de	ADP	_	_	_	_	_	_
+29	colons	colon	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-1-8
+# par = 12
+# sent_id = invasion-1-8-p12-s1
+# text = Ils différaient absolument des esclaves ; la loi ne les confondait jamais avec eux.
+1	Ils	eux	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	différaient	différer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	absolument	absolument	ADV	_	_	_	_	_	_
+4-5	des	_	_	_	_	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	esclaves	esclave	NOUN	_	Number=Plur	_	_	_	_
+7	;	;	PUNCT	_	_	_	_	_	_
+8	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	loi	loi	NOUN	_	Number=Sing	_	_	_	_
+10	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+11	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+12	confondait	confondre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+13	jamais	jamais	ADV	_	Polarity=Neg	_	_	_	_
+14	avec	avec	ADP	_	_	_	_	_	_
+15	eux	eux	PRON	_	Emph=Yes|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 12
+# sent_id = invasion-1-8-p12-s2
+# text = Elle les appelait formellement des hommes libres, ingenui.
+1	Elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+3	appelait	appeler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	formellement	formellement	ADV	_	_	_	_	_	_
+5-6	des	_	_	_	_	_	_	_	_
+5	de	de	ADP	_	_	_	_	_	_
+6	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+8	libres	libre	ADJ	_	Number=Plur	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	ingenui	ingenui	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-1-8
+# par = 13
+# sent_id = invasion-1-8-p13-s1
+# text = La qualification de serfs de la glèbe ne leur fut jamais donnée et elle ne leur convenait en aucune façon.
+1	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	qualification	qualification	NOUN	_	Number=Sing	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	serfs	serf	NOUN	_	Number=Plur	_	_	_	_
+5	de	de	ADP	_	_	_	_	_	_
+6	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	glèbe	glèbe	NOUN	_	Number=Sing	_	_	_	_
+8	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+9	leur	eux	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+10	fut	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+11	jamais	jamais	ADV	_	Polarity=Neg	_	_	_	_
+12	donnée	donner	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+13	et	et	CCONJ	_	_	_	_	_	_
+14	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+15	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+16	leur	eux	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+17	convenait	convenir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+18	en	en	ADP	_	_	_	_	_	_
+19	aucune	aucun	DET	_	Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+20	façon	façon	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 13
+# sent_id = invasion-1-8-p13-s2
+# text = Ils jouissaient des droits civils ; leur mariage était légalement reconnu ;
+1	Ils	eux	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	jouissaient	jouir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3-4	des	_	_	_	_	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	droits	droit	NOUN	_	Number=Plur	_	_	_	_
+6	civils	civil	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+7	;	;	PUNCT	_	_	_	_	_	_
+8	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+9	mariage	mariage	NOUN	_	Number=Sing	_	_	_	_
+10	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+11	légalement	légalement	ADV	_	_	_	_	_	_
+12	reconnu	reconnaître	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+13	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 13
+# sent_id = invasion-1-8-p13-s3
+# text = ils héritaient de leur père et leurs fils héritaient d’eux.
+1	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	héritaient	hériter	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+5	père	père	NOUN	_	Number=Sing	_	_	_	_
+6	et	et	CCONJ	_	_	_	_	_	_
+7	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+8	fils	fils	NOUN	_	_	_	_	_	_
+9	héritaient	hériter	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+10	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+11	eux	eux	PRON	_	Emph=Yes|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 13
+# sent_id = invasion-1-8-p13-s4
+# text = Ils pouvaient paraître en justice et intenter un procès.
+1	Ils	eux	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	pouvaient	pouvoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	paraître	paraître	VERB	_	VerbForm=Inf	_	_	_	_
+4	en	en	ADP	_	_	_	_	_	_
+5	justice	justice	NOUN	_	Number=Sing	_	_	_	_
+6	et	et	CCONJ	_	_	_	_	_	_
+7	intenter	intenter	VERB	_	VerbForm=Inf	_	_	_	_
+8	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	procès	procès	NOUN	_	_	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-1-8
+# par = 14
+# sent_id = invasion-1-8-p14-s1
+# text = Ce qui caractérise véritablement leur situation, c’est que le sol qu’ils cultivaient ne leur appartenait pas.
+1	Ce	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+2	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+3	caractérise	caractériser	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	véritablement	véritablement	ADV	_	_	_	_	_	_
+5	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+6	situation	situation	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+9	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	que	que	SCONJ	_	_	_	_	_	_
+11	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+12	sol	sol	NOUN	_	Number=Sing	_	_	_	_
+13	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+14	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+15	cultivaient	cultiver	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+16	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+17	leur	eux	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+18	appartenait	appartenir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+19	pas	pas	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 14
+# sent_id = invasion-1-8-p14-s2
+# text = Ils n’avaient donc aucun des droits qui sont inhérents à la propriété.
+1	Ils	eux	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+3	avaient	avoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	donc	donc	ADV	_	_	_	_	_	_
+5	aucun	aucun	PRON	_	Gender=Masc|Number=Sing|PronType=Neg	_	_	_	_
+6-7	des	_	_	_	_	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+8	droits	droit	NOUN	_	Number=Plur	_	_	_	_
+9	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+10	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	inhérents	inhérent	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+12	à	à	ADP	_	_	_	_	_	_
+13	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	propriété	propriété	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 14
+# sent_id = invasion-1-8-p14-s3
+# text = Ils ne pouvaient ni vendre leur champ ni le léguer.
+1	Ils	eux	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+3	pouvaient	pouvoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	ni	ni	CCONJ	_	_	_	_	_	_
+5	vendre	vendre	VERB	_	VerbForm=Inf	_	_	_	_
+6	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+7	champ	champ	NOUN	_	Number=Sing	_	_	_	_
+8	ni	ni	CCONJ	_	_	_	_	_	_
+9	le	lui	PRON	_	Case=Acc|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+10	léguer	léguer	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 14
+# sent_id = invasion-1-8-p14-s4
+# text = Ils en payaient une redevance annuelle, soit en fruits, soit en argent.
+1	Ils	eux	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+3	payaient	payer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	redevance	redevance	NOUN	_	Number=Sing	_	_	_	_
+6	annuelle	annuel	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	soit	soit	CCONJ	_	_	_	_	_	_
+9	en	en	ADP	_	_	_	_	_	_
+10	fruits	fruit	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	soit	soit	CCONJ	_	_	_	_	_	_
+13	en	en	ADP	_	_	_	_	_	_
+14	argent	argent	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 14
+# sent_id = invasion-1-8-p14-s5
+# text = La redevance s’appelait ordinairement tributum, et l’on donnait le nom de tributaires à ceux qui la payaient.
+1	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	redevance	redevance	NOUN	_	Number=Sing	_	_	_	_
+3	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+4	appelait	appeler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	ordinairement	ordinairement	ADV	_	_	_	_	_	_
+6	tributum	tributum	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	et	et	CCONJ	_	_	_	_	_	_
+9	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+10	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+11	donnait	donner	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+12	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	nom	nom	NOUN	_	Number=Sing	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	tributaires	tributaire	NOUN	_	Number=Plur	_	_	_	_
+16	à	à	ADP	_	_	_	_	_	_
+17	ceux	celui	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Dem	_	_	_	_
+18	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+19	la	lui	PRON	_	Case=Acc|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+20	payaient	payer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 14
+# sent_id = invasion-1-8-p14-s6
+# text = Ce nom figure dans les lois romaines du IVe siècle et dans les lois germaniques du VIe siècle pour désigner la même classe d’hommes.
+1	Ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+2	nom	nom	NOUN	_	Number=Sing	_	_	_	_
+3	figure	figurer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	dans	dans	ADP	_	_	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	lois	loi	NOUN	_	Number=Plur	_	_	_	_
+7	romaines	romain	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+8-9	du	_	_	_	_	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	IVe	IVe	ADJ	_	Gender=Masc|Number=Sing|NumType=Ord	_	_	_	_
+11	siècle	siècle	NOUN	_	Number=Sing	_	_	_	_
+12	et	et	CCONJ	_	_	_	_	_	_
+13	dans	dans	ADP	_	_	_	_	_	_
+14	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+15	lois	loi	NOUN	_	Number=Plur	_	_	_	_
+16	germaniques	germanique	ADJ	_	Number=Plur	_	_	_	_
+17-18	du	_	_	_	_	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+19	VIe	VIe	ADJ	_	Gender=Masc|Number=Sing|NumType=Ord	_	_	_	_
+20	siècle	siècle	NOUN	_	Number=Sing	_	_	_	_
+21	pour	pour	ADP	_	_	_	_	_	_
+22	désigner	désigner	VERB	_	VerbForm=Inf	_	_	_	_
+23	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+24	même	même	ADJ	_	Number=Sing	_	_	_	_
+25	classe	classe	NOUN	_	Number=Sing	_	_	_	_
+26	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+27	hommes	homme	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+28	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-1-8
+# par = 15
+# sent_id = invasion-1-8-p15-s1
+# text = Les colons avaient donc quelque ressemblance avec les fermiers des sociétés modernes ; mais ils en différaient en deux points.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	colons	colon	NOUN	_	Number=Plur	_	_	_	_
+3	avaient	avoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	donc	donc	ADV	_	_	_	_	_	_
+5	quelque	quelque	DET	_	Number=Sing|PronType=Ind	_	_	_	_
+6	ressemblance	ressemblance	NOUN	_	Number=Sing	_	_	_	_
+7	avec	avec	ADP	_	_	_	_	_	_
+8	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	fermiers	fermier	NOUN	_	Number=Plur	_	_	_	_
+10-11	des	_	_	_	_	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	sociétés	société	NOUN	_	Number=Plur	_	_	_	_
+13	modernes	moderne	ADJ	_	Number=Plur	_	_	_	_
+14	;	;	PUNCT	_	_	_	_	_	_
+15	mais	mais	CCONJ	_	_	_	_	_	_
+16	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+17	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+18	différaient	différer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+19	en	en	ADP	_	_	_	_	_	_
+20	deux	deux	NUM	_	_	_	_	_	_
+21	points	point	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 15
+# sent_id = invasion-1-8-p15-s2
+# text = On ne pouvait jamais les chasser de la terre qu’ils occupaient, et ils n’avaient pas non plus le droit de la quitter.
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+3	pouvait	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	jamais	jamais	ADV	_	Polarity=Neg	_	_	_	_
+5	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+6	chasser	chasser	VERB	_	VerbForm=Inf	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	terre	terre	NOUN	_	Number=Sing	_	_	_	_
+10	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+11	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+12	occupaient	occuper	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	et	et	CCONJ	_	_	_	_	_	_
+15	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+16	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+17	avaient	avoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+18	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+19	non	non	ADV	_	ExtPos=ADV|Polarity=Neg	_	_	_	_
+20	plus	plus	ADV	_	Polarity=Neg	_	_	_	_
+21	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+22	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+23	de	de	ADP	_	_	_	_	_	_
+24	la	lui	PRON	_	Case=Acc|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+25	quitter	quitter	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 15
+# sent_id = invasion-1-8-p15-s3
+# text = Ils étaient attachés pour toute la vie au champ sur lequel ils étaient nés.
+1	Ils	eux	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	attachés	attacher	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+4	pour	pour	ADP	_	_	_	_	_	_
+5	toute	tout	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+6	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	vie	vie	NOUN	_	Number=Sing	_	_	_	_
+8-9	au	_	_	_	_	_	_	_	_
+8	à	à	ADP	_	_	_	_	_	_
+9	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	champ	champ	NOUN	_	Number=Sing	_	_	_	_
+11	sur	sur	ADP	_	_	_	_	_	_
+12	lequel	lequel	PRON	_	Gender=Masc|Number=Sing|PronType=Rel	_	_	_	_
+13	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+14	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+15	nés	naître	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-1-8
+# par = 16
+# sent_id = invasion-1-8-p16-s1
+# text = Ni leur volonté ni celle du propriétaire ne pouvait les en séparer.
+1	Ni	ni	CCONJ	_	_	_	_	_	_
+2	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+3	volonté	volonté	NOUN	_	Number=Sing	_	_	_	_
+4	ni	ni	CCONJ	_	_	_	_	_	_
+5	celle	celui	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+6-7	du	_	_	_	_	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	propriétaire	propriétaire	NOUN	_	Number=Sing	_	_	_	_
+9	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+10	pouvait	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+11	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+12	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+13	séparer	séparer	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 16
+# sent_id = invasion-1-8-p16-s2
+# text = Le propriétaire vendait-il son champ, il vendait en même temps les colons ;
+1	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	propriétaire	propriétaire	NOUN	_	Number=Sing	_	_	_	_
+3	vendait	vendre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+4	-il	lui	PRON	_	Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+5	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+6	champ	champ	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+9	vendait	vendre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+10	en	en	ADP	_	_	_	_	_	_
+11	même	même	ADJ	_	Number=Sing	_	_	_	_
+12	temps	temps	NOUN	_	_	_	_	_	_
+13	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+14	colons	colon	NOUN	_	Number=Plur	_	_	_	_
+15	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 16
+# sent_id = invasion-1-8-p16-s3
+# text = s’il vendait ses colons, c’est qu’il vendait en même temps sa terre.
+1	s’	si	SCONJ	_	_	_	_	_	SpaceAfter=No
+2	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	vendait	vendre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+5	colons	colon	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+8	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+10	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+11	vendait	vendre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+12	en	en	ADP	_	_	_	_	_	_
+13	même	même	ADJ	_	Number=Sing	_	_	_	_
+14	temps	temps	NOUN	_	_	_	_	_	_
+15	sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+16	terre	terre	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 16
+# sent_id = invasion-1-8-p16-s4
+# text = Les fils prenaient sur ce champ la place du père mort, héritant à la fois de la jouissance du sol et de l’obligation de le cultiver.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	fils	fils	NOUN	_	_	_	_	_	_
+3	prenaient	prendre	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	sur	sur	ADP	_	_	_	_	_	_
+5	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+6	champ	champ	NOUN	_	Number=Sing	_	_	_	_
+7	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	place	place	NOUN	_	Number=Sing	_	_	_	_
+9-10	du	_	_	_	_	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+11	père	père	NOUN	_	Number=Sing	_	_	_	_
+12	mort	mort	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	héritant	hériter	VERB	_	VerbForm=Part	_	_	_	_
+15	à	à	ADP	_	ExtPos=ADV	_	_	_	_
+16	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+17	fois	fois	NOUN	_	_	_	_	_	_
+18	de	de	ADP	_	_	_	_	_	_
+19	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+20	jouissance	jouissance	NOUN	_	Number=Sing	_	_	_	_
+21-22	du	_	_	_	_	_	_	_	_
+21	de	de	ADP	_	_	_	_	_	_
+22	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+23	sol	sol	NOUN	_	Number=Sing	_	_	_	_
+24	et	et	CCONJ	_	_	_	_	_	_
+25	de	de	ADP	_	_	_	_	_	_
+26	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+27	obligation	obligation	NOUN	_	Number=Sing	_	_	_	_
+28	de	de	ADP	_	_	_	_	_	_
+29	le	lui	PRON	_	Case=Acc|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+30	cultiver	cultiver	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+31	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 16
+# sent_id = invasion-1-8-p16-s5
+# text = La redevance, d’ailleurs, était fixée pour toujours et ne devait pas être augmentée.
+1	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	redevance	redevance	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	d’	de	ADP	_	ExtPos=ADV	_	_	_	SpaceAfter=No
+5	ailleurs	ailleurs	ADV	_	_	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+8	fixée	fixer	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+9	pour	pour	ADP	_	ExtPos=ADV	_	_	_	_
+10	toujours	toujours	ADV	_	_	_	_	_	_
+11	et	et	CCONJ	_	_	_	_	_	_
+12	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+13	devait	devoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+14	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+15	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+16	augmentée	augmenter	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-1-8
+# par = 17
+# sent_id = invasion-1-8-p17-s1
+# text = Il est difficile d’apprécier si, dans cette singulière situation, les avantages l’emportaient sur les inconvénients.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	difficile	difficile	ADJ	_	Number=Sing	_	_	_	_
+4	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+5	apprécier	apprécier	VERB	_	VerbForm=Inf	_	_	_	_
+6	si	si	SCONJ	_	_	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	dans	dans	ADP	_	_	_	_	_	_
+9	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+10	singulière	singulier	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+11	situation	situation	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+14	avantages	avantage	NOUN	_	Number=Plur	_	_	_	_
+15	l’	lui	PRON	_	Case=Acc|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+16	emportaient	emporter	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+17	sur	sur	ADP	_	_	_	_	_	_
+18	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+19	inconvénients	inconvénient	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 17
+# sent_id = invasion-1-8-p17-s2
+# text = Les lois impériales assuraient au colon, contre le propriétaire, la jouissance perpétuelle du sol et l’invariabilité de la redevance.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	lois	loi	NOUN	_	Number=Plur	_	_	_	_
+3	impériales	impérial	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+4	assuraient	assurer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5-6	au	_	_	_	_	_	_	_	_
+5	à	à	ADP	_	_	_	_	_	_
+6	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	colon	colon	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	contre	contre	ADP	_	_	_	_	_	_
+10	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+11	propriétaire	propriétaire	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	jouissance	jouissance	NOUN	_	Number=Sing	_	_	_	_
+15	perpétuelle	perpétuel	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+16-17	du	_	_	_	_	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+18	sol	sol	NOUN	_	Number=Sing	_	_	_	_
+19	et	et	CCONJ	_	_	_	_	_	_
+20	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+21	invariabilité	invariabilité	NOUN	_	Number=Sing	_	_	_	_
+22	de	de	ADP	_	_	_	_	_	_
+23	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+24	redevance	redevance	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 17
+# sent_id = invasion-1-8-p17-s3
+# text = Comme compensation, elles assuraient au propriétaire la présence perpétuelle du colon.
+1	Comme	comme	ADP	_	_	_	_	_	_
+2	compensation	compensation	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	elles	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+5	assuraient	assurer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+6-7	au	_	_	_	_	_	_	_	_
+6	à	à	ADP	_	_	_	_	_	_
+7	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	propriétaire	propriétaire	NOUN	_	Number=Sing	_	_	_	_
+9	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+10	présence	présence	NOUN	_	Number=Sing	_	_	_	_
+11	perpétuelle	perpétuel	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+12-13	du	_	_	_	_	_	_	_	_
+12	de	de	ADP	_	_	_	_	_	_
+13	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+14	colon	colon	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 17
+# sent_id = invasion-1-8-p17-s4
+# text = Elles unissaient cet homme au sol par un lien indissoluble.
+1	Elles	eux	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	unissaient	unisser	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	cet	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+4	homme	homme	NOUN	_	Number=Sing	_	_	_	_
+5-6	au	_	_	_	_	_	_	_	_
+5	à	à	ADP	_	_	_	_	_	_
+6	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	sol	sol	NOUN	_	Number=Sing	_	_	_	_
+8	par	par	ADP	_	_	_	_	_	_
+9	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	lien	lien	NOUN	_	Number=Sing	_	_	_	_
+11	indissoluble	indissoluble	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 17
+# sent_id = invasion-1-8-p17-s5
+# text = Elles lui interdisaient de s’éloigner un seul moment.
+1	Elles	eux	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	lui	lui	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	interdisaient	interdire	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	s’	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+6	éloigner	éloigner	VERB	_	VerbForm=Inf	_	_	_	_
+7	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	seul	seul	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+9	moment	moment	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 17
+# sent_id = invasion-1-8-p17-s6
+# text = S’il fuyait, elles permettaient au propriétaire de le poursuivre et de lui infliger comme châtiment la servitude.
+1	S’	si	SCONJ	_	_	_	_	_	SpaceAfter=No
+2	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	fuyait	fuyer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	elles	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+6	permettaient	permettre	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+7-8	au	_	_	_	_	_	_	_	_
+7	à	à	ADP	_	_	_	_	_	_
+8	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	propriétaire	propriétaire	NOUN	_	Number=Sing	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	le	lui	PRON	_	Case=Acc|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+12	poursuivre	poursuivre	VERB	_	VerbForm=Inf	_	_	_	_
+13	et	et	CCONJ	_	_	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	lui	lui	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+16	infliger	infliger	VERB	_	VerbForm=Inf	_	_	_	_
+17	comme	comme	ADP	_	_	_	_	_	_
+18	châtiment	châtiment	NOUN	_	Number=Sing	_	_	_	_
+19	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+20	servitude	servitude	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 17
+# sent_id = invasion-1-8-p17-s7
+# text = S’il réussissait à s’échapper et mourait sans avoir été repris, ses fils étaient ramenés comme colons et restitués au sol que leur père avait déserté.
+1	S’	si	SCONJ	_	_	_	_	_	SpaceAfter=No
+2	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	réussissait	réussir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	à	à	ADP	_	_	_	_	_	_
+5	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+6	échapper	échapper	VERB	_	VerbForm=Inf	_	_	_	_
+7	et	et	CCONJ	_	_	_	_	_	_
+8	mourait	mourer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+9	sans	sans	ADP	_	_	_	_	_	_
+10	avoir	avoir	AUX	_	VerbForm=Inf	_	_	_	_
+11	été	être	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+12	repris	reprendre	VERB	_	Gender=Masc|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+15	fils	fils	NOUN	_	_	_	_	_	_
+16	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+17	ramenés	ramener	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+18	comme	comme	ADP	_	_	_	_	_	_
+19	colons	colon	NOUN	_	Number=Plur	_	_	_	_
+20	et	et	CCONJ	_	_	_	_	_	_
+21	restitués	restituer	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+22-23	au	_	_	_	_	_	_	_	_
+22	à	à	ADP	_	_	_	_	_	_
+23	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+24	sol	sol	NOUN	_	Number=Sing	_	_	_	_
+25	que	que	PRON	_	PronType=Rel	_	_	_	_
+26	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+27	père	père	NOUN	_	Number=Sing	_	_	_	_
+28	avait	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+29	déserté	déserter	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-1-8
+# par = 18
+# sent_id = invasion-1-8-p18-s1
+# text = Ainsi le colon, sans être esclave, manquait pourtant de la première des libertés, celle de se déplacer, celle de choisir son domicile, son travail et ses moyens d’existence.
+1	Ainsi	ainsi	ADV	_	_	_	_	_	_
+2	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+3	colon	colon	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	sans	sans	ADP	_	_	_	_	_	_
+6	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+7	esclave	esclave	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	manquait	manquer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+10	pourtant	pourtant	ADV	_	_	_	_	_	_
+11	de	de	ADP	_	_	_	_	_	_
+12	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	première	premier	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+14-15	des	_	_	_	_	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+16	libertés	liberté	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	celle	celui	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+19	de	de	ADP	_	_	_	_	_	_
+20	se	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+21	déplacer	déplacer	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	celle	celui	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+24	de	de	ADP	_	_	_	_	_	_
+25	choisir	choisir	VERB	_	VerbForm=Inf	_	_	_	_
+26	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+27	domicile	domicile	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	_	_	_	_	_	_
+29	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+30	travail	travail	NOUN	_	Number=Sing	_	_	_	_
+31	et	et	CCONJ	_	_	_	_	_	_
+32	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+33	moyens	moyen	NOUN	_	Number=Plur	_	_	_	_
+34	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+35	existence	existence	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+36	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-1-8
+# par = 19
+# sent_id = invasion-1-8-p19-s1
+# text = Il faut toutefois remarquer que tant d’obligations étaient balancées par ce droit de jouissance perpétuelle que leur état de colon leur assurait.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	faut	falloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	toutefois	toutefois	ADV	_	_	_	_	_	_
+4	remarquer	remarquer	VERB	_	VerbForm=Inf	_	_	_	_
+5	que	que	SCONJ	_	_	_	_	_	_
+6	tant	tant	ADV	_	ExtPos=PRON	_	_	_	_
+7	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+8	obligations	obligation	NOUN	_	Number=Plur	_	_	_	_
+9	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+10	balancées	balancer	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+11	par	par	ADP	_	_	_	_	_	_
+12	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+13	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	jouissance	jouissance	NOUN	_	Number=Sing	_	_	_	_
+16	perpétuelle	perpétuel	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+17	que	que	PRON	_	PronType=Rel	_	_	_	_
+18	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+19	état	état	NOUN	_	Number=Sing	_	_	_	_
+20	de	de	ADP	_	_	_	_	_	_
+21	colon	colon	NOUN	_	Number=Sing	_	_	_	_
+22	leur	eux	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+23	assurait	assurer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 19
+# sent_id = invasion-1-8-p19-s2
+# text = Il faut ajouter encore que, pour la plupart des catégories de colons, cette condition était ou l’adoucissement manifeste d’une ancienne servitude, ou le résultat d’un contrat volontairement conclu.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	faut	falloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	ajouter	ajouter	VERB	_	VerbForm=Inf	_	_	_	_
+4	encore	encore	ADV	_	_	_	_	_	_
+5	que	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	pour	pour	ADP	_	_	_	_	_	_
+8	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	plupart	plupart	NOUN	_	Number=Sing	_	_	_	_
+10-11	des	_	_	_	_	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	catégories	catégorie	NOUN	_	Number=Plur	_	_	_	_
+13	de	de	ADP	_	_	_	_	_	_
+14	colons	colon	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+17	condition	condition	NOUN	_	Number=Sing	_	_	_	_
+18	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+19	ou	ou	CCONJ	_	_	_	_	_	_
+20	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+21	adoucissement	adoucissement	NOUN	_	Number=Sing	_	_	_	_
+22	manifeste	manifeste	ADJ	_	Number=Sing	_	_	_	_
+23	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+24	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+25	ancienne	ancien	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+26	servitude	servitude	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	_	_	_	_	_	_
+28	ou	ou	CCONJ	_	_	_	_	_	_
+29	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+30	résultat	résultat	NOUN	_	Number=Sing	_	_	_	_
+31	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+32	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+33	contrat	contrat	NOUN	_	Number=Sing	_	_	_	_
+34	volontairement	volontairement	ADV	_	_	_	_	_	_
+35	conclu	conclure	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+36	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 19
+# sent_id = invasion-1-8-p19-s3
+# text = Les seuls colons dont on puisse dire qu’ils le fussent malgré eux, étaient les captifs qui avaient été amenés de la Germanie.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	seuls	seul	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+3	colons	colon	NOUN	_	Number=Plur	_	_	_	_
+4	dont	dont	PRON	_	PronType=Rel	_	_	_	_
+5	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+6	puisse	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	dire	dire	VERB	_	VerbForm=Inf	_	_	_	_
+8	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+9	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+10	le	lui	PRON	_	Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+11	fussent	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	malgré	malgré	ADP	_	_	_	_	_	_
+13	eux	eux	PRON	_	Emph=Yes|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+16	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+17	captifs	captif	NOUN	_	Number=Plur	_	_	_	_
+18	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+19	avaient	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+20	été	être	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+21	amenés	amener	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+22	de	de	ADP	_	_	_	_	_	_
+23	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+24	Germanie	Germanie	PROPN	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 19
+# sent_id = invasion-1-8-p19-s4
+# text = Plusieurs historiens modernes ont pensé que l’introduction de ces Germains avait été l’origine du colonat.
+1	Plusieurs	plusieurs	DET	_	Number=Plur|PronType=Ind	_	_	_	_
+2	historiens	historien	NOUN	_	Number=Plur	_	_	_	_
+3	modernes	moderne	ADJ	_	Number=Plur	_	_	_	_
+4	ont	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	pensé	penser	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+6	que	que	SCONJ	_	_	_	_	_	_
+7	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+8	introduction	introduction	NOUN	_	Number=Sing	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+11	Germains	germain	NOUN	_	Number=Plur	_	_	_	_
+12	avait	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+13	été	être	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+14	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+15	origine	origine	NOUN	_	Number=Sing	_	_	_	_
+16-17	du	_	_	_	_	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+18	colonat	colonat	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 19
+# sent_id = invasion-1-8-p19-s5
+# text = Il a des sources bien plus anciennes ; mais on est forcé de reconnaître que c’est après l’introduction des Germains que nous voyons les lois impériales se montrer si rigoureuses à l’égard des colons.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	a	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3-4	des	_	_	_	_	_	_	_	_
+3	de	de	ADP	_	ExtPos=DET	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	sources	source	NOUN	_	Number=Plur	_	_	_	_
+6	bien	bien	ADV	_	_	_	_	_	_
+7	plus	plus	ADV	_	_	_	_	_	_
+8	anciennes	ancien	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+9	;	;	PUNCT	_	_	_	_	_	_
+10	mais	mais	CCONJ	_	_	_	_	_	_
+11	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+12	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+13	forcé	forcer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	reconnaître	reconnaître	VERB	_	VerbForm=Inf	_	_	_	_
+16	que	que	SCONJ	_	_	_	_	_	_
+17	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+18	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+19	après	après	ADP	_	_	_	_	_	_
+20	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+21	introduction	introduction	NOUN	_	Number=Sing	_	_	_	_
+22-23	des	_	_	_	_	_	_	_	_
+22	de	de	ADP	_	_	_	_	_	_
+23	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+24	Germains	germain	NOUN	_	Number=Plur	_	_	_	_
+25	que	que	SCONJ	_	_	_	_	_	_
+26	nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+27	voyons	voir	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+28	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+29	lois	loi	NOUN	_	Number=Plur	_	_	_	_
+30	impériales	impérial	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+31	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+32	montrer	montrer	VERB	_	VerbForm=Inf	_	_	_	_
+33	si	si	ADV	_	_	_	_	_	_
+34	rigoureuses	rigoureux	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+35	à	à	ADP	_	_	_	_	_	_
+36	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+37	égard	égard	NOUN	_	Number=Sing	_	_	_	_
+38-39	des	_	_	_	_	_	_	_	_
+38	de	de	ADP	_	_	_	_	_	_
+39	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+40	colons	colon	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+41	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 19
+# sent_id = invasion-1-8-p19-s6
+# text = Jusqu’alors le colonat avait été un état contre lequel il n’avait pas été nécessaire de s’armer des sévérités légales.
+1	Jusqu’	jusque	ADP	_	_	_	_	_	SpaceAfter=No
+2	alors	alors	ADV	_	_	_	_	_	_
+3	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+4	colonat	colonat	NOUN	_	Number=Sing	_	_	_	_
+5	avait	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+6	été	être	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+7	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	état	état	NOUN	_	Number=Sing	_	_	_	_
+9	contre	contre	ADP	_	_	_	_	_	_
+10	lequel	lequel	PRON	_	Gender=Masc|Number=Sing|PronType=Rel	_	_	_	_
+11	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+12	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+13	avait	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+14	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+15	été	être	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+16	nécessaire	nécessaire	ADJ	_	Number=Sing	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	s’	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+19	armer	armer	VERB	_	VerbForm=Inf	_	_	_	_
+20-21	des	_	_	_	_	_	_	_	_
+20	de	de	ADP	_	_	_	_	_	_
+21	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+22	sévérités	sévérité	NOUN	_	Number=Plur	_	_	_	_
+23	légales	légal	ADJ	_	Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-1-8
+# par = 20
+# sent_id = invasion-1-8-p20-s1
+# text = Il y avait encore un point par lequel le colon différait de l’homme libre : il était personnellement subordonné au propriétaire du sol.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+3	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	encore	encore	ADV	_	_	_	_	_	_
+5	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	point	point	NOUN	_	Number=Sing	_	_	_	_
+7	par	par	ADP	_	_	_	_	_	_
+8	lequel	lequel	PRON	_	Gender=Masc|Number=Sing|PronType=Rel	_	_	_	_
+9	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	colon	colon	NOUN	_	Number=Sing	_	_	_	_
+11	différait	différer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+12	de	de	ADP	_	_	_	_	_	_
+13	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+14	homme	homme	NOUN	_	Number=Sing	_	_	_	_
+15	libre	libre	ADJ	_	Number=Sing	_	_	_	_
+16	:	:	PUNCT	_	_	_	_	_	_
+17	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+18	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+19	personnellement	personnellement	ADV	_	_	_	_	_	_
+20	subordonné	subordonner	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+21-22	au	_	_	_	_	_	_	_	_
+21	à	à	ADP	_	_	_	_	_	_
+22	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+23	propriétaire	propriétaire	NOUN	_	Number=Sing	_	_	_	_
+24-25	du	_	_	_	_	_	_	_	_
+24	de	de	ADP	_	_	_	_	_	_
+25	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+26	sol	sol	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 20
+# sent_id = invasion-1-8-p20-s2
+# text = Les lois répètent fréquemment que ce colon a un maître (dominus), qu’il lui doit l’obéissance, qu’il ne peut rien faire sans son autorisation.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	lois	loi	NOUN	_	Number=Plur	_	_	_	_
+3	répètent	répéter	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	fréquemment	fréquemment	ADV	_	_	_	_	_	_
+5	que	que	SCONJ	_	_	_	_	_	_
+6	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+7	colon	colon	NOUN	_	Number=Sing	_	_	_	_
+8	a	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	maître	maître	NOUN	_	Number=Sing	_	_	_	_
+11	(	(	PUNCT	_	_	_	_	_	SpaceAfter=No
+12	dominus	dominus	X	_	_	_	_	_	SpaceAfter=No
+13	)	)	PUNCT	_	_	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+16	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+17	lui	lui	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+18	doit	devoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+19	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+20	obéissance	obéissance	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+23	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+24	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+25	peut	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+26	rien	rien	PRON	_	Gender=Masc|Number=Sing|PronType=Neg	_	_	_	_
+27	faire	faire	VERB	_	VerbForm=Inf	_	_	_	_
+28	sans	sans	ADP	_	_	_	_	_	_
+29	son	son	DET	_	Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+30	autorisation	autorisation	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+31	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 20
+# sent_id = invasion-1-8-p20-s3
+# text = Elles ne disent pas formellement que ce propriétaire exerce sur lui un droit de justice ; mais ce qui n’était pas encore dans les lois était déjà dans les mœurs.
+1	Elles	eux	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+3	disent	dire	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+5	formellement	formellement	ADV	_	_	_	_	_	_
+6	que	que	SCONJ	_	_	_	_	_	_
+7	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+8	propriétaire	propriétaire	NOUN	_	Number=Sing	_	_	_	_
+9	exerce	exercer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	sur	sur	ADP	_	_	_	_	_	_
+11	lui	lui	PRON	_	Emph=Yes|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+12	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	justice	justice	NOUN	_	Number=Sing	_	_	_	_
+16	;	;	PUNCT	_	_	_	_	_	_
+17	mais	mais	CCONJ	_	_	_	_	_	_
+18	ce	ce	PRON	_	Gender=Masc|Person=3|PronType=Dem	_	_	_	_
+19	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+20	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+21	était	être	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+22	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+23	encore	encore	ADV	_	_	_	_	_	_
+24	dans	dans	ADP	_	_	_	_	_	_
+25	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+26	lois	loi	NOUN	_	Number=Plur	_	_	_	_
+27	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+28	déjà	déjà	ADV	_	_	_	_	_	_
+29	dans	dans	ADP	_	_	_	_	_	_
+30	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+31	mœurs	mœur	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+32	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-1-8
+# par = 21
+# sent_id = invasion-1-8-p21-s1
+# text = Pour nous expliquer ces usages, il faut songer que la plupart des colons étaient des affranchis ; or le droit romain laissait toujours l’affranchi dans la dépendance et la sujétion du patron.
+1	Pour	pour	ADP	_	_	_	_	_	_
+2	nous	nous	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+3	expliquer	expliquer	VERB	_	VerbForm=Inf	_	_	_	_
+4	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+5	usages	usage	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+8	faut	falloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	songer	songer	VERB	_	VerbForm=Inf	_	_	_	_
+10	que	que	SCONJ	_	_	_	_	_	_
+11	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+12	plupart	plupart	NOUN	_	Number=Sing	_	_	_	_
+13-14	des	_	_	_	_	_	_	_	_
+13	de	de	ADP	_	_	_	_	_	_
+14	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+15	colons	colon	NOUN	_	Number=Plur	_	_	_	_
+16	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+17-18	des	_	_	_	_	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+19	affranchis	affranchir	VERB	_	Number=Plur	_	_	_	_
+20	;	;	PUNCT	_	_	_	_	_	_
+21	or	or	CCONJ	_	_	_	_	_	_
+22	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+23	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+24	romain	romain	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+25	laissait	laisser	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+26	toujours	toujours	ADV	_	_	_	_	_	_
+27	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+28	affranchi	affranchi	NOUN	_	Number=Sing	_	_	_	_
+29	dans	dans	ADP	_	_	_	_	_	_
+30	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+31	dépendance	dépendance	NOUN	_	Number=Sing	_	_	_	_
+32	et	et	CCONJ	_	_	_	_	_	_
+33	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+34	sujétion	sujétion	NOUN	_	Number=Sing	_	_	_	_
+35-36	du	_	_	_	_	_	_	_	_
+35	de	de	ADP	_	_	_	_	_	_
+36	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+37	patron	patron	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+38	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-1-8
+# par = 22
+# sent_id = invasion-1-8-p22-s1
+# text = Les colons étaient donc, presque autant que les esclaves, les hommes du maître.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	colons	colon	NOUN	_	Number=Plur	_	_	_	_
+3	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	donc	donc	ADV	_	_	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	presque	presque	ADV	_	_	_	_	_	_
+7	autant	autant	ADV	_	_	_	_	_	_
+8	que	que	SCONJ	_	_	_	_	_	_
+9	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	esclaves	esclave	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+13	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+14-15	du	_	_	_	_	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+16	maître	maître	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 22
+# sent_id = invasion-1-8-p22-s2
+# text = Cet emploi du mot homme pour exprimer la sujétion personnelle s’est prolongé durant tout le moyen âge ;
+1	Cet	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+2	emploi	emploi	NOUN	_	Number=Sing	_	_	_	_
+3-4	du	_	_	_	_	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	mot	mot	NOUN	_	Number=Sing	_	_	_	_
+6	homme	homme	NOUN	_	Number=Sing	_	_	_	_
+7	pour	pour	ADP	_	_	_	_	_	_
+8	exprimer	exprimer	VERB	_	VerbForm=Inf	_	_	_	_
+9	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+10	sujétion	sujétion	NOUN	_	Number=Sing	_	_	_	_
+11	personnelle	personnel	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+12	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+13	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	prolongé	prolonger	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+15	durant	durant	ADP	_	_	_	_	_	_
+16	tout	tout	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+17	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+18	moyen	moyen	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+19	âge	âge	NOUN	_	Number=Sing	_	_	_	_
+20	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 22
+# sent_id = invasion-1-8-p22-s3
+# text = il a commencé au temps de l’Empire romain.
+1	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	commencé	commencer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+4-5	au	_	_	_	_	_	_	_	_
+4	à	à	ADP	_	_	_	_	_	_
+5	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	temps	temps	NOUN	_	_	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+9	Empire	empire	NOUN	_	Number=Sing	_	_	_	_
+10	romain	romain	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 22
+# sent_id = invasion-1-8-p22-s4
+# text = Les lois elles-mêmes disent, en s’adressant aux propriétaires : « vos hommes, vos paysans », vestri homines, vestri rusticani, et, par cette expression, elles désignent, non les esclaves proprement dits, mais tous ceux qu’on appelait affranchis, tributaires ou colons.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	lois	loi	NOUN	_	Number=Plur	_	_	_	_
+3	elles-mêmes	eux-mêmes	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+4	disent	dire	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	en	en	ADP	_	_	_	_	_	_
+7	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+8	adressant	adresser	VERB	_	VerbForm=Part	_	_	_	_
+9-10	aux	_	_	_	_	_	_	_	_
+9	à	à	ADP	_	_	_	_	_	_
+10	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	propriétaires	propriétaire	NOUN	_	Number=Plur	_	_	_	_
+12	:	:	PUNCT	_	_	_	_	_	_
+13	«	«	PUNCT	_	_	_	_	_	_
+14	vos	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=2|Poss=Yes|PronType=Prs	_	_	_	_
+15	hommes	homme	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	vos	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=2|Poss=Yes|PronType=Prs	_	_	_	_
+18	paysans	paysan	NOUN	_	Number=Plur	_	_	_	_
+19	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	vestri	vestri	X	_	Foreign=Yes	_	_	_	_
+22	homines	homine	X	_	Foreign=Yes	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	vestri	vestri	X	_	Foreign=Yes	_	_	_	_
+25	rusticani	rusticani	X	_	Foreign=Yes	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	_	_	_	_	_	_
+27	et	et	CCONJ	_	_	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	_	_	_	_	_	_
+29	par	par	ADP	_	_	_	_	_	_
+30	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+31	expression	expression	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	_	_	_	_	_	_
+33	elles	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+34	désignent	désigner	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+35	,	,	PUNCT	_	_	_	_	_	_
+36	non	non	ADV	_	Polarity=Neg	_	_	_	_
+37	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+38	esclaves	esclave	NOUN	_	Number=Plur	_	_	_	_
+39	proprement	proprement	ADV	_	_	_	_	_	_
+40	dits	dire	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+41	,	,	PUNCT	_	_	_	_	_	_
+42	mais	mais	CCONJ	_	_	_	_	_	_
+43	tous	tout	ADJ	_	Gender=Masc|Number=Plur|PronType=Ind	_	_	_	_
+44	ceux	celui	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Dem	_	_	_	_
+45	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+46	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+47	appelait	appeler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+48	affranchis	affranchir	ADJ	_	Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+49	,	,	PUNCT	_	_	_	_	_	_
+50	tributaires	tributaire	NOUN	_	Number=Plur	_	_	_	_
+51	ou	ou	CCONJ	_	_	_	_	_	_
+52	colons	colon	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+53	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-1-8
+# par = 23
+# sent_id = invasion-1-8-p23-s1
+# text = Nous avons déjà dit comment les armées de ce temps-là étaient composées.
+1	Nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	avons	avoir	AUX	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	déjà	déjà	ADV	_	_	_	_	_	_
+4	dit	dire	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+5	comment	comment	ADV	_	PronType=Int	_	_	_	_
+6	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	armées	armée	NOUN	_	Number=Plur	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+10	temps	temps	NOUN	_	_	_	_	_	SpaceAfter=No
+11	-là	là	ADV	_	_	_	_	_	_
+12	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+13	composées	composer	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 23
+# sent_id = invasion-1-8-p23-s2
+# text = Les propriétaires devaient fournir un nombre de conscrits proportionné à l’étendue de leurs propriétés.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	propriétaires	propriétaire	NOUN	_	Number=Plur	_	_	_	_
+3	devaient	devoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	fournir	fournir	VERB	_	VerbForm=Inf	_	_	_	_
+5	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	nombre	nombre	NOUN	_	Number=Sing	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	conscrits	conscrit	NOUN	_	Number=Plur	_	_	_	_
+9	proportionné	proportionner	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+10	à	à	ADP	_	_	_	_	_	_
+11	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+12	étendue	étendue	NOUN	_	Number=Sing	_	_	_	_
+13	de	de	ADP	_	_	_	_	_	_
+14	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+15	propriétés	propriété	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 23
+# sent_id = invasion-1-8-p23-s3
+# text = Les lois indiquent, d’une part, que ces conscrits n’étaient pas des esclaves, et, d’autre part, que ces hommes étaient pourtant donnés et fournis par un maître.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	lois	loi	NOUN	_	Number=Plur	_	_	_	_
+3	indiquent	indiquer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+6	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	part	part	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	que	que	SCONJ	_	_	_	_	_	_
+10	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+11	conscrits	conscrit	NOUN	_	Number=Plur	_	_	_	_
+12	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+13	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+14	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+15-16	des	_	_	_	_	_	_	_	_
+15	de	de	ADP	_	_	_	_	_	_
+16	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+17	esclaves	esclave	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	et	et	CCONJ	_	_	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+22	autre	autre	ADJ	_	Number=Sing	_	_	_	_
+23	part	part	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	_	_	_	_	_	_
+25	que	que	SCONJ	_	_	_	_	_	_
+26	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+27	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+28	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+29	pourtant	pourtant	ADV	_	_	_	_	_	_
+30	donnés	donner	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+31	et	et	CCONJ	_	_	_	_	_	_
+32	fournis	fournir	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+33	par	par	ADP	_	_	_	_	_	_
+34	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+35	maître	maître	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+36	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 23
+# sent_id = invasion-1-8-p23-s4
+# text = Ils étaient donc pris dans une classe intermédiaire entre la servitude et la liberté, c’est-à-dire parmi ces colons ou ces affranchis dont nous venons de montrer la condition.
+1	Ils	eux	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	donc	donc	ADV	_	_	_	_	_	_
+4	pris	prendre	VERB	_	Gender=Masc|VerbForm=Part|Voice=Pass	_	_	_	_
+5	dans	dans	ADP	_	_	_	_	_	_
+6	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	classe	classe	NOUN	_	Number=Sing	_	_	_	_
+8	intermédiaire	intermédiaire	ADJ	_	Number=Sing	_	_	_	_
+9	entre	entre	ADP	_	_	_	_	_	_
+10	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	servitude	servitude	NOUN	_	Number=Sing	_	_	_	_
+12	et	et	CCONJ	_	_	_	_	_	_
+13	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	liberté	liberté	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	c’est-à-dire	c'est-à-dire	CCONJ	_	_	_	_	_	_
+17	parmi	parmi	ADP	_	_	_	_	_	_
+18	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+19	colons	colon	NOUN	_	Number=Plur	_	_	_	_
+20	ou	ou	CCONJ	_	_	_	_	_	_
+21	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+22	affranchis	affranchi	NOUN	_	Number=Plur	_	_	_	_
+23	dont	dont	PRON	_	PronType=Rel	_	_	_	_
+24	nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+25	venons	venir	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+26	de	de	ADP	_	_	_	_	_	_
+27	montrer	montrer	VERB	_	VerbForm=Inf	_	_	_	_
+28	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+29	condition	condition	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-1-8
+# par = 24
+# sent_id = invasion-1-8-p24-s1
+# text = Le grand propriétaire gallo-romain donnait une partie de ses hommes pour la défense de l’État, de même que, naguère encore.
+1	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	grand	grand	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+3	propriétaire	propriétaire	NOUN	_	Number=Sing	_	_	_	_
+4	gallo-romain	gallo-romain	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+5	donnait	donner	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+6	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	partie	partie	NOUN	_	Number=Sing	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+10	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+11	pour	pour	ADP	_	_	_	_	_	_
+12	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	défense	défense	NOUN	_	Number=Sing	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+16	État	État	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	de	de	ADP	_	ExtPos=ADV	_	_	_	_
+19	même	même	ADV	_	_	_	_	_	_
+20	que	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	naguère	naguère	ADV	_	_	_	_	_	_
+23	encore	encore	ADV	_	_	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-8
+# par = 24
+# sent_id = invasion-1-8-p24-s2
+# text = le grand propriétaire russe livrait au tsar, pour le service militaire, une partie de ses paysans.
+1	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	grand	grand	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+3	propriétaire	propriétaire	NOUN	_	Number=Sing	_	_	_	_
+4	russe	russe	ADJ	_	Number=Sing	_	_	_	_
+5	livrait	livrer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+6-7	au	_	_	_	_	_	_	_	_
+6	à	à	ADP	_	_	_	_	_	_
+7	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	tsar	tsar	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	pour	pour	ADP	_	_	_	_	_	_
+11	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+12	service	service	NOUN	_	Number=Sing	_	_	_	_
+13	militaire	militaire	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+16	partie	partie	NOUN	_	Number=Sing	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+19	paysans	paysan	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No

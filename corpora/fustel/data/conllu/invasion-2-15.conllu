@@ -1,0 +1,2231 @@
+# generator = UDPipe 2, https://lindat.mff.cuni.cz/services/udpipe
+# udpipe_model = french-gsd-ud-2.17-251125
+# udpipe_model_licence = CC BY-NC-SA
+# unit = invasion-2-15
+# par = 1
+# sent_id = invasion-2-15-p1-s1
+# text = Aucun chroniqueur ne dit que les Gaulois fussent des opprimés, ni les Germains des maîtres.
+1	Aucun	aucun	DET	_	Gender=Masc|Number=Sing|PronType=Neg	_	_	_	_
+2	chroniqueur	chroniqueur	NOUN	_	Number=Sing	_	_	_	_
+3	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+4	dit	dire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	que	que	SCONJ	_	_	_	_	_	_
+6	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	Gaulois	Gaulois	PROPN	_	Number=Plur	_	_	_	_
+8	fussent	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9-10	des	_	_	_	_	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	opprimés	opprimer	VERB	_	Number=Plur	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	ni	ni	CCONJ	_	_	_	_	_	_
+14	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+15	Germains	germain	NOUN	_	Number=Plur	_	_	_	_
+16-17	des	_	_	_	_	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+18	maîtres	maître	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 1
+# sent_id = invasion-2-15-p1-s2
+# text = Si on lit Grégoire de Tours et Fortunat, en se représentant par la pensée la société qu’ils décrivent, on voit bien qu’il y a deux races, mais on ne voit pas que l’une soit réputée sujette de l’autre.
+1	Si	si	SCONJ	_	_	_	_	_	_
+2	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+3	lit	lire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	Grégoire	Grégoire	PROPN	_	_	_	_	_	_
+5	de	de	ADP	_	_	_	_	_	_
+6	Tours	Tours	PROPN	_	_	_	_	_	_
+7	et	et	CCONJ	_	_	_	_	_	_
+8	Fortunat	Fortunat	PROPN	_	_	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	en	en	ADP	_	_	_	_	_	_
+11	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+12	représentant	représenter	VERB	_	VerbForm=Part	_	_	_	_
+13	par	par	ADP	_	_	_	_	_	_
+14	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+15	pensée	pensée	NOUN	_	Number=Sing	_	_	_	_
+16	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+17	société	société	NOUN	_	Number=Sing	_	_	_	_
+18	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+19	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+20	décrivent	décrire	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+23	voit	voir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+24	bien	bien	ADV	_	_	_	_	_	_
+25	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+26	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+27	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+28	a	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+29	deux	deux	NUM	_	_	_	_	_	_
+30	races	race	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+31	,	,	PUNCT	_	_	_	_	_	_
+32	mais	mais	CCONJ	_	_	_	_	_	_
+33	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+34	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+35	voit	voir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+36	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+37	que	que	SCONJ	_	_	_	_	_	_
+38	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+39	une	un	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+40	soit	être	AUX	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+41	réputée	réputer	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+42	sujette	sujet	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+43	de	de	ADP	_	_	_	_	_	_
+44	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+45	autre	autre	PRON	_	Number=Sing|Person=3|PronType=Ind	_	_	_	SpaceAfter=No
+46	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 1
+# sent_id = invasion-2-15-p1-s3
+# text = Quand les chroniqueurs nous présentent un personnage, ils indiquent s’il est de naissance gauloise ou de naissance franque ; mais ils ne marquent jamais que le Franc soit supérieur au Gaulois.
+1	Quand	quand	SCONJ	_	_	_	_	_	_
+2	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	chroniqueurs	chroniqueur	NOUN	_	Number=Plur	_	_	_	_
+4	nous	nous	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+5	présentent	présenter	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	personnage	personnage	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+10	indiquent	indiquer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	s’	si	SCONJ	_	_	_	_	_	SpaceAfter=No
+12	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+13	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	naissance	naissance	NOUN	_	Number=Sing	_	_	_	_
+16	gauloise	gaulois	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+17	ou	ou	CCONJ	_	_	_	_	_	_
+18	de	de	ADP	_	_	_	_	_	_
+19	naissance	naissance	NOUN	_	Number=Sing	_	_	_	_
+20	franque	franc	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+21	;	;	PUNCT	_	_	_	_	_	_
+22	mais	mais	CCONJ	_	_	_	_	_	_
+23	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+24	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+25	marquent	marquer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+26	jamais	jamais	ADV	_	Polarity=Neg	_	_	_	_
+27	que	que	SCONJ	_	_	_	_	_	_
+28	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+29	Franc	Franc	PROPN	_	Gender=Masc|Number=Sing	_	_	_	_
+30	soit	être	AUX	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+31	supérieur	supérieur	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+32-33	au	_	_	_	_	_	_	_	_
+32	à	à	ADP	_	_	_	_	_	_
+33	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+34	Gaulois	Gaulois	PROPN	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+35	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 1
+# sent_id = invasion-2-15-p1-s4
+# text = Parler de sujétion gauloise et de domination germanique, c’est parler de choses dont les hommes de ce temps-là ne paraissent avoir eu aucune idée.
+1	Parler	parler	VERB	_	VerbForm=Inf	_	_	_	_
+2	de	de	ADP	_	_	_	_	_	_
+3	sujétion	sujétion	NOUN	_	Number=Sing	_	_	_	_
+4	gauloise	gaulois	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+5	et	et	CCONJ	_	_	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	domination	domination	NOUN	_	Number=Sing	_	_	_	_
+8	germanique	germanique	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+11	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	parler	parler	VERB	_	VerbForm=Inf	_	_	_	_
+13	de	de	ADP	_	_	_	_	_	_
+14	choses	chose	NOUN	_	Number=Plur	_	_	_	_
+15	dont	dont	PRON	_	PronType=Rel	_	_	_	_
+16	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+17	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+18	de	de	ADP	_	_	_	_	_	_
+19	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+20	temps	temps	NOUN	_	_	_	_	_	SpaceAfter=No
+21	-là	là	ADV	_	_	_	_	_	_
+22	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+23	paraissent	paraître	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+24	avoir	avoir	AUX	_	VerbForm=Inf	_	_	_	_
+25	eu	avoir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+26	aucune	aucun	DET	_	Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+27	idée	idée	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+28	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 1
+# sent_id = invasion-2-15-p1-s5
+# text = Il est bien vrai que les rois à qui il fallait obéir étaient de race germaine ; mais on n’obéissait pas aux Germains.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	bien	bien	ADV	_	_	_	_	_	_
+4	vrai	vrai	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+5	que	que	SCONJ	_	_	_	_	_	_
+6	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	rois	roi	NOUN	_	Number=Plur	_	_	_	_
+8	à	à	ADP	_	_	_	_	_	_
+9	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+10	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+11	fallait	falloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+12	obéir	obéir	VERB	_	VerbForm=Inf	_	_	_	_
+13	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	race	race	NOUN	_	Number=Sing	_	_	_	_
+16	germaine	germain	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+17	;	;	PUNCT	_	_	_	_	_	_
+18	mais	mais	CCONJ	_	_	_	_	_	_
+19	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+20	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+21	obéissait	obéir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+22	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+23-24	aux	_	_	_	_	_	_	_	_
+23	à	à	ADP	_	_	_	_	_	_
+24	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+25	Germains	germain	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 1
+# sent_id = invasion-2-15-p1-s6
+# text = Ces rois eux-mêmes, nous l’avons vu, ne gouvernaient pas les Gaulois à titre de chefs des Francs ;
+1	Ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+2	rois	roi	NOUN	_	Number=Plur	_	_	_	_
+3	eux-mêmes	eux-mêmes	PRON	_	Emph=Yes|Gender=Masc|Number=Plur|Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+6	l’	lui	PRON	_	Case=Acc|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+7	avons	avoir	AUX	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	vu	voir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+11	gouvernaient	gouverner	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+12	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+13	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+14	Gaulois	Gaulois	PROPN	_	Number=Plur	_	_	_	_
+15	à	à	ADP	_	_	_	_	_	_
+16	titre	titre	NOUN	_	Number=Sing	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	chefs	chef	NOUN	_	Number=Plur	_	_	_	_
+19-20	des	_	_	_	_	_	_	_	_
+19	de	de	ADP	_	_	_	_	_	_
+20	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+21	Francs	Francs	PROPN	_	Number=Plur	_	_	_	_
+22	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 1
+# sent_id = invasion-2-15-p1-s7
+# text = ils prenaient vis-à-vis d’eux un titre tout romain.
+1	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	prenaient	prendre	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	vis-à-vis	vis-à-vis	ADV	_	_	_	_	_	_
+4	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+5	eux	eux	PRON	_	Emph=Yes|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+6	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	titre	titre	NOUN	_	Number=Sing	_	_	_	_
+8	tout	tout	ADV	_	_	_	_	_	_
+9	romain	romain	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-2-15
+# par = 2
+# sent_id = invasion-2-15-p2-s1
+# text = Une foule d’anecdotes, qui sont racontées dans les Chroniques et dans les Vies des saints, montrent que dans les relations de la vie ordinaire les Gaulois étaient avec les Francs sur un pied d’égalité.
+1	Une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	foule	foule	NOUN	_	Number=Sing	_	_	_	_
+3	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+4	anecdotes	anecdote	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+7	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	racontées	raconter	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+9	dans	dans	ADP	_	_	_	_	_	_
+10	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	Chroniques	chronique	NOUN	_	Number=Plur	_	_	_	_
+12	et	et	CCONJ	_	_	_	_	_	_
+13	dans	dans	ADP	_	_	_	_	_	_
+14	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+15	Vies	vie	NOUN	_	Number=Plur	_	_	_	_
+16-17	des	_	_	_	_	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+18	saints	saint	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	montrent	montrer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+21	que	que	SCONJ	_	_	_	_	_	_
+22	dans	dans	ADP	_	_	_	_	_	_
+23	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+24	relations	relation	NOUN	_	Number=Plur	_	_	_	_
+25	de	de	ADP	_	_	_	_	_	_
+26	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+27	vie	vie	NOUN	_	Number=Sing	_	_	_	_
+28	ordinaire	ordinaire	ADJ	_	Number=Sing	_	_	_	_
+29	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+30	Gaulois	Gaulois	PROPN	_	Number=Plur	_	_	_	_
+31	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+32	avec	avec	ADP	_	_	_	_	_	_
+33	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+34	Francs	Francs	PROPN	_	Number=Plur	_	_	_	_
+35	sur	sur	ADP	_	_	_	_	_	_
+36	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+37	pied	pied	NOUN	_	Number=Sing	_	_	_	_
+38	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+39	égalité	égalité	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+40	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 2
+# sent_id = invasion-2-15-p2-s2
+# text = Nous ne pouvons pas saisir un symptôme de haine entre les deux races, comme il y en aurait eu infailliblement entre une population maîtresse et une population assujettie.
+1	Nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+3	pouvons	pouvoir	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+5	saisir	saisir	VERB	_	VerbForm=Inf	_	_	_	_
+6	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	symptôme	symptôme	NOUN	_	Number=Sing	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	haine	haine	NOUN	_	Number=Sing	_	_	_	_
+10	entre	entre	ADP	_	_	_	_	_	_
+11	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	deux	deux	NUM	_	_	_	_	_	_
+13	races	race	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	comme	comme	SCONJ	_	_	_	_	_	_
+16	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+17	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+18	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+19	aurait	avoir	AUX	_	Mood=Cnd|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+20	eu	avoir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+21	infailliblement	infailliblement	ADV	_	_	_	_	_	_
+22	entre	entre	ADP	_	_	_	_	_	_
+23	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+24	population	population	NOUN	_	Number=Sing	_	_	_	_
+25	maîtresse	maître	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+26	et	et	CCONJ	_	_	_	_	_	_
+27	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+28	population	population	NOUN	_	Number=Sing	_	_	_	_
+29	assujettie	assujettir	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-2-15
+# par = 3
+# sent_id = invasion-2-15-p3-s1
+# text = Nous ne voyons jamais ni le Gaulois maudire le Franc comme un vainqueur, ni le Franc dédaigner le Gaulois comme un vaincu.
+1	Nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+3	voyons	voir	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	jamais	jamais	ADV	_	Polarity=Neg	_	_	_	_
+5	ni	ni	CCONJ	_	_	_	_	_	_
+6	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	Gaulois	Gaulois	PROPN	_	Gender=Masc|Number=Sing	_	_	_	_
+8	maudire	maudire	VERB	_	VerbForm=Inf	_	_	_	_
+9	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	Franc	Franc	PROPN	_	Gender=Masc|Number=Sing	_	_	_	_
+11	comme	comme	ADP	_	_	_	_	_	_
+12	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	vainqueur	vainqueur	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	ni	ni	CCONJ	_	_	_	_	_	_
+16	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+17	Franc	Franc	PROPN	_	Gender=Masc|Number=Sing	_	_	_	_
+18	dédaigner	dédaigner	VERB	_	VerbForm=Inf	_	_	_	_
+19	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+20	Gaulois	Gaulois	PROPN	_	Gender=Masc|Number=Sing	_	_	_	_
+21	comme	comme	ADP	_	_	_	_	_	_
+22	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+23	vaincu	vaincu	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-2-15
+# par = 4
+# sent_id = invasion-2-15-p4-s1
+# text = Il s’en faut beaucoup que le nom de Gaulois, ou plutôt celui de Romain que ces populations gardèrent, soit devenu un terme de mépris.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+3	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+4	faut	falloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	beaucoup	beaucoup	ADV	_	_	_	_	_	_
+6	que	que	SCONJ	_	_	_	_	_	_
+7	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	nom	nom	NOUN	_	Number=Sing	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	Gaulois	Gaulois	PROPN	_	_	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	ou	ou	CCONJ	_	_	_	_	_	_
+13	plutôt	plutôt	ADV	_	_	_	_	_	_
+14	celui	celui	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+15	de	de	ADP	_	_	_	_	_	_
+16	Romain	Romain	PROPN	_	_	_	_	_	_
+17	que	que	PRON	_	PronType=Rel	_	_	_	_
+18	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+19	populations	population	NOUN	_	Number=Plur	_	_	_	_
+20	gardèrent	garder	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	soit	être	AUX	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+23	devenu	devenir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+24	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+25	terme	terme	NOUN	_	Number=Sing	_	_	_	_
+26	de	de	ADP	_	_	_	_	_	_
+27	mépris	mépris	NOUN	_	_	_	_	_	SpaceAfter=No
+28	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 4
+# sent_id = invasion-2-15-p4-s2
+# text = Les Germains, dans leurs actes officiels et même dans leur langage ordinaire, continuèrent pendant plusieurs générations à s’appeler « barbares ».
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	Germains	germain	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	dans	dans	ADP	_	_	_	_	_	_
+5	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+6	actes	acte	NOUN	_	Number=Plur	_	_	_	_
+7	officiels	officiel	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+8	et	et	CCONJ	_	_	_	_	_	_
+9	même	même	ADV	_	_	_	_	_	_
+10	dans	dans	ADP	_	_	_	_	_	_
+11	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+12	langage	langage	NOUN	_	Number=Sing	_	_	_	_
+13	ordinaire	ordinaire	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	continuèrent	continuer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+16	pendant	pendant	ADP	_	_	_	_	_	_
+17	plusieurs	plusieurs	DET	_	Number=Plur|PronType=Ind	_	_	_	_
+18	générations	génération	NOUN	_	Number=Plur	_	_	_	_
+19	à	à	ADP	_	_	_	_	_	_
+20	s’	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+21	appeler	appeler	VERB	_	VerbForm=Inf	_	_	_	_
+22	«	«	PUNCT	_	_	_	_	_	_
+23	barbares	barbare	NOUN	_	Number=Plur	_	_	_	_
+24	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 4
+# sent_id = invasion-2-15-p4-s3
+# text = Ils appelaient les indigènes « romains » ; or nous ne trouvons dans les documents du VIe et du VIIe siècle aucune phrase qui indique que ce nom fût moins honoré que celui de barbares.
+1	Ils	eux	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	appelaient	appeler	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+4	indigènes	indigène	NOUN	_	Number=Plur	_	_	_	_
+5	«	«	PUNCT	_	_	_	_	_	_
+6	romains	romain	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+7	»	»	PUNCT	_	_	_	_	_	_
+8	;	;	PUNCT	_	_	_	_	_	_
+9	or	or	CCONJ	_	_	_	_	_	_
+10	nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+11	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+12	trouvons	trouver	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+13	dans	dans	ADP	_	_	_	_	_	_
+14	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+15	documents	document	NOUN	_	Number=Plur	_	_	_	_
+16-17	du	_	_	_	_	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+18	VIe	VIe	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+19	et	et	CCONJ	_	_	_	_	_	_
+20-21	du	_	_	_	_	_	_	_	_
+20	de	de	ADP	_	_	_	_	_	_
+21	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+22	VIIe	VIIe	ADJ	_	Gender=Masc|Number=Sing|NumType=Ord	_	_	_	_
+23	siècle	siècle	NOUN	_	Number=Sing	_	_	_	_
+24	aucune	aucun	DET	_	Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+25	phrase	phrase	NOUN	_	Number=Sing	_	_	_	_
+26	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+27	indique	indiquer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+28	que	que	SCONJ	_	_	_	_	_	_
+29	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+30	nom	nom	NOUN	_	Number=Sing	_	_	_	_
+31	fût	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+32	moins	moins	ADV	_	_	_	_	_	_
+33	honoré	honorer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+34	que	que	SCONJ	_	_	_	_	_	_
+35	celui	celui	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+36	de	de	ADP	_	_	_	_	_	_
+37	barbares	barbare	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+38	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-2-15
+# par = 5
+# sent_id = invasion-2-15-p5-s1
+# text = La population gauloise garda sa langue, qui était le latin.
+1	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	population	population	NOUN	_	Number=Sing	_	_	_	_
+3	gauloise	gaulois	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+4	garda	garder	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+5	sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+6	langue	langue	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+9	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+10	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+11	latin	latin	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 5
+# sent_id = invasion-2-15-p5-s2
+# text = Ce qui est surtout digne d’attention, c’est que le latin ne devint pas un idiome inférieur et vulgaire ;
+1	Ce	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+2	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+3	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	surtout	surtout	ADV	_	_	_	_	_	_
+5	digne	digne	ADJ	_	Number=Sing	_	_	_	_
+6	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+7	attention	attention	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+10	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	que	que	SCONJ	_	_	_	_	_	_
+12	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	latin	latin	NOUN	_	Number=Sing	_	_	_	_
+14	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+15	devint	devenir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+16	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+17	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+18	idiome	idiome	NOUN	_	Number=Sing	_	_	_	_
+19	inférieur	inférieur	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+20	et	et	CCONJ	_	_	_	_	_	_
+21	vulgaire	vulgaire	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+22	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 5
+# sent_id = invasion-2-15-p5-s3
+# text = il ne fut pas relégué au second rang, comme il arriva à la langue des Anglo-Saxons après la conquête normande.
+1	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+3	fut	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+4	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+5	relégué	reléguer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+6-7	au	_	_	_	_	_	_	_	_
+6	à	à	ADP	_	_	_	_	_	_
+7	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	second	second	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+9	rang	rang	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	comme	comme	SCONJ	_	_	_	_	_	_
+12	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+13	arriva	arriver	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+14	à	à	ADP	_	_	_	_	_	_
+15	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+16	langue	langue	NOUN	_	Number=Sing	_	_	_	_
+17-18	des	_	_	_	_	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+19	Anglo-Saxons	Anglo-sAxons	PROPN	_	Number=Plur	_	_	_	_
+20	après	après	ADP	_	_	_	_	_	_
+21	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+22	conquête	conquête	NOUN	_	Number=Sing	_	_	_	_
+23	normande	normand	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 5
+# sent_id = invasion-2-15-p5-s4
+# text = Il resta la langue principale du pays ;
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	resta	rester	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+3	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+4	langue	langue	NOUN	_	Number=Sing	_	_	_	_
+5	principale	principal	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+6-7	du	_	_	_	_	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	pays	pays	NOUN	_	_	_	_	_	_
+9	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 5
+# sent_id = invasion-2-15-p5-s5
+# text = il fut la langue officielle.
+1	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	fut	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+3	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+4	langue	langue	NOUN	_	Number=Sing	_	_	_	_
+5	officielle	officiel	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+6	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 5
+# sent_id = invasion-2-15-p5-s6
+# text = Les rois francs écrivirent en latin, ils rendirent la justice en latin ;
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	rois	roi	NOUN	_	Number=Plur	_	_	_	_
+3	francs	franc	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+4	écrivirent	écrivre	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+5	en	en	ADP	_	_	_	_	_	_
+6	latin	latin	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+9	rendirent	rendre	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+10	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	justice	justice	NOUN	_	Number=Sing	_	_	_	_
+12	en	en	ADP	_	_	_	_	_	_
+13	latin	latin	NOUN	_	Number=Sing	_	_	_	_
+14	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 5
+# sent_id = invasion-2-15-p5-s7
+# text = ce fut en latin que leurs ordonnances furent rédigées ;
+1	ce	ce	PRON	_	Gender=Masc|Person=3|PronType=Dem	_	_	_	_
+2	fut	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+3	en	en	ADP	_	_	_	_	_	_
+4	latin	latin	NOUN	_	Number=Sing	_	_	_	_
+5	que	que	SCONJ	_	_	_	_	_	_
+6	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+7	ordonnances	ordonnance	NOUN	_	Number=Plur	_	_	_	_
+8	furent	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+9	rédigées	rédiger	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+10	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 5
+# sent_id = invasion-2-15-p5-s8
+# text = c’est en latin qu’ils envoient leurs instructions, même à leurs fonctionnaires.
+1	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+2	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	en	en	ADP	_	_	_	_	_	_
+4	latin	latin	NOUN	_	Number=Sing	_	_	_	_
+5	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+6	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+7	envoient	envoyer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+9	instructions	instruction	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	même	même	ADV	_	_	_	_	_	_
+12	à	à	ADP	_	_	_	_	_	_
+13	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+14	fonctionnaires	fonctionnaire	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 5
+# sent_id = invasion-2-15-p5-s9
+# text = Lorsqu’on mit en écrit les codes germaniques, on se servit du latin.
+1	Lorsqu’	lorsque	SCONJ	_	_	_	_	_	SpaceAfter=No
+2	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+3	mit	mettre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+4	en	en	ADP	_	_	_	_	_	_
+5	écrit	écrit	NOUN	_	Number=Sing	_	_	_	_
+6	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	codes	code	NOUN	_	Number=Plur	_	_	_	_
+8	germaniques	germanique	ADJ	_	Number=Plur	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+11	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+12	servit	servir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+13-14	du	_	_	_	_	_	_	_	_
+13	de	de	ADP	_	_	_	_	_	_
+14	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+15	latin	latin	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 5
+# sent_id = invasion-2-15-p5-s10
+# text = Il a été conservé des actes de donation et de testament qui ont été rédigés par des Francs ou pour des guerriers de cette race : ils étaient toujours écrits en langue latine.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	été	être	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+4	conservé	conserver	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+5-6	des	_	_	_	_	_	_	_	_
+5	de	de	ADP	_	_	_	_	_	_
+6	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	actes	acte	NOUN	_	Number=Plur	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	donation	donation	NOUN	_	Number=Sing	_	_	_	_
+10	et	et	CCONJ	_	_	_	_	_	_
+11	de	de	ADP	_	_	_	_	_	_
+12	testament	testament	NOUN	_	Number=Sing	_	_	_	_
+13	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+14	ont	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	été	être	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+16	rédigés	rédiger	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+17	par	par	ADP	_	_	_	_	_	_
+18-19	des	_	_	_	_	_	_	_	_
+18	de	de	ADP	_	_	_	_	_	_
+19	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+20	Francs	Francs	PROPN	_	Number=Plur	_	_	_	_
+21	ou	ou	CCONJ	_	_	_	_	_	_
+22	pour	pour	ADP	_	_	_	_	_	_
+23-24	des	_	_	_	_	_	_	_	_
+23	de	de	ADP	_	_	_	_	_	_
+24	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+25	guerriers	guerrier	NOUN	_	Number=Plur	_	_	_	_
+26	de	de	ADP	_	_	_	_	_	_
+27	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+28	race	race	NOUN	_	Number=Sing	_	_	_	_
+29	:	:	PUNCT	_	_	_	_	_	_
+30	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+31	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+32	toujours	toujours	ADV	_	_	_	_	_	_
+33	écrits	écrire	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+34	en	en	ADP	_	_	_	_	_	_
+35	langue	langue	NOUN	_	Number=Sing	_	_	_	_
+36	latine	latin	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+37	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-2-15
+# par = 6
+# sent_id = invasion-2-15-p6-s1
+# text = La population gauloise garda ses lois ;
+1	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	population	population	NOUN	_	Number=Sing	_	_	_	_
+3	gauloise	gaulois	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+4	garda	garder	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+5	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+6	lois	loi	NOUN	_	Number=Plur	_	_	_	_
+7	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 6
+# sent_id = invasion-2-15-p6-s2
+# text = l’usage des codes germaniques ne lui fut jamais imposé.
+1	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+2	usage	usage	NOUN	_	Number=Sing	_	_	_	_
+3-4	des	_	_	_	_	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	codes	code	NOUN	_	Number=Plur	_	_	_	_
+6	germaniques	germanique	ADJ	_	Number=Plur	_	_	_	_
+7	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+8	lui	lui	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+9	fut	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+10	jamais	jamais	ADV	_	Polarity=Neg	_	_	_	_
+11	imposé	imposer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 6
+# sent_id = invasion-2-15-p6-s3
+# text = Rien n’indique non plus que les lois romaines fussent regardées comme inférieures à celle des Germains.
+1	Rien	rien	PRON	_	Gender=Masc|Number=Sing|PronType=Neg	_	_	_	_
+2	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+3	indique	indiquer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	non	non	ADV	_	ExtPos=ADV|Polarity=Neg	_	_	_	_
+5	plus	plus	ADV	_	Polarity=Neg	_	_	_	_
+6	que	que	SCONJ	_	_	_	_	_	_
+7	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+8	lois	loi	NOUN	_	Number=Plur	_	_	_	_
+9	romaines	romain	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+10	fussent	être	AUX	_	Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	regardées	regarder	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+12	comme	comme	SCONJ	_	_	_	_	_	_
+13	inférieures	inférieur	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+14	à	à	ADP	_	_	_	_	_	_
+15	celle	celui	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+16-17	des	_	_	_	_	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+18	Germains	germain	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-2-15
+# par = 7
+# sent_id = invasion-2-15-p7-s1
+# text = Qu’un Gaulois et un barbare fussent en procès, le barbare n’avait aucun privilège.
+1	Qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+2	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+3	Gaulois	gaulois	NOUN	_	Number=Sing	_	_	_	_
+4	et	et	CCONJ	_	_	_	_	_	_
+5	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	barbare	barbare	NOUN	_	Number=Sing	_	_	_	_
+7	fussent	être	AUX	_	Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	en	en	ADP	_	_	_	_	_	_
+9	procès	procès	NOUN	_	_	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+12	barbare	barbare	NOUN	_	Number=Sing	_	_	_	_
+13	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+14	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+15	aucun	aucun	DET	_	Gender=Masc|Number=Sing|PronType=Neg	_	_	_	_
+16	privilège	privilège	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-2-15
+# par = 8
+# sent_id = invasion-2-15-p8-s1
+# text = Si les Gaulois avaient été réduits à l’état de race sujette, il n’est pas probable qu’on leur eût laissé l’usage des armes ; or les cités gardèrent leurs milices, commandées par des officiers qui portaient des titres romains.
+1	Si	si	SCONJ	_	_	_	_	_	_
+2	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	Gaulois	Gaulois	PROPN	_	Number=Plur	_	_	_	_
+4	avaient	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	été	être	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+6	réduits	réduire	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+7	à	à	ADP	_	_	_	_	_	_
+8	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+9	état	état	NOUN	_	Number=Sing	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	race	race	NOUN	_	Number=Sing	_	_	_	_
+12	sujette	sujet	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+15	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+16	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+18	probable	probable	ADJ	_	Number=Sing	_	_	_	_
+19	qu’on	qu'on	SCONJ	_	_	_	_	_	_
+20	leur	eux	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+21	eût	avoir	AUX	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+22	laissé	laisser	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+23	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+24	usage	usage	NOUN	_	Number=Sing	_	_	_	_
+25-26	des	_	_	_	_	_	_	_	_
+25	de	de	ADP	_	_	_	_	_	_
+26	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+27	armes	arme	NOUN	_	Number=Plur	_	_	_	_
+28	;	;	PUNCT	_	_	_	_	_	_
+29	or	or	CCONJ	_	_	_	_	_	_
+30	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+31	cités	cité	NOUN	_	Number=Plur	_	_	_	_
+32	gardèrent	garder	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+33	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+34	milices	milice	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+35	,	,	PUNCT	_	_	_	_	_	_
+36	commandées	commander	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+37	par	par	ADP	_	_	_	_	_	_
+38-39	des	_	_	_	_	_	_	_	_
+38	de	de	ADP	_	_	_	_	_	_
+39	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+40	officiers	officier	NOUN	_	Number=Plur	_	_	_	_
+41	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+42	portaient	porter	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+43-44	des	_	_	_	_	_	_	_	_
+43	de	de	ADP	_	_	_	_	_	_
+44	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+45	titres	titre	NOUN	_	Number=Plur	_	_	_	_
+46	romains	romain	ADJ	_	Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+47	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 8
+# sent_id = invasion-2-15-p8-s2
+# text = Les Gaulois étaient astreints, comme les Francs, au service militaire, et les Mérovingiens ne craignaient pas de les employer comme soldats.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	Gaulois	Gaulois	PROPN	_	Number=Plur	_	_	_	_
+3	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	astreints	astreindre	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	comme	comme	ADP	_	_	_	_	_	_
+7	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+8	Francs	Francs	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10-11	au	_	_	_	_	_	_	_	_
+10	à	à	ADP	_	_	_	_	_	_
+11	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+12	service	service	NOUN	_	Number=Sing	_	_	_	_
+13	militaire	militaire	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	et	et	CCONJ	_	_	_	_	_	_
+16	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+17	Mérovingiens	mérovingien	PROPN	_	Number=Plur	_	_	_	_
+18	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+19	craignaient	craindre	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+20	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+21	de	de	ADP	_	_	_	_	_	_
+22	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+23	employer	employer	VERB	_	VerbForm=Inf	_	_	_	_
+24	comme	comme	ADP	_	_	_	_	_	_
+25	soldats	soldat	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 8
+# sent_id = invasion-2-15-p8-s3
+# text = Dans les querelles des rois et dans les batailles, les troupes gauloises figurent fréquemment ;
+1	Dans	dans	ADP	_	_	_	_	_	_
+2	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	querelles	querelle	NOUN	_	Number=Plur	_	_	_	_
+4-5	des	_	_	_	_	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	rois	roi	NOUN	_	Number=Plur	_	_	_	_
+7	et	et	CCONJ	_	_	_	_	_	_
+8	dans	dans	ADP	_	_	_	_	_	_
+9	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	batailles	bataille	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+13	troupes	troupe	NOUN	_	Number=Plur	_	_	_	_
+14	gauloises	gaulois	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+15	figurent	figurer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+16	fréquemment	fréquemment	ADV	_	_	_	_	_	_
+17	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 8
+# sent_id = invasion-2-15-p8-s4
+# text = il ne paraît d’ailleurs à aucun signe qu’elles fussent méprisées.
+1	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+3	paraît	paraître	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	d’	de	ADP	_	ExtPos=ADV	_	_	_	SpaceAfter=No
+5	ailleurs	ailleurs	ADV	_	_	_	_	_	_
+6	à	à	ADP	_	_	_	_	_	_
+7	aucun	aucun	DET	_	Gender=Masc|Number=Sing|PronType=Neg	_	_	_	_
+8	signe	signe	NOUN	_	Number=Sing	_	_	_	_
+9	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+10	elles	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+11	fussent	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+12	méprisées	mépriser	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-2-15
+# par = 9
+# sent_id = invasion-2-15-p9-s1
+# text = Les Gaulois n’étaient pas seulement soldats, ils pouvaient commander les armées.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	Gaulois	Gaulois	PROPN	_	Number=Plur	_	_	_	_
+3	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+4	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+6	seulement	seulement	ADV	_	_	_	_	_	_
+7	soldats	soldat	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+10	pouvaient	pouvoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+11	commander	commander	VERB	_	VerbForm=Inf	_	_	_	_
+12	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+13	armées	armée	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 9
+# sent_id = invasion-2-15-p9-s2
+# text = Les Mérovingiens leur confièrent plus d’une fois les plus hauts grades militaires.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	Mérovingiens	Mérovingiens	PROPN	_	Number=Plur	_	_	_	_
+3	leur	eux	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+4	confièrent	confier	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+5	plus	plus	ADV	_	ExtPos=PRON	_	_	_	_
+6	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+7	une	un	NUM	_	Gender=Fem	_	_	_	_
+8	fois	fois	NOUN	_	_	_	_	_	_
+9	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	plus	plus	ADV	_	_	_	_	_	_
+11	hauts	haut	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+12	grades	grade	NOUN	_	Number=Plur	_	_	_	_
+13	militaires	militaire	ADJ	_	Number=Plur	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 9
+# sent_id = invasion-2-15-p9-s3
+# text = Il est même assez curieux que le général le plus habile et le plus heureux du VIe siècle ait été un Gaulois ;
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	même	même	ADV	_	_	_	_	_	_
+4	assez	assez	ADV	_	_	_	_	_	_
+5	curieux	curieux	ADJ	_	Gender=Masc	_	_	_	_
+6	que	que	SCONJ	_	_	_	_	_	_
+7	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	général	général	NOUN	_	Number=Sing	_	_	_	_
+9	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	plus	plus	ADV	_	_	_	_	_	_
+11	habile	habile	ADJ	_	Number=Sing	_	_	_	_
+12	et	et	CCONJ	_	_	_	_	_	_
+13	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+14	plus	plus	ADV	_	_	_	_	_	_
+15	heureux	heureux	ADJ	_	Gender=Masc	_	_	_	_
+16-17	du	_	_	_	_	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+18	VIe	VIe	ADJ	_	Gender=Masc|Number=Sing|NumType=Ord	_	_	_	_
+19	siècle	siècle	NOUN	_	Number=Sing	_	_	_	_
+20	ait	avoir	AUX	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+21	été	être	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+22	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+23	Gaulois	Gaulois	PROPN	_	Gender=Masc|Number=Sing	_	_	_	_
+24	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 9
+# sent_id = invasion-2-15-p9-s4
+# text = il s’appelait Eunius Mummolus.
+1	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+3	appelait	appeler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	Eunius	Eunius	PROPN	_	_	_	_	_	_
+5	Mummolus	Mummolus	PROPN	_	_	_	_	_	SpaceAfter=No
+6	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 9
+# sent_id = invasion-2-15-p9-s5
+# text = Les rois Chilpéric et Gontran se disputant la possession de l’Aquitaine, leurs deux armées étaient commandées par deux Gaulois, Mummolus et Désidérius.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	rois	roi	NOUN	_	Number=Plur	_	_	_	_
+3	Chilpéric	Chilpéric	PROPN	_	_	_	_	_	_
+4	et	et	CCONJ	_	_	_	_	_	_
+5	Gontran	Gontran	PROPN	_	_	_	_	_	_
+6	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+7	disputant	disputer	VERB	_	VerbForm=Part	_	_	_	_
+8	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	possession	possession	NOUN	_	Number=Sing	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+12	Aquitaine	Aquitaine	PROPN	_	Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+15	deux	deux	NUM	_	_	_	_	_	_
+16	armées	armée	NOUN	_	Number=Plur	_	_	_	_
+17	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+18	commandées	commander	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+19	par	par	ADP	_	_	_	_	_	_
+20	deux	deux	NUM	_	_	_	_	_	_
+21	Gaulois	Gaulois	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	Mummolus	Mummolus	PROPN	_	_	_	_	_	_
+24	et	et	CCONJ	_	_	_	_	_	_
+25	Désidérius	Désidérius	PROPN	_	_	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-2-15
+# par = 10
+# sent_id = invasion-2-15-p10-s1
+# text = Les Gaulois siégeaient dans les tribunaux au même titre que les Francs.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	Gaulois	Gaulois	PROPN	_	Number=Plur	_	_	_	_
+3	siégeaient	siéger	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	dans	dans	ADP	_	_	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	tribunaux	tribunal	NOUN	_	Number=Plur	_	_	_	_
+7-8	au	_	_	_	_	_	_	_	_
+7	à	à	ADP	_	_	_	_	_	_
+8	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	même	même	ADJ	_	Number=Sing	_	_	_	_
+10	titre	titre	NOUN	_	Number=Sing	_	_	_	_
+11	que	que	SCONJ	_	_	_	_	_	_
+12	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+13	Francs	Francs	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-2-15
+# par = 11
+# sent_id = invasion-2-15-p11-s1
+# text = Ce qu’on appelait Mall en langue germanique, [comme ce qu’on nommait] conventus en langue latine, était composé d’hommes des deux races indifféremment.
+1	Ce	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+2	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+3	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+4	appelait	appeler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	Mall	Mall	PROPN	_	_	_	_	_	_
+6	en	en	ADP	_	_	_	_	_	_
+7	langue	langue	NOUN	_	Number=Sing	_	_	_	_
+8	germanique	germanique	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	[	[	PUNCT	_	_	_	_	_	SpaceAfter=No
+11	comme	comme	SCONJ	_	_	_	_	_	_
+12	ce	ce	PRON	_	Gender=Masc|Person=3|PronType=Dem	_	_	_	_
+13	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+14	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+15	nommait	nommer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+16	]	]	PUNCT	_	_	_	_	_	_
+17	conventus	conventus	X	_	Foreign=Yes	_	_	_	_
+18	en	en	ADP	_	_	_	_	_	_
+19	langue	langue	NOUN	_	Number=Sing	_	_	_	_
+20	latine	latin	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+23	composé	composer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+24	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+25	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+26-27	des	_	_	_	_	_	_	_	_
+26	de	de	ADP	_	_	_	_	_	_
+27	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+28	deux	deux	NUM	_	_	_	_	_	_
+29	races	race	NOUN	_	Number=Plur	_	_	_	_
+30	indifféremment	indifféremment	ADV	_	_	_	_	_	SpaceAfter=No
+31	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 11
+# sent_id = invasion-2-15-p11-s2
+# text = Les assesseurs s’appelaient rachimbourgs dans une langue et boni homines dans l’autre.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	assesseurs	assesseur	NOUN	_	Number=Plur	_	_	_	_
+3	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+4	appelaient	appeler	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	rachimbourgs	rachimbourg	NOUN	_	Number=Plur	_	_	_	_
+6	dans	dans	ADP	_	_	_	_	_	_
+7	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	langue	langue	NOUN	_	Number=Sing	_	_	_	_
+9	et	et	CCONJ	_	_	_	_	_	_
+10	boni	boni	X	_	Foreign=Yes	_	_	_	_
+11	homines	homine	X	_	Foreign=Yes	_	_	_	_
+12	dans	dans	ADP	_	_	_	_	_	_
+13	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+14	autre	autre	PRON	_	Number=Sing|Person=3|PronType=Ind	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 11
+# sent_id = invasion-2-15-p11-s3
+# text = Les Francs n’y étaient en majorité que dans le cas où ils formaient la majorité des propriétaires du canton.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	Francs	Francs	PROPN	_	Number=Plur	_	_	_	_
+3	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+4	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+5	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+6	en	en	ADP	_	_	_	_	_	_
+7	majorité	majorité	NOUN	_	Number=Sing	_	_	_	_
+8	que	que	ADV	_	Polarity=Neg	_	_	_	_
+9	dans	dans	ADP	_	_	_	_	_	_
+10	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+11	cas	cas	NOUN	_	_	_	_	_	_
+12	où	où	PRON	_	PronType=Rel	_	_	_	_
+13	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+14	formaient	former	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+15	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+16	majorité	majorité	NOUN	_	Number=Sing	_	_	_	_
+17-18	des	_	_	_	_	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+19	propriétaires	propriétaire	NOUN	_	Number=Plur	_	_	_	_
+20-21	du	_	_	_	_	_	_	_	_
+20	de	de	ADP	_	_	_	_	_	_
+21	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+22	canton	canton	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 11
+# sent_id = invasion-2-15-p11-s4
+# text = Dans chaque procès on avait égard à la race de l’accusé ou du défendeur ;
+1	Dans	dans	ADP	_	_	_	_	_	_
+2	chaque	chaque	DET	_	Number=Sing|PronType=Ind	_	_	_	_
+3	procès	procès	NOUN	_	_	_	_	_	_
+4	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+5	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+6	égard	égard	NOUN	_	Number=Sing	_	_	_	_
+7	à	à	ADP	_	_	_	_	_	_
+8	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	race	race	NOUN	_	Number=Sing	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+12	accusé	accusé	NOUN	_	Number=Sing	_	_	_	_
+13	ou	ou	CCONJ	_	_	_	_	_	_
+14-15	du	_	_	_	_	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+16	défendeur	défendeur	NOUN	_	Number=Sing	_	_	_	_
+17	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 11
+# sent_id = invasion-2-15-p11-s5
+# text = on n’avait pas égard à celle du juge.
+1	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+3	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+5	égard	égard	NOUN	_	Number=Sing	_	_	_	_
+6	à	à	ADP	_	_	_	_	_	_
+7	celle	celui	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+8-9	du	_	_	_	_	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	juge	juge	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 11
+# sent_id = invasion-2-15-p11-s6
+# text = Il pouvait arriver qu’un Franc fût jugé par un tribunal composé en majorité de Gaulois.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	pouvait	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	arriver	arriver	VERB	_	VerbForm=Inf	_	_	_	_
+4	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+5	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	Franc	Franc	PROPN	_	Gender=Masc|Number=Sing	_	_	_	_
+7	fût	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+8	jugé	juger	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+9	par	par	ADP	_	_	_	_	_	_
+10	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+11	tribunal	tribunal	NOUN	_	Number=Sing	_	_	_	_
+12	composé	composer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+13	en	en	ADP	_	_	_	_	_	_
+14	majorité	majorité	NOUN	_	Number=Sing	_	_	_	_
+15	de	de	ADP	_	_	_	_	_	_
+16	Gaulois	Gaulois	PROPN	_	_	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-2-15
+# par = 12
+# sent_id = invasion-2-15-p12-s1
+# text = On a dit que les Francs avaient été exemptés de l’impôt et que les Gaulois seuls y avaient été assujettis ; mais c’est là une assertion qui n’a été appuyée jusqu’ici d’aucune preuve certaine.
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	dit	dire	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+4	que	que	SCONJ	_	_	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	Francs	Francs	PROPN	_	Number=Plur	_	_	_	_
+7	avaient	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+8	été	être	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+9	exemptés	exempter	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+12	impôt	impôt	NOUN	_	Number=Sing	_	_	_	_
+13	et	et	CCONJ	_	_	_	_	_	_
+14	que	que	SCONJ	_	_	_	_	_	_
+15	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+16	Gaulois	Gaulois	NOUN	_	Number=Plur	_	_	_	_
+17	seuls	seul	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+18	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+19	avaient	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+20	été	être	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+21	assujettis	assujettir	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+22	;	;	PUNCT	_	_	_	_	_	_
+23	mais	mais	CCONJ	_	_	_	_	_	_
+24	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+25	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+26	là	là	ADV	_	_	_	_	_	_
+27	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+28	assertion	assertion	NOUN	_	Number=Sing	_	_	_	_
+29	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+30	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+31	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+32	été	être	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+33	appuyée	appuyer	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+34	jusqu’	jusque	ADP	_	_	_	_	_	SpaceAfter=No
+35	ici	ici	ADV	_	_	_	_	_	_
+36	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+37	aucune	aucun	DET	_	Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+38	preuve	preuve	NOUN	_	Number=Sing	_	_	_	_
+39	certaine	certain	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+40	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 12
+# sent_id = invasion-2-15-p12-s2
+# text = Il n’y a pas dans les ordonnances des rois un seul mot qui indique que les hommes de race franque fussent traités autrement que ceux de race gauloise.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+3	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+4	a	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+6	dans	dans	ADP	_	_	_	_	_	_
+7	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+8	ordonnances	ordonnance	NOUN	_	Number=Plur	_	_	_	_
+9-10	des	_	_	_	_	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	rois	roi	NOUN	_	Number=Plur	_	_	_	_
+12	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	seul	seul	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+14	mot	mot	NOUN	_	Number=Sing	_	_	_	_
+15	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+16	indique	indiquer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	que	que	SCONJ	_	_	_	_	_	_
+18	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+19	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+20	de	de	ADP	_	_	_	_	_	_
+21	race	race	NOUN	_	Number=Sing	_	_	_	_
+22	franque	franc	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+23	fussent	être	AUX	_	Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+24	traités	traiter	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+25	autrement	autrement	ADV	_	_	_	_	_	_
+26	que	que	SCONJ	_	_	_	_	_	_
+27	ceux	celui	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Dem	_	_	_	_
+28	de	de	ADP	_	_	_	_	_	_
+29	race	race	NOUN	_	Number=Sing	_	_	_	_
+30	gauloise	gaulois	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+31	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 12
+# sent_id = invasion-2-15-p12-s3
+# text = Tous les actes législatifs des Mérovingiens s’adressent indistinctement aux deux populations.
+1	Tous	tout	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+2	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	actes	acte	NOUN	_	Number=Plur	_	_	_	_
+4	législatifs	législatif	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+5-6	des	_	_	_	_	_	_	_	_
+5	de	de	ADP	_	_	_	_	_	_
+6	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	Mérovingiens	Mérovingiens	PROPN	_	Number=Plur	_	_	_	_
+8	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+9	adressent	adresser	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	indistinctement	indistinctement	ADV	_	_	_	_	_	_
+11-12	aux	_	_	_	_	_	_	_	_
+11	à	à	ADP	_	_	_	_	_	_
+12	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+13	deux	deux	NUM	_	_	_	_	_	_
+14	populations	population	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-2-15
+# par = 13
+# sent_id = invasion-2-15-p13-s1
+# text = Le mépris pour la race gauloise ne perce nulle part dans les documents d’origine germanique.
+1	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	mépris	mépris	NOUN	_	_	_	_	_	_
+3	pour	pour	ADP	_	_	_	_	_	_
+4	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	race	race	NOUN	_	Number=Sing	_	_	_	_
+6	gauloise	gaulois	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+7	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+8	perce	percer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	nulle	nul	DET	_	Gender=Fem|Number=Sing|PronType=Ind	_	_	_	_
+10	part	part	NOUN	_	Number=Sing	_	_	_	_
+11	dans	dans	ADP	_	_	_	_	_	_
+12	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+13	documents	document	NOUN	_	Number=Plur	_	_	_	_
+14	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+15	origine	origine	NOUN	_	Number=Sing	_	_	_	_
+16	germanique	germanique	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 13
+# sent_id = invasion-2-15-p13-s2
+# text = Les Lois des Wisigoths et des Burgondes prononcent dans les termes les plus clairs que les Romains sont en toutes choses les égaux des Germains.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	Lois	loi	NOUN	_	Number=Plur	_	_	_	_
+3-4	des	_	_	_	_	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	Wisigoths	Wisigoths	PROPN	_	Number=Plur	_	_	_	_
+6	et	et	CCONJ	_	_	_	_	_	_
+7-8	des	_	_	_	_	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	Burgondes	Burgondes	PROPN	_	Number=Plur	_	_	_	_
+10	prononcent	prononcer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	dans	dans	ADP	_	_	_	_	_	_
+12	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+13	termes	terme	NOUN	_	Number=Plur	_	_	_	_
+14	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+15	plus	plus	ADV	_	_	_	_	_	_
+16	clairs	clair	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+17	que	que	SCONJ	_	_	_	_	_	_
+18	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+19	Romains	romain	NOUN	_	Number=Plur	_	_	_	_
+20	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+21	en	en	ADP	_	_	_	_	_	_
+22	toutes	tout	DET	_	Gender=Fem|Number=Plur|PronType=Ind	_	_	_	_
+23	choses	chose	NOUN	_	Number=Plur	_	_	_	_
+24	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+25	égaux	égal	NOUN	_	Number=Plur	_	_	_	_
+26-27	des	_	_	_	_	_	_	_	_
+26	de	de	ADP	_	_	_	_	_	_
+27	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+28	Germains	germain	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+29	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 13
+# sent_id = invasion-2-15-p13-s3
+# text = La Loi Salique ne laisse voir par aucun mot que les Gaulois fussent des vaincus et des sujets.
+1	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	Loi	loi	NOUN	_	Number=Sing	_	_	_	_
+3	Salique	Salique	PROPN	_	_	_	_	_	_
+4	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+5	laisse	laisser	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	voir	voir	VERB	_	VerbForm=Inf	_	_	_	_
+7	par	par	ADP	_	_	_	_	_	_
+8	aucun	aucun	DET	_	Gender=Masc|Number=Sing|PronType=Neg	_	_	_	_
+9	mot	mot	NOUN	_	Number=Sing	_	_	_	_
+10	que	que	SCONJ	_	_	_	_	_	_
+11	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	Gaulois	Gaulois	PROPN	_	Number=Plur	_	_	_	_
+13	fussent	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14-15	des	_	_	_	_	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+16	vaincus	vaincre	VERB	_	Number=Plur	_	_	_	_
+17	et	et	CCONJ	_	_	_	_	_	_
+18-19	des	_	_	_	_	_	_	_	_
+18	de	de	ADP	_	_	_	_	_	_
+19	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+20	sujets	sujet	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 13
+# sent_id = invasion-2-15-p13-s4
+# text = Elle commence par un prologue qui est une sorte de chant national : le peuple franc vante ses vertus, il ne parle pas de ses victoires ;
+1	Elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	commence	commencer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	par	par	ADP	_	_	_	_	_	_
+4	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	prologue	prologue	NOUN	_	Number=Sing	_	_	_	_
+6	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+7	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	sorte	sorte	NOUN	_	Number=Sing	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	chant	chant	NOUN	_	Number=Sing	_	_	_	_
+12	national	national	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+13	:	:	PUNCT	_	_	_	_	_	_
+14	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+15	peuple	peuple	NOUN	_	Number=Sing	_	_	_	_
+16	franc	franc	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+17	vante	vanter	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+18	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+19	vertus	vertu	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+22	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+23	parle	parler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+24	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+25	de	de	ADP	_	_	_	_	_	_
+26	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+27	victoires	victoire	NOUN	_	Number=Plur	_	_	_	_
+28	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 13
+# sent_id = invasion-2-15-p13-s5
+# text = il rappelle qu’il a été sujet de l’Empire, et qu’il s’en est affranchi ;
+1	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	rappelle	rappeler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+4	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+5	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	été	être	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+7	sujet	sujet	NOUN	_	Number=Sing	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+10	Empire	empire	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	et	et	CCONJ	_	_	_	_	_	_
+13	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+14	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+15	s’	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+16	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+17	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+18	affranchi	affranchir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+19	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 13
+# sent_id = invasion-2-15-p13-s6
+# text = il ne dit pas qu’il ait été à son tour conquérant et dominateur.
+1	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+3	dit	dire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+5	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+6	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+7	ait	avoir	AUX	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	été	être	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+9	à	à	ADP	_	_	_	_	_	_
+10	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+11	tour	tour	NOUN	_	Number=Sing	_	_	_	_
+12	conquérant	conquérant	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+13	et	et	CCONJ	_	_	_	_	_	_
+14	dominateur	dominateur	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-2-15
+# par = 14
+# sent_id = invasion-2-15-p14-s1
+# text = Les Gaulois tenaient le même rang que les Francs dans l’entourage de Clovis et de ses successeurs.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	Gaulois	Gaulois	PROPN	_	Number=Plur	_	_	_	_
+3	tenaient	tenir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	même	même	ADJ	_	Number=Sing	_	_	_	_
+6	rang	rang	NOUN	_	Number=Sing	_	_	_	_
+7	que	que	SCONJ	_	_	_	_	_	_
+8	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	Francs	Francs	PROPN	_	Number=Plur	_	_	_	_
+10	dans	dans	ADP	_	_	_	_	_	_
+11	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+12	entourage	entourage	NOUN	_	Number=Sing	_	_	_	_
+13	de	de	ADP	_	_	_	_	_	_
+14	Clovis	Clovis	PROPN	_	_	_	_	_	_
+15	et	et	CCONJ	_	_	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+18	successeurs	successeur	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-2-15
+# par = 15
+# sent_id = invasion-2-15-p15-s1
+# text = Les rois se servaient indifféremment des uns et des autres comme conseillers, comme ambassadeurs, comme ministres, comme généraux d’armée.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	rois	roi	NOUN	_	Number=Plur	_	_	_	_
+3	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+4	servaient	servir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	indifféremment	indifféremment	ADV	_	_	_	_	_	_
+6-7	des	_	_	_	_	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+8	uns	un	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Ind	_	_	_	_
+9	et	et	CCONJ	_	_	_	_	_	_
+10-11	des	_	_	_	_	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	autres	autre	PRON	_	Number=Plur|Person=3|PronType=Ind	_	_	_	_
+13	comme	comme	ADP	_	_	_	_	_	_
+14	conseillers	conseiller	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	comme	comme	ADP	_	_	_	_	_	_
+17	ambassadeurs	ambassadeur	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	comme	comme	ADP	_	_	_	_	_	_
+20	ministres	ministre	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	comme	comme	ADP	_	_	_	_	_	_
+23	généraux	général	NOUN	_	Number=Plur	_	_	_	_
+24	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+25	armée	armée	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 15
+# sent_id = invasion-2-15-p15-s2
+# text = Saint Remi et Aurélianus étaient les principaux conseillers de Clovis ; les ministres de Clotaire Ier étaient Plato et Sabaudus ; ceux de Théodebert furent successivement Sécundinus, Astériolus, Parthénius et l’Aquitain Aridius.
+1	Saint	Saint	PROPN	_	_	_	_	_	_
+2	Remi	Remi	PROPN	_	_	_	_	_	_
+3	et	et	CCONJ	_	_	_	_	_	_
+4	Aurélianus	Aurélianus	PROPN	_	_	_	_	_	_
+5	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+6	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	principaux	principal	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+8	conseillers	conseiller	NOUN	_	Number=Plur	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	Clovis	Clovis	PROPN	_	_	_	_	_	_
+11	;	;	PUNCT	_	_	_	_	_	_
+12	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+13	ministres	ministre	NOUN	_	Number=Plur	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	Clotaire	Clotaire	PROPN	_	_	_	_	_	_
+16	Ier	Ier	ADJ	_	_	_	_	_	_
+17	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+18	Plato	Plato	PROPN	_	_	_	_	_	_
+19	et	et	CCONJ	_	_	_	_	_	_
+20	Sabaudus	Sabaudus	PROPN	_	_	_	_	_	_
+21	;	;	PUNCT	_	_	_	_	_	_
+22	ceux	celui	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Dem	_	_	_	_
+23	de	de	ADP	_	_	_	_	_	_
+24	Théodebert	Théodebert	PROPN	_	_	_	_	_	_
+25	furent	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+26	successivement	successivement	ADV	_	_	_	_	_	_
+27	Sécundinus	Sécundinus	PROPN	_	_	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	_	_	_	_	_	_
+29	Astériolus	Astériolus	PROPN	_	_	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	_	_	_	_	_	_
+31	Parthénius	Parthénius	PROPN	_	_	_	_	_	_
+32	et	et	CCONJ	_	_	_	_	_	_
+33	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+34	Aquitain	Aquitain	PROPN	_	Number=Sing	_	_	_	_
+35	Aridius	Aridius	PROPN	_	_	_	_	_	SpaceAfter=No
+36	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 15
+# sent_id = invasion-2-15-p15-s3
+# text = Un peu plus tard nous voyons le Romain Protadius et le Romain Claudius devenir maires du Palais en Bourgogne ; deux autres Romains le furent même en Austrasie.
+1	Un	un	DET	_	Definite=Ind|ExtPos=ADV|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	peu	peu	NOUN	_	_	_	_	_	_
+3	plus	plus	ADV	_	_	_	_	_	_
+4	tard	tard	ADV	_	_	_	_	_	_
+5	nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+6	voyons	voir	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	Romain	Romain	PROPN	_	Gender=Masc|Number=Sing	_	_	_	_
+9	Protadius	Protadius	PROPN	_	_	_	_	_	_
+10	et	et	CCONJ	_	_	_	_	_	_
+11	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+12	Romain	Romain	PROPN	_	Gender=Masc|Number=Sing	_	_	_	_
+13	Claudius	Claudius	PROPN	_	_	_	_	_	_
+14	devenir	devenir	VERB	_	VerbForm=Inf	_	_	_	_
+15	maires	maire	NOUN	_	Number=Plur	_	_	_	_
+16-17	du	_	_	_	_	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+18	Palais	palais	NOUN	_	_	_	_	_	_
+19	en	en	ADP	_	_	_	_	_	_
+20	Bourgogne	Bourgogne	PROPN	_	_	_	_	_	_
+21	;	;	PUNCT	_	_	_	_	_	_
+22	deux	deux	NUM	_	_	_	_	_	_
+23	autres	autre	ADJ	_	Number=Plur	_	_	_	_
+24	Romains	romain	NOUN	_	Number=Plur	_	_	_	_
+25	le	lui	PRON	_	Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+26	furent	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+27	même	même	ADV	_	_	_	_	_	_
+28	en	en	ADP	_	_	_	_	_	_
+29	Austrasie	Austrasie	PROPN	_	_	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 15
+# sent_id = invasion-2-15-p15-s4
+# text = Les fonctions administratives étaient souvent exercées par des hommes de naissance gauloise ; on en voit beaucoup qui sont comtes, ducs, patrices.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	fonctions	fonction	NOUN	_	Number=Plur	_	_	_	_
+3	administratives	administratif	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+4	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	souvent	souvent	ADV	_	_	_	_	_	_
+6	exercées	exercer	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+7	par	par	ADP	_	_	_	_	_	_
+8-9	des	_	_	_	_	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+11	de	de	ADP	_	_	_	_	_	_
+12	naissance	naissance	NOUN	_	Number=Sing	_	_	_	_
+13	gauloise	gaulois	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+14	;	;	PUNCT	_	_	_	_	_	_
+15	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+16	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+17	voit	voir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+18	beaucoup	beaucoup	ADV	_	_	_	_	_	_
+19	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+20	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+21	comtes	comte	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	ducs	duc	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	_	_	_	_	_	_
+25	patrices	patrice	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 15
+# sent_id = invasion-2-15-p15-s5
+# text = Une ordonnance d’un roi burgonde est adressée à tous les comtes du royaume « tant romains que burgondes ».
+1	Une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	ordonnance	ordonnance	NOUN	_	Number=Sing	_	_	_	_
+3	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+4	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	roi	roi	NOUN	_	Number=Sing	_	_	_	_
+6	burgonde	burgonde	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+7	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	adressée	adresser	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+9	à	à	ADP	_	_	_	_	_	_
+10	tous	tout	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+11	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	comtes	comte	NOUN	_	Number=Plur	_	_	_	_
+13-14	du	_	_	_	_	_	_	_	_
+13	de	de	ADP	_	_	_	_	_	_
+14	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+15	royaume	royaume	NOUN	_	Number=Sing	_	_	_	_
+16	«	«	PUNCT	_	_	_	_	_	_
+17	tant	tant	ADV	_	_	_	_	_	_
+18	romains	romain	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+19	que	que	SCONJ	_	_	_	_	_	_
+20	burgondes	burgonde	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+21	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 15
+# sent_id = invasion-2-15-p15-s6
+# text = Même dans les provinces du nord, beaucoup de ducs et de comtes étaient des Gaulois.
+1	Même	même	ADV	_	_	_	_	_	_
+2	dans	dans	ADP	_	_	_	_	_	_
+3	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+4	provinces	province	NOUN	_	Number=Plur	_	_	_	_
+5-6	du	_	_	_	_	_	_	_	_
+5	de	de	ADP	_	_	_	_	_	_
+6	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	nord	nord	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	beaucoup	beaucoup	ADV	_	ExtPos=PRON	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	ducs	duc	NOUN	_	Number=Plur	_	_	_	_
+12	et	et	CCONJ	_	_	_	_	_	_
+13	de	de	ADP	_	_	_	_	_	_
+14	comtes	comte	NOUN	_	Number=Plur	_	_	_	_
+15	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+16-17	des	_	_	_	_	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+18	Gaulois	Gaulois	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 15
+# sent_id = invasion-2-15-p15-s7
+# text = Si l’on examinait la liste des hauts fonctionnaires dont les noms nous sont parvenus, on y compterait plus de Gaulois que de Germains.
+1	Si	si	SCONJ	_	_	_	_	_	_
+2	l’on	on	PRON	_	Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+3	examinait	examiner	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	liste	liste	NOUN	_	Number=Sing	_	_	_	_
+6-7	des	_	_	_	_	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+8	hauts	haut	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+9	fonctionnaires	fonctionnaire	NOUN	_	Number=Plur	_	_	_	_
+10	dont	dont	PRON	_	PronType=Rel	_	_	_	_
+11	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	noms	nom	NOUN	_	Number=Plur	_	_	_	_
+13	nous	nous	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+14	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	parvenus	parvenir	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+18	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+19	compterait	compter	VERB	_	Mood=Cnd|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+20	plus	plus	ADV	_	ExtPos=PRON	_	_	_	_
+21	de	de	ADP	_	_	_	_	_	_
+22	Gaulois	gaulois	NOUN	_	_	_	_	_	_
+23	que	que	SCONJ	_	_	_	_	_	_
+24	de	de	ADP	_	_	_	_	_	_
+25	Germains	germain	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 15
+# sent_id = invasion-2-15-p15-s8
+# text = Il arrivait donc fréquemment que des Francs fussent administrés par un comte gaulois, fussent cités en justice et punis par lui, dussent enfin le suivre à la guerre et lui obéir comme à leur capitaine.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	arrivait	arriver	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	donc	donc	ADV	_	_	_	_	_	_
+4	fréquemment	fréquemment	ADV	_	_	_	_	_	_
+5	que	que	SCONJ	_	_	_	_	_	_
+6-7	des	_	_	_	_	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+8	Francs	Francs	PROPN	_	Number=Plur	_	_	_	_
+9	fussent	être	AUX	_	Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	administrés	administrer	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+11	par	par	ADP	_	_	_	_	_	_
+12	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	comte	comte	NOUN	_	Number=Sing	_	_	_	_
+14	gaulois	gaulois	ADJ	_	Gender=Masc	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	fussent	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	cités	citer	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+18	en	en	ADP	_	_	_	_	_	_
+19	justice	justice	NOUN	_	Number=Sing	_	_	_	_
+20	et	et	CCONJ	_	_	_	_	_	_
+21	punis	punir	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+22	par	par	ADP	_	_	_	_	_	_
+23	lui	lui	PRON	_	Emph=Yes|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	_	_	_	_	_	_
+25	dussent	dusser	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+26	enfin	enfin	ADV	_	_	_	_	_	_
+27	le	lui	PRON	_	Case=Acc|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+28	suivre	suivre	VERB	_	VerbForm=Inf	_	_	_	_
+29	à	à	ADP	_	_	_	_	_	_
+30	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+31	guerre	guerre	NOUN	_	Number=Sing	_	_	_	_
+32	et	et	CCONJ	_	_	_	_	_	_
+33	lui	lui	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+34	obéir	obéir	VERB	_	VerbForm=Inf	_	_	_	_
+35	comme	comme	SCONJ	_	_	_	_	_	_
+36	à	à	ADP	_	_	_	_	_	_
+37	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+38	capitaine	capitaine	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+39	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 15
+# sent_id = invasion-2-15-p15-s9
+# text = Cela était ordinaire, et nous ne voyons aucun signe que cela surprît ou choquât les contemporains.
+1	Cela	cela	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+2	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	ordinaire	ordinaire	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	et	et	CCONJ	_	_	_	_	_	_
+6	nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+7	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+8	voyons	voir	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	aucun	aucun	DET	_	Gender=Masc|Number=Sing|PronType=Neg	_	_	_	_
+10	signe	signe	NOUN	_	Number=Sing	_	_	_	_
+11	que	que	SCONJ	_	_	_	_	_	_
+12	cela	cela	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+13	surprît	surprendre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+14	ou	ou	CCONJ	_	_	_	_	_	_
+15	choquât	choquer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+16	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+17	contemporains	contemporain	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-2-15
+# par = 16
+# sent_id = invasion-2-15-p16-s1
+# text = Les mariages étaient permis entre les deux races, et ils n’étaient pas rares.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	mariages	mariage	NOUN	_	Number=Plur	_	_	_	_
+3	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	permis	permettre	VERB	_	Gender=Masc|VerbForm=Part|Voice=Pass	_	_	_	_
+5	entre	entre	ADP	_	_	_	_	_	_
+6	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	deux	deux	NUM	_	_	_	_	_	_
+8	races	race	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	et	et	CCONJ	_	_	_	_	_	_
+11	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+12	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+13	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+14	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+15	rares	rare	ADJ	_	Number=Plur	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 16
+# sent_id = invasion-2-15-p16-s2
+# text = Les chroniqueurs et surtout les auteurs des Vies des saints signalent souvent ces mariages au VIe et au VIIe siècle.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	chroniqueurs	chroniqueur	NOUN	_	Number=Plur	_	_	_	_
+3	et	et	CCONJ	_	_	_	_	_	_
+4	surtout	surtout	ADV	_	_	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	auteurs	auteur	NOUN	_	Number=Plur	_	_	_	_
+7-8	des	_	_	_	_	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	Vies	vie	NOUN	_	Number=Plur	_	_	_	_
+10-11	des	_	_	_	_	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	saints	saint	NOUN	_	Number=Plur	_	_	_	_
+13	signalent	signaler	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	souvent	souvent	ADV	_	_	_	_	_	_
+15	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+16	mariages	mariage	NOUN	_	Number=Plur	_	_	_	_
+17-18	au	_	_	_	_	_	_	_	_
+17	à	à	ADP	_	_	_	_	_	_
+18	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+19	VIe	VIe	ADJ	_	Gender=Masc|Number=Sing|NumType=Ord	_	_	_	_
+20	et	et	CCONJ	_	_	_	_	_	_
+21-22	au	_	_	_	_	_	_	_	_
+21	à	à	ADP	_	_	_	_	_	_
+22	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+23	VIIe	VIIe	ADJ	_	Gender=Masc|Number=Sing|NumType=Ord	_	_	_	_
+24	siècle	siècle	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 16
+# sent_id = invasion-2-15-p16-s3
+# text = Rien n’autorise à supposer que l’union d’un Franc avec une Gauloise passât pour une mésalliance ; tout porte à croire, au contraire, qu’une telle union était fort recherchée et était réputée honorable.
+1	Rien	rien	PRON	_	Gender=Masc|Number=Sing|PronType=Neg	_	_	_	_
+2	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+3	autorise	autoriser	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	à	à	ADP	_	_	_	_	_	_
+5	supposer	supposer	VERB	_	VerbForm=Inf	_	_	_	_
+6	que	que	SCONJ	_	_	_	_	_	_
+7	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+8	union	union	NOUN	_	Number=Sing	_	_	_	_
+9	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+10	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+11	Franc	Franc	PROPN	_	Gender=Masc|Number=Sing	_	_	_	_
+12	avec	avec	ADP	_	_	_	_	_	_
+13	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	Gauloise	Gauloise	PROPN	_	Gender=Fem|Number=Sing	_	_	_	_
+15	passât	passâr	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+16	pour	pour	ADP	_	_	_	_	_	_
+17	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+18	mésalliance	mésalliance	NOUN	_	Number=Sing	_	_	_	_
+19	;	;	PUNCT	_	_	_	_	_	_
+20	tout	tout	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+21	porte	porter	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+22	à	à	ADP	_	_	_	_	_	_
+23	croire	croire	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	_	_	_	_	_	_
+25-26	au	_	_	_	_	_	_	_	_
+25	à	à	ADP	_	ExtPos=ADV	_	_	_	_
+26	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+27	contraire	contraire	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	_	_	_	_	_	_
+29	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+30	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+31	telle	tel	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+32	union	union	NOUN	_	Number=Sing	_	_	_	_
+33	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+34	fort	fort	ADV	_	_	_	_	_	_
+35	recherchée	rechercher	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+36	et	et	CCONJ	_	_	_	_	_	_
+37	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+38	réputée	réputer	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+39	honorable	honorable	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+40	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 16
+# sent_id = invasion-2-15-p16-s4
+# text = La famille carolingienne comptait des Gallo-Romains dans sa généalogie.
+1	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	famille	famille	NOUN	_	Number=Sing	_	_	_	_
+3	carolingienne	carolingien	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+4	comptait	compter	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5-6	des	_	_	_	_	_	_	_	_
+5	de	de	ADP	_	_	_	_	_	_
+6	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	Gallo-Romains	Gallo-Romains	PROPN	_	Number=Plur	_	_	_	_
+8	dans	dans	ADP	_	_	_	_	_	_
+9	sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+10	généalogie	généalogie	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-2-15
+# par = 17
+# sent_id = invasion-2-15-p17-s1
+# text = Les deux races ne se distinguaient pas par le costume ; les Francs adoptèrent, au moins en temps de paix, l’habillement romain, c’est-à-dire la toge ou robe traînante, quelquefois la chlamyde ;
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	deux	deux	NUM	_	_	_	_	_	_
+3	races	race	NOUN	_	Number=Plur	_	_	_	_
+4	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+5	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+6	distinguaient	distinguer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+7	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+8	par	par	ADP	_	_	_	_	_	_
+9	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	costume	costume	NOUN	_	Number=Sing	_	_	_	_
+11	;	;	PUNCT	_	_	_	_	_	_
+12	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+13	Francs	Francs	PROPN	_	Number=Plur	_	_	_	_
+14	adoptèrent	adopter	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16-17	au	_	_	_	_	_	_	_	_
+16	à	à	ADP	_	ExtPos=ADV	_	_	_	_
+17	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+18	moins	moins	ADV	_	_	_	_	_	_
+19	en	en	ADP	_	_	_	_	_	_
+20	temps	temps	NOUN	_	_	_	_	_	_
+21	de	de	ADP	_	_	_	_	_	_
+22	paix	paix	NOUN	_	_	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+25	habillement	habillement	NOUN	_	Number=Sing	_	_	_	_
+26	romain	romain	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	_	_	_	_	_	_
+28	c’est-à-dire	c'est-à-dire	CCONJ	_	_	_	_	_	_
+29	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+30	toge	toge	NOUN	_	Number=Sing	_	_	_	_
+31	ou	ou	CCONJ	_	_	_	_	_	_
+32	robe	robe	NOUN	_	Number=Sing	_	_	_	_
+33	traînante	traînant	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+34	,	,	PUNCT	_	_	_	_	_	_
+35	quelquefois	quelquefois	ADV	_	_	_	_	_	_
+36	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+37	chlamyde	chlamyde	NOUN	_	Number=Sing	_	_	_	_
+38	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 17
+# sent_id = invasion-2-15-p17-s2
+# text = il n’est pas sûr que, même à la guerre, le vêtement fût différent pour les hommes des deux populations.
+1	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+3	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+5	sûr	sûr	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+6	que	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	même	même	ADV	_	_	_	_	_	_
+9	à	à	ADP	_	_	_	_	_	_
+10	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	guerre	guerre	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+14	vêtement	vêtement	NOUN	_	Number=Sing	_	_	_	_
+15	fût	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+16	différent	différent	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+17	pour	pour	ADP	_	_	_	_	_	_
+18	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+19	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+20-21	des	_	_	_	_	_	_	_	_
+20	de	de	ADP	_	_	_	_	_	_
+21	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+22	deux	deux	NUM	_	_	_	_	_	_
+23	populations	population	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 17
+# sent_id = invasion-2-15-p17-s3
+# text = Elles ne se distinguent pas même par les noms.
+1	Elles	eux	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+3	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+4	distinguent	distinguer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+6	même	même	ADV	_	_	_	_	_	_
+7	par	par	ADP	_	_	_	_	_	_
+8	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	noms	nom	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 17
+# sent_id = invasion-2-15-p17-s4
+# text = Ce serait une grande erreur de croire que tous les personnages qui portent des noms germaniques fussent des Germains.
+1	Ce	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+2	serait	être	AUX	_	Mood=Cnd|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+4	grande	grand	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+5	erreur	erreur	NOUN	_	Number=Sing	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	croire	croire	VERB	_	VerbForm=Inf	_	_	_	_
+8	que	que	SCONJ	_	_	_	_	_	_
+9	tous	tout	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+10	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	personnages	personnage	NOUN	_	Number=Plur	_	_	_	_
+12	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+13	portent	porter	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14-15	des	_	_	_	_	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+16	noms	nom	NOUN	_	Number=Plur	_	_	_	_
+17	germaniques	germanique	ADJ	_	Number=Plur	_	_	_	_
+18	fussent	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+19-20	des	_	_	_	_	_	_	_	_
+19	de	de	ADP	_	_	_	_	_	_
+20	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+21	Germains	germain	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 17
+# sent_id = invasion-2-15-p17-s5
+# text = On rencontre des hommes qui s’appellent Richomer, Arbogast, Gaugéric, Bodégisile, Gundulf, Leudaste, Chremnolène, Sadrégisile, et dont les chroniqueurs disent qu’ils sont de naissance romaine, c’est-à-dire gauloise.
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	rencontre	rencontrer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3-4	des	_	_	_	_	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+6	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+7	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+8	appellent	appeler	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	Richomer	Richomer	PROPN	_	_	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	Arbogast	Arbogast	PROPN	_	_	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	Gaugéric	Gaugéric	PROPN	_	_	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	Bodégisile	Bodégisile	PROPN	_	_	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	Gundulf	Gundulf	PROPN	_	_	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	Leudaste	Leudaste	PROPN	_	_	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	Chremnolène	Chremnolène	PROPN	_	_	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	Sadrégisile	Sadrégisile	PROPN	_	_	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	_	_	_	_	_	_
+25	et	et	CCONJ	_	_	_	_	_	_
+26	dont	dont	PRON	_	PronType=Rel	_	_	_	_
+27	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+28	chroniqueurs	chroniqueur	NOUN	_	Number=Plur	_	_	_	_
+29	disent	dire	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+30	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+31	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+32	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+33	de	de	ADP	_	_	_	_	_	_
+34	naissance	naissance	NOUN	_	Number=Sing	_	_	_	_
+35	romaine	romain	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+36	,	,	PUNCT	_	_	_	_	_	_
+37	c’est-à-dire	c'est-à-dire	CCONJ	_	_	_	_	_	_
+38	gauloise	gaulois	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+39	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-2-15
+# par = 18
+# sent_id = invasion-2-15-p18-s1
+# text = Plusieurs Francs, au contraire, portent des noms tout à fait romains.
+1	Plusieurs	plusieurs	DET	_	Number=Plur|PronType=Ind	_	_	_	_
+2	Francs	Francs	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4-5	au	_	_	_	_	_	_	_	_
+4	à	à	ADP	_	ExtPos=ADV	_	_	_	_
+5	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	contraire	contraire	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	portent	porter	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9-10	des	_	_	_	_	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	noms	nom	NOUN	_	Number=Plur	_	_	_	_
+12	tout	tout	ADV	_	ExtPos=ADV	_	_	_	_
+13	à	à	ADP	_	_	_	_	_	_
+14	fait	fait	NOUN	_	Number=Sing	_	_	_	_
+15	romains	romain	ADJ	_	Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 18
+# sent_id = invasion-2-15-p18-s2
+# text = Comme les noms n’étaient pas héréditaires, ils variaient au gré du caprice et de la mode ; maintes fois il arrivait que le Germain donnât à son fils un nom romain, et que le Gaulois donnât au sien un nom germanique.
+1	Comme	comme	SCONJ	_	_	_	_	_	_
+2	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	noms	nom	NOUN	_	Number=Plur	_	_	_	_
+4	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+5	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+6	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+7	héréditaires	héréditaire	ADJ	_	Number=Plur	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+10	variaient	varier	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+11-12	au	_	_	_	_	_	_	_	_
+11	à	à	ADP	_	_	_	_	_	_
+12	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	gré	gré	NOUN	_	Number=Sing	_	_	_	_
+14-15	du	_	_	_	_	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+16	caprice	caprice	NOUN	_	Number=Sing	_	_	_	_
+17	et	et	CCONJ	_	_	_	_	_	_
+18	de	de	ADP	_	_	_	_	_	_
+19	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+20	mode	mode	NOUN	_	Number=Sing	_	_	_	_
+21	;	;	PUNCT	_	_	_	_	_	_
+22	maintes	maint	DET	_	Gender=Fem|Number=Plur|PronType=Ind	_	_	_	_
+23	fois	fois	NOUN	_	_	_	_	_	_
+24	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+25	arrivait	arriver	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+26	que	que	SCONJ	_	_	_	_	_	_
+27	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+28	Germain	Germain	PROPN	_	Gender=Masc|Number=Sing	_	_	_	_
+29	donnât	donner	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+30	à	à	ADP	_	_	_	_	_	_
+31	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+32	fils	fils	NOUN	_	_	_	_	_	_
+33	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+34	nom	nom	NOUN	_	Number=Sing	_	_	_	_
+35	romain	romain	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+36	,	,	PUNCT	_	_	_	_	_	_
+37	et	et	CCONJ	_	_	_	_	_	_
+38	que	que	SCONJ	_	_	_	_	_	_
+39	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+40	Gaulois	Gaulois	PROPN	_	Gender=Masc|Number=Sing	_	_	_	_
+41	donnât	donner	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+42-43	au	_	_	_	_	_	_	_	_
+42	à	à	ADP	_	_	_	_	_	_
+43	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+44	sien	sien	PRON	_	Number=Sing	_	_	_	_
+45	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+46	nom	nom	NOUN	_	Number=Sing	_	_	_	_
+47	germanique	germanique	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+48	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 18
+# sent_id = invasion-2-15-p18-s3
+# text = On rencontre des exemples de deux frères dont les noms appartenaient aux deux langues ; quelquefois un même personnage avait deux noms, dont l’un était germanique et l’autre latin.
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	rencontre	rencontrer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3-4	des	_	_	_	_	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	exemples	exemple	NOUN	_	Number=Plur	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	deux	deux	NUM	_	_	_	_	_	_
+8	frères	frère	NOUN	_	Number=Plur	_	_	_	_
+9	dont	dont	PRON	_	PronType=Rel	_	_	_	_
+10	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	noms	nom	NOUN	_	Number=Plur	_	_	_	_
+12	appartenaient	appartenir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+13-14	aux	_	_	_	_	_	_	_	_
+13	à	à	ADP	_	_	_	_	_	_
+14	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+15	deux	deux	NUM	_	_	_	_	_	_
+16	langues	langue	NOUN	_	Number=Plur	_	_	_	_
+17	;	;	PUNCT	_	_	_	_	_	_
+18	quelquefois	quelquefois	ADV	_	_	_	_	_	_
+19	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+20	même	même	ADJ	_	Number=Sing	_	_	_	_
+21	personnage	personnage	NOUN	_	Number=Sing	_	_	_	_
+22	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+23	deux	deux	NUM	_	_	_	_	_	_
+24	noms	nom	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	dont	dont	PRON	_	PronType=Rel	_	_	_	_
+27	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+28	un	un	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+29	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+30	germanique	germanique	ADJ	_	Number=Sing	_	_	_	_
+31	et	et	CCONJ	_	_	_	_	_	_
+32	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+33	autre	autre	PRON	_	Number=Sing|Person=3|PronType=Ind	_	_	_	_
+34	latin	latin	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+35	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-2-15
+# par = 19
+# sent_id = invasion-2-15-p19-s1
+# text = Francs et Gaulois vivaient ensemble ;
+1	Francs	Francs	PROPN	_	_	_	_	_	_
+2	et	et	CCONJ	_	_	_	_	_	_
+3	Gaulois	Gaulois	PROPN	_	_	_	_	_	_
+4	vivaient	vivre	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	ensemble	ensemble	ADV	_	_	_	_	_	_
+6	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 19
+# sent_id = invasion-2-15-p19-s2
+# text = les familles s’unissaient et se confondaient.
+1	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	familles	famille	NOUN	_	Number=Plur	_	_	_	_
+3	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+4	unissaient	unisser	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	et	et	CCONJ	_	_	_	_	_	_
+6	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+7	confondaient	confondre	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+8	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 19
+# sent_id = invasion-2-15-p19-s3
+# text = Au bout de deux ou trois générations, il était devenu fort difficile de les discerner les uns des autres.
+1-2	Au	_	_	_	_	_	_	_	_
+1	À	à	ADP	_	_	_	_	_	_
+2	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+3	bout	bout	NOUN	_	Number=Sing	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	deux	deux	NUM	_	_	_	_	_	_
+6	ou	ou	CCONJ	_	_	_	_	_	_
+7	trois	trois	NUM	_	_	_	_	_	_
+8	générations	génération	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+11	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+12	devenu	devenir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+13	fort	fort	ADV	_	_	_	_	_	_
+14	difficile	difficile	ADJ	_	Number=Sing	_	_	_	_
+15	de	de	ADP	_	_	_	_	_	_
+16	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+17	discerner	discerner	VERB	_	VerbForm=Inf	_	_	_	_
+18	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+19	uns	un	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Ind	_	_	_	_
+20-21	des	_	_	_	_	_	_	_	_
+20	de	de	ADP	_	_	_	_	_	_
+21	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+22	autres	autre	PRON	_	Number=Plur|Person=3|PronType=Ind	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-2-15
+# par = 19
+# sent_id = invasion-2-15-p19-s4
+# text = Au VIIe siècle, il y avait bien peu d’hommes dont on pût dire avec certitude s’ils étaient de sang gaulois ou de sang germanique.
+1-2	Au	_	_	_	_	_	_	_	_
+1	À	à	ADP	_	_	_	_	_	_
+2	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+3	VIIe	VIIe	ADJ	_	Gender=Masc|Number=Sing|NumType=Ord	_	_	_	_
+4	siècle	siècle	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+7	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+8	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+9	bien	bien	ADV	_	_	_	_	_	_
+10	peu	peu	ADV	_	ExtPos=PRON	_	_	_	_
+11	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+12	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+13	dont	dont	PRON	_	PronType=Rel	_	_	_	_
+14	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+15	pût	poûvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+16	dire	dire	VERB	_	VerbForm=Inf	_	_	_	_
+17	avec	avec	ADP	_	_	_	_	_	_
+18	certitude	certitude	NOUN	_	Number=Sing	_	_	_	_
+19	s’	si	SCONJ	_	_	_	_	_	SpaceAfter=No
+20	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+21	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+22	de	de	ADP	_	_	_	_	_	_
+23	sang	sang	NOUN	_	Number=Sing	_	_	_	_
+24	gaulois	gaulois	ADJ	_	Gender=Masc	_	_	_	_
+25	ou	ou	CCONJ	_	_	_	_	_	_
+26	de	de	ADP	_	_	_	_	_	_
+27	sang	sang	NOUN	_	Number=Sing	_	_	_	_
+28	germanique	germanique	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+29	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No

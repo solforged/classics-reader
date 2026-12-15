@@ -20,14 +20,22 @@ const BOOK_THREE_GROUP = "Livre III · La Cité";
 const BOOK_FOUR_GROUP = "Livre IV · Les Révolutions";
 const BOOK_FIVE_GROUP = "Livre V · Le Régime municipal disparaît";
 
-const GAULE_EDITION = "Numa Denis Fustel de Coulanges, Histoire des institutions politiques de l’ancienne France, [t. I:] " +
-  "La Gaule romaine, revue et complétée sur le manuscrit et d’après les notes de l’auteur par Camille Jullian " +
-  "(Paris: Hachette, 1891)";
+const INSTITUTIONS = "Numa Denis Fustel de Coulanges, Histoire des institutions politiques de l’ancienne France";
+/** Each volume of the Histoire des institutions as printed, by its directory in the transcription sources. */
+const VOLUMES = {
+  v1: `${INSTITUTIONS}, [t. I:] La Gaule romaine, revue et complétée sur le manuscrit et d’après les notes de l’auteur ` +
+    "par Camille Jullian (Paris: Hachette, 1891)",
+  v2: `${INSTITUTIONS}, [t. II:] L’Invasion germanique et la fin de l’Empire, revue et complétée sur le manuscrit et ` +
+    "d’après les notes de l’auteur par Camille Jullian (Paris: Hachette, 1891)",
+} as const;
 const INSTITUTIONS_ENGLISH = "A new English translation drafted for this reader directly from the French, with the " +
   "footnotes of Fustel de Coulanges and Camille Jullian in French and English. It is not a published translation.";
 const GAULE_FRONT = "La Gaule romaine · Préface et introduction";
 const GAULE_ONE = "La Gaule romaine · Livre I · La conquête romaine";
 const GAULE_TWO = "La Gaule romaine · Livre II · L’Empire romain";
+const INVASION_FRONT = "L’Invasion germanique · Préface et introduction";
+const INVASION_ONE = "L’Invasion germanique · Livre I · La Gaule romaine à l’époque de l’invasion";
+const INVASION_TWO = "L’Invasion germanique · Livre II · L’Invasion germanique";
 
 const chapter = (
   work: Pick<WorkInfo, "slug" | "abbr" | "title" | "english" | "summary" | "group">,
@@ -41,6 +49,7 @@ const chapter = (
 
 /** A chapter of the Histoire des institutions: rows are cut at the printed page breaks and cited page.part (GR 9.2). */
 const institutionsChapter = (
+  volume: keyof typeof VOLUMES,
   work: Pick<WorkInfo, "slug" | "abbr" | "title" | "english" | "summary" | "group">,
   pages: string,
 ): WorkInfo => ({
@@ -48,7 +57,7 @@ const institutionsChapter = (
   collection: "institutions",
   levels: [{ name: "Page" }, { name: "Part" }],
   paragraphMarks: true,
-  sources: { fr: `${GAULE_EDITION}, ${pages}. ${MORPH_NOTE}`, en: INSTITUTIONS_ENGLISH },
+  sources: { fr: `${VOLUMES[volume]}, ${pages}. ${MORPH_NOTE}`, en: INSTITUTIONS_ENGLISH },
 });
 
 export const site: ReaderSite = {
@@ -61,8 +70,8 @@ export const site: ReaderSite = {
     "the 1864 first edition beside a new English translation with Fustel’s footnotes. Complete across the Introduction " +
     "and Books I–V (<i>Croyances antiques</i>, <i>La Famille</i>, <i>La Cité</i>, <i>Les Révolutions</i>, and " +
     "<i>Le Régime municipal disparaît</i>). Beside it, the sequel that carries the same inquiry from Roman Gaul to " +
-    "the Franks, the <i>Histoire des institutions politiques de l’ancienne France</i>, beginning with " +
-    "<i>La Gaule romaine</i>. Click any French word for its lemma, grammar, Wiktionary entry, and glossary notes.",
+    "the Franks, the <i>Histoire des institutions politiques de l’ancienne France</i>: <i>La Gaule romaine</i> " +
+    "and <i>L’Invasion germanique et la fin de l’Empire</i>. Click any French word for its lemma, grammar, Wiktionary entry, and glossary notes.",
   credits: `French text: ${EDITION}, from the validated French Wikisource edition (` +
     `<a href="https://fr.wikisource.org/wiki/La_Cit%C3%A9_antique,_1864">La Cité antique, 1864</a>, proofread against ` +
     "the 1864 Durand page scans; public domain). Lemmas and morphology: " +
@@ -70,10 +79,14 @@ export const site: ReaderSite = {
     `Dictionary: Wiktionary’s French entries via <a href="https://kaikki.org/">kaikki.org</a> (${BY_SA} and GFDL), ` +
     "supplemented by a glossary of Fustel’s religious, legal, and institutional terms. English: a new translation " +
     "drafted for this reader directly from the French; not a published translation. " +
-    `<i>La Gaule romaine</i>: ${GAULE_EDITION}, transcribed for this reader from the Internet Archive scans of the ` +
+    `<i>La Gaule romaine</i>: ${VOLUMES.v1}, transcribed for this reader from the Internet Archive scans of the ` +
     `University of Toronto copy (<a href="https://archive.org/details/histoiredesinsti01fustuoft">` +
     "histoiredesinsti01fustuoft</a>) and checked against the New York Public Library copy (" +
-    `<a href="https://archive.org/details/histoiredesinst13coulgoog">histoiredesinst13coulgoog</a>); public domain.`,
+    `<a href="https://archive.org/details/histoiredesinst13coulgoog">histoiredesinst13coulgoog</a>); ` +
+    `<i>L’Invasion germanique</i>: ${VOLUMES.v2}, likewise from the University of Toronto copy (` +
+    `<a href="https://archive.org/details/histoiredesinsti02fustuoft">histoiredesinsti02fustuoft</a>) and the New ` +
+    `York Public Library copy (<a href="https://archive.org/details/histoiredesinst11coulgoog">` +
+    "histoiredesinst11coulgoog</a>); public domain.",
   corpus: "Fustel de Coulanges",
   searchHint: "Accents, capitals, and ligatures are optional: <i>cite</i> finds <i>cité</i>, <i>ame</i> finds " +
     "<i>âme</i>, <i>moeurs</i> finds <i>mœurs</i>. The text keeps 1864 spellings (<i>complétement</i>, <i>privilége</i>, " +
@@ -99,12 +112,15 @@ export const site: ReaderSite = {
   }, {
     id: "institutions",
     title: "Histoire des institutions politiques de l’ancienne France",
-    subtitle: "Numa Denis Fustel de Coulanges · La Gaule romaine (1891)",
+    subtitle: "Numa Denis Fustel de Coulanges · La Gaule romaine · L’Invasion germanique (1891)",
     intro: "Fustel’s life work, left unfinished at his death in 1889 and completed from his manuscript by Camille " +
       "Jullian: how the political institutions of France grew, without a break, out of Roman Gaul. The first " +
       "volume, <i>La Gaule romaine</i>, studies the Gauls before the conquest—no nation, weak States, powerful " +
       "clientage—and Gaul under the Early Empire: the monarchy, its administration, the provincial assemblies, " +
-      "the cities, taxes, law and justice. Fustel’s and Jullian’s footnotes are given in French and English; " +
+      "the cities, taxes, law and justice. The second, <i>L’Invasion germanique et la fin de l’Empire</i>, " +
+      "shows Gaul under the later Empire and the Germans before and during their entry into it, and argues that " +
+      "the invasion was no conquest of one race by another but a slow settlement that left Roman institutions " +
+      "standing. Fustel’s and Jullian’s footnotes are given in French and English; " +
       "Jullian’s additions stand in square brackets.",
     notes: {
       credit: "Footnote of Fustel de Coulanges (Camille Jullian’s additions in square brackets), in the 1891 French " +
@@ -114,7 +130,7 @@ export const site: ReaderSite = {
   }],
   groups: [
     INTRO_GROUP, BOOK_ONE_GROUP, BOOK_TWO_GROUP, BOOK_THREE_GROUP, BOOK_FOUR_GROUP, BOOK_FIVE_GROUP,
-    GAULE_FRONT, GAULE_ONE, GAULE_TWO,
+    GAULE_FRONT, GAULE_ONE, GAULE_TWO, INVASION_FRONT, INVASION_ONE, INVASION_TWO,
   ],
   works: [
     chapter({
@@ -585,7 +601,7 @@ export const site: ReaderSite = {
         "Caesar’s, Christianity severed religion from the State, ended the ancient omnipotence of the city, and " +
         "opened the era of individual conscience and modern liberty.",
     }, "pp. 512–522"),
-    institutionsChapter({
+    institutionsChapter("v1", {
       slug: "gaule-romaine-preface",
       abbr: "GR Préf.",
       title: "Préface",
@@ -596,7 +612,7 @@ export const site: ReaderSite = {
         "property, persons, and social condition are held over for the next volume, and Jullian declines to " +
         "voice his disagreements.",
     }, "pp. V–IX"),
-    institutionsChapter({
+    institutionsChapter("v1", {
       slug: "gaule-romaine-introduction",
       abbr: "GR Intr.",
       title: "Introduction",
@@ -606,7 +622,7 @@ export const site: ReaderSite = {
         "They seem violent and lawless only because they are foreign to us; in fact they grew slowly out of " +
         "customs and interests, so one must study long periods, beginning with the Roman conquest of Gaul.",
     }, "pp. XI–XIV"),
-    institutionsChapter({
+    institutionsChapter("v1", {
       slug: "gaule-romaine-1-1",
       abbr: "GR 1.1",
       title: "Livre I, Chapitre I — Qu’il n’existait pas d’unité nationale chez les Gaulois",
@@ -617,7 +633,7 @@ export const site: ReaderSite = {
         "chiefs were congresses or Roman-style assemblies convened by Caesar, never a regular federal " +
         "council; the peoples acted as sovereign States.",
     }, "pp. 1–8"),
-    institutionsChapter({
+    institutionsChapter("v1", {
       slug: "gaule-romaine-1-2",
       abbr: "GR 1.2",
       title: "Livre I, Chapitre II — Du régime politique des Gaulois",
@@ -628,7 +644,7 @@ export const site: ReaderSite = {
         "magistrates, with written laws, taxes, and military service. Druid jurisdiction was voluntary, not " +
         "exclusive; public justice existed but inspired little confidence.",
     }, "pp. 8–21"),
-    institutionsChapter({
+    institutionsChapter("v1", {
       slug: "gaule-romaine-1-3",
       abbr: "GR 1.3",
       title: "Livre I, Chapitre III — Des diverses classes de personnes chez les Gaulois",
@@ -639,7 +655,7 @@ export const site: ReaderSite = {
         "Caesar’s two chapters on the druids overstate their political role, and that the despised common " +
         "people and the scanty urban class counted for little.",
     }, "pp. 22–34"),
-    institutionsChapter({
+    institutionsChapter("v1", {
       slug: "gaule-romaine-1-4",
       abbr: "GR 1.4",
       title: "Livre I, Chapitre IV — De la clientèle chez les Gaulois",
@@ -650,7 +666,7 @@ export const site: ReaderSite = {
         "live and die with him. Such followings made great men stronger than laws, magistrates, and senates, " +
         "and led to civil war or monarchy.",
     }, "pp. 35–40"),
-    institutionsChapter({
+    institutionsChapter("v1", {
       slug: "gaule-romaine-1-5",
       abbr: "GR 1.5",
       title: "Livre I, Chapitre V — D’un parti démocratique chez les Gaulois",
@@ -661,7 +677,7 @@ export const site: ReaderSite = {
         "kingship or popular dictatorship. Beneath the aristocratic republic, clientage and a democratic " +
         "party kept Gaul in turmoil, and democracy was the question that most divided it.",
     }, "pp. 40–44"),
-    institutionsChapter({
+    institutionsChapter("v1", {
       slug: "gaule-romaine-1-6",
       abbr: "GR 1.6",
       title: "Livre I, Chapitre VI — Comment la Gaule fut conquise par César",
@@ -672,7 +688,7 @@ export const site: ReaderSite = {
         "and monarchical parties with the Germans. Vercingetorix’s monarchy could not heal these divisions, " +
         "and after his fall Gaul submitted and even served Caesar.",
     }, "pp. 44–64"),
-    institutionsChapter({
+    institutionsChapter("v1", {
       slug: "gaule-romaine-1-7",
       abbr: "GR 1.7",
       title: "Livre I, Chapitre VII — Des premiers effets de la domination romaine",
@@ -683,7 +699,7 @@ export const site: ReaderSite = {
         "rivalries and, above all, abolished clientage and the druids’ judicial power that had weighed on " +
         "daily life.",
     }, "pp. 65–71"),
-    institutionsChapter({
+    institutionsChapter("v1", {
       slug: "gaule-romaine-1-8",
       abbr: "GR 1.8",
       title: "Livre I, Chapitre VIII — Si la Gaule a cherché à s’affranchir",
@@ -694,7 +710,7 @@ export const site: ReaderSite = {
         "Reims to choose between independence and Roman rule, they chose Rome, fearing disunion and the " +
         "Germans.",
     }, "pp. 71–84"),
-    institutionsChapter({
+    institutionsChapter("v1", {
       slug: "gaule-romaine-1-9",
       abbr: "GR 1.9",
       title: "Livre I, Chapitre IX — Que les Gaulois devinrent citoyens romains",
@@ -705,7 +721,7 @@ export const site: ReaderSite = {
         "and imperial favor. By Caracalla’s decree all were Romans, and for five centuries Gallic patriotism " +
         "was love of Rome.",
     }, "pp. 85–96"),
-    institutionsChapter({
+    institutionsChapter("v1", {
       slug: "gaule-romaine-1-10",
       abbr: "GR 1.10",
       title: "Livre I, Chapitre X — De la transformation de la Gaule sous les Romains",
@@ -716,7 +732,7 @@ export const site: ReaderSite = {
         "Roman names and law; they freely adopted Latin, schools, and the arts, because civilization suited " +
         "their own race.",
     }, "pp. 96–139"),
-    institutionsChapter({
+    institutionsChapter("v1", {
       slug: "gaule-romaine-2-intro",
       abbr: "GR 2 Intr.",
       title: "Livre II, Introduction — Les documents",
@@ -727,7 +743,7 @@ export const site: ReaderSite = {
         "the imperial archives, land surveys, tax registers, private charters and court records have all " +
         "perished, so on many essential points we know almost nothing.",
     }, "pp. 141–146"),
-    institutionsChapter({
+    institutionsChapter("v1", {
       slug: "gaule-romaine-2-1",
       abbr: "GR 2.1",
       title: "Livre II, Chapitre I — La monarchie romaine",
@@ -737,7 +753,7 @@ export const site: ReaderSite = {
         "its power, by renewed law, first to kings, then to consuls, then to emperors. The emperor held every " +
         "power, made sacred as Augustus, yet remained the State’s delegate; despotism was lawful and regular.",
     }, "pp. 147–168"),
-    institutionsChapter({
+    institutionsChapter("v1", {
       slug: "gaule-romaine-2-2",
       abbr: "GR 2.2",
       title: "Livre II, Chapitre II — Comment le régime impérial fut envisagé par les populations",
@@ -749,7 +765,7 @@ export const site: ReaderSite = {
         "temples, elected priests and Gallic priesthoods, which he explains as a religious conception of the " +
         "State.",
     }, "pp. 168–192"),
-    institutionsChapter({
+    institutionsChapter("v1", {
       slug: "gaule-romaine-2-3",
       abbr: "GR 2.3",
       title: "Livre II, Chapitre III — De l’administration romaine et de la centralisation administrative",
@@ -760,7 +776,7 @@ export const site: ReaderSite = {
         "terms, and a ban on venal office, this centralization restrained abuses, and the peoples welcomed it " +
         "and later regretted its loss.",
     }, "pp. 193–209"),
-    institutionsChapter({
+    institutionsChapter("v1", {
       slug: "gaule-romaine-2-4",
       abbr: "GR 2.4",
       title: "Livre II, Chapitre IV — De quelques libertés provinciales sous l’Empire romain ; les assemblées et les députations",
@@ -771,7 +787,7 @@ export const site: ReaderSite = {
         "or accused governors. Though no parliament, this regular, lawful channel for wishes and grievances " +
         "served imperial government for five centuries.",
     }, "pp. 210–224"),
-    institutionsChapter({
+    institutionsChapter("v1", {
       slug: "gaule-romaine-2-5",
       abbr: "GR 2.5",
       title: "Livre II, Chapitre V — La cité gauloise sous l’Empire romain",
@@ -782,7 +798,7 @@ export const site: ReaderSite = {
         "their own senates, magistrates, finances, worship, and local police, with no imperial agent among " +
         "them: no longer free, but still States.",
     }, "pp. 224–246"),
-    institutionsChapter({
+    institutionsChapter("v1", {
       slug: "gaule-romaine-2-6",
       abbr: "GR 2.6",
       title: "Livre II, Chapitre VI — De quelques règles de ce régime municipal",
@@ -793,7 +809,7 @@ export const site: ReaderSite = {
         "unpaid. Privileges so laden with burdens were shunned, and from the third century the law compelled " +
         "landowners to serve.",
     }, "pp. 247–260"),
-    institutionsChapter({
+    institutionsChapter("v1", {
       slug: "gaule-romaine-2-7",
       abbr: "GR 2.7",
       title: "Livre II, Chapitre VII — De la surveillance exercée sur les cités",
@@ -804,7 +820,7 @@ export const site: ReaderSite = {
         "imperial career, to guard their property. This was vigilance, not despotism, and Fustel finds no " +
         "conflict between the cities and the emperors.",
     }, "pp. 260–273"),
-    institutionsChapter({
+    institutionsChapter("v1", {
       slug: "gaule-romaine-2-8",
       abbr: "GR 2.8",
       title: "Livre II, Chapitre VIII — Les charges de la population ; les impôts",
@@ -815,7 +831,7 @@ export const site: ReaderSite = {
         "requisitions and forced labor. The land tax, assessed on a careful register, was now owed as a " +
         "citizen’s share. No document shows it was excessive, and Gaul prospered.",
     }, "pp. 273–282"),
-    institutionsChapter({
+    institutionsChapter("v1", {
       slug: "gaule-romaine-2-9",
       abbr: "GR 2.9",
       title: "Livre II, Chapitre IX — Les charges de la population ; le service militaire",
@@ -826,7 +842,7 @@ export const site: ReaderSite = {
         "substitution, by freed slaves, and later by a tax on landowners paid in men or gold, and by " +
         "veterans’ sons and barbarians, which spared the civilian population.",
     }, "pp. 283–295"),
-    institutionsChapter({
+    institutionsChapter("v1", {
       slug: "gaule-romaine-2-10",
       abbr: "GR 2.10",
       title: "Livre II, Chapitre X — De la législation romaine",
@@ -837,7 +853,7 @@ export const site: ReaderSite = {
         "religion and protected individual rights and the weak. The Gauls adopted it without complaint, and " +
         "later generations strove to keep it and then to revive it.",
     }, "pp. 296–305"),
-    institutionsChapter({
+    institutionsChapter("v1", {
       slug: "gaule-romaine-2-11",
       abbr: "GR 2.11",
       title: "Livre II, Chapitre XI — De la justice",
@@ -848,7 +864,7 @@ export const site: ReaderSite = {
         "conventus. Appeal, born of centralization, rose to the emperor; this justice had its vices, but it " +
         "was the State’s and equal for all.",
     }, "pp. 305–324"),
-    institutionsChapter({
+    institutionsChapter("v1", {
       slug: "gaule-romaine-conclusion",
       abbr: "GR Concl.",
       title: "[Conclusion]",
@@ -859,6 +875,377 @@ export const site: ReaderSite = {
         "through provincial assemblies, an absolute monarchy, centralized officials, self-governing cities, " +
         "and fairer burdens. The old aristocracy was repressed but survived.",
     }, "pp. 325–329"),
+    institutionsChapter("v2", {
+      slug: "invasion-preface",
+      abbr: "IG Préf.",
+      title: "Préface",
+      english: "Preface",
+      group: INVASION_FRONT,
+      summary: "Jullian explains how he assembled this volume from Fustel’s finished chapters, older lectures, and " +
+        "manuscript notes, marking his own additions in brackets. Its two books, on Roman Gaul and on the " +
+        "invasions, form one picture: the Empire would have fallen even without invasion, and a similar " +
+        "regime would have followed.",
+    }, "pp. V–IX"),
+    institutionsChapter("v2", {
+      slug: "invasion-introduction",
+      abbr: "IG Intr.",
+      title: "Introduction",
+      english: "Introduction",
+      group: INVASION_FRONT,
+      summary: "Fustel admits that his study of the Germanic invasion boldly overturns fashionable doctrines. The " +
+        "sources show not one conquest of a race over a race but a composite of diverse events, with landed " +
+        "property, administration, and social distinctions continuing, and an aristocracy that was not " +
+        "exclusively German.",
+    }, "pp. XI–XII"),
+    institutionsChapter("v2", {
+      slug: "invasion-1-intro",
+      abbr: "IG 1 Intr.",
+      title: "Livre I — La Gaule romaine à l’époque de l’invasion",
+      english: "Book One — Roman Gaul at the Time of the Invasion",
+      group: INVASION_ONE,
+      summary: "The third century transformed the Empire’s administration, taxation, and religion. Book One asks " +
+        "what Gaul became under the last emperors in the fourth and fifth centuries, whether the new " +
+        "framework brought new principles of government, and what social habits and traditions of private " +
+        "life foreshadowed a new order.",
+    }, "pp. 1–2"),
+    institutionsChapter("v2", {
+      slug: "invasion-1-1",
+      abbr: "IG 1.1",
+      title: "Livre I, Chapitre I — De l’État et de la puissance publique au commencement du Ve siècle",
+      english: "Book One, Chapter I — Of the State and the Public Power at the Beginning of the Fifth Century",
+      group: INVASION_ONE,
+      summary: "At the start of the fifth century Gaul belonged to a single Roman State, whose emperors held " +
+        "absolute, quasi-divine authority that no one contested. Fustel describes the imperial Palace, the " +
+        "praetorian prefectures, and a hierarchy of appointed, salaried, short-term officials whose rules " +
+        "kept the whole structure centralized and dependent on the prince.",
+    }, "pp. 2–26"),
+    institutionsChapter("v2", {
+      slug: "invasion-1-2",
+      abbr: "IG 1.2",
+      title: "Livre I, Chapitre II — [Que les libertés provinciales et municipales ont persisté jusqu’aux derniers temps de l’Empire.]",
+      english: "Book One, Chapter II — [That Provincial and Municipal Liberties Persisted to the Last Days of the Empire]",
+      group: INVASION_ONE,
+      summary: "Fustel argues that provincial assemblies and municipal government survived to the end of the Empire: " +
+        "provinces petitioned the emperor freely, and cities kept curiae and elected defensores. The " +
+        "municipal regime declined chiefly because the Christian Church clashed with its pagan rites, not " +
+        "through imperial tyranny, and it lived on feebly into the Middle Ages.",
+    }, "pp. 26–43"),
+    institutionsChapter("v2", {
+      slug: "invasion-1-3",
+      abbr: "IG 1.3",
+      title: "Livre I, Chapitre III — Les charges de la population",
+      english: "Book One, Chapter III — The Burdens of the Population",
+      group: INVASION_ONE,
+      summary: "Fustel surveys the Roman tax system in Gaul and argues that the Empire’s taxes, though often " +
+        "denounced, were probably not crushing: they were proportional, carefully assessed, and costly mainly " +
+        "because of the Roman plebs. Its real faults were collection by the taxpayers themselves, payments in " +
+        "kind, and the indulgentia.",
+    }, "pp. 44–60"),
+    institutionsChapter("v2", {
+      slug: "invasion-1-4",
+      abbr: "IG 1.4",
+      title: "Livre I, Chapitre IV — L’Église chrétienne dans ses rapports avec l’autorité impériale",
+      english: "Book One, Chapter IV — The Christian Church in Its Relations with the Imperial Authority",
+      group: INVASION_ONE,
+      summary: "Fustel argues that the Christian Church, guided from its birth by the separation of Caesar from God, " +
+        "kept its independence under the pagan and the Christian Empire, above all in dogma. Yet once allied " +
+        "with the State it took on the Empire’s authoritarian, hierarchical spirit and handed it on to later " +
+        "ages.",
+    }, "pp. 60–72"),
+    institutionsChapter("v2", {
+      slug: "invasion-1-5",
+      abbr: "IG 1.5",
+      title: "Livre I, Chapitre V — [Que les empereurs n’ont cessé d’affermir le droit de propriété.]",
+      english: "Book One, Chapter V — [That the Emperors Never Ceased to Strengthen the Right of Property]",
+      group: INVASION_ONE,
+      summary: "Although old Roman law made provincial soil the property of the State, Fustel shows that private " +
+        "ownership survived and grew under the Empire: Augustus’s census of Gaul confirmed it, laws and codes " +
+        "protected it, and colonies, with their religious rites of surveying, turned public land into private " +
+        "property.",
+    }, "pp. 72–81"),
+    institutionsChapter("v2", {
+      slug: "invasion-1-6",
+      abbr: "IG 1.6",
+      title: "Livre I, Chapitre VI — Les différentes classes de la société dans l’Empire romain. — Les esclaves",
+      english: "Book One, Chapter VI — The Different Classes of Society in the Roman Empire — The Slaves",
+      group: INVASION_ONE,
+      summary: "In the fourth-century Empire the slave was property, not a person: he had no civil or family rights, " +
+        "and held only a peculium at his master’s will. Imperial laws softened his lot, and on the great " +
+        "rural estates custom, then law, bound slaves to the land as serfs of the soil.",
+    }, "pp. 81–95"),
+    institutionsChapter("v2", {
+      slug: "invasion-1-7",
+      abbr: "IG 1.7",
+      title: "Livre I, Chapitre VII — Les affranchis",
+      english: "Book One, Chapter VII — The Freedmen",
+      group: INVASION_ONE,
+      summary: "A slave could be freed only by his master, by modes that gave either full Roman citizenship or a " +
+        "lesser “Latin” status. Yet the freedman remained bound to his patron by deference, stipulated labor, " +
+        "and the patron’s claims on his estate, and in practice his condition became hereditary, surviving " +
+        "the Empire into the Middle Ages.",
+    }, "pp. 95–138"),
+    institutionsChapter("v2", {
+      slug: "invasion-1-8",
+      abbr: "IG 1.8",
+      title: "Livre I, Chapitre VIII — Les colons",
+      english: "Book One, Chapter VIII — The Coloni",
+      group: INVASION_ONE,
+      summary: "The great estates of the fourth century were worked partly by slaves and partly by coloni—freedmen, " +
+        "inquilini, old tenants, or captive barbarians. Free and possessed of civil rights, the coloni could " +
+        "neither leave the land nor be driven from it; they paid a fixed rent and were personally subject to " +
+        "their master.",
+    }, "pp. 138–146"),
+    institutionsChapter("v2", {
+      slug: "invasion-1-9",
+      abbr: "IG 1.9",
+      title: "Livre I, Chapitre IX — Les classes moyennes",
+      english: "Book One, Chapter IX — The Middle Classes",
+      group: INVASION_ONE,
+      summary: "Free citizens were ranked by wealth, as at Rome under the Republic. Below the landowners stood the " +
+        "plebs, whose laboring part formed self-governing corporations. The decisive line ran between those " +
+        "who owned land and those who did not: the city was a territory, and its true members, the curiales, " +
+        "were rural proprietors graded by the census.",
+    }, "pp. 146–152"),
+    institutionsChapter("v2", {
+      slug: "invasion-1-10",
+      abbr: "IG 1.10",
+      title: "Livre I, Chapitre X — La noblesse dans l’Empire romain",
+      english: "Book One, Chapter X — The Nobility in the Roman Empire",
+      group: INVASION_ONE,
+      summary: "Rome destroyed the Gallic priestly and warlike nobilities but never abolished aristocracy: it kept " +
+        "ranks and titles hereditary by custom. Fustel distinguishes an aristocracy of officials and " +
+        "courtiers, drawn from the emperor and not inherited, from a wealthy hereditary senatorial nobility, " +
+        "spread through Gaul and every province, which would outlive the Empire.",
+    }, "pp. 153–183"),
+    institutionsChapter("v2", {
+      slug: "invasion-1-11",
+      abbr: "IG 1.11",
+      title: "Livre I, Chapitre XI — De la prépondérance de l’aristocratie foncière dans l’Empire romain",
+      english: "Book One, Chapter XI — On the Preponderance of the Landed Aristocracy in the Roman Empire",
+      group: INVASION_ONE,
+      summary: "In the Later Empire the landed aristocracy rose to supremacy while the middle classes sank. Curiales " +
+        "left their curiae for the senatorial order despite the emperors’ efforts, and Rome’s contempt for " +
+        "movable wealth, with no capital to support the poor, delivered small landowners to the great " +
+        "proprietors, preparing a society of lords, coloni, and slaves.",
+    }, "pp. 184–202"),
+    institutionsChapter("v2", {
+      slug: "invasion-1-12",
+      abbr: "IG 1.12",
+      title: "Livre I, Chapitre XII — De l’affaiblissement de l’autorité publique",
+      english: "Book One, Chapter XII — On the Weakening of Public Authority",
+      group: INVASION_ONE,
+      summary: "As the aristocracy grew powerful, imperial authority weakened. Beneath the official phraseology, the " +
+        "Codes show officials less obedient and taxes harder to collect: a passive, deferential resistance, " +
+        "not revolt, by a class stronger than the State. With patronage rising, the State dwindled into a " +
+        "shadow, and feudalism became possible.",
+    }, "pp. 202–206"),
+    institutionsChapter("v2", {
+      slug: "invasion-1-13",
+      abbr: "IG 1.13",
+      title: "Livre I, Chapitre XIII — De l’état moral des populations de la Gaule sous l’Empire romain",
+      english: "Book One, Chapter XIII — On the Moral State of the Populations of Gaul under the Roman Empire",
+      group: INVASION_ONE,
+      summary: "Rome made the Gauls hardworking and prosperous, and the Empire’s society was not rotten with vice. " +
+        "Its fault was enfeebled will: the free middle class dwindled, the aristocracy despised soldiering, " +
+        "and religion absorbed the energy once given to political life. Such a society could not long " +
+        "withstand the barbarians.",
+    }, "pp. 206–224"),
+    institutionsChapter("v2", {
+      slug: "invasion-2-intro",
+      abbr: "IG 2 Intr.",
+      title: "Livre II — L’Invasion germanique",
+      english: "Book Two — The Germanic Invasion",
+      group: INVASION_TWO,
+      summary: "Between Roman Gaul and France lies the Germanic invasion, which must be studied to learn whether it " +
+        "changed Gaul’s institutions, ideas, society, and morals. Seen broadly, it looks like one conquering " +
+        "migration that remade the country; analyzed in detail, it was slow, varied, and gradual, with no " +
+        "recorded mass spoliation and no sudden new order.",
+    }, "p. 225"),
+    institutionsChapter("v2", {
+      slug: "invasion-2-1",
+      abbr: "IG 2.1",
+      title: "Livre II, Chapitre I — Les anciens Germains",
+      english: "Book Two, Chapter I — The Ancient Germans",
+      group: INVASION_TWO,
+      summary: "With no Germanic document surviving from before the invasions, Fustel argues that the ancient " +
+        "Germans are known only through Roman writers, chiefly Tacitus. Their society had slaves, freedmen, " +
+        "free men, and a hereditary nobility; kings and assemblies were checked by priests and chiefs. It was " +
+        "neither tribal nor democratic but marked by subordination, family strength, and a weak State.",
+    }, "pp. 226–290"),
+    institutionsChapter("v2", {
+      slug: "invasion-2-2",
+      abbr: "IG 2.2",
+      title: "Livre II, Chapitre II — Les Germains au Ve siècle",
+      english: "Book Two, Chapter II — The Germans in the Fifth Century",
+      group: INVASION_TWO,
+      summary: "Fustel argues that the Germans who entered the Empire were not a young, vigorous people but the " +
+        "weakened remnants of an older Germany. Three centuries of Roman corruption, civil strife, and " +
+        "warrior bands that left the country had destroyed their nobility, priesthood, assemblies, and " +
+        "population, leaving only bands such as the Franks, Alamans, and Saxons.",
+    }, "pp. 291–302"),
+    institutionsChapter("v2", {
+      slug: "invasion-2-3",
+      abbr: "IG 2.3",
+      title: "Livre II, Chapitre III — Des causes des invasions germaniques",
+      english: "Book Two, Chapter III — The Causes of the Germanic Invasions",
+      group: INVASION_TWO,
+      summary: "Fustel argues that the Germans never acted in concert against Rome: they warred among themselves, " +
+        "and many served the Empire loyally, without hatred of its civilization or institutions. Nor did " +
+        "overpopulation or greed drive them. The true cause was the collapse of Germanic society, whose " +
+        "warrior bands, expelled by internal revolutions, turned on the Empire.",
+    }, "pp. 303–326"),
+    institutionsChapter("v2", {
+      slug: "invasion-2-4",
+      abbr: "IG 2.4",
+      title: "Livre II, Chapitre IV — Les vraies invasions germaniques",
+      english: "Book Two, Chapter IV — The True Germanic Invasions",
+      group: INVASION_TWO,
+      summary: "Fustel argues that the Germans entered the Empire in five different ways, not in one migration. " +
+        "Reviewing the hostile invasions from Caesar to Attila, he shows that they were plundering bands, " +
+        "never migrating nations; each was destroyed or withdrew, so none brought Germanic blood or " +
+        "institutions into Gaul.",
+    }, "pp. 327–364"),
+    institutionsChapter("v2", {
+      slug: "invasion-2-5",
+      abbr: "IG 2.5",
+      title: "Livre II, Chapitre V — Des Germains qui sont entrés dans l’Empire à titre de sujets",
+      english: "Book Two, Chapter V — Of the Germans Who Entered the Empire as Subjects",
+      group: INVASION_TWO,
+      summary: "The Germans bore no hatred toward Rome; most were fugitives seeking peace and fertile land, and many " +
+        "were admitted as subjects. From the Batavians to the Franks and Vandals, the sources show peoples " +
+        "entering the Empire by submission, bound to obey and to serve, not as conquerors.",
+    }, "pp. 365–371"),
+    institutionsChapter("v2", {
+      slug: "invasion-2-6",
+      abbr: "IG 2.6",
+      title: "Livre II, Chapitre VI — Des Germains qui sont entrés dans l’Empire comme esclaves ou comme colons",
+      english: "Book Two, Chapter VI — Of the Germans Who Entered the Empire as Slaves or as Coloni",
+      group: INVASION_TWO,
+      summary: "Roman victories brought home many German captives, and the trade in slaves brought more; the Empire " +
+        "made them coloni, not owners, bound to the soil. Agriculture lacked hands, so the Germans were " +
+        "welcomed as tillers. Far from taking the land, they were seized by it.",
+    }, "pp. 372–380"),
+    institutionsChapter("v2", {
+      slug: "invasion-2-7",
+      abbr: "IG 2.7",
+      title: "Livre II, Chapitre VII — Des Germains qui sont entrés à titre de soldats de l’Empire",
+      english: "Book Two, Chapter VII — On the Germans Who Entered as Soldiers of the Empire",
+      group: INVASION_TWO,
+      summary: "German soldiers entered the Empire either by free treaty, as federates, or by force, as dediticii " +
+        "and laeti settled in hereditary military colonies. Fustel finds the reasons for enlisting them in " +
+        "tactics, finance, and politics, not in weakness; Romans, knowing no racial antipathy, saw it as " +
+        "conquest of Germany.",
+    }, "pp. 381–401"),
+    institutionsChapter("v2", {
+      slug: "invasion-2-8",
+      abbr: "IG 2.8",
+      title: "Livre II, Chapitre VIII — Comment les Wisigoths sont entrés en Gaule",
+      english: "Book Two, Chapter VIII — How the Visigoths Entered Gaul",
+      group: INVASION_TWO,
+      summary: "The Visigoths did not enter Gaul as conquerors or as a migrating nation. Fleeing the Huns, they were " +
+        "admitted into the Empire as subjects, then served it as federate soldiers under Alaric, Ataulf, and " +
+        "Wallia. Settled in Aquitania by imperial grant and treaty, they became independent only under Euric: " +
+        "an army, not a people.",
+    }, "pp. 401–439"),
+    institutionsChapter("v2", {
+      slug: "invasion-2-9",
+      abbr: "IG 2.9",
+      title: "Livre II, Chapitre IX — Comment les Burgondes sont entrés en Gaule",
+      english: "Book Two, Chapter IX — How the Burgundians Entered Gaul",
+      group: INVASION_TWO,
+      summary: "The Burgundians’ history is thinly documented, and no source records a conquest of Gaul. Beaten by " +
+        "Aetius and the Huns, a remnant received Sabaudia in 443; later Burgundian chiefs, Gundioc and " +
+        "Chilperic, appear in Viennensis and Lugdunensis as Roman generals, and their kings professed " +
+        "themselves servants of the Empire.",
+    }, "pp. 439–459"),
+    institutionsChapter("v2", {
+      slug: "invasion-2-10",
+      abbr: "IG 2.10",
+      title: "Livre II, Chapitre X — Comment les Francs sont entrés en Gaule",
+      english: "Book Two, Chapter X — How the Franks Entered Gaul",
+      group: INVASION_TWO,
+      summary: "The name Franks covers several small peoples serving the Empire; they did not enter Gaul as one " +
+        "conquering nation. Clovis took the north and the Visigothic lands from rival chiefs, not from Rome " +
+        "or the Gauls, and ruled as a Roman dignitary holding Anastasius’s consular diploma. His successors " +
+        "acknowledged Constantinople until about 539.",
+    }, "pp. 460–514"),
+    institutionsChapter("v2", {
+      slug: "invasion-2-11",
+      abbr: "IG 2.11",
+      title: "Livre II, Chapitre XI — Comment l’autorité impériale disparut",
+      english: "Book Two, Chapter XI — How Imperial Authority Disappeared",
+      group: INVASION_TWO,
+      summary: "Fustel argues that the Germans who survived were those who served Rome, and that they never meant to " +
+        "overthrow the Empire. Separating military from civil power, they gradually absorbed the civil " +
+        "offices as delegates of the emperor; after 476 the Empire survived in name, revered but without " +
+        "force or obedience.",
+    }, "pp. 514–520"),
+    institutionsChapter("v2", {
+      slug: "invasion-2-12",
+      abbr: "IG 2.12",
+      title: "Livre II, Chapitre XII — Relations des Germains avec la population gauloise",
+      english: "Book Two, Chapter XII — Relations of the Germans with the Gallic Population",
+      group: INVASION_TWO,
+      summary: "Fustel argues that the Germans entered Gaul as federate soldiers under the Empire’s own rules of " +
+        "billeting and requisition, receiving hospitality from landowners rather than their land. The Gauls, " +
+        "brave and loyal to Rome, did not resist; their suffering was real, but it was not conquest, and its " +
+        "consequences would differ.",
+    }, "pp. 520–530"),
+    institutionsChapter("v2", {
+      slug: "invasion-2-13",
+      abbr: "IG 2.13",
+      title: "Livre II, Chapitre XIII — Que la population gauloise n’a pas été réduite en servage",
+      english: "Book Two, Chapter XIII — That the Gallic Population Was Not Reduced to Serfdom",
+      group: INVASION_TWO,
+      summary: "Fustel denies that the Germanic invasion was a conquest that enslaved Gaul: the idea is modern, born " +
+        "of class antagonism, and unknown to medieval writers. The Germans, soldiers of the Empire, did not " +
+        "subjugate the Gauls, who kept their former condition; slavery and serfdom were older than the " +
+        "invasion and existed on both sides of the Rhine.",
+    }, "pp. 531–535"),
+    institutionsChapter("v2", {
+      slug: "invasion-2-14",
+      abbr: "IG 2.14",
+      title: "Livre II, Chapitre XIV — S’il est vrai que la propriété du sol ait été enlevée aux Gaulois",
+      english: "Book Two, Chapter XIV — Whether the Ownership of the Soil Was Taken from the Gauls",
+      group: INVASION_TWO,
+      summary: "Fustel denies that the Germans stripped the Gauls of two thirds of their land and divided it by lot. " +
+        "No contemporary writer, law, or charter records such a confiscation; sors meant any hereditary " +
+        "property, kings granted only public domain, and Salvian, Sidonius, and Gregory of Tours show " +
+        "Gallo-Roman fortunes surviving the invasion intact.",
+    }, "pp. 536–542"),
+    institutionsChapter("v2", {
+      slug: "invasion-2-15",
+      abbr: "IG 2.15",
+      title: "Livre II, Chapitre XV — Que les Gaulois n’ont pas été traités comme une race inférieure",
+      english: "Book Two, Chapter XV — That the Gauls Were Not Treated as an Inferior Race",
+      group: INVASION_TWO,
+      summary: "Fustel argues that the Gauls were not a subject race. Chroniclers, laws, and charters show them " +
+        "keeping Latin as the official language and their Roman law, serving as soldiers, generals, judges, " +
+        "counts, and royal ministers, marrying Franks, and sharing names and dress, so that within a few " +
+        "generations the two races were indistinguishable.",
+    }, "pp. 543–549"),
+    institutionsChapter("v2", {
+      slug: "invasion-2-16",
+      abbr: "IG 2.16",
+      title: "Livre II, Chapitre XVI — Des conséquences de l’invasion germanique",
+      english: "Book Two, Chapter XVI — Of the Consequences of the Germanic Invasion",
+      group: INVASION_TWO,
+      summary: "Fustel argues that the importance of the fifth-century invasion has been exaggerated: it brought " +
+        "Gaul little Germanic blood and no new language, religion, morals, law, or political institutions. " +
+        "Its effect was that of any invasion: by destroying Roman authority and spreading disorder it created " +
+        "new habits and institutions, whose results appear only by the eighth century.",
+    }, "pp. 549–559"),
+    institutionsChapter("v2", {
+      slug: "invasion-conclusion",
+      abbr: "IG Concl.",
+      title: "[Conclusion]",
+      english: "[Conclusion]",
+      group: INVASION_TWO,
+      summary: "Fustel concludes that the Germanic invasion was not a national conquest but the last stage of Rome’s " +
+        "long absorption of auxiliary barbarians, who became masters while still serving the Empire. Imperial " +
+        "government and the landed aristocracy continued unchanged; the State’s weakening and the nobles’ " +
+        "growth were only hastened.",
+    }, "pp. 560–568"),
   ],
   sourceNotes: {
     e: `<span class="badge" title="Tagged by UDPipe 2 (french-gsd-ud-2.17-251125) and not checked word by word">machine-tagged</span>`,

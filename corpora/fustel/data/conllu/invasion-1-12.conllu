@@ -1,0 +1,1529 @@
+# generator = UDPipe 2, https://lindat.mff.cuni.cz/services/udpipe
+# udpipe_model = french-gsd-ud-2.17-251125
+# udpipe_model_licence = CC BY-NC-SA
+# unit = invasion-1-12
+# par = 1
+# sent_id = invasion-1-12-p1-s1
+# text = A mesure que l’aristocratie devint puissante, l’autorité impériale perdit sa force.
+1	A	à	ADP	_	ExtPos=ADV	_	_	_	_
+2	mesure	mesure	NOUN	_	Number=Sing	_	_	_	_
+3	que	que	SCONJ	_	_	_	_	_	_
+4	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+5	aristocratie	aristocratie	NOUN	_	Number=Sing	_	_	_	_
+6	devint	devenir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+7	puissante	puissant	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+10	autorité	autorité	NOUN	_	Number=Sing	_	_	_	_
+11	impériale	impérial	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+12	perdit	perdre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+13	sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+14	force	force	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 1
+# sent_id = invasion-1-12-p1-s2
+# text = Si l’on se contentait de juger ce gouvernement d’après la phraséologie pompeuse qui était en usage dans ses chancelleries, ou d’après les panégyriques de ses orateurs officiels, on croirait qu’il fut aussi bien obéi au IVe siècle qu’il l’avait été au temps des Antonins.
+1	Si	si	SCONJ	_	_	_	_	_	_
+2	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+3	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+4	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+5	contentait	contentir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	juger	juger	VERB	_	VerbForm=Inf	_	_	_	_
+8	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+9	gouvernement	gouvernement	NOUN	_	Number=Sing	_	_	_	_
+10	d’	de	ADP	_	ExtPos=ADP	_	_	_	SpaceAfter=No
+11	après	après	ADP	_	_	_	_	_	_
+12	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	phraséologie	phraséologie	NOUN	_	Number=Sing	_	_	_	_
+14	pompeuse	pompeux	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+15	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+16	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+17	en	en	ADP	_	_	_	_	_	_
+18	usage	usage	NOUN	_	Number=Sing	_	_	_	_
+19	dans	dans	ADP	_	_	_	_	_	_
+20	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+21	chancelleries	chancellerie	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	ou	ou	CCONJ	_	_	_	_	_	_
+24	d’	de	ADP	_	ExtPos=ADP	_	_	_	SpaceAfter=No
+25	après	après	ADP	_	_	_	_	_	_
+26	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+27	panégyriques	panégyrique	NOUN	_	Number=Plur	_	_	_	_
+28	de	de	ADP	_	_	_	_	_	_
+29	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+30	orateurs	orateur	NOUN	_	Number=Plur	_	_	_	_
+31	officiels	officiel	ADJ	_	Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	_	_	_	_	_	_
+33	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+34	croirait	croire	VERB	_	Mood=Cnd|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+35	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+36	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+37	fut	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+38	aussi	aussi	ADV	_	_	_	_	_	_
+39	bien	bien	ADV	_	_	_	_	_	_
+40	obéi	obéir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+41-42	au	_	_	_	_	_	_	_	_
+41	à	à	ADP	_	_	_	_	_	_
+42	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+43	IVe	IVe	ADJ	_	Gender=Masc|Number=Sing|NumType=Ord	_	_	_	_
+44	siècle	siècle	NOUN	_	Number=Sing	_	_	_	_
+45	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+46	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+47	l’	lui	PRON	_	Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+48	avait	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+49	été	être	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+50-51	au	_	_	_	_	_	_	_	_
+50	à	à	ADP	_	_	_	_	_	_
+51	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+52	temps	temps	NOUN	_	_	_	_	_	_
+53-54	des	_	_	_	_	_	_	_	_
+53	de	de	ADP	_	_	_	_	_	_
+54	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+55	Antonins	Antonins	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+56	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-1-12
+# par = 2
+# sent_id = invasion-1-12-p2-s1
+# text = Il y a des indices du contraire.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+3	a	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4-5	des	_	_	_	_	_	_	_	_
+4	de	de	ADP	_	ExtPos=DET	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	indices	indice	NOUN	_	Number=Plur	_	_	_	_
+7-8	du	_	_	_	_	_	_	_	_
+7	de	de	ADP	_	ExtPos=ADV	_	_	_	_
+8	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	contraire	contraire	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 2
+# sent_id = invasion-1-12-p2-s2
+# text = Sa faiblesse, dont les écrivains du temps ne parlent pas, se manifeste par plusieurs symptômes.
+1	Sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+2	faiblesse	faiblesse	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	dont	dont	PRON	_	PronType=Rel	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	écrivains	écrivain	NOUN	_	Number=Plur	_	_	_	_
+7-8	du	_	_	_	_	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	temps	temps	NOUN	_	_	_	_	_	_
+10	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+11	parlent	parler	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	pas	pas	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+15	manifeste	manifester	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+16	par	par	ADP	_	_	_	_	_	_
+17	plusieurs	plusieurs	DET	_	Number=Plur|PronType=Ind	_	_	_	_
+18	symptômes	symptôme	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 2
+# sent_id = invasion-1-12-p2-s3
+# text = Les Codes eux-mêmes laissent voir que les hauts fonctionnaires sont moins dociles, moins dans la main du pouvoir, qu’à l’époque précédente ;
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	Codes	Codes	PROPN	_	Number=Plur	_	_	_	_
+3	eux-mêmes	eux-mêmes	PRON	_	Emph=Yes|Gender=Masc|Number=Plur|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+4	laissent	laisser	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	voir	voir	VERB	_	VerbForm=Inf	_	_	_	_
+6	que	que	SCONJ	_	_	_	_	_	_
+7	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+8	hauts	haut	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+9	fonctionnaires	fonctionnaire	NOUN	_	Number=Plur	_	_	_	_
+10	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	moins	moins	ADV	_	_	_	_	_	_
+12	dociles	docile	ADJ	_	Number=Plur	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	moins	moins	ADV	_	_	_	_	_	_
+15	dans	dans	ADP	_	_	_	_	_	_
+16	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+17	main	main	NOUN	_	Number=Sing	_	_	_	_
+18-19	du	_	_	_	_	_	_	_	_
+18	de	de	ADP	_	_	_	_	_	_
+19	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+20	pouvoir	pouvoir	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+23	à	à	ADP	_	_	_	_	_	_
+24	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+25	époque	époque	NOUN	_	Number=Sing	_	_	_	_
+26	précédente	précédent	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+27	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 2
+# sent_id = invasion-1-12-p2-s4
+# text = il faut les surveiller, les punir, les menacer sans cesse, et le renouvellement continuel des mêmes menaces prouve assez qu’elles étaient impuissantes.
+1	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	faut	falloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+4	surveiller	surveiller	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+7	punir	punir	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+10	menacer	menacer	VERB	_	VerbForm=Inf	_	_	_	_
+11	sans	sans	ADP	_	ExtPos=ADV	_	_	_	_
+12	cesse	cesse	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	et	et	CCONJ	_	_	_	_	_	_
+15	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+16	renouvellement	renouvellement	NOUN	_	Number=Sing	_	_	_	_
+17	continuel	continuel	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+18-19	des	_	_	_	_	_	_	_	_
+18	de	de	ADP	_	_	_	_	_	_
+19	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+20	mêmes	même	ADJ	_	Number=Plur	_	_	_	_
+21	menaces	menace	NOUN	_	Number=Plur	_	_	_	_
+22	prouve	prouver	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+23	assez	assez	ADV	_	_	_	_	_	_
+24	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+25	elles	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+26	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+27	impuissantes	impuissant	ADJ	_	Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+28	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 2
+# sent_id = invasion-1-12-p2-s5
+# text = La perception des impôts devient aussi plus difficile.
+1	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	perception	perception	NOUN	_	Number=Sing	_	_	_	_
+3-4	des	_	_	_	_	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	impôts	impôt	NOUN	_	Number=Plur	_	_	_	_
+6	devient	devenir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	aussi	aussi	ADV	_	_	_	_	_	_
+8	plus	plus	ADV	_	_	_	_	_	_
+9	difficile	difficile	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 2
+# sent_id = invasion-1-12-p2-s6
+# text = Des empereurs avouent dans leurs lois que les gouverneurs de province ne sont plus assez forts pour obtenir des grands le payement de leurs contributions.
+1-2	Des	_	_	_	_	_	_	_	_
+1	De	de	ADP	_	_	_	_	_	_
+2	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	empereurs	empereur	NOUN	_	Number=Plur	_	_	_	_
+4	avouent	avouer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	dans	dans	ADP	_	_	_	_	_	_
+6	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+7	lois	loi	NOUN	_	Number=Plur	_	_	_	_
+8	que	que	SCONJ	_	_	_	_	_	_
+9	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	gouverneurs	gouverneur	NOUN	_	Number=Plur	_	_	_	_
+11	de	de	ADP	_	_	_	_	_	_
+12	province	province	NOUN	_	Number=Sing	_	_	_	_
+13	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+14	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	plus	plus	ADV	_	Polarity=Neg	_	_	_	_
+16	assez	assez	ADV	_	_	_	_	_	_
+17	forts	fort	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+18	pour	pour	ADP	_	_	_	_	_	_
+19	obtenir	obtenir	VERB	_	VerbForm=Inf	_	_	_	_
+20-21	des	_	_	_	_	_	_	_	_
+20	de	de	ADP	_	_	_	_	_	_
+21	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+22	grands	grand	NOUN	_	Number=Plur	_	_	_	_
+23	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+24	payement	paiement	NOUN	_	Number=Sing	_	_	_	_
+25	de	de	ADP	_	_	_	_	_	_
+26	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+27	contributions	contribution	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+28	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-1-12
+# par = 3
+# sent_id = invasion-1-12-p3-s1
+# text = Il semble à première vue que cela fût le signe de l’appauvrissement de l’Empire ; qu’on y regarde de plus près, c’est le signe d’une résistance passive à l’autorité impériale.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	semble	sembler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	à	à	ADP	_	_	_	_	_	_
+4	première	premier	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+5	vue	vue	NOUN	_	Number=Sing	_	_	_	_
+6	que	que	SCONJ	_	_	_	_	_	_
+7	cela	cela	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+8	fût	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+9	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	signe	signe	NOUN	_	Number=Sing	_	_	_	_
+11	de	de	ADP	_	_	_	_	_	_
+12	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+13	appauvrissement	appauvrissement	NOUN	_	Number=Sing	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+16	Empire	empire	NOUN	_	Number=Sing	_	_	_	_
+17	;	;	PUNCT	_	_	_	_	_	_
+18	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+19	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+20	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+21	regarde	regarder	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+22	de	de	ADP	_	_	_	_	_	_
+23	plus	plus	ADV	_	_	_	_	_	_
+24	près	près	ADV	_	_	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+27	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+28	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+29	signe	signe	NOUN	_	Number=Sing	_	_	_	_
+30	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+31	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+32	résistance	résistance	NOUN	_	Number=Sing	_	_	_	_
+33	passive	passif	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+34	à	à	ADP	_	_	_	_	_	_
+35	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+36	autorité	autorité	NOUN	_	Number=Sing	_	_	_	_
+37	impériale	impérial	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+38	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 3
+# sent_id = invasion-1-12-p3-s2
+# text = Cet esprit de résistance est partout ;
+1	Cet	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+2	esprit	esprit	NOUN	_	Number=Sing	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	résistance	résistance	NOUN	_	Number=Sing	_	_	_	_
+5	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	partout	partout	ADV	_	_	_	_	_	_
+7	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 3
+# sent_id = invasion-1-12-p3-s3
+# text = il prend quelquefois le prétexte de la religion, quelquefois celui de la compétition des prétendants au trône ;
+1	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	prend	prendre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	quelquefois	quelquefois	ADV	_	_	_	_	_	_
+4	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	prétexte	prétexte	NOUN	_	Number=Sing	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	religion	religion	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	quelquefois	quelquefois	ADV	_	_	_	_	_	_
+11	celui	celui	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+12	de	de	ADP	_	_	_	_	_	_
+13	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	compétition	compétition	NOUN	_	Number=Sing	_	_	_	_
+15-16	des	_	_	_	_	_	_	_	_
+15	de	de	ADP	_	_	_	_	_	_
+16	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+17	prétendants	prétendant	NOUN	_	Number=Plur	_	_	_	_
+18-19	au	_	_	_	_	_	_	_	_
+18	à	à	ADP	_	_	_	_	_	_
+19	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+20	trône	trône	NOUN	_	Number=Sing	_	_	_	_
+21	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 3
+# sent_id = invasion-1-12-p3-s4
+# text = le plus souvent il se dissimule sous les dehors de l’obéissance la plus servile.
+1	le	le	DET	_	Definite=Def|ExtPos=ADV|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	plus	plus	ADV	_	_	_	_	_	_
+3	souvent	souvent	ADV	_	_	_	_	_	_
+4	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+5	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+6	dissimule	dissimuler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	sous	sous	ADP	_	_	_	_	_	_
+8	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	dehors	dehors	NOUN	_	_	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+12	obéissance	obéissance	NOUN	_	Number=Sing	_	_	_	_
+13	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	plus	plus	ADV	_	_	_	_	_	_
+15	servile	servil	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 3
+# sent_id = invasion-1-12-p3-s5
+# text = Il ne s’agit nullement ici d’une révolte contre l’Empire : nul ne songe à le renverser ;
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+3	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+4	agit	agir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	nullement	nullement	ADV	_	_	_	_	_	_
+6	ici	ici	ADV	_	_	_	_	_	_
+7	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+8	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	révolte	révolte	NOUN	_	Number=Sing	_	_	_	_
+10	contre	contre	ADP	_	_	_	_	_	_
+11	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+12	Empire	empire	NOUN	_	Number=Sing	_	_	_	_
+13	:	:	PUNCT	_	_	_	_	_	_
+14	nul	nul	PRON	_	Gender=Masc|Number=Sing|PronType=Neg	_	_	_	_
+15	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+16	songe	songer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	à	à	ADP	_	_	_	_	_	_
+18	le	lui	PRON	_	Case=Acc|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+19	renverser	renverser	VERB	_	VerbForm=Inf	_	_	_	_
+20	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 3
+# sent_id = invasion-1-12-p3-s6
+# text = on le respecte, on veut qu’il dure ; mais chacun s’efforce de lui donner aussi peu d’obéissance qu’il est possible.
+1	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	le	lui	PRON	_	Case=Acc|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	respecte	respecter	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+6	veut	vouloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+8	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+9	dure	durer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	;	;	PUNCT	_	_	_	_	_	_
+11	mais	mais	CCONJ	_	_	_	_	_	_
+12	chacun	chacun	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+13	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+14	efforce	efforcer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	de	de	ADP	_	_	_	_	_	_
+16	lui	lui	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+17	donner	donner	VERB	_	VerbForm=Inf	_	_	_	_
+18	aussi	aussi	ADV	_	_	_	_	_	_
+19	peu	peu	ADV	_	ExtPos=PRON	_	_	_	_
+20	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+21	obéissance	obéissance	NOUN	_	Number=Sing	_	_	_	_
+22	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+23	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+24	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+25	possible	possible	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 3
+# sent_id = invasion-1-12-p3-s7
+# text = Aucune théorie politique n’est en jeu ; personne ne songe à mettre le principe de liberté en face du principe d’autorité ; mais il y a dans l’autorité elle-même une sorte d’énervement et d’impuissance vis-à-vis d’une classe d’hommes plus forte qu’elle.
+1	Aucune	aucun	DET	_	Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+2	théorie	théorie	NOUN	_	Number=Sing	_	_	_	_
+3	politique	politique	ADJ	_	Number=Sing	_	_	_	_
+4	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+5	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	en	en	ADP	_	_	_	_	_	_
+7	jeu	jeu	NOUN	_	Number=Sing	_	_	_	_
+8	;	;	PUNCT	_	_	_	_	_	_
+9	personne	personne	PRON	_	Gender=Masc|Number=Sing|PronType=Neg	_	_	_	_
+10	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+11	songe	songer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	à	à	ADP	_	_	_	_	_	_
+13	mettre	mettre	VERB	_	VerbForm=Inf	_	_	_	_
+14	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+15	principe	principe	NOUN	_	Number=Sing	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	liberté	liberté	NOUN	_	Number=Sing	_	_	_	_
+18	en	en	ADP	_	ExtPos=ADV	_	_	_	_
+19	face	face	NOUN	_	Number=Sing	_	_	_	_
+20-21	du	_	_	_	_	_	_	_	_
+20	de	de	ADP	_	_	_	_	_	_
+21	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+22	principe	principe	NOUN	_	Number=Sing	_	_	_	_
+23	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+24	autorité	autorité	NOUN	_	Number=Sing	_	_	_	_
+25	;	;	PUNCT	_	_	_	_	_	_
+26	mais	mais	CCONJ	_	_	_	_	_	_
+27	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+28	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+29	a	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+30	dans	dans	ADP	_	_	_	_	_	_
+31	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+32	autorité	autorité	NOUN	_	Number=Sing	_	_	_	_
+33	elle-même	lui-même	PRON	_	Emph=Yes|Gender=Fem|Number=Sing|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+34	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+35	sorte	sorte	NOUN	_	Number=Sing	_	_	_	_
+36	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+37	énervement	énervement	NOUN	_	Number=Sing	_	_	_	_
+38	et	et	CCONJ	_	_	_	_	_	_
+39	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+40	impuissance	impuissance	NOUN	_	Number=Sing	_	_	_	_
+41	vis-à-vis	vis-à-vis	ADV	_	_	_	_	_	_
+42	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+43	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+44	classe	classe	NOUN	_	Number=Sing	_	_	_	_
+45	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+46	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+47	plus	plus	ADV	_	_	_	_	_	_
+48	forte	fort	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+49	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+50	elle	lui	PRON	_	Emph=Yes|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+51	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-1-12
+# par = 4
+# sent_id = invasion-1-12-p4-s1
+# text = Cette classe est riche et le gouvernement est pauvre.
+1	Cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+2	classe	classe	NOUN	_	Number=Sing	_	_	_	_
+3	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	riche	riche	ADJ	_	Number=Sing	_	_	_	_
+5	et	et	CCONJ	_	_	_	_	_	_
+6	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	gouvernement	gouvernement	NOUN	_	Number=Sing	_	_	_	_
+8	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	pauvre	pauvre	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 4
+# sent_id = invasion-1-12-p4-s2
+# text = Cette classe est maîtresse de la plus grande partie du sol ;
+1	Cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+2	classe	classe	NOUN	_	Number=Sing	_	_	_	_
+3	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	maîtresse	maître	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+5	de	de	ADP	_	_	_	_	_	_
+6	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	plus	plus	ADV	_	_	_	_	_	_
+8	grande	grand	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+9	partie	partie	NOUN	_	Number=Sing	_	_	_	_
+10-11	du	_	_	_	_	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+12	sol	sol	NOUN	_	Number=Sing	_	_	_	_
+13	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 4
+# sent_id = invasion-1-12-p4-s3
+# text = elle est en possession des dignités locales, des fonctions administratives et judiciaires ;
+1	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	en	en	ADP	_	_	_	_	_	_
+4	possession	possession	NOUN	_	Number=Sing	_	_	_	_
+5-6	des	_	_	_	_	_	_	_	_
+5	de	de	ADP	_	_	_	_	_	_
+6	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	dignités	dignité	NOUN	_	Number=Plur	_	_	_	_
+8	locales	local	ADJ	_	Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10-11	des	_	_	_	_	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	fonctions	fonction	NOUN	_	Number=Plur	_	_	_	_
+13	administratives	administratif	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+14	et	et	CCONJ	_	_	_	_	_	_
+15	judiciaires	judiciaire	ADJ	_	Number=Plur	_	_	_	_
+16	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 4
+# sent_id = invasion-1-12-p4-s4
+# text = le gouvernement n’a que les apparences du pouvoir et une force armée qui va diminuant sans cesse.
+1	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	gouvernement	gouvernement	NOUN	_	Number=Sing	_	_	_	_
+3	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+4	a	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	que	que	ADV	_	Polarity=Neg	_	_	_	_
+6	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	apparences	apparence	NOUN	_	Number=Plur	_	_	_	_
+8-9	du	_	_	_	_	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	pouvoir	pouvoir	NOUN	_	Number=Sing	_	_	_	_
+11	et	et	CCONJ	_	_	_	_	_	_
+12	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	force	force	NOUN	_	Number=Sing	_	_	_	_
+14	armée	armé	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+15	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+16	va	aller	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	diminuant	diminuer	VERB	_	VerbForm=Part	_	_	_	_
+18	sans	sans	ADP	_	ExtPos=ADV	_	_	_	_
+19	cesse	cesse	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 4
+# sent_id = invasion-1-12-p4-s5
+# text = Qu’on lise le Code Théodosien : on y reconnaîtra presque à chaque page les embarras de ce gouvernement qui est omnipotent en droit, mais qui en réalité ne peut pas se faire obéir ;
+1	Qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+2	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+3	lise	liser	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	Code	code	NOUN	_	Number=Sing	_	_	_	_
+6	Théodosien	théodosien	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+7	:	:	PUNCT	_	_	_	_	_	_
+8	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+9	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+10	reconnaîtra	reconnaître	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin	_	_	_	_
+11	presque	presque	ADV	_	_	_	_	_	_
+12	à	à	ADP	_	_	_	_	_	_
+13	chaque	chaque	DET	_	Number=Sing|PronType=Ind	_	_	_	_
+14	page	page	NOUN	_	Number=Sing	_	_	_	_
+15	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+16	embarras	embarras	NOUN	_	_	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+19	gouvernement	gouvernement	NOUN	_	Number=Sing	_	_	_	_
+20	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+21	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+22	omnipotent	omnipotent	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+23	en	en	ADP	_	_	_	_	_	_
+24	droit	droit	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	mais	mais	CCONJ	_	_	_	_	_	_
+27	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+28	en	en	ADP	_	_	_	_	_	_
+29	réalité	réalité	NOUN	_	Number=Sing	_	_	_	_
+30	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+31	peut	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+32	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+33	se	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+34	faire	faire	AUX	_	VerbForm=Inf	_	_	_	_
+35	obéir	obéir	VERB	_	VerbForm=Inf	_	_	_	_
+36	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 4
+# sent_id = invasion-1-12-p4-s6
+# text = on y verra partout la marque de cette lutte quotidienne entre le despotisme officiel et la résistance inerte et invincible de ce qu’il y a de plus élevé dans la population.
+1	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+3	verra	voir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin	_	_	_	_
+4	partout	partout	ADV	_	_	_	_	_	_
+5	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+6	marque	marque	NOUN	_	Number=Sing	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+9	lutte	lutte	NOUN	_	Number=Sing	_	_	_	_
+10	quotidienne	quotidien	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+11	entre	entre	ADP	_	_	_	_	_	_
+12	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	despotisme	despotisme	NOUN	_	Number=Sing	_	_	_	_
+14	officiel	officiel	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+15	et	et	CCONJ	_	_	_	_	_	_
+16	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+17	résistance	résistance	NOUN	_	Number=Sing	_	_	_	_
+18	inerte	inerte	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+19	et	et	CCONJ	_	_	_	_	_	_
+20	invincible	invincible	ADJ	_	Number=Sing	_	_	_	_
+21	de	de	ADP	_	_	_	_	_	_
+22	ce	ce	PRON	_	Gender=Masc|Person=3|PronType=Dem	_	_	_	_
+23	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+24	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+25	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+26	a	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+27	de	de	ADP	_	ExtPos=ADV	_	_	_	_
+28	plus	plus	ADV	_	_	_	_	_	_
+29	élevé	élevé	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+30	dans	dans	ADP	_	_	_	_	_	_
+31	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+32	population	population	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+33	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-1-12
+# par = 5
+# sent_id = invasion-1-12-p5-s1
+# text = Développement d’une classe aristocratique, ruine des classes inférieures, affaiblissement de l’autorité publique, voilà trois choses qui coïncident.
+1	Développement	développement	NOUN	_	Number=Sing	_	_	_	_
+2	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+3	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+4	classe	classe	NOUN	_	Number=Sing	_	_	_	_
+5	aristocratique	aristocratique	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	ruine	ruine	NOUN	_	Number=Sing	_	_	_	_
+8-9	des	_	_	_	_	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	classes	classe	NOUN	_	Number=Plur	_	_	_	_
+11	inférieures	inférieur	ADJ	_	Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	affaiblissement	affaiblissement	NOUN	_	Number=Sing	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+16	autorité	autorité	NOUN	_	Number=Sing	_	_	_	_
+17	publique	public	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	voilà	voilà	VERB	_	_	_	_	_	_
+20	trois	trois	NUM	_	_	_	_	_	_
+21	choses	chose	NOUN	_	Number=Plur	_	_	_	_
+22	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+23	coïncident	coïncider	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 5
+# sent_id = invasion-1-12-p5-s2
+# text = En même temps surgit le patronage, et l’on voit se produire un retour instinctif des hommes vers le régime de la sujétion personnelle.
+1	En	en	ADP	_	_	_	_	_	_
+2	même	même	ADJ	_	Number=Sing	_	_	_	_
+3	temps	temps	NOUN	_	_	_	_	_	_
+4	surgit	surgir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	patronage	patronage	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	et	et	CCONJ	_	_	_	_	_	_
+9	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+10	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+11	voit	voir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+13	produire	produire	VERB	_	VerbForm=Inf	_	_	_	_
+14	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+15	retour	retour	NOUN	_	Number=Sing	_	_	_	_
+16	instinctif	instinctif	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+17-18	des	_	_	_	_	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+19	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+20	vers	vers	ADP	_	_	_	_	_	_
+21	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+22	régime	régime	NOUN	_	Number=Sing	_	_	_	_
+23	de	de	ADP	_	_	_	_	_	_
+24	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+25	sujétion	sujétion	NOUN	_	Number=Sing	_	_	_	_
+26	personnelle	personnel	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 5
+# sent_id = invasion-1-12-p5-s3
+# text = Les écrivains contemporains ont bien décrit ce mouvement.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	écrivains	écrivain	NOUN	_	Number=Plur	_	_	_	_
+3	contemporains	contemporain	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+4	ont	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	bien	bien	ADV	_	_	_	_	_	_
+6	décrit	décrire	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+7	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+8	mouvement	mouvement	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+9	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 5
+# sent_id = invasion-1-12-p5-s4
+# text = «
+1	«	«	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 5
+# sent_id = invasion-1-12-p5-s5
+# text = Le pauvre, dit saint Augustin, se met sous la dépendance d’un riche pour obtenir de lui la nourriture et pour vivre en sûreté sous sa protection.
+1	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	pauvre	pauvre	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	dit	dire	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+5	saint	saint	PROPN	_	_	_	_	_	_
+6	Augustin	Augustin	PROPN	_	_	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	se	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+9	met	mettre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	sous	sous	ADP	_	_	_	_	_	_
+11	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+12	dépendance	dépendance	NOUN	_	Number=Sing	_	_	_	_
+13	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+14	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+15	riche	riche	NOUN	_	Number=Sing	_	_	_	_
+16	pour	pour	ADP	_	_	_	_	_	_
+17	obtenir	obtenir	VERB	_	VerbForm=Inf	_	_	_	_
+18	de	de	ADP	_	_	_	_	_	_
+19	lui	lui	PRON	_	Emph=Yes|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+20	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+21	nourriture	nourriture	NOUN	_	Number=Sing	_	_	_	_
+22	et	et	CCONJ	_	_	_	_	_	_
+23	pour	pour	ADP	_	_	_	_	_	_
+24	vivre	vivre	VERB	_	VerbForm=Inf	_	_	_	_
+25	en	en	ADP	_	_	_	_	_	_
+26	sûreté	sûreté	NOUN	_	Number=Sing	_	_	_	_
+27	sous	sous	ADP	_	_	_	_	_	_
+28	sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+29	protection	protection	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 5
+# sent_id = invasion-1-12-p5-s6
+# text = » « Le faible, dit Salvien, se donne à un grand, afin que celui-ci le défende et le protège.
+1	»	»	PUNCT	_	_	_	_	_	_
+2	«	«	PUNCT	_	_	_	_	_	_
+3	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+4	faible	faible	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	dit	dire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	Salvien	Salvien	PROPN	_	_	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	se	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+10	donne	donner	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	à	à	ADP	_	_	_	_	_	_
+12	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	grand	grand	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	afin	afin	ADV	_	_	_	_	_	_
+16	que	que	SCONJ	_	_	_	_	_	_
+17	celui-ci	celui-ci	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+18	le	lui	PRON	_	Case=Acc|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+19	défende	défender	VERB	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+20	et	et	CCONJ	_	_	_	_	_	_
+21	le	lui	PRON	_	Case=Acc|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+22	protège	protéger	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 5
+# sent_id = invasion-1-12-p5-s7
+# text = » C’est surtout dans les lois impériales que les progrès du patronage et de la clientèle sont accusés.
+1	»	»	PUNCT	_	_	_	_	_	_
+2	C’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+3	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	surtout	surtout	ADV	_	_	_	_	_	_
+5	dans	dans	ADP	_	_	_	_	_	_
+6	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	lois	loi	NOUN	_	Number=Plur	_	_	_	_
+8	impériales	impérial	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+9	que	que	SCONJ	_	_	_	_	_	_
+10	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	progrès	progrès	NOUN	_	_	_	_	_	_
+12-13	du	_	_	_	_	_	_	_	_
+12	de	de	ADP	_	_	_	_	_	_
+13	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+14	patronage	patronage	NOUN	_	Number=Sing	_	_	_	_
+15	et	et	CCONJ	_	_	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+18	clientèle	clientèle	NOUN	_	Number=Sing	_	_	_	_
+19	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+20	accusés	accuser	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-1-12
+# par = 6
+# sent_id = invasion-1-12-p6-s1
+# text = Il n’est pas douteux que ce patronage ne fît tomber les hommes dans une véritable dépendance.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+3	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+5	douteux	douteux	ADJ	_	Gender=Masc	_	_	_	_
+6	que	que	SCONJ	_	_	_	_	_	_
+7	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+8	patronage	patronage	NOUN	_	Number=Sing	_	_	_	_
+9	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+10	fît	fîre	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+11	tomber	tomber	VERB	_	VerbForm=Inf	_	_	_	_
+12	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+13	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+14	dans	dans	ADP	_	_	_	_	_	_
+15	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+16	véritable	véritable	ADJ	_	Number=Sing	_	_	_	_
+17	dépendance	dépendance	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 6
+# sent_id = invasion-1-12-p6-s2
+# text = L’homme qui prenait un patron devenait le serviteur [d’un autre homme, et cessait en fait d’être celui de l’État.
+1	L’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+2	homme	homme	NOUN	_	Number=Sing	_	_	_	_
+3	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+4	prenait	prendre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	patron	patron	NOUN	_	Number=Sing	_	_	_	_
+7	devenait	devenir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+8	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	serviteur	serviteur	NOUN	_	Number=Sing	_	_	_	_
+10	[	[	PUNCT	_	_	_	_	_	SpaceAfter=No
+11	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+12	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	autre	autre	ADJ	_	Number=Sing	_	_	_	_
+14	homme	homme	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	et	et	CCONJ	_	_	_	_	_	_
+17	cessait	cesser	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+18	en	en	ADP	_	ExtPos=ADV	_	_	_	_
+19	fait	fait	NOUN	_	Number=Sing	_	_	_	_
+20	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+21	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+22	celui	celui	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+23	de	de	ADP	_	_	_	_	_	_
+24	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+25	État	État	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 6
+# sent_id = invasion-1-12-p6-s3
+# text = L’Empire perdait ainsi peu à peu un nombre infini de sujets, qui allaient grossir la foule des clients des grands propriétaires fonciers.
+1	L’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+2	Empire	empire	NOUN	_	Number=Sing	_	_	_	_
+3	perdait	perdre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	ainsi	ainsi	ADV	_	_	_	_	_	_
+5	peu	peu	ADV	_	ExtPos=ADV	_	_	_	_
+6	à	à	ADP	_	_	_	_	_	_
+7	peu	peu	ADV	_	_	_	_	_	_
+8	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	nombre	nombre	NOUN	_	Number=Sing	_	_	_	_
+10	infini	infini	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+11	de	de	ADP	_	_	_	_	_	_
+12	sujets	sujet	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+15	allaient	aller	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+16	grossir	grossir	VERB	_	VerbForm=Inf	_	_	_	_
+17	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+18	foule	foule	NOUN	_	Number=Sing	_	_	_	_
+19-20	des	_	_	_	_	_	_	_	_
+19	de	de	ADP	_	_	_	_	_	_
+20	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+21	clients	client	NOUN	_	Number=Plur	_	_	_	_
+22-23	des	_	_	_	_	_	_	_	_
+22	de	de	ADP	_	_	_	_	_	_
+23	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+24	grands	grand	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+25	propriétaires	propriétaire	NOUN	_	Number=Plur	_	_	_	_
+26	fonciers	foncier	ADJ	_	Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 6
+# sent_id = invasion-1-12-p6-s4
+# text = Il n’y avait pas encore lutte entre eux et l’État.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+3	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+4	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+6	encore	encore	ADV	_	_	_	_	_	_
+7	lutte	lutte	NOUN	_	Number=Sing	_	_	_	_
+8	entre	entre	ADP	_	_	_	_	_	_
+9	eux	eux	PRON	_	Emph=Yes|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+10	et	et	CCONJ	_	_	_	_	_	_
+11	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+12	État	État	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 6
+# sent_id = invasion-1-12-p6-s5
+# text = Il y avait du moins une concurrence à laquelle l’État était presque toujours assuré de perdre].
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+3	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4-5	du	_	_	_	_	_	_	_	_
+4	de	de	ADP	_	ExtPos=ADV	_	_	_	_
+5	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	moins	moins	ADV	_	_	_	_	_	_
+7	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	concurrence	concurrence	NOUN	_	Number=Sing	_	_	_	_
+9	à	à	ADP	_	_	_	_	_	_
+10	laquelle	lequel	PRON	_	Gender=Fem|Number=Sing|PronType=Rel	_	_	_	_
+11	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+12	État	État	NOUN	_	Number=Sing	_	_	_	_
+13	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+14	presque	presque	ADV	_	_	_	_	_	_
+15	toujours	toujours	ADV	_	_	_	_	_	_
+16	assuré	assurer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	perdre	perdre	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+19	]	]	PUNCT	_	_	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-1-12
+# par = 7
+# sent_id = invasion-1-12-p7-s1
+# text = L’esprit moderne, avec les habitudes qu’il s’est faites depuis un siècle, ne comprend la résistance à un gouvernement que sous la forme de l’opposition hostile ou de la révolte.
+1	L’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+2	esprit	esprit	NOUN	_	Number=Sing	_	_	_	_
+3	moderne	moderne	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	avec	avec	ADP	_	_	_	_	_	_
+6	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	habitudes	habitude	NOUN	_	Number=Plur	_	_	_	_
+8	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+9	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+10	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+11	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	faites	faire	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	_
+13	depuis	depuis	ADP	_	_	_	_	_	_
+14	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+15	siècle	siècle	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+18	comprend	comprendre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+19	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+20	résistance	résistance	NOUN	_	Number=Sing	_	_	_	_
+21	à	à	ADP	_	_	_	_	_	_
+22	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+23	gouvernement	gouvernement	NOUN	_	Number=Sing	_	_	_	_
+24	que	que	ADV	_	Polarity=Neg	_	_	_	_
+25	sous	sous	ADP	_	_	_	_	_	_
+26	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+27	forme	forme	NOUN	_	Number=Sing	_	_	_	_
+28	de	de	ADP	_	_	_	_	_	_
+29	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+30	opposition	opposition	NOUN	_	Number=Sing	_	_	_	_
+31	hostile	hostile	ADJ	_	Number=Sing	_	_	_	_
+32	ou	ou	CCONJ	_	_	_	_	_	_
+33	de	de	ADP	_	_	_	_	_	_
+34	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+35	révolte	révolte	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+36	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 7
+# sent_id = invasion-1-12-p7-s2
+# text = Il est une autre sorte de résistance qui se rencontre souvent dans l’histoire de l’humanité.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+4	autre	autre	ADJ	_	Number=Sing	_	_	_	_
+5	sorte	sorte	NOUN	_	Number=Sing	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	résistance	résistance	NOUN	_	Number=Sing	_	_	_	_
+8	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+9	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+10	rencontre	rencontrer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	souvent	souvent	ADV	_	_	_	_	_	_
+12	dans	dans	ADP	_	_	_	_	_	_
+13	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+14	histoire	histoire	NOUN	_	Number=Sing	_	_	_	_
+15	de	de	ADP	_	_	_	_	_	_
+16	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+17	humanité	humanité	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 7
+# sent_id = invasion-1-12-p7-s3
+# text = Elle consiste en ceci, que l’homme ne manifeste aucune haine contre le gouvernement qui le régit, qu’il n’en sent même aucune au fond de son cœur, qu’il l’aime sincèrement ou qu’au moins il se plaît à le flatter, mais qu’en même temps il lui refuse ses forces, ses services, ses biens, et surtout le concours de ses volontés.
+1	Elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	consiste	consister	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	en	en	ADP	_	_	_	_	_	_
+4	ceci	ceci	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	que	que	SCONJ	_	_	_	_	_	_
+7	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+8	homme	homme	NOUN	_	Number=Sing	_	_	_	_
+9	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+10	manifeste	manifester	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	aucune	aucun	DET	_	Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+12	haine	haine	NOUN	_	Number=Sing	_	_	_	_
+13	contre	contre	ADP	_	_	_	_	_	_
+14	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+15	gouvernement	gouvernement	NOUN	_	Number=Sing	_	_	_	_
+16	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+17	le	lui	PRON	_	Case=Acc|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+18	régit	régir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+21	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+22	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+23	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+24	sent	sentir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+25	même	même	ADV	_	_	_	_	_	_
+26	aucune	aucun	PRON	_	Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+27-28	au	_	_	_	_	_	_	_	_
+27	à	à	ADP	_	_	_	_	_	_
+28	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+29	fond	fond	NOUN	_	Number=Sing	_	_	_	_
+30	de	de	ADP	_	_	_	_	_	_
+31	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+32	cœur	cœur	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+33	,	,	PUNCT	_	_	_	_	_	_
+34	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+35	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+36	l’	lui	PRON	_	Case=Acc|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+37	aime	aimer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+38	sincèrement	sincèrement	ADV	_	_	_	_	_	_
+39	ou	ou	CCONJ	_	_	_	_	_	_
+40	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+41-42	au	_	_	_	_	_	_	_	_
+41	à	à	ADP	_	ExtPos=ADV	_	_	_	_
+42	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+43	moins	moins	ADV	_	_	_	_	_	_
+44	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+45	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+46	plaît	plaire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+47	à	à	ADP	_	_	_	_	_	_
+48	le	lui	PRON	_	Case=Acc|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+49	flatter	flatter	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+50	,	,	PUNCT	_	_	_	_	_	_
+51	mais	mais	CCONJ	_	_	_	_	_	_
+52	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+53	en	en	ADP	_	_	_	_	_	_
+54	même	même	ADJ	_	Number=Sing	_	_	_	_
+55	temps	temps	NOUN	_	_	_	_	_	_
+56	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+57	lui	lui	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+58	refuse	refuser	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+59	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+60	forces	force	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+61	,	,	PUNCT	_	_	_	_	_	_
+62	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+63	services	service	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+64	,	,	PUNCT	_	_	_	_	_	_
+65	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+66	biens	bien	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+67	,	,	PUNCT	_	_	_	_	_	_
+68	et	et	CCONJ	_	_	_	_	_	_
+69	surtout	surtout	ADV	_	_	_	_	_	_
+70	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+71	concours	concours	NOUN	_	_	_	_	_	_
+72	de	de	ADP	_	_	_	_	_	_
+73	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+74	volontés	volonté	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+75	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 7
+# sent_id = invasion-1-12-p7-s4
+# text = Il ne lutte pas contre le pouvoir, mais il lui échappe ;
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+3	lutte	lutter	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+5	contre	contre	ADP	_	_	_	_	_	_
+6	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	pouvoir	pouvoir	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	mais	mais	CCONJ	_	_	_	_	_	_
+10	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+11	lui	lui	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+12	échappe	échapper	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+13	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 7
+# sent_id = invasion-1-12-p7-s5
+# text = il lui glisse des mains.
+1	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	lui	lui	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	glisse	glisser	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4-5	des	_	_	_	_	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	mains	main	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+7	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 7
+# sent_id = invasion-1-12-p7-s6
+# text = En lui prodiguant le respect, il cesse de lui obéir.
+1	En	en	ADP	_	_	_	_	_	_
+2	lui	lui	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	prodiguant	prodiguer	VERB	_	VerbForm=Part	_	_	_	_
+4	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	respect	respect	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+8	cesse	cesser	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	lui	lui	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+11	obéir	obéir	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 7
+# sent_id = invasion-1-12-p7-s7
+# text = Nulle insurrection, parce qu’il n’y a aucun sentiment ni aucune opinion qui soit hostile ;
+1	Nulle	nul	DET	_	Gender=Fem|Number=Sing|PronType=Ind	_	_	_	_
+2	insurrection	insurrection	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	parce	parce	ADV	_	ExtPos=SCONJ	_	_	_	_
+5	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+6	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+7	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+8	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+9	a	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	aucun	aucun	DET	_	Gender=Masc|Number=Sing|PronType=Neg	_	_	_	_
+11	sentiment	sentiment	NOUN	_	Number=Sing	_	_	_	_
+12	ni	ni	CCONJ	_	_	_	_	_	_
+13	aucune	aucun	DET	_	Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+14	opinion	opinion	NOUN	_	Number=Sing	_	_	_	_
+15	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+16	soit	être	AUX	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	hostile	hostile	ADJ	_	Number=Sing	_	_	_	_
+18	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 7
+# sent_id = invasion-1-12-p7-s8
+# text = nulle marque extérieure d’un conflit, parce que personne ne songe à un conflit.
+1	nulle	nul	DET	_	Gender=Fem|Number=Sing|PronType=Ind	_	_	_	_
+2	marque	marque	NOUN	_	Number=Sing	_	_	_	_
+3	extérieure	extérieur	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+4	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+5	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	conflit	conflit	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	parce	parce	ADV	_	ExtPos=SCONJ	_	_	_	_
+9	que	que	SCONJ	_	_	_	_	_	_
+10	personne	personne	PRON	_	Gender=Masc|Number=Sing|PronType=Neg	_	_	_	_
+11	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+12	songe	songer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+13	à	à	ADP	_	_	_	_	_	_
+14	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+15	conflit	conflit	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 7
+# sent_id = invasion-1-12-p7-s9
+# text = Une seule chose se produit : c’est que le gouvernement, sans qu’on y prenne garde, perd sa vigueur.
+1	Une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	seule	seul	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+3	chose	chose	NOUN	_	Number=Sing	_	_	_	_
+4	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+5	produit	produire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	:	:	PUNCT	_	_	_	_	_	_
+7	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+8	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	que	que	SCONJ	_	_	_	_	_	_
+10	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+11	gouvernement	gouvernement	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	sans	sans	ADP	_	_	_	_	_	_
+14	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+15	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+16	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+17	prenne	prendre	VERB	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+18	garde	garde	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	perd	perdre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+21	sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+22	vigueur	vigueur	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 7
+# sent_id = invasion-1-12-p7-s10
+# text = Ses fonctionnaires ou ne lui obéissent plus ou ne savent plus se faire obéir.
+1	Ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+2	fonctionnaires	fonctionnaire	NOUN	_	Number=Plur	_	_	_	_
+3	ou	ou	CCONJ	_	_	_	_	_	_
+4	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+5	lui	lui	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+6	obéissent	obéir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	plus	plus	ADV	_	Polarity=Neg	_	_	_	_
+8	ou	ou	CCONJ	_	_	_	_	_	_
+9	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+10	savent	savoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	plus	plus	ADV	_	Polarity=Neg	_	_	_	_
+12	se	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+13	faire	faire	AUX	_	VerbForm=Inf	_	_	_	_
+14	obéir	obéir	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = invasion-1-12
+# par = 8
+# sent_id = invasion-1-12-p8-s1
+# text = Il s’appauvrit ou par l’insuffisance des recettes ou par le désordre des dépenses, parce qu’il est faible vis-à-vis du contribuable ou faible vis-à-vis du fonctionnaire.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+3	appauvrit	appauvrir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	ou	ou	CCONJ	_	_	_	_	_	_
+5	par	par	ADP	_	_	_	_	_	_
+6	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+7	insuffisance	insuffisance	NOUN	_	Number=Sing	_	_	_	_
+8-9	des	_	_	_	_	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	recettes	recette	NOUN	_	Number=Plur	_	_	_	_
+11	ou	ou	CCONJ	_	_	_	_	_	_
+12	par	par	ADP	_	_	_	_	_	_
+13	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+14	désordre	désordre	NOUN	_	Number=Sing	_	_	_	_
+15-16	des	_	_	_	_	_	_	_	_
+15	de	de	ADP	_	_	_	_	_	_
+16	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+17	dépenses	dépense	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	parce	parce	ADV	_	ExtPos=SCONJ	_	_	_	_
+20	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+21	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+22	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+23	faible	faible	ADJ	_	Number=Sing	_	_	_	_
+24	vis-à-vis	vis-à-vis	ADV	_	_	_	_	_	_
+25-26	du	_	_	_	_	_	_	_	_
+25	de	de	ADP	_	_	_	_	_	_
+26	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+27	contribuable	contribuable	NOUN	_	Number=Sing	_	_	_	_
+28	ou	ou	CCONJ	_	_	_	_	_	_
+29	faible	faible	ADJ	_	Number=Sing	_	_	_	_
+30	vis-à-vis	vis-à-vis	ADV	_	_	_	_	_	_
+31-32	du	_	_	_	_	_	_	_	_
+31	de	de	ADP	_	_	_	_	_	_
+32	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+33	fonctionnaire	fonctionnaire	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+34	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 8
+# sent_id = invasion-1-12-p8-s2
+# text = Ses soldats eux-mêmes ou perdent le courage ou perdent la discipline.
+1	Ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+2	soldats	soldat	NOUN	_	Number=Plur	_	_	_	_
+3	eux-mêmes	eux-mêmes	PRON	_	Emph=Yes|Gender=Masc|Number=Plur|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+4	ou	ou	CCONJ	_	_	_	_	_	_
+5	perdent	perdre	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	courage	courage	NOUN	_	Number=Sing	_	_	_	_
+8	ou	ou	CCONJ	_	_	_	_	_	_
+9	perdent	perdre	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	discipline	discipline	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 8
+# sent_id = invasion-1-12-p8-s3
+# text = Sa justice s’amollit.
+1	Sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+2	justice	justice	NOUN	_	Number=Sing	_	_	_	_
+3	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+4	amollit	amollir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 8
+# sent_id = invasion-1-12-p8-s4
+# text = C’est un énervement général de l’autorité.
+1	C’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+2	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+4	énervement	énervement	NOUN	_	Number=Sing	_	_	_	_
+5	général	général	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+8	autorité	autorité	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+9	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 8
+# sent_id = invasion-1-12-p8-s5
+# text = Cette maladie a fait périr plus d’États que les insurrections n’en ont renversé.
+1	Cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+2	maladie	maladie	NOUN	_	Number=Sing	_	_	_	_
+3	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	fait	faire	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+5	périr	périr	VERB	_	VerbForm=Inf	_	_	_	_
+6	plus	plus	ADV	_	ExtPos=PRON	_	_	_	_
+7	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+8	États	état	NOUN	_	Number=Plur	_	_	_	_
+9	que	que	SCONJ	_	_	_	_	_	_
+10	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	insurrections	insurrection	NOUN	_	Number=Plur	_	_	_	_
+12	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+13	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+14	ont	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	renversé	renverser	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 8
+# sent_id = invasion-1-12-p8-s6
+# text = Elle peut d’ailleurs s’attaquer à tous les genres de gouvernement, au régime républicain comme au régime monarchique, à l’aristocratie aussi bien qu’à la démocratie.
+1	Elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	peut	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	d’	de	ADP	_	ExtPos=ADV	_	_	_	SpaceAfter=No
+4	ailleurs	ailleurs	ADV	_	_	_	_	_	_
+5	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+6	attaquer	attaquer	VERB	_	VerbForm=Inf	_	_	_	_
+7	à	à	ADP	_	_	_	_	_	_
+8	tous	tout	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+9	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	genres	genre	NOUN	_	Number=Plur	_	_	_	_
+11	de	de	ADP	_	_	_	_	_	_
+12	gouvernement	gouvernement	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14-15	au	_	_	_	_	_	_	_	_
+14	à	à	ADP	_	_	_	_	_	_
+15	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+16	régime	régime	NOUN	_	Number=Sing	_	_	_	_
+17	républicain	républicain	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+18	comme	comme	CCONJ	_	_	_	_	_	_
+19-20	au	_	_	_	_	_	_	_	_
+19	à	à	ADP	_	_	_	_	_	_
+20	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+21	régime	régime	NOUN	_	Number=Sing	_	_	_	_
+22	monarchique	monarchique	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	à	à	ADP	_	_	_	_	_	_
+25	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+26	aristocratie	aristocratie	NOUN	_	Number=Sing	_	_	_	_
+27	aussi	aussi	ADV	_	ExtPos=ADV	_	_	_	_
+28	bien	bien	ADV	_	_	_	_	_	_
+29	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+30	à	à	ADP	_	_	_	_	_	_
+31	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+32	démocratie	démocratie	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+33	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 8
+# sent_id = invasion-1-12-p8-s7
+# text = Elle se produit toutes les fois que les institutions sociales cessent d’être en parfait accord avec les institutions politiques.
+1	Elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+3	produit	produire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	toutes	tout	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	fois	fois	NOUN	_	_	_	_	_	_
+7	que	que	SCONJ	_	_	_	_	_	_
+8	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	institutions	institution	NOUN	_	Number=Plur	_	_	_	_
+10	sociales	social	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+11	cessent	cesser	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+13	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+14	en	en	ADP	_	_	_	_	_	_
+15	parfait	parfait	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+16	accord	accord	NOUN	_	Number=Sing	_	_	_	_
+17	avec	avec	ADP	_	_	_	_	_	_
+18	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+19	institutions	institution	NOUN	_	Number=Plur	_	_	_	_
+20	politiques	politique	ADJ	_	Number=Plur	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 8
+# sent_id = invasion-1-12-p8-s8
+# text = Il se trouve alors qu’une classe d’hommes est plus forte que l’État, et l’État peu à peu n’est plus qu’une ombre.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+3	trouve	trouver	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	alors	alors	ADV	_	_	_	_	_	_
+5	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+6	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	classe	classe	NOUN	_	Number=Sing	_	_	_	_
+8	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+9	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+10	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	plus	plus	ADV	_	_	_	_	_	_
+12	forte	fort	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+13	que	que	SCONJ	_	_	_	_	_	_
+14	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+15	État	État	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	et	et	CCONJ	_	_	_	_	_	_
+18	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+19	État	État	NOUN	_	Number=Sing	_	_	_	_
+20	peu	peu	ADV	_	ExtPos=ADV	_	_	_	_
+21	à	à	ADP	_	_	_	_	_	_
+22	peu	peu	ADV	_	_	_	_	_	_
+23	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+24	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+25	plus	plus	ADV	_	Polarity=Neg	_	_	_	_
+26	qu’	que	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+27	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+28	ombre	ombre	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+29	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 8
+# sent_id = invasion-1-12-p8-s9
+# text = C’est ce qui arriva à l’Empire romain.
+1	C’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+2	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	ce	ce	PRON	_	Gender=Masc|Person=3|PronType=Dem	_	_	_	_
+4	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+5	arriva	arriver	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+6	à	à	ADP	_	_	_	_	_	_
+7	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+8	Empire	empire	NOUN	_	Number=Sing	_	_	_	_
+9	romain	romain	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 8
+# sent_id = invasion-1-12-p8-s10
+# text = Au IVe siècle, on vit à la fois une aristocratie puissante se constituer, les classes moyennes tomber dans la pauvreté, et l’autorité publique s’affaiblir.
+1-2	Au	_	_	_	_	_	_	_	_
+1	À	à	ADP	_	_	_	_	_	_
+2	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+3	IVe	IVe	ADJ	_	Gender=Masc|Number=Sing|NumType=Ord	_	_	_	_
+4	siècle	siècle	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+7	vit	vivre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	à	à	ADP	_	ExtPos=ADV	_	_	_	_
+9	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+10	fois	fois	NOUN	_	_	_	_	_	_
+11	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+12	aristocratie	aristocratie	NOUN	_	Number=Sing	_	_	_	_
+13	puissante	puissant	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+14	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+15	constituer	constituer	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+18	classes	classe	NOUN	_	Number=Plur	_	_	_	_
+19	moyennes	moyen	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+20	tomber	tomber	VERB	_	VerbForm=Inf	_	_	_	_
+21	dans	dans	ADP	_	_	_	_	_	_
+22	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+23	pauvreté	pauvreté	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	_	_	_	_	_	_
+25	et	et	CCONJ	_	_	_	_	_	_
+26	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+27	autorité	autorité	NOUN	_	Number=Sing	_	_	_	_
+28	publique	public	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+29	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+30	affaiblir	affaiblir	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+31	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = invasion-1-12
+# par = 8
+# sent_id = invasion-1-12-p8-s11
+# text = Que ces trois faits-là se prolongent pendant plusieurs siècles, qu’à peine apparents sous l’Empire ils s’accentuent et grandissent avec le temps [et à la faveur des troubles de l’invasion germanique], et l’on verra s’établir le régime féodal.
+1	Que	que	SCONJ	_	_	_	_	_	_
+2	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+3	trois	trois	NUM	_	_	_	_	_	_
+4	faits	fait	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+5	-là	là	ADV	_	_	_	_	_	_
+6	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+7	prolongent	prolonger	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	pendant	pendant	ADP	_	_	_	_	_	_
+9	plusieurs	plusieurs	DET	_	Number=Plur|PronType=Ind	_	_	_	_
+10	siècles	siècle	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+13	à	à	ADP	_	ExtPos=ADV	_	_	_	_
+14	peine	peine	NOUN	_	Number=Sing	_	_	_	_
+15	apparents	apparent	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+16	sous	sous	ADP	_	_	_	_	_	_
+17	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+18	Empire	empire	NOUN	_	Number=Sing	_	_	_	_
+19	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+20	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+21	accentuent	accentuer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+22	et	et	CCONJ	_	_	_	_	_	_
+23	grandissent	grandir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+24	avec	avec	ADP	_	_	_	_	_	_
+25	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+26	temps	temps	NOUN	_	_	_	_	_	_
+27	[	[	PUNCT	_	_	_	_	_	SpaceAfter=No
+28	et	et	CCONJ	_	_	_	_	_	_
+29	à	à	ADP	_	_	_	_	_	_
+30	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+31	faveur	faveur	NOUN	_	Number=Sing	_	_	_	_
+32-33	des	_	_	_	_	_	_	_	_
+32	de	de	ADP	_	_	_	_	_	_
+33	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+34	troubles	trouble	NOUN	_	Number=Plur	_	_	_	_
+35	de	de	ADP	_	_	_	_	_	_
+36	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+37	invasion	invasion	NOUN	_	Number=Sing	_	_	_	_
+38	germanique	germanique	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+39	]	]	PUNCT	_	_	_	_	_	SpaceAfter=No
+40	,	,	PUNCT	_	_	_	_	_	_
+41	et	et	CCONJ	_	_	_	_	_	_
+42	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+43	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+44	verra	voir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin	_	_	_	_
+45	s’	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+46	établir	établir	VERB	_	VerbForm=Inf	_	_	_	_
+47	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+48	régime	régime	NOUN	_	Number=Sing	_	_	_	_
+49	féodal	féodal	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+50	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
