@@ -1472,7 +1472,13 @@ body.mode-source .row {
   font-variant-caps: small-caps;
   letter-spacing: 0.05em;
   color: var(--muted);
-  margin-right: 0.2rem;
+  margin-inline-end: 0.2rem;
+}
+:is([lang="ar"], [lang="fa"], [lang="hbo"]) .speaker {
+  font-variant-caps: normal;
+  letter-spacing: 0;
+  font-size: 0.84em;
+  margin-inline-end: 0.4rem;
 }
 .stanza > .speaker {
   display: block;

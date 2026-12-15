@@ -13,7 +13,14 @@ import { loadTafhim } from "../tafhim/edition";
 export interface Edition {
   source: string;
   links: { label: string; url: string }[];
-  rows: { id: string; original: string; english: string; kind?: "stanza" }[];
+  rows: {
+    id: string;
+    original: string;
+    english: string;
+    kind?: "stanza";
+    speaker?: string | [source: string, english: string];
+    note?: string;
+  }[];
   glossary: Record<string, [lemma: string, morphology: string, gloss: string]>;
 }
 
@@ -29,17 +36,26 @@ export async function loadEditions(dir: string, pins: Record<string, string>): P
 
 function englishFacing(edition: Edition, code: string, pieces: (line: string) => Piece[], slug: string): Pick<Work, "rows" | "notes"> {
   let section = -1, unit = 0;
-  const rows = edition.rows.map(({ id, original, english, kind }): Row => {
+  const notes: Record<string, string> = {};
+  const rows = edition.rows.map(({ id, original, english, kind, speaker, note }): Row => {
     const [s, u] = id.split(".").map(Number);
     if (!/^\d+\.[1-9]\d*$/u.test(id) || s! < section || u !== (s === section ? unit + 1 : 1)
       || !original.trim() || !english.trim()) throw new Error(`${slug}: empty or out-of-sequence passage ${id}`);
     section = s!; unit = u!;
+    const [srcSpeaker, enSpeaker] = Array.isArray(speaker) ? speaker : [speaker, speaker];
+    if (speaker !== undefined && (!srcSpeaker?.trim() || !enSpeaker?.trim())) {
+      throw new Error(`${slug}: empty speaker cue on passage ${id}`);
+    }
+    if (note !== undefined) {
+      if (!note.trim()) throw new Error(`${slug}: empty note on passage ${id}`);
+      notes[id] = note.split("\n").map(p => `<p>${esc(p)}</p>`).join("");
+    }
     return { id, sides: {
-      [code]: [{ key: id, kind: kind ?? "prose", lines: original.split("\n").map(pieces) }],
-      en: [{ key: id, kind: kind ?? "prose", lines: english.split("\n") }],
+      [code]: [{ key: id, kind: kind ?? "prose", ...(srcSpeaker ? { speaker: srcSpeaker } : {}), lines: original.split("\n").map(pieces) }],
+      en: [{ key: id, kind: kind ?? "prose", ...(enSpeaker ? { speaker: enSpeaker } : {}), ...(note ? { notes: [id] } : {}), lines: english.split("\n") }],
     } };
   });
-  return { rows, notes: {} };
+  return { rows, notes };
 }
 
 // Match the exact surface (including combining marks and internal Persian half-spaces), not the search fold:
