@@ -4473,22 +4473,22 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Elis",
     pos: "proper noun",
-    gloss: "Argos, ancient city of the Argolid in the Peloponnese; in Droysen also the legendary home of the Macedonian royal house, and Argos in Orestis",
+    gloss: "Elis, region of the western Peloponnese containing Olympia",
   },
   {
     head: "Argos",
     pos: "proper noun",
-    gloss: "Argos, ancient city of the Argolid in the Peloponnese",
+    gloss: "Argos, ancient city of the Argolid in the Peloponnese; in Droysen also the legendary home of the Macedonian royal house, and Argos in Orestis",
   },
   {
     head: "Pylos",
     pos: "proper noun",
-    gloss: "Messenia, the south-west Peloponnese, freed from Sparta by Epaminondas in 369 BC",
+    gloss: "Pylos, Nestor’s town in the western Peloponnese",
   },
   {
     head: "Messenien",
     pos: "proper noun",
-    gloss: "Messenia, a region of the south-west Peloponnese",
+    gloss: "Messenia, the south-west Peloponnese, freed from Sparta by Epaminondas in 369 BC",
   },
   {
     head: "Megara",
@@ -4503,12 +4503,12 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Olympia",
     pos: "proper noun",
-    gloss: "Rhodes, the Dodecanese island off Caria, whose Kronos festival Usener cites",
+    gloss: "Olympia, the sanctuary of Zeus in Elis",
   },
   {
     head: "Rhodos",
     pos: "proper noun",
-    gloss: "Rhodes, the Dodecanese island whose Kronos festival Usener cites",
+    gloss: "Rhodes, the Dodecanese island off Caria, whose Kronos festival Usener cites",
   },
   {
     head: "Kreta",
@@ -4573,22 +4573,22 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Eurytos",
     pos: "proper noun",
-    gloss: "Phrygia, the region of Anatolia; under the Persians a satrapy, split into Greater and Hellespontine Phrygia",
+    gloss: "Eurytus, king of Oechalia, father of Iole",
   },
   {
     head: "Phrygien",
     pos: "proper noun",
-    gloss: "Phrygia, the region of Anatolia",
+    gloss: "Phrygia, the region of Anatolia; under the Persians a satrapy, split into Greater and Hellespontine Phrygia",
   },
   {
     head: "Kleinasien",
     pos: "proper noun",
-    gloss: "Sicily, the island with its many Greek cities, Syracuse foremost",
+    gloss: "Asia Minor, Anatolia",
   },
   {
     head: "Sicilien",
     pos: "proper noun",
-    gloss: "Sicily",
+    gloss: "Sicily, the island with its many Greek cities, Syracuse foremost",
   },
   {
     head: "Neilos",
@@ -4753,12 +4753,12 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Herodot",
     pos: "proper noun",
-    gloss: "Pausanias, the second-century AD periegete, author of the Description of Greece; in Plato’s Symposium, the speaker who defends boy-love; in Droysen also a Macedonian king (r. c. 393 BC) and Philip’s assassin (336 BC), a young noble of Orestis",
+    gloss: "Herodotus, the Greek historian",
   },
   {
     head: "Pausanias",
     pos: "proper noun",
-    gloss: "Pausanias, the second-century AD periegete, author of the Description of Greece; also, in Plato’s Symposium, the speaker who defends boy-love",
+    gloss: "Pausanias, the second-century AD periegete, author of the Description of Greece; in Plato’s Symposium, the speaker who defends boy-love; in Droysen also a Macedonian king (r. c. 393 BC) and Philip’s assassin (336 BC), a young noble of Orestis",
   },
   {
     head: "Hellanikos",
@@ -4788,12 +4788,12 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Solon",
     pos: "proper noun",
-    gloss: "Lycurgus: a legendary king of Arcadia; in Droysen, the Athenian statesman and orator (c. 390–324 BC), Demosthenes’ ally against Macedon",
+    gloss: "Solon, Athenian lawgiver and poet",
   },
   {
     head: "Lykurgos",
     pos: "proper noun",
-    gloss: "Lycurgus, a legendary king of Arcadia",
+    gloss: "Lycurgus: a legendary king of Arcadia; in Droysen, the Athenian statesman and orator (c. 390–324 BC), Demosthenes’ ally against Macedon",
   },
   {
     head: "Minos",
@@ -5003,12 +5003,12 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Athener",
     pos: "proper noun",
-    gloss: "Athens, the leading city of Attica and head of the Greek maritime league",
+    gloss: "an Athenian",
   },
   {
     head: "Athen",
     pos: "proper noun",
-    gloss: "Athens",
+    gloss: "Athens, the leading city of Attica and head of the Greek maritime league",
   },
   {
     head: "Dorier",
