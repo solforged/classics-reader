@@ -75,6 +75,9 @@ const contentsXVII = "Tome XVII · Table des matières · Contents";
 const frontXVIII = "Tome XVIII · Pièces liminaires · Front matter";
 const chaptersXVIII = "Tome XVIII · Chapitres I–XXI · 1724–1757";
 const contentsXVIII = "Tome XVIII · Table des matières · Contents";
+const frontXIX = "Tome XIX · Pièces liminaires · Front matter";
+const chaptersXIX = "Tome XIX · Chapitres I–XXIII · 1758–1789";
+const contentsXIX = "Tome XIX · Table des matières · Contents";
 const roman: Record<Tome, string> = {
   1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII", 9: "IX", 10: "X",
   11: "XI", 12: "XII", 13: "XIII", 14: "XIV", 15: "XV", 16: "XVI", 17: "XVII", 18: "XVIII", 19: "XIX",
@@ -388,6 +391,30 @@ export const englishHeadings: Record<string, readonly string[]> = {
   "michelet-t18-c19": ["CHAPTER XIX", "DAMIENS\nJanuary-March 1757"],
   "michelet-t18-c20": ["CHAPTER XX", "FREDERICK—ROSBACH\n1757"],
   "michelet-t18-c21": ["LAST CHAPTER", "CREED OF THE EIGHTEENTH CENTURY\n1720-1757"],
+  "michelet-t19-preface": ["HISTORY OF FRANCE", "PREFACE"],
+  "michelet-t19-c1": ["HISTORY OF FRANCE", "CHAPTER ONE.", "FALL OF BERNIS. — ACCESSION OF CHOISEUL.", "1758."],
+  "michelet-t19-c2": ["CHAPTER II.", "CHOISEUL. — HIS AUSTRIAN TREATY. — RUIN AND REVERSES.", "1757."],
+  "michelet-t19-c3": ["CHAPTER III.", "THE ECLIPSE OF VOLTAIRE.", "1759-1761."],
+  "michelet-t19-c4": ["CHAPTER IV.", "ROUSSEAU. — NEW HÉLOÏSE.", "1754-1760."],
+  "michelet-t19-c5": ["CHAPTER V.", "THE COMEDY OF THE PHILOSOPHERS, MAY 1760. — Mlle DE ROMANS.", "1760-1761."],
+  "michelet-t19-c6": ["CHAPTER VI.", "FAMILY COMPACT. — REIGN OF THE PARLEMENT. — JESUITS CONDEMNED.", "1761-1762."],
+  "michelet-t19-c7": ["CHAPTER VII.", "THE CALAS. — VOLTAIRE HAS FREED THE PROTESTANTS.", "1761-1764."],
+  "michelet-t19-c8": ["CHAPTER VIII.", "EUROPE. — THE PEACE.", "1763."],
+  "michelet-t19-c9": ["CHAPTER IX.", "CHOISEUL’S TYRANNY OVER THE KING. — DEATHS OF THE POMPADOUR, THE DAUPHIN, THE DAUPHINE.", "1763-1766."],
+  "michelet-t19-c10": ["CHAPTER X.", "END OF THE CHOISEULS.", "1767-1770."],
+  "michelet-t19-c11": ["CHAPTER XI.", "THE DU BARRY. — DEATH OF LOUIS XV.", "1770-1774."],
+  "michelet-t19-c12": ["CHAPTER XII.", "ACCESSION OF LOUIS XVI.", "1774."],
+  "michelet-t19-c13": ["CHAPTER XIII.", "MINISTRY OF TURGOT.", "1774-1776."],
+  "michelet-t19-c14": ["CHAPTER XIV.", "TRANSFORMATION OF MINDS. — THE IMPULSE FOR AMERICA. — THE WAR.", "1760-1783."],
+  "michelet-t19-c15": ["CHAPTER XV.", "THE QUEEN. — CALONNE AND FIGARO.", "1774-1784."],
+  "michelet-t19-c16": ["CHAPTER XVI.", "MONTGOLFIER, LAVOISIER. — ROHAN AND THE VALOIS.", "1783-1784."],
+  "michelet-t19-c17": ["CHAPTER XVII.", "THE NECKLACE.", "1785."],
+  "michelet-t19-c18": ["CHAPTER XVIII.", "TRIAL OF THE NECKLACE.", "1785-1786."],
+  "michelet-t19-c19": ["CHAPTER XIX.", "REVOLUTION IN THE FAMILY. — MIRABEAU.", "1776-1786."],
+  "michelet-t19-c20": ["CHAPTER XX.", "CALONNE. — COMEDY OF THE NOTABLES.", "1787."],
+  "michelet-t19-c21": ["CHAPTER XXI.", "THE QUEEN AND BRIENNE. — WILL THERE BE A BANKRUPTCY?", "1787."],
+  "michelet-t19-c22": ["CHAPTER XXII.", "THE COUP D’ÉTAT. — THE RESISTANCES OF BRITTANY, DAUPHINÉ, ETC. — CONVOCATION OF THE ESTATES GENERAL.", "May-August 1788."],
+  "michelet-t19-c23": ["LAST CHAPTER.", "THE SHOOTINGS OF PARIS. — NECKER. — CAHIERS. — ELECTIONS. — MIRABEAU.", "August 1788-April 1789."],
 };
 
 type Division = Pick<WorkInfo, "slug" | "abbr" | "title" | "english" | "summary" | "group"> & {
@@ -2268,7 +2295,138 @@ const divisions: Readonly<Record<Tome, readonly Division[]>> = {
       summary: "The detailed contents of the volume, the preface and chapters I–XXI, in print order, with the original page references and the printer’s colophon. Each chapter is listed with its dated title and the successive headings of its argument, from Fleury and M. le Duc in 1724 to the Creed of the Eighteenth Century.",
     },
   ],
-  19: [],
+  19: [
+    {
+      slug: "michelet-t19-front", abbr: "Mich. XIX Lim.", title: "Pièces liminaires", english: "Front Matter",
+      group: frontXIX, pages: "unnumbered front matter", level: "Row",
+      summary: "The title page of the nineteenth volume of this revised and enlarged 1876 edition.",
+    },
+    {
+      slug: "michelet-t19-preface", abbr: "Mich. XIX Préf.", title: "Préface", english: "Preface",
+      group: frontXIX, pages: "pp. I–XVI",
+      summary: "Michelet announces that the History of France is finished and surveys the volume’s thesis: since Fleury the foreigner has ruled at Versailles, and the Austrian plot, confirmed by Maria Theresa’s letters, shaped Louis XV and Louis XVI. He then names the debts and omissions that remain.",
+    },
+    {
+      slug: "michelet-t19-c1", abbr: "Mich. XIX.1", title: "Chute de Bernis — Avénement de Choiseul", english: "Fall of Bernis — Accession of Choiseul",
+      group: chaptersXIX, pages: "chapitre I, pp. 17–25",
+      summary: "In 1758 France faces peace or bankruptcy, and the half-mad Bernis, manipulated by the Pompadour’s Lorraine cabal and the Infanta’s schemes against Don Carlos, is pushed out with a cardinal’s hat. Choiseul replaces him and signs a treaty that pays and arms France wholly for Austria’s benefit.",
+    },
+    {
+      slug: "michelet-t19-c2", abbr: "Mich. XIX.2", title: "Choiseul — Son traité autrichien — Ruine et revers", english: "Choiseul — His Austrian Treaty — Ruin and Reverses",
+      group: chaptersXIX, pages: "chapitre II, pp. 27–39",
+      summary: "Michelet portrays Choiseul as the creature of Lorraine’s ambitious circle and of his masculine sister, Madame de Grammont, who pushes him to continue the war for Austria. His bankruptcy, the failed invasion plan, the lost fleet and colonies, and a stoppage of payments follow, until he diverts the public with a comedy against the philosophers.",
+    },
+    {
+      slug: "michelet-t19-c3", abbr: "Mich. XIX.3", title: "L’éclipse de Voltaire", english: "The Eclipse of Voltaire",
+      group: chaptersXIX, pages: "chapitre III, pp. 40–48",
+      summary: "Michelet follows Voltaire from his hunted return from Germany to the glory of Les Délices, and then to Ferney, where his niece Madame Denis makes him dependent and he turns from optimism to the doubt of Candide. Meanwhile the age weeps over Diderot and Rousseau, and the moment is ripe to attack the philosophers.",
+    },
+    {
+      slug: "michelet-t19-c4", abbr: "Mich. XIX.4", title: "Rousseau — Nouvelle Héloïse", english: "Rousseau — New Héloïse",
+      group: chaptersXIX, pages: "chapitre IV, pp. 49–67",
+      summary: "Michelet weighs the immense success of Rousseau’s Julie and traces it to Annecy, Madame de Warens and Madame d’Houdetot, setting the quarrel with the Encyclopedists against the writer’s sudden new language. He then reads the novel as a Christian reaction against reason, with Wolmar as its hateful husband.",
+    },
+    {
+      slug: "michelet-t19-c5", abbr: "Mich. XIX.5", title: "La comédie des philosophes, mai 1760 — Mlle de Romans", english: "The Comedy of the Philosophers, May 1760 — Mademoiselle de Romans",
+      group: chaptersXIX, pages: "chapitre V, pp. 68–81",
+      summary: "Rousseau, lionized by the Luxembourgs, sees Palissot’s Philosophers staged through the dying Madame de Robecq’s malice and Choiseul’s weakness, then keeps his balance between the parties. Michelet blames Julie for starting the reign of the novel and reverie, and ends with the king’s giantess, Mademoiselle de Romans, who loses her child.",
+    },
+    {
+      slug: "michelet-t19-c6", abbr: "Mich. XIX.6", title: "Pacte de famille — Règne du Parlement — Jésuites condamnés", english: "Family Compact — Reign of the Parlement — Jesuits Condemned",
+      group: chaptersXIX, pages: "chapitre VI, pp. 82–92",
+      summary: "Choiseul answers the Austrian betrayal with the Family Compact, which only burdens France with a helpless Spain and prolongs the war. To keep the Parlements at his side, and to shield the king’s secret expenditures, he feeds them the Jesuits, whom Pombal’s Portugal, Charles III’s Spain and their own bankruptcy have already ruined.",
+    },
+    {
+      slug: "michelet-t19-c7", abbr: "Mich. XIX.7", title: "Les Calas — Voltaire a affranchi les protestants", english: "The Calas — Voltaire Has Freed the Protestants",
+      group: chaptersXIX, pages: "chapitre VII, pp. 93–113",
+      summary: "The Protestants of the South, persecuted as sham New Converts, are forgotten by France until Toulouse, in a frenzy of fanaticism, breaks Jean Calas on the wheel for the supposed murder of his son. Voltaire takes up the case, rouses Paris and Europe, and wins the family’s rehabilitation, which Michelet counts as the true liberation of the Protestants.",
+    },
+    {
+      slug: "michelet-t19-c8", abbr: "Mich. XIX.8", title: "L’Europe — La paix", english: "Europe — The Peace",
+      group: chaptersXIX, pages: "chapitre VIII, pp. 114–126",
+      summary: "Michelet paints Catherine II’s monstrous Russia, hungry for Prussia and Poland, and follows the road to the Peace of 1763, in which France loses India and America. He mourns the mixed civilization that French colonists might have founded, then shows the Parlements, led by Rouen, Toulouse and Malesherbes, nearing revolution before Choiseul disarms them.",
+    },
+    {
+      slug: "michelet-t19-c9", abbr: "Mich. XIX.9", title: "Tyrannie de Choiseul sur le roi — Morts de la Pompadour, du Dauphin, de la Dauphine", english: "Choiseul’s Tyranny over the King — Deaths of the Pompadour, the Dauphin, the Dauphine",
+      group: chaptersXIX, pages: "chapitre IX, pp. 127–149",
+      summary: "Choiseul holds Louis XV in terror, and Michelet follows the chevalier d’Éon’s London affair, in which the minister’s agents hound the king’s secret agency. The Pompadour, the dauphin and the dauphine die in turn, each death shadowed by rumours of poison, while Choiseul survives.",
+    },
+    {
+      slug: "michelet-t19-c10", abbr: "Mich. XIX.10", title: "Fin des Choiseul", english: "End of the Choiseuls",
+      group: chaptersXIX, pages: "chapitre X, pp. 150–159",
+      summary: "Anchored to Vienna and Madrid, Choiseul rules through opinion and his sister’s favourite Julie, who brings about Lally’s execution and the surrender of Corsica. His foreign adventures in Poland, Corsica and Turkey fail and the bankruptcy closes in, so that only the Du Barry saves France from his war.",
+    },
+    {
+      slug: "michelet-t19-c11", abbr: "Mich. XIX.11", title: "La Du Barry — Mort de Louis XV", english: "The Du Barry — Death of Louis XV",
+      group: chaptersXIX, pages: "chapitre XI, pp. 160–171",
+      summary: "Richelieu and a Gascon swindler install the gay, low-born Du Barry beside the failing king, and Michelet paints her as a child of Paris. Choiseul falls in glory, Maupeou breaks the Parlement, and d’Aiguillon and Terray preside over bankruptcy and the humiliation of the Polish partition until Louis XV dies.",
+    },
+    {
+      slug: "michelet-t19-c12", abbr: "Mich. XIX.12", title: "Avénement de Louis XVI", english: "Accession of Louis XVI",
+      group: chaptersXIX, pages: "chapitre XII, pp. 172–186",
+      summary: "Drawing on the Vienna publications, Michelet reveals the intimate world of the young dauphin and the Austrian dauphine, whom Maria Theresa coaches as her political instrument. Louis XVI inherits the throne and Louis XV’s secret papers, but the queen’s caresses overcome his distrust and Rohan is disgraced.",
+    },
+    {
+      slug: "michelet-t19-c13", abbr: "Mich. XIX.13", title: "Ministère de Turgot", english: "Ministry of Turgot",
+      group: chaptersXIX, pages: "chapitre XIII, pp. 187–205",
+      summary: "Michelet portrays Turgot as a stoic reformer who frees grain, industry and, in his plan, instruction, against a coalition of the Parlement, the Clergy, the court and Choiseul’s party. Undone by the grain riots and the queen’s demands, he falls in May 1776, while the king remains the true obstacle to progress.",
+    },
+    {
+      slug: "michelet-t19-c14", abbr: "Mich. XIX.14", title: "Transformation des esprits — L’élan pour l’Amérique — La guerre", english: "Transformation of Minds — The Impulse for America — The War",
+      group: chaptersXIX, pages: "chapitre XIV, pp. 206–228",
+      summary: "Michelet explains how a France remade since 1750 by Rousseau, Raynal and the women of the age is swept into the American cause, with Beaumarchais and Paine as its voices and Franklin as its idol. He follows Necker’s borrowing, the Austrian pressure of Joseph II and Marie-Antoinette, and the war that frees America and leaves France ruined.",
+    },
+    {
+      slug: "michelet-t19-c15", abbr: "Mich. XIX.15", title: "La reine — Calonne et Figaro", english: "The Queen — Calonne and Figaro",
+      group: chaptersXIX, pages: "chapitre XV, pp. 229–243",
+      summary: "Michelet follows Marie-Antoinette from the artistic intoxication of her first years through her brief dazzlement by Lauzun, her friendship with Lamballe and her bondage to the Polignacs, whose man Calonne she places in power. He then turns to Beaumarchais’s Figaro, its long ban, its triumph in April 1784 and the king’s one-word order, “Saint-Lazare.”",
+    },
+    {
+      slug: "michelet-t19-c16", abbr: "Mich. XIX.16", title: "Montgolfier, Lavoisier — Rohan et la Valois", english: "Montgolfier, Lavoisier — Rohan and the Valois",
+      group: chaptersXIX, pages: "chapitre XVI, pp. 244–258",
+      summary: "The balloon ascents of 1783 and the chemistry of Lavoisier lift an age of boundless hope, while Mesmer and Cagliostro feed its credulity and Calonne and Joseph II dream of the impossible. Michelet then traces Rohan’s ambitions and the miserable childhood and adventures of Madame de Valois, down to the night hoax in the Versailles park with Oliva.",
+    },
+    {
+      slug: "michelet-t19-c17", abbr: "Mich. XIX.17", title: "Le collier", english: "The Necklace",
+      group: chaptersXIX, pages: "chapitre XVII, pp. 259–271",
+      summary: "The hoax is prolonged while Calonne and the queen quarrel over Saint-Cloud and Cagliostro gathers a following around Rohan. Michelet argues that the diamond necklace was bought in the queen’s name, follows its small diamonds and the first unpaid instalment, and brings the story to Rohan’s arrest before the assembled court.",
+    },
+    {
+      slug: "michelet-t19-c18", abbr: "Mich. XIX.18", title: "Procès du collier", english: "Trial of the Necklace",
+      group: chaptersXIX, pages: "chapitre XVIII, pp. 272–296",
+      summary: "While Georgel takes charge of Rohan’s defence, the king and the Parlement shrink from open justice, and Rohan is acquitted amid a delirious crowd. Jeanne de Valois is flogged, branded and sent to the Salpêtrière, then flees to London, where libellers turn her story into a legend against the queen.",
+    },
+    {
+      slug: "michelet-t19-c19", abbr: "Mich. XIX.19", title: "Révolution dans la famille — Mirabeau", english: "Revolution in the Family — Mirabeau",
+      group: chaptersXIX, pages: "chapitre XIX, pp. 297–316",
+      summary: "Louis XVI’s tearful good nature, his journey to Cherbourg and his protection of paternal despotism lead Michelet to the Mirabeau family, where lettres de cachet turn fathers into jailers. He follows Mirabeau through Vincennes, Sophie, the trials at Pontarlier and Aix, and his fatherhood, to the Genevan financiers and the sword he lends against stockjobbing.",
+    },
+    {
+      slug: "michelet-t19-c20", abbr: "Mich. XIX.20", title: "Calonne — Comédie des Notables", english: "Calonne — Comedy of the Notables",
+      group: chaptersXIX, pages: "chapitre XX, pp. 317–336",
+      summary: "Michelet shows Calonne as the Polignac clique’s creature, a spendthrift whose Notables are a stage-managed illusion, while the king squanders the treasury and sinks under the queen’s spell. Calonne’s reforms and his attack on Necker fail, and the queen, defending Breteuil, has Calonne dismissed and imposes Brienne.",
+    },
+    {
+      slug: "michelet-t19-c21", abbr: "Mich. XIX.21", title: "La reine et Brienne — Fera-t-on la banqueroute?", english: "The Queen and Brienne — Will There Be a Bankruptcy?",
+      group: chaptersXIX, pages: "chapitre XXI, pp. 337–356",
+      summary: "The queen breaks with the Polignacs and imposes Brienne, while English intrigue costs France Holland. Brienne tries to trick the Parlement into voting five hundred millions at once, Mirabeau warns it, and the king’s royal session ends in the duke of Orléans’s protest, as the court’s friends urge bankruptcy.",
+    },
+    {
+      slug: "michelet-t19-c22", abbr: "Mich. XIX.22", title: "Le coup d’État — Les résistances de Bretagne, Dauphiné, etc. — Convocation des États généraux", english: "The Coup d’État — The Resistances of Brittany, Dauphiné, etc. — Convocation of the Estates General",
+      group: chaptersXIX, pages: "chapitre XXII, pp. 357–387",
+      summary: "Backed by the queen, Brienne launches the Plenary Court and the reduction of the Parlements, a stroke that unites nobles, magistrates and people against the court. Michelet follows the revolts of Rennes and above all Grenoble, where women, townsmen and peasants carry the day, until Brienne, cornered, convokes the Estates General.",
+    },
+    {
+      slug: "michelet-t19-c23", abbr: "Mich. XIX.23", title: "Les fusillades de Paris — Necker — Cahiers — Élections — Mirabeau", english: "The Shootings of Paris — Necker — Cahiers — Elections — Mirabeau",
+      group: chaptersXIX, pages: "chapitre dernier, pp. 388–418",
+      summary: "Necker saves the treasury and wins the king’s reluctant trust while the Paris Guard shoots down the crowds that celebrate Brienne’s fall. Michelet follows the doubling of the Third Estate, the famine winter, the cahiers, and Mirabeau’s rise in Provence, where he quells the riots and is carried to the Estates General.",
+    },
+    {
+      slug: "michelet-t19-contents", abbr: "Mich. XIX Table", title: "Table des matières", english: "Volume Contents",
+      group: contentsXIX, pages: "pp. 419 ff.", level: "Row",
+      summary: "The detailed contents of the volume, the preface and chapters I–XXIII, in print order, with the original page references and the printer’s colophon. Each chapter is listed with its dated title and the successive headings of its argument, from the fall of Bernis in 1758 to Mirabeau’s triumph in Provence in 1789.",
+    },
+  ],
 };
 
 const collections = {
@@ -2290,20 +2448,20 @@ const collections = {
   16: { id: "tome-16", title: "Histoire de France · Tome XVI", subtitle: "Louis XIV and the Duke of Burgundy · complete" },
   17: { id: "tome-17", title: "Histoire de France · Tome XVII", subtitle: "The Regency · complete" },
   18: { id: "tome-18", title: "Histoire de France · Tome XVIII", subtitle: "Louis XV · complete" },
-  19: { id: "tome-19", title: "Histoire de France · Tome XIX", subtitle: "Louis XV and Louis XVI" },
+  19: { id: "tome-19", title: "Histoire de France · Tome XIX", subtitle: "Louis XV and Louis XVI · complete" },
 } as const satisfies Record<Tome, { id: string; title: string; subtitle: string }>;
 
 export const site: ReaderSite = {
   id: ID, name: "Michelet, Histoire de France", shortName: "Michelet",
-  eyebrow: "Jules Michelet · Histoire de France, tomes I–XVIII",
-  lede: "Read the first eighteen volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
-  credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–XVIII, A. Lacroix &amp; Cie, 1876–1877, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
+  eyebrow: "Jules Michelet · Histoire de France, tomes I–XIX",
+  lede: "Read all nineteen volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
+  credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–XIX, A. Lacroix &amp; Cie, 1876–1877, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
   corpus: "Michelet’s Histoire de France", searchHint: "Search the drafted volumes in French or English. Accents are optional: try <i>eclair</i> for <i>éclair</i>.",
   searchPlaceholder: "e.g. Juillet, résurrection, Strabon",
   countNote: "The lexicon counts only selected French readings in the first nine paragraphs of the 1869 preface and the first three of Celts and Iberians. It is not a frequency list of the whole history.",
   sides: [{ id: "fr", role: "source", label: "French" }, { id: "en", role: "translation", label: "English", lang: "en" }],
   collections: tomeNumbers.filter(tome => divisions[tome].length).map(tome => collections[tome]),
-  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII, frontIII, bookIVcontinued, bookV, contentsIII, frontIV, bookVcontinued, bookVI, contentsIV, frontV, bookVIend, bookVII, bookVIII, contentsV, frontVI, bookIX, bookX, bookXI, contentsVI, frontVII, bookXIcontinued, bookXII, bookXIII, bookXIV, contentsVII, frontVIII, bookXV, bookXVI, bookXVII, contentsVIII, frontIX, introIX, bookIrenaissance, contentsIX, frontX, chaptersX, contentsX, frontXI, chaptersXI, contentsXI, frontXII, chaptersXII, endXII, contentsXII, frontXIII, chaptersXIII, notesXIII, contentsXIII, frontXIV, chaptersXIV, contentsXIV, frontXV, chaptersXV, notesXV, contentsXV, frontXVI, chaptersXVI, notesXVI, contentsXVI, frontXVII, chaptersXVII, contentsXVII, frontXVIII, chaptersXVIII, contentsXVIII],
+  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII, frontIII, bookIVcontinued, bookV, contentsIII, frontIV, bookVcontinued, bookVI, contentsIV, frontV, bookVIend, bookVII, bookVIII, contentsV, frontVI, bookIX, bookX, bookXI, contentsVI, frontVII, bookXIcontinued, bookXII, bookXIII, bookXIV, contentsVII, frontVIII, bookXV, bookXVI, bookXVII, contentsVIII, frontIX, introIX, bookIrenaissance, contentsIX, frontX, chaptersX, contentsX, frontXI, chaptersXI, contentsXI, frontXII, chaptersXII, endXII, contentsXII, frontXIII, chaptersXIII, notesXIII, contentsXIII, frontXIV, chaptersXIV, contentsXIV, frontXV, chaptersXV, notesXV, contentsXV, frontXVI, chaptersXVI, notesXVI, contentsXVI, frontXVII, chaptersXVII, contentsXVII, frontXVIII, chaptersXVIII, contentsXVIII, frontXIX, chaptersXIX, contentsXIX],
   works: tomeNumbers.flatMap(tome => divisions[tome].map(({ pages, level = "Paragraph", ...division }) => ({
     ...division, collection: collections[tome].id, levels: [{ name: level, list: true, opening: true }],
     sources: { fr: `${edition(tome)} ${roman[tome]}, ${pages}.`, en: english },

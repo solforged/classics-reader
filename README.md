@@ -18,7 +18,7 @@ bun run dev
 
 `fetch` and `data` act on one [reader](src/sites/registry.ts), the Eddas unless `READER` names another (e.g. `export READER=greek`); `pack` packs every reader whose data is built, and `dev` serves the app with those packs. Run `bun run typecheck` and `bun run test` to check types and tests.
 
-For **Michelet, Histoire de France**, use `READER=french-history`. Volumes I–XVIII (1876–1877) are complete in French beside an AI-assisted English draft, with all their notes. Word help covers selected words in twelve opening paragraphs of volume I. The [Michelet reading and editorial guide](corpora/french-history/README.md) identifies the edition, gives starting citations and describes what still needs review.
+For **Michelet, Histoire de France**, use `READER=french-history`. Volumes I–XIX (1876–1877) are complete in French beside an AI-assisted English draft, with all their notes. Word help covers selected words in twelve opening paragraphs of volume I. The [Michelet reading and editorial guide](corpora/french-history/README.md) identifies the edition, gives starting citations and describes what still needs review.
 
 For **Classical Chinese**, use `READER=chinese`: the *Analects*, the *Great Learning*, the *Doctrine of the Mean* and *Mencius* beside James Legge’s English, and the *Daodejing*, *Zhuangzi*, *Han Feizi* and *Zhanguoce* beside new AI-assisted translations. Search and the lexicon cover all eight together; each downloads separately, and addresses of the former single-text readers (`#/mencius/…`) open the same pages here.
 
