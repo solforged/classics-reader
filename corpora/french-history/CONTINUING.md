@@ -4,7 +4,7 @@ The [reading and editorial guide](README.md) covers the edition, citations and r
 
 ## Publish a division
 
-[volume.ts](volume.ts) defines every printed division of a tome, with its slug and its French book and chapter rubrics. Tomes I–XVII, through the Middle Ages, the Renaissance, the Reformation, the Wars of Religion, the League, Richelieu, the Fronde, the reign of Louis XIV and the Regency, to 1723, are fully published. A later tome first needs its source and divisions in volume.ts; then, to publish a division:
+[volume.ts](volume.ts) defines every printed division of a tome, with its slug and its French book and chapter rubrics. Tomes I–XVIII, through the Middle Ages, the Renaissance, the Reformation, the Wars of Religion, the League, Richelieu, the Fronde, the reign of Louis XIV, the Regency and Louis XV, to 1757, are fully published. A later tome first needs its source and divisions in volume.ts; then, to publish a division:
 
 1. Write `data/<slug>.json`: one `{ "id", "en" }` object per French row, in order, with an optional reader’s `note`. Keep each `[n]` note call in the English, in the same order.
 2. Add English for the division’s notes to the tome’s notes file, such as `data/michelet-t2-notes.json`, one block per French block. The build rejects English for notes in divisions that are not yet published.

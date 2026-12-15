@@ -21,7 +21,7 @@ Jules Michelet, *Histoire de France*, nouvelle édition, revue et augmentée (Pa
 | XV | [#39877](https://www.gutenberg.org/files/39877/39877-h/39877-h.htm) | 32 divisions, 1,195 rows | 0 | complete |
 | XVI | [#40189](https://www.gutenberg.org/files/40189/40189-h/40189-h.htm) | 23 divisions, 1,158 rows | 4 | complete |
 | XVII | [#29332](https://www.gutenberg.org/files/29332/29332-h/29332-h.htm) | 28 divisions, 1,371 rows | 10 | complete |
-| XVIII | [#26859](https://www.gutenberg.org/files/26859/26859-h/26859-h.htm) | 24 divisions, 1,452 rows | 45 | none yet |
+| XVIII | [#26859](https://www.gutenberg.org/files/26859/26859-h/26859-h.htm) | 24 divisions, 1,452 rows | 45 | complete |
 | XIX | [#24490](https://www.gutenberg.org/files/24490/24490-h/24490-h.htm) | 26 divisions, 1,646 rows | 22 | none yet |
 
 The HTML files match the SHA-256 hashes in [sources.ts](sources.ts). We have not collated them against images of the printings.
@@ -51,7 +51,7 @@ To add a later tome, follow [Continuing the Michelet translation](CONTINUING.md)
 
 The English for tome I has had a second AI-assisted comparison against the pinned French: 1,004 rows, ten book and chapter rubrics, and 392 blocks in the 318 notes. Corrections included the placement of note calls, quoted speakers and the distinction between *les Gaules* (territory) and *les Gaulois* (people). Neither the translation nor the word help has had independent human review.
 
-Each translated division of tomes II–XVII has had one AI-assisted check against the pinned French; from tome IV, a further agent also rechecks about a tenth of the checked parts. The review records, [REVIEW.md](REVIEW.md) for tome II and `REVIEW-tome-N.md` from tome III on, such as [tome V’s](REVIEW-tome-5.md), list the corrections and doubtful readings.
+Each translated division of tomes II–XVIII has had one AI-assisted check against the pinned French; from tome IV, a further agent also rechecks about a tenth of the checked parts. The review records, [REVIEW.md](REVIEW.md) for tome II and `REVIEW-tome-N.md` from tome III on, such as [tome V’s](REVIEW-tome-5.md), list the corrections and doubtful readings.
 
 When reviewing a passage, compare clauses, negations, quotations, citations and changes of speaker. Keep doubtful readings for collation rather than silently correcting them.
 

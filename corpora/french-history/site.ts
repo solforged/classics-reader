@@ -72,6 +72,9 @@ const contentsXVI = "Tome XVI · Table des matières · Contents";
 const frontXVII = "Tome XVII · Pièces liminaires · Front matter";
 const chaptersXVII = "Tome XVII · Chapitres I–XXV · 1715–1723";
 const contentsXVII = "Tome XVII · Table des matières · Contents";
+const frontXVIII = "Tome XVIII · Pièces liminaires · Front matter";
+const chaptersXVIII = "Tome XVIII · Chapitres I–XXI · 1724–1757";
+const contentsXVIII = "Tome XVIII · Table des matières · Contents";
 const roman: Record<Tome, string> = {
   1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII", 9: "IX", 10: "X",
   11: "XI", 12: "XII", 13: "XIII", 14: "XIV", 15: "XV", 16: "XVI", 17: "XVII", 18: "XVIII", 19: "XIX",
@@ -363,6 +366,28 @@ export const englishHeadings: Record<string, readonly string[]> = {
   "michelet-t17-c23": ["CHAPTER XXIII", "THE KING BROUGHT BACK TO VERSAILLES—ABDUCTION OF VILLEROI\n1722"],
   "michelet-t17-c24": ["CHAPTER XXIV"],
   "michelet-t17-c25": ["CHAPTER XXV"],
+  "michelet-t18-preface": ["HISTORY OF FRANCE", "PREFACE"],
+  "michelet-t18-c1": ["HISTORY OF FRANCE", "CHAPTER ONE", "FLEURY AND M. LE DUC\n1724"],
+  "michelet-t18-c2": ["CHAPTER II", "FALL OF M. LE DUC\n1725-1726"],
+  "michelet-t18-c3": ["CHAPTER III", "WARLIKE SPIRIT AND PROVOCATION OF THE CLERGY—FRANCE, POLAND, SPAIN\n1726-1727"],
+  "michelet-t18-c4": ["CHAPTER IV", "FALL OF THE CENTURY.—IMPOTENCE OF THE JANSENISTS AND THE PROTESTANTS\n1727-1729"],
+  "michelet-t18-c5": ["CHAPTER V", "VOLTAIRE AND MADEMOISELLE LECOUVREUR\n1728-1730"],
+  "michelet-t18-c6": ["CHAPTER VI", "THE MARMOUSETS—THE CADIÈRE\n1730-1731"],
+  "michelet-t18-c7": ["CHAPTER VII", "ZAÏRE AND CHARLES XII—THE WAR\n1732-1733"],
+  "michelet-t18-c8": ["CHAPTER VIII", "THE WAR—FLEURY AND WALPOLE\n1733-1735"],
+  "michelet-t18-c9": ["CHAPTER IX", "VOLTAIRE—THE KING DOES NOT MAKE HIS EASTER DUTIES\n1734-1739"],
+  "michelet-t18-c10": ["CHAPTER X", "WAR OF AUSTRIA—GREATNESS AND CATASTROPHE OF THE NESLE\n1740-1744."],
+  "michelet-t18-c11": ["CHAPTER XI", "THE FAMILY CONSPIRACY—LA TOURNELLE—DISASTER OF PRAGUE\n1742"],
+  "michelet-t18-c12": ["CHAPTER XII", "FREDERICK THE GREAT—FURY OF ENGLAND—LA TOURNELLE—THE KING ILL\n1743-1744"],
+  "michelet-t18-c13": ["CHAPTER XIII", "THE POMPADOUR AND FONTENOY—VOLTAIRE AND THE ORIGIN OF THE ENCYCLOPÉDIE\n1745-1746."],
+  "michelet-t18-c14": ["CHAPTER XIV", "THE KING CONQUERED BY THE FAMILY—REIGN OF MADAME HENRIETTE PEACE OF 1748\n1748"],
+  "michelet-t18-c15": ["CHAPTER XV", "MADAME HENRIETTE—CHURCH PROPERTY DEFENDED AND SAVED\n1748-1751"],
+  "michelet-t18-c16": ["CHAPTER XVI", "MADAME ADÉLAÏDE—ECCLESIASTICAL PROPERTY IS SAVED\n1752-1756."],
+  "michelet-t18-c17": ["CHAPTER XVII", "SEQUEL OF ADÉLAÏDE—THE KING’S TRICKERY—THE PARLEMENT’S DISAPPOINTMENT\n1753-1755"],
+  "michelet-t18-c18": ["CHAPTER XVIII", "SEVEN YEARS’ WAR\n1756"],
+  "michelet-t18-c19": ["CHAPTER XIX", "DAMIENS\nJanuary-March 1757"],
+  "michelet-t18-c20": ["CHAPTER XX", "FREDERICK—ROSBACH\n1757"],
+  "michelet-t18-c21": ["LAST CHAPTER", "CREED OF THE EIGHTEENTH CENTURY\n1720-1757"],
 };
 
 type Division = Pick<WorkInfo, "slug" | "abbr" | "title" | "english" | "summary" | "group"> & {
@@ -2121,7 +2146,128 @@ const divisions: Readonly<Record<Tome, readonly Division[]>> = {
       summary: "The detailed contents of the volume, the preface and chapters I–XXV, in print order, with the original page references and the printer’s colophon. Each chapter is listed with its dated title and the successive headings of its argument, from the Regency’s first three months to Montesquieu’s Persian Letters.",
     },
   ],
-  18: [],
+  18: [
+    {
+      slug: "michelet-t18-front", abbr: "Mich. XVIII Lim.", title: "Pièces liminaires", english: "Front Matter",
+      group: frontXVIII, pages: "unnumbered front matter", level: "Row",
+      summary: "The title page of the eighteenth volume of this revised and enlarged 1876 edition, printed in 1877.",
+    },
+    {
+      slug: "michelet-t18-preface", abbr: "Mich. XVIII Préf.", title: "Préface", english: "Preface",
+      group: frontXVIII, pages: "pp. I–XVII",
+      summary: "Michelet explains how the court of Fleury and Louis XV, long hidden as a state mystery, is finally opened by d’Argenson’s memoirs and the Journal of M. de Luynes, and how he holds to strict chronology. He praises the eighteenth-century flight of thought, the Encyclopédie and Frederick, and announces action as the century’s creed.",
+    },
+    {
+      slug: "michelet-t18-c1", abbr: "Mich. XVIII.1", title: "Fleury et M. le Duc", english: "Fleury and M. le Duc",
+      group: chaptersXVIII, pages: "chapitre I, pp. 19–32",
+      summary: "Fleury has a duke made prime minister with a word, and Michelet traces the soft, handsome tutor’s rise through the Jesuits. Under M. le Duc, Duverney and Madame de Prie launch a sweeping reform of finance, towns, pensions and forests that makes them enemies of the whole court.",
+    },
+    {
+      slug: "michelet-t18-c2", abbr: "Mich. XVIII.2", title: "Chute de M. le Duc", english: "Fall of M. le Duc",
+      group: chaptersXVIII, pages: "chapitre II, pp. 33–52",
+      summary: "Around the lonely boy-king, France’s last hope, the closed circle of Versailles plots against M. le Duc, while the Des Chauffours scandal and Voltaire’s beating shift power to Fleury. Duverney is jailed in the Bastille and Madame de Prie, exiled to Courbépine, takes poison.",
+    },
+    {
+      slug: "michelet-t18-c3", abbr: "Mich. XVIII.3", title: "Esprit guerrier et provocation du clergé — France, Pologne, Espagne", english: "Warlike Spirit and Provocation of the Clergy — France, Poland, Spain",
+      group: chaptersXVIII, pages: "chapitre III, pp. 53–67",
+      summary: "The clergy, ruling under Cardinal Fleury, pushes persecution at home, while the execution of ten Protestants at Thorn, the madness of the Spanish court and Riperda’s Jacobite scheme threaten the peace of Europe. Michelet shows the crisis dissolving through the domestic interests of kings and queens, with Fleury taking undeserved credit.",
+    },
+    {
+      slug: "michelet-t18-c4", abbr: "Mich. XVIII.4", title: "Chute du siècle — Impuissance des jansénistes et des protestants", english: "Fall of the Century — Impotence of the Jansenists and the Protestants",
+      group: chaptersXVIII, pages: "chapitre IV, pp. 68–82",
+      summary: "Under Fleury the countryside empties, the Farmers-General plunder and Paris swells in misery. Michelet follows the Jansenist movement from Pâris’s tomb and the Nouvelles ecclésiastiques to the convulsionaries, then the Protestants of Antoine Court, and judges that neither party’s fervent, self-denying Christianity could yield the spirit of the new age.",
+    },
+    {
+      slug: "michelet-t18-c5", abbr: "Mich. XVIII.5", title: "Voltaire et mademoiselle Lecouvreur", english: "Voltaire and Mademoiselle Lecouvreur",
+      group: chaptersXVIII, pages: "chapitre V, pp. 83–100",
+      summary: "Returning from England, Voltaire lives hidden at Saint-Germain, writes his critique of Pascal’s Pensées and finds his fortune through a lottery and Newton’s science. His friend Adrienne Lecouvreur, patron of the young Maurice of Saxony, is suspected poisoned by the duchess of Bouillon and, refused Christian burial, is dumped in an unmarked grave.",
+    },
+    {
+      slug: "michelet-t18-c6", abbr: "Mich. XVIII.6", title: "Les Marmousets — La Cadière", english: "The Marmousets — The Cadière",
+      group: chaptersXVIII, pages: "chapitre VI, pp. 101–115",
+      summary: "Under Fleury the clergy imposes the Bull on the Parlement and keeps the young king under its key, while Chauvelin’s Marmousets fail to dislodge the cardinal. Then the Cadière affair, with Father Girard’s convent scandal, makes France laugh and shudder, and Michelet sees in it the wound that ends the clergy’s hope of a tribunal of its own.",
+    },
+    {
+      slug: "michelet-t18-c7", abbr: "Mich. XVIII.7", title: "Zaïre et Charles XII — La guerre", english: "Zaïre and Charles XII — The War",
+      group: chaptersXVIII, pages: "chapitre VII, pp. 116–129",
+      summary: "France wakes in 1733 with warlike songs, Voltaire’s Charles XII and Zaïre, and the legend of the French pasha Bonneval, while the war party wants a mistress to free the king from Fleury. Fleury himself buys him Madame de Mailly, but Chauvelin turns her to account; Fleury yields, and the treaty of Turin and the Polish election drive France into war.",
+    },
+    {
+      slug: "michelet-t18-c8", abbr: "Mich. XVIII.8", title: "La guerre — Fleury et Walpole", english: "The War — Fleury and Walpole",
+      group: chaptersXVIII, pages: "chapitre VIII, pp. 130–143",
+      summary: "Fleury and the Walpoles hamper the Polish war: Stanislas is left unsupported at Danzig, the Rhine army does nothing, and only the soldiers in Italy and the Breton Plélo redeem French honour. England then imposes an Austrian peace, and Michelet denounces her false Protestantism, though France wins Lorraine.",
+    },
+    {
+      slug: "michelet-t18-c9", abbr: "Mich. XVIII.9", title: "Voltaire — Le roi ne fait point ses pâques", english: "Voltaire — The King Does Not Make His Easter Duties",
+      group: chaptersXVIII, pages: "chapitre IX, pp. 144–157",
+      summary: "Voltaire’s English Letters and his refuge with Madame Du Châtelet at Cirey open a new age of the press, while Chauvelin’s fall in 1737 leaves Fleury in power. Madame de Toulouse wins the king’s ear, Mademoiselle de Nesle, brought in by her sister Madame de Mailly, takes him under that sister’s cover, and in April 1739 Louis XV, uneasy at the triple bond, refuses his Easter communion.",
+    },
+    {
+      slug: "michelet-t18-c10", abbr: "Mich. XVIII.10", title: "Guerre d’Autriche — Grandeur et catastrophe de la Nesle", english: "War of Austria — Greatness and Catastrophe of the Nesle",
+      group: chaptersXVIII, pages: "chapitre X, pp. 158–178",
+      summary: "Michelet sees in Mademoiselle de Nesle the king’s one chance of being remade by love, as Frederick of Prussia seizes Silesia and Bellisle preaches war on Austria. Undermined by the Noailles and the royal family, she dies in September 1741, days after bearing a son and perhaps poisoned, and France halts short of Vienna while Maria Theresa rallies Hungary.",
+    },
+    {
+      slug: "michelet-t18-c11", abbr: "Mich. XVIII.11", title: "La conspiration de famille — La Tournelle — Désastre de Prague", english: "The Family Conspiracy — La Tournelle — Disaster of Prague",
+      group: chaptersXVIII, pages: "chapitre XI, pp. 179–193",
+      summary: "Around the heavy, devout dauphin the royal family, the clergy and the Spanish-Austrian party form a family conspiracy against the nation, while Richelieu and the Pâris groom rival mistresses for the king. Abandoned by Fleury and Versailles, Bellisle leads the winter retreat from Prague as the king drives out Madame de Mailly to make way for La Tournelle.",
+    },
+    {
+      slug: "michelet-t18-c12", abbr: "Mich. XVIII.12", title: "Frédéric le Grand — Furie de l’Angleterre — La Tournelle — Le roi malade", english: "Frederick the Great — Fury of England — La Tournelle — The King Ill",
+      group: chaptersXVIII, pages: "chapitre XII, pp. 194–220",
+      summary: "Michelet defends Frederick the Great as France’s loyal and ill-used ally and describes the blind fury driving England and Maria Theresa. He follows the bungled campaigns of 1743–1744, the Family Compact, the king’s fever at Metz, and the fall and death of La Tournelle.",
+    },
+    {
+      slug: "michelet-t18-c13", abbr: "Mich. XVIII.13", title: "La Pompadour et Fontenoy — Voltaire et l’origine de l’Encyclopédie", english: "The Pompadour and Fontenoy — Voltaire and the Origin of the Encyclopédie",
+      group: chaptersXVIII, pages: "chapitre XIII, pp. 221–237",
+      summary: "Louis XV, quarrelling with the dauphin, takes Mademoiselle Poisson as his mistress and wins the battle of Fontenoy, while Charles Edward’s Highlanders march on London. Michelet sees in the Pompadour a patron of the arts, Voltaire and reform, and traces the Encyclopédie to Diderot’s plan and d’Aguesseau’s protection.",
+    },
+    {
+      slug: "michelet-t18-c14", abbr: "Mich. XVIII.14", title: "Le roi conquis par la famille — Règne de Mme Henriette — Paix de 1748", english: "The King Conquered by the Family — Reign of Madame Henriette — Peace of 1748",
+      group: chaptersXVIII, pages: "chapitre XIV, pp. 238–252",
+      summary: "Louis XV briefly adopts d’Argenson’s Protestant alliances, then yields to the devout family, led through the gentle Madame Henriette, and dismisses him. Michelet follows the Infanta’s intrigues, Voltaire’s Sémiramis, the Pompadour’s decline, and the shameful peace of Aix-la-Chapelle, which throws away the conquests and expels Charles Edward from Paris.",
+    },
+    {
+      slug: "michelet-t18-c15", abbr: "Mich. XVIII.15", title: "Mme Henriette — Les biens d’Église défendus et sauvés", english: "Madame Henriette — Church Property Defended and Saved",
+      group: chaptersXVIII, pages: "chapitre XV, pp. 253–273",
+      summary: "Debased and bored, Louis XV abandons Machault’s attempt to tax the Church’s billions, while the Infanta’s visit and the drunken suppers weaken Mesdames. Michelet describes the 1750 child-kidnapping riots in Paris, the dauphin’s admission to the Council, Adélaïde’s rise, the outrage against the Parlement, and Henriette’s death.",
+    },
+    {
+      slug: "michelet-t18-c16", abbr: "Mich. XVIII.16", title: "Madame Adélaïde — Les biens ecclésiastiques sont sauvés", english: "Madame Adélaïde — Ecclesiastical Property Is Saved",
+      group: chaptersXVIII, pages: "chapitre XVI, pp. 274–285",
+      summary: "Michelet traces the violent, ill-balanced Adélaïde to her mother’s terrors and to her mad devotion to her father, and shows her ruling Fontainebleau in 1752 on behalf of the devout party. Her influence drives the king to exile the Parlement in 1753, leaving France disarmed as war with England opens in America.",
+    },
+    {
+      slug: "michelet-t18-c17", abbr: "Mich. XVIII.17", title: "Suite d’Adélaïde — Fourberie du roi — Déception du Parlement", english: "Sequel of Adélaïde — The King’s Trickery — The Parlement’s Disappointment",
+      group: chaptersXVIII, pages: "chapitre XVII, pp. 286–297",
+      summary: "Madame Adélaïde moves into the little lodging in Louis XV’s apartment and, as the dauphin’s agent, comes to dominate him, while the Parlement is lulled with words and the clergy keeps its ground. Michelet shows the king’s double game, the Parlement’s hollow victory over the Bull, and the court’s growing unpopularity.",
+    },
+    {
+      slug: "michelet-t18-c18", abbr: "Mich. XVIII.18", title: "Guerre de Sept Ans", english: "Seven Years’ War",
+      group: chaptersXVIII, pages: "chapitre XVIII, pp. 298–313",
+      summary: "Kaunitz draws a flattered Pompadour and a hesitant Louis XV into the Austrian alliance, while Frederick strikes first in Saxony and Richelieu takes Mahon. Michelet traces how the war abroad lets the king crush the Parlement at home, ending with the bed of justice of December 1756.",
+    },
+    {
+      slug: "michelet-t18-c19", abbr: "Mich. XVIII.19", title: "Damiens", english: "Damiens",
+      group: chaptersXVIII, pages: "chapitre XIX, pp. 314–349",
+      summary: "In the bitter winter of 1757, with the people starving and the king selling France to Austria, Michelet traces the lackeys’ rising menace and reconstructs Damiens’s life from the printed Trial. He follows the stabbing at Versailles, the Pompadour’s revenge on Argenson and Machault, and the savage execution of 28 March.",
+    },
+    {
+      slug: "michelet-t18-c20", abbr: "Mich. XVIII.20", title: "Frédéric — Rosbach", english: "Frederick — Rosbach",
+      group: chaptersXVIII, pages: "chapitre XX, pp. 350–372",
+      summary: "In April 1757 all Europe marches against Frederick while a war on free thought is declared at home; Michelet defends the king of Prussia against Napoleon and Voltaire, and follows Prague, Kollin and Kloster-Seven. He sets the corruption of Versailles and its perfumed camp against the Prussian army, which crushes Soubise at Rosbach and Austria at Lissa.",
+    },
+    {
+      slug: "michelet-t18-c21", abbr: "Mich. XVIII.21", title: "Credo du XVIIIe siècle", english: "Creed of the Eighteenth Century",
+      group: chaptersXVIII, pages: "chapitre dernier, pp. 373–395",
+      summary: "After Rosbach, Voltaire has his own victory in the Essay on Manners, and Michelet retraces the century’s road since 1720: action against Catholic inaction, from Montesquieu and Voltaire through the Stoic Vauvenargues. He then turns to Diderot, the pantophile and Prometheus, the Encyclopédie born at Vincennes, and the advice that launches Rousseau.",
+    },
+    {
+      slug: "michelet-t18-contents", abbr: "Mich. XVIII Table", title: "Table des matières", english: "Volume Contents",
+      group: contentsXVIII, pages: "pp. 397 ff.", level: "Row",
+      summary: "The detailed contents of the volume, the preface and chapters I–XXI, in print order, with the original page references and the printer’s colophon. Each chapter is listed with its dated title and the successive headings of its argument, from Fleury and M. le Duc in 1724 to the Creed of the Eighteenth Century.",
+    },
+  ],
   19: [],
 };
 
@@ -2143,21 +2289,21 @@ const collections = {
   15: { id: "tome-15", title: "Histoire de France · Tome XV", subtitle: "Louis XIV and the Revocation of the Edict of Nantes · complete" },
   16: { id: "tome-16", title: "Histoire de France · Tome XVI", subtitle: "Louis XIV and the Duke of Burgundy · complete" },
   17: { id: "tome-17", title: "Histoire de France · Tome XVII", subtitle: "The Regency · complete" },
-  18: { id: "tome-18", title: "Histoire de France · Tome XVIII", subtitle: "Louis XV" },
+  18: { id: "tome-18", title: "Histoire de France · Tome XVIII", subtitle: "Louis XV · complete" },
   19: { id: "tome-19", title: "Histoire de France · Tome XIX", subtitle: "Louis XV and Louis XVI" },
 } as const satisfies Record<Tome, { id: string; title: string; subtitle: string }>;
 
 export const site: ReaderSite = {
   id: ID, name: "Michelet, Histoire de France", shortName: "Michelet",
-  eyebrow: "Jules Michelet · Histoire de France, tomes I–XVII",
-  lede: "Read the first seventeen volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
-  credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–XVII, A. Lacroix &amp; Cie, 1876–1877, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
+  eyebrow: "Jules Michelet · Histoire de France, tomes I–XVIII",
+  lede: "Read the first eighteen volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
+  credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–XVIII, A. Lacroix &amp; Cie, 1876–1877, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
   corpus: "Michelet’s Histoire de France", searchHint: "Search the drafted volumes in French or English. Accents are optional: try <i>eclair</i> for <i>éclair</i>.",
   searchPlaceholder: "e.g. Juillet, résurrection, Strabon",
   countNote: "The lexicon counts only selected French readings in the first nine paragraphs of the 1869 preface and the first three of Celts and Iberians. It is not a frequency list of the whole history.",
   sides: [{ id: "fr", role: "source", label: "French" }, { id: "en", role: "translation", label: "English", lang: "en" }],
   collections: tomeNumbers.filter(tome => divisions[tome].length).map(tome => collections[tome]),
-  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII, frontIII, bookIVcontinued, bookV, contentsIII, frontIV, bookVcontinued, bookVI, contentsIV, frontV, bookVIend, bookVII, bookVIII, contentsV, frontVI, bookIX, bookX, bookXI, contentsVI, frontVII, bookXIcontinued, bookXII, bookXIII, bookXIV, contentsVII, frontVIII, bookXV, bookXVI, bookXVII, contentsVIII, frontIX, introIX, bookIrenaissance, contentsIX, frontX, chaptersX, contentsX, frontXI, chaptersXI, contentsXI, frontXII, chaptersXII, endXII, contentsXII, frontXIII, chaptersXIII, notesXIII, contentsXIII, frontXIV, chaptersXIV, contentsXIV, frontXV, chaptersXV, notesXV, contentsXV, frontXVI, chaptersXVI, notesXVI, contentsXVI, frontXVII, chaptersXVII, contentsXVII],
+  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII, frontIII, bookIVcontinued, bookV, contentsIII, frontIV, bookVcontinued, bookVI, contentsIV, frontV, bookVIend, bookVII, bookVIII, contentsV, frontVI, bookIX, bookX, bookXI, contentsVI, frontVII, bookXIcontinued, bookXII, bookXIII, bookXIV, contentsVII, frontVIII, bookXV, bookXVI, bookXVII, contentsVIII, frontIX, introIX, bookIrenaissance, contentsIX, frontX, chaptersX, contentsX, frontXI, chaptersXI, contentsXI, frontXII, chaptersXII, endXII, contentsXII, frontXIII, chaptersXIII, notesXIII, contentsXIII, frontXIV, chaptersXIV, contentsXIV, frontXV, chaptersXV, notesXV, contentsXV, frontXVI, chaptersXVI, notesXVI, contentsXVI, frontXVII, chaptersXVII, contentsXVII, frontXVIII, chaptersXVIII, contentsXVIII],
   works: tomeNumbers.flatMap(tome => divisions[tome].map(({ pages, level = "Paragraph", ...division }) => ({
     ...division, collection: collections[tome].id, levels: [{ name: level, list: true, opening: true }],
     sources: { fr: `${edition(tome)} ${roman[tome]}, ${pages}.`, en: english },
