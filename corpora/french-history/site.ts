@@ -69,6 +69,9 @@ const frontXVI = "Tome XVI · Pièces liminaires · Front matter";
 const chaptersXVI = "Tome XVI · Chapitres I–XX · 1689–1715";
 const notesXVI = "Tome XVI · Notes";
 const contentsXVI = "Tome XVI · Table des matières · Contents";
+const frontXVII = "Tome XVII · Pièces liminaires · Front matter";
+const chaptersXVII = "Tome XVII · Chapitres I–XXV · 1715–1723";
+const contentsXVII = "Tome XVII · Table des matières · Contents";
 const roman: Record<Tome, string> = {
   1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII", 9: "IX", 10: "X",
   11: "XI", 12: "XII", 13: "XIII", 14: "XIV", 15: "XV", 16: "XVI", 17: "XVII", 18: "XVIII", 19: "XIX",
@@ -334,6 +337,32 @@ export const englishHeadings: Record<string, readonly string[]> = {
   "michelet-t16-c19": ["CHAPTER XIX\nLAST YEAR OF THE KING\n1715"],
   "michelet-t16-c20": ["CHAPTER XX\nDEATH OF THE KING—REGENCY\nAugust 1715"],
   "michelet-t16-appendix": ["NOTES"],
+  "michelet-t17-preface": ["HISTORY OF FRANCE", "PREFACE"],
+  "michelet-t17-c1": ["HISTORY OF FRANCE", "CHAPTER ONE"],
+  "michelet-t17-c2": ["CHAPTER II", "GREATNESS OF ENGLAND—INCURABLE STATE OF FRANCE\n1716"],
+  "michelet-t17-c3": ["CHAPTER III", "DUBOIS—THE TENCIN. MADEMOISELLE AISSÉ\n1717"],
+  "michelet-t17-c4": ["CHAPTER IV", "THE REGENT’S DAUGHTER—WATTEAU—THE REVOLUTION OF JANUARY\n1718"],
+  "michelet-t17-c5": ["CHAPTER V", "ALBERONI AND CHARLES XII—DEFEAT OF ALBERONI—THE PEACE OF THE WORLD\n1718."],
+  "michelet-t17-c6": ["CHAPTER VI", "TRIUMPH OF THE REGENT OVER THE BASTARDS AND THE PARLEMENT\nAugust 1718."],
+  "michelet-t17-c7": ["CHAPTER VII", "THE BANKER KING—CONSPIRACY AND WAR—ŒDIPUS\nNovember-December 1718."],
+  "michelet-t17-c8": ["CHAPTER VIII", "COFFEE—AMERICA\n1719"],
+  "michelet-t17-c9": ["CHAPTER IX", "ATTEMPTS AT REFORM—DANGER TO THE REGENT’S DAUGHTER\nApril 1719"],
+  "michelet-t17-c10": ["CHAPTER X", "WAR WITH SPAIN—DEATH OF THE DUCHESS OF BERRY—DANGER TO LAW\nMay-July 1719"],
+  "michelet-t17-c11": ["CHAPTER XI", "THE BOURSE—THE MISSISSIPPIANS\nAugust-September 1719"],
+  "michelet-t17-c12": ["CHAPTER XII", "LAW’S CRISIS\nAugust-September-October 1719"],
+  "michelet-t17-c13": ["CHAPTER XIII", "LAW WANTS TO FLEE. HE IS MADE COMPTROLLER GENERAL\nNovember-December 1719."],
+  "michelet-t17-c14": ["CHAPTER XIV", "THE FALL—THE ABOLITION OF GOLD\nJanuary-March 1720"],
+  "michelet-t17-c15": ["CHAPTER XV", "LAW CRUSHED.—VICTORY OF THE LONDON EXCHANGE\nMay 1720"],
+  "michelet-t17-c16": ["CHAPTER XVI", "THE RUIN—THE PLAGUE—THE BULL\nJune-December 1720"],
+  "michelet-t17-c17": ["CHAPTER XVII", "THE PLAGUE\n1720-1721"],
+  "michelet-t17-c18": ["CHAPTER XVIII", "THE VISA\n1721"],
+  "michelet-t17-c19": ["CHAPTER XIX", "MANON LESCAUT.—DEATH OF WATTEAU\n1721"],
+  "michelet-t17-c20": ["CHAPTER XX", "ROME AND THE SACRILEGES—SPANISH MARRIAGES\n1721"],
+  "michelet-t17-c21": ["CHAPTER XXI", "LOUIS XV—THE WICKED—CARTOUCHE\n1721"],
+  "michelet-t17-c22": ["CHAPTER XXII", "DUBOIS ABANDONS ALL REFORM—APPROACH OF THE MAJORITY\n1722"],
+  "michelet-t17-c23": ["CHAPTER XXIII", "THE KING BROUGHT BACK TO VERSAILLES—ABDUCTION OF VILLEROI\n1722"],
+  "michelet-t17-c24": ["CHAPTER XXIV"],
+  "michelet-t17-c25": ["CHAPTER XXV"],
 };
 
 type Division = Pick<WorkInfo, "slug" | "abbr" | "title" | "english" | "summary" | "group"> & {
@@ -1950,7 +1979,148 @@ const divisions: Readonly<Record<Tome, readonly Division[]>> = {
       summary: "The detailed contents of the volume, chapters I–XX and the closing notes, in print order, with the original page references and the printer’s colophon. Each chapter is listed with its dated title and the successive headings of its argument, and the notes with their own headings.",
     },
   ],
-  17: [],
+  17: [
+    {
+      slug: "michelet-t17-front", abbr: "Mich. XVII Lim.", title: "Pièces liminaires", english: "Front Matter",
+      group: frontXVII, pages: "unnumbered front matter", level: "Row",
+      summary: "The title page of the seventeenth volume of this revised and enlarged 1876 edition, printed in 1877.",
+    },
+    {
+      slug: "michelet-t17-preface", abbr: "Mich. XVII Préf.", title: "Préface", english: "Preface",
+      group: frontXVII, pages: "pp. I–XIV",
+      summary: "Michelet calls the Regency a whole century in eight years, a revelation, a revolution and a creation, from which the new spirit of the eighteenth century is born against the seventeenth. He states the single principle of the volume, judges Saint-Simon, Lemontey and the economist historians, and defends his day-by-day method.",
+    },
+    {
+      slug: "michelet-t17-c1", abbr: "Mich. XVII.1", title: "Trois mois de la Régence — Hostilité de l’Espagne", english: "Three Months of the Regency — Hostility of Spain",
+      group: chaptersXVII, pages: "chapitre I, pp. 15–33",
+      summary: "The Regent’s first acts after Louis XIV’s death are humane and reforming, and Michelet praises them, though the empty treasury, the fatal will and a threatened France weigh on the Regent. Philip V, ruled by his wife and Alberoni, turns Spain against the Regency and offers England concessions, leaving France isolated.",
+    },
+    {
+      slug: "michelet-t17-c2", abbr: "Mich. XVII.2", title: "Grandeur de l’Angleterre — État incurable de la France", english: "Greatness of England — Incurable State of France",
+      group: chaptersXVII, pages: "chapitre II, pp. 34–62",
+      summary: "England, carried by the young party of money, the Bank and the Debt, rises as France sinks into bankruptcy: Noailles’s reforms and the Chamber of Justice fail, and even the harsh visa of titles leaves a hundred millions missing. Dubois, against nearly every opinion, wins George over and concludes the Triple Alliance, which frees the Regent from the Pretender and the duke of Maine.",
+    },
+    {
+      slug: "michelet-t17-c3", abbr: "Mich. XVII.3", title: "Dubois — La Tencin. Mademoiselle Aïssé", english: "Dubois — The Tencin. Mademoiselle Aïssé",
+      group: chaptersXVII, pages: "chapitre III, pp. 63–82",
+      summary: "Dubois, the ugly and brazen negotiator of peace, schemes with Law and Madame de Tencin to lead the weary Regent into reaction and the banking system, while Michelet contrasts the licence of the Regency with the brutality of other courts. The chapter ends with Mademoiselle Aïssé, the Circassian slave raised in Paris, whom the ladies offer to the Regent and who refuses.",
+    },
+    {
+      slug: "michelet-t17-c4", abbr: "Mich. XVII.4", title: "La fille du Régent — Watteau — La révolution de janvier", english: "The Regent’s Daughter — Watteau — The Revolution of January",
+      group: chaptersXVII, pages: "chapitre IV, pp. 83–101",
+      summary: "The January revolution revives Louis XIV’s persecutions, and Michelet looks to the Regent’s daughter, the duchess of Berry: her tainted birth, her pride, her passion for Riom and her hold over her father, who yields her the secret of the Iron Mask. He turns next to Watteau, the hooped skirt, the libels of Sceaux, Voltaire’s Œdipus and Law’s System as a breath of air.",
+    },
+    {
+      slug: "michelet-t17-c5", abbr: "Mich. XVII.5", title: "Alberoni et Charles XII — Défaite d’Alberoni — La paix du monde", english: "Alberoni and Charles XII — Defeat of Alberoni — The Peace of the World",
+      group: chaptersXVII, pages: "chapitre V, pp. 102–126",
+      summary: "Dubois pursues two opposite policies, serving the Jesuits at home while crushing Catholic Spain abroad, and Michelet shows Alberoni’s plan to land Charles XII in Britain. The Spanish court and the Quadruple Alliance lead to Byng’s destruction of the Spanish fleet off Sicily, which secures the peace of the world.",
+    },
+    {
+      slug: "michelet-t17-c6", abbr: "Mich. XVII.6", title: "Triomphe du Régent sur les bâtards et le Parlement", english: "Triumph of the Regent over the Bastards and the Parlement",
+      group: chaptersXVII, pages: "chapitre VI, pp. 127–145",
+      summary: "In August 1718 the Parlement, driven by leaders tied to Sceaux and Madrid, threatens Law with the gallows until news of the Spanish fleet’s destruction in Sicily breaks its nerve. Dubois and the Regent crush it in a lit de justice and strip the duke of Maine of his princely rank, while the pregnant duchess of Berry plays the queen.",
+    },
+    {
+      slug: "michelet-t17-c7", abbr: "Mich. XVII.7", title: "Le roi banquier — Conspiration et guerre — Œdipe", english: "The Banker King — Conspiracy and War — Œdipus",
+      group: chaptersXVII, pages: "chapitre VII, pp. 146–169",
+      summary: "Michelet portrays Law as a poet of credit whose faith in paper money draws the Regent into making the Bank royal on 4 December, just as the Cellamare conspiracy is seized and war with Spain begins. Voltaire’s Œdipus, first a hostile cabal’s weapon, turns into the Regent’s triumph, with the duchess of Berry enthroned in the audience.",
+    },
+    {
+      slug: "michelet-t17-c8", abbr: "Mich. XVII.8", title: "Le café — L’Amérique", english: "Coffee — America",
+      group: chaptersXVII, pages: "chapitre VIII, pp. 170–189",
+      summary: "Michelet shows France talking, in the new cafés, of Law, of islands and of savages, and credits coffee with the sober brilliance of the age. He traces the myth of the Indies through Lahontan and Cavelier de la Salle to Law’s Company of the West, whose launch in spring 1719 revives credit.",
+    },
+    {
+      slug: "michelet-t17-c9", abbr: "Mich. XVII.9", title: "Tentatives de réformes — Danger de la fille du Régent", english: "Attempts at Reform — Danger to the Regent’s Daughter",
+      group: chaptersXVII, pages: "chapitre IX, pp. 190–201",
+      summary: "Buoyed by Law’s success, the Regent and Law launch free education, press for equal taxation and court Protestant capital, while Michelet contrasts a burning, priest-ridden Spain. Meanwhile the duchess of Berry gives birth amid the scandal of Languet’s siege at her door, and Saint-Simon’s hatred of her is weighed.",
+    },
+    {
+      slug: "michelet-t17-c10", abbr: "Mich. XVII.10", title: "Guerre d’Espagne — Mort de la duchesse de Berry — Danger de Law", english: "War with Spain — Death of the Duchess of Berry — Danger to Law",
+      group: chaptersXVII, pages: "chapitre X, pp. 202–210",
+      summary: "Alberoni’s hollow hopes collapse as Berwick’s army crosses the Pyrenees and Philip V retires in despair. The duchess of Berry dies in July after her feast at Meudon, and Law, aided by a decree on the coinage, survives a bold attack by the Anti-System and its English backers.",
+    },
+    {
+      slug: "michelet-t17-c11", abbr: "Mich. XVII.11", title: "La Bourse — Les Mississipiens", english: "The Bourse — The Mississippians",
+      group: chaptersXVII, pages: "chapitre XI, pp. 211–223",
+      summary: "Law, swept up by his triumph, is hemmed in by Stairs and the English, by the tax-farmers, and by the greedy princes and ladies of the court. Michelet sketches the crowd of the rue Quincampoix, from sweeper and lackey to Madame de Tencin, the Savoyard company that wins Dubois over, and Madame de Prie.",
+    },
+    {
+      slug: "michelet-t17-c12", abbr: "Mich. XVII.12", title: "La crise de Law", english: "Law’s Crisis",
+      group: chaptersXVII, pages: "chapitre XII, pp. 224–240",
+      summary: "Michelet weighs Law’s honour and the utopian plan behind the System, then shows it turned to plunder when the August decree sends the annuitants to the back of the queue. Menaced by Stairs and in thrall to the Condés, Law yields, while the rue Quincampoix rages, the Regent drinks and the colonists are married off in a grim farce.",
+    },
+    {
+      slug: "michelet-t17-c13", abbr: "Mich. XVII.13", title: "Law veut s’enfuir. On le fait contrôleur général", english: "Law Wants to Flee. He Is Made Comptroller General",
+      group: chaptersXVII, pages: "chapitre XIII, pp. 241–251",
+      summary: "Haunted by the English threat and by the crowd pushing him on, Law thinks of flight, but his wife, his Company’s ships and his reforms of internal trade hold him, and he is converted by Tencin to become comptroller general. Michelet shows the lords bought with shares, the Condé household and the shaky dividend of December.",
+    },
+    {
+      slug: "michelet-t17-c14", abbr: "Mich. XVII.14", title: "La baisse — L’abolition de l’or", english: "The Fall — The Abolition of Gold",
+      group: chaptersXVII, pages: "chapitre XIV, pp. 252–262",
+      summary: "Appointed comptroller general, Law finds the Tuileries gate shut on him and faces insults, while Dubois, the clergy and Stanhope’s South Sea scheme turn against him. Michelet follows the fusion of Bank and Company, the raids of Conti and M. le Duc on the vaults, the abolition of gold, the closing of the rue Quincampoix and the execution of the murderer Horn.",
+    },
+    {
+      slug: "michelet-t17-c15", abbr: "Mich. XVII.15", title: "Law écrasé — Victoire de la Bourse de Londres", english: "Law Crushed — Victory of the London Exchange",
+      group: chaptersXVII, pages: "chapitre XV, pp. 263–270",
+      summary: "Dubois, victorious in Rome and in London’s interest, joins d’Argenson in pushing through the edict that reduces shares and notes, and Law signs his own death certificate. Riots, the Parlement’s hatred and Law’s dismissal follow, while Blount’s speculation soars in London.",
+    },
+    {
+      slug: "michelet-t17-c16", abbr: "Mich. XVII.16", title: "La ruine — La peste — La Bulle", english: "The Ruin — The Plague — The Bull",
+      group: chaptersXVII, pages: "chapitre XVI, pp. 271–280",
+      summary: "In the Place Vendôme the stock-jobbing dies in a camp of booths, while crowds are crushed at the Bank’s doors and plague gathers at Marseilles. The Regent and Law lose their heads, the Parlement makes terms with Dubois and registers the Unigenitus, and Law flees with Madame de Prie’s help.",
+    },
+    {
+      slug: "michelet-t17-c17", abbr: "Mich. XVII.17", title: "La peste", english: "The Plague",
+      group: chaptersXVII, pages: "chapitre XVII, pp. 281–296",
+      summary: "Michelet follows the plague of Marseilles, born of filth, misery and terror, through Belzunce’s processions, the heroism of Roze and the aldermen, and the reign of the galley convicts. It spreads to Aix, Toulon and Avignon, leaving a France that cares to know nothing of its ravages.",
+    },
+    {
+      slug: "michelet-t17-c18", abbr: "Mich. XVII.18", title: "Le Visa", english: "The Visa",
+      group: chaptersXVII, pages: "chapitre XVIII, pp. 297–307",
+      summary: "Duverney’s commission at the Louvre reviews the fortunes of a million men, sparing the great stock-jobbing lords while striking the Company and the common people. Michelet shows a frenzied Paris of masked balls and a grotesque, dying Regent buying new mistresses.",
+    },
+    {
+      slug: "michelet-t17-c19", abbr: "Mich. XVII.19", title: "Manon Lescaut — Mort de Watteau", english: "Manon Lescaut — Death of Watteau",
+      group: chaptersXVII, pages: "chapitre XIX, pp. 308–320",
+      summary: "Michelet pauses over Prévost’s Manon Lescaut, the first great popular book of love, which he reads as the author’s own confession and judges severely for its seminary-bred chevalier and its depraved heroine. He then turns to Watteau, the painter of French grace and movement, and to his melancholy and early death in 1721.",
+    },
+    {
+      slug: "michelet-t17-c20", abbr: "Mich. XVII.20", title: "Rome et les sacriléges — Mariages espagnols", english: "Rome and the Sacrileges — Spanish Marriages",
+      group: chaptersXVII, pages: "chapitre XX, pp. 321–332",
+      summary: "Dubois’s frenzied pursuit of the cardinal’s hat swallows the policy of France and Europe in 1721, while a wave of sacrilege answers his example. To win Spain for the double marriage, he buys the Jesuit confessor Daubenton, surrenders trade to England and corrupts the queen through her children, until Philip V himself offers his daughter.",
+    },
+    {
+      slug: "michelet-t17-c21", abbr: "Mich. XVII.21", title: "Louis XV — Les méchants — Cartouche", english: "Louis XV — The Wicked — Cartouche",
+      group: chaptersXVII, pages: "chapitre XXI, pp. 333–344",
+      summary: "The eleven-year-old Louis XV is shown dry, mute and unfeeling, a contrast to his lively mother, with Fleury his only companion; Michelet traces the cruel set of the court around Richelieu. After the king’s illness in 1721 he turns to Cartouche’s thieves and the savage excesses of the great, such as Charolais and M. le Duc.",
+    },
+    {
+      slug: "michelet-t17-c22", abbr: "Mich. XVII.22", title: "Dubois abandonne toute réforme — Approche de la majorité", english: "Dubois Abandons All Reform — Approach of the Majority",
+      group: chaptersXVII, pages: "chapitre XXII, pp. 345–352",
+      summary: "Michelet judges that Dubois, by letting the System’s papers burn and yielding to the financiers, the nobles and the clergy, abandons Law’s reforms and leaves the field to M. le Duc. As the king nears his majority and Villeroi and Rohan turn against him, Dubois and the Regent plan to seize the young king at Versailles.",
+    },
+    {
+      slug: "michelet-t17-c23", abbr: "Mich. XVII.23", title: "Le roi ramené à Versailles — Enlèvement de Villeroi", english: "The King Brought Back to Versailles — Abduction of Villeroi",
+      group: chaptersXVII, pages: "chapitre XXIII, pp. 353–362",
+      summary: "Brought back to a decayed Versailles, the child king is surrounded by the Villeroi, whose young scamps scandalize the park by night. Dubois and the Regent, pushed on by M. le Duc, abduct the old governor, and Fleury stages a calculated flight and return.",
+    },
+    {
+      slug: "michelet-t17-c24", abbr: "Mich. XVII.24", title: "Fin de Dubois et du Régent", english: "End of Dubois and of the Regent",
+      group: chaptersXVII, pages: "chapitre XXIV, pp. 363–381",
+      summary: "Made first minister under English pressure, Dubois plots against M. le Duc with the help of Leblanc and Bellisle while the Spanish match turns to cruelty toward the little French princess. He falls with their disgrace and dies in August 1723, and the Regent follows him in December, dying in the arms of Madame de Falari.",
+    },
+    {
+      slug: "michelet-t17-c25", abbr: "Mich. XVII.25", title: "Montesquieu. Lettres persanes — Voltaire, Henriade", english: "Montesquieu. Persian Letters — Voltaire, Henriade",
+      group: chaptersXVII, pages: "chapitre XXV, pp. 382–396",
+      summary: "Against Europe’s continuing religious barbarity, Michelet sets the humanization of France: Voltaire’s tender Henriade and Montesquieu, a magistrate imprisoned in the Parlement’s cruelties. He shows how the young president’s patient hatred of the old law bursts out in the Persian Letters, a satire that overturns a creed while seeming to jest.",
+    },
+    {
+      slug: "michelet-t17-contents", abbr: "Mich. XVII Table", title: "Table des matières", english: "Volume Contents",
+      group: contentsXVII, pages: "pp. 397 ff.", level: "Row",
+      summary: "The detailed contents of the volume, the preface and chapters I–XXV, in print order, with the original page references and the printer’s colophon. Each chapter is listed with its dated title and the successive headings of its argument, from the Regency’s first three months to Montesquieu’s Persian Letters.",
+    },
+  ],
   18: [],
   19: [],
 };
@@ -1972,22 +2142,22 @@ const collections = {
   14: { id: "tome-14", title: "Histoire de France · Tome XIV", subtitle: "Richelieu and the Fronde · complete" },
   15: { id: "tome-15", title: "Histoire de France · Tome XV", subtitle: "Louis XIV and the Revocation of the Edict of Nantes · complete" },
   16: { id: "tome-16", title: "Histoire de France · Tome XVI", subtitle: "Louis XIV and the Duke of Burgundy · complete" },
-  17: { id: "tome-17", title: "Histoire de France · Tome XVII", subtitle: "The Regency" },
+  17: { id: "tome-17", title: "Histoire de France · Tome XVII", subtitle: "The Regency · complete" },
   18: { id: "tome-18", title: "Histoire de France · Tome XVIII", subtitle: "Louis XV" },
   19: { id: "tome-19", title: "Histoire de France · Tome XIX", subtitle: "Louis XV and Louis XVI" },
 } as const satisfies Record<Tome, { id: string; title: string; subtitle: string }>;
 
 export const site: ReaderSite = {
   id: ID, name: "Michelet, Histoire de France", shortName: "Michelet",
-  eyebrow: "Jules Michelet · Histoire de France, tomes I–XVI",
-  lede: "Read the first sixteen volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
-  credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–XVI, A. Lacroix &amp; Cie, 1876–1877, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
+  eyebrow: "Jules Michelet · Histoire de France, tomes I–XVII",
+  lede: "Read the first seventeen volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
+  credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–XVII, A. Lacroix &amp; Cie, 1876–1877, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
   corpus: "Michelet’s Histoire de France", searchHint: "Search the drafted volumes in French or English. Accents are optional: try <i>eclair</i> for <i>éclair</i>.",
   searchPlaceholder: "e.g. Juillet, résurrection, Strabon",
   countNote: "The lexicon counts only selected French readings in the first nine paragraphs of the 1869 preface and the first three of Celts and Iberians. It is not a frequency list of the whole history.",
   sides: [{ id: "fr", role: "source", label: "French" }, { id: "en", role: "translation", label: "English", lang: "en" }],
   collections: tomeNumbers.filter(tome => divisions[tome].length).map(tome => collections[tome]),
-  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII, frontIII, bookIVcontinued, bookV, contentsIII, frontIV, bookVcontinued, bookVI, contentsIV, frontV, bookVIend, bookVII, bookVIII, contentsV, frontVI, bookIX, bookX, bookXI, contentsVI, frontVII, bookXIcontinued, bookXII, bookXIII, bookXIV, contentsVII, frontVIII, bookXV, bookXVI, bookXVII, contentsVIII, frontIX, introIX, bookIrenaissance, contentsIX, frontX, chaptersX, contentsX, frontXI, chaptersXI, contentsXI, frontXII, chaptersXII, endXII, contentsXII, frontXIII, chaptersXIII, notesXIII, contentsXIII, frontXIV, chaptersXIV, contentsXIV, frontXV, chaptersXV, notesXV, contentsXV, frontXVI, chaptersXVI, notesXVI, contentsXVI],
+  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII, frontIII, bookIVcontinued, bookV, contentsIII, frontIV, bookVcontinued, bookVI, contentsIV, frontV, bookVIend, bookVII, bookVIII, contentsV, frontVI, bookIX, bookX, bookXI, contentsVI, frontVII, bookXIcontinued, bookXII, bookXIII, bookXIV, contentsVII, frontVIII, bookXV, bookXVI, bookXVII, contentsVIII, frontIX, introIX, bookIrenaissance, contentsIX, frontX, chaptersX, contentsX, frontXI, chaptersXI, contentsXI, frontXII, chaptersXII, endXII, contentsXII, frontXIII, chaptersXIII, notesXIII, contentsXIII, frontXIV, chaptersXIV, contentsXIV, frontXV, chaptersXV, notesXV, contentsXV, frontXVI, chaptersXVI, notesXVI, contentsXVI, frontXVII, chaptersXVII, contentsXVII],
   works: tomeNumbers.flatMap(tome => divisions[tome].map(({ pages, level = "Paragraph", ...division }) => ({
     ...division, collection: collections[tome].id, levels: [{ name: level, list: true, opening: true }],
     sources: { fr: `${edition(tome)} ${roman[tome]}, ${pages}.`, en: english },
