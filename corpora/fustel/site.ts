@@ -1,6 +1,7 @@
-// Fustel de Coulanges, La Cité antique (1864): the complete work—Introduction and Books I–V (Croyances antiques,
-// La Famille, La Cité, Les Révolutions, and Le Régime municipal disparaît)—in the original 1864 French beside a new
-// English translation, with Fustel's classical footnotes in French and English.
+// Fustel de Coulanges in French beside new English translations, with his footnotes in French and English: La Cité
+// antique (1864), complete—Introduction and Books I–V (Croyances antiques, La Famille, La Cité, Les Révolutions, and
+// Le Régime municipal disparaît)—and the Histoire des institutions politiques de l'ancienne France (1888–1892), from
+// tome I, La Gaule romaine (data/TEXT-institutions.md).
 import type { ReaderSite, WorkInfo } from "../../src/sites/types";
 
 const BY_SA = '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>';
@@ -19,6 +20,15 @@ const BOOK_THREE_GROUP = "Livre III · La Cité";
 const BOOK_FOUR_GROUP = "Livre IV · Les Révolutions";
 const BOOK_FIVE_GROUP = "Livre V · Le Régime municipal disparaît";
 
+const GAULE_EDITION = "Numa Denis Fustel de Coulanges, Histoire des institutions politiques de l’ancienne France, [t. I:] " +
+  "La Gaule romaine, revue et complétée sur le manuscrit et d’après les notes de l’auteur par Camille Jullian " +
+  "(Paris: Hachette, 1891)";
+const INSTITUTIONS_ENGLISH = "A new English translation drafted for this reader directly from the French, with the " +
+  "footnotes of Fustel de Coulanges and Camille Jullian in French and English. It is not a published translation.";
+const GAULE_FRONT = "La Gaule romaine · Préface et introduction";
+const GAULE_ONE = "La Gaule romaine · Livre I · La conquête romaine";
+const GAULE_TWO = "La Gaule romaine · Livre II · L’Empire romain";
+
 const chapter = (
   work: Pick<WorkInfo, "slug" | "abbr" | "title" | "english" | "summary" | "group">,
   pages: string,
@@ -29,25 +39,42 @@ const chapter = (
   sources: { fr: `${EDITION}, ${pages}. ${MORPH_NOTE}`, en: ENGLISH_EDITION },
 });
 
+/** A chapter of the Histoire des institutions: rows are cut at the printed page breaks and cited page.part (GR 9.2). */
+const institutionsChapter = (
+  work: Pick<WorkInfo, "slug" | "abbr" | "title" | "english" | "summary" | "group">,
+  pages: string,
+): WorkInfo => ({
+  ...work,
+  collection: "institutions",
+  levels: [{ name: "Page" }, { name: "Part" }],
+  paragraphMarks: true,
+  sources: { fr: `${GAULE_EDITION}, ${pages}. ${MORPH_NOTE}`, en: INSTITUTIONS_ENGLISH },
+});
+
 export const site: ReaderSite = {
   id: "fustel",
-  name: "Fustel de Coulanges, La Cité antique",
-  shortName: "La Cité antique",
-  eyebrow: "Numa Denis Fustel de Coulanges · La Cité antique (1864)",
+  name: "Fustel de Coulanges",
+  shortName: "Fustel de Coulanges",
+  eyebrow: "Numa Denis Fustel de Coulanges · La Cité antique · Histoire des institutions politiques",
   lede: "Numa Denis Fustel de Coulanges’s <i>La Cité antique</i> (1864), the landmark French study tracing Greek and " +
     "Roman family, property, law, and civic life back to the earliest cult of the dead and the sacred hearth-fire, in " +
     "the 1864 first edition beside a new English translation with Fustel’s footnotes. Complete across the Introduction " +
     "and Books I–V (<i>Croyances antiques</i>, <i>La Famille</i>, <i>La Cité</i>, <i>Les Révolutions</i>, and " +
-    "<i>Le Régime municipal disparaît</i>). Click any French word for its lemma, grammar, Wiktionary entry, and " +
-    "glossary notes.",
+    "<i>Le Régime municipal disparaît</i>). Beside it, the sequel that carries the same inquiry from Roman Gaul to " +
+    "the Franks, the <i>Histoire des institutions politiques de l’ancienne France</i>, beginning with " +
+    "<i>La Gaule romaine</i>. Click any French word for its lemma, grammar, Wiktionary entry, and glossary notes.",
   credits: `French text: ${EDITION}, from the validated French Wikisource edition (` +
     `<a href="https://fr.wikisource.org/wiki/La_Cit%C3%A9_antique,_1864">La Cité antique, 1864</a>, proofread against ` +
     "the 1864 Durand page scans; public domain). Lemmas and morphology: " +
     `<a href="https://lindat.mff.cuni.cz/services/udpipe/">UDPipe 2</a> (<code>french-gsd-ud-2.17-251125</code>, ${BY_NC_SA}). ` +
     `Dictionary: Wiktionary’s French entries via <a href="https://kaikki.org/">kaikki.org</a> (${BY_SA} and GFDL), ` +
     "supplemented by a glossary of Fustel’s religious, legal, and institutional terms. English: a new translation " +
-    "drafted for this reader directly from the French; not a published translation.",
-  corpus: "La Cité antique",
+    "drafted for this reader directly from the French; not a published translation. " +
+    `<i>La Gaule romaine</i>: ${GAULE_EDITION}, transcribed for this reader from the Internet Archive scans of the ` +
+    `University of Toronto copy (<a href="https://archive.org/details/histoiredesinsti01fustuoft">` +
+    "histoiredesinsti01fustuoft</a>) and checked against the New York Public Library copy (" +
+    `<a href="https://archive.org/details/histoiredesinst13coulgoog">histoiredesinst13coulgoog</a>); public domain.`,
+  corpus: "Fustel de Coulanges",
   searchHint: "Accents, capitals, and ligatures are optional: <i>cite</i> finds <i>cité</i>, <i>ame</i> finds " +
     "<i>âme</i>, <i>moeurs</i> finds <i>mœurs</i>. The text keeps 1864 spellings (<i>complétement</i>, <i>privilége</i>, " +
     "<i>poëte</i>).",
@@ -69,8 +96,26 @@ export const site: ReaderSite = {
       "ancestors and the domestic hearth-fire, and derives from it the ancient family, private property, the city, " +
       "and the revolutions that dissolved them. Presented complete here across the Introduction and all five books " +
       "(48 chapters, 1864 Durand first edition).",
+  }, {
+    id: "institutions",
+    title: "Histoire des institutions politiques de l’ancienne France",
+    subtitle: "Numa Denis Fustel de Coulanges · La Gaule romaine (1891)",
+    intro: "Fustel’s life work, left unfinished at his death in 1889 and completed from his manuscript by Camille " +
+      "Jullian: how the political institutions of France grew, without a break, out of Roman Gaul. The first " +
+      "volume, <i>La Gaule romaine</i>, studies the Gauls before the conquest—no nation, weak States, powerful " +
+      "clientage—and Gaul under the Early Empire: the monarchy, its administration, the provincial assemblies, " +
+      "the cities, taxes, law and justice. Fustel’s and Jullian’s footnotes are given in French and English; " +
+      "Jullian’s additions stand in square brackets.",
+    notes: {
+      credit: "Footnote of Fustel de Coulanges (Camille Jullian’s additions in square brackets), in the 1891 French " +
+        "and in English.",
+      introLabel: "About this chapter",
+    },
   }],
-  groups: [INTRO_GROUP, BOOK_ONE_GROUP, BOOK_TWO_GROUP, BOOK_THREE_GROUP, BOOK_FOUR_GROUP, BOOK_FIVE_GROUP],
+  groups: [
+    INTRO_GROUP, BOOK_ONE_GROUP, BOOK_TWO_GROUP, BOOK_THREE_GROUP, BOOK_FOUR_GROUP, BOOK_FIVE_GROUP,
+    GAULE_FRONT, GAULE_ONE, GAULE_TWO,
+  ],
   works: [
     chapter({
       slug: "introduction",
@@ -540,6 +585,280 @@ export const site: ReaderSite = {
         "Caesar’s, Christianity severed religion from the State, ended the ancient omnipotence of the city, and " +
         "opened the era of individual conscience and modern liberty.",
     }, "pp. 512–522"),
+    institutionsChapter({
+      slug: "gaule-romaine-preface",
+      abbr: "GR Préf.",
+      title: "Préface",
+      english: "Preface",
+      group: GAULE_FRONT,
+      summary: "Jullian’s preface to the posthumous first volume explains that the chapters are Fustel’s own, " +
+        "unaltered, and that only the conclusion and some bracketed notes are added. The chapters on " +
+        "property, persons, and social condition are held over for the next volume, and Jullian declines to " +
+        "voice his disagreements.",
+    }, "pp. V–IX"),
+    institutionsChapter({
+      slug: "gaule-romaine-introduction",
+      abbr: "GR Intr.",
+      title: "Introduction",
+      english: "Introduction",
+      group: GAULE_FRONT,
+      summary: "Fustel states his method: he neither praises nor condemns the old institutions but describes them. " +
+        "They seem violent and lawless only because they are foreign to us; in fact they grew slowly out of " +
+        "customs and interests, so one must study long periods, beginning with the Roman conquest of Gaul.",
+    }, "pp. XI–XIV"),
+    institutionsChapter({
+      slug: "gaule-romaine-1-1",
+      abbr: "GR 1.1",
+      title: "Livre I, Chapitre I — Qu’il n’existait pas d’unité nationale chez les Gaulois",
+      english: "Book One, Chapter I — That There Was No National Unity among the Gauls",
+      group: GAULE_ONE,
+      summary: "The sources for Gallic institutions are almost wholly Caesar’s book, so our knowledge is incomplete. " +
+        "Before the conquest Gaul formed no nation: no unity of race, religion, or politics. Gatherings of " +
+        "chiefs were congresses or Roman-style assemblies convened by Caesar, never a regular federal " +
+        "council; the peoples acted as sovereign States.",
+    }, "pp. 1–8"),
+    institutionsChapter({
+      slug: "gaule-romaine-1-2",
+      abbr: "GR 1.2",
+      title: "Livre I, Chapitre II — Du régime politique des Gaulois",
+      english: "Book One, Chapter II — The Political Regime of the Gauls",
+      group: GAULE_ONE,
+      summary: "Before the conquest Gaul consisted of about ninety sovereign States, each a large, organized people " +
+        "with pagi, towns, and villages, governed by elective kings or aristocratic senates and annual " +
+        "magistrates, with written laws, taxes, and military service. Druid jurisdiction was voluntary, not " +
+        "exclusive; public justice existed but inspired little confidence.",
+    }, "pp. 8–21"),
+    institutionsChapter({
+      slug: "gaule-romaine-1-3",
+      abbr: "GR 1.3",
+      title: "Livre I, Chapitre III — Des diverses classes de personnes chez les Gaulois",
+      english: "Book One, Chapter III — The Various Classes of Persons among the Gauls",
+      group: GAULE_ONE,
+      summary: "Gallic society was strongly aristocratic: slaves and debtors at the bottom, a hereditary warrior " +
+        "nobility holding power, and a closely organized druidic clergy of great prestige. Fustel argues that " +
+        "Caesar’s two chapters on the druids overstate their political role, and that the despised common " +
+        "people and the scanty urban class counted for little.",
+    }, "pp. 22–34"),
+    institutionsChapter({
+      slug: "gaule-romaine-1-4",
+      abbr: "GR 1.4",
+      title: "Livre I, Chapitre IV — De la clientèle chez les Gaulois",
+      english: "Book One, Chapter IV — On Clientage among the Gauls",
+      group: GAULE_ONE,
+      summary: "Beside its regular institutions Gallic society had a hostile order of personal ties: the weak gave " +
+        "themselves to powerful men as clients, and warriors bound themselves to a chief by a sacred oath to " +
+        "live and die with him. Such followings made great men stronger than laws, magistrates, and senates, " +
+        "and led to civil war or monarchy.",
+    }, "pp. 35–40"),
+    institutionsChapter({
+      slug: "gaule-romaine-1-5",
+      abbr: "GR 1.5",
+      title: "Livre I, Chapitre V — D’un parti démocratique chez les Gaulois",
+      english: "Book One, Chapter V — On a Democratic Party among the Gauls",
+      group: GAULE_ONE,
+      summary: "Caesar’s narrative shows that the Gallic common people, though excluded by his general theory, " +
+        "mattered politically: they were courted by ambitious men, backed chiefs, and carried them to " +
+        "kingship or popular dictatorship. Beneath the aristocratic republic, clientage and a democratic " +
+        "party kept Gaul in turmoil, and democracy was the question that most divided it.",
+    }, "pp. 40–44"),
+    institutionsChapter({
+      slug: "gaule-romaine-1-6",
+      abbr: "GR 1.6",
+      title: "Livre I, Chapitre VI — Comment la Gaule fut conquise par César",
+      english: "Book One, Chapter VI — How Gaul Was Conquered by Caesar",
+      group: GAULE_ONE,
+      summary: "Caesar’s conquest of Gaul took only five real campaigns and few Roman resources, because Gaul was " +
+        "divided. Its sixty peoples had no national unity; upper-class republicans sided with Rome, popular " +
+        "and monarchical parties with the Germans. Vercingetorix’s monarchy could not heal these divisions, " +
+        "and after his fall Gaul submitted and even served Caesar.",
+    }, "pp. 44–64"),
+    institutionsChapter({
+      slug: "gaule-romaine-1-7",
+      abbr: "GR 1.7",
+      title: "Livre I, Chapitre VII — Des premiers effets de la domination romaine",
+      english: "Book One, Chapter VII — The First Effects of Roman Domination",
+      group: GAULE_ONE,
+      summary: "Rome neither enslaved nor dispossessed the Gauls and left their cities their institutions. Having " +
+        "never been a nation, they felt little loss of nationality, and welcomed a peace that ended local " +
+        "rivalries and, above all, abolished clientage and the druids’ judicial power that had weighed on " +
+        "daily life.",
+    }, "pp. 65–71"),
+    institutionsChapter({
+      slug: "gaule-romaine-1-8",
+      abbr: "GR 1.8",
+      title: "Livre I, Chapitre VIII — Si la Gaule a cherché à s’affranchir",
+      english: "Book One, Chapter VIII — Whether Gaul Sought to Free Itself",
+      group: GAULE_ONE,
+      summary: "Gaul did not seek to free itself from Rome. The revolts of Florus and Sacrovir, Vindex, Maric and " +
+        "Civilis were military, personal or Germanic affairs, not national risings; and when the Gauls met at " +
+        "Reims to choose between independence and Roman rule, they chose Rome, fearing disunion and the " +
+        "Germans.",
+    }, "pp. 71–84"),
+    institutionsChapter({
+      slug: "gaule-romaine-1-9",
+      abbr: "GR 1.9",
+      title: "Livre I, Chapitre IX — Que les Gaulois devinrent citoyens romains",
+      english: "Book One, Chapter IX — That the Gauls Became Roman Citizens",
+      group: GAULE_ONE,
+      summary: "Conquest left the Gauls foreigners (peregrini) without Roman rights, yet Rome did not pursue " +
+        "assimilation; the Gauls themselves sought citizenship, and obtained it by service, wealth, office, " +
+        "and imperial favor. By Caracalla’s decree all were Romans, and for five centuries Gallic patriotism " +
+        "was love of Rome.",
+    }, "pp. 85–96"),
+    institutionsChapter({
+      slug: "gaule-romaine-1-10",
+      abbr: "GR 1.10",
+      title: "Livre I, Chapitre X — De la transformation de la Gaule sous les Romains",
+      english: "Book One, Chapter X — The Transformation of Gaul under the Romans",
+      group: GAULE_ONE,
+      summary: "Under Roman rule the Gauls gave up their names, druidism, law, language, and habits, though Gaul " +
+        "received little Latin blood and Rome never planned the change. Becoming Roman citizens, they took " +
+        "Roman names and law; they freely adopted Latin, schools, and the arts, because civilization suited " +
+        "their own race.",
+    }, "pp. 96–139"),
+    institutionsChapter({
+      slug: "gaule-romaine-2-intro",
+      abbr: "GR 2 Intr.",
+      title: "Livre II, Introduction — Les documents",
+      english: "Book Two, Introduction — The Documents",
+      group: GAULE_TWO,
+      summary: "The sources for Gaul under the Empire are of three kinds: literary works, juridical and legislative " +
+        "texts, and inscriptions. Together they permit close study of five centuries, yet great gaps remain: " +
+        "the imperial archives, land surveys, tax registers, private charters and court records have all " +
+        "perished, so on many essential points we know almost nothing.",
+    }, "pp. 141–146"),
+    institutionsChapter({
+      slug: "gaule-romaine-2-1",
+      abbr: "GR 2.1",
+      title: "Livre II, Chapitre I — La monarchie romaine",
+      english: "Book Two, Chapter I — The Roman Monarchy",
+      group: GAULE_TWO,
+      summary: "Rome’s political education of Gaul rested on the absolute sovereignty of the State, which delegated " +
+        "its power, by renewed law, first to kings, then to consuls, then to emperors. The emperor held every " +
+        "power, made sacred as Augustus, yet remained the State’s delegate; despotism was lawful and regular.",
+    }, "pp. 147–168"),
+    institutionsChapter({
+      slug: "gaule-romaine-2-2",
+      abbr: "GR 2.2",
+      title: "Livre II, Chapitre II — Comment le régime impérial fut envisagé par les populations",
+      english: "Book Two, Chapter II — How the Imperial Regime Was Regarded by the Populations",
+      group: GAULE_TWO,
+      summary: "Fustel argues that the Roman Empire was not imposed on hostile populations but willingly accepted: " +
+        "writers, inscriptions and the absence of revolt show real attachment, born of weariness with " +
+        "republican strife. This devotion took the form of a spontaneous worship of the emperors, with " +
+        "temples, elected priests and Gallic priesthoods, which he explains as a religious conception of the " +
+        "State.",
+    }, "pp. 168–192"),
+    institutionsChapter({
+      slug: "gaule-romaine-2-3",
+      abbr: "GR 2.3",
+      title: "Livre II, Chapitre III — De l’administration romaine et de la centralisation administrative",
+      english: "Book Two, Chapter III — On Roman Administration and Administrative Centralization",
+      group: GAULE_TWO,
+      summary: "Roman rule made Gaul a subject province under governors holding absolute power, but the Empire " +
+        "turned those governors into agents of the prince. Through the palace bureaus, fixed salaries, short " +
+        "terms, and a ban on venal office, this centralization restrained abuses, and the peoples welcomed it " +
+        "and later regretted its loss.",
+    }, "pp. 193–209"),
+    institutionsChapter({
+      slug: "gaule-romaine-2-4",
+      abbr: "GR 2.4",
+      title: "Livre II, Chapitre IV — De quelques libertés provinciales sous l’Empire romain ; les assemblées et les députations",
+      english: "Book Two, Chapter IV — Some Provincial Liberties under the Roman Empire; Assemblies and Deputations",
+      group: GAULE_TWO,
+      summary: "Under the Empire the provinces were not defenseless. At each province’s temple of Augustus, elected " +
+        "delegates of its cities met every year, chose a high priest, sent deputations to Rome, and praised " +
+        "or accused governors. Though no parliament, this regular, lawful channel for wishes and grievances " +
+        "served imperial government for five centuries.",
+    }, "pp. 210–224"),
+    institutionsChapter({
+      slug: "gaule-romaine-2-5",
+      abbr: "GR 2.5",
+      title: "Livre II, Chapitre V — La cité gauloise sous l’Empire romain",
+      english: "Book Two, Chapter V — The Gallic City under the Roman Empire",
+      group: GAULE_TWO,
+      summary: "Roman Gaul had about as many cities as independent Gaul had peoples, and they were the same bodies " +
+        "under the same names. Apart from the colonies, which received Roman charters, the Gallic cities kept " +
+        "their own senates, magistrates, finances, worship, and local police, with no imperial agent among " +
+        "them: no longer free, but still States.",
+    }, "pp. 224–246"),
+    institutionsChapter({
+      slug: "gaule-romaine-2-6",
+      abbr: "GR 2.6",
+      title: "Livre II, Chapitre VI — De quelques règles de ce régime municipal",
+      english: "Book Two, Chapter VI — On Some Rules of This Municipal Regime",
+      group: GAULE_TWO,
+      summary: "The municipal regime worked for three centuries thanks to its rules. The popular assemblies counted " +
+        "for little; the senate was composed of the wealthy, and the magistracies were costly, risky, and " +
+        "unpaid. Privileges so laden with burdens were shunned, and from the third century the law compelled " +
+        "landowners to serve.",
+    }, "pp. 247–260"),
+    institutionsChapter({
+      slug: "gaule-romaine-2-7",
+      abbr: "GR 2.7",
+      title: "Livre II, Chapitre VII — De la surveillance exercée sur les cités",
+      english: "Book Two, Chapter VII — On the Supervision Exercised over the Cities",
+      group: GAULE_TWO,
+      summary: "The cities were not wholly independent: from Trajan’s time the Empire audited their finances and " +
+        "approved their buildings, because they were badly managed. It sent them curators, outsiders from the " +
+        "imperial career, to guard their property. This was vigilance, not despotism, and Fustel finds no " +
+        "conflict between the cities and the emperors.",
+    }, "pp. 260–273"),
+    institutionsChapter({
+      slug: "gaule-romaine-2-8",
+      abbr: "GR 2.8",
+      title: "Livre II, Chapitre VIII — Les charges de la population ; les impôts",
+      english: "Book Two, Chapter VIII — The Burdens upon the Population; Taxes",
+      group: GAULE_TWO,
+      summary: "Gaul paid first the land tax of a conquered subject, then, as its people became Roman citizens, the " +
+        "Roman duties on inheritances, manumissions, sales and customs, farmed out to companies, along with " +
+        "requisitions and forced labor. The land tax, assessed on a careful register, was now owed as a " +
+        "citizen’s share. No document shows it was excessive, and Gaul prospered.",
+    }, "pp. 273–282"),
+    institutionsChapter({
+      slug: "gaule-romaine-2-9",
+      abbr: "GR 2.9",
+      title: "Livre II, Chapitre IX — Les charges de la population ; le service militaire",
+      english: "Book Two, Chapter IX — The Burdens of the Population; Military Service",
+      group: GAULE_TWO,
+      summary: "Under the Empire military service ceased to be a duty of every citizen. Augustus created a paid, " +
+        "permanent army of about 400,000 men, recruited chiefly from volunteers, then by levies with " +
+        "substitution, by freed slaves, and later by a tax on landowners paid in men or gold, and by " +
+        "veterans’ sons and barbarians, which spared the civilian population.",
+    }, "pp. 283–295"),
+    institutionsChapter({
+      slug: "gaule-romaine-2-10",
+      abbr: "GR 2.10",
+      title: "Livre II, Chapitre X — De la législation romaine",
+      english: "Book Two, Chapter X — On Roman Legislation",
+      group: GAULE_TWO,
+      summary: "Roman law replaced the patriarchal custom and druidic religious law of the Gauls with a secular law " +
+        "made by the public authority in the common interest. Under the emperors it separated law from " +
+        "religion and protected individual rights and the weak. The Gauls adopted it without complaint, and " +
+        "later generations strove to keep it and then to revive it.",
+    }, "pp. 296–305"),
+    institutionsChapter({
+      slug: "gaule-romaine-2-11",
+      abbr: "GR 2.11",
+      title: "Livre II, Chapitre XI — De la justice",
+      english: "Book Two, Chapter XI — On Justice",
+      group: GAULE_TWO,
+      summary: "Under Rome the power to judge belonged to the State alone, no longer to the druids: the governor " +
+        "held all judicial authority, delegating it to legates and judges and sitting with a council at his " +
+        "conventus. Appeal, born of centralization, rose to the emperor; this justice had its vices, but it " +
+        "was the State’s and equal for all.",
+    }, "pp. 305–324"),
+    institutionsChapter({
+      slug: "gaule-romaine-conclusion",
+      abbr: "GR Concl.",
+      title: "[Conclusion]",
+      english: "[Conclusion]",
+      group: GAULE_TWO,
+      summary: "Summarizing the volume, the conclusion contrasts independent Gaul, with weak public authority, " +
+        "powerful aristocracies and clientage, and no national unity, with Roman Gaul, which gained unity " +
+        "through provincial assemblies, an absolute monarchy, centralized officials, self-governing cities, " +
+        "and fairer burdens. The old aristocracy was repressed but survived.",
+    }, "pp. 325–329"),
   ],
   sourceNotes: {
     e: `<span class="badge" title="Tagged by UDPipe 2 (french-gsd-ud-2.17-251125) and not checked word by word">machine-tagged</span>`,

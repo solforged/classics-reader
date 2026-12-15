@@ -1,0 +1,3077 @@
+# generator = UDPipe 2, https://lindat.mff.cuni.cz/services/udpipe
+# udpipe_model = french-gsd-ud-2.17-251125
+# udpipe_model_licence = CC BY-NC-SA
+# unit = gaule-romaine-1-2
+# par = 1
+# sent_id = gaule-romaine-1-2-p1-s1
+# text = La première chose à constater est que César ne fait aucune mention de tribus ni de clans.
+1	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	première	premier	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+3	chose	chose	NOUN	_	Number=Sing	_	_	_	_
+4	à	à	ADP	_	_	_	_	_	_
+5	constater	constater	VERB	_	VerbForm=Inf	_	_	_	_
+6	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	que	que	SCONJ	_	_	_	_	_	_
+8	César	César	PROPN	_	_	_	_	_	_
+9	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+10	fait	faire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	aucune	aucun	DET	_	Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+12	mention	mention	NOUN	_	Number=Sing	_	_	_	_
+13	de	de	ADP	_	_	_	_	_	_
+14	tribus	tribu	NOUN	_	Number=Plur	_	_	_	_
+15	ni	ni	CCONJ	_	_	_	_	_	_
+16	de	un	ADP	_	_	_	_	_	_
+17	clans	clan	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 1
+# sent_id = gaule-romaine-1-2-p1-s2
+# text = On ne rencontre dans son livre ni ces deux mots, ni aucun terme qui en ait le sens, ni aucune description qui en donne l’idée.
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+3	rencontre	rencontrer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	dans	dans	ADP	_	_	_	_	_	_
+5	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+6	livre	livre	NOUN	_	Number=Sing	_	_	_	_
+7	ni	ni	CCONJ	_	_	_	_	_	_
+8	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+9	deux	deux	NUM	_	_	_	_	_	_
+10	mots	mot	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	ni	ni	CCONJ	_	_	_	_	_	_
+13	aucun	aucun	DET	_	Gender=Masc|Number=Sing|PronType=Neg	_	_	_	_
+14	terme	terme	NOUN	_	Number=Sing	_	_	_	_
+15	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+16	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+17	ait	avoir	VERB	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+18	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+19	sens	sens	NOUN	_	_	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	ni	ni	CCONJ	_	_	_	_	_	_
+22	aucune	aucun	DET	_	Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+23	description	description	NOUN	_	Number=Sing	_	_	_	_
+24	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+25	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+26	donne	donner	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+27	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+28	idée	idée	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+29	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = gaule-romaine-1-2
+# par = 2
+# sent_id = gaule-romaine-1-2-p2-s1
+# text = On peut faire la même remarque sur ce que Diodore et Strabon disent des Gaulois.
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	peut	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	faire	faire	VERB	_	VerbForm=Inf	_	_	_	_
+4	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	même	même	ADJ	_	Number=Sing	_	_	_	_
+6	remarque	remarque	NOUN	_	Number=Sing	_	_	_	_
+7	sur	sur	ADP	_	_	_	_	_	_
+8	ce	ce	PRON	_	Gender=Masc|Person=3|PronType=Dem	_	_	_	_
+9	que	que	PRON	_	PronType=Rel	_	_	_	_
+10	Diodore	Diodore	PROPN	_	_	_	_	_	_
+11	et	et	CCONJ	_	_	_	_	_	_
+12	Strabon	Strabon	PROPN	_	_	_	_	_	_
+13	disent	dire	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14-15	des	_	_	_	_	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+16	Gaulois	Gaulois	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = gaule-romaine-1-2
+# par = 3
+# sent_id = gaule-romaine-1-2-p3-s1
+# text = Le vrai groupe politique chez les Gaulois, à l’époque qui précède la conquête romaine, était ce que César appelle du nom de civitas.
+1	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	vrai	vrai	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+3	groupe	groupe	NOUN	_	Number=Sing	_	_	_	_
+4	politique	politique	ADJ	_	Number=Sing	_	_	_	_
+5	chez	chez	ADP	_	_	_	_	_	_
+6	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	Gaulois	Gaulois	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	à	à	ADP	_	_	_	_	_	_
+10	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+11	époque	époque	NOUN	_	Number=Sing	_	_	_	_
+12	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+13	précède	précéder	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+15	conquête	conquête	NOUN	_	Number=Sing	_	_	_	_
+16	romaine	romain	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+19	ce	ce	PRON	_	Gender=Masc|Person=3|PronType=Dem	_	_	_	_
+20	que	que	PRON	_	PronType=Rel	_	_	_	_
+21	César	César	PROPN	_	_	_	_	_	_
+22	appelle	appeler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+23-24	du	_	_	_	_	_	_	_	_
+23	de	de	ADP	_	_	_	_	_	_
+24	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+25	nom	nom	NOUN	_	Number=Sing	_	_	_	_
+26	de	de	ADP	_	_	_	_	_	_
+27	civitas	civitas	NOUN	_	_	_	_	_	SpaceAfter=No
+28	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 3
+# sent_id = gaule-romaine-1-2-p3-s2
+# text = Ce mot, qui revient plus de cent fois dans son livre, ne signifiait pas une ville.
+1	Ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+2	mot	mot	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+5	revient	revenir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	plus	plus	ADV	_	ExtPos=PRON	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	cent	cent	NUM	_	_	_	_	_	_
+9	fois	fois	NOUN	_	_	_	_	_	_
+10	dans	dans	ADP	_	_	_	_	_	_
+11	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+12	livre	livre	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+15	signifiait	signifier	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+16	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+17	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+18	ville	ville	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 3
+# sent_id = gaule-romaine-1-2-p3-s3
+# text = Il désignait, non une agglomération matérielle, mais un être moral.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	désignait	désigner	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	non	non	ADV	_	Polarity=Neg	_	_	_	_
+5	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+6	agglomération	agglomération	NOUN	_	Number=Sing	_	_	_	_
+7	matérielle	matériel	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	mais	mais	CCONJ	_	_	_	_	_	_
+10	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+11	être	être	NOUN	_	Number=Sing	_	_	_	_
+12	moral	moral	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 3
+# sent_id = gaule-romaine-1-2-p3-s4
+# text = L’idée qui s’y attachait, dans la langue que parlait César, était celle que nous rendons aujourd’hui par le mot État.
+1	L’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+2	idée	idée	NOUN	_	Number=Sing	_	_	_	_
+3	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+4	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+5	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+6	attachait	attacher	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	dans	dans	ADP	_	_	_	_	_	_
+9	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+10	langue	langue	NOUN	_	Number=Sing	_	_	_	_
+11	que	que	PRON	_	PronType=Rel	_	_	_	_
+12	parlait	parler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+13	César	César	PROPN	_	_	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+16	celle	celui	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+17	que	que	PRON	_	PronType=Rel	_	_	_	_
+18	nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+19	rendons	rendre	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+20	aujourd’hui	aujourd'hui	ADV	_	_	_	_	_	_
+21	par	par	ADP	_	_	_	_	_	_
+22	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+23	mot	mot	NOUN	_	Number=Sing	_	_	_	_
+24	État	État	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 3
+# sent_id = gaule-romaine-1-2-p3-s5
+# text = Il signifiait un corps politique, un peuple organisé, et c’est en ce sens qu’il le faut prendre lorsque cet écrivain l’applique aux Gaulois.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	signifiait	signifier	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+4	corps	corps	NOUN	_	_	_	_	_	_
+5	politique	politique	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	peuple	peuple	NOUN	_	Number=Sing	_	_	_	_
+9	organisé	organisé	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	et	et	CCONJ	_	_	_	_	_	_
+12	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+13	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	en	en	ADP	_	_	_	_	_	_
+15	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+16	sens	sens	NOUN	_	_	_	_	_	_
+17	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+18	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+19	le	lui	PRON	_	Case=Acc|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+20	faut	falloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+21	prendre	prendre	VERB	_	VerbForm=Inf	_	_	_	_
+22	lorsque	lorsque	SCONJ	_	_	_	_	_	_
+23	cet	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+24	écrivain	écrivain	NOUN	_	Number=Sing	_	_	_	_
+25	l’	lui	PRON	_	Case=Acc|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+26	applique	appliquer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+27-28	aux	_	_	_	_	_	_	_	_
+27	à	à	ADP	_	_	_	_	_	_
+28	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+29	Gaulois	Gaulois	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = gaule-romaine-1-2
+# par = 4
+# sent_id = gaule-romaine-1-2-p4-s1
+# text = On pouvait compter environ 90 États dans la contrée qui s’étendait entre les Pyrénées et le Rhin.
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	pouvait	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	compter	compter	VERB	_	VerbForm=Inf	_	_	_	_
+4	environ	environ	ADV	_	_	_	_	_	_
+5	90	90	NUM	_	_	_	_	_	_
+6	États	état	NOUN	_	Number=Plur	_	_	_	_
+7	dans	dans	ADP	_	_	_	_	_	_
+8	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	contrée	contrée	NOUN	_	Number=Sing	_	_	_	_
+10	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+11	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+12	étendait	étendre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+13	entre	entre	ADP	_	_	_	_	_	_
+14	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+15	Pyrénées	Pyrénées	PROPN	_	Number=Plur	_	_	_	_
+16	et	et	CCONJ	_	_	_	_	_	_
+17	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+18	Rhin	Rhin	PROPN	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = gaule-romaine-1-2
+# par = 5
+# sent_id = gaule-romaine-1-2-p5-s1
+# text = Chacun de ces États ou peuples formait un groupe assez nombreux.
+1	Chacun	chacun	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	de	de	ADP	_	_	_	_	_	_
+3	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+4	États	état	NOUN	_	Number=Plur	_	_	_	_
+5	ou	ou	CCONJ	_	_	_	_	_	_
+6	peuples	peuple	NOUN	_	Number=Plur	_	_	_	_
+7	formait	former	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+8	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	groupe	groupe	NOUN	_	Number=Sing	_	_	_	_
+10	assez	assez	ADV	_	_	_	_	_	_
+11	nombreux	nombreux	ADJ	_	Gender=Masc	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 5
+# sent_id = gaule-romaine-1-2-p5-s2
+# text = Beaucoup d’entre eux pouvaient mettre sur pied 10 000 soldats, plusieurs 25 000, quelques-uns 50 000.
+1	Beaucoup	beaucoup	ADV	_	ExtPos=PRON	_	_	_	_
+2	d’	de	ADP	_	ExtPos=ADP	_	_	_	SpaceAfter=No
+3	entre	entre	ADP	_	_	_	_	_	_
+4	eux	eux	PRON	_	Emph=Yes|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+5	pouvaient	pouvoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+6	mettre	mettre	VERB	_	VerbForm=Inf	_	_	_	_
+7	sur	sur	ADP	_	_	_	_	_	_
+8	pied	pied	NOUN	_	Number=Sing	_	_	_	_
+9	10 000	10 000	NUM	_	_	_	_	_	_
+10	soldats	soldat	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	plusieurs	plusieurs	DET	_	Number=Plur|PronType=Ind	_	_	_	_
+13	25 000	25 000	NUM	_	_	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	quelques	quelque	DET	_	Number=Plur|PronType=Ind	_	_	_	SpaceAfter=No
+16	-uns	uns	PRON	_	Number=Plur	_	_	_	_
+17	50 000	50 000	NUM	_	_	_	_	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 5
+# sent_id = gaule-romaine-1-2-p5-s3
+# text = Les Bellovaques pouvaient armer jusqu’à 100 000 hommes, ou, en ne prenant que l’élite, 60 000.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	Bellovaques	Bellovaques	PROPN	_	Number=Plur	_	_	_	_
+3	pouvaient	pouvoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	armer	armer	VERB	_	VerbForm=Inf	_	_	_	_
+5	jusqu’	jusque	ADP	_	_	_	_	_	SpaceAfter=No
+6	à	à	ADP	_	_	_	_	_	_
+7	100 000	100 000	NUM	_	_	_	_	_	_
+8	hommes	homme	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	ou	ou	CCONJ	_	_	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	en	en	ADP	_	_	_	_	_	_
+13	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+14	prenant	prendre	VERB	_	VerbForm=Part	_	_	_	_
+15	que	que	ADV	_	Polarity=Neg	_	_	_	_
+16	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+17	élite	élite	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	60 000	60 000	NUM	_	_	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 5
+# sent_id = gaule-romaine-1-2-p5-s4
+# text = On peut admettre que la population d’un État variait entre 50 000 et 400 000 âmes.
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	peut	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	admettre	admettre	VERB	_	VerbForm=Inf	_	_	_	_
+4	que	que	SCONJ	_	_	_	_	_	_
+5	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+6	population	population	NOUN	_	Number=Sing	_	_	_	_
+7	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+8	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	État	État	NOUN	_	Number=Sing	_	_	_	_
+10	variait	varier	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+11	entre	entre	ADP	_	_	_	_	_	_
+12	50 000	50 000	NUM	_	_	_	_	_	_
+13	et	et	CCONJ	_	_	_	_	_	_
+14	400 000	400 000	NUM	_	_	_	_	_	_
+15	âmes	âme	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 5
+# sent_id = gaule-romaine-1-2-p5-s5
+# text = Un peuple gaulois était, en général, une collection plus grande qu’une ancienne cité de la Grèce ou de l’Italie.
+1	Un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	peuple	peuple	NOUN	_	Number=Sing	_	_	_	_
+3	gaulois	gaulois	ADJ	_	Gender=Masc	_	_	_	_
+4	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	en	en	ADP	_	ExtPos=ADV	_	_	_	_
+7	général	général	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+10	collection	collection	NOUN	_	Number=Sing	_	_	_	_
+11	plus	plus	ADV	_	_	_	_	_	_
+12	grande	grand	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+13	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+14	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+15	ancienne	ancien	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+16	cité	cité	NOUN	_	Number=Sing	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+19	Grèce	Grèce	PROPN	_	Gender=Fem|Number=Sing	_	_	_	_
+20	ou	ou	CCONJ	_	_	_	_	_	_
+21	de	de	ADP	_	_	_	_	_	_
+22	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+23	Italie	Italie	PROPN	_	Number=Sing	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = gaule-romaine-1-2
+# par = 6
+# sent_id = gaule-romaine-1-2-p6-s1
+# text = La civitas occupait un territoire étendu.
+1	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	civitas	civitas	NOUN	_	Number=Sing	_	_	_	_
+3	occupait	occuper	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	territoire	territoire	NOUN	_	Number=Sing	_	_	_	_
+6	étendu	étendu	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+7	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 6
+# sent_id = gaule-romaine-1-2-p6-s2
+# text = Il était ordinairement partagé en plusieurs circonscriptions, auxquelles César donne le nom latin de pagi.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	ordinairement	ordinairement	ADV	_	_	_	_	_	_
+4	partagé	partager	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+5	en	en	ADP	_	_	_	_	_	_
+6	plusieurs	plusieurs	DET	_	Number=Plur|PronType=Ind	_	_	_	_
+7	circonscriptions	circonscription	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9-10	auxquelles	_	_	_	_	_	_	_	_
+9	à	à	ADP	_	_	_	_	_	_
+10	lesquelles	lequel	PRON	_	Gender=Fem|Number=Plur|PronType=Rel	_	_	_	_
+11	César	César	PROPN	_	_	_	_	_	_
+12	donne	donner	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+13	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+14	nom	nom	NOUN	_	Number=Sing	_	_	_	_
+15	latin	latin	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	pagi	pagi	NOUN	_	Foreign=Yes	_	_	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = gaule-romaine-1-2
+# par = 7
+# sent_id = gaule-romaine-1-2-p7-s1
+# text = Dans ce territoire on trouvait, le plus souvent, une ville capitale, plusieurs petites villes, un assez grand nombre de places fortes ; car il y avait longtemps que chaque peuple avait pris l’habitude de se fortifier, non contre l’étranger, mais contre le peuple voisin.
+1	Dans	dans	ADP	_	_	_	_	_	_
+2	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+3	territoire	territoire	NOUN	_	Number=Sing	_	_	_	_
+4	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+5	trouvait	trouver	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	le	le	DET	_	Definite=Def|ExtPos=ADV|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	plus	plus	ADV	_	_	_	_	_	_
+9	souvent	souvent	ADV	_	_	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+12	ville	ville	NOUN	_	Number=Sing	_	_	_	_
+13	capitale	capital	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	plusieurs	plusieurs	DET	_	Number=Plur|PronType=Ind	_	_	_	_
+16	petites	petit	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+17	villes	ville	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+20	assez	assez	ADV	_	_	_	_	_	_
+21	grand	grand	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+22	nombre	nombre	NOUN	_	Number=Sing	_	_	_	_
+23	de	de	ADP	_	_	_	_	_	_
+24	places	place	NOUN	_	Number=Plur	_	_	_	_
+25	fortes	fort	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+26	;	;	PUNCT	_	_	_	_	_	_
+27	car	car	CCONJ	_	_	_	_	_	_
+28	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+29	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+30	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+31	longtemps	longtemps	ADV	_	_	_	_	_	_
+32	que	que	SCONJ	_	_	_	_	_	_
+33	chaque	chaque	DET	_	Number=Sing|PronType=Ind	_	_	_	_
+34	peuple	peuple	NOUN	_	Number=Sing	_	_	_	_
+35	avait	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+36	pris	prendre	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+37	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+38	habitude	habitude	NOUN	_	Number=Sing	_	_	_	_
+39	de	de	ADP	_	_	_	_	_	_
+40	se	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+41	fortifier	fortifier	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+42	,	,	PUNCT	_	_	_	_	_	_
+43	non	non	ADV	_	Polarity=Neg	_	_	_	_
+44	contre	contre	ADP	_	_	_	_	_	_
+45	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+46	étranger	étranger	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+47	,	,	PUNCT	_	_	_	_	_	_
+48	mais	mais	CCONJ	_	_	_	_	_	_
+49	contre	contre	ADP	_	_	_	_	_	_
+50	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+51	peuple	peuple	NOUN	_	Number=Sing	_	_	_	_
+52	voisin	voisin	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+53	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 7
+# sent_id = gaule-romaine-1-2-p7-s2
+# text = Dans le territoire on trouvait encore une multitude de villages, vici, et de fermes isolées, ædificia.
+1	Dans	dans	ADP	_	_	_	_	_	_
+2	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+3	territoire	territoire	NOUN	_	Number=Sing	_	_	_	_
+4	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+5	trouvait	trouver	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+6	encore	encore	ADV	_	_	_	_	_	_
+7	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	multitude	multitude	NOUN	_	Number=Sing	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	villages	village	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	vici	vici	NOUN	_	_	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	et	et	CCONJ	_	_	_	_	_	_
+15	de	de	ADP	_	_	_	_	_	_
+16	fermes	ferme	NOUN	_	Number=Plur	_	_	_	_
+17	isolées	isoler	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	ædificia	ædificia	X	_	_	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = gaule-romaine-1-2
+# par = 8
+# sent_id = gaule-romaine-1-2-p8-s1
+# text = Il importe, au début de nos études, de faire attention à cette répartition du sol gaulois.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	importe	importer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4-5	au	_	_	_	_	_	_	_	_
+4	à	à	ADP	_	_	_	_	_	_
+5	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	début	début	NOUN	_	Number=Sing	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	nos	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	_
+9	études	étude	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	de	de	ADP	_	_	_	_	_	_
+12	faire	faire	VERB	_	VerbForm=Inf	_	_	_	_
+13	attention	attention	NOUN	_	Number=Sing	_	_	_	_
+14	à	à	ADP	_	_	_	_	_	_
+15	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+16	répartition	répartition	NOUN	_	Number=Sing	_	_	_	_
+17-18	du	_	_	_	_	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+19	sol	sol	NOUN	_	Number=Sing	_	_	_	_
+20	gaulois	gaulois	ADJ	_	Gender=Masc	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 8
+# sent_id = gaule-romaine-1-2-p8-s2
+# text = Les siècles suivants n’y ont apporté que de lentes et légères modifications.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	siècles	siècle	NOUN	_	Number=Plur	_	_	_	_
+3	suivants	suivant	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+4	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+5	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+6	ont	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	apporté	apporter	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+8	que	que	ADV	_	Polarity=Neg	_	_	_	_
+9	de	un	DET	_	Definite=Ind|Number=Plur|PronType=Art	_	_	_	_
+10	lentes	lent	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+11	et	et	CCONJ	_	_	_	_	_	_
+12	légères	léger	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+13	modifications	modification	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 8
+# sent_id = gaule-romaine-1-2-p8-s3
+# text = Les trois quarts de nos villes de France sont d’anciennes villes gauloises.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	trois	trois	NUM	_	_	_	_	_	_
+3	quarts	quart	NOUN	_	Number=Plur	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	nos	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	_
+6	villes	ville	NOUN	_	Number=Plur	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	France	France	PROPN	_	_	_	_	_	_
+9	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	d’	un	DET	_	Definite=Ind|Number=Plur|PronType=Art	_	_	_	SpaceAfter=No
+11	anciennes	ancien	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+12	villes	ville	NOUN	_	Number=Plur	_	_	_	_
+13	gauloises	gaulois	ADJ	_	Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 8
+# sent_id = gaule-romaine-1-2-p8-s4
+# text = Plus que cela, les civitates elles-mêmes ont conservé, jusqu’à une époque assez voisine de nous, leurs anciennes limites.
+1	Plus	plus	ADV	_	_	_	_	_	_
+2	que	que	SCONJ	_	_	_	_	_	_
+3	cela	cela	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	civitates	civitate	NOUN	_	Number=Plur	_	_	_	_
+7	elles-mêmes	eux-mêmes	PRON	_	Emph=Yes|Gender=Masc|Number=Plur|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+8	ont	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	conservé	conserver	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	jusqu’	jusque	ADP	_	_	_	_	_	SpaceAfter=No
+12	à	à	ADP	_	_	_	_	_	_
+13	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	époque	époque	NOUN	_	Number=Sing	_	_	_	_
+15	assez	assez	ADV	_	_	_	_	_	_
+16	voisine	voisin	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	nous	nous	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+21	anciennes	ancien	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+22	limites	limite	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 8
+# sent_id = gaule-romaine-1-2-p8-s5
+# text = Les pagi ou pays subsistent encore ;
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	pagi	pagi	NOUN	_	Number=Plur	_	_	_	_
+3	ou	ou	CCONJ	_	_	_	_	_	_
+4	pays	pays	NOUN	_	_	_	_	_	_
+5	subsistent	subsister	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	encore	encore	ADV	_	_	_	_	_	_
+7	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 8
+# sent_id = gaule-romaine-1-2-p8-s6
+# text = les souvenirs et les affections du peuple des campagnes y restent obstinément attachés.
+1	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	souvenirs	souvenir	NOUN	_	Number=Plur	_	_	_	_
+3	et	et	CCONJ	_	_	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	affections	affection	NOUN	_	Number=Plur	_	_	_	_
+6-7	du	_	_	_	_	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	peuple	peuple	NOUN	_	Number=Sing	_	_	_	_
+9-10	des	_	_	_	_	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	campagnes	campagne	NOUN	_	Number=Plur	_	_	_	_
+12	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+13	restent	rester	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	obstinément	obstinément	ADV	_	_	_	_	_	_
+15	attachés	attacher	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 8
+# sent_id = gaule-romaine-1-2-p8-s7
+# text = Ni les Romains, ni les Germains, ni la féodalité n’ont détruit ces unités vivaces, dont les noms mêmes ont traversé les âges jusqu’à nous.
+1	Ni	ni	CCONJ	_	_	_	_	_	_
+2	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	Romains	romain	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	ni	ni	CCONJ	_	_	_	_	_	_
+6	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	Germains	germain	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	ni	ni	CCONJ	_	_	_	_	_	_
+10	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	féodalité	féodalité	NOUN	_	Number=Sing	_	_	_	_
+12	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+13	ont	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	détruit	détruire	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+15	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+16	unités	unité	NOUN	_	Number=Plur	_	_	_	_
+17	vivaces	vivace	ADJ	_	Number=Plur	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	dont	dont	PRON	_	PronType=Rel	_	_	_	_
+20	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+21	noms	nom	NOUN	_	Number=Plur	_	_	_	_
+22	mêmes	même	ADJ	_	Number=Plur	_	_	_	_
+23	ont	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+24	traversé	traverser	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+25	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+26	âges	âge	NOUN	_	Number=Plur	_	_	_	_
+27	jusqu’	jusque	ADP	_	_	_	_	_	SpaceAfter=No
+28	à	à	ADP	_	_	_	_	_	_
+29	nous	nous	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = gaule-romaine-1-2
+# par = 9
+# sent_id = gaule-romaine-1-2-p9-s1
+# text = La forme du gouvernement n’était pas partout la même.
+1	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	forme	forme	NOUN	_	Number=Sing	_	_	_	_
+3-4	du	_	_	_	_	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	gouvernement	gouvernement	NOUN	_	Number=Sing	_	_	_	_
+6	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+7	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+8	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+9	partout	partout	ADV	_	_	_	_	_	_
+10	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	même	même	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 9
+# sent_id = gaule-romaine-1-2-p9-s2
+# text = Chaque peuple, étant souverain, avait les institutions qu’il voulait avoir.
+1	Chaque	chaque	DET	_	Number=Sing|PronType=Ind	_	_	_	_
+2	peuple	peuple	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	étant	être	AUX	_	VerbForm=Part	_	_	_	_
+5	souverain	souverain	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+8	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	institutions	institution	NOUN	_	Number=Plur	_	_	_	_
+10	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+11	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+12	voulait	vouloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+13	avoir	avoir	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 9
+# sent_id = gaule-romaine-1-2-p9-s3
+# text = Ces institutions différaient aussi suivant les temps ; car la Gaule avait déjà traversé plus d’une révolution et se trouvait dans une époque d’instabilité.
+1	Ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+2	institutions	institution	NOUN	_	Number=Plur	_	_	_	_
+3	différaient	différer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	aussi	aussi	ADV	_	_	_	_	_	_
+5	suivant	suivant	ADP	_	_	_	_	_	_
+6	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	temps	temps	NOUN	_	_	_	_	_	_
+8	;	;	PUNCT	_	_	_	_	_	_
+9	car	car	CCONJ	_	_	_	_	_	_
+10	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	Gaule	Gaule	PROPN	_	Gender=Fem|Number=Sing	_	_	_	_
+12	avait	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+13	déjà	déjà	ADV	_	_	_	_	_	_
+14	traversé	traverser	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+15	plus	plus	ADV	_	ExtPos=PRON	_	_	_	_
+16	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+17	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+18	révolution	révolution	NOUN	_	Number=Sing	_	_	_	_
+19	et	et	CCONJ	_	_	_	_	_	_
+20	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+21	trouvait	trouver	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+22	dans	dans	ADP	_	_	_	_	_	_
+23	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+24	époque	époque	NOUN	_	Number=Sing	_	_	_	_
+25	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+26	instabilité	instabilité	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = gaule-romaine-1-2
+# par = 10
+# sent_id = gaule-romaine-1-2-p10-s1
+# text = La monarchie n’y était pas inconnue.
+1	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	monarchie	monarchie	NOUN	_	Number=Sing	_	_	_	_
+3	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+4	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+5	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+6	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+7	inconnue	inconnu	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+8	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 10
+# sent_id = gaule-romaine-1-2-p10-s2
+# text = César signale des rois chez les Suessions, chez les Atrébates, chez les Éburons, chez les Carnutes, chez les Sénons, chez les Nitiobroges, chez les Arvernes.
+1	César	César	PROPN	_	_	_	_	_	_
+2	signale	signaler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3-4	des	_	_	_	_	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	rois	roi	NOUN	_	Number=Plur	_	_	_	_
+6	chez	chez	ADP	_	_	_	_	_	_
+7	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+8	Suessions	Suessions	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	chez	chez	ADP	_	_	_	_	_	_
+11	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	Atrébates	Atrébates	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	chez	chez	ADP	_	_	_	_	_	_
+15	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+16	Éburons	Éburons	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	chez	chez	ADP	_	_	_	_	_	_
+19	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+20	Carnutes	Carnutes	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	chez	chez	ADP	_	_	_	_	_	_
+23	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+24	Sénons	Sénons	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	chez	chez	ADP	_	_	_	_	_	_
+27	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+28	Nitiobroges	Nitiobroges	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	_	_	_	_	_	_
+30	chez	chez	ADP	_	_	_	_	_	_
+31	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+32	Arvernes	Arvernes	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+33	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 10
+# sent_id = gaule-romaine-1-2-p10-s3
+# text = D’ailleurs, il ne définit pas avec précision cette royauté et ne dit pas quelle était l’étendue de ses pouvoirs.
+1	D’	de	ADP	_	ExtPos=ADV	_	_	_	SpaceAfter=No
+2	ailleurs	ailleurs	ADV	_	_	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+5	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+6	définit	définir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+8	avec	avec	ADP	_	_	_	_	_	_
+9	précision	précision	NOUN	_	Number=Sing	_	_	_	_
+10	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+11	royauté	royauté	NOUN	_	Number=Sing	_	_	_	_
+12	et	et	CCONJ	_	_	_	_	_	_
+13	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+14	dit	dire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+16	quelle	quel	ADJ	_	Gender=Fem|Number=Sing|PronType=Int	_	_	_	_
+17	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+18	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+19	étendue	étendue	NOUN	_	Number=Sing	_	_	_	_
+20	de	de	ADP	_	_	_	_	_	_
+21	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+22	pouvoirs	pouvoir	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = gaule-romaine-1-2
+# par = 11
+# sent_id = gaule-romaine-1-2-p11-s1
+# text = Plusieurs régimes très divers peuvent porter le nom de royauté.
+1	Plusieurs	plusieurs	DET	_	Number=Plur|PronType=Ind	_	_	_	_
+2	régimes	régime	NOUN	_	Number=Plur	_	_	_	_
+3	très	très	ADV	_	_	_	_	_	_
+4	divers	divers	ADJ	_	Gender=Masc	_	_	_	_
+5	peuvent	pouvoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	porter	porter	VERB	_	VerbForm=Inf	_	_	_	_
+7	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	nom	nom	NOUN	_	Number=Sing	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	royauté	royauté	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 11
+# sent_id = gaule-romaine-1-2-p11-s2
+# text = Les rois dont il parle paraissent avoir été électifs.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	rois	roi	NOUN	_	Number=Plur	_	_	_	_
+3	dont	dont	PRON	_	PronType=Rel	_	_	_	_
+4	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+5	parle	parler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	paraissent	paraître	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	avoir	avoir	AUX	_	VerbForm=Inf	_	_	_	_
+8	été	être	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+9	électifs	électif	ADJ	_	Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 11
+# sent_id = gaule-romaine-1-2-p11-s3
+# text = Au moins ne parvenaient-ils au pouvoir qu’avec l’assentiment du plus grand nombre.
+1-2	Au	_	_	_	_	_	_	_	_
+1	À	à	ADP	_	ExtPos=ADV	_	_	_	_
+2	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+3	moins	moins	ADV	_	_	_	_	_	_
+4	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+5	parvenaient	parvenir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+6	-ils	eux	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+7-8	au	_	_	_	_	_	_	_	_
+7	à	à	ADP	_	_	_	_	_	_
+8	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	pouvoir	pouvoir	NOUN	_	Number=Sing	_	_	_	_
+10	qu’	que	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+11	avec	avec	ADP	_	_	_	_	_	_
+12	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+13	assentiment	assentiment	NOUN	_	Number=Sing	_	_	_	_
+14-15	du	_	_	_	_	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+16	plus	plus	ADV	_	_	_	_	_	_
+17	grand	grand	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+18	nombre	nombre	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 11
+# sent_id = gaule-romaine-1-2-p11-s4
+# text = Il ne semble pas non plus que cette royauté fût omnipotente.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+3	semble	sembler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+5	non	non	ADV	_	ExtPos=ADV|Polarity=Neg	_	_	_	_
+6	plus	plus	ADV	_	Polarity=Neg	_	_	_	_
+7	que	que	SCONJ	_	_	_	_	_	_
+8	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+9	royauté	royauté	NOUN	_	Number=Sing	_	_	_	_
+10	fût	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+11	omnipotente	omnipotent	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 11
+# sent_id = gaule-romaine-1-2-p11-s5
+# text = Peut-être n’était-elle pas autre chose qu’une forme de la démocratie.
+1	Peut-être	peut-être	ADV	_	_	_	_	_	_
+2	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+3	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+4	-elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+5	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+6	autre	autre	ADJ	_	Number=Sing	_	_	_	_
+7	chose	chose	NOUN	_	Number=Sing	_	_	_	_
+8	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+9	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+10	forme	forme	NOUN	_	Number=Sing	_	_	_	_
+11	de	de	ADP	_	_	_	_	_	_
+12	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	démocratie	démocratie	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 11
+# sent_id = gaule-romaine-1-2-p11-s6
+# text = L’un de ces rois dit un jour à César « que la multitude avait autant de pouvoir sur lui que lui sur la multitude ».
+1	L’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+2	un	un	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+5	rois	roi	NOUN	_	Number=Plur	_	_	_	_
+6	dit	dire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	jour	jour	NOUN	_	Number=Sing	_	_	_	_
+9	à	à	ADP	_	_	_	_	_	_
+10	César	César	PROPN	_	_	_	_	_	_
+11	«	«	PUNCT	_	_	_	_	_	_
+12	que	que	SCONJ	_	_	_	_	_	_
+13	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	multitude	multitude	NOUN	_	Number=Sing	_	_	_	_
+15	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+16	autant	autant	ADV	_	ExtPos=PRON	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	pouvoir	pouvoir	NOUN	_	Number=Sing	_	_	_	_
+19	sur	sur	ADP	_	_	_	_	_	_
+20	lui	lui	PRON	_	Emph=Yes|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+21	que	que	SCONJ	_	_	_	_	_	_
+22	lui	lui	PRON	_	Emph=Yes|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+23	sur	sur	ADP	_	_	_	_	_	_
+24	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+25	multitude	multitude	NOUN	_	Number=Sing	_	_	_	_
+26	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 11
+# sent_id = gaule-romaine-1-2-p11-s7
+# text = En général, cette royauté apparaît, non comme une institution traditionnelle qui reposerait sur de vieilles habitudes ou sur des principes de droit public, mais plutôt comme un pouvoir révolutionnaire qui surgit dans les troubles publics et qu’un parti crée pour vaincre l’autre parti.
+1	En	en	ADP	_	ExtPos=ADV	_	_	_	_
+2	général	général	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+5	royauté	royauté	NOUN	_	Number=Sing	_	_	_	_
+6	apparaît	apparaître	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	non	non	ADV	_	Polarity=Neg	_	_	_	_
+9	comme	comme	ADP	_	_	_	_	_	_
+10	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	institution	institution	NOUN	_	Number=Sing	_	_	_	_
+12	traditionnelle	traditionnel	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+13	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+14	reposerait	reposer	VERB	_	Mood=Cnd|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	sur	sur	ADP	_	_	_	_	_	_
+16	de	un	DET	_	Definite=Ind|Number=Plur|PronType=Art	_	_	_	_
+17	vieilles	vieux	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+18	habitudes	habitude	NOUN	_	Number=Plur	_	_	_	_
+19	ou	ou	CCONJ	_	_	_	_	_	_
+20	sur	sur	ADP	_	_	_	_	_	_
+21-22	des	_	_	_	_	_	_	_	_
+21	de	de	ADP	_	_	_	_	_	_
+22	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+23	principes	principe	NOUN	_	Number=Plur	_	_	_	_
+24	de	de	ADP	_	_	_	_	_	_
+25	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+26	public	public	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	_	_	_	_	_	_
+28	mais	mais	CCONJ	_	_	_	_	_	_
+29	plutôt	plutôt	ADV	_	_	_	_	_	_
+30	comme	comme	ADP	_	_	_	_	_	_
+31	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+32	pouvoir	pouvoir	NOUN	_	Number=Sing	_	_	_	_
+33	révolutionnaire	révolutionnaire	ADJ	_	Number=Sing	_	_	_	_
+34	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+35	surgit	surgir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+36	dans	dans	ADP	_	_	_	_	_	_
+37	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+38	troubles	trouble	NOUN	_	Number=Plur	_	_	_	_
+39	publics	public	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+40	et	et	CCONJ	_	_	_	_	_	_
+41	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+42	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+43	parti	parti	NOUN	_	Number=Sing	_	_	_	_
+44	crée	créer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+45	pour	pour	ADP	_	_	_	_	_	_
+46	vaincre	vaincre	VERB	_	VerbForm=Inf	_	_	_	_
+47	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+48	autre	autre	ADJ	_	Number=Sing	_	_	_	_
+49	parti	parti	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+50	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 11
+# sent_id = gaule-romaine-1-2-p11-s8
+# text = Ainsi Vercingétorix, au début de sa carrière, chassé de sa cité « par les grands », y est ramené par un parti populaire et y est proclamé roi par ce même parti.
+1	Ainsi	ainsi	ADV	_	_	_	_	_	_
+2	Vercingétorix	Vercingétorix	PROPN	_	_	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4-5	au	_	_	_	_	_	_	_	_
+4	à	à	ADP	_	_	_	_	_	_
+5	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	début	début	NOUN	_	Number=Sing	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+9	carrière	carrière	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	chassé	chasser	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+12	de	de	ADP	_	_	_	_	_	_
+13	sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+14	cité	cité	NOUN	_	Number=Sing	_	_	_	_
+15	«	«	PUNCT	_	_	_	_	_	_
+16	par	par	ADP	_	_	_	_	_	_
+17	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+18	grands	grand	NOUN	_	Number=Plur	_	_	_	_
+19	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+22	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+23	ramené	ramener	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+24	par	par	ADP	_	_	_	_	_	_
+25	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+26	parti	parti	NOUN	_	Number=Sing	_	_	_	_
+27	populaire	populaire	ADJ	_	Number=Sing	_	_	_	_
+28	et	et	CCONJ	_	_	_	_	_	_
+29	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+30	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+31	proclamé	proclamer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+32	roi	roi	NOUN	_	Number=Sing	_	_	_	_
+33	par	par	ADP	_	_	_	_	_	_
+34	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+35	même	même	ADJ	_	Number=Sing	_	_	_	_
+36	parti	parti	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+37	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = gaule-romaine-1-2
+# par = 12
+# sent_id = gaule-romaine-1-2-p12-s1
+# text = Chez la plupart des peuples, la forme républicaine prévalait, et avec elle l’aristocratie.
+1	Chez	chez	ADP	_	_	_	_	_	_
+2	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+3	plupart	plupart	NOUN	_	Number=Sing	_	_	_	_
+4-5	des	_	_	_	_	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	peuples	peuple	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	forme	forme	NOUN	_	Number=Sing	_	_	_	_
+10	républicaine	républicain	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+11	prévalait	prévaloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	et	et	CCONJ	_	_	_	_	_	_
+14	avec	avec	ADP	_	_	_	_	_	_
+15	elle	lui	PRON	_	Emph=Yes|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+16	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+17	aristocratie	aristocratie	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 12
+# sent_id = gaule-romaine-1-2-p12-s2
+# text = La direction des affaires appartenait à un corps que César appelle du nom de sénat.
+1	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	direction	direction	NOUN	_	Number=Sing	_	_	_	_
+3-4	des	_	_	_	_	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	affaires	affaire	NOUN	_	Number=Plur	_	_	_	_
+6	appartenait	appartenir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+7	à	à	ADP	_	_	_	_	_	_
+8	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	corps	corps	NOUN	_	_	_	_	_	_
+10	que	que	PRON	_	PronType=Rel	_	_	_	_
+11	César	César	PROPN	_	_	_	_	_	_
+12	appelle	appeler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+13-14	du	_	_	_	_	_	_	_	_
+13	de	de	ADP	_	_	_	_	_	_
+14	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+15	nom	nom	NOUN	_	Number=Sing	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	sénat	sénat	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 12
+# sent_id = gaule-romaine-1-2-p12-s3
+# text = Par malheur il ne nous apprend pas comment ce sénat était composé.
+1	Par	par	ADP	_	_	_	_	_	_
+2	malheur	malheur	NOUN	_	Number=Sing	_	_	_	_
+3	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+4	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+5	nous	nous	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+6	apprend	apprendre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+8	comment	comment	ADV	_	PronType=Int	_	_	_	_
+9	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+10	sénat	sénat	NOUN	_	Number=Sing	_	_	_	_
+11	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+12	composé	composer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = gaule-romaine-1-2
+# par = 13
+# sent_id = gaule-romaine-1-2-p13-s1
+# text = Nous ignorons si l’on y entrait par droit de naissance, par élection, par cooptation, ou de quelque autre manière.
+1	Nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	ignorons	ignorer	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	si	si	SCONJ	_	_	_	_	_	_
+4	l’on	on	PRON	_	Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+5	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+6	entrait	entrer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+7	par	par	ADP	_	_	_	_	_	_
+8	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	naissance	naissance	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	par	par	ADP	_	_	_	_	_	_
+13	élection	élection	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	par	par	ADP	_	_	_	_	_	_
+16	cooptation	cooptation	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	ou	ou	CCONJ	_	_	_	_	_	_
+19	de	de	ADP	_	_	_	_	_	_
+20	quelque	quelque	DET	_	Number=Sing|PronType=Ind	_	_	_	_
+21	autre	autre	ADJ	_	Number=Sing	_	_	_	_
+22	manière	manière	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = gaule-romaine-1-2
+# par = 14
+# sent_id = gaule-romaine-1-2-p14-s1
+# text = Le pouvoir était confié, là où il n’existait pas de rois, à des chefs annuels.
+1	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	pouvoir	pouvoir	NOUN	_	Number=Sing	_	_	_	_
+3	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	confié	confier	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	là	là	ADV	_	_	_	_	_	_
+7	où	où	PRON	_	PronType=Rel	_	_	_	_
+8	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+9	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+10	existait	exister	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+11	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+12	de	un	DET	_	Definite=Ind|Number=Plur|PronType=Art	_	_	_	_
+13	rois	roi	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	à	à	ADP	_	_	_	_	_	_
+16-17	des	_	_	_	_	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+18	chefs	chef	NOUN	_	Number=Plur	_	_	_	_
+19	annuels	annuel	ADJ	_	Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 14
+# sent_id = gaule-romaine-1-2-p14-s2
+# text = César les appelle du nom romain de magistrats.
+1	César	César	PROPN	_	_	_	_	_	_
+2	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+3	appelle	appeler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4-5	du	_	_	_	_	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	nom	nom	NOUN	_	Number=Sing	_	_	_	_
+7	romain	romain	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	magistrats	magistrat	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 14
+# sent_id = gaule-romaine-1-2-p14-s3
+# text = Ils étaient élus ; mais nous ne connaissons pas assez les règles et les procédés de l’élection pour pouvoir dire si la magistrature avait une source populaire ou aristocratique.
+1	Ils	eux	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	élus	élire	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+4	;	;	PUNCT	_	_	_	_	_	_
+5	mais	mais	CCONJ	_	_	_	_	_	_
+6	nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+7	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+8	connaissons	connaître	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+10	assez	assez	ADV	_	_	_	_	_	_
+11	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	règles	règle	NOUN	_	Number=Plur	_	_	_	_
+13	et	et	CCONJ	_	_	_	_	_	_
+14	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+15	procédés	procédé	NOUN	_	Number=Plur	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+18	élection	élection	NOUN	_	Number=Sing	_	_	_	_
+19	pour	pour	ADP	_	_	_	_	_	_
+20	pouvoir	pouvoir	VERB	_	VerbForm=Inf	_	_	_	_
+21	dire	dire	VERB	_	VerbForm=Inf	_	_	_	_
+22	si	si	SCONJ	_	_	_	_	_	_
+23	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+24	magistrature	magistrature	NOUN	_	Number=Sing	_	_	_	_
+25	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+26	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+27	source	source	NOUN	_	Number=Sing	_	_	_	_
+28	populaire	populaire	ADJ	_	Number=Sing	_	_	_	_
+29	ou	ou	CCONJ	_	_	_	_	_	_
+30	aristocratique	aristocratique	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+31	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 14
+# sent_id = gaule-romaine-1-2-p14-s4
+# text = Il semble qu’il n’y ait eu, dans beaucoup d’États, qu’un seul magistrat suprême, et que ce magistrat ait exercé un pouvoir absolu jusqu’à être armé du droit de vie et de mort.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	semble	sembler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+4	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+5	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+6	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+7	ait	avoir	AUX	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	eu	avoir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	dans	dans	ADP	_	_	_	_	_	_
+11	beaucoup	beaucoup	ADV	_	ExtPos=PRON	_	_	_	_
+12	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+13	États	état	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	qu’	que	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+16	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+17	seul	seul	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+18	magistrat	magistrat	NOUN	_	Number=Sing	_	_	_	_
+19	suprême	suprême	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	et	et	CCONJ	_	_	_	_	_	_
+22	que	que	SCONJ	_	_	_	_	_	_
+23	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+24	magistrat	magistrat	NOUN	_	Number=Sing	_	_	_	_
+25	ait	avoir	AUX	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+26	exercé	exercer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+27	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+28	pouvoir	pouvoir	NOUN	_	Number=Sing	_	_	_	_
+29	absolu	absolu	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+30	jusqu’	jusque	ADP	_	_	_	_	_	SpaceAfter=No
+31	à	à	ADP	_	_	_	_	_	_
+32	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+33	armé	armer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+34-35	du	_	_	_	_	_	_	_	_
+34	de	de	ADP	_	_	_	_	_	_
+35	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+36	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+37	de	de	ADP	_	_	_	_	_	_
+38	vie	vie	NOUN	_	Number=Sing	_	_	_	_
+39	et	et	CCONJ	_	_	_	_	_	_
+40	de	de	ADP	_	_	_	_	_	_
+41	mort	mort	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+42	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 14
+# sent_id = gaule-romaine-1-2-p14-s5
+# text = Nul doute, quoique César n’en parle pas, qu’il n’y eût au-dessous de lui quelques magistrats inférieurs.
+1	Nul	nul	DET	_	Gender=Masc|Number=Sing|PronType=Neg	_	_	_	_
+2	doute	doute	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	quoique	quoique	SCONJ	_	_	_	_	_	_
+5	César	César	PROPN	_	_	_	_	_	_
+6	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+7	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+8	parle	parler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	pas	pas	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+12	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+13	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+14	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+15	eût	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+16	au-dessous	au-dessous	ADV	_	_	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	lui	lui	PRON	_	Emph=Yes|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+19	quelques	quelque	DET	_	Number=Plur|PronType=Ind	_	_	_	_
+20	magistrats	magistrat	NOUN	_	Number=Plur	_	_	_	_
+21	inférieurs	inférieur	ADJ	_	Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = gaule-romaine-1-2
+# par = 15
+# sent_id = gaule-romaine-1-2-p15-s1
+# text = On serait désireux de savoir si ces constitutions politiques des divers peuples étaient mises en écrit, ou si elles se conservaient seulement à l’état de coutume.
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	serait	être	AUX	_	Mood=Cnd|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	désireux	désireux	ADJ	_	Gender=Masc	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	savoir	savoir	VERB	_	VerbForm=Inf	_	_	_	_
+6	si	si	SCONJ	_	_	_	_	_	_
+7	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+8	constitutions	constitution	NOUN	_	Number=Plur	_	_	_	_
+9	politiques	politique	ADJ	_	Number=Plur	_	_	_	_
+10-11	des	_	_	_	_	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	divers	divers	ADJ	_	Gender=Masc	_	_	_	_
+13	peuples	peuple	NOUN	_	Number=Plur	_	_	_	_
+14	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+15	mises	mettre	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+16	en	en	ADP	_	_	_	_	_	_
+17	écrit	écrit	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	ou	ou	CCONJ	_	_	_	_	_	_
+20	si	si	SCONJ	_	_	_	_	_	_
+21	elles	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+22	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+23	conservaient	conserver	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+24	seulement	seulement	ADV	_	_	_	_	_	_
+25	à	à	ADP	_	_	_	_	_	_
+26	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+27	état	état	NOUN	_	Number=Sing	_	_	_	_
+28	de	de	ADP	_	_	_	_	_	_
+29	coutume	coutume	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 15
+# sent_id = gaule-romaine-1-2-p15-s2
+# text = Il est certain que les Gaulois se servaient de l’écriture, en particulier « pour les choses du gouvernement ».
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	certain	certain	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+4	que	que	SCONJ	_	_	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	Gaulois	Gaulois	PROPN	_	Number=Plur	_	_	_	_
+7	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+8	servaient	servir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+11	écriture	écriture	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	en	en	ADP	_	ExtPos=ADV	_	_	_	_
+14	particulier	particulier	NOUN	_	Number=Sing	_	_	_	_
+15	«	«	PUNCT	_	_	_	_	_	_
+16	pour	pour	ADP	_	_	_	_	_	_
+17	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+18	choses	chose	NOUN	_	Number=Plur	_	_	_	_
+19-20	du	_	_	_	_	_	_	_	_
+19	de	de	ADP	_	_	_	_	_	_
+20	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+21	gouvernement	gouvernement	NOUN	_	Number=Sing	_	_	_	_
+22	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 15
+# sent_id = gaule-romaine-1-2-p15-s3
+# text = Ils avaient des registres publics.
+1	Ils	eux	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	avaient	avoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3-4	des	_	_	_	_	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	registres	registre	NOUN	_	Number=Plur	_	_	_	_
+6	publics	public	ADJ	_	Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+7	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = gaule-romaine-1-2
+# par = 16
+# sent_id = gaule-romaine-1-2-p16-s1
+# text = Ils savaient mettre en écrit le recensement de leur population, et l’état nominatif des habitants et des soldats.
+1	Ils	eux	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	savaient	savoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	mettre	mettre	VERB	_	VerbForm=Inf	_	_	_	_
+4	en	en	ADP	_	_	_	_	_	_
+5	écrit	écrit	NOUN	_	Number=Sing	_	_	_	_
+6	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	recensement	recensement	NOUN	_	Number=Sing	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+10	population	population	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	et	et	CCONJ	_	_	_	_	_	_
+13	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+14	état	état	NOUN	_	Number=Sing	_	_	_	_
+15	nominatif	nominatif	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+16-17	des	_	_	_	_	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+18	habitants	habitant	NOUN	_	Number=Plur	_	_	_	_
+19	et	et	CCONJ	_	_	_	_	_	_
+20-21	des	_	_	_	_	_	_	_	_
+20	de	de	ADP	_	_	_	_	_	_
+21	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+22	soldats	soldat	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 16
+# sent_id = gaule-romaine-1-2-p16-s2
+# text = Ils pouvaient donc avoir aussi des lois écrites.
+1	Ils	eux	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	pouvaient	pouvoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	donc	donc	ADV	_	_	_	_	_	_
+4	avoir	avoir	VERB	_	VerbForm=Inf	_	_	_	_
+5	aussi	aussi	ADV	_	_	_	_	_	_
+6-7	des	_	_	_	_	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+8	lois	loi	NOUN	_	Number=Plur	_	_	_	_
+9	écrites	écrire	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 16
+# sent_id = gaule-romaine-1-2-p16-s3
+# text = Nous ignorons si César s’est fait lire ces textes ou s’est fait rendre compte de ces coutumes.
+1	Nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	ignorons	ignorer	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	si	si	SCONJ	_	_	_	_	_	_
+4	César	César	PROPN	_	_	_	_	_	_
+5	s’	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+6	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	fait	faire	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+8	lire	lire	VERB	_	VerbForm=Inf	_	_	_	_
+9	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+10	textes	texte	NOUN	_	Number=Plur	_	_	_	_
+11	ou	ou	CCONJ	_	_	_	_	_	_
+12	s’	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+13	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	fait	faire	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+15	rendre	rendre	VERB	_	VerbForm=Inf	_	_	_	_
+16	compte	compte	NOUN	_	Number=Sing	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+19	coutumes	coutume	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 16
+# sent_id = gaule-romaine-1-2-p16-s4
+# text = Deux ou trois traits, qu’il rapporte en passant, donnent à penser que ces constitutions étaient rédigées avec un détail assez minutieux, comme il convenait à des peuples déjà avancés.
+1	Deux	deux	NUM	_	_	_	_	_	_
+2	ou	ou	CCONJ	_	_	_	_	_	_
+3	trois	trois	NUM	_	_	_	_	_	_
+4	traits	trait	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+7	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+8	rapporte	rapporter	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	en	en	ADP	_	_	_	_	_	_
+10	passant	passer	VERB	_	VerbForm=Part	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	donnent	donner	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+13	à	à	ADP	_	_	_	_	_	_
+14	penser	penser	VERB	_	VerbForm=Inf	_	_	_	_
+15	que	que	SCONJ	_	_	_	_	_	_
+16	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+17	constitutions	constitution	NOUN	_	Number=Plur	_	_	_	_
+18	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+19	rédigées	rédiger	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+20	avec	avec	ADP	_	_	_	_	_	_
+21	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+22	détail	détail	NOUN	_	Number=Sing	_	_	_	_
+23	assez	assez	ADV	_	_	_	_	_	_
+24	minutieux	minutieux	ADJ	_	Gender=Masc	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	comme	comme	SCONJ	_	_	_	_	_	_
+27	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+28	convenait	convenir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+29	à	à	ADP	_	_	_	_	_	_
+30-31	des	_	_	_	_	_	_	_	_
+30	de	de	ADP	_	_	_	_	_	_
+31	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+32	peuples	peuple	NOUN	_	Number=Plur	_	_	_	_
+33	déjà	déjà	ADV	_	_	_	_	_	_
+34	avancés	avancé	ADJ	_	Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+35	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 16
+# sent_id = gaule-romaine-1-2-p16-s5
+# text = Par exemple, la constitution des Éduens fixait avec soin le mode d’élection du magistrat, le lieu, le jour ;
+1	Par	par	ADP	_	ExtPos=ADV	_	_	_	_
+2	exemple	exemple	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	constitution	constitution	NOUN	_	Number=Sing	_	_	_	_
+6-7	des	_	_	_	_	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+8	Éduens	éduen	NOUN	_	Number=Plur	_	_	_	_
+9	fixait	fixer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+10	avec	avec	ADP	_	_	_	_	_	_
+11	soin	soin	NOUN	_	Number=Sing	_	_	_	_
+12	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	mode	mode	NOUN	_	Number=Sing	_	_	_	_
+14	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+15	élection	élection	NOUN	_	Number=Sing	_	_	_	_
+16-17	du	_	_	_	_	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+18	magistrat	magistrat	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+21	lieu	lieu	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+24	jour	jour	NOUN	_	Number=Sing	_	_	_	_
+25	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 16
+# sent_id = gaule-romaine-1-2-p16-s6
+# text = elle établissait que des prêtres y devaient être présents ;
+1	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	établissait	établir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	que	que	SCONJ	_	_	_	_	_	_
+4-5	des	_	_	_	_	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	prêtres	prêtre	NOUN	_	Number=Plur	_	_	_	_
+7	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+8	devaient	devoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+9	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+10	présents	présent	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+11	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 16
+# sent_id = gaule-romaine-1-2-p16-s7
+# text = la présidence de l’assemblée électorale appartenait au magistrat en charge, et c’était lui qui proclamait l’élu.
+1	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	présidence	présidence	NOUN	_	Number=Sing	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+5	assemblée	assemblée	NOUN	_	Number=Sing	_	_	_	_
+6	électorale	électoral	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+7	appartenait	appartenir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+8-9	au	_	_	_	_	_	_	_	_
+8	à	à	ADP	_	_	_	_	_	_
+9	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	magistrat	magistrat	NOUN	_	Number=Sing	_	_	_	_
+11	en	en	ADP	_	_	_	_	_	_
+12	charge	charge	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	et	et	CCONJ	_	_	_	_	_	_
+15	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+16	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+17	lui	lui	PRON	_	Emph=Yes|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+18	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+19	proclamait	proclamer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+20	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+21	élu	élu	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = gaule-romaine-1-2
+# par = 17
+# sent_id = gaule-romaine-1-2-p17-s1
+# text = César ajoute ce trait qui l’a frappé : la loi ne permettait pas à deux frères d’être magistrats du vivant l’un de l’autre ; elle ne permettait même pas que deux frères siégeassent ensemble au sénat.
+1	César	César	PROPN	_	_	_	_	_	_
+2	ajoute	ajouter	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+4	trait	trait	NOUN	_	Number=Sing	_	_	_	_
+5	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+6	l’	lui	PRON	_	Case=Acc|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+7	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	frappé	frapper	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+9	:	:	PUNCT	_	_	_	_	_	_
+10	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	loi	loi	NOUN	_	Number=Sing	_	_	_	_
+12	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+13	permettait	permettre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+14	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+15	à	à	ADP	_	_	_	_	_	_
+16	deux	deux	NUM	_	_	_	_	_	_
+17	frères	frère	NOUN	_	Number=Plur	_	_	_	_
+18	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+19	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+20	magistrats	magistrat	NOUN	_	Number=Plur	_	_	_	_
+21-22	du	_	_	_	_	_	_	_	_
+21	de	de	ADP	_	_	_	_	_	_
+22	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+23	vivant	vivant	NOUN	_	Number=Sing	_	_	_	_
+24	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+25	un	un	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+26	de	de	ADP	_	_	_	_	_	_
+27	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+28	autre	autre	PRON	_	Number=Sing|Person=3|PronType=Ind	_	_	_	_
+29	;	;	PUNCT	_	_	_	_	_	_
+30	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+31	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+32	permettait	permettre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+33	même	même	ADV	_	_	_	_	_	_
+34	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+35	que	que	SCONJ	_	_	_	_	_	_
+36	deux	deux	NUM	_	_	_	_	_	_
+37	frères	frère	NOUN	_	Number=Plur	_	_	_	_
+38	siégeassent	siégeasser	VERB	_	Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+39	ensemble	ensemble	ADV	_	_	_	_	_	_
+40-41	au	_	_	_	_	_	_	_	_
+40	à	à	ADP	_	_	_	_	_	_
+41	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+42	sénat	sénat	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+43	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 17
+# sent_id = gaule-romaine-1-2-p17-s2
+# text = Ces prescriptions semblent l’indice de la jalousie mutuelle des grandes familles, attentives à ne laisser aucune d’elles l’emporter sur les autres.
+1	Ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+2	prescriptions	prescription	NOUN	_	Number=Plur	_	_	_	_
+3	semblent	sembler	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+5	indice	indice	NOUN	_	Number=Sing	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	jalousie	jalousie	NOUN	_	Number=Sing	_	_	_	_
+9	mutuelle	mutuel	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+10-11	des	_	_	_	_	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	grandes	grand	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+13	familles	famille	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	attentives	attentif	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+16	à	à	ADP	_	_	_	_	_	_
+17	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+18	laisser	laisser	VERB	_	VerbForm=Inf	_	_	_	_
+19	aucune	aucun	PRON	_	Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+20	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+21	elles	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+22	l’	lui	PRON	_	Case=Acc|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+23	emporter	emporter	VERB	_	VerbForm=Inf	_	_	_	_
+24	sur	sur	ADP	_	_	_	_	_	_
+25	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+26	autres	autre	PRON	_	Number=Plur|Person=3|PronType=Ind	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = gaule-romaine-1-2
+# par = 18
+# sent_id = gaule-romaine-1-2-p18-s1
+# text = Une autre règle digne d’attention était que plusieurs de ces peuples, les Éduens par exemple, séparaient nettement la magistrature suprême du commandement de l’armée.
+1	Une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	autre	autre	ADJ	_	Number=Sing	_	_	_	_
+3	règle	règle	NOUN	_	Number=Sing	_	_	_	_
+4	digne	digne	ADJ	_	Number=Sing	_	_	_	_
+5	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+6	attention	attention	NOUN	_	Number=Sing	_	_	_	_
+7	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+8	que	que	SCONJ	_	_	_	_	_	_
+9	plusieurs	plusieurs	PRON	_	Number=Plur|Person=3|PronType=Ind	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+12	peuples	peuple	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+15	Éduens	Éduens	PROPN	_	Number=Plur	_	_	_	_
+16	par	par	ADP	_	ExtPos=ADV	_	_	_	_
+17	exemple	exemple	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	séparaient	séparer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+20	nettement	nettement	ADV	_	_	_	_	_	_
+21	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+22	magistrature	magistrature	NOUN	_	Number=Sing	_	_	_	_
+23	suprême	suprême	ADJ	_	Number=Sing	_	_	_	_
+24-25	du	_	_	_	_	_	_	_	_
+24	de	de	ADP	_	_	_	_	_	_
+25	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+26	commandement	commandement	NOUN	_	Number=Sing	_	_	_	_
+27	de	de	ADP	_	_	_	_	_	_
+28	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+29	armée	armée	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 18
+# sent_id = gaule-romaine-1-2-p18-s2
+# text = Enfin, César rapporte ailleurs une particularité qui nous paraît significative.
+1	Enfin	enfin	ADV	_	_	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	César	César	PROPN	_	_	_	_	_	_
+4	rapporte	rapporter	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	ailleurs	ailleurs	ADV	_	_	_	_	_	_
+6	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	particularité	particularité	NOUN	_	Number=Sing	_	_	_	_
+8	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+9	nous	nous	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+10	paraît	paraître	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	significative	significatif	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 18
+# sent_id = gaule-romaine-1-2-p18-s3
+# text = « Ceux des États qui savent le mieux se gouverner ont établi dans leurs lois que, si un homme a appris des étrangers quelque chose qui intéresse le bien public, il doit le faire savoir au magistrat, mais n’en donner connaissance à aucune autre personne.
+1	«	«	PUNCT	_	_	_	_	_	_
+2	Ceux	celui	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Dem	_	_	_	_
+3-4	des	_	_	_	_	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	États	état	NOUN	_	Number=Plur	_	_	_	_
+6	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+7	savent	savoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	mieux	mieux	ADV	_	_	_	_	_	_
+10	se	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+11	gouverner	gouverner	VERB	_	VerbForm=Inf	_	_	_	_
+12	ont	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+13	établi	établir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+14	dans	dans	ADP	_	_	_	_	_	_
+15	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+16	lois	loi	NOUN	_	Number=Plur	_	_	_	_
+17	que	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	si	si	SCONJ	_	_	_	_	_	_
+20	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+21	homme	homme	NOUN	_	Number=Sing	_	_	_	_
+22	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+23	appris	apprendre	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+24-25	des	_	_	_	_	_	_	_	_
+24	de	de	ADP	_	_	_	_	_	_
+25	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+26	étrangers	étranger	NOUN	_	Number=Plur	_	_	_	_
+27	quelque	quelque	DET	_	ExtPos=PRON|Number=Sing|PronType=Ind	_	_	_	_
+28	chose	chose	NOUN	_	Number=Sing	_	_	_	_
+29	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+30	intéresse	intéresser	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+31	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+32	bien	bien	NOUN	_	Number=Sing	_	_	_	_
+33	public	public	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+34	,	,	PUNCT	_	_	_	_	_	_
+35	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+36	doit	devoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+37	le	lui	PRON	_	Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+38	faire	faire	AUX	_	VerbForm=Inf	_	_	_	_
+39	savoir	savoir	VERB	_	VerbForm=Inf	_	_	_	_
+40-41	au	_	_	_	_	_	_	_	_
+40	à	à	ADP	_	_	_	_	_	_
+41	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+42	magistrat	magistrat	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+43	,	,	PUNCT	_	_	_	_	_	_
+44	mais	mais	CCONJ	_	_	_	_	_	_
+45	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+46	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+47	donner	donner	VERB	_	VerbForm=Inf	_	_	_	_
+48	connaissance	connaissance	NOUN	_	Number=Sing	_	_	_	_
+49	à	à	ADP	_	_	_	_	_	_
+50	aucune	aucun	DET	_	Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+51	autre	autre	ADJ	_	Number=Sing	_	_	_	_
+52	personne	personne	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+53	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 18
+# sent_id = gaule-romaine-1-2-p18-s4
+# text = Les magistrats cachent les faits ou les exposent au public suivant ce qu’ils jugent utile.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	magistrats	magistrat	NOUN	_	Number=Plur	_	_	_	_
+3	cachent	cacher	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	faits	fait	NOUN	_	Number=Plur	_	_	_	_
+6	ou	ou	CCONJ	_	_	_	_	_	_
+7	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+8	exposent	exposer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9-10	au	_	_	_	_	_	_	_	_
+9	à	à	ADP	_	_	_	_	_	_
+10	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+11	public	public	NOUN	_	Number=Sing	_	_	_	_
+12	suivant	suivant	ADP	_	_	_	_	_	_
+13	ce	ce	PRON	_	Gender=Masc|Person=3|PronType=Dem	_	_	_	_
+14	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+15	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+16	jugent	juger	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	utile	utile	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 18
+# sent_id = gaule-romaine-1-2-p18-s5
+# text = Il n’est permis de parler des affaires publiques qu’en conseil.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+3	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	permis	permettre	VERB	_	Gender=Masc|VerbForm=Part|Voice=Pass	_	_	_	_
+5	de	de	ADP	_	_	_	_	_	_
+6	parler	parler	VERB	_	VerbForm=Inf	_	_	_	_
+7-8	des	_	_	_	_	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	affaires	affaire	NOUN	_	Number=Plur	_	_	_	_
+10	publiques	public	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+11	qu’	que	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+12	en	en	ADP	_	_	_	_	_	_
+13	conseil	conseil	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 18
+# sent_id = gaule-romaine-1-2-p18-s6
+# text = »
+1	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = gaule-romaine-1-2
+# par = 19
+# sent_id = gaule-romaine-1-2-p19-s1
+# text = La lecture du livre de César montre assez que ces règles si précises et si bien conçues n’étaient guère observées.
+1	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	lecture	lecture	NOUN	_	Number=Sing	_	_	_	_
+3-4	du	_	_	_	_	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	livre	livre	NOUN	_	Number=Sing	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	César	César	PROPN	_	_	_	_	_	_
+8	montre	montrer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	assez	assez	ADV	_	_	_	_	_	_
+10	que	que	SCONJ	_	_	_	_	_	_
+11	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+12	règles	règle	NOUN	_	Number=Plur	_	_	_	_
+13	si	si	ADV	_	_	_	_	_	_
+14	précises	précis	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+15	et	et	CCONJ	_	_	_	_	_	_
+16	si	si	ADV	_	_	_	_	_	_
+17	bien	bien	ADV	_	_	_	_	_	_
+18	conçues	conçu	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+19	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+20	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+21	guère	guère	ADV	_	_	_	_	_	_
+22	observées	observer	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = gaule-romaine-1-2
+# par = 20
+# sent_id = gaule-romaine-1-2-p20-s1
+# text = Mais nous devions les citer pour montrer que les Gaulois, même en matière de gouvernement, n’étaient plus une société primitive.
+1	Mais	mais	CCONJ	_	_	_	_	_	_
+2	nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+3	devions	devoir	VERB	_	Mood=Cnd|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+5	citer	citer	VERB	_	VerbForm=Inf	_	_	_	_
+6	pour	pour	ADP	_	_	_	_	_	_
+7	montrer	montrer	VERB	_	VerbForm=Inf	_	_	_	_
+8	que	que	SCONJ	_	_	_	_	_	_
+9	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	Gaulois	Gaulois	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	même	même	ADV	_	_	_	_	_	_
+13	en	en	ADP	_	_	_	_	_	_
+14	matière	matière	NOUN	_	Number=Sing	_	_	_	_
+15	de	de	ADP	_	_	_	_	_	_
+16	gouvernement	gouvernement	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+19	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+20	plus	plus	ADV	_	Polarity=Neg	_	_	_	_
+21	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+22	société	société	NOUN	_	Number=Sing	_	_	_	_
+23	primitive	primitif	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = gaule-romaine-1-2
+# par = 21
+# sent_id = gaule-romaine-1-2-p21-s1
+# text = Ils connaissaient les impôts publics.
+1	Ils	eux	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	connaissaient	connaître	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+4	impôts	impôt	NOUN	_	Number=Plur	_	_	_	_
+5	publics	public	ADJ	_	Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+6	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 21
+# sent_id = gaule-romaine-1-2-p21-s2
+# text = César ne les définit pas.
+1	César	César	PROPN	_	_	_	_	_	_
+2	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+3	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+4	définit	définir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	pas	pas	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+6	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 21
+# sent_id = gaule-romaine-1-2-p21-s3
+# text = Il laisse voir seulement qu’ils étaient de deux sortes.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	laisse	laisser	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	voir	voir	VERB	_	VerbForm=Inf	_	_	_	_
+4	seulement	seulement	ADV	_	_	_	_	_	_
+5	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+6	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+7	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	deux	deux	NUM	_	_	_	_	_	_
+10	sortes	sorte	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 21
+# sent_id = gaule-romaine-1-2-p21-s4
+# text = Il y avait des impôts directs ;
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+3	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4-5	des	_	_	_	_	_	_	_	_
+4	de	de	ADP	_	ExtPos=DET	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	impôts	impôt	NOUN	_	Number=Plur	_	_	_	_
+7	directs	direct	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+8	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 21
+# sent_id = gaule-romaine-1-2-p21-s5
+# text = il les appelle tributa, et donne à penser qu’ils étaient déjà excessifs ;
+1	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+3	appelle	appeler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	tributa	tributa	NOUN	_	_	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	et	et	CCONJ	_	_	_	_	_	_
+7	donne	donner	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	à	à	ADP	_	_	_	_	_	_
+9	penser	penser	VERB	_	VerbForm=Inf	_	_	_	_
+10	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+11	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+12	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+13	déjà	déjà	ADV	_	_	_	_	_	_
+14	excessifs	excessif	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+15	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 21
+# sent_id = gaule-romaine-1-2-p21-s6
+# text = tous les hommes libres y étaient soumis, à l’exception des druides.
+1	tous	tout	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+2	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+4	libres	libre	ADJ	_	Number=Plur	_	_	_	_
+5	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+6	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+7	soumis	soumettre	VERB	_	Gender=Masc|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	à	à	ADP	_	_	_	_	_	_
+10	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+11	exception	exception	NOUN	_	Number=Sing	_	_	_	_
+12-13	des	_	_	_	_	_	_	_	_
+12	de	de	ADP	_	_	_	_	_	_
+13	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+14	druides	druide	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 21
+# sent_id = gaule-romaine-1-2-p21-s7
+# text = Il y avait en même temps des impôts indirects ;
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+3	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	en	en	ADP	_	_	_	_	_	_
+5	même	même	ADJ	_	Number=Sing	_	_	_	_
+6	temps	temps	NOUN	_	_	_	_	_	_
+7-8	des	_	_	_	_	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	impôts	impôt	NOUN	_	Number=Plur	_	_	_	_
+10	indirects	indirect	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+11	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 21
+# sent_id = gaule-romaine-1-2-p21-s8
+# text = César les appelle portoria et vectigalia, et il n’est pas douteux qu’il n’entende par ces mots des droits de douane ou des droits sur les transports.
+1	César	César	PROPN	_	_	_	_	_	_
+2	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+3	appelle	appeler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	portoria	portoria	X	_	_	_	_	_	_
+5	et	et	CCONJ	_	_	_	_	_	_
+6	vectigalia	vectigalia	X	_	_	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	et	et	CCONJ	_	_	_	_	_	_
+9	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+10	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+11	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+13	douteux	douteux	ADJ	_	Gender=Masc	_	_	_	_
+14	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+15	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+16	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+17	entende	entender	VERB	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+18	par	par	ADP	_	_	_	_	_	_
+19	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+20	mots	mot	NOUN	_	Number=Plur	_	_	_	_
+21-22	des	_	_	_	_	_	_	_	_
+21	de	de	ADP	_	_	_	_	_	_
+22	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+23	droits	droit	NOUN	_	Number=Plur	_	_	_	_
+24	de	de	ADP	_	_	_	_	_	_
+25	douane	douane	NOUN	_	Number=Sing	_	_	_	_
+26	ou	ou	CCONJ	_	_	_	_	_	_
+27-28	des	_	_	_	_	_	_	_	_
+27	de	de	ADP	_	_	_	_	_	_
+28	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+29	droits	droit	NOUN	_	Number=Plur	_	_	_	_
+30	sur	sur	ADP	_	_	_	_	_	_
+31	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+32	transports	transport	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+33	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 21
+# sent_id = gaule-romaine-1-2-p21-s9
+# text = Ces impôts étaient affermés à des particuliers qui, moyennant une somme convenue qu’ils payaient à l’État, les percevaient à leur profit et s’enrichissaient.
+1	Ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+2	impôts	impôt	NOUN	_	Number=Plur	_	_	_	_
+3	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	affermés	affermer	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+5	à	à	ADP	_	_	_	_	_	_
+6-7	des	_	_	_	_	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+8	particuliers	particulier	NOUN	_	Number=Plur	_	_	_	_
+9	qui	qui	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	moyennant	moyennant	ADP	_	_	_	_	_	_
+12	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	somme	somme	NOUN	_	Number=Sing	_	_	_	_
+14	convenue	convenir	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+15	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+16	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+17	payaient	payer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+18	à	à	ADP	_	_	_	_	_	_
+19	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+20	État	État	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+23	percevaient	percevoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+24	à	à	ADP	_	_	_	_	_	_
+25	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+26	profit	profit	NOUN	_	Number=Sing	_	_	_	_
+27	et	et	CCONJ	_	_	_	_	_	_
+28	s’	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+29	enrichissaient	enrichir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 21
+# sent_id = gaule-romaine-1-2-p21-s10
+# text = Le système des fermes, qui a duré à travers tous les régimes jusqu’en 1789, était déjà pratiqué chez les Gaulois.
+1	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	système	système	NOUN	_	Number=Sing	_	_	_	_
+3-4	des	_	_	_	_	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	fermes	ferme	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+8	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	duré	durer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+10	à	à	ADP	_	ExtPos=ADP	_	_	_	_
+11	travers	travers	NOUN	_	_	_	_	_	_
+12	tous	tout	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+13	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+14	régimes	régime	NOUN	_	Number=Plur	_	_	_	_
+15	jusqu’	jusque	ADP	_	_	_	_	_	SpaceAfter=No
+16	en	en	ADP	_	_	_	_	_	_
+17	1789	1789	NUM	_	_	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+20	déjà	déjà	ADV	_	_	_	_	_	_
+21	pratiqué	pratiquer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+22	chez	chez	ADP	_	_	_	_	_	_
+23	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+24	Gaulois	Gaulois	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = gaule-romaine-1-2
+# par = 22
+# sent_id = gaule-romaine-1-2-p22-s1
+# text = Le service militaire était dû à l’État par tous les hommes libres.
+1	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	service	service	NOUN	_	Number=Sing	_	_	_	_
+3	militaire	militaire	ADJ	_	Number=Sing	_	_	_	_
+4	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	dû	devoir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+6	à	à	ADP	_	_	_	_	_	_
+7	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+8	État	État	NOUN	_	Number=Sing	_	_	_	_
+9	par	par	ADP	_	_	_	_	_	_
+10	tous	tout	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+11	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+13	libres	libre	ADJ	_	Number=Plur	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 22
+# sent_id = gaule-romaine-1-2-p22-s2
+# text = Suivant César, les druides seuls en étaient exempts.
+1	Suivant	suivre	VERB	_	VerbForm=Part	_	_	_	_
+2	César	César	PROPN	_	_	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	druides	druide	NOUN	_	Number=Plur	_	_	_	_
+6	seuls	seul	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+7	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+8	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+9	exempts	exempt	ADJ	_	Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = gaule-romaine-1-2
+# par = 23
+# sent_id = gaule-romaine-1-2-p23-s1
+# text = Le jour où le magistrat suprême ordonnait la levée en masse, c’est-à-dire « la réunion générale en armes », tous les hommes en âge de combattre devaient se rendre au lieu indiqué.
+1	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	jour	jour	NOUN	_	Number=Sing	_	_	_	_
+3	où	où	PRON	_	PronType=Rel	_	_	_	_
+4	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	magistrat	magistrat	NOUN	_	Number=Sing	_	_	_	_
+6	suprême	suprême	ADJ	_	Number=Sing	_	_	_	_
+7	ordonnait	ordonner	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+8	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	levée	levée	NOUN	_	Number=Sing	_	_	_	_
+10	en	en	ADP	_	_	_	_	_	_
+11	masse	masse	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	c’est-à-dire	c'est-à-dire	CCONJ	_	_	_	_	_	_
+14	«	«	PUNCT	_	_	_	_	_	_
+15	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+16	réunion	réunion	NOUN	_	Number=Sing	_	_	_	_
+17	générale	général	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+18	en	en	ADP	_	_	_	_	_	_
+19	armes	arme	NOUN	_	Number=Plur	_	_	_	_
+20	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	tous	tout	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+23	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+24	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+25	en	en	ADP	_	_	_	_	_	_
+26	âge	âge	NOUN	_	Number=Sing	_	_	_	_
+27	de	de	ADP	_	_	_	_	_	_
+28	combattre	combattre	VERB	_	VerbForm=Inf	_	_	_	_
+29	devaient	devoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+30	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+31	rendre	rendre	VERB	_	VerbForm=Inf	_	_	_	_
+32-33	au	_	_	_	_	_	_	_	_
+32	à	à	ADP	_	_	_	_	_	_
+33	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+34	lieu	lieu	NOUN	_	Number=Sing	_	_	_	_
+35	indiqué	indiquer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+36	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 23
+# sent_id = gaule-romaine-1-2-p23-s2
+# text = Le dernier arrivé était ou pouvait être mis à mort.
+1	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	dernier	dernier	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+3	arrivé	arriver	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+4	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	ou	ou	CCONJ	_	_	_	_	_	_
+6	pouvait	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+7	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+8	mis	mettre	VERB	_	Gender=Masc|VerbForm=Part|Voice=Pass	_	_	_	_
+9	à	à	ADP	_	_	_	_	_	_
+10	mort	mort	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = gaule-romaine-1-2
+# par = 24
+# sent_id = gaule-romaine-1-2-p24-s1
+# text = L’État exerçait-il un droit de justice sur ses membres ?
+1	L’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+2	État	État	NOUN	_	Number=Sing	_	_	_	_
+3	exerçait	exercer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+4	-il	lui	PRON	_	Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+5	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	justice	justice	NOUN	_	Number=Sing	_	_	_	_
+9	sur	sur	ADP	_	_	_	_	_	_
+10	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+11	membres	membre	NOUN	_	Number=Plur	_	_	_	_
+12	?	?	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 24
+# sent_id = gaule-romaine-1-2-p24-s2
+# text = On en a douté.
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+3	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	douté	douter	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 24
+# sent_id = gaule-romaine-1-2-p24-s3
+# text = D’une part, on ne peut nier que l’État n’eût le droit de punir les crimes commis contre lui-même.
+1	D’	de	ADP	_	_	_	_	_	SpaceAfter=No
+2	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+3	part	part	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+6	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+7	peut	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	nier	nier	VERB	_	VerbForm=Inf	_	_	_	_
+9	que	que	SCONJ	_	_	_	_	_	_
+10	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+11	État	État	NOUN	_	Number=Sing	_	_	_	_
+12	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+13	eût	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+14	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+15	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	punir	punir	VERB	_	VerbForm=Inf	_	_	_	_
+18	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+19	crimes	crime	NOUN	_	Number=Plur	_	_	_	_
+20	commis	commettre	VERB	_	Gender=Masc|VerbForm=Part|Voice=Pass	_	_	_	_
+21	contre	contre	ADP	_	_	_	_	_	_
+22	lui-même	lui-même	PRON	_	Emph=Yes|Gender=Masc|Number=Sing|Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 24
+# sent_id = gaule-romaine-1-2-p24-s4
+# text = Ainsi, Orgétorix ayant voulu changer la constitution pour se faire roi, nous voyons l’État helvète se constituer en tribunal et se préparer à frapper de mort, par le supplice du feu, l’accusé.
+1	Ainsi	ainsi	ADV	_	_	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	Orgétorix	Orgétorix	PROPN	_	_	_	_	_	_
+4	ayant	avoir	AUX	_	VerbForm=Part	_	_	_	_
+5	voulu	vouloir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+6	changer	changer	VERB	_	VerbForm=Inf	_	_	_	_
+7	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	constitution	constitution	NOUN	_	Number=Sing	_	_	_	_
+9	pour	pour	ADP	_	_	_	_	_	_
+10	se	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+11	faire	faire	VERB	_	VerbForm=Inf	_	_	_	_
+12	roi	roi	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+15	voyons	voir	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+16	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+17	État	État	NOUN	_	Number=Sing	_	_	_	_
+18	helvète	helvète	ADJ	_	Number=Sing	_	_	_	_
+19	se	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+20	constituer	constituer	VERB	_	VerbForm=Inf	_	_	_	_
+21	en	en	ADP	_	_	_	_	_	_
+22	tribunal	tribunal	NOUN	_	Number=Sing	_	_	_	_
+23	et	et	CCONJ	_	_	_	_	_	_
+24	se	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+25	préparer	préparer	VERB	_	VerbForm=Inf	_	_	_	_
+26	à	à	ADP	_	_	_	_	_	_
+27	frapper	frapper	VERB	_	VerbForm=Inf	_	_	_	_
+28	de	de	ADP	_	_	_	_	_	_
+29	mort	mort	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	_	_	_	_	_	_
+31	par	par	ADP	_	_	_	_	_	_
+32	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+33	supplice	supplice	NOUN	_	Number=Sing	_	_	_	_
+34-35	du	_	_	_	_	_	_	_	_
+34	de	de	ADP	_	_	_	_	_	_
+35	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+36	feu	feu	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+37	,	,	PUNCT	_	_	_	_	_	_
+38	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+39	accusé	accusé	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+40	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 24
+# sent_id = gaule-romaine-1-2-p24-s5
+# text = De même, un chef des Trévires prononce une sentence de confiscation contre un personnage qui s’est allié aux Romains.
+1	De	de	ADP	_	ExtPos=ADV	_	_	_	_
+2	même	même	ADV	_	_	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	chef	chef	NOUN	_	Number=Sing	_	_	_	_
+6-7	des	_	_	_	_	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+8	Trévires	Trévires	PROPN	_	Number=Plur	_	_	_	_
+9	prononce	prononcer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	sentence	sentence	NOUN	_	Number=Sing	_	_	_	_
+12	de	de	ADP	_	_	_	_	_	_
+13	confiscation	confiscation	NOUN	_	Number=Sing	_	_	_	_
+14	contre	contre	ADP	_	_	_	_	_	_
+15	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+16	personnage	personnage	NOUN	_	Number=Sing	_	_	_	_
+17	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+18	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+19	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+20	allié	allier	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+21-22	aux	_	_	_	_	_	_	_	_
+21	à	à	ADP	_	_	_	_	_	_
+22	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+23	Romains	romain	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = gaule-romaine-1-2
+# par = 25
+# sent_id = gaule-romaine-1-2-p25-s1
+# text = Mais dans ces deux cas il s’agit visiblement de crimes contre l’État : l’État poursuit et condamne.
+1	Mais	mais	CCONJ	_	_	_	_	_	_
+2	dans	dans	ADP	_	_	_	_	_	_
+3	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+4	deux	deux	NUM	_	_	_	_	_	_
+5	cas	cas	NOUN	_	_	_	_	_	_
+6	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+7	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+8	agit	agir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	visiblement	visiblement	ADV	_	_	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	crimes	crime	NOUN	_	Number=Plur	_	_	_	_
+12	contre	contre	ADP	_	_	_	_	_	_
+13	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+14	État	État	NOUN	_	Number=Sing	_	_	_	_
+15	:	:	PUNCT	_	_	_	_	_	_
+16	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+17	État	État	NOUN	_	Number=Sing	_	_	_	_
+18	poursuit	poursuivre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+19	et	et	CCONJ	_	_	_	_	_	_
+20	condamne	condamner	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 25
+# sent_id = gaule-romaine-1-2-p25-s2
+# text = Le point difficile est de savoir si, dans les crimes qui n’atteignaient que des particuliers, ou dans les procès civils que ceux-ci avaient entre eux, l’État se présentait comme juge, ainsi que cela a lieu dans les sociétés modernes.
+1	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	point	point	NOUN	_	Number=Sing	_	_	_	_
+3	difficile	difficile	ADJ	_	Number=Sing	_	_	_	_
+4	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	de	de	ADP	_	_	_	_	_	_
+6	savoir	savoir	VERB	_	VerbForm=Inf	_	_	_	_
+7	si	si	SCONJ	_	_	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	dans	dans	ADP	_	_	_	_	_	_
+10	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	crimes	crime	NOUN	_	Number=Plur	_	_	_	_
+12	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+13	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+14	atteignaient	atteindre	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+15	que	que	ADV	_	Polarity=Neg	_	_	_	_
+16-17	des	_	_	_	_	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+18	particuliers	particulier	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	ou	ou	CCONJ	_	_	_	_	_	_
+21	dans	dans	ADP	_	_	_	_	_	_
+22	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+23	procès	procès	NOUN	_	_	_	_	_	_
+24	civils	civil	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+25	que	que	PRON	_	PronType=Rel	_	_	_	_
+26	ceux-ci	celui-ci	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Dem	_	_	_	_
+27	avaient	avoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+28	entre	entre	ADP	_	_	_	_	_	_
+29	eux	eux	PRON	_	Emph=Yes|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	_	_	_	_	_	_
+31	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+32	État	État	NOUN	_	Number=Sing	_	_	_	_
+33	se	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+34	présentait	présenter	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+35	comme	comme	ADP	_	_	_	_	_	_
+36	juge	juge	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+37	,	,	PUNCT	_	_	_	_	_	_
+38	ainsi	ainsi	ADV	_	ExtPos=CCONJ	_	_	_	_
+39	que	que	SCONJ	_	_	_	_	_	_
+40	cela	cela	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+41	a	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+42	lieu	lieu	NOUN	_	Number=Sing	_	_	_	_
+43	dans	dans	ADP	_	_	_	_	_	_
+44	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+45	sociétés	société	NOUN	_	Number=Plur	_	_	_	_
+46	modernes	moderne	ADJ	_	Number=Plur	_	_	_	SpaceAfter=No
+47	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = gaule-romaine-1-2
+# par = 26
+# sent_id = gaule-romaine-1-2-p26-s1
+# text = Ce problème est difficile à résoudre.
+1	Ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+2	problème	problème	NOUN	_	Number=Sing	_	_	_	_
+3	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	difficile	difficile	ADJ	_	Number=Sing	_	_	_	_
+5	à	à	ADP	_	_	_	_	_	_
+6	résoudre	résoudre	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+7	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 26
+# sent_id = gaule-romaine-1-2-p26-s2
+# text = César dit, en effet, dans le passage où il parle des druides, qu’ils jugeaient les procès et même les crimes entre particuliers.
+1	César	César	PROPN	_	_	_	_	_	_
+2	dit	dire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	en	en	ADP	_	ExtPos=ADV	_	_	_	_
+5	effet	effet	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	dans	dans	ADP	_	_	_	_	_	_
+8	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	passage	passage	NOUN	_	Number=Sing	_	_	_	_
+10	où	où	PRON	_	PronType=Rel	_	_	_	_
+11	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+12	parle	parler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+13-14	des	_	_	_	_	_	_	_	_
+13	de	de	ADP	_	_	_	_	_	_
+14	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+15	druides	druide	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+18	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+19	jugeaient	juger	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+20	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+21	procès	procès	NOUN	_	_	_	_	_	_
+22	et	et	CCONJ	_	_	_	_	_	_
+23	même	même	ADV	_	_	_	_	_	_
+24	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+25	crimes	crime	NOUN	_	Number=Plur	_	_	_	_
+26	entre	entre	ADP	_	_	_	_	_	_
+27	particuliers	particulier	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+28	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 26
+# sent_id = gaule-romaine-1-2-p26-s3
+# text = On a conclu de là qu’il n’existait pas d’autres tribunaux que ceux des druides.
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	conclu	conclure	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	là	là	ADV	_	_	_	_	_	_
+6	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+7	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+8	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+9	existait	exister	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+10	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+11	d’	un	DET	_	Definite=Ind|Number=Plur|PronType=Art	_	_	_	SpaceAfter=No
+12	autres	autre	ADJ	_	Number=Plur	_	_	_	_
+13	tribunaux	tribunal	NOUN	_	Number=Plur	_	_	_	_
+14	que	que	SCONJ	_	_	_	_	_	_
+15	ceux	celui	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Dem	_	_	_	_
+16-17	des	_	_	_	_	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+18	druides	druide	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 26
+# sent_id = gaule-romaine-1-2-p26-s4
+# text = Mais si l’on examine de près le passage de César, on y remarque deux choses.
+1	Mais	mais	CCONJ	_	_	_	_	_	_
+2	si	si	SCONJ	_	_	_	_	_	_
+3	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+4	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+5	examine	examiner	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	près	près	ADV	_	_	_	_	_	_
+8	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	passage	passage	NOUN	_	Number=Sing	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	César	César	PROPN	_	_	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+14	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+15	remarque	remarquer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+16	deux	deux	NUM	_	_	_	_	_	_
+17	choses	chose	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 26
+# sent_id = gaule-romaine-1-2-p26-s5
+# text = En premier lieu César écrit le mot « presque », fere, qui n’est pas à négliger : « Ils jugent, dit-il, presque tous les débats.
+1	En	en	ADP	_	_	_	_	_	_
+2	premier	premier	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+3	lieu	lieu	NOUN	_	Number=Sing	_	_	_	_
+4	César	César	PROPN	_	_	_	_	_	_
+5	écrit	écrire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	mot	mot	NOUN	_	Number=Sing	_	_	_	_
+8	«	«	PUNCT	_	_	_	_	_	_
+9	presque	presque	ADV	_	_	_	_	_	_
+10	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	fere	fere	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+15	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+16	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+18	à	à	ADP	_	_	_	_	_	_
+19	négliger	négliger	VERB	_	VerbForm=Inf	_	_	_	_
+20	:	:	PUNCT	_	_	_	_	_	_
+21	«	«	PUNCT	_	_	_	_	_	_
+22	Ils	eux	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+23	jugent	juger	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	_	_	_	_	_	_
+25	dit-il	dit-ilr	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	_	_	_	_	_	_
+27	presque	presque	ADV	_	_	_	_	_	_
+28	tous	tout	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+29	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+30	débats	débat	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+31	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 26
+# sent_id = gaule-romaine-1-2-p26-s6
+# text = »
+1	»	»	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 26
+# sent_id = gaule-romaine-1-2-p26-s7
+# text = En second lieu, il ne dit pas que cette juridiction des druides fût obligatoire, et la manière dont il s’exprime fait plutôt penser que c’était volontairement que la plupart des hommes se présentaient devant eux.
+1	En	en	ADP	_	_	_	_	_	_
+2	second	second	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+3	lieu	lieu	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+6	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+7	dit	dire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+9	que	que	SCONJ	_	_	_	_	_	_
+10	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+11	juridiction	juridiction	NOUN	_	Number=Sing	_	_	_	_
+12-13	des	_	_	_	_	_	_	_	_
+12	de	de	ADP	_	_	_	_	_	_
+13	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+14	druides	druide	NOUN	_	Number=Plur	_	_	_	_
+15	fût	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+16	obligatoire	obligatoire	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	et	et	CCONJ	_	_	_	_	_	_
+19	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+20	manière	manière	NOUN	_	Number=Sing	_	_	_	_
+21	dont	dont	PRON	_	PronType=Rel	_	_	_	_
+22	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+23	s’	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+24	exprime	exprimer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+25	fait	faire	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+26	plutôt	plutôt	ADV	_	_	_	_	_	_
+27	penser	penser	VERB	_	VerbForm=Inf	_	_	_	_
+28	que	que	SCONJ	_	_	_	_	_	_
+29	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+30	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+31	volontairement	volontairement	ADV	_	_	_	_	_	_
+32	que	que	SCONJ	_	_	_	_	_	_
+33	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+34	plupart	plupart	NOUN	_	Number=Sing	_	_	_	_
+35-36	des	_	_	_	_	_	_	_	_
+35	de	de	ADP	_	_	_	_	_	_
+36	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+37	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+38	se	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+39	présentaient	présenter	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+40	devant	devant	ADP	_	_	_	_	_	_
+41	eux	eux	PRON	_	Emph=Yes|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+42	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = gaule-romaine-1-2
+# par = 27
+# sent_id = gaule-romaine-1-2-p27-s1
+# text = Un détail qui n’a pas été assez remarqué est que les druides n’avaient pas le droit de coercition, et ne citaient pas à comparaître devant eux ;
+1	Un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	détail	détail	NOUN	_	Number=Sing	_	_	_	_
+3	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+4	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+5	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+7	été	être	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+8	assez	assez	ADV	_	_	_	_	_	_
+9	remarqué	remarquer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+10	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	que	que	SCONJ	_	_	_	_	_	_
+12	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+13	druides	druide	NOUN	_	Number=Plur	_	_	_	_
+14	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+15	avaient	avoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+16	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+17	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+18	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+19	de	de	ADP	_	_	_	_	_	_
+20	coercition	coercition	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	et	et	CCONJ	_	_	_	_	_	_
+23	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+24	citaient	citer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+25	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+26	à	à	ADP	_	_	_	_	_	_
+27	comparaître	comparaître	VERB	_	VerbForm=Inf	_	_	_	_
+28	devant	devant	ADP	_	_	_	_	_	_
+29	eux	eux	PRON	_	Emph=Yes|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+30	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 27
+# sent_id = gaule-romaine-1-2-p27-s2
+# text = c’étaient les justiciables qui d’eux-mêmes allaient à eux.
+1	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+2	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+4	justiciables	justiciable	NOUN	_	Number=Plur	_	_	_	_
+5	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+6	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+7	eux-mêmes	eux-mêmes	PRON	_	Emph=Yes|Gender=Masc|Number=Plur|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+8	allaient	aller	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+9	à	à	ADP	_	_	_	_	_	_
+10	eux	eux	PRON	_	Emph=Yes|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 27
+# sent_id = gaule-romaine-1-2-p27-s3
+# text = César remarque même, comme une preuve du grand respect des hommes, que « tous obéissaient à leurs jugements ».
+1	César	César	PROPN	_	_	_	_	_	_
+2	remarque	remarquer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	même	même	ADV	_	_	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	comme	comme	ADP	_	_	_	_	_	_
+6	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	preuve	preuve	NOUN	_	Number=Sing	_	_	_	_
+8-9	du	_	_	_	_	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	grand	grand	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+11	respect	respect	NOUN	_	Number=Sing	_	_	_	_
+12-13	des	_	_	_	_	_	_	_	_
+12	de	de	ADP	_	_	_	_	_	_
+13	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+14	hommes	homme	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	que	que	SCONJ	_	_	_	_	_	_
+17	«	«	PUNCT	_	_	_	_	_	_
+18	tous	tout	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Ind	_	_	_	_
+19	obéissaient	obéir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+20	à	à	ADP	_	_	_	_	_	_
+21	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+22	jugements	jugement	NOUN	_	Number=Plur	_	_	_	_
+23	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 27
+# sent_id = gaule-romaine-1-2-p27-s4
+# text = Ce n’est pas ainsi qu’on a l’habitude de parler d’une juridiction obligatoire.
+1	Ce	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+2	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+3	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+5	ainsi	ainsi	ADV	_	_	_	_	_	_
+6	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+7	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+8	a	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+10	habitude	habitude	NOUN	_	Number=Sing	_	_	_	_
+11	de	de	ADP	_	_	_	_	_	_
+12	parler	parler	VERB	_	VerbForm=Inf	_	_	_	_
+13	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+14	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+15	juridiction	juridiction	NOUN	_	Number=Sing	_	_	_	_
+16	obligatoire	obligatoire	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 27
+# sent_id = gaule-romaine-1-2-p27-s5
+# text = Ajoutons enfin que, si quelqu’un refusait de se soumettre à leur sentence, ils n’avaient pas le droit de le saisir et de lui imposer la peine, et ne pouvaient que lui interdire les actes religieux.
+1	Ajoutons	ajouter	VERB	_	Mood=Imp|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+2	enfin	enfin	ADV	_	_	_	_	_	_
+3	que	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	si	si	SCONJ	_	_	_	_	_	_
+6	quelqu’un	quelqu'un	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+7	refusait	refuser	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	se	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+10	soumettre	soumettre	VERB	_	VerbForm=Inf	_	_	_	_
+11	à	à	ADP	_	_	_	_	_	_
+12	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+13	sentence	sentence	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+16	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+17	avaient	avoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+18	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+19	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+20	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+21	de	de	ADP	_	_	_	_	_	_
+22	le	lui	PRON	_	Case=Acc|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+23	saisir	saisir	VERB	_	VerbForm=Inf	_	_	_	_
+24	et	et	CCONJ	_	_	_	_	_	_
+25	de	de	ADP	_	_	_	_	_	_
+26	lui	lui	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+27	imposer	imposer	VERB	_	VerbForm=Inf	_	_	_	_
+28	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+29	peine	peine	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	_	_	_	_	_	_
+31	et	et	CCONJ	_	_	_	_	_	_
+32	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+33	pouvaient	pouvoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+34	que	que	ADV	_	Polarity=Neg	_	_	_	_
+35	lui	lui	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+36	interdire	interdire	VERB	_	VerbForm=Inf	_	_	_	_
+37	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+38	actes	acte	NOUN	_	Number=Plur	_	_	_	_
+39	religieux	religieux	ADJ	_	Gender=Masc	_	_	_	SpaceAfter=No
+40	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = gaule-romaine-1-2
+# par = 28
+# sent_id = gaule-romaine-1-2-p28-s1
+# text = Il y a d’ailleurs dans le même chapitre de César un mot auquel il faut faire attention : « Si un homme, après s’être présenté à leur tribunal, refuse de s’en tenir à leur arrêt, ils le frappent de l’interdit ; et dès lors, si cet homme demande justice, justice lui est refusée.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+3	a	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	d’	de	ADP	_	ExtPos=ADV	_	_	_	SpaceAfter=No
+5	ailleurs	ailleurs	ADV	_	_	_	_	_	_
+6	dans	dans	ADP	_	_	_	_	_	_
+7	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	même	même	ADJ	_	Number=Sing	_	_	_	_
+9	chapitre	chapitre	NOUN	_	Number=Sing	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	César	César	PROPN	_	_	_	_	_	_
+12	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	mot	mot	NOUN	_	Number=Sing	_	_	_	_
+14-15	auquel	_	_	_	_	_	_	_	_
+14	à	à	ADP	_	_	_	_	_	_
+15	lequel	lequel	PRON	_	Gender=Masc|Number=Sing|PronType=Rel	_	_	_	_
+16	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+17	faut	falloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+18	faire	faire	VERB	_	VerbForm=Inf	_	_	_	_
+19	attention	attention	NOUN	_	Number=Sing	_	_	_	_
+20	:	:	PUNCT	_	_	_	_	_	_
+21	«	«	PUNCT	_	_	_	_	_	_
+22	Si	si	SCONJ	_	_	_	_	_	_
+23	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+24	homme	homme	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	après	après	ADP	_	_	_	_	_	_
+27	s’	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+28	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+29	présenté	présenter	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+30	à	à	ADP	_	_	_	_	_	_
+31	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+32	tribunal	tribunal	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+33	,	,	PUNCT	_	_	_	_	_	_
+34	refuse	refuser	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+35	de	de	ADP	_	_	_	_	_	_
+36	s’	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+37	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+38	tenir	tenir	VERB	_	VerbForm=Inf	_	_	_	_
+39	à	à	ADP	_	_	_	_	_	_
+40	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+41	arrêt	arrêt	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+42	,	,	PUNCT	_	_	_	_	_	_
+43	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+44	le	lui	PRON	_	Case=Acc|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+45	frappent	frapper	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+46	de	de	ADP	_	_	_	_	_	_
+47	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+48	interdit	interdit	NOUN	_	Number=Sing	_	_	_	_
+49	;	;	PUNCT	_	_	_	_	_	_
+50	et	et	CCONJ	_	_	_	_	_	_
+51	dès	dès	ADP	_	ExtPos=ADV	_	_	_	_
+52	lors	lors	ADV	_	_	_	_	_	SpaceAfter=No
+53	,	,	PUNCT	_	_	_	_	_	_
+54	si	si	SCONJ	_	_	_	_	_	_
+55	cet	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+56	homme	homme	NOUN	_	Number=Sing	_	_	_	_
+57	demande	demander	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+58	justice	justice	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+59	,	,	PUNCT	_	_	_	_	_	_
+60	justice	justice	NOUN	_	Number=Sing	_	_	_	_
+61	lui	lui	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+62	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+63	refusée	refuser	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+64	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 28
+# sent_id = gaule-romaine-1-2-p28-s2
+# text = »
+1	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = gaule-romaine-1-2
+# par = 29
+# sent_id = gaule-romaine-1-2-p29-s1
+# text = Ces derniers mots ont une grande importance ; ils ne signifient certainement pas que l’homme se présente devant les druides, puisqu’il vient de repousser leur arrêt ;
+1	Ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+2	derniers	dernier	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+3	mots	mot	NOUN	_	Number=Plur	_	_	_	_
+4	ont	avoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+6	grande	grand	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+7	importance	importance	NOUN	_	Number=Sing	_	_	_	_
+8	;	;	PUNCT	_	_	_	_	_	_
+9	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+10	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+11	signifient	signifier	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	certainement	certainement	ADV	_	_	_	_	_	_
+13	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+14	que	que	SCONJ	_	_	_	_	_	_
+15	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+16	homme	homme	NOUN	_	Number=Sing	_	_	_	_
+17	se	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+18	présente	présenter	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+19	devant	devant	ADP	_	_	_	_	_	_
+20	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+21	druides	druide	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	puisqu’	puisque	SCONJ	_	_	_	_	_	SpaceAfter=No
+24	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+25	vient	venir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+26	de	de	ADP	_	_	_	_	_	_
+27	repousser	repousser	VERB	_	VerbForm=Inf	_	_	_	_
+28	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+29	arrêt	arrêt	NOUN	_	Number=Sing	_	_	_	_
+30	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 29
+# sent_id = gaule-romaine-1-2-p29-s2
+# text = c’est visiblement à un autre tribunal qu’il s’adresse cette fois ; mais « la puissance de l’interdit religieux, dit César, est si grande, que cette justice même lui est fermée ».
+1	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+2	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	visiblement	visiblement	ADV	_	_	_	_	_	_
+4	à	à	ADP	_	_	_	_	_	_
+5	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	autre	autre	ADJ	_	Number=Sing	_	_	_	_
+7	tribunal	tribunal	NOUN	_	Number=Sing	_	_	_	_
+8	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+9	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+10	s’	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+11	adresse	adresser	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+13	fois	fois	NOUN	_	_	_	_	_	_
+14	;	;	PUNCT	_	_	_	_	_	_
+15	mais	mais	CCONJ	_	_	_	_	_	_
+16	«	«	PUNCT	_	_	_	_	_	_
+17	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+18	puissance	puissance	NOUN	_	Number=Sing	_	_	_	_
+19	de	de	ADP	_	_	_	_	_	_
+20	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+21	interdit	interdit	NOUN	_	Number=Sing	_	_	_	_
+22	religieux	religieux	ADJ	_	Gender=Masc	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	dit	dire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+25	César	César	PROPN	_	_	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	_	_	_	_	_	_
+27	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+28	si	si	ADV	_	_	_	_	_	_
+29	grande	grand	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	_	_	_	_	_	_
+31	que	que	SCONJ	_	_	_	_	_	_
+32	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+33	justice	justice	NOUN	_	Number=Sing	_	_	_	_
+34	même	même	ADV	_	_	_	_	_	_
+35	lui	lui	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+36	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+37	fermée	fermer	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+38	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+39	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 29
+# sent_id = gaule-romaine-1-2-p29-s3
+# text = César fait donc au moins allusion à un autre tribunal que celui des druides ; il y faisait déjà allusion par le mot : « Ils jugent presque tous les procès ».
+1	César	César	PROPN	_	_	_	_	_	_
+2	fait	faire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	donc	donc	ADV	_	_	_	_	_	_
+4-5	au	_	_	_	_	_	_	_	_
+4	à	à	ADP	_	ExtPos=ADV	_	_	_	_
+5	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	moins	moins	ADV	_	_	_	_	_	_
+7	allusion	allusion	NOUN	_	Number=Sing	_	_	_	_
+8	à	à	ADP	_	_	_	_	_	_
+9	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	autre	autre	ADJ	_	Number=Sing	_	_	_	_
+11	tribunal	tribunal	NOUN	_	Number=Sing	_	_	_	_
+12	que	que	SCONJ	_	_	_	_	_	_
+13	celui	celui	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+14-15	des	_	_	_	_	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+16	druides	druide	NOUN	_	Number=Plur	_	_	_	_
+17	;	;	PUNCT	_	_	_	_	_	_
+18	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+19	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+20	faisait	faire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+21	déjà	déjà	ADV	_	_	_	_	_	_
+22	allusion	allusion	NOUN	_	Number=Sing	_	_	_	_
+23	par	par	ADP	_	_	_	_	_	_
+24	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+25	mot	mot	NOUN	_	Number=Sing	_	_	_	_
+26	:	:	PUNCT	_	_	_	_	_	_
+27	«	«	PUNCT	_	_	_	_	_	_
+28	Ils	eux	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+29	jugent	juger	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+30	presque	presque	ADV	_	_	_	_	_	_
+31	tous	tout	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+32	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+33	procès	procès	NOUN	_	_	_	_	_	_
+34	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+35	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = gaule-romaine-1-2
+# par = 30
+# sent_id = gaule-romaine-1-2-p30-s1
+# text = C’est donc aller trop loin que d’affirmer, comme on a fait, qu’il n’existait chez les Gaulois aucune justice publique pour vider les procès et punir les crimes.
+1	C’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+2	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	donc	donc	ADV	_	_	_	_	_	_
+4	aller	aller	VERB	_	VerbForm=Inf	_	_	_	_
+5	trop	trop	ADV	_	_	_	_	_	_
+6	loin	loin	ADV	_	_	_	_	_	_
+7	que	que	SCONJ	_	_	_	_	_	_
+8	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+9	affirmer	affirmer	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	comme	comme	SCONJ	_	_	_	_	_	_
+12	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+13	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	fait	faire	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+17	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+18	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+19	existait	exister	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+20	chez	chez	ADP	_	_	_	_	_	_
+21	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+22	Gaulois	Gaulois	PROPN	_	Number=Plur	_	_	_	_
+23	aucune	aucun	DET	_	Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+24	justice	justice	NOUN	_	Number=Sing	_	_	_	_
+25	publique	public	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+26	pour	pour	ADP	_	_	_	_	_	_
+27	vider	vider	VERB	_	VerbForm=Inf	_	_	_	_
+28	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+29	procès	procès	NOUN	_	_	_	_	_	_
+30	et	et	CCONJ	_	_	_	_	_	_
+31	punir	punir	VERB	_	VerbForm=Inf	_	_	_	_
+32	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+33	crimes	crime	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+34	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 30
+# sent_id = gaule-romaine-1-2-p30-s2
+# text = Il faut se borner à dire que la nature de ces tribunaux et leur procédure nous sont inconnues, César n’ayant jamais eu l’occasion d’en parler.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	faut	falloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+4	borner	borner	VERB	_	VerbForm=Inf	_	_	_	_
+5	à	à	ADP	_	_	_	_	_	_
+6	dire	dire	VERB	_	VerbForm=Inf	_	_	_	_
+7	que	que	SCONJ	_	_	_	_	_	_
+8	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	nature	nature	NOUN	_	Number=Sing	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+12	tribunaux	tribunal	NOUN	_	Number=Plur	_	_	_	_
+13	et	et	CCONJ	_	_	_	_	_	_
+14	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+15	procédure	procédure	NOUN	_	Number=Sing	_	_	_	_
+16	nous	nous	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+17	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+18	inconnues	inconnu	ADJ	_	Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	César	César	PROPN	_	_	_	_	_	_
+21	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+22	ayant	avoir	AUX	_	VerbForm=Part	_	_	_	_
+23	jamais	jamais	ADV	_	Polarity=Neg	_	_	_	_
+24	eu	avoir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+25	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+26	occasion	occasion	NOUN	_	Number=Sing	_	_	_	_
+27	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+28	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+29	parler	parler	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 30
+# sent_id = gaule-romaine-1-2-p30-s3
+# text = Ce qu’on peut ajouter, c’est que les hommes préféraient ordinairement la juridiction des druides à celle de l’État.
+1	Ce	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+2	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+3	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+4	peut	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	ajouter	ajouter	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+8	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	que	que	SCONJ	_	_	_	_	_	_
+10	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+12	préféraient	préférer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+13	ordinairement	ordinairement	ADV	_	_	_	_	_	_
+14	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+15	juridiction	juridiction	NOUN	_	Number=Sing	_	_	_	_
+16-17	des	_	_	_	_	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+18	druides	druide	NOUN	_	Number=Plur	_	_	_	_
+19	à	à	ADP	_	_	_	_	_	_
+20	celle	celui	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+21	de	de	ADP	_	_	_	_	_	_
+22	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+23	État	État	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 30
+# sent_id = gaule-romaine-1-2-p30-s4
+# text = Apparemment, la justice publique était mal organisée ; durement ou partialement rendue, elle laissait opprimer le faible par le fort, « le plébéien par le puissant ».
+1	Apparemment	apparemment	ADV	_	_	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+4	justice	justice	NOUN	_	Number=Sing	_	_	_	_
+5	publique	public	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+6	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+7	mal	mal	ADV	_	_	_	_	_	_
+8	organisée	organiser	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+9	;	;	PUNCT	_	_	_	_	_	_
+10	durement	durement	ADV	_	_	_	_	_	_
+11	ou	ou	CCONJ	_	_	_	_	_	_
+12	partialement	partialement	ADV	_	_	_	_	_	_
+13	rendue	rendre	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+16	laissait	laisser	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+17	opprimer	opprimer	VERB	_	VerbForm=Inf	_	_	_	_
+18	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+19	faible	faible	NOUN	_	Number=Sing	_	_	_	_
+20	par	par	ADP	_	_	_	_	_	_
+21	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+22	fort	fort	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	«	«	PUNCT	_	_	_	_	_	_
+25	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+26	plébéien	plébéien	NOUN	_	Number=Sing	_	_	_	_
+27	par	par	ADP	_	_	_	_	_	_
+28	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+29	puissant	puissant	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+30	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+31	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 30
+# sent_id = gaule-romaine-1-2-p30-s5
+# text = Elle inspirait peu de confiance.
+1	Elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	inspirait	inspirer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	peu	peu	ADV	_	ExtPos=PRON	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	confiance	confiance	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+6	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = gaule-romaine-1-2
+# par = 30
+# sent_id = gaule-romaine-1-2-p30-s6
+# text = Cela expliquerait à la fois la grande puissance des druides et le développement des institutions de patronage et de clientèle que nous verrons plus loin.
+1	Cela	cela	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+2	expliquerait	expliquer	VERB	_	Mood=Cnd|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	à	à	ADP	_	ExtPos=ADV	_	_	_	_
+4	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	fois	fois	NOUN	_	_	_	_	_	_
+6	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	grande	grand	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+8	puissance	puissance	NOUN	_	Number=Sing	_	_	_	_
+9-10	des	_	_	_	_	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	druides	druide	NOUN	_	Number=Plur	_	_	_	_
+12	et	et	CCONJ	_	_	_	_	_	_
+13	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+14	développement	développement	NOUN	_	Number=Sing	_	_	_	_
+15-16	des	_	_	_	_	_	_	_	_
+15	de	de	ADP	_	_	_	_	_	_
+16	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+17	institutions	institution	NOUN	_	Number=Plur	_	_	_	_
+18	de	de	ADP	_	_	_	_	_	_
+19	patronage	patronage	NOUN	_	Number=Sing	_	_	_	_
+20	et	et	CCONJ	_	_	_	_	_	_
+21	de	de	ADP	_	_	_	_	_	_
+22	clientèle	clientèle	NOUN	_	Number=Sing	_	_	_	_
+23	que	que	PRON	_	PronType=Rel	_	_	_	_
+24	nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+25	verrons	voir	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Fut|VerbForm=Fin	_	_	_	_
+26	plus	plus	ADV	_	_	_	_	_	_
+27	loin	loin	ADV	_	_	_	_	_	SpaceAfter=No
+28	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No

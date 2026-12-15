@@ -1,7 +1,8 @@
-// The rows of La Cité antique, from the pinned French source TSVs (data/fr/<slug>.tsv): each paragraph is checked
-// character for character against its UDPipe 2 CoNLL-U (data/conllu/), paired with the English of the same paragraph
-// (data/en/<slug>.tsv), and given Fustel de Coulanges's footnotes (data/notes/<slug>.tsv) in French and English.
-// English rows mark each footnote's place with {<n>}, which becomes the printed note number in superscript.
+// The rows of La Cité antique and the Histoire des institutions politiques, from the pinned French source TSVs
+// (data/fr/<slug>.tsv): each paragraph is checked character for character against its UDPipe 2 CoNLL-U (data/conllu/),
+// paired with the English of the same paragraph (data/en/<slug>.tsv), and given Fustel de Coulanges's footnotes
+// (data/notes/<slug>.tsv) in French and English. English rows mark each footnote's place with {<id>}, which becomes the
+// printed note number in superscript.
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { FRENCH } from "../../../packs/fra/build/reader";
@@ -16,9 +17,15 @@ import { DATA } from "../fetch";
 import { CONLLU_SHA, SOURCE_SHA, WORK_SLUGS } from "../sources";
 
 const SUPERSCRIPT = "⁰¹²³⁴⁵⁶⁷⁸⁹";
-const superscript = (n: string): string => [...n].map((d) => SUPERSCRIPT[Number(d)]).join("");
-const NOTE_ID = /^\d+$/u;
-const NOTE_MARK = /\{(\d+)\}/gu;
+/**
+ * A footnote's id: its number in La Cité antique, which numbers notes through each chapter ("12"); in the Histoire des
+ * institutions, which numbers them from 1 on each page, the printed page (arabic or, in the front matter, roman) and
+ * the number ("9-1", "vi-2").
+ */
+const NOTE_ID = /^(?:(?:\d+|[ivxlc]+)-)?(\d+)$/u;
+export const NOTE_MARK = /\{((?:(?:\d+|[ivxlc]+)-)?\d+)\}/gu;
+/** The note's printed number as a superscript. */
+const superscript = (id: string): string => [...NOTE_ID.exec(id)![1]!].map((d) => SUPERSCRIPT[Number(d)]).join("");
 
 /** A work's footnotes: id → [French, English]. */
 function readNotes(slug: string): Map<string, [string, string]> {
@@ -77,7 +84,7 @@ export async function fustelWorks(words: Words): Promise<Work[]> {
         if (!note) throw new Error(`${slug} ${id}: missing note ${nid} in data/notes/${slug}.tsv`);
         if (usedNotes.has(nid)) throw new Error(`${slug}: note ${nid} attached twice`);
         usedNotes.add(nid);
-        workNotes[nid] = `<p lang="fr">${nid}) ${esc(note[0])}</p><p>${superscript(nid)} ${esc(note[1])}</p>`;
+        workNotes[nid] = `<p lang="fr">${NOTE_ID.exec(nid)![1]}) ${esc(note[0])}</p><p>${superscript(nid)} ${esc(note[1])}</p>`;
       }
 
       const fr: SourceUnit = { key: `fr-${id}`, kind: "prose", lines: [words.pieces(par.sentences, table)] };

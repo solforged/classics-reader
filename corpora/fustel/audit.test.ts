@@ -5,6 +5,7 @@ import { FRENCH } from "../../packs/fra/build/reader";
 import { parseConlluUnit } from "../../scripts/core/conllu";
 import { parseSourceTsv, parseTsvMap } from "../../scripts/core/source-tsv";
 import { modernKey, repairWord } from "./lib/lemmas";
+import { NOTE_MARK } from "./lib/works";
 import { WORK_SLUGS } from "./sources";
 
 const DATA = join(import.meta.dir, "data");
@@ -29,7 +30,7 @@ describe("fustel corpus integrity", () => {
         expect(conllu[i]!.text).toBe(rec.text);
         const en = english.get(String(rec.par))!;
         expect(en).toBeTruthy();
-        const marked = [...en.matchAll(/\{(\d+)\}/gu)].map((m) => m[1]!);
+        const marked = [...en.matchAll(NOTE_MARK)].map((m) => m[1]!);
         expect(marked).toEqual(rec.noteIds);
         for (const nid of rec.noteIds) {
           const val = notes.get(nid);

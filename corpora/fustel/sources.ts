@@ -1,8 +1,12 @@
-// Pinned sources for Fustel de Coulanges's La Cité antique (1864 first edition, Paris: Auguste Durand).
+// Pinned sources for Fustel de Coulanges's La Cité antique (1864 first edition, Paris: Auguste Durand) and his Histoire
+// des institutions politiques de l'ancienne France (Paris: Hachette, 1888–1892).
 //
 // French text: extracted from the 100%-validated (4/4) French Wikisource edition of La Cité antique, 1864
 // (https://fr.wikisource.org/wiki/La_Cit%C3%A9_antique,_1864, proofread against the 1864 Durand DjVu scan;
 // chapter revids recorded in WIKISOURCE_REVIDS below), vendored as paragraph TSVs under data/fr/ and pinned by SHA-256.
+//
+// Histoire des institutions: transcribed from the Internet Archive scans in SCANS and checked against a second copy
+// (data/TEXT-institutions.md), vendored as page-cut paragraph TSVs under data/fr/ and pinned by SHA-256.
 //
 // Lemmas and morphology: UDPipe 2 (french-gsd-ud-2.17-251125, CC BY-NC-SA 4.0), vendored per work under data/conllu/
 // and pinned by SHA-256 below.
@@ -10,7 +14,7 @@
 // Dictionary: Wiktionary's French entries (CC BY-SA 4.0 / GFDL) extracted from kaikki.org into
 // packs/fra/data/wiktionary.jsonl (`READER=fustel bun run fetch --kaikki` regenerates it from the current dump).
 
-export const WORK_SLUGS = [
+export const CITE_SLUGS = [
   "introduction",
   "book1-ch1",
   "book1-ch2",
@@ -61,10 +65,49 @@ export const WORK_SLUGS = [
   "book5-ch3",
 ] as const;
 
+/** The works of the Histoire des institutions, by volume, in print order. */
+export const INSTITUTIONS_SLUGS = [
+  "gaule-romaine-preface",
+  "gaule-romaine-introduction",
+  "gaule-romaine-1-1",
+  "gaule-romaine-1-2",
+  "gaule-romaine-1-3",
+  "gaule-romaine-1-4",
+  "gaule-romaine-1-5",
+  "gaule-romaine-1-6",
+  "gaule-romaine-1-7",
+  "gaule-romaine-1-8",
+  "gaule-romaine-1-9",
+  "gaule-romaine-1-10",
+  "gaule-romaine-2-intro",
+  "gaule-romaine-2-1",
+  "gaule-romaine-2-2",
+  "gaule-romaine-2-3",
+  "gaule-romaine-2-4",
+  "gaule-romaine-2-5",
+  "gaule-romaine-2-6",
+  "gaule-romaine-2-7",
+  "gaule-romaine-2-8",
+  "gaule-romaine-2-9",
+  "gaule-romaine-2-10",
+  "gaule-romaine-2-11",
+  "gaule-romaine-conclusion",
+] as const;
+
+export const WORK_SLUGS = [...CITE_SLUGS, ...INSTITUTIONS_SLUGS] as const;
+
 export type WorkSlug = (typeof WORK_SLUGS)[number];
 
+/** The scans each volume of the Histoire des institutions was transcribed from (A) and checked against (B). */
+export const SCANS = {
+  gauleRomaine: {
+    a: "https://archive.org/details/histoiredesinsti01fustuoft",
+    b: "https://archive.org/details/histoiredesinst13coulgoog",
+  },
+} as const;
+
 /** French Wikisource chapter page revision IDs for La Cité antique, 1864. */
-export const WIKISOURCE_REVIDS: Readonly<Record<WorkSlug, { page: string; revid: number; pages: string }>> = {
+export const WIKISOURCE_REVIDS: Readonly<Record<(typeof CITE_SLUGS)[number], { page: string; revid: number; pages: string }>> = {
   introduction: { page: "La_Cité_antique,_1864/Introduction", revid: 10309005, pages: "pp. 1–6" },
   "book1-ch1": { page: "La_Cité_antique,_1864/Livre_I/Chapitre_I", revid: 10581197, pages: "pp. 7–15" },
   "book1-ch2": { page: "La_Cité_antique,_1864/Livre_I/Chapitre_II", revid: 10581198, pages: "pp. 15–21" },
@@ -165,6 +208,31 @@ export const SOURCE_SHA: Readonly<Record<WorkSlug, string>> = {
   "book5-ch1": "fdb7d3012320e1e72b1116707bd15eb07464f900e6467a15bfc570ab25bea710",
   "book5-ch2": "e595a6caaeedb85e279c48d9e51decfc2d4fccfd5a3ef871f11d51a68d5a8cc7",
   "book5-ch3": "1aea726282fb2cafd45b6d7ea86c172358b85ce527d123c3d70c91c3d8abb015",
+  "gaule-romaine-preface": "4936adcbecaea63930f5ef5d6e68d0b592e41c6bd18d05f02de331fe8412e109",
+  "gaule-romaine-introduction": "8bc889f5a3ce2e38406fd44588609e73c964018fe9d2049c5e2f422519618423",
+  "gaule-romaine-1-1": "7126d7bb0ff40cc8657b30afe2302eaaa482428448c6009c6147caf98d43d39a",
+  "gaule-romaine-1-2": "e437237ff894d36991546f2697bd876c9febb1870c5137cb0837f37903b4c9a9",
+  "gaule-romaine-1-3": "d0a32fb3d97cfb4afc052ec199372156b858bfd81cd5dd87831229db5ca50be0",
+  "gaule-romaine-1-4": "e8d5659090595daff2ec5859c9ae088767798792455ec4d347253287f1590473",
+  "gaule-romaine-1-5": "10f3c5fde16f3b201a2faee35b1ebedac6eb15ef1779e6890ba3be72966bb278",
+  "gaule-romaine-1-6": "38b2e148b835eeb70e776b8dec2bcf39577181b8c9255f58ca8e5e9434e791af",
+  "gaule-romaine-1-7": "d60fdd44d7da7cbf237fc96b22f4910c0ef88afdac3b49710a678ae0a7ecc619",
+  "gaule-romaine-1-8": "f678677fd34c5c5aac267f7eebff2eab62e1e62b396926003fd96535ac41c512",
+  "gaule-romaine-1-9": "0a6af9ebbd9f660af94e82eda8331fc1ff039a79c4a7db10631c70373d2d8314",
+  "gaule-romaine-1-10": "caa3c61f1aaf117479eeec5e0212d342766adf73bd5e79d13f87d5ef2803f9c0",
+  "gaule-romaine-2-intro": "881bd93c465576f7311fcc9430b02055aa0099ae537df70fd17132577c59a0d2",
+  "gaule-romaine-2-1": "a5b818850bcefb3b689d68afd506007b98cd6a6de796087a44cc58d2cdad025c",
+  "gaule-romaine-2-2": "5c3319e45557474af2fc7a40bb61357fb1c33ba7f61f5aed9d947057a6ef0825",
+  "gaule-romaine-2-3": "fb6aa49660ad8d42c6a7080a74cb9623722ae2959b0b53793b6a1836cb341ed7",
+  "gaule-romaine-2-4": "9d1f2c8c2dedc6ea591744063f6c6a4a02d8f85ddbc77bdf855f9dce5438e9d9",
+  "gaule-romaine-2-5": "2ec42052c885e99b5afd0d71b824f33508fcdae32136f01e6360f3ddc6df82f2",
+  "gaule-romaine-2-6": "0ad1e07870347f1c62f0eaa4ae0ba18ba406a75c3876d5207e38ccdf1f32aba1",
+  "gaule-romaine-2-7": "264789f5153aea9f143b0d59c0ceb611a0c3638f377d7d2743d3c5d69e7ec96d",
+  "gaule-romaine-2-8": "58ddadb128858e33422babce537289e8c4666797bd0021c05a4bd292679248c0",
+  "gaule-romaine-2-9": "a00098592d1574183d3e5171020d93d7b6cc651914e560003f181f242473c64f",
+  "gaule-romaine-2-10": "7ce0b8426d29244e9f4ce876d787a655216353fdea00ef857fdcf6a78528faf2",
+  "gaule-romaine-2-11": "24739f444d54603acccbae0850c273fc17cf54b65c2d5d25f9442947585e1f85",
+  "gaule-romaine-conclusion": "3c85fe906420310f555bd8d79a0d8240a53809fe5a0d295db28dd32f411f384b",
 };
 
 /** Vendored CoNLL-U files → SHA-256. */
@@ -217,4 +285,29 @@ export const CONLLU_SHA: Readonly<Record<WorkSlug, string>> = {
   "book5-ch1": "29642b47d3879ffad841da4803d0e2a7d5298a3ea4fbb5e41703e0f7dfced94b",
   "book5-ch2": "4fd124cb42816f72d73ec8e5e2ef6ba9af78d9fb309f3c6dd149705cbd31ad74",
   "book5-ch3": "4c780ffef17a59ca8ebdad18896f95850e0c3feb28ded0408d94addc7acf621b",
+  "gaule-romaine-preface": "9698e698f5bed71beefb57780b3f6df01e8af2fe9972fe698292df05189f49e3",
+  "gaule-romaine-introduction": "a5972d82713724d7b58ddfc96a7fa3bcee8a427dc410fb549b65b3a1791d8578",
+  "gaule-romaine-1-1": "b2b7e4cb2d48e0838acc4432fbf17231a3e56730921b032758f2d0a9edef6247",
+  "gaule-romaine-1-2": "e54f446264f78f38f1e68c52d9e615f13c1d0b6edd65565fc532a5acd104311b",
+  "gaule-romaine-1-3": "077e27872c860e69e0da73f1f7adee42146a2047b7af2aec1b45331706365747",
+  "gaule-romaine-1-4": "d0db1376fa49505a16b3448eb44ab3fc95bac1ff7f294ce5dc38c0891e4465d6",
+  "gaule-romaine-1-5": "fd4c18da5dd12a11ce82874e31f68a971acf8f6aae417352b0d9f164f5537e43",
+  "gaule-romaine-1-6": "f7ee083ff6f92919f7aab68f4c0d8caed553f4bfeb03b522a188e3226ccb52f7",
+  "gaule-romaine-1-7": "a03c6577e9d4e924e7f8908501b301bcc2a0799eaec1ca3bc0357d51de15ef22",
+  "gaule-romaine-1-8": "9b5c31a721b6334b23d1e3c1966803e71260ba3ded96016394123362586129f2",
+  "gaule-romaine-1-9": "7a24ae5a8cedcf36b5eaa970ebb7b2707a0e68c34a3bf17729f51c696adbf008",
+  "gaule-romaine-1-10": "cd667fc5879e72c09e3faeb4f4a356dba64891b314bb8b8c6a844e0d5e8e01f2",
+  "gaule-romaine-2-intro": "3c16900185390c5812fc3fd7a0ebcf915d18572f680a73d2d8d38e2b0da8243e",
+  "gaule-romaine-2-1": "8b8eb60269d680b41fe93b7dfcecffb4f31f1224905a697c01d3dae36ddc95ba",
+  "gaule-romaine-2-2": "bed762c75089b9690c6d6697fa348b0f7ef709647ebf75c9b93e25caab783c65",
+  "gaule-romaine-2-3": "6ffcecd07fad7eca85fe6aed8761bdb57cfb3e6e1691b1a1e6fd73d18d4d2c8f",
+  "gaule-romaine-2-4": "fc4d134b00ded2a335114910394e9fb8c68d981b8c316e7ce3736107d179f057",
+  "gaule-romaine-2-5": "9d7dd6a59aee38d26a9a1b799e477e5c615851f29928f9f3c2f6a8bbb91cfc1f",
+  "gaule-romaine-2-6": "0c1fe7ce0a9724b37ab0adc9f5cc5ea10d9704f6d7f89ede29f7cd1e4cb7c218",
+  "gaule-romaine-2-7": "e985040c374bf1f24543adc901336053aa061bba1a172e72d6b065c9cb3f0713",
+  "gaule-romaine-2-8": "2795f6701a261fe756f90adcbe5df6fd05c6e39577e88583adc16382c26b5583",
+  "gaule-romaine-2-9": "e86d97a774df6865f07c52c71841e236dbd9f7964a085dda0bb12b2ad84daf60",
+  "gaule-romaine-2-10": "93c08398409131669e8568017a214c197bfc9ff29f437d6d4842af68cd4d8073",
+  "gaule-romaine-2-11": "7fb83d2e1182a0c303f5be0e2a1f77b179ddaf8da748d8ae7281ca7c84b05f13",
+  "gaule-romaine-conclusion": "3761529a3e17415e25eefd5ba8726dfd830ac9cbb2b93d95cb256e2ad1e3d1fe",
 };

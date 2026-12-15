@@ -1,5 +1,5 @@
 // Glossary of Fustel de Coulanges's central religious, legal, and institutional terms and 19th-century usage in
-// La Cité antique (1864).
+// La Cité antique (1864) and the Histoire des institutions politiques (La Gaule romaine, 1891).
 import type { GlossaryItem } from "../../../scripts/core/glossary";
 
 export const GLOSSARY: readonly GlossaryItem[] = [
@@ -832,5 +832,70 @@ export const GLOSSARY: readonly GlossaryItem[] = [
     head: "municipe",
     pos: "noun",
     gloss: "municipium (Latin): a town incorporated into the Roman civic body—initially enjoying civil rights without the vote, and eventually holding full Roman citizenship",
+  },
+  {
+    head: "éduen",
+    pos: "adjective",
+    gloss: "Aeduan: of the Aedui, the Gallic people between the Loire and the Saône (capital Bibracte, later Augustodunum, Autun), Rome’s allies before and during Caesar’s conquest",
+  },
+  {
+    head: "Trévire",
+    pos: "noun",
+    gloss: "one of the Treveri, the Gallic people of the Moselle valley around Trier (Augusta Treverorum)",
+  },
+  {
+    head: "suession",
+    pos: "adjective",
+    gloss: "of the Suessiones, the Belgic people around Soissons",
+  },
+  {
+    head: "déditice",
+    pos: "noun",
+    gloss: "dediticius (Latin dediticii): a person or people that had surrendered unconditionally to Rome and so held no rights of its own; under the Empire, the lowest class of free subjects",
+  },
+  {
+    head: "ambact",
+    pos: "noun",
+    gloss: "ambactus (plural ambacti): in Caesar’s Gaul, a dependent retainer attached to a noble, one of the forms of Gallic clientage",
+  },
+  {
+    head: "concilium",
+    pos: "noun",
+    gloss: "(Latin) council, assembly: in Caesar, a meeting of Gallic chiefs; under the Empire, the provincial assembly of the cities (concilium Galliarum at Lyon)",
+  },
+  {
+    head: "conventus",
+    pos: "noun",
+    gloss: "(Latin) assembly; the session the Roman governor held in a province’s chief towns to administer justice",
+  },
+  {
+    head: "pagi",
+    pos: "noun",
+    gloss: "(Latin, plural of pagus) the rural districts into which a Gallic civitas was divided",
+  },
+  {
+    head: "pagus",
+    pos: "noun",
+    gloss: "(Latin) a rural district, a subdivision of a Gallic civitas",
+  },
+  {
+    head: "judex",
+    pos: "noun",
+    gloss: "(Latin) judge: in Roman procedure, the private citizen to whom a magistrate referred a case for decision",
+  },
+  {
+    head: "lex",
+    pos: "noun",
+    gloss: "(Latin) law, statute",
+  },
+  {
+    head: "respublica",
+    pos: "noun",
+    gloss: "(Latin res publica) the commonwealth, the public business of a city or of the Roman State",
+  },
+  {
+    head: "provincia",
+    pos: "noun",
+    gloss: "(Latin) province; for Fustel, “the Province” is the part of southern Gaul conquered before Caesar (later Narbonensis)",
   },
 ];
