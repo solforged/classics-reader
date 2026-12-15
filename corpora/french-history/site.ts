@@ -54,6 +54,10 @@ const frontXII = "Tome XII · Pièces liminaires · Front matter";
 const chaptersXII = "Tome XII · Chapitres I–XXV · 1573–1598";
 const endXII = "Tome XII · Conclusion et notes";
 const contentsXII = "Tome XII · Table des matières · Contents";
+const frontXIII = "Tome XIII · Pièces liminaires · Front matter";
+const chaptersXIII = "Tome XIII · Chapitres I–XXIV · 1598–1628";
+const notesXIII = "Tome XIII · Notes";
+const contentsXIII = "Tome XIII · Table des matières · Contents";
 const roman: Record<Tome, string> = {
   1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII", 9: "IX", 10: "X",
   11: "XI", 12: "XII", 13: "XIII", 14: "XIV", 15: "XV", 16: "XVI", 17: "XVII", 18: "XVIII", 19: "XIX",
@@ -216,6 +220,31 @@ export const englishHeadings: Record<string, readonly string[]> = {
   "michelet-t12-c24": ["CHAPTER XXIV\nTHE ENTRY INTO PARIS\nMarch 1594"],
   "michelet-t12-c25": ["CHAPTER XXV\nPEACE WITH SPAIN.—EDICT OF NANTES\n1596-1598"],
   "michelet-t12-conclusion": ["CONCLUSION\nOF THE HISTORY OF THE 16TH CENTURY"],
+  "michelet-t13-c1": ["HISTORY OF FRANCE", "CHAPTER ONE\nLEAGUE OF THE COURT AGAINST GABRIELLE\n1598"],
+  "michelet-t13-c2": ["CHAPTER II\nDEATH OF GABRIELLE\n1599"],
+  "michelet-t13-c3": ["CHAPTER III\nHENRIETTE D’ENTRAGUES AND MARIE DE’ MEDICI\n1599-1600"],
+  "michelet-t13-c4": ["CHAPTER IV\nWAR OF SAVOY—MARRIAGE\n1601"],
+  "michelet-t13-c5": ["CHAPTER V\nCONSPIRACY OF BIRON\n1601-1602"],
+  "michelet-t13-c6": ["CHAPTER VI\nTHE RESTORATION OF THE JESUITS\n1603-1604"],
+  "michelet-t13-c7": ["CHAPTER VII\nTHE KING DRAWS CLOSER TO THE PROTESTANTS\n1604-1606"],
+  "michelet-t13-c8": ["CHAPTER VIII\nGREATNESS OF HENRY IV\n1606"],
+  "michelet-t13-c9": ["CHAPTER IX\nTHE CONSPIRACY OF THE KING AND THE CONSPIRACY OF THE COURT\n1606-1608"],
+  "michelet-t13-c10": ["CHAPTER X\nTHE LAST LOVE OF HENRY IV\n1609"],
+  "michelet-t13-c11": ["CHAPTER XI\nPROGRESS OF THE CONSPIRACY.—FLIGHT OF CONDÉ\n1609"],
+  "michelet-t13-c12": ["CHAPTER XII\nDEATH OF HENRY IV\n1610"],
+  "michelet-t13-c13": ["CHAPTER XIII\nLOUIS XIII—REGENCY—RAVAILLAC AND THE D’ESCOMAN\n1610-1614"],
+  "michelet-t13-c14": ["CHAPTER XIV\nESTATES GENERAL\n1614"],
+  "michelet-t13-c15": ["CHAPTER XV\nIMPRISONMENT OF CONDÉ—DEATH OF CONCINI\n1615-1617"],
+  "michelet-t13-c16": ["CHAPTER XVI\nOF MANNERS—PHYSICAL, MORAL AND LITERARY STERILITY\n1615-1617"],
+  "michelet-t13-c17": ["CHAPTER XVII\nTHE SABBATH IN THE MIDDLE AGES AND THE SABBATH IN THE SEVENTEENTH CENTURY—ALCOHOL AND TOBACCO\n1615-1617"],
+  "michelet-t13-c18": ["CHAPTER XVIII\nGEOGRAPHY OF SORCERY, BY NATIONS AND PROVINCES—THE BASQUE WITCHES\n1615-1617"],
+  "michelet-t13-c19": ["CHAPTER XIX\nTHE CONVENTS.—SORCERY IN THE CONVENTS.—THE PRINCE OF THE MAGICIANS\n1610-1611"],
+  "michelet-t13-c20": ["CHAPTER XX\nLUYNES AND FATHER ARNOUX.—PERSECUTION OF THE PROTESTANTS\n1618-1620"],
+  "michelet-t13-c21": ["CHAPTER XXI\nRICHELIEU AND BÉRULLE\n1621-1624"],
+  "michelet-t13-c22": ["CHAPTER XXII\nEUROPE IN DECOMPOSITION—RICHELIEU FORCED TO RETREAT\n1625-1626"],
+  "michelet-t13-c23": ["CHAPTER XXIII\nLEAGUE OF THE QUEENS AGAINST RICHELIEU—CHALAIS PLOT\n1626"],
+  "michelet-t13-c24": ["CHAPTER XXIV\nTHE SIEGE OF LA ROCHELLE\n1627-1628"],
+  "michelet-t13-appendix": ["NOTES"],
 };
 
 type Division = Pick<WorkInfo, "slug" | "abbr" | "title" | "english" | "summary" | "group"> & {
@@ -1269,7 +1298,143 @@ const divisions: Readonly<Record<Tome, readonly Division[]>> = {
       summary: "The detailed contents of the volume, chapters I–XXV, the conclusion and the notes to the Wars of Religion, in print order, with the original page references and the printer’s colophon.",
     },
   ],
-  13: [],
+  13: [
+    {
+      slug: "michelet-t13-front", abbr: "Mich. XIII Lim.", title: "Pièces liminaires", english: "Front Matter",
+      group: frontXIII, pages: "unnumbered front matter", level: "Row",
+      summary: "The title page of the thirteenth volume of this revised and enlarged 1876 edition, printed in 1877.",
+    },
+    {
+      slug: "michelet-t13-c1", abbr: "Mich. XIII.1", title: "Ligue de la cour contre Gabrielle", english: "League of the Court against Gabrielle",
+      group: chaptersXIII, pages: "chapitre I, pp. 1–15",
+      summary: "After the peace, Henry IV, ageing and ailing, is fought over by Spain, Rome and Tuscany, who want him killed or married to a foreign queen. Gabrielle d’Estrées has the stronger claim, but Sully, wary of her future, breaks with her at the baptism of her son, and the court’s jesters La Varenne and Zamet work against her.",
+    },
+    {
+      slug: "michelet-t13-c2", abbr: "Mich. XIII.2", title: "Mort de Gabrielle", english: "Death of Gabrielle",
+      group: chaptersXIII, pages: "chapitre II, pp. 16–41",
+      summary: "Frightening omens and plots against Henry IV mark the year of Gabrielle’s hoped-for marriage, which the princess of Orange supports. Sent to Paris for Easter, Gabrielle is lodged at Zamet’s, collapses in convulsions and dies abandoned; Michelet suspects poison, which the king never investigates.",
+    },
+    {
+      slug: "michelet-t13-c3", abbr: "Mich. XIII.3", title: "Henriette d’Entragues et Marie de Médicis", english: "Henriette d’Entragues and Marie de’ Medici",
+      group: chaptersXIII, pages: "chapitre III, pp. 42–54",
+      summary: "Michelet paints the heavy, Spanish-minded Marie de’ Medici, whom the ministers want for her dowry and a Medici pope, while the king takes up with the sharp-tongued Henriette d’Entragues. As the duke of Savoy cheats him over Saluzzo, Du Perron humiliates Du Plessis Mornay in a staged debate, Biron’s treason is reported, and after the Spanish rout at Newport the king declares war.",
+    },
+    {
+      slug: "michelet-t13-c4", abbr: "Mich. XIII.4", title: "Guerre de Savoie — Mariage", english: "War of Savoy — Marriage",
+      group: chaptersXIII, pages: "chapitre IV, pp. 55–65",
+      summary: "Sully’s artillery carries Henry IV’s lightning campaign through Bresse and Savoy, while Biron plays a double game and Henriette is consoled with promises. The treaty gives up Saluzzo, and the cold, heavy Marie de’ Medici, with her Orsini and Concini, becomes queen and bears the future Louis XIII.",
+    },
+    {
+      slug: "michelet-t13-c5", abbr: "Mich. XIII.5", title: "Conspiration de Biron", english: "Conspiracy of Biron",
+      group: chaptersXIII, pages: "chapitre V, pp. 66–85",
+      summary: "Michelet follows the vainglorious Marshal Biron, tool of Spain and Savoy, from his secret plots to the king’s vain attempts at Fontainebleau to draw a confession from him and forgive. The Parlement condemns him despite the great lords, and he dies furious on the scaffold, leaving Henry IV deeply grateful to Sully.",
+    },
+    {
+      slug: "michelet-t13-c6", abbr: "Mich. XIII.6", title: "Le rétablissement des Jésuites", english: "The Restoration of the Jesuits",
+      group: chaptersXIII, pages: "chapitre VI, pp. 86–95",
+      summary: "Beyond Biron’s intrigue, Michelet sees the great conspiracy of Spain and the Jesuits, who win over the German nobility and wait for Henry IV to weaken. Ailing and besieged by the Spanish party at court, the king yields to the charming Francis de Sales and the humble Father Cotton, and re-admits the Jesuits.",
+    },
+    {
+      slug: "michelet-t13-c7", abbr: "Mich. XIII.7", title: "Le roi se rapproche des protestants", english: "The King Draws Closer to the Protestants",
+      group: chaptersXIII, pages: "chapitre VII, pp. 96–108",
+      summary: "Spain presses Henry IV through Concini and the Entragues plot, while the Gunpowder conspiracy in England shows how far the fanatics will go. Sully reassures the Protestants and the Rochellais offer the king their gates; Henry, now knowing friend from foe, reduces Bouillon, moves the Reformed temple to Charenton and regains even d’Aubigné.",
+    },
+    {
+      slug: "michelet-t13-c8", abbr: "Mich. XIII.8", title: "Grandeur d’Henri IV", english: "Greatness of Henry IV",
+      group: chaptersXIII, pages: "chapitre VIII, pp. 109–120",
+      summary: "Michelet weighs the reign of Henry IV against that of Louis XIV and finds it the greater, for the revolution it began against the great lords, the abuses and the old privileges. He surveys Sully’s roads, forests, industries, colonies, canals and fortresses, the rebuilding of Paris and the Louvre, and the king’s care for the people.",
+    },
+    {
+      slug: "michelet-t13-c9", abbr: "Mich. XIII.9", title: "La conspiration du roi et la conspiration de la cour", english: "The Conspiracy of the King and the Conspiracy of the Court",
+      group: chaptersXIII, pages: "chapitre IX, pp. 121–129",
+      summary: "In 1606 two plots begin: the king’s secret scheme to divide the Catholics and save Europe, and the court’s plot to kill him. Épernon, Henriette d’Entragues, the Guises and Concini join forces, the queen scandalizes Paris, and the Spanish ambassador Don Pedro stirs up the old leaven of the League.",
+    },
+    {
+      slug: "michelet-t13-c10", abbr: "Mich. XIII.10", title: "Le dernier amour d’Henri IV", english: "The Last Love of Henry IV",
+      group: chaptersXIII, pages: "chapitre X, pp. 130–138",
+      summary: "Bored and isolated at the Louvre, the ageing Henry IV reads the Astrée and falls in love at fifty-eight with the young Mademoiselle de Montmorency, whom he sees as a nymph at the queen’s ballet. Michelet studies the king’s face, the marriage of the girl to Condé, and the death of the duke of Cleves, which opens the Rhine question.",
+    },
+    {
+      slug: "michelet-t13-c11", abbr: "Mich. XIII.11", title: "Progrès de la conspiration — Fuite de Condé", english: "Progress of the Conspiracy — Flight of Condé",
+      group: chaptersXIII, pages: "chapitre XI, pp. 139–147",
+      summary: "Prophecies of the king’s death circulate while the queen, ruled by Concini, turns against her husband and the Jesuits and Guises plot. Henry’s mad passion for the young princess of Condé ends with her abduction to Brussels, which hands Spain the advantage.",
+    },
+    {
+      slug: "michelet-t13-c12", abbr: "Mich. XIII.12", title: "Mort d’Henri IV", english: "Death of Henry IV",
+      group: chaptersXIII, pages: "chapitre XII, pp. 148–162",
+      summary: "Michelet follows Ravaillac from his visions at Angoulême to Paris, where Madame d’Escoman vainly tries to warn the court while Concini hastens the queen’s coronation. Henry, dejected and uncertain, drives out on 14 May 1610 and is stabbed in the rue de la Ferronnerie.",
+    },
+    {
+      slug: "michelet-t13-c13", abbr: "Mich. XIII.13", title: "Louis XIII — Régence — Ravaillac et la d’Escoman", english: "Louis XIII — Regency — Ravaillac and the d’Escoman",
+      group: chaptersXIII, pages: "chapitre XIII, pp. 163–179",
+      summary: "Épernon and the Parlement hand the regency to Marie de’ Medici within hours of the murder, the treasure is squandered, and Spain rules through Concini. Ravaillac is tortured and quartered without his accomplices being sought, while Madame d’Escoman, who had tried to warn the king, is left to rot in prison.",
+    },
+    {
+      slug: "michelet-t13-c14", abbr: "Mich. XIII.14", title: "États généraux", english: "Estates General",
+      group: chaptersXIII, pages: "chapitre XIV, pp. 180–202",
+      summary: "At the Estates General of 1614 the Third Estate, made up of magistrates, faces a nobility swollen with pensions and a court that shelters Épernon. Michelet follows the speeches of Savaron and de Mesmes, the fight over venality of offices, the king’s order to silence the Third Estate, and the abrupt closing of the assembly.",
+    },
+    {
+      slug: "michelet-t13-c15", abbr: "Mich. XIII.15", title: "Prison de Condé — Mort de Concini", english: "Imprisonment of Condé — Death of Concini",
+      group: chaptersXIII, pages: "chapitre XV, pp. 203–215",
+      summary: "After the Estates, Condé bargains his way back, is arrested, and Concini’s rule holds until the young Louis XIII, prompted by Luynes, has him killed on the Louvre bridge. Michelet then follows the sorcery trial of Leonora and the fate of Madame d’Escoman, walled up for having sought justice for Henry IV.",
+    },
+    {
+      slug: "michelet-t13-c16", abbr: "Mich. XIII.16", title: "Des mœurs — Stérilité physique, morale et littéraire", english: "Of Manners — Physical, Moral and Literary Sterility",
+      group: chaptersXIII, pages: "chapitre XVI, pp. 216–224",
+      summary: "Pausing the political narrative, Michelet surveys the moral state of France after Henry IV, from Malherbe’s empty verse to the shrinking bourgeoisie and the starved countryside. He argues that misery breeds a voluntary sterility, which convents, casuistry and sorcery each serve in their own way.",
+    },
+    {
+      slug: "michelet-t13-c17", abbr: "Mich. XIII.17", title: "Du sabbat au Moyen âge et du sabbat au XVIIe siècle — L’alcool et le tabac", english: "The Sabbath in the Middle Ages and the Sabbath in the Seventeenth Century — Alcohol and Tobacco",
+      group: chaptersXIII, pages: "chapitre XVII, pp. 225–238",
+      summary: "Michelet describes the medieval sabbath as the serfs’ nocturnal parody of Church and lord, played in five acts around a Druidic stone with the Devil as a symbol of liberty. By the seventeenth century it has turned mercenary and burlesque, and Michelet blames alcohol and tobacco, two new demons of solitude, for driving man and woman apart.",
+    },
+    {
+      slug: "michelet-t13-c18", abbr: "Mich. XIII.18", title: "Géographie de la sorcellerie, par nations et provinces — Les sorcières basques", english: "Geography of Sorcery, by Nations and Provinces — The Basque Witches",
+      group: chaptersXIII, pages: "chapitre XVIII, pp. 239–253",
+      summary: "Michelet surveys sorcery nation by nation, from Italian atheism and German paganism to Spanish shepherds and the visionary Basques, and shows lay jurists such as Remy, Boguet and Lancre replacing priests as judges. He follows Lancre’s 1609 commission in the Basque country, with its corrupt young informer, its trial of priests and the Logrono auto-da-fé.",
+    },
+    {
+      slug: "michelet-t13-c19", abbr: "Mich. XIII.19", title: "Les couvents — La sorcellerie dans les couvents — Le prince des magiciens", english: "The Convents — Sorcery in the Convents — The Prince of the Magicians",
+      group: chaptersXIII, pages: "chapitre XIX, pp. 254–279",
+      summary: "The Parlement of Provence tears open the secret life of the convents in the case of Gauffridi, the Marseilles priest who ruined the child Madeleine de la Palud. Michelet follows the possessed Ursulines Louise and Madeleine, the Dominican inquisitor Michaëlis and the Capuchins to the pyre of April 1611.",
+    },
+    {
+      slug: "michelet-t13-c20", abbr: "Mich. XIII.20", title: "Luynes et le P. Arnoux — Persécution des protestants", english: "Luynes and Father Arnoux — Persecution of the Protestants",
+      group: chaptersXIII, pages: "chapitre XX, pp. 280–297",
+      summary: "Michelet turns from the convents to the Jesuit machine that moves opinion, and shows Luynes, as faithful to Spain as Concini, installing Father Arnoux as royal confessor. Through chicanery, abducted children and desecrated burials the Protestants are driven on, until the king crushes Béarn and Germany is left to Austria.",
+    },
+    {
+      slug: "michelet-t13-c21", abbr: "Mich. XIII.21", title: "Richelieu et Bérulle", english: "Richelieu and Bérulle",
+      group: chaptersXIII, pages: "chapitre XXI, pp. 298–317",
+      summary: "Michelet paints Richelieu as a grey, sphinx-like figure of genius and deceit, and follows his rise through the queen mother, Luynes and the Oratorian Bérulle to the cardinal’s hat. La Vieuville’s anti-Spanish turn leads Richelieu to confront the pope over the Valtelline, where d’Estrées drives the papal troops out in 1624.",
+    },
+    {
+      slug: "michelet-t13-c22", abbr: "Mich. XIII.22", title: "L’Europe en décomposition — Richelieu forcé de rétrograder", english: "Europe in Decomposition — Richelieu Forced to Retreat",
+      group: chaptersXIII, pages: "chapitre XXII, pp. 318–337",
+      summary: "Richelieu sees the emptiness of Rome and the decay of Holland and England, yet the English marriage and Buckingham’s follies tie his hands. He faces the legate Barberini, wins the Notables, and is finally forced to accept the Fargis treaty that Bérulle’s party and the queen mother contrived.",
+    },
+    {
+      slug: "michelet-t13-c23", abbr: "Mich. XIII.23", title: "Ligue des reines contre Richelieu — Complot de Chalais", english: "League of the Queens against Richelieu — Chalais Plot",
+      group: chaptersXIII, pages: "chapitre XXIII, pp. 338–352",
+      summary: "Isolated after his treacherous peace, Richelieu faces a league of queens and the Chalais conspiracy to murder him, while Henrietta’s quarrel with Charles I threatens war with England. Michelet shows how the Notables’ comedy forces the burden of arming France onto the poor and spares the privileged.",
+    },
+    {
+      slug: "michelet-t13-c24", abbr: "Mich. XIII.24", title: "Siége de la Rochelle", english: "The Siege of La Rochelle",
+      group: chaptersXIII, pages: "chapitre XXIV, pp. 353–376",
+      summary: "Buckingham’s half-hearted English landing on the island of Ré fails, and the Huguenot town, abandoned by its protector, starves for a year behind Guiton’s dagger while Richelieu closes the sea with a mole. Michelet mourns the destruction of France’s best sailors and contrasts her misery with free, prosperous Holland.",
+    },
+    {
+      slug: "michelet-t13-appendix", abbr: "Mich. XIII Notes", title: "Notes", english: "Notes",
+      group: notesXIII, pages: "pp. 377–385",
+      summary: "Michelet’s four closing notes. He explains the sense of the volume and defends his contradictory portrait of Henry IV, then assesses Poirson’s history of the reign and the sources, and argues from Sully and the d’Escoman deposition that Henry IV’s court conspired his death.",
+    },
+    {
+      slug: "michelet-t13-contents", abbr: "Mich. XIII Table", title: "Table des matières", english: "Volume Contents",
+      group: contentsXIII, pages: "pp. 387 ff.", level: "Row",
+      summary: "The detailed contents of the volume, chapters I–XXIV and the four closing notes, in print order, with the original page references and the printer’s colophon. Each chapter is listed with its dated title and the successive headings of its argument.",
+    },
+  ],
   14: [],
   15: [],
   16: [],
@@ -1291,7 +1456,7 @@ const collections = {
   10: { id: "tome-10", title: "Histoire de France · Tome X", subtitle: "The Reformation · complete" },
   11: { id: "tome-11", title: "Histoire de France · Tome XI", subtitle: "The Wars of Religion · complete" },
   12: { id: "tome-12", title: "Histoire de France · Tome XII", subtitle: "The League and Henry IV · complete" },
-  13: { id: "tome-13", title: "Histoire de France · Tome XIII", subtitle: "Henry IV and Richelieu" },
+  13: { id: "tome-13", title: "Histoire de France · Tome XIII", subtitle: "Henry IV and Richelieu · complete" },
   14: { id: "tome-14", title: "Histoire de France · Tome XIV", subtitle: "Richelieu and the Fronde" },
   15: { id: "tome-15", title: "Histoire de France · Tome XV", subtitle: "Louis XIV and the Revocation of the Edict of Nantes" },
   16: { id: "tome-16", title: "Histoire de France · Tome XVI", subtitle: "Louis XIV and the Duke of Burgundy" },
@@ -1302,15 +1467,15 @@ const collections = {
 
 export const site: ReaderSite = {
   id: ID, name: "Michelet, Histoire de France", shortName: "Michelet",
-  eyebrow: "Jules Michelet · Histoire de France, tomes I–XII",
-  lede: "Read the first twelve volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
-  credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–XII, A. Lacroix &amp; Cie, 1876–1877, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
+  eyebrow: "Jules Michelet · Histoire de France, tomes I–XIII",
+  lede: "Read the first thirteen volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
+  credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–XIII, A. Lacroix &amp; Cie, 1876–1877, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
   corpus: "Michelet’s Histoire de France", searchHint: "Search the drafted volumes in French or English. Accents are optional: try <i>eclair</i> for <i>éclair</i>.",
   searchPlaceholder: "e.g. Juillet, résurrection, Strabon",
   countNote: "The lexicon counts only selected French readings in the first nine paragraphs of the 1869 preface and the first three of Celts and Iberians. It is not a frequency list of the whole history.",
   sides: [{ id: "fr", role: "source", label: "French" }, { id: "en", role: "translation", label: "English", lang: "en" }],
   collections: tomeNumbers.filter(tome => divisions[tome].length).map(tome => collections[tome]),
-  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII, frontIII, bookIVcontinued, bookV, contentsIII, frontIV, bookVcontinued, bookVI, contentsIV, frontV, bookVIend, bookVII, bookVIII, contentsV, frontVI, bookIX, bookX, bookXI, contentsVI, frontVII, bookXIcontinued, bookXII, bookXIII, bookXIV, contentsVII, frontVIII, bookXV, bookXVI, bookXVII, contentsVIII, frontIX, introIX, bookIrenaissance, contentsIX, frontX, chaptersX, contentsX, frontXI, chaptersXI, contentsXI, frontXII, chaptersXII, endXII, contentsXII],
+  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII, frontIII, bookIVcontinued, bookV, contentsIII, frontIV, bookVcontinued, bookVI, contentsIV, frontV, bookVIend, bookVII, bookVIII, contentsV, frontVI, bookIX, bookX, bookXI, contentsVI, frontVII, bookXIcontinued, bookXII, bookXIII, bookXIV, contentsVII, frontVIII, bookXV, bookXVI, bookXVII, contentsVIII, frontIX, introIX, bookIrenaissance, contentsIX, frontX, chaptersX, contentsX, frontXI, chaptersXI, contentsXI, frontXII, chaptersXII, endXII, contentsXII, frontXIII, chaptersXIII, notesXIII, contentsXIII],
   works: tomeNumbers.flatMap(tome => divisions[tome].map(({ pages, level = "Paragraph", ...division }) => ({
     ...division, collection: collections[tome].id, levels: [{ name: level, list: true, opening: true }],
     sources: { fr: `${edition(tome)} ${roman[tome]}, ${pages}.`, en: english },
