@@ -121,7 +121,7 @@
 1-2	حدثنا	_	_	_	_	_	_	_	_
 1	حدث	حَدَّث	VERB	_	Aspect=Perf|Gender=Masc|Number=Sing|Person=3|VerbForm=Fin|Voice=Act	_	_	_	Root=ح.د.ث|Diac=حَدَّثَ
 2	نا	نَحْنُ	PRON	_	Case=Acc|Number=Plur|Person=1|PronType=Prs	_	_	_	Diac=نا
-3	وثيمة	وثيمة	PROPN	_	Case=Nom	_	_	_	Diac=وثيمةُ
+3	وثيمة	وَثِيمَة	PROPN	_	Case=Nom	_	_	_	Diac=وَثِيمَةُ
 4	بن	اِبْن	NOUN	_	Case=Nom|Definite=Cons|Gender=Masc|Number=Sing	_	_	_	Root=ب.ن.ي|Diac=بْنُ
 5	موسى	مُوسَى	PROPN	_	Case=Gen	_	_	_	Diac=مُوسَى|SpaceAfter=No
 6	،	،	PUNCT	_	_	_	_	_	_
@@ -795,7 +795,7 @@
 36	ساحل	ساحِل	NOUN	_	Case=Acc|Definite=Cons|Gender=Masc|Number=Sing	_	_	_	Root=س.ح.ل|Diac=ساحِلَ
 37	البحر	بَحْر	NOUN	_	Case=Gen|Definite=Def|Gender=Masc|Number=Sing	_	_	_	Root=ب.ح.ر|Diac=البَحْرِ
 38	من	مِن	ADP	_	_	_	_	_	Diac=مِن
-39	أرض	أَرْض	NOUN	_	Case=Gen|Definite=Cons|Gender=Masc|Number=Sing	_	_	_	Root=أ.ر.ض|Diac=أَرْضِ
+39	أرض	أَرْض	NOUN	_	Case=Gen|Definite=Cons|Gender=Fem|Number=Sing	_	_	_	Root=أ.ر.ض|Diac=أَرْضِ
 40	مصر	مِصْر	PROPN	_	Case=Gen	_	_	_	Diac=مِصْرَ|SpaceAfter=No
 41	،	،	PUNCT	_	_	_	_	_	_
 42-43	فابتنى	_	_	_	_	_	_	_	_
@@ -953,7 +953,7 @@
 # text = إنما تلك الأرض كلها والذي ترى يحيط بها هو البحر، وإنما أراد ربك أن يريك الأرض وقد جعل لك سلطانا فيها، وسوف تعلم الجاهل وتثبت العالم، فسار حتى بلغ مغرب الشمس، ثم سار حتى بلغ مطلع الشمس، ثم أتى السدين وهما جبلان لينان يزلق عنهما كل شىء، فبنى السد، ثم أجاز يأجوج ومأجوج، فوجد قوما وجوههم وجوه الكلاب، يقاتلون يأجوج ومأجوج، ثم قطعهم فوجد أمة قصارا يقاتلون القوم الذين وجوههم وجوه الكلاب، ووجد أمة من الغرانيق يقاتلون القوم القصار، ثم مضى فوجد أمة من الحيات تلتقم الحية منها الصخرة العظيمة، ثم أفضى إلى البحر المدير بالأرض.
 1	إنما	إِنَّما	PART	_	_	_	_	_	Diac=إِنَّما
 2	تلك	ذٰلِكَ	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	Diac=تِلْكَ
-3	الأرض	أَرْض	NOUN	_	Case=Nom|Definite=Def|Gender=Masc|Number=Sing	_	_	_	Root=أ.ر.ض|Diac=الأَرْضُ
+3	الأرض	أَرْض	NOUN	_	Case=Nom|Definite=Def|Gender=Fem|Number=Sing	_	_	_	Root=أ.ر.ض|Diac=الأَرْضُ
 4-5	كلها	_	_	_	_	_	_	_	_
 4	كل	كُلّ	NOUN	_	Case=Nom|Definite=Cons|Gender=Masc|Number=Sing	_	_	_	Root=ك.ل.ل|Diac=كُلُّ
 5	ها	هِيَ	PRON	_	Case=Gen|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	Diac=ها
@@ -979,7 +979,7 @@
 21-22	يريك	_	_	_	_	_	_	_	_
 21	يري	أَرَى	VERB	_	Aspect=Imp|Gender=Masc|Mood=Sub|Number=Sing|Person=3|VerbForm=Fin|Voice=Act	_	_	_	Root=ر.أ.ي|Diac=يُرِيَ
 22	ك	أَنْتَ	PRON	_	Case=Acc|Gender=Masc|Number=Sing|Person=2|PronType=Prs	_	_	_	Diac=كَ
-23	الأرض	أَرْض	NOUN	_	Case=Acc|Definite=Def|Gender=Masc|Number=Sing	_	_	_	Root=أ.ر.ض|Diac=الأَرْضَ
+23	الأرض	أَرْض	NOUN	_	Case=Acc|Definite=Def|Gender=Fem|Number=Sing	_	_	_	Root=أ.ر.ض|Diac=الأَرْضَ
 24-25	وقد	_	_	_	_	_	_	_	_
 24	و	وَ	CCONJ	_	_	_	_	_	Diac=وَ
 25	قد	قَدْ	AUX	_	_	_	_	_	Diac=قَدْ
@@ -1111,7 +1111,7 @@
 133	المدير	مُدِير	ADJ	_	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	Root=د.و.ر|Diac=المُدِيرِ
 134-135	بالأرض	_	_	_	_	_	_	_	SpaceAfter=No
 134	ب	بِ	ADP	_	_	_	_	_	Diac=بِ
-135	الأرض	أَرْض	NOUN	_	Case=Gen|Definite=Def|Gender=Masc|Number=Sing	_	_	_	Root=أ.ر.ض|Diac=الأَرْضِ
+135	الأرض	أَرْض	NOUN	_	Case=Gen|Definite=Def|Gender=Fem|Number=Sing	_	_	_	Root=أ.ر.ض|Diac=الأَرْضِ
 136	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
 
 # sent_id = futuh-19.10.5
@@ -1214,7 +1214,7 @@
 # text = ملك مسح الأرض من تحتها بالأسباب.
 1	ملك	مَلِك	NOUN	_	Case=Nom|Definite=Ind|Gender=Masc|Number=Sing	_	_	_	Root=م.ل.ك|Diac=مَلِكٌ
 2	مسح	مَسَح	VERB	_	Aspect=Perf|Gender=Masc|Number=Sing|Person=3|VerbForm=Fin|Voice=Act	_	_	_	Root=م.س.ح|Diac=مَسَحَ
-3	الأرض	أَرْض	NOUN	_	Case=Acc|Definite=Def|Gender=Masc|Number=Sing	_	_	_	Root=أ.ر.ض|Diac=الأَرْضَ
+3	الأرض	أَرْض	NOUN	_	Case=Acc|Definite=Def|Gender=Fem|Number=Sing	_	_	_	Root=أ.ر.ض|Diac=الأَرْضَ
 4	من	مِن	ADP	_	_	_	_	_	Diac=مِن
 5-6	تحتها	_	_	_	_	_	_	_	_
 5	تحت	تَحْت	ADP	_	_	_	_	_	Diac=تَحْتِ
@@ -1536,7 +1536,7 @@
 46	عبد	عَبْد	PROPN	_	Case=Gen	_	_	_	Diac=عَبْدِ
 47	العزيز	عَزِيز	PROPN	_	Case=Gen|Definite=Def	_	_	_	Diac=العَزِيزِ
 48	بن	اِبْن	NOUN	_	Case=Gen|Definite=Cons|Gender=Masc|Number=Sing	_	_	_	Root=ب.ن.ي|Diac=بْنِ
-49	عمران	عُمْران	PROPN	_	Case=Gen	_	_	_	Diac=عُمْرانَ
+49	عمران	عِمْران	PROPN	_	Case=Gen	_	_	_	Diac=عِمْرانَ
 50	عن	عَن	ADP	_	_	_	_	_	Diac=عَن
 51	خازم	خازِم	PROPN	_	Case=Gen	_	_	_	Diac=خازِمِ
 52	بن	اِبْن	NOUN	_	Case=Gen|Definite=Cons|Gender=Masc|Number=Sing	_	_	_	Root=ب.ن.ي|Diac=بْنِ
@@ -1609,7 +1609,7 @@
 8	عبد	عَبْد	PROPN	_	Case=Gen	_	_	_	Diac=عَبْدِ
 9	العزيز	عَزِيز	PROPN	_	Case=Gen|Definite=Def	_	_	_	Diac=العَزِيزِ
 10	بن	اِبْن	NOUN	_	Case=Gen|Definite=Cons|Gender=Masc|Number=Sing	_	_	_	Root=ب.ن.ي|Diac=بْنِ
-11	عمران	عُمْران	PROPN	_	Case=Gen	_	_	_	Diac=عُمْرانَ|SpaceAfter=No
+11	عمران	عِمْران	PROPN	_	Case=Gen	_	_	_	Diac=عِمْرانَ|SpaceAfter=No
 12	،	،	PUNCT	_	_	_	_	_	_
 13	عن	عَن	ADP	_	_	_	_	_	Diac=عَن
 14	سليمان	سُلَيْمان	PROPN	_	Case=Gen	_	_	_	Diac=سُلَيْمانَ
@@ -1774,7 +1774,7 @@
 96	ه	هُوَ	PRON	_	Case=Gen|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	Diac=هِ
 97	السلام	سَلام	NOUN	_	Case=Nom|Definite=Def|Gender=Masc|Number=Sing	_	_	_	Root=س.ل.م|Diac=السَّلامُ
 98	على	عَلَى	ADP	_	_	_	_	_	Diac=عَلَى
-99	الأرض	أَرْض	NOUN	_	Case=Gen|Definite=Def|Gender=Masc|Number=Sing	_	_	_	Root=أ.ر.ض|Diac=الأَرْضِ
+99	الأرض	أَرْض	NOUN	_	Case=Gen|Definite=Def|Gender=Fem|Number=Sing	_	_	_	Root=أ.ر.ض|Diac=الأَرْضِ
 100	اتخذ	اِتَّخَذ	VERB	_	Aspect=Perf|Gender=Masc|Number=Sing|Person=3|VerbForm=Fin|Voice=Act	_	_	_	Root=أ.خ.ذ|Diac=اِتَّخَذَ
 101-102	بها	_	_	_	_	_	_	_	_
 101	ب	بِ	ADP	_	_	_	_	_	Diac=بِ
@@ -2496,7 +2496,7 @@
 14	ها	هِيَ	PRON	_	Case=Acc|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	Diac=ها
 15-17	وأرضها	_	_	_	_	_	_	_	SpaceAfter=No
 15	و	وَ	CCONJ	_	_	_	_	_	Diac=وَ
-16	أرض	أَرْض	NOUN	_	Case=Acc|Definite=Cons|Gender=Masc|Number=Sing	_	_	_	Root=أ.ر.ض|Diac=أَرْضَ
+16	أرض	أَرْض	NOUN	_	Case=Acc|Definite=Cons|Gender=Fem|Number=Sing	_	_	_	Root=أ.ر.ض|Diac=أَرْضَ
 17	ها	هِيَ	PRON	_	Case=Gen|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	Diac=ها
 18	،	،	PUNCT	_	_	_	_	_	_
 19-20	وكان	_	_	_	_	_	_	_	_
@@ -2759,7 +2759,7 @@
 8	مانعت	مانَع	VERB	_	Aspect=Perf|Gender=Fem|Number=Sing|Person=3|VerbForm=Fin|Voice=Act	_	_	_	Root=م.ن.ع|Diac=مانَعَتْ
 9	ه	هُوَ	PRON	_	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	Diac=هُ
 10-11	نفسها	_	_	_	_	_	_	_	SpaceAfter=No
-10	نفس	نَفْس	NOUN	_	Case=Nom|Definite=Cons|Gender=Masc|Number=Sing	_	_	_	Root=ن.ف.س|Diac=نَفْسُ
+10	نفس	نَفْس	NOUN	_	Case=Nom|Definite=Cons|Gender=Fem|Number=Sing	_	_	_	Root=ن.ف.س|Diac=نَفْسُ
 11	ها	هِيَ	PRON	_	Case=Gen|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	Diac=ها
 12	،	،	PUNCT	_	_	_	_	_	_
 13-14	فقوى	_	_	_	_	_	_	_	_
@@ -3298,7 +3298,7 @@
 29	،	،	PUNCT	_	_	_	_	_	_
 30	في	فِي	ADP	_	_	_	_	_	Diac=فِي
 31	أدنى	أَدْنَى	NOUN	_	Case=Gen|Definite=Cons|Gender=Masc|Number=Sing	_	_	_	Root=د.ن.و|Diac=أَدْنَى
-32	الأرض	أَرْض	NOUN	_	Case=Gen|Definite=Def|Gender=Masc|Number=Sing	_	_	_	Root=أ.ر.ض|Diac=الأَرْضِ
+32	الأرض	أَرْض	NOUN	_	Case=Gen|Definite=Def|Gender=Fem|Number=Sing	_	_	_	Root=أ.ر.ض|Diac=الأَرْضِ
 33-34	وهم	_	_	_	_	_	_	_	_
 33	و	وَ	CCONJ	_	_	_	_	_	Diac=وَ
 34	هم	هُمْ	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	Diac=هُم
@@ -3330,12 +3330,12 @@
 8	فارس	فارِس	PROPN	_	Case=Acc	_	_	_	Diac=فارِسَ
 9	فى	فِي	ADP	_	_	_	_	_	Diac=فِي
 10	أدنى	أَدْنَى	NOUN	_	Case=Gen|Definite=Cons|Gender=Masc|Number=Sing	_	_	_	Root=د.ن.و|Diac=أَدْنَى
-11	الأرض	أَرْض	NOUN	_	Case=Gen|Definite=Def|Gender=Masc|Number=Sing	_	_	_	Root=أ.ر.ض|Diac=الأَرْضِ|SpaceAfter=No
+11	الأرض	أَرْض	NOUN	_	Case=Gen|Definite=Def|Gender=Fem|Number=Sing	_	_	_	Root=أ.ر.ض|Diac=الأَرْضِ|SpaceAfter=No
 12	،	،	PUNCT	_	_	_	_	_	_
 13	يقول	قَالَ	VERB	_	Aspect=Imp|Gender=Masc|Mood=Ind|Number=Sing|Person=3|VerbForm=Fin|Voice=Act	_	_	_	Root=ق.و.ل|Diac=يَقُولُ
 14	فى	فِي	ADP	_	_	_	_	_	Diac=فِي
 15	طرف	طَرَف	NOUN	_	Case=Gen|Definite=Cons|Gender=Masc|Number=Sing	_	_	_	Root=ط.ر.ف|Diac=طَرَفِ
-16	الأرض	أَرْض	NOUN	_	Case=Gen|Definite=Def|Gender=Masc|Number=Sing	_	_	_	Root=أ.ر.ض|Diac=الأَرْضِ
+16	الأرض	أَرْض	NOUN	_	Case=Gen|Definite=Def|Gender=Fem|Number=Sing	_	_	_	Root=أ.ر.ض|Diac=الأَرْضِ
 17	الشام	شَام	PROPN	_	Case=Gen|Definite=Def	_	_	_	Diac=الشّامِ|SpaceAfter=No
 18	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
 

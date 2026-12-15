@@ -232,7 +232,7 @@
 73	في	فِي	ADP	_	_	_	_	_	Diac=فِي
 74	ه	هُوَ	PRON	_	Case=Gen|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	Diac=هِ
 75	من	مِن	ADP	_	_	_	_	_	Diac=مِن
-76	الأرض	أَرْض	NOUN	_	Case=Gen|Definite=Def|Gender=Masc|Number=Sing	_	_	_	Root=أ.ر.ض|Diac=الأَرْضِ
+76	الأرض	أَرْض	NOUN	_	Case=Gen|Definite=Def|Gender=Fem|Number=Sing	_	_	_	Root=أ.ر.ض|Diac=الأَرْضِ
 77-78	والزرع	_	_	_	_	_	_	_	_
 77	و	وَ	CCONJ	_	_	_	_	_	Diac=وَ
 78	الزرع	زَرْع	NOUN	_	Case=Gen|Definite=Def|Gender=Masc|Number=Sing	_	_	_	Root=ز.ر.ع|Diac=الزَّرْعِ
@@ -752,7 +752,7 @@
 10-11	يسأله	_	_	_	_	_	_	_	_
 10	يسأل	سَأَل	VERB	_	Aspect=Imp|Gender=Masc|Mood=Ind|Number=Sing|Person=3|VerbForm=Fin|Voice=Act	_	_	_	Root=س.أ.ل|Diac=يَسْأَلُ
 11	ه	هُوَ	PRON	_	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	Diac=هُ
-12	أرضا	أَرْض	NOUN	_	Case=Acc|Definite=Ind|Gender=Masc|Number=Sing	_	_	_	Root=أ.ر.ض|Diac=أَرْضاً
+12	أرضا	أَرْض	NOUN	_	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing	_	_	_	Root=أ.ر.ض|Diac=أَرْضاً
 13	يسترفق	اِسْتَرْفَق	VERB	_	Aspect=Imp|Gender=Masc|Mood=Ind|Number=Sing|Person=3|VerbForm=Fin|Voice=Act	_	_	_	Root=ر.ف.ق|Diac=يَسْتَرْفِقُ
 14-15	فيها	_	_	_	_	_	_	_	_
 14	في	فِي	ADP	_	_	_	_	_	Diac=فِي
@@ -799,7 +799,7 @@
 2	أصلح	أَصْلَح	VERB	_	Aspect=Perf|Gender=Masc|Number=Sing|Person=3|VerbForm=Fin|Voice=Act	_	_	_	Root=ص.ل.ح|Diac=أَصْلَحَ
 3	ك	أَنْتَ	PRON	_	Case=Acc|Gender=Masc|Number=Sing|Person=2|PronType=Prs	_	_	_	Diac=كَ
 4	الله	اللَّه	PROPN	_	Case=Nom|Definite=Def	_	_	_	Diac=اللّٰهُ
-5	أرضا	أَرْض	NOUN	_	Case=Acc|Definite=Ind|Gender=Masc|Number=Sing	_	_	_	Root=أ.ر.ض|Diac=أَرْضاً
+5	أرضا	أَرْض	NOUN	_	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing	_	_	_	Root=أ.ر.ض|Diac=أَرْضاً
 6	صالحة	صالِح	ADJ	_	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing	_	_	_	Root=ص.ل.ح|Diac=صالِحَةً|SpaceAfter=No
 7	،	،	PUNCT	_	_	_	_	_	_
 8-9	فقال	_	_	_	_	_	_	_	_
@@ -830,7 +830,7 @@
 15	يؤخذ	أَخَذ	VERB	_	Aspect=Imp|Gender=Masc|Mood=Sub|Number=Sing|Person=3|VerbForm=Fin|Voice=Pass	_	_	_	Root=أ.خ.ذ|Diac=يُؤْخَذَ
 16	من	مِن	ADP	_	_	_	_	_	Diac=مِن
 17-18	أنفسهم	_	_	_	_	_	_	_	_
-17	أنفس	نَفْس	NOUN	_	Case=Gen|Definite=Cons|Gender=Masc|Number=Sing	_	_	_	Root=ن.ف.س|Diac=أَنْفُسِ
+17	أنفس	نَفْس	NOUN	_	Case=Gen|Definite=Cons|Gender=Fem|Number=Sing	_	_	_	Root=ن.ف.س|Diac=أَنْفُسِ
 18	هم	هُمْ	PRON	_	Case=Gen|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	Diac=هِم
 19	شىء	شَيْء	NOUN	_	Case=Nom|Definite=Ind|Gender=Masc|Number=Sing	_	_	_	Root=ش.ي.ء|Diac=شَيْءٌ|SpaceAfter=No
 20	،	،	PUNCT	_	_	_	_	_	_
@@ -985,7 +985,7 @@
 # text = انظر إلى أرض تعجبك، فاختط فيها وابتن، فقال:
 1	انظر	نَظَر	VERB	_	Gender=Masc|Mood=Imp|Number=Sing|Person=2|VerbForm=Fin|Voice=Act	_	_	_	Root=ن.ظ.ر|Diac=اُنْظُرْ
 2	إلى	إِلَى	ADP	_	_	_	_	_	Diac=إِلَى
-3	أرض	أَرْض	NOUN	_	Case=Gen|Definite=Ind|Gender=Masc|Number=Sing	_	_	_	Root=أ.ر.ض|Diac=أَرْضٍ
+3	أرض	أَرْض	NOUN	_	Case=Gen|Definite=Ind|Gender=Fem|Number=Sing	_	_	_	Root=أ.ر.ض|Diac=أَرْضٍ
 4-5	تعجبك	_	_	_	_	_	_	_	SpaceAfter=No
 4	تعجب	أَعْجَب	VERB	_	Aspect=Imp|Gender=Fem|Mood=Ind|Number=Sing|Person=3|VerbForm=Fin|Voice=Act	_	_	_	Root=ع.ج.ب|Diac=تُعْجِبُ
 5	ك	أَنْتَ	PRON	_	Case=Acc|Gender=Masc|Number=Sing|Person=2|PronType=Prs	_	_	_	Diac=كَ
@@ -1036,7 +1036,7 @@
 3	يؤخذ	أَخَذ	VERB	_	Aspect=Imp|Gender=Masc|Mood=Sub|Number=Sing|Person=3|VerbForm=Fin|Voice=Pass	_	_	_	Root=أ.خ.ذ|Diac=يُؤْخَذَ
 4	من	مِن	ADP	_	_	_	_	_	Diac=مِن
 5-6	أرضهم	_	_	_	_	_	_	_	_
-5	أرض	أَرْض	NOUN	_	Case=Gen|Definite=Cons|Gender=Masc|Number=Sing	_	_	_	Root=أ.ر.ض|Diac=أَرْضِ
+5	أرض	أَرْض	NOUN	_	Case=Gen|Definite=Cons|Gender=Fem|Number=Sing	_	_	_	Root=أ.ر.ض|Diac=أَرْضِ
 6	هم	هُمْ	PRON	_	Case=Gen|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	Diac=هِم
 7	شىء	شَيْء	NOUN	_	Case=Nom|Definite=Ind|Gender=Masc|Number=Sing	_	_	_	Root=ش.ي.ء|Diac=شَيْءٌ|SpaceAfter=No
 8	،	،	PUNCT	_	_	_	_	_	_
@@ -2011,7 +2011,7 @@
 1	ف	فَ	CCONJ	_	_	_	_	_	Diac=فَ
 2	فتح	فَتَح	VERB	_	Aspect=Perf|Gender=Masc|Number=Sing|Person=3|VerbForm=Fin|Voice=Act	_	_	_	Root=ف.ت.ح|Diac=فَتَحَ
 3	الله	اللَّه	PROPN	_	Case=Nom|Definite=Def	_	_	_	Diac=اللّٰهُ
-4	أرض	أَرْض	NOUN	_	Case=Acc|Definite=Cons|Gender=Masc|Number=Sing	_	_	_	Root=أ.ر.ض|Diac=أَرْضَ
+4	أرض	أَرْض	NOUN	_	Case=Acc|Definite=Cons|Gender=Fem|Number=Sing	_	_	_	Root=أ.ر.ض|Diac=أَرْضَ
 5	مصر	مِصْر	PROPN	_	Case=Gen	_	_	_	Diac=مِصْرَ
 6-7	كلها	_	_	_	_	_	_	_	_
 6	كل	كُلّ	NOUN	_	Case=Acc|Definite=Cons|Gender=Masc|Number=Sing	_	_	_	Root=ك.ل.ل|Diac=كُلِّ
