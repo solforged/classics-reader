@@ -156,8 +156,8 @@ Friedrich Andreas Perthes, 1878), from the University of California copy that Go
 half-volumes: Internet Archive item [`bub_gb_McM_AQAAIAAJ`](https://archive.org/details/bub_gb_McM_AQAAIAAJ). The book
 is in the public domain. It is cited *Hell.² II.1* and *Hell.² II.2* by half-volume, each paginated from 1.
 
-Included so far: from the first half-volume, Book One, chapter 1 (pp. 1–39): Alexander's death and the settlement at
-Babylon.
+Included so far: from the first half-volume, Book One, chapters 1–2 (pp. 1–88): Alexander's death and the settlement at
+Babylon, and the Lamian War.
 
 The pages were made as those of Theil 1 were: each was transcribed from its image, starting from Tesseract 5
 (`frak2021`) on this copy, with Tesseract on the University of Michigan copy
@@ -170,9 +170,11 @@ title page (p. 1) is leaf 12 of this copy; p. 2 is blank and was not scanned.
 
 Left out, as in Theil 1: the title pages and table of contents, running heads (which carry the year and Olympiad on odd
 pages), page numbers and signatures, and the footnote markers in the German. The title page of Book One (p. 1) is given
-as a heading. Two notes have no marker of their own in print. On p. 15 note 3, on Perdikkas' character and descent, is
+as a heading. A chapter opens with its title, the years it covers (*323 — 322.*) and its summary, each given as a
+heading. Two notes have no marker of their own in print. On p. 15 note 3, on Perdikkas' character and descent, is
 printed without a marker in both copies; it is attached at *Persönlichkeit*. On p. 36 the marker ³ is printed twice
-(after *eingesetzt hatte* and after *Phalangen*) for one note on the Argyraspids; it is attached at *Phalangen*.
+(after *eingesetzt hatte* and after *Phalangen*) for one note on the Argyraspids; it is attached at *Phalangen*. On
+pp. 73 and 74 the page's only note is printed ¹) but its marker in the text ³) and ²); both are taken as ¹.
 
 The Hebrew of two coin legends (pp. 7, 28: אלכסנדר, ברס, אריורת) is given in Hebrew letters as printed.
 
@@ -190,3 +192,12 @@ Misprints corrected in Theil 2:
 | II.1 33 n. 1 | *τὸν Ἰνδον* | *Ἰνδὸν* |
 | II.1 33 n. 2 | *Diod. XIII. 3* | *XVIII. 3* |
 | II.1 36 n. 3 | *hervortreteude* | *hervortretende* |
+| II.1 48 | *büßeu* | *büßen* |
+| II.1 55 n. 1 | *Paus. 1. 25. 4* | *I. 25. 4* |
+| II.1 56 n. 2 | *ἠωνίζετο* | *ἠγωνίζετο* |
+| II.1 72 n. 1 | *Plut..; Phoc. 26* | *Plut. Phoc. 26* |
+| II.1 73 n. 1 | *Diod. XIII. 17* | *XVIII. 17* |
+| II.1 76 n. 1 | *Diod. XIII. 18* | *XVIII. 18* |
+| II.1 81 n. 1 | *ειάθησαν*; *βουλεμένοις* | *εἰάθησαν*; *βουλομένοις* |
+| II.1 83 n. 1 (p. 84) | *anft* | *sanft* |
+| II.1 87 | *makedo-donisches* | *makedonisches* |

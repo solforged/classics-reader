@@ -100,6 +100,7 @@ export const WORK_SLUGS = [
   "hellenismus-chronologie",
   "hellenismus-materialien",
   "hellenismus-babylon",
+  "hellenismus-lamia",
 ] as const;
 
 export type WorkSlug = (typeof WORK_SLUGS)[number];

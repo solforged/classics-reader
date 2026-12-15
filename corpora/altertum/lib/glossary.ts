@@ -13107,7 +13107,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Eurymedon",
     pos: "proper noun",
-    gloss: "the Eurymedon, river in Pamphylia (south Asia Minor) where Kimon won his victory; the altar of Pheme at Athens is said to have been set up after it",
+    gloss: "the Eurymedon, river in Pamphylia (south Asia Minor) where Kimon won his victory; the altar of Pheme at Athens is said to have been set up after it; in Droysen also Eurymedon, the hierophant who accused Aristotle of impiety (323 BC); read by context",
   },
   {
     head: "Kimon",
@@ -19700,7 +19700,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Lamia",
     pos: "proper noun",
-    gloss: "Lamia, a town in Thessaly, one of the places where the month name Ἀπελλαῖος is found",
+    gloss: "Lamia, a town in Thessaly (properly in Malis, above the Malian Gulf), one of the places where the month name Ἀπελλαῖος is found; there the Greeks besieged Antipater in the Lamian War (323–322 BC)",
   },
   {
     head: "Tamassos",
@@ -22853,7 +22853,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Herakleia",
     pos: "proper noun",
-    gloss: "Heraclea Pontica, the Megarian colony on the Black Sea coast (modern Karadeniz Ereğli), seat of philosophizing tyrants",
+    gloss: "Heraclea: Heraclea Pontica, the Megarian colony on the Black Sea coast (modern Karadeniz Ereğli), seat of philosophizing tyrants; and Heraclea Trachinia below Mount Oeta, by Thermopylae; read by context",
   },
   {
     head: "Herakleiden",
@@ -23018,7 +23018,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Kleitos",
     pos: "proper noun",
-    gloss: "Cleitus, king of the Illyrian Dardanians, who fought Alexander at Pelion in 335 BC",
+    gloss: "Cleitus: king of the Illyrian Dardanians, who fought Alexander at Pelion in 335 BC; Cleitus the Black, Alexander’s companion, whom he killed at Maracanda (328 BC); and Cleitus the White, the Macedonian admiral who defeated the Athenian fleet in the Lamian War (322 BC); read by context",
   },
   {
     head: "Kleruche",
@@ -23328,7 +23328,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Nikaia",
     pos: "proper noun",
-    gloss: "Nicaea, the fortress at the eastern end of the pass of Thermopylae",
+    gloss: "Nicaea: the fortress at the eastern end of the pass of Thermopylae; and Antipater’s daughter, married to Perdiccas (322 BC); read by context",
   },
   {
     head: "Nikanor",
@@ -24288,7 +24288,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Aristonikos",
     pos: "proper noun",
-    gloss: "Aristonicus, tyrant of Methymna on Lesbos, driven out in 333–332 BC",
+    gloss: "Aristonicus: tyrant of Methymna on Lesbos, driven out in 333–332 BC; and Aristonicus of Marathon, Athenian orator put to death with Hyperides (322 BC); read by context",
   },
   {
     head: "Ariobarzanes",
@@ -24673,7 +24673,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Menon",
     pos: "proper noun",
-    gloss: "Menon, made satrap of Coele-Syria by Alexander (332 BC)",
+    gloss: "Menon: made satrap of Coele-Syria by Alexander (332 BC); and Menon of Pharsalus, the Thessalian hipparch who fought for the Greeks in the Lamian War and fell against Polysperchon (321 BC); read by context",
   },
   {
     head: "Methymna",
@@ -27428,7 +27428,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Archias",
     pos: "proper noun",
-    gloss: "Archias of Pella, trierarch in Nearchus’ fleet (325 BC), who explored the Persian Gulf as far as the islands of Icarus and Tylos",
+    gloss: "Archias: Archias of Pella, trierarch in Nearchus’ fleet (325 BC), who explored the Persian Gulf as far as the islands of Icarus and Tylos; and Archias of Thurii, the former actor who hunted down the anti-Macedonian orators for Antipater (322 BC); read by context",
   },
   {
     head: "Areiopag",
@@ -33353,5 +33353,371 @@ export const GLOSSARY: readonly GlossaryItem[] = [
     head: "Delphoi",
     pos: "proper noun",
     gloss: "Delphi (Droysen’s Greek form), the oracle of Apollo in Phocis",
+  },
+  // Droysen, Geschichte der Diadochen, chapter 2: the Lamian War
+  {
+    head: "Heimath",
+    pos: "noun",
+    gloss: "home, native land (the older spelling of Heimat)",
+  },
+  {
+    head: "Antiphilos",
+    pos: "proper noun",
+    gloss: "Antiphilus, Athenian general who succeeded Leosthenes in command of the Greek army in the Lamian War and defeated Leonnatus (322 BC)",
+  },
+  {
+    head: "Philon",
+    pos: "proper noun",
+    gloss: "Philon, an Aenianian, elected leader of the Greek settlers who rose in Upper Asia after Alexander’s death (323 BC)",
+  },
+  {
+    head: "Lipodoros",
+    pos: "proper noun",
+    gloss: "Lipodorus, an officer of the Greek settlers in Upper Asia whom Peithon won over to betray them (323 BC)",
+  },
+  {
+    head: "Hipparchos",
+    pos: "proper noun",
+    gloss: "Hipparchus, son of Asclepiades, who brought the news of Alexander’s death to Athens (323 BC)",
+  },
+  {
+    head: "Asklepiades",
+    pos: "proper noun",
+    gloss: "Asclepiades, father of the Hipparchus who brought the news of Alexander’s death to Athens",
+  },
+  {
+    head: "Kallimedon",
+    pos: "proper noun",
+    gloss: "Callimedon, called the Crab, pro-Macedonian Athenian orator, banished in 323 BC",
+  },
+  {
+    head: "Polyeuktos",
+    pos: "proper noun",
+    gloss: "Polyeuctus of Sphettus, Athenian orator of the anti-Macedonian party, Demosthenes’ ally",
+  },
+  {
+    head: "Sphettier",
+    pos: "proper noun",
+    gloss: "a man of Sphettus, an Attic deme",
+  },
+  {
+    head: "Paianier",
+    pos: "proper noun",
+    gloss: "a man of Paeania, the Attic deme of Demosthenes and his cousin Demon",
+  },
+  {
+    head: "Karystier",
+    pos: "proper noun",
+    gloss: "a man of Carystus, the town in southern Euboea; plural, the Carystians",
+  },
+  {
+    head: "Areopagit",
+    pos: "proper noun",
+    gloss: "an Areopagite, a member of the Areopagus, the Athenian council of former archons",
+  },
+  {
+    head: "Xenokrates",
+    pos: "proper noun",
+    gloss: "Xenocrates of Chalcedon (396–314 BC), head of Plato’s Academy, one of the Athenian envoys to Antipater in 322 BC",
+  },
+  {
+    head: "Sippas",
+    pos: "proper noun",
+    gloss: "Sippas, the strategus whom Antipater left in Macedonia when he marched against the Greeks (323 BC)",
+  },
+  {
+    head: "Aryptaios",
+    pos: "proper noun",
+    gloss: "Aryptaeus, leader of the Molossians, who joined the Greeks in the Lamian War and then went over to the Macedonians",
+  },
+  {
+    head: "Phthia",
+    pos: "proper noun",
+    gloss: "Phthia, daughter of Menon of Pharsalus, wife of King Aeacides of Epirus and mother of Pyrrhus",
+  },
+  {
+    head: "Euetion",
+    pos: "proper noun",
+    gloss: "Euetion, the Athenian admiral whom Cleitus defeated in the Lamian War (322 BC)",
+  },
+  {
+    head: "Mikion",
+    pos: "proper noun",
+    gloss: "Micion, Macedonian commander whose landing at Rhamnus in Attica Phocion beat off (322 BC)",
+  },
+  {
+    head: "Metrobios",
+    pos: "proper noun",
+    gloss: "Metrobius, commander of Athenian ships sent out in the Lamian War",
+  },
+  {
+    head: "Eukrates",
+    pos: "proper noun",
+    gloss: "Eucrates, Athenian orator of the anti-Macedonian party, put to death with Hyperides (322 BC)",
+  },
+  {
+    head: "Phila",
+    pos: "proper noun",
+    gloss: "Phila, Antipater’s eldest daughter, married to Craterus (322 BC) and later to Demetrius Poliorcetes",
+  },
+  {
+    head: "Aiakos",
+    pos: "proper noun",
+    gloss: "Aeacus, mythical king of Aegina, son of Zeus, with a sanctuary on the island",
+  },
+  {
+    head: "Kreon",
+    pos: "proper noun",
+    gloss: "Creon, the ruler of Thebes in Sophocles’ Antigone, who forbade the burial of Polynices",
+  },
+  {
+    head: "Jakchos",
+    pos: "proper noun",
+    gloss: "Iacchus, the god of the Eleusinian procession; his day, 20 Boedromion, was the sixth of the Great Mysteries",
+  },
+  {
+    head: "Phalara",
+    pos: "proper noun",
+    gloss: "Phalara, the harbour of Lamia on the Malian Gulf",
+  },
+  {
+    head: "Spercheios",
+    pos: "proper noun",
+    gloss: "the Spercheius, the river of the Malian plain below Lamia",
+  },
+  {
+    head: "Kranon",
+    pos: "proper noun",
+    gloss: "Crannon (Kranon), town of Thessaly south-west of Larissa, where Antipater and Craterus defeated the Greeks in 322 BC",
+  },
+  {
+    head: "Oiniadai",
+    pos: "proper noun",
+    gloss: "Oeniadae, town of Acarnania at the mouth of the Achelous, taken by the Aetolians",
+  },
+  {
+    head: "Rhamnus",
+    pos: "proper noun",
+    gloss: "Rhamnus, Attic deme and fortress on the north-east coast of Attica",
+  },
+  {
+    head: "Pagasai",
+    pos: "proper noun",
+    gloss: "Pagasae, port of Thessaly on the Pagasaean Gulf",
+  },
+  {
+    head: "Kithaironpass",
+    pos: "proper noun",
+    gloss: "the pass over Mount Cithaeron, between Attica and Boeotia",
+  },
+  {
+    head: "Pelinnaion",
+    pos: "proper noun",
+    gloss: "Pelinnaeum, town of Histiaeotis in Thessaly, enlarged by Philip II",
+  },
+  {
+    head: "Alyzia",
+    pos: "proper noun",
+    gloss: "Alyzia, town of Acarnania on the Ionian Sea",
+  },
+  {
+    head: "Troizen",
+    pos: "proper noun",
+    gloss: "Troezen, city of the Argolid across the Saronic Gulf from Athens",
+  },
+  {
+    head: "Meliteia",
+    pos: "proper noun",
+    gloss: "Meliteia, town on the northern slope of Mount Othrys in Achaea Phthiotis",
+  },
+  {
+    head: "Echinos",
+    pos: "proper noun",
+    gloss: "Echinus, harbour town on the Malian Gulf east of Lamia",
+  },
+  {
+    head: "Paralia",
+    pos: "proper noun",
+    gloss: "Paralia, the coastal district of Attica",
+  },
+  {
+    head: "Aphetai",
+    pos: "proper noun",
+    gloss: "Aphetae, harbour at the entrance of the Pagasaean Gulf",
+  },
+  {
+    head: "Pharsalos",
+    pos: "proper noun",
+    gloss: "Pharsalus, city of Thessaly",
+  },
+  {
+    head: "Thurioi",
+    pos: "proper noun",
+    gloss: "Thurii, Athenian colony in southern Italy",
+  },
+  {
+    head: "Kleonai",
+    pos: "proper noun",
+    gloss: "Cleonae, town of the Argolid between Argos and Corinth",
+  },
+  {
+    head: "Akarnane",
+    pos: "proper noun",
+    gloss: "an Acarnanian, of Acarnania in western Greece; plural Akarnanen, the Acarnanians",
+  },
+  {
+    head: "Aitolier",
+    pos: "proper noun",
+    gloss: "an Aetolian (Droysen also writes Aitoler)",
+  },
+  {
+    head: "Boiotier",
+    pos: "proper noun",
+    gloss: "a Boeotian (Droysen also writes Boioter)",
+  },
+  {
+    head: "Oitaier",
+    pos: "proper noun, plural",
+    gloss: "the Oetaeans, the people of Mount Oeta",
+  },
+  {
+    head: "Doloper",
+    pos: "proper noun, plural",
+    gloss: "the Dolopians, mountain people of south-west Thessaly",
+  },
+  {
+    head: "Odrysenfürst",
+    pos: "noun",
+    gloss: "prince of the Odrysians, the Thracian people whose kingdom lay on the Hebrus; here Seuthes",
+  },
+  {
+    head: "phtiotisch",
+    pos: "adjective",
+    gloss: "Phthiotic, of Achaea Phthiotis in southern Thessaly; das phtiotische Theben, Phthiotic Thebes",
+  },
+  {
+    head: "keraunisch",
+    pos: "adjective",
+    gloss: "Ceraunian: die keraunischen Berge, the Ceraunian mountains on the coast of Epirus",
+  },
+  {
+    head: "dodonaiisch",
+    pos: "adjective",
+    gloss: "of Dodona, the oracle of Zeus in Epirus",
+  },
+  {
+    head: "echinadisch",
+    pos: "adjective",
+    gloss: "of the Echinades, the islands off the mouth of the Achelous",
+  },
+  {
+    head: "lichadisch",
+    pos: "adjective",
+    gloss: "of the Lichades, the islets off the north-western cape of Euboea",
+  },
+  {
+    head: "antimakedonisch",
+    pos: "adjective",
+    gloss: "anti-Macedonian",
+  },
+  {
+    head: "Paranomie",
+    pos: "noun",
+    gloss: "paranomia, an unlawful proposal; at Athens the indictment (γραφὴ παρανόμων) of a speaker for an unlawful decree",
+  },
+  {
+    head: "Ekklesie",
+    pos: "noun",
+    gloss: "the ecclesia, the citizens’ assembly of Athens",
+  },
+  {
+    head: "Atimie",
+    pos: "noun",
+    gloss: "atimia, loss of civic rights at Athens, disfranchisement",
+  },
+  {
+    head: "Pentere",
+    pos: "noun",
+    gloss: "a quinquereme, a warship with five files of oarsmen",
+  },
+  {
+    head: "Leiturgie",
+    pos: "noun",
+    gloss: "a liturgy, a public service at Athens paid for by a wealthy citizen",
+  },
+  {
+    head: "Choregie",
+    pos: "noun",
+    gloss: "the choregia, the liturgy of equipping and training a chorus for a festival",
+  },
+  {
+    head: "Kleruch",
+    pos: "noun",
+    gloss: "a cleruch, an Athenian citizen settled on land abroad who kept his citizenship",
+  },
+  {
+    head: "Metoike",
+    pos: "noun",
+    gloss: "a metic, a resident alien at Athens",
+  },
+  {
+    head: "Epimelet",
+    pos: "noun",
+    gloss: "an epimeletes, overseer or administrator",
+  },
+  {
+    head: "Daduche",
+    pos: "noun",
+    gloss: "the daduchus, the torch-bearer, a priest of the Eleusinian Mysteries",
+  },
+  {
+    head: "Hierophant",
+    pos: "noun",
+    gloss: "the hierophant, the chief priest of the Eleusinian Mysteries",
+  },
+  {
+    head: "Seeurkunde",
+    pos: "noun",
+    gloss: "naval record; die Seeurkunden, the inventories of the Athenian dockyards, edited by Boeckh",
+  },
+  {
+    head: "Satrapenwirthschaft",
+    pos: "noun",
+    gloss: "the rule of the satraps, government by satraps",
+  },
+  {
+    head: "Militärcolonie",
+    pos: "noun",
+    gloss: "military colony",
+  },
+  {
+    head: "Souverainetät",
+    pos: "noun",
+    gloss: "sovereignty",
+  },
+  {
+    head: "Insubordination",
+    pos: "noun",
+    gloss: "insubordination",
+  },
+  {
+    head: "Insurrection",
+    pos: "noun",
+    gloss: "insurrection, rising",
+  },
+  {
+    head: "Schatzung",
+    pos: "noun",
+    gloss: "assessment, the valuation of property for taxation",
+  },
+  {
+    head: "Kriegsdecret",
+    pos: "noun",
+    gloss: "decree of war",
+  },
+  {
+    head: "contumaciam",
+    pos: "Latin phrase",
+    gloss: "in contumaciam (Latin): by default, in the defendant’s absence",
   },
 ];

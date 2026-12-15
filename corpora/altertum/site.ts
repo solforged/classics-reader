@@ -216,9 +216,11 @@ export const site: ReaderSite = {
         "Indus to the Ocean, and the last years, from the march through the Gedrosian desert and the weddings at " +
         "Susa through the mutiny at Opis and Alexander’s policy for the empire to his death in Babylon. The " +
         "appendices treat the chronology of Alexander’s death and of Diodorus, and the sources for his history. " +
-        "From the second volume, the <i>Geschichte der Diadochen</i> (1878), follows the first chapter of Book " +
+        "From the second volume, the <i>Geschichte der Diadochen</i> (1878), follow the first two chapters of Book " +
         "One: Alexander’s death, the struggle between the cavalry and the infantry over the succession, and the " +
-        "distribution of the satrapies at Babylon.",
+        "distribution of the satrapies at Babylon; then the Lamian War, from the rising of the Greeks after " +
+        "Alexander’s death through the siege of Lamia and the battle of Crannon to the capitulation of Athens and " +
+        "Demosthenes’ death.",
       notes: {
         credit: "Droysen’s footnote, in his German and in English.",
         introLabel: "About this text",
@@ -907,6 +909,18 @@ export const site: ReaderSite = {
         "agreement between them; the lustration of the army and Meleager’s death; the distribution of the satrapies.",
       group: DIADOCHEN_1_GROUP,
     }, "pp. 1–39", "II.1"),
+    hellenismusChapter({
+      slug: "hellenismus-lamia",
+      title: "Der lamische Krieg — Demosthenes Tod",
+      english: "The Lamian War — Demosthenes’ Death",
+      summary: "Volume II, Book One, chapter 2: the peoples of Asia at Alexander’s death and the rising of the Greeks " +
+        "settled in Upper Asia; Athens at Alexander’s death, its preparations for war and the Greeks who joined it; " +
+        "Antipater’s preparations, the engagement at Heraclea and his siege in Lamia; Leosthenes’ death and " +
+        "Antiphilus’ command; Demosthenes’ return; Leonnatus’ approach and fall; the war at sea; the battle of " +
+        "Crannon, the negotiations and the capitulation of Athens; Demosthenes’ death; Antipater’s position and the " +
+        "war with the Aetolians.",
+      group: DIADOCHEN_1_GROUP,
+    }, "pp. 40–88", "II.1"),
   ],
   sourceNotes: {},
   notes: {
