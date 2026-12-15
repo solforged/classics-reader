@@ -61,6 +61,10 @@ const contentsXIII = "Tome XIII · Table des matières · Contents";
 const frontXIV = "Tome XIV · Pièces liminaires · Front matter";
 const chaptersXIV = "Tome XIV · Chapitres I–XXVI · 1618–1659";
 const contentsXIV = "Tome XIV · Table des matières · Contents";
+const frontXV = "Tome XV · Pièces liminaires · Front matter";
+const chaptersXV = "Tome XV · Chapitres I–XXVIII · 1661–1690";
+const notesXV = "Tome XV · Notes et éclaircissements";
+const contentsXV = "Tome XV · Table des matières · Contents";
 const roman: Record<Tome, string> = {
   1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII", 9: "IX", 10: "X",
   11: "XI", 12: "XII", 13: "XIII", 14: "XIV", 15: "XV", 16: "XVI", 17: "XVII", 18: "XVIII", 19: "XIX",
@@ -275,6 +279,36 @@ export const englishHeadings: Record<string, readonly string[]> = {
   "michelet-t14-c24": ["CHAPTER XXIV", "END OF THE FRONDE—THE TERRORISM OF CONDÉ—MASSACRE AT THE HÔTEL DE VILLE\n1652"],
   "michelet-t14-c25": ["CHAPTER XXV", "TURENNE RESTORES MAZARIN.—REIGN OF MAZARIN\n1652-1657"],
   "michelet-t14-c26": ["CHAPTER XXVI", "UNIVERSAL PEACE.—TRIUMPH AND DEATH OF MAZARIN\n1658-1659"],
+  "michelet-t15-preface": ["HISTORY\nOF FRANCE", "PREFACE"],
+  "michelet-t15-c1": ["HISTORY\nOF FRANCE", "CHAPTER ONE\nTHE KING AND EUROPE—FOUQUET—COLBERT\n1661"],
+  "michelet-t15-c2": ["CHAPTER II\nMADAME—FALL OF FOUQUET—LA VALLIÈRE\n1661"],
+  "michelet-t15-c3": ["CHAPTER III\nTHE PLOT AGAINST MADAME—MORIN BURNED ALIVE\n1662-1663"],
+  "michelet-t15-c4": ["CHAPTER IV\nMOLIÈRE AND MADAME\n1663-1665"],
+  "michelet-t15-c5": ["CHAPTER V\nMOLIÈRE AND COLBERT—DON JUAN—THE GRANDS JOURS\n1665"],
+  "michelet-t15-c6": ["CHAPTER VI\nTHE MISANTHROPE—THE KING DEFIES EUROPE, ATTACKS EUROPE\n1662-1666"],
+  "michelet-t15-c7": ["CHAPTER VII\nTHE CONQUEST OF FLANDERS—MONTESPAN—AMPHITRYON\n1667"],
+  "michelet-t15-c8": ["CHAPTER VIII\nGREATNESS OF THE KING—CREATIONS OF COLBERT—THE KING STOPPED BY HOLLAND\n1668"],
+  "michelet-t15-c9": ["CHAPTER IX\nTHE COLLAPSE OF PUBLIC MORALS—DEPOPULATION OF SOUTHERN EUROPE\n1668"],
+  "michelet-t15-c10": ["CHAPTER X\nDEATH OF MADAME\n1667-1670"],
+  "michelet-t15-c11": ["CHAPTER XI\nPRELUDES TO THE WAR OF HOLLAND\n1670-1672"],
+  "michelet-t15-c12": ["CHAPTER XII\nWAR OF HOLLAND\n1672"],
+  "michelet-t15-c13": ["CHAPTER XIII\nWILLIAM.—DEATH OF THE DE WITTS.—GERMANY AND ENGLAND AGAINST FRANCE\n1672-1673"],
+  "michelet-t15-c14": ["CHAPTER XIV\nAUSTRIA AND SPAIN DEFEND THE PROTESTANTS—DEATH OF TURENNE\n1674-1675"],
+  "michelet-t15-c15": ["CHAPTER XV\nTHE SACRED HEART—TREATY OF NIJMEGEN\n1676-1679"],
+  "michelet-t15-c16": ["CHAPTER XVI\nMANNERS—QUIETISM AND POISON—THE BRINVILLIERS—LA VOISIN\n1676-1679."],
+  "michelet-t15-c17": ["CHAPTER XVII\nCONQUESTS IN FULL PEACE—FONTANGES—ASSEMBLY OF THE CLERGY\n1679-1682"],
+  "michelet-t15-c18": ["CHAPTER XVIII\nMADAME DE MAINTENON—MILITARY EXECUTION ON THE PROTESTANTS.—DEATH OF COLBERT.\n1683"],
+  "michelet-t15-c19": ["CHAPTER XIX\nMARRIAGE OF THE KING AND REVOCATION OF THE EDICT OF NANTES\n1684-1685"],
+  "michelet-t15-c20": ["CHAPTER XX\nCONTINUED\nTHE DRAGONNADES\n1685-1686"],
+  "michelet-t15-c21": ["CHAPTER XXI\nHOSPITALS, PRISONS, GALLEYS\n1686"],
+  "michelet-t15-c22": ["CHAPTER XXII\nPRISONS FOR WOMEN AND CHILDREN—THE REPENTIES—THE NEW CATHOLICS\n1686"],
+  "michelet-t15-c23": ["CHAPTER XXIII\nTHE FLIGHT—THE HOSPITALITY OF EUROPE\n1686"],
+  "michelet-t15-c24": ["CHAPTER XXIV\nMASSACRE OF THE WALDENSIANS—THE VOICES FROM ON HIGH ASSEMBLIES OF THE DESERT\n1686"],
+  "michelet-t15-c25": ["CHAPTER XXV\nEXCESSIVE STRAIN OF THE SITUATION—THE KING OPERATED ON—THE RELAXATION—THE SUSPECTS\n1686-1687"],
+  "michelet-t15-c26": ["CHAPTER XXVI\nTHE LITTLE PROPHETS\n1688"],
+  "michelet-t15-c27": ["CHAPTER XXVII\nREVOLUTION IN ENGLAND\n1688"],
+  "michelet-t15-c28": ["CHAPTER XXVIII\nESTHER—THE PALATINATE—THE CÉVENNES—APPEAL TO THE ESTATES GENERAL\n1689-1690"],
+  "michelet-t15-appendix": ["NOTES AND SUPPLEMENTS"],
 };
 
 type Division = Pick<WorkInfo, "slug" | "abbr" | "title" | "english" | "summary" | "group"> & {
@@ -1612,7 +1646,168 @@ const divisions: Readonly<Record<Tome, readonly Division[]>> = {
       summary: "The detailed contents of the volume, the preface and chapters I–XXVI, in print order, with the original page references. Each chapter is listed with its dated title and the successive headings of its argument, from the Thirty Years’ War to the new French language.",
     },
   ],
-  15: [],
+  15: [
+    {
+      slug: "michelet-t15-front", abbr: "Mich. XV Lim.", title: "Pièces liminaires", english: "Front Matter",
+      group: frontXV, pages: "unnumbered front matter", level: "Row",
+      summary: "The title page of the fifteenth volume of this revised and enlarged 1876 edition, printed in 1877.",
+    },
+    {
+      slug: "michelet-t15-preface", abbr: "Mich. XV Préf.", title: "Préface", english: "Preface",
+      group: frontXV, pages: "pp. I–XX",
+      summary: "Michelet explains how he compresses the years 1661–1690 into one volume, why contemporaries mislead the historian, and what the administrative correspondence shows of the living hand behind the great machine of government. He argues that the Revocation of the Edict of Nantes dominates the century and that Louis XIV buries a world rather than opening one.",
+    },
+    {
+      slug: "michelet-t15-c1", abbr: "Mich. XV.1", title: "Le roi et l'Europe — Fouquet — Colbert", english: "The King and Europe — Fouquet — Colbert",
+      group: chaptersXV, pages: "chapitre I, pp. 21–28",
+      summary: "Louis XIV begins his personal reign in 1661, confident in his divinity and ignorant of obstacles, with a first blow against the Protestants. While Colbert prepares Fouquet’s fall, Michelet surveys an exhausted Europe in which no power can resist the young king.",
+    },
+    {
+      slug: "michelet-t15-c2", abbr: "Mich. XV.2", title: "Madame — Chute de Fouquet — La Vallière", english: "Madame — Fall of Fouquet — La Vallière",
+      group: chaptersXV, pages: "chapitre II, pp. 29–44",
+      summary: "Michelet draws Henrietta of England, a frail and gentle princess married to the effeminate Monsieur, and shows how the king’s attachment to her leads, through La Vallière, to the festival of Vaux. Fouquet is arrested, tried and imprisoned at Pignerol while Colbert launches his chamber of justice against the financiers.",
+    },
+    {
+      slug: "michelet-t15-c3", abbr: "Mich. XV.3", title: "Le complot contre Madame — Morin brûlé vif", english: "The Plot against Madame — Morin Burned Alive",
+      group: chaptersXV, pages: "chapitre III, pp. 45–62",
+      summary: "The devout party, led by the salons of the great ladies and the director Desmarets, destroys the harmless visionary Simon Morin at the stake while the king, ill and unwarned, does nothing to prevent it. At court Vardes and Olympe Mancini entrap Madame, the one person who might have restrained the king, with her own indiscreet letters.",
+    },
+    {
+      slug: "michelet-t15-c4", abbr: "Mich. XV.4", title: "Molière et Madame", english: "Molière and Madame",
+      group: chaptersXV, pages: "chapitre IV, pp. 63–75",
+      summary: "Cured of his illness, the king shields Molière from the devout and the marquises, and Michelet traces the playwright’s troubled marriage and the origins of Tartuffe. Vardes keeps plotting to ruin Madame, who survives them, while Molière stakes everything on Don Juan in February 1665.",
+    },
+    {
+      slug: "michelet-t15-c5", abbr: "Mich. XV.5", title: "Molière et Colbert — Don Juan — Les Grands jours", english: "Molière and Colbert — Don Juan — The Grands Jours",
+      group: chaptersXV, pages: "chapitre V, pp. 76–87",
+      summary: "Michelet reads Molière in his portrait and in Don Juan, whose stone Commander strikes Vardes down, and turns to Colbert’s finances and his campaign against the provincial tyrants. The Grands Jours of Auvergne end in gallantry and leniency, while the intendants and the navy’s hunger for galley slaves reveal the limits of his reforms.",
+    },
+    {
+      slug: "michelet-t15-c6", abbr: "Mich. XV.6", title: "Le Misanthrope — Le roi défie l’Europe, attaque l’Europe", english: "The Misanthrope — The King Defies Europe, Attacks Europe",
+      group: chaptersXV, pages: "chapitre VI, pp. 88–102",
+      summary: "Colbert gives ground to the clergy and the persecution of the Protestants while Molière stages the Misanthrope against the court. Michelet traces Louis XIV’s double-dealing toward Spain, England and Holland, and the ruse by which he prepares the invasion of the Low Countries.",
+    },
+    {
+      slug: "michelet-t15-c7", abbr: "Mich. XV.7", title: "La conquête de la Flandre — Montespan — Amphytrion", english: "The Conquest of Flanders — Montespan — Amphitryon",
+      group: chaptersXV, pages: "chapitre VII, pp. 103–116",
+      summary: "The campaign of 1667 is a court outing while Ruyter burns English ships in the Thames. Michelet tells how Madame de Montespan, helped by Lauzun, wins the king at Compiègne, and how Molière’s Amphitryon stages the humiliation of La Vallière, Montausier and the whole court.",
+    },
+    {
+      slug: "michelet-t15-c8", abbr: "Mich. XV.8", title: "Grandeur du roi — Créations de Colbert — Le roi arrêté par la Hollande", english: "Greatness of the King — Creations of Colbert — The King Stopped by Holland",
+      group: chaptersXV, pages: "chapitre VIII, pp. 117–124",
+      summary: "Condé’s ruse and a bought abbé open the way to the lightning conquest of the Franche-Comté in fourteen days. Michelet surveys Colbert’s laws, navy and manufactures and the king’s dreams of universal empire, until the Triple Alliance forces the peace of Aix-la-Chapelle.",
+    },
+    {
+      slug: "michelet-t15-c9", abbr: "Mich. XV.9", title: "La débâcle des mœurs publiques — Dépopulation de l’Europe méridionale", english: "The Collapse of Public Morals — Depopulation of Southern Europe",
+      group: chaptersXV, pages: "chapitre IX, pp. 125–135",
+      summary: "Michelet argues that Colbert’s labour could not outlast a France turned to idleness and sterility, and he looks at depopulated Spain and Turkey, and at the casuists’ accommodation of Poland and Italy. He closes on the court’s shameless triumph of Amphitryon and Molière’s hidden suffering.",
+    },
+    {
+      slug: "michelet-t15-c10", abbr: "Mich. XV.10", title: "Mort de Madame", english: "Death of Madame",
+      group: chaptersXV, pages: "chapitre X, pp. 136–150",
+      summary: "Henrietta of England, caught between a brutal court, her husband’s favourite the chevalier de Lorraine and Louis XIV’s demands, negotiates the secret alliance with her brother Charles II. Michelet follows her to Saint-Cloud, where she dies of poison in 1670, and sees the poisoners rewarded.",
+    },
+    {
+      slug: "michelet-t15-c11", abbr: "Mich. XV.11", title: "Préludes de la guerre de Hollande", english: "Preludes to the War of Holland",
+      group: chaptersXV, pages: "chapitre XI, pp. 151–158",
+      summary: "Michelet argues that the coming war is above all a war of religion, driven by Louis XIV’s confessors and the devout party. He traces the diplomacy that buys the German princes and Sweden, the lulling of the French Protestants, the fate of Marsilly and Leibnitz’s vain plan for Egypt.",
+    },
+    {
+      slug: "michelet-t15-c12", abbr: "Mich. XV.12", title: "Guerre de Hollande", english: "War of Holland",
+      group: chaptersXV, pages: "chapitre XII, pp. 159–175",
+      summary: "Michelet portrays Holland as a free France of thought and domestic peace, undermined by the House of Orange and its Orangist rabble. He follows the French invasion of 1672, the folly of Louvois that saves Amsterdam, the demands of the king and the opening of the sluices.",
+    },
+    {
+      slug: "michelet-t15-c13", abbr: "Mich. XV.13", title: "Guillaume — Mort des de Witt — L’Allemagne et l’Angleterre contre la France", english: "William — Death of the De Witts — Germany and England against France",
+      group: chaptersXV, pages: "chapitre XIII, pp. 176–186",
+      summary: "Germany stirs, and William of Orange, proclaimed stadtholder, lets the Orangist mob murder the brothers de Witt. Michelet then shows Turenne and Luxembourg ravaging Westphalia and Utrecht, Colbert crushed by the war’s costs, and England answering Charles II’s treason with the Test oath.",
+    },
+    {
+      slug: "michelet-t15-c14", abbr: "Mich. XV.14", title: "L’Autriche et l’Espagne défendent les protestants — Mort de Turenne", english: "Austria and Spain Defend the Protestants — Death of Turenne",
+      group: chaptersXV, pages: "chapitre XIV, pp. 187–203",
+      summary: "Michelet judges Louis XIV’s diplomacy not skilful but blind, since it turns Holland, England and the Empire against him, and Austria and Spain end by defending the Protestants. Seneffe, Vauban’s bombardments, Turenne’s devastation of the Palatinate, his Alsace campaign and his death follow, until the king declines to attack Orange at Bouchain.",
+    },
+    {
+      slug: "michelet-t15-c15", abbr: "Mich. XV.15", title: "Le Sacré-Cœur — Traité de Nimègue", english: "The Sacred Heart — Treaty of Nijmegen",
+      group: chaptersXV, pages: "chapitre XV, pp. 204–218",
+      summary: "Weary of Madame de Montespan and ailing in body, the king drifts towards devotion under Madame Scarron and the Jesuits, who exploit Marie Alacoque’s visions of the Sacred Heart. Abroad, the Treaty of Nijmegen crowns his campaigns but betrays Hungary and Messina and sacrifices Colbert’s commercial policy.",
+    },
+    {
+      slug: "michelet-t15-c16", abbr: "Mich. XV.16", title: "Les mœurs — Quiétisme et poison — La Brinvilliers — La Voisin", english: "Manners — Quietism and Poison — The Brinvilliers — La Voisin",
+      group: chaptersXV, pages: "chapitre XVI, pp. 219–236",
+      summary: "Michelet turns from the harmony of the Grand Siècle to the discord of the Brinvilliers affair, in which the rich financier Penautier escapes and the Chamber of the Arsenal buries the poison scandals touching the court. He sees the Church shielding its own priests, and England rightly fearing a Jesuit plot.",
+    },
+    {
+      slug: "michelet-t15-c17", abbr: "Mich. XV.17", title: "Conquêtes en pleine paix — Fontanges — Assemblée du clergé", english: "Conquests in Full Peace — Fontanges — Assembly of the Clergy",
+      group: chaptersXV, pages: "chapitre XVII, pp. 237–247",
+      summary: "Louis XIV, rejuvenated after Nijmegen, builds and annexes in peacetime, takes up the foolish Fontanges, then falls under Madame de Maintenon’s sway as the first dragonnades begin. Michelet follows the clash with Innocent XI and Bossuet’s Gallican articles, and closes with the Jesuit gossip about Bossuet and Mademoiselle de Mauléon.",
+    },
+    {
+      slug: "michelet-t15-c18", abbr: "Mich. XV.18", title: "Madame de Maintenon — Exécution militaire sur les protestants — Mort de Colbert", english: "Madame de Maintenon — Military Execution on the Protestants — Death of Colbert",
+      group: chaptersXV, pages: "chapitre XVIII, pp. 248–260",
+      summary: "The queen dies in 1683, Madame de Maintenon takes her place beside the king, and Noailles and Louvois turn the dragonnades on the South. Michelet describes Colbert’s death, hated and defeated, and weighs the ministry, the navy, the manufactures and the financiers who overwhelmed him.",
+    },
+    {
+      slug: "michelet-t15-c19", abbr: "Mich. XV.19", title: "Mariage du roi et révocation de l’édit de Nantes", english: "Marriage of the King and Revocation of the Edict of Nantes",
+      group: chaptersXV, pages: "chapitre XIX, pp. 261–275",
+      summary: "Michelet asks who persecutes whom, then shows what the Revocation offered: the nobles’ ruin, confiscated Protestant property and the king’s failing health. Madame de Maintenon pays the Jesuits’ price, the bombardments of Brussels, Genoa and Algiers show his temper, and a secret marriage follows in the autumn of 1685.",
+    },
+    {
+      slug: "michelet-t15-c20", abbr: "Mich. XV.20", title: "Suite — Les dragonnades", english: "Continued — The Dragonnades",
+      group: chaptersXV, pages: "chapitre XX, pp. 276–288",
+      summary: "The Revocation takes the Protestants by surprise, rooted as they are to their homes and slow to emigrate. Michelet describes the billeted dragoons’ tortures and outrages, the Protestant woman and her children, the callousness of the intendants, and the ordeal of Madame Pechels at Montauban.",
+    },
+    {
+      slug: "michelet-t15-c21", abbr: "Mich. XV.21", title: "Hôpitaux, prisons, galères", english: "Hospitals, Prisons, Galleys",
+      group: chaptersXV, pages: "chapitre XXI, pp. 289–302",
+      summary: "Michelet describes the filth and terror of the hospitals and prisons of Louis XIV, and the monstrous Guichard, called d’Hérapine, whom the bishop Cosnac sets over the hospital of Valence. He then turns to the galleys, drawing on Bion and Marteilhe, and ends with the Lazarists’ tortures and the serene sufferers of Puget’s sculpture.",
+    },
+    {
+      slug: "michelet-t15-c22", abbr: "Mich. XV.22", title: "Prisons de femmes et d’enfants — Les Repenties — Les Nouvelles catholiques", english: "Prisons for Women and Children — The Repenties — The New Catholics",
+      group: chaptersXV, pages: "chapitre XXII, pp. 303–317",
+      summary: "Michelet follows the Protestant women into convents, citadels and the General Hospital, and the children seized from their parents under the decree of December 1685, some of whom resist for years. He then turns to the convent of the New Catholics in Paris, whose young superior Fénelon, a gentle and subtle mystic, softens the girls’ resistance.",
+    },
+    {
+      slug: "michelet-t15-c23", abbr: "Mich. XV.23", title: "La fuite — L’hospitalité de l’Europe", english: "The Flight — The Hospitality of Europe",
+      group: chaptersXV, pages: "chapitre XXIII, pp. 318–329",
+      summary: "Michelet tells of the Protestants’ perilous flight, in disguise, in casks and in open boats, through the Ardennes and the Jura and over the sea, despite the laws that send fugitives and their guides to the galleys. He praises the welcome of Geneva, Germany, England and above all Holland, ending with the pastor Léger and the widow who offers him her hand.",
+    },
+    {
+      slug: "michelet-t15-c24", abbr: "Mich. XV.24", title: "Massacre des Vaudois — Les voix d’en haut — Assemblées du désert", english: "Massacre of the Waldensians — The Voices from on High — Assemblies of the Desert",
+      group: chaptersXV, pages: "chapitre XXIV, pp. 330–345",
+      summary: "While Bossuet hails the king as a new Constantine and Louis XIV is raised in bronze at the place des Victoires, Louvois sends troops into the Waldensian valleys, and Michelet recounts the atrocities in detail. Back in France the forbidden Reformed hear psalms in the night air, then gather in the open, and Jurieu’s prophetic book announces the end of Antichrist.",
+    },
+    {
+      slug: "michelet-t15-c25", abbr: "Mich. XV.25", title: "Tension excessive de la situation — Le roi opéré — La détente — Les suspects", english: "Excessive Strain of the Situation — The King Operated On — The Relaxation — The Suspects",
+      group: chaptersXV, pages: "chapitre XXV, pp. 346–354",
+      summary: "As the king awaits his operation, Louvois pushes on the Rhine while the Revocation turns from fury into plunder, and the corpses of relapsed Protestants are dragged on hurdles. After the operation the persecution slackens, courtiers seize the fugitives’ property, the frontiers close again, and the poor who cannot leave endure a century of suspicion.",
+    },
+    {
+      slug: "michelet-t15-c26", abbr: "Mich. XV.26", title: "Les petits prophètes", english: "The Little Prophets",
+      group: chaptersXV, pages: "chapitre XXVI, pp. 355–366",
+      summary: "Michelet describes the epidemic of ecstasy and prophecy among the Protestants of southern France, born of despair under Basville, the Capuchin missions and the archpriest du Chayla. He follows the girl prophet Ysabeau, then Jurieu’s quarrel with Bossuet over the right of resistance, and the refugees’ share in William’s expedition.",
+    },
+    {
+      slug: "michelet-t15-c27", abbr: "Mich. XV.27", title: "Révolution d’Angleterre", english: "Revolution in England",
+      group: chaptersXV, pages: "chapitre XXVII, pp. 367–378",
+      summary: "Michelet traces how James II’s policy of indulgence and the Dutch grievances against Louis XIV make William’s expedition possible, while the king’s quarrel with Innocent XI and the Rhine campaign leave England unguarded. He credits the French Huguenots in William’s army, and the flight of James and the contract of 1688 end divine right.",
+    },
+    {
+      slug: "michelet-t15-c28", abbr: "Mich. XV.28", title: "Esther — Le Palatinat — Les Cévennes — Appel aux États généraux", english: "Esther — The Palatinate — The Cévennes — Appeal to the Estates General",
+      group: chaptersXV, pages: "chapitre XXVIII, pp. 379–400",
+      summary: "While Saint-Cyr plays Esther for the exiled James, Louvois obtains his orders to devastate the Palatinate and crush the Cévennes, where the desert assemblies are massacred. Michelet sets Jurieu’s argument for right and his Sighs against Bossuet, and laments that the refugees were squandered in William’s wars.",
+    },
+    {
+      slug: "michelet-t15-appendix", abbr: "Mich. XV Notes", title: "Notes et éclaircissements", english: "Notes and Supplements",
+      group: notesXV, pages: "pp. 401–421",
+      summary: "Michelet’s four notes treat the court and Madame, the policy of Louis XIV’s reign, Jansenism and convent morals with the story of the nun of Louviers, and the Protestant sources of the Revocation. He judges the reign severely and vouches for the Protestant witnesses.",
+    },
+    {
+      slug: "michelet-t15-contents", abbr: "Mich. XV Table", title: "Table des matières", english: "Volume Contents",
+      group: contentsXV, pages: "pp. 423 ff.", level: "Row",
+      summary: "The detailed contents of the volume, the preface, chapters I–XXVIII and the four notes, in print order, with the original page references and the printer’s colophon. Each chapter is listed by its full rubric, with its dates where printed and the page on which it begins.",
+    },
+  ],
   16: [],
   17: [],
   18: [],
@@ -1634,7 +1829,7 @@ const collections = {
   12: { id: "tome-12", title: "Histoire de France · Tome XII", subtitle: "The League and Henry IV · complete" },
   13: { id: "tome-13", title: "Histoire de France · Tome XIII", subtitle: "Henry IV and Richelieu · complete" },
   14: { id: "tome-14", title: "Histoire de France · Tome XIV", subtitle: "Richelieu and the Fronde · complete" },
-  15: { id: "tome-15", title: "Histoire de France · Tome XV", subtitle: "Louis XIV and the Revocation of the Edict of Nantes" },
+  15: { id: "tome-15", title: "Histoire de France · Tome XV", subtitle: "Louis XIV and the Revocation of the Edict of Nantes · complete" },
   16: { id: "tome-16", title: "Histoire de France · Tome XVI", subtitle: "Louis XIV and the Duke of Burgundy" },
   17: { id: "tome-17", title: "Histoire de France · Tome XVII", subtitle: "The Regency" },
   18: { id: "tome-18", title: "Histoire de France · Tome XVIII", subtitle: "Louis XV" },
@@ -1643,15 +1838,15 @@ const collections = {
 
 export const site: ReaderSite = {
   id: ID, name: "Michelet, Histoire de France", shortName: "Michelet",
-  eyebrow: "Jules Michelet · Histoire de France, tomes I–XIV",
-  lede: "Read the first fourteen volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
-  credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–XIV, A. Lacroix &amp; Cie, 1876–1877, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
+  eyebrow: "Jules Michelet · Histoire de France, tomes I–XV",
+  lede: "Read the first fifteen volumes complete in French beside an English draft. Follow the divisions in print order, or start with the opening nine paragraphs of the 1869 preface and the first three of <i>Celts and Iberians</i>, where you can select marked French words for help. Use the note buttons beside the English to read Michelet’s notes and their draft translations.",
+  credits: "French: Jules Michelet, <i>Histoire de France</i>, tomes I–XV, A. Lacroix &amp; Cie, 1876–1877, via Project Gutenberg. English: new AI-assisted draft for this reader, awaiting independent human review.",
   corpus: "Michelet’s Histoire de France", searchHint: "Search the drafted volumes in French or English. Accents are optional: try <i>eclair</i> for <i>éclair</i>.",
   searchPlaceholder: "e.g. Juillet, résurrection, Strabon",
   countNote: "The lexicon counts only selected French readings in the first nine paragraphs of the 1869 preface and the first three of Celts and Iberians. It is not a frequency list of the whole history.",
   sides: [{ id: "fr", role: "source", label: "French" }, { id: "en", role: "translation", label: "English", lang: "en" }],
   collections: tomeNumbers.filter(tome => divisions[tome].length).map(tome => collections[tome]),
-  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII, frontIII, bookIVcontinued, bookV, contentsIII, frontIV, bookVcontinued, bookVI, contentsIV, frontV, bookVIend, bookVII, bookVIII, contentsV, frontVI, bookIX, bookX, bookXI, contentsVI, frontVII, bookXIcontinued, bookXII, bookXIII, bookXIV, contentsVII, frontVIII, bookXV, bookXVI, bookXVII, contentsVIII, frontIX, introIX, bookIrenaissance, contentsIX, frontX, chaptersX, contentsX, frontXI, chaptersXI, contentsXI, frontXII, chaptersXII, endXII, contentsXII, frontXIII, chaptersXIII, notesXIII, contentsXIII, frontXIV, chaptersXIV, contentsXIV],
+  groups: [front, bookI, bookII, contents, frontII, bookIIcontinued, bookIII, bookIV, contentsII, frontIII, bookIVcontinued, bookV, contentsIII, frontIV, bookVcontinued, bookVI, contentsIV, frontV, bookVIend, bookVII, bookVIII, contentsV, frontVI, bookIX, bookX, bookXI, contentsVI, frontVII, bookXIcontinued, bookXII, bookXIII, bookXIV, contentsVII, frontVIII, bookXV, bookXVI, bookXVII, contentsVIII, frontIX, introIX, bookIrenaissance, contentsIX, frontX, chaptersX, contentsX, frontXI, chaptersXI, contentsXI, frontXII, chaptersXII, endXII, contentsXII, frontXIII, chaptersXIII, notesXIII, contentsXIII, frontXIV, chaptersXIV, contentsXIV, frontXV, chaptersXV, notesXV, contentsXV],
   works: tomeNumbers.flatMap(tome => divisions[tome].map(({ pages, level = "Paragraph", ...division }) => ({
     ...division, collection: collections[tome].id, levels: [{ name: level, list: true, opening: true }],
     sources: { fr: `${edition(tome)} ${roman[tome]}, ${pages}.`, en: english },
