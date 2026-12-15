@@ -8,7 +8,7 @@ import { fold } from "../spelling";
 
 export const WIKTIONARY = join(import.meta.dir, "..", "data", "wiktionary.jsonl");
 /** SHA-256 of the extract (updated after `READER=<id> bun run fetch --kaikki`). */
-export const WIKTIONARY_SHA = "74fdacafb334c8f034de1cb68c51eca4ba24a14475ae38ef2d714bcef6ffdafa";
+export const WIKTIONARY_SHA = "261225214356ea15b0b52f4d70205e0a261be1d2d67edb5de9a38a57cb6e8299";
 const KAIKKI_URL = "https://kaikki.org/dictionary/German/kaikki.org-dictionary-German.jsonl";
 
 /** The extract's text, after its bytes are checked against the pin. */

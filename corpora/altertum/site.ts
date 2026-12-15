@@ -216,11 +216,13 @@ export const site: ReaderSite = {
         "Indus to the Ocean, and the last years, from the march through the Gedrosian desert and the weddings at " +
         "Susa through the mutiny at Opis and Alexander’s policy for the empire to his death in Babylon. The " +
         "appendices treat the chronology of Alexander’s death and of Diodorus, and the sources for his history. " +
-        "From the second volume, the <i>Geschichte der Diadochen</i> (1878), follow the first two chapters of Book " +
-        "One: Alexander’s death, the struggle between the cavalry and the infantry over the succession, and the " +
-        "distribution of the satrapies at Babylon; then the Lamian War, from the rising of the Greeks after " +
+        "From the second volume, the <i>Geschichte der Diadochen</i> (1878), follow the first three chapters of " +
+        "Book One: Alexander’s death, the struggle between the cavalry and the infantry over the succession, and " +
+        "the distribution of the satrapies at Babylon; the Lamian War, from the rising of the Greeks after " +
         "Alexander’s death through the siege of Lamia and the battle of Crannon to the capitulation of Athens and " +
-        "Demosthenes’ death.",
+        "Demosthenes’ death; and Perdiccas’ regency, from his campaigns in Cappadocia and Pisidia and Craterus’ " +
+        "death in battle against Eumenes to the failed invasion of Egypt, Perdiccas’ murder and Antipater’s " +
+        "election as regent.",
       notes: {
         credit: "Droysen’s footnote, in his German and in English.",
         introLabel: "About this text",
@@ -921,6 +923,18 @@ export const site: ReaderSite = {
         "war with the Aetolians.",
       group: DIADOCHEN_1_GROUP,
     }, "pp. 40–88", "II.1"),
+    hellenismusChapter({
+      slug: "hellenismus-perdikkas",
+      title: "Perdikkas Zug gegen Aegypten — Perdikkas Tod",
+      english: "Perdiccas’ Expedition against Egypt — Perdiccas’ Death",
+      summary: "Volume II, Book One, chapter 3: Leonnatus and Eumenes; Perdiccas and Eumenes against Cappadocia and " +
+        "Perdiccas against the Pisidians; Neoptolemus and Eumenes; Nicaea, Cleopatra, Cynane and Eurydice; " +
+        "Antigonus’ flight; Ptolemy, and Perdiccas’ armaments; Antipater sets out and the war in Asia Minor, with " +
+        "the deaths of Craterus and Neoptolemus; the Aetolians against Polysperchon; Ptolemy’s power and his " +
+        "winning of Cyrene; Perdiccas’ expedition against Egypt and his death; Ptolemy with the imperial army, the " +
+        "judgement on the Perdiccans, Eurydice’s intrigues, the rebellion of the army, and Antipater made regent.",
+      group: DIADOCHEN_1_GROUP,
+    }, "pp. 89–139", "II.1"),
   ],
   sourceNotes: {},
   notes: {

@@ -4443,7 +4443,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Atalante",
     pos: "proper noun",
-    gloss: "Atalanta, a hunter in Greek legend, daughter of Iasus or of Schoeneus",
+    gloss: "Atalanta, a hunter in Greek legend, daughter of Iasus or of Schoeneus; in Droysen Atalante, Perdiccas’ sister and wife of Attalus, killed in 321 BC",
   },
   {
     head: "Aigeus",
@@ -22218,7 +22218,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Alketas",
     pos: "proper noun",
-    gloss: "Alcetas, a son of Amyntas III and elder brother of Philip II, pushed aside by him",
+    gloss: "Alcetas: a son of Amyntas III and elder brother of Philip II, pushed aside by him; and Alcetas, Perdiccas’ brother, who had Cynane killed and led the Perdiccans in Pisidia after his death; read by context",
   },
   {
     head: "allezeit",
@@ -22288,7 +22288,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Apollonia",
     pos: "proper noun",
-    gloss: "Apollonia, the Corinthian–Corcyrean colony on the Illyrian coast (in Albania)",
+    gloss: "Apollonia: the Corinthian–Corcyrean colony on the Illyrian coast (in Albania); and the harbour town of Cyrene in Libya; read by context",
   },
   {
     head: "Apsos",
@@ -22368,7 +22368,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Attalos",
     pos: "proper noun",
-    gloss: "Attalus, Macedonian general and uncle of Philip’s last wife Cleopatra, sent ahead to Asia in 336 BC and killed there on Alexander’s order",
+    gloss: "Attalus: Macedonian general and uncle of Philip’s last wife Cleopatra, sent ahead to Asia in 336 BC and killed there on Alexander’s order; and Attalus son of Andromenes, Perdiccas’ brother-in-law and admiral, a leader of the Perdiccans after his death; read by context",
   },
   {
     head: "Aulis",
@@ -22668,7 +22668,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Eurydike",
     pos: "proper noun",
-    gloss: "Eurydice, wife of Amyntas III and mother of Perdiccas III and Philip II; also a later namesake at Philip’s court (ambiguous)",
+    gloss: "Eurydice, wife of Amyntas III and mother of Perdiccas III and Philip II; also a later namesake at Philip’s court; and Adea-Eurydice, daughter of Cynane, married to Philip Arrhidaeus (321 BC); read by context",
   },
   {
     head: "Feridun",
@@ -22828,7 +22828,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Hekataios",
     pos: "proper noun",
-    gloss: "Hecataeus of Cardia, one of Philip’s Friends sent ahead to Asia in 336 BC",
+    gloss: "Hecataeus of Cardia, one of Philip’s Friends sent ahead to Asia in 336 BC; later tyrant of Cardia and Eumenes’ enemy",
   },
   {
     head: "Hellas",
@@ -22963,7 +22963,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Jollas",
     pos: "proper noun",
-    gloss: "Iollas, a noble Macedonian at Pella, ancestor of the house of Antipater",
+    gloss: "Iollas: a noble Macedonian at Pella, ancestor of the house of Antipater; and Antipater’s son Iollas, Alexander’s cupbearer; read by context",
   },
   {
     head: "Jonien",
@@ -24323,7 +24323,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Asklepiodoros",
     pos: "proper noun",
-    gloss: "Asclepiodorus, Macedonian officer who commanded Thracian horsemen and was set over the tribute of Babylon (331 BC)",
+    gloss: "Asclepiodorus: Macedonian officer who commanded Thracian horsemen and was set over the tribute of Babylon (331 BC); and the secretary who wrote Eurydice’s speech against Antipater (321 BC); read by context",
   },
   {
     head: "Aspendos",
@@ -26493,7 +26493,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Demetrios",
     pos: "proper noun",
-    gloss: "Demetrius, Alexander’s Bodyguard, suspected in the Philotas affair (330 BC)",
+    gloss: "Demetrius: Alexander’s Bodyguard, suspected in the Philotas affair (330 BC); and Demetrius son of Antigonus, later called Poliorcetes; read by context",
   },
   {
     head: "Peukestas",
@@ -26758,7 +26758,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Polemon",
     pos: "proper noun",
-    gloss: "Polemon, youngest son of the Tymphaean Andromenes, who fled when his friend Philotas was arrested (330 BC)",
+    gloss: "Polemon, youngest son of the Tymphaean Andromenes, who fled when his friend Philotas was arrested (330 BC); later a Perdiccan general in Syria and Asia Minor (321 BC)",
   },
   {
     head: "Adrapsa",
@@ -26778,7 +26778,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Antigenes",
     pos: "proper noun",
-    gloss: "Antigenes, commander of the Silver Shields (Hypaspists) at the Hydaspes",
+    gloss: "Antigenes, commander of the Silver Shields (Hypaspists) at the Hydaspes; one of Perdiccas’ murderers (321 BC), then satrap of Susiana",
   },
   {
     head: "Arattas",
@@ -27688,7 +27688,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Thibron",
     pos: "proper noun",
-    gloss: "Thibron, Spartan who murdered Harpalus in Crete (323 BC)",
+    gloss: "Thibron, Spartan who murdered Harpalus in Crete (323 BC), then took his mercenaries to Cyrenaica and was crucified at Apollonia (322 BC)",
   },
   {
     head: "Timotheos",
@@ -33719,5 +33719,146 @@ export const GLOSSARY: readonly GlossaryItem[] = [
     head: "contumaciam",
     pos: "Latin phrase",
     gloss: "in contumaciam (Latin): by default, in the defendant’s absence",
+  },
+  // Droysen, Geschichte der Diadochen, chapter 3: Perdiccas
+  {
+    head: "Kynane",
+    pos: "proper noun",
+    gloss: "Cynane, Philip II’s daughter by the Illyrian Audata, widow of Amyntas son of Perdiccas III; killed by Alcetas (322 BC)",
+  },
+  {
+    head: "Adea",
+    pos: "proper noun",
+    gloss: "Adea, Cynane’s daughter, later called Eurydice, married to Philip Arrhidaeus (321 BC)",
+  },
+  {
+    head: "Mnasikles",
+    pos: "proper noun",
+    gloss: "Mnasicles, a Cretan captain of Thibron’s mercenaries, who went over to the Cyrenaeans (322 BC)",
+  },
+  {
+    head: "Epikydes",
+    pos: "proper noun",
+    gloss: "Epicydes of Olynthus, officer of Ophellas in the conquest of Cyrenaica (322 BC)",
+  },
+  {
+    head: "Pigres",
+    pos: "proper noun",
+    gloss: "Pigres, a commander in Cappadocia whom Eumenes named as Neoptolemus’ ally (321 BC)",
+  },
+  {
+    head: "Polykles",
+    pos: "proper noun",
+    gloss: "Polycles, Macedonian general defeated and killed by the Aetolians near Amphissa (321 BC)",
+  },
+  {
+    head: "Phoinix",
+    pos: "proper noun",
+    gloss: "Phoenix of Tenedos, Eumenes’ cavalry commander against Craterus (321 BC)",
+  },
+  {
+    head: "Tenedier",
+    pos: "proper noun",
+    gloss: "a man of Tenedos, the island off the Troad",
+  },
+  {
+    head: "Kyrenaier",
+    pos: "proper noun",
+    gloss: "a Cyrenaean, a citizen of Cyrene; plural, the Cyrenaeans",
+  },
+  {
+    head: "Barka",
+    pos: "proper noun",
+    gloss: "Barca, Greek city of Cyrenaica west of Cyrene",
+  },
+  {
+    head: "Barkaier",
+    pos: "proper noun",
+    gloss: "a man of Barca in Cyrenaica; plural, the Barcaeans",
+  },
+  {
+    head: "Euesperia",
+    pos: "proper noun",
+    gloss: "Euesperides (Hesperides), the westernmost Greek city of Cyrenaica, later Berenice (Benghazi)",
+  },
+  {
+    head: "Euesperit",
+    pos: "proper noun",
+    gloss: "a man of Euesperides in Cyrenaica; plural, the Euesperites",
+  },
+  {
+    head: "Taucheira",
+    pos: "proper noun",
+    gloss: "Taucheira, Greek town on the coast of Cyrenaica, later Arsinoe",
+  },
+  {
+    head: "Taucheirit",
+    pos: "proper noun",
+    gloss: "a man of Taucheira in Cyrenaica; plural, the Taucheirites",
+  },
+  {
+    head: "Laranda",
+    pos: "proper noun",
+    gloss: "Laranda (Karaman), town of Lycaonia, on the border of Isauria, taken by Perdiccas (322 BC)",
+  },
+  {
+    head: "Isaura",
+    pos: "proper noun",
+    gloss: "Isaura, the mountain town of Isauria, whose people burned themselves with it rather than surrender to Perdiccas (322 BC)",
+  },
+  {
+    head: "Telmissos",
+    pos: "proper noun",
+    gloss: "Telmissus (Telmessus), the Lycian town known for its seers",
+  },
+  {
+    head: "Kappadoker",
+    pos: "proper noun",
+    gloss: "a Cappadocian; plural, the Cappadocians",
+  },
+  {
+    head: "Odryserfürst",
+    pos: "noun",
+    gloss: "prince of the Odrysians, the Thracian people whose kingdom lay on the Hebrus; here Seuthes",
+  },
+  {
+    head: "Agrianerfürst",
+    pos: "noun",
+    gloss: "prince of the Agrianians, the Paeonian mountain people on the upper Strymon; here Langarus",
+  },
+  {
+    head: "pelusisch",
+    pos: "adjective",
+    gloss: "Pelusiac, of Pelusium; der pelusische Arm, the easternmost arm of the Nile",
+  },
+  {
+    head: "paphlagonisch",
+    pos: "adjective",
+    gloss: "Paphlagonian, of Paphlagonia on the Black Sea coast of Asia Minor",
+  },
+  {
+    head: "kleinphrygisch",
+    pos: "adjective",
+    gloss: "of Lesser (Hellespontine) Phrygia",
+  },
+  {
+    head: "lamisch",
+    pos: "adjective",
+    gloss: "Lamian: der lamische Krieg, the Lamian War (323–322 BC)",
+  },
+  {
+    head: "Sarissa",
+    pos: "noun",
+    gloss: "the sarissa, the long pike of the Macedonian phalanx",
+  },
+  {
+    head: "Beizeichen",
+    pos: "noun",
+    gloss: "adjunct symbol, a small secondary device on a coin (a mint mark or a ruler’s badge)",
+  },
+  {
+    head: "Cantonirung",
+    pos: "noun",
+    gloss: "cantonment, quartering of troops",
   },
 ];

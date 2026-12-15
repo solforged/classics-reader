@@ -6,7 +6,7 @@ Nine works for the `altertum` reader (pack `deu`). Each would be made like the c
 
 | Order | Work | Type | Scans | English |
 |---|---|---|---|---|
-| 1 | **Started: II.1 pp. 1–88 done.** Droysen, *Geschichte des Hellenismus*, vols. II–III (1878) | Fraktur | California and Michigan copies, as for vol. I | none |
+| 1 | **Started: II.1 pp. 1–139 done.** Droysen, *Geschichte des Hellenismus*, vols. II–III (1878) | Fraktur | California and Michigan copies, as for vol. I | none |
 | 2 | Usener, *Das Weihnachtsfest* (1889) | roman, nouns in lower case | one Google scan | none |
 | 3 | The quarrel over *The Birth of Tragedy* (1872–73) | roman | DTA TEI, Munich and Google scans | Nietzsche: public domain; Wilamowitz: in copyright; Rohde: none found |
 | 4 | Eduard Meyer, *Caesars Monarchie und das Principat des Pompejus* (3rd ed., 1922) | roman | two Google scans | none |
@@ -20,7 +20,7 @@ The order starts with shorter works that reuse settled conventions: Usener's low
 
 ## Droysen, *Geschichte des Hellenismus*, vols. II and III · started
 
-**Done:** Book One, chapter 1 (*Hell.² II.1* pp. 1–39), as `hellenismus-babylon`, and chapter 2, the Lamian War (pp. 40–88), as `hellenismus-lamia`. **Next:** chapter 3, Perdiccas and the war against Ptolemy (pp. 89–139). The working directory is `.cache/sources/altertum/droysen-ii/`; its `TRANSCRIBE.md` and `TRANSLATE.md` brief the page and translation passes, `compare.py` checks the pages against the witnesses, and `assemble.py` and `merge.py` write the reader's data.
+**Done:** Book One, chapter 1 (*Hell.² II.1* pp. 1–39), as `hellenismus-babylon`, chapter 2, the Lamian War (pp. 40–88), as `hellenismus-lamia`, and chapter 3, Perdiccas and the war against Ptolemy (pp. 89–139), as `hellenismus-perdikkas`. **Next:** chapter 4, Triparadeisus to the death of Antipater (pp. 140–178). The working directory is `.cache/sources/altertum/droysen-ii/`; its `TRANSCRIBE.md` and `TRANSLATE.md` brief the page and translation passes, `compare.py` checks the pages against the witnesses, and `assemble.py` and `merge.py` write the reader's data.
 
 **Text:** *Theil 2: Geschichte der Diadochen* and *Theil 3: Geschichte der Epigonen*, second edition (Gotha: F. A. Perthes, 1878). Each is in two half-volumes paginated from 1, cited like vol. I: *Hell.² II.1* and *Hell.² II.2*. Volume III reprints the preface of 1843, has three books and ends with the appendix *Ueber die hellenischen Städtegründungen* and Alfred Schulz's index. Volume I is complete in the reader (`hellenismus-*`), so these volumes continue the `droysen` collection, its termbase (`data/terms/droysen.tsv`) and its names glossary.
 

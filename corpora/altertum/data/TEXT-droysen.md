@@ -156,14 +156,15 @@ Friedrich Andreas Perthes, 1878), from the University of California copy that Go
 half-volumes: Internet Archive item [`bub_gb_McM_AQAAIAAJ`](https://archive.org/details/bub_gb_McM_AQAAIAAJ). The book
 is in the public domain. It is cited *Hell.² II.1* and *Hell.² II.2* by half-volume, each paginated from 1.
 
-Included so far: from the first half-volume, Book One, chapters 1–2 (pp. 1–88): Alexander's death and the settlement at
-Babylon, and the Lamian War.
+Included so far: from the first half-volume, Book One, chapters 1–3 (pp. 1–139): Alexander's death and the settlement at
+Babylon, the Lamian War, and Perdiccas' regency to his death in Egypt.
 
 The pages were made as those of Theil 1 were: each was transcribed from its image, starting from Tesseract 5
 (`frak2021`) on this copy, with Tesseract on the University of Michigan copy
 [`bub_gb_e444AAAAMAAJ`](https://archive.org/details/bub_gb_e444AAAAMAAJ) as the second witness and the zeno.org reprint
 as the third for the main text. Every word where the transcription differs from two OCRs that agree was checked on the
-image, and the reprint, folded to modern spelling, has no passage the transcription lacks.
+image, and the reprint, folded to modern spelling, has no passage the transcription lacks; it rewords one sentence
+(p. 134, on Ptolemy's clemency after Perdiccas' death), which the transcription gives as the 1878 page prints it.
 
 In the first half-volume page *p* is leaf *p* + 10 of this copy (from p. 3) and *p* + 9 of the Michigan copy. Book One's
 title page (p. 1) is leaf 12 of this copy; p. 2 is blank and was not scanned.
@@ -201,3 +202,9 @@ Misprints corrected in Theil 2:
 | II.1 81 n. 1 | *ειάθησαν*; *βουλεμένοις* | *εἰάθησαν*; *βουλομένοις* |
 | II.1 83 n. 1 (p. 84) | *anft* | *sanft* |
 | II.1 87 | *makedo-donisches* | *makedonisches* |
+| II.1 89 | *Euridikes* (summary); *Beweguug* | *Eurydikes*; *Bewegung* |
+| II.1 102 n. 1 | *Ἀττικκὰς* | *Ἀττικὰς* |
+| II.1 112 n. 1 | *Diod. XIII. 26* | *XVIII. 26* |
+| II.1 119 | *bebreit* | *bereit* |
+| II.1 120 | *glückliches Erfolges* | *glücklichen* |
+| II.1 137 | *anszahlen* | *auszahlen* |
