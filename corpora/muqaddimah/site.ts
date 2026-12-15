@@ -67,8 +67,8 @@ export const site: ReaderSite = {
     "of history, the preface to Book One and its six prefatory discussions; the whole of ʿAbd al-Laṭīf al-Baghdādī’s " +
     "<i>Kitāb al-Ifāda wa-l-iʿtibār</i> (1204), a physician’s account of Egypt’s plants, animals, monuments, buildings " +
     "and foods, of the Nile, and of the famine and plague of 1200–1202; and the first part of Ibn ʿAbd al-Ḥakam’s " +
-    "<i>Futūḥ Miṣr</i> (9th century), Egypt before Islam, the Arab conquest and the Nile under its new rulers, told in " +
-    "reports with their chains of transmitters. Click any Arabic word for its vocalized form, " +
+    "<i>Futūḥ Miṣr</i> (9th century), Egypt before Islam, the Arab conquest and ʿAmr’s government of the land, told " +
+    "in reports with their chains of transmitters. Click any Arabic word for its vocalized form, " +
     `lemma, root and grammar and the entries of Lane’s Lexicon and Wiktionary. The grammar is from CAMeL Tools, ${tagging}.`,
   credits: "Arabic text of the <i>Muqaddimah</i>: Khalīl Shaḥāda’s edition, revised by Suhayl Zakkār (Dār al-Fikr, Beirut, 1988), as typed for " +
     '<a href="https://shamela.ws/book/12320">al-Maktaba al-Shāmila</a> and published by the ' +
@@ -133,8 +133,11 @@ export const site: ReaderSite = {
       "before Islam as the Arabic tradition told it (the Copts, Abraham and Hagar, Joseph and the Fayyum, the Exodus, " +
       "Queen Dalūka and her wall, Nebuchadnezzar, the Romans and the Persians, Alexandria), then the Prophet’s letter to " +
       "al-Muqawqis, ʿAmr ibn al-ʿĀṣ’s conquest of 639–642, and the reports on whether Egypt was taken by treaty or by " +
-      "force. From the chapters on how ʿAmr governed the conquered land it gives the Nile, with ʿUmar’s letter to the " +
-      "river. The topography of al-Fusṭāṭ and the other later chapters are not included.",
+      "force. Then come the chapters on how ʿAmr governed the conquered land: the army’s spring camps in the " +
+      "countryside and its pastures, the horses of Egypt, ʿUmar’s taking half of his governors’ wealth, the Nile and " +
+      "ʿUmar’s letter to it, the poll tax, al-Muqaṭṭam and its cemetery, ʿUmar’s letters on the slow land tax, the ban " +
+      "on soldiers farming, and the canal dug to carry Egypt’s grain to Medina in the year of famine. The topography of " +
+      "al-Fusṭāṭ, which comes between the conquest and these chapters, and the book’s later parts are not included.",
   }],
   groups: [PREFACE_AND_INTRODUCTION, CHAPTER_ONE, IFADA_PREFACE, IFADA_BOOK_ONE, IFADA_BOOK_TWO, FUTUH_MERITS, FUTUH_BEFORE_ISLAM,
     FUTUH_CONQUEST, FUTUH_GOVERNMENT],
@@ -551,6 +554,45 @@ export const site: ReaderSite = {
       group: FUTUH_CONQUEST,
     },
     {
+      slug: "futuh-31",
+      abbr: "Futūḥ 31",
+      title: "خروج عمرو إلى الريف",
+      english: "ʿAmr Goes Out to the Countryside",
+      summary: "ʿAmr sends the army out of al-Fusṭāṭ to the spring countryside and calls it back when the milk sours; " +
+        "his sermon on moderation, well-fed horses, kindness to the Copts, and the army’s duty of frontier guard.",
+      group: FUTUH_GOVERNMENT,
+    },
+    {
+      slug: "futuh-32",
+      abbr: "Futūḥ 32",
+      title: "ذكر مرتبع الجند",
+      english: "The Army’s Spring Pastures",
+      summary: "Which tribes of the army went to which villages of the Delta and Middle Egypt for the spring pasture " +
+        "and its milk, the groups whose places were not remembered, and how Ibn al-Ḥabḥāb settled Qays in the eastern " +
+        "Ḥawf.",
+      group: FUTUH_GOVERNMENT,
+    },
+    {
+      slug: "futuh-33",
+      abbr: "Futūḥ 33",
+      title: "ذكر خيل مصر",
+      english: "The Horses of Egypt",
+      summary: "Training the army’s horses, Abū Dharr on the prayer of a horse, and the famous horses of Egypt: " +
+        "al-Ashqar and its gate, ʿAjlā, and al-Khaṭṭār, which Labīd’s daughter maimed and Muṭayr rode into Marwān’s " +
+        "camp; then ʿUmar’s letter on stipends.",
+      group: FUTUH_GOVERNMENT,
+    },
+    {
+      slug: "futuh-34",
+      abbr: "Futūḥ 34",
+      title: "ذكر مقاسمة عمر بن الخطاب العمال",
+      english: "ʿUmar ibn al-Khaṭṭāb Takes Half of His Governors’ Wealth",
+      summary: "ʿUmar sends Muḥammad ibn Maslama to share ʿAmr’s wealth, and the two quarrel; verses urging ʿUmar to " +
+        "call his governors to account, and his taking half of their property; and Abū Hurayra’s fine and his refusal " +
+        "of office.",
+      group: FUTUH_GOVERNMENT,
+    },
+    {
       slug: "futuh-35",
       abbr: "Futūḥ 35",
       title: "ذكر النيل",
@@ -558,6 +600,56 @@ export const site: ReaderSite = {
       summary: "Reports that the Nile is a river of Paradise, and the Egyptians’ yearly sacrifice of a maiden to make it " +
         "flow: ʿAmr refuses, and ʿUmar’s letter to the Nile brings it to sixteen cubits on the night before the Feast " +
         "of the Cross.",
+      group: FUTUH_GOVERNMENT,
+    },
+    {
+      slug: "futuh-36",
+      abbr: "Futūḥ 36",
+      title: "ذكر الجزية",
+      english: "The Poll Tax",
+      summary: "ʿAmr’s remittances to ʿUmar and the canal labor levy, ʿUmar’s rates and rules for non-Muslim subjects, " +
+        "the Copts’ village assessments, rulings on converts, land and the dead, ʿUmar ibn ʿAbd al-ʿAzīz’s remission " +
+        "for converts, and a count of Egypt’s villages.",
+      group: FUTUH_GOVERNMENT,
+    },
+    {
+      slug: "futuh-37",
+      abbr: "Futūḥ 37",
+      title: "ذكر المقطم",
+      english: "Al-Muqaṭṭam",
+      summary: "Al-Muqawqis offers seventy thousand dinars for the foot of al-Muqaṭṭam, but ʿUmar makes it the " +
+        "Muslims’ cemetery for its plantings of Paradise; the Companions buried there, the dispute over al-Quṣayr, and " +
+        "the holy stretch of the mountain.",
+      group: FUTUH_GOVERNMENT,
+    },
+    {
+      slug: "futuh-38",
+      abbr: "Futūḥ 38",
+      title: "ذكر استبطاء عمر بن الخطاب عمرو بن العاص فى الخراج",
+      english: "ʿUmar ibn al-Khaṭṭāb Finds ʿAmr ibn al-ʿĀṣ Slow with the Land Tax",
+      summary: "ʿUmar and ʿAmr exchange sharp letters over the land tax, which ʿUmar finds less than half what the " +
+        "Pharaohs raised; the yields under ʿAmr, al-Muqawqis and ʿAbd Allāh ibn Saʿd; al-Muqawqis’s five conditions " +
+        "for prosperity; and an old Copt’s account of the tax before Islam.",
+      group: FUTUH_GOVERNMENT,
+    },
+    {
+      slug: "futuh-39",
+      abbr: "Futūḥ 39",
+      title: "ذكر نهي الجند عن الزرع",
+      english: "The Army Forbidden to Farm",
+      summary: "ʿUmar has his crier tell the army commanders that the troops’ stipends and their families’ rations are " +
+        "secure, so that they are not to farm; Sharīk ibn Sumayy farms regardless, is sent for, repents, and is " +
+        "pardoned.",
+      group: FUTUH_GOVERNMENT,
+    },
+    {
+      slug: "futuh-40",
+      abbr: "Futūḥ 40",
+      title: "ذكر حفر خليج أمير المؤمنين",
+      english: "The Digging of the Canal of the Commander of the Faithful",
+      summary: "The Year of the Ashes: ʿUmar appeals to ʿAmr for food and has the canal dug from the Nile to " +
+        "al-Qulzum; then the resale of al-Jār warrants, a sermon on governors and retribution, Ṣabīgh’s flogging, and " +
+        "rulings on an apostate and a slave’s find.",
       group: FUTUH_GOVERNMENT,
     },
   ].map((work) => ({
