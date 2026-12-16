@@ -156,9 +156,12 @@ Friedrich Andreas Perthes, 1878), from the University of California copy that Go
 half-volumes: Internet Archive item [`bub_gb_McM_AQAAIAAJ`](https://archive.org/details/bub_gb_McM_AQAAIAAJ). The book
 is in the public domain. It is cited *Hell.² II.1* and *Hell.² II.2* by half-volume, each paginated from 1.
 
-Included so far: from the first half-volume, the whole of Book One (pp. 1–178): Alexander's death and the settlement at
+Included so far: the whole first half-volume (pp. 1–324). Book One (pp. 1–178): Alexander's death and the settlement at
 Babylon, the Lamian War, Perdiccas' regency to his death in Egypt, and Antipater's regency from Triparadeisus to his
-death.
+death. Book Two (pp. 179–324): Polysperchon's regency, from Eumenes' escape from Nora and the struggle for Athens to
+Olympias' death and Cassander's mastery of Macedonia, and Eumenes' war against Antigonus in the east, from his march
+from Phoenicia through the battles of Paraetacene and Gabiene to his betrayal and death and Antigonus' distribution of
+the satrapies.
 
 The pages were made as those of Theil 1 were: each was transcribed from its image, starting from Tesseract 5
 (`frak2021`) on this copy, with Tesseract on the University of Michigan copy
@@ -167,16 +170,19 @@ as the third for the main text. Every word where the transcription differs from 
 image, and the reprint, folded to modern spelling, has no passage the transcription lacks; it rewords one sentence
 (p. 134, on Ptolemy's clemency after Perdiccas' death), which the transcription gives as the 1878 page prints it.
 
-In the first half-volume page *p* is leaf *p* + 10 of this copy (from p. 3) and *p* + 9 of the Michigan copy. Book One's
-title page (p. 1) is leaf 12 of this copy; p. 2 is blank and was not scanned.
+In the first half-volume page *p* is leaf *p* + 10 of this copy (from p. 3) and *p* + 9 of the Michigan copy (*p* + 8
+from p. 181: that copy lacks the blank p. 180). Book One's title page (p. 1) is leaf 12 of this copy; p. 2 is blank and
+was not scanned. Book Two's title page (p. 179) is leaf 189; p. 180 is blank.
 
 Left out, as in Theil 1: the title pages and table of contents, running heads (which carry the year and Olympiad on odd
-pages), page numbers and signatures, and the footnote markers in the German. The title page of Book One (p. 1) is given
-as a heading. A chapter opens with its title, the years it covers (*323 — 322.*) and its summary, each given as a
-heading. Two notes have no marker of their own in print. On p. 15 note 3, on Perdikkas' character and descent, is
-printed without a marker in both copies; it is attached at *Persönlichkeit*. On p. 36 the marker ³ is printed twice
-(after *eingesetzt hatte* and after *Phalangen*) for one note on the Argyraspids; it is attached at *Phalangen*. On
-pp. 73, 74 and 162 the page's only note is printed ¹) but its marker in the text ³), ²) and ²); all are taken as ¹.
+pages), page numbers and signatures, and the footnote markers in the German. The title pages of Books One and Two
+(pp. 1, 179) are given as headings. A chapter opens with its title, the years it covers (*323 — 322.*) and its summary,
+each given as a heading. The summary of Book Two, chapter 2 names the two battles of the text (*Paraitakene* and
+*Gabiene* in the running heads) *Gabiene* and *Gadamarga*; it is given as printed. Two notes have no marker of their
+own in print. On p. 15 note 3, on Perdikkas' character and descent, is printed without a marker in both copies; it is
+attached at *Persönlichkeit*. On p. 36 the marker ³ is printed twice (after *eingesetzt hatte* and after *Phalangen*)
+for one note on the Argyraspids; it is attached at *Phalangen*. On pp. 73, 74, 162, 287 and 323 the page's only note
+is printed ¹) but its marker in the text ³), ²), ²), ³) and ⁴); all are taken as ¹.
 
 The Hebrew of two coin legends (pp. 7, 28: אלכסנדר, ברס, אריורת) is given in Hebrew letters as printed.
 
@@ -214,3 +220,25 @@ Misprints corrected in Theil 2:
 | II.1 158 n. 2 | *mit mit Worten* | *mit Worten* |
 | II.1 159 | *sein Herr war* | *Heer* |
 | II.1 173 | *Bedeudung* | *Bedeutung* |
+| II.1 187 | *aufgenommmen* | *aufgenommen* |
+| II.1 188 n. 1 | *Ελληνας* | *Ἕλληνας* |
+| II.1 207 n. 1 | *῾συχίαν* | *ἡσυχίαν* |
+| II.1 210 | *Anhänglich-lichkeit* | *Anhänglichkeit* |
+| II.1 210 n. 2 | *Lebeusjahre* | *Lebensjahre* |
+| II.1 212 | *nach unserem und der Städte Bestem* | *Besten* |
+| II.1 213 n. 1 | *ἔγραψὲν* | *ἔγραψεν* |
+| II.1 219 | *der bereit in der Nähe des Peiraieus* | *bereits* |
+| II.1 223 | *turburlenten* | *turbulenten* |
+| II.1 230 n. 1 | *Paus. 1. 25* | *I. 25* |
+| II.1 244 n. 3 | *ἐπιμηλητὴν* | *ἐπιμελητὴν* |
+| II.1 246 | *ertrageu* | *ertragen* |
+| II.1 246 n. 2 | *ἐπεχείρεσε* | *ἐπεχείρησε* |
+| II.1 252 | *nesessità* | *necessità* |
+| II.1 264 | *eutkommen* | *entkommen* |
+| II.1 264 n. 2 | *ἀναξεύζας* | *ἀναζεύξας* |
+| II.1 265 | *das Antigonos mit großer Heeresmacht nahe sei* | *daß* |
+| II.1 266 n. 1 | *διὰ δὲ τοῦτου* | *τοῦτο* |
+| II.1 290 n. 1 | *Ευμένει* | *Εὐμένει* |
+| II.1 297 | *festge-geschlossen* | *festgeschlossen* |
+| II.1 323 n. 1 | *Thebauern* | *Thebanern* |
+| II.1 324 | *fibriren* | *vibriren* |

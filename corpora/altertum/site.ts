@@ -26,6 +26,7 @@ const ALEXANDER_3_GROUP = "I. Geschichte Alexanders des Großen, Drittes Buch";
 const ALEXANDER_4_GROUP = "I. Geschichte Alexanders des Großen, Viertes Buch";
 const ALEXANDER_BEILAGEN_GROUP = "I. Geschichte Alexanders des Großen, Beilagen";
 const DIADOCHEN_1_GROUP = "II. Geschichte der Diadochen, Erstes Buch";
+const DIADOCHEN_2_GROUP = "II. Geschichte der Diadochen, Zweites Buch";
 const EDITION = "Theodor Mommsen, Römisches Staatsrecht, Bd. 1 (3rd ed., Leipzig: S. Hirzel, 1887)";
 const ROHDE_EDITION = "Erwin Rohde, Der griechische Roman und seine Vorläufer (Leipzig: Breitkopf und Härtel, 1876)";
 const MORPH_NOTE = "Morphology: UDPipe 2 (german-gsd-ud-2.17-251125), machine-tagged.";
@@ -216,15 +217,18 @@ export const site: ReaderSite = {
         "Indus to the Ocean, and the last years, from the march through the Gedrosian desert and the weddings at " +
         "Susa through the mutiny at Opis and Alexander’s policy for the empire to his death in Babylon. The " +
         "appendices treat the chronology of Alexander’s death and of Diodorus, and the sources for his history. " +
-        "From the second volume, the <i>Geschichte der Diadochen</i> (1878), follows the whole of Book One: " +
-        "Alexander’s death, the struggle between the cavalry and the infantry over the succession, and the " +
-        "distribution of the satrapies at Babylon; the Lamian War, from the rising of the Greeks after Alexander’s " +
-        "death through the siege of Lamia and the battle of Crannon to the capitulation of Athens and Demosthenes’ " +
-        "death; Perdiccas’ regency, from his campaigns in Cappadocia and Pisidia and Craterus’ death in battle " +
-        "against Eumenes to the failed invasion of Egypt, Perdiccas’ murder and Antipater’s election as regent; " +
-        "and Antipater’s regency, from the new partition of the satrapies at Triparadeisus through Antigonus’ war " +
-        "against Eumenes and the Perdiccans in Asia Minor and the affairs of Athens under Phocion and Demades to " +
-        "Antipater’s death.",
+        "From the second volume, the <i>Geschichte der Diadochen</i> (1878), follows the whole first half-volume, " +
+        "Books One and Two: Alexander’s death, the struggle between the cavalry and the infantry over the " +
+        "succession, and the distribution of the satrapies at Babylon; the Lamian War, from the rising of the " +
+        "Greeks after Alexander’s death through the siege of Lamia and the battle of Crannon to the capitulation of " +
+        "Athens and Demosthenes’ death; Perdiccas’ regency, from his campaigns in Cappadocia and Pisidia and " +
+        "Craterus’ death in battle against Eumenes to the failed invasion of Egypt, Perdiccas’ murder and " +
+        "Antipater’s election as regent; Antipater’s regency, from the new partition of the satrapies at " +
+        "Triparadeisus through Antigonus’ war against Eumenes and the Perdiccans in Asia Minor and the affairs of " +
+        "Athens under Phocion and Demades to Antipater’s death; Polysperchon’s regency, from Eumenes’ escape from " +
+        "Nora and the struggle for Athens and Phocion’s death to Olympias’ death and Cassander’s mastery of " +
+        "Macedonia; and Eumenes’ war against Antigonus in the east, from the battles of Paraetacene and Gabiene to " +
+        "his betrayal by the Argyraspids, his death and Antigonus’ distribution of the satrapies.",
       notes: {
         credit: "Droysen’s footnote, in his German and in English.",
         introLabel: "About this text",
@@ -234,7 +238,7 @@ export const site: ReaderSite = {
   groups: [
     STAATSRECHT_GROUP, ROMAN_GROUP, EROTIK_GROUP, UTOPIEN_GROUP, SOPHISTIK_GROUP, ROMANE_GROUP, USENER_GROUP,
     USENER_GREEK_GROUP, USENER_LATE_GROUP, HELLENISMUS_GROUP, ALEXANDER_1_GROUP, ALEXANDER_2_GROUP, ALEXANDER_3_GROUP,
-    ALEXANDER_4_GROUP, ALEXANDER_BEILAGEN_GROUP, DIADOCHEN_1_GROUP,
+    ALEXANDER_4_GROUP, ALEXANDER_BEILAGEN_GROUP, DIADOCHEN_1_GROUP, DIADOCHEN_2_GROUP,
   ],
   works: [
     {
@@ -949,6 +953,33 @@ export const site: ReaderSite = {
         "and Demades; Demades’ death and Antipater’s death.",
       group: DIADOCHEN_1_GROUP,
     }, "pp. 140–178", "II.1"),
+    hellenismusChapter({
+      slug: "hellenismus-polysperchon",
+      title: "Polysperchon Reichsverweser — Kassandros Herr von Makedonien",
+      english: "Polysperchon Regent — Cassander Master of Macedonia",
+      summary: "Volume II, Book Two, chapter 1: a survey of the empire and the royal house; Polysperchon regent and " +
+        "Cassander’s flight to Antigonus; Eumenes’ escape from Nora, his command of the Argyraspids in Cilicia and " +
+        "the plots against him; Antigonus against Arrhidaeus and his occupation of Lydia; Polysperchon’s decree of " +
+        "freedom for the Greeks, the party struggle in Athens and Phocion’s death; Cassander in the Piraeus and " +
+        "Polysperchon before Megalopolis; the war at sea between Cleitus and Antigonus; Cassander wins Athens, and " +
+        "Nicanor’s death; Eurydice’s alliance with Cassander, Olympias’ return and the deaths of Philip Arrhidaeus " +
+        "and Eurydice; Cassander’s march into Macedonia, Aeacides driven from Epirus, the siege of Pydna, " +
+        "Olympias’ death, and Cassander master of Macedonia.",
+      group: DIADOCHEN_2_GROUP,
+    }, "pp. 179–252", "II.1"),
+    hellenismusChapter({
+      slug: "hellenismus-eumenes",
+      title: "Eumenes Zug gen Osten — Eumenes Tod",
+      english: "Eumenes’ March to the East — Eumenes’ Death",
+      summary: "Volume II, Book Two, chapter 2: the position of the eastern satrapies and Peithon against the " +
+        "satraps; Eumenes in Phoenicia, his march to the east and his alliance with the satraps; Antigonus’ march " +
+        "to the east, his defeat on the Coprates and his march into Media; the allies in Persis; the battle in " +
+        "Paraetacene and the winter quarters in Gabiene; the winter campaign, the conspiracy against Eumenes and " +
+        "the battle in Gabiene; Eumenes handed over by the Argyraspids, his death and his character; Peithon’s " +
+        "defection and death and the rising of his followers; Antigonus’ distribution of the satrapies, Antigonus " +
+        "in Susa and Seleucus’ flight; Antigonus’ character, and a retrospect on the new alignment against him.",
+      group: DIADOCHEN_2_GROUP,
+    }, "pp. 253–324", "II.1"),
   ],
   sourceNotes: {},
   notes: {
