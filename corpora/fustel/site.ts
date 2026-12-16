@@ -28,6 +28,7 @@ const VOLUMES = {
   v2: `${INSTITUTIONS}, [t. II:] L’Invasion germanique et la fin de l’Empire, revue et complétée sur le manuscrit et ` +
     "d’après les notes de l’auteur par Camille Jullian (Paris: Hachette, 1891)",
   v3: `${INSTITUTIONS}, [t. III:] La Monarchie franque (Paris: Hachette, 1888)`,
+  v4: `${INSTITUTIONS}, [t. IV:] L’Alleu et le domaine rural pendant l’époque mérovingienne (Paris: Hachette, 1889)`,
 } as const;
 const INSTITUTIONS_ENGLISH = "A new English translation drafted for this reader directly from the French, with the " +
   "footnotes of Fustel de Coulanges and Camille Jullian in French and English. It is not a published translation.";
@@ -39,6 +40,8 @@ const INVASION_ONE = "L’Invasion germanique · Livre I · La Gaule romaine à 
 const INVASION_TWO = "L’Invasion germanique · Livre II · L’Invasion germanique";
 const MONARCHIE_FRONT = "La Monarchie franque · Préface";
 const MONARCHIE = "La Monarchie franque";
+const ALLEU_FRONT = "L’Alleu et le domaine rural · Avertissement et introduction";
+const ALLEU = "L’Alleu et le domaine rural";
 
 const chapter = (
   work: Pick<WorkInfo, "slug" | "abbr" | "title" | "english" | "summary" | "group">,
@@ -74,7 +77,8 @@ export const site: ReaderSite = {
     "and Books I–V (<i>Croyances antiques</i>, <i>La Famille</i>, <i>La Cité</i>, <i>Les Révolutions</i>, and " +
     "<i>Le Régime municipal disparaît</i>). Beside it, the sequel that carries the same inquiry from Roman Gaul to " +
     "the Franks, the <i>Histoire des institutions politiques de l’ancienne France</i>: <i>La Gaule romaine</i>, " +
-    "<i>L’Invasion germanique et la fin de l’Empire</i> and <i>La Monarchie franque</i>. Click any French word " +
+    "<i>L’Invasion germanique et la fin de l’Empire</i>, <i>La Monarchie franque</i> and <i>L’Alleu et le domaine " +
+    "rural</i>. Click any French word " +
     "for its lemma, grammar, Wiktionary entry, and glossary notes.",
   credits: `French text: ${EDITION}, from the validated French Wikisource edition (` +
     `<a href="https://fr.wikisource.org/wiki/La_Cit%C3%A9_antique,_1864">La Cité antique, 1864</a>, proofread against ` +
@@ -94,7 +98,11 @@ export const site: ReaderSite = {
     `<i>La Monarchie franque</i>: ${VOLUMES.v3}, from the University of Toronto copy (` +
     `<a href="https://archive.org/details/histoiredesinsti03fustuoft">histoiredesinsti03fustuoft</a>) and the New ` +
     `York Public Library copy (<a href="https://archive.org/details/histoiredesinst12coulgoog">` +
-    "histoiredesinst12coulgoog</a>); public domain.",
+    "histoiredesinst12coulgoog</a>); " +
+    `<i>L’Alleu et le domaine rural</i>: ${VOLUMES.v4}, from the University of Toronto copy (` +
+    `<a href="https://archive.org/details/histoiredesinst04fust">histoiredesinst04fust</a>) and the New York ` +
+    `Public Library copy (<a href="https://archive.org/details/histoiredesinst04coulgoog">` +
+    "histoiredesinst04coulgoog</a>); public domain.",
   corpus: "Fustel de Coulanges",
   searchHint: "Accents, capitals, and ligatures are optional: <i>cite</i> finds <i>cité</i>, <i>ame</i> finds " +
     "<i>âme</i>, <i>moeurs</i> finds <i>mœurs</i>. The text keeps 1864 spellings (<i>complétement</i>, <i>privilége</i>, " +
@@ -120,7 +128,7 @@ export const site: ReaderSite = {
   }, {
     id: "institutions",
     title: "Histoire des institutions politiques de l’ancienne France",
-    subtitle: "Numa Denis Fustel de Coulanges · Tomes I–III (Hachette, 1888–1891)",
+    subtitle: "Numa Denis Fustel de Coulanges · Tomes I–IV (Hachette, 1888–1891)",
     intro: "Fustel’s life work, left unfinished at his death in 1889 and completed from his manuscript by Camille " +
       "Jullian: how the political institutions of France grew, without a break, out of Roman Gaul. The first " +
       "volume, <i>La Gaule romaine</i>, studies the Gauls before the conquest—no nation, weak States, powerful " +
@@ -130,8 +138,10 @@ export const site: ReaderSite = {
       "the invasion was no conquest of one race by another but a slow settlement that left Roman institutions " +
       "standing. The third, <i>La Monarchie franque</i>, the one volume Fustel saw through the press himself, " +
       "describes the Merovingian government: a monarchy without national assemblies or a Frankish nobility, " +
-      "ruling through the Palace, counts, taxes, justice and the Church on Roman lines. Fustel’s and Jullian’s " +
-      "footnotes are given in French and English; Jullian’s additions stand in square brackets.",
+      "ruling through the Palace, counts, taxes, justice and the Church on Roman lines. The fourth, <i>L’Alleu et le " +
+      "domaine rural</i>, published just after his death, follows landed property from the Roman villa to the " +
+      "Merovingian estate: the allod, the great domain and its slaves, freedmen, coloni and tenures. Fustel’s and " +
+      "Jullian’s footnotes are given in French and English; Jullian’s additions stand in square brackets.",
     notes: {
       credit: "Footnote of Fustel de Coulanges (Camille Jullian’s additions in square brackets), in the French of " +
         "the Hachette edition and in English.",
@@ -141,7 +151,7 @@ export const site: ReaderSite = {
   groups: [
     INTRO_GROUP, BOOK_ONE_GROUP, BOOK_TWO_GROUP, BOOK_THREE_GROUP, BOOK_FOUR_GROUP, BOOK_FIVE_GROUP,
     GAULE_FRONT, GAULE_ONE, GAULE_TWO, INVASION_FRONT, INVASION_ONE, INVASION_TWO,
-    MONARCHIE_FRONT, MONARCHIE,
+    MONARCHIE_FRONT, MONARCHIE, ALLEU_FRONT, ALLEU,
   ],
   works: [
     chapter({
@@ -1456,6 +1466,238 @@ export const site: ReaderSite = {
         "war derive from the king. Its institutions are mostly Roman, those of the fourth-century empire; the " +
         "invasion brought neither liberty nor feudalism into the political order.",
     }, "pp. 649–651"),
+    institutionsChapter("v4", {
+      slug: "alleu-avertissement",
+      abbr: "AD Avert.",
+      title: "[Avertissement]",
+      english: "[Notice]",
+      group: ALLEU_FRONT,
+      summary: "The editor’s notice announces Fustel de Coulanges’s death in September, with his great history of " +
+        "French institutions, planned to reach Charles the Bald, left unfinished. Only the volume on the " +
+        "allod and the rural estate in the Merovingian period was complete, and it shows his firm method and " +
+        "his motto, Quæro.",
+    }, "pp. I–II"),
+    institutionsChapter("v4", {
+      slug: "alleu-introduction",
+      abbr: "AD Intr.",
+      title: "Introduction",
+      english: "Introduction",
+      group: ALLEU_FRONT,
+      summary: "To understand feudal institutions one must first know how land was held in the early Middle Ages, " +
+        "since the rural estate was then the center of social life. Fustel defines history as the science of " +
+        "social facts, indeed sociology itself, and lists the laws, charters, formulas and polyptychs on " +
+        "which his inquiry rests.",
+    }, "pp. III–VII"),
+    institutionsChapter("v4", {
+      slug: "alleu-1",
+      abbr: "AD 1",
+      title: "Chapitre I — La villa gallo-romaine",
+      english: "Chapter I — The Gallo-Roman Villa",
+      group: ALLEU,
+      summary: "Fustel describes landownership in Roman Gaul around 350: full private ownership with no eminent " +
+        "domain of the State; estates bearing proper names, mostly large; slave gangs, free farmers, slave " +
+        "tenants and coloni bound to the soil; and the division of each estate into tenures and a reserved " +
+        "demesne, prefiguring village and castle.",
+    }, "pp. 1–96"),
+    institutionsChapter("v4", {
+      slug: "alleu-2",
+      abbr: "AD 2",
+      title: "Chapitre II — Le droit de propriété après les invasions",
+      english: "Chapter II — The Right of Property after the Invasions",
+      group: ALLEU,
+      summary: "Fustel asks whether the Germanic invasions altered the right of property in land. The Roman and " +
+        "Germanic laws, and above all some three hundred charters and four hundred formulas, show full " +
+        "private ownership as before, inherited, sold, given, bounded, and covering forests, waters, and " +
+        "mills, with no communal, beneficiary, or warrior tenure. Feudalism would later rest on this " +
+        "foundation.",
+    }, "pp. 97–130"),
+    institutionsChapter("v4", {
+      slug: "alleu-3",
+      abbr: "AD 3",
+      title: "Chapitre III — Le droit mérovingien en ce qui concerne la terre",
+      english: "Chapter III — Merovingian Law Concerning Land",
+      group: ALLEU,
+      summary: "Fustel shows that land passed in Merovingian Gaul by Roman modes—sale, gift, inheritance, will—in " +
+        "Roman written forms, even among Franks. The old Germanic rules (no wills, no inheritance by " +
+        "daughters, no representation) faded as the family itself changed; women inherited, received dowry " +
+        "lands, and bought, sold, and bequeathed estates, and thirty-year prescription survived.",
+    }, "pp. 130–148"),
+    institutionsChapter("v4", {
+      slug: "alleu-4",
+      abbr: "AD 4",
+      title: "Chapitre IV — Ce que c’était que l’alleu",
+      english: "Chapter IV — What the Allod Was",
+      group: ALLEU,
+      summary: "Fustel argues that alodis in Merovingian texts means inheritance, not a special class of lands drawn " +
+        "by lot and reserved to Frankish warriors. Charters and formulas use it interchangeably with " +
+        "hereditas, among Romans as among Franks. Its etymology is unknown; it arose in Gaul, first in Roman " +
+        "deeds. The words sors and consortes likewise mean ordinary property, not lots.",
+    }, "pp. 149–171"),
+    institutionsChapter("v4", {
+      slug: "alleu-5",
+      abbr: "AD 5",
+      title: "Chapitre V — Est-il vrai que les Francs aient pratiqué la communauté de village ?",
+      english: "Chapter V — Is It True That the Franks Practiced the Village Community?",
+      group: ALLEU,
+      summary: "Fustel tests the modern theory that the Franks practiced agrarian or village community. No " +
+        "Merovingian law, charter, or narrative mentions it; all show private property. Verifying the " +
+        "forty-five citations in M. Glasson’s account, he finds thirteen irrelevant and thirty-two contrary, " +
+        "none exact, so the theory is a romance, not history.",
+    }, "pp. 171–198"),
+    institutionsChapter("v4", {
+      slug: "alleu-6",
+      abbr: "AD 6",
+      title: "Chapitre VI — Le sol était-il distribué en villages ou en domaines ?",
+      english: "Chapter VI — Was the Soil Distributed in Villages or in Estates?",
+      group: ALLEU,
+      summary: "Fustel asks how the soil was distributed after the invasions. From the Burgundian, Salic, and " +
+        "Ripuarian laws, the formulas, and thousands of charters, he shows that the unit of rural life was " +
+        "the villa, an estate cultivated by coloni and slaves; the vicus was usually only its group of " +
+        "dwellings, and truly free villages were rare.",
+    }, "pp. 198–220"),
+    institutionsChapter("v4", {
+      slug: "alleu-7",
+      abbr: "AD 7",
+      title: "Chapitre VII — Nature du domaine rural",
+      english: "Chapter VII — The Nature of the Rural Estate",
+      group: ALLEU,
+      summary: "The rural estate, or villa, bore a proper name, usually that of a Roman owner. These names passed " +
+        "unchanged from Roman times through the Merovingian period to our own, so that most modern communes " +
+        "are former estates. Whether held by private persons, the king or churches, each villa was a " +
+        "complete, independent unit with a single owner.",
+    }, "pp. 220–238"),
+    institutionsChapter("v4", {
+      slug: "alleu-8",
+      abbr: "AD 8",
+      title: "Chapitre VIII — Quelques modifications du domaine rural",
+      english: "Chapter VIII — Some Modifications of the Rural Estate",
+      group: ALLEU,
+      summary: "A Merovingian villa was often divided into portiones among heirs, buyers, or donees, yet remained " +
+        "one estate, as under Roman law. Small properties survived inside great estates, and several villas " +
+        "could depend on one owner. Potestas, finis, terminus, and marca came to name private estates; before " +
+        "the ninth century marca never meant common land.",
+    }, "pp. 238–272"),
+    institutionsChapter("v4", {
+      slug: "alleu-9",
+      abbr: "AD 9",
+      title: "Chapitre IX — Les hommes du domaine ; les esclaves",
+      english: "Chapter IX — The Men of the Estate; the Slaves",
+      group: ALLEU,
+      summary: "Slavery, as Germanic as Roman, continued under the Merovingians; slaves were of every race and were " +
+        "recruited through war, the slave trade, penal law, and voluntary self-sale. Legally the slave " +
+        "remained mere property, without rights or court; but the Church, preaching a common Master and " +
+        "sanctifying slave marriage, transformed his real condition and gave him a family.",
+    }, "pp. 273–303"),
+    institutionsChapter("v4", {
+      slug: "alleu-10",
+      abbr: "AD 10",
+      title: "Chapitre X — Les affranchis",
+      english: "Chapter X — The Freedmen",
+      group: ALLEU,
+      summary: "Fustel describes the freedmen who lived beside slaves on the estate. Slaves were freed by purchase, " +
+        "charity, piety, or testament, in four forms: before the king by the toss of a denarius (of doubtful " +
+        "Germanic origin), in a church, by testament, or by letter. The master alone chose the form, which " +
+        "fixed the freedman’s rank; race played no part.",
+    }, "pp. 303–322"),
+    institutionsChapter("v4", {
+      slug: "alleu-11",
+      abbr: "AD 11",
+      title: "Chapitre XI — De la condition des affranchis",
+      english: "Chapter XI — On the Condition of Freedmen",
+      group: ALLEU,
+      summary: "Manumission did not make a slave a free man: the freedman stayed in a permanent, hereditary " +
+        "condition, subject to his former master as patron, protector and heir. Only the denarialis and the " +
+        "civis romanus escaped; liti, church freedmen and the king’s men stayed dependent, so manumission " +
+        "created a subject class, not independent landowners.",
+    }, "pp. 322–355"),
+    institutionsChapter("v4", {
+      slug: "alleu-12",
+      abbr: "AD 12",
+      title: "Chapitre XII — Les colons",
+      english: "Chapter XII — The Coloni",
+      group: ALLEU,
+      summary: "Fustel argues that the colonate, which had grown up spontaneously in the Roman Empire from long " +
+        "cultivation of the same land, survived the invasions unchanged. Barbarian laws, formulas and " +
+        "charters show the colonus as neither slave nor independent: free, but bound to the soil and so to " +
+        "its owner, with hereditary tenure.",
+    }, "pp. 355–360"),
+    institutionsChapter("v4", {
+      slug: "alleu-13",
+      abbr: "AD 13",
+      title: "Chapitre XIII — Division du domaine en deux parts. Le « dominicum ». Les manses",
+      english: "Chapter XIII — Division of the Estate into Two Parts. The “Dominicum.” The Manses",
+      group: ALLEU,
+      summary: "Of three ways of working the land, individual tenure prevailed in Gaul, from Roman practice and " +
+        "Germanic custom. The owner kept a demesne, the dominicum, and divided the rest into small, unequal " +
+        "manses held by slaves, freedmen and coloni. Charters and polyptychs, in Gaul and Germany alike, show " +
+        "these manses to be permanent, personal and hereditary.",
+    }, "pp. 360–374"),
+    institutionsChapter("v4", {
+      slug: "alleu-14",
+      abbr: "AD 14",
+      title: "Chapitre XIV — Les tenures serviles ; le servage de la glèbe",
+      english: "Chapter XIV — Servile Tenures; Serfdom Bound to the Soil",
+      group: ALLEU,
+      summary: "Fustel argues that serfdom bound to the soil grew out of slavery without any law: the same men, once " +
+        "worked in gangs, were settled on manses of their own, owing dues and labor services that varied " +
+        "widely and were fixed by the master. The tenures became hereditary in practice, and the serf’s lot " +
+        "improved.",
+    }, "pp. 374–392"),
+    institutionsChapter("v4", {
+      slug: "alleu-15",
+      abbr: "AD 15",
+      title: "Chapitre XV — Tenures d’affranchis",
+      english: "Chapter XV — Tenures of Freedmen",
+      group: ALLEU,
+      summary: "Many manumitted slaves stayed on the master’s estate as freedmen, each given a lot of land held only " +
+        "as a peculium, with dues and services owed in perpetuity by them and their heirs. Forbidden to sell " +
+        "or leave, they were tenants bound to the soil, like the Germanic liti; their tenures differed from " +
+        "servile ones only in name.",
+    }, "pp. 392–402"),
+    institutionsChapter("v4", {
+      slug: "alleu-16",
+      abbr: "AD 16",
+      title: "Chapitre XVI — Tenures de colons",
+      english: "Chapter XVI — Tenures of Coloni",
+      group: ALLEU,
+      summary: "Fustel shows that coloni, nominally free, held hereditary manses at unalterable dues in produce, " +
+        "money, and above all labor services, differing little from serf tenures; some free men and guests " +
+        "held on the same terms. In modern money the burdens were moderate, but labor at the lord’s command " +
+        "made the tenant a subject, not an oppressed man.",
+    }, "pp. 403–424"),
+    institutionsChapter("v4", {
+      slug: "alleu-17",
+      abbr: "AD 17",
+      title: "Chapitre XVII — Les communaux de village",
+      english: "Chapter XVII — The Village Common Lands",
+      group: ALLEU,
+      summary: "In the Merovingian age, village common lands were not the remnant of an ancient collective ownership " +
+        "by the peasants. The charters show them lying inside estates, owned, sold and given by the landowner " +
+        "like his fields, while serf and colonus tenants merely enjoyed rights of use over them, granted and " +
+        "measured by the owner.",
+    }, "pp. 424–437"),
+    institutionsChapter("v4", {
+      slug: "alleu-18",
+      abbr: "AD 18",
+      title: "Chapitre XVIII — Le gouvernement intérieur de la villa",
+      english: "Chapter XVIII — The Internal Government of the Villa",
+      group: ALLEU,
+      summary: "Fustel presents the villa as a self-sufficient unit of lands and men under one owner, divided into " +
+        "demesne and tenures and run by dependent stewards. The owner’s judicial authority over everyone " +
+        "living there arose from ownership itself; royal immunities merely confirmed it, and it was not yet " +
+        "feudal.",
+    }, "pp. 438–461"),
+    institutionsChapter("v4", {
+      slug: "alleu-conclusion",
+      abbr: "AD Concl.",
+      title: "Conclusion",
+      english: "Conclusion",
+      group: ALLEU,
+      summary: "From the fourth to the ninth century the rural estate stayed the same, untouched by the invasions " +
+        "and owing nothing to public authority. Nothing in it is feudal; the benefice was an operation upon " +
+        "land, not a kind of land. The allod and the great estate are the foundations on which feudalism " +
+        "rose.",
+    }, "pp. 462–464"),
   ],
   sourceNotes: {
     e: `<span class="badge" title="Tagged by UDPipe 2 (french-gsd-ud-2.17-251125) and not checked word by word">machine-tagged</span>`,

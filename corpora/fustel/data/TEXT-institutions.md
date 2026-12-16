@@ -10,6 +10,7 @@ Jullian. The volumes are in the public domain.
 | I | *La Gaule romaine* | Paris: Hachette, 1891 | [`histoiredesinsti01fustuoft`](https://archive.org/details/histoiredesinsti01fustuoft) (University of Toronto) | [`histoiredesinst13coulgoog`](https://archive.org/details/histoiredesinst13coulgoog) (New York Public Library) |
 | II | *L’Invasion germanique et la fin de l’Empire* | Paris: Hachette, 1891 | [`histoiredesinsti02fustuoft`](https://archive.org/details/histoiredesinsti02fustuoft) (University of Toronto) | [`histoiredesinst11coulgoog`](https://archive.org/details/histoiredesinst11coulgoog) (New York Public Library) |
 | III | *La Monarchie franque* | Paris: Hachette, 1888 | [`histoiredesinsti03fustuoft`](https://archive.org/details/histoiredesinsti03fustuoft) (University of Toronto) | [`histoiredesinst12coulgoog`](https://archive.org/details/histoiredesinst12coulgoog) (New York Public Library) |
+| IV | *L’Alleu et le domaine rural pendant l’époque mérovingienne* | Paris: Hachette, 1889 | [`histoiredesinst04fust`](https://archive.org/details/histoiredesinst04fust) (University of Toronto) | [`histoiredesinst04coulgoog`](https://archive.org/details/histoiredesinst04coulgoog) (New York Public Library) |
 
 ## Method
 
@@ -25,7 +26,9 @@ Rows are cut at the printed page breaks and cited by page and part (*GR 9.2* is 
 preface and introduction use their roman page numbers (*v.1*). A paragraph that runs over a page is cut at the
 sentence end nearest the break. Footnotes, numbered from 1 on each page, are attached to the row that carries their
 marker; a note that runs over a page is joined into one. A note called from a heading (tome I p. 141) is attached to
-the paragraph after it.
+the paragraph after it. Where copy A lacks a page (tome IV pp. 70–71, where it repeats two other leaves), copy B is
+transcribed instead. Tome IV’s opening notice prints no heading; *[Avertissement]* is supplied in brackets. The
+small-capital century numerals are written as capitals (*VIe siècle*) and the plural of *n°* as *n°s*.
 
 The text keeps the spelling, punctuation and capitals of the print, including unaccented capital *A* for *À*, and
 Jullian’s square brackets, which mark his additions. Spacing follows French usage (a space before *;* *:* *?* *!*
@@ -41,8 +44,9 @@ and inside « »). Italics and letter-spacing are not marked. Superscript letter
 
 ## Misprints corrected
 
-Broken or misprinted letters and accents were corrected where the intended word is certain; everything else is
-given as printed. Notes are marked n.
+Broken or misprinted letters, accents and words were corrected where the intended reading is certain; everything else is
+given as printed. A word dropped by the printer is supplied only in the English (tome IV p. 246,
+« le propriétaire de chaque part … été aussi bien un Romain qu’un Franc »). Notes are marked n.
 
 ### Tome I
 
@@ -254,3 +258,72 @@ given as printed. Notes are marked n.
 | 635 | *empècher* | *empêcher* |
 | 637 | *au mois au mai* | *au mois de mai* |
 | 642 | *fùt* | *fût* |
+
+### Tome IV
+
+| Page | Print | Text |
+| --- | --- | --- |
+| 11 | *l’intérèt supérieur* | *l’intérêt supérieur* |
+| 15 | *mème* | *même* |
+| 24 n. 1 | *quidquil* | *quidquid* |
+| 29 n. | *diplòme de 489* | *diplôme de 489* |
+| 31 n. 1 | *fùt inconnue* | *fût inconnue* |
+| 33 n. 2 | *Schenkt* | *Schenkl* |
+| 37 n. 2 | *pluieurs* | *plusieurs* |
+| 39 | *est significatif* | *est significative* |
+| 43 n. 1 | *tantòt* | *tantôt* |
+| 44 n. 2 | *colantur* | *coluntur* |
+| 46 | *gyænceum* | *gynæceum* |
+| 47 n. 1, n. 3 | *villicus fùt*, *ecdem*, *paraìt* | *villicus fût*, *eodem*, *paraît* |
+| 56 | *le maître. sans* | *le maître, sans* |
+| 65 n. 5 | *Habitatu n quinque* | *Habitatum quinque* |
+| 69 | *l’ètre*, *mème pour* | *l’être*, *même pour* |
+| 71 | *vrai que. juridiquement*, *l’empèche* | *vrai que, juridiquement*, *l’empêche* |
+| 73 n. 2 | *le propriétaire. non pas* | *le propriétaire, non pas* |
+| 88 n. 1 | *ad uamdam* | *ad quamdam* |
+| 98 | *de de deux* | *de deux* |
+| 99 | *Du reste. les* | *Du reste, les* |
+| 127 n. 4 | *ci cui* | *ei cui* |
+| 131 n. 1 | *ut ci in* | *ut ei in* |
+| 136 n. 5 | *abvenit* | *obvenit* |
+| 138 n. 2 | *héridiers* | *héritiers* |
+| 144 n. 1 | *janv..* | *janv.* |
+| 147 n. 1 | *respublicá* | *respublica* |
+| 154 | *forèts* | *forêts* |
+| 156 | *un aleu. je vends* | *un aleu, je vends* |
+| 158 | *tantôt pàr* | *tantôt par* |
+| 161 n. 1 | *Eichhoru*, *Slaats* | *Eichhorn*, *Staats* |
+| 174 | *afifrmatif* | *affirmatif* |
+| 175 n. 1 | *Chronieon* | *Chronicon* |
+| 176 | *mème* | *même* |
+| 185 n. 1 | *contestelur* | *contestetur* |
+| 203 | *puiqu’un* | *puisqu’un* |
+| 207 | *qu’il sont* | *qu’ils sont* |
+| 213 n. 6 | *mancipiis, vincis* | *mancipiis, vineis* |
+| 219 | *aes villages* | *des villages* |
+| 236 n. 2 | *diplòmes* | *diplômes* |
+| 240 n. 4 | *daus* | *dans* |
+| 244 | *Léobébode* | *Léodébode* |
+| 249 n. 1 | *il a dù*, *mème* | *il a dû*, *même* |
+| 262 | *était habituellement labourées* | *étaient habituellement labourées* |
+| 278 | *comprendrait-pas* | *comprendrait pas* |
+| 285 | *ce tu fais* | *ce que tu fais* |
+| 293 n. 3 | *Langorbadorum* | *Langobardorum* |
+| 298 n. 4 | *le maitre* | *le maître* |
+| 301 | *scupule* | *scrupule* |
+| 337 n. 2 | *cura uque* | *cura usque* |
+| 345 n. 2 | *placuit eoz* | *placuit eos* |
+| 352 | *sur les liens de leurs affranchis*, *que le partage confère* | *sur les biens de leurs affranchis*, *que le patronage confère* |
+| 356 | *l’intérèt du sol*, *terre fùt* | *l’intérêt du sol*, *terre fût* |
+| 367 | *visiblemént* | *visiblement* |
+| 376 n. 3 | *Sauf do* | *Sauf de* |
+| 398 n. 1 | *ipsa lcca* | *ipsa loca* |
+| 406 n. 2 | *antesteteril* | *antesteterit* |
+| 413 | *déclarerc hacun* | *déclarer chacun* |
+| 416 | *obenu* | *obtenu* |
+| 433 | *tout cc qui* | *tout ce qui* |
+| 436 n. | *proprietale* | *proprietate* |
+| 446 n. 3 | *n°a 393* | *n°s 393* |
+| 453 n. 1 | *exércitio* | *exercitio* |
+| 461 | *en dehors d la* | *en dehors de la* |
+| 446 | *il réparaît même*, *un petit nombre qui se suffisait* | *il réparait même*, *un petit monde qui se suffisait* |

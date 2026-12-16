@@ -1,0 +1,3160 @@
+# generator = UDPipe 2, https://lindat.mff.cuni.cz/services/udpipe
+# udpipe_model = french-gsd-ud-2.17-251125
+# udpipe_model_licence = CC BY-NC-SA
+# unit = alleu-15
+# par = 1
+# sent_id = alleu-15-p1-s1
+# text = Nous avons vu plus haut que, parmi les divers modes d’affranchissement, il y en avait qui donnaient à l’ancien esclave la liberté complète, le jus discedendi, ou, comme on disait, « les portes ouvertes », avec tous les droits civils, y compris le droit de propriété.
+1	Nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	avons	avoir	AUX	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	vu	voir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+4	plus	plus	ADV	_	_	_	_	_	_
+5	haut	haut	ADV	_	_	_	_	_	_
+6	que	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	parmi	parmi	ADP	_	_	_	_	_	_
+9	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	divers	divers	ADJ	_	Gender=Masc	_	_	_	_
+11	modes	mode	NOUN	_	Number=Plur	_	_	_	_
+12	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+13	affranchissement	affranchissement	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+16	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+17	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+18	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+19	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+20	donnaient	donner	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+21	à	à	ADP	_	_	_	_	_	_
+22	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+23	ancien	ancien	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+24	esclave	esclave	NOUN	_	Number=Sing	_	_	_	_
+25	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+26	liberté	liberté	NOUN	_	Number=Sing	_	_	_	_
+27	complète	complet	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	_	_	_	_	_	_
+29	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+30	jus	jus	X	_	_	_	_	_	_
+31	discedendi	discedendi	X	_	Foreign=Yes	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	_	_	_	_	_	_
+33	ou	ou	CCONJ	_	_	_	_	_	SpaceAfter=No
+34	,	,	PUNCT	_	_	_	_	_	_
+35	comme	comme	SCONJ	_	_	_	_	_	_
+36	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+37	disait	dire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+38	,	,	PUNCT	_	_	_	_	_	_
+39	«	«	PUNCT	_	_	_	_	_	_
+40	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+41	portes	porte	NOUN	_	Number=Plur	_	_	_	_
+42	ouvertes	ouvert	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+43	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+44	,	,	PUNCT	_	_	_	_	_	_
+45	avec	avec	ADP	_	_	_	_	_	_
+46	tous	tout	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+47	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+48	droits	droit	NOUN	_	Number=Plur	_	_	_	_
+49	civils	civil	ADJ	_	Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+50	,	,	PUNCT	_	_	_	_	_	_
+51	y	y	PRON	_	Emph=No|ExtPos=CCONJ|Person=3|PronType=Prs	_	_	_	_
+52	compris	comprendre	VERB	_	Gender=Masc|VerbForm=Part|Voice=Pass	_	_	_	_
+53	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+54	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+55	de	de	ADP	_	_	_	_	_	_
+56	propriété	propriété	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+57	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = alleu-15
+# par = 2
+# sent_id = alleu-15-p2-s1
+# text = Mais il y avait aussi d’autres modes d’affranchissement, plus usités sans doute, qui retenaient l’affranchi sur le domaine du maître, dans sa familia, et sous son autorité.
+1	Mais	mais	CCONJ	_	_	_	_	_	_
+2	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+4	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	aussi	aussi	ADV	_	_	_	_	_	_
+6	d’	un	DET	_	Definite=Ind|Number=Plur|PronType=Art	_	_	_	SpaceAfter=No
+7	autres	autre	ADJ	_	Number=Plur	_	_	_	_
+8	modes	mode	NOUN	_	Number=Plur	_	_	_	_
+9	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+10	affranchissement	affranchissement	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	plus	plus	ADV	_	_	_	_	_	_
+13	usités	usiter	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+14	sans	sans	ADP	_	ExtPos=ADV	_	_	_	_
+15	doute	doute	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+18	retenaient	retenir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+19	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+20	affranchi	affranchi	NOUN	_	Number=Sing	_	_	_	_
+21	sur	sur	ADP	_	_	_	_	_	_
+22	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+23	domaine	domaine	NOUN	_	Number=Sing	_	_	_	_
+24-25	du	_	_	_	_	_	_	_	_
+24	de	de	ADP	_	_	_	_	_	_
+25	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+26	maître	maître	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	_	_	_	_	_	_
+28	dans	dans	ADP	_	_	_	_	_	_
+29	sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+30	familia	familia	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+31	,	,	PUNCT	_	_	_	_	_	_
+32	et	et	CCONJ	_	_	_	_	_	_
+33	sous	sous	ADP	_	_	_	_	_	_
+34	son	son	DET	_	Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+35	autorité	autorité	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+36	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 2
+# sent_id = alleu-15-p2-s2
+# text = Les lois et les formules nous parlent également de ces deux classes d’affranchis ; mais les chartes, qui sont les actes vrais, ne parlent guère que de la seconde.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	lois	loi	NOUN	_	Number=Plur	_	_	_	_
+3	et	et	CCONJ	_	_	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	formules	formule	NOUN	_	Number=Plur	_	_	_	_
+6	nous	nous	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+7	parlent	parler	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	également	également	ADV	_	_	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+11	deux	deux	NUM	_	_	_	_	_	_
+12	classes	classe	NOUN	_	Number=Plur	_	_	_	_
+13	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+14	affranchis	affranchi	NOUN	_	Number=Plur	_	_	_	_
+15	;	;	PUNCT	_	_	_	_	_	_
+16	mais	mais	CCONJ	_	_	_	_	_	_
+17	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+18	chartes	charte	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+21	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+22	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+23	actes	acte	NOUN	_	Number=Plur	_	_	_	_
+24	vrais	vrai	ADJ	_	Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+27	parlent	parler	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+28	guère	guère	ADV	_	Polarity=Neg	_	_	_	_
+29	que	que	ADV	_	Polarity=Neg	_	_	_	_
+30	de	de	ADP	_	_	_	_	_	_
+31	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+32	seconde	second	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+33	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = alleu-15
+# par = 3
+# sent_id = alleu-15-p3-s1
+# text = Prenez les chartes de donation ou de vente ;
+1	Prenez	prendre	VERB	_	Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
+2	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	chartes	charte	NOUN	_	Number=Plur	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	donation	donation	NOUN	_	Number=Sing	_	_	_	_
+6	ou	ou	CCONJ	_	_	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	vente	vente	NOUN	_	Number=Sing	_	_	_	_
+9	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 3
+# sent_id = alleu-15-p3-s2
+# text = vous y remarquez presque toujours que l’auteur déclare « céder sa terre avec les serfs et les affranchis qu’elle contient ».
+1	vous	vous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=2|PronType=Prs	_	_	_	_
+2	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+3	remarquez	remarquer	VERB	_	Mood=Ind|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	presque	presque	ADV	_	_	_	_	_	_
+5	toujours	toujours	ADV	_	_	_	_	_	_
+6	que	que	SCONJ	_	_	_	_	_	_
+7	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+8	auteur	auteur	NOUN	_	Number=Sing	_	_	_	_
+9	déclare	déclarer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	«	«	PUNCT	_	_	_	_	_	_
+11	céder	céder	VERB	_	VerbForm=Inf	_	_	_	_
+12	sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+13	terre	terre	NOUN	_	Number=Sing	_	_	_	_
+14	avec	avec	ADP	_	_	_	_	_	_
+15	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+16	serfs	serf	NOUN	_	Number=Plur	_	_	_	_
+17	et	et	CCONJ	_	_	_	_	_	_
+18	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+19	affranchis	affranchi	NOUN	_	Number=Plur	_	_	_	_
+20	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+21	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+22	contient	contenir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+23	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 3
+# sent_id = alleu-15-p3-s3
+# text = Cela se trouve même, comme chose usuelle, dans les formules : « Il a donné, dit une formule de Tours, sa propriété comprenant terres, maisons, esclaves, affranchis, vignes, prés, forêts.
+1	Cela	cela	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+2	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+3	trouve	trouver	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	même	même	ADV	_	_	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	comme	comme	ADP	_	_	_	_	_	_
+7	chose	chose	NOUN	_	Number=Sing	_	_	_	_
+8	usuelle	usuel	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	dans	dans	ADP	_	_	_	_	_	_
+11	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	formules	formule	NOUN	_	Number=Plur	_	_	_	_
+13	:	:	PUNCT	_	_	_	_	_	_
+14	«	«	PUNCT	_	_	_	_	_	_
+15	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+16	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	donné	donner	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	dit	dire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+20	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+21	formule	formule	NOUN	_	Number=Sing	_	_	_	_
+22	de	de	ADP	_	_	_	_	_	_
+23	Tours	Tours	PROPN	_	_	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	_	_	_	_	_	_
+25	sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+26	propriété	propriété	NOUN	_	Number=Sing	_	_	_	_
+27	comprenant	comprendre	VERB	_	VerbForm=Part	_	_	_	_
+28	terres	terre	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	_	_	_	_	_	_
+30	maisons	maison	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+31	,	,	PUNCT	_	_	_	_	_	_
+32	esclaves	esclave	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+33	,	,	PUNCT	_	_	_	_	_	_
+34	affranchis	affranchi	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+35	,	,	PUNCT	_	_	_	_	_	_
+36	vignes	vigne	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+37	,	,	PUNCT	_	_	_	_	_	_
+38	prés	pré	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+39	,	,	PUNCT	_	_	_	_	_	_
+40	forêts	forêt	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+41	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 3
+# sent_id = alleu-15-p3-s4
+# text = » « Je vends, écrit-on ailleurs, ce que je possède en tel lieu, en terres, maisons, esclaves, affranchis, vignes, forêts, prés, moulins.
+1	»	»	PUNCT	_	_	_	_	_	_
+2	«	«	PUNCT	_	_	_	_	_	_
+3	Je	moi	PRON	_	Case=Nom|Emph=No|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+4	vends	vendre	VERB	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	écrit	écrire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+7	-on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+8	ailleurs	ailleurs	ADV	_	_	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	ce	ce	PRON	_	Gender=Masc|Person=3|PronType=Dem	_	_	_	_
+11	que	que	PRON	_	PronType=Rel	_	_	_	_
+12	je	moi	PRON	_	Case=Nom|Emph=No|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+13	possède	posséder	VERB	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	en	en	ADP	_	_	_	_	_	_
+15	tel	tel	DET	_	Gender=Masc|Number=Sing|PronType=Ind	_	_	_	_
+16	lieu	lieu	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	en	en	ADP	_	_	_	_	_	_
+19	terres	terre	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	maisons	maison	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	esclaves	esclave	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	_	_	_	_	_	_
+25	affranchis	affranchi	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	_	_	_	_	_	_
+27	vignes	vigne	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	_	_	_	_	_	_
+29	forêts	forêt	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	_	_	_	_	_	_
+31	prés	pré	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	_	_	_	_	_	_
+33	moulins	moulin	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+34	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 3
+# sent_id = alleu-15-p3-s5
+# text = »
+1	»	»	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 3
+# sent_id = alleu-15-p3-s6
+# text = Un diplôme de 523 porte donation de plusieurs villæ « avec terres, esclaves, affranchis, vignes, bois d’oliviers, prés et forêts.
+1	Un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	diplôme	diplôme	NOUN	_	Number=Sing	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	523	523	NUM	_	_	_	_	_	_
+5	porte	porter	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	donation	donation	NOUN	_	Number=Sing	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	plusieurs	plusieurs	DET	_	Number=Plur|PronType=Ind	_	_	_	_
+9	villæ	villæ	NOUN	_	Number=Plur	_	_	_	_
+10	«	«	PUNCT	_	_	_	_	_	_
+11	avec	avec	ADP	_	_	_	_	_	_
+12	terres	terre	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	esclaves	esclave	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	affranchis	affranchi	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	vignes	vigne	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	bois	bois	NOUN	_	_	_	_	_	_
+21	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+22	oliviers	olivier	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	prés	pré	NOUN	_	Number=Plur	_	_	_	_
+25	et	et	CCONJ	_	_	_	_	_	_
+26	forêts	forêt	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 3
+# sent_id = alleu-15-p3-s7
+# text = »
+1	»	»	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 3
+# sent_id = alleu-15-p3-s8
+# text = Un autre, de 558, porte donation du domaine d’Issy « comprenant terres, vignes, forêts, prés, esclaves, affranchis ».
+1	Un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	autre	autre	PRON	_	Number=Sing|Person=3|PronType=Ind	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	558	558	NUM	_	_	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	porte	porter	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	donation	donation	NOUN	_	Number=Sing	_	_	_	_
+9-10	du	_	_	_	_	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+11	domaine	domaine	NOUN	_	Number=Sing	_	_	_	_
+12	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+13	Issy	Issy	PROPN	_	_	_	_	_	_
+14	«	«	PUNCT	_	_	_	_	_	_
+15	comprenant	comprendre	VERB	_	VerbForm=Part	_	_	_	_
+16	terres	terre	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	vignes	vigne	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	forêts	forêt	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	prés	pré	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	esclaves	esclave	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	affranchis	affranchi	NOUN	_	Number=Plur	_	_	_	_
+27	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+28	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 3
+# sent_id = alleu-15-p3-s9
+# text = Nous lisons dans une chronique qu’au commencement du sixième siècle Grégoire, évêque de Langres, donne à un monastère treize villæ « avec les esclaves et les affranchis, et leur pécule ».
+1	Nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	lisons	lire	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	dans	dans	ADP	_	_	_	_	_	_
+4	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	chronique	chronique	NOUN	_	Number=Sing	_	_	_	_
+6	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+7-8	au	_	_	_	_	_	_	_	_
+7	à	à	ADP	_	_	_	_	_	_
+8	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	commencement	commencement	NOUN	_	Number=Sing	_	_	_	_
+10-11	du	_	_	_	_	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+12	sixième	sixième	ADJ	_	Number=Sing	_	_	_	_
+13	siècle	siècle	NOUN	_	Number=Sing	_	_	_	_
+14	Grégoire	Grégoire	PROPN	_	_	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	évêque	évêque	NOUN	_	Number=Sing	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	Langres	Langres	PROPN	_	_	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	donne	donner	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+21	à	à	ADP	_	_	_	_	_	_
+22	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+23	monastère	monastère	NOUN	_	Number=Sing	_	_	_	_
+24	treize	treize	NUM	_	_	_	_	_	_
+25	villæ	villæ	NOUN	_	Number=Plur	_	_	_	_
+26	«	«	PUNCT	_	_	_	_	_	_
+27	avec	avec	ADP	_	_	_	_	_	_
+28	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+29	esclaves	esclave	NOUN	_	Number=Plur	_	_	_	_
+30	et	et	CCONJ	_	_	_	_	_	_
+31	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+32	affranchis	affranchi	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+33	,	,	PUNCT	_	_	_	_	_	_
+34	et	et	CCONJ	_	_	_	_	_	_
+35	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+36	pécule	pécule	NOUN	_	Number=Sing	_	_	_	_
+37	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+38	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 3
+# sent_id = alleu-15-p3-s10
+# text = On voit ici que l’affranchi est placé bien près de l’esclave, et qu’au lieu d’avoir des biens en propre, il ne possède comme lui qu’un pécule.
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	voit	voir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	ici	ici	ADV	_	_	_	_	_	_
+4	que	que	SCONJ	_	_	_	_	_	_
+5	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+6	affranchi	affranchi	NOUN	_	Number=Sing	_	_	_	_
+7	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	placé	placer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+9	bien	bien	ADV	_	_	_	_	_	_
+10	près	près	ADV	_	_	_	_	_	_
+11	de	de	ADP	_	_	_	_	_	_
+12	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+13	esclave	esclave	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	et	et	CCONJ	_	_	_	_	_	_
+16	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+17-18	au	_	_	_	_	_	_	_	_
+17	à	à	ADP	_	ExtPos=ADV	_	_	_	_
+18	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+19	lieu	lieu	NOUN	_	Number=Sing	_	_	_	_
+20	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+21	avoir	avoir	VERB	_	VerbForm=Inf	_	_	_	_
+22-23	des	_	_	_	_	_	_	_	_
+22	de	de	ADP	_	_	_	_	_	_
+23	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+24	biens	bien	NOUN	_	Number=Plur	_	_	_	_
+25	en	en	ADP	_	ExtPos=ADV	_	_	_	_
+26	propre	propre	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	_	_	_	_	_	_
+28	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+29	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+30	possède	posséder	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+31	comme	comme	ADP	_	_	_	_	_	_
+32	lui	lui	PRON	_	Emph=Yes|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+33	qu’	que	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+34	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+35	pécule	pécule	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+36	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = alleu-15
+# par = 4
+# sent_id = alleu-15-p4-s1
+# text = Ansbert, en 696, fait don de sa villa Hauxiacus « avec champs, prés, forêts, esclaves, affranchis ».
+1	Ansbert	Ansbert	PROPN	_	_	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	en	en	ADP	_	_	_	_	_	_
+4	696	696	NUM	_	_	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	fait	faire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	don	don	NOUN	_	Number=Sing	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+10	villa	villa	NOUN	_	Number=Sing	_	_	_	_
+11	Hauxiacus	Hauxiacus	PROPN	_	_	_	_	_	_
+12	«	«	PUNCT	_	_	_	_	_	_
+13	avec	avec	ADP	_	_	_	_	_	_
+14	champs	champ	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	prés	pré	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	forêts	forêt	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	esclaves	esclave	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	affranchis	affranchi	ADJ	_	Number=Plur	_	_	_	_
+23	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 4
+# sent_id = alleu-15-p4-s2
+# text = « Je lègue, dit Abbon, tel et tel domaine, avec les esclaves, affranchis, qui y sont manants.
+1	«	«	PUNCT	_	_	_	_	_	_
+2	Je	moi	PRON	_	Case=Nom|Emph=No|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+3	lègue	lèguer	VERB	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	dit	dire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	Abbon	Abbon	PROPN	_	_	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	tel	tel	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+9	et	et	CCONJ	_	_	_	_	_	_
+10	tel	tel	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+11	domaine	domaine	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	avec	avec	ADP	_	_	_	_	_	_
+14	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+15	esclaves	esclave	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	affranchis	affranchir	ADJ	_	Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+20	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+21	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+22	manants	manant	ADJ	_	Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 4
+# sent_id = alleu-15-p4-s3
+# text = » Il en est de même dans les chartes d’Alsace ;
+1	»	»	PUNCT	_	_	_	_	_	_
+2	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+4	est	être	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	de	de	ADP	_	ExtPos=ADV	_	_	_	_
+6	même	même	ADV	_	_	_	_	_	_
+7	dans	dans	ADP	_	_	_	_	_	_
+8	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	chartes	charte	NOUN	_	Number=Plur	_	_	_	_
+10	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+11	Alsace	Alsace	PROPN	_	_	_	_	_	_
+12	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 4
+# sent_id = alleu-15-p4-s4
+# text = Boronus donne sa villa Papenheim avec ses esclaves et affranchis ;
+1	Boronus	Boronus	PROPN	_	_	_	_	_	_
+2	donne	donner	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+4	villa	villa	NOUN	_	Number=Sing	_	_	_	_
+5	Papenheim	Papenheim	PROPN	_	_	_	_	_	_
+6	avec	avec	ADP	_	_	_	_	_	_
+7	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+8	esclaves	esclave	NOUN	_	Number=Plur	_	_	_	_
+9	et	et	CCONJ	_	_	_	_	_	_
+10	affranchis	affranchi	NOUN	_	Number=Plur	_	_	_	_
+11	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 4
+# sent_id = alleu-15-p4-s5
+# text = Hémon donne sa villa Bruningovillare avec ses affranchis et leur pécule.
+1	Hémon	Hémon	PROPN	_	_	_	_	_	_
+2	donne	donner	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+4	villa	villa	NOUN	_	Number=Sing	_	_	_	_
+5	Bruningovillare	Bruningovillare	PROPN	_	_	_	_	_	_
+6	avec	avec	ADP	_	_	_	_	_	_
+7	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+8	affranchis	affranchi	NOUN	_	Number=Plur	_	_	_	_
+9	et	et	CCONJ	_	_	_	_	_	_
+10	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+11	pécule	pécule	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = alleu-15
+# par = 5
+# sent_id = alleu-15-p5-s1
+# text = De ces exemples, que l’on pourrait multiplier à l’infini, il ressort clairement qu’il existait dans les villas, à côté des serfs, une classe d’anciens serfs affranchis ;
+1	De	de	ADP	_	_	_	_	_	_
+2	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+3	exemples	exemple	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	que	que	PRON	_	PronType=Rel	_	_	_	_
+6	l’on	on	PRON	_	Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+7	pourrait	pouvoir	VERB	_	Mood=Cnd|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	multiplier	multiplier	VERB	_	VerbForm=Inf	_	_	_	_
+9	à	à	ADP	_	_	_	_	_	_
+10	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+11	infini	infini	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+14	ressort	ressortir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	clairement	clairement	ADV	_	_	_	_	_	_
+16	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+17	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+18	existait	exister	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+19	dans	dans	ADP	_	_	_	_	_	_
+20	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+21	villas	villa	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	à	à	ADP	_	ExtPos=ADV	_	_	_	_
+24	côté	côté	NOUN	_	Number=Sing	_	_	_	_
+25-26	des	_	_	_	_	_	_	_	_
+25	de	de	ADP	_	_	_	_	_	_
+26	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+27	serfs	serf	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	_	_	_	_	_	_
+29	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+30	classe	classe	NOUN	_	Number=Sing	_	_	_	_
+31	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+32	anciens	ancien	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+33	serfs	serf	NOUN	_	Number=Plur	_	_	_	_
+34	affranchis	affranchir	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+35	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 5
+# sent_id = alleu-15-p5-s2
+# text = que ces affranchis faisaient partie intégrante de la villa ; qu’ils continuaient d’appartenir au propriétaire, qui les vendait ou les donnait avec son domaine.
+1	que	que	SCONJ	_	_	_	_	_	_
+2	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+3	affranchis	affranchi	NOUN	_	Number=Plur	_	_	_	_
+4	faisaient	faire	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	partie	partie	NOUN	_	Number=Sing	_	_	_	_
+6	intégrante	intégrant	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	villa	villa	NOUN	_	Number=Sing	_	_	_	_
+10	;	;	PUNCT	_	_	_	_	_	_
+11	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+12	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+13	continuaient	continuer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+14	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+15	appartenir	appartenir	VERB	_	VerbForm=Inf	_	_	_	_
+16-17	au	_	_	_	_	_	_	_	_
+16	à	à	ADP	_	_	_	_	_	_
+17	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+18	propriétaire	propriétaire	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+21	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+22	vendait	vendre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+23	ou	ou	CCONJ	_	_	_	_	_	_
+24	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+25	donnait	donner	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+26	avec	avec	ADP	_	_	_	_	_	_
+27	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+28	domaine	domaine	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+29	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 5
+# sent_id = alleu-15-p5-s3
+# text = Ils étaient pour lui une source de revenus.
+1	Ils	eux	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	pour	pour	ADP	_	_	_	_	_	_
+4	lui	lui	PRON	_	Emph=Yes|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+5	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+6	source	source	NOUN	_	Number=Sing	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	revenus	revenu	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+9	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 5
+# sent_id = alleu-15-p5-s4
+# text = Nous lisons dans plusieurs chartes : Je donne cette terre avec ce que rapportent les affranchis.
+1	Nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	lisons	lire	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	dans	dans	ADP	_	_	_	_	_	_
+4	plusieurs	plusieurs	DET	_	Number=Plur|PronType=Ind	_	_	_	_
+5	chartes	charte	NOUN	_	Number=Plur	_	_	_	_
+6	:	:	PUNCT	_	_	_	_	_	_
+7	Je	moi	PRON	_	Case=Nom|Emph=No|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+8	donne	donner	VERB	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+10	terre	terre	NOUN	_	Number=Sing	_	_	_	_
+11	avec	avec	ADP	_	_	_	_	_	_
+12	ce	ce	PRON	_	Gender=Masc|Person=3|PronType=Dem	_	_	_	_
+13	que	que	PRON	_	PronType=Rel	_	_	_	_
+14	rapportent	rapporter	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+16	affranchis	affranchi	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = alleu-15
+# par = 6
+# sent_id = alleu-15-p6-s1
+# text = Ces affranchis, qui vivaient sur le domaine, descendaient presque toujours d’anciens esclaves ruraux qui y avaient eux-mêmes vécu.
+1	Ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+2	affranchis	affranchi	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+5	vivaient	vivre	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+6	sur	sur	ADP	_	_	_	_	_	_
+7	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	domaine	domaine	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	descendaient	descendre	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+11	presque	presque	ADV	_	_	_	_	_	_
+12	toujours	toujours	ADV	_	_	_	_	_	_
+13	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+14	anciens	ancien	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+15	esclaves	esclave	NOUN	_	Number=Plur	_	_	_	_
+16	ruraux	rural	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+17	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+18	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+19	avaient	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+20	eux-mêmes	eux-mêmes	PRON	_	Emph=Yes|Gender=Masc|Number=Plur|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+21	vécu	vivre	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 6
+# sent_id = alleu-15-p6-s2
+# text = Le maître avait fait de son esclave un homme libre, mais en gardant le patronage et sans lui donner la faculté d’aller où il voudrait.
+1	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	maître	maître	NOUN	_	Number=Sing	_	_	_	_
+3	avait	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	fait	faire	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+5	de	de	ADP	_	_	_	_	_	_
+6	son	son	DET	_	Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+7	esclave	esclave	NOUN	_	Number=Sing	_	_	_	_
+8	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	homme	homme	NOUN	_	Number=Sing	_	_	_	_
+10	libre	libre	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	mais	mais	CCONJ	_	_	_	_	_	_
+13	en	en	ADP	_	_	_	_	_	_
+14	gardant	garder	VERB	_	VerbForm=Part	_	_	_	_
+15	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+16	patronage	patronage	NOUN	_	Number=Sing	_	_	_	_
+17	et	et	CCONJ	_	_	_	_	_	_
+18	sans	sans	ADP	_	_	_	_	_	_
+19	lui	lui	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+20	donner	donner	VERB	_	VerbForm=Inf	_	_	_	_
+21	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+22	faculté	faculté	NOUN	_	Number=Sing	_	_	_	_
+23	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+24	aller	aller	VERB	_	VerbForm=Inf	_	_	_	_
+25	où	où	PRON	_	PronType=Rel	_	_	_	_
+26	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+27	voudrait	vouloir	VERB	_	Mood=Cnd|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+28	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 6
+# sent_id = alleu-15-p6-s3
+# text = Cet affranchi était donc astreint à rester toujours sur le domaine, et toujours sous l’autorité du propriétaire.
+1	Cet	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+2	affranchi	affranchi	NOUN	_	Number=Sing	_	_	_	_
+3	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	donc	donc	ADV	_	_	_	_	_	_
+5	astreint	astreindre	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+6	à	à	ADP	_	_	_	_	_	_
+7	rester	rester	VERB	_	VerbForm=Inf	_	_	_	_
+8	toujours	toujours	ADV	_	_	_	_	_	_
+9	sur	sur	ADP	_	_	_	_	_	_
+10	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+11	domaine	domaine	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	et	et	CCONJ	_	_	_	_	_	_
+14	toujours	toujours	ADV	_	_	_	_	_	_
+15	sous	sous	ADP	_	_	_	_	_	_
+16	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+17	autorité	autorité	NOUN	_	Number=Sing	_	_	_	_
+18-19	du	_	_	_	_	_	_	_	_
+18	de	de	ADP	_	_	_	_	_	_
+19	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+20	propriétaire	propriétaire	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = alleu-15
+# par = 7
+# sent_id = alleu-15-p7-s1
+# text = C’est ce qu’une formule explique : « Ceux que nous avons affranchis devront, sous le nom d’hommes libres, rester manants sur cette terre, et ils n’auront jamais le droit de s’établir ailleurs.
+1	C’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+2	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	ce	ce	PRON	_	Gender=Masc|Person=3|PronType=Dem	_	_	_	_
+4	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+5	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+6	formule	formule	NOUN	_	Number=Sing	_	_	_	_
+7	explique	expliquer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	:	:	PUNCT	_	_	_	_	_	_
+9	«	«	PUNCT	_	_	_	_	_	_
+10	Ceux	celui	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Dem	_	_	_	_
+11	que	que	PRON	_	PronType=Rel	_	_	_	_
+12	nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+13	avons	avoir	AUX	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	affranchis	affranchir	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	_
+15	devront	devoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Fut|VerbForm=Fin	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	sous	sous	ADP	_	_	_	_	_	_
+18	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+19	nom	nom	NOUN	_	Number=Sing	_	_	_	_
+20	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+21	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+22	libres	libre	ADJ	_	Number=Plur	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	rester	rester	VERB	_	VerbForm=Inf	_	_	_	_
+25	manants	manant	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+26	sur	sur	ADP	_	_	_	_	_	_
+27	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+28	terre	terre	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	_	_	_	_	_	_
+30	et	et	CCONJ	_	_	_	_	_	_
+31	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+32	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+33	auront	avoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Fut|VerbForm=Fin	_	_	_	_
+34	jamais	jamais	ADV	_	Polarity=Neg	_	_	_	_
+35	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+36	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+37	de	de	ADP	_	_	_	_	_	_
+38	s’	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+39	établir	établir	VERB	_	VerbForm=Inf	_	_	_	_
+40	ailleurs	ailleurs	ADV	_	_	_	_	_	SpaceAfter=No
+41	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 7
+# sent_id = alleu-15-p7-s2
+# text = »
+1	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = alleu-15
+# par = 8
+# sent_id = alleu-15-p8-s1
+# text = Mais en même temps le maître donnait à son affranchi un lot de sa terre.
+1	Mais	mais	CCONJ	_	_	_	_	_	_
+2	en	en	ADP	_	_	_	_	_	_
+3	même	même	ADJ	_	Number=Sing	_	_	_	_
+4	temps	temps	NOUN	_	_	_	_	_	_
+5	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	maître	maître	NOUN	_	Number=Sing	_	_	_	_
+7	donnait	donner	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+8	à	à	ADP	_	_	_	_	_	_
+9	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+10	affranchi	affranchi	NOUN	_	Number=Sing	_	_	_	_
+11	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+12	lot	lot	NOUN	_	Number=Sing	_	_	_	_
+13	de	de	ADP	_	_	_	_	_	_
+14	sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+15	terre	terre	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 8
+# sent_id = alleu-15-p8-s2
+# text = Cela allait de soi, pour ainsi dire.
+1	Cela	cela	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+2	allait	aller	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	soi	soi	PRON	_	Emph=Yes|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	pour	pour	ADP	_	_	_	_	_	_
+7	ainsi	ainsi	ADV	_	_	_	_	_	_
+8	dire	dire	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+9	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 8
+# sent_id = alleu-15-p8-s3
+# text = Que serait devenu l’affranchi s’il n’avait eu les moyens de vivre ?
+1	Que	que	PRON	_	PronType=Int	_	_	_	_
+2	serait	être	AUX	_	Mood=Cnd|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	devenu	devenir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+4	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+5	affranchi	affranchi	NOUN	_	Number=Sing	_	_	_	_
+6	s’	si	SCONJ	_	_	_	_	_	SpaceAfter=No
+7	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+8	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+9	avait	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+10	eu	avoir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+11	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	moyens	moyen	NOUN	_	Number=Plur	_	_	_	_
+13	de	de	ADP	_	_	_	_	_	_
+14	vivre	vivre	VERB	_	VerbForm=Inf	_	_	_	_
+15	?	?	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 8
+# sent_id = alleu-15-p8-s4
+# text = Il était inadmissible qu’il travaillât avec le groupe servile, sous les ordres d’un intendant esclave.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	inadmissible	inadmissible	ADJ	_	Number=Sing	_	_	_	_
+4	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+5	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+6	travaillât	travailler	VERB	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	avec	avec	ADP	_	_	_	_	_	_
+8	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	groupe	groupe	NOUN	_	Number=Sing	_	_	_	_
+10	servile	servile	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	sous	sous	ADP	_	_	_	_	_	_
+13	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+14	ordres	ordre	NOUN	_	Number=Plur	_	_	_	_
+15	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+16	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+17	intendant	intendant	NOUN	_	Number=Sing	_	_	_	_
+18	esclave	esclave	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 8
+# sent_id = alleu-15-p8-s5
+# text = Il fallait donc qu’il eût une terre à lui, et les chartes montrent que la concession d’un lot de terre était presque inséparable de la concession de la liberté.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	fallait	falloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	donc	donc	ADV	_	_	_	_	_	_
+4	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+5	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+6	eût	avoir	VERB	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	terre	terre	NOUN	_	Number=Sing	_	_	_	_
+9	à	à	ADP	_	_	_	_	_	_
+10	lui	lui	PRON	_	Emph=Yes|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	et	et	CCONJ	_	_	_	_	_	_
+13	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+14	chartes	charte	NOUN	_	Number=Plur	_	_	_	_
+15	montrent	montrer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+16	que	que	SCONJ	_	_	_	_	_	_
+17	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+18	concession	concession	NOUN	_	Number=Sing	_	_	_	_
+19	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+20	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+21	lot	lot	NOUN	_	Number=Sing	_	_	_	_
+22	de	de	ADP	_	_	_	_	_	_
+23	terre	terre	NOUN	_	Number=Sing	_	_	_	_
+24	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+25	presque	presque	ADV	_	_	_	_	_	_
+26	inséparable	inséparable	ADJ	_	Number=Sing	_	_	_	_
+27	de	de	ADP	_	_	_	_	_	_
+28	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+29	concession	concession	NOUN	_	Number=Sing	_	_	_	_
+30	de	de	ADP	_	_	_	_	_	_
+31	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+32	liberté	liberté	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+33	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 8
+# sent_id = alleu-15-p8-s6
+# text = Elles appellent ce don « la confirmation de l’affranchissement ».
+1	Elles	eux	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	appellent	appeler	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+4	don	don	NOUN	_	Number=Sing	_	_	_	_
+5	«	«	PUNCT	_	_	_	_	_	_
+6	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	confirmation	confirmation	NOUN	_	Number=Sing	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+10	affranchissement	affranchissement	NOUN	_	Number=Sing	_	_	_	_
+11	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 8
+# sent_id = alleu-15-p8-s7
+# text = Un concile de 506 montre déjà qu’il était dans les habitudes du temps, lorsqu’on affranchissait un esclave, de lui concéder « une petite terre, une petite vigne, une petite maison ».
+1	Un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	concile	concile	NOUN	_	Number=Sing	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	506	506	NUM	_	_	_	_	_	_
+5	montre	montrer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	déjà	déjà	ADV	_	_	_	_	_	_
+7	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+8	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+9	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+10	dans	dans	ADP	_	_	_	_	_	_
+11	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	habitudes	habitude	NOUN	_	Number=Plur	_	_	_	_
+13-14	du	_	_	_	_	_	_	_	_
+13	de	de	ADP	_	_	_	_	_	_
+14	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+15	temps	temps	NOUN	_	_	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	lorsqu’	lorsque	SCONJ	_	_	_	_	_	SpaceAfter=No
+18	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+19	affranchissait	affranchir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+20	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+21	esclave	esclave	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	de	de	ADP	_	_	_	_	_	_
+24	lui	lui	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+25	concéder	concéder	VERB	_	VerbForm=Inf	_	_	_	_
+26	«	«	PUNCT	_	_	_	_	_	_
+27	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+28	petite	petit	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+29	terre	terre	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	_	_	_	_	_	_
+31	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+32	petite	petit	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+33	vigne	vigne	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+34	,	,	PUNCT	_	_	_	_	_	_
+35	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+36	petite	petit	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+37	maison	maison	NOUN	_	Number=Sing	_	_	_	_
+38	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+39	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 8
+# sent_id = alleu-15-p8-s8
+# text = Arédius en 573 affranchit des esclaves et leur assure la possession de quelques champs et de quelques vignes.
+1	Arédius	Arédius	PROPN	_	_	_	_	_	_
+2	en	en	ADP	_	_	_	_	_	_
+3	573	573	NUM	_	_	_	_	_	_
+4	affranchit	affranchir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5-6	des	_	_	_	_	_	_	_	_
+5	de	de	ADP	_	_	_	_	_	_
+6	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	esclaves	esclave	NOUN	_	Number=Plur	_	_	_	_
+8	et	et	CCONJ	_	_	_	_	_	_
+9	leur	eux	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+10	assure	assurer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+12	possession	possession	NOUN	_	Number=Sing	_	_	_	_
+13	de	de	ADP	_	_	_	_	_	_
+14	quelques	quelque	DET	_	Number=Plur|PronType=Ind	_	_	_	_
+15	champs	champ	NOUN	_	Number=Plur	_	_	_	_
+16	et	et	CCONJ	_	_	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	quelques	quelque	DET	_	Number=Plur|PronType=Ind	_	_	_	_
+19	vignes	vigne	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 8
+# sent_id = alleu-15-p8-s9
+# text = Erminétrude inscrit dans son testament les noms des esclaves qu’elle a affranchis et elle ajoute « qu’ils garderont leurs petits enclos, leurs jardins, leurs petites vignes ».
+1	Erminétrude	Erminétrude	PROPN	_	_	_	_	_	_
+2	inscrit	inscrire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	dans	dans	ADP	_	_	_	_	_	_
+4	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+5	testament	testament	NOUN	_	Number=Sing	_	_	_	_
+6	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	noms	nom	NOUN	_	Number=Plur	_	_	_	_
+8-9	des	_	_	_	_	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	esclaves	esclave	NOUN	_	Number=Plur	_	_	_	_
+11	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+12	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+13	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	affranchis	affranchir	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	_
+15	et	et	CCONJ	_	_	_	_	_	_
+16	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+17	ajoute	ajouter	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+18	«	«	PUNCT	_	_	_	_	_	_
+19	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+20	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+21	garderont	garder	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Fut|VerbForm=Fin	_	_	_	_
+22	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+23	petits	petit	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+24	enclos	enclo	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+27	jardins	jardin	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	_	_	_	_	_	_
+29	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+30	petites	petit	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+31	vignes	vigne	NOUN	_	Number=Plur	_	_	_	_
+32	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+33	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 8
+# sent_id = alleu-15-p8-s10
+# text = Abbon fait de même : « J’entends que ce que j’ai donné à mon affranchi Theudald, il le garde après moi.
+1	Abbon	Abbon	PROPN	_	_	_	_	_	_
+2	fait	faire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	de	de	ADP	_	ExtPos=ADV	_	_	_	_
+4	même	même	ADV	_	_	_	_	_	_
+5	:	:	PUNCT	_	_	_	_	_	_
+6	«	«	PUNCT	_	_	_	_	_	_
+7	J’	moi	PRON	_	Case=Nom|Emph=No|Number=Sing|Person=1|PronType=Prs	_	_	_	SpaceAfter=No
+8	entends	entendre	VERB	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	que	que	SCONJ	_	_	_	_	_	_
+10	ce	ce	PRON	_	Gender=Masc|Person=3|PronType=Dem	_	_	_	_
+11	que	que	PRON	_	PronType=Rel	_	_	_	_
+12	j’	moi	PRON	_	Case=Nom|Emph=No|Number=Sing|Person=1|PronType=Prs	_	_	_	SpaceAfter=No
+13	ai	avoir	AUX	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	donné	donner	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+15	à	à	ADP	_	_	_	_	_	_
+16	mon	son	DET	_	Number=Sing|Number[psor]=Sing|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	_
+17	affranchi	affranchi	NOUN	_	Number=Sing	_	_	_	_
+18	Theudald	Theudald	PROPN	_	_	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+21	le	lui	PRON	_	Case=Acc|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+22	garde	garder	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+23	après	après	ADP	_	_	_	_	_	_
+24	moi	moi	PRON	_	Emph=Yes|Number=Sing|Person=1|PronType=Prs	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 8
+# sent_id = alleu-15-p8-s11
+# text = »
+1	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = alleu-15
+# par = 9
+# sent_id = alleu-15-p9-s1
+# text = Cependant il ne faut pas confondre cette sorte de concession avec une donation en pleine propriété.
+1	Cependant	cependant	ADV	_	_	_	_	_	_
+2	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+4	faut	falloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+6	confondre	confondre	VERB	_	VerbForm=Inf	_	_	_	_
+7	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+8	sorte	sorte	NOUN	_	Number=Sing	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	concession	concession	NOUN	_	Number=Sing	_	_	_	_
+11	avec	avec	ADP	_	_	_	_	_	_
+12	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	donation	donation	NOUN	_	Number=Sing	_	_	_	_
+14	en	en	ADP	_	_	_	_	_	_
+15	pleine	plein	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+16	propriété	propriété	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 9
+# sent_id = alleu-15-p9-s2
+# text = Celle-ci était beaucoup plus rare.
+1	Celle-ci	celui-ci	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+2	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	beaucoup	beaucoup	ADV	_	_	_	_	_	_
+4	plus	plus	ADV	_	_	_	_	_	_
+5	rare	rare	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+6	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 9
+# sent_id = alleu-15-p9-s3
+# text = Grégoire de Tours en offre un exemple, qu’il présente comme un fait curieux et exceptionnel :
+1	Grégoire	Grégoire	PROPN	_	_	_	_	_	_
+2	de	de	ADP	_	_	_	_	_	_
+3	Tours	Tours	PROPN	_	_	_	_	_	_
+4	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+5	offre	offrir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	exemple	exemple	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+10	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+11	présente	présenter	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	comme	comme	ADP	_	_	_	_	_	_
+13	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+14	fait	fait	NOUN	_	Number=Sing	_	_	_	_
+15	curieux	curieux	ADJ	_	Gender=Masc	_	_	_	_
+16	et	et	CCONJ	_	_	_	_	_	_
+17	exceptionnel	exceptionnel	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+18	:	:	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 9
+# sent_id = alleu-15-p9-s4
+# text = L’esclave Léon a sauvé le neveu de son maître ;
+1	L’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+2	esclave	esclave	NOUN	_	Number=Sing	_	_	_	_
+3	Léon	Léon	PROPN	_	_	_	_	_	_
+4	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	sauvé	sauver	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+6	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	neveu	neveu	NOUN	_	Number=Sing	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+10	maître	maître	NOUN	_	Number=Sing	_	_	_	_
+11	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 9
+# sent_id = alleu-15-p9-s5
+# text = celui-ci lui donne l’affranchissement complet et une terre en toute propriété.
+1	celui-ci	celui-ci	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+2	lui	lui	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	donne	donner	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+5	affranchissement	affranchissement	NOUN	_	Number=Sing	_	_	_	_
+6	complet	complet	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+7	et	et	CCONJ	_	_	_	_	_	_
+8	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	terre	terre	NOUN	_	Number=Sing	_	_	_	_
+10	en	en	ADP	_	_	_	_	_	_
+11	toute	tout	DET	_	Gender=Fem|Number=Sing|PronType=Ind	_	_	_	_
+12	propriété	propriété	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 9
+# sent_id = alleu-15-p9-s6
+# text = Cette générosité ne pouvait pas être très fréquente.
+1	Cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+2	générosité	générosité	NOUN	_	Number=Sing	_	_	_	_
+3	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+4	pouvait	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+6	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+7	très	très	ADV	_	_	_	_	_	_
+8	fréquente	fréquent	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+9	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 9
+# sent_id = alleu-15-p9-s7
+# text = Le plus souvent il s’agissait d’un simple usufruit.
+1	Le	le	DET	_	Definite=Def|ExtPos=ADV|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	plus	plus	ADV	_	_	_	_	_	_
+3	souvent	souvent	ADV	_	_	_	_	_	_
+4	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+5	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+6	agissait	agir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+7	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+8	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	simple	simple	ADJ	_	Number=Sing	_	_	_	_
+10	usufruit	usufruit	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 9
+# sent_id = alleu-15-p9-s8
+# text = Il était stipulé que l’affranchi garderait la terre « sa vie durant », et qu’après sa mort elle reviendrait au propriétaire.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	stipulé	stipuler	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+4	que	que	SCONJ	_	_	_	_	_	_
+5	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+6	affranchi	affranchi	NOUN	_	Number=Sing	_	_	_	_
+7	garderait	garder	VERB	_	Mood=Cnd|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	terre	terre	NOUN	_	Number=Sing	_	_	_	_
+10	«	«	PUNCT	_	_	_	_	_	_
+11	sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+12	vie	vie	NOUN	_	Number=Sing	_	_	_	_
+13	durant	durant	ADV	_	_	_	_	_	_
+14	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	et	et	CCONJ	_	_	_	_	_	_
+17	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+18	après	après	ADP	_	_	_	_	_	_
+19	sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+20	mort	mort	NOUN	_	Number=Sing	_	_	_	_
+21	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+22	reviendrait	revenir	VERB	_	Mood=Cnd|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+23-24	au	_	_	_	_	_	_	_	_
+23	à	à	ADP	_	_	_	_	_	_
+24	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+25	propriétaire	propriétaire	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 9
+# sent_id = alleu-15-p9-s9
+# text = Il était stipulé aussi qu’il n’avait le droit ni de vendre ni d’aliéner en aucune façon cette terre.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	stipulé	stipuler	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+4	aussi	aussi	ADV	_	_	_	_	_	_
+5	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+6	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+7	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+8	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+9	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+11	ni	ni	CCONJ	_	_	_	_	_	_
+12	de	de	ADP	_	_	_	_	_	_
+13	vendre	vendre	VERB	_	VerbForm=Inf	_	_	_	_
+14	ni	ni	CCONJ	_	_	_	_	_	_
+15	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+16	aliéner	aliéner	VERB	_	VerbForm=Inf	_	_	_	_
+17	en	en	ADP	_	_	_	_	_	_
+18	aucune	aucun	DET	_	Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+19	façon	façon	NOUN	_	Number=Sing	_	_	_	_
+20	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+21	terre	terre	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 9
+# sent_id = alleu-15-p9-s10
+# text = Ce n’était donc pas la propriété qu’on lui en avait donnée.
+1	Ce	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+2	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+3	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	donc	donc	ADV	_	_	_	_	_	_
+5	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+6	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	propriété	propriété	NOUN	_	Number=Sing	_	_	_	_
+8	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+9	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+10	lui	lui	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+11	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+12	avait	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+13	donnée	donner	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = alleu-15
+# par = 10
+# sent_id = alleu-15-p10-s1
+# text = Pour se convaincre d’ailleurs qu’il ne s’agit presque jamais d’un don de cette nature, il suffit d’observer que dans les chartes les biens possédés par ces affranchis ne sont pas désignés par les termes dominium, dominatio, proprietas, res juris sui, qui sont ceux par lesquels s’exprimait le droit de propriété ;
+1	Pour	pour	ADP	_	_	_	_	_	_
+2	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+3	convaincre	convaincre	VERB	_	VerbForm=Inf	_	_	_	_
+4	d’	de	ADP	_	ExtPos=ADV	_	_	_	SpaceAfter=No
+5	ailleurs	ailleurs	ADV	_	_	_	_	_	_
+6	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+7	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+8	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+9	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+10	agit	agir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	presque	presque	ADV	_	_	_	_	_	_
+12	jamais	jamais	ADV	_	Polarity=Neg	_	_	_	_
+13	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+14	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+15	don	don	NOUN	_	Number=Sing	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+18	nature	nature	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+21	suffit	suffire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+22	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+23	observer	observer	VERB	_	VerbForm=Inf	_	_	_	_
+24	que	que	SCONJ	_	_	_	_	_	_
+25	dans	dans	ADP	_	_	_	_	_	_
+26	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+27	chartes	charte	NOUN	_	Number=Plur	_	_	_	_
+28	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+29	biens	bien	NOUN	_	Number=Plur	_	_	_	_
+30	possédés	posséder	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+31	par	par	ADP	_	_	_	_	_	_
+32	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+33	affranchis	affranchi	NOUN	_	Number=Plur	_	_	_	_
+34	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+35	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+36	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+37	désignés	désigner	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+38	par	par	ADP	_	_	_	_	_	_
+39	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+40	termes	terme	NOUN	_	Number=Plur	_	_	_	_
+41	dominium	dominium	X	_	Foreign=Yes	_	_	_	SpaceAfter=No
+42	,	,	PUNCT	_	_	_	_	_	_
+43	dominatio	dominatio	X	_	Foreign=Yes	_	_	_	SpaceAfter=No
+44	,	,	PUNCT	_	_	_	_	_	_
+45	proprietas	proprietas	NOUN	_	_	_	_	_	SpaceAfter=No
+46	,	,	PUNCT	_	_	_	_	_	_
+47	res	re	X	_	Foreign=Yes	_	_	_	_
+48	juris	juris	X	_	Foreign=Yes	_	_	_	_
+49	sui	sui	X	_	Foreign=Yes	_	_	_	SpaceAfter=No
+50	,	,	PUNCT	_	_	_	_	_	_
+51	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+52	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+53	ceux	celui	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Dem	_	_	_	_
+54	par	par	ADP	_	_	_	_	_	_
+55	lesquels	lequel	PRON	_	Gender=Masc|Number=Plur|PronType=Rel	_	_	_	_
+56	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+57	exprimait	exprimer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+58	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+59	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+60	de	de	ADP	_	_	_	_	_	_
+61	propriété	propriété	NOUN	_	Number=Sing	_	_	_	_
+62	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 10
+# sent_id = alleu-15-p10-s2
+# text = ils sont toujours appelés peculium ou peculiare.
+1	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	toujours	toujours	ADV	_	_	_	_	_	_
+4	appelés	appeler	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+5	peculium	peculium	NOUN	_	Number=Sing	_	_	_	_
+6	ou	ou	CCONJ	_	_	_	_	_	_
+7	peculiare	peculiare	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+8	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 10
+# sent_id = alleu-15-p10-s3
+# text = Ainsi ses biens et même sa terre ne sont pour lui, comme pour l’esclave, qu’un simple pécule.
+1	Ainsi	ainsi	ADV	_	_	_	_	_	_
+2	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+3	biens	bien	NOUN	_	Number=Plur	_	_	_	_
+4	et	et	CCONJ	_	_	_	_	_	_
+5	même	même	ADV	_	_	_	_	_	_
+6	sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+7	terre	terre	NOUN	_	Number=Sing	_	_	_	_
+8	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+9	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	pour	pour	ADP	_	_	_	_	_	_
+11	lui	lui	PRON	_	Emph=Yes|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	comme	comme	SCONJ	_	_	_	_	_	_
+14	pour	pour	ADP	_	_	_	_	_	_
+15	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+16	esclave	esclave	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	qu’	que	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+19	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+20	simple	simple	ADJ	_	Number=Sing	_	_	_	_
+21	pécule	pécule	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = alleu-15
+# par = 11
+# sent_id = alleu-15-p11-s1
+# text = Ce que les chartes montrent encore de la façon la plus nette, c’est que ces lots de terre qui étaient concédés aux affranchis n’étaient pas pour cela détachés de la villa.
+1	Ce	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+2	que	que	PRON	_	PronType=Rel	_	_	_	_
+3	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+4	chartes	charte	NOUN	_	Number=Plur	_	_	_	_
+5	montrent	montrer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	encore	encore	ADV	_	_	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	façon	façon	NOUN	_	Number=Sing	_	_	_	_
+10	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	plus	plus	ADV	_	_	_	_	_	_
+12	nette	net	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+15	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+16	que	que	SCONJ	_	_	_	_	_	_
+17	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+18	lots	lot	NOUN	_	Number=Plur	_	_	_	_
+19	de	de	ADP	_	_	_	_	_	_
+20	terre	terre	NOUN	_	Number=Sing	_	_	_	_
+21	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+22	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+23	concédés	concéder	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+24-25	aux	_	_	_	_	_	_	_	_
+24	à	à	ADP	_	_	_	_	_	_
+25	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+26	affranchis	affranchi	NOUN	_	Number=Plur	_	_	_	_
+27	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+28	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+29	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+30	pour	pour	ADP	_	_	_	_	_	_
+31	cela	cela	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+32	détachés	détacher	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+33	de	de	ADP	_	_	_	_	_	_
+34	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+35	villa	villa	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+36	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = alleu-15
+# par = 12
+# sent_id = alleu-15-p12-s1
+# text = Loin de former autant de petites propriétés particulières, ils continuaient à faire corps avec le grand domaine.
+1	Loin	loin	ADV	_	_	_	_	_	_
+2	de	de	ADP	_	_	_	_	_	_
+3	former	former	VERB	_	VerbForm=Inf	_	_	_	_
+4	autant	autant	ADV	_	ExtPos=PRON	_	_	_	_
+5	de	de	ADP	_	_	_	_	_	_
+6	petites	petit	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+7	propriétés	propriété	NOUN	_	Number=Plur	_	_	_	_
+8	particulières	particulier	ADJ	_	Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+11	continuaient	continuer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+12	à	à	ADP	_	_	_	_	_	_
+13	faire	faire	VERB	_	VerbForm=Inf	_	_	_	_
+14	corps	corps	NOUN	_	_	_	_	_	_
+15	avec	avec	ADP	_	_	_	_	_	_
+16	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+17	grand	grand	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+18	domaine	domaine	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 12
+# sent_id = alleu-15-p12-s2
+# text = Ils étaient donnés, vendus, légués avec lui.
+1	Ils	eux	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	donnés	donner	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	vendus	vendre	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	légués	léguer	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+8	avec	avec	ADP	_	_	_	_	_	_
+9	lui	lui	PRON	_	Emph=Yes|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 12
+# sent_id = alleu-15-p12-s3
+# text = L’affranchi ne pouvait vendre ;
+1	L’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+2	affranchi	affranchi	NOUN	_	Number=Sing	_	_	_	_
+3	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+4	pouvait	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	vendre	vendre	VERB	_	VerbForm=Inf	_	_	_	_
+6	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 12
+# sent_id = alleu-15-p12-s4
+# text = c’était le maître qui vendait ou donnait ce lot de terre avec son affranchi.
+1	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+2	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+4	maître	maître	NOUN	_	Number=Sing	_	_	_	_
+5	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+6	vendait	vendre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+7	ou	ou	CCONJ	_	_	_	_	_	_
+8	donnait	donner	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+9	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+10	lot	lot	NOUN	_	Number=Sing	_	_	_	_
+11	de	de	ADP	_	_	_	_	_	_
+12	terre	terre	NOUN	_	Number=Sing	_	_	_	_
+13	avec	avec	ADP	_	_	_	_	_	_
+14	son	son	DET	_	Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+15	affranchi	affranchi	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 12
+# sent_id = alleu-15-p12-s5
+# text = Il écrivait, par exemple : « Je veux que mes affranchis, les fils de Vualane, avec leurs biens, appartiennent à l’église que je fais mon héritière.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	écrivait	écrire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	par	par	ADP	_	ExtPos=ADV	_	_	_	_
+5	exemple	exemple	NOUN	_	Number=Sing	_	_	_	_
+6	:	:	PUNCT	_	_	_	_	_	_
+7	«	«	PUNCT	_	_	_	_	_	_
+8	Je	moi	PRON	_	Case=Nom|Emph=No|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+9	veux	vouloir	VERB	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	que	que	SCONJ	_	_	_	_	_	_
+11	mes	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	_
+12	affranchis	affranchi	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+15	fils	fils	NOUN	_	_	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	Vualane	Vualane	PROPN	_	_	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	avec	avec	ADP	_	_	_	_	_	_
+20	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+21	biens	bien	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	appartiennent	appartenir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+24	à	à	ADP	_	_	_	_	_	_
+25	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+26	église	église	NOUN	_	Number=Sing	_	_	_	_
+27	que	que	PRON	_	PronType=Rel	_	_	_	_
+28	je	moi	PRON	_	Case=Nom|Emph=No|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+29	fais	faire	VERB	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+30	mon	son	DET	_	Number=Sing|Number[psor]=Sing|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	_
+31	héritière	héritière	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+32	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 12
+# sent_id = alleu-15-p12-s6
+# text = Je donne à l’église mon affranchie Fredberge et ses petits-fils ; ils sont manants dans ma terre de Parelianus ; eux et leurs biens d’affranchis appartiendront à l’église.
+1	Je	moi	PRON	_	Case=Nom|Emph=No|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+2	donne	donner	VERB	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	à	à	ADP	_	_	_	_	_	_
+4	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+5	église	église	NOUN	_	Number=Sing	_	_	_	_
+6	mon	son	DET	_	Number=Sing|Number[psor]=Sing|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	_
+7	affranchie	affranchie	NOUN	_	Number=Sing	_	_	_	_
+8	Fredberge	Fredberge	PROPN	_	_	_	_	_	_
+9	et	et	CCONJ	_	_	_	_	_	_
+10	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+11	petits-fils	petits-fil	NOUN	_	Number=Plur	_	_	_	_
+12	;	;	PUNCT	_	_	_	_	_	_
+13	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+14	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	manants	manant	VERB	_	Gender=Masc|Number=Plur	_	_	_	_
+16	dans	dans	ADP	_	_	_	_	_	_
+17	ma	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	_
+18	terre	terre	NOUN	_	Number=Sing	_	_	_	_
+19	de	de	ADP	_	_	_	_	_	_
+20	Parelianus	Parelianus	PROPN	_	_	_	_	_	_
+21	;	;	PUNCT	_	_	_	_	_	_
+22	eux	eux	PRON	_	Emph=Yes|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+23	et	et	CCONJ	_	_	_	_	_	_
+24	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+25	biens	bien	NOUN	_	Number=Plur	_	_	_	_
+26	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+27	affranchis	affranchi	NOUN	_	Number=Plur	_	_	_	_
+28	appartiendront	appartenir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Fut|VerbForm=Fin	_	_	_	_
+29	à	à	ADP	_	_	_	_	_	_
+30	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+31	église	église	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+32	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 12
+# sent_id = alleu-15-p12-s7
+# text = » Il est donc certain que lorsque le maître avait affranchi son esclave et lui avait donné une terre, il ne s’était pas dessaisi complètement ;
+1	»	»	PUNCT	_	_	_	_	_	_
+2	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	donc	donc	ADV	_	_	_	_	_	_
+5	certain	certain	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+6	que	que	SCONJ	_	_	_	_	_	_
+7	lorsque	lorsque	SCONJ	_	_	_	_	_	_
+8	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	maître	maître	NOUN	_	Number=Sing	_	_	_	_
+10	avait	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+11	affranchi	affranchir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+12	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+13	esclave	esclave	NOUN	_	Number=Sing	_	_	_	_
+14	et	et	CCONJ	_	_	_	_	_	_
+15	lui	lui	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+16	avait	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+17	donné	donner	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+18	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+19	terre	terre	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+22	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+23	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+24	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+25	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+26	dessaisi	dessaisir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+27	complètement	complètement	ADV	_	_	_	_	_	_
+28	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 12
+# sent_id = alleu-15-p12-s8
+# text = de l’affranchi, il restait patron ; du sol, il restait propriétaire.
+1	de	de	ADP	_	ExtPos=DET	_	_	_	_
+2	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+3	affranchi	affranchi	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+6	restait	rester	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+7	patron	patron	NOUN	_	Number=Sing	_	_	_	_
+8	;	;	PUNCT	_	_	_	_	_	_
+9-10	du	_	_	_	_	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+11	sol	sol	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+14	restait	rester	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+15	propriétaire	propriétaire	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = alleu-15
+# par = 13
+# sent_id = alleu-15-p13-s1
+# text = Cette concession ressemblait beaucoup à une tenure.
+1	Cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+2	concession	concession	NOUN	_	Number=Sing	_	_	_	_
+3	ressemblait	ressembler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	beaucoup	beaucoup	ADV	_	_	_	_	_	_
+5	à	à	ADP	_	_	_	_	_	_
+6	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	tenure	tenure	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+8	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 13
+# sent_id = alleu-15-p13-s2
+# text = Souvent c’était une véritable tenure que le maître donnait.
+1	Souvent	souvent	ADV	_	_	_	_	_	_
+2	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+3	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	véritable	véritable	ADJ	_	Number=Sing	_	_	_	_
+6	tenure	tenure	NOUN	_	Number=Sing	_	_	_	_
+7	que	que	PRON	_	PronType=Rel	_	_	_	_
+8	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	maître	maître	NOUN	_	Number=Sing	_	_	_	_
+10	donnait	donner	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 13
+# sent_id = alleu-15-p13-s3
+# text = Abbon écrit : « Je veux que l’esclave Jocus, qui occupe une culture de colon, soit affranchi en vertu du présent testament, et qu’il continue à tenir la même culture à titre d’affranchi ; mais qu’il obéisse au monastère que je fais héritier du domaine.
+1	Abbon	Abbon	PROPN	_	_	_	_	_	_
+2	écrit	écrire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	:	:	PUNCT	_	_	_	_	_	_
+4	«	«	PUNCT	_	_	_	_	_	_
+5	Je	moi	PRON	_	Case=Nom|Emph=No|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+6	veux	vouloir	VERB	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	que	que	SCONJ	_	_	_	_	_	_
+8	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+9	esclave	esclave	NOUN	_	Number=Sing	_	_	_	_
+10	Jocus	Jocus	PROPN	_	_	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+13	occupe	occuper	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+15	culture	culture	NOUN	_	Number=Sing	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	colon	colon	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	soit	être	AUX	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+20	affranchi	affranchir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+21	en	en	ADP	_	_	_	_	_	_
+22	vertu	vertu	NOUN	_	Number=Sing	_	_	_	_
+23-24	du	_	_	_	_	_	_	_	_
+23	de	de	ADP	_	_	_	_	_	_
+24	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+25	présent	présent	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+26	testament	testament	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	_	_	_	_	_	_
+28	et	et	CCONJ	_	_	_	_	_	_
+29	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+30	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+31	continue	continuer	VERB	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+32	à	à	ADP	_	_	_	_	_	_
+33	tenir	tenir	VERB	_	VerbForm=Inf	_	_	_	_
+34	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+35	même	même	ADJ	_	Number=Sing	_	_	_	_
+36	culture	culture	NOUN	_	Number=Sing	_	_	_	_
+37	à	à	ADP	_	_	_	_	_	_
+38	titre	titre	NOUN	_	Number=Sing	_	_	_	_
+39	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+40	affranchi	affranchi	VERB	_	Number=Sing	_	_	_	_
+41	;	;	PUNCT	_	_	_	_	_	_
+42	mais	mais	CCONJ	_	_	_	_	_	_
+43	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+44	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+45	obéisse	obéisser	VERB	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+46-47	au	_	_	_	_	_	_	_	_
+46	à	à	ADP	_	_	_	_	_	_
+47	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+48	monastère	monastère	NOUN	_	Number=Sing	_	_	_	_
+49	que	que	PRON	_	PronType=Rel	_	_	_	_
+50	je	moi	PRON	_	Case=Nom|Emph=No|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+51	fais	faire	VERB	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+52	héritier	héritier	NOUN	_	Number=Sing	_	_	_	_
+53-54	du	_	_	_	_	_	_	_	_
+53	de	de	ADP	_	_	_	_	_	_
+54	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+55	domaine	domaine	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+56	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 13
+# sent_id = alleu-15-p13-s4
+# text = »
+1	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = alleu-15
+# par = 14
+# sent_id = alleu-15-p14-s1
+# text = Il n’est guère douteux que beaucoup de ces affranchis ne fussent d’anciens serfs ruraux déjà établis sur des tenures.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+3	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	guère	guère	ADV	_	_	_	_	_	_
+5	douteux	douteux	ADJ	_	Gender=Masc	_	_	_	_
+6	que	que	SCONJ	_	_	_	_	_	_
+7	beaucoup	beaucoup	ADV	_	ExtPos=PRON	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+10	affranchis	affranchi	NOUN	_	Number=Plur	_	_	_	_
+11	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+12	fussent	être	AUX	_	Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+13	d’	un	DET	_	Definite=Ind|Number=Plur|PronType=Art	_	_	_	SpaceAfter=No
+14	anciens	ancien	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+15	serfs	serf	NOUN	_	Number=Plur	_	_	_	_
+16	ruraux	rural	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+17	déjà	déjà	ADV	_	_	_	_	_	_
+18	établis	établir	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+19	sur	sur	ADP	_	_	_	_	_	_
+20-21	des	_	_	_	_	_	_	_	_
+20	de	de	ADP	_	_	_	_	_	_
+21	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+22	tenures	tenure	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 14
+# sent_id = alleu-15-p14-s2
+# text = La faveur du maître changeait leur nom de serf en celui d’affranchi, et leur laissait d’ailleurs leur tenure sans rien changer à leur existence.
+1	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	faveur	faveur	NOUN	_	Number=Sing	_	_	_	_
+3-4	du	_	_	_	_	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	maître	maître	NOUN	_	Number=Sing	_	_	_	_
+6	changeait	changer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+7	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+8	nom	nom	NOUN	_	Number=Sing	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	serf	serf	NOUN	_	Number=Sing	_	_	_	_
+11	en	en	ADP	_	_	_	_	_	_
+12	celui	celui	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+13	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+14	affranchi	affranchi	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	et	et	CCONJ	_	_	_	_	_	_
+17	leur	eux	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+18	laissait	laisser	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+19	d’	de	ADP	_	ExtPos=ADV	_	_	_	SpaceAfter=No
+20	ailleurs	ailleurs	ADV	_	_	_	_	_	_
+21	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+22	tenure	tenure	NOUN	_	Number=Sing	_	_	_	_
+23	sans	sans	ADP	_	_	_	_	_	_
+24	rien	rien	PRON	_	Gender=Masc|Number=Sing|PronType=Neg	_	_	_	_
+25	changer	changer	VERB	_	VerbForm=Inf	_	_	_	_
+26	à	à	ADP	_	_	_	_	_	_
+27	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+28	existence	existence	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+29	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = alleu-15
+# par = 15
+# sent_id = alleu-15-p15-s1
+# text = L’affranchi, comme le serf, avait à payer de quelque façon la rente de la terre qu’il occupait.
+1	L’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+2	affranchi	affranchi	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	comme	comme	ADP	_	_	_	_	_	_
+5	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	serf	serf	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+9	à	à	ADP	_	_	_	_	_	_
+10	payer	payer	VERB	_	VerbForm=Inf	_	_	_	_
+11	de	de	ADP	_	_	_	_	_	_
+12	quelque	quelque	DET	_	Number=Sing|PronType=Ind	_	_	_	_
+13	façon	façon	NOUN	_	Number=Sing	_	_	_	_
+14	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+15	rente	rente	NOUN	_	Number=Sing	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+18	terre	terre	NOUN	_	Number=Sing	_	_	_	_
+19	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+20	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+21	occupait	occuper	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 15
+# sent_id = alleu-15-p15-s2
+# text = À sa jouissance étaient ordinairement attachés des redevances ou des services.
+1	À	à	ADP	_	_	_	_	_	_
+2	sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+3	jouissance	jouissance	NOUN	_	Number=Sing	_	_	_	_
+4	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	ordinairement	ordinairement	ADV	_	_	_	_	_	_
+6	attachés	attacher	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+7-8	des	_	_	_	_	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	redevances	redevance	NOUN	_	Number=Plur	_	_	_	_
+10	ou	ou	CCONJ	_	_	_	_	_	_
+11-12	des	_	_	_	_	_	_	_	_
+11	de	de	ADP	_	_	_	_	_	_
+12	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+13	services	service	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 15
+# sent_id = alleu-15-p15-s3
+# text = C’était le maître qui les fixait.
+1	C’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+2	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+4	maître	maître	NOUN	_	Number=Sing	_	_	_	_
+5	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+6	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+7	fixait	fixer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+8	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 15
+# sent_id = alleu-15-p15-s4
+# text = Par exemple, saint Remi, en affranchissant un certain Vitalis, lui donne une vigne, et en même temps il lui impose une redevance perpétuelle, qui ne consiste d’ailleurs qu’en un repas annuel pour les prêtres de la ville de Laon et en une offrande à déposer sur l’autel aux jours de fête.
+1	Par	par	ADP	_	ExtPos=ADV	_	_	_	_
+2	exemple	exemple	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	saint	saint	PROPN	_	_	_	_	_	_
+5	Remi	Remi	PROPN	_	_	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	en	en	ADP	_	_	_	_	_	_
+8	affranchissant	affranchir	VERB	_	VerbForm=Part	_	_	_	_
+9	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	certain	certain	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+11	Vitalis	Vitalis	PROPN	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	lui	lui	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+14	donne	donner	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+16	vigne	vigne	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	et	et	CCONJ	_	_	_	_	_	_
+19	en	en	ADP	_	_	_	_	_	_
+20	même	même	ADJ	_	Number=Sing	_	_	_	_
+21	temps	temps	NOUN	_	_	_	_	_	_
+22	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+23	lui	lui	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+24	impose	imposer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+25	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+26	redevance	redevance	NOUN	_	Number=Sing	_	_	_	_
+27	perpétuelle	perpétuel	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	_	_	_	_	_	_
+29	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+30	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+31	consiste	consister	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+32	d’	de	ADP	_	ExtPos=ADV	_	_	_	SpaceAfter=No
+33	ailleurs	ailleurs	ADV	_	_	_	_	_	_
+34	qu’	que	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+35	en	en	ADP	_	_	_	_	_	_
+36	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+37	repas	repas	NOUN	_	_	_	_	_	_
+38	annuel	annuel	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+39	pour	pour	ADP	_	_	_	_	_	_
+40	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+41	prêtres	prêtre	NOUN	_	Number=Plur	_	_	_	_
+42	de	de	ADP	_	_	_	_	_	_
+43	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+44	ville	ville	NOUN	_	Number=Sing	_	_	_	_
+45	de	de	ADP	_	_	_	_	_	_
+46	Laon	Laon	PROPN	_	_	_	_	_	_
+47	et	et	CCONJ	_	_	_	_	_	_
+48	en	en	ADP	_	_	_	_	_	_
+49	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+50	offrande	offrande	NOUN	_	Number=Sing	_	_	_	_
+51	à	à	ADP	_	_	_	_	_	_
+52	déposer	déposer	VERB	_	VerbForm=Inf	_	_	_	_
+53	sur	sur	ADP	_	_	_	_	_	_
+54	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+55	autel	autel	NOUN	_	Number=Sing	_	_	_	_
+56-57	aux	_	_	_	_	_	_	_	_
+56	à	à	ADP	_	_	_	_	_	_
+57	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+58	jours	jour	NOUN	_	Number=Plur	_	_	_	_
+59	de	de	ADP	_	_	_	_	_	_
+60	fête	fête	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+61	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 15
+# sent_id = alleu-15-p15-s5
+# text = Arédius exige dans son testament que ses affranchis conservent « quelques champs et quelques vignes », mais il y met cette condition qu’ils payeront à ses héritiers, à perpétuité, cinq deniers d’argent et quelques petits présents suivant leur pouvoir ; « rien de plus ne sera exigé d’eux ».
+1	Arédius	Arédius	PROPN	_	_	_	_	_	_
+2	exige	exiger	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	dans	dans	ADP	_	_	_	_	_	_
+4	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+5	testament	testament	NOUN	_	Number=Sing	_	_	_	_
+6	que	que	SCONJ	_	_	_	_	_	_
+7	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+8	affranchis	affranchi	NOUN	_	Number=Plur	_	_	_	_
+9	conservent	conserver	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	«	«	PUNCT	_	_	_	_	_	_
+11	quelques	quelque	DET	_	Number=Plur|PronType=Ind	_	_	_	_
+12	champs	champ	NOUN	_	Number=Plur	_	_	_	_
+13	et	et	CCONJ	_	_	_	_	_	_
+14	quelques	quelque	DET	_	Number=Plur|PronType=Ind	_	_	_	_
+15	vignes	vigne	NOUN	_	Number=Plur	_	_	_	_
+16	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	mais	mais	CCONJ	_	_	_	_	_	_
+19	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+20	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+21	met	mettre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+22	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+23	condition	condition	NOUN	_	Number=Sing	_	_	_	_
+24	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+25	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+26	payeront	payer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Fut|VerbForm=Fin	_	_	_	_
+27	à	à	ADP	_	_	_	_	_	_
+28	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+29	héritiers	héritier	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	_	_	_	_	_	_
+31	à	à	ADP	_	_	_	_	_	_
+32	perpétuité	perpétuité	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+33	,	,	PUNCT	_	_	_	_	_	_
+34	cinq	cinq	NUM	_	_	_	_	_	_
+35	deniers	denier	NOUN	_	Number=Plur	_	_	_	_
+36	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+37	argent	argent	NOUN	_	Number=Sing	_	_	_	_
+38	et	et	CCONJ	_	_	_	_	_	_
+39	quelques	quelque	DET	_	Number=Plur|PronType=Ind	_	_	_	_
+40	petits	petit	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+41	présents	présent	NOUN	_	Number=Plur	_	_	_	_
+42	suivant	suivre	VERB	_	VerbForm=Part	_	_	_	_
+43	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+44	pouvoir	pouvoir	NOUN	_	Number=Sing	_	_	_	_
+45	;	;	PUNCT	_	_	_	_	_	_
+46	«	«	PUNCT	_	_	_	_	_	_
+47	rien	rien	PRON	_	Gender=Masc|Number=Sing|PronType=Neg	_	_	_	_
+48	de	de	ADP	_	_	_	_	_	_
+49	plus	plus	ADV	_	_	_	_	_	_
+50	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+51	sera	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin	_	_	_	_
+52	exigé	exiger	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+53	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+54	eux	eux	PRON	_	Emph=Yes|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+55	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+56	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = alleu-15
+# par = 16
+# sent_id = alleu-15-p16-s1
+# text = On voit qu’en fait ces affranchis étaient d’anciens esclaves dont le maître avait fait des tenanciers perpétuels.
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	voit	voir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+4	en	en	ADP	_	ExtPos=ADV	_	_	_	_
+5	fait	fait	NOUN	_	Number=Sing	_	_	_	_
+6	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+7	affranchis	affranchi	NOUN	_	Number=Plur	_	_	_	_
+8	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+9	d’	un	DET	_	Definite=Ind|Number=Plur|PronType=Art	_	_	_	SpaceAfter=No
+10	anciens	ancien	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+11	esclaves	esclave	NOUN	_	Number=Plur	_	_	_	_
+12	dont	dont	PRON	_	PronType=Rel	_	_	_	_
+13	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+14	maître	maître	NOUN	_	Number=Sing	_	_	_	_
+15	avait	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+16	fait	faire	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+17-18	des	_	_	_	_	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+19	tenanciers	tenancier	NOUN	_	Number=Plur	_	_	_	_
+20	perpétuels	perpétuel	ADJ	_	Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = alleu-15
+# par = 17
+# sent_id = alleu-15-p17-s1
+# text = La tenure que le maître avait donnée à chacun d’eux ne pouvait pas être appelée un manse servile ; comme la langue ordinaire appelait l’affranchi ingenuus, sa tenure fut appelée un manse ingénuile.
+1	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	tenure	tenure	NOUN	_	Number=Sing	_	_	_	_
+3	que	que	PRON	_	PronType=Rel	_	_	_	_
+4	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	maître	maître	NOUN	_	Number=Sing	_	_	_	_
+6	avait	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+7	donnée	donner	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+8	à	à	ADP	_	_	_	_	_	_
+9	chacun	chacun	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+10	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+11	eux	eux	PRON	_	Emph=Yes|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+12	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+13	pouvait	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+14	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+15	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+16	appelée	appeler	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+17	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+18	manse	manse	NOUN	_	Number=Sing	_	_	_	_
+19	servile	servile	ADJ	_	Number=Sing	_	_	_	_
+20	;	;	PUNCT	_	_	_	_	_	_
+21	comme	comme	SCONJ	_	_	_	_	_	_
+22	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+23	langue	langue	NOUN	_	Number=Sing	_	_	_	_
+24	ordinaire	ordinaire	ADJ	_	Number=Sing	_	_	_	_
+25	appelait	appeler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+26	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+27	affranchi	affranchi	X	_	Number=Sing	_	_	_	_
+28	ingenuus	ingenuus	X	_	Foreign=Yes	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	_	_	_	_	_	_
+30	sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+31	tenure	tenure	NOUN	_	Number=Sing	_	_	_	_
+32	fut	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+33	appelée	appeler	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+34	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+35	manse	manse	NOUN	_	Number=Sing	_	_	_	_
+36	ingénuile	ingénuile	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+37	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = alleu-15
+# par = 18
+# sent_id = alleu-15-p18-s1
+# text = Plusieurs documents donnent à ces affranchis le nom de tributarii.
+1	Plusieurs	plusieurs	DET	_	Number=Plur|PronType=Ind	_	_	_	_
+2	documents	document	NOUN	_	Number=Plur	_	_	_	_
+3	donnent	donner	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	à	à	ADP	_	_	_	_	_	_
+5	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+6	affranchis	affranchi	NOUN	_	Number=Plur	_	_	_	_
+7	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	nom	nom	NOUN	_	Number=Sing	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	tributarii	tributarii	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 18
+# sent_id = alleu-15-p18-s2
+# text = C’est que la redevance de la terre en tenure s’appelait tributum, et que cette terre elle-même s’appelait terra tributaria.
+1	C’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+2	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	que	que	SCONJ	_	_	_	_	_	_
+4	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	redevance	redevance	NOUN	_	Number=Sing	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	terre	terre	NOUN	_	Number=Sing	_	_	_	_
+9	en	en	ADP	_	_	_	_	_	_
+10	tenure	tenure	NOUN	_	Number=Sing	_	_	_	_
+11	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+12	appelait	appeler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+13	tributum	tributum	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	et	et	CCONJ	_	_	_	_	_	_
+16	que	que	SCONJ	_	_	_	_	_	_
+17	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+18	terre	terre	NOUN	_	Number=Sing	_	_	_	_
+19	elle-même	lui-même	PRON	_	Emph=Yes|Gender=Fem|Number=Sing|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+20	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+21	appelait	appeler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+22	terra	terra	X	_	Foreign=Yes	_	_	_	_
+23	tributaria	tributaria	X	_	Foreign=Yes	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 18
+# sent_id = alleu-15-p18-s3
+# text = L’affranchi qui restait tenancier sous condition de redevance fut donc appelé un tributarius, et c’est le nom que les lois franques lui donnent.
+1	L’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+2	affranchi	affranchi	NOUN	_	Number=Sing	_	_	_	_
+3	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+4	restait	rester	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	tenancier	tenancier	NOUN	_	Number=Sing	_	_	_	_
+6	sous	sous	ADP	_	_	_	_	_	_
+7	condition	condition	NOUN	_	Number=Sing	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	redevance	redevance	NOUN	_	Number=Sing	_	_	_	_
+10	fut	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+11	donc	donc	ADV	_	_	_	_	_	_
+12	appelé	appeler	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+13	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+14	tributarius	tributarius	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	et	et	CCONJ	_	_	_	_	_	_
+17	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+18	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+19	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+20	nom	nom	NOUN	_	Number=Sing	_	_	_	_
+21	que	que	PRON	_	PronType=Rel	_	_	_	_
+22	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+23	lois	loi	NOUN	_	Number=Plur	_	_	_	_
+24	franques	franque	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+25	lui	lui	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+26	donnent	donner	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 18
+# sent_id = alleu-15-p18-s4
+# text = La Loi ripuaire distingue nettement les deux grandes catégories d’affranchis : d’une part, ceux que le maître a fait « citoyens romains », et à qui il a « ouvert les portes », c’est-à-dire qui ont pu quitter le domaine, vivre à leur guise et être eux-mêmes propriétaires ;
+1	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	Loi	loi	NOUN	_	Gender=Fem|Number=Sing	_	_	_	_
+3	ripuaire	ripuaire	ADJ	_	Number=Sing	_	_	_	_
+4	distingue	distinguer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	nettement	nettement	ADV	_	_	_	_	_	_
+6	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	deux	deux	NUM	_	_	_	_	_	_
+8	grandes	grand	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+9	catégories	catégorie	NOUN	_	Number=Plur	_	_	_	_
+10	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+11	affranchis	affranchi	NOUN	_	Number=Plur	_	_	_	_
+12	:	:	PUNCT	_	_	_	_	_	_
+13	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+14	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+15	part	part	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	ceux	celui	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Dem	_	_	_	_
+18	que	que	PRON	_	PronType=Rel	_	_	_	_
+19	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+20	maître	maître	NOUN	_	Number=Sing	_	_	_	_
+21	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+22	fait	faire	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+23	«	«	PUNCT	_	_	_	_	_	_
+24	citoyens	citoyen	NOUN	_	Number=Plur	_	_	_	_
+25	romains	romain	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+26	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	_	_	_	_	_	_
+28	et	et	CCONJ	_	_	_	_	_	_
+29	à	à	ADP	_	_	_	_	_	_
+30	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+31	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+32	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+33	«	«	PUNCT	_	_	_	_	_	_
+34	ouvert	ouvrir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+35	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+36	portes	porte	NOUN	_	Number=Plur	_	_	_	_
+37	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+38	,	,	PUNCT	_	_	_	_	_	_
+39	c’est-à-dire	c'est-à-dire	CCONJ	_	_	_	_	_	_
+40	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+41	ont	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+42	pu	pouvoir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+43	quitter	quitter	VERB	_	VerbForm=Inf	_	_	_	_
+44	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+45	domaine	domaine	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+46	,	,	PUNCT	_	_	_	_	_	_
+47	vivre	vivre	VERB	_	VerbForm=Inf	_	_	_	_
+48	à	à	ADP	_	_	_	_	_	_
+49	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+50	guise	guise	NOUN	_	Number=Sing	_	_	_	_
+51	et	et	CCONJ	_	_	_	_	_	_
+52	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+53	eux-mêmes	eux-mêmes	PRON	_	Emph=Yes|Gender=Masc|Number=Plur|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+54	propriétaires	propriétaire	NOUN	_	Number=Plur	_	_	_	_
+55	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 18
+# sent_id = alleu-15-p18-s5
+# text = d’autre part, ceux qu’il a retenus sur le domaine et qui sont désormais « ses tributaires ».
+1	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+2	autre	autre	ADJ	_	Number=Sing	_	_	_	_
+3	part	part	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	ceux	celui	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Dem	_	_	_	_
+6	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+7	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+8	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	retenus	retenir	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	_
+10	sur	sur	ADP	_	_	_	_	_	_
+11	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+12	domaine	domaine	NOUN	_	Number=Sing	_	_	_	_
+13	et	et	CCONJ	_	_	_	_	_	_
+14	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+15	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+16	désormais	désormais	ADV	_	_	_	_	_	_
+17	«	«	PUNCT	_	_	_	_	_	_
+18	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+19	tributaires	tributaire	NOUN	_	Number=Plur	_	_	_	_
+20	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 18
+# sent_id = alleu-15-p18-s6
+# text = La loi considère ces deux classes comme fort inégales : à la première elle assigne un wergeld de 100 solidi, à la seconde un de 36.
+1	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	loi	loi	NOUN	_	Number=Sing	_	_	_	_
+3	considère	considérer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+5	deux	deux	NUM	_	_	_	_	_	_
+6	classes	classe	NOUN	_	Number=Plur	_	_	_	_
+7	comme	comme	SCONJ	_	_	_	_	_	_
+8	fort	fort	ADV	_	_	_	_	_	_
+9	inégales	inégal	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+10	:	:	PUNCT	_	_	_	_	_	_
+11	à	à	ADP	_	_	_	_	_	_
+12	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	première	premier	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+14	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+15	assigne	assigner	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+16	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+17	wergeld	wergeld	NOUN	_	Number=Sing	_	_	_	_
+18	de	de	ADP	_	_	_	_	_	_
+19	100	100	NUM	_	_	_	_	_	_
+20	solidi	solidi	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	à	à	ADP	_	_	_	_	_	_
+23	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+24	seconde	second	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+25	un	un	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+26	de	de	ADP	_	_	_	_	_	_
+27	36	36	NUM	_	_	_	_	_	SpaceAfter=No
+28	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 18
+# sent_id = alleu-15-p18-s7
+# text = On voit assez que cet affranchi n’est pas bien loin du serf.
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	voit	voir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	assez	assez	ADV	_	_	_	_	_	_
+4	que	que	SCONJ	_	_	_	_	_	_
+5	cet	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+6	affranchi	affranchi	NOUN	_	Number=Sing	_	_	_	_
+7	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+8	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+10	bien	bien	ADV	_	_	_	_	_	_
+11	loin	loin	ADV	_	_	_	_	_	_
+12-13	du	_	_	_	_	_	_	_	_
+12	de	de	ADP	_	_	_	_	_	_
+13	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+14	serf	serf	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 18
+# sent_id = alleu-15-p18-s8
+# text = La Loi salique fait la même distinction entre un affranchi qui possède en propre et un autre affranchi qui n’est que tributaire : elle accorde à l’un une valeur de 100 solidi, à l’autre une valeur de 45.
+1	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	Loi	loi	NOUN	_	Number=Sing	_	_	_	_
+3	salique	salique	ADJ	_	Number=Sing	_	_	_	_
+4	fait	faire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+6	même	même	ADJ	_	Number=Sing	_	_	_	_
+7	distinction	distinction	NOUN	_	Number=Sing	_	_	_	_
+8	entre	entre	ADP	_	_	_	_	_	_
+9	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	affranchi	affranchi	NOUN	_	Number=Sing	_	_	_	_
+11	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+12	possède	posséder	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+13	en	en	ADP	_	_	_	_	_	_
+14	propre	propre	ADJ	_	Number=Sing	_	_	_	_
+15	et	et	CCONJ	_	_	_	_	_	_
+16	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+17	autre	autre	ADJ	_	Number=Sing	_	_	_	_
+18	affranchi	affranchi	NOUN	_	Number=Sing	_	_	_	_
+19	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+20	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+21	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+22	que	que	ADV	_	Polarity=Neg	_	_	_	_
+23	tributaire	tributaire	ADJ	_	Number=Sing	_	_	_	_
+24	:	:	PUNCT	_	_	_	_	_	_
+25	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+26	accorde	accorder	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+27	à	à	ADP	_	_	_	_	_	_
+28	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+29	un	un	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+30	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+31	valeur	valeur	NOUN	_	Number=Sing	_	_	_	_
+32	de	de	ADP	_	_	_	_	_	_
+33	100	100	NUM	_	_	_	_	_	_
+34	solidi	solidi	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+35	,	,	PUNCT	_	_	_	_	_	_
+36	à	à	ADP	_	_	_	_	_	_
+37	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+38	autre	autre	PRON	_	Number=Sing|Person=3|PronType=Ind	_	_	_	_
+39	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+40	valeur	valeur	NOUN	_	Number=Sing	_	_	_	_
+41	de	de	ADP	_	_	_	_	_	_
+42	45	45	NUM	_	_	_	_	_	SpaceAfter=No
+43	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = alleu-15
+# par = 19
+# sent_id = alleu-15-p19-s1
+# text = C’est que le premier, pleinement affranchi, est presque un véritable homme libre ;
+1	C’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+2	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	que	que	SCONJ	_	_	_	_	_	_
+4	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	premier	premier	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	pleinement	pleinement	ADV	_	_	_	_	_	_
+8	affranchi	affranchir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	presque	presque	ADV	_	_	_	_	_	_
+12	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	véritable	véritable	ADJ	_	Number=Sing	_	_	_	_
+14	homme	homme	NOUN	_	Number=Sing	_	_	_	_
+15	libre	libre	ADJ	_	Number=Sing	_	_	_	_
+16	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 19
+# sent_id = alleu-15-p19-s2
+# text = le second, sous le nom d’affranchi, continue à avoir un maître et ne possède qu’une tenure dont il doit payer la rente.
+1	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	second	second	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	sous	sous	ADP	_	_	_	_	_	_
+5	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	nom	nom	NOUN	_	Number=Sing	_	_	_	_
+7	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+8	affranchi	affranchi	NOUN	_	_	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	continue	continuer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	à	à	ADP	_	_	_	_	_	_
+12	avoir	avoir	VERB	_	VerbForm=Inf	_	_	_	_
+13	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+14	maître	maître	NOUN	_	Number=Sing	_	_	_	_
+15	et	et	CCONJ	_	_	_	_	_	_
+16	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+17	possède	posséder	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+18	qu’	que	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+19	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+20	tenure	tenure	NOUN	_	Number=Sing	_	_	_	_
+21	dont	dont	PRON	_	PronType=Rel	_	_	_	_
+22	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+23	doit	devoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+24	payer	payer	VERB	_	VerbForm=Inf	_	_	_	_
+25	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+26	rente	rente	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = alleu-15
+# par = 20
+# sent_id = alleu-15-p20-s1
+# text = Cette condition d’affranchi était-elle héréditaire ?
+1	Cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+2	condition	condition	NOUN	_	Number=Sing	_	_	_	_
+3	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+4	affranchi	affranchi	NOUN	_	Number=Sing	_	_	_	_
+5	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+6	-elle	lui	PRON	_	Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+7	héréditaire	héréditaire	ADJ	_	Number=Sing	_	_	_	_
+8	?	?	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 20
+# sent_id = alleu-15-p20-s2
+# text = Si elle ne l’était pas légalement, elle l’était en pratique et nécessairement.
+1	Si	si	SCONJ	_	_	_	_	_	_
+2	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+4	l’	lui	PRON	_	Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+5	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+6	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+7	légalement	légalement	ADV	_	_	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+10	l’	lui	PRON	_	Case=Acc|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+11	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+12	en	en	ADP	_	_	_	_	_	_
+13	pratique	pratique	NOUN	_	Number=Sing	_	_	_	_
+14	et	et	CCONJ	_	_	_	_	_	_
+15	nécessairement	nécessairement	ADV	_	_	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 20
+# sent_id = alleu-15-p20-s3
+# text = Le maître avait décidé, ainsi qu’il est dit dans plusieurs de nos chartes, que ses affranchis et leur postérité garderaient toujours leurs tenures.
+1	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	maître	maître	NOUN	_	Number=Sing	_	_	_	_
+3	avait	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	décidé	décider	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	ainsi	ainsi	ADV	_	ExtPos=SCONJ	_	_	_	_
+7	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+8	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+9	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	dit	dire	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+11	dans	dans	ADP	_	_	_	_	_	_
+12	plusieurs	plusieurs	PRON	_	Number=Plur|Person=3|PronType=Ind	_	_	_	_
+13	de	de	ADP	_	_	_	_	_	_
+14	nos	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	_
+15	chartes	charte	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	que	que	SCONJ	_	_	_	_	_	_
+18	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+19	affranchis	affranchi	NOUN	_	Number=Plur	_	_	_	_
+20	et	et	CCONJ	_	_	_	_	_	_
+21	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+22	postérité	postérité	NOUN	_	Number=Sing	_	_	_	_
+23	garderaient	garder	VERB	_	Mood=Cnd|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+24	toujours	toujours	ADV	_	_	_	_	_	_
+25	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+26	tenures	tenure	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 20
+# sent_id = alleu-15-p20-s4
+# text = La condition qu’il y avait mise était perpétuelle aussi, et il allait de soi que la famille de l’affranchi était soumise à des obligations et comme à un fermage héréditaire.
+1	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	condition	condition	NOUN	_	Number=Sing	_	_	_	_
+3	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+4	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+5	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+6	avait	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+7	mise	mettre	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+8	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+9	perpétuelle	perpétuel	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+10	aussi	aussi	ADV	_	_	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	et	et	CCONJ	_	_	_	_	_	_
+13	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+14	allait	aller	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+15	de	de	ADP	_	_	_	_	_	_
+16	soi	soi	PRON	_	Emph=Yes|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+17	que	que	SCONJ	_	_	_	_	_	_
+18	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+19	famille	famille	NOUN	_	Number=Sing	_	_	_	_
+20	de	de	ADP	_	_	_	_	_	_
+21	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+22	affranchi	affranchi	NOUN	_	Number=Sing	_	_	_	_
+23	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+24	soumise	soumettre	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+25	à	à	ADP	_	_	_	_	_	_
+26-27	des	_	_	_	_	_	_	_	_
+26	de	de	ADP	_	ExtPos=DET	_	_	_	_
+27	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+28	obligations	obligation	NOUN	_	Number=Plur	_	_	_	_
+29	et	et	CCONJ	_	_	_	_	_	_
+30	comme	comme	SCONJ	_	_	_	_	_	_
+31	à	à	ADP	_	_	_	_	_	_
+32	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+33	fermage	fermage	NOUN	_	Number=Sing	_	_	_	_
+34	héréditaire	héréditaire	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+35	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = alleu-15
+# par = 21
+# sent_id = alleu-15-p21-s1
+# text = Ainsi l’affranchi était assuré de la jouissance perpétuelle de sa terre ; mais il y était aussi attaché à perpétuité.
+1	Ainsi	ainsi	ADV	_	_	_	_	_	_
+2	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+3	affranchi	affranchi	NOUN	_	Number=Sing	_	_	_	_
+4	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	assuré	assurer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	jouissance	jouissance	NOUN	_	Number=Sing	_	_	_	_
+9	perpétuelle	perpétuel	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+12	terre	terre	NOUN	_	Number=Sing	_	_	_	_
+13	;	;	PUNCT	_	_	_	_	_	_
+14	mais	mais	CCONJ	_	_	_	_	_	_
+15	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+16	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+17	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+18	aussi	aussi	ADV	_	_	_	_	_	_
+19	attaché	attacher	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+20	à	à	ADP	_	_	_	_	_	_
+21	perpétuité	perpétuité	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 21
+# sent_id = alleu-15-p21-s2
+# text = On pouvait dire qu’il appartenait au domaine.
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	pouvait	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	dire	dire	VERB	_	VerbForm=Inf	_	_	_	_
+4	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+5	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+6	appartenait	appartenir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+7-8	au	_	_	_	_	_	_	_	_
+7	à	à	ADP	_	_	_	_	_	_
+8	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	domaine	domaine	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 21
+# sent_id = alleu-15-p21-s3
+# text = Un testateur écrit : « Je lègue ma curtis Valerignaca avec tous les affranchis qui appartiennent à cette curtis.
+1	Un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	testateur	testateur	NOUN	_	Number=Sing	_	_	_	_
+3	écrit	écrire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	:	:	PUNCT	_	_	_	_	_	_
+5	«	«	PUNCT	_	_	_	_	_	_
+6	Je	moi	PRON	_	Case=Nom|Emph=No|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+7	lègue	lèguer	VERB	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	ma	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	_
+9	curtis	curtis	NOUN	_	Number=Sing	_	_	_	_
+10	Valerignaca	Valerignaca	PROPN	_	_	_	_	_	_
+11	avec	avec	ADP	_	_	_	_	_	_
+12	tous	tout	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+13	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+14	affranchis	affranchi	NOUN	_	Number=Plur	_	_	_	_
+15	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+16	appartiennent	appartenir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	à	à	ADP	_	_	_	_	_	_
+18	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+19	curtis	curtis	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 21
+# sent_id = alleu-15-p21-s4
+# text = »
+1	»	»	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 21
+# sent_id = alleu-15-p21-s5
+# text = L’affranchi, à qui l’on ne pouvait pas reprendre la terre, n’avait pas non plus le droit de la quitter.
+1	L’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+2	affranchi	affranchi	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	à	à	ADP	_	_	_	_	_	_
+5	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+6	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+7	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+8	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+9	pouvait	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+10	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+11	reprendre	reprendre	VERB	_	VerbForm=Inf	_	_	_	_
+12	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	terre	terre	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+16	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+17	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+18	non	non	ADV	_	ExtPos=ADV|Polarity=Neg	_	_	_	_
+19	plus	plus	ADV	_	Polarity=Neg	_	_	_	_
+20	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+21	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+22	de	de	ADP	_	_	_	_	_	_
+23	la	lui	PRON	_	Case=Acc|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+24	quitter	quitter	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 21
+# sent_id = alleu-15-p21-s6
+# text = C’est ce que nous montre un testament de 739.
+1	C’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+2	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	ce	ce	PRON	_	Gender=Masc|Person=3|PronType=Dem	_	_	_	_
+4	que	que	PRON	_	PronType=Rel	_	_	_	_
+5	nous	nous	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+6	montre	montrer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	testament	testament	NOUN	_	Number=Sing	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	739	739	NUM	_	_	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 21
+# sent_id = alleu-15-p21-s7
+# text = Abbon, riche propriétaire dans le sud-est de la Gaule, déclare que, par suite d’invasions ennemies, beaucoup de ses affranchis, comme beaucoup de ses serfs, ont été dispersés ou se sont enfuis en divers pays ;
+1	Abbon	Abbon	PROPN	_	_	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	riche	riche	ADJ	_	Number=Sing	_	_	_	_
+4	propriétaire	propriétaire	NOUN	_	Number=Sing	_	_	_	_
+5	dans	dans	ADP	_	_	_	_	_	_
+6	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	sud-est	sud-est	NOUN	_	Number=Sing	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+10	Gaule	Gaule	PROPN	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	déclare	déclarer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+13	que	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	par	par	ADP	_	_	_	_	_	_
+16	suite	suite	NOUN	_	Number=Sing	_	_	_	_
+17	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+18	invasions	invasion	NOUN	_	Number=Plur	_	_	_	_
+19	ennemies	ennemi	ADJ	_	Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	beaucoup	beaucoup	ADV	_	ExtPos=PRON	_	_	_	_
+22	de	de	ADP	_	_	_	_	_	_
+23	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+24	affranchis	affranchi	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	comme	comme	ADP	_	_	_	_	_	_
+27	beaucoup	beaucoup	ADV	_	ExtPos=PRON	_	_	_	_
+28	de	de	ADP	_	_	_	_	_	_
+29	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+30	serfs	serf	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+31	,	,	PUNCT	_	_	_	_	_	_
+32	ont	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+33	été	être	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+34	dispersés	disperser	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+35	ou	ou	CCONJ	_	_	_	_	_	_
+36	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+37	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+38	enfuis	enfuir	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	_
+39	en	en	ADP	_	_	_	_	_	_
+40	divers	divers	DET	_	Gender=Masc|Number=Plur|PronType=Ind	_	_	_	_
+41	pays	pays	NOUN	_	_	_	_	_	_
+42	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 21
+# sent_id = alleu-15-p21-s8
+# text = il ajoute que son héritier a le droit de les poursuivre et de les reprendre.
+1	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	ajoute	ajouter	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	que	que	SCONJ	_	_	_	_	_	_
+4	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+5	héritier	héritier	NOUN	_	Number=Sing	_	_	_	_
+6	a	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+11	poursuivre	poursuivre	VERB	_	VerbForm=Inf	_	_	_	_
+12	et	et	CCONJ	_	_	_	_	_	_
+13	de	de	ADP	_	_	_	_	_	_
+14	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+15	reprendre	reprendre	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = alleu-15
+# par = 22
+# sent_id = alleu-15-p22-s1
+# text = Dans un autre passage du même testament, il est dit que les affranchis et leurs enfants conserveront leurs terres, mais que, s’ils venaient un jour à refuser les redevances et les services, l’héritier aurait le droit de reprendre leurs terres et de les replonger eux-mêmes dans la servitude.
+1	Dans	dans	ADP	_	_	_	_	_	_
+2	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+3	autre	autre	ADJ	_	Number=Sing	_	_	_	_
+4	passage	passage	NOUN	_	Number=Sing	_	_	_	_
+5-6	du	_	_	_	_	_	_	_	_
+5	de	de	ADP	_	_	_	_	_	_
+6	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	même	même	ADJ	_	Number=Sing	_	_	_	_
+8	testament	testament	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+11	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	dit	dire	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+13	que	que	SCONJ	_	_	_	_	_	_
+14	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+15	affranchis	affranchi	NOUN	_	Number=Plur	_	_	_	_
+16	et	et	CCONJ	_	_	_	_	_	_
+17	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+18	enfants	enfant	NOUN	_	Number=Plur	_	_	_	_
+19	conserveront	conserver	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Fut|VerbForm=Fin	_	_	_	_
+20	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+21	terres	terre	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	mais	mais	CCONJ	_	_	_	_	_	_
+24	que	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	s’	si	SCONJ	_	_	_	_	_	SpaceAfter=No
+27	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+28	venaient	venir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+29	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+30	jour	jour	NOUN	_	Number=Sing	_	_	_	_
+31	à	à	ADP	_	_	_	_	_	_
+32	refuser	refuser	VERB	_	VerbForm=Inf	_	_	_	_
+33	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+34	redevances	redevance	NOUN	_	Number=Plur	_	_	_	_
+35	et	et	CCONJ	_	_	_	_	_	_
+36	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+37	services	service	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+38	,	,	PUNCT	_	_	_	_	_	_
+39	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+40	héritier	héritier	NOUN	_	Number=Sing	_	_	_	_
+41	aurait	avoir	VERB	_	Mood=Cnd|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+42	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+43	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+44	de	de	ADP	_	_	_	_	_	_
+45	reprendre	reprendre	VERB	_	VerbForm=Inf	_	_	_	_
+46	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+47	terres	terre	NOUN	_	Number=Plur	_	_	_	_
+48	et	et	CCONJ	_	_	_	_	_	_
+49	de	de	ADP	_	_	_	_	_	_
+50	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+51	replonger	replonger	VERB	_	VerbForm=Inf	_	_	_	_
+52	eux-mêmes	eux-mêmes	PRON	_	Emph=Yes|Gender=Masc|Number=Plur|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+53	dans	dans	ADP	_	_	_	_	_	_
+54	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+55	servitude	servitude	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+56	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = alleu-15
+# par = 23
+# sent_id = alleu-15-p23-s1
+# text = Un article de la Loi des Lombards explique très clairement cette situation, qui fut générale dans tout l’Occident : « Si un homme a disposé de ses biens en faveur d’une église, et s’il a affranchi les familles serves qui cultivent ces biens, ces affranchis doivent les redevances à l’église, à perpétuité, telles que les a réglées le maître, et, après eux, leurs fils et les fils de leurs fils.
+1	Un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	article	article	NOUN	_	Number=Sing	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	Loi	loi	NOUN	_	Number=Sing	_	_	_	_
+6-7	des	_	_	_	_	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+8	Lombards	Lombards	PROPN	_	Number=Plur	_	_	_	_
+9	explique	expliquer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	très	très	ADV	_	_	_	_	_	_
+11	clairement	clairement	ADV	_	_	_	_	_	_
+12	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+13	situation	situation	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+16	fut	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+17	générale	général	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+18	dans	dans	ADP	_	_	_	_	_	_
+19	tout	tout	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+20	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+21	Occident	Occident	PROPN	_	Number=Sing	_	_	_	_
+22	:	:	PUNCT	_	_	_	_	_	_
+23	«	«	PUNCT	_	_	_	_	_	_
+24	Si	si	SCONJ	_	_	_	_	_	_
+25	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+26	homme	homme	NOUN	_	Number=Sing	_	_	_	_
+27	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+28	disposé	disposer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+29	de	de	ADP	_	_	_	_	_	_
+30	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+31	biens	bien	NOUN	_	Number=Plur	_	_	_	_
+32	en	en	ADP	_	_	_	_	_	_
+33	faveur	faveur	NOUN	_	Number=Sing	_	_	_	_
+34	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+35	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+36	église	église	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+37	,	,	PUNCT	_	_	_	_	_	_
+38	et	et	CCONJ	_	_	_	_	_	_
+39	s’	si	SCONJ	_	_	_	_	_	SpaceAfter=No
+40	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+41	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+42	affranchi	affranchir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+43	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+44	familles	famille	NOUN	_	Number=Plur	_	_	_	_
+45	serves	serve	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+46	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+47	cultivent	cultiver	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+48	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+49	biens	bien	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+50	,	,	PUNCT	_	_	_	_	_	_
+51	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+52	affranchis	affranchi	NOUN	_	Number=Plur	_	_	_	_
+53	doivent	devoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+54	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+55	redevances	redevance	NOUN	_	Number=Plur	_	_	_	_
+56	à	à	ADP	_	_	_	_	_	_
+57	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+58	église	église	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+59	,	,	PUNCT	_	_	_	_	_	_
+60	à	à	ADP	_	_	_	_	_	_
+61	perpétuité	perpétuité	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+62	,	,	PUNCT	_	_	_	_	_	_
+63	telles	tel	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+64	que	que	SCONJ	_	_	_	_	_	_
+65	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+66	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+67	réglées	régler	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	_
+68	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+69	maître	maître	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+70	,	,	PUNCT	_	_	_	_	_	_
+71	et	et	CCONJ	_	_	_	_	_	SpaceAfter=No
+72	,	,	PUNCT	_	_	_	_	_	_
+73	après	après	ADP	_	_	_	_	_	_
+74	eux	eux	PRON	_	Emph=Yes|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+75	,	,	PUNCT	_	_	_	_	_	_
+76	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+77	fils	fils	NOUN	_	_	_	_	_	_
+78	et	et	CCONJ	_	_	_	_	_	_
+79	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+80	fils	fils	NOUN	_	_	_	_	_	_
+81	de	de	ADP	_	_	_	_	_	_
+82	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+83	fils	fils	NOUN	_	_	_	_	_	SpaceAfter=No
+84	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 23
+# sent_id = alleu-15-p23-s2
+# text = »
+1	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = alleu-15
+# par = 24
+# sent_id = alleu-15-p24-s1
+# text = Nous trouvons des affranchis, liberti, même dans les pays germaniques.
+1	Nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	trouvons	trouver	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+3-4	des	_	_	_	_	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	affranchis	affranchi	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	liberti	liberti	NOUN	_	_	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	même	même	ADV	_	_	_	_	_	_
+10	dans	dans	ADP	_	_	_	_	_	_
+11	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	pays	pays	NOUN	_	_	_	_	_	_
+13	germaniques	germanique	ADJ	_	Number=Plur	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 24
+# sent_id = alleu-15-p24-s2
+# text = Mais nous les voyons le plus souvent sous le nom de liti, qui était le nom ancien.
+1	Mais	mais	CCONJ	_	_	_	_	_	_
+2	nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+3	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+4	voyons	voir	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	le	le	DET	_	Definite=Def|ExtPos=ADV|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	plus	plus	ADV	_	_	_	_	_	_
+7	souvent	souvent	ADV	_	_	_	_	_	_
+8	sous	sous	ADP	_	_	_	_	_	_
+9	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	nom	nom	NOUN	_	Number=Sing	_	_	_	_
+11	de	de	ADP	_	_	_	_	_	_
+12	liti	liti	PROPN	_	Number=Sing	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+15	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+16	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+17	nom	nom	NOUN	_	Number=Sing	_	_	_	_
+18	ancien	ancien	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 24
+# sent_id = alleu-15-p24-s3
+# text = Il serait exagéré de dire que tous les lites, pas plus que tous les affranchis, fussent employés à la culture.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	serait	être	AUX	_	Mood=Cnd|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	exagéré	exagérer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	dire	dire	VERB	_	VerbForm=Inf	_	_	_	_
+6	que	que	SCONJ	_	_	_	_	_	_
+7	tous	tout	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+8	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	lites	lite	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+12	plus	plus	ADV	_	_	_	_	_	_
+13	que	que	SCONJ	_	_	_	_	_	_
+14	tous	tout	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+15	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+16	affranchis	affranchi	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	fussent	être	AUX	_	Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+19	employés	employer	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+20	à	à	ADP	_	_	_	_	_	_
+21	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+22	culture	culture	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 24
+# sent_id = alleu-15-p24-s4
+# text = Mais ceux que nous montrent les chartes sont toujours des cultivateurs attachés à la terre d’un maître.
+1	Mais	mais	CCONJ	_	_	_	_	_	_
+2	ceux	celui	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Dem	_	_	_	_
+3	que	que	PRON	_	PronType=Rel	_	_	_	_
+4	nous	nous	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+5	montrent	montrer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	chartes	charte	NOUN	_	Number=Plur	_	_	_	_
+8	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	toujours	toujours	ADV	_	_	_	_	_	_
+10-11	des	_	_	_	_	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	cultivateurs	cultivateur	NOUN	_	Number=Plur	_	_	_	_
+13	attachés	attacher	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+14	à	à	ADP	_	_	_	_	_	_
+15	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+16	terre	terre	NOUN	_	Number=Sing	_	_	_	_
+17	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+18	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+19	maître	maître	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = alleu-15
+# par = 25
+# sent_id = alleu-15-p25-s1
+# text = Ils occupent des manses que l’on appelle manses lidiles.
+1	Ils	eux	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	occupent	occuper	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3-4	des	_	_	_	_	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	manses	manse	NOUN	_	Number=Plur	_	_	_	_
+6	que	que	PRON	_	PronType=Rel	_	_	_	_
+7	l’on	on	PRON	_	Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+8	appelle	appeler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	manses	manse	NOUN	_	Number=Plur	_	_	_	_
+10	lidiles	lidile	ADJ	_	Number=Plur	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 25
+# sent_id = alleu-15-p25-s2
+# text = Le maître les vend, les donne, les lègue avec sa terre.
+1	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	maître	maître	NOUN	_	Number=Sing	_	_	_	_
+3	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+4	vend	vendre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+7	donne	donner	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+10	lègue	lèguer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	avec	avec	ADP	_	_	_	_	_	_
+12	sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+13	terre	terre	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 25
+# sent_id = alleu-15-p25-s3
+# text = Ils payent la redevance de leurs tenures, soit en parts de fruits, soit en corvées sur le dominicum ;
+1	Ils	eux	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	payent	payer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+4	redevance	redevance	NOUN	_	Number=Sing	_	_	_	_
+5	de	de	ADP	_	_	_	_	_	_
+6	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+7	tenures	tenure	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	soit	soit	CCONJ	_	_	_	_	_	_
+10	en	en	ADP	_	_	_	_	_	_
+11	parts	part	NOUN	_	Number=Plur	_	_	_	_
+12	de	de	ADP	_	_	_	_	_	_
+13	fruits	fruit	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	soit	soit	CCONJ	_	_	_	_	_	_
+16	en	en	ADP	_	_	_	_	_	_
+17	corvées	corvée	NOUN	_	Number=Plur	_	_	_	_
+18	sur	sur	ADP	_	_	_	_	_	_
+19	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+20	dominicum	dominicum	NOUN	_	Number=Sing	_	_	_	_
+21	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 25
+# sent_id = alleu-15-p25-s4
+# text = leurs redevances et leurs services, comme ceux des liberti, ne diffèrent pas notablement de ceux des serfs.
+1	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+2	redevances	redevance	NOUN	_	Number=Plur	_	_	_	_
+3	et	et	CCONJ	_	_	_	_	_	_
+4	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+5	services	service	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	comme	comme	ADP	_	_	_	_	_	_
+8	ceux	celui	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Dem	_	_	_	_
+9-10	des	_	_	_	_	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	liberti	liberti	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+14	diffèrent	différer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+16	notablement	notablement	ADV	_	_	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	ceux	celui	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Dem	_	_	_	_
+19-20	des	_	_	_	_	_	_	_	_
+19	de	de	ADP	_	_	_	_	_	_
+20	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+21	serfs	serf	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 25
+# sent_id = alleu-15-p25-s5
+# text = Nous voyons dans le polyptyque de Saint-Germain que le lide Acfred, le lide Radoard et d’autres sont astreints à des travaux plusieurs jours par semaine, à des mains-d’œuvre et à des charrois « autant qu’il leur est commandé ».
+1	Nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	voyons	voir	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	dans	dans	ADP	_	_	_	_	_	_
+4	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	polyptyque	polyptyque	NOUN	_	Number=Sing	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	Saint-Germain	Saint-Germain	PROPN	_	_	_	_	_	_
+8	que	que	SCONJ	_	_	_	_	_	_
+9	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	lide	lide	NOUN	_	Number=Sing	_	_	_	_
+11	Acfred	Acfred	PROPN	_	_	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+14	lide	lide	NOUN	_	Number=Sing	_	_	_	_
+15	Radoard	Radoard	PROPN	_	_	_	_	_	_
+16	et	et	CCONJ	_	_	_	_	_	_
+17	d’	un	DET	_	Definite=Ind|PronType=Art	_	_	_	SpaceAfter=No
+18	autres	autre	PRON	_	Number=Plur|Person=3|PronType=Ind	_	_	_	_
+19	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+20	astreints	astreindre	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+21	à	à	ADP	_	_	_	_	_	_
+22-23	des	_	_	_	_	_	_	_	_
+22	de	de	ADP	_	_	_	_	_	_
+23	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+24	travaux	travail	NOUN	_	Number=Plur	_	_	_	_
+25	plusieurs	plusieurs	DET	_	Number=Plur|PronType=Ind	_	_	_	_
+26	jours	jour	NOUN	_	Number=Plur	_	_	_	_
+27	par	par	ADP	_	_	_	_	_	_
+28	semaine	semaine	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	_	_	_	_	_	_
+30	à	à	ADP	_	_	_	_	_	_
+31-32	des	_	_	_	_	_	_	_	_
+31	de	de	ADP	_	_	_	_	_	_
+32	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+33	mains-d’œuvre	mains-d'œuvre	NOUN	_	Number=Plur	_	_	_	_
+34	et	et	CCONJ	_	_	_	_	_	_
+35	à	à	ADP	_	_	_	_	_	_
+36-37	des	_	_	_	_	_	_	_	_
+36	de	de	ADP	_	_	_	_	_	_
+37	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+38	charrois	charrois	NOUN	_	Number=Plur	_	_	_	_
+39	«	«	PUNCT	_	_	_	_	_	_
+40	autant	autant	ADV	_	_	_	_	_	_
+41	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+42	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+43	leur	eux	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+44	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+45	commandé	commander	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+46	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+47	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 25
+# sent_id = alleu-15-p25-s6
+# text = Sur les terres de l’abbaye de Prum, la plupart des manses lidiles doivent, sans compter quelques légères redevances, trois jours de travail par semaine sur le dominicum.
+1	Sur	sur	ADP	_	_	_	_	_	_
+2	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	terres	terre	NOUN	_	Number=Plur	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+6	abbaye	abbaye	NOUN	_	Number=Sing	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	Prum	Prum	PROPN	_	_	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	plupart	plupart	NOUN	_	Number=Sing	_	_	_	_
+12-13	des	_	_	_	_	_	_	_	_
+12	de	de	ADP	_	_	_	_	_	_
+13	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+14	manses	manse	NOUN	_	Number=Plur	_	_	_	_
+15	lidiles	lidile	ADJ	_	Number=Plur	_	_	_	_
+16	doivent	devoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	sans	sans	ADP	_	_	_	_	_	_
+19	compter	compter	VERB	_	VerbForm=Inf	_	_	_	_
+20	quelques	quelque	DET	_	Number=Plur|PronType=Ind	_	_	_	_
+21	légères	léger	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+22	redevances	redevance	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	trois	trois	NUM	_	_	_	_	_	_
+25	jours	jour	NOUN	_	Number=Plur	_	_	_	_
+26	de	de	ADP	_	_	_	_	_	_
+27	travail	travail	NOUN	_	Number=Sing	_	_	_	_
+28	par	par	ADP	_	_	_	_	_	_
+29	semaine	semaine	NOUN	_	Number=Sing	_	_	_	_
+30	sur	sur	ADP	_	_	_	_	_	_
+31	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+32	dominicum	dominicum	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+33	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = alleu-15
+# par = 25
+# sent_id = alleu-15-p25-s7
+# text = La condition de lide, comme celle d’affranchi, était héréditaire.
+1	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	condition	condition	NOUN	_	Number=Sing	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	lide	lide	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	comme	comme	ADP	_	_	_	_	_	_
+7	celle	celui	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+8	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+9	affranchi	affranchi	PROPN	_	_	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+12	héréditaire	héréditaire	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = alleu-15
+# par = 26
+# sent_id = alleu-15-p26-s1
+# text = En résumé, toutes ces tenures d’affranchis ou de lites, issues de l’ancienne servitude, se rapprochaient beaucoup des tenures serviles et n’avaient avec elles, sauf le nom, aucune différence.
+1	En	en	ADP	_	_	_	_	_	_
+2	résumé	résumé	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	toutes	tout	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+5	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+6	tenures	tenure	NOUN	_	Number=Plur	_	_	_	_
+7	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+8	affranchis	affranchi	NOUN	_	Number=Plur	_	_	_	_
+9	ou	ou	CCONJ	_	_	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	lites	lite	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	issues	issu	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+16	ancienne	ancien	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+17	servitude	servitude	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+20	rapprochaient	rapprocher	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+21	beaucoup	beaucoup	ADV	_	_	_	_	_	_
+22-23	des	_	_	_	_	_	_	_	_
+22	de	de	ADP	_	_	_	_	_	_
+23	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+24	tenures	tenure	NOUN	_	Number=Plur	_	_	_	_
+25	serviles	servil	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+26	et	et	CCONJ	_	_	_	_	_	_
+27	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+28	avaient	avoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+29	avec	avec	ADP	_	_	_	_	_	_
+30	elles	lui	PRON	_	Emph=Yes|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+31	,	,	PUNCT	_	_	_	_	_	_
+32	sauf	sauf	ADP	_	_	_	_	_	_
+33	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+34	nom	nom	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+35	,	,	PUNCT	_	_	_	_	_	_
+36	aucune	aucun	DET	_	Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+37	différence	différence	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+38	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No

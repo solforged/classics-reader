@@ -4,6 +4,36 @@ import type { GlossaryItem } from "../../../scripts/core/glossary";
 
 export const GLOSSARY: readonly GlossaryItem[] = [
   {
+    head: "bonnier",
+    pos: "noun",
+    gloss: "bonnier (Latin bunuarium): a Frankish land measure of the polyptychs, roughly 1.3 hectares",
+  },
+  {
+    head: "marca",
+    pos: "noun",
+    gloss: "marca (Latin): boundary, the limits of an estate or district; for Fustel, not a village community's common land",
+  },
+  {
+    head: "dominicum",
+    pos: "noun",
+    gloss: "dominicum (Latin): the lord's demesne, the part of the estate the owner kept and had worked for himself, as opposed to the tenures",
+  },
+  {
+    head: "vicus",
+    pos: "noun",
+    gloss: "vicus (Latin): village, a group of houses; in Merovingian texts often a settlement within or beside a villa",
+  },
+  {
+    head: "curtis",
+    pos: "noun",
+    gloss: "curtis (Latin): the enclosed court and buildings of an estate, the seat of the villa",
+  },
+  {
+    head: "alodis",
+    pos: "noun",
+    gloss: "alodis (Latin, also alodus): allod, inherited land held in full ownership",
+  },
+  {
     head: "rachimbourg",
     pos: "noun",
     gloss: "rachimburgus (plural rachimburgi): in the Salic and Ripuarian laws, one of the freemen who sat with the count or his deputy in the mallus and declared the law; for Fustel, assessors summoned by the judge, not a sovereign popular jury",
