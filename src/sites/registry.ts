@@ -76,6 +76,7 @@ export const READERS = {
   klyuchevsky: { pack: "rus", shelf: "history" },
   altertum: { pack: "deu", shelf: "scholarship" },
   fustel: { pack: "fra", shelf: "scholarship" },
+  sorel: { pack: "fra", shelf: "scholarship" },
   "russian-radicals": { pack: "rus", shelf: "left" },
   gcr: { pack: "deu", shelf: "conservative-revolution" },
 } as const satisfies Readonly<Record<string, { pack: string; shelf: ShelfId }>>;

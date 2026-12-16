@@ -1,0 +1,1095 @@
+# generator = UDPipe 2, https://lindat.mff.cuni.cz/services/udpipe
+# udpipe_model = french-gsd-ud-2.17-251125
+# udpipe_model_licence = CC BY-NC-SA
+# unit = ruine-note-g
+# par = 1
+# sent_id = ruine-note-g-p1-s1
+# text = Nous assistons depuis quelques années à un grand mouvement pacifique en Europe ;
+1	Nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	assistons	assister	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	depuis	depuis	ADP	_	_	_	_	_	_
+4	quelques	quelque	DET	_	Number=Plur|PronType=Ind	_	_	_	_
+5	années	année	NOUN	_	Number=Plur	_	_	_	_
+6	à	à	ADP	_	_	_	_	_	_
+7	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	grand	grand	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+9	mouvement	mouvement	NOUN	_	Number=Sing	_	_	_	_
+10	pacifique	pacifique	ADJ	_	Number=Sing	_	_	_	_
+11	en	en	ADP	_	_	_	_	_	_
+12	Europe	Europe	PROPN	_	_	_	_	_	_
+13	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-g
+# par = 1
+# sent_id = ruine-note-g-p1-s2
+# text = les gens de lettres font, presque tous, profession d’être partisans de la paix par le droit ;
+1	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	gens	gens	NOUN	_	Number=Plur	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	lettres	lettre	NOUN	_	Number=Plur	_	_	_	_
+5	font	faire	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	presque	presque	ADV	_	_	_	_	_	_
+8	tous	tout	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Ind	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	profession	profession	NOUN	_	Number=Sing	_	_	_	_
+11	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+12	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+13	partisans	partisan	NOUN	_	Number=Plur	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+16	paix	paix	NOUN	_	_	_	_	_	_
+17	par	par	ADP	_	_	_	_	_	_
+18	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+19	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+20	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-g
+# par = 1
+# sent_id = ruine-note-g-p1-s3
+# text = l’interprétation de ce phénomène n’est pas très facile.
+1	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+2	interprétation	interprétation	NOUN	_	Number=Sing	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+5	phénomène	phénomène	NOUN	_	Number=Sing	_	_	_	_
+6	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+7	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+9	très	très	ADV	_	_	_	_	_	_
+10	facile	facile	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ruine-note-g
+# par = 2
+# sent_id = ruine-note-g-p2-s1
+# text = Il faut remarquer, tout d’abord, que l’idée d’un tribunal international, statuant souverainement sur les différends entre les divers pays, est une vieille idée catholique ; aussi le pape avait-il quelque droit de réclamer son droit de prendre part aux conférences de La Haye.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	faut	falloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	remarquer	remarquer	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	tout	tout	ADV	_	_	_	_	_	_
+6	d’	de	ADP	_	ExtPos=ADV	_	_	_	SpaceAfter=No
+7	abord	abord	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	que	que	SCONJ	_	_	_	_	_	_
+10	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+11	idée	idée	NOUN	_	Number=Sing	_	_	_	_
+12	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+13	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+14	tribunal	tribunal	NOUN	_	Number=Sing	_	_	_	_
+15	international	international	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	statuant	statuer	VERB	_	VerbForm=Part	_	_	_	_
+18	souverainement	souverainement	ADV	_	_	_	_	_	_
+19	sur	sur	ADP	_	_	_	_	_	_
+20	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+21	différends	différend	NOUN	_	Number=Plur	_	_	_	_
+22	entre	entre	ADP	_	_	_	_	_	_
+23	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+24	divers	divers	ADJ	_	Gender=Masc	_	_	_	_
+25	pays	pays	NOUN	_	_	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	_	_	_	_	_	_
+27	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+28	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+29	vieille	vieux	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+30	idée	idée	NOUN	_	Number=Sing	_	_	_	_
+31	catholique	catholique	ADJ	_	Number=Sing	_	_	_	_
+32	;	;	PUNCT	_	_	_	_	_	_
+33	aussi	aussi	ADV	_	_	_	_	_	_
+34	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+35	pape	pape	NOUN	_	Number=Sing	_	_	_	_
+36	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+37	-il	lui	PRON	_	Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+38	quelque	quelque	DET	_	Number=Sing|PronType=Ind	_	_	_	_
+39	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+40	de	de	ADP	_	_	_	_	_	_
+41	réclamer	réclamer	VERB	_	VerbForm=Inf	_	_	_	_
+42	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+43	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+44	de	de	ADP	_	_	_	_	_	_
+45	prendre	prendre	VERB	_	VerbForm=Inf	_	_	_	_
+46	part	part	NOUN	_	Number=Sing	_	_	_	_
+47-48	aux	_	_	_	_	_	_	_	_
+47	à	à	ADP	_	_	_	_	_	_
+48	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+49	conférences	conférence	NOUN	_	Number=Plur	_	_	_	_
+50	de	de	ADP	_	_	_	_	_	_
+51	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+52	Haye	Haye	PROPN	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+53	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ruine-note-g
+# par = 3
+# sent_id = ruine-note-g-p3-s1
+# text = On se demande ce qu’auraient fait les promoteurs de la paix par le droit, si le pape, ayant obtenu d’être signataire du traité, avait demandé au tribunal nouvellement institué de juger les querelles qu’il a avec le gouvernement italien !
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+3	demande	demander	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	ce	ce	PRON	_	Gender=Masc|Person=3|PronType=Dem	_	_	_	_
+5	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+6	auraient	avoir	AUX	_	Mood=Cnd|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	fait	faire	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+8	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	promoteurs	promoteur	NOUN	_	Number=Plur	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+12	paix	paix	NOUN	_	_	_	_	_	_
+13	par	par	ADP	_	_	_	_	_	_
+14	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+15	droit	droit	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	si	si	SCONJ	_	_	_	_	_	_
+18	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+19	pape	pape	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	ayant	avoir	AUX	_	VerbForm=Part	_	_	_	_
+22	obtenu	obtenir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+23	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+24	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+25	signataire	signataire	NOUN	_	Number=Sing	_	_	_	_
+26-27	du	_	_	_	_	_	_	_	_
+26	de	de	ADP	_	_	_	_	_	_
+27	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+28	traité	traité	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	_	_	_	_	_	_
+30	avait	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+31	demandé	demander	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+32-33	au	_	_	_	_	_	_	_	_
+32	à	à	ADP	_	_	_	_	_	_
+33	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+34	tribunal	tribunal	NOUN	_	Number=Sing	_	_	_	_
+35	nouvellement	nouvellement	ADV	_	_	_	_	_	_
+36	institué	instituer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+37	de	de	ADP	_	_	_	_	_	_
+38	juger	juger	VERB	_	VerbForm=Inf	_	_	_	_
+39	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+40	querelles	querelle	NOUN	_	Number=Plur	_	_	_	_
+41	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+42	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+43	a	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+44	avec	avec	ADP	_	_	_	_	_	_
+45	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+46	gouvernement	gouvernement	NOUN	_	Number=Sing	_	_	_	_
+47	italien	italien	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+48	!	!	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ruine-note-g
+# par = 4
+# sent_id = ruine-note-g-p4-s1
+# text = Le clergé catholique, habituellement si partisan de la force, a, aujourd’hui, mis tout son espoir dans un jugement international, qui, pense-t-il, ne pourrait être que favorable à la restauration du pape.
+1	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	clergé	clergé	NOUN	_	Number=Sing	_	_	_	_
+3	catholique	catholique	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	habituellement	habituellement	ADV	_	_	_	_	_	_
+6	si	si	ADV	_	_	_	_	_	_
+7	partisan	partisan	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+10	force	force	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	aujourd’hui	aujourd'hui	ADV	_	_	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	mis	mettre	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+17	tout	tout	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+18	son	son	DET	_	Gender=Masc|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+19	espoir	espoir	NOUN	_	Number=Sing	_	_	_	_
+20	dans	dans	ADP	_	_	_	_	_	_
+21	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+22	jugement	jugement	NOUN	_	Number=Sing	_	_	_	_
+23	international	international	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	_	_	_	_	_	_
+25	qui	qui	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	_	_	_	_	_	_
+27	pense	penser	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+28	-t-il	lui	PRON	_	Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	_	_	_	_	_	_
+30	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+31	pourrait	pouvoir	VERB	_	Mood=Cnd|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+32	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+33	que	que	ADV	_	Polarity=Neg	_	_	_	_
+34	favorable	favorable	ADJ	_	Number=Sing	_	_	_	_
+35	à	à	ADP	_	_	_	_	_	_
+36	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+37	restauration	restauration	NOUN	_	Number=Sing	_	_	_	_
+38-39	du	_	_	_	_	_	_	_	_
+38	de	de	ADP	_	_	_	_	_	_
+39	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+40	pape	pape	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+41	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ruine-note-g
+# par = 5
+# sent_id = ruine-note-g-p5-s1
+# text = D’autre part, la Russie, qui fut à la tête de la nouvelle entente pour la paix par le droit, a acquis une autorité particulière dans ces questions, grâce à la manière dont elle applique les traités.
+1	D’	de	ADP	_	_	_	_	_	SpaceAfter=No
+2	autre	autre	ADJ	_	Number=Sing	_	_	_	_
+3	part	part	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+6	Russie	Russie	PROPN	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+9	fut	être	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+10	à	à	ADP	_	_	_	_	_	_
+11	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+12	tête	tête	NOUN	_	Number=Sing	_	_	_	_
+13	de	de	ADP	_	_	_	_	_	_
+14	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+15	nouvelle	nouveau	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+16	entente	entente	NOUN	_	Number=Sing	_	_	_	_
+17	pour	pour	ADP	_	_	_	_	_	_
+18	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+19	paix	paix	NOUN	_	_	_	_	_	_
+20	par	par	ADP	_	_	_	_	_	_
+21	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+22	droit	droit	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+25	acquis	acquérir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+26	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+27	autorité	autorité	NOUN	_	Number=Sing	_	_	_	_
+28	particulière	particulier	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+29	dans	dans	ADP	_	_	_	_	_	_
+30	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+31	questions	question	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	_	_	_	_	_	_
+33	grâce	grâce	NOUN	_	ExtPos=ADP	_	_	_	_
+34	à	à	ADP	_	_	_	_	_	_
+35	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+36	manière	manière	NOUN	_	Number=Sing	_	_	_	_
+37	dont	dont	PRON	_	PronType=Rel	_	_	_	_
+38	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+39	applique	appliquer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+40	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+41	traités	traité	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+42	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-g
+# par = 5
+# sent_id = ruine-note-g-p5-s2
+# text = Ses procédés en Finlande ont montré qu’elle possède la science d’un droit tout à fait inaccessible aux malheureux Occidentaux.
+1	Ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+2	procédés	procédé	NOUN	_	Number=Plur	_	_	_	_
+3	en	en	ADP	_	_	_	_	_	_
+4	Finlande	Finlande	PROPN	_	_	_	_	_	_
+5	ont	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	montré	montrer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+7	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+8	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+9	possède	posséder	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	science	science	NOUN	_	Number=Sing	_	_	_	_
+12	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+13	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+14	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+15	tout	tout	ADV	_	ExtPos=ADV	_	_	_	_
+16	à	à	ADP	_	_	_	_	_	_
+17	fait	fait	NOUN	_	Number=Sing	_	_	_	_
+18	inaccessible	inaccessible	ADJ	_	Number=Sing	_	_	_	_
+19-20	aux	_	_	_	_	_	_	_	_
+19	à	à	ADP	_	_	_	_	_	_
+20	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+21	malheureux	malheureux	NOUN	_	Gender=Masc	_	_	_	_
+22	Occidentaux	occidental	ADJ	_	Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-g
+# par = 5
+# sent_id = ruine-note-g-p5-s3
+# text = Aussi, pouvons-nous être assurés qu’elle poursuit, elle aussi, une fin tout à fait désintéressée et civilisatrice, en se faisant le champion de l’arbitrage international.
+1	Aussi	aussi	ADV	_	_	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	pouvons-nous	pouvons-noure	VERB	_	Mood=Imp|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+5	assurés	assurer	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+6	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+7	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+8	poursuit	poursuivre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+11	aussi	aussi	ADV	_	_	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	fin	fin	NOUN	_	Number=Sing	_	_	_	_
+15	tout	tout	ADV	_	ExtPos=ADV	_	_	_	_
+16	à	à	ADP	_	_	_	_	_	_
+17	fait	fait	NOUN	_	Number=Sing	_	_	_	_
+18	désintéressée	désintéressé	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+19	et	et	CCONJ	_	_	_	_	_	_
+20	civilisatrice	civilisatrice	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	en	en	ADP	_	_	_	_	_	_
+23	se	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+24	faisant	faire	VERB	_	VerbForm=Part	_	_	_	_
+25	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+26	champion	champion	NOUN	_	Number=Sing	_	_	_	_
+27	de	de	ADP	_	_	_	_	_	_
+28	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+29	arbitrage	arbitrage	NOUN	_	Number=Sing	_	_	_	_
+30	international	international	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+31	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ruine-note-g
+# par = 6
+# sent_id = ruine-note-g-p6-s1
+# text = Enfin, à peine le traité de La Haye était-il accepté que les grandes puissances se livraient à un brigandage, qui rappelle celui des conquistadores du XVIe siècle, aux dépens de la Chine ; là encore, la Russie donnait des preuves non équivoques de sa manière superlativement civilisatrice de comprendre le droit ;
+1	Enfin	enfin	ADV	_	_	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	à	à	ADP	_	ExtPos=ADV	_	_	_	_
+4	peine	peine	NOUN	_	Number=Sing	_	_	_	_
+5	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	traité	traité	NOUN	_	Number=Sing	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	Haye	Haye	PROPN	_	Gender=Fem|Number=Sing	_	_	_	_
+10	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+11	-il	lui	PRON	_	Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+12	accepté	accepter	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+13	que	que	SCONJ	_	_	_	_	_	_
+14	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+15	grandes	grand	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+16	puissances	puissance	NOUN	_	Number=Plur	_	_	_	_
+17	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+18	livraient	livrer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+19	à	à	ADP	_	_	_	_	_	_
+20	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+21	brigandage	brigandage	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+24	rappelle	rappeler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+25	celui	celui	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+26-27	des	_	_	_	_	_	_	_	_
+26	de	de	ADP	_	_	_	_	_	_
+27	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+28	conquistadores	conquistadore	NOUN	_	Number=Plur	_	_	_	_
+29-30	du	_	_	_	_	_	_	_	_
+29	de	de	ADP	_	_	_	_	_	_
+30	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+31	XVIe	XVIe	ADJ	_	Gender=Masc|Number=Sing|NumType=Ord	_	_	_	_
+32	siècle	siècle	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+33	,	,	PUNCT	_	_	_	_	_	_
+34-35	aux	_	_	_	_	_	_	_	_
+34	à	à	ADP	_	_	_	_	_	_
+35	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+36	dépens	dépens	NOUN	_	Number=Plur	_	_	_	_
+37	de	de	ADP	_	_	_	_	_	_
+38	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+39	Chine	Chine	PROPN	_	Gender=Fem|Number=Sing	_	_	_	_
+40	;	;	PUNCT	_	_	_	_	_	_
+41	là	là	ADV	_	_	_	_	_	_
+42	encore	encore	ADV	_	_	_	_	_	SpaceAfter=No
+43	,	,	PUNCT	_	_	_	_	_	_
+44	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+45	Russie	Russie	PROPN	_	Gender=Fem|Number=Sing	_	_	_	_
+46	donnait	donner	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+47-48	des	_	_	_	_	_	_	_	_
+47	de	de	ADP	_	_	_	_	_	_
+48	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+49	preuves	preuve	NOUN	_	Number=Plur	_	_	_	_
+50	non	non	ADV	_	Polarity=Neg	_	_	_	_
+51	équivoques	équivoque	ADJ	_	Number=Plur	_	_	_	_
+52	de	de	ADP	_	_	_	_	_	_
+53	sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+54	manière	manière	NOUN	_	Number=Sing	_	_	_	_
+55	superlativement	superlativement	ADV	_	_	_	_	_	_
+56	civilisatrice	civilisatrice	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+57	de	de	ADP	_	_	_	_	_	_
+58	comprendre	comprendre	VERB	_	VerbForm=Inf	_	_	_	_
+59	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+60	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+61	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-g
+# par = 6
+# sent_id = ruine-note-g-p6-s2
+# text = les missionnaires catholiques se distinguaient aussi dans ces opérations ; personne ne songeait à recourir à un arbitrage pour régler le différend.
+1	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	missionnaires	missionnaire	NOUN	_	Number=Plur	_	_	_	_
+3	catholiques	catholique	ADJ	_	Number=Plur	_	_	_	_
+4	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+5	distinguaient	distinguer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+6	aussi	aussi	ADV	_	_	_	_	_	_
+7	dans	dans	ADP	_	_	_	_	_	_
+8	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+9	opérations	opération	NOUN	_	Number=Plur	_	_	_	_
+10	;	;	PUNCT	_	_	_	_	_	_
+11	personne	personne	PRON	_	Gender=Masc|Number=Sing|PronType=Neg	_	_	_	_
+12	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+13	songeait	songer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+14	à	à	ADP	_	_	_	_	_	_
+15	recourir	recourir	VERB	_	VerbForm=Inf	_	_	_	_
+16	à	à	ADP	_	_	_	_	_	_
+17	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+18	arbitrage	arbitrage	NOUN	_	Number=Sing	_	_	_	_
+19	pour	pour	ADP	_	_	_	_	_	_
+20	régler	régler	VERB	_	VerbForm=Inf	_	_	_	_
+21	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+22	différend	différend	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ruine-note-g
+# par = 7
+# sent_id = ruine-note-g-p7-s1
+# text = Pourquoi donc tant d’hypocrisie ?
+1	Pourquoi	pourquoi	ADV	_	PronType=Int	_	_	_	_
+2	donc	donc	ADV	_	_	_	_	_	_
+3	tant	tant	ADV	_	ExtPos=PRON	_	_	_	_
+4	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+5	hypocrisie	hypocrisie	NOUN	_	Number=Sing	_	_	_	_
+6	?	?	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ruine-note-g
+# par = 8
+# sent_id = ruine-note-g-p8-s1
+# text = Le but poursuivi par les Moscovites est assez facile à comprendre ; ils ont cru que le régime gladstonien avait tellement abruti les Anglais que ceux-ci accepteraient, sans trop se faire prier, un tribunal composé de manière à condamner toujours la perfide Albion, au nom des éternels principes de la morale et à ne jamais inquiéter la sainte Russie.
+1	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	but	but	NOUN	_	Number=Sing	_	_	_	_
+3	poursuivi	poursuivre	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+4	par	par	ADP	_	_	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	Moscovites	Moscovites	PROPN	_	Number=Plur	_	_	_	_
+7	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	assez	assez	ADV	_	_	_	_	_	_
+9	facile	facile	ADJ	_	Number=Sing	_	_	_	_
+10	à	à	ADP	_	_	_	_	_	_
+11	comprendre	comprendre	VERB	_	VerbForm=Inf	_	_	_	_
+12	;	;	PUNCT	_	_	_	_	_	_
+13	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+14	ont	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	cru	croire	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+16	que	que	SCONJ	_	_	_	_	_	_
+17	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+18	régime	régime	NOUN	_	Number=Sing	_	_	_	_
+19	gladstonien	gladstonien	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+20	avait	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+21	tellement	tellement	ADV	_	_	_	_	_	_
+22	abruti	abrutir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+23	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+24	Anglais	anglais	NOUN	_	Number=Plur	_	_	_	_
+25	que	que	SCONJ	_	_	_	_	_	_
+26	ceux-ci	celui-ci	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Dem	_	_	_	_
+27	accepteraient	accepter	VERB	_	Mood=Cnd|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	_	_	_	_	_	_
+29	sans	sans	ADP	_	_	_	_	_	_
+30	trop	trop	ADV	_	_	_	_	_	_
+31	se	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+32	faire	faire	AUX	_	VerbForm=Inf	_	_	_	_
+33	prier	prier	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+34	,	,	PUNCT	_	_	_	_	_	_
+35	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+36	tribunal	tribunal	NOUN	_	Number=Sing	_	_	_	_
+37	composé	composer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+38	de	de	ADP	_	_	_	_	_	_
+39	manière	manière	NOUN	_	Number=Sing	_	_	_	_
+40	à	à	ADP	_	_	_	_	_	_
+41	condamner	condamner	VERB	_	VerbForm=Inf	_	_	_	_
+42	toujours	toujours	ADV	_	_	_	_	_	_
+43	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+44	perfide	perfide	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+45	Albion	Albion	PROPN	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+46	,	,	PUNCT	_	_	_	_	_	_
+47-48	au	_	_	_	_	_	_	_	_
+47	à	à	ADP	_	_	_	_	_	_
+48	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+49	nom	nom	NOUN	_	Number=Sing	_	_	_	_
+50-51	des	_	_	_	_	_	_	_	_
+50	de	de	ADP	_	_	_	_	_	_
+51	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+52	éternels	éternel	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+53	principes	principe	NOUN	_	Number=Plur	_	_	_	_
+54	de	de	ADP	_	_	_	_	_	_
+55	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+56	morale	morale	NOUN	_	Number=Sing	_	_	_	_
+57	et	et	CCONJ	_	_	_	_	_	_
+58	à	à	ADP	_	_	_	_	_	_
+59	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+60	jamais	jamais	ADV	_	Polarity=Neg	_	_	_	_
+61	inquiéter	inquiéter	VERB	_	VerbForm=Inf	_	_	_	_
+62	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+63	sainte	saint	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+64	Russie	Russie	PROPN	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+65	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-g
+# par = 8
+# sent_id = ruine-note-g-p8-s2
+# text = On avait vu l’opinion publique anglaise se montrer si folle, que cette supposition n’était pas trop absurde ; mais le czar avait compté sans l’Allemagne.
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	avait	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	vu	voir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+4	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+5	opinion	opinion	NOUN	_	Number=Sing	_	_	_	_
+6	publique	public	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+7	anglaise	anglais	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+8	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+9	montrer	montrer	VERB	_	VerbForm=Inf	_	_	_	_
+10	si	si	ADV	_	_	_	_	_	_
+11	folle	fou	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	que	que	SCONJ	_	_	_	_	_	_
+14	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+15	supposition	supposition	NOUN	_	Number=Sing	_	_	_	_
+16	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+17	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+18	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+19	trop	trop	ADV	_	_	_	_	_	_
+20	absurde	absurde	ADJ	_	Number=Sing	_	_	_	_
+21	;	;	PUNCT	_	_	_	_	_	_
+22	mais	mais	CCONJ	_	_	_	_	_	_
+23	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+24	czar	czar	NOUN	_	Number=Sing	_	_	_	_
+25	avait	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+26	compté	compter	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+27	sans	sans	ADP	_	_	_	_	_	_
+28	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+29	Allemagne	Allemagne	PROPN	_	Number=Sing	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-g
+# par = 8
+# sent_id = ruine-note-g-p8-s3
+# text = On avait tant de fois célébré en Europe les idées de Tolstoï, que le gouvernement russe pouvait croire le moment favorable pour tâter le terrain.
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	avait	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+3	tant	tant	ADV	_	ExtPos=PRON	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	fois	fois	NOUN	_	_	_	_	_	_
+6	célébré	célébrer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+7	en	en	ADP	_	_	_	_	_	_
+8	Europe	Europe	PROPN	_	_	_	_	_	_
+9	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	idées	idée	NOUN	_	Number=Plur	_	_	_	_
+11	de	de	ADP	_	_	_	_	_	_
+12	Tolstoï	Tolstoï	PROPN	_	_	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	que	que	SCONJ	_	_	_	_	_	_
+15	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+16	gouvernement	gouvernement	NOUN	_	Number=Sing	_	_	_	_
+17	russe	russe	ADJ	_	Number=Sing	_	_	_	_
+18	pouvait	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+19	croire	croire	VERB	_	VerbForm=Inf	_	_	_	_
+20	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+21	moment	moment	NOUN	_	Number=Sing	_	_	_	_
+22	favorable	favorable	ADJ	_	Number=Sing	_	_	_	_
+23	pour	pour	ADP	_	_	_	_	_	_
+24	tâter	tâter	VERB	_	VerbForm=Inf	_	_	_	_
+25	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+26	terrain	terrain	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ruine-note-g
+# par = 9
+# sent_id = ruine-note-g-p9-s1
+# text = En Angleterre, le mouvement pacifique est lié étroitement à la continuelle décadence intellectuelle qui frappe ce pays et à la disparition de l’idée civique.
+1	En	en	ADP	_	_	_	_	_	_
+2	Angleterre	Angleterre	PROPN	_	_	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	mouvement	mouvement	NOUN	_	Number=Sing	_	_	_	_
+6	pacifique	pacifique	ADJ	_	Number=Sing	_	_	_	_
+7	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	lié	lier	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+9	étroitement	étroitement	ADV	_	_	_	_	_	_
+10	à	à	ADP	_	_	_	_	_	_
+11	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+12	continuelle	continuel	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+13	décadence	décadence	NOUN	_	Number=Sing	_	_	_	_
+14	intellectuelle	intellectuel	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+15	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+16	frappe	frapper	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+18	pays	pays	NOUN	_	_	_	_	_	_
+19	et	et	CCONJ	_	_	_	_	_	_
+20	à	à	ADP	_	_	_	_	_	_
+21	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+22	disparition	disparition	NOUN	_	Number=Sing	_	_	_	_
+23	de	de	ADP	_	_	_	_	_	_
+24	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+25	idée	idée	NOUN	_	Number=Sing	_	_	_	_
+26	civique	civique	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-g
+# par = 9
+# sent_id = ruine-note-g-p9-s2
+# text = En Italie, il y a un vrai fanatisme pacifique ;
+1	En	en	ADP	_	_	_	_	_	_
+2	Italie	Italie	PROPN	_	_	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+5	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+6	a	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	vrai	vrai	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+9	fanatisme	fanatisme	NOUN	_	Number=Sing	_	_	_	_
+10	pacifique	pacifique	ADJ	_	Number=Sing	_	_	_	_
+11	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-g
+# par = 9
+# sent_id = ruine-note-g-p9-s3
+# text = je l’attribue aux causes qui font de l’Italie un pays si arriéré économiquement.
+1	je	moi	PRON	_	Case=Nom|Emph=No|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+2	l’	lui	PRON	_	Case=Acc|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+3	attribue	attribuer	VERB	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+4-5	aux	_	_	_	_	_	_	_	_
+4	à	à	ADP	_	_	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	causes	cause	NOUN	_	Number=Plur	_	_	_	_
+7	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+8	font	faire	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+11	Italie	Italie	PROPN	_	Number=Sing	_	_	_	_
+12	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	pays	pays	NOUN	_	_	_	_	_	_
+14	si	si	ADV	_	_	_	_	_	_
+15	arriéré	arriéré	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+16	économiquement	économiquement	ADV	_	_	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ruine-note-g
+# par = 10
+# sent_id = ruine-note-g-p10-s1
+# text = En France, la propagande pacifique n’a pas de grandes conséquences pratiques ;
+1	En	en	ADP	_	_	_	_	_	_
+2	France	France	PROPN	_	_	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	propagande	propagande	NOUN	_	Number=Sing	_	_	_	_
+6	pacifique	pacifique	ADJ	_	Number=Sing	_	_	_	_
+7	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+8	a	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+10	de	un	DET	_	Definite=Ind|Number=Plur|PronType=Art	_	_	_	_
+11	grandes	grand	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+12	conséquences	conséquence	NOUN	_	Number=Plur	_	_	_	_
+13	pratiques	pratique	ADJ	_	Number=Plur	_	_	_	_
+14	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-g
+# par = 10
+# sent_id = ruine-note-g-p10-s2
+# text = les partisans de la paix par le droit sont les premiers à accepter les conquêtes de Madagascar et de la Tunisie, dans lesquelles le gouvernement français montra, comme on le sait, un si profond respect des règles élémentaires de la justice !
+1	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	partisans	partisan	NOUN	_	Number=Plur	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	paix	paix	NOUN	_	_	_	_	_	_
+6	par	par	ADP	_	_	_	_	_	_
+7	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+9	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	premiers	premier	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+12	à	à	ADP	_	_	_	_	_	_
+13	accepter	accepter	VERB	_	VerbForm=Inf	_	_	_	_
+14	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+15	conquêtes	conquête	NOUN	_	Number=Plur	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	Madagascar	Madagascar	PROPN	_	_	_	_	_	_
+18	et	et	CCONJ	_	_	_	_	_	_
+19	de	de	ADP	_	_	_	_	_	_
+20	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+21	Tunisie	Tunisie	PROPN	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	dans	dans	ADP	_	_	_	_	_	_
+24	lesquelles	lequel	PRON	_	Gender=Fem|Number=Plur|PronType=Rel	_	_	_	_
+25	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+26	gouvernement	gouvernement	NOUN	_	Number=Sing	_	_	_	_
+27	français	français	ADJ	_	Gender=Masc	_	_	_	_
+28	montra	montrer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	_	_	_	_	_	_
+30	comme	comme	SCONJ	_	_	_	_	_	_
+31	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+32	le	lui	PRON	_	Case=Acc|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+33	sait	savoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+34	,	,	PUNCT	_	_	_	_	_	_
+35	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+36	si	si	ADV	_	_	_	_	_	_
+37	profond	profond	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+38	respect	respect	NOUN	_	Number=Sing	_	_	_	_
+39-40	des	_	_	_	_	_	_	_	_
+39	de	de	ADP	_	_	_	_	_	_
+40	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+41	règles	règle	NOUN	_	Number=Plur	_	_	_	_
+42	élémentaires	élémentaire	ADJ	_	Number=Plur	_	_	_	_
+43	de	de	ADP	_	_	_	_	_	_
+44	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+45	justice	justice	NOUN	_	Number=Sing	_	_	_	_
+46	!	!	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ruine-note-g
+# par = 11
+# sent_id = ruine-note-g-p11-s1
+# text = Ils ne songent à appliquer les grands principes qu’à l’Angleterre qui a dérangé les opérations vertueuses que combinait le président Krüger avec des hommes d’affaires allemands et français.
+1	Ils	eux	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+3	songent	songer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	à	à	ADP	_	_	_	_	_	_
+5	appliquer	appliquer	VERB	_	VerbForm=Inf	_	_	_	_
+6	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	grands	grand	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+8	principes	principe	NOUN	_	Number=Plur	_	_	_	_
+9	qu’	que	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+10	à	à	ADP	_	_	_	_	_	_
+11	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+12	Angleterre	Angleterre	PROPN	_	Number=Sing	_	_	_	_
+13	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+14	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	dérangé	déranger	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+16	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+17	opérations	opération	NOUN	_	Number=Plur	_	_	_	_
+18	vertueuses	vertueux	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+19	que	que	PRON	_	PronType=Rel	_	_	_	_
+20	combinait	combiner	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+21	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+22	président	président	NOUN	_	Number=Sing	_	_	_	_
+23	Krüger	Krüger	PROPN	_	_	_	_	_	_
+24	avec	avec	ADP	_	_	_	_	_	_
+25-26	des	_	_	_	_	_	_	_	_
+25	de	de	ADP	_	ExtPos=DET	_	_	_	_
+26	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+27	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+28	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+29	affaires	affaire	NOUN	_	Number=Plur	_	_	_	_
+30	allemands	allemand	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+31	et	et	CCONJ	_	_	_	_	_	_
+32	français	français	ADJ	_	Gender=Masc	_	_	_	SpaceAfter=No
+33	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ruine-note-g
+# par = 12
+# sent_id = ruine-note-g-p12-s1
+# text = Les protestations de nos pacifistes appartiennent à la catégorie de ce que les socialistes appelaient, il y a dix ans, les manifestations de l’hypocrisie bourgeoise.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	protestations	protestation	NOUN	_	Number=Plur	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	nos	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	_
+5	pacifistes	pacifiste	NOUN	_	Number=Plur	_	_	_	_
+6	appartiennent	appartenir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	à	à	ADP	_	_	_	_	_	_
+8	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	catégorie	catégorie	NOUN	_	Number=Sing	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	ce	ce	PRON	_	Gender=Masc|Person=3|PronType=Dem	_	_	_	_
+12	que	que	PRON	_	PronType=Rel	_	_	_	_
+13	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+14	socialistes	socialiste	NOUN	_	Number=Plur	_	_	_	_
+15	appelaient	appeler	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	il	lui	PRON	_	Case=Nom|Emph=No|ExtPos=ADP|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+18	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+19	a	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+20	dix	dix	NUM	_	_	_	_	_	_
+21	ans	an	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+24	manifestations	manifestation	NOUN	_	Number=Plur	_	_	_	_
+25	de	de	ADP	_	_	_	_	_	_
+26	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+27	hypocrisie	hypocrisie	NOUN	_	Number=Sing	_	_	_	_
+28	bourgeoise	bourgeois	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+29	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-g
+# par = 12
+# sent_id = ruine-note-g-p12-s2
+# text = Elles ne gênent, en aucune façon, nos ministres, qui n’ont même pas besoin de se défendre ; à quoi servent-elles donc ?
+1	Elles	eux	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+3	gênent	gêner	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	en	en	ADP	_	_	_	_	_	_
+6	aucune	aucun	DET	_	Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+7	façon	façon	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	nos	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	_
+10	ministres	ministre	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+13	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+14	ont	avoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	même	même	ADV	_	_	_	_	_	_
+16	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+17	besoin	besoin	NOUN	_	Number=Sing	_	_	_	_
+18	de	de	ADP	_	_	_	_	_	_
+19	se	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+20	défendre	défendre	VERB	_	VerbForm=Inf	_	_	_	_
+21	;	;	PUNCT	_	_	_	_	_	_
+22	à	à	ADP	_	_	_	_	_	_
+23	quoi	quoi	PRON	_	PronType=Int	_	_	_	_
+24	servent	servir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+25	-elles	eux	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+26	donc	donc	ADV	_	_	_	_	_	_
+27	?	?	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-g
+# par = 12
+# sent_id = ruine-note-g-p12-s3
+# text = De tout temps, l’Eglise a eu d’excellents serviteurs qui, la mort dans l’âme, la servent avec le plus grand dévouement et, tout en se lamentant sur les abus de Rome, s’appliquent à empêcher toute révolte.
+1	De	de	ADP	_	_	_	_	_	_
+2	tout	tout	DET	_	Gender=Masc|Number=Sing|PronType=Ind	_	_	_	_
+3	temps	temps	NOUN	_	_	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+6	Eglise	église	NOUN	_	Number=Sing	_	_	_	_
+7	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	eu	avoir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+9	d’	un	DET	_	Definite=Ind|Number=Plur|PronType=Art	_	_	_	SpaceAfter=No
+10	excellents	excellent	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+11	serviteurs	serviteur	NOUN	_	Number=Plur	_	_	_	_
+12	qui	qui	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+15	mort	mort	NOUN	_	Number=Sing	_	_	_	_
+16	dans	dans	ADP	_	_	_	_	_	_
+17	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+18	âme	âme	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	la	lui	PRON	_	Case=Acc|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+21	servent	servir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+22	avec	avec	ADP	_	_	_	_	_	_
+23	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+24	plus	plus	ADV	_	_	_	_	_	_
+25	grand	grand	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+26	dévouement	dévouement	NOUN	_	Number=Sing	_	_	_	_
+27	et	et	CCONJ	_	_	_	_	_	SpaceAfter=No
+28	,	,	PUNCT	_	_	_	_	_	_
+29	tout	tout	ADV	_	_	_	_	_	_
+30	en	en	ADP	_	_	_	_	_	_
+31	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+32	lamentant	lamenter	VERB	_	VerbForm=Part	_	_	_	_
+33	sur	sur	ADP	_	_	_	_	_	_
+34	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+35	abus	abus	NOUN	_	_	_	_	_	_
+36	de	de	ADP	_	_	_	_	_	_
+37	Rome	Rome	PROPN	_	_	_	_	_	SpaceAfter=No
+38	,	,	PUNCT	_	_	_	_	_	_
+39	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+40	appliquent	appliquer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+41	à	à	ADP	_	_	_	_	_	_
+42	empêcher	empêcher	VERB	_	VerbForm=Inf	_	_	_	_
+43	toute	tout	DET	_	Gender=Fem|Number=Sing|PronType=Ind	_	_	_	_
+44	révolte	révolte	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+45	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-g
+# par = 12
+# sent_id = ruine-note-g-p12-s4
+# text = Les pacifistes français jouent ce rôle ;
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	pacifistes	pacifiste	NOUN	_	Number=Plur	_	_	_	_
+3	français	français	ADJ	_	Gender=Masc	_	_	_	_
+4	jouent	jouer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+6	rôle	rôle	NOUN	_	Number=Sing	_	_	_	_
+7	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-g
+# par = 12
+# sent_id = ruine-note-g-p12-s5
+# text = la bourgeoisie ne se contente pas de les laisser tranquilles ;
+1	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	bourgeoisie	bourgeoisie	NOUN	_	Number=Sing	_	_	_	_
+3	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+4	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+5	contente	contenter	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+9	laisser	laisser	VERB	_	VerbForm=Inf	_	_	_	_
+10	tranquilles	tranquille	ADJ	_	Number=Plur	_	_	_	_
+11	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-g
+# par = 12
+# sent_id = ruine-note-g-p12-s6
+# text = elle les bénit et, au besoin, leur accorde quelques honneurs ;
+1	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+3	bénit	bénir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	et	et	CCONJ	_	_	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6-7	au	_	_	_	_	_	_	_	_
+6	à	à	ADP	_	_	_	_	_	_
+7	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	besoin	besoin	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	leur	eux	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+11	accorde	accorder	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	quelques	quelque	DET	_	Number=Plur|PronType=Ind	_	_	_	_
+13	honneurs	honneur	NOUN	_	Number=Plur	_	_	_	_
+14	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-g
+# par = 12
+# sent_id = ruine-note-g-p12-s7
+# text = elle sait bien qu’ils sont des auxiliaires excellents pour endormir le prolétariat.
+1	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	sait	savoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	bien	bien	ADV	_	_	_	_	_	_
+4	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+5	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+6	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7-8	des	_	_	_	_	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	auxiliaires	auxiliaire	NOUN	_	Number=Plur	_	_	_	_
+10	excellents	excellent	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+11	pour	pour	ADP	_	_	_	_	_	_
+12	endormir	endormir	VERB	_	VerbForm=Inf	_	_	_	_
+13	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+14	prolétariat	prolétariat	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-g
+# par = 12
+# sent_id = ruine-note-g-p12-s8
+# text = S’ils devenaient jamais dangereux, elle saurait bien les mettre à la raison.
+1	S’	si	SCONJ	_	_	_	_	_	SpaceAfter=No
+2	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+3	devenaient	devenir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	jamais	jamais	ADV	_	Polarity=Neg	_	_	_	_
+5	dangereux	dangereux	ADJ	_	Gender=Masc	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+8	saurait	savoir	VERB	_	Mood=Cnd|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	bien	bien	ADV	_	_	_	_	_	_
+10	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+11	mettre	mettre	VERB	_	VerbForm=Inf	_	_	_	_
+12	à	à	ADP	_	_	_	_	_	_
+13	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	raison	raison	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-g
+# par = 12
+# sent_id = ruine-note-g-p12-s9
+# text = Quand ils ont voulu marcher avec les révolutionnaires et les démocrates dans l’affaire Dreyfus, on leur a brutalement signifié que la bourgeoisie n’entendait pas être servie de cette manière.
+1	Quand	quand	SCONJ	_	_	_	_	_	_
+2	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+3	ont	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	voulu	vouloir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+5	marcher	marcher	VERB	_	VerbForm=Inf	_	_	_	_
+6	avec	avec	ADP	_	_	_	_	_	_
+7	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+8	révolutionnaires	révolutionnaire	NOUN	_	Number=Plur	_	_	_	_
+9	et	et	CCONJ	_	_	_	_	_	_
+10	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	démocrates	démocrate	NOUN	_	Number=Plur	_	_	_	_
+12	dans	dans	ADP	_	_	_	_	_	_
+13	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+14	affaire	affaire	NOUN	_	Number=Sing	_	_	_	_
+15	Dreyfus	Dreyfus	PROPN	_	_	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+18	leur	eux	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+19	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+20	brutalement	brutalement	ADV	_	_	_	_	_	_
+21	signifié	signifier	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+22	que	que	SCONJ	_	_	_	_	_	_
+23	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+24	bourgeoisie	bourgeoisie	NOUN	_	Number=Sing	_	_	_	_
+25	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+26	entendait	entendre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+27	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+28	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+29	servie	servir	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+30	de	de	ADP	_	_	_	_	_	_
+31	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+32	manière	manière	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+33	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ruine-note-g
+# par = 13
+# sent_id = ruine-note-g-p13-s1
+# text = Je crois qu’ils ont compris et qu’ils se contenteront désormais d’adresser des objurgations à la Justice éternelle contre les maux de la guerre.
+1	Je	moi	PRON	_	Case=Nom|Emph=No|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+2	crois	croire	VERB	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+4	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+5	ont	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	compris	comprendre	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+7	et	et	CCONJ	_	_	_	_	_	_
+8	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+9	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+10	se	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+11	contenteront	contenter	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Fut|VerbForm=Fin	_	_	_	_
+12	désormais	désormais	ADV	_	_	_	_	_	_
+13	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+14	adresser	adresser	VERB	_	VerbForm=Inf	_	_	_	_
+15-16	des	_	_	_	_	_	_	_	_
+15	de	de	ADP	_	ExtPos=DET	_	_	_	_
+16	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+17	objurgations	objurgation	NOUN	_	Number=Plur	_	_	_	_
+18	à	à	ADP	_	_	_	_	_	_
+19	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+20	Justice	justice	NOUN	_	Number=Sing	_	_	_	_
+21	éternelle	éternel	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+22	contre	contre	ADP	_	_	_	_	_	_
+23	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+24	maux	mal	NOUN	_	Number=Plur	_	_	_	_
+25	de	de	ADP	_	_	_	_	_	_
+26	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+27	guerre	guerre	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+28	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-g
+# par = 13
+# sent_id = ruine-note-g-p13-s2
+# text = Si des nations étrangères, arrivées à un haut degré de décrépitude politique, écoutent nos pacifistes, ce sera tant mieux pour notre bourgeoisie qui veut rester conquérante.
+1	Si	si	SCONJ	_	_	_	_	_	_
+2-3	des	_	_	_	_	_	_	_	_
+2	de	de	ADP	_	_	_	_	_	_
+3	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+4	nations	nation	NOUN	_	Number=Plur	_	_	_	_
+5	étrangères	étranger	ADJ	_	Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	arrivées	arriver	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+8	à	à	ADP	_	_	_	_	_	_
+9	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	haut	haut	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+11	degré	degré	NOUN	_	Number=Sing	_	_	_	_
+12	de	de	ADP	_	_	_	_	_	_
+13	décrépitude	décrépitude	NOUN	_	Number=Sing	_	_	_	_
+14	politique	politique	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	écoutent	écouter	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	nos	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	_
+18	pacifistes	pacifiste	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	ce	ce	PRON	_	Gender=Masc|Person=3|PronType=Dem	_	_	_	_
+21	sera	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin	_	_	_	_
+22	tant	tant	ADV	_	_	_	_	_	_
+23	mieux	mieux	ADV	_	_	_	_	_	_
+24	pour	pour	ADP	_	_	_	_	_	_
+25	notre	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	_
+26	bourgeoisie	bourgeoisie	NOUN	_	Number=Sing	_	_	_	_
+27	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+28	veut	vouloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+29	rester	rester	VERB	_	VerbForm=Inf	_	_	_	_
+30	conquérante	conquérant	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+31	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-g
+# par = 13
+# sent_id = ruine-note-g-p13-s3
+# text = La paix par le droit pourrait être un excellent article d’exportation.
+1	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	paix	paix	NOUN	_	_	_	_	_	_
+3	par	par	ADP	_	_	_	_	_	_
+4	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+6	pourrait	pouvoir	VERB	_	Mood=Cnd|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+8	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	excellent	excellent	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+10	article	article	NOUN	_	Number=Sing	_	_	_	_
+11	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+12	exportation	exportation	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No

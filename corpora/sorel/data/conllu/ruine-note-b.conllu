@@ -1,0 +1,1420 @@
+# generator = UDPipe 2, https://lindat.mff.cuni.cz/services/udpipe
+# udpipe_model = french-gsd-ud-2.17-251125
+# udpipe_model_licence = CC BY-NC-SA
+# unit = ruine-note-b
+# par = 1
+# sent_id = ruine-note-b-p1-s1
+# text = Il est évidemment très difficile de pouvoir prouver que les mœurs d’un pays ne subissent aucun changement durant un siècle ; aussi ai-je atténué un peu ce que j’avais dit dans la première édition.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	évidemment	évidemment	ADV	_	_	_	_	_	_
+4	très	très	ADV	_	_	_	_	_	_
+5	difficile	difficile	ADJ	_	Number=Sing	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	pouvoir	pouvoir	VERB	_	VerbForm=Inf	_	_	_	_
+8	prouver	prouver	VERB	_	VerbForm=Inf	_	_	_	_
+9	que	que	SCONJ	_	_	_	_	_	_
+10	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	mœurs	mœur	NOUN	_	Number=Plur	_	_	_	_
+12	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+13	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+14	pays	pays	NOUN	_	_	_	_	_	_
+15	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+16	subissent	subir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	aucun	aucun	DET	_	Gender=Masc|Number=Sing|PronType=Neg	_	_	_	_
+18	changement	changement	NOUN	_	Number=Sing	_	_	_	_
+19	durant	durant	ADP	_	_	_	_	_	_
+20	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+21	siècle	siècle	NOUN	_	Number=Sing	_	_	_	_
+22	;	;	PUNCT	_	_	_	_	_	_
+23	aussi	aussi	ADV	_	_	_	_	_	_
+24	ai	avoir	AUX	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+25	-je	moi	PRON	_	Case=Nom|Emph=No|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+26	atténué	atténuer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+27	un	un	DET	_	Definite=Ind|ExtPos=ADV|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+28	peu	peu	NOUN	_	_	_	_	_	_
+29	ce	ce	PRON	_	Gender=Masc|Person=3|PronType=Dem	_	_	_	_
+30	que	que	PRON	_	PronType=Rel	_	_	_	_
+31	j’	moi	PRON	_	Case=Nom|Emph=No|Number=Sing|Person=1|PronType=Prs	_	_	_	SpaceAfter=No
+32	avais	avoir	AUX	_	Mood=Ind|Number=Sing|Person=1|Tense=Imp|VerbForm=Fin	_	_	_	_
+33	dit	dire	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+34	dans	dans	ADP	_	_	_	_	_	_
+35	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+36	première	premier	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+37	édition	édition	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+38	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ruine-note-b
+# par = 2
+# sent_id = ruine-note-b-p2-s1
+# text = En général, les documents qui nous permettent de suivre l’histoire des mœurs sont bien vagues ;
+1	En	en	ADP	_	ExtPos=ADV	_	_	_	_
+2	général	général	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	documents	document	NOUN	_	Number=Plur	_	_	_	_
+6	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+7	nous	nous	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+8	permettent	permettre	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	suivre	suivre	VERB	_	VerbForm=Inf	_	_	_	_
+11	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+12	histoire	histoire	NOUN	_	Number=Sing	_	_	_	_
+13-14	des	_	_	_	_	_	_	_	_
+13	de	de	ADP	_	_	_	_	_	_
+14	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+15	mœurs	mœur	NOUN	_	Number=Plur	_	_	_	_
+16	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	bien	bien	ADV	_	_	_	_	_	_
+18	vagues	vague	ADJ	_	Number=Plur	_	_	_	_
+19	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-b
+# par = 2
+# sent_id = ruine-note-b-p2-s2
+# text = les satiristes ne nous renseignent que sur quelques scandales de la haute société ; la collection de la Vie parisienne ne doit pas être considérée comme un document d’une haute portée pour connaître la France contemporaine ;
+1	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	satiristes	satiriste	NOUN	_	Number=Plur	_	_	_	_
+3	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+4	nous	nous	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+5	renseignent	renseigner	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	que	que	ADV	_	Polarity=Neg	_	_	_	_
+7	sur	sur	ADP	_	_	_	_	_	_
+8	quelques	quelque	DET	_	Number=Plur|PronType=Ind	_	_	_	_
+9	scandales	scandale	NOUN	_	Number=Plur	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+12	haute	haut	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+13	société	société	NOUN	_	Number=Sing	_	_	_	_
+14	;	;	PUNCT	_	_	_	_	_	_
+15	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+16	collection	collection	NOUN	_	Number=Sing	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+19	Vie	vie	NOUN	_	Number=Sing	_	_	_	_
+20	parisienne	parisien	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+21	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+22	doit	devoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+23	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+24	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+25	considérée	considérer	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+26	comme	comme	ADP	_	_	_	_	_	_
+27	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+28	document	document	NOUN	_	Number=Sing	_	_	_	_
+29	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+30	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+31	haute	haut	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+32	portée	portée	NOUN	_	Number=Sing	_	_	_	_
+33	pour	pour	ADP	_	_	_	_	_	_
+34	connaître	connaître	VERB	_	VerbForm=Inf	_	_	_	_
+35	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+36	France	France	PROPN	_	Gender=Fem|Number=Sing	_	_	_	_
+37	contemporaine	contemporain	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+38	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-b
+# par = 2
+# sent_id = ruine-note-b-p2-s3
+# text = la vie des classes moyennes reste presque impénétrable à l’historien.
+1	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	vie	vie	NOUN	_	Number=Sing	_	_	_	_
+3-4	des	_	_	_	_	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	classes	classe	NOUN	_	Number=Plur	_	_	_	_
+6	moyennes	moyen	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+7	reste	rester	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	presque	presque	ADV	_	_	_	_	_	_
+9	impénétrable	impénétrable	ADJ	_	Number=Sing	_	_	_	_
+10	à	à	ADP	_	_	_	_	_	_
+11	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+12	historien	historien	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ruine-note-b
+# par = 3
+# sent_id = ruine-note-b-p3-s1
+# text = Je crois que les Pères de l’Eglise doivent être consultés avec une grande prudence : quand les prédicateurs chrétiens veulent attaquer une personne ou un petit groupe de personnes, ils procèdent par voie de généralisation ;
+1	Je	moi	PRON	_	Case=Nom|Emph=No|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+2	crois	croire	VERB	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	que	que	SCONJ	_	_	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	Pères	père	NOUN	_	Number=Plur	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+8	Eglise	église	NOUN	_	Number=Sing	_	_	_	_
+9	doivent	devoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+11	consultés	consulter	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+12	avec	avec	ADP	_	_	_	_	_	_
+13	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	grande	grand	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+15	prudence	prudence	NOUN	_	Number=Sing	_	_	_	_
+16	:	:	PUNCT	_	_	_	_	_	_
+17	quand	quand	SCONJ	_	_	_	_	_	_
+18	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+19	prédicateurs	prédicateur	NOUN	_	Number=Plur	_	_	_	_
+20	chrétiens	chrétien	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+21	veulent	vouloir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+22	attaquer	attaquer	VERB	_	VerbForm=Inf	_	_	_	_
+23	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+24	personne	personne	NOUN	_	Number=Sing	_	_	_	_
+25	ou	ou	CCONJ	_	_	_	_	_	_
+26	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+27	petit	petit	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+28	groupe	groupe	NOUN	_	Number=Sing	_	_	_	_
+29	de	de	ADP	_	_	_	_	_	_
+30	personnes	personne	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+31	,	,	PUNCT	_	_	_	_	_	_
+32	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+33	procèdent	procéder	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+34	par	par	ADP	_	_	_	_	_	_
+35	voie	voie	NOUN	_	Number=Sing	_	_	_	_
+36	de	de	ADP	_	_	_	_	_	_
+37	généralisation	généralisation	NOUN	_	Number=Sing	_	_	_	_
+38	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-b
+# par = 3
+# sent_id = ruine-note-b-p3-s2
+# text = ils s’attaquent à un vice comme s’il était beaucoup plus répandu qu’il ne l’est peut-être.
+1	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	s’	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+3	attaquent	attaquer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	à	à	ADP	_	_	_	_	_	_
+5	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	vice	vice	NOUN	_	Number=Sing	_	_	_	_
+7	comme	comme	SCONJ	_	_	_	_	_	_
+8	s’	si	SCONJ	_	_	_	_	_	SpaceAfter=No
+9	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+10	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+11	beaucoup	beaucoup	ADV	_	_	_	_	_	_
+12	plus	plus	ADV	_	_	_	_	_	_
+13	répandu	répandu	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+14	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+15	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+16	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+17	l’	lui	PRON	_	Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+18	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+19	peut-être	peut-être	ADV	_	_	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ruine-note-b
+# par = 4
+# sent_id = ruine-note-b-p4-s1
+# text = Le christianisme a eu, à mes yeux, une influence plus considérable que je ne pensais en 1894, parce que, dans sa lutte contre le paganisme, il a été obligé de faire disparaître les cultes obscènes qui étaient extrêmement populaires.
+1	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	christianisme	christianisme	NOUN	_	Number=Sing	_	_	_	_
+3	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	eu	avoir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	à	à	ADP	_	_	_	_	_	_
+7	mes	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	_
+8	yeux	œil	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	influence	influence	NOUN	_	Number=Sing	_	_	_	_
+12	plus	plus	ADV	_	_	_	_	_	_
+13	considérable	considérable	ADJ	_	Number=Sing	_	_	_	_
+14	que	que	SCONJ	_	_	_	_	_	_
+15	je	moi	PRON	_	Case=Nom|Emph=No|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+16	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+17	pensais	penser	VERB	_	Mood=Ind|Number=Sing|Person=1|Tense=Imp|VerbForm=Fin	_	_	_	_
+18	en	en	ADP	_	_	_	_	_	_
+19	1894	1894	NUM	_	_	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	parce	parce	ADV	_	ExtPos=SCONJ	_	_	_	_
+22	que	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	dans	dans	ADP	_	_	_	_	_	_
+25	sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+26	lutte	lutte	NOUN	_	Number=Sing	_	_	_	_
+27	contre	contre	ADP	_	_	_	_	_	_
+28	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+29	paganisme	paganisme	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	_	_	_	_	_	_
+31	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+32	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+33	été	être	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+34	obligé	obliger	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+35	de	de	ADP	_	_	_	_	_	_
+36	faire	faire	AUX	_	VerbForm=Inf	_	_	_	_
+37	disparaître	disparaître	VERB	_	VerbForm=Inf	_	_	_	_
+38	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+39	cultes	culte	NOUN	_	Number=Plur	_	_	_	_
+40	obscènes	obscène	ADJ	_	Number=Plur	_	_	_	_
+41	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+42	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+43	extrêmement	extrêmement	ADV	_	_	_	_	_	_
+44	populaires	populaire	ADJ	_	Number=Plur	_	_	_	SpaceAfter=No
+45	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ruine-note-b
+# par = 5
+# sent_id = ruine-note-b-p5-s1
+# text = Il dut faire appel plusieurs fois à la force publique : Constantin fit détruire deux temples en Phénicie ; mais sous Julien la population, que les pèlerinages enrichissaient, massacra un diacre et un évêque accusés d’avoir provoqué cette mesure.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	dut	devoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+3	faire	faire	VERB	_	VerbForm=Inf	_	_	_	_
+4	appel	appel	NOUN	_	Number=Sing	_	_	_	_
+5	plusieurs	plusieurs	DET	_	Number=Plur|PronType=Ind	_	_	_	_
+6	fois	fois	NOUN	_	_	_	_	_	_
+7	à	à	ADP	_	_	_	_	_	_
+8	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	force	force	NOUN	_	Number=Sing	_	_	_	_
+10	publique	public	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+11	:	:	PUNCT	_	_	_	_	_	_
+12	Constantin	Constantin	PROPN	_	_	_	_	_	_
+13	fit	faire	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+14	détruire	détruire	VERB	_	VerbForm=Inf	_	_	_	_
+15	deux	deux	NUM	_	_	_	_	_	_
+16	temples	temple	NOUN	_	Number=Plur	_	_	_	_
+17	en	en	ADP	_	_	_	_	_	_
+18	Phénicie	Phénicie	PROPN	_	_	_	_	_	_
+19	;	;	PUNCT	_	_	_	_	_	_
+20	mais	mais	CCONJ	_	_	_	_	_	_
+21	sous	sous	ADP	_	_	_	_	_	_
+22	Julien	Julien	PROPN	_	_	_	_	_	_
+23	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+24	population	population	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	que	que	PRON	_	PronType=Rel	_	_	_	_
+27	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+28	pèlerinages	pèlerinage	NOUN	_	Number=Plur	_	_	_	_
+29	enrichissaient	enrichir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	_	_	_	_	_	_
+31	massacra	massacrer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+32	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+33	diacre	diacre	NOUN	_	Number=Sing	_	_	_	_
+34	et	et	CCONJ	_	_	_	_	_	_
+35	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+36	évêque	évêque	NOUN	_	Number=Sing	_	_	_	_
+37	accusés	accuser	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+38	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+39	avoir	avoir	AUX	_	VerbForm=Inf	_	_	_	_
+40	provoqué	provoquer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+41	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+42	mesure	mesure	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+43	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-b
+# par = 5
+# sent_id = ruine-note-b-p5-s2
+# text = Les villes phéniciennes du littoral restèrent longtemps païennes et il semble que la prostitution sacrée ait persisté longtemps dans le Liban.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	villes	ville	NOUN	_	Number=Plur	_	_	_	_
+3	phéniciennes	phénicien	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+4-5	du	_	_	_	_	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	littoral	littoral	NOUN	_	Number=Sing	_	_	_	_
+7	restèrent	rester	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+8	longtemps	longtemps	ADV	_	_	_	_	_	_
+9	païennes	païen	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+10	et	et	CCONJ	_	_	_	_	_	_
+11	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+12	semble	sembler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+13	que	que	SCONJ	_	_	_	_	_	_
+14	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+15	prostitution	prostitution	NOUN	_	Number=Sing	_	_	_	_
+16	sacrée	sacré	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+17	ait	avoir	AUX	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+18	persisté	persister	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+19	longtemps	longtemps	ADV	_	_	_	_	_	_
+20	dans	dans	ADP	_	_	_	_	_	_
+21	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+22	Liban	Liban	PROPN	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-b
+# par = 5
+# sent_id = ruine-note-b-p5-s3
+# text = L’Eglise, en combattant une des formes les plus audacieuses de la prostitution, rendait un grand service ; son action pouvait être efficace, puisqu’elle se traduisait par des mesures aussi matérielles que des destructions d’édifices ; mais il ne faut pas oublier d’ajouter que c’était là une action morale indirecte ;
+1	L’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+2	Eglise	église	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	en	en	ADP	_	_	_	_	_	_
+5	combattant	combattre	VERB	_	VerbForm=Part	_	_	_	_
+6	une	un	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+7-8	des	_	_	_	_	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	formes	forme	NOUN	_	Number=Plur	_	_	_	_
+10	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	plus	plus	ADV	_	_	_	_	_	_
+12	audacieuses	audacieux	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+13	de	de	ADP	_	_	_	_	_	_
+14	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+15	prostitution	prostitution	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	rendait	rendre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+18	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+19	grand	grand	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+20	service	service	NOUN	_	Number=Sing	_	_	_	_
+21	;	;	PUNCT	_	_	_	_	_	_
+22	son	son	DET	_	Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+23	action	action	NOUN	_	Number=Sing	_	_	_	_
+24	pouvait	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+25	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+26	efficace	efficace	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	_	_	_	_	_	_
+28	puisqu’	puisque	SCONJ	_	_	_	_	_	SpaceAfter=No
+29	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+30	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+31	traduisait	traduire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+32	par	par	ADP	_	_	_	_	_	_
+33-34	des	_	_	_	_	_	_	_	_
+33	de	de	ADP	_	_	_	_	_	_
+34	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+35	mesures	mesure	NOUN	_	Number=Plur	_	_	_	_
+36	aussi	aussi	ADV	_	_	_	_	_	_
+37	matérielles	matériel	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+38	que	que	SCONJ	_	_	_	_	_	_
+39-40	des	_	_	_	_	_	_	_	_
+39	de	de	ADP	_	_	_	_	_	_
+40	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+41	destructions	destruction	NOUN	_	Number=Plur	_	_	_	_
+42	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+43	édifices	édifice	NOUN	_	Number=Plur	_	_	_	_
+44	;	;	PUNCT	_	_	_	_	_	_
+45	mais	mais	CCONJ	_	_	_	_	_	_
+46	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+47	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+48	faut	falloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+49	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+50	oublier	oublier	VERB	_	VerbForm=Inf	_	_	_	_
+51	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+52	ajouter	ajouter	VERB	_	VerbForm=Inf	_	_	_	_
+53	que	que	SCONJ	_	_	_	_	_	_
+54	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+55	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+56	là	là	ADV	_	_	_	_	_	_
+57	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+58	action	action	NOUN	_	Number=Sing	_	_	_	_
+59	morale	moral	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+60	indirecte	indirect	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+61	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-b
+# par = 5
+# sent_id = ruine-note-b-p5-s4
+# text = le but immédiat atteint était la disparition des cultes populaires.
+1	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	but	but	NOUN	_	Number=Sing	_	_	_	_
+3	immédiat	immédiat	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+4	atteint	atteindre	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+5	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+6	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	disparition	disparition	NOUN	_	Number=Sing	_	_	_	_
+8-9	des	_	_	_	_	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	cultes	culte	NOUN	_	Number=Plur	_	_	_	_
+11	populaires	populaire	ADJ	_	Number=Plur	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ruine-note-b
+# par = 6
+# sent_id = ruine-note-b-p6-s1
+# text = Quelques rigoristes auraient voulu que l’on allât plus loin ;
+1	Quelques	quelque	DET	_	Number=Plur|PronType=Ind	_	_	_	_
+2	rigoristes	rigoriste	NOUN	_	Number=Plur	_	_	_	_
+3	auraient	avoir	AUX	_	Mood=Cnd|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	voulu	vouloir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+5	que	que	SCONJ	_	_	_	_	_	_
+6	l’on	on	PRON	_	Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+7	allât	aller	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+8	plus	plus	ADV	_	_	_	_	_	_
+9	loin	loin	ADV	_	_	_	_	_	_
+10	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-b
+# par = 6
+# sent_id = ruine-note-b-p6-s2
+# text = Salvien prétend que les Vandales, après avoir conquis l’Afrique, fermèrent les lupanars et il reproche aux Romains de ne pas suivre cet exemple.
+1	Salvien	Salvien	PROPN	_	_	_	_	_	_
+2	prétend	prétendre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	que	que	SCONJ	_	_	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	Vandales	Vandales	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	après	après	ADP	_	_	_	_	_	_
+8	avoir	avoir	AUX	_	VerbForm=Inf	_	_	_	_
+9	conquis	conquérir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+10	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+11	Afrique	Afrique	PROPN	_	Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	fermèrent	fermer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+14	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+15	lupanars	lupanar	NOUN	_	Number=Plur	_	_	_	_
+16	et	et	CCONJ	_	_	_	_	_	_
+17	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+18	reproche	reprocher	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+19-20	aux	_	_	_	_	_	_	_	_
+19	à	à	ADP	_	_	_	_	_	_
+20	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+21	Romains	romain	NOUN	_	Number=Plur	_	_	_	_
+22	de	de	ADP	_	_	_	_	_	_
+23	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+24	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+25	suivre	suivre	VERB	_	VerbForm=Inf	_	_	_	_
+26	cet	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+27	exemple	exemple	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+28	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ruine-note-b
+# par = 7
+# sent_id = ruine-note-b-p7-s1
+# text = L’opinion de l’Eglise a toujours été assez modérée sur ce point ; saint Augustin assure que l’existence des courtisanes et des proxénètes est un mal nécessaire qu’il faut supporter (De ordine, livre II, 12).
+1	L’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+2	opinion	opinion	NOUN	_	Number=Sing	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+5	Eglise	église	NOUN	_	Number=Sing	_	_	_	_
+6	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	toujours	toujours	ADV	_	_	_	_	_	_
+8	été	être	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+9	assez	assez	ADV	_	_	_	_	_	_
+10	modérée	modéré	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+11	sur	sur	ADP	_	_	_	_	_	_
+12	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+13	point	point	NOUN	_	Number=Sing	_	_	_	_
+14	;	;	PUNCT	_	_	_	_	_	_
+15	saint	saint	PROPN	_	_	_	_	_	_
+16	Augustin	Augustin	PROPN	_	_	_	_	_	_
+17	assure	assurer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+18	que	que	SCONJ	_	_	_	_	_	_
+19	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+20	existence	existence	NOUN	_	Number=Sing	_	_	_	_
+21-22	des	_	_	_	_	_	_	_	_
+21	de	de	ADP	_	_	_	_	_	_
+22	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+23	courtisanes	courtisane	NOUN	_	Number=Plur	_	_	_	_
+24	et	et	CCONJ	_	_	_	_	_	_
+25-26	des	_	_	_	_	_	_	_	_
+25	de	de	ADP	_	_	_	_	_	_
+26	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+27	proxénètes	proxénète	NOUN	_	Number=Plur	_	_	_	_
+28	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+29	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+30	mal	mal	NOUN	_	Number=Sing	_	_	_	_
+31	nécessaire	nécessaire	ADJ	_	Number=Sing	_	_	_	_
+32	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+33	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+34	faut	falloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+35	supporter	supporter	VERB	_	VerbForm=Inf	_	_	_	_
+36	(	(	PUNCT	_	_	_	_	_	SpaceAfter=No
+37	De	de	ADP	_	_	_	_	_	_
+38	ordine	ordine	X	_	_	_	_	_	SpaceAfter=No
+39	,	,	PUNCT	_	_	_	_	_	_
+40	livre	livre	NOUN	_	Number=Sing	_	_	_	_
+41	II	II	NUM	_	_	_	_	_	SpaceAfter=No
+42	,	,	PUNCT	_	_	_	_	_	_
+43	12	12	NUM	_	_	_	_	_	SpaceAfter=No
+44	)	)	PUNCT	_	_	_	_	_	SpaceAfter=No
+45	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-b
+# par = 7
+# sent_id = ruine-note-b-p7-s2
+# text = Durant tout le Moyen-Age, les grandes villes riveraines de la Méditerranée ont eu des institutions officielles de prostitution ; à la Renaissance, il s’éleva à ce propos de belles querelles entre Jésuites et Dominicains ;
+1	Durant	durant	ADP	_	_	_	_	_	_
+2	tout	tout	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+3	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+4	Moyen-Age	Moyen-age	PROPN	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	grandes	grand	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+8	villes	ville	NOUN	_	Number=Plur	_	_	_	_
+9	riveraines	riverain	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+12	Méditerranée	Méditerranée	PROPN	_	Gender=Fem|Number=Sing	_	_	_	_
+13	ont	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	eu	avoir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+15-16	des	_	_	_	_	_	_	_	_
+15	de	de	ADP	_	_	_	_	_	_
+16	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+17	institutions	institution	NOUN	_	Number=Plur	_	_	_	_
+18	officielles	officiel	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+19	de	de	ADP	_	_	_	_	_	_
+20	prostitution	prostitution	NOUN	_	Number=Sing	_	_	_	_
+21	;	;	PUNCT	_	_	_	_	_	_
+22	à	à	ADP	_	_	_	_	_	_
+23	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+24	Renaissance	Renaissance	PROPN	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+27	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+28	éleva	élever	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+29	à	à	ADP	_	_	_	_	_	_
+30	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+31	propos	propos	NOUN	_	_	_	_	_	_
+32	de	un	DET	_	Definite=Ind|Number=Plur|PronType=Art	_	_	_	_
+33	belles	beau	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+34	querelles	querelle	NOUN	_	Number=Plur	_	_	_	_
+35	entre	entre	ADP	_	_	_	_	_	_
+36	Jésuites	jésuite	NOUN	_	Number=Plur	_	_	_	_
+37	et	et	CCONJ	_	_	_	_	_	_
+38	Dominicains	dominicain	NOUN	_	Number=Plur	_	_	_	_
+39	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-b
+# par = 7
+# sent_id = ruine-note-b-p7-s3
+# text = les premiers voulaient faire disparaître les anciens usages, les seconds les défendaient.
+1	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	premiers	premier	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+3	voulaient	vouloir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	faire	faire	AUX	_	VerbForm=Inf	_	_	_	_
+5	disparaître	disparaître	VERB	_	VerbForm=Inf	_	_	_	_
+6	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	anciens	ancien	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+8	usages	usage	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	seconds	second	NOUN	_	Number=Plur	_	_	_	_
+12	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+13	défendaient	défendre	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-b
+# par = 7
+# sent_id = ruine-note-b-p7-s4
+# text = Desplanques nous a fait connaître une thèse affichée en 1608 à Perpignan, qui est ainsi conçue : « C’est une œuvre pie, sainte et méritoire que de construire des lupanars ; on en trouve la preuve dans la sainte Ecriture, dans les saints Pères et dans les saints Canons ».
+1	Desplanques	Desplanques	PROPN	_	_	_	_	_	_
+2	nous	nous	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+3	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	fait	faire	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+5	connaître	connaître	VERB	_	VerbForm=Inf	_	_	_	_
+6	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	thèse	thèse	NOUN	_	Number=Sing	_	_	_	_
+8	affichée	afficher	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+9	en	en	ADP	_	_	_	_	_	_
+10	1608	1608	NUM	_	_	_	_	_	_
+11	à	à	ADP	_	_	_	_	_	_
+12	Perpignan	Perpignan	PROPN	_	_	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+15	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+16	ainsi	ainsi	ADV	_	_	_	_	_	_
+17	conçue	concevoir	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+18	:	:	PUNCT	_	_	_	_	_	_
+19	«	«	PUNCT	_	_	_	_	_	_
+20	C’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+21	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+22	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+23	œuvre	œuvre	NOUN	_	Number=Sing	_	_	_	_
+24	pie	pie	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	sainte	saint	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+27	et	et	CCONJ	_	_	_	_	_	_
+28	méritoire	méritoire	ADJ	_	Number=Sing	_	_	_	_
+29	que	que	SCONJ	_	_	_	_	_	_
+30	de	de	ADP	_	_	_	_	_	_
+31	construire	construire	VERB	_	VerbForm=Inf	_	_	_	_
+32-33	des	_	_	_	_	_	_	_	_
+32	de	de	ADP	_	_	_	_	_	_
+33	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+34	lupanars	lupanar	NOUN	_	Number=Plur	_	_	_	_
+35	;	;	PUNCT	_	_	_	_	_	_
+36	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+37	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+38	trouve	trouver	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+39	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+40	preuve	preuve	NOUN	_	Number=Sing	_	_	_	_
+41	dans	dans	ADP	_	_	_	_	_	_
+42	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+43	sainte	saint	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+44	Ecriture	Ecriture	PROPN	_	Number=Sing	_	_	_	SpaceAfter=No
+45	,	,	PUNCT	_	_	_	_	_	_
+46	dans	dans	ADP	_	_	_	_	_	_
+47	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+48	saints	saint	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+49	Pères	Pères	PROPN	_	Number=Plur	_	_	_	_
+50	et	et	CCONJ	_	_	_	_	_	_
+51	dans	dans	ADP	_	_	_	_	_	_
+52	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+53	saints	saint	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+54	Canons	Canons	PROPN	_	Number=Plur	_	_	_	_
+55	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+56	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ruine-note-b
+# par = 8
+# sent_id = ruine-note-b-p8-s1
+# text = Une question qui se rattache étroitement à celle-ci, est celle des bains mixtes ;
+1	Une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	question	question	NOUN	_	Number=Sing	_	_	_	_
+3	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+4	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+5	rattache	rattacher	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	étroitement	étroitement	ADV	_	_	_	_	_	_
+7	à	à	ADP	_	_	_	_	_	_
+8	celle-ci	celui-ci	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	celle	celui	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+12-13	des	_	_	_	_	_	_	_	_
+12	de	de	ADP	_	_	_	_	_	_
+13	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+14	bains	bain	NOUN	_	Number=Plur	_	_	_	_
+15	mixtes	mixte	ADJ	_	Number=Plur	_	_	_	_
+16	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-b
+# par = 8
+# sent_id = ruine-note-b-p8-s2
+# text = nous savons qu’Adrien les avait défendus, qu’Elagabal les introduisit à Rome et qu’Alexandre Sévère les fit fermer ; mais la police romaine était toujours fort insuffisante ;
+1	nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	savons	savoir	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+4	Adrien	Adrien	PROPN	_	_	_	_	_	_
+5	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+6	avait	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+7	défendus	défendre	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+10	Elagabal	Elagabal	PROPN	_	_	_	_	_	_
+11	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+12	introduisit	introduire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+13	à	à	ADP	_	_	_	_	_	_
+14	Rome	Rome	PROPN	_	_	_	_	_	_
+15	et	et	CCONJ	_	_	_	_	_	_
+16	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+17	Alexandre	Alexandre	PROPN	_	_	_	_	_	_
+18	Sévère	Sévère	PROPN	_	_	_	_	_	_
+19	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+20	fit	faire	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+21	fermer	fermer	VERB	_	VerbForm=Inf	_	_	_	_
+22	;	;	PUNCT	_	_	_	_	_	_
+23	mais	mais	CCONJ	_	_	_	_	_	_
+24	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+25	police	police	NOUN	_	Number=Sing	_	_	_	_
+26	romaine	romain	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+27	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+28	toujours	toujours	ADV	_	_	_	_	_	_
+29	fort	fort	ADV	_	_	_	_	_	_
+30	insuffisante	insuffisant	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+31	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-b
+# par = 8
+# sent_id = ruine-note-b-p8-s3
+# text = il semble qu’ils aient persisté, car Godefroy cite deux conciles qui défendent de les fréquenter (commentaire sur le Code Théodosien, liv.
+1	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	semble	sembler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+4	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+5	aient	avoir	AUX	_	Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	persisté	persister	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	car	car	CCONJ	_	_	_	_	_	_
+9	Godefroy	Godefroy	PROPN	_	_	_	_	_	_
+10	cite	citer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	deux	deux	NUM	_	_	_	_	_	_
+12	conciles	concile	NOUN	_	Number=Plur	_	_	_	_
+13	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+14	défendent	défendre	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	de	de	ADP	_	_	_	_	_	_
+16	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+17	fréquenter	fréquenter	VERB	_	VerbForm=Inf	_	_	_	_
+18	(	(	PUNCT	_	_	_	_	_	SpaceAfter=No
+19	commentaire	commentaire	NOUN	_	Number=Sing	_	_	_	_
+20	sur	sur	ADP	_	_	_	_	_	_
+21	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+22	Code	code	NOUN	_	Number=Sing	_	_	_	_
+23	Théodosien	Théodosien	PROPN	_	_	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	_	_	_	_	_	_
+25	liv	liv	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-b
+# par = 8
+# sent_id = ruine-note-b-p8-s4
+# text = IX, titre III, l. 3).
+1	IX	IX	NUM	_	_	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	titre	titre	NOUN	_	Number=Sing	_	_	_	_
+4	III	III	NUM	_	_	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	l.	lex	NOUN	_	Number=Sing	_	_	_	_
+7	3	3	NUM	_	_	_	_	_	SpaceAfter=No
+8	)	)	PUNCT	_	_	_	_	_	SpaceAfter=No
+9	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ruine-note-b
+# par = 9
+# sent_id = ruine-note-b-p9-s1
+# text = L’impuissance de l’Eglise ne me semble pas douteuse, toutes les fois qu’il s’agit d’obtenir une action persistante ;
+1	L’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+2	impuissance	impuissance	NOUN	_	Number=Sing	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+5	Eglise	église	NOUN	_	Number=Sing	_	_	_	_
+6	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+7	me	moi	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+8	semble	sembler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+10	douteuse	douteux	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	toutes	tout	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+13	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+14	fois	fois	NOUN	_	_	_	_	_	_
+15	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+16	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+17	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+18	agit	agir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+19	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+20	obtenir	obtenir	VERB	_	VerbForm=Inf	_	_	_	_
+21	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+22	action	action	NOUN	_	Number=Sing	_	_	_	_
+23	persistante	persistant	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+24	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-b
+# par = 9
+# sent_id = ruine-note-b-p9-s2
+# text = l’indifférence générale l’emporte et c’est cette indifférence qu’il est important de constater pour bien comprendre ce qu’a été le triomphe de l’Eglise.
+1	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+2	indifférence	indifférence	NOUN	_	Number=Sing	_	_	_	_
+3	générale	général	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+4	l’	lui	PRON	_	Case=Acc|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+5	emporte	emporter	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	et	et	CCONJ	_	_	_	_	_	_
+7	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+8	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+10	indifférence	indifférence	NOUN	_	Number=Sing	_	_	_	_
+11	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+12	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+13	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	important	important	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+15	de	de	ADP	_	_	_	_	_	_
+16	constater	constater	VERB	_	VerbForm=Inf	_	_	_	_
+17	pour	pour	ADP	_	_	_	_	_	_
+18	bien	bien	ADV	_	_	_	_	_	_
+19	comprendre	comprendre	VERB	_	VerbForm=Inf	_	_	_	_
+20	ce	ce	PRON	_	Gender=Masc|Person=3|PronType=Dem	_	_	_	_
+21	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+22	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+23	été	être	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+24	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+25	triomphe	triomphe	NOUN	_	Number=Sing	_	_	_	_
+26	de	de	ADP	_	_	_	_	_	_
+27	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+28	Eglise	église	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+29	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-b
+# par = 9
+# sent_id = ruine-note-b-p9-s3
+# text = Elle n’avait pas converti le monde, mais s’était installée en parasite de l’Etat dans un pays peu sensible à la prédication religieuse.
+1	Elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+3	avait	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+5	converti	convertir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+6	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	monde	monde	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	mais	mais	CCONJ	_	_	_	_	_	_
+10	s’	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+11	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+12	installée	installer	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+13	en	en	ADP	_	_	_	_	_	_
+14	parasite	parasite	NOUN	_	Number=Sing	_	_	_	_
+15	de	de	ADP	_	_	_	_	_	_
+16	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+17	Etat	état	NOUN	_	Number=Sing	_	_	_	_
+18	dans	dans	ADP	_	_	_	_	_	_
+19	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+20	pays	pays	NOUN	_	_	_	_	_	_
+21	peu	peu	ADV	_	_	_	_	_	_
+22	sensible	sensible	ADJ	_	Number=Sing	_	_	_	_
+23	à	à	ADP	_	_	_	_	_	_
+24	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+25	prédication	prédication	NOUN	_	Number=Sing	_	_	_	_
+26	religieuse	religieux	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-b
+# par = 9
+# sent_id = ruine-note-b-p9-s4
+# text = Elle peut obtenir des actes de pure violence, comme des destructions de temples ; mais elle se heurte à la résistance passive des masses, quand elle s’attaque aux usages.
+1	Elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	peut	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	obtenir	obtenir	VERB	_	VerbForm=Inf	_	_	_	_
+4-5	des	_	_	_	_	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	actes	acte	NOUN	_	Number=Plur	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	pure	pur	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+9	violence	violence	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	comme	comme	SCONJ	_	_	_	_	_	_
+12-13	des	_	_	_	_	_	_	_	_
+12	de	de	ADP	_	_	_	_	_	_
+13	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+14	destructions	destruction	NOUN	_	Number=Plur	_	_	_	_
+15	de	de	ADP	_	_	_	_	_	_
+16	temples	temple	NOUN	_	Number=Plur	_	_	_	_
+17	;	;	PUNCT	_	_	_	_	_	_
+18	mais	mais	CCONJ	_	_	_	_	_	_
+19	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+20	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+21	heurte	heurter	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+22	à	à	ADP	_	_	_	_	_	_
+23	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+24	résistance	résistance	NOUN	_	Number=Sing	_	_	_	_
+25	passive	passif	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+26-27	des	_	_	_	_	_	_	_	_
+26	de	de	ADP	_	_	_	_	_	_
+27	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+28	masses	masse	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+29	,	,	PUNCT	_	_	_	_	_	_
+30	quand	quand	SCONJ	_	_	_	_	_	_
+31	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+32	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+33	attaque	attaquer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+34-35	aux	_	_	_	_	_	_	_	_
+34	à	à	ADP	_	_	_	_	_	_
+35	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+36	usages	usage	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+37	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-b
+# par = 9
+# sent_id = ruine-note-b-p9-s5
+# text = C’est ce que nous montre encore mieux l’histoire de sa lutte contre le théâtre.
+1	C’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+2	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	ce	ce	PRON	_	Gender=Masc|Person=3|PronType=Dem	_	_	_	_
+4	que	que	PRON	_	PronType=Rel	_	_	_	_
+5	nous	nous	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+6	montre	montrer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	encore	encore	ADV	_	_	_	_	_	_
+8	mieux	mieux	ADV	_	_	_	_	_	_
+9	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+10	histoire	histoire	NOUN	_	Number=Sing	_	_	_	_
+11	de	de	ADP	_	_	_	_	_	_
+12	sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+13	lutte	lutte	NOUN	_	Number=Sing	_	_	_	_
+14	contre	contre	ADP	_	_	_	_	_	_
+15	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+16	théâtre	théâtre	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ruine-note-b
+# par = 10
+# sent_id = ruine-note-b-p10-s1
+# text = Les spectacles antiques étaient généralement fort immoraux ;
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	spectacles	spectacle	NOUN	_	Number=Plur	_	_	_	_
+3	antiques	antique	ADJ	_	Number=Plur	_	_	_	_
+4	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	généralement	généralement	ADV	_	_	_	_	_	_
+6	fort	fort	ADV	_	_	_	_	_	_
+7	immoraux	immoral	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+8	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-b
+# par = 10
+# sent_id = ruine-note-b-p10-s2
+# text = on y représentait, avec un cynisme souvent révoltant, les aventures les plus scabreuses de la mythologie ; saint Jean Chrysostome, qui a toujours vécu dans de grandes villes converties depuis longtemps, est ici un meilleur guide que saint Augustin ;
+1	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+3	représentait	représenter	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	avec	avec	ADP	_	_	_	_	_	_
+6	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	cynisme	cynisme	NOUN	_	Number=Sing	_	_	_	_
+8	souvent	souvent	ADV	_	_	_	_	_	_
+9	révoltant	révoltant	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	aventures	aventure	NOUN	_	Number=Plur	_	_	_	_
+13	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+14	plus	plus	ADV	_	_	_	_	_	_
+15	scabreuses	scabreux	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+18	mythologie	mythologie	NOUN	_	Number=Sing	_	_	_	_
+19	;	;	PUNCT	_	_	_	_	_	_
+20	saint	saint	PROPN	_	_	_	_	_	_
+21	Jean	Jean	PROPN	_	_	_	_	_	_
+22	Chrysostome	Chrysostome	PROPN	_	_	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+25	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+26	toujours	toujours	ADV	_	_	_	_	_	_
+27	vécu	vivre	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+28	dans	dans	ADP	_	_	_	_	_	_
+29	de	un	DET	_	Definite=Ind|Number=Plur|PronType=Art	_	_	_	_
+30	grandes	grand	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+31	villes	ville	NOUN	_	Number=Plur	_	_	_	_
+32	converties	convertir	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+33	depuis	depuis	ADP	_	_	_	_	_	_
+34	longtemps	longtemps	ADV	_	_	_	_	_	SpaceAfter=No
+35	,	,	PUNCT	_	_	_	_	_	_
+36	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+37	ici	ici	ADV	_	_	_	_	_	_
+38	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+39	meilleur	meilleur	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+40	guide	guide	NOUN	_	Number=Sing	_	_	_	_
+41	que	que	SCONJ	_	_	_	_	_	_
+42	saint	saint	PROPN	_	_	_	_	_	_
+43	Augustin	Augustin	PROPN	_	_	_	_	_	_
+44	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-b
+# par = 10
+# sent_id = ruine-note-b-p10-s3
+# text = il nous parle de femmes nues produites sur le théâtre et nous fait comprendre que les spectacles ne différaient pas beaucoup des cultes obscènes.
+1	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	nous	nous	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+3	parle	parler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	femmes	femme	NOUN	_	Number=Plur	_	_	_	_
+6	nues	nu	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+7	produites	produire	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+8	sur	sur	ADP	_	_	_	_	_	_
+9	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	théâtre	théâtre	NOUN	_	Number=Sing	_	_	_	_
+11	et	et	CCONJ	_	_	_	_	_	_
+12	nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+13	fait	faire	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	comprendre	comprendre	VERB	_	VerbForm=Inf	_	_	_	_
+15	que	que	SCONJ	_	_	_	_	_	_
+16	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+17	spectacles	spectacle	NOUN	_	Number=Plur	_	_	_	_
+18	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+19	différaient	différer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+20	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+21	beaucoup	beaucoup	ADV	_	_	_	_	_	_
+22-23	des	_	_	_	_	_	_	_	_
+22	de	de	ADP	_	_	_	_	_	_
+23	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+24	cultes	culte	NOUN	_	Number=Plur	_	_	_	_
+25	obscènes	obscène	ADJ	_	Number=Plur	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ruine-note-b
+# par = 11
+# sent_id = ruine-note-b-p11-s1
+# text = Ici l’Eglise eut très peu d’influence ; sa prédication resta inefficace.
+1	Ici	ici	ADV	_	_	_	_	_	_
+2	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+3	Eglise	église	NOUN	_	Number=Sing	_	_	_	_
+4	eut	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+5	très	très	ADV	_	_	_	_	_	_
+6	peu	peu	ADV	_	ExtPos=PRON	_	_	_	_
+7	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+8	influence	influence	NOUN	_	Number=Sing	_	_	_	_
+9	;	;	PUNCT	_	_	_	_	_	_
+10	sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+11	prédication	prédication	NOUN	_	Number=Sing	_	_	_	_
+12	resta	rester	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+13	inefficace	inefficace	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ruine-note-b
+# par = 12
+# sent_id = ruine-note-b-p12-s1
+# text = Les gens de théâtre étaient organisés en corporations héréditaires ; étant données les mœurs du temps, les comédiennes et danseuses étaient condamnées à la prostitution perpétuelle et héréditaire.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	gens	gens	NOUN	_	Number=Plur	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	théâtre	théâtre	NOUN	_	Number=Sing	_	_	_	_
+5	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+6	organisés	organiser	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+7	en	en	ADP	_	_	_	_	_	_
+8	corporations	corporation	NOUN	_	Number=Plur	_	_	_	_
+9	héréditaires	héréditaire	ADJ	_	Number=Plur	_	_	_	_
+10	;	;	PUNCT	_	_	_	_	_	_
+11	étant	être	AUX	_	VerbForm=Part	_	_	_	_
+12	données	donner	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+13	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+14	mœurs	mœur	NOUN	_	Number=Plur	_	_	_	_
+15-16	du	_	_	_	_	_	_	_	_
+15	de	de	ADP	_	_	_	_	_	_
+16	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+17	temps	temps	NOUN	_	_	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+20	comédiennes	comédienne	NOUN	_	Number=Plur	_	_	_	_
+21	et	et	CCONJ	_	_	_	_	_	_
+22	danseuses	danseur	NOUN	_	Number=Plur	_	_	_	_
+23	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+24	condamnées	condamner	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+25	à	à	ADP	_	_	_	_	_	_
+26	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+27	prostitution	prostitution	NOUN	_	Number=Sing	_	_	_	_
+28	perpétuelle	perpétuel	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+29	et	et	CCONJ	_	_	_	_	_	_
+30	héréditaire	héréditaire	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+31	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-b
+# par = 12
+# sent_id = ruine-note-b-p12-s2
+# text = La législation des empereurs est vacillante ; tantôt ils font de belles déclarations de principes, tantôt ils retirent leurs mesures d’affranchissement.
+1	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	législation	législation	NOUN	_	Number=Sing	_	_	_	_
+3-4	des	_	_	_	_	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	empereurs	empereur	NOUN	_	Number=Plur	_	_	_	_
+6	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	vacillante	vacillant	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+8	;	;	PUNCT	_	_	_	_	_	_
+9	tantôt	tantôt	ADV	_	_	_	_	_	_
+10	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+11	font	faire	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	de	un	DET	_	Definite=Ind|Number=Plur|PronType=Art	_	_	_	_
+13	belles	beau	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+14	déclarations	déclaration	NOUN	_	Number=Plur	_	_	_	_
+15	de	de	ADP	_	_	_	_	_	_
+16	principes	principe	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	tantôt	tantôt	ADV	_	_	_	_	_	_
+19	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+20	retirent	retirer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+21	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+22	mesures	mesure	NOUN	_	Number=Plur	_	_	_	_
+23	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+24	affranchissement	affranchissement	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-b
+# par = 12
+# sent_id = ruine-note-b-p12-s3
+# text = Une loi de Valentinien en 371 (Code Théodosien, liv.
+1	Une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	loi	loi	NOUN	_	Number=Sing	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	Valentinien	Valentinien	PROPN	_	_	_	_	_	_
+5	en	en	ADP	_	_	_	_	_	_
+6	371	371	NUM	_	_	_	_	_	_
+7	(	(	PUNCT	_	_	_	_	_	SpaceAfter=No
+8	Code	code	NOUN	_	Number=Sing	_	_	_	_
+9	Théodosien	Théodosien	PROPN	_	_	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	liv.	liv.	NOUN	_	_	_	_	_	_
+
+# unit = ruine-note-b
+# par = 12
+# sent_id = ruine-note-b-p12-s4
+# text = XV, titre VII, l. 8) libère les gens de théâtre qui en danger de mort ont été réconciliés avec l’Eglise, et ont échappé à la mort ; mais il faut bien s’assurer qu’ils n’ont pas simulé un danger fictif.
+1	XV	XV	NUM	_	_	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	titre	titre	NOUN	_	Number=Sing	_	_	_	_
+4	VII	VII	NUM	_	_	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	l.	l.	NOUN	_	Number=Sing	_	_	_	_
+7	8	8	NUM	_	_	_	_	_	SpaceAfter=No
+8	)	)	PUNCT	_	_	_	_	_	_
+9	libère	libérer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	gens	gens	NOUN	_	Number=Plur	_	_	_	_
+12	de	de	ADP	_	_	_	_	_	_
+13	théâtre	théâtre	NOUN	_	Number=Sing	_	_	_	_
+14	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+15	en	en	ADP	_	_	_	_	_	_
+16	danger	danger	NOUN	_	Number=Sing	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	mort	mort	NOUN	_	Number=Sing	_	_	_	_
+19	ont	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+20	été	être	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+21	réconciliés	réconcilier	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+22	avec	avec	ADP	_	_	_	_	_	_
+23	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+24	Eglise	église	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	et	et	CCONJ	_	_	_	_	_	_
+27	ont	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+28	échappé	échapper	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+29	à	à	ADP	_	_	_	_	_	_
+30	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+31	mort	mort	NOUN	_	Number=Sing	_	_	_	_
+32	;	;	PUNCT	_	_	_	_	_	_
+33	mais	mais	CCONJ	_	_	_	_	_	_
+34	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+35	faut	falloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+36	bien	bien	ADV	_	_	_	_	_	_
+37	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+38	assurer	assurer	VERB	_	VerbForm=Inf	_	_	_	_
+39	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+40	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+41	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+42	ont	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+43	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+44	simulé	simuler	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+45	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+46	danger	danger	NOUN	_	Number=Sing	_	_	_	_
+47	fictif	fictif	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+48	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-b
+# par = 12
+# sent_id = ruine-note-b-p12-s5
+# text = D’autres lois de 371 et 380 sont plus larges : les filles d’actrices sont affranchies du service, puis les actrices même peuvent s’affranchir en se convertissant ;
+1	D’	un	DET	_	Definite=Ind|Number=Plur|PronType=Art	_	_	_	SpaceAfter=No
+2	autres	autre	ADJ	_	Number=Plur	_	_	_	_
+3	lois	loi	NOUN	_	Number=Plur	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	371	371	NUM	_	_	_	_	_	_
+6	et	et	CCONJ	_	_	_	_	_	_
+7	380	380	NUM	_	_	_	_	_	_
+8	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	plus	plus	ADV	_	_	_	_	_	_
+10	larges	large	ADJ	_	Number=Plur	_	_	_	_
+11	:	:	PUNCT	_	_	_	_	_	_
+12	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+13	filles	fille	NOUN	_	Number=Plur	_	_	_	_
+14	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+15	actrices	acteur	NOUN	_	Number=Plur	_	_	_	_
+16	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	affranchies	affranchir	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+18-19	du	_	_	_	_	_	_	_	_
+18	de	de	ADP	_	_	_	_	_	_
+19	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+20	service	service	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	puis	puis	CCONJ	_	_	_	_	_	_
+23	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+24	actrices	acteur	NOUN	_	Number=Plur	_	_	_	_
+25	même	même	ADV	_	_	_	_	_	_
+26	peuvent	pouvoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+27	s’	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+28	affranchir	affranchir	VERB	_	VerbForm=Inf	_	_	_	_
+29	en	en	ADP	_	_	_	_	_	_
+30	se	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+31	convertissant	convertir	VERB	_	VerbForm=Part	_	_	_	_
+32	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-b
+# par = 12
+# sent_id = ruine-note-b-p12-s6
+# text = — mais la police est là pour les reprendre, si elle juge que leur conduite n’est pas sage.
+1	—	—	PUNCT	_	_	_	_	_	_
+2	mais	mais	CCONJ	_	_	_	_	_	_
+3	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+4	police	police	NOUN	_	Number=Sing	_	_	_	_
+5	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	là	là	ADV	_	_	_	_	_	_
+7	pour	pour	ADP	_	_	_	_	_	_
+8	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+9	reprendre	reprendre	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	si	si	SCONJ	_	_	_	_	_	_
+12	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+13	juge	juger	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	que	que	SCONJ	_	_	_	_	_	_
+15	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+16	conduite	conduite	NOUN	_	Number=Sing	_	_	_	_
+17	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+18	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+19	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+20	sage	sage	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ruine-note-b
+# par = 13
+# sent_id = ruine-note-b-p13-s1
+# text = De telles lois semblent n’avoir qu’une valeur de pure déclamation : elles sont rendues pour décharger la conscience des empereurs.
+1	De	un	DET	_	Definite=Ind|Number=Plur|PronType=Art	_	_	_	_
+2	telles	tel	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+3	lois	loi	NOUN	_	Number=Plur	_	_	_	_
+4	semblent	sembler	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+6	avoir	avoir	VERB	_	VerbForm=Inf	_	_	_	_
+7	qu’	que	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+8	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	valeur	valeur	NOUN	_	Number=Sing	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	pure	pur	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+12	déclamation	déclamation	NOUN	_	Number=Sing	_	_	_	_
+13	:	:	PUNCT	_	_	_	_	_	_
+14	elles	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+15	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+16	rendues	rendre	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+17	pour	pour	ADP	_	_	_	_	_	_
+18	décharger	décharger	VERB	_	VerbForm=Inf	_	_	_	_
+19	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+20	conscience	conscience	NOUN	_	Number=Sing	_	_	_	_
+21-22	des	_	_	_	_	_	_	_	_
+21	de	de	ADP	_	_	_	_	_	_
+22	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+23	empereurs	empereur	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-b
+# par = 13
+# sent_id = ruine-note-b-p13-s2
+# text = En 413 Honorius va même jusqu’à autoriser l’intendant des jeux (tribunus voluptatum) de Carthage à rappeler les actrices jusque-là affranchies par les lois (Code Théodosien, loc.
+1	En	en	ADP	_	_	_	_	_	_
+2	413	413	NUM	_	_	_	_	_	_
+3	Honorius	Honorius	PROPN	_	_	_	_	_	_
+4	va	aller	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	même	même	ADV	_	_	_	_	_	_
+6	jusqu’	jusque	ADP	_	_	_	_	_	SpaceAfter=No
+7	à	à	ADP	_	_	_	_	_	_
+8	autoriser	autoriser	VERB	_	VerbForm=Inf	_	_	_	_
+9	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+10	intendant	intendant	NOUN	_	Number=Sing	_	_	_	_
+11-12	des	_	_	_	_	_	_	_	_
+11	de	de	ADP	_	_	_	_	_	_
+12	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+13	jeux	jeu	NOUN	_	Number=Plur	_	_	_	_
+14	(	(	PUNCT	_	_	_	_	_	SpaceAfter=No
+15	tribunus	tribunus	X	_	Foreign=Yes	_	_	_	_
+16	voluptatum	voluptatum	X	_	Foreign=Yes	_	_	_	SpaceAfter=No
+17	)	)	PUNCT	_	_	_	_	_	_
+18	de	de	ADP	_	_	_	_	_	_
+19	Carthage	Carthage	PROPN	_	_	_	_	_	_
+20	à	à	ADP	_	_	_	_	_	_
+21	rappeler	rappeler	VERB	_	VerbForm=Inf	_	_	_	_
+22	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+23	actrices	acteur	NOUN	_	Number=Plur	_	_	_	_
+24	jusque	jusque	ADP	_	_	_	_	_	SpaceAfter=No
+25	-là	là	ADV	_	_	_	_	_	_
+26	affranchies	affranchir	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+27	par	par	ADP	_	_	_	_	_	_
+28	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+29	lois	loi	NOUN	_	Number=Plur	_	_	_	_
+30	(	(	PUNCT	_	_	_	_	_	SpaceAfter=No
+31	Code	code	NOUN	_	Number=Sing	_	_	_	_
+32	Théodosien	Théodosien	PROPN	_	_	_	_	_	SpaceAfter=No
+33	,	,	PUNCT	_	_	_	_	_	_
+34	loc.	loc.	NOUN	_	_	_	_	_	_
+
+# unit = ruine-note-b
+# par = 13
+# sent_id = ruine-note-b-p13-s3
+# text = cit., l. 13).
+1	cit.	cit.	X	_	_	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	l.	l.	NOUN	_	Number=Sing	_	_	_	_
+4	13	13	NUM	_	_	_	_	_	SpaceAfter=No
+5	)	)	PUNCT	_	_	_	_	_	SpaceAfter=No
+6	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-b
+# par = 13
+# sent_id = ruine-note-b-p13-s4
+# text = Cela nous en apprend long sur la sincérité de cette législation.
+1	Cela	cela	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+2	nous	nous	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+3	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+4	apprend	apprendre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	long	long	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+6	sur	sur	ADP	_	_	_	_	_	_
+7	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	sincérité	sincérité	NOUN	_	Number=Sing	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+11	législation	législation	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = ruine-note-b
+# par = 14
+# sent_id = ruine-note-b-p14-s1
+# text = Il ne faut pas nous montrer cependant trop exigeants ; car, en France, cent ans après la Déclaration des Droits, nous voyons encore la police prêter main-forte aux patrons de lupanars et protéger la traite des blanches.
+1	Il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+3	faut	falloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+5	nous	nous	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+6	montrer	montrer	VERB	_	VerbForm=Inf	_	_	_	_
+7	cependant	cependant	ADV	_	_	_	_	_	_
+8	trop	trop	ADV	_	_	_	_	_	_
+9	exigeants	exigeant	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+10	;	;	PUNCT	_	_	_	_	_	_
+11	car	car	CCONJ	_	_	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	en	en	ADP	_	_	_	_	_	_
+14	France	France	PROPN	_	_	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	cent	cent	NUM	_	_	_	_	_	_
+17	ans	an	NOUN	_	Number=Plur	_	_	_	_
+18	après	après	ADP	_	_	_	_	_	_
+19	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+20	Déclaration	déclaration	NOUN	_	Number=Sing	_	_	_	_
+21-22	des	_	_	_	_	_	_	_	_
+21	de	de	ADP	_	_	_	_	_	_
+22	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+23	Droits	droit	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	_	_	_	_	_	_
+25	nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+26	voyons	voir	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+27	encore	encore	ADV	_	_	_	_	_	_
+28	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+29	police	police	NOUN	_	Number=Sing	_	_	_	_
+30	prêter	prêter	VERB	_	VerbForm=Inf	_	_	_	_
+31	main-forte	main-forte	NOUN	_	Number=Sing	_	_	_	_
+32-33	aux	_	_	_	_	_	_	_	_
+32	à	à	ADP	_	_	_	_	_	_
+33	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+34	patrons	patron	NOUN	_	Number=Plur	_	_	_	_
+35	de	de	ADP	_	_	_	_	_	_
+36	lupanars	lupanar	NOUN	_	Number=Plur	_	_	_	_
+37	et	et	CCONJ	_	_	_	_	_	_
+38	protéger	protéger	VERB	_	VerbForm=Inf	_	_	_	_
+39	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+40	traite	traite	NOUN	_	Number=Sing	_	_	_	_
+41-42	des	_	_	_	_	_	_	_	_
+41	de	de	ADP	_	_	_	_	_	_
+42	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+43	blanches	blanc	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+44	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-b
+# par = 14
+# sent_id = ruine-note-b-p14-s2
+# text = Les hommes de bien se désintéressent de cela ;
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	bien	bien	NOUN	_	_	_	_	_	_
+5	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+6	désintéressent	désintéresser	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	cela	cela	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+9	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = ruine-note-b
+# par = 14
+# sent_id = ruine-note-b-p14-s3
+# text = ils font comme les empereurs romains, ils déchargent leur conscience et disent qu’il y a des nécessités auxquelles il faut savoir se soumettre.
+1	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	font	faire	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	comme	comme	ADP	_	_	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	empereurs	empereur	NOUN	_	Number=Plur	_	_	_	_
+6	romains	romain	ADJ	_	Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+9	déchargent	décharger	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	leur	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+11	conscience	conscience	NOUN	_	Number=Sing	_	_	_	_
+12	et	et	CCONJ	_	_	_	_	_	_
+13	disent	dire	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+15	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+16	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+17	a	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+18-19	des	_	_	_	_	_	_	_	_
+18	de	de	ADP	_	_	_	_	_	_
+19	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+20	nécessités	nécessité	NOUN	_	Number=Plur	_	_	_	_
+21-22	auxquelles	_	_	_	_	_	_	_	_
+21	à	à	ADP	_	_	_	_	_	_
+22	lesquelles	lequel	PRON	_	Gender=Fem|Number=Plur|PronType=Rel	_	_	_	_
+23	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+24	faut	falloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+25	savoir	savoir	VERB	_	VerbForm=Inf	_	_	_	_
+26	se	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+27	soumettre	soumettre	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+28	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
