@@ -1,8 +1,38 @@
 // Glossary of Fustel de Coulanges's central religious, legal, and institutional terms and 19th-century usage in
-// La Cité antique (1864) and the Histoire des institutions politiques (La Gaule romaine, L’Invasion germanique, 1891).
+// La Cité antique (1864) and the Histoire des institutions politiques de l’ancienne France (1888–1892).
 import type { GlossaryItem } from "../../../scripts/core/glossary";
 
 export const GLOSSARY: readonly GlossaryItem[] = [
+  {
+    head: "rachimbourg",
+    pos: "noun",
+    gloss: "rachimburgus (plural rachimburgi): in the Salic and Ripuarian laws, one of the freemen who sat with the count or his deputy in the mallus and declared the law; for Fustel, assessors summoned by the judge, not a sovereign popular jury",
+  },
+  {
+    head: "mallus",
+    pos: "noun",
+    gloss: "mallus: the Frankish court of justice held by the count or his deputy, at which the rachimburgi declared the law",
+  },
+  {
+    head: "optimate",
+    pos: "noun",
+    gloss: "optimate (Latin optimates): one of the great men around the Merovingian king, office-holders and members of the Palace, not a hereditary nobility",
+  },
+  {
+    head: "cojureur",
+    pos: "noun",
+    gloss: "oath-helper (Latin juratores, conjuratores): in Germanic procedure, one of the men who swore with an accused to support his oath of innocence",
+  },
+  {
+    head: "leude",
+    pos: "noun",
+    gloss: "leudes: in Merovingian texts, the king's men, his sworn subjects or faithful followers; for Fustel, not a warrior nobility",
+  },
+  {
+    head: "antrustion",
+    pos: "noun",
+    gloss: "antrustion: a man in the king's trustis, bound to him by a special oath of fidelity and protected by a triple wergild",
+  },
   {
     head: "Goth",
     pos: "noun",

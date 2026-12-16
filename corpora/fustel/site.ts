@@ -27,6 +27,7 @@ const VOLUMES = {
     "par Camille Jullian (Paris: Hachette, 1891)",
   v2: `${INSTITUTIONS}, [t. II:] L’Invasion germanique et la fin de l’Empire, revue et complétée sur le manuscrit et ` +
     "d’après les notes de l’auteur par Camille Jullian (Paris: Hachette, 1891)",
+  v3: `${INSTITUTIONS}, [t. III:] La Monarchie franque (Paris: Hachette, 1888)`,
 } as const;
 const INSTITUTIONS_ENGLISH = "A new English translation drafted for this reader directly from the French, with the " +
   "footnotes of Fustel de Coulanges and Camille Jullian in French and English. It is not a published translation.";
@@ -36,6 +37,8 @@ const GAULE_TWO = "La Gaule romaine · Livre II · L’Empire romain";
 const INVASION_FRONT = "L’Invasion germanique · Préface et introduction";
 const INVASION_ONE = "L’Invasion germanique · Livre I · La Gaule romaine à l’époque de l’invasion";
 const INVASION_TWO = "L’Invasion germanique · Livre II · L’Invasion germanique";
+const MONARCHIE_FRONT = "La Monarchie franque · Préface";
+const MONARCHIE = "La Monarchie franque";
 
 const chapter = (
   work: Pick<WorkInfo, "slug" | "abbr" | "title" | "english" | "summary" | "group">,
@@ -70,8 +73,9 @@ export const site: ReaderSite = {
     "the 1864 first edition beside a new English translation with Fustel’s footnotes. Complete across the Introduction " +
     "and Books I–V (<i>Croyances antiques</i>, <i>La Famille</i>, <i>La Cité</i>, <i>Les Révolutions</i>, and " +
     "<i>Le Régime municipal disparaît</i>). Beside it, the sequel that carries the same inquiry from Roman Gaul to " +
-    "the Franks, the <i>Histoire des institutions politiques de l’ancienne France</i>: <i>La Gaule romaine</i> " +
-    "and <i>L’Invasion germanique et la fin de l’Empire</i>. Click any French word for its lemma, grammar, Wiktionary entry, and glossary notes.",
+    "the Franks, the <i>Histoire des institutions politiques de l’ancienne France</i>: <i>La Gaule romaine</i>, " +
+    "<i>L’Invasion germanique et la fin de l’Empire</i> and <i>La Monarchie franque</i>. Click any French word " +
+    "for its lemma, grammar, Wiktionary entry, and glossary notes.",
   credits: `French text: ${EDITION}, from the validated French Wikisource edition (` +
     `<a href="https://fr.wikisource.org/wiki/La_Cit%C3%A9_antique,_1864">La Cité antique, 1864</a>, proofread against ` +
     "the 1864 Durand page scans; public domain). Lemmas and morphology: " +
@@ -86,7 +90,11 @@ export const site: ReaderSite = {
     `<i>L’Invasion germanique</i>: ${VOLUMES.v2}, likewise from the University of Toronto copy (` +
     `<a href="https://archive.org/details/histoiredesinsti02fustuoft">histoiredesinsti02fustuoft</a>) and the New ` +
     `York Public Library copy (<a href="https://archive.org/details/histoiredesinst11coulgoog">` +
-    "histoiredesinst11coulgoog</a>); public domain.",
+    "histoiredesinst11coulgoog</a>); " +
+    `<i>La Monarchie franque</i>: ${VOLUMES.v3}, from the University of Toronto copy (` +
+    `<a href="https://archive.org/details/histoiredesinsti03fustuoft">histoiredesinsti03fustuoft</a>) and the New ` +
+    `York Public Library copy (<a href="https://archive.org/details/histoiredesinst12coulgoog">` +
+    "histoiredesinst12coulgoog</a>); public domain.",
   corpus: "Fustel de Coulanges",
   searchHint: "Accents, capitals, and ligatures are optional: <i>cite</i> finds <i>cité</i>, <i>ame</i> finds " +
     "<i>âme</i>, <i>moeurs</i> finds <i>mœurs</i>. The text keeps 1864 spellings (<i>complétement</i>, <i>privilége</i>, " +
@@ -112,7 +120,7 @@ export const site: ReaderSite = {
   }, {
     id: "institutions",
     title: "Histoire des institutions politiques de l’ancienne France",
-    subtitle: "Numa Denis Fustel de Coulanges · La Gaule romaine · L’Invasion germanique (1891)",
+    subtitle: "Numa Denis Fustel de Coulanges · Tomes I–III (Hachette, 1888–1891)",
     intro: "Fustel’s life work, left unfinished at his death in 1889 and completed from his manuscript by Camille " +
       "Jullian: how the political institutions of France grew, without a break, out of Roman Gaul. The first " +
       "volume, <i>La Gaule romaine</i>, studies the Gauls before the conquest—no nation, weak States, powerful " +
@@ -120,17 +128,20 @@ export const site: ReaderSite = {
       "the cities, taxes, law and justice. The second, <i>L’Invasion germanique et la fin de l’Empire</i>, " +
       "shows Gaul under the later Empire and the Germans before and during their entry into it, and argues that " +
       "the invasion was no conquest of one race by another but a slow settlement that left Roman institutions " +
-      "standing. Fustel’s and Jullian’s footnotes are given in French and English; " +
-      "Jullian’s additions stand in square brackets.",
+      "standing. The third, <i>La Monarchie franque</i>, the one volume Fustel saw through the press himself, " +
+      "describes the Merovingian government: a monarchy without national assemblies or a Frankish nobility, " +
+      "ruling through the Palace, counts, taxes, justice and the Church on Roman lines. Fustel’s and Jullian’s " +
+      "footnotes are given in French and English; Jullian’s additions stand in square brackets.",
     notes: {
-      credit: "Footnote of Fustel de Coulanges (Camille Jullian’s additions in square brackets), in the 1891 French " +
-        "and in English.",
+      credit: "Footnote of Fustel de Coulanges (Camille Jullian’s additions in square brackets), in the French of " +
+        "the Hachette edition and in English.",
       introLabel: "About this chapter",
     },
   }],
   groups: [
     INTRO_GROUP, BOOK_ONE_GROUP, BOOK_TWO_GROUP, BOOK_THREE_GROUP, BOOK_FOUR_GROUP, BOOK_FIVE_GROUP,
     GAULE_FRONT, GAULE_ONE, GAULE_TWO, INVASION_FRONT, INVASION_ONE, INVASION_TWO,
+    MONARCHIE_FRONT, MONARCHIE,
   ],
   works: [
     chapter({
@@ -1246,6 +1257,205 @@ export const site: ReaderSite = {
         "government and the landed aristocracy continued unchanged; the State’s weakening and the nobles’ " +
         "growth were only hastened.",
     }, "pp. 560–568"),
+    institutionsChapter("v3", {
+      slug: "monarchie-preface",
+      abbr: "MF Préf.",
+      title: "Préface",
+      english: "Preface",
+      group: MONARCHIE_FRONT,
+      summary: "Fustel announces that this volume treats only the political institutions of Merovingian Gaul, " +
+        "between 506 and 687, leaving private-law institutions to another volume. He asks whether that " +
+        "government came from Germany, from Rome, or from a Frankish king’s invention, and declares his " +
+        "method: the direct study of texts alone, without modern ideas.",
+    }, "pp. V–VI"),
+    institutionsChapter("v3", {
+      slug: "monarchie-1",
+      abbr: "MF 1",
+      title: "Chapitre I — Les documents",
+      english: "Chapter I — The Documents",
+      group: MONARCHIE,
+      summary: "Fustel surveys the sources for Merovingian Gaul: the histories of Gregory of Tours, Fortunatus and " +
+        "Fredegar, the Lives of saints, the laws and councils, the charters and formulas. Though all are in " +
+        "Latin, they are the work of Franks and Romans alike and suffice to show the institutions, provided " +
+        "they are read in full and without preconceived ideas.",
+    }, "pp. 1–33"),
+    institutionsChapter("v3", {
+      slug: "monarchie-2",
+      abbr: "MF 2",
+      title: "Chapitre II — La royauté",
+      english: "Chapter II — The Kingship",
+      group: MONARCHIE,
+      summary: "The Merovingian kingship was hereditary, not elective: the Salic Law and the chroniclers show sons " +
+        "inheriting the kingdom like a private estate, divided by lot among brothers, with no assembly ever " +
+        "choosing a king. The ceremony of raising on a shield and the oath of fidelity were acts of " +
+        "subjection, and the other Germanic kingdoms followed the same rules.",
+    }, "pp. 33–62"),
+    institutionsChapter("v3", {
+      slug: "monarchie-3",
+      abbr: "MF 3",
+      title: "Chapitre III — Existait-il des assemblées du peuple franc ?",
+      english: "Chapter III — Were There Assemblies of the Frankish People?",
+      group: MONARCHIE,
+      summary: "Fustel asks whether the Franks brought the national assemblies of ancient Germany into Gaul. Reading " +
+        "Gregory of Tours exactly, he finds under Clovis only armies reviewed, harangued, and obedient, and " +
+        "in the sixth century no Frankish assembly at all; the other Germanic States show none either. " +
+        "Assemblies of a new kind appear only in the seventh century.",
+    }, "pp. 63–76"),
+    institutionsChapter("v3", {
+      slug: "monarchie-4",
+      abbr: "MF 4",
+      title: "Chapitre IV — Existait-il une noblesse franque ? Leudes, Antrustions, Optimates",
+      english: "Chapter IV — Was There a Frankish Nobility? Leudes, Antrustions, Optimates",
+      group: MONARCHIE,
+      summary: "Fustel argues that the Franks had no hereditary nobility. Leudes and antrustions were men bound to " +
+        "the king by personal dependence; optimates and proceres were his courtiers and officials, whom he " +
+        "made and unmade; the nobiles of the saints’ Lives denote no caste. Burgundians, Goths and Lombards " +
+        "had none either; only peoples left in Germany kept one.",
+    }, "pp. 76–87"),
+    institutionsChapter("v3", {
+      slug: "monarchie-5",
+      abbr: "MF 5",
+      title: "Chapitre V — Du conseil des rois mérovingiens",
+      english: "Chapter V — The Council of the Merovingian Kings",
+      group: MONARCHIE,
+      summary: "Around the Merovingian king there was always a council, never a national assembly: bishops, abbots " +
+        "and high officials, whom he summoned at will, sat there by no right and represented no people. The " +
+        "sessions show neither debate nor vote; the king uses the council to give his acts more force, and " +
+        "every act he issues records its assent.",
+    }, "pp. 87–98"),
+    institutionsChapter("v3", {
+      slug: "monarchie-6",
+      abbr: "MF 6",
+      title: "Chapitre VI — Du pouvoir législatif",
+      english: "Chapter VI — On the Legislative Power",
+      group: MONARCHIE,
+      summary: "Merovingian writers never say who held the legislative power, so Fustel looks to the laws " +
+        "themselves. Salic, Ripuarian and royal edicts alike show the king legislating, with his great men as " +
+        "counselors, as under the Roman emperors. No people or national assembly ever made a law; the " +
+        "Burgundians, Goths and Lombards were the same.",
+    }, "pp. 99–115"),
+    institutionsChapter("v3", {
+      slug: "monarchie-7",
+      abbr: "MF 7",
+      title: "Chapitre VII — Étendue du pouvoir royal",
+      english: "Chapter VII — Extent of the Royal Power",
+      group: MONARCHIE,
+      summary: "Fustel argues that Merovingian royal power was absolute: no assembly, aristocracy, or people limited " +
+        "it, and publicus meant simply “royal.” The king ruled Franks and Romans alike through the same " +
+        "agents, and his titles, forms of address, and law of lese-majesty were Roman, as in the other " +
+        "Germanic kingdoms.",
+    }, "pp. 116–135"),
+    institutionsChapter("v3", {
+      slug: "monarchie-8",
+      abbr: "MF 8",
+      title: "Chapitre VIII — Le Palais",
+      english: "Chapter VIII — The Palace",
+      group: MONARCHIE,
+      summary: "The Merovingian Palace was both the king’s household and the center of government: its domestic " +
+        "officers, chancery, Treasury, domestici and count of the Palace served also as the kingdom’s supreme " +
+        "council and court. Franks and Romans served together, and the Visigothic, Italian and Lombard courts " +
+        "match it, so its offices came from the Empire.",
+    }, "pp. 135–165"),
+    institutionsChapter("v3", {
+      slug: "monarchie-9",
+      abbr: "MF 9",
+      title: "Chapitre IX — Le maire du Palais",
+      english: "Chapter IX — The Mayor of the Palace",
+      group: MONARCHIE,
+      summary: "The mayor of the Palace was originally the chief of the royal household, an office with Roman and " +
+        "probably Germanic precedents. Because the Palace held all government, he became the king’s prime " +
+        "minister. He was appointed by the king, not elected by the great men; only later disorders made him " +
+        "independent.",
+    }, "pp. 166–183"),
+    institutionsChapter("v3", {
+      slug: "monarchie-10",
+      abbr: "MF 10",
+      title: "Chapitre X — L’administration provinciale",
+      english: "Chapter X — The Provincial Administration",
+      group: MONARCHIE,
+      summary: "The Franks kept the Roman city as the only real administrative district; pagus came to mean the " +
+        "whole city, and territorial hundreds appear only in the eighth century. The king appointed and " +
+        "dismissed a count in each city, with dukes above him and vicars and centenarii below; there were no " +
+        "local assemblies, and the other Germanic kingdoms did the same.",
+    }, "pp. 183–242"),
+    institutionsChapter("v3", {
+      slug: "monarchie-11",
+      abbr: "MF 11",
+      title: "Chapitre XI — Les impôts",
+      english: "Chapter XI — Taxes",
+      group: MONARCHIE,
+      summary: "Fustel finds no clear Germanic idea of taxation, while the Roman taxes survived in Merovingian Gaul: " +
+        "customs and tolls, the right of lodging, and above all the land tax, still assessed by cadastres and " +
+        "collected through exactors. The Franks paid them too, with no privilege of race; the tax stayed " +
+        "public, as in the other Germanic kingdoms.",
+    }, "pp. 242–287"),
+    institutionsChapter("v3", {
+      slug: "monarchie-12",
+      abbr: "MF 12",
+      title: "Chapitre XII — Le service militaire",
+      english: "Chapter XII — Military Service",
+      group: MONARCHIE,
+      summary: "With the Roman permanent, paid army gone, the Frankish kings waged war almost yearly by levying the " +
+        "whole civilian population, Roman and Frank alike, through counts and other civil officials. Unpaid, " +
+        "untrained, and living off the land, these mass levies ravaged their own country and were often " +
+        "routed. Fustel finds nothing feudal in them.",
+    }, "pp. 288–303"),
+    institutionsChapter("v3", {
+      slug: "monarchie-13",
+      abbr: "MF 13",
+      title: "Chapitre XIII — Le pouvoir judiciaire",
+      english: "Chapter XIII — The Judicial Power",
+      group: MONARCHIE,
+      summary: "Fustel shows from the laws, the narratives and the acts that justice under the Merovingians belonged " +
+        "to the king and his officials, the count judging with notables beside him, never a popular assembly; " +
+        "the other Germanic kingdoms agree. Fines, compositions and freda made justice a major royal revenue, " +
+        "which the Middle Ages later treated as a domain.",
+    }, "pp. 304–406"),
+    institutionsChapter("v3", {
+      slug: "monarchie-14",
+      abbr: "MF 14",
+      title: "Chapitre XIV — Comment les hommes étaient jugés",
+      english: "Chapter XIV — How Men Were Judged",
+      group: MONARCHIE,
+      summary: "Judicial procedure under the Merovingians: citation and prosecution, proof by documents, witnesses, " +
+        "ordeals, oath and duel, then punishment and composition. Fustel shows that death and bodily " +
+        "penalties were really inflicted, while composition—a voluntary, private agreement for money, drawn " +
+        "from Germanic custom, Roman practice and Church influence—was settled before the count and " +
+        "rachimburgi.",
+    }, "pp. 406–507"),
+    institutionsChapter("v3", {
+      slug: "monarchie-15",
+      abbr: "MF 15",
+      title: "Chapitre XV — Rapports des rois avec l’Église",
+      english: "Chapter XV — The Relations of the Kings with the Church",
+      group: MONARCHIE,
+      summary: "The Frankish kings found in Gaul a powerful, independent episcopate. They took over the appointment " +
+        "of bishops and the summoning of councils, yet this only strengthened the bishops: rich in lands and " +
+        "men, patrons of freedmen and the poor, sacred and independent of the crown, they became petty " +
+        "sovereigns who in the seventh century shared public authority with the counts.",
+    }, "pp. 507–598"),
+    institutionsChapter("v3", {
+      slug: "monarchie-16",
+      abbr: "MF 16",
+      title: "Chapitre XVI — Le CONVENTUS ou la réunion générale du peuple",
+      english: "Chapter XVI — The Conventus, or the General Gathering of the People",
+      group: MONARCHIE,
+      summary: "The conventus generalis is absent from the sixth century, when the king consulted only the optimates " +
+        "of his Palace; neither the treaty of Andelot nor the edict of 614 was an aristocratic victory over " +
+        "the monarchy. The seventh-century gathering grew from it: officials and bishops summoned by the " +
+        "king, each with a retinue, and a people that never deliberated.",
+    }, "pp. 598–648"),
+    institutionsChapter("v3", {
+      slug: "monarchie-conclusion",
+      abbr: "MF Concl.",
+      title: "Conclusion",
+      english: "Conclusion",
+      group: MONARCHIE,
+      summary: "Surveying the whole Merovingian government, Fustel finds the monarchy the sole dominant institution, " +
+        "with no independent nobility, people or national assembly; all administration, justice, taxation and " +
+        "war derive from the king. Its institutions are mostly Roman, those of the fourth-century empire; the " +
+        "invasion brought neither liberty nor feudalism into the political order.",
+    }, "pp. 649–651"),
   ],
   sourceNotes: {
     e: `<span class="badge" title="Tagged by UDPipe 2 (french-gsd-ud-2.17-251125) and not checked word by word">machine-tagged</span>`,

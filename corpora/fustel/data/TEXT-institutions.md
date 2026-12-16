@@ -1,13 +1,15 @@
 # How the *Histoire des institutions politiques de l’ancienne France* was made
 
 Numa Denis Fustel de Coulanges, *Histoire des institutions politiques de l’ancienne France*, in the six-volume
-edition Hachette published from 1888 to 1892, the last three revised and completed from his manuscript and notes by
-Camille Jullian after Fustel’s death in 1889. The volumes are in the public domain.
+edition Hachette published from 1888 to 1892. Fustel saw tome III (1888) through the press; tome IV appeared just
+after his death in 1889, and tomes I, II, V and VI were revised and completed from his manuscript and notes by Camille
+Jullian. The volumes are in the public domain.
 
 | Tome | Title | Printing | Scan transcribed (copy A) | Second copy (B) |
 | --- | --- | --- | --- | --- |
 | I | *La Gaule romaine* | Paris: Hachette, 1891 | [`histoiredesinsti01fustuoft`](https://archive.org/details/histoiredesinsti01fustuoft) (University of Toronto) | [`histoiredesinst13coulgoog`](https://archive.org/details/histoiredesinst13coulgoog) (New York Public Library) |
 | II | *L’Invasion germanique et la fin de l’Empire* | Paris: Hachette, 1891 | [`histoiredesinsti02fustuoft`](https://archive.org/details/histoiredesinsti02fustuoft) (University of Toronto) | [`histoiredesinst11coulgoog`](https://archive.org/details/histoiredesinst11coulgoog) (New York Public Library) |
+| III | *La Monarchie franque* | Paris: Hachette, 1888 | [`histoiredesinsti03fustuoft`](https://archive.org/details/histoiredesinsti03fustuoft) (University of Toronto) | [`histoiredesinst12coulgoog`](https://archive.org/details/histoiredesinst12coulgoog) (New York Public Library) |
 
 ## Method
 
@@ -33,8 +35,7 @@ and inside « »). Italics and letter-spacing are not marked. Superscript letter
 ## What is left out
 
 - The half-titles and title pages, the list of the author’s works, the table of contents, running heads, page
-  numbers and printer’s signatures; the volume title on the first page of the text (*La Gaule romaine*, *L’Invasion
-  germanique et la fin de l’Empire*).
+  numbers and printer’s signatures; the volume title on the first page of the text of each tome.
 - The blank p. 140 of tome I.
 - The footnote markers in the French: each footnote is attached to its row, and the English marks its place.
 
@@ -152,3 +153,104 @@ given as printed. Notes are marked n.
 | 476 n. 1, n. 3 | *empèchèrent*, *prilia* | *empêchèrent*, *prælia* |
 | 506 | *ètre*, *revètir* | *être*, *revêtir* |
 | 532 n. 1 | *Quant on lit* | *Quand on lit* |
+
+### Tome III
+
+| Page | Print | Text |
+| --- | --- | --- |
+| v | *intérèt*, *elle-mème*, *il tieut* | *intérêt*, *elle-même*, *il tient* |
+| 4; 4 n. 2 | *les Francs..*, *à un vre* | *les Francs.*, *à un livre* |
+| 7 | *et mème à* | *et même à* |
+| 20 n. 1 | *arcivia* | *archivia* |
+| 23 n. 1 | *de de Saint-Bertin* | *de Saint-Bertin* |
+| 37 n. 2 | *æquà* | *æqua* |
+| 48 | *évèques* | *évêques* |
+| 49 | *choniqueur* | *chroniqueur* |
+| 52 n. 5 | *ublimavit* | *sublimavit* |
+| 67 | *prèche* | *prêche* |
+| 73 n. 2 | *inter cos* | *inter eos* |
+| 81; 81 n. 3 | *àges*, *o cciserit* | *âges*, *occiserit* |
+| 84 | *évèque* | *évêque* |
+| 88 | *législàtif* | *législatif* |
+| 89 | *óptimates*, *intérèts* | *optimates*, *intérêts* |
+| 90 n. 1, n. 6 | *auces*, *diplome de* | *duces*, *diplôme de* |
+| 91; 91 n. | *diplòmes*, *Diplòme* | *diplômes*, *Diplôme* |
+| 96 n. 2 | *mème* | *même* |
+| 104 n. 5 | *évèques* | *évêques* |
+| 111 | *plutòt* | *plutôt* |
+| 113 n. 1 | *corum* | *eorum* |
+| 117 n. 3 | *mème* | *même* |
+| 119 n. 2 | *auctoritalem* | *auctoritatem* |
+| 123 n. 1 | *évèque* | *évêque* |
+| 132 n. 6 | *son ivre*, *royal rancs* | *son livre*, *royal francs* |
+| 134 n. 3 | *roya’.* | *royal.* |
+| 138 n. 3 | *roi scn fils*, *paraìt* | *roi son fils*, *paraît* |
+| 142 n. 3 | *tailere* | *fallere* |
+| 152 n. 3 | *Diglomata, Pertz* | *Diplomata, Pertz* |
+| 158 | *problable* | *probable* |
+| 175 n. 2 | *humilitaie* | *humilitate* |
+| 176 | *lE’mpire*, *fontionnaire* | *l’Empire*, *fonctionnaire* |
+| 192 n. | *Chroniqne* | *Chronique* |
+| 198 n. 3 | *Lex omana* | *Lex Romana* |
+| 205 n. | *còté* | *côté* |
+| 207 n. 3 | *perfecle* | *perfecte* |
+| 212 | *d enomination* | *de nomination* |
+| 213 n. 5 | *ut ci* | *ut ei* |
+| 214 n. | *mème* | *même* |
+| 217 n. 4 | *patricialu* | *patriciatu* |
+| 225 | *ietons* | *jetons* |
+| 227 n. 1 | *en-tète* | *en-tête* |
+| 238 | *il sont* | *ils sont* |
+| 250 n. 5 | *vermittantur* | *permittantur* |
+| 260 | *avaient dù* | *avaient dû* |
+| 262 n. 1 | *pulios* | *pullos* |
+| 288 | *rappelie* | *rappelle* |
+| 309 n. 1 | *malius* | *mallus* |
+| 315 | *remplace dans* | *remplacé dans* |
+| 320 n. 5 | *udiciis* | *judiciis* |
+| 347 | *il étaient* | *ils étaient* |
+| 353 n. 5 | *ou nous avons* | *où nous avons* |
+| 357 n. 1 | *et cos qui* | *et eos qui* |
+| 367 n. 2 | *Màcon* | *Mâcon* |
+| 385 n. | *mème* | *même* |
+| 388 n. 1 | *prètre* | *prêtre* |
+| 390 | *mèmes* | *mêmes* |
+| 393 | *lui-mème* | *lui-même* |
+| 396 | *que nous déjà vu* | *que nous avons déjà vu* |
+| 424 n. 1, n. 2 | *sustineal*, *exstilerit* | *sustineat*, *exstiterit* |
+| 431 n. 1 | *fecissel* | *fecisset* |
+| 443 | *procurér* | *procurer* |
+| 449 n. 2 | *peieraret* | *pejeraret* |
+| 468 | *culpabilité tut* | *culpabilité fut* |
+| 470 | *arrèter* | *arrêter* |
+| 473 n. 4 | *dextér* | *dexter* |
+| 479 n. 2 | *composítio* | *compositio* |
+| 480 n. 1 | *maitre* | *maître* |
+| 491 | *intérèts* | *intérêts* |
+| 505 n. 1 | *transsolsisse* | *transsolvisse* |
+| 518 n. 2 | *oraoria* | *oratoria* |
+| 522 n. 1 | *reliiosi* | *religiosi* |
+| 524 n. 1 | *ὑμὰς* | *ὑμᾶς* |
+| 525 | *tìnt* | *tînt* |
+| 528 | *évèques* | *évêques* |
+| 531; 531 n. | *un plus peu net*, *mauum* | *un peu plus net*, *manum* |
+| 533 | *arrètée*, *évèques* | *arrêtée*, *évêques* |
+| 535 | *intérèts*, *mèmes* | *intérêts*, *mêmes* |
+| 548 | *évèché* | *évêché* |
+| 572 | *resultait* | *résultait* |
+| 573 | *plutòt* | *plutôt* |
+| 601 n. 1 | *parait* | *paraît* |
+| 602 | note calls printed in reverse order (*mars »²*, *Cologne¹*) | *mars »¹*, *Cologne²* |
+| 604 n. 1, n. 2 | *qucd*, *goùtent* | *quod*, *goûtent* |
+| 606; 606 n. 1 | *l’ètre*, *JX, 11* | *l’être*, *IX, 11* |
+| 608 n. 2 | *præbuzrunt* | *præbuerunt* |
+| 617 | *« une révolution ». dont* | *« une révolution », dont* |
+| 611 | *évèques* | *évêques* |
+| 613 n. 1 | *d’intérèt* | *d’intérêt* |
+| 615 | *intérèt*, *prèta*, *ètre révoqué* | *intérêt*, *prêta*, *être révoqué* |
+| 619 | *évèques* | *évêques* |
+| 620 n. 3 | *Màcon* | *Mâcon* |
+| 629 | *mechanceté* | *méchanceté* |
+| 635 | *empècher* | *empêcher* |
+| 637 | *au mois au mai* | *au mois de mai* |
+| 642 | *fùt* | *fût* |
