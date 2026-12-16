@@ -12,6 +12,7 @@ Jullian. The volumes are in the public domain.
 | III | *La Monarchie franque* | Paris: Hachette, 1888 | [`histoiredesinsti03fustuoft`](https://archive.org/details/histoiredesinsti03fustuoft) (University of Toronto) | [`histoiredesinst12coulgoog`](https://archive.org/details/histoiredesinst12coulgoog) (New York Public Library) |
 | IV | *L’Alleu et le domaine rural pendant l’époque mérovingienne* | Paris: Hachette, 1889 | [`histoiredesinst04fust`](https://archive.org/details/histoiredesinst04fust) (University of Toronto) | [`histoiredesinst04coulgoog`](https://archive.org/details/histoiredesinst04coulgoog) (New York Public Library) |
 | V | *Les Origines du système féodal : le bénéfice et le patronat pendant l’époque mérovingienne* | Paris: Hachette, 1890 | [`histoiredesinst05fust`](https://archive.org/details/histoiredesinst05fust) (University of Toronto) | [`histoiredesinst08coulgoog`](https://archive.org/details/histoiredesinst08coulgoog) (New York Public Library) |
+| VI | *Les Transformations de la royauté pendant l’époque carolingienne* | Paris: Hachette, 1892 | [`histoiredesinst06fust`](https://archive.org/details/histoiredesinst06fust) (University of Toronto) | [`histoiredesinst06coulgoog`](https://archive.org/details/histoiredesinst06coulgoog) (New York Public Library) |
 
 ## Method
 
@@ -28,10 +29,11 @@ preface and introduction use their roman page numbers (*v.1*). A paragraph that 
 sentence end nearest the break. Footnotes, numbered from 1 on each page, are attached to the row that carries their
 marker; a note that runs over a page is joined into one. A note called from a heading (tome I p. 141) is attached to
 the paragraph after it. Where copy A lacks a page (tome IV pp. 70–71, where it repeats two other leaves), copy B is
-transcribed instead; where copy B lacks a page (about twenty in tome V), copy A alone was read. Tome IV’s opening
-notice prints no heading; *[Avertissement]* is supplied in brackets. In tome V the call of note 2 on p. 158 is not
-printed; it is supplied after « Loi Ripuaire », which the note discusses, so the two calls on that page stand out of
-order. The small-capital century numerals are written as capitals (*VIe siècle*) and the plural of *n°* as *n°s*.
+transcribed instead; where copy B lacks a page (about twenty in tome V, six in tome VI), copy A alone was read.
+Tome IV’s opening notice prints no heading; *[Avertissement]* is supplied in brackets. In tome V the call of note 2
+on p. 158 is not printed; it is supplied after « Loi Ripuaire », which the note discusses, so the two calls on that
+page stand out of order. The small-capital century numerals are written as capitals (*VIe siècle*) and the plural of
+*n°* as *n°s*.
 
 The text keeps the spelling, punctuation and capitals of the print, including unaccented capital *A* for *À*, and
 Jullian’s square brackets, which mark his additions. Spacing follows French usage (a space before *;* *:* *?* *!*
@@ -401,3 +403,97 @@ given as printed. A word dropped by the printer is supplied only in the English 
 | 410 | *une oule* | *une foule* |
 | 422 n. 1 | *mmunitatibus* | *immunitatibus* |
 | 429 | *prètent* | *prêtent* |
+
+### Tome VI
+
+| Page | Print | Text |
+| --- | --- | --- |
+| iv n. 1 | *Le patronage el la fidélité* | *Le patronage et la fidélité* |
+| viii n. | *intérèt. Il ne sera* | *intérêt. Il ne sera* |
+| xiv | *Bordcaux* | *Bordeaux* |
+| 12 | *ces conquètes* | *ces conquêtes* |
+| 25 | *l’Empirè* | *l’Empire* |
+| 33 | *devrais plutòt* | *devrais plutôt* |
+| 39 n. 2 | *loca transilus erat* | *loca transitus erat* |
+| 47 | *d’elles-mèmes*, *vertù de saint* | *d’elles-mêmes*, *vertu de saint* |
+| 48 n. 4 | *Ilistoria Francorum* | *Historia Francorum* |
+| 57 | *òu romaines* | *ou romaines* |
+| 78 n. 3 | *— Mème pour* | *— Même pour* |
+| 79 | *qu’èn principe* | *qu’en principe* |
+| 83 n. 1, n. 2 | *cos noluit*, *plus loin. p. 99* | *eos noluit*, *plus loin, p. 99* |
+| 96 n. 1 | *ponteficalem* | *pontificalem* |
+| 107 | *à mor* | *à mort* |
+| 109 n. 1 | *évèques qui* | *évêques qui* |
+| 110 n. | *Ébroin fùt* | *Ébroin fût* |
+| 117 n. 2 | *credebar* | *credebat* |
+| 122 n. 1 | *Zeuner* | *Zeumer* |
+| 129 | *auçun*, *expreşsions* | *aucun*, *expressions* |
+| 131 n. 2 | *senatores-nuncupavimus* | *senatores nuncupavimus* |
+| 151 n. | *instruction fut poussée* | *instruction fût poussée* |
+| 155 n. 1 | *dèinceps* | *deinceps* |
+| 178 | *des comtés destitués* | *des comtes destitués* |
+| 187 n. 4 | *gubèrnabat* | *gubernabat* |
+| 229 n. 2 | *— Mèmes expressions* | *— Mêmes expressions* |
+| 231; 231 n. 5 | *sanetifié*, *regale éstis* | *sanctifié*, *regale estis* |
+| 240 n. 6 | *Fratèrnæ* | *Fraternæ* |
+| 246 | *douze-ans* | *douze ans* |
+| 265 | *Australie*, *ses fils. et* | *Austrasie*, *ses fils, et* |
+| 273 n. 3 | *palctio* | *palatio* |
+| 275; 275 n. 5 | *ehacun*, *ci obviam* | *chacun*, *ei obviam* |
+| 276 n. 2 | *De même, ’Anonyme* | *De même, l’Anonyme* |
+| 290 n. 1 | *partır de 775* | *partir de 775* |
+| 297 | *Charles Martèl* | *Charles Martel* |
+| 307 | *léttres* | *lettres* |
+| 317 n. 1 | *ont essayer de* | *ont essayé de* |
+| 325 n. 3 | *personnages qu sont* | *personnages qui sont* |
+| 365 n. 3 | *Chronique le Moissac*, *Francorun,* | *Chronique de Moissac*, *Francorum,* |
+| 371 n. 1 | *Mèmes Annales* | *Mêmes Annales* |
+| 393 n. 1 | *— Mèmes expressions* | *— Mêmes expressions* |
+| 394 n. 2 | *— Mèmes expressions* | *— Mêmes expressions* |
+| 406 n. 1, n. 2 | *qu’Ilincmar*, *plus loin. p. 480* | *qu’Hincmar*, *plus loin, p. 480* |
+| 409 | *les comies* | *les comtes* |
+| 414 | *de Germanic n’étaient* | *de Germanie n’étaient* |
+| 417 n. 1 | *provineiam* | *provinciam* |
+| 424 n. 1 | *Chauvé* | *Chauve* |
+| 436 n. 2 | *les mèmes limites*, *ces mèmes decani* | *les mêmes limites*, *ces mêmes decani* |
+| 437 n. 1 | *ècclesiæ*, *siatuti* | *ecclesiæ*, *statuti* |
+| 438 n. 1 | *vicariis ét centenariis* | *vicariis et centenariis* |
+| 441 | *dresser. laisse* | *dresser, laisse* |
+| 444 n. 1 | *habere. sont* | *habere, sont* |
+| 448 n. 2 | *aurait dù remarquer* | *aurait dû remarquer* |
+| 455 n. 2 | *(Baluze. col. 408)* | *(Baluze, col. 408)* |
+| 456 n. 2 | *817 [818-819, ef. Boretius* | *817 [818-819, cf. Boretius* |
+| 478 | *mêmede* | *même de* |
+| 479 n. 1 | *Bouquet, t. VI, t. 361* | *Bouquet, t. VI, p. 361* |
+| 486 n. 1 | *Verfassungegeschichte* | *Verfassungsgeschichte* |
+| 487 n. 1 | *frnaci* | *franci* |
+| 490 n. 1, n. 3; 490 | *Ou plutòt encore*, *Celera*, *doit l’ètre* | *Ou plutôt encore*, *Cetera*, *doit l’être* |
+| 508 n. 2 | *diplòmes accordant*, *paralæ* | *diplômes accordant*, *paratæ* |
+| 509 | *l’État fìt* | *l’État fît* |
+| 510; 510 n. 1 | *troupe qui fùt*, *conquèle de la Saxe* | *troupe qui fût*, *conquête de la Saxe* |
+| 510 n. 2 | *synonome* | *synonyme* |
+| 512 n. 3 | *guerre dù par* | *guerre dû par* |
+| 513 | *Mème en campagne* | *Même en campagne* |
+| 516 n. 1 | *Præparare sè* | *Præparare se* |
+| 517 | *agricoie* | *agricole* |
+| 519 n. 1, n. 2 | *Mèmes règles*, *ont dù, en vertu* | *Mêmes règles*, *ont dû, en vertu* |
+| 521 n. 4 | *suctum* | *scutum* |
+| 539 n. | *aurait dù remarquer* | *aurait dû remarquer* |
+| 559 | *une une formule* | *une formule* |
+| 561 n. 7 | *discutiánt* | *discutiant* |
+| 563 n. 1 | *année 802; art. 30* | *année 802, art. 30* |
+| 600 | *qu’il fùt viager* | *qu’il fût viager* |
+| 602 n. 2 | *innotescerz* | *innotescere* |
+| 605 n. 2 | *Boretius; p. 167* | *Boretius, p. 167* |
+| 611 n. 1 | *habuèrit* | *habuerit* |
+| 627 n. 1 | *portan, la* | *portant, la* |
+| 634 n. 4 | *saiassez* | *sait assez* |
+| 635 n. | *un mème mot* | *un même mot* |
+| 640 n. | *un intérèt plus grand* | *un intérêt plus grand* |
+| 643 | *cònflit* | *conflit* |
+| 655 n. 4 | *Pertz, p. 536j)* | *Pertz, p. 536])* |
+| 659 | *qu’il fìt autrement* | *qu’il fît autrement* |
+| 665 | *et quand aux malls* | *et quant aux malls* |
+| 685 n. 1 | *sàlvesio* | *salvesio* |
+| 691 n. | *præsulèm* | *præsulem* |
+| 696 n. 6 | *ut venirel* | *ut veniret* |

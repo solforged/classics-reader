@@ -32,6 +32,8 @@ const VOLUMES = {
   v5: `${INSTITUTIONS}, [t. V:] Les Origines du système féodal: le bénéfice et le patronat pendant l’époque ` +
     "mérovingienne, revu et complété sur le manuscrit et d’après les notes de l’auteur par Camille Jullian " +
     "(Paris: Hachette, 1890)",
+  v6: `${INSTITUTIONS}, [t. VI:] Les Transformations de la royauté pendant l’époque carolingienne, ouvrage revu et ` +
+    "complété sur le manuscrit et d’après les notes de l’auteur par Camille Jullian (Paris: Hachette, 1892)",
 } as const;
 const INSTITUTIONS_ENGLISH = "A new English translation drafted for this reader directly from the French, with the " +
   "footnotes of Fustel de Coulanges and Camille Jullian in French and English. It is not a published translation.";
@@ -47,6 +49,11 @@ const ALLEU_FRONT = "L’Alleu et le domaine rural · Avertissement et introduct
 const ALLEU = "L’Alleu et le domaine rural";
 const FEODAL_FRONT = "Les Origines du système féodal · Préface et introduction";
 const FEODAL = "Les Origines du système féodal";
+const ROYAUTE_FRONT = "Les Transformations de la royauté · Préface";
+const ROYAUTE_ONE = "Les Transformations de la royauté · Livre I · L’Affaiblissement de l’autorité publique";
+const ROYAUTE_TWO = "Les Transformations de la royauté · Livre II · L’Avènement des Carolingiens";
+const ROYAUTE_THREE = "Les Transformations de la royauté · Livre III · Les Institutions monarchiques";
+const ROYAUTE_FOUR = "Les Transformations de la royauté · Livre IV · Le Triomphe de la féodalité";
 
 const chapter = (
   work: Pick<WorkInfo, "slug" | "abbr" | "title" | "english" | "summary" | "group">,
@@ -83,7 +90,8 @@ export const site: ReaderSite = {
     "<i>Le Régime municipal disparaît</i>). Beside it, the sequel that carries the same inquiry from Roman Gaul to " +
     "the Franks, the <i>Histoire des institutions politiques de l’ancienne France</i>: <i>La Gaule romaine</i>, " +
     "<i>L’Invasion germanique et la fin de l’Empire</i>, <i>La Monarchie franque</i>, <i>L’Alleu et le domaine " +
-    "rural</i> and <i>Les Origines du système féodal</i>. Click any French word " +
+    "rural</i>, <i>Les Origines du système féodal</i> and <i>Les Transformations de la royauté pendant l’époque " +
+    "carolingienne</i>. Click any French word " +
     "for its lemma, grammar, Wiktionary entry, and glossary notes.",
   credits: `French text: ${EDITION}, from the validated French Wikisource edition (` +
     `<a href="https://fr.wikisource.org/wiki/La_Cit%C3%A9_antique,_1864">La Cité antique, 1864</a>, proofread against ` +
@@ -111,7 +119,11 @@ export const site: ReaderSite = {
     `<i>Les Origines du système féodal</i>: ${VOLUMES.v5}, from the University of Toronto copy (` +
     `<a href="https://archive.org/details/histoiredesinst05fust">histoiredesinst05fust</a>) and the New York ` +
     `Public Library copy (<a href="https://archive.org/details/histoiredesinst08coulgoog">` +
-    "histoiredesinst08coulgoog</a>); public domain.",
+    "histoiredesinst08coulgoog</a>); " +
+    `<i>Les Transformations de la royauté</i>: ${VOLUMES.v6}, from the University of Toronto copy (` +
+    `<a href="https://archive.org/details/histoiredesinst06fust">histoiredesinst06fust</a>) and the New York ` +
+    `Public Library copy (<a href="https://archive.org/details/histoiredesinst06coulgoog">` +
+    "histoiredesinst06coulgoog</a>); public domain.",
   corpus: "Fustel de Coulanges",
   searchHint: "Accents, capitals, and ligatures are optional: <i>cite</i> finds <i>cité</i>, <i>ame</i> finds " +
     "<i>âme</i>, <i>moeurs</i> finds <i>mœurs</i>. The text keeps 1864 spellings (<i>complétement</i>, <i>privilége</i>, " +
@@ -137,7 +149,7 @@ export const site: ReaderSite = {
   }, {
     id: "institutions",
     title: "Histoire des institutions politiques de l’ancienne France",
-    subtitle: "Numa Denis Fustel de Coulanges · Tomes I–V (Hachette, 1888–1891)",
+    subtitle: "Numa Denis Fustel de Coulanges · Tomes I–VI (Hachette, 1888–1892)",
     intro: "Fustel’s life work, left unfinished at his death in 1889 and completed from his manuscript by Camille " +
       "Jullian: how the political institutions of France grew, without a break, out of Roman Gaul. The first " +
       "volume, <i>La Gaule romaine</i>, studies the Gauls before the conquest—no nation, weak States, powerful " +
@@ -152,8 +164,10 @@ export const site: ReaderSite = {
       "Merovingian estate: the allod, the great domain and its slaves, freedmen, coloni and tenures. The fifth, " +
       "<i>Les Origines du système féodal</i>, completed by Jullian, finds the roots of feudalism not in the " +
       "Germanic war band but in Roman and Merovingian private law: the precarium, the benefice, patronage and " +
-      "commendation, and the immunity. Fustel’s and Jullian’s footnotes are given in French and English; " +
-      "Jullian’s additions stand in square brackets.",
+      "commendation, and the immunity. The sixth and last, <i>Les Transformations de la royauté pendant l’époque " +
+      "carolingienne</i>, follows the Merovingian kingship’s loss of its public powers, the Carolingians’ rise " +
+      "through vassalage, the monarchy Charlemagne restored, and its dissolution into the feudal regime. Fustel’s " +
+      "and Jullian’s footnotes are given in French and English; Jullian’s additions stand in square brackets.",
     notes: {
       credit: "Footnote of Fustel de Coulanges (Camille Jullian’s additions in square brackets), in the French of " +
         "the Hachette edition and in English.",
@@ -164,6 +178,7 @@ export const site: ReaderSite = {
     INTRO_GROUP, BOOK_ONE_GROUP, BOOK_TWO_GROUP, BOOK_THREE_GROUP, BOOK_FOUR_GROUP, BOOK_FIVE_GROUP,
     GAULE_FRONT, GAULE_ONE, GAULE_TWO, INVASION_FRONT, INVASION_ONE, INVASION_TWO,
     MONARCHIE_FRONT, MONARCHIE, ALLEU_FRONT, ALLEU, FEODAL_FRONT, FEODAL,
+    ROYAUTE_FRONT, ROYAUTE_ONE, ROYAUTE_TWO, ROYAUTE_THREE, ROYAUTE_FOUR,
   ],
   works: [
     chapter({
@@ -1920,6 +1935,490 @@ export const site: ReaderSite = {
         "powerful lords. A feudal order thus already existed beside the State, though not yet in public law " +
         "and not yet military.",
     }, "pp. 427–430"),
+    institutionsChapter("v6", {
+      slug: "royaute-preface",
+      abbr: "TR Préf.",
+      title: "Préface",
+      english: "Preface",
+      group: ROYAUTE_FRONT,
+      summary: "Jullian explains how he assembled the volume from Fustel’s manuscripts, which parts are Fustel’s own " +
+        "and where he intervened, and presents the six volumes as a finished whole. He portrays Fustel as a " +
+        "reader of texts reacting against the Restoration historians, who read their own present into the " +
+        "past, yet himself a man of his age.",
+    }, "pp. I–XIV"),
+    institutionsChapter("v6", {
+      slug: "royaute-1-intro",
+      abbr: "TR 1 Intr.",
+      title: "Livre I — L’Affaiblissement de l’autorité publique sous les derniers Mérovingiens",
+      english: "Book One — The Weakening of Public Authority under the Last Merovingians",
+      group: ROYAUTE_ONE,
+      summary: "The precarium, the benefice, and patronage prepared the feudal regime but remained private practices " +
+        "in the sixth century. Fustel recalls the strong, hereditary, wholly monarchical State that Clovis " +
+        "organized, and announces that he will trace how, two centuries later, that authority had almost " +
+        "vanished under the same dynasty.",
+    }, "pp. 1–2"),
+    institutionsChapter("v6", {
+      slug: "royaute-1-1",
+      abbr: "TR 1.1",
+      title: "Livre I, Chapitre I — [Qu’il n’y a eu, contre la royauté, ni mouvement national, ni résistance de l’aristocratie]",
+      english: "Book One, Chapter I — [That There Was, against the Kingship, Neither a National Movement nor Resistance from the Aristocracy]",
+      group: ROYAUTE_ONE,
+      summary: "Fustel asks whether the Merovingian monarchy was weakened by a national uprising or an aristocratic " +
+        "resistance. From Gregory of Tours and Fredegar he shows that the revolts were local or military, the " +
+        "civil wars were quarrels between kings, Dagobert’s kingship was strong, and no political aim or " +
+        "right of election appears.",
+    }, "pp. 3–15"),
+    institutionsChapter("v6", {
+      slug: "royaute-1-2",
+      abbr: "TR 1.2",
+      title: "Livre I, Chapitre II — Le principe moral de l’autorité publique s’affaiblit",
+      english: "Book One, Chapter II — The Moral Principle of Public Authority Weakens",
+      group: ROYAUTE_ONE,
+      summary: "Fustel argues that the Merovingian kings themselves weakened public authority: their crimes, their " +
+        "greed for treasure, and their wars of private covetousness show a moral decline and an absence of " +
+        "political purpose. They treated kingship as a fortune rather than a function, and the very idea of " +
+        "the respublica vanished.",
+    }, "pp. 16–28"),
+    institutionsChapter("v6", {
+      slug: "royaute-1-3",
+      abbr: "TR 1.3",
+      title: "Livre I, Chapitre III — Comment les impôts ont disparu",
+      english: "Book One, Chapter III — How the Taxes Disappeared",
+      group: ROYAUTE_ONE,
+      summary: "Fustel shows that the Merovingian kings never abolished the Roman taxes and that no revolt overthrew " +
+        "them. They vanished because the kings came to regard taxation as plunder, bishops denounced and " +
+        "defeated it, and endless grants of immunity to churches, monasteries, and favorites left few people " +
+        "paying: the taxes remained in law, the taxpayers disappeared.",
+    }, "pp. 29–40"),
+    institutionsChapter("v6", {
+      slug: "royaute-1-4",
+      abbr: "TR 1.4",
+      title: "Livre I, Chapitre IV — Comment les rois mérovingiens ont perdu leur pouvoir judiciaire",
+      english: "Book One, Chapter IV — How the Merovingian Kings Lost Their Judicial Power",
+      group: ROYAUTE_ONE,
+      summary: "Fustel argues that the Merovingian kings lost their judicial power through four causes: their " +
+        "arbitrary and venal use of royal justice; the Church’s indulgence, which undermined the State’s " +
+        "penalties; the growth of episcopal jurisdiction; and countless immunities that removed whole domains " +
+        "and populations from the counts’ courts, leaving a sort of feudal justice.",
+    }, "pp. 40–51"),
+    institutionsChapter("v6", {
+      slug: "royaute-1-5",
+      abbr: "TR 1.5",
+      title: "Livre I, Chapitre V — Comment la royauté franque a perdu son système administratif",
+      english: "Book One, Chapter V — How the Frankish Kingship Lost Its Administrative System",
+      group: ROYAUTE_ONE,
+      summary: "Fustel shows that the Frankish kings kept the Roman system of dukes, counts, and lesser agents, but " +
+        "these officials, unsalaried and having bought their posts, lived off justice, fines, and extortion. " +
+        "General disaffection, not revolt, followed; it fed the grants of immunity that closed countless " +
+        "domains to the counts, so that the administrators remained while the administered vanished.",
+    }, "pp. 51–59"),
+    institutionsChapter("v6", {
+      slug: "royaute-1-6",
+      abbr: "TR 1.6",
+      title: "Livre I, Chapitre VI — D’une sorte d’aristocratie féodale au VIIe siècle",
+      english: "Book One, Chapter VI — Of a Sort of Feudal Aristocracy in the Seventh Century",
+      group: ROYAUTE_ONE,
+      summary: "Fustel argues that the seventh-century aristocracy was no hereditary caste but the Palace itself: " +
+        "bishops, dukes, counts, and officials whom the king’s favor made noble and rich. Gaining irremovable " +
+        "offices and local sovereignty, they formed a feudal ladder; during royal minorities they chose the " +
+        "mayors and used their assemblies to bind the kings.",
+    }, "pp. 60–84"),
+    institutionsChapter("v6", {
+      slug: "royaute-1-7",
+      abbr: "TR 1.7",
+      title: "Livre I, Chapitre VII — [La lutte entre les associations des grands]",
+      english: "Book One, Chapter VII — [The Struggle between the Associations of the Great Men]",
+      group: ROYAUTE_ONE,
+      summary: "Fustel argues that the seventh-century civil wars were no struggles of parties, classes, races, or " +
+        "of Austrasia against Neustria. The careers of Ebroin and Saint Leodegar show them to be quarrels " +
+        "between rival associations of Palace great men and bishops over offices and honors; the " +
+        "Carolingians, heirs of this aristocracy, will build on its patronage and fidelity.",
+    }, "pp. 85–111"),
+    institutionsChapter("v6", {
+      slug: "royaute-2-intro",
+      abbr: "TR 2 Intr.",
+      title: "Livre II — L’Avènement des Carolingiens",
+      english: "Book Two — The Accession of the Carolingians",
+      group: ROYAUTE_TWO,
+      summary: "Fustel opens Book Two by announcing the study of Carolingian society: the seven or eight generations " +
+        "who lived in Gaul under the family of Charlemagne. He will examine how they were governed, what " +
+        "their social condition was, and why feudal institutions came to prevail over them.",
+    }, "p. 113"),
+    institutionsChapter("v6", {
+      slug: "royaute-2-1",
+      abbr: "TR 2.1",
+      title: "Livre II, Chapitre I — Nos documents pour l’époque carolingienne",
+      english: "Book Two, Chapter I — Our Documents for the Carolingian Period",
+      group: ROYAUTE_TWO,
+      summary: "Fustel surveys the sources for the Carolingian age: annals, biographies, poems, letters of kings, " +
+        "popes and churchmen, capitularies, charters, formularies, polyptychs and saints’ lives. He concludes " +
+        "that they are numerous, contemporary and largely authentic, and that they suffice to reconstruct the " +
+        "government, society and landholding of the period.",
+    }, "pp. 113–123"),
+    institutionsChapter("v6", {
+      slug: "royaute-2-2",
+      abbr: "TR 2.2",
+      title: "Livre II, Chapitre II — [Origines de la famille carolingienne. — Qu’elle ne représente ni le sang ni l’esprit germanique]",
+      english: "Book Two, Chapter II — [Origins of the Carolingian Family — That It Represents Neither Germanic Blood nor the Germanic Spirit]",
+      group: ROYAUTE_TWO,
+      summary: "Fustel tests the theories that 753 was a political revolution or a Germanic invasion by tracing the " +
+        "Carolingians’ origins. They were an old family of the Merovingian aristocracy, partly of Roman " +
+        "senatorial descent through Ansbert, whose power rested on a long line of bishops and saints and on " +
+        "vast landed estates.",
+    }, "pp. 123–149"),
+    institutionsChapter("v6", {
+      slug: "royaute-2-3",
+      abbr: "TR 2.3",
+      title: "Livre II, Chapitre III — [Débuts de la famille Carolingienne. — Elle ne représente pas des traditions hostiles à la monarchie mérovingienne]",
+      english: "Book Two, Chapter III — [Beginnings of the Carolingian Family — It Does Not Represent Traditions Hostile to the Merovingian Monarchy]",
+      group: ROYAUTE_TWO,
+      summary: "Fustel studies the ancestors of Charlemagne to see whether they were hostile to the Merovingian " +
+        "regime. Arnulf and Pippin of Landen were ordinary Palace officials who rose by allying with Chlothar " +
+        "II; Pippin, as mayor of the Palace, headed both the administration and the vassalage, and was " +
+        "powerful through the Merovingian regime, not against it.",
+    }, "pp. 149–167"),
+    institutionsChapter("v6", {
+      slug: "royaute-2-4",
+      abbr: "TR 2.4",
+      title: "Livre II, Chapitre IV — Le gouvernement de Pépin II en Austrasie. — Que Pépin s’appuie surtout sur la vassalité",
+      english: "Book Two, Chapter IV — Pippin II’s Government in Austrasia — That Pippin Relies Chiefly on Vassalage",
+      group: ROYAUTE_TWO,
+      summary: "Pippin II rose in Austrasia not as a royal official but as a chief of faithful men, who gave " +
+        "themselves to him with their dependents; his power rested on vassalage. The Merovingian kings were " +
+        "still recognized there, as charters show, yet exercised no power: the mayor commanded the army, " +
+        "judged, and distributed offices and fiscal lands.",
+    }, "pp. 167–176"),
+    institutionsChapter("v6", {
+      slug: "royaute-2-5",
+      abbr: "TR 2.5",
+      title: "Livre II, Chapitre V — [Le gouvernement des Carolingiens comme maires du Palais. — La vassalité prédomine sur toute la Gaule]",
+      english: "Book Two, Chapter V — [The Government of the Carolingians as Mayors of the Palace — Vassalage Prevails over All Gaul]",
+      group: ROYAUTE_TWO,
+      summary: "Fustel follows the Carolingians’ rise as mayors of the Palace. Pippin II and Charles Martel " +
+        "conquered Neustria and used its offices, bishoprics, and fiscal lands to reward their faithful men, " +
+        "ruling absolutely while keeping the Merovingian kings, whose names still validated acts. Pippin III " +
+        "and Carloman even restored the kingship in 743.",
+    }, "pp. 177–197"),
+    institutionsChapter("v6", {
+      slug: "royaute-2-6",
+      abbr: "TR 2.6",
+      title: "Livre II, Chapitre VI — Comment Pépin s’est fait roi",
+      english: "Book Two, Chapter VI — How Pippin Made Himself King",
+      group: ROYAUTE_TWO,
+      summary: "Fustel shows that Pippin, whose family had grown powerful for two centuries, became king openly and " +
+        "in three successive acts: the question put to the pope at Rome, whose mandate all the annalists " +
+        "report; the assent of an assembly of great men, not a modern election; and the new anointing, " +
+        "renewed by the pope.",
+    }, "pp. 197–208"),
+    institutionsChapter("v6", {
+      slug: "royaute-3-intro",
+      abbr: "TR 3 Intr.",
+      title: "Livre III — Les Institutions monarchiques sous le gouvernement des Carolingiens",
+      english: "Book Three — The Monarchical Institutions under the Carolingians",
+      group: ROYAUTE_THREE,
+      summary: "Fustel observes that Carolingian documents from every region agree, and that the races show no " +
+        "hostility. Beneath that unity lie deep contradictions within each district and each man: monarchical " +
+        "and feudal institutions coexist. He warns against modern demands for symmetry, and announces that he " +
+        "will analyze the monarchical institutions first, the feudal later.",
+    }, "pp. 209–213"),
+    institutionsChapter("v6", {
+      slug: "royaute-3-1",
+      abbr: "TR 3.1",
+      title: "Livre III, Chapitre I — De la royauté",
+      english: "Book Three, Chapter I — On Kingship",
+      group: ROYAUTE_THREE,
+      summary: "Fustel argues that the change of dynasty in 753 aimed to restore royal power, not weaken it: " +
+        "annalists blame the Merovingians only for lack of vigor, Carolingian diplomas continue Merovingian " +
+        "ones, and the formula gratia Dei, borrowed from bishops, expressed piety, not independence from the " +
+        "nation.",
+    }, "pp. 214–225"),
+    institutionsChapter("v6", {
+      slug: "royaute-3-2",
+      abbr: "TR 3.2",
+      title: "Livre III, Chapitre II — Le sacre des rois",
+      english: "Book Three, Chapter II — The Anointing of Kings",
+      group: ROYAUTE_THREE,
+      summary: "Fustel shows that the anointing of kings, a Christian rite modeled on the Old Testament and on " +
+        "episcopal ordination, began with the Carolingians. It gave the king a quasi-priestly character and a " +
+        "religious office, but it also bound him to the bishops: the ceremony of Charles the Bald in 869 was " +
+        "a contract resting on episcopal election and promises.",
+    }, "pp. 226–237"),
+    institutionsChapter("v6", {
+      slug: "royaute-3-3",
+      abbr: "TR 3.3",
+      title: "Livre III, Chapitre III — Le serment de fidélité au roi",
+      english: "Book Three, Chapter III — The Oath of Fidelity to the King",
+      group: ROYAUTE_THREE,
+      summary: "Fustel examines the oath of fidelity sworn to the Carolingian kings: first by the great men at each " +
+        "accession, then by every free man and even by the dependent population, in a fixed form that " +
+        "Charlemagne explained. It made all subjects the king’s faithful men, bound to obey him, but it also " +
+        "bred disorder and became a contract.",
+    }, "pp. 238–256"),
+    institutionsChapter("v6", {
+      slug: "royaute-3-4",
+      abbr: "TR 3.4",
+      title: "Livre III, Chapitre IV — De la transmission du pouvoir royal",
+      english: "Book Three, Chapter IV — On the Transmission of Royal Power",
+      group: ROYAUTE_THREE,
+      summary: "Fustel asks whether the Carolingian kingship was elective or hereditary. Examining each accession " +
+        "from Pippin’s sons to Louis the Stammerer, he finds neither: the reigning king transmitted his " +
+        "powers and divided the realm by his own will, and the great men then acknowledged the new king in a " +
+        "public ceremony of adhesion, which was no election.",
+    }, "pp. 256–288"),
+    institutionsChapter("v6", {
+      slug: "royaute-3-5",
+      abbr: "TR 3.5",
+      title: "Livre III, Chapitre V — Le titre d’empereur",
+      english: "Book Three, Chapter V — The Title of Emperor",
+      group: ROYAUTE_THREE,
+      summary: "The Roman Empire had never perished, and the popes were its subjects until quarrels with " +
+        "Constantinople and the Lombards drew them to the Frankish kings, who became patricians of the " +
+        "Romans. Charlemagne’s coronation in 800, in Byzantine form, made a Roman emperor, not a Frankish " +
+        "one, and changed titles and phraseology but not institutions.",
+    }, "pp. 289–321"),
+    institutionsChapter("v6", {
+      slug: "royaute-3-6",
+      abbr: "TR 3.6",
+      title: "Livre III, Chapitre VI — Le Palais",
+      english: "Book Three, Chapter VI — The Palace",
+      group: ROYAUTE_THREE,
+      summary: "The Carolingian Palace continues the Merovingian one: not a building but the body of men around the " +
+        "king, headed by the count of the Palace since the mayoralty was abolished. Its domestic, scribal and " +
+        "chapel services were staffed by men commended to the king as faithful men; household and public " +
+        "functions mingled, so the Palace was the central administration.",
+    }, "pp. 322–337"),
+    institutionsChapter("v6", {
+      slug: "royaute-3-7",
+      abbr: "TR 3.7",
+      title: "Livre III, Chapitre VII — Les optimates",
+      english: "Book Three, Chapter VII — The Optimates",
+      group: ROYAUTE_THREE,
+      summary: "The great men, optimates or proceres, were not a hereditary caste but men of the king’s Palace, who " +
+        "held their rank by royal will and by closer obedience to him. Even the titles “noble” and “friend of " +
+        "the prince” denoted attachment to the king; no independent nobility appears before the end of the " +
+        "ninth century.",
+    }, "pp. 337–340"),
+    institutionsChapter("v6", {
+      slug: "royaute-3-8",
+      abbr: "TR 3.8",
+      title: "Livre III, Chapitre VIII — Le conseil du roi",
+      english: "Book Three, Chapter VIII — The King’s Council",
+      group: ROYAUTE_THREE,
+      summary: "Fustel shows that the Carolingian king never acted alone: for war, treaties and laws he took counsel " +
+        "of a few bishops, abbots and lay great men whom he chose and summoned at will. This council was no " +
+        "constituted or representative body; its members, bound to him as faithful men, owed counsel and aid " +
+        "as a duty, not a right.",
+    }, "pp. 341–355"),
+    institutionsChapter("v6", {
+      slug: "royaute-3-9",
+      abbr: "TR 3.9",
+      title: "Livre III, Chapitre IX — Les Assemblées générales",
+      english: "Book Three, Chapter IX — The General Assemblies",
+      group: ROYAUTE_THREE,
+      summary: "The Carolingian general assembly, never defined by any law, was a military summons, a court, and a " +
+        "gathering for public business. The king alone convoked it, fixed its time and place at his own " +
+        "villa, presided, judged, decided, and dismissed it; the great men advised, the obedient crowd " +
+        "acclaimed. It served centralized royal government and was no national sovereignty.",
+    }, "pp. 356–412"),
+    institutionsChapter("v6", {
+      slug: "royaute-3-10",
+      abbr: "TR 3.10",
+      title: "Livre III, Chapitre X — L’administration provinciale",
+      english: "Book Three, Chapter X — Provincial Administration",
+      group: ROYAUTE_THREE,
+      summary: "Carolingian administration rested on regions, pagi, counties and hundreds. The count, a royal " +
+        "companion and agent, was appointed and removable by the king and was not hereditary; paid from fines " +
+        "and county lands, he named the lower officials and answered to no local assembly. This hierarchy, " +
+        "once the king’s hold slackened, became the frame of feudal society.",
+    }, "pp. 412–453"),
+    institutionsChapter("v6", {
+      slug: "royaute-3-11",
+      abbr: "TR 3.11",
+      title: "Livre III, Chapitre XI — [Du pouvoir législatif et] de la confection des lois",
+      english: "Book Three, Chapter XI — [On the Legislative Power and] on the Making of Laws",
+      group: ROYAUTE_THREE,
+      summary: "Fustel argues that legislative power stayed wholly with the Carolingian kings. Capitularies were " +
+        "drafted by the prince and his counselors; assemblies heard them read and gave an assent that meant a " +
+        "promise to obey. So it was under Louis the Pious and Charles the Bald, even at Pistes and Kiersy; " +
+        "“Lex consensu populi fit” is no exception.",
+    }, "pp. 453–494"),
+    institutionsChapter("v6", {
+      slug: "royaute-3-12",
+      abbr: "TR 3.12",
+      title: "Livre III, Chapitre XII — De la justice",
+      english: "Book Three, Chapter XII — On Justice",
+      group: ROYAUTE_THREE,
+      summary: "Judging, like lawmaking, was an attribute of the omnipotent king. The counts, his officials, held " +
+        "the pleas, where assessors, later the scabini chosen by the count or the missi, advised them; " +
+        "judgments could be reviewed by the missi and appealed to the king. There was neither popular jury " +
+        "nor independent magistracy.",
+    }, "pp. 494–501"),
+    institutionsChapter("v6", {
+      slug: "royaute-3-13",
+      abbr: "TR 3.13",
+      title: "Livre III, Chapitre XIII — [Les charges de la population]",
+      english: "Book Three, Chapter XIII — [The Burdens of the Population]",
+      group: ROYAUTE_THREE,
+      summary: "Fustel reckons the burdens that weighed on the population under the Carolingians: direct taxes (the " +
+        "annual gift and the cens), indirect ones (tolls, lodging, the corvée), and above all unpaid military " +
+        "service owed by every free man in proportion to his property. They fell chiefly on the middle class " +
+        "of free landowners and drove it into serfdom or vassalage.",
+    }, "pp. 501–524"),
+    institutionsChapter("v6", {
+      slug: "royaute-3-14",
+      abbr: "TR 3.14",
+      title: "Livre III, Chapitre XIV — Des rapports de l’État avec l’Église",
+      english: "Book Three, Chapter XIV — The Relations of the State with the Church",
+      group: ROYAUTE_THREE,
+      summary: "The Carolingian kings were not ruled by the Church. They convened and presided over councils, " +
+        "enacted or rejected their decisions, supervised and judged the clergy, appointed bishops and abbots, " +
+        "and treated prelates as their officials. Church and State being undistinguished, Charlemagne " +
+        "governed the Church as sovereign, reforming its discipline and morals.",
+    }, "pp. 524–533"),
+    institutionsChapter("v6", {
+      slug: "royaute-3-15",
+      abbr: "TR 3.15",
+      title: "Livre III, Chapitre XV — Les « missi »",
+      english: "Book Three, Chapter XV — The “Missi”",
+      group: ROYAUTE_THREE,
+      summary: "Fustel describes the missi, royal envoys chosen each year in pairs, one layman and one ecclesiastic, " +
+        "who toured fixed districts at the inhabitants’ expense. They enforced the king’s will, guarded his " +
+        "domains, watched counts and bishops, judged cases and appeals, protected the weak, and taught the " +
+        "people their religious and moral duties, embodying the spirit of Carolingian government.",
+    }, "pp. 534–569"),
+    institutionsChapter("v6", {
+      slug: "royaute-4-intro",
+      abbr: "TR 4 Intr.",
+      title: "Livre IV — Le Triomphe de la féodalité",
+      english: "Book Four — The Triumph of Feudalism",
+      group: ROYAUTE_FOUR,
+      summary: "Fustel recalls that two systems of institutions coexisted in the Merovingian age: monarchy, resting " +
+        "on public authority and general laws, and feudalism, resting on personal pacts of fidelity, " +
+        "benefice, and patronage. Men could pass freely from one to the other. The earlier volumes traced " +
+        "their interpenetration down to Charlemagne; this book relates the triumph of fidelity over " +
+        "monarchical right.",
+    }, "pp. 571–573"),
+    institutionsChapter("v6", {
+      slug: "royaute-4-1",
+      abbr: "TR 4.1",
+      title: "Livre IV, Chapitre I — Pourquoi le régime du patronage prévalut [sous les derniers Mérovingiens]",
+      english: "Book Four, Chapter I — Why the Regime of Patronage Prevailed [under the Last Merovingians]",
+      group: ROYAUTE_FOUR,
+      summary: "Fustel argues that feudalism was not imposed by conquest or by a class conspiracy but arose from " +
+        "countless individual choices. In the disorder after the Germanic invasions, with powerless kings, " +
+        "spoliation everywhere, and men too timid to resist, the weak gave land and person to strong patrons " +
+        "for security, and patronage and vassalage spread through every rank.",
+    }, "pp. 573–590"),
+    institutionsChapter("v6", {
+      slug: "royaute-4-2",
+      abbr: "TR 4.2",
+      title: "Livre IV, Chapitre II — [L’avènement des Carolingiens est la conséquence du développement de la fidélité]",
+      english: "Book Four, Chapter II — [The Accession of the Carolingians Is the Consequence of the Development of Fidelity]",
+      group: ROYAUTE_FOUR,
+      summary: "By about 700 public authority had waned while patronage and fidelity grew: the kingship, intact in " +
+        "law, was nothing in fact, and power lay with great landowners and the mayors of the Palace. The " +
+        "Pippin family, foremost in lands, followers, and religious influence, took the mayoralty and then " +
+        "the crown peacefully, bringing feudal and religious ideas into the public order.",
+    }, "pp. 590–594"),
+    institutionsChapter("v6", {
+      slug: "royaute-4-3",
+      abbr: "TR 4.3",
+      title: "Livre IV, Chapitre III — [Charlemagne relève l’autorité publique]",
+      english: "Book Four, Chapter III — [Charlemagne Restores Public Authority]",
+      group: ROYAUTE_FOUR,
+      summary: "Charlemagne, at once head of State, of the Church, and of faithful men, joined every means of ruling " +
+        "then available. As head of State he revived Roman civil and military authority and the most complete " +
+        "centralization Gaul had known; as anointed king he was a sacred person; and the kingship became " +
+        "suzerain of the feudal world.",
+    }, "pp. 594–598"),
+    institutionsChapter("v6", {
+      slug: "royaute-4-4",
+      abbr: "TR 4.4",
+      title: "Livre IV, Chapitre IV — [Charlemagne consacre et développe le système du patronage;] la féodalité sous Charlemagne",
+      english: "Book Four, Chapter IV — [Charlemagne Consecrates and Develops the System of Patronage;] Feudalism under Charlemagne",
+      group: ROYAUTE_FOUR,
+      summary: "Fustel argues that Charlemagne, while restoring the public authority of the Empire, left the social " +
+        "institutions of patronage, benefice and vassalage intact, wrote their rules into law, and governed " +
+        "through lords and vassals. His empire was feudalism centralized: obedience depended on personal " +
+        "fidelity, and the monarchy’s own officials spread the feudal network.",
+    }, "pp. 599–616"),
+    institutionsChapter("v6", {
+      slug: "royaute-4-5",
+      abbr: "TR 4.5",
+      title: "Livre IV, Chapitre V — De la dissolution de l’Empire carolingien ; [les fidèles se partagent entre plusieurs chefs]",
+      english: "Book Four, Chapter V — On the Dissolution of the Carolingian Empire; [the Faithful Men Divide among Several Chiefs]",
+      group: ROYAUTE_FOUR,
+      summary: "Fustel argues that the Carolingian Empire fell apart not through conflicts of race or nationality " +
+        "but because its unity rested on personal fidelity, which was inherited and divided like a patrimony. " +
+        "Each partition split the faithful men, and the civil wars and the Treaty of Verdun were struggles of " +
+        "rival bands of vassals for benefices and offices.",
+    }, "pp. 616–639"),
+    institutionsChapter("v6", {
+      slug: "royaute-4-6",
+      abbr: "TR 4.6",
+      title: "Livre IV, Chapitre VI — Comment les rois perdirent l’autorité sur leurs fidèles",
+      english: "Book Four, Chapter VI — How the Kings Lost Authority over Their Faithful Men",
+      group: ROYAUTE_FOUR,
+      summary: "Fustel argues that the Carolingians, though bound to their faithful men by oath, lost real authority " +
+        "over them: the faithful men were strong in their own right and cared only for their benefices. Under " +
+        "Charles the Bald they imposed charters, a reciprocal oath and a veto on gifts and confiscations, so " +
+        "that kings became kings without subjects.",
+    }, "pp. 640–653"),
+    institutionsChapter("v6", {
+      slug: "royaute-4-7",
+      abbr: "TR 4.7",
+      title: "Livre IV, Chapitre VII — Comment les rois ont perdu l’autorité publique",
+      english: "Book Four, Chapter VII — How the Kings Lost Public Authority",
+      group: ROYAUTE_FOUR,
+      summary: "Fustel argues that public authority passed from the kings to the lords because counts, who were also " +
+        "heads of faithful men, became irremovable and then hereditary, with the peoples’ consent, and " +
+        "because bishops gained the same powers through immunities. The monarchy fell at its peak of " +
+        "centralized power, overthrown by its own officials and bishops.",
+    }, "pp. 653–666"),
+    institutionsChapter("v6", {
+      slug: "royaute-4-8",
+      abbr: "TR 4.8",
+      title: "Livre IV, Chapitre VIII — Pourquoi les classes inférieures ont accepté le régime féodal",
+      english: "Book Four, Chapter VIII — Why the Lower Classes Accepted the Feudal Regime",
+      group: ROYAUTE_FOUR,
+      summary: "Fustel argues that the lower classes accepted the feudal regime because kingship, unlike the Empire, " +
+        "could not protect them from oppression by officials, brigands and the Northmen. They turned to lords " +
+        "who could defend them, buying safeguard with subjection by contract, so that men became vassals of " +
+        "one another rather than subjects of public authority.",
+    }, "pp. 666–689"),
+    institutionsChapter("v6", {
+      slug: "royaute-4-9",
+      abbr: "TR 4.9",
+      title: "Livre IV, Chapitre IX — La royauté devient élective",
+      english: "Book Four, Chapter IX — Kingship Becomes Elective",
+      group: ROYAUTE_FOUR,
+      summary: "Hereditary in principle, the kingship became elective in fact: since fidelity was not hereditary, on " +
+        "each king’s death the faithful men chose a lord who would renew their benefices and dignities, as at " +
+        "Metz in 869 and after Charles the Bald. Obedience was personal and contractual, the monarchy weak, " +
+        "and the principle of fidelity prevailed over public authority.",
+    }, "pp. 689–698"),
+    institutionsChapter("v6", {
+      slug: "royaute-4-10",
+      abbr: "TR 4.10",
+      title: "Livre IV, Chapitre X — De la chute de la dynastie carolingienne [le triomphe des principes de fidélité]",
+      english: "Book Four, Chapter X — On the Fall of the Carolingian Dynasty [The Triumph of the Principles of Fidelity]",
+      group: ROYAUTE_FOUR,
+      summary: "The tenth-century great men formed no organized party against the monarchy; each followed his own " +
+        "interest, making and unmaking kings by shifting fidelity, yet none wished to abolish a kingship that " +
+        "gave them their benefices. Hugh Capet was chosen in 987 not by heredity but because he could protect " +
+        "his faithful men: the triumph of fidelity over monarchy.",
+    }, "pp. 699–702"),
+    institutionsChapter("v6", {
+      slug: "royaute-conclusion",
+      abbr: "TR Concl.",
+      title: "[Conclusion]",
+      english: "[Conclusion]",
+      group: ROYAUTE_FOUR,
+      summary: "From the Roman Empire to the tenth century, public authority steadily weakened while great property " +
+        "and patronage grew, until benefice and fidelity governed society. Fustel sums up the slow birth of " +
+        "the feudal regime: allod, revocable benefice, clientage, the Merovingian trustis, the mayors of the " +
+        "Palace, Charlemagne’s centralization, and its dissolution in the ninth century.",
+    }, "pp. 703–709"),
   ],
   sourceNotes: {
     e: `<span class="badge" title="Tagged by UDPipe 2 (french-gsd-ud-2.17-251125) and not checked word by word">machine-tagged</span>`,

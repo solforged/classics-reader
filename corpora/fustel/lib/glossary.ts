@@ -54,6 +54,11 @@ export const GLOSSARY: readonly GlossaryItem[] = [
     gloss: "commendatio (Latin): commendation, the act by which a man put himself under a patron's protection and authority",
   },
   {
+    head: "missi",
+    pos: "noun",
+    gloss: "missi (Latin, sing. missus; missi dominici): the king's envoys, sent in pairs through the provinces to carry his orders, hear complaints and oversee the counts",
+  },
+  {
     head: "commender",
     pos: "verb",
     gloss: "se commender (Merovingian French, after Latin se commendare): to commend oneself, to put oneself under a patron's protection",

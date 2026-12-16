@@ -1,0 +1,810 @@
+# generator = UDPipe 2, https://lindat.mff.cuni.cz/services/udpipe
+# udpipe_model = french-gsd-ud-2.17-251125
+# udpipe_model_licence = CC BY-NC-SA
+# unit = royaute-3-7
+# par = 1
+# sent_id = royaute-3-7-p1-s1
+# text = À côté de la royauté, les documents signalent quelques hommes qu’ils appellent les grands, optimates ou proceres.
+1	À	à	ADP	_	ExtPos=ADV	_	_	_	_
+2	côté	côté	NOUN	_	Number=Sing	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+5	royauté	royauté	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+8	documents	document	NOUN	_	Number=Plur	_	_	_	_
+9	signalent	signaler	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	quelques	quelque	DET	_	Number=Plur|PronType=Ind	_	_	_	_
+11	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+12	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+13	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+14	appellent	appeler	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+16	grands	grand	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	optimates	optimate	NOUN	_	Number=Plur	_	_	_	_
+19	ou	ou	CCONJ	_	_	_	_	_	_
+20	proceres	procere	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-7
+# par = 1
+# sent_id = royaute-3-7-p1-s2
+# text = Ces termes ne sont pas nouveaux.
+1	Ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+2	termes	terme	NOUN	_	Number=Plur	_	_	_	_
+3	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+4	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+6	nouveaux	nouveau	ADJ	_	Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+7	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = royaute-3-7
+# par = 2
+# sent_id = royaute-3-7-p2-s1
+# text = L’époque carolingienne les a reçus de l’époque précédente, qui les tenait elle-même de plus haut.
+1	L’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+2	époque	époque	NOUN	_	Number=Sing	_	_	_	_
+3	carolingienne	carolingien	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+4	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+5	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	reçus	recevoir	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+9	époque	époque	NOUN	_	Number=Sing	_	_	_	_
+10	précédente	précédent	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+13	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+14	tenait	tenir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+15	elle-même	lui-même	PRON	_	Emph=Yes|Gender=Fem|Number=Sing|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+16	de	de	ADP	_	ExtPos=ADV	_	_	_	_
+17	plus	plus	ADV	_	_	_	_	_	_
+18	haut	haut	ADJ	_	_	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = royaute-3-7
+# par = 3
+# sent_id = royaute-3-7-p3-s1
+# text = Ces grands qui entourent Charlemagne, Louis le Pieux, Charles le Chauve, ont le même caractère général que les mêmes hommes avaient eu sous les Mérovingiens.
+1	Ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+2	grands	grand	NOUN	_	Number=Plur	_	_	_	_
+3	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+4	entourent	entourer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	Charlemagne	Charlemagne	PROPN	_	_	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	Louis	Louis	PROPN	_	_	_	_	_	_
+8	le	le	DET	_	_	_	_	_	_
+9	Pieux	Pieux	PROPN	_	_	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	Charles	Charles	PROPN	_	_	_	_	_	_
+12	le	le	PROPN	_	_	_	_	_	_
+13	Chauve	Chauve	PROPN	_	_	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	ont	avoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+16	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+17	même	même	ADJ	_	Number=Sing	_	_	_	_
+18	caractère	caractère	NOUN	_	Number=Sing	_	_	_	_
+19	général	général	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+20	que	que	PRON	_	PronType=Rel	_	_	_	_
+21	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+22	mêmes	même	ADJ	_	Number=Plur	_	_	_	_
+23	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+24	avaient	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+25	eu	avoir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+26	sous	sous	ADP	_	_	_	_	_	_
+27	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+28	Mérovingiens	Mérovingiens	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+29	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-7
+# par = 3
+# sent_id = royaute-3-7-p3-s2
+# text = Ils sont essentiellement « les grands du roi », « les grands du Palais ou de la cour ».
+1	Ils	eux	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	essentiellement	essentiellement	ADV	_	_	_	_	_	_
+4	«	«	PUNCT	_	_	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	grands	grand	NOUN	_	Number=Plur	_	_	_	_
+7-8	du	_	_	_	_	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	roi	roi	NOUN	_	Number=Sing	_	_	_	_
+10	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	«	«	PUNCT	_	_	_	_	_	_
+13	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+14	grands	grand	NOUN	_	Number=Plur	_	_	_	_
+15-16	du	_	_	_	_	_	_	_	_
+15	de	de	ADP	_	_	_	_	_	_
+16	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+17	Palais	palais	NOUN	_	_	_	_	_	_
+18	ou	ou	CCONJ	_	_	_	_	_	_
+19	de	de	ADP	_	_	_	_	_	_
+20	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+21	cour	cour	NOUN	_	Number=Sing	_	_	_	_
+22	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-7
+# par = 3
+# sent_id = royaute-3-7-p3-s3
+# text = Les rois disent « nos grands ».
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	rois	roi	NOUN	_	Number=Plur	_	_	_	_
+3	disent	dire	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	«	«	PUNCT	_	_	_	_	_	_
+5	nos	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	_
+6	grands	grand	NOUN	_	Gender=Masc|Number=Plur	_	_	_	_
+7	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+8	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-7
+# par = 3
+# sent_id = royaute-3-7-p3-s4
+# text = On les appelle « les grands de la puissance royale ».
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+3	appelle	appeler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	«	«	PUNCT	_	_	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	grands	grand	NOUN	_	Number=Plur	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	puissance	puissance	NOUN	_	Number=Sing	_	_	_	_
+10	royale	royal	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+11	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = royaute-3-7
+# par = 4
+# sent_id = royaute-3-7-p4-s1
+# text = Ils ressemblent aux optimates que le Liber pontificalis nous montre à la cour des papes à la même époque, et aussi à ceux qui remplissent le Palais des empereurs de Constantinople.
+1	Ils	eux	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	ressemblent	ressembler	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3-4	aux	_	_	_	_	_	_	_	_
+3	à	à	ADP	_	_	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	optimates	optimate	NOUN	_	Number=Plur	_	_	_	_
+6	que	que	PRON	_	PronType=Rel	_	_	_	_
+7	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	Liber	Liber	PROPN	_	Gender=Masc|Number=Sing	_	_	_	_
+9	pontificalis	pontificalis	X	_	_	_	_	_	_
+10	nous	nous	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+11	montre	montrer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	à	à	ADP	_	_	_	_	_	_
+13	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	cour	cour	NOUN	_	Number=Sing	_	_	_	_
+15-16	des	_	_	_	_	_	_	_	_
+15	de	de	ADP	_	_	_	_	_	_
+16	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+17	papes	pape	NOUN	_	Number=Plur	_	_	_	_
+18	à	à	ADP	_	_	_	_	_	_
+19	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+20	même	même	ADJ	_	Number=Sing	_	_	_	_
+21	époque	époque	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	_	_	_	_
+23	et	et	CCONJ	_	_	_	_	_	_
+24	aussi	aussi	ADV	_	_	_	_	_	_
+25	à	à	ADP	_	_	_	_	_	_
+26	ceux	celui	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Dem	_	_	_	_
+27	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+28	remplissent	remplir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+29	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+30	Palais	palais	NOUN	_	_	_	_	_	_
+31-32	des	_	_	_	_	_	_	_	_
+31	de	de	ADP	_	_	_	_	_	_
+32	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+33	empereurs	empereur	NOUN	_	Number=Plur	_	_	_	_
+34	de	de	ADP	_	_	_	_	_	_
+35	Constantinople	Constantinople	PROPN	_	_	_	_	_	SpaceAfter=No
+36	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = royaute-3-7
+# par = 5
+# sent_id = royaute-3-7-p5-s1
+# text = Les documents ne nous montrent jamais un grand qui ne fasse pas partie du Palais.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	documents	document	NOUN	_	Number=Plur	_	_	_	_
+3	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+4	nous	nous	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+5	montrent	montrer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	jamais	jamais	ADV	_	Polarity=Neg	_	_	_	_
+7	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	grand	grand	NOUN	_	Number=Sing	_	_	_	_
+9	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+10	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+11	fasse	faire	VERB	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+13	partie	partie	NOUN	_	Number=Sing	_	_	_	_
+14-15	du	_	_	_	_	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+16	Palais	palais	NOUN	_	_	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = royaute-3-7
+# par = 6
+# sent_id = royaute-3-7-p6-s1
+# text = Ils n’en montrent pas un qui n’appartienne au roi.
+1	Ils	eux	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+3	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+4	montrent	montrer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+6	un	un	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+7	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+8	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+9	appartienne	appartenir	VERB	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10-11	au	_	_	_	_	_	_	_	_
+10	à	à	ADP	_	_	_	_	_	_
+11	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+12	roi	roi	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-7
+# par = 6
+# sent_id = royaute-3-7-p6-s2
+# text = Ils sont l’entourage du roi.
+1	Ils	eux	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+4	entourage	entourage	NOUN	_	Number=Sing	_	_	_	_
+5-6	du	_	_	_	_	_	_	_	_
+5	de	de	ADP	_	_	_	_	_	_
+6	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	roi	roi	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+8	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = royaute-3-7
+# par = 7
+# sent_id = royaute-3-7-p7-s1
+# text = Ces grands ne sont pas une caste ;
+1	Ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+2	grands	grand	NOUN	_	Number=Plur	_	_	_	_
+3	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+4	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+6	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	caste	caste	NOUN	_	Number=Sing	_	_	_	_
+8	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-7
+# par = 7
+# sent_id = royaute-3-7-p7-s2
+# text = on n’est pas un optimate par droit de naissance.
+1	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+3	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+5	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	optimate	optimate	NOUN	_	Number=Sing	_	_	_	_
+7	par	par	ADP	_	_	_	_	_	_
+8	droit	droit	NOUN	_	Number=Sing	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	naissance	naissance	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-7
+# par = 7
+# sent_id = royaute-3-7-p7-s3
+# text = On ne l’est pas non plus par le seul bénéfice d’une grande fortune.
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+3	l’	lui	PRON	_	Case=Acc|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+4	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+6	non	non	ADV	_	ExtPos=ADV|Polarity=Neg	_	_	_	_
+7	plus	plus	ADV	_	Polarity=Neg	_	_	_	_
+8	par	par	ADP	_	_	_	_	_	_
+9	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	seul	seul	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+11	bénéfice	bénéfice	NOUN	_	Number=Sing	_	_	_	_
+12	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+13	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	grande	grand	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+15	fortune	fortune	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-7
+# par = 7
+# sent_id = royaute-3-7-p7-s4
+# text = On l’est par la volonté royale.
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	l’	lui	PRON	_	Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+3	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	par	par	ADP	_	_	_	_	_	_
+5	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+6	volonté	volonté	NOUN	_	Number=Sing	_	_	_	_
+7	royale	royal	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+8	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-7
+# par = 7
+# sent_id = royaute-3-7-p7-s5
+# text = On ne l’est même qu’à la condition d’une obéissance plus étroite à l’égard du roi.
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+3	l’	lui	PRON	_	Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+4	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	même	même	ADV	_	_	_	_	_	_
+6	qu’	que	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+7	à	à	ADP	_	_	_	_	_	_
+8	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	condition	condition	NOUN	_	Number=Sing	_	_	_	_
+10	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+11	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+12	obéissance	obéissance	NOUN	_	Number=Sing	_	_	_	_
+13	plus	plus	ADV	_	_	_	_	_	_
+14	étroite	étroit	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+15	à	à	ADP	_	_	_	_	_	_
+16	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+17	égard	égard	NOUN	_	Number=Sing	_	_	_	_
+18-19	du	_	_	_	_	_	_	_	_
+18	de	de	ADP	_	_	_	_	_	_
+19	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+20	roi	roi	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-7
+# par = 7
+# sent_id = royaute-3-7-p7-s6
+# text = Un historien du temps écrit : « Bernard se remit aux mains de l’empereur pour être un de ses grands et lui jura fidélité.
+1	Un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	historien	historien	NOUN	_	Number=Sing	_	_	_	_
+3-4	du	_	_	_	_	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	temps	temps	NOUN	_	_	_	_	_	_
+6	écrit	écrire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	:	:	PUNCT	_	_	_	_	_	_
+8	«	«	PUNCT	_	_	_	_	_	_
+9	Bernard	Bernard	PROPN	_	_	_	_	_	_
+10	se	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+11	remit	remettre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+12-13	aux	_	_	_	_	_	_	_	_
+12	à	à	ADP	_	_	_	_	_	_
+13	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+14	mains	main	NOUN	_	Number=Plur	_	_	_	_
+15	de	de	ADP	_	_	_	_	_	_
+16	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+17	empereur	empereur	NOUN	_	Number=Sing	_	_	_	_
+18	pour	pour	ADP	_	_	_	_	_	_
+19	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+20	un	un	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+21	de	de	ADP	_	_	_	_	_	_
+22	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+23	grands	grand	NOUN	_	Number=Plur	_	_	_	_
+24	et	et	CCONJ	_	_	_	_	_	_
+25	lui	lui	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+26	jura	jurer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+27	fidélité	fidélité	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+28	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-7
+# par = 7
+# sent_id = royaute-3-7-p7-s7
+# text = » Être un grand du roi, c’était être des premiers parmi ses fidèles.
+1	»	»	PUNCT	_	_	_	_	_	_
+2	Être	être	AUX	_	VerbForm=Inf	_	_	_	_
+3	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+4	grand	grand	NOUN	_	Gender=Masc|Number=Sing	_	_	_	_
+5-6	du	_	_	_	_	_	_	_	_
+5	de	de	ADP	_	_	_	_	_	_
+6	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	roi	roi	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+10	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+11	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+12-13	des	_	_	_	_	_	_	_	_
+12	de	de	ADP	_	_	_	_	_	_
+13	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+14	premiers	premier	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+15	parmi	parmi	ADP	_	_	_	_	_	_
+16	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+17	fidèles	fidèle	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = royaute-3-7
+# par = 8
+# sent_id = royaute-3-7-p8-s1
+# text = Le titre de grand, qui n’était le nom ni d’une caste ni d’une classe, était simplement le nom d’une dignité ; et ce titre, marque de grandeur et de dépendance à la fois, était conféré par le souverain.
+1	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	titre	titre	NOUN	_	Number=Sing	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	grand	grand	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+7	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+8	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+9	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	nom	nom	NOUN	_	Number=Sing	_	_	_	_
+11	ni	ni	CCONJ	_	_	_	_	_	_
+12	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+13	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	caste	caste	NOUN	_	Number=Sing	_	_	_	_
+15	ni	ni	CCONJ	_	_	_	_	_	_
+16	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+17	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+18	classe	classe	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+21	simplement	simplement	ADV	_	_	_	_	_	_
+22	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+23	nom	nom	NOUN	_	Number=Sing	_	_	_	_
+24	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+25	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+26	dignité	dignité	NOUN	_	Number=Sing	_	_	_	_
+27	;	;	PUNCT	_	_	_	_	_	_
+28	et	et	CCONJ	_	_	_	_	_	_
+29	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+30	titre	titre	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+31	,	,	PUNCT	_	_	_	_	_	_
+32	marque	marque	NOUN	_	Number=Sing	_	_	_	_
+33	de	de	ADP	_	_	_	_	_	_
+34	grandeur	grandeur	NOUN	_	Number=Sing	_	_	_	_
+35	et	et	CCONJ	_	_	_	_	_	_
+36	de	de	ADP	_	_	_	_	_	_
+37	dépendance	dépendance	NOUN	_	Number=Sing	_	_	_	_
+38	à	à	ADP	_	ExtPos=ADV	_	_	_	_
+39	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+40	fois	fois	NOUN	_	_	_	_	_	SpaceAfter=No
+41	,	,	PUNCT	_	_	_	_	_	_
+42	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+43	conféré	conférer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+44	par	par	ADP	_	_	_	_	_	_
+45	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+46	souverain	souverain	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+47	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-7
+# par = 8
+# sent_id = royaute-3-7-p8-s2
+# text = Éginhard écrit à des personnages qu’il qualifie de glorieux optimates.
+1	Éginhard	Éginhard	PROPN	_	_	_	_	_	_
+2	écrit	écrire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	à	à	ADP	_	_	_	_	_	_
+4-5	des	_	_	_	_	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	personnages	personnage	NOUN	_	Number=Plur	_	_	_	_
+7	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+8	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+9	qualifie	qualifier	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	glorieux	glorieux	ADJ	_	Gender=Masc	_	_	_	_
+12	optimates	optimate	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-7
+# par = 8
+# sent_id = royaute-3-7-p8-s3
+# text = C’est visiblement un titre officiel, et ceux qui le portent sont des hommes de la cour.
+1	C’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+2	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	visiblement	visiblement	ADV	_	_	_	_	_	_
+4	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	titre	titre	NOUN	_	Number=Sing	_	_	_	_
+6	officiel	officiel	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	et	et	CCONJ	_	_	_	_	_	_
+9	ceux	celui	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Dem	_	_	_	_
+10	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+11	le	lui	PRON	_	Case=Acc|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+12	portent	porter	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+13	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14-15	des	_	_	_	_	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+16	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+19	cour	cour	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = royaute-3-7
+# par = 9
+# sent_id = royaute-3-7-p9-s1
+# text = Je crois discerner aussi, dans cette cour carolingienne, le titre d’ « ami du prince ».
+1	Je	moi	PRON	_	Case=Nom|Emph=No|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+2	crois	croire	VERB	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	discerner	discerner	VERB	_	VerbForm=Inf	_	_	_	_
+4	aussi	aussi	ADV	_	_	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	dans	dans	ADP	_	_	_	_	_	_
+7	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+8	cour	cour	NOUN	_	Number=Sing	_	_	_	_
+9	carolingienne	carolingien	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+12	titre	titre	NOUN	_	Number=Sing	_	_	_	_
+13	d’	de	ADP	_	_	_	_	_	_
+14	«	«	PUNCT	_	_	_	_	_	_
+15	ami	ami	NOUN	_	Number=Sing	_	_	_	_
+16-17	du	_	_	_	_	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+18	prince	prince	NOUN	_	Number=Sing	_	_	_	_
+19	»	»	PUNCT	_	_	_	_	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-7
+# par = 9
+# sent_id = royaute-3-7-p9-s2
+# text = Le terme revient si souvent et de telle sorte qu’on ne peut guère l’attribuer uniquement au caprice des écrivains.
+1	Le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	terme	terme	NOUN	_	Number=Sing	_	_	_	_
+3	revient	revenir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	si	si	ADV	_	_	_	_	_	_
+5	souvent	souvent	ADV	_	_	_	_	_	_
+6	et	et	CCONJ	_	_	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	telle	tel	DET	_	Gender=Fem|Number=Sing|PronType=Ind	_	_	_	_
+9	sorte	sorte	NOUN	_	Number=Sing	_	_	_	_
+10	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+11	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+12	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+13	peut	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	guère	guère	ADV	_	Polarity=Neg	_	_	_	_
+15	l’	lui	PRON	_	Case=Acc|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+16	attribuer	attribuer	VERB	_	VerbForm=Inf	_	_	_	_
+17	uniquement	uniquement	ADV	_	_	_	_	_	_
+18-19	au	_	_	_	_	_	_	_	_
+18	à	à	ADP	_	_	_	_	_	_
+19	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+20	caprice	caprice	NOUN	_	Number=Sing	_	_	_	_
+21-22	des	_	_	_	_	_	_	_	_
+21	de	de	ADP	_	_	_	_	_	_
+22	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+23	écrivains	écrivain	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-7
+# par = 9
+# sent_id = royaute-3-7-p9-s3
+# text = Peut-être cette vieille qualification impériale reprit-elle quelque vie sous Charlemagne.
+1	Peut-être	peut-être	ADV	_	_	_	_	_	_
+2	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+3	vieille	vieux	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+4	qualification	qualification	NOUN	_	Number=Sing	_	_	_	_
+5	impériale	impérial	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+6	reprit	reprendre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	SpaceAfter=No
+7	-elle	lui	PRON	_	Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+8	quelque	quelque	DET	_	Number=Sing|PronType=Ind	_	_	_	_
+9	vie	vie	NOUN	_	Number=Sing	_	_	_	_
+10	sous	sous	ADP	_	_	_	_	_	_
+11	Charlemagne	Charlemagne	PROPN	_	_	_	_	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = royaute-3-7
+# par = 10
+# sent_id = royaute-3-7-p10-s1
+# text = L’épithète de « noble » est encore assez fréquente.
+1	L’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+2	épithète	épithète	NOUN	_	Number=Sing	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	«	«	PUNCT	_	_	_	_	_	_
+5	noble	noble	NOUN	_	Number=Sing	_	_	_	_
+6	»	»	PUNCT	_	_	_	_	_	_
+7	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	encore	encore	ADV	_	_	_	_	_	_
+9	assez	assez	ADV	_	_	_	_	_	_
+10	fréquente	fréquent	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-7
+# par = 10
+# sent_id = royaute-3-7-p10-s2
+# text = Elle paraît s’étendre à un peu plus de personnes que le nom d’optimate.
+1	Elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	paraît	paraître	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+4	étendre	étendre	VERB	_	VerbForm=Inf	_	_	_	_
+5	à	à	ADP	_	_	_	_	_	_
+6	un	un	DET	_	Definite=Ind|ExtPos=ADV|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	peu	peu	NOUN	_	_	_	_	_	_
+8	plus	plus	ADV	_	ExtPos=PRON	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	personnes	personne	NOUN	_	Number=Plur	_	_	_	_
+11	que	que	SCONJ	_	_	_	_	_	_
+12	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	nom	nom	NOUN	_	Number=Sing	_	_	_	_
+14	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+15	optimate	optimate	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-7
+# par = 10
+# sent_id = royaute-3-7-p10-s3
+# text = Mais elle ne s’applique pas à une caste indépendante.
+1	Mais	mais	CCONJ	_	_	_	_	_	_
+2	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+4	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+5	applique	appliquer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+7	à	à	ADP	_	_	_	_	_	_
+8	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	caste	caste	NOUN	_	Number=Sing	_	_	_	_
+10	indépendante	indépendant	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-7
+# par = 10
+# sent_id = royaute-3-7-p10-s4
+# text = Tous les hommes que les documents qualifient nobiles sont des dignitaires ou des fonctionnaires royaux.
+1	Tous	tout	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+2	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+4	que	que	PRON	_	PronType=Rel	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	documents	document	NOUN	_	Number=Plur	_	_	_	_
+7	qualifient	qualifier	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	nobiles	nobile	ADJ	_	Number=Plur	_	_	_	_
+9	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10-11	des	_	_	_	_	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	dignitaires	dignitaire	NOUN	_	Number=Plur	_	_	_	_
+13	ou	ou	CCONJ	_	_	_	_	_	_
+14-15	des	_	_	_	_	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+16	fonctionnaires	fonctionnaire	NOUN	_	Number=Plur	_	_	_	_
+17	royaux	royal	ADJ	_	Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-7
+# par = 10
+# sent_id = royaute-3-7-p10-s5
+# text = On est noble, dans les idées du temps, lorsqu’on appartient à une famille depuis longtemps en possession de figurer dans le Palais.
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	noble	noble	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	dans	dans	ADP	_	_	_	_	_	_
+6	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	idées	idée	NOUN	_	Number=Plur	_	_	_	_
+8-9	du	_	_	_	_	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	temps	temps	NOUN	_	_	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	lorsqu’	lorsque	SCONJ	_	_	_	_	_	SpaceAfter=No
+13	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+14	appartient	appartenir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	à	à	ADP	_	_	_	_	_	_
+16	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+17	famille	famille	NOUN	_	Number=Sing	_	_	_	_
+18	depuis	depuis	ADP	_	_	_	_	_	_
+19	longtemps	longtemps	ADV	_	_	_	_	_	_
+20	en	en	ADP	_	_	_	_	_	_
+21	possession	possession	NOUN	_	Number=Sing	_	_	_	_
+22	de	de	ADP	_	_	_	_	_	_
+23	figurer	figurer	VERB	_	VerbForm=Inf	_	_	_	_
+24	dans	dans	ADP	_	_	_	_	_	_
+25	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+26	Palais	palais	NOUN	_	_	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-7
+# par = 10
+# sent_id = royaute-3-7-p10-s6
+# text = Un biographe explique cela.
+1	Un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+2	biographe	biographe	NOUN	_	Number=Sing	_	_	_	_
+3	explique	expliquer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	cela	cela	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+5	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-7
+# par = 10
+# sent_id = royaute-3-7-p10-s7
+# text = « Angilbert, dit-il, était d’une noblesse distinguée ; car tous les hommes de sa famille avaient été dans le service particulier des rois des Francs ; ses ancêtres avaient exercé les premières fonctions ou avaient été parents de ceux qui les exerçaient.
+1	«	«	PUNCT	_	_	_	_	_	_
+2	Angilbert	Angilbert	PROPN	_	_	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	dit	dire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+5	-il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+8	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+9	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+10	noblesse	noblesse	NOUN	_	Number=Sing	_	_	_	_
+11	distinguée	distinguer	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+12	;	;	PUNCT	_	_	_	_	_	_
+13	car	car	CCONJ	_	_	_	_	_	_
+14	tous	tout	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+15	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+16	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	sa	son	DET	_	Gender=Fem|Number=Sing|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+19	famille	famille	NOUN	_	Number=Sing	_	_	_	_
+20	avaient	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+21	été	être	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+22	dans	dans	ADP	_	_	_	_	_	_
+23	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+24	service	service	NOUN	_	Number=Sing	_	_	_	_
+25	particulier	particulier	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+26-27	des	_	_	_	_	_	_	_	_
+26	de	de	ADP	_	_	_	_	_	_
+27	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+28	rois	roi	NOUN	_	Number=Plur	_	_	_	_
+29-30	des	_	_	_	_	_	_	_	_
+29	de	de	ADP	_	_	_	_	_	_
+30	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+31	Francs	Francs	PROPN	_	Number=Plur	_	_	_	_
+32	;	;	PUNCT	_	_	_	_	_	_
+33	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+34	ancêtres	ancêtre	NOUN	_	Number=Plur	_	_	_	_
+35	avaient	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+36	exercé	exercer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+37	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+38	premières	premier	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+39	fonctions	fonction	NOUN	_	Number=Plur	_	_	_	_
+40	ou	ou	CCONJ	_	_	_	_	_	_
+41	avaient	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+42	été	être	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+43	parents	parent	NOUN	_	Number=Plur	_	_	_	_
+44	de	de	ADP	_	_	_	_	_	_
+45	ceux	celui	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Dem	_	_	_	_
+46	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+47	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+48	exerçaient	exerçer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+49	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-7
+# par = 10
+# sent_id = royaute-3-7-p10-s8
+# text = »
+1	»	»	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-7
+# par = 10
+# sent_id = royaute-3-7-p10-s9
+# text = Ainsi l’on n’était noble qu’en vertu d’une attache avec le roi.
+1	Ainsi	ainsi	ADV	_	_	_	_	_	_
+2	l’on	on	PRON	_	Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+3	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+4	était	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+5	noble	noble	ADJ	_	Number=Sing	_	_	_	_
+6	qu’	que	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+7	en	en	ADP	_	_	_	_	_	_
+8	vertu	vertu	NOUN	_	Number=Sing	_	_	_	_
+9	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+10	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	attache	attache	NOUN	_	Number=Sing	_	_	_	_
+12	avec	avec	ADP	_	_	_	_	_	_
+13	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+14	roi	roi	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = royaute-3-7
+# par = 11
+# sent_id = royaute-3-7-p11-s1
+# text = De noblesse indépendante, c’est ce qui ne s’aperçoit nulle part jusqu’à la fin du IXe siècle.
+1	De	de	ADP	_	_	_	_	_	_
+2	noblesse	noblesse	NOUN	_	Number=Sing	_	_	_	_
+3	indépendante	indépendant	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+6	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	ce	ce	PRON	_	Gender=Masc|Person=3|PronType=Dem	_	_	_	_
+8	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+9	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+10	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+11	aperçoit	apercevoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	nulle	nul	DET	_	Gender=Fem|Number=Sing|PronType=Ind	_	_	_	_
+13	part	part	NOUN	_	Number=Sing	_	_	_	_
+14	jusqu’	jusque	ADP	_	_	_	_	_	SpaceAfter=No
+15	à	à	ADP	_	_	_	_	_	_
+16	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+17	fin	fin	NOUN	_	Number=Sing	_	_	_	_
+18-19	du	_	_	_	_	_	_	_	_
+18	de	de	ADP	_	_	_	_	_	_
+19	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+20	IXe	IXe	ADJ	_	Gender=Masc|Number=Sing|NumType=Ord	_	_	_	_
+21	siècle	siècle	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No

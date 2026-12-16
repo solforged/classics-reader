@@ -1,0 +1,1786 @@
+# generator = UDPipe 2, https://lindat.mff.cuni.cz/services/udpipe
+# udpipe_model = french-gsd-ud-2.17-251125
+# udpipe_model_licence = CC BY-NC-SA
+# unit = royaute-3-intro
+# par = 1
+# sent_id = royaute-3-intro-p1-s1
+# text = Avant d’entrer dans le détail des institutions carolingiennes, une observation générale est nécessaire.
+1	Avant	avant	ADV	_	_	_	_	_	_
+2	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+3	entrer	entrer	VERB	_	VerbForm=Inf	_	_	_	_
+4	dans	dans	ADP	_	_	_	_	_	_
+5	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+6	détail	détail	NOUN	_	Number=Sing	_	_	_	_
+7-8	des	_	_	_	_	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	institutions	institution	NOUN	_	Number=Plur	_	_	_	_
+10	carolingiennes	carolingien	ADJ	_	Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	observation	observation	NOUN	_	Number=Sing	_	_	_	_
+14	générale	général	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+15	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+16	nécessaire	nécessaire	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = royaute-3-intro
+# par = 2
+# sent_id = royaute-3-intro-p2-s1
+# text = Quand on a lu les documents complets de cette époque, une chose frappe d’abord et surprend : c’est qu’ils ne soient pas en désaccord entre eux.
+1	Quand	quand	SCONJ	_	_	_	_	_	_
+2	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+3	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	lu	lire	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	documents	document	NOUN	_	Number=Plur	_	_	_	_
+7	complets	complet	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+10	époque	époque	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	chose	chose	NOUN	_	Number=Sing	_	_	_	_
+14	frappe	frapper	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	d’	de	ADP	_	ExtPos=ADV	_	_	_	SpaceAfter=No
+16	abord	abord	NOUN	_	Number=Sing	_	_	_	_
+17	et	et	CCONJ	_	_	_	_	_	_
+18	surprend	surprendre	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+19	:	:	PUNCT	_	_	_	_	_	_
+20	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+21	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+22	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+23	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+24	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+25	soient	être	AUX	_	Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+26	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+27	en	en	ADP	_	_	_	_	_	_
+28	désaccord	désaccord	NOUN	_	Number=Sing	_	_	_	_
+29	entre	entre	ADP	_	_	_	_	_	_
+30	eux	eux	PRON	_	Emph=Yes|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+31	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 2
+# sent_id = royaute-3-intro-p2-s2
+# text = Qu’ils nous viennent de la chancellerie des rois ou qu’ils nous viennent de leurs sujets, ils présentent toujours, sous mille formes, un ensemble identique.
+1	Qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+2	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+3	nous	nous	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+4	viennent	venir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	de	de	ADP	_	_	_	_	_	_
+6	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	chancellerie	chancellerie	NOUN	_	Number=Sing	_	_	_	_
+8-9	des	_	_	_	_	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	rois	roi	NOUN	_	Number=Plur	_	_	_	_
+11	ou	ou	CCONJ	_	_	_	_	_	_
+12	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+13	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+14	nous	nous	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+15	viennent	venir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+16	de	de	ADP	_	_	_	_	_	_
+17	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+18	sujets	sujet	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+21	présentent	présenter	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+22	toujours	toujours	ADV	_	_	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	sous	sous	ADP	_	_	_	_	_	_
+25	mille	mille	NUM	_	_	_	_	_	_
+26	formes	forme	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	_	_	_	_	_	_
+28	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+29	ensemble	ensemble	NOUN	_	Number=Sing	_	_	_	_
+30	identique	identique	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+31	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 2
+# sent_id = royaute-3-intro-p2-s3
+# text = Comparez les capitulaires des rois, les lettres des papes et des évêques, les Chroniques, les correspondances des particuliers, les poésies même, vous ne trouvez nulle opposition entre ces écrits de nature si dissemblable.
+1	Comparez	comparer	VERB	_	Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
+2	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	capitulaires	capitulaire	NOUN	_	Number=Plur	_	_	_	_
+4-5	des	_	_	_	_	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	rois	roi	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	lettres	lettre	NOUN	_	Number=Plur	_	_	_	_
+10-11	des	_	_	_	_	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	papes	pape	NOUN	_	Number=Plur	_	_	_	_
+13	et	et	CCONJ	_	_	_	_	_	_
+14-15	des	_	_	_	_	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+16	évêques	évêque	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	_	_	_	_
+18	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+19	Chroniques	chronique	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+20	,	,	PUNCT	_	_	_	_	_	_
+21	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+22	correspondances	correspondance	NOUN	_	Number=Plur	_	_	_	_
+23-24	des	_	_	_	_	_	_	_	_
+23	de	de	ADP	_	_	_	_	_	_
+24	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+25	particuliers	particulier	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+26	,	,	PUNCT	_	_	_	_	_	_
+27	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+28	poésies	poésie	NOUN	_	Number=Plur	_	_	_	_
+29	même	même	ADV	_	_	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	_	_	_	_	_	_
+31	vous	vous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=2|PronType=Prs	_	_	_	_
+32	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+33	trouvez	trouver	VERB	_	Mood=Ind|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
+34	nulle	nul	DET	_	Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+35	opposition	opposition	NOUN	_	Number=Sing	_	_	_	_
+36	entre	entre	ADP	_	_	_	_	_	_
+37	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+38	écrits	écrit	NOUN	_	Number=Plur	_	_	_	_
+39	de	de	ADP	_	_	_	_	_	_
+40	nature	nature	NOUN	_	Number=Sing	_	_	_	_
+41	si	si	ADV	_	_	_	_	_	_
+42	dissemblable	dissemblable	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+43	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 2
+# sent_id = royaute-3-intro-p2-s4
+# text = Ils se complètent, ils ne se contredisent pas.
+1	Ils	eux	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	se	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+3	complètent	compléter	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+6	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+7	se	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+8	contredisent	contrediser	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	pas	pas	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 2
+# sent_id = royaute-3-intro-p2-s5
+# text = Les Chroniques ont été écrites, les unes au Nord, les autres au Midi ;
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	Chroniques	chronique	NOUN	_	Number=Plur	_	_	_	_
+3	ont	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	été	être	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+5	écrites	écrire	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+8	unes	un	PRON	_	Gender=Fem|Number=Plur|Person=3|PronType=Ind	_	_	_	_
+9-10	au	_	_	_	_	_	_	_	_
+9	à	à	ADP	_	_	_	_	_	_
+10	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+11	Nord	nord	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	_	_	_	_
+13	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+14	autres	autre	PRON	_	Number=Plur|Person=3|PronType=Ind	_	_	_	_
+15-16	au	_	_	_	_	_	_	_	_
+15	à	à	ADP	_	_	_	_	_	_
+16	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+17	Midi	midi	NOUN	_	Number=Sing	_	_	_	_
+18	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 2
+# sent_id = royaute-3-intro-p2-s6
+# text = les unes paraissent l’œuvre de Germains, les autres paraissent l’œuvre de Neustriens, d’Aquitains ou d’Italiens.
+1	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	unes	un	PRON	_	Gender=Fem|Number=Plur|Person=3|PronType=Ind	_	_	_	_
+3	paraissent	paraître	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+5	œuvre	œuvre	NOUN	_	Number=Sing	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	Germains	germain	PROPN	_	Number=Plur	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	autres	autre	PRON	_	Number=Plur|Person=3|PronType=Ind	_	_	_	_
+11	paraissent	paraître	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+13	œuvre	œuvre	NOUN	_	Number=Sing	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	Neustriens	Neustriens	PROPN	_	_	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+18	Aquitains	aquitain	NOUN	_	Number=Plur	_	_	_	_
+19	ou	ou	CCONJ	_	_	_	_	_	_
+20	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+21	Italiens	italien	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 2
+# sent_id = royaute-3-intro-p2-s7
+# text = Vous ne rencontrez pas entre elles de différences essentielles.
+1	Vous	vous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=2|PronType=Prs	_	_	_	_
+2	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+3	rencontrez	rencontrer	VERB	_	Mood=Ind|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+5	entre	entre	ADP	_	_	_	_	_	_
+6	elles	lui	PRON	_	Emph=Yes|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+7	de	un	DET	_	Definite=Ind|Number=Plur|PronType=Art	_	_	_	_
+8	différences	différence	NOUN	_	Number=Plur	_	_	_	_
+9	essentielles	essentiel	ADJ	_	Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = royaute-3-intro
+# par = 3
+# sent_id = royaute-3-intro-p3-s1
+# text = Non seulement ce sont les mêmes guerres qu’elles racontent de la même façon, et les mêmes victoires qu’elles exaltent, mais encore elles présentent le même tableau de la société, les mêmes institutions, les mêmes mœurs.
+1	Non	non	ADV	_	ExtPos=ADV|Polarity=Neg	_	_	_	_
+2	seulement	seulement	ADV	_	_	_	_	_	_
+3	ce	ce	PRON	_	Gender=Masc|Person=3|PronType=Dem	_	_	_	_
+4	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	mêmes	même	ADJ	_	Number=Plur	_	_	_	_
+7	guerres	guerre	NOUN	_	Number=Plur	_	_	_	_
+8	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+9	elles	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+10	racontent	raconter	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	de	de	ADP	_	_	_	_	_	_
+12	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	même	même	ADJ	_	Number=Sing	_	_	_	_
+14	façon	façon	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	et	et	CCONJ	_	_	_	_	_	_
+17	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+18	mêmes	même	ADJ	_	Number=Plur	_	_	_	_
+19	victoires	victoire	NOUN	_	Number=Plur	_	_	_	_
+20	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+21	elles	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+22	exaltent	exalter	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	mais	mais	CCONJ	_	_	_	_	_	_
+25	encore	encore	ADV	_	_	_	_	_	_
+26	elles	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+27	présentent	présenter	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+28	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+29	même	même	ADJ	_	Number=Sing	_	_	_	_
+30	tableau	tableau	NOUN	_	Number=Sing	_	_	_	_
+31	de	de	ADP	_	_	_	_	_	_
+32	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+33	société	société	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+34	,	,	PUNCT	_	_	_	_	_	_
+35	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+36	mêmes	même	ADJ	_	Number=Plur	_	_	_	_
+37	institutions	institution	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+38	,	,	PUNCT	_	_	_	_	_	_
+39	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+40	mêmes	même	ADJ	_	Number=Plur	_	_	_	_
+41	mœurs	mœur	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+42	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 3
+# sent_id = royaute-3-intro-p3-s2
+# text = Ceux qui les écrivent ont les mêmes idées, et il semble bien que ceux pour qui ils écrivent aient aussi les mêmes sentiments.
+1	Ceux	celui	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Dem	_	_	_	_
+2	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+3	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+4	écrivent	écrire	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	ont	avoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+7	mêmes	même	ADJ	_	Number=Plur	_	_	_	_
+8	idées	idée	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	et	et	CCONJ	_	_	_	_	_	_
+11	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+12	semble	sembler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+13	bien	bien	ADV	_	_	_	_	_	_
+14	que	que	SCONJ	_	_	_	_	_	_
+15	ceux	celui	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Dem	_	_	_	_
+16	pour	pour	ADP	_	_	_	_	_	_
+17	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+18	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+19	écrivent	écrire	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+20	aient	avoir	VERB	_	Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+21	aussi	aussi	ADV	_	_	_	_	_	_
+22	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+23	mêmes	même	ADJ	_	Number=Plur	_	_	_	_
+24	sentiments	sentiment	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+25	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 3
+# sent_id = royaute-3-intro-p3-s3
+# text = En regard des Chroniques de Fontenelle et de Moissac, des écrits d’Alcuin ou de Paul Diacre, mettez les Annales de Fulde ou de Lorsch ;
+1	En	en	ADP	_	_	_	_	_	_
+2	regard	regard	NOUN	_	Number=Sing	_	_	_	_
+3-4	des	_	_	_	_	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	Chroniques	chronique	NOUN	_	Number=Plur	_	_	_	_
+6	de	de	ADP	_	_	_	_	_	_
+7	Fontenelle	Fontenelle	PROPN	_	_	_	_	_	_
+8	et	et	CCONJ	_	_	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	Moissac	Moissac	PROPN	_	_	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12-13	des	_	_	_	_	_	_	_	_
+12	de	de	ADP	_	_	_	_	_	_
+13	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+14	écrits	écrit	NOUN	_	Number=Plur	_	_	_	_
+15	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+16	Alcuin	Alcuin	PROPN	_	_	_	_	_	_
+17	ou	ou	CCONJ	_	_	_	_	_	_
+18	de	de	ADP	_	_	_	_	_	_
+19	Paul	Paul	PROPN	_	_	_	_	_	_
+20	Diacre	Diacre	PROPN	_	_	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	mettez	mettre	VERB	_	Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
+23	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+24	Annales	Annales	PROPN	_	Number=Plur	_	_	_	_
+25	de	de	ADP	_	_	_	_	_	_
+26	Fulde	Fulde	PROPN	_	_	_	_	_	_
+27	ou	ou	CCONJ	_	_	_	_	_	_
+28	de	de	ADP	_	_	_	_	_	_
+29	Lorsch	Lorsch	PROPN	_	_	_	_	_	_
+30	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 3
+# sent_id = royaute-3-intro-p3-s4
+# text = vous n’apercevez pas une manière différente de comprendre ou d’apprécier les faits.
+1	vous	vous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=2|PronType=Prs	_	_	_	_
+2	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+3	apercevez	apercevoir	VERB	_	Mood=Ind|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+5	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+6	manière	manière	NOUN	_	Number=Sing	_	_	_	_
+7	différente	différent	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	comprendre	comprendre	VERB	_	VerbForm=Inf	_	_	_	_
+10	ou	ou	CCONJ	_	_	_	_	_	_
+11	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+12	apprécier	apprécier	VERB	_	VerbForm=Inf	_	_	_	_
+13	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+14	faits	fait	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 3
+# sent_id = royaute-3-intro-p3-s5
+# text = Ce sont les mêmes conceptions d’esprit, c’est le même tour de pensée.
+1	Ce	ce	PRON	_	Gender=Masc|Person=3|PronType=Dem	_	_	_	_
+2	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+4	mêmes	même	ADJ	_	Number=Plur	_	_	_	_
+5	conceptions	conception	NOUN	_	Number=Plur	_	_	_	_
+6	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+7	esprit	esprit	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+10	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+12	même	même	ADJ	_	Number=Sing	_	_	_	_
+13	tour	tour	NOUN	_	Number=Sing	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	pensée	pensée	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = royaute-3-intro
+# par = 4
+# sent_id = royaute-3-intro-p4-s1
+# text = Pour expliquer cela, il ne suffit pas de dire que les annalistes se sont quelquefois communiqué leurs écrits et se sont fait des emprunts.
+1	Pour	pour	ADP	_	_	_	_	_	_
+2	expliquer	expliquer	VERB	_	VerbForm=Inf	_	_	_	_
+3	cela	cela	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+6	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+7	suffit	suffire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	dire	dire	VERB	_	VerbForm=Inf	_	_	_	_
+11	que	que	SCONJ	_	_	_	_	_	_
+12	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+13	annalistes	annaliste	NOUN	_	Number=Plur	_	_	_	_
+14	se	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+15	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+16	quelquefois	quelquefois	ADV	_	_	_	_	_	_
+17	communiqué	communiquer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+18	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+19	écrits	écrit	NOUN	_	Number=Plur	_	_	_	_
+20	et	et	CCONJ	_	_	_	_	_	_
+21	se	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+22	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+23	fait	faire	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+24-25	des	_	_	_	_	_	_	_	_
+24	de	de	ADP	_	_	_	_	_	_
+25	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+26	emprunts	emprunt	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 4
+# sent_id = royaute-3-intro-p4-s2
+# text = Si l’histoire a été la même au Nord et au Midi, en Germanie et en Gaule, il faut qu’il y ait eu une raison générale.
+1	Si	si	SCONJ	_	_	_	_	_	_
+2	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+3	histoire	histoire	NOUN	_	Number=Sing	_	_	_	_
+4	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	été	être	AUX	_	Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+6	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+7	même	même	ADJ	_	Number=Sing	_	_	_	_
+8-9	au	_	_	_	_	_	_	_	_
+8	à	à	ADP	_	_	_	_	_	_
+9	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	Nord	nord	NOUN	_	Number=Sing	_	_	_	_
+11	et	et	CCONJ	_	_	_	_	_	_
+12-13	au	_	_	_	_	_	_	_	_
+12	à	à	ADP	_	_	_	_	_	_
+13	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+14	Midi	midi	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	en	en	ADP	_	_	_	_	_	_
+17	Germanie	Germanie	PROPN	_	_	_	_	_	_
+18	et	et	CCONJ	_	_	_	_	_	_
+19	en	en	ADP	_	_	_	_	_	_
+20	Gaule	Gaule	PROPN	_	_	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+23	faut	falloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+24	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+25	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+26	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+27	ait	avoir	AUX	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+28	eu	avoir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+29	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+30	raison	raison	NOUN	_	Number=Sing	_	_	_	_
+31	générale	général	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+32	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 4
+# sent_id = royaute-3-intro-p4-s3
+# text = Pour que toutes les parties d’un si vaste empire comprissent les événements de la même manière et les vissent sous le même jour, il faut qu’il y ait eu un accord naturel entre les intelligences et une grande unité morale.
+1	Pour	pour	ADP	_	_	_	_	_	_
+2	que	que	SCONJ	_	_	_	_	_	_
+3	toutes	tout	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	parties	partie	NOUN	_	Number=Plur	_	_	_	_
+6	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+7	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+8	si	si	ADV	_	_	_	_	_	_
+9	vaste	vaste	ADJ	_	Number=Sing	_	_	_	_
+10	empire	empire	NOUN	_	Number=Sing	_	_	_	_
+11	comprissent	comprir	VERB	_	Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+13	événements	événement	NOUN	_	Number=Plur	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+16	même	même	ADJ	_	Number=Sing	_	_	_	_
+17	manière	manière	NOUN	_	Number=Sing	_	_	_	_
+18	et	et	CCONJ	_	_	_	_	_	_
+19	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+20	vissent	vir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+21	sous	sous	ADP	_	_	_	_	_	_
+22	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+23	même	même	ADJ	_	Number=Sing	_	_	_	_
+24	jour	jour	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+25	,	,	PUNCT	_	_	_	_	_	_
+26	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+27	faut	falloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+28	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+29	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+30	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+31	ait	avoir	AUX	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+32	eu	avoir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+33	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+34	accord	accord	NOUN	_	Number=Sing	_	_	_	_
+35	naturel	naturel	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+36	entre	entre	ADP	_	_	_	_	_	_
+37	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+38	intelligences	intelligence	NOUN	_	Number=Plur	_	_	_	_
+39	et	et	CCONJ	_	_	_	_	_	_
+40	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+41	grande	grand	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+42	unité	unité	NOUN	_	Number=Sing	_	_	_	_
+43	morale	moral	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+44	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 4
+# sent_id = royaute-3-intro-p4-s4
+# text = Ce serait sans doute aller trop loin que de dire que les hommes fussent exactement semblables au Nord et au Midi, et que les esprits et les mœurs fussent tout à fait les mêmes.
+1	Ce	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	_
+2	serait	être	AUX	_	Mood=Cnd|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	sans	sans	ADP	_	ExtPos=ADV	_	_	_	_
+4	doute	doute	NOUN	_	Number=Sing	_	_	_	_
+5	aller	aller	VERB	_	VerbForm=Inf	_	_	_	_
+6	trop	trop	ADV	_	_	_	_	_	_
+7	loin	loin	ADV	_	_	_	_	_	_
+8	que	que	SCONJ	_	_	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	dire	dire	VERB	_	VerbForm=Inf	_	_	_	_
+11	que	que	SCONJ	_	_	_	_	_	_
+12	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+13	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+14	fussent	être	AUX	_	Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	exactement	exactement	ADV	_	_	_	_	_	_
+16	semblables	semblable	ADJ	_	Number=Plur	_	_	_	_
+17-18	au	_	_	_	_	_	_	_	_
+17	à	à	ADP	_	_	_	_	_	_
+18	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+19	Nord	nord	NOUN	_	Number=Sing	_	_	_	_
+20	et	et	CCONJ	_	_	_	_	_	_
+21-22	au	_	_	_	_	_	_	_	_
+21	à	à	ADP	_	_	_	_	_	_
+22	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+23	Midi	midi	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+24	,	,	PUNCT	_	_	_	_	_	_
+25	et	et	CCONJ	_	_	_	_	_	_
+26	que	que	SCONJ	_	_	_	_	_	_
+27	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+28	esprits	esprit	NOUN	_	Number=Plur	_	_	_	_
+29	et	et	CCONJ	_	_	_	_	_	_
+30	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+31	mœurs	mœur	NOUN	_	Number=Plur	_	_	_	_
+32	fussent	être	AUX	_	Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+33	tout	tout	ADV	_	ExtPos=ADV	_	_	_	_
+34	à	à	ADP	_	_	_	_	_	_
+35	fait	fait	NOUN	_	Number=Sing	_	_	_	_
+36	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+37	mêmes	même	ADJ	_	Number=Plur	_	_	_	SpaceAfter=No
+38	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 4
+# sent_id = royaute-3-intro-p4-s5
+# text = Mais ce qu’on peut affirmer, c’est que les documents ne laissent voir, entre les diverses parties de l’empire, aucune différence essentielle dans les institutions, ni dans la manière dont les hommes les comprenaient.
+1	Mais	mais	CCONJ	_	_	_	_	_	_
+2	ce	ce	PRON	_	Gender=Masc|Person=3|PronType=Dem	_	_	_	_
+3	qu’on	qu'on	PRON	_	PronType=Rel	_	_	_	_
+4	peut	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	affirmer	affirmer	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+8	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	que	que	SCONJ	_	_	_	_	_	_
+10	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	documents	document	NOUN	_	Number=Plur	_	_	_	_
+12	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+13	laissent	laisser	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	voir	voir	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+15	,	,	PUNCT	_	_	_	_	_	_
+16	entre	entre	ADP	_	_	_	_	_	_
+17	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+18	diverses	divers	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+19	parties	partie	NOUN	_	Number=Plur	_	_	_	_
+20	de	de	ADP	_	_	_	_	_	_
+21	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+22	empire	empire	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+23	,	,	PUNCT	_	_	_	_	_	_
+24	aucune	aucun	DET	_	Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+25	différence	différence	NOUN	_	Number=Sing	_	_	_	_
+26	essentielle	essentiel	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+27	dans	dans	ADP	_	_	_	_	_	_
+28	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+29	institutions	institution	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	_	_	_	_	_	_
+31	ni	ni	CCONJ	_	_	_	_	_	_
+32	dans	dans	ADP	_	_	_	_	_	_
+33	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+34	manière	manière	NOUN	_	Number=Sing	_	_	_	_
+35	dont	dont	PRON	_	PronType=Rel	_	_	_	_
+36	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+37	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+38	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+39	comprenaient	comprendre	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	SpaceAfter=No
+40	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = royaute-3-intro
+# par = 5
+# sent_id = royaute-3-intro-p5-s1
+# text = Nulle différence non plus n’est signalée entre les races.
+1	Nulle	nul	DET	_	Gender=Fem|Number=Sing|PronType=Neg	_	_	_	_
+2	différence	différence	NOUN	_	Number=Sing	_	_	_	_
+3	non	non	ADV	_	ExtPos=ADV|Polarity=Neg	_	_	_	_
+4	plus	plus	ADV	_	Polarity=Neg	_	_	_	_
+5	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+6	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	signalée	signaler	VERB	_	Gender=Fem|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+8	entre	entre	ADP	_	_	_	_	_	_
+9	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	races	race	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 5
+# sent_id = royaute-3-intro-p5-s2
+# text = A partir de Pépin le Bref, on ne saisit pas un seul indice d’une haine naturelle entre les populations de Neustrie et celles d’Austrasie.
+1	A	à	ADP	_	ExtPos=ADV	_	_	_	_
+2	partir	partir	VERB	_	VerbForm=Inf	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	Pépin	Pépin	PROPN	_	_	_	_	_	_
+5	le	le	PROPN	_	_	_	_	_	_
+6	Bref	Bref	PROPN	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+9	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+10	saisit	saisir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+12	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	seul	seul	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+14	indice	indice	NOUN	_	Number=Sing	_	_	_	_
+15	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+16	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+17	haine	haine	NOUN	_	Number=Sing	_	_	_	_
+18	naturelle	naturel	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+19	entre	entre	ADP	_	_	_	_	_	_
+20	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+21	populations	population	NOUN	_	Number=Plur	_	_	_	_
+22	de	de	ADP	_	_	_	_	_	_
+23	Neustrie	Neustrie	PROPN	_	_	_	_	_	_
+24	et	et	CCONJ	_	_	_	_	_	_
+25	celles	celui	PRON	_	Gender=Fem|Number=Plur|Person=3|PronType=Dem	_	_	_	_
+26	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+27	Austrasie	Austrasie	PROPN	_	_	_	_	_	SpaceAfter=No
+28	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = royaute-3-intro
+# par = 6
+# sent_id = royaute-3-intro-p6-s1
+# text = En Aquitaine, on voit bien une famille qui lutte pendant vingt-cinq ans pour posséder le pays, mais il n’est pas tout à fait certain qu’elle représente un parti national.
+1	En	en	ADP	_	_	_	_	_	_
+2	Aquitaine	Aquitaine	PROPN	_	_	_	_	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	_	_	_	_
+4	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+5	voit	voir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	bien	bien	ADV	_	_	_	_	_	_
+7	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	famille	famille	NOUN	_	Number=Sing	_	_	_	_
+9	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+10	lutte	lutter	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	pendant	pendant	ADP	_	_	_	_	_	_
+12	vingt-cinq	vingt-cinq	NUM	_	_	_	_	_	_
+13	ans	an	NOUN	_	Number=Plur	_	_	_	_
+14	pour	pour	ADP	_	_	_	_	_	_
+15	posséder	posséder	VERB	_	VerbForm=Inf	_	_	_	_
+16	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+17	pays	pays	NOUN	_	_	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	mais	mais	CCONJ	_	_	_	_	_	_
+20	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+21	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+22	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+23	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+24	tout	tout	ADV	_	ExtPos=ADV	_	_	_	_
+25	à	à	ADP	_	_	_	_	_	_
+26	fait	fait	NOUN	_	Number=Sing	_	_	_	_
+27	certain	certain	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+28	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+29	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+30	représente	représenter	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+31	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+32	parti	parti	NOUN	_	Number=Sing	_	_	_	_
+33	national	national	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+34	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 6
+# sent_id = royaute-3-intro-p6-s2
+# text = Les Bavarois et les Lombards sont soumis assez vite, et servent l’empire.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	Bavarois	Bavarois	PROPN	_	Number=Plur	_	_	_	_
+3	et	et	CCONJ	_	_	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	Lombards	lombard	PROPN	_	Number=Plur	_	_	_	_
+6	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	soumis	soumettre	VERB	_	Gender=Masc|VerbForm=Part|Voice=Pass	_	_	_	_
+8	assez	assez	ADV	_	_	_	_	_	_
+9	vite	vite	ADV	_	_	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	et	et	CCONJ	_	_	_	_	_	_
+12	servent	servir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+13	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+14	empire	empire	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 6
+# sent_id = royaute-3-intro-p6-s3
+# text = Les Saxons seuls luttent longtemps et restent des étrangers.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	Saxons	saxon	NOUN	_	Number=Plur	_	_	_	_
+3	seuls	seul	ADJ	_	Gender=Masc|Number=Plur	_	_	_	_
+4	luttent	lutter	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	longtemps	longtemps	ADV	_	_	_	_	_	_
+6	et	et	CCONJ	_	_	_	_	_	_
+7	restent	rester	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8-9	des	_	_	_	_	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	étrangers	étranger	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+11	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 6
+# sent_id = royaute-3-intro-p6-s4
+# text = Dans les limites de l’État franc, les races se mêlent et s’accordent.
+1	Dans	dans	ADP	_	_	_	_	_	_
+2	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	limites	limite	NOUN	_	Number=Plur	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+6	État	État	NOUN	_	Number=Sing	_	_	_	_
+7	franc	franc	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	races	race	NOUN	_	Number=Plur	_	_	_	_
+11	se	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+12	mêlent	mêler	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+13	et	et	CCONJ	_	_	_	_	_	_
+14	s’	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+15	accordent	accorder	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 6
+# sent_id = royaute-3-intro-p6-s5
+# text = De haines entre elles, il n’y a pas de traces dans les documents.
+1	De	un	DET	_	Definite=Ind|Number=Plur|PronType=Art	_	_	_	_
+2	haines	haine	NOUN	_	Number=Plur	_	_	_	_
+3	entre	entre	ADP	_	_	_	_	_	_
+4	elles	lui	PRON	_	Emph=Yes|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	_	_	_	_
+6	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+7	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+8	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+9	a	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+11	de	un	DET	_	Definite=Ind|Number=Plur|PronType=Art	_	_	_	_
+12	traces	trace	NOUN	_	Number=Plur	_	_	_	_
+13	dans	dans	ADP	_	_	_	_	_	_
+14	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+15	documents	document	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 6
+# sent_id = royaute-3-intro-p6-s6
+# text = Si chacune d’elles conserve ses lois civiles et quelques usages propres, on n’en voit pas une qui ait un système particulier d’institutions politiques ou sociales.
+1	Si	si	SCONJ	_	_	_	_	_	_
+2	chacune	chacun	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+3	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+4	elles	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+5	conserve	conserver	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	ses	son	DET	_	Number=Plur|Number[psor]=Sing|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+7	lois	loi	NOUN	_	Number=Plur	_	_	_	_
+8	civiles	civil	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+9	et	et	CCONJ	_	_	_	_	_	_
+10	quelques	quelque	DET	_	Number=Plur|PronType=Ind	_	_	_	_
+11	usages	usage	NOUN	_	Number=Plur	_	_	_	_
+12	propres	propre	ADJ	_	Number=Plur	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+15	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+16	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+17	voit	voir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+18	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+19	une	un	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+20	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+21	ait	avoir	VERB	_	Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+22	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+23	système	système	NOUN	_	Number=Sing	_	_	_	_
+24	particulier	particulier	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+25	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+26	institutions	institution	NOUN	_	Number=Plur	_	_	_	_
+27	politiques	politique	ADJ	_	Number=Plur	_	_	_	_
+28	ou	ou	CCONJ	_	_	_	_	_	_
+29	sociales	social	ADJ	_	Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 6
+# sent_id = royaute-3-intro-p6-s7
+# text = Toutes acceptent la même royauté, la même administration, le même mode de justice, à peu de nuances près ; toutes ont le même régime de propriété, les mêmes sortes de tenures et les mêmes inégalités sociales.
+1	Toutes	tout	PRON	_	Gender=Fem|Number=Plur|Person=3|PronType=Ind	_	_	_	_
+2	acceptent	accepter	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+4	même	même	ADJ	_	Number=Sing	_	_	_	_
+5	royauté	royauté	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+8	même	même	ADJ	_	Number=Sing	_	_	_	_
+9	administration	administration	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+12	même	même	ADJ	_	Number=Sing	_	_	_	_
+13	mode	mode	NOUN	_	Number=Sing	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	justice	justice	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	_	_	_	_
+17	à	à	ADP	_	_	_	_	_	_
+18	peu	peu	ADV	_	ExtPos=PRON	_	_	_	_
+19	de	de	ADP	_	_	_	_	_	_
+20	nuances	nuance	NOUN	_	Number=Plur	_	_	_	_
+21	près	près	ADV	_	_	_	_	_	_
+22	;	;	PUNCT	_	_	_	_	_	_
+23	toutes	tout	PRON	_	Gender=Fem|Number=Plur|Person=3|PronType=Ind	_	_	_	_
+24	ont	avoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+25	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+26	même	même	ADJ	_	Number=Sing	_	_	_	_
+27	régime	régime	NOUN	_	Number=Sing	_	_	_	_
+28	de	de	ADP	_	_	_	_	_	_
+29	propriété	propriété	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+30	,	,	PUNCT	_	_	_	_	_	_
+31	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+32	mêmes	même	ADJ	_	Number=Plur	_	_	_	_
+33	sortes	sorte	NOUN	_	Number=Plur	_	_	_	_
+34	de	de	ADP	_	_	_	_	_	_
+35	tenures	tenure	NOUN	_	Number=Plur	_	_	_	_
+36	et	et	CCONJ	_	_	_	_	_	_
+37	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+38	mêmes	même	ADJ	_	Number=Plur	_	_	_	_
+39	inégalités	inégalité	NOUN	_	Number=Plur	_	_	_	_
+40	sociales	social	ADJ	_	Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+41	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = royaute-3-intro
+# par = 7
+# sent_id = royaute-3-intro-p7-s1
+# text = Pourtant une étude attentive nous fera apercevoir de grandes diversités et de singulières contradictions.
+1	Pourtant	pourtant	ADV	_	_	_	_	_	_
+2	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+3	étude	étude	NOUN	_	Number=Sing	_	_	_	_
+4	attentive	attentif	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+5	nous	nous	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+6	fera	faire	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin	_	_	_	_
+7	apercevoir	apercevoir	VERB	_	VerbForm=Inf	_	_	_	_
+8	de	un	DET	_	Definite=Ind|Number=Plur|PronType=Art	_	_	_	_
+9	grandes	grand	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+10	diversités	diversité	NOUN	_	Number=Plur	_	_	_	_
+11	et	et	CCONJ	_	_	_	_	_	_
+12	de	un	DET	_	Definite=Ind|Number=Plur|PronType=Art	_	_	_	_
+13	singulières	singulier	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+14	contradictions	contradiction	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 7
+# sent_id = royaute-3-intro-p7-s2
+# text = Gardons-nous, quand il s’agit du moyen âge, de chercher une unité trop rigoureuse.
+1	Gardons-nous	gardons-nous	VERB	_	_	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	quand	quand	SCONJ	_	_	_	_	_	_
+4	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+5	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+6	agit	agir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7-8	du	_	_	_	_	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	moyen	moyen	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+10	âge	âge	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	de	de	ADP	_	_	_	_	_	_
+13	chercher	chercher	VERB	_	VerbForm=Inf	_	_	_	_
+14	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+15	unité	unité	NOUN	_	Number=Sing	_	_	_	_
+16	trop	trop	ADV	_	_	_	_	_	_
+17	rigoureuse	rigoureux	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 7
+# sent_id = royaute-3-intro-p7-s3
+# text = L’esprit moderne, depuis trois siècles, a une prédilection pour ce qui est bien ordonné et systématique ;
+1	L’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+2	esprit	esprit	NOUN	_	Number=Sing	_	_	_	_
+3	moderne	moderne	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	depuis	depuis	ADP	_	_	_	_	_	_
+6	trois	trois	NUM	_	_	_	_	_	_
+7	siècles	siècle	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	a	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+11	prédilection	prédilection	NOUN	_	Number=Sing	_	_	_	_
+12	pour	pour	ADP	_	_	_	_	_	_
+13	ce	ce	PRON	_	Gender=Masc|Person=3|PronType=Dem	_	_	_	_
+14	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+15	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+16	bien	bien	ADV	_	_	_	_	_	_
+17	ordonné	ordonner	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+18	et	et	CCONJ	_	_	_	_	_	_
+19	systématique	systématique	ADJ	_	Number=Sing	_	_	_	_
+20	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 7
+# sent_id = royaute-3-intro-p7-s4
+# text = il lui plaît que les institutions soient régulièrement agencées et présentent d’abord à l’œil la symétrie d’un édifice savamment construit.
+1	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	lui	lui	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	plaît	plaire	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	que	que	SCONJ	_	_	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	institutions	institution	NOUN	_	Number=Plur	_	_	_	_
+7	soient	être	AUX	_	Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	régulièrement	régulièrement	ADV	_	_	_	_	_	_
+9	agencées	agencer	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+10	et	et	CCONJ	_	_	_	_	_	_
+11	présentent	présenter	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+12	d’	de	ADP	_	ExtPos=ADV	_	_	_	SpaceAfter=No
+13	abord	abord	NOUN	_	Number=Sing	_	_	_	_
+14	à	à	ADP	_	_	_	_	_	_
+15	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+16	œil	œil	NOUN	_	Number=Sing	_	_	_	_
+17	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+18	symétrie	symétrie	NOUN	_	Number=Sing	_	_	_	_
+19	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+20	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+21	édifice	édifice	NOUN	_	Number=Sing	_	_	_	_
+22	savamment	savamment	ADV	_	_	_	_	_	_
+23	construit	construire	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 7
+# sent_id = royaute-3-intro-p7-s5
+# text = C’est avec cette idée préconçue que l’on a ordinairement jugé le règne de Charlemagne.
+1	C’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+2	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	avec	avec	ADP	_	_	_	_	_	_
+4	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+5	idée	idée	NOUN	_	Number=Sing	_	_	_	_
+6	préconçue	préconçu	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+7	que	que	SCONJ	_	_	_	_	_	_
+8	l’on	on	PRON	_	Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+9	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	ordinairement	ordinairement	ADV	_	_	_	_	_	_
+11	jugé	juger	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+12	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	règne	règne	NOUN	_	Number=Sing	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	Charlemagne	Charlemagne	PROPN	_	_	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 7
+# sent_id = royaute-3-intro-p7-s6
+# text = On s’est plu à en exagérer l’ordre parfait, comme on a exagéré le désordre des règnes suivants.
+1	On	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+2	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+3	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	plu	plouvoir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+5	à	à	ADP	_	_	_	_	_	_
+6	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+7	exagérer	exagérer	VERB	_	VerbForm=Inf	_	_	_	_
+8	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+9	ordre	ordre	NOUN	_	Number=Sing	_	_	_	_
+10	parfait	parfait	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	comme	comme	SCONJ	_	_	_	_	_	_
+13	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+14	a	avoir	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	exagéré	exagérer	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+16	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+17	désordre	désordre	NOUN	_	Number=Sing	_	_	_	_
+18-19	des	_	_	_	_	_	_	_	_
+18	de	de	ADP	_	_	_	_	_	_
+19	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+20	règnes	règne	NOUN	_	Number=Plur	_	_	_	_
+21	suivants	suivant	ADJ	_	Gender=Masc|Number=Plur	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 7
+# sent_id = royaute-3-intro-p7-s7
+# text = L’une et l’autre erreur viennent d’une conception toute moderne.
+1	L’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+2	une	un	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+3	et	et	CCONJ	_	_	_	_	_	_
+4	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+5	autre	autre	ADJ	_	Number=Sing	_	_	_	_
+6	erreur	erreur	NOUN	_	Number=Sing	_	_	_	_
+7	viennent	venir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+9	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+10	conception	conception	NOUN	_	Number=Sing	_	_	_	_
+11	toute	tout	ADV	_	_	_	_	_	_
+12	moderne	moderne	ADJ	_	Number=Sing	_	_	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 7
+# sent_id = royaute-3-intro-p7-s8
+# text = Les générations du moyen âge n’avaient pas le souci de la régularité absolue.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	générations	génération	NOUN	_	Number=Plur	_	_	_	_
+3-4	du	_	_	_	_	_	_	_	_
+3	de	de	ADP	_	_	_	_	_	_
+4	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+5	moyen	moyen	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+6	âge	âge	NOUN	_	Number=Sing	_	_	_	_
+7	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+8	avaient	avoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+9	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+10	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+11	souci	souci	NOUN	_	Number=Sing	_	_	_	_
+12	de	de	ADP	_	_	_	_	_	_
+13	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+14	régularité	régularité	NOUN	_	Number=Sing	_	_	_	_
+15	absolue	absolu	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 7
+# sent_id = royaute-3-intro-p7-s9
+# text = Elles n’exigeaient pas que leurs lois fussent toujours en parfait accord entre elles.
+1	Elles	eux	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+3	exigeaient	exiger	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+4	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+5	que	que	SCONJ	_	_	_	_	_	_
+6	leurs	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=3|Poss=Yes|PronType=Prs	_	_	_	_
+7	lois	loi	NOUN	_	Number=Plur	_	_	_	_
+8	fussent	être	AUX	_	Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	toujours	toujours	ADV	_	_	_	_	_	_
+10	en	en	ADP	_	_	_	_	_	_
+11	parfait	parfait	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+12	accord	accord	NOUN	_	Number=Sing	_	_	_	_
+13	entre	entre	ADP	_	_	_	_	_	_
+14	elles	lui	PRON	_	Emph=Yes|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 7
+# sent_id = royaute-3-intro-p7-s10
+# text = Deux institutions que nous jugerions incompatibles étaient également acceptées ; elles s’associaient sans qu’on s’aperçût qu’elles fussent contradictoires.
+1	Deux	deux	NUM	_	_	_	_	_	_
+2	institutions	institution	NOUN	_	Number=Plur	_	_	_	_
+3	que	que	PRON	_	PronType=Rel	_	_	_	_
+4	nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+5	jugerions	jugerier	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Imp|VerbForm=Fin	_	_	_	_
+6	incompatibles	incompatible	ADJ	_	Number=Plur	_	_	_	_
+7	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+8	également	également	ADV	_	_	_	_	_	_
+9	acceptées	accepter	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+10	;	;	PUNCT	_	_	_	_	_	_
+11	elles	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+12	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+13	associaient	associer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+14	sans	sans	ADP	_	_	_	_	_	_
+15	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+16	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+17	s’	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+18	aperçût	apercevoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	_	_	_	_
+19	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+20	elles	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+21	fussent	être	AUX	_	Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+22	contradictoires	contradictoire	ADJ	_	Number=Plur	_	_	_	SpaceAfter=No
+23	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = royaute-3-intro
+# par = 8
+# sent_id = royaute-3-intro-p8-s1
+# text = Aussi faut-il juger ces temps-là, non par notre logique moderne et par nos systèmes, mais par la seule observation des documents qu’eux-mêmes nous ont laissés.
+1	Aussi	aussi	ADV	_	_	_	_	_	_
+2	faut	falloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+3	-il	lui	PRON	_	Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+4	juger	juger	VERB	_	VerbForm=Inf	_	_	_	_
+5	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+6	temps	temps	NOUN	_	_	_	_	_	SpaceAfter=No
+7	-là	là	ADV	_	_	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	non	non	ADV	_	Polarity=Neg	_	_	_	_
+10	par	par	ADP	_	_	_	_	_	_
+11	notre	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	_
+12	logique	logique	NOUN	_	Number=Sing	_	_	_	_
+13	moderne	moderne	ADJ	_	Number=Sing	_	_	_	_
+14	et	et	CCONJ	_	_	_	_	_	_
+15	par	par	ADP	_	_	_	_	_	_
+16	nos	son	DET	_	Number=Plur|Number[psor]=Plur|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	_
+17	systèmes	système	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+18	,	,	PUNCT	_	_	_	_	_	_
+19	mais	mais	CCONJ	_	_	_	_	_	_
+20	par	par	ADP	_	_	_	_	_	_
+21	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+22	seule	seul	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+23	observation	observation	NOUN	_	Number=Sing	_	_	_	_
+24-25	des	_	_	_	_	_	_	_	_
+24	de	de	ADP	_	_	_	_	_	_
+25	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+26	documents	document	NOUN	_	Number=Plur	_	_	_	_
+27	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+28	eux-mêmes	eux-mêmes	PRON	_	Emph=Yes|Gender=Masc|Number=Plur|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+29	nous	nous	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+30	ont	avoir	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+31	laissés	laisser	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act	_	_	_	SpaceAfter=No
+32	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = royaute-3-intro
+# par = 9
+# sent_id = royaute-3-intro-p9-s1
+# text = Or, si l’on étudie sans idée préconçue ceux de l’époque carolingienne, on ne peut manquer d’être frappé de certaines anomalies qu’ils accusent.
+1	Or	or	CCONJ	_	_	_	_	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	_	_	_	_
+3	si	si	SCONJ	_	_	_	_	_	_
+4	l’on	on	PRON	_	Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+5	étudie	étudier	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	sans	sans	ADP	_	_	_	_	_	_
+7	idée	idée	NOUN	_	Number=Sing	_	_	_	_
+8	préconçue	préconçu	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+9	ceux	celui	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Dem	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+12	époque	époque	NOUN	_	Number=Sing	_	_	_	_
+13	carolingienne	carolingien	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	on	on	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+16	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+17	peut	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+18	manquer	manquer	VERB	_	VerbForm=Inf	_	_	_	_
+19	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+20	être	être	AUX	_	VerbForm=Inf	_	_	_	_
+21	frappé	frapper	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+22	de	de	ADP	_	_	_	_	_	_
+23	certaines	certain	DET	_	Gender=Fem|Number=Plur|PronType=Ind	_	_	_	_
+24	anomalies	anomalie	NOUN	_	Number=Plur	_	_	_	_
+25	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+26	ils	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+27	accusent	accuser	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+28	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 9
+# sent_id = royaute-3-intro-p9-s2
+# text = Comparez deux régions de l’Empire carolingien, elles sont gouvernées de même, et pensent de même sur toutes les grandes questions ;
+1	Comparez	comparer	VERB	_	Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
+2	deux	deux	NUM	_	_	_	_	_	_
+3	régions	région	NOUN	_	Number=Plur	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+6	Empire	empire	NOUN	_	Number=Sing	_	_	_	_
+7	carolingien	carolingien	ADJ	_	Gender=Masc|Number=Sing	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	elles	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+10	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	gouvernées	gouverner	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+12	de	de	ADP	_	ExtPos=ADV	_	_	_	_
+13	même	même	ADV	_	_	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	et	et	CCONJ	_	_	_	_	_	_
+16	pensent	penser	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	de	de	ADP	_	ExtPos=ADV	_	_	_	_
+18	même	même	ADV	_	_	_	_	_	_
+19	sur	sur	ADP	_	_	_	_	_	_
+20	toutes	tout	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+21	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+22	grandes	grand	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+23	questions	question	NOUN	_	Number=Plur	_	_	_	_
+24	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 9
+# sent_id = royaute-3-intro-p9-s3
+# text = mais prenez dans l’une ou l’autre de ces régions un canton quelconque : c’est dans l’intérieur de chaque petit groupe que vous trouverez les dissemblances.
+1	mais	mais	CCONJ	_	_	_	_	_	_
+2	prenez	prendre	VERB	_	Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	dans	dans	ADP	_	_	_	_	_	_
+4	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+5	une	un	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+6	ou	ou	CCONJ	_	_	_	_	_	_
+7	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+8	autre	autre	PRON	_	Number=Sing|Person=3|PronType=Ind	_	_	_	_
+9	de	de	ADP	_	_	_	_	_	_
+10	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+11	régions	région	NOUN	_	Number=Plur	_	_	_	_
+12	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	canton	canton	NOUN	_	Number=Sing	_	_	_	_
+14	quelconque	quelconque	ADJ	_	Number=Sing	_	_	_	_
+15	:	:	PUNCT	_	_	_	_	_	_
+16	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+17	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+18	dans	dans	ADP	_	_	_	_	_	_
+19	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+20	intérieur	intérieur	NOUN	_	Number=Sing	_	_	_	_
+21	de	de	ADP	_	_	_	_	_	_
+22	chaque	chaque	DET	_	Number=Sing|PronType=Ind	_	_	_	_
+23	petit	petit	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+24	groupe	groupe	NOUN	_	Number=Sing	_	_	_	_
+25	que	que	SCONJ	_	_	_	_	_	_
+26	vous	vous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=2|PronType=Prs	_	_	_	_
+27	trouverez	trouver	VERB	_	Mood=Ind|Number=Plur|Person=2|Tense=Fut|VerbForm=Fin	_	_	_	_
+28	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+29	dissemblances	dissemblance	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 9
+# sent_id = royaute-3-intro-p9-s4
+# text = La terre d’Église ne ressemble pas de tout point à la terre du laïque ;
+1	La	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	terre	terre	NOUN	_	Number=Sing	_	_	_	_
+3	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+4	Église	église	NOUN	_	Number=Sing	_	_	_	_
+5	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+6	ressemble	ressembler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+8	de	de	ADP	_	_	_	_	_	_
+9	tout	tout	DET	_	Gender=Masc|Number=Sing|PronType=Ind	_	_	_	_
+10	point	point	NOUN	_	Number=Sing	_	_	_	_
+11	à	à	ADP	_	_	_	_	_	_
+12	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+13	terre	terre	NOUN	_	Number=Sing	_	_	_	_
+14-15	du	_	_	_	_	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+16	laïque	laïque	NOUN	_	Number=Sing	_	_	_	_
+17	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 9
+# sent_id = royaute-3-intro-p9-s5
+# text = la petite propriété ne ressemble pas à la grande ; deux hommes qui vivent côte à côte n’ont pas les mêmes lois.
+1	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+2	petite	petit	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+3	propriété	propriété	NOUN	_	Number=Sing	_	_	_	_
+4	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+5	ressemble	ressembler	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+7	à	à	ADP	_	_	_	_	_	_
+8	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+9	grande	grand	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+10	;	;	PUNCT	_	_	_	_	_	_
+11	deux	deux	NUM	_	_	_	_	_	_
+12	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+13	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+14	vivent	vivre	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+15	côte	côte	NOUN	_	Number=Sing	_	_	_	_
+16	à	à	ADP	_	_	_	_	_	_
+17	côte	côte	NOUN	_	Number=Sing	_	_	_	_
+18	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+19	ont	avoir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+20	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+21	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+22	mêmes	même	ADJ	_	Number=Plur	_	_	_	_
+23	lois	loi	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+24	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 9
+# sent_id = royaute-3-intro-p9-s6
+# text = Plus que cela, chez un même homme, dans une même âme, vous pouvez saisir deux séries différentes d’idées et de conceptions politiques.
+1	Plus	plus	ADV	_	_	_	_	_	_
+2	que	que	SCONJ	_	_	_	_	_	_
+3	cela	cela	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	chez	chez	ADP	_	_	_	_	_	_
+6	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+7	même	même	ADJ	_	Number=Sing	_	_	_	_
+8	homme	homme	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	dans	dans	ADP	_	_	_	_	_	_
+11	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+12	même	même	ADJ	_	Number=Sing	_	_	_	_
+13	âme	âme	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+14	,	,	PUNCT	_	_	_	_	_	_
+15	vous	vous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=2|PronType=Prs	_	_	_	_
+16	pouvez	pouvoir	VERB	_	Mood=Ind|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	saisir	saisir	VERB	_	VerbForm=Inf	_	_	_	_
+18	deux	deux	NUM	_	_	_	_	_	_
+19	séries	série	NOUN	_	Number=Plur	_	_	_	_
+20	différentes	différent	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+21	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+22	idées	idée	NOUN	_	Number=Plur	_	_	_	_
+23	et	et	CCONJ	_	_	_	_	_	_
+24	de	de	ADP	_	_	_	_	_	_
+25	conceptions	conception	NOUN	_	Number=Plur	_	_	_	_
+26	politiques	politique	ADJ	_	Number=Plur	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = royaute-3-intro
+# par = 10
+# sent_id = royaute-3-intro-p10-s1
+# text = C’est qu’il y a partout, peut-être sans que les contemporains s’en soient rendu compte, deux catégories de règles et d’institutions.
+1	C’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+2	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+4	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+5	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+6	a	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7	partout	partout	ADV	_	_	_	_	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	_	_	_	_
+9	peut-être	peut-être	ADV	_	_	_	_	_	_
+10	sans	sans	ADP	_	_	_	_	_	_
+11	que	que	SCONJ	_	_	_	_	_	_
+12	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+13	contemporains	contemporain	NOUN	_	Number=Plur	_	_	_	_
+14	s’	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+15	en	en	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+16	soient	être	AUX	_	Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	rendu	rendre	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act	_	_	_	_
+18	compte	compte	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+19	,	,	PUNCT	_	_	_	_	_	_
+20	deux	deux	NUM	_	_	_	_	_	_
+21	catégories	catégorie	NOUN	_	Number=Plur	_	_	_	_
+22	de	de	ADP	_	_	_	_	_	_
+23	règles	règle	NOUN	_	Number=Plur	_	_	_	_
+24	et	et	CCONJ	_	_	_	_	_	_
+25	d’	de	ADP	_	_	_	_	_	SpaceAfter=No
+26	institutions	institution	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 10
+# sent_id = royaute-3-intro-p10-s2
+# text = Elles sont opposées l’une à l’autre et sembleraient devoir se combattre.
+1	Elles	eux	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	opposées	opposer	VERB	_	Gender=Fem|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+4	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+5	une	un	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Ind	_	_	_	_
+6	à	à	ADP	_	_	_	_	_	_
+7	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+8	autre	autre	PRON	_	Number=Sing|Person=3|PronType=Ind	_	_	_	_
+9	et	et	CCONJ	_	_	_	_	_	_
+10	sembleraient	sembler	VERB	_	Mood=Cnd|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+11	devoir	devoir	VERB	_	VerbForm=Inf	_	_	_	_
+12	se	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+13	combattre	combattre	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 10
+# sent_id = royaute-3-intro-p10-s3
+# text = Elles ne se combattent pourtant pas encore ;
+1	Elles	eux	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+3	se	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+4	combattent	combattre	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+5	pourtant	pourtant	ADV	_	_	_	_	_	_
+6	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+7	encore	encore	ADV	_	_	_	_	_	_
+8	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 10
+# sent_id = royaute-3-intro-p10-s4
+# text = elles s’accordent pour quelque temps.
+1	elles	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+2	s’	soi	PRON	_	Emph=No|Person=3|PronType=Prs|Reflex=Yes	_	_	_	SpaceAfter=No
+3	accordent	accorder	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	pour	pour	ADP	_	_	_	_	_	_
+5	quelque	quelque	DET	_	Number=Sing|PronType=Ind	_	_	_	_
+6	temps	temps	NOUN	_	_	_	_	_	SpaceAfter=No
+7	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = royaute-3-intro
+# par = 11
+# sent_id = royaute-3-intro-p11-s1
+# text = De ces institutions, les unes sont monarchiques, les autres sont féodales.
+1	De	de	ADP	_	_	_	_	_	_
+2	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+3	institutions	institution	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	unes	un	PRON	_	Gender=Fem|Number=Plur|Person=3|PronType=Ind	_	_	_	_
+7	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	monarchiques	monarchique	ADJ	_	Number=Plur	_	_	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	_	_	_	_
+10	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+11	autres	autre	PRON	_	Number=Plur|Person=3|PronType=Ind	_	_	_	_
+12	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+13	féodales	féodal	ADJ	_	Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 11
+# sent_id = royaute-3-intro-p11-s2
+# text = Parmi les hommes, les uns obéissent au roi, les autres à un seigneur ; quelques-uns obéissent au roi et obéissent en même temps à un seigneur, quoique ces deux sujétions nous paraissent inconciliables.
+1	Parmi	parmi	ADP	_	_	_	_	_	_
+2	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	hommes	homme	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+4	,	,	PUNCT	_	_	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	uns	un	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Ind	_	_	_	_
+7	obéissent	obéir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8-9	au	_	_	_	_	_	_	_	_
+8	à	à	ADP	_	_	_	_	_	_
+9	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+10	roi	roi	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+13	autres	autre	PRON	_	Number=Plur|Person=3|PronType=Ind	_	_	_	_
+14	à	à	ADP	_	_	_	_	_	_
+15	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+16	seigneur	seigneur	NOUN	_	Number=Sing	_	_	_	_
+17	;	;	PUNCT	_	_	_	_	_	_
+18	quelques	quelque	DET	_	Number=Plur|PronType=Ind	_	_	_	SpaceAfter=No
+19	-uns	uns	PRON	_	Gender=Masc|Number=Plur|Person=3|PronType=Ind	_	_	_	_
+20	obéissent	obéir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+21-22	au	_	_	_	_	_	_	_	_
+21	à	à	ADP	_	_	_	_	_	_
+22	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+23	roi	roi	NOUN	_	Number=Sing	_	_	_	_
+24	et	et	CCONJ	_	_	_	_	_	_
+25	obéissent	obéir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+26	en	en	ADP	_	_	_	_	_	_
+27	même	même	ADJ	_	Number=Sing	_	_	_	_
+28	temps	temps	NOUN	_	_	_	_	_	_
+29	à	à	ADP	_	_	_	_	_	_
+30	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+31	seigneur	seigneur	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+32	,	,	PUNCT	_	_	_	_	_	_
+33	quoique	quoique	SCONJ	_	_	_	_	_	_
+34	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+35	deux	deux	NUM	_	_	_	_	_	_
+36	sujétions	sujétion	NOUN	_	Number=Plur	_	_	_	_
+37	nous	nous	PRON	_	Case=Dat|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+38	paraissent	paraître	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+39	inconciliables	inconciliable	ADJ	_	Number=Plur	_	_	_	SpaceAfter=No
+40	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 11
+# sent_id = royaute-3-intro-p11-s3
+# text = Parfois encore le même homme obéit au roi sans bien savoir lui-même si c’est à titre de roi ou à titre de seigneur qu’il lui obéit.
+1	Parfois	parfois	ADV	_	_	_	_	_	_
+2	encore	encore	ADV	_	_	_	_	_	_
+3	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+4	même	même	ADJ	_	Number=Sing	_	_	_	_
+5	homme	homme	NOUN	_	Number=Sing	_	_	_	_
+6	obéit	obéir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+7-8	au	_	_	_	_	_	_	_	_
+7	à	à	ADP	_	_	_	_	_	_
+8	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	roi	roi	NOUN	_	Number=Sing	_	_	_	_
+10	sans	sans	ADP	_	_	_	_	_	_
+11	bien	bien	ADV	_	_	_	_	_	_
+12	savoir	savoir	VERB	_	VerbForm=Inf	_	_	_	_
+13	lui-même	lui-même	PRON	_	Emph=Yes|Gender=Masc|Number=Sing|Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+14	si	si	SCONJ	_	_	_	_	_	_
+15	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+16	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+17	à	à	ADP	_	_	_	_	_	_
+18	titre	titre	NOUN	_	Number=Sing	_	_	_	_
+19	de	de	ADP	_	_	_	_	_	_
+20	roi	roi	NOUN	_	Number=Sing	_	_	_	_
+21	ou	ou	CCONJ	_	_	_	_	_	_
+22	à	à	ADP	_	_	_	_	_	_
+23	titre	titre	NOUN	_	Number=Sing	_	_	_	_
+24	de	de	ADP	_	_	_	_	_	_
+25	seigneur	seigneur	NOUN	_	Number=Sing	_	_	_	_
+26	qu’	que	SCONJ	_	_	_	_	_	SpaceAfter=No
+27	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+28	lui	lui	PRON	_	Case=Dat|Emph=No|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+29	obéit	obéir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	SpaceAfter=No
+30	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = royaute-3-intro
+# par = 12
+# sent_id = royaute-3-intro-p12-s1
+# text = Pourtant les deux sortes de sujétion sont essentiellement différentes et les obligations qu’elles imposent ne sont pas les mêmes.
+1	Pourtant	pourtant	ADV	_	_	_	_	_	_
+2	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+3	deux	deux	NUM	_	_	_	_	_	_
+4	sortes	sorte	NOUN	_	Number=Plur	_	_	_	_
+5	de	de	ADP	_	_	_	_	_	_
+6	sujétion	sujétion	NOUN	_	Number=Sing	_	_	_	_
+7	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	essentiellement	essentiellement	ADV	_	_	_	_	_	_
+9	différentes	différent	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+10	et	et	CCONJ	_	_	_	_	_	_
+11	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+12	obligations	obligation	NOUN	_	Number=Plur	_	_	_	_
+13	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+14	elles	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+15	imposent	imposer	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+16	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+17	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+18	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+19	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+20	mêmes	même	ADJ	_	Number=Plur	_	_	_	SpaceAfter=No
+21	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = royaute-3-intro
+# par = 13
+# sent_id = royaute-3-intro-p13-s1
+# text = Ainsi la diversité n’est pas entre les provinces de l’empire ;
+1	Ainsi	ainsi	ADV	_	_	_	_	_	_
+2	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+3	diversité	diversité	NOUN	_	Number=Sing	_	_	_	_
+4	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+5	est	être	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+7	entre	entre	ADP	_	_	_	_	_	_
+8	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	provinces	province	NOUN	_	Number=Plur	_	_	_	_
+10	de	de	ADP	_	_	_	_	_	_
+11	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+12	empire	empire	NOUN	_	Number=Sing	_	_	_	_
+13	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 13
+# sent_id = royaute-3-intro-p13-s2
+# text = elle n’est pas non plus entre les races ;
+1	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	n’	ne	ADV	_	Polarity=Neg	_	_	_	SpaceAfter=No
+3	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	pas	pas	ADV	_	Polarity=Neg	_	_	_	_
+5	non	non	ADV	_	ExtPos=ADV|Polarity=Neg	_	_	_	_
+6	plus	plus	ADV	_	Polarity=Neg	_	_	_	_
+7	entre	entre	ADP	_	_	_	_	_	_
+8	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+9	races	race	NOUN	_	Number=Plur	_	_	_	_
+10	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 13
+# sent_id = royaute-3-intro-p13-s3
+# text = elle est entre les institutions qui régissent un même canton, elle est entre les règles qui gouvernent un même individu.
+1	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	est	être	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	entre	entre	ADP	_	_	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	institutions	institution	NOUN	_	Number=Plur	_	_	_	_
+6	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+7	régissent	régir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	même	même	ADJ	_	Number=Sing	_	_	_	_
+10	canton	canton	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	_	_	_	_
+12	elle	lui	PRON	_	Case=Nom|Emph=No|Gender=Fem|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+13	est	être	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+14	entre	entre	ADP	_	_	_	_	_	_
+15	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+16	règles	règle	NOUN	_	Number=Plur	_	_	_	_
+17	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+18	gouvernent	gouverner	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+19	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+20	même	même	ADJ	_	Number=Sing	_	_	_	_
+21	individu	individu	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+22	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = royaute-3-intro
+# par = 14
+# sent_id = royaute-3-intro-p14-s1
+# text = C’est cette incessante contradiction, c’est ce mélange de monarchie et de féodalité qui caractérise l’époque carolingienne, à partir même de Charlemagne.
+1	C’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+2	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+3	cette	ce	DET	_	Gender=Fem|Number=Sing|PronType=Dem	_	_	_	_
+4	incessante	incessant	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+5	contradiction	contradiction	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	_	_	_	_
+7	c’	ce	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Dem	_	_	_	SpaceAfter=No
+8	est	être	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+9	ce	ce	DET	_	Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+10	mélange	mélange	NOUN	_	Number=Sing	_	_	_	_
+11	de	de	ADP	_	_	_	_	_	_
+12	monarchie	monarchie	NOUN	_	Number=Sing	_	_	_	_
+13	et	et	CCONJ	_	_	_	_	_	_
+14	de	de	ADP	_	_	_	_	_	_
+15	féodalité	féodalité	NOUN	_	Number=Sing	_	_	_	_
+16	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+17	caractérise	caractériser	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+18	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+19	époque	époque	NOUN	_	Number=Sing	_	_	_	_
+20	carolingienne	carolingien	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	_	_	_	_
+22	à	à	ADP	_	ExtPos=ADV	_	_	_	_
+23	partir	partir	VERB	_	VerbForm=Inf	_	_	_	_
+24	même	même	ADV	_	_	_	_	_	_
+25	de	de	ADP	_	_	_	_	_	_
+26	Charlemagne	Charlemagne	PROPN	_	_	_	_	_	SpaceAfter=No
+27	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 14
+# sent_id = royaute-3-intro-p14-s2
+# text = De là viennent aussi les difficultés de notre étude.
+1	De	de	ADP	_	_	_	_	_	_
+2	là	là	ADV	_	_	_	_	_	_
+3	viennent	venir	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	aussi	aussi	ADV	_	_	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	difficultés	difficulté	NOUN	_	Number=Plur	_	_	_	_
+7	de	de	ADP	_	_	_	_	_	_
+8	notre	son	DET	_	Number=Sing|Number[psor]=Plur|Person[psor]=1|Poss=Yes|PronType=Prs	_	_	_	_
+9	étude	étude	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 14
+# sent_id = royaute-3-intro-p14-s3
+# text = Ne parler que de l’ordre administratif et régulier établi par Charlemagne sans tracer le tableau de ce qu’il y avait déjà de féodalité vivante, montrer la parfaite obéissance des peuples sans laisser voir en même temps une lutte inconsciente et presque involontaire qui perçait partout, ce serait donner une idée incomplète et inexacte de ces temps-là.
+1	Ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+2	parler	parler	VERB	_	VerbForm=Inf	_	_	_	_
+3	que	que	ADV	_	Polarity=Neg	_	_	_	_
+4	de	de	ADP	_	_	_	_	_	_
+5	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+6	ordre	ordre	NOUN	_	Number=Sing	_	_	_	_
+7	administratif	administratif	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+8	et	et	CCONJ	_	_	_	_	_	_
+9	régulier	régulier	ADJ	_	Gender=Masc|Number=Sing	_	_	_	_
+10	établi	établir	VERB	_	Gender=Masc|Number=Sing|VerbForm=Part|Voice=Pass	_	_	_	_
+11	par	par	ADP	_	_	_	_	_	_
+12	Charlemagne	Charlemagne	PROPN	_	_	_	_	_	_
+13	sans	sans	ADP	_	_	_	_	_	_
+14	tracer	tracer	VERB	_	VerbForm=Inf	_	_	_	_
+15	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+16	tableau	tableau	NOUN	_	Number=Sing	_	_	_	_
+17	de	de	ADP	_	_	_	_	_	_
+18	ce	ce	PRON	_	Gender=Masc|Person=3|PronType=Dem	_	_	_	_
+19	qu’	que	PRON	_	PronType=Rel	_	_	_	SpaceAfter=No
+20	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+21	y	y	PRON	_	Emph=No|Person=3|PronType=Prs	_	_	_	_
+22	avait	avoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+23	déjà	déjà	ADV	_	_	_	_	_	_
+24	de	de	ADP	_	_	_	_	_	_
+25	féodalité	féodalité	NOUN	_	Number=Sing	_	_	_	_
+26	vivante	vivant	ADJ	_	Gender=Fem|Number=Sing	_	_	_	SpaceAfter=No
+27	,	,	PUNCT	_	_	_	_	_	_
+28	montrer	montrer	VERB	_	VerbForm=Inf	_	_	_	_
+29	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+30	parfaite	parfait	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+31	obéissance	obéissance	NOUN	_	Number=Sing	_	_	_	_
+32-33	des	_	_	_	_	_	_	_	_
+32	de	de	ADP	_	_	_	_	_	_
+33	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+34	peuples	peuple	NOUN	_	Number=Plur	_	_	_	_
+35	sans	sans	ADP	_	_	_	_	_	_
+36	laisser	laisser	VERB	_	VerbForm=Inf	_	_	_	_
+37	voir	voir	VERB	_	VerbForm=Inf	_	_	_	_
+38	en	en	ADP	_	_	_	_	_	_
+39	même	même	ADJ	_	Number=Sing	_	_	_	_
+40	temps	temps	NOUN	_	_	_	_	_	_
+41	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+42	lutte	lutte	NOUN	_	Number=Sing	_	_	_	_
+43	inconsciente	inconscient	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+44	et	et	CCONJ	_	_	_	_	_	_
+45	presque	presque	ADV	_	_	_	_	_	_
+46	involontaire	involontaire	ADJ	_	Number=Sing	_	_	_	_
+47	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+48	perçait	percer	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+49	partout	partout	ADV	_	_	_	_	_	SpaceAfter=No
+50	,	,	PUNCT	_	_	_	_	_	_
+51	ce	ce	PRON	_	Gender=Masc|Person=3|PronType=Dem	_	_	_	_
+52	serait	être	AUX	_	Mood=Cnd|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+53	donner	donner	VERB	_	VerbForm=Inf	_	_	_	_
+54	une	un	DET	_	Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+55	idée	idée	NOUN	_	Number=Sing	_	_	_	_
+56	incomplète	incomplet	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+57	et	et	CCONJ	_	_	_	_	_	_
+58	inexacte	inexact	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+59	de	de	ADP	_	_	_	_	_	_
+60	ces	ce	DET	_	Number=Plur|PronType=Dem	_	_	_	_
+61	temps-là	temps-là	NOUN	_	Number=Plur	_	_	_	SpaceAfter=No
+62	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 14
+# sent_id = royaute-3-intro-p14-s4
+# text = Les faits les plus incompatibles se sont un moment, sous Charlemagne, conciliés et confondus.
+1	Les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+2	faits	fait	NOUN	_	Number=Plur	_	_	_	_
+3	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+4	plus	plus	ADV	_	_	_	_	_	_
+5	incompatibles	incompatible	ADJ	_	Number=Plur	_	_	_	_
+6	se	soi	PRON	_	Person=3|PronType=Prs|Reflex=Yes	_	_	_	_
+7	sont	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+8	un	un	DET	_	Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+9	moment	moment	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	_	_	_	_
+11	sous	sous	ADP	_	_	_	_	_	_
+12	Charlemagne	Charlemagne	PROPN	_	_	_	_	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	_	_	_	_
+14	conciliés	concilier	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	_
+15	et	et	CCONJ	_	_	_	_	_	_
+16	confondus	confondre	VERB	_	Gender=Masc|Number=Plur|VerbForm=Part|Voice=Pass	_	_	_	SpaceAfter=No
+17	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
+
+# unit = royaute-3-intro
+# par = 15
+# sent_id = royaute-3-intro-p15-s1
+# text = Si nous voulons les bien comprendre, il faut que nous les séparions ; car la science humaine ne peut procéder que par l’analyse.
+1	Si	si	SCONJ	_	_	_	_	_	_
+2	nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+3	voulons	vouloir	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	_	_	_	_
+4	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+5	bien	bien	ADV	_	_	_	_	_	_
+6	comprendre	comprendre	VERB	_	VerbForm=Inf	_	_	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	_	_	_	_
+8	il	lui	PRON	_	Case=Nom|Emph=No|Gender=Masc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+9	faut	falloir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+10	que	que	SCONJ	_	_	_	_	_	_
+11	nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+12	les	eux	PRON	_	Case=Acc|Emph=No|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+13	séparions	séparier	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Imp|VerbForm=Fin	_	_	_	_
+14	;	;	PUNCT	_	_	_	_	_	_
+15	car	car	CCONJ	_	_	_	_	_	_
+16	la	le	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	_	_	_	_
+17	science	science	NOUN	_	Number=Sing	_	_	_	_
+18	humaine	humain	ADJ	_	Gender=Fem|Number=Sing	_	_	_	_
+19	ne	ne	ADV	_	Polarity=Neg	_	_	_	_
+20	peut	pouvoir	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+21	procéder	procéder	VERB	_	VerbForm=Inf	_	_	_	_
+22	que	que	ADV	_	Polarity=Neg	_	_	_	_
+23	par	par	ADP	_	_	_	_	_	_
+24	l’	le	DET	_	Definite=Def|Number=Sing|PronType=Art	_	_	_	SpaceAfter=No
+25	analyse	analyse	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+26	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 15
+# sent_id = royaute-3-intro-p15-s2
+# text = Nous distinguerons donc les diverses institutions qui régissaient les hommes du VIIIe et du IXe siècle.
+1	Nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	distinguerons	distinguer	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Fut|VerbForm=Fin	_	_	_	_
+3	donc	donc	ADV	_	_	_	_	_	_
+4	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+5	diverses	divers	ADJ	_	Gender=Fem|Number=Plur	_	_	_	_
+6	institutions	institution	NOUN	_	Number=Plur	_	_	_	_
+7	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+8	régissaient	régisser	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+9	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+10	hommes	homme	NOUN	_	Number=Plur	_	_	_	_
+11-12	du	_	_	_	_	_	_	_	_
+11	de	de	ADP	_	_	_	_	_	_
+12	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+13	VIIIe	VIIIe	ADJ	_	Gender=Masc|Number=Sing|NumType=Ord	_	_	_	_
+14	et	et	CCONJ	_	_	_	_	_	_
+15-16	du	_	_	_	_	_	_	_	_
+15	de	de	ADP	_	_	_	_	_	_
+16	le	le	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	_	_	_	_
+17	IXe	IXe	ADJ	_	Gender=Masc|Number=Sing|NumType=Ord	_	_	_	_
+18	siècle	siècle	NOUN	_	Number=Sing	_	_	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 15
+# sent_id = royaute-3-intro-p15-s3
+# text = Nous étudierons d’abord les institutions monarchiques ;
+1	Nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	étudierons	étudier	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Fut|VerbForm=Fin	_	_	_	_
+3	d’	de	ADP	_	ExtPos=ADV	_	_	_	SpaceAfter=No
+4	abord	abord	NOUN	_	Number=Sing	_	_	_	_
+5	les	le	DET	_	Definite=Def|Number=Plur|PronType=Art	_	_	_	_
+6	institutions	institution	NOUN	_	Number=Plur	_	_	_	_
+7	monarchiques	monarchique	ADJ	_	Number=Plur	_	_	_	_
+8	;	;	PUNCT	_	_	_	_	_	_
+
+# unit = royaute-3-intro
+# par = 15
+# sent_id = royaute-3-intro-p15-s4
+# text = nous étudierons plus tard celles qui étaient déjà féodales.
+1	nous	nous	PRON	_	Case=Nom|Emph=No|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	étudierons	étudier	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Fut|VerbForm=Fin	_	_	_	_
+3	plus	plus	ADV	_	_	_	_	_	_
+4	tard	tard	ADV	_	_	_	_	_	_
+5	celles	celui	PRON	_	Gender=Fem|Number=Plur|Person=3|PronType=Dem	_	_	_	_
+6	qui	qui	PRON	_	PronType=Rel	_	_	_	_
+7	étaient	être	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin	_	_	_	_
+8	déjà	déjà	ADV	_	_	_	_	_	_
+9	féodales	féodal	ADJ	_	Gender=Fem|Number=Plur	_	_	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	_	_	_	SpaceAfter=No
