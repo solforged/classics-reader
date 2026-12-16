@@ -11,6 +11,7 @@ Jullian. The volumes are in the public domain.
 | II | *L’Invasion germanique et la fin de l’Empire* | Paris: Hachette, 1891 | [`histoiredesinsti02fustuoft`](https://archive.org/details/histoiredesinsti02fustuoft) (University of Toronto) | [`histoiredesinst11coulgoog`](https://archive.org/details/histoiredesinst11coulgoog) (New York Public Library) |
 | III | *La Monarchie franque* | Paris: Hachette, 1888 | [`histoiredesinsti03fustuoft`](https://archive.org/details/histoiredesinsti03fustuoft) (University of Toronto) | [`histoiredesinst12coulgoog`](https://archive.org/details/histoiredesinst12coulgoog) (New York Public Library) |
 | IV | *L’Alleu et le domaine rural pendant l’époque mérovingienne* | Paris: Hachette, 1889 | [`histoiredesinst04fust`](https://archive.org/details/histoiredesinst04fust) (University of Toronto) | [`histoiredesinst04coulgoog`](https://archive.org/details/histoiredesinst04coulgoog) (New York Public Library) |
+| V | *Les Origines du système féodal : le bénéfice et le patronat pendant l’époque mérovingienne* | Paris: Hachette, 1890 | [`histoiredesinst05fust`](https://archive.org/details/histoiredesinst05fust) (University of Toronto) | [`histoiredesinst08coulgoog`](https://archive.org/details/histoiredesinst08coulgoog) (New York Public Library) |
 
 ## Method
 
@@ -27,8 +28,10 @@ preface and introduction use their roman page numbers (*v.1*). A paragraph that 
 sentence end nearest the break. Footnotes, numbered from 1 on each page, are attached to the row that carries their
 marker; a note that runs over a page is joined into one. A note called from a heading (tome I p. 141) is attached to
 the paragraph after it. Where copy A lacks a page (tome IV pp. 70–71, where it repeats two other leaves), copy B is
-transcribed instead. Tome IV’s opening notice prints no heading; *[Avertissement]* is supplied in brackets. The
-small-capital century numerals are written as capitals (*VIe siècle*) and the plural of *n°* as *n°s*.
+transcribed instead; where copy B lacks a page (about twenty in tome V), copy A alone was read. Tome IV’s opening
+notice prints no heading; *[Avertissement]* is supplied in brackets. In tome V the call of note 2 on p. 158 is not
+printed; it is supplied after « Loi Ripuaire », which the note discusses, so the two calls on that page stand out of
+order. The small-capital century numerals are written as capitals (*VIe siècle*) and the plural of *n°* as *n°s*.
 
 The text keeps the spelling, punctuation and capitals of the print, including unaccented capital *A* for *À*, and
 Jullian’s square brackets, which mark his additions. Spacing follows French usage (a space before *;* *:* *?* *!*
@@ -327,3 +330,74 @@ given as printed. A word dropped by the printer is supplied only in the English 
 | 453 n. 1 | *exércitio* | *exercitio* |
 | 461 | *en dehors d la* | *en dehors de la* |
 | 446 | *il réparaît même*, *un petit nombre qui se suffisait* | *il réparait même*, *un petit monde qui se suffisait* |
+
+### Tome V
+
+| Page | Print | Text |
+| --- | --- | --- |
+| v | *Cà et là* | *Çà et là* |
+| xii | *d’impòt* | *d’impôt* |
+| 6 n. 2 | *Palfucrio* | *Palfuerio* |
+| 15 | *eût dù*, *à cés usages* | *eût dû*, *à ces usages* |
+| 20 n., n. 2 | *virlute*, *superstilem* | *virtute*, *superstitem* |
+| 34 n. 1 | *tenuisse nuscitur* | *tenuisse noscitur* |
+| 36 n. 1 | *l’eùt*, *plutòt* | *l’eût*, *plutôt* |
+| 40 n. 2 | *fùt* | *fût* |
+| 42 n. 3 | *v l quidquid* | *vel quidquid* |
+| 43 n. 1 | *successsores* | *successores* |
+| 45 n. 4 | *entraìnât* | *entraînât* |
+| 46 | *fùt* | *fût* |
+| 71 n. | *incriptionum* | *inscriptionum* |
+| 73 n. 2 | *Qui ver epistolam* | *Qui per epistolam* |
+| 79 n. 3 | *co nomine* | *eo nomine* |
+| 85 | *tribunal de la plèbe* | *tribunat de la plèbe* |
+| 90 | *élu,* | *clu,* |
+| 96 | *Salvién* | *Salvien* |
+| 102 | *appellé* | *appelle* |
+| 113 n. | *plus tòt* | *plus tôt* |
+| 119 | *plutòt* | *plutôt* |
+| 121 n. 2 | *parait* | *paraît* |
+| 124 n. 1, n. 2 | *Foitunat*, *évèque* | *Fortunat*, *évêque* |
+| 146 n. 3 | *ponteficium* | *pontificium* |
+| 149 | *concessionaire* | *concessionnaire* |
+| 151 | *vraisembable* | *vraisemblable* |
+| 152 n. 1 | *combattuès* | *combattues* |
+| 159 n. 1 | *fucrat* | *fuerat* |
+| 161 n. 8 | *benefitio* | *beneficio* |
+| 163 n. | *l’ainé* | *l’aîné* |
+| 168 n. 1 | *ego ilii* | *ego illi* |
+| 183 | *que ce deux* | *que ces deux* |
+| 189 | *propriéié* | *propriété* |
+| 200 n. 2 | *vlerisque* | *plerisque* |
+| 223 | *la second* | *le second* |
+| 225 | *foule dse amici* | *foule des amici* |
+| 229 | *devint un titre Les* | *devint un titre. Les* |
+| 274 | *hiérachie* | *hiérarchie* |
+| 277 n. 3 | *nitriretur* | *nutriretur* |
+| 282 n. 2 | *Rex Ripuaria* | *Lex Ripuaria* |
+| 284 n. 2 | *Jobemus* | *Jubemus* |
+| 287 n. 3 | *plus tòt* | *plus tôt* |
+| 295 n. 1 | *précisement* | *précisément* |
+| 301 n. 2 | *ètre*, *sùreté* | *être*, *sûreté* |
+| 305 n. 3 | *me parait* | *me paraît* |
+| 307 n. | *du génitif Le manuscrit* | *du génitif. Le manuscrit* |
+| 309 n. 1 | *me parait* | *me paraît* |
+| 310 n. 1 | *dibeat* | *debeat* |
+| 315 | *plutòt* | *plutôt* |
+| 316 | *les documents Chaque* | *les documents. Chaque* |
+| 317 | *transportàt* | *transportât* |
+| 318 n. 3 | *trusiem* | *trustem* |
+| 319 n. 1; 319 | *ne parait*, *Quant on dit* | *ne paraît*, *Quand on dit* |
+| 320 n. 1 | *est ilie in* | *est ille in* |
+| 321 n. 1 | *plutòt* | *plutôt* |
+| 346 n. 1 | *Geschichle*, *Rechlsgeschichte* | *Geschichte*, *Rechtsgeschichte* |
+| 360 | *à eurs fonctionnaires* | *à leurs fonctionnaires* |
+| 362 n. 3 | *jobemus* | *jubemus* |
+| 373 n. | *de l’évêque Les principaux* | *de l’évêque. Les principaux* |
+| 389 n. 2 | *522 568* | *522, 568* |
+| 392 n. 1 | *cxinde* | *exinde* |
+| 393; 393 n. 1 | *ces impôts Elles*, *agentium corum* | *ces impôts. Elles*, *agentium eorum* |
+| 408 n. 3 | *dans l’édition de 614* | *dans l’édit de 614* |
+| 410 | *une oule* | *une foule* |
+| 422 n. 1 | *mmunitatibus* | *immunitatibus* |
+| 429 | *prètent* | *prêtent* |

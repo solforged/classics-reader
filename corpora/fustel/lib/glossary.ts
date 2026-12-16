@@ -34,6 +34,31 @@ export const GLOSSARY: readonly GlossaryItem[] = [
     gloss: "alodis (Latin, also alodus): allod, inherited land held in full ownership",
   },
   {
+    head: "beneficium",
+    pos: "noun",
+    gloss: "beneficium (Latin): a favor, a benefaction; land granted as such a favor, the benefice, held at the grantor's pleasure or for life",
+  },
+  {
+    head: "mainbour",
+    pos: "noun",
+    gloss: "mainbour (Latin mundeburdium, mundium): the protection a patron, a church or the king extended over a man who had commended himself",
+  },
+  {
+    head: "précariste",
+    pos: "noun",
+    gloss: "précariste: the holder of a precarium, land held at the owner's will on the strength of a request (precaria)",
+  },
+  {
+    head: "commendatio",
+    pos: "noun",
+    gloss: "commendatio (Latin): commendation, the act by which a man put himself under a patron's protection and authority",
+  },
+  {
+    head: "commender",
+    pos: "verb",
+    gloss: "se commender (Merovingian French, after Latin se commendare): to commend oneself, to put oneself under a patron's protection",
+  },
+  {
     head: "rachimbourg",
     pos: "noun",
     gloss: "rachimburgus (plural rachimburgi): in the Salic and Ripuarian laws, one of the freemen who sat with the count or his deputy in the mallus and declared the law; for Fustel, assessors summoned by the judge, not a sovereign popular jury",

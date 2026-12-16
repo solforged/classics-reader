@@ -29,6 +29,9 @@ const VOLUMES = {
     "d’après les notes de l’auteur par Camille Jullian (Paris: Hachette, 1891)",
   v3: `${INSTITUTIONS}, [t. III:] La Monarchie franque (Paris: Hachette, 1888)`,
   v4: `${INSTITUTIONS}, [t. IV:] L’Alleu et le domaine rural pendant l’époque mérovingienne (Paris: Hachette, 1889)`,
+  v5: `${INSTITUTIONS}, [t. V:] Les Origines du système féodal: le bénéfice et le patronat pendant l’époque ` +
+    "mérovingienne, revu et complété sur le manuscrit et d’après les notes de l’auteur par Camille Jullian " +
+    "(Paris: Hachette, 1890)",
 } as const;
 const INSTITUTIONS_ENGLISH = "A new English translation drafted for this reader directly from the French, with the " +
   "footnotes of Fustel de Coulanges and Camille Jullian in French and English. It is not a published translation.";
@@ -42,6 +45,8 @@ const MONARCHIE_FRONT = "La Monarchie franque · Préface";
 const MONARCHIE = "La Monarchie franque";
 const ALLEU_FRONT = "L’Alleu et le domaine rural · Avertissement et introduction";
 const ALLEU = "L’Alleu et le domaine rural";
+const FEODAL_FRONT = "Les Origines du système féodal · Préface et introduction";
+const FEODAL = "Les Origines du système féodal";
 
 const chapter = (
   work: Pick<WorkInfo, "slug" | "abbr" | "title" | "english" | "summary" | "group">,
@@ -77,8 +82,8 @@ export const site: ReaderSite = {
     "and Books I–V (<i>Croyances antiques</i>, <i>La Famille</i>, <i>La Cité</i>, <i>Les Révolutions</i>, and " +
     "<i>Le Régime municipal disparaît</i>). Beside it, the sequel that carries the same inquiry from Roman Gaul to " +
     "the Franks, the <i>Histoire des institutions politiques de l’ancienne France</i>: <i>La Gaule romaine</i>, " +
-    "<i>L’Invasion germanique et la fin de l’Empire</i>, <i>La Monarchie franque</i> and <i>L’Alleu et le domaine " +
-    "rural</i>. Click any French word " +
+    "<i>L’Invasion germanique et la fin de l’Empire</i>, <i>La Monarchie franque</i>, <i>L’Alleu et le domaine " +
+    "rural</i> and <i>Les Origines du système féodal</i>. Click any French word " +
     "for its lemma, grammar, Wiktionary entry, and glossary notes.",
   credits: `French text: ${EDITION}, from the validated French Wikisource edition (` +
     `<a href="https://fr.wikisource.org/wiki/La_Cit%C3%A9_antique,_1864">La Cité antique, 1864</a>, proofread against ` +
@@ -102,7 +107,11 @@ export const site: ReaderSite = {
     `<i>L’Alleu et le domaine rural</i>: ${VOLUMES.v4}, from the University of Toronto copy (` +
     `<a href="https://archive.org/details/histoiredesinst04fust">histoiredesinst04fust</a>) and the New York ` +
     `Public Library copy (<a href="https://archive.org/details/histoiredesinst04coulgoog">` +
-    "histoiredesinst04coulgoog</a>); public domain.",
+    "histoiredesinst04coulgoog</a>); " +
+    `<i>Les Origines du système féodal</i>: ${VOLUMES.v5}, from the University of Toronto copy (` +
+    `<a href="https://archive.org/details/histoiredesinst05fust">histoiredesinst05fust</a>) and the New York ` +
+    `Public Library copy (<a href="https://archive.org/details/histoiredesinst08coulgoog">` +
+    "histoiredesinst08coulgoog</a>); public domain.",
   corpus: "Fustel de Coulanges",
   searchHint: "Accents, capitals, and ligatures are optional: <i>cite</i> finds <i>cité</i>, <i>ame</i> finds " +
     "<i>âme</i>, <i>moeurs</i> finds <i>mœurs</i>. The text keeps 1864 spellings (<i>complétement</i>, <i>privilége</i>, " +
@@ -128,7 +137,7 @@ export const site: ReaderSite = {
   }, {
     id: "institutions",
     title: "Histoire des institutions politiques de l’ancienne France",
-    subtitle: "Numa Denis Fustel de Coulanges · Tomes I–IV (Hachette, 1888–1891)",
+    subtitle: "Numa Denis Fustel de Coulanges · Tomes I–V (Hachette, 1888–1891)",
     intro: "Fustel’s life work, left unfinished at his death in 1889 and completed from his manuscript by Camille " +
       "Jullian: how the political institutions of France grew, without a break, out of Roman Gaul. The first " +
       "volume, <i>La Gaule romaine</i>, studies the Gauls before the conquest—no nation, weak States, powerful " +
@@ -140,8 +149,11 @@ export const site: ReaderSite = {
       "describes the Merovingian government: a monarchy without national assemblies or a Frankish nobility, " +
       "ruling through the Palace, counts, taxes, justice and the Church on Roman lines. The fourth, <i>L’Alleu et le " +
       "domaine rural</i>, published just after his death, follows landed property from the Roman villa to the " +
-      "Merovingian estate: the allod, the great domain and its slaves, freedmen, coloni and tenures. Fustel’s and " +
-      "Jullian’s footnotes are given in French and English; Jullian’s additions stand in square brackets.",
+      "Merovingian estate: the allod, the great domain and its slaves, freedmen, coloni and tenures. The fifth, " +
+      "<i>Les Origines du système féodal</i>, completed by Jullian, finds the roots of feudalism not in the " +
+      "Germanic war band but in Roman and Merovingian private law: the precarium, the benefice, patronage and " +
+      "commendation, and the immunity. Fustel’s and Jullian’s footnotes are given in French and English; " +
+      "Jullian’s additions stand in square brackets.",
     notes: {
       credit: "Footnote of Fustel de Coulanges (Camille Jullian’s additions in square brackets), in the French of " +
         "the Hachette edition and in English.",
@@ -151,7 +163,7 @@ export const site: ReaderSite = {
   groups: [
     INTRO_GROUP, BOOK_ONE_GROUP, BOOK_TWO_GROUP, BOOK_THREE_GROUP, BOOK_FOUR_GROUP, BOOK_FIVE_GROUP,
     GAULE_FRONT, GAULE_ONE, GAULE_TWO, INVASION_FRONT, INVASION_ONE, INVASION_TWO,
-    MONARCHIE_FRONT, MONARCHIE, ALLEU_FRONT, ALLEU,
+    MONARCHIE_FRONT, MONARCHIE, ALLEU_FRONT, ALLEU, FEODAL_FRONT, FEODAL,
   ],
   works: [
     chapter({
@@ -1698,6 +1710,216 @@ export const site: ReaderSite = {
         "land, not a kind of land. The allod and the great estate are the foundations on which feudalism " +
         "rose.",
     }, "pp. 462–464"),
+    institutionsChapter("v5", {
+      slug: "feodal-preface",
+      abbr: "OF Préf.",
+      title: "Préface",
+      english: "Preface",
+      group: FEODAL_FRONT,
+      summary: "Camille Jullian explains how he completed Fustel’s volume: the introduction and chapters one to " +
+        "fourteen are Fustel’s own; chapter fifteen, chapter sixteen and the conclusion come from earlier " +
+        "lectures and articles; his additions are in brackets. The title “The Benefice” was changed to fit " +
+        "the book’s true subject, the origins of feudalism, and immunity was left unwritten.",
+    }, "pp. V–VIII"),
+    institutionsChapter("v5", {
+      slug: "feodal-introduction",
+      abbr: "OF Intr.",
+      title: "Introduction",
+      english: "Introduction",
+      group: FEODAL_FRONT,
+      summary: "No text dates or explains the birth of feudalism, and neither a Roman nor a Germanic origin accounts " +
+        "for it: it formed slowly, from many causes, among many peoples. Fustel defines it by three " +
+        "traits—conditional possession of land, men subject to lords, a hierarchy of fiefs—and resolves to " +
+        "trace its formation from the earlier institutions.",
+    }, "pp. IX–XV"),
+    institutionsChapter("v5", {
+      slug: "feodal-1",
+      abbr: "OF 1",
+      title: "Chapitre I — Qu’il n’existait pas dans l’Empire romain de bénéfices militaires",
+      english: "Chapter I — That There Were No Military Benefices in the Roman Empire",
+      group: FEODAL,
+      summary: "Fustel examines the old view, held by Loyseau, Godefroi and Dubos, that the benefice and the fief " +
+        "began as military land grants under the Roman emperors. The texts of Lampridius, Vopiscus, the " +
+        "Theodosian Code and the pseudo-Augustine sermon show outright gifts or collective frontier lands, " +
+        "never conditional benefices; the military benefice was never a Roman institution.",
+    }, "pp. 1–11"),
+    institutionsChapter("v5", {
+      slug: "feodal-2",
+      abbr: "OF 2",
+      title: "Chapitre II — Le « comitatus » germanique est-il l’origine des institutions féodales ?",
+      english: "Chapter II — Is the Germanic “Comitatus” the Origin of Feudal Institutions?",
+      group: FEODAL,
+      summary: "Tacitus shows the Germans governed by the State, not by lordship. His comitatus, a voluntary band " +
+        "sworn to a chief and rewarded with horses, arms and meals rather than land, differs essentially from " +
+        "vassalage and the benefice, and nothing shows it was transplanted into Gaul, though some of its " +
+        "habits may indirectly have favored feudalism.",
+    }, "pp. 12–30"),
+    institutionsChapter("v5", {
+      slug: "feodal-3",
+      abbr: "OF 3",
+      title: "Chapitre III — Que le système bénéficiaire ne s’est établi ni immédiatement après la conquête franque, ni par l’effet de concessions royales",
+      english: "Chapter III — That the Beneficial System Was Established Neither Immediately after the Frankish Conquest nor as a Result of Royal Grants",
+      group: FEODAL,
+      summary: "The beneficial system did not arise from the conquest: the Franks left the Romans their allods " +
+        "intact, and the kings, heirs of the imperial fisc, gave land in full perpetual ownership, on the " +
+        "model of imperial donations. Confiscations, confirmations of grants, and the treaty of Andelot do " +
+        "not show that royal gifts were revocable.",
+    }, "pp. 30–62"),
+    institutionsChapter("v5", {
+      slug: "feodal-4",
+      abbr: "OF 4",
+      title: "Chapitre IV — Le précaire romain",
+      english: "Chapter IV — The Roman Precarium",
+      group: FEODAL,
+      summary: "Fustel seeks the roots of feudalism in private life and finds one in the Roman precarium: a " +
+        "revocable, gratuitous grant of possession made on petition, leaving ownership with the grantor. He " +
+        "follows it through the Republic, where it fostered clientage and aristocratic power, then Salvian, " +
+        "and its late-imperial uses in loans, patronage of estates, and leases.",
+    }, "pp. 63–110"),
+    institutionsChapter("v5", {
+      slug: "feodal-5",
+      abbr: "OF 5",
+      title: "Chapitre V — Le précaire dans l’État mérovingien. — Le précaire sur les terres laïques",
+      english: "Chapter V — The Precarium in the Merovingian State — The Precarium on Lay Lands",
+      group: FEODAL,
+      summary: "Fustel shows that the Roman precarium survived the invasions unchanged on lay lands. Burgundian, " +
+        "Visigothic and Ostrogothic laws and the formulas of Bourges, Marculf and Visigothic Spain show " +
+        "owners granting land on a revocable prayer, recorded in a letter of prayer (precaria) that served as " +
+        "the owner’s proof and bound the holder to his will.",
+    }, "pp. 110–127"),
+    institutionsChapter("v5", {
+      slug: "feodal-6",
+      abbr: "OF 6",
+      title: "Chapitre VI — Le précaire dans l’État mérovingien. — Le précaire sur terres d’église",
+      english: "Chapter VI — The Precarium in the Merovingian State — The Precarium on Church Lands",
+      group: FEODAL,
+      summary: "The Church used the precarium on its lands in four ways: grants to clerics and servants as a favor, " +
+        "leases for an annual cens under a double letter, grants joined to a sale or donation, and exchanges " +
+        "for bare ownership. Through all these uses it remained the Roman precarium, keeping the holder " +
+        "subordinate to the grantor.",
+    }, "pp. 128–152"),
+    institutionsChapter("v5", {
+      slug: "feodal-7",
+      abbr: "OF 7",
+      title: "Chapitre VII — Le bénéfice de l’époque mérovingienne",
+      english: "Chapter VII — The Benefice of the Merovingian Period",
+      group: FEODAL,
+      summary: "Fustel shows that the Merovingian beneficium was not a special class of land, nor reserved to Franks " +
+        "or warriors, nor bound to military service. It was a private grant of favor, like loan, usufruct or " +
+        "precarium, which kings also used to pay officials. Its spread absorbed small properties, divided " +
+        "possession from ownership, and made free men dependent on benefactors.",
+    }, "pp. 152–192"),
+    institutionsChapter("v5", {
+      slug: "feodal-8",
+      abbr: "OF 8",
+      title: "Chapitre VIII — Le patronat chez les Gaulois et les Germains",
+      english: "Chapter VIII — Patronage among the Gauls and the Germans",
+      group: FEODAL,
+      summary: "Patronage, the voluntary subjection of a weaker man to a stronger one, existed long before Rome and " +
+        "feudalism. Caesar shows the Gauls with a clientage of labor and a warrior clientage; Tacitus’s " +
+        "comitatus is its Germanic form. Among both peoples it remained a private practice outside the State " +
+        "and did not yet produce feudal society.",
+    }, "pp. 192–204"),
+    institutionsChapter("v5", {
+      slug: "feodal-9",
+      abbr: "OF 9",
+      title: "Chapitre IX — Le patronat et la « commendatio » dans la société romaine",
+      english: "Chapter IX — Patronage and the “Commendatio” in Roman Society",
+      group: FEODAL,
+      summary: "Fustel shows that Roman society knew a voluntary patronage, outside the law, formed by commendation " +
+        "and the mutual bond of fides. Under the Empire it shaped the prince’s amici and comites; in the " +
+        "fourth century it spread to every class and bound the client’s land as well as his person, yet " +
+        "remained unwarlike.",
+    }, "pp. 205–247"),
+    institutionsChapter("v5", {
+      slug: "feodal-10",
+      abbr: "OF 10",
+      title: "Chapitre X — Le patronage et la recommandation dans l’État franc",
+      english: "Chapter X — Patronage and Commendation in the Frankish State",
+      group: FEODAL,
+      summary: "Patronage, or personal subordination, known to Gauls, Germans, and Romans alike, continued and grew " +
+        "under the Merovingians, each language having its own words for it. The regime was never a single " +
+        "finished system, and since the documents use only Latin, Fustel analyzes it by classes of men " +
+        "(ecclesiastics, private individuals, kings) rather than by race.",
+    }, "pp. 248–252"),
+    institutionsChapter("v5", {
+      slug: "feodal-11",
+      abbr: "OF 11",
+      title: "Chapitre XI — De la « commendatio » à l’Église",
+      english: "Chapter XI — On “Commendatio” to the Church",
+      group: FEODAL,
+      summary: "The Church exercised patronage: free men commended themselves and their lands to bishops, abbots, " +
+        "and saints, to hold church land or find protection from violence, as under the Empire. Formulas " +
+        "reserving a saint’s right imply commendation, ceding only eminent domain, not Brunner’s lease. No " +
+        "fixed rules appear; the patron is a person, never the Church as a body.",
+    }, "pp. 252–266"),
+    institutionsChapter("v5", {
+      slug: "feodal-12",
+      abbr: "OF 12",
+      title: "Chapitre XII — La « commendatio » et la mainbour des particuliers",
+      english: "Chapter XII — The “Commendatio” and the Mundeburdium of Private Persons",
+      group: FEODAL,
+      summary: "Commendation continued under the Merovingians: the poor commended themselves for food and clothing, " +
+        "the ambitious to a great man at court, Franks and Romans alike. The barbarian codes, formulas, and " +
+        "chroniclers show dependents bound to a patron by protection, nurture, and service, never as warrior " +
+        "bands; the supposed arimannies and the “protection” (mitium) were not armed groups.",
+    }, "pp. 267–299"),
+    institutionsChapter("v5", {
+      slug: "feodal-13",
+      abbr: "OF 13",
+      title: "Chapitre XIII — Du patronage royal",
+      english: "Chapter XIII — Royal Patronage",
+      group: FEODAL,
+      summary: "Kings, like churches and great men, exercise patronage in several distinct forms. The first, " +
+        "attested in Merovingian Gaul and Ostrogothic Italy, is a special protection granted by letter, on " +
+        "personal request, to particular women, ecclesiastics, and other weak persons: the king’s “word.” It " +
+        "withdraws the protégé from ordinary jurisdiction and obliges the king to avenge him.",
+    }, "pp. 299–314"),
+    institutionsChapter("v5", {
+      slug: "feodal-14",
+      abbr: "OF 14",
+      title: "Chapitre XIV — La truste du roi",
+      english: "Chapter XIV — The King’s Trustis",
+      group: FEODAL,
+      summary: "A third royal patronage, known chiefly from Marculf’s formula, binds a man who comes armed to the " +
+        "palace and swears trustis and fidelity into the king’s hand: he becomes an antrustion, protected by " +
+        "a triple wergeld. Open to Romans as to Franks, this voluntary, bilateral bond of faith and " +
+        "protection already shows features of feudalism.",
+    }, "pp. 314–332"),
+    institutionsChapter("v5", {
+      slug: "feodal-15",
+      abbr: "OF 15",
+      title: "[Chapitre XV] — Bénéfice et sujétion",
+      english: "[Chapter XV] — Benefice and Subjection",
+      group: FEODAL,
+      summary: "Patronage, which binds the person, and benefice, which binds the land, were distinct institutions " +
+        "but produced the same effect. Whoever held land by benefice depended on its grantor’s will and owed " +
+        "him fidelity, that is, a complete subjection. The two institutions grew together, built a hierarchy " +
+        "of men and of lands, and gave birth to almost the whole feudal regime.",
+    }, "pp. 333–336"),
+    institutionsChapter("v5", {
+      slug: "feodal-16",
+      abbr: "OF 16",
+      title: "[Chapitre XVI] — L’immunité",
+      english: "[Chapter XVI] — Immunity",
+      group: FEODAL,
+      summary: "From the royal diplomas and Marculf’s formulas, Fustel describes Merovingian immunity: a personal " +
+        "benefaction, granted by the king on request, that barred his officials from an estate—no judging, " +
+        "freda, taxes, or seizure of men. Royal authority survived but became personal patronage, and the " +
+        "owner became master of his dependents. Neither Roman nor Germanic, it helped found the feudal " +
+        "regime.",
+    }, "pp. 336–425"),
+    institutionsChapter("v5", {
+      slug: "feodal-conclusion",
+      abbr: "OF Concl.",
+      title: "Conclusion",
+      english: "Conclusion",
+      group: FEODAL,
+      summary: "Benefice, patronage and immunity are the three institutions from which feudalism sprang: each grew " +
+        "from Roman or older practice and ended in the seventh century by placing many men under a few " +
+        "powerful lords. A feudal order thus already existed beside the State, though not yet in public law " +
+        "and not yet military.",
+    }, "pp. 427–430"),
   ],
   sourceNotes: {
     e: `<span class="badge" title="Tagged by UDPipe 2 (french-gsd-ud-2.17-251125) and not checked word by word">machine-tagged</span>`,
