@@ -105,6 +105,11 @@ export const WORK_SLUGS = [
   "hellenismus-triparadeisos",
   "hellenismus-polysperchon",
   "hellenismus-eumenes",
+  "hellenismus-gaza",
+  "hellenismus-herakles",
+  "hellenismus-salamis",
+  "hellenismus-rhodos",
+  "hellenismus-ipsos",
 ] as const;
 
 export type WorkSlug = (typeof WORK_SLUGS)[number];

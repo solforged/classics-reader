@@ -27,6 +27,7 @@ const ALEXANDER_4_GROUP = "I. Geschichte Alexanders des Großen, Viertes Buch";
 const ALEXANDER_BEILAGEN_GROUP = "I. Geschichte Alexanders des Großen, Beilagen";
 const DIADOCHEN_1_GROUP = "II. Geschichte der Diadochen, Erstes Buch";
 const DIADOCHEN_2_GROUP = "II. Geschichte der Diadochen, Zweites Buch";
+const DIADOCHEN_3_GROUP = "II. Geschichte der Diadochen, Drittes Buch";
 const EDITION = "Theodor Mommsen, Römisches Staatsrecht, Bd. 1 (3rd ed., Leipzig: S. Hirzel, 1887)";
 const ROHDE_EDITION = "Erwin Rohde, Der griechische Roman und seine Vorläufer (Leipzig: Breitkopf und Härtel, 1876)";
 const MORPH_NOTE = "Morphology: UDPipe 2 (german-gsd-ud-2.17-251125), machine-tagged.";
@@ -85,11 +86,11 @@ const usenerSection = (
 });
 
 /** A half-volume of the Geschichte des Hellenismus: volume (Theil) and half-volume (Halbband), each paginated from 1. */
-type HalfVolume = "I.1" | "I.2" | "II.1";
+type HalfVolume = "I.1" | "I.2" | "II.1" | "II.2";
 
 /**
  * A chapter of the Geschichte des Hellenismus: rows are cut at the 1877–1878 page breaks and cited page.part; the
- * abbreviation names the volume and half-volume (Hell.² I.1 4.1, Hell.² I.2 3.1, Hell.² II.1 3.1).
+ * abbreviation names the volume and half-volume (Hell.² I.1 4.1, Hell.² I.2 3.1, Hell.² II.1 3.1, Hell.² II.2 3.1).
  */
 const hellenismusChapter = (
   work: Pick<WorkInfo, "slug" | "title" | "english" | "summary" | "group">,
@@ -217,8 +218,9 @@ export const site: ReaderSite = {
         "Indus to the Ocean, and the last years, from the march through the Gedrosian desert and the weddings at " +
         "Susa through the mutiny at Opis and Alexander’s policy for the empire to his death in Babylon. The " +
         "appendices treat the chronology of Alexander’s death and of Diodorus, and the sources for his history. " +
-        "From the second volume, the <i>Geschichte der Diadochen</i> (1878), follows the whole first half-volume, " +
-        "Books One and Two: Alexander’s death, the struggle between the cavalry and the infantry over the " +
+        "From the second volume, the <i>Geschichte der Diadochen</i> (1878), follow the whole first half-volume, " +
+        "Books One and Two, and Book Three from the second: Alexander’s death, the struggle between the cavalry and " +
+        "the infantry over the " +
         "succession, and the distribution of the satrapies at Babylon; the Lamian War, from the rising of the " +
         "Greeks after Alexander’s death through the siege of Lamia and the battle of Crannon to the capitulation of " +
         "Athens and Demosthenes’ death; Perdiccas’ regency, from his campaigns in Cappadocia and Pisidia and " +
@@ -227,8 +229,15 @@ export const site: ReaderSite = {
         "Triparadeisus through Antigonus’ war against Eumenes and the Perdiccans in Asia Minor and the affairs of " +
         "Athens under Phocion and Demades to Antipater’s death; Polysperchon’s regency, from Eumenes’ escape from " +
         "Nora and the struggle for Athens and Phocion’s death to Olympias’ death and Cassander’s mastery of " +
-        "Macedonia; and Eumenes’ war against Antigonus in the east, from the battles of Paraetacene and Gabiene to " +
-        "his betrayal by the Argyraspids, his death and Antigonus’ distribution of the satrapies.",
+        "Macedonia; Eumenes’ war against Antigonus in the east, from the battles of Paraetacene and Gabiene to his " +
+        "betrayal by the Argyraspids, his death and Antigonus’ distribution of the satrapies; the war of the " +
+        "coalition against Antigonus, from the alliance of 315 through the battle of Gaza and Seleucus’ return to " +
+        "Babylon to the peace of 311; the murders of the young king Alexander and of Heracles, the last of " +
+        "Alexander’s house, with Agathocles’ war in Africa and Ophellas’ death before Carthage; Demetrius’ " +
+        "liberation of Athens, his victory at Salamis in Cyprus and Antigonus’ assumption of the royal title; the " +
+        "year of the kings, from the failed invasion of Egypt and the siege of Rhodes to Demetrius’ campaigns in " +
+        "Greece; and the last coalition against Antigonus, from Seleucus’ return to the west to the battle of " +
+        "Ipsus, Antigonus’ death and the partition of the empire.",
       notes: {
         credit: "Droysen’s footnote, in his German and in English.",
         introLabel: "About this text",
@@ -238,7 +247,7 @@ export const site: ReaderSite = {
   groups: [
     STAATSRECHT_GROUP, ROMAN_GROUP, EROTIK_GROUP, UTOPIEN_GROUP, SOPHISTIK_GROUP, ROMANE_GROUP, USENER_GROUP,
     USENER_GREEK_GROUP, USENER_LATE_GROUP, HELLENISMUS_GROUP, ALEXANDER_1_GROUP, ALEXANDER_2_GROUP, ALEXANDER_3_GROUP,
-    ALEXANDER_4_GROUP, ALEXANDER_BEILAGEN_GROUP, DIADOCHEN_1_GROUP, DIADOCHEN_2_GROUP,
+    ALEXANDER_4_GROUP, ALEXANDER_BEILAGEN_GROUP, DIADOCHEN_1_GROUP, DIADOCHEN_2_GROUP, DIADOCHEN_3_GROUP,
   ],
   works: [
     {
@@ -980,6 +989,63 @@ export const site: ReaderSite = {
         "in Susa and Seleucus’ flight; Antigonus’ character, and a retrospect on the new alignment against him.",
       group: DIADOCHEN_2_GROUP,
     }, "pp. 253–324", "II.1"),
+    hellenismusChapter({
+      slug: "hellenismus-gaza",
+      title: "Bündniß gegen Antigonos — Frieden von 311",
+      english: "The Alliance against Antigonus — The Peace of 311",
+      summary: "Volume II, Book Three, chapter 1: the alliance of Ptolemy, Cassander, Lysimachus and Asander against " +
+        "Antigonus and the negotiations; Antigonus’ armaments and his new fleet; the first years of the war in Asia " +
+        "Minor, Syria, Greece, Euboea, Cyprus and Cyrene, Antigonus’ capture of Tyre and Asander’s capitulation; the " +
+        "struggle for Epirus and the Peloponnese; the battle of Gaza and Ptolemy’s occupation of Syria; Seleucus’ " +
+        "return to Babylon and Nicanor’s defeat; Demetrius’ victory at Myus and Ptolemy’s withdrawal from Syria; the " +
+        "campaigns against the Nabataeans and against Babylon; the peace of 311.",
+      group: DIADOCHEN_3_GROUP,
+    }, "pp. 1–68", "II.2"),
+    hellenismusChapter({
+      slug: "hellenismus-herakles",
+      title: "Der junge König Alexander von Kassandros ermordet — Kleopatras Tod",
+      english: "The Young King Alexander Murdered by Cassander — Cleopatra’s Death",
+      summary: "Volume II, Book Three, chapter 2: the young king Alexander in Cassander’s custody and his murder; the " +
+        "presumed war between Antigonus and Seleucus; Ptolemy as liberator of the Greeks and the defection of the " +
+        "strategus Ptolemy; the migration of the Autariatae; Heracles as pretender to the empire and his murder; " +
+        "Ptolemy’s vengeance on Nicocles of Cyprus and his campaigns on the coast of Asia Minor and in Greece; the " +
+        "foundation of Lysimachia; Agathocles of Syracuse in Africa and the death of Ophellas of Cyrene before " +
+        "Carthage; Cyrene subdued by Magas; Cleopatra’s death.",
+      group: DIADOCHEN_3_GROUP,
+    }, "pp. 69–100", "II.2"),
+    hellenismusChapter({
+      slug: "hellenismus-salamis",
+      title: "Die griechischen Staaten — Antigonos König",
+      english: "The Greek States — Antigonus King",
+      summary: "Volume II, Book Three, chapter 3: the Greek states and the Aetolian, Boeotian and Arcadian leagues; the " +
+        "Peloponnese; Athens under Demetrius of Phalerum; Antigonus’ plan to free Greece, and Demetrius’ character; " +
+        "Demetrius’ landing, the sieges of Megara and Munychia and the restoration of Athenian freedom; Demetrius in " +
+        "Athens; the breach between Antigonus and Ptolemy and the Cyprian war; the siege of Salamis and the sea " +
+        "battle; Demetrius victorious, and Antigonus king.",
+      group: DIADOCHEN_3_GROUP,
+    }, "pp. 101–138", "II.2"),
+    hellenismusChapter({
+      slug: "hellenismus-rhodos",
+      title: "Das Jahr der Könige — Demetrios in Athen",
+      english: "The Year of the Kings — Demetrius in Athens",
+      summary: "Volume II, Book Three, chapter 4: the year of the kings and Antigonus’ position; the expedition of the " +
+        "army and the fleet against Egypt and Antigonus’ retreat; the Rhodian state, its quarrel with Antigonus, " +
+        "Demetrius’ landing and the siege of Rhodes, and the peace with the Rhodians; Pyrrhus king in Epirus; the " +
+        "restored democracy of Athens, Demochares and the law of Sophocles; Cassander’s attack on Athens; Demetrius’ " +
+        "landing at Aulis, his winter in Athens, and his campaign in the Peloponnese and to Corcyra.",
+      group: DIADOCHEN_3_GROUP,
+    }, "pp. 139–193", "II.2"),
+    hellenismusChapter({
+      slug: "hellenismus-ipsos",
+      title: "Die Schlacht bei Ipsos — Theilung des Reiches",
+      english: "The Battle of Ipsus — The Partition of the Empire",
+      summary: "Volume II, Book Three, chapter 5: Demetrius’ armaments against Cassander and the coalition against " +
+        "Antigonus; Seleucus’ power and the allies’ plan of war; Lysimachus and Antigonus in Asia Minor and the " +
+        "winter quarters; Ptolemy in Phoenicia; Demetrius against Macedonia and his march to Asia Minor; Seleucus in " +
+        "Asia Minor; Pyrrhus driven out of Epirus; Pleistarchus’ march; the battle of Ipsus and Demetrius’ flight; " +
+        "the defection of Athens; the partition of the empire; the native princes of Asia Minor; a retrospect.",
+      group: DIADOCHEN_3_GROUP,
+    }, "pp. 194–229", "II.2"),
   ],
   sourceNotes: {},
   notes: {

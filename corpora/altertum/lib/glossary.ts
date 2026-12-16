@@ -2466,7 +2466,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Aphrodite",
     pos: "proper noun",
-    gloss: "Aphrodite, Greek goddess of love",
+    gloss: "Aphrodite, Greek goddess of love; the Athenians sang of Demetrius as the son of Poseidon and Aphrodite and dedicated a temple to Lamia Aphrodite (304–303 BC)",
   },
   {
     head: "Hippolytus",
@@ -2496,7 +2496,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Kleopatra",
     pos: "proper noun",
-    gloss: "Cleopatra: in Droysen Philip II’s last wife, niece of Attalus (m. 337 BC), and Alexander’s sister, wife of Alexander of Epirus; ambiguous, read by context",
+    gloss: "Cleopatra: in Droysen Philip II’s last wife, niece of Attalus (m. 337 BC), and Alexander’s sister, wife of Alexander of Epirus; in Book Three Alexander’s sister, widow of Alexander of Epirus, who lived at Sardis, promised her hand to Ptolemy and was found murdered by her slave-women (308 BC); ambiguous, read by context",
   },
   {
     head: "Eros",
@@ -4323,7 +4323,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Poseidon",
     pos: "proper noun",
-    gloss: "Poseidon, Greek god of the sea and of earthquakes, brother of Zeus",
+    gloss: "Poseidon, Greek god of the sea and of earthquakes, brother of Zeus; in Droysen’s Athens Demetrius is hailed as the son of Poseidon and Aphrodite",
   },
   {
     head: "Prometheus",
@@ -4493,7 +4493,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Megara",
     pos: "proper noun",
-    gloss: "Megara, a Greek city on the Isthmus of Corinth",
+    gloss: "Megara, a Greek city on the Isthmus of Corinth; in Droysen’s Book Three held by Cassander’s garrison commander",
   },
   {
     head: "Delphi",
@@ -4508,7 +4508,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Rhodos",
     pos: "proper noun",
-    gloss: "Rhodes, the Dodecanese island off Caria, whose Kronos festival Usener cites",
+    gloss: "Rhodes, the Dodecanese island off Caria, whose Kronos festival Usener cites; in Droysen’s Book Three a naval station and dockyard that Antigonus won for himself, allied with him in 313 BC",
   },
   {
     head: "Kreta",
@@ -4548,7 +4548,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Kition",
     pos: "proper noun",
-    gloss: "Kition, a Phoenician-Greek city on Cyprus",
+    gloss: "Kition, a Phoenician-Greek city on Cyprus; in Droysen’s Book Three besieged by Seleucus and Menelaus (315 BC) and ruled by Pygmalion, whom Ptolemy arrested (313 BC)",
   },
   {
     head: "Kyrene",
@@ -4698,7 +4698,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Sophokles",
     pos: "proper noun",
-    gloss: "Sophocles, the Athenian tragedian",
+    gloss: "Sophocles, the Athenian tragedian; also Sophocles son of Anticleides, who proposed the law (c. 306 BC) that no philosophical school be kept without the leave of Council and Assembly, was prosecuted by the Peripatetic Philo for an illegal proposal and fined five talents",
   },
   {
     head: "Aristophanes",
@@ -4758,7 +4758,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Pausanias",
     pos: "proper noun",
-    gloss: "Pausanias, the second-century AD periegete, author of the Description of Greece; in Plato’s Symposium, the speaker who defends boy-love; in Droysen also a Macedonian king (r. c. 393 BC) and Philip’s assassin (336 BC), a young noble of Orestis",
+    gloss: "Pausanias, the second-century AD periegete, author of the Description of Greece; in Plato’s Symposium, the speaker who defends boy-love; in Droysen also a Macedonian king (r. c. 393 BC) and Philip’s assassin (336 BC), a young noble of Orestis; and, in Book Three, Pausanias, Antigonus’ general, sent with troops to the mouth of the Bosporus to relieve Callatis, who failed and fell (313 BC)",
   },
   {
     head: "Hellanikos",
@@ -4793,7 +4793,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Lykurgos",
     pos: "proper noun",
-    gloss: "Lycurgus: a legendary king of Arcadia; in Droysen, the Athenian statesman and orator (c. 390–324 BC), Demosthenes’ ally against Macedon",
+    gloss: "Lycurgus: a legendary king of Arcadia; in Droysen, the Athenian statesman and orator (c. 390–324 BC), Demosthenes’ ally against Macedon; in Book Three the Spartan lawgiver, whose law is outwardly preserved in Sparta",
   },
   {
     head: "Minos",
@@ -11927,7 +11927,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Selinus",
     pos: "proper noun",
-    gloss: "Selinus, name of Greek towns, the best known on the south coast of Sicily; the old dedication to Maleates that Usener cites (IGA 57) comes from the Selinus in Laconia",
+    gloss: "Selinus, name of Greek towns, the best known on the south coast of Sicily; the old dedication to Maleates that Usener cites (IGA 57) comes from the Selinus in Laconia; in Droysen’s Book Three the Sicilian Selinus, which passed to Carthage in 313 BC and where Agathocles later put down risings",
   },
   {
     head: "Taletitas",
@@ -12002,7 +12002,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Athenaios",
     pos: "proper noun",
-    gloss: "Athenaios, Greek writer (Deipnosophistai); here he preserves the anecdote that puts verses addressed to Kourotrophos in Sophokles’ mouth as he courted Theoris",
+    gloss: "Athenaios, Greek writer (Deipnosophistai); here he preserves the anecdote that puts verses addressed to Kourotrophos in Sophokles’ mouth as he courted Theoris; and, in Droysen’s Book Three, Athenaeus, one of Antigonus’ Friends, who led 4000 light troops and 600 horse against the Nabataeans at Petra (312 BC)",
   },
   {
     head: "Brimo",
@@ -12157,7 +12157,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Paphos",
     pos: "proper noun",
-    gloss: "Paphos, city of Cyprus",
+    gloss: "Paphos, city of Cyprus; in Droysen’s Book Three the seat of Prince Nicocles, who negotiated with Antigonus (310 BC)",
   },
   {
     head: "Pedio",
@@ -12177,7 +12177,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Phaleron",
     pos: "proper noun",
-    gloss: "Phaleron, harbour town of Athens, where Opaon occurs as a human name",
+    gloss: "Phaleron, harbour town of Athens, where Opaon occurs as a human name; in Droysen’s Book Three the deme of Demetrius of Phalerum, Cassander’s governor of Athens",
   },
   {
     head: "Phaon",
@@ -12517,7 +12517,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Telesphoros",
     pos: "proper noun",
-    gloss: "Greek Telesphoros, the small hooded boy figure at Asklepios’ shrines, taken from Pergamon by Athens and Epidauros; a god bringing the final healing",
+    gloss: "Greek Telesphoros, the small hooded boy figure at Asklepios’ shrines, taken from Pergamon by Athens and Epidauros; a god bringing the final healing; and, in Droysen’s Book Three, Telesphorus, Antigonus’ nauarch in the Peloponnese (313 BC), who broke with him when Ptolemy was given the supreme command in Greece, plundered Elis and Olympia and in 312 BC surrendered Cyllene to Ptolemy; read by context",
   },
   {
     head: "Thestios",
@@ -12592,7 +12592,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Asopos",
     pos: "proper noun",
-    gloss: "the Asopos, the river by which Titane lay",
+    gloss: "the Asopos, the river by which Titane lay; also the Boeotian Asopus, up which Cassander withdrew to Thebes (313 BC)",
   },
   {
     head: "Astyphilos",
@@ -12612,7 +12612,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Demetrias",
     pos: "proper noun",
-    gloss: "Demetrias, a town on the Pelion, where a family worshipped Cheiron as ancestor",
+    gloss: "Demetrias, a town on the Pelion, where a family worshipped Cheiron as ancestor; in Droysen’s Book Three one of the two new Attic tribes, named after Demetrius, and the name given to the last day of every month (307 BC)",
   },
   {
     head: "Domitian",
@@ -12687,7 +12687,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Idomeneus",
     pos: "proper noun",
-    gloss: "Greek hero Idomeneus, whose wife Mede is seduced and killed by Leukos",
+    gloss: "Greek hero Idomeneus, whose wife Mede is seduced and killed by Leukos; in Droysen’s Book Three Idomeneus, officer of Antigonus, sent with Moschion to Rhodes (315 BC)",
   },
   {
     head: "Idyia",
@@ -13167,7 +13167,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Karystos",
     pos: "proper noun",
-    gloss: "Karystos, town on Euboia, home of the captive girl who bore Euangelos",
+    gloss: "Karystos, town on Euboia, home of the captive girl who bore Euangelos; in Droysen’s Book Three won for Antigonus by his nephew Ptolemy with Eretria (313 BC)",
   },
   {
     head: "Kassandra",
@@ -13342,7 +13342,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Soter",
     pos: "proper noun",
-    gloss: "Greek Σωτήρ ‘saviour’, title of gods and of Hellenistic kings; in Usener the cult name of Zeus, worshipped in the market-place at Athens and other cities",
+    gloss: "Greek Σωτήρ ‘saviour’, title of gods and of Hellenistic kings; in Usener the cult name of Zeus, worshipped in the market-place at Athens and other cities; the Rhodians gave this surname of Zeus to King Ptolemy after the siege (304 BC), whence Ptolemy Soter",
   },
   {
     head: "Stheneboia",
@@ -13752,7 +13752,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Olympos",
     pos: "proper noun",
-    gloss: "Mount Olympos, where Zeus is enthroned on the bright height above the wreath of clouds",
+    gloss: "Mount Olympos, where Zeus is enthroned on the bright height above the wreath of clouds; also the Mysian Olympus in Bithynia, whose foothills close the Dorylaeum district to the north (301 BC)",
   },
   {
     head: "Olēn",
@@ -13887,7 +13887,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Menelaos",
     pos: "proper noun",
-    gloss: "Greek hero, king of Sparta; in the Iliad Hera Argeia and Athena Alalkomeneis are his protecting goddesses",
+    gloss: "Greek hero, king of Sparta; in the Iliad Hera Argeia and Athena Alalkomeneis are his protecting goddesses; in Droysen’s Book Three Menelaus, Ptolemy’s brother, who commanded his fleet and army sent to Cyprus (315 BC)",
   },
   {
     head: "Alalkomeneus",
@@ -14067,7 +14067,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Diodoros",
     pos: "proper noun",
-    gloss: "Diodoros of Sicily, Greek historian (1st century BC); Usener here cites his euhemeristic myth of Basileia",
+    gloss: "Diodoros of Sicily, Greek historian (1st century BC); Usener here cites his euhemeristic myth of Basileia; in Book Three also Diodorus, leader of Demetrius’ mercenaries in the attack on Sicyon (303 BC), and Diodorus, one of the three brothers who murdered the tyrant Hegesias of Ephesus, whom Demetrius left in command at Ephesus and who offered to betray it to Lysimachus for fifty talents (301 BC)",
   },
   {
     head: "Echelo",
@@ -16969,7 +16969,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "phyle",
     pos: "noun",
-    gloss: "Greek φυλή: tribe, one of the divisions of the citizen body of a Greek city",
+    gloss: "Greek φυλή: tribe, one of the divisions of the citizen body of a Greek city; as a name Phyle, the Attic border fortress on Mount Parnes commanding the northern pass towards Boeotia, held with Panactum by Cassander and restored to the Athenians by Demetrius (304 BC)",
   },
   {
     head: "Rebensteckling",
@@ -19325,7 +19325,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Teukros",
     pos: "proper noun",
-    gloss: "Teukros, the Greek archer of the Iliad, whose bowstring Zeus breaks",
+    gloss: "Teukros, the Greek archer of the Iliad, whose bowstring Zeus breaks; in Droysen’s Book Three Teucer, son of the Epirote Alcetas, sent with his brother Alexander to raise troops (312 BC)",
   },
   {
     head: "Eteokles",
@@ -19375,7 +19375,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Antisthenes",
     pos: "proper noun",
-    gloss: "Antisthenes, Greek philosopher, follower of Sokrates; Usener says he had scented τὸ πᾶν (‘the all’) in the god Pan",
+    gloss: "Antisthenes, Greek philosopher, follower of Sokrates; Usener says he had scented τὸ πᾶν (‘the all’) in the god Pan; in Droysen’s Book Three Antisthenes, Ptolemy’s nauarch, ordered to hold the mouth of the harbour of Salamis with ten quinqueremes (306 BC)",
   },
   {
     head: "Horatius",
@@ -19700,7 +19700,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Lamia",
     pos: "proper noun",
-    gloss: "Lamia, a town in Thessaly (properly in Malis, above the Malian Gulf), one of the places where the month name Ἀπελλαῖος is found; there the Greeks besieged Antipater in the Lamian War (323–322 BC)",
+    gloss: "Lamia, a town in Thessaly (properly in Malis, above the Malian Gulf), one of the places where the month name Ἀπελλαῖος is found; there the Greeks besieged Antipater in the Lamian War (323–322 BC); in Droysen’s Book Three the flute-player Lamia, captured after Salamis, who from then on held the young Demetrius’ heart (306 BC)",
   },
   {
     head: "Tamassos",
@@ -19710,7 +19710,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Messana",
     pos: "proper noun",
-    gloss: "Messana (Messina), city in Sicily; the Mamertine inscription found there (Ἀππελλουνηι σακορο) gives the Oscan form Appellun",
+    gloss: "Messana (Messina), city in Sicily; the Mamertine inscription found there (Ἀππελλουνηι σακορο) gives the Oscan form Appellun; in Droysen’s Book Three Agathocles’ attack on it brought the war with Carthage to outbreak (312 BC)",
   },
   {
     head: "Aplun",
@@ -22178,7 +22178,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Agesilaos",
     pos: "proper noun",
-    gloss: "Agesilaus II, king of Sparta (c. 444–360 BC), Sparta’s leading commander in Asia Minor and Greece, who in old age served the Egyptian king Tachos",
+    gloss: "Agesilaus II, king of Sparta (c. 444–360 BC), Sparta’s leading commander in Asia Minor and Greece, who in old age served the Egyptian king Tachos; in Droysen’s Book Three Agesilaus, Antigonus’ envoy to Cyprus, who won only five of its princes (315 BC)",
   },
   {
     head: "Agrianer",
@@ -22208,17 +22208,17 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Akrokorinth",
     pos: "proper noun",
-    gloss: "Acrocorinth, the fortified citadel hill above Corinth",
+    gloss: "Acrocorinth, the fortified citadel hill above Corinth; in Droysen’s Book Three Egyptian troops entered it by night on Cratesipolis’ call (308 BC)",
   },
   {
     head: "Alexandros",
     pos: "proper noun",
-    gloss: "Alexander (Droysen’s Greek spelling): chiefly Alexander the Great (356–323 BC), but also Alexander I Philhellene (r. c. 498–454 BC), Alexander II of Macedon (d. 368 BC), Alexander of Pherae (tyrant murdered 358 BC), the Lyncestian Alexander and Alexander, son of Polysperchon, who led the Macedonian force into Attica (318 BC); ambiguous, read by context",
+    gloss: "Alexander (Droysen’s Greek spelling): chiefly Alexander the Great (356–323 BC), but also Alexander I Philhellene (r. c. 498–454 BC), Alexander II of Macedon (d. 368 BC), Alexander of Pherae (tyrant murdered 358 BC), the Lyncestian Alexander and Alexander, son of Polysperchon, who led the Macedonian force into Attica (318 BC), came to Antigonus at Tyre (315 BC), went over to Cassander and was murdered at Sicyon (314 BC); also Alexander, son of the Epirote Alcetas (312 BC); ambiguous, read by context",
   },
   {
     head: "Alketas",
     pos: "proper noun",
-    gloss: "Alcetas: a son of Amyntas III and elder brother of Philip II, pushed aside by him; and Alcetas, Perdiccas’ brother, who had Cynane killed and led the Perdiccans in Pisidia after his death; read by context",
+    gloss: "Alcetas: a son of Amyntas III and elder brother of Philip II, pushed aside by him; Alcetas, Perdiccas’ brother, who had Cynane killed and led the Perdiccans in Pisidia after his death; and, in Droysen’s Book Three, Alcetas, Aeacides’ elder brother, called to the throne of Epirus in 312 BC, besieged in Eurymenae by Lyciscus and left Epirus by Cassander; read by context",
   },
   {
     head: "allezeit",
@@ -22243,7 +22243,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Amphipolis",
     pos: "proper noun",
-    gloss: "Amphipolis, the Athenian colony on the lower Strymon, an object of Athens’ ambition and taken by Philip II in 357 BC",
+    gloss: "Amphipolis, the Athenian colony on the lower Strymon, an object of Athens’ ambition and taken by Philip II in 357 BC; in Droysen’s Book Three the town where Cassander held the young Alexander IV and Roxane in custody until he had them murdered",
   },
   {
     head: "Amphissa",
@@ -22253,7 +22253,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Amyntas",
     pos: "proper noun",
-    gloss: "Amyntas: Amyntas III (r. c. 393–370 BC), Philip II’s father, and others of the name in the book, among them Amyntas the Little (usurper), Amyntas son of Perdiccas III and Amyntas son of Arrhabaeus; ambiguous, read by context",
+    gloss: "Amyntas: Amyntas III (r. c. 393–370 BC), Philip II’s father, and others of the name in the book, among them Amyntas the Little (usurper), Amyntas son of Perdiccas III and Amyntas son of Arrhabaeus; in Book Three also the Rhodian commander of three ships that raided the Carian coast in the siege of Rhodes (305 BC), and Antigonus’ strategus in Cappadocia, killed by the younger Ariarathes (302 BC); ambiguous, read by context",
   },
   {
     head: "Antalkidas",
@@ -22298,7 +22298,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Archelaos",
     pos: "proper noun",
-    gloss: "Archelaus I, king of Macedonia (r. 413–399 BC), who moved the capital to Pella and opened the court to Greek culture; also Archelaus son of Theodorus, strategus of Susiana from 330 and satrap of Mesopotamia from 323 BC; read by context",
+    gloss: "Archelaus I, king of Macedonia (r. 413–399 BC), who moved the capital to Pella and opened the court to Greek culture; Archelaus son of Theodorus, strategus of Susiana from 330 and satrap of Mesopotamia from 323 BC; and, in Droysen’s Book Three, Archelaus, one of Antigonus’ Friends, left by Demetrius with 5000 foot and 1000 horse to hold the citadel of Babylon he had stormed (311 BC); read by context",
   },
   {
     head: "Archidamos",
@@ -22633,7 +22633,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Eretria",
     pos: "proper noun",
-    gloss: "Eretria, the city of Euboea that sided with Athens against Persia",
+    gloss: "Eretria, the city of Euboea that sided with Athens against Persia; in Droysen’s Book Three won for Antigonus by his nephew Ptolemy with Carystus (313 BC)",
   },
   {
     head: "Erigon",
@@ -22668,7 +22668,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Eurydike",
     pos: "proper noun",
-    gloss: "Eurydice, wife of Amyntas III and mother of Perdiccas III and Philip II; also a later namesake at Philip’s court; and Adea-Eurydice, daughter of Cynane, married to Philip Arrhidaeus (321 BC) and killed by Olympias with him (317 BC); read by context",
+    gloss: "Eurydice, wife of Amyntas III and mother of Perdiccas III and Philip II; also a later namesake at Philip’s court; and Adea-Eurydice, daughter of Cynane, married to Philip Arrhidaeus (321 BC) and killed by Olympias with him (317 BC); in Droysen’s Book Three Eurydice, an Athenian of the house of Miltiades, wife of Ophellas of Cyrene and later of Demetrius; read by context",
   },
   {
     head: "Feridun",
@@ -22718,7 +22718,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Glaukias",
     pos: "proper noun",
-    gloss: "Glaucias, prince of the Taulantians in Illyria, ally of Cleitus against Alexander in 335 BC",
+    gloss: "Glaucias, prince of the Taulantians in Illyria, ally of Cleitus against Alexander in 335 BC; in Droysen’s Book Three protector of the young Pyrrhus, forced by Cassander to a treaty (314 BC) and given Epidamnus by the Corcyraeans (312 BC)",
   },
   {
     head: "Griechenstadt",
@@ -22888,7 +22888,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Himera",
     pos: "proper noun",
-    gloss: "the Himera, river of Sicily, where Gelon beat the Carthaginians in 480 BC",
+    gloss: "the Himera, river of Sicily, where Gelon beat the Carthaginians in 480 BC; in Droysen’s Book Three the Greek city of Himera, which with Selinus and Heraclea passed to Carthage in 313 BC",
   },
   {
     head: "hinabführen",
@@ -22978,7 +22978,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Kadmeia",
     pos: "proper noun",
-    gloss: "the Cadmea, the citadel of Thebes, held by a Spartan garrison 382–379 BC and a Macedonian one later",
+    gloss: "the Cadmea, the citadel of Thebes, held by a Spartan garrison 382–379 BC and a Macedonian one later; taken by Ptolemy, Antigonus’ nephew, who drove out Cassander’s garrison (313 BC)",
   },
   {
     head: "Kadusier",
@@ -22998,7 +22998,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Kardia",
     pos: "proper noun",
-    gloss: "Cardia, the Athenian-allied town on the Thracian Chersonese",
+    gloss: "Cardia, the Athenian-allied town on the Thracian Chersonese; in Droysen’s Book Three most of its people were moved to Lysimachus’ new city Lysimachia",
   },
   {
     head: "Kephissos",
@@ -23138,7 +23138,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Lemnos",
     pos: "proper noun",
-    gloss: "Lemnos, the Aegean island ceded to Athens by the King’s Peace",
+    gloss: "Lemnos, the Aegean island ceded to Athens by the King’s Peace; in Droysen’s Book Three it declared for Antigonus (314 BC) and was besieged by Seleucus and the Athenians until Dioscorides relieved it",
   },
   {
     head: "Lesbos",
@@ -23223,7 +23223,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Mantineia",
     pos: "proper noun",
-    gloss: "Mantinea, the Arcadian city where Epaminondas won and fell in 362 BC",
+    gloss: "Mantinea, the Arcadian city where Epaminondas won and fell in 362 BC; in 303 BC the one Arcadian city that did not surrender to Demetrius",
   },
   {
     head: "Marathonkämpfer",
@@ -23318,7 +23318,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Neoptolemos",
     pos: "proper noun",
-    gloss: "Neoptolemus: a son of Arrhabaeus, brought up at Philip’s court; the father of Meleager; and Alexander’s chief of the hypaspists, who claimed descent from the Aeacids and received Armenia in 323 BC; read by context",
+    gloss: "Neoptolemus: a son of Arrhabaeus, brought up at Philip’s court; the father of Meleager; and Alexander’s chief of the hypaspists, who claimed descent from the Aeacids and received Armenia in 323 BC; and the son of King Alexander of Epirus, to whom the Molossians gave the diadem when Pyrrhus was away in Illyria (302 BC); read by context",
   },
   {
     head: "Nessosthal",
@@ -23333,7 +23333,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Nikanor",
     pos: "proper noun",
-    gloss: "Nicanor: son of Parmenion, Macedonian general; the father of Balacrus, satrap of Cilicia; Nicanor, made satrap of Cappadocia at Triparadeisus (321 BC); Ptolemy’s general Nicanor, who took Syria (320 BC); and the Stagirite Nicanor, Cassander’s commander in Munychia from 319 BC, who seized the Piraeus and was put to death by Cassander (318/317 BC); read by context",
+    gloss: "Nicanor: son of Parmenion, Macedonian general; the father of Balacrus, satrap of Cilicia; Nicanor, made satrap of Cappadocia at Triparadeisus (321 BC); Ptolemy’s general Nicanor, who took Syria (320 BC); the Stagirite Nicanor, Cassander’s commander in Munychia from 319 BC, who seized the Piraeus and was put to death by Cassander (318/317 BC); and in Droysen’s Book Three Nicanor, Antigonus’ strategus of the upper satrapies, defeated by Seleucus on the Tigris (312 BC); read by context",
   },
   {
     head: "Nikostratos",
@@ -23398,7 +23398,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Orchomenos",
     pos: "proper noun",
-    gloss: "Orchomenus, the old Boeotian city, rival of Thebes",
+    gloss: "Orchomenus, the old Boeotian city, rival of Thebes; also the Arcadian city of that name, which a party called Cassander into (315 BC)",
   },
   {
     head: "Orestis",
@@ -23553,7 +23553,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Pherai",
     pos: "proper noun",
-    gloss: "Pherae, the Thessalian city of the tyrants Jason and Alexander",
+    gloss: "Pherae, the Thessalian city of the tyrants Jason and Alexander; in 302 BC it called in Demetrius, who occupied it and forced the Macedonian garrison of the citadel to capitulate",
   },
   {
     head: "Philhellenen",
@@ -23563,7 +23563,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Philippos",
     pos: "proper noun",
-    gloss: "Philip (Droysen’s Greek spelling): Philip II of Macedon, and also his brother and others, among them the satrap Philip of Parthia, whom Peithon had put to death (318 BC); ambiguous",
+    gloss: "Philip (Droysen’s Greek spelling): Philip II of Macedon, and also his brother and others, among them the satrap Philip of Parthia, whom Peithon had put to death (318 BC); in Book Three Philip, Cassander’s brother, who defeated Aeacides near Oeniadae (313 BC), and Philip, one of the four old generals at Demetrius’ side at Gaza (312 BC); ambiguous",
   },
   {
     head: "Philophron",
@@ -23628,7 +23628,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Ptolemaios",
     pos: "proper noun",
-    gloss: "Ptolemy: son of Lagus, Alexander’s friend and Bodyguard, satrap of Egypt from 323 BC and later its king; and Ptolemy of Alorus, regent of Macedonia; read by context",
+    gloss: "Ptolemy: son of Lagus, Alexander’s friend and Bodyguard, satrap of Egypt from 323 BC and later its king; Ptolemy of Alorus, regent of Macedonia; and Ptolemy, Antigonus’ nephew, his strategus in Asia Minor against Asander (315–314 BC) and later commander in Greece (313–312 BC), where he freed Euboea, Boeotia and Phocis, who went over to Cassander (310 BC) and was put to death by Ptolemy on Cos (309 BC); read by context",
   },
   {
     head: "Punier",
@@ -23713,7 +23713,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Skyros",
     pos: "proper noun",
-    gloss: "Scyros, the Aegean island ceded to Athens by the King’s Peace",
+    gloss: "Scyros, the Aegean island ceded to Athens by the King’s Peace; also the otherwise unknown Peloponnesian city of Diodorus XX 103 which Demetrius took within a few days after Bura (303 BC; Droysen: ‘wholly unknown’, perhaps Olenus)",
   },
   {
     head: "Skythen",
@@ -24028,7 +24028,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Aristoteles",
     pos: "proper noun",
-    gloss: "Aristotle (384–322 BC), the philosopher from Stagira, Alexander’s tutor",
+    gloss: "Aristotle (384–322 BC), the philosopher from Stagira, Alexander’s tutor; in Droysen’s Book Three Aristotle, the Athenian commander who sailed with twenty Attic ships to Seleucus and besieged Lemnos (314 BC)",
   },
   {
     head: "Makedonien",
@@ -24078,12 +24078,12 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Aegypten",
     pos: "proper noun",
-    gloss: "Egypt, the Nile kingdom, a Persian satrapy until 404, independent 404–343 BC and then Persian again",
+    gloss: "Egypt, the Nile kingdom, a Persian satrapy until 404, independent 404–343 BC and then Persian again; under Alexander’s successors Ptolemy’s province, the base of the coalition against Antigonus",
   },
   {
     head: "Theben",
     pos: "proper noun",
-    gloss: "Thebes, the principal city of Boeotia, which Alexander destroyed in 335 BC",
+    gloss: "Thebes, the principal city of Boeotia, which Alexander destroyed in 335 BC; restored by Cassander (316 BC) and freed from his garrison by Ptolemy, Antigonus’ nephew (313 BC)",
   },
   {
     head: "Korinth",
@@ -24108,7 +24108,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Abydos",
     pos: "proper noun",
-    gloss: "Abydos, Greek city on the Asian shore of the Hellespont, Alexander’s crossing point and a Macedonian bridgehead",
+    gloss: "Abydos, Greek city on the Asian shore of the Hellespont, Alexander’s crossing point and a Macedonian bridgehead; in 302 BC Lysimachus’ siege of it was broken off when Demetrius’ relief arrived, and it still held out when Demetrius came to the Hellespont",
   },
   {
     head: "Achaimeniden",
@@ -24128,7 +24128,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Agathon",
     pos: "proper noun",
-    gloss: "Agathon: son of Thyrimmas, commander of the Odrysian Thracian cavalry; Droysen also makes the Agathon left to hold the citadel of Babylon (331 BC) Parmenion’s brother; ambiguous, read by context",
+    gloss: "Agathon: son of Thyrimmas, commander of the Odrysian Thracian cavalry; Droysen also makes the Agathon left to hold the citadel of Babylon (331 BC) Parmenion’s brother; and, in Book Three, Agathon, the brother of the Carian satrap Asander, whom he was to give Antigonus as a hostage (313 BC); ambiguous, read by context",
   },
   {
     head: "Agema",
@@ -24138,7 +24138,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Agis",
     pos: "proper noun",
-    gloss: "Agis III, king of Sparta (r. 338–331 BC), who led the Greek rising against Macedon and fell at Megalopolis",
+    gloss: "Agis III, king of Sparta (r. 338–331 BC), who led the Greek rising against Macedon and fell at Megalopolis; in Droysen’s Book Three Agis, Ptolemy’s general, who crushed the rising of Cyrene (313 BC)",
   },
   {
     head: "Ake",
@@ -24223,22 +24223,22 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Andronikos",
     pos: "proper noun",
-    gloss: "Andronicus, a Macedonian noble, brother-in-law of Cleitus the Black, sent with Artabazus to Darius’ Greek mercenaries",
+    gloss: "Andronicus, a Macedonian noble, brother-in-law of Cleitus the Black, sent with Artabazus to Darius’ Greek mercenaries; in Droysen’s Book Three Andronicus of Olynthus, Antigonus’ officer who commanded the besieging corps before Tyre, led Demetrius’ cavalry at Gaza and held Tyre for him until the garrison mutinied and he fell into Ptolemy’s hands (312 BC)",
   },
   {
     head: "Antigonos",
     pos: "proper noun",
-    gloss: "Antigonus Monophthalmus (‘the One-Eyed’), Alexander’s satrap of Phrygia and later one of the Successors and a king",
+    gloss: "Antigonus Monophthalmus (‘the One-Eyed’), Alexander’s satrap of Phrygia and later one of the Successors and a king; in Droysen’s Book Three master of Asia against the coalition of Ptolemy, Cassander, Lysimachus and Seleucus, king from 306 BC, killed at Ipsus (301 BC)",
   },
   {
     head: "Antiochos",
     pos: "proper noun",
-    gloss: "Antiochus: a Macedonian noble, father of Amyntas and Heraclides, the cavalry officers who left Pella after Philip’s death; and the father of Seleucus; read by context",
+    gloss: "Antiochus: a Macedonian noble, father of Amyntas and Heraclides, the cavalry officers who left Pella after Philip’s death; and the father of Seleucus; and Seleucus’ son Antiochus, who commanded a wing of the cavalry at Ipsus (301 BC); read by context",
   },
   {
     head: "Apollonides",
     pos: "proper noun",
-    gloss: "Apollonides: head of the oligarchy of Chios, overthrown when Alexander’s fleet arrived (332 BC); Eumenes’ cavalry commander, who went over to Antigonus in battle (320 BC); and Polysperchon’s officer, who put a Macedonian garrison into Argos (318 BC); read by context",
+    gloss: "Apollonides: head of the oligarchy of Chios, overthrown when Alexander’s fleet arrived (332 BC); Eumenes’ cavalry commander, who went over to Antigonus in battle (320 BC); Polysperchon’s officer, who put a Macedonian garrison into Argos (318 BC); and, in Droysen’s Book Three, Cassander’s commander in Argos, who burnt the council of 500 in the prytaneum (315 BC); read by context",
   },
   {
     head: "Arachosien",
@@ -24318,7 +24318,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Asandros",
     pos: "proper noun",
-    gloss: "Asander: Parmenion’s brother, made satrap of Lydia (334 BC); and the Asander who held Caria from 323 BC; read by context",
+    gloss: "Asander: Parmenion’s brother, made satrap of Lydia (334 BC); and the Asander who held Caria from 323 BC and, in Droysen’s Book Three, resisted Antigonus with Cassander’s help, capitulated in 313 BC and at once broke the terms; read by context",
   },
   {
     head: "Asklepiodoros",
@@ -24498,7 +24498,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Herakleides",
     pos: "proper noun",
-    gloss: "Heraclides: Macedonian cavalry officer, son of Antiochus, who led the ile of Bottiaea; ambiguous, read by context",
+    gloss: "Heraclides: Macedonian cavalry officer, son of Antiochus, who led the ile of Bottiaea; in Droysen’s Book Three also the Syracusan oligarch Heraclides, who with Sostratus led the party against Agathocles, and Agathocles’ son Heraclides, sent to Ophellas as a kind of hostage; ambiguous, read by context",
   },
   {
     head: "Herakleion",
@@ -24608,7 +24608,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Lampsakos",
     pos: "proper noun",
-    gloss: "Lampsacus, Greek city on the Hellespont, spared by Alexander after intercession by Anaximenes",
+    gloss: "Lampsacus, Greek city on the Hellespont, spared by Alexander after intercession by Anaximenes; in 302 BC it submitted to Lysimachus and was declared free, then Demetrius occupied it and won an engagement against Lysimachus there",
   },
   {
     head: "Lykien",
@@ -24658,7 +24658,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Menandros",
     pos: "proper noun",
-    gloss: "Menander, one of the Companions, general of the mercenaries and later satrap of Lydia",
+    gloss: "Menander, one of the Companions, general of the mercenaries and later satrap of Lydia; in Droysen’s Book Three Menander the comic poet, rival of Philemon, friend of Demetrius of Phalerum, impeached but acquitted after his fall (307 BC)",
   },
   {
     head: "Menes",
@@ -24703,7 +24703,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Myndos",
     pos: "proper noun",
-    gloss: "Myndus, Carian city west of Halicarnassus",
+    gloss: "Myndus, Carian city west of Halicarnassus; in Droysen’s Book Three the station of Ptolemy’s fleet, which left it for Greece in the spring of 308 BC",
   },
   {
     head: "Myriandros",
@@ -24718,7 +24718,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Nearchos",
     pos: "proper noun",
-    gloss: "Nearchus, Cretan-born friend of Alexander, satrap of Lycia and Pamphylia and later the admiral of the Indian voyage",
+    gloss: "Nearchus, Cretan-born friend of Alexander, satrap of Lycia and Pamphylia and later the admiral of the Indian voyage; in Droysen’s Book Three one of the four old generals at Demetrius’ side at Gaza (312 BC)",
   },
   {
     head: "Ninive",
@@ -24903,7 +24903,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Sardeis",
     pos: "proper noun",
-    gloss: "Sardis, old Lydian capital and Persian satrapal seat, surrendered to Alexander (334 BC)",
+    gloss: "Sardis, old Lydian capital and Persian satrapal seat, surrendered to Alexander (334 BC); in Droysen’s Book Three Cleopatra’s residence for fifteen years, in Antigonus’ hands",
   },
   {
     head: "Satibarzanes",
@@ -24918,7 +24918,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Seleukos",
     pos: "proper noun",
-    gloss: "Seleucus, son of Antiochus, one of the Companions and leader of the noble band, chiliarch from 323 BC and later founder of the Seleucid dynasty",
+    gloss: "Seleucus, son of Antiochus, one of the Companions and leader of the noble band, chiliarch from 323 BC and later founder of the Seleucid dynasty; in Droysen’s Book Three the satrap of Babylon driven out by Antigonus (316 BC), who fled to Ptolemy, commanded his fleet and returned to Babylon after Gaza (312 BC), then master of the upper satrapies, who ceded the Indian lands to Sandrocottus for 500 elephants and won Ipsus with Lysimachus (301 BC)",
   },
   {
     head: "Semiramis",
@@ -24928,7 +24928,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Seuthes",
     pos: "proper noun",
-    gloss: "Seuthes, Thracian prince of the Odrysians",
+    gloss: "Seuthes, Thracian prince of the Odrysians; in Droysen’s Book Three the Odrysian prince who declared for Antigonus and closed the passes of the Haemus against Lysimachus (313 BC)",
   },
   {
     head: "Shiras",
@@ -24943,7 +24943,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Sigeion",
     pos: "proper noun",
-    gloss: "Sigeum, Greek city at the mouth of the Scamander in the Troad, held by the Athenian Chares",
+    gloss: "Sigeum, Greek city at the mouth of the Scamander in the Troad, held by the Athenian Chares; in 302 BC Lysimachus took it from the strong post of Antigonus’ troops",
   },
   {
     head: "Simmias",
@@ -25058,7 +25058,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Tyros",
     pos: "proper noun",
-    gloss: "Tyre, the Phoenician island city, besieged and taken by Alexander (332 BC)",
+    gloss: "Tyre, the Phoenician island city, besieged and taken by Alexander (332 BC); in Droysen’s Book Three besieged by Antigonus for fifteen months until it capitulated (314 BC), and retaken by Ptolemy after Gaza (312 BC)",
   },
   {
     head: "Uxier",
@@ -26388,7 +26388,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Leonnatos",
     pos: "proper noun",
-    gloss: "Leonnatus, Macedonian of royal descent, one of Alexander’s Bodyguards, wounded in the Mallian campaign; from 323 BC satrap of Hellespontine Phrygia; fell in the Lamian War (322 BC)",
+    gloss: "Leonnatus, Macedonian of royal descent, one of Alexander’s Bodyguards, wounded in the Mallian campaign; from 323 BC satrap of Hellespontine Phrygia; fell in the Lamian War (322 BC); in Droysen’s Book Three named as one of Cleopatra’s intended husbands, who died before the wedding",
   },
   {
     head: "Tanais",
@@ -26398,7 +26398,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Peithon",
     pos: "proper noun",
-    gloss: "Peithon, son of Agenor, Macedonian officer and later satrap of Sind; also Peithon son of Crateuas, Bodyguard, satrap of Media, who killed the satrap Philip of Parthia (318 BC), was driven out by the eastern satraps, and was executed by Antigonus (316 BC); ambiguous",
+    gloss: "Peithon, son of Agenor, Macedonian officer and later satrap of Sind; in Droysen’s Book Three Antigonus’ satrap of Babylon, called to Demetrius’ council of war and killed at Gaza (312 BC); also Peithon son of Crateuas, Bodyguard, satrap of Media, who killed the satrap Philip of Parthia (318 BC), was driven out by the eastern satraps, and was executed by Antigonus (316 BC); ambiguous",
   },
   {
     head: "Zariaspa",
@@ -26493,12 +26493,12 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Demetrios",
     pos: "proper noun",
-    gloss: "Demetrius: Alexander’s Bodyguard, suspected in the Philotas affair (330 BC); Demetrius son of Antigonus, later called Poliorcetes; and Demetrius of Phalerum, son of Phanostratus, the Athenian whom Cassander set over Athens (317 BC); read by context",
+    gloss: "Demetrius: Alexander’s Bodyguard, suspected in the Philotas affair (330 BC); Demetrius son of Antigonus, later called Poliorcetes (in Book Three his father’s young commander in Syria, beaten by Ptolemy at Gaza in 312 BC and victorious over Cilles at Myus, then liberator of Athens in 307 BC, victor at Salamis in Cyprus and king in 306 BC, besieger of Rhodes in 305–304 BC, and beaten with his father at Ipsus in 301 BC); and Demetrius of Phalerum, son of Phanostratus, the Athenian whom Cassander set over Athens (317 BC); read by context",
   },
   {
     head: "Peukestas",
     pos: "proper noun",
-    gloss: "Peucestas, Macedonian who saved Alexander’s life among the Malli and became his Bodyguard and satrap of Persis",
+    gloss: "Peucestas, Macedonian who saved Alexander’s life among the Malli and became his Bodyguard and satrap of Persis; in Droysen’s Book Three deprived of Persia by Antigonus (316 BC)",
   },
   {
     head: "Chodjend",
@@ -26553,7 +26553,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Lysimachos",
     pos: "proper noun",
-    gloss: "Lysimachus, Alexander’s Bodyguard, later king of Thrace",
+    gloss: "Lysimachus, Alexander’s Bodyguard, later king of Thrace; in Droysen’s Book Three satrap of Thrace and one of the four opponents of Antigonus, who put down the revolt of the Greek cities of the Pontic coast (313 BC), founded Lysimachia (309 BC), invaded Asia Minor (302 BC) and won Ipsus with Seleucus (301 BC)",
   },
   {
     head: "Abreas",
@@ -26608,7 +26608,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Polysperchon",
     pos: "proper noun",
-    gloss: "Polyperchon, Macedonian phalanx commander left in Bactria and later regent",
+    gloss: "Polyperchon (Polysperchon), Macedonian phalanx commander left in Bactria and later regent; in Droysen’s Book Three he holds Messene and the southern Peloponnese with his son Alexander, is courted by Antigonus and Cassander in turn, and for Cassander’s price has Heracles, Barsine’s son, murdered (309 BC)",
   },
   {
     head: "Sisimithres",
@@ -26718,7 +26718,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Sostratos",
     pos: "proper noun",
-    gloss: "Sostratus, page of Alexander and friend of Hermolaus in the conspiracy of the pages",
+    gloss: "Sostratus, page of Alexander and friend of Hermolaus in the conspiracy of the pages; in Droysen’s Book Three the Syracusan oligarch Sostratus, who with Heraclides led the party against Agathocles and besieged Rhegium",
   },
   {
     head: "Suastos",
@@ -27488,7 +27488,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Medios",
     pos: "proper noun",
-    gloss: "Medius of Larissa, Thessalian companion of Alexander, at whose banquet the king drank before his final illness (323 BC)",
+    gloss: "Medius of Larissa, Thessalian companion of Alexander, at whose banquet the king drank before his final illness (323 BC); and, in Droysen’s Book Three, Medius, Antigonus’ nauarch, who commanded his fleet at Tyre, at Oreus and before Miletus (315–313 BC), and the thirty Attic ships under Demetrius at Salamis (306 BC)",
   },
   {
     head: "Daisios",
@@ -27513,7 +27513,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Kassandros",
     pos: "proper noun",
-    gloss: "Cassander (c. 355–297 BC), son of Antipater, sent to Babylon in 323 BC to answer charges against his father; chiliarch beside Antigonus from 321 BC; later king of Macedonia",
+    gloss: "Cassander (c. 355–297 BC), son of Antipater, sent to Babylon in 323 BC to answer charges against his father; chiliarch beside Antigonus from 321 BC; later king of Macedonia; in Droysen’s Book Three the master of Macedonia and, through garrisons and oligarchies, of Greece, whom Antigonus accused before the army in 315 BC, who had the young king Alexander murdered and later took the royal title",
   },
   {
     head: "Orxines",
@@ -27548,7 +27548,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Glykera",
     pos: "proper noun",
-    gloss: "Glycera (Glykera), name of Athenian hetairai: in Droysen Harpalus’ second mistress after Pythionice (324 BC); in Usener the Glykera of a letter of Alkiphron, who swears by Kalligeneia",
+    gloss: "Glycera (Glykera), name of Athenian hetairai: in Droysen Harpalus’ second mistress after Pythionice (324 BC); in Usener the Glykera of a letter of Alkiphron, who swears by Kalligeneia; in Droysen’s Book Three the Athenian hetaera for whose favour Philemon and Menander vied",
   },
   {
     head: "Gorgos",
@@ -27608,17 +27608,17 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Aristogeiton",
     pos: "proper noun",
-    gloss: "Aristogeiton, Athenian name: in Droysen the orator and demagogue acquitted in the Harpalus affair (324 BC); in Usener the tyrannicide, who with Harmodios had bronze statues at Athens, near which stood an altar of Eudanemos",
+    gloss: "Aristogeiton, Athenian name: in Droysen the orator and demagogue acquitted in the Harpalus affair (324 BC); in Usener the tyrannicide, who with Harmodios had bronze statues at Athens, near which stood an altar of Eudanemos; in Droysen’s Book Three the same tyrannicide, beside whose statues the golden chariots of the ‘Saviours’ were set up (307 BC)",
   },
   {
     head: "Dionysios",
     pos: "proper noun",
-    gloss: "Dionysius (Dionysios), Greek name: in Droysen Dionysius of Messene, found sitting on Alexander’s throne in Babylon in 323 BC, who said the god Sarapis had set him there; in Usener the speaker in Plutarch’s dialogue who says that farmers take Thalia as their own, the mythographer Dionysios Skytobrachion and, in the notes, the geographers Dionysios Periegetes and Dionysios of Byzantium",
+    gloss: "Dionysius (Dionysios), Greek name: in Droysen Dionysius of Messene, found sitting on Alexander’s throne in Babylon in 323 BC, who said the god Sarapis had set him there; in Book Three Dionysius, tyrant of Heraclea Pontica, Antigonus’ ally (315 BC), and Dionysius, Cassander’s commander of Munychia (314 BC); in Usener the speaker in Plutarch’s dialogue who says that farmers take Thalia as their own, the mythographer Dionysios Skytobrachion and, in the notes, the geographers Dionysios Periegetes and Dionysios of Byzantium",
   },
   {
     head: "Kleomenes",
     pos: "proper noun",
-    gloss: "Cleomenes of Naucratis, Alexander’s financial governor of Egypt and Arabia (d. 322 BC), notorious for grain profiteering",
+    gloss: "Cleomenes of Naucratis, Alexander’s financial governor of Egypt and Arabia (d. 322 BC), notorious for grain profiteering; in Droysen’s Book Three Cleomenes II, the old Spartan king, father of Acrotatus and Cleonymus (d. 309 BC)",
   },
   {
     head: "Naukratis",
@@ -27628,7 +27628,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Amastris",
     pos: "proper noun",
-    gloss: "Amastris, Persian noblewoman, niece of Darius III, married to Craterus at the Susa weddings (324 BC)",
+    gloss: "Amastris, Persian noblewoman, niece of Darius III, married to Craterus at the Susa weddings (324 BC); widow of Dionysius of Heraclea on the Pontus, to whom he left the kingship in 306 BC, she accepted Lysimachus’ invitation and married him (302 BC)",
   },
   {
     head: "Androsthenes",
@@ -27658,7 +27658,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Kios",
     pos: "proper noun",
-    gloss: "Cius, Greek city on the Propontis in Bithynia",
+    gloss: "Cius, Greek city on the Propontis in Bithynia; held by the old Mithradates, who went over to Lysimachus (302 BC)",
   },
   {
     head: "Kyme",
@@ -27693,7 +27693,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Timotheos",
     pos: "proper noun",
-    gloss: "Timotheus, Athenian general (c. 415–354 BC), who took Samos in 365 BC",
+    gloss: "Timotheus, Athenian general (c. 415–354 BC), who took Samos in 365 BC; in Droysen’s Book Three Demetrius of Phalerum grew up in his house",
   },
   {
     head: "Tlepolemos",
@@ -27943,7 +27943,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Karrai",
     pos: "proper noun",
-    gloss: "Karrai, a village on Alexander’s march from Opis to Sambata in 324 BC (Diod. XVII. 110); not Carrhae in Mesopotamia",
+    gloss: "Karrai, a village on Alexander’s march from Opis to Sambata in 324 BC (Diod. XVII. 110), not Carrhae in Mesopotamia; but in Droysen’s Book Three Karrai is Carrhae, a few days’ march beyond the Euphrates, where Seleucus won over the Macedonian garrison (312 BC)",
   },
   {
     head: "Kausia",
@@ -28008,7 +28008,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Munychia",
     pos: "proper noun",
-    gloss: "Munychia, hill and harbour of the Piraeus at Athens; Usener cites Polemon for a hero Akratopotes there",
+    gloss: "Munychia, hill and harbour of the Piraeus at Athens; Usener cites Polemon for a hero Akratopotes there; in Droysen’s Book Three Cassander’s garrison fortress, commanded by Dionysius (314 BC)",
   },
   {
     head: "Neapolis",
@@ -28098,7 +28098,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Stratokles",
     pos: "proper noun",
-    gloss: "Stratocles, Athenian prosecutor in the Harpalus trials (324 BC)",
+    gloss: "Stratocles, Athenian prosecutor in the Harpalus trials (324 BC); in Book Three Stratocles son of Euthydemus, over forty years in public life, the foremost man of the servile party at Athens under Demetrius, who moved the renaming of the month for the king’s initiation",
   },
   {
     head: "Tauriskon",
@@ -29748,7 +29748,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Hegesias",
     pos: "proper noun",
-    gloss: "Hegesias of Magnesia (3rd c. BC), Asianic orator and historian of Alexander, known for his mannered, rhythmical style; here taken as an early source for Alexander’s chronology",
+    gloss: "Hegesias of Magnesia (3rd c. BC), Asianic orator and historian of Alexander, known for his mannered, rhythmical style; here taken as an early source for Alexander’s chronology; also the tyrant Hegesias of Ephesus, murdered in Alexander’s time by three brothers, one of them Diodorus",
   },
   {
     head: "Eusebios",
@@ -29983,7 +29983,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Istros",
     pos: "proper noun",
-    gloss: "Istros, Callimachean pupil and Atthidographer from Cyrene (3rd c. BC), author of historical works on Attica and Egypt",
+    gloss: "Istros, Callimachean pupil and Atthidographer from Cyrene (3rd c. BC), author of historical works on Attica and Egypt; also Istrus, the Greek city near the Danube mouth, subdued by Lysimachus (313 BC)",
   },
   {
     head: "Phalereer",
@@ -30128,7 +30128,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Patrokles",
     pos: "proper noun",
-    gloss: "Patrokles, Macedonian general and geographer (fl. 312–281 BC), admiral of Seleucus and Antiochus, explorer of the Caspian Sea",
+    gloss: "Patrokles, Macedonian general and geographer (fl. 312–281 BC), admiral of Seleucus and Antiochus, explorer of the Caspian Sea; in Droysen’s Book Three the man to whom Seleucus entrusted Babylon when he marched east (312 BC)",
   },
   {
     head: "Pherekles",
@@ -30148,12 +30148,12 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Polykleitos",
     pos: "proper noun",
-    gloss: "Polykleitos of Larissa (4th c. BC), historian of Alexander, whose lost work is cited by Strabo and Athenaeus",
+    gloss: "Polykleitos of Larissa (4th c. BC), historian of Alexander, whose lost work is cited by Strabo and Athenaeus; and, in Droysen’s Book Three, Polycleitus, Ptolemy’s admiral, who defeated Antigonus’ nauarch Theodotus off the Cilician coast and took Perilaus prisoner (315 BC)",
   },
   {
     head: "Polyän",
     pos: "proper noun",
-    gloss: "Polyaenus, author of the Strategemata (2nd c. AD), cited for stratagems of Alexander",
+    gloss: "Polyaenus, author of the Strategemata (2nd c. AD), cited for stratagems of Alexander; in Droysen’s Book Three also for Seleucus’ stratagem against Antigonus before Babylon",
   },
   {
     head: "Poseideon",
@@ -30333,7 +30333,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Ariarathes",
     pos: "proper noun",
-    gloss: "Ariarathes, name of the kings of Cappadocia; Ariarathes I held the kingdom against Perdiccas, who defeated and crucified him in 322 BC",
+    gloss: "Ariarathes, name of the kings of Cappadocia; Ariarathes I held the kingdom against Perdiccas, who defeated and crucified him in 322 BC; his son Ariarathes fled to Armenia and with King Ardoates’ help returned, killed Antigonus’ strategus Amyntas and drove the Macedonian posts out of Cappadocia (302 BC)",
   },
   {
     head: "Didymos",
@@ -30418,12 +30418,12 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Aiakides",
     pos: "proper noun",
-    gloss: "Aeacides, descendant of Aeacus; here Pyrrhus of Epirus, or the Molossian royal house claiming Achilles’ descent; in Droysen’s Book Two King Aeacides of Epirus, Pyrrhus’ father, Olympias’ ally, whom the Epirotes deposed (317 BC)",
+    gloss: "Aeacides, descendant of Aeacus; here Pyrrhus of Epirus, or the Molossian royal house claiming Achilles’ descent; in Droysen’s Book Two King Aeacides of Epirus, Pyrrhus’ father, Olympias’ ally, whom the Epirotes deposed (317 BC); in Book Three he returns to Epirus (313 BC) and is defeated and killed by Cassander’s brother Philip near Oeniadae",
   },
   {
     head: "Akrotatos",
     pos: "proper noun",
-    gloss: "Akrotatos, Spartan prince, son of Areus I, killed 265 BC; name common in the Spartan royal house",
+    gloss: "Akrotatos, Spartan prince, son of Areus I, killed 265 BC; name common in the Spartan royal house; in Droysen’s Book Three Acrotatus, son of King Cleomenes II and father of Areus, who led a mercenary army to Tarentum and Sicily about 315 BC and died before he could inherit",
   },
   {
     head: "Alexandriae",
@@ -30463,7 +30463,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Antandros",
     pos: "proper noun",
-    gloss: "Antandrus, town on the Gulf of Adramyttium in the Troad, with a harbour used by the Persian fleet",
+    gloss: "Antandrus, town on the Gulf of Adramyttium in the Troad, with a harbour used by the Persian fleet; in Droysen’s Book Three Antandrus, brother of Agathocles, left in command at Syracuse when Agathocles sailed to Africa (310 BC)",
   },
   {
     head: "Antipatri",
@@ -30593,7 +30593,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Deinarchos",
     pos: "proper noun",
-    gloss: "Deinarchos (c. 361–291 BC), Athenian orator of the anti-Macedonian group and logographer, active after 323 BC; also Deinarchus of Corinth, a friend of Phocion whom Polysperchon ordered seized and put to death (318 BC)",
+    gloss: "Deinarchos (c. 361–291 BC), Athenian orator of the anti-Macedonian group and logographer, active after 323 BC; also Deinarchus of Corinth, a friend of Phocion whom Polysperchon ordered seized and put to death (318 BC); in Droysen’s Book Three Dinarchus of Corinth, a friend of Demetrius of Phalerum, impeached and condemned in his absence (307 BC)",
   },
   {
     head: "Deinon",
@@ -30788,7 +30788,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Marsyas",
     pos: "proper noun",
-    gloss: "Marsyas of Pella (c. 330–250 BC), Macedonian historian, half-brother of Antigonus, author of a Macedonian history (Makedonika) and a life of Alexander’s youth",
+    gloss: "Marsyas of Pella (c. 330–250 BC), Macedonian historian, half-brother of Antigonus, author of a Macedonian history (Makedonika) and a life of Alexander’s youth; in Droysen’s Book Three the Marsyas of Pella who commanded the smaller ships at Salamis (306 BC)",
   },
   {
     head: "Mesopotamiae",
@@ -30818,7 +30818,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Ophelas",
     pos: "proper noun",
-    gloss: "Ophelas of Olynthus or Pella, Macedonian officer, governor of Cyrene (322–309 BC)",
+    gloss: "Ophelas of Olynthus or Pella, Macedonian officer, governor of Cyrene (322–309 BC); in Droysen’s Book Three Ophellas, whom Ptolemy restored to the province after the rising of Cyrene (313 BC), and who joined Agathocles against Carthage and was killed by him",
   },
   {
     head: "Orientis",
@@ -30903,7 +30903,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Pyrrhos",
     pos: "proper noun",
-    gloss: "Pyrrhus, king of Epirus (319–272 BC), kinsman of Alexander, who invaded Italy and Sicily",
+    gloss: "Pyrrhus, king of Epirus (319–272 BC), kinsman of Alexander, who invaded Italy and Sicily; in Droysen’s Book Three Aeacides’ son, sheltered as a child by Glaucias, recalled by the Epirotes as king (307 BC) and driven out while away in Illyria (302 BC), who fought on Demetrius’ side at Ipsus",
   },
   {
     head: "Rerum",
@@ -33262,7 +33262,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Perilaos",
     pos: "proper noun",
-    gloss: "Perilaus, Macedonian sent from the infantry to the cavalry outside Babylon to negotiate (323 BC)",
+    gloss: "Perilaus, Macedonian sent from the infantry to the cavalry outside Babylon to negotiate (323 BC); and, in Droysen’s Book Three, Antigonus’ general Perilaus, captured by Polycleitus on the Cilician coast (315 BC)",
   },
   {
     head: "Larichos",
@@ -33368,7 +33368,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Philon",
     pos: "proper noun",
-    gloss: "Philon, an Aenianian, elected leader of the Greek settlers who rose in Upper Asia after Alexander’s death (323 BC)",
+    gloss: "Philon, an Aenianian, elected leader of the Greek settlers who rose in Upper Asia after Alexander’s death (323 BC); also the Peripatetic Philo who prosecuted Sophocles for his law against the philosophers (c. 306 BC)",
   },
   {
     head: "Lipodoros",
@@ -33754,7 +33754,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Phoinix",
     pos: "proper noun",
-    gloss: "Phoenix of Tenedos, Eumenes’ cavalry commander against Craterus (321 BC)",
+    gloss: "Phoenix of Tenedos, Eumenes’ cavalry commander against Craterus (321 BC); in Droysen’s Book Three the commander on the Hellespont whom the rebel Ptolemy had left there, who held the cities for Cassander and against whom Antigonus sent his son Philip",
   },
   {
     head: "Tenedier",
@@ -33880,12 +33880,12 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Dokimos",
     pos: "proper noun",
-    gloss: "Docimus, Perdiccan general, captured with Attalus and Polemon by Antigonus in Pisidia (320 BC)",
+    gloss: "Docimus, Perdiccan general, captured with Attalus and Polemon by Antigonus in Pisidia (320 BC); in Droysen’s Book Three, as Antigonus’ strategus, he and the nauarch Medius freed Miletus from its garrison (313 BC)",
   },
   {
     head: "Aristodemos",
     pos: "proper noun",
-    gloss: "Aristodemus of Miletus, Antigonus’ friend and agent, who brought him the news of Antipater’s death",
+    gloss: "Aristodemus of Miletus, Antigonus’ friend and agent, who brought him the news of Antipater’s death; in Book Three his general in the Peloponnese, who levied troops in Laconia and Aetolia (315–314 BC)",
   },
   {
     head: "Menyllos",
@@ -34016,12 +34016,12 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Damis",
     pos: "proper noun",
-    gloss: "Damis, veteran of Alexander’s Asiatic campaigns, whom the Megalopolitans made strategus to defend their city against Polysperchon (318 BC)",
+    gloss: "Damis, veteran of Alexander’s Asiatic campaigns, whom the Megalopolitans made strategus to defend their city against Polysperchon (318 BC); in Droysen’s Book Three left by Cassander as strategus of Arcadia (315 BC)",
   },
   {
     head: "Deidamia",
     pos: "proper noun",
-    gloss: "Deidamia, daughter of King Aeacides of Epirus, promised in marriage to the young Alexander, Alexander’s son by Roxane (317 BC)",
+    gloss: "Deidamia, daughter of King Aeacides of Epirus, promised in marriage to the young Alexander, Alexander’s son by Roxane (317 BC); sister of the young King Pyrrhus, she married Demetrius at the Argive festival of Hera (303 BC)",
   },
   {
     head: "Perrhaibia",
@@ -34081,7 +34081,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Nikokles",
     pos: "proper noun",
-    gloss: "Nicocles, Athenian friend of Phocion, condemned with him (318 BC)",
+    gloss: "Nicocles, Athenian friend of Phocion, condemned with him (318 BC); in Droysen’s Book Three Nicocles, prince of Paphos in Cyprus, who negotiated secretly with Antigonus and was made by Ptolemy to kill himself (310 BC)",
   },
   {
     head: "Thronion",
@@ -34111,7 +34111,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Panakton",
     pos: "proper noun",
-    gloss: "Panactum, the Attic frontier fortress against Boeotia, which Cassander was to occupy under the peace with Athens (318 BC)",
+    gloss: "Panactum, the Attic frontier fortress against Boeotia, which Cassander was to occupy under the peace with Athens (318 BC); in 306 BC it and Phyle were in his hands again, and Demetrius wrested both from the garrisons (304 BC)",
   },
   {
     head: "Phanostratos",
@@ -34136,7 +34136,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Lykiskos",
     pos: "proper noun",
-    gloss: "Lyciscus, whom Cassander sent to the Epirotes as governor and strategus",
+    gloss: "Lyciscus, whom Cassander sent to the Epirotes as governor and strategus; later strategus of Acarnania, who defeated Alcetas’ Epirotes and besieged him in Eurymenae (312 BC)",
   },
   {
     head: "Bisaltien",
@@ -34171,7 +34171,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Alexander",
     pos: "proper noun",
-    gloss: "Alexander the Great (356–323 BC); in Droysen’s Book Two also Alexander IV, his young son by Roxane, the nominal king, and Alexander, Polysperchon’s son",
+    gloss: "Alexander the Great (356–323 BC); in Droysen’s Books Two and Three also Alexander IV, his young son by Roxane, the nominal king, whom Cassander held in custody, and Alexander, Polysperchon’s son",
   },
   {
     head: "Medien",
@@ -34578,5 +34578,1740 @@ export const GLOSSARY: readonly GlossaryItem[] = [
     head: "Wahlstatt",
     pos: "noun",
     gloss: "the field of battle",
+  },
+  // Droysen, Geschichte der Diadochen, Book Three, chapter 1: the coalition against Antigonus, Gaza and the peace (316–311 BC)
+  {
+    head: "Nabataier",
+    pos: "proper noun, plural",
+    gloss: "the Nabataeans, Arab nomads of the rocky desert between the Dead Sea and the Gulf of Aqaba, rich from caravan trade and raiding; Antigonus’ friend Athenaeus attacked them at Petra (312 BC)",
+  },
+  {
+    head: "Petra",
+    pos: "proper noun",
+    gloss: "Petra, the rock fastness of the Nabataeans, where they left their goods, old men, women and children; Athenaeus surprised it for Antigonus and Demetrius later turned back from it (312 BC)",
+  },
+  {
+    head: "peträisch",
+    pos: "adjective",
+    gloss: "of Petra, Petraean (the Arabia Petraea, ‘the Arabia of Petra’)",
+  },
+  {
+    head: "Idumaier",
+    pos: "proper noun, plural",
+    gloss: "the Idumaeans, Edomites, the people of the land south of the Dead Sea through which Athenaeus marched on Petra (312 BC)",
+  },
+  {
+    head: "Ezeon",
+    pos: "proper noun",
+    gloss: "Ezion-geber (Droysen’s Ezeon-geber), the ancient port at the head of the Gulf of Aqaba, an emporium of the southern trade for Syria",
+  },
+  {
+    head: "Ailath",
+    pos: "proper noun",
+    gloss: "Ailath (Aila, Elath), the old port at the head of the Gulf of Aqaba, with Ezion-geber an emporium of the southern trade for Syria",
+  },
+  {
+    head: "Joppe",
+    pos: "proper noun",
+    gloss: "Joppa (Jaffa), the coastal city of Palestine, taken with Gaza by Antigonus in 315 BC and left with a strong garrison",
+  },
+  {
+    head: "Azotos",
+    pos: "proper noun",
+    gloss: "Azotus (Ashdod), coastal city in southern Syria, where Demetrius halted at midnight after his defeat at Gaza (312 BC)",
+  },
+  {
+    head: "Tripolis",
+    pos: "proper noun",
+    gloss: "Tripolis, Phoenician coastal city with one of Antigonus’ dockyards (315 BC); Demetrius gathered and drilled his new troops there after Gaza",
+  },
+  {
+    head: "Pentapolis",
+    pos: "proper noun",
+    gloss: "the Pentapolis, the five Greek cities of Cyrenaica (Cyrene and its neighbours), probably left to themselves in the peace of 311 BC",
+  },
+  {
+    head: "Oberasien",
+    pos: "proper noun",
+    gloss: "Upper Asia, the eastern satrapies of the empire, which Antigonus had just regained for the young king (316 BC)",
+  },
+  {
+    head: "Nilstrom",
+    pos: "proper noun",
+    gloss: "the Nile, the river of Egypt, behind which Ptolemy could fall back with its difficult terrain",
+  },
+  {
+    head: "Orontesmündung",
+    pos: "proper noun",
+    gloss: "the mouth of the Orontes, the river of northern Syria; Posideium lay south of it",
+  },
+  {
+    head: "Posideion",
+    pos: "proper noun",
+    gloss: "Posideium, port on the Syrian coast south of the mouth of the Orontes, stormed and plundered by Ptolemy (313 BC)",
+  },
+  {
+    head: "Myus",
+    pos: "proper noun",
+    gloss: "Myus, a place in Syria where Cilles’ army camped carelessly and was surprised by Demetrius (312 BC); its site is unknown",
+  },
+  {
+    head: "Killes",
+    pos: "proper noun",
+    gloss: "Cilles, a Macedonian, one of Ptolemy’s Friends, sent to the Orontes with an army and captured by Demetrius at Myus (312 BC)",
+  },
+  {
+    head: "Hesekias",
+    pos: "proper noun",
+    gloss: "Hezekiah, the experienced and respected Jewish high priest, who after Gaza became a faithful adherent of Ptolemy (312 BC)",
+  },
+  {
+    head: "Polyarchos",
+    pos: "proper noun",
+    gloss: "Polyarchus, official of Antigonus in Babylonia, who went over to Seleucus with more than a thousand mercenaries (312 BC)",
+  },
+  {
+    head: "Diphilos",
+    pos: "proper noun",
+    gloss: "Diphilus, Antigonus’ commander of the citadel of Babylon, which Seleucus stormed (312 BC)",
+  },
+  {
+    head: "Euagros",
+    pos: "proper noun",
+    gloss: "Euagrus, Antigonus’ satrap of Persia, killed in Seleucus’ night victory over Nicanor on the Tigris (312 BC)",
+  },
+  {
+    head: "Marion",
+    pos: "proper noun",
+    gloss: "Marion, Cypriot city on the north-west coast, whose prince went over to Ptolemy’s party in 315 BC; its prince Stasioecus was arrested in 313 BC",
+  },
+  {
+    head: "Lapethos",
+    pos: "proper noun",
+    gloss: "Lapethus, Cypriot city on the north coast, taken by Seleucus and Menelaus in 315 BC; its prince Praxippus was arrested by Ptolemy in 313 BC",
+  },
+  {
+    head: "Kerynia",
+    pos: "proper noun",
+    gloss: "Cerynia (Kyrenia), Cypriot city on the north coast, taken by Seleucus and Menelaus in 315 BC; its dynast was arrested for defection in 313 BC",
+  },
+  {
+    head: "Amathus",
+    pos: "proper noun",
+    gloss: "Amathus, Cypriot city on the south coast, whose dynast gave hostages to Seleucus and Menelaus (315 BC)",
+  },
+  {
+    head: "Nikokreon",
+    pos: "proper noun",
+    gloss: "Nicocreon, prince of Salamis on Cyprus, the most powerful of the Cypriot princes and Ptolemy’s ally, whom Ptolemy made master of the island (313 BC)",
+  },
+  {
+    head: "Pygmalion",
+    pos: "proper noun",
+    gloss: "Pygmalion, prince of Citium on Cyprus, arrested by Ptolemy for negotiating with Antigonus (313 BC)",
+  },
+  {
+    head: "Praxippos",
+    pos: "proper noun",
+    gloss: "Praxippus, prince of Lapethus on Cyprus, arrested by Ptolemy and deprived of his rule (313 BC)",
+  },
+  {
+    head: "Stasioikos",
+    pos: "proper noun",
+    gloss: "Stasioecus, prince of Marion on Cyprus, arrested by Ptolemy and deprived of his rule (313 BC)",
+  },
+  {
+    head: "Dioskorides",
+    pos: "proper noun",
+    gloss: "Dioscorides, a kinsman of Antigonus and his nauarch, who brought 80 ships to Tyre (315 BC) and later relieved Lemnos",
+  },
+  {
+    head: "Themison",
+    pos: "proper noun",
+    gloss: "Themison of Samos, Antigonus’ nauarch, who brought 40 ships from Rhodes and the Hellespont to Tyre (315 BC)",
+  },
+  {
+    head: "Theodotos",
+    pos: "proper noun",
+    gloss: "Theodotus, Antigonus’ nauarch with Rhodian ships manned from Caria, defeated and mortally wounded by Polycleitus off the Cilician coast (315 BC)",
+  },
+  {
+    head: "Moschion",
+    pos: "proper noun",
+    gloss: "Moschion, officer of Antigonus, sent with Idomeneus to Rhodes to win the island and its dockyards (315 BC)",
+  },
+  {
+    head: "Lykon",
+    pos: "proper noun",
+    gloss: "Lycon, Antigonus’ admiral, sent with a fleet into the Pontus to relieve Callatis (313 BC)",
+  },
+  {
+    head: "Aphrodisias",
+    pos: "proper noun",
+    gloss: "Aphrodisias, place on the Cilician coast where Polycleitus landed and learned of Theodotus’ squadron (315 BC)",
+  },
+  {
+    head: "Kallatis",
+    pos: "proper noun",
+    gloss: "Callatis, Greek city on the west coast of the Black Sea, which drove out Lysimachus’ garrison and held out against his siege with Antigonus’ help (313 BC)",
+  },
+  {
+    head: "Istrianer",
+    pos: "noun, plural",
+    gloss: "the Istrians, citizens of the Greek city of Istrus near the Danube mouth, who with Callatis revolted from Lysimachus (313 BC)",
+  },
+  {
+    head: "Odessier",
+    pos: "noun, plural",
+    gloss: "the Odessians, citizens of the Greek city of Odessus on the Thracian Black Sea coast, who revolted from Lysimachus (313 BC)",
+  },
+  {
+    head: "Astakos",
+    pos: "proper noun",
+    gloss: "Astacus, Greek city on the Propontis in Bithynia, besieged by Zipoetes until Ptolemy, Antigonus’ nephew, forced him to desist (315 BC)",
+  },
+  {
+    head: "Zipoites",
+    pos: "proper noun",
+    gloss: "Zipoetes, the Bithynian prince who besieged Astacus and Chalcedon until Antigonus’ strategus Ptolemy forced him to raise the siege and ally himself (315 BC)",
+  },
+  {
+    head: "Prepelaos",
+    pos: "proper noun",
+    gloss: "Prepelaus, Cassander’s general, who crossed to Asia with an army and joined Asander in Caria (314 BC)",
+  },
+  {
+    head: "Eupolemos",
+    pos: "proper noun",
+    gloss: "Eupolemus, Cassander’s general, taken prisoner with his 8000 men by Antigonus’ strategus Ptolemy at Caprima in Caria (314 BC); in 313 Cassander made him strategus in Greece",
+  },
+  {
+    head: "Kaprima",
+    pos: "proper noun",
+    gloss: "Caprima, Carian town from which Eupolemus meant to surprise Ptolemy’s troops in their winter quarters (314 BC)",
+  },
+  {
+    head: "Myrmidon",
+    pos: "proper noun",
+    gloss: "Myrmidon, the Athenian who led Ptolemy’s 10,000 infantry; sent to Caria to reinforce Asander (315–314 BC)",
+  },
+  {
+    head: "Kenchreai",
+    pos: "proper noun",
+    gloss: "Cenchreae, the harbour of Corinth on the Saronic Gulf, taken by Cassander (315 BC)",
+  },
+  {
+    head: "Stymphalos",
+    pos: "proper noun",
+    gloss: "Stymphalus, Arcadian town, occupied by Apollonides, Cassander’s commander in Argos (315 BC)",
+  },
+  {
+    head: "Kyllene",
+    pos: "proper noun",
+    gloss: "Cyllene, the harbour town of Elis, relieved by Aristodemus (314 BC) and later held by Telesphorus until Ptolemy forced its surrender (312 BC)",
+  },
+  {
+    head: "Patrai",
+    pos: "proper noun",
+    gloss: "Patrae, Achaean port city, from which Aristodemus drove Cassander’s garrison (314 BC)",
+  },
+  {
+    head: "Aigion",
+    pos: "proper noun",
+    gloss: "Aegium, Achaean city on the Gulf of Corinth, taken by Aristodemus in 314 BC and plundered and burnt by his Aetolian mercenaries",
+  },
+  {
+    head: "Dymaier",
+    pos: "noun, plural",
+    gloss: "the Dymaeans, citizens of Dyme in Achaea, who walled off the Macedonian garrison in their citadel (314 BC)",
+  },
+  {
+    head: "Sikyonier",
+    pos: "noun, plural",
+    gloss: "the Sicyonians; some of them murdered Alexander, Polysperchon’s son, and were then crushed by Cratesipolis (314 BC)",
+  },
+  {
+    head: "Kratesipolis",
+    pos: "proper noun",
+    gloss: "Cratesipolis, wife of Alexander, Polysperchon’s son, who after his murder (314 BC) took command of his troops, crushed the Sicyonians and held Sicyon and Corinth",
+  },
+  {
+    head: "Stratos",
+    pos: "proper noun",
+    gloss: "Stratus, strong Acarnanian city on the Achelous, to which many Acarnanians moved at Cassander’s advice (314 BC)",
+  },
+  {
+    head: "Agrinion",
+    pos: "proper noun",
+    gloss: "Agrinium, town on the Achelous opposite Stratus, to which Acarnanians moved at Cassander’s advice; the Aetolians forced it to surrender and killed them (314 BC)",
+  },
+  {
+    head: "Sauria",
+    pos: "proper noun",
+    gloss: "Sauria, Acarnanian place where some Acarnanians settled at Cassander’s advice (314 BC)",
+  },
+  {
+    head: "Kampylos",
+    pos: "proper noun",
+    gloss: "Campylus, river in the north of Aetolia where Cassander encamped before his meeting with the Acarnanians (314 BC)",
+  },
+  {
+    head: "Leukas",
+    pos: "proper noun",
+    gloss: "Leucas, island city on the coast of Acarnania, which surrendered to Cassander in 314 BC and rose against his garrison in 312",
+  },
+  {
+    head: "Leukadier",
+    pos: "noun, plural",
+    gloss: "the Leucadians, citizens of Leucas, who with Corcyraean help expelled Cassander’s garrison and proclaimed freedom (312 BC)",
+  },
+  {
+    head: "Taulantinerfürst",
+    pos: "noun",
+    gloss: "prince of the Taulantians, an Illyrian people; here Glaucias, protector of the young Pyrrhus",
+  },
+  {
+    head: "Epidamnos",
+    pos: "proper noun",
+    gloss: "Epidamnus (later Dyrrhachium), Greek city on the Illyrian coast, whose garrison the Corcyraeans drove out and which they handed to Glaucias (312 BC)",
+  },
+  {
+    head: "Epidamnier",
+    pos: "noun, plural",
+    gloss: "the Epidamnians, citizens of Epidamnus, who with the Corcyraeans rose against Cassander (312 BC)",
+  },
+  {
+    head: "Apolloniat",
+    pos: "noun, plural",
+    gloss: "the Apolloniates, citizens of Illyrian Apollonia, which Cassander took in 314 BC and which rose against him with Corcyraean help (312 BC)",
+  },
+  {
+    head: "Korkyraier",
+    pos: "noun, plural",
+    gloss: "the Corcyraeans, citizens of Corcyra (Corfu), who supported the risings against Cassander in the west (312 BC)",
+  },
+  {
+    head: "Kassopia",
+    pos: "proper noun",
+    gloss: "Cassopia, town in Epirus, near which Lyciscus encamped against Alcetas (312 BC)",
+  },
+  {
+    head: "Eurymenai",
+    pos: "proper noun",
+    gloss: "Eurymenae, Epirote town to which Alcetas fled; Lyciscus besieged it and it was stormed and razed (312 BC)",
+  },
+  {
+    head: "Oreos",
+    pos: "proper noun",
+    gloss: "Oreus (Histiaea), city on the north coast of Euboea, besieged by Cassander and relieved by Telesphorus and Medius (313 BC)",
+  },
+  {
+    head: "Oreit",
+    pos: "noun, plural",
+    gloss: "the Oreans, citizens of Oreus on Euboea",
+  },
+  {
+    head: "Salganeus",
+    pos: "proper noun",
+    gloss: "Salganeus, Boeotian town on the Euripus, fortified by Ptolemy, Antigonus’ nephew, as the centre of his operations (313 BC)",
+  },
+  {
+    head: "Euripos",
+    pos: "proper noun",
+    gloss: "the Euripus, the narrow strait between Euboea and Boeotia, bridged at Chalcis",
+  },
+  {
+    head: "Pleistarchos",
+    pos: "proper noun",
+    gloss: "Pleistarchus, Cassander’s brother, left in command at Chalcis (313 BC)",
+  },
+  {
+    head: "Epainetos",
+    pos: "proper noun",
+    gloss: "Epaenetus, Ptolemy’s nauarch, who with Agis put down the rising of Cyrene (313 BC)",
+  },
+  {
+    head: "Archipelagos",
+    pos: "proper noun",
+    gloss: "the Archipelago, the Aegean Sea with its islands",
+  },
+  {
+    head: "Kykladen",
+    pos: "proper noun, plural",
+    gloss: "the Cyclades, the island group in the middle of the Aegean",
+  },
+  {
+    head: "Vierruderer",
+    pos: "noun",
+    gloss: "quadrireme, a warship with four banks of oars (Greek tetrēres)",
+  },
+  {
+    head: "Neunruderer",
+    pos: "noun",
+    gloss: "a warship of the ‘nine’ class, rated at nine banks of oars; Antigonus’ fleet had three (315 BC)",
+  },
+  {
+    head: "Zehnruderer",
+    pos: "noun",
+    gloss: "a warship of the ‘ten’ class, rated at ten banks of oars; Antigonus’ fleet had ten (315 BC)",
+  },
+  {
+    head: "saronisch",
+    pos: "adjective",
+    gloss: "Saronic, of the Saronic Gulf between Attica and the Argolid",
+  },
+  {
+    head: "nemeisch",
+    pos: "adjective",
+    gloss: "Nemean, of Nemea in the Argolid, where the Nemean games were held",
+  },
+  {
+    head: "artemisisch",
+    pos: "adjective",
+    gloss: "Artemisian, of the Artemisium, the shore of Artemis on the north coast of Euboea",
+  },
+  {
+    head: "sirbonisch",
+    pos: "adjective",
+    gloss: "Sirbonian, of Lake Sirbonis, the marsh on the frontier between Egypt and Syria",
+  },
+  {
+    head: "Nomarchie",
+    pos: "noun",
+    gloss: "nomarchy, one of the Egyptian districts (nomes), each under its nomarch",
+  },
+  {
+    head: "Schweinsfeder",
+    pos: "noun",
+    gloss: "‘swine’s feather’, a beam studded with iron spikes and chained to others as a barrier; Ptolemy used them against Demetrius’ elephants at Gaza",
+  },
+  {
+    head: "Packknecht",
+    pos: "noun",
+    gloss: "baggage-attendant, servant in charge of the pack animals and baggage",
+  },
+  {
+    head: "Trossbube",
+    pos: "noun",
+    gloss: "camp boy, servant lad of the baggage train",
+  },
+  {
+    head: "Cantonnirung",
+    pos: "noun",
+    gloss: "cantonment, the quartering of troops in billets or winter quarters",
+  },
+  {
+    head: "Tummel",
+    pos: "noun",
+    gloss: "Tummel- (in ‘Tummel- und Werbeplatz’), the first element of Tummelplatz: a place for exercise and manoeuvre",
+  },
+  {
+    head: "Independenz",
+    pos: "noun",
+    gloss: "independence",
+  },
+  {
+    head: "Unräthlichkeit",
+    pos: "noun",
+    gloss: "inadvisability",
+  },
+  {
+    head: "Sonderung",
+    pos: "noun",
+    gloss: "separation, division",
+  },
+  {
+    head: "Pamphylier",
+    pos: "noun, plural",
+    gloss: "the Pamphylians, people of Pamphylia on the south coast of Asia Minor, serving with the Lycians in Demetrius’ army at Gaza",
+  },
+  {
+    head: "insurgiren",
+    pos: "verb",
+    gloss: "to rouse to insurrection, to stir up a rising",
+  },
+  {
+    head: "anhangen",
+    pos: "verb",
+    gloss: "to adhere to, be a follower of (archaic; anhing, angehangen)",
+  },
+  {
+    head: "Verwahrsam",
+    pos: "noun",
+    gloss: "custody, safe keeping",
+  },
+  {
+    head: "gereichen",
+    pos: "verb",
+    gloss: "to redound, to serve (zur Ehre gereichen, to be to one’s credit)",
+  },
+  {
+    head: "berennen",
+    pos: "verb",
+    gloss: "to assault, to press hard (a fortress or city)",
+  },
+  {
+    head: "auswetzen",
+    pos: "verb",
+    gloss: "to grind out (a notch), to repair a blemish",
+  },
+  {
+    head: "darangeben",
+    pos: "verb",
+    gloss: "to give up, to sacrifice for the sake of something",
+  },
+  {
+    head: "schütternd",
+    pos: "adjective",
+    gloss: "shaking, making tremble (participle of schüttern)",
+  },
+  // Droysen, Geschichte der Diadochen, Book Three, chapter 2: Alexander IV and Heracles murdered, Agathocles and Ophellas (311–308 BC)
+  {
+    head: "Pe",
+    pos: "proper noun",
+    gloss: "Pe, Egyptian temple town in the Delta, seat of the god Horus; with Tep it is named in the hieroglyphic inscription of 311 BC that records Ptolemy’s gift of the land of Potanut to the temples",
+  },
+  {
+    head: "Tep",
+    pos: "proper noun",
+    gloss: "Tep, Egyptian temple town beside Pe, seat of the goddess Buto; its priests, with those of Pe, received the land of Potanut from Ptolemy (311 BC)",
+  },
+  {
+    head: "Potanut",
+    pos: "proper noun",
+    gloss: "Potanut, territory on the Libyan side of the Delta, which an Egyptian king in the time of Darius and Xerxes had consecrated to the temples of Pe and Tep and which Ptolemy gave back to them (311 BC)",
+  },
+  {
+    head: "Horos",
+    pos: "proper noun",
+    gloss: "Horus, the Egyptian falcon god, god of Pe, to whom the king on the inscribed stone offers the gift of land",
+  },
+  {
+    head: "Buto",
+    pos: "proper noun",
+    gloss: "Buto, the Egyptian goddess of Tep, to whom the king on the inscribed stone offers his gift",
+  },
+  {
+    head: "Thoth",
+    pos: "proper noun",
+    gloss: "Thoth, the first month of the Egyptian year, named in the dating of the inscription of 311 BC (year 7 of King Alexander)",
+  },
+  {
+    head: "Mer",
+    pos: "proper noun",
+    gloss: "Mer, the first part of the Egyptian name Mer-mer-ti, a people west of Egypt identified with the Marmaridae, against whom Ptolemy marched (311 BC)",
+  },
+  {
+    head: "mer-ti",
+    pos: "proper noun",
+    gloss: "-mer-ti, the ending of the Egyptian name Mer-mer-ti, the Marmaridae, whose raids on Egypt may have prompted Ptolemy’s gift to the temples of Pe and Tep",
+  },
+  {
+    head: "Marmariden",
+    pos: "noun, plural",
+    gloss: "the Marmaridae, a people living south of Cyrenaica and as far as the borders of Egypt, taken to be the Mer-mer-ti of the Egyptian inscription",
+  },
+  {
+    head: "Lysimacheia",
+    pos: "proper noun",
+    gloss: "Lysimachia, the city Lysimachus founded on the Thracian Chersonese between Cardia and Pactye, to which most of the people of Cardia were moved",
+  },
+  {
+    head: "Paktye",
+    pos: "proper noun",
+    gloss: "Pactye, town on the Thracian Chersonese; Lysimachus laid out Lysimachia midway between it and Cardia",
+  },
+  {
+    head: "Andros",
+    pos: "proper noun",
+    gloss: "Andros, the Cycladic island, from whose hostile garrison Ptolemy freed it on his voyage to Greece (308 BC)",
+  },
+  {
+    head: "Leonidas",
+    pos: "proper noun",
+    gloss: "Leonidas, Ptolemy’s general, who took the cities of rugged Cilicia held by Antigonus (309 BC), until Demetrius recovered them",
+  },
+  {
+    head: "Eumelos",
+    pos: "proper noun",
+    gloss: "Eumelus, king of the Bosporus, to whom 1000 citizens of besieged Callatis fled; his Scythian kingdom was the support of the Thracian Pentapolis against Lysimachus",
+  },
+  {
+    head: "Audoleon",
+    pos: "proper noun",
+    gloss: "Audoleon, prince of the Paeonians, who asked Cassander for help against the Autariatae",
+  },
+  {
+    head: "Argeios",
+    pos: "proper noun",
+    gloss: "Argaeus, one of Ptolemy’s Friends, sent with Callicrates to Cyprus to arrest Prince Nicocles of Paphos (310 BC)",
+  },
+  {
+    head: "Kallikrates",
+    pos: "proper noun",
+    gloss: "Callicrates, one of Ptolemy’s Friends, sent with Argaeus to Cyprus to arrest Prince Nicocles of Paphos (310 BC)",
+  },
+  {
+    head: "Axiothea",
+    pos: "proper noun",
+    gloss: "Axiothea, wife of Prince Nicocles of Paphos, who killed her daughters with a dagger and herself plunged into the burning palace when Ptolemy ordered the prince’s death (310 BC)",
+  },
+  {
+    head: "Kleonidas",
+    pos: "proper noun",
+    gloss: "Cleonidas, Ptolemy’s commander, left with a strong garrison in Sicyon and Corinth when Ptolemy returned to Egypt (308 BC)",
+  },
+  {
+    head: "Karkinos",
+    pos: "proper noun",
+    gloss: "Carcinus, father of Agathocles of Syracuse",
+  },
+  {
+    head: "Agathokles",
+    pos: "proper noun",
+    gloss: "Agathocles (361–289 BC), a potter’s son and Carcinus’ son, soldier of fortune and tyrant of Syracuse from 317 BC, who carried the war against Carthage to Africa (310 BC); he later took the royal title",
+  },
+  {
+    head: "Hamilkar",
+    pos: "proper noun",
+    gloss: "Hamilcar, the Carthaginian who mediated the peace between Acragas and Agathocles (313 BC)",
+  },
+  {
+    head: "Hanno",
+    pos: "proper noun",
+    gloss: "Hanno, Carthaginian general, who with Bomilcar commanded the army sent against Agathocles in Africa and fell in battle (310 BC)",
+  },
+  {
+    head: "Bomilkar",
+    pos: "proper noun",
+    gloss: "Bomilcar, Carthaginian general, rival of Hanno, who fled from the battle against Agathocles in order to seize sole command at Carthage",
+  },
+  {
+    head: "Philainer",
+    pos: "proper noun, plural",
+    gloss: "the Philaeni, whose altar in the south-eastern corner of the Great Syrtis marked the Punic frontier towards Cyrene, the limit of Ophellas’ rule",
+  },
+  {
+    head: "Orthon",
+    pos: "proper noun",
+    gloss: "Orthon of Syracuse, envoy of Agathocles to Ophellas at Cyrene, who offered him Libya in return for an alliance against Carthage (309 BC)",
+  },
+  {
+    head: "Automala",
+    pos: "proper noun",
+    gloss: "Automala, the last city of the Cyrenaean territory, reached by Ophellas’ army after eighteen days’ march from Cyrene (309 BC)",
+  },
+  {
+    head: "Lamiahöhle",
+    pos: "proper noun",
+    gloss: "the cave of Lamia, beside the rocky valley through which Ophellas’ army passed into the desert of the Syrtis (309 BC)",
+  },
+  {
+    head: "Magas",
+    pos: "proper noun",
+    gloss: "Magas, Ptolemy’s stepson, sent with an army to reoccupy Cyrenaica after Ophellas’ fall, as far as the Catabathmus (308 BC)",
+  },
+  {
+    head: "Katabathmos",
+    pos: "proper noun",
+    gloss: "the Catabathmus, the ‘descent’ on the frontier between Cyrenaica and Egypt, to which Magas’ command extended",
+  },
+  {
+    head: "Antigoneia",
+    pos: "proper noun",
+    gloss: "Antigonia, name of two cities of Antigonus: the new city on the Orontes, centre of his power, and the one on Besika Bay in the Troad (313 BC)",
+  },
+  {
+    head: "Beschikabai",
+    pos: "proper noun",
+    gloss: "Besika Bay, the bay on the Troad coast beside the entrance to the Hellespont, where Antigonus laid out a second Antigonia (313 BC)",
+  },
+  {
+    head: "kyrenaiisch",
+    pos: "adjective",
+    gloss: "Cyrenaean, of Cyrene",
+  },
+  {
+    head: "tymphaiisch",
+    pos: "adjective",
+    gloss: "Tymphaean, of Tymphaea",
+  },
+  {
+    head: "kykladisch",
+    pos: "adjective",
+    gloss: "Cycladic, of the Cyclades",
+  },
+  {
+    head: "pithekusisch",
+    pos: "adjective",
+    gloss: "Pithecusan, of the Pithecusae, the ‘Ape Islands’ off the west coast of Italy",
+  },
+  {
+    head: "propontisch",
+    pos: "adjective",
+    gloss: "Propontic, of the Propontis, the Sea of Marmara",
+  },
+  {
+    head: "Syrakusier",
+    pos: "noun",
+    gloss: "a Syracusan, a citizen of Syracuse",
+  },
+  {
+    head: "Krotoniate",
+    pos: "noun",
+    gloss: "a Crotoniate, a man of Croton in southern Italy",
+  },
+  {
+    head: "Athenerin",
+    pos: "noun",
+    gloss: "an Athenian woman",
+  },
+  {
+    head: "Kleruchie",
+    pos: "noun",
+    gloss: "cleruchy, a land allotment or settlement of citizens abroad; here the holdings the soldiers hoped for in Libya",
+  },
+  {
+    head: "Streiter",
+    pos: "noun",
+    gloss: "fighter, combatant, warrior",
+  },
+  {
+    head: "Umtriebe",
+    pos: "noun, plural",
+    gloss: "intrigues, machinations, agitation",
+  },
+  {
+    head: "enthusiasmiren",
+    pos: "verb",
+    gloss: "to fill with enthusiasm, to rouse",
+  },
+  {
+    head: "unräthlich",
+    pos: "adjective",
+    gloss: "inadvisable, unwise",
+  },
+  {
+    head: "Descendenz",
+    pos: "noun",
+    gloss: "descent, the line of descendants",
+  },
+  {
+    head: "Unbotmäßigkeit",
+    pos: "noun",
+    gloss: "insubordination, refusal to obey",
+  },
+  {
+    head: "Territorialität",
+    pos: "noun",
+    gloss: "territoriality, a ruler’s claim resting on the possession of territory",
+  },
+  {
+    head: "schiedsrichterlich",
+    pos: "adjective",
+    gloss: "arbitral, by an arbitrator",
+  },
+  {
+    head: "unpräjudicirlich",
+    pos: "adjective",
+    gloss: "not prejudicing, leaving the claims of either side untouched",
+  },
+  {
+    head: "petitio",
+    pos: "noun",
+    gloss: "Latin petitio, ‘request’, in the phrase petitio principii, begging the question",
+  },
+  {
+    head: "principii",
+    pos: "noun",
+    gloss: "Latin principii, ‘of the principle’, in the phrase petitio principii, begging the question",
+  },
+  {
+    head: "Erbietung",
+    pos: "noun",
+    gloss: "offer, proposal",
+  },
+  // Droysen, Geschichte der Diadochen, Book Three, chapter 3: the Greek states, Demetrius at Athens and Salamis (308–306 BC)
+  {
+    head: "Kleonymos",
+    pos: "proper noun",
+    gloss: "Cleonymus, brother of Acrotatus, who at the death of King Cleomenes II (309 BC) claimed the Spartan kingship, was passed over for Areus and later went with mercenaries into the service of Tarentum",
+  },
+  {
+    head: "Areus",
+    pos: "proper noun",
+    gloss: "Areus, young son of Acrotatus, whom the Gerusia preferred to his uncle Cleonymus as Spartan king (309 BC)",
+  },
+  {
+    head: "Gerusia",
+    pos: "proper noun",
+    gloss: "the Gerusia, the Spartan council of elders, which decided the succession to the kingship in 309 BC",
+  },
+  {
+    head: "Ephorat",
+    pos: "noun",
+    gloss: "the ephorate, the Spartan board of ephors",
+  },
+  {
+    head: "Ozolier",
+    pos: "proper noun, plural",
+    gloss: "the Ozolian Locrians, the western Locrians on the Gulf of Corinth, whose men of Amphissa were ashamed of the name and called themselves Aetolians",
+  },
+  {
+    head: "Schutzverwandte",
+    pos: "noun, plural",
+    gloss: "protected dependants, the smaller places attached to a league city without full rights",
+  },
+  {
+    head: "Condottiere",
+    pos: "noun",
+    gloss: "condottiere, a leader of mercenaries who sells his services",
+  },
+  {
+    head: "Tripodenstraße",
+    pos: "proper noun",
+    gloss: "the Street of the Tripods at Athens, where the most beautiful boys gathered each day to be seen by Demetrius of Phalerum",
+  },
+  {
+    head: "Gynaikonomen",
+    pos: "noun, plural",
+    gloss: "the gynaikonomoi, ‘guardians of women’, Athenian officials whom Demetrius of Phalerum founded to watch, with the Areopagites, the gatherings in houses at weddings and festivals and to limit the number of guests",
+  },
+  {
+    head: "Nomophylaken",
+    pos: "noun, plural",
+    gloss: "the nomophylakes, ‘guardians of the laws’, the board Demetrius of Phalerum established to see that the magistrates enforced the laws",
+  },
+  {
+    head: "Demochares",
+    pos: "proper noun",
+    gloss: "Demochares, Athenian orator and historian, nephew of Demosthenes, opponent of Demetrius of Phalerum, who nevertheless acknowledged the prosperity of his rule",
+  },
+  {
+    head: "Dialektiker",
+    pos: "noun",
+    gloss: "a dialectician, a master of philosophical argument (Stilpo of Megara)",
+  },
+  {
+    head: "Epicureismus",
+    pos: "noun",
+    gloss: "Epicureanism, the philosophy of Epicurus",
+  },
+  {
+    head: "Courtisane",
+    pos: "noun",
+    gloss: "courtesan, a hetaera of the fashionable world of Athens",
+  },
+  {
+    head: "Buhlerin",
+    pos: "noun",
+    gloss: "paramour, mistress, courtesan",
+  },
+  {
+    head: "lykurgisch",
+    pos: "adjective",
+    gloss: "Lycurgan, of Lycurgus, the Spartan lawgiver",
+  },
+  {
+    head: "marathonisch",
+    pos: "adjective",
+    gloss: "of Marathon, Marathonian",
+  },
+  {
+    head: "Megarer",
+    pos: "noun",
+    gloss: "a Megarian, a citizen of Megara",
+  },
+  {
+    head: "Indifferentismus",
+    pos: "noun",
+    gloss: "indifferentism, indifference to public affairs and to belief",
+  },
+  {
+    head: "Servilismus",
+    pos: "noun",
+    gloss: "servility, slavish submissiveness",
+  },
+  {
+    head: "hinwegraisonniren",
+    pos: "verb",
+    gloss: "to argue away, to explain away by reasoning",
+  },
+  {
+    head: "Denkwürdigkeit",
+    pos: "noun",
+    gloss: "memorable thing, remarkable event; in the plural also memoirs",
+  },
+  {
+    head: "regimentiren",
+    pos: "verb",
+    gloss: "to rule, to govern, to direct",
+  },
+  {
+    head: "ungeändert",
+    pos: "adjective",
+    gloss: "unchanged, unaltered",
+  },
+  {
+    head: "Rüstigkeit",
+    pos: "noun",
+    gloss: "vigour, sprightliness",
+  },
+  {
+    head: "Leichtfertigkeit",
+    pos: "noun",
+    gloss: "frivolity, levity",
+  },
+  {
+    head: "Abspannung",
+    pos: "noun",
+    gloss: "slackness, exhaustion, relaxing of strain",
+  },
+  {
+    head: "Wüstheit",
+    pos: "noun",
+    gloss: "wildness, dissoluteness",
+  },
+  {
+    head: "ausmergeln",
+    pos: "verb",
+    gloss: "to emaciate, to drain of strength",
+  },
+  {
+    head: "gleichviel",
+    pos: "adverb",
+    gloss: "no matter, all the same",
+  },
+  {
+    head: "richtauf",
+    pos: "adverb",
+    gloss: "upright, with head erect",
+  },
+  {
+    head: "herzu",
+    pos: "adverb",
+    gloss: "hither, up to the speaker",
+  },
+  {
+    head: "entadelt",
+    pos: "adjective",
+    gloss: "deprived of nobility, degraded from noble rank",
+  },
+  {
+    head: "Schäferstunde",
+    pos: "noun",
+    gloss: "lovers’ tryst, an hour of dalliance",
+  },
+  {
+    head: "Weigerung",
+    pos: "noun",
+    gloss: "refusal",
+  },
+  {
+    head: "decretiren",
+    pos: "verb",
+    gloss: "to decree, to resolve by decree",
+  },
+  {
+    head: "Sotere",
+    pos: "noun, plural",
+    gloss: "the Saviours (Greek Soteres), the title the Athenians gave Antigonus and Demetrius, with an altar, a priest and golden four-horse chariots beside the statues of Harmodius and Aristogeiton (307 BC)",
+  },
+  {
+    head: "Antigonis",
+    pos: "proper noun",
+    gloss: "Antigonis, one of the two Attic tribes added and named after Antigonus and Demetrius (307 BC)",
+  },
+  {
+    head: "Peplos",
+    pos: "noun",
+    gloss: "the peplos, the sacred robe woven for Athena, into which the images of Antigonus and Demetrius were to be woven (307 BC)",
+  },
+  {
+    head: "Herabsteigenden",
+    pos: "noun",
+    gloss: "the ‘Descender’ (Greek Kataibates), an epithet of Zeus under which an altar was to be dedicated to Demetrius where he first set foot in Athens (307 BC)",
+  },
+  {
+    head: "Demetrion",
+    pos: "proper noun",
+    gloss: "Demetrion, the name decreed for the Attic month Munychion in honour of Demetrius (307 BC)",
+  },
+  {
+    head: "Demetrien",
+    pos: "proper noun, plural",
+    gloss: "the Demetria, the name decreed for the festival of the Dionysia in honour of Demetrius (307 BC)",
+  },
+  {
+    head: "Dromokleides",
+    pos: "proper noun",
+    gloss: "Dromoclides of Sphettus, Athenian who proposed the decree that the Athenians ask the ‘Saviour’ Demetrius how the dedications at Delphi should be sent (307 BC)",
+  },
+  {
+    head: "Miltiades",
+    pos: "proper noun",
+    gloss: "Miltiades, the Athenian general who won Marathon (490 BC); Eurydice, wife of Ophellas and then of Demetrius, belonged to his house",
+  },
+  {
+    head: "Sunion",
+    pos: "proper noun",
+    gloss: "Sunium, the promontory at the southern tip of Attica, where Demetrius left most of his fleet at anchor before steering to the Piraeus (307 BC)",
+  },
+  {
+    head: "Korkyra",
+    pos: "proper noun",
+    gloss: "Corcyra (Corfu), the island city in the Ionian Sea that had held out against Cassander with difficulty (312 BC)",
+  },
+  {
+    head: "Karpasia",
+    pos: "proper noun",
+    gloss: "Carpasia, city on the north-eastern coast of Cyprus, on whose beach Demetrius landed and drew up his ships (306 BC)",
+  },
+  {
+    head: "Urania",
+    pos: "proper noun",
+    gloss: "Urania, Cypriot town taken by Demetrius together with Carpasia (306 BC)",
+  },
+  {
+    head: "Helepolis",
+    pos: "proper noun",
+    gloss: "the helepolis (‘taker of cities’), Demetrius’ colossal siege tower built for the siege of Salamis, 75 feet broad and 150 feet high on four massive wheels (306 BC)",
+  },
+  {
+    head: "Nehmestadt",
+    pos: "noun",
+    gloss: "‘city-taker’, Droysen’s German rendering of Helepolis",
+  },
+  {
+    head: "Poliorkete",
+    pos: "noun",
+    gloss: "Poliorcetes, ‘besieger of cities’, the surname Demetrius won through his siege warfare",
+  },
+  {
+    head: "Heptere",
+    pos: "noun",
+    gloss: "a heptere, a warship with seven files of oarsmen; Demetrius fought from the stern of his at Salamis (306 BC)",
+  },
+  {
+    head: "Siebenruderer",
+    pos: "noun",
+    gloss: "a heptere, a warship with seven files of oarsmen",
+  },
+  {
+    head: "Sechsruderer",
+    pos: "noun",
+    gloss: "a hexere, a warship with six files of oarsmen",
+  },
+  {
+    head: "Armada",
+    pos: "noun",
+    gloss: "armada, a great war fleet",
+  },
+  {
+    head: "Hegesippos",
+    pos: "proper noun",
+    gloss: "Hegesippus of Halicarnassus, one of Demetrius’ captains, commanding on the right wing at Salamis (306 BC)",
+  },
+  {
+    head: "Pleistias",
+    pos: "proper noun",
+    gloss: "Pleistias of Cos, chief pilot of Demetrius’ fleet, commanding on the right wing at Salamis (306 BC)",
+  },
+  {
+    head: "Neon",
+    pos: "proper noun",
+    gloss: "Neon, officer of Demetrius, who with Burichus was ordered to pursue the enemy and rescue the swimmers after the battle of Salamis (306 BC)",
+  },
+  {
+    head: "Burichos",
+    pos: "proper noun",
+    gloss: "Burichus, officer of Demetrius, who with Neon pursued the enemy after the battle of Salamis (306 BC)",
+  },
+  {
+    head: "Menoitios",
+    pos: "proper noun",
+    gloss: "Menoetius, the nauarch of Menelaus, who sailed out of Salamis harbour with 60 ships during the battle (306 BC)",
+  },
+  {
+    head: "Leontiskos",
+    pos: "proper noun",
+    gloss: "Leontiscus, son of Ptolemy, taken prisoner at Salamis and sent back by Demetrius without ransom (306 BC)",
+  },
+  {
+    head: "Panoplie",
+    pos: "noun",
+    gloss: "panoply, a full suit of armour; Demetrius sent 1200 to the Athenians as a present after Salamis (306 BC)",
+  },
+  {
+    head: "erfechten",
+    pos: "verb",
+    gloss: "to win by fighting, to gain in battle",
+  },
+  {
+    head: "Hochherzigkeit",
+    pos: "noun",
+    gloss: "magnanimity, generosity",
+  },
+  {
+    head: "treulich",
+    pos: "adverb",
+    gloss: "faithfully, loyally",
+  },
+  {
+    head: "Siebziger",
+    pos: "noun",
+    gloss: "a man in his seventies; the seventies of life",
+  },
+  {
+    head: "kassandrisch",
+    pos: "adjective",
+    gloss: "Cassandrian, of Cassander",
+  },
+  // Droysen, Geschichte der Diadochen, Book Three, chapter 4: the year of the kings and the siege of Rhodes (306–302 BC)
+  {
+    head: "Adria",
+    pos: "proper noun",
+    gloss: "the Adriatic Sea, which Corcyra commanded, with Hellas and Italy",
+  },
+  {
+    head: "Akrokeraunen",
+    pos: "proper noun",
+    gloss: "the Acroceraunian mountains, the rocky range on the coast of Epirus above the Ionian Sea; the Greek anti-Macedonian movement of 306–305 BC reached as far as Apollonia beyond them",
+  },
+  {
+    head: "Akropolis",
+    pos: "proper noun",
+    gloss: "the Acropolis, the citadel of a Greek city; at Athens the sacred rock with the Parthenon, where Demetrius took up his quarters (304 BC)",
+  },
+  {
+    head: "Alexanderreich",
+    pos: "noun",
+    gloss: "Alexander’s empire, the whole realm he conquered, which the Diadochi held and divided after his death",
+  },
+  {
+    head: "Alkimos",
+    pos: "proper noun",
+    gloss: "Alcimus of Epirus, gigantic officer of Demetrius, who led the picked storming party against the breach in the wall of Rhodes and fell there (304 BC)",
+  },
+  {
+    head: "Ameinias",
+    pos: "proper noun",
+    gloss: "Ameinias, Rhodian strategus, who fell during the siege of Rhodes (304 BC)",
+  },
+  {
+    head: "Ammon",
+    pos: "proper noun",
+    gloss: "Ammon, the Egyptian god Amun, whose oracle in the oasis of Siwah the Rhodians consulted whether they might worship King Ptolemy as a god (304 BC)",
+  },
+  {
+    head: "Anbringung",
+    pos: "noun",
+    gloss: "fitting, setting up, installation (of the battering-rams under the sheds)",
+  },
+  {
+    head: "Anerkenntniß",
+    pos: "noun",
+    gloss: "acknowledgement, formal recognition",
+  },
+  {
+    head: "Antikleides",
+    pos: "proper noun",
+    gloss: "Anticleides, Athenian, father of the Sophocles who proposed the law against the philosophical schools (306 BC)",
+  },
+  {
+    head: "Archipirat",
+    pos: "noun",
+    gloss: "arch-pirate, chief of the privateers; Droysen so names Timocles, the Rhodian privateer captain",
+  },
+  {
+    head: "Armateur",
+    pos: "noun",
+    gloss: "armateur, ship-owner who fits out ships (French armateur); here the Rhodian shipowners who built ships for Antigonus",
+  },
+  {
+    head: "Armenien",
+    pos: "proper noun",
+    gloss: "Armenia, the mountain country north of Mesopotamia, held in 316 BC by the old Orontes (perhaps the Ardoates of Diodorus) and later in the sphere of Seleucus",
+  },
+  {
+    head: "Athenagoras",
+    pos: "proper noun",
+    gloss: "Athenagoras of Miletus, commander of the Egyptian auxiliaries at a Rhodian post, who pretended to betray it to Demetrius, disclosed the plot to the Rhodians and was rewarded with a wreath and five talents (304 BC)",
+  },
+  {
+    head: "Ausbesserung",
+    pos: "noun",
+    gloss: "repair, mending",
+  },
+  {
+    head: "Beschirmung",
+    pos: "noun",
+    gloss: "protection, defence",
+  },
+  {
+    head: "Brenta",
+    pos: "proper noun",
+    gloss: "the Brenta, river of Venetia flowing into the Adriatic; Cleonymus is said to have raided the rich lands at its mouth and to have failed utterly (302 BC)",
+  },
+  {
+    head: "Bura",
+    pos: "proper noun",
+    gloss: "Bura, Achaean city taken by storm by Demetrius and declared free (303 BC)",
+  },
+  {
+    head: "Campanien",
+    pos: "proper noun",
+    gloss: "Campania, the coastal plain of Italy round Capua and Naples, over which Rome had extended its conquests by about 306 BC",
+  },
+  {
+    head: "dekretiren",
+    pos: "verb",
+    gloss: "to decree, to enact by decree (the Athenians decreed statues and honours to the kings)",
+  },
+  {
+    head: "Deltaland",
+    pos: "proper noun",
+    gloss: "the Delta country, the land of the Nile Delta between the river’s branches, where Ptolemy concentrated his troops against Antigonus’ invasion (306 BC)",
+  },
+  {
+    head: "Demokles",
+    pos: "proper noun",
+    gloss: "Democles, ‘the Fair’, Athenian youth who leapt into a vessel of boiling water rather than yield to Demetrius’ lust",
+  },
+  {
+    head: "Demophilos",
+    pos: "proper noun",
+    gloss: "Demophilus, Rhodian captain of the three guard-ships that raided towards Carpathos during the siege of Rhodes (305 BC)",
+  },
+  {
+    head: "Ebnung",
+    pos: "noun",
+    gloss: "levelling, grading (of the ground for Demetrius’ siege engines)",
+  },
+  {
+    head: "Elephantarch",
+    pos: "noun",
+    gloss: "elephantarch, ‘commander of the elephants’, the title with which Demetrius mocked Seleucus at Corinth (303 BC)",
+  },
+  {
+    head: "Ephor",
+    pos: "noun",
+    gloss: "ephor, one of the five annually elected magistrates of Sparta who controlled the kings",
+  },
+  {
+    head: "ertrotzen",
+    pos: "verb",
+    gloss: "to wring from by defiance, to obtain by sheer obstinacy",
+  },
+  {
+    head: "Escadre",
+    pos: "noun",
+    gloss: "squadron of warships (French escadre, now Eskader)",
+  },
+  {
+    head: "Euthydemos",
+    pos: "proper noun",
+    gloss: "Euthydemus, father of the Athenian Stratocles",
+  },
+  {
+    head: "Exekestos",
+    pos: "proper noun",
+    gloss: "Execestus, Rhodian nauarch, wounded and taken with his ship in the first sea fight of the siege (305 BC)",
+  },
+  {
+    head: "Großsprecher",
+    pos: "noun",
+    gloss: "braggart, boaster",
+  },
+  {
+    head: "Hyria",
+    pos: "proper noun",
+    gloss: "Hyria, town in the Salentine country on which Cleonymus threw himself, driven out by the Romans (302 BC)",
+  },
+  {
+    head: "III.",
+    pos: "numeral",
+    gloss: "the Roman numeral three: an ordinal after a name (Mithradat III., Mithradates the Third), or a book or volume number in a citation",
+  },
+  {
+    head: "Karpathos",
+    pos: "proper noun",
+    gloss: "Carpathos, island between Crete and Rhodes, towards which the Rhodian guard-ships raided (305 BC)",
+  },
+  {
+    head: "Kasios",
+    pos: "proper noun",
+    gloss: "Casius, the coastal sand ridge east of Pelusium on the Egyptian coast, with the sanctuary of Zeus Casius; Demetrius’ storm-driven ships reached its dunes (306 BC)",
+  },
+  {
+    head: "Kleainetos",
+    pos: "proper noun",
+    gloss: "Cleaenetus, Athenian boy whom Demetrius courted, son of Cleomedes; he asked as his reward the remission of his father’s fine of fifty talents",
+  },
+  {
+    head: "Kleomedes",
+    pos: "proper noun",
+    gloss: "Cleomedes, Athenian, father of the boy Cleaenetus, under a fine of fifty talents to the state",
+  },
+  {
+    head: "Knidier",
+    pos: "proper noun",
+    gloss: "Cnidians, the people of Cnidus in Caria, whose envoys begged Demetrius to spare Rhodes (304 BC)",
+  },
+  {
+    head: "Knossos",
+    pos: "proper noun",
+    gloss: "Cnossus, the Cretan city, which sent 150 men to help the besieged Rhodians (304 BC)",
+  },
+  {
+    head: "lakinisch",
+    pos: "adjective",
+    gloss: "Lacinian, of Cape Lacinium (Lakinion) near Croton in southern Italy, beyond which the Romans had bound themselves by treaty not to sail",
+  },
+  {
+    head: "Launenhaftigkeit",
+    pos: "noun",
+    gloss: "capriciousness, moodiness",
+  },
+  {
+    head: "Leaina",
+    pos: "proper noun",
+    gloss: "Leaena, Athenian courtesan, one of Demetrius’ mistresses beside the flute-girl Lamia",
+  },
+  {
+    head: "Lechaion",
+    pos: "proper noun",
+    gloss: "Lechaeum, the harbour of Corinth on the Gulf of Corinth, where Demetrius staged a feint attack by night (303 BC)",
+  },
+  {
+    head: "Liberalität",
+    pos: "noun",
+    gloss: "liberality, generosity; liberal-mindedness",
+  },
+  {
+    head: "Loryma",
+    pos: "proper noun",
+    gloss: "Loryma, harbour on the Carian mainland opposite Rhodes, from which Demetrius sailed against the island (305 BC)",
+  },
+  {
+    head: "Lustdirne",
+    pos: "noun",
+    gloss: "courtesan, harlot",
+  },
+  {
+    head: "Lückenhaftigkeit",
+    pos: "noun",
+    gloss: "incompleteness, gappiness (of the sources)",
+  },
+  {
+    head: "Mantias",
+    pos: "proper noun",
+    gloss: "Mantias, officer of Demetrius who with the Epirote Alcimus led the picked storming party against the Rhodian breach and was taken prisoner (304 BC)",
+  },
+  {
+    head: "Medimnos",
+    pos: "noun",
+    gloss: "medimnus (plural medimni), Attic dry measure of about 52 litres, used for grain",
+  },
+  {
+    head: "Menedemos",
+    pos: "proper noun",
+    gloss: "Menedemus, Rhodian captain whose three ships raided Patara in Lycia during the siege (305 BC)",
+  },
+  {
+    head: "messenisch",
+    pos: "adjective",
+    gloss: "Messenian, of Messenia in the south-west Peloponnese",
+  },
+  {
+    head: "Metapontiner",
+    pos: "proper noun",
+    gloss: "the Metapontines, citizens of Metapontum, the Greek city of southern Italy whose territory Cleonymus had the Lucanians invade and which he then seized (302 BC)",
+  },
+  {
+    head: "Nesiarch",
+    pos: "noun",
+    gloss: "nesiarch, ‘ruler of the islands’, the title with which Demetrius mocked Agathocles of Syracuse at Corinth (303 BC)",
+  },
+  {
+    head: "Opisthodom",
+    pos: "noun",
+    gloss: "opisthodomus, the rear chamber of a Greek temple; at the Parthenon the room behind the cella, which the Athenians gave Demetrius as his dwelling (304 BC)",
+  },
+  {
+    head: "Palästra",
+    pos: "noun",
+    gloss: "palaestra, Greek wrestling-school, place for gymnastic exercise",
+  },
+  {
+    head: "Parthenon",
+    pos: "proper noun",
+    gloss: "the Parthenon, temple of Athena Parthenos on the Acropolis of Athens, whose opisthodomus the Athenians gave Demetrius to live in (304 BC)",
+  },
+  {
+    head: "Parthenos",
+    pos: "proper noun",
+    gloss: "Parthenos, ‘the Maiden’, Athena as the virgin goddess of the Parthenon, in whose temple Demetrius took up his quarters and lived riotously (304 BC)",
+  },
+  {
+    head: "Patara",
+    pos: "proper noun",
+    gloss: "Patara, harbour town of Lycia, where Rhodian ships burned an enemy vessel at anchor (305 BC)",
+  },
+  {
+    head: "Pellener",
+    pos: "proper noun",
+    gloss: "Pellene, Achaean city; the Pellene Gate of Sicyon, the gate towards Pellene, which Demetrius’ mercenaries stormed (303 BC)",
+  },
+  {
+    head: "penteterisch",
+    pos: "adjective",
+    gloss: "pentaeteric, recurring every fifth year by Greek inclusive reckoning; of the festival of Hera at Argos",
+  },
+  {
+    head: "phagnetisch",
+    pos: "adjective",
+    gloss: "Phagnetic, of the Phagnetic mouth of the Nile (the present Damietta mouth), where Demetrius’ landing failed (306 BC)",
+  },
+  {
+    head: "philippisch",
+    pos: "adjective",
+    gloss: "Philippic, of Philip II; the Philippic foundations are those of Philip’s League of Corinth, which Demetrius renewed (303 BC)",
+  },
+  {
+    head: "postiren",
+    pos: "verb",
+    gloss: "to post, to station (troops, guards, engines)",
+  },
+  {
+    head: "Prytane",
+    pos: "noun",
+    gloss: "prytanis (plural Prytanen), presiding magistrate of a Greek city; at Rhodes the officials who announced the danger to the harbour",
+  },
+  {
+    head: "Pythodoros",
+    pos: "proper noun",
+    gloss: "Pythodorus, the Athenian daduch (torch-bearer of the Eleusinian mysteries), who alone dared to object to Demetrius’ demand for immediate initiation",
+  },
+  {
+    head: "Raphia",
+    pos: "proper noun",
+    gloss: "Raphia, coastal town of southern Palestine, where ships of Demetrius’ fleet were driven ashore in the storm (306 BC)",
+  },
+  {
+    head: "Rhion",
+    pos: "proper noun",
+    gloss: "Rhium, the promontory at the narrow entrance of the Gulf of Corinth, which Demetrius’ fleet passed before the attack on Sicyon (303 BC)",
+  },
+  {
+    head: "Rom",
+    pos: "proper noun",
+    gloss: "Rome, the city on the Tiber, which about 306 BC had a commercial treaty with Rhodes and a treaty with Tarentum limiting its ships’ voyages beyond the Lacinian promontory",
+  },
+  {
+    head: "Salentiner",
+    pos: "proper noun",
+    gloss: "the Salentines, Messapian people of the south-eastern heel of Italy; the Salentine country, where Cleonymus landed (302 BC)",
+  },
+  {
+    head: "servil",
+    pos: "adjective",
+    gloss: "servile, obsequious; Droysen’s ‘Servile’ are the Athenian party of flatterers of the kings",
+  },
+  {
+    head: "sirbonitisch",
+    pos: "adjective",
+    gloss: "of Lake Sirbonis, the Serbonian lagoon between Pelusium and Mount Casius on the Egyptian coast, whose bog-like shores endangered passing armies",
+  },
+  {
+    head: "Sisypheion",
+    pos: "proper noun",
+    gloss: "the Sisypheum, stronghold at Corinth beside the Acrocorinth, where the Macedonian garrison fled and which Demetrius stormed (303 BC)",
+  },
+  {
+    head: "Staatsweg",
+    pos: "noun",
+    gloss: "state way; von Staatswegen, by the state, officially, at the state’s expense",
+  },
+  {
+    head: "Strombichos",
+    pos: "proper noun",
+    gloss: "Strombichus, commander of Polysperchon’s garrison at Aegium in Achaea, who insulted Demetrius from the wall and was crucified with eighty men when the city fell (303 BC)",
+  },
+  {
+    head: "Tetrere",
+    pos: "noun",
+    gloss: "a tetreres, a quadrireme, warship with four files of oarsmen",
+  },
+  {
+    head: "Timokles",
+    pos: "proper noun",
+    gloss: "Timocles, Rhodian arch-pirate whose privateers captured corn ships bound for Demetrius’ camp (305 BC)",
+  },
+  {
+    head: "Timosthenes",
+    pos: "proper noun",
+    gloss: "Timosthenes of Carystus, honoured in an Attic decree of 306 BC, which shows Cassander already in the field against Athens and Carystus in Euboea helping the Athenians",
+  },
+  // Droysen, Geschichte der Diadochen, Book Three, chapter 5: Ipsus and the partition of the empire (302–301 BC)
+  {
+    head: "Adramyttion",
+    pos: "proper noun",
+    gloss: "Adramyttium, Aeolian port on the Gulf of Adramyttium opposite Lesbos, taken in passing by Prepelaus (302 BC)",
+  },
+  {
+    head: "Antron",
+    pos: "proper noun",
+    gloss: "Antron, Thessalian coastal town on the road from the Gulf of Pagasae into the interior, taken by Demetrius (302 BC)",
+  },
+  {
+    head: "Appian",
+    pos: "proper noun",
+    gloss: "Appian of Alexandria (2nd century AD), Roman historian, whose Syrian history gives the share of Seleucus after Ipsus",
+  },
+  {
+    head: "Ardoates",
+    pos: "proper noun",
+    gloss: "Ardoates, king of Armenia in Diodorus, whom Droysen thinks may be the old Orontes of 316 BC and Gaugamela; he helped the younger Ariarathes back to Cappadocia",
+  },
+  {
+    head: "Dorylaion",
+    pos: "proper noun",
+    gloss: "Dorylaeum, town of north-western Phrygia on the Tymbris, near the foothills of the Mysian Olympus, to which Lysimachus withdrew his army (301 BC)",
+  },
+  {
+    head: "Ephesier",
+    pos: "proper noun",
+    gloss: "the Ephesians, citizens of Ephesus, whom Demetrius left their property after taking the city (302 BC)",
+  },
+  {
+    head: "Erwerbung",
+    pos: "noun",
+    gloss: "acquisition (plural Erwerbungen, the lands acquired)",
+  },
+  {
+    head: "Hesudros",
+    pos: "proper noun",
+    gloss: "the Hesudrus (Sutlej), the easternmost river of the Punjab, over which Sandrocottus is thought to have extended his rule",
+  },
+  {
+    head: "Javane",
+    pos: "proper noun",
+    gloss: "Yavana, Indian name of the Greeks (Ionians), in Indian sources the Macedonians; the Yavanas helped Sandrocottus win his realm",
+  },
+  {
+    head: "kalchedonisch",
+    pos: "adjective",
+    gloss: "of Chalcedon, the Greek city on the Asiatic shore of the Bosporus; the Chalcedonian sanctuary of Zeus, the main harbour for Pontic shipping, was where Demetrius built an entrenched camp (302 BC)",
+  },
+  {
+    head: "Karine",
+    pos: "proper noun",
+    gloss: "Carine, city held with Cius and the stronghold of Cimiata by the old Mithradates (302 BC)",
+  },
+  {
+    head: "Kataonien",
+    pos: "proper noun",
+    gloss: "Cataonia, the country at the foot of the Taurus east of Cappadocia, joined by Ariarathes to Cappadocia, to which it belongs by language and population",
+  },
+  {
+    head: "Keltenland",
+    pos: "proper noun",
+    gloss: "the land of the Celts, in the old Greek view the far west",
+  },
+  {
+    head: "Kimiata",
+    pos: "proper noun",
+    gloss: "Cimiata, stronghold on the Olgassys, held by the old Mithradates (302 BC)",
+  },
+  {
+    head: "Kolophon",
+    pos: "proper noun",
+    gloss: "Colophon, Ionian city between Teos and Ephesus, which submitted to Prepelaus (302 BC)",
+  },
+  {
+    head: "landsässig",
+    pos: "adjective",
+    gloss: "resident in a land and subject to its territorial lord (Landsasse), not free",
+  },
+  {
+    head: "Kremaste",
+    pos: "proper noun",
+    gloss: "Larissa Cremaste, the Thessalian town in Phthiotis, which Demetrius took without a fight and declared free (302 BC)",
+  },
+  {
+    head: "Krischna",
+    pos: "proper noun",
+    gloss: "Krishna, Indian divine hero, from whose line King Nanda was said to descend on his father’s side",
+  },
+  {
+    head: "Larissa",
+    pos: "proper noun",
+    gloss: "Larissa, the chief city of Thessaly, home of Thorax; also Larissa Cremaste in Phthiotis, taken by Demetrius (302 BC)",
+  },
+  {
+    head: "Lykaonien",
+    pos: "proper noun",
+    gloss: "Lycaonia, the high plateau of central Asia Minor north of the Taurus, whose mountain peoples rose for Lysimachus in 302 BC and were brought back to order by Antigonus",
+  },
+  {
+    head: "Megasthenes",
+    pos: "proper noun",
+    gloss: "Megasthenes, Greek envoy and historian of India, who lived at the court of the satrap Sibyrtius of Arachosia and several times went for Seleucus to Sandrocottus",
+  },
+  {
+    head: "Mithradates",
+    pos: "proper noun",
+    gloss: "Mithradates: in Droysen’s numbering Mithradates II, the old dynast of Cius, who lived at Antigonus’ court, fled on Demetrius’ warning, held Cius, Carine and Cimiata, went over to Lysimachus and was put to death in his eighty-fourth year (302 BC); and his son Mithradates III, the Founder (Ktistes) of the kingdom of Pontus, who took the royal title and won much of Cappadocia and Paphlagonia, and whose dominion on both sides of the Halys Seleucus and Lysimachus confirmed",
+  },
+  {
+    head: "Mohammedanismus",
+    pos: "noun",
+    gloss: "Mohammedanism, older German name for Islam",
+  },
+  {
+    head: "Mysien",
+    pos: "proper noun",
+    gloss: "Mysia, the north-western region of Asia Minor between the Hellespont and Bithynia, where the dynast Mithradates held western possessions",
+  },
+  {
+    head: "Nanda",
+    pos: "proper noun",
+    gloss: "Nanda, king of the Prasii at Palibothra on the Ganges, of low birth on his mother’s side and descended from Krishna’s line on his father’s, whom Alexander heard of in India",
+  },
+  {
+    head: "Olgassys",
+    pos: "proper noun",
+    gloss: "the Olgassys, mountain of Paphlagonia, on which the stronghold of Cimiata lay",
+  },
+  {
+    head: "Palibothra",
+    pos: "proper noun",
+    gloss: "Palibothra (Pataliputra), residence of the kings of the Prasii on the Ganges, ruled by Nanda and later by Sandrocottus",
+  },
+  {
+    head: "Parion",
+    pos: "proper noun",
+    gloss: "Parium, Greek city on the Hellespont, which submitted to Lysimachus and was declared free (302 BC), then was occupied by Demetrius",
+  },
+  {
+    head: "Paryadres",
+    pos: "proper noun",
+    gloss: "the Paryadres, mountain range in the north-east of Asia Minor, one bound of the land between the Paryadres, the Taurus and the Euphrates left to Ariarathes’ dynasty",
+  },
+  {
+    head: "Pheraier",
+    pos: "proper noun",
+    gloss: "the Pheraeans, citizens of Pherae in Thessaly, who called Demetrius to their city (302 BC)",
+  },
+  {
+    head: "Pontosmündung",
+    pos: "proper noun",
+    gloss: "the mouth of the Pontus, the Bosporus entrance to the Black Sea, where Demetrius left a garrison of 3000 men and 30 warships at the Chalcedonian sanctuary of Zeus (302 BC)",
+  },
+  {
+    head: "Prasierland",
+    pos: "proper noun",
+    gloss: "the land of the Prasii in the Ganges valley, with its capital Palibothra, the kingdom of Nanda and later of Sandrocottus",
+  },
+  {
+    head: "Pteleon",
+    pos: "proper noun",
+    gloss: "Pteleum, Thessalian coastal town on the road from the Gulf of Pagasae, taken by Demetrius with Antron (302 BC)",
+  },
+  {
+    head: "salonisch",
+    pos: "adjective",
+    gloss: "Salonian, of the Salonian plain (Salonia), the fine pasture plateau of inland Bithynia above Tieion, where Lysimachus’ army wintered (302/1 BC)",
+  },
+  {
+    head: "Samaria",
+    pos: "proper noun",
+    gloss: "Samaria, city of central Palestine, one of the strong places of Coele-Syria in which Ptolemy left garrisons (302 BC)",
+  },
+  {
+    head: "Sandrakottos",
+    pos: "proper noun",
+    gloss: "Sandrocottus (Chandragupta), founder of the Mauryan empire, who with Indian and Yavana help won the Prasian realm after Nanda’s death, then made friendship and marriage alliance with Seleucus",
+  },
+  {
+    head: "Schuldigkeit",
+    pos: "noun",
+    gloss: "duty, what one owes",
+  },
+  {
+    head: "seitab",
+    pos: "adverb",
+    gloss: "aside, apart",
+  },
+  {
+    head: "Seleukis",
+    pos: "proper noun",
+    gloss: "Seleucis, in Appian the part of Cappadocia that fell to Seleucus, perhaps the same as Cataonia (Droysen: no clear statement exists)",
+  },
+  {
+    head: "Sichelwagen",
+    pos: "noun",
+    gloss: "scythed chariot, war chariot with blades on the wheels, as used in the interior of Asia",
+  },
+  {
+    head: "Skythenland",
+    pos: "proper noun",
+    gloss: "the land of the Scythians, the northern steppe beyond the Black Sea",
+  },
+  {
+    head: "Sporade",
+    pos: "proper noun",
+    gloss: "the Sporades, Aegean island group, where Demetrius sailed to unite with his fleet (301 BC)",
+  },
+  {
+    head: "Synnada",
+    pos: "proper noun",
+    gloss: "Synnada, city in the north of Phrygia, held by Antigonus’ strategus Docimus and besieged by Lysimachus (302 BC)",
+  },
+  {
+    head: "Tattasee",
+    pos: "proper noun",
+    gloss: "Lake Tatta, the great salt lake of central Asia Minor, marking about the middle of Phrygia and the possible boundary of Seleucus’ realm",
+  },
+  {
+    head: "Thorax",
+    pos: "proper noun",
+    gloss: "Thorax of Larissa in Thessaly, who alone stayed by the corpse of Antigonus at Ipsus (301 BC)",
+  },
+  {
+    head: "Tschandragypta",
+    pos: "proper noun",
+    gloss: "Chandragupta, Indian name of Sandrocottus, sent by Nanda, as his son or one of his captains, to Alexander’s camp on the Hyphasis",
+  },
+  {
+    head: "Tymbris",
+    pos: "proper noun",
+    gloss: "the Tymbris, rushing river of north-western Phrygia near Dorylaeum, behind which Lysimachus encamped (301 BC)",
+  },
+  {
+    head: "Untüchtigkeit",
+    pos: "noun",
+    gloss: "unfitness, incompetence",
+  },
+  {
+    head: "Verschwägerung",
+    pos: "noun",
+    gloss: "affinity by marriage, relationship by marriage",
+  },
+  {
+    head: "Zertrümmerung",
+    pos: "noun",
+    gloss: "shattering, smashing, break-up",
+  },
+  {
+    head: "Zweiruderer",
+    pos: "noun",
+    gloss: "a bireme, galley with two banks of oars",
+  },
+  {
+    head: "Überredung",
+    pos: "noun",
+    gloss: "persuasion",
   },
 ];

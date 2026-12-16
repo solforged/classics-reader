@@ -161,7 +161,9 @@ Babylon, the Lamian War, Perdiccas' regency to his death in Egypt, and Antipater
 death. Book Two (pp. 179–324): Polysperchon's regency, from Eumenes' escape from Nora and the struggle for Athens to
 Olympias' death and Cassander's mastery of Macedonia, and Eumenes' war against Antigonus in the east, from his march
 from Phoenicia through the battles of Paraetacene and Gabiene to his betrayal and death and Antigonus' distribution of
-the satrapies.
+the satrapies. From the second half-volume, Book Three (pp. 1–229): the war of the coalition against Antigonus to the
+peace of 311, the murders of the young king Alexander and of Heracles, Demetrius' liberation of Athens and the war in
+Cyprus, the year of the kings and the siege of Rhodes, and the battle of Ipsus and the partition of the empire.
 
 The pages were made as those of Theil 1 were: each was transcribed from its image, starting from Tesseract 5
 (`frak2021`) on this copy, with Tesseract on the University of Michigan copy
@@ -172,17 +174,21 @@ image, and the reprint, folded to modern spelling, has no passage the transcript
 
 In the first half-volume page *p* is leaf *p* + 10 of this copy (from p. 3) and *p* + 9 of the Michigan copy (*p* + 8
 from p. 181: that copy lacks the blank p. 180). Book One's title page (p. 1) is leaf 12 of this copy; p. 2 is blank and
-was not scanned. Book Two's title page (p. 179) is leaf 189; p. 180 is blank.
+was not scanned. Book Two's title page (p. 179) is leaf 189; p. 180 is blank. In the second half-volume page *p* is
+leaf *p* + 339 of this copy and *p* + 337 of the Michigan copy (from p. 3). Book Three's title page (p. 1) is leaf 341
+of this copy and leaf 339 of the Michigan copy; p. 2 is blank and was not scanned, and p. 230 is blank.
 
 Left out, as in Theil 1: the title pages and table of contents, running heads (which carry the year and Olympiad on odd
-pages), page numbers and signatures, and the footnote markers in the German. The title pages of Books One and Two
-(pp. 1, 179) are given as headings. A chapter opens with its title, the years it covers (*323 — 322.*) and its summary,
-each given as a heading. The summary of Book Two, chapter 2 names the two battles of the text (*Paraitakene* and
-*Gabiene* in the running heads) *Gabiene* and *Gadamarga*; it is given as printed. Two notes have no marker of their
-own in print. On p. 15 note 3, on Perdikkas' character and descent, is printed without a marker in both copies; it is
-attached at *Persönlichkeit*. On p. 36 the marker ³ is printed twice (after *eingesetzt hatte* and after *Phalangen*)
-for one note on the Argyraspids; it is attached at *Phalangen*. On pp. 73, 74, 162, 287 and 323 the page's only note
-is printed ¹) but its marker in the text ³), ²), ²), ³) and ⁴); all are taken as ¹.
+pages), page numbers and signatures, and the footnote markers in the German. The title pages of Books One, Two and
+Three (II.1 pp. 1, 179; II.2 p. 1) are given as headings. A chapter opens with its title, the years it covers
+(*323 — 322.*) and its summary, each given as a heading. The summary of Book Two, chapter 2 names the two battles of the
+text (*Paraitakene* and *Gabiene* in the running heads) *Gabiene* and *Gadamarga*; it is given as printed. Three notes
+have no marker of their own in print. On p. 15 note 3, on Perdikkas' character and descent, is printed without a marker
+in both copies; it is attached at *Persönlichkeit*. On II.2 p. 182 note 1 (*Plut. Demetr. 24*), on Demetrios in the
+Parthenon, is printed without a marker in both copies; it is attached at the quotation *„seiner ältesten Schwester“*.
+On p. 36 the marker ³ is printed twice (after *eingesetzt hatte* and after *Phalangen*) for one note on the
+Argyraspids; it is attached at *Phalangen*. On pp. 73, 74, 162, 287 and 323 the page's only note is printed ¹) but its
+marker in the text ³), ²), ²), ³) and ⁴); all are taken as ¹.
 
 The Hebrew of two coin legends (pp. 7, 28: אלכסנדר, ברס, אריורת) is given in Hebrew letters as printed.
 
@@ -242,3 +248,30 @@ Misprints corrected in Theil 2:
 | II.1 297 | *festge-geschlossen* | *festgeschlossen* |
 | II.1 323 n. 1 | *Thebauern* | *Thebanern* |
 | II.1 324 | *fibriren* | *vibriren* |
+| II.2 6 n. 1 | *bemerkenswerth, das Antigonos* | *daß* |
+| II.2 12 n. 2 | *ἐπιμηλητὴς* | *ἐπιμελητὴς* |
+| II.2 18 n. 1 | *I. C. A. II* | *C. I. A. II* |
+| II.2 23 n. 2 | *köunte* | *könnte* |
+| II.2 28 | *Lysimachus* | *Lysimachos* |
+| II.2 45 n. 1 | *Balylon* | *Babylon* |
+| II.2 63 n. 1 | *πσοσήκουσαν* | *προσήκουσαν* |
+| II.2 72 n. 1 | *παραδίδοναι* | *παραδιδόναι* |
+| II.2 77 n. 1 (p. 78) | *Λακώνωον* | *Λακώνων* |
+| II.2 83 n. 1 | *δωρεαι* | *δωρεαί* |
+| II.2 89 | *glücklich enkam er* | *entkam* |
+| II.2 90 | *eine trefflichen Ausweg* | *einen* |
+| II.2 90 n. 1 | *νάους* | *ναούς* |
+| II.2 103 n. 1 | *κοινονουσῶν* | *κοινωνουσῶν* |
+| II.2 110 n. 3 (p. 111) | *τῇ πατίρδι* | *πατρίδι* |
+| II.2 113 n. 1 | *die zu zu ihm kamen* | *die zu ihm kamen* |
+| II.2 117 n. 1 | *ει᾿θὺ* | *εὐθὺ* |
+| II.2 117 n. 3 | *Pilosoph* | *Philosoph* |
+| II.2 125 | *Menalaos* | *Menelaos* |
+| II.2 137 n. 1 | *ἔφ’ ὅτῳ* | *ἐφ’* |
+| II.2 146 n. 2 | *δεὶν* | *δεῖν* |
+| II.2 151 | *Dankofer* | *Dankopfer* |
+| II.2 161 n. 1 | *Diog. XX. 87* | *Diod.* |
+| II.2 162 | *Boote der Belagerer. an das Hafenbollwerk* | *Belagerer an* |
+| II.2 164 | *dbedeckte* | *bedeckte* |
+| II.2 168 | *Demetrius* | *Demetrios* |
+| II.2 183 | *Stratotles* | *Stratokles* |
