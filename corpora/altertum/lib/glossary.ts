@@ -914,7 +914,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Hirschfeld",
     pos: "proper noun",
-    gloss: "Otto Hirschfeld (1843–1922), epigraphist and historian of Roman imperial administration",
+    gloss: "Otto Hirschfeld (1843–1922), epigraphist and historian of Roman imperial administration; in Droysen’s Beilage Gustav Hirschfeld (1847–1895), archaeologist and epigraphist, who published the inscriptions of Ilium in the Archäologische Zeitung (1875)",
   },
   {
     head: "Pernice",
@@ -2646,7 +2646,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Xenophon",
     pos: "proper noun",
-    gloss: "Xenophon of Ephesus, author of the Ephesian Stories; also the Athenian historian",
+    gloss: "Xenophon of Ephesus, author of the Ephesian Stories; also the Athenian historian; in Droysen’s Beilage the Athenian archon Xenophon (probably between 271 and 261 BC), in whose year Phaedrus was elected strategus over the hoplites",
   },
   {
     head: "Klitophon",
@@ -4773,7 +4773,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Apollodoros",
     pos: "proper noun",
-    gloss: "Apollodorus, whose Library is the standard handbook of Greek myth; in Droysen’s Book Four Apollodorus of Cassandrea, who in the Celtic distress took unlimited power in the city, feigned hatred of tyrants, drove out Lachares and became a bloodthirsty tyrant with Celtic mercenaries; read by context",
+    gloss: "Apollodorus, whose Library is the standard handbook of Greek myth; in Droysen’s Book Four Apollodorus of Cassandrea, who in the Celtic distress took unlimited power in the city, feigned hatred of tyrants, drove out Lachares and became a bloodthirsty tyrant with Celtic mercenaries; in Droysen’s Beilage Apollodorus, tyrant of Eresus, brother of Hermon and Heraeus, whose family are the Apollodoreans, and the Apollodorus whose verses Gellius quotes for Menander’s dates; read by context",
   },
   {
     head: "Hesychios",
@@ -4958,12 +4958,12 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Ol",
     pos: "abbreviation",
-    gloss: "Olympische Oden, Pindar’s Olympian Odes",
+    gloss: "Olympische Oden, Pindar’s Olympian Odes; in Droysen’s Beilage Olympias, ‘Olympiad’: Ol. 121. 1 is the first year of the 121st Olympiad (296/5 BC)",
   },
   {
     head: "Ol.",
     pos: "abbreviation",
-    gloss: "Olympische Oden, Pindar’s Olympian Odes",
+    gloss: "Olympische Oden, Pindar’s Olympian Odes; in Droysen’s Beilage Olympias, ‘Olympiad’: Ol. 121. 1 is the first year of the 121st Olympiad (296/5 BC)",
   },
   {
     head: "Paus",
@@ -9376,7 +9376,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "i.",
     pos: "abbreviation",
-    gloss: "abbreviation: ‘d. i.’ = das ist, ‘that is’; ‘i. e.’ = id est",
+    gloss: "abbreviation: ‘d. i.’ = das ist, ‘that is’; ‘i. e.’ = id est; in ‘C. I. A.’ and ‘C. I. Gr.’ the I. stands for Inscriptionum (Corpus Inscriptionum Atticarum, Graecarum), also a Roman numeral 1",
   },
   {
     head: "herausg",
@@ -9406,7 +9406,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "N.",
     pos: "abbreviation",
-    gloss: "abbreviation: ‘N.’ in ‘N. Preuss. provinzialbl.’ stands for Neue (Neue Preussische Provinzialblätter); ‘n.’ in citations stands for a note or number",
+    gloss: "abbreviation: ‘N.’ in ‘N. Preuss. provinzialbl.’ stands for Neue (Neue Preussische Provinzialblätter); ‘n.’ in citations stands for a note or number; ‘N. F.’ is Neue Folge, ‘new series’ of a journal, and ‘N. N.’ nomen nescio, ‘name unknown’",
   },
   {
     head: "gedd",
@@ -12002,7 +12002,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Athenaios",
     pos: "proper noun",
-    gloss: "Athenaios, Greek writer (Deipnosophistai); here he preserves the anecdote that puts verses addressed to Kourotrophos in Sophokles’ mouth as he courted Theoris; and, in Droysen’s Book Three, Athenaeus, one of Antigonus’ Friends, who led 4000 light troops and 600 horse against the Nabataeans at Petra (312 BC)",
+    gloss: "Athenaios, Greek writer (Deipnosophistai); here he preserves the anecdote that puts verses addressed to Kourotrophos in Sophokles’ mouth as he courted Theoris; and, in Droysen’s Book Three, Athenaeus, one of Antigonus’ Friends, who led 4000 light troops and 600 horse against the Nabataeans at Petra (312 BC); in Droysen’s Beilage Athenaeus ‘over the naval station’, who now holds Petra near Ilium",
   },
   {
     head: "Brimo",
@@ -12177,7 +12177,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Phaleron",
     pos: "proper noun",
-    gloss: "Phaleron, harbour town of Athens, where Opaon occurs as a human name; in Droysen’s Book Three the deme of Demetrius of Phalerum, Cassander’s governor of Athens",
+    gloss: "Phaleron, harbour town of Athens, where Opaon occurs as a human name; in Droysen’s Book Three the deme of Demetrius of Phalerum, Cassander’s governor of Athens; in Droysen’s Beilage Demetrius of Phalerum was himself archon in Ol. 117. 4 (309/8 BC) and ruled under the forms of democracy",
   },
   {
     head: "Phaon",
@@ -19605,7 +19605,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Menander",
     pos: "proper noun",
-    gloss: "Menander, Athenian poet of the New Comedy (c. 342–290 BC); cited in Usener for sayings on the daimon that attends each man and on gods as personified things",
+    gloss: "Menander, Athenian poet of the New Comedy (c. 342–290 BC); cited in Usener for sayings on the daimon that attends each man and on gods as personified things; in Droysen’s Beilage the comic poet whose death Jerome puts in Ol. 122. 1 (292/1 BC)",
   },
   {
     head: "Poseidonios",
@@ -22328,7 +22328,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Arrhabaios",
     pos: "proper noun",
-    gloss: "Arrhabaeus, the Lyncestian prince who rose against Archelaus and his descendants; also his namesake sons in the book",
+    gloss: "Arrhabaeus, the Lyncestian prince who rose against Archelaus and his descendants; also his namesake sons in the book; in Droysen’s Beilage the satrap of Phrygia otherwise called Arrhidaeus, whose enterprise against Cyzicus (319 BC) dates the Nasiotes’ decree for Thersippus",
   },
   {
     head: "Arrhidaios",
@@ -22538,7 +22538,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Dionys",
     pos: "proper noun",
-    gloss: "Dionysius: Dionysius I (c. 430–367 BC), tyrant of Syracuse, and his son Dionysius II; ambiguous, read by context",
+    gloss: "Dionysius: Dionysius I (c. 430–367 BC), tyrant of Syracuse, and his son Dionysius II; in Droysen’s Beilage Dionysius of Halicarnassus, whose essay on Dinarchus lists the nine archons of Ol. 119. 4–122. 1; ambiguous, read by context",
   },
   {
     head: "Dodona",
@@ -23338,7 +23338,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Nikostratos",
     pos: "proper noun",
-    gloss: "Nicostratus, the Argive commander sent with 3000 men to the Persian king against Egypt",
+    gloss: "Nicostratus, the Argive commander sent with 3000 men to the Persian king against Egypt; in Droysen’s Beilage the Athenian archon of Ol. 121. 2 (295/4 BC), who follows Nicias in Dionysius’ list",
   },
   {
     head: "Nordufer",
@@ -23563,7 +23563,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Philippos",
     pos: "proper noun",
-    gloss: "Philip (Droysen’s Greek spelling): Philip II of Macedon, and also his brother and others, among them the satrap Philip of Parthia, whom Peithon had put to death (318 BC); in Book Three Philip, Cassander’s brother, who defeated Aeacides near Oeniadae (313 BC), and Philip, one of the four old generals at Demetrius’ side at Gaza (312 BC); in Book Four Philip IV, Cassander’s eldest son by Thessalonice, the sickly king at eighteen, who received the Athenian envoys kindly, advanced to Elatea and died of consumption after four months (297 BC); ambiguous",
+    gloss: "Philip (Droysen’s Greek spelling): Philip II of Macedon, and also his brother and others, among them the satrap Philip of Parthia, whom Peithon had put to death (318 BC); in Book Three Philip, Cassander’s brother, who defeated Aeacides near Oeniadae (313 BC), and Philip, one of the four old generals at Demetrius’ side at Gaza (312 BC); in Book Four Philip IV, Cassander’s eldest son by Thessalonice, the sickly king at eighteen, who received the Athenian envoys kindly, advanced to Elatea and died of consumption after four months (297 BC); in Droysen’s Beilage Philip Arrhidaeus, the king after Alexander, whose edict at Eresus (headed ‘to Philip’) leaves Alexander’s judgements on the exiles in force, and the Athenian archon Philippus of Ol. 122. 1 (292/1 BC) in Dionysius’ list; ambiguous",
   },
   {
     head: "Philophron",
@@ -24228,12 +24228,12 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Antigonos",
     pos: "proper noun",
-    gloss: "Antigonus Monophthalmus (‘the One-Eyed’), Alexander’s satrap of Phrygia and later one of the Successors and a king; in Droysen’s Book Three master of Asia against the coalition of Ptolemy, Cassander, Lysimachus and Seleucus, king from 306 BC, killed at Ipsus (301 BC); in Book Four also Demetrius’ son Antigonus (Gonatas), son of Phila, who distinguished himself in his father’s army, subdued the Boeotians (c. 291 BC) and moved his father to mildness at Thebes",
+    gloss: "Antigonus Monophthalmus (‘the One-Eyed’), Alexander’s satrap of Phrygia and later one of the Successors and a king; in Droysen’s Book Three master of Asia against the coalition of Ptolemy, Cassander, Lysimachus and Seleucus, king from 306 BC, killed at Ipsus (301 BC); in Book Four also Demetrius’ son Antigonus (Gonatas), son of Phila, who distinguished himself in his father’s army, subdued the Boeotians (c. 291 BC) and moved his father to mildness at Thebes; in Droysen’s Beilage the king to whom the Ilian league of cities sent an embassy for the freedom of the cities (before he took the royal title in 306 BC), and whose letter to the Eresians (between 306 and 301 BC) interceded for the sons of Agonippus",
   },
   {
     head: "Antiochos",
     pos: "proper noun",
-    gloss: "Antiochus: a Macedonian noble, father of Amyntas and Heraclides, the cavalry officers who left Pella after Philip’s death; and the father of Seleucus; and Seleucus’ son Antiochus, who commanded a wing of the cavalry at Ipsus (301 BC); in Droysen’s Book Four Antiochus I, Seleucus’ son by the Sogdian Apama, who as king of the upper satrapies married his stepmother Stratonice, sent Patrocles to Asia Minor after Seleucus’ murder, reportedly made peace with Ceraunus and later with Antigonus Gonatas; read by context",
+    gloss: "Antiochus: a Macedonian noble, father of Amyntas and Heraclides, the cavalry officers who left Pella after Philip’s death; and the father of Seleucus; and Seleucus’ son Antiochus, who commanded a wing of the cavalry at Ipsus (301 BC); in Droysen’s Book Four Antiochus I, Seleucus’ son by the Sogdian Apama, who as king of the upper satrapies married his stepmother Stratonice, sent Patrocles to Asia Minor after Seleucus’ murder, reportedly made peace with Ceraunus and later with Antigonus Gonatas; in Droysen’s Beilage the king whose letters to Meleager give royal land near Ilium to Aristodicides of Assus (Droysen leaves open whether the first, second or third Antiochus); read by context",
   },
   {
     head: "Apollonides",
@@ -24398,7 +24398,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Curtius",
     pos: "proper noun",
-    gloss: "Quintus Curtius Rufus, Roman historian of Alexander (first century AD)",
+    gloss: "Quintus Curtius Rufus, Roman historian of Alexander (first century AD); in Droysen’s Beilage Carl Curtius, who edited the Samian decree for Gorgus and Minnion in his Urkunden zur Geschichte von Samos (Wesel, 1873)",
   },
   {
     head: "Daer",
@@ -24528,7 +24528,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Ilion",
     pos: "proper noun",
-    gloss: "Ilium (Ilion), the town on the site of Troy; in Droysen’s Book Four where Lutarius’ Celts established themselves after crossing to Asia (277 BC) to raid the country",
+    gloss: "Ilium (Ilion), the town on the site of Troy; in Droysen’s Book Four where Lutarius’ Celts established themselves after crossing to Asia (277 BC) to raid the country; in Droysen’s Beilage the village with a small temple of Athena that Alexander made a city, centre of the league of cities whose synedri meet at its festival and games (Hissarlik)",
   },
   {
     head: "Issos",
@@ -24623,7 +24623,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Magnesia",
     pos: "proper noun",
-    gloss: "Magnesia on the Maeander, the city in northern Caria that surrendered to Alexander (334 BC)",
+    gloss: "Magnesia on the Maeander, the city in northern Caria that surrendered to Alexander (334 BC); in Droysen’s Beilage the town, with Pitana and Gryneion, to which the corps sent ahead by Philip advanced in 335 BC before Memnon drove it back to the Hellespont",
   },
   {
     head: "Maiandros",
@@ -24653,12 +24653,12 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Meleagros",
     pos: "proper noun",
-    gloss: "Meleager, son of Neoptolemus, Macedonian general commanding a phalanx taxis; in 323 BC leader of the infantry against the cavalry, then Perdiccas’ hyparch, put to death after the lustration of the army; also Meleager, friend of Peithon, who with Menoetas tried to rally Peithon’s followers and fell (316 BC); in Droysen’s Book Four Ptolemy Ceraunus’ brother, who set himself up as king of Macedonia after Ceraunus’ death and was deposed by the Macedonians after two months",
+    gloss: "Meleager, son of Neoptolemus, Macedonian general commanding a phalanx taxis; in 323 BC leader of the infantry against the cavalry, then Perdiccas’ hyparch, put to death after the lustration of the army; also Meleager, friend of Peithon, who with Menoetas tried to rally Peithon’s followers and fell (316 BC); in Droysen’s Book Four Ptolemy Ceraunus’ brother, who set himself up as king of Macedonia after Ceraunus’ death and was deposed by the Macedonians after two months; in Droysen’s Beilage Meleager, King Antiochus’ official in the Hellespontine satrapy, to whom the king’s letters about the royal land are addressed (not Alexander’s general), and an earlier Meleager who had once held the fortress of Petra",
   },
   {
     head: "Menandros",
     pos: "proper noun",
-    gloss: "Menander, one of the Companions, general of the mercenaries and later satrap of Lydia; in Droysen’s Book Three Menander the comic poet, rival of Philemon, friend of Demetrius of Phalerum, impeached but acquitted after his fall (307 BC)",
+    gloss: "Menander, one of the Companions, general of the mercenaries and later satrap of Lydia; in Droysen’s Book Three Menander the comic poet, rival of Philemon, friend of Demetrius of Phalerum, impeached but acquitted after his fall (307 BC); in Droysen’s Beilage the comic poet whose death Jerome puts in Ol. 122. 1 (292/1 BC) and the inscription on his portrait dates by the years of Ptolemy Soter",
   },
   {
     head: "Menes",
@@ -27443,7 +27443,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Philokles",
     pos: "proper noun",
-    gloss: "Philocles, Athenian general in command of the Piraeus harbour guard when Harpalus arrived (324 BC); later condemned for taking his bribes",
+    gloss: "Philocles, Athenian general in command of the Piraeus harbour guard when Harpalus arrived (324 BC); later condemned for taking his bribes; in Droysen’s Beilage the archon Philocles of Ol. 114. 3 (322/1 BC), from whom twenty archons are counted back to Sosigenes",
   },
   {
     head: "Kalanos",
@@ -27553,7 +27553,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Gorgos",
     pos: "proper noun",
-    gloss: "Gorgus of Iasos, Alexander’s armourer (Waffenmeister), who crowned the king with a golden wreath in 324 BC",
+    gloss: "Gorgus of Iasos, Alexander’s armourer (Waffenmeister), who crowned the king with a golden wreath in 324 BC; in Droysen’s Beilage honoured with his brother Minnion in the Samian decree on the return of the exiles, and probably the man cited elsewhere as the ‘Metalleut’",
   },
   {
     head: "Ikaros",
@@ -27643,7 +27643,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Eresos",
     pos: "proper noun",
-    gloss: "Eresus (Eresos), city on Lesbos, to which Alexander ordered the return of exiles in 324 BC; Usener quotes its judges’ oath, which ended ‘so truly may Zeus and Helios help me’",
+    gloss: "Eresus (Eresos), city on Lesbos, to which Alexander ordered the return of exiles in 324 BC; Usener quotes its judges’ oath, which ended ‘so truly may Zeus and Helios help me’; in Droysen’s Beilage the city whose inscribed stone records the trials of its tyrants (Eurysilaus, Agonippus, the Apollodoreans) under Alexander, Philip Arrhidaeus and Antigonus",
   },
   {
     head: "Jasos",
@@ -30358,7 +30358,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Nikias",
     pos: "proper noun",
-    gloss: "Nicias, Athenian general (d. 413 BC); also a name in the archon lists",
+    gloss: "Nicias, Athenian general (d. 413 BC); also a name in the archon lists; in Droysen’s Beilage the Athenian archon of the decree C. I. A. II nº. 299, whose fourth prytany fell in Munychion, probably the Nicias of Dionysius’ list for Ol. 121. 1 (296/5 BC), the year Demetrius took Athens and Lachares fell; a later archon Nicias of Otryne belongs to Ol. 124. 4 (281/0 BC)",
   },
   {
     head: "Ovids",
@@ -30368,7 +30368,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Ptolemaeus",
     pos: "proper noun",
-    gloss: "Latin: Ptolemy; here Claudius Ptolemaeus (2nd c. AD), astronomer, author of the Almagest, whose Canon of Kings transmits the Hellenistic regnal years",
+    gloss: "Latin: Ptolemy; here Claudius Ptolemaeus (2nd c. AD), astronomer, author of the Almagest, whose Canon of Kings transmits the Hellenistic regnal years; in Droysen’s Beilage the entry ‘Ptolemaeus 32’ in Jerome’s list of the Egyptian kings, the 32nd year of Ptolemy Soter",
   },
   {
     head: "custos",
@@ -30583,7 +30583,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Conze",
     pos: "proper noun",
-    gloss: "Alexander Conze (1831–1914), German archaeologist, a correspondent in Droysen’s circle",
+    gloss: "Alexander Conze (1831–1914), German archaeologist, a correspondent in Droysen’s circle; in Droysen’s Beilage the traveller who copied the Eresian stone on Lesbos in 1858 and published it in his Reise nach der Insel Lesbos (1865)",
   },
   {
     head: "Cratero",
@@ -32269,7 +32269,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Heraios",
     pos: "proper noun",
-    gloss: "Heraios, a Greek month named after Hera; in Bithynia, Byzantion and Delphi the month of the festival of the dead",
+    gloss: "Heraios, a Greek month named after Hera; in Bithynia, Byzantion and Delphi the month of the festival of the dead; in Droysen’s Beilage Heraeus, tyrant of Eresus, brother of Hermon and Apollodorus and grandfather of Heroidas",
   },
   {
     head: "Lysistratos",
@@ -34081,7 +34081,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Nikokles",
     pos: "proper noun",
-    gloss: "Nicocles, Athenian friend of Phocion, condemned with him (318 BC); in Droysen’s Book Three Nicocles, prince of Paphos in Cyprus, who negotiated secretly with Antigonus and was made by Ptolemy to kill himself (310 BC)",
+    gloss: "Nicocles, Athenian friend of Phocion, condemned with him (318 BC); in Droysen’s Book Three Nicocles, prince of Paphos in Cyprus, who negotiated secretly with Antigonus and was made by Ptolemy to kill himself (310 BC); in Droysen’s Beilage the Athenian archon of Ol. 119. 3 (302/1 BC) named by Diodorus (XX. 106)",
   },
   {
     head: "Thronion",
@@ -34397,7 +34397,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Sosigenes",
     pos: "proper noun",
-    gloss: "Sosigenes, nauarch of the Phoenician fleet that Eumenes assembled under the Rhosic promontory (318 BC); in Droysen’s Book Four a friend of Demetrius who offered the fugitive the 400 gold pieces he still carried (286 BC); read by context",
+    gloss: "Sosigenes, nauarch of the Phoenician fleet that Eumenes assembled under the Rhosic promontory (318 BC); in Droysen’s Book Four a friend of Demetrius who offered the fugitive the 400 gold pieces he still carried (286 BC); in Droysen’s Beilage the archon Sosigenes (342/1 BC) named in the spurious inscription on Menander’s portrait, from whose year Droysen counts Ol. 122. 1 as the 51st; read by context",
   },
   {
     head: "Karai",
@@ -34588,7 +34588,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Petra",
     pos: "proper noun",
-    gloss: "Petra, the rock fastness of the Nabataeans, where they left their goods, old men, women and children; Athenaeus surprised it for Antigonus and Demetrius later turned back from it (312 BC)",
+    gloss: "Petra, the rock fastness of the Nabataeans, where they left their goods, old men, women and children; Athenaeus surprised it for Antigonus and Demetrius later turned back from it (312 BC); in Droysen’s Beilage a fortress in the royal land near Ilium, once held by a Meleager and now by Athenaeus, which Antiochus lets Aristodicides keep as a refuge for the royal people",
   },
   {
     head: "peträisch",
@@ -35986,7 +35986,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Prytane",
     pos: "noun",
-    gloss: "prytanis (plural Prytanen), presiding magistrate of a Greek city; at Rhodes the officials who announced the danger to the harbour",
+    gloss: "prytanis (plural Prytanen), presiding magistrate of a Greek city; at Rhodes the officials who announced the danger to the harbour; at Eresus the eponymous prytanis, after whom the city dated its documents (Melidorus)",
   },
   {
     head: "Pythodoros",
@@ -36318,7 +36318,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Olympiodoros",
     pos: "proper noun",
-    gloss: "Olympiodorus, Athenian patriot general after Ipsus, who brought Attic help to Elatea when Cassander besieged it and won the Aetolian alliance, so that Athens escaped the war with Cassander (c. 300 BC)",
+    gloss: "Olympiodorus, Athenian patriot general after Ipsus, who brought Attic help to Elatea when Cassander besieged it and won the Aetolian alliance, so that Athens escaped the war with Cassander (c. 300 BC); in Droysen’s Beilage also the Athenian archon Olympiodorus of Ol. 121. 3 or 121. 4 (294/3 or 293/2 BC), in whose year the decree for Philippides falls, and the restored [Olymp]iodorus of the decree with the disordered prytanies, whom Droysen weighs as an archon for the second time",
   },
   {
     head: "Philippides",
@@ -36333,7 +36333,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Lachares",
     pos: "proper noun",
-    gloss: "Lachares, Athenian demagogue who after Ipsus joined Demochares against Demetrius, then made himself tyrant of Athens in Macedonian and Thracian interest, outlawed any talk of peace with Demetrius and drove out Demochares; during the siege he stripped the gold from Pheidias’ Athena and the golden shields from the Parthenon, and fled in disguise when Demetrius starved Athens into surrender (295 BC); later at Thebes, he escaped to Delphi and towards Thrace",
+    gloss: "Lachares, Athenian demagogue who after Ipsus joined Demochares against Demetrius, then made himself tyrant of Athens in Macedonian and Thracian interest, outlawed any talk of peace with Demetrius and drove out Demochares; during the siege he stripped the gold from Pheidias’ Athena and the golden shields from the Parthenon, and fled in disguise when Demetrius starved Athens into surrender (295 BC); later at Thebes, he escaped to Delphi and towards Thrace; in Droysen’s Beilage Cassander’s adherent who, unlike Demetrius of Phalerum, did away with the forms of democracy, and whose tyranny Köhler first thought the cause of the late start of the archon Nicias’ year",
   },
   {
     head: "Dromichaites",
@@ -36453,7 +36453,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Mnesidemos",
     pos: "proper noun",
-    gloss: "Mnesidemus, Athenian who with Hipparchus led the conspiracy to drive Demetrius’ garrison out of the Piraeus (c. 294 BC)",
+    gloss: "Mnesidemus, Athenian who with Hipparchus led the conspiracy to drive Demetrius’ garrison out of the Piraeus (c. 294 BC); in Droysen’s Beilage also the archon Mnesidemus of Ol. 120. 3 (298/7 BC) in Dionysius’ list",
   },
   {
     head: "Museion",
@@ -37019,7 +37019,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "Pitana",
     pos: "proper noun",
-    gloss: "Pitana (Pitane), Aeolian city on the coast of Mysia, which Antigonus Gonatas could dispose of in his war with Antiochus (Diogenes Laertius)",
+    gloss: "Pitana (Pitane), Aeolian city on the coast of Mysia, which Antigonus Gonatas could dispose of in his war with Antiochus (Diogenes Laertius); in Droysen’s Beilage reached in 335 BC, with Gryneion and Magnesia, by the corps Philip had sent ahead, before Memnon drove it back to the Hellespont",
   },
   {
     head: "Pleonexie",
@@ -37150,5 +37150,616 @@ export const GLOSSARY: readonly GlossaryItem[] = [
     head: "Xenophantos",
     pos: "proper noun",
     gloss: "Xenophantus, the famous flute-player who sat by the urn of Demetrius and played the solemn dirge on its voyage to Corinth",
+  },
+  // Droysen, Geschichte der Diadochen, Beilage: six inscriptions with Droysen's commentary (II.2 pp. 359–399)
+  {
+    head: "2166b",
+    pos: "numeral",
+    gloss: "2166b, number in C. I. Gr. II, Add. of the first piece of the Eresian stone, from a copy by H. Kiepert",
+  },
+  {
+    head: "2166c",
+    pos: "numeral",
+    gloss: "2166c, number in C. I. Gr. II, Append. of the faulty copy of the honorary decree for Thersippus, wrongly given as from Mitylene",
+  },
+  {
+    head: "299b",
+    pos: "numeral",
+    gloss: "299b, number of the Attic decree C. I. A. II, add. 299b (found in 1876) with the disordered prytanies of a year of an archon …iodorus",
+  },
+  {
+    head: "adramyttisch",
+    pos: "adjective",
+    gloss: "Adramyttian, of Adramyttium: the Adramyttian Gulf on the coast south of the Troad, where Gargara lies",
+  },
+  {
+    head: "Add.",
+    pos: "abbreviation",
+    gloss: "Addenda, the supplement to a volume of the Corpus Inscriptionum Graecarum (C. I. Gr. II, Add.)",
+  },
+  {
+    head: "Agesimenes",
+    pos: "proper noun",
+    gloss: "Agesimenes, grandson of Hermon and descendant of the earlier tyrants of Eresus, who with Heroidas asked Alexander for leave to return and offered to stand trial (324 BC)",
+  },
+  {
+    head: "Agon",
+    pos: "noun",
+    gloss: "agon, the contest at a Greek festival; at Ilium the games held at the festival of Athena",
+  },
+  {
+    head: "Agonippos",
+    pos: "proper noun",
+    gloss: "Agonippus, tyrant of Eresus, who probably seized the tyranny in the spring of 333 BC; the Eresians tried him twice (the second time under Alexander’s edict), and Antigonus later interceded for his sons",
+  },
+  {
+    head: "Agonothesie",
+    pos: "noun",
+    gloss: "agonothesia, the office of agonothetes, the citizen who finances and presides over the contests of a festival",
+  },
+  {
+    head: "Alex",
+    pos: "abbreviation",
+    gloss: "Alex.: Alexander, as in ‘Gesch. Alex.’, Droysen’s own Geschichte Alexanders des Großen",
+  },
+  {
+    head: "Ancyr",
+    pos: "abbreviation",
+    gloss: "Ancyr.: Ancyranum, as in Mon. Ancyr., the Monumentum Ancyranum, Augustus’ record of his deeds at Ancyra, which counts his consulships (‘sixth time consul, eleventh time consul’)",
+  },
+  {
+    head: "Append",
+    pos: "abbreviation",
+    gloss: "Append.: Appendix, the supplementary section of a volume of the Corpus Inscriptionum Graecarum (C. I. Gr. II, Append.)",
+  },
+  {
+    head: "Antiphates",
+    pos: "proper noun",
+    gloss: "Antiphates, Athenian archon of Ol. 120. 4 (297/6 BC) in Dionysius’ list",
+  },
+  {
+    head: "archontenlos",
+    pos: "adjective",
+    gloss: "without an archon (anarchia), the name of a year in the Attic archon list with no archon",
+  },
+  {
+    head: "Apollodoreier",
+    pos: "proper noun, plural",
+    gloss: "the Apollodoreans, the family of Apollodorus, tyrant of Eresus, with his brothers Hermon and Heraeus and their descendants, tried under Alexander’s edict of 324 BC",
+  },
+  {
+    head: "Archairesien",
+    pos: "noun, plural",
+    gloss: "archairesiai, the Athenian elections of the magistrates, in which the archon was drawn by lot and, Droysen supposes, a substitute with him",
+  },
+  {
+    head: "Aristodikides",
+    pos: "proper noun",
+    gloss: "Aristodicides of Assus, to whom King Antiochus gave considerable tracts of royal land near Ilium, to be attached to a city of his choice (inscription found at Hissarlik)",
+  },
+  {
+    head: "ausmeißeln",
+    pos: "verb",
+    gloss: "to chisel out, to erase an inscription (the chiselled-out lines of the decree for Thymochares)",
+  },
+  {
+    head: "Bezifferung",
+    pos: "noun",
+    gloss: "numbering, the numerals given to the prytanies",
+  },
+  {
+    head: "Böckh",
+    pos: "proper noun",
+    gloss: "August Boeckh (1785–1867), German classical scholar, founder of the Corpus Inscriptionum Graecarum (Droysen’s spelling Böckh)",
+  },
+  {
+    head: "Breitseite",
+    pos: "noun",
+    gloss: "broad side of an inscribed stone, as opposed to its narrow side (Schmalseite)",
+  },
+  {
+    head: "Bule",
+    pos: "noun",
+    gloss: "boule, the council of the Athenian citizens (of 500, in the time of the twelve tribes of 600), whose prytanies divided the year",
+  },
+  {
+    head: "Bundesgenossenkrieg",
+    pos: "noun",
+    gloss: "the Social War (357–355 BC), in which Chios, Cos, Rhodes and Byzantium broke away from the Second Athenian League",
+  },
+  {
+    head: "Clinton",
+    pos: "proper noun",
+    gloss: "Henry Fynes Clinton (1781–1852), English chronologist, author of the Fasti Hellenici",
+  },
+  {
+    head: "comicus",
+    pos: "Latin adjective",
+    gloss: "Latin: comic, of comedy; ‘Menander comicus’, Menander the comic poet",
+  },
+  {
+    head: "Deme",
+    pos: "noun",
+    gloss: "deme, the Attic township and subdivision of a tribe, added to a name to tell namesakes apart (Nicias of Otryne)",
+  },
+  {
+    head: "demosthenisch",
+    pos: "adjective",
+    gloss: "Demosthenic, attributed to Demosthenes (the speech on the treaty with Alexander)",
+  },
+  {
+    head: "Domainialland",
+    pos: "noun",
+    gloss: "domain land, the royal land (basilike chora) belonging to the king",
+  },
+  {
+    head: "drittletzt",
+    pos: "adjective",
+    gloss: "third from last",
+  },
+  {
+    head: "Earinos",
+    pos: "proper noun",
+    gloss: "Earinus of Smyrna, who in 1876 published the honorary decree for Thersippus in an exact copy in the Mouseion kai Bibliotheke of the Evangelical School at Smyrna",
+  },
+  {
+    head: "enarrativ",
+    pos: "adjective",
+    gloss: "narrative, belonging to the part of a decree that tells the deeds, as against its resolution",
+  },
+  {
+    head: "epigraphisch",
+    pos: "adjective",
+    gloss: "epigraphic, concerned with inscriptions",
+  },
+  {
+    head: "Eresier",
+    pos: "noun, plural",
+    gloss: "the Eresians, citizens of Eresus on Lesbos, who tried their tyrants and wrote to Alexander and the kings about them",
+  },
+  {
+    head: "Eubulos",
+    pos: "proper noun",
+    gloss: "Eubulus, Athenian archon of an unknown year, in which Thymochares was appointed agonothetes (C. I. A. II nº. 331)",
+  },
+  {
+    head: "Euktemon",
+    pos: "proper noun",
+    gloss: "Euctemon, Athenian archon of Ol. 120. 2 (299/8 BC) in Dionysius’ list",
+  },
+  {
+    head: "Eurysilaos",
+    pos: "proper noun",
+    gloss: "Eurysilaus (Eurysi(la)os), tyrant of Eresus, not of the family of Hermon and Heraeus; Droysen supposes he ruled at the time of the Granicus and was driven out before Agonippus seized the tyranny",
+  },
+  {
+    head: "Faksimile",
+    pos: "noun",
+    gloss: "facsimile, an exact copy of an inscription",
+  },
+  {
+    head: "fortlaufen",
+    pos: "verb",
+    gloss: "to run on, to continue",
+  },
+  {
+    head: "Franz",
+    pos: "proper noun",
+    gloss: "Johannes Franz (1804–1851), German epigraphist, editor of parts of the Corpus Inscriptionum Graecarum, among them nº. 6084 of vol. IV",
+  },
+  {
+    head: "G.",
+    pos: "abbreviation",
+    gloss: "abbreviation of a first name, here Gustav in G. Hirschfeld",
+  },
+  {
+    head: "Gargara",
+    pos: "proper noun",
+    gloss: "Gargara, city on the Gulf of Adramyttium, home of Malusius and a member of the league of cities of Ilium",
+  },
+  {
+    head: "Gell",
+    pos: "abbreviation",
+    gloss: "Gell.: Aulus Gellius (2nd c. AD), Roman author of the Attic Nights, who quotes Apollodorus’ verses on Menander (Gell. XVII. 4. 4)",
+  },
+  {
+    head: "Gergis",
+    pos: "proper noun",
+    gloss: "Gergis, city in the Troad, an ally of the king, not his subject, with its own administration and jurisdiction",
+  },
+  {
+    head: "Gewaltakt",
+    pos: "noun",
+    gloss: "act of violence",
+  },
+  {
+    head: "Gottesfrieden",
+    pos: "noun",
+    gloss: "the sacred truce proclaimed for the games of a festival (ekecheiria)",
+  },
+  {
+    head: "Gottingae",
+    pos: "proper noun",
+    gloss: "Latin: at Göttingen, the place of printing of Sauppe’s Commentatio (1871)",
+  },
+  {
+    head: "Gruter",
+    pos: "proper noun",
+    gloss: "Janus Gruter (1560–1627), philologist at Heidelberg, compiler of the Inscriptiones antiquae totius orbis Romani (1603)",
+  },
+  {
+    head: "Gryneion",
+    pos: "proper noun",
+    gloss: "Gryneion (Gryneum), small Aeolian coastal town with a temple of Apollo, reached in 335 BC by the corps Philip had sent ahead",
+  },
+  {
+    head: "Hegemachos",
+    pos: "proper noun",
+    gloss: "Hegemachus, Athenian archon of Ol. 120. 1 (300/299 BC) in Dionysius’ list",
+  },
+  {
+    head: "Hekatonnesos",
+    pos: "proper noun",
+    gloss: "Hecatonnesus, on the coast opposite Mitylene, the home of the Nasiotes, with the town Nasos",
+  },
+  {
+    head: "Hermon",
+    pos: "proper noun",
+    gloss: "Hermon, tyrant of Eresus before Alexander’s march into Asia, brother of Heraeus and Apollodorus and grandfather of Agesimenes",
+  },
+  {
+    head: "Herodoros",
+    pos: "proper noun",
+    gloss: "Herodorus, a Cyzicene or Lampsacene honoured by Athens in the year of the archon Nicostratus (294 BC) for helping the embassy to King Demetrius to obtain peace",
+  },
+  {
+    head: "Heroidas",
+    pos: "proper noun",
+    gloss: "Heroidas, grandson of Heraeus and descendant of the earlier tyrants of Eresus, who with Agesimenes asked Alexander for leave to return and offered to stand trial (324 BC)",
+  },
+  {
+    head: "Hieronymus",
+    pos: "proper noun",
+    gloss: "Jerome (Hieronymus, c. 347–420), Church Father, whose Latin Chronicle, after Eusebius, dates Menander’s first play and death by Olympiads and Ptolemaic years",
+  },
+  {
+    head: "hinüberschwanken",
+    pos: "verb",
+    gloss: "to waver over, to shift gradually (the dialect wavering towards the koine)",
+  },
+  {
+    head: "Hissarlyk",
+    pos: "proper noun",
+    gloss: "Hissarlik, the Turkish village on the site of Ilium, where Schliemann dug and where the letters of Meleager and Antiochus and the Ilian decree were found",
+  },
+  {
+    head: "ilisch",
+    pos: "adjective",
+    gloss: "Ilian, of Ilium",
+  },
+  {
+    head: "Inschriftstein",
+    pos: "noun",
+    gloss: "inscribed stone, the stele on which the documents were cut",
+  },
+  {
+    head: "IV.",
+    pos: "numeral",
+    gloss: "Roman numeral 4, used in citations as volume, book or section number (B. IV. 18)",
+  },
+  {
+    head: "IV—XII",
+    pos: "numeral",
+    gloss: "the prytanies IV to XII (Roman numerals)",
+  },
+  {
+    head: "Joh",
+    pos: "abbreviation",
+    gloss: "Joh.: Johannes, as in Joh. Franz and Joh. Schulze",
+  },
+  {
+    head: "Kalliarchos",
+    pos: "proper noun",
+    gloss: "Calliarchus, Athenian archon of Ol. 119. 4 (301/0 BC) in Dionysius’ list",
+  },
+  {
+    head: "Kallias",
+    pos: "proper noun",
+    gloss: "Callias, Athenian archon of Ol. 92. 1 (412/11 BC), whose name the year keeps although its last months, after the Four Hundred, were no longer reckoned by prytanies",
+  },
+  {
+    head: "Kiepert",
+    pos: "proper noun",
+    gloss: "Heinrich Kiepert (1818–1899), German geographer and cartographer, who copied the first piece of the Eresian stone",
+  },
+  {
+    head: "Kirchhoff",
+    pos: "proper noun",
+    gloss: "Adolf Kirchhoff (1826–1908), German epigraphist and editor of the Attic inscriptions (C. I. A. I), who restored the Eresian stone for Droysen",
+  },
+  {
+    head: "Köhler",
+    pos: "proper noun",
+    gloss: "Ulrich Köhler (1838–1903), German epigraphist and historian, editor of the later Attic inscriptions (C. I. A. II)",
+  },
+  {
+    head: "koi",
+    pos: "proper noun",
+    gloss: "köy, Turkish ‘village’, second part of the village name Kum-koi",
+  },
+  {
+    head: "Kum",
+    pos: "proper noun",
+    gloss: "Kum-koi (Kumköy), village near Hissarlik, where the inscription for a physician in the service of the kings Antiochus and Seleucus was found (C. I. Gr. II nº. 3596)",
+  },
+  {
+    head: "Lampsakener",
+    pos: "noun",
+    gloss: "Lampsacene, citizen of Lampsacus, here the proposer of the last motion in the decree of the synedri",
+  },
+  {
+    head: "letztgenannt",
+    pos: "adjective",
+    gloss: "last-named",
+  },
+  {
+    head: "Ligorio",
+    pos: "proper noun",
+    gloss: "Pirro Ligorio (c. 1513–1583), Neapolitan architect and antiquarian, notorious for forged inscriptions",
+  },
+  {
+    head: "Malusios",
+    pos: "proper noun",
+    gloss: "Malusius, son of Bacchius, of Gargara, honoured by the synedri of the league of Ilian cities with a golden crown for his gifts to the temple of Athena, the festival, the embassy to Antigonus and the theatre at Ilium",
+  },
+  {
+    head: "Meinecke",
+    pos: "proper noun",
+    gloss: "August Meineke (1790–1870), German philologist, editor of the Fragmenta comicorum Graecorum (Droysen’s spelling Meinecke)",
+  },
+  {
+    head: "Melidoros",
+    pos: "proper noun",
+    gloss: "Melidorus, eponymous prytanis of Eresus, in whose year King Antigonus’ letter to the Eresians (between 306 and 301 BC) was entered",
+  },
+  {
+    head: "Metalleut",
+    pos: "noun",
+    gloss: "‘metal-man’, the title under which Droysen elsewhere cites Gorgus, Alexander’s armourer",
+  },
+  {
+    head: "mitgeloost",
+    pos: "adjective",
+    gloss: "drawn by lot together with (mitgelost): the substitute archon drawn at the same election as the archon",
+  },
+  {
+    head: "mitnennen",
+    pos: "verb",
+    gloss: "to name as well, to name with",
+  },
+  {
+    head: "Mon",
+    pos: "abbreviation",
+    gloss: "Mon.: Monumentum, as in Mon. Ancyr., the Monumentum Ancyranum",
+  },
+  {
+    head: "Monatstag",
+    pos: "noun",
+    gloss: "day of the month, as against the day of the prytany",
+  },
+  {
+    head: "mitrechnen",
+    pos: "verb",
+    gloss: "to count in, to include in the reckoning",
+  },
+  {
+    head: "mitsenden",
+    pos: "verb",
+    gloss: "to send along",
+  },
+  {
+    head: "mitwohnen",
+    pos: "verb",
+    gloss: "to live together with, to dwell in the same place",
+  },
+  {
+    head: "moritur",
+    pos: "verb",
+    gloss: "Latin: he dies (‘Menander comicus moritur’)",
+  },
+  {
+    head: "Mus.",
+    pos: "abbreviation",
+    gloss: "Mus.: Museum, as in Rhein. Mus., the Rheinisches Museum für Philologie",
+  },
+  {
+    head: "Nasioten",
+    pos: "noun, plural",
+    gloss: "the Nasiotes, citizens of Nasos on Hecatonnesus, whose council and people passed the decree for Thersippus",
+  },
+  {
+    head: "Nesos",
+    pos: "proper noun",
+    gloss: "Nasos (Droysen: Nesos), the town on Hecatonnesus near which the stone with the decree for Thersippus was found",
+  },
+  {
+    head: "nº",
+    pos: "abbreviation",
+    gloss: "nº.: number (Latin numero), as in C. I. Gr. II, nº. 3595",
+  },
+  {
+    head: "Nr",
+    pos: "abbreviation",
+    gloss: "Nr.: Nummer, ‘number’",
+  },
+  {
+    head: "Oberrand",
+    pos: "noun",
+    gloss: "upper edge of the stone",
+  },
+  {
+    head: "Pfahlbürger",
+    pos: "noun",
+    gloss: "outburgher, a man with a city’s citizenship who lives outside its walls under its jurisdiction (the position Droysen suggests for Aristodicides)",
+  },
+  {
+    head: "Phaidon",
+    pos: "proper noun",
+    gloss: "Phaedon, the archon of Ol. 121. 3 (294/3 BC) whom Welcker restored from the name in Ligorio’s copy of the spurious inscription on Menander’s portrait; Droysen doubts the inscription",
+  },
+  {
+    head: "Phaidros",
+    pos: "proper noun",
+    gloss: "Phaedrus, Athenian general and agonothetes, son of the elder Thymochares and father of Thymochares, honoured in the decree C. I. A. II nº. 331; strategus in the year of the archon Nicias",
+  },
+  {
+    head: "Pighius",
+    pos: "proper noun",
+    gloss: "Stephanus Pighius (1520–1604), Dutch antiquarian in Rome, whose manuscript collection records the archon’s name on the spurious inscription",
+  },
+  {
+    head: "Pirro",
+    pos: "proper noun",
+    gloss: "Pirro, first name of the antiquarian Pirro Ligorio",
+  },
+  {
+    head: "Prytanie",
+    pos: "noun",
+    gloss: "prytany, one of the divisions of the Attic official year, during which the councillors of one tribe presided in the Council (35–36 days with ten tribes, 29–30 with twelve)",
+  },
+  {
+    head: "Prytanietag",
+    pos: "noun",
+    gloss: "day of the prytany, counted from its first day, as against the day of the month",
+  },
+  {
+    head: "prytanirend",
+    pos: "adjective",
+    gloss: "prytanising, serving as the presiding tribe of the Council",
+  },
+  {
+    head: "Rangabé",
+    pos: "proper noun",
+    gloss: "Alexandros Rizos Rangavis (Rangabé, 1809–1892), Greek scholar and diplomat, whose Antiquités helléniques collect Greek inscriptions",
+  },
+  {
+    head: "reichsstädtisch",
+    pos: "adjective",
+    gloss: "of an imperial city, with the self-government of a free city (here its civic jurisdiction)",
+  },
+  {
+    head: "Sauppe",
+    pos: "proper noun",
+    gloss: "Hermann Sauppe (1809–1893), German philologist at Göttingen, who restored the Eresian inscriptions (Commentatio de duabus inscriptionibus Lesbiacis, 1871)",
+  },
+  {
+    head: "Schliemann",
+    pos: "proper noun",
+    gloss: "Heinrich Schliemann (1822–1890), excavator of Troy at Hissarlik, who published the letters of Antiochus in his Trojanische Alterthümer (1874)",
+  },
+  {
+    head: "Schmalseite",
+    pos: "noun",
+    gloss: "narrow side of an inscribed stone, as opposed to its broad side (Breitseite)",
+  },
+  {
+    head: "Schriftchen",
+    pos: "noun",
+    gloss: "little treatise (here the short tract on comedy, περὶ Κωμῳδίας)",
+  },
+  {
+    head: "Schulze",
+    pos: "proper noun",
+    gloss: "Johannes Schulze (1786–1869), Prussian educational official and scholar, co-editor of Winckelmann’s Werke",
+  },
+  {
+    head: "sigeisch",
+    pos: "adjective",
+    gloss: "Sigean, of Sigeum in the Troad (the so-called Sigean inscription, C. I. Gr. II nº. 3595)",
+  },
+  {
+    head: "Stemma",
+    pos: "noun",
+    gloss: "stemma, family tree (here of the tyrants of Eresus)",
+  },
+  {
+    head: "Sudelei",
+    pos: "noun",
+    gloss: "botching, shoddy work (of a forged inscription)",
+  },
+  {
+    head: "suffectus",
+    pos: "noun",
+    gloss: "suffectus (Latin), a substitute magistrate chosen to complete the term of one who has left office; here a substitute Athenian archon",
+  },
+  {
+    head: "Thersippos",
+    pos: "proper noun",
+    gloss: "Thersippus, honoured in the decree of the council and people of the Nasiotes (c. 319 BC); close to the Macedonian court, perhaps the Thersippus whom Alexander sent with his answer to Darius after Issus",
+  },
+  {
+    head: "Thymochares",
+    pos: "proper noun",
+    gloss: "Thymochares, son of Phaedrus and namesake of his grandfather, who led the Attic ships in the naval wars off Cyprus (321 and 315 BC); honoured in the decree C. I. A. II nº. 331",
+  },
+  {
+    head: "Ursinus",
+    pos: "proper noun",
+    gloss: "Fulvio Orsini (Fulvius Ursinus, 1529–1600), Roman antiquarian and collector, from whose Imagines and drawings Gruter took inscriptions",
+  },
+  {
+    head: "Vathy",
+    pos: "proper noun",
+    gloss: "Vathy, the chief town of Samos, where the consul Louis Marc owned the Samian decree",
+  },
+  {
+    head: "VI.",
+    pos: "numeral",
+    gloss: "Roman numeral 6, used in citations as volume, book or section number",
+  },
+  {
+    head: "viertletzt",
+    pos: "adjective",
+    gloss: "fourth from last",
+  },
+  {
+    head: "VII",
+    pos: "numeral",
+    gloss: "Roman numeral 7, used in citations as volume, book or section number (N. F. VII)",
+  },
+  {
+    head: "Vorweihe",
+    pos: "noun",
+    gloss: "preliminary consecration, the sacrifice and vow with which Alexander at Ilium opened his campaign against Persia",
+  },
+  {
+    head: "Waddington",
+    pos: "proper noun",
+    gloss: "William Henry Waddington (1826–1894), French archaeologist and statesman, co-editor with Le Bas of the Voyage archéologique inscriptions",
+  },
+  {
+    head: "Wesel",
+    pos: "proper noun",
+    gloss: "Wesel, town on the Lower Rhine, where Curtius’ Urkunden zur Geschichte von Samos was printed (1873)",
+  },
+  {
+    head: "Winkelmann",
+    pos: "proper noun",
+    gloss: "Johann Joachim Winckelmann (1717–1768), German art historian and archaeologist (Droysen’s spelling Winkelmann), who still saw the stone of the spurious inscription",
+  },
+  {
+    head: "XVII.",
+    pos: "numeral",
+    gloss: "Roman numeral 17, used in citations as volume, book or section number (Gell. XVII. 4. 4)",
+  },
+  {
+    head: "XX.",
+    pos: "numeral",
+    gloss: "Roman numeral 20, used in citations as volume, book or section number (Diod. XX. 106)",
+  },
+  {
+    head: "Z.",
+    pos: "abbreviation",
+    gloss: "Z.: Zeile, ‘line’, in citations of inscriptions (Z. 40)",
   },
 ];

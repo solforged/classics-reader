@@ -156,8 +156,8 @@ Friedrich Andreas Perthes, 1878), from the University of California copy that Go
 half-volumes: Internet Archive item [`bub_gb_McM_AQAAIAAJ`](https://archive.org/details/bub_gb_McM_AQAAIAAJ). The book
 is in the public domain. It is cited *Hell.² II.1* and *Hell.² II.2* by half-volume, each paginated from 1.
 
-Included so far: all four books, the whole text of both half-volumes without the second half-volume's *Beilage*
-(II.2 pp. 359 ff.). Book One (pp. 1–178): Alexander's death and the settlement at Babylon, the Lamian War, Perdiccas'
+Included: the whole text of both half-volumes, the four books and the second half-volume's *Beilage*. Book One
+(pp. 1–178): Alexander's death and the settlement at Babylon, the Lamian War, Perdiccas'
 regency to his death in Egypt, and Antipater's regency from Triparadeisus to his death. Book Two (pp. 179–324):
 Polysperchon's regency, from Eumenes' escape from Nora and the struggle for Athens to
 Olympias' death and Cassander's mastery of Macedonia, and Eumenes' war against Antigonus in the east, from his march
@@ -167,7 +167,9 @@ peace of 311, the murders of the young king Alexander and of Heracles, Demetrius
 Cyprus, the year of the kings and the siege of Rhodes, and the battle of Ipsus and the partition of the empire. Book Four
 (pp. 231–358): Demetrius after Ipsus, from the recapture of Athens to his kingship in Macedonia, and the end of the
 Diadochi, from Demetrius' fall and death through Corupedium and Seleucus' murder to the Celtic invasion and Antigonus
-Gonatas' kingship in Macedonia, with Droysen's conclusion.
+Gonatas' kingship in Macedonia, with Droysen's conclusion. The *Beilage* (pp. 359–399): six inscriptions of the period
+with Droysen's commentary, from the return of the exiles under Alexander and the tyrants of Eresos to the Ilian league
+of cities and the year of the archon Nikias.
 
 The pages were made as those of Theil 1 were: each was transcribed from its image, starting from Tesseract 5
 (`frak2021`) on this copy, with Tesseract on the University of Michigan copy
@@ -176,7 +178,8 @@ as the third for the main text. Every word where the transcription differs from 
 image, and the reprint, folded to modern spelling, has no passage the transcription lacks; it rewords one sentence
 (p. 134, on Ptolemy's clemency after Perdiccas' death), which the transcription gives as the 1878 page prints it. On
 II.2 p. 336 it names Antiochos, not Antigonos, as the king who sent Patrokles over the Tauros; the text follows it (see
-the table below).
+the table below). The reprint lacks the *Beilage*, and Tesseract cannot read its Greek: its inscriptions were read off
+the images letter by letter, and its German checked against the two OCRs only.
 
 In the first half-volume page *p* is leaf *p* + 10 of this copy (from p. 3) and *p* + 9 of the Michigan copy (*p* + 8
 from p. 181: that copy lacks the blank p. 180). Book One's title page (p. 1) is leaf 12 of this copy; p. 2 is blank and
@@ -184,7 +187,8 @@ was not scanned. Book Two's title page (p. 179) is leaf 189; p. 180 is blank. In
 leaf *p* + 339 of this copy and *p* + 337 of the Michigan copy (from p. 3). Book Three's title page (p. 1) is leaf 341
 of this copy and leaf 339 of the Michigan copy; p. 2 is blank and was not scanned, and p. 230 is blank. Book Four's
 title page (p. 231) is leaf 570 of this copy and leaf 567 of the Michigan copy, which lacks p. 230; p. 232 is blank and
-was scanned in neither copy, so from p. 233 page *p* is leaf *p* + 338 of this copy and *p* + 335 of the Michigan copy.
+was scanned in neither copy, so from p. 233 page *p* is leaf *p* + 338 of this copy and *p* + 335 of the Michigan copy,
+to the end of the *Beilage* (p. 399). Its pp. 382–385 are printed sideways.
 
 Left out, as in Theil 1: the title pages and table of contents, running heads (which carry the year and Olympiad on odd
 pages), page numbers and signatures, and the footnote markers in the German. The title pages of Books One to Four
@@ -202,6 +206,18 @@ and after *Phalangen*) for one note on the Argyraspids; it is attached at *Phala
 the page's only note is printed ¹) but its marker in the text ³), ²), ²), ³) and ⁴); all are taken as ¹.
 
 The Hebrew of two coin legends (pp. 7, 28: אלכסנדר, ברס, אריורת) is given in Hebrew letters as printed.
+
+The *Beilage* (II.2 p. 359) has its title page as a heading, an untitled introduction (p. 360), and six numbered
+sections, each opening with its number and title, given as one heading (*1. Die Rückkehr der Verbannten.*); the labels
+of the four faces of the Eresian stone (pp. 364–368) are headings too. Its inscriptions are given one printed line per
+row, with the line numbers printed in the margin, the editors' brackets, dots and line-end hyphens, and the same Greek
+stands in the English column, untranslated, as Greek does everywhere in this translation. Their spelling and accents
+are those of the editions Droysen printed and are not corrected, odd ones included (*ἑαοτῶν*, *αὀτοῖς*, *δεδόκχθαι* on
+pp. 361–362, *τοὶς* on pp. 366–371), and so are Droysen's quotations of them in his text. In the copies in capitals
+(pp. 388, 390, 396–398) the lunate sigma and epsilon are written Σ and Ε, the Π with a short right leg Π, and a bar over
+a letter is a combining overline. The scheme of the Eresian stone (p. 364), the family tree of its tyrants (p. 372,
+without its connecting lines) and the archon list (p. 397) are given one printed line per row too. Seven notes on
+pp. 365–368 are marked with asterisks (*, **, ***), which they keep.
 
 Misprints corrected in Theil 2:
 
@@ -308,3 +324,11 @@ Misprints corrected in Theil 2:
 | II.2 348 n. 2 | *ὑγεμονίαν* | *ἡγεμονίαν* |
 | II.2 352 | *Leonnarios* | *Leonnorios* |
 | II.2 355 n. 2 | *ἕκατον* | *ἑκατόν* |
+| II.2 360 | *zeustreut* | *zerstreut* |
+| II.2 369 | *augeführt* | *angeführt* |
+| II.2 370 | *Agouippos* | *Agonippos* |
+| II.2 380 | *τοῦ ἐπὶ τοῦ ναυστάθμον* | *ναυστάθμου* (as in the inscription, l. 54) |
+| II.2 380 | *gleichsam Phahlbürger* | *Pfahlbürger* |
+| II.2 386 | *Sendung: εῖς τὸν βασιλέα* | *εἰς* (as in the inscription, l. 24) |
+| II.2 391 | *ἐνάτηι mit δηκάτηι* | *δεκάτηι* |
+| II.2 397 | *Ol. 102. 1*, *Ol. 102. 2* (Hegemachos, Euktemon) | *Ol. 120. 1*, *Ol. 120. 2* |

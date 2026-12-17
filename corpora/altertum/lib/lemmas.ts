@@ -2812,6 +2812,53 @@ export const LEMMA_ALIASES: Readonly<Record<string, string>> = {
   ziemlicher: "ziemlich",
   zumutheten: "zumuten",
   zurückwcihen: "zurückweichen",
+  // Diadochen, Beilage (six inscriptions with Droysen's commentary)
+  "]iodor": "Olympiodoros",
+  "]iodoros": "Olympiodoros",
+  "Dionys.": "Dionys",
+  "Eurysi(": "Eurysilaos",
+  "Phaidon.": "Phaidon",
+  angieben: "angeben",
+  adramyttischen: "adramyttisch",
+  Bundesgenossenkriege: "Bundesgenossenkrieg",
+  Domainiallande: "Domainialland",
+  Beschenkte: "beschenken",
+  corrumpirtes: "corrumpirt",
+  differirten: "differieren",
+  Ehrendecretes: "Ehrendecret",
+  Facsimile: "Faksimile",
+  fortliefen: "fortlaufen",
+  Gewaltact: "Gewaltakt",
+  geloost: "gelost",
+  Hermons: "Hermon",
+  hergerichten: "herrichten",
+  Hieronym: "Hieronymus",
+  hinüberzuschwanken: "hinüberschwanken",
+  Kirchhoffs: "Kirchhoff",
+  Köhlers: "Köhler",
+  Lampsakeners: "Lampsakener",
+  Ligorios: "Ligorio",
+  mehrmal: "mehrmals",
+  mitrechneen: "mitrechnen",
+  mitsandte: "mitsenden",
+  mitwohnend: "mitwohnen",
+  nitgennen: "mitnennen",
+  Oberrande: "Oberrand",
+  Phahlbürger: "Pfahlbürger",
+  Phylen: "Phyle",
+  Pighio: "Pighius",
+  Prytanen: "Prytane",
+  Prytanien: "Prytanie",
+  Prytanietagen: "Prytanietag",
+  Prytanietages: "Prytanietag",
+  Psephismen: "Psephisma",
+  Schmalseiten: "Schmalseite",
+  Sosigene: "Sosigenes",
+  suffecti: "suffectus",
+  Ursini: "Ursinus",
+  ausgemeißelt: "ausmeißeln",
+  weebeochen: "wegbrechen",
+  wievielt: "wievielte",
 };
 
 /** Lemmas UDPipe gets wrong only for one written form, keyed "form lemma". */
@@ -2840,6 +2887,7 @@ const FORM_ALIASES: Readonly<Record<string, string>> = {
   // Droysen, Book Three, chapters 4–5
   // Droysen, Book Four, chapter 1
   // Droysen, Book Four, chapter 2
+  // Droysen, Beilage
 };
 
 export const normalizeLemma = (lemma: string, form?: string): string =>

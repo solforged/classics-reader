@@ -29,6 +29,7 @@ const DIADOCHEN_1_GROUP = "II. Geschichte der Diadochen, Erstes Buch";
 const DIADOCHEN_2_GROUP = "II. Geschichte der Diadochen, Zweites Buch";
 const DIADOCHEN_3_GROUP = "II. Geschichte der Diadochen, Drittes Buch";
 const DIADOCHEN_4_GROUP = "II. Geschichte der Diadochen, Viertes Buch";
+const DIADOCHEN_BEILAGE_GROUP = "II. Geschichte der Diadochen, Beilage";
 const EDITION = "Theodor Mommsen, Römisches Staatsrecht, Bd. 1 (3rd ed., Leipzig: S. Hirzel, 1887)";
 const ROHDE_EDITION = "Erwin Rohde, Der griechische Roman und seine Vorläufer (Leipzig: Breitkopf und Härtel, 1876)";
 const MORPH_NOTE = "Morphology: UDPipe 2 (german-gsd-ud-2.17-251125), machine-tagged.";
@@ -241,7 +242,9 @@ export const site: ReaderSite = {
         "his kingship in Macedonia and his armaments against Asia; and the end of the Diadochi, from Demetrius’ " +
         "fall, captivity and death through the last war between Lysimachus and Seleucus at Corupedium and " +
         "Seleucus’ murder to the Celtic invasion and Antigonus Gonatas’ kingship in Macedonia, with Droysen’s " +
-        "conclusion.",
+        "conclusion. Its appendix gives and explains six inscriptions of the period, from the return of the exiles " +
+        "under Alexander and the tyrants of Eresus to the Ilian league of cities and the year of the archon Nicias; " +
+        "the Greek of the inscriptions stands untranslated in both columns, one printed line to a row.",
       notes: {
         credit: "Droysen’s footnote, in his German and in English.",
         introLabel: "About this text",
@@ -252,7 +255,7 @@ export const site: ReaderSite = {
     STAATSRECHT_GROUP, ROMAN_GROUP, EROTIK_GROUP, UTOPIEN_GROUP, SOPHISTIK_GROUP, ROMANE_GROUP, USENER_GROUP,
     USENER_GREEK_GROUP, USENER_LATE_GROUP, HELLENISMUS_GROUP, ALEXANDER_1_GROUP, ALEXANDER_2_GROUP, ALEXANDER_3_GROUP,
     ALEXANDER_4_GROUP, ALEXANDER_BEILAGEN_GROUP, DIADOCHEN_1_GROUP, DIADOCHEN_2_GROUP, DIADOCHEN_3_GROUP,
-    DIADOCHEN_4_GROUP,
+    DIADOCHEN_4_GROUP, DIADOCHEN_BEILAGE_GROUP,
   ],
   works: [
     {
@@ -1078,6 +1081,17 @@ export const site: ReaderSite = {
         "Droysen’s conclusion.",
       group: DIADOCHEN_4_GROUP,
     }, "pp. 290–358", "II.2"),
+    hellenismusChapter({
+      slug: "hellenismus-inschriften",
+      title: "Beilage: Die Rückkehr der Verbannten — Das Jahr des Archonten Nikias",
+      english: "Appendix: The Return of the Exiles — The Year of the Archon Nicias",
+      summary: "Volume II, appendix: six inscriptions, given line by line in Greek, with Droysen’s commentary: a " +
+        "Samian decree on the return of the exiles under Alexander; the Eresian stone on the tyrants of Eresus; " +
+        "the Nasiotes’ honorary decree for Thersippus; the letters of Meleager and Antiochus to Ilium on royal " +
+        "land and free cities; the Ilian league of cities; and the year of the archon Nicias, with the Attic " +
+        "archons from 301 to 292 and Lachares’ tyranny.",
+      group: DIADOCHEN_BEILAGE_GROUP,
+    }, "pp. 359–399", "II.2"),
   ],
   sourceNotes: {},
   notes: {
